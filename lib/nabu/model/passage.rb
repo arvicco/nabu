@@ -33,9 +33,12 @@ module Nabu
       # The P26-3 per-language NFC exemption (owner ruling 2026-07-18): hbo/arc
       # text is stored byte-verbatim — NFC would reorder the Masoretic
       # combining-mark order the WLC ships (Normalize::NFC_EXEMPT_LANGUAGES,
-      # the one named exception). Every other language keeps the NFC invariant;
-      # text_normalized is minted through the NFC fold either way.
-      text = if Normalize.nfc_exempt?(language)
+      # the one named exception). The per-SOURCE exemption (owner ruling
+      # 2026-11-28, Normalize::NFC_EXEMPT_SOURCES) does the same for a source
+      # whose licence forbids any change, named by the passage's urn:nabu:
+      # namespace. Everything else keeps the NFC invariant; text_normalized is
+      # minted through the NFC fold either way.
+      text = if Normalize.nfc_exempt_passage?(language: language, urn: urn)
                Model::Validation.verbatim_text!(text, field: "text")
              else
                Model::Validation.nfc_text!(text, field: "text")

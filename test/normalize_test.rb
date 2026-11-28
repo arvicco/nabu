@@ -344,6 +344,52 @@ class NormalizeTest < Minitest::Test
     refute Nabu::Normalize.nfc_exempt?(nil)
   end
 
+  # -- the per-SOURCE NFC exemption (owner ruling 2026-11-28) ----------------
+  #
+  # A source whose licence forbids any change to the text is stored
+  # byte-verbatim whatever its language — narrower than the language list,
+  # so the rest of the language's library (the Arabic prose corpus) keeps
+  # normalizing. The source is named by the urn:nabu:<slug>: namespace its
+  # passages carry.
+
+  def test_nfc_exempt_sources_names_the_verbatim_only_sources
+    assert_equal %w[tanzil], Nabu::Normalize::NFC_EXEMPT_SOURCES
+    assert Nabu::Normalize.nfc_exempt_source?("tanzil")
+    refute Nabu::Normalize.nfc_exempt_source?("openiti"), "the Arabic prose corpus keeps normalizing"
+    refute Nabu::Normalize.nfc_exempt_source?("corpus-coranicum")
+    refute Nabu::Normalize.nfc_exempt_source?(nil)
+  end
+
+  def test_the_source_of_a_passage_urn_is_its_nabu_namespace
+    assert_equal "tanzil", Nabu::Normalize.urn_source("urn:nabu:tanzil:112:1")
+    assert_equal "corpus-coranicum", Nabu::Normalize.urn_source("urn:nabu:corpus-coranicum:sura-002:2.255")
+    assert_nil Nabu::Normalize.urn_source("urn:cts:greekLit:tlg0012.tlg001:1.1"),
+               "only the nabu namespace names a source"
+    assert_nil Nabu::Normalize.urn_source(nil)
+  end
+
+  def test_a_passage_is_exempt_by_its_language_or_by_its_source
+    assert Nabu::Normalize.nfc_exempt_passage?(language: "ara", urn: "urn:nabu:tanzil:1:1")
+    refute Nabu::Normalize.nfc_exempt_passage?(language: "ara", urn: "urn:nabu:corpus-coranicum:sura-001:1.1"),
+           "Arabic is NOT a language exemption"
+    refute Nabu::Normalize.nfc_exempt_passage?(language: "ara", urn: "urn:nabu:tanzilx:1:1"),
+           "the whole slug, never a prefix"
+    assert Nabu::Normalize.nfc_exempt_passage?(language: "hbo", urn: "urn:nabu:oshb:Gen.1.1")
+    refute Nabu::Normalize.nfc_exempt?("ara"), "the per-language list is untouched"
+  end
+
+  # Findability is unaffected: the search fold runs NFC + mark strip either
+  # way, so the stored verbatim Tanzil verse (shadda BEFORE fatha, which NFC
+  # reorders) and a bare-letter query fold to the same key.
+  def test_a_mark_less_query_meets_a_verbatim_non_nfc_verse
+    verbatim = "قُلْ هُوَ ٱللَّهُ " \
+               "أَحَدٌ" # Q 112:1 as Tanzil ships it
+    refute verbatim.unicode_normalized?(:nfc), "the pin must be genuinely NFC-unstable"
+    indexed = Nabu::Normalize.search_form(verbatim, language: "ara")
+    assert_equal "قل هو الله احد", indexed
+    assert_includes Nabu::Normalize.query_forms("قل هو الله احد"), indexed
+  end
+
   def test_hebrew_search_form_folds_nfc_unstable_wlc_bytes_to_bare_letters
     # Upstream WLC bytes (Ruth 1:1 בִּימֵי֙): dagesh U+05BC precedes hiriq
     # U+05B4 — NOT NFC (canonical order swaps them). The SEARCH side folds
