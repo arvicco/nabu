@@ -229,6 +229,43 @@ class PcmepTest < Minitest::Test
     end
   end
 
+  # --- the release's own quirks (specimens cut from the real zip) ------------------
+
+  def test_a_leading_byte_order_mark_is_ignored
+    require_fixtures!
+    assert File.binread(File.join(fixtures, "M2b.DavyDreams.psd")).start_with?("\xEF\xBB\xBF".b),
+           "the specimen really starts with a BOM"
+    davy = quirk_document("M2b.DavyDreams.psd")
+    assert_equal(%w[11.1.1 11.4.2 11.6.3], davy.passages.map { |p| p.urn.split(":").last })
+  end
+
+  def test_annotator_note_lines_ride_the_metadata_and_never_the_trees
+    require_fixtures!
+    harrow = quirk_document("M1b.HarrowHell.psd")
+    assert_equal(%w[20.229.129 20.230.130 20.232.131 20.236.132],
+                 harrow.passages.map { |p| p.urn.split(":").last })
+    assert_equal [{ "text" => "CONTINUE HERE", "before" => "20.232.131" }], harrow.metadata.fetch("annotator_notes")
+    refute(harrow.passages.any? { |p| p.text.include?("CONTINUE") })
+  end
+
+  def test_the_one_mistyped_label_is_read_through_a_declared_erratum
+    require_fixtures!
+    amis = quirk_document("M2b.AmisAmiloun.psd")
+    assert_equal 3, amis.passages.size
+    assert_equal ["(CONJP -2(CONJ &) → (CONJP-2 (CONJ &)"], amis.metadata.fetch("errata")
+    assert_includes amis.passages[1].text, "douȝtiest"
+    refute quirk_document("M2b.DavyDreams.psd").metadata.key?("errata"), "no erratum, no key"
+  end
+
+  def test_a_repeated_tree_id_gets_a_counted_suffix
+    require_fixtures!
+    havelok = quirk_document("M2a.Havelok.psd")
+    assert_equal(%w[35.1152.599 35.1153.600 35.1153.600-2 35.1154.601],
+                 havelok.passages.map { |p| p.urn.split(":").last })
+    assert_equal ["35.1153.600"], havelok.metadata.fetch("repeated_ids")
+    assert_equal "CONTINUE TO INCREMENT IDS HERE", havelok.metadata.fetch("annotator_notes").first.fetch("text")
+  end
+
   # --- store: idempotent double-load ------------------------------------------------
 
   def test_loads_idempotently_into_the_store
@@ -251,12 +288,12 @@ class PcmepTest < Minitest::Test
 
   # --- registry round-trip (runs without bytes) ----------------------------------
 
-  def test_registry_resolves_the_source_unwired_and_manual
+  def test_registry_resolves_the_source_wired_and_manual
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry, "#{SLUG} must be registered in config/sources/"
     assert_equal Nabu::Adapters::Pcmep, entry.adapter_class
-    refute entry.wired, "wired only after the first real sync is verified"
+    assert entry.wired, "wired after the verified first sync of 2026-11-29"
     assert_equal "manual", entry.sync_policy
   end
 
@@ -271,6 +308,14 @@ class PcmepTest < Minitest::Test
   def fixtures = Nabu::TestSupport.local_fixtures(SLUG)
 
   def refs = adapter.discover(conformance_workdir).to_a
+
+  # One real quirk specimen, zipped alone and parsed.
+  def quirk_document(member)
+    Dir.mktmpdir do |dir|
+      self.class.zip_members(dir, fixtures, { member => member })
+      adapter.parse(adapter.discover(dir).first)
+    end
+  end
 
   def document(urn)
     ref = refs.find { |r| r.id == urn } || flunk("discover must yield #{urn}")

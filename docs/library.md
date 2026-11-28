@@ -1874,6 +1874,17 @@ II Kings, Radak, Abarbanel and the Talmud's retellings.
 Expected counts from the fixture-time censuses (the gate's first syncs
 confirm them):
 
+**`pcmep`** — the Parsed Corpus of Middle English Poetry (Richard
+Zimmermann, release Nov 2025): 56 poems / 21,621 hand-parsed
+sentences of Middle English verse, c. 1150–1420 — The Grave, Poema
+Morale, the Proverbs of Alfred, The Owl and the Nightingale, King
+Horn, Havelok, Sir Orfeo, Amis and Amiloun, Laurence Minot, Wynnere
+and Wastoure, the Siege of Jerusalem, Hoccleve's Letter of Cupid.
+Every sentence carries its full PPCME2-scheme parse and the verse
+line breaks; each poem is staged by the corpus's own period band.
+Held for private research under the pcmep.net terms (no
+redistribution).
+
 **`ppchy`** — the Penn Parsed Corpus of Historical Yiddish (Beatrice
 Santorini, 2021): 63 texts / 17,861 hand-parsed sentences, about
 206,000 words of Yiddish from the oldest dated letter (Regensburg,

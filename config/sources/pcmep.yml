@@ -2,14 +2,8 @@ pcmep:   # 02-sources row 438
   adapter: Nabu::Adapters::Pcmep
   adopted: "2026-11-25"
   axes: [germanic]
-  wired: false   # until the first real sync is verified: drop the release as
-                 # incoming/pcmep/pcmep.zip, then bin/nabu enable pcmep;
-                 # bin/nabu sync pcmep. EXPECT 57 docs (the 57 rows of
-                 # pcmep.net/texts.php), passages = the per-text pages'
-                 # "Token count" sum (one passage per tree), 0 errored;
-                 # eyeball nabu show urn:nabu:pcmep:TheGrave:1.1 ("Ðe wes
-                 # bold ȝebyld, er þu iboren were.") and 5 random; probe
-                 # nabu search with "ȝebyld" (include_restricted), then flip.
+  wired: true    # first sync 2026-11-29: 56 documents / 21,621 passages,
+                 # 0 errored (the release ships 56 of the site's 57 texts).
   # PCMEP — the Parsed Corpus of Middle English Poetry (Richard Zimmermann,
   # pcmep.net; release Nov 2025): 57 Middle English poems c. 1150–1420,
   # 235,439 words, parsed in the PPCME2 annotation scheme. penn-psd family,

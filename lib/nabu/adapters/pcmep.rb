@@ -68,6 +68,41 @@ module Nabu
     # family's own behaviour. Upstream lines end in CRLF; the reader's
     # whitespace skip absorbs CR, tested on CRLF-built input.
     #
+    # == The release's own quirks (found at the first sync, 2026-11-29)
+    #
+    # Three things in the Nov 2025 files are not Penn trees, and each is
+    # set aside by rule and recorded on the document, never dropped:
+    # - annotator working notes — whole lines opening with "//" ("//
+    #   CONTINUE HERE", "// CONTINUE TO INCREMENT IDS HERE", reference
+    #   URLs), in seven files (BirdFoFe, HarrowHell, Havelok, KingHorn,
+    #   SirCleges, StMarina, ThruNight). The trees on both sides of a note
+    #   are ordinary trees and are all taken; the notes ride the document
+    #   metadata as "annotator_notes" ([{text, before: <the ref of the
+    #   next tree>}]) — they mark where the maintainer's revision stood,
+    #   which this adapter records and does not interpret.
+    # - a UTF-8 byte-order mark opening one file (DavyDreams) — ignored.
+    # - one mistyped label in AmisAmiloun ("(CONJP -2(CONJ &)" for
+    #   "(CONJP-2 (CONJ &)", tree 23.[Stanza_38].456.180), which the
+    #   family parser rightly refuses. Read through the byte-pinned ERRATA
+    #   table (annotation syntax only — the verse is untouched) and
+    #   recorded as metadata "errata"; without it one slip would
+    #   quarantine a 2,500-line romance.
+    # - one tree ID used twice in Havelok (35.1153.600, on two consecutive
+    #   trees, just above the note "// CONTINUE TO INCREMENT IDS HERE"):
+    #   the later tree takes "-2" (the general rule for any repeated ID,
+    #   in file order), recorded as metadata "repeated_ids".
+    #
+    # == Reconciliation (first sync, 2026-11-29)
+    #
+    # The release holds 56 "<band>.<code>.psd" members → 56 documents, 0
+    # skipped by rule, 0 unrecognized. The site's text list
+    # (https://pcmep.net/texts.php) has 57 rows: the one text it lists
+    # that the Nov 2025 release does not ship is AlBotFantum. Five codes
+    # are spelled differently on the site and in the release (site Cupid /
+    # Husband / IoseIaco / Marina / PoemaMo / TreatiseDreams ↔ release
+    # LetterCupid / Husbandman / IacoIose / StMarina / PoemaMorale /
+    # TreatDreams); the release's file-name code is the urn.
+    #
     # == Mined axes
     #
     # The files carry one axis-shaped field: the period band in the file
@@ -122,7 +157,17 @@ module Nabu
                   "g" => "ȝ", "G" => "Ȝ", "a" => "æ", "A" => "Æ" }.freeze
       ESCAPE = /\+([tTdDgGaA])/
       LINE_BREAK = "||"
-      private_constant :MEMBER, :ARCHIVER_LITTER, :ESCAPE, :LINE_BREAK
+      BOM = "﻿"
+      # An annotator's working note: a whole line opening with "//".
+      NOTE_LINE = %r{^//([^\r\n]*)}
+      # Mistyped annotation labels in the Nov 2025 release, by text code:
+      # [exact upstream bytes, the reading]. Applied only when the bytes
+      # occur exactly once; the surface text is never touched.
+      ERRATA = {
+        # Tree 23.[Stanza_38].456.180: the coindex slipped off its label.
+        "AmisAmiloun" => [["(CONJP -2(CONJ &)", "(CONJP-2 (CONJ &)"]]
+      }.freeze
+      private_constant :MEMBER, :ARCHIVER_LITTER, :ESCAPE, :LINE_BREAK, :BOM, :NOTE_LINE
 
       TERMS = "(1) The copy-right of the text editions used as the basis for the electronic text files " \
               "must not be violated. (2) The copy-right of the annotations remains with the creators of " \
@@ -249,14 +294,15 @@ module Nabu
         entry = reader.entries.find { |e| e.name.b == member.b } or
           raise ParseError, "#{member}: member vanished between discover and parse"
 
-        text = SourceRead.utf8_member(reader, entry, label: document_ref.path)
+        code = document_ref.metadata["code"]
+        text, extras = readable(SourceRead.utf8_member(reader, entry, label: document_ref.path), code)
         parsed = PennPsdParser.new.parse(
-          StringIO.new(text), urn: document_ref.id, language: LANGUAGE, title: document_ref.metadata["code"],
+          StringIO.new(text), urn: document_ref.id, language: LANGUAGE, title: code,
                               canonical_path: document_ref.path, conventions: :ppche,
-                              metadata: document_metadata(document_ref)
+                              metadata: document_metadata(document_ref).merge(extras)
         )
         decoded(parsed)
-      rescue Nabu::ZipReader::Error => e
+      rescue ParseError, Nabu::ZipReader::Error => e
         raise ParseError, "#{document_ref.id}: #{e.message}"
       end
 
@@ -273,6 +319,42 @@ module Nabu
         band = document_ref.metadata.fetch("period")
         { "file" => document_ref.metadata.fetch("member"), "period" => band,
           "date" => self.class.band_date(band) }.compact
+      end
+
+      # A member's text made readable for the family parser (class notes,
+      # "The release's own quirks"), with what was set aside as metadata:
+      # [text, { "annotator_notes" => [...], "errata" => [...] }] — a key
+      # is present only when something was found.
+      def readable(text, code)
+        text = text.delete_prefix(BOM)
+        notes = []
+        text = text.gsub(NOTE_LINE) do
+          note = Regexp.last_match
+          following = note.post_match[/\(ID #{Regexp.escape(code)},([^)\s]+)\)/, 1]
+          notes << { "text" => note[1].strip, "before" => following }.compact
+          ""
+        end
+        applied = ERRATA.fetch(code, []).select { |from, _to| text.scan(from).size == 1 }
+        applied.each { |from, to| text = text.sub(from, to) }
+        text, repeated = number_repeats(text, code)
+        extras = {}
+        extras["annotator_notes"] = notes unless notes.empty?
+        extras["repeated_ids"] = repeated unless repeated.empty?
+        extras["errata"] = applied.map { |from, to| "#{from} → #{to}" } unless applied.empty?
+        [text, extras]
+      end
+
+      # A tree ID the file uses more than once keeps its ref on the first
+      # tree and takes "-2", "-3"… on the later ones, in file order (so
+      # the urns stay unique and stable); the repeated refs are returned.
+      def number_repeats(text, code)
+        seen = Hash.new(0)
+        text = text.gsub(/\(ID #{Regexp.escape(code)},([^)\s]+)\)/) do
+          ref = Regexp.last_match(1)
+          seen[ref] += 1
+          seen[ref] == 1 ? Regexp.last_match(0) : "(ID #{code},#{ref}-#{seen[ref]})"
+        end
+        [text, seen.select { |_ref, count| count > 1 }.keys]
       end
 
       # The parsed document with the PCMEP conventions applied (class
