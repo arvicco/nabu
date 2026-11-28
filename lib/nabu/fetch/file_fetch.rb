@@ -114,6 +114,11 @@ module Nabu
     # the OpenITI TSV pin); nil on a 304.
     attr_reader :md5
 
+    # The fetched body (BINARY) held between the phases, for a caller that
+    # pins a stable PART of it (an upstream that stamps a volatile header);
+    # nil on a 304 and in stream mode.
+    attr_reader :body
+
     def not_modified?
       @not_modified
     end
