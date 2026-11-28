@@ -1,0 +1,19 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The file is a line-level TRIM (whole: false) of the upstream download, so a
+# fresh GET returns the full 1.5 MB file and is fetched for URL-liveness only,
+# never byte-compared; re-apply the README's recipe after any refresh.
+# adapter_test is null: the adapter test asserts trim-level counts.
+source: tanzil
+adapter_test:
+retrieved: 2026-11-28
+files:
+  - path: quran-uthmani.xml
+    url: https://tanzil.net/pub/download/index.php?quranType=uthmani&outType=xml&agree=true
+    whole: false
+    trim: >-
+      lines 1-34 verbatim (the XML declaration, the whole copyright comment and
+      the <quran> open tag), every line of suras 1, 97 and 112 (114 suras ->
+      3, 6,236 ayat -> 16), and the closing </quran> line; each line
+      byte-identical, upstream order, LF kept

@@ -19,7 +19,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these fifteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these sixteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 28 November 2026)</span> |
 |---|---|---|---|---|
@@ -37,6 +37,7 @@ A source wears every desk it serves — these fifteen answer this desk. Holdings
 | `ottoman-ocr` | texts | nc | wired · manual | 59 docs / 7,470 passages |
 | `pgp-geniza` | texts | nc | wired · manual | 9,848 docs / 303,860 passages |
 | `quranic-corpus` | texts | research_private | wired · manual | 114 docs / 6,236 passages |
+| `tanzil` | texts | attribution | not yet wired | not synced yet |
 | `wiktionary-ar` | dictionary | attribution | wired · manual | 36,974 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 28 November 2026)</span>: `ara` 95,806 · `xna` 36,758 · `jrb` 4,068 · `heb` 2,178 · `en` 1,396 · `und` 898 · `ara-Latn` 867 · `fas` 351 · `arc` 283 · `ota` 102 … and 10 more (`nabu axis arabic` lists all).

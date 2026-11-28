@@ -847,6 +847,9 @@ sources:
   quranic-corpus:             # fixture census 2026-11-27 (the whole Tanzil table: 114 suras,
     fields:                   # 86 Meccan · 28 Medinan) — the traditional classification of the
       revelation_type: revelation  # sura, verbatim from the Tanzil sura metadata
+  tanzil:                     # the same Tanzil sura metadata (QuranicCorpusSuras: 114 suras,
+    fields:                   # 86 Meccan · 28 Medinan), on the Tanzil text's own sura documents
+      revelation_type: revelation
   ppchy:                      # census 2026-11-02: 63 texts, the sources page's record on ALL —
     fields: #                   dialect = the classification head (East Yiddish 49 · West
       dialect: dialect        # Yiddish 12 · East and West Yiddish 1 (the court testimony) ·

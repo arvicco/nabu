@@ -443,6 +443,14 @@ sources:
     # Ḥijāzī-rasm register some scholars separate from the later
     # classical norm) does not exist in the registry and is not claimed.
     ara: { lect: "ara:cla", tier: certain }
+  tanzil:
+    # The Tanzil Quran Text (Uthmani 1.1): the Qurʾān itself, the founding
+    # document of Classical Arabic — the same claim on the same node as
+    # corpus-coranicum, ara:cla. Stored in Arabic script under the house
+    # Arabic tag (ara), so no script qualifier; the Uthmani orthography
+    # with its Quranic annotation signs is the written norm of the text,
+    # not a separate lect the registry carries.
+    ara: { lect: "ara:cla", tier: certain }
   corpus-coranicum-manuscripts:
     # The Corpus Coranicum manuscript transcriptions: the same text as
     # corpus-coranicum — the Qurʾān, the founding document of Classical
