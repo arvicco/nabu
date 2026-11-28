@@ -1,0 +1,19 @@
+sources:
+  tanzil:
+    # kind: machine-postured — kind_map.yml declares source_kind scripture.
+    # lect: machine-postured — the config/lect_overrides.yml row (ara →
+    # ara:cla, the corpus-coranicum claim).
+    dating: {posture: dated, note: "the file carries no date field; every sura document carries
+        metadata work = Quran, banded through its attributed era in config/work_eras.yml
+        (c. 610–632 CE, the period of the revelation — MetadataDates :work_era, composition
+        class, precision era). Per-sura grain is declared coarseness: the Meccan / Medinan
+        periods and the sura chronologies (Nöldeke, Neuwirth) are a separate, contested call"}
+    places: {posture: pending, note: "candidate: the traditional Meccan / Medinan label each
+        sura carries in metadata revelation_type (from the Tanzil sura metadata) as a ruled
+        place mapping onto Mecca and Medina — a classification of the revelation period, not
+        a findspot or writing place, so the mapping is its own call (the quranic-corpus
+        candidate, the same label); the text file has no place field"}
+    script: {posture: implied, note: "Arabic script, fully vocalized, in the Uthmani
+        orthography with its Quranic annotation signs (small high letters, the dagger alef,
+        pause marks, the small high meem of iqlab) exactly as upstream encodes them — stored
+        byte-verbatim, never NFC-reordered (the per-source exemption)"}

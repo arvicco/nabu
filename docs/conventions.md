@@ -51,6 +51,14 @@ modern-L+V+archaic-T partially composes, losslessly; NFKC would be
 destructive and is never used) — `okm` needs NO exemption, and the list
 stays hbo/arc only.
 
+**The per-source exception (owner ruling 2026-11-28).** A source whose
+licence forbids any change to the text is stored byte-verbatim whatever its
+language (`Normalize::NFC_EXEMPT_SOURCES`, currently `tanzil` — the Tanzil
+Quran Text's "CHANGING IT IS NOT ALLOWED"). It names a source, never a
+language: the rest of the Arabic library keeps NFC. The source is read off
+the passage's `urn:nabu:<slug>:` namespace (`Normalize.nfc_exempt_passage?`);
+search is unaffected, as for hbo/arc (architecture §3).
+
 Related traps worth knowing:
 
 - **Case-mapping can denormalize.** `"ΐ".downcase` and friends can produce

@@ -133,13 +133,16 @@ module AdapterConformance
         # subversion of construction fail vividly rather than silently.
         assert_kind_of Nabu::Passage, passage
         refute_empty passage.text, "passage #{passage.urn.inspect} has empty text"
-        if Nabu::Normalize.nfc_exempt?(passage.language)
+        if Nabu::Normalize.nfc_exempt_passage?(language: passage.language, urn: passage.urn)
           # The P26-3 per-language NFC exemption (owner ruling 2026-07-18):
           # hbo/arc text is stored byte-verbatim because NFC reorders the
-          # Masoretic combining-mark order (Normalize::NFC_EXEMPT_LANGUAGES —
-          # the ONE named exception, keyed on the central list so no adapter
-          # can opt another language out here). Well-formed UTF-8 is still
-          # required; the search form below stays NFC for every language.
+          # Masoretic combining-mark order (Normalize::NFC_EXEMPT_LANGUAGES),
+          # and the per-source exemption (owner ruling 2026-11-28) for a
+          # source whose licence forbids any change
+          # (Normalize::NFC_EXEMPT_SOURCES, named by the passage's urn:nabu:
+          # namespace) — both keyed on the central lists so no adapter can
+          # opt itself out here. Well-formed UTF-8 is still required; the
+          # search form below stays NFC for every language.
           assert passage.text.valid_encoding?,
                  "passage #{passage.urn.inspect} text is not well-formed UTF-8"
         else

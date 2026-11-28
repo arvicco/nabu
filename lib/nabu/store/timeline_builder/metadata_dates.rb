@@ -437,6 +437,9 @@ module Nabu
           "syriac-corpus" => :when_key,
           "syriac-htr-gt" => :structured, # each manuscript's own date (the ÖNB colophon's 1554;
           #                                 SMMJ 36's 1100–1399); place = Vienna for the ÖNB codex
+          "tanzil" => :work_era, # the Quran's attributed composition era
+          #                        (config/work_eras.yml, keyed on metadata "work");
+          #                        the text file carries no date field
           "te-wikisource" => :edition_year_text, # P140: the scan Index సంవత్సరం= print year,
           #                                         else the header's (date_class edition —
           #                                         never the poets' composition era)

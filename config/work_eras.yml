@@ -305,3 +305,17 @@ sources:
         als Text der Spätantike, 2010); the ʿUthmānic codification (c. 650) is the recension, not a
         later composition — declared, not dated separately; the radiocarbon dates of the earliest
         leaves (Birmingham, Mingana Islamic Arabic 1572a: 568–645 CE) agree"}
+  tanzil:
+    # The Tanzil Quran Text (Uthmani 1.1): 114 sura documents, every one
+    # carrying metadata "work" = "Quran" (the quranic-corpus key — that
+    # morphology is keyed to this very text). The file carries no date
+    # field; the one row bands the work to its attributed composition era,
+    # the same envelope as the two sibling Quran texts. Per-sura dating is
+    # declared coarse: every sura carries the whole envelope.
+    key: work
+    works:
+      "Quran": {band: [610, 632], label: "c. 610–632 CE", note: "the revelation to Muhammad from
+        c. 610 to his death in 632 (Nöldeke–Schwally, Geschichte des Qorāns; Neuwirth, Der Koran
+        als Text der Spätantike, 2010); the ʿUthmānic codification (c. 650) is the recension, not a
+        later composition — declared, not dated separately; the Tanzil text is a modern digital
+        edition of the Medina Mushaf orthography, its own date an edition fact, not the work's"}
