@@ -2,7 +2,7 @@ tanzil:   # 02-sources row 461
   adapter: Nabu::Adapters::Tanzil
   adopted: "2026-11-28"
   axes: [arabic]
-  wired: false   # until the verified first sync (expected 114 documents / 6,236 passages)
+  wired: true    # first sync 2026-11-28: 114 documents / 6,236 passages, exact
   sync_policy: manual   # Uthmani version 1.1; a changed text is a reviewable event, never a cadence
   # The Tanzil Quran Text (Uthmani, version 1.1; Tanzil Project, tanzil.net):
   # the whole Quran in the Uthmani orthography, fully vocalized with its

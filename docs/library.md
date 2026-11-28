@@ -2769,3 +2769,13 @@ document, and his readings of a verse are a passage cited sura.verse
 beside the Cairo text, every word keyed to its place in the verse, in
 the project's transliteration. Readers are dated by their death and
 placed by their city (Kufa, Basra, Medina, Mecca). CC BY-SA 4.0.
+
+**`tanzil`** — the Tanzil Quran Text (Tanzil Project, Uthmani text
+version 1.1): the 114 suras and 6,236 verses, fully vocalized with the
+Quranic annotation signs, kept byte for byte as Tanzil publishes them —
+the licence allows verbatim copies only, so this one source is exempt
+from the library's Unicode normalization (search still folds the marks,
+so an unvocalized query finds a verse). It is the text the Quranic
+Arabic Corpus morphology is keyed to, cited the same way
+(`urn:nabu:tanzil:2:255` beside `urn:nabu:quranic-corpus:2:255`).
+Creative Commons Attribution 3.0; credit Tanzil Project, tanzil.net.

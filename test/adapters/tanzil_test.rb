@@ -223,11 +223,11 @@ class TanzilTest < Minitest::Test
 
   # --- registry ----------------------------------------------------------------
 
-  def test_registry_row_is_registered_unwired_and_manual
+  def test_registry_row_is_registered_wired_and_manual
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))["tanzil"]
     refute_nil entry, "config/sources/ must register tanzil"
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "wired after the verified first sync of 2026-11-28"
     assert_equal "manual", entry.sync_policy
     assert_equal ["arabic"], entry.axes
   end
