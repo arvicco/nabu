@@ -68,7 +68,7 @@ module Nabu
     # family's own behaviour. Upstream lines end in CRLF; the reader's
     # whitespace skip absorbs CR, tested on CRLF-built input.
     #
-    # == The release's own quirks (found at the first sync, 2026-11-29)
+    # == The release's own quirks (found at the first sync, 2026-11-28)
     #
     # Three things in the Nov 2025 files are not Penn trees, and each is
     # set aside by rule and recorded on the document, never dropped:
@@ -92,7 +92,7 @@ module Nabu
     #   the later tree takes "-2" (the general rule for any repeated ID,
     #   in file order), recorded as metadata "repeated_ids".
     #
-    # == Reconciliation (first sync, 2026-11-29)
+    # == Reconciliation (first sync, 2026-11-28)
     #
     # The release holds 56 "<band>.<code>.psd" members → 56 documents, 0
     # skipped by rule, 0 unrecognized. The site's text list

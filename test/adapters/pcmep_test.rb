@@ -293,7 +293,7 @@ class PcmepTest < Minitest::Test
     entry = registry[SLUG]
     refute_nil entry, "#{SLUG} must be registered in config/sources/"
     assert_equal Nabu::Adapters::Pcmep, entry.adapter_class
-    assert entry.wired, "wired after the verified first sync of 2026-11-29"
+    assert entry.wired, "wired after the verified first sync of 2026-11-28"
     assert_equal "manual", entry.sync_policy
   end
 
