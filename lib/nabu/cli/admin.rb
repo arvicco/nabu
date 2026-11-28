@@ -443,7 +443,7 @@ module Nabu
       end
 
       # The run-card gateway over this instance's local/runs/.
-      def run_cards(config) = Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir))
+      def run_cards(config) = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir))
 
       # The rebuild's run card (kind "rebuild", scope "corpus"), written
       # once the preflight has cleared it: the preflight's summed price
@@ -453,15 +453,15 @@ module Nabu
       # load ticks). The Recorder never fails the run; a card it cannot
       # write costs one line on stderr and in the run log.
       def start_rebuild_card(config, log: nil, forecast: nil)
-        card = Nabu::RunCards::Recorder.new(cards: run_cards(config), warn: lambda { |line|
+        card = Nabu::Ops::RunCards::Recorder.new(cards: run_cards(config), warn: lambda { |line|
           warn(line)
           log&.line(line)
         })
-        priced = forecast && forecast.priced.any?
+        priced = forecast&.priced&.any?
+        note = priced ? "preflight: summed over #{forecast.priced.size} of #{forecast.stages.size} stages" : nil
         card.start!(kind: "rebuild", scope: "corpus", pid: Process.pid, log: log&.path,
-                    started_by: Nabu::RunCards.started_by,
-                    price_seconds: priced ? forecast.total : nil,
-                    price_note: priced ? "preflight: summed over #{forecast.priced.size} of #{forecast.stages.size} stages" : nil)
+                    started_by: Nabu::Ops::RunCards.started_by, price_seconds: priced ? forecast.total : nil,
+                    price_note: note)
         card
       end
 

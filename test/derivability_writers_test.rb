@@ -327,7 +327,7 @@ class DerivabilityWritersTest < Minitest::Test
   # progress log: operational scratch the loop reads, never library state
   # and never read by a rebuild. Its crawl writes go through the engine
   # (paced_crawl) and the adapter's fetch_one, already censused.
-  # run_cards (Nabu::RunCards, architecture §20) is the ONE writer of
+  # ops/run_cards (Ops::RunCards, architecture §20) is the ONE writer of
   # local/runs/ — one small JSON card per long run (kind, scope, pid,
   # timestamps, state, log path, announced price, starter, exit status),
   # tmp + rename: operational state on the local/trickle/ pattern, read by
@@ -430,7 +430,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/ops/axis_pages.rb nabu/ops/site_data.rb nabu/ops/llms_txt.rb
     nabu/ops/sources_table.rb
     nabu/ops/skill_pack.rb nabu/ops/outreach_probe.rb nabu/ops/proof_cadence.rb
-    nabu/ops/drill.rb nabu/ops/trickle.rb nabu/run_cards.rb
+    nabu/ops/drill.rb nabu/ops/trickle.rb nabu/ops/run_cards.rb
     nabu/data_build/runner.rb nabu/data_build/sources_bib.rb
     nabu/data_build/places_lpf_builder.rb nabu/data_build/readme_index.rb
     nabu/fixture_sentinel.rb nabu/local_migration.rb
@@ -490,13 +490,13 @@ class DerivabilityWritersTest < Minitest::Test
   RUN_CARD_READERS = %w[nabu/cli/runs.rb nabu/cli/sync.rb].freeze
 
   def test_run_cards_write_only_through_their_gateway
-    assert_equal %w[nabu/run_cards.rb], grep_files(%r{DIRNAME = "runs"|"local/runs}),
+    assert_equal %w[nabu/ops/run_cards.rb], grep_files(%r{DIRNAME = "runs"|"local/runs}),
                  "only the gateway names the run-card directory"
     assert_equal (RUN_CARD_WRITERS + RUN_CARD_READERS).sort, grep_files(/RunCards\.new\(/),
                  "a new file opening the run-card gateway is a deliberate allowlist decision"
     assert_equal RUN_CARD_WRITERS, grep_files(/RunCards::Recorder\.new\(/),
                  "card writers go through the never-fail Recorder"
-    assert_empty grep_files(/\.(beat|finish)!\(\s*(id|card_id)\b/) - %w[nabu/run_cards.rb],
+    assert_empty grep_files(/\.(beat|finish)!\(\s*(id|card_id)\b/) - %w[nabu/ops/run_cards.rb],
                  "no caller drives the gateway's write verbs directly"
   end
 

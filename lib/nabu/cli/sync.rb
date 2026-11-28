@@ -862,7 +862,7 @@ module Nabu
       # preflight's, so the suite never reads the box's real one. The
       # trickle runner never comes here: it writes canonical/ only.
       #
-      # The decision is the overlap table's (Nabu::RunAdmission, kind
+      # The decision is the overlap table's (Ops::RunAdmission, kind
       # "sync" — a catalog writer): the detector's finding enters it as a
       # live rebuild under the detector's own words, beside the live run
       # cards (local/runs/). Only a rebuild refuses a sync there — crawls
@@ -875,9 +875,11 @@ module Nabu
         reason = running_rebuild(config)
         # The detector's finding first: when it fires, its words are the
         # refusal's, exactly as before.
-        live = reason ? [Nabu::RunAdmission::LiveRun.new(kind: "rebuild", scope: "corpus", pid: nil, label: reason)] : []
-        live += Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir)).live
-        verdict = Nabu::RunAdmission.decide(kind: "sync", live: live)
+        detected = reason && Nabu::Ops::RunAdmission::LiveRun.new(kind: "rebuild", scope: "corpus", pid: nil,
+                                                                  label: reason)
+        live = [detected].compact
+        live += Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir)).live
+        verdict = Nabu::Ops::RunAdmission.decide(kind: "sync", live: live)
         return if verdict.admit?
 
         raise Thor::Error, "sync refused — #{verdict.blocker.describe}: a sync now would load into the half-built " \

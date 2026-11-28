@@ -4,7 +4,7 @@ require "test_helper"
 require "tmpdir"
 require "json"
 
-# The run-card gateway (Nabu::RunCards): one small JSON file per run under
+# The run-card gateway (Nabu::Ops::RunCards): one small JSON file per run under
 # local/runs/, written only here. The reader computes the state a card
 # cannot record about itself — a running card whose pid is gone reads
 # "died", a live one whose declared heartbeat went silent reads "stalled".
@@ -21,11 +21,11 @@ class RunCardsTest < Minitest::Test
   end
 
   def cards(now: @now)
-    Nabu::RunCards.new(dir: @dir, now: -> { now }, alive: ->(pid) { @alive.fetch(pid, false) })
+    Nabu::Ops::RunCards.new(dir: @dir, now: -> { now }, alive: ->(pid) { @alive.fetch(pid, false) })
   end
 
   def test_the_directory_sits_under_the_instance_folder
-    assert_equal File.join(@tmp, "local", "runs"), Nabu::RunCards.dir(File.join(@tmp, "local"))
+    assert_equal File.join(@tmp, "local", "runs"), Nabu::Ops::RunCards.dir(File.join(@tmp, "local"))
   end
 
   def test_start_writes_one_card_with_every_field
@@ -78,7 +78,7 @@ class RunCardsTest < Minitest::Test
   def test_a_live_card_silent_past_its_declared_heartbeat_reads_stalled
     @alive[42] = true
     id = cards.start!(kind: "crawl", scope: "wellcome", pid: 42, started_by: "owner", heartbeat_every: 60)
-    window = 60 * Nabu::RunCards::STALL_FACTOR
+    window = 60 * Nabu::Ops::RunCards::STALL_FACTOR
 
     assert_equal "running", cards(now: @now + window).find(id).state
     card = cards(now: @now + window + 1).find(id)
@@ -110,7 +110,7 @@ class RunCardsTest < Minitest::Test
 
     assert_equal a, cards.find("20261120T120000Z-crawl-a").id
     assert_nil cards.find("nothing-like-this")
-    error = assert_raises(Nabu::RunCards::Error) { cards.find("20261120T120000Z-crawl") }
+    error = assert_raises(Nabu::Ops::RunCards::Error) { cards.find("20261120T120000Z-crawl") }
     assert_match(/2 run cards match/, error.message)
   end
 
@@ -136,16 +136,16 @@ class RunCardsTest < Minitest::Test
 
   def test_a_filesystem_failure_surfaces_as_the_gateway_s_named_error
     File.write(File.join(@tmp, "local"), "a file where the directory should be")
-    error = assert_raises(Nabu::RunCards::Error) do
+    error = assert_raises(Nabu::Ops::RunCards::Error) do
       cards.start!(kind: "crawl", scope: "a", pid: 1, started_by: "owner")
     end
     assert_match(/run card/, error.message)
   end
 
   def test_started_by_reads_the_declared_starter_and_defaults_to_the_owner
-    assert_equal "owner", Nabu::RunCards.started_by(env: {})
-    assert_equal "loop", Nabu::RunCards.started_by(env: { "NABU_RUN_BY" => "loop" })
-    assert_equal "owner", Nabu::RunCards.started_by(env: { "NABU_RUN_BY" => "someone" })
+    assert_equal "owner", Nabu::Ops::RunCards.started_by(env: {})
+    assert_equal "loop", Nabu::Ops::RunCards.started_by(env: { "NABU_RUN_BY" => "loop" })
+    assert_equal "owner", Nabu::Ops::RunCards.started_by(env: { "NABU_RUN_BY" => "someone" })
   end
 
   # -- the never-fail recorder -------------------------------------------------
@@ -153,9 +153,9 @@ class RunCardsTest < Minitest::Test
   def test_the_recorder_writes_through_and_throttles_beats
     @alive[42] = true
     clock = [@now]
-    store = Nabu::RunCards.new(dir: @dir, now: -> { clock.first }, alive: ->(_) { true })
+    store = Nabu::Ops::RunCards.new(dir: @dir, now: -> { clock.first }, alive: ->(_) { true })
     warnings = []
-    recorder = Nabu::RunCards::Recorder.new(cards: store, warn: ->(line) { warnings << line })
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: store, warn: ->(line) { warnings << line })
     recorder.start!(kind: "crawl", scope: "a", pid: 42, started_by: "owner", heartbeat_every: 60)
 
     clock[0] = @now + 30
@@ -173,7 +173,7 @@ class RunCardsTest < Minitest::Test
   def test_the_recorder_never_raises_and_warns_once
     File.write(File.join(@tmp, "local"), "not a directory")
     warnings = []
-    recorder = Nabu::RunCards::Recorder.new(cards: cards, warn: ->(line) { warnings << line })
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(line) { warnings << line })
 
     assert_nil recorder.start!(kind: "crawl", scope: "a", pid: 1, started_by: "owner")
     recorder.beat!

@@ -10,8 +10,8 @@ require_relative "../duration_format"
 require_relative "../fetch_lock"
 require_relative "../paced_crawl"
 require_relative "../process_probe"
-require_relative "../run_cards"
-require_relative "../run_admission"
+require_relative "run_cards"
+require_relative "run_admission"
 
 module Nabu
   module Ops
@@ -59,12 +59,12 @@ module Nabu
     #   <slug>.stop  the stop flag (`trickle:stop`), checked before every
     #                request, consumed on exit
     #
-    # Beside them the runner keeps a RUN CARD (Nabu::RunCards, local/runs/,
+    # Beside them the runner keeps a RUN CARD (Ops::RunCards, local/runs/,
     # kind "crawl"): written at start, its heartbeat stamped after answered
     # requests and during pauses (throttled to CARD_HEARTBEAT), finished
     # with the SUMMARY line. The card hook is a RunCards::Recorder, which
     # can never fail the crawl. Control#start! asks the overlap table
-    # (Nabu::RunAdmission) over the live cards after its own checks.
+    # (Ops::RunAdmission) over the live cards after its own checks.
     module Trickle
       class Refused < Nabu::Error; end
 

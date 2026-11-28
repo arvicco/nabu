@@ -259,15 +259,16 @@ class RebuildPreflightTest < Minitest::Test
     assert_equal %i[catalog_writer index_writer rebuild], writers.map(&:run_class)
     assert(writers.all?(&:blocking))
     writers.each do |writer|
-      refute Nabu::RunAdmission.admits_class?(starting: "rebuild", live_class: writer.run_class)
+      refute Nabu::Ops::RunAdmission.admits_class?(starting: "rebuild", live_class: writer.run_class)
     end
   end
 
   def card(kind, scope, pid: Process.pid)
-    Nabu::RunCards::Card.new(id: "20261120T000000Z-#{kind}-#{scope}-#{pid}", kind: kind, scope: scope, pid: pid,
-                             state: "running", recorded_state: "running", started_at: T0, heartbeat_at: T0,
-                             finished_at: nil, log: nil, price_seconds: nil, price_note: nil, started_by: "owner",
-                             exit_status: nil, result: nil, heartbeat_every: nil, path: "/x")
+    Nabu::Ops::RunCards::Card.new(id: "20261120T000000Z-#{kind}-#{scope}-#{pid}", kind: kind, scope: scope,
+                                  pid: pid, state: "running", recorded_state: "running", started_at: T0,
+                                  heartbeat_at: T0, finished_at: nil, log: nil, price_seconds: nil, price_note: nil,
+                                  started_by: "owner", exit_status: nil, result: nil, heartbeat_every: nil,
+                                  path: "/x")
   end
 
   def carded_preflight(cards)

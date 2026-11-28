@@ -72,7 +72,7 @@ class CLISyncRebuildAdmissionTest < Minitest::Test
   # (local/runs/) refuses a sync like the detector does, naming the card.
   def test_a_sync_refuses_while_a_live_rebuild_card_stands
     with_sync_env do |config|
-      cards = Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir))
+      cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir))
       cards.start!(kind: "rebuild", scope: "corpus", pid: Process.pid, started_by: "owner")
 
       _out, err, status = with_config(config) { run_cli(%w[sync corpus --parse-only]) }
@@ -87,8 +87,8 @@ class CLISyncRebuildAdmissionTest < Minitest::Test
   def test_the_detector_s_words_win_when_a_card_also_stands
     with_sync_env do |config|
       running_rebuild_row(config)
-      Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir))
-                    .start!(kind: "rebuild", scope: "corpus", pid: Process.pid, started_by: "owner")
+      cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir))
+      cards.start!(kind: "rebuild", scope: "corpus", pid: Process.pid, started_by: "owner")
 
       _out, err, status = with_config(config) { run_cli(%w[sync corpus --parse-only]) }
 
@@ -101,7 +101,7 @@ class CLISyncRebuildAdmissionTest < Minitest::Test
   # sync: a crawl shares the box, a died card is not live.
   def test_a_sync_proceeds_beside_a_live_crawl_card_and_a_died_rebuild_card
     with_sync_env do |config|
-      cards = Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir))
+      cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir))
       cards.start!(kind: "crawl", scope: "corpus", pid: Process.pid, started_by: "owner")
       cards.start!(kind: "rebuild", scope: "corpus", pid: dead_pid, started_by: "owner")
 

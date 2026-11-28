@@ -2,11 +2,11 @@
 
 require "test_helper"
 
-# The overlap table (Nabu::RunAdmission): given the kind about to start
+# The overlap table (Nabu::Ops::RunAdmission): given the kind about to start
 # and the live runs, admit or refuse with one line. Every kind maps to one
 # resource class; the class pair decides.
 class RunAdmissionTest < Minitest::Test
-  A = Nabu::RunAdmission
+  A = Nabu::Ops::RunAdmission
 
   def run_of(kind, scope = "x", pid: 100)
     A::LiveRun.new(kind: kind, scope: scope, pid: pid, label: nil)
@@ -15,7 +15,7 @@ class RunAdmissionTest < Minitest::Test
   def decide(kind, *live, scope: "x") = A.decide(kind: kind, scope: scope, live: live)
 
   def test_every_card_kind_has_a_class
-    assert_equal Nabu::RunCards::KINDS.sort, A::CLASSES.keys.sort
+    assert_equal Nabu::Ops::RunCards::KINDS.sort, A::CLASSES.keys.sort
     A::CLASSES.each_value { |klass| assert_includes A::RESOURCE_CLASSES, klass }
   end
 
@@ -26,7 +26,7 @@ class RunAdmissionTest < Minitest::Test
   end
 
   def test_nothing_live_admits_everything
-    Nabu::RunCards::KINDS.each { |kind| assert decide(kind).admit?, kind }
+    Nabu::Ops::RunCards::KINDS.each { |kind| assert decide(kind).admit?, kind }
   end
 
   # The rebuild column: only fetch-only work shares the box with a rebuild.
@@ -89,11 +89,11 @@ class RunAdmissionTest < Minitest::Test
   end
 
   def test_live_runs_read_from_cards
-    card = Nabu::RunCards::Card.new(id: "c1", kind: "crawl", scope: "w", pid: 5, state: "running",
-                                    recorded_state: "running", started_at: Time.now, heartbeat_at: nil,
-                                    finished_at: nil, log: nil, price_seconds: nil, price_note: nil,
-                                    started_by: "owner", exit_status: nil, result: nil, heartbeat_every: nil,
-                                    path: "/x")
+    card = Nabu::Ops::RunCards::Card.new(id: "c1", kind: "crawl", scope: "w", pid: 5, state: "running",
+                                         recorded_state: "running", started_at: Time.now, heartbeat_at: nil,
+                                         finished_at: nil, log: nil, price_seconds: nil, price_note: nil,
+                                         started_by: "owner", exit_status: nil, result: nil, heartbeat_every: nil,
+                                         path: "/x")
     live = A::LiveRun.from_card(card)
     assert_equal ["crawl", "w", 5], [live.kind, live.scope, live.pid]
     assert_match(/run card c1/, live.describe)

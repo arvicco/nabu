@@ -394,10 +394,10 @@ class TrickleTest < Minitest::Test
 
   # -- run cards (local/runs/) --------------------------------------------------
 
-  def run_cards(alive: ->(_pid) { true }) = Nabu::RunCards.new(dir: File.join(@tmp, "local", "runs"), alive: alive)
+  def run_cards(alive: ->(_pid) { true }) = Nabu::Ops::RunCards.new(dir: File.join(@tmp, "local", "runs"), alive: alive)
 
   def carded_runner(engines, cards: run_cards, warnings: [])
-    recorder = Nabu::RunCards::Recorder.new(cards: cards, warn: ->(line) { warnings << line })
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(line) { warnings << line })
     T::Runner.new(slug: "alpha", engines: engines, paths: @paths, pid: 4242, card: recorder)
   end
 
@@ -409,7 +409,8 @@ class TrickleTest < Minitest::Test
 
     assert_equal [%w[running]] * 3, seen, "the card reads running while the crawl runs"
     card = cards.all.first
-    assert_equal ["crawl", "alpha", 4242, "finished", 0], [card.kind, card.scope, card.pid, card.state, card.exit_status]
+    assert_equal ["crawl", "alpha", 4242, "finished", 0],
+                 [card.kind, card.scope, card.pid, card.state, card.exit_status]
     assert_equal @paths.log, card.log
     assert_equal "owner", card.started_by
     assert_nil card.price_seconds, "the trickle announces no price"
@@ -417,7 +418,7 @@ class TrickleTest < Minitest::Test
     assert_match(/\ASUMMARY alpha: .* — cone end/, card.result)
   end
 
-  def test_a_stopped_crawl_card_reads_stopped_and_a_fatal_one_carries_exit_status_1
+  def test_a_stopped_crawl_card_reads_stopped_and_a_fatal_one_carries_a_failing_exit_status
     cards = run_cards
     eng = engine(universe: %w[a b c d], hook: ->(id) { File.write(@paths.stop, "") if id == "b" })
     carded_runner({ "books" => eng }, cards: cards).run!

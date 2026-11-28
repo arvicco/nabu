@@ -1651,7 +1651,7 @@ namespace :trickle do
     config = Nabu::Config.load
     paths = Nabu::Ops::Trickle::Paths.for(local_dir: config.local_dir, slug: slug)
     # The live run cards (local/runs/) the overlap table judges at start.
-    cards = Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir))
+    cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir))
     [slug, config, Nabu::Ops::Trickle::Control.new(paths: paths, canonical_dir: config.canonical_dir, cards: cards)]
   end
 

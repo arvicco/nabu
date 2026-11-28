@@ -10,7 +10,7 @@ require_relative "../store/rebuild_runs"
 require_relative "../store/lanes"
 require_relative "../catalog_write_lock"
 require_relative "../fetch_lock"
-require_relative "../run_admission"
+require_relative "run_admission"
 require_relative "db_snapshot"
 
 module Nabu
@@ -51,7 +51,7 @@ module Nabu
     #   side-store run card (local/runs/: vectors, lemma shelf, reuse),
     #   which no lock or process pattern names. Probes are non-blocking and
     #   release at once; nothing is created. Each writer is classed for the
-    #   overlap table (Nabu::RunAdmission), whose rebuild row decides
+    #   overlap table (Ops::RunAdmission), whose rebuild row decides
     #   whether it blocks: everything but fetch-only work does.
     #
     # A writer, or a disk shortfall even before headroom, is a BLOCKER:
@@ -104,7 +104,7 @@ module Nabu
       end
 
       # +run_class+: the holder's resource class in the overlap table
-      # (Nabu::RunAdmission); +blocking+ is the table's answer for a
+      # (Ops::RunAdmission); +blocking+ is the table's answer for a
       # rebuild beside it — false only for fetch-only work (a trickle
       # runner only fetches), which is named in the report, never a blocker.
       Writer = Data.define(:kind, :detail, :run_class, :blocking) do

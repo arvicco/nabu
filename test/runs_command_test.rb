@@ -72,7 +72,96 @@ class RunsCommandTest < Minitest::Test
     end
   end
 
+  # -- the run cards: `nabu runs` / `nabu runs show ID` / --json ------------
+
+  def with_cards_env
+    Dir.mktmpdir("nabu-runs-cards") do |root|
+      config = runs_config(root)
+      cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir))
+      yield config, cards
+    end
+  end
+
+  def test_runs_lists_live_runs_first_with_died_computed_at_read_time
+    with_cards_env do |config, cards|
+      done = cards.start!(kind: "rebuild", scope: "corpus", pid: Process.pid, started_by: "owner",
+                          price_seconds: 5400, price_note: "preflight")
+      cards.finish!(done, state: "finished", exit_status: 0, result: "rebuild COMPLETED")
+      dead = cards.start!(kind: "crawl", scope: "ghost", pid: reaped_pid, started_by: "owner")
+      live = cards.start!(kind: "crawl", scope: "wellcome", pid: Process.pid, started_by: "loop",
+                          log: "/logs/wellcome.log")
+
+      out, err, status = with_config(config) { run_cli(%w[runs]) }
+
+      assert_nil status, err
+      lines = out.lines(chomp: true)
+      assert_match(%r{\Aruns \(.*local/runs\): 1 live, 2 ended\z}, lines.first)
+      body = lines.drop(1).reject(&:empty?)
+      assert_match(/\A  running\s+crawl\s+wellcome\s+pid #{Process.pid}\s+.*by loop/, body[0])
+      assert_includes body[0], live
+      assert(body.any? { |line| line.match?(/\A  died\s+crawl\s+ghost/) && line.include?(dead) })
+      assert(body.any? { |line| line.match?(/\A  finished\s+rebuild\s+corpus/) && line.include?("exit 0") })
+    end
+  end
+
+  def test_runs_with_no_cards_says_so_and_creates_nothing
+    with_cards_env do |config, cards|
+      out, _err, status = with_config(config) { run_cli(%w[runs]) }
+      assert_nil status
+      assert_match(/no run cards/, out)
+      refute File.exist?(cards.dir)
+    end
+  end
+
+  def test_runs_show_prints_one_card_in_full_by_id_prefix
+    with_cards_env do |config, cards|
+      id = cards.start!(kind: "rebuild", scope: "corpus", pid: Process.pid, started_by: "owner",
+                        price_seconds: 5400, price_note: "preflight: summed over 3 of 3 stages", log: "/l/r.log")
+
+      out, err, status = with_config(config) { run_cli(["runs", "show", id[0, 24]]) }
+
+      assert_nil status, err
+      assert_match(/^id:\s+#{Regexp.escape(id)}$/, out)
+      assert_match(/^state:\s+running \(recorded running\)$/, out)
+      assert_match(/^price:\s+~1h30m.*preflight: summed over 3 of 3 stages/, out)
+      assert_match(%r{^log:\s+/l/r\.log$}, out)
+      assert_match(/^started by:\s+owner$/, out)
+    end
+  end
+
+  def test_runs_show_refuses_an_unknown_id
+    with_cards_env do |config, _cards|
+      _out, err, status = with_config(config) { run_cli(%w[runs show nothing]) }
+      assert_equal 1, status
+      assert_match(/no run card matches "nothing"/, err)
+    end
+  end
+
+  def test_runs_json_lists_every_card_with_its_read_state
+    with_cards_env do |config, cards|
+      cards.start!(kind: "crawl", scope: "ghost", pid: reaped_pid, started_by: "owner")
+      id = cards.start!(kind: "crawl", scope: "wellcome", pid: Process.pid, started_by: "owner")
+
+      out, err, status = with_config(config) { run_cli(%w[runs --json]) }
+      assert_nil status, err
+      body = JSON.parse(out)
+      assert_equal cards.dir, body["dir"]
+      assert_equal [id, true, "running"], body["runs"].first.values_at("id", "live", "state")
+      assert_equal %w[died running], body["runs"].last.values_at("state", "recorded_state")
+
+      out, = with_config(config) { run_cli(["runs", "show", id, "--json"]) }
+      assert_equal id, JSON.parse(out)["id"]
+    end
+  end
+
   private
+
+  # A pid no process holds (a reaped child's).
+  def reaped_pid
+    pid = Process.spawn(RbConfig.ruby, "-e", "exit 0")
+    Process.wait(pid)
+    pid
+  end
 
   def seed(ledger)
     now = Time.now

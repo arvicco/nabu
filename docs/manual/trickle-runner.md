@@ -165,3 +165,10 @@ delete it whenever you like), `<slug>.stop` only between a stop request
 and the runner's exit. The crawl's own state — the held payloads and
 the crawl ledger in `canonical/<slug>/` — is what makes it resumable;
 the files here are only the runner's.
+
+Each run also keeps a run card in `local/runs/` (kind `crawl`): started,
+heartbeat, finished, the SUMMARY line as its result. `bundle exec
+bin/nabu runs` lists it beside every other long run on the box (live
+first), reading a card whose process is gone without a finish as
+`died`. A runner started by code from before run cards existed has no
+card; it shows up from its next start.
