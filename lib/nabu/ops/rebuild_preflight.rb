@@ -10,6 +10,7 @@ require_relative "../store/rebuild_runs"
 require_relative "../store/lanes"
 require_relative "../catalog_write_lock"
 require_relative "../fetch_lock"
+require_relative "../run_admission"
 require_relative "db_snapshot"
 
 module Nabu
@@ -46,8 +47,12 @@ module Nabu
     #   sync's load, an index refresh, the diet — CatalogWriteLock), a
     #   fetch lock held (a fetching sync or a trickle runner — FetchLock),
     #   or a writer process in the process table (a sync between its
-    #   windows, another rebuild, an index refresh/maintain). Probes are
-    #   non-blocking and release at once; nothing is created.
+    #   windows, another rebuild, an index refresh/maintain) — plus any live
+    #   side-store run card (local/runs/: vectors, lemma shelf, reuse),
+    #   which no lock or process pattern names. Probes are non-blocking and
+    #   release at once; nothing is created. Each writer is classed for the
+    #   overlap table (Nabu::RunAdmission), whose rebuild row decides
+    #   whether it blocks: everything but fetch-only work does.
     #
     # A writer, or a disk shortfall even before headroom, is a BLOCKER:
     # the real run refuses before the drop. Inside the headroom is a
@@ -98,11 +103,19 @@ module Nabu
         def tight? = !available.nil? && !short? && need > available
       end
 
-      # +blocking+: false for a holder that never writes the catalog (a
-      # trickle runner only fetches) — named in the report, never a blocker.
-      Writer = Data.define(:kind, :detail, :blocking) do
-        def initialize(kind:, detail:, blocking: true) = super
+      # +run_class+: the holder's resource class in the overlap table
+      # (Nabu::RunAdmission); +blocking+ is the table's answer for a
+      # rebuild beside it — false only for fetch-only work (a trickle
+      # runner only fetches), which is named in the report, never a blocker.
+      Writer = Data.define(:kind, :detail, :run_class, :blocking) do
+        def initialize(kind:, detail:, run_class: :catalog_writer,
+                       blocking: !RunAdmission.admits_class?(starting: "rebuild", live_class: run_class))
+          super
+        end
       end
+
+      # The process table's writer commands by overlap-table class.
+      PROCESS_CLASSES = { "sync" => :catalog_writer, "rebuild" => :rebuild, "index" => :index_writer }.freeze
 
       Report = Data.define(:forecast, :disk, :writers) do
         def blockers
@@ -123,9 +136,13 @@ module Nabu
       # :replay items). +ledger+: the history ledger, nil on a fresh box.
       # The seams (+free_bytes+, +holders+, +ps_output+) default to the
       # real probes; tests hand in their own.
+      # +live_runs+: the live run cards (RunCards#live) — the writers no
+      # lock or process pattern names (side-store runs) come from them.
       def initialize(db_dir:, catalog_path:, fulltext_path:, canonical_dir:, slugs:, ledger: nil, trickle_dir: nil,
                      free_bytes: method(:df_free_bytes), holders: RebuildPreflight.method(:lsof_holders),
-                     ps_output: -> { GitHooks.ps_output }, own_pids: [Process.pid, Process.ppid])
+                     ps_output: -> { GitHooks.ps_output }, own_pids: [Process.pid, Process.ppid],
+                     live_runs: -> { [] })
+        @live_runs = live_runs
         @db_dir = db_dir
         @catalog_path = catalog_path
         @fulltext_path = fulltext_path
@@ -238,7 +255,20 @@ module Nabu
       # -- the writers ------------------------------------------------------------
 
       def writers
-        write_window + fetch_locks + writer_processes
+        write_window + fetch_locks + writer_processes + card_writers
+      end
+
+      # Live run cards of the classes no probe above can see (side-store
+      # runs: vectors, the lemma shelf, reuse postings), each judged by the
+      # overlap table. Crawl, catalog, index and rebuild cards are already
+      # named by the fetch locks, the write window and the process table.
+      def card_writers
+        @live_runs.call.filter_map do |card|
+          run_class = RunAdmission::CLASSES[card.kind]
+          next unless run_class == :side_store
+
+          Writer.new(kind: "run card", detail: RunAdmission::LiveRun.from_card(card).describe, run_class: run_class)
+        end
       end
 
       def write_window
@@ -281,7 +311,7 @@ module Nabu
       end
 
       def trickle_writer(slug, pid)
-        Writer.new(kind: "trickle crawl", blocking: false,
+        Writer.new(kind: "trickle crawl", run_class: :fetch_only,
                    detail: "#{slug} is being crawled by its trickle runner (pid #{pid}) — it only fetches, never " \
                            "loads, so it does not block; the rebuild loads what is held when it reaches #{slug}, " \
                            "and later arrivals land at that source's next sync")
@@ -307,7 +337,9 @@ module Nabu
           next unless command && pid.to_i.positive? && command.match?(WRITER_COMMAND)
           next if command.match?(DRY_RUN) || @own_pids.include?(pid.to_i)
 
-          Writer.new(kind: "writer process", detail: "pid #{pid}: #{command[0, 100]}")
+          verb = command.match(WRITER_COMMAND).to_s[/(sync|rebuild|index)/, 1]
+          Writer.new(kind: "writer process", detail: "pid #{pid}: #{command[0, 100]}",
+                     run_class: PROCESS_CLASSES.fetch(verb))
         end
       end
 

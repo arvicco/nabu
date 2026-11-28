@@ -243,4 +243,52 @@ class RebuildPreflightTest < Minitest::Test
   def test_a_clear_box_reads_clear
     assert_equal "  verdict: CLEAR — nothing blocks the rebuild", P.render(preflight.report).last
   end
+
+  # -- the overlap table ------------------------------------------------------
+
+  # Each probed writer is classed (catalog writer / index writer / rebuild /
+  # fetch-only) and its blocking answer is the overlap table's — the same
+  # answers the preflight always gave.
+  def test_every_probed_writer_class_blocks_by_the_overlap_table
+    ps = <<~PS
+      101 ruby bin/nabu sync pap
+      104 ruby bin/nabu index maintain
+      105 ruby bin/nabu rebuild
+    PS
+    writers = preflight(ps_text: ps).writers
+    assert_equal %i[catalog_writer index_writer rebuild], writers.map(&:run_class)
+    assert(writers.all?(&:blocking))
+    writers.each do |writer|
+      refute Nabu::RunAdmission.admits_class?(starting: "rebuild", live_class: writer.run_class)
+    end
+  end
+
+  def card(kind, scope, pid: Process.pid)
+    Nabu::RunCards::Card.new(id: "20261120T000000Z-#{kind}-#{scope}-#{pid}", kind: kind, scope: scope, pid: pid,
+                             state: "running", recorded_state: "running", started_at: T0, heartbeat_at: T0,
+                             finished_at: nil, log: nil, price_seconds: nil, price_note: nil, started_by: "owner",
+                             exit_status: nil, result: nil, heartbeat_every: nil, path: "/x")
+  end
+
+  def carded_preflight(cards)
+    P.new(db_dir: @db_dir, catalog_path: catalog, fulltext_path: fulltext, canonical_dir: @canonical,
+          slugs: %w[pap], ledger: @ledger, free_bytes: ->(_dir) { 10_000_000 }, holders: ->(_) { [] },
+          ps_output: -> { "" }, own_pids: [Process.pid], live_runs: -> { cards })
+  end
+
+  # A live side-store run card (vectors, lemma shelf) is a writer no lock
+  # or process pattern names: the table refuses the rebuild beside it.
+  def test_a_live_side_store_run_card_blocks
+    report = carded_preflight([card("embed", "corpus")]).report
+    assert_equal ["run card"], report.writers.map(&:kind)
+    assert report.blocked?
+    assert_match(/an embed of corpus is running \(pid #{Process.pid}, run card /, report.blockers.first)
+  end
+
+  # Crawl, catalog, index and rebuild cards are already seen by the lock and
+  # process probes; the cards add nothing for them (no double count).
+  def test_cards_of_probed_classes_add_no_writer
+    cards = [card("crawl", "ndl"), card("rebuild", "corpus"), card("sync", "pap"), card("index", "pap")]
+    assert_empty carded_preflight(cards).report.writers
+  end
 end

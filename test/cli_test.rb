@@ -3316,8 +3316,62 @@ class CLITest < Minitest::Test
       log = File.read(out[/rebuild log → (\S+)/, 1])
       assert_match(/REFUSED before anything was dropped/, log)
       refute_match(/did NOT complete/, log, "a refusal is not a crash")
+      refute File.exist?(Nabu::RunCards.dir(config.local_dir)), "a refused rebuild writes no run card"
     ensure
       handle&.release
+    end
+  end
+
+  # The full rebuild keeps a run card (local/runs/, kind "rebuild"): its
+  # run log, the preflight's price once a stage is priced, finished exit 0
+  # with the outcome line.
+  def test_rebuild_writes_a_run_card_from_start_to_finish
+    with_rebuild_env do |config|
+      out, _err, status = with_config(config) { run_cli(%w[rebuild]) }
+      assert_nil status
+      cards = Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir)).all
+      assert_equal 1, cards.size
+      card = cards.first
+      assert_equal ["rebuild", "corpus", Process.pid, "finished", 0, "owner"],
+                   [card.kind, card.scope, card.pid, card.state, card.exit_status, card.started_by]
+      assert_equal out[/rebuild log → (\S+)/, 1], card.log
+      assert_nil card.price_seconds, "a first rebuild has no priced stage"
+      assert_match(/\Arebuild COMPLETED/, card.result)
+
+      with_config(config) { run_cli(%w[rebuild]) }
+      second = Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir)).all.find { |c| c.id != card.id }
+      refute_nil second.price_seconds, "the second run carries the preflight's summed price"
+      assert_match(/\Apreflight: summed over \d+ of \d+ stages\z/, second.price_note)
+    end
+  end
+
+  # An unwritable card directory never fails the rebuild: one warning line.
+  def test_an_unwritable_run_card_directory_never_fails_the_rebuild
+    with_rebuild_env do |config|
+      FileUtils.mkdir_p(config.local_dir)
+      File.write(Nabu::RunCards.dir(config.local_dir), "a file where the card directory should be")
+      out, err, status = with_config(config) { run_cli(%w[rebuild]) }
+
+      assert_nil status, err
+      assert_match(/indexed 3 passages/, out)
+      assert_equal 1, err.scan("run card: could not write").size
+    end
+  end
+
+  def test_rebuild_incremental_writes_an_unpriced_run_card
+    with_rebuild_env do |config|
+      with_config(config) { run_cli(%w[rebuild]) }
+      with_config(config) { run_cli(%w[rebuild --incremental --dry-run]) }
+      cards = Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir))
+      first = cards.all
+      assert_equal 1, first.size, "a dry run writes no card"
+
+      _out, err, status = with_config(config) { run_cli(%w[rebuild --incremental]) }
+      assert_nil status, err
+      assert_equal 2, cards.all.size
+      card = cards.all.find { |c| c.id != first.first.id }
+      assert_equal ["rebuild", "finished", 0], [card.kind, card.state, card.exit_status]
+      assert_nil card.price_seconds
     end
   end
 

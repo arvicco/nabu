@@ -68,7 +68,58 @@ class CLISyncRebuildAdmissionTest < Minitest::Test
     end
   end
 
+  # The admission is the overlap table's: a live rebuild RUN CARD
+  # (local/runs/) refuses a sync like the detector does, naming the card.
+  def test_a_sync_refuses_while_a_live_rebuild_card_stands
+    with_sync_env do |config|
+      cards = Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir))
+      cards.start!(kind: "rebuild", scope: "corpus", pid: Process.pid, started_by: "owner")
+
+      _out, err, status = with_config(config) { run_cli(%w[sync corpus --parse-only]) }
+
+      assert_equal 1, status
+      assert_match(/sync refused — a rebuild is running \(pid #{Process.pid}, run card \S+\): a sync now would load/,
+                   err)
+    end
+  end
+
+  # The detector's words stay the refusal's when both see the rebuild.
+  def test_the_detector_s_words_win_when_a_card_also_stands
+    with_sync_env do |config|
+      running_rebuild_row(config)
+      Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir))
+                    .start!(kind: "rebuild", scope: "corpus", pid: Process.pid, started_by: "owner")
+
+      _out, err, status = with_config(config) { run_cli(%w[sync corpus --parse-only]) }
+
+      assert_equal 1, status
+      assert_match(/sync refused — rebuild \(full\) RUNNING since/, err)
+    end
+  end
+
+  # A live crawl card (the trickle) and a dead rebuild card never refuse a
+  # sync: a crawl shares the box, a died card is not live.
+  def test_a_sync_proceeds_beside_a_live_crawl_card_and_a_died_rebuild_card
+    with_sync_env do |config|
+      cards = Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir))
+      cards.start!(kind: "crawl", scope: "corpus", pid: Process.pid, started_by: "owner")
+      cards.start!(kind: "rebuild", scope: "corpus", pid: dead_pid, started_by: "owner")
+
+      out, err, status = with_config(config) { run_cli(%w[sync corpus --parse-only]) }
+
+      assert_nil status, err
+      assert_match(/\+2 added/, out)
+    end
+  end
+
   private
+
+  # A pid no process holds (a reaped child's).
+  def dead_pid
+    pid = Process.spawn(RbConfig.ruby, "-e", "exit 0")
+    Process.wait(pid)
+    pid
+  end
 
   def run_cli(argv)
     status = nil

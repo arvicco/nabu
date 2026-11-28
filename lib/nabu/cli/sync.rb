@@ -861,12 +861,27 @@ module Nabu
       # process table comes through the same injected seam as the rebuild
       # preflight's, so the suite never reads the box's real one. The
       # trickle runner never comes here: it writes canonical/ only.
+      #
+      # The decision is the overlap table's (Nabu::RunAdmission, kind
+      # "sync" — a catalog writer): the detector's finding enters it as a
+      # live rebuild under the detector's own words, beside the live run
+      # cards (local/runs/). Only a rebuild refuses a sync there — crawls
+      # share the box, other catalog writers queue on the write window — so
+      # the outcome and the message are the detector's as before; a live
+      # rebuild CARD refuses the same way should the detector miss it. A
+      # fetching sync's one-fetcher-per-source rule stays the FetchLock's,
+      # per source, at fetch time (never a whole-run refusal here).
       def refuse_sync_during_rebuild!(config)
         reason = running_rebuild(config)
-        return if reason.nil?
+        # The detector's finding first: when it fires, its words are the
+        # refusal's, exactly as before.
+        live = reason ? [Nabu::RunAdmission::LiveRun.new(kind: "rebuild", scope: "corpus", pid: nil, label: reason)] : []
+        live += Nabu::RunCards.new(dir: Nabu::RunCards.dir(config.local_dir)).live
+        verdict = Nabu::RunAdmission.decide(kind: "sync", live: live)
+        return if verdict.admit?
 
-        raise Thor::Error, "sync refused — #{reason}: a sync now would load into the half-built catalog; " \
-                           "re-run it once the rebuild ends"
+        raise Thor::Error, "sync refused — #{verdict.blocker.describe}: a sync now would load into the half-built " \
+                           "catalog; re-run it once the rebuild ends"
       end
 
       def running_rebuild(config)

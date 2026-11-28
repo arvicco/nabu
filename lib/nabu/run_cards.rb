@@ -110,7 +110,7 @@ module Nabu
         STARTERS.include?(started_by)
 
       at = @now.call.utc
-      id = "#{at.strftime('%Y%m%dT%H%M%SZ')}-#{kind}-#{token(scope)}-#{pid}"
+      id = fresh_id("#{at.strftime('%Y%m%dT%H%M%SZ')}-#{kind}-#{token(scope)}-#{pid}")
       write(id, { "id" => id, "kind" => kind, "scope" => scope.to_s, "pid" => pid, "state" => "running",
                   "started_at" => at.iso8601, "heartbeat_at" => at.iso8601, "finished_at" => nil,
                   "log" => log, "price_seconds" => price_seconds&.to_f, "price_note" => price_note,
@@ -172,6 +172,15 @@ module Nabu
 
     def path_for(id) = File.join(@dir, "#{id}.json")
 
+    # +base+, or base-2, base-3… when one process starts two runs of the
+    # same kind and scope inside one second (a card is never overwritten).
+    def fresh_id(base)
+      id = base
+      serial = 1
+      id = "#{base}-#{serial += 1}" while File.exist?(path_for(id))
+      id
+    end
+
     def write(id, data)
       FileUtils.mkdir_p(@dir)
       path = path_for(id)
@@ -221,9 +230,14 @@ module Nabu
     # A card hook that can never fail the run it describes: every gateway
     # error is rescued and reported as ONE line through +warn+ (the run's
     # own log), after which the recorder falls silent. Beats are throttled
-    # to one write per the card's heartbeat_every (every call when none
-    # is declared costs a write, so callers beat only at cheap moments).
+    # to one write per the card's heartbeat_every, or per BEAT_FLOOR when
+    # the card declares none (it then never reads stalled, but its
+    # heartbeat still says when the run last showed signs of life) — so a
+    # caller may beat from a hot progress callback.
     class Recorder
+      # const: the beat-write throttle (seconds) for a card declaring no heartbeat
+      BEAT_FLOOR = 60
+
       def initialize(cards:, warn:)
         @cards = cards
         @warn = warn
@@ -235,7 +249,7 @@ module Nabu
       attr_reader :id
 
       def start!(**fields)
-        @every = fields[:heartbeat_every]
+        @every = fields[:heartbeat_every] || BEAT_FLOOR
         @id = guard { @cards.start!(**fields) }
         @last_beat = @now.call
         @id
@@ -245,7 +259,7 @@ module Nabu
         return if @id.nil?
 
         now = @now.call
-        return if @every && now - @last_beat < @every
+        return if now - @last_beat < @every
 
         @last_beat = now
         guard { @cards.beat!(@id) }
