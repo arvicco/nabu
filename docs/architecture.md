@@ -84,6 +84,8 @@ nabu/
 │   │                            #   mine command through Store::MinedLinks; rebuild never touches it
 │   ├── reuse/<build>/           # (§15, the postings engine): per-scope gram-postings stores — written only
 │   │                            #   by `nabu reuse build` through Store::ReusePostings; rebuild never touches it
+│   ├── runs/                    # (§20, run cards): <id>.json — one card per long run, written only by
+│   │                            #   Ops::RunCards, read by `nabu runs`; never library state
 │   └── trickle/                 # (§19, the trickle runner): <slug>.pid / .log / .stop — a standing crawl's
 │                                #   run-state, written only by Ops::Trickle; never library state
 ├── db/                          # DERIVED — all of it; `nabu rebuild` re-mints every file but vectors
@@ -3270,3 +3272,97 @@ finished / DIED — a dead pid without a SUMMARY line), its held/remaining
 counted from disk by the lanes' offline diagnosis, never the log. The runner only
 crawls: it never loads, never syncs, never touches db/; the loop reads the
 log and the crawl ledger and controls nothing in it.
+
+## 20. Run cards and the overlap table
+
+Long runs — a trickle crawl that lasts days, a rebuild that lasts hours —
+each kept their state in their own place (a pidfile and log, a ledger row,
+the process table). The run card is the one common record, and the overlap
+table is the one statement of which runs may share the box.
+
+**The run card** (`Nabu::Ops::RunCards`, `lib/nabu/ops/run_cards.rb`): one small JSON
+file per run under `local/runs/<id>.json`, the id being
+`<UTC start>-<kind>-<scope>-<pid>`. Fields: `kind` (crawl, sync, load,
+index, maintain, embed, lemma, reuse, rebuild), `scope` (a source slug or
+`corpus`), `pid`, `started_at` / `heartbeat_at` / `finished_at` (UTC ISO
+8601), the recorded `state`, `log` (the run's log path), `price_seconds`
+and `price_note` (what the run announced at start; null = unpriced, said
+plainly), `started_by` (`owner`, or `loop` when the starter sets
+`NABU_RUN_BY=loop`), `exit_status`, `result` (one line), and
+`heartbeat_every` (seconds; null = no heartbeat promised). `RunCards` is the
+only writer (the derivability writer census): whole-file rewrites through
+tmp + rename, every filesystem failure raised as `RunCards::Error`. Runs
+write through `RunCards::Recorder`, which rescues that error, prints one
+line to the run's own log and falls silent — a card can never fail the run
+it describes — and throttles heartbeat writes (to `heartbeat_every`, else
+60 s). Operational state, like `local/trickle/`: never library state, never
+read by a rebuild. Both modules live under `ops/`, outside the derivation
+fingerprint's shared core — nothing in them shapes a derived row, so an
+edit to them dirties no stamp.
+
+A run records only what it knows about itself: `running` at start, then
+`finished` (its exit status saying how) or `stopped` (a requested stop or
+an interrupt). The reader computes the rest at read time — no daemon: a
+`running` card whose pid is gone reads **died**; a `running` card whose pid
+lives but whose declared heartbeat has been silent for
+`RunCards::STALL_FACTOR` (5) intervals reads **stalled**. A card without a
+declared heartbeat never reads stalled. A recycled pid can only make a dead
+run read as running (the `ProcessProbe` conservative error).
+
+Writers today: the trickle runner (kind `crawl`, its SUMMARY line as the
+result, heartbeat on every answered request and during its pauses, declared
+at 120 s or the lane's own pace when slower) and both rebuild flavours
+(kind `rebuild`, scope `corpus`; the full run carries the preflight's summed
+price and its run log, the incremental run is unpriced because the only
+ledger estimate is the full rebuild's; heartbeat on stages and load ticks,
+none declared, since a corpus stage can be silent for hours). A refused
+rebuild writes no card.
+
+**`nabu runs`** (`lib/nabu/cli/runs.rb`) lists the cards — live first, then
+the 20 most recent ended ones (`--all` for every one) — with state, kind,
+scope, pid, start time and age or duration and exit status, starter, id;
+`nabu runs show ID` (an id or a unique prefix) prints one card in full;
+`--json` on both. It reads the cards and probes each pid, nothing more.
+
+**The overlap table** (`Nabu::Ops::RunAdmission`, `lib/nabu/ops/run_admission.rb`).
+Every kind maps to one resource class: crawl → fetch-only; sync, load →
+catalog writer; index, maintain → index writer; embed, lemma, reuse → side
+store (vectors, the lemma shelf, the reuse postings); rebuild → rebuild.
+Starting class (row) against a live run's class (column):
+
+| starting \ live | fetch-only | catalog writer | index writer | side store | rebuild |
+|---|---|---|---|---|---|
+| fetch-only | yes, other source only | yes | yes | yes | yes (named, not blocking) |
+| catalog writer | yes | queue | queue | yes | no |
+| index writer | yes | queue | no | yes | no |
+| side store | yes | yes | yes | one per store | no |
+| rebuild | yes | no | no | no | no |
+
+"Queue" admits: the catalog write window (`CatalogWriteLock`) serializes the
+pair, as before; the table decides and never locks or waits. The verdict is
+admit (with notes) or refuse with one line naming the live run. A live run
+of a kind the table does not know is noted, never judged.
+
+Where it is asked, each start point keeps its own guard's outcome and
+message:
+
+- **sync** — the mid-rebuild refusal (its detector:
+  `Ops::DbSnapshot.rebuild_in_progress`) enters the table as a live rebuild
+  under the detector's own words, ahead of the live cards; only a rebuild
+  refuses a sync, so the outcome is the detector's. A live rebuild card
+  refuses the same way. A fetching sync's one-fetcher-per-source rule stays
+  the `FetchLock`'s, per source, at fetch time.
+- **the rebuild preflight** — each probed writer is classed (the write
+  window and a non-trickle fetch lock: catalog writer; a trickle's fetch
+  lock: fetch-only; a process: sync → catalog writer, rebuild → rebuild,
+  index refresh/maintain → index writer) and blocks by the table's rebuild
+  row — the same answers as before. A live side-store card, which no lock
+  or process pattern can see, is added as a blocking writer.
+- **the trickle start** — after its pidfile and `FetchLock` checks, the
+  table over the live cards (a second crawl of the same source refuses).
+
+Not asked yet: `index refresh` / `index maintain`, `embed` and
+`lemma-enrich`. None of them has a guard of its own against a rebuild or a
+same-class run today, so asking the table there would add refusals where
+the command now proceeds; they are left as they are until that change is
+made deliberately.

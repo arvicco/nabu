@@ -649,6 +649,7 @@ bundle exec bin/nabu sync --all && \
   bundle exec bin/nabu health --remote                        # weekly
 bundle exec rake fixtures:check                               # monthly (optional)
 bundle exec rake ops:drill                                    # restore drill (§9)
+bundle exec bin/nabu runs                                     # what runs on this box (§8c)
 
 # Install / test-fire / remove a job (repeat per label):
 sed -e "s#__NABU_ROOT__#$PWD#g" \
@@ -694,6 +695,15 @@ On this box run them as `bundle exec rake …` (§2).
 | `rake "mail:fetch[EMAIL_ID]"` / `rake "mail:fetch[EMAIL_ID,FILTER]"` | A maintenance task that saves a message's attachments byte-exact into the local intake folder `.docs/inbox/` — for binary deliveries (an archive) that a text-extracting mail reader cannot save. JMAP (RFC 8620/8621): the session, one `Email/get` for the message's attachments, one blob download each; `FILTER` keeps the attachments whose name contains it (case-insensitive). One line per file: name · bytes · sha256. | Network; read-only against the mailbox (no method that changes anything is ever called). Token: `email.download_token` in `local/config/settings.yml` (a Fastmail API token of type JMAP, read-only scope); absent = one line naming the key and file, exit 1; the token is never printed. Names are reduced to a safe basename (no separators, no leading dots); the byte count must match the size JMAP reported; an existing file of the same name is "already present" when its sha256 matches and refused (both shas printed, nothing written) when it differs. Exit 1 on any failure. Design: `Nabu::Ops::MailFetch`. |
 | `rake "bless[<attestation>]"` (alias: `stamps:rebless`) | Rewrite EVERY source's derivation stamp to assert current code — WITHOUT re-deriving. Escape hatch for fingerprint-formula or output-identical code changes, so a multi-hour rebuild isn't triggered by bookkeeping. | **Owner-only, dangerous.** Valid ONLY when the catalog's derived rows already match what current code would produce: right after a verified full rebuild, or after individually re-syncing every source whose output actually changed. Misuse = stamps that lie = silent under-derivation. The attestation argument (`i-verified-current-full-rebuild`) is the claim you must be able to make truthfully; the task refuses anything else. |
 | `rake "stamps:rebless_by_proof[<attestation>,<sample>]"` | Rebless only the DIRTY sources whose code-only drift current code PROVES harmless: a deterministic stratified sample (default 20 per source) re-parsed without writing and byte-compared against the catalog; divergent sources stay dirty, named with the first diverging urn. For no-op refactors (pure moves) that dirty every stamp. | **Owner-only.** Attestation `i-verified-canonical-unchanged-since-stamping`: the proof covers code, not data, and a sample can miss a change aimed at a few documents. Never fetches. See §6 "Derivation stamps read all-dirty after a no-op refactor". |
+
+### 8c. What is running — `nabu runs`
+
+Long runs keep a run card under `local/runs/` (architecture §20): today the
+trickle crawls and both rebuild flavours.
+
+| Command | What / when | Notes |
+|---|---|---|
+| `bin/nabu runs` / `bin/nabu runs show ID` / `--json` | Every run card, live first, then the 20 most recent ended ones (`--all`: every one): state, kind, scope, pid, start and age (live) or duration and exit status (ended), who started it, the card id. `show ID` (an id or a unique prefix) prints one card in full: timestamps, heartbeat, the price announced at start, log path, result line. Reach for it before starting anything long, and whenever a run's fate is in question. | Read-only and quasi-instant: the cards plus a pid probe each. A card still `running` whose process is gone reads `died`; one whose declared heartbeat has gone silent for 5 intervals reads `stalled`. `runs close-stale` is the separate ledger remedy (§11). |
 
 ---
 

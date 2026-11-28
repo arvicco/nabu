@@ -10,6 +10,8 @@ require_relative "../duration_format"
 require_relative "../fetch_lock"
 require_relative "../paced_crawl"
 require_relative "../process_probe"
+require_relative "run_cards"
+require_relative "run_admission"
 
 module Nabu
   module Ops
@@ -56,6 +58,13 @@ module Nabu
     #                transient-failure backoff, STOP + SUMMARY when it ends
     #   <slug>.stop  the stop flag (`trickle:stop`), checked before every
     #                request, consumed on exit
+    #
+    # Beside them the runner keeps a RUN CARD (Ops::RunCards, local/runs/,
+    # kind "crawl"): written at start, its heartbeat stamped after answered
+    # requests and during pauses (throttled to CARD_HEARTBEAT), finished
+    # with the SUMMARY line. The card hook is a RunCards::Recorder, which
+    # can never fail the crawl. Control#start! asks the overlap table
+    # (Ops::RunAdmission) over the live cards after its own checks.
     module Trickle
       class Refused < Nabu::Error; end
 
@@ -74,6 +83,9 @@ module Nabu
       MAX_TRANSIENT = 10
       # const: a progress BEAT line every this many requests inside a slice
       HEARTBEAT_EVERY = 10
+      # const: the run card's heartbeat interval floor (seconds); a lane
+      # paced slower than this declares its own delay instead
+      CARD_HEARTBEAT = 120
       TRANSIENT_HTTP = /\bHTTP 5\d\d\b/
       RATE_LIMITED = /\bHTTP 429\b/
       TRANSIENT_TRANSPORT = Regexp.new(
@@ -133,7 +145,10 @@ module Nabu
         progress = ->(line) { $stdout.print("  #{line}") }
         engines = entry.build_adapter.paced_crawls(File.join(config.canonical_dir, slug), progress: progress)
         paths = Paths.for(local_dir: config.local_dir, slug: slug)
-        runner = Runner.new(slug: slug, engines: engines, paths: paths)
+        # The card's one warning line goes to stderr — appended to the log.
+        card = RunCards::Recorder.new(cards: RunCards.new(dir: RunCards.dir(config.local_dir)),
+                                      warn: ->(line) { warn("#{Time.now.utc.iso8601} #{line}") })
+        runner = Runner.new(slug: slug, engines: engines, paths: paths, card: card)
         %w[TERM INT].each { |signal| trap(signal) { runner.request_stop! } }
         FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) { runner.run! }
       rescue FetchLock::AlreadyHeld, Refused => e
@@ -176,11 +191,16 @@ module Nabu
         # stop flag between them.
         PAUSE_STEP = 1.0
 
-        def initialize(slug:, engines:, paths:, pid: Process.pid, now: NOW, clock: MONOTONIC, sleeper: SLEEP)
+        # +card+: a RunCards::Recorder (nil = no run card — the in-process
+        # tests that do not look at one).
+        def initialize(slug:, engines:, paths:, pid: Process.pid, now: NOW, clock: MONOTONIC, sleeper: SLEEP,
+                       card: nil)
           Trickle.check_lanes!(slug, engines)
           @slug = slug
           @paths = paths
           @pid = pid
+          @card = card
+          @card_heartbeat = [CARD_HEARTBEAT, *engines.values.map { |engine| engine.spec.delay.to_f.ceil }].max
           @now = now
           @clock = clock
           @sleeper = sleeper
@@ -203,6 +223,8 @@ module Nabu
           started = @clock.call
           open_log!
           File.write(@paths.pid, "#{@pid}\n")
+          @card&.start!(kind: "crawl", scope: @slug, pid: @pid, log: @paths.log, started_by: RunCards.started_by,
+                        heartbeat_every: @card_heartbeat)
           @slices = 0
           @state = {}
           finished = false
@@ -235,6 +257,7 @@ module Nabu
           outcome = original.call(id)
           @failures = 0
           beat(lane, outcome)
+          @card&.beat!
           outcome
         end
 
@@ -358,6 +381,7 @@ module Nabu
             step = [left, PAUSE_STEP].min
             @sleeper.call(step)
             left -= step
+            @card&.beat!
           end
         end
 
@@ -367,9 +391,12 @@ module Nabu
           remaining = @state.values.sum(&:last)
           added = @state.sum { |lane, (lane_held, _)| lane_held - @start_held.to_h.fetch(lane, lane_held) }
           elapsed = @clock.call - started
+          summary = "SUMMARY #{@slug}: #{@slices} slice(s), #{format('%+d', added)} held, held #{held}, remaining " \
+                    "#{remaining}, #{format_duration(elapsed)} — #{reason}"
           line("STOP #{@slug}: #{reason}")
-          line("SUMMARY #{@slug}: #{@slices} slice(s), #{format('%+d', added)} held, held #{held}, remaining " \
-               "#{remaining}, #{format_duration(elapsed)} — #{reason}")
+          line(summary)
+          @card&.finish!(state: reason == "stop requested" ? "stopped" : "finished",
+                         exit_status: reason.start_with?("fatal") ? 1 : 0, result: summary)
           Summary.new(slug: @slug, slices: @slices, added: added, held: held, remaining: remaining,
                       stop_reason: reason, elapsed: elapsed)
         ensure
@@ -403,10 +430,14 @@ module Nabu
         POLL = 0.5
         HELD_RE = /held (\d+), remaining (\d+)/
 
+        # +cards+: the run-card reader (RunCards) whose live cards the
+        # overlap table judges at start; nil = none to judge.
         def initialize(paths:, canonical_dir:, alive: ProcessProbe.method(:alive?),
-                       spawner: Trickle.method(:spawn_runner), out: $stdout, sleeper: ->(seconds) { sleep(seconds) })
+                       spawner: Trickle.method(:spawn_runner), out: $stdout, sleeper: ->(seconds) { sleep(seconds) },
+                       cards: nil)
           @paths = paths
           @canonical_dir = canonical_dir
+          @cards = cards
           @alive = alive
           @spawner = spawner
           @out = out
@@ -432,6 +463,7 @@ module Nabu
           end
 
           probe_fetch_lock!
+          admit!
           FileUtils.mkdir_p(@paths.dir)
           FileUtils.rm_f(@paths.stop)
           pid = @spawner.call(slug: slug, log: @paths.log)
@@ -526,6 +558,16 @@ module Nabu
         end
 
         private
+
+        # The overlap table over the live run cards, after the pidfile and
+        # FetchLock checks (which keep their own messages): a crawl shares
+        # the box with everything but another crawl of the same source.
+        def admit!
+          return if @cards.nil?
+
+          verdict = RunAdmission.decide(kind: "crawl", scope: @paths.slug, live: @cards.live)
+          raise Refused, "the overlap table refuses: #{verdict.reason}" unless verdict.admit?
+        end
 
         def probe_fetch_lock!
           FetchLock.hold(canonical_dir: @canonical_dir, slug: @paths.slug) { nil }

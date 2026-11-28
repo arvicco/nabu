@@ -113,8 +113,8 @@ capabilities:
     layers: [canonical, catalog, ledger, instance_config, project_config]
   derivation:
     desc: regenerate and maintain the derived stores — rebuild, index refresh/maintenance, run hygiene
-    surfaces: {cli: [rebuild, index doctor, index refresh, index maintain, runs close-stale]}
-    layers: [canonical, catalog, passages_fts, ledger, project_config, instance_config]
+    surfaces: {cli: [rebuild, index doctor, index refresh, index maintain, runs close-stale, runs list, runs show]}
+    layers: [canonical, catalog, passages_fts, ledger, run_cards, project_config, instance_config]
   integrity:
     desc: health checks, bitrot verification, backups and instance migration
     surfaces: {cli: [health, verify, backup, migrate-local, version]}
@@ -173,6 +173,12 @@ layers:
     cost: log
     command: "appended by every nabu sync / rebuild / health run"
     desc: run history, pins, revisions, probes, stage timings
+  run_cards:
+    home: local/runs/<id>.json
+    producer: tool
+    cost: log
+    command: "written by the trickle runner (rake trickle:start) and nabu rebuild; read by nabu runs"
+    desc: one card per long run — kind, scope, pid, timestamps, state, price, starter, exit status
   project_config:
     home: config/
     producer: curated
