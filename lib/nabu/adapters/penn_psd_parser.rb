@@ -6,7 +6,7 @@ module Nabu
   module Adapters
     # Parser family for Penn Treebank labeled bracketing (.psd) — the
     # historical-corpus lingua franca of the Penn parsed-corpora school
-    # (HeliPaD now; YCOE and native IcePaHC are the planned siblings). A
+    # (HeliPaD, PPCHY, PCMEP and the native IcePaHC; YCOE planned). A
     # standalone, individually tested component adapters compose, with the
     # house parser call shape: #parse(source, urn:, language:, title:,
     # canonical_path:) plus the one family knob, +id_prefix:+ (below).
@@ -125,6 +125,29 @@ module Nabu
     #   - ID-less blocks whose content is CODE leaves only (<P_156>,
     #     <BEGIN_…>) are page/file markers — they mint no passage and keep
     #     their ordinal; an ID-less block with real content still raises.
+    # - :icepahc (the Icelandic Parsed Historical Corpus, release 2024.03 —
+    #   censused over all 61 files, test/fixtures/icepahc/README.md):
+    #   - every file opens with a CorpusSearch "/* … */" comment (the
+    #     release README, verbatim): skipped; a comment anywhere else is
+    #     not censused and stays a stray-atom ParseError;
+    #   - atoms are fused form-lemma, split on the LAST hyphen (the
+    #     :helipad rule); tags are "<word class>-<case>" (N-A, PRO-N,
+    #     ADJS-D): a final -N/-A/-D/-G segment is the case → "morph", the
+    #     rest "pos" (VBDI, NPR, CONJ-1 keep the whole tag as pos);
+    #   - a split word is marked with "$" at the split site ("bíl$" +
+    #     "$inn" → surface "bílinn"); tokens keep the forms verbatim;
+    #   - the forms' entity markup decodes in the token form and the
+    #     surface: <dash/>, <dash>, </dash> → "-", <apostrophe> → "'",
+    #     <slash> → "/" (the release's own tagged view decodes exactly
+    #     these in its form column); the lemma stays verbatim;
+    #   - (LB |-|) is a verse-line break inside quoted poetry: the code
+    #     lane ({"code" => "LB"}), never the surface;
+    #   - IDs are "FILE,PAGE.N" | "FILE,.N" — the :ppche tail rule;
+    #   - an ID-less block (17 in the release: stray punctuation trees and
+    #     four sentences whose ID was lost) mints no passage and keeps its
+    #     ordinal; each is RECORDED on the document metadata as
+    #     "unidentified_trees" ([{sequence, after: <the preceding ID>,
+    #     text}]), never dropped silently and never given an invented ID.
     #
     # +metadata:+ / +license_override:+ pass through to the Document;
     # +annotate:+ (a callable, verbatim ID → Hash) merges adapter-derived
@@ -136,19 +159,22 @@ module Nabu
       # punctuation forms censused in HeliPaD; opening quotes would need a
       # family extension, noted rather than guessed).
       NO_SPACE_BEFORE = /\A[,.;:!?]+\z/
-      CONVENTIONS = %i[helipad ppche].freeze
-      private_constant :EMPTY_CATEGORY, :NO_SPACE_BEFORE
+      CONVENTIONS = %i[helipad ppche icepahc].freeze
+      # The CorpusSearch header comment opening every IcePaHC file.
+      HEADER_COMMENT = %r{\A\s*/\*.*?\*/}m
+      private_constant :EMPTY_CATEGORY, :NO_SPACE_BEFORE, :HEADER_COMMENT
 
       # Same signature family as EpidocParser/ConlluParser/ProielParser#parse.
       def parse(source, urn:, language:, title: nil, canonical_path: nil, id_prefix: nil,
                 conventions: :helipad, metadata: {}, license_override: nil, annotate: nil)
         raise ArgumentError, "unknown conventions #{conventions.inspect}" unless CONVENTIONS.include?(conventions)
 
+        @conventions = conventions
         path = resolve_canonical_path(source, canonical_path)
         blocks = read_blocks(source, path)
         raise ParseError, "#{path}: no tree blocks found" if blocks.empty?
 
-        @conventions = conventions
+        metadata = metadata.merge(unidentified_trees(blocks, path)) if conventions == :icepahc
         @annotate = annotate
         document = Document.new(urn: urn, language: language, title: title, canonical_path: path,
                                 metadata: metadata, license_override: license_override)
@@ -171,12 +197,32 @@ module Nabu
       # NFC once, here, at the adapter boundary.
       def read_blocks(source, path)
         content = source.is_a?(String) ? File.read(source, encoding: Encoding::UTF_8) : source.read
+        content = content.sub(HEADER_COMMENT, "") if @conventions == :icepahc
         PsdReader.new(Normalize.nfc(content), path).blocks
+      end
+
+      # :icepahc — the ID-less blocks, recorded (class notes); {} when none.
+      def unidentified_trees(blocks, path)
+        after = nil
+        trees = []
+        blocks.each_with_index do |block, sequence|
+          next after = block_id(block) if block_id(block)
+
+          sentence = PsdExtraction.new(block, path: path, ordinal: sequence + 1, conventions: @conventions,
+                                              require_id: false).call
+          trees << { "sequence" => sequence, "after" => after, "text" => sentence.text }.compact
+        end
+        trees.empty? ? {} : { "unidentified_trees" => trees }
+      end
+
+      def block_id(block)
+        block.find { |node| node.is_a?(Array) && node.size == 2 && node[0] == "ID" && node[1].is_a?(String) }&.last
       end
 
       def build_document(blocks, document:, path:, id_prefix:)
         blocks.each_with_index do |block, sequence|
           next if @conventions == :ppche && marker_block?(block)
+          next if @conventions == :icepahc && block_id(block).nil?
 
           sentence = PsdExtraction.new(block, path: path, ordinal: sequence + 1, conventions: @conventions).call
           next if sentence.text.empty? # a tree of only CODE markers/empties has no surface
@@ -213,7 +259,7 @@ module Nabu
       # verbatim ID (uniqueness is the conformance suite's check). :ppche
       # IDs are "FILE,PAGE.N" — the tail after the first comma.
       def urn_tail(id, id_prefix)
-        return id.split(",", 2).last.delete_prefix(".") if @conventions == :ppche && id.include?(",")
+        return id.split(",", 2).last.delete_prefix(".") if %i[ppche icepahc].include?(@conventions) && id.include?(",")
 
         prefix = id_prefix && "#{id_prefix}."
         prefix && id.start_with?(prefix) ? id.delete_prefix(prefix) : id
@@ -282,12 +328,20 @@ module Nabu
       # and surface text.
       class PsdExtraction
         EXCL = "%EXCL%"
+        # :icepahc — the split-word marker and the forms' entity markup.
+        SPLIT = "$"
+        ENTITIES = { "<dash/>" => "-", "<dash>" => "-", "</dash>" => "-", "<apostrophe>" => "'",
+                     "<slash>" => "/" }.freeze
+        ENTITY = Regexp.union(ENTITIES.keys)
+        CASE_SUFFIX = /\A(.+)-([NADG])\z/
 
-        def initialize(block, path:, ordinal:, conventions: :helipad)
+        def initialize(block, path:, ordinal:, conventions: :helipad, require_id: true)
           @block = block
           @path = path
           @ordinal = ordinal
           @ppche = conventions == :ppche
+          @icepahc = conventions == :icepahc
+          @require_id = require_id
           @tokens = []
           @text = +""
           @join_next = false
@@ -304,6 +358,7 @@ module Nabu
         def extract_id!
           ids = @block.filter_map { |node| leaf_text(node) if leaf?(node) && node.first == "ID" }
           return ids.first if ids.size == 1
+          return nil if ids.empty? && !@require_id
 
           raise ParseError, "#{@path}: tree block ##{@ordinal} (document order) has #{ids.size} " \
                             "(ID …) nodes; exactly one is required"
@@ -341,8 +396,14 @@ module Nabu
         def add_leaf(label, atom)
           if label == "CODE"
             @tokens << { "code" => atom[/\A<(.*)>\z/, 1] || atom }
+          elsif @icepahc && label == "LB"
+            @tokens << { "code" => "LB" }
           elsif atom.match?(EMPTY_CATEGORY)
             @tokens << { "tag" => label, "empty" => atom }
+          elsif @icepahc
+            token = icepahc_token(label, atom)
+            append_split_surface(token.fetch("form"))
+            @tokens << token
           elsif @ppche
             token = ppche_token(label, atom)
             append_ppche_surface(token.fetch("form"))
@@ -370,6 +431,31 @@ module Nabu
           glue = @join_next || form.start_with?("@")
           @join_next = form.length > 1 && form.end_with?("@")
           surface = form == EXCL ? "!" : form.delete_prefix("@").delete_suffix("@")
+          return if surface.empty?
+
+          @text << " " unless @text.empty? || glue || surface.match?(NO_SPACE_BEFORE)
+          @text << surface
+        end
+
+        # :icepahc — form-lemma on the LAST hyphen (the family split), the
+        # form's entity markup decoded, the tag's final case segment as
+        # morph (class notes).
+        def icepahc_token(label, atom)
+          base = token_hash("", atom)
+          token = { "form" => base.fetch("form").gsub(ENTITY, ENTITIES) }
+          token["lemma"] = base["lemma"] if base.key?("lemma")
+          case_match = CASE_SUFFIX.match(label)
+          token["pos"] = case_match ? case_match[1] : label
+          token["morph"] = case_match[2] if case_match
+          token
+        end
+
+        # "$" split sites rejoin (the :ppche "@" rule with IcePaHC's
+        # marker); a form that is all "$" renders nothing.
+        def append_split_surface(form)
+          glue = @join_next || form.start_with?(SPLIT)
+          @join_next = form.length > 1 && form.end_with?(SPLIT)
+          surface = form.delete_prefix(SPLIT).sub(/\$+\z/, "")
           return if surface.empty?
 
           @text << " " unless @text.empty? || glue || surface.match?(NO_SPACE_BEFORE)
