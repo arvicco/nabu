@@ -392,6 +392,37 @@ class LongRunsTest < Minitest::Test
     ledger&.disconnect
   end
 
+  def ledger_with_load(seconds:, rows:)
+    ledger = Nabu::Store::Ledger.open!(File.join(@tmp, "history.sqlite3"))
+    Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "alpha", stage: "load", seconds: seconds, rows: rows)
+    ledger
+  end
+
+  def test_a_crawl_s_load_price_scales_the_last_run_by_the_payloads_the_crawl_added
+    ledger = ledger_with_load(seconds: 420, rows: 869)
+    price = L.load_price(ledger, slug: "alpha", added: 1982)
+    assert_in_delta 420 * 2851 / 869.0, price.seconds, 0.001
+    assert_equal "ledger: load ~22m58s (last run 7m over 869 rows; scaled for 2,851: those + the 1,982 " \
+                 "payload(s) the crawl added)", price.note
+
+    unscaled = L.load_price(ledger, slug: "alpha")
+    assert_in_delta 420.0, unscaled.seconds, 0.001
+    assert_equal "ledger: load ~7m (last run 7m over 869 rows; not scaled: what was fetched since is not " \
+                 "counted here)", unscaled.note
+  ensure
+    ledger&.disconnect
+  end
+
+  def test_a_load_price_without_a_recorded_row_count_says_it_is_not_scaled
+    ledger = ledger_with_load(seconds: 420, rows: nil)
+    price = L.load_price(ledger, slug: "alpha", added: 1982)
+    assert_in_delta 420.0, price.seconds, 0.001
+    assert_equal "ledger: load ~7m (last run 7m; not scaled: the last run recorded no row count)", price.note
+    refute L.load_price(ledger, slug: "beta", added: 5).priced?, "no ledger row stays unpriced, scaled or not"
+  ensure
+    ledger&.disconnect
+  end
+
   # -- the in-process long commands' card ----------------------------------------
 
   def test_a_command_card_records_this_process_and_ends_once
@@ -823,6 +854,16 @@ class LongRunsTest < Minitest::Test
                  card.result)
   ensure
     ENV[L::PARENT_ENV] = parent
+  end
+
+  def test_a_crawl_s_own_load_is_priced_for_what_the_crawl_added
+    ledger = ledger_with_load(seconds: 420, rows: 869)
+    id = queued_load
+    real_follow_up(load_runner: ->(card:, **) { card.finish!(state: "finished", exit_status: 0, result: "ok") && 0 },
+                   ledger: -> { ledger }, added: 1982).run!(id)
+    card = cards.find(id)
+    assert_in_delta 420 * 2851 / 869.0, card.price_seconds, 0.001
+    assert_match(/scaled for 2,851: those \+ the 1,982 payload\(s\) the crawl added/, card.price_note)
   end
 
   def test_an_unapproved_crawl_leaves_the_queued_card_exactly_as_before

@@ -3388,7 +3388,14 @@ process group) and tracked by its card. `nabu runs start KIND SCOPE` starts:
   stage load) plus `IndexPreflight.plan` (the source's latest index
   stages) — and a source with no load row is "unpriced — the ledger holds
   no load timing for SLUG", said plainly; a forecast fts shadow build stays
-  the refresh's own preflight's to price. Its log sits beside its card
+  the refresh's own preflight's to price. A crawl's own load scales the
+  load stage by its rows: the last run's recorded document count plus the
+  payloads the crawl added (`Eta.for`'s drift scaling — a load priced at
+  the last run's 7m over 869 documents ran 23m over 2,851), the note
+  saying "scaled for N: those + the M payload(s) the crawl added"; a load
+  started by `runs start` counts nothing fetched since and its note says
+  "not scaled" and why (as does a last run that recorded no row count).
+  The index stages stay the latest run's times. Its log sits beside its card
   (`RunCards#log_path`). No heartbeat is declared (a load stage can be
   silent for long); the card beats on every output line. The run closes
   its card (and an approval's entry) on EVERY way out — done, a failing

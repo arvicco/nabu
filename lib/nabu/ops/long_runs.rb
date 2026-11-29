@@ -105,16 +105,33 @@ module Nabu
       # stages (IndexPreflight.plan — the stages an inline sync or the
       # deferred refresh runs). No load row = unpriced, said plainly. A
       # forecast fts shadow build is the refresh's own preflight's to price.
-      def self.load_price(ledger, slug:)
-        load = Nabu::Eta.for(ledger, kind: "sync", scope: slug, stage: "load")
-        return Price.new(seconds: nil, note: "unpriced — the ledger holds no load timing for #{slug}") unless load.real?
+      #
+      # +added+: the payloads a crawl added since (its SUMMARY's +N held).
+      # With it and the last run's recorded document count, the load
+      # stage scales to that count plus +added+ (Eta's drift scaling —
+      # the last run's time over rows that have grown); the note says it
+      # is scaled and from what, or why it is not.
+      def self.load_price(ledger, slug:, added: nil)
+        basis = Nabu::Eta.for(ledger, kind: "sync", scope: slug, stage: "load")
+        return Price.new(seconds: nil, note: "unpriced — the ledger holds no load timing for #{slug}") unless
+          basis.real?
 
+        rows = basis.basis_rows&.positive? && added ? basis.basis_rows + added : nil
+        load = rows ? Nabu::Eta.for(ledger, kind: "sync", scope: slug, stage: "load", rows: rows) : basis
         plan = Nabu::IndexPreflight.plan(ledger, slug: slug)
         index = plan.total.to_f
-        note = "ledger: load #{load.render}"
+        note = "ledger: load #{load.render.delete_suffix(')')}#{scale_note(load, added)})"
         note += " + index ~#{Nabu::Eta.format_seconds(index)} (#{plan.stages.size} stage(s))" if index.positive?
         Price.new(seconds: load.seconds + index, note: note)
       end
+
+      def self.scale_note(load, added)
+        return "; not scaled: the last run recorded no row count" unless load.basis_rows&.positive?
+        return "; not scaled: what was fetched since is not counted here" unless load.scaled_rows
+
+        ": those + the #{Nabu::Eta.commas(added)} payload(s) the crawl added"
+      end
+      private_class_method :scale_note
 
       # A command kind's price from the ledger, by the reader its command
       # already uses: embed — the latest encode stage scaled to +owed+
@@ -504,7 +521,7 @@ module Nabu
 
         def load_price
           ledger = @ledger.call
-          LongRuns.load_price(ledger, slug: @slug)
+          LongRuns.load_price(ledger, slug: @slug, added: @added)
         ensure
           ledger&.disconnect
         end
