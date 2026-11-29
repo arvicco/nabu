@@ -130,6 +130,14 @@ module Nabu
     # hold none (Latin pages of bilingual editions, or Greek type read as
     # Latin noise).
     #
+    # == The second slice (2026-11-29) — ordinary titles
+    #
+    # 1,000 title ids, no work records left: 633 held, 367 without OCR
+    # text → 869 documents / 273,826 page passages held in all, 919 MB
+    # on disk. 45 minutes of fetching: about 2.7 s a title, 0.8 MB a held
+    # title. On these figures the rest of the list is near 17 hours of
+    # fetching and on the order of 12 GB.
+    #
     # == Page language by script (declared)
     #
     # The document's language is the record's claim (see Axes). A PAGE

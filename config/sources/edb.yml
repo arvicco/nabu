@@ -8,7 +8,7 @@ edb:   # 02-sources row 462
   # are the epigraphic error class).
   fuzzy_index: true
   lemma_dictionary_filter: true
-  wired: false   # EXPECTED FIRST SYNC (whole-zip dry parse through the adapter, 2026-11-29):
+  wired: true    # first sync 2026-11-29, exact on the expectation (whole-zip dry parse through the adapter, 2026-11-29):
                  # bin/nabu sync edb — ONE streamed Zenodo GET, 73,795,003 B
                  # (sha256 pinned in the adapter, md5 matches Zenodo's), ~202 MB
                  # canonical unpacked. EXPECT 40,760 docs / 97,861 passages,

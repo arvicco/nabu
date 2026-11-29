@@ -4,7 +4,7 @@ usep:   # 02-sources row 465
   axes: [epigraphy, classical]
   siblings: ["-en"]  # record ids end in accession digits/letters (or -mdn) — never -en
   translations: true  # the -en translation siblings (1,561 records)
-  wired: false   # EXPECTED FIRST SYNC (dry parse of commit e2012c21330a, 2026-11-29):
+  wired: true    # first sync 2026-11-29, exact on the expectation (dry parse of commit e2012c21330a, 2026-11-29):
                  # bin/nabu sync usep — a sparse clone of xml_inscriptions/.
                  # EXPECT 3,993 docs (2,432 transcribed records — 46
                  # metadata-only — + 1,561 English siblings) / 11,205 passages

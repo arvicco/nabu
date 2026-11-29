@@ -49,8 +49,8 @@ latin-romance:
   - wellcome
   - e-rara
 papyri: [papyri-ddbdp]
-latin-inscriptions: [edh, edcs]
-greek-inscriptions: [aio]
+latin-inscriptions: [edh, edcs, edb, irt, usep, ashli]
+greek-inscriptions: [aio, ircyr]
 armenian-inscriptions: [armepic]
 inscriptions-of-italy: [edr]
 celtic: [corph, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource]

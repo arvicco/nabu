@@ -4,7 +4,7 @@ irt:   # 02-sources row 464
   axes: [epigraphy, classical]
   siblings: ["-en", "-it", "-de", "-fr", "-ar"]  # record ids are irt<digits>[a-z]* — never these tails
   translations: true  # the -en/-it/-fr/-de/-ar translation siblings (English on 1,582 records)
-  wired: false   # EXPECTED FIRST SYNC (dry parse of commit 9959aceb3c73, 2026-11-29):
+  wired: true    # first sync 2026-11-29, exact on the expectation (dry parse of commit 9959aceb3c73, 2026-11-29):
                  # bin/nabu sync irt — a sparse clone of
                  # webapps/ROOT/content/xml/epidoc/ only (16 MB of a 1.8 GB
                  # repo). EXPECT 3,285 docs (1,604 records — 15 metadata-only —
