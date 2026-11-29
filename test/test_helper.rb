@@ -37,6 +37,10 @@ Nabu::TestSupport.isolate_git_background_work!
 # writes one) land in a per-process tmp dir, never ~/Library/Logs/nabu.
 require "tmpdir"
 ENV["NABU_LOG_DIR"] = Dir.mktmpdir("nabu-test-run-logs")
+# Who started a run is read from the environment (RunCards.started_by); a
+# suite run from a shell that marks its runs must not inherit the mark —
+# tests that need a starter set it themselves.
+ENV.delete("NABU_RUN_BY")
 Minitest.after_run { FileUtils.rm_rf(ENV.fetch("NABU_LOG_DIR")) }
 
 require "nabu"
