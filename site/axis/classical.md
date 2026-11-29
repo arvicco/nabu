@@ -30,7 +30,7 @@ A source wears every desk it serves — these 39 answer this desk. Holdings are 
 | `digiliblt` | texts | attribution | wired · manual | 372 docs / 459,451 passages |
 | `diorisis` | texts | attribution | wired · manual | 767 docs / 516,505 passages |
 | `dprr` | feature module | nc | wired · manual | nothing held yet |
-| `e-rara` | texts | research_private | wired · manual | 869 docs / 273,826 passages |
+| `e-rara` | texts | research_private | wired · manual | 2,851 docs / 798,687 passages |
 | `first1k-greek` | texts | attribution | wired · auto | 1,154 docs / 260,889 passages |
 | `formulae-open` | texts | attribution | wired · manual | 5,170 docs / 5,287 passages |
 | `glaux` | texts | attribution | wired · manual | 1,421 docs / 968,578 passages |
@@ -57,7 +57,7 @@ A source wears every desk it serves — these 39 answer this desk. Holdings are 
 | `vulgate` | texts | open | wired · manual | 73 docs / 35,809 passages |
 | `wellcome` | texts | open | wired · manual | 4,772 docs / 1,130,632 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 November 2026)</span>: `grc` 150,471 · `lat` 74,275 · `eng` 11,186 · `gmy` 5,890 · `deu` 1,065 · `lab` 787 · `ita` 678 · `grc-Latn` 510 · `fra` 422 · `nld` 80 … and 22 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 November 2026)</span>: `grc` 150,471 · `lat` 76,238 · `eng` 11,186 · `gmy` 5,890 · `deu` 1,077 · `lab` 787 · `ita` 678 · `grc-Latn` 510 · `fra` 423 · `nld` 80 … and 22 more (`nabu axis classical` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 November 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `egy` 3 … and 22 more (`nabu axis classical` lists all).
 

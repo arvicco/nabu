@@ -20,14 +20,14 @@ class JseshSignsTest < Minitest::Test
 
   # --- registry / module shape ---------------------------------------------
 
-  def test_registry_carries_the_module_row_unwired_manual_requiring_unikemet
+  def test_registry_carries_the_module_row_wired_manual_requiring_unikemet
     registry = Nabu::SourceRegistry.load(File.expand_path("../config/sources", __dir__))
     entry = registry["jsesh-signs"]
     refute_nil entry, "jsesh-signs must be registered in config/sources/"
     assert entry.feature_module?
     assert_equal "manual", entry.sync_policy
     assert_equal %w[unikemet], entry.requires
-    refute entry.wired
+    assert entry.wired
   end
 
   def test_manifest_records_the_readme_license_sentence_verbatim

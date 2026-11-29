@@ -230,13 +230,13 @@ class KyprianosTest < Minitest::Test
 
   # --- registry ---------------------------------------------------------------------------
 
-  def test_registry_resolves_kyprianos_unwired_and_manual
+  def test_registry_resolves_kyprianos_wired_and_manual
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["kyprianos"]
     refute_nil entry, "kyprianos must be registered in config/sources/"
     assert_equal Nabu::Adapters::Kyprianos, entry.adapter_class
     assert_equal "manual", entry.sync_policy
-    refute entry.wired, "wired only after the first real sync is verified"
+    assert entry.wired
     assert entry.translations
   end
 

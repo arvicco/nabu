@@ -7,7 +7,7 @@ jsesh-signs:
                    # JSesh-only codes ride that same lane, so without the
                    # sign spine there is no card to extend.
   axes: [egyptian]
-  wired: false   # until the first real fetch lands the pinned file
+  wired: true    # first fetch 2026-11-29: the pinned file landed (sha256 4701c34e…).
   # JSesh's signs_description.xml (github.com/rosmord/jsesh, pinned commit
   # f463cdd6): 6,800 signs by JSesh code — variant-of (2,954), contains
   # (5,017), MdC transliteration values (2,630), tags (14,702), sign notes

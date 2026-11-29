@@ -183,9 +183,9 @@ class PnmTest < Minitest::Test
     assert_equal [1], catalog[:passages].distinct.select_map(:revision)
   end
 
-  def test_registry_row_is_unwired_manual_on_the_egyptian_desk
+  def test_registry_row_is_wired_manual_on_the_egyptian_desk
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))["pnm"]
-    refute entry.wired
+    assert entry.wired
     assert_equal "manual", entry.sync_policy
     assert_includes entry.axes, "egyptian"
   end

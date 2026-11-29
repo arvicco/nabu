@@ -41,7 +41,7 @@ A source wears every desk it serves — these 45 answer this desk. Holdings are 
 | `digiliblt` | texts | attribution | wired · manual | 372 docs / 459,451 passages |
 | `disco` | texts | attribution | wired · manual | 1,215 docs / 4,527 passages |
 | `divinum-officium` | texts | open | wired · manual | 4,003 docs / 26,381 passages |
-| `e-rara` | texts | research_private | wired · manual | 869 docs / 273,826 passages |
+| `e-rara` | texts | research_private | wired · manual | 2,851 docs / 798,687 passages |
 | `formulae-open` | texts | attribution | wired · manual | 5,170 docs / 5,287 passages |
 | `gregobase` | texts | open | wired · manual | 18,422 docs / 20,810 passages |
 | `hab-edoc` | texts | attribution | wired · manual | 1,050 docs / 37,229 passages |
@@ -72,7 +72,7 @@ A source wears every desk it serves — these 45 answer this desk. Holdings are 
 | `wiktionary-osp` | dictionary | attribution | wired · manual | 1,501 entries |
 | `wiktionary-pro` | dictionary | attribution | wired · manual | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 November 2026)</span>: `lat` 203,875 · `cat` 199,652 · `fra` 90,157 · `fro` 9,502 · `oci` 7,530 · `frm` 4,959 · `osp` 2,185 · `roa-opt` 1,682 · `spa` 1,217 · `eng` 747 … and 36 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 November 2026)</span>: `lat` 205,838 · `cat` 199,652 · `fra` 90,158 · `fro` 9,502 · `oci` 7,530 · `frm` 4,959 · `osp` 2,185 · `roa-opt` 1,682 · `spa` 1,217 · `eng` 747 … and 36 more (`nabu axis romance` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 November 2026): `orv` 9 · `ota` 5 · `lzh` 4 · `cop` 3 · `egy` 3 … and 21 more (`nabu axis romance` lists all).
 

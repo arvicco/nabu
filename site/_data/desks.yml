@@ -11,7 +11,7 @@
 - slug: epigraphy
   persona: The Papyrologist-Epigraphist
   blurb: reads what survives on stone, sherd, papyrus and tablet, lacunae and all
-  members: 49
+  members: 50
 - slug: slavic
   persona: The Slavicist
   blurb: Cyril and Methodius to the damaskini, canon to vernacular
@@ -64,7 +64,7 @@
 - slug: egyptian
   persona: The Egyptologist
   blurb: hieroglyphs to Coptic, one language across four millennia of script
-  members: 11
+  members: 12
 - slug: iranian
   persona: The Iranologist
   blurb: the Avesta to the Achaemenid inscriptions, Old Iranian liturgy toward Middle

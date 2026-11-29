@@ -12,12 +12,8 @@ kyprianos:   # 02-sources row 476
                      # follow the edition's lines.
   translations: true  # every text's English translation as a -en sibling,
                       # cut at its own line markers (the elephantine -en mold)
-  wired: false   # until the first real sync is verified (checklist step 6).
-                 # EXPECTED FIRST SYNC (the dry parse of the pinned files,
-                 # 2026-11-29): 1,766 documents — 355 texts (353 with passages,
-                 # 2 editorial-only) / 6,806 passages, 353 -en siblings / 6,622
-                 # English passages, and 1,058 metadata-only catalogue
-                 # manuscripts; 0 errors, 0 skipped, 0 unrecognized.
+  wired: true    # first sync 2026-11-29: 1,766 documents / 13,428 passages (6,806
+                 # original + 6,622 English), 0 errored, 0 skipped — exactly the dry parse.
   # The Kyprianos Database of Ancient Ritual Texts and Objects (Würzburg, the
   # Coptic Magical Papyri project; coptic-magic.phil.uni-wuerzburg.de): the
   # help page's dated CSV exports of 24 July 2026 — Manuscripts (1,172
