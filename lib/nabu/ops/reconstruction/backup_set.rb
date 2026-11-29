@@ -19,11 +19,14 @@ module Nabu
       #     ledger, the mined layers): non-derivable, no upstream;
       #   * db/vectors.sqlite3 — the one time-heavy enrichment living in
       #     db/ (the cost law's documented exception);
-      #   * every paced-rail source's canonical tree — months-class to
+      #   * every paced-crawl source's canonical tree (the rail_paced class,
+      #     or the crawl flag beside any other class) — months-class to
       #     re-crawl politely;
-      #   * every manual-class source's canonical tree — upstream serves it
-      #     only to a human, so re-acquisition costs human hours whatever
-      #     the tree's size;
+      #   * every manual-drop source's canonical tree (the manual class, or
+      #     the manual_drop flag beside any other class — a granted source
+      #     whose asset arrived as a drop has no re-fetch route either) —
+      #     upstream serves it only to a human, so re-acquisition costs
+      #     human hours whatever the tree's size;
       #   * every EXTRA-HUGE source's canonical tree — wired, re-syncable,
       #     but measured at or past the threshold on its last sync
       #     (HUGE_SYNC_SECONDS; --threshold overrides): re-syncing is
@@ -40,7 +43,18 @@ module Nabu
         # sync at/past 30 minutes puts the tree in the backup set.
         HUGE_SYNC_SECONDS = 30 * 60
 
-        Entry = Data.define(:path, :reason, :bytes)
+        # Runner state that must never travel (paths relative to the
+        # local/ entry): a carried crawl pid file makes the receiver's
+        # `trickle start` refuse, a carried stop flag halts its first crawl.
+        # The export leaves them out AND prunes them from an earlier copy.
+        RUNNER_STATE_EXCLUDES = %w[trickle/*.pid trickle/*.stop].freeze
+
+        # excludes: rsync patterns relative to the entry's own directory.
+        Entry = Data.define(:path, :reason, :bytes, :excludes) do
+          def initialize(path:, reason:, bytes:, excludes: [])
+            super
+          end
+        end
         Result = Data.define(:entries, :threshold, :resync_count, :resync_seconds, :resync_unmeasured) do
           def total_bytes = entries.sum { |entry| entry.bytes.to_i }
         end
@@ -90,6 +104,14 @@ module Nabu
         # paths (rsync per entry, so a re-run refreshes in place and an
         # interrupted copy resumes): the restore on the receiving box is
         # one rsync back. Yields each entry's relative path before copying.
+        #
+        # `-a --delete` like the regular backup (Nabu::Backup): a re-export
+        # prunes files the live tree no longer holds — a stale database
+        # side-file left in the copy would be replayed over a newer main
+        # file on the receiver. The source names the entry itself (no
+        # trailing slash), so --delete is scoped to that entry's own copy
+        # and never touches a sibling under dest. --delete-excluded prunes
+        # the runner state an earlier copy may still carry.
         def self.export(result, root:, dest:)
           root = File.expand_path(root)
           result.entries.each do |entry|
@@ -99,9 +121,21 @@ module Nabu
             # rsync --relative's /./ anchor is not (macOS openrsync).
             target = File.join(dest, File.dirname(rel))
             FileUtils.mkdir_p(target)
-            Nabu::Shell.run("rsync", "-a", File.join(root, rel), "#{target}/")
+            Nabu::Shell.run(*rsync_argv(entry, File.join(root, rel), "#{target}/"))
           end
         end
+
+        def self.rsync_argv(entry, source, target)
+          argv = ["rsync", "-a", "--delete"]
+          unless entry.excludes.empty?
+            # Anchored at the transfer root, which holds the entry's own
+            # basename: "/local/trickle/*.pid".
+            argv << "--delete-excluded"
+            entry.excludes.each { |pattern| argv.push("--exclude", "/#{File.basename(source)}/#{pattern}") }
+          end
+          argv.push(source, target)
+        end
+        private_class_method :rsync_argv
 
         def self.human(bytes)
           return "#{bytes} B" if bytes < 1024
@@ -123,7 +157,8 @@ module Nabu
           entries = []
           if Dir.exist?(@local_dir)
             entries << entry(@local_dir, "the instance: rulings, grants, shelves, ledger, mined layers " \
-                                         "(non-derivable)")
+                                         "(non-derivable; crawl pid files and stop flags stay behind)",
+                             excludes: RUNNER_STATE_EXCLUDES)
           end
           if File.exist?(@vectors_path)
             entries << entry(@vectors_path, "semantic vectors — time-heavy enrichment (the cost-law " \
@@ -133,7 +168,7 @@ module Nabu
         end
 
         def rail_entries
-          by_class(:rail_paced).filter_map do |slug|
+          crawl_slugs.filter_map do |slug|
             tree = File.join(@canonical_dir, slug)
             next unless Dir.exist?(tree)
 
@@ -141,12 +176,13 @@ module Nabu
           end
         end
 
-        # Manual-class trees ride the set whatever their size (owner ruling
+        # Manual-drop trees ride the set whatever their size (owner ruling
         # 2026-11-17): "the rest re-synced from source" cannot cover a
         # source upstream serves only to a human — re-acquisition costs
-        # human hours, not compute, so the tree is carried by class.
+        # human hours, not compute, so the tree is carried by class or by
+        # the manual_drop flag beside another class (a granted drop).
         def manual_entries
-          by_class(:manual).filter_map do |slug|
+          (drop_slugs - crawl_slugs).filter_map do |slug|
             tree = File.join(@canonical_dir, slug)
             next unless Dir.exist?(tree)
 
@@ -154,9 +190,19 @@ module Nabu
           end
         end
 
+        # Paced-crawl sources: the rail_paced class, or the crawl flag.
+        def crawl_slugs
+          @crawl_slugs ||= @verdicts.select { |v| v.klass == :rail_paced || v.crawl }.map(&:slug)
+        end
+
+        # Manual-drop sources: the manual class, or the manual_drop flag.
+        def drop_slugs
+          @drop_slugs ||= @verdicts.select { |v| v.klass == :manual || v.manual_drop }.map(&:slug)
+        end
+
         def huge_entries
           wired_slugs = @registry.each_source.select(&:wired).map(&:slug)
-          (wired_slugs - by_class(:rail_paced) - by_class(:manual)).sort.filter_map do |slug|
+          (wired_slugs - crawl_slugs - drop_slugs).sort.filter_map do |slug|
             seconds = Eta.last_sync(@ledger, slug: slug)&.seconds
             next unless seconds && seconds >= @threshold
 
@@ -170,7 +216,7 @@ module Nabu
         # Attic subtrees of sources whose whole tree is not already in the
         # set: the only strictly backup-only bytes a re-syncable source has.
         def attic_entries
-          covered = by_class(:rail_paced) + manual_entries.map { |e| File.basename(e.path) } + huge_slugs
+          covered = crawl_slugs + manual_entries.map { |e| File.basename(e.path) } + huge_slugs
           @verdicts.select(&:attic).map(&:slug).sort.filter_map do |slug|
             next if covered.include?(slug)
 
@@ -198,13 +244,8 @@ module Nabu
           @huge_slugs ||= huge_entries.map { |e| File.basename(e.path) }
         end
 
-        def by_class(klass)
-          @by_class ||= @verdicts.group_by(&:klass).transform_values { |list| list.map(&:slug) }
-          @by_class.fetch(klass, [])
-        end
-
-        def entry(path, reason)
-          Entry.new(path: path, reason: reason, bytes: @sizes ? size_of(path) : nil)
+        def entry(path, reason, excludes: [])
+          Entry.new(path: path, reason: reason, bytes: @sizes ? size_of(path) : nil, excludes: excludes)
         end
 
         def size_of(path)
