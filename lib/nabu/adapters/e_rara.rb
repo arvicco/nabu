@@ -153,9 +153,10 @@ module Nabu
     # letter), no-record (an OAI error answer), no-volumes (a work METS
     # naming none), denied (401/403/410), timeout-stuck. The CLEAN STOP
     # (reduce on trouble): a 429 or 503 ends the slice at once, the title
-    # stays selectable. A wholesale 403 block surfaces as the engine's
-    # upstream-refusing verdict (the held-id re-probe is refused too),
-    # which stops a chained run; the outage breaker drops a run of
+    # stays selectable. A 401/403 is a per-title denial only while the
+    # site still answers its own Identify; when Identify is refused too
+    # (a site-wide block, as seen 2026-11-25) the slice stops clean and
+    # nothing is ledgered; the outage breaker drops a run of
     # OUTAGE_RUN timeouts unledgered. Request starts are spaced DELAY
     # apart across both lanes and both GETs of a title.
     #
@@ -197,6 +198,7 @@ module Nabu
       OUTAGE_RUN = 3
       # const: HTTP semantics — the clean stop (reduce on trouble)
       HALT_STATUSES = [429, 503].freeze
+      BLOCK_STATUSES = [401, 403].freeze
       # const: HTTP semantics — a per-title refusal, ledgered
       DENIED_STATUSES = [401, 403, 410].freeze
       NO_TEXT_STATUS = 404
@@ -584,6 +586,7 @@ module Nabu
       def fetch_work!(workdir, otid)
         response = get(format(RECORD_URL, "mets", otid))
         return halt(response) if HALT_STATUSES.include?(response.status)
+        return blocked(response) if blocked?(response)
         return outcome(:denied, response) if DENIED_STATUSES.include?(response.status) || response.status != 200
 
         body = response.body.to_s
@@ -602,6 +605,7 @@ module Nabu
         text = get(format(TEXT_URL, otid))
         return halt(text) if HALT_STATUSES.include?(text.status)
         return outcome(:empty, text) if text.status == NO_TEXT_STATUS
+        return blocked(text) if blocked?(text)
         return outcome(:denied, text) unless text.status == 200
 
         body = text.body.to_s.b
@@ -609,6 +613,7 @@ module Nabu
 
         record = get(format(RECORD_URL, "mods", otid))
         return halt(record) if HALT_STATUSES.include?(record.status)
+        return blocked(record) if blocked?(record)
         return outcome(:denied, record) unless record.status == 200
         return outcome(:denied, record, ledger_class: "no-record") if oai_error?(record.body.to_s)
 
@@ -629,6 +634,25 @@ module Nabu
         doc = Nokogiri::XML(body)
         doc.remove_namespaces!
         !doc.at_xpath("/OAI-PMH/error").nil? || doc.at_xpath("/OAI-PMH/GetRecord").nil?
+      end
+
+      # A 401/403 on one title is a denial of that title ONLY while the
+      # site still answers its own Identify; when Identify is refused too
+      # the whole site is refusing this client (as on 2026-11-25), and the
+      # slice stops clean with nothing ledgered — a block must never be
+      # written down as thousands of per-title denials.
+      def blocked?(response)
+        return false unless BLOCK_STATUSES.include?(response.status)
+
+        BLOCK_STATUSES.include?(get(IDENTIFY_URL).status)
+      rescue Nabu::FetchError
+        true
+      end
+
+      def blocked(response)
+        Nabu::PacedCrawl::Outcome.halt(reason: "HTTP #{response.status} and Identify refused — the site is " \
+                                               "refusing this client",
+                                       evidence: { http_status: response.status })
       end
 
       def halt(response)

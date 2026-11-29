@@ -290,6 +290,20 @@ module Adapters
       end
     end
 
+    def test_a_site_wide_refusal_stops_clean_and_ledgers_nothing
+      with_canonical do |workdir, _incoming|
+        FileUtils.mv(File.join(workdir, "..", "..", "incoming", "e-rara", E::LIST_NAME), workdir)
+        stub_request(:get, TEXT).to_return(status: 403, body: "<html>403 Forbidden</html>")
+        stub_request(:get, E::IDENTIFY_URL).to_return(status: 403, body: "<html>403 Forbidden</html>")
+        report = quiet(slice: 5).titles_crawl(workdir).slice!
+        assert_empty(report.refused.select { |_klass, count| count.positive? })
+        ledger = File.join(workdir, E::LEDGER_FILE)
+        denied = File.file?(ledger) ? JSON.parse(File.read(ledger)).fetch("denied", []) : []
+        assert_empty denied, "a block is never written down as per-title denials"
+        assert_requested(:get, TEXT, times: 1)
+      end
+    end
+
     def test_an_oai_error_ledgers_no_record_and_stores_nothing
       with_canonical do |workdir, _incoming|
         FileUtils.mv(File.join(workdir, "..", "..", "incoming", "e-rara", E::LIST_NAME), workdir)
