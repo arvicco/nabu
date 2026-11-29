@@ -24,7 +24,12 @@ module Nabu
       #                     and the unmeasured count. Syncs run parallel
       #                     across sources, so the sum is COMPUTE, the
       #                     longest single source the wall-clock floor.
-      #      rail_paced   — the cone math instead: slice time per
+      #      crawls       — every wired source whose adapter DECLARES a
+      #                     PacedCrawl schedule, whatever its class (a
+      #                     granted or manual crawl too — it leaves its
+      #                     class bucket): the cone math instead, the cap
+      #                     the declared slices_per_phase (strictest lane),
+      #                     a suspended schedule named as such: slice time per
       #                     Ops::RailPlan (the newest complete fetch→load
       #                     step), the cone off each lane's persisted
       #                     last_slice (census / remaining ÷ slice size),
@@ -36,8 +41,11 @@ module Nabu
       #   5. enrichments  — the capability registry's enrichment-produced
       #                     layers, each with its command; mined_links
       #                     reads the mined store's per-layer measured
-      #                     seconds, the others any stage_timings kind named
-      #                     by the command's verb.
+      #                     seconds, the others the stage_timings kind named
+      #                     by the command's verb — when that verb is one the
+      #                     ledger records (TIMED_VERBS); any other command
+      #                     writes no timing row, and its line says so
+      #                     instead of an "unmeasured" no run could fill.
       #
       # READ-ONLY by construction: every input is handed in already open
       # (or nil = absent → unmeasured). The backup-critical set — local/
@@ -45,6 +53,11 @@ module Nabu
       # listed, never "planned".
       class Plan
         TIMED_CLASSES = %i[public_stable manual granted restricted].freeze
+
+        # The enrichment verbs whose command records stage_timings rows
+        # under a kind of the same name (Ops::EmbedTimings::KIND for `nabu
+        # embed`). Every other enrichment command writes none.
+        TIMED_VERBS = %w[embed].freeze
 
         Timed = Data.define(:slug, :seconds) do
           def measured? = !seconds.nil?
@@ -57,7 +70,14 @@ module Nabu
           def longest = measured.max_by(&:seconds)
         end
 
-        Rail = Data.define(:slug, :cap, :slice_seconds, :remaining_steps, :full_steps, :steps_per_day) do
+        # cap: the declared slices_per_phase (nil = none declared);
+        # suspended: the schedule's suspension reason, nil when live.
+        Rail = Data.define(:slug, :cap, :slice_seconds, :remaining_steps, :full_steps, :steps_per_day,
+                           :suspended) do
+          def initialize(slug:, cap:, slice_seconds:, remaining_steps:, full_steps:, steps_per_day:, suspended: nil)
+            super
+          end
+
           def remaining_days = days(remaining_steps)
           def full_days = days(full_steps)
           def full_compute_seconds = slice_seconds && full_steps && (full_steps * slice_seconds)
@@ -71,7 +91,12 @@ module Nabu
           def seconds = corpus_seconds + source_seconds
         end
 
-        Enrichment = Data.define(:layer, :command, :seconds, :basis)
+        # timed: false when the command records no ledger timing at all.
+        Enrichment = Data.define(:layer, :command, :seconds, :basis, :timed) do
+          def initialize(layer:, command:, seconds:, basis:, timed: true)
+            super
+          end
+        end
 
         Report = Data.define(:tools, :modules, :classes, :unwired, :rails, :rebuild, :enrichments,
                              :backup, :attic, :local_dir, :local_present)
@@ -123,25 +148,37 @@ module Nabu
 
         def classes
           TIMED_CLASSES.to_h do |klass|
-            slugs = corpus.map(&:slug).select { |slug| @verdicts[slug]&.klass == klass }
+            slugs = corpus.map(&:slug).select { |slug| @verdicts[slug]&.klass == klass } - schedules.keys
             [klass, Bucket.new(klass: klass, sources: slugs.map { |slug| timed(slug) })]
           end
         end
 
         def unwired = entries.select { |entry| entry.source? && !entry.wired }.map(&:slug)
 
+        # { slug => [Schedule, ...] } for every wired corpus source whose
+        # adapter declares a paced-crawl schedule — the rail roster rule,
+        # whatever the source's reconstruction class.
+        def schedules
+          @schedules ||= corpus.each_with_object({}) do |entry, map|
+            declared = PacedCrawl.schedules_of(entry.adapter_class)
+            map[entry.slug] = declared unless declared.empty?
+          rescue Nabu::ValidationError
+            next
+          end
+        end
+
         def rails
-          slugs = corpus.map(&:slug).select { |slug| @verdicts[slug]&.klass == :rail_paced }
-          return [] if slugs.empty?
+          return [] if schedules.empty?
 
           measured = RailPlan.new(registry: @registry, ledger: @ledger).plan.all_sources.to_h do |source|
             [source.slug, source]
           end
-          slugs.map do |slug|
-            source = measured[slug]
+          schedules.map do |slug, declared|
             remaining, full = cone(slug)
-            Rail.new(slug: slug, cap: source&.cap, slice_seconds: source&.slice_seconds,
-                     remaining_steps: remaining, full_steps: full, steps_per_day: cadence(slug))
+            Rail.new(slug: slug, cap: declared.filter_map(&:slices_per_phase).min,
+                     slice_seconds: measured[slug]&.slice_seconds,
+                     remaining_steps: remaining, full_steps: full, steps_per_day: cadence(slug),
+                     suspended: declared.find(&:suspended?)&.suspended)
           end
         end
 
@@ -186,8 +223,9 @@ module Nabu
 
         def enrichments
           @layers.select { |_, layer| layer["producer"] == "enrichment" }.sort.map do |name, layer|
-            seconds, basis = name == "mined_links" ? mined_estimate : verb_estimate(layer["command"].to_s)
-            Enrichment.new(layer: name, command: layer["command"], seconds: seconds, basis: basis)
+            seconds, basis, timed = name == "mined_links" ? mined_estimate : verb_estimate(layer["command"].to_s)
+            Enrichment.new(layer: name, command: layer["command"], seconds: seconds, basis: basis,
+                           timed: timed != false)
           end
         end
 
@@ -201,12 +239,16 @@ module Nabu
 
         # A stage_timings kind named by the command's verb ("nabu embed" →
         # kind "embed"), summed over its governing rows.
+        # [seconds, basis, timed]: timed false when the verb writes no
+        # stage_timings rows at all (not TIMED_VERBS).
         def verb_estimate(command)
           verb = command[/\Anabu ([a-z][a-z-]*)/, 1]
-          rows = verb ? Store::StageTimings.latest_per_stage(@ledger, kind: verb) : []
-          return [nil, nil] if rows.empty?
+          return [nil, "the command records none", false] unless TIMED_VERBS.include?(verb)
 
-          [rows.sum { |row| row[:seconds].to_f }, "stage timings (kind #{verb}, #{rows.size} stages)"]
+          rows = Store::StageTimings.latest_per_stage(@ledger, kind: verb)
+          return [nil, nil, true] if rows.empty?
+
+          [rows.sum { |row| row[:seconds].to_f }, "stage timings (kind #{verb}, #{rows.size} stages)", true]
         end
 
         # [[layer, home]] for every local/ layer no command regenerates: the
@@ -270,13 +312,14 @@ module Nabu
           def rails
             return [] if @report.rails.empty?
 
-            lines = ["   rail_paced     #{@report.rails.size} sources — paced crawls, the cone re-crawls whole " \
-                     "(approximate: measured slice × cone ÷ observed cadence)"]
+            lines = ["   crawls         #{@report.rails.size} sources — paced crawls by declared schedule, any " \
+                     "class; the cone re-crawls whole (approximate: measured slice × cone ÷ observed cadence)"]
             @report.rails.each { |rail| lines << "     #{rail_line(rail)}" }
             lines
           end
 
           def rail_line(rail)
+            return "#{rail.slug}: suspended on the rail (#{rail.suspended})#{cone_note(rail)}" if rail.suspended
             return "#{rail.slug}: cone unknown (no persisted slice) — unmeasured" if rail.full_steps.nil?
 
             cone = "#{rail.slug}: full cone #{rail.full_steps} slice(s) (#{rail.remaining_steps} still to go)"
@@ -288,11 +331,17 @@ module Nabu
                       end
             wall = if rail.full_days
                      "≈#{months(rail.full_days)} wall at the observed #{rail.steps_per_day.round(2)} slices/day " \
-                       "(cap #{rail.cap}/phase)"
+                       "(#{cap(rail)})"
                    else
-                     "cadence unmeasured (cap #{rail.cap}/phase)"
+                     "cadence unmeasured (#{cap(rail)})"
                    end
             "#{cone}; #{compute}; #{wall}"
+          end
+
+          def cap(rail) = rail.cap ? "cap #{rail.cap}/phase" : "no per-phase cap declared"
+
+          def cone_note(rail)
+            rail.full_steps ? " — full cone #{rail.full_steps} slice(s), #{rail.remaining_steps} still to go" : ""
           end
 
           def months(days)
@@ -312,8 +361,8 @@ module Nabu
             lines = ["", "5. enrichments (separate commands, never the rebuild — the cost law)"]
             @report.enrichments.each do |row|
               basis = row.basis ? " (#{row.basis})" : ""
-              lines << format("   %-14<l>s %-32<c>s %<t>s%<b>s", l: row.layer, c: row.command, t: fmt(row.seconds),
-                                                                 b: basis)
+              time = row.timed ? fmt(row.seconds) : "no ledger timing"
+              lines << format("   %-14<l>s %-32<c>s %<t>s%<b>s", l: row.layer, c: row.command, t: time, b: basis)
             end
             lines
           end
@@ -330,13 +379,19 @@ module Nabu
             r = @report
             r.modules.count { |row| !row.measured? } + r.classes.values.sum(&:unmeasured) +
               r.rails.count { |rail| rail.full_compute_seconds.nil? } + (r.rebuild ? 0 : 1) +
-              r.enrichments.count { |row| row.seconds.nil? }
+              r.enrichments.count { |row| row.timed && row.seconds.nil? }
+          end
+
+          def untimed_note
+            count = @report.enrichments.count { |row| !row.timed }
+            count.zero? ? "" : "; #{count} enrichment command(s) record no ledger timing at all"
           end
 
           def headline
             ["", "headline: ~#{fmt(measured_seconds)} of summed measured compute outside the rails (modules, " \
                  "sources, rebuild, enrichments; syncs parallelize across sources, so wall-clock is far " \
-                 "shorter); #{unmeasured_steps} unmeasured step(s) carry no estimate; #{rail_headline}.",
+                 "shorter); #{unmeasured_steps} unmeasured step(s) carry no estimate#{untimed_note}; " \
+                 "#{rail_headline}.",
              "NOT reconstructed by any step — the backup-critical set: local/ " \
              "(rulings, grants, shelves, the ledger) and atticked canonical bytes.", local_line] +
               @report.backup.map { |name, home| format("   %-18<n>s %<h>s", n: name, h: home) } +

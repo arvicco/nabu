@@ -27,6 +27,26 @@ class ReconstructionPlanTest < Minitest::Test
     end
   end
 
+  # A crawl that declares no per-phase cap (the same lane ledger file).
+  class NoCapAdapter
+    LANE = PC::Spec.new(name: "rail", ledger_file: ".rail-crawl.json", classes: { denied: "denied" }, delay: 0,
+                        slice: 10, schedule: PC::Schedule.new(cadence: :per_phase, slices_per_phase: nil,
+                                                              stop_after_zero_slices: 3))
+
+    def paced_crawls(workdir, progress: nil)
+      { "rail" => PC::Engine.new(spec: LANE, dir: workdir, progress: progress, universe: -> { [] },
+                                 held: ->(_) { false }, fetch_one: ->(_) { raise "no network" }) }
+    end
+  end
+
+  # A crawl parked on the rail by its own schedule.
+  class SuspendedAdapter
+    LANE = PC::Spec.new(name: "rail", ledger_file: ".rail-crawl.json", classes: { denied: "denied" }, delay: 0,
+                        slice: 10, schedule: PC::Schedule.new(cadence: :per_phase, slices_per_phase: 3,
+                                                              stop_after_zero_slices: 3,
+                                                              suspended: "upstream asked for a pause"))
+  end
+
   # Not on the rail: no schedule constant.
   class PlainAdapter
     NAME = "plain"
@@ -176,6 +196,60 @@ class ReconstructionPlanTest < Minitest::Test
     assert_nil rail.full_steps
     assert_nil rail.steps_per_day
     assert_match(/unmeasured/, Plan.render(build))
+  end
+
+  # Crawls are priced by their declared schedule, never by class: a granted
+  # or manual source harvested by a paced crawl rides the cone math, and is
+  # not also counted as one sync in its class bucket.
+  def test_a_crawl_hidden_by_its_class_is_priced_as_a_crawl
+    @verdicts = @verdicts.map { |v| v.slug == "rail" ? verdict("rail", :granted) : v }
+    plant_history
+    plant_cone(census: 100, remaining: 40)
+    report = build
+
+    assert_equal ["rail"], report.rails.map(&:slug)
+    assert_equal 10, report.rails.first.full_steps
+    refute_includes report.classes.fetch(:granted).sources.map(&:slug), "rail"
+  end
+
+  def test_the_cap_comes_from_the_declared_schedule
+    assert_equal 3, build.rails.first.cap
+  end
+
+  def test_a_crawl_with_no_cap_renders_honestly
+    @registry = Nabu::SourceRegistry.new([entry("rail", klass: NoCapAdapter)])
+    plant_history
+    plant_cone(census: 100, remaining: 40)
+    out = Plan.render(build)
+
+    assert_match(/no per-phase cap declared/, out)
+    refute_match(%r{cap /phase}, out)
+  end
+
+  def test_a_suspended_crawl_says_so_instead_of_a_cap
+    @registry = Nabu::SourceRegistry.new([entry("rail", klass: SuspendedAdapter)])
+    out = Plan.render(build)
+
+    assert_match(/rail: suspended on the rail \(upstream asked for a pause\)/, out)
+  end
+
+  # Some enrichment commands write no stage-timing row at all: their line
+  # says so, instead of an "unmeasured" no future run could ever fill.
+  def test_an_enrichment_whose_command_records_no_timing_says_so
+    report = build
+    meter = report.enrichments.find { |row| row.layer == "meter_shelf" }
+    vectors = report.enrichments.find { |row| row.layer == "vectors" }
+
+    refute meter.timed
+    assert vectors.timed, "nabu embed records its stage timings (kind embed)"
+    out = Plan.render(report)
+    assert_match(/meter_shelf\s+nabu scan-meter --run\s+no ledger timing \(the command records none\)/, out)
+    assert_match(/vectors\s+nabu embed\s+unmeasured/, out)
+    assert_match(/record no ledger timing/, out)
+  end
+
+  def test_the_timed_verbs_name_the_kinds_the_ledger_records
+    assert_includes Plan::TIMED_VERBS, Nabu::Ops::EmbedTimings::KIND
   end
 
   def test_rebuild_sums_the_governing_row_of_each_stage
