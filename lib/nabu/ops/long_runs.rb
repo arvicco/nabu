@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "English"
 require "time"
 
 require_relative "../errors"
@@ -302,22 +303,46 @@ module Nabu
         end
 
         # The exit status: 0 done (or stopped at its limit), 130 stopped,
-        # the failing step's otherwise.
+        # the failing step's otherwise. The card (and an approval's entry)
+        # closes on EVERY way out: an error no step outcome names — or an
+        # interrupt outside a step's subprocess — still writes the END
+        # line and the finish (stopped 130 for an interrupt, finished 1
+        # otherwise), then propagates.
         def run!
           started = @clock.call
           watcher = @guard && @monitor.call(self)
           state, exit_status, detail = drive
-          elapsed = format_duration(@clock.call - started)
+          close(state, exit_status, detail, started)
+        ensure
+          watcher&.kill
+          if !@closed && $ERROR_INFO
+            state, exit_status, detail = escaped($ERROR_INFO)
+            close(state, exit_status, detail, started)
+          end
+        end
+
+        private
+
+        def close(state, exit_status, detail, started)
+          @closed = true
+          elapsed = format_duration(@clock.call - started.to_f)
           result = "#{@kind} #{@scope} #{detail} (#{elapsed})"
           line("END #{result}")
           @guard&.finish!(ending: state, passages: @processed)
           @card.finish!(state: state, exit_status: exit_status, result: result)
           exit_status
-        ensure
-          watcher&.kill
         end
 
-        private
+        def escaped(error)
+          where = @label ? " during #{@label}" : ""
+          return ["stopped", 130, "interrupted#{where} (#{error.class})"] if error.is_a?(SignalException)
+
+          ["finished", 1, "did NOT complete#{where} (#{error.class}: #{utf8(error.message).lines.first&.chomp})"]
+        end
+
+        # A streamed line as text: Shell.stream yields the pipe's raw
+        # chunks (BINARY), which no UTF-8 literal may be joined to.
+        def utf8(text) = text.to_s.dup.force_encoding(Encoding::UTF_8).scrub("�")
 
         def drive
           steps.each do |label, argv|
@@ -338,6 +363,7 @@ module Nabu
         # nil when the step succeeded; the run's [state, exit, detail] otherwise.
         def step(label, argv)
           line("STEP #{label}: #{argv.drop(1).join(' ')}")
+          @label = label
           @last = nil
           @streamer.call(*argv) do |text|
             @out.print("  #{text}")
@@ -345,18 +371,20 @@ module Nabu
             @card.beat!
             check_limit!
           end
+          @label = nil
           line("DONE #{label}")
           nil
         rescue Nabu::Shell::Error => e
+          @label = nil
           return ["stopped", 0, "stopped at its limit during #{label} — #{@limit}"] if @limit
           return ["stopped", 130, "stopped on request during #{label}"] if @stop
 
           ["finished", e.status || 1,
-           "failed at #{label} (exit #{e.status || '?'}): #{@last || e.message.lines.first&.chomp}"]
+           "failed at #{label} (exit #{e.status || '?'}): #{@last || utf8(e.message).lines.first&.chomp}"]
         end
 
         def take(text)
-          stripped = text.strip
+          stripped = utf8(text).strip
           return if stripped.empty?
 
           @last = stripped
@@ -397,8 +425,14 @@ module Nabu
       # crawl's card stays queued exactly as before. The load runs with
       # the crawl's starter on its card and needs no approval of its own:
       # the ruling grants it.
+      #
+      # +added+: the payloads the crawl added (its SUMMARY's +N held) — the
+      # load's price scales by it (LongRuns.load_price). +streamer+ and
+      # +signals+ are the default load's seams (the suite runs the real
+      # LoadRun over a stand-in command and traps no signal).
       class CrawlFollowUp
-        def initialize(cards:, slug:, deferred:, started_by:, approval_id:, out:, ledger: -> {}, load_runner: nil)
+        def initialize(cards:, slug:, deferred:, started_by:, approval_id:, out:, ledger: -> {}, load_runner: nil,
+                       added: nil, streamer: Nabu::Shell.method(:stream), signals: %w[TERM INT])
           @cards = cards
           @slug = slug
           @deferred = deferred
@@ -407,6 +441,9 @@ module Nabu
           @out = out
           @ledger = ledger
           @load_runner = load_runner || method(:default_load)
+          @added = added
+          @streamer = streamer
+          @signals = signals
         end
 
         def approved? = @started_by == "owner" || !@approval_id.nil?
@@ -474,8 +511,8 @@ module Nabu
 
         def default_load(slug:, deferred:, card:, out:)
           ENV[PARENT_ENV] = card.id
-          run = LoadRun.new(slug: slug, deferred: deferred, card: card, out: out)
-          %w[TERM INT].each { |signal| trap(signal) { run.request_stop! } }
+          run = LoadRun.new(slug: slug, deferred: deferred, card: card, out: out, streamer: @streamer)
+          @signals.each { |signal| trap(signal) { run.request_stop! } }
           run.run!
         end
 

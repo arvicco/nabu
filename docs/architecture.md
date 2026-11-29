@@ -3390,7 +3390,14 @@ process group) and tracked by its card. `nabu runs start KIND SCOPE` starts:
   no load timing for SLUG", said plainly; a forecast fts shadow build stays
   the refresh's own preflight's to price. Its log sits beside its card
   (`RunCards#log_path`). No heartbeat is declared (a load stage can be
-  silent for long); the card beats on every output line.
+  silent for long); the card beats on every output line. The run closes
+  its card (and an approval's entry) on EVERY way out — done, a failing
+  step, a stop, and an error or interrupt no step outcome names (then
+  finished exit 1 "did NOT complete", or stopped exit 130, before the
+  error propagates). A streamed line is read as UTF-8 (scrubbed):
+  `Shell.stream` yields the pipe's raw BINARY chunks, and joining one
+  carrying a non-ASCII byte to the result line's text once crashed the
+  run after its last `DONE`, leaving the card recorded running.
 - `embed corpus`, `lemma LANGUAGE`, `reuse SCOPE`, `maintain corpus` — the
   existing commands (`bin/nabu embed`, `lemma-enrich LANGUAGE`, `reuse
   build SCOPE`, `index maintain`), each the one step of a detached child

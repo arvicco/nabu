@@ -329,6 +329,56 @@ class LongRunsTest < Minitest::Test
     assert_equal "load alpha stopped on request during sync --parse-only (0.0s)", card.finished[:result]
   end
 
+  # A stand-in for the `bin/nabu` steps that keeps the REAL streaming path:
+  # Shell.stream over a ruby subprocess printing the steps' own kind of
+  # line (non-ASCII, as the live refresh's is), exiting +failing+'s status
+  # at that step.
+  def stand_in_streamer(failing: {})
+    lambda do |*argv, &block|
+      label = argv[1] == "sync" ? "parse+load" : "index refresh"
+      script = "puts %(#{label}: alpha — indexed 3 passages (1s)); exit #{failing.fetch(argv[1], 0)}"
+      Nabu::Shell.stream(RbConfig.ruby, "-e", script, &block)
+    end
+  end
+
+  class Guarded
+    attr_reader :ended
+
+    def check = nil
+    def passages = nil
+    def passages_reason(_processed) = nil
+    def finish!(**fields) = @ended = fields
+  end
+
+  def test_a_load_over_really_streamed_non_ascii_output_ends_with_its_result_line
+    run, _calls, card = load_run(streamer: stand_in_streamer)
+    assert_equal 0, run.run!
+    assert_equal ["finished", 0], card.finished.values_at(:state, :exit_status)
+    assert_equal "load alpha done: sync --parse-only + index refresh — last: index refresh: alpha — indexed 3 " \
+                 "passages (1s) (0.0s)", card.finished[:result]
+    assert_equal Encoding::UTF_8, card.finished[:result].encoding
+    assert card.finished[:result].valid_encoding?
+  end
+
+  def test_an_unexpected_error_in_a_step_still_closes_the_card_and_the_approval_entry
+    guard = Guarded.new
+    streamer = ->(*_argv, &_block) { raise IOError, "closed stream" }
+    run = L::LoadRun.new(slug: "alpha", deferred: true, card: card = Recorded.new, out: @out, streamer: streamer,
+                         clock: -> { 0.0 }, now: -> { Time.utc(2026, 11, 29) }, guard: guard, monitor: ->(_) {})
+    assert_raises(IOError) { run.run! }
+    assert_equal ["finished", 1,
+                  "load alpha did NOT complete during sync --parse-only (IOError: closed stream) (0.0s)"],
+                 card.finished.values_at(:state, :exit_status, :result)
+    assert_equal({ ending: "finished", passages: nil }, guard.ended)
+    assert_match(/^2026-11-29T00:00:00Z END load alpha did NOT complete/, @out.string)
+
+    streamer = ->(*_argv, &_block) { raise Interrupt }
+    run, _calls, card = load_run(streamer: streamer)
+    assert_raises(Interrupt) { run.run! }
+    assert_equal ["stopped", 130, "load alpha interrupted during sync --parse-only (Interrupt) (0.0s)"],
+                 card.finished.values_at(:state, :exit_status, :result)
+  end
+
   # -- the load price ------------------------------------------------------------
 
   def test_the_load_price_reads_the_sync_forecasts_ledger_rows
@@ -744,6 +794,35 @@ class LongRunsTest < Minitest::Test
     assert_equal :held, follow_up.run!(id)
     assert_match(/\Aheld: a rebuild is running/, cards.find(id).note)
     assert_empty @loaded
+  end
+
+  # The crawl's own load as it runs live: the default load runner (the real
+  # LoadRun) over the REAL streamed output, only the command stood in.
+  def real_follow_up(**seams)
+    L::CrawlFollowUp.new(cards: cards, slug: "alpha", deferred: true, started_by: "owner", approval_id: nil,
+                         out: @out, signals: [], **seams)
+  end
+
+  def test_a_crawl_s_own_load_closes_its_card_on_success_and_on_a_failing_step
+    parent = ENV.fetch(L::PARENT_ENV, nil)
+    id = queued_load
+    assert_equal :loaded, real_follow_up(streamer: stand_in_streamer).run!(id)
+    card = cards.find(id)
+    assert_equal ["finished", 0], [card.state, card.exit_status]
+    assert_match(/\Aload alpha done: sync --parse-only \+ index refresh — last: index refresh: alpha — indexed 3 /,
+                 card.result)
+    refute_nil card.finished_at
+    assert_match(/DONE index refresh\n.*END load alpha done/, File.read(cards.log_path(id)))
+    assert_match(/LOADED alpha \(run card #{id}\): exit 0 — load alpha done/, @out.string)
+
+    failing = queued_load
+    real_follow_up(streamer: stand_in_streamer(failing: { "index" => 2 })).run!(failing)
+    card = cards.find(failing)
+    assert_equal ["finished", 2], [card.state, card.exit_status]
+    assert_match(/\Aload alpha failed at index refresh \(exit 2\): index refresh: alpha — indexed 3 passages/,
+                 card.result)
+  ensure
+    ENV[L::PARENT_ENV] = parent
   end
 
   def test_an_unapproved_crawl_leaves_the_queued_card_exactly_as_before
