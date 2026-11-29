@@ -1,0 +1,32 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Four byte-identical whole records from github.com/IRT2021/IRT-EFES at
+# commit 9959aceb3c73a91de7ef4fdad72bcfcb65621e21 (retrieved 2026-11-29).
+# blob_sha = the git blob sha of each file at that commit; url = the
+# commit-pinned raw path.
+source: irt
+adapter_test:
+retrieved: '2026-11-29'
+commit: 9959aceb3c73a91de7ef4fdad72bcfcb65621e21
+files:
+- path: webapps/ROOT/content/xml/epidoc/IRT0015.xml
+  url: https://raw.githubusercontent.com/IRT2021/IRT-EFES/9959aceb3c73a91de7ef4fdad72bcfcb65621e21/webapps/ROOT/content/xml/epidoc/IRT0015.xml
+  blob_sha: c0e629244e05d0426418b0d7505fa14373a352f3
+  whole: true
+  trim: none (the rejected edition-less stub)
+- path: webapps/ROOT/content/xml/epidoc/IRT0294.xml
+  url: https://raw.githubusercontent.com/IRT2021/IRT-EFES/9959aceb3c73a91de7ef4fdad72bcfcb65621e21/webapps/ROOT/content/xml/epidoc/IRT0294.xml
+  blob_sha: 24fb8c87008ff38fe2e1eb58a5f544fc938ceff4
+  whole: true
+  trim: none (Latin + Neo-Punic textparts)
+- path: webapps/ROOT/content/xml/epidoc/IRT1002.xml
+  url: https://raw.githubusercontent.com/IRT2021/IRT-EFES/9959aceb3c73a91de7ef4fdad72bcfcb65621e21/webapps/ROOT/content/xml/epidoc/IRT1002.xml
+  blob_sha: 6793c8bf7c890f75d887d8f665aae8145e563be3
+  whole: true
+  trim: none (Latino-Punic, xpu-Latn)
+- path: webapps/ROOT/content/xml/epidoc/IRT1620.xml
+  url: https://raw.githubusercontent.com/IRT2021/IRT-EFES/9959aceb3c73a91de7ef4fdad72bcfcb65621e21/webapps/ROOT/content/xml/epidoc/IRT1620.xml
+  blob_sha: bac8240acfb5e4d49806eae75a78b77cecf5ad57
+  whole: true
+  trim: none (a papyri.info Bu Njem ostrakon)

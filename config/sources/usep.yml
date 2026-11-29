@@ -1,0 +1,24 @@
+usep:   # 02-sources row 465
+  adapter: Nabu::Adapters::Usep
+  adopted: "2026-11-29"
+  axes: [epigraphy, classical]
+  siblings: ["-en"]  # record ids end in accession digits/letters (or -mdn) — never -en
+  translations: true  # the -en translation siblings (1,561 records)
+  wired: false   # EXPECTED FIRST SYNC (dry parse of commit e2012c21330a, 2026-11-29):
+                 # bin/nabu sync usep — a sparse clone of xml_inscriptions/.
+                 # EXPECT 3,993 docs (2,432 transcribed records — 46
+                 # metadata-only — + 1,561 English siblings) / 11,205 passages
+                 # (9,570 edition lines + 1,635 translation paragraphs), 0
+                 # errored, 1,008 skipped by rule (445 metadata_only/ + 563
+                 # bib_only/), 0 unrecognized. Eyeball nabu show
+                 # urn:nabu:usep:auct.ny.ny.priv.l.02.12.1 and
+                 # urn:nabu:usep:ny.ny.mma.g.74.51.2314 (Cypriot syllabary),
+                 # probe nabu search "Hic humatus est", then flip.
+  # USEP — the U.S. Epigraphy Project (Brown University Library;
+  # Brown-University-Library/usep-data): Greek, Latin, Etruscan,
+  # Phoenician, Aramaic inscriptions in US collections. Line passages;
+  # origin date + Pleiades place, USEP taxonomy facets (genre/object/
+  # material/execution), TM concordance edges (producer usep). Licence: the
+  # site's CC BY-NC-SA 4.0 → nc; 11 Columbia records state CC BY 3.0
+  # in-file → per-document override attribution.
+  sync_policy: manual

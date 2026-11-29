@@ -858,6 +858,137 @@ sources:
       "dedicatory.offering": dedicatory/votive   # 32
       "honorific": honorific                     # 32
       "magic": magic                             # 27
+  usep:               # USEP's msItem/@class — Brown's shared taxonomy with iip (the same vocabulary,
+    #                   include_taxonomies.xml); counts = the census pin, 2,432 transcribed records
+    facet: genre
+    map:
+      "funerary.epitaph": funerary/epitaph       # 1,467 — the iip fold
+      "funerary": funerary                       # 15
+      "funerary.other": funerary                 # 49 — funerary but not an epitaph (urn labels, tomb dedications)
+      "dedicatory": dedicatory                   # 184
+      "dedicatory.ex-voto": dedicatory/votive    # 11
+      "label": mark/label                        # 375 — the iip fold
+      "honorific": honorific                     # 41
+      "honorific.acclamation": honorific         # 7 — the edh acclamation fold
+      "magic": magic                             # 19
+      "magic.defixio": magic/curse               # 3
+      "building": building                       # 14
+      "list": administrative/list                # 9
+      "legal": legal                             # 3
+      "verse": literary/poetry                   # 9 — metrical inscriptions (the iip fold)
+      "place_marker": boundary                   # 2 — the iip place_marker.boundary fold
+      "stamp": mark/stamp                        # 1
+      "graffito": mark/graffito                  # 1
+      "document": unknown                        # 19 — says nothing more than "a document" (the iip fold)
+      "text_unknown": unknown                    # 116 — upstream's own cannot-determine
+      "text_other": unknown                      # 104 — upstream's other-bucket (the iip fold)
+  ircyr:              # IRCyr's title rs[@type="textType"] terms (EFES/InsLib vocabulary, joined "; " at
+    #                   parse time); counts = records at the census pin, case-folded (2,360 records)
+    facet: genre
+    map:
+      "funerary": funerary                       # 931
+      "dedication": dedicatory                   # 164
+      "building": building                       # 129
+      "restoration": building                    # 6 — "Building inscription for the restoration of…"
+      "honours": honorific                       # 110
+      "acclamation": honorific                   # 32 — the edh fold
+      "list": administrative/list                # 88
+      "account": administrative/account          # 1
+      "boundary": boundary                       # 36
+      "milestone": boundary/milestone            # 28
+      "caption": mark/label                      # 33 — the caption naming an image (Bildbeischrift)
+      "label": mark/label                        # 2
+      "seat inscription": mark/ownership         # 3 — the edh fold
+      "place": mark/ownership                    # 3 — reserved-place marks (the aio Topos fold)
+      "presence": mark/graffito                  # 25 — "X was here" presence inscriptions
+      "visitor": mark/graffito                   # 7 — visitors' records scratched at a site
+      "mason's mark": mark/maker                 # 4
+      "sculptor's mark": mark/maker              # 1
+      "signature": mark/maker                    # 2 — an artist's or carver's signature
+      "brick-stamp": mark/stamp                  # 1
+      "weight": mark/label                       # 3 — the iip label.weight fold
+      "monogram": mark                           # 2
+      "decree": legal/law                        # 22 — the house decree fold
+      "edict": legal/law                         # 5
+      "rescripts": legal/law                     # 1 — imperial rescripts are law
+      "regulations": ritual                      # 2 — "Regulations for the cult of Isis": sacred law, how the cult is run
+      "sacred law": ritual                       # 1 — the aio cult-regulation fold
+      "letter": letter                           # 2
+      "invocation": hymn-prayer                  # 25 — the iip fold
+      "prayer": hymn-prayer/prayer               # 8
+      "curse": magic/curse                       # 3
+      "imprecation": magic/curse                 # 1
+      "oracle": divination/oracle                # 1
+      "verse": literary/poetry                   # 1
+      "riddle": literary/wisdom/riddle           # 1
+      "maxim": literary/wisdom                   # 1
+      "record": administrative                   # 31 — "Informal (dated) record"
+      "document": unknown                        # 5 — says nothing more than "a document" (the iip fold)
+      "official": unknown                        # 4 — "Fragmentary official document": no more said
+      "commemoration": funerary                  # 1 — "funerary inscription or commemoration"
+      "genealogy": funerary                      # 1 — "Funerary genealogy, Tomb S.4"
+      "legend": mark/seal                        # 1 — "Seal legend"
+    deliberate:
+      "name": "a personal name standing alone — a naming element, not a genre (the edh 'Name' precedent; 448)"
+      "ephebic": "the ephebic institution the names belong to — a context beside 'name'/'list', not a genre (411)"
+      "imperial": "the emperor as subject — a context beside its own genre label (110)"
+      "titulature": "an emperor's titles standing alone — the edh 'Titel' precedent, not a genre (48)"
+      "date": "a date formula standing alone — the edh 'Jahreszahl' precedent, not a genre (36)"
+      "christian": "a cult context, not a genre — the edcs 'inscriptiones christianae' precedent (61)"
+      "jewish": "a cult context, not a genre (10)"
+      "military": "the soldier as subject ('Military funerary inscription') — beside its own genre (28)"
+      "gladiator": "the gladiator as subject — beside its own genre label (2)"
+      "association": "the association as author ('Decree by an association…') — beside its own genre (1)"
+      "numbers": "numerals standing alone — not a genre (1)"
+  irt:                # IRT's title rs[@type="textType"] terms (the same EFES/InsLib vocabulary as
+    #                   ircyr); counts = records at the census pin, case-folded (1,604 records)
+    facet: genre
+    map:
+      "funerary": funerary                       # 410
+      "dedication": dedicatory                   # 364
+      "votive": dedicatory/votive                # 11
+      "donation": dedicatory                     # 4 — "Donation by M. Fuluius Saturninus"
+      "benefaction": building                    # 1 — "Testamentary benefaction": a public work given
+      "honours": honorific                       # 187
+      "acclamation": honorific                   # 11 — the edh fold
+      "greeting": honorific                      # 3 — "Acclamation of greeting"
+      "building": building                       # 95
+      "milestone": boundary/milestone            # 62
+      "boundary": boundary                       # 3
+      "letter": letter                           # 48 — the Bu Njem ostraka letters
+      "report": administrative                   # 72 — the Bu Njem daily military reports
+      "list": administrative/list                # 8
+      "mason's mark": mark/maker                 # 41
+      "mason's marks": mark/maker                # 2
+      "quarry-mark": mark/maker                  # 15
+      "sculptor's signature": mark/maker         # 2
+      "brickstamp": mark/stamp                   # 10
+      "stamp": mark/stamp                        # 1
+      "water-pipe stamp": mark/stamp             # 1
+      "seat inscription": mark/ownership         # 10 — the edh fold
+      "place": mark/ownership                    # 1 — a reserved-place mark (the aio Topos fold)
+      "label": mark/label                        # 1
+      "title": mark/label                        # 9 — "Title for image of Concordia": the label naming a statue
+      "weight": mark/label                       # 1 — the iip label.weight fold
+      "monogram": mark                           # 1
+      "verse": literary/poetry                   # 7
+      "invocation": hymn-prayer                  # 4 — the iip fold
+      "apotropaic": magic                        # 1 — "Apotropaic acclamation"
+      "decree": legal/law                        # 1
+      "authorisation": legal                     # 1 — "Authorisation by Fulvius Plautianus"
+      "game": mark                               # 1 — an ostrakon game board/score
+      "gameboard": mark                          # 1 — a gaming board cut in the stone
+      "fragment": unknown                        # 6 — "Fragment": no genre claimed
+    deliberate:
+      "christian": "a cult context, not a genre — the edcs 'inscriptiones christianae' precedent (223)"
+      "jewish": "a cult context, not a genre (1)"
+      "military": "the soldier as subject (military funerary inscriptions, military reports) — beside its own genre (73)"
+      "name": "a personal name standing alone — the edh 'Name' precedent (18)"
+      "testamentary": "made under a will — the manner of a dedication or benefaction, beside its own genre (17)"
+      "posthumous": "a dedication made after death — beside its own genre (5)"
+      "imperial titulature": "an emperor's titles standing alone — the edh 'Titel' precedent (8)"
+      "libyan": "the Libyan script/language named, not a genre (2)"
+      "numeral": "a numeral standing alone — not a genre (1)"
   isicily:
     facet: genre
     map:

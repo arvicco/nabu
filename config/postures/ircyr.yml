@@ -1,0 +1,16 @@
+sources:
+  ircyr:
+    # kind: machine-postured — the ircyr textType fold in kind_map.yml
+    # (facet genre).
+    lect: {posture: dates, note: "grc (2,121 records) and lat (237) by the edition's or the line's
+        own xml:lang — bilingual stones keep each language per line; staged by date like every
+        Greek/Latin epigraphic source; 2 language-less editions stay und"}
+    dating: {posture: dated, note: "origDate notBefore/notAfter (or @when, atLeast/atMost) on
+        2,339 of 2,360 records, enveloped across the 16 multi-date records; the editor's prose
+        (Second century CE, Probably Augustan) rides raw — :structured lane"}
+    places: {posture: linked, note: "the ancient findspot by name with its Society for Libyan
+        Studies gazetteer URL (every record; not a held gazetteer — verbatim), the modern findspot's
+        GeoNames ref on 2,211 records (lifted to geonames:), region Cyrenaica and country Libya
+        beside"}
+    script: {posture: implied, note: "Greek in the Greek alphabet, Latin in the Latin alphabet,
+        as edited (no transliteration layers)"}

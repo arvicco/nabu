@@ -1,0 +1,22 @@
+ashli:   # 02-sources row 466
+  adapter: Nabu::Adapters::Ashli
+  adopted: "2026-11-29"
+  axes: [epigraphy, classical]
+  siblings: ["-en"]  # record ids are an_<accession> — never -en
+  translations: true  # the -en translation siblings (461 records)
+  wired: false   # EXPECTED FIRST SYNC (dry parse of the pinned AshLI.zip, sha256
+                 # 993982df…fe2a, 2026-11-29): bin/nabu sync ashli — one 1.8 MB
+                 # Zenodo download. EXPECT 931 docs (470 records + 461 English
+                 # siblings) / 2,042 passages (1,565 edition lines + 477
+                 # translation paragraphs), 0 errored, 472 skipped by rule (the
+                 # zip's __MACOSX forks + .DS_Store), 0 unrecognized. Eyeball
+                 # nabu show urn:nabu:ashli:an_1872_1489 (the AD 123
+                 # brickstamp) and urn:nabu:ashli:an_1960_1118-en, probe nabu
+                 # search "Doliare ex figlinis", then flip.
+  # AshLI — the Latin inscriptions of the Ashmolean Museum, Oxford, edited
+  # with translations by Alison E. Cooley (University of Warwick); Zenodo
+  # 10.5281/zenodo.3634973 (cc-by-4.0 → attribution). Line passages;
+  # origDate bounds, origin + findspot Pleiades ids, EAGLE object/material
+  # facets, TM concordance edges (producer ashli). Zenodo records are
+  # immutable → pinned, manual.
+  sync_policy: manual

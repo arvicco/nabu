@@ -1,0 +1,26 @@
+ircyr:   # 02-sources row 463
+  adapter: Nabu::Adapters::Ircyr
+  adopted: "2026-11-29"
+  axes: [epigraphy, classical]
+  siblings: ["-en", "-it", "-de", "-fr", "-ar"]  # record ids are <series>.<n>[a-z]* — never these tails
+  translations: true  # the -en/-it/-de/-fr/-ar translation siblings (English on 2,355 records)
+  wired: false   # EXPECTED FIRST SYNC (dry parse of commit 52f22b8e7e35, 2026-11-29):
+                 # bin/nabu sync ircyr — a sparse clone of
+                 # webapps/ROOT/content/xml/epidoc/ only (the records, not the
+                 # 182 MB EFES application). EXPECT 5,342 docs (2,360 records —
+                 # 6 metadata-only — + 2,982 translation siblings: eng 2,355 ·
+                 # ita 418 · deu 145 · ara 33 · fra 31) / 15,209 passages
+                 # (11,476 edition lines + 3,733 translation paragraphs), 0
+                 # errored, 0 skipped. Eyeball nabu show urn:nabu:ircyr:a.68
+                 # (the bilingual Nero boundary marker, la + grc) and
+                 # urn:nabu:ircyr:a.68-en, probe nabu search "Claudi Caesaris",
+                 # then flip.
+  # IRCyr2020 — the Greek and Latin inscriptions of Roman Cyrenaica (Joyce
+  # Reynolds, Charlotte Roueché, Gabriel Bodard et al.; King's Digital Lab,
+  # kingsdigitallab/ircyr-efes; ircyr2020.inslib.kcl.ac.uk). One EpiDoc
+  # record per inscription; line passages; origDate envelope, SLS-gazetteer
+  # findspot + GeoNames, textType genre, EDH/EDCS/PHI/TM concordance edges
+  # (producer ircyr). Licence: each record's in-file CC BY 2.0 UK →
+  # attribution; 249 records with an empty <availability> take the site's
+  # CC BY-NC-SA 4.0 as a per-document override.
+  sync_policy: manual

@@ -1,0 +1,17 @@
+sources:
+  irt:
+    # kind: machine-postured — the irt textType fold in kind_map.yml
+    # (facet genre).
+    lect: {posture: dates, note: "lat (1,438 records), grc (96), xpu-Latn (69 — Latino-Punic) by
+        the edition's or the line's own xml:lang; Neo-Punic textparts tagged xpu (33 lines);
+        Latin and Greek staged by date, Punic on the bare xpu anchor (no stages); 1
+        language-less edition stays und"}
+    dating: {posture: dated, note: "origDate notBefore/notAfter or @when on 1,580 of 1,604
+        records (the envelope over multi-date records); the editor's prose rides raw —
+        :structured lane"}
+    places: {posture: named, note: "the ancient findspot by name (Lepcis Magna, Sabratha, Oea,
+        Bu Njem …) with its Society for Libyan Studies gazetteer URL verbatim (not a held
+        gazetteer); only the 151 papyri.info ostraka carry Pleiades + GeoNames ids (lifted)"}
+    script: {posture: mixed, note: "Latin and Greek alphabets per line; Punic is held in the
+        editors' Latin-letter transliteration (Neo-Punic textparts tagged bare xpu) or in its own
+        Latin-alphabet writing (Latino-Punic, xpu-Latn) — no Punic-script characters"}

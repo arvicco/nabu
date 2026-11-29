@@ -1,0 +1,14 @@
+sources:
+  ashli:
+    kind: {posture: unclassified, note: "the records carry no genre field — titles name the object
+        (Brickstamp, Terra sigillata dish, Epitaph of …) and the object_type facet holds EAGLE
+        object terms; a title-head fold would be a curation of prose, never upstream's typed
+        claim"}
+    lect: {posture: dates, note: "lat on all 470 records (the edition's xml:lang='Latn' read as
+        Latin — a script code in the language slot), two Greek textparts grc; staged by date"}
+    dating: {posture: dated, note: "origDate notBefore/notAfter (or the -custom ISO twins) on
+        468 of 470 records; the editor's prose with its evidence rides raw — :structured lane"}
+    places: {posture: linked, note: "the origPlace placeName (place of origin or manufacture)
+        with its Pleiades id on 306 of 375 named records (lifted); the provenance findspot rides
+        beside as findspot / findspot_pleiades"}
+    script: {posture: implied, note: "Latin alphabet throughout (two Greek-alphabet textparts)"}
