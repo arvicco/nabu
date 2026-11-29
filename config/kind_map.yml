@@ -824,6 +824,64 @@ sources:
       "vertical format": "physical layout, not a genre"      # 176
       "horizontal format": "physical layout, not a genre"    # 88
       "polytheistic Egyptian": "cult context, not a genre"   # 196
+  aes:                # the ORAEC record's TLA object type (objecttype labels, the text-bearing object),
+    #                   pipe-joined at parse time when a text names two. Counts = texts, the census of
+    #                   all 13,026 ORAEC records 2026-11-29. An object type is a genre claim only where
+    #                   the object has one purpose (tomb, false door, coffin, execration figure); the
+    #                   writing media and building parts carry any genre and fold to nothing.
+    facet: object_type
+    map:
+      "Grab": funerary                           # 1,915 — the tomb itself as the text's carrier
+      "Scheintür": funerary                      # 1,272 — the false door, the tomb's offering place
+      "Sarg": funerary                           # 125 — coffins
+      "Opferbecken": funerary                    # 47 — offering basins of the mortuary cult
+      "Opfertafel": funerary                     # 34 — offering tables of the mortuary cult
+      "Grabausstattung": funerary                # 16 — burial equipment
+      "Kanopenkrug": funerary                    # 3 — canopic jars
+      "Felsgrab": funerary                       # 1 — a rock-cut tomb
+      "Mastabagrab": funerary                    # 1 — a mastaba tomb
+      "Salbölpalette": funerary                  # 18 — the seven-sacred-oils tablets of the burial equipment
+      "Ächtungsfigur": magic/curse               # 19 — execration figures: enemies named to be destroyed
+      "Zauber": magic                            # 19 — upstream's own "magic" object class
+      "Kult": ritual                             # 14 — cult objects
+      "Etikett": mark/label                      # 7 — labels
+      "unbestimmt": unknown                      # 126 — upstream's own cannot-determine
+    deliberate:
+      "Wand": "a building part (wall) — tomb, temple or house; the type names no genre"            # 2,824
+      "Raum": "a building part (room); the type names no genre"                                    # 365
+      "Tür": "a building part (door); the type names no genre"                                     # 416
+      "Architrav": "a building part; the type names no genre"                                      # 181
+      "Pfeiler": "a building part (pillar); the type names no genre"                               # 136
+      "Laibung": "a building part (door reveal); the type names no genre"                          # 105
+      "Fassade": "a building part; the type names no genre"                                        # 61
+      "Sturz": "a building part (lintel); the type names no genre"                                 # 58
+      "Rahmen": "a building part (frame); the type names no genre"                                 # 14
+      "Hohlkehle + Rundstab": "a building part (cornice); the type names no genre"                 # 12
+      "Stütze": "a building part (support); the type names no genre"                               # 9
+      "Säule": "a building part (column); the type names no genre"                                 # 4
+      "Gebäude + Konstruktionen": "a building class; the type names no genre"                      # 8
+      "Tempel": "a building (temple); its walls carry royal, ritual and dedicatory texts alike"     # 26
+      "Naos": "a shrine; the type names no genre"                                                  # 1
+      "Altar": "an altar; the type names no genre"                                                 # 1
+      "Fels": "a rock face; rock inscriptions are expedition records, graffiti and royal texts"    # 324
+      "Schriftrolle": "a writing medium (papyrus roll); carries any genre"                          # 1,941
+      "Schreibblatt": "a writing medium (sheet); carries any genre"                                 # 35
+      "Schreibtafel": "a writing medium (board); carries any genre"                                 # 22
+      "Ostrakon": "a writing medium (ostracon); carries any genre"                                  # 247
+      "Schriftmedien": "a writing-media class; carries any genre"                                   # 3
+      "Stele": "a stela; funerary, royal, votive or boundary — the type alone does not say"        # 85
+      "rundbogige Stele": "a round-topped stela; the type alone does not say which genre"          # 233
+      "rechteckige Stele": "a rectangular stela; the type alone does not say which genre"          # 61
+      "Skulptur": "a sculpture; the type names no genre"                                           # 175
+      "Statue / Figur": "a statue; the type names no genre"                                        # 6
+      "Privatmann": "a sculpture class (a private person's image); the type names no genre"        # 145
+      "König": "a sculpture class (the king's image); the type names no genre"                    # 20
+      "Gefäß": "a vessel; the type names no genre"                                                 # 529
+      "Artefakt": "the generic artefact class"                                                     # 25
+      "Gebrauchsgegenstand": "an object of daily use; the type names no genre"                    # 9
+      "Kopfstütze": "a headrest — daily use and burial alike"                                      # 8
+      "Modell": "a model object; the type names no genre"                                          # 6
+      "Textilien": "a textile; the type names no genre"                                            # 1
   kyprianos:          # the manuscript's Category (upstream: "the genre(s) to which a manuscript's
     #                   content belongs"), CR-split and cut to its heads at parse time ("Magical
     #                   (applied ?)" → Magical), pipe-joined. Counts = documents carrying the head
