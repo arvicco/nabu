@@ -2277,7 +2277,6 @@ sources:
       "bio-oth": historiography          # 1 — Um ætt Magnúsar Jónssonar, a family history from
       #   oral tradition (Munnmælasögur 17. aldar): the past of a lineage, not a life written
       #   by its subject
-  divinum-officium:         # census 2026-11-04 (full-tree parse at master 85183a9b): 4,003
   ycoe:                    # census 2026-11-29 (the pinned zip): 100 texts, the Text Information
     metadata: genre        # record's Genre on ALL — Helsinki's for its texts, the YCOE team's
     #                        for the rest (info/YcoeTextInfo.htm)
