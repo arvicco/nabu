@@ -276,6 +276,8 @@ module Nabu
           "ircyr" => :structured, # the origDate envelope (EFES notBefore/notAfter, @when, atLeast/
           #                         atMost); place = the ancient findspot (SLS gazetteer URL verbatim)
           #                         + the modern findspot's GeoNames ref
+          "irt" => :structured, # the ircyr shape (the same EFES dialect); the papyri.info ostraka
+          #                       add Pleiades + GeoNames keyword refs
           "itant" => :structured,
           "itkc" => :structured,
           "jaschke-1881" => :structured, # P152: the 1881 London edition year on every page

@@ -895,6 +895,55 @@ sources:
       "gladiator": "the gladiator as subject — beside its own genre label (2)"
       "association": "the association as author ('Decree by an association…') — beside its own genre (1)"
       "numbers": "numerals standing alone — not a genre (1)"
+  irt:                # IRT's title rs[@type="textType"] terms (the same EFES/InsLib vocabulary as
+    #                   ircyr); counts = records at the census pin, case-folded (1,604 records)
+    facet: genre
+    map:
+      "funerary": funerary                       # 410
+      "dedication": dedicatory                   # 364
+      "votive": dedicatory/votive                # 11
+      "donation": dedicatory                     # 4 — "Donation by M. Fuluius Saturninus"
+      "benefaction": building                    # 1 — "Testamentary benefaction": a public work given
+      "honours": honorific                       # 187
+      "acclamation": honorific                   # 11 — the edh fold
+      "greeting": honorific                      # 3 — "Acclamation of greeting"
+      "building": building                       # 95
+      "milestone": boundary/milestone            # 62
+      "boundary": boundary                       # 3
+      "letter": letter                           # 48 — the Bu Njem ostraka letters
+      "report": administrative                   # 72 — the Bu Njem daily military reports
+      "list": administrative/list                # 8
+      "mason's mark": mark/maker                 # 41
+      "mason's marks": mark/maker                # 2
+      "quarry-mark": mark/maker                  # 15
+      "sculptor's signature": mark/maker         # 2
+      "brickstamp": mark/stamp                   # 10
+      "stamp": mark/stamp                        # 1
+      "water-pipe stamp": mark/stamp             # 1
+      "seat inscription": mark/ownership         # 10 — the edh fold
+      "place": mark/ownership                    # 1 — a reserved-place mark (the aio Topos fold)
+      "label": mark/label                        # 1
+      "title": mark/label                        # 9 — "Title for image of Concordia": the label naming a statue
+      "weight": mark/label                       # 1 — the iip label.weight fold
+      "monogram": mark                           # 1
+      "verse": literary/poetry                   # 7
+      "invocation": hymn-prayer                  # 4 — the iip fold
+      "apotropaic": magic                        # 1 — "Apotropaic acclamation"
+      "decree": legal/law                        # 1
+      "authorisation": legal                     # 1 — "Authorisation by Fulvius Plautianus"
+      "game": mark                               # 1 — an ostrakon game board/score
+      "gameboard": mark                          # 1 — a gaming board cut in the stone
+      "fragment": unknown                        # 6 — "Fragment": no genre claimed
+    deliberate:
+      "christian": "a cult context, not a genre — the edcs 'inscriptiones christianae' precedent (223)"
+      "jewish": "a cult context, not a genre (1)"
+      "military": "the soldier as subject (military funerary inscriptions, military reports) — beside its own genre (73)"
+      "name": "a personal name standing alone — the edh 'Name' precedent (18)"
+      "testamentary": "made under a will — the manner of a dedication or benefaction, beside its own genre (17)"
+      "posthumous": "a dedication made after death — beside its own genre (5)"
+      "imperial titulature": "an emperor's titles standing alone — the edh 'Titel' precedent (8)"
+      "libyan": "the Libyan script/language named, not a genre (2)"
+      "numeral": "a numeral standing alone — not a genre (1)"
   isicily:
     facet: genre
     map:
