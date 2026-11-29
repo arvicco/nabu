@@ -180,7 +180,7 @@ module Query
     # one scoped row placed AHEAD of them, so its tokens never reach them.
     def test_decoder_table_is_explicit_and_ordered
       assert_equal %w[form morphology feats postag analyses vt morpho morph msd morph msd msa pos pos_code pos
-                      analysis form gloss form features],
+                      analysis form gloss form features inflection],
                    MF::DECODERS.map(&:first)
       MF::DECODERS.each do |_key, method, sources|
         assert MF.respond_to?(method), "#{method} is a module function"
@@ -430,6 +430,59 @@ module Query
                    MF.features({ "pos" => "PPER", "morph" => "*.Sg.*.Nom" }, source: "ref"))
       assert_empty MF.features({ "pos" => "VVINF", "morph" => "Unflekt" }, source: "ref")
       assert_empty MF.features({ "pos" => "APPR", "morph" => "*" }, source: "ref")
+    end
+
+    # -- ReA inflection ------------------------------------------------------------
+
+    # Real ReA tokens (test/fixtures/rea: Old Saxon, Old High German and the
+    # Latin sibling). "_"-joined English atoms (upstream's Imp_Pres_Sg_2
+    # shape, uppercased); a digit is the person (finite verbs and personal
+    # pronouns alike); ST/WK/0 (strong/weak/uninflected adjective
+    # inflection) and the participle "P" have no facet and are skipped.
+    def test_rea_finite_verbs
+      assert_equal({ "person" => "3", "number" => "sing", "tense" => "past", "mood" => "ind" },
+                   MF.features({ "form" => "gehorda", "pos" => "VVFIN", "inflection" => "IND_PAST_SG_3" },
+                               source: "rea"))
+      assert_equal({ "person" => "2", "number" => "sing", "tense" => "pres", "mood" => "imp" },
+                   MF.features({ "form" => "Bekere", "pos" => "VVIMP", "inflection" => "IMP_PRES_SG_2" },
+                               source: "rea"))
+      assert_equal({ "person" => "1", "number" => "plur", "tense" => "pres", "mood" => "sub", "voice" => "act" },
+                   MF.features({ "form" => "poscamus", "pos" => "VVFIN", "inflection" => "ACT_SUBJ_PRES_PL_1" },
+                               source: "rea"))
+      assert_equal "perf", MF.features({ "inflection" => "ACT_IND_PERF_SG_3" }, source: "rea")["tense"]
+    end
+
+    def test_rea_nominals_pronouns_and_adjectives
+      assert_equal({ "number" => "sing", "case" => "voc" },
+                   MF.features({ "form" => "Druftin", "pos" => "NA", "inflection" => "SG_VOC" }, source: "rea"))
+      assert_equal({ "number" => "plur", "case" => "abl" },
+                   MF.features({ "form" => "apostolis", "pos" => "NA", "inflection" => "PL_ABL" }, source: "rea"))
+      assert_equal({ "number" => "sing", "case" => "acc", "person" => "1" },
+                   MF.features({ "form" => "mih", "pos" => "PPER", "inflection" => "SG_ACC_1" }, source: "rea"))
+      assert_equal({ "gender" => "masc", "number" => "sing", "case" => "dat", "person" => "3" },
+                   MF.features({ "form" => "himo", "pos" => "PPER", "inflection" => "MASC_SG_DAT_3" }, source: "rea"))
+      assert_equal({ "degree" => "pos", "gender" => "fem", "number" => "sing", "case" => "dat" },
+                   MF.features({ "form" => "kanadigeru", "pos" => "ADJ", "inflection" => "POS_FEM_SG_DAT_ST" },
+                               source: "rea"))
+      assert_equal({ "gender" => "neut", "number" => "sing", "case" => "nom" },
+                   MF.features({ "form" => "min", "pos" => "DPOSN", "inflection" => "NEUT_SG_NOM_0" }, source: "rea"))
+      assert_equal({ "degree" => "pos" }, MF.features({ "form" => "guot", "pos" => "ADJD", "inflection" => "POS" },
+                                                      source: "rea"))
+      assert_equal({ "voice" => "pass", "degree" => "pos", "gender" => "masc", "number" => "sing", "case" => "nom" },
+                   MF.features({ "form" => "distributus", "pos" => "VVPP", "inflection" => "PASS_POS_MASC_SG_NOM" },
+                               source: "rea"))
+      assert_equal({ "degree" => "pos", "gender" => "masc", "number" => "plur", "case" => "nom" },
+                   MF.features({ "form" => "gangante", "pos" => "VVPS", "inflection" => "P_POS_MASC_PL_NOM_ST" },
+                               source: "rea"))
+    end
+
+    def test_rea_unknown_atoms_decode_nothing_and_the_tag_stays_verbatim
+      token = { "form" => "x", "inflection" => "ST_WK_0_P" }
+      assert_empty MF.features(token, source: "rea")
+      assert_equal "", MF.describe(token, source: "rea")
+      assert_equal "ST_WK_0_P", token["inflection"]
+      assert_empty MF.features({ "inflection" => "IND_PAST_SG_3" }, source: "rem"), "scoped to rea"
+      assert MF.match?({ "inflection" => "SG_DAT" }, MF.parse("case=dat,number=sg"), source: "rea")
     end
 
     def test_cora_ref_syncretic_genders
