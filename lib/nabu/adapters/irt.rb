@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative "source_read"
 require_relative "efes_epidoc_parser"
 require_relative "epidoc_inscription_adapter"
 
@@ -121,7 +122,7 @@ module Nabu
 
       # A raw byte peek (no parse): the edition div's opening tag.
       def edition?(path)
-        EDITION_MARKER.match?(File.read(path))
+        EDITION_MARKER.match?(SourceRead.utf8_file(path, label: "IRT record"))
       end
     end
   end

@@ -2,6 +2,7 @@
 
 require "nokogiri"
 
+require_relative "source_read"
 require_relative "celtic_leiden"
 require_relative "../timeline"
 
@@ -185,7 +186,7 @@ module Nabu
       private
 
       def read_xml(path)
-        doc = Nokogiri::XML(File.read(path), &:strict)
+        doc = Nokogiri::XML(SourceRead.utf8_file(path, label: "EpiDoc inscription"), &:strict)
         doc.remove_namespaces!
         doc
       rescue Nokogiri::XML::SyntaxError => e

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "aio analecta-hymnica cgpg cllg-freed cllg-sc corpus-corporum croala damos dbbe digiliblt diorisis dprr e-rara first1k-greek formulae-open glaux glt hypotactic ig-cyprus josephus-latin lasla lexica lila noscemus openmgh pedecerto perseus-greek perseus-latin proiel pta sigla suda-translations ud vulgate wellcome"
+  sources: "aio analecta-hymnica ashli cgpg cllg-freed cllg-sc corpus-corporum croala damos dbbe digiliblt diorisis dprr e-rara first1k-greek formulae-open glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla lexica lila noscemus openmgh pedecerto perseus-greek perseus-latin proiel pta sigla suda-translations ud usep vulgate wellcome"
 ---
 
 # The Classicist — the `classical` desk
@@ -25,6 +25,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | --- | --- | --- |
 | `aio` | AIO — Attic Inscriptions Online (British School at Athens) | attribution |
 | `analecta-hymnica` | Analecta Hymnica Medii Aevi, Bd. 1–55 (Dreves, Blume, Bannister; archive.org scans, uncorrected OCR) | open |
+| `ashli` | AshLI — Ashmolean Latin Inscriptions (Alison E. Cooley, University of Warwick) | attribution |
 | `cgpg` | CGPG — Calfa/GREgORI Patrologia Graeca (OCR, lemmatized) | attribution |
 | `cllg-freed` | CLLG Freed Corpus (Inria) — the TLG canon as TEI | attribution |
 | `cllg-sc` | CLLG Sources Chrétiennes (Inria) — Greek and Latin patristic editions | attribution |
@@ -42,6 +43,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `glt` | GLT — Greek Orthodox Liturgical Texts (glt.goarch.org): the Byzantine service books in Greek | open |
 | `hypotactic` | Hypotactic — Greek metrical scansions (D. Chamberlain) | attribution |
 | `ig-cyprus` | IG XV 1,1 — Inscriptiones Cypri syllabicae (BBAW Inscriptiones Graecae digital edition) | attribution |
+| `ircyr` | IRCyr2020 — Inscriptions of Roman Cyrenaica (Reynolds, Roueché, Bodard et al.; King's College London) | attribution |
+| `irt` | IRT2021 — Inscriptions of Roman Tripolitania (Reynolds, Ward-Perkins, Bodard, Roueché et al.; King's College London) | attribution |
 | `josephus-latin` | The Latin Josephus — Antiquitates, Bellum, Contra Apionem, De excidio (latinjosephus.org v3.0) | attribution |
 | `lasla` | LASLA — Latin corpus of the Laboratoire d'Analyse Statistique des Langues Anciennes (Liège), CIRCSE LiLa-linked CoNLL-U release | nc |
 | `lexica` | Perseus Lexica — LSJ + Lewis & Short | attribution |
@@ -56,6 +59,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | nc |
 | `suda-translations` | Suda On Line — English translations of the Suda | nc |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
+| `usep` | USEP — the U.S. Epigraphy Project (Brown University Library) | nc |
 | `vulgate` | Biblia Sacra Vulgata Clementina (Tweedale/eBible.org, via open-bibles) | open |
 | `wellcome` | Wellcome Collection — digitised printed books, OCR full text (pre-1800 cone) | open |
 <!-- nabu:skill-sources:end -->

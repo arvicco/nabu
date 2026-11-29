@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: epigraphy
   origin: hand-tuned
-  sources: "aio armepic ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc edcs edh edr elephantine extrabiblical ig-cyprus iip isicily itant lexlep lexlep-words memis nabu-places obi-burmese ociana ogham open-etruscan papyri-ddbdp paramara pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd"
+  sources: "aio armepic ashli ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc edb edcs edh edr elephantine extrabiblical ig-cyprus iip ircyr irt isicily itant lexlep lexlep-words memis nabu-places obi-burmese ociana ogham open-etruscan papyri-ddbdp paramara pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep"
 ---
 
 # The Papyrologist-Epigraphist — the `epigraphy` desk
@@ -25,6 +25,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | --- | --- | --- |
 | `aio` | AIO — Attic Inscriptions Online (British School at Athens) | attribution |
 | `armepic` | ArmEpiC — Armenian Epigraphic Corpus, ArtsakhEpiC (EPFL DHLAB) | nc |
+| `ashli` | AshLI — Ashmolean Latin Inscriptions (Alison E. Cooley, University of Warwick) | attribution |
 | `ceipom` | CEIPoM — Corpus of the Epigraphy of the Italian Peninsula in the 1st Millennium BCE (Pitts, KU Leuven; Zenodo v1.3) | attribution |
 | `ceipp-rongorongo` | CEIPP rongorongo corpus — the Barthel-code transliteration of the Easter Island inscriptions (kohaumotu.org) | nc |
 | `damos` | DĀMOS — Database of Mycenaean at Oslo (the Linear B corpus) | nc |
@@ -35,6 +36,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `dharma-pyu` | DHARMA Corpus of Pyu Inscriptions | attribution |
 | `dharma-tamil` | DHARMA Tamil-country epigraphy (Task Force A) | attribution |
 | `dio-epidoc` | DIO EpiDoc — Die Deutschen Inschriften, Epigraf volume dumps (DI 7, 77, 102) | attribution |
+| `edb` | EDB — Epigraphic Database Bari (Christian inscriptions of Rome, EpiDoc data release) | nc |
 | `edcs` | EDCS — Epigraphik-Datenbank Clauss-Slaby (SDAM cleaned dump, Zenodo 7072337) | attribution |
 | `edh` | EDH — Epigraphic Database Heidelberg | attribution |
 | `edr` | EDR — Epigraphic Database Roma (EpiDoc data release) | attribution |
@@ -42,6 +44,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `extrabiblical` | ETCBC extrabiblical — Non-Masoretic texts related to the Hebrew Bible (Text-Fabric tf/0.2) | nc |
 | `ig-cyprus` | IG XV 1,1 — Inscriptiones Cypri syllabicae (BBAW Inscriptiones Graecae digital edition) | attribution |
 | `iip` | Inscriptions of Israel/Palestine (Brown University) | nc |
+| `ircyr` | IRCyr2020 — Inscriptions of Roman Cyrenaica (Reynolds, Roueché, Bodard et al.; King's College London) | attribution |
+| `irt` | IRT2021 — Inscriptions of Roman Tripolitania (Reynolds, Ward-Perkins, Bodard, Roueché et al.; King's College London) | attribution |
 | `isicily` | I.Sicily — the inscriptions of ancient Sicily (Prag, Oxford / ERC Crossreads) | attribution |
 | `itant` | Corpus ItAnt — Languages and Cultures of Ancient Italy (PRIN 2017, CNR-ILC/UniFI) | nc |
 | `lexlep` | Lexicon Leponticum (LexLep) — Cisalpine Celtic inscriptions (Univ. Vienna) | nc |
@@ -67,6 +71,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `trismegistos` | Trismegistos TexRelations — the cross-project concordance crosswalk (links instrument) | attribution |
 | `trismegistos-geo` | Trismegistos Geo — places database (gazetteer instrument) | attribution |
 | `ucd` | UCD — Unicode Character Database core (universal character-identity instrument) | open |
+| `usep` | USEP — the U.S. Epigraphy Project (Brown University Library) | nc |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold
