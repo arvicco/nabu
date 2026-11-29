@@ -1,0 +1,51 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Raw files pinned at upstream commit 41db43ac, under tree/ at their repo
+# paths — whole, or documented trims at top-level block boundaries (every
+# kept byte verbatim). adapter_test is null: fresh full copies would
+# false-fail the count assertions.
+source: ipchg
+adapter_test:
+retrieved: '2026-11-29'
+files:
+- path: tree/LICENSE.md
+  url: https://raw.githubusercontent.com/cdsapp/IPCHG-Corpus/41db43ac4217fd7370dec5f495b6a7eb5783774e/LICENSE.md
+  whole: true
+  trim: none
+- path: tree/README.md
+  url: https://raw.githubusercontent.com/cdsapp/IPCHG-Corpus/41db43ac4217fd7370dec5f495b6a7eb5783774e/README.md
+  whole: true
+  trim: none
+- path: tree/texts-MHG/1199_schleizer_rheinfrk.ver0_8.txt
+  url: https://raw.githubusercontent.com/cdsapp/IPCHG-Corpus/41db43ac4217fd7370dec5f495b6a7eb5783774e/texts-MHG/1199_schleizer_rheinfrk.ver0_8.txt
+  whole: false
+  trim: 13 of 198 top-level blocks (the README lists them), byte-verbatim
+- path: tree/texts-MHG/1199_schlierbach_efranc.ver0_8.txt
+  url: https://raw.githubusercontent.com/cdsapp/IPCHG-Corpus/41db43ac4217fd7370dec5f495b6a7eb5783774e/texts-MHG/1199_schlierbach_efranc.ver0_8.txt
+  whole: false
+  trim: the first 7 of 36 top-level blocks, byte-verbatim
+- path: tree/texts-MHG/1249_millstaetter_baden.ver0_8.txt
+  url: https://raw.githubusercontent.com/cdsapp/IPCHG-Corpus/41db43ac4217fd7370dec5f495b6a7eb5783774e/texts-MHG/1249_millstaetter_baden.ver0_8.txt
+  whole: false
+  trim: 12 of 692 top-level blocks (the README lists them), byte-verbatim
+- path: tree/texts-MHG/ver0_7a/1150_schleizer_rheinfrk.ver0_7a.txt
+  url: https://raw.githubusercontent.com/cdsapp/IPCHG-Corpus/41db43ac4217fd7370dec5f495b6a7eb5783774e/texts-MHG/ver0_7a/1150_schleizer_rheinfrk.ver0_7a.txt
+  whole: false
+  trim: the first 6 of 198 top-level blocks — a specimen of a grain the adapter skips by rule
+- path: tree/texts-ENHG/1557_moscovia_austria.ver0_8.txt
+  url: https://raw.githubusercontent.com/cdsapp/IPCHG-Corpus/41db43ac4217fd7370dec5f495b6a7eb5783774e/texts-ENHG/1557_moscovia_austria.ver0_8.txt
+  whole: false
+  trim: 10 of 420 top-level blocks (the README lists them), byte-verbatim
+- path: tree/texts-ENHG/1650_probstein_austria.ver0_7b.txt
+  url: https://raw.githubusercontent.com/cdsapp/IPCHG-Corpus/41db43ac4217fd7370dec5f495b6a7eb5783774e/texts-ENHG/1650_probstein_austria.ver0_7b.txt
+  whole: false
+  trim: the first 7 of 492 top-level blocks, byte-verbatim
+- path: tree/texts-NHG/1650_probstein_austria.ver0_7a.txt
+  url: https://raw.githubusercontent.com/cdsapp/IPCHG-Corpus/41db43ac4217fd7370dec5f495b6a7eb5783774e/texts-NHG/1650_probstein_austria.ver0_7a.txt
+  whole: false
+  trim: the first 7 of 492 top-level blocks — the superseded top-level duplicate the adapter skips by rule
+- path: tree/texts-NHG/1846_DreiSommer.ver0_8.txt
+  url: https://raw.githubusercontent.com/cdsapp/IPCHG-Corpus/41db43ac4217fd7370dec5f495b6a7eb5783774e/texts-NHG/1846_DreiSommer.ver0_8.txt
+  whole: false
+  trim: 9 of 392 top-level blocks (the README lists them), byte-verbatim

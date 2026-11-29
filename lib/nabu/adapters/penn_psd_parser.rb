@@ -148,6 +148,55 @@ module Nabu
     #     ordinal; each is RECORDED on the document metadata as
     #     "unidentified_trees" ([{sequence, after: <the preceding ID>,
     #     text}]), never dropped silently and never given an invented ID.
+    # - :ipchg (the Indiana Parsed Corpus of Historical High German —
+    #   censused over all 146 current files, test/fixtures/ipchg/README.md):
+    #   - atoms are "form=lemma", split on the LAST "=" that has text on
+    #     both sides (a form may carry "=" itself — "mánig=ſláhtigen=
+    #     manig-slahtig"; the formula sign "===" is form "=", lemma "=");
+    #     an atom without such a split is form-only (the ENHG texts are
+    #     largely unlemmatized: "(. ?)", "(D^A^SG Dise)"), a trailing "="
+    #     with nothing after it is dropped ("auff@=" → form "auff@"), and
+    #     the lemma "_" — upstream's placeholder for "no lemma" — mints no
+    #     lemma key; tags keep the family's pos^morph split;
+    #   - "@" joins orthographic words: at a token edge it is the clitic
+    #     split of the tagset page ("in@" + "@s" → surface "ins"), inside a
+    #     form the MHG diplomatic transcriptions' word-internal line break
+    #     ("ter@ra", "her@re"); either way the surface drops it and glues,
+    #     the token keeps the form verbatim; an "=" left inside a form is
+    #     the same transcriptions' word-division sign ("ge=uuáhſan",
+    #     "uuérlt=uínſtre") and leaves the surface too (a form that is only
+    #     "=" — the formula sign — renders as itself); the punctuation
+    #     names PARENL / PARENR (the parser-safe spelling of a parenthesis,
+    #     ~3,000 leaves) render "(" and ")", gluing inward;
+    #   - (META <,>) leaves — the pre-0.7a spelling of (CODE <,>) that
+    #     some files still carry — ride the code lane like CODE;
+    #   - ID-less CODE/META-only blocks (the four-to-five header blocks
+    #     every file opens with: tagger and parser versions, annotator,
+    #     annotation version) mint no passage and keep their ordinal; an
+    #     ID-less block with real content mints no passage either and is
+    #     recorded as "unidentified_trees" (the :icepahc rule);
+    #   - IDs are "TEXT-ID,.N" — the :ppche tail rule ("…,.10a" → "10a").
+    # - :pceec (the Parsed Corpus of Early English Correspondence 2 — the
+    #   PPCHE scheme with lemmas and per-tree letter metadata; censused
+    #   over all 84 lemmatized files, test/fixtures/pceec2/README.md):
+    #   - everything :ppche does (forms only before the lemma, "@" split
+    #     sites rejoined, the "FILE,PAGE.N" tail, ID-less CODE marker
+    #     blocks skipped, an ID-less content block raises);
+    #   - atoms are "form#lemma", split on the LAST "#" (never inside a
+    #     form in the release); the lemma "NA" — the lemmatizer's "not
+    #     applicable" for names and foreign words — mints no lemma key;
+    #   - every tree carries a top-level (METADATA (AUTHOR …) (RECIPIENT …)
+    #     (LETTER …)) node beside its content: never text, never walked
+    #     (the adapter reads the letter record; the tree keeps it verbatim);
+    #   - the Helsinki character codes of docs/coding_conventions.html
+    #     decode in the token form and the surface: +t þ, +T Þ, +g ȝ,
+    #     +G Ȝ, +L £; the punctuation entities <paren> "(", <$$paren> ")",
+    #     <bracket> "[", <$$bracket> "]", <slash> "/" likewise (opening
+    #     marks glue to the next word, closing to the previous); any other
+    #     <…> punctuation is markup and leaves the surface;
+    #   - superscript brackets ("M=r=" for Mʳ, "w=ch=") and the word-
+    #     initial "$" of an emended word stay in the token form and leave
+    #     the surface ("M=r=" → "Mr").
     #
     # +metadata:+ / +license_override:+ pass through to the Document;
     # +annotate:+ (a callable, verbatim ID → Hash) merges adapter-derived
@@ -159,10 +208,14 @@ module Nabu
       # punctuation forms censused in HeliPaD; opening quotes would need a
       # family extension, noted rather than guessed).
       NO_SPACE_BEFORE = /\A[,.;:!?]+\z/
-      CONVENTIONS = %i[helipad ppche icepahc].freeze
+      CONVENTIONS = %i[helipad ppche icepahc ipchg pceec].freeze
+      # Profiles that skip ID-less CODE-only marker blocks.
+      MARKER_PROFILES = %i[ppche ipchg pceec].freeze
+      # Profiles whose urn tail is the ID after its first comma.
+      COMMA_TAIL_PROFILES = %i[ppche icepahc ipchg pceec].freeze
       # The CorpusSearch header comment opening every IcePaHC file.
       HEADER_COMMENT = %r{\A\s*/\*.*?\*/}m
-      private_constant :EMPTY_CATEGORY, :NO_SPACE_BEFORE, :HEADER_COMMENT
+      private_constant :EMPTY_CATEGORY, :NO_SPACE_BEFORE, :HEADER_COMMENT, :MARKER_PROFILES, :COMMA_TAIL_PROFILES
 
       # Same signature family as EpidocParser/ConlluParser/ProielParser#parse.
       def parse(source, urn:, language:, title: nil, canonical_path: nil, id_prefix: nil,
@@ -174,7 +227,7 @@ module Nabu
         blocks = read_blocks(source, path)
         raise ParseError, "#{path}: no tree blocks found" if blocks.empty?
 
-        metadata = metadata.merge(unidentified_trees(blocks, path)) if conventions == :icepahc
+        metadata = metadata.merge(unidentified_trees(blocks, path)) if %i[icepahc ipchg].include?(conventions)
         @annotate = annotate
         document = Document.new(urn: urn, language: language, title: title, canonical_path: path,
                                 metadata: metadata, license_override: license_override)
@@ -207,6 +260,7 @@ module Nabu
         trees = []
         blocks.each_with_index do |block, sequence|
           next after = block_id(block) if block_id(block)
+          next if @conventions == :ipchg && marker_block?(block)
 
           sentence = PsdExtraction.new(block, path: path, ordinal: sequence + 1, conventions: @conventions,
                                               require_id: false).call
@@ -221,8 +275,8 @@ module Nabu
 
       def build_document(blocks, document:, path:, id_prefix:)
         blocks.each_with_index do |block, sequence|
-          next if @conventions == :ppche && marker_block?(block)
-          next if @conventions == :icepahc && block_id(block).nil?
+          next if MARKER_PROFILES.include?(@conventions) && marker_block?(block)
+          next if %i[icepahc ipchg].include?(@conventions) && block_id(block).nil?
 
           sentence = PsdExtraction.new(block, path: path, ordinal: sequence + 1, conventions: @conventions).call
           next if sentence.text.empty? # a tree of only CODE markers/empties has no surface
@@ -237,9 +291,11 @@ module Nabu
         raise ParseError, "#{path}: #{e.message}"
       end
 
-      # :ppche page/file markers: no (ID …) and nothing but CODE leaves.
+      # :ppche page/file markers: no (ID …) and nothing but CODE leaves
+      # (:ipchg also META, its older spelling of CODE).
       def marker_block?(block)
-        block.all? { |node| node.is_a?(Array) && node.size == 2 && node[0] == "CODE" && node[1].is_a?(String) }
+        labels = @conventions == :ipchg ? %w[CODE META] : %w[CODE]
+        block.all? { |node| node.is_a?(Array) && node.size == 2 && labels.include?(node[0]) && node[1].is_a?(String) }
       end
 
       def passage(sentence, document:, sequence:, id_prefix:, block:)
@@ -259,7 +315,9 @@ module Nabu
       # verbatim ID (uniqueness is the conformance suite's check). :ppche
       # IDs are "FILE,PAGE.N" — the tail after the first comma.
       def urn_tail(id, id_prefix)
-        return id.split(",", 2).last.delete_prefix(".") if %i[ppche icepahc].include?(@conventions) && id.include?(",")
+        if COMMA_TAIL_PROFILES.include?(@conventions) && id.include?(",")
+          return id.split(",", 2).last.delete_prefix(".")
+        end
 
         prefix = id_prefix && "#{id_prefix}."
         prefix && id.start_with?(prefix) ? id.delete_prefix(prefix) : id
@@ -334,6 +392,22 @@ module Nabu
                      "<slash>" => "/" }.freeze
         ENTITY = Regexp.union(ENTITIES.keys)
         CASE_SUFFIX = /\A(.+)-([NADG])\z/
+        # :ipchg — the form=lemma separator and the no-lemma placeholder.
+        IPCHG_LEMMA = "="
+        IPCHG_NO_LEMMA = "_"
+        JOIN = "@"
+        IPCHG_PARENS = { "PARENL" => "(", "PARENR" => ")" }.freeze
+        # :pceec — the lemma separator, the not-applicable lemma, and the
+        # Helsinki codes and punctuation entities (class notes).
+        PCEEC_LEMMA = "#"
+        PCEEC_NO_LEMMA = "NA"
+        PCEEC_CODES = { "+t" => "þ", "+T" => "Þ", "+g" => "ȝ", "+G" => "Ȝ", "+L" => "£" }.freeze
+        PCEEC_CODE = Regexp.union(PCEEC_CODES.keys)
+        PCEEC_ENTITIES = { "<paren>" => "(", "<$$paren>" => ")", "<bracket>" => "[", "<$$bracket>" => "]",
+                           "<slash>" => "/" }.freeze
+        PCEEC_OPENING = ["(", "["].freeze
+        PCEEC_CLOSING = /\A[)\]]\z/
+        PCEEC_MARKUP = /\A<[^>]*>\z/
 
         def initialize(block, path:, ordinal:, conventions: :helipad, require_id: true)
           @block = block
@@ -341,6 +415,8 @@ module Nabu
           @ordinal = ordinal
           @ppche = conventions == :ppche
           @icepahc = conventions == :icepahc
+          @ipchg = conventions == :ipchg
+          @pceec = conventions == :pceec
           @require_id = require_id
           @tokens = []
           @text = +""
@@ -364,8 +440,11 @@ module Nabu
                             "(ID …) nodes; exactly one is required"
         end
 
+        # :pceec — the per-tree (METADATA …) letter record is never text.
         def content_nodes
-          @block.reject { |node| leaf?(node) && node.first == "ID" }
+          @block.reject do |node|
+            (leaf?(node) && node.first == "ID") || (@pceec && node.is_a?(Array) && node.first == "METADATA")
+          end
         end
 
         # A preterminal: [label, atom]. Anything with subtree children
@@ -394,12 +473,20 @@ module Nabu
         end
 
         def add_leaf(label, atom)
-          if label == "CODE"
+          if label == "CODE" || (@ipchg && label == "META")
             @tokens << { "code" => atom[/\A<(.*)>\z/, 1] || atom }
           elsif @icepahc && label == "LB"
             @tokens << { "code" => "LB" }
           elsif atom.match?(EMPTY_CATEGORY)
             @tokens << { "tag" => label, "empty" => atom }
+          elsif @ipchg
+            token = ipchg_token(label, atom)
+            append_joined_surface(token.fetch("form"))
+            @tokens << token
+          elsif @pceec
+            token, surface = pceec_token(label, atom)
+            append_pceec_surface(token.fetch("form"), surface)
+            @tokens << token
           elsif @icepahc
             token = icepahc_token(label, atom)
             append_split_surface(token.fetch("form"))
@@ -460,6 +547,72 @@ module Nabu
 
           @text << " " unless @text.empty? || glue || surface.match?(NO_SPACE_BEFORE)
           @text << surface
+        end
+
+        # :ipchg — form=lemma on the last "=" with text on both sides; a
+        # dangling "=" dropped; the "_" lemma mints no key (class notes).
+        def ipchg_token(label, atom)
+          split = (atom.length - 2).downto(1).find { |index| atom[index] == IPCHG_LEMMA }
+          form = if split then atom[0...split]
+                 elsif atom.length > 1 then atom.delete_suffix(IPCHG_LEMMA)
+                 else atom
+                 end
+          lemma = split && atom[(split + 1)..]
+          token = { "form" => form }
+          token["lemma"] = lemma if lemma && lemma != IPCHG_NO_LEMMA
+          tag_fields(token, label)
+        end
+
+        # "@" anywhere in an :ipchg form is an orthographic join: dropped
+        # from the surface, glued across a token edge.
+        def append_joined_surface(form)
+          glue = @join_next || form.start_with?(JOIN)
+          @join_next = form.length > 1 && form.end_with?(JOIN)
+          surface = form.delete(JOIN)
+          surface = surface.delete(IPCHG_LEMMA) if surface.match?(/[^=]/)
+          surface = IPCHG_PARENS.fetch(surface, surface)
+          return if surface.empty?
+
+          @join_next ||= surface == "("
+          @text << " " unless @text.empty? || glue || surface.match?(NO_SPACE_BEFORE) || surface == ")"
+          @text << surface
+        end
+
+        # :pceec — form#lemma on the last "#"; Helsinki codes and entities
+        # decoded in the form; the surface additionally loses superscript
+        # brackets, the emendation "$" and any other <…> markup. Returns
+        # [token, surface].
+        def pceec_token(label, atom)
+          split = atom.rindex(PCEEC_LEMMA)
+          split = nil if split&.zero? || split == atom.length - 1
+          raw = split ? atom[0...split] : atom
+          lemma = split && atom[(split + 1)..]
+          form = raw.gsub(PCEEC_CODE, PCEEC_CODES)
+          form = PCEEC_ENTITIES.fetch(form, form)
+          token = { "form" => form }
+          token["lemma"] = lemma if lemma && lemma != PCEEC_NO_LEMMA
+          surface = form.match?(PCEEC_MARKUP) ? "" : form.delete("=")
+          surface = surface.delete_prefix("$") if surface.length > 1
+          [tag_fields(token, label), surface]
+        end
+
+        # The :ppche "@" rejoin, plus opening marks gluing forward and
+        # closing marks attaching back.
+        def append_pceec_surface(form, surface)
+          glue = @join_next || form.start_with?(JOIN)
+          surface = surface.delete_prefix(JOIN).delete_suffix(JOIN)
+          return if surface.empty?
+
+          @join_next = (form.length > 1 && form.end_with?(JOIN)) || PCEEC_OPENING.include?(surface)
+          @text << " " unless @text.empty? || glue || surface.match?(NO_SPACE_BEFORE) || surface.match?(PCEEC_CLOSING)
+          @text << surface
+        end
+
+        def tag_fields(token, label)
+          caret = label.index("^")
+          token["pos"] = caret ? label[0...caret] : label
+          token["morph"] = label[(caret + 1)..] if caret
+          token
         end
 
         # form-lemma on the LAST hyphen; tag = pos^morph on the FIRST caret
