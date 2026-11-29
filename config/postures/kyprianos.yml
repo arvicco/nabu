@@ -1,0 +1,10 @@
+sources:
+  kyprianos:
+    # lect: machine-postured by the kyprianos-dialect rule (config/lect_facet_rules.yml).
+    # kind: machine-postured by its config/kind_map.yml block.
+    dating: {posture: dated, note: "typed signed-year bounds on every text (its copy dates) and on
+        1,165 of 1,172 manuscripts; upstream calls Coptic magical datings highly uncertain"}
+    places: {posture: linked, note: "the findspot with its Trismegistos place id (tm:) on 1,393 of the
+        1,413 text and catalogue documents; the writing place rides as metadata"}
+    script: {posture: implied, note: "Coptic texts in Coptic script, Greek in Greek; the few cipher and
+        letter-derived scripts ride the scripts metadata verbatim"}

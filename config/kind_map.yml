@@ -824,6 +824,43 @@ sources:
       "vertical format": "physical layout, not a genre"      # 176
       "horizontal format": "physical layout, not a genre"    # 88
       "polytheistic Egyptian": "cult context, not a genre"   # 196
+  kyprianos:          # the manuscript's Category (upstream: "the genre(s) to which a manuscript's
+    #                   content belongs"), CR-split and cut to its heads at parse time ("Magical
+    #                   (applied ?)" → Magical), pipe-joined. Counts = documents carrying the head
+    #                   (texts + catalogue manuscripts), the dry parse of the pinned files 2026-11-29.
+    facet: genre
+    map:
+      "Magical": magic                           # 1,313 — formulary/applied/unclear all fold to the head
+      "Applied": magic                           # 1 — a stray "applied" line split from "Magical (applied)"
+      "Incantation Bowl": magic/incantation      # 27 — the Aramaic bowls: incantations written in the bowl
+      "Documentary": administrative              # 66 — upstream: "documentary (including letters and accounts)"
+      "Documentary text": administrative         # 1 — the same label, worded long
+      "Liturgical": ritual/liturgy               # 52 — upstream: "liturgical (including non-magical prayers)"
+      "Liturgical text": ritual/liturgy          # 5
+      "Liturgical texts": ritual/liturgy         # 1
+      "Medical": scholarly/medicine              # 44 — recipes and prescriptions
+      "Biblical": scripture                      # 37 — scripture copied on the same objects (Psalms, Gospels)
+      "Literary": literary                       # 34
+      "Literary text": literary                  # 1
+      "School exercise": school                  # 21
+      "Writing exercise": school                 # 5 — the elephantine "writing exercise" fold
+      "Oracle ticket": divination/oracle         # 18 — oracle questions put to a god
+      "Sortition oracle": divination/oracle      # 3 — lot oracles (the case fold covers "Sortition Oracle", 2)
+      "Oracular response": divination/oracle     # 1
+      "Astrological": divination/astrology       # 8
+      "Alchemical": scholarly                    # 8 — alchemical recipes; the class list has no alchemy sub
+      "Prayer": hymn-prayer/prayer               # 3
+      "Prayers": hymn-prayer/prayer              # 1
+      "Letter to a god": hymn-prayer/prayer      # 3 — a petition addressed to a god: prayer by function
+      "Legal": legal                             # 1
+      "Theological": theology                    # 1
+      "Mythological": literary/narrative/myth    # 1
+      "Genealogical inscription": historiography  # 1 — a lineage record: writing the past
+      "Instructional text": literary/wisdom      # 1 — the elephantine "instruction" fold
+      "Unclear": unknown                         # 6 — upstream's own cannot-determine
+    deliberate:
+      "Religious": "too general to name a genre — the other categories carry the claim"  # 2
+      "Forgery": "an authenticity verdict, not a genre"  # 2
   corpus-oudfries:     # census 2026-10-27, all 177 witnesses: upstream's three-level
     facet: genre       # text_category ladder, one facet row per filled level (177 + 100 + 33)
     map:

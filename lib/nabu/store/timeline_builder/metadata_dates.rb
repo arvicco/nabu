@@ -310,6 +310,9 @@ module Nabu
           "korpus16" => :structured, # P160-6: the book header's print year (+ a siglum's
           #                            "1581-82" span), class edition; place = the imprint
           #                            place as the portal names it (Tübingen, Ljubljana …)
+          "kyprianos" => :structured, # a text's own copy dates, a catalogue manuscript's date
+          #                             earliest/latest (signed years, no class — the object's
+          #                             date); place = the findspot + its Trismegistos place id
           "litopys" => :era_band_key,
           "llct1" => :structured, # P164: every charter's own year (714–869) — an
           #                         original's artifact year (no class), a copy's act year
