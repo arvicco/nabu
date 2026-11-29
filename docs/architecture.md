@@ -3384,6 +3384,18 @@ in flight is interrupted, a re-run is the resume — and the child finishes
 its card `stopped`, exit 130), cancels a queued card, and closes a card that
 reads died; other kinds are stopped where they run.
 
+**The watcher** (`Nabu::Ops::RunWatch`, `nabu runs watch [--interval N]
+[--once]`): an outside process that polls the cards and prints one line
+whenever a run's READ state changes — STARTED, FINISHED (exit status and
+result line), STOPPED, CANCELLED, QUEUED, STOPPING, DIED, STALLED, OVERRUN;
+its first poll is the baseline, one line per live or queued card. It reads
+only — never signals, restarts or writes — and every state it reports is
+the cards' own read-time computation, so no daemon is involved and a
+watcher that is not running loses nothing but its lines. `--once` polls once
+and exits non-zero when a run that should be live (recorded running or
+stopping) reads died, stalled or overrun; a died card closed with `nabu
+runs stop` no longer counts.
+
 **Owner-started only.** `nabu runs start` refuses a starter declaring
 `NABU_RUN_BY=loop` with one line, "long runs are started by the owner". The
 rule is one predicate, `LongRuns.may_start?`. The rake trickle aliases keep

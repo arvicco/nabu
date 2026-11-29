@@ -255,6 +255,25 @@ class RunsCommandTest < Minitest::Test
     end
   end
 
+  def test_runs_watch_once_prints_the_baseline_and_fails_only_on_a_run_that_needs_attention
+    with_cards_env do |config, cards|
+      live = cards.start!(kind: "crawl", scope: "wellcome", pid: Process.pid, started_by: "owner")
+      out, err, status = with_config(config) { run_cli(%w[runs watch --once]) }
+      assert_nil status, err
+      assert_match(/\A\S+Z RUNNING crawl of wellcome \[#{live}\] — pid #{Process.pid} \(unpriced\)$/, out)
+
+      dead = cards.start!(kind: "load", scope: "ghost", pid: reaped_pid, started_by: "owner")
+      out, err, status = with_config(config) { run_cli(%w[runs watch --once]) }
+      assert_equal 1, status
+      refute_match(/ghost/, out, "a died card is not baseline (not live); the exit says it")
+      assert_match(/runs watch: 1 run\(s\) need attention — load of ghost reads died/, err)
+
+      with_config(config) { run_cli(["runs", "stop", dead]) }
+      _out, err, status = with_config(config) { run_cli(%w[runs watch --once]) }
+      assert_nil status, err
+    end
+  end
+
   # A trickle started before run cards (a pidfile, no card) is named and
   # never errors the listing.
   def test_a_cardless_trickle_is_listed_on_its_own_line

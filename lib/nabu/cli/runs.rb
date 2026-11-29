@@ -5,6 +5,7 @@
 # and the ledger run-row remedy. Lives under cli/ (the by-area layout;
 # outside the derivation fingerprint).
 require_relative "../ops/long_runs"
+require_relative "../ops/run_watch"
 
 module Nabu
   # `nabu runs`: the run cards under local/runs/ (Ops::RunCards — list,
@@ -159,6 +160,45 @@ module Nabu
       card_detail(card).each { |label, value| say format("%-13<l>s %<v>s", l: "#{label}:", v: value) }
     rescue Nabu::Ops::RunCards::Error => e
       raise Thor::Error, "runs show: #{e.message}"
+    end
+
+    desc "watch", "Poll the run cards; one line whenever a run's state changes"
+    long_desc <<~HELP, wrap: false
+      An outside watcher over the run cards: the first poll prints one
+      line per live or queued run, later polls one line per change —
+      STARTED, FINISHED (exit status and result line), STOPPED, CANCELLED,
+      QUEUED, STOPPING, DIED, STALLED, OVERRUN (past #{Nabu::Ops::RunCards::OVERRUN_FACTOR}x its announced
+      price). It reads only: it never signals, restarts or writes
+      anything. Ctrl-C ends it.
+
+      --once polls once and exits non-zero when any run that should be
+      live reads died, stalled or overrun (a cron- or hook-friendly
+      check). `nabu runs stop ID` closes a died card, so it stops
+      counting.
+
+      Examples:
+        nabu runs watch
+        nabu runs watch --interval 300
+        nabu runs watch --once
+    HELP
+    option :interval, type: :numeric, default: 60, banner: "SECONDS", desc: "Seconds between polls"
+    option :once, type: :boolean, default: false,
+                  desc: "Poll once; exit non-zero when a live run reads died/stalled/overrun"
+    def watch
+      watcher = Nabu::Ops::RunWatch.new(cards: run_cards)
+      loop do
+        watcher.poll.each { |line| say line }
+        break if options[:once]
+
+        sleep([options[:interval].to_f, 1].max)
+      end
+      alarms = watcher.alarms
+      return if alarms.empty?
+
+      raise Thor::Error, "runs watch: #{alarms.size} run(s) need attention — " \
+                         "#{alarms.map { |card| "#{card.kind} of #{card.scope} reads #{card.state}" }.join('; ')}"
+    rescue Interrupt
+      nil
     end
 
     desc "close-stale", "Close run rows still \"running\" past the stale threshold as \"abandoned\""
