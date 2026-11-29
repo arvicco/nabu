@@ -4499,11 +4499,12 @@ shelves:
     - pleias-french-books
     - socinian-letters
     - wellcome
-    documents: 36440
-    documents_display: '36,440'
-    passages: 7855395
-    passages_display: '7,855,395'
-    size_display: 36,440 / 7,855,395
+    - e-rara
+    documents: 36676
+    documents_display: '36,676'
+    passages: 7962072
+    passages_display: '7,962,072'
+    size_display: 36,676 / 7,962,072
   papyri:
     sources:
     - papyri-ddbdp
@@ -4954,6 +4955,7 @@ shelves:
     - corpus-gysseling
     - corpus-oudfries
     - ppchy
+    - pcmep
     - rundata
     - runesdb
     - grand-tour
@@ -4962,11 +4964,11 @@ shelves:
     - dbnl
     - delpher-newspapers
     - nb-no
-    documents: 55001
-    documents_display: '55,001'
-    passages: 3595492
-    passages_display: '3,595,492'
-    size_display: 55,001 / 3,595,492
+    documents: 55057
+    documents_display: '55,057'
+    passages: 3617113
+    passages_display: '3,617,113'
+    size_display: 55,057 / 3,617,113
   africa:
     sources:
     - africa-pd
