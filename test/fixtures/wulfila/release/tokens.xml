@@ -1,0 +1,929 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="schema/tokens.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<tokens>
+	<book id="1" name="Matthew" abbreviation="Mt" streitberg="M">
+		<segment id="S1" unit="5" n="15" wit="CA" type="biblical">
+			<token id="T1">
+				<form>ak</form>
+				<analysis verified="2003-11-01T10:21:57+01:00">
+					<lemma ref="173">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T2">
+				<form>ana</form>
+				<analysis verified="2003-11-01T10:12:32+01:00">
+					<lemma ref="3633">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3">
+				<form>lukarnastaþin</form>
+				<analysis verified="2003-11-01T10:12:33+01:00">
+					<lemma ref="1893">
+						<tag ref="4"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T4">
+				<form>jah</form>
+				<analysis verified="2003-11-01T10:22:12+01:00">
+					<lemma ref="1604">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T5" irregular="true">
+				<form>liuteiþ</form>
+				<analysis verified="2003-11-01T10:22:13+01:00">
+					<lemma ref="1875">
+						<tag ref="120"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T6">
+				<form>allaim</form>
+				<analysis verified="2004-04-11T15:07:58+02:00">
+					<lemma ref="215">
+						<tag ref="18"/>
+						<tag ref="26"/>
+						<tag ref="34"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T7">
+				<form>þaim</form>
+				<analysis verified="2004-04-11T15:08:00+02:00">
+					<lemma ref="2368">
+						<tag ref="81"/>
+						<tag ref="89"/>
+						<tag ref="98"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T8">
+				<form>in</form>
+				<analysis verified="2003-11-01T10:22:23+01:00">
+					<lemma ref="1547">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T9">
+				<form>þamma</form>
+				<analysis verified="2003-11-01T10:22:25+01:00">
+					<lemma ref="2368">
+						<tag ref="77"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T10">
+				<form>garda</form>
+				<analysis verified="2003-11-01T10:22:27+01:00">
+					<lemma ref="1084">
+						<tag ref="4"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+		<segment id="S202" unit="11" n="25" wit="CA" type="biblical">
+			<token id="T3313" enclisis="true">
+				<form>inuh</form>
+				<subtokens template="{1:in}{2:uh}">
+					<st n="1">in</st>
+					<st n="2">uh</st>
+				</subtokens>
+				<analysis verified="2005-01-22T20:38:16+01:00">
+					<lemma subtoken="1" ref="1547">
+						<tag ref="1"/>
+					</lemma>
+					<lemma subtoken="2" ref="3112">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3314">
+				<form>jainamma</form>
+				<analysis verified="2005-01-22T20:35:24+01:00">
+					<lemma ref="1610">
+						<tag ref="30"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3315">
+				<form>mela</form>
+				<analysis verified="2005-01-22T20:35:25+01:00">
+					<lemma ref="2017">
+						<tag ref="4"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3316">
+				<form>andhafjands</form>
+				<emendation unclear="partial">andhaf(jands)</emendation>
+				<analysis verified="2005-01-22T20:35:28+01:00">
+					<lemma ref="1225">
+						<tag ref="12" derivation="present-participle"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+		<segment id="S220" unit="26" n="70" wit="CA" type="biblical" var="same-incomplete">
+			<token id="T3545" var="same">
+				<form>ƕa</form>
+				<analysis verified="2005-01-28T16:44:56+01:00">
+					<lemma ref="1482">
+						<tag ref="92"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3546" var="same">
+				<form>qiþis</form>
+				<analysis verified="2005-01-28T16:44:56+01:00">
+					<lemma ref="2267">
+						<tag ref="119"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+		<segment id="S221" unit="26" n="70" wit="C" type="biblical" var="same-incomplete">
+			<token id="T3547" var="missing">
+				<form>iþ</form>
+				<analysis verified="2005-01-28T16:45:02+01:00">
+					<lemma ref="1585">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3548" var="missing">
+				<form>is</form>
+				<analysis verified="2005-01-28T16:45:09+01:00">
+					<lemma ref="1577">
+						<tag ref="75"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3549" var="missing">
+				<form>laugnida</form>
+				<analysis verified="2005-01-28T16:45:23+01:00">
+					<lemma ref="1785">
+						<tag ref="129"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3550" var="missing">
+				<form>faura</form>
+				<analysis verified="2005-01-28T16:45:27+01:00">
+					<lemma ref="3649">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3551" var="missing">
+				<form>þaim</form>
+				<analysis>
+					<lemma ref="2368">
+						<tag ref="81"/>
+						<tag ref="89"/>
+						<tag ref="98"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3552" var="missing">
+				<form>allaim</form>
+				<analysis>
+					<lemma ref="215">
+						<tag ref="18"/>
+						<tag ref="26"/>
+						<tag ref="34"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3553" var="missing">
+				<form>qiþands</form>
+				<analysis verified="2005-01-28T16:45:43+01:00">
+					<lemma ref="2267">
+						<tag ref="12" derivation="present-participle"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3554" var="missing">
+				<form>ni</form>
+				<analysis verified="2005-01-28T16:45:45+01:00">
+					<lemma ref="2164">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3555" var="missing">
+				<form>wait</form>
+				<analysis verified="2005-01-28T16:45:50+01:00">
+					<lemma ref="3511">
+						<tag ref="118"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3556" var="same">
+				<form>ƕa</form>
+				<analysis verified="2005-01-28T16:45:55+01:00">
+					<lemma ref="1482">
+						<tag ref="92"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T3557" var="same">
+				<form>qiþis</form>
+				<analysis verified="2005-01-28T16:45:56+01:00">
+					<lemma ref="2267">
+						<tag ref="119"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+		</book>
+	<book id="4" name="Mark" abbreviation="Mk" streitberg="Mc">
+		<segment id="S2058" unit="13" n="16" wit="CA" type="biblical">
+			<token id="T33701">
+				<form>wastja</form>
+				<analysis>
+					<lemma ref="3404">
+						<tag ref="3"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T33702">
+				<form>seina</form>
+				<analysis>
+					<lemma ref="2479">
+						<tag ref="2"/>
+					</lemma>
+					<lemma ref="2480">
+						<tag ref="66"/>
+						<tag ref="70"/>
+						<tag ref="74"/>
+					</lemma>
+					<lemma ref="2482">
+						<tag ref="21"/>
+						<tag ref="33"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+		<segment id="S2185" unit="16" n="255" wit="Speyer" type="explicit">
+			<token id="T35552" capital="true">
+				<form>aiwaggeljo</form>
+				<analysis>
+					<lemma ref="156">
+						<tag ref="2"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T35553">
+				<form>þairh</form>
+				<analysis>
+					<lemma ref="2946">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T35554">
+				<form>Marku</form>
+				<analysis>
+					<lemma ref="1985">
+						<tag ref="3"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T35555">
+				<form>ustauh</form>
+				<analysis>
+					<lemma ref="2898">
+						<tag ref="127"/>
+						<tag ref="129"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T35556">
+				<form>wulþus</form>
+				<analysis>
+					<lemma ref="3561">
+						<tag ref="2"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T35557">
+				<form>þus</form>
+				<analysis>
+					<lemma ref="3057">
+						<tag ref="65"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T35558">
+				<form>weiha</form>
+				<analysis>
+					<lemma ref="3425">
+						<tag ref="2"/>
+					</lemma>
+					<lemma ref="3426">
+						<tag ref="118"/>
+					</lemma>
+					<lemma ref="3428">
+						<tag ref="118"/>
+					</lemma>
+					<lemma ref="3432">
+						<tag ref="20"/>
+						<tag ref="21"/>
+						<tag ref="32"/>
+						<tag ref="33"/>
+						<tag ref="36"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T35559">
+				<form>guþ</form>
+				<analysis>
+					<lemma ref="1216">
+						<tag ref="2"/>
+						<tag ref="3"/>
+						<tag ref="6"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T35560">
+				<form>amen</form>
+				<analysis>
+					<lemma ref="221">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+	</book>
+	<book id="8" name="Ephesians" abbreviation="Eph" streitberg="E">
+		<segment id="S3081" unit="1" n="0" wit="A" type="incipit" var="diff-language">
+			<token id="T49243" var="diff-missing" capital="true">
+				<form>Aipistaule</form>
+				<analysis>
+					<lemma ref="128">
+						<tag ref="2"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T49244" var="diff-missing">
+				<form>Pawlaus</form>
+				<analysis>
+					<lemma ref="2226">
+						<tag ref="5"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T49245" var="same">
+				<form>du</form>
+				<analysis>
+					<lemma ref="684">
+						<tag ref="1"/>
+					</lemma>
+					<lemma ref="3643">
+						<tag ref="1"/>
+					</lemma>
+					<lemma ref="3644">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T49246" var="same">
+				<form>Aifaisium</form>
+				<analysis>
+					<lemma ref="91">
+						<tag ref="9"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T49247" var="same">
+				<form>anastodeiþ</form>
+				<analysis>
+					<lemma ref="2728">
+						<tag ref="120"/>
+						<tag ref="125"/>
+						<tag ref="179"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+		<segment id="S3082" unit="1" n="0" wit="B" type="incipit" var="diff-language">
+			<token id="T49248" var="same" capital="true">
+				<form>du</form>
+				<analysis>
+					<lemma ref="684">
+						<tag ref="1"/>
+					</lemma>
+					<lemma ref="3643">
+						<tag ref="1"/>
+					</lemma>
+					<lemma ref="3644">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T49249" var="same">
+				<form>Aifaisium</form>
+				<emendation unclear="partial">Aifais(ium)</emendation>
+				<analysis>
+					<lemma ref="91">
+						<tag ref="9"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T49250" var="same">
+				<form>anastodeiþ</form>
+				<analysis>
+					<lemma ref="2728">
+						<tag ref="120"/>
+						<tag ref="125"/>
+						<tag ref="179"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+		<segment id="S3239" unit="4" n="23" wit="A" type="biblical" var="diff-reading">
+			<token id="T51442" var="same" enclisis="true">
+				<form>anuþ~þan~niujaiþ</form>
+				<subtokens template="{1.1:an~}{2:uþ~}{3:þan}{1.2:niujaiþ}">
+					<st n="1" part="1">an~</st>
+					<st n="2">uþ~</st>
+					<st n="3">þan</st>
+					<st n="1" part="2">niujaiþ</st>
+				</subtokens>
+			</token>
+			<token id="T51443" var="same">
+				<form>ahmin</form>
+				<analysis>
+					<lemma ref="76">
+						<tag ref="4"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T51444" var="same">
+				<form>fraþjis</form>
+				<analysis>
+					<lemma ref="867">
+						<tag ref="5"/>
+					</lemma>
+					<lemma ref="869">
+						<tag ref="119"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T51445" var="same">
+				<form>izwaris</form>
+				<analysis>
+					<lemma ref="1599">
+						<tag ref="15"/>
+						<tag ref="31"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+		<segment id="S3240" unit="4" n="23" wit="B" type="biblical" var="diff-reading">
+			<token id="T51446" var="same" enclisis="true">
+				<form>anuþ~þan~niujaiþ</form>
+				<subtokens template="{1.1:an~}{2:uþ~}{3:þan}{1.2:niujaiþ}">
+					<st n="1" part="1">an~</st>
+					<st n="2">uþ~</st>
+					<st n="3">þan</st>
+					<st n="1" part="2">niujaiþ</st>
+				</subtokens>
+			</token>
+			<token id="T51447" var="same">
+				<form>ahmin</form>
+				<emendation unclear="partial">(a)hmin</emendation>
+				<analysis>
+					<lemma ref="76">
+						<tag ref="4"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T51448" var="same">
+				<form>fraþjis</form>
+				<analysis>
+					<lemma ref="867">
+						<tag ref="5"/>
+					</lemma>
+					<lemma ref="869">
+						<tag ref="119"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T51449" var="same">
+				<form>izwaris</form>
+				<analysis>
+					<lemma ref="1599">
+						<tag ref="15"/>
+						<tag ref="31"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+		</book>
+	<book id="18" name="Nehemiah" abbreviation="Neh" streitberg="Neh">
+		<segment id="S4193" unit="7" n="13" wit="D" type="biblical">
+			<token id="T65070">
+				<form>hunda</form>
+				<emendation unclear="partial">(h)un(da)</emendation>
+				<analysis>
+					<lemma ref="1456">
+						<tag ref="7"/>
+						<tag ref="8"/>
+					</lemma>
+					<lemma ref="1458">
+						<tag ref="4"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65071">
+				<form>·m·</form>
+				<emendation unclear="full">(·m·)</emendation>
+			</token>
+			<token id="T65072">
+				<form>·e·</form>
+				<emendation unclear="full">(·e·)</emendation>
+			</token>
+		</segment>
+		</book>
+	<book id="19" name="Skeireins" abbreviation="Sk" streitberg="Sk">
+		<segment id="S4226" unit="1" n="1" wit="E" type="skeireins">
+			<token id="T65273">
+				<form>saei</form>
+				<analysis>
+					<lemma ref="2375">
+						<tag ref="75"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65274">
+				<form>fraþjai</form>
+				<analysis>
+					<lemma ref="869">
+						<tag ref="138"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65275">
+				<form>aiþþau</form>
+				<analysis>
+					<lemma ref="152">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65276">
+				<form>sokjai</form>
+				<analysis>
+					<lemma ref="2650">
+						<tag ref="138"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65277">
+				<form>guþ</form>
+				<analysis>
+					<lemma ref="1216">
+						<tag ref="2"/>
+						<tag ref="3"/>
+						<tag ref="6"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65278">
+				<form>allai</form>
+				<analysis>
+					<lemma ref="215">
+						<tag ref="16"/>
+						<tag ref="22"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65279">
+				<form>uswandidedun</form>
+				<analysis>
+					<lemma ref="3389">
+						<tag ref="135"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65280">
+				<form>samana</form>
+				<analysis>
+					<lemma ref="2435">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65281">
+				<form>unbrukjai</form>
+				<analysis>
+					<lemma ref="3135">
+						<tag ref="16"/>
+						<tag ref="22"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65282">
+				<form>waurþun</form>
+				<analysis>
+					<lemma ref="3350">
+						<tag ref="135"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65283">
+				<form>jah</form>
+				<analysis>
+					<lemma ref="1604">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65284">
+				<form>ju</form>
+				<analysis>
+					<lemma ref="1624">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65285">
+				<form>uf</form>
+				<analysis>
+					<lemma ref="3085">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65286">
+				<form>dauþaus</form>
+				<analysis>
+					<lemma ref="624">
+						<tag ref="5"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65287">
+				<form>atdrusun</form>
+				<analysis>
+					<lemma ref="671">
+						<tag ref="135"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T65288">
+				<form>stauai</form>
+				<emendation addition="partial">staua(i)</emendation>
+				<analysis>
+					<lemma ref="2706">
+						<tag ref="4"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+		</book>
+	<book id="20" name="Gothic Signatures" abbreviation="Sign">
+		<segment id="S4301" unit="2" n="1" wit="Arezzo" type="signature">
+			<token id="T67307" capital="true">
+				<form>ik</form>
+				<analysis>
+					<lemma ref="1545">
+						<tag ref="63"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67308">
+				<form>Gudilub</form>
+				<analysis>
+					<lemma ref="1203">
+						<tag ref="2"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67309">
+				<form>dkn</form>
+			</token>
+			<token id="T67310">
+				<form>þo</form>
+				<analysis>
+					<lemma ref="2368">
+						<tag ref="84"/>
+						<tag ref="96"/>
+						<tag ref="97"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67311">
+				<form>frabauhtaboka</form>
+				<analysis>
+					<lemma ref="843">
+						<tag ref="2"/>
+						<tag ref="3"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67312">
+				<form>fram</form>
+				<analysis>
+					<lemma ref="855">
+						<tag ref="1"/>
+					</lemma>
+					<lemma ref="3635">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67313">
+				<form>mis</form>
+				<analysis>
+					<lemma ref="1545">
+						<tag ref="65"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67314">
+				<form>gawaurhta</form>
+				<analysis>
+					<lemma ref="3415">
+						<tag ref="20" derivation="past-participle"/>
+						<tag ref="21" derivation="past-participle"/>
+						<tag ref="32" derivation="past-participle"/>
+						<tag ref="33" derivation="past-participle"/>
+						<tag ref="36" derivation="past-participle"/>
+						<tag ref="127"/>
+						<tag ref="129"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67315">
+				<form>þus</form>
+				<analysis>
+					<lemma ref="3057">
+						<tag ref="65"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67316">
+				<form>dkn</form>
+			</token>
+			<token id="T67317">
+				<form>Alamoda</form>
+				<analysis>
+					<lemma ref="188">
+						<tag ref="4"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67318">
+				<form>fidwor</form>
+				<analysis>
+					<lemma ref="795">
+						<tag ref="112"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67319">
+				<form>unkjane</form>
+				<analysis>
+					<lemma ref="3183">
+						<tag ref="10"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67320">
+				<form>hugsis</form>
+				<analysis>
+					<lemma ref="1444">
+						<tag ref="5"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67321">
+				<form>Kaballarja</form>
+			</token>
+			<token id="T67322">
+				<form>jah</form>
+				<analysis>
+					<lemma ref="1604">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67323">
+				<form>skilliggans</form>
+				<emendation unclear="partial">(s)killiggans</emendation>
+				<analysis>
+					<lemma ref="2585">
+						<tag ref="8"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67324">
+				<form>·rlg·</form>
+			</token>
+			<token id="T67325">
+				<form>andnam</form>
+				<analysis>
+					<lemma ref="2171">
+						<tag ref="127"/>
+						<tag ref="129"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67326">
+				<form>jah</form>
+				<analysis>
+					<lemma ref="1604">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67327">
+				<form>ufmelida</form>
+				<analysis>
+					<lemma ref="2024">
+						<tag ref="20" derivation="past-participle"/>
+						<tag ref="21" derivation="past-participle"/>
+						<tag ref="32" derivation="past-participle"/>
+						<tag ref="33" derivation="past-participle"/>
+						<tag ref="36" derivation="past-participle"/>
+						<tag ref="127"/>
+						<tag ref="129"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+	</book>
+	<book id="21" name="Gothic Calendar" abbreviation="Cal" streitberg="Kal">
+		<segment id="S4302" unit="10" n="23" wit="A" type="calendar">
+			<token id="T67328">
+				<form>·kg·</form>
+			</token>
+			<token id="T67329">
+				<form>þize</form>
+				<analysis>
+					<lemma ref="2368">
+						<tag ref="82"/>
+						<tag ref="99"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67330">
+				<form>ana</form>
+				<analysis>
+					<lemma ref="225">
+						<tag ref="1"/>
+					</lemma>
+					<lemma ref="3633">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67331">
+				<form>Gutþiudai</form>
+				<analysis>
+					<lemma ref="1215">
+						<tag ref="4"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67332">
+				<form>managaize</form>
+				<analysis>
+					<lemma ref="1960">
+						<tag ref="19"/>
+						<tag ref="35"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67333">
+				<form>marwtre</form>
+			</token>
+			<token id="T67334">
+				<form>jah</form>
+				<analysis>
+					<lemma ref="1604">
+						<tag ref="1"/>
+					</lemma>
+				</analysis>
+			</token>
+			<token id="T67335">
+				<form>Friþareikeis</form>
+				<emendation deletion="partial">Friþareikei[kei]s</emendation>
+				<analysis>
+					<lemma ref="893">
+						<tag ref="5"/>
+					</lemma>
+				</analysis>
+			</token>
+		</segment>
+		</book>
+</tokens>

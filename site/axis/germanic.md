@@ -26,7 +26,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 53 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 55 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 29 November 2026)</span> |
 |---|---|---|---|---|
@@ -68,6 +68,7 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `ren` | texts | attribution | wired · manual | 235 docs / 297,504 passages |
 | `rundata` | inscriptions | odbl | wired · manual | 30,647 docs / 30,645 passages |
 | `runesdb` | texts | attribution | wired · manual | 983 docs / 1,981 passages |
+| `saga-corpus` | texts | attribution | not yet wired | not synced yet |
 | `stationers-register` | texts | attribution | wired · manual | 10,453 docs / 26,047 passages |
 | `statutes-realm` | texts | open | wired · manual | 661 docs / 8,053 passages |
 | `ud` | treebank | nc | wired · manual | 97 docs / 339,886 passages |
@@ -80,6 +81,7 @@ A source wears every desk it serves — these 53 answer this desk. Holdings are 
 | `wiktionary-non` | dictionary | attribution | wired · manual | 11,403 entries |
 | `wiktionary-ofs` | dictionary | attribution | wired · manual | 654 entries |
 | `wiktionary-sco` | dictionary | attribution | wired · manual | 6,042 entries |
+| `wulfila` | texts | nc | not yet wired | not synced yet |
 | `ycoe` | texts | research_private | wired · frozen | 100 docs / 109,657 passages |
 | `ycoep` | texts | research_private | wired · frozen | 14 docs / 6,333 passages |
 | `zoega` | dictionary | attribution | wired · manual | 29,951 entries |

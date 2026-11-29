@@ -2277,6 +2277,31 @@ sources:
       "bio-oth": historiography          # 1 — Um ætt Magnúsar Jónssonar, a family history from
       #   oral tradition (Munnmælasögur 17. aldar): the past of a lineage, not a life written
       #   by its subject
+  wulfila:                 # census 2026-11-29 (dry parse of data.zip 2026-09-03): 21 books, the
+    metadata: text_type    # tokens.xml segment type every reading carries (incipit/explicit set
+    #                        aside — they frame a biblical book); one value per book
+    map:
+      "biblical": scripture              # 18 — the Gospels, the Pauline epistles, Nehemiah: Wulfila's
+      #   Bible translation
+      "skeireins": exegesis              # 1 — the Skeireins, a commentary on the Gospel of John
+      "signature": legal/contract        # 1 — the Gothic signatures of the Naples and Arezzo deeds
+      #   (a sale and a purchase deed — the witnesses' subscriptions to a contract)
+      "calendar": ritual/festival        # 1 — the Gothic Calendar: the church's commemoration days
+      #   (martyrs, apostles) for two months
+  saga-corpus:             # census 2026-11-29 (dry parse of the pinned zip): 49 texts, the monograph
+    metadata: collection   # each file's header names as its source (sourceDesc monogr title)
+    map:
+      "Íslendingasögur I": literary/narrative   # 16 — declared COARSE: the family sagas of the Svart
+      #   á hvítu edition's first volume (Njáls, Egils, Grettis, Eyrbyggja …); the icepahc nar-sag
+      #   fold — the volume carries no finer split
+      "Íslendingasögur II": literary/narrative  # 30 — declared COARSE: the second volume's family
+      #   sagas, þættir (Grænlendinga, Jökuls) and the Íslendinga þættir collection
+      "Sturlunga saga": historiography           # 1 — the contemporary sagas of the Sturlung age,
+      #   Iceland's own 12th–13th-century history
+      "Heimskringla": historiography             # 1 — Snorri's sagas of the kings of Norway (the
+      #   icepahc nar-his Morkinskinna fold)
+      "Landnámabók - Sturlubók": historiography  # 1 — the Book of Settlement: the settlers, their
+      #   land-takes and genealogies
   ycoe:                    # census 2026-11-29 (the pinned zip): 100 texts, the Text Information
     metadata: genre        # record's Genre on ALL — Helsinki's for its texts, the YCOE team's
     #                        for the rest (info/YcoeTextInfo.htm)

@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mimDoc id="F0K">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Gunnlaugs saga ormstungu</title>
+        <respStmt>
+          <resp lang="is">Söfnun og úrvinnsla texta</resp>
+          <resp lang="en">Collection and processing of text</resp>
+          <name lang="is">Stofnun Árna Magnússonar í íslenskum fræðum</name>
+          <name lang="en">The Arni Magnusson Institute for Icelandic Studies</name>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+        <para lang="is">Textar úr fornsögum</para>
+        <para lang="en">Texts from the Icelandic Sagas</para>
+      </editionStmt>
+      <publicationStmt>
+        <distributor lang="is">Stofnun Árna Magnússonar í íslenskum fræðum</distributor>
+        <distributor lang="en">The Arni Magnusson Institute for Icelandic Studies</distributor>
+        <address>
+          <addrLine xml:lang="is">Árnagarður við Suðurgötu, 107 Reykjavík, Íslandi</addrLine>
+          <addrLine xml:lang="is">Sími: +354 525 4010</addrLine>
+          <addrLine xml:lang="en">Árnagarður Suðurgata, 107 Reykjavik, Iceland</addrLine>
+          <addrLine xml:lang="en">Tel.: +354 525 4010</addrLine>
+          <addrLine>
+            <email>arnastofnun@hi.is</email>
+          </addrLine>
+        </address>
+        <idno type="mim">F0K</idno>
+        <availability>
+          <para lang="is">Þessi texti er til notkunar í málrannsóknum og máltækniverkefnum um allan heim með CC BY 3.0 leyfi</para>
+          <para lang="en">This text is available for use in language research and language technology projects world wide with the CC BY 3.0 license</para>
+        </availability>
+        <date value="2018-02-28">2018-02-28</date>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <title>Gunnlaugs saga ormstungu</title>
+          </analytic>
+          <monogr>
+           <title>Íslendingasögur I</title>
+            <editor>Jón Torfason</editor>
+            <editor>Sverrir Tómasson</editor>
+            <editor>Örnólfur Thorsson</editor>
+            <imprint>
+              <publisher>Svart á hvítu</publisher>
+              <pubPlace>Reykjavík</pubPlace>
+              <date value="1985">1985</date>
+            </imprint>
+          </monogr>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <para>Sjá lýsingu á verkefninu í sagHdr.xml.</para>
+        <para>See description of project in sagHdr.xml.</para>
+      </projectDesc>
+      <tagsDecl>
+        <tagUsage gi="div1" occurs="1"/>
+        <tagUsage gi="div2" occurs="14"/>
+        <tagUsage gi="p" occurs="356"/>
+        <tagUsage gi="s" occurs="650"/>
+        <tagUsage gi="w" occurs="9596"/>
+        <tagUsage gi="c" occurs="1462"/>
+      </tagsDecl>
+    </encodingDesc>
+    <profileDesc>
+      <textClass default="NO"/>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div1 type="part" n="main">
+        <div2 type="chapter" n="Formáli">
+          <p n="1">
+            <s n="1">
+              <w lemma="saga" type="nven">Saga</w>
+              <w lemma="hann" type="fpkfe">þeirra</w>
+              <w lemma="Hrafn" type="nkee-s">Hrafns</w>
+              <w lemma="og" type="c">og</w>
+              <w lemma="Gunnlaugur" type="nkee-s">Gunnlaugs</w>
+              <w lemma="ormstunga" type="nveþ">ormstungu</w>
+              <w lemma="eftir" type="aþ">eftir</w>
+              <w lemma="sá" type="faheþ">því</w>
+              <w lemma="sem" type="ct">sem</w>
+              <w lemma="segja" type="sþghen">sagt</w>
+              <w lemma="hafa" type="sfg3en">hefir</w>
+              <w lemma="Ari" type="nken-s">Ari</w>
+              <w lemma="prestur" type="nken">prestur</w>
+              <w lemma="hinn" type="gken">hinn</w>
+              <w lemma="fróður" type="lkenvf">fróði</w>
+              <w lemma="Þorgilsson" type="nken-s">Þorgilsson</w>
+              <w lemma="vera" type="sfg3en">er</w>
+              <w lemma="mikill" type="lkense">mestur</w>
+              <w lemma="fræðimaður" type="nken">fræðimaður</w>
+              <w lemma="hafa" type="sfg3en">hefir</w>
+              <w lemma="vera" type="ssg">verið</w>
+              <w lemma="á" type="aþ">á</w>
+              <w lemma="Ísland" type="nheþ-s">Íslandi</w>
+              <w lemma="á" type="ao">á</w>
+              <w lemma="landnámasaga" type="nvfo">landnámasögur</w>
+              <w lemma="og" type="c">og</w>
+              <w lemma="forn" type="lveosf">forna</w>
+              <w lemma="fræði" type="nveo">fræði</w>
+              <c type="punctuation">.</c>
+            </s>
+        </p>
+       </div2>
+        <div2 type="chapter" n="1">
+          <p n="1">
+            <s n="1">
+              <w lemma="Þorsteinn" type="nken-s">Þorsteinn</w>
+              <w lemma="heita" type="sfg3eþ">hét</w>
+              <w lemma="maður" type="nken">maður</w>
+              <c type="punctuation">.</c>
+            </s>
+            </p>
+          </div2>
+        </div1>
+    </body>
+  </text>
+</mimDoc>

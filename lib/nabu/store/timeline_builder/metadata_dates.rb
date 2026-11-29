@@ -414,6 +414,9 @@ module Nabu
           #                           (earliest/latestDate — the artifact's dating); place =
           #                           the Finding event's find place + its GML point
           #                           (manuscripts' holding libraries never place)
+          "saga-corpus" => :structured, # the modern edition's imprint year (1968–1991, class
+          #                               edition) — the files date no composition; the imprint
+          #                               place rides "pub_place", never a place claim
           "scat" => :structured, # the release catalog's century (the witness's, beside the
           #                        shelfmark) as a century envelope; no place claim
           "seal" => :period_label,
@@ -503,6 +506,9 @@ module Nabu
           #                               (NT 1847, OT 1865–1868), composition class
           "wellcome" => :structured, # P165: the catalogue's production-date labels → the print
           #                            year envelope (class edition); place = the first imprint place
+          "wulfila" => :structured, # the edition's creation note: the Bible translation of the 4th
+          #                           century CE (301–400, class composition) on the 18 biblical
+          #                           books; the minor fragments carry no date; no place claim
           "ycoe" => :structured, # each text's Ker manuscript date from the corpus's Text
           #                        Information page (century / half / quarter bounds), else
           #                        the file name's Helsinki period of composition (class

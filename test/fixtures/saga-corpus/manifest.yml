@@ -1,0 +1,33 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Members of the pinned "Saga Corpus.zip" (CLARIN-IS hdl 20.500.12537/32,
+# 9,599,684 bytes, sha256
+# 8f148ce4ccf9991b633322b9c681079d46dd524e0ef350af1bafd13667fa50ce), cut on
+# 2026-11-29. A raw GET of the url returns the whole zip, not the member, so
+# every entry is whole: false — fetched for URL-liveness only, never
+# byte-compared.
+source: saga-corpus
+adapter_test:
+retrieved: '2026-11-29'
+files:
+- path: release/F0K.xml
+  url: https://repository.clarin.is/repository/xmlui/bitstream/handle/20.500.12537/32/Saga%20Corpus.zip?sequence=1&isAllowed=y
+  whole: false
+  trim: zip member "Saga Corpus/F0K.xml" — the header whole, two sentences kept (the README lists them)
+- path: release/F0T.xml
+  url: https://repository.clarin.is/repository/xmlui/bitstream/handle/20.500.12537/32/Saga%20Corpus.zip?sequence=1&isAllowed=y
+  whole: false
+  trim: zip member "Saga Corpus/F0T.xml" — the header whole, three sentences kept (the README lists them)
+- path: release/F1E.xml
+  url: https://repository.clarin.is/repository/xmlui/bitstream/handle/20.500.12537/32/Saga%20Corpus.zip?sequence=1&isAllowed=y
+  whole: false
+  trim: zip member "Saga Corpus/F1E.xml" — the header whole, the first sentence of each of the first two parts
+- path: release/F1G.xml
+  url: https://repository.clarin.is/repository/xmlui/bitstream/handle/20.500.12537/32/Saga%20Corpus.zip?sequence=1&isAllowed=y
+  whole: false
+  trim: zip member "Saga Corpus/F1G.xml" — the header whole, three sentences kept (the README lists them)
+- path: release/sagHdr.xml
+  url: https://repository.clarin.is/repository/xmlui/bitstream/handle/20.500.12537/32/Saga%20Corpus.zip?sequence=1&isAllowed=y
+  whole: false
+  trim: zip member "Saga Corpus/sagHdr.xml" — a specimen of the corpus header the adapter skips by rule; fileDesc and profileDesc kept, the encodingDesc (project description, tagset legend) dropped

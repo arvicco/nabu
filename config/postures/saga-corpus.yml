@@ -1,0 +1,17 @@
+sources:
+  saga-corpus:
+    # kind machine-postured — the saga-corpus fold in kind_map.yml over each header's monograph
+    # title (collection; all 49 texts; the two Íslendingasögur volumes declared coarse).
+    lect: {posture: identity, note: "isl, bare. The works are Old Icelandic (13th–14th-century
+        compositions) but the release normalizes their spelling to Modern Icelandic and changes some
+        inflectional endings to modern forms, and it dates nothing but the modern editions (class
+        edition, which date-banding ignores) — so no isl:old stage is claimed; a per-work composition
+        table would be the honest way to stage it"}
+    dating: {posture: dated, note: "all 49 texts (:structured): the source edition's imprint year from
+        each header (Svart á hvítu 1985/1986, Sturlunga 1988, Heimskringla 1991, Landnámabók 1968),
+        class EDITION — it dates the print the text was taken from, never the work; the files carry no
+        composition date"}
+    places: {posture: unplaced, note: "the headers name only the editions' imprint place (Reykjavík,
+        metadata pub_place) — never a place of writing"}
+    script: {posture: implied, note: "Latin-script Icelandic in MODERNIZED spelling throughout (the
+        deposit says so; metadata orthography: modernized)"}
