@@ -1,0 +1,24 @@
+sources:
+  e-rara:
+    # kind machine-postured — kind_map.yml folds the record's genre labels (the
+    # facet genre: GND content type + MARC genre terms; open vocabulary).
+    lect: {posture: identity, note: "each title claims the FIRST real code of its MODS record's
+        language codes (MARC 21 / ISO 639-2/B; mul/und/zxx claim nothing), the list's
+        idx.language when the record states none: lat on 26,244 of the 29,444 list rows alone,
+        grc named on 1,084; 639-2/B maps to 639-3 (ger→deu, fre→fra, dut→nld …) and MARC gre on
+        these pre-1800 prints claims grc. Every code rides metadata languages. No date staging:
+        the dates are edition-class print years, which the staging law excludes by design (the
+        blbooks posture). Declared coarse: bilingual prints claim their first code"}
+    dating: {posture: dated, note: "the record's encoded dateIssued years (keyDate, or a
+        start/end pair) → the print-year envelope, class EDITION (:structured), the transcribed
+        imprint date ([ca. 1679], ann. Chr. 1691) as raw; else the 4-digit years of the
+        transcribed date; else the list's idx.date. The record marks no composition date, so
+        none is claimed"}
+    places: {posture: named, note: "the record's imprint place as transcribed (Basileae,
+        Tiguri, Lugduni Batavorum, [Genève] — brackets stripped), a volume's from its work;
+        s.l., [Erscheinungsort nicht ermittelbar] and [Verschiedene Orte] name none; the
+        marccountry code rides as place_country and the record's GND geographic subjects as
+        subject_places. No gazetteer join"}
+    script: {posture: implied, note: "the OCR's Latin type throughout; Greek passages in the
+        bilingual prints ride as the OCR read them (often as Latin-letter noise) — uncorrected
+        OCR, text_nature machine-ocr"}

@@ -59,7 +59,7 @@ registry currently tags to it.
 
 The Greco-Roman literary lane: the Perseus canons and First1KGreek, Diorisis, LSJ and Lewis & Short, the grc/lat treebanks, and the Vulgate wearing its Latin-literature hat beside its scripture one.
 
-**Members** (34): `aio`, `analecta-hymnica`, `cgpg`, `cllg-freed`, `cllg-sc`, `corpus-corporum`, `croala`, `damos`, `dbbe`, `digiliblt`, `diorisis`, `dprr`, `first1k-greek`, `formulae-open`, `glaux`, `glt`, `hypotactic`, `ig-cyprus`, `josephus-latin`, `lasla`, `lexica`, `lila`, `noscemus`, `openmgh`, `pedecerto`, `perseus-greek`, `perseus-latin`, `proiel`, `pta`, `sigla`, `suda-translations`, `ud`, `vulgate`, `wellcome`
+**Members** (35): `aio`, `analecta-hymnica`, `cgpg`, `cllg-freed`, `cllg-sc`, `corpus-corporum`, `croala`, `damos`, `dbbe`, `digiliblt`, `diorisis`, `dprr`, `e-rara`, `first1k-greek`, `formulae-open`, `glaux`, `glt`, `hypotactic`, `ig-cyprus`, `josephus-latin`, `lasla`, `lexica`, `lila`, `noscemus`, `openmgh`, `pedecerto`, `perseus-greek`, `perseus-latin`, `proiel`, `pta`, `sigla`, `suda-translations`, `ud`, `vulgate`, `wellcome`
 
 ### romance
 
@@ -67,7 +67,7 @@ The Greco-Roman literary lane: the Perseus canons and First1KGreek, Diorisis, LS
 
 The Latin-to-vernacular continuum: CroALa's medieval and neo-Latin opens the desk; late-antique prose, the MGH critical editions, and the Old French treebanks and texts join as their shelves land.
 
-**Members** (44): `analecta-hymnica`, `aranese`, `bdcamoes`, `bfm`, `bim-sahcoba`, `cantigas`, `cantus`, `corpus-corporum`, `croala`, `ctilc`, `cv-sardinian`, `derom`, `digiliblt`, `disco`, `divinum-officium`, `formulae-open`, `gregobase`, `hab-edoc`, `hrcak-marulana`, `josephus-latin`, `littre`, `llct1`, `lo-congres`, `mazarinades`, `meloniromance`, `memis`, `nb-no`, `noscemus`, `openmgh`, `osta`, `pleias-french-books`, `saenkoromance`, `salom`, `socinian-letters`, `theatre-classique`, `typikon-bible`, `ud`, `wellcome`, `wiktionary-ca`, `wiktionary-frm`, `wiktionary-fro`, `wiktionary-oc`, `wiktionary-osp`, `wiktionary-pro`
+**Members** (45): `analecta-hymnica`, `aranese`, `bdcamoes`, `bfm`, `bim-sahcoba`, `cantigas`, `cantus`, `corpus-corporum`, `croala`, `ctilc`, `cv-sardinian`, `derom`, `digiliblt`, `disco`, `divinum-officium`, `e-rara`, `formulae-open`, `gregobase`, `hab-edoc`, `hrcak-marulana`, `josephus-latin`, `littre`, `llct1`, `lo-congres`, `mazarinades`, `meloniromance`, `memis`, `nb-no`, `noscemus`, `openmgh`, `osta`, `pleias-french-books`, `saenkoromance`, `salom`, `socinian-letters`, `theatre-classique`, `typikon-bible`, `ud`, `wellcome`, `wiktionary-ca`, `wiktionary-frm`, `wiktionary-fro`, `wiktionary-oc`, `wiktionary-osp`, `wiktionary-pro`
 
 ### epigraphy
 
@@ -155,7 +155,7 @@ The Ethiopic (Gǝʿǝz) desk in the Oriental-Christian neighborhood: the Beta ma
 
 The OpenITI lane: premodern Arabic and Persian literature at corpus scale — Quran and hadith, history and biography, law and falsafa, the dīwāns and adab — with the Persian shelf (Ḥāfiẓ, Ibn Sīnā) riding the same Arabic-script fold that makes ara/fas cross-searchable — and DiCCAS, disaster accounts excerpted from ten classical sources with catastrophe terminology tagged — and the KITAB text-reuse instrument: upstream-computed reuse edges joining the held OpenITI books pairwise on the intertext desk.
 
-**Members** (15): `althurayya`, `corpus-coranicum`, `corpus-coranicum-manuscripts`, `corpus-coranicum-variants`, `diccas`, `kitab`, `kitab-reuse`, `lane-lexicon`, `makhzan`, `ociana`, `openiti`, `ottoman-ocr`, `pgp-geniza`, `quranic-corpus`, `wiktionary-ar`
+**Members** (16): `althurayya`, `corpus-coranicum`, `corpus-coranicum-manuscripts`, `corpus-coranicum-variants`, `diccas`, `kitab`, `kitab-reuse`, `lane-lexicon`, `makhzan`, `ociana`, `openiti`, `ottoman-ocr`, `pgp-geniza`, `quranic-corpus`, `tanzil`, `wiktionary-ar`
 
 ### hittite
 

@@ -1,0 +1,53 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The list is a cut of a mailed delivery and one text is trimmed (whole:
+# false), so adapter_test stays null.
+source: e-rara
+adapter_test: null
+retrieved: "2026-11-28"
+files:
+  - path: pre-latin-greek-1800.csv
+    refetchable: false
+    provenance: local-trim
+    reason: e-rara's title list was delivered by email (2026-11-25) and has no URL — the header + 11 whole rows
+      cut from it
+    copied: "2026-11-28"
+    whole: false
+    trim: the header line + 11 whole rows, verbatim (BOM and CRLF kept) — README names them
+  - path: records/19625882.xml
+    url: https://www.e-rara.ch/oai?verb=GetRecord&metadataPrefix=mods&identifier=oai:www.e-rara.ch:19625882
+    whole: false
+    trim: none (an OAI answer carries its own responseDate, so a fresh GET always differs)
+  - path: records/6100348.xml
+    url: https://www.e-rara.ch/oai?verb=GetRecord&metadataPrefix=mods&identifier=oai:www.e-rara.ch:6100348
+    whole: false
+    trim: none (an OAI answer carries its own responseDate, so a fresh GET always differs)
+  - path: records/15317117.xml
+    url: https://www.e-rara.ch/oai?verb=GetRecord&metadataPrefix=mods&identifier=oai:www.e-rara.ch:15317117
+    whole: false
+    trim: none (an OAI answer carries its own responseDate, so a fresh GET always differs)
+  - path: works/15317116.xml
+    url: https://www.e-rara.ch/oai?verb=GetRecord&metadataPrefix=mets&identifier=oai:www.e-rara.ch:15317116
+    whole: false
+    trim: none (an OAI answer carries its own responseDate, so a fresh GET always differs)
+  - path: text/19625882.txt
+    url: https://www.e-rara.ch/download/fulltext/plain/19625882
+    whole: true
+    trim: none
+  - path: text/15317117.txt
+    url: https://www.e-rara.ch/download/fulltext/plain/15317117
+    whole: true
+    trim: none
+  - path: text/6100348.txt
+    url: https://www.e-rara.ch/download/fulltext/plain/6100348
+    whole: false
+    trim: the first 4 of its 8 blank-line page blocks, cut at a page boundary
+  - path: responses/no-text-404.html
+    url: https://www.e-rara.ch/download/fulltext/plain/15039349
+    whole: false
+    trim: none (the HTTP 404 error page; fetched for liveness only — an error page is no stable byte claim)
+  - path: responses/oai-iddoesnotexist.xml
+    url: https://www.e-rara.ch/oai?verb=GetRecord&metadataPrefix=mods&identifier=oai:www.e-rara.ch:15317116999
+    whole: false
+    trim: none (an OAI answer carries its own responseDate, so a fresh GET always differs)

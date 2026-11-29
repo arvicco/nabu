@@ -99,6 +99,11 @@ Sources whose adapter is built but awaits the owner's first sync
 - [pcmep.md](pcmep.md) — the Parsed Corpus of Middle English Poetry
   (57 poems c. 1150–1420, Penn-parsed .psd; one release zip delivered
   by the maintainer by email, the download page is password-gated).
+- [e-rara.md](e-rara.md) — e-rara's list of its pre-1800 Latin/Greek
+  titles (one CSV delivered by e-rara by email; the dropped list is the
+  census the paced crawl then fetches unattended from e-rara.ch). The
+  titles themselves carry e-rara's per-title rights statement (Public
+  Domain Mark on nearly all), so this source's fixtures are public.
 
 Public-domain reference scans filed onto the library shelf through
 `nabu ingest` (no adapter; the doc pins the item, its license field,

@@ -72,6 +72,24 @@ class FileFetchTest < Minitest::Test
     assert_nil replay.md5, "no body on 304 → no md5; callers skip the pin check"
   end
 
+  # An adapter whose upstream stamps a volatile header (Tanzil's copyright
+  # year) pins a stable PART of the body, so it reads the held bytes between
+  # the phases; nil on a 304 (nothing fetched).
+  def test_prepare_exposes_the_held_body_for_a_partial_pin
+    body = "<!-- (C) 2007-2026 -->\n<TEI>alpha</TEI>"
+    stub_file(body)
+    fetch = Nabu::FileFetch.new(url: URL, dir: @dir, filename: FILENAME, attic_dir: @attic)
+    fetch.prepare!
+    assert_equal body.b, fetch.body
+    assert_equal Encoding::BINARY, fetch.body.encoding
+    refute File.exist?(File.join(@dir, FILENAME)), "reading the body never touches the tree"
+    fetch.complete!
+    stub_request(:get, URL).with(headers: { "If-Modified-Since" => LAST_MODIFIED }).to_return(status: 304)
+    replay = Nabu::FileFetch.new(url: URL, dir: @dir, filename: FILENAME, attic_dir: @attic)
+    replay.prepare!
+    assert_nil replay.body
+  end
+
   def test_fresh_fetch_writes_the_file_and_pins_the_body_sha256
     stub_file("<TEI>alpha</TEI>")
     result = sync!

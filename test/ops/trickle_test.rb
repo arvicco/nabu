@@ -391,4 +391,75 @@ class TrickleTest < Minitest::Test
                  "held 1, remaining 5 — delay 30.0s/request, slice 60\n", out.string
     assert_nil T::Control.disk_counts({})
   end
+
+  # -- run cards (local/runs/) --------------------------------------------------
+
+  def run_cards(alive: ->(_pid) { true }) = Nabu::Ops::RunCards.new(dir: File.join(@tmp, "local", "runs"), alive: alive)
+
+  def carded_runner(engines, cards: run_cards, warnings: [])
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(line) { warnings << line })
+    T::Runner.new(slug: "alpha", engines: engines, paths: @paths, pid: 4242, card: recorder)
+  end
+
+  def test_the_runner_writes_a_crawl_card_from_start_to_finish
+    seen = []
+    cards = run_cards
+    eng = engine(universe: %w[a b c], hook: ->(_id) { seen << cards.all.map(&:state) })
+    carded_runner({ "books" => eng }, cards: cards).run!
+
+    assert_equal [%w[running]] * 3, seen, "the card reads running while the crawl runs"
+    card = cards.all.first
+    assert_equal ["crawl", "alpha", 4242, "finished", 0],
+                 [card.kind, card.scope, card.pid, card.state, card.exit_status]
+    assert_equal @paths.log, card.log
+    assert_equal "owner", card.started_by
+    assert_nil card.price_seconds, "the trickle announces no price"
+    assert_equal T::CARD_HEARTBEAT, card.heartbeat_every
+    assert_match(/\ASUMMARY alpha: .* — cone end/, card.result)
+  end
+
+  def test_a_stopped_crawl_card_reads_stopped_and_a_fatal_one_carries_a_failing_exit_status
+    cards = run_cards
+    eng = engine(universe: %w[a b c d], hook: ->(id) { File.write(@paths.stop, "") if id == "b" })
+    carded_runner({ "books" => eng }, cards: cards).run!
+    assert_equal %w[stopped], cards.all.map(&:state)
+
+    FileUtils.rm_rf(cards.dir)
+    eng = engine(universe: %w[x y], hook: ->(id) { raise Nabu::FetchError, "HTTP 400 for #{id}" })
+    carded_runner({ "books" => eng }, cards: cards).run!
+    card = cards.all.first
+    assert_equal ["finished", 1], [card.state, card.exit_status]
+    assert_match(/fatal: Nabu::FetchError/, card.result)
+  end
+
+  def test_an_unwritable_card_directory_never_fails_the_crawl
+    FileUtils.mkdir_p(File.join(@tmp, "local"))
+    File.write(File.join(@tmp, "local", "runs"), "a file where the card directory should be")
+    warnings = []
+    summary = carded_runner({ "books" => engine(universe: %w[a b]) }, warnings: warnings).run!
+
+    assert_equal "cone end — every lane exhausted", summary.stop_reason
+    assert_equal 2, @held.size
+    assert_equal 1, warnings.size
+    assert_match(/\Arun card: could not write/, warnings.first)
+  end
+
+  def test_start_consults_the_overlap_table_over_the_live_run_cards
+    cards = run_cards
+    cards.start!(kind: "crawl", scope: "alpha", pid: 999, started_by: "owner")
+    ctl = T::Control.new(paths: @paths, canonical_dir: File.join(@tmp, "canonical"), alive: ->(_) { false },
+                         spawner: ->(**) { flunk "no spawn on a refusal" }, out: StringIO.new,
+                         sleeper: ->(_) {}, cards: cards)
+    error = assert_raises(T::Refused) { ctl.start!(engines: { "books" => engine(universe: %w[a]) }, settle: 0) }
+    assert_match(/a crawl of alpha is running \(pid 999, run card .*\) — one fetcher per source/, error.message)
+  end
+
+  def test_start_is_admitted_beside_a_live_rebuild_card
+    cards = run_cards
+    cards.start!(kind: "rebuild", scope: "corpus", pid: 999, started_by: "owner")
+    ctl = T::Control.new(paths: @paths, canonical_dir: File.join(@tmp, "canonical"),
+                         alive: ->(pid) { pid == 777 }, spawner: ->(**) { 777 }, out: StringIO.new,
+                         sleeper: ->(_) {}, cards: cards)
+    assert_equal 777, ctl.start!(engines: { "books" => engine(universe: %w[a]) }, settle: 0)
+  end
 end

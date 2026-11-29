@@ -79,6 +79,14 @@ class SourceReadTest < Minitest::Test
                  "hbo/arc keep upstream mark order (Normalize::NFC_EXEMPT_LANGUAGES)"
   end
 
+  def test_nfc_honors_the_named_source_exemption_list
+    tanzil = "لَّ" # lam + shadda + fatha: NFC swaps the marks
+    assert_equal tanzil, Nabu::Adapters::SourceRead.nfc(tanzil, language: "ara", source: "tanzil"),
+                 "verbatim-only sources keep upstream bytes (Normalize::NFC_EXEMPT_SOURCES)"
+    assert_equal "لَّ", Nabu::Adapters::SourceRead.nfc(tanzil, language: "ara", source: "openiti")
+    assert_equal "لَّ", Nabu::Adapters::SourceRead.nfc(tanzil, language: "ara")
+  end
+
   def test_nfc_of_invalid_bytes_is_a_parse_error_not_an_encoding_error
     assert_raises(Nabu::ParseError) { Nabu::Adapters::SourceRead.nfc(BROKEN.dup.force_encoding("UTF-8"), language: "grc") }
   end

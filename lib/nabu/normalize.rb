@@ -456,6 +456,46 @@ module Nabu
       NFC_EXEMPT_LANGUAGES.include?(primary_subtag(language))
     end
 
+    # == The per-SOURCE NFC exemption (owner ruling 2026-11-28)
+    #
+    # The Hebrew precedent, narrowed to a source: a text whose licence
+    # forbids ANY change is stored byte-verbatim whatever its language, so
+    # NFC (which reorders combining marks — the Uthmani Quran writes shadda
+    # before its vowel, which NFC swaps, in 5,748 of Tanzil's 6,236 verses)
+    # never touches it, while every other source in that language keeps the
+    # NFC invariant (the Arabic prose corpus still normalizes — this is NOT
+    # a language exemption for Arabic). Keyed on the source slug; a passage
+    # names its source by the urn:nabu:<slug>: namespace it carries (see
+    # .nfc_exempt_passage?). Consulted where the language list is: Passage
+    # construction, SourceRead.nfc at the adapter boundary, and the
+    # conformance suite's NFC check. The search side is unaffected, exactly
+    # as for hbo/arc: search_form/query_forms fold through NFC + mark strip.
+    #
+    #   tanzil — the Tanzil Quran Text (Uthmani 1.1): "Permission is granted
+    #            to copy and distribute verbatim copies of this text, but
+    #            CHANGING IT IS NOT ALLOWED."
+    NFC_EXEMPT_SOURCES = %w[tanzil].freeze
+
+    # The urn:nabu: namespace — urn:nabu:<slug>:… names its source.
+    NABU_URN_SOURCE = /\Aurn:nabu:([^:]+):/
+
+    # True when the source +slug+ is on the per-source exemption list.
+    def self.nfc_exempt_source?(slug)
+      NFC_EXEMPT_SOURCES.include?(slug)
+    end
+
+    # The source slug a urn:nabu: URN names, or nil for any other scheme.
+    def self.urn_source(urn)
+      urn.to_s[NABU_URN_SOURCE, 1]
+    end
+
+    # True when a passage's stored text is exempt from the NFC invariant:
+    # its language is on NFC_EXEMPT_LANGUAGES or its URN names a source on
+    # NFC_EXEMPT_SOURCES.
+    def self.nfc_exempt_passage?(language:, urn:)
+      nfc_exempt?(language) || nfc_exempt_source?(urn_source(urn))
+    end
+
     # The TRUE search form stored in Passage#text_normalized, minted ONCE at
     # the adapter boundary (Passage.new defaults to this — the single place
     # folding happens). NFC → downcase → script neutralization (P27-2, when

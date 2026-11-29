@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "aspr blbooks bosworth-toller cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp fornsvenska fsv-lexica grand-tour hab-edoc helipad iswoc leme med-headwords menota menotec nb-no perseus-anglit ppchy proiel ref rem ren rundata runesdb stationers-register statutes-realm ud wellcome wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-got wiktionary-non wiktionary-ofs wiktionary-sco zoega"
+  sources: "aspr blbooks bosworth-toller cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp fornsvenska fsv-lexica grand-tour hab-edoc helipad iswoc leme med-headwords menota menotec nb-no pcmep perseus-anglit ppchy proiel ref rem ren rundata runesdb stationers-register statutes-realm ud wellcome wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-got wiktionary-non wiktionary-ofs wiktionary-sco zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -50,6 +50,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `menota` | Menota — the Medieval Nordic Text Archive (clarino.uib.no) | attribution |
 | `menotec` | Menotec — Old Norwegian treebanks + the Poetic Edda (Codex Regius), PROIEL scheme | nc |
 | `nb-no` | Nasjonalbiblioteket — public-domain books, page OCR (National Library of Norway) | open |
+| `pcmep` | PCMEP — Parsed Corpus of Middle English Poetry (Zimmermann) | research_private |
 | `perseus-anglit` | Perseus Digital Library — canonical Old English literature (Beowulf) | attribution |
 | `ppchy` | PPCHY — Penn Parsed Corpus of Historical Yiddish (Santorini) | nc |
 | `proiel` | PROIEL Treebank | nc |

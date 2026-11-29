@@ -1874,6 +1874,17 @@ II Kings, Radak, Abarbanel and the Talmud's retellings.
 Expected counts from the fixture-time censuses (the gate's first syncs
 confirm them):
 
+**`pcmep`** — the Parsed Corpus of Middle English Poetry (Richard
+Zimmermann, release Nov 2025): 56 poems / 21,621 hand-parsed
+sentences of Middle English verse, c. 1150–1420 — The Grave, Poema
+Morale, the Proverbs of Alfred, The Owl and the Nightingale, King
+Horn, Havelok, Sir Orfeo, Amis and Amiloun, Laurence Minot, Wynnere
+and Wastoure, the Siege of Jerusalem, Hoccleve's Letter of Cupid.
+Every sentence carries its full PPCME2-scheme parse and the verse
+line breaks; each poem is staged by the corpus's own period band.
+Held for private research under the pcmep.net terms (no
+redistribution).
+
 **`ppchy`** — the Penn Parsed Corpus of Historical Yiddish (Beatrice
 Santorini, 2021): 63 texts / 17,861 hand-parsed sentences, about
 206,000 words of Yiddish from the oldest dated letter (Regensburg,
@@ -2758,3 +2769,25 @@ document, and his readings of a verse are a passage cited sura.verse
 beside the Cairo text, every word keyed to its place in the verse, in
 the project's transliteration. Readers are dated by their death and
 placed by their city (Kufa, Basra, Medina, Mecca). CC BY-SA 4.0.
+
+**`tanzil`** — the Tanzil Quran Text (Tanzil Project, Uthmani text
+version 1.1): the 114 suras and 6,236 verses, fully vocalized with the
+Quranic annotation signs, kept byte for byte as Tanzil publishes them —
+the licence allows verbatim copies only, so this one source is exempt
+from the library's Unicode normalization (search still folds the marks,
+so an unvocalized query finds a verse). It is the text the Quranic
+Arabic Corpus morphology is keyed to, cited the same way
+(`urn:nabu:tanzil:2:255` beside `urn:nabu:quranic-corpus:2:255`).
+Creative Commons Attribution 3.0; credit Tanzil Project, tanzil.net.
+
+**`e-rara`** — the pre-1800 Latin and Greek prints of e-rara.ch, the
+Swiss rare-books platform run by the ETH Library Zurich: incunabula and
+early prints from Basel, Zurich and Geneva, Reformation theology,
+university disputations, early-modern science and medicine in Latin,
+Greek editions of the classics and the Fathers. Each title or volume is
+a document and each printed page that carries text a passage, in
+e-rara's own uncorrected OCR (long s, ligatures, uneven Greek). The
+harvest runs in paced slices under e-rara's permission for a
+non-commercial research library (by email, 2026-11-25) and is still in
+progress: the first slice holds 236 titles printed 1483–1561. Held for
+private research; e-rara marks the titles themselves Public Domain.

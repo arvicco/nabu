@@ -211,6 +211,11 @@ class DerivabilityWritersTest < Minitest::Test
   # issue page XML under issues/<oid>.xml (tmp+rename); its
   # .niupepa-crawl.json ledger is written by the paced-crawl engine — the
   # same crawl law kind.
+  # The e-rara adapter writes canonical/e-rara/ inside Adapter#fetch: the
+  # dropped title list (moved in by ManualDrop with its .manual-fetch.json
+  # pin), each work's METS under works/<otid>.xml and each title's MODS
+  # record + plain text under records/ and text/ (.part + rename); its two
+  # ledgers are written by the paced-crawl engine — the same crawl law kind.
   # The ntvmr adapter writes canonical/ntvmr/ inside Adapter#fetch: the
   # INTF Liste (liste.xml, written only after its truncation defense) with
   # its dated .ntvmr-census.json manifest, and the transcript TEI under
@@ -327,6 +332,13 @@ class DerivabilityWritersTest < Minitest::Test
   # progress log: operational scratch the loop reads, never library state
   # and never read by a rebuild. Its crawl writes go through the engine
   # (paced_crawl) and the adapter's fetch_one, already censused.
+  # ops/run_cards (Ops::RunCards, architecture §20) is the ONE writer of
+  # local/runs/ — one small JSON card per long run (kind, scope, pid,
+  # timestamps, state, log path, announced price, starter, exit status),
+  # tmp + rename: operational state on the local/trickle/ pattern, read by
+  # `nabu runs` and the overlap table, never library state and never read
+  # by a rebuild. The trickle runner and the rebuild reach it only through
+  # its Recorder (test_run_cards_write_only_through_their_gateway).
   # ops/outreach_probe (`rake outreach:probe`) writes ONE file: its
   # previous-run observations (probes-last.yml) beside the probe list in
   # the gitignored boards dir (.docs/outreach/) — the delta baseline of a
@@ -414,6 +426,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/mnc_wikisource.rb nabu/adapters/shiratori_shm.rb nabu/adapters/nb_no.rb
     nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
+    nabu/adapters/e_rara.rb
     nabu/language_shelf.rb nabu/lemma_shelf.rb nabu/date_shelf.rb nabu/meter_shelf.rb
     nabu/library_shelf.rb nabu/note_shelf.rb
     nabu/source_shelf.rb nabu/ingest.rb
@@ -423,7 +436,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/ops/axis_pages.rb nabu/ops/site_data.rb nabu/ops/llms_txt.rb
     nabu/ops/sources_table.rb
     nabu/ops/skill_pack.rb nabu/ops/outreach_probe.rb nabu/ops/proof_cadence.rb
-    nabu/ops/drill.rb nabu/ops/trickle.rb
+    nabu/ops/drill.rb nabu/ops/trickle.rb nabu/ops/run_cards.rb
     nabu/data_build/runner.rb nabu/data_build/sources_bib.rb
     nabu/data_build/places_lpf_builder.rb nabu/data_build/readme_index.rb
     nabu/fixture_sentinel.rb nabu/local_migration.rb
@@ -472,6 +485,25 @@ class DerivabilityWritersTest < Minitest::Test
     assert_equal %w[nabu/reuse_census.rb nabu/store/reuse_postings.rb],
                  grep_files(/\b(wanted|raw)_writer\(|finalize_shard!/),
                  "the build's writers run only inside the census"
+  end
+
+  # The run-card store (local/runs/): ONE gateway names the directory and
+  # performs the writes. Every file that opens the gateway is named here:
+  # the writers go through RunCards::Recorder (which rescues the gateway's
+  # own error, so a card write never fails the run it describes); the rest
+  # only read.
+  RUN_CARD_WRITERS = %w[nabu/cli/admin.rb nabu/ops/trickle.rb].freeze
+  RUN_CARD_READERS = %w[nabu/cli/runs.rb nabu/cli/sync.rb].freeze
+
+  def test_run_cards_write_only_through_their_gateway
+    assert_equal %w[nabu/ops/run_cards.rb], grep_files(%r{DIRNAME = "runs"|"local/runs}),
+                 "only the gateway names the run-card directory"
+    assert_equal (RUN_CARD_WRITERS + RUN_CARD_READERS).sort, grep_files(/RunCards\.new\(/),
+                 "a new file opening the run-card gateway is a deliberate allowlist decision"
+    assert_equal RUN_CARD_WRITERS, grep_files(/RunCards::Recorder\.new\(/),
+                 "card writers go through the never-fail Recorder"
+    assert_empty grep_files(/\.(beat|finish)!\(\s*(id|card_id)\b/) - %w[nabu/ops/run_cards.rb],
+                 "no caller drives the gateway's write verbs directly"
   end
 
   private

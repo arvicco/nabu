@@ -208,6 +208,8 @@ module Nabu
           #                        (raw_dating verbatim); place = the findspot name + its WGS84
           #                        pair (EDCS "?" = unknown names nothing, the pair still places)
           "edr" => :structured,
+          "e-rara" => :structured, # the MODS record's print-year envelope (class edition, the
+          #                          transcribed imprint date as raw); place = the imprint place
           "eebo-tcp" => :structured,
           "elektire" => :structured, # P117-2: the portal's century of origin as an
           #                            envelope (composition class)
@@ -437,6 +439,9 @@ module Nabu
           "syriac-corpus" => :when_key,
           "syriac-htr-gt" => :structured, # each manuscript's own date (the ÖNB colophon's 1554;
           #                                 SMMJ 36's 1100–1399); place = Vienna for the ÖNB codex
+          "tanzil" => :work_era, # the Quran's attributed composition era
+          #                        (config/work_eras.yml, keyed on metadata "work");
+          #                        the text file carries no date field
           "te-wikisource" => :edition_year_text, # P140: the scan Index సంవత్సరం= print year,
           #                                         else the header's (date_class edition —
           #                                         never the poets' composition era)

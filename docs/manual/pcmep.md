@@ -69,7 +69,8 @@ function of `canonical/`.
 ## What to expect
 
 One document per poem (`urn:nabu:pcmep:<text code>`, e.g.
-`urn:nabu:pcmep:TheGrave`) — 57 documents, the 57 rows of
+`urn:nabu:pcmep:TheGrave`) — 56 documents in the Nov 2025 release
+(21,621 passages); the site lists 57 texts, see
 <https://pcmep.net/texts.php>; one passage per parse tree (each poem's
 per-text page on pcmep.net gives its "Token count" = trees). Members
 that are not `<band>.<text>.psd` files are counted in the sync's

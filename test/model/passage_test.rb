@@ -171,6 +171,31 @@ class PassageTest < Minitest::Test
     assert_raises(Nabu::ValidationError) { build(language: "hbo", text: "", text_normalized: nil) }
   end
 
+  # -- the per-SOURCE NFC exemption (owner ruling 2026-11-28) ----------------
+  #
+  # Upstream Tanzil bytes of ٱللَّهُ (Q 112:1): lam + SHADDA U+0651 before
+  # FATHA U+064E — the order NFC swaps (ccc 33 vs 30).
+  TANZIL_ALLAHU = "ٱللَّهُ"
+
+  def test_an_exempt_source_stores_its_text_byte_verbatim
+    refute TANZIL_ALLAHU.unicode_normalized?(:nfc), "the pin must be a genuinely NFC-unstable sequence"
+    passage = build(urn: "urn:nabu:tanzil:112:2", language: "ara", text: TANZIL_ALLAHU, text_normalized: nil)
+    assert_equal TANZIL_ALLAHU.b, passage.text.b, "stored exactly as upstream ships it"
+    assert_equal "الله", passage.text_normalized, "the search side still folds through NFC"
+  end
+
+  def test_the_same_language_from_another_source_keeps_the_nfc_invariant
+    assert_raises(Nabu::ValidationError) do
+      build(urn: "urn:nabu:openiti:0001:1", language: "ara", text: TANZIL_ALLAHU, text_normalized: nil)
+    end
+  end
+
+  def test_an_exempt_source_still_rejects_invalid_utf8_and_empty_text
+    invalid = "abc\xFF".dup.force_encoding(Encoding::UTF_8)
+    assert_raises(Nabu::ValidationError) { build(urn: "urn:nabu:tanzil:1:1", language: "ara", text: invalid) }
+    assert_raises(Nabu::ValidationError) { build(urn: "urn:nabu:tanzil:1:1", language: "ara", text: "") }
+  end
+
   def test_non_exempt_languages_keep_the_nfc_invariant
     # The exemption is per-language, not a general loosening: Greek (and
     # every other language) still refuses non-NFC text.

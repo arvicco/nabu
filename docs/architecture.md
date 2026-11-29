@@ -84,6 +84,8 @@ nabu/
 │   │                            #   mine command through Store::MinedLinks; rebuild never touches it
 │   ├── reuse/<build>/           # (§15, the postings engine): per-scope gram-postings stores — written only
 │   │                            #   by `nabu reuse build` through Store::ReusePostings; rebuild never touches it
+│   ├── runs/                    # (§20, run cards): <id>.json — one card per long run, written only by
+│   │                            #   Ops::RunCards, read by `nabu runs`; never library state
 │   └── trickle/                 # (§19, the trickle runner): <slug>.pid / .log / .stop — a standing crawl's
 │                                #   run-state, written only by Ops::Trickle; never library state
 ├── db/                          # DERIVED — all of it; `nabu rebuild` re-mints every file but vectors
@@ -139,10 +141,11 @@ Key decisions:
 - **Neutral model, not neutral file format.** Adapters emit `Document`/`Passage` Ruby objects; the shared loader handles all persistence. Adapters never touch SQL.
 - **Passage = the citable unit.** For CTS sources, the smallest citation level (line, section). For treebanks, the sentence. For ad-hoc, the page or editor-defined chunk. Fields: `urn`, `language` (BCP-47 with ISO-639-3, e.g. `grc`, `chu`, `hit`), `text` (NFC Unicode), `text_normalized` (the TRUE search form, minted once at the adapter boundary: `Passage.new` defaults it to `Normalize.search_form` — marks stripped, downcased, plus per-language rules (grc final-sigma ς→σ; lat v→u, j→i; conventions.md §9). The FTS index stores it as-is; queries carry no language, so `Query::Search` matches the union of per-language query folds via `Normalize.query_forms` — script-scoped since P79-1 (P81-2 for the script neutralizations): a rule only touches queries whose dominant script it declares, unless `--lang` asserts its language; conventions.md §9), `annotations` (JSON: lemmas, morphology if source provides), `sequence`, `document_id`.
 - **The NFC invariant, and its one named exception (P26-3, owner ruling 2026-07-18).** `text` is NFC Unicode, normalized once at the adapter boundary (`Nabu::Normalize.nfc`) and *refused* non-NFC by `Passage` construction — for every language **except Biblical Hebrew and Biblical Aramaic** (`Normalize::NFC_EXEMPT_LANGUAGES = ["hbo", "arc"]`). NFC canonical ordering *reorders* Hebrew combining marks (dagesh/shin-dot ccc 21/24 vs vowel points ccc 10–19), silently rewriting the Masoretic mark order the Westminster Leningrad Codex ships; upstream OSHB warns against NFC outright, and the warning is measured-true (Ruth 1:1 is not NFC-stable — the pinned regression fixture). So `hbo`/`arc` text is stored **byte-verbatim exactly as upstream ships it**: `Passage` validates UTF-8 well-formedness only, and the adapter conformance suite asserts the same seam, keyed on the central exemption list so no adapter can quietly opt another language out. Find-ability is unaffected — `text_normalized` and query folding pass through NFC + mark strip on the search side regardless (an unpointed `בראשית` finds the pointed verse). Content hashing still works: the WLC is internally mark-order-consistent, so one text remains one byte sequence within the shelf. See conventions §1. The exemption extends to the dictionary shelf (P30-1): `DictionaryEntry` headword/gloss/body in an exempt language are validated verbatim-UTF-8, not NFC (measured on the OSHB lexicon: 4,053 LexicalIndex / 3,796 HebrewStrong / 4,720 BDB headwords are not NFC-stable), while `headword_folded` — the minted search form — stays NFC for every language.
+- **The per-source NFC exemption (owner ruling 2026-11-28).** The Hebrew precedent, narrowed to a SOURCE: a text whose licence forbids any change to it is stored byte-verbatim whatever its language — `Normalize::NFC_EXEMPT_SOURCES = ["tanzil"]` (the Tanzil Quran Text: "Permission is granted to copy and distribute verbatim copies of this text, but CHANGING IT IS NOT ALLOWED"; NFC would reorder shadda before its vowel in 5,748 of its 6,236 verses). It is deliberately NOT a language exemption: every other Arabic source (the OpenITI prose corpus, the Cairo text of Corpus Coranicum) keeps the NFC invariant. A passage names its source by the `urn:nabu:<slug>:` namespace it carries, so `Normalize.nfc_exempt_passage?(language:, urn:)` — the language list OR the source list — is the one predicate `Passage` construction and the conformance suite's NFC check consult, and `SourceRead.nfc(text, language:, source:)` honors the source list at the adapter boundary. Find-ability is unaffected for the same reason as hbo/arc: `text_normalized` and the query folds pass through NFC + mark strip (a bare-letter `قل هو الله احد` finds the verbatim pointed verse).
 - **Parser families as components.** `EpidocParser`, `ProielParser`, `ConlluParser`, `AtfParser` are standalone, individually tested classes; adapters are thin compositions (Perseus ≈ EpidocParser + repo layout knowledge + URN extraction). New source in a known family ≈ 100 lines. The one-pass `Nokogiri::XML::Reader` TEI families share their boilerplate through `Adapters::StreamingTeiParser` (canonical-path resolution, the extraction seam, the positional `:b<k>` collision tolerance, Document assembly) and its `Walker` (the Reader dispatch scaffold); header mining, citation grammar and unit shaping stay in each family. The base sits in every composing family's derivation closure, so a skeleton edit deliberately re-derives all of them — the reason nothing source-specific belongs in it.
 - **Idempotency via content hashing.** Loader upserts on `urn`; a passage row stores `content_sha256`. Unchanged content is skipped; changed content bumps `revision` and journals the old hash. Deletions upstream mark rows `withdrawn`, never hard-delete. **The within-pass collision seam (P39-4):** "changed content bumps revision" means a legitimate update *across runs*; two files claiming one `urn` *within a single load pass* would instead make revision inflation glob-order-dependent (the last file parsed silently wins — the diorisis rebuild's `~3 updated` on a clean db, from an adapter minting the same urn thrice). So a urn re-encountered in the same pass is **kept-first**: identical content is an idempotent skip, different content is a `collision` — journaled loudly, counted (`LoadReport#collided`, surfaced as `!N collision`), the first file's content preserved deterministically. The discriminator is purely "already persisted this pass"; a urn seen for the first time this pass revises exactly as before. Adapters should mint unique urns so the seam never fires (diorisis disambiguates upstream's reused `tlgAuthor:tlgId` by a title slug); the seam is the loader-side invariant that no future adapter bug can silently last-writer-wins.
 - **Upstream deletions never destroy local data.** Git-based fetch attics the deleted file (§8); the adapter base rediscovers attic documents generically (`Adapter#discover_with_attic` — subclasses implement only `discover`, a urn found both live and in the attic resolves live-wins) and the loader marks them `retired_upstream` — live, searchable, exportable. `withdrawn` keeps meaning "absent from canonical entirely".
-- **The encoding/bounds belt at the read seam.** Bad upstream bytes are a quarantine, never an abort: `Nabu::Adapters::SourceRead` turns invalid UTF-8 (`utf8_file` / `utf8`, with the opt-in `:severed_tags` repair for TITUS-style multibyte characters cut by a tag), non-NFC text in a non-exempt language (`nfc`, honoring `NFC_EXEMPT_LANGUAGES`) and a byte pointer past its buffer (`slice` — never a short read decoded as if whole) into `Nabu::ParseError`, the loader's per-document net. Two more readers keep big or archived sources on the belt: `utf8_lines` streams a file line by line (each line UTF-8-checked, never slurped — the multi-hundred-MB JSONL case), and `zip_file` + `utf8_member` read a held ZIP and check each member's text under the member's name. It lives under `adapters/`, so the per-source parser closure covers it (an edit re-derives only the adapters that read through it). `test/adapters/source_read_conventions_test.rb` is a ratchet over every adapter file's bare reads, hand-rolled `valid_encoding?` guards and `byteslice` calls (`test/adapters/source_read_baseline.yml`): counts may only fall, so new adapter code reads through the belt and each migration lowers the allowance in the same change.
+- **The encoding/bounds belt at the read seam.** Bad upstream bytes are a quarantine, never an abort: `Nabu::Adapters::SourceRead` turns invalid UTF-8 (`utf8_file` / `utf8`, with the opt-in `:severed_tags` repair for TITUS-style multibyte characters cut by a tag), non-NFC text in a non-exempt language (`nfc`, honoring `NFC_EXEMPT_LANGUAGES` and, given the caller's `source:`, `NFC_EXEMPT_SOURCES`) and a byte pointer past its buffer (`slice` — never a short read decoded as if whole) into `Nabu::ParseError`, the loader's per-document net. Two more readers keep big or archived sources on the belt: `utf8_lines` streams a file line by line (each line UTF-8-checked, never slurped — the multi-hundred-MB JSONL case), and `zip_file` + `utf8_member` read a held ZIP and check each member's text under the member's name. It lives under `adapters/`, so the per-source parser closure covers it (an edit re-derives only the adapters that read through it). `test/adapters/source_read_conventions_test.rb` is a ratchet over every adapter file's bare reads, hand-rolled `valid_encoding?` guards and `byteslice` calls (`test/adapters/source_read_baseline.yml`): counts may only fall, so new adapter code reads through the belt and each migration lowers the allowance in the same change.
 - **Fetch is separated from parse** so tests never need network and `nabu sync --parse-only` can re-run after parser fixes without re-downloading.
 - **Parallel replay: forked parse workers, one writer.** Because parse never touches SQL, `nabu rebuild` (full and incremental) fans an adapter's `#parse` out to a pool of forked workers (`Nabu::ParsePool`) while the loader stays the single writer. Opt-in per adapter (`self.parallel_parse? = true`, declared only after auditing `#parse` as pure per ref — no cross-ref state beyond pure memo caches, no discovery-time handle used at parse time); every other source replays in-process. The loader discovers in full first (workers inherit the adapter as discovery left it), then consumes results **in parse order** through a bounded reorder window, replaying the serial walk's exact call sequence — documents, quarantines, rule skips and attic "superseded" journals at their own slots — so the persisted catalog is byte-identical at any worker count (pinned by `test/store/loader_equivalence_test.rb`). A parse exception crosses the fork as itself and meets the serial rescue discipline at its slot; a worker that dies aborts the load (`Nabu::ParseWorkerError`), never a quarantine. Worker count: `nabu rebuild --parse-workers N`, else `rebuild.parse_workers` in the settings overlay, else cores − 1 capped at 8; `1` is the serial path exactly. Sync stays serial.
 - **Parallel translations are a per-source opt-in (P7-4).** `translations: true` in `sources.yml` reaches the adapter through `SourceRegistry::Entry#build_adapter` — the one construction seam sync/rebuild/verify share; no-arg `.new` stays every adapter's contract and the default. A translations-on Perseus additionally ingests the highest `perseus-eng<n>` edition per work as an ordinary document (language `eng`, its own edition urn, same license); the shared CTS citation scheme makes passage alignment a pure query (`Query::Parallel`, `nabu show <urn> --parallel [lang]` — suffix-equality pairing, unmatched suffixes shown one-sided). ORACC is the second sibling family (P13-4): a translations-on Oracc crawls the official per-text HTML fragments (project-scoped: `Oracc::TRANSLATION_PROJECTS` — SAA-first staging; stage 2 = the full project list since P14-4, the tr-en metadata gate keeping translation-less projects inert) and mints `-en` sibling documents whose passage suffixes are the tablet's own line labels; `Query::Parallel`'s work notion covers both shapes (CTS work prefix + edition slug; ORACC tablet urn + `-<variant>`), and the translation prose carries `license_override: "attribution"` (CC BY-SA project content) while the source stays CC0/open. **The work notion is a registry declaration, not a code chain (P34-0):** what counts as a sibling is the source row's `siblings:` key — `cts` (the dotted-version form) or a list of `"-"`-leading variant-tail patterns (`["-en"]`, `["-(eng|ita|dipl)"]`, the ORACC `["-[a-z]+"]` open run) — compiled by `Query::SiblingFamilies` into the ONE generic matcher `Query::Parallel` consults. The ten per-source frozen regex constants that used to live in `Parallel` (CTS, ORACC, Freising, Damaskini, SuttaCentral, TLA-HF, AES, RIIG, OpenEtruscan+ItAnt, ETCSL — each new sibling shape an owner repro + a code rider through P29/P30/P32) retired into declarations; a declared tail is a **census claim** (no upstream id ends in it — exactly what each constant's comment used to freeze). The live registry holds 18 sibling declarations (as of P78); I.Sicily shows the shape: `["-en", "-it", "-translit"]` — the `-translit` layer sibling (the Latin-script rendering of a Greek-script carving, suffix-equal to the primary, reachable by explicit `--parallel <lang>`, the ItAnt `-dipl` stance) plus the `-en`/`-it` prose translations (whole-text coarse blocks anchored at the primary's first line via a synthesized `corresp`, the ETCSL loose-alignment mechanism). The sibling grammar is a **global installation fact** (`SiblingFamilies.default` reads the installation's own `sources.yml`, not a redirected-catalog config). A tail list compiles under the urn namespace `urn:nabu:<slug>:` unless the row names its namespaces with `sibling_namespaces:` — papyri-ddbdp's translation siblings (`<edition urn>-trans-<translation id>`, `siblings: ["-trans-[0-9A-Za-z.-]+"]`) live under `ddbdp` and `dclp`, so the row declares `sibling_namespaces: [ddbdp, dclp]`.
@@ -3269,3 +3272,97 @@ finished / DIED — a dead pid without a SUMMARY line), its held/remaining
 counted from disk by the lanes' offline diagnosis, never the log. The runner only
 crawls: it never loads, never syncs, never touches db/; the loop reads the
 log and the crawl ledger and controls nothing in it.
+
+## 20. Run cards and the overlap table
+
+Long runs — a trickle crawl that lasts days, a rebuild that lasts hours —
+each kept their state in their own place (a pidfile and log, a ledger row,
+the process table). The run card is the one common record, and the overlap
+table is the one statement of which runs may share the box.
+
+**The run card** (`Nabu::Ops::RunCards`, `lib/nabu/ops/run_cards.rb`): one small JSON
+file per run under `local/runs/<id>.json`, the id being
+`<UTC start>-<kind>-<scope>-<pid>`. Fields: `kind` (crawl, sync, load,
+index, maintain, embed, lemma, reuse, rebuild), `scope` (a source slug or
+`corpus`), `pid`, `started_at` / `heartbeat_at` / `finished_at` (UTC ISO
+8601), the recorded `state`, `log` (the run's log path), `price_seconds`
+and `price_note` (what the run announced at start; null = unpriced, said
+plainly), `started_by` (`owner`, or `loop` when the starter sets
+`NABU_RUN_BY=loop`), `exit_status`, `result` (one line), and
+`heartbeat_every` (seconds; null = no heartbeat promised). `RunCards` is the
+only writer (the derivability writer census): whole-file rewrites through
+tmp + rename, every filesystem failure raised as `RunCards::Error`. Runs
+write through `RunCards::Recorder`, which rescues that error, prints one
+line to the run's own log and falls silent — a card can never fail the run
+it describes — and throttles heartbeat writes (to `heartbeat_every`, else
+60 s). Operational state, like `local/trickle/`: never library state, never
+read by a rebuild. Both modules live under `ops/`, outside the derivation
+fingerprint's shared core — nothing in them shapes a derived row, so an
+edit to them dirties no stamp.
+
+A run records only what it knows about itself: `running` at start, then
+`finished` (its exit status saying how) or `stopped` (a requested stop or
+an interrupt). The reader computes the rest at read time — no daemon: a
+`running` card whose pid is gone reads **died**; a `running` card whose pid
+lives but whose declared heartbeat has been silent for
+`RunCards::STALL_FACTOR` (5) intervals reads **stalled**. A card without a
+declared heartbeat never reads stalled. A recycled pid can only make a dead
+run read as running (the `ProcessProbe` conservative error).
+
+Writers today: the trickle runner (kind `crawl`, its SUMMARY line as the
+result, heartbeat on every answered request and during its pauses, declared
+at 120 s or the lane's own pace when slower) and both rebuild flavours
+(kind `rebuild`, scope `corpus`; the full run carries the preflight's summed
+price and its run log, the incremental run is unpriced because the only
+ledger estimate is the full rebuild's; heartbeat on stages and load ticks,
+none declared, since a corpus stage can be silent for hours). A refused
+rebuild writes no card.
+
+**`nabu runs`** (`lib/nabu/cli/runs.rb`) lists the cards — live first, then
+the 20 most recent ended ones (`--all` for every one) — with state, kind,
+scope, pid, start time and age or duration and exit status, starter, id;
+`nabu runs show ID` (an id or a unique prefix) prints one card in full;
+`--json` on both. It reads the cards and probes each pid, nothing more.
+
+**The overlap table** (`Nabu::Ops::RunAdmission`, `lib/nabu/ops/run_admission.rb`).
+Every kind maps to one resource class: crawl → fetch-only; sync, load →
+catalog writer; index, maintain → index writer; embed, lemma, reuse → side
+store (vectors, the lemma shelf, the reuse postings); rebuild → rebuild.
+Starting class (row) against a live run's class (column):
+
+| starting \ live | fetch-only | catalog writer | index writer | side store | rebuild |
+|---|---|---|---|---|---|
+| fetch-only | yes, other source only | yes | yes | yes | yes (named, not blocking) |
+| catalog writer | yes | queue | queue | yes | no |
+| index writer | yes | queue | no | yes | no |
+| side store | yes | yes | yes | one per store | no |
+| rebuild | yes | no | no | no | no |
+
+"Queue" admits: the catalog write window (`CatalogWriteLock`) serializes the
+pair, as before; the table decides and never locks or waits. The verdict is
+admit (with notes) or refuse with one line naming the live run. A live run
+of a kind the table does not know is noted, never judged.
+
+Where it is asked, each start point keeps its own guard's outcome and
+message:
+
+- **sync** — the mid-rebuild refusal (its detector:
+  `Ops::DbSnapshot.rebuild_in_progress`) enters the table as a live rebuild
+  under the detector's own words, ahead of the live cards; only a rebuild
+  refuses a sync, so the outcome is the detector's. A live rebuild card
+  refuses the same way. A fetching sync's one-fetcher-per-source rule stays
+  the `FetchLock`'s, per source, at fetch time.
+- **the rebuild preflight** — each probed writer is classed (the write
+  window and a non-trickle fetch lock: catalog writer; a trickle's fetch
+  lock: fetch-only; a process: sync → catalog writer, rebuild → rebuild,
+  index refresh/maintain → index writer) and blocks by the table's rebuild
+  row — the same answers as before. A live side-store card, which no lock
+  or process pattern can see, is added as a blocking writer.
+- **the trickle start** — after its pidfile and `FetchLock` checks, the
+  table over the live cards (a second crawl of the same source refuses).
+
+Not asked yet: `index refresh` / `index maintain`, `embed` and
+`lemma-enrich`. None of them has a guard of its own against a rebuild or a
+same-class run today, so asking the table there would add refusals where
+the command now proceeds; they are left as they are until that change is
+made deliberately.

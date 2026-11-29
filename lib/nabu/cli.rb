@@ -113,7 +113,8 @@ module Nabu
     # (documents, links: a file + license manifest under exports/) and the
     # passage stream, which stays the DEFAULT command so `nabu export
     # --format jsonl ...` is byte-unchanged (ExportCLI).
-    desc "runs SUBCOMMAND ...ARGS", "The ledger's run rows: close-stale (killed runs nobody closed)"
+    desc "runs [SUBCOMMAND] ...ARGS",
+         "What runs on this box: the run cards (list, show ID, --json); close-stale (ledger rows nobody closed)"
     subcommand "runs", RunsCLI
 
     # P180: the bare-clone story as two read-only cards — the ordered

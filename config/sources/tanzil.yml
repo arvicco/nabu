@@ -1,0 +1,25 @@
+tanzil:   # 02-sources row 461
+  adapter: Nabu::Adapters::Tanzil
+  adopted: "2026-11-28"
+  axes: [arabic]
+  wired: true    # first sync 2026-11-28: 114 documents / 6,236 passages, exact
+  sync_policy: manual   # Uthmani version 1.1; a changed text is a reviewable event, never a cadence
+  # The Tanzil Quran Text (Uthmani, version 1.1; Tanzil Project, tanzil.net):
+  # the whole Quran in the Uthmani orthography, fully vocalized with its
+  # Quranic annotation signs — the most widely reused digital Quran text and
+  # the text the quranic-corpus morphology is keyed to. One GET of the
+  # quran-uthmani.xml download (1.5 MB), text-sha256-pinned (the notice's
+  # copyright year names the download year). One document per sura
+  # (urn:nabu:tanzil:2), one passage per verse (urn:nabu:tanzil:2:255 — the
+  # quranic-corpus scheme), the basmala heading a sura's first verse as its
+  # "bismillah" annotation. The verse text is stored BYTE-VERBATIM (the
+  # per-source NFC exemption, owner ruling 2026-11-28): NFC would alter
+  # 5,748 of the 6,236 verses. The translations tanzil.net serves are
+  # non-commercial and not taken.
+  # LICENSE: the file's copyright block verbatim "License: Creative Commons
+  # Attribution 3.0 … Permission is granted to copy and distribute verbatim
+  # copies of this text, but CHANGING IT IS NOT ALLOWED … provided that its
+  # source (Tanzil Project) is clearly indicated, and a link is made to
+  # tanzil.net … This copyright notice shall be included in all verbatim
+  # copies of the text" (read 2026-11-28) → attribution; the canonical file
+  # is the unmodified download, notice intact.

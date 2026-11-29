@@ -389,6 +389,7 @@ module Nabu
                                         fulltext_path: config.fulltext_path, canonical_dir: config.canonical_dir,
                                         slugs: slugs, ledger: ledger,
                                         trickle_dir: File.join(config.local_dir, Nabu::Ops::Trickle::DIRNAME),
+                                        live_runs: -> { run_cards(config).live },
                                         **self.class.rebuild_preflight_seams).report
       ensure
         ledger&.disconnect
@@ -415,10 +416,11 @@ module Nabu
         # the lock files cannot name) — fails in a quarter second.
         Nabu::Store.assert_writable!(config.catalog_path)
         explain_command(:rebuild)
+        card = start_rebuild_card(config, log: log, forecast: preflight.forecast)
         estimate = watcher_estimate(config, kind: "rebuild")
         result = supervised_index_write(config, label: "rebuild", estimate: estimate, arm_kill: false,
                                                 log: log) do
-          rebuilder.run(progress: log.tee(progress_reporter))
+          rebuilder.run(progress: beating(log.tee(progress_reporter), card))
         end
         finish_progress
         log.close_stage
@@ -428,6 +430,7 @@ module Nabu
         print_result(result)
         print_profile(result.profile) if options[:profile]
       ensure
+        finish_rebuild_card(card, outcome)
         if log
           unless outcome
             log.close_stage
@@ -437,6 +440,59 @@ module Nabu
           end
           log.close
         end
+      end
+
+      # The run-card gateway over this instance's local/runs/.
+      def run_cards(config) = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir))
+
+      # The rebuild's run card (kind "rebuild", scope "corpus"), written
+      # once the preflight has cleared it: the preflight's summed price
+      # when any stage is priced, the run log, no declared heartbeat (a
+      # corpus stage can run for hours without a progress event, so the
+      # card never reads stalled; its heartbeat still moves on stage and
+      # load ticks). The Recorder never fails the run; a card it cannot
+      # write costs one line on stderr and in the run log.
+      def start_rebuild_card(config, log: nil, forecast: nil)
+        card = Nabu::Ops::RunCards::Recorder.new(cards: run_cards(config), warn: lambda { |line|
+          warn(line)
+          log&.line(line)
+        })
+        priced = forecast&.priced&.any?
+        note = priced ? "preflight: summed over #{forecast.priced.size} of #{forecast.stages.size} stages" : nil
+        card.start!(kind: "rebuild", scope: "corpus", pid: Process.pid, log: log&.path,
+                    started_by: Nabu::Ops::RunCards.started_by, price_seconds: priced ? forecast.total : nil,
+                    price_note: note)
+        card
+      end
+
+      # The card's end: finished (exit 0) with the outcome line; an
+      # interrupt reads stopped; anything else finished with exit 1.
+      def finish_rebuild_card(card, outcome)
+        return if card.nil?
+        return card.finish!(state: "finished", exit_status: 0, result: outcome) if outcome
+
+        error = $ERROR_INFO
+        if error.is_a?(SignalException) # Interrupt included
+          card.finish!(state: "stopped", exit_status: 130, result: "rebuild interrupted (#{error.class})")
+        else
+          card.finish!(state: "finished", exit_status: 1,
+                       result: "rebuild did NOT complete (#{error&.message || 'interrupted'})")
+        end
+      end
+
+      # +reporter+ with the card's heartbeat on every stage and load tick
+      # (the Recorder throttles the writes).
+      def beating(reporter, card)
+        reporter.with(
+          on_stage: lambda { |label, eta|
+            card.beat!
+            reporter.on_stage&.call(label, eta)
+          },
+          on_load_tick: lambda { |processed, errored|
+            card.beat!
+            reporter.on_load_tick&.call(processed, errored)
+          }
+        )
       end
 
       # Render `verify`: one line per source (OK with a count, or FAILED with
@@ -547,15 +603,21 @@ module Nabu
         end
 
         explain_command(:rebuild_incremental)
+        # Unpriced on its card: the only ledger estimate is the full
+        # rebuild's, an upper bound rather than this run's price.
+        card = start_rebuild_card(config)
         result = supervised_index_write(config, label: "rebuild --incremental",
                                                 estimate: watcher_estimate(config, kind: "rebuild"),
                                                 arm_kill: false) do
-          incremental.run(progress: progress_reporter)
+          incremental.run(progress: beating(progress_reporter, card))
         end
         finish_progress
         print_incremental_result(result)
+        outcome = "rebuild --incremental COMPLETED"
       rescue Nabu::Error => e
         raise Thor::Error, e.message
+      ensure
+        finish_rebuild_card(card, outcome)
       end
 
       # --dry-run --incremental: the owner's planning view — one clean/dirty

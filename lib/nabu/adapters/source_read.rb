@@ -149,11 +149,13 @@ module Nabu
         bytes.b.gsub(SEVERED_SEQUENCE, '\2\1\3').force_encoding(Encoding::UTF_8)
       end
 
-      # NFC at the adapter boundary, honoring the named exemption list
-      # (Normalize::NFC_EXEMPT_LANGUAGES — hbo/arc keep upstream mark order).
-      # Invalid bytes are a ParseError, never Normalize::EncodingError.
-      def nfc(text, language:)
-        return text if Normalize.nfc_exempt?(language)
+      # NFC at the adapter boundary, honoring the named exemption lists
+      # (Normalize::NFC_EXEMPT_LANGUAGES — hbo/arc keep upstream mark order;
+      # Normalize::NFC_EXEMPT_SOURCES — +source+, the calling adapter's slug,
+      # when its licence forbids any change). Invalid bytes are a ParseError,
+      # never Normalize::EncodingError.
+      def nfc(text, language:, source: nil)
+        return text if Normalize.nfc_exempt?(language) || Normalize.nfc_exempt_source?(source)
 
         Normalize.nfc(text)
       rescue Normalize::EncodingError => e
