@@ -273,6 +273,9 @@ module Nabu
           "iedc" => :iso_prefix_key,
           "ig-cyprus" => :structured, # IG XV 1,1: origDate prose, unsigned BCE years and
           #                             centuries (the syllabary's era); place = origPlace
+          "ircyr" => :structured, # the origDate envelope (EFES notBefore/notAfter, @when, atLeast/
+          #                         atMost); place = the ancient findspot (SLS gazetteer URL verbatim)
+          #                         + the modern findspot's GeoNames ref
           "itant" => :structured,
           "itkc" => :structured,
           "jaschke-1881" => :structured, # P152: the 1881 London edition year on every page

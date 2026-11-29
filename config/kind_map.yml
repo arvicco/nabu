@@ -837,6 +837,64 @@ sources:
       "dedicatory.offering": dedicatory/votive   # 32
       "honorific": honorific                     # 32
       "magic": magic                             # 27
+  ircyr:              # IRCyr's title rs[@type="textType"] terms (EFES/InsLib vocabulary, joined "; " at
+    #                   parse time); counts = records at the census pin, case-folded (2,360 records)
+    facet: genre
+    map:
+      "funerary": funerary                       # 931
+      "dedication": dedicatory                   # 164
+      "building": building                       # 129
+      "restoration": building                    # 6 — "Building inscription for the restoration of…"
+      "honours": honorific                       # 110
+      "acclamation": honorific                   # 32 — the edh fold
+      "list": administrative/list                # 88
+      "account": administrative/account          # 1
+      "boundary": boundary                       # 36
+      "milestone": boundary/milestone            # 28
+      "caption": mark/label                      # 33 — the caption naming an image (Bildbeischrift)
+      "label": mark/label                        # 2
+      "seat inscription": mark/ownership         # 3 — the edh fold
+      "place": mark/ownership                    # 3 — reserved-place marks (the aio Topos fold)
+      "presence": mark/graffito                  # 25 — "X was here" presence inscriptions
+      "visitor": mark/graffito                   # 7 — visitors' records scratched at a site
+      "mason's mark": mark/maker                 # 4
+      "sculptor's mark": mark/maker              # 1
+      "signature": mark/maker                    # 2 — an artist's or carver's signature
+      "brick-stamp": mark/stamp                  # 1
+      "weight": mark/label                       # 3 — the iip label.weight fold
+      "monogram": mark                           # 2
+      "decree": legal/law                        # 22 — the house decree fold
+      "edict": legal/law                         # 5
+      "rescripts": legal/law                     # 1 — imperial rescripts are law
+      "regulations": ritual                      # 2 — "Regulations for the cult of Isis": sacred law, how the cult is run
+      "sacred law": ritual                       # 1 — the aio cult-regulation fold
+      "letter": letter                           # 2
+      "invocation": hymn-prayer                  # 25 — the iip fold
+      "prayer": hymn-prayer/prayer               # 8
+      "curse": magic/curse                       # 3
+      "imprecation": magic/curse                 # 1
+      "oracle": divination/oracle                # 1
+      "verse": literary/poetry                   # 1
+      "riddle": literary/wisdom/riddle           # 1
+      "maxim": literary/wisdom                   # 1
+      "record": administrative                   # 31 — "Informal (dated) record"
+      "document": unknown                        # 5 — says nothing more than "a document" (the iip fold)
+      "official": unknown                        # 4 — "Fragmentary official document": no more said
+      "commemoration": funerary                  # 1 — "funerary inscription or commemoration"
+      "genealogy": funerary                      # 1 — "Funerary genealogy, Tomb S.4"
+      "legend": mark/seal                        # 1 — "Seal legend"
+    deliberate:
+      "name": "a personal name standing alone — a naming element, not a genre (the edh 'Name' precedent; 448)"
+      "ephebic": "the ephebic institution the names belong to — a context beside 'name'/'list', not a genre (411)"
+      "imperial": "the emperor as subject — a context beside its own genre label (110)"
+      "titulature": "an emperor's titles standing alone — the edh 'Titel' precedent, not a genre (48)"
+      "date": "a date formula standing alone — the edh 'Jahreszahl' precedent, not a genre (36)"
+      "christian": "a cult context, not a genre — the edcs 'inscriptiones christianae' precedent (61)"
+      "jewish": "a cult context, not a genre (10)"
+      "military": "the soldier as subject ('Military funerary inscription') — beside its own genre (28)"
+      "gladiator": "the gladiator as subject — beside its own genre label (2)"
+      "association": "the association as author ('Decree by an association…') — beside its own genre (1)"
+      "numbers": "numerals standing alone — not a genre (1)"
   isicily:
     facet: genre
     map:

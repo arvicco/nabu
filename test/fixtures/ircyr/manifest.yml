@@ -1,0 +1,32 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Four byte-identical whole records from github.com/kingsdigitallab/ircyr-efes
+# at commit 52f22b8e7e351321588f1edf61a82458c2f37200 (retrieved 2026-11-29).
+# blob_sha = the git blob sha of each file at that commit; url = the
+# commit-pinned raw path.
+source: ircyr
+adapter_test:
+retrieved: '2026-11-29'
+commit: 52f22b8e7e351321588f1edf61a82458c2f37200
+files:
+- path: webapps/ROOT/content/xml/epidoc/A.68.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/ircyr-efes/52f22b8e7e351321588f1edf61a82458c2f37200/webapps/ROOT/content/xml/epidoc/A.68.xml
+  blob_sha: 1d46875d242cd84a34c3e6975b790cfda546dd0e
+  whole: true
+  trim: none (the bilingual la/grc boundary marker)
+- path: webapps/ROOT/content/xml/epidoc/A.69.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/ircyr-efes/52f22b8e7e351321588f1edf61a82458c2f37200/webapps/ROOT/content/xml/epidoc/A.69.xml
+  blob_sha: b488cd806bdb4903b37c91341cd7ce2e2d9cb2df
+  whole: true
+  trim: none (empty availability → the nc override)
+- path: webapps/ROOT/content/xml/epidoc/B.30.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/ircyr-efes/52f22b8e7e351321588f1edf61a82458c2f37200/webapps/ROOT/content/xml/epidoc/B.30.xml
+  blob_sha: dab26b5b50d81bb1431423faac1242f7335ef565
+  whole: true
+  trim: none (the textless edition → metadata-only)
+- path: webapps/ROOT/content/xml/epidoc/T.433.xml
+  url: https://raw.githubusercontent.com/kingsdigitallab/ircyr-efes/52f22b8e7e351321588f1edf61a82458c2f37200/webapps/ROOT/content/xml/epidoc/T.433.xml
+  blob_sha: f835bdce1f40cbb6a3ecfb3b260df7e620e04bdd
+  whole: true
+  trim: none (English, Italian and German translations)
