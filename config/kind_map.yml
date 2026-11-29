@@ -837,6 +837,30 @@ sources:
       "dedicatory.offering": dedicatory/votive   # 32
       "honorific": honorific                     # 32
       "magic": magic                             # 27
+  usep:               # USEP's msItem/@class — Brown's shared taxonomy with iip (the same vocabulary,
+    #                   include_taxonomies.xml); counts = the census pin, 2,432 transcribed records
+    facet: genre
+    map:
+      "funerary.epitaph": funerary/epitaph       # 1,467 — the iip fold
+      "funerary": funerary                       # 15
+      "funerary.other": funerary                 # 49 — funerary but not an epitaph (urn labels, tomb dedications)
+      "dedicatory": dedicatory                   # 184
+      "dedicatory.ex-voto": dedicatory/votive    # 11
+      "label": mark/label                        # 375 — the iip fold
+      "honorific": honorific                     # 41
+      "honorific.acclamation": honorific         # 7 — the edh acclamation fold
+      "magic": magic                             # 19
+      "magic.defixio": magic/curse               # 3
+      "building": building                       # 14
+      "list": administrative/list                # 9
+      "legal": legal                             # 3
+      "verse": literary/poetry                   # 9 — metrical inscriptions (the iip fold)
+      "place_marker": boundary                   # 2 — the iip place_marker.boundary fold
+      "stamp": mark/stamp                        # 1
+      "graffito": mark/graffito                  # 1
+      "document": unknown                        # 19 — says nothing more than "a document" (the iip fold)
+      "text_unknown": unknown                    # 116 — upstream's own cannot-determine
+      "text_other": unknown                      # 104 — upstream's other-bucket (the iip fold)
   ircyr:              # IRCyr's title rs[@type="textType"] terms (EFES/InsLib vocabulary, joined "; " at
     #                   parse time); counts = records at the census pin, case-folded (2,360 records)
     facet: genre

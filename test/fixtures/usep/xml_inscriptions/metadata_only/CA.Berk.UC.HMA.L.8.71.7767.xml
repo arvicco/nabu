@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?><?oxygen RNGSchema="https://epidoc.stoa.org/schema/latest/tei-epidoc.rng" type="xml"?><TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader><!-- testing1 -->
+      <fileDesc>
+         <titleStmt>
+            <title>CA.Berk.UC.HMA.L.8.71.7767</title>
+            <author></author>
+            <respStmt>
+               <resp>Translation</resp>
+               <name>Translator</name>
+            </respStmt>
+            <respStmt>
+               <resp>Commentary</resp>
+               <name>Commenter</name>
+            </respStmt>
+         </titleStmt>
+         <publicationStmt>
+            <authority>Brown University</authority>
+            <idno type="USEpigraphy" xml:id="CA.Berk.UC.HMA.L.8.71.7767">CA.Berk.UC.HMA.L.8.71.7767</idno>
+         </publicationStmt>
+         <sourceDesc>
+            <msDesc>
+               <msIdentifier>
+                  <region>CA</region>
+                  <settlement>Berk</settlement>
+                  <institution>UC</institution>
+                  <repository>HMA</repository>
+                  <idno>8.71.7767</idno>
+               <altIdentifier type="TM_number"><idno>Unknown TM</idno></altIdentifier></msIdentifier>
+               <msContents>
+                  <textLang mainLang="lat"/>
+                  <msItem class="#commercial">
+                     <p>Stamp of Florent(inus?)</p>
+                  </msItem>
+               </msContents>
+               <physDesc>
+                  <objectDesc ana="#instrumentum.lamp">
+                     <supportDesc ana="#clay">
+                        <support>
+                           <p>Terrcotta lamp with workshop stamp</p>
+                           <dimensions type="surface" unit="cm">
+                              <height/>
+                              <width/>
+                              <depth/>
+                           </dimensions>
+                        </support>
+                        <condition>
+                           <p><!--free text here, don't forget the ana attribute on the condition element--></p>
+                        </condition>
+                     </supportDesc>
+                     <layoutDesc>
+                        <layout columns="1" writtenLines="1">
+                              <!--use a <locus> to narrow down part of inscription being discussed, i.e. campus-->
+                           <p/>
+                        </layout>
+                     </layoutDesc>
+                  </objectDesc>
+                  <handDesc ana="#stamped">
+                     <handNote/>
+                  </handDesc>
+                  <decoDesc>
+                     <decoNote>
+                        <p/>
+                     </decoNote>
+                  </decoDesc>
+               </physDesc>
+               <history>
+                  <summary>
+                     <rs/>
+                  </summary>
+                  <origin>
+                     <!--Should contain information about origin of inscription including place and date.-->
+                     <date evidence="unspecified" notBefore="0001" notAfter="0300">First-third century CE</date>
+                     <placeName ref="unknown">Unknown findspot</placeName>
+                  </origin>
+                  <!--Add provenance element(s) to locations at later dates - same content as origin-->
+               </history>
+            </msDesc>
+            <listBibl>
+               <bibl>
+                  <ptr type="rest-of-bibl" target="#CIL_XIII"/>
+                  <biblScope unit="item">10001 135</biblScope>
+               </bibl>
+            </listBibl>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="http://library.brown.edu/usep_data/resources/include_taxonomies.xml">
+            <xi:fallback>
+               <p>Taxonomies for US Epigraphy controlled values</p>
+            </xi:fallback>
+         </xi:include>
+      </encodingDesc>
+      <profileDesc/>
+      <revisionDesc>
+         <change when="2010-09-29" who="Center for Digital Scholarship">Converted to September 2009 EpiDoc</change>
+         <change when="2011-05-17" who="Elli Mylonas">Older inscriptions with info updated to 2009 template</change>
+         <change when="2015-11-17" who="Scott J. DiGiulio">Updated column/line field, small tweaks to history data</change>
+         <change when="2026-09-26" who="EM">Updated Stoa URL and taxonomy URL</change>
+      </revisionDesc>
+   </teiHeader>
+   <!--facsimile element goes here-->
+   <text>
+      <body>
+         <div type="edition">
+         <!--The marked up transcription goes here, surrounded by <ab> </ab> elements-->
+            <ab>Use Text Mode to encode transcriptions.</ab>
+         </div>
+         <div type="translation">
+            <p/>
+         </div>
+         <div type="commentary">
+            <p/>
+         </div>
+         <div type="bibliography">
+            <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="http://library.brown.edu/usep_data/resources/titles.xml">
+               <xi:fallback>
+                  <p>US Epigraphybibliography</p>
+               </xi:fallback>
+            </xi:include>
+         </div>
+      </body>
+   </text>
+</TEI>

@@ -480,6 +480,8 @@ module Nabu
           "typikon-bible" => :structured, # P153: the edition year the dump records (1688, class
           #                                 edition) — no place claim
           "uk-wikisource" => :era_band_key,
+          "usep" => :structured, # history/origin/date bounds (the form's "unknown" 1..2 placeholder
+          #                        dropped at parse); place = the origin placeName + its Pleiades id
           "vakk" => :structured, # the text list's year ("1535", "1485-1495"); the court
           #                        protocols place at their Vald (the sitting commune)
           "viet-wikisource" => :structured,

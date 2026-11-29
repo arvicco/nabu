@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 228, lect.size,
+    assert_equal 229, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -551,9 +551,9 @@ class PosturesTest < Minitest::Test
                  "1477–1910; the Kanunname falls in ota:old, the rest stay on the bare anchor): 224→225; " \
                  "e-rara ADDED — identity (the pre-1800 Swiss-held Latin/Greek prints claim their " \
                  "record's first language code; edition-class print years never stage): 225→226; " \
-                 "ircyr, irt ADDED — dates (the epidoc-inscription family: Greek and Latin " \
+                 "ircyr, irt, usep ADDED — dates (the epidoc-inscription family: Greek and Latin " \
                  "inscriptions stage by their own origDate envelope, the edh/edr shape; Punic, Etruscan, " \
-                 "Phoenician and Aramaic ride their bare anchors): 226→228"
+                 "Phoenician and Aramaic ride their bare anchors): 226→229"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -700,8 +700,8 @@ class PosturesTest < Minitest::Test
     # ottoman-ocr joins dates (ota staged by composition date): 37→38.
     # e-rara joins identity (the record's first language code; the print year is
     # class edition, the blbooks posture): 164→165.
-    # ircyr, irt join dates (the epidoc-inscription family's
-    # Greek/Latin staged by origDate envelope): 38→40.
-    assert_equal({ "dates" => 40, "codemap" => 23, "identity" => 165 }, by_posture)
+    # ircyr, irt, usep join dates (the epidoc-inscription family's
+    # Greek/Latin staged by origDate envelope): 38→41.
+    assert_equal({ "dates" => 41, "codemap" => 23, "identity" => 165 }, by_posture)
   end
 end
