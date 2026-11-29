@@ -114,7 +114,8 @@ capabilities:
   derivation:
     desc: regenerate and maintain the derived stores — rebuild, index refresh/maintenance, run hygiene
     surfaces: {cli: [rebuild, index doctor, index refresh, index maintain, runs close-stale, runs list, runs show,
-                     runs start, runs stop, runs watch, runs changed, runs approve, runs approvals, runs revoke]}
+                     runs start, runs stop, runs watch, runs changed, runs approve, runs approvals, runs revoke,
+                     runs reconcile]}
     layers: [canonical, catalog, passages_fts, ledger, run_cards, project_config, instance_config]
   integrity:
     desc: health checks, bitrot verification, backups and instance migration

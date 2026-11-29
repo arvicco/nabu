@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: egyptian
   origin: hand-tuned
-  sources: "aed aes ccl coptic-scriptorium edubba-overlay elephantine tla-hf ud unikemet"
+  sources: "aed aes ccl coptic-scriptorium edubba-overlay elephantine jsesh-signs kyprianos pnm tla-hf ud unikemet"
 ---
 
 # The Egyptologist — the `egyptian` desk
@@ -29,6 +29,9 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `coptic-scriptorium` | Coptic Scriptorium corpora (release v6.3.0) | nc |
 | `edubba-overlay` | Edubba didactic overlay — hiero sign pedagogy (module) | attribution |
 | `elephantine` | Elephantine — the Berlin ERC papyri and ostraca database | attribution |
+| `jsesh-signs` | JSesh sign descriptions — variants, parts, values and tags of 6,800 hieroglyphs | attribution |
+| `kyprianos` | Kyprianos — the Würzburg database of ancient ritual texts and objects (Coptic magical papyri) | attribution |
+| `pnm` | Persons and Names of the Middle Kingdom and early New Kingdom (PNM, version 6) | attribution |
 | `tla-hf` | Thesaurus Linguae Aegyptiae — official Hugging Face datasets (Demotic v18 + Late Egyptian v19, premium) | attribution |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 | `unikemet` | Unikemet — Unicode Egyptian Hieroglyph data (sign spine instrument) | open |
