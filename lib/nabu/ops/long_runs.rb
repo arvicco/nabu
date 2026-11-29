@@ -658,7 +658,67 @@ module Nabu
           end
         end
 
+        # A run log's stamped line (StepRun#line): its time and its text.
+        STAMPED = /\A(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) ((?:STEP|DONE|END|LIMIT|REFUSED)\b.*)\z/
+
+        # `nabu runs reconcile ID`: a card that reads died (recorded running
+        # or stopping) of a run this runner steps (load, or a command
+        # kind) whose log's last stamped line is the DONE of its last step
+        # — it completed and died before its finish write — closes
+        # finished, exit 0, at that DONE's time, its result line saying it
+        # was reconciled from the log and when. Anything else is refused
+        # (`runs stop ID` still closes a died card as died). An approval
+        # entry the run left open is the approvals' own to settle (a dead
+        # pid is charged conservatively there).
+        def reconcile!(card)
+          unless card.state == "died" && !RunCards::ENDED_STATES.include?(card.recorded_state)
+            raise Refused, "run card #{card.id} reads #{card.state} — only a died card is reconciled from its log"
+          end
+
+          labels = step_labels(card)
+          first, last = stamped_ends(card)
+          unless last && last[1] == "DONE #{labels.last}"
+            seen = last ? "its log's last line is #{last[1].inspect}" : "its log holds no step line"
+            raise Refused, "run card #{card.id}: #{seen}, not DONE #{labels.last} — it is not shown complete; " \
+                           "close it as died with: bin/nabu runs stop #{card.id}"
+          end
+
+          done_at = last[0]
+          result = "#{card.kind} #{card.scope} done: #{labels.join(' + ')} " \
+                   "(#{format_duration(done_at - first[0])}) — reconciled from its log on " \
+                   "#{Time.now.utc.iso8601} (its last line DONE #{labels.last} at #{done_at.iso8601}; pid " \
+                   "#{card.pid} ended without its finish write)"
+          @cards.reconcile!(card.id, finished_at: done_at, result: result)
+          @out.puts("reconciled #{card.id}: finished, exit 0 — #{result}")
+          :reconciled
+        end
+
         private
+
+        def step_labels(card)
+          case card.kind
+          when "load"
+            entry = @registry[card.scope] or raise Refused, "unknown source: #{card.scope}"
+            LoadRun.steps_for(card.scope, entry.index_deferred?).map(&:first)
+          when *COMMAND_KINDS then LongRuns.command_steps(card.kind, card.scope).map(&:first)
+          else raise Refused, "a #{card.kind} card is not one this runner's steps log — close it with runs stop"
+          end
+        end
+
+        # The log's first and last stamped lines, [time, text] each.
+        def stamped_ends(card)
+          raise Refused, "run card #{card.id} names no readable log" unless card.log && File.file?(card.log)
+
+          first = last = nil
+          File.foreach(card.log, mode: "rb") do |raw|
+            match = STAMPED.match(raw.dup.force_encoding(Encoding::UTF_8).scrub("�").chomp)
+            next unless match
+
+            last = [Time.iso8601(match[1]).utc, match[2]]
+            first ||= last
+          end
+          [first, last]
+        end
 
         # The run's scope, checked: a registered source (crawl, load), the
         # corpus (embed, maintain), a silver-lemma language (lemma — its

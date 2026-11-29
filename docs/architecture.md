@@ -3442,7 +3442,13 @@ live load (`stopping`, then SIGINT to the child's process group — the step
 in flight is interrupted, a re-run is the resume — and the child finishes
 its card `stopped`, exit 130 — and the embed / lemma / reuse / maintain
 runs the same way), cancels a queued card, and closes a card that reads
-died; runs started in a terminal are stopped where they run.
+died; runs started in a terminal are stopped where they run. `nabu runs
+reconcile ID` closes a died card of a load or command run whose own log
+ends in its last step's `DONE` line (it completed, then died before its
+finish write) as finished, exit 0, at that `DONE`'s time, its result line
+saying it was reconciled from the log and when (`RunCards#reconcile!`,
+which also stamps `reconciled_at`); any other died card is refused and
+stays `runs stop`'s to close as died.
 
 **A finished crawl loads what it fetched (owner ruling 2026-11-29).** When
 an APPROVED crawl — started by the owner, or under a written approval —

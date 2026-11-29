@@ -153,7 +153,9 @@ module Nabu
                        card reads STOPPING, then stopped
         a queued card  cancelled (it never started)
         a died card    closed (recorded died), so it stops counting as a
-                       run that should be live
+                       run that should be live (`nabu runs reconcile
+                       ID` closes it finished instead when its log
+                       shows its last step DONE)
 
       A live embed / lemma / reuse / maintain run this runner started
       stops like a load. Runs started in a terminal (rebuild, index, a
@@ -169,6 +171,26 @@ module Nabu
       long_run_control.stop!(card, **waits)
     rescue Nabu::Ops::LongRuns::Refused, Nabu::Ops::RunCards::Error => e
       raise Thor::Error, "runs stop: #{e.message}"
+    end
+
+    desc "reconcile ID", "Close a died load / command run whose log shows its last step DONE as finished"
+    long_desc <<~HELP, wrap: false
+      For a card that reads DIED (recorded running, its process gone
+      without its finish write) of a load or an embed / lemma / reuse /
+      maintain run: when the run's own log ends in the DONE line of its
+      last step, the run completed and died before closing its card. The
+      card is then closed finished, exit 0, at that DONE's time, its
+      result line saying it was reconciled from the log and when. A log
+      that does not show the run complete is refused — `nabu runs stop
+      ID` closes the card as died instead. Writes only the card.
+
+      Example:
+        nabu runs reconcile 20261120T120000Z-load-wellcome-queued
+    HELP
+    def reconcile(ref)
+      long_run_control.reconcile!(find_card(ref, "reconcile"))
+    rescue Nabu::Ops::LongRuns::Refused, Nabu::Ops::RunCards::Error => e
+      raise Thor::Error, "runs reconcile refused — #{e.message}"
     end
 
     desc "show ID", "One run card in full (ID or a unique prefix of it)"

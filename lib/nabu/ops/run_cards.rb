@@ -282,6 +282,23 @@ module Nabu
         end
       end
 
+      # A run that READS died whose own log shows it completed (the run
+      # died after its last step, before its finish write): recorded
+      # "finished", exit 0, at +finished_at+ (the log's last DONE), with
+      # one line saying it was reconciled. The control surface reads the
+      # log (LongRuns::Control#reconcile!); only a died card closes so.
+      def reconcile!(id, finished_at:, result:)
+        card = find(id)
+        raise Error, "run card #{id}: no such card" if card.nil?
+        raise Error, "run card #{id} reads #{card.state}, not died" unless
+          card.state == "died" && !ENDED_STATES.include?(card.recorded_state)
+
+        update(card.id) do |data|
+          data.merge!("state" => "finished", "finished_at" => finished_at.utc.iso8601, "exit_status" => 0,
+                      "result" => one_line(result), "reconciled_at" => now.iso8601)
+        end
+      end
+
       # -- the reader -------------------------------------------------------------
 
       # Every card, live first, then queued, then the ended ones, each

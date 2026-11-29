@@ -177,6 +177,49 @@ class LongRunsTest < Minitest::Test
     assert_match(/already ended \(died\)/, @out.string)
   end
 
+  def died_load(log_lines, scope: "alpha")
+    @alive[4242] = true
+    id = cards.start!(kind: "load", scope: scope, pid: 4242, started_by: "owner", log: cards.log_path("died"))
+    FileUtils.mkdir_p(File.dirname(cards.log_path("died")))
+    File.write(cards.log_path("died"), "#{log_lines.join("\n")}\n")
+    @alive[4242] = false
+    cards.find(id)
+  end
+
+  def test_reconcile_closes_a_died_load_whose_log_shows_its_last_step_done
+    now = Time.now.utc
+    card = died_load(["#{(now - 120).iso8601} STEP sync --parse-only: sync alpha --parse-only --accept-long",
+                      "  parse+load: alpha — 3 documents",
+                      "#{(now - 90).iso8601} DONE sync --parse-only",
+                      "#{(now - 90).iso8601} STEP index refresh: index refresh alpha --accept-long",
+                      "  index refresh: alpha — indexed 3 passages (1s)",
+                      "#{(now - 60).iso8601} DONE index refresh"])
+    assert_equal :reconciled, control.reconcile!(card)
+    closed = cards.find(card.id)
+    assert_equal ["finished", 0], [closed.state, closed.exit_status]
+    assert_equal (now - 60).to_i, closed.finished_at.to_i
+    assert_match(/\Aload alpha done: sync --parse-only \+ index refresh \(1m00s\) — reconciled from its log on \S+Z /,
+                 closed.result)
+    assert_match(/its last line DONE index refresh at #{Regexp.escape((now - 60).iso8601)}; pid 4242 ended without /,
+                 closed.result)
+    assert_match(/reconciled #{card.id}: finished, exit 0/, @out.string)
+  end
+
+  def test_reconcile_refuses_a_log_that_does_not_end_in_the_last_step_s_done
+    now = Time.now.utc.iso8601
+    partial = died_load(["#{now} STEP sync --parse-only: sync alpha", "#{now} DONE sync --parse-only",
+                         "#{now} STEP index refresh: index refresh alpha"])
+    error = assert_raises(L::Refused) { control.reconcile!(partial) }
+    assert_match(/its log's last line is "STEP index refresh: index refresh alpha", not DONE index refresh/,
+                 error.message)
+    assert_match(%r{bin/nabu runs stop #{partial.id}}, error.message, "the died close stays the answer")
+    assert_equal "died", cards.find(partial.id).state
+
+    @alive[Process.pid] = true
+    live = cards.start!(kind: "load", scope: "alpha", pid: Process.pid, started_by: "owner")
+    assert_raises(L::Refused) { control.reconcile!(cards.find(live)) }
+  end
+
   def test_stop_of_a_live_load_reads_stopping_and_interrupts_its_process_group
     @alive[555] = true
     id = cards.start!(kind: "load", scope: "alpha", pid: 555, started_by: "owner")
