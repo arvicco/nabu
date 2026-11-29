@@ -4,17 +4,8 @@ e-rara:   # 02-sources row 460
   axes: [classical, romance]  # the noscemus precedent: the early-modern Latin of the Swiss and
                               # German presses (26,244 Latin-only rows of the list), with Greek
                               # editions beside it (1,084 rows name grc)
-  wired: false   # until the first real sync is verified: drop e-rara's list as
-                 # incoming/e-rara/pre-latin-greek-1800.csv, then bin/nabu enable e-rara;
-                 # bin/nabu sync e-rara. Slice 1 = the works lane (the 647
-                 # multivolumework/journal METS, ~15 KB each) then ~350 titles — the Greek-
-                 # bearing rows first (1,084 of the list), incunabula and early prints
-                 # before later ones — at 2 requests/second, ~20-25 min. EXPECT the
-                 # census sample's shape: ~83 % of titles held (text + record), the rest
-                 # ledgered no-text; one passage per text-bearing page (~210 per title);
-                 # 0 errored; discovery_skips counting 6,861 cartographic + 51
-                 # illustration_document + 647 work rows by rule. Eyeball nabu show on 5
-                 # random pages; probe nabu search with a Latin word from one; then flip.
+  wired: true    # first slice 2026-11-28: 236 titles / 106,677 page passages, 0 errored;
+                 # the harvest continues in paced slices (the ledger holds the position).
   sync_policy: manual
   index_policy: deferred   # paced-crawl citizen: titles load per slice, the index runs once per wave (index refresh)
   # e-rara.ch — digitized rare books from Swiss libraries (ETH Library Zurich,

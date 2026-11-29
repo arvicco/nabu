@@ -114,6 +114,22 @@ module Nabu
     # broken Greek): every document carries text_nature "machine-ocr" and
     # the ocr_note. Nothing is corrected (canonical means canonical).
     #
+    # == The first slice (2026-11-28) — what the harvest actually costs
+    #
+    # 1,000 ids: 647 work records (634 held, 13 without volumes) and 353
+    # Greek-bearing titles printed 1483–1561 (236 held, 117 without OCR
+    # text) → 236 documents / 106,677 page passages, 408 MB on disk,
+    # 35 minutes of fetching. The server answers a work record in about
+    # 1.4 s and a title's text in several seconds, so the pace is set by
+    # its latency, not by DELAY: about 3.4 s a title, which puts the rest
+    # of the list (about 23,800 titles and volumes) near 22 hours of
+    # fetching. These early Greek folios are also far heavier than the
+    # census sample's mean (1.7 MB a title against 261 KB).
+    # OCR quality on Greek type is uneven: of the 68,176 pages in
+    # documents claimed grc, 32,040 are mostly Greek letters and 26,196
+    # hold none (Latin pages of bilingual editions, or Greek type read as
+    # Latin noise). The language claim is the document's, from the record.
+    #
     # == Axes (all from the record; the list is the fallback)
     #
     # Language: the record's language codes (MARC / ISO 639-2/B), the

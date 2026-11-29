@@ -2779,3 +2779,15 @@ so an unvocalized query finds a verse). It is the text the Quranic
 Arabic Corpus morphology is keyed to, cited the same way
 (`urn:nabu:tanzil:2:255` beside `urn:nabu:quranic-corpus:2:255`).
 Creative Commons Attribution 3.0; credit Tanzil Project, tanzil.net.
+
+**`e-rara`** — the pre-1800 Latin and Greek prints of e-rara.ch, the
+Swiss rare-books platform run by the ETH Library Zurich: incunabula and
+early prints from Basel, Zurich and Geneva, Reformation theology,
+university disputations, early-modern science and medicine in Latin,
+Greek editions of the classics and the Fathers. Each title or volume is
+a document and each printed page that carries text a passage, in
+e-rara's own uncorrected OCR (long s, ligatures, uneven Greek). The
+harvest runs in paced slices under e-rara's permission for a
+non-commercial research library (by email, 2026-11-25) and is still in
+progress: the first slice holds 236 titles printed 1483–1561. Held for
+private research; e-rara marks the titles themselves Public Domain.
