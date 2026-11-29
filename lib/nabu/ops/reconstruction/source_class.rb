@@ -37,6 +37,16 @@ module Nabu
       # non-empty (upstream-deleted files GitFetch preserved: backup-only
       # bytes no re-fetch restores). Absent canonical/ → false.
       #
+      # Orthogonal transport flags — the class names ONE access route, but
+      # how the bytes physically arrived is a separate fact the backup set
+      # and the plan must see whatever the class:
+      #   manual_drop — docs/manual/<slug>.md exists (a human recipe): a
+      #                 granted source whose asset arrived as a drop has no
+      #                 unattended re-fetch, so its tree is carried;
+      #   crawl       — the adapter declares a PacedCrawl schedule: a
+      #                 granted or manual source harvested by a paced crawl
+      #                 is carried and priced as the crawl it is.
+      #
       # OVERRIDE — an optional `reconstruct: <class>` key on a sources.yml
       # row replaces the computed class. It must name a known class AND
       # differ from the computed one (an override with no effect is a stale
@@ -45,7 +55,11 @@ module Nabu
         CLASSES = %i[granted manual rail_paced restricted public_stable].freeze
         RESTRICTED_LICENSE_CLASSES = %w[research_private restricted].freeze
 
-        Verdict = Data.define(:slug, :klass, :computed, :attic)
+        Verdict = Data.define(:slug, :klass, :computed, :attic, :manual_drop, :crawl) do
+          def initialize(slug:, klass:, computed:, attic:, manual_drop: false, crawl: false)
+            super
+          end
+        end
 
         # local/'s top-level entries and their roles (the census's inventory).
         LOCAL_INVENTORY = [
@@ -54,6 +68,9 @@ module Nabu
           ["fixtures/", "restricted test samples"],
           ["history.sqlite3", "operational ledger"],
           ["mined-links.sqlite3", "time-heavy mined link layer"],
+          ["reuse/", "time-heavy text-reuse posting builds"],
+          ["runs/", "run cards and logs of long commands (runner state)"],
+          ["rebuild/", "rebuild census snapshots"],
           ["trickle/", "standing-crawl runner state (pid, log, stop flag)"]
         ].freeze
 
@@ -77,15 +94,16 @@ module Nabu
           entry = registry[slug] or raise ValidationError, "unknown source: #{slug}"
           computed = compute(entry)
           Verdict.new(slug: slug, klass: override(slug, computed) || computed, computed: computed,
-                      attic: attic?(slug))
+                      attic: attic?(slug), manual_drop: manual_drop?(slug), crawl: rail_paced?(entry.adapter_class))
         end
 
         # { counts: { class => n } (every class, zeros included),
-        #   attic: [slug, ...] }.
+        #   attic: [slug, ...], crawl: [slug, ...], manual_drop: [slug, ...] }.
         def census
           all = verdicts
           { counts: CLASSES.to_h { |klass| [klass, all.count { |verdict| verdict.klass == klass }] },
-            attic: all.select(&:attic).map(&:slug).sort }
+            attic: all.select(&:attic).map(&:slug).sort, crawl: all.select(&:crawl).map(&:slug).sort,
+            manual_drop: all.select(&:manual_drop).map(&:slug).sort }
         end
 
         def self.render(census, local_dir:)
@@ -93,6 +111,8 @@ module Nabu
           census[:counts].each { |klass, count| lines << format("  %-14<k>s %5<n>d", k: klass, n: count) }
           lines << "attic (backup-only upstream deletions) — #{census[:attic].size}"
           census[:attic].each { |slug| lines << "  #{slug}" }
+          lines << "crawl (declared schedule, any class) — #{Array(census[:crawl]).size}"
+          lines << "manual drop (docs/manual recipe, any class) — #{Array(census[:manual_drop]).size}"
           lines << "local/ inventory (#{local_dir})"
           LOCAL_INVENTORY.each do |name, role|
             state = File.exist?(File.join(local_dir, name)) ? "present" : "absent"
@@ -105,7 +125,7 @@ module Nabu
 
         def compute(entry)
           return :granted if granted.include?(entry.slug)
-          return :manual if File.file?(File.join(@manual_dir, "#{entry.slug}.md"))
+          return :manual if manual_drop?(entry.slug)
           return :rail_paced if rail_paced?(entry.adapter_class)
           return :restricted if RESTRICTED_LICENSE_CLASSES.include?(entry.manifest.license_class)
 
@@ -126,6 +146,8 @@ module Nabu
 
           klass
         end
+
+        def manual_drop?(slug) = File.file?(File.join(@manual_dir, "#{slug}.md"))
 
         # The Ops::RailPlan roster rule: a Schedule constant, bare or a Spec's.
         def rail_paced?(klass)

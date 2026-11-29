@@ -61,10 +61,54 @@ class ReconstructionManifestTest < Minitest::Test
     path
   end
 
-  def build(entry_paths: [], trees: true, absent_layers: [])
+  def build(entry_paths: [], trees: true, absent_layers: [], **extra)
     Manifest.new(registry: @registry, catalog: @catalog, entry_paths: entry_paths, root: @tmp,
                  canonical_dir: @canonical, commit: "abc123", as_of: "2026-11-17", trees: trees,
-                 absent_layers: absent_layers).build
+                 absent_layers: absent_layers, **extra).build
+  end
+
+  # --- the whole holding ----------------------------------------------------
+
+  def test_non_public_sources_and_modules_are_recorded_and_flagged
+    @registry = Nabu::SourceRegistry.new(
+      @registry.each_source.to_a +
+        [Nabu::SourceRegistry::Entry.new(slug: "gated", adapter_class_name: "TestAdapter", wired: true,
+                                         sync_policy: "manual", availability: "blocked"),
+         Nabu::SourceRegistry::Entry.new(slug: "lects", adapter_class_name: "TestAdapter", wired: true,
+                                         sync_policy: "manual", kind: "module")]
+    )
+    manifest = build
+
+    assert_equal %w[chinese dict gated greek lects], manifest["sources"].keys
+    assert_equal "module", manifest["sources"]["lects"]["kind"]
+    refute manifest["sources"]["gated"].key?("kind")
+    assert_equal 3, manifest["census"]["live_sources"], "the census keeps the published public-only count"
+    assert_equal manifest, YAML.safe_load(Manifest.render(manifest))
+  end
+
+  # A crawl's loaded count is not what its tree holds: the manifest records
+  # the held count beside it, for the receiver to compare after its rebuild.
+  def test_a_crawl_source_records_held_beside_loaded
+    manifest = build(held_count: ->(slug) { slug == "greek" ? 7 : nil })
+
+    assert_equal 7, manifest["sources"]["greek"]["held"]
+    assert_equal 2, manifest["sources"]["greek"]["documents"]
+    refute manifest["sources"]["chinese"].key?("held")
+    text = Manifest.render(manifest)
+    assert_match(/^    held: 7$/, text)
+    assert_equal manifest, YAML.safe_load(text)
+  end
+
+  # The export digests the COPY it wrote, not the live tree: whatever
+  # changed under a live writer after its rsync, the manifest describes
+  # the bytes that travel.
+  def test_trees_digest_under_the_digest_root_at_their_repo_relative_paths
+    plant("local/ledger.txt", "live")
+    plant("drive/local/ledger.txt", "copy")
+    trees = build(entry_paths: [File.join(@tmp, "local")], digest_root: File.join(@tmp, "drive"))["trees"]
+
+    assert_equal "local", trees.first["path"]
+    assert_equal Manifest.digest(File.join(@tmp, "drive", "local"))["sha256"], trees.first["sha256"]
   end
 
   # --- digests --------------------------------------------------------------

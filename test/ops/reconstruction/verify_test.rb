@@ -315,6 +315,81 @@ class ReconstructionVerifyTest < Minitest::Test
     refute result.failed?(strict: true)
   end
 
+  # --- the whole holding: non-public sources, modules, crawls -------------
+
+  def test_reference_slugs_cover_non_public_sources_and_modules
+    registry = Nabu::SourceRegistry.new(
+      [entry("greek"), entry("offline", wired: false),
+       Nabu::SourceRegistry::Entry.new(slug: "gated", adapter_class_name: "TestAdapter", wired: true,
+                                       sync_policy: "manual", availability: "blocked"),
+       Nabu::SourceRegistry::Entry.new(slug: "lects", adapter_class_name: "TestAdapter", wired: true,
+                                       sync_policy: "manual", kind: "module")]
+    )
+
+    assert_equal %w[gated greek lects], Verify.reference_slugs(registry)
+  end
+
+  def test_a_non_public_live_source_absent_from_the_reference_is_new
+    @registry = Nabu::SourceRegistry.new(
+      @registry.each_source.to_a +
+        [Nabu::SourceRegistry::Entry.new(slug: "gated", adapter_class_name: "TestAdapter", wired: true,
+                                         sync_policy: "manual", availability: "blocked")]
+    )
+
+    assert_includes against.new_sources, "gated"
+  end
+
+  def module_homes
+    Verify::Homes.new(project_root: @tmp, db_dir: File.join(@tmp, "db"), local_dir: File.join(@tmp, "local"),
+                      canonical_dir: File.join(@tmp, "canonical"))
+  end
+
+  def against_with(manifest_hash, homes: nil, held_count: ->(_slug) {})
+    Verify.new(registry: @registry, catalog: @catalog, fulltext: @fulltext, census_path: nil,
+               capabilities: { "capabilities" => {}, "layers" => {} }, tools: {}, homes: homes,
+               against: manifest_hash, held_count: held_count).run
+  end
+
+  # A module holds no documents: its arrival is its canonical tree, read
+  # back through its seam. An absent tree is a missing module.
+  def test_a_module_row_is_present_only_with_its_canonical_tree
+    @registry = Nabu::SourceRegistry.new(
+      @registry.each_source.to_a +
+        [Nabu::SourceRegistry::Entry.new(slug: "lects", adapter_class_name: "TestAdapter", wired: true,
+                                         sync_policy: "manual", kind: "module")]
+    )
+    Nabu::Store::Source.create(slug: "lects", name: "Lects", adapter_class: "TestAdapter", license_class: "open")
+    hash = manifest("lects" => manifest_source("resynced", 0, 0).merge("kind" => "module"))
+
+    result = against_with(hash, homes: module_homes)
+    assert_equal :missing, result.source_rows.first.status, "no canonical/lects here"
+    assert result.failed?(strict: true)
+
+    FileUtils.mkdir_p(File.join(@tmp, "canonical", "lects"))
+    File.write(File.join(@tmp, "canonical", "lects", "lects.yml"), "x")
+    assert_equal :exact, against_with(hash, homes: module_homes).source_rows.first.status
+  end
+
+  # A crawl source loads only after its crawl ends, so the reference's
+  # loaded count is not what its tree holds: the manifest records HELD,
+  # and the receiver compares its own held count after its rebuild.
+  def test_a_crawl_row_compares_held_not_loaded
+    hash = manifest("greek" => manifest_source("carried", 9, 9).merge("held" => 5))
+
+    exact = against_with(hash, held_count: ->(slug) { slug == "greek" ? 5 : nil })
+    assert_equal :exact, exact.source_rows.first.status, "loaded counts differ by construction; held matches"
+    refute exact.failed?(strict: true)
+    assert_match(/greek\s+carried\s+held 5 → 5 =; loaded documents 9 → 1/, Verify.render(exact))
+
+    short = against_with(hash, held_count: ->(_slug) { 4 })
+    assert_equal :mismatch, short.source_rows.first.status
+    assert short.failed?(strict: true)
+    assert_match(/held 5 → 4 MISMATCH -1/, Verify.render(short))
+
+    unknown = against_with(hash)
+    assert_equal :unknown, unknown.source_rows.first.status, "no crawl lanes to count here — never a pass"
+  end
+
   def test_manifest_loading_rejects_other_schemas
     path = File.join(@tmp, "manifest.yml")
     File.write(path, YAML.dump(manifest.merge("schema" => 2)))

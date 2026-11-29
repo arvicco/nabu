@@ -39,7 +39,11 @@ module Nabu
       # census; every manifest source's live counts are compared with the
       # reference's (a CARRIED tree plus the deterministic rebuild must
       # match exactly — any delta is failure-class; a RESYNCED tree drifts
-      # honestly when upstream moved since the stamp); and the canaries
+      # honestly when upstream moved since the stamp; a crawl source is
+      # judged on its HELD count instead of its loaded one, and a module on
+      # its canonical tree being here); the manifest's rows cover every
+      # wired source whatever its availability plus every wired module
+      # (Verify.reference_slugs); and the canaries
       # come from the manifest — each urn resolved to THIS box's own
       # passage id (rowids differ across boxes) and probed as above. Under
       # --strict only failure-class findings fail: a count mismatch on a
@@ -87,16 +91,37 @@ module Nabu
         end
 
         # One manifest source against this box. present: the slug has a
-        # sources row here; documents/passages nil when source_stats is
-        # absent (the derived census a rebuild always produces).
+        # sources row here (and, for a module, its canonical tree);
+        # documents/passages nil when source_stats is absent (the derived
+        # census a rebuild always produces). expected_held: the reference's
+        # held count for a crawl source (nil otherwise) — such a row is
+        # judged on held, this box's own count after its rebuild, because
+        # a crawl loads only after it ends: the reference's loaded figure
+        # is not what its tree holds, and the loaded counts render as
+        # information only.
         SourceRow = Data.define(:slug, :transport, :expected_documents, :expected_passages, :documents,
-                                :passages, :present) do
+                                :passages, :present, :expected_held, :held) do
+          def initialize(slug:, transport:, expected_documents:, expected_passages:, documents:, passages:,
+                         present:, expected_held: nil, held: nil)
+            super
+          end
+
           def resynced? = transport == "resynced"
+
+          def crawl? = !expected_held.nil?
 
           def status
             return :missing unless present
+            return held_status if crawl?
             return :unknown if documents.nil?
             return :exact if documents == expected_documents && passages == expected_passages
+
+            resynced? ? :drift : :mismatch
+          end
+
+          def held_status
+            return :unknown if held.nil?
+            return :exact if held == expected_held
 
             resynced? ? :drift : :mismatch
           end
@@ -163,8 +188,11 @@ module Nabu
           end
         end
 
+        # held_count: slug → this box's held count for a crawl source (nil
+        # when it has no crawl lanes here); defaults to Verify.held_count
+        # over the homes' canonical dir.
         def initialize(registry:, catalog:, fulltext:, census_path:, capabilities:, homes:,
-                       tools: MCP::Tools::TOOLS, against: nil)
+                       tools: MCP::Tools::TOOLS, against: nil, held_count: nil)
           @registry = registry
           @catalog = catalog
           @fulltext = fulltext
@@ -173,6 +201,35 @@ module Nabu
           @homes = homes
           @tools = tools
           @against = against
+          @held_count = held_count || lambda do |slug|
+            self.class.held_count(@registry[slug], canonical_dir: @homes&.canonical_dir)
+          end
+        end
+
+        # The slugs a reference manifest records and a receiving verify
+        # checks: every wired source WHATEVER its availability (the manifest
+        # is private, so non-public holdings belong in it) plus every wired
+        # module. The published census keeps its own public-only rule.
+        def self.reference_slugs(registry)
+          wired = registry.each_source.select { |entry| entry.wired && (entry.source? || entry.feature_module?) }
+          wired.map(&:slug).sort
+        end
+
+        # The held count of a crawl source's canonical tree — the sum of its
+        # paced-crawl lanes' on-disk held ids (PacedCrawl::Engine#diagnose:
+        # set arithmetic only, no request) — or nil when the source declares
+        # no lanes or has no tree here.
+        def self.held_count(entry, canonical_dir:)
+          return nil if entry.nil? || canonical_dir.nil?
+          return nil unless entry.adapter_class.method_defined?(:paced_crawls)
+
+          dir = File.join(canonical_dir, entry.slug)
+          return nil unless Dir.exist?(dir)
+
+          engines = entry.build_adapter.paced_crawls(dir)
+          engines.empty? ? nil : engines.values.sum { |engine| engine.diagnose.held_count }
+        rescue Nabu::Error
+          nil
         end
 
         def run
@@ -331,7 +388,7 @@ module Nabu
                      missing_sources: missing_sources, canaries: manifest_canaries(sources),
                      capability_gaps: fresh, tools_checked: @homes ? @tools.size : 0,
                      reference: @against["reference"] || {}, source_rows: source_rows(sources),
-                     new_sources: live_slugs - sources.keys, shared_gaps: shared)
+                     new_sources: self.class.reference_slugs(@registry) - sources.keys, shared_gaps: shared)
         end
 
         # A gap on a layer the reference records as absent on ITSELF is
@@ -355,10 +412,21 @@ module Nabu
           sources.map do |slug, row|
             id = source_ids[slug]
             documents, passages = counts && (counts[id] || [0, 0])
+            expected_held = row["held"]
             SourceRow.new(slug: slug, transport: row["transport"], expected_documents: row["documents"],
                           expected_passages: row["passages"], documents: documents, passages: passages,
-                          present: !id.nil?)
+                          present: !id.nil? && module_tree?(slug, row), expected_held: expected_held,
+                          held: expected_held.nil? ? nil : @held_count.call(slug))
           end
+        end
+
+        # A module row arrives as its canonical tree (it holds no
+        # documents); a box with no canonical root to look in cannot say.
+        def module_tree?(slug, row)
+          return true unless row["kind"] == "module" && @homes
+
+          tree = File.join(@homes.canonical_dir, slug)
+          Dir.exist?(tree) && !Dir.empty?(tree)
         end
 
         # The manifest's canaries, each urn resolved to this box's own live
@@ -489,12 +557,15 @@ module Nabu
           def sources
             rows = @result.source_rows
             tally = rows.group_by(&:status).transform_values(&:size)
-            head = "sources (reference → live; carried must match exactly, resynced may drift): " \
+            head = "sources (reference → live; carried must match exactly, resynced may drift, " \
+                   "crawls compare held): " \
                    "#{rows.size} in the reference — #{tally[:exact].to_i} exact, #{tally[:drift].to_i} drift, " \
                    "#{tally[:mismatch].to_i} MISMATCH, #{tally[:missing].to_i} missing" \
                    "#{", #{tally[:unknown]} unknown (no source_stats)" if tally[:unknown]}; " \
                    "#{@result.new_sources.size} new since the reference"
-            lines = rows.reject { |row| row.status == :exact }.map do |row|
+            # Crawl rows always print: their loaded counts differ from the
+            # reference's by construction, and that delta is worth seeing.
+            lines = rows.select { |row| row.status != :exact || row.crawl? }.map do |row|
               format("  %-20<s>s %-9<t>s %<b>s", s: row.slug, t: row.transport, b: source_body(row))
             end
             lines << "  new since the reference: #{@result.new_sources.join(', ')}" unless @result.new_sources.empty?
@@ -502,6 +573,8 @@ module Nabu
           end
 
           def source_body(row)
+            return held_body(row) if row.crawl? && row.status != :missing
+
             case row.status
             when :missing then "missing (no live counterpart)"
             when :unknown then "unknown (no source_stats)"
@@ -509,6 +582,15 @@ module Nabu
               documents = count_pair(row, row.expected_documents, row.documents)
               "documents #{documents}, passages #{count_pair(row, row.expected_passages, row.passages)}"
             end
+          end
+
+          # A crawl row: judged on held; the loaded counts are information
+          # (a crawl loads only after it ends, so they differ by design).
+          def held_body(row)
+            held = if row.held.nil? then "held #{num(row.expected_held)} → unknown (no crawl lanes counted here)"
+                   else "held #{count_pair(row, row.expected_held, row.held)}"
+                   end
+            "#{held}; loaded documents #{num(row.expected_documents)} → #{num(row.documents)} (information)"
           end
 
           def count_pair(row, expected, live)
