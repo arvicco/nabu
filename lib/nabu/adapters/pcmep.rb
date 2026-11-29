@@ -36,6 +36,12 @@ module Nabu
     # The zip's directory layout is not pinned (the samples were cut from
     # a text extraction): members are matched on their BASENAME, so a flat
     # zip and one wrapped in a release directory both discover.
+    # - a loose "<band>.<code>.psd" file beside the zip in canonical/pcmep/
+    #   → the same document grain. This is how a poem the release lists
+    #   but does not ship arrives (M3.AlBotFantum.psd, the drop's optional
+    #   second file). When the zip ALSO carries that text code (a later
+    #   release that ships the poem), the zip's copy wins: the loose file
+    #   is skipped by rule, with its note, and no duplicate urn is minted.
     # Reconciliation target for the first sync: 57 documents = the 57
     # rows of https://pcmep.net/texts.php; passages = the sum of the
     # per-text pages' "Token count" (Penn "token" = one tree).
@@ -94,10 +100,13 @@ module Nabu
     #
     # == Reconciliation (first sync, 2026-11-28)
     #
-    # The release holds 56 "<band>.<code>.psd" members → 56 documents, 0
-    # skipped by rule, 0 unrecognized. The site's text list
-    # (https://pcmep.net/texts.php) has 57 rows: the one text it lists
-    # that the Nov 2025 release does not ship is AlBotFantum. Five codes
+    # The site's text list (https://pcmep.net/texts.php) has 57 rows. The
+    # Nov 2025 release holds 56 "<band>.<code>.psd" members → 56
+    # documents, 0 skipped by rule, 0 unrecognized; the one listed text it
+    # does not ship, AlBotFantum, was supplied separately by the maintainer
+    # by email, 2026-11-29 (M3.AlBotFantum.psd, 23,582 bytes, sha256
+    # dc07c8ae5d7a60fcf039b5f999f8e80c189afc1b01d3342dd20f6746dfe7d743, 72
+    # trees) → 56 + 1 = 57 documents once it is dropped. Five codes
     # are spelled differently on the site and in the release (site Cupid /
     # Husband / IoseIaco / Marina / PoemaMo / TreatiseDreams ↔ release
     # LetterCupid / Husbandman / IacoIose / StMarina / PoemaMorale /
@@ -129,15 +138,21 @@ module Nabu
     #
     # The download page is password-gated (credentials issued by the
     # maintainer), failing the automation bar: the owner drops the release
-    # as pcmep.zip into incoming/pcmep/. The ZIP itself is the canonical
-    # asset — discover/parse read its members in-process (ZipReader), so
-    # nothing is materialized beside it and the plain-tree identity hashes
-    # every byte (no materialized_paths to declare). See docs/manual/
+    # as pcmep.zip into incoming/pcmep/, with the separately supplied
+    # M3.AlBotFantum.psd beside it (optional; it may also be dropped alone
+    # after the zip is held). The ZIP itself is the canonical asset —
+    # discover/parse read its members in-process (ZipReader) and read the
+    # loose poem as it was dropped, so nothing is materialized and the
+    # plain-tree identity hashes every byte of both (no materialized_paths
+    # to declare). See docs/manual/
     # pcmep.md. The maintainer invites a check for a newer release every
     # other year.
     class Pcmep < Nabu::Adapter
       SLUG = "pcmep"
       ZIP_NAME = "pcmep.zip"
+      # The one poem the Nov 2025 zip lists but does not ship, supplied by
+      # the maintainer as a separate file under its release name.
+      SUPPLEMENT_NAME = "M3.AlBotFantum.psd"
       LANGUAGE = "enm"
       URN_PREFIX = "urn:nabu:pcmep:"
       # "<band>.<text code>.psd" — the band is M + a period digit + an
@@ -208,7 +223,10 @@ module Nabu
             "Download page with the username and password the maintainer issues on request " \
             "(a personal identity act — never an automated agent)",
             "Do not unpack it — the zip itself is the canonical asset",
-            "Save it as #{ZIP_NAME} and drop it as listed below"
+            "Save it as #{ZIP_NAME} and drop it as listed below",
+            "Drop #{SUPPLEMENT_NAME} — the poem the Nov 2025 zip lists but does not ship, supplied " \
+            "separately by the maintainer by email on 2026-11-29 — beside it under its own name " \
+            "(optional; it may also follow once the zip is held)"
           ],
           files: [
             ManualDrop::FileSpec.new(
@@ -216,6 +234,13 @@ module Nabu
               description: "the PCMEP release zip of <band>.<text>.psd files (research_private — never " \
                            "redistributed)",
               required: true, sniff: ->(path) { zip_complaint(path) }
+            ),
+            ManualDrop::FileSpec.new(
+              name: SUPPLEMENT_NAME,
+              description: "the poem AlBotFantum, listed on pcmep.net but not in the Nov 2025 zip, " \
+                           "supplied separately by the maintainer by email, 2026-11-29 (research_private — " \
+                           "never redistributed; dropped as-is, never renamed)",
+              required: false, sniff: ->(path) { psd_complaint(path) }
             )
           ],
           refresh_hint: "The maintainer publishes new releases occasionally (check pcmep.net every other " \
@@ -237,6 +262,17 @@ module Nabu
         "no period-band .psd members (M1a.<text>.psd …) — is this the PCMEP release?"
       rescue Nabu::ZipReader::Error, SystemCallError
         "not a readable ZIP archive (a saved login page or a truncated download?)"
+      end
+
+      # A loose "<band>.<code>.psd" file carrying at least one Penn tree
+      # ID; a saved web page or an empty file is not. One sentence.
+      def self.psd_complaint(path)
+        return "not a <band>.<text>.psd file name" unless member_match(File.basename(path))
+        return nil if File.binread(path).match?(/\(ID [^,\s()]+,[^)\s]+\)/n)
+
+        "no Penn tree IDs (ID <text>,<ref>) — is this a PCMEP .psd file?"
+      rescue SystemCallError
+        "not a readable file"
       end
 
       # [band, text code] for a band-prefixed .psd member name, else nil.
@@ -268,34 +304,34 @@ module Nabu
       def discover(workdir, &block)
         return enum_for(:discover, workdir) unless block
 
-        zip = zip_path(workdir) or return
-        accepted(zip).sort_by { |(_, code), _| code }.each do |(band, code), entry|
-          block.call(Nabu::DocumentRef.new(
-                       source_id: SLUG, id: "#{URN_PREFIX}#{code}", path: File.expand_path(zip),
-                       metadata: { "member" => entry.name.b.dup.force_encoding(Encoding::UTF_8),
-                                   "period" => band, "code" => code }
-                     ))
+        zip = zip_path(workdir)
+        from_zip = zip ? accepted(zip) : []
+        zipped = from_zip.map { |(_, code), _| code }
+        refs = from_zip.map do |(band, code), entry|
+          ref(code, band, File.expand_path(zip), entry.name.b.dup.force_encoding(Encoding::UTF_8))
         end
+        loose(workdir).each do |(band, code), path|
+          refs << ref(code, band, File.expand_path(path), File.basename(path)) unless zipped.include?(code)
+        end
+        refs.sort_by(&:id).each(&block)
       end
 
       def discovery_skips(workdir)
-        zip = zip_path(workdir) or return DiscoverySkips.new
-        names = reader_for(zip).entries.map { |e| e.name.b.dup.force_encoding(Encoding::UTF_8).scrub }
+        zip = zip_path(workdir)
+        names = zip ? reader_for(zip).entries.map { |e| e.name.b.dup.force_encoding(Encoding::UTF_8).scrub } : []
         rest = names.reject { |name| name.end_with?("/") || self.class.member_match(name) }
         litter, unknown = rest.partition { |name| name.match?(ARCHIVER_LITTER) }
+        zipped = zip ? accepted(zip).map { |(_, code), _| code } : []
+        superseded = loose(workdir).filter_map { |(_, code), path| File.basename(path) if zipped.include?(code) }
         notes = litter.map { |name| "#{name}: macOS archiver litter" } +
+                superseded.map { |name| "#{name}: the release zip carries this text — the zip's copy wins" } +
                 unknown.map { |name| "#{name}: not a <band>.<text>.psd member — unrecognized, review" }
-        DiscoverySkips.new(skipped_by_rule: litter.size, unrecognized: unknown.size, notes: notes)
+        DiscoverySkips.new(skipped_by_rule: litter.size + superseded.size, unrecognized: unknown.size, notes: notes)
       end
 
       def parse(document_ref)
-        reader = reader_for(document_ref.path)
-        member = document_ref.metadata.fetch("member")
-        entry = reader.entries.find { |e| e.name.b == member.b } or
-          raise ParseError, "#{member}: member vanished between discover and parse"
-
         code = document_ref.metadata["code"]
-        text, extras = readable(SourceRead.utf8_member(reader, entry, label: document_ref.path), code)
+        text, extras = readable(member_text(document_ref), code)
         parsed = PennPsdParser.new.parse(
           StringIO.new(text), urn: document_ref.id, language: LANGUAGE, title: code,
                               canonical_path: document_ref.path, conventions: :ppche,
@@ -307,6 +343,33 @@ module Nabu
       end
 
       private
+
+      def ref(code, band, path, member)
+        Nabu::DocumentRef.new(source_id: SLUG, id: "#{URN_PREFIX}#{code}", path: path,
+                              metadata: { "member" => member, "period" => band, "code" => code })
+      end
+
+      # [[band, code], path] for every loose "<band>.<code>.psd" file in the
+      # workdir (the separately supplied poem), sorted by name.
+      def loose(workdir)
+        Dir.glob(File.join(workdir, "*.psd")).filter_map do |path|
+          match = self.class.member_match(File.basename(path))
+          [match, path] if match && File.file?(path)
+        end
+      end
+
+      # The member's text: a loose .psd file is read whole, anything else
+      # is the zip and the member is looked up in it.
+      def member_text(document_ref)
+        return SourceRead.utf8_file(document_ref.path, label: SLUG) if document_ref.path.end_with?(".psd")
+
+        reader = reader_for(document_ref.path)
+        member = document_ref.metadata.fetch("member")
+        entry = reader.entries.find { |e| e.name.b == member.b } or
+          raise ParseError, "#{member}: member vanished between discover and parse"
+
+        SourceRead.utf8_member(reader, entry, label: document_ref.path)
+      end
 
       def accepted(zip)
         reader_for(zip).entries.filter_map do |entry|
