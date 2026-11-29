@@ -160,6 +160,8 @@ class ReconstructionBackupSetTest < Minitest::Test
     assert_includes text, "upstream-deleted bytes"
     assert_includes text, "re-sync remainder: 3 wired sources"
     assert_includes text, "restore order:"
+    assert_match(%r{sync the remainder desk by desk.*restore the \.attic/ subtrees \(after each source's first sync\)},
+                 text, "a restored attic alone blocks a git source's first clone")
   end
 
   def test_export_materializes_the_set_at_repo_relative_paths_and_is_rerunnable

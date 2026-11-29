@@ -185,10 +185,18 @@ module Nabu
            "The groups `core` (the registry instruments) and `signs` (the sign/char shelves) expand the " \
            "same way — `bin/nabu enable signs && bin/nabu sync signs` restores the whole sign/char " \
            "capability.", "",
-           "**The whole library:**", "", "```", "bin/nabu enable all", "bin/nabu sync --all", "```", "",
-           "`enable all` covers every ungated source; `sync --all` is network-bound and runs in parallel " \
-           "across sources, serially within one.",
+           "**The whole library — desk by desk:**", "", "```", "bin/nabu enable all",
+           "bin/nabu sync --axis #{@axes.join(',')}", "```", "",
+           "`enable all` covers every ungated source. `sync --all` runs only the #{auto_count} automatic-policy " \
+           "sources: every manual- and frozen-policy source is skipped by it and comes back by name or by " \
+           "desk. Every wired source sits on at least one desk, so the desks together re-acquire the whole " \
+           "library (a source on several desks is visited by each). Syncing is network-bound: a single " \
+           "desk at a time is a fine grain for a staged restore.",
            *stable_exceptions(members)]
+        end
+
+        def auto_count
+          @registry.each_source.count { |entry| entry.source? && entry.wired && entry.sync_policy == "auto" }
         end
 
         # Public members per axis — the number each desk link carries. Axis
@@ -295,19 +303,27 @@ module Nabu
            "(nothing upstream serves them);",
            "- `db/vectors.sqlite3` — the time-heavy semantic-vector enrichment (the cost law's documented " \
            "exception living in `db/`);",
-           "- the paced-rail trees — months-class to re-crawl politely;",
-           "- the manual-class trees — human-hours to re-acquire, no unattended route;",
+           "- the paced-crawl trees — every source whose adapter declares a crawl schedule, whatever its " \
+           "class — months-class to re-crawl politely;",
+           "- the manual-drop trees — every source with a manual recipe, whatever its class — human-hours to " \
+           "re-acquire, no unattended route;",
            "- every tree whose last re-sync measured at or past #{minutes} minutes — re-syncable, but worth " \
            "carrying;",
            "- the `.attic/` subtrees of everything else — upstream-deleted bytes no re-fetch restores.", "",
            "`bin/nabu reconstruct backupset --export DEST` materializes the set under DEST at its " \
-           "repo-relative paths and writes the reference manifest beside it — the private file carrying the " \
-           "reference's census, per-source counts and canaries, and a sha256 content digest of every carried " \
-           "tree (`bin/nabu reconstruct manifest` prints it on its own).", "",
-           "Restore order, on the receiving box: restore the set (one rsync back), prove the bytes arrived " \
-           "with `bin/nabu reconstruct check DEST/reconstruction-manifest.yml`, then clone and tools " \
-           "(section 1), then enable and sync the remainder (section 3), then the rebuild (section 4), then " \
-           "`bin/nabu reconstruct verify --against` the same manifest."]
+           "repo-relative paths (a re-export prunes what the live tree no longer holds) and writes the " \
+           "reference manifest beside it — the private file carrying the reference's census, per-source " \
+           "counts (a crawl source's held count beside its loaded ones), canaries, and a sha256 content " \
+           "digest of every tree as copied (`bin/nabu reconstruct manifest` prints it on its own). Runner " \
+           "state does not travel live: the export leaves crawl pid files and stop flags behind, and the " \
+           "run cards still marked running and the run approvals that ride in `local/` describe processes " \
+           "on the reference box, never runs on the receiver.", "",
+           "Restore order, on the receiving box: prove the bytes arrived with `bin/nabu reconstruct check " \
+           "DEST/reconstruction-manifest.yml --root DEST`, then clone and tools (section 1), then restore the " \
+           "set — all but its `.attic/` subtrees — then enable and sync the remainder desk by desk (section 3), " \
+           "then restore the `.attic/` subtrees, each after its source's first sync (a git source's first " \
+           "fetch clones into an empty directory, and a restored attic alone makes it non-empty), then the " \
+           "rebuild (section 4), then `bin/nabu reconstruct verify --against` the same manifest."]
         end
 
         def verification
@@ -321,8 +337,10 @@ module Nabu
            "diff, every live source's presence, one full-text search canary per source (loaded-but-unsearchable " \
            "is the failure it catches) and each tool's data homes; `--strict` turns any drift into a nonzero " \
            "exit. Against a reference box's manifest, `bin/nabu reconstruct verify --against MANIFEST` " \
-           "compares per source instead: carried trees must match the reference's counts exactly, re-synced " \
-           "trees may drift (upstream moved), the manifest's own canaries are resolved by URN in the rebuilt " \
+           "compares per source instead — every wired source the reference held, non-public ones and " \
+           "modules included: carried trees must match the reference's counts exactly, re-synced trees may " \
+           "drift (upstream moved), a crawl source is compared on its held count (a crawl loads only after " \
+           "it ends), a module on its canonical tree, the manifest's own canaries are resolved by URN in the rebuilt " \
            "catalog and probed there, and a capability gap the reference itself shares is parity, not " \
            "failure. `bin/nabu reconstruct plan` prints this book's order as a live card with measured time " \
            "estimates from the instance's own history, and `rake reconstruction:census` its per-class source " \

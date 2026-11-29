@@ -94,9 +94,10 @@ module Nabu
           lines << remainder
           lines << "threshold: a last sync at/past #{result.threshold / 60} min puts a tree in the set"
           lines << ""
-          lines << "restore order: 1. restore the set  2. clone + bundle install + rake tools:*  " \
-                   "3. enable + sync the remainder (the Book's command path)  4. the rebuild  " \
-                   "5. reconstruct verify"
+          lines << "restore order: 1. reconstruct check --root DEST  2. clone + bundle install + rake tools:*  " \
+                   "3. restore the set, .attic/ subtrees aside  4. enable + sync the remainder desk by desk " \
+                   "(the Book's command path)  5. restore the .attic/ subtrees (after each source's first " \
+                   "sync)  6. the rebuild  7. reconstruct verify --against"
           "#{lines.join("\n")}\n"
         end
 
