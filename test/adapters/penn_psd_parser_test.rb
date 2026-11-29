@@ -298,6 +298,84 @@ class PennPsdParserTest < Minitest::Test
     assert_equal 16, document.size
   end
 
+  # --- the IcePaHC conventions profile (the icepahc fixture, release 2024.03) --
+  #
+  # Every file opens with a /* … */ CorpusSearch header; atoms are fused
+  # form-lemma; tags carry the case as a final -N/-A/-D/-G; split words
+  # carry "$"; forms carry <dash/>-style entity markup; (LB |-|) breaks
+  # quoted verse; a few blocks have no ID at all.
+
+  ICEPAHC_PSD = File.join(Nabu::TestSupport.fixtures("icepahc"), "psd")
+  GRAMMAR = File.join(ICEPAHC_PSD, "1150.firstgrammar.sci-lin.psd")
+  FINNBOGI = File.join(ICEPAHC_PSD, "1350.finnbogi.nar-sag.psd")
+  JARLMANN = File.join(ICEPAHC_PSD, "1480.jarlmann.nar-sag.psd")
+  MAMMA = File.join(ICEPAHC_PSD, "2008.mamma.nar-fic.psd")
+
+  def icepahc(path, **)
+    parser.parse(path, urn: "urn:nabu:icepahc:x", language: "isl", conventions: :icepahc, **)
+  end
+
+  def test_icepahc_the_header_comment_is_skipped_and_every_tree_is_a_passage
+    assert_raises(Nabu::ParseError, "the default profile meets the /* header as a stray atom") do
+      parser.parse(GRAMMAR, urn: URN, language: "isl")
+    end
+    grammar = icepahc(GRAMMAR)
+    assert_equal 7, grammar.size
+    assert_equal "urn:nabu:icepahc:x:1", grammar.first.urn, "\"FILE,.1\" — the page-less ordinal"
+    assert_equal "1150.FIRSTGRAMMAR.SCI-LIN,.1", grammar.first.annotations.fetch("id")
+    assert_equal "urn:nabu:icepahc:x:625.1", icepahc(FINNBOGI).first.urn, "\"FILE,625.1\" — page.ordinal"
+  end
+
+  def test_icepahc_the_surface_is_the_release_txt_line
+    text = "Í flestum löndum setja menn á bækur annað tveggja þann fróðleik er þar innan lands hefir " \
+           "gjörst – eða þann annan er minnisamlegastur þykir þó að annars staðar hafi heldur gjörst –"
+    assert_equal text, icepahc(GRAMMAR).first.text
+  end
+
+  def test_icepahc_fused_lemmas_split_and_the_case_rides_morph
+    tokens = icepahc(GRAMMAR).first.annotations.fetch("tokens")
+    assert_equal({ "form" => "Í", "lemma" => "í", "pos" => "P" }, tokens[0])
+    assert_equal({ "form" => "flestum", "lemma" => "margur", "pos" => "QS", "morph" => "D" }, tokens[1])
+    assert_equal({ "form" => "setja", "lemma" => "setja", "pos" => "VBPI" }, tokens[3])
+    assert_equal({ "form" => "menn", "lemma" => "maður", "pos" => "NS", "morph" => "N" }, tokens[4])
+  end
+
+  def test_icepahc_split_words_rejoin_at_the_dollar_sign
+    passage = icepahc(MAMMA).find { |p| p.annotations.fetch("id") == "2008.MAMMA.NAR-FIC,.4" }
+    assert passage.text.end_with?("í bílinn."), "(N-A bíl$-bíll) (D-A $inn-hinn) → bílinn"
+    forms = passage.annotations.fetch("tokens").filter_map { |t| t["form"] }
+    assert_includes forms.each_cons(2).to_a, %w[bíl$ $inn], "tokens keep the split forms verbatim"
+  end
+
+  def test_icepahc_entity_markup_decodes_in_form_and_surface_never_in_the_lemma
+    passage = icepahc(FINNBOGI).find { |p| p.urn.end_with?(":633.460") }
+    assert_equal "Þar bjó þá Drauma-Finni son Þorgeirs.", passage.text
+    token = passage.annotations.fetch("tokens").find { |t| t["lemma"]&.include?("finni") }
+    assert_equal({ "form" => "Drauma-Finni", "lemma" => "drauma<dash/>finni", "pos" => "NPR", "morph" => "N" },
+                 token)
+    dash = icepahc(JARLMANN).find { |p| p.urn.end_with?(":183") }.annotations.fetch("tokens")
+                            .find { |t| t["pos"] == "," && t["form"] == "-" }
+    refute_nil dash, "a bare (, <dash/>) is the punctuation dash, no lemma claimed"
+    refute dash.key?("lemma")
+  end
+
+  def test_icepahc_verse_line_breaks_ride_the_code_lane
+    verse = icepahc(GRAMMAR).find { |p| p.urn.end_with?(":90") }
+    assert_equal "Höfðu hart of krafðir hildur óx við það skildir gang", verse.text
+    codes = verse.annotations.fetch("tokens").filter_map { |t| t["code"] }
+    assert_equal %w[LB LB], codes
+  end
+
+  def test_icepahc_an_id_less_block_mints_no_passage_and_is_recorded
+    mamma = icepahc(MAMMA, metadata: { "genre" => "Fiction" })
+    assert_equal 7, mamma.size, "8 blocks, one without an ID"
+    assert_equal [{ "sequence" => 6, "after" => "2008.MAMMA.NAR-FIC,.1745", "text" => "sofandi." }],
+                 mamma.metadata.fetch("unidentified_trees")
+    assert_equal "Fiction", mamma.metadata.fetch("genre"), "caller metadata still passes through"
+    assert_equal 7, mamma.passages.last.sequence, "the ID-less block keeps its ordinal"
+    refute icepahc(GRAMMAR).metadata.key?("unidentified_trees"), "nothing to record → no key"
+  end
+
   def test_an_unknown_conventions_profile_is_an_argument_error
     assert_raises(ArgumentError) { parser.parse(FIXTURE, urn: URN, language: "osx", conventions: :ycoe) }
   end

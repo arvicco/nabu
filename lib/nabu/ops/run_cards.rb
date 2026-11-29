@@ -76,9 +76,11 @@ module Nabu
       # queued, nil otherwise.
       Card = Data.define(:id, :kind, :scope, :pid, :state, :recorded_state, :started_at, :heartbeat_at,
                          :finished_at, :log, :price_seconds, :price_note, :started_by, :exit_status, :result,
-                         :heartbeat_every, :queued_at, :queued_by, :path) do
-        # The queue fields default to nil: a card that never queued.
-        def initialize(queued_at: nil, queued_by: nil, **fields) = super
+                         :heartbeat_every, :queued_at, :queued_by, :path, :approval, :note) do
+        # The queue fields default to nil: a card that never queued; so do
+        # +approval+ (the run approval it started under, Ops::RunApprovals)
+        # and +note+ (why a queued card waits).
+        def initialize(queued_at: nil, queued_by: nil, approval: nil, note: nil, **fields) = super
 
         def live? = LIVE_STATES.include?(state)
         def queued? = state == "queued"
@@ -94,9 +96,17 @@ module Nabu
             "heartbeat_at" => RunCards.iso(heartbeat_at), "finished_at" => RunCards.iso(finished_at),
             "log" => log, "price_seconds" => price_seconds, "price_note" => price_note,
             "started_by" => started_by, "exit_status" => exit_status, "result" => result,
-            "heartbeat_every" => heartbeat_every, "path" => path }
+            "heartbeat_every" => heartbeat_every, "approval" => approval, "note" => note, "path" => path }
         end
+
+        # When the card last moved: its latest recorded event.
+        def changed_at = [queued_at, started_at, finished_at].compact.max
       end
+
+      # The read marker `nabu runs changed --mark` keeps: when, and every
+      # card's read state then.
+      Mark = Data.define(:at, :states)
+      MARK_FILE = "read.mark"
 
       def self.dir(local_dir) = File.join(local_dir, DIRNAME)
 
@@ -129,7 +139,7 @@ module Nabu
 
       # Write a new "running" card; returns its id.
       def start!(kind:, scope:, pid:, started_by:, log: nil, price_seconds: nil, price_note: nil,
-                 heartbeat_every: nil)
+                 heartbeat_every: nil, approval: nil)
         raise ArgumentError, "unknown run kind #{kind.inspect} (#{KINDS.join(', ')})" unless KINDS.include?(kind)
         raise ArgumentError, "unknown starter #{started_by.inspect} (#{STARTERS.join(', ')})" unless
           STARTERS.include?(started_by)
@@ -140,7 +150,7 @@ module Nabu
                     "started_at" => at.iso8601, "heartbeat_at" => at.iso8601, "finished_at" => nil,
                     "log" => log, "price_seconds" => price_seconds&.to_f, "price_note" => price_note,
                     "started_by" => started_by, "exit_status" => nil, "result" => nil,
-                    "heartbeat_every" => heartbeat_every })
+                    "heartbeat_every" => heartbeat_every }.merge(approval ? { "approval" => approval } : {}))
         id
       end
 
@@ -186,7 +196,7 @@ module Nabu
       # The starter's fields on a queued card about to start (who, its
       # log, the price announced now); the card stays queued until the
       # run's own process begins it.
-      def prime!(id, started_by:, log:, price_seconds:, price_note:, heartbeat_every: nil)
+      def prime!(id, started_by:, log:, price_seconds:, price_note:, heartbeat_every: nil, approval: nil)
         raise ArgumentError, "unknown starter #{started_by.inspect} (#{STARTERS.join(', ')})" unless
           STARTERS.include?(started_by)
 
@@ -194,7 +204,40 @@ module Nabu
           expect!(id, data, "queued")
           data.merge!("started_by" => started_by, "log" => log, "price_seconds" => price_seconds&.to_f,
                       "price_note" => price_note, "heartbeat_every" => heartbeat_every)
+          data["approval"] = approval if approval
         end
+      end
+
+      # Why a queued card waits (one line): a crawl's own load the overlap
+      # table held back, say. The card stays queued.
+      def note!(id, note:)
+        update(id) do |data|
+          expect!(id, data, "queued")
+          data["note"] = one_line(note)
+        end
+      end
+
+      # The read marker: +states+ ({ id => read state }) as of now.
+      def write_mark!(states:)
+        FileUtils.mkdir_p(@dir)
+        path = File.join(@dir, MARK_FILE)
+        tmp = "#{path}.#{Process.pid}.tmp"
+        File.write(tmp, "#{JSON.pretty_generate({ 'at' => now.iso8601, 'states' => states })}\n")
+        File.rename(tmp, path)
+      rescue SystemCallError, IOError, JSON::GeneratorError => e
+        FileUtils.rm_f(tmp) if tmp
+        raise Error, "run-card read marker: #{e.class}: #{e.message}"
+      end
+
+      # The marker last written, nil when none (or unreadable).
+      def read_mark
+        path = File.join(@dir, MARK_FILE)
+        return nil unless File.file?(path)
+
+        data = JSON.parse(File.read(path))
+        Mark.new(at: time(data.fetch("at")), states: data.fetch("states").to_h)
+      rescue SystemCallError, IOError, JSON::ParserError, KeyError, ArgumentError, TypeError
+        nil
       end
 
       # The run's own process takes its queued card: running, its pid, its
@@ -325,7 +368,8 @@ module Nabu
                  finished_at: time(data["finished_at"]), log: data["log"], price_seconds: data["price_seconds"],
                  price_note: data["price_note"], started_by: data["started_by"], exit_status: data["exit_status"],
                  result: data["result"], heartbeat_every: data["heartbeat_every"],
-                 queued_at: time(data["queued_at"]), queued_by: data["queued_by"], path: path)
+                 queued_at: time(data["queued_at"]), queued_by: data["queued_by"], path: path,
+                 approval: data["approval"], note: data["note"])
       rescue SystemCallError, IOError, JSON::ParserError, KeyError, ArgumentError, TypeError
         @unreadable << path
         nil

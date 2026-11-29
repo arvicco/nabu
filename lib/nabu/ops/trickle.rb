@@ -11,6 +11,7 @@ require_relative "../paced_crawl"
 require_relative "../process_probe"
 require_relative "run_cards"
 require_relative "run_admission"
+require_relative "run_approvals"
 require_relative "detached_spawn"
 
 module Nabu
@@ -45,8 +46,12 @@ module Nabu
     # same source fails fast instead of doubling the request rate against
     # upstream's robots rule, while --parse-only never takes that lock). A
     # carded run that ends having added payloads writes a QUEUED load card
-    # for the source (Ops::LongRuns starts it on the owner's word; the
-    # crawl never does).
+    # for the source; once the runner is done and the FetchLock released,
+    # the detached child of an APPROVED crawl (the owner's, or one under a
+    # written approval) loads it itself when nothing else writes
+    # (Ops::LongRuns::CrawlFollowUp), and otherwise leaves it queued with
+    # the reason on the card. A crawl under an approval is held to the
+    # approval's hours by its Guard, asked with every stop check.
     #
     # The loop READS its state; nothing in it is loop-controlled. All of it
     # lives in local/trickle/ (inside the gitignored instance folder,
@@ -139,7 +144,13 @@ module Nabu
       # spawn_runner): a new session, the adapter's lanes built here, the
       # FetchLock held for the run's whole life, TERM/INT turned into the
       # graceful stop.
-      def self.child_main(slug)
+      #
+      # +approval_id+: the written approval the run was started under
+      # (Ops::RunApprovals) — its Guard holds the crawl to its hours.
+      # After the crawl, its load follow-up (Ops::LongRuns::CrawlFollowUp):
+      # an approved crawl that added payloads loads them here, once the
+      # FetchLock is released, when nothing else writes.
+      def self.child_main(slug, approval_id = nil)
         Process.setsid # no controlling terminal: closing the starter's session sends nothing here
         $stdout.sync = true
         $stderr.sync = true
@@ -148,24 +159,42 @@ module Nabu
         progress = ->(line) { $stdout.print("  #{line}") }
         engines = entry.build_adapter.paced_crawls(File.join(config.canonical_dir, slug), progress: progress)
         paths = Paths.for(local_dir: config.local_dir, slug: slug)
+        cards = RunCards.new(dir: RunCards.dir(config.local_dir))
         # The card's one warning line goes to stderr — appended to the log.
-        card = RunCards::Recorder.new(cards: RunCards.new(dir: RunCards.dir(config.local_dir)),
-                                      warn: ->(line) { warn("#{Time.now.utc.iso8601} #{line}") })
-        runner = Runner.new(slug: slug, engines: engines, paths: paths, card: card)
+        card = RunCards::Recorder.new(cards: cards, warn: ->(line) { warn("#{Time.now.utc.iso8601} #{line}") })
+        runner = Runner.new(slug: slug, engines: engines, paths: paths, card: card, approval_id: approval_id,
+                            guard_factory: approval_id && guard_factory(config, approval_id))
         %w[TERM INT].each { |signal| trap(signal) { runner.request_stop! } }
-        FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) { runner.run! }
+        summary = FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) { runner.run! }
+        follow_up(config, cards, entry, approval_id, summary)
       rescue FetchLock::AlreadyHeld, Refused => e
         warn("#{Time.now.utc.iso8601} REFUSED #{slug}: #{e.message}")
         File.delete(paths.pid) if paths && Trickle.read_pid(paths.pid) == Process.pid
         exit 1
       end
 
+      def self.guard_factory(config, approval_id)
+        approvals = RunApprovals.new(dir: RunApprovals.dir(config.local_dir))
+        lambda do |run_id|
+          RunApprovals::Guard.begin!(approvals: approvals, approval_id: approval_id, run_id: run_id, pid: Process.pid)
+        end
+      end
+
+      def self.follow_up(config, cards, entry, approval_id, summary)
+        require_relative "long_runs"
+        ledger = -> { File.file?(config.history_path) ? Nabu::Store.connect(config.history_path, readonly: true) : nil }
+        LongRuns::CrawlFollowUp.new(cards: cards, slug: entry.slug, deferred: entry.index_deferred?,
+                                    started_by: RunCards.started_by, approval_id: approval_id, out: $stdout,
+                                    ledger: ledger).run!(summary.load_card)
+      end
+      private_class_method :guard_factory, :follow_up
+
       # Detach the runner through the one long-run spawn (Ops::DetachedSpawn:
       # a fresh ruby, its output appended to the log; setsid keeps the pid,
       # so the pidfile is right from the first instant).
-      def self.spawn_runner(slug:, log:)
-        script = "require 'nabu'; require 'nabu/ops/trickle'; Nabu::Ops::Trickle.child_main(ARGV.fetch(0))"
-        DetachedSpawn.spawn(script: script, args: [slug], log: log)
+      def self.spawn_runner(slug:, log:, approval: nil)
+        script = "require 'nabu'; require 'nabu/ops/trickle'; Nabu::Ops::Trickle.child_main(*ARGV)"
+        DetachedSpawn.spawn(script: script, args: [slug, approval].compact, log: log)
       end
 
       # The in-process loop body: everything the daemon does, minus the
@@ -173,7 +202,8 @@ module Nabu
       class Runner
         include Nabu::DurationFormat
 
-        Summary = Data.define(:slug, :slices, :added, :held, :remaining, :stop_reason, :elapsed)
+        # +load_card+: the QUEUED load card the run wrote (nil = none).
+        Summary = Data.define(:slug, :slices, :added, :held, :remaining, :stop_reason, :elapsed, :load_card)
 
         MONOTONIC = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
         NOW = -> { Time.now.utc }
@@ -183,14 +213,21 @@ module Nabu
         PAUSE_STEP = 1.0
 
         # +card+: a RunCards::Recorder (nil = no run card — the in-process
-        # tests that do not look at one).
+        # tests that do not look at one). +guard_factory+: run id → a
+        # RunApprovals::Guard (begun under the approval +approval_id+;
+        # raises RunApprovals::Refused when the approval admits no run) —
+        # asked with every stop check, so a reached limit stops the crawl
+        # the way a stop request does, between requests.
         def initialize(slug:, engines:, paths:, pid: Process.pid, now: NOW, clock: MONOTONIC, sleeper: SLEEP,
-                       card: nil)
+                       card: nil, approval_id: nil, guard_factory: nil)
           Trickle.check_lanes!(slug, engines)
           @slug = slug
           @paths = paths
           @pid = pid
           @card = card
+          @approval_id = approval_id
+          @guard_factory = guard_factory
+          @guard = nil
           @card_heartbeat = [CARD_HEARTBEAT, *engines.values.map { |engine| engine.spec.delay.to_f.ceil }].max
           @now = now
           @clock = clock
@@ -208,19 +245,26 @@ module Nabu
         # the flag file.
         def request_stop! = @stop = true
 
-        def stop_requested? = @stop || File.exist?(@paths.stop)
+        def stop_requested? = @stop || File.exist?(@paths.stop) || !@guard&.check.nil?
+
+        # The stop's reason: a reached approval limit says which, else the
+        # request.
+        def stop_note = @guard&.reason || "stop requested"
 
         def run!
           started = @clock.call
           open_log!
           File.write(@paths.pid, "#{@pid}\n")
           @card&.start!(kind: "crawl", scope: @slug, pid: @pid, log: @paths.log, started_by: RunCards.started_by,
-                        heartbeat_every: @card_heartbeat)
+                        heartbeat_every: @card_heartbeat, approval: @approval_id)
           @slices = 0
           @state = {}
           finished = false
           reason = begin
+            @guard = @guard_factory&.call(@card&.id || "crawl-#{@slug}-#{@pid}")
             drive
+          rescue RunApprovals::Refused => e
+            "refused under approval #{@approval_id}: #{e.message}"
           rescue Nabu::Error => e
             "fatal: #{e.class}: #{e.message}"
           end
@@ -301,7 +345,7 @@ module Nabu
           zero_streak = 0
           budget = engine.spec.schedule.stop_after_zero_slices
           loop do
-            return "stop requested" if stop_requested?
+            return stop_note if stop_requested?
 
             @beat = nil
             report = slice_or_wait(lane, engine)
@@ -343,7 +387,7 @@ module Nabu
 
         def stop_reason(report)
           if report.classification == :clean_stop
-            return "stop requested" if report.halt[:reason] == STOP_REASON
+            return stop_note if report.halt[:reason] == STOP_REASON
 
             return "clean stop at #{report.halt[:id]}: #{report.halt[:reason]} — upstream asked the crawl to stop"
           end
@@ -384,27 +428,30 @@ module Nabu
           elapsed = @clock.call - started
           summary = "SUMMARY #{@slug}: #{@slices} slice(s), #{format('%+d', added)} held, held #{held}, remaining " \
                     "#{remaining}, #{format_duration(elapsed)} — #{reason}"
-          queue_load!(added)
+          load_card = queue_load!(added)
           line("STOP #{@slug}: #{reason}")
           line(summary)
-          @card&.finish!(state: reason == "stop requested" ? "stopped" : "finished",
-                         exit_status: reason.start_with?("fatal") ? 1 : 0, result: summary)
+          state = ["stop requested", @guard&.reason].include?(reason) ? "stopped" : "finished"
+          @guard&.finish!(ending: state)
+          @card&.finish!(state: state, exit_status: reason.start_with?("fatal", "refused") ? 1 : 0, result: summary)
           Summary.new(slug: @slug, slices: @slices, added: added, held: held, remaining: remaining,
-                      stop_reason: reason, elapsed: elapsed)
+                      stop_reason: reason, elapsed: elapsed, load_card: load_card)
         ensure
           cleanup!
         end
 
-        # The crawl → load follow-up, queue-only: a carded crawl that added
+        # The crawl → load follow-up's card: a carded crawl that added
         # payloads writes a QUEUED load card for its source (one per
-        # source — a standing one is reused) and names it in the log. It
-        # never starts the load: that stays the owner's `nabu runs start`.
+        # source — a standing one is reused) and names it in the log;
+        # returns its id. The runner itself never loads: after it ends,
+        # its process may (child_main's follow-up, LongRuns::CrawlFollowUp).
         def queue_load!(added)
           return if @card.nil? || !added.positive?
 
           id = @card.queue!(kind: "load", scope: @slug,
                             queued_by: "crawl run #{@card.id}: #{format('%+d', added)} held")
           line("QUEUED load of #{@slug} (run card #{id}) — start it with: bin/nabu runs start #{id}") if id
+          id
         end
 
         # The summary's numbers from a fresh OFFLINE diagnosis (a fatal
@@ -457,7 +504,10 @@ module Nabu
         # Refuses (Refused) without lanes, beside a live runner, or while a
         # sync/rail step holds the source's FetchLock; otherwise detaches a
         # runner and returns its pid.
-        def start!(engines:, settle: SETTLE)
+        #
+        # +approval+: the id of the written approval the start is made
+        # under (the loop's start, Ops::LongRuns) — handed to the child.
+        def start!(engines:, settle: SETTLE, approval: nil)
           slug = @paths.slug
           Trickle.check_lanes!(slug, engines)
           pid = running_pid
@@ -470,7 +520,8 @@ module Nabu
           admit!
           FileUtils.mkdir_p(@paths.dir)
           FileUtils.rm_f(@paths.stop)
-          pid = @spawner.call(slug: slug, log: @paths.log)
+          extra = approval ? { approval: approval } : {}
+          pid = @spawner.call(slug: slug, log: @paths.log, **extra)
           File.write(@paths.pid, "#{pid}\n")
           settle!(pid, settle)
           @out.puts("trickle #{slug} started (pid #{pid}) — #{engines.size} lane(s): #{engines.keys.join(', ')}")

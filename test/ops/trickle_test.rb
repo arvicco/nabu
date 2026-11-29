@@ -491,4 +491,63 @@ class TrickleTest < Minitest::Test
                          sleeper: ->(_) {}, cards: cards)
     assert_equal 777, ctl.start!(engines: { "books" => engine(universe: %w[a]) }, settle: 0)
   end
+
+  # -- a crawl under a written approval (Ops::RunApprovals) ---------------------
+
+  def approvals = Nabu::Ops::RunApprovals.new(dir: File.join(@tmp, "local", "config", "run_approvals"))
+
+  def approved_crawl(hours:)
+    approvals.approve!(kind: "crawl", scope: "alpha", limits: Nabu::Ops::RunApprovals::Limits.new(hours: hours),
+                       words: "crawl alpha for a while", price_seconds: nil, price_note: nil, started_by: "owner")
+  end
+
+  def test_a_crawl_under_an_approval_stops_itself_at_its_hours_and_records_them
+    id = approved_crawl(hours: 1)
+    clock = [0.0]
+    cards = run_cards
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(_) {})
+    factory = lambda do |run_id|
+      Nabu::Ops::RunApprovals::Guard.begin!(approvals: approvals, approval_id: id, run_id: run_id, pid: 4242,
+                                            clock: -> { clock.first })
+    end
+    eng = engine(universe: %w[a b c d e f], hook: ->(asked) { clock[0] = 3600.0 if asked == "b" })
+    summary = T::Runner.new(slug: "alpha", engines: { "books" => eng }, paths: @paths, pid: 4242, card: recorder,
+                            approval_id: id, guard_factory: factory).run!
+
+    reason = "limit reached — hours: this run's 1h under approval #{id} is spent"
+    assert_equal reason, summary.stop_reason
+    assert_equal %w[a b], @held.keys, "the request in flight finished; the limit stopped the next one"
+    crawl = cards.all.find { |card| card.kind == "crawl" }
+    assert_equal ["stopped", 0, id], [crawl.state, crawl.exit_status, crawl.approval]
+    assert_match(/— #{Regexp.escape(reason)}\z/, crawl.result)
+    entry = approvals.find(id).runs.first
+    assert_equal [crawl.id, "stopped", 3600.0], [entry.id, entry.ending, entry.spent_seconds]
+  end
+
+  def test_a_crawl_whose_approval_admits_no_run_ends_refused
+    id = approved_crawl(hours: 1)
+    approvals.revoke!(id, started_by: "owner")
+    factory = lambda do |run_id|
+      Nabu::Ops::RunApprovals::Guard.begin!(approvals: approvals, approval_id: id, run_id: run_id, pid: 4242)
+    end
+    cards = run_cards
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(_) {})
+    summary = T::Runner.new(slug: "alpha", engines: { "books" => engine(universe: %w[a]) }, paths: @paths,
+                            pid: 4242, card: recorder, approval_id: id, guard_factory: factory).run!
+    assert_match(/\Arefused under approval #{id}: approval #{id} was revoked on /, summary.stop_reason)
+    assert_empty @held
+    card = cards.all.first
+    assert_equal ["finished", 1], [card.state, card.exit_status]
+  end
+
+  def test_the_start_hands_the_approval_to_the_child
+    spawned = []
+    ctl = T::Control.new(paths: @paths, canonical_dir: File.join(@tmp, "canonical"),
+                         alive: ->(pid) { pid == 777 }, spawner: lambda { |**args|
+                           spawned << args
+                           777
+                         }, out: StringIO.new, sleeper: ->(_) {}, cards: run_cards)
+    ctl.start!(engines: { "books" => engine(universe: %w[a]) }, settle: 0, approval: "20261129-crawl-alpha")
+    assert_equal "20261129-crawl-alpha", spawned.first[:approval]
+  end
 end

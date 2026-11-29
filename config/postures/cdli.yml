@@ -1,7 +1,9 @@
 sources:
   cdli:
     dating: {posture: partial}
-    places: {posture: named}
+    places: {posture: linked, note: "measured 2026-11-29: 272,588 of 353,156 documents carry a place
+        reference and 273,210 a place name (77%) — the registry's gazetteer mints reach all but
+        622 named documents; the rest carry no provenience"}
     script: {posture: implied}
     # 2026-10-18: subgenre (71,814 rows) rides metadata + the subgenre facet and is
     # deliberately not kind-folded (a mixed series/archive/role vocabulary — genre

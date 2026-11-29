@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 231, lect.size,
+    assert_equal 235, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -555,7 +555,13 @@ class PosturesTest < Minitest::Test
                  "origDate envelope, the edh/edr/edcs shape): 226→227; " \
                  "ircyr, irt, usep, ashli ADDED — dates (the epidoc-inscription family: Greek and Latin " \
                  "inscriptions stage by their own origDate envelope, the edh/edr shape; Punic, Etruscan, " \
-                 "Phoenician and Aramaic ride their bare anchors): 227→231"
+                 "Phoenician and Aramaic ride their bare anchors): 227→231; " \
+                 "icepahc ADDED — dates (the native Icelandic Parsed Historical Corpus: isl staged " \
+                 "onto isl:old/mid/mod by each text's file-name year; the 1350 seam texts stay bare): 231→232; " \
+                 "ycoe + ycoep ADDED — identity ang (the York parsed corpora of Old English prose and " \
+                 "verse; the registry holds no Old English stage or dialect node): 232→234; " \
+                 "rea ADDED — identity (goh/osx, the texts' own language labels; no Old High German " \
+                 "dialect or stage node exists to stage finer): 234→235"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -705,6 +711,10 @@ class PosturesTest < Minitest::Test
     # edb joins dates (lat/grc staged by each record's origDate envelope): 38→39.
     # ircyr, irt, usep, ashli join dates (the epidoc-inscription family's
     # Greek/Latin staged by origDate envelope): 39→43.
-    assert_equal({ "dates" => 43, "codemap" => 23, "identity" => 165 }, by_posture)
+    # icepahc joins dates (isl staged onto isl:old/mid/mod by the file-name year): 43→44.
+    # ycoe and ycoep join identity (bare ang — the registry has no Old English
+    # stage or dialect node; period and dialect ride metadata): 165→167.
+    # rea joins identity (goh/osx are the texts' own language labels): 167→168.
+    assert_equal({ "dates" => 44, "codemap" => 23, "identity" => 168 }, by_posture)
   end
 end

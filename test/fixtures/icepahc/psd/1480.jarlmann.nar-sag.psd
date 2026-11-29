@@ -1,0 +1,142 @@
+/*
+Icelandic Parsed Historical Corpus (IcePaHC)
+Version 2024.03
+Copyright 2024 Joel C. Wallenberg, Anton Karl Ingason, Einar Freyr Sigurðsson, Eiríkur Rögnvaldsson
+Website: https://linguist.is/wiki/
+Contacts: joel.wallenberg@york.ac.uk, antoni@hi.is, einar.freyr.sigurdsson@arnastofnun.is
+
+
+Note on Versions and Dates of Versions:
+
+This version, 2024.03, is the stable public release immediately following Version 0.9. (For all intents and purposes, this version is equivalent to a Version 1.0, though there is no "Version 1.0".) For future stable releases, we will continue to number versions with the format YYYY.MM corresponding to the date of release, rather than an arbitrary version number. We also continue to make public our working files for IcePaHC here: <https://github.com/antonkarl/icecorpus/tree/master/finished>. Note that the files at the above link are UNSTABLE; we may modify these at any point, and caution users who wish to use them to review the version histories of the relevant files in that repository.
+
+The Icelandic Parsed Historical Corpus (IcePaHC) is a treebank that contains Icelandic texts organized by period. See the website, <http://linguist.is/wiki>, for further information. The texts found in this version are the same as in Version 0.9. However, various parsing, tagging and lemmatization corrections have been made and some typos have also been corrected.
+
+IcePaHC contains .psd, .tagged, .txt and .info files:
+
+– psd files contain the parsed text.
+– tagged files contain the original text together with morphological tags (e.g., NS-A, VAN) and lemmas.
+– txt files contain the raw text.
+– info files contain information about the texts in the corpus.
+
+Icelandic Parsed Historical Corpus (IcePaHC) 2024.03
+is free software: you can redistribute it and/or modify it under the terms of the Creative Commons Attribution International Public License (CC BY), either version 4.0 of the License, or (at your option) any later version. 
+
+You should have received a copy of the Creative Commons Attribution 4.0 International Public License (CC BY 4.0). If not, it can be found at: <https://creativecommons.org/licenses/by/4.0>.
+
+The original project was funded in part by the following grants:
+
+– From the Icelandic Research Fund (RANNÍS), grant nr. 090662011, Viable Language Technology beyond English – Icelandic as a test case.
+– From the U.S. National Science Foundation (NSF) International Research Fellowship Program (IRFP), grant #OISE-0853114, Evolution of Language Systems: a comparative study of grammatical change in Icelandic and English
+– From the ICT Policy Support Programme (EU 7th Framework), grant nr. 270899, META-NORD, Baltic and Nordic Parts of the European Open Linguistic Infrastructure.
+
+We would like to thank everyone who has contributed to this project in one way or another, including 
+Þórunn Arnardóttir, Jana Beck, Aaron Ecay, Hinrik Hafsteinsson, Anthony Kroch, Hulda Óladóttir, Kristján Rúnarsson, Beatrice Santorini and Brynhildur Stefánsdóttir.
+
+*/
+( (IP-MAT (NP-SBJ (NPR-N Meistari-meistari) (NPR-N Virgilíus-virgilíus))
+	  (HVPI hefir-hafa)
+	  (VBN samansett-samansetja)
+	  (NP-OB1 (Q-A marga-margur) (NS-A fræði-fræði))
+	  (PP (P til-til)
+	      (NP (N-G skemmtanar-skemmtan)
+		  (NP-COM (NS-D mönnum-maður))))
+	  (PP (P í-í)
+	      (NP (N-D bók-bók)
+		  (D-D þeirri-sá)
+		  (CP-REL (WNP-1 0)
+			  (C er-er)
+			  (IP-SUB (NP-SBJ *T*-1)
+				  (NP-PRD (NPR-N Saxafræði-saxafræði))
+				  (VBPI heitir-heita)))))
+	  (. .-.)) (ID 1480.JARLMANN.NAR-SAG,.1))
+
+( (IP-MAT (CONJ En-en)
+	  (NP-1 (N-A sögu-saga)
+		(D-A þá-sá)
+		(CP-REL (WNP-2 0)
+			(C sem-sem)
+			(IP-SUB (NP-OB1 *T*-2)
+				(ADVP-TMP (ADV nú-nú))
+				(MDPI munu-munu)
+				(NP-SBJ (PRO-N vér-ég))
+				(VB byrja-byrja))))
+	  (VBDI fann-finna)
+	  (NP-SBJ (PRO-N hann-hann))
+	  (IP-SMC (NP-SBJ *ICH*-1)
+		  (VAN-A skrifaða-skrifa)
+		  (PP (P á-á)
+		      (NP (N-D steinvegg$-steinveggur)
+			  (D-D $inum-hinn)
+			  (NP-POS (N-G borgar-borg)
+				  (D-G þeirrar-sá)
+				  (CP-REL (WNP-3 0)
+					  (C er-er)
+					  (IP-SUB (NP-SBJ *T*-3)
+						  (NP-PRD (NPR-N Licibon-licibon))
+						  (VBPI heitir-heita)
+						  (PP (P í-í)
+						      (NP (NPR-D Frans-frans)))))))))
+	  (. .-.)) (ID 1480.JARLMANN.NAR-SAG,.2))
+
+( (IP-MAT (NP-SBJ (D-N Sá-sá) (N-N kóngur-kóngur))
+	  (VBDI hét-heita)
+	  (NP-PRD (NPR-N Vilhjálmur-vilhjálmur) (D-N enn-hinn) (ADJ-N örvi-örvur))
+	  (. .-.)) (ID 1480.JARLMANN.NAR-SAG,.3))
+
+( (IP-MAT (NP-SBJ (PRO-N Hann-hann))
+	  (VBDI átti-eiga)
+	  (NP-OB1 (N-A dóttur-dóttir)
+		  (NP-POS (N-G kóngs-kóngur)
+			  (PP (P af-af)
+			      (NP (NPR-D Lumbardi-lumbardi)))))) (ID 1480.JARLMANN.NAR-SAG,.4))
+
+( (IP-MAT (PP (P Þó-þó)
+	      (CP-ADV (C að-að)
+		      (IP-SUB (NP-SBJ (PRO-N þú-þú))
+			      (VBPS látir-láta)
+			      (IP-INF (NP-SBJ *arb*)
+				      (VB drepa-drepa)
+				      (NP-OB1 (PRO-A mig-ég)
+					      (, ,-,)
+					      (NP-PRN (D-A þann-sá)
+						      (CP-REL (WNP-1 0)
+							      (C sem-sem)
+							      (IP-SUB (NP-SBJ *T*-1)
+								      (VBN gengið-ganga)
+								      (HVPI hefir-hafa)
+								      (PP (P á-á)
+									  (NP (NP-POS (PRO-A þitt-þinn))
+									      (N-A vald-vald)))
+								      (ADJP-SPR (ADJ-N sjálfviljandi-sjálfviljandi))))))))))
+	  (, .-.)
+	  (BEDS Væri-vera)
+	  (NP-SBJ (D-N hitt-hinn)
+		  (IP-INF-SPE-PRN *ICH*-2))
+	  (ADJP (ADJ-N tiltækiligra-tiltækilegur))
+	  (IP-INF-SPE-PRN-2 (TO að-að)
+			    (VB freista-freista)
+			    (CP-QUE-SPE (WQ ef-ef)
+					(C 0)
+					(IP-SUB-SPE (NP-SBJ (PRO-N eg-ég))
+						    (MDDS gæti-geta)
+						    (NP-OB1 (Q-A nokkura-nokkur) (N-A bót-bót))
+						    (PP (P á-á)
+							(NP *ICH*-3))
+						    (VBN unnið-vinna)
+						    (NP-3 (D-D því-sá)
+							  (N-D meini-mein)
+							  (CP-REL-SPE (WNP-4 0)
+								      (C sem-sem)
+								      (, <dash/>)
+								      (IP-SUB-SPE (NP-SBJ (Q-D mörgum-margur))
+										  (VBPI þykir-þykja)
+										  (IP-SMC-SPE (NP-SBJ (PRO-N þú-þú))
+											      (NP-MSR (ADV mjög-mjög))
+											      (CODE {unsure_of_söknuð})
+											      (VAN söknuð-sakna))
+										  (PP (P í-í)
+										      (NP *T*-4))))))))
+	  (" "-")
+	  (. .-.)) (ID 1480.JARLMANN.NAR-SAG,.183))
+

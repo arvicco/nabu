@@ -1,0 +1,60 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Members of the pinned IcePaHC release zip (2024.03, sha256
+# fa58fc815767d5b6bb35062df38bd0118c65d07bd21fe3a3f6404933e7e7b454), cut on
+# 2026-11-29. A raw GET of the url returns the whole zip, not the member, so
+# every entry is whole: false — fetched for URL-liveness only, never
+# byte-compared.
+source: icepahc
+adapter_test: test/adapters/icepahc_test.rb
+retrieved: '2026-11-29'
+files:
+- path: README
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/README, verbatim
+- path: cc-by-4.0.txt
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/cc-by-4.0.txt, verbatim
+- path: info/1150.firstgrammar.sci-lin.info
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/info/1150.firstgrammar.sci-lin.info, whole
+- path: info/1350.finnbogi.nar-sag.info
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/info/1350.finnbogi.nar-sag.info, whole
+- path: info/1480.jarlmann.nar-sag.info
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/info/1480.jarlmann.nar-sag.info, whole
+- path: info/2008.mamma.nar-fic.info
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/info/2008.mamma.nar-fic.info, whole
+- path: psd/1150.firstgrammar.sci-lin.psd
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/psd/1150.firstgrammar.sci-lin.psd, trimmed tree by tree (the README records which trees)
+- path: psd/1350.finnbogi.nar-sag.psd
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/psd/1350.finnbogi.nar-sag.psd, trimmed tree by tree (the README records which trees)
+- path: psd/1480.jarlmann.nar-sag.psd
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/psd/1480.jarlmann.nar-sag.psd, trimmed tree by tree (the README records which trees)
+- path: psd/2008.mamma.nar-fic.psd
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/psd/2008.mamma.nar-fic.psd, trimmed tree by tree (the README records which trees)
+- path: tagged/1150.firstgrammar.sci-lin.tagged
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/tagged/1150.firstgrammar.sci-lin.tagged — a specimen of a grain the adapter skips by rule
+- path: txt/1150.firstgrammar.sci-lin.txt
+  url: https://github.com/antonkarl/icecorpus/raw/master/release/icepahc-v2024.03.zip
+  whole: false
+  trim: zip member icepahc-v2024.03/txt/1150.firstgrammar.sci-lin.txt — a specimen of a grain the adapter skips by rule

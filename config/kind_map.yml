@@ -719,6 +719,29 @@ sources:
       "honorarius aut sepulcralis": unknown      # 41 — upstream's own either-or: an
       #   explicit non-determination between two classes, never a both-claim
       "cetera magica": magic                     # 26 — "other magical": magica IS the claim
+  rea:                # 123 texts (census 2026-11-29, the dry parse of the pinned relANNIS download):
+    #                   upstream carries no genre field — its per-text topic and form are folded
+    #                   where they ARE kinds; Notker's per-psalm litForm codes are undocumented in
+    #                   the release and stay metadata. The -lat siblings carry topic Religion only.
+    metadata: [topic, form]
+    map:
+      "Recht": legal                 # 7 — rent rolls, boundary descriptions, oaths, the Lex Salica and
+      #                                Trier capitulary fragments: law and its instruments
+      "Wissenschaft": scholarly      # 10 — Notker's school translations and tracts (Boethius, Martianus
+      #                                Capella, De musica, the logic and rhetoric tracts)
+      "Literatur": literary          # 7 — upstream's own "literature", not further classified
+      "Poesie": literary/poetry      # 1 — the Abecedarium Nordmannicum
+      "Vers": literary/poetry        # 26 — verse texts (Otfrid, the Murbach hymns, the Ludwigslied …);
+      #                                the form claim rides beside the topic (the edb "Metrical" fold)
+      "Stabreim": literary/poetry    # 2 — alliterative verse (Heliand, Genesis)
+      "Prosa, Vers": literary/poetry # 1 — a text of prose and verse: the verse claim
+      "Stabreim, Prosa": literary/poetry  # 1 — alliterative verse beside prose: the verse claim
+    deliberate:
+      "Religion": "a subject domain, not a kind — confessions, prayers, the gospel harmonies, the
+        monastic rule and the psalter all carry it (67 texts)"
+      "Alltag": "\"everyday\" — charms, recipes, inscriptions, pen trials: a subject domain, not a
+        kind (31 texts)"
+      "Prosa": "a form claim of absence (no verse), not a genre (93 texts)"
   edb:                # 40,760 docs (census 2026-11-29): the EAGLE typeins term (Latin/German/English
     #                   labels as the EAGLE vocabulary spells them) + the layout's metre claim
     metadata: [genre, metre]
@@ -2219,6 +2242,88 @@ sources:
       "Vernacular": "a register label (speech-near Yiddish), not a genre — the court
         testimony, the 1798 Amsterdam diskurs, Grine felder (a play) and Royte
         pomerantsen (folk jokes); 4 texts, reviewed"
+  icepahc:                 # census 2026-11-29 (dry parse of release 2024.03): 61 texts, the
+    metadata: genre_code   # file name's genre code on ALL — the corpus's own closed vocabulary
+    #                        (<class>-<sub>); the info record's free-text Genre rides the genre
+    #                        facet verbatim and is not folded (it restates the code, 60 of 61)
+    map:
+      "nar-sag": literary/narrative      # 20 — declared COARSE: the family sagas (Grettis,
+      #   Finnboga, Bandamanna), the contemporary Íslendinga saga, the chivalric and legendary
+      #   romances (Alexanders, Ectors, Jarlmanns, Vilhjálms sögur), the 19th-c. Hellismanna saga
+      #   and the 2008 saga-novel Ofsi; the corpus's "saga" class carries no finer split
+      "nar-fic": literary/narrative      # 15 — the 17th-c. þættir (Ármann, Móðars þáttur), Klím in
+      #   translation, and the 19th–21st-c. novels and stories; novel vs tale is not upstream's call
+      "nar-rel": literary/narrative      # 4 — declared COARSE: religious narrative — the
+      #   Ævintýri exempla, Georgíus saga, the Skálholt bishops' þáttur and Jón Halldórsson's
+      #   Biskupasögur; hagiography and church history mixed under one code
+      "nar-his": historiography          # 1 — Morkinskinna, the kings' saga of Norway
+      "rel-sag": hagiography             # 3 — Þorláks saga helga, its Jarteinabók (the saint's
+      #   miracle book) and Mörtu saga og Maríu Magdalenu: saints' lives and miracles
+      "rel-ser": sermon                  # 4 — the Icelandic Homily Book, Vídalínspostilla, the
+      #   1859 Hugvekjur (Passiontide sermon-meditations) and Haraldur Níelsson's 1920 sermons
+      "rel-bib": scripture               # 3 — Júditarbók and Oddur Gottskálksson's 1540 New
+      #   Testament (Acts, John): Bible translation
+      "rel-oth": theology                # 3 — declared COARSE: upstream's residual religious
+      #   class — Okur (a treatise against usury), the Eintal sálarinnar and Gerhard's Meditationes
+      #   sacrae (devotional prose); no devotional head exists, theology is the nearest prose class
+      "law-law": legal/law               # 1 — Grágás, the law code of the Commonwealth
+      "sci-lin": lexical/grammar         # 1 — the First Grammatical Treatise
+      "sci-nat": scholarly               # 1 — Jónas Hallgrímsson's Um eðli og uppruna jarðarinnar
+      #   (natural science; no natural-science sub under scholarly)
+      "bio-tra": literary/diary/travelogue  # 2 — the travel books of Ólafur Egilsson (the 1627
+      #   Barbary raid) and Jón Ólafsson Indíafari
+      "bio-aut": literary/diary/memoir   # 2 — Píslarsaga séra Jóns Magnússonar and Jón
+      #   Steingrímsson's autobiography
+      "bio-oth": historiography          # 1 — Um ætt Magnúsar Jónssonar, a family history from
+      #   oral tradition (Munnmælasögur 17. aldar): the past of a lineage, not a life written
+      #   by its subject
+  ycoe:                    # census 2026-11-29 (the pinned zip): 100 texts, the Text Information
+    metadata: genre        # record's Genre on ALL — Helsinki's for its texts, the YCOE team's
+    #                        for the rest (info/YcoeTextInfo.htm)
+    map:
+      "Biography, lives": hagiography              # 18 — Ælfric's Lives of Saints, Gregory's Dialogues
+      #   (C, H), the Old English Martyrology (comart1–3), the lives of Chad, Christopher,
+      #   Euphrosyne, Eustace, James, Margaret (C, T), Mary of Egypt, Neot, Vincent, the Seven
+      #   Sleepers, the Holy Rood-Tree
+      "Religious treatise": theology/treatise      # 16 — Ælfric's pastoral letters (to Wulfstan,
+      #   Wulfsige, Wulfgeat, Sigeweard, Sigefyrth), the Pastoral Care (two manuscripts), the
+      #   Elucidarium, Adrian and Ritheus, Solomon and Saturn I–II, the Vision of Leofric
+      "Religious Treatise": theology/treatise      # 2 — the same label with a capital T: Alcuin's De
+      #   virtutibus et vitiis, Augustine's Soliloquies
+      "Laws": legal/law                            # 10 — Alfred (and his introduction), Ine,
+      #   Æthelred V and VI, Cnut I and II, William, the Northumbrian priests' law, Gerefa
+      "Ecclesiastical laws": legal/law             # 4 — the Canons of Edgar, the Institutes of Polity
+      #   (two manuscripts each)
+      "Rule": legal/law                            # 2 — the Benedictine Rule and Chrodegang's Rule:
+      #   the community's own law (the house folds "Ecclesiastical laws" here too)
+      "Charters and Wills": legal                  # 6 — codocu1–4: grants, leases, wills; the head,
+      #   since each file mixes instrument types
+      "Homilies": sermon/homily                    # 7 — Ælfric's Catholic Homilies I–II and his
+      #   Supplemental Homilies, Wulfstan, the Augustine homily, Vercelli homilies I and IX
+      "HomS: Homilies HomU: Homilies LS: Biography, Lives": sermon/homily  # 2 — the Blickling and
+      #   Vercelli collections, declared COARSE: homilies with saints' lives among them; the
+      #   collection is a homiliary
+      "History": historiography                    # 6 — the Old English Bede, Orosius, the Chronicle
+      #   manuscripts A, C, D, E
+      "Bible": scripture                           # 4 — the West Saxon Gospels, the Old English
+      #   Heptateuch, the Exodus and Genesis texts of other manuscripts
+      "Apocrypha": literary/narrative              # 5 — the Gospel of Nicodemus (A, C, D, E) and the
+      #   Vindicta Salvatoris: non-canonical gospel narrative ("scripture" is the canon by its own
+      #   description)
+      "Preface": paratext/preface                  # 6 — Ælfric's prefaces (Catholic Homilies I and
+      #   II, Lives of Saints, Genesis), the prefaces to the Pastoral Care and the Soliloquies
+      "Epilogue": paratext                         # 1 — Ælfric's epilogue to Genesis
+      "Handbooks, medicine": scholarly/medicine    # 4 — Bald's Leechbook, the Lacnunga, the
+      #   Herbarium, the Medicina de quadrupedibus
+      "Science, astronomy": scholarly/astronomy    # 1 — Ælfric's De temporibus anni
+      "Science": scholarly                         # 1 — Byrhtferth's Manual (computus)
+      "Geography": scholarly                       # 1 — the Marvels of the East, declared COARSE
+      "Philosophy": philosophy                     # 2 — the Old English Boethius, the Distichs of Cato
+      "Fiction": literary/narrative                # 1 — Apollonius of Tyre
+      "Travelogue": literary/diary/travelogue      # 1 — Alexander's Letter to Aristotle
+  ycoep:                   # the corpus's own scope (the York page: "a selection of poetic
+    source_kind: literary/poetry  # texts from the Old English Section of the Helsinki Corpus")
+    #   — all 14 files are verse; the zip carries no per-text genre (the pcmep whole-source shape)
   divinum-officium:          # census 2026-11-04 (full-tree parse at master 85183a9b): 4,003
     metadata: book_part      # documents; book_part = the Latin tree's own top directory
     #                          (the Cist/M/OP use suffix stripped; Psalterium/Psalmorum split

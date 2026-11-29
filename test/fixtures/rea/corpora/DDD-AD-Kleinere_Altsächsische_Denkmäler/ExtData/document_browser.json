@@ -1,0 +1,13 @@
+{
+  "visualizers": [
+    {
+      "type": "htmldoc",
+      "displayName": "rendered full text",
+      "mappings": "config:edition"
+    },
+    {
+      "type": "htmldoc",
+      "displayName": "full text (plain)",
+      "mappings": "config:full"      
+    }]
+}

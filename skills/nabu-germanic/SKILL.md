@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "aspr blbooks bosworth-toller cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp fornsvenska fsv-lexica grand-tour hab-edoc helipad iswoc leme med-headwords menota menotec nb-no pcmep perseus-anglit ppchy proiel ref rem ren rundata runesdb stationers-register statutes-realm ud wellcome wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-got wiktionary-non wiktionary-ofs wiktionary-sco zoega"
+  sources: "aspr blbooks bosworth-toller cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp fornsvenska fsv-lexica grand-tour hab-edoc helipad icepahc iswoc leme med-headwords menota menotec nb-no pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb stationers-register statutes-realm ud wellcome wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-got wiktionary-non wiktionary-ofs wiktionary-sco ycoe ycoep zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -44,6 +44,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `grand-tour` | Grand Tour digital — early-modern travel journals (Herzog August Bibliothek Wolfenbüttel) | attribution |
 | `hab-edoc` | Herzog August Bibliothek Wolfenbüttel — digital editions (Editiones Electronicae Guelferbytanae, Wolfenbütteler Digitale Editionen) | attribution |
 | `helipad` | HeliPaD — the Heliand Parsed Database (Walkden; Zenodo 4395040, v0.9) | attribution |
+| `icepahc` | IcePaHC — Icelandic Parsed Historical Corpus (release 2024.03) | attribution |
 | `iswoc` | ISWOC Treebank — Old English texts | nc |
 | `leme` | LEME — Lexicons of Early Modern English (University of Toronto), the LEME-XML texts on TSpace | attribution |
 | `med-headwords` | Middle English Dictionary — headwords, variant spellings and entry ids (MED editors' list) | nc |
@@ -54,6 +55,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `perseus-anglit` | Perseus Digital Library — canonical Old English literature (Beowulf) | attribution |
 | `ppchy` | PPCHY — Penn Parsed Corpus of Historical Yiddish (Santorini) | nc |
 | `proiel` | PROIEL Treebank | nc |
+| `rea` | ReA — Referenzkorpus Altdeutsch 1.2 (Old High German and Old Saxon, Deutsch Diachron Digital) | nc |
 | `ref` | ReF — Referenzkorpus Frühneuhochdeutsch (1350–1650), v1.0.2 | attribution |
 | `rem` | ReM — Referenzkorpus Mittelhochdeutsch (1050–1350), v2.1 | attribution |
 | `ren` | ReN — Referenzkorpus Mittelniederdeutsch/Niederrheinisch (1200–1650), v1.1 | attribution |
@@ -71,6 +73,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-non` | Wiktionary Old Norse — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ofs` | Wiktionary Old Frisian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sco` | Wiktionary Scots — kaikki.org machine-readable extract | attribution |
+| `ycoe` | YCOE — York-Toronto-Helsinki Parsed Corpus of Old English Prose | research_private |
+| `ycoep` | YCOEP — York-Helsinki Parsed Corpus of Old English Poetry | research_private |
 | `zoega` | Zoëga, A Concise Dictionary of Old Icelandic (1910) — stscoundrel JSON edition | attribution |
 <!-- nabu:skill-sources:end -->
 

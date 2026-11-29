@@ -1,0 +1,46 @@
+.htmlvis{
+  font-family: times, serif;
+  font-size: 12pt;
+  width: 90%;
+  height: 100% !important;
+  margin: 30px;
+  white-space: normal !important;
+}
+.token[textval]::after {
+  content: attr(textval);
+}
+.token[textval]:not([textval=","]):not([textval="."]):not([textval=":"]):not([textval=";"]):not([textval="?"]):not([textval=")"]):not([textval="--"]):not([textval="-"]):not([textval="!"])::before{
+  content: " ";
+}
+.token[textval="("] {
+  margin-right: -4px;
+}
+caption.page {
+  caption-side: bottom;
+  text-align: right;
+}
+tr.line {
+  margin-top: 1em;
+}
+td.line[number] {
+  width: 50px;
+}
+td.line[number$="0"]::before,
+td.line[number$="5"]::before {
+  content: attr(number);  
+}
+td.line[number$="1"]::before,
+td.line[number$="2"]::before,
+td.line[number$="3"]::before,
+td.line[number$="4"]::before,
+td.line[number$="6"]::before,
+td.line[number$="7"]::before,
+td.line[number$="8"]::before,
+td.line[number$="9"]::before,
+td.line[number$="n/a"]::before {
+  content: attr(number);
+  color: #E8E8EE;  
+}
+td.text {
+  width: 500px;
+}

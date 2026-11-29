@@ -1,0 +1,16 @@
+sources:
+  icepahc:
+    # kind machine-postured — the icepahc fold in kind_map.yml over the file
+    # name's genre code (all 61 texts; three folds declared coarse).
+    lect: {posture: dates, note: "every document is isl; the registry's isl stages (old 1100–1350,
+        mid 1350–1550, mod 1550–) take each text by date-band inference off its one-year
+        file-name date — census of the release: 12 old · 13 mid · 33 mod; the three 1350 texts
+        (bandamennM, finnbogi, marta) sit on the old/mid seam and stay honestly bare"}
+    dating: {posture: dated, note: "all 61 texts: the file-name year, the corpus's own dating of
+        each text (1150–2008), as a one-year :structured envelope; the info record's Date prose
+        (ranges, manuscript vs composition remarks) rides date_record verbatim, unparsed by
+        design — one uniform corpus-assigned claim per text"}
+    places: {posture: unplaced, note: "the release carries no place field — neither the info
+        records nor the file names name a place of writing"}
+    script: {posture: implied, note: "Latin-script Icelandic throughout, in the corpus's
+        MODERNIZED spelling (the info records say so); never a diplomatic witness"}

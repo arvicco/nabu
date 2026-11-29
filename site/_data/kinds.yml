@@ -3,17 +3,17 @@
 as_of: 29 November 2026
 classes:
 - head: literary
-  documents: 837057
-  documents_display: '837,057'
-  sources: 74
+  documents: 837151
+  documents_display: '837,151'
+  sources: 78
 - head: administrative
   documents: 501480
   documents_display: '501,480'
   sources: 31
 - head: historiography
-  documents: 359323
-  documents_display: '359,323'
-  sources: 41
+  documents: 359331
+  documents_display: '359,331'
+  sources: 43
 - head: funerary
   documents: 334019
   documents_display: '334,019'
@@ -31,9 +31,9 @@ classes:
   documents_display: '58,178'
   sources: 17
 - head: legal
-  documents: 57321
-  documents_display: '57,321'
-  sources: 48
+  documents: 57351
+  documents_display: '57,351'
+  sources: 51
 - head: letter
   documents: 42338
   documents_display: '42,338'
@@ -43,9 +43,9 @@ classes:
   documents_display: '30,139'
   sources: 7
 - head: scripture
-  documents: 29742
-  documents_display: '29,742'
-  sources: 53
+  documents: 29749
+  documents_display: '29,749'
+  sources: 55
 - head: building
   documents: 22544
   documents_display: '22,544'
@@ -63,17 +63,17 @@ classes:
   documents_display: '20,882'
   sources: 11
 - head: lexical
-  documents: 18889
-  documents_display: '18,889'
-  sources: 32
+  documents: 18890
+  documents_display: '18,890'
+  sources: 33
 - head: scholarly
-  documents: 18813
-  documents_display: '18,813'
-  sources: 37
+  documents: 18831
+  documents_display: '18,831'
+  sources: 40
 - head: paratext
-  documents: 18031
-  documents_display: '18,031'
-  sources: 3
+  documents: 18038
+  documents_display: '18,038'
+  sources: 4
 - head: periodical
   documents: 12461
   documents_display: '12,461'
@@ -83,13 +83,13 @@ classes:
   documents_display: '10,584'
   sources: 9
 - head: sermon
-  documents: 8101
-  documents_display: '8,101'
-  sources: 17
+  documents: 8114
+  documents_display: '8,114'
+  sources: 19
 - head: theology
-  documents: 6790
-  documents_display: '6,790'
-  sources: 14
+  documents: 6811
+  documents_display: '6,811'
+  sources: 16
 - head: school
   documents: 5307
   documents_display: '5,307'
@@ -103,17 +103,17 @@ classes:
   documents_display: '3,370'
   sources: 18
 - head: hagiography
-  documents: 2041
-  documents_display: '2,041'
-  sources: 8
+  documents: 2062
+  documents_display: '2,062'
+  sources: 10
 - head: oratory
   documents: 1674
   documents_display: '1,674'
   sources: 10
 - head: philosophy
-  documents: 897
-  documents_display: '897'
-  sources: 1
+  documents: 899
+  documents_display: '899'
+  sources: 2
 - head: catechesis
   documents: 815
   documents_display: '815'
@@ -123,5 +123,5 @@ unknown_documents: 47791
 unknown_documents_display: '47,791'
 unmapped_documents: 14247
 unmapped_documents_display: '14,247'
-unclassified_documents: 703209
-unclassified_documents_display: '703,209'
+unclassified_documents: 703289
+unclassified_documents_display: '703,289'

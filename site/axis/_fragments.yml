@@ -34,6 +34,7 @@ kinds:
   helipad: treebank
   ppchy: treebank
   pcmep: treebank
+  icepahc: treebank
   torot: treebank
   dcs: treebank
   llct1: treebank

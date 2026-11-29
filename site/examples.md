@@ -6,7 +6,8 @@ description: >-
   papyrology, Slavic philology, comparative linguistics, Assyriology,
   Hittitology, Egyptology, sinology, medieval Latin, Old English,
   Hebrew and biblical studies, Southeast Asian epigraphy, Byzantine book
-  epigrams, Arabic lexicography and the inscriptions of the German lands.
+  epigrams, Arabic lexicography, the inscriptions of the German lands, Turkology
+  and the oldest Germanic languages.
 ---
 
 {% assign census = site.data.census -%}
@@ -565,6 +566,69 @@ uncorrected OCR of the scan):
 $ bin/nabu search "tengri" --source turkic-pd
 urn:nabu:turkic-pd:kuun-codex-cumanicus-1880:360 [lat]
   … Inanirmen' barcaga erkli bir ata [tengri]ga (,) kokni jerni barca korunur korumes…
+```
+
+## For the Germanist
+
+*The [Germanic desk]({{ '/axis/germanic/' | relative_url }}); live run of 29 November 2026.*
+
+The oldest German is held word by word: the Referenzkorpus Altdeutsch
+gives every Old High German and Old Saxon text with lemma, part of
+speech and inflection. The opening of the Lord's Prayer shows three
+voices of it — two Bavarian paternosters from Freising and Otfrid's
+verse paraphrase:
+
+```
+$ bin/nabu search "fater unser" --source rea --limit 3
+urn:nabu:rea:FP1_FreisingerPaternoster1:2 [goh]
+  [fater] unser, du pist in himilum.
+urn:nabu:rea:FP2_FreisingerPaternoster2:2 [goh]
+  [fater] unser, der ist in himilom.
+urn:nabu:rea:Otfrid:O_Otfr.Ev.2.21.27 [goh]
+  [Fáter] unser gúato, bist drúhtin thu gimýato
+```
+
+The same words in the three sister languages come from three other
+corpora on the desk — the Old Saxon Heliand, the West Saxon Gospels in
+the York corpus of Old English prose, and the Icelandic Homily Book of
+about 1150:
+
+```
+$ bin/nabu show urn:nabu:rea:Heliand:Hel_19.1600
+urn:nabu:rea:Heliand:Hel_19.1600 [osx]
+  Fadar ûsa firiho barno,
+$ bin/nabu search "fæder ure þu þe eart" --source ycoe
+…
+urn:nabu:ycoe:cowsgosp.o3:Lk_[WSCp]:11.2.4540 [ang]
+  [Ure] fæder þu ðe on heofone eart, si þin nam…
+$ bin/nabu show urn:nabu:icepahc:1150.homiliubok.rel-ser:678
+urn:nabu:icepahc:1150.homiliubok.rel-ser:678 [isl]
+  , faðir vor, er ert á himnum.
+```
+
+A search by lemma finds a verb in whatever dialect spelling the scribe
+used — *quedan*, "to say", as *chuit*, *quatun*, *Quid*:
+
+```
+$ bin/nabu search --lemma quedan --source rea
+urn:nabu:rea:APB_PredigtsammlungB:2.S171.78 [goh]  quedan → chuit
+  chuit " Diu kiloube ist tot ane dei uuerh ". 3.
+urn:nabu:rea:APs_Altalemannische_Psalmen:S297.1 [goh]  quedan → quatun
+  inti ni quatun die furi fuorun uuihi truhtines
+…
+```
+
+Where a text is a translation, its Latin original is held beside it.
+The Old High German Tatian opens the chapter on prayer against the
+Latin it was made from:
+
+```
+$ bin/nabu show urn:nabu:rea:Tatian:T_Tat34 --parallel lat
+urn:nabu:rea:Tatian — Tatian [goh]
+  parallel: urn:nabu:rea:Tatian-lat — Tatian (Latein) [lat]
+  :T_Tat34
+    goh  Thanne ír betot, ni sít thanne sósó thie lihhizara, thie thar minnont in samanungu …
+    lat  Et cum oratis, non eritis sicut hypochritæ, qui amant in sinagogis …
 ```
 
 ## Typing a citation loosely

@@ -2807,3 +2807,35 @@ harvest runs in paced slices under e-rara's permission for a
 non-commercial research library (by email, 2026-11-25) and is still in
 progress: the first slice holds 236 titles printed 1483–1561. Held for
 private research; e-rara marks the titles themselves Public Domain.
+
+**`rea`** — the Referenzkorpus Altdeutsch (Deutsch Diachron Digital,
+release 1.2): the annotated record of the oldest German, c. 750–1050 —
+Tatian, Otfrid's Evangelienbuch, Isidor, Notker of St. Gallen's
+Psalter, Boethius and Martianus Capella, the Benediktinerregel, the
+Murbach hymns, the Heliand and the Old Saxon Genesis, and the smaller
+monuments from the Hildebrandslied and the Merseburg charms to the
+Strasbourg Oaths (123 texts / 43,489 passages; Old High German and
+Old Saxon). Every word is lemmatized, tagged for part of speech and
+inflection, and glossed in Modern German; the Latin originals of
+Tatian, Isidor, the Rule and the hymns are held beside them as sibling
+documents. CC BY-NC-SA 3.0 (nc).
+
+**`icepahc`** — the Icelandic Parsed Historical Corpus in its native
+release (2024.03): 61 Icelandic texts from the First Grammatical
+Treatise (c. 1150) to novels of 2008 — sagas, homilies, Grágás, the
+1540 New Testament, travel accounts and modern fiction — about a
+million words in modernized spelling, every sentence a Penn-style
+constituency tree, every word lemmatized (61 / 73,029). The same
+corpus is also held as a Universal Dependencies conversion inside
+`ud`; the two share sentence identifiers. CC BY 4.0.
+
+**`ycoe`** and **`ycoep`** — the York parsed corpora of Old English:
+the prose (York-Toronto-Helsinki, 2003) with about 1.5 million words
+in 100 texts — Ælfric, Wulfstan, the Old English Bede, Orosius and
+Boethius, the West Saxon Gospels, the Anglo-Saxon Chronicle, laws,
+charters and medical books (100 / 109,657) — and the verse
+(York-Helsinki, 2001) with selections from Beowulf, Andreas, Genesis,
+Exodus, Cynewulf, the Exeter Book and the Battle of Brunanburh
+(14 / 6,333). Every sentence is hand-parsed; the corpus's ASCII letter
+codes are decoded to þ, ð and æ. Held for private research under the
+Oxford Text Archive's Academic Use terms (no redistribution).

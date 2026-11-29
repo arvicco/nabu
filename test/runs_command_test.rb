@@ -210,11 +210,111 @@ class RunsCommandTest < Minitest::Test
         with_env("NABU_RUN_BY", "loop") do
           _out, err, status = with_config(config) { run_cli(%w[runs start load corpus]) }
           assert_equal 1, status
-          assert_equal "runs start refused — long runs are started by the owner\n", err
+          assert_equal "runs start refused — long runs are started by the owner; the loop starts one only under " \
+                       "the owner's written approval — none is written for load corpus (bin/nabu runs approvals " \
+                       "lists them)\n", err
         end
       end
       assert_empty spawned
       assert_empty cards.all
+    end
+  end
+
+  # -- run approvals: approve / approvals / revoke, and the loop's start -----
+
+  def test_the_owner_approves_the_loop_starts_under_it_and_cannot_approve_itself
+    with_cards_env do |config, cards|
+      with_source(config)
+      words = "Load corpus when it has fetched; two hours at most."
+      with_env("NABU_RUN_BY", "loop") do
+        _out, err, status = with_config(config) do
+          run_cli(["runs", "approve", "load", "corpus", "--hours", "2", "--words", words])
+        end
+        assert_equal 1, status
+        assert_equal "runs approve refused — approvals are the owner's: the loop (NABU_RUN_BY=loop) may not " \
+                     "approve or revoke\n", err
+      end
+
+      out, err, status = with_config(config) do
+        run_cli(["runs", "approve", "load", "corpus", "--hours", "2", "--words", words])
+      end
+      assert_nil status, err
+      id = out[/\(([^)]+)\): up to/, 1]
+      assert_match(/\Aapproved load corpus \(#{id}\): up to 2h elapsed$/, out)
+      assert File.file?(File.join(config.local_dir, "config", "run_approvals", "#{id}.yml"))
+
+      out, err, status = with_config(config) { run_cli(%w[runs approvals]) }
+      assert_nil status, err
+      assert_match(/: 1 in force, 0 revoked$/, out)
+      assert_match(/^  #{id}  load corpus  in force — approved \d{4}-\d{2}-\d{2}$/, out)
+      assert_match(/^    used: 0s elapsed; left: 2h elapsed$/, out)
+      assert_match(/^    words: #{Regexp.escape(words.inspect)}$/, out)
+
+      spawned = []
+      with_control_seams(spawned) do
+        with_env("NABU_RUN_BY", "loop") do
+          out, err, status = with_config(config) { run_cli(%w[runs start load corpus]) }
+          assert_nil status, err
+          assert_match(/^under approval #{id}: up to 2h elapsed in all$/, out)
+        end
+      end
+      card = cards.find(spawned.first[1][1])
+      assert_equal ["loop", id], [card.started_by, card.approval]
+      out, = with_config(config) { run_cli(["runs", "show", card.id]) }
+      assert_match(/^approval:\s+#{id}$/, out)
+
+      with_env("NABU_RUN_BY", "loop") do
+        _out, err, status = with_config(config) { run_cli(["runs", "revoke", id]) }
+        assert_equal 1, status
+        assert_match(/runs revoke refused — approvals are the owner's/, err)
+      end
+      out, err, status = with_config(config) { run_cli(["runs", "revoke", id[0, 12]]) }
+      assert_nil status, err
+      assert_match(/\Arevoked #{id} \(load corpus\) — the loop may no longer start it/, out)
+    end
+  end
+
+  def test_approve_refuses_a_limit_the_kind_cannot_meter_or_a_share_without_its_whole
+    with_cards_env do |config, _cards|
+      with_source(config)
+      _out, err, status = with_config(config) do
+        run_cli(["runs", "approve", "load", "corpus", "--passages", "10", "--words", "x"])
+      end
+      assert_equal 1, status
+      assert_equal "runs approve refused — a load run meters hours only — no passages limit\n", err
+      _out, err, status = with_config(config) do
+        run_cli(["runs", "approve", "embed", "corpus", "--of", "unembedded", "--words", "x"])
+      end
+      assert_equal 1, status
+      assert_equal "runs approve refused — --of names the whole of a --share\n", err
+    end
+  end
+
+  def test_runs_changed_reads_from_the_marker_and_marks_only_when_asked
+    with_cards_env do |config, cards|
+      live = cards.start!(kind: "crawl", scope: "wellcome", pid: Process.pid, started_by: "owner")
+      out, err, status = with_config(config) { run_cli(%w[runs changed]) }
+      assert_nil status, err
+      assert_match(/\Aruns changed since no marker yet — every live or queued run: 1$/, out)
+      assert_match(/^  RUNNING crawl of wellcome \[#{live}\] — pid #{Process.pid}/, out)
+      assert_nil cards.read_mark, "a plain read stores nothing"
+
+      out, = with_config(config) { run_cli(%w[runs changed --mark]) }
+      assert_match(/^marked: the next `nabu runs changed` reads from now$/, out)
+      out, = with_config(config) { run_cli(%w[runs changed]) }
+      assert_match(/\Aruns changed since the marker of .*: 0$/, out)
+
+      cards.finish!(live, state: "finished", exit_status: 0, result: "SUMMARY wellcome: cone end")
+      out, = with_config(config) { run_cli(%w[runs changed --json]) }
+      body = JSON.parse(out)
+      assert_equal([[live, "finished"]], body["runs"].map { |run| run.values_at("id", "state") })
+
+      out, err, status = with_config(config) { run_cli(%w[runs changed --since 2000-01-01T00:00:00Z]) }
+      assert_nil status, err
+      assert_match(/: 1$/, out.lines.first)
+      _out, err, status = with_config(config) { run_cli(%w[runs changed --since nothing-like-it]) }
+      assert_equal 1, status
+      assert_match(/--since names neither a time nor a run card/, err)
     end
   end
 

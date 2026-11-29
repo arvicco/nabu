@@ -275,6 +275,8 @@ module Nabu
           #                            the imprint pubPlace / origPlace / sending place verbatim
           "hr-wikisource" => :era_band_key,
           "hrcak-marulana" => :structured, # the record's datacite Issued year (class edition)
+          "icepahc" => :structured, # the file-name year, the corpus's own dating of each text (one-
+          #                           year envelope; the info record's Date prose rides date_record)
           "iedc" => :iso_prefix_key,
           "ig-cyprus" => :structured, # IG XV 1,1: origDate prose, unsigned BCE years and
           #                             centuries (the syllabary's era); place = origPlace
@@ -398,6 +400,11 @@ module Nabu
           "quranic-corpus" => :work_era, # the Quran's attributed composition era
           #                                (config/work_eras.yml, keyed on metadata "work");
           #                                the morphology file carries no date field
+          "rea" => :structured, # upstream's century grid per text ("9.1", "9-10", "M: 9.2;
+          #                       C: 10.2" — the union of the manuscripts' claims), the
+          #                       CoraDateLane century convention; the Latin -lat siblings
+          #                       carry none. No place claim: "depository" is the present
+          #                       holding library
           "ref" => :structured,
           "rem" => :structured,
           "ren" => :structured,
@@ -496,6 +503,10 @@ module Nabu
           #                               (NT 1847, OT 1865–1868), composition class
           "wellcome" => :structured, # P165: the catalogue's production-date labels → the print
           #                            year envelope (class edition); place = the first imprint place
+          "ycoe" => :structured, # each text's Ker manuscript date from the corpus's Text
+          #                        Information page (century / half / quarter bounds), else
+          #                        the file name's Helsinki period of composition (class
+          #                        composition), else its manuscript period
           "zh-wikisource" => :dynasty_band
         }.freeze
 

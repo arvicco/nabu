@@ -1,0 +1,16 @@
+rea:   # 02-sources row 467
+  adapter: Nabu::Adapters::Rea
+  adopted: "2026-11-29"
+  axes: [germanic]
+  siblings: ["-lat"]  # the four Latin source texts; text ids are corpus names / ANNIS document
+  #                     names / sigla — none ends in -lat (the Latin divisions' own "_lat" is
+  #                     an underscore tail inside the passage suffix, never a document id)
+  wired: true    # first sync 2026-11-29: 127 documents (123 texts + 4 Latin siblings) /
+                 # 43,489 passages, 0 errored, 280 skipped by rule — exactly the dry parse.
+  # ReA — Referenzkorpus Altdeutsch 1.2 (Deutsch Diachron Digital; LAUDATIO
+  # corpus 53, 2022): Old High German and Old Saxon, c. 750–1050, 604,837
+  # words, every word lemmatized, POS- and inflection-tagged with a Modern
+  # German gloss; clause spans, page/line/verse structure. Licence: the
+  # LAUDATIO record's CC BY-NC-SA 3.0 → nc. The release is frozen (1.2) —
+  # a new version is an owner re-pin.
+  sync_policy: frozen

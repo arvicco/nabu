@@ -45,14 +45,34 @@ module Nabu
       # The cards of runs that should be live but read died/stalled/overrun
       # (a died card the owner closed is recorded died and no longer counts).
       def alarms
-        @cards.all.select do |card|
-          ALARM_STATES.include?(card.state) && %w[running stopping].include?(card.recorded_state)
+        @cards.all.select { |card| alarm?(card) }
+      end
+
+      # `nabu runs changed`: the cards whose state changed since +mark+
+      # (a RunCards::Mark — new cards, and cards whose read state moved,
+      # a died or stalled run included) or since +since+ (a Time — a
+      # recorded event after it, and every alarm, whose moment of change
+      # no card records). Neither: every live or queued card (no marker
+      # yet — the baseline). Reads only.
+      def changed(since: nil, mark: nil)
+        cards = @cards.all
+        if mark
+          cards.reject { |card| mark.states[card.id] == card.state }
+        elsif since
+          cards.select { |card| (card.changed_at && card.changed_at > since) || alarm?(card) }
+        else
+          cards.select { |card| card.live? || card.queued? }
         end
       end
 
+      # One card in the watcher's voice: STATE subject — detail.
+      def describe(card) = "#{card.state.upcase} #{subject(card)} — #{detail(card)}"
+
       private
 
-      def baseline(card) = "#{card.state.upcase} #{subject(card)} — #{detail(card)}"
+      def alarm?(card) = ALARM_STATES.include?(card.state) && %w[running stopping].include?(card.recorded_state)
+
+      def baseline(card) = describe(card)
 
       def change(card, was)
         verb = case card.state
@@ -66,7 +86,8 @@ module Nabu
 
       def detail(card)
         case card.state
-        when "queued" then "queued by #{card.queued_by}; start: nabu runs start #{card.id}"
+        when "queued"
+          "queued by #{card.queued_by}; #{card.note || "start: nabu runs start #{card.id}"}"
         when "running", "stopping" then "pid #{card.pid}#{price(card)}"
         when "stalled" then "pid #{card.pid}; heartbeat silent since #{RunCards.iso(card.heartbeat_at)}"
         when "overrun" then "pid #{card.pid}; past #{RunCards::OVERRUN_FACTOR}x its price#{price(card)}"
