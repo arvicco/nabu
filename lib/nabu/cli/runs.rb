@@ -74,37 +74,54 @@ module Nabu
       cardless.each { |slug, pid| say cardless_line(slug, pid) }
       if queued.any?
         say "  queued (start: nabu runs start ID; cancel: nabu runs stop ID):"
-        queued.each { |card| say card_line(card) }
+        queued.each do |card|
+          say card_line(card)
+          say "      #{card.note}" if card.note
+        end
       end
       shown.each { |card| say card_line(card) }
       say "  … #{ended.size - shown.size} older ended run(s) — --all lists them" if shown.size < ended.size
       say "  (#{cards.unreadable.size} unreadable card file(s) skipped)" if cards.unreadable.any?
     end
 
-    desc "start KIND SCOPE | start ID", "Start a detached long run (crawl or load of a source), or a queued card"
+    desc "start KIND SCOPE | start ID", "Start a detached long run (crawl, load, embed, lemma, reuse, maintain) " \
+                                        "or a queued card"
     long_desc <<~HELP, wrap: false
       Detaches ONE long run from this terminal — it survives the session
       that started it — and records its run card (local/runs/):
 
-        crawl SLUG  the trickle: a standing paced crawl of SLUG at its
-                    declared pace (the same runner, checks, files and
-                    messages as `rake "trickle:start[SLUG]"`). A crawl that
-                    ends having added payloads writes a QUEUED load card
-                    for SLUG — it never starts the load itself.
-        load SLUG   load what SLUG has fetched: `nabu sync SLUG
-                    --parse-only`, then `nabu index refresh SLUG` when the
-                    source's index policy is deferred. Priced at start
-                    from the stage-timings ledger (unpriced when it holds
-                    no load timing); its log sits beside its card.
-        ID          start a queued card (a crawl's load follow-up).
+        crawl SLUG       the trickle: a standing paced crawl of SLUG at its
+                         declared pace (the same runner, checks, files and
+                         messages as `rake "trickle:start[SLUG]"`). A crawl
+                         that ends having added payloads loads them itself
+                         when it was approved (started by the owner, or
+                         under a written approval) and nothing else writes;
+                         otherwise it leaves a QUEUED load card for SLUG,
+                         the reason on the card.
+        load SLUG        load what SLUG has fetched: `nabu sync SLUG
+                         --parse-only`, then `nabu index refresh SLUG` when
+                         the source's index policy is deferred.
+        embed corpus     `nabu embed` (the embed-flagged sources); priced
+                         over a cheap count of the unembedded passages.
+        lemma LANGUAGE   `nabu lemma-enrich LANGUAGE`.
+        reuse SCOPE      `nabu reuse build SCOPE`.
+        maintain corpus  `nabu index maintain`.
+        ID               start a queued card (a crawl's load follow-up).
 
-      Every start asks the overlap table (a load refuses beside a live
-      rebuild). Long runs are started by the owner: with NABU_RUN_BY=loop
-      it refuses.
+      Each run is priced at start from the stage-timings ledger
+      (unpriced, said plainly, when it holds no timing) and asks the
+      overlap table with its own kind; its log sits beside its card.
+
+      The owner starts any of them. The loop (NABU_RUN_BY=loop) starts one
+      only under the owner's written approval for exactly that kind and
+      scope (`nabu runs approve`), when the run as priced and measured
+      now fits inside what the approval has left; the runner then holds
+      it to the approval's limits and stops it cleanly at one.
 
       Examples:
         nabu runs start crawl wellcome
         nabu runs start load wellcome
+        nabu runs start embed corpus
         nabu runs start 20261120T120000Z-load-wellcome-queued
     HELP
     def start(*args)
@@ -119,7 +136,8 @@ module Nabu
         raise Thor::Error, "runs start: name KIND SCOPE (#{Nabu::Ops::LongRuns::STARTABLE.join(', ')}) " \
                            "or the id of a queued run card"
       end
-    rescue Nabu::Ops::LongRuns::Refused, Nabu::Ops::RunCards::Error => e
+    rescue Nabu::Ops::LongRuns::Refused, Nabu::Ops::RunCards::Error, Nabu::Ops::RunApprovals::Refused,
+           Nabu::Ops::RunApprovals::Error => e
       raise Thor::Error, "runs start refused — #{e.message}"
     end
 
@@ -137,8 +155,10 @@ module Nabu
         a died card    closed (recorded died), so it stops counting as a
                        run that should be live
 
-      Other kinds (rebuild, index, embed…) are stopped where they run.
-      A trickle without a run card stops with rake "trickle:stop[SLUG]".
+      A live embed / lemma / reuse / maintain run this runner started
+      stops like a load. Runs started in a terminal (rebuild, index, a
+      bare `nabu embed`…) are stopped where they run. A trickle without a
+      run card stops with rake "trickle:stop[SLUG]".
     HELP
     option :wait, type: :numeric, banner: "SECONDS",
                   desc: "How long to wait for the run to exit (default: crawl " \
@@ -201,6 +221,132 @@ module Nabu
       nil
     end
 
+    desc "changed", "The run cards whose state changed since a marker (a session's turn-start read)"
+    long_desc <<~HELP, wrap: false
+      One line per run card whose state changed — in the `runs watch`
+      voice (STARTED/RUNNING, FINISHED with exit status and result line,
+      STOPPED, QUEUED, DIED, STALLED, OVERRUN…):
+
+        (no flag)       since the marker the last `--mark` stored: every
+                        card new since then or whose read state moved
+                        (a died or stalled run included); with no marker
+                        yet, every live or queued run
+        --since TIME    cards with an event (queued / started / finished)
+                        after TIME (ISO 8601, UTC), plus every run that
+                        should be live but reads died, stalled or overrun
+        --since ID      the same, after that card's own latest event
+
+      Read-only, except --mark: after printing, store the marker (now,
+      and every card's state) for the next read — in local/runs/.
+
+      Examples:
+        nabu runs changed
+        nabu runs changed --mark
+        nabu runs changed --since 2026-11-29T00:00:00Z
+    HELP
+    option :since, type: :string, banner: "ID|TIME", desc: "Changes after a card's latest event or an ISO time"
+    option :mark, type: :boolean, default: false, desc: "Store the marker (now) after reading"
+    option :json, type: :boolean, default: false, desc: "Machine-readable output"
+    def changed
+      cards = run_cards
+      watcher = Nabu::Ops::RunWatch.new(cards: cards)
+      since, label = changed_since(cards, options[:since])
+      mark = since ? nil : cards.read_mark
+      label ||= mark ? "the marker of #{stamp(mark.at)}" : "no marker yet — every live or queued run"
+      changes = watcher.changed(since: since, mark: mark)
+      if options[:json]
+        say JSON.pretty_generate({ "since" => label, "runs" => changes.map(&:to_h) })
+      else
+        say "runs changed since #{label}: #{changes.size}"
+        changes.each { |card| say "  #{watcher.describe(card)}" }
+      end
+      return unless options[:mark]
+
+      cards.write_mark!(states: cards.all.to_h { |card| [card.id, card.state] })
+      say "marked: the next `nabu runs changed` reads from now" unless options[:json]
+    rescue Nabu::Ops::RunCards::Error => e
+      raise Thor::Error, "runs changed: #{e.message}"
+    end
+
+    desc "approve KIND SCOPE", "Write the owner's approval of a long run the loop may start (and restart) within limits"
+    long_desc <<~HELP, wrap: false
+      The owner's written approval (local/config/run_approvals/<id>.yml):
+      the loop (NABU_RUN_BY=loop) may then `nabu runs start KIND SCOPE` —
+      and start it again if it died — for exactly that kind and scope,
+      never wider. Its limits are checked by the runner, never left to the
+      starter: a run under the approval is refused when what it has left
+      cannot fit the run as priced at start, and stops itself cleanly when
+      it reaches a limit; every run under the approval counts against the
+      same limits, so restarts never add up to more than was approved.
+      A larger scope or a higher limit needs a new approval.
+
+      Limits (at least one; when several bind the same meter the tighter
+      one wins):
+        --hours N           elapsed hours across all runs under it (every kind)
+        --passages N        passages processed (embed, lemma — the command's own --limit)
+        --bytes N           growth of the kind's store (embed, lemma, reuse)
+        --share PCT --of W  PCT percent of a measured whole W — embed: unembedded
+                            (the cheap count, measured when the first run starts
+                            and frozen there); a share is not an overrun
+                            tolerance over a price
+
+      --words records the owner's words verbatim. The price the run
+      announces now is recorded beside them. Refused with NABU_RUN_BY=loop:
+      only the owner approves.
+
+      Examples:
+        nabu runs approve embed corpus --hours 10 --share 10 --of unembedded --words "embed a tenth, ten hours at most"
+        nabu runs approve crawl wellcome --hours 240 --words "keep the wellcome trickle going"
+    HELP
+    option :hours, type: :numeric, banner: "N", desc: "Elapsed hours across every run under the approval"
+    option :passages, type: :numeric, banner: "N", desc: "Passages processed (embed, lemma)"
+    option :bytes, type: :numeric, banner: "N", desc: "Bytes the kind's store may grow (embed, lemma, reuse)"
+    option :share, type: :numeric, banner: "PCT", desc: "A percent of the whole named by --of"
+    option :of, type: :string, banner: "WHOLE", desc: "The whole a --share is of (embed: unembedded)"
+    option :words, type: :string, required: true, banner: "TEXT", desc: "The owner's words, recorded verbatim"
+    def approve(kind, scope)
+      raise Thor::Error, "runs approve refused — --of names the whole of a --share" if options[:of] && !options[:share]
+
+      limits = Nabu::Ops::RunApprovals::Limits.new(hours: options[:hours], passages: options[:passages],
+                                                   bytes: options[:bytes], share_percent: options[:share],
+                                                   share_of: options[:of])
+      long_run_control.approve!(kind: kind, scope: scope, limits: limits, words: options[:words])
+    rescue Nabu::Ops::LongRuns::Refused, Nabu::Ops::RunApprovals::Error => e
+      raise Thor::Error, "runs approve refused — #{e.message}"
+    end
+
+    desc "approvals", "The owner's run approvals: limits, what their runs used, what is left"
+    option :json, type: :boolean, default: false, desc: "Machine-readable output"
+    def approvals
+      gateway = run_approvals
+      list = gateway.all
+      return say(JSON.pretty_generate(list.map { |approval| approval_json(gateway, approval) })) if options[:json]
+      return say("no run approvals (#{gateway.dir} holds none)") if list.empty?
+
+      revoked = list.count(&:revoked?)
+      say "run approvals (#{gateway.dir}): #{list.size - revoked} in force, #{revoked} revoked"
+      list.each { |approval| approval_lines(gateway, approval).each { |line| say line } }
+    rescue Nabu::Ops::RunApprovals::Error => e
+      raise Thor::Error, "runs approvals: #{e.message}"
+    end
+
+    desc "revoke ID", "Revoke a run approval (the loop may no longer start runs under it)"
+    long_desc <<~HELP, wrap: false
+      Marks the approval revoked (its file and its run history stay). The
+      loop's next start under it is refused, and a live run under it stops
+      at its next progress check (within a minute). Refused with
+      NABU_RUN_BY=loop: approvals are the owner's.
+    HELP
+    def revoke(ref)
+      gateway = run_approvals
+      id = gateway.revoke!(ref, started_by: Nabu::Ops::RunCards.started_by)
+      approval = gateway.find(id)
+      say "revoked #{id} (#{approval.kind} #{approval.scope}) — the loop may no longer start it; a live run under " \
+          "it stops at its next progress check"
+    rescue Nabu::Ops::RunApprovals::Refused, Nabu::Ops::RunApprovals::Error => e
+      raise Thor::Error, "runs revoke refused — #{e.message}"
+    end
+
     desc "close-stale", "Close run rows still \"running\" past the stale threshold as \"abandoned\""
     long_desc <<~HELP, wrap: false
       A run row closes at operation end; a process that dies first (killed,
@@ -250,6 +396,79 @@ module Nabu
         run_cards.find(ref) or raise Thor::Error, "runs #{verb}: no run card matches #{ref.inspect}"
       end
 
+      def run_approvals
+        alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
+        Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(Nabu::Config.load.local_dir), alive: alive)
+      end
+
+      # [Time or nil, label or nil] for `runs changed --since`.
+      def changed_since(cards, ref)
+        return [nil, nil] if ref.nil?
+
+        at = begin
+          Time.iso8601(ref).utc
+        rescue ArgumentError
+          nil
+        end
+        return [at, stamp(at)] if at
+
+        card = cards.find(ref) or raise Thor::Error, "runs changed: --since names neither a time nor a run card " \
+                                                     "(#{ref.inspect})"
+        [card.changed_at, "#{card.id}'s last event (#{stamp(card.changed_at)})"]
+      end
+
+      def approval_lines(gateway, approval)
+        state = approval.revoked? ? "REVOKED #{approval.revoked_at.strftime('%Y-%m-%d')}" : "in force"
+        lines = ["  #{approval.id}  #{approval.kind} #{approval.scope}  #{state} — approved #{approval.approved_on}"]
+        lines << "    limits: up to #{approval.limits.render}#{whole_note(approval)}"
+        left = gateway.remaining(approval)
+        used = gateway.consumed(approval)
+        # Used is shown on the meters the approval limits (left non-nil).
+        used = used.with(seconds: left.seconds && used.seconds, passages: left.passages && used.passages,
+                         bytes: left.bytes && used.bytes)
+        lines << "    used: #{budget_line(used)}; left: #{budget_line(left)}"
+        lines << "    price at approval: #{price_line(approval)}"
+        lines << "    words: #{approval.words.inspect}"
+        runs = approval.runs.map { |entry| "#{entry.id} (#{entry.ending || 'live or unsettled'})" }
+        lines << "    runs: #{runs.empty? ? 'none yet' : runs.join(', ')}"
+        lines
+      end
+
+      def whole_note(approval)
+        whole = approval.whole
+        return "" unless approval.limits.share?
+        return " (the whole is measured when the first run starts)" unless whole
+
+        " (#{whole.name} measured #{Nabu::Eta.commas(whole.value)} on #{stamp(whole.measured_at)} — " \
+          "passages limit #{Nabu::Eta.commas(approval.passage_limit)})"
+      end
+
+      def budget_line(budget)
+        parts = []
+        parts << "#{span([budget.seconds, 0].max)} elapsed" if budget.seconds
+        parts << "#{Nabu::Eta.commas([budget.passages, 0].max)} passages" if budget.passages
+        parts << "#{Nabu::Eta.commas([budget.bytes, 0].max)} bytes" if budget.bytes
+        parts.empty? ? "—" : parts.join(", ")
+      end
+
+      def price_line(approval)
+        return approval.price_note.to_s if approval.price_seconds.nil?
+
+        "~#{span(approval.price_seconds)}#{" (#{approval.price_note})" if approval.price_note}"
+      end
+
+      def approval_json(gateway, approval)
+        { "id" => approval.id, "kind" => approval.kind, "scope" => approval.scope,
+          "limits" => approval.limits.to_h, "price_seconds" => approval.price_seconds,
+          "price_note" => approval.price_note, "words" => approval.words,
+          "approved_at" => Nabu::Ops::RunCards.iso(approval.approved_at),
+          "revoked_at" => Nabu::Ops::RunCards.iso(approval.revoked_at),
+          "whole" => approval.whole&.then { |w| { "name" => w.name, "value" => w.value } },
+          "consumed" => gateway.consumed(approval).to_h, "remaining" => gateway.remaining(approval).to_h,
+          "runs" => approval.runs.map { |entry| { "id" => entry.id, "ending" => entry.ending } },
+          "path" => approval.path }
+      end
+
       def cardless_trickles(live)
         alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
         dir = File.join(Nabu::Config.load.local_dir, Nabu::Ops::Trickle::DIRNAME)
@@ -297,7 +516,8 @@ module Nabu
          ["started", stamp(card.started_at) || "—"],
          ["heartbeat", "#{stamp(card.heartbeat_at)}#{heartbeat_note(card)}"],
          ["finished", stamp(card.finished_at) || "—"], ["exit status", card.exit_status.nil? ? "—" : card.exit_status],
-         ["price", price(card)], ["started by", card.started_by || "—"], ["log", card.log || "—"],
+         ["price", price(card)], ["started by", card.started_by || "—"],
+         ["approval", card.approval || "—"], *(card.note ? [["note", card.note]] : []), ["log", card.log || "—"],
          ["result", card.result || "—"], ["card", card.path]]
       end
 

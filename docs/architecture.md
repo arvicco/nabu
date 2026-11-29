@@ -77,7 +77,8 @@ nabu/
 ├── local/                       # the instance — never in the public repo (P71)
 │   ├── config/                  # settings.yml, profile.yml, grants.yml, creep_acceptances.yml,
 │   │                            #   link_scopes.yml, lect_rulings.yml (see lib/nabu/config.rb),
-│   │                            #   credentials.yml (mode 600; written only by `nabu creds set`)
+│   │                            #   credentials.yml (mode 600; written only by `nabu creds set`),
+│   │                            #   run_approvals/<id>.yml (§20; written only by Ops::RunApprovals)
 │   ├── shelves/<slug>/          # the owner shelves (§16)
 │   ├── history.sqlite3          # LEDGER (P7-1): runs, pins, revisions — never derived, never dropped
 │   ├── mined-links.sqlite3      # (the cost law, §1/§15): HEAVY mined link layers — written only by their
@@ -85,7 +86,8 @@ nabu/
 │   ├── reuse/<build>/           # (§15, the postings engine): per-scope gram-postings stores — written only
 │   │                            #   by `nabu reuse build` through Store::ReusePostings; rebuild never touches it
 │   ├── runs/                    # (§20, run cards): <id>.json — one card per long run, written only by
-│   │                            #   Ops::RunCards, read by `nabu runs`; never library state
+│   │                            #   Ops::RunCards, read by `nabu runs`; never library state (+ read.mark,
+│   │                            #   the `nabu runs changed --mark` marker)
 │   └── trickle/                 # (§19, the trickle runner): <slug>.pid / .log / .stop — a standing crawl's
 │                                #   run-state, written only by Ops::Trickle; never library state
 ├── db/                          # DERIVED — all of it; `nabu rebuild` re-mints every file but vectors
@@ -3274,7 +3276,11 @@ crawls: it never loads, never syncs, never touches db/; the loop reads the
 log and the crawl ledger and controls nothing in it. A crawl that ends —
 however it ends — having added payloads writes a QUEUED `load` run card for
 its source (§20; one per source, a standing one reused) and logs a
-`QUEUED` line naming it before STOP/SUMMARY; it never starts the load.
+`QUEUED` line naming it before STOP/SUMMARY. After the runner is done and
+its `FetchLock` released, the detached child of an APPROVED crawl — started
+by the owner, or under a written run approval (§20) — loads that one
+source itself when nothing else writes (`LongRuns::CrawlFollowUp`, §20);
+otherwise the card stays queued with the reason on it.
 `trickle:start` and `trickle:stop` are thin aliases of the long-run control
 surface's crawl kind (`Nabu::Ops::LongRuns`, `nabu runs start crawl SLUG`,
 §20): the same checks, files and messages, and the rake path asks no
@@ -3337,10 +3343,13 @@ at 120 s or the lane's own pace when slower) and both rebuild flavours
 price and its run log, the incremental run is unpriced because the only
 ledger estimate is the full rebuild's; heartbeat on stages and load ticks,
 none declared, since a corpus stage can be silent for hours). A refused
-rebuild writes no card. Beside them: the detached load (kind `load`,
-below), and `index refresh` / `index maintain` / `embed` / `lemma-enrich`
-(kinds `index` / `maintain` / `embed` / `lemma`, see the overlap table's
-start points); the crawl also writes the QUEUED load follow-up.
+rebuild writes no card. Beside them: the detached runs (kinds `load`,
+`embed`, `lemma`, `reuse`, `maintain`, below), and `index refresh` / `index
+maintain` / `embed` / `lemma-enrich` started in a terminal (kinds `index` /
+`maintain` / `embed` / `lemma`, see the overlap table's start points); the
+crawl also writes the QUEUED load follow-up. A card started under a run
+approval names it (`approval`); a queued card a crawl's own load could not
+take carries the reason (`note`).
 
 **`nabu runs`** (`lib/nabu/cli/runs.rb`) lists the cards — live first, then
 the queued ones in their own group, then the 20 most recent ended ones
@@ -3349,6 +3358,14 @@ or duration and exit status, starter, id; a live trickle with no card (one
 started by older code: its pidfile, no card) is named on its own line;
 `nabu runs show ID` (an id or a unique prefix) prints one card in full;
 `--json` on both. It reads the cards and probes each pid, nothing more.
+`nabu runs changed [--since ID|TIME] [--mark]` is the session's turn-start
+read (`RunWatch#changed`): the cards new or whose read state moved since
+the stored marker (a death included), or with an event after a time or
+after a card's own last event (every run that should be live but reads
+died / stalled / overrun is named then too — no card records when that
+happened); read-only, except that `--mark` stores the marker
+(`local/runs/read.mark`: the time and every card's state, through the
+`RunCards` gateway, never read as a card).
 
 **The long-run control surface** (`Nabu::Ops::LongRuns`,
 `lib/nabu/ops/long_runs.rb`): ONE detached runner for the runs that outlive
@@ -3374,6 +3391,31 @@ process group) and tracked by its card. `nabu runs start KIND SCOPE` starts:
   the refresh's own preflight's to price. Its log sits beside its card
   (`RunCards#log_path`). No heartbeat is declared (a load stage can be
   silent for long); the card beats on every output line.
+- `embed corpus`, `lemma LANGUAGE`, `reuse SCOPE`, `maintain corpus` — the
+  existing commands (`bin/nabu embed`, `lemma-enrich LANGUAGE`, `reuse
+  build SCOPE`, `index maintain`), each the one step of a detached child
+  (`LongRuns::StepRun`, of which `LoadRun` is the load's case). Each asks
+  the overlap table with its own admission kind (embed / lemma / reuse:
+  one run per side store, refused beside a rebuild; maintain: an index
+  writer) and is priced at start from the stage ledger by the reader its
+  command already uses: embed — the latest `encode` stage (kind embed)
+  scaled to the owed count plus the latest `census` stage, the owed count
+  from the CHEAP embed census (`Ops::EmbedBacklog`: the scope's live
+  passages from `source_aggregates` — else counted off the passages index —
+  minus the model's vector rows, a count over the vectors' key; no text is
+  read, so it is a lower bound by construction, and `nabu embed --status`
+  stays the exact census); maintain — the last index maintain run
+  (`IndexWatcher.ledger_estimate`); lemma and reuse — their latest stages
+  under kind and scope, which nothing records yet, so they say "unpriced —
+  the ledger holds no <kind> timing for <scope>". The lemma scope is the
+  language's catalog code (`la` and `lat` are one scope).
+
+A step of a detached run carries `NABU_RUN_PARENT` (its run's card id): the
+command inside writes no card of its own (`CommandCard`: the run's card is
+the record) and its own admission ask does not count its run as a rival
+(an `index maintain` step would otherwise refuse beside its own maintain
+card). The load's deferred `index refresh` step likewise writes no index
+card now.
 
 The start writes (or takes the source's standing) queued card, primes it
 with the starter, log and price, and spawns the child, which takes the card
@@ -3384,8 +3426,25 @@ crawl's load follow-up). `nabu runs stop ID` stops a live crawl (the card
 reads `stopping`, then the trickle's own stop flag and messages), stops a
 live load (`stopping`, then SIGINT to the child's process group — the step
 in flight is interrupted, a re-run is the resume — and the child finishes
-its card `stopped`, exit 130), cancels a queued card, and closes a card that
-reads died; other kinds are stopped where they run.
+its card `stopped`, exit 130 — and the embed / lemma / reuse / maintain
+runs the same way), cancels a queued card, and closes a card that reads
+died; runs started in a terminal are stopped where they run.
+
+**A finished crawl loads what it fetched (owner ruling 2026-11-29).** When
+an APPROVED crawl — started by the owner, or under a written approval —
+ends having added payloads, its detached child, once the runner is done and
+the `FetchLock` released, runs that ONE source's load itself
+(`LongRuns::CrawlFollowUp`: the crawl's queued load card primed with the
+crawl's starter and taken by the same process, `LoadRun` writing into the
+card's own log, `LOAD` / `LOADED` lines in the trickle log). Only while
+nothing else writes: any live run that is not fetch-only (a sync, a load,
+an index writer, a side-store writer, a rebuild, or a kind the table does
+not know) holds it back, as does any refusal of the overlap table; the card
+then stays queued with the reason on it (`note`, a `HELD` line in the
+trickle log), startable by id as before. A crawl that was not approved (the
+rake alias run with `NABU_RUN_BY=loop`) only queues, as before. The load
+needs no approval of its own and is not charged to the crawl's: the ruling
+grants it.
 
 **The watcher** (`Nabu::Ops::RunWatch`, `nabu runs watch [--interval N]
 [--once]`): an outside process that polls the cards and prints one line
@@ -3399,10 +3458,62 @@ and exits non-zero when a run that should be live (recorded running or
 stopping) reads died, stalled or overrun; a died card closed with `nabu
 runs stop` no longer counts.
 
-**Owner-started only.** `nabu runs start` refuses a starter declaring
-`NABU_RUN_BY=loop` with one line, "long runs are started by the owner". The
-rule is one predicate, `LongRuns.may_start?`. The rake trickle aliases keep
-their own behaviour and never ask it.
+**Who starts: the owner, or the loop under a written approval (owner
+ruling 2026-11-29).** The rule is one predicate, `LongRuns.may_start?`:
+the owner always; a starter declaring `NABU_RUN_BY=loop` only under a
+matching approval. The rake trickle aliases keep their own behaviour and
+never ask it. The owner's own starts are unchanged.
+
+*Approvals* (`Nabu::Ops::RunApprovals`, `lib/nabu/ops/run_approvals.rb`,
+the one writer): one small YAML file per approval under
+`local/config/run_approvals/<id>.yml` (an owner ruling: instance state
+beside `grants.yml`; tmp + rename under a lock file), holding the kind, the
+exact scope, the limits, the price the run announced at approval time, the
+owner's words verbatim, the date, a revocation date, the share's measured
+whole, and every run started under it with its allotment and what it
+consumed. `nabu runs approve KIND SCOPE [--hours N] [--passages N]
+[--bytes N] [--share PCT --of WHOLE] --words "..."` writes one, `nabu runs
+approvals` lists them (used / left), `nabu runs revoke ID` revokes one;
+approve and revoke refuse the loop. An approval names at least one limit,
+each only where the kind's runner can meter it: hours (every kind — the
+elapsed time across all its runs), passages (embed, lemma — handed to the
+command's own `--limit`), bytes (embed, lemma, reuse — the growth of the
+kind's store: vectors.sqlite3 with its WAL, the language's lemma-shelf
+directory, `local/reuse/`), and a SHARE OF A WHOLE in percent (embed, of
+`unembedded` — the cheap census's count, measured when the first run under
+the approval starts and frozen there, so a restart never re-bases it; a
+share is never an overrun tolerance over a price). When an absolute and a
+share bind the same meter, the tighter wins.
+
+*The loop's start*: accepted only for an unrevoked approval of exactly that
+kind and scope (several never add up — the newest governs), its share's
+whole measured, no live run under it, no limit spent, and the run's price —
+for an embed under a passages allotment, priced for the smaller of its
+owed count and that allotment — inside the hours left (an unpriced run is
+admitted: the runner enforces every limit). Each refusal is one line naming
+the missing approval, the other scope that is approved, the revocation,
+the spent limit, the live sibling or the price past the hours left. A
+larger scope or a higher limit needs a new approval.
+
+*While it runs* (`RunApprovals::Guard`): the child begins its run under the
+approval (`begin_run!`, under the lock: died runs settled, refusals
+re-checked) and receives its allotment — what every limit has left after
+every earlier run under the approval. A `StepRun` asks the guard on every
+output line and, while a step is silent, every `MONITOR_POLL` (15 s); the
+crawl asks it with every stop check. Hours on every ask; the store's bytes,
+a progress write to the approval and a revocation once per `TICK` (60 s).
+At an hours or bytes limit (or a revocation, or a progress write that
+fails) the run stops itself cleanly: a `StepRun` interrupts its own process
+group (the step in flight stops as under `runs stop`), a crawl stops before
+its next request; the card ends `stopped`, exit 0, the result line naming
+the limit (`limit reached — hours: this run's 2h under approval <id> is
+spent`). A run that processed its whole passages allotment ends `stopped`
+the same way. At the end the run's consumption is written back. Accounting
+is conservative where a number is unknown: a run still live is charged its
+whole passages allotment; a run that died is charged its last recorded time
+plus one `TICK`, the store's growth since its start when larger than its
+last record, and its whole passages allotment unless it reported a count;
+so restarts after deaths can never add up to more than was approved.
 
 **The overlap table** (`Nabu::Ops::RunAdmission`, `lib/nabu/ops/run_admission.rb`).
 Every kind maps to one resource class: crawl → fetch-only; sync, load →
@@ -3440,8 +3551,11 @@ message:
   or process pattern can see, is added as a blocking writer.
 - **the trickle start** — after its pidfile and `FetchLock` checks, the
   table over the live cards (a second crawl of the same source refuses).
-- **the load start** (`nabu runs start load`) — the table over the live
-  cards before any card is written or child spawned.
+- **the detached starts** (`nabu runs start load|embed|lemma|reuse|maintain`)
+  — the table over the live cards, with the run's own kind, before any
+  card is written or child spawned.
+- **a finished crawl's own load** — stricter than the table: it starts only
+  while no live run but a fetch-only one exists (above).
 
 - **`index refresh`, `index maintain`, `embed`, `lemma-enrich`** (kinds
   index — scope the slugs, comma-joined — maintain, embed, lemma — scope

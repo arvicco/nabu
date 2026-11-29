@@ -296,4 +296,36 @@ class RunCardsTest < Minitest::Test
     assert_equal 1, warnings.size, "one line, not one per verb"
     assert_match(/\Arun card: could not write/, warnings.first)
   end
+
+  # -- the approval a run started under, the reason a queued card waits -------
+
+  def test_a_card_names_the_approval_it_runs_under
+    @alive[42] = true
+    id = cards.start!(kind: "embed", scope: "corpus", pid: 42, started_by: "loop", approval: "20261129-embed-corpus")
+    assert_equal "20261129-embed-corpus", cards.find(id).approval
+    queued = cards.queue!(kind: "load", scope: "a", queued_by: "crawl")
+    cards.prime!(queued, started_by: "loop", log: nil, price_seconds: nil, price_note: nil, approval: "x-load-a")
+    assert_equal "x-load-a", cards.find(queued).approval
+    assert_nil cards.find(cards.queue!(kind: "load", scope: "b", queued_by: "crawl")).approval
+    assert_equal "x-load-a", cards.find(queued).to_h["approval"]
+  end
+
+  def test_a_queued_card_carries_the_reason_it_waits
+    id = cards.queue!(kind: "load", scope: "a", queued_by: "crawl run X: +3 held")
+    cards.note!(id, note: "held: a rebuild is running\nsecond line")
+    card = cards.find(id)
+    assert_equal ["queued", "held: a rebuild is running"], [card.state, card.note]
+    assert_equal "held: a rebuild is running", card.to_h["note"]
+  end
+
+  # -- the read marker (`nabu runs changed --mark`) -----------------------------
+
+  def test_the_read_marker_round_trips_and_is_never_read_as_a_card
+    assert_nil cards.read_mark
+    cards.write_mark!(states: { "a" => "running", "b" => "queued" })
+    mark = cards.read_mark
+    assert_equal [@now, { "a" => "running", "b" => "queued" }], [mark.at, mark.states]
+    assert_empty cards.all
+    assert_empty cards.unreadable, "the marker is not a card file"
+  end
 end

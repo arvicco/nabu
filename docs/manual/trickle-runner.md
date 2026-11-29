@@ -187,8 +187,18 @@ card for the source (one per source) and logs the line
 QUEUED load of wellcome (run card 20261129T080000Z-load-wellcome-queued) — start it with: bin/nabu runs start 20261129T080000Z-load-wellcome-queued
 ```
 
-It never starts the load itself. `bin/nabu runs` lists the card under
-`queued`; `bin/nabu runs start <id>` detaches the load (`sync wellcome
---parse-only`, then `index refresh wellcome` — the source's index policy
-is deferred), priced from the ledger, its log beside its card;
-`bin/nabu runs stop <id>` cancels it instead.
+When the run was started by the owner (or under a written approval,
+`bin/nabu runs approve crawl wellcome …`), the runner's process then
+loads what it fetched itself, once the crawl is over: that card's load
+(`sync wellcome --parse-only`, then `index refresh wellcome` — the
+source's index policy is deferred), priced from the ledger, its log
+beside its card, the trickle log naming it with a `LOAD` and a `LOADED`
+line. It does so only while nothing else writes — any live run other than
+a crawl (a sync, a load, an index writer, an embed or lemma run, a
+rebuild) holds it back, and the card stays queued with the reason on it
+(a `HELD` line in the trickle log; `bin/nabu runs show <id>` prints it).
+A crawl the loop started without an approval only queues, as before.
+
+A queued card waits in `bin/nabu runs` under `queued`; `bin/nabu runs
+start <id>` detaches its load; `bin/nabu runs stop <id>` cancels it
+instead.
