@@ -338,7 +338,18 @@ class DerivabilityWritersTest < Minitest::Test
   # tmp + rename: operational state on the local/trickle/ pattern, read by
   # `nabu runs` and the overlap table, never library state and never read
   # by a rebuild. The trickle runner and the rebuild reach it only through
-  # its Recorder (test_run_cards_write_only_through_their_gateway).
+  # its Recorder (test_run_cards_write_only_through_their_gateway). The
+  # same gateway writes local/runs/read.mark (`nabu runs changed --mark`:
+  # when the cards were last read, and their states then) — the same
+  # operational law kind, never a card and never read by a rebuild.
+  # ops/run_approvals (Ops::RunApprovals, architecture §20) is the ONE
+  # writer of local/config/run_approvals/ — one small YAML file per owner
+  # approval of a long run the loop may start (kind, scope, limits, the
+  # price at approval, the owner's words, the runs started under it and
+  # what each consumed), tmp + rename under a lock file: the owner-ruling
+  # write-through law kind (grants.yml's), written by `nabu runs approve`
+  # / `revoke` and by the runner's consumption records, never read by a
+  # rebuild (test_run_approvals_write_only_through_their_gateway).
   # ops/outreach_probe (`rake outreach:probe`) writes ONE file: its
   # previous-run observations (probes-last.yml) beside the probe list in
   # the gitignored boards dir (.docs/outreach/) — the delta baseline of a
@@ -436,7 +447,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/ops/axis_pages.rb nabu/ops/site_data.rb nabu/ops/llms_txt.rb
     nabu/ops/sources_table.rb
     nabu/ops/skill_pack.rb nabu/ops/outreach_probe.rb nabu/ops/proof_cadence.rb
-    nabu/ops/drill.rb nabu/ops/trickle.rb nabu/ops/run_cards.rb
+    nabu/ops/drill.rb nabu/ops/trickle.rb nabu/ops/run_cards.rb nabu/ops/run_approvals.rb
     nabu/data_build/runner.rb nabu/data_build/sources_bib.rb
     nabu/data_build/places_lpf_builder.rb nabu/data_build/readme_index.rb
     nabu/fixture_sentinel.rb nabu/local_migration.rb
@@ -508,6 +519,22 @@ class DerivabilityWritersTest < Minitest::Test
                  "card writers go through the never-fail Recorder"
     assert_empty grep_files(/\.(beat|finish)!\(\s*(id|card_id)\b/) - %w[nabu/ops/run_cards.rb],
                  "no caller drives the gateway's write verbs directly"
+  end
+
+  # The run approvals (local/config/run_approvals/): ONE gateway names the
+  # directory and writes the files. The control surface (ops/long_runs) and
+  # the trickle child open it — both to begin a run under an approval and
+  # record what it consumed; cli/runs drives the owner's approve (through
+  # the control surface), lists, and revokes.
+  RUN_APPROVAL_OPENERS = %w[nabu/cli/runs.rb nabu/ops/long_runs.rb nabu/ops/trickle.rb].freeze
+
+  def test_run_approvals_write_only_through_their_gateway
+    named = grep_files(%r{DIRNAME = "run_approvals"|"config", "run_approvals"|config/run_approvals"})
+    assert_equal %w[nabu/ops/run_approvals.rb], named, "only the gateway names the approvals directory"
+    assert_equal RUN_APPROVAL_OPENERS, grep_files(/RunApprovals\.new\(/),
+                 "a new file opening the approvals gateway is a deliberate allowlist decision"
+    assert_equal %w[nabu/cli/runs.rb nabu/ops/long_runs.rb], grep_files(/\.approve!\(/),
+                 "an approval is written only by `runs approve` through the control surface (its owner-only check)"
   end
 
   private

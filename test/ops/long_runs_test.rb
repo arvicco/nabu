@@ -59,19 +59,23 @@ class LongRunsTest < Minitest::Test
   def test_the_one_starter_predicate
     assert L.may_start?("owner")
     refute L.may_start?("loop")
+    assert L.may_start?("loop", approval: Object.new), "the loop, under a written approval"
   end
 
-  def test_a_loop_starter_is_refused_with_one_plain_line
+  NO_APPROVAL = "long runs are started by the owner; the loop starts one only under the owner's written approval"
+
+  def test_a_loop_starter_without_an_approval_is_refused_with_one_plain_line
     error = assert_raises(L::Refused) { control(started_by: "loop").start!(kind: "load", scope: "alpha") }
-    assert_equal "long runs are started by the owner", error.message
+    assert_equal "#{NO_APPROVAL} — none is written for load alpha (bin/nabu runs approvals lists them)",
+                 error.message
     id = cards.queue!(kind: "load", scope: "alpha", queued_by: "crawl")
     error = assert_raises(L::Refused) { control(started_by: "loop").start_card!(cards.find(id)) }
-    assert_equal "long runs are started by the owner", error.message
+    assert_match(/\A#{NO_APPROVAL} — none is written for load alpha/, error.message)
     assert_empty @spawned
   end
 
   def test_an_unknown_kind_or_source_is_refused
-    assert_match(/rebuild is not a kind this runner starts \(crawl, load\)/,
+    assert_match(/rebuild is not a kind this runner starts \(crawl, load, embed, lemma, reuse, maintain\)/,
                  assert_raises(L::Refused) { control.start!(kind: "rebuild", scope: "alpha") }.message)
     assert_match(/unknown source: nope/, assert_raises(L::Refused) do
       control.start!(kind: "load", scope: "nope")
@@ -373,5 +377,380 @@ class LongRunsTest < Minitest::Test
     assert_equal "embed refused — a rebuild is running (pid #{Process.pid}, run card #{id}) — embed is a " \
                  "side-store writer, which may not start beside a rebuild",
                  L.refusal(kind: "embed", scope: "corpus", local_dir: @config.local_dir, label: "embed")
+  end
+
+  # A step of a detached run (NABU_RUN_PARENT = the run's card) writes no
+  # card of its own, and its own admission ask never sees its run.
+  def with_parent(id)
+    original = ENV.fetch(L::PARENT_ENV, nil)
+    ENV[L::PARENT_ENV] = id
+    yield
+  ensure
+    ENV[L::PARENT_ENV] = original
+  end
+
+  def test_a_step_of_a_detached_run_writes_no_card_and_is_not_its_own_rival
+    parent = cards.start!(kind: "maintain", scope: "corpus", pid: Process.pid, started_by: "loop")
+    with_parent(parent) do
+      assert_nil L.refusal(kind: "maintain", scope: "corpus", local_dir: @config.local_dir, label: "index maintain")
+      card = L::CommandCard.open(kind: "maintain", scope: "corpus", local_dir: @config.local_dir)
+      assert_equal parent, card.id
+      card.done!("index maintain: done")
+      card.close!(RuntimeError.new("x"))
+    end
+    assert_equal [parent], cards.all.map(&:id), "no second card"
+    assert_equal "running", cards.find(parent).state, "the step's end is its run's to record"
+    refute_nil L.refusal(kind: "maintain", scope: "corpus", local_dir: @config.local_dir, label: "index maintain"),
+               "outside the run, the live maintain refuses a second one"
+  end
+
+  # -- run approvals: the loop's starts ------------------------------------------
+
+  def approvals
+    Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(@config.local_dir),
+                                alive: ->(pid) { @alive.fetch(pid, false) })
+  end
+
+  def approve(kind: "load", scope: "alpha", words: "load alpha when it has fetched", **limits)
+    approvals.approve!(kind: kind, scope: scope, limits: Nabu::Ops::RunApprovals::Limits.new(**limits),
+                       words: words, price_seconds: nil, price_note: nil, started_by: "owner")
+  end
+
+  def loop_control(**seams) = control(started_by: "loop", **seams)
+
+  def test_the_loop_starts_a_run_under_a_matching_approval_and_the_card_names_it
+    id = approve(hours: 1)
+    loop_control.start!(kind: "load", scope: "alpha")
+    script, args, = @spawned.first
+    assert_equal L::LOAD_SCRIPT, script
+    card = cards.find(args[1])
+    assert_equal ["alpha", card.id, id], args, "the child gets the approval to hold the run to"
+    assert_equal ["loop", id], [card.started_by, card.approval]
+    assert_match(/^under approval #{id}: up to 1h elapsed in all$/, @out.string)
+  end
+
+  def test_a_wider_or_other_scope_is_refused
+    approve(hours: 1)
+    error = assert_raises(L::Refused) { loop_control.start!(kind: "load", scope: "beta") }
+    assert_equal "#{NO_APPROVAL} — none is written for load beta; the load approvals cover alpha only " \
+                 "(another scope needs its own approval)", error.message
+    error = assert_raises(L::Refused) { loop_control.start!(kind: "crawl", scope: "alpha") }
+    assert_match(/none is written for crawl alpha/, error.message, "another kind needs its own approval")
+    assert_empty @spawned
+  end
+
+  def test_a_run_priced_past_the_hours_left_is_refused
+    id = approve(hours: 0.05)
+    ledger = ledger_with([["load", 240], ["index_slice", 60], ["fts_merge", 30]])
+    error = assert_raises(L::Refused) { loop_control(ledger: -> { ledger }).start!(kind: "load", scope: "alpha") }
+    assert_match(/\Aapproval #{id}: the run is priced ~5m30s \(ledger: load .*\), /, error.message)
+    assert_match(/, more than the 3m its hours limit leaves\z/, error.message)
+    assert_empty @spawned
+    assert_empty cards.all, "a refusal writes no card"
+  end
+
+  def test_a_spent_revoked_or_busy_approval_is_refused
+    id = approve(hours: 1)
+    approvals.begin_run!(id, run_id: "r1", pid: 4242)
+    @alive[4242] = true
+    assert_match(/\Aapproval #{id} already has a live run \(r1, pid 4242\)\z/,
+                 assert_raises(L::Refused) { loop_control.start!(kind: "load", scope: "alpha") }.message)
+    approvals.end_run!(id, run_id: "r1", ending: "finished", seconds: 3600, bytes: nil, passages: nil)
+    assert_match(/\Aapproval #{id}: its hours limit is spent \(1h of 1h\)\z/,
+                 assert_raises(L::Refused) { loop_control.start!(kind: "load", scope: "alpha") }.message)
+
+    approvals.revoke!(id, started_by: "owner")
+    assert_equal "#{NO_APPROVAL} — the approval of load alpha was revoked (#{id})",
+                 assert_raises(L::Refused) { loop_control.start!(kind: "load", scope: "alpha") }.message
+    assert_empty @spawned
+  end
+
+  def test_the_loop_starts_a_queued_card_under_a_load_approval
+    id = approve(hours: 2)
+    queued = cards.queue!(kind: "load", scope: "alpha", queued_by: "crawl run X: +2 held")
+    loop_control.start_card!(cards.find(queued))
+    assert_equal ["alpha", queued, id], @spawned.first[1]
+  end
+
+  def test_the_owner_s_starts_are_unchanged_by_approvals
+    approve(hours: 0.01)
+    ledger = ledger_with([["load", 240]])
+    control(ledger: -> { ledger }).start!(kind: "load", scope: "alpha")
+    assert_equal 2, @spawned.first[1].size, "no approval is handed to the owner's run"
+    assert_nil cards.all.first.approval
+  end
+
+  def test_only_the_owner_approves
+    error = assert_raises(L::Refused) do
+      loop_control.approve!(kind: "load", scope: "alpha", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 1),
+                            words: "go")
+    end
+    assert_equal Nabu::Ops::RunApprovals::OWNER_ONLY, error.message
+    assert_empty approvals.all
+
+    id = control.approve!(kind: "load", scope: "alpha", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 2),
+                          words: "Load alpha, two hours at most.")
+    approval = approvals.find(id)
+    assert_equal ["Load alpha, two hours at most.", "unpriced — the ledger holds no load timing for alpha"],
+                 [approval.words, approval.price_note]
+    assert_match(/^approved load alpha \(#{id}\): up to 2h elapsed$/, @out.string)
+    assert_match(/unknown source: nope/, assert_raises(L::Refused) do
+      control.approve!(kind: "load", scope: "nope", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 1), words: "x")
+    end.message)
+  end
+
+  # -- the command kinds: embed, lemma, reuse, maintain ----------------------------
+
+  Census = Nabu::Ops::EmbedBacklog::Count
+
+  def census(unembedded: 600)
+    count = Census.new(live: 1_000, embedded: 1_000 - unembedded, unembedded: unembedded, basis: "t")
+    ->(kind, _scope) { kind == "embed" ? count : nil }
+  end
+
+  def embed_ledger
+    ledger = Nabu::Store::Ledger.open!(File.join(@tmp, "history.sqlite3"))
+    Nabu::Store::StageTimings.record!(ledger, kind: "embed", scope: "corpus", stage: "census", seconds: 10, rows: 1_000)
+    Nabu::Store::StageTimings.record!(ledger, kind: "embed", scope: "corpus", stage: "encode", seconds: 100,
+                                              rows: 1_000)
+    ledger
+  end
+
+  def test_an_embed_run_prices_itself_from_the_ledger_over_the_cheap_census
+    ledger = embed_ledger
+    control(ledger: -> { ledger }, measure: census).start!(kind: "embed", scope: "corpus")
+    script, args, log = @spawned.first
+    assert_equal [L::RUN_SCRIPT, "embed", "corpus"], [script, *args.first(2)]
+    card = cards.find(args.last)
+    assert_equal ["queued", "owner", 70.0, log], [card.state, card.started_by, card.price_seconds, card.log]
+    text = @out.string
+    assert_match(/\Aembed corpus started \(pid 777\) — embed; run card #{card.id}$/, text)
+    assert_match(/^census: 600 passage\(s\) unembedded at least \(1,000 live, 400 vectors\)$/, text)
+    assert_match(/^price: ~1m10s \(ledger: encode .* for 600 owed passage\(s\) \(the cheap census, a lower bound\)/,
+                 text)
+  end
+
+  def test_an_embed_without_ledger_rows_is_unpriced_and_its_scope_is_the_corpus
+    control(measure: census).start!(kind: "embed", scope: "corpus")
+    assert_equal "unpriced — the ledger holds no embed encode timing", cards.all.first.price_note
+    error = assert_raises(L::Refused) { control.start!(kind: "embed", scope: "core") }
+    assert_equal "embed runs over the whole corpus — its scope is corpus, not \"core\"", error.message
+  end
+
+  def test_maintain_lemma_and_reuse_price_from_their_ledger_rows_or_say_unpriced
+    ledger = Nabu::Store::Ledger.open!(File.join(@tmp, "history.sqlite3"))
+    Nabu::Store::StageTimings.record!(ledger, kind: "maintain", scope: "corpus", stage: "merge", seconds: 50)
+    Nabu::Store::StageTimings.record!(ledger, kind: "reuse", scope: "kanripo", stage: "build", seconds: 900)
+    ctl = control(ledger: -> { ledger })
+    ctl.start!(kind: "maintain", scope: "corpus")
+    @alive.delete(777)
+    ctl.start!(kind: "lemma", scope: "la")
+    ctl.start!(kind: "reuse", scope: "kanripo")
+    by_kind = cards.all.to_h { |card| [card.kind, [card.scope, card.price_seconds, card.price_note]] }
+    assert_equal ["corpus", 50.0, "ledger: the last index maintain run"], by_kind["maintain"]
+    assert_equal ["lat", nil, "unpriced — the ledger holds no lemma timing for lat"], by_kind["lemma"],
+                 "the language resolves to its catalog code"
+    assert_equal ["kanripo", 900.0, "ledger: 1 reuse stage(s) of kanripo"], by_kind["reuse"]
+    assert_equal([%w[maintain corpus], %w[lemma lat], %w[reuse kanripo]], @spawned.map { |_, args, _| args.first(2) })
+  end
+
+  def test_each_command_kind_asks_the_overlap_table_with_its_own_kind
+    cards.start!(kind: "embed", scope: "corpus", pid: Process.pid, started_by: "owner")
+    cards.start!(kind: "index", scope: "a", pid: Process.pid, started_by: "owner")
+    assert_match(/the overlap table refuses: an embed of corpus is running .* — one run per vectors store\z/,
+                 assert_raises(L::Refused) { control(measure: census).start!(kind: "embed", scope: "corpus") }.message)
+    assert_match(/— maintain is an index writer, which may not start beside an index writer\z/,
+                 assert_raises(L::Refused) { control.start!(kind: "maintain", scope: "corpus") }.message)
+    cards.start!(kind: "rebuild", scope: "corpus", pid: Process.pid, started_by: "owner")
+    assert_match(/— reuse is a side-store writer, which may not start beside a rebuild\z/,
+                 assert_raises(L::Refused) { control.start!(kind: "reuse", scope: "kanripo") }.message)
+    assert_empty @spawned
+  end
+
+  def test_the_loop_s_embed_under_a_share_measures_the_whole_at_its_first_start
+    id = approve(kind: "embed", scope: "corpus", share_percent: 10, share_of: "unembedded")
+    ledger = embed_ledger
+    loop_control(ledger: -> { ledger }, measure: census).start!(kind: "embed", scope: "corpus")
+    approval = approvals.find(id)
+    assert_equal 600, approval.whole.value
+    assert_equal 60, approval.passage_limit
+    card = cards.find(@spawned.first[1][2])
+    assert_equal 16.0, card.price_seconds, "priced for the 60 passages the share allows, not the 600 owed"
+    assert_equal ["embed", "corpus", card.id, id], @spawned.first[1]
+  end
+
+  def test_the_command_steps_hand_the_passages_allotment_to_the_command_s_own_limit
+    assert_equal [["embed", [L::BIN, "embed", "--limit", "40"]]], L.command_steps("embed", "corpus", passages: 40)
+    assert_equal [["lemma-enrich", [L::BIN, "lemma-enrich", "lat"]]], L.command_steps("lemma", "lat")
+    assert_equal [["reuse build", [L::BIN, "reuse", "build", "kanripo"]]], L.command_steps("reuse", "kanripo")
+    assert_equal [["index maintain", [L::BIN, "index", "maintain"]]], L.command_steps("maintain", "corpus")
+  end
+
+  def test_stop_of_a_live_command_run_interrupts_its_process_group
+    @alive[556] = true
+    id = cards.start!(kind: "embed", scope: "corpus", pid: 556, started_by: "owner")
+    assert_equal :requested, control.stop!(cards.find(id), wait: 0)
+    assert_equal [["INT", 556]], @signals
+    assert_match(/stop requested for embed corpus \(pid 556\)/, @out.string)
+  end
+
+  # -- the runner holds a run to its approval (StepRun + Guard) --------------------
+
+  def guarded(id, run_id:, clock:, size: nil)
+    Nabu::Ops::RunApprovals::Guard.begin!(approvals: approvals, approval_id: id, run_id: run_id, pid: 4242,
+                                          size: size, clock: -> { clock.first })
+  end
+
+  def step_run(kind:, steps:, guard:, streamer:, card: Recorded.new, interrupts: [])
+    run = L::StepRun.new(kind: kind, scope: "corpus", steps: steps, card: card, out: @out, streamer: streamer,
+                         clock: -> { 0.0 }, now: -> { Time.utc(2026, 11, 29) }, guard: guard,
+                         interrupt: -> { interrupts << :int }, monitor: ->(_run) {})
+    [run, card]
+  end
+
+  # A step the run interrupts: lines until the INT, then the exit a SIGINT'd
+  # command takes.
+  def interruptible(lines, interrupts, after: nil)
+    lambda do |*_argv, &block|
+      lines.each_with_index do |text, index|
+        after&.call(index)
+        block.call(text)
+        raise Nabu::Shell::Error.new("interrupted", status: 130, stderr: "") if interrupts.any?
+      end
+    end
+  end
+
+  def test_a_run_stops_itself_at_its_hours_allotment
+    id = approve(kind: "embed", scope: "corpus", hours: 1)
+    clock = [0.0]
+    guard = guarded(id, run_id: "r1", clock: clock)
+    interrupts = []
+    streamer = interruptible(["encoding\n", "batch 1\n", "batch 2\n"], interrupts,
+                             after: ->(index) { clock[0] = 3600.0 if index == 1 })
+    run, card = step_run(kind: "embed", steps: L.command_steps("embed", "corpus"), guard: guard,
+                         streamer: streamer, interrupts: interrupts)
+    assert_equal 0, run.run!
+    reason = "limit reached — hours: this run's 1h under approval #{id} is spent"
+    assert_equal [:int], interrupts, "the run interrupts its own step once"
+    assert_equal ["stopped", 0, "embed corpus stopped at its limit during embed — #{reason} (0.0s)"],
+                 card.finished.values_at(:state, :exit_status, :result)
+    assert_match(/^2026-11-29T00:00:00Z LIMIT #{Regexp.escape(reason)}$/, @out.string)
+    entry = approvals.find(id).runs.first
+    assert_equal ["stopped", 3600.0, nil], [entry.ending, entry.spent_seconds, entry.passages]
+  end
+
+  def test_a_run_stops_itself_at_its_bytes_allotment
+    id = approve(kind: "reuse", scope: "corpus", bytes: 1_000, hours: 10)
+    clock = [0.0]
+    size = [10_000]
+    guard = guarded(id, run_id: "r1", clock: clock, size: -> { size.first })
+    interrupts = []
+    streamer = interruptible(%W[anchors\n universe\n finalize\n], interrupts, after: lambda { |index|
+      next unless index == 1
+
+      size[0] = 11_200
+      clock[0] = Nabu::Ops::RunApprovals::TICK.to_f
+    })
+    run, card = step_run(kind: "reuse", steps: [["reuse build", [L::BIN, "reuse", "build", "corpus"]]],
+                         guard: guard, streamer: streamer, interrupts: interrupts)
+    run.run!
+    assert_match(/stopped at its limit during reuse build — limit reached — bytes: \+1200 of this run's 1000/,
+                 card.finished[:result])
+    assert_equal 1_200, approvals.find(id).runs.first.spent_bytes
+  end
+
+  def test_a_run_that_processed_its_passages_allotment_ends_stopped_and_a_restart_gets_the_rest
+    id = approve(kind: "embed", scope: "corpus", passages: 100)
+    clock = [0.0]
+    guard = guarded(id, run_id: "r1", clock: clock)
+    assert_equal 100, guard.passages
+    streamer = ->(*_argv, &block) { block.call("embedded 100 passages in 2s (50.0/s); skipped: 0 fresh, 0 empty\n") }
+    run, card = step_run(kind: "embed", steps: L.command_steps("embed", "corpus", passages: guard.passages),
+                         guard: guard, streamer: streamer)
+    run.run!
+    assert_equal "stopped", card.finished[:state]
+    assert_match(/\Aembed corpus stopped at its limit — limit reached — passages: 100 of this run's 100 /,
+                 card.finished[:result])
+    assert_match(/ under approval #{id}; done: embed — last: embedded 100 passages/, card.finished[:result])
+    assert_equal 100, approvals.find(id).runs.first.passages
+    assert_match(/its passages limit is spent \(100 of 100\)/,
+                 assert_raises(Nabu::Ops::RunApprovals::Refused) { guarded(id, run_id: "r2", clock: clock) }.message)
+
+    id = approve(kind: "lemma", scope: "lat", passages: 100)
+    guard = guarded(id, run_id: "l1", clock: clock)
+    streamer = ->(*_argv, &block) { block.call("lemmatized 30 passages in 2s (15.0/s)\n") }
+    run, card = step_run(kind: "lemma", steps: L.command_steps("lemma", "lat", passages: guard.passages),
+                         guard: guard, streamer: streamer)
+    run.run!
+    assert_equal "finished", card.finished[:state], "a run that ran out of work before its allotment finished"
+    assert_equal 70, guarded(id, run_id: "l2", clock: clock).passages, "the restart gets what is left"
+  end
+
+  # -- ruling (3): a finished approved crawl loads what it fetched -----------------
+
+  def follow_up(started_by: "owner", approval_id: nil, runner: nil)
+    @loaded = []
+    runner ||= lambda do |slug:, deferred:, card:, out:|
+      @loaded << [slug, deferred, card.id]
+      out.puts("  sync output")
+      card.finish!(state: "finished", exit_status: 0, result: "load #{slug} done: sync --parse-only (1.0s)")
+      0
+    end
+    L::CrawlFollowUp.new(cards: cards, slug: "alpha", deferred: true, started_by: started_by,
+                         approval_id: approval_id, out: @out, load_runner: runner)
+  end
+
+  def queued_load = cards.queue!(kind: "load", scope: "alpha", queued_by: "crawl run C: +3 held")
+
+  def test_a_finished_approved_crawl_loads_its_source_when_nothing_else_writes
+    cards.start!(kind: "crawl", scope: "beta", pid: Process.pid, started_by: "owner") # fetch-only: never blocks
+    id = queued_load
+    assert_equal :loaded, follow_up.run!(id)
+    assert_equal [["alpha", true, id]], @loaded
+    card = cards.find(id)
+    assert_equal ["finished", "owner", Process.pid, cards.log_path(id)],
+                 [card.state, card.started_by, card.pid, card.log]
+    assert_equal "crawl run C: +3 held", card.queued_by, "the card trail: queued by the crawl, run by its process"
+    assert_match(/  sync output/, File.read(cards.log_path(id)), "the load's output lands in its own log")
+    assert_match(/LOAD alpha \(run card #{id}\) — the finished crawl loads what it fetched/, @out.string)
+    assert_match(/LOADED alpha \(run card #{id}\): exit 0 — load alpha done/, @out.string)
+  end
+
+  def test_a_crawl_under_an_approval_counts_as_approved
+    id = queued_load
+    assert_equal :loaded, follow_up(started_by: "loop", approval_id: "20261129-crawl-alpha").run!(id)
+  end
+
+  def test_a_busy_box_leaves_the_load_queued_with_the_reason_on_its_card
+    sync = cards.start!(kind: "sync", scope: "beta", pid: Process.pid, started_by: "owner")
+    id = queued_load
+    assert_equal :held, follow_up.run!(id)
+    assert_empty @loaded
+    card = cards.find(id)
+    assert_equal "queued", card.state
+    assert_equal "held: a sync of beta is running (pid #{Process.pid}, run card #{sync}) — a finished crawl loads " \
+                 "only while nothing else writes; start it with: bin/nabu runs start #{id}", card.note
+    assert_match(/HELD load of alpha \(run card #{id}\) — held: a sync of beta/, @out.string)
+
+    cards.finish!(sync, state: "finished", exit_status: 0, result: "ok")
+    embed = cards.start!(kind: "embed", scope: "corpus", pid: Process.pid, started_by: "owner")
+    assert_equal :held, follow_up.run!(id), "a side-store writer writes too"
+    cards.finish!(embed, state: "finished", exit_status: 0, result: "ok")
+  end
+
+  def test_a_live_rebuild_leaves_the_load_queued
+    cards.start!(kind: "rebuild", scope: "corpus", pid: Process.pid, started_by: "owner")
+    id = queued_load
+    assert_equal :held, follow_up.run!(id)
+    assert_match(/\Aheld: a rebuild is running/, cards.find(id).note)
+    assert_empty @loaded
+  end
+
+  def test_an_unapproved_crawl_leaves_the_queued_card_exactly_as_before
+    id = queued_load
+    assert_equal :queued, follow_up(started_by: "loop").run!(id)
+    card = cards.find(id)
+    assert_equal ["queued", nil], [card.state, card.note]
+    assert_equal :none, follow_up.run!(nil), "a crawl that added nothing queued nothing"
   end
 end
