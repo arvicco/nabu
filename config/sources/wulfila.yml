@@ -2,12 +2,8 @@ wulfila:   # 02-sources row 471
   adapter: Nabu::Adapters::Wulfila
   adopted: "2026-11-29"
   axes: [germanic, biblical]   # biblical: a Gothic witness of the nt alignment hub
-  wired: false   # until the first real sync is verified. EXPECT (dry parse of the pinned
-                 # data.zip, 2026-11-29): 21 documents / 4,340 passages / 67,406 tokens,
-                 # 0 errored; 6 skipped by rule (the schema/*.rng files), 0 unrecognized.
-                 # Parse ~3 s single-process. Eyeball nabu show urn:nabu:wulfila:mk:1.1 and a
-                 # two-witness verse (urn:nabu:wulfila:2cor:1.9, Ambrosianus A, beside 2cor:1.9.b), probe
-                 # nabu search with a known string (atta unsar þu in himinam), then flip.
+  wired: true    # first sync 2026-11-29: 21 documents / 4,340 passages, 0 errored,
+                 # 6 skipped by rule, 0 unrecognized — exactly the dry parse.
   # Project Wulfila (Tom De Herdt, University of Antwerp) — the Gothic Bible and
   # minor fragments after Streitberg's Die gotische Bibel (2nd ed. 1919), TEI P5,
   # every word lemmatized, part-of-speech tagged and inflected (tokens.xml /

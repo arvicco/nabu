@@ -2,12 +2,8 @@ saga-corpus:   # 02-sources row 472
   adapter: Nabu::Adapters::SagaCorpus
   adopted: "2026-11-29"
   axes: [germanic]
-  wired: false   # until the first real sync is verified. EXPECT (dry parse of the pinned
-                 # zip, 2026-11-29): 49 documents / 101,308 passages / 1,511,275 words,
-                 # 0 errored; 1 skipped by rule (sagHdr.xml, the corpus header),
-                 # 0 unrecognized. Parse ~12 s single-process. Eyeball nabu show
-                 # urn:nabu:saga-corpus:f04:1.1.1.1 (Njáls saga), probe nabu search with
-                 # a known string (Mörður hét maður), then flip.
+  wired: true    # first sync 2026-11-29: 49 documents / 101,308 passages, 0 errored,
+                 # 1 skipped by rule, 0 unrecognized — exactly the dry parse.
   # The Saga Corpus (Fornritin; Sigrún Helgadóttir & Starkaður Barkarson, the
   # Árni Magnússon Institute; CLARIN-IS hdl 20.500.12537/32, 2018): 49 files —
   # the family sagas and þættir, Sturlunga saga, Heimskringla and Landnámabók

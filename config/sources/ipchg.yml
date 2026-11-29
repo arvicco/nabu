@@ -2,17 +2,8 @@ ipchg:   # 02-sources row 474
   adapter: Nabu::Adapters::Ipchg
   adopted: "2026-11-29"
   axes: [germanic]
-  wired: false   # bin/nabu sync ipchg — a whole-repo git clone (~11 MB of
-                 # text, main @41db43ac at census). EXPECT (whole-repo dry
-                 # parse through the adapter, 2026-11-29) 145 docs / 59,229
-                 # passages, 0 errored; 57 skipped by rule (54 superseded
-                 # files in the version directories, the superseded NHG copy
-                 # of 1650_probstein_austria, README.md, LICENSE.md), 0
-                 # unrecognized; parse ~27 s single-process. Eyeball
-                 # nabu show urn:nabu:ipchg:1249_millstaetter_baden:1, the
-                 # set-aside tree on urn:nabu:ipchg:1199_schleizer_rheinfrk
-                 # (metadata set_aside_trees), 5 random; probe nabu search
-                 # with "verborgen" or "Zarathustra", then flip.
+  wired: true    # first sync 2026-11-29: 145 documents / 59,229 passages, 0 errored,
+                 # 57 skipped by rule, 0 unrecognized — exactly the dry parse.
   # IPCHG — the Indiana Parsed Corpus of Historical (High) German (Sapp et
   # al., Indiana University; github.com/cdsapp/IPCHG-Corpus): one prose
   # text per region per half-century, 1050–1950 — 43 Middle High German,

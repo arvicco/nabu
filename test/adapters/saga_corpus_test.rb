@@ -183,14 +183,14 @@ class SagaCorpusTest < Minitest::Test
 
   # --- registry --------------------------------------------------------------------------
 
-  def test_registry_resolves_saga_corpus_unwired_and_frozen
+  def test_registry_resolves_saga_corpus_wired_and_frozen
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["saga-corpus"]
     refute_nil entry, "saga-corpus must be registered in config/sources/"
     assert_equal Nabu::Adapters::SagaCorpus, entry.adapter_class
     assert_equal Nabu::Adapters::SagaCorpus.manifest, entry.manifest
     assert_equal "frozen", entry.sync_policy
-    refute entry.wired, "wired: false until the first real sync is verified"
+    assert entry.wired, "live since the verified first sync (2026-11-29)"
   end
 
   # --- fetch -----------------------------------------------------------------------------

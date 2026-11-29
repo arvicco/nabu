@@ -3,25 +3,25 @@
 as_of: 29 November 2026
 classes:
 - head: literary
-  documents: 837151
-  documents_display: '837,151'
-  sources: 78
+  documents: 837221
+  documents_display: '837,221'
+  sources: 80
 - head: administrative
   documents: 501480
   documents_display: '501,480'
   sources: 31
 - head: historiography
-  documents: 359331
-  documents_display: '359,331'
-  sources: 43
+  documents: 359350
+  documents_display: '359,350'
+  sources: 45
 - head: funerary
   documents: 334019
   documents_display: '334,019'
   sources: 20
 - head: ritual
-  documents: 194707
-  documents_display: '194,707'
-  sources: 24
+  documents: 194708
+  documents_display: '194,708'
+  sources: 25
 - head: mark
   documents: 173603
   documents_display: '173,603'
@@ -31,29 +31,29 @@ classes:
   documents_display: '58,178'
   sources: 17
 - head: legal
-  documents: 57351
-  documents_display: '57,351'
-  sources: 51
+  documents: 57364
+  documents_display: '57,364'
+  sources: 53
 - head: letter
-  documents: 42338
-  documents_display: '42,338'
-  sources: 35
+  documents: 47307
+  documents_display: '47,307'
+  sources: 36
 - head: royal
   documents: 30139
   documents_display: '30,139'
   sources: 7
 - head: scripture
-  documents: 29749
-  documents_display: '29,749'
-  sources: 55
+  documents: 29772
+  documents_display: '29,772'
+  sources: 57
 - head: building
   documents: 22544
   documents_display: '22,544'
   sources: 14
 - head: hymn-prayer
-  documents: 22275
-  documents_display: '22,275'
-  sources: 34
+  documents: 22277
+  documents_display: '22,277'
+  sources: 35
 - head: divination
   documents: 21143
   documents_display: '21,143'
@@ -67,9 +67,9 @@ classes:
   documents_display: '18,890'
   sources: 33
 - head: scholarly
-  documents: 18831
-  documents_display: '18,831'
-  sources: 40
+  documents: 18863
+  documents_display: '18,863'
+  sources: 41
 - head: paratext
   documents: 18038
   documents_display: '18,038'
@@ -83,13 +83,13 @@ classes:
   documents_display: '10,584'
   sources: 9
 - head: sermon
-  documents: 8114
-  documents_display: '8,114'
-  sources: 19
+  documents: 8134
+  documents_display: '8,134'
+  sources: 20
 - head: theology
-  documents: 6811
-  documents_display: '6,811'
-  sources: 16
+  documents: 6838
+  documents_display: '6,838'
+  sources: 17
 - head: school
   documents: 5307
   documents_display: '5,307'
@@ -99,25 +99,25 @@ classes:
   documents_display: '4,149'
   sources: 14
 - head: exegesis
-  documents: 3370
-  documents_display: '3,370'
-  sources: 18
+  documents: 3371
+  documents_display: '3,371'
+  sources: 19
 - head: hagiography
-  documents: 2062
-  documents_display: '2,062'
-  sources: 10
+  documents: 2065
+  documents_display: '2,065'
+  sources: 11
 - head: oratory
   documents: 1674
   documents_display: '1,674'
   sources: 10
 - head: philosophy
-  documents: 899
-  documents_display: '899'
-  sources: 2
+  documents: 903
+  documents_display: '903'
+  sources: 3
 - head: catechesis
-  documents: 815
-  documents_display: '815'
-  sources: 13
+  documents: 816
+  documents_display: '816'
+  sources: 14
 unclassified_sources: 135
 unknown_documents: 47791
 unknown_documents_display: '47,791'

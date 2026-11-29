@@ -231,14 +231,14 @@ class WulfilaTest < Minitest::Test
 
   # --- registry --------------------------------------------------------------------------
 
-  def test_registry_resolves_wulfila_unwired_on_a_manual_policy
+  def test_registry_resolves_wulfila_wired_on_a_manual_policy
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["wulfila"]
     refute_nil entry, "wulfila must be registered in config/sources/"
     assert_equal Nabu::Adapters::Wulfila, entry.adapter_class
     assert_equal Nabu::Adapters::Wulfila.manifest, entry.manifest
     assert_equal "manual", entry.sync_policy
-    refute entry.wired, "wired: false until the first real sync is verified"
+    assert entry.wired, "live since the verified first sync (2026-11-29)"
   end
 
   # --- fetch -----------------------------------------------------------------------------

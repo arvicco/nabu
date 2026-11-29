@@ -211,7 +211,7 @@ class IpchgTest < Minitest::Test
     assert_equal ADAPTER, entry.adapter_class
     assert_equal ADAPTER.manifest, entry.manifest
     assert_equal "manual", entry.sync_policy
-    refute entry.wired, "unwired until the first real sync is verified"
+    assert entry.wired, "live since the verified first sync (2026-11-29)"
   end
 
   def test_fetch_clones_the_repo_and_the_tree_is_discoverable
