@@ -251,12 +251,12 @@ class YcoeTest < Minitest::Test
 
   # --- registry round-trip (runs without bytes) ----------------------------------
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry, "#{SLUG} must be registered in config/sources/"
     assert_equal Nabu::Adapters::Ycoe, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "live since the verified first sync (2026-11-29)"
   end
 
   private

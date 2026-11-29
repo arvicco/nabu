@@ -2,13 +2,8 @@ icepahc:   # 02-sources row 468
   adapter: Nabu::Adapters::Icepahc
   adopted: "2026-11-29"
   axes: [germanic]
-  wired: false   # adapter built; first real sync pending. EXPECT (dry parse of the
-                 # pinned zip, 2026-11-29): 61 documents / 73,029 passages, 0
-                 # errored, 122 skipped by rule (61 tagged/ + 61 txt/), 0
-                 # unrecognized; 17 ID-less trees recorded as document metadata.
-                 # Eyeball nabu show urn:nabu:icepahc:1150.firstgrammar.sci-lin:1
-                 # (the First Grammatical Treatise's opening), probe nabu search
-                 # with "Drauma-Finni" (finnbogi), then flip.
+  wired: true    # first sync 2026-11-29: 61 documents / 73,029 passages, 0 errored,
+                 # 122 skipped by rule, 0 unrecognized — exactly the dry parse.
   # IcePaHC — the Icelandic Parsed Historical Corpus (Wallenberg, Ingason,
   # Sigurðsson, Rögnvaldsson; release 2024.03): 61 Icelandic texts 1150–2008,
   # ~1.0M words, hand-parsed in the Penn historical-corpora scheme with gold

@@ -143,11 +143,11 @@ class YcoepTest < Minitest::Test
     assert_equal [1], catalog[:passages].distinct.select_map(:revision)
   end
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))[SLUG]
     refute_nil entry
     assert_equal Nabu::Adapters::Ycoep, entry.adapter_class
-    refute entry.wired
+    assert entry.wired, "live since the verified first sync (2026-11-29)"
   end
 
   private

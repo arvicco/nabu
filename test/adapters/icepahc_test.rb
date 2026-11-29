@@ -206,14 +206,14 @@ class IcepahcTest < Minitest::Test
 
   # --- registry ------------------------------------------------------------------
 
-  def test_registry_resolves_icepahc_unwired_with_the_manifest
+  def test_registry_resolves_icepahc_wired_with_the_manifest
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["icepahc"]
     refute_nil entry, "icepahc must be registered in config/sources/"
     assert_equal Nabu::Adapters::Icepahc, entry.adapter_class
     assert_equal Nabu::Adapters::Icepahc.manifest, entry.manifest
     assert_equal "manual", entry.sync_policy
-    refute entry.wired, "wired stays false until the first real sync is verified"
+    assert entry.wired, "live since the verified first sync (2026-11-29)"
   end
 
   # --- fetch ---------------------------------------------------------------------

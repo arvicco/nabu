@@ -2,7 +2,7 @@ ycoe:   # 02-sources row 469
   adapter: Nabu::Adapters::Ycoe
   adopted: "2026-11-29"
   axes: [germanic]
-  wired: false   # adapter built 2026-11-29; first sync not yet run.
+  wired: true    # first sync 2026-11-29: 100 documents / 109,657 passages, 188 skipped by rule, 0 errored — exactly the dry parse.
                  # bin/nabu sync ycoe — ONE LLDS GET, 14,940,476 B (sha256
                  # pinned in the adapter), ~67 MB unpacked. EXPECT (whole-zip
                  # dry parse through the adapter, 2026-11-29) 100 docs /
