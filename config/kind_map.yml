@@ -2219,7 +2219,42 @@ sources:
       "Vernacular": "a register label (speech-near Yiddish), not a genre — the court
         testimony, the 1798 Amsterdam diskurs, Grine felder (a play) and Royte
         pomerantsen (folk jokes); 4 texts, reviewed"
-  divinum-officium:          # census 2026-11-04 (full-tree parse at master 85183a9b): 4,003
+  icepahc:                 # census 2026-11-29 (dry parse of release 2024.03): 61 texts, the
+    metadata: genre_code   # file name's genre code on ALL — the corpus's own closed vocabulary
+    #                        (<class>-<sub>); the info record's free-text Genre rides the genre
+    #                        facet verbatim and is not folded (it restates the code, 60 of 61)
+    map:
+      "nar-sag": literary/narrative      # 20 — declared COARSE: the family sagas (Grettis,
+      #   Finnboga, Bandamanna), the contemporary Íslendinga saga, the chivalric and legendary
+      #   romances (Alexanders, Ectors, Jarlmanns, Vilhjálms sögur), the 19th-c. Hellismanna saga
+      #   and the 2008 saga-novel Ofsi; the corpus's "saga" class carries no finer split
+      "nar-fic": literary/narrative      # 15 — the 17th-c. þættir (Ármann, Móðars þáttur), Klím in
+      #   translation, and the 19th–21st-c. novels and stories; novel vs tale is not upstream's call
+      "nar-rel": literary/narrative      # 4 — declared COARSE: religious narrative — the
+      #   Ævintýri exempla, Georgíus saga, the Skálholt bishops' þáttur and Jón Halldórsson's
+      #   Biskupasögur; hagiography and church history mixed under one code
+      "nar-his": historiography          # 1 — Morkinskinna, the kings' saga of Norway
+      "rel-sag": hagiography             # 3 — Þorláks saga helga, its Jarteinabók (the saint's
+      #   miracle book) and Mörtu saga og Maríu Magdalenu: saints' lives and miracles
+      "rel-ser": sermon                  # 4 — the Icelandic Homily Book, Vídalínspostilla, the
+      #   1859 Hugvekjur (Passiontide sermon-meditations) and Haraldur Níelsson's 1920 sermons
+      "rel-bib": scripture               # 3 — Júditarbók and Oddur Gottskálksson's 1540 New
+      #   Testament (Acts, John): Bible translation
+      "rel-oth": theology                # 3 — declared COARSE: upstream's residual religious
+      #   class — Okur (a treatise against usury), the Eintal sálarinnar and Gerhard's Meditationes
+      #   sacrae (devotional prose); no devotional head exists, theology is the nearest prose class
+      "law-law": legal/law               # 1 — Grágás, the law code of the Commonwealth
+      "sci-lin": lexical/grammar         # 1 — the First Grammatical Treatise
+      "sci-nat": scholarly               # 1 — Jónas Hallgrímsson's Um eðli og uppruna jarðarinnar
+      #   (natural science; no natural-science sub under scholarly)
+      "bio-tra": literary/diary/travelogue  # 2 — the travel books of Ólafur Egilsson (the 1627
+      #   Barbary raid) and Jón Ólafsson Indíafari
+      "bio-aut": literary/diary/memoir   # 2 — Píslarsaga séra Jóns Magnússonar and Jón
+      #   Steingrímsson's autobiography
+      "bio-oth": historiography          # 1 — Um ætt Magnúsar Jónssonar, a family history from
+      #   oral tradition (Munnmælasögur 17. aldar): the past of a lineage, not a life written
+      #   by its subject
+  divinum-officium:         # census 2026-11-04 (full-tree parse at master 85183a9b): 4,003
     metadata: book_part      # documents; book_part = the Latin tree's own top directory
     #                          (the Cist/M/OP use suffix stripped; Psalterium/Psalmorum split
     #                          out — the psalms themselves).
