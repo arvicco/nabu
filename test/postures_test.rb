@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 225, lect.size,
+    assert_equal 226, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -548,7 +548,9 @@ class PosturesTest < Minitest::Test
                  "edcs ADDED — dates (the SDAM EDCS dump's lat/grc inscriptions stage by their own " \
                  "dating envelope, the edh/edr shape): 223→224; " \
                  "ottoman-ocr ADDED — dates ota (the OttomanOCR-search printed books, composed " \
-                 "1477–1910; the Kanunname falls in ota:old, the rest stay on the bare anchor): 224→225"
+                 "1477–1910; the Kanunname falls in ota:old, the rest stay on the bare anchor): 224→225; " \
+                 "e-rara ADDED — identity (the pre-1800 Swiss-held Latin/Greek prints claim their " \
+                 "record's first language code; edition-class print years never stage): 225→226"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -693,6 +695,8 @@ class PosturesTest < Minitest::Test
     # edcs joins dates (lat/grc staged by each record's dating envelope): 36→37
     # (makhzan had already moved identity → dates: 35→36, 165→164).
     # ottoman-ocr joins dates (ota staged by composition date): 37→38.
-    assert_equal({ "dates" => 38, "codemap" => 23, "identity" => 164 }, by_posture)
+    # e-rara joins identity (the record's first language code; the print year is
+    # class edition, the blbooks posture): 164→165.
+    assert_equal({ "dates" => 38, "codemap" => 23, "identity" => 165 }, by_posture)
   end
 end

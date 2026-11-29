@@ -211,6 +211,11 @@ class DerivabilityWritersTest < Minitest::Test
   # issue page XML under issues/<oid>.xml (tmp+rename); its
   # .niupepa-crawl.json ledger is written by the paced-crawl engine — the
   # same crawl law kind.
+  # The e-rara adapter writes canonical/e-rara/ inside Adapter#fetch: the
+  # dropped title list (moved in by ManualDrop with its .manual-fetch.json
+  # pin), each work's METS under works/<otid>.xml and each title's MODS
+  # record + plain text under records/ and text/ (.part + rename); its two
+  # ledgers are written by the paced-crawl engine — the same crawl law kind.
   # The ntvmr adapter writes canonical/ntvmr/ inside Adapter#fetch: the
   # INTF Liste (liste.xml, written only after its truncation defense) with
   # its dated .ntvmr-census.json manifest, and the transcript TEI under
@@ -421,6 +426,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/mnc_wikisource.rb nabu/adapters/shiratori_shm.rb nabu/adapters/nb_no.rb
     nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
+    nabu/adapters/e_rara.rb
     nabu/language_shelf.rb nabu/lemma_shelf.rb nabu/date_shelf.rb nabu/meter_shelf.rb
     nabu/library_shelf.rb nabu/note_shelf.rb
     nabu/source_shelf.rb nabu/ingest.rb

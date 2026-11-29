@@ -208,6 +208,8 @@ module Nabu
           #                        (raw_dating verbatim); place = the findspot name + its WGS84
           #                        pair (EDCS "?" = unknown names nothing, the pair still places)
           "edr" => :structured,
+          "e-rara" => :structured, # the MODS record's print-year envelope (class edition, the
+          #                          transcribed imprint date as raw); place = the imprint place
           "eebo-tcp" => :structured,
           "elektire" => :structured, # P117-2: the portal's century of origin as an
           #                            envelope (composition class)

@@ -85,7 +85,7 @@ Each upstream is harvested by a polite paced crawl that resumes slice by slice: 
 `damos`, `korpus16`, `mdz-protestant`, `ndl-kotenseki`, `ntvmr`, `pleias-french-books`,
 `wellcome`.
 
-### Re-acquired by a manual recipe — `manual`, 15 sources
+### Re-acquired by a manual recipe — `manual`, 16 sources
 
 Upstream serves these only to a human. Each has its recipe in docs/manual/; the files are dropped where the recipe says, and `bin/nabu sync SLUG` loads them (until then the sync prints the acquisition card).
 
@@ -95,6 +95,7 @@ Upstream serves these only to a human. Each has its recipe in docs/manual/; the 
 - [`corpus-gysseling`](manual/corpus-gysseling.md)
 - [`corpus-oudfries`](manual/corpus-oudfries.md)
 - [`corpus-oudnederlands`](manual/corpus-oudnederlands.md)
+- [`e-rara`](manual/e-rara.md)
 - [`goryeosa`](manual/goryeosa.md)
 - [`goryeosa-jeoryo`](manual/goryeosa-jeoryo.md)
 - [`gpc`](manual/gpc.md)

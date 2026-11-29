@@ -3913,3 +3913,34 @@ sources:
       "mecmuai_fununi_askeriye": periodical/journal  # Mecmûʿa-i fünûn-i askeriye, March–August 1884
       "public-amed-43703963A-43703963A": periodical/journal  # the same military journal,
       #                                            September 1882–February 1883
+  e-rara:             # the MODS record's genre labels (GND content types, MARC genre terms,
+    #                   the rare-book genre terms), verbatim. Counts = the 196-record census
+    #                   sample, 2026-11-28 (150 book rows + the other types): the Swiss
+    #                   university presses' disputations dominate — "theses" and
+    #                   "Hochschulschrift" ride TOGETHER on the same 64 records and dedupe to
+    #                   one row. OPEN vocabulary: the list spans 29,444 titles and the sample
+    #                   met 18 labels; an unruled label mints nothing (uncovered).
+    facet: genre
+    vocabulary: open
+    map:
+      "Hochschulschrift": scholarly              # 65 — the GND content type of the academic
+      #                                            disputation/thesis (the wellcome Academic
+      #                                            dissertations fold)
+      "theses": scholarly                        # 64 — the MARC genre term for the same prints
+      "Academic dissertation": scholarly         # 2 — the rare-book genre term, the same form
+      "Nachruf": funerary                        # 2 — the obituary/memorial print (the dta
+      #                                            Leichenpredigt fold)
+      "Zeitschrift": periodical/journal          # 1 — the GND content type (the dta fold)
+      "periodical": periodical/journal           # 1 — the MARC genre term, the same claim
+    deliberate:
+      "book": "a carrier label (MARC genre 8), not a form"
+      "multivolume monograph": "an edition shape (6) — the volumes are the documents"
+      "government publication": "an issuing-body status (2), not a form"
+      "map": "the cartographic sheets' carrier label (17) — a rejected grain, never a document"
+      "Karte": "the GND content type of the same sheets (15)"
+      "Altkarte": "the GND content type of the same sheets (9)"
+      "Weltkarte": "the same sheets (1)"
+      "picture": "the illustration sheets' carrier label (2) — a rejected grain"
+      "unbewegtes Bild": "the RDA content type of the same sheets (1)"
+      "Noten": "the RDA content type of notated music (1) — a carrier, the music's own genre rides
+        beside it"
