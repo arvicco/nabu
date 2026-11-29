@@ -3,41 +3,41 @@
 as_of: 29 November 2026
 classes:
 - head: literary
-  documents: 836486
-  documents_display: '836,486'
-  sources: 70
+  documents: 837057
+  documents_display: '837,057'
+  sources: 74
 - head: administrative
-  documents: 501271
-  documents_display: '501,271'
-  sources: 28
+  documents: 501480
+  documents_display: '501,480'
+  sources: 31
 - head: historiography
   documents: 359323
   documents_display: '359,323'
   sources: 41
 - head: funerary
-  documents: 292142
-  documents_display: '292,142'
-  sources: 15
+  documents: 334019
+  documents_display: '334,019'
+  sources: 20
 - head: ritual
-  documents: 194704
-  documents_display: '194,704'
-  sources: 23
+  documents: 194707
+  documents_display: '194,707'
+  sources: 24
 - head: mark
-  documents: 171963
-  documents_display: '171,963'
-  sources: 13
-- head: legal
-  documents: 57288
-  documents_display: '57,288'
-  sources: 45
+  documents: 173603
+  documents_display: '173,603'
+  sources: 17
 - head: dedicatory
-  documents: 57264
-  documents_display: '57,264'
-  sources: 13
+  documents: 58178
+  documents_display: '58,178'
+  sources: 17
+- head: legal
+  documents: 57321
+  documents_display: '57,321'
+  sources: 48
 - head: letter
-  documents: 42288
-  documents_display: '42,288'
-  sources: 33
+  documents: 42338
+  documents_display: '42,338'
+  sources: 35
 - head: royal
   documents: 30139
   documents_display: '30,139'
@@ -47,29 +47,29 @@ classes:
   documents_display: '29,742'
   sources: 53
 - head: building
-  documents: 22289
-  documents_display: '22,289'
-  sources: 10
+  documents: 22544
+  documents_display: '22,544'
+  sources: 14
 - head: hymn-prayer
-  documents: 21236
-  documents_display: '21,236'
-  sources: 31
+  documents: 22275
+  documents_display: '22,275'
+  sources: 34
 - head: divination
-  documents: 21142
-  documents_display: '21,142'
-  sources: 18
+  documents: 21143
+  documents_display: '21,143'
+  sources: 19
 - head: honorific
-  documents: 20334
-  documents_display: '20,334'
-  sources: 7
+  documents: 20882
+  documents_display: '20,882'
+  sources: 11
 - head: lexical
   documents: 18889
   documents_display: '18,889'
   sources: 32
 - head: scholarly
-  documents: 18625
-  documents_display: '18,625'
-  sources: 36
+  documents: 18813
+  documents_display: '18,813'
+  sources: 37
 - head: paratext
   documents: 18031
   documents_display: '18,031'
@@ -79,9 +79,9 @@ classes:
   documents_display: '12,461'
   sources: 9
 - head: boundary
-  documents: 10452
-  documents_display: '10,452'
-  sources: 5
+  documents: 10584
+  documents_display: '10,584'
+  sources: 9
 - head: sermon
   documents: 8101
   documents_display: '8,101'
@@ -95,9 +95,9 @@ classes:
   documents_display: '5,307'
   sources: 12
 - head: magic
-  documents: 4122
-  documents_display: '4,122'
-  sources: 11
+  documents: 4149
+  documents_display: '4,149'
+  sources: 14
 - head: exegesis
   documents: 3370
   documents_display: '3,370'
@@ -119,9 +119,9 @@ classes:
   documents_display: '815'
   sources: 13
 unclassified_sources: 135
-unknown_documents: 47162
-unknown_documents_display: '47,162'
+unknown_documents: 47791
+unknown_documents_display: '47,791'
 unmapped_documents: 14247
 unmapped_documents_display: '14,247'
-unclassified_documents: 694711
-unclassified_documents_display: '694,711'
+unclassified_documents: 703209
+unclassified_documents_display: '703,209'
