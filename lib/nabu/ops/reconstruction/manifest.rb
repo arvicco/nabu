@@ -24,23 +24,34 @@ module Nabu
       #   sources:
       #     <slug>:
       #       transport: carried | resynced
+      #       kind: module                 # only on a module row
       #       documents: N
       #       passages: N
+      #       held: N                      # only on a crawl source's row
       #       canary: {urn: "...", phrase: "\"w1 w2 w3 w4\""}
       #   trees:
       #     - {path: "local", bytes: N, files: N, sha256: "<hex>"}
       #
-      # The format is frozen at schema 1. The parsed YAML hash IS the
-      # interface: consumers read it with Manifest.load (a plain
+      # The format is frozen at schema 1; kind and held are optional keys a
+      # schema-1 reader that predates them simply ignores. The parsed YAML
+      # hash IS the interface: consumers read it with Manifest.load (a plain
       # YAML.safe_load_file) and index the string keys above — there is no
       # wrapper object to keep in step. Census and per-source counts read
-      # the precompiled source_stats (as Verify does); sources are the live
-      # public slugs; a source is "carried" when its whole canonical tree
-      # is in the backup set, else "resynced"; the canary is Verify's own
-      # deterministic sample and phrase, so the receiving box's `reconstruct
-      # verify` probes exactly what the manifest names.
+      # the precompiled source_stats (as Verify does); the census keeps the
+      # published live-public rule, but sources[] covers the whole holding —
+      # every wired source whatever its availability, plus every wired
+      # module (Verify.reference_slugs; the manifest is private); a source
+      # is "carried" when its whole canonical tree is in the backup set,
+      # else "resynced"; a crawl source records its HELD count beside its
+      # loaded ones (a crawl loads only after it ends, so loaded is not what
+      # the tree holds — the receiver compares held); the canary is Verify's
+      # own deterministic sample and phrase, so the receiving box's
+      # `reconstruct verify` probes exactly what the manifest names.
       #
-      # trees[] digests the backup set's entries (repo-relative): a file is
+      # trees[] digests the backup set's entries (repo-relative) as found
+      # under digest_root — the export's own copy, so the manifest describes
+      # the bytes that travel, not a live tree that moved after its copy
+      # (default: root, the live tree, for a stand-alone manifest): a file is
       # the sha256 of its contents; a directory is the sha256 over the
       # bytewise-sorted lines "relpath\tsha256(file)\n" for every file under
       # it, a symlink hashing its target string (never followed); bytes and
@@ -56,17 +67,21 @@ module Nabu
         # One line of the arrival check: :ok, :mismatch or :absent.
         CheckRow = Data.define(:path, :status, :expected, :actual)
 
+        # held_count: slug → held count of a crawl source's tree, nil for
+        # anything else (default Verify.held_count over canonical_dir).
         def initialize(registry:, catalog:, entry_paths:, root:, canonical_dir:, commit:, as_of:, trees: true,
-                       absent_layers: [])
+                       absent_layers: [], digest_root: nil, held_count: nil)
           @registry = registry
           @catalog = catalog
           @entry_paths = entry_paths.map { |path| File.expand_path(path) }
           @root = File.expand_path(root)
+          @digest_root = File.expand_path(digest_root || root)
           @canonical_dir = File.expand_path(canonical_dir)
           @commit = commit
           @as_of = as_of
           @trees = trees
           @absent_layers = absent_layers
+          @held_count = held_count || ->(slug) { Verify.held_count(@registry[slug], canonical_dir: @canonical_dir) }
         end
 
         def build
@@ -77,7 +92,7 @@ module Nabu
             # The reference's own gaps, so the receiving verify can tell a
             # shared gap (parity) from one the reconstruction introduced.
             "capability_homes" => { "absent" => @absent_layers.sort },
-            "sources" => live_slugs.to_h { |slug| [slug, source_row(slug)] },
+            "sources" => Verify.reference_slugs(@registry).to_h { |slug| [slug, source_row(slug)] },
             "trees" => @trees ? trees : []
           }
         end
@@ -94,8 +109,10 @@ module Nabu
           sources.each do |slug, row|
             lines << "  #{key(slug)}:"
             lines << "    transport: #{row['transport']}"
+            lines << "    kind: #{row['kind']}" if row.key?("kind")
             lines << "    documents: #{scalar(row['documents'])}"
             lines << "    passages: #{scalar(row['passages'])}"
+            lines << "    held: #{scalar(row['held'])}" if row.key?("held")
             lines << "    canary: #{row['canary'] ? flow(row['canary']) : 'null'}"
           end
           trees = manifest["trees"] || []
@@ -222,9 +239,13 @@ module Nabu
                    elsif stats? then Store::SourceStats.fetch(@catalog, id)
                    else { live_documents: nil, live_passages: nil }
                    end
-          { "transport" => carried?(slug) ? "carried" : "resynced",
-            "documents" => counts[:live_documents], "passages" => counts[:live_passages],
-            "canary" => canary(id) }
+          row = { "transport" => carried?(slug) ? "carried" : "resynced" }
+          row["kind"] = "module" if @registry[slug]&.feature_module?
+          row["documents"] = counts[:live_documents]
+          row["passages"] = counts[:live_passages]
+          held = @held_count.call(slug)
+          row["held"] = held unless held.nil?
+          row.merge("canary" => canary(id))
         end
 
         def carried?(slug) = @entry_paths.include?(File.join(@canonical_dir, slug))
@@ -238,10 +259,11 @@ module Nabu
 
         def trees
           @entry_paths.filter_map do |path|
-            digest = self.class.digest(path)
+            rel = Pathname(path).relative_path_from(Pathname(@root)).to_s
+            digest = self.class.digest(File.join(@digest_root, rel))
             next if digest.nil?
 
-            { "path" => Pathname(path).relative_path_from(Pathname(@root)).to_s }.merge(digest)
+            { "path" => rel }.merge(digest)
           end
         end
       end

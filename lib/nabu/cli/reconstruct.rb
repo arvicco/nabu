@@ -50,16 +50,18 @@ module Nabu
     long_desc <<~HELP, wrap: false
       Between a full backup and the bare-clone rebuild sits the practical
       strategy: back up only what is expensive or impossible to re-acquire —
-      local/ (the instance), the vectors enrichment, every paced-rail tree,
-      every tree whose last re-sync measured at/past the threshold, and the
-      attic subtrees of everything else — and re-sync the rest from
-      upstream. Prints the set with reasons and sizes, the remainder's
-      summed measured compute, and the restore order. Read-only — except
+      local/ (the instance), the vectors enrichment, every paced-crawl tree
+      and every manual-drop tree (whatever the source's class), every tree
+      whose last re-sync measured at/past the threshold, and the attic
+      subtrees of everything else — and re-sync the rest from upstream.
+      Prints the set with reasons and sizes, the remainder's summed
+      measured compute, and the restore order. Read-only — except
       --export DEST, which materializes the set under DEST at its
-      repo-relative paths (rsync per entry: re-runnable, resumes) and
-      writes DEST/reconstruction-manifest.yml, digesting every carried
-      byte. The restore on the receiving box is one rsync back, proven by
-      `reconstruct check` there.
+      repo-relative paths (rsync -a --delete per entry: re-runnable,
+      resumes, prunes what the live tree dropped; crawl pid files and stop
+      flags stay behind) and writes DEST/reconstruction-manifest.yml,
+      digesting every byte of the COPY. The restore on the receiving box is
+      one rsync back, proven by `reconstruct check` there.
     HELP
     option :threshold, type: :numeric, default: 30,
                        desc: "minutes of last-sync time that put a tree in the set"
@@ -94,7 +96,8 @@ module Nabu
 
       --against MANIFEST verifies against a reference box's manifest
       (schema 1) instead of the census: per-source counts (carried trees
-      must match exactly; resynced trees may drift), the manifest's own
+      must match exactly; resynced trees may drift; a crawl source compares
+      its held count, a module its canonical tree), the manifest's own
       canaries resolved by urn, and the reference census. With --strict,
       only failure-class findings exit 1 (carried mismatch, missing
       source, failing canary, missing home) — never resynced drift.
@@ -128,8 +131,9 @@ module Nabu
     long_desc <<~HELP, wrap: false
       Prints (or writes with --out) the schema-1 reference manifest a second
       box proves its arrival against: the git commit and date, the census,
-      every live public source's transport (carried in the backup set, or
-      resynced), counts and its verify canary, and a content digest of every
+      every wired source's (non-public ones and modules included) transport
+      (carried in the backup set, or resynced), counts, held count for a
+      crawl source, and its verify canary, and a content digest of every
       backup-set path. The manifest is PRIVATE (it names access-gated
       holdings) — write it outside the repo tree. Digesting reads every
       carried byte; --no-trees skips it for an instant manifest.
@@ -183,23 +187,27 @@ module Nabu
         File.exist?(path) ? Nabu::Store.connect(path, readonly: true) : nil
       end
 
-      def build_manifest(config, registry, catalog, set, trees:)
+      # digest_root: where the trees are digested (the export's copy);
+      # nil digests the live tree in place.
+      def build_manifest(config, registry, catalog, set, trees:, digest_root: nil)
         absent = Nabu::Ops::Reconstruction::Verify.absent_layers(
           capabilities: YAML.safe_load_file(CAPABILITIES_PATH),
           homes: Nabu::Ops::Reconstruction::Verify::Homes.from_config(config)
         )
         Nabu::Ops::Reconstruction::Manifest.new(
           registry: registry, catalog: catalog, entry_paths: set.entries.map(&:path),
-          root: Config::PROJECT_ROOT, canonical_dir: config.canonical_dir, trees: trees,
+          root: Config::PROJECT_ROOT, canonical_dir: config.canonical_dir, trees: trees, digest_root: digest_root,
           as_of: Date.today.iso8601, absent_layers: absent,
           commit: Nabu::Shell.run("git", "-C", Config::PROJECT_ROOT, "rev-parse", "HEAD").strip
         ).build
       end
 
       # The owner-fired transport step: materialize the set, then digest
-      # it into the manifest riding beside it (two passes over the carried
-      # bytes — the copy, then the sha record `reconstruct check` proves
-      # arrival against).
+      # THE COPY into the manifest riding beside it (two passes over the
+      # carried bytes — the copy, then the sha record `reconstruct check`
+      # proves arrival against). Digesting the copy, not the live tree,
+      # keeps a writer that moved the live tree after its rsync from
+      # reading as a transport fault on the receiver.
       def export(config, registry, result, dest)
         unless File.exist?(config.catalog_path)
           raise Thor::Error, "reconstruct backupset --export: no catalog at #{config.catalog_path}"
@@ -212,7 +220,7 @@ module Nabu
         end
         say "exported #{total} path(s) to #{dest}; digesting into the manifest (reads every carried byte)…"
         catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
-        manifest = build_manifest(config, registry, catalog, result, trees: true)
+        manifest = build_manifest(config, registry, catalog, result, trees: true, digest_root: dest)
         out = File.join(dest, "reconstruction-manifest.yml")
         Nabu::Ops::Reconstruction::Manifest.write(manifest, out)
         say "reconstruct backupset: wrote #{out} — on the receiving box: restore with one rsync back, " \
