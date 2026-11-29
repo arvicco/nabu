@@ -24,6 +24,14 @@ aes:
   # itself is at corpus v20 — the official TLA Hugging Face datasets are
   # the freshness channel (P28-2's lane); a re-fetch of this snapshot is an
   # owner decision, not a schedule.
+  # THE ORAEC RECORD (2026-11-29): the fetch also clones
+  # github.com/oraec/corpus_raw_data sparse into oraec/ (a declared
+  # materialization — its HEAD joins the identity): the per-text records of
+  # the same extract (README: oraec*.json and the path table "cc-by-sa-4.0",
+  # mapping_oraec_trismegistos.csv "cc0"), joined at parse by text id
+  # (13,026/13,026). Originals gain title/TLA path, bibliography, thesaurus
+  # date and find-spot labels, object type (the object_type facet, kind_map),
+  # material, location, inventory and the Trismegistos number (1,244).
   sync_policy: manual
   # sentence_translation coverage is 98.9% (censused whole at fixture
   # time): -de German sibling documents ride the same parse, aligned on

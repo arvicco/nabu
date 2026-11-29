@@ -60,3 +60,56 @@ files:
     url: https://raw.githubusercontent.com/simondschweitzer/aed-tei/master/files/YSJ3UHIOBJEILCD7KFQIGVOCLY_hiero.xml
     whole: true
     trim:
+  # The ORAEC records of the seven fixture texts and its tables (README "The
+  # ORAEC record fixtures"), retrieved 2026-11-29 from oraec/corpus_raw_data
+  # main at b83a0ee5fae27a40d4c0a2a9a8c9c2973d45e9cd.
+  - path: oraec/README.md
+    url: https://raw.githubusercontent.com/oraec/corpus_raw_data/main/README.md
+    retrieved: '2026-11-29'
+    whole: true
+    trim:
+  - path: oraec/oraec482.json
+    url: https://raw.githubusercontent.com/oraec/corpus_raw_data/main/oraec482.json
+    retrieved: '2026-11-29'
+    whole: true
+    trim:
+  - path: oraec/oraec168.json
+    url: https://raw.githubusercontent.com/oraec/corpus_raw_data/main/oraec168.json
+    retrieved: '2026-11-29'
+    whole: true
+    trim:
+  - path: oraec/oraec8396.json
+    url: https://raw.githubusercontent.com/oraec/corpus_raw_data/main/oraec8396.json
+    retrieved: '2026-11-29'
+    whole: true
+    trim:
+  - path: oraec/oraec8667.json
+    url: https://raw.githubusercontent.com/oraec/corpus_raw_data/main/oraec8667.json
+    retrieved: '2026-11-29'
+    whole: true
+    trim:
+  - path: oraec/oraec5614.json
+    url: https://raw.githubusercontent.com/oraec/corpus_raw_data/main/oraec5614.json
+    retrieved: '2026-11-29'
+    whole: true
+    trim:
+  - path: oraec/oraec12806.json
+    url: https://raw.githubusercontent.com/oraec/corpus_raw_data/main/oraec12806.json
+    retrieved: '2026-11-29'
+    whole: true
+    trim:
+  - path: oraec/oraec2991.json
+    url: https://raw.githubusercontent.com/oraec/corpus_raw_data/main/oraec2991.json
+    retrieved: '2026-11-29'
+    whole: true
+    trim:
+  - path: oraec/oraec_hierarchical_path.tsv
+    url: https://raw.githubusercontent.com/oraec/corpus_raw_data/main/oraec_hierarchical_path.tsv
+    retrieved: '2026-11-29'
+    whole: false
+    trim: the 7 rows of the fixture texts' oraec ids (of 13,026), byte-verbatim CRLF lines
+  - path: oraec/mapping_oraec_trismegistos.csv
+    url: https://raw.githubusercontent.com/oraec/corpus_raw_data/main/mapping_oraec_trismegistos.csv
+    retrieved: '2026-11-29'
+    whole: false
+    trim: the header and the first 3 of 1,244 rows, byte-verbatim (no fixture text carries a TM number upstream)

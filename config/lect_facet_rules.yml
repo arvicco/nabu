@@ -140,6 +140,27 @@ rules:
       "Sahidic Coptic": "cop/sah"
       "Bohairic Coptic": "cop/boh"
 
+  # ── Kyprianos (the Würzburg ritual-texts database): every text and
+  # catalogue manuscript carries upstream's own Coptic dialect label (help
+  # page: Bohairic, Fayumic, Mesokemic, Sahidic, Hermopolitan, Lycopolitan,
+  # Akhmimic; "(non-standard)" appended where the text diverges from the
+  # literary standard), surfaced as the `dialect` facet. The matcher's
+  # parenthetical strip folds "Sahidic (non-standard)" and "Sahidic (?)"
+  # onto Sahidic — non-standard Sahidic is still Sahidic. The mixed values
+  # ("Sahidic with Fayumic features" …) and the dialects with no registry
+  # variety (Fayumic, Akhmimic, Lycopolitan, Hermopolitan) stay honestly
+  # unmatched on the bare cop anchor. Census 2026-11-29, texts: Sahidic 57 +
+  # non-standard 178 + "(?)" 1 = 236 of 355; catalogue manuscripts: Sahidic
+  # 234, Bohairic 11 (documents, the dry parse of the pinned export).
+  - id: kyprianos-dialect
+    tier: certain
+    sources: [kyprianos]
+    code: cop
+    facet: dialect
+    map:
+      "Sahidic": "cop/sah"
+      "Bohairic": "cop/boh"
+
   # ── Owner-ruled 2026-08-09 + P66-1: the Avestan stage split. The adapter
   # derives avestan-stage per page from its verse anchors (the Gathic
   # chapter set Y 28-41, 43-51, 53 = the Gathas + Yasna Haptaŋhāiti — the

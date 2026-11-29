@@ -176,6 +176,67 @@ class AesTest < Minitest::Test
     assert_nil metadata.dig("facets", "findspot"), "unknown is not a place"
   end
 
+  # -- parse: the ORAEC record (oraec/ in the workdir) --------------------------
+
+  def test_the_oraec_record_rides_the_original_metadata
+    metadata = adapter.parse(ref_for(ARCH_URN)).metadata
+    assert_equal "oraec8396", metadata.fetch("oraec_id")
+    assert_equal "pBerlin P 21002 verso (99 E) / pBerlin P 21002 verso (99 E)", metadata.fetch("oraec_title")
+    assert_equal "Archive, Urkunden, Vermerke (Altes Reich)→Abusir〈-Archiv〉→Tafel 99→pBerlin P 21002 verso (99 E)" \
+                 "→pBerlin P 21002 verso (99 E)", metadata.fetch("tla_path")
+    assert_equal [{ "label" => "Djedkare Asosi", "ths" => "KQY2F5SJVBBN7GRO5WUXKG5M6M" }], metadata.fetch("dating"),
+                 "the thesaurus label verbatim — never turned into years here"
+    assert_equal [{ "name" => "Abusir", "ths" => "O5AYJCUXENDODEGUIMCH2YWXWM" }], metadata.fetch("origin")
+    assert_equal ["Schriftrolle"], metadata.fetch("object_types")
+    assert_equal({ "value" => "Schriftrolle" }, metadata.dig("facets", "object_type"))
+    assert_equal ["P 21002 verso"], metadata.fetch("inventory")
+    assert_match(/\APosener-Kriéger, Paule: Hieratic Papyri/, metadata.fetch("bibliography"))
+    assert_equal "OK & FIP", metadata.fetch("date"), "the corpus's own period value stays beside it"
+  end
+
+  def test_two_object_types_join_the_facet_and_fold_in_the_kind_map
+    metadata = adapter.parse(ref_for(TUEB_URN)).metadata
+    assert_equal({ "value" => "rundbogige Stele | Privatmann" }, metadata.dig("facets", "object_type"))
+    map = YAML.safe_load_file(File.expand_path("../../config/kind_map.yml", __dir__)).dig("sources", "aes")
+    assert_equal "object_type", map["facet"]
+    labels = ORIGINAL_URNS.flat_map { |urn| adapter.parse(ref_for(urn)).metadata.fetch("object_types", []) }.uniq
+    refute_empty labels
+    assert_empty labels - map["map"].keys - map["deliberate"].keys, "every fixture object type is folded"
+  end
+
+  def test_oraec_html_entities_decode_at_the_boundary
+    bibliography = adapter.parse(ref_for(SAWLIT_URN)).metadata.fetch("bibliography")
+    assert_includes bibliography, "l'Égypte pharaonique", "&#039; is upstream's apostrophe"
+    refute_match(/&(?:#039|amp|quot);/, bibliography)
+    refute_includes bibliography, "\r", "CRLF folds to LF"
+  end
+
+  def test_the_trismegistos_table_reads_upstreams_rows
+    index = adapter.send(:oraec_index, File.expand_path(workdir))
+    assert_equal({ "oraec2" => "111740", "oraec3" => "48496", "oraec4" => "218348" }, index[:tm])
+    assert_nil adapter.parse(ref_for(ARCH_URN)).metadata["tm_nr"], "no fixture text carries a TM number upstream"
+  end
+
+  def test_the_de_sibling_carries_no_oraec_record
+    metadata = adapter.parse(ref_for("#{TUEB_URN}-de")).metadata
+    assert_nil metadata["oraec_id"]
+  end
+
+  def test_without_the_record_clone_the_metadata_is_the_corpus_alone
+    Dir.mktmpdir("nabu-aes-no-oraec") do |dir|
+      FileUtils.cp_r(File.join(workdir, "files"), dir)
+      aes = Nabu::Adapters::Aes.new
+      ref = aes.discover(dir).find { |r| r.id == TUEB_URN }
+      metadata = aes.parse(ref).metadata
+      assert_nil metadata["oraec_id"]
+      assert_nil metadata.dig("facets", "object_type")
+    end
+  end
+
+  def test_the_record_clone_is_a_declared_materialization
+    assert_equal ["oraec"], Nabu::Adapters::Aes.materialized_paths
+  end
+
   # -- parse: the -de German siblings ------------------------------------------
 
   def test_de_sibling_carries_the_editor_translations_as_aligned_passages
@@ -259,8 +320,11 @@ class AesTest < Minitest::Test
       build_upstream_repo(upstream)
       work = File.join(root, "canonical")
 
+      oraec = File.join(root, "oraec-upstream")
+      build_oraec_repo(oraec)
       aes = adapter
       aes.define_singleton_method(:repo_url) { upstream }
+      aes.define_singleton_method(:oraec_url) { oraec }
       report = aes.fetch(work)
 
       assert_kind_of Nabu::FetchReport, report
@@ -270,6 +334,12 @@ class AesTest < Minitest::Test
       refute File.exist?(File.join(work, "files", "relANNIS")),
              "the ~114 MB relANNIS zips are outside the cone and must not materialize"
       refute_empty aes.discover(work).to_a, "the fetched tree is discoverable"
+      assert File.file?(File.join(work, "oraec", "oraec482.json")), "the ORAEC record clone lands at oraec/"
+      assert File.file?(File.join(work, "oraec", "README.md")), "its README carries the per-file licences"
+      refute File.exist?(File.join(work, "oraec", "collocation")), "the derived counts stay outside its cone"
+      refute File.exist?(File.join(work, "oraec", "mapping_oraec_karnak.tsv")), "no licence stated — not fetched"
+      assert_match(/oraec [0-9a-f]{12}/, report.notes)
+      assert_equal "oraec8396", aes.parse(aes.discover(work).find { |r| r.id == ARCH_URN }).metadata["oraec_id"]
     end
   end
 
@@ -305,6 +375,20 @@ class AesTest < Minitest::Test
     File.write(File.join(upstream, "README.md"),
                "# aes\n\n## licence\nAll files: [CC-BY-SA 4.0](http://creativecommons.org/licenses/by-sa/4.0/)\n")
     File.write(File.join(upstream, "files", "relANNIS", "sawlit.zip"), "outside the cone")
+    commit_all(upstream)
+  end
+
+  # A local ORAEC upstream: the fixture records + tables, plus the
+  # collocation folder and a Karnak mapping the sparse cone must skip.
+  def build_oraec_repo(upstream)
+    FileUtils.mkdir_p(File.join(upstream, "collocation"))
+    Dir.glob(File.join(workdir, "oraec", "*")).each { |path| FileUtils.cp(path, upstream) }
+    File.write(File.join(upstream, "collocation", "1.csv"), "outside the cone")
+    File.write(File.join(upstream, "mapping_oraec_karnak.tsv"), "outside the cone")
+    commit_all(upstream)
+  end
+
+  def commit_all(upstream)
     git = ->(*args) { Nabu::Shell.run("git", "-C", upstream, *args) }
     Nabu::Shell.run("git", "init", "-q", upstream)
     git.call("add", ".")
