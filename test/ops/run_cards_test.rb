@@ -246,6 +246,20 @@ class RunCardsTest < Minitest::Test
     assert_raises(Nabu::Ops::RunCards::Error) { cards.close_dead!(id, result: "again") }
   end
 
+  def test_reconcile_closes_a_died_run_as_finished_at_the_time_its_log_shows
+    @alive[42] = true
+    id = cards.start!(kind: "load", scope: "a", pid: 42, started_by: "owner")
+    done = Time.utc(2026, 11, 20, 11, 30, 0)
+    assert_raises(Nabu::Ops::RunCards::Error) { cards.reconcile!(id, finished_at: done, result: "x") }
+    @alive[42] = false
+    cards.reconcile!(id, finished_at: done, result: "load a done — reconciled from its log")
+    card = cards.find(id)
+    assert_equal ["finished", "finished", 0, done],
+                 [card.state, card.recorded_state, card.exit_status, card.finished_at]
+    assert_equal "load a done — reconciled from its log", card.result
+    assert_raises(Nabu::Ops::RunCards::Error) { cards.reconcile!(id, finished_at: done, result: "again") }
+  end
+
   # -- the never-fail recorder -------------------------------------------------
 
   def test_the_recorder_adopts_a_queued_card_and_queues_follow_ups

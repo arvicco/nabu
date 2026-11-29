@@ -177,6 +177,49 @@ class LongRunsTest < Minitest::Test
     assert_match(/already ended \(died\)/, @out.string)
   end
 
+  def died_load(log_lines, scope: "alpha")
+    @alive[4242] = true
+    id = cards.start!(kind: "load", scope: scope, pid: 4242, started_by: "owner", log: cards.log_path("died"))
+    FileUtils.mkdir_p(File.dirname(cards.log_path("died")))
+    File.write(cards.log_path("died"), "#{log_lines.join("\n")}\n")
+    @alive[4242] = false
+    cards.find(id)
+  end
+
+  def test_reconcile_closes_a_died_load_whose_log_shows_its_last_step_done
+    now = Time.now.utc
+    card = died_load(["#{(now - 120).iso8601} STEP sync --parse-only: sync alpha --parse-only --accept-long",
+                      "  parse+load: alpha — 3 documents",
+                      "#{(now - 90).iso8601} DONE sync --parse-only",
+                      "#{(now - 90).iso8601} STEP index refresh: index refresh alpha --accept-long",
+                      "  index refresh: alpha — indexed 3 passages (1s)",
+                      "#{(now - 60).iso8601} DONE index refresh"])
+    assert_equal :reconciled, control.reconcile!(card)
+    closed = cards.find(card.id)
+    assert_equal ["finished", 0], [closed.state, closed.exit_status]
+    assert_equal (now - 60).to_i, closed.finished_at.to_i
+    assert_match(/\Aload alpha done: sync --parse-only \+ index refresh \(1m00s\) — reconciled from its log on \S+Z /,
+                 closed.result)
+    assert_match(/its last line DONE index refresh at #{Regexp.escape((now - 60).iso8601)}; pid 4242 ended without /,
+                 closed.result)
+    assert_match(/reconciled #{card.id}: finished, exit 0/, @out.string)
+  end
+
+  def test_reconcile_refuses_a_log_that_does_not_end_in_the_last_step_s_done
+    now = Time.now.utc.iso8601
+    partial = died_load(["#{now} STEP sync --parse-only: sync alpha", "#{now} DONE sync --parse-only",
+                         "#{now} STEP index refresh: index refresh alpha"])
+    error = assert_raises(L::Refused) { control.reconcile!(partial) }
+    assert_match(/its log's last line is "STEP index refresh: index refresh alpha", not DONE index refresh/,
+                 error.message)
+    assert_match(%r{bin/nabu runs stop #{partial.id}}, error.message, "the died close stays the answer")
+    assert_equal "died", cards.find(partial.id).state
+
+    @alive[Process.pid] = true
+    live = cards.start!(kind: "load", scope: "alpha", pid: Process.pid, started_by: "owner")
+    assert_raises(L::Refused) { control.reconcile!(cards.find(live)) }
+  end
+
   def test_stop_of_a_live_load_reads_stopping_and_interrupts_its_process_group
     @alive[555] = true
     id = cards.start!(kind: "load", scope: "alpha", pid: 555, started_by: "owner")
@@ -329,6 +372,56 @@ class LongRunsTest < Minitest::Test
     assert_equal "load alpha stopped on request during sync --parse-only (0.0s)", card.finished[:result]
   end
 
+  # A stand-in for the `bin/nabu` steps that keeps the REAL streaming path:
+  # Shell.stream over a ruby subprocess printing the steps' own kind of
+  # line (non-ASCII, as the live refresh's is), exiting +failing+'s status
+  # at that step.
+  def stand_in_streamer(failing: {})
+    lambda do |*argv, &block|
+      label = argv[1] == "sync" ? "parse+load" : "index refresh"
+      script = "puts %(#{label}: alpha — indexed 3 passages (1s)); exit #{failing.fetch(argv[1], 0)}"
+      Nabu::Shell.stream(RbConfig.ruby, "-e", script, &block)
+    end
+  end
+
+  class Guarded
+    attr_reader :ended
+
+    def check = nil
+    def passages = nil
+    def passages_reason(_processed) = nil
+    def finish!(**fields) = @ended = fields
+  end
+
+  def test_a_load_over_really_streamed_non_ascii_output_ends_with_its_result_line
+    run, _calls, card = load_run(streamer: stand_in_streamer)
+    assert_equal 0, run.run!
+    assert_equal ["finished", 0], card.finished.values_at(:state, :exit_status)
+    assert_equal "load alpha done: sync --parse-only + index refresh — last: index refresh: alpha — indexed 3 " \
+                 "passages (1s) (0.0s)", card.finished[:result]
+    assert_equal Encoding::UTF_8, card.finished[:result].encoding
+    assert card.finished[:result].valid_encoding?
+  end
+
+  def test_an_unexpected_error_in_a_step_still_closes_the_card_and_the_approval_entry
+    guard = Guarded.new
+    streamer = ->(*_argv, &_block) { raise IOError, "closed stream" }
+    run = L::LoadRun.new(slug: "alpha", deferred: true, card: card = Recorded.new, out: @out, streamer: streamer,
+                         clock: -> { 0.0 }, now: -> { Time.utc(2026, 11, 29) }, guard: guard, monitor: ->(_) {})
+    assert_raises(IOError) { run.run! }
+    assert_equal ["finished", 1,
+                  "load alpha did NOT complete during sync --parse-only (IOError: closed stream) (0.0s)"],
+                 card.finished.values_at(:state, :exit_status, :result)
+    assert_equal({ ending: "finished", passages: nil }, guard.ended)
+    assert_match(/^2026-11-29T00:00:00Z END load alpha did NOT complete/, @out.string)
+
+    streamer = ->(*_argv, &_block) { raise Interrupt }
+    run, _calls, card = load_run(streamer: streamer)
+    assert_raises(Interrupt) { run.run! }
+    assert_equal ["stopped", 130, "load alpha interrupted during sync --parse-only (Interrupt) (0.0s)"],
+                 card.finished.values_at(:state, :exit_status, :result)
+  end
+
   # -- the load price ------------------------------------------------------------
 
   def test_the_load_price_reads_the_sync_forecasts_ledger_rows
@@ -338,6 +431,37 @@ class LongRunsTest < Minitest::Test
     assert price.priced?
     refute L.load_price(nil, slug: "alpha").priced?
     refute L.load_price(ledger, slug: "beta").priced?, "another source's rows never price this one"
+  ensure
+    ledger&.disconnect
+  end
+
+  def ledger_with_load(seconds:, rows:)
+    ledger = Nabu::Store::Ledger.open!(File.join(@tmp, "history.sqlite3"))
+    Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "alpha", stage: "load", seconds: seconds, rows: rows)
+    ledger
+  end
+
+  def test_a_crawl_s_load_price_scales_the_last_run_by_the_payloads_the_crawl_added
+    ledger = ledger_with_load(seconds: 420, rows: 869)
+    price = L.load_price(ledger, slug: "alpha", added: 1982)
+    assert_in_delta 420 * 2851 / 869.0, price.seconds, 0.001
+    assert_equal "ledger: load ~22m58s (last run 7m over 869 rows; scaled for 2,851: those + the 1,982 " \
+                 "payload(s) the crawl added)", price.note
+
+    unscaled = L.load_price(ledger, slug: "alpha")
+    assert_in_delta 420.0, unscaled.seconds, 0.001
+    assert_equal "ledger: load ~7m (last run 7m over 869 rows; not scaled: what was fetched since is not " \
+                 "counted here)", unscaled.note
+  ensure
+    ledger&.disconnect
+  end
+
+  def test_a_load_price_without_a_recorded_row_count_says_it_is_not_scaled
+    ledger = ledger_with_load(seconds: 420, rows: nil)
+    price = L.load_price(ledger, slug: "alpha", added: 1982)
+    assert_in_delta 420.0, price.seconds, 0.001
+    assert_equal "ledger: load ~7m (last run 7m; not scaled: the last run recorded no row count)", price.note
+    refute L.load_price(ledger, slug: "beta", added: 5).priced?, "no ledger row stays unpriced, scaled or not"
   ensure
     ledger&.disconnect
   end
@@ -744,6 +868,45 @@ class LongRunsTest < Minitest::Test
     assert_equal :held, follow_up.run!(id)
     assert_match(/\Aheld: a rebuild is running/, cards.find(id).note)
     assert_empty @loaded
+  end
+
+  # The crawl's own load as it runs live: the default load runner (the real
+  # LoadRun) over the REAL streamed output, only the command stood in.
+  def real_follow_up(**seams)
+    L::CrawlFollowUp.new(cards: cards, slug: "alpha", deferred: true, started_by: "owner", approval_id: nil,
+                         out: @out, signals: [], **seams)
+  end
+
+  def test_a_crawl_s_own_load_closes_its_card_on_success_and_on_a_failing_step
+    parent = ENV.fetch(L::PARENT_ENV, nil)
+    id = queued_load
+    assert_equal :loaded, real_follow_up(streamer: stand_in_streamer).run!(id)
+    card = cards.find(id)
+    assert_equal ["finished", 0], [card.state, card.exit_status]
+    assert_match(/\Aload alpha done: sync --parse-only \+ index refresh — last: index refresh: alpha — indexed 3 /,
+                 card.result)
+    refute_nil card.finished_at
+    assert_match(/DONE index refresh\n.*END load alpha done/, File.read(cards.log_path(id)))
+    assert_match(/LOADED alpha \(run card #{id}\): exit 0 — load alpha done/, @out.string)
+
+    failing = queued_load
+    real_follow_up(streamer: stand_in_streamer(failing: { "index" => 2 })).run!(failing)
+    card = cards.find(failing)
+    assert_equal ["finished", 2], [card.state, card.exit_status]
+    assert_match(/\Aload alpha failed at index refresh \(exit 2\): index refresh: alpha — indexed 3 passages/,
+                 card.result)
+  ensure
+    ENV[L::PARENT_ENV] = parent
+  end
+
+  def test_a_crawl_s_own_load_is_priced_for_what_the_crawl_added
+    ledger = ledger_with_load(seconds: 420, rows: 869)
+    id = queued_load
+    real_follow_up(load_runner: ->(card:, **) { card.finish!(state: "finished", exit_status: 0, result: "ok") && 0 },
+                   ledger: -> { ledger }, added: 1982).run!(id)
+    card = cards.find(id)
+    assert_in_delta 420 * 2851 / 869.0, card.price_seconds, 0.001
+    assert_match(/scaled for 2,851: those \+ the 1,982 payload\(s\) the crawl added/, card.price_note)
   end
 
   def test_an_unapproved_crawl_leaves_the_queued_card_exactly_as_before

@@ -345,6 +345,27 @@ class RunsCommandTest < Minitest::Test
     end
   end
 
+  def test_runs_reconcile_closes_a_died_load_its_log_shows_complete
+    with_cards_env do |config, cards|
+      with_source(config, policy: "inline")
+      log = cards.log_path("load-corpus")
+      id = cards.start!(kind: "load", scope: "corpus", pid: reaped_pid, started_by: "owner", log: log)
+      stamp = Time.now.utc.iso8601
+      File.write(log, "#{stamp} STEP sync --parse-only: sync corpus --parse-only --accept-long\n  " \
+                      "parse+load: corpus — 2 documents\n#{stamp} DONE sync --parse-only\n")
+
+      out, err, status = with_config(config) { run_cli(["runs", "reconcile", id]) }
+      assert_nil status, err
+      assert_match(/reconciled #{id}: finished, exit 0 — load corpus done: sync --parse-only/, out)
+      closed = cards.find(id)
+      assert_equal %w[finished finished], [closed.state, closed.recorded_state]
+
+      _out, err, status = with_config(config) { run_cli(["runs", "reconcile", id]) }
+      assert_equal 1, status
+      assert_match(/runs reconcile refused — run card #{id} reads finished/, err)
+    end
+  end
+
   def test_runs_start_refuses_a_card_that_is_not_queued
     with_cards_env do |config, cards|
       with_source(config)

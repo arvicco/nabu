@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "English"
 require "time"
 
 require_relative "../errors"
@@ -104,16 +105,33 @@ module Nabu
       # stages (IndexPreflight.plan — the stages an inline sync or the
       # deferred refresh runs). No load row = unpriced, said plainly. A
       # forecast fts shadow build is the refresh's own preflight's to price.
-      def self.load_price(ledger, slug:)
-        load = Nabu::Eta.for(ledger, kind: "sync", scope: slug, stage: "load")
-        return Price.new(seconds: nil, note: "unpriced — the ledger holds no load timing for #{slug}") unless load.real?
+      #
+      # +added+: the payloads a crawl added since (its SUMMARY's +N held).
+      # With it and the last run's recorded document count, the load
+      # stage scales to that count plus +added+ (Eta's drift scaling —
+      # the last run's time over rows that have grown); the note says it
+      # is scaled and from what, or why it is not.
+      def self.load_price(ledger, slug:, added: nil)
+        basis = Nabu::Eta.for(ledger, kind: "sync", scope: slug, stage: "load")
+        return Price.new(seconds: nil, note: "unpriced — the ledger holds no load timing for #{slug}") unless
+          basis.real?
 
+        rows = basis.basis_rows&.positive? && added ? basis.basis_rows + added : nil
+        load = rows ? Nabu::Eta.for(ledger, kind: "sync", scope: slug, stage: "load", rows: rows) : basis
         plan = Nabu::IndexPreflight.plan(ledger, slug: slug)
         index = plan.total.to_f
-        note = "ledger: load #{load.render}"
+        note = "ledger: load #{load.render.delete_suffix(')')}#{scale_note(load, added)})"
         note += " + index ~#{Nabu::Eta.format_seconds(index)} (#{plan.stages.size} stage(s))" if index.positive?
         Price.new(seconds: load.seconds + index, note: note)
       end
+
+      def self.scale_note(load, added)
+        return "; not scaled: the last run recorded no row count" unless load.basis_rows&.positive?
+        return "; not scaled: what was fetched since is not counted here" unless load.scaled_rows
+
+        ": those + the #{Nabu::Eta.commas(added)} payload(s) the crawl added"
+      end
+      private_class_method :scale_note
 
       # A command kind's price from the ledger, by the reader its command
       # already uses: embed — the latest encode stage scaled to +owed+
@@ -302,22 +320,46 @@ module Nabu
         end
 
         # The exit status: 0 done (or stopped at its limit), 130 stopped,
-        # the failing step's otherwise.
+        # the failing step's otherwise. The card (and an approval's entry)
+        # closes on EVERY way out: an error no step outcome names — or an
+        # interrupt outside a step's subprocess — still writes the END
+        # line and the finish (stopped 130 for an interrupt, finished 1
+        # otherwise), then propagates.
         def run!
           started = @clock.call
           watcher = @guard && @monitor.call(self)
           state, exit_status, detail = drive
-          elapsed = format_duration(@clock.call - started)
+          close(state, exit_status, detail, started)
+        ensure
+          watcher&.kill
+          if !@closed && $ERROR_INFO
+            state, exit_status, detail = escaped($ERROR_INFO)
+            close(state, exit_status, detail, started)
+          end
+        end
+
+        private
+
+        def close(state, exit_status, detail, started)
+          @closed = true
+          elapsed = format_duration(@clock.call - started.to_f)
           result = "#{@kind} #{@scope} #{detail} (#{elapsed})"
           line("END #{result}")
           @guard&.finish!(ending: state, passages: @processed)
           @card.finish!(state: state, exit_status: exit_status, result: result)
           exit_status
-        ensure
-          watcher&.kill
         end
 
-        private
+        def escaped(error)
+          where = @label ? " during #{@label}" : ""
+          return ["stopped", 130, "interrupted#{where} (#{error.class})"] if error.is_a?(SignalException)
+
+          ["finished", 1, "did NOT complete#{where} (#{error.class}: #{utf8(error.message).lines.first&.chomp})"]
+        end
+
+        # A streamed line as text: Shell.stream yields the pipe's raw
+        # chunks (BINARY), which no UTF-8 literal may be joined to.
+        def utf8(text) = text.to_s.dup.force_encoding(Encoding::UTF_8).scrub("�")
 
         def drive
           steps.each do |label, argv|
@@ -338,6 +380,7 @@ module Nabu
         # nil when the step succeeded; the run's [state, exit, detail] otherwise.
         def step(label, argv)
           line("STEP #{label}: #{argv.drop(1).join(' ')}")
+          @label = label
           @last = nil
           @streamer.call(*argv) do |text|
             @out.print("  #{text}")
@@ -345,18 +388,20 @@ module Nabu
             @card.beat!
             check_limit!
           end
+          @label = nil
           line("DONE #{label}")
           nil
         rescue Nabu::Shell::Error => e
+          @label = nil
           return ["stopped", 0, "stopped at its limit during #{label} — #{@limit}"] if @limit
           return ["stopped", 130, "stopped on request during #{label}"] if @stop
 
           ["finished", e.status || 1,
-           "failed at #{label} (exit #{e.status || '?'}): #{@last || e.message.lines.first&.chomp}"]
+           "failed at #{label} (exit #{e.status || '?'}): #{@last || utf8(e.message).lines.first&.chomp}"]
         end
 
         def take(text)
-          stripped = text.strip
+          stripped = utf8(text).strip
           return if stripped.empty?
 
           @last = stripped
@@ -397,8 +442,14 @@ module Nabu
       # crawl's card stays queued exactly as before. The load runs with
       # the crawl's starter on its card and needs no approval of its own:
       # the ruling grants it.
+      #
+      # +added+: the payloads the crawl added (its SUMMARY's +N held) — the
+      # load's price scales by it (LongRuns.load_price). +streamer+ and
+      # +signals+ are the default load's seams (the suite runs the real
+      # LoadRun over a stand-in command and traps no signal).
       class CrawlFollowUp
-        def initialize(cards:, slug:, deferred:, started_by:, approval_id:, out:, ledger: -> {}, load_runner: nil)
+        def initialize(cards:, slug:, deferred:, started_by:, approval_id:, out:, ledger: -> {}, load_runner: nil,
+                       added: nil, streamer: Nabu::Shell.method(:stream), signals: %w[TERM INT])
           @cards = cards
           @slug = slug
           @deferred = deferred
@@ -407,6 +458,9 @@ module Nabu
           @out = out
           @ledger = ledger
           @load_runner = load_runner || method(:default_load)
+          @added = added
+          @streamer = streamer
+          @signals = signals
         end
 
         def approved? = @started_by == "owner" || !@approval_id.nil?
@@ -467,15 +521,15 @@ module Nabu
 
         def load_price
           ledger = @ledger.call
-          LongRuns.load_price(ledger, slug: @slug)
+          LongRuns.load_price(ledger, slug: @slug, added: @added)
         ensure
           ledger&.disconnect
         end
 
         def default_load(slug:, deferred:, card:, out:)
           ENV[PARENT_ENV] = card.id
-          run = LoadRun.new(slug: slug, deferred: deferred, card: card, out: out)
-          %w[TERM INT].each { |signal| trap(signal) { run.request_stop! } }
+          run = LoadRun.new(slug: slug, deferred: deferred, card: card, out: out, streamer: @streamer)
+          @signals.each { |signal| trap(signal) { run.request_stop! } }
           run.run!
         end
 
@@ -604,7 +658,67 @@ module Nabu
           end
         end
 
+        # A run log's stamped line (StepRun#line): its time and its text.
+        STAMPED = /\A(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) ((?:STEP|DONE|END|LIMIT|REFUSED)\b.*)\z/
+
+        # `nabu runs reconcile ID`: a card that reads died (recorded running
+        # or stopping) of a run this runner steps (load, or a command
+        # kind) whose log's last stamped line is the DONE of its last step
+        # — it completed and died before its finish write — closes
+        # finished, exit 0, at that DONE's time, its result line saying it
+        # was reconciled from the log and when. Anything else is refused
+        # (`runs stop ID` still closes a died card as died). An approval
+        # entry the run left open is the approvals' own to settle (a dead
+        # pid is charged conservatively there).
+        def reconcile!(card)
+          unless card.state == "died" && !RunCards::ENDED_STATES.include?(card.recorded_state)
+            raise Refused, "run card #{card.id} reads #{card.state} — only a died card is reconciled from its log"
+          end
+
+          labels = step_labels(card)
+          first, last = stamped_ends(card)
+          unless last && last[1] == "DONE #{labels.last}"
+            seen = last ? "its log's last line is #{last[1].inspect}" : "its log holds no step line"
+            raise Refused, "run card #{card.id}: #{seen}, not DONE #{labels.last} — it is not shown complete; " \
+                           "close it as died with: bin/nabu runs stop #{card.id}"
+          end
+
+          done_at = last[0]
+          result = "#{card.kind} #{card.scope} done: #{labels.join(' + ')} " \
+                   "(#{format_duration(done_at - first[0])}) — reconciled from its log on " \
+                   "#{Time.now.utc.iso8601} (its last line DONE #{labels.last} at #{done_at.iso8601}; pid " \
+                   "#{card.pid} ended without its finish write)"
+          @cards.reconcile!(card.id, finished_at: done_at, result: result)
+          @out.puts("reconciled #{card.id}: finished, exit 0 — #{result}")
+          :reconciled
+        end
+
         private
+
+        def step_labels(card)
+          case card.kind
+          when "load"
+            entry = @registry[card.scope] or raise Refused, "unknown source: #{card.scope}"
+            LoadRun.steps_for(card.scope, entry.index_deferred?).map(&:first)
+          when *COMMAND_KINDS then LongRuns.command_steps(card.kind, card.scope).map(&:first)
+          else raise Refused, "a #{card.kind} card is not one this runner's steps log — close it with runs stop"
+          end
+        end
+
+        # The log's first and last stamped lines, [time, text] each.
+        def stamped_ends(card)
+          raise Refused, "run card #{card.id} names no readable log" unless card.log && File.file?(card.log)
+
+          first = last = nil
+          File.foreach(card.log, mode: "rb") do |raw|
+            match = STAMPED.match(raw.dup.force_encoding(Encoding::UTF_8).scrub("�").chomp)
+            next unless match
+
+            last = [Time.iso8601(match[1]).utc, match[2]]
+            first ||= last
+          end
+          [first, last]
+        end
 
         # The run's scope, checked: a registered source (crawl, load), the
         # corpus (embed, maintain), a silver-lemma language (lemma — its
