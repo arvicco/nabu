@@ -97,11 +97,13 @@ module Nabu
       offered = offered_files
       held = self.class.read_state(@dir)["files"] || {}
       unless required_offered_complete?(offered)
-        # A held shelf with an empty (or optional-only) drop is simply up to
-        # date; anything else is the awaiting state, and the card is the message.
-        return no_op_result if !held.empty? && offered.none? { |f, _| f.required }
-
-        raise AwaitingAcquisition, @spec.instruction_card(drop_dir: @drop_dir)
+        # A held shelf with an empty drop is simply up to date, and one with
+        # an optional-only drop ingests those files beside the held ones;
+        # anything else is the awaiting state, and the card is the message.
+        if held.empty? || offered.any? { |f, _| f.required }
+          raise AwaitingAcquisition, @spec.instruction_card(drop_dir: @drop_dir)
+        end
+        return no_op_result if offered.empty?
       end
 
       validate!(offered)
