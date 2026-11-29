@@ -1,0 +1,25 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Three whole zip members of AshLI.zip (Zenodo record 3634973, sha256
+# 993982df1dcea784b1a6179f0faecd41a0a8e61925d9899cea30ebd0fff8fe2a),
+# extracted byte-for-byte uncut on 2026-11-29. A raw GET of the url returns
+# the whole zip, not the member, so the entries are whole: false — fetched
+# for URL-liveness only, never byte-compared (the EDR precedent). The
+# dot-named AppleDouble specimen (README) is outside the sentinel's listing.
+source: ashli
+adapter_test:
+retrieved: '2026-11-29'
+files:
+- path: AshLI/AN_1836_p_127_191.xml
+  url: https://zenodo.org/api/records/3634973/files/AshLI.zip/content
+  whole: false
+  trim: whole zip member AshLI/AN_1836_p_127_191.xml (a funerary stele from Rome), kept byte-for-byte uncut
+- path: AshLI/AN_1872_1489.xml
+  url: https://zenodo.org/api/records/3634973/files/AshLI.zip/content
+  whole: false
+  trim: whole zip member AshLI/AN_1872_1489.xml (the AD 123 brickstamp), kept byte-for-byte uncut
+- path: AshLI/AN_1960_1118.xml
+  url: https://zenodo.org/api/records/3634973/files/AshLI.zip/content
+  whole: false
+  trim: whole zip member AshLI/AN_1960_1118.xml (samian dish, origin + findspot), kept byte-for-byte uncut
