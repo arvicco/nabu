@@ -1,0 +1,24 @@
+icepahc:   # 02-sources row 468
+  adapter: Nabu::Adapters::Icepahc
+  adopted: "2026-11-29"
+  axes: [germanic]
+  wired: false   # adapter built; first real sync pending. EXPECT (dry parse of the
+                 # pinned zip, 2026-11-29): 61 documents / 73,029 passages, 0
+                 # errored, 122 skipped by rule (61 tagged/ + 61 txt/), 0
+                 # unrecognized; 17 ID-less trees recorded as document metadata.
+                 # Eyeball nabu show urn:nabu:icepahc:1150.firstgrammar.sci-lin:1
+                 # (the First Grammatical Treatise's opening), probe nabu search
+                 # with "Drauma-Finni" (finnbogi), then flip.
+  # IcePaHC — the Icelandic Parsed Historical Corpus (Wallenberg, Ingason,
+  # Sigurðsson, Rögnvaldsson; release 2024.03): 61 Icelandic texts 1150–2008,
+  # ~1.0M words, hand-parsed in the Penn historical-corpora scheme with gold
+  # fused lemmas. penn-psd family, :icepahc profile. One document per psd
+  # text (urn = the file stem), one passage per tree; the info/ record and
+  # the file name (year, genre code) mined onto each document. ALT-EDITION
+  # of the UD conversion held inside `ud` (icelandic-icepahc): two editions,
+  # never a dedupe (conventions §3) — the passage annotation "id" equals
+  # the UD files' "# X_ID". CC BY 4.0 or later (release README, verbatim in
+  # the adapter's manifest; cc-by-4.0.txt in the zip) → attribution. ONE
+  # release zip, sha256-pinned (ZipFetch, the josephus-latin mold); a new
+  # YYYY.MM release is an owner re-pin → manual.
+  sync_policy: manual

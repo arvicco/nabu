@@ -232,6 +232,23 @@ class LectDatesTest < Minitest::Test
     end
   end
 
+  # IcePaHC's posture (config/postures/icepahc.yml): bare isl, one-year
+  # file-name dates, staged by the registry's isl bands — and the three 1350
+  # texts on the old/mid seam stay bare (containment in exactly one band).
+  def test_icepahc_years_stage_onto_the_isl_bands_and_the_seam_stays_bare
+    with_seeded_catalog do |catalog|
+      seed_source(catalog, "icepahc")
+      { "old" => 1150, "seam" => 1350, "mid" => 1480, "mod" => 2008 }.each do |tag, year|
+        seed_document(catalog, slug: "icepahc", urn: "urn:t:icepahc:#{tag}", language: "isl",
+                               not_before: year, not_after: year)
+      end
+      report = dates.census(catalog: catalog, source: "icepahc")
+      assert_equal [%w[urn:t:icepahc:mid isl:mid], %w[urn:t:icepahc:mod isl:mod], %w[urn:t:icepahc:old isl:old]],
+                   report.candidates.map { |c| [c.urn, c.lect_id] }.sort
+      assert_equal 1, report.skipped.values.sum, "the 1350 text sits on the old/mid seam"
+    end
+  end
+
   # The papyri egy~latn shape: Demotic held as Latin transliteration, dated
   # inside egy:dem's band — the stage gains the surface the override states.
   def test_the_papyri_demotic_surface_survives_date_banding

@@ -867,6 +867,12 @@ sources:
       #                         Lithuanian · Prague · Lublin · Lvov · Vilna · Holland · Northern
       #                         Germany · "halb-deytshish"; 22 texts — 17 of them places)
       genre: genre            # Prose 44 · Verse 12 · Vernacular 4 · Letter 3 (kind_map folds)
+  icepahc:                    # census 2026-11-29 (dry parse of release 2024.03): 61 texts
+    fields: #                   genre_code = the file name's code on ALL (nar-sag 20 · nar-fic 15 ·
+      genre_code: genre_code  # nar-rel 4 · rel-ser 4 · rel-sag 3 · rel-bib 3 · rel-oth 3 ·
+      #                         bio-tra 2 · bio-aut 2 · bio-oth · nar-his · law-law · sci-lin ·
+      #                         sci-nat; kind_map folds); genre = the info record's free text, 60
+      genre: genre            # of 61 (Narrative-Saga 18 · Fiction 13 · …), verbatim
   pcmep:                      # every file name's period band, verbatim (M1a · M1b · M2a · M2b ·
     fields: #                   M3 — the site's table; counts land with the first sync)
       period: period

@@ -275,6 +275,8 @@ module Nabu
           #                            the imprint pubPlace / origPlace / sending place verbatim
           "hr-wikisource" => :era_band_key,
           "hrcak-marulana" => :structured, # the record's datacite Issued year (class edition)
+          "icepahc" => :structured, # the file-name year, the corpus's own dating of each text (one-
+          #                           year envelope; the info record's Date prose rides date_record)
           "iedc" => :iso_prefix_key,
           "ig-cyprus" => :structured, # IG XV 1,1: origDate prose, unsigned BCE years and
           #                             centuries (the syllabary's era); place = origPlace
