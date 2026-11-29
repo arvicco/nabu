@@ -698,12 +698,14 @@ On this box run them as `bundle exec rake …` (§2).
 
 ### 8c. What is running — `nabu runs`
 
-Long runs keep a run card under `local/runs/` (architecture §20): today the
-trickle crawls and both rebuild flavours.
+Long runs keep a run card under `local/runs/` (architecture §20): the
+trickle crawls, the loads, both rebuild flavours.
 
 | Command | What / when | Notes |
 |---|---|---|
-| `bin/nabu runs` / `bin/nabu runs show ID` / `--json` | Every run card, live first, then the 20 most recent ended ones (`--all`: every one): state, kind, scope, pid, start and age (live) or duration and exit status (ended), who started it, the card id. `show ID` (an id or a unique prefix) prints one card in full: timestamps, heartbeat, the price announced at start, log path, result line. Reach for it before starting anything long, and whenever a run's fate is in question. | Read-only and quasi-instant: the cards plus a pid probe each. A card still `running` whose process is gone reads `died`; one whose declared heartbeat has gone silent for 5 intervals reads `stalled`. `runs close-stale` is the separate ledger remedy (§11). |
+| `bin/nabu runs` / `bin/nabu runs show ID` / `--json` | Every run card, live first, then the queued ones, then the 20 most recent ended ones (`--all`: every one): state, kind, scope, pid, start and age (live) or duration and exit status (ended), who started it, the card id. A live trickle with no card (started by older code) gets its own line. `show ID` (an id or a unique prefix) prints one card in full: timestamps, heartbeat, the price announced at start, log path, result line. Reach for it before starting anything long, and whenever a run's fate is in question. | Read-only and quasi-instant: the cards plus a pid probe each. A card still `running` whose process is gone reads `died`; one whose declared heartbeat has gone silent for 5 intervals reads `stalled`; one past 2× its announced price reads `overrun`. `runs close-stale` is the separate ledger remedy (§11). |
+| `bin/nabu runs start crawl SLUG` / `start load SLUG` / `start ID` | Detach a long run from the terminal: `crawl` is the trickle (same as `rake "trickle:start[SLUG]"`); `load` runs `sync SLUG --parse-only`, then `index refresh SLUG` when the source's index policy is deferred, priced at start from the ledger; `ID` starts a queued card — the load a crawl queues when it ends having added payloads. | Owner-started only: refuses with `NABU_RUN_BY=loop`. Asks the overlap table first (a load refuses beside a live rebuild). The load's log sits beside its card in `local/runs/`. A crawl never starts its load by itself. |
+| `bin/nabu runs stop ID` | Stop a live crawl (its stop flag) or load (SIGINT to its process group — the step in flight is interrupted; re-run to resume); cancel a queued card; close a card that reads `died`. | `--wait SECONDS` (crawl default 90, load 30). Other kinds are stopped where they run. |
 
 ---
 

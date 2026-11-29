@@ -2,7 +2,6 @@
 
 require "English"
 require "fileutils"
-require "rbconfig"
 require "time"
 
 require_relative "../errors"
@@ -12,6 +11,7 @@ require_relative "../paced_crawl"
 require_relative "../process_probe"
 require_relative "run_cards"
 require_relative "run_admission"
+require_relative "detached_spawn"
 
 module Nabu
   module Ops
@@ -43,7 +43,10 @@ module Nabu
     # (`bin/nabu sync <slug> --parse-only` while a trickle runs: it holds
     # the source's FetchLock for its whole life, so a fetching sync of the
     # same source fails fast instead of doubling the request rate against
-    # upstream's robots rule, while --parse-only never takes that lock).
+    # upstream's robots rule, while --parse-only never takes that lock). A
+    # carded run that ends having added payloads writes a QUEUED load card
+    # for the source (Ops::LongRuns starts it on the owner's word; the
+    # crawl never does).
     #
     # The loop READS its state; nothing in it is loop-controlled. All of it
     # lives in local/trickle/ (inside the gitignored instance folder,
@@ -157,24 +160,12 @@ module Nabu
         exit 1
       end
 
-      # Detach the runner: a FRESH ruby (spawn), not a fork of the rake
-      # process — a forked macOS process inherits whatever the parent
-      # initialized (rake, bundler, any native extension's runtime) and
-      # fork-safety there is not ours to vouch for; spawn starts clean,
-      # returns the pid at once (setsid keeps it, so the pidfile is right
-      # from the first instant) and lets the parent report and exit. The
-      # child calls setsid itself, so it survives the starting terminal or
-      # agent session; Process.detach reaps it should the parent outlive it.
-      # stdout/stderr append to the log, so a crash's backtrace lands there.
-      # (Nabu::Shell captures and waits — the one thing a detach must not do.)
+      # Detach the runner through the one long-run spawn (Ops::DetachedSpawn:
+      # a fresh ruby, its output appended to the log; setsid keeps the pid,
+      # so the pidfile is right from the first instant).
       def self.spawn_runner(slug:, log:)
-        lib = File.expand_path("../..", __dir__)
         script = "require 'nabu'; require 'nabu/ops/trickle'; Nabu::Ops::Trickle.child_main(ARGV.fetch(0))"
-        pid = Process.spawn(RbConfig.ruby, "-I", lib, "-e", script, slug,
-                            chdir: File.expand_path("..", lib), in: File::NULL,
-                            out: [log, "a"], err: [log, "a"])
-        Process.detach(pid)
-        pid
+        DetachedSpawn.spawn(script: script, args: [slug], log: log)
       end
 
       # The in-process loop body: everything the daemon does, minus the
@@ -393,6 +384,7 @@ module Nabu
           elapsed = @clock.call - started
           summary = "SUMMARY #{@slug}: #{@slices} slice(s), #{format('%+d', added)} held, held #{held}, remaining " \
                     "#{remaining}, #{format_duration(elapsed)} — #{reason}"
+          queue_load!(added)
           line("STOP #{@slug}: #{reason}")
           line(summary)
           @card&.finish!(state: reason == "stop requested" ? "stopped" : "finished",
@@ -401,6 +393,18 @@ module Nabu
                       stop_reason: reason, elapsed: elapsed)
         ensure
           cleanup!
+        end
+
+        # The crawl → load follow-up, queue-only: a carded crawl that added
+        # payloads writes a QUEUED load card for its source (one per
+        # source — a standing one is reused) and names it in the log. It
+        # never starts the load: that stays the owner's `nabu runs start`.
+        def queue_load!(added)
+          return if @card.nil? || !added.positive?
+
+          id = @card.queue!(kind: "load", scope: @slug,
+                            queued_by: "crawl run #{@card.id}: #{format('%+d', added)} held")
+          line("QUEUED load of #{@slug} (run card #{id}) — start it with: bin/nabu runs start #{id}") if id
         end
 
         # The summary's numbers from a fresh OFFLINE diagnosis (a fatal

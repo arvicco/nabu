@@ -3271,7 +3271,18 @@ pidfile and consumes the flag. `trickle:status` reads every entry (RUNNING /
 finished / DIED — a dead pid without a SUMMARY line), its held/remaining
 counted from disk by the lanes' offline diagnosis, never the log. The runner only
 crawls: it never loads, never syncs, never touches db/; the loop reads the
-log and the crawl ledger and controls nothing in it.
+log and the crawl ledger and controls nothing in it. A crawl that ends —
+however it ends — having added payloads writes a QUEUED `load` run card for
+its source (§20; one per source, a standing one reused) and logs a
+`QUEUED` line naming it before STOP/SUMMARY; it never starts the load.
+`trickle:start` and `trickle:stop` are thin aliases of the long-run control
+surface's crawl kind (`Nabu::Ops::LongRuns`, `nabu runs start crawl SLUG`,
+§20): the same checks, files and messages, and the rake path asks no
+starter rule. The detach itself is `Nabu::Ops::DetachedSpawn`, the one
+spawn every long run uses. The on-disk state under `local/trickle/` keeps
+its names and formats, so a runner started by older code (one with no run
+card) is still read by `trickle:status`, stopped by `trickle:stop` and
+named by `nabu runs` on a line of its own.
 
 ## 20. Run cards and the overlap table
 
@@ -3329,10 +3340,54 @@ none declared, since a corpus stage can be silent for hours). A refused
 rebuild writes no card.
 
 **`nabu runs`** (`lib/nabu/cli/runs.rb`) lists the cards — live first, then
-the 20 most recent ended ones (`--all` for every one) — with state, kind,
-scope, pid, start time and age or duration and exit status, starter, id;
+the queued ones in their own group, then the 20 most recent ended ones
+(`--all` for every one) — with state, kind, scope, pid, start time and age
+or duration and exit status, starter, id; a live trickle with no card (one
+started by older code: its pidfile, no card) is named on its own line;
 `nabu runs show ID` (an id or a unique prefix) prints one card in full;
 `--json` on both. It reads the cards and probes each pid, nothing more.
+
+**The long-run control surface** (`Nabu::Ops::LongRuns`,
+`lib/nabu/ops/long_runs.rb`): ONE detached runner for the runs that outlive
+a session, each spawned through `Ops::DetachedSpawn` (a fresh ruby, output
+appended to the run's log, the child calling `setsid` so its pid is its
+process group) and tracked by its card. `nabu runs start KIND SCOPE` starts:
+
+- `crawl SLUG` — the trickle (§19), through `Trickle::Control` unchanged;
+  its child writes its own crawl card.
+- `load SLUG` — load what the source has fetched: `bin/nabu sync SLUG
+  --parse-only --accept-long`, then `bin/nabu index refresh SLUG
+  --accept-long` when the source's index policy is deferred, as `bin/nabu`
+  subprocesses streamed into the log (`Shell.stream`) by one detached child
+  (`LongRuns::LoadRun`). `--accept-long` because the owner's start of a long
+  run is the acceptance the inline-budget gate asks for; every other
+  preflight refusal still stands and ends the run with its own line. It
+  asks the overlap table first (a load is a catalog writer: refused beside
+  a live rebuild). It is priced at start from the stage-timings ledger by
+  the readers the sync and refresh forecasts use — `Eta.for` (kind sync,
+  stage load) plus `IndexPreflight.plan` (the source's latest index
+  stages) — and a source with no load row is "unpriced — the ledger holds
+  no load timing for SLUG", said plainly; a forecast fts shadow build stays
+  the refresh's own preflight's to price. Its log sits beside its card
+  (`RunCards#log_path`). No heartbeat is declared (a load stage can be
+  silent for long); the card beats on every output line.
+
+The start writes (or takes the source's standing) queued card, primes it
+with the starter, log and price, and spawns the child, which takes the card
+itself (`RunCards#begin!` — only a queued card begins, so one card can never
+start two runs); a child that dies at birth is reported with its log tail
+and its card stays queued. `nabu runs start ID` starts a queued card (a
+crawl's load follow-up). `nabu runs stop ID` stops a live crawl (the card
+reads `stopping`, then the trickle's own stop flag and messages), stops a
+live load (`stopping`, then SIGINT to the child's process group — the step
+in flight is interrupted, a re-run is the resume — and the child finishes
+its card `stopped`, exit 130), cancels a queued card, and closes a card that
+reads died; other kinds are stopped where they run.
+
+**Owner-started only.** `nabu runs start` refuses a starter declaring
+`NABU_RUN_BY=loop` with one line, "long runs are started by the owner". The
+rule is one predicate, `LongRuns.may_start?`. The rake trickle aliases keep
+their own behaviour and never ask it.
 
 **The overlap table** (`Nabu::Ops::RunAdmission`, `lib/nabu/ops/run_admission.rb`).
 Every kind maps to one resource class: crawl → fetch-only; sync, load →
@@ -3370,6 +3425,8 @@ message:
   or process pattern can see, is added as a blocking writer.
 - **the trickle start** — after its pidfile and `FetchLock` checks, the
   table over the live cards (a second crawl of the same source refuses).
+- **the load start** (`nabu runs start load`) — the table over the live
+  cards before any card is written or child spawned.
 
 Not asked yet: `index refresh` / `index maintain`, `embed` and
 `lemma-enrich`. None of them has a guard of its own against a rebuild or a

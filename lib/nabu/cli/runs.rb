@@ -1,33 +1,49 @@
 # frozen_string_literal: true
 
 # The `nabu runs` command family — the run cards (what is running on this
-# box, and what ran) and the ledger run-row remedy. Lives under cli/ (the
-# by-area layout; outside the derivation fingerprint).
+# box, and what ran), the long-run control surface (start / stop / watch)
+# and the ledger run-row remedy. Lives under cli/ (the by-area layout;
+# outside the derivation fingerprint).
+require_relative "../ops/long_runs"
+
 module Nabu
   # `nabu runs`: the run cards under local/runs/ (Ops::RunCards — list,
-  # show, --json; quasi-instant: the cards plus a pid probe each) and the
-  # history ledger's run rows (close-stale, the remedy the health
-  # stale-open-runs finding names).
+  # show, --json; quasi-instant: the cards plus a pid probe each), the
+  # detached long runs (Ops::LongRuns — start, stop) and the history
+  # ledger's run rows (close-stale, the remedy the health stale-open-runs
+  # finding names).
   class RunsCLI < Thor
     namespace "runs"
     default_command :list
 
-    # const: ended runs `nabu runs` lists without --all (live runs always show)
+    # const: ended runs `nabu runs` lists without --all (live and queued runs always show)
     RECENT = 20
+
+    class << self
+      # The suite's seams into Ops::LongRuns::Control (spawner, alive,
+      # sleeper, signal): never a real detached child in a test.
+      attr_writer :control_seams
+
+      def control_seams = @control_seams || {}
+    end
 
     def self.exit_on_failure?
       true
     end
 
-    desc "list", "What is running on this box, and what ran: the run cards (live first, then recent)"
+    desc "list", "What is running on this box, what waits, and what ran: the run cards"
     long_desc <<~HELP, wrap: false
       Reads the run cards under local/runs/ — one per long run: the trickle
-      crawls and the rebuilds write them — and prints live runs first, then
-      the most recent ended ones (#{RECENT}; --all for every card). A card's
-      state is read, not trusted: one still "running" whose process is gone
-      reads DIED (it ended without its finish write — killed, crashed,
-      power lost); one whose declared heartbeat has gone silent reads
-      STALLED. Nothing is written; no daemon is involved.
+      crawls, the loads, the rebuilds, index refresh / maintain, embed and
+      lemma-enrich write them — and prints live runs first, then QUEUED
+      ones (written down for the owner to start: `nabu runs start ID`),
+      then the most recent ended ones (#{RECENT}; --all for every card). A
+      card's state is read, not trusted: one still "running" whose process
+      is gone reads DIED (it ended without its finish write — killed,
+      crashed, power lost); one whose declared heartbeat has gone silent
+      reads STALLED; one past #{Nabu::Ops::RunCards::OVERRUN_FACTOR}x its announced price reads OVERRUN. A
+      live trickle started before run cards existed is named on its own
+      line. Nothing is written; no daemon is involved.
 
       Examples:
         nabu runs
@@ -40,19 +56,98 @@ module Nabu
     def list
       cards = run_cards
       all = cards.all
-      live, ended = all.partition(&:live?)
+      live = all.select(&:live?)
+      queued = all.select(&:queued?)
+      ended = all - live - queued
       shown = options[:all] ? ended : ended.first(RECENT)
-      return say(JSON.pretty_generate({ "dir" => cards.dir, "runs" => (live + shown).map(&:to_h) })) if options[:json]
+      cardless = cardless_trickles(live)
+      return say(JSON.pretty_generate(list_json(cards, live + queued + shown, cardless))) if options[:json]
 
-      if all.empty?
+      if all.empty? && cardless.empty?
         say "no run cards (#{cards.dir} holds none)"
         return
       end
 
-      say "runs (#{cards.dir}): #{live.size} live, #{ended.size} ended"
-      (live + shown).each { |card| say card_line(card) }
+      say "runs (#{cards.dir}): #{live.size} live, #{queued.size} queued, #{ended.size} ended"
+      live.each { |card| say card_line(card) }
+      cardless.each { |slug, pid| say cardless_line(slug, pid) }
+      if queued.any?
+        say "  queued (start: nabu runs start ID; cancel: nabu runs stop ID):"
+        queued.each { |card| say card_line(card) }
+      end
+      shown.each { |card| say card_line(card) }
       say "  … #{ended.size - shown.size} older ended run(s) — --all lists them" if shown.size < ended.size
       say "  (#{cards.unreadable.size} unreadable card file(s) skipped)" if cards.unreadable.any?
+    end
+
+    desc "start KIND SCOPE | start ID", "Start a detached long run (crawl or load of a source), or a queued card"
+    long_desc <<~HELP, wrap: false
+      Detaches ONE long run from this terminal — it survives the session
+      that started it — and records its run card (local/runs/):
+
+        crawl SLUG  the trickle: a standing paced crawl of SLUG at its
+                    declared pace (the same runner, checks, files and
+                    messages as `rake "trickle:start[SLUG]"`). A crawl that
+                    ends having added payloads writes a QUEUED load card
+                    for SLUG — it never starts the load itself.
+        load SLUG   load what SLUG has fetched: `nabu sync SLUG
+                    --parse-only`, then `nabu index refresh SLUG` when the
+                    source's index policy is deferred. Priced at start
+                    from the stage-timings ledger (unpriced when it holds
+                    no load timing); its log sits beside its card.
+        ID          start a queued card (a crawl's load follow-up).
+
+      Every start asks the overlap table (a load refuses beside a live
+      rebuild). Long runs are started by the owner: with NABU_RUN_BY=loop
+      it refuses.
+
+      Examples:
+        nabu runs start crawl wellcome
+        nabu runs start load wellcome
+        nabu runs start 20261120T120000Z-load-wellcome-queued
+    HELP
+    def start(*args)
+      control = long_run_control
+      case args
+      in [ref]
+        card = find_card(ref, "start")
+        control.start_card!(card)
+      in [kind, scope]
+        control.start!(kind: kind, scope: scope)
+      else
+        raise Thor::Error, "runs start: name KIND SCOPE (#{Nabu::Ops::LongRuns::STARTABLE.join(', ')}) " \
+                           "or the id of a queued run card"
+      end
+    rescue Nabu::Ops::LongRuns::Refused, Nabu::Ops::RunCards::Error => e
+      raise Thor::Error, "runs start refused — #{e.message}"
+    end
+
+    desc "stop ID", "Stop a live long run, cancel a queued one, or close one that died"
+    long_desc <<~HELP, wrap: false
+      By the run card's id (or a unique prefix):
+
+        a live crawl   the trickle's stop (its flag: the request in flight
+                       finishes, then the SUMMARY line); the card reads
+                       STOPPING until the runner exits
+        a live load    SIGINT to the load's process group — the step in
+                       flight is interrupted (a re-run is the resume); the
+                       card reads STOPPING, then stopped
+        a queued card  cancelled (it never started)
+        a died card    closed (recorded died), so it stops counting as a
+                       run that should be live
+
+      Other kinds (rebuild, index, embed…) are stopped where they run.
+      A trickle without a run card stops with rake "trickle:stop[SLUG]".
+    HELP
+    option :wait, type: :numeric, banner: "SECONDS",
+                  desc: "How long to wait for the run to exit (default: crawl " \
+                        "#{Nabu::Ops::Trickle::Control::DEFAULT_STOP_WAIT}, load #{Nabu::Ops::LongRuns::STOP_WAIT})"
+    def stop(ref)
+      card = find_card(ref, "stop")
+      waits = options[:wait] ? { wait: options[:wait].to_f } : {}
+      long_run_control.stop!(card, **waits)
+    rescue Nabu::Ops::LongRuns::Refused, Nabu::Ops::RunCards::Error => e
+      raise Thor::Error, "runs stop: #{e.message}"
     end
 
     desc "show ID", "One run card in full (ID or a unique prefix of it)"
@@ -105,17 +200,48 @@ module Nabu
     no_commands do
       def run_cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(Nabu::Config.load.local_dir))
 
-      def card_line(card)
-        format("  %<state>-9s %<kind>-8s %<scope>-24s pid %<pid>-7s %<when>s  by %<by>s  %<id>s",
-               state: card.state, kind: card.kind, scope: card.scope, pid: card.pid, when: card_when(card),
-               by: card.started_by, id: card.id)
+      def long_run_control
+        config = Nabu::Config.load
+        Nabu::Ops::LongRuns::Control.new(config: config, registry: Nabu::SourceRegistry.load(config.sources_path),
+                                         cards: run_cards, out: $stdout, **self.class.control_seams)
       end
 
-      # Live: since when, how long, the last heartbeat. Ended: when, how
-      # long it ran, its exit status.
+      def find_card(ref, verb)
+        run_cards.find(ref) or raise Thor::Error, "runs #{verb}: no run card matches #{ref.inspect}"
+      end
+
+      def cardless_trickles(live)
+        alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
+        dir = File.join(Nabu::Config.load.local_dir, Nabu::Ops::Trickle::DIRNAME)
+        Nabu::Ops::LongRuns.cardless_trickles(trickle_dir: dir, live: live, alive: alive)
+      end
+
+      def cardless_line(slug, pid)
+        format("  %<state>-9s %<kind>-8s %<scope>-24s pid %<pid>-7s no run card (started before run cards) — " \
+               "stop: bundle exec rake \"trickle:stop[%<scope>s]\"",
+               state: "running", kind: "crawl", scope: slug, pid: pid)
+      end
+
+      def list_json(cards, shown, cardless)
+        { "dir" => cards.dir, "runs" => shown.map(&:to_h),
+          "cardless_trickles" => cardless.map { |slug, pid| { "scope" => slug, "pid" => pid } } }
+      end
+
+      def card_line(card)
+        format("  %<state>-9s %<kind>-8s %<scope>-24s pid %<pid>-7s %<when>s  by %<by>s  %<id>s",
+               state: card.state, kind: card.kind, scope: card.scope, pid: card.pid || "—", when: card_when(card),
+               by: card.started_by || "—", id: card.id)
+      end
+
+      # Live: since when, how long, the last heartbeat. Queued: since when,
+      # and what queued it. Ended: when, how long it ran, its exit status.
       def card_when(card)
         started = stamp(card.started_at)
-        if card.live?
+        if card.queued?
+          "queued #{stamp(card.queued_at)} (#{age(card.queued_at)} ago) by #{card.queued_by}"
+        elsif card.started_at.nil?
+          "never started, #{card.state} #{stamp(card.finished_at)}"
+        elsif card.live?
           "since #{started} (#{age(card.started_at)}), beat #{age(card.heartbeat_at)} ago"
         elsif card.finished_at
           "#{started}, ran #{span(card.finished_at - card.started_at)}, exit #{card.exit_status}"
@@ -125,11 +251,13 @@ module Nabu
       end
 
       def card_detail(card)
-        [["id", card.id], ["kind", card.kind], ["scope", card.scope], ["pid", card.pid],
-         ["state", "#{card.state} (recorded #{card.recorded_state})"], ["started", stamp(card.started_at)],
+        queued = card.queued_at ? [["queued", "#{stamp(card.queued_at)} by #{card.queued_by}"]] : []
+        [["id", card.id], ["kind", card.kind], ["scope", card.scope], ["pid", card.pid || "—"],
+         ["state", "#{card.state} (recorded #{card.recorded_state})"], *queued,
+         ["started", stamp(card.started_at) || "—"],
          ["heartbeat", "#{stamp(card.heartbeat_at)}#{heartbeat_note(card)}"],
          ["finished", stamp(card.finished_at) || "—"], ["exit status", card.exit_status.nil? ? "—" : card.exit_status],
-         ["price", price(card)], ["started by", card.started_by], ["log", card.log || "—"],
+         ["price", price(card)], ["started by", card.started_by || "—"], ["log", card.log || "—"],
          ["result", card.result || "—"], ["card", card.path]]
       end
 
@@ -141,9 +269,12 @@ module Nabu
       end
 
       def price(card)
-        return "unpriced" if card.price_seconds.nil?
+        if card.price_seconds.nil?
+          return card.price_note.to_s.start_with?("unpriced") ? card.price_note : "unpriced (never reads overrun)"
+        end
 
-        "~#{Nabu::Eta.format_seconds(card.price_seconds)}#{" (#{card.price_note})" if card.price_note}"
+        "~#{Nabu::Eta.format_seconds(card.price_seconds)}#{" (#{card.price_note})" if card.price_note}; " \
+          "overrun after #{span(card.price_seconds * Nabu::Ops::RunCards::OVERRUN_FACTOR)}"
       end
 
       def stamp(time) = time&.utc&.strftime("%Y-%m-%d %H:%M UTC")

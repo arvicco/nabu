@@ -95,7 +95,7 @@ class RunsCommandTest < Minitest::Test
 
       assert_nil status, err
       lines = out.lines(chomp: true)
-      assert_match(%r{\Aruns \(.*local/runs\): 1 live, 2 ended\z}, lines.first)
+      assert_match(%r{\Aruns \(.*local/runs\): 1 live, 0 queued, 2 ended\z}, lines.first)
       body = lines.drop(1).reject(&:empty?)
       assert_match(/\A  running\s+crawl\s+wellcome\s+pid #{Process.pid}\s+.*by loop/, body[0])
       assert_includes body[0], live
@@ -151,6 +151,126 @@ class RunsCommandTest < Minitest::Test
 
       out, = with_config(config) { run_cli(["runs", "show", id, "--json"]) }
       assert_equal id, JSON.parse(out)["id"]
+    end
+  end
+
+  # -- the long-run control surface: start / stop, queued, card-less ---------
+
+  # The detach is the suite's seam (never a real child): the spawner
+  # records, the probe says the "child" lives.
+  def with_control_seams(spawned)
+    original = Nabu::RunsCLI.control_seams
+    alive = ->(pid) { [Process.pid, 777].include?(pid) }
+    Nabu::RunsCLI.control_seams = {
+      spawner: lambda { |script:, args:, log:|
+        spawned << [script, args, log]
+        777
+      },
+      alive: alive, sleeper: ->(_) {}, signal: ->(_sig, _pid) {}
+    }
+    yield
+  ensure
+    Nabu::RunsCLI.control_seams = original
+  end
+
+  def with_source(config, policy: "deferred")
+    FileUtils.mkdir_p(File.dirname(config.sources_path))
+    File.write(config.sources_path, "corpus:\n  adapter: TestAdapter\n  index_policy: #{policy}\n")
+  end
+
+  def with_env(name, value)
+    original = ENV.fetch(name, nil)
+    ENV[name] = value
+    yield
+  ensure
+    ENV[name] = original
+  end
+
+  def test_runs_start_load_detaches_the_load_and_lists_its_card
+    with_cards_env do |config, cards|
+      with_source(config)
+      spawned = []
+      with_control_seams(spawned) do
+        out, err, status = with_config(config) { run_cli(%w[runs start load corpus]) }
+        assert_nil status, err
+        assert_match(/\Aload corpus started \(pid 777\) — sync --parse-only, then index refresh/, out)
+        assert_match(/^price: unpriced — the ledger holds no load timing for corpus$/, out)
+        assert_equal "corpus", spawned.first[1].first
+        id = spawned.first[1].last
+        assert_equal "owner", cards.find(id).started_by
+      end
+    end
+  end
+
+  def test_runs_start_refuses_the_loop_with_one_plain_line
+    with_cards_env do |config, cards|
+      with_source(config)
+      spawned = []
+      with_control_seams(spawned) do
+        with_env("NABU_RUN_BY", "loop") do
+          _out, err, status = with_config(config) { run_cli(%w[runs start load corpus]) }
+          assert_equal 1, status
+          assert_equal "runs start refused — long runs are started by the owner\n", err
+        end
+      end
+      assert_empty spawned
+      assert_empty cards.all
+    end
+  end
+
+  def test_queued_cards_list_in_their_own_group_start_by_id_and_cancel_by_stop
+    with_cards_env do |config, cards|
+      with_source(config)
+      queued = cards.queue!(kind: "load", scope: "corpus", queued_by: "crawl run X: +2 held")
+      cancel = cards.queue!(kind: "load", scope: "other", queued_by: "crawl run Y: +1 held")
+
+      out, err, status = with_config(config) { run_cli(%w[runs]) }
+      assert_nil status, err
+      assert_match(/: 0 live, 2 queued, 0 ended$/, out)
+      assert_match(/^  queued \(start: nabu runs start ID; cancel: nabu runs stop ID\):$/, out)
+      assert_match(/^  queued\s+load\s+corpus\s+pid —\s+queued .* by crawl run X: \+2 held/, out)
+
+      out, err, status = with_config(config) { run_cli(["runs", "stop", cancel]) }
+      assert_nil status, err
+      assert_match(/cancelled the queued load of other/, out)
+      assert_equal "cancelled", cards.find(cancel).state
+
+      spawned = []
+      with_control_seams(spawned) do
+        out, err, status = with_config(config) { run_cli(["runs", "start", queued]) }
+        assert_nil status, err
+        assert_match(/load corpus started \(pid 777\)/, out)
+        assert_equal ["corpus", queued], spawned.first[1]
+      end
+    end
+  end
+
+  def test_runs_start_refuses_a_card_that_is_not_queued
+    with_cards_env do |config, cards|
+      with_source(config)
+      id = cards.start!(kind: "crawl", scope: "corpus", pid: Process.pid, started_by: "owner")
+      _out, err, status = with_config(config) { run_cli(["runs", "start", id]) }
+      assert_equal 1, status
+      assert_match(/runs start refused — run card .* is running, not queued/, err)
+    end
+  end
+
+  # A trickle started before run cards (a pidfile, no card) is named and
+  # never errors the listing.
+  def test_a_cardless_trickle_is_listed_on_its_own_line
+    with_cards_env do |config, _cards|
+      dir = File.join(config.local_dir, "trickle")
+      FileUtils.mkdir_p(dir)
+      File.write(File.join(dir, "wellcome.pid"), "#{Process.pid}\n")
+      File.write(File.join(dir, "wellcome.log"), "t1 START wellcome/zips\n")
+
+      out, err, status = with_config(config) { run_cli(%w[runs]) }
+      assert_nil status, err
+      assert_match(/^  running\s+crawl\s+wellcome\s+pid #{Process.pid}\s+no run card \(started before run cards\) — /,
+                   out)
+      assert_match(/— stop: bundle exec rake "trickle:stop\[wellcome\]"$/, out)
+      out, = with_config(config) { run_cli(%w[runs --json]) }
+      assert_equal [{ "scope" => "wellcome", "pid" => Process.pid }], JSON.parse(out)["cardless_trickles"]
     end
   end
 
