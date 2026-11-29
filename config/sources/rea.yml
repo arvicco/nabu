@@ -5,18 +5,8 @@ rea:   # 02-sources row 467
   siblings: ["-lat"]  # the four Latin source texts; text ids are corpus names / ANNIS document
   #                     names / sigla — none ends in -lat (the Latin divisions' own "_lat" is
   #                     an underscore tail inside the passage suffix, never a document id)
-  wired: false   # EXPECTED FIRST SYNC (whole-download dry parse through the adapter,
-                 # 2026-11-29): bin/nabu sync rea — ONE streamed LAUDATIO GET,
-                 # 132,717,035 B (sha256 06b926e3…6ebb8 pinned in the adapter), then
-                 # the inner zip extracted into corpora/ (~1.13 GB canonical, 26
-                 # relANNIS corpora). EXPECT 127 docs (123 texts + 4 Latin -lat
-                 # siblings) / 43,489 passages / 747,697 tokens, 0 errored; skipped
-                 # by rule 280 (ANNIS furniture files) + 1 empty ANNIS document
-                 # (N_Ps_Glossen_32_99, recorded on its document), 0 unrecognized.
-                 # Parse ~68 s single-process, peak RSS ~1 GB (Notker's Psalter is
-                 # one document). Eyeball nabu show urn:nabu:rea:Heliand,
-                 # urn:nabu:rea:Murbacher_Hymnen --parallel lat, probe
-                 # nabu search "uuizzago" and nabu search --lemma quedan, then flip.
+  wired: true    # first sync 2026-11-29: 127 documents (123 texts + 4 Latin siblings) /
+                 # 43,489 passages, 0 errored, 280 skipped by rule — exactly the dry parse.
   # ReA — Referenzkorpus Altdeutsch 1.2 (Deutsch Diachron Digital; LAUDATIO
   # corpus 53, 2022): Old High German and Old Saxon, c. 750–1050, 604,837
   # words, every word lemmatized, POS- and inflection-tagged with a Modern

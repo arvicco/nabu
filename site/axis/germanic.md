@@ -26,7 +26,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 50 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 53 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 29 November 2026)</span> |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `grand-tour` | texts | attribution | wired · frozen | 4 docs / 515 passages |
 | `hab-edoc` | texts | attribution | wired · manual | 1,050 docs / 37,229 passages |
 | `helipad` | treebank | attribution | wired · manual | 1 docs / 3,549 passages |
-| `icepahc` | treebank | attribution | not yet wired | not synced yet |
+| `icepahc` | treebank | attribution | wired · manual | 61 docs / 73,029 passages |
 | `iswoc` | texts | nc | wired · frozen | 5 docs / 2,536 passages |
 | `leme` | dictionary | attribution | wired · manual | 943,211 entries |
 | `med-headwords` | dictionary | nc | wired · manual | 57,094 entries |
@@ -62,6 +62,7 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `perseus-anglit` | texts | attribution | wired · manual | 2 docs / 86 passages |
 | `ppchy` | treebank | nc | wired · manual | 63 docs / 17,861 passages |
 | `proiel` | treebank | nc | wired · frozen | 12 docs / 51,321 passages |
+| `rea` | texts | nc | wired · frozen | 127 docs / 43,489 passages |
 | `ref` | texts | attribution | wired · manual | 190 docs / 447,115 passages |
 | `rem` | texts | attribution | wired · manual | 406 docs / 355,449 passages |
 | `ren` | texts | attribution | wired · manual | 235 docs / 297,504 passages |
@@ -79,11 +80,13 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `wiktionary-non` | dictionary | attribution | wired · manual | 11,403 entries |
 | `wiktionary-ofs` | dictionary | attribution | wired · manual | 654 entries |
 | `wiktionary-sco` | dictionary | attribution | wired · manual | 6,042 entries |
+| `ycoe` | texts | research_private | wired · frozen | 100 docs / 109,657 passages |
+| `ycoep` | texts | research_private | wired · frozen | 14 docs / 6,333 passages |
 | `zoega` | dictionary | attribution | wired · manual | 29,951 entries |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 November 2026)</span>: `en` 601,240 · `ita` 167,236 · `lat` 143,885 · `enm` 117,671 · `non` 97,017 · `ang` 71,142 · `fra` 61,677 · `sv` 53,407 · `spa` 28,397 · `got` 23,038 … and 46 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 November 2026)</span>: `en` 601,240 · `ita` 167,236 · `lat` 143,889 · `enm` 117,671 · `non` 97,017 · `ang` 71,256 · `fra` 61,677 · `sv` 53,407 · `spa` 28,397 · `got` 23,038 … and 47 more (`nabu axis germanic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 November 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `cop` 3 … and 19 more (`nabu axis germanic` lists all).
 
