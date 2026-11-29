@@ -3,7 +3,7 @@
 Real captures, retrieved 2026-11-28 (the list: e-rara's own delivery of
 2026-11-25). The fixture tree has the shape the adapter's fetch leaves in
 `canonical/e-rara/`. Every title here carries e-rara's own rights
-statement in its record: PDM 1.0 (Public Domain Mark) for the two books,
+statement in its record: PDM 1.0 (Public Domain Mark) for the four books,
 CC BY-SA 4.0 for the Pliny volume (credit: e-rara.ch and the Bibliothèque
 de Genève, BGE Su 3987, DOI 10.3931/e-rara-56676).
 
@@ -22,7 +22,7 @@ de Genève, BGE Su 3987, DOI 10.3931/e-rara-56676).
 
 ## Files
 
-- `pre-latin-greek-1800.csv` — the list's header + 11 WHOLE rows,
+- `pre-latin-greek-1800.csv` — the list's header + 13 WHOLE rows,
   verbatim (BOM and CRLF kept), cut from the delivered 29,444-row file:
   - `19625882` book — the 1679 Basel congratulation print for Johann
     Rudolf Wettstein, Latin + Greek (held below);
@@ -38,12 +38,24 @@ de Genève, BGE Su 3987, DOI 10.3931/e-rara-56676).
     whose parent.type is journal);
   - `4713190` fulltome — a volume whose work is also listed;
   - `17171302` book — a row broken by semicolons in its title, which
-    also lost its language field (the anchor-read specimen).
-- `records/19625882.xml`, `records/6100348.xml`, `records/15317117.xml` —
+    also lost its language field (the anchor-read specimen);
+  - `150752` book — Dionysius Periegetes, *Oikoumenes periegesis* with
+    Aratus and Proclus, Basel 1523, record languages grc + lat (held: the
+    page-script specimen — Latin preface pages, Greek text pages, a mixed
+    title page and short noise pages);
+  - `884441` book — *Galeomyomachia*, Basel 1518, record language grc
+    alone (held: the bad-OCR specimen — Greek type read without one Greek
+    letter).
+- `records/19625882.xml`, `records/6100348.xml`, `records/15317117.xml`,
+  `records/150752.xml`, `records/884441.xml` —
   WHOLE OAI-PMH GetRecord answers, metadataPrefix mods.
 - `text/19625882.txt` — WHOLE (7 page blocks); `text/15317117.txt` — WHOLE
   (1 page block); `text/6100348.txt` — TRIMMED to its first 4 of 8 page
-  blocks (cut at a blank-line page boundary).
+  blocks (cut at a blank-line page boundary); `text/150752.txt` — TRIMMED
+  to its first 8 of 275 page blocks; `text/884441.txt` — TRIMMED to its
+  first 3 of 25 page blocks. These two were copied 2026-11-29 from the held
+  `canonical/e-rara/` asset (the crawl of 2026-11-28): records whole, texts
+  cut to their first N blocks at a blank-line boundary, bytes unchanged.
 - `works/15317116.xml` — WHOLE OAI-PMH GetRecord answer, metadataPrefix
   mets: the work's logical structMap with its three volume links.
 - `responses/no-text-404.html` — WHOLE: the text route's answer for
