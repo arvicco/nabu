@@ -2,7 +2,9 @@
 
 # Nabu::CLI — enrichment lanes: lemma-enrich, silver-dates, embed. Carved out
 # of lib/nabu/cli.rb, the registry that loads it.
+require "English"
 require_relative "../ops/embed_timings"
+require_relative "../ops/long_runs"
 
 module Nabu
   class CLI < Thor
@@ -62,7 +64,16 @@ module Nabu
       config = Nabu::Config.load
       language = Nabu::LemmaEnrich.resolve_language(language_name)
       shelf = Nabu::LemmaShelf.new(dir: Nabu::LemmaShelf.dir(config))
-      return lemma_index_only(config, shelf) if options[:index_only]
+      # Every writing mode (the campaign, --index, --index-only) asks the
+      # overlap table and carries ONE run card for the whole invocation;
+      # --dry-run and --spot-check write nothing and ask nothing.
+      writes = !options[:dry_run] && !options[:spot_check]
+      admit_long_command!(config, kind: "lemma", scope: language, label: "lemma-enrich") if writes
+      if options[:index_only]
+        card = Nabu::Ops::LongRuns::CommandCard.open(kind: "lemma", scope: language, local_dir: config.local_dir)
+        lemma_index_only(config, shelf)
+        return card.done!("lemma-enrich #{language} --index-only: the shelf projected into passage_lemmas")
+      end
 
       catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
       fulltext = Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
@@ -83,13 +94,18 @@ module Nabu
             "at the measured #{Nabu::LemmaEnrich::TRIAL_RATE.to_i} passages/s (P79-4)"
         return if options[:dry_run]
 
+        card = Nabu::Ops::LongRuns::CommandCard.open(
+          kind: "lemma", scope: language, local_dir: config.local_dir, price_seconds: census.eta_seconds,
+          price_note: "census: uncovered passages at the measured #{Nabu::LemmaEnrich::TRIAL_RATE.to_i} passages/s"
+        )
         result = enricher.run!
         finish_progress
-        say "lemmatized #{commas(result.processed)} passages in " \
-            "#{Nabu::Eta.format_seconds(result.elapsed_seconds)} " \
-            "(#{format('%.1f', result.rate)}/s) — #{result.shards_written} shard(s) shelved; " \
-            "skipped: #{commas(result.skipped_covered)} covered, " \
-            "#{commas(result.skipped_shelved)} shelved, #{commas(result.skipped_empty)} empty"
+        line = "lemmatized #{commas(result.processed)} passages in " \
+               "#{Nabu::Eta.format_seconds(result.elapsed_seconds)} " \
+               "(#{format('%.1f', result.rate)}/s) — #{result.shards_written} shard(s) shelved; " \
+               "skipped: #{commas(result.skipped_covered)} covered, " \
+               "#{commas(result.skipped_shelved)} shelved, #{commas(result.skipped_empty)} empty"
+        say line
         say "  model: #{result.model} #{result.model_version} (#{result.package})"
         say "  shelf: #{shelf.language_dir(language)}"
       ensure
@@ -97,8 +113,11 @@ module Nabu
         fulltext.disconnect
       end
       lemma_index_only(config, shelf) if options[:index]
+      card.done!("#{line}#{' — then the shelf projected' if options[:index]}")
     rescue Nabu::Error => e
       raise Thor::Error, e.message
+    ensure
+      card&.close!($ERROR_INFO)
     end
 
     desc "silver-dates", "The local-dates shelf: import date estimates, project them as silver dates (P122-1)"
@@ -242,6 +261,7 @@ module Nabu
       slugs = registry.embed_slugs
       raise Thor::Error, "no sources flagged embed_index: true in config/sources/" if slugs.empty?
 
+      admit_long_command!(config, kind: "embed", scope: "corpus", label: "embed") unless options[:status]
       catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
       vectors = Nabu::Store.connect(config.vectors_path)
       begin
@@ -262,6 +282,10 @@ module Nabu
             "#{Nabu::Embed::TRIAL_RATE.round(1)} passages/s (P79-5)"
         return if options[:status]
 
+        card = Nabu::Ops::LongRuns::CommandCard.open(
+          kind: "embed", scope: "corpus", local_dir: config.local_dir, price_seconds: census.eta_seconds,
+          price_note: "census: owed passages at the measured #{Nabu::Embed::TRIAL_RATE.round(1)} passages/s"
+        )
         result = embedder.run!
         # The stage ledger (kind "embed"): opened only now, so a day-long
         # campaign never holds it (Ops::EmbedTimings).
@@ -271,21 +295,32 @@ module Nabu
         ensure
           ledger.disconnect
         end
-        say "embedded #{commas(result.embedded)} passages in " \
-            "#{Nabu::Eta.format_seconds(result.elapsed_seconds)} " \
-            "(#{result.rate.round(1)}/s); skipped: #{commas(result.skipped_fresh)} fresh, " \
-            "#{commas(result.skipped_empty)} empty"
+        line = "embedded #{commas(result.embedded)} passages in " \
+               "#{Nabu::Eta.format_seconds(result.elapsed_seconds)} " \
+               "(#{result.rate.round(1)}/s); skipped: #{commas(result.skipped_fresh)} fresh, " \
+               "#{commas(result.skipped_empty)} empty"
+        say line
         say "  model: #{result.model} dim #{result.dim} (worker #{result.worker_version})"
         say "  store: #{config.vectors_path}"
+        card.done!(line)
       ensure
         catalog.disconnect
         vectors.disconnect
       end
     rescue Nabu::Error => e
       raise Thor::Error, e.message
+    ensure
+      card&.close!($ERROR_INFO)
     end
 
     no_commands do
+      # The overlap table at a long command's start (Ops::RunAdmission over
+      # the live run cards): a refusal is the table's one line, exit 1.
+      def admit_long_command!(config, kind:, scope:, label:)
+        line = Nabu::Ops::LongRuns.refusal(kind: kind, scope: scope, local_dir: config.local_dir, label: label)
+        raise Thor::Error, line if line
+      end
+
       # -- lemma-enrich helpers (P84-1) ------------------------------------
 
       def lemma_worker_argv(language)

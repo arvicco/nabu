@@ -1,0 +1,202 @@
+<?xml-model href="http://www.stoa.org/epidoc/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?><?xml-model href="http://www.stoa.org/epidoc/schema/latest/tei-epidoc.rng" schematypens="http://purl.oclc.org/dsdl/schematron"?><?xml-stylesheet type="text/xsl" href="ashli.xsl" ?><TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+            <title>EPITAPH OF CLAUDIUS SUPERUS, ROME</title>
+            <editor>Alison E. Cooley</editor>
+         </titleStmt>
+            <publicationStmt>
+                <authority>AEC/ASHL</authority>
+                <idno type="filename">AN1836 p.127.191.xml</idno>
+                <idno type="TM">579112</idno>
+            <idno type="localID">134</idno>
+            <idno type="URI">http://latininscriptions.ashmus.ox.ac.uk/xml/AN_1836_p_127_191.xml</idno>
+         </publicationStmt>
+            <sourceDesc>
+                <msDesc>
+                    <msIdentifier>
+                        <settlement>Oxford</settlement>
+                        <repository>Ashmolean Museum</repository>
+                        <idno>AN1836 p.127.191</idno>
+                        <altIdentifier>
+                            <idno>AshLI 134</idno>
+                        </altIdentifier>
+                        <altIdentifier>
+                            <idno>R.134</idno>
+                        </altIdentifier>
+                    </msIdentifier>
+                    <physDesc>
+                        <objectDesc>
+                            <supportDesc>
+                                <support>
+                                    <p>A <material ref="https://www.eagle-network.eu/voc/material/lod/49">white marble</material> 
+                                        <objectType ref="https://www.eagle-network.eu/voc/objtyp/lod/250">stele</objectType> with a <rs type="decoration">rounded top</rs> 
+                                        (<dimensions>
+                                 <height unit="metre">0.26</height> 
+                                 <width unit="metre">0.29</width> 
+                                 <depth unit="metre">0.023</depth>
+                              </dimensions>), 
+                                        in a modern mount. It is in a good condition, with some chipping to the top edge. Sides and rear are smooth. </p>
+                                </support>
+                     </supportDesc>
+                            <layoutDesc>
+                        <layout>
+                                <p>The first line is centred. The formula BMF in the final line is spread out across the second half of the line.
+                                    There are interpuncts. <rs type="execution" key="scalpro">Guiding lines</rs> are still faintly visible.</p>
+                            </layout>
+                     </layoutDesc>
+                        </objectDesc>
+                        <handDesc>
+                            <handNote>
+                        <height unit="metre">0.022</height> (line 1); <height unit="metre">0.02</height> (line 2); <height unit="metre">0.022</height> (lines 3-4); 
+                                <height unit="metre">0.02</height> (lines 5-6); I in VIXT shorter (<height unit="metre">0.012</height>), and squeezed in, midway in the air above the line.</handNote>
+                        </handDesc>
+                    </physDesc>
+                    <history>
+                        <origin>
+                            <origPlace>
+                        <placeName ref="http://pleiades.stoa.org/places/423025">Rome</placeName>, from the area of the 
+                                <placeName ref="http://pleiades.stoa.org/places/699256589">via Nomentana</placeName>, near 
+                                <placeName ref="http://pleiades.stoa.org/places/423035">S. Agnese</placeName>.</origPlace>
+                            <origDate notBefore="0100" notAfter="0200">possibly second century AD (from use of DM formula and <foreign xml:lang="Latn">tria nomina</foreign>)</origDate>
+                        </origin>
+                        <provenance type="observed" when="1824">Although CIL notes that the inscription is of unknown origin, according to <ref target="#duncan1836">Duncan et al.</ref> 
+                            (1836: p.127 no.191), it originated in <placeName ref="http://pleiades.stoa.org/places/423025">Rome</placeName>,
+                            from the area of the <placeName ref="http://pleiades.stoa.org/places/699256589">via Nomentana</placeName>, near 
+                            <placeName ref="http://pleiades.stoa.org/places/423035">S. Agnese</placeName>, and was given to the Museum in 1824 by the Rev. Peter Elmsley (1774–1825), 
+                            Principal of St Alban Hall and Camden Professor of Oxford University from October 1823. Elmsley had travelled extensively in Italy during the mid-1810s 
+                            and may well have brought this inscription back from Rome himself (<ref target="#collard2004">Collard 2004</ref>). 
+                            It must have been incorporated into the existing collection of ancient inscriptions in the basement of the (Old) Ashmolean Museum on Broad Street 
+                            (now the Museum of the History of Science) (<ref target="#munby2013">Munby 2013</ref>), since it is included in the
+                            archive MS. <ref target="#ashmoleanMS">‘Marbles sent from Ashmolean Museum’</ref> (p.36, no.185A), a list of antique marbles transferred from the 
+                            Ashmolean Museum basement room to the marble rooms of the Randolph Building in January of 1888.
+                            The Ashmolean Museum in its current location was built behind the University Galleries, was opened in 1894,
+                            and finally the University Galleries and Ashmolean were amalgamated by statute in 1908. </provenance>
+                        <provenance type="autopsy" when="2014">It is currently in a storeroom.
+                        </provenance>
+                    </history>
+                </msDesc>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <facsimile>
+        <surface>
+         <graphic url="http://latininscriptions.ashmus.ox.ac.uk/images/high/AN_1836_p_127_191_(R.134).jpg">
+            <desc>photograph</desc>
+         </graphic>
+      </surface>
+        <surface>
+         <graphic url="http://latininscriptions.ashmus.ox.ac.uk/images/high/AN_1836_p_127_191_(R.134)_(1).jpg">
+            <desc>photograph</desc>
+         </graphic>
+      </surface>
+    </facsimile>
+    <text>
+        <body>
+           
+            <div type="edition" xml:space="preserve" xml:lang="Latn">
+                <ab>
+                    <lb n="1"/> <expan><abbr>d</abbr><ex>is</ex></expan> <expan><abbr>m</abbr><ex>anibus</ex></expan>
+                    <lb n="2"/> <persName nymRef="#Superus"><name type="gentilicium"><expan><abbr>Cl</abbr><ex>audio</ex></expan></name> <g type="interpunct"/> 
+                        <name type="cognomen">Supero</name></persName> <g type="interpunct"/> <persName nymRef="#Maximus1"><name type="gentilicium">Clau
+                    <lb n="3" break="no"/>dius</name> <g type="interpunct"/> <name type="cognomen">Maximus</name></persName>
+                    <lb n="4"/> <w lemma="filius">filio</w> <g type="interpunct"/> dulcissimo
+                    <lb n="5"/> qui vix<supplied reason="omitted">i</supplied>t <date type="age" dur="P13Y7M"><expan><abbr>ann</abbr><ex>is</ex></expan> <g type="interpunct"/>
+                        <num value="13">XIII</num> <g type="interpunct"/>
+                    <lb n="6"/> <expan><abbr>m</abbr><ex>ensibus</ex></expan> <g type="interpunct"/> <num value="7">VII</num></date>
+                        <expan><abbr>b</abbr><ex>ene</ex></expan> <expan><abbr>m</abbr><ex>erenti</ex></expan> <expan><abbr>f</abbr><ex>ecit</ex></expan>
+                </ab>
+            </div>
+            <div type="translation" xml:lang="en">
+                <p>To the departed spirits. To Claudius Superus. Claudius Maximus set this up  for his sweetest son who lived 13 years, 7 months, well-deserving.</p>
+            </div>
+            <div type="apparatus">
+                <listApp>
+                    <app loc="5">
+                  <note>VIXT (sic) (CIL)</note>
+               </app>
+                </listApp>
+            </div> 
+            
+            <div type="commentary">
+                <p>A father, Claudius Maximus, here commemorates his deceased 13-year old son in conventional fashion, as his ‘sweetest’ son. </p>
+            </div>
+            <div type="bibliography" subtype="Editions">
+                <p>
+               <ref target="#duncan1836">Duncan et al. (1836)</ref> p.127 no.191; Ashmolean Archive MS ‘Handlist, Inscriptions Acquired’ no.154; 
+                    CIL VI.3 no.15274 [Hübner] (1886)</p>
+                 <p>Online: EDCS-09600149 [accessed 27/08/14]
+                </p>
+            </div>
+            <div type="bibliography" subtype="Scholarship">
+                <listBibl>
+                    <bibl xml:id="ashmoleanMS">
+                        <author>Ashmolean Museum Department of Antiquities</author>
+                        <title level="u">Marbles sent from Ashmolean Museum</title>
+                    </bibl>
+                    <bibl xml:id="collard2004">
+                        <author>
+                     <surname>Collard</surname> 
+                     <forename>C.</forename>
+                  </author>
+                        <date>2004</date> 
+                  <title level="a">Elmsley, Peter (1774–1825)</title>
+                        <title level="m">Oxford Dictionary of National Biography</title>
+                        <publisher>Oxford University Press</publisher> 
+                  <note>online edn, May 2008</note>
+                        <note>http://ezproxy.ouls.ox.ac.uk:2204/view/article/8737, accessed 27 Aug 2014</note>
+                    </bibl>
+                    <bibl xml:id="duncan1836">
+                        <author>
+                     <surname>Duncan</surname> 
+                     <forename>P.B.</forename>
+                  </author>
+                        <author>
+                     <surname>Collingwood</surname> 
+                     <forename>S.</forename>
+                  </author>
+                        <author>
+                     <surname>Jewitt</surname> 
+                     <forename>T.O.S.</forename>
+                  </author>
+                        <author>
+                     <surname>Delamotte</surname> 
+                     <forename>W.A.</forename>
+                  </author>
+                        <author>
+                     <surname>Le Keux</surname> 
+                     <forename>J.</forename>
+                  </author>
+                        <author>
+                     <surname>Mackenzie</surname> 
+                     <forename>F.</forename>
+                  </author>
+                        <date>1836</date>
+                        <title level="m">A Catalogue of the Ashmolean Museum, descriptive of the zoological specimens, antiquities, coins, and miscellaneous curiosities</title>
+                        <pubPlace>Oxford</pubPlace> 
+                  <publisher>S. Collingwood</publisher>
+                    </bibl>
+                    <bibl xml:id="munby2013">
+                        <author>
+                     <surname>Munby</surname> 
+                     <forename>J.</forename>
+                  </author>
+                        <date>2013</date> 
+                  <title level="a">A rare collection: Oxford museums past and present</title>
+                        <title level="m">Excalibur: Essays on Antiquity and the History of Collecting in Honour of Arthur MacGregor</title>
+                        <editor>
+                     <forename>H.</forename>
+                     <surname>Wiegel</surname>
+                  </editor> and <editor>
+                     <forename>M.</forename>
+                     <surname>Vickers</surname>
+                  </editor>
+                        <pubPlace>Oxford</pubPlace> 
+                  <publisher>BAR Int. ser. 2512</publisher>
+                        <biblScope unit="page">75-85</biblScope>
+                    </bibl>
+                </listBibl>
+            </div>
+        </body>
+    </text>
+</TEI>

@@ -1141,6 +1141,22 @@ findspot, dating and material, the EDCS text beside two cleaned
 readings (513,781 / 513,781; about 18,500 in Greek script). Many of
 the stones are also in `edh` and `edr`, in other editions.
 
+`edb` — the Epigraphic Database Bari: the inscriptions Christians set
+up in Rome from the third to the eighth century, above all the
+catacomb epitaphs of the *Inscriptiones Christianae Urbis Romae*, with
+pilgrims' graffiti at the martyrs' tombs and papal verse (40,760 /
+97,861; Latin, about 3,400 Greek; nc). With `edh` and `edr` it
+completes the three founding databases of the EAGLE network.
+
+The small EpiDoc collections, each with translations as sibling
+documents: `ircyr` — the Inscriptions of Roman Cyrenaica, mostly Greek,
+nearly every text with Joyce Reynolds' English translation (2,360
+inscriptions / 5,342 documents); `irt` — the Inscriptions of Roman
+Tripolitania, Latin with Greek, Neo-Punic and Latino-Punic, and the Bu
+Njem ostraka (1,604 / 3,285); `usep` — the U.S. Epigraphy Project,
+ancient inscriptions in American collections (2,432 / 3,993; nc);
+`ashli` — the Latin inscriptions of the Ashmolean Museum (470 / 931).
+
 **Arabic.** `diccas` — the Disaster Corpus in Classical Arabic Sources
 (10 / 879; nc); instruments `kitab-reuse` (the KITAB text-reuse
 statistics; nc) and `althurayya` (the al-Ṯurayyā gazetteer — places.md).

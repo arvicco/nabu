@@ -13,12 +13,13 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 44 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 49 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 29 November 2026)</span> |
 |---|---|---|---|---|
 | `aio` | inscriptions | attribution | wired · manual | 4,002 docs / 67,429 passages |
 | `armepic` | inscriptions | nc | wired · manual | 50 docs / 374 passages |
+| `ashli` | texts | attribution | wired · manual | 931 docs / 2,042 passages |
 | `ceipom` | inscriptions | attribution | wired · frozen | 3,871 docs / 5,303 passages |
 | `ceipp-rongorongo` | texts | nc | wired · manual | 25 docs / 314 passages |
 | `damos` | texts | nc | wired · manual | 5,890 docs / 14,421 passages |
@@ -29,6 +30,7 @@ A source wears every desk it serves — these 44 answer this desk. Holdings are 
 | `dharma-pyu` | texts | attribution | wired · auto | 145 docs / 629 passages |
 | `dharma-tamil` | texts | attribution | wired · auto | 1,275 docs / 18,133 passages |
 | `dio-epidoc` | inscriptions | attribution | wired · manual | 978 docs / 2,699 passages |
+| `edb` | texts | nc | wired · frozen | 40,760 docs / 97,861 passages |
 | `edcs` | inscriptions | attribution | wired · frozen | 513,781 docs / 513,781 passages |
 | `edh` | inscriptions | attribution | wired · frozen | 81,881 docs / 406,306 passages |
 | `edr` | inscriptions | attribution | wired · manual | 115,590 docs / 596,064 passages |
@@ -36,6 +38,8 @@ A source wears every desk it serves — these 44 answer this desk. Holdings are 
 | `extrabiblical` | texts | nc | wired · manual | 13 docs / 1,800 passages |
 | `ig-cyprus` | inscriptions | attribution | wired · manual | 982 docs / 1,680 passages |
 | `iip` | inscriptions | nc | wired · manual | 5,499 docs / 17,823 passages |
+| `ircyr` | texts | attribution | wired · manual | 5,342 docs / 15,209 passages |
+| `irt` | texts | attribution | wired · manual | 3,285 docs / 10,465 passages |
 | `isicily` | inscriptions | attribution | wired · manual | 6,723 docs / 17,921 passages |
 | `itant` | inscriptions | nc | wired · manual | 1,160 docs / 1,283 passages |
 | `lexlep` | inscriptions | nc | wired · manual | 494 docs / 570 passages |
@@ -61,8 +65,9 @@ A source wears every desk it serves — these 44 answer this desk. Holdings are 
 | `trismegistos` | feature module | attribution | wired · manual | nothing held yet |
 | `trismegistos-geo` | feature module | attribution | wired · manual | nothing held yet |
 | `ucd` | feature module | open | wired · manual | nothing held yet |
+| `usep` | texts | nc | wired · manual | 3,993 docs / 11,205 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 November 2026)</span>: `lat` 690,912 · `grc` 95,789 · `xna` 36,758 · `eng` 26,155 · `hit` 21,209 · `non` 20,442 · `tam-Latn` 10,706 · `ett` 6,259 · `gmy` 5,890 · `tel-Latn` 5,104 … and 103 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 November 2026)</span>: `lat` 731,851 · `grc` 102,227 · `xna` 36,758 · `eng` 32,114 · `hit` 21,209 · `non` 20,442 · `tam-Latn` 10,706 · `ett` 6,288 · `gmy` 5,890 · `tel-Latn` 5,104 … and 106 more (`nabu axis epigraphy` lists all).
 
 ## The desk's instruments
 

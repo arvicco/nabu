@@ -13,12 +13,13 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 35 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 39 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 29 November 2026)</span> |
 |---|---|---|---|---|
 | `aio` | inscriptions | attribution | wired · manual | 4,002 docs / 67,429 passages |
 | `analecta-hymnica` | texts | open | wired · manual | 55 docs / 17,211 passages |
+| `ashli` | texts | attribution | wired · manual | 931 docs / 2,042 passages |
 | `cgpg` | texts | attribution | wired · manual | 232 docs / 18,701 passages |
 | `cllg-freed` | texts | attribution | wired · manual | 6,290 docs / 1,258,099 passages |
 | `cllg-sc` | texts | attribution | wired · manual | 366 docs / 94,713 passages |
@@ -29,13 +30,15 @@ A source wears every desk it serves — these 35 answer this desk. Holdings are 
 | `digiliblt` | texts | attribution | wired · manual | 372 docs / 459,451 passages |
 | `diorisis` | texts | attribution | wired · manual | 767 docs / 516,505 passages |
 | `dprr` | feature module | nc | wired · manual | nothing held yet |
-| `e-rara` | texts | research_private | wired · manual | 236 docs / 106,677 passages |
+| `e-rara` | texts | research_private | wired · manual | 869 docs / 273,826 passages |
 | `first1k-greek` | texts | attribution | wired · auto | 1,154 docs / 260,889 passages |
 | `formulae-open` | texts | attribution | wired · manual | 5,170 docs / 5,287 passages |
 | `glaux` | texts | attribution | wired · manual | 1,421 docs / 968,578 passages |
 | `glt` | texts | open | wired · manual | 725 docs / 186,442 passages |
 | `hypotactic` | feature module | attribution | wired · manual | nothing held yet |
 | `ig-cyprus` | inscriptions | attribution | wired · manual | 982 docs / 1,680 passages |
+| `ircyr` | texts | attribution | wired · manual | 5,342 docs / 15,209 passages |
+| `irt` | texts | attribution | wired · manual | 3,285 docs / 10,465 passages |
 | `josephus-latin` | texts | attribution | wired · manual | 35 docs / 3,526 passages |
 | `lasla` | texts | nc | wired · manual | 242 docs / 95,974 passages |
 | `lexica` | dictionary | attribution | wired · manual | 168,133 entries |
@@ -50,12 +53,13 @@ A source wears every desk it serves — these 35 answer this desk. Holdings are 
 | `sigla` | inscriptions | nc | wired · manual | 787 docs / 3,097 passages |
 | `suda-translations` | texts | nc | wired · manual | 27 docs / 31,341 passages |
 | `ud` | treebank | nc | wired · manual | 97 docs / 339,886 passages |
+| `usep` | texts | nc | wired · manual | 3,993 docs / 11,205 passages |
 | `vulgate` | texts | open | wired · manual | 73 docs / 35,809 passages |
 | `wellcome` | texts | open | wired · manual | 4,772 docs / 1,130,632 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 November 2026)</span>: `grc` 147,352 · `lat` 70,194 · `gmy` 5,890 · `eng` 5,227 · `deu` 867 · `lab` 787 · `grc-Latn` 510 · `fra` 366 · `ita` 190 · `nld` 80 … and 13 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 November 2026)</span>: `grc` 150,471 · `lat` 74,275 · `eng` 11,186 · `gmy` 5,890 · `deu` 1,065 · `lab` 787 · `ita` 678 · `grc-Latn` 510 · `fra` 422 · `nld` 80 … and 22 more (`nabu axis classical` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 November 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `egy` 3 … and 23 more (`nabu axis classical` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 29 November 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `egy` 3 … and 22 more (`nabu axis classical` lists all).
 
 ## The desk's instruments
 

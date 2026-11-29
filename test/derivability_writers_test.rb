@@ -491,8 +491,12 @@ class DerivabilityWritersTest < Minitest::Test
   # performs the writes. Every file that opens the gateway is named here:
   # the writers go through RunCards::Recorder (which rescues the gateway's
   # own error, so a card write never fails the run it describes); the rest
-  # only read.
-  RUN_CARD_WRITERS = %w[nabu/cli/admin.rb nabu/ops/trickle.rb].freeze
+  # only read. ops/long_runs (the long-run control surface, architecture
+  # §19/§20) is a writer twice over: its load child records through the
+  # Recorder, and its owner-facing control verbs (queue / prime / stopping
+  # / cancel / close a died card) call the gateway directly, so a control
+  # write that fails surfaces to the owner instead of passing silently.
+  RUN_CARD_WRITERS = %w[nabu/cli/admin.rb nabu/ops/long_runs.rb nabu/ops/trickle.rb].freeze
   RUN_CARD_READERS = %w[nabu/cli/runs.rb nabu/cli/sync.rb].freeze
 
   def test_run_cards_write_only_through_their_gateway

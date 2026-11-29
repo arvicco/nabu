@@ -100,6 +100,8 @@ module Nabu
           "armepic" => :structured, # each inscription's origDate (when-custom one-year envelope,
           #                           or the notBefore/notAfter-custom century); place = the
           #                           origPlace settlement + its own WGS84 point, else the findspot
+          "ashli" => :structured, # each inscription's origDate (plain or -custom bounds); place =
+          #                         the origPlace placeName + its Pleiades id (the findspot rides beside)
           "baley-manuscripts" => :structured, # P153: each manuscript find's conventional era
           #                                   (radiocarbon / burial terminus; an edition inherits its
           #                                   manuscript's); place = the excavated findspot when provenanced
@@ -204,6 +206,9 @@ module Nabu
           #                                  it (1868 / 1908 / 1922, class edition) — no place claim
           "ebl" => :period_label,
           "ecco-tcp" => :structured, # the BIBLFULL imprint envelope (the eebo-tcp lane)
+          "edb" => :structured, # the EDR shape: origDate notBefore/notAfter-custom Julian years
+          #                       (27,934 of 40,760 records); place = origPlace "Rome" + its
+          #                       Trismegistos place URI (tm:2058 on every record)
           "edcs" => :structured, # SDAM's date_not_before/after envelope over EDCS's dating parts
           #                        (raw_dating verbatim); place = the findspot name + its WGS84
           #                        pair (EDCS "?" = unknown names nothing, the pair still places)
@@ -273,6 +278,11 @@ module Nabu
           "iedc" => :iso_prefix_key,
           "ig-cyprus" => :structured, # IG XV 1,1: origDate prose, unsigned BCE years and
           #                             centuries (the syllabary's era); place = origPlace
+          "ircyr" => :structured, # the origDate envelope (EFES notBefore/notAfter, @when, atLeast/
+          #                         atMost); place = the ancient findspot (SLS gazetteer URL verbatim)
+          #                         + the modern findspot's GeoNames ref
+          "irt" => :structured, # the ircyr shape (the same EFES dialect); the papyri.info ostraka
+          #                       add Pleiades + GeoNames keyword refs
           "itant" => :structured,
           "itkc" => :structured,
           "jaschke-1881" => :structured, # P152: the 1881 London edition year on every page
@@ -475,6 +485,8 @@ module Nabu
           "typikon-bible" => :structured, # P153: the edition year the dump records (1688, class
           #                                 edition) — no place claim
           "uk-wikisource" => :era_band_key,
+          "usep" => :structured, # history/origin/date bounds (the form's "unknown" 1..2 placeholder
+          #                        dropped at parse); place = the origin placeName + its Pleiades id
           "vakk" => :structured, # the text list's year ("1535", "1485-1495"); the court
           #                        protocols place at their Vald (the sitting commune)
           "viet-wikisource" => :structured,

@@ -1,0 +1,43 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Six byte-identical whole records from
+# github.com/Brown-University-Library/usep-data at commit
+# e2012c21330a509618daf21b9f68919f506f8714 (retrieved 2026-11-29).
+# blob_sha = the git blob sha of each file at that commit; url = the
+# commit-pinned raw path.
+source: usep
+adapter_test:
+retrieved: '2026-11-29'
+commit: e2012c21330a509618daf21b9f68919f506f8714
+files:
+- path: xml_inscriptions/bib_only/IA.Grin.GC.L.S.544.xml
+  url: https://raw.githubusercontent.com/Brown-University-Library/usep-data/e2012c21330a509618daf21b9f68919f506f8714/xml_inscriptions/bib_only/IA.Grin.GC.L.S.544.xml
+  blob_sha: 5f26ddf1baa1c9700e0476629174cef2db091fa8
+  whole: true
+  trim: none (the rejected bibliography-only grain)
+- path: xml_inscriptions/metadata_only/CA.Berk.UC.HMA.L.8.71.7767.xml
+  url: https://raw.githubusercontent.com/Brown-University-Library/usep-data/e2012c21330a509618daf21b9f68919f506f8714/xml_inscriptions/metadata_only/CA.Berk.UC.HMA.L.8.71.7767.xml
+  blob_sha: c1703247d67f693aa1957c64d7da9b3e7451171a
+  whole: true
+  trim: none (the rejected not-yet-transcribed grain)
+- path: xml_inscriptions/transcribed/Auct.NY.NY.priv.L.02.12.1.xml
+  url: https://raw.githubusercontent.com/Brown-University-Library/usep-data/e2012c21330a509618daf21b9f68919f506f8714/xml_inscriptions/transcribed/Auct.NY.NY.priv.L.02.12.1.xml
+  blob_sha: 0cb5eeb2946be3636c78d92f2dc1ba47e0fcb70f
+  whole: true
+  trim: none (a Latin epitaph)
+- path: xml_inscriptions/transcribed/CA.Malibu.JPGM.XG.79.AE.16.xml
+  url: https://raw.githubusercontent.com/Brown-University-Library/usep-data/e2012c21330a509618daf21b9f68919f506f8714/xml_inscriptions/transcribed/CA.Malibu.JPGM.XG.79.AE.16.xml
+  blob_sha: da0d711bc16aff9bd1e77680e5dd1a02560ba33e
+  whole: true
+  trim: none (an Attic vase, scene textparts)
+- path: xml_inscriptions/transcribed/NY.NY.CU.Butl.L.39.xml
+  url: https://raw.githubusercontent.com/Brown-University-Library/usep-data/e2012c21330a509618daf21b9f68919f506f8714/xml_inscriptions/transcribed/NY.NY.CU.Butl.L.39.xml
+  blob_sha: c96bfb66dcb6ca49a319d1e697273f6ee7c2a874
+  whole: true
+  trim: none (the in-file CC BY 3.0 override)
+- path: xml_inscriptions/transcribed/NY.NY.MMA.G.74.51.2314.xml
+  url: https://raw.githubusercontent.com/Brown-University-Library/usep-data/e2012c21330a509618daf21b9f68919f506f8714/xml_inscriptions/transcribed/NY.NY.MMA.G.74.51.2314.xml
+  blob_sha: 556f44f454404e146dc173fc5fdc01f96951b175
+  whole: true
+  trim: none (Cypriot syllabary, transliteration editions only)

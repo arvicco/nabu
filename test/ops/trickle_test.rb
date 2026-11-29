@@ -408,7 +408,7 @@ class TrickleTest < Minitest::Test
     carded_runner({ "books" => eng }, cards: cards).run!
 
     assert_equal [%w[running]] * 3, seen, "the card reads running while the crawl runs"
-    card = cards.all.first
+    card = cards.all.find { |each| each.kind == "crawl" } # beside it, the queued load (its own test)
     assert_equal ["crawl", "alpha", 4242, "finished", 0],
                  [card.kind, card.scope, card.pid, card.state, card.exit_status]
     assert_equal @paths.log, card.log
@@ -422,7 +422,7 @@ class TrickleTest < Minitest::Test
     cards = run_cards
     eng = engine(universe: %w[a b c d], hook: ->(id) { File.write(@paths.stop, "") if id == "b" })
     carded_runner({ "books" => eng }, cards: cards).run!
-    assert_equal %w[stopped], cards.all.map(&:state)
+    assert_equal %w[stopped], cards.all.select { |card| card.kind == "crawl" }.map(&:state)
 
     FileUtils.rm_rf(cards.dir)
     eng = engine(universe: %w[x y], hook: ->(id) { raise Nabu::FetchError, "HTTP 400 for #{id}" })
@@ -430,6 +430,35 @@ class TrickleTest < Minitest::Test
     card = cards.all.first
     assert_equal ["finished", 1], [card.state, card.exit_status]
     assert_match(/fatal: Nabu::FetchError/, card.result)
+  end
+
+  # The crawl → load follow-up, queue-only: a crawl that added payloads
+  # writes a QUEUED load card for the source (no process, never started
+  # by the crawl) and names it in the log before STOP/SUMMARY.
+  def test_a_crawl_that_added_payloads_queues_a_load_card_and_never_starts_it
+    cards = run_cards
+    carded_runner({ "books" => engine(universe: %w[a b c]) }, cards: cards).run!
+
+    crawl, load = cards.all.partition { |card| card.kind == "crawl" }.map(&:first)
+    assert_equal ["queued", "alpha", nil], [load.state, load.scope, load.pid]
+    assert_equal "crawl run #{crawl.id}: +3 held", load.queued_by
+    queued_line = log_lines.grep(/ QUEUED /).first
+    assert_match(%r{QUEUED load of alpha \(run card #{load.id}\) — start it with: bin/nabu runs start #{load.id}\z},
+                 queued_line)
+    assert_match(/SUMMARY alpha:/, log_lines.last, "STOP and SUMMARY stay the log's last two lines")
+    assert_match(/STOP alpha:/, log_lines[-2])
+
+    @held.clear
+    FileUtils.rm_f(@paths.log)
+    carded_runner({ "books" => engine(universe: %w[x y]) }, cards: cards).run!
+    assert_equal [load.id], cards.all.select(&:queued?).map(&:id), "one queued load per source"
+  end
+
+  def test_a_crawl_that_added_nothing_queues_nothing
+    cards = run_cards
+    carded_runner({ "books" => engine(universe: %w[a b], refused: %w[a b], stop_after: 1) }, cards: cards).run!
+    assert_equal %w[crawl], cards.all.map(&:kind)
+    assert_empty log_lines.grep(/ QUEUED /)
   end
 
   def test_an_unwritable_card_directory_never_fails_the_crawl

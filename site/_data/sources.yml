@@ -150,6 +150,17 @@ sources:
     entries_display: '0'
     holdings: 50 documents / 374 passages
     canonical_display: 1 MB
+  ashli:
+    name: AshLI — Ashmolean Latin Inscriptions (Alison E. Cooley, University of Warwick)
+    license_class: attribution
+    documents: 931
+    documents_display: '931'
+    passages: 2042
+    passages_display: '2,042'
+    entries: 0
+    entries_display: '0'
+    holdings: 931 documents / 2,042 passages
+    canonical_display: 8 MB
   aspr:
     name: ASPR — The Anglo-Saxon Poetic Records (Krapp & Dobbie; OTA 3009)
     license_class: attribution
@@ -1131,14 +1142,14 @@ sources:
     name: e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full
       text (ETH Library Zurich)
     license_class: research_private
-    documents: 236
-    documents_display: '236'
-    passages: 106677
-    passages_display: '106,677'
+    documents: 869
+    documents_display: '869'
+    passages: 273826
+    passages_display: '273,826'
     entries: 0
     entries_display: '0'
-    holdings: 236 documents / 106,677 passages
-    canonical_display: 408 MB
+    holdings: 869 documents / 273,826 passages
+    canonical_display: 918 MB
   e84000:
     name: 84000 — Translating the Words of the Buddha (English Kangyur translations)
     license_class: nc
@@ -1185,6 +1196,18 @@ sources:
     entries_display: '0'
     holdings: 3,101 documents / 2,697,714 passages
     canonical_display: 690 MB
+  edb:
+    name: EDB — Epigraphic Database Bari (Christian inscriptions of Rome, EpiDoc data
+      release)
+    license_class: nc
+    documents: 40760
+    documents_display: '40,760'
+    passages: 97861
+    passages_display: '97,861'
+    entries: 0
+    entries_display: '0'
+    holdings: 40,760 documents / 97,861 passages
+    canonical_display: 319 MB
   edcs:
     name: EDCS — Epigraphik-Datenbank Clauss-Slaby (SDAM cleaned dump, Zenodo 7072337)
     license_class: attribution
@@ -1799,6 +1822,30 @@ sources:
     entries_display: '0'
     holdings: 658 documents / 404,897 passages
     canonical_display: 1.9 GB
+  ircyr:
+    name: IRCyr2020 — Inscriptions of Roman Cyrenaica (Reynolds, Roueché, Bodard et
+      al.; King's College London)
+    license_class: attribution
+    documents: 5342
+    documents_display: '5,342'
+    passages: 15209
+    passages_display: '15,209'
+    entries: 0
+    entries_display: '0'
+    holdings: 5,342 documents / 15,209 passages
+    canonical_display: 31 MB
+  irt:
+    name: IRT2021 — Inscriptions of Roman Tripolitania (Reynolds, Ward-Perkins, Bodard,
+      Roueché et al.; King's College London)
+    license_class: attribution
+    documents: 3285
+    documents_display: '3,285'
+    passages: 10465
+    passages_display: '10,465'
+    entries: 0
+    entries_display: '0'
+    holdings: 3,285 documents / 10,465 passages
+    canonical_display: 19 MB
   isicily:
     name: I.Sicily — the inscriptions of ancient Sicily (Prag, Oxford / ERC Crossreads)
     license_class: attribution
@@ -3779,6 +3826,17 @@ sources:
     entries_display: '3,792'
     holdings: 3,792 entries
     canonical_display: 3 MB
+  usep:
+    name: USEP — the U.S. Epigraphy Project (Brown University Library)
+    license_class: nc
+    documents: 3993
+    documents_display: '3,993'
+    passages: 11205
+    passages_display: '11,205'
+    entries: 0
+    entries_display: '0'
+    holdings: 3,993 documents / 11,205 passages
+    canonical_display: 34 MB
   vakk:
     name: VAKK — Vana kirjakeele korpus, the Corpus of Old Written Estonian (University
       of Tartu)
@@ -4500,11 +4558,11 @@ shelves:
     - socinian-letters
     - wellcome
     - e-rara
-    documents: 36676
-    documents_display: '36,676'
-    passages: 7962072
-    passages_display: '7,962,072'
-    size_display: 36,676 / 7,962,072
+    documents: 37309
+    documents_display: '37,309'
+    passages: 8129221
+    passages_display: '8,129,221'
+    size_display: 37,309 / 8,129,221
   papyri:
     sources:
     - papyri-ddbdp
@@ -4517,19 +4575,24 @@ shelves:
     sources:
     - edh
     - edcs
-    documents: 595662
-    documents_display: '595,662'
-    passages: 920087
-    passages_display: '920,087'
-    size_display: 595,662 / 920,087
+    - edb
+    - irt
+    - usep
+    - ashli
+    documents: 644631
+    documents_display: '644,631'
+    passages: 1041660
+    passages_display: '1,041,660'
+    size_display: 644,631 / 1,041,660
   greek-inscriptions:
     sources:
     - aio
-    documents: 4002
-    documents_display: '4,002'
-    passages: 67429
-    passages_display: '67,429'
-    size_display: 4,002 / 67,429
+    - ircyr
+    documents: 9344
+    documents_display: '9,344'
+    passages: 82638
+    passages_display: '82,638'
+    size_display: 9,344 / 82,638
   armenian-inscriptions:
     sources:
     - armepic
@@ -4998,6 +5061,6 @@ shelves:
     passages_display: '15,130'
     size_display: 1,490 / 15,130
 disk:
-  canonical_display: 176 GB
-  derived_display: 207 GB
+  canonical_display: 177 GB
+  derived_display: 209 GB
   starter_display: 693 MB

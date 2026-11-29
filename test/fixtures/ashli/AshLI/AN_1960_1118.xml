@@ -1,0 +1,132 @@
+<?xml-model href="http://www.stoa.org/epidoc/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?><?xml-model href="http://www.stoa.org/epidoc/schema/latest/tei-epidoc.rng" schematypens="http://purl.oclc.org/dsdl/schematron"?><?xml-stylesheet type="text/xsl" href="ashli.xsl" ?><TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+            <title>Terra sigillata dish (La Graufesenque), with interior stamp, London</title>
+            <editor>Alison E. Cooley</editor>
+         </titleStmt>
+            <publicationStmt>
+                <authority>AEC/ASHL</authority>
+                <idno type="filename">AN1960.1118.xml</idno>
+            <idno type="localID">350</idno>
+            <idno type="URI">http://latininscriptions.ashmus.ox.ac.uk/xml/AN_1960_1118.xml</idno>
+            <idno type="TM"/>
+         </publicationStmt>
+            <sourceDesc>
+                <msDesc>
+                    <msIdentifier>
+                        <settlement>Oxford</settlement>
+                        <repository>Ashmolean Museum</repository>
+                        <idno>AN1960.1118</idno>
+                        <altIdentifier>
+                            <idno>AshLI 343</idno>
+                        </altIdentifier>
+                    </msIdentifier>
+                    <physDesc>
+                        <objectDesc>
+                            <supportDesc>
+                                <support>
+                                    <p>Two sizeable <objectType ref="https://www.eagle-network.eu/voc/objtyp/lod/125">fragments</objectType> 
+                                        of <material ref="https://www.eagle-network.eu/voc/material/lod/132">terra sigillata</material>, 
+                                        put together and restored into a complete <objectType ref="https://www.eagle-network.eu/voc/objtyp/lod/309">dish</objectType>, form Drag.16
+                                        (Diameter overall, of restored object: <dim unit="metre">0.162</dim>; foot-base diameter, <dim unit="metre">0.078</dim>). </p>
+                                </support>
+                     </supportDesc>
+                            <layoutDesc>
+                        <layout>
+                                <p>The <rs type="execution" key="signaculo">stamp</rs> is within a rectangular cartouche 
+                                    (<dimensions>
+                                 <height unit="metre">0.003</height> 
+                                 <width unit="metre">0.02</width>
+                              </dimensions>), 
+                                    in the middle of the inner surface. The letters MA are ligatured.  </p>
+                            </layout>
+                     </layoutDesc>
+                        </objectDesc>
+                        <handDesc>
+                            <handNote>
+                        <height unit="metre">0.002</height>
+                     </handNote>
+                        </handDesc>
+                    </physDesc>
+                    <history>
+                        <origin>
+                            <origPlace>
+                        <placeName ref="http://pleiades.stoa.org/places/246410">La Graufesenque</placeName>
+                     </origPlace>
+                            <origDate notBefore="0050" notAfter="0080">Possibly AD 50-80 (<ref target="#hartley2009">Hartley and Dickinson 2009</ref>: p.119)</origDate>
+                        </origin>
+                        <provenance type="found">The fragment was found in <placeName ref="http://pleiades.stoa.org/places/79574">London</placeName>. According to the Accession Register, 
+                            it was given to the Ashmolean from the collection of Arthur Dennis Passmore (1877–1958), 
+                            an archaeologist and antiquarian from Swindon, who was a member of several scholarly societies, 
+                            including the Wiltshire Archaeological and Natural History and Prehistoric Societies and British Numismatic Society (<ref target="#phillips2004">Phillips 2004</ref>).</provenance>
+                    </history>
+                </msDesc>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <facsimile>
+        <surface>
+         <graphic url="http://latininscriptions.ashmus.ox.ac.uk/images/high/AN_1960_1118_(2).jpg">
+            <desc>photograph</desc>
+         </graphic>
+      </surface>
+        <surface>
+         <graphic url="http://latininscriptions.ashmus.ox.ac.uk/images/high/AN_1960_1118.jpg">
+            <desc>photograph</desc>
+         </graphic>
+      </surface>
+    </facsimile>
+    <text>
+        <body>
+           
+            <div type="edition" xml:space="preserve" xml:lang="Latn">
+                <ab>
+                    <lb n="1"/> <persName nymRef="#Fuscus">Fusci</persName> <g type="interpunct"/> <expan><abbr>ma</abbr><ex>nu</ex></expan>
+                </ab>
+            </div>
+            <div type="translation" xml:lang="en">
+                <p>By the hand of Fuscus.</p>
+            </div>
+            <div type="apparatus"/> 
+            
+            <div type="commentary">
+                <p>This fragment of terra sigillata Samian ware was produced in southern Gaul at <placeName ref="http://pleiades.stoa.org/places/246410">La Graufesenque</placeName> by an individual named Fuscus, 
+                    but it is unclear exactly which potter of that name is meant and when it was manufactured. 
+                    This Fuscus was possibly active during the period AD 50-80 (<ref target="#hartley2009">Hartley and Dickinson 2009</ref>: pp.118-119).</p>
+            </div>
+            <div type="bibliography" subtype="Editions">
+                <p>Ashmolean Museum Department of Antiquities MS. Accession Register 1960.1118; <ref target="#hartley2009">Hartley and Dickinson (2009)</ref> p.118 2a</p>
+            </div>
+            <div type="bibliography" subtype="Scholarship">
+                <listBibl>
+                    <bibl xml:id="hartley2009">
+                        <author>
+                     <surname>Hartley</surname> 
+                     <forename>B.R.</forename>
+                  </author> 
+                  <author>
+                     <surname>Dickinson</surname> 
+                     <forename>B.M.</forename>
+                  </author>
+                        <date>2009</date> 
+                  <title level="m">Names on Terra Sigillata. An index of makers’ stamps &amp; signatures on Gallo-Roman terra sigillata (Samian Ware) Vol. 4 (F to 	KLUMI)</title>
+                        <publisher>BICS Suppl. 102-9</publisher> 
+                  <pubPlace>London</pubPlace>   
+                    </bibl>
+                    <bibl xml:id="phillips2004">
+                        <author>
+                     <surname>Phillips</surname> 
+                     <forename> L.</forename>
+                  </author>
+                        <date>2004</date> 
+                  <title level="a">An Investigation into the Life of A.D. Passmore, “A Most Curious Specimen”</title>
+                        <title level="j">Wiltshire Studies Journal</title>
+                        <biblScope unit="volume">97</biblScope>
+                        <biblScope unit="page">273-92</biblScope>
+                    </bibl>
+                </listBibl>
+            </div>
+        </body>
+    </text>
+</TEI>

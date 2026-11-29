@@ -1,0 +1,27 @@
+irt:   # 02-sources row 464
+  adapter: Nabu::Adapters::Irt
+  adopted: "2026-11-29"
+  axes: [epigraphy, classical]
+  siblings: ["-en", "-it", "-de", "-fr", "-ar"]  # record ids are irt<digits>[a-z]* — never these tails
+  translations: true  # the -en/-it/-fr/-de/-ar translation siblings (English on 1,582 records)
+  wired: true    # first sync 2026-11-29, exact on the expectation (dry parse of commit 9959aceb3c73, 2026-11-29):
+                 # bin/nabu sync irt — a sparse clone of
+                 # webapps/ROOT/content/xml/epidoc/ only (16 MB of a 1.8 GB
+                 # repo). EXPECT 3,285 docs (1,604 records — 15 metadata-only —
+                 # + 1,681 translation siblings: eng 1,582 · ita 70 · fra 25 ·
+                 # deu 3 · ara 1) / 10,465 passages (8,355 edition lines +
+                 # 2,110 translation paragraphs), 0 errored, 14 skipped by rule
+                 # (the edition-less stubs), 0 unrecognized. Eyeball nabu show
+                 # urn:nabu:irt:irt0294 (Latin + Neo-Punic, Lepcis Magna) and
+                 # urn:nabu:irt:irt0294-en, probe nabu search
+                 # "Libero Patri sacrum", then flip.
+  # IRT2021 — the Latin, Greek and Punic inscriptions of Roman Tripolitania
+  # (Reynolds & Ward-Perkins 1952, republished 2009 and enlarged 2021 by
+  # Bodard, Roueché, Barron, Vagionakis; IRT2021/IRT-EFES;
+  # irt2021.inslib.kcl.ac.uk). Line passages (xpu Neo-Punic textparts,
+  # xpu-Latn Latino-Punic records); origDate envelope, SLS findspot,
+  # Pleiades/GeoNames on the 151 papyri.info ostraka, EDH/EDCS/PHI/TM/HGV
+  # concordance edges (producer irt). Licence: every record's in-file CC BY
+  # 2.0 UK / CC BY 4.0 governs → attribution (the figshare deposit
+  # 10.18742/19312202 and the site footer state CC BY-NC-SA 4.0).
+  sync_policy: manual

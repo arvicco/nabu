@@ -1,0 +1,150 @@
+<?xml-model href="http://www.stoa.org/epidoc/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?><?xml-model href="http://www.stoa.org/epidoc/schema/latest/tei-epidoc.rng" schematypens="http://purl.oclc.org/dsdl/schematron"?><?xml-stylesheet type="text/xsl" href="ashli.xsl" ?><TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+            <title>Brickstamp, Rome</title>
+            <editor>Alison E. Cooley</editor>
+         </titleStmt>
+            <publicationStmt>
+                <authority>AEC/ASHL</authority>
+                <idno type="filename">AN1872.1489.xml</idno>
+                <idno type="TM">604364</idno>
+            <idno type="localID">193</idno>
+            <idno type="URI">http://latininscriptions.ashmus.ox.ac.uk/xml/AN_1872_1489.xml</idno>
+         </publicationStmt>
+            <sourceDesc>
+                <msDesc>
+                    <msIdentifier>
+                        <settlement>Oxford</settlement>
+                        <repository>Ashmolean Museum</repository>
+                        <idno>AN1872.1489</idno>
+                        <altIdentifier>
+                            <idno>AshLI 186</idno>
+                        </altIdentifier>
+                        <altIdentifier>
+                            <idno>Coll. Ref: 6*</idno>
+                        </altIdentifier>
+                        <altIdentifier>
+                            <idno>Roman catalogue: 370</idno>
+                        </altIdentifier>
+                        <altIdentifier>
+                            <idno>AN1876.58</idno>
+                        </altIdentifier>
+                    </msIdentifier>
+                    <physDesc>
+                        <objectDesc>
+                            <supportDesc>
+                                <support>
+                                    <p>A <objectType ref="https://www.eagle-network.eu/voc/objtyp/lod/122">circular, orbicular stamp</objectType> (<dim unit="metre">0.085+</dim>),
+                                        damaged on all sides, with a large orbiculus (<dim unit="metre">0.03+</dim>) extending into the central section of the stamp. 
+                                        The orbiculus is only partly preserved. </p>
+                                    <p>
+                                        <objectType ref="http://www.eagle-network.eu/voc/objtyp/lod/951.html"><material ref="https://www.eagle-network.eu/voc/material/lod/642"/>Brick</objectType>: <dimensions>
+                                 <height unit="metre">0.084+</height> 
+                                 <width unit="metre">0.086+</width> 
+                                 <depth>0.039</depth>
+                              </dimensions>
+                           </p>
+                                </support>
+                     </supportDesc>
+                            <layoutDesc>
+                        <layout>
+                                <p>There are two lines of letters around the edge of the <rs type="execution" key="signaculo">stamp</rs>, running in concentric circles, with the 
+                                    additional word COS stamped across the central circular section, which is otherwise blank. 
+                                    In line 1, the bottoms of some letters are damaged. The letters AE are ligatured in CAES, and only the top stem of S is preserved. 
+                                    In line 2 the letters AE are ligatured in PAETINO.</p>
+                            </layout>
+                     </layoutDesc>
+                        </objectDesc>
+                        <handDesc>
+                            <handNote> 
+                        <height unit="metre">0.01-0.011</height> (outer line); <height unit="metre">0.009-0.01</height> (inner line); 
+                                <height unit="metre">0.009-0.01</height>(central line).  </handNote>
+                        </handDesc>
+                    </physDesc>
+                    <history>
+                        <origin>
+                            <origPlace>
+                        <placeName ref="http://pleiades.stoa.org/places/423025">Rome</placeName>
+                     </origPlace>
+                            <origDate notBefore="0123" notAfter="0123" evidence="titulature">AD 123 (consular date).</origDate>
+                        </origin>
+                        <provenance type="observed" when="1872">This brickstamp was part of a collection of brickstamps from <placeName nymRef="http://pleiades.stoa.org/places/423025">Rome</placeName>, <placeName nymRef="https://pleiades.stoa.org/places/422995">Ostia</placeName>, and <placeName nymRef="http://pleiades.stoa.org/places/423012">Portus</placeName> given to the Ashmolean 
+                            by J.H. Parker, Keeper of Antiquities in the Ashmolean Museum (1870-84), after a visit to Rome in the winter months of <date>1871/2</date>. 
+                            The number 370 has been used twice in labelling the brickstamps in this collection: see also <ref target="AN1872.1488.xml">AN1872.1488(6) (no.370)</ref>. </provenance>
+                        <provenance type="autopsy" when="2014">It is currently in store.</provenance>
+                    </history>
+                </msDesc>
+            </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <facsimile>
+        <surface>
+         <graphic url="http://latininscriptions.ashmus.ox.ac.uk/images/high/AN_1872_1489.jpg">
+            <desc>Photograph</desc>
+         </graphic>
+      </surface>
+    </facsimile>
+    <text>
+        <body>
+           
+            <div type="edition" xml:space="preserve" xml:lang="Latn">
+                <ab>
+                    <lb n="1" rend="circle"/> <expan><abbr>Dol</abbr><ex>iare</ex></expan> ex <expan><abbr>fig</abbr><ex>linis</ex></expan> 
+                        <persName nymRef="#Anteros"><name type="slave">Anterotis</name> 
+                            <persName nymRef="#Caesar"><name type="imperial"><expan><abbr>C<hi rend="ligature">ae</hi>s</abbr><ex>aris</ex></expan></name></persName> 
+                            <supplied reason="lost"><expan><abbr>n</abbr><ex>ostri</ex></expan> <w lemma="servus"><expan><abbr>ser</abbr><ex>vi</ex></expan></w></supplied></persName>
+                    <lb n="2" rend="circle"/> <date from-custom="0123-01-01" to-custom="0123-12-31" datingMethod="#julian" type="consulship"><persName nymRef="#Paetinus"><name type="cognomen" role="consul">P<hi rend="ligature">ae</hi>tino</name></persName>
+                        et <persName nymRef="#Apronianus"><name type="cognomen" role="consul"><expan><abbr>Aproni</abbr><ex>ano</ex></expan></name></persName>
+                    <lb n="3" rend="left-to-right"/><w lemma="consul"><expan><abbr>co</abbr><ex>n</ex><abbr>s</abbr><ex>ulibus</ex></expan></w></date>
+                </ab>
+            </div>
+            <div type="translation" xml:lang="en">
+                <p>Brick-product from the brickyards of Anteros, slave of our Caesar. In the consulship of Paetinus and Apronianus.</p>
+            </div>
+            <div type="apparatus"/> 
+            
+            <div type="commentary">
+                <p>It is surprising to find an imperial slave apparently named as the owner of brickyards, when other similar owners tend to be high-ranking 
+                    senators or members of the imperial family, and given that slaves could not legally own property in this way. In other stamps, 
+                    Anteros appears as <foreign xml:lang="Latn">officinator</foreign> (production overseer) working on land owned by the emperor (cf. CIL XV 812-13), 
+                    and Weaver argues that it is also in that capacity in which he is named in this brickstamp (<ref target="#weaver1998">Weaver 1998</ref>: p.239-41). 
+                    The year AD 123 marked an exceptional and sudden upsurge in the marking of bricks with stamps bearing a consular date, 
+                    with some 700 different brickstamps known for this one year alone. Quite why this was the case is still the matter for debate, 
+                    but it is probable that Hadrian’s government imposed a requirement upon brick producers in this year to include a date upon their 
+                    bricks (<ref target="#bloch1959">Bloch 1959</ref>: p.237)</p>
+            </div>
+            <div type="bibliography" subtype="Editions">
+                <p>Ashmolean Museum Department of Antiquities MS. Accession Register 1872.1489(6*); 1876.58 ; 
+                    CIL XV.1 no.810, c.19 (from an impression sent by Waldstein) (Dressel 1891).</p>
+                <p>Online: EDCS-34500746 [accessed 10/12/14]</p>
+            </div>
+            <div type="bibliography" subtype="Scholarship">
+                 <listBibl> 
+                    <bibl xml:id="bloch1959">
+                        <author>
+                     <surname>Bloch</surname> 
+                     <forename>H.</forename>
+                  </author>
+                        <date>1959</date> 
+                  <title level="a">The Serapeum of Ostia and the Brick-Stamps of 123 A.D. A New Landmark in the History of Roman Architecture</title>
+                        <title level="j">American Journal of Archaeology</title>
+                        <biblScope unit="volume">63.3</biblScope> 
+                  <biblScope unit="page">225-240</biblScope>
+                    </bibl>
+                    <bibl xml:id="weaver1998">
+                        <author>
+                     <surname>Weaver</surname> 
+                     <forename>P.</forename>
+                  </author>
+                        <date>1998</date> 
+                  <title level="a">Imperial slaves and freedmen in the brick industry</title>
+                        <title level="j">Zeitschrift für Papyrologie und Epigraphik</title>
+                        <biblScope unit="volume">122</biblScope> 
+                  <biblScope unit="page">238-46</biblScope>
+                    </bibl>
+                </listBibl>
+            </div>
+        </body>
+    </text>
+</TEI>

@@ -10,11 +10,11 @@ files:
   - path: pre-latin-greek-1800.csv
     refetchable: false
     provenance: local-trim
-    reason: e-rara's title list was delivered by email (2026-11-25) and has no URL — the header + 11 whole rows
+    reason: e-rara's title list was delivered by email (2026-11-25) and has no URL — the header + 13 whole rows
       cut from it
     copied: "2026-11-28"
     whole: false
-    trim: the header line + 11 whole rows, verbatim (BOM and CRLF kept) — README names them
+    trim: the header line + 13 whole rows, verbatim (BOM and CRLF kept) — README names them
   - path: records/19625882.xml
     url: https://www.e-rara.ch/oai?verb=GetRecord&metadataPrefix=mods&identifier=oai:www.e-rara.ch:19625882
     whole: false
@@ -25,6 +25,14 @@ files:
     trim: none (an OAI answer carries its own responseDate, so a fresh GET always differs)
   - path: records/15317117.xml
     url: https://www.e-rara.ch/oai?verb=GetRecord&metadataPrefix=mods&identifier=oai:www.e-rara.ch:15317117
+    whole: false
+    trim: none (an OAI answer carries its own responseDate, so a fresh GET always differs)
+  - path: records/150752.xml
+    url: https://www.e-rara.ch/oai?verb=GetRecord&metadataPrefix=mods&identifier=oai:www.e-rara.ch:150752
+    whole: false
+    trim: none (an OAI answer carries its own responseDate, so a fresh GET always differs)
+  - path: records/884441.xml
+    url: https://www.e-rara.ch/oai?verb=GetRecord&metadataPrefix=mods&identifier=oai:www.e-rara.ch:884441
     whole: false
     trim: none (an OAI answer carries its own responseDate, so a fresh GET always differs)
   - path: works/15317116.xml
@@ -43,6 +51,14 @@ files:
     url: https://www.e-rara.ch/download/fulltext/plain/6100348
     whole: false
     trim: the first 4 of its 8 blank-line page blocks, cut at a page boundary
+  - path: text/150752.txt
+    url: https://www.e-rara.ch/download/fulltext/plain/150752
+    whole: false
+    trim: the first 8 of its 275 blank-line page blocks, cut at a page boundary
+  - path: text/884441.txt
+    url: https://www.e-rara.ch/download/fulltext/plain/884441
+    whole: false
+    trim: the first 3 of its 25 blank-line page blocks, cut at a page boundary
   - path: responses/no-text-404.html
     url: https://www.e-rara.ch/download/fulltext/plain/15039349
     whole: false

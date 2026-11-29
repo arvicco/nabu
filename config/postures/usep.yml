@@ -1,0 +1,17 @@
+sources:
+  usep:
+    # kind: machine-postured — the usep msItem/@class fold in kind_map.yml
+    # (facet genre; Brown's taxonomy shared with iip).
+    lect: {posture: dates, note: "msContents/textLang/@mainLang per record: lat 1,479 · grc 776 ·
+        und 71 · grc-Cprt 43 · ett 29 · phn 28 · arc 4 · lat-Grek 1 · hbo 1; Latin and Greek
+        staged by date, the rest on their bare anchors"}
+    dating: {posture: dated, note: "history/origin/date notBefore/notAfter on 2,354 of 2,432
+        records; the encoding form's 1..2 placeholder on 'unknown' dates is dropped (37 records)
+        — :structured lane"}
+    places: {posture: named, note: "the origin placeName as written (Italy, Rome; Greece,
+        Attica …) on 2,141 records, its Pleiades id on 503 (lifted); USEP's own region taxonomy
+        token (europe.italy.rome) rides usep_region verbatim; 'unknown' names no place"}
+    script: {posture: mixed, note: "Latin and Greek alphabets; the Cypriot-syllabary records
+        held in their syllabic Latin transliteration beside a Greek-alphabet transcription
+        (grc-Cprt); one Latin text in Greek letters (lat-Grek); Etruscan and Phoenician in
+        transliteration"}

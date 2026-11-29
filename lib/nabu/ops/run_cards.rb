@@ -24,14 +24,22 @@ module Nabu
     # shared core: nothing here shapes a derived row.)
     #
     # A run records only what it can know about itself: "running" at start,
-    # then "finished" or "stopped" at its end. What it CANNOT record is read
-    # off at read time, never by a daemon: a "running" card whose pid is
-    # gone reads "died" (the run ended without its finish write — killed,
-    # crashed, power lost); a "running" card whose pid lives but whose
-    # declared heartbeat (heartbeat_every seconds) has been silent for
-    # STALL_FACTOR intervals reads "stalled". A card that declares no
-    # heartbeat never reads stalled. A recycled pid can only make a dead run
-    # read as running — the conservative error (Nabu::ProcessProbe).
+    # then "finished" or "stopped" at its end. Four recorded states belong
+    # to the control surface (Ops::LongRuns): "queued" (a follow-up written
+    # for the owner to start — no process, no pid), "stopping" (a stop was
+    # asked of a live run that has not exited yet), "cancelled" (a queued
+    # card stopped before it started) and "died" (a died run the owner
+    # closed). What a run CANNOT record is read off at read time, never by
+    # a daemon: a "running" or "stopping" card whose pid is gone reads
+    # "died" (the run ended without its finish write — killed, crashed,
+    # power lost); a "running" card whose pid lives but whose declared
+    # heartbeat (heartbeat_every seconds) has been silent for STALL_FACTOR
+    # intervals reads "stalled"; one whose elapsed time passes
+    # OVERRUN_FACTOR x its announced price reads "overrun" (stalled wins
+    # when both hold — silence is the stronger signal). A card that
+    # declares no heartbeat never reads stalled; an unpriced one never
+    # reads overrun. A recycled pid can only make a dead run read as
+    # running — the conservative error (Nabu::ProcessProbe).
     #
     # Writes are whole-file rewrites through tmp + rename, so a reader never
     # sees half a card. Every filesystem or encoding failure surfaces as
@@ -46,26 +54,43 @@ module Nabu
       # The run kinds a card may name — the overlap table's rows
       # (RunAdmission::CLASSES covers every one; the suite checks it).
       KINDS = %w[crawl sync load index maintain embed lemma reuse rebuild].freeze
-      RECORDED_STATES = %w[running finished stopped].freeze
+      RECORDED_STATES = %w[queued running stopping finished stopped cancelled died].freeze
+      # The states a run's own finish write may record.
       TERMINAL_STATES = %w[finished stopped].freeze
-      LIVE_STATES = %w[running stalled].freeze
+      # Every recorded state a card never leaves.
+      ENDED_STATES = %w[finished stopped cancelled died].freeze
+      LIVE_STATES = %w[running stalled overrun stopping].freeze
       STARTERS = %w[owner loop].freeze
       # const: silent heartbeat intervals after which a live run reads stalled
       STALL_FACTOR = 5
+      # const: announced-price multiples after which a live run reads overrun
+      OVERRUN_FACTOR = 2
       # The environment variable a starter sets to declare itself ("loop");
       # anything else, or nothing, is the owner.
       STARTER_ENV = "NABU_RUN_BY"
 
-      # One card as read: +state+ is the READ state (running / stalled /
-      # died / finished / stopped), +recorded_state+ what the file says.
+      # One card as read: +state+ is the READ state (queued / running /
+      # stalled / overrun / stopping / died / finished / stopped /
+      # cancelled), +recorded_state+ what the file says. +queued_at+ and
+      # +queued_by+ (what wrote the follow-up) are set on cards that began
+      # queued, nil otherwise.
       Card = Data.define(:id, :kind, :scope, :pid, :state, :recorded_state, :started_at, :heartbeat_at,
                          :finished_at, :log, :price_seconds, :price_note, :started_by, :exit_status, :result,
-                         :heartbeat_every, :path) do
+                         :heartbeat_every, :queued_at, :queued_by, :path) do
+        # The queue fields default to nil: a card that never queued.
+        def initialize(queued_at: nil, queued_by: nil, **fields) = super
+
         def live? = LIVE_STATES.include?(state)
+        def queued? = state == "queued"
+
+        # When the card entered the list: its start, else its queueing.
+        def listed_at = started_at || queued_at
 
         def to_h
           { "id" => id, "kind" => kind, "scope" => scope, "pid" => pid, "state" => state,
-            "recorded_state" => recorded_state, "live" => live?, "started_at" => RunCards.iso(started_at),
+            "recorded_state" => recorded_state, "live" => live?, "queued" => queued?,
+            "queued_at" => RunCards.iso(queued_at), "queued_by" => queued_by,
+            "started_at" => RunCards.iso(started_at),
             "heartbeat_at" => RunCards.iso(heartbeat_at), "finished_at" => RunCards.iso(finished_at),
             "log" => log, "price_seconds" => price_seconds, "price_note" => price_note,
             "started_by" => started_by, "exit_status" => exit_status, "result" => result,
@@ -133,19 +158,101 @@ module Nabu
         update(id) do |data|
           at = now.iso8601
           data.merge!("state" => state, "finished_at" => at, "heartbeat_at" => at, "exit_status" => exit_status,
-                      "result" => result.to_s.lines.first&.chomp)
+                      "result" => one_line(result))
+        end
+      end
+
+      # A QUEUED card: a run written down for the owner to start — no
+      # process, no pid, no start time. +queued_by+ says what wrote it
+      # (the crawl run whose added documents it would load). One queued
+      # card per kind and scope: a second queueing returns the standing
+      # card's id and writes nothing.
+      def queue!(kind:, scope:, queued_by:)
+        raise ArgumentError, "unknown run kind #{kind.inspect} (#{KINDS.join(', ')})" unless KINDS.include?(kind)
+
+        standing = all.find { |card| card.queued? && card.kind == kind && card.scope == scope.to_s }
+        return standing.id if standing
+
+        at = now
+        id = fresh_id("#{at.strftime('%Y%m%dT%H%M%SZ')}-#{kind}-#{token(scope)}-queued")
+        write(id, { "id" => id, "kind" => kind, "scope" => scope.to_s, "pid" => nil, "state" => "queued",
+                    "queued_at" => at.iso8601, "queued_by" => one_line(queued_by), "started_at" => nil,
+                    "heartbeat_at" => nil, "finished_at" => nil, "log" => nil, "price_seconds" => nil,
+                    "price_note" => nil, "started_by" => nil, "exit_status" => nil, "result" => nil,
+                    "heartbeat_every" => nil })
+        id
+      end
+
+      # The starter's fields on a queued card about to start (who, its
+      # log, the price announced now); the card stays queued until the
+      # run's own process begins it.
+      def prime!(id, started_by:, log:, price_seconds:, price_note:, heartbeat_every: nil)
+        raise ArgumentError, "unknown starter #{started_by.inspect} (#{STARTERS.join(', ')})" unless
+          STARTERS.include?(started_by)
+
+        update(id) do |data|
+          expect!(id, data, "queued")
+          data.merge!("started_by" => started_by, "log" => log, "price_seconds" => price_seconds&.to_f,
+                      "price_note" => price_note, "heartbeat_every" => heartbeat_every)
+        end
+      end
+
+      # The run's own process takes its queued card: running, its pid, its
+      # start time. Only a queued card begins.
+      def begin!(id, pid:)
+        update(id) do |data|
+          expect!(id, data, "queued")
+          at = now.iso8601
+          data.merge!("state" => "running", "pid" => pid, "started_at" => at, "heartbeat_at" => at)
+        end
+      end
+
+      # A stop was asked of a live run: "stopping" until its own finish
+      # write (or its death) ends it. Idempotent.
+      def stopping!(id)
+        update(id) do |data|
+          expect!(id, data, "running", "stopping")
+          data["state"] = "stopping"
+          data["stop_requested_at"] ||= now.iso8601
+        end
+      end
+
+      # A queued card stopped before it started.
+      def cancel!(id, result:)
+        update(id) do |data|
+          expect!(id, data, "queued")
+          data.merge!("state" => "cancelled", "finished_at" => now.iso8601, "result" => one_line(result))
+        end
+      end
+
+      # A run that READS died (its pid gone without its finish write),
+      # closed by the owner: recorded "died" with the close time and one
+      # line, so it no longer counts as a run that should be live.
+      def close_dead!(id, result:)
+        card = find(id)
+        raise Error, "run card #{id}: no such card" if card.nil?
+        raise Error, "run card #{id} reads #{card.state}, not died" unless
+          card.state == "died" && !ENDED_STATES.include?(card.recorded_state)
+
+        update(card.id) do |data|
+          data.merge!("state" => "died", "finished_at" => now.iso8601, "result" => one_line(result))
         end
       end
 
       # -- the reader -------------------------------------------------------------
 
-      # Every card, live first, each group newest first. Absent dir → [].
+      # Every card, live first, then queued, then the ended ones, each
+      # group newest first. Absent dir → [].
       def all
         @unreadable = []
         cards = Dir.glob(File.join(@dir, "*.json")).filter_map { |path| load(path) }
         live, rest = cards.partition(&:live?)
-        [live, rest].flat_map { |group| group.sort_by { |card| [-card.started_at.to_f, card.id] } }
+        queued, ended = rest.partition(&:queued?)
+        [live, queued, ended].flat_map { |group| group.sort_by { |card| [-card.listed_at.to_f, card.id] } }
       end
+
+      # The log path of a run the control surface starts (beside its card).
+      def log_path(id) = File.join(@dir, "#{id}.log")
 
       def live = all.select(&:live?)
 
@@ -172,6 +279,14 @@ module Nabu
 
       def path_for(id) = File.join(@dir, "#{id}.json")
 
+      def one_line(text) = text.to_s.lines.first&.chomp
+
+      def expect!(id, data, *states)
+        return if states.include?(data["state"])
+
+        raise Error, "run card #{id} is #{data['state']}, not #{states.join(' or ')}"
+      end
+
       # +base+, or base-2, base-3… when one process starts two runs of the
       # same kind and scope inside one second (a card is never overwritten).
       def fresh_id(base)
@@ -196,6 +311,7 @@ module Nabu
         data = JSON.parse(File.read(path_for(id)))
         yield data
         write(id, data.except("format"))
+        data
       rescue SystemCallError, IOError, JSON::ParserError => e
         raise Error, "run card #{id}: #{e.class}: #{e.message}"
       end
@@ -208,21 +324,37 @@ module Nabu
                  started_at: time(data["started_at"]), heartbeat_at: time(data["heartbeat_at"]),
                  finished_at: time(data["finished_at"]), log: data["log"], price_seconds: data["price_seconds"],
                  price_note: data["price_note"], started_by: data["started_by"], exit_status: data["exit_status"],
-                 result: data["result"], heartbeat_every: data["heartbeat_every"], path: path)
+                 result: data["result"], heartbeat_every: data["heartbeat_every"],
+                 queued_at: time(data["queued_at"]), queued_by: data["queued_by"], path: path)
       rescue SystemCallError, IOError, JSON::ParserError, KeyError, ArgumentError, TypeError
         @unreadable << path
         nil
       end
 
       def read_state(data, recorded)
-        return recorded unless recorded == "running"
+        return recorded unless %w[running stopping].include?(recorded)
         return "died" unless @alive.call(data["pid"])
+        return recorded if recorded == "stopping"
+        return "stalled" if stalled?(data)
+        return "overrun" if overrun?(data)
 
+        "running"
+      end
+
+      def stalled?(data)
         every = data["heartbeat_every"]
         beat = time(data["heartbeat_at"])
-        return "running" if every.nil? || beat.nil?
+        return false if every.nil? || beat.nil?
 
-        now - beat > every.to_f * STALL_FACTOR ? "stalled" : "running"
+        now - beat > every.to_f * STALL_FACTOR
+      end
+
+      def overrun?(data)
+        price = data["price_seconds"]
+        started = time(data["started_at"])
+        return false if price.nil? || started.nil?
+
+        now - started > price.to_f * OVERRUN_FACTOR
       end
 
       def time(text) = text && Time.iso8601(text.to_s).utc
@@ -268,6 +400,23 @@ module Nabu
           return if @id.nil?
 
           guard { @cards.finish!(@id, state: state, exit_status: exit_status, result: result) }
+        end
+
+        # Take a queued card (written and primed by the control surface)
+        # as this process's run: the card begins, and the recorder beats
+        # and finishes it from here on. A failed begin leaves the recorder
+        # silent, as a failed start does.
+        def adopt!(id, pid:, heartbeat_every: nil)
+          @every = heartbeat_every || BEAT_FLOOR
+          @id = guard { @cards.begin!(id, pid: pid) } && id
+          @last_beat = @cards.now
+          @id
+        end
+
+        # Write a QUEUED follow-up card (a load after a crawl that added
+        # documents); its id, or nil when the write failed.
+        def queue!(kind:, scope:, queued_by:)
+          guard { @cards.queue!(kind: kind, scope: scope, queued_by: queued_by) }
         end
 
         private
