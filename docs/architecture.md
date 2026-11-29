@@ -3302,12 +3302,22 @@ edit to them dirties no stamp.
 
 A run records only what it knows about itself: `running` at start, then
 `finished` (its exit status saying how) or `stopped` (a requested stop or
-an interrupt). The reader computes the rest at read time — no daemon: a
-`running` card whose pid is gone reads **died**; a `running` card whose pid
-lives but whose declared heartbeat has been silent for
-`RunCards::STALL_FACTOR` (5) intervals reads **stalled**. A card without a
-declared heartbeat never reads stalled. A recycled pid can only make a dead
-run read as running (the `ProcessProbe` conservative error).
+an interrupt). The control surface (`nabu runs start|stop`, below) records
+four more: `queued` (a run written down for the owner to start — no
+process, no pid, no start time; one per kind and scope), `stopping` (a stop
+was asked of a live run that has not exited), `cancelled` (a queued card
+stopped before it started) and `died` (a died run the owner closed with
+`nabu runs stop`, so it stops counting as a run that should be live). The
+reader computes the rest at read time — no daemon: a `running` or
+`stopping` card whose pid is gone reads **died**; a `running` card whose
+pid lives but whose declared heartbeat has been silent for
+`RunCards::STALL_FACTOR` (5) intervals reads **stalled**; a `running` card
+whose elapsed time passes `RunCards::OVERRUN_FACTOR` (2) × its announced
+price reads **overrun** (stalled wins when both hold). A card without a
+declared heartbeat never reads stalled; an unpriced card never reads
+overrun. Live means running, stalled, overrun or stopping; a queued card is
+not live and blocks nothing in the overlap table. A recycled pid can only
+make a dead run read as running (the `ProcessProbe` conservative error).
 
 Writers today: the trickle runner (kind `crawl`, its SUMMARY line as the
 result, heartbeat on every answered request and during its pauses, declared
