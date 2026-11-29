@@ -52,12 +52,14 @@ A source wears every desk it serves — these 55 answer this desk. Holdings are 
 | `hab-edoc` | texts | attribution | wired · manual | 1,050 docs / 37,229 passages |
 | `helipad` | treebank | attribution | wired · manual | 1 docs / 3,549 passages |
 | `icepahc` | treebank | attribution | wired · manual | 61 docs / 73,029 passages |
+| `ipchg` | treebank | attribution | not yet wired | not synced yet |
 | `iswoc` | texts | nc | wired · frozen | 5 docs / 2,536 passages |
 | `leme` | dictionary | attribution | wired · manual | 943,211 entries |
 | `med-headwords` | dictionary | nc | wired · manual | 57,094 entries |
 | `menota` | texts | attribution | wired · manual | 91 docs / 229,501 passages |
 | `menotec` | texts | nc | wired · manual | 7 docs / 20,308 passages |
 | `nb-no` | texts | open | wired · manual | 9 docs / 3,940 passages |
+| `pceec2` | treebank | nc | not yet wired | not synced yet |
 | `pcmep` | treebank | research_private | wired · manual | 56 docs / 21,621 passages |
 | `perseus-anglit` | texts | attribution | wired · manual | 2 docs / 86 passages |
 | `ppchy` | treebank | nc | wired · manual | 63 docs / 17,861 passages |

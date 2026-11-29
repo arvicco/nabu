@@ -899,6 +899,25 @@ sources:
       helsinki_period: period # the file-name extension, verbatim, on 60 files (o3 24 · o2 9 ·
       #                         o23 9 · o34 9 · o24 3 · o4 3 · o1 · o12 · ox2)
       latin_translation: latin_translation  # all 100: No 42 · Yes 33 · ? 24 · one per-part value
+  ipchg:                      # census 2026-11-29 (whole-repo dry parse, main @41db43ac): 145 texts
+    fields:
+      genre: genre            # all 145, the trees' ID segment (kind_map.yml folds)
+      region: dialect         # all 145: the corpus's dialect area (Bavaria 17 · Swabia 15 · Austria
+      #                         14 · Switzerland 13 · Thuringia 11 · Saxony 10 · EFranc 8 · Hesse 8 ·
+      #                         Cologne 8 · Baden 7 · Alsace 5 · Nuremberg 4 · Alemannic 4 …) — the
+      #                         registry has no German dialect nodes, so the label stages nothing
+      period: period          # the period directory: MHG 43 · ENHG 57 · NHG 45
+  pceec2:                     # census 2026-11-29 (whole-zip dry parse): 4,969 letters
+    fields:
+      letter_period: period   # the Helsinki period on ALL: E2 2,132 · E3 1,179 · M4 905 · E1 649 ·
+      #                         M3 104 — the seam the pceec2 lect rules read
+      collection: collection  # the 84 letter collections (paston, bacon, cely …)
+      author: author          # the writer's corpus-unique name (WILLIAM_FAWNTE)
+      recipient: recipient    # the recipient's corpus-unique name
+      author_gender: author_gender        # MALE / FEMALE
+      recipient_class: recipient_class    # FAMILY_NUCLEAR · FAMILY_OTHER · FAMILY_SERVANT ·
+      #                                     FRIEND · OTHER (kind_map.yml folds)
+      authenticity: authenticity          # AUTOGRAPH · COPY · UNKNOWN
   ycoep:                      # the poem titles from each file's own COM markers (14 files)
     fields:
       poems: work

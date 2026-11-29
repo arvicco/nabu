@@ -1,0 +1,33 @@
+( (CODE POStagging_version3_2023-05-04))
+
+( (CODE version4.parser.trained.on.8.gold.ENHG))
+
+( (CODE annotated_by_SG_and_checked_by_ESE))
+
+( (CODE annotation_version0.7b_2025-02-13))
+
+( (CODE omitted_preface_thru_14))
+
+( (FRAG (NP-SBJ (N^N^SG Gespraech)
+		(PP (P Zwischen)
+		    (NP (ONE^D^SG einem)
+			(N^D^SG (ADJP (ADJ^D^SG Catholischen) (CONJ vnd) (ADJ^D^SG Lutheraner))))))
+	(. .))
+  (ID 1650_Probstein_Rel-treatise_Austria.,15))
+
+( (CP-QUE-MAT (META (NP-SBJ (N^N^SG Papist)))
+	      (. .)
+	      (CODE <:>)
+	      (LS (NUM 1))
+	      (. .)
+	      (WADVP-1 (WADV Wann))
+	      (IP-SUB (ADVP *T*-1)
+		      (MDPI^2^SG wilt)
+		      (NP-SBJ (PRO^N^SG du))
+		      (ADVP (ADV einmahl))
+		      (ADJP-PRD (ADJ Catholisch))
+		      (RD werden))
+	      (. ?)
+	      (CODE <?>))
+  (ID 1650_Probstein_Rel-treatise_Austria.,16))
+

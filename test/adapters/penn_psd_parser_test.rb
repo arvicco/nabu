@@ -376,6 +376,110 @@ class PennPsdParserTest < Minitest::Test
     refute icepahc(GRAMMAR).metadata.key?("unidentified_trees"), "nothing to record → no key"
   end
 
+  # --- the IPCHG conventions profile (the ipchg fixture) ----------------------
+  #
+  # Header blocks of CODE leaves open every file; atoms are "form=lemma"
+  # (or form-only in the unlemmatized ENHG texts); "@" joins orthographic
+  # words; some files still spell (CODE <,>) as (META <,>); a few trees
+  # lost their ID.
+
+  IPCHG = File.join(Nabu::TestSupport.fixtures("ipchg"), "tree")
+  MILLSTAETTER = File.join(IPCHG, "texts-MHG", "1249_millstaetter_baden.ver0_8.txt")
+  MOSCOVIA = File.join(IPCHG, "texts-ENHG", "1557_moscovia_austria.ver0_8.txt")
+  DREI_SOMMER = File.join(IPCHG, "texts-NHG", "1846_DreiSommer.ver0_8.txt")
+
+  def ipchg(path, **)
+    parser.parse(path, urn: "urn:nabu:ipchg:x", language: "gmh", conventions: :ipchg, **)
+  end
+
+  def test_ipchg_header_blocks_mint_nothing_and_trees_cite_their_ordinal
+    doc = ipchg(MILLSTAETTER)
+    assert_equal 7, doc.size, "12 blocks: 4 header blocks, 7 identified trees, 1 tree without its ID"
+    assert_equal "urn:nabu:ipchg:x:1", doc.first.urn
+    assert_equal "1249_Millstaetter_Rel-sermon_Baden.,1", doc.first.annotations.fetch("id")
+    assert_equal 4, doc.first.sequence, "the header blocks keep their ordinals"
+    assert_equal "urn:nabu:ipchg:x:45a", ipchg(MOSCOVIA).find { |p| p.urn.end_with?("45a") }&.urn
+  end
+
+  def test_ipchg_form_lemma_splits_and_the_surface_reads_the_forms
+    first = ipchg(MILLSTAETTER).first
+    assert_equal "er habt alle ſíne arbeît verlorn.", first.text
+    tokens = first.annotations.fetch("tokens")
+    assert_equal({ "form" => "er", "lemma" => "ër", "pos" => "PRO", "morph" => "N^SG" }, tokens[0])
+    assert_equal({ "form" => "verlorn", "lemma" => "ver-lièsen", "pos" => "VBN" }, tokens[5])
+    assert_equal({ "code" => "." }, tokens.last)
+  end
+
+  def test_ipchg_the_no_lemma_placeholder_mints_no_lemma
+    tree = ipchg(MILLSTAETTER).find { |p| p.urn.end_with?(":11") }
+    token = tree.annotations.fetch("tokens").find { |t| t["form"] == "ma" }
+    assert_equal({ "form" => "ma", "pos" => "XX" }, token)
+  end
+
+  def test_ipchg_the_at_sign_joins_inside_a_form_and_across_tokens
+    seven = ipchg(MILLSTAETTER).find { |p| p.urn.end_with?(":7") }
+    assert_includes seven.text, " hâbên beſtânten."
+    assert(seven.annotations.fetch("tokens").any? { |t| t["form"] == "hâ@bên" }, "the token keeps the form")
+    clitic = ipchg(DREI_SOMMER).find { |p| p.urn.end_with?(":322") }
+    assert_includes clitic.text, " im Ganzen ein höchst gefälliges Wesen."
+    forms = clitic.annotations.fetch("tokens").filter_map { |t| t["form"] }
+    assert_includes forms.each_cons(2).to_a, %w[i@ @m], "the dangling = of i@= is dropped"
+  end
+
+  def test_ipchg_a_form_carrying_the_separator_keeps_it_and_splits_on_the_last
+    tree = ipchg(DREI_SOMMER).find { |p| p.urn.end_with?(":46") }
+    token = tree.annotations.fetch("tokens").find { |t| t["form"]&.start_with?("i@") }
+    assert_equal({ "form" => "i@=in", "lemma" => "in", "pos" => "P" }, token)
+  end
+
+  def test_ipchg_meta_leaves_ride_the_code_lane_and_unlemmatized_atoms_are_forms
+    tree = ipchg(MOSCOVIA, language: "de").first
+    assert_equal "woheer der Namen khumbt / sein mancherlay mainung /", tree.text
+    tokens = tree.annotations.fetch("tokens")
+    assert_equal([{ "code" => "," }, { "code" => "." }], tokens.select { |t| t.key?("code") })
+    assert_equal({ "form" => "Namen", "pos" => "N", "morph" => "N^SG" }, tokens.find { |t| t["form"] == "Namen" })
+  end
+
+  def test_ipchg_an_id_less_content_tree_is_recorded_not_minted
+    trees = ipchg(MILLSTAETTER).metadata.fetch("unidentified_trees")
+    assert_equal 1, trees.size
+    assert_equal 10, trees.first.fetch("sequence")
+    assert_equal "1249_Millstaetter_Rel-sermon_Baden.,22", trees.first.fetch("after")
+    assert trees.first.fetch("text").start_with?("Ir holden míneſ trehtíneſ.")
+  end
+
+  # --- the PCEEC conventions profile (the pceec2 fixture) ---------------------
+  #
+  # The PPCHE scheme with "form#lemma" atoms and a (METADATA …) letter
+  # record on every tree.
+
+  PCEEC = File.join(Nabu::TestSupport.fixtures("pceec2"), "tree", "data", "lemmatized")
+  HENSLO = File.join(PCEEC, "henslo.lem")
+  SIGNET = File.join(PCEEC, "signet.lem")
+
+  def pceec(path, **)
+    parser.parse(path, urn: "urn:nabu:pceec2:x", language: "en", conventions: :pceec, **)
+  end
+
+  def test_pceec_metadata_is_never_text_and_lemmas_split_on_the_hash
+    first = pceec(HENSLO).first
+    assert_equal "urn:nabu:pceec2:x:F83.16", first.urn
+    assert first.text.start_with?("Mr. Allin mey Loue remembered I vnderstoode bey a man which came"), first.text
+    tokens = first.annotations.fetch("tokens")
+    assert_equal({ "form" => "M=r=.", "pos" => "NPR" }, tokens[0], "the NA lemma mints no key")
+    assert_equal({ "form" => "Loue", "lemma" => "love_n1", "pos" => "N" }, tokens[3])
+    refute(tokens.any? { |t| t["form"].to_s.include?("WILLIAM_FAWNTE") })
+    assert_includes first.annotations.fetch("tree"), "(METADATA (AUTHOR WILLIAM_FAWNTE:MALE:_:1575?:_)"
+  end
+
+  def test_pceec_helsinki_codes_decode_in_form_and_surface
+    tokens = pceec(SIGNET).flat_map { |p| p.annotations.fetch("tokens") }
+    thorn = tokens.find { |t| t["form"]&.include?("þ") }
+    refute_nil thorn, "+t decodes to þ"
+    refute(tokens.any? { |t| t["form"]&.match?(/\+[tTgGL]/) })
+    assert(pceec(SIGNET).any? { |p| p.text.include?("þ") })
+  end
+
   def test_an_unknown_conventions_profile_is_an_argument_error
     assert_raises(ArgumentError) { parser.parse(FIXTURE, urn: URN, language: "osx", conventions: :ycoe) }
   end

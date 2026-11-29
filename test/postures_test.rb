@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 237, lect.size,
+    assert_equal 238, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -564,7 +564,10 @@ class PosturesTest < Minitest::Test
                  "dialect or stage node exists to stage finer): 234→235; " \
                  "wulfila ADDED — identity got (the Gothic Bible; the registry's got node carries no stages): " \
                  "235→236; saga-corpus ADDED — identity isl (the sagas in modernized spelling, dated only by " \
-                 "their editions' imprint years, which never stage): 236→237"
+                 "their editions' imprint years, which never stage): 236→237; " \
+                 "ipchg ADDED — dates (the period directory's gmh/de claim; de staged onto " \
+                 "de:early/de:new by each text's file-name year, the seam and post-1900 texts bare): " \
+                 "237→238"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -720,6 +723,8 @@ class PosturesTest < Minitest::Test
     # rea joins identity (goh/osx are the texts' own language labels): 167→168.
     # wulfila (bare got, no stages) and saga-corpus (bare isl — modernized
     # spelling, edition-class dates only) join identity: 168→170.
-    assert_equal({ "dates" => 44, "codemap" => 23, "identity" => 170 }, by_posture)
+    # ipchg joins dates (gmh bare; de staged onto de:early/de:new by the
+    # file-name year): 44→45. pceec2 is machine-postured by its period rules.
+    assert_equal({ "dates" => 45, "codemap" => 23, "identity" => 170 }, by_posture)
   end
 end
