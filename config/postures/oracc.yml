@@ -7,7 +7,8 @@ sources:
         regnal_dates (4,359 members, absolute BCE reign spans) bands at reign precision ahead of the
         period when date_of_origin is absent; dynastic_seat is the ruler's political seat — no
         ruled table dates it, it rides metadata + facet only"}
-    places: {posture: linked, note: "refs on 20% — names reach 29%; 2026-10-18: the SAA letters'
+    places: {posture: linked, note: "measured 2026-11-29: 101,983 of 118,367 documents carry a place
+        reference and 112,198 a place name (86% / 95%); 2026-10-18: the SAA letters'
         sender_loc (2,678 members, 1,733 with Pleiades id + coordinates) rides its OWN place row
         (axis_source oracc-sender) beside the provenience row; findspot_square is an excavation grid
         square below the place axis (metadata only)"}
