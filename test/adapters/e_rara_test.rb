@@ -11,8 +11,8 @@ module Adapters
   # e-rara: the pre-1800 Latin/Greek prints of e-rara.ch over the per-title
   # plain text + the OAI-PMH MODS record, census from e-rara's mailed title
   # list (a ManualDrop file). Fixtures (test/fixtures/e-rara/README.md): an
-  # 11-row cut of the list, two whole book titles and one volume of a
-  # multi-volume work (record + text, one text trimmed by blocks), the
+  # 13-row cut of the list, four book titles and one volume of a
+  # multi-volume work (record + text, three texts trimmed by blocks), the
   # work's METS, and two real refusal answers.
   class ERaraTest < Minitest::Test
     include AdapterConformance
@@ -87,7 +87,7 @@ module Adapters
 
     def test_the_list_reads_every_row_by_its_anchor
       list = E.read_list(File.join(FIXTURES, E::LIST_NAME))
-      assert_equal 11, list.rows.size
+      assert_equal 13, list.rows.size
       assert_empty list.unrecognized
       broken = list.rows.find { |row| row.otid == "17171302" }
       assert_equal "book", broken.type
@@ -112,8 +112,8 @@ module Adapters
     def test_crawl_order_is_greek_first_then_print_year_with_works_in_place
       rows = E.read_list(File.join(FIXTURES, E::LIST_NAME)).rows
       order = E.crawl_rows(rows).map(&:otid)
-      assert_equal "19625882", order.first, "the Greek-bearing title leads"
-      assert_equal %w[1459225 1470459 15317116 2425875 17171302 6100348 15039349 4713190], order.drop(1),
+      assert_equal %w[884441 150752 19625882], order.first(3), "the Greek-bearing titles lead, by print year"
+      assert_equal %w[1459225 1470459 15317116 2425875 17171302 6100348 15039349 4713190], order.drop(3),
                    "then print year ascending, otid breaking the tie"
       refute_includes order, "29775217", "a cartographic sheet is never crawled"
       refute_includes order, "29963127", "nor an illustration sheet"
@@ -124,7 +124,7 @@ module Adapters
       assert_equal %w[15317117 15318020 15318907], E.volume_ids(mets, "15317116")
       assert_empty E.volume_ids(mets, "15317117"), "a volume id never expands the work's METS"
       diagnosis = conformance_adapter.titles_crawl(FIXTURES).diagnose
-      assert_equal 10, diagnosis.census, "7 text-type rows + the held work's 3 volumes (the journal's METS " \
+      assert_equal 12, diagnosis.census, "9 text-type rows + the held work's 3 volumes (the journal's METS " \
                                          "is not held, so it expands to nothing yet)"
     end
 
@@ -132,8 +132,8 @@ module Adapters
 
     def test_one_document_per_held_title_in_crawl_order
       refs = conformance_adapter.discover(FIXTURES).to_a
-      assert_equal %w[urn:nabu:e-rara:19625882 urn:nabu:e-rara:15317117 urn:nabu:e-rara:6100348], refs.map(&:id)
-      assert_equal "15317116", refs[1].metadata["work"], "a volume names the work that expanded it"
+      assert_equal %w[884441 150752 19625882 15317117 6100348].map { |otid| "urn:nabu:e-rara:#{otid}" }, refs.map(&:id)
+      assert_equal "15317116", refs[3].metadata["work"], "a volume names the work that expanded it"
       assert_nil refs[0].metadata["work"]
     end
 
@@ -200,6 +200,85 @@ module Adapters
       assert_equal "grc", E.language_for(%w[gre]), "MARC gre on a pre-1800 print is the classics' Greek"
       assert_equal "fra", E.language_for(%w[mul fre lat]), "mul claims nothing; the next code does"
       assert_equal "und", E.language_for([])
+    end
+
+    # -- page language by script, the OCR figure ------------------------------
+
+    # The fields the page-script reading adds to a document's metadata.
+    OCR_KEYS = %w[ocr_claimed_scripts ocr_claimed_script_letter_share ocr_claimed_script_page_share
+                  ocr_pages_without_claimed_script page_languages].freeze
+
+    def test_a_greek_and_latin_record_labels_each_page_by_its_own_script
+      d = doc("150752")
+      assert_equal "grc", d.language, "the document keeps the record's first code"
+      assert_equal %w[grc grc grc lat lat lat grc grc], d.passages.map(&:language),
+                   "pages 1-2 are short noise and page 3 the mixed title page (the document's language); " \
+                   "4-6 the Latin preface — page 5 with a Greek quotation; 7-8 the Greek text"
+      assert_equal({ "grc" => 5, "lat" => 3 }, d.metadata["page_languages"])
+      assert_equal({ "lat" => 7 }, doc("19625882").metadata["page_languages"],
+                   "Greek type read as Latin letters stays Latin by its letters — the figure is what flags it")
+    end
+
+    def test_the_page_rule_needs_both_claims_enough_letters_and_a_clear_majority
+      page = ->(text) { E.page_script(text) }
+      both = %w[lat grc]
+      greek = "λόγος καὶ ἀνθρώπος " * 3
+      latin = "verbum et homo est " * 3
+      assert_equal "grc", E.page_language(page.call(greek), languages: both, fallback: "lat")
+      assert_equal "lat", E.page_language(page.call(latin), languages: both, fallback: "grc")
+      assert_equal "lat", E.page_language(page.call(latin), languages: ["grc"], fallback: "lat"),
+                   "one claimed language: never relabelled"
+      assert_equal "grc", E.page_language(page.call(latin), languages: ["grc"], fallback: "grc"),
+                   "a Greek-claimed page without Greek letters is bad OCR, not Latin"
+      assert_equal "grc", E.page_language(page.call("verbum et homo"), languages: both, fallback: "grc"),
+                   "too short to call"
+      assert_equal "lat", E.page_language(page.call(greek + latin), languages: both, fallback: "lat"),
+                   "too mixed to call"
+      german = %w[deu grc lat]
+      assert_equal "deu", E.page_language(page.call(latin), languages: german, fallback: "deu"),
+                   "Latin letters cannot tell Latin from a second claimed Latin-script language"
+      assert_equal "grc", E.page_language(page.call(greek), languages: german, fallback: "deu")
+      marks = E.page_script("α΄ ΄΅ b")
+      assert_equal [2, 1, 1], [marks.letters, marks.scripts["Greek"], marks.scripts["Latin"]],
+                   "a script's signs that are not letters (tonos, dialytika tonos) never count — a share stays <= 1"
+    end
+
+    def test_a_single_language_record_never_relabels_and_its_bad_ocr_is_counted
+      d = doc("884441")
+      assert_equal ["grc"], d.passages.map(&:language).uniq
+      meta = d.metadata
+      assert_equal ["Greek"], meta["ocr_claimed_scripts"]
+      assert_equal 3, meta["ocr_pages_without_claimed_script"], "Greek type read without one Greek letter"
+      assert_in_delta 0.0, meta["ocr_claimed_script_letter_share"]
+      assert_in_delta 0.0, meta["ocr_claimed_script_page_share"]
+      assert_nil meta["page_languages"], "nothing relabelled, so no tally"
+    end
+
+    def test_the_ocr_figure_is_measured_over_the_page_letters
+      d = doc("150752")
+      texts = d.passages.map(&:text)
+      letters = texts.map { |text| text.scan(/\p{L}/).size }
+      claimed = texts.map { |text| text.scan(/[\p{L}&&[\p{Greek}\p{Latin}]]/).size }
+      meta = d.metadata
+      assert_equal %w[Greek Latin], meta["ocr_claimed_scripts"].sort
+      assert_equal (claimed.sum.to_f / letters.sum).round(4), meta["ocr_claimed_script_letter_share"]
+      assert_equal (letters.zip(claimed).count { |all, mine| mine * 2 >= all }.to_f / texts.size).round(4),
+                   meta["ocr_claimed_script_page_share"]
+      assert_equal 0, meta["ocr_pages_without_claimed_script"]
+    end
+
+    def test_the_page_reading_is_a_pure_relabel
+      baseline = Class.new(E) { def self.page_language(_page, languages:, fallback:) = fallback } # rubocop:disable Lint/UnusedMethodArgument
+      adapter = baseline.new
+      adapter.discover(FIXTURES).each do |ref|
+        before = adapter.parse(ref)
+        after = doc(ref.id.delete_prefix("urn:nabu:e-rara:"))
+        assert_equal [before.urn, before.language, before.title], [after.urn, after.language, after.title]
+        assert_equal before.metadata.except(*OCR_KEYS), after.metadata.except(*OCR_KEYS), ref.id
+        assert_equal before.passages.map { |p| [p.urn, p.text, p.sequence, p.annotations] },
+                     after.passages.map { |p| [p.urn, p.text, p.sequence, p.annotations] }, ref.id
+        assert_equal [before.language], before.passages.map(&:language).uniq, "the baseline is the old labelling"
+      end
     end
 
     # -- the census of skips --------------------------------------------------

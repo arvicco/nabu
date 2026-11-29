@@ -128,7 +128,50 @@ module Nabu
     # OCR quality on Greek type is uneven: of the 68,176 pages in
     # documents claimed grc, 32,040 are mostly Greek letters and 26,196
     # hold none (Latin pages of bilingual editions, or Greek type read as
-    # Latin noise). The language claim is the document's, from the record.
+    # Latin noise).
+    #
+    # == Page language by script (declared)
+    #
+    # The document's language is the record's claim (see Axes). A PAGE
+    # takes the language of its own letters only where that is honest:
+    # when the record names BOTH grc and lat, a page of PAGE_MIN_LETTERS+
+    # letters whose letters are GREEK_PAGE_SHARE+ Greek is grc, and one
+    # whose letters are LATIN_PAGE_SHARE+ Latin is lat; a shorter page
+    # (running heads, signatures, plate noise) or a mixed one (interlinear
+    # polyglots, commentaries with Greek lemmata) keeps the document's
+    # language. Neither label is given when another claimed language is
+    # printed in the same script (deu or fra beside lat: Latin letters
+    # cannot tell them apart). A record naming one language never
+    # relabels: a
+    # Greek-claimed page without a Greek letter is bad OCR, not Latin, and
+    # is counted in the figure below. Greek type read as Latin letters on a
+    # bilingual record reads lat by its letters — the figure cannot see it
+    # either; only the Greek-only claims expose that noise. Metadata
+    # page_languages tallies the labels on a bilingual record. The text is
+    # normalized as its page's language. Measured on the held asset
+    # (2026-11-29, 512 documents, 196,228 passages): 60,521 pages change
+    # language — 55,726 grc → lat (the Latin pages of grc-first bilingual
+    # records), 4,754 lat → grc (the Greek pages of lat-first ones), 41
+    # heb → lat (the Latin pages of heb-first polyglots).
+    #
+    # == The OCR-quality figure (per document, declared)
+    #
+    # Over the lettered pages, against the scripts the record's languages
+    # are printed in (LANGUAGE_SCRIPTS): ocr_claimed_scripts;
+    # ocr_claimed_script_letter_share — the share of all letters in a
+    # claimed script; ocr_claimed_script_page_share — the share of pages
+    # whose letters are at least half in a claimed script;
+    # ocr_pages_without_claimed_script — pages with no letter of any
+    # claimed script. Shares are rounded to 4 places (the ottoman-ocr
+    # ocr_latin_line_share shape). A document claiming no scripted
+    # language carries none. Bad OCR is visible before reading: on the
+    # held asset (2026-11-29, 512 documents) 6,854 pages in 52 documents
+    # hold no letter of a claimed script — 6,629 of them in the 81
+    # Greek-only claims, 225 in two grc+heb ones — and the ten worst
+    # titles (figure 0: Greek type read as Latin letters throughout, the
+    # 1531 Basel Aristotle's 1,191 pages among them) are all Greek-only
+    # claims but one grc+heb. The bilingual claims
+    # count Latin letters as claimed, so their noise stays hidden (above).
     #
     # == Axes (all from the record; the list is the fallback)
     #
@@ -257,6 +300,52 @@ module Nabu
       NON_LANGUAGES = %w[mul und zxx].freeze
       UNDETERMINED = "und"
       GREEK = %w[grc gre].freeze
+
+      # The page-script reading (see the header). const: measured on the
+      # held asset 2026-11-29 (360 titles then held) — the 129,206 lettered
+      # pages of the documents whose record names both grc and lat. Over
+      # the pages of
+      # 20+ letters the Greek share of the letters is bimodal: a Latin
+      # mode at 0-5 % (92,687 pages), Latin pages quoting Greek in a trough
+      # at 10-20 % (1,146 and 1,447 a 5 % bin), mixed pages (interlinear
+      # polyglots, commentaries with Greek lemmata, facing columns) in a
+      # hump at 20-50 % (peak 6,536 at 30-35 %), a trough at 50-65 %
+      # (335-457 a bin), and the Greek mode at 70-90 % (Greek type
+      # carries Latin-letter noise; peak 2,235 at 80-85 %) plus 695 at
+      # 95-100 %. Pages under 40 letters (659, 0.5 %) are running heads,
+      # signatures and plate noise in every sampled case: too short to call.
+      PAGE_MIN_LETTERS = 40
+      # const: the Greek-side trough (50-65 % Greek letters, see above)
+      GREEK_PAGE_SHARE = 0.6
+      # const: the Latin-side trough (Latin letters 80-90 %: 1,457 and
+      # 1,142 a bin, against 6,576 at 65-70 % and 92,451 at 95-100 %)
+      LATIN_PAGE_SHARE = 0.8
+      # The record must name both for a page to take its own script's
+      # language; one claimed language is never relabelled.
+      PAGE_LANGUAGES = { "grc" => "Greek", "lat" => "Latin" }.freeze
+
+      # The letters a page is measured in: LETTERS of each Unicode script
+      # (a script's other signs — Greek tonos, Hebrew punctuation — never
+      # count, so a share never exceeds 1).
+      SCRIPTS = { "Latin" => /[\p{L}&&\p{Latin}]/, "Greek" => /[\p{L}&&\p{Greek}]/,
+                  "Hebrew" => /[\p{L}&&\p{Hebrew}]/, "Syriac" => /[\p{L}&&\p{Syriac}]/,
+                  "Arabic" => /[\p{L}&&\p{Arabic}]/ }.freeze
+      # The script(s) each claimed language is printed in, for the OCR
+      # figure. Every code the list carries is here except sla (Church
+      # Slavonic: Cyrillic or Glagolitic) and sam (Samaritan) — those claim
+      # no script, so a document claiming only them carries no figure.
+      LANGUAGE_SCRIPTS = {
+        "grc" => %w[Greek], "heb" => %w[Hebrew], "yid" => %w[Hebrew], "arc" => %w[Hebrew Syriac],
+        "syr" => %w[Syriac], "ara" => %w[Arabic], "fas" => %w[Arabic],
+        **%w[lat deu fra nld ita eng spa swe hun ces frm roh gmh dan].to_h { |code| [code, %w[Latin]] }
+      }.freeze
+
+      # One page's letters, counted whole and per script.
+      PageScript = Data.define(:letters, :scripts) do
+        def share(script) = letters.zero? ? 0.0 : scripts.fetch(script, 0).fdiv(letters)
+
+        def in_scripts(names) = names.sum { |name| scripts.fetch(name, 0) }
+      end
 
       # The record's own no-place statements: sine loco, the cataloguers'
       # "[Erscheinungsort nicht ermittelbar]" (place not determinable) and
@@ -417,6 +506,49 @@ module Nabu
         text.split("\n\n").each_with_index.map { |block, index| [index + 1, block.strip] }
       end
 
+      def self.page_script(text)
+        PageScript.new(letters: text.scan(/\p{L}/).size,
+                       scripts: SCRIPTS.transform_values { |pattern| text.scan(pattern).size })
+      end
+
+      # A page's language (see the header): its own script's, when the
+      # record names both Greek and Latin and the page has the letters and
+      # the majority to call; else +fallback+, the document's.
+      def self.page_language(page, languages:, fallback:)
+        return fallback unless page_language_claims?(languages)
+        return fallback if page.letters < PAGE_MIN_LETTERS
+
+        PAGE_LANGUAGES.each do |code, script|
+          next if script_shared?(code, script, languages)
+
+          return code if page.share(script) >= (code == "grc" ? GREEK_PAGE_SHARE : LATIN_PAGE_SHARE)
+        end
+        fallback
+      end
+
+      # Whether another claimed language is printed in +script+ too (deu
+      # beside lat): the letters then cannot name the page's language.
+      def self.script_shared?(code, script, languages)
+        languages.any? { |other| other != code && LANGUAGE_SCRIPTS.fetch(other, []).include?(script) }
+      end
+      private_class_method :script_shared?
+
+      def self.page_language_claims?(languages) = PAGE_LANGUAGES.keys.all? { |code| languages.include?(code) }
+
+      # The per-document OCR figure (see the header) over the lettered
+      # pages' PageScripts; {} when no claimed language names a script.
+      def self.ocr_figures(pages, languages:)
+        scripts = languages.flat_map { |code| LANGUAGE_SCRIPTS.fetch(code, []) }.uniq
+        return {} if scripts.empty? || pages.empty?
+
+        claimed = pages.map { |page| page.in_scripts(scripts) }
+        { "ocr_claimed_scripts" => scripts,
+          "ocr_claimed_script_letter_share" => claimed.sum.fdiv(pages.sum(&:letters)).round(4),
+          "ocr_claimed_script_page_share" =>
+            pages.zip(claimed).count { |page, mine| mine * 2 >= page.letters }.fdiv(pages.size).round(4),
+          "ocr_pages_without_claimed_script" => claimed.count(&:zero?) }
+      end
+
       def initialize(delay: DELAY, slice: SLICE, http: Nabu::ZipFetch.default_http, timeout_backoff: TIMEOUT_BACKOFF)
         super()
         @delay = delay
@@ -534,13 +666,18 @@ module Nabu
         lettered = pages.select { |_ordinal, block| block.match?(/\p{L}/) }
         raise Nabu::ParseError, "#{document_ref.path}: no page with letters" if lettered.empty?
 
+        claims = codes.map { |code| self.class.language_for([code]) }.uniq - [UNDETERMINED]
+        scripts = lettered.map { |_ordinal, block| self.class.page_script(block) }
+        labels = scripts.map { |page| self.class.page_language(page, languages: claims, fallback: language) }
+        metadata = metadata_for(mods, row, otid, document_ref.metadata["work"], codes,
+                                pages.size - lettered.size, lettered.size)
+        metadata.merge!(self.class.ocr_figures(scripts, languages: claims))
+        metadata["page_languages"] = labels.tally.sort.to_h if self.class.page_language_claims?(claims)
         document = Nabu::Document.new(
           urn: document_ref.id, language: language, title: title_for(mods, row, otid),
-          canonical_path: document_ref.path,
-          metadata: metadata_for(mods, row, otid, document_ref.metadata["work"], codes,
-                                 pages.size - lettered.size, lettered.size)
+          canonical_path: document_ref.path, metadata: metadata
         )
-        append_pages(document, lettered, language)
+        append_pages(document, lettered.zip(labels))
         document
       rescue Nabu::ValidationError => e
         raise Nabu::ParseError, "#{document_ref.path}: #{e.message}"
@@ -780,9 +917,10 @@ module Nabu
           raise Nabu::ParseError, "#{path}: no MODS record in the OAI answer"
       end
 
-      # One passage per lettered page block, cited by the block's ordinal.
-      def append_pages(document, blocks, language)
-        blocks.each do |ordinal, block|
+      # One passage per lettered page block, cited by the block's ordinal,
+      # in the page's own language (normalized as that language).
+      def append_pages(document, labelled)
+        labelled.each do |(ordinal, block), language|
           document << Nabu::Passage.new(
             urn: "#{document.urn}:#{ordinal}", language: language,
             text: SourceRead.nfc(block, language: language), sequence: document.size,
