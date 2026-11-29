@@ -17,8 +17,14 @@ module Query
 
     OVERLAY = Nabu::EdubbaOverlay.new(Nabu::TestSupport.fixtures("edubba-overlay"))
 
+    JSESH = Nabu::JseshSigns.load(File.join(Nabu::TestSupport.fixtures("jsesh-signs"), "signs_description.xml"))
+
     def card_for(input, catalog: nil, overlay: nil)
       Nabu::Query::HieroCard.new(hieroglyphs: SIGNS, catalog: catalog, overlay: overlay).run(input)
+    end
+
+    def jsesh_card_for(input)
+      Nabu::Query::HieroCard.new(hieroglyphs: SIGNS, jsesh: JSESH).run(input)
     end
 
     # P72-6: the Edubba didactic overlay joins on the JSESH Gardiner code
@@ -63,6 +69,42 @@ module Query
     def test_unknown_input_is_an_empty_result
       assert_nil card_for("Z99").card
       assert_nil card_for("𓀁").card, "a hieroglyph outside the held file resolves to nothing"
+    end
+
+    # The JSesh sign-description panel joins on the card's JSesh code: MdC
+    # values, variant relations both ways, parts both ways, tags, notes,
+    # and its attribution line. Absent module → no panel.
+    def test_the_jsesh_panel_joins_on_the_code
+      panel = jsesh_card_for("𓀀").card.jsesh_sign
+      assert_equal "A1", panel["code"]
+      assert_equal [{ "value" => "i", "type" => "ideogram", "use" => "keyboard" },
+                    { "value" => "z", "type" => "ideogram", "use" => "palette" }], panel["values"]
+      assert_equal %w[A1A A1B], panel["variants"]
+      assert_equal %w[A77], panel["part_of"]
+      assert_equal ["seated", "holding nothing"], panel["tags"]
+      assert panel["descriptions"]["en"].start_with?("A1-+l has various values")
+      assert_includes panel["attribution"], "CC BY 4.0"
+      g43 = jsesh_card_for("G43").card.jsesh_sign
+      assert_equal [{ "code" => "Z7", "similar" => true, "linguistic" => "full" }], g43["variant_of"]
+    end
+
+    def test_no_jsesh_module_means_no_jsesh_panel
+      assert_nil card_for("G43").card.jsesh_sign
+    end
+
+    # A JSesh code Unicode never encoded (A1A) still gets a card on the
+    # code lane: the Unikemet fields are null, the JSesh panel carries it.
+    def test_a_jsesh_only_code_gets_a_card_without_unikemet_fields
+      card = jsesh_card_for("A1A").card
+      refute_nil card
+      assert_nil card.glyph
+      assert_nil card.codepoint
+      assert_nil card.cat
+      assert_equal "A1A", card.jsesh
+      assert_equal [{ "code" => "A1", "similar" => true, "linguistic" => "partial" }],
+                   card.jsesh_sign["variant_of"]
+      assert_nil jsesh_card_for("Z99").card, "a code neither file holds is still nothing"
+      assert_nil card_for("A1A").card, "without the JSesh module the code stays unresolved"
     end
 
     def test_the_corpus_panel_counts_aes_hiero_inventar_semicolon_bounded
@@ -180,6 +222,8 @@ module Query
       assert_equal "G5", card["jsesh"]
       assert_equal "ḥr", card["fval"]
       assert_nil card["alt_seq"]
+      assert card.key?("jsesh_sign"), "the JSesh panel key rides the contract additively"
+      assert_nil card["jsesh_sign"]
       empty = Nabu::Query::HieroCard.json_payload(card_for("Z99"))
       assert_nil empty["card"]
     end

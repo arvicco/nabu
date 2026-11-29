@@ -126,6 +126,23 @@ rules:
       "nk": "egy:nk"
       "tip-roman": "egy/trad"
 
+  # ── PNM (facet `period` on source pnm): the same three-slice vocabulary
+  # and the same ruled targets as egy-aes-period, transcribing PNM's own
+  # dating sort codes — both codes inside dynasties 11–17 → mk-sip (11,018
+  # inscriptions at the v6 census), both from the 18th Dynasty on → nk
+  # (7,013), both before the 11th → ok-fip (1). An inscription whose
+  # codes straddle two slices ("SIP or early 18th Dyn.", "FIP - 11th
+  # Dyn.": 634) mints no facet and stays bare egy.
+  - id: egy-pnm-period
+    tier: certain
+    sources: [pnm]
+    code: egy
+    facet: period
+    map:
+      "ok-fip": "egy:old"
+      "mk-sip": "egy:mid"
+      "nk": "egy:nk"
+
   # ── Owner ruling 2026-08-09: the Coptic Scriptorium corpus tags its
   # dialect per document ("Sahidic Coptic" 417 · "Bohairic Coptic" 62,
   # censused at ruling); the adapter surfaces it as the `dialect` facet.

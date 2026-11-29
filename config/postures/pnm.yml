@@ -1,0 +1,14 @@
+sources:
+  pnm:
+    # lect machine-postured — the egy-pnm-period rule in lect_facet_rules.yml over the
+    # inscriptions' dating sort codes; kind machine-postured — the pnm fold in kind_map.yml.
+    dating: {posture: dated, note: "18,664 of 18,666 inscriptions (:structured): the dating sort
+        codes' dynasties through the TLA thesaurus bands, deliberately at dynasty grain (a reign-dated
+        object gets its dynasty's band; the label rides raw). Undated: one 'mixed' (upstream's
+        non-claim) and one '21st Dyn.' whose sort codes are empty upstream"}
+    places: {posture: linked, note: "12,683 inscriptions placed by the object's provenance, else its
+        production place: 12,584 with PNM's WGS84 point, 10,799 with a Trismegistos geo id, 109 with
+        a Pleiades id; the owner's origin and the region ride as metadata only"}
+    script: {posture: implied, note: "the titles and names in Egyptological transliteration (ꜣ ꜥ ḥ ḫ
+        ⸗), as PNM writes them; the hieroglyphic spellings ride the annotations as MdC codes, and the
+        inscriptions' own script (hieroglyphs, hieratic) as metadata"}

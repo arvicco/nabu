@@ -1,0 +1,12 @@
+pnm:
+  adapter: Nabu::Adapters::Pnm
+  adopted: "2026-11-29"
+  axes: [egyptian]
+  wired: false   # until the first real sync is verified
+  # Persons and Names of the Middle Kingdom and early New Kingdom (Ilin-Tomich,
+  # Mainz), version 6 (2025-07-04): ONE sha256-pinned MySQL dump from Zenodo
+  # record 15806808, read as text (corph-sql walker). Document = inscription
+  # (18,666), passage = attestation (60,478: the titles and the name as
+  # written, with spellings, name/title records, dossiers and bonds).
+  # LICENSE: CC BY 4.0 (the record; the site footer) → class attribution.
+  sync_policy: manual   # a new database version is a new pin, an owner decision

@@ -2383,6 +2383,35 @@ sources:
       #   (a sale and a purchase deed — the witnesses' subscriptions to a contract)
       "calendar": ritual/festival        # 1 — the Gothic Calendar: the church's commemoration days
       #   (martyrs, apostles) for two months
+  pnm:                     # census 2026-11-29 (dry parse of the v6 dump): 18,666 inscriptions, the
+    metadata: text_content # text_content field (PNM's own genre thesaurus, THOT-keyed); 1,736
+    #                        carry none and mint nothing
+    map:
+      "Name/filiation/title": mark/label              # 7,865 — the owner's name, filiation and titles on
+      #   the object itself (seals, scarabs, statuettes, vessels): an identifying label
+      "Formula htp-di-nsw.t": funerary                # 4,812 — the offering formula for the dead's ka on
+      #   stelae, offering tables and tomb equipment
+      "Funerary text": funerary                       # 562
+      "Administrative text": administrative           # 473 — the papyri's accounts and lists
+      "Shabti text": funerary                         # 475 — the shabti spell (Book of the Dead 6)
+      "Text relating to personal piety": hymn-prayer  # 380 — prayers and votive appeals to a god
+      "Address to the living": funerary               # 364 — the tomb owner's appeal to passers-by
+      #   for the offering formula
+      "Royal text": royal                             # 332
+      "Royal name and titles": royal                  # 278
+      "Container contents description": mark/label    # 265 — the label of what a vessel or box held
+      "Biographical text": funerary                   # 246 — the tomb and stela autobiography, a
+      #   genre of the funerary monument
+      "Canopic jar text": funerary                    # 243
+      "Letter (to the living)": letter                # 234
+      "Expedition text": mark/graffito                # 139 — rock inscriptions left by quarrying and
+      #   mining expeditions (Wadi el-Hudi, Hatnub, Sinai)
+      "Visitor's text": mark/graffito                 # 107 — visitors' graffiti at sacred sites
+      "Hymn": hymn-prayer                             # 103
+      "Literary text": literary                       # 26
+      "Legal text": legal                             # 11
+      "Cadastral document": administrative/register   # 9 — the land register
+      "Letter to the dead": letter                    # 6 — a letter addressed to a deceased relative
   saga-corpus:             # census 2026-11-29 (dry parse of the pinned zip): 49 texts, the monograph
     metadata: collection   # each file's header names as its source (sourceDesc monogr title)
     map:
