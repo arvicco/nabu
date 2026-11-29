@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these nine answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these ten answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 29 November 2026)</span> |
 |---|---|---|---|---|
@@ -23,6 +23,7 @@ A source wears every desk it serves — these nine answer this desk. Holdings ar
 | `coptic-scriptorium` | texts | nc | wired · auto | 502 docs / 74,778 passages |
 | `edubba-overlay` | feature module | attribution | wired · manual | nothing held yet |
 | `elephantine` | papyri & ostraca | attribution | wired · manual | 15,539 docs / 69,350 passages |
+| `jsesh-signs` | feature module | attribution | not yet wired | nothing held yet |
 | `tla-hf` | texts | attribution | wired · manual | 6 docs / 59,524 passages |
 | `ud` | treebank | nc | wired · manual | 97 docs / 339,886 passages |
 | `unikemet` | feature module | open | wired · manual | nothing held yet |

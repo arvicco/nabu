@@ -36,12 +36,13 @@ module MCP
     def tools(catalog: @catalog, fulltext: @fulltext, ledger: nil, links: nil, registry: nil,
               enabled_slugs: nil, pleiades: nil, sign_list: nil, tibetan_words: nil, lects: nil,
               readings: nil, hieroglyphs: nil, lect_rules: nil, lect_override_tiers: nil,
-              vectors: nil)
+              vectors: nil, jsesh_signs: nil)
       Nabu::MCP::Tools.new(catalog: catalog, fulltext: fulltext, ledger: ledger, links: links,
                            registry: registry, enabled_slugs: enabled_slugs, pleiades: pleiades,
                            sign_list: sign_list, tibetan_words: tibetan_words, lects: lects,
                            readings: readings, hieroglyphs: hieroglyphs, lect_rules: lect_rules,
-                           lect_override_tiers: lect_override_tiers, vectors: vectors)
+                           lect_override_tiers: lect_override_tiers, vectors: vectors,
+                           jsesh_signs: jsesh_signs)
     end
 
     def make_document(source: @open, urn: "urn:d:1", title: "Iliad", language: "grc",
@@ -1505,6 +1506,25 @@ module MCP
       assert_equal "U+13143", body.dig("card", "codepoint")
       glyph = payload(char_tools.call("nabu_char", { "query" => "𓅃" }))
       assert_equal "G-12-002", glyph.dig("card", "cat")
+    end
+
+    JSESH_SIGNS = Nabu::JseshSigns.load(
+      File.join(Nabu::TestSupport.fixtures("jsesh-signs"), "signs_description.xml")
+    )
+
+    # The JSesh panel rides the hieroglyph card additively and its dataset
+    # joins the attribution list; a JSesh-only code answers on the name lane.
+    def test_char_hieroglyph_card_carries_the_jsesh_panel_and_its_attribution
+      body = payload(char_tools(jsesh_signs: JSESH_SIGNS).call("nabu_char", { "query" => "G43" }))
+      assert_equal "Z7", body.dig("card", "jsesh_sign", "variant_of", 0, "code")
+      roles = body.fetch("attribution").to_h { |a| [a["source"], a["role"]] }
+      assert_equal({ "unikemet" => "sign spine", "jsesh-signs" => "sign descriptions" }, roles)
+      only = payload(char_tools(jsesh_signs: JSESH_SIGNS).call("nabu_char", { "query" => "A1A" }))
+      assert_nil only.dig("card", "codepoint")
+      assert_equal "A1A", only.dig("card", "jsesh")
+      plain = payload(char_tools.call("nabu_char", { "query" => "G43" }))
+      assert_nil plain.dig("card", "jsesh_sign")
+      assert_equal(%w[unikemet], plain.fetch("attribution").map { |a| a["source"] })
     end
 
     # The reference envelope on the sign card: the answering spine's

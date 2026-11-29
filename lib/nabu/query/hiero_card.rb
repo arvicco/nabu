@@ -16,7 +16,10 @@ module Nabu
       # The card is the seam's Sign record plus the corpus panel
       # ({"passages" => n, "signs" => m}, {} when unprobed/empty).
       Card = Data.define(:glyph, :codepoint, :cat, :unik, :core, :desc, :func,
-                         :fval, :jsesh, :hg, :ifao, :alt_seq, :corpus, :didactic)
+                         :fval, :jsesh, :hg, :ifao, :alt_seq, :corpus, :didactic, :jsesh_sign)
+
+      # The JSesh panel's credit line (the file's CC BY 4.0 grant).
+      JSESH_ATTRIBUTION = "Sign data: JSesh signs_description.xml (Serge Rosmorduc) · CC BY 4.0"
       Result = Data.define(:input, :card)
 
       # Gardiner-style code shape (kEH_JSesh: A1, G43, Aa27D, P8h, O29v…).
@@ -47,15 +50,19 @@ module Nabu
 
       # +overlay+ (P72-6): the Nabu::EdubbaOverlay read seam, or nil when
       # the module is unsynced — the card degrades to no didactic section.
-      def initialize(hieroglyphs:, catalog: nil, overlay: nil)
+      # +jsesh+: the Nabu::JseshSigns read seam, or nil when the
+      # jsesh-signs module is unsynced — the card degrades to no JSesh panel
+      # and the JSesh-only codes stay unresolved.
+      def initialize(hieroglyphs:, catalog: nil, overlay: nil, jsesh: nil)
         @signs = hieroglyphs
         @catalog = catalog
         @overlay = overlay
+        @jsesh = jsesh
       end
 
       def run(input)
         input = Nabu::Normalize.nfc(input.to_s.strip)
-        sign = input.match?(CODE) ? @signs.sign_for_code(input) : @signs.sign_for_glyph(input)
+        sign = input.match?(CODE) ? @signs.sign_for_code(input) || jsesh_only_sign(input) : @signs.sign_for_glyph(input)
         Result.new(input: input, card: sign && card(sign))
       end
 
@@ -77,8 +84,36 @@ module Nabu
           unik: sign.unik, core: sign.core, desc: sign.desc, func: sign.func,
           fval: sign.fval, jsesh: sign.jsesh, hg: sign.hg, ifao: sign.ifao,
           alt_seq: sign.alt_seq, corpus: corpus_panel(sign),
-          didactic: didactic_panel(sign)
+          didactic: didactic_panel(sign), jsesh_sign: jsesh_panel(sign)
         )
+      end
+
+      # A code Unicode never encoded but JSesh describes (A1A — 3,031 of
+      # JSesh's 6,800 at the 2026-11-29 pin): a sign record carrying only
+      # the code, so the card's Unikemet fields are null and the JSesh
+      # panel (and the code-keyed corpus counts) carry it.
+      def jsesh_only_sign(code)
+        return nil unless @jsesh&.sign_for_code(code)
+
+        Nabu::Hieroglyphs::Sign.new(**Nabu::Hieroglyphs::Sign.members.to_h { |member| [member, nil] }, jsesh: code)
+      end
+
+      # The JSesh sign-description panel for the card's code, a plain hash
+      # riding the JSON contract additively; nil = no module or no record.
+      def jsesh_panel(sign)
+        record = sign.jsesh && @jsesh&.sign_for_code(sign.jsesh)
+        return nil unless record
+
+        {
+          "code" => record.code, "always_display" => record.always_display,
+          "values" => record.values.map { |v| { "value" => v.value, "type" => v.type, "use" => v.use } },
+          "variant_of" => record.variant_of.map do |v|
+            { "code" => v.code, "similar" => v.similar, "linguistic" => v.linguistic }
+          end,
+          "variants" => record.variants, "contains" => record.contains, "part_of" => record.part_of,
+          "tags" => record.tags, "descriptions" => record.descriptions,
+          "attribution" => JSESH_ATTRIBUTION
+        }
       end
 
       # The Edubba overlay for the sign's Gardiner code (P72-6): the

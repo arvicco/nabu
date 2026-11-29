@@ -737,7 +737,8 @@ module Nabu
         catalog = open_catalog(config)
         begin
           Nabu::Query::HieroCard.new(hieroglyphs: signs, catalog: catalog,
-                                     overlay: Nabu::EdubbaOverlay.load_default(config: config)).run(input)
+                                     overlay: Nabu::EdubbaOverlay.load_default(config: config),
+                                     jsesh: Nabu::JseshSigns.load_default(config: config)).run(input)
         ensure
           catalog&.disconnect
         end
@@ -931,9 +932,10 @@ module Nabu
         core = { "C" => "core", "L" => "legacy" }[card.core]
         header += "  ·  #{core}" if core
         say header
+        say "(no Unicode codepoint — a JSesh sign; nabu sync unikemet holds the encoded set)" if card.codepoint.nil?
         say card.desc if card.desc
         say ""
-        say "catalog: #{card.cat} (Unicode kEH_Cat)  ·  UniK #{card.unik}"
+        say "catalog: #{card.cat} (Unicode kEH_Cat)  ·  UniK #{card.unik}" if card.cat
         say "function: #{card.func}" if card.func
         say "value: #{card.fval}" if card.fval
         concordances = []
@@ -941,6 +943,7 @@ module Nabu
         concordances << "IFAO #{card.ifao}" if card.ifao
         say "concordances: #{concordances.join('  ·  ')}" if concordances.any?
         say "alternate sequence: #{card.alt_seq}" if card.alt_seq
+        print_hiero_jsesh(card.jsesh_sign)
         print_hiero_didactic(card.didactic)
         return if card.corpus.empty?
 
@@ -954,6 +957,33 @@ module Nabu
         # with the word-token grain and the damaged (<unclear>) share.
         lines << format_aed_hiero_postings(card.corpus) if card.corpus["aed_texts"]
         say "in the wild: #{lines.join(' · ')}"
+      end
+
+      # The JSesh sign-description section: MdC values with their kind,
+      # variant relations both ways, parts both ways, tags, the sign note
+      # (JSesh's own inline markup, verbatim), the credit line. Absent
+      # relations are absent lines.
+      def print_hiero_jsesh(panel)
+        return if panel.nil?
+
+        say ""
+        say "JSesh:"
+        unless panel["values"].empty?
+          values = panel["values"].map { |v| "#{v['value']} (#{v['type']}, #{v['use']})" }
+          say "  values (MdC): #{values.join('  ·  ')}"
+        end
+        unless panel["variant_of"].empty?
+          bases = panel["variant_of"].map do |v|
+            "#{v['code']} (#{v['linguistic']}#{', similar' if v['similar']})"
+          end
+          say "  variant of: #{bases.join('  ·  ')}"
+        end
+        say "  variants: #{panel['variants'].join(' ')}" unless panel["variants"].empty?
+        say "  contains: #{panel['contains'].join(' ')}" unless panel["contains"].empty?
+        say "  part of: #{panel['part_of'].join(' ')}" unless panel["part_of"].empty?
+        say "  tags: #{panel['tags'].join(', ')}" unless panel["tags"].empty?
+        panel["descriptions"].each { |lang, text| say "  note (#{lang}): #{text.gsub("\n", ' ')}" }
+        say "  #{panel['attribution']}"
       end
 
       def format_aed_hiero_postings(corpus)

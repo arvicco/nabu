@@ -1,0 +1,15 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# adapter_test is null: jsesh-signs is a feature module (kind: module) —
+# discover yields nothing and parse is unreachable; the work is the
+# Nabu::JseshSigns read seam (test/jsesh_signs_test.rb) and its panel on
+# the Egyptian card (test/query/hiero_card_test.rb).
+source: jsesh-signs
+adapter_test:
+retrieved: '2026-11-29'
+files:
+- path: signs_description.xml
+  url: https://raw.githubusercontent.com/rosmord/jsesh/f463cdd61bc4066e2fe8960cda9a2ec1fa74ee5e/jsesh/src/main/resources/jsesh/glyphs/resources/signs_description.xml
+  whole: false
+  trim: 12 of the 6,800 sign records (A1 A1A A1B A5 A77 G5 G43 G43A N35 N46 N46A Z7) and the taxonomy lines of three tags, every kept line byte-verbatim (the README lists why each was kept)

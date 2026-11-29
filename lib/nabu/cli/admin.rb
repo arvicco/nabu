@@ -281,7 +281,7 @@ module Nabu
           # The sign-card seams (P68-3, nabu_char): same lazy feature-detect
           # posture — CDLI readings ride canonical/osl/00etc, the Egyptian
           # spine canonical/unikemet.
-          readings: :auto, hieroglyphs: :auto,
+          readings: :auto, hieroglyphs: :auto, jsesh_signs: :auto,
           # Tibetan word segmentation (P54-2): :auto = feature-detect
           # canonical/nabu-data lazily inside Query::Show (nothing loads
           # unless nabu_show is asked for a segmented render); an unsynced
