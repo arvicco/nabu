@@ -236,7 +236,7 @@ module Nabu
       private
 
       def xml(path)
-        Nokogiri::XML(File.read(path, encoding: "UTF-8")) { |config| config.strict.nonet }
+        Nokogiri::XML(SourceRead.utf8_file(path, label: "wulfila")) { |config| config.strict.nonet }
       rescue Nokogiri::XML::SyntaxError => e
         raise WulfilaParser::Error, "#{File.basename(path)} is not well-formed XML: #{e.message}"
       end
@@ -261,15 +261,13 @@ module Nabu
       def read_tokens(path)
         book = nil
         segment = nil
-        File.open(path, encoding: "UTF-8") do |io|
-          Nokogiri::XML::Reader(io).each do |node|
-            next unless node.node_type == Nokogiri::XML::Reader::TYPE_ELEMENT
+        Nokogiri::XML::Reader(SourceRead.utf8_file(path, label: "wulfila")).each do |node|
+          next unless node.node_type == Nokogiri::XML::Reader::TYPE_ELEMENT
 
-            case node.name
-            when "book" then book = node.attribute("id")
-            when "segment" then segment = segment!(node, book)
-            when "token" then token!(fragment(node), segment)
-            end
+          case node.name
+          when "book" then book = node.attribute("id")
+          when "segment" then segment = segment!(node, book)
+          when "token" then token!(fragment(node), segment)
           end
         end
       rescue Nokogiri::XML::SyntaxError => e

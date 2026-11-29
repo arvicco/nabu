@@ -268,7 +268,7 @@ module Nabu
       # ID; a saved web page or an empty file is not. One sentence.
       def self.psd_complaint(path)
         return "not a <band>.<text>.psd file name" unless member_match(File.basename(path))
-        return nil if File.binread(path).match?(/\(ID [^,\s()]+,[^)\s]+\)/n)
+        return nil if SourceRead.binary_file(path, &:read).match?(/\(ID [^,\s()]+,[^)\s]+\)/n)
 
         "no Penn tree IDs (ID <text>,<ref>) — is this a PCMEP .psd file?"
       rescue SystemCallError

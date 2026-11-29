@@ -1149,7 +1149,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 869 documents / 273,826 passages
-    canonical_display: 1.3 GB
+    canonical_display: 1.4 GB
   e84000:
     name: 84000 — Translating the Words of the Buddha (English Kangyur translations)
     license_class: nc
@@ -1843,7 +1843,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 145 documents / 59,229 passages
-    canonical_display: 73 MB
+    canonical_display: 72 MB
   ircyr:
     name: IRCyr2020 — Inscriptions of Roman Cyrenaica (Reynolds, Roueché, Bodard et
       al.; King's College London)

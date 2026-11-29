@@ -75,10 +75,8 @@ module Nabu
       private
 
       def each_node
-        File.open(@path, encoding: "UTF-8") do |io|
-          Nokogiri::XML::Reader(io).each do |node|
-            yield node if node.node_type == Nokogiri::XML::Reader::TYPE_ELEMENT
-          end
+        Nokogiri::XML::Reader(SourceRead.utf8_file(@path, label: "mim-xml")).each do |node|
+          yield node if node.node_type == Nokogiri::XML::Reader::TYPE_ELEMENT
         end
       rescue Nokogiri::XML::SyntaxError => e
         raise Error, "#{File.basename(@path)} is not well-formed XML: #{e.message}"

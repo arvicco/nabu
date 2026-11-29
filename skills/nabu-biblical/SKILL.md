@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: biblical
   origin: hand-tuned
-  sources: "betamasaheft-works bhsa bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla macula-greek opengnt oshb peshitta sblgnt sdbh sefaria stepbible-tagnt syriac-corpus syriac-htr-gt typikon-bible ud vulgate"
+  sources: "betamasaheft-works bhsa bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla macula-greek opengnt oshb peshitta sblgnt sdbh sefaria stepbible-tagnt syriac-corpus syriac-htr-gt typikon-bible ud vulgate wulfila"
 ---
 
 # The Biblical scholar — the `biblical` desk
@@ -52,6 +52,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `typikon-bible` | typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic and the Old Georgian Bible (dump 2026-09-21) | attribution |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 | `vulgate` | Biblia Sacra Vulgata Clementina (Tweedale/eBible.org, via open-bibles) | open |
+| `wulfila` | Project Wulfila — the Gothic Bible (Streitberg 1919), lemmatized and tagged | nc |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

@@ -23,7 +23,7 @@ class SearchGlossLinesCommandTest < Minitest::Test
       assert_match(/  text: /, out)
       assert_match(/1 hit in token gloss lines/, out)
       assert_match(/nabu show <urn>/, out)
-      scope = /gloss-lines index covers: achemenet 5 · aes \d+ · bhsa \d+ · ceipom 0 · macula-greek 0 · tlhdig \d+/
+      scope = /gloss-lines index covers: achemenet 5 · aes \d+ · bhsa \d+ · ceipom 0 · macula-greek 0 · rea \d+ · tlhdig \d+/
       assert_match(scope, out)
     end
   end
