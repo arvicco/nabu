@@ -1,0 +1,18 @@
+sources:
+  ycoe:
+    # kind machine-postured — the ycoe fold in kind_map.yml over the Text
+    # Information record's Genre (all 100 texts).
+    lect: {posture: identity, note: "ang IS Old English. The record's Dialect (West Saxon,
+        Anglian Mercian, Kentish and their slash compounds, X = unknown; 71 of 100 texts) and
+        the file name's Helsinki period (O1–O4) ride as metadata and facets only — the
+        nabu-lects registry carries no Old English stage or dialect node to land them on"}
+    dating: {posture: dated, note: "all 100 texts (:structured): Ker's manuscript date from the
+        Text Information record on 92 (century, half and quarter bounds; in./med./ex. and the
+        x/xi turn declared coarse — the whole century), else the file name's Helsinki period
+        of composition, class composition (8: the six charter files, coaelhom, cowulf).
+        composition_period and manuscript_period ride beside it"}
+    places: {posture: unplaced, note: "the record names manuscripts (library and shelfmark —
+        the witness's present home, not a place of writing) and dialects (a language claim);
+        no place of origin is stated"}
+    script: {posture: implied, note: "Latin script; upstream's ASCII letter codes (+t þ, +d ð,
+        +a æ, +e ȩ and capitals) decoded at parse"}

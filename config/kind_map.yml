@@ -2219,6 +2219,53 @@ sources:
       "Vernacular": "a register label (speech-near Yiddish), not a genre — the court
         testimony, the 1798 Amsterdam diskurs, Grine felder (a play) and Royte
         pomerantsen (folk jokes); 4 texts, reviewed"
+  ycoe:                    # census 2026-11-29 (the pinned zip): 100 texts, the Text Information
+    metadata: genre        # record's Genre on ALL — Helsinki's for its texts, the YCOE team's
+    #                        for the rest (info/YcoeTextInfo.htm)
+    map:
+      "Biography, lives": hagiography              # 18 — Ælfric's Lives of Saints, Gregory's Dialogues
+      #   (C, H), the Old English Martyrology (comart1–3), the lives of Chad, Christopher,
+      #   Euphrosyne, Eustace, James, Margaret (C, T), Mary of Egypt, Neot, Vincent, the Seven
+      #   Sleepers, the Holy Rood-Tree
+      "Religious treatise": theology/treatise      # 16 — Ælfric's pastoral letters (to Wulfstan,
+      #   Wulfsige, Wulfgeat, Sigeweard, Sigefyrth), the Pastoral Care (two manuscripts), the
+      #   Elucidarium, Adrian and Ritheus, Solomon and Saturn I–II, the Vision of Leofric
+      "Religious Treatise": theology/treatise      # 2 — the same label with a capital T: Alcuin's De
+      #   virtutibus et vitiis, Augustine's Soliloquies
+      "Laws": legal/law                            # 10 — Alfred (and his introduction), Ine,
+      #   Æthelred V and VI, Cnut I and II, William, the Northumbrian priests' law, Gerefa
+      "Ecclesiastical laws": legal/law             # 4 — the Canons of Edgar, the Institutes of Polity
+      #   (two manuscripts each)
+      "Rule": legal/law                            # 2 — the Benedictine Rule and Chrodegang's Rule:
+      #   the community's own law (the house folds "Ecclesiastical laws" here too)
+      "Charters and Wills": legal                  # 6 — codocu1–4: grants, leases, wills; the head,
+      #   since each file mixes instrument types
+      "Homilies": sermon/homily                    # 7 — Ælfric's Catholic Homilies I–II and his
+      #   Supplemental Homilies, Wulfstan, the Augustine homily, Vercelli homilies I and IX
+      "HomS: Homilies HomU: Homilies LS: Biography, Lives": sermon/homily  # 2 — the Blickling and
+      #   Vercelli collections, declared COARSE: homilies with saints' lives among them; the
+      #   collection is a homiliary
+      "History": historiography                    # 6 — the Old English Bede, Orosius, the Chronicle
+      #   manuscripts A, C, D, E
+      "Bible": scripture                           # 4 — the West Saxon Gospels, the Old English
+      #   Heptateuch, the Exodus and Genesis texts of other manuscripts
+      "Apocrypha": literary/narrative              # 5 — the Gospel of Nicodemus (A, C, D, E) and the
+      #   Vindicta Salvatoris: non-canonical gospel narrative ("scripture" is the canon by its own
+      #   description)
+      "Preface": paratext/preface                  # 6 — Ælfric's prefaces (Catholic Homilies I and
+      #   II, Lives of Saints, Genesis), the prefaces to the Pastoral Care and the Soliloquies
+      "Epilogue": paratext                         # 1 — Ælfric's epilogue to Genesis
+      "Handbooks, medicine": scholarly/medicine    # 4 — Bald's Leechbook, the Lacnunga, the
+      #   Herbarium, the Medicina de quadrupedibus
+      "Science, astronomy": scholarly/astronomy    # 1 — Ælfric's De temporibus anni
+      "Science": scholarly                         # 1 — Byrhtferth's Manual (computus)
+      "Geography": scholarly                       # 1 — the Marvels of the East, declared COARSE
+      "Philosophy": philosophy                     # 2 — the Old English Boethius, the Distichs of Cato
+      "Fiction": literary/narrative                # 1 — Apollonius of Tyre
+      "Travelogue": literary/diary/travelogue      # 1 — Alexander's Letter to Aristotle
+  ycoep:                   # the corpus's own scope (the York page: "a selection of poetic
+    source_kind: literary/poetry  # texts from the Old English Section of the Helsinki Corpus")
+    #   — all 14 files are verse; the zip carries no per-text genre (the pcmep whole-source shape)
   divinum-officium:          # census 2026-11-04 (full-tree parse at master 85183a9b): 4,003
     metadata: book_part      # documents; book_part = the Latin tree's own top directory
     #                          (the Cist/M/OP use suffix stripped; Psalterium/Psalmorum split
