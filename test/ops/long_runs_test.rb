@@ -337,4 +337,41 @@ class LongRunsTest < Minitest::Test
   ensure
     ledger&.disconnect
   end
+
+  # -- the in-process long commands' card ----------------------------------------
+
+  def test_a_command_card_records_this_process_and_ends_once
+    card = L::CommandCard.open(kind: "embed", scope: "corpus", local_dir: @config.local_dir, price_seconds: 90,
+                               price_note: "census")
+    read = cards.find(card.id)
+    assert_equal ["embed", "corpus", Process.pid, "running", 90.0, "owner", nil],
+                 [read.kind, read.scope, read.pid, read.state, read.price_seconds, read.started_by,
+                  read.heartbeat_every]
+    card.done!("embedded 3 passages")
+    card.close!(RuntimeError.new("late"))
+    assert_equal ["finished", 0, "embedded 3 passages"], ending(card.id)
+  end
+
+  def ending(id)
+    card = cards.find(id)
+    [card.state, card.exit_status, card.result]
+  end
+
+  def test_a_command_card_closed_by_an_error_or_an_interrupt
+    failed = L::CommandCard.open(kind: "index", scope: "a,b", local_dir: @config.local_dir)
+    failed.close!(Thor::Error.new("index refresh: boom\nmore"))
+    assert_equal ["finished", 1, "index of a,b did NOT complete (index refresh: boom)"], ending(failed.id)
+
+    stopped = L::CommandCard.open(kind: "lemma", scope: "lat", local_dir: @config.local_dir)
+    stopped.close!(Interrupt.new)
+    assert_equal ["stopped", 130, "lemma of lat interrupted (Interrupt)"], ending(stopped.id)
+  end
+
+  def test_the_refusal_line_is_the_table_s
+    assert_nil L.refusal(kind: "embed", scope: "corpus", local_dir: @config.local_dir, label: "embed")
+    id = cards.start!(kind: "rebuild", scope: "corpus", pid: Process.pid, started_by: "owner")
+    assert_equal "embed refused — a rebuild is running (pid #{Process.pid}, run card #{id}) — embed is a " \
+                 "side-store writer, which may not start beside a rebuild",
+                 L.refusal(kind: "embed", scope: "corpus", local_dir: @config.local_dir, label: "embed")
+  end
 end

@@ -2,6 +2,9 @@
 
 # Nabu::CLI — the `nabu index` subcommand family (IndexCLI). Carved out of
 # lib/nabu/cli.rb, the registry that loads it.
+require "English"
+require_relative "../ops/long_runs"
+
 module Nabu
   # `nabu index` (P112-3): the fulltext-index operations surface.
   class IndexCLI < Thor
@@ -106,6 +109,8 @@ module Nabu
         raise Thor::Error, "index refresh: no catalog at #{config.catalog_path} — " \
                            "run bin/nabu sync #{slugs.first} first"
       end
+      scope = slugs.join(",")
+      admit_long_command!(config, kind: "index", scope: scope, label: "index refresh")
 
       # The proportionality law's preflight (Nabu::IndexPreflight): the
       # plan prints and a long one refuses BEFORE any db is opened for
@@ -122,13 +127,18 @@ module Nabu
                                           fallback: rebuild_fallback?(config))
       shadow = priced.sum(&:seconds)
       evidenced = priced.any? { |stage| stage.stage == Nabu::IndexPreflight::FALLBACK_STAGE && stage.ledgered }
-      if slugs.one?
-        run_refresh(config, registry, slugs.first, shadow: shadow, evidenced: evidenced)
-      else
-        run_wave_refresh(config, registry, slugs, shadow: shadow, evidenced: evidenced)
-      end
+      card = Nabu::Ops::LongRuns::CommandCard.open(kind: "index", scope: scope, local_dir: config.local_dir,
+                                                   **refresh_price(config, slugs, shadow))
+      result = if slugs.one?
+                 run_refresh(config, registry, slugs.first, shadow: shadow, evidenced: evidenced)
+               else
+                 run_wave_refresh(config, registry, slugs, shadow: shadow, evidenced: evidenced)
+               end
+      card.done!(result)
     rescue Nabu::Error => e
       raise Thor::Error, "index refresh: #{e.message}"
+    ensure
+      card&.close!($ERROR_INFO)
     end
 
     desc "maintain", "The maintenance rail: stale-aggregate recomputes, merge consolidation, WAL truncation"
@@ -167,6 +177,8 @@ module Nabu
         raise Thor::Error, "index maintain: no catalog at #{config.catalog_path} — recomputes read it"
       end
 
+      admit_long_command!(config, kind: "maintain", scope: "corpus", label: "index maintain")
+
       run_maintain(config)
     rescue Nabu::Error => e
       raise Thor::Error, "index maintain: #{e.message.delete_prefix('index maintain: ')}"
@@ -179,6 +191,10 @@ module Nabu
         fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
         narrator = Nabu::CLI.new
         estimate = Nabu::IndexWatcher.ledger_estimate(ledger, kind: Nabu::Store::IndexMaintenance::KIND)
+        card = Nabu::Ops::LongRuns::CommandCard.open(
+          kind: "maintain", scope: "corpus", local_dir: config.local_dir, price_seconds: estimate,
+          price_note: ("ledger: the last index maintain run" if estimate)
+        )
         started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         report = supervise(config, label: "index maintain", estimate: estimate) do |tee|
           Nabu::Store::IndexMaintenance.run!(catalog: catalog, fulltext: fulltext, ledger: ledger,
@@ -189,17 +205,20 @@ module Nabu
           Nabu::Store::IndexMaintenance.aux_wal_paths(config),
           progress: narrator.progress_reporter
         )
-        print_maintain(report, Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, aux: aux)
+        card.done!(print_maintain(report, Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, aux: aux))
       ensure
+        card&.close!($ERROR_INFO)
         fulltext&.disconnect
         catalog&.disconnect
         ledger&.disconnect
       end
 
+      # Prints the report; returns its headline (the run card's result line).
       def print_maintain(report, seconds, aux: {})
         recomputed = report.recomputed.empty? ? "no stale aggregates" : "recomputed #{report.recomputed.join(', ')}"
-        say "index maintain: #{recomputed}; #{report.merge_chunks} merge chunks; WAL truncated " \
-            "(#{format_duration(seconds)})"
+        headline = "index maintain: #{recomputed}; #{report.merge_chunks} merge chunks; WAL truncated " \
+                   "(#{format_duration(seconds)})"
+        say headline
         report.gauges_after.each do |table, gauges|
           was = report.gauges_before[table]
           say "  #{table}: #{"#{was[:segments]} → " if was}#{gauges[:segments]} segments · " \
@@ -214,6 +233,7 @@ module Nabu
                   end
           say "  #{label} WAL: #{state}"
         end
+        headline
       end
 
       # The stale-aggregate flags (Store::StaleAggregates): what the
@@ -259,6 +279,28 @@ module Nabu
         fulltext&.disconnect
       end
 
+      # The overlap table at the command's start (Ops::RunAdmission over
+      # the live run cards): a refusal is the table's one line, exit 1.
+      def admit_long_command!(config, kind:, scope:, label:)
+        line = Nabu::Ops::LongRuns.refusal(kind: kind, scope: scope, local_dir: config.local_dir, label: label)
+        raise Thor::Error, line if line
+      end
+
+      # The refresh's run-card price: the watcher's own estimate (slices +
+      # the priced shadow/fallback), read through a short read-only ledger
+      # handle; unpriced on a box with no history.
+      def refresh_price(config, slugs, shadow)
+        ledger = Nabu::Store.connect(config.history_path, readonly: true) if File.exist?(config.history_path)
+        seconds = if ledger
+                    refresh_estimate(ledger, slugs + ["corpus"], shadow)
+                  else
+                    (shadow.positive? ? shadow : nil)
+                  end
+        { price_seconds: seconds, price_note: ("ledger: slice stages + forecast shadow/fallback" if seconds) }
+      ensure
+        ledger&.disconnect
+      end
+
       # The watcher's estimate: the ledger's slice stages plus the priced
       # shadow (+shadow+ seconds, 0 when none is forecast); nil when
       # neither has history.
@@ -290,7 +332,9 @@ module Nabu
         end
         narrator.finish_progress
         seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
-        say "index refresh: #{slug} — indexed #{indexed} passages (#{format_duration(seconds)})"
+        line = "index refresh: #{slug} — indexed #{indexed} passages (#{format_duration(seconds)})"
+        say line
+        line
       ensure
         catalog&.disconnect
         ledger&.disconnect
@@ -321,8 +365,10 @@ module Nabu
         narrator.finish_progress
         seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
         counts.each { |slug, indexed| say "index refresh: #{slug} — indexed #{indexed} passages" }
-        say "index refresh: wave of #{slugs.size} sources (#{slugs.join(', ')}) — indexed " \
-            "#{counts.values.sum} passages (#{format_duration(seconds)})"
+        line = "index refresh: wave of #{slugs.size} sources (#{slugs.join(', ')}) — indexed " \
+               "#{counts.values.sum} passages (#{format_duration(seconds)})"
+        say line
+        line
       ensure
         catalog&.disconnect
         ledger&.disconnect

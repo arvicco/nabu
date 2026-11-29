@@ -699,7 +699,11 @@ On this box run them as `bundle exec rake …` (§2).
 ### 8c. What is running — `nabu runs`
 
 Long runs keep a run card under `local/runs/` (architecture §20): the
-trickle crawls, the loads, both rebuild flavours.
+trickle crawls, the loads, both rebuild flavours, `index refresh`, `index
+maintain`, `embed` and `lemma-enrich`. Those last four also ask the overlap
+table at start: each refuses (one line, exit 1) beside a live rebuild,
+`index refresh` / `index maintain` beside another live index writer, and
+`embed` / `lemma-enrich` beside another live run of the same store.
 
 | Command | What / when | Notes |
 |---|---|---|

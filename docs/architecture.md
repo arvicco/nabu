@@ -3337,7 +3337,10 @@ at 120 s or the lane's own pace when slower) and both rebuild flavours
 price and its run log, the incremental run is unpriced because the only
 ledger estimate is the full rebuild's; heartbeat on stages and load ticks,
 none declared, since a corpus stage can be silent for hours). A refused
-rebuild writes no card.
+rebuild writes no card. Beside them: the detached load (kind `load`,
+below), and `index refresh` / `index maintain` / `embed` / `lemma-enrich`
+(kinds `index` / `maintain` / `embed` / `lemma`, see the overlap table's
+start points); the crawl also writes the QUEUED load follow-up.
 
 **`nabu runs`** (`lib/nabu/cli/runs.rb`) lists the cards — live first, then
 the queued ones in their own group, then the 20 most recent ended ones
@@ -3440,8 +3443,32 @@ message:
 - **the load start** (`nabu runs start load`) — the table over the live
   cards before any card is written or child spawned.
 
-Not asked yet: `index refresh` / `index maintain`, `embed` and
-`lemma-enrich`. None of them has a guard of its own against a rebuild or a
-same-class run today, so asking the table there would add refusals where
-the command now proceeds; they are left as they are until that change is
-made deliberately.
+- **`index refresh`, `index maintain`, `embed`, `lemma-enrich`** (kinds
+  index — scope the slugs, comma-joined — maintain, embed, lemma — scope
+  the language) — the table over the live cards at the command's start
+  (after its own argument and "no catalog / no index" checks, before any
+  store opens for writing; `LongRuns.refusal`): a refusal prints
+  `<command> refused — <the table's line>` and exits 1. Each then writes
+  its own run card through the Recorder (`LongRuns::CommandCard`: this
+  process's pid, the declared starter, the price it already computes —
+  the refresh's watcher estimate of slices plus forecast shadow, the
+  maintain's last ledgered run, the embed and lemma census ETAs; no
+  declared heartbeat, so these cards never read stalled but do read died
+  and overrun), finished with the command's own summary line, `stopped`
+  (exit 130) on an interrupt, `finished` exit 1 on any other error. The
+  read-only modes (`embed --status`, `lemma-enrich --dry-run` /
+  `--spot-check`) ask nothing and write no card; `lemma-enrich --index` and
+  `--index-only` ride the one lemma card (the projection writes
+  passage_lemmas, but the run is classed by its kind, side store).
+
+  These commands had no guard of their own against a rebuild or a
+  same-class run, so the ask ADDS refusals where they used to proceed: all
+  four refuse beside a live rebuild card; `index refresh` and `index
+  maintain` refuse beside a live index or maintain card (one index writer
+  at a time); `embed` refuses beside a live embed card, `lemma-enrich`
+  beside a live lemma card (one run per store). Since only these commands
+  write index / maintain / embed / lemma cards, the same-class refusals can
+  only meet runs started after this change. A live crawl or a catalog
+  writer (a sync, a detached load) never refuses them — catalog writers
+  queue on the write window, which is how a detached load's own deferred
+  refresh runs beside its card.

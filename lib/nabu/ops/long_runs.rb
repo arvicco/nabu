@@ -349,6 +349,68 @@ module Nabu
         end
       end
 
+      # -- the in-process long commands (index refresh / maintain, embed,
+      # lemma-enrich) -----------------------------------------------------------
+
+      # The overlap table's verdict for a long command starting in THIS
+      # process, over the live cards: the caller refuses with the verdict's
+      # one line when it does not admit.
+      def self.admission(kind:, scope:, local_dir:)
+        RunAdmission.decide(kind: kind, scope: scope, live: cards(local_dir).live)
+      end
+
+      # The refusal line a long command (+label+) prints when the table
+      # does not admit it; nil when it does.
+      def self.refusal(kind:, scope:, local_dir:, label:)
+        verdict = admission(kind: kind, scope: scope, local_dir: local_dir)
+        verdict.admit? ? nil : "#{label} refused — #{verdict.reason}"
+      end
+
+      # The run card of a long command running in THIS process (its pid,
+      # the declared starter, the price it announced), written through the
+      # never-fail Recorder. No heartbeat is declared — these commands have
+      # no common progress hook — so the card never reads stalled; died
+      # and overrun still read. The command ends it with #done! (one
+      # result line) or, from its ensure, #close! with the error in flight:
+      # an interrupt reads stopped (exit 130), anything else finished with
+      # exit 1. Whichever comes first wins; the other is a no-op.
+      class CommandCard
+        def self.open(kind:, scope:, local_dir:, price_seconds: nil, price_note: nil,
+                      warn: ->(line) { Kernel.warn(line) })
+          recorder = RunCards::Recorder.new(cards: LongRuns.cards(local_dir), warn: warn)
+          recorder.start!(kind: kind, scope: scope, pid: Process.pid, started_by: RunCards.started_by,
+                          price_seconds: price_seconds, price_note: price_note)
+          new(recorder, "#{kind} of #{scope}")
+        end
+
+        def initialize(recorder, subject)
+          @recorder = recorder
+          @subject = subject
+          @ended = false
+        end
+
+        def id = @recorder.id
+
+        def done!(result)
+          return if @ended
+
+          @ended = true
+          @recorder.finish!(state: "finished", exit_status: 0, result: result)
+        end
+
+        def close!(error)
+          return if @ended
+
+          @ended = true
+          if error.is_a?(SignalException)
+            @recorder.finish!(state: "stopped", exit_status: 130, result: "#{@subject} interrupted (#{error.class})")
+          else
+            reason = error&.message.to_s.lines.first&.chomp || "interrupted"
+            @recorder.finish!(state: "finished", exit_status: 1, result: "#{@subject} did NOT complete (#{reason})")
+          end
+        end
+      end
+
       # Live trickles that carry no run card (started before run cards
       # existed): [[slug, pid]] — `nabu runs` names them so they are never
       # invisible; `rake trickle:stop[slug]` stops them as before.
