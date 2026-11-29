@@ -47,6 +47,7 @@ latin-romance:
   - pleias-french-books
   - socinian-letters
   - wellcome
+  - e-rara
 papyri: [papyri-ddbdp]
 latin-inscriptions: [edh, edcs]
 greek-inscriptions: [aio]
@@ -184,6 +185,7 @@ germanic:
   - corpus-gysseling
   - corpus-oudfries
   - ppchy
+  - pcmep
   - rundata
   - runesdb
   - grand-tour

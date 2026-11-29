@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "aio analecta-hymnica cgpg cllg-freed cllg-sc corpus-corporum croala damos dbbe digiliblt diorisis dprr first1k-greek formulae-open glaux glt hypotactic ig-cyprus josephus-latin lasla lexica lila noscemus openmgh pedecerto perseus-greek perseus-latin proiel pta sigla suda-translations ud vulgate wellcome"
+  sources: "aio analecta-hymnica cgpg cllg-freed cllg-sc corpus-corporum croala damos dbbe digiliblt diorisis dprr e-rara first1k-greek formulae-open glaux glt hypotactic ig-cyprus josephus-latin lasla lexica lila noscemus openmgh pedecerto perseus-greek perseus-latin proiel pta sigla suda-translations ud vulgate wellcome"
 ---
 
 # The Classicist — the `classical` desk
@@ -35,6 +35,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `digiliblt` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CIRCSE CoNLL-U) | attribution |
 | `diorisis` | Diorisis Ancient Greek Corpus (Vatri & McGillivray, figshare v1 2018) | attribution |
 | `dprr` | DPRR — Digital Prosopography of the Roman Republic (person authority) | nc |
+| `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | research_private |
 | `first1k-greek` | Open Greek and Latin — First1KGreek | attribution |
 | `formulae-open` | Formulae – Litterae – Chartae: formulae-open (early medieval charters) | attribution |
 | `glaux` | GLAUx — the Greek Language Automated (Keersmaekers) | attribution |

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: arabic
   origin: generated
-  sources: "althurayya corpus-coranicum corpus-coranicum-manuscripts corpus-coranicum-variants diccas kitab kitab-reuse lane-lexicon makhzan ociana openiti ottoman-ocr pgp-geniza quranic-corpus wiktionary-ar"
+  sources: "althurayya corpus-coranicum corpus-coranicum-manuscripts corpus-coranicum-variants diccas kitab kitab-reuse lane-lexicon makhzan ociana openiti ottoman-ocr pgp-geniza quranic-corpus tanzil wiktionary-ar"
 ---
 
 # The Arabist — the `arabic` desk
@@ -37,6 +37,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ottoman-ocr` | OttomanOCR-search — machine OCR of printed Ottoman Turkish books (1729–1923 printings) | nc |
 | `pgp-geniza` | Princeton Geniza Project — documentary Geniza editions and translations (pgp-metadata) | nc |
 | `quranic-corpus` | Quranic Arabic Corpus — morphology, version 0.4 (Kais Dukes, University of Leeds) | research_private |
+| `tanzil` | Tanzil Quran Text — Uthmani, version 1.1 (Tanzil Project) | attribution |
 | `wiktionary-ar` | Wiktionary Arabic — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
