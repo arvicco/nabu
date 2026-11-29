@@ -1,0 +1,28 @@
+edb:   # 02-sources row 462
+  adapter: Nabu::Adapters::Edb
+  adopted: "2026-11-29"
+  axes: [epigraphy]
+  # The edh/edr/edcs epigraphy precedent: damaged Latin inscriptions are the
+  # trigram fragment desk's designed constituency, and silver lemmas land
+  # only where Lewis-Short attests them (invented proper-name nominatives
+  # are the epigraphic error class).
+  fuzzy_index: true
+  lemma_dictionary_filter: true
+  wired: false   # EXPECTED FIRST SYNC (whole-zip dry parse through the adapter, 2026-11-29):
+                 # bin/nabu sync edb — ONE streamed Zenodo GET, 73,795,003 B
+                 # (sha256 pinned in the adapter, md5 matches Zenodo's), ~202 MB
+                 # canonical unpacked. EXPECT 40,760 docs / 97,861 passages,
+                 # 0 errored (20 :text fallbacks, 1 metadata-only); skipped by
+                 # rule 1 (__MACOSX/._EDB), 0 unrecognized. Parse ~19 s
+                 # single-process measured.
+  # EDB — the Epigraphic Database Bari (edb.uniba.it; Carlo Carletti,
+  # Antonio Enrico Felle, Anita Rocco et al., Università di Bari), the
+  # inscriptions by Christians of Rome, 3rd–8th century CE, mostly the
+  # ICVR nova series. Zenodo record 3575485 (2019-12-14), one EDB.zip of
+  # 40,760 EpiDoc files. LICENSE: every file states CC BY-NC-SA 3.0
+  # Unported (governing → nc); the Zenodo field says cc-by-4.0 and the site
+  # footer CC BY-SA 4.0 — recorded in the manifest. Overlaps edr and edcs
+  # for Rome by design (separate databases, never deduplicated). Frozen:
+  # the deposit is dated and the Zenodo file immutable — a new deposit is
+  # an owner re-pin.
+  sync_policy: frozen

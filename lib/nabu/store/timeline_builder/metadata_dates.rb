@@ -204,6 +204,9 @@ module Nabu
           #                                  it (1868 / 1908 / 1922, class edition) — no place claim
           "ebl" => :period_label,
           "ecco-tcp" => :structured, # the BIBLFULL imprint envelope (the eebo-tcp lane)
+          "edb" => :structured, # the EDR shape: origDate notBefore/notAfter-custom Julian years
+          #                       (27,934 of 40,760 records); place = origPlace "Rome" + its
+          #                       Trismegistos place URI (tm:2058 on every record)
           "edcs" => :structured, # SDAM's date_not_before/after envelope over EDCS's dating parts
           #                        (raw_dating verbatim); place = the findspot name + its WGS84
           #                        pair (EDCS "?" = unknown names nothing, the pair still places)

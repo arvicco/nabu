@@ -165,6 +165,13 @@ sources:
   edr:                        # census: 115,590 docs
     fields:
       repository: museum      # holding museum incl. "ignoratur"/"periit" (lost — a claim)
+  edb:                        # census 2026-11-29: 40,760 docs
+    fields:
+      repository: museum      # 20,076 docs — the present location, mostly the catacomb itself
+      #                         ("Coem. Maius") or a museum; 48 altIdentifier records list several
+      findspot: findspot      # 35,847 docs, 94 loci — the catacomb/basilica/area from the
+      #                         record title (Coem. Cyriacae ad s.Laurentium 3,874 · Coem. Callisti
+      #                         pars inferior 2,681 · Coem. ss.Marcellini et Petri 2,442 …)
   edh:                        # census: 81,881 docs, 42,238 with a repository
     fields:
       repository: museum      # "verschollen" 5,482 (lost — a claim); 5 bare "-" ride verbatim

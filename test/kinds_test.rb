@@ -614,6 +614,22 @@ class KindsTest < Minitest::Test
     end
   end
 
+  # EDB: the EAGLE typeins term + the metre claim, both flat metadata fields.
+  def test_shipped_edb_folds_the_typeins_terms_and_the_metre
+    shipped = shipped_kinds
+    assert_equal %w[genre metre], shipped.metadata_for("edb")
+    assert_equal ["funerary/epitaph"], shipped.normalize("edb", "Sepulcralis")
+    assert_equal ["mark/graffito", "hymn-prayer/prayer"],
+                 shipped.normalize("edb", "tit. a viatore scriptus devotionis causa")
+    assert_equal ["literary/poetry"], shipped.normalize("edb", "Metrical")
+    assert_empty shipped.normalize("edb", "Non-Metrical"), "a form claim of absence, declared deliberate"
+    ["Ignoratur", "tit. dedicatorius", "Akklamation", "tit. in artis operib. inscr.", "Honorific inscription",
+     "Weihinschrift", "Bauinschrift", "Terminatio agrorum"].each do |term|
+      refute_empty shipped.normalize("edb", term), "#{term}: every censused term folds"
+      refute_equal ["unmapped"], shipped.normalize("edb", term)
+    end
+  end
+
   # The OpenITI MAKHZAN Ottoman manuscripts: the TSV's Genre column, case-folded.
   def test_shipped_makhzan_folds_the_tsv_genres
     shipped = shipped_kinds

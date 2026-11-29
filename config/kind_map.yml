@@ -719,6 +719,27 @@ sources:
       "honorarius aut sepulcralis": unknown      # 41 — upstream's own either-or: an
       #   explicit non-determination between two classes, never a both-claim
       "cetera magica": magic                     # 26 — "other magical": magica IS the claim
+  edb:                # 40,760 docs (census 2026-11-29): the EAGLE typeins term (Latin/German/English
+    #                   labels as the EAGLE vocabulary spells them) + the layout's metre claim
+    metadata: [genre, metre]
+    map:
+      "Sepulcralis": funerary/epitaph            # 38,950 — the edr "sepulcralis" fold
+      "tit. a viatore scriptus devotionis causa": [mark/graffito, hymn-prayer/prayer]   # 1,002 —
+      #   visitors' devotional graffiti scratched at the martyrs' tombs: the practice is the
+      #   graffito, the stated purpose ("devotionis causa") the invocation/prayer
+      "Ignoratur": unknown                       # 379 — the edr "ignoratur" fold
+      "tit. dedicatorius": dedicatory            # 125
+      "Akklamation": honorific                   # 105 — the edh "acclamation" fold
+      "tit. in artis operib. inscr.": mark/maker # 78 — the edr fold of the same EAGLE term
+      "Honorific inscription": honorific         # 55
+      "Weihinschrift": dedicatory/votive         # 52 — the edh "votive inscription" fold
+      "Bauinschrift": building                   # 13
+      "Terminatio agrorum": boundary/terminus    # 1
+      "Metrical": literary/poetry                # 552 — verse inscriptions (the edr carmen half);
+      #   rides beside the record's genre term (a verse epitaph is both)
+    deliberate:
+      "Non-Metrical": "a form claim of absence (no verse), not a genre — the genre term carries the
+        record's kind (40,208)"
   edcs:               # 513,781 docs (census 2026-11-28), 391,232 with a label; EDCS's Latin
     #                   genus vocabulary, one facet row per label (a record may carry several)
     facet: genre
