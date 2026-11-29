@@ -148,7 +148,122 @@ class RunCardsTest < Minitest::Test
     assert_equal "owner", Nabu::Ops::RunCards.started_by(env: { "NABU_RUN_BY" => "someone" })
   end
 
+  # -- overrun, queued, stopping, cancelled, closed-died ----------------------
+
+  def test_a_live_run_past_twice_its_price_reads_overrun_and_an_unpriced_one_never_does
+    @alive[42] = true
+    priced = cards.start!(kind: "rebuild", scope: "corpus", pid: 42, started_by: "owner", price_seconds: 600)
+    unpriced = cards.start!(kind: "crawl", scope: "a", pid: 42, started_by: "owner")
+    limit = 600 * Nabu::Ops::RunCards::OVERRUN_FACTOR
+
+    assert_equal "running", cards(now: @now + limit).find(priced).state
+    card = cards(now: @now + limit + 1).find(priced)
+    assert_equal "overrun", card.state
+    assert card.live?, "an overrun run still holds its process"
+    assert_equal "running", cards(now: @now + (86_400 * 30)).find(unpriced).state
+    @alive[42] = false
+    assert_equal "died", cards(now: @now + limit + 1).find(priced).state, "a gone pid reads died, overrun or not"
+  end
+
+  def test_stalled_wins_over_overrun
+    @alive[42] = true
+    id = cards.start!(kind: "load", scope: "a", pid: 42, started_by: "owner", price_seconds: 10, heartbeat_every: 10)
+    assert_equal "stalled", cards(now: @now + 3600).find(id).state
+  end
+
+  def test_a_queued_card_has_no_process_lists_in_its_own_group_and_is_not_live
+    @alive[1] = true
+    done = cards(now: @now - 60).start!(kind: "crawl", scope: "a", pid: 2, started_by: "owner")
+    cards.finish!(done, state: "finished", exit_status: 0, result: "ok")
+    queued = cards.queue!(kind: "load", scope: "a", queued_by: "crawl run X: +3 held")
+    live = cards(now: @now - 120).start!(kind: "crawl", scope: "b", pid: 1, started_by: "owner")
+
+    assert_match(/\A20261120T120000Z-load-a-queued\z/, queued)
+    card = cards.find(queued)
+    assert_equal ["queued", "queued", nil, nil], [card.state, card.recorded_state, card.pid, card.started_at]
+    assert_equal @now, card.queued_at
+    assert_equal "crawl run X: +3 held", card.queued_by
+    assert card.queued?
+    refute card.live?
+    assert_equal [live, queued, done], cards.all.map(&:id), "live, then queued, then ended"
+    assert_equal [live], cards.live.map(&:id), "a queued card blocks nothing in the overlap table"
+  end
+
+  def test_one_queued_card_per_kind_and_scope
+    first = cards.queue!(kind: "load", scope: "a", queued_by: "crawl 1")
+    assert_equal first, cards(now: @now + 60).queue!(kind: "load", scope: "a", queued_by: "crawl 2")
+    refute_equal first, cards.queue!(kind: "load", scope: "b", queued_by: "crawl 3")
+    assert_equal "crawl 1", cards.find(first).queued_by
+  end
+
+  def test_a_queued_card_is_primed_then_begun_by_its_own_process
+    id = cards.queue!(kind: "load", scope: "a", queued_by: "crawl")
+    cards.prime!(id, started_by: "owner", log: "/l/a.log", price_seconds: 90, price_note: "ledger")
+    assert_equal "queued", cards.find(id).state, "priming does not start it"
+
+    @alive[77] = true
+    cards(now: @now + 5).begin!(id, pid: 77)
+    card = cards(now: @now + 5).find(id)
+    assert_equal ["running", 77, @now + 5, "owner", 90.0, "/l/a.log"],
+                 [card.state, card.pid, card.started_at, card.started_by, card.price_seconds, card.log]
+    error = assert_raises(Nabu::Ops::RunCards::Error) { cards.begin!(id, pid: 78) }
+    assert_match(/is running, not queued/, error.message)
+  end
+
+  def test_stopping_reads_stopping_while_the_pid_lives_and_died_when_it_is_gone
+    @alive[42] = true
+    id = cards.start!(kind: "load", scope: "a", pid: 42, started_by: "owner", price_seconds: 1)
+    cards.stopping!(id)
+    cards.stopping!(id)
+    card = cards(now: @now + 3600).find(id)
+    assert_equal "stopping", card.state, "stopping is not computed as overrun"
+    assert card.live?
+    @alive[42] = false
+    assert_equal "died", cards.find(id).state
+    cards.finish!(id, state: "stopped", exit_status: 130, result: "stopped")
+    assert_raises(Nabu::Ops::RunCards::Error) { cards.stopping!(id) }
+  end
+
+  def test_cancel_ends_only_a_queued_card
+    id = cards.queue!(kind: "load", scope: "a", queued_by: "crawl")
+    cards.cancel!(id, result: "cancelled before it started")
+    card = cards.find(id)
+    assert_equal ["cancelled", "cancelled before it started", @now], [card.state, card.result, card.finished_at]
+    refute card.live?
+    refute card.queued?
+    assert_raises(Nabu::Ops::RunCards::Error) { cards.cancel!(id, result: "again") }
+  end
+
+  def test_close_dead_records_a_died_run_and_refuses_a_live_one
+    @alive[42] = true
+    id = cards.start!(kind: "crawl", scope: "a", pid: 42, started_by: "owner")
+    assert_raises(Nabu::Ops::RunCards::Error) { cards.close_dead!(id, result: "x") }
+    @alive[42] = false
+    cards.close_dead!(id, result: "died: pid 42 gone")
+    card = cards.find(id)
+    assert_equal %w[died died], [card.state, card.recorded_state]
+    assert_equal "died: pid 42 gone", card.result
+    assert_raises(Nabu::Ops::RunCards::Error) { cards.close_dead!(id, result: "again") }
+  end
+
   # -- the never-fail recorder -------------------------------------------------
+
+  def test_the_recorder_adopts_a_queued_card_and_queues_follow_ups
+    store = Nabu::Ops::RunCards.new(dir: @dir, now: -> { @now }, alive: ->(_) { true })
+    warnings = []
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: store, warn: ->(line) { warnings << line })
+    id = store.queue!(kind: "load", scope: "a", queued_by: "crawl")
+
+    assert_equal id, recorder.adopt!(id, pid: 42)
+    recorder.finish!(state: "finished", exit_status: 0, result: "loaded")
+    assert_equal "finished", store.find(id).state
+    queued = recorder.queue!(kind: "load", scope: "b", queued_by: "crawl run: +1 held")
+    assert_equal "queued", store.find(queued).state
+
+    other = Nabu::Ops::RunCards::Recorder.new(cards: store, warn: ->(line) { warnings << line })
+    assert_nil other.adopt!(id, pid: 43), "a card that is no longer queued cannot be adopted"
+    assert_equal 1, warnings.size
+  end
 
   def test_the_recorder_writes_through_and_throttles_beats
     @alive[42] = true

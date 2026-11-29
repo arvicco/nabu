@@ -1640,37 +1640,41 @@ end
 # declared stop condition, a stop request or a fatal error. It only crawls;
 # loading stays with `bin/nabu sync SLUG --parse-only`. State and progress:
 # local/trickle/<slug>.{pid,log,stop}. Runbook: docs/manual/trickle-runner.md.
+#
+# start and stop are thin aliases of the long-run control surface's crawl
+# kind (Nabu::Ops::LongRuns — `bin/nabu runs start crawl SLUG` / `runs stop
+# ID`): the same runner, checks, files and messages. They keep the owner's
+# rake path as it was: no starter rule is asked here.
 namespace :trickle do
   trickle_setup = lambda do |args, task|
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
-    require "nabu/ops/trickle"
+    require "nabu/ops/long_runs"
 
     slug = args[:slug].to_s.strip
     abort "trickle:#{task}[slug] — name a source slug" if slug.empty?
     config = Nabu::Config.load
-    paths = Nabu::Ops::Trickle::Paths.for(local_dir: config.local_dir, slug: slug)
+    registry = Nabu::SourceRegistry.load(config.sources_path)
     # The live run cards (local/runs/) the overlap table judges at start.
-    cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir))
-    [slug, config, Nabu::Ops::Trickle::Control.new(paths: paths, canonical_dir: config.canonical_dir, cards: cards)]
+    control = Nabu::Ops::LongRuns::Control.new(config: config, registry: registry,
+                                               cards: Nabu::Ops::LongRuns.cards(config.local_dir))
+    [slug, registry, control]
   end
 
   desc "Detach a standing paced crawl of SOURCE at its declared pace (trickle:start[slug])"
   task :start, %i[slug] do |_t, args|
-    slug, config, control = trickle_setup.call(args, "start")
-    entry = Nabu::SourceRegistry.load(config.sources_path)[slug] or abort "unknown source: #{slug}"
-    adapter = entry.build_adapter
-    engines = adapter.respond_to?(:paced_crawls) ? adapter.paced_crawls(File.join(config.canonical_dir, slug)) : {}
-    control.start!(engines: engines)
-  rescue Nabu::Ops::Trickle::Refused => e
+    slug, registry, control = trickle_setup.call(args, "start")
+    entry = registry[slug] or abort "unknown source: #{slug}"
+    control.start_crawl(entry)
+  rescue Nabu::Ops::LongRuns::Refused => e
     abort "trickle:start refused — #{e.message}"
   end
 
   desc "Ask SOURCE's trickle to stop after its current request (trickle:stop[slug]; idempotent)"
   task :stop, %i[slug] do |_t, args|
-    _slug, _config, control = trickle_setup.call(args, "stop")
+    slug, _registry, control = trickle_setup.call(args, "stop")
     wait = ENV.fetch("TRICKLE_STOP_WAIT", Nabu::Ops::Trickle::Control::DEFAULT_STOP_WAIT.to_s)
-    control.stop!(wait: Float(wait))
+    control.stop_crawl(slug, wait: Float(wait))
   end
 
   desc "List every trickle in local/trickle/: running or finished, held/remaining, last log line"

@@ -171,4 +171,24 @@ heartbeat, finished, the SUMMARY line as its result. `bundle exec
 bin/nabu runs` lists it beside every other long run on the box (live
 first), reading a card whose process is gone without a finish as
 `died`. A runner started by code from before run cards existed has no
-card; it shows up from its next start.
+card: `nabu runs` names it on a line of its own (`no run card (started
+before run cards)`), and `trickle:status` / `trickle:stop` read and stop
+it exactly as before; it gets a card from its next start.
+
+The same runner starts as `bin/nabu runs start crawl wellcome` (and stops
+as `bin/nabu runs stop <card id>`); the rake tasks are thin aliases of it.
+
+## Loading what it fetched
+
+When a carded run ends having added payloads, it writes a QUEUED load
+card for the source (one per source) and logs the line
+
+```
+QUEUED load of wellcome (run card 20261129T080000Z-load-wellcome-queued) — start it with: bin/nabu runs start 20261129T080000Z-load-wellcome-queued
+```
+
+It never starts the load itself. `bin/nabu runs` lists the card under
+`queued`; `bin/nabu runs start <id>` detaches the load (`sync wellcome
+--parse-only`, then `index refresh wellcome` — the source's index policy
+is deferred), priced from the ledger, its log beside its card;
+`bin/nabu runs stop <id>` cancels it instead.

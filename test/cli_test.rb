@@ -6092,6 +6092,25 @@ class CLITest < Minitest::Test
       ensure
         fulltext.disconnect
       end
+      card = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir)).all.first
+      assert_equal ["index", "pap", "finished", 0, Process.pid],
+                   [card.kind, card.scope, card.state, card.exit_status, card.pid], "the refresh writes its run card"
+      assert_match(/\Aindex refresh: pap — indexed 2 passages/, card.result)
+    end
+  end
+
+  # A live load card (a catalog writer) queues an index refresh on the
+  # write window — admitted, never refused (the detached load's own
+  # deferred refresh runs beside its card).
+  def test_index_refresh_is_admitted_beside_a_live_load_card
+    with_deferred_wave do |config|
+      cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir))
+      load = cards.start!(kind: "load", scope: "pap", pid: Process.pid, started_by: "owner")
+      out, err, status = with_config(config) { run_cli(%w[index refresh pap]) }
+
+      assert_nil status, err
+      assert_match(/index refresh: pap — indexed 2 passages/, out)
+      assert_equal "running", cards.find(load).state
     end
   end
 
