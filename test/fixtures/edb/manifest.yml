@@ -1,0 +1,36 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# All six fixtures are whole zip MEMBERS extracted byte-for-byte from
+# EDB.zip (Zenodo record 3575485, 73,795,003 B). A raw GET of the url
+# returns the ZIP, not the member file, so whole: false — fetched for
+# URL-liveness only, never byte-compared. The rejected __MACOSX/._EDB
+# member sits beside them unlisted (a dotfile; see README.md).
+source: edb
+adapter_test: test/adapters/edb_test.rb
+retrieved: 2026-11-29
+files:
+  - path: EDB/EDB10079.xml
+    url: https://zenodo.org/api/records/3575485/files/EDB.zip/content
+    whole: false
+    trim: whole zip member EDB/EDB10079.xml (Latin, consular date 384, expansions, lb break=no, findspot locus in the title), kept byte-for-byte uncut
+  - path: EDB/EDB10699.xml
+    url: https://zenodo.org/api/records/3575485/files/EDB.zip/content
+    whole: false
+    trim: whole zip member EDB/EDB10699.xml (Greek edition with a descriptive g symbol), kept byte-for-byte uncut
+  - path: EDB/EDB12677.xml
+    url: https://zenodo.org/api/records/3575485/files/EDB.zip/content
+    whole: false
+    trim: whole zip member EDB/EDB12677.xml (the "la, grc" tag on Latin in Greek letters, locus-less title), kept byte-for-byte uncut
+  - path: EDB/EDB28716.xml
+    url: https://zenodo.org/api/records/3575485/files/EDB.zip/content
+    whole: false
+    trim: whole zip member EDB/EDB28716.xml (three textpart verse stanzas, five bibls), kept byte-for-byte uncut
+  - path: EDB/EDB2617.xml
+    url: https://zenodo.org/api/records/3575485/files/EDB.zip/content
+    whole: false
+    trim: whole zip member EDB/EDB2617.xml (lacuna-only edition — the :text fallback), kept byte-for-byte uncut
+  - path: EDB/EDB36102.xml
+    url: https://zenodo.org/api/records/3575485/files/EDB.zip/content
+    whole: false
+    trim: whole zip member EDB/EDB36102.xml (dimensions, hand, repository, unbalanced (( residue), kept byte-for-byte uncut

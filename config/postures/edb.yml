@@ -1,0 +1,16 @@
+sources:
+  edb:
+    # kind: machine-postured — the edb fold in kind_map.yml over the genre
+    # (EAGLE typeins term) and metre metadata fields.
+    lect: {posture: dates, note: "lat (37,315 docs, incl. the 526 bilingual-tagged) and grc (3,445)
+        stage by the date-band inference off each record's own origDate envelope — the edh/edr/edcs
+        epigraphy shape; the 12,826 undated records stay bare"}
+    dating: {posture: partial, note: "27,934 of 40,760 docs: origDate notBefore-custom/notAfter-custom
+        Julian years (3rd–8th century, consular dates to the year), raw kept verbatim — :structured;
+        the rest carry no dating upstream"}
+    places: {posture: linked, note: "all 40,760 docs: origPlace Rome with its Trismegistos place URI
+        (tm:2058); the catacomb/basilica locus from the title rides findspot (35,847 docs, 94 loci) and
+        the present repository + GeoNames-keyed settlement stay metadata"}
+    script: {posture: mixed, note: "Latin script, Greek for the 3,445 grc records; the 526 'la, grc'
+        records mix genuine bilinguals with Latin written in Greek letters (passages tagged by script,
+        so Greek-letter Latin lines read grc — upstream does not say which line is which)"}

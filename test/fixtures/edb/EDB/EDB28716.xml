@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-model href="http://www.stoa.org/epidoc/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?><TEI xmlns="http://www.tei-c.org/ns/1.0" xml:base="ex-epidoctemplate.xml" xml:lang="English">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Inscription from Rome, Coem. Cyriacae ad s.Laurentium - ICVR VII, 18371</title>
+         </titleStmt>
+         <publicationStmt>
+            <authority>Epigraphic Dabatase Bari</authority>
+            <idno type="URI">http://www.edb.uniba.it/epigraph/28716</idno>
+            <idno type="TM">637291</idno>
+            <idno type="localID">28716</idno>
+            <availability>
+               <licence target="http://creativecommons.org/licenses/by-nc-sa/3.0/">This file is licensed under the Creative Commons Attribution-NonCommercial-ShareAlike 3.0 Unported license.</licence>
+            </availability>
+         </publicationStmt>
+         <sourceDesc>
+            <msDesc>
+               <msIdentifier/>
+               <physDesc>
+                  <objectDesc>
+                     <supportDesc>
+                        <support>
+                           <objectType ref="https://www.eagle-network.eu/voc/objtyp/lod/184">Mosaik</objectType>
+                           <material ref="https://www.eagle-network.eu/voc/material/lod/134">musivum</material>
+                           <dimensions unit="cm">
+                              <height/>
+                              <width/>
+                              <depth/>
+                           </dimensions>
+                           <rs ref="https://www.eagle-network.eu/voc/decor/lod/6" type="decoration">cross</rs>
+                        </support>
+                     </supportDesc>
+                     <layoutDesc>
+                        <layout>
+                           <rs ref="https://www.eagle-network.eu/voc/writing/lod/153" type="execution">Tessellis scriptus</rs>
+                           <rs type="metre">Metrical</rs>
+                        </layout>
+                     </layoutDesc>
+                  </objectDesc>
+                  <handDesc>
+                     <handNote/>
+                  </handDesc>
+               </physDesc>
+               <history>
+                  <origin>
+                     <origPlace>
+                        <placeName ref="http://www.trismegistos.org/place/2058">Rome</placeName>
+                     </origPlace>
+                     <origDate datingMethod="http://en.wikipedia.org/wiki/Julian_calendar" notAfter-custom="0590" notBefore-custom="0579">0579 AD - 0590 AD</origDate>
+                  </origin>
+               </history>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <p>Marked-up according to the EpiDoc Guidelines</p>
+         <classDecl>
+            <taxonomy>
+               <category xml:id="representation">
+                  <catDesc>Digitized other representations</catDesc>
+               </category>
+            </taxonomy>
+         </classDecl>
+      </encodingDesc>
+      <profileDesc>
+         <textClass>
+            <keywords>
+               <term ref="https://www.eagle-network.eu/voc/typeins/lod/86">Bauinschrift</term>
+            </keywords>
+         </textClass>
+         <langUsage>
+            <language ident="ar">Arabic</language>
+            <language ident="de">German</language>
+            <language ident="la">Latin</language>
+            <language ident="el">Modern Greek</language>
+            <language ident="en">English</language>
+            <language ident="grc">Ancient Greek</language>
+            <language ident="grc-Latn">Transliterated Greek</language>
+            <language ident="it">Italian</language>
+            <language ident="fr">French</language>
+            <language ident="he">Hebrew</language>
+            <language ident="sp">Spanish</language>
+         </langUsage>
+         <creation>EAGLE - Europeana Network of Ancient Greek and Latin Epigraphy</creation>
+      </profileDesc>
+      <revisionDesc>
+         <change when="2014-05-26" who="Antonella Daniela Agostinelli">Various changes</change>
+      </revisionDesc>
+   </teiHeader>
+   <text>
+      <body>
+         <div type="bibliography">
+            <listBibl>
+               <bibl>ICVR VII, 18371</bibl>
+               <bibl>71, 1770</bibl>
+               <bibl>303, 455</bibl>
+               <bibl>305, 146, nota 49</bibl>
+               <bibl>306, 222, n. 91</bibl>
+            </listBibl>
+         </div>
+         <!--((crux)) demovit dominus tenebras ut luce creata / his quondam latebris sic modo fulgor inest / angustos aditus venerabile corpus habebat / huc ubi nunc populum largior aula capit // ((crux)) eruta planities patuit sub monte reciso / estoque remota gravi mole ruina minax /presule Pelagio martyr Laurentius olim / templa sibi statuit tam pretiosa dari // ((crux)) mira fides gladios hostiles inter et iras / pontificem meritis haec celebrasse suis / tu modo sanctorum cui crescere constat honores / fac sub pace coli tecta dicata tibi--><div type="edition" xml:lang="la"><head>Text</head><div n="1" type="textpart"><ab><lb n="1"/><g type="descriptive">crux</g> demovit dominus tenebras ut luce creata<lb n="2"/>his quondam latebris sic modo fulgor inest<lb n="3"/>angustos aditus venerabile corpus habebat<lb n="4"/>huc ubi nunc populum largior aula capit </ab></div><div n="2" type="textpart"><ab><lb n="1"/> <g type="descriptive">crux</g> eruta planities patuit sub monte reciso<lb n="2"/>estoque remota gravi mole ruina minax<lb n="3"/>presule Pelagio martyr Laurentius olim<lb n="4"/>templa sibi statuit tam pretiosa dari </ab></div><div n="3" type="textpart"><ab><lb n="1"/> <g type="descriptive">crux</g> mira fides gladios hostiles inter et iras<lb n="2"/>pontificem meritis haec celebrasse suis<lb n="3"/>tu modo sanctorum cui crescere constat honores<lb n="4"/>fac sub pace coli tecta dicata tibi</ab></div></div>
+      </body>
+   </text>
+</TEI>
