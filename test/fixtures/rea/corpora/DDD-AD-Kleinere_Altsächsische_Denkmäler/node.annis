@@ -1,0 +1,1327 @@
+61260	0	25	default_layer	virtualToken0	0	0	0	0	0	NULL	NULL	 	FALSE
+61262	0	25	default_layer	virtualToken1	1	1	1	1	1	NULL	NULL	 	FALSE
+61263	0	25	default_layer	virtualToken2	2	2	2	2	2	NULL	NULL	 	FALSE
+61264	0	25	default_layer	virtualToken3	3	3	3	3	3	NULL	NULL	 	FALSE
+61265	0	25	default_layer	virtualToken4	4	4	4	4	4	NULL	NULL	 	FALSE
+61266	0	25	default_layer	virtualToken5	5	5	5	5	5	NULL	NULL	 	FALSE
+61268	0	25	default_layer	virtualToken6	6	6	6	6	6	NULL	NULL	 	FALSE
+61269	0	25	default_layer	virtualToken7	7	7	7	7	7	NULL	NULL	 	FALSE
+61270	0	25	default_layer	virtualToken8	8	8	8	8	8	NULL	NULL	 	FALSE
+61271	0	25	default_layer	virtualToken9	9	9	9	9	9	NULL	NULL	 	FALSE
+61272	0	25	default_layer	virtualToken10	10	10	10	10	10	NULL	NULL	 	FALSE
+61274	0	25	default_layer	virtualToken11	11	11	11	11	11	NULL	NULL	 	FALSE
+61275	0	25	default_layer	virtualToken12	12	12	12	12	12	NULL	NULL	 	FALSE
+61276	0	25	default_layer	virtualToken13	13	13	13	13	13	NULL	NULL	 	FALSE
+61277	0	25	default_layer	virtualToken14	14	14	14	14	14	NULL	NULL	 	FALSE
+61278	0	25	default_layer	virtualToken15	15	15	15	15	15	NULL	NULL	 	FALSE
+61280	0	25	default_layer	virtualToken16	16	16	16	16	16	NULL	NULL	 	FALSE
+61281	0	25	default_layer	virtualToken17	17	17	17	17	17	NULL	NULL	 	FALSE
+61282	0	25	default_layer	virtualToken18	18	18	18	18	18	NULL	NULL	 	FALSE
+61283	0	25	default_layer	virtualToken19	19	19	19	19	19	NULL	NULL	 	FALSE
+61284	0	25	default_layer	virtualToken20	20	20	20	20	20	NULL	NULL	 	FALSE
+61285	0	25	default_layer	virtualToken21	21	21	21	21	21	NULL	NULL	 	FALSE
+61287	0	25	default_layer	virtualToken22	22	22	22	22	22	NULL	NULL	 	FALSE
+61288	0	25	default_layer	virtualToken23	23	23	23	23	23	NULL	NULL	 	FALSE
+61289	0	25	default_layer	virtualToken24	24	24	24	24	24	NULL	NULL	 	FALSE
+61290	0	25	default_layer	virtualToken25	25	25	25	25	25	NULL	NULL	 	FALSE
+61291	0	25	default_layer	virtualToken26	26	26	26	26	26	NULL	NULL	 	FALSE
+61293	0	25	default_layer	virtualToken27	27	27	27	27	27	NULL	NULL	 	FALSE
+61294	0	25	default_layer	virtualToken28	28	28	28	28	28	NULL	NULL	 	FALSE
+61295	0	25	default_layer	virtualToken29	29	29	29	29	29	NULL	NULL	 	FALSE
+61296	0	25	default_layer	virtualToken30	30	30	30	30	30	NULL	NULL	 	FALSE
+61297	0	25	default_layer	virtualToken31	31	31	31	31	31	NULL	NULL	 	FALSE
+61299	0	25	default_layer	virtualToken32	32	32	32	32	32	NULL	NULL	 	FALSE
+61300	0	25	default_layer	virtualToken33	33	33	33	33	33	NULL	NULL	 	FALSE
+61301	0	25	default_layer	virtualToken34	34	34	34	34	34	NULL	NULL	 	FALSE
+61302	0	25	default_layer	virtualToken35	35	35	35	35	35	NULL	NULL	 	FALSE
+61303	0	25	default_layer	virtualToken36	36	36	36	36	36	NULL	NULL	 	FALSE
+61305	0	25	default_layer	virtualToken37	37	37	37	37	37	NULL	NULL	 	FALSE
+61306	0	25	default_layer	virtualToken38	38	38	38	38	38	NULL	NULL	 	FALSE
+61307	0	25	default_layer	virtualToken39	39	39	39	39	39	NULL	NULL	 	FALSE
+61308	0	25	default_layer	virtualToken40	40	40	40	40	40	NULL	NULL	 	FALSE
+61309	0	25	default_layer	virtualToken41	41	41	41	41	41	NULL	NULL	 	FALSE
+61311	0	25	default_layer	virtualToken42	42	42	42	42	42	NULL	NULL	 	FALSE
+61312	0	25	default_layer	virtualToken43	43	43	43	43	43	NULL	NULL	 	FALSE
+61313	0	25	default_layer	virtualToken44	44	44	44	44	44	NULL	NULL	 	FALSE
+61314	0	25	default_layer	virtualToken45	45	45	45	45	45	NULL	NULL	 	FALSE
+61315	0	25	default_layer	virtualToken46	46	46	46	46	46	NULL	NULL	 	FALSE
+61317	0	25	default_layer	virtualToken47	47	47	47	47	47	NULL	NULL	 	FALSE
+61318	0	25	default_layer	virtualToken48	48	48	48	48	48	NULL	NULL	 	FALSE
+61319	0	25	default_layer	virtualToken49	49	49	49	49	49	NULL	NULL	 	FALSE
+61320	0	25	default_layer	virtualToken50	50	50	50	50	50	NULL	NULL	 	FALSE
+61322	0	25	default_layer	virtualToken51	51	51	51	51	51	NULL	NULL	 	FALSE
+61323	0	25	default_layer	virtualToken52	52	52	52	52	52	NULL	NULL	 	FALSE
+61324	0	25	default_layer	virtualToken53	53	53	53	53	53	NULL	NULL	 	FALSE
+61325	0	25	default_layer	virtualToken54	54	54	54	54	54	NULL	NULL	 	FALSE
+61326	0	25	default_layer	virtualToken55	55	55	55	55	55	NULL	NULL	 	TRUE
+61329	0	25	default_layer	sTok1_virtualSpan	0	0	NULL	0	0	0	edition	Psalm	FALSE
+61331	0	25	default_layer	sTok2_virtualSpan	1	1	NULL	1	1	1	edition	LIII	FALSE
+61332	0	25	default_layer	sTok3_virtualSpan	2	2	NULL	2	2	2	edition	.	FALSE
+61334	0	25	default_layer	sTok4_virtualSpan	3	3	NULL	3	3	3	edition	7	FALSE
+61336	0	25	default_layer	sTok5_virtualSpan	4	4	NULL	4	4	4	edition	.	FALSE
+61337	0	25	default_layer	sTok6_virtualSpan	5	5	NULL	5	5	5	edition	Bekere	FALSE
+61339	0	25	default_layer	sTok7_virtualSpan	6	6	NULL	6	6	6	edition	uuel	FALSE
+61340	0	25	default_layer	sTok8_virtualSpan	7	7	NULL	7	7	7	edition	fiondon	FALSE
+61342	0	25	default_layer	sTok9_virtualSpan	8	8	NULL	8	8	8	edition	minon	FALSE
+61344	0	25	default_layer	sTok10_virtualSpan	9	9	NULL	9	9	9	edition	,	FALSE
+61345	0	25	default_layer	sTok11_virtualSpan	10	10	NULL	10	10	10	edition	an	FALSE
+61347	0	25	default_layer	sTok12_virtualSpan	11	11	NULL	11	11	11	edition	uuarheide	FALSE
+61348	0	25	default_layer	sTok13_virtualSpan	12	12	NULL	12	12	12	edition	thinro	FALSE
+61350	0	25	default_layer	sTok14_virtualSpan	13	13	NULL	13	13	13	edition	tespreide	FALSE
+61352	0	25	default_layer	sTok15_virtualSpan	14	14	NULL	14	14	14	edition	sia	FALSE
+61353	0	25	default_layer	sTok16_virtualSpan	15	15	NULL	15	15	15	edition	.	FALSE
+61355	0	25	default_layer	sTok17_virtualSpan	16	16	NULL	16	16	16	edition	8	FALSE
+61356	0	25	default_layer	sTok18_virtualSpan	17	17	NULL	17	17	17	edition	.	FALSE
+61358	0	25	default_layer	sTok19_virtualSpan	18	18	NULL	18	18	18	edition	Uuillico	FALSE
+61360	0	25	default_layer	sTok20_virtualSpan	19	19	NULL	19	19	19	edition	sal	FALSE
+61361	0	25	default_layer	sTok21_virtualSpan	20	20	NULL	20	20	20	edition	ic	FALSE
+61363	0	25	default_layer	sTok22_virtualSpan	21	21	NULL	21	21	21	edition	offran	FALSE
+61365	0	25	default_layer	sTok23_virtualSpan	22	22	NULL	22	22	22	edition	thi	FALSE
+61366	0	25	default_layer	sTok24_virtualSpan	23	23	NULL	23	23	23	edition	,	FALSE
+61368	0	25	default_layer	sTok25_virtualSpan	24	25	NULL	24	25	24	edition	inbegian	FALSE
+61370	0	25	default_layer	sTok26_virtualSpan	26	26	NULL	26	26	25	edition	sal	FALSE
+61371	0	25	default_layer	sTok27_virtualSpan	27	27	NULL	27	27	26	edition	ic	FALSE
+61373	0	25	default_layer	sTok28_virtualSpan	28	28	NULL	28	28	27	edition	namin	FALSE
+61374	0	25	default_layer	sTok29_virtualSpan	29	29	NULL	29	29	28	edition	thinin	FALSE
+61376	0	25	default_layer	sTok30_virtualSpan	30	30	NULL	30	30	29	edition	,	FALSE
+61378	0	25	default_layer	sTok31_virtualSpan	31	31	NULL	31	31	30	edition	herro	FALSE
+61379	0	25	default_layer	sTok32_virtualSpan	32	32	NULL	32	32	31	edition	,	FALSE
+61381	0	25	default_layer	sTok33_virtualSpan	33	33	NULL	33	33	32	edition	uuanda	FALSE
+61382	0	25	default_layer	sTok34_virtualSpan	34	34	NULL	34	34	33	edition	guot	FALSE
+61384	0	25	default_layer	sTok35_virtualSpan	35	35	NULL	35	35	34	edition	ist	FALSE
+61385	0	25	default_layer	sTok36_virtualSpan	36	36	NULL	36	36	35	edition	.	FALSE
+61387	0	25	default_layer	sTok37_virtualSpan	37	37	NULL	37	37	36	edition	9	FALSE
+61388	0	25	default_layer	sTok38_virtualSpan	38	38	NULL	38	38	37	edition	.	FALSE
+61390	0	25	default_layer	sTok39_virtualSpan	39	39	NULL	39	39	38	edition	Uuanda	FALSE
+61391	0	25	default_layer	sTok40_virtualSpan	40	40	NULL	40	40	39	edition	fan	FALSE
+61393	0	25	default_layer	sTok41_virtualSpan	41	41	NULL	41	41	40	edition	allin	FALSE
+61394	0	25	default_layer	sTok42_virtualSpan	42	42	NULL	42	42	41	edition	arbeidi	FALSE
+61396	0	25	default_layer	sTok43_virtualSpan	43	43	NULL	43	43	42	edition	generedos	FALSE
+61397	0	25	default_layer	sTok44_virtualSpan	44	44	NULL	44	44	43	edition	tu	FALSE
+61399	0	25	default_layer	sTok45_virtualSpan	45	45	NULL	45	45	44	edition	mi	FALSE
+61400	0	25	default_layer	sTok46_virtualSpan	46	46	NULL	46	46	45	edition	,	FALSE
+61402	0	25	default_layer	sTok47_virtualSpan	47	48	NULL	47	48	46	edition	inouir	FALSE
+61403	0	25	default_layer	sTok48_virtualSpan	49	49	NULL	49	49	47	edition	fiunda	FALSE
+61405	0	25	default_layer	sTok49_virtualSpan	50	50	NULL	50	50	48	edition	mina	FALSE
+61406	0	25	default_layer	sTok50_virtualSpan	51	51	NULL	51	51	49	edition	scouuuota	FALSE
+61408	0	25	default_layer	sTok51_virtualSpan	52	52	NULL	52	52	50	edition	oga	FALSE
+61409	0	25	default_layer	sTok52_virtualSpan	53	53	NULL	53	53	51	edition	min	FALSE
+61411	0	25	default_layer	sTok53_virtualSpan	54	54	NULL	54	54	52	edition	.	FALSE
+61412	0	25	default_layer	sTok54_virtualSpan	0	0	NULL	0	0	0	text	Psalm	FALSE
+61414	0	25	default_layer	sTok55_virtualSpan	1	1	NULL	1	1	1	text	LIII	FALSE
+61416	0	25	default_layer	sTok56_virtualSpan	2	2	NULL	2	2	2	text	.	FALSE
+61417	0	25	default_layer	sTok57_virtualSpan	3	3	NULL	3	3	3	text	7	FALSE
+61419	0	25	default_layer	sTok58_virtualSpan	4	4	NULL	4	4	4	text	.	FALSE
+61420	0	25	default_layer	sTok59_virtualSpan	5	5	NULL	5	5	5	text	Bekere	FALSE
+61422	0	25	default_layer	sTok60_virtualSpan	6	6	NULL	6	6	6	text	uuel	FALSE
+61423	0	25	default_layer	sTok61_virtualSpan	7	7	NULL	7	7	7	text	fiondon	FALSE
+61425	0	25	default_layer	sTok62_virtualSpan	8	8	NULL	8	8	8	text	minon	FALSE
+61426	0	25	default_layer	sTok63_virtualSpan	9	9	NULL	9	9	9	text	,	FALSE
+61428	0	25	default_layer	sTok64_virtualSpan	10	10	NULL	10	10	10	text	an	FALSE
+61429	0	25	default_layer	sTok65_virtualSpan	11	11	NULL	11	11	11	text	uuar-heide	FALSE
+61431	0	25	default_layer	sTok66_virtualSpan	12	12	NULL	12	12	12	text	thinro	FALSE
+61432	0	25	default_layer	sTok67_virtualSpan	13	13	NULL	13	13	13	text	tespreide	FALSE
+61434	0	25	default_layer	sTok68_virtualSpan	14	14	NULL	14	14	14	text	sia	FALSE
+61435	0	25	default_layer	sTok69_virtualSpan	15	15	NULL	15	15	15	text	.	FALSE
+61437	0	25	default_layer	sTok70_virtualSpan	16	16	NULL	16	16	16	text	8	FALSE
+61438	0	25	default_layer	sTok71_virtualSpan	17	17	NULL	17	17	17	text	.	FALSE
+61440	0	25	default_layer	sTok72_virtualSpan	18	18	NULL	18	18	18	text	Uuillico	FALSE
+61441	0	25	default_layer	sTok73_virtualSpan	19	19	NULL	19	19	19	text	sal	FALSE
+61443	0	25	default_layer	sTok74_virtualSpan	20	20	NULL	20	20	20	text	ic	FALSE
+61444	0	25	default_layer	sTok75_virtualSpan	21	21	NULL	21	21	21	text	offran	FALSE
+61446	0	25	default_layer	sTok76_virtualSpan	22	22	NULL	22	22	22	text	thi	FALSE
+61447	0	25	default_layer	sTok77_virtualSpan	23	23	NULL	23	23	23	text	,	FALSE
+61449	0	25	default_layer	sTok78_virtualSpan	24	24	NULL	24	24	24	text	in	FALSE
+61451	0	25	default_layer	sTok79_virtualSpan	25	25	NULL	25	25	25	text	begian	FALSE
+61452	0	25	default_layer	sTok80_virtualSpan	26	26	NULL	26	26	26	text	sal	FALSE
+61454	0	25	default_layer	sTok81_virtualSpan	27	27	NULL	27	27	27	text	ic	FALSE
+61455	0	25	default_layer	sTok82_virtualSpan	28	28	NULL	28	28	28	text	namin	FALSE
+61457	0	25	default_layer	sTok83_virtualSpan	29	29	NULL	29	29	29	text	thinin	FALSE
+61458	0	25	default_layer	sTok84_virtualSpan	30	30	NULL	30	30	30	text	,	FALSE
+61460	0	25	default_layer	sTok85_virtualSpan	31	31	NULL	31	31	31	text	herro	FALSE
+61462	0	25	default_layer	sTok86_virtualSpan	32	32	NULL	32	32	32	text	,	FALSE
+61463	0	25	default_layer	sTok87_virtualSpan	33	33	NULL	33	33	33	text	uuanda	FALSE
+61465	0	25	default_layer	sTok88_virtualSpan	34	34	NULL	34	34	34	text	guot	FALSE
+61466	0	25	default_layer	sTok89_virtualSpan	35	35	NULL	35	35	35	text	ist	FALSE
+61468	0	25	default_layer	sTok90_virtualSpan	36	36	NULL	36	36	36	text	.	FALSE
+61470	0	25	default_layer	sTok91_virtualSpan	37	37	NULL	37	37	37	text	9	FALSE
+61471	0	25	default_layer	sTok92_virtualSpan	38	38	NULL	38	38	38	text	.	FALSE
+61473	0	25	default_layer	sTok93_virtualSpan	39	39	NULL	39	39	39	text	Uuanda	FALSE
+61474	0	25	default_layer	sTok94_virtualSpan	40	40	NULL	40	40	40	text	fan	FALSE
+61476	0	25	default_layer	sTok95_virtualSpan	41	41	NULL	41	41	41	text	allin	FALSE
+61478	0	25	default_layer	sTok96_virtualSpan	42	42	NULL	42	42	42	text	arbeidi	FALSE
+61480	0	25	default_layer	sTok97_virtualSpan	43	43	NULL	43	43	43	text	generedos	FALSE
+61481	0	25	default_layer	sTok98_virtualSpan	44	44	NULL	44	44	44	text	tu	FALSE
+61483	0	25	default_layer	sTok99_virtualSpan	45	45	NULL	45	45	45	text	mi	FALSE
+61484	0	25	default_layer	sTok100_virtualSpan	46	46	NULL	46	46	46	text	,	FALSE
+61486	0	25	default_layer	sTok101_virtualSpan	47	47	NULL	47	47	47	text	in	FALSE
+61487	0	25	default_layer	sTok102_virtualSpan	48	48	NULL	48	48	48	text	ouir	FALSE
+61489	0	25	default_layer	sTok103_virtualSpan	49	49	NULL	49	49	49	text	fiunda	FALSE
+61491	0	25	default_layer	sTok104_virtualSpan	50	50	NULL	50	50	50	text	mina	FALSE
+61492	0	25	default_layer	sTok105_virtualSpan	51	51	NULL	51	51	51	text	scouuuota	FALSE
+61494	0	25	default_layer	sTok106_virtualSpan	52	52	NULL	52	52	52	text	oga	FALSE
+61495	0	25	default_layer	sTok107_virtualSpan	53	53	NULL	53	53	53	text	min	FALSE
+61497	0	25	default_layer	sTok108_virtualSpan	54	54	NULL	54	54	54	text	.	FALSE
+61786	0	25	default_ns	sSpan1	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+61787	0	25	default_ns	sSpan2	6	6	NULL	6	6	NULL	NULL	NULL	TRUE
+61788	0	25	default_ns	sSpan3	7	7	NULL	7	7	NULL	NULL	NULL	TRUE
+61789	0	25	default_ns	sSpan4	8	8	NULL	8	8	NULL	NULL	NULL	TRUE
+61790	0	25	default_ns	sSpan5	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+61791	0	25	default_ns	sSpan6	11	11	NULL	11	11	NULL	NULL	NULL	TRUE
+61792	0	25	default_ns	sSpan7	12	12	NULL	12	12	NULL	NULL	NULL	TRUE
+61793	0	25	default_ns	sSpan8	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+61794	0	25	default_ns	sSpan9	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+61795	0	25	default_ns	sSpan10	16	16	NULL	16	16	NULL	NULL	NULL	TRUE
+61796	0	25	default_ns	sSpan11	18	18	NULL	18	18	NULL	NULL	NULL	TRUE
+61797	0	25	default_ns	sSpan12	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+61798	0	25	default_ns	sSpan13	20	20	NULL	20	20	NULL	NULL	NULL	TRUE
+61799	0	25	default_ns	sSpan14	21	21	NULL	21	21	NULL	NULL	NULL	TRUE
+61800	0	25	default_ns	sSpan15	22	22	NULL	22	22	NULL	NULL	NULL	TRUE
+61801	0	25	default_ns	sSpan16	24	24	NULL	24	24	NULL	NULL	NULL	TRUE
+61802	0	25	default_ns	sSpan17	25	25	NULL	25	25	NULL	NULL	NULL	TRUE
+61803	0	25	default_ns	sSpan18	26	26	NULL	26	26	NULL	NULL	NULL	TRUE
+61804	0	25	default_ns	sSpan19	27	27	NULL	27	27	NULL	NULL	NULL	TRUE
+61805	0	25	default_ns	sSpan20	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+61806	0	25	default_ns	sSpan21	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+61807	0	25	default_ns	sSpan22	31	31	NULL	31	31	NULL	NULL	NULL	TRUE
+61808	0	25	default_ns	sSpan23	33	33	NULL	33	33	NULL	NULL	NULL	TRUE
+61809	0	25	default_ns	sSpan24	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+61810	0	25	default_ns	sSpan25	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+61811	0	25	default_ns	sSpan26	37	37	NULL	37	37	NULL	NULL	NULL	TRUE
+61812	0	25	default_ns	sSpan27	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+61813	0	25	default_ns	sSpan28	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+61814	0	25	default_ns	sSpan29	41	41	NULL	41	41	NULL	NULL	NULL	TRUE
+61815	0	25	default_ns	sSpan30	42	42	NULL	42	42	NULL	NULL	NULL	TRUE
+61816	0	25	default_ns	sSpan31	43	43	NULL	43	43	NULL	NULL	NULL	TRUE
+61817	0	25	default_ns	sSpan32	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+61818	0	25	default_ns	sSpan33	45	45	NULL	45	45	NULL	NULL	NULL	TRUE
+61819	0	25	default_ns	sSpan34	47	47	NULL	47	47	NULL	NULL	NULL	TRUE
+61820	0	25	default_ns	sSpan35	48	48	NULL	48	48	NULL	NULL	NULL	TRUE
+61821	0	25	default_ns	sSpan36	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+61822	0	25	default_ns	sSpan37	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+61823	0	25	default_ns	sSpan38	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+61824	0	25	default_ns	sSpan39	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+61825	0	25	default_ns	sSpan40	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+61826	0	25	default_ns	sSpan41	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+61827	0	25	default_ns	sSpan42	6	6	NULL	6	6	NULL	NULL	NULL	TRUE
+61828	0	25	default_ns	sSpan43	7	7	NULL	7	7	NULL	NULL	NULL	TRUE
+61829	0	25	default_ns	sSpan44	8	8	NULL	8	8	NULL	NULL	NULL	TRUE
+61830	0	25	default_ns	sSpan45	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+61831	0	25	default_ns	sSpan46	11	11	NULL	11	11	NULL	NULL	NULL	TRUE
+61832	0	25	default_ns	sSpan47	12	12	NULL	12	12	NULL	NULL	NULL	TRUE
+61833	0	25	default_ns	sSpan48	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+61834	0	25	default_ns	sSpan49	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+61835	0	25	default_ns	sSpan50	18	18	NULL	18	18	NULL	NULL	NULL	TRUE
+61836	0	25	default_ns	sSpan51	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+61837	0	25	default_ns	sSpan52	20	20	NULL	20	20	NULL	NULL	NULL	TRUE
+61838	0	25	default_ns	sSpan53	21	21	NULL	21	21	NULL	NULL	NULL	TRUE
+61839	0	25	default_ns	sSpan54	22	22	NULL	22	22	NULL	NULL	NULL	TRUE
+61840	0	25	default_ns	sSpan55	24	24	NULL	24	24	NULL	NULL	NULL	TRUE
+61841	0	25	default_ns	sSpan56	25	25	NULL	25	25	NULL	NULL	NULL	TRUE
+61842	0	25	default_ns	sSpan57	26	26	NULL	26	26	NULL	NULL	NULL	TRUE
+61843	0	25	default_ns	sSpan58	27	27	NULL	27	27	NULL	NULL	NULL	TRUE
+61844	0	25	default_ns	sSpan59	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+61845	0	25	default_ns	sSpan60	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+61846	0	25	default_ns	sSpan61	31	31	NULL	31	31	NULL	NULL	NULL	TRUE
+61847	0	25	default_ns	sSpan62	33	33	NULL	33	33	NULL	NULL	NULL	TRUE
+61848	0	25	default_ns	sSpan63	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+61849	0	25	default_ns	sSpan64	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+61850	0	25	default_ns	sSpan65	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+61851	0	25	default_ns	sSpan66	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+61852	0	25	default_ns	sSpan67	41	41	NULL	41	41	NULL	NULL	NULL	TRUE
+61853	0	25	default_ns	sSpan68	42	42	NULL	42	42	NULL	NULL	NULL	TRUE
+61854	0	25	default_ns	sSpan69	43	43	NULL	43	43	NULL	NULL	NULL	TRUE
+61855	0	25	default_ns	sSpan70	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+61856	0	25	default_ns	sSpan71	45	45	NULL	45	45	NULL	NULL	NULL	TRUE
+61857	0	25	default_ns	sSpan72	47	47	NULL	47	47	NULL	NULL	NULL	TRUE
+61858	0	25	default_ns	sSpan73	48	48	NULL	48	48	NULL	NULL	NULL	TRUE
+61859	0	25	default_ns	sSpan74	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+61860	0	25	default_ns	sSpan75	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+61861	0	25	default_ns	sSpan76	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+61862	0	25	default_ns	sSpan77	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+61863	0	25	default_ns	sSpan78	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+61864	0	25	default_ns	sSpan79	2	2	NULL	2	2	NULL	NULL	NULL	TRUE
+61865	0	25	default_ns	sSpan80	4	4	NULL	4	4	NULL	NULL	NULL	TRUE
+61866	0	25	default_ns	sSpan81	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+61867	0	25	default_ns	sSpan82	6	6	NULL	6	6	NULL	NULL	NULL	TRUE
+61868	0	25	default_ns	sSpan83	7	7	NULL	7	7	NULL	NULL	NULL	TRUE
+61869	0	25	default_ns	sSpan84	8	8	NULL	8	8	NULL	NULL	NULL	TRUE
+61870	0	25	default_ns	sSpan85	9	9	NULL	9	9	NULL	NULL	NULL	TRUE
+61871	0	25	default_ns	sSpan86	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+61872	0	25	default_ns	sSpan87	11	11	NULL	11	11	NULL	NULL	NULL	TRUE
+61873	0	25	default_ns	sSpan88	12	12	NULL	12	12	NULL	NULL	NULL	TRUE
+61874	0	25	default_ns	sSpan89	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+61875	0	25	default_ns	sSpan90	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+61876	0	25	default_ns	sSpan91	15	15	NULL	15	15	NULL	NULL	NULL	TRUE
+61877	0	25	default_ns	sSpan92	17	17	NULL	17	17	NULL	NULL	NULL	TRUE
+61878	0	25	default_ns	sSpan93	18	18	NULL	18	18	NULL	NULL	NULL	TRUE
+61879	0	25	default_ns	sSpan94	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+61880	0	25	default_ns	sSpan95	20	20	NULL	20	20	NULL	NULL	NULL	TRUE
+61881	0	25	default_ns	sSpan96	21	21	NULL	21	21	NULL	NULL	NULL	TRUE
+61882	0	25	default_ns	sSpan97	22	22	NULL	22	22	NULL	NULL	NULL	TRUE
+61883	0	25	default_ns	sSpan98	23	23	NULL	23	23	NULL	NULL	NULL	TRUE
+61884	0	25	default_ns	sSpan99	24	24	NULL	24	24	NULL	NULL	NULL	TRUE
+61885	0	25	default_ns	sSpan100	25	25	NULL	25	25	NULL	NULL	NULL	TRUE
+61886	0	25	default_ns	sSpan101	26	26	NULL	26	26	NULL	NULL	NULL	TRUE
+61887	0	25	default_ns	sSpan102	27	27	NULL	27	27	NULL	NULL	NULL	TRUE
+61888	0	25	default_ns	sSpan103	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+61889	0	25	default_ns	sSpan104	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+61890	0	25	default_ns	sSpan105	30	30	NULL	30	30	NULL	NULL	NULL	TRUE
+61891	0	25	default_ns	sSpan106	31	31	NULL	31	31	NULL	NULL	NULL	TRUE
+61892	0	25	default_ns	sSpan107	32	32	NULL	32	32	NULL	NULL	NULL	TRUE
+61893	0	25	default_ns	sSpan108	33	33	NULL	33	33	NULL	NULL	NULL	TRUE
+61894	0	25	default_ns	sSpan109	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+61895	0	25	default_ns	sSpan110	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+61896	0	25	default_ns	sSpan111	36	36	NULL	36	36	NULL	NULL	NULL	TRUE
+61897	0	25	default_ns	sSpan112	38	38	NULL	38	38	NULL	NULL	NULL	TRUE
+61898	0	25	default_ns	sSpan113	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+61899	0	25	default_ns	sSpan114	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+61900	0	25	default_ns	sSpan115	41	41	NULL	41	41	NULL	NULL	NULL	TRUE
+61901	0	25	default_ns	sSpan116	42	42	NULL	42	42	NULL	NULL	NULL	TRUE
+61902	0	25	default_ns	sSpan117	43	43	NULL	43	43	NULL	NULL	NULL	TRUE
+61903	0	25	default_ns	sSpan118	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+61904	0	25	default_ns	sSpan119	45	45	NULL	45	45	NULL	NULL	NULL	TRUE
+61905	0	25	default_ns	sSpan120	46	46	NULL	46	46	NULL	NULL	NULL	TRUE
+61906	0	25	default_ns	sSpan121	47	47	NULL	47	47	NULL	NULL	NULL	TRUE
+61907	0	25	default_ns	sSpan122	48	48	NULL	48	48	NULL	NULL	NULL	TRUE
+61908	0	25	default_ns	sSpan123	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+62019	0	25	default_ns	sSpan124	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+62020	0	25	default_ns	sSpan125	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+62021	0	25	default_ns	sSpan126	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+62022	0	25	default_ns	sSpan127	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+62023	0	25	default_ns	sSpan128	54	54	NULL	54	54	NULL	NULL	NULL	TRUE
+62024	0	25	default_ns	sSpan129	2	2	NULL	2	2	NULL	NULL	NULL	TRUE
+62025	0	25	default_ns	sSpan130	4	4	NULL	4	4	NULL	NULL	NULL	TRUE
+62026	0	25	default_ns	sSpan131	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+62027	0	25	default_ns	sSpan132	6	6	NULL	6	6	NULL	NULL	NULL	TRUE
+62028	0	25	default_ns	sSpan133	7	7	NULL	7	7	NULL	NULL	NULL	TRUE
+62029	0	25	default_ns	sSpan134	8	8	NULL	8	8	NULL	NULL	NULL	TRUE
+62030	0	25	default_ns	sSpan135	9	9	NULL	9	9	NULL	NULL	NULL	TRUE
+62031	0	25	default_ns	sSpan136	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+62032	0	25	default_ns	sSpan137	11	11	NULL	11	11	NULL	NULL	NULL	TRUE
+62033	0	25	default_ns	sSpan138	12	12	NULL	12	12	NULL	NULL	NULL	TRUE
+62034	0	25	default_ns	sSpan139	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+62035	0	25	default_ns	sSpan140	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+62036	0	25	default_ns	sSpan141	15	15	NULL	15	15	NULL	NULL	NULL	TRUE
+62037	0	25	default_ns	sSpan142	17	17	NULL	17	17	NULL	NULL	NULL	TRUE
+62038	0	25	default_ns	sSpan143	18	18	NULL	18	18	NULL	NULL	NULL	TRUE
+62039	0	25	default_ns	sSpan144	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+62040	0	25	default_ns	sSpan145	20	20	NULL	20	20	NULL	NULL	NULL	TRUE
+62041	0	25	default_ns	sSpan146	21	21	NULL	21	21	NULL	NULL	NULL	TRUE
+62042	0	25	default_ns	sSpan147	22	22	NULL	22	22	NULL	NULL	NULL	TRUE
+62043	0	25	default_ns	sSpan148	23	23	NULL	23	23	NULL	NULL	NULL	TRUE
+62044	0	25	default_ns	sSpan149	24	24	NULL	24	24	NULL	NULL	NULL	TRUE
+62045	0	25	default_ns	sSpan150	25	25	NULL	25	25	NULL	NULL	NULL	TRUE
+62046	0	25	default_ns	sSpan151	26	26	NULL	26	26	NULL	NULL	NULL	TRUE
+62047	0	25	default_ns	sSpan152	27	27	NULL	27	27	NULL	NULL	NULL	TRUE
+62048	0	25	default_ns	sSpan153	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+62049	0	25	default_ns	sSpan154	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+62050	0	25	default_ns	sSpan155	30	30	NULL	30	30	NULL	NULL	NULL	TRUE
+62051	0	25	default_ns	sSpan156	31	31	NULL	31	31	NULL	NULL	NULL	TRUE
+62052	0	25	default_ns	sSpan157	32	32	NULL	32	32	NULL	NULL	NULL	TRUE
+62053	0	25	default_ns	sSpan158	33	33	NULL	33	33	NULL	NULL	NULL	TRUE
+62054	0	25	default_ns	sSpan159	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+62055	0	25	default_ns	sSpan160	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+62056	0	25	default_ns	sSpan161	36	36	NULL	36	36	NULL	NULL	NULL	TRUE
+62057	0	25	default_ns	sSpan162	38	38	NULL	38	38	NULL	NULL	NULL	TRUE
+62058	0	25	default_ns	sSpan163	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+62059	0	25	default_ns	sSpan164	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+62060	0	25	default_ns	sSpan165	41	41	NULL	41	41	NULL	NULL	NULL	TRUE
+62061	0	25	default_ns	sSpan166	42	42	NULL	42	42	NULL	NULL	NULL	TRUE
+62062	0	25	default_ns	sSpan167	43	43	NULL	43	43	NULL	NULL	NULL	TRUE
+62063	0	25	default_ns	sSpan168	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+62064	0	25	default_ns	sSpan169	45	45	NULL	45	45	NULL	NULL	NULL	TRUE
+62065	0	25	default_ns	sSpan170	46	46	NULL	46	46	NULL	NULL	NULL	TRUE
+62066	0	25	default_ns	sSpan171	47	47	NULL	47	47	NULL	NULL	NULL	TRUE
+62067	0	25	default_ns	sSpan172	48	48	NULL	48	48	NULL	NULL	NULL	TRUE
+62068	0	25	default_ns	sSpan173	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+62069	0	25	default_ns	sSpan174	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+62070	0	25	default_ns	sSpan175	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+62071	0	25	default_ns	sSpan176	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+62072	0	25	default_ns	sSpan177	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+62073	0	25	default_ns	sSpan178	54	54	NULL	54	54	NULL	NULL	NULL	TRUE
+62074	0	25	default_ns	sSpan179	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+62075	0	25	default_ns	sSpan180	6	6	NULL	6	6	NULL	NULL	NULL	TRUE
+62076	0	25	default_ns	sSpan181	7	7	NULL	7	7	NULL	NULL	NULL	TRUE
+62077	0	25	default_ns	sSpan182	8	8	NULL	8	8	NULL	NULL	NULL	TRUE
+62078	0	25	default_ns	sSpan183	11	11	NULL	11	11	NULL	NULL	NULL	TRUE
+62079	0	25	default_ns	sSpan184	12	12	NULL	12	12	NULL	NULL	NULL	TRUE
+62080	0	25	default_ns	sSpan185	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+62081	0	25	default_ns	sSpan186	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+62082	0	25	default_ns	sSpan187	21	21	NULL	21	21	NULL	NULL	NULL	TRUE
+62083	0	25	default_ns	sSpan188	25	25	NULL	25	25	NULL	NULL	NULL	TRUE
+62084	0	25	default_ns	sSpan189	26	26	NULL	26	26	NULL	NULL	NULL	TRUE
+62085	0	25	default_ns	sSpan190	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+62086	0	25	default_ns	sSpan191	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+62087	0	25	default_ns	sSpan192	31	31	NULL	31	31	NULL	NULL	NULL	TRUE
+62088	0	25	default_ns	sSpan193	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+62089	0	25	default_ns	sSpan194	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+62090	0	25	default_ns	sSpan195	41	41	NULL	41	41	NULL	NULL	NULL	TRUE
+62091	0	25	default_ns	sSpan196	42	42	NULL	42	42	NULL	NULL	NULL	TRUE
+62092	0	25	default_ns	sSpan197	43	43	NULL	43	43	NULL	NULL	NULL	TRUE
+62093	0	25	default_ns	sSpan198	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+62094	0	25	default_ns	sSpan199	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+62095	0	25	default_ns	sSpan200	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+62096	0	25	default_ns	sSpan201	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+62097	0	25	default_ns	sSpan202	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+62098	0	25	default_ns	sSpan203	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+62099	0	25	default_ns	sSpan204	6	6	NULL	6	6	NULL	NULL	NULL	TRUE
+62100	0	25	default_ns	sSpan205	7	7	NULL	7	7	NULL	NULL	NULL	TRUE
+62101	0	25	default_ns	sSpan206	8	8	NULL	8	8	NULL	NULL	NULL	TRUE
+62102	0	25	default_ns	sSpan207	11	11	NULL	11	11	NULL	NULL	NULL	TRUE
+62103	0	25	default_ns	sSpan208	12	12	NULL	12	12	NULL	NULL	NULL	TRUE
+62104	0	25	default_ns	sSpan209	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+62105	0	25	default_ns	sSpan210	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+62106	0	25	default_ns	sSpan211	21	21	NULL	21	21	NULL	NULL	NULL	TRUE
+62107	0	25	default_ns	sSpan212	25	25	NULL	25	25	NULL	NULL	NULL	TRUE
+62108	0	25	default_ns	sSpan213	26	26	NULL	26	26	NULL	NULL	NULL	TRUE
+62109	0	25	default_ns	sSpan214	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+62110	0	25	default_ns	sSpan215	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+62111	0	25	default_ns	sSpan216	31	31	NULL	31	31	NULL	NULL	NULL	TRUE
+62112	0	25	default_ns	sSpan217	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+62113	0	25	default_ns	sSpan218	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+62114	0	25	default_ns	sSpan219	41	41	NULL	41	41	NULL	NULL	NULL	TRUE
+62115	0	25	default_ns	sSpan220	42	42	NULL	42	42	NULL	NULL	NULL	TRUE
+62116	0	25	default_ns	sSpan221	43	43	NULL	43	43	NULL	NULL	NULL	TRUE
+62117	0	25	default_ns	sSpan222	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+62118	0	25	default_ns	sSpan223	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+62119	0	25	default_ns	sSpan224	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+62120	0	25	default_ns	sSpan225	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+62121	0	25	default_ns	sSpan226	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+62122	0	25	default_ns	sSpan227	5	8	NULL	5	8	NULL	NULL	NULL	TRUE
+62123	0	25	default_ns	sSpan228	10	14	NULL	10	14	NULL	NULL	NULL	TRUE
+62124	0	25	default_ns	sSpan229	18	22	NULL	18	22	NULL	NULL	NULL	TRUE
+62125	0	25	default_ns	sSpan230	24	31	NULL	24	31	NULL	NULL	NULL	TRUE
+62126	0	25	default_ns	sSpan231	33	35	NULL	33	35	NULL	NULL	NULL	TRUE
+62127	0	25	default_ns	sSpan232	39	45	NULL	39	45	NULL	NULL	NULL	TRUE
+62128	0	25	default_ns	sSpan233	47	53	NULL	47	53	NULL	NULL	NULL	TRUE
+62129	0	25	default_ns	sSpan234	0	54	NULL	0	54	NULL	NULL	NULL	TRUE
+62137	0	25	default_ns	sSpan235	0	53	NULL	0	53	NULL	NULL	NULL	TRUE
+62151	0	25	default_ns	sSpan236	0	54	NULL	0	54	NULL	NULL	NULL	TRUE
+62165	0	25	default_ns	sSpan237	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+62168	0	25	default_ns	sSpan238	6	6	NULL	6	6	NULL	NULL	NULL	TRUE
+62170	0	25	default_ns	sSpan239	7	7	NULL	7	7	NULL	NULL	NULL	TRUE
+62172	0	25	default_ns	sSpan240	8	8	NULL	8	8	NULL	NULL	NULL	TRUE
+62289	0	25	default_ns	sSpan241	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+62290	0	25	default_ns	sSpan242	11	11	NULL	11	11	NULL	NULL	NULL	TRUE
+62291	0	25	default_ns	sSpan243	12	12	NULL	12	12	NULL	NULL	NULL	TRUE
+62292	0	25	default_ns	sSpan244	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+62293	0	25	default_ns	sSpan245	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+62294	0	25	default_ns	sSpan246	18	18	NULL	18	18	NULL	NULL	NULL	TRUE
+62295	0	25	default_ns	sSpan247	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+62296	0	25	default_ns	sSpan248	20	20	NULL	20	20	NULL	NULL	NULL	TRUE
+62297	0	25	default_ns	sSpan249	21	21	NULL	21	21	NULL	NULL	NULL	TRUE
+62298	0	25	default_ns	sSpan250	22	22	NULL	22	22	NULL	NULL	NULL	TRUE
+62299	0	25	default_ns	sSpan251	24	24	NULL	24	24	NULL	NULL	NULL	TRUE
+62300	0	25	default_ns	sSpan252	25	25	NULL	25	25	NULL	NULL	NULL	TRUE
+62301	0	25	default_ns	sSpan253	26	26	NULL	26	26	NULL	NULL	NULL	TRUE
+62302	0	25	default_ns	sSpan254	27	27	NULL	27	27	NULL	NULL	NULL	TRUE
+62303	0	25	default_ns	sSpan255	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+62304	0	25	default_ns	sSpan256	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+62305	0	25	default_ns	sSpan257	31	31	NULL	31	31	NULL	NULL	NULL	TRUE
+62306	0	25	default_ns	sSpan258	33	33	NULL	33	33	NULL	NULL	NULL	TRUE
+62307	0	25	default_ns	sSpan259	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+62308	0	25	default_ns	sSpan260	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+62309	0	25	default_ns	sSpan261	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+62310	0	25	default_ns	sSpan262	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+62311	0	25	default_ns	sSpan263	41	41	NULL	41	41	NULL	NULL	NULL	TRUE
+62312	0	25	default_ns	sSpan264	42	42	NULL	42	42	NULL	NULL	NULL	TRUE
+62313	0	25	default_ns	sSpan265	43	43	NULL	43	43	NULL	NULL	NULL	TRUE
+62314	0	25	default_ns	sSpan266	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+62315	0	25	default_ns	sSpan267	45	45	NULL	45	45	NULL	NULL	NULL	TRUE
+62316	0	25	default_ns	sSpan268	47	47	NULL	47	47	NULL	NULL	NULL	TRUE
+62318	0	25	default_ns	sSpan269	48	48	NULL	48	48	NULL	NULL	NULL	TRUE
+62319	0	25	default_ns	sSpan270	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+62321	0	25	default_ns	sSpan271	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+62323	0	25	default_ns	sSpan272	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+62325	0	25	default_ns	sSpan273	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+62328	0	25	default_ns	sSpan274	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+62329	0	25	default_ns	sSpan275	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+62331	0	25	default_ns	sSpan276	6	6	NULL	6	6	NULL	NULL	NULL	TRUE
+62333	0	25	default_ns	sSpan277	7	7	NULL	7	7	NULL	NULL	NULL	TRUE
+62335	0	25	default_ns	sSpan278	8	8	NULL	8	8	NULL	NULL	NULL	TRUE
+62337	0	25	default_ns	sSpan279	11	11	NULL	11	11	NULL	NULL	NULL	TRUE
+62339	0	25	default_ns	sSpan280	12	12	NULL	12	12	NULL	NULL	NULL	TRUE
+62341	0	25	default_ns	sSpan281	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+62343	0	25	default_ns	sSpan282	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+62345	0	25	default_ns	sSpan283	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+62347	0	25	default_ns	sSpan284	20	20	NULL	20	20	NULL	NULL	NULL	TRUE
+62349	0	25	default_ns	sSpan285	22	22	NULL	22	22	NULL	NULL	NULL	TRUE
+62351	0	25	default_ns	sSpan286	26	26	NULL	26	26	NULL	NULL	NULL	TRUE
+62353	0	25	default_ns	sSpan287	27	27	NULL	27	27	NULL	NULL	NULL	TRUE
+62355	0	25	default_ns	sSpan288	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+62357	0	25	default_ns	sSpan289	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+62359	0	25	default_ns	sSpan290	31	31	NULL	31	31	NULL	NULL	NULL	TRUE
+62361	0	25	default_ns	sSpan291	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+62363	0	25	default_ns	sSpan292	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+62365	0	25	default_ns	sSpan293	41	41	NULL	41	41	NULL	NULL	NULL	TRUE
+62367	0	25	default_ns	sSpan294	42	42	NULL	42	42	NULL	NULL	NULL	TRUE
+62369	0	25	default_ns	sSpan295	43	43	NULL	43	43	NULL	NULL	NULL	TRUE
+62371	0	25	default_ns	sSpan296	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+62373	0	25	default_ns	sSpan297	45	45	NULL	45	45	NULL	NULL	NULL	TRUE
+62375	0	25	default_ns	sSpan298	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+62377	0	25	default_ns	sSpan299	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+62379	0	25	default_ns	sSpan300	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+62381	0	25	default_ns	sSpan301	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+62383	0	25	default_ns	sSpan302	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+62385	0	25	default_ns	sSpan303	0	53	NULL	0	53	NULL	NULL	NULL	TRUE
+62398	0	25	default_ns	sSpan304	0	2	NULL	0	2	NULL	NULL	NULL	TRUE
+62400	0	25	default_ns	sSpan305	3	9	NULL	3	9	NULL	NULL	NULL	TRUE
+62403	0	25	default_ns	sSpan306	10	15	NULL	10	15	NULL	NULL	NULL	TRUE
+62406	0	25	default_ns	sSpan307	16	23	NULL	16	23	NULL	NULL	NULL	TRUE
+62410	0	25	default_ns	sSpan308	24	30	NULL	24	30	NULL	NULL	NULL	TRUE
+62413	0	25	default_ns	sSpan309	31	36	NULL	31	36	NULL	NULL	NULL	TRUE
+62416	0	25	default_ns	sSpan310	37	42	NULL	37	42	NULL	NULL	NULL	TRUE
+62419	0	25	default_ns	sSpan311	43	49	NULL	43	49	NULL	NULL	NULL	TRUE
+62422	0	25	default_ns	sSpan312	50	54	NULL	50	54	NULL	NULL	NULL	TRUE
+80947	0	35	default_layer	virtualToken0	0	0	0	0	0	NULL	NULL	 	FALSE
+80948	0	35	default_layer	virtualToken1	1	1	1	1	1	NULL	NULL	 	FALSE
+80949	0	35	default_layer	virtualToken2	2	2	2	2	2	NULL	NULL	 	FALSE
+80950	0	35	default_layer	virtualToken3	3	3	3	3	3	NULL	NULL	 	FALSE
+80951	0	35	default_layer	virtualToken4	4	4	4	4	4	NULL	NULL	 	FALSE
+80952	0	35	default_layer	virtualToken5	5	5	5	5	5	NULL	NULL	 	FALSE
+80953	0	35	default_layer	virtualToken6	6	6	6	6	6	NULL	NULL	 	FALSE
+80954	0	35	default_layer	virtualToken7	7	7	7	7	7	NULL	NULL	 	FALSE
+80955	0	35	default_layer	virtualToken8	8	8	8	8	8	NULL	NULL	 	FALSE
+80956	0	35	default_layer	virtualToken9	9	9	9	9	9	NULL	NULL	 	FALSE
+80957	0	35	default_layer	virtualToken10	10	10	10	10	10	NULL	NULL	 	FALSE
+80958	0	35	default_layer	virtualToken11	11	11	11	11	11	NULL	NULL	 	FALSE
+80959	0	35	default_layer	virtualToken12	12	12	12	12	12	NULL	NULL	 	FALSE
+80960	0	35	default_layer	virtualToken13	13	13	13	13	13	NULL	NULL	 	FALSE
+80961	0	35	default_layer	virtualToken14	14	14	14	14	14	NULL	NULL	 	FALSE
+80962	0	35	default_layer	virtualToken15	15	15	15	15	15	NULL	NULL	 	FALSE
+80963	0	35	default_layer	virtualToken16	16	16	16	16	16	NULL	NULL	 	FALSE
+80964	0	35	default_layer	virtualToken17	17	17	17	17	17	NULL	NULL	 	FALSE
+80965	0	35	default_layer	virtualToken18	18	18	18	18	18	NULL	NULL	 	FALSE
+80966	0	35	default_layer	virtualToken19	19	19	19	19	19	NULL	NULL	 	FALSE
+80967	0	35	default_layer	virtualToken20	20	20	20	20	20	NULL	NULL	 	FALSE
+80968	0	35	default_layer	virtualToken21	21	21	21	21	21	NULL	NULL	 	FALSE
+80969	0	35	default_layer	virtualToken22	22	22	22	22	22	NULL	NULL	 	FALSE
+80970	0	35	default_layer	virtualToken23	23	23	23	23	23	NULL	NULL	 	FALSE
+80971	0	35	default_layer	virtualToken24	24	24	24	24	24	NULL	NULL	 	FALSE
+80972	0	35	default_layer	virtualToken25	25	25	25	25	25	NULL	NULL	 	FALSE
+80973	0	35	default_layer	virtualToken26	26	26	26	26	26	NULL	NULL	 	FALSE
+80974	0	35	default_layer	virtualToken27	27	27	27	27	27	NULL	NULL	 	FALSE
+80975	0	35	default_layer	virtualToken28	28	28	28	28	28	NULL	NULL	 	FALSE
+80976	0	35	default_layer	virtualToken29	29	29	29	29	29	NULL	NULL	 	FALSE
+80977	0	35	default_layer	virtualToken30	30	30	30	30	30	NULL	NULL	 	FALSE
+80978	0	35	default_layer	virtualToken31	31	31	31	31	31	NULL	NULL	 	FALSE
+80979	0	35	default_layer	virtualToken32	32	32	32	32	32	NULL	NULL	 	FALSE
+80980	0	35	default_layer	virtualToken33	33	33	33	33	33	NULL	NULL	 	FALSE
+80981	0	35	default_layer	virtualToken34	34	34	34	34	34	NULL	NULL	 	FALSE
+80982	0	35	default_layer	virtualToken35	35	35	35	35	35	NULL	NULL	 	FALSE
+80983	0	35	default_layer	virtualToken36	36	36	36	36	36	NULL	NULL	 	FALSE
+80984	0	35	default_layer	virtualToken37	37	37	37	37	37	NULL	NULL	 	FALSE
+80985	0	35	default_layer	virtualToken38	38	38	38	38	38	NULL	NULL	 	FALSE
+80986	0	35	default_layer	virtualToken39	39	39	39	39	39	NULL	NULL	 	FALSE
+80987	0	35	default_layer	virtualToken40	40	40	40	40	40	NULL	NULL	 	FALSE
+80988	0	35	default_layer	virtualToken41	41	41	41	41	41	NULL	NULL	 	FALSE
+80989	0	35	default_layer	virtualToken42	42	42	42	42	42	NULL	NULL	 	FALSE
+80990	0	35	default_layer	virtualToken43	43	43	43	43	43	NULL	NULL	 	FALSE
+80991	0	35	default_layer	virtualToken44	44	44	44	44	44	NULL	NULL	 	FALSE
+80992	0	35	default_layer	virtualToken45	45	45	45	45	45	NULL	NULL	 	FALSE
+80993	0	35	default_layer	virtualToken46	46	46	46	46	46	NULL	NULL	 	FALSE
+80994	0	35	default_layer	virtualToken47	47	47	47	47	47	NULL	NULL	 	FALSE
+80995	0	35	default_layer	virtualToken48	48	48	48	48	48	NULL	NULL	 	FALSE
+80996	0	35	default_layer	virtualToken49	49	49	49	49	49	NULL	NULL	 	FALSE
+80997	0	35	default_layer	virtualToken50	50	50	50	50	50	NULL	NULL	 	FALSE
+80998	0	35	default_layer	virtualToken51	51	51	51	51	51	NULL	NULL	 	FALSE
+80999	0	35	default_layer	virtualToken52	52	52	52	52	52	NULL	NULL	 	FALSE
+81000	0	35	default_layer	virtualToken53	53	53	53	53	53	NULL	NULL	 	FALSE
+81001	0	35	default_layer	virtualToken54	54	54	54	54	54	NULL	NULL	 	FALSE
+81002	0	35	default_layer	virtualToken55	55	55	55	55	55	NULL	NULL	 	FALSE
+81003	0	35	default_layer	virtualToken56	56	56	56	56	56	NULL	NULL	 	FALSE
+81004	0	35	default_layer	virtualToken57	57	57	57	57	57	NULL	NULL	 	FALSE
+81005	0	35	default_layer	virtualToken58	58	58	58	58	58	NULL	NULL	 	FALSE
+81006	0	35	default_layer	virtualToken59	59	59	59	59	59	NULL	NULL	 	FALSE
+81007	0	35	default_layer	virtualToken60	60	60	60	60	60	NULL	NULL	 	FALSE
+81008	0	35	default_layer	virtualToken61	61	61	61	61	61	NULL	NULL	 	FALSE
+81009	0	35	default_layer	virtualToken62	62	62	62	62	62	NULL	NULL	 	FALSE
+81010	0	35	default_layer	virtualToken63	63	63	63	63	63	NULL	NULL	 	FALSE
+81011	0	35	default_layer	virtualToken64	64	64	64	64	64	NULL	NULL	 	FALSE
+81012	0	35	default_layer	virtualToken65	65	65	65	65	65	NULL	NULL	 	FALSE
+81013	0	35	default_layer	virtualToken66	66	66	66	66	66	NULL	NULL	 	FALSE
+81014	0	35	default_layer	virtualToken67	67	67	67	67	67	NULL	NULL	 	FALSE
+81015	0	35	default_layer	virtualToken68	68	68	68	68	68	NULL	NULL	 	FALSE
+81016	0	35	default_layer	virtualToken69	69	69	69	69	69	NULL	NULL	 	FALSE
+81017	0	35	default_layer	virtualToken70	70	70	70	70	70	NULL	NULL	 	FALSE
+81018	0	35	default_layer	virtualToken71	71	71	71	71	71	NULL	NULL	 	FALSE
+81019	0	35	default_layer	virtualToken72	72	72	72	72	72	NULL	NULL	 	FALSE
+81020	0	35	default_layer	virtualToken73	73	73	73	73	73	NULL	NULL	 	FALSE
+81021	0	35	default_layer	virtualToken74	74	74	74	74	74	NULL	NULL	 	FALSE
+81022	0	35	default_layer	virtualToken75	75	75	75	75	75	NULL	NULL	 	FALSE
+81023	0	35	default_layer	virtualToken76	76	76	76	76	76	NULL	NULL	 	FALSE
+81024	0	35	default_layer	virtualToken77	77	77	77	77	77	NULL	NULL	 	FALSE
+81025	0	35	default_layer	virtualToken78	78	78	78	78	78	NULL	NULL	 	FALSE
+81026	0	35	default_layer	virtualToken79	79	79	79	79	79	NULL	NULL	 	FALSE
+81027	0	35	default_layer	virtualToken80	80	80	80	80	80	NULL	NULL	 	FALSE
+81028	0	35	default_layer	virtualToken81	81	81	81	81	81	NULL	NULL	 	FALSE
+81029	0	35	default_layer	virtualToken82	82	82	82	82	82	NULL	NULL	 	FALSE
+81030	0	35	default_layer	virtualToken83	83	83	83	83	83	NULL	NULL	 	FALSE
+81031	0	35	default_layer	virtualToken84	84	84	84	84	84	NULL	NULL	 	FALSE
+81032	0	35	default_layer	virtualToken85	85	85	85	85	85	NULL	NULL	 	FALSE
+81033	0	35	default_layer	virtualToken86	86	86	86	86	86	NULL	NULL	 	FALSE
+81034	0	35	default_layer	virtualToken87	87	87	87	87	87	NULL	NULL	 	FALSE
+81035	0	35	default_layer	virtualToken88	88	88	88	88	88	NULL	NULL	 	FALSE
+81036	0	35	default_layer	virtualToken89	89	89	89	89	89	NULL	NULL	 	FALSE
+81037	0	35	default_layer	virtualToken90	90	90	90	90	90	NULL	NULL	 	FALSE
+81038	0	35	default_layer	virtualToken91	91	91	91	91	91	NULL	NULL	 	FALSE
+81039	0	35	default_layer	virtualToken92	92	92	92	92	92	NULL	NULL	 	FALSE
+81040	0	35	default_layer	virtualToken93	93	93	93	93	93	NULL	NULL	 	FALSE
+81041	0	35	default_layer	virtualToken94	94	94	94	94	94	NULL	NULL	 	FALSE
+81042	0	35	default_layer	virtualToken95	95	95	95	95	95	NULL	NULL	 	FALSE
+81043	0	35	default_layer	virtualToken96	96	96	96	96	96	NULL	NULL	 	FALSE
+81044	0	35	default_layer	virtualToken97	97	97	97	97	97	NULL	NULL	 	FALSE
+81045	0	35	default_layer	virtualToken98	98	98	98	98	98	NULL	NULL	 	FALSE
+81046	0	35	default_layer	virtualToken99	99	99	99	99	99	NULL	NULL	 	FALSE
+81047	0	35	default_layer	virtualToken100	100	100	100	100	100	NULL	NULL	 	FALSE
+81048	0	35	default_layer	virtualToken101	101	101	101	101	101	NULL	NULL	 	FALSE
+81049	0	35	default_layer	virtualToken102	102	102	102	102	102	NULL	NULL	 	FALSE
+81050	0	35	default_layer	virtualToken103	103	103	103	103	103	NULL	NULL	 	FALSE
+81051	0	35	default_layer	virtualToken104	104	104	104	104	104	NULL	NULL	 	FALSE
+81052	0	35	default_layer	virtualToken105	105	105	105	105	105	NULL	NULL	 	FALSE
+81053	0	35	default_layer	virtualToken106	106	106	106	106	106	NULL	NULL	 	FALSE
+81054	0	35	default_layer	virtualToken107	107	107	107	107	107	NULL	NULL	 	FALSE
+81055	0	35	default_layer	virtualToken108	108	108	108	108	108	NULL	NULL	 	FALSE
+81056	0	35	default_layer	virtualToken109	109	109	109	109	109	NULL	NULL	 	TRUE
+81057	0	35	default_layer	sTok1_virtualSpan	0	0	NULL	0	0	0	edition	Psalm	FALSE
+81058	0	35	default_layer	sTok2_virtualSpan	1	1	NULL	1	1	1	edition	III	FALSE
+81059	0	35	default_layer	sTok3_virtualSpan	2	2	NULL	2	2	2	edition	.	FALSE
+81060	0	35	default_layer	sTok4_virtualSpan	3	3	NULL	3	3	3	edition	2	FALSE
+81061	0	35	default_layer	sTok5_virtualSpan	4	4	NULL	4	4	4	edition	.	FALSE
+81062	0	35	default_layer	sTok6_virtualSpan	5	8	NULL	5	8	5	edition	Druftinciu	FALSE
+81063	0	35	default_layer	sTok7_virtualSpan	9	9	NULL	9	9	6	edition	gemanohfeldide	FALSE
+81064	0	35	default_layer	sTok8_virtualSpan	10	10	NULL	10	10	7	edition	sint	FALSE
+81065	0	35	default_layer	sTok9_virtualSpan	11	12	NULL	11	12	8	edition	thie	FALSE
+81066	0	35	default_layer	sTok10_virtualSpan	13	14	NULL	13	14	9	edition	uuizcinuntmih	FALSE
+81067	0	35	default_layer	sTok11_virtualSpan	15	15	NULL	15	15	10	edition	.	FALSE
+81068	0	35	default_layer	sTok12_virtualSpan	16	18	NULL	16	18	11	edition	manoge	FALSE
+81069	0	35	default_layer	sTok13_virtualSpan	19	19	NULL	19	19	12	edition	anastandunt	FALSE
+81070	0	35	default_layer	sTok14_virtualSpan	20	23	NULL	20	23	13	edition	uuither	FALSE
+81071	0	35	default_layer	sTok15_virtualSpan	24	24	NULL	24	24	14	edition	mih	FALSE
+81072	0	35	default_layer	sTok16_virtualSpan	25	25	NULL	25	25	15	edition	.	FALSE
+81073	0	35	default_layer	sTok17_virtualSpan	26	26	NULL	26	26	16	edition	3	FALSE
+81074	0	35	default_layer	sTok18_virtualSpan	27	27	NULL	27	27	17	edition	.	FALSE
+81075	0	35	default_layer	sTok19_virtualSpan	28	28	NULL	28	28	18	edition	Manoge	FALSE
+81076	0	35	default_layer	sTok20_virtualSpan	29	29	NULL	29	29	19	edition	quethent	FALSE
+81077	0	35	default_layer	sTok21_virtualSpan	30	30	NULL	30	30	20	edition	selon	FALSE
+81078	0	35	default_layer	sTok22_virtualSpan	31	32	NULL	31	32	21	edition	minero	FALSE
+81079	0	35	default_layer	sTok23_virtualSpan	33	33	NULL	33	33	22	edition	,	FALSE
+81080	0	35	default_layer	sTok24_virtualSpan	34	34	NULL	34	34	23	edition	ne	FALSE
+81081	0	35	default_layer	sTok25_virtualSpan	35	35	NULL	35	35	24	edition	ist	FALSE
+81082	0	35	default_layer	sTok26_virtualSpan	36	36	NULL	36	36	25	edition	heil	FALSE
+81083	0	35	default_layer	sTok27_virtualSpan	37	37	NULL	37	37	26	edition	himo	FALSE
+81084	0	35	default_layer	sTok28_virtualSpan	38	38	NULL	38	38	27	edition	in	FALSE
+81085	0	35	default_layer	sTok29_virtualSpan	39	39	NULL	39	39	28	edition	gode	FALSE
+81086	0	35	default_layer	sTok30_virtualSpan	40	40	NULL	40	40	29	edition	sinemo	FALSE
+81087	0	35	default_layer	sTok31_virtualSpan	41	41	NULL	41	41	30	edition	.	FALSE
+81088	0	35	default_layer	sTok32_virtualSpan	42	42	NULL	42	42	31	edition	4	FALSE
+81089	0	35	default_layer	sTok33_virtualSpan	43	43	NULL	43	43	32	edition	.	FALSE
+81090	0	35	default_layer	sTok34_virtualSpan	44	44	NULL	44	44	33	edition	Thu	FALSE
+81091	0	35	default_layer	sTok35_virtualSpan	45	48	NULL	45	48	34	edition	geuuisso	FALSE
+81092	0	35	default_layer	sTok36_virtualSpan	49	49	NULL	49	49	35	edition	druftin	FALSE
+81093	0	35	default_layer	sTok37_virtualSpan	50	50	NULL	50	50	36	edition	infangere	FALSE
+81094	0	35	default_layer	sTok38_virtualSpan	51	51	NULL	51	51	37	edition	min	FALSE
+81095	0	35	default_layer	sTok39_virtualSpan	52	53	NULL	52	53	38	edition	bistu	FALSE
+81096	0	35	default_layer	sTok40_virtualSpan	54	54	NULL	54	54	39	edition	,	FALSE
+81097	0	35	default_layer	sTok41_virtualSpan	55	55	NULL	55	55	40	edition	guolike	FALSE
+81098	0	35	default_layer	sTok42_virtualSpan	56	56	NULL	56	56	41	edition	min	FALSE
+81099	0	35	default_layer	sTok43_virtualSpan	57	57	NULL	57	57	42	edition	,	FALSE
+81100	0	35	default_layer	sTok44_virtualSpan	58	58	NULL	58	58	43	edition	inde	FALSE
+81101	0	35	default_layer	sTok45_virtualSpan	59	64	NULL	59	64	44	edition	ubheuonde	FALSE
+81102	0	35	default_layer	sTok46_virtualSpan	65	65	NULL	65	65	45	edition	houuot	FALSE
+81103	0	35	default_layer	sTok47_virtualSpan	66	66	NULL	66	66	46	edition	min	FALSE
+81104	0	35	default_layer	sTok48_virtualSpan	67	67	NULL	67	67	47	edition	.	FALSE
+81105	0	35	default_layer	sTok49_virtualSpan	68	68	NULL	68	68	48	edition	5	FALSE
+81106	0	35	default_layer	sTok50_virtualSpan	69	69	NULL	69	69	49	edition	.	FALSE
+81107	0	35	default_layer	sTok51_virtualSpan	70	70	NULL	70	70	50	edition	Bit	FALSE
+81108	0	35	default_layer	sTok52_virtualSpan	71	71	NULL	71	71	51	edition	stimmon	FALSE
+81109	0	35	default_layer	sTok53_virtualSpan	72	73	NULL	72	73	52	edition	minero	FALSE
+81110	0	35	default_layer	sTok54_virtualSpan	74	74	NULL	74	74	53	edition	ce	FALSE
+81111	0	35	default_layer	sTok55_virtualSpan	75	76	NULL	75	76	54	edition	gode	FALSE
+81112	0	35	default_layer	sTok56_virtualSpan	77	77	NULL	77	77	55	edition	riep	FALSE
+81113	0	35	default_layer	sTok57_virtualSpan	78	78	NULL	78	78	56	edition	ik	FALSE
+81114	0	35	default_layer	sTok58_virtualSpan	79	79	NULL	79	79	57	edition	,	FALSE
+81115	0	35	default_layer	sTok59_virtualSpan	80	80	NULL	80	80	58	edition	in	FALSE
+81116	0	35	default_layer	sTok60_virtualSpan	81	81	NULL	81	81	59	edition	gehorda	FALSE
+81117	0	35	default_layer	sTok61_virtualSpan	82	82	NULL	82	82	60	edition	her	FALSE
+81118	0	35	default_layer	sTok62_virtualSpan	83	83	NULL	83	83	61	edition	mih	FALSE
+81119	0	35	default_layer	sTok63_virtualSpan	84	84	NULL	84	84	62	edition	fan	FALSE
+81120	0	35	default_layer	sTok64_virtualSpan	85	85	NULL	85	85	63	edition	berge	FALSE
+81121	0	35	default_layer	sTok65_virtualSpan	86	86	NULL	86	86	64	edition	heligemo	FALSE
+81122	0	35	default_layer	sTok66_virtualSpan	87	89	NULL	87	89	65	edition	sinemo	FALSE
+81123	0	35	default_layer	sTok67_virtualSpan	90	90	NULL	90	90	66	edition	.	FALSE
+81124	0	35	default_layer	sTok68_virtualSpan	91	91	NULL	91	91	67	edition	6	FALSE
+81125	0	35	default_layer	sTok69_virtualSpan	92	92	NULL	92	92	68	edition	.	FALSE
+81126	0	35	default_layer	sTok70_virtualSpan	93	93	NULL	93	93	69	edition	Ik	FALSE
+81127	0	35	default_layer	sTok71_virtualSpan	94	94	NULL	94	94	70	edition	sclip	FALSE
+81128	0	35	default_layer	sTok72_virtualSpan	95	95	NULL	95	95	71	edition	inde	FALSE
+81129	0	35	default_layer	sTok73_virtualSpan	96	96	NULL	96	96	72	edition	besueuit	FALSE
+81130	0	35	default_layer	sTok74_virtualSpan	97	99	NULL	97	99	73	edition	uuarht	FALSE
+81131	0	35	default_layer	sTok75_virtualSpan	100	100	NULL	100	100	74	edition	in	FALSE
+81132	0	35	default_layer	sTok76_virtualSpan	101	104	NULL	101	104	75	edition	obstuontuuan	FALSE
+81133	0	35	default_layer	sTok77_virtualSpan	105	105	NULL	105	105	76	edition	got	FALSE
+81134	0	35	default_layer	sTok78_virtualSpan	106	106	NULL	106	106	77	edition	intfink	FALSE
+81135	0	35	default_layer	sTok79_virtualSpan	107	107	NULL	107	107	78	edition	mih	FALSE
+81136	0	35	default_layer	sTok80_virtualSpan	0	0	NULL	0	0	0	text	Psalm	FALSE
+81137	0	35	default_layer	sTok81_virtualSpan	1	1	NULL	1	1	1	text	III	FALSE
+81138	0	35	default_layer	sTok82_virtualSpan	2	2	NULL	2	2	2	text	.	FALSE
+81139	0	35	default_layer	sTok83_virtualSpan	3	3	NULL	3	3	3	text	2	FALSE
+81140	0	35	default_layer	sTok84_virtualSpan	4	4	NULL	4	4	4	text	.	FALSE
+81141	0	35	default_layer	sTok85_virtualSpan	5	5	NULL	5	5	5	text	Druftin	FALSE
+81142	0	35	default_layer	sTok86_virtualSpan	6	8	NULL	6	8	6	text	ciu	FALSE
+81143	0	35	default_layer	sTok87_virtualSpan	9	9	NULL	9	9	7	text	gemanegfeldide	FALSE
+81144	0	35	default_layer	sTok88_virtualSpan	10	10	NULL	10	10	8	text	sint	FALSE
+81145	0	35	default_layer	sTok89_virtualSpan	11	12	NULL	11	12	9	text	thie	FALSE
+81146	0	35	default_layer	sTok90_virtualSpan	13	13	NULL	13	13	10	text	uuizcinunt	FALSE
+81147	0	35	default_layer	sTok91_virtualSpan	14	14	NULL	14	14	11	text	mih	FALSE
+81148	0	35	default_layer	sTok92_virtualSpan	15	15	NULL	15	15	12	text	.	FALSE
+81149	0	35	default_layer	sTok93_virtualSpan	16	18	NULL	16	18	13	text	manoge	FALSE
+81151	0	35	default_layer	sTok94_virtualSpan	19	19	NULL	19	19	14	text	anastandunt	FALSE
+81153	0	35	default_layer	sTok95_virtualSpan	20	23	NULL	20	23	15	text	uuither	FALSE
+81155	0	35	default_layer	sTok96_virtualSpan	24	24	NULL	24	24	16	text	mih	FALSE
+81157	0	35	default_layer	sTok97_virtualSpan	25	25	NULL	25	25	17	text	.	FALSE
+81159	0	35	default_layer	sTok98_virtualSpan	26	26	NULL	26	26	18	text	3	FALSE
+81161	0	35	default_layer	sTok99_virtualSpan	27	27	NULL	27	27	19	text	.	FALSE
+81163	0	35	default_layer	sTok100_virtualSpan	28	28	NULL	28	28	20	text	Manoge	FALSE
+81165	0	35	default_layer	sTok101_virtualSpan	29	29	NULL	29	29	21	text	quethent	FALSE
+81167	0	35	default_layer	sTok102_virtualSpan	30	30	NULL	30	30	22	text	selon	FALSE
+81169	0	35	default_layer	sTok103_virtualSpan	31	32	NULL	31	32	23	text	minero	FALSE
+81172	0	35	default_layer	sTok104_virtualSpan	33	33	NULL	33	33	24	text	,	FALSE
+81174	0	35	default_layer	sTok105_virtualSpan	34	34	NULL	34	34	25	text	ne	FALSE
+81176	0	35	default_layer	sTok106_virtualSpan	35	35	NULL	35	35	26	text	ist	FALSE
+81178	0	35	default_layer	sTok107_virtualSpan	36	36	NULL	36	36	27	text	heil	FALSE
+81180	0	35	default_layer	sTok108_virtualSpan	37	37	NULL	37	37	28	text	himo	FALSE
+81182	0	35	default_layer	sTok109_virtualSpan	38	38	NULL	38	38	29	text	in	FALSE
+81183	0	35	default_layer	sTok110_virtualSpan	39	39	NULL	39	39	30	text	gode	FALSE
+81186	0	35	default_layer	sTok111_virtualSpan	40	40	NULL	40	40	31	text	sinemo	FALSE
+81188	0	35	default_layer	sTok112_virtualSpan	41	41	NULL	41	41	32	text	.	FALSE
+81190	0	35	default_layer	sTok113_virtualSpan	42	42	NULL	42	42	33	text	4	FALSE
+81192	0	35	default_layer	sTok114_virtualSpan	43	43	NULL	43	43	34	text	.	FALSE
+81194	0	35	default_layer	sTok115_virtualSpan	44	44	NULL	44	44	35	text	Thu	FALSE
+81196	0	35	default_layer	sTok116_virtualSpan	45	48	NULL	45	48	36	text	geuuisso	FALSE
+81198	0	35	default_layer	sTok117_virtualSpan	49	49	NULL	49	49	37	text	druftin	FALSE
+81200	0	35	default_layer	sTok118_virtualSpan	50	50	NULL	50	50	38	text	infangere	FALSE
+81202	0	35	default_layer	sTok119_virtualSpan	51	51	NULL	51	51	39	text	min	FALSE
+81204	0	35	default_layer	sTok120_virtualSpan	52	52	NULL	52	52	40	text	bis	FALSE
+81206	0	35	default_layer	sTok121_virtualSpan	53	53	NULL	53	53	41	text	tu	FALSE
+81208	0	35	default_layer	sTok122_virtualSpan	54	54	NULL	54	54	42	text	,	FALSE
+81211	0	35	default_layer	sTok123_virtualSpan	55	55	NULL	55	55	43	text	guolike	FALSE
+81213	0	35	default_layer	sTok124_virtualSpan	56	56	NULL	56	56	44	text	min	FALSE
+81215	0	35	default_layer	sTok125_virtualSpan	57	57	NULL	57	57	45	text	,	FALSE
+81217	0	35	default_layer	sTok126_virtualSpan	58	58	NULL	58	58	46	text	inde	FALSE
+81219	0	35	default_layer	sTok127_virtualSpan	59	59	NULL	59	59	47	text	ub	FALSE
+81221	0	35	default_layer	sTok128_virtualSpan	60	64	NULL	60	64	48	text	heuonde	FALSE
+81225	0	35	default_layer	sTok129_virtualSpan	65	65	NULL	65	65	49	text	houuot	FALSE
+81227	0	35	default_layer	sTok130_virtualSpan	66	66	NULL	66	66	50	text	min	FALSE
+81229	0	35	default_layer	sTok131_virtualSpan	67	67	NULL	67	67	51	text	.	FALSE
+81231	0	35	default_layer	sTok132_virtualSpan	68	68	NULL	68	68	52	text	5	FALSE
+81233	0	35	default_layer	sTok133_virtualSpan	69	69	NULL	69	69	53	text	.	FALSE
+81235	0	35	default_layer	sTok134_virtualSpan	70	70	NULL	70	70	54	text	Bit	FALSE
+81237	0	35	default_layer	sTok135_virtualSpan	71	71	NULL	71	71	55	text	stimmon	FALSE
+81239	0	35	default_layer	sTok136_virtualSpan	72	73	NULL	72	73	56	text	minero	FALSE
+81242	0	35	default_layer	sTok137_virtualSpan	74	74	NULL	74	74	57	text	ce	FALSE
+81244	0	35	default_layer	sTok138_virtualSpan	75	76	NULL	75	76	58	text	gode	FALSE
+81247	0	35	default_layer	sTok139_virtualSpan	77	77	NULL	77	77	59	text	riep	FALSE
+81249	0	35	default_layer	sTok140_virtualSpan	78	78	NULL	78	78	60	text	ik	FALSE
+81252	0	35	default_layer	sTok141_virtualSpan	79	79	NULL	79	79	61	text	,	FALSE
+81254	0	35	default_layer	sTok142_virtualSpan	80	80	NULL	80	80	62	text	in	FALSE
+81256	0	35	default_layer	sTok143_virtualSpan	81	81	NULL	81	81	63	text	gehorda	FALSE
+81258	0	35	default_layer	sTok144_virtualSpan	82	82	NULL	82	82	64	text	her	FALSE
+81260	0	35	default_layer	sTok145_virtualSpan	83	83	NULL	83	83	65	text	mih	FALSE
+81262	0	35	default_layer	sTok146_virtualSpan	84	84	NULL	84	84	66	text	fan	FALSE
+81264	0	35	default_layer	sTok147_virtualSpan	85	85	NULL	85	85	67	text	berge	FALSE
+81265	0	35	default_layer	sTok148_virtualSpan	86	86	NULL	86	86	68	text	heligemo	FALSE
+81267	0	35	default_layer	sTok149_virtualSpan	87	89	NULL	87	89	69	text	sinemo	FALSE
+81270	0	35	default_layer	sTok150_virtualSpan	90	90	NULL	90	90	70	text	.	FALSE
+81272	0	35	default_layer	sTok151_virtualSpan	91	91	NULL	91	91	71	text	6	FALSE
+81273	0	35	default_layer	sTok152_virtualSpan	92	92	NULL	92	92	72	text	.	FALSE
+81275	0	35	default_layer	sTok153_virtualSpan	93	93	NULL	93	93	73	text	Ik	FALSE
+81278	0	35	default_layer	sTok154_virtualSpan	94	94	NULL	94	94	74	text	sclip	FALSE
+81280	0	35	default_layer	sTok155_virtualSpan	95	95	NULL	95	95	75	text	inde	FALSE
+81281	0	35	default_layer	sTok156_virtualSpan	96	96	NULL	96	96	76	text	besueuit	FALSE
+81283	0	35	default_layer	sTok157_virtualSpan	97	99	NULL	97	99	77	text	uuarht	FALSE
+81285	0	35	default_layer	sTok158_virtualSpan	100	100	NULL	100	100	78	text	in	FALSE
+81289	0	35	default_layer	sTok159_virtualSpan	101	101	NULL	101	101	79	text	ob	FALSE
+81291	0	35	default_layer	sTok160_virtualSpan	102	102	NULL	102	102	80	text	stuont	FALSE
+81294	0	35	default_layer	sTok161_virtualSpan	103	104	NULL	103	104	81	text	uuan	FALSE
+81296	0	35	default_layer	sTok162_virtualSpan	105	105	NULL	105	105	82	text	got	FALSE
+81298	0	35	default_layer	sTok163_virtualSpan	106	106	NULL	106	106	83	text	intfink	FALSE
+81300	0	35	default_layer	sTok164_virtualSpan	107	107	NULL	107	107	84	text	mih	FALSE
+81302	0	35	default_layer	sTok165_virtualSpan	108	108	NULL	108	108	85	text	.	FALSE
+83885	0	35	default_ns	sSpan1	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+83886	0	35	default_ns	sSpan2	6	8	NULL	6	8	NULL	NULL	NULL	TRUE
+83887	0	35	default_ns	sSpan3	9	9	NULL	9	9	NULL	NULL	NULL	TRUE
+83888	0	35	default_ns	sSpan4	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+83889	0	35	default_ns	sSpan5	11	12	NULL	11	12	NULL	NULL	NULL	TRUE
+83890	0	35	default_ns	sSpan6	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+83891	0	35	default_ns	sSpan7	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+83892	0	35	default_ns	sSpan8	16	18	NULL	16	18	NULL	NULL	NULL	TRUE
+83893	0	35	default_ns	sSpan9	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+83894	0	35	default_ns	sSpan10	20	23	NULL	20	23	NULL	NULL	NULL	TRUE
+83895	0	35	default_ns	sSpan11	24	24	NULL	24	24	NULL	NULL	NULL	TRUE
+83896	0	35	default_ns	sSpan12	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+83897	0	35	default_ns	sSpan13	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+83898	0	35	default_ns	sSpan14	30	30	NULL	30	30	NULL	NULL	NULL	TRUE
+83899	0	35	default_ns	sSpan15	31	32	NULL	31	32	NULL	NULL	NULL	TRUE
+83900	0	35	default_ns	sSpan16	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+83901	0	35	default_ns	sSpan17	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+83902	0	35	default_ns	sSpan18	36	36	NULL	36	36	NULL	NULL	NULL	TRUE
+83903	0	35	default_ns	sSpan19	37	37	NULL	37	37	NULL	NULL	NULL	TRUE
+83904	0	35	default_ns	sSpan20	38	38	NULL	38	38	NULL	NULL	NULL	TRUE
+83905	0	35	default_ns	sSpan21	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+83907	0	35	default_ns	sSpan22	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+83913	0	35	default_ns	sSpan23	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+83920	0	35	default_ns	sSpan24	45	48	NULL	45	48	NULL	NULL	NULL	TRUE
+83927	0	35	default_ns	sSpan25	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+83934	0	35	default_ns	sSpan26	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+83941	0	35	default_ns	sSpan27	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+83948	0	35	default_ns	sSpan28	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+83955	0	35	default_ns	sSpan29	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+83963	0	35	default_ns	sSpan30	55	55	NULL	55	55	NULL	NULL	NULL	TRUE
+83970	0	35	default_ns	sSpan31	56	56	NULL	56	56	NULL	NULL	NULL	TRUE
+83977	0	35	default_ns	sSpan32	58	58	NULL	58	58	NULL	NULL	NULL	TRUE
+83982	0	35	default_ns	sSpan33	59	59	NULL	59	59	NULL	NULL	NULL	TRUE
+83990	0	35	default_ns	sSpan34	60	64	NULL	60	64	NULL	NULL	NULL	TRUE
+83997	0	35	default_ns	sSpan35	65	65	NULL	65	65	NULL	NULL	NULL	TRUE
+84004	0	35	default_ns	sSpan36	66	66	NULL	66	66	NULL	NULL	NULL	TRUE
+84010	0	35	default_ns	sSpan37	70	70	NULL	70	70	NULL	NULL	NULL	TRUE
+84018	0	35	default_ns	sSpan38	71	71	NULL	71	71	NULL	NULL	NULL	TRUE
+84025	0	35	default_ns	sSpan39	72	73	NULL	72	73	NULL	NULL	NULL	TRUE
+84032	0	35	default_ns	sSpan40	74	74	NULL	74	74	NULL	NULL	NULL	TRUE
+84039	0	35	default_ns	sSpan41	75	76	NULL	75	76	NULL	NULL	NULL	TRUE
+84046	0	35	default_ns	sSpan42	77	77	NULL	77	77	NULL	NULL	NULL	TRUE
+84053	0	35	default_ns	sSpan43	78	78	NULL	78	78	NULL	NULL	NULL	TRUE
+84061	0	35	default_ns	sSpan44	80	80	NULL	80	80	NULL	NULL	NULL	TRUE
+84068	0	35	default_ns	sSpan45	81	81	NULL	81	81	NULL	NULL	NULL	TRUE
+84072	0	35	default_ns	sSpan46	82	82	NULL	82	82	NULL	NULL	NULL	TRUE
+84073	0	35	default_ns	sSpan47	83	83	NULL	83	83	NULL	NULL	NULL	TRUE
+84075	0	35	default_ns	sSpan48	84	84	NULL	84	84	NULL	NULL	NULL	TRUE
+84078	0	35	default_ns	sSpan49	85	85	NULL	85	85	NULL	NULL	NULL	TRUE
+84081	0	35	default_ns	sSpan50	86	86	NULL	86	86	NULL	NULL	NULL	TRUE
+84084	0	35	default_ns	sSpan51	87	89	NULL	87	89	NULL	NULL	NULL	TRUE
+84087	0	35	default_ns	sSpan52	93	93	NULL	93	93	NULL	NULL	NULL	TRUE
+84090	0	35	default_ns	sSpan53	94	94	NULL	94	94	NULL	NULL	NULL	TRUE
+84093	0	35	default_ns	sSpan54	95	95	NULL	95	95	NULL	NULL	NULL	TRUE
+84096	0	35	default_ns	sSpan55	96	96	NULL	96	96	NULL	NULL	NULL	TRUE
+84099	0	35	default_ns	sSpan56	97	99	NULL	97	99	NULL	NULL	NULL	TRUE
+84102	0	35	default_ns	sSpan57	100	100	NULL	100	100	NULL	NULL	NULL	TRUE
+84105	0	35	default_ns	sSpan58	101	101	NULL	101	101	NULL	NULL	NULL	TRUE
+84108	0	35	default_ns	sSpan59	102	102	NULL	102	102	NULL	NULL	NULL	TRUE
+84111	0	35	default_ns	sSpan60	103	104	NULL	103	104	NULL	NULL	NULL	TRUE
+84114	0	35	default_ns	sSpan61	105	105	NULL	105	105	NULL	NULL	NULL	TRUE
+84117	0	35	default_ns	sSpan62	106	106	NULL	106	106	NULL	NULL	NULL	TRUE
+84119	0	35	default_ns	sSpan63	107	107	NULL	107	107	NULL	NULL	NULL	TRUE
+84122	0	35	default_ns	sSpan64	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+84126	0	35	default_ns	sSpan65	6	8	NULL	6	8	NULL	NULL	NULL	TRUE
+84129	0	35	default_ns	sSpan66	9	9	NULL	9	9	NULL	NULL	NULL	TRUE
+84132	0	35	default_ns	sSpan67	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+84135	0	35	default_ns	sSpan68	11	12	NULL	11	12	NULL	NULL	NULL	TRUE
+84138	0	35	default_ns	sSpan69	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+84142	0	35	default_ns	sSpan70	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+84145	0	35	default_ns	sSpan71	16	18	NULL	16	18	NULL	NULL	NULL	TRUE
+84148	0	35	default_ns	sSpan72	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+84151	0	35	default_ns	sSpan73	20	23	NULL	20	23	NULL	NULL	NULL	TRUE
+84154	0	35	default_ns	sSpan74	24	24	NULL	24	24	NULL	NULL	NULL	TRUE
+84157	0	35	default_ns	sSpan75	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+84161	0	35	default_ns	sSpan76	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+84164	0	35	default_ns	sSpan77	30	30	NULL	30	30	NULL	NULL	NULL	TRUE
+84167	0	35	default_ns	sSpan78	31	32	NULL	31	32	NULL	NULL	NULL	TRUE
+84170	0	35	default_ns	sSpan79	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+84173	0	35	default_ns	sSpan80	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+84177	0	35	default_ns	sSpan81	36	36	NULL	36	36	NULL	NULL	NULL	TRUE
+84180	0	35	default_ns	sSpan82	37	37	NULL	37	37	NULL	NULL	NULL	TRUE
+84183	0	35	default_ns	sSpan83	38	38	NULL	38	38	NULL	NULL	NULL	TRUE
+84186	0	35	default_ns	sSpan84	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+84189	0	35	default_ns	sSpan85	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+84192	0	35	default_ns	sSpan86	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+84195	0	35	default_ns	sSpan87	45	48	NULL	45	48	NULL	NULL	NULL	TRUE
+84198	0	35	default_ns	sSpan88	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+84201	0	35	default_ns	sSpan89	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+84204	0	35	default_ns	sSpan90	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+84207	0	35	default_ns	sSpan91	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+84211	0	35	default_ns	sSpan92	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+84214	0	35	default_ns	sSpan93	55	55	NULL	55	55	NULL	NULL	NULL	TRUE
+84216	0	35	default_ns	sSpan94	56	56	NULL	56	56	NULL	NULL	NULL	TRUE
+84219	0	35	default_ns	sSpan95	58	58	NULL	58	58	NULL	NULL	NULL	TRUE
+84223	0	35	default_ns	sSpan96	59	59	NULL	59	59	NULL	NULL	NULL	TRUE
+84226	0	35	default_ns	sSpan97	60	64	NULL	60	64	NULL	NULL	NULL	TRUE
+84229	0	35	default_ns	sSpan98	65	65	NULL	65	65	NULL	NULL	NULL	TRUE
+84232	0	35	default_ns	sSpan99	66	66	NULL	66	66	NULL	NULL	NULL	TRUE
+84235	0	35	default_ns	sSpan100	70	70	NULL	70	70	NULL	NULL	NULL	TRUE
+84238	0	35	default_ns	sSpan101	71	71	NULL	71	71	NULL	NULL	NULL	TRUE
+84241	0	35	default_ns	sSpan102	72	73	NULL	72	73	NULL	NULL	NULL	TRUE
+84244	0	35	default_ns	sSpan103	74	74	NULL	74	74	NULL	NULL	NULL	TRUE
+84247	0	35	default_ns	sSpan104	75	76	NULL	75	76	NULL	NULL	NULL	TRUE
+84250	0	35	default_ns	sSpan105	77	77	NULL	77	77	NULL	NULL	NULL	TRUE
+84253	0	35	default_ns	sSpan106	78	78	NULL	78	78	NULL	NULL	NULL	TRUE
+84256	0	35	default_ns	sSpan107	80	80	NULL	80	80	NULL	NULL	NULL	TRUE
+84260	0	35	default_ns	sSpan108	81	81	NULL	81	81	NULL	NULL	NULL	TRUE
+84263	0	35	default_ns	sSpan109	82	82	NULL	82	82	NULL	NULL	NULL	TRUE
+84266	0	35	default_ns	sSpan110	83	83	NULL	83	83	NULL	NULL	NULL	TRUE
+84269	0	35	default_ns	sSpan111	84	84	NULL	84	84	NULL	NULL	NULL	TRUE
+84272	0	35	default_ns	sSpan112	85	85	NULL	85	85	NULL	NULL	NULL	TRUE
+84275	0	35	default_ns	sSpan113	86	86	NULL	86	86	NULL	NULL	NULL	TRUE
+84278	0	35	default_ns	sSpan114	87	89	NULL	87	89	NULL	NULL	NULL	TRUE
+84281	0	35	default_ns	sSpan115	93	93	NULL	93	93	NULL	NULL	NULL	TRUE
+84284	0	35	default_ns	sSpan116	94	94	NULL	94	94	NULL	NULL	NULL	TRUE
+84287	0	35	default_ns	sSpan117	95	95	NULL	95	95	NULL	NULL	NULL	TRUE
+84290	0	35	default_ns	sSpan118	96	96	NULL	96	96	NULL	NULL	NULL	TRUE
+84293	0	35	default_ns	sSpan119	97	99	NULL	97	99	NULL	NULL	NULL	TRUE
+84297	0	35	default_ns	sSpan120	100	100	NULL	100	100	NULL	NULL	NULL	TRUE
+84300	0	35	default_ns	sSpan121	101	101	NULL	101	101	NULL	NULL	NULL	TRUE
+84303	0	35	default_ns	sSpan122	102	102	NULL	102	102	NULL	NULL	NULL	TRUE
+84306	0	35	default_ns	sSpan123	103	104	NULL	103	104	NULL	NULL	NULL	TRUE
+84309	0	35	default_ns	sSpan124	105	105	NULL	105	105	NULL	NULL	NULL	TRUE
+84312	0	35	default_ns	sSpan125	106	106	NULL	106	106	NULL	NULL	NULL	TRUE
+84316	0	35	default_ns	sSpan126	107	107	NULL	107	107	NULL	NULL	NULL	TRUE
+84319	0	35	default_ns	sSpan127	2	2	NULL	2	2	NULL	NULL	NULL	TRUE
+84322	0	35	default_ns	sSpan128	4	4	NULL	4	4	NULL	NULL	NULL	TRUE
+84325	0	35	default_ns	sSpan129	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+84328	0	35	default_ns	sSpan130	6	8	NULL	6	8	NULL	NULL	NULL	TRUE
+84331	0	35	default_ns	sSpan131	9	9	NULL	9	9	NULL	NULL	NULL	TRUE
+84334	0	35	default_ns	sSpan132	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+84337	0	35	default_ns	sSpan133	11	12	NULL	11	12	NULL	NULL	NULL	TRUE
+84340	0	35	default_ns	sSpan134	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+84344	0	35	default_ns	sSpan135	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+84347	0	35	default_ns	sSpan136	15	15	NULL	15	15	NULL	NULL	NULL	TRUE
+84350	0	35	default_ns	sSpan137	16	18	NULL	16	18	NULL	NULL	NULL	TRUE
+84353	0	35	default_ns	sSpan138	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+84356	0	35	default_ns	sSpan139	20	23	NULL	20	23	NULL	NULL	NULL	TRUE
+84358	0	35	default_ns	sSpan140	24	24	NULL	24	24	NULL	NULL	NULL	TRUE
+84361	0	35	default_ns	sSpan141	25	25	NULL	25	25	NULL	NULL	NULL	TRUE
+84364	0	35	default_ns	sSpan142	27	27	NULL	27	27	NULL	NULL	NULL	TRUE
+84367	0	35	default_ns	sSpan143	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+84371	0	35	default_ns	sSpan144	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+84374	0	35	default_ns	sSpan145	30	30	NULL	30	30	NULL	NULL	NULL	TRUE
+84377	0	35	default_ns	sSpan146	31	32	NULL	31	32	NULL	NULL	NULL	TRUE
+84380	0	35	default_ns	sSpan147	33	33	NULL	33	33	NULL	NULL	NULL	TRUE
+84383	0	35	default_ns	sSpan148	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+84386	0	35	default_ns	sSpan149	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+84389	0	35	default_ns	sSpan150	36	36	NULL	36	36	NULL	NULL	NULL	TRUE
+84392	0	35	default_ns	sSpan151	37	37	NULL	37	37	NULL	NULL	NULL	TRUE
+84395	0	35	default_ns	sSpan152	38	38	NULL	38	38	NULL	NULL	NULL	TRUE
+84398	0	35	default_ns	sSpan153	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+84401	0	35	default_ns	sSpan154	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+84404	0	35	default_ns	sSpan155	41	41	NULL	41	41	NULL	NULL	NULL	TRUE
+84407	0	35	default_ns	sSpan156	43	43	NULL	43	43	NULL	NULL	NULL	TRUE
+84410	0	35	default_ns	sSpan157	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+84414	0	35	default_ns	sSpan158	45	48	NULL	45	48	NULL	NULL	NULL	TRUE
+84417	0	35	default_ns	sSpan159	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+84420	0	35	default_ns	sSpan160	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+84423	0	35	default_ns	sSpan161	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+84426	0	35	default_ns	sSpan162	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+84429	0	35	default_ns	sSpan163	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+84432	0	35	default_ns	sSpan164	54	54	NULL	54	54	NULL	NULL	NULL	TRUE
+84435	0	35	default_ns	sSpan165	55	55	NULL	55	55	NULL	NULL	NULL	TRUE
+84438	0	35	default_ns	sSpan166	56	56	NULL	56	56	NULL	NULL	NULL	TRUE
+84441	0	35	default_ns	sSpan167	57	57	NULL	57	57	NULL	NULL	NULL	TRUE
+84444	0	35	default_ns	sSpan168	58	58	NULL	58	58	NULL	NULL	NULL	TRUE
+84446	0	35	default_ns	sSpan169	59	59	NULL	59	59	NULL	NULL	NULL	TRUE
+84448	0	35	default_ns	sSpan170	60	64	NULL	60	64	NULL	NULL	NULL	TRUE
+84452	0	35	default_ns	sSpan171	65	65	NULL	65	65	NULL	NULL	NULL	TRUE
+84455	0	35	default_ns	sSpan172	66	66	NULL	66	66	NULL	NULL	NULL	TRUE
+84457	0	35	default_ns	sSpan173	67	67	NULL	67	67	NULL	NULL	NULL	TRUE
+84460	0	35	default_ns	sSpan174	69	69	NULL	69	69	NULL	NULL	NULL	TRUE
+84463	0	35	default_ns	sSpan175	70	70	NULL	70	70	NULL	NULL	NULL	TRUE
+84466	0	35	default_ns	sSpan176	71	71	NULL	71	71	NULL	NULL	NULL	TRUE
+84469	0	35	default_ns	sSpan177	72	73	NULL	72	73	NULL	NULL	NULL	TRUE
+84471	0	35	default_ns	sSpan178	74	74	NULL	74	74	NULL	NULL	NULL	TRUE
+84474	0	35	default_ns	sSpan179	75	76	NULL	75	76	NULL	NULL	NULL	TRUE
+84477	0	35	default_ns	sSpan180	77	77	NULL	77	77	NULL	NULL	NULL	TRUE
+84479	0	35	default_ns	sSpan181	78	78	NULL	78	78	NULL	NULL	NULL	TRUE
+84481	0	35	default_ns	sSpan182	79	79	NULL	79	79	NULL	NULL	NULL	TRUE
+84484	0	35	default_ns	sSpan183	80	80	NULL	80	80	NULL	NULL	NULL	TRUE
+84487	0	35	default_ns	sSpan184	81	81	NULL	81	81	NULL	NULL	NULL	TRUE
+84490	0	35	default_ns	sSpan185	82	82	NULL	82	82	NULL	NULL	NULL	TRUE
+84492	0	35	default_ns	sSpan186	83	83	NULL	83	83	NULL	NULL	NULL	TRUE
+84494	0	35	default_ns	sSpan187	84	84	NULL	84	84	NULL	NULL	NULL	TRUE
+84497	0	35	default_ns	sSpan188	85	85	NULL	85	85	NULL	NULL	NULL	TRUE
+84500	0	35	default_ns	sSpan189	86	86	NULL	86	86	NULL	NULL	NULL	TRUE
+84502	0	35	default_ns	sSpan190	87	89	NULL	87	89	NULL	NULL	NULL	TRUE
+84505	0	35	default_ns	sSpan191	90	90	NULL	90	90	NULL	NULL	NULL	TRUE
+84508	0	35	default_ns	sSpan192	92	92	NULL	92	92	NULL	NULL	NULL	TRUE
+84511	0	35	default_ns	sSpan193	93	93	NULL	93	93	NULL	NULL	NULL	TRUE
+84515	0	35	default_ns	sSpan194	94	94	NULL	94	94	NULL	NULL	NULL	TRUE
+84518	0	35	default_ns	sSpan195	95	95	NULL	95	95	NULL	NULL	NULL	TRUE
+84521	0	35	default_ns	sSpan196	96	96	NULL	96	96	NULL	NULL	NULL	TRUE
+84523	0	35	default_ns	sSpan197	97	99	NULL	97	99	NULL	NULL	NULL	TRUE
+84526	0	35	default_ns	sSpan198	100	100	NULL	100	100	NULL	NULL	NULL	TRUE
+84558	0	35	default_ns	sSpan199	101	101	NULL	101	101	NULL	NULL	NULL	TRUE
+84562	0	35	default_ns	sSpan200	102	102	NULL	102	102	NULL	NULL	NULL	TRUE
+84564	0	35	default_ns	sSpan201	103	104	NULL	103	104	NULL	NULL	NULL	TRUE
+84567	0	35	default_ns	sSpan202	105	105	NULL	105	105	NULL	NULL	NULL	TRUE
+84570	0	35	default_ns	sSpan203	106	106	NULL	106	106	NULL	NULL	NULL	TRUE
+84573	0	35	default_ns	sSpan204	107	107	NULL	107	107	NULL	NULL	NULL	TRUE
+84575	0	35	default_ns	sSpan205	108	108	NULL	108	108	NULL	NULL	NULL	TRUE
+84578	0	35	default_ns	sSpan206	2	2	NULL	2	2	NULL	NULL	NULL	TRUE
+84581	0	35	default_ns	sSpan207	4	4	NULL	4	4	NULL	NULL	NULL	TRUE
+84583	0	35	default_ns	sSpan208	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+84586	0	35	default_ns	sSpan209	6	8	NULL	6	8	NULL	NULL	NULL	TRUE
+84589	0	35	default_ns	sSpan210	9	9	NULL	9	9	NULL	NULL	NULL	TRUE
+84591	0	35	default_ns	sSpan211	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+84594	0	35	default_ns	sSpan212	11	12	NULL	11	12	NULL	NULL	NULL	TRUE
+84597	0	35	default_ns	sSpan213	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+84600	0	35	default_ns	sSpan214	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+84602	0	35	default_ns	sSpan215	15	15	NULL	15	15	NULL	NULL	NULL	TRUE
+84605	0	35	default_ns	sSpan216	16	18	NULL	16	18	NULL	NULL	NULL	TRUE
+84608	0	35	default_ns	sSpan217	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+84610	0	35	default_ns	sSpan218	20	23	NULL	20	23	NULL	NULL	NULL	TRUE
+84613	0	35	default_ns	sSpan219	24	24	NULL	24	24	NULL	NULL	NULL	TRUE
+84616	0	35	default_ns	sSpan220	25	25	NULL	25	25	NULL	NULL	NULL	TRUE
+84619	0	35	default_ns	sSpan221	27	27	NULL	27	27	NULL	NULL	NULL	TRUE
+84621	0	35	default_ns	sSpan222	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+84624	0	35	default_ns	sSpan223	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+84627	0	35	default_ns	sSpan224	30	30	NULL	30	30	NULL	NULL	NULL	TRUE
+84630	0	35	default_ns	sSpan225	31	32	NULL	31	32	NULL	NULL	NULL	TRUE
+84632	0	35	default_ns	sSpan226	33	33	NULL	33	33	NULL	NULL	NULL	TRUE
+84635	0	35	default_ns	sSpan227	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+84638	0	35	default_ns	sSpan228	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+84639	0	35	default_ns	sSpan229	36	36	NULL	36	36	NULL	NULL	NULL	TRUE
+84641	0	35	default_ns	sSpan230	37	37	NULL	37	37	NULL	NULL	NULL	TRUE
+84643	0	35	default_ns	sSpan231	38	38	NULL	38	38	NULL	NULL	NULL	TRUE
+84646	0	35	default_ns	sSpan232	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+84649	0	35	default_ns	sSpan233	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+84652	0	35	default_ns	sSpan234	41	41	NULL	41	41	NULL	NULL	NULL	TRUE
+84655	0	35	default_ns	sSpan235	43	43	NULL	43	43	NULL	NULL	NULL	TRUE
+84657	0	35	default_ns	sSpan236	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+84660	0	35	default_ns	sSpan237	45	48	NULL	45	48	NULL	NULL	NULL	TRUE
+84663	0	35	default_ns	sSpan238	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+84666	0	35	default_ns	sSpan239	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+84668	0	35	default_ns	sSpan240	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+84671	0	35	default_ns	sSpan241	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+84674	0	35	default_ns	sSpan242	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+84677	0	35	default_ns	sSpan243	54	54	NULL	54	54	NULL	NULL	NULL	TRUE
+84679	0	35	default_ns	sSpan244	55	55	NULL	55	55	NULL	NULL	NULL	TRUE
+84682	0	35	default_ns	sSpan245	56	56	NULL	56	56	NULL	NULL	NULL	TRUE
+84685	0	35	default_ns	sSpan246	57	57	NULL	57	57	NULL	NULL	NULL	TRUE
+84687	0	35	default_ns	sSpan247	58	58	NULL	58	58	NULL	NULL	NULL	TRUE
+84690	0	35	default_ns	sSpan248	59	59	NULL	59	59	NULL	NULL	NULL	TRUE
+84693	0	35	default_ns	sSpan249	60	64	NULL	60	64	NULL	NULL	NULL	TRUE
+84696	0	35	default_ns	sSpan250	65	65	NULL	65	65	NULL	NULL	NULL	TRUE
+84698	0	35	default_ns	sSpan251	66	66	NULL	66	66	NULL	NULL	NULL	TRUE
+84700	0	35	default_ns	sSpan252	67	67	NULL	67	67	NULL	NULL	NULL	TRUE
+84701	0	35	default_ns	sSpan253	69	69	NULL	69	69	NULL	NULL	NULL	TRUE
+84702	0	35	default_ns	sSpan254	70	70	NULL	70	70	NULL	NULL	NULL	TRUE
+84703	0	35	default_ns	sSpan255	71	71	NULL	71	71	NULL	NULL	NULL	TRUE
+84704	0	35	default_ns	sSpan256	72	73	NULL	72	73	NULL	NULL	NULL	TRUE
+84705	0	35	default_ns	sSpan257	74	74	NULL	74	74	NULL	NULL	NULL	TRUE
+84706	0	35	default_ns	sSpan258	75	76	NULL	75	76	NULL	NULL	NULL	TRUE
+84707	0	35	default_ns	sSpan259	77	77	NULL	77	77	NULL	NULL	NULL	TRUE
+84708	0	35	default_ns	sSpan260	78	78	NULL	78	78	NULL	NULL	NULL	TRUE
+84709	0	35	default_ns	sSpan261	79	79	NULL	79	79	NULL	NULL	NULL	TRUE
+84710	0	35	default_ns	sSpan262	80	80	NULL	80	80	NULL	NULL	NULL	TRUE
+84711	0	35	default_ns	sSpan263	81	81	NULL	81	81	NULL	NULL	NULL	TRUE
+84712	0	35	default_ns	sSpan264	82	82	NULL	82	82	NULL	NULL	NULL	TRUE
+84713	0	35	default_ns	sSpan265	83	83	NULL	83	83	NULL	NULL	NULL	TRUE
+84714	0	35	default_ns	sSpan266	84	84	NULL	84	84	NULL	NULL	NULL	TRUE
+84715	0	35	default_ns	sSpan267	85	85	NULL	85	85	NULL	NULL	NULL	TRUE
+84716	0	35	default_ns	sSpan268	86	86	NULL	86	86	NULL	NULL	NULL	TRUE
+84717	0	35	default_ns	sSpan269	87	89	NULL	87	89	NULL	NULL	NULL	TRUE
+84718	0	35	default_ns	sSpan270	90	90	NULL	90	90	NULL	NULL	NULL	TRUE
+84719	0	35	default_ns	sSpan271	92	92	NULL	92	92	NULL	NULL	NULL	TRUE
+84720	0	35	default_ns	sSpan272	93	93	NULL	93	93	NULL	NULL	NULL	TRUE
+84721	0	35	default_ns	sSpan273	94	94	NULL	94	94	NULL	NULL	NULL	TRUE
+84722	0	35	default_ns	sSpan274	95	95	NULL	95	95	NULL	NULL	NULL	TRUE
+84723	0	35	default_ns	sSpan275	96	96	NULL	96	96	NULL	NULL	NULL	TRUE
+84724	0	35	default_ns	sSpan276	97	99	NULL	97	99	NULL	NULL	NULL	TRUE
+84725	0	35	default_ns	sSpan277	100	100	NULL	100	100	NULL	NULL	NULL	TRUE
+84726	0	35	default_ns	sSpan278	101	101	NULL	101	101	NULL	NULL	NULL	TRUE
+84727	0	35	default_ns	sSpan279	102	102	NULL	102	102	NULL	NULL	NULL	TRUE
+84728	0	35	default_ns	sSpan280	103	104	NULL	103	104	NULL	NULL	NULL	TRUE
+84729	0	35	default_ns	sSpan281	105	105	NULL	105	105	NULL	NULL	NULL	TRUE
+84730	0	35	default_ns	sSpan282	106	106	NULL	106	106	NULL	NULL	NULL	TRUE
+84731	0	35	default_ns	sSpan283	107	107	NULL	107	107	NULL	NULL	NULL	TRUE
+84732	0	35	default_ns	sSpan284	108	108	NULL	108	108	NULL	NULL	NULL	TRUE
+84733	0	35	default_ns	sSpan285	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+84734	0	35	default_ns	sSpan286	9	9	NULL	9	9	NULL	NULL	NULL	TRUE
+84735	0	35	default_ns	sSpan287	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+84736	0	35	default_ns	sSpan288	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+84737	0	35	default_ns	sSpan289	16	18	NULL	16	18	NULL	NULL	NULL	TRUE
+84738	0	35	default_ns	sSpan290	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+84739	0	35	default_ns	sSpan291	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+84740	0	35	default_ns	sSpan292	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+84741	0	35	default_ns	sSpan293	30	30	NULL	30	30	NULL	NULL	NULL	TRUE
+84742	0	35	default_ns	sSpan294	31	32	NULL	31	32	NULL	NULL	NULL	TRUE
+84743	0	35	default_ns	sSpan295	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+84744	0	35	default_ns	sSpan296	36	36	NULL	36	36	NULL	NULL	NULL	TRUE
+84745	0	35	default_ns	sSpan297	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+84746	0	35	default_ns	sSpan298	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+84747	0	35	default_ns	sSpan299	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+84748	0	35	default_ns	sSpan300	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+84749	0	35	default_ns	sSpan301	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+84750	0	35	default_ns	sSpan302	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+84751	0	35	default_ns	sSpan303	55	55	NULL	55	55	NULL	NULL	NULL	TRUE
+84752	0	35	default_ns	sSpan304	56	56	NULL	56	56	NULL	NULL	NULL	TRUE
+84753	0	35	default_ns	sSpan305	60	64	NULL	60	64	NULL	NULL	NULL	TRUE
+84754	0	35	default_ns	sSpan306	65	65	NULL	65	65	NULL	NULL	NULL	TRUE
+84755	0	35	default_ns	sSpan307	66	66	NULL	66	66	NULL	NULL	NULL	TRUE
+84756	0	35	default_ns	sSpan308	71	71	NULL	71	71	NULL	NULL	NULL	TRUE
+84757	0	35	default_ns	sSpan309	72	73	NULL	72	73	NULL	NULL	NULL	TRUE
+84758	0	35	default_ns	sSpan310	75	76	NULL	75	76	NULL	NULL	NULL	TRUE
+84759	0	35	default_ns	sSpan311	77	77	NULL	77	77	NULL	NULL	NULL	TRUE
+84760	0	35	default_ns	sSpan312	81	81	NULL	81	81	NULL	NULL	NULL	TRUE
+84761	0	35	default_ns	sSpan313	85	85	NULL	85	85	NULL	NULL	NULL	TRUE
+84762	0	35	default_ns	sSpan314	86	86	NULL	86	86	NULL	NULL	NULL	TRUE
+84763	0	35	default_ns	sSpan315	87	89	NULL	87	89	NULL	NULL	NULL	TRUE
+84764	0	35	default_ns	sSpan316	94	94	NULL	94	94	NULL	NULL	NULL	TRUE
+84765	0	35	default_ns	sSpan317	96	96	NULL	96	96	NULL	NULL	NULL	TRUE
+84766	0	35	default_ns	sSpan318	97	99	NULL	97	99	NULL	NULL	NULL	TRUE
+84767	0	35	default_ns	sSpan319	102	102	NULL	102	102	NULL	NULL	NULL	TRUE
+84768	0	35	default_ns	sSpan320	105	105	NULL	105	105	NULL	NULL	NULL	TRUE
+84769	0	35	default_ns	sSpan321	106	106	NULL	106	106	NULL	NULL	NULL	TRUE
+84770	0	35	default_ns	sSpan322	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+84771	0	35	default_ns	sSpan323	9	9	NULL	9	9	NULL	NULL	NULL	TRUE
+84772	0	35	default_ns	sSpan324	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+84773	0	35	default_ns	sSpan325	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+84774	0	35	default_ns	sSpan326	16	18	NULL	16	18	NULL	NULL	NULL	TRUE
+84775	0	35	default_ns	sSpan327	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+84776	0	35	default_ns	sSpan328	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+84777	0	35	default_ns	sSpan329	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+84778	0	35	default_ns	sSpan330	30	30	NULL	30	30	NULL	NULL	NULL	TRUE
+84779	0	35	default_ns	sSpan331	31	32	NULL	31	32	NULL	NULL	NULL	TRUE
+84780	0	35	default_ns	sSpan332	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+84781	0	35	default_ns	sSpan333	36	36	NULL	36	36	NULL	NULL	NULL	TRUE
+84782	0	35	default_ns	sSpan334	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+84783	0	35	default_ns	sSpan335	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+84784	0	35	default_ns	sSpan336	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+84785	0	35	default_ns	sSpan337	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+84786	0	35	default_ns	sSpan338	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+84787	0	35	default_ns	sSpan339	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+84788	0	35	default_ns	sSpan340	55	55	NULL	55	55	NULL	NULL	NULL	TRUE
+84789	0	35	default_ns	sSpan341	56	56	NULL	56	56	NULL	NULL	NULL	TRUE
+84790	0	35	default_ns	sSpan342	60	64	NULL	60	64	NULL	NULL	NULL	TRUE
+84791	0	35	default_ns	sSpan343	65	65	NULL	65	65	NULL	NULL	NULL	TRUE
+84792	0	35	default_ns	sSpan344	66	66	NULL	66	66	NULL	NULL	NULL	TRUE
+84793	0	35	default_ns	sSpan345	71	71	NULL	71	71	NULL	NULL	NULL	TRUE
+84794	0	35	default_ns	sSpan346	72	73	NULL	72	73	NULL	NULL	NULL	TRUE
+84795	0	35	default_ns	sSpan347	75	76	NULL	75	76	NULL	NULL	NULL	TRUE
+84796	0	35	default_ns	sSpan348	77	77	NULL	77	77	NULL	NULL	NULL	TRUE
+84797	0	35	default_ns	sSpan349	81	81	NULL	81	81	NULL	NULL	NULL	TRUE
+84798	0	35	default_ns	sSpan350	85	85	NULL	85	85	NULL	NULL	NULL	TRUE
+84799	0	35	default_ns	sSpan351	86	86	NULL	86	86	NULL	NULL	NULL	TRUE
+84800	0	35	default_ns	sSpan352	87	89	NULL	87	89	NULL	NULL	NULL	TRUE
+84801	0	35	default_ns	sSpan353	94	94	NULL	94	94	NULL	NULL	NULL	TRUE
+84802	0	35	default_ns	sSpan354	96	96	NULL	96	96	NULL	NULL	NULL	TRUE
+84803	0	35	default_ns	sSpan355	97	99	NULL	97	99	NULL	NULL	NULL	TRUE
+84804	0	35	default_ns	sSpan356	102	102	NULL	102	102	NULL	NULL	NULL	TRUE
+84805	0	35	default_ns	sSpan357	105	105	NULL	105	105	NULL	NULL	NULL	TRUE
+84806	0	35	default_ns	sSpan358	106	106	NULL	106	106	NULL	NULL	NULL	TRUE
+84807	0	35	default_ns	sSpan359	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+84808	0	35	default_ns	sSpan360	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+84809	0	35	default_ns	sSpan361	11	12	NULL	11	12	NULL	NULL	NULL	TRUE
+84810	0	35	default_ns	sSpan362	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+84811	0	35	default_ns	sSpan363	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+84812	0	35	default_ns	sSpan364	16	18	NULL	16	18	NULL	NULL	NULL	TRUE
+84813	0	35	default_ns	sSpan365	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+84814	0	35	default_ns	sSpan366	24	24	NULL	24	24	NULL	NULL	NULL	TRUE
+84815	0	35	default_ns	sSpan367	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+84816	0	35	default_ns	sSpan368	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+84817	0	35	default_ns	sSpan369	30	30	NULL	30	30	NULL	NULL	NULL	TRUE
+84818	0	35	default_ns	sSpan370	31	32	NULL	31	32	NULL	NULL	NULL	TRUE
+84819	0	35	default_ns	sSpan371	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+84820	0	35	default_ns	sSpan372	36	36	NULL	36	36	NULL	NULL	NULL	TRUE
+84821	0	35	default_ns	sSpan373	37	37	NULL	37	37	NULL	NULL	NULL	TRUE
+84822	0	35	default_ns	sSpan374	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+84823	0	35	default_ns	sSpan375	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+84824	0	35	default_ns	sSpan376	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+84825	0	35	default_ns	sSpan377	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+84826	0	35	default_ns	sSpan378	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+84827	0	35	default_ns	sSpan379	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+84828	0	35	default_ns	sSpan380	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+84829	0	35	default_ns	sSpan381	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+84830	0	35	default_ns	sSpan382	55	55	NULL	55	55	NULL	NULL	NULL	TRUE
+84831	0	35	default_ns	sSpan383	56	56	NULL	56	56	NULL	NULL	NULL	TRUE
+84832	0	35	default_ns	sSpan384	60	64	NULL	60	64	NULL	NULL	NULL	TRUE
+84833	0	35	default_ns	sSpan385	65	65	NULL	65	65	NULL	NULL	NULL	TRUE
+84834	0	35	default_ns	sSpan386	66	66	NULL	66	66	NULL	NULL	NULL	TRUE
+84835	0	35	default_ns	sSpan387	71	71	NULL	71	71	NULL	NULL	NULL	TRUE
+84836	0	35	default_ns	sSpan388	72	73	NULL	72	73	NULL	NULL	NULL	TRUE
+84837	0	35	default_ns	sSpan389	75	76	NULL	75	76	NULL	NULL	NULL	TRUE
+84838	0	35	default_ns	sSpan390	77	77	NULL	77	77	NULL	NULL	NULL	TRUE
+84839	0	35	default_ns	sSpan391	78	78	NULL	78	78	NULL	NULL	NULL	TRUE
+84840	0	35	default_ns	sSpan392	81	81	NULL	81	81	NULL	NULL	NULL	TRUE
+84841	0	35	default_ns	sSpan393	82	82	NULL	82	82	NULL	NULL	NULL	TRUE
+84842	0	35	default_ns	sSpan394	83	83	NULL	83	83	NULL	NULL	NULL	TRUE
+84843	0	35	default_ns	sSpan395	85	85	NULL	85	85	NULL	NULL	NULL	TRUE
+84844	0	35	default_ns	sSpan396	86	86	NULL	86	86	NULL	NULL	NULL	TRUE
+84845	0	35	default_ns	sSpan397	87	89	NULL	87	89	NULL	NULL	NULL	TRUE
+84846	0	35	default_ns	sSpan398	93	93	NULL	93	93	NULL	NULL	NULL	TRUE
+84847	0	35	default_ns	sSpan399	94	94	NULL	94	94	NULL	NULL	NULL	TRUE
+84848	0	35	default_ns	sSpan400	97	99	NULL	97	99	NULL	NULL	NULL	TRUE
+84849	0	35	default_ns	sSpan401	102	102	NULL	102	102	NULL	NULL	NULL	TRUE
+84850	0	35	default_ns	sSpan402	105	105	NULL	105	105	NULL	NULL	NULL	TRUE
+84851	0	35	default_ns	sSpan403	106	106	NULL	106	106	NULL	NULL	NULL	TRUE
+84852	0	35	default_ns	sSpan404	107	107	NULL	107	107	NULL	NULL	NULL	TRUE
+84853	0	35	default_ns	sSpan405	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+84854	0	35	default_ns	sSpan406	6	10	NULL	6	10	NULL	NULL	NULL	TRUE
+84855	0	35	default_ns	sSpan407	11	14	NULL	11	14	NULL	NULL	NULL	TRUE
+84856	0	35	default_ns	sSpan408	16	24	NULL	16	24	NULL	NULL	NULL	TRUE
+84857	0	35	default_ns	sSpan409	28	32	NULL	28	32	NULL	NULL	NULL	TRUE
+84858	0	35	default_ns	sSpan410	34	40	NULL	34	40	NULL	NULL	NULL	TRUE
+84859	0	35	default_ns	sSpan411	44	66	NULL	44	66	NULL	NULL	NULL	TRUE
+84860	0	35	default_ns	sSpan412	70	78	NULL	70	78	NULL	NULL	NULL	TRUE
+84861	0	35	default_ns	sSpan413	80	89	NULL	80	89	NULL	NULL	NULL	TRUE
+84862	0	35	default_ns	sSpan414	93	94	NULL	93	94	NULL	NULL	NULL	TRUE
+84863	0	35	default_ns	sSpan415	95	99	NULL	95	99	NULL	NULL	NULL	TRUE
+84864	0	35	default_ns	sSpan416	100	102	NULL	100	102	NULL	NULL	NULL	TRUE
+84865	0	35	default_ns	sSpan417	103	107	NULL	103	107	NULL	NULL	NULL	TRUE
+84866	0	35	default_ns	sSpan418	0	108	NULL	0	108	NULL	NULL	NULL	TRUE
+84867	0	35	default_ns	sSpan419	0	100	NULL	0	100	NULL	NULL	NULL	TRUE
+84868	0	35	default_ns	sSpan420	0	4	NULL	0	4	NULL	NULL	NULL	TRUE
+84869	0	35	default_ns	sSpan421	5	19	NULL	5	19	NULL	NULL	NULL	TRUE
+84870	0	35	default_ns	sSpan422	20	27	NULL	20	27	NULL	NULL	NULL	TRUE
+84871	0	35	default_ns	sSpan423	28	43	NULL	28	43	NULL	NULL	NULL	TRUE
+84872	0	35	default_ns	sSpan424	44	69	NULL	44	69	NULL	NULL	NULL	TRUE
+84873	0	35	default_ns	sSpan425	70	92	NULL	70	92	NULL	NULL	NULL	TRUE
+84874	0	35	default_ns	sSpan426	93	107	NULL	93	107	NULL	NULL	NULL	TRUE
+84875	0	35	default_ns	sSpan427	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+84876	0	35	default_ns	sSpan428	6	8	NULL	6	8	NULL	NULL	NULL	TRUE
+84877	0	35	default_ns	sSpan429	9	9	NULL	9	9	NULL	NULL	NULL	TRUE
+84878	0	35	default_ns	sSpan430	10	10	NULL	10	10	NULL	NULL	NULL	TRUE
+84879	0	35	default_ns	sSpan431	11	12	NULL	11	12	NULL	NULL	NULL	TRUE
+84880	0	35	default_ns	sSpan432	13	13	NULL	13	13	NULL	NULL	NULL	TRUE
+84881	0	35	default_ns	sSpan433	14	14	NULL	14	14	NULL	NULL	NULL	TRUE
+84882	0	35	default_ns	sSpan434	16	18	NULL	16	18	NULL	NULL	NULL	TRUE
+84883	0	35	default_ns	sSpan435	19	19	NULL	19	19	NULL	NULL	NULL	TRUE
+84884	0	35	default_ns	sSpan436	20	23	NULL	20	23	NULL	NULL	NULL	TRUE
+84885	0	35	default_ns	sSpan437	24	24	NULL	24	24	NULL	NULL	NULL	TRUE
+84886	0	35	default_ns	sSpan438	28	28	NULL	28	28	NULL	NULL	NULL	TRUE
+84887	0	35	default_ns	sSpan439	29	29	NULL	29	29	NULL	NULL	NULL	TRUE
+84888	0	35	default_ns	sSpan440	30	30	NULL	30	30	NULL	NULL	NULL	TRUE
+84889	0	35	default_ns	sSpan441	31	32	NULL	31	32	NULL	NULL	NULL	TRUE
+84890	0	35	default_ns	sSpan442	34	34	NULL	34	34	NULL	NULL	NULL	TRUE
+84891	0	35	default_ns	sSpan443	35	35	NULL	35	35	NULL	NULL	NULL	TRUE
+84892	0	35	default_ns	sSpan444	36	36	NULL	36	36	NULL	NULL	NULL	TRUE
+84893	0	35	default_ns	sSpan445	37	37	NULL	37	37	NULL	NULL	NULL	TRUE
+84894	0	35	default_ns	sSpan446	38	38	NULL	38	38	NULL	NULL	NULL	TRUE
+84895	0	35	default_ns	sSpan447	39	39	NULL	39	39	NULL	NULL	NULL	TRUE
+84896	0	35	default_ns	sSpan448	40	40	NULL	40	40	NULL	NULL	NULL	TRUE
+84897	0	35	default_ns	sSpan449	44	44	NULL	44	44	NULL	NULL	NULL	TRUE
+84898	0	35	default_ns	sSpan450	45	48	NULL	45	48	NULL	NULL	NULL	TRUE
+84899	0	35	default_ns	sSpan451	49	49	NULL	49	49	NULL	NULL	NULL	TRUE
+84900	0	35	default_ns	sSpan452	50	50	NULL	50	50	NULL	NULL	NULL	TRUE
+84901	0	35	default_ns	sSpan453	51	51	NULL	51	51	NULL	NULL	NULL	TRUE
+84902	0	35	default_ns	sSpan454	52	52	NULL	52	52	NULL	NULL	NULL	TRUE
+84903	0	35	default_ns	sSpan455	53	53	NULL	53	53	NULL	NULL	NULL	TRUE
+84904	0	35	default_ns	sSpan456	55	55	NULL	55	55	NULL	NULL	NULL	TRUE
+84905	0	35	default_ns	sSpan457	56	56	NULL	56	56	NULL	NULL	NULL	TRUE
+84906	0	35	default_ns	sSpan458	58	58	NULL	58	58	NULL	NULL	NULL	TRUE
+84907	0	35	default_ns	sSpan459	59	59	NULL	59	59	NULL	NULL	NULL	TRUE
+84908	0	35	default_ns	sSpan460	60	64	NULL	60	64	NULL	NULL	NULL	TRUE
+84909	0	35	default_ns	sSpan461	65	65	NULL	65	65	NULL	NULL	NULL	TRUE
+84910	0	35	default_ns	sSpan462	66	66	NULL	66	66	NULL	NULL	NULL	TRUE
+84911	0	35	default_ns	sSpan463	70	70	NULL	70	70	NULL	NULL	NULL	TRUE
+84912	0	35	default_ns	sSpan464	71	71	NULL	71	71	NULL	NULL	NULL	TRUE
+84913	0	35	default_ns	sSpan465	72	73	NULL	72	73	NULL	NULL	NULL	TRUE
+84914	0	35	default_ns	sSpan466	74	74	NULL	74	74	NULL	NULL	NULL	TRUE
+84915	0	35	default_ns	sSpan467	75	76	NULL	75	76	NULL	NULL	NULL	TRUE
+84916	0	35	default_ns	sSpan468	77	77	NULL	77	77	NULL	NULL	NULL	TRUE
+84917	0	35	default_ns	sSpan469	78	78	NULL	78	78	NULL	NULL	NULL	TRUE
+84918	0	35	default_ns	sSpan470	80	80	NULL	80	80	NULL	NULL	NULL	TRUE
+84919	0	35	default_ns	sSpan471	81	81	NULL	81	81	NULL	NULL	NULL	TRUE
+84920	0	35	default_ns	sSpan472	82	82	NULL	82	82	NULL	NULL	NULL	TRUE
+84921	0	35	default_ns	sSpan473	83	83	NULL	83	83	NULL	NULL	NULL	TRUE
+84922	0	35	default_ns	sSpan474	84	84	NULL	84	84	NULL	NULL	NULL	TRUE
+84923	0	35	default_ns	sSpan475	85	85	NULL	85	85	NULL	NULL	NULL	TRUE
+84924	0	35	default_ns	sSpan476	86	86	NULL	86	86	NULL	NULL	NULL	TRUE
+84925	0	35	default_ns	sSpan477	87	89	NULL	87	89	NULL	NULL	NULL	TRUE
+84926	0	35	default_ns	sSpan478	93	93	NULL	93	93	NULL	NULL	NULL	TRUE
+84927	0	35	default_ns	sSpan479	94	94	NULL	94	94	NULL	NULL	NULL	TRUE
+84928	0	35	default_ns	sSpan480	95	95	NULL	95	95	NULL	NULL	NULL	TRUE
+84929	0	35	default_ns	sSpan481	96	96	NULL	96	96	NULL	NULL	NULL	TRUE
+84930	0	35	default_ns	sSpan482	97	99	NULL	97	99	NULL	NULL	NULL	TRUE
+84931	0	35	default_ns	sSpan483	100	100	NULL	100	100	NULL	NULL	NULL	TRUE
+84932	0	35	default_ns	sSpan484	101	101	NULL	101	101	NULL	NULL	NULL	TRUE
+84933	0	35	default_ns	sSpan485	102	102	NULL	102	102	NULL	NULL	NULL	TRUE
+84934	0	35	default_ns	sSpan486	103	104	NULL	103	104	NULL	NULL	NULL	TRUE
+84935	0	35	default_ns	sSpan487	105	105	NULL	105	105	NULL	NULL	NULL	TRUE
+84936	0	35	default_ns	sSpan488	106	106	NULL	106	106	NULL	NULL	NULL	TRUE
+84937	0	35	default_ns	sSpan489	107	107	NULL	107	107	NULL	NULL	NULL	TRUE
+84938	0	35	default_ns	sSpan490	0	100	NULL	0	100	NULL	NULL	NULL	TRUE
+84939	0	35	default_ns	sSpan491	0	4	NULL	0	4	NULL	NULL	NULL	TRUE
+84940	0	35	default_ns	sSpan492	5	9	NULL	5	9	NULL	NULL	NULL	TRUE
+84941	0	35	default_ns	sSpan493	10	15	NULL	10	15	NULL	NULL	NULL	TRUE
+84942	0	35	default_ns	sSpan494	16	27	NULL	16	27	NULL	NULL	NULL	TRUE
+84943	0	35	default_ns	sSpan495	28	33	NULL	28	33	NULL	NULL	NULL	TRUE
+84944	0	35	default_ns	sSpan496	34	39	NULL	34	39	NULL	NULL	NULL	TRUE
+84945	0	35	default_ns	sSpan497	40	43	NULL	40	43	NULL	NULL	NULL	TRUE
+84946	0	35	default_ns	sSpan498	44	50	NULL	44	50	NULL	NULL	NULL	TRUE
+84947	0	35	default_ns	sSpan499	51	57	NULL	51	57	NULL	NULL	NULL	TRUE
+84948	0	35	default_ns	sSpan500	58	69	NULL	58	69	NULL	NULL	NULL	TRUE
+84949	0	35	default_ns	sSpan501	70	76	NULL	70	76	NULL	NULL	NULL	TRUE
+84950	0	35	default_ns	sSpan502	77	82	NULL	77	82	NULL	NULL	NULL	TRUE
+84951	0	35	default_ns	sSpan503	83	92	NULL	83	92	NULL	NULL	NULL	TRUE
+84952	0	35	default_ns	sSpan504	93	96	NULL	93	96	NULL	NULL	NULL	TRUE
+84953	0	35	default_ns	sSpan505	97	105	NULL	97	105	NULL	NULL	NULL	TRUE
+84954	0	35	default_ns	sSpan506	106	107	NULL	106	107	NULL	NULL	NULL	TRUE
+130604	0	59	default_layer	virtualToken0	0	0	0	0	0	NULL	NULL	 	FALSE
+130605	0	59	default_layer	virtualToken1	1	1	1	1	1	NULL	NULL	 	FALSE
+130606	0	59	default_layer	virtualToken2	2	2	2	2	2	NULL	NULL	 	FALSE
+130607	0	59	default_layer	virtualToken3	3	3	3	3	3	NULL	NULL	 	FALSE
+130608	0	59	default_layer	virtualToken4	4	4	4	4	4	NULL	NULL	 	FALSE
+130609	0	59	default_layer	virtualToken5	5	5	5	5	5	NULL	NULL	 	FALSE
+130610	0	59	default_layer	virtualToken6	6	6	6	6	6	NULL	NULL	 	TRUE
+130611	0	59	default_layer	sTok1_virtualSpan	0	0	NULL	0	0	0	edition	IELITHIS	FALSE
+130613	0	59	default_layer	sTok2_virtualSpan	1	1	NULL	1	1	1	edition	PENING	FALSE
+130615	0	59	default_layer	sTok3_virtualSpan	2	2	NULL	2	2	2	edition	HIR	FALSE
+130616	0	59	default_layer	sTok4_virtualSpan	3	3	NULL	3	3	3	edition	STEID	FALSE
+130618	0	59	default_layer	sTok5_virtualSpan	4	4	NULL	4	4	4	edition	TE	FALSE
+130620	0	59	default_layer	sTok6_virtualSpan	5	5	NULL	5	5	5	edition	BISCOP	FALSE
+130622	0	59	default_layer	sTok7_virtualSpan	0	0	NULL	0	0	0	text	IELITHIS	FALSE
+130624	0	59	default_layer	sTok8_virtualSpan	1	1	NULL	1	1	1	text	PENING	FALSE
+130625	0	59	default_layer	sTok9_virtualSpan	2	2	NULL	2	2	2	text	HIR	FALSE
+130627	0	59	default_layer	sTok10_virtualSpan	3	3	NULL	3	3	3	text	STEID	FALSE
+130629	0	59	default_layer	sTok11_virtualSpan	4	4	NULL	4	4	4	text	TE	FALSE
+130631	0	59	default_layer	sTok12_virtualSpan	5	5	NULL	5	5	5	text	BISCOP	FALSE
+131100	0	59	default_ns	sSpan1	0	0	NULL	0	0	NULL	NULL	NULL	TRUE
+131102	0	59	default_ns	sSpan2	1	1	NULL	1	1	NULL	NULL	NULL	TRUE
+131103	0	59	default_ns	sSpan3	2	2	NULL	2	2	NULL	NULL	NULL	TRUE
+131104	0	59	default_ns	sSpan4	3	3	NULL	3	3	NULL	NULL	NULL	TRUE
+131105	0	59	default_ns	sSpan5	4	4	NULL	4	4	NULL	NULL	NULL	TRUE
+131107	0	59	default_ns	sSpan6	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+131108	0	59	default_ns	sSpan7	0	0	NULL	0	0	NULL	NULL	NULL	TRUE
+131110	0	59	default_ns	sSpan8	1	1	NULL	1	1	NULL	NULL	NULL	TRUE
+131111	0	59	default_ns	sSpan9	2	2	NULL	2	2	NULL	NULL	NULL	TRUE
+131113	0	59	default_ns	sSpan10	3	3	NULL	3	3	NULL	NULL	NULL	TRUE
+131114	0	59	default_ns	sSpan11	4	4	NULL	4	4	NULL	NULL	NULL	TRUE
+131115	0	59	default_ns	sSpan12	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+131117	0	59	default_ns	sSpan13	0	0	NULL	0	0	NULL	NULL	NULL	TRUE
+131118	0	59	default_ns	sSpan14	1	1	NULL	1	1	NULL	NULL	NULL	TRUE
+131120	0	59	default_ns	sSpan15	2	2	NULL	2	2	NULL	NULL	NULL	TRUE
+131121	0	59	default_ns	sSpan16	3	3	NULL	3	3	NULL	NULL	NULL	TRUE
+131122	0	59	default_ns	sSpan17	4	4	NULL	4	4	NULL	NULL	NULL	TRUE
+131124	0	59	default_ns	sSpan18	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+131125	0	59	default_ns	sSpan19	0	0	NULL	0	0	NULL	NULL	NULL	TRUE
+131127	0	59	default_ns	sSpan20	1	1	NULL	1	1	NULL	NULL	NULL	TRUE
+131128	0	59	default_ns	sSpan21	2	2	NULL	2	2	NULL	NULL	NULL	TRUE
+131130	0	59	default_ns	sSpan22	3	3	NULL	3	3	NULL	NULL	NULL	TRUE
+131131	0	59	default_ns	sSpan23	4	4	NULL	4	4	NULL	NULL	NULL	TRUE
+131133	0	59	default_ns	sSpan24	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+131134	0	59	default_ns	sSpan25	0	0	NULL	0	0	NULL	NULL	NULL	TRUE
+131136	0	59	default_ns	sSpan26	1	1	NULL	1	1	NULL	NULL	NULL	TRUE
+131137	0	59	default_ns	sSpan27	3	3	NULL	3	3	NULL	NULL	NULL	TRUE
+131139	0	59	default_ns	sSpan28	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+131140	0	59	default_ns	sSpan29	0	0	NULL	0	0	NULL	NULL	NULL	TRUE
+131141	0	59	default_ns	sSpan30	1	1	NULL	1	1	NULL	NULL	NULL	TRUE
+131142	0	59	default_ns	sSpan31	3	3	NULL	3	3	NULL	NULL	NULL	TRUE
+131143	0	59	default_ns	sSpan32	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+131145	0	59	default_ns	sSpan33	0	1	NULL	0	1	NULL	NULL	NULL	TRUE
+131147	0	59	default_ns	sSpan34	2	5	NULL	2	5	NULL	NULL	NULL	TRUE
+131148	0	59	default_ns	sSpan35	0	5	NULL	0	5	NULL	NULL	NULL	TRUE
+131150	0	59	default_ns	sSpan36	0	5	NULL	0	5	NULL	NULL	NULL	TRUE
+131152	0	59	default_ns	sSpan37	0	0	NULL	0	0	NULL	NULL	NULL	TRUE
+131154	0	59	default_ns	sSpan38	1	1	NULL	1	1	NULL	NULL	NULL	TRUE
+131155	0	59	default_ns	sSpan39	2	2	NULL	2	2	NULL	NULL	NULL	TRUE
+131157	0	59	default_ns	sSpan40	3	3	NULL	3	3	NULL	NULL	NULL	TRUE
+131158	0	59	default_ns	sSpan41	4	4	NULL	4	4	NULL	NULL	NULL	TRUE
+131159	0	59	default_ns	sSpan42	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+131161	0	59	default_ns	sSpan43	0	0	NULL	0	0	NULL	NULL	NULL	TRUE
+131162	0	59	default_ns	sSpan44	1	1	NULL	1	1	NULL	NULL	NULL	TRUE
+131164	0	59	default_ns	sSpan45	2	5	NULL	2	5	NULL	NULL	NULL	TRUE
+131165	0	59	default_ns	sSpan46	0	0	NULL	0	0	NULL	NULL	NULL	TRUE
+131167	0	59	default_ns	sSpan47	1	1	NULL	1	1	NULL	NULL	NULL	TRUE
+131168	0	59	default_ns	sSpan48	3	3	NULL	3	3	NULL	NULL	NULL	TRUE
+131170	0	59	default_ns	sSpan49	4	4	NULL	4	4	NULL	NULL	NULL	TRUE
+131171	0	59	default_ns	sSpan50	5	5	NULL	5	5	NULL	NULL	NULL	TRUE
+131172	0	59	default_ns	sSpan51	0	5	NULL	0	5	NULL	NULL	NULL	TRUE

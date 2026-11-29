@@ -719,6 +719,29 @@ sources:
       "honorarius aut sepulcralis": unknown      # 41 — upstream's own either-or: an
       #   explicit non-determination between two classes, never a both-claim
       "cetera magica": magic                     # 26 — "other magical": magica IS the claim
+  rea:                # 123 texts (census 2026-11-29, the dry parse of the pinned relANNIS download):
+    #                   upstream carries no genre field — its per-text topic and form are folded
+    #                   where they ARE kinds; Notker's per-psalm litForm codes are undocumented in
+    #                   the release and stay metadata. The -lat siblings carry topic Religion only.
+    metadata: [topic, form]
+    map:
+      "Recht": legal                 # 7 — rent rolls, boundary descriptions, oaths, the Lex Salica and
+      #                                Trier capitulary fragments: law and its instruments
+      "Wissenschaft": scholarly      # 10 — Notker's school translations and tracts (Boethius, Martianus
+      #                                Capella, De musica, the logic and rhetoric tracts)
+      "Literatur": literary          # 7 — upstream's own "literature", not further classified
+      "Poesie": literary/poetry      # 1 — the Abecedarium Nordmannicum
+      "Vers": literary/poetry        # 26 — verse texts (Otfrid, the Murbach hymns, the Ludwigslied …);
+      #                                the form claim rides beside the topic (the edb "Metrical" fold)
+      "Stabreim": literary/poetry    # 2 — alliterative verse (Heliand, Genesis)
+      "Prosa, Vers": literary/poetry # 1 — a text of prose and verse: the verse claim
+      "Stabreim, Prosa": literary/poetry  # 1 — alliterative verse beside prose: the verse claim
+    deliberate:
+      "Religion": "a subject domain, not a kind — confessions, prayers, the gospel harmonies, the
+        monastic rule and the psalter all carry it (67 texts)"
+      "Alltag": "\"everyday\" — charms, recipes, inscriptions, pen trials: a subject domain, not a
+        kind (31 texts)"
+      "Prosa": "a form claim of absence (no verse), not a genre (93 texts)"
   edb:                # 40,760 docs (census 2026-11-29): the EAGLE typeins term (Latin/German/English
     #                   labels as the EAGLE vocabulary spells them) + the layout's metre claim
     metadata: [genre, metre]

@@ -1,0 +1,33 @@
+25	NULL	language	as.
+25	NULL	topic	Religion
+25	NULL	language_area	obd.
+25	NULL	form	Prosa
+25	NULL	depository	a) Leeuwarden, Bibliotheken Midden-Fryslân; b) Leiden, Universitätsbibliothek; c): Berlin, Staatsbibliothek
+25	NULL	text	Altniederfränkische Psalmen
+25	NULL	dialect	mfrk.
+25	NULL	relation_to_latin_original	Interlinearversion
+25	NULL	project	Referenzkorpus Altdeutsch
+25	NULL	time	9-10
+35	NULL	relation_to_latin_original	Interlinearversion
+35	NULL	depository	a) Leeuwarden, Bibliotheken Midden-Fryslân; b) Leiden, Universitätsbibliothek; c): Berlin, Staatsbibliothek
+35	NULL	language_area	obd.
+35	NULL	time	9-10
+35	NULL	text	Altniederfränkische Psalmen
+35	NULL	dialect	mfrk.
+35	NULL	topic	Religion
+35	NULL	project	Referenzkorpus Altdeutsch
+35	NULL	language	as.
+35	NULL	form	Prosa
+59	NULL	form	Prosa
+59	NULL	depository	not set
+59	NULL	dialect	no classification
+59	NULL	text	Altsächsische Münzinschrift
+59	NULL	language_area	no classification
+59	NULL	topic	Alltag
+59	NULL	time	11.1
+59	NULL	project	Referenzkorpus Altdeutsch
+59	NULL	relation_to_latin_original	none
+59	NULL	language	as.
+68	NULL	language	as.
+68	NULL	project	Referenzkorpus Altdeutsch
+68	NULL	text	Kleinere Alsächsische Denkmäler

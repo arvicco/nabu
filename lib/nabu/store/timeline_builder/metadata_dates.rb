@@ -398,6 +398,11 @@ module Nabu
           "quranic-corpus" => :work_era, # the Quran's attributed composition era
           #                                (config/work_eras.yml, keyed on metadata "work");
           #                                the morphology file carries no date field
+          "rea" => :structured, # upstream's century grid per text ("9.1", "9-10", "M: 9.2;
+          #                       C: 10.2" — the union of the manuscripts' claims), the
+          #                       CoraDateLane century convention; the Latin -lat siblings
+          #                       carry none. No place claim: "depository" is the present
+          #                       holding library
           "ref" => :structured,
           "rem" => :structured,
           "ren" => :structured,
