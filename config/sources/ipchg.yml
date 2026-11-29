@@ -1,0 +1,27 @@
+ipchg:   # 02-sources row 474
+  adapter: Nabu::Adapters::Ipchg
+  adopted: "2026-11-29"
+  axes: [germanic]
+  wired: false   # bin/nabu sync ipchg — a whole-repo git clone (~11 MB of
+                 # text, main @41db43ac at census). EXPECT (whole-repo dry
+                 # parse through the adapter, 2026-11-29) 145 docs / 59,229
+                 # passages, 0 errored; 57 skipped by rule (54 superseded
+                 # files in the version directories, the superseded NHG copy
+                 # of 1650_probstein_austria, README.md, LICENSE.md), 0
+                 # unrecognized; parse ~27 s single-process. Eyeball
+                 # nabu show urn:nabu:ipchg:1249_millstaetter_baden:1, the
+                 # set-aside tree on urn:nabu:ipchg:1199_schleizer_rheinfrk
+                 # (metadata set_aside_trees), 5 random; probe nabu search
+                 # with "verborgen" or "Zarathustra", then flip.
+  # IPCHG — the Indiana Parsed Corpus of Historical (High) German (Sapp et
+  # al., Indiana University; github.com/cdsapp/IPCHG-Corpus): one prose
+  # text per region per half-century, 1050–1950 — 43 Middle High German,
+  # 56 Early New High German, 46 New High German texts, ~1.46M tokens, word
+  # forms (and where available lemmas) from ReM, ReF and the Deutsches
+  # Textarchiv, Penn-scheme parses IPCHG's own. penn-psd family, :ipchg
+  # profile (form=lemma leaves, "@" joins, (META <,>) codes). One document
+  # per current text file (urn = the file name minus its version), one
+  # passage per tree; superseded versions skipped by rule. Licence:
+  # LICENSE.md's "CC BY-AT 4.0", linked by the corpus page to CC BY-SA 4.0
+  # → attribution. Living repository (file-by-file re-annotation) → manual.
+  sync_policy: manual

@@ -1,0 +1,23 @@
+sources:
+  ipchg:
+    # kind machine-postured — the ipchg fold in kind_map.yml over the trees' ID genre
+    # segment (all 145 texts; the coarse folds declared there).
+    lect: {posture: dates, note: "the period directory is upstream's stage claim: texts-MHG →
+        gmh (43 texts; the registry carries no stages below the gmh anchor), texts-ENHG and
+        texts-NHG → de (102), staged by date-band inference off the file-name year — de:early
+        1350–1650, de:new 1650–1900; 1650_probstein sits on the seam and the four post-1900
+        texts (1906, 1918, 1919, 1946) stay the bare anchor's open end. The region label
+        (the corpus's ten High German dialect areas) rides the dialect facet: the registry
+        has no German dialect nodes"}
+    dating: {posture: dated, note: "all 145 texts: the file-name year — the half-century slot
+        the corpus files each text under (1199, 1349, 1449 stand for the slot, not a researched
+        composition date; declared coarse) — as a one-year :structured envelope; where the
+        trees' IDs name another year (1199_schleizer 1150, 1673_catechismus 1672,
+        1846_DreiSommer 1856) it rides as id_year"}
+    places: {posture: unplaced, note: "the repo names no place of writing; the region segment
+        (Bavaria, Cologne, Nuremberg, Alemannic, Hess-Thur …) is the corpus's dialect-area
+        classification — a lect claim on the dialect facet, not a findspot or a place of
+        writing"}
+    script: {posture: implied, note: "Latin script throughout, in the source corpora's
+        diplomatic spelling (ſ, superscript vowels, combining abbreviation marks); one MHG
+        file (1195_lucidarius_alemannic, '(ascii)') keeps an ASCII transliteration"}

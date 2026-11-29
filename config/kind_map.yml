@@ -2324,6 +2324,94 @@ sources:
   ycoep:                   # the corpus's own scope (the York page: "a selection of poetic
     source_kind: literary/poetry  # texts from the Old English Section of the Helsinki Corpus")
     #   — all 14 files are verse; the zip carries no per-text genre (the pcmep whole-source shape)
+  ipchg:                   # census 2026-11-29 (whole-repo dry parse, main @41db43ac): 145 texts, the
+    metadata: genre        # genre segment of the trees' ID on ALL (the corpus site: "Religious
+    #                        genres are prefixed with 'Rel-' and literary genres with 'Lit-'") — a
+    #                        closed vocabulary with a few case/spelling doublets, each folded alike
+    map:
+      "Rel-sermon": sermon                   # 19 — the MHG sermon collections (Zürcher, Speculum
+      #   ecclesiae, Priester Konrad, Leyser, Millstätter …), Tauler, Butzer, the 1673 Catechismus
+      #   preached as sermons
+      "Rel-Sermon": sermon                   # 1 — the St. Paul sermons (the same label, capital S)
+      "Rel-treatise": theology/treatise      # 8 — Alkuin, David von Augsburg, the Rationale, the
+      #   Laiendoktrinal, Probstein …
+      "Theology": theology                   # 4 — the NHG theological prose (Sectenwesen, Güldenes
+      #   Schwerd, the Prediger)
+      "Rel-theology": catechesis             # 1 — the Concordia (the Book of Concord): a confession
+      #   of faith
+      "Rel-pamphlet": theology/polemic       # 3 — the Reformation pamphlets of 1522–1528
+      "Rel-devotion": theology               # 5 — declared COARSE: devotional prose (Andacht,
+      #   St. Anselm's questions, Geistlicher Mai, Betrachtungen); no devotional head exists, theology
+      #   is the nearest prose class (the icepahc rel-oth precedent)
+      "Rel-devotional": theology             # 3 — the same class spelled otherwise (Seuse's Ewige
+      #   Weisheit, Leiden Christi, Summaria), declared COARSE alike
+      "Rel-allegory": theology               # 2 — Die Lilie, Salomons Hausrat: allegorical
+      #   religious prose, declared COARSE
+      "Rel-monastic": legal/law              # 2 — the Admont and Expositio rule texts: the
+      #   community's own law (the ycoe "Rule" fold)
+      "Rel-narrative": hagiography           # 3 — the Martyrologium, the Engelthal sisters' book,
+      #   the Heiligenleben: saints' and holy women's lives
+      "Rel-Narrative": historiography        # 1 — the Buch der Könige alter ê: Old Testament
+      #   history retold (its own label spelling, capital N)
+      "Rel-gospel": scripture                # 2 — the Berlin evangelistary, the Klosterneuburg
+      #   gospel book
+      "Rel-psalms": scripture                # 1 — the Schlierbach psalm fragments
+      "Rel-translation": scripture           # 2 — declared COARSE: the Schleizer psalms and
+      #   Williram's Song of Songs paraphrase (with its commentary)
+      "Rel-prayer": hymn-prayer/prayer       # 2 — the Rheinau prayer, Otloh's prayer
+      "Rel-cosmography": scholarly           # 1 — Sebastian Franck's Weltbuch, declared COARSE
+      #   (a world description)
+      "Chronicle": historiography/chronicle  # 9
+      "Chronik": historiography/chronicle    # 1 — the Erfurt chronicle (the German spelling)
+      "History": historiography              # 2 — Theatrum Europaeum, Berühmte Frauen
+      "Report": historiography               # 3 — declared COARSE: Helene Kottanerin's memoir,
+      #   Herberstein's Moscovia, the Epitome — first-hand accounts of events and lands
+      "Law": legal/law                       # 7 — the Mühlhausen law book to the 1882 Staatsrecht
+      "Records": legal                       # 3 — the Freiburg, Augsburg and foundation charters
+      #   ("Records (incl. Urkunden)"): legal instruments, the head since types mix
+      "Lit-prose": literary/narrative        # 8 — the prose romances (Lancelot, Karrenritter,
+      #   Troyana, Olivier, Fierrabras), Wickram's Nachbarn, the Europäer, the Gelehrter Narr
+      "Lit-drama": literary/drama            # 2 — Der treue Diener, Frühlings Erwachen
+      "Lit-Drama": literary/drama            # 2 — the same label, capital D (Studentenleben,
+      #   Bernsteinhexe)
+      "Travel": literary/diary/travelogue    # 6
+      "Philosophy": philosophy               # 3 — Centuria, the 1812 Logik, Zarathustra
+      "Politics": philosophy                 # 1 — Von der jungen Fürsten: a mirror for princes,
+      #   declared COARSE (political philosophy)
+      "Philology": literary/essay/criticism  # 2 — Schiller's naive and sentimental poetry, Staiger's
+      #   Poetik ("analysis of literature or poetry")
+      "Poetics": literary/essay/criticism    # 1 — Opitz's Buch von der deutschen Poeterey
+      "Society": literary/essay              # 2 — Kinder-Industrie, Wahlrecht: social essays,
+      #   declared COARSE
+      "Occult": theology/treatise            # 2 — Hartlieb's Book of all forbidden arts, Lavater's
+      #   On ghosts: treatises ABOUT the occult (moral and theological), declared COARSE; not
+      #   operative magic
+      "Medicine": scholarly/medicine         # 6
+      "Cookbook": scholarly/recipe           # 1
+      "Nature": scholarly                    # 6 — declared COARSE: Physiologus (twice), Lucidarius,
+      #   Buch der Natur, Naturlehre, Lichtkugel — natural history and lore
+      "Geography": scholarly                 # 2
+      "Architecture": scholarly              # 2
+      "Psychology": scholarly                # 2
+      "Linguistics": scholarly               # 2 — Kempelen's speaking machine, Schleicher on Darwin
+      "Pedagogy": scholarly                  # 2
+      "Technical": scholarly                 # 2 — mining, traffic
+      "Horticulture": scholarly              # 1
+      "ArtHistory": scholarly                # 1 — the van Eyck study
+      "Biology": scholarly                   # 1
+      "Physics": scholarly                   # 1
+      "Zoology": scholarly                   # 1
+      "Sociology": scholarly                 # 1 — Weber's Wissenschaft als Beruf
+  pceec2:                  # census 2026-11-29 (whole-zip dry parse): 4,969 letters, the letter
+    metadata: recipient_class  # record's recipient classification on ALL (docs/metadata.html:
+    #                            Helsinki's recipient type, generalized) — every document is a letter
+    map:
+      "FAMILY_NUCLEAR": letter/private       # 1,357 — parents, children, siblings, spouses
+      "FAMILY_OTHER": letter/private         # 851 — the wider kin
+      "FAMILY_SERVANT": letter/private       # 225 — the household's servants
+      "FRIEND": letter/private               # 427 — close friends (Helsinki TC)
+      "OTHER": letter                        # 2,109 — declared COARSE: every other recipient,
+      #   official and private mixed (Helsinki T)
   divinum-officium:          # census 2026-11-04 (full-tree parse at master 85183a9b): 4,003
     metadata: book_part      # documents; book_part = the Latin tree's own top directory
     #                          (the Cist/M/OP use suffix stripped; Psalterium/Psalmorum split

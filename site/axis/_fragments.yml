@@ -35,6 +35,8 @@ kinds:
   ppchy: treebank
   pcmep: treebank
   icepahc: treebank
+  ipchg: treebank
+  pceec2: treebank
   torot: treebank
   dcs: treebank
   llct1: treebank

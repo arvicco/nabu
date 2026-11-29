@@ -280,6 +280,9 @@ module Nabu
           "iedc" => :iso_prefix_key,
           "ig-cyprus" => :structured, # IG XV 1,1: origDate prose, unsigned BCE years and
           #                             centuries (the syllabary's era); place = origPlace
+          "ipchg" => :structured, # the file-name year, the corpus's half-century slot dating of
+          #                         each text (one-year envelope; a differing tree-ID year rides
+          #                         id_year)
           "ircyr" => :structured, # the origDate envelope (EFES notBefore/notAfter, @when, atLeast/
           #                         atMost); place = the ancient findspot (SLS gazetteer URL verbatim)
           #                         + the modern findspot's GeoNames ref
@@ -380,6 +383,8 @@ module Nabu
           #                              conversion of its AM/Seleucid/Hijri date), else the
           #                              scholar's inferred date (basis in raw); place = the
           #                              origin + its places.csv point; destination = a role row
+          "pceec2" => :structured, # each letter's METADATA date (a year, "?" conjectural, "1510S"
+          #                          the decade), the corpus's own letter record
           "pcmep" => :structured, # the file-name period band (M1a 1150–1200 … M3 1350–1420)
           "pl-wikisource" => :era_band_key,
           "pleias-french-books" => :structured, # the Gallica catalogue's imprint year (ranges and
