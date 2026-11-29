@@ -20,7 +20,7 @@
   persona: The Germanicist
   blurb: Gothic and Old English to the Norse sagas and the runestones, the word-hoard
     of all three branches
-  members: 53
+  members: 55
 - slug: celtic
   persona: The Celticist
   blurb: from Lepontic stones to the Old Irish glossators
@@ -36,7 +36,7 @@
 - slug: biblical
   persona: The Biblical scholar
   blurb: one text across Hebrew, Greek, Latin, Syriac, Coptic and English witnesses
-  members: 30
+  members: 31
 - slug: hebrew
   persona: The Hebraist
   blurb: Masoretic vowels, Qumran consonants, the Aramaic of the Targums

@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="http://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" version="4.10.2">
+	<teiHeader xml:lang="en">
+		<fileDesc>
+			<titleStmt>
+				<title>An electronic edition of the Gothic Bible and minor fragments, based on Wilhelm Streitberg's edition</title>
+				<author>Wilhelm Streitberg</author>
+				<principal xml:id="TDH">Tom De Herdt</principal>
+				<funder xml:id="funder"><ref target="https://www.uantwerpen.be/">University of Antwerp</ref></funder>
+				<respStmt>
+					<resp>Original data entry and proofreading (<date from="1997" to="1998">1997–1998</date>)</resp>
+					<name>Robert Tannert</name>
+					<name>David Landau</name>
+					<name>Tom De Herdt</name>
+				</respStmt>
+				<respStmt>
+					<resp>Conversion to TEI markup</resp>
+					<name>Tom De Herdt</name>
+				</respStmt>
+			</titleStmt>
+			<editionStmt>
+				<edition>Preliminary document containing the revised and tokenized base text. A linguistically annotated version is being prepared.</edition>
+			</editionStmt>
+			<extent><measure type="words">67406</measure></extent>
+			<publicationStmt>
+				<authority>Project Wulfila (<ref target="https://www.wulfila.be/">https://www.wulfila.be</ref>), <ref target="https://www.uantwerpen.be/">University of Antwerp</ref></authority>
+				<pubPlace>Antwerpen</pubPlace>
+				<availability status="free">
+					<p>This file is freely available for non-commercial use, provided that a source description and reference to the project is included with any copy distributed. It is expected that use of the edition will be acknowledged appropriately, in accordance with normal scholarly etiquette.</p>
+					<p>The latest version can be found at <ref target="https://www.wulfila.be/">https://www.wulfila.be</ref>.</p>
+				</availability>
+				<date>March 2004; February 2026</date>
+			</publicationStmt>
+			<notesStmt>
+				<note target="#funder">This TEI edition was developed as part of a research project granted by the Special Research Fund (<choice xml:lang="nl"><abbr>BOF</abbr><expan>Bijzonder Onderzoeksfonds</expan></choice>) of the University of Antwerp: <title xml:lang="nl">Een gelemmatiseerd, diachroon, elektronisch tekstcorpus van de Germaanse talen, inzonderheid het Nederlands</title>, under the direction of <name>Prof. J. Van Loon</name> (New Research Initiative, March 2002 to April 2004). Text entry, however, dates back to volunteer efforts by different persons in 1997-1998.</note>
+			</notesStmt>
+			<sourceDesc>
+				<biblStruct xml:lang="de">
+					<monogr>
+						<author>Streitberg, Wilhelm</author>
+						<title>Die gotische Bibel. Herausgegeben von <name>Wilhelm Streitberg</name>. Erster Teil: Der gotische Text und seine griechische Vorlage. Mit Einleitung, Lesarten und Quellennachweisen sowie den kleineren Denkmälern als Anhang</title>
+						<edition>Zweite, verbesserte Auflage</edition>
+						<imprint>
+							<publisher>Carl Winter</publisher>
+							<pubPlace>Heidelberg</pubPlace>
+							<date>1919</date>
+						</imprint>
+					</monogr>
+					<series>
+						<title>Germanische Bibliothek</title>
+						<biblScope>2. Abteilung</biblScope>
+						<biblScope>3. Band</biblScope>
+					</series>
+				</biblStruct>
+			</sourceDesc>
+		</fileDesc>
+		<profileDesc>
+			<creation>Knowledge of the Gothic language is derived primarily from the remains of a Bible translation made in the 4th century CE by the Visigothic bishop Wulfila (Ulfilas). The surviving manuscripts are not originals but much later copies thought to have been written in northern Italy during the period of Ostrogothic rule (first half of the 6th century CE).</creation>
+			<langUsage>
+				<language ident="got" xml:id="got">Gothic</language>
+				<language ident="grc" xml:id="grc">Ancient Greek</language>
+				<language ident="de" xml:id="de">German</language>
+				<language ident="la" xml:id="la">Latin</language>
+			</langUsage>
+		</profileDesc>
+		</teiHeader>
+	<text>
+		<body xml:lang="got">
+   <div type="book" xml:id="B1" n="1">
+    <head xml:lang="de">Matthaeus</head>
+    <div type="chapter" n="5">
+     <ab type="verse" n="15">
+      <app>
+       <rdg xml:id="S1" wit="#CA">
+        <lacunaEnd/>
+        <pb ed="CA" n="1 (fol. 1r)"/>
+        <w xml:id="T1">ak</w>
+        <w xml:id="T2">ana</w>
+        <w xml:id="T3">lukarnastaþin</w>
+        <pc>,</pc>
+        <w xml:id="T4">jah</w>
+        <w xml:id="T5">liuteiþ</w>
+        <w xml:id="T6">allaim</w>
+        <w xml:id="T7">þaim</w>
+        <w xml:id="T8">in</w>
+        <w xml:id="T9">þamma</w>
+        <w xml:id="T10">garda</w>
+        <pc>.</pc>
+       </rdg>
+      </app>
+     </ab>
+     </div>
+    <div type="chapter" n="11">
+     <ab type="verse" n="25">
+      <app>
+       <rdg xml:id="S202" wit="#CA">
+        <w xml:id="T3313">inuh</w>
+        <w xml:id="T3314">jainamma</w>
+        <w xml:id="T3315">mela</w>
+        <w xml:id="T3316">andhaf<unclear>jands</unclear></w>
+        <lacunaStart/>
+       </rdg>
+      </app>
+     </ab>
+    </div>
+    <div type="chapter" n="26">
+     <ab type="verse" n="70">
+      <app>
+       <rdg xml:id="S220" wit="#CA">
+        <lacunaEnd/>
+        <pb ed="CA" n="37 (fol. 20r)"/>
+        <w xml:id="T3545">ƕa</w>
+        <w xml:id="T3546">qiþis</w>
+        <pc>.</pc>
+       </rdg>
+       <rdg xml:id="S221" wit="#C">
+        <seg type="diff" subtype="6">
+         <w xml:id="T3547">iþ</w>
+         <w xml:id="T3548">is</w>
+         <w xml:id="T3549">laugnida</w>
+         <w xml:id="T3550">faura</w>
+         <w xml:id="T3551">þaim</w>
+         <w xml:id="T3552">allaim</w>
+         <w xml:id="T3553">qiþands</w>
+         <pc>:</pc>
+         <w xml:id="T3554">ni</w>
+         <w xml:id="T3555">wait</w>
+        </seg>
+        <w xml:id="T3556">ƕa</w>
+        <w xml:id="T3557">qiþis</w>
+        <pc>.</pc>
+       </rdg>
+      </app>
+     </ab>
+     </div>
+    </div>
+   <div type="book" xml:id="B4" n="4">
+    <head xml:lang="de">Markus</head>
+    <div type="chapter" n="13">
+     <ab type="verse" n="16">
+      <app>
+       <rdg xml:id="S2058" wit="#CA">
+        <lacunaEnd/>
+        <pb ed="CA" n="357 (fol. 47r)"/>
+        <w xml:id="T33701">wastja</w>
+        <w xml:id="T33702">seina</w>
+        <pc>.</pc>
+       </rdg>
+      </app>
+     </ab>
+     </div>
+    <closer>
+     <app>
+      <rdg xml:id="S2185" wit="#Speyer">
+       <w xml:id="T35552">Aiwaggeljo</w>
+       <w xml:id="T35553">þairh</w>
+       <w xml:id="T35554">Marku</w>
+       <w xml:id="T35555">ustauh</w>
+       <pc>.</pc>
+       <w xml:id="T35556">wulþus</w>
+       <w xml:id="T35557">þus</w>
+       <w xml:id="T35558">weiha</w>
+       <w xml:id="T35559">guþ</w>
+       <pc>.</pc>
+       <w xml:id="T35560">amen</w>
+       <pc>.</pc>
+      </rdg>
+     </app>
+    </closer>
+   </div>
+   <div type="book" xml:id="B8" n="8">
+    <head xml:lang="de">[An die Epheser]</head>
+    <opener>
+     <app>
+      <rdg xml:id="S3081" wit="#A">
+       <seg type="diff" subtype="5">
+        <w xml:id="T49243">Aipistaule</w>
+        <w xml:id="T49244">Pawlaus</w>
+       </seg>
+       <w xml:id="T49245">du</w>
+       <w xml:id="T49246">Aifaisium</w>
+       <w xml:id="T49247">anastodeiþ</w>
+       <pc>.</pc>
+      </rdg>
+      <rdg xml:id="S3082" wit="#B">
+       <w xml:id="T49248">Du</w>
+       <w xml:id="T49249">Aifais<unclear>ium</unclear></w>
+       <w xml:id="T49250">anastodeiþ</w>
+       <pc>.</pc>
+      </rdg>
+     </app>
+    </opener>
+    <div type="chapter" n="4">
+     <ab type="verse" n="23">
+      <app>
+       <rdg xml:id="S3239" wit="#A">
+        <w xml:id="T51442">anuþ~þan~niujaiþ</w>
+        <w xml:id="T51443">ahmin</w>
+        <w xml:id="T51444">fraþjis</w>
+        <w xml:id="T51445">izwaris</w>
+        <pc>,</pc>
+       </rdg>
+       <rdg xml:id="S3240" wit="#B">
+        <w xml:id="T51446">anuþ~þan~niujaiþ</w>
+        <w xml:id="T51447"><unclear>a</unclear>hmin</w>
+        <w xml:id="T51448">fraþjis</w>
+        <w xml:id="T51449">izwaris</w>
+        <pc>,</pc>
+       </rdg>
+      </app>
+     </ab>
+     </div>
+    </div>
+   <div type="book" xml:id="B18" n="18">
+    <head xml:lang="de">Nehemias</head>
+    <div type="chapter" n="7">
+     <ab type="verse" n="13">
+      <app>
+       <rdg xml:id="S4193" wit="#D">
+        <lacunaEnd/>
+        <num value="845">
+         <w xml:id="T65070"><unclear>h</unclear>un<unclear>da</unclear></w>
+         <w xml:id="T65071"><unclear>·m·</unclear></w>
+         <w xml:id="T65072"><unclear>·e·</unclear></w>
+        </num>
+        <pc>.</pc>
+        <pc>—</pc>
+       </rdg>
+      </app>
+     </ab>
+     </div>
+   </div>
+   <div type="book" xml:id="B19" n="19">
+    <head xml:lang="de">Die Skeireins</head>
+    <div type="leaf" n="1">
+     <ab type="sentence" n="1">
+      <app>
+       <rdg xml:id="S4226" wit="#E">
+        <lacunaEnd/>
+        <quote>
+         <w xml:id="T65273">saei</w>
+         <w xml:id="T65274">fraþjai</w>
+         <w xml:id="T65275">aiþþau</w>
+         <w xml:id="T65276">sokjai</w>
+         <w xml:id="T65277">guþ</w>
+         <pc>.</pc>
+         <w xml:id="T65278">allai</w>
+         <w xml:id="T65279">uswandidedun</w>
+         <pc>,</pc>
+         <w xml:id="T65280">samana</w>
+         <w xml:id="T65281">unbrukjai</w>
+         <w xml:id="T65282">waurþun</w>
+        </quote>
+        <pc>,</pc>
+        <w xml:id="T65283">jah</w>
+        <w xml:id="T65284">ju</w>
+        <w xml:id="T65285">uf</w>
+        <w xml:id="T65286">dauþaus</w>
+        <w xml:id="T65287">atdrusun</w>
+        <w xml:id="T65288">staua<unclear>i</unclear></w>
+        <pc>.</pc>
+       </rdg>
+      </app>
+     </ab>
+     </div>
+    </div>
+   <div type="book" xml:id="B20" n="20">
+    <head xml:lang="de">Die gotischen Unterschriften der Urkunden</head>
+    <div type="deed" n="2">
+     <ab type="signature" n="1">
+      <app>
+       <rdg xml:id="S4301" wit="#Arezzo">
+        <w xml:id="T67307">Ik</w>
+        <w xml:id="T67308">Gudilub</w>
+        <q>
+         <w xml:id="T67309">dkn</w>
+        </q>
+        <w xml:id="T67310">þo</w>
+        <w xml:id="T67311">frabauhtaboka</w>
+        <w xml:id="T67312">fram</w>
+        <w xml:id="T67313">mis</w>
+        <w xml:id="T67314">gawaurhta</w>
+        <w xml:id="T67315">þus</w>
+        <q>
+         <w xml:id="T67316">dkn</w>
+        </q>
+        <w xml:id="T67317">Alamoda</w>
+        <w xml:id="T67318">fidwor</w>
+        <w xml:id="T67319">unkjane</w>
+        <w xml:id="T67320">hugsis</w>
+        <w xml:id="T67321">Kaballarja</w>
+        <w xml:id="T67322">jah</w>
+        <w xml:id="T67323"><unclear>s</unclear>killiggans</w>
+        <w xml:id="T67324">·rlg·</w>
+        <w xml:id="T67325">andnam</w>
+        <w xml:id="T67326">jah</w>
+        <w xml:id="T67327">ufmelida</w>
+        <pc>.</pc>
+       </rdg>
+      </app>
+     </ab>
+    </div>
+   </div>
+   <div type="book" xml:id="B21" n="21">
+    <head xml:lang="de">Der gotische Kalender</head>
+    <div type="month" n="10">
+     <ab type="day" n="23">
+      <app>
+       <rdg xml:id="S4302" wit="#A">
+        <w xml:id="T67328">·kg·</w>
+        <w xml:id="T67329">þize</w>
+        <w xml:id="T67330">ana</w>
+        <w xml:id="T67331">Gutþiudai</w>
+        <w xml:id="T67332">managaize</w>
+        <w xml:id="T67333">marwtre</w>
+        <w xml:id="T67334">jah</w>
+        <w xml:id="T67335">Friþareikei<del>kei</del>s</w>
+        <pc>.</pc>
+       </rdg>
+      </app>
+     </ab>
+     </div>
+    </div>
+  </body>
+ </text>
+</TEI>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mimDoc>
+  <teiHeader type="corpus">
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="is">Textar úr fornsögum</title>
+        <title xml:lang="en">Medieval texts from the sagas and other old Icelandic texts</title>
+        <respStmt>
+          <orgName xml:lang="is">Stofnun Árna Magnússonar í íslenskum fræðum</orgName>
+          <orgName xml:lang="en">The Arni Magnusson Institute for Icelandic Studies</orgName>
+          <orgName xml:lang="is">Söfnun og úrvinnsla texta</orgName>
+          <orgName xml:lang="en">Collection and processing of text</orgName>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+        <edition xml:lang="is">Lokaútgáfa</edition>
+        <title xml:lang="en">Final version</title>
+      </editionStmt>
+      <publicationStmt>
+        <pubPlace>Reykjavik, Iceland</pubPlace>
+        <address>
+          <addrLine lang="en">Árnagarði við Suðurgötu, 101 Reykjavik, Iceland</addrLine>
+          <addrLine lang="en">Tel.: +354 525 4430</addrLine>
+          <addrLine>
+            <email>arnastofnun@arnastofnun.is</email>
+          </addrLine>
+          <addrLine>
+            <ref n="www" target="http://arnastofnun.is">http://arnastofnun.is</ref>
+          </addrLine>
+        </address>
+        <publisher lang="is">Stofnun Árna Magnússonar í íslenskum fræðum</publisher>
+        <publisher lang="en">The Arni Magnusson Institute for Icelandic Studies</publisher>
+        <distributor lang="is">Stofnun Árna Magnússonar í íslenskum fræðum</distributor>
+        <distributor lang="en">The Arni Magnusson Institute for Icelandic Studies</distributor>
+        <availability lang="is">Þessi málheild er til notkunar í málrannsóknum og máltækniverkefnum um allan heim.<licenceInfo>
+            <licence>CC_BY-SA_3.0</licence>
+            <restrictionsOfUse>shareAlike</restrictionsOfUse>
+          </licenceInfo>
+        </availability>
+        <availability lang="en">This corpus is available for use in language research and language technology projects world wide.<licenceInfo>
+            <licence>CC_BY-SA_3.0</licence>
+            <restrictionsOfUse>shareAlike</restrictionsOfUse>
+          </licenceInfo>
+        </availability>
+        <date when="2018-04-01">2018-04-01</date>
+      </publicationStmt>
+      <sourceDesc>
+        <p lang="is">Í þessari málheild eru textar úr 41 Íslendingasögu (982.066 lesmálsorð fyrir utan greinarmerki), Sturlungu (260.586 lesmálsorð fyrir utan greinarmerki), Heimskringlu (231.502 lesmálsorð fyrir utan greinarmerki) og Landnámabók (37.120 lesmálsorð fyrir utan greinarmerki). Texti Íslendingasagna er úr útgáfu Svarts og hvítu (Bragi Halldórsson, Jón Torfason, Sverrir Tómasson og Örnólfur Thorsson (ritstj.) 1985-1986) og texti Sturlungu einnig (Örnólfur Thorsson, Bergljót Kristjánsdóttir, Bragi Halldórsson, Gísli Sigurðsson, Guðrún Ása Grímsdóttir, Guðrún Ingólfsdóttir, Jón Torfason og Sverrir Tómasson (ritstj.) 1988). Texti Heimskringlu er úr útgáfu frá Máli og menningu árið 1991 (Bergljót Kristjánsdóttir, Bragi Halldórsson, Jón Torfason og Örnólfur Thorsson (ritstj.) 1991). Stafsetning var umrituð til nútímastafsetningar og nokkrar beygingarendingar eru færðar til nútímamáls. Texti Landnámabókar úr útgáfu Jakobs Benediktssonar frá 1968 var ljóslesinn og síðan færður til nútímastafsetningar á sama hátt.</p>
+        <p lang="is">Sjá sourceDesc/biblStruct/monogr í haus hverrar .xml skrár fyrir sig.</p>
+        <p lang="en">See sourceDesc/biblStruct/monogr in the header for each .xml file.</p>
+
+        <p lang="en">This corpus contains 41 texts from the family sagas (982.066 running words excluding punctuation), Sturlunga Saga (260.586 running words excluding punctuation), Heimskringla (231.50 running words excluding punctuation) and the Book of Settlement (37.120 running words excluding punctuation). The texts of the Family Sagas are taken from the publication of Svart á hvítu (Bragi Halldórsson, Jón Torfason, Sverrir Tómasson and Örnólfur Thorsson (eds.) 1985-1986) and also the text of Sturlunga Saga (Örnólfur Thorsson, Bergljót Kristjánsdóttir, Bragi Halldórsson, Gísli Sigurðsson, Guðrún Ása Grímsdóttir, Guðrún Ingólfsdóttir, Jón Torfason and Sverrir Tómasson (eds.) 1988). The text of Heimskringla is from the publication of Mál og menning from the year 1991 (Bergljót Kristjánsdóttir, Bragi Halldórsson, Jón Torfason and Örnólfur Thorsson (eds.) 1991). The spelling was normalized to Modern Icelandic spelling and some inflectional endings were changed to Modern Icelandic form. The text of the Book of Settlement is from the publication of Jakob Benediktsson from 1968. The book was scanned and the text normalized to Modern Icelandic spelling in the same way as the other texts.</p>
+        <p lang="en">See sourceDesc/biblStruct/monogr in the header of each of the .xml files.</p>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="is">Icelandic</language>
+        <language ident="en">English</language>
+      </langUsage>
+    </profileDesc>
+    </teiHeader>
+</mimDoc>

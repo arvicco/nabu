@@ -1,0 +1,14 @@
+sources:
+  wulfila:
+    # kind machine-postured — the wulfila fold in kind_map.yml over the readings' own segment
+    # type (biblical / skeireins / signature / calendar; all 21 books).
+    lect: {posture: identity, note: "got IS the claim — Gothic, the one language of every reading; the
+        registry's got node carries no stages, so nothing stages finer"}
+    dating: {posture: dated, note: "the 18 biblical books (:structured): the edition's own creation
+        note dates the translation to the 4th century CE (301–400, class composition); the Skeireins,
+        the deed signatures and the Calendar carry no date upstream and stay undated — the note dates
+        the Bible translation only, and the manuscripts' 6th-century copying is prose, not a field"}
+    places: {posture: unplaced, note: "no place field: the creation note's northern Italy is prose about
+        the manuscripts, Antwerpen and Heidelberg are the electronic and the print editions' imprints"}
+    script: {posture: implied, note: "the Gothic text in Latin transliteration (þ, ƕ, ï), as
+        Streitberg prints it — never the Gothic alphabet"}

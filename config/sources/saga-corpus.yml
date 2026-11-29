@@ -1,0 +1,24 @@
+saga-corpus:   # 02-sources row 472
+  adapter: Nabu::Adapters::SagaCorpus
+  adopted: "2026-11-29"
+  axes: [germanic]
+  wired: false   # until the first real sync is verified. EXPECT (dry parse of the pinned
+                 # zip, 2026-11-29): 49 documents / 101,308 passages / 1,511,275 words,
+                 # 0 errored; 1 skipped by rule (sagHdr.xml, the corpus header),
+                 # 0 unrecognized. Parse ~12 s single-process. Eyeball nabu show
+                 # urn:nabu:saga-corpus:f04:1.1.1.1 (Njáls saga), probe nabu search with
+                 # a known string (Mörður hét maður), then flip.
+  # The Saga Corpus (Fornritin; Sigrún Helgadóttir & Starkaður Barkarson, the
+  # Árni Magnússon Institute; CLARIN-IS hdl 20.500.12537/32, 2018): 49 files —
+  # the family sagas and þættir, Sturlunga saga, Heimskringla and Landnámabók
+  # (Sturlubók), 1,511,275 words, every word tagged (Stagger) and lemmatized
+  # (Nefnir); no syntax. SPELLING NORMALIZED TO MODERN ICELANDIC, and some
+  # inflectional endings changed to Modern Icelandic form (the deposit's own
+  # words) — a modern-orthography reading edition, never a diplomatic or
+  # Old Norse normalized witness; every document carries orthography:
+  # modernized. mim-xml family, streamed. One document per text file
+  # (urn = the mimDoc id downcased), one passage per sentence
+  # (<part>.<chapter>.<p>.<s>). Licence: the deposit's CC BY 4.0 (the file
+  # headers say CC BY 3.0, the corpus header CC BY-SA 3.0 — all attribution)
+  # → attribution. ONE zip, sha256-pinned; a frozen 2018 release.
+  sync_policy: frozen
