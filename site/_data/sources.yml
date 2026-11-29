@@ -1149,7 +1149,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 869 documents / 273,826 passages
-    canonical_display: 918 MB
+    canonical_display: 1.6 GB
   e84000:
     name: 84000 — Translating the Words of the Buddha (English Kangyur translations)
     license_class: nc
@@ -1833,6 +1833,17 @@ sources:
     entries_display: '0'
     holdings: 658 documents / 404,897 passages
     canonical_display: 1.9 GB
+  ipchg:
+    name: IPCHG — Indiana Parsed Corpus of Historical (High) German
+    license_class: attribution
+    documents: 145
+    documents_display: '145'
+    passages: 59229
+    passages_display: '59,229'
+    entries: 0
+    entries_display: '0'
+    holdings: 145 documents / 59,229 passages
+    canonical_display: 72 MB
   ircyr:
     name: IRCyr2020 — Inscriptions of Roman Cyrenaica (Reynolds, Roueché, Bodard et
       al.; King's College London)
@@ -2767,16 +2778,27 @@ sources:
     entries_display: '0'
     holdings: 114 documents / 2,373 passages
     canonical_display: 2 MB
+  pceec2:
+    name: PCEEC2 — Parsed Corpus of Early English Correspondence, second edition
+    license_class: nc
+    documents: 4969
+    documents_display: '4,969'
+    passages: 105382
+    passages_display: '105,382'
+    entries: 0
+    entries_display: '0'
+    holdings: 4,969 documents / 105,382 passages
+    canonical_display: 167 MB
   pcmep:
     name: PCMEP — Parsed Corpus of Middle English Poetry (Zimmermann)
     license_class: research_private
-    documents: 56
-    documents_display: '56'
-    passages: 21621
-    passages_display: '21,621'
+    documents: 57
+    documents_display: '57'
+    passages: 21693
+    passages_display: '21,693'
     entries: 0
     entries_display: '0'
-    holdings: 56 documents / 21,621 passages
+    holdings: 57 documents / 21,693 passages
     canonical_display: 1 MB
   peirosst:
     name: Peiros 2004 Comparative Sino-Tibetan Wordlists (lexibank/peirosst CLDF)
@@ -3127,6 +3149,18 @@ sources:
     entries_display: '465'
     holdings: 465 entries
     canonical_display: 2 MB
+  saga-corpus:
+    name: The Saga Corpus (Fornritin) — Old Icelandic sagas, tagged and lemmatized,
+      modern spelling
+    license_class: attribution
+    documents: 49
+    documents_display: '49'
+    passages: 101308
+    passages_display: '101,308'
+    entries: 0
+    entries_display: '0'
+    holdings: 49 documents / 101,308 passages
+    canonical_display: 89 MB
   sagartst:
     name: Sagart et al. 2019 Sino-Tibetan Database of Lexical Cognates (lexibank/sagartst
       CLDF v2.1)
@@ -3940,7 +3974,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 4,772 documents / 1,130,632 passages
-    canonical_display: 4.3 GB
+    canonical_display: 4.5 GB
   wenhai:
     name: 'The Digital Wenhai v1.1: Phonology (Beaudouin 2026) — the Tangut rhyme
       dictionary 文海'
@@ -4454,6 +4488,17 @@ sources:
     entries_display: '64,289'
     holdings: 64,289 entries
     canonical_display: 64 MB
+  wulfila:
+    name: Project Wulfila — the Gothic Bible (Streitberg 1919), lemmatized and tagged
+    license_class: nc
+    documents: 21
+    documents_display: '21'
+    passages: 4340
+    passages_display: '4,340'
+    entries: 0
+    entries_display: '0'
+    holdings: 21 documents / 4,340 passages
+    canonical_display: 17 MB
   ycoe:
     name: YCOE — York-Toronto-Helsinki Parsed Corpus of Old English Prose
     license_class: research_private
@@ -5067,6 +5112,10 @@ shelves:
     - icepahc
     - ycoe
     - ycoep
+    - wulfila
+    - saga-corpus
+    - ipchg
+    - pceec2
     - rea
     - rundata
     - runesdb
@@ -5076,11 +5125,11 @@ shelves:
     - dbnl
     - delpher-newspapers
     - nb-no
-    documents: 55359
-    documents_display: '55,359'
-    passages: 3849621
-    passages_display: '3,849,621'
-    size_display: 55,359 / 3,849,621
+    documents: 60544
+    documents_display: '60,544'
+    passages: 4119952
+    passages_display: '4,119,952'
+    size_display: 60,544 / 4,119,952
   africa:
     sources:
     - africa-pd
@@ -5110,6 +5159,6 @@ shelves:
     passages_display: '15,130'
     size_display: 1,490 / 15,130
 disk:
-  canonical_display: 178 GB
-  derived_display: 209 GB
+  canonical_display: 180 GB
+  derived_display: 210 GB
   starter_display: 693 MB

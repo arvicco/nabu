@@ -134,6 +134,16 @@ class ReaTest < Minitest::Test
     assert_equal "osx", token["lang"]
   end
 
+  def test_the_gloss_reaches_the_token_gloss_registry
+    token = parse("urn:nabu:rea:AnfP").find { |p| p.urn.end_with?(":AnfP_3.1") }.annotations["tokens"].first
+    assert_equal "Herr", Nabu::Query::TokenGlosses.gloss(token, source: "rea")
+  end
+
+  def test_the_inflection_decodes_through_the_morph_facets
+    token = parse("urn:nabu:rea:AnfP").find { |p| p.urn.end_with?(":AnfP_3.1") }.annotations["tokens"].first
+    assert_equal({ "number" => "sing", "case" => "voc" }, Nabu::Query::MorphFacets.features(token, source: "rea"))
+  end
+
   def test_the_edition_rendering_rides_when_it_differs
     passage = parse("urn:nabu:rea:AnfP").find { |p| p.urn.end_with?(":AnfP_3.1") }
     assert passage.text.start_with?("Druftin ciu gemanegfeldide")

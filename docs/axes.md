@@ -91,7 +91,7 @@ Old Church Slavonic and its daughters: the OCS/Old Russian treebanks, the gospel
 
 Gothic on the proiel/ud treebanks beside the West and North Germanic branches: Old English verse (ASPR) and prose (ISWOC) with Bosworth-Toller, Old Icelandic (IcePaHC via ud), Old Norwegian and the Poetic Edda (Menotec), the Medieval Nordic manuscript archive (Menota), the Corpus of Middle English (CME), early-modern English at scale (EEBO-TCP), Beowulf again in Klaeber's edition with its aligned English (perseus-anglit), the Old Saxon Heliand (HeliPaD), Middle High German manuscripts (ReM), Middle Low German and Low Rhenish (ReN), the German print era whole (DTA, 1473–1969), and the runic inscriptions (Rundata, dual-tagged epigraphy).
 
-**Members** (53): `aspr`, `blbooks`, `bosworth-toller`, `cleasby-vigfusson`, `cme`, `corpus-gysseling`, `corpus-oudfries`, `corpus-oudnederlands`, `dbnl`, `delpher-newspapers`, `dio-epidoc`, `dta`, `ecco-tcp`, `eebo-tcp`, `emmo`, `evans-tcp`, `fornsvenska`, `fsv-lexica`, `grand-tour`, `hab-edoc`, `helipad`, `icepahc`, `iswoc`, `leme`, `med-headwords`, `menota`, `menotec`, `nb-no`, `pcmep`, `perseus-anglit`, `ppchy`, `proiel`, `rea`, `ref`, `rem`, `ren`, `rundata`, `runesdb`, `stationers-register`, `statutes-realm`, `ud`, `wellcome`, `wiktionary-dum`, `wiktionary-enm`, `wiktionary-gmh`, `wiktionary-gmq-osw`, `wiktionary-got`, `wiktionary-non`, `wiktionary-ofs`, `wiktionary-sco`, `ycoe`, `ycoep`, `zoega`
+**Members** (57): `aspr`, `blbooks`, `bosworth-toller`, `cleasby-vigfusson`, `cme`, `corpus-gysseling`, `corpus-oudfries`, `corpus-oudnederlands`, `dbnl`, `delpher-newspapers`, `dio-epidoc`, `dta`, `ecco-tcp`, `eebo-tcp`, `emmo`, `evans-tcp`, `fornsvenska`, `fsv-lexica`, `grand-tour`, `hab-edoc`, `helipad`, `icepahc`, `ipchg`, `iswoc`, `leme`, `med-headwords`, `menota`, `menotec`, `nb-no`, `pceec2`, `pcmep`, `perseus-anglit`, `ppchy`, `proiel`, `rea`, `ref`, `rem`, `ren`, `rundata`, `runesdb`, `saga-corpus`, `stationers-register`, `statutes-realm`, `ud`, `wellcome`, `wiktionary-dum`, `wiktionary-enm`, `wiktionary-gmh`, `wiktionary-gmq-osw`, `wiktionary-got`, `wiktionary-non`, `wiktionary-ofs`, `wiktionary-sco`, `wulfila`, `ycoe`, `ycoep`, `zoega`
 
 ### celtic
 
@@ -123,7 +123,7 @@ The reconstruction shelves: the kaikki proto-extracts, IE-CoR cognacy, LIV, the 
 
 The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Greek NT, Vulgate and WEB, Peshitta and the Syriac corpus, Coptic Scriptorium, the Targums, and the OSHB-BHSA bridging module. The hebrew and syriac language desks coexist with this hat by design.
 
-**Members** (30): `betamasaheft-works`, `bhsa`, `bridging`, `cntr`, `coptic-scriptorium`, `dss`, `dtucph-sp`, `ebible-pacific`, `elizabeth-bible`, `eng-web`, `etcbc-syriac`, `etcbc-syrnt`, `etcbc-targum`, `extrabiblical`, `hebrew-lexicon`, `hexapla`, `macula-greek`, `ntvmr`, `opengnt`, `oshb`, `peshitta`, `sblgnt`, `sdbh`, `sefaria`, `stepbible-tagnt`, `syriac-corpus`, `syriac-htr-gt`, `typikon-bible`, `ud`, `vulgate`
+**Members** (31): `betamasaheft-works`, `bhsa`, `bridging`, `cntr`, `coptic-scriptorium`, `dss`, `dtucph-sp`, `ebible-pacific`, `elizabeth-bible`, `eng-web`, `etcbc-syriac`, `etcbc-syrnt`, `etcbc-targum`, `extrabiblical`, `hebrew-lexicon`, `hexapla`, `macula-greek`, `ntvmr`, `opengnt`, `oshb`, `peshitta`, `sblgnt`, `sdbh`, `sefaria`, `stepbible-tagnt`, `syriac-corpus`, `syriac-htr-gt`, `typikon-bible`, `ud`, `vulgate`, `wulfila`
 
 ### hebrew
 

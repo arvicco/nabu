@@ -156,6 +156,42 @@ class ManualDropTest < Minitest::Test
     end
   end
 
+  # An optional file supplied AFTER the required ones are held (a missing
+  # piece the maintainer sends separately) is ingested on its own: the held
+  # required file stays, the pin grows by the new file.
+  def test_an_optional_file_dropped_over_a_held_ingest_is_ingested_alone
+    with_layout do |drop, dir, attic|
+      drop!(drop, "TM_geo.csv", CSV_BODY)
+      first = sync!(drop, dir, attic)
+      drop!(drop, "TM_geo.json", JSON_BODY)
+      held_mtime = File.mtime(File.join(dir, "TM_geo.csv"))
+      second = sync!(drop, dir, attic)
+      assert second.ingested
+      refute_equal first.sha, second.sha, "the pin covers the newly held file"
+      assert_equal JSON_BODY, File.read(File.join(dir, "TM_geo.json"))
+      assert_equal held_mtime, File.mtime(File.join(dir, "TM_geo.csv")), "the held required file is untouched"
+      state = JSON.parse(File.read(File.join(dir, ".manual-fetch.json")))
+      assert_equal %w[TM_geo.csv TM_geo.json], state["files"].keys
+      assert_empty Dir.glob(File.join(attic, "**", "*")), "nothing was replaced, nothing atticked"
+
+      drop!(drop, "TM_geo.json", JSON_BODY)
+      third = sync!(drop, dir, attic)
+      assert third.not_modified, "a byte-identical optional re-drop is a no-op"
+      assert_equal second.sha, third.sha
+    end
+  end
+
+  def test_a_malformed_optional_file_over_a_held_ingest_is_refused
+    with_layout do |drop, dir, attic|
+      drop!(drop, "TM_geo.csv", CSV_BODY)
+      sync!(drop, dir, attic)
+      drop!(drop, "TM_geo.json", "<html>login</html>")
+      error = assert_raises(Nabu::FetchError) { sync!(drop, dir, attic) }
+      assert_includes error.message, "not a FeatureCollection"
+      refute File.exist?(File.join(dir, "TM_geo.json"))
+    end
+  end
+
   def test_a_clean_sync_with_no_drop_over_a_held_ingest_reports_held_not_awaiting
     with_layout do |drop, dir, attic|
       drop!(drop, "TM_geo.csv", CSV_BODY)

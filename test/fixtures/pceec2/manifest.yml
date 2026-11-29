@@ -1,0 +1,64 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Members of the pinned LLDS Version 1.1 zip (pceec2-main.zip, sha256
+# 1b86a3b1670291df7a4b8b827aeaa51abfb5b907fad0145d4d26ff4977dd8e66), cut on
+# 2026-11-29, under tree/ (the zip's pceec2-main/ directory). A raw GET of
+# the url returns the whole zip, not the member, so every entry is
+# whole: false — fetched for URL-liveness only, never byte-compared.
+source: pceec2
+adapter_test:
+retrieved: '2026-11-29'
+files:
+- path: tree/README.rst
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/README.rst, verbatim
+- path: tree/LICENSE.rst
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/LICENSE.rst, verbatim
+- path: tree/data/aif_2026_11_03.csv
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/data/aif_2026_11_03.csv — the header and 11 rows (the README lists them), verbatim
+- path: tree/data/lemmatized/henslo.lem
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/data/lemmatized/henslo.lem, whole
+- path: tree/data/lemmatized/signet.lem
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/data/lemmatized/signet.lem — the file head + letter SIGNET_003, verbatim
+- path: tree/data/lemmatized/stonor.lem
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/data/lemmatized/stonor.lem — the file head + letter STONOR_119, verbatim
+- path: tree/data/lemmatized/bacon.lem
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/data/lemmatized/bacon.lem — the file head + letters BACON_001 and BACON_002, verbatim
+- path: tree/data/lemmatized/cliffo.lem
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/data/lemmatized/cliffo.lem — the file head + letter CLIFFO_053, verbatim
+- path: tree/data/lemmatized/plumpto.lem
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/data/lemmatized/plumpto.lem — the file head + letter PLUMPTO_074, verbatim
+- path: tree/data/lemmatized/more.lem
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/data/lemmatized/more.lem — the file head + letter MORE_033, verbatim
+- path: tree/data/parsed/henslo.psd
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/data/parsed/henslo.psd, whole — a specimen of a grain the adapter skips by rule
+- path: tree/docs/metadata.html
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/docs/metadata.html, whole — a specimen of a grain the adapter skips by rule
+- path: tree/docs/file_format.html
+  url: https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/2589/pceec2-main.zip?sequence=3&isAllowed=y
+  whole: false
+  trim: zip member pceec2-main/docs/file_format.html, whole — a specimen of a grain the adapter skips by rule

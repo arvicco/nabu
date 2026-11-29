@@ -11,7 +11,11 @@ pattern, ruling Dp-a). The adapter (`Nabu::Adapters::Pcmep`) prints this
 same instruction card until the archive is dropped.
 
 The release held today, `PCMEP_Nov2025.zip` (1.3 MB), was delivered by
-the maintainer by email on 2026-11-23.
+the maintainer by email on 2026-11-23. It lists 57 poems but ships 56;
+the missing one, AlBotFantum, was supplied separately by the maintainer
+by email on 2026-11-29 as `M3.AlBotFantum.psd` (23,582 bytes, sha256
+`dc07c8ae5d7a60fcf039b5f999f8e80c189afc1b01d3342dd20f6746dfe7d743`),
+under the same terms.
 
 ## License — research_private
 
@@ -50,6 +54,10 @@ wording above is what the library records.
    never an automated agent).
 2. Do not unpack it — the zip itself is the canonical asset.
 3. Save it as pcmep.zip and drop it as listed below.
+4. Drop M3.AlBotFantum.psd — the poem the Nov 2025 zip lists but does
+   not ship, supplied separately by the maintainer by email on
+   2026-11-29 — beside it under its own name (optional; it may also
+   follow once the zip is held).
 
 Get it from: <https://pcmep.net/download.php>
 
@@ -57,21 +65,32 @@ Then place the download here:
 
 - `incoming/pcmep/pcmep.zip` — the PCMEP release zip of
   `<band>.<text>.psd` files (research_private — never redistributed).
+- `incoming/pcmep/M3.AlBotFantum.psd` (optional) — the poem
+  AlBotFantum, listed on pcmep.net but not in the Nov 2025 zip,
+  supplied separately by the maintainer by email, 2026-11-29
+  (research_private — never redistributed; dropped as-is, never
+  renamed).
 
-Re-run `nabu sync pcmep` once the file is in place. The adapter
-validates it (at least one period-band `.psd` member such as
-`M1a.TheGrave.psd`), attics any prior holding, moves the archive into
-`canonical/pcmep/` and stamps `.manual-fetch.json` provenance. The ZIP
-itself is the canonical asset — `discover`/`parse` read its members
-in-process, so nothing is unpacked and `nabu rebuild` stays a pure
-function of `canonical/`.
+Re-run `nabu sync pcmep` once the files are in place. The adapter
+validates them (the zip: at least one period-band `.psd` member such as
+`M1a.TheGrave.psd`; the poem: at least one Penn tree ID), attics any
+prior holding of the same name, moves them into `canonical/pcmep/` and
+stamps `.manual-fetch.json` provenance. The poem may be dropped alone
+after the zip is held — it is ingested beside the held zip, which stays
+untouched. The ZIP itself is the canonical asset — `discover`/`parse`
+read its members in-process, and read the loose poem as dropped, so
+nothing is unpacked and `nabu rebuild` stays a pure function of
+`canonical/`.
 
 ## What to expect
 
 One document per poem (`urn:nabu:pcmep:<text code>`, e.g.
-`urn:nabu:pcmep:TheGrave`) — 56 documents in the Nov 2025 release
-(21,621 passages); the site lists 57 texts, see
-<https://pcmep.net/texts.php>; one passage per parse tree (each poem's
+`urn:nabu:pcmep:TheGrave`) — 56 documents from the Nov 2025 release
+(21,621 passages), 57 with `M3.AlBotFantum.psd` beside it (+72
+passages), matching the 57 texts the site lists
+(<https://pcmep.net/texts.php>). If a later release zip ships
+AlBotFantum itself, the zip's copy wins and the loose file is counted
+as skipped by rule — never a duplicate. One passage per parse tree (each poem's
 per-text page on pcmep.net gives its "Token count" = trees). Members
 that are not `<band>.<text>.psd` files are counted in the sync's
 discovery accounting (macOS archiver litter by rule, anything else as

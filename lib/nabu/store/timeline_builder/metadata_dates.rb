@@ -280,6 +280,9 @@ module Nabu
           "iedc" => :iso_prefix_key,
           "ig-cyprus" => :structured, # IG XV 1,1: origDate prose, unsigned BCE years and
           #                             centuries (the syllabary's era); place = origPlace
+          "ipchg" => :structured, # the file-name year, the corpus's half-century slot dating of
+          #                         each text (one-year envelope; a differing tree-ID year rides
+          #                         id_year)
           "ircyr" => :structured, # the origDate envelope (EFES notBefore/notAfter, @when, atLeast/
           #                         atMost); place = the ancient findspot (SLS gazetteer URL verbatim)
           #                         + the modern findspot's GeoNames ref
@@ -380,6 +383,8 @@ module Nabu
           #                              conversion of its AM/Seleucid/Hijri date), else the
           #                              scholar's inferred date (basis in raw); place = the
           #                              origin + its places.csv point; destination = a role row
+          "pceec2" => :structured, # each letter's METADATA date (a year, "?" conjectural, "1510S"
+          #                          the decade), the corpus's own letter record
           "pcmep" => :structured, # the file-name period band (M1a 1150–1200 … M3 1350–1420)
           "pl-wikisource" => :era_band_key,
           "pleias-french-books" => :structured, # the Gallica catalogue's imprint year (ranges and
@@ -414,6 +419,9 @@ module Nabu
           #                           (earliest/latestDate — the artifact's dating); place =
           #                           the Finding event's find place + its GML point
           #                           (manuscripts' holding libraries never place)
+          "saga-corpus" => :structured, # the modern edition's imprint year (1968–1991, class
+          #                               edition) — the files date no composition; the imprint
+          #                               place rides "pub_place", never a place claim
           "scat" => :structured, # the release catalog's century (the witness's, beside the
           #                        shelfmark) as a century envelope; no place claim
           "seal" => :period_label,
@@ -503,6 +511,9 @@ module Nabu
           #                               (NT 1847, OT 1865–1868), composition class
           "wellcome" => :structured, # P165: the catalogue's production-date labels → the print
           #                            year envelope (class edition); place = the first imprint place
+          "wulfila" => :structured, # the edition's creation note: the Bible translation of the 4th
+          #                           century CE (301–400, class composition) on the 18 biblical
+          #                           books; the minor fragments carry no date; no place claim
           "ycoe" => :structured, # each text's Ker manuscript date from the corpus's Text
           #                        Information page (century / half / quarter bounds), else
           #                        the file name's Helsinki period of composition (class

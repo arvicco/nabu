@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="schema/lemmas.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<lemmas>
+	<lemma id="76" type="normal" verified="2003-09-17T12:13:14+02:00">
+		<form>ahma</form>
+		<pos>3</pos>
+		<inflection class="23"/>
+		<streitberg page="3" position="9" letter="A"/>
+	</lemma>
+	<lemma id="91" type="normal" verified="2003-09-17T12:22:45+02:00">
+		<form reconstruction="true">Aifaisius</form>
+		<pos>1</pos>
+		<inflection class="2">
+			<override variable="Form" range="NOM-SING" operator="assign">Aifaisius</override>
+			<override variable="Form" range="DAT-PLUR" operator="assign">Aifaisium</override>
+		</inflection>
+		<streitberg page="3" position="23" letter="A"/>
+	</lemma>
+	<lemma id="128" type="normal" verified="2003-09-16T01:42:02+02:00">
+		<form>aipistaule</form>
+		<pos>2</pos>
+		<inflection class="2">
+			<param name="Fremdwort" type="info">true</param>
+			<override variable="Form" range="NOM-SING" operator="assign">aipistaule</override>
+			<override variable="Form" range="ACC-SING" operator="assign">aipistaulein</override>
+			<override variable="Form" range="DAT-SING" operator="assign">aipistaulein</override>
+			<override variable="Form" range="ACC-PLUR" operator="assign">aipistulans</override>
+			<override variable="Form" range="DAT-PLUR" operator="assign">aipistaulem</override>
+		</inflection>
+		<streitberg page="4" position="29" letter="A"/>
+	</lemma>
+	<lemma id="152" type="normal" verified="2003-09-17T13:19:17+02:00">
+		<form>aiþþau</form>
+		<pos>39</pos>
+		<inflection class="1"/>
+		<streitberg page="5" position="18" letter="A"/>
+	</lemma>
+	<lemma id="156" type="normal" verified="2003-09-17T13:20:39+02:00">
+		<form>aiwaggeljo</form>
+		<pos>4</pos>
+		<inflection class="24">
+			<param name="Fremdwort" type="info">true</param>
+		</inflection>
+		<streitberg page="5" position="22" letter="A"/>
+	</lemma>
+	<lemma id="173" type="normal" verified="2003-09-17T13:33:56+02:00">
+		<form>ak</form>
+		<pos>39</pos>
+		<inflection class="1"/>
+		<streitberg page="6" position="9" letter="A"/>
+	</lemma>
+	<lemma id="188" type="normal" verified="2003-09-17T13:40:32+02:00">
+		<form>Alamod</form>
+		<pos>1</pos>
+		<inflection class="2">
+			<override variable="Form" range="NOM-SING" operator="assign">Alamod</override>
+			<override variable="Form" range="DAT-SING" operator="assign">Alamoda</override>
+		</inflection>
+		<streitberg page="6" position="24" letter="A"/>
+	</lemma>
+	<lemma id="215" type="normal" verified="2003-09-17T14:15:19+02:00">
+		<form>alls</form>
+		<pos>6</pos>
+		<inflection class="32">
+			<param name="StrongDeclensionOnly">true</param>
+			<override variable="Form" range="CMP|SPR|ADV" operator="assign">
+				<null/>
+			</override>
+		</inflection>
+		<streitberg page="7" position="23" letter="A"/>
+	</lemma>
+	<lemma id="221" type="normal" verified="2003-09-17T14:20:42+02:00">
+		<form>amen</form>
+		<pos>44</pos>
+		<inflection class="1"/>
+		<streitberg page="8" position="6" letter="A"/>
+	</lemma>
+	<lemma id="225" type="homograph" verified="2003-10-14T09:38:39+02:00">
+		<form>ana</form>
+		<pos>12</pos>
+		<inflection class="1"/>
+		<streitberg page="8" position="10" n="1" letter="A"/>
+	</lemma>
+	<lemma id="3633" type="homograph" verified="2003-10-14T09:45:45+02:00">
+		<form>ana</form>
+		<pos>23</pos>
+		<inflection class="1"/>
+		<streitberg page="8" position="10" n="2" letter="A"/>
+	</lemma>
+	<lemma id="624" type="normal" verified="2003-09-19T00:21:27+02:00">
+		<form>dauþus</form>
+		<pos>3</pos>
+		<inflection class="19">
+			<override variable="Suffix" range="ACC-SING" operator="add">au</override>
+			<override variable="Suffix" range="GEN-SING" operator="add">us</override>
+		</inflection>
+		<streitberg page="25" position="25" letter="D"/>
+		</lemma>
+	<lemma id="671" type="normal" verified="2003-09-19T00:49:56+02:00">
+		<form>at-driusan</form>
+		<pos>9</pos>
+		<inflection class="43"/>
+		<streitberg page="27" position="16" letter="D"/>
+	</lemma>
+	<lemma id="684" type="homograph" verified="2003-10-16T01:19:44+02:00">
+		<form>du</form>
+		<pos>12</pos>
+		<inflection class="1"/>
+		<streitberg page="28" position="8" n="1" letter="D"/>
+	</lemma>
+	<lemma id="3643" type="homograph" verified="2003-10-16T01:22:29+02:00">
+		<form>du</form>
+		<pos>21</pos>
+		<inflection class="1"/>
+		<streitberg page="28" position="8" n="2" letter="D"/>
+	</lemma>
+	<lemma id="3644" type="homograph" verified="2003-10-16T01:23:43+02:00">
+		<form>du</form>
+		<pos>46</pos>
+		<inflection class="1"/>
+		<streitberg page="28" position="8" n="3" letter="D"/>
+	</lemma>
+	<lemma id="3649" type="homograph" verified="2003-10-16T02:22:29+02:00">
+		<form>faura</form>
+		<pos>21</pos>
+		<inflection class="1"/>
+		<streitberg page="33" position="1" n="2" letter="F"/>
+	</lemma>
+	<lemma id="795" type="normal" verified="2003-09-19T02:01:02+02:00">
+		<form>fidwor</form>
+		<pos>36</pos>
+		<inflection class="63"/>
+		<streitberg page="34" position="12" letter="F"/>
+	</lemma>
+	<lemma id="843" type="normal" verified="2003-09-19T03:58:17+02:00">
+		<form>frabauhtaboka</form>
+		<pos>4</pos>
+		<inflection class="11"/>
+		<streitberg page="36" position="18" letter="F"/>
+	</lemma>
+	<lemma id="855" type="homograph" verified="2003-10-14T10:50:58+02:00">
+		<form>fram</form>
+		<pos>12</pos>
+		<inflection class="1"/>
+		<streitberg page="37" position="4" n="1" letter="F"/>
+		</lemma>
+	<lemma id="3635" type="homograph" verified="2003-10-14T10:52:16+02:00">
+		<form>fram</form>
+		<pos>21</pos>
+		<inflection class="1"/>
+		<streitberg page="37" position="4" n="2" letter="F"/>
+	</lemma>
+	<lemma id="867" type="normal" verified="2003-09-19T05:06:48+02:00">
+		<form>fraþi</form>
+		<pos>5</pos>
+		<inflection class="7"/>
+		<streitberg page="38" position="5" letter="F"/>
+	</lemma>
+	<lemma id="869" type="normal" verified="2003-09-19T05:09:25+02:00">
+		<form>fraþjan</form>
+		<pos>9</pos>
+		<inflection class="47" irregular="true"/>
+		<streitberg page="38" position="7" letter="F"/>
+	</lemma>
+	<lemma id="893" type="normal" verified="2003-09-19T05:40:25+02:00">
+		<form inflected="true" conjecture="true">Friþareikeis</form>
+		<pos>1</pos>
+		<inflection class="2">
+			<param name="Manuscript" type="info">Friþareikeikeis</param>
+			<override variable="Form" range="GEN-SING" operator="assign">Friþareikeis</override>
+		</inflection>
+		<streitberg page="39" position="9" letter="F"/>
+	</lemma>
+	<lemma id="1084" type="normal" verified="2003-09-19T13:11:05+02:00">
+		<form>gards</form>
+		<pos>3</pos>
+		<inflection class="15"/>
+		<streitberg page="47" position="9" letter="G"/>
+	</lemma>
+	<lemma id="1203" type="normal" verified="2003-09-19T14:03:52+02:00">
+		<form>Gudilub</form>
+		<pos>1</pos>
+		<inflection class="2">
+			<override variable="Form" range="NOM-SING" operator="assign">Gudilub</override>
+		</inflection>
+		<streitberg page="51" position="11" letter="G"/>
+	</lemma>
+	<lemma id="1215" type="normal" verified="2003-09-19T14:04:30+02:00">
+		<form>Gutþiuda</form>
+		<pos>4</pos>
+		<inflection class="11"/>
+		<streitberg page="51" position="23" letter="G"/>
+	</lemma>
+	<lemma id="1216" type="normal" problematic="true" verified="2003-09-25T03:31:33+02:00">
+		<form>guþ</form>
+		<pos>3</pos>
+		<inflection class="2" irregular="true">
+			<override variable="Form" range="GEN-SING" operator="assign">[gþs]|gudis</override>
+			<override variable="Form" range="(NOM|ACC)-PLUR" operator="assign">[gþa]|guda</override>
+			<override variable="Form" range="(NOM|ACC|VOC)-SING" operator="assign">[gþ]|guþ</override>
+			<override variable="Form" range="DAT-SING" operator="assign">[gþa]|guda</override>
+		</inflection>
+		<streitberg page="51" position="24" letter="G"/>
+		</lemma>
+	<lemma id="1225" type="normal" verified="2003-09-19T18:25:17+02:00">
+		<form>and-hafjan</form>
+		<pos>9</pos>
+		<inflection class="47" irregular="true"/>
+		<streitberg page="52" position="8" letter="H"/>
+	</lemma>
+	<lemma id="1444" type="normal" verified="2003-09-16T06:36:40+02:00">
+		<form reconstruction="true">hugs</form>
+		<pos>5</pos>
+		<inflection class="2" uncertain="true">
+			<override variable="Form" range="(NOM|ACC)-SING" operator="assign">hugs</override>
+			<override variable="Form" range="GEN-SING" operator="assign">hugsis</override>
+		</inflection>
+		<streitberg page="60" position="24" n="2" letter="H"/>
+	</lemma>
+	<lemma id="1456" type="normal" verified="2003-09-11T11:27:45+02:00">
+		<form inflected="true">hunda</form>
+		<pos>36</pos>
+		<inflection class="4">
+			<param name="Pluraletantum">true</param>
+		</inflection>
+		<streitberg page="61" position="7" letter="H"/>
+		</lemma>
+	<lemma id="1458" type="normal" verified="2003-09-20T15:38:14+02:00">
+		<form>hunds</form>
+		<pos>3</pos>
+		<inflection class="3"/>
+		<streitberg page="61" position="9" letter="H"/>
+	</lemma>
+	<lemma id="1482" type="normal" problematic="true" verified="2003-09-11T11:42:52+02:00">
+		<form>ƕas</form>
+		<pos>34</pos>
+		<inflection class="61"/>
+		<streitberg page="62" position="8" letter="Ƕ"/>
+		</lemma>
+	<lemma id="1545" type="normal" verified="2003-09-11T17:05:57+02:00">
+		<form>ik</form>
+		<pos>27</pos>
+		<inflection class="60"/>
+		<streitberg page="66" position="8" letter="I"/>
+	</lemma>
+	<lemma id="1547" type="normal" verified="2003-09-21T18:12:31+02:00">
+		<form>in</form>
+		<pos>25</pos>
+		<inflection class="1">
+			<param name="Lemma">in|inu|inuh</param>
+		</inflection>
+		<streitberg page="66" position="10" letter="I"/>
+	</lemma>
+	<lemma id="1577" type="normal" verified="2003-09-12T13:07:19+02:00">
+		<form>is</form>
+		<pos>27</pos>
+		<inflection class="61"/>
+		<streitberg page="69" position="14" letter="I"/>
+	</lemma>
+	<lemma id="1585" type="normal" verified="2003-09-21T18:54:23+02:00">
+		<form>iþ</form>
+		<pos>39</pos>
+		<inflection class="1"/>
+		<streitberg page="69" position="22" letter="I"/>
+	</lemma>
+	<lemma id="1599" type="normal" verified="2003-09-12T12:39:23+02:00">
+		<form>izwar</form>
+		<pos>30</pos>
+		<inflection class="32">
+			<param name="StrongDeclensionOnly">true</param>
+			<param name="z-Assimilation">true</param>
+			<override variable="Suffix" range="STRONG-NEUT-(NOM|ACC)-SING" operator="remove">ata</override>
+			<override variable="Form" range="CMP|SPR|ADV" operator="assign">
+				<null/>
+			</override>
+		</inflection>
+		<streitberg page="71" position="1" letter="I"/>
+		</lemma>
+	<lemma id="1604" type="normal" verified="2003-09-21T18:57:13+02:00">
+		<form>jah</form>
+		<pos>46</pos>
+		<inflection class="1"/>
+		<streitberg page="71" position="6" letter="J"/>
+	</lemma>
+	<lemma id="1610" type="normal" verified="2003-09-21T19:00:42+02:00">
+		<form>jains</form>
+		<pos>32</pos>
+		<inflection class="32">
+			<param name="StrongDeclensionOnly">true</param>
+			<override variable="Form" range="CMP|SPR|ADV" operator="assign">
+				<null/>
+			</override>
+		</inflection>
+		<streitberg page="72" position="5" letter="J"/>
+	</lemma>
+	<lemma id="1624" type="normal" verified="2003-09-21T19:02:11+02:00">
+		<form>ju</form>
+		<pos>18</pos>
+		<inflection class="1"/>
+		<streitberg page="72" position="19" letter="J"/>
+	</lemma>
+	<lemma id="1785" type="normal" verified="2003-09-22T11:59:06+02:00">
+		<form>laugnjan</form>
+		<pos>9</pos>
+		<inflection class="55"/>
+		<streitberg page="80" position="11" letter="L"/>
+	</lemma>
+	<lemma id="1875" type="normal" verified="2003-09-22T17:49:32+02:00">
+		<form>liuhtjan</form>
+		<pos>9</pos>
+		<inflection class="55"/>
+		<streitberg page="86" position="9" letter="L"/>
+	</lemma>
+	<lemma id="1893" type="normal" verified="2003-09-22T19:08:42+02:00">
+		<form>lukarnastaþa</form>
+		<pos>3</pos>
+		<inflection class="23"/>
+		<streitberg page="87" position="3" letter="L"/>
+	</lemma>
+	<lemma id="1960" type="normal" verified="2003-09-22T19:49:13+02:00">
+		<form>manags</form>
+		<pos>6</pos>
+		<inflection class="32"/>
+		<streitberg page="90" position="5" letter="M"/>
+	</lemma>
+	<lemma id="1985" type="normal" verified="2003-09-22T20:01:55+02:00">
+		<form>Markus</form>
+		<pos>1</pos>
+		<inflection class="2">
+			<override variable="Form" range="NOM-SING" operator="assign">Markus</override>
+			<override variable="Form" range="ACC-SING" operator="assign">Marku</override>
+		</inflection>
+		<streitberg page="92" position="5" letter="M"/>
+	</lemma>
+	<lemma id="2017" type="normal" verified="2003-09-22T20:07:34+02:00">
+		<form>mel</form>
+		<pos>5</pos>
+		<inflection class="4"/>
+		<streitberg page="93" position="11" letter="M"/>
+	</lemma>
+	<lemma id="2024" type="normal" verified="2003-09-22T20:07:57+02:00">
+		<form>uf-meljan</form>
+		<pos>9</pos>
+		<inflection class="55"/>
+		<streitberg page="93" position="18" letter="M"/>
+	</lemma>
+	<lemma id="2164" type="normal" verified="2003-09-16T01:17:31+02:00">
+		<form>ni</form>
+		<pos>46</pos>
+		<inflection class="1"/>
+		<streitberg page="100" position="10" letter="N"/>
+	</lemma>
+	<lemma id="2171" type="normal" verified="2003-09-23T01:18:31+02:00">
+		<form>and-niman</form>
+		<pos>9</pos>
+		<inflection class="45"/>
+		<streitberg page="101" position="6" letter="N"/>
+	</lemma>
+	<lemma id="2226" type="normal" verified="2003-09-23T01:59:35+02:00">
+		<form>Pawlus</form>
+		<pos>1</pos>
+		<inflection class="2">
+			<override variable="Form" range="NOM-SING" operator="assign">Pawlus</override>
+			<override variable="Form" range="GEN-SING" operator="assign">Pawlaus|Pawlus</override>
+		</inflection>
+		<streitberg page="105" position="8" letter="P"/>
+	</lemma>
+	<lemma id="2267" type="normal" verified="2003-09-23T03:14:21+02:00">
+		<form>qiþan</form>
+		<pos>9</pos>
+		<inflection class="46"/>
+		<streitberg page="107" position="12" letter="Q"/>
+	</lemma>
+	<lemma id="2368" type="normal" verified="2003-09-23T03:53:21+02:00">
+		<form>sa</form>
+		<pos>32</pos>
+		<inflection class="61"/>
+		<streitberg page="112" position="19" letter="S"/>
+	</lemma>
+	<lemma id="2375" type="normal" verified="2003-09-23T22:40:11+02:00">
+		<form>saei</form>
+		<pos>33</pos>
+		<inflection class="61"/>
+		<streitberg page="113" position="6" letter="S"/>
+	</lemma>
+	<lemma id="2435" type="normal" verified="2003-09-24T00:00:20+02:00">
+		<form>samana</form>
+		<pos>12</pos>
+		<inflection class="1"/>
+		<streitberg page="116" position="24" letter="S"/>
+	</lemma>
+	<lemma id="2479" type="normal" verified="2003-09-24T00:08:31+02:00">
+		<form>Seina</form>
+		<pos>1</pos>
+		<inflection class="2">
+			<override variable="Form" range="NOM-SING" operator="assign">Seina</override>
+			<override variable="Form" range="DAT-SING" operator="assign">Seinai</override>
+		</inflection>
+		<streitberg page="118" position="20" letter="S"/>
+	</lemma>
+	<lemma id="2480" type="normal" verified="2003-09-12T13:00:38+02:00">
+		<form>sik</form>
+		<pos>28</pos>
+		<inflection class="60"/>
+		<streitberg page="118" position="21" letter="S"/>
+	</lemma>
+	<lemma id="2482" type="normal" verified="2003-09-12T12:23:48+02:00">
+		<form>seins</form>
+		<pos>31</pos>
+		<inflection class="32">
+			<param name="StrongDeclensionOnly">true</param>
+			<override variable="Form" range="CMP|SPR|ADV" operator="assign">
+				<null/>
+			</override>
+			<override variable="Form" range="NOM" operator="assign">
+				<null/>
+			</override>
+		</inflection>
+		<streitberg page="118" position="23" letter="S"/>
+		</lemma>
+	<lemma id="2585" type="normal" verified="2003-09-24T01:45:45+02:00">
+		<form>skilliggs</form>
+		<pos>3</pos>
+		<inflection class="3"/>
+		<streitberg page="124" position="2" letter="S"/>
+	</lemma>
+	<lemma id="2650" type="normal" verified="2003-09-24T02:39:51+02:00">
+		<form>sokjan</form>
+		<pos>9</pos>
+		<inflection class="55"/>
+		<streitberg page="126" position="31" letter="S"/>
+	</lemma>
+	<lemma id="2706" type="normal" verified="2003-09-24T02:56:06+02:00">
+		<form>staua</form>
+		<pos>4</pos>
+		<inflection class="11"/>
+		<streitberg page="129" position="13" n="1" letter="S"/>
+	</lemma>
+	<lemma id="2728" type="normal" verified="2003-09-24T02:58:39+02:00">
+		<form>ana-stodjan</form>
+		<pos>9</pos>
+		<inflection class="55"/>
+		<streitberg page="130" position="22" letter="S"/>
+	</lemma>
+	<lemma id="2898" type="normal" verified="2003-09-24T06:14:41+02:00">
+		<form>us-tiuhan</form>
+		<pos>9</pos>
+		<inflection class="43"/>
+		<streitberg page="141" position="2" letter="T"/>
+	</lemma>
+	<lemma id="2946" type="normal" verified="2003-09-24T18:27:56+02:00">
+		<form>þairh</form>
+		<pos>20</pos>
+		<inflection class="1"/>
+		<streitberg page="143" position="18" letter="Þ"/>
+	</lemma>
+	<lemma id="3057" type="normal" verified="2003-09-11T17:29:04+02:00">
+		<form>þu</form>
+		<pos>27</pos>
+		<inflection class="60"/>
+		<streitberg page="151" position="5" letter="Þ"/>
+	</lemma>
+	<lemma id="3085" type="normal" verified="2003-09-24T19:07:27+02:00">
+		<form>uf</form>
+		<pos>23</pos>
+		<inflection class="1"/>
+		<streitberg page="153" position="5" letter="U"/>
+		</lemma>
+	<lemma id="3112" type="component" verified="2003-10-01T16:28:02+02:00">
+		<form>-uh</form>
+		<pos>42</pos>
+		<inflection class="1"/>
+		<streitberg page="155" position="5" letter="U"/>
+	</lemma>
+	<lemma id="3135" type="normal" verified="2003-09-24T19:20:11+02:00">
+		<form>unbruks</form>
+		<variant type="diacritics" source="Streitberg">unbrūks</variant>
+		<pos>6</pos>
+		<inflection class="35"/>
+		<streitberg page="156" position="21" letter="U"/>
+	</lemma>
+	<lemma id="3183" type="normal" verified="2003-09-24T19:31:18+02:00">
+		<form>unkja</form>
+		<pos>3</pos>
+		<inflection class="23"/>
+		<streitberg page="158" position="20" letter="U"/>
+	</lemma>
+	<lemma id="3350" type="normal" verified="2003-09-24T21:16:34+02:00">
+		<form>wairþan</form>
+		<pos>9</pos>
+		<inflection class="44"/>
+		<streitberg page="166" position="10" letter="W"/>
+	</lemma>
+	<lemma id="3389" type="normal" verified="2003-09-24T21:20:50+02:00">
+		<form>us-wandjan</form>
+		<pos>9</pos>
+		<inflection class="55"/>
+		<streitberg page="169" position="11" letter="W"/>
+	</lemma>
+	<lemma id="3404" type="normal" verified="2003-09-24T21:27:37+02:00">
+		<form reconstruction="true">wasti</form>
+		<pos>4</pos>
+		<inflection class="13"/>
+		<streitberg page="170" position="10" letter="W"/>
+	</lemma>
+	<lemma id="3415" type="normal" verified="2003-09-16T08:15:48+02:00">
+		<form>ga-waurkjan</form>
+		<pos>9</pos>
+		<inflection class="55" irregular="true">
+			<override variable="Root" range="PRET" operator="assign">waurht</override>
+			<override variable="Form" range="PART-PERF" operator="assign">gawaurhts</override>
+		</inflection>
+		<streitberg page="171" position="8" letter="W"/>
+	</lemma>
+	<lemma id="3425" type="normal" verified="2003-09-24T21:30:57+02:00">
+		<form>weiha</form>
+		<pos>3</pos>
+		<inflection class="23"/>
+		<streitberg page="172" position="2" letter="W"/>
+	</lemma>
+	<lemma id="3426" type="normal" verified="2003-09-24T21:31:08+02:00">
+		<form>weihan</form>
+		<pos>9</pos>
+		<inflection class="42"/>
+		<streitberg page="172" position="3" n="1" letter="W"/>
+	</lemma>
+	<lemma id="3428" type="normal" verified="2003-09-24T21:31:27+02:00">
+		<form>weihan</form>
+		<pos>9</pos>
+		<inflection class="57"/>
+		<streitberg page="172" position="5" n="2" letter="W"/>
+	</lemma>
+	<lemma id="3432" type="normal" verified="2003-09-24T21:31:39+02:00">
+		<form>weihs</form>
+		<pos>6</pos>
+		<inflection class="32"/>
+		<streitberg page="172" position="9" n="1" letter="W"/>
+	</lemma>
+	<lemma id="3511" type="normal" verified="2003-09-25T01:04:51+02:00">
+		<form>witan</form>
+		<pos>9</pos>
+		<inflection class="59"/>
+		<streitberg page="177" position="4" n="1" letter="W"/>
+	</lemma>
+	<lemma id="3561" type="normal" verified="2003-09-25T01:10:45+02:00">
+		<form>wulþus</form>
+		<pos>3</pos>
+		<inflection class="19"/>
+		<streitberg page="179" position="15" letter="W"/>
+	</lemma>
+	</lemmas>

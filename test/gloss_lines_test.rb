@@ -16,7 +16,7 @@ class GlossLinesTest < Minitest::Test
   def test_the_lane_reads_the_token_gloss_declarations
     assert_equal TG.sources, GL.slugs
     assert_equal({ "bhsa" => "en", "aes" => "de", "achemenet" => "en", "tlhdig" => "de", "ceipom" => "en",
-                   "macula-greek" => "en" },
+                   "macula-greek" => "en", "rea" => "de" },
                  GL.slugs.to_h { |slug| [slug, GL.language(slug)] })
     assert GL.registered?("bhsa")
     refute GL.registered?("tla-hf"), "grammatical Leipzig labels are not a gloss line"

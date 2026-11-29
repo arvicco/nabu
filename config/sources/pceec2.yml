@@ -1,0 +1,18 @@
+pceec2:   # 02-sources row 475
+  adapter: Nabu::Adapters::Pceec2
+  adopted: "2026-11-29"
+  axes: [germanic]
+  wired: true    # first sync 2026-11-29: 4,969 documents / 105,382 passages, 0 errored,
+                 # 102 skipped by rule, 0 unrecognized — exactly the dry parse.
+  # PCEEC2 — the Parsed Corpus of Early English Correspondence, second
+  # edition (Taylor, Nurmi, Warner, Pintzuk, Nevalainen; revised, corrected
+  # and lemmatized by Santorini 2022; LLDS/Oxford Text Archive record 2589):
+  # 4,969 letters 1410–1681 in 84 collections, 2,159,132 words, Penn-parsed
+  # and lemmatized, every tree carrying its letter's writer/recipient/date
+  # record. penn-psd family, :pceec profile. One document per LETTER (the
+  # files cut at their <Q_…> letter headers), one passage per tree; the
+  # letter record and the associated information file mined. Licence: the
+  # LLDS record's CC BY-NC-SA 4.0 → nc (the zip's LICENSE.rst points at the
+  # 2006 release's terms instead — the conflict is recorded in the
+  # adapter). A new LLDS version is an owner re-pin → manual.
+  sync_policy: manual

@@ -288,6 +288,10 @@ module Nabu
     #   on the DET segment, never on the stem); SUFFIX +n:EMPH 243, +VOC 5,
     #   l:P+ 2; and the other 42 tags (NEG, INTG, CONJ … — no inflection).
     #   Keyed on "features".
+    # - ReA `inflection` (rea): "_"-joined self-describing English atoms
+    #   (IND_PAST_SG_3, POS_FEM_SG_DAT_ST, SG_ACC_1), decoded by identity
+    #   (REA_VALUES); the strong/weak/uninflected markers and the
+    #   participle "P" are skipped.
     module MorphFacets
       # A malformed --morph string (empty, no `=`, blank key/value). Caller-
       # fixable, so CLI/MCP surface it as a plain usage error.
@@ -474,6 +478,29 @@ module Nabu
         "Präs" => %w[tense pres], "Prät" => %w[tense past],
         "Ind" => %w[mood ind], "Konj" => %w[mood sub],
         "Pos" => %w[degree pos], "Komp" => %w[degree cmp], "Sup" => %w[degree sup]
+      }.freeze
+
+      # ReA inflection (rea): "_"-joined English atoms — upstream's own
+      # shape (Mittmann's pre-processing note: "Imp_Pres_Sg_2", generated
+      # from the glossaries' "imp. sg."; the release spells it uppercase).
+      # Built from the 66 distinct tags of the fixtures (Old Saxon, Old High
+      # German and the Latin sibling): 27 atoms, 23 decoded. A digit is the person —
+      # on a finite verb and on a personal pronoun alike (SG_ACC_1 mih,
+      # MASC_SG_DAT_3 himo). POS is the positive degree (adjectives and
+      # participles). Skipped as no clean facet: ST/WK (strong/weak
+      # adjective inflection), 0 (the uninflected form — min, heil), and
+      # the "P" that opens the Old German present participles
+      # (P_POS_MASC_PL_NOM_ST gangante) — its reading is not documented.
+      REA_VALUES = {
+        "SG" => %w[number sing], "PL" => %w[number plur],
+        "NOM" => %w[case nom], "GEN" => %w[case gen], "DAT" => %w[case dat], "ACC" => %w[case acc],
+        "VOC" => %w[case voc], "ABL" => %w[case abl],
+        "MASC" => %w[gender masc], "FEM" => %w[gender fem], "NEUT" => %w[gender neut],
+        "1" => %w[person 1], "2" => %w[person 2], "3" => %w[person 3],
+        "PRES" => %w[tense pres], "PAST" => %w[tense past], "PERF" => %w[tense perf],
+        "IND" => %w[mood ind], "SUBJ" => %w[mood sub], "IMP" => %w[mood imp],
+        "ACT" => %w[voice act], "PASS" => %w[voice pass],
+        "POS" => %w[degree pos]
       }.freeze
 
       # IMP msd (goo300k) — the closed coarse tagset of the corpus root's
@@ -707,7 +734,8 @@ module Nabu
         ["form", :traces_features, %w[traces].freeze],
         ["gloss", :tla_features, %w[tla-hf].freeze],
         ["form", :coranicum_features, %w[corpus-coranicum].freeze],
-        ["features", :qac_features, %w[quranic-corpus].freeze]
+        ["features", :qac_features, %w[quranic-corpus].freeze],
+        ["inflection", :rea_features, %w[rea].freeze]
       ].freeze
 
       # Canonical order for rendering a token's decoded features as evidence
@@ -884,6 +912,16 @@ module Nabu
         morph.to_s.split(".").each_with_object({}) do |segment, out|
           facet, value = REF_VALUES[segment.strip]
           add_values(out, facet, Array(value)) if facet
+        end
+      end
+
+      # ReA inflection: "_"-joined atoms by identity off REA_VALUES; an
+      # unknown atom decodes nothing (the tag itself stays verbatim on the
+      # token).
+      def rea_features(inflection, _token = nil)
+        inflection.to_s.split("_").each_with_object({}) do |atom, out|
+          facet, value = REA_VALUES[atom.strip]
+          add_values(out, facet, [value]) if facet
         end
       end
 

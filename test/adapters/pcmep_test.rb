@@ -81,8 +81,9 @@ class PcmepTest < Minitest::Test
   def test_manual_acquisition_spec_names_the_zip_and_the_site
     spec = Nabu::Adapters::Pcmep.manual_acquisition
     assert_equal SLUG, spec.slug
-    assert_equal ["pcmep.zip"], spec.files.map(&:name)
+    assert_equal ["pcmep.zip", "M3.AlBotFantum.psd"], spec.files.map(&:name)
     assert spec.files.first.required
+    refute spec.files.last.required, "the separately supplied poem is optional — the zip alone is a full holding"
     assert_equal "https://pcmep.net/download.php", spec.upstream_url
     assert(spec.steps.any? { |step| step.include?("PCMEP_Nov2025.zip") }, "the card names the held release")
   end
@@ -112,6 +113,72 @@ class PcmepTest < Minitest::Test
     require_fixtures!
     zip = File.join(self.class.shared_workdir(fixtures), "pcmep.zip")
     assert_nil Nabu::Adapters::Pcmep.zip_complaint(zip)
+  end
+
+  def test_the_loose_poem_sniff_refuses_a_file_without_penn_tree_ids
+    Dir.mktmpdir do |dir|
+      page = File.join(dir, "M3.AlBotFantum.psd")
+      File.write(page, "<html>Please log in</html>")
+      assert_match(/no Penn tree IDs/, Nabu::Adapters::Pcmep.psd_complaint(page))
+    end
+  end
+
+  def test_the_loose_poem_sniff_accepts_a_real_member
+    require_fixtures!
+    assert_nil Nabu::Adapters::Pcmep.psd_complaint(File.join(fixtures, "M1a.TheGrave.psd"))
+  end
+
+  # --- the separately supplied poem: a loose <band>.<code>.psd beside the zip --
+
+  def test_a_loose_member_beside_the_zip_adds_one_document
+    require_fixtures!
+    Dir.mktmpdir do |dir|
+      self.class.zip_members(dir, fixtures, MEMBERS.to_h { |m| [m, m] })
+      assert_equal 2, adapter.discover(dir).count, "the zip alone"
+      FileUtils.cp(File.join(fixtures, "M1b.HarrowHell.psd"), dir)
+      refs = adapter.discover(dir).to_a
+      assert_equal [ASSUMP, "urn:nabu:pcmep:HarrowHell", GRAVE], refs.map(&:id), "zip + loose, sorted by code"
+      loose = refs.find { |r| r.id.end_with?("HarrowHell") }
+      assert_equal File.join(dir, "M1b.HarrowHell.psd"), loose.path
+      assert_equal "M1b", loose.metadata.fetch("period")
+      document = adapter.parse(loose)
+      assert_equal(%w[20.229.129 20.230.130 20.232.131 20.236.132],
+                   document.passages.map { |p| p.urn.split(":").last })
+      assert_equal "M1b.HarrowHell.psd", document.metadata.fetch("file")
+      assert_equal [{ "text" => "CONTINUE HERE", "before" => "20.232.131" }], document.metadata.fetch("annotator_notes")
+      assert_equal 0, adapter.discovery_skips(dir).skipped_by_rule
+    end
+  end
+
+  def test_the_zips_copy_wins_over_a_loose_member_of_the_same_text
+    require_fixtures!
+    Dir.mktmpdir do |dir|
+      self.class.zip_members(dir, fixtures, MEMBERS.to_h { |m| [m, m] })
+      FileUtils.cp(File.join(fixtures, "M1a.TheGrave.psd"), File.join(dir, "M2a.TheGrave.psd"))
+      refs = adapter.discover(dir).to_a
+      assert_equal [ASSUMP, GRAVE], refs.map(&:id), "no duplicate document"
+      assert_equal File.join(dir, "pcmep.zip"), refs.find { |r| r.id == GRAVE }.path, "the zip's copy wins"
+      skips = adapter.discovery_skips(dir)
+      assert_equal 1, skips.skipped_by_rule
+      assert(skips.notes.any? { |n| n.include?("M2a.TheGrave.psd") && n.include?("zip") })
+    end
+  end
+
+  def test_a_loose_poem_dropped_after_the_zip_is_held_is_ingested_beside_it
+    require_fixtures!
+    Dir.mktmpdir do |root|
+      workdir = File.join(root, "canonical", SLUG)
+      drop = File.join(root, "incoming", SLUG)
+      FileUtils.mkdir_p([workdir, drop])
+      self.class.zip_members(drop, fixtures, MEMBERS.to_h { |m| [m, m] })
+      adapter.fetch(workdir)
+      FileUtils.cp(File.join(fixtures, "M1b.HarrowHell.psd"), File.join(drop, "M3.AlBotFantum.psd"))
+      report = adapter.fetch(workdir)
+      assert_nil report.notes, "the newly offered poem is ingested, not reported up to date"
+      assert File.file?(File.join(workdir, "pcmep.zip")), "the held zip stays"
+      assert File.file?(File.join(workdir, "M3.AlBotFantum.psd"))
+      assert_includes adapter.discover(workdir).map(&:id), "urn:nabu:pcmep:AlBotFantum"
+    end
   end
 
   def test_the_pre_acquisition_workdir_discovers_nothing

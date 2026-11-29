@@ -1,0 +1,23 @@
+wulfila:   # 02-sources row 471
+  adapter: Nabu::Adapters::Wulfila
+  adopted: "2026-11-29"
+  axes: [germanic, biblical]   # biblical: a Gothic witness of the nt alignment hub
+  wired: true    # first sync 2026-11-29: 21 documents / 4,340 passages, 0 errored,
+                 # 6 skipped by rule, 0 unrecognized — exactly the dry parse.
+  # Project Wulfila (Tom De Herdt, University of Antwerp) — the Gothic Bible and
+  # minor fragments after Streitberg's Die gotische Bibel (2nd ed. 1919), TEI P5,
+  # every word lemmatized, part-of-speech tagged and inflected (tokens.xml /
+  # lemmas.xml / grammar.xml joined onto the edition by token id). One document
+  # per book (21: the Gospels, the Pauline epistles, Nehemiah, the Skeireins,
+  # the deed signatures, the Calendar), one passage per READING — Streitberg
+  # prints every witness in extenso, so a two-witness verse is two passages
+  # (<chapter>.<verse> and <chapter>.<verse>.<siglum>). Text = the project's own
+  # plain-text rendering with Streitberg's signs (verified against gotica.txt,
+  # all 4,340 lines). SIBLING EDITION of the held PROIEL Gothic treebank
+  # (urn:nabu:proiel:gothic-nt) — two editions, never a dedupe; both witness the
+  # nt alignment hub. Licence (wulfila.be/project/copyright): the text public
+  # domain, the annotations free for non-commercial use with credit → nc.
+  # Streitberg's partial 1910 dictionary.xml stays a recorded residue (adapter
+  # class notes). ONE zip, sha256-pinned; upstream says the data files are
+  # subject to change → a re-pin is an owner decision → manual.
+  sync_policy: manual

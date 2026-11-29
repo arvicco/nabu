@@ -396,6 +396,40 @@ nt:
         3JOHN: urn:nabu:etcbc-syrnt:3john
         JUDE: urn:nabu:etcbc-syrnt:jude
         REV: urn:nabu:etcbc-syrnt:rev
+    # Project Wulfila (class nc) — the Gothic Bible after Streitberg 1919, a
+    # SIBLING EDITION of the PROIEL gothic-nt treebank above (two editions,
+    # never a dedupe, conventions §3): every witness in extenso and
+    # Streitberg's editorial signs. Per-book documents minted from upstream's
+    # own book abbreviations downcased; the 17 NT books the edition holds
+    # (the Gospels and the Pauline epistles — Hebrews and the catholic
+    # epistles are not extant in Gothic). A verse's FIRST reading cites
+    # <chapter>.<verse>; a second witness's reading carries its siglum
+    # (2cor:1.9.b → "2COR 1.9.B") and never false-aligns; the incipit and
+    # explicit tails align with nothing. Versification: Streitberg follows
+    # the Greek grid (Mark 9.1, John 11.57, 2 Corinthians 1.24 as the held
+    # witnesses cite them). Nehemiah carries no ot work token (the §10
+    # Esdras divergence) and stays per-witness. "Not synced" until the first
+    # `nabu sync wulfila`.
+    - label: Wulfila (Gothic, Streitberg)
+      extractor: cts-verse
+      documents:
+        MATT: urn:nabu:wulfila:mt
+        MARK: urn:nabu:wulfila:mk
+        LUKE: urn:nabu:wulfila:lk
+        JOHN: urn:nabu:wulfila:jn
+        ROM: urn:nabu:wulfila:rom
+        1COR: urn:nabu:wulfila:1cor
+        2COR: urn:nabu:wulfila:2cor
+        GAL: urn:nabu:wulfila:gal
+        EPH: urn:nabu:wulfila:eph
+        PHIL: urn:nabu:wulfila:php
+        COL: urn:nabu:wulfila:col
+        1THESS: urn:nabu:wulfila:1thess
+        2THESS: urn:nabu:wulfila:2thess
+        1TIM: urn:nabu:wulfila:1tim
+        2TIM: urn:nabu:wulfila:2tim
+        TIT: urn:nabu:wulfila:tit
+        PHILEM: urn:nabu:wulfila:phm
     # CNTR (Center for New Testament Restoration, CC BY-SA 4.0 → attribution) —
     # the early WITNESSES themselves, one document per manuscript (MES
     # transcriptions): 130 class-1 continuous-text papyri and majuscules in

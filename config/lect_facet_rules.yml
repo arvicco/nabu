@@ -422,6 +422,34 @@ rules:
       "M2b": "enm:m2"
       "M3": "enm:m3"
 
+  # The PCEEC2 letters: every tree's LETTER record names its Helsinki period
+  # (docs/metadata.html: M4 1420–1500, E1 1500–1569, E2 1570–1639, E3
+  # 1640–1710; corpus_stats.html adds M3 1350–1419) — the facet "period"
+  # on every letter, and the Helsinki sub-periods ARE the enm stage grid
+  # (enm's own note). The adapter sets the language by the same label (M3/M4
+  # → enm, E1–E3 → en), so the rule is split by anchor. Tier certain: the
+  # corpus's own label transcribed. M3 letters run 1410–1429 in the release
+  # (the corpus's M3/M4 seam differs from the enm:m3 band's 1420 by a
+  # decade); the label, not the date, is the claim. All E letters fall
+  # 1500–1681, inside en:early's 1500–1700.
+  - id: pceec2-period-enm
+    tier: certain
+    sources: [pceec2]
+    code: enm
+    facet: period
+    map:
+      "M3": "enm:m3"
+      "M4": "enm:m4"
+  - id: pceec2-period-en
+    tier: certain
+    sources: [pceec2]
+    code: en
+    facet: period
+    map:
+      "E1": "en:early"
+      "E2": "en:early"
+      "E3": "en:early"
+
   # ── D59-b (2026-08-06): the eBL Standard Babylonian register — the
   # registry's own note ("the literary register of first-millennium
   # scholarship") made a rule. kind: compose refines EXISTING stage rows

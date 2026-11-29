@@ -1,0 +1,15 @@
+sources:
+  pceec2:
+    # kind machine-postured — the pceec2 fold in kind_map.yml over the letter record's
+    # recipient classification (every document is a letter).
+    # lect machine-postured — the pceec2-period-enm / pceec2-period-en rules in
+    # lect_facet_rules.yml (M3 → enm:m3, M4 → enm:m4, E1–E3 → en:early).
+    dating: {posture: dated, note: "all 4,969 letters: the letter record's date (METADATA
+        LETTER field 3) — 4,432 precise years, 321 conjectural ('1569?'), 141 decades
+        ('1510S' = 1510–1519), 75 uncertain decades ('1530S?') — as the :structured envelope,
+        the raw value kept; the writer's and recipient's birth years and ages ride verbatim
+        beside it"}
+    places: {posture: unplaced, note: "neither the letter records, the parameter codes nor the
+        associated information file name a place of writing or of receipt"}
+    script: {posture: implied, note: "Latin-script English as the editions print it; the
+        Helsinki codes for thorn and yogh (+t, +g) decoded to þ and ȝ"}

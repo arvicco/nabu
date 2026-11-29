@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mimDoc id="F1E">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Heimskringla</title>
+        <respStmt>
+          <resp lang="is">Söfnun og úrvinnsla texta</resp>
+          <resp lang="en">Collection and processing of text</resp>
+          <name lang="is">Stofnun Árna Magnússonar í íslenskum fræðum</name>
+          <name lang="en">The Arni Magnusson Institute for Icelandic Studies</name>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+        <para lang="is">Textar úr fornsögum</para>
+        <para lang="en">Texts from the Icelandic Sagas</para>
+      </editionStmt>
+      <publicationStmt>
+        <distributor lang="is">Stofnun Árna Magnússonar í íslenskum fræðum</distributor>
+        <distributor lang="en">The Arni Magnusson Institute for Icelandic Studies</distributor>
+        <address>
+          <addrLine xml:lang="is">Árnagarður við Suðurgötu, 107 Reykjavík, Íslandi</addrLine>
+          <addrLine xml:lang="is">Sími: +354 525 4010</addrLine>
+          <addrLine xml:lang="en">Árnagarður Suðurgata, 107 Reykjavik, Iceland</addrLine>
+          <addrLine xml:lang="en">Tel.: +354 525 4010</addrLine>
+          <addrLine>
+            <email>arnastofnun@hi.is</email>
+          </addrLine>
+        </address>
+        <idno type="mim">F1E</idno>
+        <availability>
+          <para lang="is">Þessi texti er til notkunar í málrannsóknum og máltækniverkefnum um allan heim með CC BY 3.0 leyfi</para>
+          <para lang="en">This text is available for use in language research and language technology projects world wide with the CC BY 3.0 license</para>
+        </availability>
+        <date value="2018-02-28">2018-02-28</date>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <title>Heimskringla</title>
+            <author>Snorri Sturluson</author>
+          </analytic>
+          <monogr>
+           <title>Heimskringla</title>
+            <editor>Bergljót Kristjánsdóttir</editor>
+            <editor>Bragi Halldórsson</editor>
+            <editor>Jón Torfason</editor>
+            <editor>Örnólfur Thorsson</editor>
+            <imprint>
+              <publisher>Mál og menning</publisher>
+              <pubPlace>Reykjavík</pubPlace>
+              <date value="1991">1991</date>
+            </imprint>
+          </monogr>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <para>Sjá lýsingu á verkefninu í sagHdr.xml.</para>
+        <para>See description of project in sagHdr.xml.</para>
+      </projectDesc>
+      <tagsDecl>
+        <tagUsage gi="div1" occurs="18"/>
+        <tagUsage gi="div2" occurs="838"/>
+        <tagUsage gi="p" occurs="4610"/>
+        <tagUsage gi="s" occurs="14055"/>
+        <tagUsage gi="w" occurs="231502"/>
+        <tagUsage gi="c" occurs="21974"/>
+      </tagsDecl>
+    </encodingDesc>
+    <profileDesc>
+      <textClass default="NO"/>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div1 type="part" n="Prologus (Jöfraskinna)">
+        <div2 type="chapter" n="1">
+          <p n="1">
+            <s n="1">
+              <w lemma="í" type="aþ">Í</w>
+              <w lemma="bók" type="nveþ">bók</w>
+              <w lemma="þessi" type="fahfo">þessi</w>
+              <w lemma="láta" type="sfg1eþ">lét</w>
+              <w lemma="eg" type="fp1en">eg</w>
+              <w lemma="rita" type="sng">rita</w>
+              <w lemma="forn" type="lvfosf">fornar</w>
+              <w lemma="frásögn" type="nvfo">frásagnir</w>
+              <w lemma="um" type="ao">um</w>
+              <w lemma="höfðingi" type="nkeo">höfðingja</w>
+              <w lemma="þá" type="aa">þá</w>
+              <w lemma="vera" type="sfg3en">er</w>
+              <w lemma="ríki" type="nhen">ríki</w>
+              <w lemma="hafa" type="sng">hafa</w>
+              <w lemma="hafa" type="ssg">haft</w>
+              <w lemma="á" type="aþ">á</w>
+              <w lemma="Norðurlönd" type="nhfþ-s">Norðurlöndum</w>
+              <w lemma="og" type="c">og</w>
+              <w lemma="á" type="aþ">á</w>
+              <w lemma="danskur" type="lveosf">danska</w>
+              <w lemma="tunga" type="nveo">tungu</w>
+              <w lemma="hafa" type="sng">hafa</w>
+              <w lemma="mæla" type="ssg">mælt</w>
+              <c type="punctuation">,</c>
+              <w lemma="svo" type="aa">svo</w>
+              <w lemma="sem" type="c">sem</w>
+              <w lemma="eg" type="fp1en">eg</w>
+              <w lemma="hafa" type="sfg1en">hefi</w>
+              <w lemma="heyra" type="ssg">heyrt</w>
+              <w lemma="fróður" type="lkfosf">fróða</w>
+              <w lemma="maður" type="nkfo">menn</w>
+              <w lemma="segja" type="sng">segja</w>
+              <c type="punctuation">,</c>
+              <w lemma="svo" type="aa">svo</w>
+              <w lemma="og" type="c">og</w>
+              <w lemma="nokkur" type="fovfo">nokkurar</w>
+              <w lemma="kynkvísl" type="nvfo">kynkvíslir</w>
+              <w lemma="hann" type="fpkfe">þeirra</w>
+              <w lemma="eftir" type="aþ">eftir</w>
+              <w lemma="sá" type="faheþ">því</w>
+              <w lemma="sem" type="ct">sem</w>
+              <w lemma="ég" type="fp1eþ">mér</w>
+              <w lemma="hafa" type="sfg3en">hefir</w>
+              <w lemma="kenna" type="ssg">kennt</w>
+              <w lemma="ver" type="nheog">verið</w>
+              <c type="punctuation">.</c>
+            </s>
+            </p>
+          </div2>
+        </div1>
+      <div1 type="part" n="Prologus (Frísbók)">
+        <div2 type="chapter" n="1">
+          <p n="1">
+            <s n="1">
+              <w lemma="á" type="aþ">Á</w>
+              <w lemma="bók" type="nveþ">bók</w>
+              <w lemma="þessi" type="fahfo">þessi</w>
+              <w lemma="láta" type="sfg1eþ">lét</w>
+              <w lemma="eg" type="fp1en">eg</w>
+              <w lemma="rita" type="sng">rita</w>
+              <w lemma="forn" type="lvfosf">fornar</w>
+              <w lemma="frásögn" type="nvfo">frásagnir</w>
+              <w lemma="um" type="ao">um</w>
+              <w lemma="höfðingi" type="nkeo">höfðingja</w>
+              <w lemma="þá" type="aa">þá</w>
+              <w lemma="vera" type="sfg3en">er</w>
+              <w lemma="ríki" type="nhen">ríki</w>
+              <w lemma="hafa" type="sng">hafa</w>
+              <w lemma="hafa" type="ssg">haft</w>
+              <w lemma="á" type="aþ">á</w>
+              <w lemma="Norðurlönd" type="nhfþ-s">Norðurlöndum</w>
+              <w lemma="og" type="c">og</w>
+              <w lemma="á" type="aþ">á</w>
+              <w lemma="danskur" type="lveosf">danska</w>
+              <w lemma="tunga" type="nveo">tungu</w>
+              <c type="punctuation">,</c>
+              <w lemma="svo" type="aa">svo</w>
+              <w lemma="sem" type="c">sem</w>
+              <w lemma="eg" type="fp1en">eg</w>
+              <w lemma="hafa" type="sfg1en">hefi</w>
+              <w lemma="heyra" type="ssg">heyrt</w>
+              <w lemma="fróður" type="lkfosf">fróða</w>
+              <w lemma="maður" type="nkfo">menn</w>
+              <w lemma="segja" type="sng">segja</w>
+              <c type="punctuation">,</c>
+              <w lemma="svo" type="aa">svo</w>
+              <w lemma="og" type="c">og</w>
+              <w lemma="nokkur" type="fovfo">nokkurar</w>
+              <w lemma="kynslóð" type="nvfo">kynslóðir</w>
+              <w lemma="hann" type="fpkfe">þeirra</w>
+              <w lemma="eftir" type="aþ">eftir</w>
+              <w lemma="sá" type="faheþ">því</w>
+              <w lemma="sem" type="ct">sem</w>
+              <w lemma="ég" type="fp1eþ">mér</w>
+              <w lemma="hafa" type="sfg3en">hefir</w>
+              <w lemma="kenna" type="ssg">kennt</w>
+              <w lemma="vera" type="ssg">verið</w>
+              <c type="punctuation">,</c>
+              <w lemma="sumur" type="fohen">sumt</w>
+              <w lemma="það" type="fphen">það</w>
+              <w lemma="vera" type="sfg3en">er</w>
+              <w lemma="finna" type="sfm3en">finnst</w>
+              <w lemma="í" type="aþ">í</w>
+              <w lemma="langfeðgatal" type="nheþ">langfeðgatali</w>
+              <w lemma="þar" type="aa">þar</w>
+              <w lemma="er" type="c">er</w>
+              <w lemma="konungur" type="nkfn">konungar</w>
+              <w lemma="eða" type="c">eða</w>
+              <w lemma="annar" type="fokfn">aðrir</w>
+              <w lemma="stórættaður" type="lkfnsf">stórættaðir</w>
+              <w lemma="maður" type="nkfn">menn</w>
+              <w lemma="hafa" type="sfg3fn">hafa</w>
+              <w lemma="rekja" type="ssg">rakið</w>
+              <w lemma="kyn" type="nheo">kyn</w>
+              <w lemma="sinn" type="feheo">sitt</w>
+              <c type="punctuation">,</c>
+              <w lemma="en" type="c">en</w>
+              <w lemma="sumur" type="fohen">sumt</w>
+              <w lemma="vera" type="sfg3en">er</w>
+              <w lemma="rita" type="sþghen">ritað</w>
+              <w lemma="eftir" type="aþ">eftir</w>
+              <w lemma="forn" type="lvfþsf">fornum</w>
+              <w lemma="frásögn" type="nvfþ">frásögnum</w>
+              <w lemma="eða" type="c">eða</w>
+              <w lemma="kvæði" type="nhfþ">kvæðum</w>
+              <w lemma="eða" type="c">eða</w>
+              <w lemma="söguljóð" type="nhfþ">söguljóðum</w>
+              <w lemma="er" type="ct">er</w>
+              <w lemma="maður" type="nkfn">menn</w>
+              <w lemma="hafa" type="sfg3fn">hafa</w>
+              <w lemma="hafa" type="ssg">haft</w>
+              <w lemma="til" type="ae">til</w>
+              <w lemma="skemmtan" type="nvee">skemmtanar</w>
+              <w lemma="sig" type="fpkeþ">sér</w>
+              <c type="punctuation">.</c>
+            </s>
+            </p>
+          </div2>
+       </div1>
+      </body>
+  </text>
+</mimDoc>

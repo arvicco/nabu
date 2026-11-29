@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grammar
+	xmlns="http://relaxng.org/ns/structure/1.0"
+	xmlns:a="http://relaxng.org/ns/compatibility/annotations/1.0"
+	xmlns:w="http://www.wulfila.be/namespaces/legacy"
+	datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+	<a:documentation>Schema for the tokens data file.</a:documentation>
+	<!--
+	TEMP (conversion) tdh.20260813
+	Tom De Herdt
+	https://www.wulfila.be/
+	-->
+
+	<include href="common.rng">
+		<start>
+			<ref name="root"/>
+		</start>
+	</include>
+
+	<define name="root">
+		<element name="data">
+			<oneOrMore>
+				<element name="note">
+					<a:documentation>Public note. Contains mixed content, marked up with a subset of HTML and some custom elements.</a:documentation>
+					<attribute>
+						<name ns="http://www.w3.org/XML/1998/namespace">space</name>
+						<value>preserve</value>
+					</attribute>
+					<attribute name="id">
+						<data type="ID">
+							<param name="pattern">N\d+</param>
+						</data>
+					</attribute>
+					<ref name="mixed"/>
+				</element>
+			</oneOrMore>
+			<element name="link">
+				<oneOrMore>
+					<element name="lemma">
+						<attribute name="id"/>
+						<attribute name="note">
+							<data type="IDREF">
+								<param name="pattern">N\d+</param>
+							</data>
+						</attribute>
+					</element>
+				</oneOrMore>
+			</element>
+		</element>
+	</define>
+
+	<define name="list.manuscripts">
+		<a:documentation>List of witnesses, as used in the TEI edition.</a:documentation>
+		<choice>
+			<value>CA</value>
+			<a:documentation w:id="1">Codex Argenteus</a:documentation>
+
+			<value>A</value>
+			<a:documentation w:id="2">Codex Ambrosianus A</a:documentation>
+
+			<value>B</value>
+			<a:documentation w:id="3">Codex Ambrosianus B</a:documentation>
+
+			<value>C</value>
+			<a:documentation w:id="4">Codex Ambrosianus C</a:documentation>
+
+			<value>D</value>
+			<a:documentation w:id="5">Codex Ambrosianus D</a:documentation>
+
+			<value>E</value>
+			<a:documentation w:id="6">Codex Ambrosianus E</a:documentation>
+
+			<value>Car</value>
+			<a:documentation w:id="7">Codex Carolinus</a:documentation>
+
+			<value>Giss</value>
+			<a:documentation w:id="8">Codex Gissensis</a:documentation>
+
+			<value>Taur</value>
+			<a:documentation w:id="9">*Codex Taurinensis [part of A]</a:documentation>
+
+			<value>Lat5750</value>
+			<a:documentation w:id="10">Codex Vaticanus Latinus 5750</a:documentation>
+
+			<value>Naples</value>
+			<a:documentation w:id="11">Naples Deed</a:documentation>
+
+			<value>Arezzo</value>
+			<a:documentation w:id="12">Arezzo Deed</a:documentation>
+
+			<value>Speyer</value>
+			<a:documentation w:id="13">*Speyer fragment [part of CA]</a:documentation>
+		</choice>
+	</define>
+
+</grammar>

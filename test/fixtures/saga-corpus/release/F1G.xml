@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mimDoc id="F1G">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Landnámabók - Sturlubók</title>
+        <respStmt>
+          <resp lang="is">Söfnun og úrvinnsla texta</resp>
+          <resp lang="en">Collection and processing of text</resp>
+          <name lang="is">Stofnun Árna Magnússonar í íslenskum fræðum</name>
+          <name lang="en">The Arni Magnusson Institute for Icelandic Studies</name>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+        <para lang="is">Textar úr fornsögum</para>
+        <para lang="en">Texts from the Icelandic Sagas</para>
+      </editionStmt>
+      <publicationStmt>
+        <distributor lang="is">Stofnun Árna Magnússonar í íslenskum fræðum</distributor>
+        <distributor lang="en">The Arni Magnusson Institute for Icelandic Studies</distributor>
+        <address>
+          <addrLine xml:lang="is">Árnagarður við Suðurgötu, 107 Reykjavík, Íslandi</addrLine>
+          <addrLine xml:lang="is">Sími: +354 525 4010</addrLine>
+          <addrLine xml:lang="en">Árnagarður Suðurgata, 107 Reykjavik, Iceland</addrLine>
+          <addrLine xml:lang="en">Tel.: +354 525 4010</addrLine>
+          <addrLine>
+            <email>arnastofnun@hi.is</email>
+          </addrLine>
+        </address>
+        <idno type="mim">F1G</idno>
+        <availability>
+          <para lang="is">Þessi texti er til notkunar í málrannsóknum og máltækniverkefnum um allan heim með CC BY 3.0 leyfi</para>
+          <para lang="en">This text is available for use in language research and language technology projects world wide with the CC BY 3.0 license</para>
+        </availability>
+        <date value="2018-02-28">2018-02-28</date>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <title>Landnámabók - Sturlubók</title>
+          </analytic>
+          <monogr>
+           <title>Landnámabók - Sturlubók</title>
+            <editor>Jakob Benediktsson</editor>
+            <imprint>
+              <publisher>Hið íslenzka fornritafélag</publisher>
+              <pubPlace>Reykjavík</pubPlace>
+              <date value="1968">1968</date>
+            </imprint>
+          </monogr>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <para>Sjá lýsingu á verkefninu í sagHdr.xml.</para>
+        <para>See description of project in sagHdr.xml.</para>
+      </projectDesc>
+      <tagsDecl>
+        <tagUsage gi="div1" occurs="1"/>
+        <tagUsage gi="div2" occurs="400"/>
+        <tagUsage gi="p" occurs="401"/>
+        <tagUsage gi="s" occurs="2159"/>
+        <tagUsage gi="w" occurs="37120"/>
+        <tagUsage gi="c" occurs="6854"/>
+      </tagsDecl>
+    </encodingDesc>
+    <profileDesc>
+      <textClass default="NO"/>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div1 type="part" n="main">
+        <div2 type="chapter" n="123">
+          <p n="1">
+            <s n="7">
+              <w lemma="Þorsteinn" type="nken-s">Þorsteinn</w>
+              <w lemma="surtur" type="nken">surtur</w>
+              <w lemma="eiga" type="sfg3eþ">átti</w>
+              <c type="punctuation">.</c>
+            </s>
+            <s n="8">
+              <c type="punctuation">..</c>
+            </s>
+            </p>
+       </div2>
+        <div2 type="chapter" n="179_2">
+          <p n="1">
+            <s n="1">
+              <w lemma="Jörundur" type="nken-s">Jörundur</w>
+              <c type="punctuation">(</c>
+              <w lemma="háls" type="nkee">háls</w>
+              <c type="punctuation">)</c>
+              <w lemma="nema" type="sfg3eþ">nam</w>
+              <w lemma="út" type="aa">út</w>
+              <w lemma="frá" type="aþ">frá</w>
+              <w lemma="Urðarvatn" type="nheþ-s">Urðarvatni</w>
+              <w lemma="til" type="ae">til</w>
+              <w lemma="Mógilslæki" type="nvee-s">Mógilslækjar</w>
+              <w lemma="og" type="c">og</w>
+              <w lemma="búa" type="sfg3eþ">bjó</w>
+              <w lemma="á" type="aþ">á</w>
+              <w lemma="Grund" type="nveþ-s">Grund</w>
+              <w lemma="undir" type="aþ">undir</w>
+              <w lemma="Jörundarfell" type="nheþ-s">Jörundarfelli</w>
+              <c type="punctuation">;</c>
+              <w lemma="hann" type="fpkee">hans</w>
+              <w lemma="son" type="nken">son</w>
+              <w lemma="vera" type="sfg3eþ">var</w>
+              <w lemma="Már" type="nken-s">Már</w>
+              <w lemma="á" type="aþ">á</w>
+              <w lemma="Másstaðir" type="nkfþ-s">Másstöðum</w>
+              <c type="punctuation">.</c>
+            </s>
+            </p>
+       </div2>
+        </div1>
+    </body>
+  </text>
+</mimDoc>

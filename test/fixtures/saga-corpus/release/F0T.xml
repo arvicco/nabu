@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mimDoc id="F0T">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Jökuls þáttur Búasonar</title>
+        <respStmt>
+          <resp lang="is">Söfnun og úrvinnsla texta</resp>
+          <resp lang="en">Collection and processing of text</resp>
+          <name lang="is">Stofnun Árna Magnússonar í íslenskum fræðum</name>
+          <name lang="en">The Arni Magnusson Institute for Icelandic Studies</name>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+        <para lang="is">Textar úr fornsögum</para>
+        <para lang="en">Texts from the Icelandic Sagas</para>
+      </editionStmt>
+      <publicationStmt>
+        <distributor lang="is">Stofnun Árna Magnússonar í íslenskum fræðum</distributor>
+        <distributor lang="en">The Arni Magnusson Institute for Icelandic Studies</distributor>
+        <address>
+          <addrLine xml:lang="is">Árnagarður við Suðurgötu, 107 Reykjavík, Íslandi</addrLine>
+          <addrLine xml:lang="is">Sími: +354 525 4010</addrLine>
+          <addrLine xml:lang="en">Árnagarður Suðurgata, 107 Reykjavik, Iceland</addrLine>
+          <addrLine xml:lang="en">Tel.: +354 525 4010</addrLine>
+          <addrLine>
+            <email>arnastofnun@hi.is</email>
+          </addrLine>
+        </address>
+        <idno type="mim">F0T</idno>
+        <availability>
+          <para lang="is">Þessi texti er til notkunar í málrannsóknum og máltækniverkefnum um allan heim með CC BY 3.0 leyfi</para>
+          <para lang="en">This text is available for use in language research and language technology projects world wide with the CC BY 3.0 license</para>
+        </availability>
+        <date value="2018-02-28">2018-02-28</date>
+      </publicationStmt>
+      <sourceDesc>
+        <biblStruct>
+          <analytic>
+            <title>Jökuls þáttur Búasonar</title>
+          </analytic>
+          <monogr>
+           <title>Íslendingasögur II</title>
+            <editor>Bragi Halldórsson</editor>
+            <editor>Jón Torfason</editor>
+            <editor>Sverrir Tómasson</editor>
+            <editor>Örnólfur Thorsson</editor>
+            <imprint>
+              <publisher>Svart á hvítu</publisher>
+              <pubPlace>Reykjavík</pubPlace>
+              <date value="1986">1986</date>
+            </imprint>
+          </monogr>
+        </biblStruct>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <para>Sjá lýsingu á verkefninu í sagHdr.xml.</para>
+        <para>See description of project in sagHdr.xml.</para>
+      </projectDesc>
+      <tagsDecl>
+        <tagUsage gi="div1" occurs="1"/>
+        <tagUsage gi="div2" occurs="3"/>
+        <tagUsage gi="p" occurs="95"/>
+        <tagUsage gi="s" occurs="259"/>
+        <tagUsage gi="w" occurs="3442"/>
+        <tagUsage gi="c" occurs="504"/>
+      </tagsDecl>
+    </encodingDesc>
+    <profileDesc>
+      <textClass default="NO"/>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div1 type="part" n="main">
+        <div2 type="chapter" n="1">
+          <p n="1">
+            <s n="1">
+              <w lemma="Jökull" type="nkeþ-s">Jökli</w>
+              <w lemma="þykja" type="sfg3eþ">þótti</w>
+              <w lemma="nú" type="aa">nú</w>
+              <w lemma="illur" type="lhensf">illt</w>
+              <w lemma="verk" type="nhen">verk</w>
+              <w lemma="sinn" type="fehen">sitt</w>
+              <c type="punctuation">,</c>
+              <w lemma="ríða" type="sfg3eþ">reið</w>
+              <w lemma="það" type="fpheþ">því</w>
+              <w lemma="þegar" type="aa">þegar</w>
+              <w lemma="í" type="aa">í</w>
+              <w lemma="burt" type="aa">burt</w>
+              <w lemma="og" type="c">og</w>
+              <w lemma="til" type="ae">til</w>
+              <w lemma="skip" type="nhee">skips</w>
+              <w lemma="er" type="ct">er</w>
+              <w lemma="þá" type="aa">þá</w>
+              <w lemma="vera" type="sfg3eþ">var</w>
+              <w lemma="á" type="aþ">á</w>
+              <w lemma="Eyrarbakki" type="nkeþ-s">Eyrarbakka</w>
+              <w lemma="og" type="c">og</w>
+              <w lemma="sigla" type="sfg3eþ">sigldi</w>
+              <w lemma="með" type="aþ">með</w>
+              <w lemma="Úlfur" type="nkeþ-s">Úlfi</w>
+              <w lemma="stýrimaður" type="nkeþ">stýrimanni</w>
+              <c type="punctuation">.</c>
+            </s>
+            <s n="2">
+              <w lemma="gefa" type="sfg3eþ">Gaf</w>
+              <w lemma="hann" type="fpkfþ">þeim</w>
+              <w lemma="lítt" type="aa">lítt</w>
+              <w lemma="byr" type="nkfo">byri</w>
+              <w lemma="og" type="c">og</w>
+              <w lemma="reka" type="sfg3eþ">rak</w>
+              <w lemma="á" type="aa">á</w>
+              <w lemma="fyrir" type="aþ">fyrir</w>
+              <w lemma="hann" type="fpkfþ">þeim</w>
+              <w lemma="myrkur" type="nheo">myrkur</w>
+              <w lemma="og" type="c">og</w>
+              <w lemma="hafvilla" type="nvfo">hafvillur</w>
+              <w lemma="svo" type="aa">svo</w>
+              <w lemma="hann" type="fpkfn">þeir</w>
+              <w lemma="vera" type="sfg3fþ">voru</w>
+              <w lemma="úti" type="aa">úti</w>
+              <w lemma="allur" type="foheo">allt</w>
+              <w lemma="sumar" type="nheog">sumarið</w>
+              <c type="punctuation">.</c>
+            </s>
+            </p>
+          <p n="3">
+            <s n="1">
+              <c type="punctuation">«</c>
+              <w lemma="nei" type="au">Nei</w>
+              <c type="punctuation">,</c>
+              <c type="punctuation">»</c>
+              <w lemma="segja" type="sfg3en">segir</w>
+              <w lemma="Úlfur" type="nken-s">Úlfur</w>
+              <c type="punctuation">,</c>
+              <c type="punctuation">«</c>
+              <w lemma="það" type="fphen">það</w>
+              <w lemma="duga" type="sfg3en">dugir</w>
+              <w lemma="ekki" type="aa">ekki</w>
+              <c type="punctuation">.</c>
+            </s>
+            </p>
+          </div2>
+        </div1>
+    </body>
+  </text>
+</mimDoc>

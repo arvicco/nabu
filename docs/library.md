@@ -2839,3 +2839,37 @@ Exodus, Cynewulf, the Exeter Book and the Battle of Brunanburh
 (14 / 6,333). Every sentence is hand-parsed; the corpus's ASCII letter
 codes are decoded to þ, ð and æ. Held for private research under the
 Oxford Text Archive's Academic Use terms (no redistribution).
+
+**`wulfila`** — Project Wulfila's Gothic Bible after Streitberg's
+edition: the Gospels and the Pauline epistles of Wulfila's
+fourth-century translation, with the Nehemiah fragment, the Skeireins,
+the Naples and Arezzo deed signatures and the Gothic Calendar
+(21 books / 4,340 readings; 67,406 words). Every witness is given in
+full, so a verse preserved in two manuscripts is two passages; every
+word is lemmatized and analysed. A sibling edition of the Gothic
+treebank in `proiel`, and a witness of the New Testament alignment.
+Text public domain; annotations free for non-commercial use (nc).
+
+**`saga-corpus`** — the Saga Corpus of the Árni Magnússon Institute:
+the family sagas and þættir (Njáls, Egils, Grettis, Laxdæla,
+Eyrbyggja …), Sturlunga saga, Snorri's Heimskringla and Landnámabók,
+1.5 million words in 49 texts, every word tagged and lemmatized
+(49 / 101,308). The spelling is normalized to Modern Icelandic — a
+reading edition, not a diplomatic one. CC BY 4.0.
+
+**`ipchg`** — the Indiana Parsed Corpus of Historical High German: one
+prose text per region per half-century from 1050 to 1950 — prayers,
+sermons, law books and chronicles, prose romances, Reformation
+pamphlets, then philosophy, science and drama — 145 texts, every
+sentence a Penn-style constituency tree (145 / 59,229). The only
+syntactically parsed corpus of German across its whole history; the
+word forms come from the reference corpora also held here (`rem`,
+`ref`, `dta`). Share-alike with attribution.
+
+**`pceec2`** — the Parsed Corpus of Early English Correspondence,
+second edition: 4,969 letters of 1410–1681 from 84 collections — the
+Pastons, Celys, Stonors and Plumptons, Thomas More, Henry VIII, the
+Bacons, Dorothy Osborne, Pepys — 2.16 million words, every sentence
+parsed and every word lemmatized (4,969 / 105,382). Each letter carries
+its writer and recipient, their relationship, and its date.
+CC BY-NC-SA 4.0 (nc).

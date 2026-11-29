@@ -35,6 +35,11 @@ module Nabu
     #   same tokens also carry upstream's Berean interlinear "gloss" — a
     #   CONTEXTUAL rendering ("of [the] genealogy") — and the Cherith
     #   "mandarin"; one key per source, so the lexical English is the row.
+    # - rea "gloss": the Modern German meaning of the word (upstream
+    #   "translation", from Splett's Althochdeutsches Wörterbuch and the
+    #   texts' glossaries) — lexical ("Herr", "der, die, das", "rufen"),
+    #   on every lemmatized word: 187 of the fixture's 187 lemma-bearing
+    #   tokens; alternatives ride verbatim ("aufteilen, einteilen¦verteilen").
     #
     # Deliberately NOT rows:
     # - tla-hf "gloss" is GRAMMATICAL (Leipzig labels, 259 distinct values
@@ -59,7 +64,8 @@ module Nabu
         "achemenet" => Field.new(key: "eng", language: "en"),
         "tlhdig" => Field.new(key: "gloss", language: "de"),
         "ceipom" => Field.new(key: "meaning", language: "en"),
-        "macula-greek" => Field.new(key: "english", language: "en")
+        "macula-greek" => Field.new(key: "english", language: "en"),
+        "rea" => Field.new(key: "gloss", language: "de")
       }.freeze
 
       module_function

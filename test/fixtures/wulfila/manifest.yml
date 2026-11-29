@@ -1,0 +1,33 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Members of the pinned Project Wulfila data.zip ("version 2026-09-03",
+# 1,521,726 bytes, sha256
+# 1f6498c8f4e31d984543d4e48e9a448f77f531c823cf98aa6618708428074f73), cut on
+# 2026-11-29. A raw GET of the url returns the whole zip, not the member, so
+# every entry is whole: false — fetched for URL-liveness only, never
+# byte-compared.
+source: wulfila
+adapter_test:
+retrieved: '2026-11-29'
+files:
+- path: release/edition.xml
+  url: https://www.wulfila.be/gothic/text/data.zip
+  whole: false
+  trim: zip member edition.xml — the teiHeader without encodingDesc and revisionDesc, no front, and 14 of the 4,340 readings in nine of the 21 books (the README lists them)
+- path: release/tokens.xml
+  url: https://www.wulfila.be/gothic/text/data.zip
+  whole: false
+  trim: zip member tokens.xml — only the 14 kept readings' segments (102 tokens), every kept element unchanged
+- path: release/lemmas.xml
+  url: https://www.wulfila.be/gothic/text/data.zip
+  whole: false
+  trim: zip member lemmas.xml — only the 79 lemma records the kept tokens cite, their note/meta children dropped
+- path: release/grammar.xml
+  url: https://www.wulfila.be/gothic/text/data.zip
+  whole: false
+  trim: zip member grammar.xml — only the part-of-speech classes, inflection classes and tags the kept lemmas and tokens cite; comments dropped
+- path: release/schema/notes.rng
+  url: https://www.wulfila.be/gothic/text/data.zip
+  whole: false
+  trim: zip member schema/notes.rng — a specimen of the schema grain the adapter skips by rule; line endings LF and trailing whitespace stripped (upstream CRLF)
