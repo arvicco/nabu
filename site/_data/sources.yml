@@ -1149,7 +1149,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 869 documents / 273,826 passages
-    canonical_display: 1.5 GB
+    canonical_display: 1.6 GB
   e84000:
     name: 84000 — Translating the Words of the Buddha (English Kangyur translations)
     license_class: nc
@@ -5159,6 +5159,6 @@ shelves:
     passages_display: '15,130'
     size_display: 1,490 / 15,130
 disk:
-  canonical_display: 179 GB
+  canonical_display: 180 GB
   derived_display: 210 GB
   starter_display: 693 MB
