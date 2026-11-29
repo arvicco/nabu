@@ -77,6 +77,9 @@ module Nabu
       Card = Data.define(:id, :kind, :scope, :pid, :state, :recorded_state, :started_at, :heartbeat_at,
                          :finished_at, :log, :price_seconds, :price_note, :started_by, :exit_status, :result,
                          :heartbeat_every, :queued_at, :queued_by, :path) do
+        # The queue fields default to nil: a card that never queued.
+        def initialize(queued_at: nil, queued_by: nil, **fields) = super
+
         def live? = LIVE_STATES.include?(state)
         def queued? = state == "queued"
 
