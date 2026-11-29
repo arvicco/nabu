@@ -1,0 +1,34 @@
+e-rara:   # 02-sources row 460
+  adapter: Nabu::Adapters::ERara
+  adopted: "2026-11-29"
+  axes: [classical, romance]  # the noscemus precedent: the early-modern Latin of the Swiss and
+                              # German presses (26,244 Latin-only rows of the list), with Greek
+                              # editions beside it (1,084 rows name grc)
+  wired: false   # until the first real sync is verified: drop e-rara's list as
+                 # incoming/e-rara/pre-latin-greek-1800.csv, then bin/nabu enable e-rara;
+                 # bin/nabu sync e-rara. Slice 1 = the works lane (the 647
+                 # multivolumework/journal METS, ~15 KB each) then ~350 titles — the Greek-
+                 # bearing rows first (1,084 of the list), incunabula and early prints
+                 # before later ones — at 2 requests/second, ~20-25 min. EXPECT the
+                 # census sample's shape: ~83 % of titles held (text + record), the rest
+                 # ledgered no-text; one passage per text-bearing page (~210 per title);
+                 # 0 errored; discovery_skips counting 6,861 cartographic + 51
+                 # illustration_document + 647 work rows by rule. Eyeball nabu show on 5
+                 # random pages; probe nabu search with a Latin word from one; then flip.
+  sync_policy: manual
+  index_policy: deferred   # paced-crawl citizen: titles load per slice, the index runs once per wave (index refresh)
+  # e-rara.ch — digitized rare books from Swiss libraries (ETH Library Zurich,
+  # Visual Library): the pre-1800 Latin/Greek titles of e-rara's mailed title
+  # list (29,444 rows: book 21,861 · cartographic 6,861 · multivolumework 645 ·
+  # illustration_document 51 · notated_music 17 · fulltome 7 · journal 2),
+  # a ManualDrop file (docs/manual/e-rara.md). Per title the OAI-PMH MODS
+  # record + the per-title plain text (2 requests); a multi-volume work or
+  # journal expands to its volumes through its METS (works lane). Document =
+  # title/volume, passage = one text-bearing page (cited by its ordinal among
+  # them — the text states no page numbers). Resumable paced crawl at 2
+  # requests/second (.e-rara-crawl.json / .e-rara-works.json: no-text /
+  # letterless / no-record / no-volumes / denied / timeout-stuck; 429/503 are
+  # the clean stop). Uncorrected OCR: text_nature machine-ocr on every document.
+  # LICENSE: harvest by e-rara's grant for a non-commercial research library →
+  # research_private; the per-title rights statement (PDM 1.0 on 195 of 196
+  # sampled titles, CC BY-SA 4.0 on one) rides metadata rights.
