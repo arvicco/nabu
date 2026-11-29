@@ -1,0 +1,45 @@
+10870	default_ns	edition	riúuuo
+10872	default_ns	edition	chundare
+10873	default_ns	edition	michilis
+10875	default_ns	text	riúuuo
+10876	default_ns	text	chundare
+10878	default_ns	text	michilis
+10879	default_ns	text	râtis
+10995	default_ns	lang	goh
+10999	default_ns	lang	goh
+11001	default_ns	lang	goh
+11002	default_ns	lang	goh
+11004	default_ns	lemma	riuwa
+11006	default_ns	lemma	kundari
+11008	default_ns	lemma	mihhil
+11009	default_ns	lemma	rat
+11011	default_ns	posLemma	NA
+11013	default_ns	posLemma	NA
+11015	default_ns	posLemma	ADJ
+11016	default_ns	posLemma	NA
+11018	default_ns	pos	NA
+11020	default_ns	pos	NA
+11022	default_ns	pos	ADJ?
+11024	default_ns	pos	NA
+11025	default_ns	inflectionClassLemma	N_FEM
+11027	default_ns	inflectionClassLemma	JA_MASC
+11029	default_ns	inflectionClassLemma	A,O
+11031	default_ns	inflectionClassLemma	A,I_MASC
+11032	default_ns	inflectionClass	N_FEM
+11034	default_ns	inflectionClass	JA_MASC
+11035	default_ns	inflectionClass	A
+11036	default_ns	inflectionClass	A_MASC
+11037	default_ns	document	Psalter
+11039	default_ns	chapter	33
+11040	default_ns	verse	n/a
+11042	default_ns	translation	Reue, Buße
+11043	default_ns	translation	Zeuge, Anzeiger
+11044	default_ns	translation	groß(artig), bedeutend
+11046	default_ns	translation	Rat(schlag), Plan
+11047	default_ns	inflection	SG_DAT
+11048	default_ns	inflection	SG_NOM
+11049	default_ns	inflection	POS_MASC_SG_GEN_ST
+11051	default_ns	inflection	SG_GEN
+11052	default_ns	line	12
+11053	default_ns	line	23
+11060	default_ns	page	105

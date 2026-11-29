@@ -1,0 +1,246 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Four relANNIS corpora of the Referenzkorpus Altdeutsch 1.2 download
+# (LAUDATIO corpus 53, sha256 06b926e3e5c9220bbfa34f52e2a4dd3665423d4f96884c056108aafe0666ebb8),
+# members of its inner zip relannis/DDD-AD_1.2-relannis_1-2.zip, cut on
+# 2026-11-29 to the documents named per corpus (every table filtered to
+# those documents' rows, upstream ids kept). A raw GET of the url returns
+# the whole download, so every entry is whole: false — fetched for
+# URL-liveness only, never byte-compared.
+source: rea
+adapter_test:
+retrieved: '2026-11-29'
+files:
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/corpus.properties
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/corpus.properties, kept byte-for-byte
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/document_browser.json
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/document_browser.json, kept byte-for-byte
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/edition.config
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/edition.config, kept byte-for-byte
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/edition.css
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/edition.css, kept byte-for-byte
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/full.config
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/full.config, kept byte-for-byte
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/full.css
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/ExtData/full.css, kept byte-for-byte
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/annis.version
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/annis.version, kept byte-for-byte
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/component.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/component.annis cut to the rows of AnfP_53, AnfP_3, MI_Muenzinschrift
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/corpus.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/corpus.annis cut to the rows of AnfP_53, AnfP_3, MI_Muenzinschrift
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/corpus_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/corpus_annotation.annis cut to the rows of AnfP_53, AnfP_3, MI_Muenzinschrift
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/edge_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/edge_annotation.annis cut to the rows of AnfP_53, AnfP_3, MI_Muenzinschrift
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/node.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/node.annis cut to the rows of AnfP_53, AnfP_3, MI_Muenzinschrift
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/node_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/node_annotation.annis cut to the rows of AnfP_53, AnfP_3, MI_Muenzinschrift
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/rank.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/rank.annis cut to the rows of AnfP_53, AnfP_3, MI_Muenzinschrift
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/resolver_vis_map.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/resolver_vis_map.annis, kept byte-for-byte
+- path: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/text.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Kleinere_Altsächsische_Denkmäler/text.annis cut to the rows of AnfP_53, AnfP_3, MI_Muenzinschrift
+- path: corpora/DDD-AD-Murbacher_Hymnen/ExtData/corpus.properties
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen/ExtData/corpus.properties, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen/ExtData/document_browser.json
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen/ExtData/document_browser.json, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen/ExtData/edition.config
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen/ExtData/edition.config, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen/ExtData/edition.css
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen/ExtData/edition.css, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen/ExtData/full.config
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen/ExtData/full.config, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen/ExtData/full.css
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen/ExtData/full.css, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen/annis.version
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen/annis.version, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen/component.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen/component.annis cut to the rows of MH_Murb.H.XI
+- path: corpora/DDD-AD-Murbacher_Hymnen/corpus.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen/corpus.annis cut to the rows of MH_Murb.H.XI
+- path: corpora/DDD-AD-Murbacher_Hymnen/corpus_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen/corpus_annotation.annis cut to the rows of MH_Murb.H.XI
+- path: corpora/DDD-AD-Murbacher_Hymnen/edge_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen/edge_annotation.annis cut to the rows of MH_Murb.H.XI
+- path: corpora/DDD-AD-Murbacher_Hymnen/node.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen/node.annis cut to the rows of MH_Murb.H.XI
+- path: corpora/DDD-AD-Murbacher_Hymnen/node_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen/node_annotation.annis cut to the rows of MH_Murb.H.XI
+- path: corpora/DDD-AD-Murbacher_Hymnen/rank.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen/rank.annis cut to the rows of MH_Murb.H.XI
+- path: corpora/DDD-AD-Murbacher_Hymnen/resolver_vis_map.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen/resolver_vis_map.annis, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen/text.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen/text.annis cut to the rows of MH_Murb.H.XI
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/corpus.properties
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/corpus.properties, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/document_browser.json
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/document_browser.json, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/edition.config
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/edition.config, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/edition.css
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/edition.css, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/full.config
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/full.config, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/full.css
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen_Latein/ExtData/full.css, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/annis.version
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen_Latein/annis.version, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/component.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen_Latein/component.annis cut to the rows of MH_Murb.H.XIGK
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/corpus.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen_Latein/corpus.annis cut to the rows of MH_Murb.H.XIGK
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/corpus_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen_Latein/corpus_annotation.annis cut to the rows of MH_Murb.H.XIGK
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/edge_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen_Latein/edge_annotation.annis cut to the rows of MH_Murb.H.XIGK
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/node.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen_Latein/node.annis cut to the rows of MH_Murb.H.XIGK
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/node_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen_Latein/node_annotation.annis cut to the rows of MH_Murb.H.XIGK
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/rank.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen_Latein/rank.annis cut to the rows of MH_Murb.H.XIGK
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/resolver_vis_map.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Murbacher_Hymnen_Latein/resolver_vis_map.annis, kept byte-for-byte
+- path: corpora/DDD-AD-Murbacher_Hymnen_Latein/text.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Murbacher_Hymnen_Latein/text.annis cut to the rows of MH_Murb.H.XIGK
+- path: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/annis.version
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Z-Notker-Psalmen-Glossen/annis.version, kept byte-for-byte
+- path: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/component.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/component.annis cut to the rows of N_Ps_Glossen_33_105, N_Ps_Glossen_32_99 (the empty one)
+- path: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/corpus.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/corpus.annis cut to the rows of N_Ps_Glossen_33_105, N_Ps_Glossen_32_99 (the empty one)
+- path: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/corpus_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/corpus_annotation.annis cut to the rows of N_Ps_Glossen_33_105, N_Ps_Glossen_32_99 (the empty one)
+- path: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/edge_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/edge_annotation.annis cut to the rows of N_Ps_Glossen_33_105, N_Ps_Glossen_32_99 (the empty one)
+- path: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/node.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/node.annis cut to the rows of N_Ps_Glossen_33_105, N_Ps_Glossen_32_99 (the empty one)
+- path: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/node_annotation.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/node_annotation.annis cut to the rows of N_Ps_Glossen_33_105, N_Ps_Glossen_32_99 (the empty one)
+- path: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/rank.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/rank.annis cut to the rows of N_Ps_Glossen_33_105, N_Ps_Glossen_32_99 (the empty one)
+- path: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/resolver_vis_map.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: inner-zip member corpora/DDD-AD-Z-Notker-Psalmen-Glossen/resolver_vis_map.annis, kept byte-for-byte
+- path: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/text.annis
+  url: https://www.laudatio-repository.org/download/format/1/53/1.2
+  whole: false
+  trim: corpora/DDD-AD-Z-Notker-Psalmen-Glossen/text.annis cut to the rows of N_Ps_Glossen_33_105, N_Ps_Glossen_32_99 (the empty one)

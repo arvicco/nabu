@@ -1,0 +1,11 @@
+.htmlvis{
+  font-family: times, serif;
+  font-size: 12pt;
+  width: 90%;
+  height: 100% !important;
+  margin: 30px;
+  white-space: normal !important;
+}
+span.baretok::after {
+  content: " ";
+}

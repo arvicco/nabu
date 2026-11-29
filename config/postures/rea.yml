@@ -1,0 +1,17 @@
+sources:
+  rea:
+    # kind: machine-postured — the rea fold in kind_map.yml over the topic and form
+    # metadata fields.
+    lect: {posture: identity, note: "goh (105 texts) and osx (18) ARE the claims — upstream's own
+        language label per text (ahd./spätahd. → goh, as. → osx, the first language of a compound
+        label); the 4 Latin siblings lat. The dialect (alem., bair., ofrk., rhfrk., srhfrk.,
+        mfrk.) and language area ride as metadata/facets: the registry carries no Old High German
+        dialect or late-OHG stage nodes, so nothing stages finer. The Altniederfränkische Psalmen
+        ride upstream's as. label (osx), not an odt reclassification"}
+    dating: {posture: dated, note: "all 123 texts: upstream's century grid (9.1 = first half of the
+        9th century, 9-10, 11.2; Heliand per manuscript, M: 9.2; C: 10.2 — the union) → the
+        MetadataDates :structured envelope; the Latin siblings carry none"}
+    places: {posture: unplaced, note: "the release names no place of origin; depository is the
+        PRESENT holding library (facet repository) and the dialect/language area are lect claims"}
+    script: {posture: implied, note: "Latin alphabet throughout (a few Greek and Hebrew words in
+        Notker and Tatian ride their word lang codes)"}
