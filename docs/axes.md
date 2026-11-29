@@ -179,7 +179,7 @@ The cuneiform-culture shelves: Oracc and CDLI, ETCSL's Sumerian literature, eBL'
 
 The Egyptian-Coptic continuum: the TLA corpora and word list (tla-hf, aes, aed), the Coptic lexicon with its egy-cop crosswalk, and Coptic Scriptorium.
 
-**Members** (10): `aed`, `aes`, `ccl`, `coptic-scriptorium`, `edubba-overlay`, `elephantine`, `jsesh-signs`, `tla-hf`, `ud`, `unikemet`
+**Members** (11): `aed`, `aes`, `ccl`, `coptic-scriptorium`, `edubba-overlay`, `elephantine`, `jsesh-signs`, `pnm`, `tla-hf`, `ud`, `unikemet`
 
 ### iranian
 

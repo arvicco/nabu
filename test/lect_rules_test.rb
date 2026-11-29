@@ -131,6 +131,16 @@ class LectRulesTest < Minitest::Test
                    "M2a" => "enm:m2", "M2b" => "enm:m2", "M3" => "enm:m3" }, rule.map)
   end
 
+  # The pnm period rule: the AES slice vocabulary the adapter mints from
+  # its dating sort codes, onto the same ruled egy stages as egy-aes-period.
+  def test_the_pnm_period_rule_reuses_the_aes_slices_and_targets
+    rule = akk_rules.find("egy-pnm-period") || flunk("the shipped rules file must carry egy-pnm-period")
+    assert_equal %w[pnm], rule.sources
+    assert_equal "period", rule.facet
+    aes = akk_rules.find("egy-aes-period")
+    assert_equal aes.map.except("tip-roman"), rule.map
+  end
+
   def test_validate_names_the_rule_and_the_undefined_target
     rules = Nabu::LectRules.new(rules: [bad_rule])
     error = assert_raises(Nabu::Error) { rules.validate!(registry) }

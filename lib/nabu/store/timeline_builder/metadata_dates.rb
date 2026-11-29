@@ -389,6 +389,9 @@ module Nabu
           "pl-wikisource" => :era_band_key,
           "pleias-french-books" => :structured, # the Gallica catalogue's imprint year (ranges and
           #                                       "1607-16" closes widen it), class edition
+          "pnm" => :structured, # the inscription's dating sort codes at dynasty grain (TLA
+          #                       thesaurus bands; the label raw); place = the object's provenance,
+          #                       else its production place, with WGS84/TM/Pleiades from PNM's places
           "ppchy" => :structured, # P152: each text's sources-page Date (a year, Approx., Between,
           #                         19xx, the court testimony's range); place = the dialect's
           #                         town/region localization (Regensburg, Cracow, Prague …)

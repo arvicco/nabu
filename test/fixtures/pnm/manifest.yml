@@ -1,0 +1,22 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Cut on 2026-11-29 from the Zenodo record 15806808 (PNM version 6). Every
+# entry is a trim of a larger file — fetched for URL-liveness only, never
+# byte-compared.
+source: pnm
+adapter_test:
+retrieved: '2026-11-29'
+files:
+- path: record/Persons and Names of the Middle Kingdom Ver 6 2025-07-04.sql
+  url: https://zenodo.org/api/records/15806808/files/Persons%20and%20Names%20of%20the%20Middle%20Kingdom%20Ver%206%202025-07-04.sql/content
+  whole: false
+  trim: the dump outside its INSERT blocks verbatim; inside them only the rows of five inscriptions (2, 7, 1993, 2647, 3455) and the rows they join to, each block's last kept row ending in ';' (the README lists them)
+- path: record/Persons and Names of the Middle Kingdom Ver 6 2025-07-04.ttl
+  url: https://zenodo.org/api/records/15806808/files/Persons%20and%20Names%20of%20the%20Middle%20Kingdom%20Ver%206%202025-07-04.ttl/content
+  whole: false
+  trim: the first 12 lines of the Turtle export — a specimen of the rejected grain
+- path: record/spellings.tar
+  url: https://zenodo.org/api/records/15806808/files/spellings.tar/content
+  whole: false
+  trim: the archive's first three members (the spellings/ directory and two PNGs) closed with the end-of-archive blocks — a specimen of the rejected grain
