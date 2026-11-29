@@ -1,0 +1,24 @@
+ycoep:   # 02-sources row 470
+  adapter: Nabu::Adapters::Ycoep
+  adopted: "2026-11-29"
+  axes: [germanic]
+  wired: false   # adapter built 2026-11-29; first sync not yet run.
+                 # bin/nabu sync ycoep — ONE LLDS GET, 539,616 B (sha256
+                 # pinned in the adapter), ~2.5 MB unpacked. EXPECT (whole-zip
+                 # dry parse through the adapter, 2026-11-29) 14 docs /
+                 # 6,333 passages, 0 errored, 0 skipped, 0 unrecognized.
+                 # Parse ~2 s. Eyeball nabu show urn:nabu:ycoep:cobrunan:16.1.4
+                 # and a Beowulf passage, probe nabu search with a decoded
+                 # string (Æþelstan cyning), then flip.
+  # YCOEP — the York-Helsinki Parsed Corpus of Old English Poetry (Pintzuk
+  # and Plug; University of York 2001): 14 files, 71,490 words of Old
+  # English verse (Beowulf, Andreas, Genesis, Exodus, the Cynewulf poems,
+  # Christ, the Dream of the Rood, the Exeter Book poems and Riddles, the
+  # Meters of Boethius, Brunanburh, the Northumbrian pieces). The YCOE
+  # sibling on the shared York layer (same codes, same tree pass); the zip
+  # carries no documentation and no per-text records — poem titles come
+  # from the files' own COM markers. LICENSE: the LLDS record's "Academic
+  # Use" (OTA User Agreement); the corpus page: free for educational and
+  # research purposes, "not in the public domain" → research_private.
+  # Frozen 2001 deposit.
+  sync_policy: frozen

@@ -1,0 +1,29 @@
+ycoe:   # 02-sources row 469
+  adapter: Nabu::Adapters::Ycoe
+  adopted: "2026-11-29"
+  axes: [germanic]
+  wired: false   # adapter built 2026-11-29; first sync not yet run.
+                 # bin/nabu sync ycoe — ONE LLDS GET, 14,940,476 B (sha256
+                 # pinned in the adapter), ~67 MB unpacked. EXPECT (whole-zip
+                 # dry parse through the adapter, 2026-11-29) 100 docs /
+                 # 109,657 passages, 0 errored; skipped by rule 188 (the
+                 # .pos view, the info/ and doc/ pages, the top-level
+                 # documentation), 0 unrecognized. Parse ~31 s single-process.
+                 # Eyeball nabu show urn:nabu:ycoe:coaugust:Aug:1.2 and a
+                 # set-aside file (metadata set_aside_trees), probe nabu search
+                 # with a decoded string (þæt nan mann), then flip.
+  # YCOE — the York-Toronto-Helsinki Parsed Corpus of Old English Prose
+  # (Taylor, Warner, Pintzuk, Beths; University of York 2003): 100 texts,
+  # about 1.5M words of Old English prose c. 600–1150, hand-parsed in the
+  # PPCME2 scheme adapted to Old English. penn-psd family, :ppche profile
+  # through the shared York layer (Nabu::Adapters::YorkParsedCorpus): the
+  # corpus's own ASCII letter codes decoded (+t þ, +d ð, +a æ, +e ȩ and
+  # capitals), "$" emendation marks off the surface, ID-less trees numbered
+  # after their predecessor, parser-refused trees set aside and recorded.
+  # Per-text Text Information record (title, DOE short title, Cameron
+  # number, manuscript, Ker date, dialect, genre, Latin translation, word
+  # count, edition) mined from info/YcoeTextInfo.htm. LICENSE: the LLDS
+  # record's "Academic Use" (OTA User Agreement) + the corpus's Conditions
+  # of Use (private scholarly research; no redistribution beyond scholarly
+  # citation) → research_private. Frozen 2003 deposit.
+  sync_policy: frozen

@@ -498,6 +498,10 @@ module Nabu
           #                               (NT 1847, OT 1865–1868), composition class
           "wellcome" => :structured, # P165: the catalogue's production-date labels → the print
           #                            year envelope (class edition); place = the first imprint place
+          "ycoe" => :structured, # each text's Ker manuscript date from the corpus's Text
+          #                        Information page (century / half / quarter bounds), else
+          #                        the file name's Helsinki period of composition (class
+          #                        composition), else its manuscript period
           "zh-wikisource" => :dynasty_band
         }.freeze
 

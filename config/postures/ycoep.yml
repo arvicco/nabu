@@ -1,0 +1,13 @@
+sources:
+  ycoep:
+    # kind machine-postured — the ycoep source_kind row in kind_map.yml (every
+    # file is verse: the corpus's own scope).
+    lect: {posture: identity, note: "ang IS Old English; the registry carries no Old English
+        stage or dialect node, and the zip states no dialect or period"}
+    dating: {posture: undatable, note: "the zip is 14 bare .psd files: no per-text record, no
+        period in the file names (unlike the prose sibling) and no manual — nothing dated is
+        shipped. Candidate: the Helsinki Corpus parameter codes for these poems, not in this
+        deposit"}
+    places: {posture: unplaced, note: "nothing place-shaped in the zip"}
+    script: {posture: implied, note: "Latin script; the same ASCII letter codes as YCOE, decoded
+        at parse"}
