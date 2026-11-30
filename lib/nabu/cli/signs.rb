@@ -660,7 +660,9 @@ module Nabu
             result = run_sign_card(config, input)
             return emit_sign_card(result) if result.card || result.candidates.any?
           end
-          if Nabu::Hieroglyphs.load_default(config: config) && input.match?(Nabu::Query::HieroCard::CODE)
+          if (hieroglyphs = Nabu::Hieroglyphs.load_default(config: config)) &&
+             Nabu::Query::HieroCard.code?(input, hieroglyphs: hieroglyphs,
+                                                 jsesh: Nabu::JseshSigns.load_default(config: config))
             hiero = run_hiero_card(config, input)
             return emit_hiero_card(hiero) if hiero.card
           end
