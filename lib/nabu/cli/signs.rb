@@ -202,13 +202,17 @@ module Nabu
 
       Earlier rungs win; when a language code shadows a script tag the
       language card renders and a footer names the shadowed reading.
+      A sign code outside the Gardiner shape that the held sign data
+      names (US1Z100EXT, Aa13VARA, G1000, nTrw) reaches the char card
+      after rungs 2 and 3, so a code that is also a language (nn)
+      answers the language card.
       Anything else misses honestly, naming all three namespaces.
     HELP
     def info(query = nil)
       term = Nabu::Normalize.nfc(query.to_s.strip)
       raise Thor::Error, "info: give a character, a language/lect code, or a script tag/name" if term.empty?
       return char(term) if term.grapheme_clusters.size == 1 && !term.match?(/\A[[:ascii:]]\z/)
-      return char(term) if term.match?(/\A[A-Z][a-z]?\d+[a-z]?\z/) # Gardiner-style sign codes
+      return char(term) if term.match?(Nabu::Query::HieroCard::CODE) # Gardiner-style sign codes
 
       config = Nabu::Config.load
       lects = Nabu::Lects.load_default(config: config, overlay: {})
@@ -221,6 +225,7 @@ module Nabu
         return
       end
       return print_script_card(tag, lects) if (tag = info_script_tag(term))
+      return char(term) if info_sign_code?(config, term)
 
       raise Thor::Error,
             "info: #{term.inspect} is not a known character, language/lect code, or script — " \
@@ -1218,6 +1223,18 @@ module Nabu
         !Nabu::Languages.new(catalog: catalog).name(term).nil?
       ensure
         catalog&.disconnect
+      end
+
+      # A sign code outside the Gardiner shape (US1Z100EXT, Aa13VARA,
+      # G1000, nTrw) that a held sign file names — the char card's own
+      # HieroCard.code? predicate, asked only after the language and
+      # script rungs so a code that is also a language (nn) stays a
+      # language. False when the Egyptian sign spine is not held.
+      def info_sign_code?(config, term)
+        hieroglyphs = Nabu::Hieroglyphs.load_default(config: config) or return false
+
+        Nabu::Query::HieroCard.code?(term, hieroglyphs: hieroglyphs,
+                                           jsesh: Nabu::JseshSigns.load_default(config: config))
       end
 
       # A script-dossier tag for +term+: the tag itself, or a case-blind
