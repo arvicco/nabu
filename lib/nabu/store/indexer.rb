@@ -88,7 +88,12 @@ module Nabu
     #   no catalog migration, no schema change for existing adapters.
     #   attested_count consumers (ReflexViews) keep gold-only semantics and
     #   surface silver as a separate labeled count; LemmaSearch serves both
-    #   tiers with per-hit labels and a gold-only filter. The third tier,
+    #   tiers with per-hit labels and a gold-only filter. The source tier is
+    #   the DEFAULT, not the last word: a passage whose stored annotations
+    #   carry "lemma_tier" (PASSAGE_TIER_KEY; gold|silver only) is indexed on
+    #   that tier — the adapter decides at parse time from upstream's own
+    #   per-sentence signal (GLAUx analysis="manual" → gold), so a mixed
+    #   document counts each sentence on its own tier. The third tier,
     #   "equivalence" (P34-3), mints from a DIFFERENT token key — see the
     #   EQUIVALENCE_TIER constants below.
     # - Passage-keyed, urn-free (fts_lemma "v2-passage-keyed"): a row names
@@ -215,6 +220,14 @@ module Nabu
       # map is gold — verified annotation, the only kind that existed before
       # the tier column.
       GOLD_TIER = "gold"
+
+      # The per-passage tier: the annotations key a passage may carry to be
+      # indexed on a tier other than its source's (GLAUx's hand-annotated
+      # sentences — "gold" inside a silver source). Only gold and silver are
+      # declarable below the source grain; equivalence is a whole-source
+      # key-space decision and is never taken from a passage.
+      PASSAGE_TIER_KEY = "lemma_tier"
+      PASSAGE_TIERS = [GOLD_TIER, "silver"].freeze
 
       # The equivalence tier (P34-3): a source declared `lemma_tier:
       # equivalence` (CEIPoM) carries NO citation-form "lemma" key — its
@@ -1165,9 +1178,11 @@ module Nabu
         json = row.fetch(:annotations_json)
         return [] if json.nil? || !LemmaKeys.probe?(json, spec)
 
-        tokens = JSON.parse(json)["tokens"]
+        annotations = JSON.parse(json)
+        tokens = annotations["tokens"]
         return [] unless tokens.is_a?(Array)
 
+        tier = passage_tier(annotations, default: tier)
         group_lemmas(tokens, language: row.fetch(:language), spec: spec).map do |folded, entry|
           {
             lemma_folded: folded, lemma_raw: entry[:raw],
@@ -1176,6 +1191,16 @@ module Nabu
             tier: tier
           }
         end
+      end
+
+      # The per-passage tier (class note, "The tier column"): a passage whose
+      # stored annotations carry PASSAGE_TIER_KEY with a declarable value
+      # indexes on that tier; anything else — absent, or a value outside
+      # PASSAGE_TIERS — keeps the source's declared +default+. Equivalence
+      # sources never reach here (lemma_rows routes them first).
+      def passage_tier(annotations, default:)
+        declared = annotations[PASSAGE_TIER_KEY]
+        PASSAGE_TIERS.include?(declared) ? declared : default
       end
 
       # The equivalence source's rows (P34-3, class constants above): keys

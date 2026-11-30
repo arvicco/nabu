@@ -77,7 +77,10 @@ module Nabu
     # profile is LABELED: Profile#lemma_tier carries the tier of the scope's
     # own indexed lemma rows ("silver" → the CLI prints an explicit
     # automatic-lemmatization warning line; "gold" renders exactly as
-    # pre-tier; nil = unresolvable, e.g. a stale index, no claim made).
+    # pre-tier; nil = unresolvable, e.g. a stale index, no claim made). A
+    # scope mixing per-passage tiers (GLAUx's hand-annotated sentences
+    # among automatic ones) carries its non-gold tier: it counts those
+    # tokens, so the warning shows.
     # The CORPUS REFERENCE side (corpus_frequencies, the corpus total, the
     # gold-bearing-languages listing) stays scoped to GOLD rows: the class
     # has always documented its denominator as "the whole gold-lemma corpus",
@@ -326,21 +329,28 @@ module Nabu
         @tier_column = @fulltext[Store::Indexer::LEMMA_TABLE].columns.include?(:tier)
       end
 
-      # The tier of the scope's OWN lemma rows, read from the index by the
-      # first annotated passage's id (a retired v1 table refuses). Tier
-      # is per-source and a scope is within one document, so one passage
-      # answers for all. nil — no tier claim —
-      # when the column predates the tier or the index lacks the passage
-      # (stale index): honest unknown, the CLI then labels nothing.
+      # The tier of the scope's OWN lemma rows, read from the index over the
+      # scope's annotated passages (a retired v1 table refuses). A tier can
+      # be declared per passage (GLAUx's hand-annotated sentences ride gold
+      # inside a silver source), so one passage no longer answers for a
+      # document: a scope whose rows are all one tier gets that tier, a
+      # mixed scope gets its non-gold tier — the profile counts those
+      # tokens too, so the automatic-lemmatization label must show. nil — no
+      # tier claim — when the column predates the tier or the index lacks
+      # the passages (stale index): honest unknown, the CLI labels nothing.
       def scope_tier(rows)
         return nil unless tier_column?
 
-        row = rows.find do |candidate|
-          (json = candidate[:annotations_json]) && json.include?('"lemma"')
+        ids = rows.filter_map do |candidate|
+          json = candidate[:annotations_json]
+          candidate.fetch(:passage_id) if json&.include?('"lemma"')
         end
-        return nil unless row
+        tiers = ids.each_slice(500).flat_map do |slice|
+          Store::Indexer.lemma_rows_of_passages(@fulltext, ids: slice).distinct.select_map(:tier)
+        end.uniq
+        return tiers.first if tiers.size <= 1
 
-        Store::Indexer.lemma_rows_of_passages(@fulltext, ids: [row.fetch(:passage_id)]).get(:tier)
+        (tiers - [Store::Indexer::GOLD_TIER]).min
       end
 
       # Rank the lemmas by log-odds z-score (see class note), most distinctive

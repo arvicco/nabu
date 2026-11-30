@@ -8,11 +8,14 @@ require "fileutils"
 # (Keersmaekers) — ~20M tokens of Ancient Greek automatically annotated for
 # morphology, syntax, lemmas, animacy and word senses (AGDT guidelines). The
 # analysis-side complement to the held Perseus/First1K editions. Fixture: two
-# whole real works from github.com/alekkeersmaekers/glaux (2026-07-24) plus a
-# trimmed real metadata.txt carrying the license census's four honest cases.
+# whole real works from github.com/alekkeersmaekers/glaux (2026-07-24), a
+# trimmed real mixed work (3 John: auto / manual / auto sentences), plus a
+# trimmed real metadata.txt carrying the license census's honest cases.
 #
-# THE SILVER TIER: every sentence carries analysis="auto" (machine output), so
-# sources.yml registers `lemma_tier: silver` and every count renders labeled.
+# THE TIERS: most sentences carry analysis="auto" (machine output), so
+# sources.yml registers `lemma_tier: silver` and every count renders labeled;
+# a hand-annotated sentence (analysis="manual") declares its own gold tier
+# and indexes gold — each sentence on its own tier, never the whole document.
 #
 # THE D44-a CENSUS: dominant class attribution (CC BY-SA); a 72/1,421 (5.1%)
 # restrictive slice — NC source texts OR PROIEL/Gorman NC manual annotation —
@@ -23,6 +26,10 @@ class GlauxTest < Minitest::Test
 
   EPIGRAM_URN = "urn:nabu:glaux:0003-002"
   WORK_URN = "urn:nabu:glaux:0004-002"
+  # 3 John (PROIEL-annotated → nc), trimmed to three sentences: auto,
+  # manual, auto — the mixed-document case.
+  MIXED_URN = "urn:nabu:glaux:0031-025"
+  MANUAL_S = "urn:nabu:glaux:0031-025:525346"
   # struct_id is GLAUx's global sentence key — the passage urn's tail.
   EPIGRAM_S1 = "urn:nabu:glaux:0003-002:27421"
 
@@ -40,7 +47,7 @@ class GlauxTest < Minitest::Test
 
   def test_discover_yields_one_ref_per_xml_file_sorted_by_urn
     refs = adapter.discover(workdir).to_a
-    assert_equal [EPIGRAM_URN, WORK_URN], refs.map(&:id),
+    assert_equal [EPIGRAM_URN, WORK_URN, MIXED_URN], refs.map(&:id),
                  "one document per xml/<stem>.xml, urn urn:nabu:glaux:<stem>, sorted"
     assert(refs.all? { |ref| ref.source_id == "glaux" })
     assert(refs.all? { |ref| ref.id == adapter.parse(ref).urn },
@@ -77,7 +84,27 @@ class GlauxTest < Minitest::Test
   def test_analysis_attribute_rides_as_the_tier_signal
     annotations = adapter.parse(ref_for(EPIGRAM_URN)).first.annotations
     assert_equal "auto", annotations["analysis"],
-                 "the per-sentence analysis signal is recorded (silver honesty; future gold split)"
+                 "the per-sentence analysis signal is recorded verbatim"
+  end
+
+  # The gold promotion: a hand-annotated sentence declares the per-passage
+  # lemma tier "gold"; an automatic one declares nothing and keeps the
+  # source's silver default — sentence by sentence inside one document.
+  def test_manual_sentences_declare_the_gold_tier_and_auto_ones_declare_nothing
+    passages = adapter.parse(ref_for(MIXED_URN)).to_a
+    assert_equal(%w[auto manual auto], passages.map { |passage| passage.annotations["analysis"] })
+    manual = passages.find { |passage| passage.urn == MANUAL_S } || flunk("manual sentence missing")
+    assert_equal "gold", manual.annotations["lemma_tier"], "analysis=manual → gold"
+    (passages - [manual]).each do |passage|
+      refute passage.annotations.key?("lemma_tier"),
+             "an automatic sentence carries no tier claim — the source's silver default applies"
+    end
+  end
+
+  def test_the_gold_promotion_never_moves_the_license
+    document = adapter.parse(ref_for(MIXED_URN))
+    assert_equal "nc", document.license_override,
+                 "PROIEL-annotated text stays nc — tier and licence are independent axes"
   end
 
   def test_citation_rides_from_div_book_and_div_chapter
@@ -152,6 +179,7 @@ class GlauxTest < Minitest::Test
     assert_equal "nc", index["0068-001"], "CC BY-NC-SA 4.0 source text"
     assert_equal "nc", index["0016-001"], "PROIEL-annotated (NC annotation)"
     assert_equal "nc", index["0028-001"], "Gorman-annotated (NC annotation)"
+    assert_equal "nc", index["0031-025"], "BY-SA source text, PROIEL annotation → nc"
   end
 
   def test_by_sa_documents_carry_no_override_and_inherit_attribution
@@ -207,26 +235,31 @@ class GlauxTest < Minitest::Test
     db = store_test_db
     source = create_source(db)
     first = Nabu::Store::Loader.new(db: db, source: source).load_from(adapter, workdir: workdir)
-    assert_equal 2, first.added
+    assert_equal 3, first.added
     assert_equal 0, first.errored
-    assert_equal 88, db[:passages].count, "4 epigram + 84 work sentences"
+    assert_equal 91, db[:passages].count, "4 epigram + 84 work + 3 mixed-work sentences"
 
     second = Nabu::Store::Loader.new(db: db, source: source).load_from(adapter, workdir: workdir)
     assert_equal 0, second.errored
-    assert_equal 2, second.skipped, "a byte-identical reload skips every document"
-    assert_equal 88, db[:passages].count
+    assert_equal 3, second.skipped, "a byte-identical reload skips every document"
+    assert_equal 91, db[:passages].count
     assert_equal [1], db[:passages].distinct.select_map(:revision)
   ensure
     db&.disconnect
   end
 
-  # THE TIER PIN: GLAUx is registered `lemma_tier: silver` — its lemma rows
-  # land as tier "silver" and never count as gold anywhere.
-  def test_lemma_rows_index_as_silver_tier
+  # THE TIER PIN: GLAUx is registered `lemma_tier: silver` — its automatic
+  # sentences' lemma rows land as tier "silver"; the hand-annotated sentence
+  # of the mixed document lands gold, and only it.
+  def test_lemma_rows_index_silver_except_the_manual_sentence
     db, fulltext = indexed_store
     rows = fulltext[Nabu::Store::Indexer::LEMMA_TABLE]
     refute_equal 0, rows.count, "the fixture carries lemmatized tokens"
-    assert_equal ["silver"], rows.select_map(:tier).uniq, "every GLAUx lemma row is silver"
+    manual_id = db[:passages].where(urn: MANUAL_S).get(:id)
+    assert_equal ["gold"], rows.where(passage_id: manual_id).select_map(:tier).uniq,
+                 "the hand-annotated sentence indexes gold"
+    assert_equal ["silver"], rows.exclude(passage_id: manual_id).select_map(:tier).uniq,
+                 "every automatic sentence — including its neighbours in the same document — stays silver"
     assert_equal ["grc"], rows.select_map(:language).uniq
   ensure
     fulltext&.disconnect
@@ -240,6 +273,21 @@ class GlauxTest < Minitest::Test
     assert_equal [EPIGRAM_S1], results.map(&:urn), "the automatic lemma layer answers dictionary search"
     assert_equal ["silver"], results.map(&:tier), "the hit is labeled silver, never a bare number"
     assert_empty search.run("μνῆμα", gold_only: true), "--gold-only excludes the automatic layer"
+  ensure
+    fulltext&.disconnect
+    db&.disconnect
+  end
+
+  def test_lemma_search_labels_each_sentence_of_a_mixed_document_on_its_own_tier
+    db, fulltext = indexed_store
+    search = Nabu::Query::LemmaSearch.new(catalog: db, fulltext: fulltext)
+    # ἀγαθοποιέω is attested by two NEIGHBOURING sentences of 3 John: the
+    # automatic 525345 (ἀγαθοποιῶν) and the hand-annotated 525346 (whose
+    # κακοποιῶν upstream lemmatizes ἀγαθοποιέω — canonical means canonical).
+    results = search.run("ἀγαθοποιέω").to_h { |hit| [hit.urn, hit.tier] }
+    assert_equal({ "urn:nabu:glaux:0031-025:525345" => "silver", MANUAL_S => "gold" }, results)
+    assert_equal [MANUAL_S], search.run("ἀγαθοποιέω", gold_only: true).map(&:urn),
+                 "--gold-only keeps the hand-annotated sentence and drops its automatic neighbour"
   ensure
     fulltext&.disconnect
     db&.disconnect

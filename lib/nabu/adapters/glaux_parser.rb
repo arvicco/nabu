@@ -69,17 +69,28 @@ module Nabu
     # annotations = {
     #   "tokens" => [ {"id","form","lemma","postag","head","relation",
     #                  "animacy","sense","artificial"}, … ],  # nil keys dropped
-    #   "analysis" => <sentence/@analysis, e.g. "auto">,       # the tier signal
+    #   "analysis" => <sentence/@analysis, "auto" | "manual">, # verbatim
+    #   "lemma_tier" => "gold",                # ONLY when analysis="manual"
     #   "book" / "chapter" / "citation" => <div_book / div_chapter>
     # }
     #
-    # The Indexer reads per-token "lemma" + "form" for the lemma index (source
-    # tier from sources.yml `lemma_tier: silver`). "postag" is the AGDT 9-place
-    # positional morphology; it rides on the token verbatim and the --morph
-    # façade decodes it at query time (Nabu::Query::MorphFacets AGDT_FIELDS:
-    # slots 2-9 into the UD facet names, pos undecoded), so it must stay the
-    # upstream string unaltered. "analysis" records the gold/silver signal
-    # per sentence; the source-wide tier stays the conservative silver floor.
+    # The Indexer reads per-token "lemma" + "form" for the lemma index.
+    # "postag" is the AGDT 9-place positional morphology; it rides on the
+    # token verbatim and the --morph façade decodes it at query time
+    # (Nabu::Query::MorphFacets AGDT_FIELDS: slots 2-9 into the UD facet
+    # names, pos undecoded), so it must stay the upstream string unaltered.
+    #
+    # == The tier, sentence by sentence
+    #
+    # "analysis" rides verbatim. A hand-annotated sentence (analysis="manual"
+    # — the Perseus AGDT, Gorman, Pedalion, PROIEL and Harrington trees
+    # GLAUx absorbed) ALSO carries "lemma_tier" => "gold", the Indexer's
+    # per-passage tier declaration, so its lemma rows index gold. An
+    # automatic sentence declares nothing and keeps the source's silver
+    # default (sources.yml `lemma_tier: silver`). The decision is per
+    # sentence, so a mixed document never promotes its automatic sentences.
+    # The tier never touches the licence: NC annotation stays a
+    # document-level license_override the adapter mints.
     class GlauxParser
       # A finished sentence awaiting Passage construction.
       Sentence = Data.define(:struct_id, :analysis, :book, :chapter, :text, :tokens)
@@ -106,6 +117,15 @@ module Nabu
         "form_original" => "form_original"
       }.freeze
       private_constant :TOKEN_ATTRIBUTES
+
+      # The upstream value marking a hand-annotated sentence, and the
+      # per-passage lemma tier it earns (class note, "Annotations"). TIER_KEY
+      # is the Indexer's PASSAGE_TIER_KEY contract, spelled here so the
+      # parser family stays free of store code.
+      MANUAL = "manual"
+      TIER_KEY = "lemma_tier"
+      GOLD_TIER = "gold"
+      private_constant :MANUAL, :TIER_KEY, :GOLD_TIER
 
       # Token keys NFC-normalized at the boundary (form is NFC'd on read).
       NORMALIZED_KEYS = %w[lemma form_original].freeze
@@ -169,6 +189,7 @@ module Nabu
       def annotations(sentence)
         result = { "tokens" => sentence.tokens }
         result["analysis"] = sentence.analysis if sentence.analysis
+        result[TIER_KEY] = GOLD_TIER if sentence.analysis == MANUAL
         result["book"] = sentence.book if sentence.book
         result["chapter"] = sentence.chapter if sentence.chapter
         citation = sentence.chapter || sentence.book
