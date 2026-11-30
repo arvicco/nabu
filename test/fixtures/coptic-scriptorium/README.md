@@ -194,6 +194,18 @@ two new span families; one trimmed real offender each:
   `</meta>` re-added; 80,559 B -> 13,414 B). Line breaks spelled `lb_nb`
   (the file's only line markers) — folded into the `lb_n` topology.
 
+## The v6.3.1 re-pin (no new fixtures)
+
+The adapter re-pinned to **v6.3.1** (bug-fix release, published
+2026-10-26, commit `6fb51458e7156dd5387c2b2dca207aac1692e4d0`). Upstream's
+compare v6.3.0...v6.3.1 (checked 2026-11-30) touches exactly five TT files
+— `penitence.01`, `penitence.02`, `proclus.23.nativity`,
+`shenoute.errs.XG336-343`, `shenoute.those.GL269-270` — removing the
+spurious attribute-echo spans; the release notes state the contents are
+otherwise identical. No new span family, so no new fixture: the v6.3.0
+GL269-270 trim above stays, pinning the parser's echo tolerance (which
+the fix leaves idle on the live tree).
+
 ## Retrieval URLs
 
 - https://raw.githubusercontent.com/CopticScriptorium/corpora/v6.2.0/besa-letters/besa.letters_TT/on_lack_of_food.tt

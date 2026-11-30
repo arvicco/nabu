@@ -1,0 +1,16 @@
+sources:
+  paths-colophons:   # 02-sources row 479
+    # kind: machine-postured (kind_map source_kind paratext).
+    lect: {posture: identity, note: "cop (grc for the four wholly Greek colophons) — upstream
+        marks no dialect on any file; Sahidic and Bohairic colophons both sit on the bare cop
+        anchor, never guessed from the letters"}
+    dating: {posture: partial, note: "the colophon's own Era-of-the-Martyrs year read from its
+        text (43 of 263): AM Y → the signed-year pair 283+Y/284+Y; Hijra, world-era and
+        indiction dates beside it ride the raw snippet unconverted"}
+    places: {posture: named, note: "every tagged placeName with its PAThs place id
+        (paths.places.N — the PAThs gazetteer; no Trismegistos or Pleiades ids in the
+        files), 126 of 263 documents; the copyist's, donor's and recipient's places
+        together, none ranked as the place of copying"}
+    script: {posture: implied, note: "Coptic in the Coptic alphabet with Greek passages in
+        Greek, transcribed diplomatically: supralinear strokes, the manuscript line divider
+        |, editorial brackets and abbreviation expansions kept"}

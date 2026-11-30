@@ -1,0 +1,11 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: drat
+# The one fixture is the WHOLE pinned upstream file.
+adapter_test: test/adapters/drat_test.rb
+retrieved: 2026-11-30
+files:
+  - path: release/DRAT.xlsx
+    url: https://zenodo.org/api/records/5967736/files/DRAT.xlsx/content
+    whole: true
+    trim: none (the record's only file, 916,480 bytes, sha256 5b1eaacf…efb04)

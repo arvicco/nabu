@@ -1,0 +1,26 @@
+paths-colophons:   # 02-sources row 479
+  adapter: Nabu::Adapters::PathsColophons
+  adopted: "2026-11-30"
+  # egyptian: Coptic manuscript colophons (Sahidic and Bohairic, with Greek
+  # ones), the donors, copyists and monasteries of the Coptic book.
+  axes: [egyptian]
+  wired: false   # flips after the verified first sync. Expected (whole-tree dry parse
+                 # of the pinned archive, 2026-11-30): 263 documents / 271 passages,
+                 # 7 skipped by rule (4 Scriptorium-held lives + 3 repository files),
+                 # 0 unrecognized, 0 errors; 43 documents dated by their era year.
+  sync_policy: manual   # pinned to one commit (the repository has no tags; GitHub's
+                        # commit-addressed archive, sha256-pinned)
+  # PAThs — Tracking Papyrus and Parchment Paths: An Archaeological Atlas of
+  # Coptic Literature (ERC, Sapienza Università di Roma): the coptic-texts
+  # repository (github.com/paths-erc/coptic-texts, commit
+  # 65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd of 2024-12-02). 263 TEI
+  # colophons — the notes copyists and donors wrote into Coptic manuscripts —
+  # with persons (copyist, donor, saint …), places (village, nome,
+  # monastery …) and roles tagged against the PAThs person/place ids.
+  # Document = one colophon file (urn:nabu:paths-colophons:colophon.<n>),
+  # passage = one body <p> (verbatim diplomatic transcription). Dates: the
+  # Era-of-the-Martyrs year read from the text (AM Y → 283+Y/284+Y CE).
+  # The four long lives in the same repository (cc0152/0256/0407/0418) are
+  # skipped by rule: Coptic SCRIPTORIUM holds each, built from these files.
+  # LICENCE, README.md verbatim: "All the documents are licensed CC BY-NC-SA
+  # 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)." → nc.
