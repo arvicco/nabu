@@ -3270,7 +3270,8 @@ starting state and its answers), a SLICE line per slice (`+N held, held H,
 remaining R`) with the slice report indented under it, a RETRY line per
 transient-failure wait, then STOP and SUMMARY; a clean exit removes the
 pidfile and consumes the flag. `trickle:status` reads every entry (RUNNING /
-finished / DIED — a dead pid without a SUMMARY line), its held/remaining
+finished / DIED — a dead pid without a SUMMARY line; a finished entry states
+its stop reason from the SUMMARY's own text first), its held/remaining
 counted from disk by the lanes' offline diagnosis, never the log; its `last:`
 is the newest stamped event line, followed by a follow-up load's run-card
 outcome when that event names one. Unstamped crash output after the event

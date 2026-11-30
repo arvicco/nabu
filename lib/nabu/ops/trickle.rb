@@ -584,15 +584,26 @@ module Nabu
           nil
         end
 
+        # A finished crawl states WHY it ended — its SUMMARY's own reason
+        # (Runner#finish!) — before the numbers, since a follow-up load's
+        # LOAD line pushes the SUMMARY out of "last:".
         def self.status_line(paths, alive, counts = ->(_slug) {})
           pid = Trickle.read_pid(paths.pid)
           summary = last_line(paths.log, /SUMMARY/)
-          state = if pid && alive.call(pid) then "RUNNING (pid #{pid})"
+          running = pid && alive.call(pid)
+          state = if running then "RUNNING (pid #{pid})"
                   elsif summary || pid.nil? then "finished"
                   else "DIED (pid #{pid} gone, no SUMMARY line)"
                   end
-          "#{paths.slug}: #{state}#{numbers(paths, counts)}; last: #{tail(paths, alive)}"
+          reason = summary[SUMMARY_REASON_RE, 1] if summary && !running
+          held = numbers(paths, counts)
+          head = reason ? ["#{state} — stopped: #{reason}", held].compact.join("; ") : [state, held].compact.join(" — ")
+          "#{paths.slug}: #{head}; last: #{tail(paths, alive)}"
         end
+
+        # Runner#finish!'s SUMMARY: the reason is everything after the
+        # duration's " — " (a reason may itself hold " — ").
+        SUMMARY_REASON_RE = /SUMMARY \S+: \d+ slice\(s\), [+-]?\d+ held, held \d+, remaining \d+, \S+ — (.+)\z/
 
         # A runner's event lines open with an ISO-8601 UTC stamp (Runner#line).
         STAMP_RE = /\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z /
@@ -646,10 +657,10 @@ module Nabu
 
         def self.numbers(paths, counts)
           held, remaining = counts.call(paths.slug)
-          return " — held #{held}, remaining #{remaining} (on disk)" if held
+          return "held #{held}, remaining #{remaining} (on disk)" if held
 
           logged = last_line(paths.log, HELD_RE)&.match(HELD_RE)
-          logged ? " — held #{logged[1]}, remaining #{logged[2]} (as logged)" : ""
+          "held #{logged[1]}, remaining #{logged[2]} (as logged)" if logged
         end
         private_class_method :numbers
 
