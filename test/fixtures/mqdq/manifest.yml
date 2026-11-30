@@ -1,0 +1,44 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Seven whole zip members of the CLARIN-IT deposit's MQDQ.zip
+# (hdl:20.500.11752/OPEN-555; 17,784,940 bytes, sha256
+# bf5cd317e3d465257cb09ced24388c7cb2024163dba3fa2e7490cb8d333d6876),
+# extracted byte-for-byte uncut on 2026-11-30. A raw GET of the url returns
+# the whole zip, not the member, so the entries are whole: false — fetched
+# for URL-liveness only, never byte-compared (the ashli precedent).
+source: mqdq
+adapter_test:
+retrieved: '2026-11-30'
+files:
+- path: ABLAB/ABLAB-epig.xml
+  url: https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/8c22928e-ad3d-429f-873a-780a72a90181/content
+  whole: false
+  trim: whole zip member ABLAB/ABLAB-epig.xml (Ablabius' two-line epigram, word-tokenized), kept byte-for-byte uncut
+- path: ABLAB/ABLAB-epig-app.xml
+  url: https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/8c22928e-ad3d-429f-873a-780a72a90181/content
+  whole: false
+  trim: whole zip member ABLAB/ABLAB-epig-app.xml (the rejected apparatus grain), kept byte-for-byte uncut
+- path: ARGVM_PL/ARGVM_PL-stic.xml
+  url: https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/8c22928e-ad3d-429f-873a-780a72a90181/content
+  whole: false
+  trim: whole zip member ARGVM_PL/ARGVM_PL-stic.xml (div2 carmina, unnumbered extra-text lines, xml:id errors),
+    kept byte-for-byte uncut
+- path: CARM_ARV/CARM_ARV-carm.xml
+  url: https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/8c22928e-ad3d-429f-873a-780a72a90181/content
+  whole: false
+  trim: whole zip member CARM_ARV/CARM_ARV-carm.xml (the Carmen Arvale, era code 1, undated), kept byte-for-byte uncut
+- path: COM_INC/COM_INC-atel.xml
+  url: https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/8c22928e-ad3d-429f-873a-780a72a90181/content
+  whole: false
+  trim: whole zip member COM_INC/COM_INC-atel.xml (a wholly Greek verse, non-NFC oxia accents), kept byte-for-byte
+    uncut
+- path: MIMOGR/MIMOGR-ince.xml
+  url: https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/8c22928e-ad3d-429f-873a-780a72a90181/content
+  whole: false
+  trim: whole zip member MIMOGR/MIMOGR-ince.xml (a repeated verse number "i"), kept byte-for-byte uncut
+- path: VAL_SORA/VAL_SORA-frag.xml
+  url: https://dspace-clarin-it.ilc.cnr.it/server/api/core/bitstreams/8c22928e-ad3d-429f-873a-780a72a90181/content
+  whole: false
+  trim: whole zip member VAL_SORA/VAL_SORA-frag.xml (numbered fragment divs, "0|1" extra-text lines), kept
+    byte-for-byte uncut

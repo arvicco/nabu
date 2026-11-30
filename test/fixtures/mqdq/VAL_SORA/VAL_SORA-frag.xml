@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title xml:id="VAL_SORA-frag">
+                    <title>carminum fragmenta</title>
+                    <title type="short">carminum fragmenta</title>
+                    <abbr>carm. frg.</abbr>
+                    <bibl>J. Blänsdorf, FPL, 2011</bibl>
+                </title>
+                <author xml:id="VAL_SORA" n="29.000">
+                    <name>Valerius Soranus</name>
+                    <date>fere 130 - 82 a.</date>
+                    <date ana="2">aetas liberae rei publicae</date>
+                    <persName>Q. Valerius Soranus</persName>
+                    <abbr>VAL. SOR.</abbr>
+                </author>
+                <respStmt>
+                    <resp>Reference basis text</resp>
+                    <name>J. Blänsdorf, FPL, 2011</name>
+                </respStmt>
+            </titleStmt>
+            <extent>
+                <measure unit="words" quantity="61">61</measure>
+            </extent>
+            <publicationStmt>
+                <publisher>
+                    <ref target="http://www.mqdq.it">Musisque Deoque</ref>
+                </publisher>
+                <pubPlace>
+                    <placeName>Venezia</placeName>, <country>ITALY</country>
+                </pubPlace>
+                <date when="2020-01-01">01/01/2020</date>
+                <availability>
+                    <p>Copyright 2020 - MQDQ Project</p>
+                    <licence target="http://creativecommons.org/licenses/by-sa/4.0">
+                        Distributed under a Creative Commons Attribution-ShareAlike 4.0 Unported License
+                    </licence>
+                </availability>
+            </publicationStmt>
+            <seriesStmt>
+                <title>Musisque Deoque</title>
+                <respStmt>
+                    <resp key="MQDQ">First developer of encoded collection</resp>
+                    <persName>Luigi Tessarolo</persName>
+                </respStmt>
+                <respStmt>
+                    <resp key="MQDQ">Principal investigator of collection</resp>
+                    <persName>Paolo Mastandrea</persName>
+                    <orgName>Università Ca' Foscari, Venezia</orgName>
+                </respStmt>
+                <respStmt>
+                    <resp key="MQDQ">PRIN 2005 - PRIN 2007: Italian Research Project funded by Miur</resp>
+                    <persName>Perrelli Raffaele</persName>
+                    <orgName>Università della Calabria</orgName>
+                    <persName>Viparelli Valeria</persName>
+                    <orgName>Università di Napoli Federico II</orgName>
+                    <persName>Gilberto Biondi</persName>
+                    <orgName>Università di Parma</orgName>
+                    <persName>Loriano Zurli</persName>
+                    <orgName>Università di Perugia</orgName>
+                </respStmt>
+                <respStmt>
+                    <resp key="MQDQ">Scientific persons-in-charge</resp>
+                    <name>Antonella Borgo</name>
+                    <name>Crescenzo Formicola</name>
+                    <name>Antonietta Iacono</name>
+                    <name>Massimo Manca</name>
+                    <name>Paola Paolucci</name>
+                    <name>Chiara Renda</name>
+                </respStmt>
+                <respStmt>
+                    <resp key="MQDQ">Text's metrical mark-up</resp>
+                    <name>Andrea Bacianini</name>
+                    <name>Costantino Moro</name>
+                </respStmt>
+                <respStmt>
+                    <resp key="MQDQ">Software for data migration, remodeling and editing</resp>
+                    <persName>Daniele Fusi</persName>
+                </respStmt>
+            </seriesStmt>
+            <sourceDesc>
+                <bibl>J. Blänsdorf, FPL, 2011</bibl>
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc>
+            <projectDesc>
+                <p>TEI-conformant markup, version P5, MQDQ profile</p>
+            </projectDesc>
+            <metDecl xml:id="md" type="met">
+                <metSym value="H">Esametri / Hexameters</metSym>
+                <metSym value="E">Distici elegiaci / Elegiac couplets</metSym>
+                <metSym value="h">Esametro / Hexameter</metSym><!-- in elegiac couplets -->
+                <metSym value="P">Pentametri / Pentameters</metSym>
+                <metSym value="p">Pentametro / Pentameter</metSym><!-- in elegiac couplets -->
+                <metSym value="A">Adonii / Adonians</metSym>
+                <metSym value="a">Adonio / Adonian</metSym><!-- in sapphic stanzas -->
+                <metSym value="Y">Anapesti / Anapaests</metSym>
+                <metSym value="N">Versi arcaici / Archaic verses</metSym><!-- verses of archaic poetry (saturni, cretici, bacchei, reiziani etc.)-->
+                <metSym value="S">Saffici / Sapphics</metSym><!-- without strophic structure -->
+                <metSym value="S1">Strofe saffiche / Sapphic stanzas</metSym><!-- with adonian in the fourth position: pattern SSSA -->
+                <metSym value="S2">Strofe saffiche ampliate / Expanded sapphic stanzas</metSym><!-- with adonian not in the fourth position -->
+                <metSym value="L">Alcaici / Alcaics</metSym><!-- without strophic structure -->
+                <metSym value="L1">Strofe alcaiche / Alcaic stanzas</metSym>
+                <metSym value="D">Asclepiadei / Asclepiadeans</metSym><!-- without strophic structure -->
+                <metSym value="D2">Strofe asclepiadee seconde / Second asclepiadean stanzas</metSym><!-- pattern DDDO -->
+                <metSym value="D3">Strofe asclepiadee terze / Third asclepiadean stanzas</metSym><!-- pattern DDOO -->
+                <metSym value="C">Archilochei / Archilocheans</metSym>
+                <metSym value="F">Endecasillabi falecii / Phalecian hendecasyllables</metSym>
+                <metSym value="O">Altri eolici / Other aeolics</metSym>
+                <metSym value="o">Altri eolici / Other aeolics</metSym><!-- asclepiadean stanzas -->
+                <metSym value="I">Ionici / Ionics</metSym>
+                <metSym value="G">Giambici / Iambic metres</metSym>
+                <metSym value="G1">Trimetri-Dimetri giambici / Iambic trimeter-dimeter</metSym>
+                <metSym value="T">Trocaici / Trochaic metres</metSym>
+                <metSym value="R">Ritmi / Rhythmic verses</metSym>
+                <metSym value="V">Altri metri / Other metres</metSym>
+                <metSym value="K">Commatici / Commatici</metSym>
+                <metSym value="W">Verso corrotto / Corrupt verse</metSym>
+                <metSym value="X">Linea non metrica / Extra-text</metSym>
+            </metDecl>
+        </encodingDesc>
+        <profileDesc>
+            <langUsage>
+                <language ident="lat">Latin</language>
+            </langUsage>
+            <textClass>
+                <keywords>
+                    <term type="form">poetry</term>
+                    <term type="source">literary</term>
+                    <term type="meter">Hexameters</term>
+                </keywords>
+            </textClass>
+            <creation>
+                <idno>1.00</idno>
+                <date></date>
+            </creation>
+        </profileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <div1 xml:id="d001" type="fragment" decls="#md" met="H">
+                <head>
+                    <title>1</title>
+                    <abbr>1</abbr>
+                </head>
+                <p xml:id="d001l1" n="0|1">
+                    <w xml:id="d001w1">Epoptides</w>
+                </p>
+                <lb/>
+                <l xml:id="d001l2" n="1">
+                    <w xml:id="d001w2">Accius</w>
+                    <w xml:id="d001w3">Hectorem</w>
+                    <w xml:id="d001w4">nollet</w>
+                    <w xml:id="d001w5">facere,</w>
+                    <w xml:id="d001w6">Hectora</w>
+                    <w xml:id="d001w7">mallet</w>
+                </l>
+            </div1>
+            <div1 xml:id="d002" type="fragment" decls="#md" met="H">
+                <head>
+                    <title>2</title>
+                    <abbr>2</abbr>
+                </head>
+                <p xml:id="d002l1" n="0|1">
+                    <w xml:id="d002w1">Epoptides</w>
+                </p>
+                <lb/>
+                <l xml:id="d002l2" n="1">
+                    <w xml:id="d002w2">Iuppiter</w>
+                    <w xml:id="d002w3">omnipotens</w>
+                    <w xml:id="d002w4">regum</w>
+                    <w xml:id="d002w5">rerumque</w>
+                    <w xml:id="d002w6">deumque</w>
+                </l>
+                <l xml:id="d002l3" n="2">
+                    <w xml:id="d002w7">Progenitor</w>
+                    <w xml:id="d002w8">genetrixque,</w>
+                    <w xml:id="d002w9">deum</w>
+                    <w xml:id="d002w10">deus,</w>
+                    <w xml:id="d002w11">unus</w>
+                    <w xml:id="d002w12">et</w>
+                    <w xml:id="d002w13">omnes</w>
+                </l>
+            </div1>
+            <div1 xml:id="d007" type="fragment" decls="#md" met="V">
+                <head>
+                    <title>7</title>
+                    <abbr>7</abbr>
+                </head>
+                <p xml:id="d007l1" n="0|1">
+                    <w xml:id="d007w1">Epoptides</w>
+                </p>
+                <lb/>
+                <l xml:id="d007l2" n="1">
+                    <w xml:id="d007w2">Vetus</w>
+                    <w xml:id="d007w3">adagio</w>
+                    <w xml:id="d007w4">est,</w>
+                    <w xml:id="d007w5">o</w>
+                    <w xml:id="d007w6">Publi</w>
+                    <w xml:id="d007w7">Scipio</w>
+                    <w xml:id="d007w8">...</w>
+                </l>
+            </div1>
+        </body>
+    </text>
+</TEI>

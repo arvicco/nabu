@@ -1,0 +1,16 @@
+sources:
+  mqdq:   # 02-sources row 481
+    # kind: machine-postured (kind_map source_kind literary/poetry).
+    lect: {posture: dates, note: "lat on every file (the header's language ident), staged by
+        date-band inference over the era-class envelope: the Augustan, early-imperial and
+        3rd–5th-century classes fall inside lat:cla / lat:late; the Republican class (-509…-27)
+        straddles lat:arch and lat:cla and the 6th–7th-century class straddles lat:late and
+        lat:med, so they stay bare lat; wholly Greek verses bare grc"}
+    dating: {posture: partial, note: "the header's 8-step era code (author/date ana) → the
+        class's signed-year envelope, class composition, on 636 of 642 files; codes 1
+        (peruetusta) and 8 (aetatis uariae) undated; the author's own life dates ride raw"}
+    places: {posture: unplaced, note: "the files name no place of composition — the pubPlace
+        Venezia is the publisher's"}
+    script: {posture: implied, note: "Latin alphabet throughout, Greek words and verses in Greek
+        letters (Ausonius, Terentianus Maurus, Lucilius …); the edition's brackets and cruces
+        kept"}
