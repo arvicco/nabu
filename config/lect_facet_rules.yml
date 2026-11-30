@@ -156,7 +156,9 @@ rules:
   # overwritten, so the last group reaches only unstaged texts. Unlike the
   # Greek dialect rules below, a stage-less dialect row pre-empts nothing
   # here: the one stage is upstream's explicit label, never inferred from a
-  # date. "no classification" (33) matches nothing. The rules read goh
+  # date. No late text is South Rhine Franconian or Middle Franconian, so
+  # those two dialects have no composing rule (a rule that can stage
+  # nothing is not declared). "no classification" (33) matches nothing. The rules read goh
   # documents only, so "mfrk." on a text upstream labels Old Saxon stays
   # bare osx.
   - id: goh-rea-stage
@@ -203,24 +205,6 @@ rules:
     facet: dialect
     match_prefix: "rhfrk."
     variety: rhfrk
-    onto: ["goh:late"]
-  - id: goh-rea-late-srhfrk
-    tier: certain
-    kind: compose
-    sources: [rea]
-    code: goh
-    facet: dialect
-    match_prefix: "srhfrk."
-    variety: srhfrk
-    onto: ["goh:late"]
-  - id: goh-rea-late-mfrk
-    tier: certain
-    kind: compose
-    sources: [rea]
-    code: goh
-    facet: dialect
-    match_prefix: "mfrk."
-    variety: mfrk
     onto: ["goh:late"]
   - id: goh-rea-dialect
     tier: certain
