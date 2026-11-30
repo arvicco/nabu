@@ -98,6 +98,32 @@ class ReconstructionBackupSetTest < Minitest::Test
                     "a whole-tree manual entry already covers its attic"
   end
 
+  # The flags beside the class: a granted manual drop (the emailed-archive
+  # case) and a granted crawl are carried like the drop and the crawl they
+  # are; a source both crawled and dropped is carried once.
+  def flagged_build
+    %w[dropped crawled both].each { |slug| FileUtils.mkdir_p(File.join(@canonical, slug)) }
+    added = %w[dropped crawled both].map { |slug| entry(slug) }
+    @registry = Nabu::SourceRegistry.new(@registry.each_source.to_a + added)
+    @verdicts += [Verdict.new(slug: "dropped", klass: :granted, computed: :granted, attic: false, manual_drop: true),
+                  Verdict.new(slug: "crawled", klass: :granted, computed: :granted, attic: false, crawl: true),
+                  Verdict.new(slug: "both", klass: :manual, computed: :manual, attic: false, manual_drop: true,
+                              crawl: true)]
+    build
+  end
+
+  def test_a_granted_manual_drop_and_a_granted_crawl_are_carried
+    result = flagged_build
+
+    dropped = result.entries.find { |e| e.path == File.join(@canonical, "dropped") }
+    refute_nil dropped, "a granted source that arrived as a manual drop has no re-fetch route — it is carried"
+    assert_match(/human/, dropped.reason)
+    crawled = result.entries.find { |e| e.path == File.join(@canonical, "crawled") }
+    refute_nil crawled, "a granted crawl is carried like any paced crawl"
+    assert_match(/paced/, crawled.reason)
+    assert_equal(1, result.entries.count { |e| e.path == File.join(@canonical, "both") })
+  end
+
   def test_the_remainder_counts_only_wired_unbacked_sources
     result = build
 
@@ -134,6 +160,8 @@ class ReconstructionBackupSetTest < Minitest::Test
     assert_includes text, "upstream-deleted bytes"
     assert_includes text, "re-sync remainder: 3 wired sources"
     assert_includes text, "restore order:"
+    assert_match(%r{sync the remainder desk by desk.*restore the \.attic/ subtrees \(after each source's first sync\)},
+                 text, "a restored attic alone blocks a git source's first clone")
   end
 
   def test_export_materializes_the_set_at_repo_relative_paths_and_is_rerunnable
@@ -154,6 +182,43 @@ class ReconstructionBackupSetTest < Minitest::Test
     File.write(File.join(@local, "ledger.txt"), "rows2")
     BackupSet.export(result, root: @tmp, dest: dest)
     assert_equal "rows2", File.read(File.join(dest, "local", "ledger.txt")), "a re-run refreshes in place"
+  end
+
+  # A re-export prunes what the live tree no longer holds (the regular
+  # backup's --delete): a stale database side-file left in the copy would
+  # be replayed over the newer main file on the receiver.
+  def test_a_re_export_prunes_files_gone_from_the_live_tree
+    File.write(File.join(@local, "history.sqlite3-wal"), "old frames")
+    dest = File.join(@tmp, "drive")
+    result = build
+    BackupSet.export(result, root: @tmp, dest: dest)
+    assert_path_exists File.join(dest, "local", "history.sqlite3-wal")
+
+    FileUtils.rm(File.join(@local, "history.sqlite3-wal"))
+    BackupSet.export(result, root: @tmp, dest: dest)
+
+    refute_path_exists File.join(dest, "local", "history.sqlite3-wal")
+  end
+
+  # Crawl runner state never travels: a carried pid file makes the
+  # receiver's `trickle start` refuse, a carried stop flag halts its first
+  # crawl. The rest of local/trickle/ (the logs) rides along.
+  def test_export_leaves_crawl_pid_files_and_stop_flags_behind
+    trickle = File.join(@local, "trickle")
+    FileUtils.mkdir_p(trickle)
+    File.write(File.join(trickle, "wellcome.pid"), "4242\n")
+    File.write(File.join(trickle, "wellcome.stop"), "")
+    File.write(File.join(trickle, "wellcome.log"), "START\n")
+    dest = File.join(@tmp, "drive")
+    FileUtils.mkdir_p(File.join(dest, "local", "trickle"))
+    File.write(File.join(dest, "local", "trickle", "e-rara.pid"), "99\n")
+
+    BackupSet.export(build, root: @tmp, dest: dest)
+
+    refute_path_exists File.join(dest, "local", "trickle", "wellcome.pid")
+    refute_path_exists File.join(dest, "local", "trickle", "wellcome.stop")
+    refute_path_exists File.join(dest, "local", "trickle", "e-rara.pid"), "an earlier export's pid file is pruned"
+    assert_path_exists File.join(dest, "local", "trickle", "wellcome.log")
   end
 
   def test_sizes_come_from_du_when_asked

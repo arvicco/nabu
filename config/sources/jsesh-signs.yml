@@ -1,0 +1,17 @@
+jsesh-signs:
+  adapter: Nabu::Adapters::JseshSigns
+  adopted: "2026-11-29"
+  group: signs   # the sign-restore sweep: enable signs && sync signs makes the hiero card whole
+  kind: module   # machinery-only — JSesh's sign-layer data on the Egyptian card, zero document rows
+  requires: [unikemet]   # the card it joins is the Unikemet card (code lane = kEH_JSesh);
+                   # JSesh-only codes ride that same lane, so without the
+                   # sign spine there is no card to extend.
+  axes: [egyptian]
+  wired: true    # first fetch 2026-11-29: the pinned file landed (sha256 4701c34e…).
+  # JSesh's signs_description.xml (github.com/rosmord/jsesh, pinned commit
+  # f463cdd6): 6,800 signs by JSesh code — variant-of (2,954), contains
+  # (5,017), MdC transliteration values (2,630), tags (14,702), sign notes
+  # (519). ONE raw file, sha256-pinned; never the fonts or the code.
+  # LICENSE: the README's "the file … signs_description.xml is licensed
+  # under CC-BY" (4.0) → class attribution.
+  sync_policy: manual   # the file still moves upstream; a re-pin is an owner decision

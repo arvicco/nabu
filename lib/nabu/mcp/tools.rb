@@ -289,7 +289,7 @@ module Nabu
       def initialize(catalog:, fulltext:, alignments: nil, ledger: nil, links: nil, registry: nil,
                      enabled_slugs: nil, pleiades: nil, sign_list: nil, tibetan_words: nil, lects: nil,
                      readings: nil, hieroglyphs: nil, lect_rules: nil, lect_override_tiers: nil,
-                     vectors: nil, facet_map: nil, scan_anchors: nil)
+                     vectors: nil, facet_map: nil, scan_anchors: nil, jsesh_signs: nil)
         @catalog = catalog
         # The reference-scan anchors (config/scan_anchors.yml — static,
         # loaded once by the entrypoint): nabu_define/nabu_show citations a
@@ -346,6 +346,9 @@ module Nabu
         # each seam's memoized load_default.
         @readings = readings
         @hieroglyphs = hieroglyphs
+        # The JSesh sign-description panel on the Egyptian card (canonical/
+        # jsesh-signs), the same nil / instance / :auto posture.
+        @jsesh_signs = jsesh_signs
         # The Pleiades gazetteer slot (P44-3): nil (gazetteer-less —
         # nabu_place id queries still count holdings, nabu_show serves no
         # findspot key, byte-identical to the pre-P44 payloads), a loaded

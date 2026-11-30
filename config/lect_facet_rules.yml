@@ -126,6 +126,23 @@ rules:
       "nk": "egy:nk"
       "tip-roman": "egy/trad"
 
+  # ── PNM (facet `period` on source pnm): the same three-slice vocabulary
+  # and the same ruled targets as egy-aes-period, transcribing PNM's own
+  # dating sort codes — both codes inside dynasties 11–17 → mk-sip (11,018
+  # inscriptions at the v6 census), both from the 18th Dynasty on → nk
+  # (7,013), both before the 11th → ok-fip (1). An inscription whose
+  # codes straddle two slices ("SIP or early 18th Dyn.", "FIP - 11th
+  # Dyn.": 634) mints no facet and stays bare egy.
+  - id: egy-pnm-period
+    tier: certain
+    sources: [pnm]
+    code: egy
+    facet: period
+    map:
+      "ok-fip": "egy:old"
+      "mk-sip": "egy:mid"
+      "nk": "egy:nk"
+
   # ── Owner ruling 2026-08-09: the Coptic Scriptorium corpus tags its
   # dialect per document ("Sahidic Coptic" 417 · "Bohairic Coptic" 62,
   # censused at ruling); the adapter surfaces it as the `dialect` facet.
@@ -139,6 +156,27 @@ rules:
     map:
       "Sahidic Coptic": "cop/sah"
       "Bohairic Coptic": "cop/boh"
+
+  # ── Kyprianos (the Würzburg ritual-texts database): every text and
+  # catalogue manuscript carries upstream's own Coptic dialect label (help
+  # page: Bohairic, Fayumic, Mesokemic, Sahidic, Hermopolitan, Lycopolitan,
+  # Akhmimic; "(non-standard)" appended where the text diverges from the
+  # literary standard), surfaced as the `dialect` facet. The matcher's
+  # parenthetical strip folds "Sahidic (non-standard)" and "Sahidic (?)"
+  # onto Sahidic — non-standard Sahidic is still Sahidic. The mixed values
+  # ("Sahidic with Fayumic features" …) and the dialects with no registry
+  # variety (Fayumic, Akhmimic, Lycopolitan, Hermopolitan) stay honestly
+  # unmatched on the bare cop anchor. Census 2026-11-29, texts: Sahidic 57 +
+  # non-standard 178 + "(?)" 1 = 236 of 355; catalogue manuscripts: Sahidic
+  # 234, Bohairic 11 (documents, the dry parse of the pinned export).
+  - id: kyprianos-dialect
+    tier: certain
+    sources: [kyprianos]
+    code: cop
+    facet: dialect
+    map:
+      "Sahidic": "cop/sah"
+      "Bohairic": "cop/boh"
 
   # ── Owner-ruled 2026-08-09 + P66-1: the Avestan stage split. The adapter
   # derives avestan-stage per page from its verse anchors (the Gathic

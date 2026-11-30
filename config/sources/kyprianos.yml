@@ -1,0 +1,34 @@
+kyprianos:   # 02-sources row 476
+  adapter: Nabu::Adapters::Kyprianos
+  adopted: "2026-11-29"
+  # egyptian: the Coptic magical papyri (cop, its dialects) with Demotic and
+  # Greek companions; epigraphy: ritual objects at the artifact grain —
+  # papyri, ostraca, lead and silver lamellae, incantation bowls — with
+  # findspots, Trismegistos numbers and copy dates.
+  axes: [egyptian, epigraphy]
+  siblings: ["-en"]  # text ids are digits-only (t<id>), so the literal -en tail
+                     # is unambiguous; show --parallel pairs t<id>:<line> with
+                     # t<id>-en:<line> where the translation's line markers
+                     # follow the edition's lines.
+  translations: true  # every text's English translation as a -en sibling,
+                      # cut at its own line markers (the elephantine -en mold)
+  wired: true    # first sync 2026-11-29: 1,766 documents / 13,428 passages (6,806
+                 # original + 6,622 English), 0 errored, 0 skipped — exactly the dry parse.
+  # The Kyprianos Database of Ancient Ritual Texts and Objects (Würzburg, the
+  # Coptic Magical Papyri project; coptic-magic.phil.uni-wuerzburg.de): the
+  # help page's dated CSV exports of 24 July 2026 — Manuscripts (1,172
+  # objects, KYP M<n>) and the Texts exports table (355 texts, KYP T<n>,
+  # each a full edition with an English translation). Document = text
+  # (urn:nabu:kyprianos:t<id>, passages = the edition's numbered lines),
+  # its -en translation sibling, and one metadata-only document per
+  # manuscript no text cites (urn:nabu:kyprianos:m<id> — dates, findspot
+  # with its Trismegistos place id, TM numbers, category, material).
+  # LICENCE, the help page §8 verbatim: "The Kyprianos Database is made
+  # available under the Open Database License:
+  # http://opendatacommons.org/licenses/odbl/1.0/. Any rights in individual
+  # contents of the database are licensed under the Database Contents
+  # License: http://opendatacommons.org/licenses/dbcl/1.0/" → attribution
+  # (share-alike on adapted databases). FETCH: two sha256-pinned FileFetch
+  # downloads; upstream publishes each update under a new dated filename,
+  # so a new release is a re-pin → sync_policy manual.
+  sync_policy: manual

@@ -22,7 +22,8 @@ module Nabu
         "trismegistos-geo" => "TrismegistosGeo",
         "cigs" => "Cigs",
         "osl" => "Osl",
-        "unikemet" => "Unikemet"
+        "unikemet" => "Unikemet",
+        "jsesh-signs" => "JseshSigns"
       }.freeze
 
       # Place-ref namespace → the gazetteer source that answers it.

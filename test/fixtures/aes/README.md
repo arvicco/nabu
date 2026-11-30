@@ -85,3 +85,30 @@ Store::TimelineBuilder::AesDates. What they cover:
 | IMLY3YQIZFHHNJUGOZXVPOJTGU | 〈TEXT〉 placeholder | the 0001/0001 placeholder pair, empty labels | "3 = Fundstellen" (thesaurus root) |
 
 Refresh recipe: copy `canonical/aed/files/<id>_hiero.xml` for each id.
+
+## The ORAEC record fixtures (`oraec/`)
+
+`oraec/` mirrors the ORAEC record clone the fetch lands at
+`canonical/aes/oraec/` (github.com/oraec/corpus_raw_data, main at
+`b83a0ee5fae27a40d4c0a2a9a8c9c2973d45e9cd`, last push 2024-06-03),
+retrieved 2026-11-29. The repo serves one JSON per text (oraec1 ..
+oraec13026: title, TLA date/find-spot/object-type labels with thesaurus
+ids, bibliography, material, condition, holding location, inventory, the
+sentences again), `oraec_hierarchical_path.tsv` (each oraec id's TLA object
+path; its last link is the AES text id — 13,026 of 13,026 join), the
+crosswalk tables, the `collocation/` and `statistics/` folders of derived
+counts, and its README with the per-file licences (oraec*.json and the path
+table "cc-by-sa-4.0", mapping_oraec_trismegistos.csv "cc0"). The adapter's
+cone takes the records, the path table, the Trismegistos table and the
+README; the derived folders and the two Karnak mappings (no licence stated)
+are never fetched.
+
+| file | trim |
+|---|---|
+| `oraec/README.md` | whole |
+| `oraec/oraec{482,168,8396,8667,5614,12806,2991}.json` | whole — the records of the seven fixture texts (3F5K…, 5YVC…, 26BP…, IMLY…, NS6B…, 2PD2…, YSJ3…) |
+| `oraec/oraec_hierarchical_path.tsv` | the seven rows of those oraec ids, byte-verbatim CRLF lines |
+| `oraec/mapping_oraec_trismegistos.csv` | the header and its first three rows (no fixture text carries a TM number upstream) |
+
+Copied from a clone of the repo into this directory (whole files with `cp`,
+the two tables cut by line with `grep`/`head`).

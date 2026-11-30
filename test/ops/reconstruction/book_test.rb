@@ -12,7 +12,7 @@ require "nabu/ops/reconstruction/book"
 # byte-refreshed at the gate like site/_data. This suite therefore guards
 # its SHAPE and COVERAGE from TRACKED inputs only, never a byte diff and
 # never local/ or canonical/: the public_stable class is the minimal
-# command path (enable all / sync --all + the axis vocabulary), every
+# command path (enable all + the desk-by-desk sync over the axis vocabulary), every
 # exception-class source computable from tracked inputs appears exactly
 # once (a new manual/rail/restricted source turns this red until the book
 # is regenerated), no blocked holding is named, every section stands,
@@ -128,9 +128,8 @@ class ReconstructionBookTest < Minitest::Test
     assert_includes stable, "bin/nabu enable SLUG && bin/nabu sync SLUG"
     assert_includes stable, "**One desk**"
     assert_includes stable, "bin/nabu enable korean && bin/nabu sync korean"
-    assert_includes stable, "**The whole library:**"
+    assert_includes stable, "**The whole library"
     assert_includes stable, "bin/nabu enable all"
-    assert_includes stable, "bin/nabu sync --all"
     axes = Nabu::AxisRegistry.load(File.join(ROOT, "config", "axes.yml")).names
     refute_empty axes
     axes.each { |name| assert_includes stable, "[`#{name}`](axes.md##{name})" }
@@ -140,6 +139,33 @@ class ReconstructionBookTest < Minitest::Test
                                              registry[slug].credentials)
     end
     assert_empty stray, "the public_stable section lists ungated sources instead of the command path: #{stray}"
+  end
+
+  # `sync --all` runs only the automatic-policy sources; manual- and
+  # frozen-policy sources come back by name or by desk. Every wired source
+  # belongs to a desk, so the whole-library route is the desks together.
+  def test_the_whole_library_route_re_acquires_by_desk
+    stable = class_lists(rendered)[/### [^\n]*`public_stable`.*?(?=^### )/m]
+    axes = Nabu::AxisRegistry.load(File.join(ROOT, "config", "axes.yml")).names
+
+    assert_includes stable, "bin/nabu sync --axis #{axes.join(',')}"
+    refute_match(%r{^bin/nabu sync --all$}, stable, "sync --all is never the whole-library route")
+    auto = registry.each_source.count { |e| e.source? && e.wired && e.sync_policy == "auto" }
+    assert_includes stable, "`sync --all` runs only the #{auto} automatic-policy sources"
+    orphans = registry.each_source.select { |e| e.source? && e.wired && e.axes.empty? }.map(&:slug)
+    assert_empty orphans, "a wired source on no desk would be missed by the desk route"
+  end
+
+  def test_the_combined_path_carries_by_flag_and_restores_attics_after_the_first_sync
+    combined = section(rendered, SECTIONS[6])
+
+    assert_includes combined, "paced-crawl trees — every source whose adapter declares a crawl schedule, " \
+                              "whatever its class"
+    assert_includes combined, "manual-drop trees — every source with a manual recipe, whatever its class"
+    assert_match(%r{`\.attic/` subtrees .*after .*first sync}m, combined)
+    assert_includes combined, "--root DEST"
+    assert_match(/pid files and stop flags/, combined)
+    assert_match(/run cards .* approvals/m, combined)
   end
 
   def test_committed_book_names_no_blocked_holding
@@ -218,8 +244,6 @@ class ReconstructionBookTest < Minitest::Test
     combined = section(committed, SECTIONS[6])
     assert_includes combined, "reconstruct backupset"
     assert_includes combined, "`local/` whole"
-    assert_includes combined, "paced-rail trees"
-    assert_includes combined, "manual-class trees"
     assert_includes combined, ".attic/"
     assert_includes combined, "--export DEST"
     assert_includes combined, "reconstruct check"

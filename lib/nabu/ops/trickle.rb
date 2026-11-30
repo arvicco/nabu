@@ -185,7 +185,7 @@ module Nabu
         ledger = -> { File.file?(config.history_path) ? Nabu::Store.connect(config.history_path, readonly: true) : nil }
         LongRuns::CrawlFollowUp.new(cards: cards, slug: entry.slug, deferred: entry.index_deferred?,
                                     started_by: RunCards.started_by, approval_id: approval_id, out: $stdout,
-                                    ledger: ledger).run!(summary.load_card)
+                                    ledger: ledger, added: summary.added).run!(summary.load_card)
       end
       private_class_method :guard_factory, :follow_up
 

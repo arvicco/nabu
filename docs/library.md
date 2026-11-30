@@ -2873,3 +2873,30 @@ Bacons, Dorothy Osborne, Pepys — 2.16 million words, every sentence
 parsed and every word lemmatized (4,969 / 105,382). Each letter carries
 its writer and recipient, their relationship, and its date.
 CC BY-NC-SA 4.0 (nc).
+
+**`kyprianos`** — the Kyprianos Database of Ancient Ritual Texts and
+Objects (the Coptic Magical Papyri project, Würzburg): 355 magical
+texts, almost all Coptic — curses, love and separation spells, healing,
+protection, exorcism — each edited line by line with an English
+translation beside it, and a catalogue of 1,172 manuscripts and objects
+(formularies, amulets, ostraca, lead and silver lamellae, Aramaic
+incantation bowls) with findspot, date, material and Trismegistos
+number (1,766 documents / 13,428 passages; 1,058 of the documents are
+catalogue records without text). Open Database License 1.0.
+
+**`pnm`** — Persons and Names of the Middle Kingdom and early New
+Kingdom (Alexander Ilin-Tomich, Mainz): the people named on Egyptian
+stelae, statues, offering tables, coffins, seals and papyri from
+Mentuhotep II to Amenhotep III. One document per inscription, one
+passage per person attested — the titles and the name as written, in
+transliteration, with the hieroglyphic spelling, the name's and titles'
+dictionary records, and the family named on the same object
+(18,666 inscriptions / 60,478 attestations). Dated by dynasty, placed
+by provenance. CC BY 4.0.
+
+**`jsesh-signs`** — the sign description file of Serge Rosmorduc's
+JSesh hieroglyphic editor: 6,800 signs by their JSesh codes, with
+variants, component signs, transliteration values and descriptive tags.
+A module on the Egyptian sign card: encoded signs gain JSesh's
+relations and values, and some three thousand signs Unicode never
+encoded get a card of their own. CC BY 4.0 (that file only).

@@ -74,6 +74,44 @@ class ReconstructionSourceClassTest < Minitest::Test
     assert_equal :granted, classifier(grants_path: write_grants("aclt")).classify("aclt").klass
   end
 
+  # The access route and the transport flags are separate facts: a granted
+  # source whose bytes arrived as a manual drop (aclt) or by a paced crawl
+  # (niupepa) keeps its class AND carries the flag, so the backup set and
+  # the plan treat it as the drop or the crawl it is.
+  def test_manual_drop_and_crawl_are_flags_beside_the_class
+    classes = classifier(grants_path: write_grants("aclt", "niupepa"))
+
+    aclt = classes.classify("aclt")
+    assert_equal :granted, aclt.klass
+    assert aclt.manual_drop, "a docs/manual recipe flags the source a manual drop whatever its class"
+    refute aclt.crawl
+
+    niupepa = classes.classify("niupepa")
+    assert_equal :granted, niupepa.klass
+    assert niupepa.crawl, "a declared PacedCrawl schedule flags the source a crawl whatever its class"
+
+    plain = classes.classify("perseus-greek")
+    refute plain.manual_drop
+    refute plain.crawl
+  end
+
+  def test_a_verdict_built_without_flags_defaults_them_false
+    verdict = SourceClass::Verdict.new(slug: "x", klass: :manual, computed: :manual, attic: false)
+
+    refute verdict.manual_drop
+    refute verdict.crawl
+  end
+
+  def test_census_lists_the_flagged_sources
+    census = classifier(grants_path: write_grants("aclt")).census
+
+    assert_includes census[:manual_drop], "aclt"
+    assert_includes census[:crawl], "wellcome"
+    text = SourceClass.render(census, local_dir: File.join(@tmp, "absent-local"))
+    assert_match(/crawl \(declared schedule, any class\) — \d+/, text)
+    assert_match(%r{manual drop \(docs/manual recipe, any class\) — \d+}, text)
+  end
+
   def test_a_research_private_source_without_a_recipe_resolves_restricted
     verdict = classifier.classify("seal")
 
@@ -143,7 +181,8 @@ class ReconstructionSourceClassTest < Minitest::Test
   def test_render_prints_counts_attic_and_local_inventory
     local = File.join(@tmp, "local")
     FileUtils.mkdir_p(File.join(local, "config"))
-    census = { counts: SourceClass::CLASSES.to_h { |klass| [klass, 1] }, attic: %w[cbeta] }
+    census = { counts: SourceClass::CLASSES.to_h { |klass| [klass, 1] }, attic: %w[cbeta], crawl: [],
+               manual_drop: [] }
 
     text = SourceClass.render(census, local_dir: local)
 
@@ -152,5 +191,11 @@ class ReconstructionSourceClassTest < Minitest::Test
     assert_match(%r{config/\s+present}, text)
     assert_match(%r{shelves/\s+absent}, text)
     assert_includes text, "mined-links.sqlite3"
+  end
+
+  def test_the_local_inventory_names_every_runner_and_build_directory
+    names = SourceClass::LOCAL_INVENTORY.map(&:first)
+
+    %w[runs/ rebuild/ reuse/ trickle/].each { |name| assert_includes names, name }
   end
 end

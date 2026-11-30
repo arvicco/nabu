@@ -13,9 +13,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 49 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 50 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 29 November 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 30 November 2026)</span> |
 |---|---|---|---|---|
 | `aio` | inscriptions | attribution | wired · manual | 4,002 docs / 67,429 passages |
 | `armepic` | inscriptions | nc | wired · manual | 50 docs / 374 passages |
@@ -42,6 +42,7 @@ A source wears every desk it serves — these 49 answer this desk. Holdings are 
 | `irt` | texts | attribution | wired · manual | 3,285 docs / 10,465 passages |
 | `isicily` | inscriptions | attribution | wired · manual | 6,723 docs / 17,921 passages |
 | `itant` | inscriptions | nc | wired · manual | 1,160 docs / 1,283 passages |
+| `kyprianos` | texts | attribution | wired · manual | 1,766 docs / 13,428 passages |
 | `lexlep` | inscriptions | nc | wired · manual | 494 docs / 570 passages |
 | `lexlep-words` | dictionary | nc | wired · manual | 627 entries |
 | `memis` | inscriptions | attribution | wired · manual | 51 docs / 473 passages |
@@ -67,7 +68,7 @@ A source wears every desk it serves — these 49 answer this desk. Holdings are 
 | `ucd` | feature module | open | wired · manual | nothing held yet |
 | `usep` | texts | nc | wired · manual | 3,993 docs / 11,205 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 29 November 2026)</span>: `lat` 731,851 · `grc` 102,227 · `xna` 36,758 · `eng` 32,114 · `hit` 21,209 · `non` 20,442 · `tam-Latn` 10,706 · `ett` 6,288 · `gmy` 5,890 · `tel-Latn` 5,104 … and 106 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 30 November 2026)</span>: `lat` 731,856 · `grc` 102,750 · `xna` 36,758 · `eng` 32,467 · `hit` 21,209 · `non` 20,442 · `tam-Latn` 10,706 · `ett` 6,288 · `gmy` 5,890 · `tel-Latn` 5,104 … and 107 more (`nabu axis epigraphy` lists all).
 
 ## The desk's instruments
 

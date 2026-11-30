@@ -1,0 +1,12 @@
+
+<https://pnm.uni-mainz.de/inscription/48#91> <https://pnm.uni-mainz.de/ontology#has_title>
+    <https://pnm.uni-mainz.de/title/0> .
+
+<https://pnm.uni-mainz.de/inscription/965#43439> <https://pnm.uni-mainz.de/ontology#has_title>
+    <https://pnm.uni-mainz.de/title/0> .
+
+<https://pnm.uni-mainz.de/inscription/1215#5630> <https://pnm.uni-mainz.de/ontology#has_title>
+    <https://pnm.uni-mainz.de/title/0> .
+
+<https://pnm.uni-mainz.de/inscription/436#4435> <https://pnm.uni-mainz.de/ontology#has_title>
+    <https://pnm.uni-mainz.de/title/0> .

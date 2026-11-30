@@ -109,6 +109,33 @@ module Nabu
     # parse would make this source's documents depend on a tree its
     # identity stamp does not cover.
     #
+    # == The ORAEC per-text record (parse time, from canonical/aes/oraec)
+    #
+    # ORAEC's raw data (github.com/oraec/corpus_raw_data, last push
+    # 2024-06-03) republishes the SAME January-2018 extract as one JSON per
+    # text, oraec1..oraec13026, with the text's catalogue record beside it.
+    # It is not a second corpus: oraec_hierarchical_path.tsv names each
+    # oraec id's TLA object path, whose last link is the TLA text — the AES
+    # text id (census 2026-11-29: 13,026 of 13,026 join, one to one, and
+    # every JSON's credits.source names the same id's aed-tei file). The
+    # fetch lands a sparse clone of it at oraec/ inside this workdir
+    # (declared in materialized_paths: its HEAD joins this source's
+    # identity), so the join is this source's own tree, never a
+    # cross-source read. Each original document gains, verbatim and only
+    # when present: oraec_id, oraec_title (the text title / its object),
+    # tla_path (the TLA object hierarchy), bibliography, dating (the TLA
+    # thesaurus date labels with their thesaurus ids — the same labels the
+    # AED header carries, on all 12,838 texts both date; ORAEC adds no
+    # bounds, so the timeline keeps the AED header's numeric grain and no
+    # label is turned into years here), origin (find-spot labels + ids;
+    # thesaurus category and unknown nodes dropped, the AED NON_SITES
+    # stance), object_types (and the object_type facet, folded in
+    # config/kind_map.yml), material, condition, location, inventory, and
+    # tm_nr from mapping_oraec_trismegistos.csv (1,244 texts). ORAEC
+    # writes HTML entities into titles and bibliography (&quot; &#039;
+    # &amp;) — decoded here at the boundary. The -de siblings carry none of
+    # it (they are the same text in translation).
+    #
     # == License / fetch / freshness
     #
     # CC BY-SA 4.0, verbatim in the repo README: "All files: CC-BY-SA 4.0"
@@ -117,7 +144,13 @@ module Nabu
     # zips (~114 MB, an ANNIS re-export of the same data) stay outside the
     # cone. The snapshot is FROZEN (January 2018; TLA itself is at corpus
     # v20) → sync_policy manual; the official TLA Hugging Face datasets are
-    # the freshness channel (P28-2's lane).
+    # the freshness channel (P28-2's lane). ORAEC's README states the
+    # licences per file: oraec1.json .. oraec13026.json and
+    # oraec_hierarchical_path.tsv "cc-by-sa-4.0",
+    # mapping_oraec_trismegistos.csv "cc0" — the same attribution class.
+    # Its cone is those files + the README; the collocation and statistics
+    # folders (~390 MB, derived counts) and the two Karnak mappings (no
+    # licence stated in the README) stay outside it.
     class Aes < Nabu::Adapter
       REPO_URL = "https://github.com/simondschweitzer/aes"
 
@@ -126,6 +159,21 @@ module Nabu
       SPARSE_PATHS = ["files/aes", "README.md"].freeze
 
       DATA_DIR = File.join("files", "aes").freeze
+
+      # The ORAEC record clone (class note), materialized at oraec/.
+      ORAEC_URL = "https://github.com/oraec/corpus_raw_data"
+      ORAEC_DIR = "oraec"
+      ORAEC_SPARSE = ["/oraec[0-9]*.json", "/oraec_hierarchical_path.tsv", "/mapping_oraec_trismegistos.csv",
+                      "/README.md"].freeze
+      ORAEC_PATHS = "oraec_hierarchical_path.tsv"
+      ORAEC_TM = "mapping_oraec_trismegistos.csv"
+      ORAEC_TEXT_LINK = %r{thesaurus-linguae-aegyptiae\.de/text/([A-Z0-9]+)}
+      # Thesaurus nodes that name no site or no object type: the roots and
+      # the unknown markers (the AedTextHeaders NON_SITES stance).
+      ORAEC_NON_SITES = ["3 = Fundstellen", "(unbestimmt)", "(unbekannt)", "Nekropolen", "Siedlung"].freeze
+      ORAEC_NON_TYPES = ["21 = Objekttyp"].freeze
+      HTML_ENTITY = /&(?:#(\d+)|#x([0-9a-fA-F]+)|(quot|amp|apos|lt|gt));/
+      NAMED_ENTITIES = { "quot" => '"', "amp" => "&", "apos" => "'", "lt" => "<", "gt" => ">" }.freeze
 
       LANGUAGE = "egy"
       TRANSLATION_LANGUAGE = "ger"
@@ -180,6 +228,10 @@ module Nabu
         MANIFEST
       end
 
+      # The ORAEC clone beside upstream's tree (class note) — a nested git
+      # checkout whose HEAD the identity walker reads.
+      def self.materialized_paths = [ORAEC_DIR]
+
       # +translations+: when true (the registry row's posture), discover
       # also yields one -de sibling ref per text with ≥1 translated
       # sentence, parsed from the same subcorpus file.
@@ -187,6 +239,7 @@ module Nabu
         super()
         @translations = translations
         @cache = nil
+        @oraec = {}
       end
 
       # One DocumentRef per AED text across files/aes/_aes_*.json (plus -de
@@ -214,9 +267,14 @@ module Nabu
 
       # Sparse GitFetch (class note): only the files/aes cone + the root
       # README materialize; the attic/breaker choreography is the shared one.
+      # Then the ORAEC record clone at oraec/ (its own sparse cone, its own
+      # attic under .attic/oraec), after the outer tree exists.
       def fetch(workdir, progress: nil, force: false)
-        git_fetch!(repo_url: repo_url, workdir: workdir, progress: progress, force: force,
-                   sparse: SPARSE_PATHS)
+        report = git_fetch!(repo_url: repo_url, workdir: workdir, progress: progress, force: force,
+                            sparse: SPARSE_PATHS)
+        oraec = fetch_oraec!(workdir, progress: progress, force: force)
+        notes = [report.notes, "oraec #{oraec.sha[0, 12]}", attic_notes(oraec.atticked)]
+        report.with(notes: notes.compact.reject(&:empty?).join("; "))
       end
 
       private
@@ -224,6 +282,32 @@ module Nabu
       # Seam for tests (the house local-git pattern).
       def repo_url
         REPO_URL
+      end
+
+      def oraec_url
+        ORAEC_URL
+      end
+
+      def fetch_oraec!(workdir, progress:, force:)
+        dir = File.join(workdir, ORAEC_DIR)
+        GitFetch.sync!(repo_url: oraec_url, dir: dir, attic_dir: File.join(workdir, ATTIC_DIRNAME, ORAEC_DIR),
+                       progress: progress, sparse: ORAEC_SPARSE,
+                       guard: ->(doomed) { guard_oraec_deletions!(dir, doomed, force: force) })
+      rescue Shell::Error => e
+        raise FetchError, "aes: the ORAEC record fetch failed for #{oraec_url} into #{dir}: #{e.message}"
+      end
+
+      # The breaker for the record clone: its deletions never touch what
+      # discover yields, so the shared guard cannot see them — the same
+      # threshold over the record files instead.
+      def guard_oraec_deletions!(dir, doomed, force:)
+        return if force || doomed.empty?
+
+        held = Dir.glob(File.join(dir, "oraec[0-9]*.json")).size
+        return if doomed.size <= MASS_DELETION_THRESHOLD * held
+
+        raise SyncAborted.new(existing_count: held, would_withdraw_count: doomed.size,
+                              threshold: MASS_DELETION_THRESHOLD)
       end
 
       def document_refs(workdir)
@@ -318,6 +402,9 @@ module Nabu
         findspot = sentence["findspot"].to_s
         facets["period"] = facet(PERIOD_FACETS[date], raw: date) if PERIOD_FACETS.key?(date)
         facets["findspot"] = facet(FINDSPOT_FACETS[findspot], raw: findspot) if FINDSPOT_FACETS.key?(findspot)
+        record = oraec_metadata(document_ref)
+        types = record.fetch("object_types", [])
+        facets["object_type"] = { "value" => types.join(" | ") } unless types.empty?
         {
           "subcorpus" => document_ref.metadata.fetch("subcorpus"),
           "text_id" => document_ref.metadata.fetch("text"),
@@ -325,7 +412,109 @@ module Nabu
           "date" => presence(date),
           "findspot" => presence(findspot),
           "facets" => facets
+        }.merge(record).compact
+      end
+
+      # -- the ORAEC record (class note) -------------------------------------
+
+      # The text's ORAEC fields, {} when the clone is absent or does not
+      # name the text.
+      def oraec_metadata(document_ref)
+        workdir = File.dirname(File.expand_path(document_ref.path), 3)
+        index = oraec_index(workdir)
+        oraec_id = index[:ids][document_ref.metadata.fetch("text")] or return {}
+
+        path = File.join(workdir, ORAEC_DIR, "#{oraec_id}.json")
+        raise ParseError, "#{path}: the ORAEC record the path table names is missing" unless File.file?(path)
+
+        record = JSON.parse(SourceRead.utf8_file(path, label: "aes oraec")).fetch(oraec_id) do
+          raise ParseError, "#{path}: no #{oraec_id} record"
+        end
+        oraec_fields(oraec_id, record, index)
+      rescue JSON::ParserError => e
+        raise ParseError, "#{path}: malformed ORAEC JSON: #{e.message}"
+      end
+
+      def oraec_fields(oraec_id, record, index)
+        {
+          "oraec_id" => oraec_id,
+          "oraec_title" => decoded(record["title"]),
+          "tla_path" => index[:paths][oraec_id],
+          "bibliography" => decoded(record["bibliography"]),
+          "dating" => labelled(record["date"], "date", "label"),
+          "origin" => labelled(record["origplace"], "origplace", "name", drop: ORAEC_NON_SITES),
+          "object_types" => labelled(record["objecttype"], "objecttype", "label", drop: ORAEC_NON_TYPES)
+                            &.map { |entry| entry["label"] }&.uniq,
+          "material" => labelled(record["material"], "material", "label")&.map { |entry| entry["label"] }&.uniq,
+          "condition" => decoded(record["condition"]),
+          "location" => labelled(record["location"], "location", "name"),
+          "inventory" => inventory(record["idno"]),
+          "tm_nr" => index[:tm][oraec_id]
         }.compact
+      end
+
+      # ORAEC's idno repeats each inventory number (object and text level);
+      # one of each, nil when none.
+      def inventory(idno)
+        numbers = Array(idno).filter_map { |value| decoded(value) }.uniq
+        numbers.empty? ? nil : numbers
+      end
+
+      # [{<as> => label, "ths" => thesaurus id}] for a list of {key, "id"}
+      # entries; nil when none survive.
+      def labelled(entries, key, as, drop: [])
+        list = Array(entries).filter_map do |entry|
+          label = decoded(entry[key])
+          next if label.nil? || drop.include?(label)
+
+          { as => label, "ths" => presence(entry["id"]) }.compact
+        end
+        list.empty? ? nil : list
+      end
+
+      # The clone's two tables, read once per workdir: { ids: text id →
+      # oraec id, paths: oraec id → TLA path, tm: oraec id → TM number }.
+      def oraec_index(workdir)
+        @oraec[workdir] ||= begin
+          dir = File.join(workdir, ORAEC_DIR)
+          ids = {}
+          paths = {}
+          tsv = File.join(dir, ORAEC_PATHS)
+          if File.file?(tsv)
+            SourceRead.utf8_lines(tsv, label: "aes oraec paths") do |line|
+              oraec_id, plain, html = line.chomp.split("\t", 3)
+              text_id = html.to_s.scan(ORAEC_TEXT_LINK).flatten.last
+              next if text_id.nil?
+
+              ids[text_id] = oraec_id
+              paths[oraec_id] = decoded(plain)
+            end
+          end
+          { ids: ids, paths: paths, tm: oraec_tm(File.join(dir, ORAEC_TM)) }
+        end
+      end
+
+      def oraec_tm(path)
+        return {} unless File.file?(path)
+
+        pairs = SourceRead.utf8_lines(path, label: "aes oraec trismegistos").drop(1).map do |line|
+          line.chomp.split(",", 2).map { |field| field.to_s.strip }
+        end
+        pairs.reject { |_id, tm| tm.empty? }.to_h
+      end
+
+      # HTML entities decoded once (ORAEC writes &quot; &#039; &amp; into
+      # titles and bibliography), then NFC; blank → nil.
+      def decoded(value)
+        return nil if value.nil?
+
+        text = value.to_s.gsub(HTML_ENTITY) do
+          named = Regexp.last_match(3)
+          next NAMED_ENTITIES.fetch(named) if named
+
+          (Regexp.last_match(1) ? Regexp.last_match(1).to_i : Regexp.last_match(2).to_i(16)).chr(Encoding::UTF_8)
+        end
+        presence(text.gsub(/\r\n?/, "\n").strip)
       end
 
       def facet(value, raw: value)

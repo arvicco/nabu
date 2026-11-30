@@ -3388,9 +3388,23 @@ process group) and tracked by its card. `nabu runs start KIND SCOPE` starts:
   stage load) plus `IndexPreflight.plan` (the source's latest index
   stages) — and a source with no load row is "unpriced — the ledger holds
   no load timing for SLUG", said plainly; a forecast fts shadow build stays
-  the refresh's own preflight's to price. Its log sits beside its card
+  the refresh's own preflight's to price. A crawl's own load scales the
+  load stage by its rows: the last run's recorded document count plus the
+  payloads the crawl added (`Eta.for`'s drift scaling — a load priced at
+  the last run's 7m over 869 documents ran 23m over 2,851), the note
+  saying "scaled for N: those + the M payload(s) the crawl added"; a load
+  started by `runs start` counts nothing fetched since and its note says
+  "not scaled" and why (as does a last run that recorded no row count).
+  The index stages stay the latest run's times. Its log sits beside its card
   (`RunCards#log_path`). No heartbeat is declared (a load stage can be
-  silent for long); the card beats on every output line.
+  silent for long); the card beats on every output line. The run closes
+  its card (and an approval's entry) on EVERY way out — done, a failing
+  step, a stop, and an error or interrupt no step outcome names (then
+  finished exit 1 "did NOT complete", or stopped exit 130, before the
+  error propagates). A streamed line is read as UTF-8 (scrubbed):
+  `Shell.stream` yields the pipe's raw BINARY chunks, and joining one
+  carrying a non-ASCII byte to the result line's text once crashed the
+  run after its last `DONE`, leaving the card recorded running.
 - `embed corpus`, `lemma LANGUAGE`, `reuse SCOPE`, `maintain corpus` — the
   existing commands (`bin/nabu embed`, `lemma-enrich LANGUAGE`, `reuse
   build SCOPE`, `index maintain`), each the one step of a detached child
@@ -3428,7 +3442,13 @@ live load (`stopping`, then SIGINT to the child's process group — the step
 in flight is interrupted, a re-run is the resume — and the child finishes
 its card `stopped`, exit 130 — and the embed / lemma / reuse / maintain
 runs the same way), cancels a queued card, and closes a card that reads
-died; runs started in a terminal are stopped where they run.
+died; runs started in a terminal are stopped where they run. `nabu runs
+reconcile ID` closes a died card of a load or command run whose own log
+ends in its last step's `DONE` line (it completed, then died before its
+finish write) as finished, exit 0, at that `DONE`'s time, its result line
+saying it was reconciled from the log and when (`RunCards#reconcile!`,
+which also stamps `reconciled_at`); any other died card is refused and
+stays `runs stop`'s to close as died.
 
 **A finished crawl loads what it fetched (owner ruling 2026-11-29).** When
 an APPROVED crawl — started by the owner, or under a written approval —

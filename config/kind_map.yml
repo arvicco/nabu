@@ -824,6 +824,101 @@ sources:
       "vertical format": "physical layout, not a genre"      # 176
       "horizontal format": "physical layout, not a genre"    # 88
       "polytheistic Egyptian": "cult context, not a genre"   # 196
+  aes:                # the ORAEC record's TLA object type (objecttype labels, the text-bearing object),
+    #                   pipe-joined at parse time when a text names two. Counts = texts, the census of
+    #                   all 13,026 ORAEC records 2026-11-29. An object type is a genre claim only where
+    #                   the object has one purpose (tomb, false door, coffin, execration figure); the
+    #                   writing media and building parts carry any genre and fold to nothing.
+    facet: object_type
+    map:
+      "Grab": funerary                           # 1,915 — the tomb itself as the text's carrier
+      "Scheintür": funerary                      # 1,272 — the false door, the tomb's offering place
+      "Sarg": funerary                           # 125 — coffins
+      "Opferbecken": funerary                    # 47 — offering basins of the mortuary cult
+      "Opfertafel": funerary                     # 34 — offering tables of the mortuary cult
+      "Grabausstattung": funerary                # 16 — burial equipment
+      "Kanopenkrug": funerary                    # 3 — canopic jars
+      "Felsgrab": funerary                       # 1 — a rock-cut tomb
+      "Mastabagrab": funerary                    # 1 — a mastaba tomb
+      "Salbölpalette": funerary                  # 18 — the seven-sacred-oils tablets of the burial equipment
+      "Ächtungsfigur": magic/curse               # 19 — execration figures: enemies named to be destroyed
+      "Zauber": magic                            # 19 — upstream's own "magic" object class
+      "Kult": ritual                             # 14 — cult objects
+      "Etikett": mark/label                      # 7 — labels
+      "unbestimmt": unknown                      # 126 — upstream's own cannot-determine
+    deliberate:
+      "Wand": "a building part (wall) — tomb, temple or house; the type names no genre"            # 2,824
+      "Raum": "a building part (room); the type names no genre"                                    # 365
+      "Tür": "a building part (door); the type names no genre"                                     # 416
+      "Architrav": "a building part; the type names no genre"                                      # 181
+      "Pfeiler": "a building part (pillar); the type names no genre"                               # 136
+      "Laibung": "a building part (door reveal); the type names no genre"                          # 105
+      "Fassade": "a building part; the type names no genre"                                        # 61
+      "Sturz": "a building part (lintel); the type names no genre"                                 # 58
+      "Rahmen": "a building part (frame); the type names no genre"                                 # 14
+      "Hohlkehle + Rundstab": "a building part (cornice); the type names no genre"                 # 12
+      "Stütze": "a building part (support); the type names no genre"                               # 9
+      "Säule": "a building part (column); the type names no genre"                                 # 4
+      "Gebäude + Konstruktionen": "a building class; the type names no genre"                      # 8
+      "Tempel": "a building (temple); its walls carry royal, ritual and dedicatory texts alike"     # 26
+      "Naos": "a shrine; the type names no genre"                                                  # 1
+      "Altar": "an altar; the type names no genre"                                                 # 1
+      "Fels": "a rock face; rock inscriptions are expedition records, graffiti and royal texts"    # 324
+      "Schriftrolle": "a writing medium (papyrus roll); carries any genre"                          # 1,941
+      "Schreibblatt": "a writing medium (sheet); carries any genre"                                 # 35
+      "Schreibtafel": "a writing medium (board); carries any genre"                                 # 22
+      "Ostrakon": "a writing medium (ostracon); carries any genre"                                  # 247
+      "Schriftmedien": "a writing-media class; carries any genre"                                   # 3
+      "Stele": "a stela; funerary, royal, votive or boundary — the type alone does not say"        # 85
+      "rundbogige Stele": "a round-topped stela; the type alone does not say which genre"          # 233
+      "rechteckige Stele": "a rectangular stela; the type alone does not say which genre"          # 61
+      "Skulptur": "a sculpture; the type names no genre"                                           # 175
+      "Statue / Figur": "a statue; the type names no genre"                                        # 6
+      "Privatmann": "a sculpture class (a private person's image); the type names no genre"        # 145
+      "König": "a sculpture class (the king's image); the type names no genre"                    # 20
+      "Gefäß": "a vessel; the type names no genre"                                                 # 529
+      "Artefakt": "the generic artefact class"                                                     # 25
+      "Gebrauchsgegenstand": "an object of daily use; the type names no genre"                    # 9
+      "Kopfstütze": "a headrest — daily use and burial alike"                                      # 8
+      "Modell": "a model object; the type names no genre"                                          # 6
+      "Textilien": "a textile; the type names no genre"                                            # 1
+  kyprianos:          # the manuscript's Category (upstream: "the genre(s) to which a manuscript's
+    #                   content belongs"), CR-split and cut to its heads at parse time ("Magical
+    #                   (applied ?)" → Magical), pipe-joined. Counts = documents carrying the head
+    #                   (texts + catalogue manuscripts), the dry parse of the pinned files 2026-11-29.
+    facet: genre
+    map:
+      "Magical": magic                           # 1,313 — formulary/applied/unclear all fold to the head
+      "Applied": magic                           # 1 — a stray "applied" line split from "Magical (applied)"
+      "Incantation Bowl": magic/incantation      # 27 — the Aramaic bowls: incantations written in the bowl
+      "Documentary": administrative              # 66 — upstream: "documentary (including letters and accounts)"
+      "Documentary text": administrative         # 1 — the same label, worded long
+      "Liturgical": ritual/liturgy               # 52 — upstream: "liturgical (including non-magical prayers)"
+      "Liturgical text": ritual/liturgy          # 5
+      "Liturgical texts": ritual/liturgy         # 1
+      "Medical": scholarly/medicine              # 44 — recipes and prescriptions
+      "Biblical": scripture                      # 37 — scripture copied on the same objects (Psalms, Gospels)
+      "Literary": literary                       # 34
+      "Literary text": literary                  # 1
+      "School exercise": school                  # 21
+      "Writing exercise": school                 # 5 — the elephantine "writing exercise" fold
+      "Oracle ticket": divination/oracle         # 18 — oracle questions put to a god
+      "Sortition oracle": divination/oracle      # 3 — lot oracles (the case fold covers "Sortition Oracle", 2)
+      "Oracular response": divination/oracle     # 1
+      "Astrological": divination/astrology       # 8
+      "Alchemical": scholarly                    # 8 — alchemical recipes; the class list has no alchemy sub
+      "Prayer": hymn-prayer/prayer               # 3
+      "Prayers": hymn-prayer/prayer              # 1
+      "Letter to a god": hymn-prayer/prayer      # 3 — a petition addressed to a god: prayer by function
+      "Legal": legal                             # 1
+      "Theological": theology                    # 1
+      "Mythological": literary/narrative/myth    # 1
+      "Genealogical inscription": historiography  # 1 — a lineage record: writing the past
+      "Instructional text": literary/wisdom      # 1 — the elephantine "instruction" fold
+      "Unclear": unknown                         # 6 — upstream's own cannot-determine
+    deliberate:
+      "Religious": "too general to name a genre — the other categories carry the claim"  # 2
+      "Forgery": "an authenticity verdict, not a genre"  # 2
   corpus-oudfries:     # census 2026-10-27, all 177 witnesses: upstream's three-level
     facet: genre       # text_category ladder, one facet row per filled level (177 + 100 + 33)
     map:
@@ -2288,6 +2383,35 @@ sources:
       #   (a sale and a purchase deed — the witnesses' subscriptions to a contract)
       "calendar": ritual/festival        # 1 — the Gothic Calendar: the church's commemoration days
       #   (martyrs, apostles) for two months
+  pnm:                     # census 2026-11-29 (dry parse of the v6 dump): 18,666 inscriptions, the
+    metadata: text_content # text_content field (PNM's own genre thesaurus, THOT-keyed); 1,736
+    #                        carry none and mint nothing
+    map:
+      "Name/filiation/title": mark/label              # 7,865 — the owner's name, filiation and titles on
+      #   the object itself (seals, scarabs, statuettes, vessels): an identifying label
+      "Formula htp-di-nsw.t": funerary                # 4,812 — the offering formula for the dead's ka on
+      #   stelae, offering tables and tomb equipment
+      "Funerary text": funerary                       # 562
+      "Administrative text": administrative           # 473 — the papyri's accounts and lists
+      "Shabti text": funerary                         # 475 — the shabti spell (Book of the Dead 6)
+      "Text relating to personal piety": hymn-prayer  # 380 — prayers and votive appeals to a god
+      "Address to the living": funerary               # 364 — the tomb owner's appeal to passers-by
+      #   for the offering formula
+      "Royal text": royal                             # 332
+      "Royal name and titles": royal                  # 278
+      "Container contents description": mark/label    # 265 — the label of what a vessel or box held
+      "Biographical text": funerary                   # 246 — the tomb and stela autobiography, a
+      #   genre of the funerary monument
+      "Canopic jar text": funerary                    # 243
+      "Letter (to the living)": letter                # 234
+      "Expedition text": mark/graffito                # 139 — rock inscriptions left by quarrying and
+      #   mining expeditions (Wadi el-Hudi, Hatnub, Sinai)
+      "Visitor's text": mark/graffito                 # 107 — visitors' graffiti at sacred sites
+      "Hymn": hymn-prayer                             # 103
+      "Literary text": literary                       # 26
+      "Legal text": legal                             # 11
+      "Cadastral document": administrative/register   # 9 — the land register
+      "Letter to the dead": letter                    # 6 — a letter addressed to a deceased relative
   saga-corpus:             # census 2026-11-29 (dry parse of the pinned zip): 49 texts, the monograph
     metadata: collection   # each file's header names as its source (sourceDesc monogr title)
     map:

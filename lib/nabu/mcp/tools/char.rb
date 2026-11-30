@@ -15,7 +15,9 @@ module Nabu
         "ambiguous value lists ALL candidate signs, never one silently. An EGYPTIAN HIEROGLYPH " \
         "(𓅃) or Gardiner-style code (G5, N35) serves the Unikemet card: catalog code, " \
         "description, function, phonetic value, JSesh/Hieroglyphica/IFAO concordances, aes " \
-        "attestation. The Han character card is CLI-only for now — answered with a note " \
+        "attestation — plus, when held, JSesh's sign descriptions (MdC values, variant and " \
+        "part relations, tags, notes; a JSesh code Unicode never encoded still answers). " \
+        "The Han character card is CLI-only for now — answered with a note " \
         "(nabu_define serves Han dictionary entries meanwhile). Absent data is null/[], " \
         "never a placeholder. Every card names its reference spine — `source`, " \
         "`license_class`, `license` (OSL CC0, Unikemet Unicode License) — and `attribution` " \
@@ -77,10 +79,28 @@ module Nabu
         sign_card_json(sign_card_query(list).run(input))
       end
 
+      def resolve_jsesh_signs
+        slot = resolve(@jsesh_signs)
+        slot == :auto ? Nabu::JseshSigns.load_default : slot
+      end
+
       def hieroglyphic_char_payload(input)
         signs = resolve_hieroglyphs or return note(NO_UNIKEMET_NOTE)
-        result = Query::HieroCard.new(hieroglyphs: signs, catalog: resolve(@catalog)).run(input)
-        json(char_envelope(Query::HieroCard.json_payload(result), "unikemet"))
+        hiero_card_json(hiero_card_query(signs).run(input))
+      end
+
+      def hiero_card_query(signs)
+        Query::HieroCard.new(hieroglyphs: signs, catalog: resolve(@catalog), jsesh: resolve_jsesh_signs)
+      end
+
+      # The Egyptian card under the reference envelope; a card whose JSesh
+      # panel joined also attributes the jsesh-signs dataset.
+      def hiero_card_json(result)
+        extra = []
+        if result.card&.jsesh_sign && (jsesh = reference_strings(Nabu::JseshSigns::SLUG))
+          extra << jsesh.merge("role" => "sign descriptions")
+        end
+        json(char_envelope(Query::HieroCard.json_payload(result), "unikemet", extra: extra))
       end
 
       def name_char_payload(input)
@@ -89,8 +109,8 @@ module Nabu
           return sign_card_json(result) if result.card || result.candidates.any?
         end
         if (signs = resolve_hieroglyphs) && input.match?(Query::HieroCard::CODE)
-          hiero = Query::HieroCard.new(hieroglyphs: signs, catalog: resolve(@catalog)).run(input)
-          return json(char_envelope(Query::HieroCard.json_payload(hiero), "unikemet")) if hiero.card
+          hiero = hiero_card_query(signs).run(input)
+          return hiero_card_json(hiero) if hiero.card
         end
         return note(NO_SIGN_LIST_NOTE) if resolve_sign_list.nil? && resolve_hieroglyphs.nil?
 
