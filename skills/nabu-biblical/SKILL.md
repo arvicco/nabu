@@ -27,7 +27,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `bhsa` | BHSA — Biblia Hebraica Stuttgartensia Amstelodamensis (ETCBC, Text-Fabric tf/2021) | nc |
 | `bridging` | ETCBC bridging — OSHB↔BHSA word-level crosswalk (Text-Fabric tf/2021 module) | attribution |
 | `cntr` | CNTR — Center for New Testament Restoration electronic transcriptions (early Greek NT witnesses, MES) | attribution |
-| `coptic-scriptorium` | Coptic Scriptorium corpora (release v6.3.0) | nc |
+| `coptic-scriptorium` | Coptic Scriptorium corpora (release v6.3.1) | nc |
 | `dss` | DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0) | nc |
 | `dtucph-sp` | The CACCHT Samaritan Pentateuch (DT-UCPH, Text-Fabric tf/7.5.0) | nc |
 | `ebible-pacific` | eBible.org Pacific Bibles — Hawaiian 1868, Chamorro (ABS 1908), Pohnpeian (old alphabet) | open |

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: egyptian
   origin: hand-tuned
-  sources: "aed aes ccl coptic-scriptorium edubba-overlay elephantine jsesh-signs kyprianos pnm tla-hf ud unikemet"
+  sources: "aed aes ccl coptic-scriptorium drat edubba-overlay elephantine jsesh-signs kyprianos paths-colophons pnm tla-hf ud unikemet"
 ---
 
 # The Egyptologist — the `egyptian` desk
@@ -26,11 +26,13 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `aed` | AED — Ägyptische Wortliste (TLA/BBAW dictionary export) | attribution |
 | `aes` | AES — Ancient Egyptian Sentences (TLA/BBAW snapshot, January 2018) | attribution |
 | `ccl` | Comprehensive Coptic Lexicon v1.2 (BBAW/DDGLC) + ORAEC & KELLIA egy↔cop etymologies | attribution |
-| `coptic-scriptorium` | Coptic Scriptorium corpora (release v6.3.0) | nc |
+| `coptic-scriptorium` | Coptic Scriptorium corpora (release v6.3.1) | nc |
+| `drat` | DRAT — the Database of Ritual and Alchemical Texts (Egypt, 2000 BCE–1100 CE; version 1) | attribution |
 | `edubba-overlay` | Edubba didactic overlay — hiero sign pedagogy (module) | attribution |
 | `elephantine` | Elephantine — the Berlin ERC papyri and ostraca database | attribution |
 | `jsesh-signs` | JSesh sign descriptions — variants, parts, values and tags of 6,800 hieroglyphs | attribution |
 | `kyprianos` | Kyprianos — the Würzburg database of ancient ritual texts and objects (Coptic magical papyri) | attribution |
+| `paths-colophons` | PAThs colophons — Coptic manuscript colophons with persons, places and roles tagged | nc |
 | `pnm` | Persons and Names of the Middle Kingdom and early New Kingdom (PNM, version 6) | attribution |
 | `tla-hf` | Thesaurus Linguae Aegyptiae — official Hugging Face datasets (Demotic v18 + Late Egyptian v19, premium) | attribution |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
