@@ -107,6 +107,29 @@ module Query
       assert_nil card_for("A1A").card, "without the JSesh module the code stays unresolved"
     end
 
+    # JSesh's extended codes fall outside the Gardiner CODE shape
+    # (US1Z100EXT, Aa13VARA, G1000, nTrw, nn): they are codes because the
+    # held file names them — an exact-key check, never a looser pattern —
+    # so a code-like string the file lacks and a plain Latin word both
+    # stay "not a sign".
+    def test_extended_jsesh_codes_get_a_card_by_exact_membership
+      %w[US1Z100EXT Aa13VARA G1000 nTrw nn].each do |code|
+        card = jsesh_card_for(code).card
+        refute_nil card, "#{code} answers a card"
+        assert_equal code, card.jsesh
+        assert_equal code, card.jsesh_sign["code"]
+        assert Nabu::Query::HieroCard.code?(code, hieroglyphs: SIGNS, jsesh: JSESH)
+      end
+      assert_equal [{ "code" => "G43", "similar" => true, "linguistic" => "other" }],
+                   jsesh_card_for("G1000").card.jsesh_sign["variant_of"]
+      %w[US1Z999EXT nTr amor water].each do |text|
+        assert_nil jsesh_card_for(text).card, "#{text} is not a sign"
+        refute Nabu::Query::HieroCard.code?(text, hieroglyphs: SIGNS, jsesh: JSESH)
+      end
+      assert Nabu::Query::HieroCard.code?("Z99", hieroglyphs: SIGNS), "the Gardiner shape stays a code shape"
+      refute Nabu::Query::HieroCard.code?("nTrw", hieroglyphs: SIGNS), "no JSesh module, no extended codes"
+    end
+
     def test_the_corpus_panel_counts_aes_hiero_inventar_semicolon_bounded
       db = store_test_db
       load_aes_fixture(db)

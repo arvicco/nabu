@@ -108,7 +108,8 @@ module Nabu
           result = sign_card_query(list).run(input)
           return sign_card_json(result) if result.card || result.candidates.any?
         end
-        if (signs = resolve_hieroglyphs) && input.match?(Query::HieroCard::CODE)
+        signs = resolve_hieroglyphs
+        if signs && Query::HieroCard.code?(input, hieroglyphs: signs, jsesh: resolve_jsesh_signs)
           hiero = hiero_card_query(signs).run(input)
           return hiero_card_json(hiero) if hiero.card
         end

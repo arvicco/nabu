@@ -41,6 +41,10 @@ file order:
 | G43, G43A, Z7 | G43 variantOf Z7 (linguistic full); G43A variantOf G43 |
 | N35 | two phonogram values; joins the unikemet fixture's U+13216 |
 | N46, N46A | N46 joins the unikemet fixture's U+13EC7; N46A a palette value |
+| G1000 | an extended code outside the Gardiner shape: four digits; contains and variantOf G43 |
+| US1Z100EXT | an extended code: the US-prefixed Unicode-proposal shape; variantOf N35, D35, O34 |
+| Aa13VARA | an extended code: an upper-case VARA suffix on a plain Gardiner code |
+| nTrw, nn | extended codes: lower-case MdC words used as sign codes (one keyboard value each) |
 
 and of the taxonomy the `<tagCategory>`/`<tagLabel>` lines for the tags
 falcon, quail and seated.
@@ -48,5 +52,6 @@ falcon, quail and seated.
 ## Re-cutting
 
 Download the pinned URL, check its sha256, and keep the `<sign>…</sign>`
-blocks for the codes above plus the three tags' taxonomy lines (beware the
+blocks for the codes above (the five extended codes added 2026-11-30 from the
+same pinned file) plus the three tags' taxonomy lines (beware the
 five self-closing `<sign …/>` records when cutting by line).
