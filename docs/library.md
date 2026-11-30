@@ -2884,6 +2884,22 @@ incantation bowls) with findspot, date, material and Trismegistos
 number (1,766 documents / 13,428 passages; 1,058 of the documents are
 catalogue records without text). Open Database License 1.0.
 
+**`paths-colophons`** — the colophons of Coptic manuscripts, collected
+and tagged by the ERC project PAThs (Sapienza Università di Roma): the
+notes copyists and donors wrote at the end of a book — who paid for it,
+which monastery or church received it, the copyist's name, rank and
+village, often the year by the Era of the Martyrs. Sahidic and Bohairic,
+a few wholly Greek, ninth to fourteenth centuries; persons, places and
+roles ride as annotations (263 colophons / 271 passages; 43 dated by
+their own era year). CC BY-NC-SA 4.0 (nc).
+
+**`drat`** — the Database of Ritual and Alchemical Texts (Olivier
+Dufault): a catalogue of Egyptian ritual and alchemical recipes from
+Middle Kingdom Hieratic spells through the Greek and Demotic magical
+papyri to Coptic texts of ritual power — each recipe's purpose and the
+authority it invokes, each manuscript's date, support and provenance.
+No texts: 501 catalogue records covering 1,362 recipes. CC BY 4.0.
+
 **`pnm`** — Persons and Names of the Middle Kingdom and early New
 Kingdom (Alexander Ilin-Tomich, Mainz): the people named on Egyptian
 stelae, statues, offering tables, coffins, seals and papyri from

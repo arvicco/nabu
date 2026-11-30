@@ -306,6 +306,7 @@ rules:
     facet: dialect
     map:
       "Sahidic Coptic": "cop/sah"
+      "Sahidic Coptc": "cop/sah"   # upstream's own misspelling, on 4 documents (v6.3.1)
       "Bohairic Coptic": "cop/boh"
 
   # ── Kyprianos (the Würzburg ritual-texts database): every text and

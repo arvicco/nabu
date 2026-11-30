@@ -229,7 +229,7 @@ class PathsColophonsTest < Minitest::Test
     entry = registry["paths-colophons"]
     refute_nil entry, "paths-colophons must be registered in config/sources/"
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "live since the verified first sync of 2026-11-30"
     assert_equal ADAPTER.manifest, entry.manifest
   end
 

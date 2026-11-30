@@ -181,7 +181,7 @@ class DratTest < Minitest::Test
     entry = registry["drat"]
     refute_nil entry, "drat must be registered in config/sources/"
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "live since the verified first sync of 2026-11-30"
     assert_equal ADAPTER.manifest, entry.manifest
   end
 end
