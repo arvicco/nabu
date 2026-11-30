@@ -1838,6 +1838,13 @@ sources:
     # precedent; the class list has no colophon sub). Upstream carries no
     # genre field: a whole-source declaration, the parse-time mapping call.
     source_kind: paratext
+  mqdq:                # census 2026-11-30: 642 text files, the whole pinned zip
+    # Every header says <term type="form">poetry</term> — the corpus IS
+    # Latin verse ("the whole corpus of the Latin poets"). The verse drama
+    # (Plautus, Terence, Seneca, the tragic fragments) carries the same
+    # label and no per-file genre field exists, so none is split off by
+    # guess. A whole-source declaration, the parse-time mapping call.
+    source_kind: literary/poetry
   rsti:               # census 2026-11-16 (canonical, every record through the adapter): 184 of
     #                    the inventory's docs carry the text item's OCHRE "Genre" property — the
     #                    editions and shells; the inventory-only records (unpublished, no-text)

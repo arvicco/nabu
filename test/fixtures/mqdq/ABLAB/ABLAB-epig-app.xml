@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title xml:id="ABLAB-epig">
+                    <title>epigramma</title>
+                    <title type="short">epigramma</title>
+                    <abbr>epigr.</abbr>
+                    <bibl>J. Blänsdorf, FPL, 1995</bibl>
+                </title>
+                <author xml:id="ABLAB" n="168.000">
+                    <name>Ablabius</name>
+                    <date>cos. 331</date>
+                    <date ana="5">saec. III - IV me.</date>
+                    <persName>Flauius Ablabius</persName>
+                    <abbr>ABLAB.</abbr>
+                </author>
+                <respStmt>
+                    <resp>Reference basis text</resp>
+                    <name>J. Blänsdorf, FPL, 1995</name>
+                </respStmt>
+            </titleStmt>
+            <extent>
+                <measure unit="words" quantity="10">10</measure>
+            </extent>
+            <publicationStmt>
+                <publisher>
+                    <ref target="http://www.mqdq.it">Musisque Deoque</ref>
+                </publisher>
+                <pubPlace>
+                    <placeName>Venezia</placeName>, <country>ITALY</country>
+                </pubPlace>
+                <date when="2020-01-01">01/01/2020</date>
+                <availability>
+                    <p>Copyright 2020 - MQDQ Project</p>
+                    <licence target="http://creativecommons.org/licenses/by-sa/4.0">
+                        Distributed under a Creative Commons Attribution-ShareAlike 4.0 Unported License
+                    </licence>
+                </availability>
+            </publicationStmt>
+            <sourceDesc>
+                <bibl>J. Blänsdorf, FPL, 1995</bibl>
+            </sourceDesc>
+            <sourceDesc>
+                <listWit>
+                </listWit>
+                <listBibl>
+                    <listBibl xml:id="lb1">
+                        <bibl xml:id="lb1-1" ref="bibl:b1299" n="Sidon. epist."></bibl>
+                        <bibl xml:id="lb1-2" n="Wilamowitz">
+                            teste Luetjohann in <emph style="font-style:italic">Gai Sollii Apollinaris Sidonii Epistulae et Carmina</emph>, recensuit et emendavit Ch. Luetjohann, <emph style="font-style:italic">MGH</emph> AA VIII, Berolini 1887 [rist. 1961].
+                        </bibl>
+                    </listBibl>
+                </listBibl>
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc>
+            <projectDesc>
+                <p>TEI-conformant markup, version P5, MQDQ profile</p>
+            </projectDesc>
+            <listPrefixDef>
+                <prefixDef ident="ms" matchPattern="(m[0-9]+)" replacementPattern="../../sources/ms.xml#$1">
+                    <p>In the context of this project, private URIs with the prefix "ms"
+                       point to <msDesc>...</msDesc> elements in the project's ms.xml file.</p>
+                </prefixDef>
+                <prefixDef ident="bibl" matchPattern="(b[0-9]+)" replacementPattern="../../sources/bibl.xml#$1">
+                    <p>In the context of this project, private URIs with the prefix "bibl"
+                       point to <bibl>...</bibl> elements in the project's bibl.xml file.</p>
+                </prefixDef>
+            </listPrefixDef>
+        </encodingDesc>
+        <profileDesc>
+            <langUsage>
+                <language ident="lat">Latin</language>
+            </langUsage>
+            <textClass>
+                <keywords>
+                    <term type="form">poetry</term>
+                    <term type="source">literary</term>
+                </keywords>
+            </textClass>
+        </profileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <div1 xml:id="d001" type="fragments">
+                <head>
+                    <bibl source="paper">J. Blänsdorf, 1995</bibl>
+                    <bibl source="digital">T. Brolli, 2009</bibl>
+                    <listBibl corresp="#lb1">
+                        <bibl></bibl>
+                    </listBibl>
+                    <note type="contextus">
+                        Sidon. <emph style="font-style:italic">epist</emph>. 5, 8, 2: ut mihi non figuratius Constantini domum uitamque uideatur uel pupugisse uersu gemello consul (<emph style="font-style:italic">a. 331</emph>) Ablabius (<emph style="font-style:italic">Wilamowitz</emph> : Ablauius <emph style="font-style:italic">codd</emph>.) uel momordisse disticho tali clam Palatinis foribus appenso: &quot;Saturni ... Neroniana&quot;, quia scilicet praedictus Augustus isdem fere temporibus extinxerat coniugem Faustam calore balnei, filium Crispum frigore ueneni.
+                    </note>
+                </head>
+            </div1>
+        </body>
+    </text>
+</TEI>

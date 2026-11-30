@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title xml:id="ARGVM_PL-stic">
+                    <title>Stichus, argumenta</title>
+                    <title type="short">Stichus</title>
+                    <abbr>Stich.</abbr>
+                    <bibl>W. M. Lindsay, 1904</bibl>
+                </title>
+                <author xml:id="ARGVM_PL" n="144.000">
+                    <name>argumenta Plautina</name>
+                    <date>aetate Antoninorum</date>
+                    <date ana="4">saec. I me. - II</date>
+                    <persName>argumenta Plauti comoediarum</persName>
+                    <abbr>ARGVM. Plaut.</abbr>
+                </author>
+                <respStmt>
+                    <resp>Reference basis text</resp>
+                    <name>W. M. Lindsay, 1904</name>
+                </respStmt>
+            </titleStmt>
+            <extent>
+                <measure unit="words" quantity="73">73</measure>
+            </extent>
+            <publicationStmt>
+                <publisher>
+                    <ref target="http://www.mqdq.it">Musisque Deoque</ref>
+                </publisher>
+                <pubPlace>
+                    <placeName>Venezia</placeName>, <country>ITALY</country>
+                </pubPlace>
+                <date when="2020-01-01">01/01/2020</date>
+                <availability>
+                    <p>Copyright 2020 - MQDQ Project</p>
+                    <licence target="http://creativecommons.org/licenses/by-sa/4.0">
+                        Distributed under a Creative Commons Attribution-ShareAlike 4.0 Unported License
+                    </licence>
+                </availability>
+            </publicationStmt>
+            <seriesStmt>
+                <title>Musisque Deoque</title>
+                <respStmt>
+                    <resp key="MQDQ">First developer of encoded collection</resp>
+                    <persName>Luigi Tessarolo</persName>
+                </respStmt>
+                <respStmt>
+                    <resp key="MQDQ">Principal investigator of collection</resp>
+                    <persName>Paolo Mastandrea</persName>
+                    <orgName>Università Ca' Foscari, Venezia</orgName>
+                </respStmt>
+                <respStmt>
+                    <resp key="MQDQ">PRIN 2005 - PRIN 2007: Italian Research Project funded by Miur</resp>
+                    <persName>Perrelli Raffaele</persName>
+                    <orgName>Università della Calabria</orgName>
+                    <persName>Viparelli Valeria</persName>
+                    <orgName>Università di Napoli Federico II</orgName>
+                    <persName>Gilberto Biondi</persName>
+                    <orgName>Università di Parma</orgName>
+                    <persName>Loriano Zurli</persName>
+                    <orgName>Università di Perugia</orgName>
+                </respStmt>
+                <respStmt>
+                    <resp key="MQDQ">Scientific persons-in-charge</resp>
+                    <name>Antonella Borgo</name>
+                    <name>Crescenzo Formicola</name>
+                    <name>Antonietta Iacono</name>
+                    <name>Massimo Manca</name>
+                    <name>Paola Paolucci</name>
+                    <name>Chiara Renda</name>
+                </respStmt>
+                <respStmt>
+                    <resp key="MQDQ">Text's metrical mark-up</resp>
+                    <name>Andrea Bacianini</name>
+                    <name>Costantino Moro</name>
+                </respStmt>
+                <respStmt>
+                    <resp key="MQDQ">Software for data migration, remodeling and editing</resp>
+                    <persName>Daniele Fusi</persName>
+                </respStmt>
+            </seriesStmt>
+            <sourceDesc>
+                <bibl>W. M. Lindsay, 1904</bibl>
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc>
+            <projectDesc>
+                <p>TEI-conformant markup, version P5, MQDQ profile</p>
+            </projectDesc>
+            <metDecl xml:id="md" type="met">
+                <metSym value="H">Esametri / Hexameters</metSym>
+                <metSym value="E">Distici elegiaci / Elegiac couplets</metSym>
+                <metSym value="h">Esametro / Hexameter</metSym><!-- in elegiac couplets -->
+                <metSym value="P">Pentametri / Pentameters</metSym>
+                <metSym value="p">Pentametro / Pentameter</metSym><!-- in elegiac couplets -->
+                <metSym value="A">Adonii / Adonians</metSym>
+                <metSym value="a">Adonio / Adonian</metSym><!-- in sapphic stanzas -->
+                <metSym value="Y">Anapesti / Anapaests</metSym>
+                <metSym value="N">Versi arcaici / Archaic verses</metSym><!-- verses of archaic poetry (saturni, cretici, bacchei, reiziani etc.)-->
+                <metSym value="S">Saffici / Sapphics</metSym><!-- without strophic structure -->
+                <metSym value="S1">Strofe saffiche / Sapphic stanzas</metSym><!-- with adonian in the fourth position: pattern SSSA -->
+                <metSym value="S2">Strofe saffiche ampliate / Expanded sapphic stanzas</metSym><!-- with adonian not in the fourth position -->
+                <metSym value="L">Alcaici / Alcaics</metSym><!-- without strophic structure -->
+                <metSym value="L1">Strofe alcaiche / Alcaic stanzas</metSym>
+                <metSym value="D">Asclepiadei / Asclepiadeans</metSym><!-- without strophic structure -->
+                <metSym value="D2">Strofe asclepiadee seconde / Second asclepiadean stanzas</metSym><!-- pattern DDDO -->
+                <metSym value="D3">Strofe asclepiadee terze / Third asclepiadean stanzas</metSym><!-- pattern DDOO -->
+                <metSym value="C">Archilochei / Archilocheans</metSym>
+                <metSym value="F">Endecasillabi falecii / Phalecian hendecasyllables</metSym>
+                <metSym value="O">Altri eolici / Other aeolics</metSym>
+                <metSym value="o">Altri eolici / Other aeolics</metSym><!-- asclepiadean stanzas -->
+                <metSym value="I">Ionici / Ionics</metSym>
+                <metSym value="G">Giambici / Iambic metres</metSym>
+                <metSym value="G1">Trimetri-Dimetri giambici / Iambic trimeter-dimeter</metSym>
+                <metSym value="T">Trocaici / Trochaic metres</metSym>
+                <metSym value="R">Ritmi / Rhythmic verses</metSym>
+                <metSym value="V">Altri metri / Other metres</metSym>
+                <metSym value="K">Commatici / Commatici</metSym>
+                <metSym value="W">Verso corrotto / Corrupt verse</metSym>
+                <metSym value="X">Linea non metrica / Extra-text</metSym>
+            </metDecl>
+        </encodingDesc>
+        <profileDesc>
+            <langUsage>
+                <language ident="lat">Latin</language>
+            </langUsage>
+            <textClass>
+                <keywords>
+                    <term type="form">poetry</term>
+                    <term type="source">literary</term>
+                    <term type="meter">Iambic metres</term>
+                </keywords>
+            </textClass>
+            <creation>
+                <idno>17.00</idno>
+                <date></date>
+            </creation>
+        </profileDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <div1 xml:id="d001" type="work" decls="#md" met="G">
+                <div2 xml:id="001c001" type="carmen" met="G">
+                    <head>
+                        <abbr>1</abbr>
+                    </head>
+                    <p xml:id="d001l1" n="">1.</p>
+                    <l xml:id="d001l2" n="1" met="G">Duas sorores * *</l>
+                    <l xml:id="d001l3" n="2" met="G">Duo fratres * *</l>
+                    <l xml:id="d001l4" n="3" met="G">Rem quaerunt * *</l>
+                    <l xml:id="d001l5" n="4" met="G">* * *</l>
+                    <l xml:id="d001l6" n="5" met="G">Sorores * *</l>
+                    <l xml:id="d001l7" n="6" met="G">Pater * *</l>
+                    <l xml:id="d001l8" n="7" met="G">* * *</l>
+                    <l xml:id="d001l9" n="8" met="G">* * *</l>
+                    <l xml:id="d001l10" n="9" met="G">* * *</l>
+                    <lb/>
+                </div2>
+                <div2 xml:id="001c002" type="carmen" met="G">
+                    <head>
+                        <abbr>2</abbr>
+                    </head>
+                    <p xml:id="d001l11" n="">2.</p>
+                    <l xml:id="d001l12" n="1" met="G">Senex castigat filias quod eae uiros</l>
+                    <l xml:id="d001l13" n="2" met="G">Tam perseuerent peregrinantis pauperes</l>
+                    <l xml:id="d001l14" n="3" met="G">Ita sustinere fratres neque relinquere</l>
+                    <l xml:id="d001l15" n="4" met="G">Contraque uerbis delenitur commodis</l>
+                    <l xml:id="d001l16" n="5" met="G">Habere ut sineret quos semel nactae forent.</l>
+                    <l xml:id="d001l17" n="6" met="G">Viri reueniunt opibus aucti trans mare;</l>
+                    <l xml:id="d001l18" n="7" met="G">Suam quisque retinet ac Sticho ludus datur.</l>
+                </div2>
+            </div1>
+        </body>
+    </text>
+</TEI>
