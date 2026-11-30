@@ -1807,7 +1807,14 @@ sources:
     # and offerings; the inscribed stirrup jars are transport labels.
     # A whole-source declaration, the parse-time mapping call.
     source_kind: administrative
-  rsti:                # census 2026-11-16 (canonical, every record through the adapter): 184 of
+  paths-colophons:     # census 2026-11-30: 263 colophon files, the whole pinned tree
+    # A colophon is text about the book, not a work in it — the copyist's
+    # and donor's note on who wrote the manuscript, for whom, and which
+    # church received it (the dbbe "Scribe-related epigram" → paratext
+    # precedent; the class list has no colophon sub). Upstream carries no
+    # genre field: a whole-source declaration, the parse-time mapping call.
+    source_kind: paratext
+  rsti:               # census 2026-11-16 (canonical, every record through the adapter): 184 of
     #                    the inventory's docs carry the text item's OCHRE "Genre" property — the
     #                    editions and shells; the inventory-only records (unpublished, no-text)
     #                    carry none and stay kind-less, never guessed. A closed eight-value list.

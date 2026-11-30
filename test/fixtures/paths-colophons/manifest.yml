@@ -1,0 +1,56 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: paths-colophons
+# Every fixture is a WHOLE upstream file at the pinned commit, so `check`
+# can byte-compare and re-run the adapter test against fresh copies.
+adapter_test: test/adapters/paths_colophons_test.rb
+retrieved: 2026-11-30
+files:
+  - path: colophons/paths.colophons.1.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.1.xml
+    whole: true
+    trim: none
+  - path: colophons/paths.colophons.2.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.2.xml
+    whole: true
+    trim: none
+  - path: colophons/paths.colophons.16.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.16.xml
+    whole: true
+    trim: none
+  - path: colophons/paths.colophons.80.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.80.xml
+    whole: true
+    trim: none (malformed upstream — kept byte-identical)
+  - path: colophons/paths.colophons.83.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.83.xml
+    whole: true
+    trim: none
+  - path: colophons/paths.colophons.85.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.85.xml
+    whole: true
+    trim: none (malformed upstream — kept byte-identical)
+  - path: colophons/paths.colophons.104.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.104.xml
+    whole: true
+    trim: none
+  - path: colophons/paths.colophons.148.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.148.xml
+    whole: true
+    trim: none (malformed upstream — kept byte-identical)
+  - path: colophons/paths.colophons.184.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.184.xml
+    whole: true
+    trim: none
+  - path: colophons/paths.colophons.230.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/colophons/paths.colophons.230.xml
+    whole: true
+    trim: none
+  - path: cc0256.xml
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/cc0256.xml
+    whole: true
+    trim: none (rejected-grain specimen — a Life held in Coptic SCRIPTORIUM)
+  - path: paths-schema.xsd
+    url: https://raw.githubusercontent.com/paths-erc/coptic-texts/65f8d1dfab5657ba2b5c4e77ecb81e74c55e24bd/paths-schema.xsd
+    whole: true
+    trim: none (rejected-grain specimen — the validation schema)
