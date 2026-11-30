@@ -539,7 +539,7 @@ module Nabu
           unless pid
             FileUtils.rm_f(@paths.pid)
             FileUtils.rm_f(@paths.stop)
-            last = Control.last_line(@paths.log, /SUMMARY/)
+            last = File.file?(@paths.log) ? Control.tail(@paths, @alive) : nil
             @out.puts("no trickle running for #{slug}#{" — last: #{last}" if last}")
             return :idle
           end
@@ -591,9 +591,58 @@ module Nabu
                   elsif summary || pid.nil? then "finished"
                   else "DIED (pid #{pid} gone, no SUMMARY line)"
                   end
-          last = last_line(paths.log, /\A\S/) || "(empty log)"
-          "#{paths.slug}: #{state}#{numbers(paths, counts)}; last: #{last}"
+          "#{paths.slug}: #{state}#{numbers(paths, counts)}; last: #{tail(paths, alive)}"
         end
+
+        # A runner's event lines open with an ISO-8601 UTC stamp (Runner#line).
+        STAMP_RE = /\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z /
+        LOAD_RE = /\A\S+ LOAD \S+ \(run card ([^)\s]+)\)/
+        # A Ruby traceback head ends in the exception class: "…: message (Class)".
+        TRACE_CLASS_RE = /\(([A-Z]\w*(?:::[A-Z]\w*)*)\)\z/
+
+        # What the log last says, read for the owner: the newest STAMPED
+        # event line (never a traceback line), then — when that event
+        # handed the crawl's fetch to a follow-up load — that load's outcome
+        # from its run card (local/runs/, beside local/trickle/), then a
+        # plain note when unstamped crash output trails the event (the
+        # exception class only). Indented report lines are skipped.
+        def self.tail(paths, alive)
+          lines = log_lines(paths.log)
+          return "(empty log)" if lines.empty?
+
+          index = lines.rindex { |text| text.match?(STAMP_RE) }
+          event = index ? lines[index] : "(no stamped event line)"
+          crash = lines.drop(index ? index + 1 : 0).reject { |text| text.match?(/\A\s/) || text.empty? }
+          card_id = event[LOAD_RE, 1]
+          parts = [event]
+          parts << load_outcome(paths, card_id, alive) if card_id
+          parts << crash_note(crash) unless crash.empty?
+          parts.join("; ")
+        end
+
+        def self.log_lines(path)
+          return [] unless File.file?(path)
+
+          File.read(path, encoding: Encoding::UTF_8).scrub("�").lines(chomp: true)
+        end
+
+        def self.load_outcome(paths, card_id, alive)
+          cards = RunCards.new(dir: RunCards.dir(File.dirname(paths.dir)), alive: alive)
+          card = cards.all.find { |each| each.id == card_id }
+          return "its load card #{card_id} is not in #{cards.dir}" if card.nil?
+
+          case card.state
+          when "finished" then "load finished, exit #{card.exit_status}"
+          when "died" then "load reads died (pid #{card.pid} gone without its finish write)"
+          else "load reads #{card.state}"
+          end
+        end
+
+        def self.crash_note(crash)
+          klass = crash.lazy.filter_map { |text| text[TRACE_CLASS_RE, 1] }.first
+          "a crash trace follows in the log#{" (#{klass})" if klass}"
+        end
+        private_class_method :log_lines, :load_outcome, :crash_note
 
         def self.numbers(paths, counts)
           held, remaining = counts.call(paths.slug)
