@@ -1374,6 +1374,25 @@ namespace :builders do
     catalog&.disconnect
   end
 
+  # The narrow sibling for documents: one source's document facet slice
+  # (Store::FacetBuilder.refresh_source! — the post-sync seam), for a
+  # facet_map.yml fields edit over metadata the catalog already holds: a
+  # re-parse of unchanged documents skips the catalog lanes, so the new
+  # facet would otherwise wait for the whole refresh.
+  desc "Re-project ONE source's document facets from the loaded documents (facet_map.yml fields)"
+  task :facets, [:slug] do |_task, args|
+    abort "usage: rake builders:facets[SLUG]" if args[:slug].to_s.strip.empty?
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    rows = Nabu::Store::FacetBuilder.refresh_source!(catalog: catalog, slug: args[:slug],
+                                                     facet_map: Nabu::FacetMap.load_default(config: config))
+    puts "builders:facets #{args[:slug]} — #{rows.inspect}"
+  ensure
+    catalog&.disconnect
+  end
+
   # The narrow sibling: one source's dictionary-entry facet slice
   # (Store::EntryFacetBuilder.refresh_source! — the post-sync seam), for a
   # facet_map.yml entry_fields edit (a keyed rule's derived keys included)

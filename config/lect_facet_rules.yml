@@ -143,6 +143,157 @@ rules:
       "mk-sip": "egy:mid"
       "nk": "egy:nk"
 
+  # ── The Referenzkorpus Altdeutsch (rea) names the language stage and the
+  # dialect of each text itself; both transcribe onto registry nodes.
+  # Stage: upstream's label "spätahd." (8 texts) and its two transitional
+  # spellings "spätahd./frühmhd." (3) and "spätahd.frühmhd" (1) are Late Old
+  # High German — the only stage the goh anchor mints; every other label
+  # ("ahd." and the mixed-language ones) makes no stage claim and stays as
+  # it is. Dialect: six labels onto the six dialect nodes. The three rule
+  # groups run in file order: the stage first, then the dialect composed
+  # onto a staged text (goh:late/alem), then the dialect alone for the
+  # texts with no stage (goh/alem) — a row already written is never
+  # overwritten, so the last group reaches only unstaged texts. Unlike the
+  # Greek dialect rules below, a stage-less dialect row pre-empts nothing
+  # here: the one stage is upstream's explicit label, never inferred from a
+  # date. "no classification" (33) matches nothing. The rules read goh
+  # documents only, so "mfrk." on a text upstream labels Old Saxon stays
+  # bare osx.
+  - id: goh-rea-stage
+    tier: certain
+    sources: [rea]
+    code: goh
+    facet: language_stage
+    map:
+      "spätahd.": "goh:late"
+      "spätahd./frühmhd.": "goh:late"
+      "spätahd.frühmhd": "goh:late"
+  - id: goh-rea-late-alem
+    tier: certain
+    kind: compose
+    sources: [rea]
+    code: goh
+    facet: dialect
+    match_prefix: "alem."
+    variety: alem
+    onto: ["goh:late"]
+  - id: goh-rea-late-bair
+    tier: certain
+    kind: compose
+    sources: [rea]
+    code: goh
+    facet: dialect
+    match_prefix: "bair."
+    variety: bair
+    onto: ["goh:late"]
+  - id: goh-rea-late-ofrk
+    tier: certain
+    kind: compose
+    sources: [rea]
+    code: goh
+    facet: dialect
+    match_prefix: "ofrk."
+    variety: ofrk
+    onto: ["goh:late"]
+  - id: goh-rea-late-rhfrk
+    tier: certain
+    kind: compose
+    sources: [rea]
+    code: goh
+    facet: dialect
+    match_prefix: "rhfrk."
+    variety: rhfrk
+    onto: ["goh:late"]
+  - id: goh-rea-late-srhfrk
+    tier: certain
+    kind: compose
+    sources: [rea]
+    code: goh
+    facet: dialect
+    match_prefix: "srhfrk."
+    variety: srhfrk
+    onto: ["goh:late"]
+  - id: goh-rea-late-mfrk
+    tier: certain
+    kind: compose
+    sources: [rea]
+    code: goh
+    facet: dialect
+    match_prefix: "mfrk."
+    variety: mfrk
+    onto: ["goh:late"]
+  - id: goh-rea-dialect
+    tier: certain
+    sources: [rea]
+    code: goh
+    facet: dialect
+    map:
+      "alem.": "goh/alem"
+      "bair.": "goh/bair"
+      "ofrk.": "goh/ofrk"
+      "rhfrk.": "goh/rhfrk"
+      "srhfrk.": "goh/srhfrk"
+      "mfrk.": "goh/mfrk"
+
+  # ── The York-Toronto-Helsinki corpus of Old English prose (ycoe) carries
+  # the Helsinki period in each file name: one digit when composition and
+  # manuscript share a period, two when they differ — "the first being
+  # period of composition, and second, period of manuscript" (YcoeFiles.htm).
+  # The language stage is the period of COMPOSITION, so the first digit
+  # decides: o23 and o24 are Old English II, o34 is III, o12 is I. "ox2"
+  # (composition unknown, one file) matches nothing. The 40 files without a
+  # period (the charters among them) stay bare ang.
+  # Dialect, Helsinki's label: the base dialect composes onto a staged text
+  # — "West Saxon", "West Saxon/X" (X = unknown admixture), "West
+  # Saxon/Anglian" and "West Saxon/Anglian Mercian" all name West Saxon as
+  # the base; "Anglian Mercian/X" is Mercian. A text with a dialect and no
+  # period stays bare ang (a stage-less dialect row would pre-empt its
+  # dating). The three per-charter compound labels ("Kentish: Ch 1197 …
+  # West Saxon/X: Ch 1533") name several dialects inside one file and begin
+  # with a plain label, so these rules list their labels exactly; those
+  # three files keep the stage alone.
+  - id: ang-ycoe-period
+    tier: certain
+    sources: [ycoe]
+    code: ang
+    facet: period
+    map:
+      "o1": "ang:o1"
+      "o12": "ang:o1"
+      "o2": "ang:o2"
+      "o23": "ang:o2"
+      "o24": "ang:o2"
+      "o3": "ang:o3"
+      "o34": "ang:o3"
+      "o4": "ang:o4"
+  - id: ang-ycoe-wsax
+    tier: certain
+    kind: compose
+    sources: [ycoe]
+    code: ang
+    facet: dialect
+    match_values: ["West Saxon", "West Saxon/X", "West Saxon/Anglian", "West Saxon/Anglian Mercian"]
+    variety: wsax
+    onto: ["ang:o1", "ang:o2", "ang:o3", "ang:o4"]
+  - id: ang-ycoe-kent
+    tier: certain
+    kind: compose
+    sources: [ycoe]
+    code: ang
+    facet: dialect
+    match_values: ["Kentish"]
+    variety: kent
+    onto: ["ang:o1", "ang:o2", "ang:o3", "ang:o4"]
+  - id: ang-ycoe-merc
+    tier: certain
+    kind: compose
+    sources: [ycoe]
+    code: ang
+    facet: dialect
+    match_values: ["Anglian Mercian", "Anglian Mercian/X"]
+    variety: merc
+    onto: ["ang:o1", "ang:o2", "ang:o3", "ang:o4"]
+
   # ── Owner ruling 2026-08-09: the Coptic Scriptorium corpus tags its
   # dialect per document ("Sahidic Coptic" 417 · "Bohairic Coptic" 62,
   # censused at ruling); the adapter surfaces it as the `dialect` facet.

@@ -22,11 +22,14 @@ module Nabu
     # treebank stages: 178 → 184 stages; the 2026-11-28 thirteenth cut
     # carried the Turkic package — trk-kip, trk-kcu, qwm, kdr, zkh and the
     # ota:old stage with its trk-oat codemap row: 351 → 356 anchors,
-    # 184 → 185 stages, 264 → 265 codemap).
+    # 184 → 185 stages, 264 → 265 codemap; the 2026-11-30 fourteenth cut
+    # carried the oldest Germanic package — goh:late, ang:o1–o4 and the Old
+    # High German and Old English dialects: 185 → 190 stages, 33 → 44
+    # varieties).
     module RegistryCensus
       ANCHORS = 356
-      STAGES = 185
-      VARIETIES = 33
+      STAGES = 190
+      VARIETIES = 44
       CODEMAP_ROWS = 265
 
       # The one-line census rendering shared by status/list surfaces.

@@ -368,7 +368,7 @@ class LectsTest < Minitest::Test
   end
 
   def test_stages_of_is_empty_for_an_anchor_with_no_stages_or_undefined
-    assert_empty lects.stages_of("ang")
+    assert_empty lects.stages_of("osx")
     assert_empty lects.stages_of("zzz")
   end
 

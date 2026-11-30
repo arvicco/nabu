@@ -19,7 +19,8 @@ module Nabu
   # something no key matches — deliberately unmatched, reported, bare.
   # Two rule kinds (P59-2):
   # - "map" (the default): facet value → lect id, one journal row per doc.
-  # - "compose": a VARIETY refined onto existing stage rows in place — the
+  # - "compose": a VARIETY refined onto existing stage rows in place, the
+  #   label matched by prefix (match_prefix) or exactly (match_values) — the
   #   eBL akk/lit shape ("CANONICAL"-prefixed genre + an akk:na row →
   #   akk:na/lit). The refined row keeps its base rule's basis, so its
   #   supersede lifecycle stays the base rule's: re-running the base rule
@@ -28,10 +29,19 @@ module Nabu
   #   rewritten; stages outside +onto+ and stage-less docs are skipped.
   class LectRules
     Rule = Data.define(:id, :sources, :code, :facet, :map, :tier, :note,
-                       :kind, :match_prefix, :variety, :onto) do
+                       :kind, :match_prefix, :match_values, :variety, :onto) do
       def initialize(id:, sources:, code:, facet:, map: nil, tier: nil, note: nil,
-                     kind: "map", match_prefix: nil, variety: nil, onto: nil)
+                     kind: "map", match_prefix: nil, match_values: nil, variety: nil, onto: nil)
         super
+      end
+
+      # A compose rule's label test over the normalized facet value: the
+      # exact list when +match_values+ is given (a source whose compound
+      # labels begin with a plain one), else the prefix.
+      def composes?(normalized)
+        return match_values.include?(normalized) if match_values
+
+        normalized.start_with?(match_prefix)
       end
 
       def compose?
@@ -63,6 +73,7 @@ module Nabu
                  code: entry.fetch("code"), facet: entry.fetch("facet"),
                  map: entry["map"], tier: entry["tier"], note: entry["note"],
                  kind: entry.fetch("kind", "map"), match_prefix: entry["match_prefix"],
+                 match_values: entry["match_values"] && Array(entry["match_values"]).map(&:to_s),
                  variety: entry["variety"], onto: entry["onto"] && Array(entry["onto"]).map(&:to_s))
       end
       new(rules: rules)
@@ -156,11 +167,11 @@ module Nabu
     private
 
     # The compose walk: one yield per candidate doc whose normalized facet
-    # value carries the rule's prefix, with its CURRENT (urn, code) journal
+    # value carries the rule's prefix (or is one of its exact labels), with its CURRENT (urn, code) journal
     # row (or nil). Shared by census and apply.
     def each_compose_candidate(rule, catalog, journal)
       each_candidate(rule, catalog) do |urn, normalized, _|
-        next unless normalized.start_with?(rule.match_prefix)
+        next unless rule.composes?(normalized)
 
         row = journal && journal[:lect_assignments].first(urn: urn, code: rule.code)
         yield urn, normalized, row
