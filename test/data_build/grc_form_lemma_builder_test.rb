@@ -16,7 +16,8 @@ require "json"
 # (test/fixtures/glaux — 0003-002 + 0004-002, 88 sentences, all
 # analysis="auto"): 1,072 lemma-bearing tokens at 754 distinct tuples over
 # 522 lemmas; 208 punctuation tokens and 16 artificial elliptic nodes carry
-# no lemma and mint nothing.
+# no lemma and mint nothing. The fixture's third text, 0031-025 (3 John,
+# PROIEL-annotated → nc), contributes nothing and is censused as excluded.
 #
 # THE EXCLUSIONS THAT MATTER: the catalog holds other Greek gold — PROIEL
 # (CC BY-NC-SA, license class nc) — and GLAUx itself carries per-document
@@ -226,7 +227,8 @@ class DataBuildGrcFormLemmaBuilderTest < Minitest::Test
       assert_equal 16, eval["artificial_tokens_excluded"]
       assert_equal 0, eval["lemma_less_words_excluded"]
       assert_equal({ "auto" => 88 }, eval["sentences_by_analysis"])
-      assert_equal({}, eval["license_excluded_documents"])
+      assert_equal({ "nc" => 1 }, eval["license_excluded_documents"],
+                   "the fixture's PROIEL-annotated 3 John (nc) is excluded and censused")
     end
   end
 
@@ -240,7 +242,7 @@ class DataBuildGrcFormLemmaBuilderTest < Minitest::Test
       assert_equal(LEMMA_TOKENS, table.sum { |row| Integer(row["Count"]) })
 
       eval = census(out_dir)
-      assert_equal({ "nc" => 1 }, eval["license_excluded_documents"])
+      assert_equal({ "nc" => 2 }, eval["license_excluded_documents"], "the fixture's 3 John + the planted text")
       assert_equal({ "proiel" => 1 }, eval["excluded_greek_documents"], "the exclusion is censused, not silent")
       sources = JSON.parse(File.read(File.join(out_dir, "datapackage.json")))["sources"]
       assert_equal 1, sources.size

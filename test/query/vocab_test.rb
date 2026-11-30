@@ -36,12 +36,14 @@ module Query
     # +lemmas+ is a flat list of lemma strings (each becomes one token; repeats
     # allowed so a passage can attest a lemma twice). No lemmas → an
     # un-annotated passage (annotations "{}"-shaped, the non-treebank majority).
-    def make_passage(document, urn:, sequence:, language: "lat", lemmas: [], withdrawn: false)
+    # +tier+ plants the per-passage lemma-tier declaration (the GLAUx
+    # hand-annotated-sentence shape).
+    def make_passage(document, urn:, sequence:, language: "lat", lemmas: [], withdrawn: false, tier: nil)
       tokens = lemmas.map { |lemma| { "lemma" => lemma, "form" => lemma } }
       Nabu::Store::Passage.create(
         document_id: document.id, urn: urn, sequence: sequence, language: language,
         text: lemmas.join(" "), text_normalized: Nabu::Normalize.search_form(lemmas.join(" "), language: language),
-        annotations_json: JSON.generate({ "tokens" => tokens }),
+        annotations_json: JSON.generate({ "tokens" => tokens, "lemma_tier" => tier }.compact),
         content_sha_raw: "x", revision: 1, withdrawn: withdrawn
       )
     end
@@ -210,6 +212,20 @@ module Query
                    "the profile of an automatic-lemmatization document says so"
       assert_equal 3, profile.total_tokens, "silver documents DO profile — that is the value"
       assert_equal 2, profile.distinct_lemmas
+    end
+
+    # A mixed document (hand-annotated gold sentences among automatic ones,
+    # the GLAUx shape) is labeled by its LEAST verified rows: the profile
+    # counts the silver tokens too, so the automatic-lemmatization warning
+    # must show even when the first annotated passage happens to be gold.
+    def test_a_mixed_document_is_labeled_silver_even_when_its_first_passage_is_gold
+      seed_corpus
+      doc = make_silver_document(urn: "urn:d:mixed")
+      make_passage(doc, urn: "urn:d:mixed:1", sequence: 1, language: "grc", lemmas: %w[θεός], tier: "gold")
+      make_passage(doc, urn: "urn:d:mixed:2", sequence: 2, language: "grc", lemmas: %w[λόγος])
+      silver_rebuild!
+      assert_equal "silver", vocab("urn:d:mixed").lemma_tier
+      assert_equal "gold", vocab("urn:d:mixed:1").lemma_tier, "the hand-annotated passage alone is gold"
     end
 
     # The v1 lemma shape is retired: the scope's tier probe refuses a

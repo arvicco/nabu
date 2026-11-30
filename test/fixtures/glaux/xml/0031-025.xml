@@ -1,0 +1,32 @@
+<treebank version="2" xml:lang="grc">
+  <sentence struct_id="525345" id="13" document_id="0031-025" analysis="auto">
+    <word id="110236395" form="ὁ" div_section="11" lemma="ὁ" postag="l-s---mn-" head="110236396" relation="ATR"/>
+    <word id="110236396" form="ἀγαθοποιῶν" div_section="11" lemma="ἀγαθοποιέω" postag="v-sppamn-" head="110236400" relation="SBJ"/>
+    <word id="110236397" form="ἐκ" div_section="11" lemma="ἐκ" postag="r--------" head="110236396" relation="AuxP"/>
+    <word id="110236398" form="τοῦ" div_section="11" lemma="ὁ" postag="l-s---mg-" head="110236399" relation="ATR"/>
+    <word id="110236399" form="θεοῦ" div_section="11" lemma="θεός" postag="n-s---mg-" head="110236397" relation="OBJ" animacy="human" sense="deity.n.01"/>
+    <word id="110236400" form="ἐστιν" div_section="11" lemma="εἰμί" postag="v3spia---" head="0" relation="PRED"/>
+    <word id="110236401" form="·" div_section="11" lemma="·" postag="u--------" head="0" relation="AuxK"/>
+  </sentence>
+  <sentence struct_id="525346" id="14" document_id="0031-025" analysis="manual">
+    <word id="110236402" form="ὁ" div_section="11" lemma="ὁ" postag="l-s---mn-" head="110236403" relation="ATR"/>
+    <word id="110236403" form="κακοποιῶν" div_section="11" lemma="ἀγαθοποιέω" postag="v-sppamn-" head="110236405" relation="SBJ"/>
+    <word id="110236404" form="οὐχ" div_section="11" lemma="οὐ" postag="d--------" head="110236405" relation="AuxZ"/>
+    <word id="110236405" form="ἑώρακεν" div_section="11" lemma="ὁράω" postag="v3sria---" head="0" relation="PRED"/>
+    <word id="110236406" form="τὸν" div_section="11" lemma="ὁ" postag="l-s---ma-" head="110236407" relation="ATR"/>
+    <word id="110236407" form="θεόν" div_section="11" lemma="θεός" postag="n-s---ma-" head="110236405" relation="OBJ" animacy="human" sense="deity.n.01"/>
+    <word id="110236408" form="." div_section="11" lemma="." postag="u--------" head="0" relation="AuxK"/>
+  </sentence>
+  <sentence struct_id="525347" id="15" document_id="0031-025" analysis="auto">
+    <word id="110236409" form="Δημητρίῳ" div_section="12" lemma="Δημήτριος" postag="n-s---md-" head="110236413" relation="OBJ_CO" animacy="human"/>
+    <word id="110236410" form="μεμαρτύρηται" div_section="12" lemma="μαρτυρέω" postag="v3srim---" head="0" relation="PRED"/>
+    <word id="110236411" form="ὑπὸ" div_section="12" lemma="ὑπό" postag="r--------" head="110236410" relation="AuxP"/>
+    <word id="110236412" form="πάντων" div_section="12" lemma="πᾶς" postag="p-p---mg-" head="110236411" relation="OBJ"/>
+    <word id="110236413" form="καὶ" div_section="12" lemma="καί" postag="c--------" head="110236410" relation="COORD"/>
+    <word id="110236414" form="ὑπὸ" div_section="12" lemma="ὑπό" postag="r--------" head="110236413" relation="AuxP"/>
+    <word id="110236415" form="αὐτῆς" div_section="12" lemma="αὐτός" postag="p-s---fg-" head="110236417" relation="ATR"/>
+    <word id="110236416" form="τῆς" div_section="12" lemma="ὁ" postag="l-s---fg-" head="110236417" relation="ATR"/>
+    <word id="110236417" form="ἀληθείας" div_section="12" lemma="ἀλήθεια" postag="n-s---fg-" head="110236414" relation="OBJ_CO" animacy="nonconc" sense="truth.n.02"/>
+    <word id="110236418" form="·" div_section="12" lemma="·" postag="u--------" head="0" relation="AuxK"/>
+  </sentence>
+</treebank>

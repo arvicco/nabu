@@ -559,6 +559,54 @@ module Store
                    "the declared silver source's rows carry the tier"
     end
 
+    # -- the per-passage tier (below the source grain) -----------------------
+    # A passage whose stored annotations declare "lemma_tier" (gold|silver)
+    # is indexed on THAT tier; every other passage keeps its source's
+    # declared tier. GLAUx's hand-annotated sentences ride gold inside a
+    # silver source this way, each sentence on its own tier.
+
+    def make_silver_source(slug: "auto")
+      Nabu::Store::Source.create(slug: slug, name: "Auto", adapter_class: "TestAdapter", license_class: "open")
+    end
+
+    def test_a_passage_declared_gold_indexes_gold_inside_a_silver_source
+      doc = make_document(urn: "urn:d:mixed", source: make_silver_source)
+      make_passage(doc, urn: "urn:d:mixed:1", text_normalized: "x", sequence: 0,
+                        annotations: token_annotations(%w[λέγω λέγει]).merge("lemma_tier" => "gold"))
+      make_passage(doc, urn: "urn:d:mixed:2", text_normalized: "y", sequence: 1,
+                        annotations: token_annotations(%w[λέγω λέγοντος]))
+
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext,
+                                    lemma_tiers: { "auto" => "silver" })
+
+      assert_equal "gold", lemmas_of("urn:d:mixed:1").get(:tier),
+                   "the passage's own declaration wins over the source default"
+      assert_equal "silver", lemmas_of("urn:d:mixed:2").get(:tier),
+                   "an undeclared passage of the same document keeps the source tier"
+    end
+
+    def test_an_unknown_passage_tier_falls_back_to_the_source_tier
+      doc = make_document(urn: "urn:d:odd", source: make_silver_source)
+      make_passage(doc, urn: "urn:d:odd:1", text_normalized: "x", sequence: 0,
+                        annotations: token_annotations(%w[λέγω λέγει]).merge("lemma_tier" => "equivalence"))
+
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext,
+                                    lemma_tiers: { "auto" => "silver" })
+
+      assert_equal "silver", lemmas_of("urn:d:odd:1").get(:tier),
+                   "only gold/silver are passage-declarable — never equivalence, never a typo"
+    end
+
+    def test_an_equivalence_source_ignores_a_passage_tier
+      doc = make_document(urn: "urn:d:ig", source: make_equivalence_source)
+      make_passage(doc, urn: "urn:d:ig:1", text_normalized: "aves", sequence: 0, language: "xum",
+                        annotations: cle_annotations(%w[avis aves]).merge("lemma_tier" => "gold"))
+      equivalence_rebuild!
+
+      assert_equal ["equivalence"], lemmas.select_map(:tier),
+                   "curated cross-language keys are never attestation, whatever a passage claims"
+    end
+
     # -- the equivalence tier (P34-3) ----------------------------------------
     # A source declared `lemma_tier: equivalence` (CEIPoM) has NO citation-form
     # "lemma" key — its tokens carry scholar-curated Classical-Latin

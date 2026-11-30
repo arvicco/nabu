@@ -15,11 +15,12 @@ glaux:
   # morphology, syntax, lemmas, animacy and word senses (AGDT guidelines).
   # The analysis-side complement to the held Perseus/First1K editions (the
   # DCS-beside-GRETIL pattern): corpus-scale grc lemma coverage beyond the
-  # hand-treebanked canon. SILVER: every sentence carries analysis="auto"
-  # (the README accuracy table — lemmas 98.8%, syntax ~80% — is machine
-  # output), so lemma_tier: silver — every count renders labeled, never gold
-  # (the diorisis/CDLI/TLHdig precedent); the per-passage analysis attribute
-  # rides for a future gold-subset promotion. LICENSE (D44-a census over all
+  # hand-treebanked canon. SILVER by default: the automatic sentences
+  # (analysis="auto"; the README accuracy table — lemmas 98.8%, syntax ~80% —
+  # is machine output) ride lemma_tier: silver, every count labeled (the
+  # diorisis/CDLI/TLHdig precedent); the 77,899 hand-annotated sentences
+  # (analysis="manual") declare a per-passage gold tier and index gold,
+  # sentence by sentence (adapter class note). LICENSE (D44-a census over all
   # 1,421 metadata.txt rows): SOURCE_LICENSE dominated by CC BY-SA 4.0 ×999 +
   # CC-BY-SA 3.0 ×227 (share-alike) → class attribution; the restrictive
   # slice = {7 NC/ND source texts} ∪ {25 PROIEL-annotated, CC BY-NC-SA 3.0} ∪
