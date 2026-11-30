@@ -78,7 +78,16 @@ module Nabu
       # file removed; all in-repo bible zips unchanged. The delta's 58
       # documents parse clean once the two span families it introduced
       # are known (CopticTtParser: lb_nb, the attribute-echo spans).
-      RELEASE_TAG = "v6.3.0"
+      #
+      # Re-pinned to v6.3.1 (bug-fix release, published 2026-10-26, tag
+      # commit 6fb51458e7156dd5387c2b2dca207aac1692e4d0): upstream's compare
+      # v6.3.0...v6.3.1 touches exactly five TT files (penitence.01/.02,
+      # proclus.23.nativity, shenoute.errs.XG336-343, shenoute.those
+      # GL269-270), removing the spurious attribute-echo spans
+      # (`<norm_func ...>` beside `<norm func=...>`); contents otherwise
+      # identical per the release notes. The parser's echo tolerance stays
+      # (the v6.3.0 fixture keeps it pinned) — the fix only makes it idle.
+      RELEASE_TAG = "v6.3.1"
 
       URN_PREFIX = "urn:nabu:coptic-scriptorium:"
       # copticLit/copticDoc namespaces strip; copticMag (the magical-papyri
