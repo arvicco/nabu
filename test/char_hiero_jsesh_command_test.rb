@@ -57,6 +57,38 @@ class CharHieroJseshCommandTest < Minitest::Test
     end
   end
 
+  # `nabu info` routes the extended codes to the same card through the
+  # same predicate; a code that is ALSO a language code (nn — Norwegian
+  # Nynorsk) answers the language card, and a code no file names or a
+  # Latin word gets no sign card.
+  def test_info_routes_extended_jsesh_codes_to_the_sign_card
+    with_sign_tree do |config|
+      with_language_name(config, "nn", "Norwegian Nynorsk")
+      with_config(config) do
+        %w[US1Z100EXT Aa13VARA G1000 nTrw].each do |code|
+          direct, = run_cli(["char", code])
+          via_info, _err, status = run_cli(["info", code])
+          assert_nil status
+          assert_equal direct, via_info, "info hands #{code} to the char card verbatim"
+          assert_match(/^JSesh:$/, via_info)
+        end
+
+        language, = run_cli(%w[language nn])
+        via_info, _err, status = run_cli(%w[info nn])
+        assert_nil status
+        assert_equal language, via_info, "the language card wins the nn collision"
+        refute_match(/JSesh:/, via_info)
+
+        %w[US1Z999EXT amor].each do |text|
+          out, err, status = run_cli(["info", text])
+          assert_equal 1, status
+          refute_match(/JSesh:/, out)
+          assert_match(%r{not a known character, language/lect code, or script}, err)
+        end
+      end
+    end
+  end
+
   def test_the_json_contract_carries_the_jsesh_panel
     with_sign_tree do |config|
       out, = with_config(config) { run_cli(%w[char G43 --json]) }
@@ -85,6 +117,17 @@ class CharHieroJseshCommandTest < Minitest::Test
   ensure
     Nabu::Hieroglyphs.reset!
     Nabu::JseshSigns.reset!
+  end
+
+  # A migrated catalog whose language records name +code+ — what makes
+  # `nabu info` read it as a language.
+  def with_language_name(config, code, name)
+    FileUtils.mkdir_p(config.db_dir)
+    db = Nabu::Store.connect(config.catalog_path)
+    Nabu::Store.migrate!(db)
+    db[:language_records].insert(lang_code: code, kind: "name", body: name, source: "test")
+  ensure
+    db&.disconnect
   end
 
   def with_config(config)
