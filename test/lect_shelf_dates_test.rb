@@ -216,8 +216,9 @@ class LectShelfDatesTest < Minitest::Test
   end
 
   def test_the_walk_climbs_past_a_parent_whose_band_misses
-    old = shelf("leme-1050", years: %w[1050])
-    assert_equal "ang", stagings(fallback_dates).fetch(old).lect_id, "enm [1100, 1500] misses; ang [450, 1100] holds"
+    old = shelf("leme-1000", years: %w[1000])
+    assert_equal "ang:o3", stagings(fallback_dates).fetch(old).lect_id,
+                 "enm [1100, 1500] misses; ang [450, 1100] holds, and its Helsinki period o3 [950, 1050] takes the date"
   end
 
   # The fallback reaches BACKWARD only: a hull above the own anchor's
