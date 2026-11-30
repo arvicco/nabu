@@ -14,7 +14,7 @@
 classical-greek: [perseus-greek, cllg-freed]
 post-classical-greek: [first1k-greek, pta, cgpg, hexapla, suda-translations, cllg-sc, dbbe]
 greek-silver: [diorisis, glaux]
-classical-latin: [perseus-latin, lasla]
+classical-latin: [perseus-latin, lasla, mqdq]
 liturgy-chant:
   - divinum-officium
   - gregobase

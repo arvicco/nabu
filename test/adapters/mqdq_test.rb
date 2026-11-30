@@ -219,12 +219,12 @@ class MqdqTest < Minitest::Test
 
   # --- registry ------------------------------------------------------------------
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["mqdq"]
     refute_nil entry, "mqdq must be registered in config/sources/"
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "wired after the verified first sync"
     assert_equal ADAPTER.manifest, entry.manifest
   end
 

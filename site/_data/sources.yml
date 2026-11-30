@@ -2463,6 +2463,17 @@ sources:
     entries_display: '449,829'
     holdings: 449,829 entries
     canonical_display: 31 MB
+  mqdq:
+    name: Musisque Deoque — Latin poetry from the beginnings to the 7th century
+    license_class: attribution
+    documents: 642
+    documents_display: '642'
+    passages: 346887
+    passages_display: '346,887'
+    entries: 0
+    entries_display: '0'
+    holdings: 642 documents / 346,887 passages
+    canonical_display: 107 MB
   ms-wikisource:
     name: Malay Wikisource — the Jawi manuscript cone (Leiden · BL · BnF · KITLV manuscripts)
     license_class: attribution
@@ -4022,7 +4033,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 4,772 documents / 1,130,632 passages
-    canonical_display: 4.8 GB
+    canonical_display: 5.0 GB
   wenhai:
     name: 'The Digital Wenhai v1.1: Phonology (Beaudouin 2026) — the Tangut rhyme
       dictionary 文海'
@@ -4651,11 +4662,12 @@ shelves:
     sources:
     - perseus-latin
     - lasla
-    documents: 818
-    documents_display: '818'
-    passages: 503509
-    passages_display: '503,509'
-    size_display: 818 / 503,509
+    - mqdq
+    documents: 1460
+    documents_display: '1,460'
+    passages: 850396
+    passages_display: '850,396'
+    size_display: 1,460 / 850,396
   liturgy-chant:
     sources:
     - divinum-officium
