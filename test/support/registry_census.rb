@@ -25,12 +25,13 @@ module Nabu
     # 184 → 185 stages, 264 → 265 codemap; the 2026-11-30 fourteenth cut
     # carried the oldest Germanic package — goh:late, ang:o1–o4 and the Old
     # High German and Old English dialects: 185 → 190 stages, 33 → 44
-    # varieties).
+    # varieties; the same day's fifteenth cut carried the four Coptic
+    # dialects — fay, akh, lyc, oxy: 44 → 48 varieties, 265 → 271 codemap).
     module RegistryCensus
       ANCHORS = 356
       STAGES = 190
-      VARIETIES = 44
-      CODEMAP_ROWS = 265
+      VARIETIES = 48
+      CODEMAP_ROWS = 271
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

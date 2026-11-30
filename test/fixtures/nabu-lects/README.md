@@ -7,6 +7,17 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-11-30 (fifteenth cut)** — the Coptic dialect
+  package: four dialect varieties under cop — fay (Fayyumic), akh
+  (Akhmimic), lyc (Lycopolitan), oxy (Mesokemic) — with their codemap
+  rows. The Coptic dialect rules in `config/lect_facet_rules.yml`
+  target them. 356 anchors and 190 stages unchanged, 44 → 48
+  varieties, 265 → 271 codemap rows. Copied verbatim from
+  canonical/nabu-lects (commit `0cbb21786d3c`, `main`). `lects.yml`
+  339,169 B, sha256
+  `17302c832b4106e6846043680de13345c7194cde45d1cbc7b6d54d15fe273c72`;
+  `codemap.yml` 16,562 B, sha256
+  `8cfb85402b6180499f90d08c95eba7360e4b393e5c38f26eb7ba7aac776bdbe2`.
 - **Retrieved 2026-11-30 (fourteenth cut)** — the oldest Germanic
   package: the goh:late stage (Late Old High German, 950–1070) and the
   six Old High German dialect varieties (alem, bair, ofrk, rhfrk,

@@ -281,8 +281,10 @@ rules:
   # ── Owner ruling 2026-08-09: the Coptic Scriptorium corpus tags its
   # dialect per document ("Sahidic Coptic" 417 · "Bohairic Coptic" 62,
   # censused at ruling); the adapter surfaces it as the `dialect` facet.
-  # Lycopolitan (1 doc) and the two mixed-feature values stay honestly
-  # unmatched — no registry variety claims them.
+  # Lycopolitan (1 doc) stages on the registry's Lycopolitan variety
+  # (minted 2026-11-30); the mixed-feature values and the Greek–Coptic
+  # bilingual label stay honestly unmatched — a text with features of two
+  # dialects is not a text of either.
   - id: cop-dialect
     tier: certain
     sources: [coptic-scriptorium]
@@ -292,6 +294,7 @@ rules:
       "Sahidic Coptic": "cop/sah"
       "Sahidic Coptc": "cop/sah"   # upstream's own misspelling, on 4 documents (v6.3.1)
       "Bohairic Coptic": "cop/boh"
+      "Lycopolitan Coptic": "cop/lyc"
 
   # ── Kyprianos (the Würzburg ritual-texts database): every text and
   # catalogue manuscript carries upstream's own Coptic dialect label (help
@@ -300,9 +303,14 @@ rules:
   # literary standard), surfaced as the `dialect` facet. The matcher's
   # parenthetical strip folds "Sahidic (non-standard)" and "Sahidic (?)"
   # onto Sahidic — non-standard Sahidic is still Sahidic. The mixed values
-  # ("Sahidic with Fayumic features" …) and the dialects with no registry
-  # variety (Fayumic, Akhmimic, Lycopolitan, Hermopolitan) stay honestly
-  # unmatched on the bare cop anchor. Census 2026-11-29, texts: Sahidic 57 +
+  # ("Sahidic with Fayumic features", "Akhmimic or Fayumic" …) stay honestly
+  # unmatched on the bare cop anchor, as does Hermopolitan (no registry
+  # variety: Kasser's H is known from a single papyrus codex). Fayumic
+  # (also spelled "Faiyumic" upstream), Akhmimic, Lycopolitan and
+  # Mesokemic stage on the varieties minted 2026-11-30; upstream's "Middle
+  # Egyptian" is Mesokemic under its other name (the help page lists
+  # Mesokemic; Schenke's "Mittelägyptisch", Kasser's siglum M) — in a
+  # Coptic dialect field it cannot mean the Middle Kingdom stage. Census 2026-11-29, texts: Sahidic 57 +
   # non-standard 178 + "(?)" 1 = 236 of 355; catalogue manuscripts: Sahidic
   # 234, Bohairic 11 (documents, the dry parse of the pinned export).
   - id: kyprianos-dialect
@@ -313,6 +321,11 @@ rules:
     map:
       "Sahidic": "cop/sah"
       "Bohairic": "cop/boh"
+      "Fayumic": "cop/fay"
+      "Faiyumic": "cop/fay"
+      "Akhmimic": "cop/akh"
+      "Lycopolitan": "cop/lyc"
+      "Middle Egyptian": "cop/oxy"
 
   # ── Owner-ruled 2026-08-09 + P66-1: the Avestan stage split. The adapter
   # derives avestan-stage per page from its verse anchors (the Gathic
