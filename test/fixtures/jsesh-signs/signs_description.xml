@@ -73,6 +73,17 @@
     <hasTag sign="G43A" tag="quail"/>
     <hasTag sign="G43A" tag="child"/>
   </sign>
+  <sign alwaysDisplay="y" sign="G1000">
+    <hasTransliteration sign="G1000" transliteration="pw" type="phonogram" use="palette"/>
+    <contains partCode="G43" sign="G1000"/>
+    <variantOf baseSign="G43" isSimilar="y" linguistic="other" sign="G1000"/>
+    <signDescription lang="en" sign="G1000">+lQuail chick with dripping liquid.+s-!
++lPhon. +s-+tpw+s-!
++bBibliography+s-!
++lMunro, I. +s-+iUntersuchungen zu den Totenbuch-Papyris der 18. Dynastie,+s-+l 1987, p. 183+s-!
+</signDescription>
+    <hasTag sign="G1000" tag="quail"/>
+  </sign>
   <sign alwaysDisplay="y" sign="N35">
     <hasTransliteration sign="N35" transliteration="n" type="phonogram" use="keyboard"/>
     <hasTransliteration sign="N35" transliteration="nt" type="phonogram" use="keyboard"/>
@@ -89,6 +100,41 @@
   </sign>
   <sign alwaysDisplay="y" sign="Z7">
     <hasTransliteration sign="Z7" transliteration="w" type="phonogram" use="keyboard"/>
+  </sign>
+  <sign sign="US1Z100EXT">
+    <hasTransliteration sign="US1Z100EXT" transliteration="n" type="phonogram" use="palette"/>
+    <hasTransliteration sign="US1Z100EXT" transliteration="z" type="phonogram" use="palette"/>
+    <signDescription lang="en" sign="US1Z100EXT">+lPlain horizontal line ; hieroglyphic equivalent of Ff101 ;+s-!
+!
++lThis is what the Thot sign list calls a Token, more than an actual sign.+s-!
++lThis code is intended for cases where the text doesn't differenciate signs such as +s-n-!
++land +s-z-+land uses a single simplified line +s-US1Z100EXT-+l instead or even space filler.+s-!
+!
++lFound for instance in Katimala Stela (KJW III, 354sq).+s-!
+!
++bBibliography+s-!
++lJansen-Winkeln, Karl. 2009. +s-+iInschriften der Spätzeit.+s-+l Teil 3. Vol. 3. p. 354 sq.+s-!
+!
+!
+</signDescription>
+    <variantOf baseSign="N35" isSimilar="y" linguistic="unspecified" sign="US1Z100EXT"/>
+    <variantOf baseSign="D35" isSimilar="y" linguistic="unspecified" sign="US1Z100EXT"/>
+    <variantOf baseSign="O34" isSimilar="y" linguistic="unspecified" sign="US1Z100EXT"/>
+  </sign>
+  <sign sign="Aa13VARA">
+    <hasTransliteration sign="Aa13VARA" transliteration="im" type="phonogram" use="palette"/>
+    <variantOf baseSign="Aa13" isSimilar="y" linguistic="unspecified" sign="Aa13VARA"/>
+    <hasTag sign="Aa13VARA" tag="bones"/>
+    <hasTag sign="Aa13VARA" tag="body-part"/>
+    <signDescription lang="en" sign="Aa13VARA">+bValue: +s-+tim+s-!
++bBibliography+s-!
++lClère, « Notes sur l’inscription de Sarenpout Ie », RdE 22, 1970, 44-45+s</signDescription>
+  </sign>
+  <sign sign="nTrw">
+    <hasTransliteration sign="nTrw" transliteration="nTrw" type="phonogram" use="keyboard"/>
+  </sign>
+  <sign sign="nn">
+    <hasTransliteration sign="nn" transliteration="nn" type="phonogram" use="keyboard"/>
   </sign>
   <tagCategory tag="falcon"/>
   <tagLabel label="falcon" lang="en" tag="falcon"/>

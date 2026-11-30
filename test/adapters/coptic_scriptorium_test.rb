@@ -61,8 +61,8 @@ class CopticScriptoriumTest < Minitest::Test
   def test_manifest_identifies_the_source_with_the_nc_posture
     manifest = Nabu::Adapters::CopticScriptorium.manifest
     assert_equal "coptic-scriptorium", manifest.id
-    assert_equal "v6.3.0", Nabu::Adapters::CopticScriptorium::RELEASE_TAG, "the Summer 2026 release pin"
-    assert_includes manifest.name, "v6.3.0"
+    assert_equal "v6.3.1", Nabu::Adapters::CopticScriptorium::RELEASE_TAG, "the Summer 2026 bug-fix release pin"
+    assert_includes manifest.name, "v6.3.1"
     assert_equal "nc", manifest.license_class
     assert_equal "https://github.com/CopticScriptorium/corpora", manifest.upstream_url
     assert_equal "coptic-tt", manifest.parser_family

@@ -55,25 +55,25 @@ classes:
   documents_display: '22,544'
   sources: 14
 - head: divination
-  documents: 21174
-  documents_display: '21,174'
-  sources: 20
+  documents: 21214
+  documents_display: '21,214'
+  sources: 21
 - head: honorific
   documents: 20882
   documents_display: '20,882'
   sources: 11
 - head: scholarly
-  documents: 18924
-  documents_display: '18,924'
-  sources: 42
+  documents: 18930
+  documents_display: '18,930'
+  sources: 43
 - head: lexical
   documents: 18890
   documents_display: '18,890'
   sources: 33
 - head: paratext
-  documents: 18038
-  documents_display: '18,038'
-  sources: 4
+  documents: 18301
+  documents_display: '18,301'
+  sources: 5
 - head: periodical
   documents: 12461
   documents_display: '12,461'
@@ -91,9 +91,9 @@ classes:
   documents_display: '6,839'
   sources: 18
 - head: magic
-  documents: 5482
-  documents_display: '5,482'
-  sources: 16
+  documents: 5917
+  documents_display: '5,917'
+  sources: 17
 - head: school
   documents: 5333
   documents_display: '5,333'
@@ -119,9 +119,9 @@ classes:
   documents_display: '816'
   sources: 14
 unclassified_sources: 134
-unknown_documents: 47923
-unknown_documents_display: '47,923'
+unknown_documents: 47989
+unknown_documents_display: '47,989'
 unmapped_documents: 14247
 unmapped_documents_display: '14,247'
-unclassified_documents: 703754
-unclassified_documents_display: '703,754'
+unclassified_documents: 703756
+unclassified_documents_display: '703,756'

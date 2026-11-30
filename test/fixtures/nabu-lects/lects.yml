@@ -658,6 +658,128 @@ anchors:
     band: [450, 1100]
     band_note: "ISO 639-2/MARC reference name"
     parent: gmw:pro
+    note: "the West Germanic of Anglo-Saxon England, North Sea
+           Germanic with Old Frisian (the shared Anglo-Frisian node
+           stays prose, as on ofs). Records from the runic inscriptions
+           and the early glossaries (Épinal, Erfurt, Corpus) and
+           Northumbrian verse of the 8th c. to the Peterborough
+           Chronicle's last entries (1154). The stages follow the
+           sub-periodization of the Helsinki Corpus of English Texts
+           (diachronic part, compiled under Matti Rissanen; Kytö's
+           Manual, 1991, 3rd ed. 1996) — O1 to 850, O2 850–950, O3
+           950–1050, O4 1050–1150 — which the York-Toronto-Helsinki
+           Parsed Corpus of Old English Prose (YCOE; Taylor, Warner,
+           Pintzuk and Beths, 2003) carries in its file names. As on
+           enm, a paired Helsinki code (o23, o34 …) gives the
+           composition first and the manuscript second; the stage claim
+           is the composition, the manuscript date a separate fact, and
+           an unknown composition (ox2) stays bare. The dialects are the
+           variety axis: the four of the handbooks (Campbell, Old
+           English Grammar, 1959, the introduction; Hogg, A Grammar of
+           Old English I, 1992, the introduction) — West Saxon, Kentish, and the
+           Anglian pair Mercian and Northumbrian, with Anglian itself
+           minted for texts whose Anglian features cannot be placed
+           more closely. Almost all surviving prose is written in, or
+           copied into, West Saxon: the dialect label names the base
+           and, in the Helsinki compound codes (WS/A, WS/AM, WS/K,
+           WS/X), the first element is that base, the second an
+           admixture (X = unidentified) — the admixture stays the
+           consumer's metadata. Consumers: YCOE (100 texts; 71 carry a
+           dialect label, 59 a composition period)"
+    stages:
+      o1: {name: Old English I, band: [450, 850], ord: 10,
+           band_note: "Helsinki Corpus sub-period O1; the composition
+                       date. The Helsinki table prints it open below
+                       ('–850'); closed here at the anchor's 450 floor",
+           note: "the earliest record, almost all Anglian or Kentish:
+                  runic inscriptions (the Franks Casket, the Ruthwell
+                  Cross), the Épinal-Erfurt and Corpus glossaries,
+                  Cædmon's Hymn and Bede's Death Song in Northumbrian
+                  copies of the 730s, the Leiden Riddle, the early
+                  Kentish and Mercian charters. Prose barely exists
+                  before Alfred; YCOE holds two texts of O1
+                  composition"}
+      o2: {name: Old English II, band: [850, 950], ord: 20,
+           band_note: "Helsinki Corpus sub-period O2; the composition
+                       date",
+           note: "Early West Saxon and the Alfredian programme of the
+                  890s: the Pastoral Care (Hatton 20, sent out with
+                  Alfred's preface), the Orosius, Boethius and Soliloquies,
+                  the Parker Chronicle's early annals and the laws; the
+                  Old English Bede and Wærferth's Dialogues of Gregory
+                  (Mercian authorship under a West Saxon surface); the
+                  Mercian gloss of the Vespasian Psalter (mid-9th c.)"}
+      o3: {name: Old English III, band: [950, 1050], ord: 30,
+           band_note: "Helsinki Corpus sub-period O3; the composition
+                       date",
+           note: "Late West Saxon and the Benedictine Reform: the
+                  'Winchester' written standard (Gneuss 1972) that
+                  carried West Saxon across the kingdom — Ælfric's
+                  Catholic Homilies (990s), Lives of Saints and Grammar,
+                  Wulfstan's homilies and codes, the West Saxon Gospels,
+                  Byrhtferth's Enchiridion; in the north, Aldred's
+                  Northumbrian gloss to the Lindisfarne Gospels and the
+                  Durham Ritual (c. 950–970); the four great poetic
+                  codices are copied in these decades. YCOE's largest
+                  period (33 texts)"}
+      o4: {name: Old English IV, band: [1050, 1150], ord: 40,
+           band_note: "Helsinki Corpus sub-period O4; the composition
+                       date. Runs past the anchor's ISO 1100 close: the
+                       Helsinki Corpus files 1100–1150 as Old English,
+                       the decades the enm note leaves bare before M1",
+           note: "the late copying of the standard after the Conquest:
+                  the later Chronicle manuscripts (the Worcester D and
+                  Peterborough E, whose Continuations to 1154 already
+                  show Middle English), the homily collections of the
+                  12th c., the late glosses; spelling drifts from the
+                  Winchester norm as inflections level"}
+    varieties:
+      wsax: {name: West Saxon, kind: dialect,
+             note: "the dialect of Wessex, and from Alfred the written
+                    standard: Early West Saxon (the Alfredian
+                    translations, ang:o2/wsax) and Late West Saxon (Ælfric,
+                    Wulfstan, the West Saxon Gospels, ang:o3/wsax), the
+                    two halves a stage × dialect pair rather than two
+                    varieties. Helsinki code WS; YCOE: 42 texts West
+                    Saxon outright, 22 more West Saxon-based compounds"}
+      kent: {name: Kentish, kind: dialect,
+             note: "the dialect of Kent: the 8th–9th-c. Canterbury
+                    charters, the Kentish glosses to Proverbs, the
+                    Kentish Psalm (Psalm 50) and Kentish Hymn (all in
+                    Cotton Vespasian D.vi, 10th c.); its e for West Saxon
+                    y/æ survives into Middle Kentish (the Ayenbite, enm:m2).
+                    Helsinki code K; YCOE: 2 texts, plus Kentish charters
+                    inside its mixed charter files"}
+      angl: {name: Anglian, kind: dialect,
+             note: "the Anglian group — Mercian and Northumbrian beside
+                    it — kept as its own variety for texts whose shared
+                    Anglian features (smoothing, retraction of a before
+                    l: ald for West Saxon eald) cannot be placed more
+                    closely. Helsinki code A: in YCOE it names the
+                    admixture of 8 West Saxon-based texts (WS/A, the Old
+                    English Bede type — their variety claim stays wsax)
+                    and the base of two charters inside a mixed charter
+                    file"}
+      merc: {name: Mercian, kind: dialect,
+             note: "the Anglian of the Midlands: the interlinear gloss
+                    of the Vespasian Psalter (Cotton Vespasian A.i,
+                    mid-9th c.) is its standard witness, with Farman's
+                    gloss to Matthew in the Rushworth Gospels (Rushworth¹,
+                    10th c.), the Life of St Chad and Mercian charters;
+                    the early glossaries carry Mercian forms. Helsinki
+                    code AM (YCOE 'Anglian Mercian'); YCOE: 2 texts on a
+                    Mercian base, 3 West Saxon-based with Mercian
+                    admixture"}
+      nhum: {name: Northumbrian, kind: dialect,
+             note: "the Anglian north of the Humber: early Northumbrian
+                    in Cædmon's Hymn and Bede's Death Song (8th-c.
+                    copies), the Leiden Riddle and the Ruthwell Cross
+                    runes; late Northumbrian in Aldred's gloss to the
+                    Lindisfarne Gospels and the Durham Ritual (c. 950–970)
+                    and Owun's part of the Rushworth gloss (Rushworth²).
+                    Helsinki code AN; no YCOE prose text carries it (the
+                    glosses lie outside the prose corpus) — minted with
+                    its group so the four-dialect frame is whole"}
 
   enm:
     name: Middle English
@@ -806,9 +928,128 @@ anchors:
 
   goh:
     name: Old High German
+    glottocode: oldh1241
     band: [750, 1050]
     band_note: "ISO 639-2/MARC reference name (ca. 750–1050)"
     parent: gmw:pro
+    note: "the High German of the earliest continuous writing, from the
+           Abrogans glossary and the first interlinear versions (late
+           8th c.) to Notker of St Gall and the turn to Early Middle
+           High German in the later 11th c.; the dialects of the
+           Second (High German) Consonant Shift, which divides them
+           from Old Saxon and Old Dutch. There is no supraregional
+           norm: every monument writes its own dialect and scriptorium
+           (Fulda, Würzburg, Mainz, Lorsch, Weissenburg, Murbach,
+           Reichenau, St Gall, Freising, Regensburg, Mondsee), so the
+           dialect is the variety axis below — the six named in the
+           handbook dialect classification (Braune and Heidermanns,
+           Althochdeutsche Grammatik I, 2004, the introduction's
+           dialect survey; Sonderegger, Althochdeutsche Sprache und
+           Literatur, 3rd ed. 2003): Upper German Alemannic and
+           Bavarian; Franconian East, Rhine, South Rhine and Middle
+           Franconian. The Upper German / Middle German grouping above
+           them stays prose (the aeo nesting discipline), as does the
+           Langobardic of the Lombard names and glosses. Periodization
+           is not uniform in the literature; Roelcke's tabulation
+           (Periodisierung der deutschen Sprachgeschichte, 1995,
+           pp. 204f.) gives Frühalthochdeutsch 600–800,
+           Normalalthochdeutsch 800–850 (the Tatian standard of the
+           grammars) and Spätalthochdeutsch 950–1070. Only the late
+           stage is minted — the one period a consuming corpus labels;
+           early and 'normal' OHG stay the bare anchor. Consumers: the
+           Referenzkorpus Altdeutsch (ReA 1.2, 2022; 105 Old High
+           German texts carrying one of the six dialect labels on 88,
+           a late-OHG label on 12)"
+    stages:
+      late: {name: Late Old High German, band: [950, 1070], ord: 30,
+             band_note: "Spätalthochdeutsch per Roelcke 1995 (pp. 204f.,
+                         in the series edited by Sonderegger and
+                         Reichmann), approximate; runs past the anchor's
+                         ISO 1050 close into gmh's floor — the literature
+                         draws the OHG/MHG seam anywhere from 1050 to
+                         1100",
+             note: "the language of the 10th–11th c., culminating in the
+                    works of Notker III Labeo of St Gall (d. 1022) —
+                    the Psalter, Boethius' De consolatione, Martianus
+                    Capella, the Categories and De interpretatione, the
+                    short school treatises — whose accented spelling and
+                    sandhi rule for initial stops (Notker's Anlautgesetz)
+                    record Alemannic with unusual phonetic precision;
+                    then Williram of Ebersberg's Song of Songs paraphrase
+                    (c. 1060) and Otloh of St Emmeram's prayer, beside
+                    the charms and confession formulas of 11th–12th-c.
+                    manuscripts. Unstressed full vowels weaken toward
+                    the -e of Middle High German; the stage ends where
+                    Early Middle High German (the Ezzolied, c. 1060)
+                    begins, a soft seam — ReA files the Memento mori,
+                    often counted early MHG, as late OHG. The stage
+                    claims the language state; a text written down later
+                    (a 12th-c. charm copy) keeps its manuscript date as
+                    a separate fact. Corpus: ReA's spätahd. label (8
+                    texts: charms, the Memento mori) and its transitional
+                    'spätahd./frühmhd.' (4 Glaube-und-Beichte formulas of
+                    the 12th c. — Bamberg, Wessobrunn, Benediktbeuern
+                    III, the Alemannic) — ReA files Notker's own works
+                    under plain ahd."}
+    varieties:
+      alem: {name: Alemannic, kind: dialect,
+             note: "Upper German, the south-west (St Gall, Reichenau,
+                    Murbach, Strasbourg): the Benedictine Rule
+                    interlinear version (St Gall, early 9th c.), the
+                    Murbach Hymns (Reichenau, early 9th c.), the St Gall
+                    Paternoster and Credo, the Physiologus, the
+                    Georgslied, and above all Notker Labeo (goh:late/alem
+                    reads the late works). Corpus: ReA (30 texts, all 11
+                    Notker texts among them)"}
+      bair: {name: Bavarian, kind: dialect,
+             note: "Upper German, the south-east (Freising, Regensburg
+                    St Emmeram, Mondsee, Salzburg, Tegernsee): the
+                    Muspilli and the Wessobrunn Prayer, the Freising
+                    Paternoster, the Exhortatio ad plebem christianam,
+                    the Mondsee fragments (a Bavarian copy of the Isidor
+                    translation with the Matthew gospel), the Petruslied,
+                    Otloh's prayer. Corpus: ReA (28 texts; ReA files the
+                    Hildebrandslied here — a poem in a mixed Bavarian /
+                    Old Saxon form written at Fulda, the mixture stated,
+                    not resolved)"}
+      ofrk: {name: East Franconian, kind: dialect,
+             note: "the Main valley and Hesse-Fulda (Fulda, Würzburg,
+                    Bamberg): the Tatian gospel harmony (Fulda, c. 830,
+                    St Gall Stiftsbibliothek 56), the base of the
+                    grammars' 'normal' OHG; the Würzburg boundary
+                    descriptions, the Hammelburg boundary record, the
+                    Frankish baptismal vow, the Lex Salica fragment.
+                    Corpus: ReA (10 texts)"}
+      rhfrk: {name: Rhine Franconian, kind: dialect,
+              note: "Middle German, the middle Rhine (Mainz, Worms,
+                     Frankfurt, Lorsch): the Ludwigslied (881/882), the
+                     German text of the Strasbourg Oaths (842), the
+                     Mainz confession, De Heinrico (mixed with Saxon
+                     forms), and the Old High German Isidor (c. 800),
+                     whose language — Rhine Franconian with West
+                     Franconian (Lotharingian) traits, its scriptorium
+                     unlocated — is the period's most disputed placement.
+                     Corpus: ReA (12 texts)"}
+      srhfrk: {name: South Rhine Franconian, kind: dialect,
+               note: "the transitional Franconian of the Palatinate and
+                      northern Alsace between Rhine Franconian and
+                      Alemannic (Weissenburg/Wissembourg, Speyer):
+                      Otfrid of Weissenburg's Evangelienbuch (863–871),
+                      the first end-rhymed German poem in its author's
+                      own corrected manuscript (Vienna ÖNB 2687), the
+                      Weissenburg Catechism, the Lorsch and Palatine
+                      confessions. Corpus: ReA (4 texts)"}
+      mfrk: {name: Middle Franconian, kind: dialect,
+             note: "Middle German, the Moselle and the lower Rhine
+                    (Trier, Cologne) — the later Moselle and Ripuarian
+                    Franconian, shifted least of the High German
+                    dialects and bordering Low Franconian: the Trier
+                    Capitulare, the Trier spell, the Cologne
+                    inscription, the charm Wider den Teufel. Corpus:
+                    ReA (4 Old High German texts; ReA gives the same
+                    label to two texts it files as Old Saxon — the
+                    Wachtendonck psalm fragments and the Trier blood
+                    charm — which the goh variety does not reach)"}
 
   gmh:
     name: Middle High German
@@ -900,7 +1141,20 @@ anchors:
 
   osx:
     name: Old Saxon
+    glottocode: olds1250
     parent: gmw:pro
+    note: "the West Germanic of the continental Saxons between the
+           Rhine and the Elbe, 9th–12th c., unshifted by the High German
+           consonant shift and sharing North Sea Germanic traits with
+           Old English and Old Frisian: the Heliand (a gospel epic of
+           c. 830–850, in the Munich M and Cotton Caligula C
+           manuscripts) and the Genesis fragments (Vatican, Pal. lat.
+           1447) are its literature; the rest is minor monuments —
+           baptismal vows, confessions, charms, the Essen and
+           Freckenhorst estate rolls, the Werden urbar, psalm glosses.
+           Consumers: ReA 1.2 (18 texts), whose Old Saxon set also
+           holds the Wachtendonck psalm fragments — Old Low Franconian
+           in the handbooks; see odt"
 
   gml:
     name: Middle Low German
@@ -934,7 +1188,40 @@ anchors:
 
   odt:
     name: Old Dutch
+    glottocode: oldd1237
     parent: gmw:pro
+    note: "Old Low Franconian (Oudnederfrankisch): the Franconian of
+           the Low Countries and the lower Rhine left unshifted by the
+           High German consonant shift, to its passage into Middle Dutch
+           in the 12th c. (the nl note's periodization; Glottolog files
+           ISO odt as Old Dutch-Old Frankish). The record is thin and
+           mostly glosses, names and short texts: the Wachtendonck
+           psalm fragments, the Leiden Willeram (an adaptation of
+           Williram's East Franconian Song of Songs paraphrase made at
+           Egmond, c. 1100), the 'hebban olla vogala' pen trial
+           (c. 1100), and the charter names (Gysseling and Koch,
+           Diplomata Belgica). The Wachtendonck Psalms are its
+           principal text: a lost 9th/10th-c. interlinear psalter
+           found by the Liège canon Arnold Wachtendonck at Munsterbilzen
+           and known only from the excerpts and glossary Justus Lipsius
+           copied from it in the late 16th c. and from later partial
+           copies. The handbooks read their language as eastern Old Low
+           Franconian over a Middle Franconian (Old High German) layer
+           carried from the exemplar — the split van Helten's edition
+           names in its title (Die altostniederfränkischen
+           Psalmenfragmente, die Lipsius'schen Glossen und die
+           altsüdmittelfränkischen Psalmenfragmente, Groningen 1902);
+           Cowan (new edition, Textus Minores, Leiden 1957) places them
+           in southern Limburg; Kyes's diplomatic edition (1969) and
+           Quak's critical edition (Die altmittel- und
+           altniederfränkischen Psalmen und Glossen, Amsterdam 1981;
+           Altmittelfränkisch in den Wachtendonckschen Psalmen, 2005)
+           are the modern texts, beside de Grauwe's lexicological study
+           (1979, 1982). The odt claim is the scholarly consensus; a corpus
+           that files them with the Old Saxon minor monuments (ReA 1.2
+           labels them as., with dialect mfrk.) makes a holding
+           decision, not a counter-classification. The frk anchor keeps
+           the Merovingian loan-donor stage beside it (see its note)"
 
   dum:
     name: Middle Dutch

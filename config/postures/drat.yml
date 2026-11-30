@@ -1,0 +1,15 @@
+sources:
+  drat:   # 02-sources row 480
+    # kind: machine-postured by its config/kind_map.yml block.
+    lect: {posture: identity, note: "each item's first-listed language on held anchors — grc,
+        cop (Coptic and Proto-Coptic), egy-Egyd (Demotic), egy (Hieratic), lat; the full
+        label (\"Demotic and Greek\") rides verbatim; no dialect or stage in the file"}
+    dating: {posture: partial, note: "upstream's century weights → the century envelope on 294
+        of 501 items; the Pharaonic Borghouts spells and the n/a rows carry no weights, so
+        their Period label rides raw, never banded"}
+    places: {posture: named, note: "the Alleged provenance verbatim on 83 items (Thebes,
+        Hermonthis, Oxyrhynchos, Kellis …; upstream's ? kept), the archive hypothesis beside
+        it; no Trismegistos, LDAB or Pleiades ids in the file"}
+    script: {posture: implied, note: "metadata only — no text bodies; the items' languages
+        imply their scripts (Greek, Coptic, Demotic, Hieratic); recipe titles are the
+        editors' English with Greek incipits"}

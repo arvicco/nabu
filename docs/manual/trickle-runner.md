@@ -73,7 +73,13 @@ wellcome: RUNNING (pid 12345) — held 1240, remaining 30058 (on disk); last: 20
 
 The held/remaining numbers are counted from DISK at the moment you ask
 (the same offline count the SUMMARY line takes), so they move while a
-slice runs; `last:` is only the newest log line. When the source's lanes
+slice runs. `last:` is the newest stamped event line of the log, never a
+traceback line. When that event handed a finished crawl's fetch to its
+follow-up load, the outcome of that load's run card comes next
+(`load finished, exit 0`, `load reads died (…)`, or `its load card … is
+not in …/local/runs`). When unstamped crash output follows the event, the
+line ends with `a crash trace follows in the log (SomeError)`, giving only
+the exception class. The full trace stays in the log. When the source's lanes
 cannot be counted (an unknown slug), the newest logged numbers stand,
 marked `(as logged)`.
 

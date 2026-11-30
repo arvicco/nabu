@@ -79,6 +79,9 @@ module Nabu
       @by_code[code.to_s]
     end
 
+    # Exact-key membership on the code lane (see JseshSigns#code?).
+    def code?(code) = @by_code.key?(code.to_s)
+
     def sign_count = @by_codepoint.size
 
     private

@@ -79,8 +79,24 @@ class JseshSignsTest < Minitest::Test
   # --- the seam -------------------------------------------------------------
 
   def test_every_sign_record_of_the_fixture_is_held
-    assert_equal 12, signs.sign_count
-    assert_equal %w[A1 A1A A1B A5 A77 G43 G43A G5 N35 N46 N46A Z7], signs.codes.sort
+    assert_equal 17, signs.sign_count
+    assert_equal %w[A1 A1A A1B A5 A77 Aa13VARA G1000 G43 G43A G5 N35 N46 N46A US1Z100EXT Z7 nTrw nn],
+                 signs.codes.sort
+  end
+
+  # The 45 extended codes of the pin (US-prefixed proposals, VARA/EXTU
+  # suffixes, four-digit numbers, lower-case MdC words) are held and
+  # answer the exact-key membership check like any Gardiner code; a code
+  # the file does not carry, however code-like, is not a member.
+  def test_extended_codes_are_held_and_answer_the_membership_check
+    %w[US1Z100EXT Aa13VARA G1000 nTrw nn].each do |code|
+      assert signs.code?(code), "#{code} is a sign code of the file"
+      assert_equal code, signs.sign_for_code(code).code
+    end
+    assert signs.code?("A1")
+    %w[US1Z999EXT nTr NN amor].each { |text| refute signs.code?(text), "#{text} is not a held code" }
+    values = signs.sign_for_code("US1Z100EXT").values.map { |v| [v.value, v.use] }
+    assert_equal [%w[n palette], %w[z palette]], values
   end
 
   def test_transliteration_values_stay_verbatim_mdc_with_type_and_use

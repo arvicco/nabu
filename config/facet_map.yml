@@ -166,8 +166,11 @@ sources:
     fields: #                   123 Old High German / Old Saxon texts; the 4 Latin -lat siblings
       #                         carry topic only
       dialect: dialect        # alem. 30 · bair. 28 · rhfrk. 12 · ofrk. 10 · mfrk. 6 · srhfrk. 4 ·
-      #                         "no classification" 33 (upstream's claim) — the registry has no
-      #                         OHG dialect nodes yet, so the label facets and stages nothing
+      #                         "no classification" 33 (upstream's claim); staged onto the
+      #                         registry's Old High German dialect nodes by lect_facet_rules.yml
+      language_label: language_stage  # upstream's own language label, verbatim: ahd. 82 · as. 13 ·
+      #                         spätahd. 8 · ahd.lat 6 · lat. 4 · spätahd./frühmhd. 3 · eight mixed
+      #                         labels — the three "spätahd." values stage Late Old High German
       language_area: language_area  # obd. 80 · md. 17 · nd. 5 · anfrk. 1 · "no classification" 20
       topic: topic            # Religion 67 · Alltag 31 · Wissenschaft 10 · Literatur 7 · Recht 7 ·
       #                         Poesie 1 (the ReM topic vocabulary)

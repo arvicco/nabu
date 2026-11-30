@@ -1522,6 +1522,10 @@ module MCP
       only = payload(char_tools(jsesh_signs: JSESH_SIGNS).call("nabu_char", { "query" => "A1A" }))
       assert_nil only.dig("card", "codepoint")
       assert_equal "A1A", only.dig("card", "jsesh")
+      extended = payload(char_tools(jsesh_signs: JSESH_SIGNS).call("nabu_char", { "query" => "US1Z100EXT" }))
+      assert_equal "US1Z100EXT", extended.dig("card", "jsesh_sign", "code")
+      missing = payload(char_tools(jsesh_signs: JSESH_SIGNS).call("nabu_char", { "query" => "US1Z999EXT" }))
+      assert_nil missing["card"]
       plain = payload(char_tools.call("nabu_char", { "query" => "G43" }))
       assert_nil plain.dig("card", "jsesh_sign")
       assert_equal(%w[unikemet], plain.fetch("attribution").map { |a| a["source"] })

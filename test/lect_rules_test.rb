@@ -94,7 +94,7 @@ class LectRulesTest < Minitest::Test
       refute_empty rule.sources
       case rule.kind
       when "compose"
-        refute_empty rule.match_prefix
+        refute_empty(rule.match_values || rule.match_prefix)
         refute_empty rule.variety
         refute_empty rule.onto
       else
@@ -251,6 +251,26 @@ class LectRulesTest < Minitest::Test
       assert_equal 1, report.matched.fetch(["CANONICAL/Divination", "akk:na/lit"])
       assert_equal 1, report.matched.fetch(["CANONICAL", "akk:nb/lit"])
       assert_equal 3, report.unmatched.values.sum, "owner/off-stage/rowless report as unmatched"
+    end
+  end
+
+  # A compose rule may name its labels exactly instead of by prefix: a
+  # source whose compound labels BEGIN with a plain label ("Kentish: Ch 1197
+  # … West Saxon/X: Ch 1533" beside "Kentish") needs the plain one alone.
+  def test_a_compose_rule_with_match_values_takes_only_the_exact_labels
+    with_compose_setup do |catalog, journal|
+      exact = Nabu::LectRules::Rule.new(
+        id: "ebl-akk-lit-exact", sources: compose_rule.sources, code: "akk", facet: compose_rule.facet,
+        kind: "compose", match_values: ["CANONICAL"], variety: "lit", onto: compose_rule.onto, tier: "certain"
+      )
+      rules = Nabu::LectRules.new(rules: [exact])
+      census = rules.census(exact, catalog: catalog, journal: journal)
+      assert_equal [["CANONICAL", "akk:nb/lit"]], census.matched.keys
+      outcome = rules.apply!(exact, catalog: catalog, journal: journal)
+      assert_equal 1, outcome.assigned
+      assert_equal "akk:nb/lit", journal[:lect_assignments].first(urn: "urn:t:ebl:nb1")[:lect_id]
+      assert_equal "akk:na", journal[:lect_assignments].first(urn: "urn:t:ebl:na1")[:lect_id],
+                   "CANONICAL/Divination only begins with the label — an exact rule leaves it"
     end
   end
 

@@ -7,6 +7,19 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-11-30 (fourteenth cut)** — the oldest Germanic
+  package: the goh:late stage (Late Old High German, 950–1070) and the
+  six Old High German dialect varieties (alem, bair, ofrk, rhfrk,
+  srhfrk, mfrk); the Old English Helsinki periods ang:o1–o4 and the
+  Old English dialect varieties; notes on goh, ang, osx and odt. The
+  rea and ycoe rules in `config/lect_facet_rules.yml` target them.
+  356 anchors unchanged, 185 → 190 stages, 33 → 44 varieties;
+  codemap.yml unchanged from the thirteenth cut. Copied verbatim from
+  canonical/nabu-lects (commit `126566cc8c4f`, `main`). `lects.yml`
+  329,582 B, sha256
+  `3cff6e63105a34b6266c7891e29a46eefea247cb3323fd16961c1aef04196f3f`;
+  `codemap.yml` 16,173 B, sha256
+  `4e3b9e03f014bb5c5ff041fe8bf4c92f1c8179e30cbe12af78b92ab81354ed59`.
 - **Retrieved 2026-11-28 (thirteenth cut)** — the Turkic package: the
   trk-kip (Kipchak) branch with trk-kcu (Cuman–Kipchak) under it, the
   qwm (Cuman, band 1245–1700) and kdr (Karaim) anchors, zkh

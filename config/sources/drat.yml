@@ -1,0 +1,21 @@
+drat:   # 02-sources row 480
+  adapter: Nabu::Adapters::Drat
+  adopted: "2026-11-30"
+  # egyptian: Egyptian ritual and alchemical recipes from the Middle Kingdom
+  # to the Fatimids — Hieratic, Demotic, Greek and Coptic — catalogued at
+  # the recipe grain (metadata only).
+  axes: [egyptian]
+  wired: true    # first sync 2026-11-30: 501 metadata-only documents / 0 passages
+                 # (1,362 recipes), 1 skipped by rule (the Info sheet), 0 unrecognized,
+                 # 0 errors — exactly the whole-file dry parse of the pinned DRAT.xlsx.
+  sync_policy: manual   # one sha256-pinned Zenodo file; a new version is a new record
+  # DRAT — the Database of Ritual and Alchemical Texts (Olivier Dufault;
+  # Zenodo record 5967736, version 1, 3 February 2022): "440 ritual and
+  # alchemical texts from Egypt dating from the Middle Kingdom to the last
+  # years of the Fatimid dynasty" — PGM/PDM, Borghouts, Meyer and Smith,
+  # Supplementum Magicum, the Leiden/Stockholm alchemical papyri, Kellis.
+  # One xlsx (916,480 B), read in-process (Nabu::Xlsx). Document = edition
+  # item (urn:nabu:drat:<slug>, e.g. 001-pgm-i), metadata only: its recipes
+  # (titles, purpose categories, authorities), century-weight dates,
+  # alleged provenance, archive, support, language, hand. LICENCE: the
+  # Zenodo record's cc-by-4.0 → attribution.

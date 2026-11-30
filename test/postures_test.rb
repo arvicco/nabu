@@ -567,7 +567,11 @@ class PosturesTest < Minitest::Test
                  "their editions' imprint years, which never stage): 236→237; " \
                  "ipchg ADDED — dates (the period directory's gmh/de claim; de staged onto " \
                  "de:early/de:new by each text's file-name year, the seam and post-1900 texts bare): " \
-                 "237→238"
+                 "237→238; paths-colophons ADDED — identity cop (the PAThs colophons; upstream marks " \
+                 "no dialect, the four wholly Greek colophons bare grc): 238→239; drat ADDED — identity " \
+                 "(each item's first-listed language on held anchors: grc/cop/egy-Egyd/egy/lat): 239→240; " \
+                 "rea + ycoe RETIRED — the registry gained the Old High German and Old English stages and " \
+                 "dialects and facet rules now stage both (the shadowing rule): 240→238"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -725,6 +729,10 @@ class PosturesTest < Minitest::Test
     # spelling, edition-class dates only) join identity: 168→170.
     # ipchg joins dates (gmh bare; de staged onto de:early/de:new by the
     # file-name year): 44→45. pceec2 is machine-postured by its period rules.
+    # paths-colophons joins identity (bare cop — no dialect field upstream;
+    # the wholly Greek colophons bare grc): 170→171.
+    # drat joins identity (the items' first-listed languages, held anchors): 171→172.
+    # rea and ycoe leave identity for their facet rules: 172→170.
     assert_equal({ "dates" => 45, "codemap" => 23, "identity" => 170 }, by_posture)
   end
 end

@@ -25,6 +25,19 @@ module Nabu
       # Gardiner-style code shape (kEH_JSesh: A1, G43, Aa27D, P8h, O29v…).
       CODE = /\A[A-Z][A-Za-z]?\d{1,3}[A-Za-z]{0,2}\z/
 
+      # Does +input+ ride the code lane? The Gardiner shape, or an exact
+      # key of a held file: JSesh carries 45 codes outside the shape at the
+      # 2026-11-29 pin (30 US-prefixed proposals US1A22VARA/US1Z100EXT, 11
+      # VARA/EXTU-suffixed plain codes D26VARA/E16AEXTU, 2 four-digit
+      # G1000/G1001, 2 lower-case MdC words nTrw/nn) and Unikemet's
+      # kEH_JSesh a few more. Membership is a precompiled hash probe, never
+      # a looser pattern — a code-like string no file names, or a Latin
+      # word, stays off the lane. CODE itself stays the Gardiner grammar
+      # the postings builder mirrors.
+      def self.code?(input, hieroglyphs:, jsesh: nil)
+        input.match?(CODE) || hieroglyphs.code?(input) || jsesh&.code?(input) || false
+      end
+
       # census: P96 assumption audit (generalized P97-4) — each
       # hiero-annotated shelf carries its OWN annotation key and counting
       # shape; a new shelf adds a row here. The scan stays scoped to these
@@ -62,7 +75,11 @@ module Nabu
 
       def run(input)
         input = Nabu::Normalize.nfc(input.to_s.strip)
-        sign = input.match?(CODE) ? @signs.sign_for_code(input) || jsesh_only_sign(input) : @signs.sign_for_glyph(input)
+        sign = if self.class.code?(input, hieroglyphs: @signs, jsesh: @jsesh)
+                 @signs.sign_for_code(input) || jsesh_only_sign(input)
+               else
+                 @signs.sign_for_glyph(input)
+               end
         Result.new(input: input, card: sign && card(sign))
       end
 

@@ -35,6 +35,28 @@ class CharHieroJseshCommandTest < Minitest::Test
     end
   end
 
+  # The extended codes (outside the Gardiner shape) answer `nabu char`
+  # because the held JSesh file names them; a code-like string it lacks
+  # and a Latin word both get the honest miss line, never a card.
+  def test_extended_jsesh_codes_answer_and_other_strings_do_not
+    with_sign_tree do |config|
+      %w[US1Z100EXT Aa13VARA G1000 nTrw nn].each do |code|
+        out, _err, status = with_config(config) { run_cli(["char", code]) }
+        assert_nil status
+        assert_match(%r{ #{code} \(Gardiner/JSesh\)}, out)
+        assert_match(/^JSesh:$/, out)
+      end
+      %w[US1Z999EXT amor].each do |text|
+        out, _err, status = with_config(config) { run_cli(["char", text]) }
+        assert_nil status
+        assert_match(/#{text}: resolved neither as an OSL sign name/, out)
+        refute_match(/JSesh:/, out)
+      end
+      json, = with_config(config) { run_cli(%w[char nTrw --json]) }
+      assert_equal "nTrw", JSON.parse(json).dig("card", "jsesh_sign", "values", 0, "value")
+    end
+  end
+
   def test_the_json_contract_carries_the_jsesh_panel
     with_sign_tree do |config|
       out, = with_config(config) { run_cli(%w[char G43 --json]) }

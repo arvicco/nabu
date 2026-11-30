@@ -79,6 +79,12 @@ module Nabu
       @by_code[code.to_s]
     end
 
+    # Exact-key membership: is +code+ a sign code of the held file? The
+    # card's code lane asks this for the 45 extended codes outside the
+    # Gardiner shape (US1Z100EXT, Aa13VARA, G1000, nTrw…) — a hash probe,
+    # never a pattern, so only codes the file names qualify.
+    def code?(code) = @by_code.key?(code.to_s)
+
     def sign_count = @by_code.size
 
     def codes = @by_code.keys

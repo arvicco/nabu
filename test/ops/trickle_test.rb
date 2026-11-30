@@ -362,34 +362,109 @@ class TrickleTest < Minitest::Test
     dir = @paths.dir
     File.write(File.join(dir, "alpha.pid"), "777")
     File.write(File.join(dir, "alpha.log"),
-               "t1 START alpha/books (pid 777): held 0, remaining 6 — delay 30.0s/request, slice 60\n" \
-               "t2 SLICE alpha/books #1 [yield]: +2 held, held 2, remaining 4 (2 asked, 2 request(s) in 1.0s)\n  " \
-               "books: report line\n")
+               "2026-11-23T10:00:01Z START alpha/books (pid 777): held 0, remaining 6 — delay 30.0s/request, " \
+               "slice 60\n2026-11-23T10:00:02Z SLICE alpha/books #1 [yield]: +2 held, held 2, remaining 4 " \
+               "(2 asked, 2 request(s) in 1.0s)\n  books: report line\n")
     File.write(File.join(dir, "beta.log"),
-               "t3 SUMMARY beta: 4 slice(s), +6 held, held 6, remaining 0, 2.0s — cone end — every lane exhausted\n")
+               "2026-11-23T10:00:03Z SUMMARY beta: 4 slice(s), +6 held, held 6, remaining 0, 2.0s — cone end — " \
+               "every lane exhausted\n")
     File.write(File.join(dir, "gamma.pid"), "888")
-    File.write(File.join(dir, "gamma.log"), "t4 SLICE gamma/x #1 [yield]: +1 held, held 1, remaining 9 (1 asked)\n")
+    File.write(File.join(dir, "gamma.log"),
+               "2026-11-23T10:00:04Z SLICE gamma/x #1 [yield]: +1 held, held 1, remaining 9 (1 asked)\n")
     out = StringIO.new
     T::Control.status(dir: dir, out: out, alive: ->(pid) { pid == 777 })
     lines = out.string.lines(chomp: true)
-    assert_match(/\Aalpha: RUNNING \(pid 777\) — held 2, remaining 4 \(as logged\); last: t2 SLICE/, lines[0])
-    assert_match(/\Abeta: finished — held 6, remaining 0 \(as logged\); last: t3 SUMMARY beta/, lines[1])
-    assert_match(/\Agamma: DIED \(pid 888 gone, no SUMMARY line\) — held 1, remaining 9 \(as logged\); last: t4 SLICE/,
+    assert_match(/\Aalpha: RUNNING \(pid 777\) — held 2, remaining 4 \(as logged\); last: \S+Z SLICE/, lines[0])
+    assert_match(/\Abeta: finished — held 6, remaining 0 \(as logged\); last: \S+Z SUMMARY beta/, lines[1])
+    assert_match(/\Agamma: DIED \(pid 888 gone, no SUMMARY line\) — held 1, remaining 9 \(as logged\); last: \S+ SLICE/,
                  lines[2])
+    refute_match(/crash trace/, out.string, "an indented report line is no crash output")
   end
 
   def test_status_counts_held_and_remaining_from_disk_not_the_last_log_line
     FileUtils.mkdir_p(@paths.dir)
     File.write(@paths.pid, "777")
-    File.write(@paths.log, "t1 START alpha/books (pid 777): held 1, remaining 5 — delay 30.0s/request, slice 60\n")
+    File.write(@paths.log,
+               "2026-11-23T10:00:01Z START alpha/books (pid 777): held 1, remaining 5 — delay 30.0s/request, " \
+               "slice 60\n")
     @held.merge!("a" => true, "b" => true, "c" => true) # the running slice has landed two more since START
     engines = { "books" => engine(universe: %w[a b c d e f]) }
     out = StringIO.new
     T::Control.status(dir: @paths.dir, out: out, alive: ->(pid) { pid == 777 },
                       counts: ->(slug) { T::Control.disk_counts(engines) if slug == "alpha" })
-    assert_equal "alpha: RUNNING (pid 777) — held 3, remaining 3 (on disk); last: t1 START alpha/books (pid 777): " \
+    assert_equal "alpha: RUNNING (pid 777) — held 3, remaining 3 (on disk); last: 2026-11-23T10:00:01Z START " \
+                 "alpha/books (pid 777): " \
                  "held 1, remaining 5 — delay 30.0s/request, slice 60\n", out.string
     assert_nil T::Control.disk_counts({})
+  end
+
+  # -- the log tail: the last stamped event, the follow-up load, a crash ------
+
+  CRAWL_END = "2026-11-29T20:46:28Z STOP alpha: clean stop at 927158: HTTP 503 — upstream asked the crawl to stop\n" \
+              "2026-11-29T20:46:28Z SUMMARY alpha: 4 slice(s), +1982 held, held 3485, remaining 19280, 275m44s — " \
+              "clean stop at 927158: HTTP 503 — upstream asked the crawl to stop\n"
+  TRACE = "/x/lib/nabu/ops/long_runs.rb:331:in 'Nabu::Ops::LongRuns::StepRun#drive': incompatible character " \
+          "encodings: UTF-8 and BINARY (ASCII-8BIT) (Encoding::CompatibilityError)\n" \
+          "\tfrom /x/lib/nabu/ops/long_runs.rb:457:in 'Nabu::Ops::LongRuns::CrawlFollowUp#load!'\n" \
+          "\tfrom /x/lib/nabu/ops/trickle.rb:169:in 'Nabu::Ops::Trickle.child_main'\n" \
+          "\tfrom -e:1:in '<main>'\n"
+
+  def load_event(card_id)
+    "2026-11-29T20:46:28Z LOAD alpha (run card #{card_id}) — the finished crawl loads what it fetched; " \
+      "log: /x/local/runs/#{card_id}.log"
+  end
+
+  def status_of(log, alive: ->(_pid) { false })
+    FileUtils.mkdir_p(@paths.dir)
+    File.write(@paths.log, log)
+    out = StringIO.new
+    T::Control.status(dir: @paths.dir, out: out, alive: alive)
+    out.string.chomp
+  end
+
+  # The real shape: the crawl finished, its follow-up load completed (the
+  # card reconciled to finished, exit 0), and a crash trace written after
+  # the load's last step trails the log. The trace never reads as "last:".
+  def test_status_reads_a_reconciled_follow_up_load_past_a_trailing_crash_trace
+    cards = run_cards(alive: ->(_pid) { false })
+    id = cards.queue!(kind: "load", scope: "alpha", queued_by: "crawl run x: +1982 held")
+    cards.begin!(id, pid: 24_304)
+    cards.reconcile!(id, finished_at: Time.utc(2026, 11, 29, 21, 9, 41), result: "load alpha done — reconciled")
+
+    line = status_of("#{CRAWL_END}#{load_event(id)}\n#{TRACE}")
+    assert_equal "alpha: finished — held 3485, remaining 19280 (as logged); last: #{load_event(id)}; " \
+                 "load finished, exit 0; a crash trace follows in the log (Encoding::CompatibilityError)", line
+
+    out = StringIO.new
+    assert_equal :idle, control(alive: ->(_) { false }, out: out).stop!
+    assert_equal "no trickle running for alpha — last: #{load_event(id)}; load finished, exit 0; " \
+                 "a crash trace follows in the log (Encoding::CompatibilityError)\n", out.string
+  end
+
+  def test_status_says_plainly_when_the_follow_up_load_card_is_missing_or_died
+    line = status_of("#{CRAWL_END}#{load_event('20261129T204628Z-load-alpha-queued')}\n")
+    assert_match(/; last: 2026-11-29T20:46:28Z LOAD alpha .*; its load card .*-load-alpha-queued is not in .*runs\z/,
+                 line)
+
+    cards = run_cards
+    id = cards.queue!(kind: "load", scope: "alpha", queued_by: "crawl run x: +1 held")
+    cards.begin!(id, pid: 24_304)
+    line = status_of("#{CRAWL_END}#{load_event(id)}\n")
+    assert_match(/; load reads died \(pid 24304 gone without its finish write\)\z/, line)
+  end
+
+  def test_status_of_a_plain_finished_crawl_is_unchanged
+    assert_equal "alpha: finished — held 3485, remaining 19280 (as logged); last: " \
+                 "#{CRAWL_END.lines.last.chomp}", status_of(CRAWL_END)
+  end
+
+  def test_a_crawl_that_died_with_a_trace_reads_died_and_names_the_exception
+    FileUtils.mkdir_p(@paths.dir)
+    File.write(@paths.pid, "888")
+    slice = "2026-11-29T18:00:00Z SLICE alpha/books #1 [yield]: +1 held, held 1, remaining 9 (1 asked)"
+    line = status_of("#{slice}\n#{TRACE}")
+    assert_equal "alpha: DIED (pid 888 gone, no SUMMARY line) — held 1, remaining 9 (as logged); last: #{slice}; " \
+                 "a crash trace follows in the log (Encoding::CompatibilityError)", line
   end
 
   # -- run cards (local/runs/) --------------------------------------------------

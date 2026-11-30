@@ -919,7 +919,31 @@ sources:
     deliberate:
       "Religious": "too general to name a genre — the other categories carry the claim"  # 2
       "Forgery": "an authenticity verdict, not a genre"  # 2
-  corpus-oudfries:     # census 2026-10-27, all 177 witnesses: upstream's three-level
+  drat:               # the recipes' purpose categories (upstream's 16 x-flagged "Category of recipe"
+    #                   columns), unioned per item at parse time, pipe-joined. Every recipe is a
+    #                   ritual (magical) or alchemical recipe by the database's own scope, so the
+    #                   purposes fold onto magic and its subs, alchemy onto the recipe class.
+    #                   Counts = items carrying the category, the dry parse of the pinned
+    #                   DRAT.xlsx 2026-11-30 (501 items).
+    facet: genre
+    map:
+      "Healing, Reproduction & Protection": magic   # 297 — healing spells, birth and protective amulets
+      "Harming, Restraining & Silencing": magic/curse  # 64 — binding and restraining spells, curse tablets
+      "Sexual Intercourse & Partnerships": magic    # 63 — love and attraction spells
+      "Divination & Astrology": divination          # 40 — lamp, bowl and dream divination, horoscopes
+      "Social Success": magic                       # 33 — charms for favour and victory
+      "Business & Wealth": magic                    # 15 — charms for business and wealth
+      "Unique": magic                               # 10 — a recipe whose single intended outcome is its own
+      "All-purpose": magic                          # 9 — the all-purpose spell
+      "Afterlife & Resurrection": magic             # 7 — spells for the dead's passage and revival
+      "Evasion, Escaping notice & Opening doors": magic  # 6 — invisibility and door-opening spells
+      "Alchemy": scholarly/recipe                   # 6 — the alchemical recipes (P.Leid. I 397, P.Holm.)
+      "Identifying & Acquiring Substances": magic   # 5 — the ritual's materia (the secret names of herbs)
+      "Tricks": magic                               # 4 — the paignia, conjuring tricks
+      "Singing": magic                              # 3 — spells for a fine singing voice
+      "Memory": magic                               # 2 — spells for memory
+      "Unclear": unknown                            # 66 — upstream's own cannot-determine
+  corpus-oudfries:    # census 2026-10-27, all 177 witnesses: upstream's three-level
     facet: genre       # text_category ladder, one facet row per filled level (177 + 100 + 33)
     map:
       "land law": legal/law                      # 28 L1 + 2 L2 + 8 L3 — the Landlaws, Skeltenariucht
@@ -1807,7 +1831,14 @@ sources:
     # and offerings; the inscribed stirrup jars are transport labels.
     # A whole-source declaration, the parse-time mapping call.
     source_kind: administrative
-  rsti:                # census 2026-11-16 (canonical, every record through the adapter): 184 of
+  paths-colophons:     # census 2026-11-30: 263 colophon files, the whole pinned tree
+    # A colophon is text about the book, not a work in it — the copyist's
+    # and donor's note on who wrote the manuscript, for whom, and which
+    # church received it (the dbbe "Scribe-related epigram" → paratext
+    # precedent; the class list has no colophon sub). Upstream carries no
+    # genre field: a whole-source declaration, the parse-time mapping call.
+    source_kind: paratext
+  rsti:               # census 2026-11-16 (canonical, every record through the adapter): 184 of
     #                    the inventory's docs carry the text item's OCHRE "Genre" property — the
     #                    editions and shells; the inventory-only records (unpublished, no-text)
     #                    carry none and stay kind-less, never guessed. A closed eight-value list.
