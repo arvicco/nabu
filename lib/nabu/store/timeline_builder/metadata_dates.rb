@@ -339,6 +339,8 @@ module Nabu
           #                                  composition; the basis in raw — a date line, a reign year)
           "mongolic-pd" => :structured, # each work's edition year (the africa-pd mold); the
           #                               imprint rides "imprint" — no place claim
+          "mqdq" => :structured, # the header's era code → the class's signed-year envelope (class
+          #                        composition, the author's era); no place claim
           "ms-wikisource" => :structured, # P120-3: the manuscript's stated date (header
           #                                 year= / Index Year=; "abad ke-N" a century)
           "tr-wikisource" => :structured, # each inscription's date: KT 732 / BK 735 from the texts' own

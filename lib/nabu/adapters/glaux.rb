@@ -28,17 +28,26 @@ module Nabu
     # minted by the parser. ref.id == parse(ref).urn (the conformance identity
     # the sync breaker relies on).
     #
-    # == THE SILVER TIER (analysis="auto")
+    # == THE TIERS: silver by default, gold sentence by sentence
     #
-    # Most of GLAUx is AUTOMATICALLY annotated (every sentence carries
-    # analysis="auto"; the README's accuracy table — morphology 97.2%, lemmas
-    # 98.8%, syntax ~80% — is machine output). So sources.yml registers
-    # `lemma_tier: silver`: every lemma count this corpus feeds renders
-    # LABELED, never gold attestation (the CDLI/TLHdig/diorisis precedent). The
-    # conservative source-wide floor never over-claims: the hand-treebanked
-    # subset (analysis rides each passage) is left silver here, a future packet
-    # may promote it. The manually-annotated sentences are ALSO the ones whose
-    # annotation license is NC (see below) — silver + nc travel together.
+    # Most of GLAUx is AUTOMATICALLY annotated (analysis="auto"; the README's
+    # accuracy table — morphology 97.2%, lemmas 98.8%, syntax ~80% — is
+    # machine output). So sources.yml registers `lemma_tier: silver`: every
+    # automatic sentence's lemma count renders LABELED, never gold
+    # attestation (the CDLI/TLHdig/diorisis precedent).
+    #
+    # The hand-annotated sentences (analysis="manual" — the trees GLAUx
+    # absorbed from the Perseus AGDT, Gorman, Pedalion, PROIEL and
+    # Harrington treebanks) are gold: the parser declares the per-passage
+    # tier ("lemma_tier" => "gold") on exactly those sentences and the
+    # Indexer honours it, so each sentence lands on its own tier — a mixed
+    # work (manual and automatic sentences side by side, 47 of the 134 works
+    # carrying manual sentences) never promotes its automatic neighbours.
+    # Census over the synced tree, 2026-11-30: 77,899 manual vs 891,187 auto
+    # sentences (Perseus AGDT 25,316; Gorman 19,891; Pedalion 16,969; PROIEL
+    # 14,560; Harrington 1,163). The tier never touches the licence: the
+    # PROIEL- and Gorman-annotated works stay nc at document level (below),
+    # gold or not.
     #
     # == LICENSE — the D44-a census (metadata.txt, all 1,421 rows, 2026-07-24)
     #

@@ -83,7 +83,20 @@ the exception class. The full trace stays in the log. When the source's lanes
 cannot be counted (an unknown slug), the newest logged numbers stand,
 marked `(as logged)`.
 
-`finished` means the runner exited and wrote its SUMMARY line. `DIED`
+`finished` means the runner exited and wrote its SUMMARY line. A
+finished line states why the crawl ended right after the word, in the
+SUMMARY's own words (its text after the duration), before the numbers
+and before `last:` — which matters once the crawl's follow-up load has
+run, because the LOAD line is then the newest event:
+
+```
+e-rara: finished — stopped: clean stop at 927158: HTTP 503 — reduce on trouble — upstream asked the crawl to stop; held 3485, remaining 19280 (on disk); last: 2026-11-29T20:46:28Z LOAD e-rara (run card …) — the finished crawl loads what it fetched; …; load finished, exit 0
+```
+
+An exhausted list reads `stopped: cone end — every lane exhausted`, a
+spent approval `stopped: limit reached — hours: …` (or `— bytes: …`), a
+graceful stop `stopped: stop requested`, a failure `stopped: fatal: …`.
+A running crawl and a `DIED` one carry no `stopped:` part. `DIED`
 means its process is gone without one (killed hard, or the machine went
 down) — start it again; the crawl resumes at its frontier. With no
 trickles at all: `no trickles (…/local/trickle holds no runner state)`.

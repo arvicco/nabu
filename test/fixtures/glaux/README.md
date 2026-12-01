@@ -13,8 +13,16 @@ and word senses (Keersmaekers 2021, doi:10.18653/v1/2021.lchange-1.6).
   citation attributes `div_book` / `div_chapter`. The whole file, untrimmed.
 - `xml/0004-002.xml` — a larger single work (84 sentences), whole, for a
   broader parse and NFD-variety coverage.
+- `xml/0031-025.xml` — 3 John (PROIEL-annotated), cut 2026-11-30 from the
+  synced tree, TRIMMED to three consecutive real sentences (struct_id
+  525345-525347, upstream ids 13-15) kept byte-for-byte (NFD intact) inside
+  the real `<treebank>` wrapper: `analysis="auto"`, `analysis="manual"`,
+  `analysis="auto"`. The mixed-document case: the hand-annotated sentence
+  indexes gold, its automatic neighbours stay silver. Upstream quirk kept:
+  the manual sentence lemmatizes κακοποιῶν as ἀγαθοποιέω. This file carries
+  `div_section` (no div_book/div_chapter), so it mints no citation.
 - `metadata.txt` — the upstream per-text metadata table, TRIMMED to the header
-  plus five real rows (kept byte-for-byte, tabs preserved):
+  plus six real rows (kept byte-for-byte, tabs preserved):
   - `0003-002`, `0004-002` — the two fixture works (CC BY-SA 4.0, no manual
     treebank → inherit the source's `attribution` class, no override).
   - `0068-001` — CC BY-NC-SA 4.0 source text → `license_override: nc` (the
@@ -23,6 +31,15 @@ and word senses (Keersmaekers 2021, doi:10.18653/v1/2021.lchange-1.6).
     (CC BY-NC-SA 3.0) → `nc` (the NC-annotation slice).
   - `0028-001` — CC BY-SA 4.0 source, but manual annotation from the **Gorman**
     trees (CC BY-NC-SA 4.0) → `nc` (the other NC-annotation slice).
+  - `0031-025` — the mixed fixture work: CC-BY-SA 3.0 source, PROIEL manual
+    annotation → `nc` (the gold tier never changes the licence).
+
+## Delivery grains
+
+Upstream serves one XML file per work (the document grain the adapter takes),
+with sentences inside; every sentence carries `analysis="auto"` or
+`analysis="manual"` (the corpus at the 2026-11-30 census: 891,187 auto,
+77,899 manual sentences, the manual ones in 134 of 1,421 works).
 
 ## Encoding
 

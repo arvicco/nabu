@@ -2,9 +2,9 @@
 # test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
 #
 # GLAUx ships one raw XML file per work under xml/ plus a repo-root
-# metadata.txt (the per-text license census). The two XML files are WHOLE
-# byte-identical copies of their upstream files; metadata.txt is a documented
-# TRIM (header + 5 real rows of 1,421). Because one entry is trimmed,
+# metadata.txt (the per-text license census). Two XML files are WHOLE
+# byte-identical copies of their upstream files; 0031-025.xml (cut 2026-11-30)
+# and metadata.txt are documented TRIMS. Because entries are trimmed,
 # adapter_test is null — the adapter test asserts specific ids/counts that a
 # full-metadata refetch would not false-fail, but the trimmed-source posture
 # (as for diorisis) leaves the re-run to the operator's eyeballed diff.
@@ -20,7 +20,11 @@ files:
     url: https://raw.githubusercontent.com/alekkeersmaekers/glaux/main/xml/0004-002.xml
     whole: true
     trim: none
+  - path: xml/0031-025.xml
+    url: https://raw.githubusercontent.com/alekkeersmaekers/glaux/main/xml/0031-025.xml
+    whole: false
+    trim: "line 1 (<treebank>) + sentences id 13-15 (struct_id 525345-525347: auto, manual, auto) of 21, byte-for-byte (NFD kept), + the closing </treebank> (upstream has no trailing newline) — the mixed-document case for the per-sentence gold tier"
   - path: metadata.txt
     url: https://raw.githubusercontent.com/alekkeersmaekers/glaux/main/metadata.txt
     whole: false
-    trim: "header + 5 real rows (0003-002, 0004-002, 0068-001, 0016-001, 0028-001) of 1,421 — the two fixture works plus the D44-a census's NC-source and PROIEL/Gorman NC-annotation cases; tabs preserved byte-for-byte"
+    trim: "header + 6 real rows (0003-002, 0004-002, 0068-001, 0016-001, 0028-001, 0031-025) of 1,421 — the fixture works plus the D44-a census's NC-source and PROIEL/Gorman NC-annotation cases; tabs preserved byte-for-byte"

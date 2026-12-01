@@ -714,7 +714,10 @@ historiography beside the classical Latin shelf (§3) it grew from.
 | **Licenses** | glaux mixed `attribution`/`nc` per document (README: most CC BY-SA, some texts more restrictive); titus-avestan `nc` — gated (contact TITUS for a license grant), non-commercial, with TITUS and the editors credited wherever served |
 
 **Research uses:** machine-annotated Greek at full corpus scale with
-honest [silver] labels, a second analysis witness beside Diorisis (§8n);
+honest [silver] labels, a second analysis witness beside Diorisis (§8n) —
+and, sentence by sentence, [gold] where upstream marks the analysis
+manual: the 77,899 hand-annotated sentences GLAUx absorbed from the
+Perseus, Gorman, Pedalion, PROIEL and Harrington treebanks;
 Avestan philology on the `iranian` desk, its forms feeding the `etym`
 comparative shelves beside Old Persian (§8r).
 
@@ -900,7 +903,12 @@ rack, grouped:
   line-by-line scansions of the major Greek verse corpus (CC BY).
   `pedecerto` — Digital Latin Metre (Udine/Ca' Foscari): 227,791
   hexameter lines plus other meters, per-word syllable positions
-  (CC BY-NC-ND).
+  (CC BY-NC-ND). Its text base is held too: `mqdq` — Musisque Deoque
+  (Università Ca' Foscari Venezia), Latin poetry from the archaic cult
+  hymns to the end of the seventh century, each work transcribed from a
+  named critical edition and cited by book, poem and verse: 276
+  authors, 642 works or books / 346,887 passages, dated by upstream's
+  era class; the critical apparatus is not included (CC BY-SA 4.0).
 - **Annotation and reuse layers.** `actib` — the Annotated Corpus of
   Classical Tibetan: a word-segmented, POS-tagged edition of the
   eKangyur (automatic, labelled as such; CC BY). `kitab` — the KITAB

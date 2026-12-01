@@ -182,6 +182,16 @@ map:
   grc-ion: grc/ion
   grc-dor: grc/dor
   grc-aeo: grc/aeo
+  # Wiktionary's etymology-only Coptic dialect codes onto cop's dialect
+  # varieties (2026-11-30; the grc-att shape). The minor idioms
+  # Wiktionary also codes (cop-her, cop-ppp, cop-ply, cop-ggg, cop-jjj,
+  # cop-kkk, cop-old) carry no registry variety and stay identity.
+  cop-sah: cop/sah
+  cop-boh: cop/boh
+  cop-akh: cop/akh
+  cop-lyc: cop/lyc
+  cop-oxy: cop/oxy
+  cop-fay: cop/fay
 
   # Chinese: two stages and the register ISO coded as their sibling
   och:     zho:old

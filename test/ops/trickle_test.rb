@@ -375,7 +375,9 @@ class TrickleTest < Minitest::Test
     T::Control.status(dir: dir, out: out, alive: ->(pid) { pid == 777 })
     lines = out.string.lines(chomp: true)
     assert_match(/\Aalpha: RUNNING \(pid 777\) — held 2, remaining 4 \(as logged\); last: \S+Z SLICE/, lines[0])
-    assert_match(/\Abeta: finished — held 6, remaining 0 \(as logged\); last: \S+Z SUMMARY beta/, lines[1])
+    assert_match(/\Abeta: finished — stopped: cone end — every lane exhausted; held 6, remaining 0 \(as logged\); /,
+                 lines[1])
+    assert_match(/; last: \S+Z SUMMARY beta/, lines[1])
     assert_match(/\Agamma: DIED \(pid 888 gone, no SUMMARY line\) — held 1, remaining 9 \(as logged\); last: \S+ SLICE/,
                  lines[2])
     refute_match(/crash trace/, out.string, "an indented report line is no crash output")
@@ -400,9 +402,11 @@ class TrickleTest < Minitest::Test
 
   # -- the log tail: the last stamped event, the follow-up load, a crash ------
 
-  CRAWL_END = "2026-11-29T20:46:28Z STOP alpha: clean stop at 927158: HTTP 503 — upstream asked the crawl to stop\n" \
+  # The real e-rara crawl end (2026-11-29), slug renamed.
+  STOP_REASON = "clean stop at 927158: HTTP 503 — reduce on trouble — upstream asked the crawl to stop"
+  CRAWL_END = "2026-11-29T20:46:28Z STOP alpha: #{STOP_REASON}\n" \
               "2026-11-29T20:46:28Z SUMMARY alpha: 4 slice(s), +1982 held, held 3485, remaining 19280, 275m44s — " \
-              "clean stop at 927158: HTTP 503 — upstream asked the crawl to stop\n"
+              "#{STOP_REASON}\n".freeze
   TRACE = "/x/lib/nabu/ops/long_runs.rb:331:in 'Nabu::Ops::LongRuns::StepRun#drive': incompatible character " \
           "encodings: UTF-8 and BINARY (ASCII-8BIT) (Encoding::CompatibilityError)\n" \
           "\tfrom /x/lib/nabu/ops/long_runs.rb:457:in 'Nabu::Ops::LongRuns::CrawlFollowUp#load!'\n" \
@@ -432,8 +436,9 @@ class TrickleTest < Minitest::Test
     cards.reconcile!(id, finished_at: Time.utc(2026, 11, 29, 21, 9, 41), result: "load alpha done — reconciled")
 
     line = status_of("#{CRAWL_END}#{load_event(id)}\n#{TRACE}")
-    assert_equal "alpha: finished — held 3485, remaining 19280 (as logged); last: #{load_event(id)}; " \
-                 "load finished, exit 0; a crash trace follows in the log (Encoding::CompatibilityError)", line
+    assert_equal "alpha: finished — stopped: #{STOP_REASON}; held 3485, remaining 19280 (as logged); " \
+                 "last: #{load_event(id)}; load finished, exit 0; " \
+                 "a crash trace follows in the log (Encoding::CompatibilityError)", line
 
     out = StringIO.new
     assert_equal :idle, control(alive: ->(_) { false }, out: out).stop!
@@ -453,9 +458,34 @@ class TrickleTest < Minitest::Test
     assert_match(/; load reads died \(pid 24304 gone without its finish write\)\z/, line)
   end
 
-  def test_status_of_a_plain_finished_crawl_is_unchanged
-    assert_equal "alpha: finished — held 3485, remaining 19280 (as logged); last: " \
+  def test_status_of_a_plain_finished_crawl_states_its_stop_reason
+    assert_equal "alpha: finished — stopped: #{STOP_REASON}; held 3485, remaining 19280 (as logged); last: " \
                  "#{CRAWL_END.lines.last.chomp}", status_of(CRAWL_END)
+  end
+
+  # The reason is the SUMMARY's own text after the duration — an exhausted
+  # list or a spent budget reads in the runner's words, never a category.
+  def test_status_states_the_reason_in_the_summarys_own_words_and_counts_from_disk
+    exhausted = "2026-11-23T10:00:03Z SUMMARY alpha: 4 slice(s), +6 held, held 6, remaining 0, 2.0s — cone end — " \
+                "every lane exhausted\n"
+    assert_match(/\Aalpha: finished — stopped: cone end — every lane exhausted; held 6, remaining 0 \(as logged\); /,
+                 status_of(exhausted))
+
+    FileUtils.mkdir_p(@paths.dir)
+    File.write(@paths.log, CRAWL_END)
+    out = StringIO.new
+    T::Control.status(dir: @paths.dir, out: out, alive: ->(_) { false }, counts: ->(_slug) { [3490, 19_275] })
+    assert_match(/\Aalpha: finished — stopped: #{Regexp.escape(STOP_REASON)}; held 3490, remaining 19275 \(on disk\); /,
+                 out.string)
+  end
+
+  def test_a_running_crawl_does_not_read_an_earlier_runs_summary_as_its_stop
+    FileUtils.mkdir_p(@paths.dir)
+    File.write(@paths.pid, "777")
+    start = "2026-11-30T08:00:00Z START alpha/books (pid 777): held 3485, remaining 19280 — " \
+            "delay 30.0s/request, slice 60"
+    line = status_of("#{CRAWL_END}#{start}\n", alive: ->(pid) { pid == 777 })
+    assert_equal "alpha: RUNNING (pid 777) — held 3485, remaining 19280 (as logged); last: #{start}", line
   end
 
   def test_a_crawl_that_died_with_a_trace_reads_died_and_names_the_exception

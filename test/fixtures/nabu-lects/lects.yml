@@ -1707,12 +1707,154 @@ anchors:
 
   cop:
     name: Coptic
+    glottocode: copt1239
     parent: egy
+    note: "the last stage of Egyptian, written in the Greek-based Coptic
+           alphabet, from the 3rd/4th c. CE literary record to its
+           survival as the liturgical language of the Coptic Church; a
+           separate ISO code, so it chains to egy by parent rather than
+           standing as an egy stage. The dialects are the variety axis
+           (regional, orthogonal to time). The classification followed
+           is Kasser's (Coptic Encyclopedia 8, 1991, 'Dialects,
+           Grouping and Major Groups of'): six groups — Akhmimic,
+           Lycopolitan, Sahidic, Mesokemic, Fayyumic, Bohairic — whose
+           chiefs are the four 'dialects' A, L, M, F and the two
+           supraregional 'languages' S (the koine of the Nile valley
+           above the Delta) and B (of the Delta); or, on the tonic
+           vowels, three major regions: southern (A, L), middle (M, F)
+           and the S/B pair. Glottolog's tree is the regional reading
+           of the same picture: Upper Egyptian (uppe1445: Sahidic,
+           Akhmimic, Lycopolitan), Middle Egypt (midd1332: Fayyumic,
+           Oxyrhynchite), Bohairic, Old Coptic — those intermediates
+           stay prose. Each variety is minted at its group's grain,
+           the chief with its subdialects (F4/F5, L4/L5/L6, M4/M5,
+           B4/B5 …); the sigla stay consumer metadata. Deliberately
+           unminted: the minor and poorly attested idioms — H
+           (Hermopolitan / Ashmuninic, a single unpublished witness in
+           Kasser's account), P (Proto-Theban), i (Proto-Lycopolitan),
+           G, K, Old Coptic — and every mixed-feature text ('Sahidic
+           with Fayyumic features'), which stays bare cop. The
+           variety tags are Wiktionary's etymology-only dialect codes
+           (cop-sah, cop-boh, cop-akh, cop-lyc, cop-fay, cop-oxy) minus
+           the prefix. Consumers: coptic-scriptorium (dialect per
+           document: Sahidic 435, Bohairic 63, Lycopolitan 2) and the
+           Kyprianos ritual-texts database (dialect per text and
+           manuscript: Sahidic 469, Fayyumic 43, Bohairic 11, Akhmimic
+           10, Lycopolitan 2, Mesokemic 1, beside 118 mixed-feature or
+           alternative labels — censused 2026-11-30, Coptic-coded
+           documents)"
     varieties:
-      sah: {name: Sahidic, kind: dialect,
-            note: "the classical literary dialect of Upper Egypt"}
-      boh: {name: Bohairic, kind: dialect,
-            note: "the Delta dialect, later the liturgical standard"}
+      sah: {name: Sahidic, kind: dialect, wikt: cop-sah,
+            note: "siglum S, Glottolog sahi1241: the Coptic of Upper
+                   Egypt and the classical literary standard — the
+                   language of Shenoute, the Pachomian and monastic
+                   literature, most of the Nag Hammadi codices and
+                   almost all original Coptic writing. The Scriptures were
+                   translated into it probably first, apparently in the
+                   3rd c., complete by the 4th; by the 4th c. a
+                   pan-Egyptian written dialect from Heliopolis to
+                   Aswan, it displaced A, L and M as a spoken idiom, and
+                   from the 9th c. (sharply from the 11th) receded
+                   before Bohairic (Shisha-Halevy, Coptic Encyclopedia 8,
+                   1991, 'Sahidic'). Kasser counts it a supraregional
+                   vehicular 'language', not a local dialect; its local
+                   origin is disputed (Memphis-Saqqara, Vergote;
+                   Thebes, Polotsky; a koine without local base,
+                   Schenke). Consumers: coptic-scriptorium,
+                   kyprianos"}
+      boh: {name: Bohairic, kind: dialect, wikt: cop-boh,
+            note: "siglum B, Glottolog boha1242: originally the dialect
+                   of the western Delta (Buḥayra) and the Wadi
+                   al-Natrun, formerly 'Memphitic'. A small body of
+                   4th–5th c. biblical fragments aside, its manuscripts
+                   are later than the 9th c.; after the Arab conquest it
+                   spread south and east, broke Sahidic's monopoly in
+                   the 8th–9th c., was virtually the sole Coptic dialect
+                   by the 11th, and survives as the liturgical language
+                   of the Coptic Church — classical Bohairic (B5) is the
+                   official scriptural text (Shisha-Halevy, Coptic
+                   Encyclopedia 8, 1991, 'Bohairic'). Consumers:
+                   coptic-scriptorium, kyprianos"}
+      akh: {name: Akhmimic, kind: dialect, wikt: cop-akh,
+            note: "siglum A, Glottolog akhm1237: Upper Egyptian, chief of
+                   Kasser's Akhmimic group and, with L, his southern major
+                   region; the one dialect in which Egyptian ḫ and ẖ
+                   merge everywhere into /x/ (Kasser). Range Aswan to Akhmim
+                   (Panopolis), Thebes its likely centre. Written from
+                   the 4th c., at its zenith in the 4th–5th, then
+                   displaced by Sahidic from the 5th, leaving traces in
+                   Theban non-literary texts of the 7th–8th c. Corpus,
+                   almost wholly literary: the Minor Prophets codex
+                   (Till 1927; Malinine 1950), Proverbs (Böhlig 1958),
+                   Exodus and Sirach fragments (Lacau 1911), 1 Clement
+                   (Schmidt 1908), the Apocalypses of Elijah and
+                   Zephaniah (Steindorff 1899), the Epistula Apostolorum
+                   (Schmidt 1919), John (Rösch 1910) and Hermas (Lefort
+                   1952) — not uniformly standardized across them (Nagel,
+                   Coptic Encyclopedia 8, 1991, 'Akhmimic'). Consumers:
+                   kyprianos (10 Coptic documents)"}
+      lyc: {name: Lycopolitan, kind: dialect, wikt: cop-lyc,
+            note: "siglum L (formerly A2): also Subakhmimic, Lyco-
+                   Diospolitan, Asyutic; Glottolog lyco1237. Upper
+                   Egyptian, chief of Kasser's Lycopolitan group, its
+                   centre Qaw to Asyut (Lycopolis); Kasser's name (from
+                   1972) replaced Subakhmimic. A collective of
+                   subdialects whose unity is disputed (Nagel, Coptic
+                   Encyclopedia 8, 1991, 'Lycopolitan'): L4 the Manichaean
+                   codices from Medinet Madi in the Fayyum (the Homilies,
+                   Kephalaia and Psalter, 4th–5th c., whose place of
+                   origin seems to have been Lycopolis); L5 the London
+                   Gospel of John (Thompson 1924, from Qaw, 4th c.); L6
+                   Nag Hammadi Codices I, X and XI and the Heidelberg
+                   Acts of Paul (Schmidt 1904). The documentary letters
+                   from Kellis in the Dakhla oasis (Gardner, Alcock and
+                   Funk 1999), found after that survey, are, on Funk's
+                   reading, the closest yet to 'L pure and simple'
+                   (Shisha-Halevy's review, 2002). Kasser's i
+                   (Proto-Lycopolitan) stays unminted. Consumers:
+                   coptic-scriptorium and kyprianos (2 Coptic documents
+                   each)"}
+      oxy: {name: Mesokemic, kind: dialect, wikt: cop-oxy,
+            note: "siglum M: also Middle Egyptian Coptic, Oxyrhynchite;
+                   Glottolog oxyr1237 (under its Middle Egypt node). Chief
+                   of Kasser's Mesokemic group, placed between Fayyumic
+                   and Lycopolitan, its homeland probably the
+                   Oxyrhynchus region; a minor dialect that flourished
+                   briefly (4th–5th c.) yet became highly standardized,
+                   first postulated by Kahle (1954) from a few fragments.
+                   Primary witnesses (Schenke, Coptic Encyclopedia 8,
+                   1991, 'Mesokemic'): P. Mil. Copti 1 (the Pauline
+                   epistles), Codex Scheide (Matthew) and Codex Glazier
+                   (Acts 1:1–15:3), and the parchment Psalter found at
+                   al-Mudil in 1984 (ed. Gabra 1995). Kasser tentatively
+                   splits them as M4 (the Milan Paulines, the Psalter)
+                   and M5 (Scheide, Glazier); the sigla stay consumer
+                   metadata. The tag follows Wiktionary (cop-oxy) and
+                   Glottolog; consumers
+                   label it Mesokemic or Middle Egyptian — the latter a
+                   name that before Kahle meant Fayyumic (Kasser,
+                   'Fayyumic'), so a holder resolves it from its own
+                   vocabulary. Consumers: kyprianos (1 Coptic
+                   document)"}
+      fay: {name: Fayyumic, kind: dialect, wikt: cop-fay,
+            note: "siglum F (formerly Bashmuric): Glottolog fayy1237.
+                   The Fayyum oasis, located with unusual certainty;
+                   with M the middle major region. Its mark is
+                   lambdacism (λ where the other dialects write ρ).
+                   Central F is F4, the oldest and thinly attested
+                   (4th–6th c.), and F5, classical Fayyumic, four-fifths
+                   of the whole but late (6th–8th c.); F7, F8, F9 are
+                   eccentric subdialects (Kasser, Coptic Encyclopedia 8,
+                   1991, 'Fayyumic'). The variety is the Fayyumic
+                   GROUP: it also takes Kasser's V
+                   ('South Fayyumic', without lambdacism) and W
+                   ('crypto-Mesokemic', Fayyumic spelling over Mesokemic
+                   morphosyntax), which Kasser lists in the group while
+                   warning against calling their vocabulary plain
+                   Fayyumic — a holder able to separate them keeps the
+                   siglum as its own metadata. H (Hermopolitan) is
+                   outside the group and stays unminted. Consumers:
+                   kyprianos (43 Coptic documents)"}
 
   xmr:
     name: Meroitic

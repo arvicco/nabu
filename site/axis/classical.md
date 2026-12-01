@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 39 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 40 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 30 November 2026)</span> |
 |---|---|---|---|---|
@@ -43,6 +43,7 @@ A source wears every desk it serves — these 39 answer this desk. Holdings are 
 | `lasla` | texts | nc | wired · manual | 242 docs / 95,974 passages |
 | `lexica` | dictionary | attribution | wired · manual | 168,133 entries |
 | `lila` | feature module | attribution | wired · manual | nothing held yet |
+| `mqdq` | texts | attribution | wired · manual | 642 docs / 346,887 passages |
 | `noscemus` | texts | attribution | wired · frozen | 1,038 docs / 555,797 passages |
 | `openmgh` | texts | attribution | wired · manual | 153 docs / 36,143 passages |
 | `pedecerto` | feature module | nc | wired · manual | nothing held yet |
@@ -57,7 +58,7 @@ A source wears every desk it serves — these 39 answer this desk. Holdings are 
 | `vulgate` | texts | open | wired · manual | 73 docs / 35,809 passages |
 | `wellcome` | texts | open | wired · manual | 4,772 docs / 1,130,632 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 30 November 2026)</span>: `grc` 150,471 · `lat` 76,238 · `eng` 11,186 · `gmy` 5,890 · `deu` 1,077 · `lab` 787 · `ita` 678 · `grc-Latn` 510 · `fra` 423 · `nld` 80 … and 22 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 30 November 2026)</span>: `grc` 150,471 · `lat` 76,880 · `eng` 11,186 · `gmy` 5,890 · `deu` 1,077 · `lab` 787 · `ita` 678 · `grc-Latn` 510 · `fra` 423 · `nld` 80 … and 22 more (`nabu axis classical` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 30 November 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `egy` 3 … and 22 more (`nabu axis classical` lists all).
 

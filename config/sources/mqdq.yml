@@ -1,0 +1,19 @@
+mqdq:   # 02-sources row 481
+  adapter: Nabu::Adapters::Mqdq
+  adopted: "2026-11-30"
+  # classical: Latin poetry from the archaic hymns to the 7th century —
+  # the Republican, Augustan and imperial poets and the late-antique ones.
+  axes: [classical]
+  wired: true    # first sync 2026-11-30: 642 documents / 346,887 passages, 0 errored,
+                 # 244 skipped by rule, 0 unrecognized — exactly the dry parse.
+  sync_policy: manual   # one pinned bitstream (the CLARIN-IT deposit's MQDQ.zip,
+                        # sha256-pinned); a new deposit is a re-pin
+  # Musisque Deoque (Università Ca' Foscari Venezia, P. Mastandrea et al.):
+  # the CLARIN-IT deposit hdl:20.500.11752/OPEN-555, one zip of 276 author
+  # directories — 642 TEI text files (one work or book each) + 244 apparatus
+  # files. Document = one text file (urn:nabu:mqdq:<AUTHOR>-<work>), passage =
+  # one verse <l> or extra-text <p>, cited book.poem.verse as upstream numbers
+  # them. Dates: the header's 8-step era code → the class's signed-year
+  # envelope (codes 1 and 8 undated). The apparatus files are skipped by rule.
+  # LICENCE: the deposit's dc.rights "Creative Commons - Attribution-ShareAlike
+  # 4.0 International (CC BY-SA 4.0)" and every file's <licence> → attribution.
