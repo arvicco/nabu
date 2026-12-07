@@ -24,25 +24,31 @@ scholarly library. Independence is also why the project's commitments
 run the way they do: no institutional hosting, no funding horizon to
 outlive, nothing that cannot be restored from a file copy.
 
-**An independent private researcher.** The maintainer is not a
-professional linguist or academic, but a long-time enthusiast of ancient
-languages who does research in his free time. The main research focus is
-**diachronic corpus linguistics** and **computational lexicography**:
-from annotated corpora and treebanks of ancient languages the maintainer
-derives lexical and graphemic resources — morphological lexicons,
-lexical frequency distributions, grapheme inventories and orthographic
+**An independent private researcher.** The research interest behind the
+library is twofold: **writing systems** — how scripts encode language,
+how they are deciphered, [taught](https://arvicco.github.io/nabu-edubba/), and change hands — and the
+**statistical and diachronic properties of languages**, ancient and
+modern: how vocabularies, spellings, and grammatical habits drift
+across centuries, and what becomes measurable when enough texts sit in
+one place under one set of tools.
+
+The maintainer is not a professional linguist or academic, but a
+long-time enthusiast of ancient languages who does research in his free
+time. In the field's own terms the main research focus is **diachronic
+corpus linguistics** and **computational lexicography**: from annotated
+corpora and treebanks of ancient languages the maintainer derives
+lexical and graphemic resources — morphological lexicons, lexical
+frequency distributions, grapheme inventories and orthographic
 normalization tables. These are linked across languages through
 etymological reflex sets and loanword data, and anchored by
-periodization and geographic metadata. A second, older interest is
-**writing systems**: how scripts encode language, how they are
-deciphered, [taught](https://arvicco.github.io/nabu-edubba/), and change
-hands.
+periodization and geographic metadata.
 
-The [research desks]({{ '/axis/' | relative_url }}) and the
-[language-stage machinery]({{ '/languages/' | relative_url }}) are the
-instruments of that work, and examples of it are published as open
-datasets at [nabu-data](https://github.com/arvicco/nabu-data) — among
-them the
+The [research desks]({{ '/axis/' | relative_url }})
+and the [language-stage machinery]({{ '/languages/' | relative_url }})
+are instruments of those two questions, and the
+[nabu-data](https://github.com/arvicco/nabu-data) datasets, published
+open for everyone, carry the first results — for the quantitative side,
+the
 [diachronic lemma-frequency tables](https://github.com/arvicco/nabu-data/tree/main/mul/lemma-frequencies)
 (gold lemma frequencies per language at century grain) and the
 [language attestation curve](https://github.com/arvicco/nabu-data/tree/main/mul/language-curve)
