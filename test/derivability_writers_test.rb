@@ -507,8 +507,10 @@ class DerivabilityWritersTest < Minitest::Test
   # Recorder, and its owner-facing control verbs (queue / prime / stopping
   # / cancel / close or reconcile a died card) call the gateway directly, so a control
   # write that fails surfaces to the owner instead of passing silently.
+  # ops/run_roster (the paced-crawl roster) only reads: a live crawl's card
+  # names its stop command.
   RUN_CARD_WRITERS = %w[nabu/cli/admin.rb nabu/ops/long_runs.rb nabu/ops/trickle.rb].freeze
-  RUN_CARD_READERS = %w[nabu/cli/runs.rb nabu/cli/sync.rb].freeze
+  RUN_CARD_READERS = %w[nabu/cli/runs.rb nabu/cli/sync.rb nabu/ops/run_roster.rb].freeze
 
   def test_run_cards_write_only_through_their_gateway
     assert_equal %w[nabu/ops/run_cards.rb], grep_files(%r{DIRNAME = "runs"|"local/runs}),
@@ -525,8 +527,10 @@ class DerivabilityWritersTest < Minitest::Test
   # directory and writes the files. The control surface (ops/long_runs) and
   # the trickle child open it — both to begin a run under an approval and
   # record what it consumed; cli/runs drives the owner's approve (through
-  # the control surface), lists, and revokes.
-  RUN_APPROVAL_OPENERS = %w[nabu/cli/runs.rb nabu/ops/long_runs.rb nabu/ops/trickle.rb].freeze
+  # the control surface), lists, and revokes; ops/run_roster only reads
+  # whether a crawl approval stands.
+  RUN_APPROVAL_OPENERS = %w[nabu/cli/runs.rb nabu/ops/long_runs.rb nabu/ops/run_roster.rb
+                            nabu/ops/trickle.rb].freeze
 
   def test_run_approvals_write_only_through_their_gateway
     named = grep_files(%r{DIRNAME = "run_approvals"|"config", "run_approvals"|config/run_approvals"})
