@@ -6,6 +6,8 @@ require_relative "../../errors"
 require_relative "../site_data"
 require_relative "../../eta"
 require_relative "../../store/source_stats"
+require_relative "pins"
+require_relative "scope"
 
 module Nabu
   module Ops
@@ -51,10 +53,32 @@ module Nabu
       # index that is absent / errors on any source), a capability gap —
       # never resynced drift, or a strict run could not go green once
       # upstream moves.
+      #
+      # A RESYNCED source is held to three lines no upstream move excuses,
+      # each stated in plain words with the source and its numbers:
+      #   * loaded but not searchable — a canary that misses is re-probed
+      #     with the passage's OWN text here (or, when its urn is gone, with
+      #     this box's own deterministic sample): found, the text moved
+      #     upstream (drift); not found, the source is unsearchable (failure);
+      #   * a PINNED download (Reconstruction::Pins) that differs at all — a
+      #     recorded sha256 changed or missing — and, since the same pinned
+      #     bytes parse to the same library, any count delta on it;
+      #   * a shortfall past SHORT_LINE of the reference's documents or
+      #     passages (held, for a crawl source): 2.1% short fails, 1.9% short
+      #     passes with a note saying so. Growth is never a shortfall.
+      #
+      # scope: (a Reconstruction::Scope) narrows an against-run to the
+      # part of the reference that scope names — a partial receiver is
+      # judged on what it took, never failed for what it did not; the
+      # library-wide census, the capability homes and the new-source list
+      # are then not compared (said so on the card).
       class Verify
         class ManifestError < Nabu::Error; end
 
         MANIFEST_SCHEMA = 1
+        # The largest shortfall (a fraction of the reference's count) a
+        # resynced source may come back with: past it the check fails.
+        SHORT_LINE = 0.02
         LIVE_COUNTS = %i[live_documents live_passages].freeze
         CENSUS_FIELDS = %w[documents passages language_codes live_sources].freeze
         MIN_SAMPLE = 40
@@ -78,6 +102,8 @@ module Nabu
         # transport: the manifest source's ("carried" / "resynced"), nil for
         # a live-sampled canary. Anything but "resynced" is held to carried's
         # exactness — the strict reading of an unknown transport.
+        # :moved — a resynced canary whose reference phrase missed but whose
+        # own text here is found (the passage changed upstream; searchable).
         Canary = Data.define(:slug, :status, :urn, :phrase, :deferred, :transport) do
           def initialize(slug:, status:, urn: nil, phrase: nil, deferred: false, transport: nil)
             super
@@ -86,8 +112,26 @@ module Nabu
           def failed? = %i[miss absent no_index error].include?(status)
 
           # A failed manifest canary that no upstream move explains: on a
-          # carried source, or a box-side index fault on any source.
-          def failure_class? = failed? && (transport != "resynced" || %i[no_index error].include?(status))
+          # carried source, a box-side index fault on any source, or a miss
+          # on any source (a resynced miss is already re-probed with this
+          # box's own text — still missing, it is unsearchable).
+          def failure_class? = failed? && (transport != "resynced" || %i[miss no_index error].include?(status))
+
+          # Expected upstream movement: the text or the urn moved, the
+          # source still answers its own probe.
+          def drift? = status == :moved || (failed? && !failure_class?)
+
+          # The plain-words line of a failure-class canary.
+          def finding
+            case status
+            when :miss
+              "#{slug}: loaded but not searchable — the catalog holds its passages (canary #{urn}), but " \
+              "the full-text index does not find them by their own text"
+            when :absent then "#{slug}: the reference's canary passage #{urn} is not in this catalog"
+            when :no_index then "#{slug}: no full-text index on this box"
+            else "#{slug}: the full-text probe errored on #{urn}"
+            end
+          end
         end
 
         # One manifest source against this box. present: the slug has a
@@ -99,10 +143,13 @@ module Nabu
         # a crawl loads only after it ends: the reference's loaded figure
         # is not what its tree holds, and the loaded counts render as
         # information only.
+        # expected_pins / pins: a pinned source's recorded fetch-state
+        # digests on the reference and here (Reconstruction::Pins); nil on
+        # the reference = not a pinned source.
         SourceRow = Data.define(:slug, :transport, :expected_documents, :expected_passages, :documents,
-                                :passages, :present, :expected_held, :held) do
+                                :passages, :present, :expected_held, :held, :expected_pins, :pins) do
           def initialize(slug:, transport:, expected_documents:, expected_passages:, documents:, passages:,
-                         present:, expected_held: nil, held: nil)
+                         present:, expected_held: nil, held: nil, expected_pins: nil, pins: nil)
             super
           end
 
@@ -110,31 +157,59 @@ module Nabu
 
           def crawl? = !expected_held.nil?
 
+          def pinned? = !expected_pins.nil?
+
+          # Carried bytes and pinned downloads parse to the same library:
+          # any delta is a fault. Only a resynced, unpinned source drifts.
+          def exact_required? = !resynced? || pinned?
+
           def status
             return :missing unless present
-            return held_status if crawl?
-            return :unknown if documents.nil?
-            return :exact if documents == expected_documents && passages == expected_passages
+            return :pin_mismatch if pinned? && pins.to_h != expected_pins
+            return :unknown if pairs.nil?
+            return :exact if pairs.all? { |_, expected, live| expected.to_i == live.to_i }
+            return :mismatch if exact_required?
 
-            resynced? ? :drift : :mismatch
+            shortfall > SHORT_LINE ? :short : :drift
           end
 
-          def held_status
-            return :unknown if held.nil?
-            return :exact if held == expected_held
-
-            resynced? ? :drift : :mismatch
+          # [[name, expected, live], ...] — what the row is judged on (held
+          # for a crawl source), nil when this box cannot count it.
+          def pairs
+            if crawl?
+              held.nil? ? nil : [["held", expected_held, held]]
+            elsif !documents.nil?
+              [["documents", expected_documents, documents], ["passages", expected_passages, passages]]
+            end
           end
 
-          def failure? = %i[missing unknown mismatch].include?(status)
+          # The pairs that came back short: [[name, expected, live, ratio]].
+          def short_pairs
+            Array(pairs).filter_map do |name, expected, live|
+              next unless expected.to_i.positive? && live.to_i < expected.to_i
+
+              [name, expected.to_i, live.to_i, (expected.to_i - live.to_i).fdiv(expected.to_i)]
+            end
+          end
+
+          # The largest shortfall over the judged counts, as a fraction.
+          def shortfall = short_pairs.map(&:last).max || 0.0
+
+          def failure? = %i[missing unknown mismatch short pin_mismatch].include?(status)
+
+          # A resynced shortfall inside the line: passes, said so.
+          def note? = status == :drift && shortfall.positive?
         end
 
         Result = Data.define(:census_path, :as_of, :census, :live_sources, :missing_sources, :canaries,
                              :capability_gaps, :tools_checked, :reference, :source_rows, :new_sources,
-                             :shared_gaps) do
+                             :shared_gaps, :scope, :reference_sources) do
+          # scope: the Scope an against-run was narrowed to (nil = the whole
+          # reference); reference_sources: how many sources the reference
+          # records in all.
           def initialize(census_path:, as_of:, census:, live_sources:, missing_sources:, canaries:,
                          capability_gaps:, tools_checked:, reference: nil, source_rows: [], new_sources: [],
-                         shared_gaps: {})
+                         shared_gaps: {}, scope: nil, reference_sources: nil)
             super
           end
 
@@ -145,7 +220,17 @@ module Nabu
 
           def failure_canaries = misses.select(&:failure_class?)
 
-          def drift_canaries = misses.reject(&:failure_class?)
+          def drift_canaries = canaries.select(&:drift?)
+
+          # Every failure-class finding against the reference, one plain
+          # line each (source, what failed, the numbers).
+          def failures
+            source_rows.select(&:failure?).map { |row| Verify.finding(row) } +
+              failure_canaries.map(&:finding)
+          end
+
+          # Shortfalls inside the line: passing, stated.
+          def notes = source_rows.select(&:note?).map { |row| Verify.finding(row) }
 
           def failed?(strict:)
             if against?
@@ -191,8 +276,10 @@ module Nabu
         # held_count: slug → this box's held count for a crawl source (nil
         # when it has no crawl lanes here); defaults to Verify.held_count
         # over the homes' canonical dir.
+        # pins: slug → this box's recorded fetch-state digests for a pinned
+        # source (default Pins.read over the homes' canonical dir).
         def initialize(registry:, catalog:, fulltext:, census_path:, capabilities:, homes:,
-                       tools: MCP::Tools::TOOLS, against: nil, held_count: nil)
+                       tools: MCP::Tools::TOOLS, against: nil, held_count: nil, pins: nil, scope: nil)
           @registry = registry
           @catalog = catalog
           @fulltext = fulltext
@@ -201,10 +288,51 @@ module Nabu
           @homes = homes
           @tools = tools
           @against = against
+          @scope = scope
           @held_count = held_count || lambda do |slug|
             self.class.held_count(@registry[slug], canonical_dir: @homes&.canonical_dir)
           end
+          @pins = pins || ->(slug) { @homes ? Pins.read(File.join(@homes.canonical_dir, slug)) : {} }
         end
+
+        # The plain-words line of a failing (or noted) source row.
+        def self.finding(row)
+          slug = row.slug
+          case row.status
+          when :missing then "#{slug}: missing — the reference held it; this box holds no such source"
+          when :unknown then "#{slug}: its counts cannot be read here (no source_stats) — never a pass"
+          when :pin_mismatch then "#{slug}: pinned download differs — #{pin_differences(row).join('; ')}"
+          when :mismatch
+            what = row.pinned? ? "a pinned download" : "carried"
+            "#{slug}: #{what} — counts must match the reference exactly: #{count_words(row)}"
+          else
+            short = row.short_pairs.map do |name, expected, live, _|
+              "#{name} #{Eta.commas(live)} of #{Eta.commas(expected)} (#{Eta.commas(expected - live)} fewer)"
+            end
+            line = percent(SHORT_LINE)
+            tail = row.status == :short ? "the line is #{line}" : "within the #{line} line"
+            "#{slug}: #{percent(row.shortfall)} short of the reference — #{short.join(', ')}; #{tail}"
+          end
+        end
+
+        def self.percent(ratio) = format("%<p>.1f%%", p: ratio * 100).sub(".0%", "%")
+
+        def self.count_words(row)
+          row.pairs.map { |name, expected, live| "#{name} #{Eta.commas(expected)} → #{Eta.commas(live)}" }.join(", ")
+        end
+
+        def self.pin_differences(row)
+          actual = row.pins.to_h
+          (row.expected_pins.keys | actual.keys).sort.filter_map do |file|
+            expected = row.expected_pins[file]
+            here = actual[file]
+            next if expected == here
+
+            "#{file} sha256 #{expected ? expected[0, 12] : 'absent'} on the reference, " \
+              "#{here ? here[0, 12] : 'absent'} here"
+          end
+        end
+        private_class_method :count_words
 
         # The slugs a reference manifest records and a receiving verify
         # checks: every wired source WHATEVER its availability (the manifest
@@ -381,14 +509,32 @@ module Nabu
         def sample_passage(source_id) = self.class.sample_passage(@catalog, source_id)
 
         def run_against
-          sources = @against["sources"] || {}
+          all = @against["sources"] || {}
+          return run_scoped(all) if @scope
+
           fresh, shared = partition_gaps(capability_gaps)
           Result.new(census_path: nil, as_of: @against.dig("reference", "as_of")&.to_s,
                      census: census(@against["census"] || {}), live_sources: live_slugs.size,
-                     missing_sources: missing_sources, canaries: manifest_canaries(sources),
+                     missing_sources: missing_sources, canaries: manifest_canaries(all),
                      capability_gaps: fresh, tools_checked: @homes ? @tools.size : 0,
-                     reference: @against["reference"] || {}, source_rows: source_rows(sources),
-                     new_sources: self.class.reference_slugs(@registry) - sources.keys, shared_gaps: shared)
+                     reference: @against["reference"] || {}, source_rows: source_rows(all),
+                     new_sources: self.class.reference_slugs(@registry) - all.keys, shared_gaps: shared,
+                     reference_sources: all.size)
+        end
+
+        # The reference narrowed to the scope's sources (by slug, desk, or
+        # the path class of their carried trees): the library-wide census,
+        # the capability homes and the new-source list belong to the whole
+        # holding and are not compared; presence reads the scope's sources.
+        def run_scoped(all)
+          kinds = Scope.source_kinds(@against)
+          sources = all.select { |slug, _| @scope.source?(slug, kinds[slug]) }
+          Result.new(census_path: nil, as_of: @against.dig("reference", "as_of")&.to_s,
+                     census: [], live_sources: live_slugs.size,
+                     missing_sources: missing_sources & sources.keys, canaries: manifest_canaries(sources),
+                     capability_gaps: {}, tools_checked: 0, reference: @against["reference"] || {},
+                     source_rows: source_rows(sources), new_sources: [], scope: @scope,
+                     reference_sources: all.size)
         end
 
         # A gap on a layer the reference records as absent on ITSELF is
@@ -413,10 +559,12 @@ module Nabu
             id = source_ids[slug]
             documents, passages = counts && (counts[id] || [0, 0])
             expected_held = row["held"]
+            expected_pins = row["pins"]&.to_h
             SourceRow.new(slug: slug, transport: row["transport"], expected_documents: row["documents"],
                           expected_passages: row["passages"], documents: documents, passages: passages,
                           present: !id.nil? && module_tree?(slug, row), expected_held: expected_held,
-                          held: expected_held.nil? ? nil : @held_count.call(slug))
+                          held: expected_held.nil? ? nil : @held_count.call(slug), expected_pins: expected_pins,
+                          pins: expected_pins && @pins.call(slug))
           end
         end
 
@@ -447,9 +595,29 @@ module Nabu
                      elsif !index then :no_index
                      else probe(id, phrase, contentless)
                      end
+            status = own_probe(slug, id, phrase, status, contentless) if row["transport"] == "resynced"
             Canary.new(slug: slug, status: status, urn: urn, phrase: phrase, transport: row["transport"],
                        deferred: @registry[slug]&.index_deferred? || false)
           end
+        end
+
+        # A resynced canary that missed the reference's probe, re-probed
+        # with THIS box's own text: the passage's own phrase when its urn is
+        # here (found → :moved, the text changed upstream), else this box's
+        # own deterministic sample of the source (found → :absent, the urn
+        # moved upstream). Not found either way → :miss — loaded but not
+        # searchable. A source with nothing to sample keeps its status.
+        def own_probe(slug, id, phrase, status, contentless)
+          return status unless %i[miss absent].include?(status)
+
+          sample = if id then @catalog[:passages].where(id: id).select(:id, :text_search).first
+                   else source_ids[slug] && sample_passage(source_ids[slug])
+                   end
+          own = sample && self.class.phrase(sample[:text_search])
+          return status if own.nil? || (id && own == phrase)
+          return :miss unless probe(sample[:id], own, contentless) == :hit
+
+          id ? :moved : :absent
         end
 
         def live_passage_id(urn)
@@ -497,7 +665,7 @@ module Nabu
           def to_s
             lines = if @result.against?
                       [header, *census, "", *sources, "", presence, *canaries, "", *capabilities, "",
-                       against_summary]
+                       *findings, against_summary]
                     else
                       [header, *census, "", presence, *canaries, "", *capabilities, "", summary]
                     end
@@ -508,8 +676,12 @@ module Nabu
 
           def header
             if @result.against?
-              return "reconstruct verify — the probe battery against reference " \
+              head = "reconstruct verify — the probe battery against reference " \
                      "#{@result.reference['commit'] || '?'}#{" (as of #{@result.as_of})" if @result.as_of}"
+              return head unless @result.scope
+
+              return "#{head}; scope #{@result.scope}: #{@result.source_rows.size} of " \
+                     "#{@result.reference_sources} reference source(s)"
             end
 
             "reconstruct verify — the probe battery against #{@result.census_path}" \
@@ -521,6 +693,10 @@ module Nabu
           def signed(value) = "#{'+' if value.positive?}#{num(value)}"
 
           def census
+            if @result.scope
+              return ["census: not compared under a scope (the library-wide figures describe the whole holding)"]
+            end
+
             if @result.census.all? { |row| row.committed.nil? }
               return ["census: the reference manifest carries no census — nothing to diff against"] if @result.against?
 
@@ -557,10 +733,11 @@ module Nabu
           def sources
             rows = @result.source_rows
             tally = rows.group_by(&:status).transform_values(&:size)
-            head = "sources (reference → live; carried must match exactly, resynced may drift, " \
-                   "crawls compare held): " \
+            head = "sources (reference → live; carried and pinned must match exactly, resynced may drift but " \
+                   "not past #{Verify.percent(SHORT_LINE)} short, crawls compare held): " \
                    "#{rows.size} in the reference — #{tally[:exact].to_i} exact, #{tally[:drift].to_i} drift, " \
-                   "#{tally[:mismatch].to_i} MISMATCH, #{tally[:missing].to_i} missing" \
+                   "#{tally[:mismatch].to_i} MISMATCH, #{tally[:short].to_i} SHORT, " \
+                   "#{tally[:pin_mismatch].to_i} PIN MISMATCH, #{tally[:missing].to_i} missing" \
                    "#{", #{tally[:unknown]} unknown (no source_stats)" if tally[:unknown]}; " \
                    "#{@result.new_sources.size} new since the reference"
             # Crawl rows always print: their loaded counts differ from the
@@ -572,7 +749,16 @@ module Nabu
             [head, *lines]
           end
 
+          # Every failure in plain words, then every stated note (a
+          # shortfall inside the line); nothing when there is neither.
+          def findings
+            lines = @result.failures.map { |text| "FAIL #{text}" } + @result.notes.map { |text| "note #{text}" }
+            lines.empty? ? [] : [*lines, ""]
+          end
+
           def source_body(row)
+            return "PINNED DOWNLOAD DIFFERS (#{Verify.pin_differences(row).join('; ')})" if
+              row.status == :pin_mismatch
             return held_body(row) if row.crawl? && row.status != :missing
 
             case row.status
@@ -596,8 +782,10 @@ module Nabu
           def count_pair(row, expected, live)
             delta = live.to_i - expected.to_i
             mark = if delta.zero? then "="
-                   elsif row.resynced? then "drift #{signed(delta)}"
-                   else "MISMATCH #{signed(delta)}"
+                   elsif row.exact_required? then "MISMATCH #{signed(delta)}"
+                   elsif row.status == :short && delta.negative? &&
+                         (-delta).fdiv([expected.to_i, 1].max) > SHORT_LINE then "SHORT #{signed(delta)}"
+                   else "drift #{signed(delta)}"
                    end
             "#{num(expected)} → #{num(live)} #{mark}"
           end
@@ -622,7 +810,7 @@ module Nabu
             tally = @result.canaries.group_by(&:status).transform_values(&:size)
             line = "fts canaries (from the reference, resolved by urn): #{@result.canaries.size} probed — " +
                    tally.sort.map { |status, count| "#{count} #{status}" }.join(", ")
-            [line] + @result.misses.map do |canary|
+            [line] + @result.canaries.select { |canary| canary.failed? || canary.drift? }.map do |canary|
               klass = canary.failure_class? ? "#{canary.transport || 'carried'} — failure" : "resynced — drift"
               deferred = canary.deferred ? " [index_policy: deferred — `nabu index refresh #{canary.slug}`]" : ""
               "  canary #{canary.status.to_s.upcase.tr('_', ' ')} (#{klass}): #{canary.slug} #{canary.urn} " \
@@ -634,12 +822,15 @@ module Nabu
             rows = @result.source_rows
             mismatches = rows.count { |row| %i[mismatch unknown].include?(row.status) }
             missing = rows.count { |row| row.status == :missing }
+            short = rows.count { |row| row.status == :short }
+            pins = rows.count { |row| row.status == :pin_mismatch }
             failing = @result.failure_canaries.size
             gaps = @result.capability_gaps.size
             drifts = rows.count { |row| row.status == :drift }
             canary_drift = @result.drift_canaries.size
-            "summary: #{mismatches + missing + failing + gaps} failure-class finding(s) " \
-              "(#{mismatches} carried count MISMATCH(es), #{missing} missing source(s), " \
+            "summary: #{mismatches + missing + short + pins + failing + gaps} failure-class finding(s) " \
+              "(#{mismatches} exact-count MISMATCH(es), #{missing} missing source(s), " \
+              "#{short} past the #{Verify.percent(SHORT_LINE)} shortfall line, #{pins} pinned download(s) differing, " \
               "#{failing} failing canar#{failing == 1 ? 'y' : 'ies'}, #{gaps} tool(s) with home gaps); " \
               "#{drifts + canary_drift} expected drift(s) (#{drifts} resynced count drift(s), " \
               "#{canary_drift} resynced canary miss(es)); #{@result.census.count(&:drift?)} census drift(s); " \
@@ -647,6 +838,9 @@ module Nabu
           end
 
           def capabilities
+            return ["capability homes: not compared under a scope (each tool's homes span the library)"] if
+              @result.scope
+
             gaps = @result.capability_gaps
             shared = @result.shared_gaps
             head = "capability homes: #{@result.tools_checked} MCP tools checked; #{gaps.size} with missing homes"

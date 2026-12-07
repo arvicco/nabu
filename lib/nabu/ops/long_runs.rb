@@ -946,8 +946,9 @@ module Nabu
         end
 
         def default_trickle(slug)
-          Trickle::Control.new(paths: Trickle::Paths.for(local_dir: @config.local_dir, slug: slug),
-                               canonical_dir: @config.canonical_dir, cards: @cards, out: @out)
+          paths = Trickle::Paths.for(local_dir: @config.local_dir, slug: slug)
+          Trickle::Control.new(paths: paths, canonical_dir: @config.canonical_dir, cards: @cards, out: @out,
+                               positions: CrawlPositions.new(dir: paths.dir))
         end
       end
 

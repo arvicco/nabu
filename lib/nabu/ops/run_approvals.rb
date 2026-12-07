@@ -284,6 +284,34 @@ module Nabu
         end
       end
 
+      # A COPY of the approvals carried to another box (Reconstruction::
+      # Carry rewrites the copy through this verb): every run entry still
+      # open there belongs to a process on the origin box, so it is closed
+      # "carried" — pid stripped, charged its last recorded time plus one
+      # progress interval (the died-run charge: the allotment it used up to
+      # the copy is never given back), ended at its start plus that charge
+      # (a repeated copy writes the same bytes). The terms themselves — the
+      # kind, scope, limits, the owner's words, every earlier run's
+      # consumption — travel unchanged, so the destination's starts are
+      # held to what is left. Returns the ids of the approvals it rewrote.
+      def carry_open_runs!
+        all.filter_map do |approval|
+          next if approval.runs.all?(&:ended?)
+
+          locked(approval.id) do |data|
+            data["runs"].each do |raw|
+              next unless raw["ended_at"].nil?
+
+              seconds = raw["spent_seconds"].to_f + TICK
+              started = time(raw["started_at"]) || Time.at(0).utc
+              raw.merge!("pid" => nil, "spent_seconds" => seconds, "ended_at" => (started + seconds).iso8601,
+                         "ending" => "carried")
+            end
+          end
+          approval.id
+        end
+      end
+
       private
 
       def now = @now.call.utc

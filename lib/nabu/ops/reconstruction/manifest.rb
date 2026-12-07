@@ -7,6 +7,8 @@ require "json"
 require "pathname"
 require "yaml"
 require_relative "verify"
+require_relative "pins"
+require_relative "scope"
 require_relative "../site_data"
 require_relative "../../store/source_stats"
 
@@ -28,12 +30,15 @@ module Nabu
       #       documents: N
       #       passages: N
       #       held: N                      # only on a crawl source's row
+      #       pins: {"<state file>": "<sha256>"}  # only on a pinned download's row
       #       canary: {urn: "...", phrase: "\"w1 w2 w3 w4\""}
+      #   crawls:                          # an export's record only
+      #     <slug>: {held: N, settled: N, at: "<last slice>", box: "<host>"}
       #   trees:
       #     - {path: "local", bytes: N, files: N, sha256: "<hex>"}
       #
-      # The format is frozen at schema 1; kind and held are optional keys a
-      # schema-1 reader that predates them simply ignores. The parsed YAML
+      # The format is frozen at schema 1; kind, held and pins are optional
+      # keys a schema-1 reader that predates them simply ignores. The parsed YAML
       # hash IS the interface: consumers read it with Manifest.load (a plain
       # YAML.safe_load_file) and index the string keys above — there is no
       # wrapper object to keep in step. Census and per-source counts read
@@ -64,16 +69,41 @@ module Nabu
       class Manifest
         SCHEMA = 1
 
-        # One line of the arrival check: :ok, :mismatch or :absent.
+        # One line of the arrival check: :ok, :mismatch, :absent, or
+        # :undigested (the record names the path but carries no digest of
+        # it — no export digested it yet).
         CheckRow = Data.define(:path, :status, :expected, :actual)
 
+        # A backup-set path as the record tags it (kind: a Scope path
+        # class; slug: its source) — BackupSet::Entry answers the same.
+        TreeEntry = Data.define(:path, :kind, :slug)
+
+        # entries: the backup set's entries (BackupSet::Entry — path, kind,
+        # slug); entry_paths: bare paths instead (no kind/source tags).
         # held_count: slug → held count of a crawl source's tree, nil for
         # anything else (default Verify.held_count over canonical_dir).
-        def initialize(registry:, catalog:, entry_paths:, root:, canonical_dir:, commit:, as_of:, trees: true,
-                       absent_layers: [], digest_root: nil, held_count: nil)
+        # pins: slug → a pinned download's fetch-state digests, nil for
+        # anything else (default Pins.for over canonical_dir).
+        # digest_scope: digest only the trees this Scope takes (a scoped
+        # export); every other tree keeps its row from previous_trees (the
+        # earlier record at the export's destination) or is recorded
+        # undigested — the record stays the one full truth. digests: rel
+        # path → a digest already taken of the copy (reused, not re-read).
+        # positions: slug → the crawl position (Ops::CrawlPositions::
+        # Position) of a crawl tree as copied — given, the record carries a
+        # crawls: section, the "which copy is newest" a receiving box reads
+        # (`reconstruct positions --against`).
+        def initialize(registry:, catalog:, root:, canonical_dir:, commit:, as_of:, entry_paths: nil, entries: nil,
+                       trees: true, absent_layers: [], digest_root: nil, held_count: nil, pins: nil,
+                       digest_scope: nil, previous_trees: [], digests: {}, positions: nil)
+          @positions = positions
           @registry = registry
           @catalog = catalog
-          @entry_paths = entry_paths.map { |path| File.expand_path(path) }
+          @entries = entries || Array(entry_paths).map { |path| TreeEntry.new(path: path, kind: nil, slug: nil) }
+          @entry_paths = @entries.map { |entry| File.expand_path(entry.path) }
+          @digest_scope = digest_scope
+          @previous_trees = Array(previous_trees).to_h { |row| [row["path"], row] }
+          @digests = digests
           @root = File.expand_path(root)
           @digest_root = File.expand_path(digest_root || root)
           @canonical_dir = File.expand_path(canonical_dir)
@@ -82,19 +112,21 @@ module Nabu
           @trees = trees
           @absent_layers = absent_layers
           @held_count = held_count || ->(slug) { Verify.held_count(@registry[slug], canonical_dir: @canonical_dir) }
+          @pins = pins || ->(slug) { Pins.for(@registry[slug], canonical_dir: @canonical_dir) }
         end
 
         def build
-          {
+          record = {
             "schema" => SCHEMA,
             "reference" => { "commit" => @commit, "as_of" => @as_of },
             "census" => census,
             # The reference's own gaps, so the receiving verify can tell a
             # shared gap (parity) from one the reconstruction introduced.
             "capability_homes" => { "absent" => @absent_layers.sort },
-            "sources" => Verify.reference_slugs(@registry).to_h { |slug| [slug, source_row(slug)] },
-            "trees" => @trees ? trees : []
+            "sources" => Verify.reference_slugs(@registry).to_h { |slug| [slug, source_row(slug)] }
           }
+          record["crawls"] = crawls if @positions
+          record.merge("trees" => @trees ? trees : [])
         end
 
         # The frozen YAML text (flow-style leaves, as the format above).
@@ -113,11 +145,19 @@ module Nabu
             lines << "    documents: #{scalar(row['documents'])}"
             lines << "    passages: #{scalar(row['passages'])}"
             lines << "    held: #{scalar(row['held'])}" if row.key?("held")
+            lines << "    pins: #{quoted_flow(row['pins'])}" if row.key?("pins")
             lines << "    canary: #{row['canary'] ? flow(row['canary']) : 'null'}"
+          end
+          if manifest.key?("crawls")
+            crawls = manifest["crawls"] || {}
+            lines << (crawls.empty? ? "crawls: {}" : "crawls:")
+            crawls.each { |slug, position| lines << "  #{key(slug)}: #{flow(position)}" }
           end
           trees = manifest["trees"] || []
           lines << (trees.empty? ? "trees: []" : "trees:")
-          trees.each { |tree| lines << "  - #{flow(tree.slice('path', 'bytes', 'files', 'sha256'))}" }
+          trees.each do |tree|
+            lines << "  - #{flow(tree.slice('path', 'kind', 'source', 'bytes', 'files', 'sha256'))}"
+          end
           "#{lines.join("\n")}\n"
         end
 
@@ -143,9 +183,17 @@ module Nabu
           nil
         end
 
-        # Re-digest every trees[] path under root and compare.
-        def self.check(manifest, root:)
-          Array(manifest["trees"]).map do |tree|
+        # Re-digest every trees[] path under root and compare — only the
+        # trees +scope+ takes, when given (a partial receiver is checked on
+        # what it took, never failed for what it did not).
+        def self.check(manifest, root:, scope: nil)
+          trees = Array(manifest["trees"])
+          trees = trees.select { |tree| scope.tree?(**tag(tree)) } if scope
+          trees.map do |tree|
+            if tree["sha256"].nil?
+              next CheckRow.new(path: tree["path"], status: :undigested, expected: tree, actual: nil)
+            end
+
             actual = digest(File.expand_path(tree["path"], root))
             status = if actual.nil? then :absent
                      elsif actual["sha256"] == tree["sha256"] && actual["bytes"] == tree["bytes"] then :ok
@@ -155,23 +203,50 @@ module Nabu
           end
         end
 
-        def self.render_check(rows, reference: nil)
+        def self.tag(tree) = Scope.tree_tag(tree)
+
+        # total: the record's whole tree count (a scoped check says how
+        # many it left uncompared).
+        def self.render_check(rows, reference: nil, scope: nil, total: nil)
           ref = reference ? " (reference #{reference['commit']}, #{reference['as_of']})" : ""
-          lines = ["reconstruct check — #{rows.size} carried tree(s) against the manifest#{ref}"]
+          head = "reconstruct check — #{rows.size} carried tree(s) against the manifest#{ref}"
+          head += "; scope #{scope}: #{rows.size} of #{total || rows.size} tree(s)" if scope
+          lines = [head]
           rows.each do |row|
-            line = format("  %-8<status>s %<path>s", status: row.status == :ok ? "ok" : row.status.to_s.upcase,
-                                                     path: row.path)
-            if row.status == :mismatch
-              line += "  — expected #{row.expected['bytes']} B / #{row.expected['files']} files / " \
-                      "#{row.expected['sha256'].to_s[0, 12]}, found #{row.actual['bytes']} B / " \
-                      "#{row.actual['files']} files / #{row.actual['sha256'][0, 12]}"
-            end
+            line = format("  %-10<status>s %<path>s", status: row.status == :ok ? "ok" : row.status.to_s.upcase,
+                                                      path: row.path)
+            line += "  — #{mismatch_words(row)}" if row.status == :mismatch
+            line += "  — the record carries no digest of it (re-export it to digest it)" if row.status == :undigested
             lines << line
           end
           bad = rows.count { |row| row.status != :ok }
-          lines << "summary: #{rows.size - bad} ok, #{bad} mismatched or absent"
+          summary = "summary: #{rows.size - bad} ok, #{bad} mismatched or absent"
+          summary += "; #{total - rows.size} outside the scope not compared" if scope && total
+          lines << summary
           "#{lines.join("\n")}\n"
         end
+
+        # What differs, in plain words: files and bytes against the record.
+        def self.mismatch_words(row)
+          expected = row.expected
+          actual = row.actual
+          files = actual["files"].to_i - expected["files"].to_i
+          bytes = actual["bytes"].to_i - expected["bytes"].to_i
+          diff = [count_delta(files, "file"), count_delta(bytes, "B")].compact
+          diff = ["same size, different content"] if diff.empty?
+          "expected #{expected['files']} files / #{expected['bytes']} B / #{expected['sha256'].to_s[0, 12]}, " \
+            "found #{actual['files']} files / #{actual['bytes']} B / #{actual['sha256'].to_s[0, 12]}: " \
+            "#{diff.join(', ')}"
+        end
+        private_class_method :mismatch_words
+
+        def self.count_delta(delta, unit)
+          return nil if delta.zero?
+
+          noun = unit == "file" && delta.abs != 1 ? "files" : unit
+          "#{delta.abs} #{noun} #{delta.negative? ? 'fewer' : 'more'}"
+        end
+        private_class_method :count_delta
 
         def self.directory_digest(dir)
           lines = []
@@ -200,6 +275,13 @@ module Nabu
           "{#{hash.map { |name, value| "#{name}: #{scalar(value)}" }.join(', ')}}"
         end
         private_class_method :flow
+
+        # A flow map whose keys are quoted too (file names such as
+        # ".zip-fetch.json" are not bare-safe YAML keys).
+        def self.quoted_flow(hash)
+          "{#{hash.map { |name, value| "#{JSON.generate(name.to_s)}: #{scalar(value)}" }.join(', ')}}"
+        end
+        private_class_method :quoted_flow
 
         def self.scalar(value)
           case value
@@ -245,10 +327,22 @@ module Nabu
           row["passages"] = counts[:live_passages]
           held = @held_count.call(slug)
           row["held"] = held unless held.nil?
+          pins = @pins.call(slug)
+          row["pins"] = pins.sort.to_h if pins && !pins.empty?
           row.merge("canary" => canary(id))
         end
 
         def carried?(slug) = @entry_paths.include?(File.join(@canonical_dir, slug))
+
+        # { slug => {held, settled, at, box} } for every crawl tree of the
+        # set whose position can be read (the copy's, under digest_root).
+        def crawls
+          slugs = @entries.select { |entry| entry.kind == "crawls" }.filter_map(&:slug).uniq.sort
+          slugs.filter_map do |slug|
+            position = @positions.call(slug)
+            [slug, position.to_h.except("slug")] if position
+          end.to_h
+        end
 
         def canary(source_id)
           sample = source_id && Verify.sample_passage(@catalog, source_id)
@@ -258,12 +352,19 @@ module Nabu
         end
 
         def trees
-          @entry_paths.filter_map do |path|
-            rel = Pathname(path).relative_path_from(Pathname(@root)).to_s
-            digest = self.class.digest(File.join(@digest_root, rel))
+          undigested = { "bytes" => nil, "files" => nil, "sha256" => nil }
+          @entries.filter_map do |entry|
+            rel = Pathname(File.expand_path(entry.path)).relative_path_from(Pathname(@root)).to_s
+            row = { "path" => rel }.merge({ "kind" => entry.kind, "source" => entry.slug }.compact)
+            unless @digest_scope.nil? || @digest_scope.tree?(kind: entry.kind, source: entry.slug)
+              prior = @previous_trees[rel]
+              next row.merge(prior&.dig("sha256") ? prior.slice(*undigested.keys) : undigested)
+            end
+
+            digest = @digests[rel] || self.class.digest(File.join(@digest_root, rel))
             next if digest.nil?
 
-            { "path" => rel }.merge(digest)
+            row.merge(digest)
           end
         end
       end

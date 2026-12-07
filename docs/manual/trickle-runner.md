@@ -209,7 +209,13 @@ first start): `<slug>.pid` while the runner lives, `<slug>.log` (kept;
 delete it whenever you like), `<slug>.stop` only between a stop request
 and the runner's exit. The crawl's own state — the held payloads and
 the crawl ledger in `canonical/<slug>/` — is what makes it resumable;
-the files here are only the runner's.
+the files here are only the runner's. Beside them, `<slug>.seen.json`
+is the newest crawl position this box has seen (written when a run ends
+and when one starts): a start from a tree OLDER than that — a copy from
+an earlier point restored over a newer one — is refused with both
+positions named. It is this box's own memory and never travels with a
+box transfer; moving a crawl to another box, and `bin/nabu reconstruct
+positions`, are in the Reconstruction Book's section 8.
 
 Each run also keeps a run card in `local/runs/` (kind `crawl`): started,
 heartbeat, finished, the SUMMARY line as its result. `bundle exec

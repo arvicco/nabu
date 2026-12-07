@@ -3624,3 +3624,135 @@ message:
   writer (a sync, a detached load) never refuses them — catalog writers
   queue on the write window, which is how a detached load's own deferred
   refresh runs beside its card.
+
+## 21. Box transfer — the whole library or part of it
+
+The reconstruction tooling (`lib/nabu/ops/reconstruction/`, the
+`nabu reconstruct` commands, the Reconstruction Book in
+`docs/reconstruction.md`) moves the library to a second box: the
+backup set (what is expensive or impossible to re-acquire) travels as
+bytes, the rest re-syncs from upstream, and one private reference
+manifest records what the origin box held so the receiver can prove it
+arrived.
+
+**One full record, checked in part (scopes).** A second box may take
+only part of the library, or take it in stages. The reference manifest
+stays ONE full record of the whole holding — every source row, every
+backup-set path — and the instruments take a `--scope` that narrows
+what they look at (`Reconstruction::Scope`): source slugs, desk names
+(expanded through the registry's axis membership), and the path classes
+`instance` (local/), `vectors`, `crawls`, `manual`, `huge` and `attics`
+— the kind every backup-set entry carries (`BackupSet::Entry#kind`,
+recorded on each `trees[]` row as `kind` and `source`).
+
+- `reconstruct backupset --scope S` lists that part of the set; with
+  `--export DEST` it copies only that part (`Reconstruction::Transfer`),
+  digests the copy of that part, and writes the full record beside it:
+  every path outside the scope keeps the digest an earlier export to the
+  same DEST recorded, or is recorded undigested (`sha256: null`). Copies
+  made part by part therefore grow one record, and copying the same part
+  twice changes nothing.
+- `reconstruct check MANIFEST --scope S` re-digests only the trees the
+  scope takes; the rest are counted as "outside the scope, not
+  compared", never absent. An undigested tree inside the scope fails —
+  the record cannot prove it.
+- `reconstruct verify --against MANIFEST --scope S` compares only the
+  scope's sources (by slug, desk, or the class of their carried trees);
+  the library-wide census, the capability homes and the new-source list
+  belong to the whole holding and are not compared.
+
+A correct partial copy therefore reads correct, and a missing, short or
+changed file inside the scope still fails, with the file and byte delta
+stated.
+
+**How strict the arrival check is.** `reconstruct verify --against
+MANIFEST` compares every source of the record with this box. Carried
+trees and pinned downloads must match the reference's counts exactly. A
+re-synced source may drift — upstream moved since the stamp — but three
+things fail it whatever upstream did, each printed as one `FAIL` line
+naming the source and its numbers:
+
+- *loaded but not searchable* — the reference's canary passage misses
+  the full-text index here, and re-probing it with this box's OWN text
+  of the passage (or, when its urn is gone, this box's own deterministic
+  sample of the source) misses too. A canary found by its own text is
+  drift (the passage changed upstream), never a failure;
+- *a pinned download that differs at all* — a source whose adapter
+  declares a sha256 pin (`Reconstruction::Pins`: any constant named
+  `…SHA256` holding a digest) has the sha256 its fetch arm recorded in
+  each `.<arm>-fetch.json` state file written into its manifest row
+  (`pins:`); the receiver re-reads them, and a changed or missing digest
+  fails. The same pinned bytes parse to the same library, so a pinned
+  source's counts are held to exactness too;
+- *a shortfall past 2%* (`Verify::SHORT_LINE`) of the reference's
+  documents or passages — its held count, for a crawl source. 2.1% short
+  fails; 1.9% short passes with a `note` line saying so. Growth is never
+  a shortfall.
+
+**A live crawl is paused for its own copy.** A crawl running on the
+origin box during an export is paused for the length of its own
+source's copy (`Reconstruction::CrawlPause`, wired through the long-run
+control surface's own crawl stop and start): the crawl's stop flag ends
+it cleanly between requests, the copy waits until its runner's pid file
+is gone (a crawl that ends by loading what it fetched keeps its process
+for the load, which only reads the tree), the tree is copied, and the
+copy is checked EXACTLY against the paused tree — the two digests equal
+byte for byte, no tolerance for a moving target — before the crawl is
+started again, under the approval its live card named. That digest is
+the one the record carries. A tree that moved is refused and not
+recorded; a failed copy still resumes the crawl; a crawl that does not
+end within the wait (`CrawlPause::WAIT`) is not copied, and the message
+names the restart command. The other trees' copies never wait on it.
+
+**Long runs travel by their position, never by their process.** A long
+run's resumable position is what it has already written: a crawl's
+canonical tree (its held payloads and the paced-crawl engine's ledger,
+§19), an enrichment's own store (vectors, the lemma shelf, the reuse
+postings), so it travels in the copy and the run resumes on the other
+box from the point reached. What never travels live is the process.
+After every copy the export rewrites the COPY of `local/`
+(`Reconstruction::Carry`, through the gateways that own the files —
+never this box's own `local/`):
+
+- every run card recorded `running` or `stopping` arrives `stopped`, its
+  pid stripped, ended at its last heartbeat, its result line naming the
+  command that resumes it there (`RunCards#carry!`): `bin/nabu runs start
+  crawl SLUG` for a crawl, `runs start load SLUG` for a load, `runs start
+  KIND SCOPE` for an enrichment (which continues from what it wrote);
+- every approval entry still open is closed `carried`, pid stripped,
+  charged like a died run (`RunApprovals#carry_open_runs!`); the
+  approval's terms — kind, scope, limits, the owner's words — and every
+  earlier run's consumption travel unchanged, so the destination's
+  starts are held to what is left;
+- crawl pid files, stop flags and seen-position marks under
+  `local/trickle/` stay behind (`BackupSet::RUNNER_STATE_EXCLUDES`, and
+  removed from a copy assembled otherwise).
+
+Both rewrites are deterministic (no copy-time clock), so copying twice
+changes nothing. A scoped copy that does not take the whole instance
+still carries each copied crawl source's own state — its approvals of a
+crawl or load of it and its run cards (`Carry.state_files`) — so the
+crawl position (the ledger in the tree, the approval terms in `local/`)
+travels with every copy.
+
+**Either box continues a crawl; neither goes backwards.** There is no
+owning box per crawl: each box is a restore point for the other, and
+either may continue a crawl from the latest point reached. A crawl's
+position (`Ops::CrawlPositions`) is read offline from its lanes — held
+payloads, and *settled* ids (held plus every ledgered refusal: the ids
+it will never ask again, which only grows) — stamped with the newest
+slice time and the box that read it. Each box keeps the newest position
+it has seen per source in `local/trickle/<slug>.seen.json` (the
+gateway's one file, tmp + rename, raised and never lowered, never
+carried by a copy): a trickle's end records where it stopped
+(`Trickle::Runner`), and a crawl start (`Trickle::Control#start!`, so
+both `rake trickle:start` and `nabu runs start crawl`) refuses a tree
+whose settled count is below the mark — an older copy restored over a
+newer one — saying both positions. The export records each crawl tree's
+position as copied in the record's `crawls:` section, and `bin/nabu
+reconstruct positions [--against MANIFEST]` prints, per crawl source,
+the tree here, the newest seen here and the copy's position, with the
+verdict (restore the newer copy; or `--forget SLUG` to go back
+deliberately). The constraint the tooling cannot enforce is the one
+user behind both boxes: two boxes never crawl the same source at the
+same moment — stop it on one box before starting it on the other.
