@@ -342,7 +342,11 @@ module Nabu
            "drift (upstream moved), a crawl source is compared on its held count (a crawl loads only after " \
            "it ends), a module on its canonical tree, the manifest's own canaries are resolved by URN in the rebuilt " \
            "catalog and probed there, and a capability gap the reference itself shares is parity, not " \
-           "failure. `bin/nabu reconstruct plan` prints this book's order as a live card with measured time " \
+           "failure. A re-synced source still fails when it is loaded but not searchable, when a pinned " \
+           "download differs at all from the reference's recorded sha256, or when it comes back more than " \
+           "2% short of the reference's documents or passages (held, for a crawl); each failure is one " \
+           "plain line naming the source and its numbers, and a shortfall inside the line is stated as a " \
+           "note. `bin/nabu reconstruct plan` prints this book's order as a live card with measured time " \
            "estimates from the instance's own history, and `rake reconstruction:census` its per-class source " \
            "counts, attic list and `local/` inventory."]
         end

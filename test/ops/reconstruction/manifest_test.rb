@@ -99,6 +99,32 @@ class ReconstructionManifestTest < Minitest::Test
     assert_equal manifest, YAML.safe_load(text)
   end
 
+  # A pinned download's recorded digests ride its row: the receiver
+  # compares them with no tolerance.
+  def test_a_pinned_source_records_its_fetch_state_digests
+    pins = { ".zip-fetch.json" => "a" * 64 }
+    manifest = build(pins: ->(slug) { slug == "greek" ? pins : nil })
+
+    assert_equal pins, manifest["sources"]["greek"]["pins"]
+    refute manifest["sources"]["chinese"].key?("pins")
+    text = Manifest.render(manifest)
+    assert_match(/^    pins: \{"\.zip-fetch\.json": "a{64}"\}$/, text)
+    assert_equal manifest, YAML.safe_load(text)
+  end
+
+  def test_the_default_pin_reader_reads_a_pinned_adapters_tree
+    plant("canonical/greek/.zip-fetch.json", JSON.generate("sha256" => "b" * 64))
+    pinned = Class.new { const_set(:ZIP_SHA256, "c" * 64) }
+    Object.const_set(:ManifestPinnedTestAdapter, pinned) unless Object.const_defined?(:ManifestPinnedTestAdapter)
+    @registry = Nabu::SourceRegistry.new([Nabu::SourceRegistry::Entry.new(
+      slug: "greek", adapter_class_name: "ManifestPinnedTestAdapter", wired: true, sync_policy: "manual"
+    ), entry("chinese")])
+    manifest = build
+
+    assert_equal({ ".zip-fetch.json" => "b" * 64 }, manifest["sources"]["greek"]["pins"])
+    refute manifest["sources"]["chinese"].key?("pins"), "an unpinned adapter records no pins"
+  end
+
   # The export digests the COPY it wrote, not the live tree: whatever
   # changed under a live writer after its rsync, the manifest describes
   # the bytes that travel.

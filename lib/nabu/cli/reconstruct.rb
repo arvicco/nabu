@@ -96,11 +96,17 @@ module Nabu
 
       --against MANIFEST verifies against a reference box's manifest
       (schema 1) instead of the census: per-source counts (carried trees
-      must match exactly; resynced trees may drift; a crawl source compares
-      its held count, a module its canonical tree), the manifest's own
-      canaries resolved by urn, and the reference census. With --strict,
-      only failure-class findings exit 1 (carried mismatch, missing
-      source, failing canary, missing home) — never resynced drift.
+      and pinned downloads must match exactly; resynced trees may drift; a
+      crawl source compares its held count, a module its canonical tree),
+      the manifest's own canaries resolved by urn, and the reference
+      census. A resynced source still FAILS when it is loaded but not
+      searchable (its canary, re-probed with this box's own text, is not
+      found), when a pinned download differs at all (a recorded sha256
+      changed or missing), or when it comes back more than 2% short of the
+      reference's documents, passages or held count (1.9% short passes,
+      with a note). Each failure prints as one FAIL line naming the source
+      and its numbers. With --strict, only failure-class findings exit 1 —
+      never resynced drift.
     HELP
     option :strict, type: :boolean, default: false, desc: "exit 1 on any drift, miss or gap"
     option :against, type: :string, banner: "MANIFEST", desc: "verify against a reference box's manifest"

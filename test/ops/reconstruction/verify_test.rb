@@ -244,13 +244,15 @@ class ReconstructionVerifyTest < Minitest::Test
     assert_match(/greek\s+carried\s+documents 1 → 1 =, passages 5 → 2 MISMATCH -3/, Verify.render(result))
   end
 
+  # Growth since the stamp is upstream moving — drift, never a failure (a
+  # shortfall is judged by the 2% line, below).
   def test_resynced_drift_passes_strict_and_renders_the_delta
-    result = against(manifest("greek" => manifest_source("resynced", 3, 2, "urn:g:1:0"),
+    result = against(manifest("greek" => manifest_source("resynced", 1, 1, "urn:g:1:0"),
                               "chinese" => manifest_source("resynced", 1, 1, "urn:c:1:0")))
     assert_equal :drift, result.source_rows.first.status
     refute result.failed?(strict: true), "upstream moved since the stamp — expected, never a strict failure"
     card = Verify.render(result)
-    assert_match(/greek\s+resynced\s+documents 3 → 1 drift -2, passages 2 → 2 =/, card)
+    assert_match(/greek\s+resynced\s+documents 1 → 1 =, passages 1 → 2 drift \+1/, card)
     assert_match(/summary: 0 failure-class finding\(s\).*1 expected drift\(s\)/, card)
   end
 
@@ -284,14 +286,115 @@ class ReconstructionVerifyTest < Minitest::Test
     assert_match(/canary ABSENT \(carried — failure\): greek urn:g:gone/, Verify.render(result))
   end
 
-  def test_a_resynced_canary_miss_is_reported_drift_not_failure
+  # A resynced canary whose reference phrase misses is re-probed with the
+  # passage's OWN text here: found, the text changed upstream (drift);
+  # not found, the source is loaded but not searchable (failure).
+  def test_a_resynced_canary_whose_text_moved_upstream_is_drift
     result = against(manifest("chinese" => manifest_source("resynced", 1, 1, "urn:c:1:0",
                                                            phrase: phrase_of("urn:g:1:0"))))
-    assert_equal :miss, result.canaries.first.status
+    assert_equal :moved, result.canaries.first.status
     refute result.failed?(strict: true)
     card = Verify.render(result)
-    assert_match(/canary MISS \(resynced — drift\): chinese urn:c:1:0/, card)
+    assert_match(/canary MOVED \(resynced — drift\): chinese urn:c:1:0/, card)
     assert_match(/summary: 0 failure-class finding\(s\).*1 expected drift\(s\)/, card)
+  end
+
+  def unindex(urn)
+    @fulltext[:passages_fts].where(Sequel.lit("rowid") => @catalog[:passages].where(urn: urn).get(:id)).delete
+  end
+
+  def test_a_resynced_source_loaded_but_not_searchable_fails
+    unindex("urn:c:1:0")
+    result = against(manifest("chinese" => manifest_source("resynced", 1, 1, "urn:c:1:0")))
+
+    assert_equal :miss, result.canaries.first.status
+    assert result.failed?(strict: true), "loaded but not searchable fails whatever the transport"
+    card = Verify.render(result)
+    assert_match(/FAIL chinese: loaded but not searchable — the catalog holds its passages \(canary urn:c:1:0\), /,
+                 card)
+  end
+
+  def test_a_resynced_canary_urn_gone_upstream_falls_back_to_this_boxs_own_sample
+    gone = manifest_source("resynced", 1, 1).merge("canary" => { "urn" => "urn:c:gone", "phrase" => "\"x\"" })
+
+    moved = against(manifest("chinese" => gone))
+    assert_equal :absent, moved.canaries.first.status
+    refute moved.failed?(strict: true), "the urn moved upstream, but the source is searchable"
+
+    unindex("urn:c:1:0")
+    unsearchable = against(manifest("chinese" => gone))
+    assert_equal :miss, unsearchable.canaries.first.status
+    assert unsearchable.failed?(strict: true)
+  end
+
+  # --- how strict the check of re-synced sources is ------------------------
+
+  def set_counts(slug, documents:, passages:)
+    id = @catalog[:sources].where(slug: slug).get(:id)
+    @catalog[Nabu::Store::SourceStats::TABLE].where(source_id: id)
+                                             .update(live_documents: documents, live_passages: passages)
+  end
+
+  def test_a_resynced_source_within_the_two_percent_line_passes_with_a_stated_note
+    set_counts("greek", documents: 981, passages: 2000)
+    result = against(manifest("greek" => manifest_source("resynced", 1000, 2000, "urn:g:1:0")))
+
+    row = result.source_rows.first
+    assert_equal :drift, row.status
+    refute result.failed?(strict: true)
+    assert_match(/note greek: 1\.9% short of the reference — documents 981 of 1,000 \(19 fewer\); within the 2% line/,
+                 Verify.render(result))
+  end
+
+  def test_a_resynced_source_past_the_two_percent_line_fails_in_plain_words
+    set_counts("greek", documents: 979, passages: 2000)
+    result = against(manifest("greek" => manifest_source("resynced", 1000, 2000, "urn:g:1:0")))
+
+    assert_equal :short, result.source_rows.first.status
+    assert result.failed?(strict: true)
+    assert_match(/FAIL greek: 2\.1% short of the reference — documents 979 of 1,000 \(21 fewer\); the line is 2%/,
+                 Verify.render(result))
+  end
+
+  def test_the_line_reads_passages_too_and_growth_is_never_short
+    set_counts("greek", documents: 1000, passages: 1900)
+    assert_equal :short, against(manifest("greek" => manifest_source("resynced", 1000, 2000))).source_rows.first.status
+
+    set_counts("greek", documents: 1500, passages: 2500)
+    assert_equal :drift, against(manifest("greek" => manifest_source("resynced", 1000, 2000))).source_rows.first.status
+  end
+
+  def pinned_row(documents, passages, sha)
+    manifest_source("resynced", documents, passages, "urn:g:1:0").merge("pins" => { ".zip-fetch.json" => sha })
+  end
+
+  def against_pins(manifest_hash, pins)
+    Verify.new(registry: @registry, catalog: @catalog, fulltext: @fulltext, census_path: nil,
+               capabilities: { "capabilities" => {}, "layers" => {} }, tools: {}, homes: nil,
+               against: manifest_hash, pins: ->(_slug) { pins }).run
+  end
+
+  def test_a_pinned_download_must_match_its_sha_exactly
+    same = against_pins(manifest("greek" => pinned_row(1, 2, "a" * 64)), { ".zip-fetch.json" => "a" * 64 })
+    assert_equal :exact, same.source_rows.first.status
+
+    other = against_pins(manifest("greek" => pinned_row(1, 2, "a" * 64)), { ".zip-fetch.json" => "b" * 64 })
+    assert_equal :pin_mismatch, other.source_rows.first.status
+    assert other.failed?(strict: true)
+    assert_match(/FAIL greek: pinned download differs — \.zip-fetch\.json sha256 a{12} on the reference, b{12} here/,
+                 Verify.render(other))
+
+    gone = against_pins(manifest("greek" => pinned_row(1, 2, "a" * 64)), {})
+    assert_equal :pin_mismatch, gone.source_rows.first.status
+    assert_match(/\.zip-fetch\.json sha256 aaaaaaaaaaaa on the reference, absent here/, Verify.render(gone))
+  end
+
+  def test_a_pinned_source_takes_no_count_tolerance
+    set_counts("greek", documents: 999, passages: 2000)
+    result = against_pins(manifest("greek" => pinned_row(1000, 2000, "a" * 64)), { ".zip-fetch.json" => "a" * 64 })
+
+    assert_equal :mismatch, result.source_rows.first.status, "the same pinned bytes parse to the same counts"
+    assert result.failed?(strict: true)
   end
 
   def test_missing_sources_fail_and_new_sources_inform

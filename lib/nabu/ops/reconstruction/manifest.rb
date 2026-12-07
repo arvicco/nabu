@@ -7,6 +7,7 @@ require "json"
 require "pathname"
 require "yaml"
 require_relative "verify"
+require_relative "pins"
 require_relative "../site_data"
 require_relative "../../store/source_stats"
 
@@ -28,12 +29,13 @@ module Nabu
       #       documents: N
       #       passages: N
       #       held: N                      # only on a crawl source's row
+      #       pins: {"<state file>": "<sha256>"}  # only on a pinned download's row
       #       canary: {urn: "...", phrase: "\"w1 w2 w3 w4\""}
       #   trees:
       #     - {path: "local", bytes: N, files: N, sha256: "<hex>"}
       #
-      # The format is frozen at schema 1; kind and held are optional keys a
-      # schema-1 reader that predates them simply ignores. The parsed YAML
+      # The format is frozen at schema 1; kind, held and pins are optional
+      # keys a schema-1 reader that predates them simply ignores. The parsed YAML
       # hash IS the interface: consumers read it with Manifest.load (a plain
       # YAML.safe_load_file) and index the string keys above — there is no
       # wrapper object to keep in step. Census and per-source counts read
@@ -69,8 +71,10 @@ module Nabu
 
         # held_count: slug → held count of a crawl source's tree, nil for
         # anything else (default Verify.held_count over canonical_dir).
+        # pins: slug → a pinned download's fetch-state digests, nil for
+        # anything else (default Pins.for over canonical_dir).
         def initialize(registry:, catalog:, entry_paths:, root:, canonical_dir:, commit:, as_of:, trees: true,
-                       absent_layers: [], digest_root: nil, held_count: nil)
+                       absent_layers: [], digest_root: nil, held_count: nil, pins: nil)
           @registry = registry
           @catalog = catalog
           @entry_paths = entry_paths.map { |path| File.expand_path(path) }
@@ -82,6 +86,7 @@ module Nabu
           @trees = trees
           @absent_layers = absent_layers
           @held_count = held_count || ->(slug) { Verify.held_count(@registry[slug], canonical_dir: @canonical_dir) }
+          @pins = pins || ->(slug) { Pins.for(@registry[slug], canonical_dir: @canonical_dir) }
         end
 
         def build
@@ -113,6 +118,7 @@ module Nabu
             lines << "    documents: #{scalar(row['documents'])}"
             lines << "    passages: #{scalar(row['passages'])}"
             lines << "    held: #{scalar(row['held'])}" if row.key?("held")
+            lines << "    pins: #{quoted_flow(row['pins'])}" if row.key?("pins")
             lines << "    canary: #{row['canary'] ? flow(row['canary']) : 'null'}"
           end
           trees = manifest["trees"] || []
@@ -201,6 +207,13 @@ module Nabu
         end
         private_class_method :flow
 
+        # A flow map whose keys are quoted too (file names such as
+        # ".zip-fetch.json" are not bare-safe YAML keys).
+        def self.quoted_flow(hash)
+          "{#{hash.map { |name, value| "#{JSON.generate(name.to_s)}: #{scalar(value)}" }.join(', ')}}"
+        end
+        private_class_method :quoted_flow
+
         def self.scalar(value)
           case value
           when nil then "null"
@@ -245,6 +258,8 @@ module Nabu
           row["passages"] = counts[:live_passages]
           held = @held_count.call(slug)
           row["held"] = held unless held.nil?
+          pins = @pins.call(slug)
+          row["pins"] = pins.sort.to_h if pins && !pins.empty?
           row.merge("canary" => canary(id))
         end
 

@@ -3610,3 +3610,37 @@ message:
   writer (a sync, a detached load) never refuses them — catalog writers
   queue on the write window, which is how a detached load's own deferred
   refresh runs beside its card.
+
+## 21. Box transfer — the whole library or part of it
+
+The reconstruction tooling (`lib/nabu/ops/reconstruction/`, the
+`nabu reconstruct` commands, the Reconstruction Book in
+`docs/reconstruction.md`) moves the library to a second box: the
+backup set (what is expensive or impossible to re-acquire) travels as
+bytes, the rest re-syncs from upstream, and one private reference
+manifest records what the origin box held so the receiver can prove it
+arrived.
+
+**How strict the arrival check is.** `reconstruct verify --against
+MANIFEST` compares every source of the record with this box. Carried
+trees and pinned downloads must match the reference's counts exactly. A
+re-synced source may drift — upstream moved since the stamp — but three
+things fail it whatever upstream did, each printed as one `FAIL` line
+naming the source and its numbers:
+
+- *loaded but not searchable* — the reference's canary passage misses
+  the full-text index here, and re-probing it with this box's OWN text
+  of the passage (or, when its urn is gone, this box's own deterministic
+  sample of the source) misses too. A canary found by its own text is
+  drift (the passage changed upstream), never a failure;
+- *a pinned download that differs at all* — a source whose adapter
+  declares a sha256 pin (`Reconstruction::Pins`: any constant named
+  `…SHA256` holding a digest) has the sha256 its fetch arm recorded in
+  each `.<arm>-fetch.json` state file written into its manifest row
+  (`pins:`); the receiver re-reads them, and a changed or missing digest
+  fails. The same pinned bytes parse to the same library, so a pinned
+  source's counts are held to exactness too;
+- *a shortfall past 2%* (`Verify::SHORT_LINE`) of the reference's
+  documents or passages — its held count, for a crawl source. 2.1% short
+  fails; 1.9% short passes with a `note` line saying so. Growth is never
+  a shortfall.
