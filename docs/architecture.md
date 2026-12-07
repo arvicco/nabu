@@ -3674,3 +3674,56 @@ naming the source and its numbers:
   documents or passages — its held count, for a crawl source. 2.1% short
   fails; 1.9% short passes with a `note` line saying so. Growth is never
   a shortfall.
+
+**Long runs travel by their position, never by their process.** A long
+run's resumable position is what it has already written: a crawl's
+canonical tree (its held payloads and the paced-crawl engine's ledger,
+§19), an enrichment's own store (vectors, the lemma shelf, the reuse
+postings), so it travels in the copy and the run resumes on the other
+box from the point reached. What never travels live is the process.
+After every copy the export rewrites the COPY of `local/`
+(`Reconstruction::Carry`, through the gateways that own the files —
+never this box's own `local/`):
+
+- every run card recorded `running` or `stopping` arrives `stopped`, its
+  pid stripped, ended at its last heartbeat, its result line naming the
+  command that resumes it there (`RunCards#carry!`): `bin/nabu runs start
+  crawl SLUG` for a crawl, `runs start load SLUG` for a load, `runs start
+  KIND SCOPE` for an enrichment (which continues from what it wrote);
+- every approval entry still open is closed `carried`, pid stripped,
+  charged like a died run (`RunApprovals#carry_open_runs!`); the
+  approval's terms — kind, scope, limits, the owner's words — and every
+  earlier run's consumption travel unchanged, so the destination's
+  starts are held to what is left;
+- crawl pid files, stop flags and seen-position marks under
+  `local/trickle/` stay behind (`BackupSet::RUNNER_STATE_EXCLUDES`, and
+  removed from a copy assembled otherwise).
+
+Both rewrites are deterministic (no copy-time clock), so copying twice
+changes nothing. A scoped copy that does not take the whole instance
+still carries each copied crawl source's own state — its approvals of a
+crawl or load of it and its run cards (`Carry.state_files`) — so the
+crawl position (the ledger in the tree, the approval terms in `local/`)
+travels with every copy.
+
+**Either box continues a crawl; neither goes backwards.** There is no
+owning box per crawl: each box is a restore point for the other, and
+either may continue a crawl from the latest point reached. A crawl's
+position (`Ops::CrawlPositions`) is read offline from its lanes — held
+payloads, and *settled* ids (held plus every ledgered refusal: the ids
+it will never ask again, which only grows) — stamped with the newest
+slice time and the box that read it. Each box keeps the newest position
+it has seen per source in `local/trickle/<slug>.seen.json` (the
+gateway's one file, tmp + rename, raised and never lowered, never
+carried by a copy): a trickle's end records where it stopped
+(`Trickle::Runner`), and a crawl start (`Trickle::Control#start!`, so
+both `rake trickle:start` and `nabu runs start crawl`) refuses a tree
+whose settled count is below the mark — an older copy restored over a
+newer one — saying both positions. The export records each crawl tree's
+position as copied in the record's `crawls:` section, and `bin/nabu
+reconstruct positions [--against MANIFEST]` prints, per crawl source,
+the tree here, the newest seen here and the copy's position, with the
+verdict (restore the newer copy; or `--forget SLUG` to go back
+deliberately). The constraint the tooling cannot enforce is the one
+user behind both boxes: two boxes never crawl the same source at the
+same moment — stop it on one box before starting it on the other.

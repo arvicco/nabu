@@ -13,6 +13,7 @@ require_relative "run_cards"
 require_relative "run_admission"
 require_relative "run_approvals"
 require_relative "detached_spawn"
+require_relative "crawl_positions"
 
 module Nabu
   module Ops
@@ -163,7 +164,8 @@ module Nabu
         # The card's one warning line goes to stderr — appended to the log.
         card = RunCards::Recorder.new(cards: cards, warn: ->(line) { warn("#{Time.now.utc.iso8601} #{line}") })
         runner = Runner.new(slug: slug, engines: engines, paths: paths, card: card, approval_id: approval_id,
-                            guard_factory: approval_id && guard_factory(config, approval_id))
+                            guard_factory: approval_id && guard_factory(config, approval_id),
+                            positions: CrawlPositions.new(dir: paths.dir))
         %w[TERM INT].each { |signal| trap(signal) { runner.request_stop! } }
         summary = FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) { runner.run! }
         follow_up(config, cards, entry, approval_id, summary)
@@ -218,11 +220,14 @@ module Nabu
         # raises RunApprovals::Refused when the approval admits no run) —
         # asked with every stop check, so a reached limit stops the crawl
         # the way a stop request does, between requests.
+        # +positions+: the box's crawl-position marks (Ops::CrawlPositions)
+        # — the run's end records where it stopped (nil = not recorded).
         def initialize(slug:, engines:, paths:, pid: Process.pid, now: NOW, clock: MONOTONIC, sleeper: SLEEP,
-                       card: nil, approval_id: nil, guard_factory: nil)
+                       card: nil, approval_id: nil, guard_factory: nil, positions: nil)
           Trickle.check_lanes!(slug, engines)
           @slug = slug
           @paths = paths
+          @positions = positions
           @pid = pid
           @card = card
           @approval_id = approval_id
@@ -422,6 +427,7 @@ module Nabu
 
         def finish!(reason, started)
           refresh_state!
+          record_position!
           held = @state.values.sum(&:first)
           remaining = @state.values.sum(&:last)
           added = @state.sum { |lane, (lane_held, _)| lane_held - @start_held.to_h.fetch(lane, lane_held) }
@@ -466,6 +472,15 @@ module Nabu
           end
         end
 
+        # Where the crawl stopped, as this box's newest seen position — so a
+        # later start refuses a copy from an earlier point. Never fails the
+        # run's end.
+        def record_position!
+          @positions&.record!(CrawlPositions.read(@slug, @engines))
+        rescue SystemCallError, IOError, JSON::GeneratorError => e
+          line("POSITION #{@slug}: not recorded (#{e.class}: #{e.message})")
+        end
+
         def cleanup!
           File.delete(@paths.pid) if Trickle.read_pid(@paths.pid) == @pid
           FileUtils.rm_f(@paths.stop)
@@ -482,13 +497,16 @@ module Nabu
         HELD_RE = /held (\d+), remaining (\d+)/
 
         # +cards+: the run-card reader (RunCards) whose live cards the
-        # overlap table judges at start; nil = none to judge.
+        # overlap table judges at start; nil = none to judge. +positions+:
+        # the box's crawl-position marks (Ops::CrawlPositions) — a start
+        # from a position older than one this box has seen is refused.
         def initialize(paths:, canonical_dir:, alive: ProcessProbe.method(:alive?),
                        spawner: Trickle.method(:spawn_runner), out: $stdout, sleeper: ->(seconds) { sleep(seconds) },
-                       cards: nil)
+                       cards: nil, positions: nil)
           @paths = paths
           @canonical_dir = canonical_dir
           @cards = cards
+          @positions = positions
           @alive = alive
           @spawner = spawner
           @out = out
@@ -518,6 +536,7 @@ module Nabu
 
           probe_fetch_lock!
           admit!
+          admit_position!(engines)
           FileUtils.mkdir_p(@paths.dir)
           FileUtils.rm_f(@paths.stop)
           extra = approval ? { approval: approval } : {}
@@ -682,6 +701,14 @@ module Nabu
 
           verdict = RunAdmission.decide(kind: "crawl", scope: @paths.slug, live: @cards.live)
           raise Refused, "the overlap table refuses: #{verdict.reason}" unless verdict.admit?
+        end
+
+        # The crawl resumes only from the newest position this box has
+        # seen (a restored older copy is refused, said in plain words).
+        def admit_position!(engines)
+          @positions&.admit!(CrawlPositions.read(@paths.slug, engines))
+        rescue CrawlPositions::Refused => e
+          raise Refused, e.message
         end
 
         def probe_fetch_lock!

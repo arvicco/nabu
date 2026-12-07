@@ -655,4 +655,49 @@ class TrickleTest < Minitest::Test
     ctl.start!(engines: { "books" => engine(universe: %w[a]) }, settle: 0, approval: "20261129-crawl-alpha")
     assert_equal "20261129-crawl-alpha", spawned.first[:approval]
   end
+
+  # -- crawl positions across boxes ---------------------------------------------
+
+  def positions = Nabu::Ops::CrawlPositions.new(dir: @paths.dir)
+
+  # The fake runner (pid 777) lives once spawned; nothing else does.
+  def positioned_control
+    @spawned = []
+    T::Control.new(paths: @paths, canonical_dir: File.join(@tmp, "canonical"),
+                   alive: ->(pid) { pid == 777 && !@spawned.empty? },
+                   spawner: lambda { |slug:, log:|
+                     @spawned << [slug, log]
+                     777
+                   }, out: StringIO.new, sleeper: ->(_) {}, positions: positions)
+  end
+
+  def test_the_runner_records_where_it_stopped_as_this_boxs_newest_position
+    T::Runner.new(slug: "alpha", engines: { "books" => engine(universe: %w[a b c d]) }, paths: @paths, pid: 4242,
+                  positions: positions).run!
+
+    mark = positions.seen("alpha")
+    assert_equal [4, 4], [mark.held, mark.settled]
+  end
+
+  def test_a_start_from_a_position_older_than_one_this_box_has_seen_is_refused
+    T::Runner.new(slug: "alpha", engines: { "books" => engine(universe: %w[a b c d]) }, paths: @paths, pid: 4242,
+                  positions: positions).run!
+    # An older copy restored over the tree: two payloads, not four.
+    @held.delete("c")
+    @held.delete("d")
+
+    error = assert_raises(T::Refused) do
+      positioned_control.start!(engines: { "books" => engine(universe: %w[a b c d e]) }, settle: 0)
+    end
+    assert_match(/alpha: the crawl position here \(held 2, settled 2.*\) is OLDER than one this box has /,
+                 error.message)
+    assert_match(/already seen \(held 4, settled 4/, error.message)
+    assert_empty @spawned, "nothing was started"
+
+    @held["c"] = true
+    @held["d"] = true
+    @held["e"] = true
+    assert_equal 777, positioned_control.start!(engines: { "books" => engine(universe: %w[a b c d e f]) }, settle: 0)
+    assert_equal 5, positions.seen("alpha").held, "a newer copy starts, and its position becomes the mark"
+  end
 end

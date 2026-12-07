@@ -32,7 +32,8 @@ class ReconstructionBookTest < Minitest::Test
     "## 4 · Derivation",
     "## 5 · Enrichments",
     "## 6 · Verification",
-    "## 7 · The combined path"
+    "## 7 · The combined path",
+    "## 8 · Moving one source to the other box"
   ].freeze
 
   def registry

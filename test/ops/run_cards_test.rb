@@ -342,4 +342,24 @@ class RunCardsTest < Minitest::Test
     assert_empty cards.all
     assert_empty cards.unreadable, "the marker is not a card file"
   end
+
+  # A copy of local/ taken mid-run: on the destination the card is no
+  # process — it arrives stopped, pid stripped, resumable by its line.
+  def test_a_carried_running_card_arrives_stopped_without_its_pid
+    @alive[42] = true
+    id = cards.start!(kind: "crawl", scope: "e-rara", pid: 42, started_by: "owner", heartbeat_every: 120)
+    later = cards(now: @now + 600)
+    later.beat!(id)
+
+    assert later.carry!(id, result: "carried — resume there: bin/nabu runs start crawl e-rara")
+    card = cards(now: @now + 9_999).find(id)
+    assert_equal %w[stopped stopped], [card.state, card.recorded_state]
+    assert_nil card.pid
+    assert_equal @now + 600, card.finished_at, "ended at its last sign of life, not the copy's clock"
+    assert_match(%r{resume there: bin/nabu runs start crawl e-rara}, card.result)
+
+    bytes = File.read(card.path)
+    refute later.carry!(id, result: "again"), "a card no longer running is left as it is"
+    assert_equal bytes, File.read(card.path)
+  end
 end

@@ -32,6 +32,8 @@ module Nabu
       #       held: N                      # only on a crawl source's row
       #       pins: {"<state file>": "<sha256>"}  # only on a pinned download's row
       #       canary: {urn: "...", phrase: "\"w1 w2 w3 w4\""}
+      #   crawls:                          # an export's record only
+      #     <slug>: {held: N, settled: N, at: "<last slice>", box: "<host>"}
       #   trees:
       #     - {path: "local", bytes: N, files: N, sha256: "<hex>"}
       #
@@ -87,9 +89,14 @@ module Nabu
         # earlier record at the export's destination) or is recorded
         # undigested — the record stays the one full truth. digests: rel
         # path → a digest already taken of the copy (reused, not re-read).
+        # positions: slug → the crawl position (Ops::CrawlPositions::
+        # Position) of a crawl tree as copied — given, the record carries a
+        # crawls: section, the "which copy is newest" a receiving box reads
+        # (`reconstruct positions --against`).
         def initialize(registry:, catalog:, root:, canonical_dir:, commit:, as_of:, entry_paths: nil, entries: nil,
                        trees: true, absent_layers: [], digest_root: nil, held_count: nil, pins: nil,
-                       digest_scope: nil, previous_trees: [], digests: {})
+                       digest_scope: nil, previous_trees: [], digests: {}, positions: nil)
+          @positions = positions
           @registry = registry
           @catalog = catalog
           @entries = entries || Array(entry_paths).map { |path| TreeEntry.new(path: path, kind: nil, slug: nil) }
@@ -109,16 +116,17 @@ module Nabu
         end
 
         def build
-          {
+          record = {
             "schema" => SCHEMA,
             "reference" => { "commit" => @commit, "as_of" => @as_of },
             "census" => census,
             # The reference's own gaps, so the receiving verify can tell a
             # shared gap (parity) from one the reconstruction introduced.
             "capability_homes" => { "absent" => @absent_layers.sort },
-            "sources" => Verify.reference_slugs(@registry).to_h { |slug| [slug, source_row(slug)] },
-            "trees" => @trees ? trees : []
+            "sources" => Verify.reference_slugs(@registry).to_h { |slug| [slug, source_row(slug)] }
           }
+          record["crawls"] = crawls if @positions
+          record.merge("trees" => @trees ? trees : [])
         end
 
         # The frozen YAML text (flow-style leaves, as the format above).
@@ -139,6 +147,11 @@ module Nabu
             lines << "    held: #{scalar(row['held'])}" if row.key?("held")
             lines << "    pins: #{quoted_flow(row['pins'])}" if row.key?("pins")
             lines << "    canary: #{row['canary'] ? flow(row['canary']) : 'null'}"
+          end
+          if manifest.key?("crawls")
+            crawls = manifest["crawls"] || {}
+            lines << (crawls.empty? ? "crawls: {}" : "crawls:")
+            crawls.each { |slug, position| lines << "  #{key(slug)}: #{flow(position)}" }
           end
           trees = manifest["trees"] || []
           lines << (trees.empty? ? "trees: []" : "trees:")
@@ -320,6 +333,16 @@ module Nabu
         end
 
         def carried?(slug) = @entry_paths.include?(File.join(@canonical_dir, slug))
+
+        # { slug => {held, settled, at, box} } for every crawl tree of the
+        # set whose position can be read (the copy's, under digest_root).
+        def crawls
+          slugs = @entries.select { |entry| entry.kind == "crawls" }.filter_map(&:slug).uniq.sort
+          slugs.filter_map do |slug|
+            position = @positions.call(slug)
+            [slug, position.to_h.except("slug")] if position
+          end.to_h
+        end
 
         def canary(source_id)
           sample = source_id && Verify.sample_passage(@catalog, source_id)

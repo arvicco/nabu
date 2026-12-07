@@ -2,6 +2,7 @@
 
 require "fileutils"
 require_relative "backup_set"
+require_relative "carry"
 require_relative "manifest"
 
 module Nabu
@@ -25,25 +26,37 @@ module Nabu
         # (digest_root:, digest_scope:, previous_trees:, digests:) → the
         # record's hash — the caller's Manifest.new(...).build, so the
         # census, sources and canaries come from the live catalog.
-        def initialize(result:, root:, dest:, manifest:, out: $stdout)
+        # crawl_state: slug → the files of that crawl source's state under
+        # local/ (Carry.state_files) — copied beside its tree when the
+        # scope does not take the whole instance, so the crawl position
+        # (ledger in the tree, approval terms in local/) travels with
+        # EVERY copy. scrub: strips runner state from the copy of local/
+        # (Carry.scrub!).
+        def initialize(result:, root:, dest:, manifest:, out: $stdout, crawl_state: nil,
+                       scrub: Carry.method(:scrub!))
           @result = result
           @root = root
           @dest = dest
           @manifest = manifest
           @out = out
+          @crawl_state = crawl_state
+          @scrub = scrub
           @digests = {}
         end
 
         def manifest_path = File.join(@dest, MANIFEST_FILE)
 
-        # Copy, then record; returns the written record's hash.
+        # Copy, scrub the copy's runner state, then record; returns the
+        # written record's hash.
         def run!
           previous = previous_trees
-          BackupSet.export(@result, root: @root, dest: @dest, around: method(:copy_entry)) do |rel, bytes|
+          set = with_crawl_state(@result)
+          BackupSet.export(set, root: @root, dest: @dest, around: method(:copy_entry)) do |rel, bytes|
             sized = bytes ? " (#{BackupSet.human(bytes)})" : ""
             @out.puts("  exporting #{rel}#{sized}")
           end
-          @out.puts("exported #{@result.entries.size} path(s) to #{@dest}; digesting into the record " \
+          scrub_copy
+          @out.puts("exported #{set.entries.size} path(s) to #{@dest}; digesting into the record " \
                     "(reads every carried byte)…")
           record = @manifest.call(digest_root: @dest, digest_scope: @result.scope, previous_trees: previous,
                                   digests: @digests)
@@ -52,6 +65,34 @@ module Nabu
         end
 
         private
+
+        # A scoped copy that leaves the instance behind still carries each
+        # copied crawl source's own state files (crawl_state entries: copied,
+        # never part of the record's trees — local/ as a whole is).
+        def with_crawl_state(result)
+          return result if @crawl_state.nil? || result.scope.nil? || result.scope.classes.include?("instance")
+
+          slugs = result.entries.select { |entry| entry.kind == "crawls" }.map(&:slug).uniq
+          extra = slugs.flat_map do |slug|
+            @crawl_state.call(slug).map do |path|
+              BackupSet::Entry.new(path: path, reason: "the crawl state of #{slug}", bytes: nil,
+                                   kind: "crawl_state", slug: slug)
+            end
+          end
+          result.with(entries: result.entries + extra)
+        end
+
+        def scrub_copy
+          local = File.join(@dest, "local")
+          return unless Dir.exist?(local)
+
+          done = @scrub.call(local_dir: local)
+          return if done.values.all?(&:empty?)
+
+          @out.puts("runner state stripped from the copy: #{done[:cards].size} run card(s) carried as " \
+                    "stopped-resumable, #{done[:approvals].size} approval(s) with open runs closed, " \
+                    "#{done[:removed].size} pid/stop/seen file(s) removed")
+        end
 
         def copy_entry(_entry, _rel, copy) = copy.call
 

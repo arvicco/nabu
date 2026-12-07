@@ -98,6 +98,7 @@ module Nabu
         def render
           parts = [GENERATED_NOTE, "", "# Reconstruction Book", "", *intro, "", *prerequisites, "", *sisters, "",
                    *sources, "", *derivation, "", *enrichments, "", *verification, "", *combined_path, "",
+                   *partial_transfer, "",
                    "Instance-specific steps (credentials, correspondence with sources) live outside the public " \
                    "tree."]
           "#{parts.join("\n")}\n"
@@ -315,9 +316,10 @@ module Nabu
            "reference manifest beside it — the private file carrying the reference's census, per-source " \
            "counts (a crawl source's held count beside its loaded ones), canaries, and a sha256 content " \
            "digest of every tree as copied (`bin/nabu reconstruct manifest` prints it on its own). Runner " \
-           "state does not travel live: the export leaves crawl pid files and stop flags behind, and the " \
-           "run cards still marked running and the run approvals that ride in `local/` describe processes " \
-           "on the reference box, never runs on the receiver.", "",
+           "state does not travel live: the export leaves crawl pid files and stop flags behind, rewrites " \
+           "the copy's run cards still marked running as stopped (each naming the command that resumes it " \
+           "on the receiver) and closes the open runs of the copy's approvals; a long run resumes there from what " \
+           "it already wrote — a crawl from the position its tree and ledger carry.", "",
            "Part of the set travels the same way: `--scope` (source slugs, desks, or the path classes " \
            "`instance`, `vectors`, `crawls`, `manual`, `huge`, `attics`) narrows the card and the copy, and " \
            "the manifest beside the copy stays one full record of the whole set — the part just copied is " \
@@ -330,6 +332,43 @@ module Nabu
            "then restore the `.attic/` subtrees, each after its source's first sync (a git source's first " \
            "fetch clones into an empty directory, and a restored attic alone makes it non-empty), then the " \
            "rebuild (section 4), then `bin/nabu reconstruct verify --against` the same manifest."]
+        end
+
+        # The operator's commands for moving one source (and its crawl) to
+        # the other box: static text, the commands exact.
+        def partial_transfer
+          ["## 8 · Moving one source to the other box", "",
+           "Two boxes run by one owner may each hold the library, or part of it; each is a restore point for " \
+           "the other, and either may continue a paced crawl from the latest point reached. The one rule the " \
+           "tools cannot enforce across boxes: never crawl the same source on both boxes at the same moment.",
+           "", "To move SLUG's crawl to the other box — stop it here, copy it, check it there, continue it " \
+               "there (DEST is the transport drive):", "",
+           "```",
+           "# on this box",
+           "bundle exec rake \"trickle:stop[SLUG]\"",
+           "bin/nabu reconstruct backupset --scope SLUG --export DEST",
+           "",
+           "# on the other box, in its checkout",
+           "bin/nabu reconstruct check DEST/reconstruction-manifest.yml --root DEST --scope SLUG",
+           "rsync -a DEST/canonical/SLUG/ canonical/SLUG/",
+           "rsync -a DEST/local/config/run_approvals/ local/config/run_approvals/",
+           "rsync -a DEST/local/runs/ local/runs/",
+           "bin/nabu reconstruct check DEST/reconstruction-manifest.yml --scope SLUG",
+           "bin/nabu reconstruct positions --against DEST/reconstruction-manifest.yml",
+           "bin/nabu enable SLUG",
+           "bin/nabu runs start crawl SLUG",
+           "```", "",
+           "The copy carries the crawl's position in its tree (the held payloads and the crawl ledger) and, " \
+           "beside it, the source's approvals and run cards with their processes stripped: a card that was " \
+           "running arrives stopped, naming the command that resumes it, and an approval's open run arrives " \
+           "closed, its terms and what earlier runs consumed unchanged. The crawl continues from the copied " \
+           "position, never from the start. Each box remembers the newest position it has seen of each " \
+           "crawl, and a crawl start refuses a tree older than that — a copy from an earlier point restored " \
+           "over a newer one; `bin/nabu reconstruct positions` shows the tree here, the newest seen here and " \
+           "the copy's position, and `--forget SLUG` is the deliberate step back.", "",
+           "After the receiving box loads the source (`bin/nabu runs start load SLUG`, or its rebuild), " \
+           "`bin/nabu reconstruct verify --against DEST/reconstruction-manifest.yml --scope SLUG --strict` " \
+           "compares that source alone with the reference."]
         end
 
         def verification

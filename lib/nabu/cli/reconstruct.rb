@@ -8,6 +8,9 @@ require_relative "../ops/reconstruction/backup_set"
 require_relative "../ops/reconstruction/manifest"
 require_relative "../ops/reconstruction/scope"
 require_relative "../ops/reconstruction/transfer"
+require_relative "../ops/reconstruction/positions"
+require_relative "../ops/crawl_positions"
+require_relative "../ops/trickle"
 
 # Nabu::CLI — the `nabu reconstruct` subcommand family (ReconstructCLI).
 # Carved out of lib/nabu/cli.rb, the registry that loads it.
@@ -222,7 +225,55 @@ module Nabu
       raise Thor::Error, "reconstruct check: #{bad} tree(s) mismatched, absent or undigested (above)" if bad.positive?
     end
 
+    desc "positions", "Which copy of each crawl is newest: the tree here, the newest seen here, a copy's record"
+    long_desc <<~HELP, wrap: false
+      Per paced-crawl source: the crawl position of the tree on THIS box
+      (held payloads and settled ids — held plus every ledgered refusal —
+      read offline from its ledgers), the newest position this box has
+      seen (a crawl start refuses anything older), and, with --against
+      MANIFEST, the position a copy's record carries — so either box can
+      tell whether to restore the other's copy before continuing a crawl.
+      Read-only, except --forget SLUG: drop this box's mark for SLUG, the
+      deliberate step back to an older copy.
+
+      Two boxes never crawl the same source at the same moment: stop it on
+      one box before starting it on the other (the tooling cannot see the
+      other box).
+    HELP
+    option :against, type: :string, banner: "MANIFEST", desc: "compare with a copy's reference record"
+    option :forget, type: :string, banner: "SLUG", desc: "drop this box's newest-seen mark for SLUG"
+    def positions
+      config = Nabu::Config.load
+      registry = Nabu::SourceRegistry.load(config.sources_path)
+      marks = Nabu::Ops::CrawlPositions.new(dir: File.join(config.local_dir, Nabu::Ops::Trickle::DIRNAME))
+      if options[:forget]
+        raise Thor::Error, "unknown source: #{options[:forget]}" unless registry[options[:forget]]
+
+        marks.forget!(options[:forget])
+        say "reconstruct positions: dropped this box's mark for #{options[:forget]}"
+        return
+      end
+
+      record = options[:against] && load_against_manifest(options[:against])
+      slugs = Nabu::Ops::Reconstruction::SourceClass.from_config(config).verdicts.select(&:crawl).map(&:slug)
+      here = ->(slug) { crawl_position(registry, slug, File.join(config.canonical_dir, slug)) }
+      rows = Nabu::Ops::Reconstruction::Positions.rows(slugs: slugs, here: here, seen: marks.method(:seen),
+                                                       record: record)
+      say Nabu::Ops::Reconstruction::Positions.render(rows, record: record)
+    end
+
     no_commands do
+      # A crawl tree's position (offline, its lanes' ledgers), nil when
+      # the source has no lanes or no tree at +dir+.
+      def crawl_position(registry, slug, dir)
+        entry = registry[slug]
+        return nil unless entry && Dir.exist?(dir) && entry.adapter_class.method_defined?(:paced_crawls)
+
+        Nabu::Ops::CrawlPositions.read(slug, entry.build_adapter.paced_crawls(dir))
+      rescue Nabu::Error
+        nil
+      end
+
       def open_readonly(path)
         File.exist?(path) ? Nabu::Store.connect(path, readonly: true) : nil
       end
@@ -232,7 +283,7 @@ module Nabu
       # the WHOLE set (all_entries); a scoped export passes digest_scope,
       # the earlier record's trees and the digests the copy already took.
       def build_manifest(config, registry, catalog, set, trees:, digest_root: nil, digest_scope: nil,
-                         previous_trees: [], digests: {})
+                         previous_trees: [], digests: {}, positions: nil)
         absent = Nabu::Ops::Reconstruction::Verify.absent_layers(
           capabilities: YAML.safe_load_file(CAPABILITIES_PATH),
           homes: Nabu::Ops::Reconstruction::Verify::Homes.from_config(config)
@@ -241,7 +292,7 @@ module Nabu
           registry: registry, catalog: catalog, entries: set.all_entries,
           root: Config::PROJECT_ROOT, canonical_dir: config.canonical_dir, trees: trees, digest_root: digest_root,
           as_of: Date.today.iso8601, absent_layers: absent, digest_scope: digest_scope,
-          previous_trees: previous_trees, digests: digests,
+          previous_trees: previous_trees, digests: digests, positions: positions,
           commit: Nabu::Shell.run("git", "-C", Config::PROJECT_ROOT, "rev-parse", "HEAD").strip
         ).build
       end
@@ -257,13 +308,18 @@ module Nabu
         end
 
         catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+        # The record's crawls: section — each crawl tree's position AS
+        # COPIED (its lanes read over DEST), the "which copy is newest" the
+        # other box reads with `reconstruct positions --against`.
+        positions = ->(slug) { crawl_position(registry, slug, File.join(dest, "canonical", slug)) }
         builder = lambda do |digest_root:, digest_scope:, previous_trees:, digests:|
           build_manifest(config, registry, catalog, result, trees: true, digest_root: digest_root,
                                                             digest_scope: digest_scope, previous_trees: previous_trees,
-                                                            digests: digests)
+                                                            digests: digests, positions: positions)
         end
+        crawl_state = ->(slug) { Nabu::Ops::Reconstruction::Carry.state_files(local_dir: config.local_dir, slug: slug) }
         transfer = Nabu::Ops::Reconstruction::Transfer.new(result: result, root: Config::PROJECT_ROOT, dest: dest,
-                                                           manifest: builder, out: $stdout)
+                                                           manifest: builder, out: $stdout, crawl_state: crawl_state)
         transfer.run!
         check = "nabu reconstruct check #{Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE}"
         check += " --scope #{result.scope}" if result.scope

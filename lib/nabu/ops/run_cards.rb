@@ -299,6 +299,26 @@ module Nabu
         end
       end
 
+      # A card carried to ANOTHER box while its run was live (a copy of
+      # local/ taken mid-run — Reconstruction::Carry rewrites the COPY's
+      # cards through this verb): on the destination no process of it
+      # exists, so it arrives "stopped", pid stripped, ended at its last
+      # sign of life (heartbeat, else start — never the copy's clock, so a
+      # repeated copy writes the same bytes), its result line saying how
+      # to resume it there. Only a card recorded running or stopping is
+      # carried; any other is left as it is. Returns true when it wrote.
+      def carry!(id, result:)
+        data = JSON.parse(File.read(path_for(id)))
+        return false unless %w[running stopping].include?(data["state"])
+
+        data.merge!("state" => "stopped", "pid" => nil, "exit_status" => nil, "result" => one_line(result),
+                    "finished_at" => data["heartbeat_at"] || data["started_at"], "carried" => true)
+        write(id, data.except("format"))
+        true
+      rescue SystemCallError, IOError, JSON::ParserError => e
+        raise Error, "run card #{id}: #{e.class}: #{e.message}"
+      end
+
       # -- the reader -------------------------------------------------------------
 
       # Every card, live first, then queued, then the ended ones, each

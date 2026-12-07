@@ -45,9 +45,11 @@ module Nabu
 
         # Runner state that must never travel (paths relative to the
         # local/ entry): a carried crawl pid file makes the receiver's
-        # `trickle start` refuse, a carried stop flag halts its first crawl.
-        # The export leaves them out AND prunes them from an earlier copy.
-        RUNNER_STATE_EXCLUDES = %w[trickle/*.pid trickle/*.stop].freeze
+        # `trickle start` refuse, a carried stop flag halts its first crawl,
+        # and a seen-position mark (Ops::CrawlPositions) is THIS box's own
+        # memory — carried, it would overwrite the receiver's. The export
+        # leaves them out AND prunes them from an earlier copy.
+        RUNNER_STATE_EXCLUDES = %w[trickle/*.pid trickle/*.stop trickle/*.seen.json].freeze
 
         # excludes: rsync patterns relative to the entry's own directory.
         # kind: the path class a Scope names it by (Scope::CLASSES);

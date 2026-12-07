@@ -58,17 +58,121 @@ class ReconstructionTransferTest < Minitest::Test
 
   def scope(text) = Scope.parse(text, registry: @registry)
 
-  def builder(result)
+  def builder(result, positions: nil)
     lambda do |digest_root:, digest_scope:, previous_trees:, digests:|
       Manifest.new(registry: @registry, catalog: @catalog, entries: result.all_entries, root: @tmp,
                    canonical_dir: @canonical, commit: "abc123", as_of: "2026-12-07", digest_root: digest_root,
                    digest_scope: digest_scope, previous_trees: previous_trees, digests: digests,
-                   held_count: ->(_slug) {}, pins: ->(_slug) {}).build
+                   held_count: ->(_slug) {}, pins: ->(_slug) {}, positions: positions).build
     end
   end
 
-  def transfer(result)
-    Transfer.new(result: result, root: @tmp, dest: @dest, manifest: builder(result), out: StringIO.new).run!
+  def transfer(result, **extra)
+    positions = extra.delete(:positions)
+    Transfer.new(result: result, root: @tmp, dest: @dest, manifest: builder(result, positions: positions),
+                 out: StringIO.new, **extra).run!
+  end
+
+  # --- the crawl position travels with every copy --------------------------
+
+  P = Nabu::PacedCrawl
+  Carry = Nabu::Ops::Reconstruction::Carry
+  CP = Nabu::Ops::CrawlPositions
+
+  # A paced lane over a canonical tree: an id is held when its payload file
+  # is on disk; the engine's ledger lives in the tree.
+  def lane(dir, universe: %w[a b c d e f])
+    P::Engine.new(
+      spec: P::Spec.new(name: "pages", ledger_file: ".pages-ledger.json", classes: { denied: "denied" },
+                        delay: 0.01, slice: 2,
+                        schedule: P::Schedule.new(cadence: :per_phase, slices_per_phase: 1, stop_after_zero_slices: 2)),
+      dir: dir, universe: -> { universe },
+      held: ->(id) { File.exist?(File.join(dir, "#{id}.xml")) },
+      fetch_one: lambda do |id|
+        File.write(File.join(dir, "#{id}.xml"), "<#{id}/>")
+        P::Outcome.new(status: :ok, evidence: { http_status: 200, body_head: "" })
+      end,
+      sleeper: ->(_) {}
+    )
+  end
+
+  # The origin box mid-crawl: two payloads held, its card running, its
+  # approval's run open, its pid file and seen mark in local/trickle/.
+  def crawl_on_origin
+    FileUtils.rm_f(File.join(@canonical, "rail", "page-1.xml"))
+    lane(File.join(@canonical, "rail")).slice!
+    cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(@local), alive: ->(_) { true })
+    @card = cards.start!(kind: "crawl", scope: "rail", pid: 4242, started_by: "owner", heartbeat_every: 120)
+    approvals = Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(@local), alive: ->(_) { true })
+    @approval = approvals.approve!(kind: "crawl", scope: "rail", limits: Nabu::Ops::RunApprovals::Limits.new(hours: 8),
+                                   words: "crawl rail for a day", price_seconds: nil, price_note: "unpriced",
+                                   started_by: "owner")
+    approvals.begin_run!(@approval, run_id: @card, pid: 4242)
+    plant("local/trickle/rail.pid", "4242\n")
+    origin = CP.read("rail", { "pages" => lane(File.join(@canonical, "rail")) })
+    CP.new(dir: File.join(@local, "trickle")).record!(origin)
+  end
+
+  def dest_positions
+    ->(slug) { CP.read(slug, { "pages" => lane(File.join(@dest, "canonical", slug)) }, box: "origin") }
+  end
+
+  def crawl_state = ->(slug) { Carry.state_files(local_dir: @local, slug: slug) }
+
+  def test_a_scoped_copy_of_a_crawl_carries_its_position_and_approval_terms_without_its_process
+    crawl_on_origin
+    record = transfer(set.within(scope("rail")), positions: dest_positions, crawl_state: crawl_state)
+
+    copied = Nabu::Ops::RunCards.new(dir: File.join(@dest, "local", "runs"), alive: ->(_) { true }).find(@card)
+    assert_equal "stopped", copied.state, "a card running on the origin arrives resumable, not running"
+    assert_nil copied.pid
+    assert_match(%r{resume there: bin/nabu runs start crawl rail}, copied.result)
+    approval = Nabu::Ops::RunApprovals.new(dir: File.join(@dest, "local", "config", "run_approvals")).find(@approval)
+    assert_equal ["crawl rail for a day", 8.0], [approval.words, approval.limits.hours], "the terms travel"
+    assert_equal ["carried", nil], [approval.runs.first.ending, approval.runs.first.pid]
+    refute_path_exists File.join(@dest, "local", "trickle"), "no pid file, no seen mark"
+    assert_equal({ "held" => 2, "settled" => 2, "box" => "origin" }, record["crawls"]["rail"].except("at"))
+    assert_equal "running", Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(@local), alive: ->(_) { true })
+                                               .find(@card).state, "this box's own card is untouched"
+  end
+
+  def test_a_whole_copy_strips_pid_files_and_seen_marks_and_carries_running_cards
+    crawl_on_origin
+    transfer(set)
+
+    refute_path_exists File.join(@dest, "local", "trickle", "rail.pid")
+    refute_path_exists File.join(@dest, "local", "trickle", "rail.seen.json")
+    copied = Nabu::Ops::RunCards.new(dir: File.join(@dest, "local", "runs"), alive: ->(_) { true }).find(@card)
+    assert_equal ["stopped", nil], [copied.state, copied.pid]
+
+    record = File.read(File.join(@dest, Transfer::MANIFEST_FILE))
+    tree = Manifest.digest(@dest)
+    transfer(set)
+    assert_equal record, File.read(File.join(@dest, Transfer::MANIFEST_FILE)),
+                 "copying twice changes nothing, the carried card and approval included"
+    assert_equal tree, Manifest.digest(@dest)
+  end
+
+  # The destination continues the crawl from the point the copy reached,
+  # never from the start; and once it has gone further, an older copy
+  # restored over it is refused.
+  def test_the_destination_resumes_from_the_transferred_position
+    crawl_on_origin
+    transfer(set.within(scope("rail")), crawl_state: crawl_state)
+    box_two = File.join(@dest, "canonical", "rail")
+    trickle = Nabu::Ops::Trickle
+    paths = trickle::Paths.new(dir: File.join(@dest, "local", "trickle"), slug: "rail")
+    marks = CP.new(dir: paths.dir)
+    marks.admit!(CP.read("rail", { "pages" => lane(box_two) }))
+
+    summary = trickle::Runner.new(slug: "rail", engines: { "pages" => lane(box_two) }, paths: paths, pid: 99,
+                                  positions: marks, sleeper: ->(_) {}).run!
+    assert_equal [4, 6], [summary.added, summary.held], "two came with the copy; the destination crawled the rest"
+    assert_match(%r{START rail/pages \(pid 99\): held 2, remaining 4}, File.read(paths.log))
+
+    FileUtils.rm(Dir.glob(File.join(box_two, "{c,d,e,f}.xml")))
+    error = assert_raises(CP::Refused) { marks.admit!(CP.read("rail", { "pages" => lane(box_two) })) }
+    assert_match(/OLDER than one this box has already seen/, error.message)
   end
 
   def test_a_scoped_copy_carries_its_part_and_the_one_full_record
