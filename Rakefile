@@ -942,11 +942,20 @@ namespace :boards do
     groom = Nabu::Ops::QueueGroomCheck.new(boards_dir: dir).run
     groom.findings.each { |finding| puts "STALE  #{finding}" }
 
+    # A crawl suspended by its adapter's own declaration cannot sync: the
+    # probe names it in a note with the declared reason instead of failing.
+    readiness_registry = Nabu::SourceRegistry.load(File.expand_path("config/sources", __dir__))
+    declared_suspension = lambda do |slug|
+      entry = readiness_registry[slug]
+      entry && Nabu::PacedCrawl.schedules_of(entry.adapter_class).find(&:suspended?)&.suspended
+    end
     readiness = Nabu::Ops::SourceReadinessCheck.new(
       sources_path: File.expand_path("config/sources", __dir__),
-      ledger_path: File.expand_path("local/history.sqlite3", __dir__)
+      ledger_path: File.expand_path("local/history.sqlite3", __dir__),
+      suspended: declared_suspension
     ).run
     readiness.findings.each { |finding| puts "STALE  readiness #{finding}" }
+    readiness.notes.each { |note| puts "NOTE  readiness #{note}" }
 
     liveness = Nabu::Ops::RuleLivenessCheck.new(
       rules_paths: [File.expand_path("config/lect_facet_rules.yml", __dir__),

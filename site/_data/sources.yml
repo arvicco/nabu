@@ -48,7 +48,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 161 documents / 520,701 passages
-    canonical_display: 382 MB
+    canonical_display: 366 MB
   aed:
     name: AED — Ägyptische Wortliste (TLA/BBAW dictionary export)
     license_class: attribution
@@ -5201,11 +5201,12 @@ shelves:
     - dbnl
     - delpher-newspapers
     - nb-no
-    documents: 60544
-    documents_display: '60,544'
-    passages: 4119952
-    passages_display: '4,119,952'
-    size_display: 60,544 / 4,119,952
+    - adl
+    documents: 60705
+    documents_display: '60,705'
+    passages: 4640653
+    passages_display: '4,640,653'
+    size_display: 60,705 / 4,640,653
   africa:
     sources:
     - africa-pd

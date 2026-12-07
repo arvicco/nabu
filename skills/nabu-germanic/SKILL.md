@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "aspr blbooks bosworth-toller cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp fornsvenska fsv-lexica grand-tour hab-edoc helipad icepahc ipchg iswoc leme med-headwords menota menotec nb-no pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus stationers-register statutes-realm ud wellcome wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-got wiktionary-non wiktionary-ofs wiktionary-sco wulfila ycoe ycoep zoega"
+  sources: "adl aspr blbooks bosworth-toller cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp fornsvenska fsv-lexica grand-tour hab-edoc helipad icepahc ipchg iswoc leme med-headwords menota menotec nb-no pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus stationers-register statutes-realm ud wellcome wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-got wiktionary-non wiktionary-ofs wiktionary-sco wulfila ycoe ycoep zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -23,6 +23,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `adl` | Arkiv for Dansk Litteratur — the Archive of Danish Literature (the volumes free of copyright) | open |
 | `aspr` | ASPR — The Anglo-Saxon Poetic Records (Krapp & Dobbie; OTA 3009) | attribution |
 | `blbooks` | British Library Digitised Books c.1510–c.1900 — OCR text (pre-1800 cone) | open |
 | `bosworth-toller` | Bosworth-Toller — An Anglo-Saxon Dictionary (LINDAT dump) | attribution |
