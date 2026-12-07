@@ -202,6 +202,7 @@ germanic:
   - dbnl
   - delpher-newspapers
   - nb-no
+  - adl
 africa: [africa-pd, bu-ajami, old-nubian-ud]
 americas: [ticha, guaman-poma]
 pacific: [niupepa, ceipp-rongorongo]
