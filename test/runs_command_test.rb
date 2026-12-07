@@ -414,6 +414,77 @@ class RunsCommandTest < Minitest::Test
     end
   end
 
+  # -- the roster: `nabu runs roster [SLUG]` -----------------------------------
+
+  # A paced-crawl adapter (its lane never asked anything: the roster reads
+  # declarations, ledgers and state files only).
+  class RosterAdapter
+    LANE = Nabu::PacedCrawl::Spec.new(
+      name: "pages", ledger_file: ".pages.json", classes: { denied: "denied" }, delay: 1, slice: 5,
+      schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 3)
+    )
+
+    def paced_crawls(workdir, progress: nil)
+      { "pages" => Nabu::PacedCrawl::Engine.new(spec: LANE, dir: workdir, progress: progress,
+                                                universe: -> { raise "no scan" }, held: ->(_) { raise "no scan" },
+                                                fetch_one: ->(_) { raise "no network" }) }
+    end
+  end
+
+  def with_roster_sources(config)
+    FileUtils.mkdir_p(File.dirname(config.sources_path))
+    File.write(config.sources_path, "quiet:\n  adapter: #{RosterAdapter.name}\n" \
+                                    "busy:\n  adapter: #{RosterAdapter.name}\n" \
+                                    "plain:\n  adapter: TestAdapter\n")
+  end
+
+  def test_runs_roster_lists_every_paced_source_live_first_with_its_command
+    with_cards_env do |config, cards|
+      with_roster_sources(config)
+      dir = File.join(config.local_dir, "trickle")
+      FileUtils.mkdir_p(dir)
+      File.write(File.join(dir, "busy.pid"), "777\n")
+      File.write(File.join(dir, "busy.log"), "2026-12-06T09:00:00Z START busy/pages (pid 777): held 3, remaining 9\n")
+      id = cards.start!(kind: "crawl", scope: "busy", pid: 777, started_by: "owner")
+
+      out, err, status = with_control_seams([]) { with_config(config) { run_cli(%w[runs roster]) } }
+
+      assert_nil status, err
+      lines = out.lines(chomp: true)
+      assert_equal "paced crawls: 2 declared — 1 running, 1 never run", lines[0]
+      assert_match(/\A  busy +running \(pid 777\) +held 3, remaining 9 \(as logged\) +approval: none\z/, lines[1])
+      assert_match(%r{\A      stop: bin/nabu runs stop #{id} · last 2026-12-06 09:00 UTC: START busy}, lines[2])
+      assert_match(/\A  quiet +never run /, lines[3])
+      assert_match(%r{\A      start: bin/nabu runs start crawl quiet · never run on this box}, lines[4])
+      refute_match(/plain/, out)
+    end
+  end
+
+  def test_runs_roster_json_and_one_slug_in_full
+    with_cards_env do |config, _cards|
+      with_roster_sources(config)
+      out, err, status = with_config(config) { run_cli(%w[runs roster --json]) }
+      assert_nil status, err
+      rows = JSON.parse(out)
+      assert_equal(%w[busy quiet], rows.map { |row| row["slug"] })
+      assert_equal(%w[never-run never-run], rows.map { |row| row["state"] })
+      assert_equal "bin/nabu runs start crawl quiet", rows.last["start_command"]
+      assert_nil rows.last["approval"]
+
+      out, = with_config(config) { run_cli(%w[runs roster quiet]) }
+      assert_match(/^source: +quiet$/, out)
+      assert_match(/^lane pages: +no slice recorded$/, out)
+      assert_match(%r{^start: +bin/nabu runs start crawl quiet$}, out)
+
+      out, = with_config(config) { run_cli(%w[runs roster quiet --json]) }
+      assert_equal "quiet", JSON.parse(out)["slug"]
+
+      _out, err, status = with_config(config) { run_cli(%w[runs roster plain]) }
+      refute_nil status
+      assert_match(/plain is no paced-crawl source \(the roster: busy, quiet\)/, err)
+    end
+  end
+
   private
 
   # A pid no process holds (a reaped child's).

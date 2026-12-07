@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="root">
+  <teiHeader xml:id="idm139685817661792">
+    <fileDesc xml:id="idm139685817661536">
+      <titleStmt xml:id="idm139685817661232">
+        <title xml:id="idm139685817635760">Lykken bedre end Forstanden</title>
+        <respStmt xml:id="idm139685817635376">
+          <resp xml:id="idm139685817635120">Henrik Andersson</resp>
+          <name xml:id="idm139685817634736"/>
+        </respStmt>
+        <author xml:id="idm139685817634352">Johan Herman Wessel</author>
+      </titleStmt>
+      <publicationStmt xml:id="idm139685817633840">
+        <publisher xml:id="idm139685817633584">ADL</publisher>
+        <idno xml:id="idm139685817633200" xml:base="texts/wessel-lykken.xml">002160401:00</idno>
+      </publicationStmt>
+      <notesStmt xml:id="idm139685817632432">
+        <note xml:id="idm139685817632176">
+	  </note>
+      </notesStmt>
+      <sourceDesc xml:id="idm139685817631664">
+        <bibl xml:id="idm139685817631536">
+          <author n="1" xml:id="idm139685817630848">
+            <name xml:id="idm139685817630592"><surname xml:id="idm139685817630464">Wessel</surname>, <forename xml:id="idm139685817630032">Johan Herman</forename></name>
+          </author>
+          <title xml:id="idm139685817629744">Lykken bedre end Forstanden. Et Lystspil i 5 Optog</title>
+          <pubPlace xml:id="idm139685817629424">[S.l.]</pubPlace>
+          <date xml:id="idm139685817628912">[s.a.]</date>
+        </bibl>
+        <listBibl xml:id="idm139685817628624">
+          <bibl xml:id="biblid54107">
+            <title xml:id="idm139685817615472">Lykken bedre end Forstanden</title>
+          </bibl>
+        </listBibl>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text xml:id="workid54107" decls="#biblid54107">
+    <front xml:id="idm139685817612736">
+      <pb n="1" facs="adl/wessel/wessel2/Tif/wess2001" xml:id="idm139685817612432"/>
+      <titlePage xml:id="idm139685817611664">
+        <docTitle xml:id="idm139685817611408">
+          <titlePart type="main" xml:id="idm139685817611104">
+            <title level="m" xml:id="idm139685817610528">Lykken<lb xml:id="idm139685817609904"/>
+ bedre end <lb xml:id="idm139685817609616"/>
+ Forstanden<lb xml:id="idm139685817609328"/>
+ Et Lystspil<lb xml:id="idm139685817609040"/>
+ i fem Optog</title>
+          </titlePart>
+        </docTitle>
+        <docAuthor xml:id="idm139685817608320">af <lb xml:id="idm139685817608064"/>Johan Herman Wessel</docAuthor>
+        <docEdition xml:id="idm139685817607648">
+          <bibl xml:id="idm139685817607392">udgivet af <editor role="editor" xml:id="idm139685817607056">Henrik Andersson</editor>
+					</bibl>
+        </docEdition>
+        <docImprint xml:id="idm139685817606112">
+          <pubPlace xml:id="idm139685817605856">København</pubPlace>
+          <publisher xml:id="idm139685817605440">ADL</publisher>
+          <date xml:id="idm139685817605056">2001</date>
+        </docImprint>
+      </titlePage>
+    </front>
+    <body xml:id="idm139685817604256">
+      <pb n="2" facs="adl/wessel/wessel2/Tif/wess2002" xml:id="idm139685817604000"/>
+      <div type="castList" xml:id="idm139685817603184">
+        <list type="simple" xml:id="idm139685817602656">
+          <head xml:id="idm139685817602128">PERSONERNE.</head>
+          <item xml:id="idm139685817601712">Orgon.</item>
+          <item xml:id="idm139685817601296">Julie, hans Datter.</item>
+          <item xml:id="idm139685817600880">Erast, forelsket i Julie, von Bodens Søn under tiltaget Navn.</item>
+          <item xml:id="idm139685817600352">von Boden, Erastes Fader, Julies Beiler.</item>
+          <item xml:id="idm139685817599904">Philip, Erastes Tiener.</item>
+          <item xml:id="idm139685817599488">Stephen, Orgons Gaardskarl.</item>
+          <item xml:id="idm139685817599056">Jesper Oldfux,</item>
+          <item xml:id="idm139685817598640">Philips Handlangere</item>
+          <item xml:id="idm139685817598224">Karen Smeds,</item>
+          <item xml:id="idm139685817597808">En Hyrekudsk.</item>
+        </list>
+        <p xml:id="idm139685817692160">
+          <stage type="mix" xml:id="idm139685817691904">	Scenen er i første Optog paa Gaden, og siden i Orgons
+Huus.</stage>
+        </p>
+      </div>
+      <pb n="3" facs="adl/wessel/wessel2/Tif/wess2003" xml:id="idm139685817690880"/>
+      <div type="act" n="1" xml:id="idm139685817690112">
+        <head xml:id="idm139685817689376">Første Optog.</head>
+        <div type="scene" n="1" xml:id="idm139685817688944">
+          <head xml:id="idm139685817688176">Første  Optrin.</head>
+          <stage type="mix" xml:id="idm139685817572368">Erast og Philip.</stage>
+          <sp xml:id="idm139685817571744">
+            <speaker xml:id="idm139685817571488">Erast.</speaker>
+            <p xml:id="idm139685817571072">	Jeg forfølges af Creditorer! Jeg trues med at
+skilles fra den, hvis Tab vil blive mig
+smerteligere end Døden! hvilken fortvivlet! hvilken
+gruelig Forfatning! Men jeg har selv villet min
+Fordærvelse. Der er da slet igen Redning, Philip?
+Ingen Udveie til at faae laant disse tusinde
+Rigsdaler?</p>
+          </sp>
+          <sp xml:id="idm139685817569952">
+            <speaker xml:id="idm139685817569696">Philip.</speaker>
+            <p xml:id="idm139685817569280">	Nei, som jeg siger Herre, alle de, som jeg anmodede
+derom, spurgte strax, om der var Pant? og naar jeg
+svarede, at der var en Vexelobligation lige saa god
+som en Pant, sagde de: jeg havde Ret, Herrens
+Vexelobligation var saa god som det beste
+
+
+<pb n="4" facs="adl/wessel/wessel2/Tif/wess2004" xml:id="idm139685817568768"/>
+
+
+		Pant; men de erindrede just i det samme, at de
+ingen Penge havde i Cassen.</p>
+          </sp>
+          <sp xml:id="idm139685817567648">
+            <speaker xml:id="idm139685817567392">Erast.</speaker>
+            <p xml:id="idm139685817566976">	Og min Creditor? intet Middel til at faae ham til
+at bie?</p>
+          </sp>
+          <sp xml:id="idm139685817566384">
+            <speaker xml:id="idm139685817566128">Philip.</speaker>
+            <p xml:id="idm139685817565712">	Jo men, den grove Karl, da jeg var hos ham i
+Formiddag, havde jeg belavet mig paa en Tale, som,
+at jeg selv skal sige det, var baade fyndig og
+bevægelig; men før havde jeg ikke udtalt den første
+Periode, førend han faldt mig ind med disse
+trøstelige Ord: Hør, søde Faer, spar sin
+Veltalenhed til bedre Leilighed, og hils Erast, at
+enten betaler han mig mine Penge i Aften, eller
+ogsaa sidder han i Morgen ved sit Vingebeen.</p>
+          </sp>
+        </div>
+      </div>
+      <div type="act" n="5" xml:id="idm139685816702032">
+        <head xml:id="idm139685816701296">Femte Optog.</head>
+        <div type="scene" n="10" xml:id="idm139685816491584">
+          <head xml:id="idm139685816490816">Tiende og sidste Optrin.</head>
+          <sp xml:id="idm139685816468352">
+            <speaker xml:id="idm139685816468096">Erast.</speaker>
+            <p xml:id="idm139685816467680">	Havde nær kostet min Ære -</p>
+          </sp>
+          <pb n="112" facs="adl/wessel/wessel2/Tif/wess2112" xml:id="idm139685816467088"/>
+          <sp xml:id="idm139685816466320">
+            <speaker xml:id="idm139685816466064">Boden.</speaker>
+            <p xml:id="idm139685816465648">	Men han tænkte, at giøre Dig vel; jeg undskylder
+ham.</p>
+          </sp>
+          <sp xml:id="idm139685816465008">
+            <speaker xml:id="idm139685816464752">Orgon.</speaker>
+            <p xml:id="idm139685816464336">	Men jeg undskylder ham ikke, og jeg har Vagten uden
+for, som -</p>
+          </sp>
+          <sp xml:id="idm139685816463744">
+            <speaker xml:id="idm139685816463488">Boden.</speaker>
+            <p xml:id="idm139685816463072">	I Dag maae ingen være bedrøvet; hvad der fattes i
+Pengene, skal jeg erstatte Dem, og mere, om De
+forlanger. Lad al Fortred, al Vrede være glemt. Lad
+os gaae ind, og fornøie os sammen.</p>
+          </sp>
+          <sp xml:id="idm139685816462160">
+            <speaker xml:id="idm139685816461904">Orgon,</speaker>
+            <p xml:id="idm139685816461488"><stage type="mix" xml:id="idm139685816461360">(sagte.)</stage> Jeg troer, der vil blive noget at vinde
+ved ham. <stage type="mix" xml:id="idm139685816460640">(høit.)</stage> For Deres Skyld skal jeg skikke
+Vagten tilbage, og saa kan I gaae jer Vei, I
+Bagbeester.</p>
+          </sp>
+          <sp xml:id="idm139685816459616">
+            <speaker xml:id="idm139685816459360">Philip.</speaker>
+            <p xml:id="idm139685816458944">	Jeg holder saa meget af den Herremand, at jeg ikke
+gider krævet ham de Penge, han lovede at betale mig
+oven i Kiøbet, naar jeg kunde narre ham.</p>
+          </sp>
+          <p xml:id="idm139685816458128">Ende paa femte Optog.</p>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

@@ -1,0 +1,365 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "tmpdir"
+require "stringio"
+require "json"
+require "open3"
+require "yaml"
+require "nabu/ops/run_roster"
+
+# The roster of every known paced long run (Nabu::Ops::RunRoster): one row
+# per registered source whose adapter declares paced crawls, whatever this
+# box holds for it — the trickle state files (local/trickle/), the crawl
+# ledger's last slice (canonical/<slug>/), the run cards and the owner's
+# run approvals. Read-only and quasi-instant: no scan of canonical/.
+class RunRosterTest < Minitest::Test
+  PC = Nabu::PacedCrawl
+  R = Nabu::Ops::RunRoster
+
+  def self.spec(name, suspended: nil)
+    PC::Spec.new(name: name, ledger_file: ".#{name}.json", classes: { denied: "denied" }, delay: 1, slice: 5,
+                 schedule: PC::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 3,
+                                            suspended: suspended))
+  end
+
+  # The adapter's paced-lane seam over every declared Spec: real engines
+  # whose universe and held? oracle would raise if the roster scanned.
+  module PacedLanes
+    def paced_crawls(workdir, progress: nil)
+      specs = self.class.constants(false).map { |name| self.class.const_get(name, false) }.grep(PC::Spec)
+      specs.to_h do |spec|
+        [spec.name, PC::Engine.new(spec: spec, dir: workdir, progress: progress,
+                                   universe: -> { raise "the roster must not scan the universe" },
+                                   held: ->(_) { raise "the roster must not scan held payloads" },
+                                   fetch_one: ->(_) { raise "no network" })]
+      end
+    end
+  end
+
+  class RunningAdapter
+    include PacedLanes
+
+    LANE = RunRosterTest.spec("running")
+  end
+
+  class StoppedAdapter
+    include PacedLanes
+
+    LANE = RunRosterTest.spec("stopped")
+  end
+
+  class DiedAdapter
+    include PacedLanes
+
+    LANE = RunRosterTest.spec("died")
+  end
+
+  class CompleteAdapter
+    include PacedLanes
+
+    LANE = RunRosterTest.spec("complete")
+  end
+
+  class SuspendedAdapter
+    include PacedLanes
+
+    LANE = RunRosterTest.spec("suspended", suspended: "await upstream OCR serving")
+  end
+
+  class NeverAdapter
+    include PacedLanes
+
+    LANE = RunRosterTest.spec("never")
+  end
+
+  class IdleAdapter
+    include PacedLanes
+
+    LANE = RunRosterTest.spec("idle")
+  end
+
+  # Not a paced source: never on the roster.
+  class PlainAdapter
+    NAME = "plain"
+  end
+
+  LIVE_PID = 4242
+  DEAD_PID = 5151
+  STOP_REASON = "3 consecutive zero-yield slice(s) — the declared budget (stop_after_zero_slices: 3); " \
+                "read the last slice report before restarting"
+
+  def setup
+    @root = Dir.mktmpdir("run-roster")
+    @canonical = File.join(@root, "canonical")
+    @local = File.join(@root, "local")
+    @alive = ->(pid) { pid == LIVE_PID }
+  end
+
+  def teardown = FileUtils.rm_rf(@root)
+
+  def entry(slug, klass)
+    Nabu::SourceRegistry::Entry.new(slug: slug, adapter_class_name: klass.name, wired: true, sync_policy: "manual")
+  end
+
+  def registry(*pairs)
+    Nabu::SourceRegistry.new(pairs.map { |slug, klass| entry(slug, klass) })
+  end
+
+  def roster(reg) = R.new(registry: reg, canonical_dir: @canonical, local_dir: @local, alive: @alive)
+
+  def trickle(slug, log: nil, pid: nil)
+    dir = File.join(@local, "trickle")
+    FileUtils.mkdir_p(dir)
+    File.write(File.join(dir, "#{slug}.log"), log) if log
+    File.write(File.join(dir, "#{slug}.pid"), "#{pid}\n") if pid
+  end
+
+  def last_slice(slug, lane, at:, classification: "yield", held: [10, 12], remaining: [8, 6])
+    dir = File.join(@canonical, slug)
+    FileUtils.mkdir_p(dir)
+    slice = { "at" => at, "classification" => classification, "held" => { "before" => held[0], "after" => held[1] },
+              "remaining" => { "before" => remaining[0], "after" => remaining[1] } }
+    File.write(File.join(dir, ".#{lane}.json"), JSON.generate("denied" => [], "last_slice" => slice))
+  end
+
+  def cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(@local), alive: @alive)
+
+  def approvals = Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(@local), alive: @alive)
+
+  def approve(scope, hours: 240)
+    approvals.approve!(kind: "crawl", scope: scope, limits: Nabu::Ops::RunApprovals::Limits.new(hours: hours),
+                       words: "keep it going", price_seconds: nil, price_note: "unpriced", started_by: "owner")
+  end
+
+  def row(reg, slug) = roster(reg).rows.find { |each| each.slug == slug }
+
+  # -- states ------------------------------------------------------------------
+
+  def test_a_declared_source_with_no_state_files_and_no_ledger_reads_never_run
+    reg = registry(["never", NeverAdapter], ["plain", PlainAdapter])
+    rows = roster(reg).rows
+    assert_equal ["never"], rows.map(&:slug), "only paced-crawl sources are on the roster"
+    never = rows.first
+    assert_equal "never-run", never.state
+    assert_nil never.held
+    assert_nil never.remaining
+    assert_equal "bin/nabu runs start crawl never", never.start_command
+    assert_nil never.stop_command
+    refute_path_exists File.join(@local, "trickle"), "the roster writes nothing"
+  end
+
+  def test_a_crawl_ledger_without_trickle_files_reads_idle_with_the_last_slice_as_its_event
+    last_slice("idle", "idle", at: "2026-11-30T08:00:00Z", held: [3, 7], remaining: [9, 5])
+    idle = row(registry(["idle", IdleAdapter]), "idle")
+    assert_equal "idle", idle.state
+    assert_equal [7, 5], [idle.held, idle.remaining]
+    assert_equal Time.utc(2026, 11, 30, 8), idle.last_event_at
+    assert_match(/slice idle: yield, \+4 held/, idle.last_event)
+    assert_equal "bin/nabu runs start crawl idle", idle.start_command
+  end
+
+  def test_a_live_runner_reads_running_with_its_card_stop_command
+    trickle("running", pid: LIVE_PID,
+                       log: "2026-12-06T09:00:00Z START running/running (pid 4242): held 10, remaining 8 — " \
+                            "delay 1s/request, slice 5\n")
+    last_slice("running", "running", at: "2026-12-06T08:00:00Z")
+    id = cards.start!(kind: "crawl", scope: "running", pid: LIVE_PID, started_by: "owner")
+    running = row(registry(["running", RunningAdapter]), "running")
+    assert_equal "running", running.state
+    assert_equal LIVE_PID, running.pid
+    assert_equal id, running.run_card
+    assert_equal "bin/nabu runs stop #{id}", running.stop_command
+    assert_nil running.start_command
+    assert_match(/already running/, running.no_start)
+    assert_match(/\ASTART running/, running.last_event)
+    assert_equal Time.utc(2026, 12, 6, 9), running.last_event_at
+  end
+
+  # Mid-slice, the ledger freezes at the last slice; a BEAT line newer
+  # than it carries the fresher numbers (one-lane source).
+  def test_a_running_crawl_reads_a_beat_newer_than_its_last_slice
+    trickle("running", pid: LIVE_PID,
+                       log: "2026-12-06T09:10:00Z BEAT running/running #2: 10 request(s) this slice, +4 held this " \
+                            "slice, held 16, remaining 2\n")
+    last_slice("running", "running", at: "2026-12-06T09:00:00Z")
+    running = row(registry(["running", RunningAdapter]), "running")
+    assert_equal [16, 2, "log"], [running.held, running.remaining, running.counts_from]
+
+    last_slice("running", "running", at: "2026-12-06T09:20:00Z")
+    running = row(registry(["running", RunningAdapter]), "running")
+    assert_equal [12, 6, "ledger"], [running.held, running.remaining, running.counts_from]
+  end
+
+  # A pidfile left behind outlives an older run's SUMMARY: the newest run
+  # died, whatever the previous one said.
+  def test_a_stale_pidfile_beside_an_older_summary_still_reads_died
+    trickle("died", pid: DEAD_PID, log: "2026-12-01T10:00:00Z SUMMARY died: 1 slice(s), +0 held, held 1, " \
+                                        "remaining 1, 1s — stop requested\n2026-12-02T10:00:00Z START died/died " \
+                                        "(pid 5151): held 1, remaining 1\n")
+    assert_equal "died", row(registry(["died", DiedAdapter]), "died").state
+  end
+
+  def test_a_live_runner_without_a_card_stops_through_the_rake_task
+    trickle("running", pid: LIVE_PID, log: "2026-12-06T09:00:00Z START running/running (pid 4242): held 1\n")
+    running = row(registry(["running", RunningAdapter]), "running")
+    assert_equal %(bundle exec rake "trickle:stop[running]"), running.stop_command
+  end
+
+  def test_a_finished_runner_reads_stopped_with_the_summarys_own_reason
+    trickle("stopped", log: "2026-12-01T10:00:00Z STOP stopped: #{STOP_REASON}\n" \
+                            "2026-12-01T10:00:00Z SUMMARY stopped: 4 slice(s), +0 held, held 12, remaining 6, " \
+                            "2h0m — #{STOP_REASON}\n")
+    last_slice("stopped", "stopped", at: "2026-12-01T09:59:00Z", classification: "upstream_refusing")
+    stopped = row(registry(["stopped", StoppedAdapter]), "stopped")
+    assert_equal "stopped", stopped.state
+    assert_equal STOP_REASON, stopped.reason
+    assert_equal [12, 6], [stopped.held, stopped.remaining]
+    assert_match(/\ASUMMARY stopped/, stopped.last_event)
+    assert_equal "bin/nabu runs start crawl stopped", stopped.start_command
+  end
+
+  def test_a_pidfile_whose_process_is_gone_reads_died
+    trickle("died", pid: DEAD_PID, log: "2026-12-02T10:00:00Z SLICE died/died #1 [yield]: +2 held, held 12, " \
+                                        "remaining 6 (2 asked)\n")
+    died = row(registry(["died", DiedAdapter]), "died")
+    assert_equal "died", died.state
+    assert_equal DEAD_PID, died.pid
+    assert_match(/pid #{DEAD_PID} gone without its SUMMARY line/, died.reason)
+    assert_equal "bin/nabu runs start crawl died", died.start_command
+  end
+
+  def test_a_ledger_marking_the_cone_exhausted_reads_complete_and_no_start_applies
+    trickle("complete", log: "2026-12-03T10:00:00Z SUMMARY complete: 2 slice(s), +4 held, held 20, remaining 0, " \
+                             "1m — cone end — every lane exhausted\n")
+    last_slice("complete", "complete", at: "2026-12-03T10:00:00Z", classification: "cone_exhausted",
+                                       held: [20, 20], remaining: [0, 0])
+    complete = row(registry(["complete", CompleteAdapter]), "complete")
+    assert_equal "complete", complete.state
+    assert_nil complete.start_command
+    assert_match(/cone exhausted/, complete.no_start)
+  end
+
+  def test_a_declared_suspension_reads_suspended_with_its_reason_and_no_start
+    suspended = row(registry(["suspended", SuspendedAdapter]), "suspended")
+    assert_equal "suspended", suspended.state
+    assert_equal "await upstream OCR serving", suspended.reason
+    assert_nil suspended.start_command
+    assert_match(/suspended by declaration: await upstream OCR serving/, suspended.no_start)
+  end
+
+  def test_held_and_remaining_are_unknown_without_a_ledger_and_never_scanned
+    trickle("stopped", log: "2026-12-01T10:00:00Z SUMMARY stopped: 1 slice(s), +0 held, held 1, remaining 1, " \
+                            "1s — stop requested\n")
+    stopped = row(registry(["stopped", StoppedAdapter]), "stopped")
+    assert_nil stopped.held
+    assert_match(/held unknown, remaining unknown/, R.render(roster(registry(["stopped", StoppedAdapter])).rows))
+  end
+
+  # -- approvals ----------------------------------------------------------------
+
+  def test_an_approval_in_force_is_named_and_an_absent_one_says_none
+    approve("stopped")
+    reg = registry(["stopped", StoppedAdapter], ["never", NeverAdapter])
+    stopped = row(reg, "stopped")
+    assert stopped.approval.in_force
+    assert_match(/\A\S+crawl-stopped/, stopped.approval.id)
+    assert_match(/left/, stopped.approval.note)
+    assert_nil row(reg, "never").approval
+    text = R.render(roster(reg).rows)
+    assert_match(/never .*approval: none/, text)
+    assert_match(/stopped .*approval: #{Regexp.escape(stopped.approval.id)} in force/, text)
+  end
+
+  def test_a_revoked_approval_does_not_stand
+    id = approve("stopped")
+    approvals.revoke!(id, started_by: "owner")
+    assert_nil row(registry(["stopped", StoppedAdapter]), "stopped").approval
+  end
+
+  # -- order, render, json ----------------------------------------------------------
+
+  def full_registry
+    registry(["suspended", SuspendedAdapter], ["complete", CompleteAdapter], ["never", NeverAdapter],
+             ["died", DiedAdapter], ["stopped", StoppedAdapter], ["running", RunningAdapter], ["plain", PlainAdapter])
+  end
+
+  def seed_all
+    trickle("running", pid: LIVE_PID, log: "2026-12-06T09:00:00Z START running/running (pid 4242): held 1\n")
+    trickle("stopped", log: "2026-12-01T10:00:00Z SUMMARY stopped: 1 slice(s), +0 held, held 1, remaining 1, " \
+                            "1s — stop requested\n")
+    trickle("died", pid: DEAD_PID, log: "2026-12-02T10:00:00Z SLICE died/died #1 [yield]: +2 held\n")
+    last_slice("complete", "complete", at: "2026-12-03T10:00:00Z", classification: "cone_exhausted",
+                                       held: [20, 20], remaining: [0, 0])
+  end
+
+  def test_rows_sort_live_then_stopped_and_died_then_never_run_then_complete_and_suspended
+    seed_all
+    assert_equal %w[running died stopped never complete suspended], roster(full_registry).rows.map(&:slug)
+  end
+
+  def test_render_prints_a_header_and_two_lines_per_source
+    seed_all
+    lines = R.render(roster(full_registry).rows).lines(chomp: true)
+    assert_match(/\Apaced crawls: 6 declared — 1 running, 1 stopped, 1 died, 1 never run, 1 complete, 1 suspended\z/,
+                 lines.first)
+    assert_equal 13, lines.size
+    assert_match(/\A  running +running \(pid 4242\) +held unknown, remaining unknown +approval: none\z/, lines[1])
+    assert_match(/\A      stop: bundle exec rake "trickle:stop\[running\]" · last 2026-12-06 09:00 UTC: START/,
+                 lines[2])
+    assert_match(%r{\A      start: bin/nabu runs start crawl never · never run on this box}, lines[8])
+    assert_match(/\A      no start: suspended by declaration: await upstream OCR serving — no start applies/, lines[12])
+  end
+
+  def test_json_rows_carry_stable_keys
+    seed_all
+    rows = roster(full_registry).rows.map(&:to_json_h)
+    keys = %w[slug state pid reason held remaining counts_from lanes last_event last_event_at approval run_card log
+              start_command stop_command no_start]
+    rows.each { |hash| assert_equal keys, hash.keys }
+    complete = rows.find { |hash| hash["slug"] == "complete" }
+    assert_equal [{ "name" => "complete", "last_slice_at" => "2026-12-03T10:00:00Z",
+                    "classification" => "cone_exhausted", "held" => 20, "added" => 0, "remaining" => 0 }],
+                 complete["lanes"]
+    assert_equal "2026-12-03T10:00:00Z", complete["last_event_at"]
+    JSON.generate(rows) # serializable as is
+  end
+
+  # `rake trickle:status` prints the roster over the REAL registry: every
+  # declared paced-crawl source, not only the ones with files in
+  # local/trickle/ (one subprocess; a throwaway canonical/ and local/).
+  def test_the_rake_task_prints_every_declared_paced_source
+    project = File.expand_path("../..", __dir__)
+    sources = File.join(project, "config", "sources")
+    real = Nabu::SourceRegistry.load(sources)
+    declared = real.each_source.select do |entry|
+      entry.adapter_class.method_defined?(:paced_crawls)
+    rescue Nabu::ValidationError
+      false
+    end.map(&:slug)
+    refute_empty declared
+    trickle(declared.first, log: "2026-12-01T10:00:00Z SUMMARY #{declared.first}: 1 slice(s), +0 held, held 1, " \
+                                 "remaining 1, 1s — stop requested\n")
+    config = File.join(@root, "nabu.yml")
+    File.write(config, YAML.dump("paths" => { "canonical" => @canonical, "db" => File.join(@root, "db"),
+                                              "local" => @local, "sources" => sources }))
+
+    out, err, status = Open3.capture3({ "NABU_CONFIG" => config }, RbConfig.ruby, "-S", "rake", "-f",
+                                      File.join(project, "Rakefile"), "trickle:status", chdir: project)
+
+    assert status.success?, err
+    assert_match(/\Apaced crawls: #{declared.size} declared — /, out)
+    declared.each { |slug| assert_match(/^  #{Regexp.escape(slug)} /, out, "#{slug} missing from the roster") }
+    assert_match(/^  #{Regexp.escape(declared.first)} +stopped /, out)
+    refute_path_exists File.join(@root, "db"), "the roster writes nothing"
+  end
+
+  def test_detail_renders_one_source_in_full
+    seed_all
+    text = R.detail(roster(full_registry).row("complete"))
+    assert_match(/^state: +complete$/, text)
+    assert_match(/^lane complete: +last slice 2026-12-03T10:00:00Z cone-exhausted, held 20, remaining 0$/, text)
+    assert_match(/^no start: +the crawl ledger marks every lane's cone exhausted/, text)
+    assert_nil roster(full_registry).row("plain")
+  end
+end

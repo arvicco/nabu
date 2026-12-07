@@ -1,0 +1,16 @@
+sources:
+  adl:   # 02-sources row 482
+    # kind machine-postured — kind_map.yml metadata form/form_also (the
+    # encoding's verse/prose/drama share).
+    lect: {posture: identity, note: "da, the modern bare anchor: every FRI volume is Danish by
+        authors born 1731–1912, far past the da:old band (1100–1525); the tree carries no
+        xml:lang, so a foreign quotation inside a Danish text stays da (declared coarse)"}
+    dating: {posture: dated, note: "every FRI volume carries the author's birth and death
+        years from the ADL copyright overview → a composition envelope (class composition,
+        :structured), capped by the edition's last year when the edition appeared in the
+        author's lifetime; without both life years the edition's own date (class edition).
+        The edition date, imprint and catalogue id ride raw"}
+    places: {posture: unplaced, note: "the files name no place of composition — the only place
+        is the imprint's pubPlace (København, Kristiania), which rides raw as pub_place"}
+    script: {posture: implied, note: "Latin alphabet, the editions' own Danish orthography
+        (Aa for Å, capitalized nouns, Gothic-era spellings) kept verbatim"}

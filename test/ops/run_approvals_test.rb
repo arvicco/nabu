@@ -236,4 +236,28 @@ class RunApprovalsTest < Minitest::Test
     guard.finish!(ending: "stopped", passages: 40)
     assert_equal 40, approvals.find(id).runs.first.passages
   end
+
+  # A copy carried to another box: the open run belongs to a process on
+  # the origin box — closed "carried", pid stripped, charged like a died
+  # run; the terms and earlier consumption travel unchanged.
+  def test_carrying_a_copy_closes_its_open_runs_and_keeps_the_terms
+    id = approve(kind: "crawl", scope: "e-rara", hours: 10, words: "crawl e-rara, ten hours")
+    @alive[11] = true
+    approvals.begin_run!(id, run_id: "r1", pid: 11)
+    approvals.progress!(id, run_id: "r1", seconds: 1800, bytes: nil)
+
+    assert_equal [id], approvals.carry_open_runs!
+    entry = approvals.find(id).runs.first
+    assert_nil entry.pid
+    assert_equal "carried", entry.ending
+    assert_equal 1800 + A::TICK, entry.spent_seconds
+    assert_equal entry.started_at + 1800 + A::TICK, entry.ended_at
+    approval = approvals.find(id)
+    assert_equal ["crawl", "e-rara", 10.0, "crawl e-rara, ten hours"],
+                 [approval.kind, approval.scope, approval.limits.hours, approval.words]
+
+    bytes = File.read(approval.path)
+    assert_empty approvals.carry_open_runs!, "nothing open: nothing rewritten"
+    assert_equal bytes, File.read(approval.path)
+  end
 end

@@ -1845,6 +1845,20 @@ sources:
     # label and no per-file genre field exists, so none is split off by
     # guess. A whole-source declaration, the parse-time mapping call.
     source_kind: literary/poetry
+  adl:                # census 2026-12-07: the 161 FRI volumes with text, whole-tree dry parse
+    # No genre field upstream (no keywords, no textClass): the encoding is
+    # the label. "form" = the encoding holding the largest share of the
+    # volume's l/p characters, "form_also" a second one holding ≥ 25 %
+    # (Adapters::Adl#forms).
+    metadata: [form, form_also]
+    map:
+      "verse": literary/poetry                   # 23 (+2 as form_also) — <l> lines: the collected
+      #                                            poems, the hymns, verse cycles
+      "drama": literary/drama                    # 21 (+2) — lines inside <sp> speeches: the comedies,
+      #                                            tragedies and dramatic poems, verse or prose
+      "prose": literary                          # 117 (+5) — <p> paragraphs: novels, stories, letters,
+      #                                            essays and memoirs alike; the encoding names no one
+      #                                            genre (the bare head, the ben-yehuda "prose" fold)
   rsti:               # census 2026-11-16 (canonical, every record through the adapter): 184 of
     #                    the inventory's docs carry the text item's OCHRE "Genre" property — the
     #                    editions and shells; the inventory-only records (unpublished, no-text)

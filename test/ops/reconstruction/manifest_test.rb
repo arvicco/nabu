@@ -6,6 +6,8 @@ require "fileutils"
 require "digest"
 require "yaml"
 require "nabu/ops/reconstruction/manifest"
+require "nabu/ops/reconstruction/backup_set"
+require "nabu/ops/reconstruction/scope"
 
 # `nabu reconstruct manifest` / `reconstruct check`: the portable reference
 # manifest — census, per-source counts + transport + canary, and content
@@ -97,6 +99,32 @@ class ReconstructionManifestTest < Minitest::Test
     text = Manifest.render(manifest)
     assert_match(/^    held: 7$/, text)
     assert_equal manifest, YAML.safe_load(text)
+  end
+
+  # A pinned download's recorded digests ride its row: the receiver
+  # compares them with no tolerance.
+  def test_a_pinned_source_records_its_fetch_state_digests
+    pins = { ".zip-fetch.json" => "a" * 64 }
+    manifest = build(pins: ->(slug) { slug == "greek" ? pins : nil })
+
+    assert_equal pins, manifest["sources"]["greek"]["pins"]
+    refute manifest["sources"]["chinese"].key?("pins")
+    text = Manifest.render(manifest)
+    assert_match(/^    pins: \{"\.zip-fetch\.json": "a{64}"\}$/, text)
+    assert_equal manifest, YAML.safe_load(text)
+  end
+
+  def test_the_default_pin_reader_reads_a_pinned_adapters_tree
+    plant("canonical/greek/.zip-fetch.json", JSON.generate("sha256" => "b" * 64))
+    pinned = Class.new { const_set(:ZIP_SHA256, "c" * 64) }
+    Object.const_set(:ManifestPinnedTestAdapter, pinned) unless Object.const_defined?(:ManifestPinnedTestAdapter)
+    @registry = Nabu::SourceRegistry.new([Nabu::SourceRegistry::Entry.new(
+      slug: "greek", adapter_class_name: "ManifestPinnedTestAdapter", wired: true, sync_policy: "manual"
+    ), entry("chinese")])
+    manifest = build
+
+    assert_equal({ ".zip-fetch.json" => "b" * 64 }, manifest["sources"]["greek"]["pins"])
+    refute manifest["sources"]["chinese"].key?("pins"), "an unpinned adapter records no pins"
   end
 
   # The export digests the COPY it wrote, not the live tree: whatever
@@ -271,6 +299,129 @@ class ReconstructionManifestTest < Minitest::Test
     FileUtils.cp_r(File.join(@tmp, "local"), other)
 
     assert_equal [:ok], Manifest.check(manifest, root: other).map(&:status)
+  end
+
+  # --- a scope: one full record, part of it checked ----------------------------
+
+  Entry = Nabu::Ops::Reconstruction::BackupSet::Entry
+  Scope = Nabu::Ops::Reconstruction::Scope
+
+  def set_entries
+    [Entry.new(path: File.join(@tmp, "local"), reason: "", bytes: nil, kind: "instance"),
+     Entry.new(path: File.join(@canonical, "greek"), reason: "", bytes: nil, kind: "crawls", slug: "greek"),
+     Entry.new(path: File.join(@canonical, "chinese"), reason: "", bytes: nil, kind: "manual", slug: "chinese")]
+  end
+
+  def plant_set
+    plant("local/ledger.txt", "rows")
+    plant("canonical/greek/a.xml", "<a/>")
+    plant("canonical/greek/b.xml", "<b/>")
+    plant("canonical/chinese/c.xml", "<c/>")
+  end
+
+  def scope(text) = Scope.parse(text, registry: @registry)
+
+  # A partial copy: only greek travelled to the other box.
+  def partial_copy
+    other = File.join(@tmp, "other-box")
+    FileUtils.mkdir_p(File.join(other, "canonical"))
+    FileUtils.cp_r(File.join(@canonical, "greek"), File.join(other, "canonical"))
+    other
+  end
+
+  def test_tree_rows_name_their_path_class_and_source
+    plant_set
+    trees = build(entries: set_entries, entry_paths: nil)["trees"]
+
+    assert_equal([%w[local instance], %w[canonical/greek crawls], %w[canonical/chinese manual]],
+                 trees.map { |tree| [tree["path"], tree["kind"]] })
+    assert_equal "greek", trees[1]["source"]
+    manifest = build(entries: set_entries, entry_paths: nil)
+    assert_equal manifest, YAML.safe_load(Manifest.render(manifest))
+  end
+
+  def test_a_scoped_check_of_a_correct_partial_copy_reads_correct
+    plant_set
+    manifest = build(entries: set_entries, entry_paths: nil)
+    other = partial_copy
+
+    assert_equal %i[absent ok absent], Manifest.check(manifest, root: other).map(&:status),
+                 "unscoped, the partial copy reads broken"
+    rows = Manifest.check(manifest, root: other, scope: scope("greek"))
+    assert_equal({ "canonical/greek" => :ok }, rows.to_h { |row| [row.path, row.status] })
+    text = Manifest.render_check(rows, scope: scope("greek"), total: manifest["trees"].size)
+    assert_match(/scope greek: 1 of 3 tree\(s\)/, text)
+    assert_match(/summary: 1 ok, 0 mismatched or absent; 2 outside the scope not compared/, text)
+  end
+
+  def test_a_scoped_check_catches_a_missing_short_or_changed_file_inside_the_scope
+    plant_set
+    manifest = build(entries: set_entries, entry_paths: nil)
+
+    missing = partial_copy
+    FileUtils.rm(File.join(missing, "canonical", "greek", "b.xml"))
+    rows = Manifest.check(manifest, root: missing, scope: scope("crawls"))
+    assert_equal [:mismatch], rows.map(&:status)
+    assert_match(%r{MISMATCH\s+canonical/greek.*1 file fewer, 4 B fewer}, Manifest.render_check(rows))
+    FileUtils.remove_entry(missing)
+
+    short = partial_copy
+    File.write(File.join(short, "canonical", "greek", "a.xml"), "<a")
+    assert_equal [:mismatch], Manifest.check(manifest, root: short, scope: scope("greek")).map(&:status)
+    FileUtils.remove_entry(short)
+
+    changed = partial_copy
+    File.write(File.join(changed, "canonical", "greek", "a.xml"), "<A/>")
+    rows = Manifest.check(manifest, root: changed, scope: scope("greek"))
+    assert_equal [:mismatch], rows.map(&:status)
+    assert_match(/same size, different content/, Manifest.render_check(rows))
+  end
+
+  def test_an_old_record_without_tags_is_scoped_by_its_paths
+    plant_set
+    manifest = build(entry_paths: set_entries.map(&:path))
+    rows = Manifest.check(manifest, root: partial_copy, scope: scope("greek"))
+
+    assert_equal({ "canonical/greek" => :ok }, rows.to_h { |row| [row.path, row.status] })
+    assert_equal ["local"], Manifest.check(manifest, root: @tmp, scope: scope("instance")).map(&:path)
+  end
+
+  # A scoped export digests only its part; the record keeps the earlier
+  # digests of everything else (or marks it undigested), so the record
+  # stays the one full truth.
+  def test_a_scoped_record_merges_the_earlier_digests_and_marks_the_rest_undigested
+    plant_set
+    first = build(entries: set_entries, entry_paths: nil, digest_scope: scope("instance"))
+    by_path = first["trees"].to_h { |tree| [tree["path"], tree] }
+    assert by_path["local"]["sha256"]
+    assert_nil by_path["canonical/greek"]["sha256"], "not digested by this export, no earlier digest"
+    assert_equal [:undigested], Manifest.check(first, root: @tmp, scope: scope("greek")).map(&:status)
+
+    second = build(entries: set_entries, entry_paths: nil, digest_scope: scope("greek"),
+                   previous_trees: first["trees"])
+    assert_equal by_path["local"]["sha256"], second["trees"].first["sha256"], "the earlier digest is kept"
+    assert_equal [:ok], Manifest.check(second, root: @tmp, scope: scope("instance,greek")).map(&:status).uniq
+    assert_equal second, YAML.safe_load(Manifest.render(second))
+  end
+
+  def test_the_check_command_takes_a_scope
+    plant_set
+    path = File.join(@tmp, "manifest.yml")
+    Manifest.write(build(entries: set_entries, entry_paths: nil), path)
+    other = File.join(@tmp, "other-box")
+    FileUtils.mkdir_p(other)
+    FileUtils.cp_r(File.join(@tmp, "local"), other)
+
+    out, = capture_io { Nabu::CLI.start(["reconstruct", "check", path, "--root", other, "--scope", "instance"]) }
+    assert_match(/scope instance: 1 of 3 tree\(s\)/, out)
+    assert_match(/summary: 1 ok, 0 mismatched or absent; 2 outside the scope not compared/, out)
+  end
+
+  def test_verify_refuses_a_scope_without_a_reference
+    _out, err = capture_io do
+      assert_raises(SystemExit) { Nabu::CLI.start(%w[reconstruct verify --scope instance]) }
+    end
+    assert_match(/--scope compares part of a reference — give --against MANIFEST/, err)
   end
 
   def test_the_check_command_exits_nonzero_on_a_mismatch

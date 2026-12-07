@@ -6,6 +6,7 @@
 # outside the derivation fingerprint).
 require_relative "../ops/long_runs"
 require_relative "../ops/run_watch"
+require_relative "../ops/run_roster"
 
 module Nabu
   # `nabu runs`: the run cards under local/runs/ (Ops::RunCards — list,
@@ -191,6 +192,49 @@ module Nabu
       long_run_control.reconcile!(find_card(ref, "reconcile"))
     rescue Nabu::Ops::LongRuns::Refused, Nabu::Ops::RunCards::Error => e
       raise Thor::Error, "runs reconcile refused — #{e.message}"
+    end
+
+    desc "roster [SLUG]", "Every declared paced crawl: its state, held/remaining, approval and the command to act"
+    long_desc <<~HELP, wrap: false
+      One row per registered source whose adapter declares paced crawls,
+      whether or not it ever ran on this box: live first, then stopped or
+      died, then never run (or crawled only by sync / rail steps: idle),
+      then complete or suspended. Each row states:
+
+        state       running (pid) / stopped, with the runner's own stop
+                    reason / died (its pid gone without the SUMMARY line) /
+                    complete (the crawl ledger marks every lane's cone
+                    exhausted) / suspended by declaration, with the
+                    declared reason / idle / never run
+        held        held and remaining from the crawl ledger's last slice
+                    (a running crawl's newer log line when it has one);
+                    "unknown" when no slice is recorded — never a scan
+        approval    the owner's written crawl approval for the source, in
+                    force or spent (`nabu runs approvals` details it)
+        command     `bin/nabu runs start crawl SLUG` to start or resume;
+                    when live, `bin/nabu runs stop ID`; for a complete or
+                    suspended crawl, why no start applies
+
+      With SLUG: that source in full, lane by lane. Reads only (the
+      trickle state files, the crawl ledgers, the run cards and the
+      approvals); `rake trickle:status` prints the same roster.
+
+      Examples:
+        nabu runs roster
+        nabu runs roster wellcome
+        nabu runs roster --json
+    HELP
+    option :json, type: :boolean, default: false, desc: "Machine-readable output (one object per source)"
+    def roster(slug = nil)
+      config = Nabu::Config.load
+      alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
+      roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
+                                        canonical_dir: config.canonical_dir, local_dir: config.local_dir, alive: alive)
+      return roster_all(roster) if slug.nil?
+
+      row = roster.row(slug) or
+        raise Thor::Error, "runs roster: #{slug} is no paced-crawl source (the roster: #{roster.slugs.join(', ')})"
+      say(options[:json] ? JSON.pretty_generate(row.to_json_h) : Nabu::Ops::RunRoster.detail(row))
     end
 
     desc "show ID", "One run card in full (ID or a unique prefix of it)"
@@ -412,6 +456,10 @@ module Nabu
         config = Nabu::Config.load
         Nabu::Ops::LongRuns::Control.new(config: config, registry: Nabu::SourceRegistry.load(config.sources_path),
                                          cards: run_cards, out: $stdout, **self.class.control_seams)
+      end
+
+      def roster_all(roster)
+        say(options[:json] ? JSON.pretty_generate(roster.rows.map(&:to_json_h)) : Nabu::Ops::RunRoster.render(roster.rows))
       end
 
       def find_card(ref, verb)
