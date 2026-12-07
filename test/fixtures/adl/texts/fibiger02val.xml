@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="root">
+  <teiHeader xml:id="idm139950814136816">
+    <fileDesc xml:id="idm139950814136560">
+      <titleStmt xml:id="idm139950814136256">
+        <title xml:id="idm139950814170704">»Et Besøg.« Nye Breve</title>
+        <respStmt xml:id="idm139950814110512">
+          <resp xml:id="idm139950814110256"/>
+          <name xml:id="idm139950814110000"/>
+        </respStmt>
+        <author xml:id="idm139950814109616">Mathilde Fibiger</author>
+        <author xml:id="idm139950814109232">Clara Raphael</author>
+      </titleStmt>
+      <publicationStmt xml:id="idm139950814108720">
+        <publisher xml:id="idm139950814108464">Forlagt af Universitetsboghandler C. A. Reitzel.</publisher>
+        <idno xml:id="idm139950814108080" xml:base="texts/fibiger02val.xml">001913359:02</idno>
+      </publicationStmt>
+      <notesStmt xml:id="idm139950814107264">
+        <note xml:id="idm139950814106960">
+	  </note>
+      </notesStmt>
+      <sourceDesc xml:id="idm139950814106448">
+        <bibl xml:id="idm139950814106320">
+          <author n="1" xml:id="idm139950814105632">
+            <name xml:id="idm139950814105376"><surname xml:id="idm139950814105248">Fibiger</surname>, <forename xml:id="idm139950814104784">Mathilde</forename></name>
+          </author>
+          <title xml:id="idm139950814104496">"Et Besøg"</title>
+          <pubPlace xml:id="idm139950814104208">København</pubPlace>
+          <date xml:id="idm139950814103696">1851</date>
+        </bibl>
+        <listBibl xml:id="idm139950814103408">
+          <bibl xml:id="biblid54099">
+            <title xml:id="idm139950814090256">Et Besøg</title>
+          </bibl>
+        </listBibl>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text xml:id="workid54099" decls="#biblid54099">
+    <front xml:id="idm139950814088624">
+      <pb n="1" xml:id="s1" facs="adl/fibiger/fibiger2/fibi2001"/>
+      <gap reason="cancelled" xml:id="idm139950814087168"/>
+      <titlePage xml:id="idm139950814085664">
+        <docAuthor xml:id="idm139950814085408">Forfatterinden til Clara Raphael.</docAuthor>
+        <docTitle xml:id="idm139950814084976">
+          <titlePart type="main" xml:id="idm139950814084672">
+            <title level="m" xml:id="idm139950814084096">»Et Besøg.« Nye Breve</title>
+          </titlePart>
+        </docTitle>
+        <docEdition xml:id="idm139950814083120">
+          <bibl xml:id="idm139950814082864">
+            <editor role="editor" xml:id="idm139950814082560"/>
+          </bibl>
+        </docEdition>
+        <docImprint xml:id="idm139950814081776">
+          <publisher xml:id="idm139950814081520">Forlagt af Universitetsboghandler C. A. Reitzel.</publisher>
+          <publisher xml:id="idm139950814081072">Trykt hos kgl. Hofbogtrykker Bianco Luno.</publisher>
+          <pubPlace xml:id="idm139950814080624">Kjøbenavn.</pubPlace>
+          <date xml:id="idm139950814080208">1851.</date>
+        </docImprint>
+      </titlePage>
+    </front>
+    <group xml:id="idm139950814079408">
+      <text xml:id="idm139950814079152">
+        <body xml:id="idm139950814078896">
+          <pb n="2" xml:id="s2" facs="adl/fibiger/fibiger2/fibi2002"/>
+          <div xml:id="idm139950814077488">
+            <p xml:id="idm139950814167040">»Gud er Kjærlighed, og hvo der bliver i Kjærlighed, bliver i Gud, og Gud i ham.«</p>
+            <lg xml:id="idm139950814166560">
+              <l xml:id="idm139950814166304">»Dens Bittterhed er sød,</l>
+              <l xml:id="idm139950814165920">Dens Kval er Glæde -</l>
+              <l xml:id="idm139950814165472">Og det er Sorgens Død</l>
+              <l xml:id="idm139950814165024">For den at græde!«</l>
+            </lg>
+          </div>
+          <pb n="3" xml:id="s3" facs="adl/fibiger/fibiger2/fibi2003"/>
+          <div type="brev" n="1" xml:id="idm139950814163280">
+            <head xml:id="idm139950814052048">Første Brev.</head>
+            <stage type="mix" xml:id="idm139950814051664">Til mine Læserinder.</stage>
+            <p xml:id="idm139950814051040">Jeg har kaldt denne personlige Henvendelse til Eder »et Besøg«, thi ved at begynde dette Brev, det første af den Samling, jeg har isinde at sende Eder, er jeg tilmode, som om jeg, efter lang Tvivlraadighed, endelig havde besluttet mig til at aflægge et Besøg, der er af stor Vigtighed for mig; jeg har ringet paa, og venter nu med urolig Bevægelse at Døren skal aabnes. »Endnu kunde jeg vende om!« tilhvister en ængstelig Følelse mig - men for seent! Det første Skridt er gjort, og jeg har forsvoret, nogensinde at gaae tilbage.</p>
+            <p xml:id="idm139950814049936">Saa staaer jeg da i Tankerne, midt iblandt Eder, og stræber at staffe mit Blik et Hvilepunct i denne brogede Vrimmel, der ved første Øiekast fremstiller sig for mig som en uhyre stor Lirekasse, hvor Dukkerne dreie sig rundt i naturlig »Takt«, efter Liremandens (Modens) Spil. Tilgiv mig! Jeg veed jeg handler upolitisk, ved
+<pb n="4" xml:id="s4" facs="adl/fibiger/fibiger2/fibi2004"/>
+at paadrage mig Eders Uvenskab i samme Øieblik som jeg netop inderligt ønsker at vinde det Modsatte; men da man saa ofte hører Eder erklære at Politik er noget, Damerne ikke skulle befatte sig med, tænker jeg nok vi kunne blive gode Venner, uden at jeg med diplomatisk Forsigtighed behøver at bestikke Eders Forfængelighed for gjennem den at skaffe mig Adgang til Eders Fortroliged.</p>
+          </div>
+          <pb n="21" xml:id="s21" facs="adl/fibiger/fibiger2/fibi2021"/>
+          <div type="brev" n="3" xml:id="idm139950813956160">
+            <head xml:id="idm139950813955392">Tredie Brev.</head>
+            <p xml:id="idm139950813954976">Jeg er i bette Øieblik kommet hjem fra en Kjøretour ad Strandveien, og medens Indtrykket af alt det Skjønne jeg saa, endnu rører sig uformørket i min Sjæl, trænger jeg til at udtale mig derover. Og til hvem skulde jeg henvende mig, uden til Eder, som jeg omfatter med al Følelsens Inderlighed og med hvem jeg ligesaa gjerne vilde dele min Glaede, som jeg ærligt deltager i den Sorg og Elendighed, der kun formildes og forædles, ved at betragtes som »Vor«.</p>
+            <p xml:id="idm139950813953952">O, hvor Livet er skjønt, hvor Naturen er deilig og livsalig, naar den staaer for os i al sin Sommerpragt, og siger: Kommer til mig I Unge, som Livets Alvor endnu ikke har paatrykt sit Stempel, I min Haves bedste Blomster! Kommer til mig, I Trætte, jeg vil give Eder Hvile! I, som syge og sorrigfulde ere! Jeg vil forbinde de Saar, Verden slog, jeg vil vugge Eders Sorg isøvn, og den skal vaagne, som Glæde. Thi Glæde, Glæde over Livet er det Evangelium, som udgaaer fra mig. Enhver som troer paa den skal blive salig.</p>
+            <pb n="24" xml:id="s24" facs="adl/fibiger/fibiger2/fibi2024"/>
+            <p xml:id="idm139950813943856">Vilde Du endnu, Cecilie,*) blive ved den Forudsætning, »at min saakaldte Idee hver Dag skal tabe i Realitet og Betydning.« Da troe mig, som dog her taler af Erfaring: »Nei, den har ikke tabt i Betydning, men vundet uendeligt, alt som mit Begreb om den Klaredes. Det er mig, der har tabt i Betydning i min egen Forestilling efterhaanden som jeg blev mig dens umaadelige Storhed bevidst! Jeg svimler ved Tanken om Ideen, og føler klart min Afmagt til at fatte den - men kande jeg, vilde jeg ønske den mindre, for selv at forekomme mig større i Forhold til den? Før maatte dens Storhed knuse mig!</p>
+            <p xml:id="idm139950813942768">Paa samme Tid som Pluraliteten lader haant om Forstanden i Almindelighed, naar« den nævnes i Modsætning til Hjertet, og fordømmer den aldeles, naar Talen er om en Aadens Forstand i Særdeleshed, have de dog stor Respect for deres egen, og udtale ikke gjerne de fire - desværre ofte anvendelige Ord: Det forstaaer jeg ikke. Ikke nok med at det ene Menneske taler om det andet, som om de kunde gaae ind og ud af himanden med Træsko, ikke alene dømmer om deres Handlinger, men om Motiverne, ikke alene om deres Ord, men om hvad de formenes at tænke - selv ligeoverfor det Guddommelige ville de gjerne have en Slags Mening, om de end aldrig tænke derover, selv her genere de sig
+<note resp="#ed" anchored="true" xml:id="idm139950813941744">*) See »nogle Blade til Clara Raphael fra Cecilie«.</note>
+<pb n="25" xml:id="s25" facs="adl/fibiger/fibiger2/fibi2025"/>
+for at sige: Jeg forstaaer det ikke. Og naar de sige det er det gjerne som en Undskyldning for den Letsindighed, hvormed de gaae de alvorligste Ting i Livet forbi, og skye enhver dybere Betragtning af Tilværelsen. Er det saaledes, vi skulle advise Erkjendelsen, naar den vil gjøre sig gjældende hos os?! Nei, den sande Indrømmelse af vor Mangel paa Evne til at forstaae maae følges af den inderligste Higen derefter, af den oprigtigste Bestræbelse derfor. »Endnu forstaaer jeg intet!« er det rette Udtryk for Tilstaaelsen af vor Svaghed, thi deri antydes et Haab, som er uadskilleligt fra Troen. Og dette Haab er ikke forfængeligt, det er begrundet i Kjærlighedens Væsen, som intet beholder for sig selv. Er den stor, da skulle vi visseligt blive store ved og i den.</p>
+            <p xml:id="idm139950813919984">Mathilde.</p>
+          </div>
+        </body>
+      </text>
+    </group>
+  </text>
+</TEI>

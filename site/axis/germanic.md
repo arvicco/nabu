@@ -26,10 +26,11 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 57 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 58 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 30 November 2026)</span> |
 |---|---|---|---|---|
+| `adl` | texts | open | not yet wired | not synced yet |
 | `aspr` | texts | attribution | wired · manual | 349 docs / 30,550 passages |
 | `blbooks` | texts | open | wired · manual | 2,497 docs / 230,206 passages |
 | `bosworth-toller` | dictionary | attribution | wired · manual | 62,815 entries |

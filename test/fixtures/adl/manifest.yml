@@ -1,0 +1,51 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Volume files from the public ADL text repository
+# (github.com/kb-dk/public-adl-text-sources, master at 582a264, 2026-08-25),
+# raw-GET from master; plus a trimmed snapshot of the library's copyright
+# overview page, which #fetch materializes as adl-copyright.html. Four files
+# are whole (byte-identical, verified with cmp); three volumes and the page
+# are trims, so adapter_test stays null.
+source: adl
+adapter_test:
+retrieved: '2026-12-07'
+files:
+- path: adl-copyright.html
+  url: https://tekster.kb.dk/pages/adl-overview-copyright
+  whole: false
+  trim: the page's head reduced to its title, the navigation, scripts, styles and footer dropped; the table's
+    header rows (the class counts and the column legend) kept whole and 7 of its 502 volume rows kept
+    verbatim (tycho08tom, fibiger02val, fibiger05tom, ingemann03val, knud08tom, munp3, wessel-lykken)
+- path: texts/munp3.xml
+  url: https://raw.githubusercontent.com/kb-dk/public-adl-text-sources/master/texts/munp3.xml
+  whole: true
+  trim: none (FRI; an unpublished Munch-Petersen poem, verse, no page breaks)
+- path: texts/wessel-lykken.xml
+  url: https://raw.githubusercontent.com/kb-dk/public-adl-text-sources/master/texts/wessel-lykken.xml
+  whole: false
+  trim: FRI; header, front (title page), cast list and the first four speeches of act 1 scene 1 kept, then
+    act 5 cut to the last seven speeches of its tenth scene and the closing line; every kept line verbatim
+- path: texts/fibiger02val.xml
+  url: https://raw.githubusercontent.com/kb-dk/public-adl-text-sources/master/texts/fibiger02val.xml
+  whole: false
+  trim: FRI; header, front, the motto div, the first two paragraphs of the first letter, and of the third
+    letter its head, two paragraphs, the two paragraphs around the anchored note and the signature; every
+    kept line verbatim except one trailing space the cut dropped (no effect on the parsed text)
+- path: texts/fibiger05tom.xml
+  url: https://raw.githubusercontent.com/kb-dk/public-adl-text-sources/master/texts/fibiger05tom.xml
+  whole: true
+  trim: none (FRI; a facsimile-only skeleton — page breaks, no transcribed text)
+- path: texts/tycho08tom.xml
+  url: https://raw.githubusercontent.com/kb-dk/public-adl-text-sources/master/texts/tycho08tom.xml
+  whole: true
+  trim: none (the DSL rejected-class specimen)
+- path: texts/knud08tom.xml
+  url: https://raw.githubusercontent.com/kb-dk/public-adl-text-sources/master/texts/knud08tom.xml
+  whole: false
+  trim: the SATS m.v. rejected-class specimen; header with the first of its 23 work bibls, the front cut to
+    its first page break, the body to the first work div; every kept line verbatim
+- path: texts/schemas.xml
+  url: https://raw.githubusercontent.com/kb-dk/public-adl-text-sources/master/texts/schemas.xml
+  whole: true
+  trim: none (the rejected non-volume grain in texts/)

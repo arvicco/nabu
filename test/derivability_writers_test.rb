@@ -384,6 +384,11 @@ class DerivabilityWritersTest < Minitest::Test
   # hab_edoc_fetch writes each edition's mets.xml and the admitted
   # transcripts (tmp+rename) plus its state file into canonical/hab-edoc/
   # inside Adapter#fetch, atticking the vanished — the same law kind.
+  # The adl adapter writes ONE file, canonical/adl/adl-copyright.html (the
+  # library's copyright overview page verbatim, tmp+rename, rewritten only
+  # when its bytes change) inside Adapter#fetch, declared in the adapter's
+  # materialized_paths — the ben_yehuda_period_fetch law kind, a pinned
+  # sidecar beside the git tree.
   WRITER_ALLOWLIST = %w[
     nabu/store/text_normalized_diet.rb
     nabu/ops/rebuild_census.rb nabu/ops/db_snapshot.rb
@@ -408,7 +413,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/fetch/zip_range_fetch.rb
     nabu/fetch/pleias_shard_fetch.rb
     nabu/fetch/poma_fetch.rb nabu/fetch/bu_ajami_fetch.rb nabu/adapters/leme_fetch.rb nabu/fetch/dicta_library_fetch.rb
-    nabu/fetch/ben_yehuda_period_fetch.rb
+    nabu/fetch/ben_yehuda_period_fetch.rb nabu/adapters/adl.rb
     nabu/fetch/seal_fetch.rb nabu/fetch/aio_fetch.rb nabu/adapters/runesdb_lido_fetch.rb
     nabu/fetch/statutes_realm_fetch.rb
     nabu/adapters/hrcak_marulana_fetch.rb
