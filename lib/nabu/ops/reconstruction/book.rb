@@ -366,6 +366,11 @@ module Nabu
            "crawl, and a crawl start refuses a tree older than that — a copy from an earlier point restored " \
            "over a newer one; `bin/nabu reconstruct positions` shows the tree here, the newest seen here and " \
            "the copy's position, and `--forget SLUG` is the deliberate step back.", "",
+           "To take a restore copy while the crawl keeps running on this box, skip the stop: the export " \
+           "pauses a live crawl for the length of its own source's copy, checks that copy exactly against " \
+           "the paused tree, and resumes the crawl — under the approval it ran under; a failed copy still " \
+           "resumes it. The other box then holds the point the copy reached while this box crawls past it, " \
+           "so restoring that copy back here is refused as older.", "",
            "After the receiving box loads the source (`bin/nabu runs start load SLUG`, or its rebuild), " \
            "`bin/nabu reconstruct verify --against DEST/reconstruction-manifest.yml --scope SLUG --strict` " \
            "compares that source alone with the reference."]

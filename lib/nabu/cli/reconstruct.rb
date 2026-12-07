@@ -10,7 +10,7 @@ require_relative "../ops/reconstruction/scope"
 require_relative "../ops/reconstruction/transfer"
 require_relative "../ops/reconstruction/positions"
 require_relative "../ops/crawl_positions"
-require_relative "../ops/trickle"
+require_relative "../ops/long_runs"
 
 # Nabu::CLI — the `nabu reconstruct` subcommand family (ReconstructCLI).
 # Carved out of lib/nabu/cli.rb, the registry that loads it.
@@ -76,6 +76,19 @@ module Nabu
       other path keeps the digest an earlier export to the same DEST made
       (or is recorded undigested). A slug whose tree is not in the set is
       named as re-synced on the receiver.
+
+      A crawl running on this box is PAUSED for the length of its own
+      source's copy (its own stop, then its own start again — under the
+      approval its run had), and that copy is checked exactly against the
+      paused tree before the crawl resumes; a tree that moved is not
+      recorded, and a failed copy still resumes the crawl. The copy's
+      local/ carries no live process: run cards marked running arrive
+      stopped (each naming the command that resumes it there), open
+      approval runs arrive closed, and pid files, stop flags and this
+      box's seen-position marks stay behind. A scoped copy that leaves the
+      instance behind still carries each copied crawl's approvals and run
+      cards, and the record names each crawl's position as copied
+      (`reconstruct positions --against` reads it).
     HELP
     option :threshold, type: :numeric, default: 30,
                        desc: "minutes of last-sync time that put a tree in the set"
@@ -319,7 +332,8 @@ module Nabu
         end
         crawl_state = ->(slug) { Nabu::Ops::Reconstruction::Carry.state_files(local_dir: config.local_dir, slug: slug) }
         transfer = Nabu::Ops::Reconstruction::Transfer.new(result: result, root: Config::PROJECT_ROOT, dest: dest,
-                                                           manifest: builder, out: $stdout, crawl_state: crawl_state)
+                                                           manifest: builder, out: $stdout, crawl_state: crawl_state,
+                                                           pause: crawl_pause(config, registry))
         transfer.run!
         check = "nabu reconstruct check #{Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE}"
         check += " --scope #{result.scope}" if result.scope
@@ -327,6 +341,27 @@ module Nabu
             "rsync back, then `#{check}`"
       ensure
         catalog&.disconnect
+      end
+
+      # A live crawl is paused for the length of its own tree's copy,
+      # through the long-run control surface's own crawl stop and start
+      # (its flag and clean end; restarted under the approval its live card
+      # names, if any). Live = its runner's pid file names a live process.
+      def crawl_pause(config, registry)
+        cards = Nabu::Ops::LongRuns.cards(config.local_dir)
+        control = Nabu::Ops::LongRuns::Control.new(config: config, registry: registry, cards: cards)
+        live = lambda do |slug|
+          paths = Nabu::Ops::Trickle::Paths.for(local_dir: config.local_dir, slug: slug)
+          next nil unless Nabu::Ops::Trickle::Control.new(paths: paths, canonical_dir: config.canonical_dir).running_pid
+
+          { approval: cards.live.find { |card| card.kind == "crawl" && card.scope == slug }&.approval }
+        end
+        start = lambda do |slug, approval_id|
+          control.start_crawl(registry[slug], approval: approval_id && control.approvals.find(approval_id))
+        end
+        Nabu::Ops::Reconstruction::CrawlPause.new(
+          live: live, stop: ->(slug) { control.stop_crawl(slug) }, start: start, out: $stdout
+        )
       end
 
       def parse_scope(text, registry)

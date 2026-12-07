@@ -213,6 +213,8 @@ bin/nabu runs start crawl SLUG
 
 The copy carries the crawl's position in its tree (the held payloads and the crawl ledger) and, beside it, the source's approvals and run cards with their processes stripped: a card that was running arrives stopped, naming the command that resumes it, and an approval's open run arrives closed, its terms and what earlier runs consumed unchanged. The crawl continues from the copied position, never from the start. Each box remembers the newest position it has seen of each crawl, and a crawl start refuses a tree older than that — a copy from an earlier point restored over a newer one; `bin/nabu reconstruct positions` shows the tree here, the newest seen here and the copy's position, and `--forget SLUG` is the deliberate step back.
 
+To take a restore copy while the crawl keeps running on this box, skip the stop: the export pauses a live crawl for the length of its own source's copy, checks that copy exactly against the paused tree, and resumes the crawl — under the approval it ran under; a failed copy still resumes it. The other box then holds the point the copy reached while this box crawls past it, so restoring that copy back here is refused as older.
+
 After the receiving box loads the source (`bin/nabu runs start load SLUG`, or its rebuild), `bin/nabu reconstruct verify --against DEST/reconstruction-manifest.yml --scope SLUG --strict` compares that source alone with the reference.
 
 Instance-specific steps (credentials, correspondence with sources) live outside the public tree.

@@ -67,10 +67,10 @@ class ReconstructionTransferTest < Minitest::Test
     end
   end
 
-  def transfer(result, **extra)
+  def transfer(result, out: StringIO.new, **extra)
     positions = extra.delete(:positions)
     Transfer.new(result: result, root: @tmp, dest: @dest, manifest: builder(result, positions: positions),
-                 out: StringIO.new, **extra).run!
+                 out: out, **extra).run!
   end
 
   # --- the crawl position travels with every copy --------------------------
@@ -151,6 +151,60 @@ class ReconstructionTransferTest < Minitest::Test
     assert_equal record, File.read(File.join(@dest, Transfer::MANIFEST_FILE)),
                  "copying twice changes nothing, the carried card and approval included"
     assert_equal tree, Manifest.digest(@dest)
+  end
+
+  # --- a live crawl is paused for its own source's copy -----------------------
+
+  CrawlPause = Nabu::Ops::Reconstruction::CrawlPause
+
+  # The fake crawl of rail: running until stopped; stop and start land in
+  # +events+ and, as lines, in the transfer's own output (the order of
+  # record against its "exporting" lines).
+  def live_pause(events, out)
+    running = { "rail" => { approval: "20261129-crawl-rail" } }
+    CrawlPause.new(live: ->(slug) { running[slug] },
+                   stop: lambda { |slug|
+                     events << [:stop, slug]
+                     running.delete(slug)
+                   },
+                   start: lambda { |slug, approval|
+                     events << [:start, slug, approval]
+                     running[slug] = { approval: approval }
+                   },
+                   out: out, wait: 1, sleeper: ->(_) {})
+  end
+
+  def test_a_live_crawl_is_paused_for_its_trees_copy_only_and_the_copy_is_checked_exactly
+    events = []
+    out = StringIO.new
+    record = transfer(set, out: out, pause: live_pause(events, out))
+
+    assert_equal [[:stop, "rail"], [:start, "rail", "20261129-crawl-rail"]], events
+    lines = out.string.lines.map(&:strip)
+    order = ["exporting local", "exporting canonical/rail", "pausing the live crawl of rail",
+             "canonical/rail: the copy matches the paused tree exactly", "resumed the crawl of rail"]
+    positions = order.map { |text| lines.index { |line| line.start_with?(text) } }
+    assert positions.all?, "every step is logged: #{lines.inspect}"
+    assert_equal positions.sort, positions, "only the crawl's own tree waits on its pause"
+    rail = record["trees"].find { |tree| tree["path"] == "canonical/rail" }
+    assert_equal Manifest.digest(File.join(@canonical, "rail"))["sha256"], rail["sha256"]
+  end
+
+  def test_a_tree_that_moves_during_its_copy_is_refused_and_the_crawl_still_resumes
+    events = []
+    live = File.join(@canonical, "rail")
+    moving = lambda do |path|
+      File.write(File.join(live, "late.xml"), "<late/>") if path == live
+      Manifest.digest(path)
+    end
+
+    error = assert_raises(CrawlPause::Error) do
+      transfer(set, pause: live_pause(events, StringIO.new), digest: moving)
+    end
+    assert_match(%r{canonical/rail: the copy differs from the paused tree}, error.message)
+    assert_equal [[:stop, "rail"], [:start, "rail", "20261129-crawl-rail"]], events,
+                 "a failed copy still resumes the crawl"
+    refute_path_exists File.join(@dest, Transfer::MANIFEST_FILE), "nothing is recorded for a moving tree"
   end
 
   # The destination continues the crawl from the point the copy reached,

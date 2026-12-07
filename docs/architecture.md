@@ -3675,6 +3675,21 @@ naming the source and its numbers:
   fails; 1.9% short passes with a `note` line saying so. Growth is never
   a shortfall.
 
+**A live crawl is paused for its own copy.** A crawl running on the
+origin box during an export is paused for the length of its own
+source's copy (`Reconstruction::CrawlPause`, wired through the long-run
+control surface's own crawl stop and start): the crawl's stop flag ends
+it cleanly between requests, the copy waits until its runner's pid file
+is gone (a crawl that ends by loading what it fetched keeps its process
+for the load, which only reads the tree), the tree is copied, and the
+copy is checked EXACTLY against the paused tree — the two digests equal
+byte for byte, no tolerance for a moving target — before the crawl is
+started again, under the approval its live card named. That digest is
+the one the record carries. A tree that moved is refused and not
+recorded; a failed copy still resumes the crawl; a crawl that does not
+end within the wait (`CrawlPause::WAIT`) is not copied, and the message
+names the restart command. The other trees' copies never wait on it.
+
 **Long runs travel by their position, never by their process.** A long
 run's resumable position is what it has already written: a crawl's
 canonical tree (its held payloads and the paced-crawl engine's ledger,

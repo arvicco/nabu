@@ -3,6 +3,7 @@
 require "fileutils"
 require_relative "backup_set"
 require_relative "carry"
+require_relative "crawl_pause"
 require_relative "manifest"
 
 module Nabu
@@ -32,8 +33,15 @@ module Nabu
         # (ledger in the tree, approval terms in local/) travels with
         # EVERY copy. scrub: strips runner state from the copy of local/
         # (Carry.scrub!).
+        # pause: a CrawlPause — a live crawl's tree is copied with its crawl
+        # paused, and the copy checked exactly against the paused tree
+        # before the crawl resumes (nil = no crawl is live, or none is
+        # looked for).
+        # digest: path → its digest (Manifest.digest; a seam for tests).
         def initialize(result:, root:, dest:, manifest:, out: $stdout, crawl_state: nil,
-                       scrub: Carry.method(:scrub!))
+                       scrub: Carry.method(:scrub!), pause: nil, digest: Manifest.method(:digest))
+          @pause = pause
+          @digest = digest
           @result = result
           @root = root
           @dest = dest
@@ -94,7 +102,37 @@ module Nabu
                     "#{done[:removed].size} pid/stop/seen file(s) removed")
         end
 
-        def copy_entry(_entry, _rel, copy) = copy.call
+        # A crawl tree is copied with its live crawl paused and checked
+        # exactly while still paused: the copy's digest must equal the
+        # paused tree's, byte for byte (no tolerance for a moving target);
+        # that digest is the one the record carries.
+        def copy_entry(entry, rel, copy)
+          return copy.call unless @pause && entry.kind == "crawls"
+
+          @pause.around(entry.slug) do
+            copy.call
+            exact!(rel)
+          end
+        end
+
+        def exact!(rel)
+          paused = @digest.call(File.join(@root, rel))
+          copied = @digest.call(File.join(@dest, rel))
+          unless paused == copied
+            raise CrawlPause::Error,
+                  "#{rel}: the copy differs from the paused tree (#{words(paused)} paused, #{words(copied)} " \
+                  "copied) — not recorded; copy it again"
+          end
+
+          @digests[rel] = copied
+          @out.puts("  #{rel}: the copy matches the paused tree exactly (#{words(copied)})")
+        end
+
+        def words(digest)
+          return "absent" if digest.nil?
+
+          "#{digest['files']} files / #{digest['bytes']} B / #{digest['sha256'][0, 12]}"
+        end
 
         # The record an earlier export left at DEST — its digests stand for
         # the trees this copy does not carry. A scoped copy only; a whole
