@@ -1696,25 +1696,19 @@ namespace :trickle do
     control.stop_crawl(slug, wait: Float(wait))
   end
 
-  desc "List every trickle in local/trickle/: running or finished, held/remaining, last log line"
+  # The roster of every declared paced crawl (Nabu::Ops::RunRoster — the
+  # same as `bin/nabu runs roster`): every source whose adapter declares
+  # paced crawls, never only the ones with files in local/trickle/.
+  desc "List every declared paced crawl: state, held/remaining, approval, the command to start/stop it"
   task :status do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
-    require "nabu/ops/trickle"
+    require "nabu/ops/run_roster"
 
     config = Nabu::Config.load
-    registry = Nabu::SourceRegistry.load(config.sources_path)
-    # held/remaining from DISK (the offline diagnosis the SUMMARY takes),
-    # never the log's last slice line — that freezes for a whole slice.
-    counts = lambda do |slug|
-      adapter = registry[slug]&.build_adapter
-      next nil unless adapter.respond_to?(:paced_crawls)
-
-      Nabu::Ops::Trickle::Control.disk_counts(adapter.paced_crawls(File.join(config.canonical_dir, slug)))
-    rescue Nabu::Error
-      nil
-    end
-    Nabu::Ops::Trickle::Control.status(dir: File.join(config.local_dir, Nabu::Ops::Trickle::DIRNAME), counts: counts)
+    roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
+                                      canonical_dir: config.canonical_dir, local_dir: config.local_dir)
+    print Nabu::Ops::RunRoster.render(roster.rows)
   end
 end
 

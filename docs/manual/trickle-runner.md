@@ -65,41 +65,66 @@ source's census or do a full sync, stop the trickle, sync, start again.
 bundle exec rake trickle:status
 ```
 
-EXPECT one line per source that has ever trickled:
+(or `bin/nabu runs roster`, the same output; `bin/nabu runs roster
+wellcome` shows one source lane by lane, `--json` one object per
+source). EXPECT the ROSTER: a header, then two lines for EVERY source
+whose adapter declares paced crawls — whether or not it ever ran on
+this box — live first, then stopped or died, then never run, then
+complete or suspended:
 
 ```
-wellcome: RUNNING (pid 12345) — held 1240, remaining 30058 (on disk); last: 2026-11-23T10:33:02Z BEAT wellcome/zips #2: 10 request(s) this slice, +6 held this slice, held 1240, remaining 30058
+paced crawls: 9 declared — 1 running, 1 stopped, 5 complete, 2 suspended
+  wellcome             running (pid 12345)  held 22,240, remaining 7,699 (as logged) approval: none
+      stop: bin/nabu runs stop 20261206T090000Z-crawl-wellcome · last 2026-12-06 10:33 UTC: BEAT wellcome/zips #2: 10 request(s) this slice, +6 held this slice, held 22240, remaining 7699
+  e-rara               stopped              held 3,485, remaining 19,280         approval: none
+      start: bin/nabu runs start crawl e-rara · stopped: clean stop at 927158: HTTP 503 — reduce on trouble — upstream asked the crawl to stop
+  damos                complete             held 5,890, remaining 0              approval: none
+      no start: the crawl ledger marks every lane's cone exhausted (last slice 2026-11-13) — nothing left to fetch · last 2026-11-13 18:30 UTC: slice items: cone_exhausted, +0 held, held 5890
+  ntvmr                suspended            held unknown, remaining unknown      approval: none
+      no start: suspended by declaration: robots.txt disallows … — no start applies until the declaration is lifted
 ```
 
-The held/remaining numbers are counted from DISK at the moment you ask
-(the same offline count the SUMMARY line takes), so they move while a
-slice runs. `last:` is the newest stamped event line of the log, never a
-traceback line. When that event handed a finished crawl's fetch to its
+The states: `running (pid N)`; `stopped` with the runner's own reason
+(its SUMMARY line); `died (pid N)` — a pidfile whose process is gone
+without the SUMMARY line; `complete` — the crawl ledger's last slice of
+every lane found the cone's end; `suspended` — declared in the adapter's
+code, with its reason; `idle` — never trickled here, but sync or rail
+steps have crawled it; `never run`. The `approval:` column names a
+written crawl approval when one stands (`bin/nabu runs approvals`
+details it). The second line is the command to act — start/resume,
+stop while live (the rake stop for a runner started before run cards),
+or why no start applies — then the stop reason or the last event.
+
+The held/remaining numbers are the crawl ledger's last slice (summed
+over the lanes) — the roster never scans `canonical/`, so it answers at
+once; a running crawl shows a newer BEAT line's numbers when the log has
+one (`(as logged)`), and a source with no recorded slice reads
+`unknown`. The last event is the newer of the log's newest stamped event
+line (never a traceback line) and the newest ledgered slice. When that
+event handed a finished crawl's fetch to its
 follow-up load, the outcome of that load's run card comes next
 (`load finished, exit 0`, `load reads died (…)`, or `its load card … is
 not in …/local/runs`). When unstamped crash output follows the event, the
 line ends with `a crash trace follows in the log (SomeError)`, giving only
-the exception class. The full trace stays in the log. When the source's lanes
-cannot be counted (an unknown slug), the newest logged numbers stand,
-marked `(as logged)`.
+the exception class. The full trace stays in the log.
 
-`finished` means the runner exited and wrote its SUMMARY line. A
-finished line states why the crawl ended right after the word, in the
-SUMMARY's own words (its text after the duration), before the numbers
-and before `last:` — which matters once the crawl's follow-up load has
-run, because the LOAD line is then the newest event:
+`stopped` means the runner exited and wrote its SUMMARY line; the
+second line states why the crawl ended in the SUMMARY's own words (its
+text after the duration), then the last event when it is newer than
+the SUMMARY — which matters once the crawl's follow-up load has run,
+because the LOAD line is then the newest event:
 
 ```
-e-rara: finished — stopped: clean stop at 927158: HTTP 503 — reduce on trouble — upstream asked the crawl to stop; held 3485, remaining 19280 (on disk); last: 2026-11-29T20:46:28Z LOAD e-rara (run card …) — the finished crawl loads what it fetched; …; load finished, exit 0
+      start: bin/nabu runs start crawl e-rara · stopped: clean stop at 927158: HTTP 503 — reduce on trouble — upstream asked the crawl to stop · last 2026-11-29 20:46 UTC: LOAD e-rara (run card …) — the finished crawl loads what it fetched; …; load finished, exit 0
 ```
 
-An exhausted list reads `stopped: cone end — every lane exhausted`, a
-spent approval `stopped: limit reached — hours: …` (or `— bytes: …`), a
-graceful stop `stopped: stop requested`, a failure `stopped: fatal: …`.
-A running crawl and a `DIED` one carry no `stopped:` part. `DIED`
-means its process is gone without one (killed hard, or the machine went
-down) — start it again; the crawl resumes at its frontier. With no
-trickles at all: `no trickles (…/local/trickle holds no runner state)`.
+An exhausted list reads `stopped: cone end — every lane exhausted` (and
+the row itself reads `complete` once the ledger records the cone's
+end), a spent approval `stopped: limit reached — hours: …` (or `—
+bytes: …`), a graceful stop `stopped: stop requested`, a failure
+`stopped: fatal: …`. `died (pid N)` means its process is gone without
+a SUMMARY (killed hard, or the machine went down) — start it again; the
+crawl resumes at its frontier.
 
 The full progress log is `local/trickle/<slug>.log`, written line by
 line as it happens (safe to `tail -f`): a `START` line per lane (held,
@@ -136,7 +161,8 @@ plain `kill` (TERM) is the same graceful stop.
 
 The SUMMARY line names the reason:
 
-- `cone end — every lane exhausted` — the crawl is complete.
+- `cone end — every lane exhausted` — the crawl is complete (the roster
+  then reads `complete`: no start applies).
 - `N consecutive zero-yield slice(s) — the declared budget …` — the
   source's own declared stop (a refusal desert or a block); read the
   last slice reports in the log before restarting.
@@ -174,7 +200,7 @@ of continuous crawling, landing roughly 9 GB of zips under
 `canonical/wellcome/zips/`. Fire it once, check `trickle:status` when
 convenient, load with `bin/nabu sync wellcome --parse-only` whenever the
 held count has moved enough to matter, and let it run. If the machine
-sleeps or restarts, `trickle:status` reports `DIED`; start it again.
+sleeps or restarts, `trickle:status` reports `died`; start it again.
 
 ## Where the state lives
 

@@ -3269,13 +3269,27 @@ BEAT line every 10 requests inside a slice (counted from the slice's
 starting state and its answers), a SLICE line per slice (`+N held, held H,
 remaining R`) with the slice report indented under it, a RETRY line per
 transient-failure wait, then STOP and SUMMARY; a clean exit removes the
-pidfile and consumes the flag. `trickle:status` reads every entry (RUNNING /
-finished / DIED — a dead pid without a SUMMARY line; a finished entry states
-its stop reason from the SUMMARY's own text first), its held/remaining
-counted from disk by the lanes' offline diagnosis, never the log; its `last:`
-is the newest stamped event line, followed by a follow-up load's run-card
-outcome when that event names one. Unstamped crash output after the event
-is named by its exception class and never shown as the event. The runner only
+pidfile and consumes the flag. `trickle:status` and `nabu runs roster`
+print the ROSTER (`Nabu::Ops::RunRoster`): one row per registered source
+whose adapter declares paced crawls (`#paced_crawls`), whether or not it
+ever ran on this box — never only the ones with files in `local/trickle/`.
+A row's state is read, in order: running (the pidfile's process alive);
+suspended (a lane's `Schedule` declares `suspended:`, with its reason);
+complete (every lane's ledgered last slice records the cone's end — the
+rail plan's exhaustion rule); died (a pidfile whose process is gone — a
+clean exit removes it); stopped, with the SUMMARY's own reason; idle (no
+trickle state, but the crawl ledger holds slices from sync / rail steps);
+never run. Held/remaining are the lanes' ledgered last slices summed — a
+running one-lane crawl reads a newer BEAT line instead — and "unknown" when
+a lane has none: the roster never scans canonical/ (no universe, no held?
+oracle), so it stays quasi-instant. The last event is the newer of the
+log's newest stamped event line (followed by a follow-up load's run-card
+outcome when that event names one; unstamped crash output after it is
+named by its exception class, never shown as the event) and the newest
+ledgered slice. Each row names whether a written crawl approval stands
+(§20) and the command to act: `bin/nabu runs start crawl SLUG`, `bin/nabu
+runs stop ID` while live (the rake stop for a card-less runner), or why no
+start applies (complete, suspended). The runner only
 crawls: it never loads, never syncs, never touches db/; the loop reads the
 log and the crawl ledger and controls nothing in it. A crawl that ends —
 however it ends — having added payloads writes a QUEUED `load` run card for
@@ -3291,7 +3305,7 @@ surface's crawl kind (`Nabu::Ops::LongRuns`, `nabu runs start crawl SLUG`,
 starter rule. The detach itself is `Nabu::Ops::DetachedSpawn`, the one
 spawn every long run uses. The on-disk state under `local/trickle/` keeps
 its names and formats, so a runner started by older code (one with no run
-card) is still read by `trickle:status`, stopped by `trickle:stop` and
+card) is still read by the roster, stopped by `trickle:stop` and
 named by `nabu runs` on a line of its own.
 
 ## 20. Run cards and the overlap table
