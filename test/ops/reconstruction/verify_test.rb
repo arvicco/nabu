@@ -493,6 +493,57 @@ class ReconstructionVerifyTest < Minitest::Test
     assert_equal :unknown, unknown.source_rows.first.status, "no crawl lanes to count here — never a pass"
   end
 
+  # --- a scope: the receiver took part of the reference ----------------------
+
+  def scoped(manifest_hash, text)
+    Verify.new(registry: @registry, catalog: @catalog, fulltext: @fulltext, census_path: nil,
+               capabilities: { "capabilities" => { "search" => { "surfaces" => { "mcp" => ["nabu_search"] },
+                                                                 "layers" => %w[shelf] } },
+                               "layers" => { "shelf" => { "home" => "local/shelves/local-notes/" } } },
+               tools: { "nabu_search" => {} }, homes: module_homes, against: manifest_hash,
+               scope: Nabu::Ops::Reconstruction::Scope.parse(text, registry: @registry)).run
+  end
+
+  def partial_reference
+    hash = manifest("greek" => manifest_source("carried", 1, 2, "urn:g:1:0"),
+                    "vanished" => manifest_source("resynced", 4, 9, "urn:v:1:0", phrase: "\"x\""),
+                    "elsewhere" => manifest_source("carried", 7, 7))
+    hash["census"]["documents"] = 99
+    hash["trees"] = [{ "path" => "canonical/greek", "kind" => "crawls", "source" => "greek",
+                       "bytes" => 1, "files" => 1, "sha256" => "a" * 64 },
+                     { "path" => "canonical/elsewhere", "kind" => "manual", "source" => "elsewhere",
+                       "bytes" => 1, "files" => 1, "sha256" => "b" * 64 }]
+    hash
+  end
+
+  def test_a_scoped_verify_of_a_correct_partial_receiver_reads_correct
+    unscoped = against_with(partial_reference, homes: module_homes)
+    assert unscoped.failed?(strict: true), "unscoped, the sources it did not take read missing"
+
+    result = scoped(partial_reference, "greek")
+    assert_equal ["greek"], result.source_rows.map(&:slug)
+    refute result.failed?(strict: true), "judged on what it took, never on what it did not"
+    assert_empty result.new_sources
+    assert_empty result.capability_gaps, "library-wide homes are not compared under a scope"
+    card = Verify.render(result)
+    assert_match(/scope greek: 1 of 3 reference source\(s\)/, card)
+    assert_match(/census: not compared under a scope/, card)
+    assert_match(/capability homes: not compared under a scope/, card)
+  end
+
+  def test_a_path_class_scope_takes_the_sources_carried_as_that_class
+    result = scoped(partial_reference, "crawls")
+    assert_equal ["greek"], result.source_rows.map(&:slug)
+  end
+
+  def test_a_scoped_verify_still_fails_inside_its_scope
+    set_counts("greek", documents: 1, passages: 1)
+    result = scoped(partial_reference, "greek")
+    assert result.failed?(strict: true)
+    assert_match(/FAIL greek: carried — counts must match the reference exactly: documents 1 → 1, passages 2 → 1/,
+                 Verify.render(result))
+  end
+
   def test_manifest_loading_rejects_other_schemas
     path = File.join(@tmp, "manifest.yml")
     File.write(path, YAML.dump(manifest.merge("schema" => 2)))

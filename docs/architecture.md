@@ -3621,6 +3621,36 @@ bytes, the rest re-syncs from upstream, and one private reference
 manifest records what the origin box held so the receiver can prove it
 arrived.
 
+**One full record, checked in part (scopes).** A second box may take
+only part of the library, or take it in stages. The reference manifest
+stays ONE full record of the whole holding — every source row, every
+backup-set path — and the instruments take a `--scope` that narrows
+what they look at (`Reconstruction::Scope`): source slugs, desk names
+(expanded through the registry's axis membership), and the path classes
+`instance` (local/), `vectors`, `crawls`, `manual`, `huge` and `attics`
+— the kind every backup-set entry carries (`BackupSet::Entry#kind`,
+recorded on each `trees[]` row as `kind` and `source`).
+
+- `reconstruct backupset --scope S` lists that part of the set; with
+  `--export DEST` it copies only that part (`Reconstruction::Transfer`),
+  digests the copy of that part, and writes the full record beside it:
+  every path outside the scope keeps the digest an earlier export to the
+  same DEST recorded, or is recorded undigested (`sha256: null`). Copies
+  made part by part therefore grow one record, and copying the same part
+  twice changes nothing.
+- `reconstruct check MANIFEST --scope S` re-digests only the trees the
+  scope takes; the rest are counted as "outside the scope, not
+  compared", never absent. An undigested tree inside the scope fails —
+  the record cannot prove it.
+- `reconstruct verify --against MANIFEST --scope S` compares only the
+  scope's sources (by slug, desk, or the class of their carried trees);
+  the library-wide census, the capability homes and the new-source list
+  belong to the whole holding and are not compared.
+
+A correct partial copy therefore reads correct, and a missing, short or
+changed file inside the scope still fails, with the file and byte delta
+stated.
+
 **How strict the arrival check is.** `reconstruct verify --against
 MANIFEST` compares every source of the record with this box. Carried
 trees and pinned downloads must match the reference's counts exactly. A

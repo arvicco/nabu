@@ -318,6 +318,12 @@ module Nabu
            "state does not travel live: the export leaves crawl pid files and stop flags behind, and the " \
            "run cards still marked running and the run approvals that ride in `local/` describe processes " \
            "on the reference box, never runs on the receiver.", "",
+           "Part of the set travels the same way: `--scope` (source slugs, desks, or the path classes " \
+           "`instance`, `vectors`, `crawls`, `manual`, `huge`, `attics`) narrows the card and the copy, and " \
+           "the manifest beside the copy stays one full record of the whole set — the part just copied is " \
+           "digested, every other path keeps the digest of an earlier copy to the same place. " \
+           "`bin/nabu reconstruct check` and `bin/nabu reconstruct verify --against` take the same " \
+           "`--scope` option, so a correct partial copy reads correct.", "",
            "Restore order, on the receiving box: prove the bytes arrived with `bin/nabu reconstruct check " \
            "DEST/reconstruction-manifest.yml --root DEST`, then clone and tools (section 1), then restore the " \
            "set — all but its `.attic/` subtrees — then enable and sync the remainder desk by desk (section 3), " \

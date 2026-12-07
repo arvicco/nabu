@@ -50,13 +50,37 @@ module Nabu
         RUNNER_STATE_EXCLUDES = %w[trickle/*.pid trickle/*.stop].freeze
 
         # excludes: rsync patterns relative to the entry's own directory.
-        Entry = Data.define(:path, :reason, :bytes, :excludes) do
-          def initialize(path:, reason:, bytes:, excludes: [])
+        # kind: the path class a Scope names it by (Scope::CLASSES);
+        # slug: the source whose tree (or attic) it is, nil for the
+        # instance and the vectors.
+        Entry = Data.define(:path, :reason, :bytes, :excludes, :kind, :slug) do
+          def initialize(path:, reason:, bytes:, excludes: [], kind: nil, slug: nil)
             super
           end
         end
-        Result = Data.define(:entries, :threshold, :resync_count, :resync_seconds, :resync_unmeasured) do
+
+        # entries: what this card (and an export) carries — the whole set,
+        # or its part a scope takes (#within); all_entries: always the
+        # whole set (the one full reference record describes all of it);
+        # uncarried: scope slugs whose tree is not in the set at all (they
+        # re-sync from upstream on the receiver).
+        Result = Data.define(:entries, :threshold, :resync_count, :resync_seconds, :resync_unmeasured,
+                             :all_entries, :scope, :uncarried) do
+          def initialize(entries:, threshold:, resync_count:, resync_seconds:, resync_unmeasured:,
+                         all_entries: nil, scope: nil, uncarried: [])
+            super(entries: entries, threshold: threshold, resync_count: resync_count,
+                  resync_seconds: resync_seconds, resync_unmeasured: resync_unmeasured,
+                  all_entries: all_entries || entries, scope: scope, uncarried: uncarried)
+          end
+
           def total_bytes = entries.sum { |entry| entry.bytes.to_i }
+
+          # The part of the set +scope+ takes (a Reconstruction::Scope).
+          def within(scope)
+            taken = all_entries.select { |entry| scope.tree?(kind: entry.kind, source: entry.slug) }
+            carried = all_entries.filter_map(&:slug)
+            with(entries: taken, scope: scope, uncarried: scope.slugs.to_a.sort - carried)
+          end
         end
 
         def initialize(registry:, verdicts:, ledger:, canonical_dir:, local_dir:, vectors_path:,
@@ -80,6 +104,13 @@ module Nabu
 
         def self.render(result)
           lines = ["reconstruct backupset — the combined path: back up these, re-sync the rest", ""]
+          if result.scope
+            lines[0] += " (scope: #{result.scope} — #{result.entries.size} of #{result.all_entries.size} paths)"
+            unless result.uncarried.empty?
+              lines << "  not in the set (re-synced from upstream on the receiver): #{result.uncarried.join(', ')}"
+              lines << ""
+            end
+          end
           result.entries.each do |entry|
             size = (entry.bytes ? human(entry.bytes) : "-").rjust(8)
             lines << "  #{size}  #{entry.path}  — #{entry.reason}"
@@ -113,7 +144,11 @@ module Nabu
         # trailing slash), so --delete is scoped to that entry's own copy
         # and never touches a sibling under dest. --delete-excluded prunes
         # the runner state an earlier copy may still carry.
-        def self.export(result, root:, dest:)
+        #
+        # around: (entry, rel, copy) → wraps one entry's copy (copy.call
+        # runs the rsync) — the transfer's hook for pausing a live crawl
+        # around its own tree (Reconstruction::Transfer).
+        def self.export(result, root:, dest:, around: nil)
           root = File.expand_path(root)
           result.entries.each do |entry|
             rel = Pathname(File.expand_path(entry.path)).relative_path_from(Pathname(root)).to_s
@@ -121,8 +156,11 @@ module Nabu
             # Per entry, into its own parent under dest: portable where
             # rsync --relative's /./ anchor is not (macOS openrsync).
             target = File.join(dest, File.dirname(rel))
-            FileUtils.mkdir_p(target)
-            Nabu::Shell.run(*rsync_argv(entry, File.join(root, rel), "#{target}/"))
+            copy = lambda do
+              FileUtils.mkdir_p(target)
+              Nabu::Shell.run(*rsync_argv(entry, File.join(root, rel), "#{target}/"))
+            end
+            around ? around.call(entry, rel, copy) : copy.call
           end
         end
 
@@ -159,11 +197,11 @@ module Nabu
           if Dir.exist?(@local_dir)
             entries << entry(@local_dir, "the instance: rulings, grants, shelves, ledger, mined layers " \
                                          "(non-derivable; crawl pid files and stop flags stay behind)",
-                             excludes: RUNNER_STATE_EXCLUDES)
+                             excludes: RUNNER_STATE_EXCLUDES, kind: "instance")
           end
           if File.exist?(@vectors_path)
             entries << entry(@vectors_path, "semantic vectors — time-heavy enrichment (the cost-law " \
-                                            "exception in db/)")
+                                            "exception in db/)", kind: "vectors")
           end
           entries
         end
@@ -173,7 +211,7 @@ module Nabu
             tree = File.join(@canonical_dir, slug)
             next unless Dir.exist?(tree)
 
-            entry(tree, "paced rail — months-class to re-crawl politely")
+            entry(tree, "paced rail — months-class to re-crawl politely", kind: "crawls", slug: slug)
           end
         end
 
@@ -187,7 +225,8 @@ module Nabu
             tree = File.join(@canonical_dir, slug)
             next unless Dir.exist?(tree)
 
-            entry(tree, "manual acquisition — human-hours to re-acquire, no unattended route")
+            entry(tree, "manual acquisition — human-hours to re-acquire, no unattended route",
+                  kind: "manual", slug: slug)
           end
         end
 
@@ -210,7 +249,7 @@ module Nabu
             tree = File.join(@canonical_dir, slug)
             next unless Dir.exist?(tree)
 
-            entry(tree, "extra-huge: last re-sync measured #{Eta.format_seconds(seconds)}")
+            entry(tree, "extra-huge: last re-sync measured #{Eta.format_seconds(seconds)}", kind: "huge", slug: slug)
           end
         end
 
@@ -224,7 +263,7 @@ module Nabu
             attic = File.join(@canonical_dir, slug, ".attic")
             next unless Dir.exist?(attic)
 
-            entry(attic, "upstream-deleted bytes — no re-fetch restores these")
+            entry(attic, "upstream-deleted bytes — no re-fetch restores these", kind: "attics", slug: slug)
           end
         end
 
@@ -245,8 +284,9 @@ module Nabu
           @huge_slugs ||= huge_entries.map { |e| File.basename(e.path) }
         end
 
-        def entry(path, reason, excludes: [])
-          Entry.new(path: path, reason: reason, bytes: @sizes ? size_of(path) : nil, excludes: excludes)
+        def entry(path, reason, excludes: [], kind: nil, slug: nil)
+          Entry.new(path: path, reason: reason, bytes: @sizes ? size_of(path) : nil, excludes: excludes, kind: kind,
+                    slug: slug)
         end
 
         def size_of(path)

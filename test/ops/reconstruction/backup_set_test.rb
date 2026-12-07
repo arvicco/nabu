@@ -4,6 +4,7 @@ require "test_helper"
 require "tmpdir"
 require "fileutils"
 require "nabu/ops/reconstruction/backup_set"
+require "nabu/ops/reconstruction/scope"
 
 # `nabu reconstruct backupset`: the combined restore path — the computed
 # set of expensive-to-reacquire paths (the instance, vectors, rail trees,
@@ -219,6 +220,43 @@ class ReconstructionBackupSetTest < Minitest::Test
     refute_path_exists File.join(dest, "local", "trickle", "wellcome.stop")
     refute_path_exists File.join(dest, "local", "trickle", "e-rara.pid"), "an earlier export's pid file is pruned"
     assert_path_exists File.join(dest, "local", "trickle", "wellcome.log")
+  end
+
+  # --- a scope takes part of the set ----------------------------------------
+
+  def scope(text) = Nabu::Ops::Reconstruction::Scope.parse(text, registry: @registry)
+
+  def test_every_entry_names_its_path_class_and_source
+    kinds = build.entries.to_h { |e| [e.path.delete_prefix("#{@tmp}/"), [e.kind, e.slug]] }
+
+    assert_equal ["instance", nil], kinds["local"]
+    assert_equal ["vectors", nil], kinds["vectors.sqlite3"]
+    assert_equal %w[crawls rail], kinds["canonical/rail"]
+    assert_equal %w[manual byhand], kinds["canonical/byhand"]
+    assert_equal %w[huge huge], kinds["canonical/huge"]
+    assert_equal %w[attics gamma], kinds["canonical/gamma/.attic"]
+  end
+
+  def test_a_scope_takes_its_part_and_names_what_it_cannot_carry
+    result = build.within(scope("rail,gamma,alpha,vectors"))
+
+    assert_equal %w[canonical/gamma/.attic canonical/rail vectors.sqlite3],
+                 result.entries.map { |e| e.path.delete_prefix("#{@tmp}/") }.sort
+    assert_equal build.entries.size, result.all_entries.size, "the whole set stays beside the part"
+    assert_equal ["alpha"], result.uncarried, "alpha re-syncs: nothing of it is in the set"
+    text = BackupSet.render(result)
+    assert_match(/scope: rail,gamma,alpha,vectors — 3 of \d+ paths/, text)
+    assert_match(/not in the set \(re-synced from upstream on the receiver\): alpha/, text)
+  end
+
+  def test_a_scoped_export_copies_only_its_part
+    File.write(File.join(@canonical, "rail", "page.xml"), "<p/>")
+    dest = File.join(@tmp, "drive")
+    BackupSet.export(build.within(scope("crawls")), root: @tmp, dest: dest)
+
+    assert_path_exists File.join(dest, "canonical", "rail", "page.xml")
+    refute_path_exists File.join(dest, "local")
+    refute_path_exists File.join(dest, "vectors.sqlite3")
   end
 
   def test_sizes_come_from_du_when_asked

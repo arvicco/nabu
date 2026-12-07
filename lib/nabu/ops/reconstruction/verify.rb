@@ -7,6 +7,7 @@ require_relative "../site_data"
 require_relative "../../eta"
 require_relative "../../store/source_stats"
 require_relative "pins"
+require_relative "scope"
 
 module Nabu
   module Ops
@@ -202,10 +203,13 @@ module Nabu
 
         Result = Data.define(:census_path, :as_of, :census, :live_sources, :missing_sources, :canaries,
                              :capability_gaps, :tools_checked, :reference, :source_rows, :new_sources,
-                             :shared_gaps) do
+                             :shared_gaps, :scope, :reference_sources) do
+          # scope: the Scope an against-run was narrowed to (nil = the whole
+          # reference); reference_sources: how many sources the reference
+          # records in all.
           def initialize(census_path:, as_of:, census:, live_sources:, missing_sources:, canaries:,
                          capability_gaps:, tools_checked:, reference: nil, source_rows: [], new_sources: [],
-                         shared_gaps: {})
+                         shared_gaps: {}, scope: nil, reference_sources: nil)
             super
           end
 
@@ -505,14 +509,32 @@ module Nabu
         def sample_passage(source_id) = self.class.sample_passage(@catalog, source_id)
 
         def run_against
-          sources = @against["sources"] || {}
+          all = @against["sources"] || {}
+          return run_scoped(all) if @scope
+
           fresh, shared = partition_gaps(capability_gaps)
           Result.new(census_path: nil, as_of: @against.dig("reference", "as_of")&.to_s,
                      census: census(@against["census"] || {}), live_sources: live_slugs.size,
-                     missing_sources: missing_sources, canaries: manifest_canaries(sources),
+                     missing_sources: missing_sources, canaries: manifest_canaries(all),
                      capability_gaps: fresh, tools_checked: @homes ? @tools.size : 0,
-                     reference: @against["reference"] || {}, source_rows: source_rows(sources),
-                     new_sources: self.class.reference_slugs(@registry) - sources.keys, shared_gaps: shared)
+                     reference: @against["reference"] || {}, source_rows: source_rows(all),
+                     new_sources: self.class.reference_slugs(@registry) - all.keys, shared_gaps: shared,
+                     reference_sources: all.size)
+        end
+
+        # The reference narrowed to the scope's sources (by slug, desk, or
+        # the path class of their carried trees): the library-wide census,
+        # the capability homes and the new-source list belong to the whole
+        # holding and are not compared; presence reads the scope's sources.
+        def run_scoped(all)
+          kinds = Scope.source_kinds(@against)
+          sources = all.select { |slug, _| @scope.source?(slug, kinds[slug]) }
+          Result.new(census_path: nil, as_of: @against.dig("reference", "as_of")&.to_s,
+                     census: [], live_sources: live_slugs.size,
+                     missing_sources: missing_sources & sources.keys, canaries: manifest_canaries(sources),
+                     capability_gaps: {}, tools_checked: 0, reference: @against["reference"] || {},
+                     source_rows: source_rows(sources), new_sources: [], scope: @scope,
+                     reference_sources: all.size)
         end
 
         # A gap on a layer the reference records as absent on ITSELF is
@@ -654,8 +676,12 @@ module Nabu
 
           def header
             if @result.against?
-              return "reconstruct verify — the probe battery against reference " \
+              head = "reconstruct verify — the probe battery against reference " \
                      "#{@result.reference['commit'] || '?'}#{" (as of #{@result.as_of})" if @result.as_of}"
+              return head unless @result.scope
+
+              return "#{head}; scope #{@result.scope}: #{@result.source_rows.size} of " \
+                     "#{@result.reference_sources} reference source(s)"
             end
 
             "reconstruct verify — the probe battery against #{@result.census_path}" \
@@ -667,6 +693,10 @@ module Nabu
           def signed(value) = "#{'+' if value.positive?}#{num(value)}"
 
           def census
+            if @result.scope
+              return ["census: not compared under a scope (the library-wide figures describe the whole holding)"]
+            end
+
             if @result.census.all? { |row| row.committed.nil? }
               return ["census: the reference manifest carries no census — nothing to diff against"] if @result.against?
 
@@ -808,6 +838,9 @@ module Nabu
           end
 
           def capabilities
+            return ["capability homes: not compared under a scope (each tool's homes span the library)"] if
+              @result.scope
+
             gaps = @result.capability_gaps
             shared = @result.shared_gaps
             head = "capability homes: #{@result.tools_checked} MCP tools checked; #{gaps.size} with missing homes"
