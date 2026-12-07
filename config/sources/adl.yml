@@ -1,0 +1,21 @@
+adl:   # 02-sources row 482
+  adapter: Nabu::Adapters::Adl
+  adopted: "2026-12-07"
+  # germanic: Danish literature from Holberg's and Wessel's age to the early
+  # 20th century — the modern end of the Germanic desk's Danish line.
+  axes: [germanic]
+  wired: false   # adapter built; the first real sync verifies it
+  sync_policy: manual   # the git repository (master) + the copyright overview page;
+                        # a re-sync re-reads both
+  # Arkiv for Dansk Litteratur (Det Kgl. Bibliotek + Det Danske Sprog- og
+  # Litteraturselskab): github.com/kb-dk/public-adl-text-sources, 498 TEI
+  # volume files in texts/. Document = one volume (urn:nabu:adl:<file stem>),
+  # passage = one verse line, paragraph or other text block cited by its
+  # printed page (urn:nabu:adl:aakjaer01val:75.3); drama lines carry their
+  # speaker, notes follow their host. Dates: the author's life years from the
+  # copyright overview → composition envelope (capped by a lifetime edition).
+  # LICENCE: per volume — Royal Danish Library, by e-mail, 2026-12-03: the
+  # works marked FRI on the ADL copyright list are free of copyright. Only the
+  # FRI volumes load; DSL and SATS m.v. volumes and any file the list does not
+  # name are skipped by rule. #fetch materializes the list verbatim as
+  # adl-copyright.html (declared in materialized_paths).

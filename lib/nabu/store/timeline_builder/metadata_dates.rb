@@ -83,6 +83,9 @@ module Nabu
           "achemenet" => :archive_axes, # the archive table (config/archive_axes.yml): reign
           #                               volumes via the held regnal table, else the volume's
           #                               stated span, else the corpus band; archive findspots
+          "adl" => :structured, # the author's life years from the ADL copyright overview →
+          #                       composition envelope, capped by a lifetime edition (else the
+          #                       edition's own years, class edition); the imprint rides raw — no place
           "africa-pd" => :structured, # P124-1: each work's edition year (the slavistics-pd
           #                             mold); the imprint rides "imprint" — no place claim
           "aio" => :structured, # P154: the inscription page's Date field (archon years, ranges,
