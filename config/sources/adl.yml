@@ -4,7 +4,9 @@ adl:   # 02-sources row 482
   # germanic: Danish literature from Holberg's and Wessel's age to the early
   # 20th century — the modern end of the Germanic desk's Danish line.
   axes: [germanic]
-  wired: false   # adapter built; the first real sync verifies it
+  wired: true    # first sync 2026-12-07: 161 documents / 520,701 passages, 0 errored,
+                 # 338 skipped by rule (166 DSL + 64 SATS m.v. + 107 facsimile-only
+                 # FRI volumes + schemas.xml), 0 unrecognized — exactly the dry parse.
   sync_policy: manual   # the git repository (master) + the copyright overview page;
                         # a re-sync re-reads both
   # Arkiv for Dansk Litteratur (Det Kgl. Bibliotek + Det Danske Sprog- og

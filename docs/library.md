@@ -965,6 +965,13 @@ corpus joining the `germanic` desk between Bosworth-Toller's Old
 English and ReM's Middle High German, the `tcp-xml` family holding the
 EEBO door open.
 
+The Danish line continues to the modern end with `adl` — the Arkiv for
+Dansk Litteratur (the Royal Danish Library and Det Danske Sprog- og
+Litteraturselskab): the volumes the library's copyright list marks free
+of copyright, from Wessel and Baggesen through the Golden Age to the
+Modern Breakthrough, one document per printed volume, cited by printed
+page. Volumes under DSL's rights are not read.
+
 ## 8ak. The P83 wave — the EEBO door (`eebo-tcp`; P83 — first sync owner-fired 2026-08-27, wired 2026-08-27)
 
 | | |
