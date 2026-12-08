@@ -30,6 +30,14 @@ module Nabu
     # empty = undated. Silver-estimate datings fold into undated
     # (RollupSlice).
     #
+    # == Count once
+    #
+    # Occurrences and Documents read lemma_rollup's count-once columns: a
+    # gold sentence held in more than one source (Store::SameSentenceLinks)
+    # contributes under its primary copy only, so the table never counts a
+    # copied treebank sentence twice; nabu.eval censuses what the rule took
+    # out per language, and the README states it (RollupSlice::COUNT_ONCE_NOTE).
+    #
     # == License screening
     #
     # CC BY-SA 4.0 — the share-alike carve-out (aes, tla-hf, menota, glaux
@@ -67,8 +75,10 @@ module Nabu
       def build(catalog:, out_dir:)
         raise Error, "mul/lemma-frequencies needs the catalog open — lemma_rollup lives there" if catalog.nil?
 
+        RollupSlice.require_count_once!(catalog, "mul/lemma-frequencies")
         state = { excluded: Hash.new(0), excluded_occurrences: Hash.new(0), slugs: {},
-                  by_language: Hash.new(0), minter: IdMinter.new, sha: Digest::SHA256.new }
+                  by_language: Hash.new(0), not_counted: Hash.new(0), minter: IdMinter.new,
+                  sha: Digest::SHA256.new }
         stream = RollupSlice::Stream.new { |&emit| each_published(catalog, state, &emit) }
         count = CsvWriter.write(path: File.join(out_dir, FILENAME), columns: COLUMNS, rows: stream)
         BuildResult.new(
@@ -76,7 +86,8 @@ module Nabu
           recipe: recipe(state[:sha].hexdigest),
           citations: RollupSlice.citations(registry, state[:slugs].keys.sort),
           evaluation: census(catalog, state, count),
-          overview: OVERVIEW
+          overview: OVERVIEW,
+          notes: RollupSlice::COUNT_ONCE_NOTE
         )
       end
 
@@ -86,13 +97,18 @@ module Nabu
         @registry || Nabu::SourceRegistry.load(Nabu::Config.load.sources_path)
       end
 
+      # Published counts are the count-once columns (a copy of a sentence
+      # another source holds as the primary is left out); a row the rule
+      # empties is not published, and what the rule took out is censused.
       def each_published(catalog, state)
         grouped(catalog).each do |row|
+          state[:not_counted][row[:language]] += row[:all_occurrences] - row[:occurrences]
           unless RollupSlice.publishable?(row[:license_class])
             state[:excluded][row[:license_class]] += 1
             state[:excluded_occurrences][row[:license_class]] += row[:occurrences]
             next
           end
+          next if row[:occurrences].zero?
 
           yield publish(state, row)
         end
@@ -112,8 +128,9 @@ module Nabu
                  Sequel[:sources][:slug], Sequel[:sources][:license_class])
           .select(Sequel[rollup][:lemma], Sequel[rollup][:language], century.as(:century),
                   basis.as(:basis), Sequel[:sources][:slug], Sequel[:sources][:license_class],
-                  Sequel.function(:sum, Sequel[rollup][:occurrences]).as(:occurrences),
-                  Sequel.function(:sum, Sequel[rollup][:documents]).as(:documents))
+                  Sequel.function(:sum, Sequel[rollup][:occurrences]).as(:all_occurrences),
+                  Sequel.function(:sum, Sequel[rollup][:occurrences_once]).as(:occurrences),
+                  Sequel.function(:sum, Sequel[rollup][:documents_once]).as(:documents))
           .order(Sequel[rollup][:language], Sequel[rollup][:lemma], century, basis, Sequel[:sources][:slug])
       end
 
@@ -144,7 +161,9 @@ module Nabu
           "published_rows" => count,
           "excluded_rows" => RollupSlice.sorted_census(state[:excluded]),
           "excluded_occurrences" => RollupSlice.sorted_census(state[:excluded_occurrences]),
-          "published_occurrences_by_language" => RollupSlice.sorted_census(state[:by_language]) }
+          "published_occurrences_by_language" => RollupSlice.sorted_census(state[:by_language]),
+          "same_sentence_occurrences_not_counted" =>
+            RollupSlice.sorted_census(state[:not_counted].reject { |_, count| count.zero? }) }
       end
 
       def resource(count)
@@ -154,8 +173,10 @@ module Nabu
       end
 
       def recipe(digest)
-        "lemma-frequencies v1: project lemma_rollup grade gold at (lemma, language, century, basis, " \
-          "source) grain, silver-estimate datings folded undated, license classes " \
+        "lemma-frequencies v2: project lemma_rollup grade gold at (lemma, language, century, basis, " \
+          "source) grain from the count-once columns (a sentence held in more than one source counts " \
+          "under its primary copy only; rows left empty unpublished), silver-estimate datings folded " \
+          "undated, license classes " \
           "#{RollupSlice::PUBLISHABLE_LICENSE_CLASSES.join('+')} only, ordered (language, lemma, " \
           "century, basis, source); published-slice sha256=#{digest}"
       end

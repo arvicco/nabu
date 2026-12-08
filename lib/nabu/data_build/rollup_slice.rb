@@ -53,6 +53,35 @@ module Nabu
 
       def publishable?(license_class) = PUBLISHABLE_LICENSE_CLASSES.include?(license_class)
 
+      # The count-once rule every library-wide gold figure read from
+      # lemma_rollup follows (Store::SameSentenceLinks): the dataset note.
+      COUNT_ONCE_NOTE = <<~NOTE.strip
+        ## Sentences held in more than one source are counted once
+
+        Some hand-annotated sentences are held in more than one source (a
+        collector corpus that took over older treebanks, a treebank
+        republished inside a collection). Every source keeps its own copy
+        in Nabu, but this table counts such a sentence ONCE: sentences of
+        the same language whose normalized text (the language's search
+        fold, punctuation dropped, at least five words) is identical across
+        sources are linked, and only the copy of the highest-ranked source
+        in Nabu's declared precedence (origin treebank over republication
+        over collector) contributes. A copy whose primary is in a source
+        this table screens out contributes nothing either. nabu.eval
+        carries the attestations the rule took out, per language.
+      NOTE
+
+      # The gold rows' count-once columns, or an actionable refusal when the
+      # rollup predates them (NULL until the next lemma-rollup rebuild).
+      def require_count_once!(catalog, slug)
+        stale = catalog[:lemma_rollup].where(grade: "gold", occurrences_once: nil).count
+        return if stale.zero?
+
+        raise Error, "#{slug}: lemma_rollup has #{stale} gold rows without the count-once columns " \
+                     "(built before the same-sentence link) — re-derive the rollups " \
+                     "(rake builders:same_sentence, or rake builders:refresh) and build again"
+      end
+
       def sorted_census(counts) = counts.sort_by { |key, _| key.to_s }.to_h
 
       def citations(registry, published_slugs)

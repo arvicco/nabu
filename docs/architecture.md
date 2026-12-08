@@ -442,7 +442,8 @@ lect_stats(kind, key, documents, ...)
    -- same breath that writes the lect facet rows (the P42-0
    -- write-time-census stance), so the numbers can never drift from the
    -- facet they summarize.
-lemma_rollup(lemma, language, century, basis, grade, source_id, occurrences, documents)
+lemma_rollup(lemma, language, century, basis, grade, source_id, occurrences, documents,
+             occurrences_once, documents_once)
 language_curve(language, century, basis, source_id, documents, passages)
 language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- P121-2 (migration 038): the lemma attestation instrument, written by
@@ -463,7 +464,60 @@ language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- `builders:refresh`, per source after every sync, lemma rows again
    -- after `lemma-enrich --index-only`; read by `nabu lemma` and
    -- `nabu language --curve/--mixing`, which answer an absent or unbuilt
-   -- rollup with the refresh hint, never a scan.
+   -- rollup with the refresh hint, never a scan. occurrences_once /
+   -- documents_once (migration 057) leave out the passages the
+   -- same-sentence link discounts (below) — what library-wide gold
+   -- figures read; occurrences / documents stay every copy (the
+   -- per-source desk view). NULL = built before 057; the data builders
+   -- reading them refuse with the refresh hint.
+same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemmas,
+                    linked, counted)   -- index (language, group_key)
+   -- Migration 057, written by Store::SameSentenceLinks: the "same
+   -- sentence" link between sources. The same hand-annotated sentence
+   -- is held in more than one source (GLAUx absorbed PROIEL, AGDT,
+   -- Gorman, Pedalion and Harrington trees; ud's PROIEL treebanks are
+   -- conversions of proiel). Nothing is deduplicated across sources —
+   -- every source keeps and shows its own copy, search and per-source
+   -- counts read every copy — but LIBRARY-WIDE gold totals and the
+   -- published gold-lemma frequency tables count a linked sentence ONCE.
+   -- A gold sentence = a live passage with >= 1 gold passage_lemmas row
+   -- (the per-passage tier, so GLAUx's manual sentences count and its
+   -- automatic ones never link). Group = (passage language falling back
+   -- to the document's, sha256 head of the KEY TEXT): the stored search
+   -- fold (passages.text_search — the language's own fold) with every
+   -- \p{P}/\p{S} character (and the U+02BC elision apostrophe) turned to
+   -- a space and whitespace collapsed. Only cross-source groups get rows.
+   -- linked = the key holds >= 5 whitespace words (MIN_WORDS: one- to
+   -- four-word formulas recur independently across texts; shorter
+   -- matches are recorded linked = false, every copy counted, so the
+   -- floor's residue is measurable; unspaced scripts measure one word
+   -- and never link — declared coarseness). counted = false marks a
+   -- discounted copy: config/same_sentence.yml declares the source
+   -- precedence (origin treebank > republication > collector: proiel,
+   -- torot, llct1, then ud, then glaux; unlisted sources below, slug
+   -- order); the top source's copies count, a lower source's copies are
+   -- discounted up to the largest copy count already counted (lowest
+   -- passage ids first), so a group counts max(copies per source).
+   -- words / gold_lemmas are the copy's key length and gold
+   -- passage_lemmas rows at build time. Cost: one keyset-paged pass over
+   -- the gold passage_lemmas rows (passage_id index), a primary-key hop
+   -- per gold passage, one fold + sha256 each into a temp table, one
+   -- grouped query — linear, no pairwise compare. Rebuilt wholesale at
+   -- the head of every wholesale lemma-rollup run (both rebuild flavors,
+   -- builders:refresh, `rake builders:same_sentence`, which also prints
+   -- the per-language measure — groups, linked sentences, discounted
+   -- copies with their words and gold lemma rows, short matches); a sync
+   -- re-derives its source's rollup rows against the standing links.
+   -- Readers: lemma_rollup's *_once columns → mul/lemma-frequencies
+   -- (Occurrences/Documents, census `same_sentence_occurrences_not_counted`)
+   -- and mul/reflex-chains (Attested), both stating the rule in their
+   -- README; the site census's gold_lemmas (less the discounted copies'
+   -- gold rows, `gold_lemmas_copies_not_counted` beside it). Not
+   -- deduplicated (per-source or single-source by design): search,
+   -- `nabu lemma` per-source rows, the research lemma export,
+   -- grc/form-lemma (glaux alone). The fulltext lemma_frequencies table
+   -- (vocab denominators, etym attested_count, language-card gold
+   -- totals) still counts every copy.
 sign_concordances(oid, scheme, key, value, asset, via)   -- index (oid)
    -- Migration 051: the concordance assets riding in the held OSL repo's
    -- 00etc (Wikidata printed-list concordances — Labat, AKS, ATU1 and

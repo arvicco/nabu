@@ -51,9 +51,10 @@ class ReflexChainsBuilderTest < Minitest::Test
     )
   end
 
-  def rollup(lemma, language, grade, source, occurrences, century: nil)
+  def rollup(lemma, language, grade, source, occurrences, century: nil, once: occurrences)
     @catalog[:lemma_rollup].insert(lemma: lemma, language: language, century: century, basis: nil,
-                                   grade: grade, source_id: source.id, occurrences: occurrences, documents: 1)
+                                   grade: grade, source_id: source.id, occurrences: occurrences, documents: 1,
+                                   occurrences_once: once, documents_once: 1)
   end
 
   def setup
@@ -163,6 +164,19 @@ class ReflexChainsBuilderTest < Minitest::Test
     end
   end
 
+  # A gold sentence held in more than one source counts once: Attested
+  # sums the count-once column, so a copy another source holds as the
+  # primary never inflates the integer.
+  def test_attested_counts_a_sentence_held_in_more_than_one_source_once
+    @catalog[:lemma_rollup].where(lemma: "hlaf", grade: "gold").update(occurrences: 5, occurrences_once: 3)
+    Dir.mktmpdir do |dir|
+      result = build!(dir)
+      attested = table(dir).find { |row| row["Dictionary"] == "wiktionary-gem-pro" && row["Seq"] == "2" }
+      assert_equal "3", attested["Attested"]
+      assert_match(/held in more than one source are counted once/i, result.notes)
+    end
+  end
+
   def test_nc_dictionaries_contribute_nothing_and_are_censused_per_class_and_source
     Dir.mktmpdir do |dir|
       evaluation = build!(dir).evaluation
@@ -218,7 +232,7 @@ class ReflexChainsBuilderTest < Minitest::Test
                    "the join rule is stated in the README")
       @catalog[:dictionary_reflexes].where(word: "pâine").update(word: "pîine")
       assert_equal first, build!(dir).recipe, "a screened row never moves the published fingerprint"
-      @catalog[:lemma_rollup].where(lemma: "hlaf", grade: "gold").update(occurrences: 4)
+      @catalog[:lemma_rollup].where(lemma: "hlaf", grade: "gold").update(occurrences: 4, occurrences_once: 4)
       refute_equal first, build!(dir).recipe, "the attested count is part of the published slice"
     end
   end

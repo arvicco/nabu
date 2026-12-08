@@ -271,6 +271,22 @@ module Site
       end
     end
 
+    # The gold headline counts a sentence held in more than one source once:
+    # the copies the same-sentence link discounts leave the total.
+    def test_gold_total_counts_a_sentence_held_in_more_than_one_source_once
+      catalog = Nabu::Store.connect("sqlite::memory:")
+      Nabu::Store.migrate!(catalog)
+      src = catalog[:sources].insert(slug: "s", name: "S", adapter_class: "X", license_class: "open")
+      [[1, true, 9], [2, false, 9], [3, false, 7], [4, true, 3]].each do |id, counted, lemmas|
+        catalog[:same_sentence_links].insert(passage_id: id, source_id: src, language: "grc", group_key: "k#{id}",
+                                             words: 9, gold_lemmas: lemmas, linked: true, counted: counted)
+      end
+      assert_equal [84, 16], Nabu::Ops::SiteData.gold_counted_once(100, catalog)
+      assert_match(/more than one source once/, Nabu::Ops::SiteData::GOLD_NOTE)
+    ensure
+      catalog&.disconnect
+    end
+
     def test_redistributable_share_of_an_empty_catalog_is_zero
       catalog = Nabu::Store.connect("sqlite::memory:")
       Nabu::Store.migrate!(catalog)
