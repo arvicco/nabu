@@ -2424,6 +2424,12 @@ sources:
       "bio-oth": historiography          # 1 — Um ætt Magnúsar Jónssonar, a family history from
       #   oral tradition (Munnmælasögur 17. aldar): the past of a lineage, not a life written
       #   by its subject
+  farpahc:                 # census 2026-12-08 (dry parse of the 0.1 zip): 3 texts, the file name's
+    metadata: genre_code   # genre code on ALL — IcePaHC's closed vocabulary; the info record's
+    #                        free-text Genre ("Bible translation") rides the genre facet verbatim
+    map:
+      "rel-bib": scripture               # 3 — Schröter's Matthew (1823), Dahl's Acts (1928) and
+      #   John (1936): Bible translation (the icepahc rel-bib fold)
   wulfila:                 # census 2026-11-29 (dry parse of data.zip 2026-09-03): 21 books, the
     metadata: text_type    # tokens.xml segment type every reading carries (incipit/explicit set
     #                        aside — they frame a biblical book); one value per book

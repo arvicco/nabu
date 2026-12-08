@@ -1,0 +1,158 @@
+/*
+Faroese Parsed Historical Corpus (FarPaHC)
+Version 0.1
+Copyright 2012 Einar Freyr Sigurðsson, Anton Karl Ingason, Joel C. Wallenberg, Eiríkur Rögnvaldsson
+Website: http://linguist.is/farpahc/
+Contact: einarfs@gmail.com
+
+Faroese Parsed Historical Corpus (FarPaHC)
+is free software: you can redistribute it and/or modify
+it under the terms of the GNU Lesser General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License
+along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+The Faroese Parsed Historical Corpus (FarPaHC) is a treebank that contains Faroese texts annotated for phrase structure. See website, http://linguist.is/farpahc/, for further information.
+
+The project is funded by the Institute of Linguistics at the University of Iceland and the University of Iceland Research Fund.
+
+*/
+( (META (CODE <heading>)
+	(NP (NPR-N Evangelium)
+	    (NP-POS (NPR-G Sankta) (NPR-G Mathæussa)))
+	(. .-.)) (ID 1823.NTMATT.REL-BIB,.1))
+
+( (META (NP (D-N Tað)
+	    (NP-PRN (ADJS-N Ista) (NPR-N Capitule)))
+	(. .-.)
+	(CODE </heading>)) (ID 1823.NTMATT.REL-BIB,.2))
+
+( (QTP (NP-PRN (NP-POS (NPR-G Jesu)
+		       (NPR-G Christussa)
+		       (, ,-,)
+		       (NP-PRN (NP-POS (NPR-G Dáva)
+				       (NP-PRN *ICH*-1))
+			       (NPR-G Sons)
+			       (, ,-,)
+			       (NP-PRN-1 (NP-POS (NPR-G Ábrahams))
+					 (NPR-G Sons)))
+		       (, ,-,))
+	       (NP-POS (NS-G Attartala))
+	       (N-N Bók))
+       (. .-.)) (ID 1823.NTMATT.REL-BIB,.3))
+
+( (IP-MAT (CODE VS:I_2M)
+	  (NP-SBJ (NPR-N Abraham))
+	  (VBDI átti)
+	  (NP-OB1 (NPR-A Isák))
+	  (. ;-;)) (ID 1823.NTMATT.REL-BIB,.4))
+
+( (IP-MAT (CONJ og)
+	  (NP-SBJ (NPR-N Isák))
+	  (VBDI átti)
+	  (NP-OB1 (NPR-A Jákup))
+	  (. ;-;)) (ID 1823.NTMATT.REL-BIB,.5))
+
+( (IP-MAT (CODE VS:I_25M)
+	  (CONJ Og)
+	  (NP-SBJ (PRO-N hann))
+	  (VBPI kendi)
+	  (NP-OB1 (PRO-A hana))
+	  (NEG ikki)
+	  (, ,-,)
+	  (PP (P til)
+	      (CP-ADV (C at)
+		      (IP-SUB (NP-SBJ (PRO-N hon))
+			      (HVDI hevði)
+			      (VBN fött)
+			      (NP-OB1 (N-A Son)
+				      (NP-POS (PRO-A sín))
+				      (NP-PRN (D-A hin) (ADVS fyrst) (VAN-A födda))))))
+	  (. ,-,)) (ID 1823.NTMATT.REL-BIB,.56))
+
+( (IP-MAT (CONJ og)
+	  (NP-1 (N-A Navn)
+		(NP-POS (PRO-G hansara)))
+	  (VBDI kallaði)
+	  (NP-SBJ (PRO-N hann))
+	  (IP-SMC (NP-SBJ *ICH*-1)
+		  (NP-PRD (NPR-N Jesus)))
+	  (. .-.)) (ID 1823.NTMATT.REL-BIB,.57))
+
+( (META (CODE <heading>)
+	(NP (D-N Ta) (ADJ-N 2na) (N-N Capitule))
+	(CODE </heading>)) (ID 1823.NTMATT.REL-BIB,.58))
+
+( (IP-MAT (CODE VS:II_1M)
+	  (CONJ Men)
+	  (ADVP-TMP-LFD (ADV tá$)
+			(CP-REL (WADVP-1 0)
+				(C $ið)
+				(IP-SUB (ADVP-TMP *T*-1)
+					(NP-SBJ (NPR-N Jesus))
+					(BEDI var)
+					(VAN borin)
+					(PP (P í)
+					    (NP (N-A Heim)))
+					(PP (P í)
+					    (NP (NPR-D Bethlehem)
+						(PP (P í)
+						    (NP (NPR-D Judea)))))
+					(, ,-,)
+					(PP (P á)
+					    (NP (NS-D Dögum)
+						(NP-POS (NPR-G Herodissa)
+							(NP-PRN (NPR-G Kongar))))))))
+	  (, ,-,)
+	  (IP-IMP-PRN (VBI sí))
+	  (, ,-,)
+	  (ADVP-TMP-RSP (ADV tá))
+	  (VBDI komu)
+	  (NP-SBJ (ADJ-N vísir)
+		  (NS-N Menn)
+		  (PP (P úr)
+		      (NP (NPR-D Eysturlandi))))
+	  (PP (P til)
+	      (NP (NPR-G Jerusalem)))
+	  (. ,-,)) (ID 1823.NTMATT.REL-BIB,.59))
+
+( (IP-MAT (CODE VS:III_4M)
+	  (CONJ Men)
+	  (NP-SBJ (NPR-N Jóhannes))
+	  (HVDI hevði)
+	  (NP-OB1 (NP (N-A Klædnað)
+		      (NP-POS (PRO-A sín))
+		      (PP (P av)
+			  (NP (N-D Kamelu<dash/>Hári))))
+		  (, ,-,)
+		  (CONJP (CONJ og)
+			 (IP-SMC (NP-SBJ (ONE-A eitt) (N-A Leður<dash/>Belti))
+				 (PP (P um)
+				     (NP (NP-POS (PRO-A sínar))
+					 (NS-A Lendar))))))
+	  (. ;-;)) (ID 1823.NTMATT.REL-BIB,.111))
+
+( (IP-MAT-SPE (CONJ men)
+	      (NP-LFD (D-N tann)
+		      (, ,-,)
+		      (CP-REL-SPE (WNP-1 0)
+				  (C ið)
+				  (IP-SUB-SPE (NP-SBJ *T*-1)
+					      (RDPI verður)
+					      (ADJP (ADJ-N trúfastur))
+					      (PP (P til)
+						  (NP (N-A end$) (D-A $an))))))
+	      (, ,-,)
+	      (NP-SBJ-RSP (PRO-N hann))
+	      (MDPI skal)
+	      (LB blíva)
+	      (ADJP (ADJ-N sáligur))
+	      (. .-.)) (ID 1823.NTMATT.REL-BIB,.568))
+

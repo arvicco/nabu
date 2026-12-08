@@ -890,6 +890,11 @@ sources:
       #                         bio-tra 2 · bio-aut 2 · bio-oth · nar-his · law-law · sci-lin ·
       #                         sci-nat; kind_map folds); genre = the info record's free text, 60
       genre: genre            # of 61 (Narrative-Saga 18 · Fiction 13 · …), verbatim
+  farpahc:                    # census 2026-12-08 (dry parse of the 0.1 zip): 3 texts
+    fields: #                   genre_code = the file name's code on ALL (rel-bib 3; kind_map
+      genre_code: genre_code  # folds); genre = the info record's free text (Bible translation 3);
+      genre: genre            # book = Matthew · Acts · John, from the text id
+      book: book
   pcmep:                      # every file name's period band, verbatim (M1a · M1b · M2a · M2b ·
     fields: #                   M3 — the site's table; counts land with the first sync)
       period: period
