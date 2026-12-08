@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 240, lect.size,
+    assert_equal 241, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -575,7 +575,9 @@ class PosturesTest < Minitest::Test
                  "dates (Musisque Deoque's Latin verse staged by its era-class envelope onto lat:cla / " \
                  "lat:late; the Republican and 6th–7th-century classes straddle bands and stay bare): 238→239; " \
                  "adl ADDED — identity (the Archive of Danish Literature's FRI volumes, bare da: modern " \
-                 "Danish by authors born 1731–1912, past the da:old band): 239→240"
+                 "Danish by authors born 1731–1912, past the da:old band): 239→240; memo ADDED — identity " \
+                 "(the MeMo novels 1870–1899, bare da on the card's own claim; the Norwegian authors' " \
+                 "written Danish norm declared coarse, nationality a facet): 240→241"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -739,6 +741,7 @@ class PosturesTest < Minitest::Test
     # rea and ycoe leave identity for their facet rules: 172→170.
     # mqdq joins dates (lat staged by the era-class envelope): 45→46.
     # adl joins identity (bare da, modern Danish): 170→171.
-    assert_equal({ "dates" => 46, "codemap" => 23, "identity" => 171 }, by_posture)
+    # memo joins identity (bare da, the MeMo novels 1870–1899): 171→172.
+    assert_equal({ "dates" => 46, "codemap" => 23, "identity" => 172 }, by_posture)
   end
 end

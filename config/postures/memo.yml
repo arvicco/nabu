@@ -1,0 +1,20 @@
+sources:
+  memo:   # 02-sources row 483
+    # kind machine-postured — kind_map.yml source_kind literary/narrative/novel
+    # (the corpus is novels by construction).
+    lect: {posture: identity, note: "da, the modern bare anchor, on every volume — the card's own
+        claim (language: da; 'late nineteenth century Danish'), and for the ~16 % by Norwegian
+        authors its data statement: 'until 1907, written Norwegian was practically identical to
+        written Danish'. The catalogue's author nationality (dk/no) rides as metadata and a
+        facet, not as a code: the registry holds no Dano-Norwegian node (declared coarse; the
+        Norwegian anchor's own note places Bokmål's descent from the Danish written norm in
+        prose, never an edge)"}
+    dating: {posture: dated, note: "each volume's catalogue year — the publication year of a
+        first edition (MeMo admits original novels only, no reprints), a one-year envelope with
+        no class on the :structured lane"}
+    places: {posture: unplaced, note: "no catalogue column names a place: the corpus frame is
+        'published in Denmark' and the publisher (Gyldendal, Reitzel, Schubothe …) rides raw;
+        the imprint town lives only in the OCR'd title pages"}
+    script: {posture: implied, note: "Latin alphabet, the prints' own orthography (Aa, capitalized
+        nouns, before and after the 1892 reform) — Fraktur (gothic) or Antikva (roman) type,
+        the catalogue's typeface riding as metadata; post-corrected OCR, tokenized as delivered"}

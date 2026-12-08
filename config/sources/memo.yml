@@ -1,0 +1,25 @@
+memo:   # 02-sources row 483
+  adapter: Nabu::Adapters::Memo
+  adopted: "2026-12-08"
+  # germanic: late-19th-century Danish prose — the Germanic desk's Danish
+  # line beside adl, the Modern Breakthrough's whole novel output.
+  axes: [germanic]
+  wired: false   # adapter built; the first sync is still to run
+  sync_policy: manual   # a pinned Hugging Face revision; a re-sync re-reads the listing
+  # MeMo corpus v1.1 (University of Copenhagen, Measuring Modernity):
+  # huggingface.co/datasets/MiMe-MeMo/Corpus-v1.1 at revision 7205897f —
+  # 858 volume files in texts/ (331 MB; 836 novels, 22 of them in two
+  # volumes), post-corrected OCR of the Royal Danish Library's scans of the
+  # novels by Danish and Norwegian authors published in Denmark 1870–1899,
+  # plus the metadata catalogue (author, gender, nationality, title, year,
+  # publisher, typeface …). Document = volume (urn:nabu:memo:<file stem>),
+  # passage = printed page (urn:nabu:memo:1890_Drachmann_Forskrevet_1:12, the
+  # VRT's own page number). normalized/ (the modern-spelling twins) and
+  # memo_all.vrt (the annotated corpus file) are skipped by rule, counted
+  # from the pinned listing and never fetched. Every file is verified
+  # against the listing's git blob sha before it lands.
+  # LICENCE: cc-by-4.0 (the dataset card's license field); the card's data
+  # statement: the texts are out of copyright → open, credit the MeMo
+  # project and the Royal Danish Library.
+  # EXPECTED at first sync: 858 documents / 269,728 passages, 0 errors,
+  # 859 skipped by rule (858 normalized/ + memo_all.vrt), 0 unrecognized.

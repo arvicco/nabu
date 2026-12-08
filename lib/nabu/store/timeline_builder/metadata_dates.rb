@@ -334,6 +334,9 @@ module Nabu
           "memis" => :structured, # the inscription's typed origDate (Slovene prose: a year,
           #                         a day date, "1581/2", "2. pol. 15. stol."); place =
           #                         the origPlace ("Iustinopolis (Koper)", "Piran")
+          "memo" => :structured, # each volume's catalogue year (a first edition: the corpus
+          #                        admits no reprints), one-year envelope, no class; no place
+          #                        column (the publisher rides raw)
           "menota" => :structured,
           "paramara" => :structured, # P153: the Period field's leading era-typed year
           #                            (config/eras.yml VS/Śaka); place = the Location findspot
