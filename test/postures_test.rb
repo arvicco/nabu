@@ -581,7 +581,8 @@ class PosturesTest < Minitest::Test
                  "sks ADDED — identity (Søren Kierkegaards Skrifter, bare da: Kierkegaard's Danish of " \
                  "1829–1855, past the da:old band): 241→242; nysvenska ADDED — " \
                  "dates (sv staged onto sv:old / sv:early by each text's own dating, post-1732 texts " \
-                 "bare); sdhk is override-postured (its de → gmw row; the shadowing rule): 242→243; memo ADDED — identity " \
+                 "bare); sdhk is override-postured (its de → gmw row; the shadowing rule): 242→243; " \
+                 "memo ADDED — identity " \
                  "(the MeMo novels 1870–1899, bare da on the card's own claim; the Norwegian authors' " \
                  "written Danish norm declared coarse, nationality a facet): 243→244"
     # The epigraphic-belt registry package (merged + canonical-synced
