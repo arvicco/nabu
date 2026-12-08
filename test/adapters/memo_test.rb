@@ -24,6 +24,7 @@ class MemoTest < Minitest::Test
 
   FIXTURES = Nabu::TestSupport.fixtures("memo")
   ADAPTER = Nabu::Adapters::Memo
+  BOM = 0xFEFF.chr(Encoding::UTF_8)
   URN = "urn:nabu:memo:"
   REJSEN = "#{URN}1887_NielsenC_Rejsen".freeze
   LIE = "#{URN}1895_LieJ_NaarSolGaarNed".freeze
@@ -139,31 +140,47 @@ class MemoTest < Minitest::Test
     assert page(FORSKREVET1, 5).text.start_with?("I .\nT\n-L orsdagaften hver Uge")
   end
 
-  def test_the_byte_order_marks_opening_every_page_are_dropped_and_blank_pages_mint_nothing
+  # The fixture's BOM-only lines were written empty (README trim facts), so
+  # its leading run is one break before an empty page 1 and the half-title
+  # is page 2 (upstream: four BOM-only pages, the half-title page 5).
+  def test_the_byte_order_marks_opening_every_page_are_dropped
     lie = documents.fetch(LIE)
-    assert_equal 5, lie.size
-    assert_equal "NAAR SOL GAAR NED", page(LIE, 1).text
-    assert page(LIE, 2).text.start_with?("JONAS LIE\nNAAR SOL GAAR NED\nFORTÆLLING\nKJØBENHAVN\n")
-    assert page(LIE, 4).text.start_with?("I.\nDet var ikke saa grejt for Terna, hun\n")
-    refute(lie.any? { |p| p.text.include?("﻿") })
+    assert_equal([2, 3, 4, 5, 6], lie.map { |p| Integer(p.urn.split(":").last, 10) })
+    assert_equal "NAAR SOL GAAR NED", page(LIE, 2).text
+    assert page(LIE, 3).text.start_with?("JONAS LIE\nNAAR SOL GAAR NED\nFORTÆLLING\nKJØBENHAVN\n")
+    assert page(LIE, 5).text.start_with?("I.\nDet var ikke saa grejt for Terna, hun\n")
+    refute(lie.any? { |p| p.text.include?(BOM) })
   end
 
-  def test_a_page_holding_only_a_byte_order_mark_is_blank
+  def with_volume_text(text)
     Dir.mktmpdir do |dir|
       FileUtils.cp_r(Dir.glob(File.join(FIXTURES, "*")), dir)
-      File.write(File.join(dir, "texts", "1890_Drachmann_Forskrevet_2.txt"),
-                 "﻿ \n\n﻿ \n\n﻿I . \nAT Menneskene \n\n﻿ \n\n﻿slut . \n\n")
+      File.write(File.join(dir, "texts", "1890_Drachmann_Forskrevet_2.txt"), text)
       adapter = ADAPTER.new
-      doc = adapter.parse(adapter.discover(dir).find { |ref| ref.id == FORSKREVET2 })
-      assert_equal([["#{FORSKREVET2}:1", "I .\nAT Menneskene"], ["#{FORSKREVET2}:2", "slut ."]],
-                   doc.map { |p| [p.urn, p.text] })
+      yield adapter, adapter.discover(dir).find { |ref| ref.id == FORSKREVET2 }
+    end
+  end
+
+  def test_a_page_holding_only_a_byte_order_mark_keeps_its_number_and_mints_nothing
+    text = "#{BOM} \n\n#{BOM} \n\n#{BOM}I . \nAT Menneskene \n\n#{BOM} \n\n#{BOM}slut . \n\n"
+    with_volume_text(text) do |adapter, ref|
+      assert_equal([["#{FORSKREVET2}:3", "I .\nAT Menneskene"], ["#{FORSKREVET2}:5", "slut ."]],
+                   adapter.parse(ref).map { |p| [p.urn, p.text] })
+    end
+  end
+
+  # 1877_Bjoernson_Magnhild opens with six newlines: the VRT numbers that
+  # empty opening page 1 and the half-title page 2.
+  def test_a_file_opening_with_blank_lines_has_an_empty_page_one
+    with_volume_text("\n\n\n\n\n\nMagnhild . \n\n\n\nMagnhild \nEn Fortælling \n\n") do |adapter, ref|
+      assert_equal(["#{FORSKREVET2}:2", "#{FORSKREVET2}:3"], adapter.parse(ref).map(&:urn))
     end
   end
 
   def test_a_volume_with_no_text_is_a_parse_error
     Dir.mktmpdir do |dir|
       FileUtils.cp_r(Dir.glob(File.join(FIXTURES, "*")), dir)
-      File.write(File.join(dir, "texts", "1890_Drachmann_Forskrevet_2.txt"), "﻿ \n\n \n")
+      File.write(File.join(dir, "texts", "1890_Drachmann_Forskrevet_2.txt"), "#{BOM} \n\n \n")
       adapter = ADAPTER.new
       ref = adapter.discover(dir).find { |r| r.id == FORSKREVET2 }
       assert_raises(Nabu::ParseError) { adapter.parse(ref) }

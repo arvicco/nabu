@@ -53,5 +53,9 @@ every text line with a space and writes the BOM-only pages as "U+FEFF space";
 the checked-in text files carry those lines WITHOUT the trailing space (and
 the BOM-only lines as empty lines) — the authoring tools strip trailing
 whitespace. The adapter drops trailing spaces and treats a BOM-only page as
-blank, so the parsed passages are identical to the untrimmed pages'. The
-U+FEFF opening each page with text is kept.
+blank, so the parsed passage TEXTS are identical to the untrimmed pages'.
+The U+FEFF opening each page with text is kept. One consequence for the Lie
+file: its BOM-only pages, written as empty lines, merge into the blank runs,
+so the fixture's page NUMBERS shift (the half-title is page 2 here — the
+empty opening segment is page 1 — and page 5 upstream); the test pins the
+fixture's numbers and covers numbered BOM-only pages with a tmp file.

@@ -98,11 +98,19 @@ module Nabu
     # The card: "a newline at line breaks in the book, and two newlines at
     # page breaks". Some breaks carry more blank lines (an empty first line
     # on the next page; 5,862 runs of three, 1,189 of four, a few longer).
-    # Checked against the VRT's own page column over the whole corpus
-    # (class note below): a run of blank lines is ONE page break, and a page
-    # with no text after the run is not a page. So passage = page,
-    # urn:nabu:memo:<stem>:<n>, n the page's ordinal = the VRT's "Page no."
-    # for that page. Within a page the lines keep their breaks
+    # Read against the VRT's own "Page no." column for all 858 volumes
+    # (streamed 2026-12-08): a run of blank lines is ONE break; the page
+    # number is the segment's ordinal, counting a file's empty opening
+    # segment (1877_Bjoernson_Magnhild opens with six newlines: the VRT's
+    # page 1 is empty, the half-title page 2) and the pages holding only
+    # U+FEFF, but not the empty tail after the last break. With that rule
+    # every page we mint carries the VRT's number: the first token agrees on
+    # 268,172 of the 269,728 pages, the rest differ only by the VRT's
+    # escaping (< → ﹤) or a page opening with an indented line; the highest
+    # number matches in 843 volumes, the other 15 (the reprocessed set) end
+    # in BOM-only pages that mint nothing. So passage = page,
+    # urn:nabu:memo:<stem>:<n>, n = the VRT's page number; blank pages keep
+    # their number and mint nothing. Within a page the lines keep their breaks
     # (hyphenation as printed); upstream's trailing space on every line and
     # the edge blank lines are dropped. The longest page in the corpus is
     # 3,870 characters, so no page is split.
@@ -111,7 +119,7 @@ module Nabu
     # Lie, Bang, Wied …) open EVERY page with U+FEFF, and some pages hold
     # only that mark. U+FEFF is deleted at parse (a byte-order mark the
     # export repeated, not text — the bytes' meaning, not a correction),
-    # after which such a page is blank and mints nothing.
+    # after which such a page is blank: it keeps its number, mints nothing.
     #
     # == OCR, corrected upstream (declared)
     #
@@ -190,8 +198,8 @@ module Nabu
       TEXTS_DIR = "texts"
       LISTED_DIRS = %w[texts normalized].freeze
       VOLUME_FILE = %r{\Atexts/([^/]+)\.txt\z}
-      PAGE_BREAK = /\n[ \t﻿]*\n(?:[ \t﻿]*\n)*/
-      BOM = "﻿"
+      PAGE_BREAK = /\n{2,}/
+      BOM = 0xFEFF.chr(Encoding::UTF_8)
       ANONYMOUS = "anonym"
 
       # const: crawl politeness pause between file GETs, not a corpus claim
@@ -285,28 +293,32 @@ module Nabu
       # -- parse ---------------------------------------------------------------
 
       def parse(document_ref)
-        text = SourceRead.utf8_file(document_ref.path, label: SLUG).delete(BOM)
+        text = SourceRead.utf8_file(document_ref.path, label: SLUG)
         document = Nabu::Document.new(urn: document_ref.id, language: LANGUAGE,
                                       title: document_ref.metadata["display_title"],
                                       canonical_path: document_ref.path,
                                       metadata: document_ref.metadata.except("display_title"))
-        self.class.pages(text).each_with_index do |page, i|
-          document << Nabu::Passage.new(urn: "#{document_ref.id}:#{i + 1}", language: LANGUAGE,
-                                        text: SourceRead.nfc(page, language: LANGUAGE, source: SLUG), sequence: i)
+        self.class.pages(text).each do |number, page|
+          document << Nabu::Passage.new(urn: "#{document_ref.id}:#{number}", language: LANGUAGE,
+                                        text: SourceRead.nfc(page, language: LANGUAGE, source: SLUG),
+                                        sequence: document.size)
         end
         raise ParseError, "#{document_ref.path}: no page carries text" if document.empty?
 
         document
       end
 
-      # The pages of a volume's text (U+FEFF already deleted): a run of
-      # blank lines is one break; each page's lines keep their breaks,
-      # trailing spaces go, edge blank lines go, a blank page mints nothing.
+      # [page number, text] for every page with text (class note): a run
+      # of blank lines is one break; the page number is the segment's
+      # ordinal — a file opening with blank lines has an empty page 1, a
+      # page holding only U+FEFF keeps its number but mints nothing, the
+      # empty tail after the last break is not a page. Each page's lines
+      # keep their breaks; U+FEFF, trailing spaces and edge blank lines go.
       def self.pages(text)
-        text.split(PAGE_BREAK).filter_map do |segment|
-          lines = segment.split("\n").map(&:rstrip)
+        text.split(PAGE_BREAK).each_with_index.filter_map do |segment, i|
+          lines = segment.delete(BOM).split("\n").map(&:rstrip)
           lines = lines.drop_while(&:empty?).reverse.drop_while(&:empty?).reverse
-          lines.empty? ? nil : lines.join("\n")
+          lines.empty? ? nil : [i + 1, lines.join("\n")]
         end
       end
 
