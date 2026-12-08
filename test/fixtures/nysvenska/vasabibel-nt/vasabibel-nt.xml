@@ -1,0 +1,14 @@
+<corpus id="vasabibel-nt">
+<text title="Gustaf Vasas Bibel - Nya Testamentet" publisher="Natan Lindqvist" published="1941" year="1526" datefrom="15260101" dateto="15261231" timefrom="000000" timeto="235959">
+<paragraph>
+<sentence id="46d4111-4b5c451">
+<w pos="NN" msd="NN.UTR.SIN.IND.NOM" posset="|" lemma="|" lex="|" dalinlex="|dalinm--förspråk..vb.1|" saldo="|" prefix="|föra..vb.1|för..nn.1|" suffix="|språk..nn.1|" ref="1" dephead="" deprel="ROOT">Förspråk</w>
+<w pos="PP" msd="PP" posset="|PP|" lemma="|på|" lex="|på..pp.1|" dalinlex="|dalinm--på..pp.1|" saldo="|på..1|" prefix="|" suffix="|" ref="2" dephead="1" deprel="ET">på</w>
+<w pos="DT" msd="DT.NEU.SIN.DEF" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="3" dephead="4" deprel="DT">thet</w>
+<w pos="PM" msd="PM.NOM" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="4" dephead="5" deprel="DT">Nyia</w>
+<w pos="NN" msd="NN.NEU.SIN.DEF.NOM" posset="|NN|" lemma="|testamente|" lex="|testamente..nn.1|" dalinlex="|dalinm--testamente..nn.1|" saldo="|testamente..1|" prefix="|" suffix="|" ref="5" dephead="2" deprel="PA">Testamentet</w>
+<w pos="MAD" msd="MAD" posset="|" lemma="|" lex="|" dalinlex="|" saldo="|" prefix="|" suffix="|" ref="6" dephead="1" deprel="IP">.</w>
+</sentence>
+</paragraph>
+</text>
+</corpus>

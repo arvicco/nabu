@@ -1,0 +1,26 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml.
+source: sdhk
+adapter_test:
+retrieved: 2026-12-08
+files:
+  - path: sdhk-latin/sdhk-latin.xml
+    url: https://sprakbanken.se/nedladdningar/sdhk-latin.xml.bz2
+    whole: false
+    trim: decompressed; charters 145 (sentences 1-2) and 147 (sentence 1); lines verbatim
+  - path: sdhk-svenska/sdhk-svenska.xml
+    url: https://sprakbanken.se/nedladdningar/sdhk-svenska.xml.bz2
+    whole: false
+    trim: decompressed; charter 926, its one sentence; lines verbatim
+  - path: sdhk-tyska/sdhk-tyska.xml
+    url: https://sprakbanken.se/nedladdningar/sdhk-tyska.xml.bz2
+    whole: false
+    trim: decompressed; charter 3635, sentence 1; lines verbatim
+  - path: sdhk-norska/sdhk-norska.xml
+    url: https://sprakbanken.se/nedladdningar/sdhk-norska.xml.bz2
+    whole: false
+    trim: decompressed; charter 2104, its one sentence; lines verbatim
+  - path: sdhk-ovrigt/sdhk-ovrigt.xml
+    url: https://sprakbanken.se/nedladdningar/sdhk-ovrigt.xml.bz2
+    whole: false
+    trim: decompressed; charter 5106, sentence 1 — the skipped part's specimen; lines verbatim

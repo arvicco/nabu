@@ -1,0 +1,20 @@
+<corpus id="fsv-nysvensklagar">
+<text title="Giftermåls balk (1734)" date="1734" datefrom="17340101" dateto="17341231">
+<paragraph n="001">
+<sentence id="4280b9d-42e10a3">
+<w posset="|NN|" lemma="|giftermål|" lex="|dalinm--giftermål..nn.1|">GIFTERMÅLS</w>
+<w posset="|NN|" lemma="|balk|" lex="|dalinm--balk..nn.1|">BALK</w>
+<w posset="|" lemma="|" lex="|">(</w>
+<w posset="|" lemma="|" lex="|">1734</w>
+<w posset="|" lemma="|" lex="|">)</w>
+</sentence>
+</paragraph>
+<paragraph n="003">
+<sentence id="4278f72-42f367a">
+<w posset="|" lemma="|" lex="|">I.</w>
+<w posset="|NN|" lemma="|cap|" lex="|dalinm--cap..nn.1|">Cap</w>
+<w posset="|" lemma="|" lex="|">.</w>
+</sentence>
+</paragraph>
+</text>
+</corpus>

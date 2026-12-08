@@ -4520,3 +4520,29 @@ sources:
       "unbewegtes Bild": "the RDA content type of the same sheets (1)"
       "Noten": "the RDA content type of notated music (1) — a carrier, the music's own genre rides
         beside it"
+  nysvenska:          # census 2026-12-08: the 59 texts of the eleven files, whole dry parse. No
+    #                   genre field upstream: the corpus id (metadata "part") IS the label — each
+    #                   Språkbanken corpus is one kind of text, except the fsv miscellany.
+    metadata: part
+    map:
+      "fsv-nysvenskbibel": scripture             # 2 — Luke and Mark of Gustav Vasa's Bible (1541)
+      "vasabibel-nt": scripture                  # 1 — the New Testament of the 1541 Bible
+      "fsv-nysvenskkronikor": historiography/chronicle   # 5 — Olaus Petri, Peder Swart, Per Brahe
+      "fsv-nysvenskdalin": periodical/journal    # 1 — Then Swänska Argus, Dalin's moral weekly
+      "fsv-nysvensklagar": legal/law             # 2 — two chapters (balkar) of the 1734 law
+      "lag1734": legal/law                       # 5 — the 1734 law: code, foreword, judges' rules
+      "forarbeten1734": legal                    # 8 — the law commission's drafts and minutes:
+      #                                            law-making, not law — the bare head
+      "tankebok": legal/court                    # 3 — the Stockholm town court's minutes, 1626
+      "vasabrev": letter/official                # 2 — the king's registry of outgoing letters
+      "bellman": literary                        # 19 — the collected works: songs, poems, plays,
+      #                                            letters — the bare head, no one form
+    deliberate:
+      "fsv-nysvenskovrigt": "Fornsvenska textbanken's 'övrigt' — a miscellany (letters, diaries,
+        memoirs, a novel, comedies, a topographical description), no one kind (11)"
+  sdhk:               # census 2026-12-08: 12,169 charters of the four loaded parts. Upstream
+    #                   names them "brev" (Medeltidsbrev) — the diplomas of medieval Sweden:
+    #                   grants, sales, pledges, wills, privileges, verdicts, with missives filed
+    #                   alike; no per-charter type field. Instruments of law dominate, so the
+    #                   whole-source claim is the legal head, never a sub.
+    source_kind: legal
