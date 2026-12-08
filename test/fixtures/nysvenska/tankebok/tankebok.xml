@@ -1,0 +1,41 @@
+<corpus id="tankebok">
+<text title="Stockholms stads tänkebok - Koncept " date="1626" datefrom="16260101" dateto="16261231">
+<paragraph>
+<sentence id="966bbc3c-9617c831">
+<w pos="NN" posset="|" lemma="|" lex="|" ref="1" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">gingo</w>
+<w pos="AB" posset="|AB|" lemma="|bort|" lex="|dalinm--bort..ab.1|" ref="2" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">bort</w>
+<w pos="PP" posset="|PP|NN|" lemma="|med|mede|" lex="|dalinm--med..pp.1|dalinm--mede..nn.1|" ref="3" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">med</w>
+<w pos="PM" posset="|NN|" lemma="|fångare|fånge|" lex="|dalinm--fångare..nn.1|dalinm--fånge..nn.1|" ref="4" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">fångarne</w>
+<w pos="HP" posset="|VB|AB|PN|KN|" lemma="|som|så|" lex="|dalinm--som..ab.2|dalinm--som..kn.3|dalinm--som..pn.1|dalinm--så..vb.3|" ref="5" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">som</w>
+<w pos="AB" posset="|" lemma="|" lex="|" ref="6" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">justiticerades.</w>
+<w pos="MID" posset="|" lemma="|" lex="|" ref="7" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">,</w>
+<w pos="PM" posset="|" lemma="|" lex="|" ref="8" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">Karkmann</w>
+<w pos="MAD" posset="|" lemma="|" lex="|" ref="9" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">.</w>
+</sentence>
+</paragraph>
+<paragraph marginal="Jören Tremeke">
+<sentence id="962b5987-96606685">
+<w pos="NN" posset="|" lemma="|" lex="|" ref="01" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">Jören</w>
+<w pos="VB" posset="|" lemma="|" lex="|" ref="02" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">Trembke</w>
+<w pos="NN" posset="|" lemma="|een|" lex="|swedbergm--een..e.1|" ref="03" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">een</w>
+<w pos="IN" posset="|" lemma="|" lex="|" ref="04" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">lybesch</w>
+<w pos="NN" posset="|NN|" lemma="|borgare|" lex="|dalinm--borgare..nn.1|" ref="05" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">borgare</w>
+<w pos="NN" posset="|" lemma="|" lex="|" ref="06" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">begerer</w>
+<w pos="DT" posset="|NN|" lemma="|ett|etta|" lex="|dalinm--ett..nn.1|dalinm--etta..nn.1|" ref="07" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">ett</w>
+<w pos="NN" posset="|NN|" lemma="|pass|" lex="|dalinm--pass..nn.1|dalinm--pass..nn.2|dalinm--pass..nn.3|" ref="08" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">pass</w>
+<w pos="AB" posset="|AB|NN|" lemma="|här|" lex="|dalinm--här..ab.2|dalinm--här..nn.1|" ref="09" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">här</w>
+<w pos="VB" posset="|" lemma="|ifrå|" lex="|swedbergm--ifrå..e.1|" ref="10" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">ifrå</w>
+<w pos="PP" posset="|PP|" lemma="|till|" lex="|dalinm--till..pp.1|" ref="11" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">till</w>
+<w pos="PM" posset="|" lemma="|" lex="|" ref="12" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">Lybech</w>
+<w pos="PP" posset="|JJ|VB|AB|PP|NN|" lemma="|för|föra|" lex="|dalinm--för..ab.4|dalinm--för..av.1|dalinm--för..nn.3|dalinm--för..pp.2|dalinm--föra..vb.1|" ref="13" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">för</w>
+<w pos="DT" posset="|NN|" lemma="|d|den|" lex="|dalinm--d..nn.1|dalinm--den..nn.1|dalinm--den..nn.2|dalinm--den..nn.3|dalinm--den..nn.4|" ref="14" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">den</w>
+<w pos="JJ" posset="|" lemma="|" lex="|" ref="15" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">stora</w>
+<w pos="NN" posset="|" lemma="|" lex="|" ref="16" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">olegenhet</w>
+<w pos="PP" posset="|PP|" lemma="|på|" lex="|dalinm--på..pp.1|" ref="17" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">på</w>
+<w pos="NN" posset="|" lemma="|ferde|" lex="|swedbergm--ferde..e.1|" ref="18" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">ferde</w>
+<w pos="VB" posset="|NN|" lemma="|ära|" lex="|dalinm--ära..nn.1|" ref="19" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">är</w>
+<w pos="MAD" posset="|" lemma="|" lex="|" ref="20" msd="__UNDEF__" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" dephead="__UNDEF__" deprel="__UNDEF__" variants="__UNDEF__">.</w>
+</sentence>
+</paragraph>
+</text>
+</corpus>

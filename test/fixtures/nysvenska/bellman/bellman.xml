@@ -1,0 +1,35 @@
+<corpus id="bellman">
+<text author="Bellman, Carl Michael (1740–1795)" title="Bacchi Tempel">
+<page n="1">
+<paragraph>
+<sentence id="e308853-e3e136e">
+<w dalinlex="|" dephead="03" deprel="SS" lemma="|" lex="|" msd="PM.NOM" pos="PM" prefix="|" ref="01" saldo="|" suffix="|">BACCHI</w>
+<w dalinlex="|" dephead="01" deprel="HD" lemma="|" lex="|" msd="PM.NOM" pos="PM" prefix="|" ref="02" saldo="|" suffix="|">TEMPEL</w>
+<w dalinlex="|" dephead="" deprel="ROOT" lemma="|" lex="|" msd="VB.SUP.AKT" pos="VB" prefix="|" ref="03" saldo="|" suffix="|">öpnat</w>
+<w dalinlex="|dalinm--vid..pp.1|" dephead="03" deprel="RA" lemma="|vid|" lex="|vid..pp.1|" msd="PP" pos="PP" prefix="|" ref="04" saldo="|vid..1|" suffix="|">vid</w>
+<w dalinlex="|" dephead="08" deprel="DT" lemma="|" lex="|" msd="PM.GEN" pos="PM" prefix="|" ref="05" saldo="|" suffix="|">CORPORALENS</w>
+<w dalinlex="|" dephead="05" deprel="HD" lemma="|" lex="|" msd="PM.NOM" pos="PM" prefix="|" ref="06" saldo="|" suffix="|">SAMT</w>
+<w dalinlex="|" dephead="05" deprel="HD" lemma="|" lex="|" msd="PM.GEN" pos="PM" prefix="|" ref="07" saldo="|" suffix="|">ORDENS-OBOISTENS</w>
+<w dalinlex="|swedbergm--fader..nn.1|dalinm--fader..nn.1|" dephead="09" deprel="DT" lemma="|far|fader|" lex="|far..nn.1|fader..nn.1|" msd="NN.UTR.SIN.IND.NOM" pos="NN" prefix="|" ref="08" saldo="|far..1|fader..1|" suffix="|">FADER</w>
+<w dalinlex="|" dephead="04" deprel="PA" lemma="|" lex="|" msd="PM.NOM" pos="PM" prefix="|" ref="09" saldo="|" suffix="|">MOVITZ</w>
+<w dalinlex="|dalinm--död..av.1|" dephead="11" deprel="DT" lemma="|död|" lex="|död..av.1|" msd="JJ.POS.UTR.SIN.IND.NOM" pos="JJ" prefix="|" ref="10" saldo="|död..1|död..3|" suffix="|">DÖD</w>
+<w dalinlex="|" dephead="09" deprel="OO" lemma="|" lex="|" msd="RG.NOM" pos="RG" prefix="|" ref="11" saldo="|" suffix="|">1779</w>
+<w dalinlex="|" dephead="03" deprel="IP" lemma="|" lex="|" msd="MAD" pos="MAD" prefix="|" ref="12" saldo="|" suffix="|">.</w>
+</sentence>
+</paragraph>
+</page>
+<page n="3">
+<sentence id="e3e136e-e3673de">
+<w dalinlex="|" dephead="2" deprel="DT" lemma="|en|" lex="|en..al.1|" msd="DT.UTR.SIN.IND" pos="DT" prefix="|" ref="1" saldo="|den..1|en..2|" suffix="|">EN</w>
+<w dalinlex="|dalinm--prestinna..nn.1|" dephead="" deprel="ROOT" lemma="|" lex="|" msd="NN.UTR.SIN.IND.NOM" pos="NN" prefix="|" ref="2" saldo="|" suffix="|">PRESTINNA</w>
+<w dalinlex="|" dephead="2" deprel="IP" lemma="|" lex="|" msd="MAD" pos="MAD" prefix="|" ref="3" saldo="|" suffix="|">.</w>
+</sentence>
+<paragraph>
+<sentence id="e3673de-e38c219">
+<w dalinlex="|dalinm--aria..nn.1|" dephead="" deprel="ROOT" lemma="|aria|" lex="|aria..nn.1|" msd="NN.UTR.SIN.IND.NOM" pos="NN" prefix="|" ref="1" saldo="|aria..1|" suffix="|">Aria</w>
+<w dalinlex="|" dephead="1" deprel="IP" lemma="|" lex="|" msd="MAD" pos="MAD" prefix="|" ref="2" saldo="|" suffix="|">.</w>
+</sentence>
+</paragraph>
+</page>
+</text>
+</corpus>

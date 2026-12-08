@@ -1,0 +1,15 @@
+sources:
+  sdhk:   # 02-sources row 484
+    # kind machine-postured — kind_map.yml source_kind legal.
+    # lect machine-postured — config/lect_overrides.yml holds the German part at
+    # West Germanic (gmw); the lat/sv/no parts stage by date-band inference over
+    # every charter's own date (lat:med / lat:ren, sv:old, no:old to 1350).
+    dating: {posture: dated, note: "12,169 of 12,169 loaded charters: upstream's datefrom/dateto
+        (YYYYMMDD, YYYMMDD for the 9th century) → the year envelope, no class (the act's own
+        date); the 43 translation-labelled charters class composition; upstream's display date
+        rides raw"}
+    places: {posture: named, note: "the place of issue verbatim on 9,092 of 12,169 loaded
+        charters (Aachen, Avignon, Stockholm, Tönsberg …; '(Dorpat)' hedges kept); no gazetteer
+        refs in the asset"}
+    script: {posture: implied, note: "Latin script; the transcriptions' brackets, lacuna dots
+        and þ/ð/æ/ø kept verbatim"}

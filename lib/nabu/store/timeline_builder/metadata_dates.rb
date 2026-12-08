@@ -367,6 +367,11 @@ module Nabu
           #                         envelope of every century/year it names; no class (the
           #                         manuscript's own date); the holding library rides metadata
           #                         country/settlement/repository, never "place"
+          "nysvenska" => :structured, # each Korp text's datefrom/dateto years (no class), else
+          #                             the author's life years (Bellman) or the corpus's own
+          #                             span (two lag1734 chapters, two forarbeten volumes) as
+          #                             class composition; the Vasa NT 1526–1541 (composition);
+          #                             place = Stockholm for the town book only
           "obi-burmese" => :ce_year_text,
           "ociana" => :script_band, # the record's script TRADITION banded through the ruled
           #                           ANA period_bands rows (precision era); site + region/
@@ -441,6 +446,10 @@ module Nabu
           #                               place rides "pub_place", never a place claim
           "scat" => :structured, # the release catalog's century (the witness's, beside the
           #                        shelfmark) as a century envelope; no place claim
+          "sdhk" => :structured, # each charter's datefrom/dateto years (YYYMMDD for the 9th
+          #                        century), no class — a translation-labelled charter's
+          #                        act date is class composition; place = the place of issue
+          #                        verbatim
           "seal" => :period_label,
           "senie" => :structured, # the TEI header <date>: the print's or manuscript's year,
           #                         a "1681_90" span as its envelope — the artifact date
