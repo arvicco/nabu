@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="root">
+  <teiHeader xml:id="id3b72d047-c5fb-442f-8710-9dd3d74e2c26">
+    <fileDesc xml:id="id7c9f7a90-8b55-43e6-8383-8cb591abf593">
+      <titleStmt xml:id="id93e79bbb-1965-46d0-8106-835663457c26">
+        <title xml:id="id98372335-1329-46fd-825a-e1bcb79b48a2" level="s">Søren Kierkegaards Skrifter</title>
+        <title xml:id="idf0e102b6-2405-4153-af98-30170d33c847">Biografiske dokumenter</title>
+        <title xml:id="id1317cbd8-d192-49ef-b76a-a14cfa38a81f" type="short">Dok</title>
+        <author xml:id="id2e7a9db2-b8a7-4f20-8b31-eb0b88f6367e">
+          <name xml:id="id573a91cf-6ccb-4a4e-b346-3c0902f51ea2">Søren Kierkegaard</name>
+        </author>
+      </titleStmt>
+    </fileDesc>
+  </teiHeader>
+  <text xml:id="id6b18f8db-ea0f-4ac0-bbc6-fd849a5ea3c4" type="ms" subtype="documents">
+    <body xml:id="idc9deedd5-cfb1-4a50-801a-8084616cf842">
+      <div type="entry" n="1" xml:id="n1">
+        <dateline xml:id="idff5e6103-68d4-4b5b-a6c0-1e0898c86a5d">
+          <date xml:id="id4836e15b-a2f9-4bd4-a06d-4917cad82fe8" when="18180421"/>
+        </dateline>
+        <p xml:id="id9973518f-08cc-425f-ae02-da6add9d222e"/>
+        <div xml:id="id8431e03a-8a17-4677-bb6a-67e514673d27" type="mainColumn">
+          <p xml:id="id312613e1-5ea7-462d-ba8b-59c851727d39"><milestone xml:id="id9ba1cf6e-6d64-40b7-9282-da09e711e769" unit="entry" edRef="#BogA" n="I"/>Dåbsattest <ref xml:id="ide8662100-0f61-44b9-b79a-60f65bcb42df" target="../Dok/dok_1.pdf" type="pdf"/></p>
+          <p xml:id="idc1ec5f16-eeee-44b5-a203-f750d2cb3896">Dateret den 21. april 1818</p>
+          <p xml:id="id4777f8ec-f507-429e-8de0-5410652babf5">KA, D pk. 6 læg 1. Trykt som <hi xml:id="idb071db62-ffff-476f-a39a-386eb85e101e" rendition="#ita">B&amp;A</hi> I</p>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

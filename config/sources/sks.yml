@@ -1,0 +1,17 @@
+sks:   # 02-sources row 483
+  adapter: Nabu::Adapters::Sks
+  adopted: "2026-12-08"
+  # germanic: Kierkegaard's Danish of the 1830s–1850s — the Golden Age
+  # beside the Archive of Danish Literature on the Germanic desk's Danish line.
+  axes: [germanic]
+  wired: false   # adapter built; awaiting the first real sync
+  sync_policy: manual   # the git repository (master); a re-sync re-reads it
+  # Søren Kierkegaards Skrifter (Søren Kierkegaard Forskningscenteret,
+  # 1997–2013) in the Royal Danish Library's TEI release,
+  # github.com/kb-dk/SKS_tei, data/v1.9. Document = one edition directory's
+  # txt.xml (urn:nabu:sks:<id>: works, journals, notebooks, loose papers,
+  # letter groups, dedications); passage = one paragraph, verse line,
+  # heading or other text block cited by its SKS page and ordinal
+  # (urn:nabu:sks:nb36:417.2), Kierkegaard's own notes following their host.
+  # The editors' commentary, textual accounts and introductions are skipped
+  # by rule. LICENCE: CC0 1.0 Universal (the repository's LICENSE file).

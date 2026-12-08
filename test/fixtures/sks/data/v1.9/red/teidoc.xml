@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="specsx.xsl"?>
+<specs xmlns:html="http://www.w3.org/1999/xhtml" xml:space="preserve">
+ <kolofon>
+  <titel>
+   TEI usage for <tit>Søren Kierkegaards Skrifter</tit>.
+   Code book and documentation
+  </titel>
+  <forf>Karsten Kynde</forf>
+  <kodning>XML</kodning>
+  <copyright>Det Kongelige Biliotek &amp; forf.</copyright>
+<!--
+  <fil>http://sks.dk/red/kn1dok.xml</fil>
+  <pfil>http://sks.dk/red/kn1dok.pdf</pfil>
+-->
+  <fil>teidoc.xml</fil>
+  <htmlfil>teidoc.htm</htmlfil>
+  <pfil>teidoc.pdf</pfil>
+  <dato>20170224</dato>
+  <vers>1.9</vers>
+ </kolofon>
+ </specs>

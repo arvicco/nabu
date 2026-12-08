@@ -1859,6 +1859,30 @@ sources:
       "prose": literary                          # 117 (+5) — <p> paragraphs: novels, stories, letters,
       #                                            essays and memoirs alike; the encoding names no one
       #                                            genre (the bare head, the ben-yehuda "prose" fold)
+  sks:                # census 2026-12-08: the 211 texts of the pinned clone, whole-tree dry parse
+    # No genre field upstream; the group is the edition's own division of
+    # the writings, read from its directory ids (Adapters::Sks.group): the
+    # works of SKS 1–16, the journals and notebooks of SKS 17–26, the loose
+    # papers of SKS 27, the letters and dedications of SKS 28.
+    metadata: [sks_group]
+    map:
+      "work": philosophy                         # 87 — the published and posthumous works, pseudonymous
+      #                                            and signed: the aesthetic, philosophical and religious
+      #                                            writings, the edifying and Christian discourses, the
+      #                                            newspaper polemics and Øieblikket alike. Libraries shelve
+      #                                            the authorship whole as philosophy (LCC B4370–B4378);
+      #                                            no per-work genre is claimed (declared coarse)
+      "journal": literary/diary                  # 46 — Journalen AA–KK and NB–NB36: dated first-person
+      #                                            entries, the journal Kierkegaard kept 1834–1855
+      "letters": letter                          # 14 — the letter groups of SKS 28, to and from Kierkegaard;
+      #                                            private and official letters mixed in one group, so the
+      #                                            bare head
+      "dedications": paratext/dedication         # 1 — his handwritten dedications in presentation copies
+    deliberate:
+      "notebook": "Notesbog 1–15: lecture notes, excerpts, drafts and jottings in one bound book — a
+        manuscript carrier, no one genre (15)"
+      "papers": "the loose papers of SKS 27: excerpts, drafts, sermons, notes — a manuscript group, no
+        one genre (48)"
   rsti:               # census 2026-11-16 (canonical, every record through the adapter): 184 of
     #                    the inventory's docs carry the text item's OCHRE "Genre" property — the
     #                    editions and shells; the inventory-only records (unpublished, no-text)
