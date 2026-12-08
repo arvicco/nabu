@@ -566,6 +566,66 @@ class TrickleTest < Minitest::Test
     assert_empty log_lines.grep(/ QUEUED /)
   end
 
+  # -- the unloaded backlog at every crawl end ------------------------------------
+
+  def tracked_runner(engines, last_load:, marks: [], cards: run_cards)
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(_) {})
+    tracker = Nabu::Ops::LoadBacklog::Tracker.new(marks: marks, last_load: last_load)
+    T::Runner.new(slug: "alpha", engines: engines, paths: @paths, pid: 4242, card: recorder, loads: tracker)
+  end
+
+  # Fetched text an earlier crawl left unloaded (a run with no card, a
+  # load that never ran) is loaded at THIS crawl's end even though this
+  # run added nothing: the backlog, not the run's own yield, decides.
+  def test_a_crawl_that_added_nothing_still_queues_the_load_its_source_owes
+    @held["a"] = true # fetched by an earlier run, never loaded
+    cards = run_cards
+    summary = tracked_runner({ "books" => engine(universe: %w[a b], refused: %w[b], stop_after: 1) },
+                             last_load: -> {}, cards: cards).run!
+
+    assert_equal 0, summary.added
+    assert_equal 1, summary.unloaded
+    load = cards.all.find { |card| card.kind == "load" }
+    assert_equal "queued", load.state
+    assert_match(/: \+0 held; unloaded 1 since the last load\z/, load.queued_by)
+    assert_match(/\A\S+Z BACKLOG alpha: held 1 — unloaded 1 \(never loaded\)\z/, log_lines.grep(/ BACKLOG /).first)
+    assert_equal summary.load_card, load.id
+  end
+
+  # Everything held was there when the last load began: nothing is owed.
+  def test_a_crawl_whose_source_is_all_loaded_queues_nothing
+    @held["a"] = true
+    marks = [Nabu::Ops::LoadBacklog::Mark.new(at: Time.utc(2026, 12, 1), held: 1)]
+    cards = run_cards
+    summary = tracked_runner({ "books" => engine(universe: %w[a b], refused: %w[b], stop_after: 1) },
+                             last_load: -> { Time.utc(2026, 12, 2) }, marks: marks, cards: cards).run!
+
+    assert_equal 0, summary.unloaded
+    assert_equal %w[crawl], cards.all.map(&:kind)
+    assert_match(/BACKLOG alpha: held 1 — all loaded/, log_lines.grep(/ BACKLOG /).first)
+  end
+
+  # Whatever the stop reason — here a fatal error after payloads landed —
+  # the end measures the backlog and queues the load.
+  def test_a_fatal_stop_still_queues_the_load_of_what_it_fetched
+    eng = engine(universe: %w[a b c], hook: ->(id) { raise Nabu::FetchError, "HTTP 400 for #{id}" if id == "b" })
+    cards = run_cards
+    summary = tracked_runner({ "books" => eng }, last_load: -> {}, cards: cards).run!
+
+    assert_match(/\Afatal: /, summary.stop_reason)
+    assert_equal 1, summary.unloaded
+    assert_equal %w[queued], cards.all.select { |card| card.kind == "load" }.map(&:state)
+  end
+
+  # A ledger it cannot read leaves the end as it was: the run's own yield.
+  def test_an_unreadable_last_load_falls_back_to_what_the_run_added
+    cards = run_cards
+    summary = tracked_runner({ "books" => engine(universe: %w[a]) }, last_load: -> { :unknown }, cards: cards).run!
+    assert_nil summary.unloaded
+    assert_equal "crawl run #{cards.all.find { |c| c.kind == 'crawl' }.id}: +1 held",
+                 cards.all.find { |card| card.kind == "load" }.queued_by
+  end
+
   def test_an_unwritable_card_directory_never_fails_the_crawl
     FileUtils.mkdir_p(File.join(@tmp, "local"))
     File.write(File.join(@tmp, "local", "runs"), "a file where the card directory should be")

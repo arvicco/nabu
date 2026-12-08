@@ -234,8 +234,19 @@ as `bin/nabu runs stop <card id>`); the rake tasks are thin aliases of it.
 
 ## Loading what it fetched
 
-When a carded run ends having added payloads, it writes a QUEUED load
-card for the source (one per source) and logs the line
+Every run ends by measuring what the source holds that no load has
+read yet — the payloads held now minus those held when the last load
+began (a sync, a rebuild, or a crawl's own load) — and logs it:
+
+```
+BACKLOG wellcome: held 22200 — unloaded 17,871 since the last load (begun 2026-11-24T07:07:11Z)
+```
+
+(`unloaded ≤N` when no held count is recorded from before that load: an
+upper bound, so it loads once rather than leave text unloaded; `all
+loaded` when nothing is owed). Whatever this run itself added and
+however it ended, a positive backlog writes a QUEUED load card for the
+source (one per source) and logs the line
 
 ```
 QUEUED load of wellcome (run card 20261129T080000Z-load-wellcome-queued) — start it with: bin/nabu runs start 20261129T080000Z-load-wellcome-queued

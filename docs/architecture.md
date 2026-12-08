@@ -3295,9 +3295,27 @@ runs stop ID` while live (the rake stop for a card-less runner), or why no
 start applies (complete, suspended). The runner only
 crawls: it never loads, never syncs, never touches db/; the loop reads the
 log and the crawl ledger and controls nothing in it. A crawl that ends —
-however it ends — having added payloads writes a QUEUED `load` run card for
-its source (§20; one per source, a standing one reused) and logs a
-`QUEUED` line naming it before STOP/SUMMARY. After the runner is done and
+however it ends, whatever this run added — measures its source's UNLOADED
+BACKLOG (`Nabu::Ops::LoadBacklog`) and logs it as a `BACKLOG` line: the
+payloads held now minus the payloads held when the source's last load
+BEGAN, held against held, so it never compares payloads with documents
+(a page-, zip- or shard-grain source counts another unit in the
+catalog). The held history is read from what the box already keeps —
+the trickle log's stamped START / BEAT / SLICE lines (summed over the
+lanes) and SUMMARY totals, the crawl ledger's last slices, and the run's
+own marks as it goes; the last load is the newest run-ledger row of the
+source whose load landed (`loaded_at` set, not failed or aborted — a
+sync, a rebuild replay, a crawl's own load), by its start time, so what
+was fetched while it ran counts as unloaded. When no held count is
+recorded from before that load the measure is an upper bound (everything
+held), said so — it errs toward one load too many, never toward fetched
+text left unloaded; a source never loaded owes all it holds. (Limits: a
+fetch-only sync stamps `loaded_at` too and reads as a load; a
+multi-lane source's marks under-count until every lane has logged —
+again toward loading.) A positive backlog writes a QUEUED `load` run
+card for its source (§20; one per source, a standing one reused) and
+logs a `QUEUED` line naming it before STOP/SUMMARY; without a readable
+run ledger the run's own `+N held` decides, as before. After the runner is done and
 its `FetchLock` released, the detached child of an APPROVED crawl — started
 by the owner, or under a written run approval (§20) — loads that one
 source itself when nothing else writes (`LongRuns::CrawlFollowUp`, §20);
