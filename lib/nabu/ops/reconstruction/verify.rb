@@ -412,7 +412,9 @@ module Nabu
             note = capabilities.dig("layers", layer, "producer") == "enrichment" ? " (enrichment never run here)" : ""
             return "#{layer}: #{path} absent#{note}"
           end
-          return nil if tables.empty?
+          # Only a database FILE has tables: a directory home's parentheses
+          # are a description, never opened as SQLite.
+          return nil if tables.empty? || File.directory?(absolute)
 
           db = dbs[absolute] ||= Store.connect(absolute, readonly: true)
           absent = tables.reject { |table| db.table_exists?(table.to_sym) }
