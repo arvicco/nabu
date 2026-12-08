@@ -44,6 +44,9 @@ stop: bundle exec rake "trickle:stop[wellcome]"; status: bundle exec rake trickl
 
 Refusals (nothing is started; the command exits nonzero):
 
+- `wellcome is suspended by declaration: <reason> — no start applies
+  until the declaration is lifted` — the adapter's code parks the crawl
+  (the roster's `suspended` row, the same words); there is no override.
 - `… has no paced_crawls lanes …` — not a paced-crawl source.
 - `a trickle of wellcome is already running (pid N) …` — one trickle per
   source; stop it first.
@@ -94,6 +97,14 @@ written crawl approval when one stands (`bin/nabu runs approvals`
 details it). The second line is the command to act — start/resume,
 stop while live (the rake stop for a runner started before run cards),
 or why no start applies — then the stop reason or the last event.
+
+After held/remaining comes what the source holds that no load has read
+yet: `· unloaded 5,683` (payloads held now minus those held when its
+last load began), `· unloaded ≤73,090` when no held count is recorded
+from before that load (an upper bound), or `· all loaded`. When it is
+positive and no crawl is running, the second line also names the load
+to start — `load: bin/nabu runs start load e-rara` (a running crawl
+loads by itself, between slices and at its end).
 
 The held/remaining numbers are the crawl ledger's last slice (summed
 over the lanes) — the roster never scans `canonical/`, so it answers at
@@ -227,12 +238,24 @@ before run cards)`), and `trickle:status` / `trickle:stop` read and stop
 it exactly as before; it gets a card from its next start.
 
 The same runner starts as `bin/nabu runs start crawl wellcome` (and stops
-as `bin/nabu runs stop <card id>`); the rake tasks are thin aliases of it.
+as `bin/nabu runs stop <card id>`); the rake tasks are thin aliases of it
+— `trickle:start` is that very start, starter rule and run card included.
 
 ## Loading what it fetched
 
-When a carded run ends having added payloads, it writes a QUEUED load
-card for the source (one per source) and logs the line
+Every run ends by measuring what the source holds that no load has
+read yet — the payloads held now minus those held when the last load
+began (a sync, a rebuild, or a crawl's own load) — and logs it:
+
+```
+BACKLOG wellcome: held 22200 — unloaded 17,871 since the last load (begun 2026-11-24T07:07:11Z)
+```
+
+(`unloaded ≤N` when no held count is recorded from before that load: an
+upper bound, so it loads once rather than leave text unloaded; `all
+loaded` when nothing is owed). Whatever this run itself added and
+however it ended, a positive backlog writes a QUEUED load card for the
+source (one per source) and logs the line
 
 ```
 QUEUED load of wellcome (run card 20261129T080000Z-load-wellcome-queued) — start it with: bin/nabu runs start 20261129T080000Z-load-wellcome-queued
@@ -249,6 +272,15 @@ a crawl (a sync, a load, an index writer, an embed or lemma run, a
 rebuild) holds it back, and the card stays queued with the reason on it
 (a `HELD` line in the trickle log; `bin/nabu runs show <id>` prints it).
 A crawl the loop started without an approval only queues, as before.
+
+A long crawl does not wait for its end to load. Between slices, once
+the unloaded backlog reaches 500 payloads or a quarter of what the last
+load read (whichever is more), and at least six hours after the last
+load began, it pauses fetching, logs a `LOAD-PAUSE` line, loads the
+same way, logs `RESUME`, and crawls on. An adapter can declare its own
+threshold (`periodic_load:` on its `Schedule`) or none (`nil`: load at
+the end only). A stop asked during that load takes effect once the
+load is over.
 
 A queued card waits in `bin/nabu runs` under `queued`; `bin/nabu runs
 start <id>` detaches its load; `bin/nabu runs stop <id>` cancels it

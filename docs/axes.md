@@ -67,7 +67,7 @@ The Greco-Roman literary lane: the Perseus canons and First1KGreek, Diorisis, LS
 
 The Latin-to-vernacular continuum: CroALa's medieval and neo-Latin opens the desk; late-antique prose, the MGH critical editions, and the Old French treebanks and texts join as their shelves land.
 
-**Members** (45): `analecta-hymnica`, `aranese`, `bdcamoes`, `bfm`, `bim-sahcoba`, `cantigas`, `cantus`, `corpus-corporum`, `croala`, `ctilc`, `cv-sardinian`, `derom`, `digiliblt`, `disco`, `divinum-officium`, `e-rara`, `formulae-open`, `gregobase`, `hab-edoc`, `hrcak-marulana`, `josephus-latin`, `littre`, `llct1`, `lo-congres`, `mazarinades`, `meloniromance`, `memis`, `nb-no`, `noscemus`, `openmgh`, `osta`, `pleias-french-books`, `saenkoromance`, `salom`, `socinian-letters`, `theatre-classique`, `typikon-bible`, `ud`, `wellcome`, `wiktionary-ca`, `wiktionary-frm`, `wiktionary-fro`, `wiktionary-oc`, `wiktionary-osp`, `wiktionary-pro`
+**Members** (46): `analecta-hymnica`, `aranese`, `bdcamoes`, `bfm`, `bim-sahcoba`, `cantigas`, `cantus`, `corpus-corporum`, `croala`, `ctilc`, `cv-sardinian`, `derom`, `digiliblt`, `disco`, `divinum-officium`, `e-rara`, `formulae-open`, `gregobase`, `hab-edoc`, `hrcak-marulana`, `josephus-latin`, `littre`, `llct1`, `lo-congres`, `mazarinades`, `meloniromance`, `memis`, `nb-no`, `noscemus`, `openmgh`, `osta`, `pleias-french-books`, `saenkoromance`, `salom`, `sdhk`, `socinian-letters`, `theatre-classique`, `typikon-bible`, `ud`, `wellcome`, `wiktionary-ca`, `wiktionary-frm`, `wiktionary-fro`, `wiktionary-oc`, `wiktionary-osp`, `wiktionary-pro`
 
 ### epigraphy
 
@@ -91,7 +91,7 @@ Old Church Slavonic and its daughters: the OCS/Old Russian treebanks, the gospel
 
 Gothic on the proiel/ud treebanks beside the West and North Germanic branches: Old English verse (ASPR) and prose (ISWOC) with Bosworth-Toller, Old Icelandic (IcePaHC via ud), Old Norwegian and the Poetic Edda (Menotec), the Medieval Nordic manuscript archive (Menota), the Corpus of Middle English (CME), early-modern English at scale (EEBO-TCP), Beowulf again in Klaeber's edition with its aligned English (perseus-anglit), the Old Saxon Heliand (HeliPaD), Middle High German manuscripts (ReM), Middle Low German and Low Rhenish (ReN), the German print era whole (DTA, 1473–1969), and the runic inscriptions (Rundata, dual-tagged epigraphy).
 
-**Members** (58): `adl`, `aspr`, `blbooks`, `bosworth-toller`, `cleasby-vigfusson`, `cme`, `corpus-gysseling`, `corpus-oudfries`, `corpus-oudnederlands`, `dbnl`, `delpher-newspapers`, `dio-epidoc`, `dta`, `ecco-tcp`, `eebo-tcp`, `emmo`, `evans-tcp`, `fornsvenska`, `fsv-lexica`, `grand-tour`, `hab-edoc`, `helipad`, `icepahc`, `ipchg`, `iswoc`, `leme`, `med-headwords`, `menota`, `menotec`, `nb-no`, `pceec2`, `pcmep`, `perseus-anglit`, `ppchy`, `proiel`, `rea`, `ref`, `rem`, `ren`, `rundata`, `runesdb`, `saga-corpus`, `stationers-register`, `statutes-realm`, `ud`, `wellcome`, `wiktionary-dum`, `wiktionary-enm`, `wiktionary-gmh`, `wiktionary-gmq-osw`, `wiktionary-got`, `wiktionary-non`, `wiktionary-ofs`, `wiktionary-sco`, `wulfila`, `ycoe`, `ycoep`, `zoega`
+**Members** (63): `adl`, `aspr`, `blbooks`, `bosworth-toller`, `cleasby-vigfusson`, `cme`, `corpus-gysseling`, `corpus-oudfries`, `corpus-oudnederlands`, `dbnl`, `delpher-newspapers`, `dio-epidoc`, `dta`, `ecco-tcp`, `eebo-tcp`, `emmo`, `evans-tcp`, `farpahc`, `fornsvenska`, `fsv-lexica`, `grand-tour`, `hab-edoc`, `helipad`, `icepahc`, `ipchg`, `iswoc`, `leme`, `med-headwords`, `memo`, `menota`, `menotec`, `nb-no`, `nysvenska`, `pceec2`, `pcmep`, `perseus-anglit`, `ppchy`, `proiel`, `rea`, `ref`, `rem`, `ren`, `rundata`, `runesdb`, `saga-corpus`, `sdhk`, `sks`, `stationers-register`, `statutes-realm`, `ud`, `wellcome`, `wiktionary-dum`, `wiktionary-enm`, `wiktionary-gmh`, `wiktionary-gmq-osw`, `wiktionary-got`, `wiktionary-non`, `wiktionary-ofs`, `wiktionary-sco`, `wulfila`, `ycoe`, `ycoep`, `zoega`
 
 ### celtic
 
@@ -188,7 +188,7 @@ The Egyptian-Coptic continuum: the TLA corpora and word list (tla-hf, aes, aed),
 The Iranian-language lane, Zoroastrian canon at its heart: the TITUS Avesta (Old Iranian liturgy — grant-gated private research, not a public holding) and the Old Persian of the Achaemenid royal inscriptions, which ride the ORACC and CDLI cuneiform shelves whole — their trilinguals' Old Persian column the desk's shared lane with the tablet world — classical Persian literature (Hafez's Divan with its aligned English, perseus-farsilit) — and the Middle Iranian east: Skjærvø's British Library Khotanese editions, the Invisible East catalog's Khotanese/Sogdian/Bactrian/Judeo-Persian documents, and the trilingual ŠKZ inscription with its Parthian and Middle Persian columns.
 
 **Members** (8): `cdli`, `ganjoor`, `iedc`, `oracc`, `perseus-farsilit`, `shkz`, `skjaervo-khotanese`, `wiktionary-fa`
-**Members** (7): `cdli`, `ganjoor`, `iedc`, `oracc`, `perseus-farsilit`, `shkz`, `skjaervo-khotanese`
+**Members** (8): `cdli`, `ganjoor`, `iedc`, `oracc`, `perseus-farsilit`, `shkz`, `skjaervo-khotanese`, `wiktionary-fa`
 
 ### indic
 

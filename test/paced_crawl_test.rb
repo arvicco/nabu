@@ -61,6 +61,54 @@ class PacedCrawlTest < Minitest::Test
     }]
   end
 
+  # -- the periodic load a running crawl declares ---------------------------
+
+  def test_a_schedule_declares_the_default_periodic_load_unless_it_names_its_own
+    schedule = PC::Schedule.new(cadence: :per_phase, slices_per_phase: 2, stop_after_zero_slices: 3)
+    assert_equal PC::DEFAULT_PERIODIC_LOAD, schedule.periodic_load
+    assert_equal [500, 0.25, 6 * 3600], PC::DEFAULT_PERIODIC_LOAD.to_h.values_at(:min_payloads, :share, :min_interval)
+    none = PC::Schedule.new(cadence: :per_phase, slices_per_phase: 2, stop_after_zero_slices: 3, periodic_load: nil)
+    assert_nil none.periodic_load, "nil: the crawl loads at its end only"
+    assert_raises(ArgumentError) { PC::LoadRule.new(min_payloads: 0, share: 0.25, min_interval: 60) }
+    assert_raises(ArgumentError) { PC::LoadRule.new(min_payloads: 5, share: -1, min_interval: 60) }
+    assert_raises(ArgumentError) { PC::LoadRule.new(min_payloads: 5, share: 0.25, min_interval: -1) }
+  end
+
+  Measure = Struct.new(:unloaded, :baseline, :last_load_at, keyword_init: true) do
+    def positive? = unloaded.positive?
+  end
+
+  # Due at max(min_payloads, share × what the last load read) unloaded,
+  # and min_interval after the last load began and after the run's own
+  # last try.
+  # A class's constants can include autoload stubs (Ruby 3.3's Object
+  # carries one for SortedSet that raises when touched). Reading a
+  # declaration must never load one.
+  def test_schedules_of_never_triggers_an_autoload
+    holder = Class.new
+    holder.autoload(:NeverLoaded, "/nonexistent/nabu-never-loaded")
+
+    assert_empty Nabu::PacedCrawl.schedules_of(holder)
+    assert_nil Nabu::PacedCrawl.suspension(holder)
+    assert holder.autoload?(:NeverLoaded), "the stub is left untouched"
+  end
+
+  def test_the_load_rule_is_due_past_its_threshold_and_its_interval
+    rule = PC::LoadRule.new(min_payloads: 500, share: 0.25, min_interval: 3600)
+    now = Time.utc(2026, 12, 8, 12)
+    long_ago = now - 7200
+    assert_equal 500, rule.threshold(100)
+    assert_equal 5_550, rule.threshold(22_200)
+    assert rule.due?(Measure.new(unloaded: 500, baseline: 100, last_load_at: long_ago), now: now)
+    refute rule.due?(Measure.new(unloaded: 499, baseline: 100, last_load_at: long_ago), now: now)
+    refute rule.due?(Measure.new(unloaded: 5_000, baseline: 22_200, last_load_at: long_ago), now: now),
+           "a big source waits for a quarter of what its last load read"
+    assert rule.due?(Measure.new(unloaded: 600, baseline: 0, last_load_at: nil), now: now), "never loaded"
+    refute rule.due?(Measure.new(unloaded: 600, baseline: 0, last_load_at: now - 60), now: now)
+    refute rule.due?(Measure.new(unloaded: 600, baseline: 0, last_load_at: long_ago), now: now, last_try: now - 60)
+    refute rule.due?(nil, now: now)
+  end
+
   def test_requests_are_paced_by_the_delay_and_elapsed_reads_the_clock
     slept, clock, sleeper = fake_time
     Dir.mktmpdir do |dir|

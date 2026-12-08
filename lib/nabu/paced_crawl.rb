@@ -103,6 +103,51 @@ module Nabu
     end
     FLAT_CODEC = FlatCodec
 
+    # When a long-running crawl loads between slices: the source's unloaded
+    # backlog (Ops::LoadBacklog) at least max(+min_payloads+, +share+ × the
+    # held count its last load read) AND at least +min_interval+ seconds
+    # since that load began (and since the run's own last try).
+    #
+    # Why that shape: a load re-parses the WHOLE source, so its cost grows
+    # with what is held. A count-only threshold would reload a big source
+    # again and again for a sliver of new text; the share makes every load
+    # read at least that fraction more than the last, so the re-parse work
+    # of all loads together stays within a constant factor of one final
+    # load (a geometric series: 1/share + 1 — 5× at a quarter). The floor
+    # keeps a small source from loading after every slice, and the
+    # interval caps the share of wall time a long crawl spends paused in
+    # its own loads (a half-hour load at most every six hours) — and keeps
+    # an upper-bound measure (LoadBacklog: no held count from before the
+    # last load) from asking twice in a row.
+    LoadRule = Data.define(:min_payloads, :share, :min_interval) do
+      def initialize(min_payloads:, share:, min_interval:)
+        raise ArgumentError, "min_payloads must be a positive Integer" unless
+          min_payloads.is_a?(Integer) && min_payloads.positive?
+        raise ArgumentError, "share must be a non-negative Numeric" unless share.is_a?(Numeric) && share >= 0
+        raise ArgumentError, "min_interval must be non-negative seconds" unless
+          min_interval.is_a?(Numeric) && min_interval >= 0
+
+        super
+      end
+
+      # The backlog that is due, given what the last load read (+baseline+).
+      def threshold(baseline) = [min_payloads, (share * baseline.to_i).ceil].max
+
+      # Is a load due for +measure+ (LoadBacklog::Measure) at +now+?
+      # +last_try+: when this run last tried one (nil = never).
+      def due?(measure, now:, last_try: nil)
+        return false unless measure&.positive? && measure.unloaded >= threshold(measure.baseline)
+
+        since = [measure.last_load_at, last_try].compact.max
+        since.nil? || now - since >= min_interval
+      end
+    end
+
+    # const: the periodic load every Schedule declares unless it names its
+    # own — 500 payloads or a quarter of what the last load read, whichever
+    # is more, at most every six hours (LoadRule says why)
+    DEFAULT_PERIODIC_LOAD = LoadRule.new(min_payloads: 500, share: 0.25, min_interval: 6 * 3600)
+
     # The declared cadence the phase slate reads off the adapter: how
     # often the lane runs, how many slices a phase spends, and how many
     # consecutive zero-yield slices stop a chained run. +suspended+ (a
@@ -110,8 +155,13 @@ module Nabu
     # ratified posture of a source whose crawl waits on upstream (e.g.
     # "await upstream OCR serving") — `rail:plan` skips it, printing the
     # reason, and the boards' rail roster must mark it SUSPENDED.
-    Schedule = Data.define(:cadence, :slices_per_phase, :stop_after_zero_slices, :suspended) do
-      def initialize(cadence:, slices_per_phase:, stop_after_zero_slices:, suspended: nil)
+    #
+    # +periodic_load+ (a LoadRule; nil = load at the crawl's end only): when
+    # a RUNNING trickle (Ops::Trickle) pauses between slices to load what
+    # it has fetched.
+    Schedule = Data.define(:cadence, :slices_per_phase, :stop_after_zero_slices, :suspended, :periodic_load) do
+      def initialize(cadence:, slices_per_phase:, stop_after_zero_slices:, suspended: nil,
+                     periodic_load: DEFAULT_PERIODIC_LOAD)
         unless suspended.nil? || (suspended.is_a?(String) && !suspended.strip.empty?)
           raise ArgumentError, "suspended names its reason (a non-empty String) or is nil"
         end
@@ -125,14 +175,31 @@ module Nabu
     # Every Schedule +klass+ declares — a bare Schedule constant or a
     # Spec constant's — distinct, in constant order (the rail roster rule
     # Ops::RailPlan and the boards' suspension probe share).
+    #
+    # A constant still behind an autoload stub is skipped unread: a
+    # declaration is never one, and touching a stub loads it (Ruby 3.3's
+    # Object carries one for SortedSet that raises).
     def self.schedules_of(klass)
       klass.constants(false).filter_map do |name|
+        next if klass.autoload?(name, false)
+
         case klass.const_get(name, false)
         in Schedule => schedule then schedule
         in Spec => spec then spec.schedule
         else nil
         end
       end.compact.uniq
+    end
+
+    # The suspension +klass+ declares — the reason of its first suspended
+    # Schedule (schedules_of), nil when none. The ONE reader the run
+    # roster's "suspended" state and the crawl start's refusal share, so
+    # what the roster says and what a start does cannot drift apart.
+    def self.suspension(klass) = schedules_of(klass).find(&:suspended?)&.suspended
+
+    # The words both say about a declared suspension.
+    def self.suspension_note(reason)
+      "suspended by declaration: #{reason} — no start applies until the declaration is lifted"
     end
 
     # One crawl lane's knobs. +classes+ maps each terminal Outcome status

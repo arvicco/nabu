@@ -101,7 +101,8 @@ module Store
     # -- migration shape -------------------------------------------------------
 
     def test_migration_mints_the_three_rollup_tables_with_their_natural_keys
-      assert_equal %i[lemma language century basis grade source_id occurrences documents],
+      assert_equal %i[lemma language century basis grade source_id occurrences documents
+                      occurrences_once documents_once],
                    @catalog.schema(:lemma_rollup).map(&:first)
       assert_equal %i[language century basis source_id documents passages],
                    @catalog.schema(:language_curve).map(&:first)
@@ -226,6 +227,51 @@ module Store
       kai = Nabu::Normalize.search_form("καί", language: "grc")
       assert_equal ["grc"], rollup_rows(kai).map { |row| row[:language] }.uniq
       assert_equal(2, rollup_rows(kai).sum { |row| row[:occurrences] })
+    end
+
+    # The same-sentence link rides at the head of the wholesale build: a
+    # gold sentence ud holds as a copy of proiel's (config precedence)
+    # keeps its every-copy occurrences/documents — the per-source view —
+    # and drops out of the *_once columns library-wide figures read.
+    def test_the_once_columns_leave_out_copies_the_same_sentence_link_discounts
+      ud = source("ud")
+      sentence = %w[hostis urbem cepit et incendit]
+      passage(document(@gold, "urn:t:origin"), 1, lemmas: sentence)
+      passage(document(ud, "urn:u:copy"), 1, lemmas: sentence)
+      passage(document(ud, "urn:u:own"), 1, lemmas: %w[urbem])
+      index!
+      summary = build!
+      assert_equal 1, summary.links.discounted_sentences
+
+      urbs = ->(source) { @catalog[:lemma_rollup].where(lemma: "urbem", source_id: source.id).first }
+      assert_equal [1, 1, 1, 1], urbs.call(@gold).values_at(:occurrences, :documents, :occurrences_once,
+                                                            :documents_once)
+      assert_equal [2, 2, 1, 1], urbs.call(ud).values_at(:occurrences, :documents, :occurrences_once,
+                                                         :documents_once),
+                   "the copy stays in the every-copy counts, leaves the count-once ones"
+      cepit = @catalog[:lemma_rollup].where(lemma: "cepit", source_id: ud.id).first
+      assert_equal [1, 0, 0], cepit.values_at(:occurrences, :occurrences_once, :documents_once)
+
+      @catalog[:lemma_rollup].where(source_id: ud.id).delete
+      wholesale = @catalog[:lemma_rollup].order(*@catalog[:lemma_rollup].columns).all
+      Nabu::Store::LemmaRollup.refresh_source!(catalog: @catalog, fulltext_path: @fulltext_path, slug: "ud")
+      assert_operator @catalog[:lemma_rollup].count, :>, wholesale.size
+      assert_equal [2, 1], urbs.call(ud).values_at(:occurrences, :occurrences_once),
+                   "a per-source refresh reads the standing links"
+    end
+
+    # A catalog not yet migrated to 057 (a builder pass over an older live
+    # catalog) keeps the old rollup shape instead of failing.
+    def test_a_catalog_before_the_same_sentence_link_keeps_the_old_rollup_shape
+      seed
+      @catalog.drop_table(:same_sentence_links)
+      @catalog.alter_table(:lemma_rollup) do
+        drop_column :occurrences_once
+        drop_column :documents_once
+      end
+      summary = build!
+      assert_operator summary.lemma_rows, :>, 0
+      assert_equal 0, summary.links.linked_sentences
     end
 
     def test_rebuild_is_idempotent

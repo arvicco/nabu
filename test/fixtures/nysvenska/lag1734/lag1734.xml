@@ -1,0 +1,19 @@
+<corpus id="lag1734">
+<text title="1734 års lag Domareregler" date="1734" datefrom="1734" timefrom="000000" dateto="1734" timeto="235959">
+<paragraph>
+<sentence id="86d91ab-863dd3b">
+<w pos="RG" posset="|" msd="RG.NOM" lemma="|" lex="|" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" ref="1" dephead="__UNDEF__" deprel="__UNDEF__" typograph="">1</w>
+<w pos="MAD" posset="|" msd="MAD" lemma="|" lex="|" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" ref="2" dephead="__UNDEF__" deprel="__UNDEF__" typograph="">.</w>
+</sentence>
+</paragraph>
+</text>
+<text title="Giftermåls balk (1734)">
+<paragraph>
+<sentence id="424e936-423b725">
+<w pos="RG" posset="|" msd="RG.NOM" lemma="|" lex="|" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" ref="1" dephead="__UNDEF__" deprel="__UNDEF__" typograph="">I.</w>
+<w pos="NN" posset="|NN|" msd="NN.NEU.PLU.IND.NOM" lemma="|cap|" lex="|dalinm--cap..nn.1|" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" ref="2" dephead="__UNDEF__" deprel="__UNDEF__" typograph="">Cap</w>
+<w pos="MAD" posset="|" msd="MAD" lemma="|" lex="|" saldo="__UNDEF__" prefix="__UNDEF__" suffix="__UNDEF__" ref="3" dephead="__UNDEF__" deprel="__UNDEF__" typograph="">.</w>
+</sentence>
+</paragraph>
+</text>
+</corpus>

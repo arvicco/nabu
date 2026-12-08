@@ -115,6 +115,7 @@ module Nabu
 
         state = { excluded: Hash.new(0), excluded_by_source: Hash.new(0), slugs: Hash.new(0),
                   attestation: Hash.new(0), by_language: {}, minter: IdMinter.new, sha: Digest::SHA256.new }
+        RollupSlice.require_count_once!(catalog, "mul/reflex-chains")
         index = attestation_index(catalog)
         stream = RollupSlice::Stream.new { |&emit| each_published(catalog, index, state, &emit) }
         count = CsvWriter.write(path: File.join(out_dir, FILENAME), columns: COLUMNS, rows: stream)
@@ -124,7 +125,7 @@ module Nabu
           citations: RollupSlice.citations(registry, state[:slugs].keys.sort),
           evaluation: census(catalog, state, count),
           overview: OVERVIEW,
-          notes: NOTES
+          notes: "#{NOTES}\n\n#{RollupSlice::COUNT_ONCE_NOTE}"
         )
       end
 
@@ -135,7 +136,9 @@ module Nabu
       end
 
       # "language\x1flemma" -> [publishable gold occurrences, screened gold
-      # occurrences], restricted to the languages the crosswalk carries.
+      # occurrences], restricted to the languages the crosswalk carries —
+      # the count-once column, so a sentence held in several sources
+      # attests once (Store::SameSentenceLinks).
       def attestation_index(catalog)
         languages = catalog[:dictionary_reflexes].exclude(language: nil).distinct.select_map(:language)
         rollup = :lemma_rollup
@@ -144,7 +147,7 @@ module Nabu
           .where(Sequel[rollup][:grade] => GOLD_GRADE, Sequel[rollup][:language] => languages)
           .group(Sequel[rollup][:language], Sequel[rollup][:lemma], Sequel[:sources][:license_class])
           .select(Sequel[rollup][:language], Sequel[rollup][:lemma], Sequel[:sources][:license_class],
-                  Sequel.function(:sum, Sequel[rollup][:occurrences]).as(:occurrences))
+                  Sequel.function(:sum, Sequel[rollup][:occurrences_once]).as(:occurrences))
           .each_with_object({}) do |row, index|
             counts = (index[[row[:language], row[:lemma]].join(KEY_SEPARATOR)] ||= [0, 0])
             counts[RollupSlice.publishable?(row[:license_class]) ? 0 : 1] += row[:occurrences]
@@ -270,7 +273,7 @@ module Nabu
       def recipe(digest)
         "reflex-chains v1: project dictionary_reflexes of live entries at (dictionary, entry, seq) grain, " \
           "license classes #{RollupSlice::PUBLISHABLE_LICENSE_CLASSES.join('+')} only, ordered (dictionary, " \
-          "entry id, seq); Attested = sum of lemma_rollup grade gold occurrences from " \
+          "entry id, seq); Attested = sum of lemma_rollup grade gold count-once occurrences from " \
           "#{RollupSlice::PUBLISHABLE_LICENSE_CLASSES.join('+')} sources whose folded lemma equals the " \
           "reflex word_folded, else roman_folded, under the same catalog language code (stored-key " \
           "equality only); published-slice sha256=#{digest}"

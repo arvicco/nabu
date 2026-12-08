@@ -1,0 +1,53 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Files from the SKS TEI repository (github.com/kb-dk/SKS_tei, master at
+# 27a6b11, 2023-03-09), raw-GET from master. Two files are whole
+# (byte-identical, verified with cmp); the rest are trims, so adapter_test
+# stays null.
+source: sks
+adapter_test:
+retrieved: '2026-12-08'
+files:
+- path: data/v1.9/af/txt.xml
+  url: https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/af/txt.xml
+  whole: true
+  trim: none (a published work, a newspaper article of 1855)
+- path: data/v1.9/nb36/txt.xml
+  url: https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/nb36/txt.xml
+  whole: false
+  trim: header whole; entries 1, 6 and 11 kept, the other 33 entries cut; every kept line verbatim
+- path: data/v1.9/b70/txt.xml
+  url: https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/b70/txt.xml
+  whole: false
+  trim: header with the correspDesc of letters 70 and 77 only; letters 70 and 77 kept, 71-76 and 78 cut;
+    every kept line verbatim
+- path: data/v1.9/af/kom.xml
+  url: https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/af/kom.xml
+  whole: false
+  trim: the rejected commentary specimen; the titleStmt and one commentary note
+- path: data/v1.9/af/txr.xml
+  url: https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/af/txr.xml
+  whole: false
+  trim: the rejected textual-account specimen; the titleStmt and the opening heads
+- path: data/v1.9/af/capabilities.xml
+  url: https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/af/capabilities.xml
+  whole: true
+  trim: none (the rejected directory-manifest specimen)
+- path: data/v1.9/b1/int_1.xml
+  url: https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/b1/int_1.xml
+  whole: false
+  trim: the rejected introduction specimen; the titleStmt and the first head
+- path: data/v1.9/dok/txt.xml
+  url: https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/dok/txt.xml
+  whole: false
+  trim: the rejected biographical-documents register; the titleStmt and the first entry
+- path: data/v1.9/ATTIC/toc.xml
+  url: https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/ATTIC/toc.xml
+  whole: false
+  trim: the title table's header row and its AF and NB36 rows
+- path: data/v1.9/red/teidoc.xml
+  url: https://raw.githubusercontent.com/kb-dk/SKS_tei/master/data/v1.9/red/teidoc.xml
+  whole: false
+  trim: the rejected encoding-documentation specimen; declaration, root and colophon (CRLF line ends
+    became LF)

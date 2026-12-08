@@ -1,0 +1,55 @@
+<corpus id="fsv-nysvenskkronikor">
+<text title="Per Brahes krönika" date="1585" datefrom="15850101" dateto="15851231">
+<paragraph n="002">
+<sentence id="f48c02d-f4478ed">
+<w posset="|" lemma="|" lex="|">#</w>
+<w posset="|" lemma="|" lex="|">1</w>
+</sentence>
+</paragraph>
+<paragraph n="003">
+<sentence id="f427d3d-f4c831e">
+<w posset="|" lemma="|" lex="|">Per</w>
+<w posset="|" lemma="|" lex="|">Brahes</w>
+<w posset="|NN|" lemma="|krönika|" lex="|fsvm--krönika..nn.1|">krönika</w>
+<w posset="|AB|JJ|" lemma="|för|" lex="|fsvm--för..ab.3|fsvm--för..av.1|fsvm--för..av.2|fsvm--för..e.1|fsvm--för..e.2|fsvm--för..e.3|">för</w>
+<w posset="|NN|" lemma="|år|" lex="|dalinm--år..nn.1|">åren</w>
+<w posset="|" lemma="|" lex="|">1532-1541</w>
+<w posset="|" lemma="|" lex="|">.</w>
+</sentence>
+</paragraph>
+</text>
+<text title="Olaus Petris Krönika, stil A" date="1530" datefrom="15300101" dateto="15301231">
+<paragraph n="001">
+<sentence id="3295f873-32b858dc">
+<w posset="|" lemma="|" lex="|">[</w>
+<w posset="|" lemma="|" lex="|">1</w>
+<w posset="|" lemma="|" lex="|">]</w>
+<w posset="|NN|" lemma="|allom|" lex="|dalinm--allom..nn.1|">Allom</w>
+<w posset="|NN|" lemma="|them|" lex="|dalinm--them..nn.1|">them</w>
+<w posset="|" lemma="|som|" lex="|fsvm--som..e.1|">som</w>
+<w posset="|" lemma="|" lex="|">thenna</w>
+<w posset="|" lemma="|" lex="|">Cröneke</w>
+<w posset="|VB|NN|" lemma="|läsa|läsande|" lex="|dalinm--läsa..vb.1|dalinm--läsande..nn.1|">läsande</w>
+<w posset="|KN|" lemma="|eller|" lex="|swedbergm--eller..kn.1|">eller</w>
+<w posset="|NN|" lemma="|hörande|" lex="|fsvm--hörande..nn.1|">hörande</w>
+<w posset="|" lemma="|" lex="|">warda</w>
+<w posset="|" lemma="|" lex="|">,</w>
+<w posset="|VB|" lemma="|önskar|" lex="|swedbergm--önskar..vb.1|">önskar</w>
+<w posset="|" lemma="|" lex="|">jach</w>
+<w posset="|" lemma="|" lex="|">Olauus</w>
+<w posset="|" lemma="|" lex="|">Petri</w>
+<w posset="|" lemma="|" lex="|">,</w>
+<w posset="|" lemma="|" lex="|">predikere</w>
+<w posset="|PP|PN|" lemma="|i|iak|" lex="|fsvm--i..e.1|fsvm--i..e.2|fsvm--i..e.3|fsvm--i..pp.2|fsvm--iæk..pn.1|">i</w>
+<w posset="|" lemma="|" lex="|">Stocholm</w>
+<w posset="|" lemma="|" lex="|">,</w>
+<w posset="|" lemma="|" lex="|">saligheetennes</w>
+<w posset="|" lemma="|" lex="|">kundtskap</w>
+<w posset="|" lemma="|" lex="|">.</w>
+</sentence>
+<sentence id="32f7ac08-329e52a0">
+<w posset="|" lemma="|" lex="|">etc.</w>
+</sentence>
+</paragraph>
+</text>
+</corpus>

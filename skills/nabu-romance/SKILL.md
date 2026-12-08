@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: romance
   origin: generated
-  sources: "analecta-hymnica aranese bdcamoes bfm bim-sahcoba cantigas cantus corpus-corporum croala ctilc cv-sardinian derom digiliblt disco divinum-officium e-rara formulae-open gregobase hab-edoc hrcak-marulana josephus-latin littre llct1 lo-congres mazarinades meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom socinian-letters theatre-classique typikon-bible ud wellcome wiktionary-ca wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
+  sources: "analecta-hymnica aranese bdcamoes bfm bim-sahcoba cantigas cantus corpus-corporum croala ctilc cv-sardinian derom digiliblt disco divinum-officium e-rara formulae-open gregobase hab-edoc hrcak-marulana josephus-latin littre llct1 lo-congres mazarinades meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique typikon-bible ud wellcome wiktionary-ca wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
 ---
 
 # The Romanist — the `romance` desk
@@ -57,6 +57,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `pleias-french-books` | French Public Domain Books — Gallica OCR via PleIAs (pre-1700 cone) | open |
 | `saenkoromance` | Saenko 2015 annotated Swadesh wordlists for the Romance group (lexibank/saenkoromance CLDF v1.1) | attribution |
 | `salom` | Şalom Ladino articles text corpus (Col·lectivaT / Sephardic Center of Istanbul) | attribution |
+| `sdhk` | SDHK medieval charters — Latin, Swedish, German and Norwegian (Riksarkivet via Språkbanken Text) | attribution |
 | `socinian-letters` | Die sozinianischen Briefwechsel — the Socinian correspondence (AdW Mainz) | attribution |
 | `theatre-classique` | Théâtre Classique — Paul Fièvre's TEI corpus of French plays | nc |
 | `typikon-bible` | typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic and the Old Georgian Bible (dump 2026-09-21) | attribution |

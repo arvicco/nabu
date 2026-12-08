@@ -9,6 +9,7 @@ require_relative "../ops/reconstruction/manifest"
 require_relative "../ops/reconstruction/scope"
 require_relative "../ops/reconstruction/transfer"
 require_relative "../ops/reconstruction/positions"
+require_relative "../ops/reconstruction/receive"
 require_relative "../ops/crawl_positions"
 require_relative "../ops/long_runs"
 
@@ -25,6 +26,11 @@ module Nabu
 
     CAPABILITIES_PATH = File.join(Config::PROJECT_ROOT, "config", "capabilities.yml")
     CENSUS_PATH = File.join(Config::PROJECT_ROOT, "site", "_data", "census.yml")
+
+    # The checkout the backup set's repo-relative paths resolve against
+    # (an export's source, a receive's default target). A seam for the
+    # CLI tests, which run whole transfers between temporary libraries.
+    def self.library_root = Config::PROJECT_ROOT
 
     desc "plan", "The ordered bootstrap plan from a bare clone, with this box's measured estimates"
     long_desc <<~HELP, wrap: false
@@ -66,7 +72,8 @@ module Nabu
       resumes, prunes what the live tree dropped; crawl pid files and stop
       flags stay behind) and writes DEST/reconstruction-manifest.yml,
       digesting every byte of the COPY. The restore on the receiving box is
-      one rsync back, proven by `reconstruct check` there.
+      one rsync back, proven by `reconstruct check` there — for a scoped
+      copy, the one command `reconstruct receive DEST --scope SCOPE`.
 
       --scope SCOPE takes part of the set: source slugs, desks, or the
       path classes instance, vectors, crawls, manual, huge, attics,
@@ -275,7 +282,126 @@ module Nabu
       say Nabu::Ops::Reconstruction::Positions.render(rows, record: record)
     end
 
+    desc "receive DEST --scope SCOPE", "Take a scoped copy from the transport drive into this checkout, in one command"
+    long_desc <<~HELP, wrap: false
+      The receiving half of `reconstruct backupset --scope SCOPE --export
+      DEST`. In order, stopping with a message at the first failure:
+
+        1. check the drive's copy against its own record for the scope
+           (reconstruct check DEST/reconstruction-manifest.yml --root DEST);
+        2. copy the scope's files into this checkout — each carried source
+           tree (canonical/SLUG, or its .attic/) and, beside a crawl tree,
+           the approvals and run cards the export carried (processes
+           stripped). rsync -a, never --delete: nothing here the drive
+           lacks is removed. Before anything copies it REFUSES a crawl
+           running here, a crawl tree here newer than the drive's position,
+           a position this box has already seen past the drive's (the
+           deliberate step back: reconstruct positions --forget SLUG), an
+           attic whose source has no tree here yet, and a scope taking the
+           instance or the vectors (restored by the combined path);
+        3. check this checkout against the same record for the scope;
+        4. print the positions card against the record;
+        5. enable the received sources in this box's profile (nabu enable);
+        6. print each received source's next command — `bin/nabu runs
+           start load SLUG`, and `bin/nabu runs start crawl SLUG` where a
+           crawl position arrived. Nothing is started.
+
+      A second receive of the same copy copies nothing. --dry-run checks
+      the drive, lists what would be copied (files new or changed here per
+      path), states any refusal and the positions, and writes nothing.
+      --root DIR receives into another checkout's tree (its canonical/ and
+      local/) instead of this one — a scratch tree for a one-box drill.
+    HELP
+    option :scope, type: :string, required: true, desc: "the part the export took (slugs, desks, crawls/manual/…)"
+    option :dry_run, type: :boolean, default: false, desc: "check and list what would be copied; write nothing"
+    option :root, type: :string, desc: "receive into this tree instead of this checkout (a drill's scratch tree)"
+    def receive(dest)
+      config = Nabu::Config.load
+      registry = Nabu::SourceRegistry.load(config.sources_path)
+      scope = parse_scope(options[:scope], registry)
+      manifest_path = File.join(dest, Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE)
+      raise Thor::Error, "reconstruct receive: no record at #{manifest_path} — not an export's DEST" unless
+        File.file?(manifest_path)
+
+      root = File.expand_path(options[:root] || self.class.library_root)
+      here = options[:root] ? receiving_config(config, root) : config
+      run_receive(here, registry, Nabu::Ops::Reconstruction::Manifest.load(manifest_path), dest, root, scope)
+    rescue Nabu::Ops::Reconstruction::Receive::Refused, Nabu::Shell::Error => e
+      raise Thor::Error, "reconstruct receive: #{e.message}"
+    end
+
     no_commands do
+      def run_receive(here, registry, manifest, dest, root, scope)
+        dry = options[:dry_run]
+        marks = Nabu::Ops::CrawlPositions.new(dir: File.join(here.local_dir, Nabu::Ops::Trickle::DIRNAME))
+        receive = Nabu::Ops::Reconstruction::Receive.new(
+          manifest: manifest, drive: dest, root: root, scope: scope, marks: marks,
+          position: ->(slug, dir) { crawl_position(registry, slug, dir) },
+          running: lambda { |slug|
+            paths = Nabu::Ops::Trickle::Paths.for(local_dir: here.local_dir, slug: slug)
+            Nabu::Ops::Trickle::Control.new(paths: paths, canonical_dir: here.canonical_dir).running_pid
+          }
+        )
+        say "reconstruct receive#{' (dry run — nothing is written)' if dry}: scope #{scope} from #{dest} into #{root}"
+        say "1. the drive's copy against its record"
+        receive.check_drive!
+        items = receive.plan
+        say "2. the copy"
+        say Nabu::Ops::Reconstruction::Receive.render_plan(items, dry_run: dry)
+        receive.refuse!(items)
+        unless dry
+          copied = receive.copy!(items)
+          say "copied #{copied} file(s)#{' — already here, nothing to copy' if copied.zero?}"
+          say "3. this checkout against the record"
+          receive.check_here!
+        end
+        say "4. positions"
+        # The card for the received crawls only (the record names every
+        # crawl the drive ever carried).
+        record = manifest.merge("crawls" => (manifest["crawls"] || {}).slice(*receive.crawl_slugs))
+        here_position = ->(slug) { crawl_position(registry, slug, File.join(root, "canonical", slug)) }
+        rows = Nabu::Ops::Reconstruction::Positions.rows(slugs: receive.crawl_slugs, here: here_position,
+                                                         seen: marks.method(:seen), record: record)
+        say Nabu::Ops::Reconstruction::Positions.render(rows, record: record)
+        say "5. enable"
+        receive_enable(here, registry, receive.slugs, dry: dry)
+        say "6. next — nothing was started#{"; run these in the checkout at #{root}" if options[:root]}:"
+        receive_next_steps(receive)
+      end
+
+      def receive_enable(here, registry, slugs, dry:)
+        return say("  nothing received to enable") if slugs.empty?
+        return say("  would enable: #{slugs.join(', ')}") if dry
+
+        cli = Nabu::CLI.new([], {}, {})
+        ledger = cli.open_or_create_ledger(here)
+        catalog = cli.open_catalog(here)
+        cli.run_enable(here, registry, slugs, ledger: ledger, catalog: catalog)
+      ensure
+        catalog&.disconnect
+        ledger&.disconnect
+      end
+
+      def receive_next_steps(receive)
+        receive.slugs.each do |slug|
+          say "  bin/nabu runs start load #{slug}"
+          say "  bin/nabu runs start crawl #{slug}" if receive.drive_position(slug)
+        end
+        receive.uncarried.each do |slug|
+          say "  #{slug}: not carried by the copy — re-sync it here: bin/nabu enable #{slug} && bin/nabu sync #{slug}"
+        end
+        say "  (nothing received)" if receive.slugs.empty? && receive.uncarried.empty?
+      end
+
+      # The receiving tree's own config: its canonical/, db/ and local/
+      # under +root+, this checkout's registry.
+      def receiving_config(config, root)
+        Nabu::Config.new(canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
+                         local_dir: File.join(root, "local"), sources_path: config.sources_path,
+                         config_path: config.config_path,
+                         profile_path: File.join(root, "local", "config", "profile.yml"))
+      end
+
       # A crawl tree's position (offline, its lanes' ledgers), nil when
       # the source has no lanes or no tree at +dir+.
       def crawl_position(registry, slug, dir)
@@ -303,7 +429,7 @@ module Nabu
         )
         Nabu::Ops::Reconstruction::Manifest.new(
           registry: registry, catalog: catalog, entries: set.all_entries,
-          root: Config::PROJECT_ROOT, canonical_dir: config.canonical_dir, trees: trees, digest_root: digest_root,
+          root: self.class.library_root, canonical_dir: config.canonical_dir, trees: trees, digest_root: digest_root,
           as_of: Date.today.iso8601, absent_layers: absent, digest_scope: digest_scope,
           previous_trees: previous_trees, digests: digests, positions: positions,
           commit: Nabu::Shell.run("git", "-C", Config::PROJECT_ROOT, "rev-parse", "HEAD").strip
@@ -331,14 +457,17 @@ module Nabu
                                                             digests: digests, positions: positions)
         end
         crawl_state = ->(slug) { Nabu::Ops::Reconstruction::Carry.state_files(local_dir: config.local_dir, slug: slug) }
-        transfer = Nabu::Ops::Reconstruction::Transfer.new(result: result, root: Config::PROJECT_ROOT, dest: dest,
+        transfer = Nabu::Ops::Reconstruction::Transfer.new(result: result, root: self.class.library_root, dest: dest,
                                                            manifest: builder, out: $stdout, crawl_state: crawl_state,
                                                            pause: crawl_pause(config, registry))
         transfer.run!
-        check = "nabu reconstruct check #{Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE}"
-        check += " --scope #{result.scope}" if result.scope
-        say "reconstruct backupset: wrote #{transfer.manifest_path} — on the receiving box: restore with one " \
-            "rsync back, then `#{check}`"
+        if result.scope
+          say "reconstruct backupset: wrote #{transfer.manifest_path} — on the receiving box, in its checkout: " \
+              "`bin/nabu reconstruct receive DEST --scope #{result.scope}`"
+        else
+          say "reconstruct backupset: wrote #{transfer.manifest_path} — on the receiving box: restore with one " \
+              "rsync back, then `nabu reconstruct check #{Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE}`"
+        end
       ensure
         catalog&.disconnect
       end

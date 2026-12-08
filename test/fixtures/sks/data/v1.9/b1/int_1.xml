@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="root">
+  <teiHeader xml:id="idca132019-9d52-43d8-bf6e-243dff811e7f">
+    <fileDesc xml:id="idd0772f46-1b9e-460d-8ab2-9e7a4abc4e24">
+      <titleStmt xml:id="idc31ad057-1478-47e0-8bc8-ac905630d5c6">
+        <title xml:id="id7aa194f9-687b-4277-8580-735aae5d8eb2" level="s">So-;ren Kierkegaards Skrifter</title>
+        <title xml:id="idcc6a0696-98aa-4cb9-b3ed-a2b312850ba4">Breve</title>
+        <title xml:id="id3785f903-e1d6-47fe-b51b-550ebada7ee9" type="short">B1</title>
+        <author xml:id="id27219453-0f7a-44e1-b7ad-e2ce98183854">
+          <name xml:id="id43a9cbb8-6eec-4b9d-ad01-7fab2c67f350">Elise Iuul</name>
+        </author>
+      </titleStmt>
+    </fileDesc>
+  </teiHeader>
+  <text xml:id="id127cec16-074d-41c7-a705-1f41c911b9a9" type="TextCriticalAccount" subtype="lettersAndDedications">
+    <body xml:id="id03f34690-1053-410a-b572-55a6ab8b3ef0">
+      <div xml:id="idd8b28ee6-9a41-4d52-9df7-1f96406c3fd1">
+        <head xml:id="id063d240d-7802-456a-beba-d8b943f04c74" type="topText" n="Introduktion"/>
+      </div>
+    </body>
+  </text>
+</TEI>

@@ -1379,6 +1379,34 @@ namespace :builders do
          "derge titles #{summary.derge_titles.titled} · " \
          "lemma rollup #{summary.lemma_rollups.lemma_rows} rows · " \
          "language mix #{summary.lemma_rollups.mix_rows} docs"
+    Nabu::Store::SameSentenceLinks.report_lines(catalog).each { |line| puts "  same-sentence #{line}" }
+  ensure
+    catalog&.disconnect
+  end
+
+  # The same-sentence link alone (Store::SameSentenceLinks) with the lemma
+  # rollups that read it — the targeted refresh behind the library-wide
+  # count-once gold figures, without the whole builder pass. `[report]`
+  # prints the standing measure without building.
+  desc "Re-derive the same-sentence links + lemma rollups and print the count-once measure ([report] = print only)"
+  task :same_sentence, [:mode] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    unless args[:mode] == "report"
+      # Pending migrations only (idempotent): 057 adds the link table and
+      # the count-once columns — a table create and two O(1) ADD COLUMNs.
+      Nabu::Store.migrate!(catalog)
+      summary = Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+      links = summary.links
+      abort "builders:same_sentence: the catalog carries no lemma rollups to re-derive" if links.nil?
+      puts "same-sentence links: #{links.groups} groups · #{links.linked_sentences} linked sentences · " \
+           "#{links.discounted_sentences} copies counted once · #{links.short_groups} short groups " \
+           "(#{links.seconds.round(1)}s) · lemma rollup #{summary.lemma_rows} rows (#{summary.seconds.round(1)}s)"
+    end
+    lines = Nabu::Store::SameSentenceLinks.report_lines(catalog)
+    puts lines.empty? ? "no same-sentence links" : lines
   ensure
     catalog&.disconnect
   end
@@ -1671,8 +1699,9 @@ end
 #
 # start and stop are thin aliases of the long-run control surface's crawl
 # kind (Nabu::Ops::LongRuns — `bin/nabu runs start crawl SLUG` / `runs stop
-# ID`): the same runner, checks, files and messages. They keep the owner's
-# rake path as it was: no starter rule is asked here.
+# ID`): the same runner, checks, files and messages. start IS that start
+# (Control#start!: the scope, the starter rule, the crawl's own checks, the
+# run card), so no crawl runs off the carded path.
 namespace :trickle do
   trickle_setup = lambda do |args, task|
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
@@ -1691,9 +1720,8 @@ namespace :trickle do
 
   desc "Detach a standing paced crawl of SOURCE at its declared pace (trickle:start[slug])"
   task :start, %i[slug] do |_t, args|
-    slug, registry, control = trickle_setup.call(args, "start")
-    entry = registry[slug] or abort "unknown source: #{slug}"
-    control.start_crawl(entry)
+    slug, _registry, control = trickle_setup.call(args, "start")
+    control.start!(kind: "crawl", scope: slug)
   rescue Nabu::Ops::LongRuns::Refused => e
     abort "trickle:start refused — #{e.message}"
   end
@@ -1716,7 +1744,8 @@ namespace :trickle do
 
     config = Nabu::Config.load
     roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
-                                      canonical_dir: config.canonical_dir, local_dir: config.local_dir)
+                                      canonical_dir: config.canonical_dir, local_dir: config.local_dir,
+                                      ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path))
     print Nabu::Ops::RunRoster.render(roster.rows)
   end
 end

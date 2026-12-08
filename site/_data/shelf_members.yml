@@ -203,6 +203,11 @@ germanic:
   - delpher-newspapers
   - nb-no
   - adl
+  - sks
+  - memo
+  - nysvenska
+  - sdhk
+  - farpahc
 africa: [africa-pd, bu-ajami, old-nubian-ud]
 americas: [ticha, guaman-poma]
 pacific: [niupepa, ceipp-rongorongo]

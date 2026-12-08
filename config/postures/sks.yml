@@ -1,0 +1,18 @@
+sources:
+  sks:   # 02-sources row 484
+    # kind machine-postured — kind_map.yml metadata sks_group (the edition's
+    # directory ids: work / journal / notebook / papers / letters / dedications).
+    lect: {posture: identity, note: "da, the modern bare anchor: Kierkegaard's Danish of 1829–1855,
+        far past the da:old band (1100–1525) — the registry's modern Danish IS the bare anchor's open
+        end, so no stage is missing. The tree marks no language (43 foreign xml:lang=de aside), so the
+        Latin, Greek, German and French quotations stay da (declared coarse)"}
+    dating: {posture: dated, note: "a work's first-publication day from the SKS header (sourceDesc
+        bibl/date @when, 87 works); journals, notebooks, papers, letters and the dedications by the
+        envelope of their own dated entries and letters (dateline / correspDesc @when, @notAfter);
+        years outside 1813–1855 are upstream slips kept raw as date_rejected (3 files). Typed dates,
+        no class. Every entry's and letter's date rides its passages raw"}
+    places: {posture: unplaced, note: "no file names a place of writing as data: placeName tags are
+        mentions inside the text, and the letters' correspDesc carries names and dates only"}
+    script: {posture: implied, note: "Latin alphabet in Kierkegaard's own orthography (aa for å,
+        capitalized nouns, his abbreviations as written); Greek-script quotations occur (90 files)
+        and stay in the passage text unmarked"}

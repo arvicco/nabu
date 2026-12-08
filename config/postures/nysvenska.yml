@@ -1,0 +1,20 @@
+sources:
+  nysvenska:   # 02-sources row 485
+    # kind machine-postured — kind_map.yml metadata part (the corpus id is the label).
+    lect: {posture: dates, note: "sv on every text; every text is dated, so the registry bands
+        stage each one by its own dating — sv:early [1526, 1732] for the Vasa Bible books, the
+        chronicles, the town book, most of the miscellany and the early preparatory volumes,
+        sv:old for the registry of 1521–1525 (the band's own convention: sv:early opens with
+        the 1526 New Testament); texts after 1732 (Bellman, the 1734 law, Dalin 1732–1734,
+        forarbeten volumes reaching 1736) and spans across 1526 or 1732 stay bare sv — the
+        registry has no later Swedish stage"}
+    dating: {posture: dated, note: "59 of 59 texts: upstream's datefrom/dateto years (no
+        class); Bellman by the author's life years (1740–1795), two undated lag1734 chapters
+        by the law's year and two undated forarbeten volumes by the series' span (1686–1736),
+        all class composition; the Vasa New Testament 1526–1541 (the collated 1526 text to
+        the 1541 Bible printed), class composition — upstream's display date rides raw"}
+    places: {posture: named, note: "only the Stockholm town book names a place (Stockholm, from
+        upstream's own title, 3 texts); no other text carries one"}
+    script: {posture: implied, note: "Latin alphabet throughout — the Fraktur prints transcribed
+        in roman type, the period spelling (w for v, th, ff, å/ä/ö) kept verbatim; the two OCR
+        editions (vasabrev, vasabibel-nt) keep their recognition errors"}

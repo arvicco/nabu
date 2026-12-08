@@ -123,7 +123,7 @@ module Nabu
                        .select { [documents[:language].as(:language), count.function.*.as(:passages)] }
                        .order(Sequel.desc(:passages)).limit(TOP_LANGUAGES).all
         tiers = fulltext[:passage_lemmas].group_and_count(:tier).as_hash(:tier, :count)
-        gold = tiers["gold"].to_i
+        gold, gold_copies = self.class.gold_counted_once(tiers["gold"].to_i, catalog)
         silver = tiers["silver"].to_i
         silver_langs = fulltext[:passage_lemmas].where(tier: "silver").distinct.select(:language).count
         documents = live_docs.count
@@ -169,6 +169,8 @@ module Nabu
           "etym_codes" => catalog[:dictionary_reflexes].distinct.select(:lang_code).count,
           "gold_lemmas" => gold, "gold_lemmas_display" => self.class.commas(gold),
           "gold_lemmas_m" => self.class.millions(gold),
+          "gold_lemmas_copies_not_counted" => gold_copies,
+          "gold_lemmas_note" => GOLD_NOTE,
           "gold_languages" => fulltext[:reflex_root_stats].count,
           "silver_lemmas" => silver, "silver_lemmas_display" => self.class.commas(silver),
           "silver_lemmas_m" => self.class.millions(silver),
@@ -234,6 +236,18 @@ module Nabu
         free = live.where(effective => %w[open attribution]).count
         ((free * 100.0) / total).round
       end
+
+      # The library-wide gold lemma-row total counting a sentence held in
+      # more than one source ONCE: the index's gold rows less those of the
+      # copies the same-sentence link discounts (Store::SameSentenceLinks,
+      # as of its last build). Returns [counted-once total, rows left out].
+      def self.gold_counted_once(gold_rows, catalog)
+        duplicate = Store::SameSentenceLinks.discounted_gold_lemmas(catalog)
+        [gold_rows - duplicate, duplicate]
+      end
+
+      GOLD_NOTE = "gold lemma rows count a sentence held in more than one source once " \
+                  "(the same-sentence link: the primary copy only)"
 
       # The dates page's data (P81-1, C-6): the chronological census as
       # Liquid-ready rows — every number both raw and display, the source

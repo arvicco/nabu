@@ -421,7 +421,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/fetch/zip_range_fetch.rb
     nabu/fetch/pleias_shard_fetch.rb
     nabu/fetch/poma_fetch.rb nabu/fetch/bu_ajami_fetch.rb nabu/adapters/leme_fetch.rb nabu/fetch/dicta_library_fetch.rb
-    nabu/fetch/ben_yehuda_period_fetch.rb nabu/adapters/adl.rb
+    nabu/fetch/ben_yehuda_period_fetch.rb nabu/adapters/adl.rb nabu/adapters/memo.rb
     nabu/fetch/seal_fetch.rb nabu/fetch/aio_fetch.rb nabu/adapters/runesdb_lido_fetch.rb
     nabu/fetch/statutes_realm_fetch.rb
     nabu/adapters/hrcak_marulana_fetch.rb

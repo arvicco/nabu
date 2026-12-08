@@ -1,0 +1,77 @@
+{
+  "repo": "MiMe-MeMo/Corpus-v1.1",
+  "revision": "7205897f1f3ee65e296072f3e96d49488e54e8ce",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "oid": "5352965fb410bdb2aada732dfcf3d81718198ae0",
+      "size": 2356
+    },
+    {
+      "path": "MeMo-corpus-metadata-v1.1-2023-06-20.csv",
+      "oid": "745d6b3d256b9305a0e30600db6b7e0414e92869",
+      "size": 214383
+    },
+    {
+      "path": "MeMo-corpus-metadata-v1.1-2023-06-20.schema.csv",
+      "oid": "917eaa1edb720781d0369ebe840c307e3fbad20f",
+      "size": 2494
+    },
+    {
+      "path": "MeMo-corpus-metadata-v1.1-2023-06-20.xlsx",
+      "oid": "4c8ead11d9b3318fdb0bc52fa399171cdf13229f",
+      "size": 195560
+    },
+    {
+      "path": "README.md",
+      "oid": "e527951ff86dfe78484b0daa83066079b1229390",
+      "size": 17137
+    },
+    {
+      "path": "memo_all.vrt",
+      "oid": "a70066790c22f8610a6af4d184d3d866d8f0703f",
+      "size": 2499648885,
+      "lfs_sha256": "d7e98cb550693516716e760ccd84e147bf0e1e8e29ee4cb5f8d22d7f10b20aae"
+    },
+    {
+      "path": "normalized/1887_NielsenC_Rejsen.txt",
+      "oid": "d4c6b08efde74924ba29d1e5e873fdb2489853c1",
+      "size": 25007
+    },
+    {
+      "path": "normalized/1890_Drachmann_Forskrevet_1.txt",
+      "oid": "d2f5d01716e374bb118b20e05184173fc4373352",
+      "size": 787215
+    },
+    {
+      "path": "normalized/1890_Drachmann_Forskrevet_2.txt",
+      "oid": "9b32ab5bf079cd58e36df746f68bc38f446649b6",
+      "size": 434628
+    },
+    {
+      "path": "normalized/1895_LieJ_NaarSolGaarNed.txt",
+      "oid": "22315a3255bab7b0270da1fbd80d382f6b37f7e3",
+      "size": 246113
+    },
+    {
+      "path": "texts/1887_NielsenC_Rejsen.txt",
+      "oid": "eb2ba8a0a397894fc81f3a4ae8a58e4145bf374c",
+      "size": 25066
+    },
+    {
+      "path": "texts/1890_Drachmann_Forskrevet_1.txt",
+      "oid": "9a98bf3924249ad829878b2d3c41d5cfc6eb01e1",
+      "size": 786882
+    },
+    {
+      "path": "texts/1890_Drachmann_Forskrevet_2.txt",
+      "oid": "f0f53bdfa822106837da0e6caa3022d96132336d",
+      "size": 434492
+    },
+    {
+      "path": "texts/1895_LieJ_NaarSolGaarNed.txt",
+      "oid": "ffec9b8438233d845a57b52e24e76c2eafbff6fd",
+      "size": 246004
+    }
+  ]
+}

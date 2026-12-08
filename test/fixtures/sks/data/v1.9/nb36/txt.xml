@@ -1,0 +1,179 @@
+<?xml version="1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="root">
+  <teiHeader xml:id="id65901344-52c6-4e98-868a-cad9068ac5f7">
+    <fileDesc xml:id="idc9018430-b437-4c66-b207-da8cd0790264">
+      <titleStmt xml:id="idd677d362-8a49-40c9-ab1b-151d50d3648c">
+        <title xml:id="id874122a3-d299-4201-b189-fa0ca9d7d32e" level="s">Søren Kierkegaards Skrifter</title>
+        <title xml:id="id18a76d1e-525a-427c-b85d-024d6d02701e">Journalen NB36</title>
+        <title xml:id="id1ba2d4bf-bbf4-48ea-9b38-ed9cddc63177" type="short">NB36</title>
+        <author xml:id="iddd95e826-3e68-4056-905d-c6e0e27f3293">
+          <name xml:id="idb7eb103c-9078-486c-a0ec-976743fe6afa">Søren Kierkegaard</name>
+        </author>
+        <respStmt xml:id="id953a8a92-61dd-4ddc-bd57-a960e7fbe4eb">
+          <resp xml:id="idac85548c-7111-4780-b519-305c7992046a">udgivet af</resp>
+          <name xml:id="id63baadc2-a3f8-480f-a5df-53c021a3e414">Niels Jørgen Cappelørn</name>
+          <name xml:id="idc5c7eaf4-1cab-4055-94e3-1a3ab8340ca5">Joakim Garff</name>
+          <name xml:id="id2c1a69b1-46a3-4964-9273-30c52df5a8bd">Anne Mette Hansen</name>
+          <name xml:id="id162f74bb-680c-457a-9800-8635decd8d3a">Johnny Kondrup</name>
+        </respStmt>
+        <respStmt xml:id="id2afdfd84-c6ce-41f7-be2a-9109ff29f900">
+          <resp xml:id="id26172bae-70e5-4f49-9ef0-e41eadac83b1">etableret af</resp>
+          <name xml:id="id12c1551e-9b56-43c2-91ef-7fb655ac71b6">Niels W. Bruun</name>
+          <name xml:id="id9b000326-c42c-4f26-932a-5111fb6a143e">Klaus Nielsen</name>
+          <name xml:id="idcbf80f0c-71bb-471f-b10a-f51d53008c98">Stine Holst Petersen</name>
+        </respStmt>
+        <respStmt xml:id="id7833077d-8163-4a21-8ab7-056b84a82879">
+          <resp xml:id="idf39cbe8e-7ae7-4a10-9a05-033488c9e53f">elektronisk redigeret af</resp>
+          <name xml:id="ida1aee16d-758f-4359-b040-a6d409544c9e">Karsten Kynde</name>
+          <name xml:id="id4e3e4324-7c06-4976-bf4d-0402ec7f10b4">Kim Ravn</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt xml:id="idb3e54972-2da3-4c27-a195-24c5606fcb96">
+        <authority xml:id="id455ade67-336d-48cc-87e5-cc385e4a7942">Søren Kierkegaard Forskningscenteret 2009</authority>
+        <availability xml:id="idd6c7e439-6a97-4fa6-b036-06df1a33f619" status="restricted">
+          <p xml:id="idb02c1750-40c1-46d8-9bb8-8f0e3c775b3b">copyright</p>
+        </availability>
+      </publicationStmt>
+      <seriesStmt xml:id="idc37ef466-f1d1-4837-a65d-57af73657d55">
+        <title xml:id="SKS">Søren Kierkegaards Skrifter</title>
+        <biblScope xml:id="id7430dbb7-3065-40f7-8e25-0217c7a8c6ef" unit="volume">26</biblScope>
+        <biblScope xml:id="idb9f0d8e5-8119-4c40-8d98-9f6be88727cb" unit="file">http://sks.dk/nb36/txt.xml</biblScope>
+      </seriesStmt>
+      <sourceDesc xml:id="id40356766-e2b7-4360-a8ec-07d53f91cdc4">
+        <listWit xml:id="idfe7547c0-6076-46d2-8999-32316ca2a817">
+          <witness xml:id="Ms.">KA, A pk. 40</witness>
+          <listWit xml:id="id363f3f19-c3a7-4d60-bcf2-c2f25ab0a079">
+            <witness xml:id="EP">
+              <title xml:id="id48d3fa8f-453f-4baa-b028-328dfb43cba3">Af Søren Kierkegaards Efterladte Papirer. 1854-55</title>
+            </witness>
+          </listWit>
+          <witness xml:id="Pap."><title xml:id="id5130dba6-cf8c-4980-a6dd-fd4a54672e06">Søren Kierkegaards Papirer,</title> 2. forøgede udgave, 1968-78, bd. XI 2</witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc xml:id="idddacf3c4-8220-4df9-abb9-332582838854">
+      <tagsDecl xml:id="id2ca83c98-ba5e-42f4-8fc9-d69d51784bef">
+        <rendition scheme="css" xml:id="und">text-decoration: underline</rendition>
+        <rendition scheme="free" xml:id="lat">Latin hand, in SKS rendered sans-serif</rendition>
+        <rendition xml:id="sup" scheme="css">vertical-align: super; font-size:      80%;</rendition>
+        <rendition xml:id="lineHight1" scheme="css">line-height:150%</rendition>
+        <rendition xml:id="lineHight2" scheme="css">line-height:200%</rendition>
+        <rendition xml:id="komma" selector="rdg" scope="before">content:", "</rendition>
+        <rendition scheme="css" xml:id="size2">
+     font-size: 150%</rendition>
+        <rendition xml:id="til" selector="add" scope="after">content:" tilføjet"</rendition>
+        <rendition xml:id="fs" selector="rdg" scope="before">content:"først skrevet "</rendition>
+        <rendition xml:id="aef" selector="rdg" scope="before">content:"ændret fra "</rendition>
+        <rendition xml:id="sletfor" selector="rdg" scope="before">content:"foran er slettet "</rendition>
+        <rendition xml:id="sletbag" selector="rdg" scope="before">content:"herefter er slettet "</rendition>
+        <rendition xml:id="uvis" selector="rdg" scope="before">content:"&lt; "</rendition>
+        <rendition xml:id="ny" selector="rdg" scope="before">content:" · "</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="ind">text-indent: 1em</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="lang">margin-left: 2em</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="cen">text-align:center</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="bagind">text-align: right;
+    margin-right: 1em</rendition>
+      </tagsDecl>
+    </encodingDesc>
+    <revisionDesc xml:id="id38f39bfc-9f38-47c9-9d4a-e1a00550d9c5">
+      <change xml:id="idbfeb9be3-867c-4b08-bcd0-72c30e1b032e">Transformed to TEI by style sheet <bibl xml:id="iddb1aff72-5f67-4028-a11f-18ef145277cd" type="file">kn12tei.xsl</bibl> version <idno xml:id="id801bf231-eefa-4faf-bde1-50a1c719e6c1" type="version">1.9</idno> as of <date xml:id="id26f77895-1846-4154-b8c1-bc5a757c08dc">2017-02-21</date> by <name xml:id="idadc7f8a9-c421-4983-8b87-3f71c96c6943">Karsten Kynde</name>, <orgName xml:id="idda9160c0-d996-45cc-b2df-428ce66e7b17">Det Kongelige Bibiliotek</orgName>, <placeName xml:id="ide2fb3f8c-6437-40cc-a2a7-1b5daf94e930">København</placeName></change>
+      <change xml:id="id0e64b8a4-b51a-40db-9ac9-fc3a1cd15921" when="20100203">Kierkegaard Normalformat vers. 1, <bibl xml:id="idb45fb197-71bf-4065-8f87-1665ebad795b"><idno xml:id="id2900c665-1c7a-4272-bf45-100593151f2b" type="version">1.4</idno>, <biblScope xml:id="idb5efd980-812f-4ebe-b28d-5419e904897a" unit="file">http://sks.dk/nb36/txt.xml</biblScope></bibl></change>
+    </revisionDesc>
+  </teiHeader>
+  <text xml:id="id27712e59-debd-400d-b9fe-5a852def7d59" type="ms" subtype="journalsAndPapers">
+    <body xml:id="id738dc037-4a6a-40d6-bde8-1a4bcd6abeb5">
+      <div type="entry" n="1" xml:id="n1" rend="recto">
+        <dateline xml:id="idc30c1a1c-4ca5-4447-9961-cb093e3c645b">
+          <date xml:id="id02edd421-fbf1-4bac-9b8f-c9fd7395a1cf" when="18540000"/>
+        </dateline>
+        <p xml:id="id49bfd53c-cad8-4c6c-ad9e-fd9681744f62"/>
+        <div xml:id="id6ccd31f5-9014-4088-a247-90f5c8d452d5" type="mainColumn">
+          <div xml:id="id7890712d-00c5-41b3-9567-2a4b1ff8d07f" type="label">
+            <p xml:id="idc9a97897-ebc3-4618-9283-2f2518baeb12" rendition="#cen">
+              <pb xml:id="ss409" edRef="#SKS" n="409"/>
+              <milestone xml:id="ide6450c6e-e1c0-4845-aa20-4e17d9449946" unit="entry" edRef="#Pap." n="XI2A240"/>
+              <ptr xml:id="id6f6a3bf4-0a61-40ff-a64f-4079fb821807" type="figure" target="txr.xml#ill_k6"/>
+              <app xml:id="idae62c1ff-53a7-4168-a30c-e2e97cd87c4c">
+                <lem xml:id="idf05e7f61-69bd-403c-80c0-5731590776a9">
+                  <hi xml:id="id71083d1d-6ebd-4a7a-8404-505c136ca363" rendition="#lat">
+                    <hi xml:id="id5ced086a-2893-4ada-9d18-62183da076f2" rendition="#size2">NB.<hi xml:id="idec10ddd5-15d8-4beb-b23d-94f3dabf701e" rendition="#sup">36.</hi></hi>
+                  </hi>
+                  <milestone xml:id="idfe7ebf61-2d1b-42ae-857f-830f5e74dd58" type="ellipsis" unit="appLem" spanTo="#1854."/>
+                  <witDetail xml:id="id7d231a31-c317-4c4a-8f58-2f07daf95c43" wit="#Ms.">etiket på bindets forside</witDetail>
+                </lem>
+              </app>
+            </p>
+            <p xml:id="id08c914df-3ca6-40be-b496-e3c89eb1fa17" rend="decoration">
+              <figure xml:id="idccda3b34-4351-4b4a-ab3d-a578679fa805" type="blank"/>
+            </p>
+            <p xml:id="id47418021-668e-4870-b9f9-df939b8f57b1" rend="decoration">
+              <figure xml:id="ide4b9147f-7cb7-41c4-a757-86b996d2acd9" type="blank"/>
+            </p>
+            <p xml:id="id53df0f5f-5d9e-44c3-b4f4-afa7e19a8309" rendition="#bagind">
+              <date xml:id="id9c1ac004-db05-48e6-84f1-8cdfa437c1ec" when="18541213">
+                <ref type="commentary" target="kom.xml#nb36-1" xml:id="nb36-1">
+                  <hi xml:id="id80d4c9ff-e76b-4656-9589-b961f059cddc" rendition="#lat">d. 13 Decemb.</hi>
+                  <app xml:id="idff380c12-c4d4-4a1a-9f62-c2d3da899221">
+                    <lem xml:id="id9229124c-e586-4a19-8f3d-409edb5c435b">
+                      <hi xml:id="ide56c1bd9-2712-4013-aa11-291aead1233d" rendition="#lat">1854.</hi>
+                      <witDetail xml:id="idaaf88fdb-878a-40d4-bb65-27a0181623bb" wit="#Ms.">bl. [1]-[5] er ubeskrevet</witDetail>
+                    </lem>
+                  </app>
+                </ref>
+              </date>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div type="entry" n="6" xml:id="n6">
+        <dateline xml:id="id36916b78-97b6-42de-af1a-e68ac9c030c0">
+          <date xml:id="id9b151119-bdc0-4522-964a-b65f7ccd2eef" when="18540000"/>
+        </dateline>
+        <p xml:id="id05b536af-ea03-45ed-8bbb-9fabd43078c1" rend="decoration">
+          <figure xml:id="id3527f11f-86f6-4b38-a372-886218678470" type="hash"/>
+        </p>
+        <div xml:id="id098e9f29-4f28-4308-ae77-ee077da92bee" type="mainColumn">
+          <p xml:id="id19f4b864-da85-4faa-b408-c84314873e7b" rendition="#cen">
+            <milestone xml:id="id194a35ae-66fc-42ad-9e4d-0997e8e9ddd2" unit="entry" edRef="#Pap." n="XI2A245"/>
+            <pb xml:id="s13" n="13"/>
+            <hi xml:id="id69366951-85da-4500-b3e1-9c939e6cb8c4" rendition="#und">Sandheds-Vidnet</hi>
+          </p>
+          <p xml:id="ide06a3231-7ba1-4be6-94de-703362693ea4" rend="decoration">
+            <figure xml:id="id401417eb-29b3-443b-961e-6d67e89ea2b9" type="blank"/>
+          </p>
+          <p xml:id="id5a8f32f7-badf-4a5c-887b-414cf7114d25" rendition="#ind">Og naar saa et Sandheds-Vidne døer, <app xml:id="id248e6fae-5440-43f7-8b6e-812831693fe1"><lem xml:id="id7f9c399f-2c68-4e9e-a14b-d6a5d21fb462"> saa siger</lem><rdg xml:id="ide8c19bb2-49df-4920-969a-5d18e2dbe92f"><del xml:id="id2ea13919-9a8d-4b6c-820b-c945c46db636" instant="true" rendition="#fs">h</del></rdg></app> han til Gud: tak, tak for alle Lidelserne, Du uendelige Kjerlighed. Og saa siger Gud igjen: tak min Ven, tak for hvad Brug jeg har havt af Dig.</p>
+        </div>
+      </div>
+      <div type="entry" n="11" xml:id="n11">
+        <dateline xml:id="id8a97ec18-cf99-45c7-b54a-97d7a11546df">
+          <date xml:id="idc0c473a7-1ebb-4031-b57b-d59b6f56ef09" when="18540000"/>
+        </dateline>
+        <p xml:id="id91516260-ccd7-48cb-ba08-ccb8859337bc" rend="decoration">
+          <figure xml:id="id44088941-78a4-4818-b813-1671a5e6b240" type="hash"/>
+        </p>
+        <div xml:id="idd7cd4202-f4f2-4955-ae9c-bb2cb85a2527" type="mainColumn">
+          <p xml:id="ide2e5e6a4-7b5d-4e4d-a1ba-a0f46d453d3a" rendition="#cen">
+            <milestone xml:id="id41a7bd08-3fc4-4b00-a6c8-611be68a6795" unit="entry" edRef="#Pap." n="XI2A250"/>
+            <hi xml:id="idde334333-c1b8-47cd-9a4a-00fd8eec9528" rendition="#und">Min Opgave: at skaffe Plads.</hi>
+          </p>
+          <p xml:id="idd3d71b39-93d2-46ee-9501-49ea2f36179a" rend="decoration">
+            <figure xml:id="id470e7bbe-44d7-415d-b384-1fd519c1a427" type="blank"/>
+          </p>
+          <p xml:id="ide460d4cf-4333-43ea-9cb3-087b9e682aa6" rendition="#ind">Jeg er ikke en Apostel, der fra Gud bringer Noget, og med Myndighed.</p>
+          <p xml:id="ida09dc63a-a12b-401a-a21a-c32c9d8cd08b" rendition="#ind">Nei, jeg er tjenende Gud, men <ref type="commentary" target="kom.xml#nb36-1014" xml:id="nb36-1014">uden Myndighed</ref>. Min Op<pb xml:id="s21" n="21"/>gave er: at skaffe Plads at Gud <app xml:id="id893701c8-984b-441b-8577-2dca98902343"><lem xml:id="id5aa207d3-d600-4fa1-afcc-ce8b82e948de"> kan</lem><rdg xml:id="id404d91b5-748f-441f-bffb-2ae41c3491df"><del xml:id="id54bb1bc9-500f-44bd-8f58-25ea476ef995" instant="true" rendition="#fs">l</del></rdg></app> komme til.<ptr xml:id="id3898e99d-ceeb-40b7-bc7a-42209fbf277b" type="author" target="#nb36-11.a"/></p>
+          <p xml:id="id8c4d0b42-ad36-41a4-9666-0c60c88da5f4" rendition="#ind">Deraf sees let, hvorfor jeg maa være ganske bogstaveligt et enkelt <choice xml:id="idb02ba673-9421-46fe-85ef-b355c47d42ea"><abbr xml:id="idbaa9038a-be7c-4185-bfac-793d57b66ad1">Msk</abbr><expan xml:id="ide712daca-47a9-4a51-a34d-9da3eaeeba11">Menneske</expan></choice>, <hi xml:id="idcc722d1e-1066-4f51-bcf1-2bb369bd726d" rendition="#lat"><ref type="commentary" target="kom.xml#nb36-49" xml:id="nb36-49">item</ref></hi> holdes i stor Svaghed og Zarthed.</p>
+          <p xml:id="id9e49618e-0814-4f2e-944d-3617fd41ae28" rendition="#ind">Thi hvis Det, der skal skaffe Plads, kom i Spidsen af <choice xml:id="idcdf7a167-915c-4380-b4dc-e08c7fb89fc6"><abbr xml:id="id3bce627c-4938-40eb-87b5-a575de69caf6">fE</abbr><expan xml:id="idaa1b5deb-fd2e-40cf-8778-303351e7000a">for Exempel</expan></choice> et Par Ba<pb xml:id="ss417" edRef="#SKS" n="417"/>tailloner – ja, <choice xml:id="ida1058084-1b6d-411a-b3e9-59cf63a04859"><abbr xml:id="id0486d71c-9f3c-4277-a533-960a4161b992">mskligt</abbr><expan xml:id="id573a0163-2d59-4f61-a864-3275fa1538c2">menneskeligt</expan></choice> talt, synes dette jo prægtigt til at skaffe Plads, det Sikkreste. Men saa kunde jo Det, der skal skaffe Plads, selv tage Plads, det kunde tage saa megen Plads, at Gud ikke ret kunde komme til.</p>
+          <p xml:id="id89645774-f1fd-4b09-a79d-fc940f6397cf" rendition="#ind">Min Opgave er at skaffe Plads – og Politie er jeg, <ref type="commentary" target="kom.xml#nb36-2010" xml:id="nb36-2010">om man <pb xml:id="s22" n="22" rend="supplied"/> saa vil</ref>. Men i denne Verden <app xml:id="id77d285f4-b2ae-400d-82b0-9a6620be8a1f"><lem xml:id="id15363fbe-86e5-474a-8e8b-e42968a38dc3"><add xml:id="id6b60e005-36a2-4f5c-8f46-2084db746147" instant="false" rendition="#til">er det saaledes, at Politiet</add></lem></app> kommer med Magt og arresterer de Andre – <app xml:id="idefccb3f5-f6f9-4c06-ac95-abf3d764530d"><lem xml:id="id6e2e5a78-e0c3-4dbc-b44f-7d53d89d26d2"> det</lem><rdg xml:id="id4dc8dfce-fd10-4bc3-9483-6c7ff4d512f8"><del xml:id="idaa1a714c-19e6-4750-a377-ff8867c51638" instant="true" rendition="#fs">i høi</del></rdg></app> høiere Politie kommer, lidende, og forlanger snarere at blive arresteret.</p>
+        </div>
+        <div xml:id="id615bbbd8-e150-41d8-87a9-3c8b2aec145e" type="marginalColumn">
+          <note type="author" place="margin" anchored="false" xml:id="nb36-11.a">
+            <seg xml:id="idbed46cf7-e6f1-42d1-b5de-eed16887e849" type="refMarker">
+              <supplied xml:id="id35ea7968-39a4-4d87-91bd-0e7ec02e452e">a</supplied>
+            </seg>
+            <p xml:id="id05576c04-6e13-42c0-a4ef-384df503f63e">Min Opgave er ikke: befalende at skaffe Plads, men lidende at skaffe Plads.</p>
+          </note>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

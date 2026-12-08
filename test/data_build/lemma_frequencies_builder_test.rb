@@ -29,10 +29,14 @@ class LemmaFrequenciesBuilderTest < Minitest::Test
     Nabu::Store::Source.create(slug: slug, name: slug, adapter_class: "TestAdapter", license_class: license_class)
   end
 
-  def rollup(lemma, language, century, basis, grade, source, occurrences, documents)
+  # once / documents_once: the count-once columns (copies of a sentence
+  # another source holds as the primary left out); default = no copies.
+  def rollup(lemma, language, century, basis, grade, source, occurrences, documents,
+             once: occurrences, documents_once: documents)
     @catalog[:lemma_rollup].insert(lemma: lemma, language: language, century: century, basis: basis,
                                    grade: grade, source_id: source.id, occurrences: occurrences,
-                                   documents: documents)
+                                   documents: documents, occurrences_once: once,
+                                   documents_once: documents_once)
   end
 
   def setup
@@ -139,8 +143,36 @@ class LemmaFrequenciesBuilderTest < Minitest::Test
       assert_match(/sha256=\h{64}/, first)
       @catalog[:lemma_rollup].where(lemma: "lugal").update(occurrences: 71)
       assert_equal first, build!(dir).recipe, "a screened row never moves the published fingerprint"
-      @catalog[:lemma_rollup].where(lemma: "nfr").update(occurrences: 12)
+      @catalog[:lemma_rollup].where(lemma: "nfr").update(occurrences: 12, occurrences_once: 12)
       refute_equal first, build!(dir).recipe
+    end
+  end
+
+  # A gold sentence held in more than one source counts once: the table
+  # publishes the count-once columns, so a copy discounted in favour of
+  # another source's primary leaves the published Occurrences/Documents,
+  # a row left with nothing is not published, and the census says how
+  # many attestations the dedup took out, per language.
+  def test_sentences_held_in_more_than_one_source_are_counted_once
+    copier = source("copier", "attribution")
+    rollup("deva", "san", -2, "composition", "gold", copier, 5, 3, once: 2, documents_once: 1)
+    rollup("agni", "san", nil, nil, "gold", copier, 4, 2, once: 0, documents_once: 0)
+    Dir.mktmpdir do |dir|
+      result = build!(dir)
+      copied = table(dir).select { |row| row["Source"] == "copier" }
+      published = copied.map { |row| row.values_at("Lemma", "Occurrences", "Documents") }
+      assert_equal [%w[deva 2 1]], published
+      assert_equal({ "san" => 7 }, result.evaluation["same_sentence_occurrences_not_counted"])
+      assert_match(/sentences held in more than one source are counted once/i, result.notes)
+      assert_match(/count-once/, result.recipe)
+    end
+  end
+
+  def test_refuses_a_rollup_built_before_the_count_once_columns
+    @catalog[:lemma_rollup].where(lemma: "nfr").update(occurrences_once: nil)
+    Dir.mktmpdir do |dir|
+      error = assert_raises(Nabu::DataBuild::Error) { build!(dir) }
+      assert_match(/builders:refresh/, error.message)
     end
   end
 

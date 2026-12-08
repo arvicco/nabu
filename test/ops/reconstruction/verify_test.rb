@@ -195,6 +195,22 @@ class ReconstructionVerifyTest < Minitest::Test
                homes: nil, against: manifest_hash).run
   end
 
+  # A home that is a DIRECTORY may carry a parenthesised description
+  # ("local/reuse/<build>/ (manifest + gram-hash shards)"): the words in
+  # the parentheses are table names only when the home is a database
+  # file. Read as tables, the check opened the directory as SQLite and
+  # the export died writing its record.
+  def test_a_directory_home_with_a_parenthesised_note_is_never_opened_as_a_database
+    FileUtils.mkdir_p(File.join(@tmp, "local", "reuse"))
+    capabilities = { "layers" => { "reuse" => { "home" => "local/reuse/<build>/ (manifest + gram-hash shards)" },
+                                   "gone" => { "home" => "local/absent/<build>/ (notes)" } } }
+    homes = Verify::Homes.new(project_root: @tmp, db_dir: File.join(@tmp, "db"),
+                              local_dir: File.join(@tmp, "local"), canonical_dir: File.join(@tmp, "canonical"))
+
+    assert_nil Verify.layer_gap(capabilities, homes, "reuse", {})
+    assert_match(/absent/, Verify.layer_gap(capabilities, homes, "gone", {}))
+  end
+
   # A capability home absent on BOTH boxes is parity, not failure: the
   # reference records its own absent layers, and strict fails only on a
   # gap the reference did not share — otherwise a box that perfectly

@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 240, lect.size,
+    assert_equal 244, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -575,7 +575,16 @@ class PosturesTest < Minitest::Test
                  "dates (Musisque Deoque's Latin verse staged by its era-class envelope onto lat:cla / " \
                  "lat:late; the Republican and 6th–7th-century classes straddle bands and stay bare): 238→239; " \
                  "adl ADDED — identity (the Archive of Danish Literature's FRI volumes, bare da: modern " \
-                 "Danish by authors born 1731–1912, past the da:old band): 239→240"
+                 "Danish by authors born 1731–1912, past the da:old band): 239→240; farpahc ADDED — " \
+                 "PENDING bare fao (the Faroese Parsed Historical Corpus; no Faroese node exists in " \
+                 "nabu-lects — the candidate is a fao anchor with the fo codemap alias): 240→241; " \
+                 "sks ADDED — identity (Søren Kierkegaards Skrifter, bare da: Kierkegaard's Danish of " \
+                 "1829–1855, past the da:old band): 241→242; nysvenska ADDED — " \
+                 "dates (sv staged onto sv:old / sv:early by each text's own dating, post-1732 texts " \
+                 "bare); sdhk is override-postured (its de → gmw row; the shadowing rule): 242→243; " \
+                 "memo ADDED — identity " \
+                 "(the MeMo novels 1870–1899, bare da on the card's own claim; the Norwegian authors' " \
+                 "written Danish norm declared coarse, nationality a facet): 243→244"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -739,6 +748,11 @@ class PosturesTest < Minitest::Test
     # rea and ycoe leave identity for their facet rules: 172→170.
     # mqdq joins dates (lat staged by the era-class envelope): 45→46.
     # adl joins identity (bare da, modern Danish): 170→171.
-    assert_equal({ "dates" => 46, "codemap" => 23, "identity" => 171 }, by_posture)
+    # farpahc joins pending on a fao (Faroese) anchor mint — no Faroese node
+    # exists in nabu-lects; the documents carry bare fao: pending 0→1.
+    # sks joins identity (bare da, Kierkegaard's Danish): 171→172.
+    # nysvenska joins dates (sv staged by each text's dating): 46→47.
+    # memo joins identity (bare da, the MeMo novels 1870–1899): 172→173.
+    assert_equal({ "dates" => 47, "codemap" => 23, "identity" => 173, "pending" => 1 }, by_posture)
   end
 end

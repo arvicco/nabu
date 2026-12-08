@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="root">
+  <teiHeader xml:id="id71f02ab3-48d0-4e89-8326-48c39d9fdf8c">
+    <fileDesc xml:id="idddc7435d-8f80-492a-86a5-e719610bd9f0">
+      <titleStmt xml:id="id0ef887fb-5c64-41ac-b6be-205c4bf203e7">
+        <title xml:id="ida471916c-6788-4166-b44e-dccc5f865c2d" level="s">Søren Kierkegaards Skrifter</title>
+        <title xml:id="id7e1f6831-dc77-435e-addc-3a8c94827fdb">I Anledning af et anonymt Forslag</title>
+        <title xml:id="idf6d7050f-da7a-4166-b4ce-2ebcdd8b4047" type="short">AF</title>
+        <author xml:id="id9cb0c18f-52b0-4d88-baee-9441a7fdf098">
+          <name xml:id="idce7dcaf3-7254-4c43-a8a8-3e44490bf6b8">Tonny Aagaard Olesen</name>
+        </author>
+      </titleStmt>
+    </fileDesc>
+  </teiHeader>
+  <text xml:id="idfafb592c-6984-4cfc-a646-699409c86017" type="commentary" subtype="ts">
+    <body xml:id="id7215d656-318a-4d23-881a-ff2b1d53ddb6">
+      <div xml:id="id8d9de341-430c-4291-b236-549ec2188282">
+        <note type="commentary" xml:id="af-1207" n="185,13">
+          <label xml:id="id01000d7e-0ba7-4e29-9cd7-dd7d978d6230">
+            <hi xml:id="id46aafcf1-8b1e-42e8-bd5d-8864135014f4" rendition="#bol">see feil af</hi>
+          </label>
+          <p xml:id="ida04ee447-779a-4375-85d7-564c6b839dc1">gå el. tage fejl af.</p>
+        </note>
+      </div>
+    </body>
+  </text>
+</TEI>

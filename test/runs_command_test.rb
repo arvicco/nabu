@@ -452,11 +452,39 @@ class RunsCommandTest < Minitest::Test
       assert_nil status, err
       lines = out.lines(chomp: true)
       assert_equal "paced crawls: 2 declared — 1 running, 1 never run", lines[0]
-      assert_match(/\A  busy +running \(pid 777\) +held 3, remaining 9 \(as logged\) +approval: none\z/, lines[1])
+      assert_match(/\A  busy +running \(pid 777\) +held 3, remaining 9 \(as logged\) · unloaded 3 +approval: none\z/,
+                   lines[1])
       assert_match(%r{\A      stop: bin/nabu runs stop #{id} · last 2026-12-06 09:00 UTC: START busy}, lines[2])
       assert_match(/\A  quiet +never run /, lines[3])
       assert_match(%r{\A      start: bin/nabu runs start crawl quiet · never run on this box}, lines[4])
       refute_match(/plain/, out)
+    end
+  end
+
+  # The roster reads the box's run ledger for the last load: a source
+  # crawled since (here never loaded) shows its backlog and the load to
+  # start, in text and JSON.
+  def test_runs_roster_shows_the_unloaded_backlog_and_the_load_to_start
+    with_cards_env do |config, _cards|
+      with_roster_sources(config)
+      Nabu::Store::Ledger.open!(config.history_path).disconnect
+      dir = File.join(config.canonical_dir, "quiet")
+      FileUtils.mkdir_p(dir)
+      File.write(File.join(dir, ".pages.json"),
+                 JSON.generate("denied" => [], "last_slice" => { "at" => "2026-12-06T09:00:00Z",
+                                                                 "classification" => "yield",
+                                                                 "held" => { "before" => 0, "after" => 4 },
+                                                                 "remaining" => { "before" => 9, "after" => 5 } }))
+
+      out, err, status = with_control_seams([]) { with_config(config) { run_cli(%w[runs roster]) } }
+      assert_nil status, err
+      assert_match(/^  quiet +idle +held 4, remaining 5 · unloaded 4 /, out)
+      assert_match(%r{^      start: bin/nabu runs start crawl quiet · load: bin/nabu runs start load quiet}, out)
+
+      out, = with_config(config) { run_cli(%w[runs roster quiet --json]) }
+      row = JSON.parse(out)
+      assert_equal [4, true, nil, "bin/nabu runs start load quiet"],
+                   row.values_at("unloaded", "unloaded_exact", "last_load_at", "load_command")
     end
   end
 

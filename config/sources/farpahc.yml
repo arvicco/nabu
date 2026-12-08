@@ -1,0 +1,19 @@
+farpahc:   # 02-sources row 483
+  adapter: Nabu::Adapters::Farpahc
+  adopted: "2026-12-08"
+  axes: [germanic]
+  wired: true    # first sync verified 2026-12-08: 3 documents / 3,713 passages, 0 errored, 27 skipped by rule — the dry parse exactly
+  # FarPaHC — the Faroese Parsed Historical Corpus 0.1 (Ingason, Rögnvaldsson,
+  # Sigurðsson, Wallenberg; University of Iceland 2012; CLARIN-IS hdl
+  # 20.500.12537/92, deposited 2020): three Faroese Bible translations —
+  # Schröter's Matthew 1–13 (1823), Dahl's Acts 1–17 (1928) and John (1936)
+  # — about 53,000 words hand-parsed in the IcePaHC scheme; no lemmas. The
+  # first Faroese text in the library. penn-psd family, :farpahc profile
+  # (the IcePaHC leaves minus the lemma, LB = the verb blíva). One document
+  # per psd text (urn = the file stem), one passage per tree (urn tail = the
+  # tree ID after the comma); the corpus's VS verse markers ride each
+  # passage as "verses" (chapter:verse). info/ records and the file name
+  # (year, genre code) mined onto each document. CC BY 4.0 (the CLARIN-IS
+  # record, verbatim in the adapter's manifest; the README offers LGPL 3+ or
+  # CC BY 4.0+) → attribution. ONE zip, sha256-pinned; a frozen release.
+  sync_policy: frozen

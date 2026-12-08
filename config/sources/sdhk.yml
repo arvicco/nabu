@@ -1,0 +1,18 @@
+sdhk:   # 02-sources row 486
+  adapter: Nabu::Adapters::Sdhk
+  adopted: "2026-12-08"
+  # germanic: the Swedish, German and Norwegian charters; romance: the Latin
+  # ones (two thirds of the set), the llct1 charter precedent.
+  axes: [germanic, romance]
+  wired: true    # first sync verified 2026-12-08: 12,169 documents / 150,522 passages, 0 errored,
+                 # 157 skipped by rule (sdhk-ovrigt), 0 unrecognized — the dry parse
+                 # of the five files exactly.
+  sync_policy: manual   # one file per language part on Språkbanken's download
+                        # shelf; the records were last updated 2015
+  # SDHK — Svenskt Diplomatariums huvudkartotek (Riksarkivet), the medieval
+  # charters of Sweden 832–1526, in Språkbanken Text's edition:
+  # sprakbanken.se/nedladdningar/sdhk-{latin,svenska,tyska,norska,ovrigt}.xml.bz2.
+  # Document = one charter (urn:nabu:sdhk:<SDHK number>), passage = one sentence
+  # cited by its ordinal. Date and place of issue per charter. sdhk-ovrigt is
+  # fetched but skips by rule (no per-charter language). LICENCE: CC-BY-4.0 on
+  # each part's metadata record (github.com/spraakbanken/metadata).

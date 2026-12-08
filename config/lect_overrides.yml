@@ -676,3 +676,19 @@ sources:
     # the modern Turkic/Mongolic/Tungusic/Ryukyuan codes bare and the 22
     # ISO-less varieties display-only.
     okm: { lect: "okm:lmk", tier: certain }
+  sdhk:
+    # The SDHK charters' German part (sdhk-tyska, 397 charters 1312–1424)
+    # carries one label, "tyska", over two languages: Middle Low German
+    # from the Hanseatic towns and the Mecklenburg and Pomeranian lords
+    # (Lübeck, Stralsund, Greifswald, Reval, Visby — "wy … vnde … dat")
+    # and High German from the Teutonic Order at Marienburg and the
+    # Bohemian chancery ("wir … vnd … das"); a function-word count over
+    # the file reads 281 Low German, 88 High German, 28 undecided. Upstream
+    # gives no per-charter split, so the bare de would let the date bands
+    # stage the Hanseatic Low German as Early New High German (de:early
+    # from 1350). The row holds the part at the family both languages
+    # belong to — West Germanic (gmw, no banded stage) — a coarser claim,
+    # true of every charter. Tier APPROXIMATION: the part's language is a
+    # mixture, not a definition. A per-charter gml/de split is a later
+    # refinement.
+    de: { lect: "gmw", tier: approximation }

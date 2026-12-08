@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="root">
+  <teiHeader xml:id="id3b3b0c9c-6b28-4de4-896c-72c1729a6985">
+    <fileDesc xml:id="id2c3f3267-b914-4d78-b5af-d7225feeacc9">
+      <titleStmt xml:id="idd0ddbec7-0978-435c-bdb6-3932d2df1769">
+        <title xml:id="id4f08df40-b79c-4d97-bea8-51c4c6c9c837" level="s">Søren Kierkegaards Skrifter</title>
+        <title xml:id="id197c4998-963f-4f45-a90e-b64092aa9428">I Anledning af et anonymt Forslag til mig i dette Blads Nr. 79</title>
+        <title xml:id="id749f52a6-8429-4992-8234-b8f845186660" type="short">AF</title>
+        <author xml:id="id9f3449a2-3117-4a52-ae2c-2fa9df3ace6a">
+          <name xml:id="id9f44cb40-5812-4a05-8cb3-6fa3c5a8fdcf">Lena Wienecke Andersen</name>
+        </author>
+      </titleStmt>
+    </fileDesc>
+  </teiHeader>
+  <text xml:id="idda689e67-7579-4535-a072-023146c24b95" type="TextCriticalAccount" subtype="publishedWritings">
+    <body xml:id="idacad4e0b-0324-443c-b6bc-cc080137bba3">
+      <div xml:id="id0955a5c9-1bde-41cd-a729-6e9728745de3">
+        <head xml:id="id9e60c4a6-aa84-47ab-a942-2c63c79738f6" type="topText" n="Tekstredegørelse"/>
+        <head xml:id="id782a2244-0077-42cd-b554-15e8463abcff"><pb xml:id="ss571" n="571" edRef="#SKS"/>Tekstredegørelse</head>
+      </div>
+    </body>
+  </text>
+</TEI>

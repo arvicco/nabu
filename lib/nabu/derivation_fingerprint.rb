@@ -117,11 +117,14 @@ module Nabu
     # text-moved sync hooks), with the shelf reader whose parse rules
     # shape its rows. The Arabic root fold (arabic_roots.rb) shapes only
     # the entry facet builder's derived root_key / root_loose_key rows.
+    # The same-sentence link joins on the lemma-rollup footing: a
+    # whole-table projection rebuilt at the head of every wholesale
+    # lemma-rollup run, never per-source rows.
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
       store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb
-      kinds.rb store/kind_builder.rb store/sign_concordances.rb
+      kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
     ].freeze
 
     # P112-4: the fulltext-index core — files that shape ONLY
@@ -280,6 +283,7 @@ module Nabu
       "Kinds" => %w[config/kind_classes.yml config/kind_map.yml],
       "PeriodBands" => %w[config/period_bands.yml],
       "RegnalYears" => %w[config/regnal_years.yml],
+      "SameSentenceLinks" => %w[config/same_sentence.yml],
       "WorkEras" => %w[config/work_eras.yml config/period_bands.yml]
     }.freeze
 

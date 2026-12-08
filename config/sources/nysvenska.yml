@@ -1,0 +1,19 @@
+nysvenska:   # 02-sources row 485
+  adapter: Nabu::Adapters::Nysvenska
+  adopted: "2026-12-08"
+  # germanic: Swedish from the Reformation to the late 18th century — the
+  # Swedish line's next rung after fornsvenska.
+  axes: [germanic]
+  wired: true    # first sync verified 2026-12-08: 59 documents / 222,049 passages, 0 errored,
+                 # 0 skipped — the dry parse of the eleven files exactly.
+  sync_policy: manual   # one file per corpus on Språkbanken's download shelf;
+                        # the corpora are frozen (records updated 2013–2019)
+  # Språkbanken Text (University of Gothenburg), sprakbanken.se/nedladdningar/
+  # <id>.xml.bz2 — eleven Korp XML files: the five Fornsvenska textbanken
+  # fsv-nysvensk* parts (Vasa Bible books, Dalin's Argus, chronicles, two 1734
+  # law chapters, miscellany 1519–1778), Gustav Vasa's registry 1521–1525, the
+  # Vasa New Testament (OCR of the 1941 edition), the Stockholm town book of
+  # 1626, Bellman's collected works, the 1734 law and its preparatory works.
+  # Document = one <text> (urn:nabu:nysvenska:<part>:<title slug>), passage =
+  # one sentence at <paragraph>.<sentence>. LICENCE: CC-BY-4.0 on every
+  # corpus's metadata record (github.com/spraakbanken/metadata).
