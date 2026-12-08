@@ -98,6 +98,14 @@ details it). The second line is the command to act — start/resume,
 stop while live (the rake stop for a runner started before run cards),
 or why no start applies — then the stop reason or the last event.
 
+After held/remaining comes what the source holds that no load has read
+yet: `· unloaded 5,683` (payloads held now minus those held when its
+last load began), `· unloaded ≤73,090` when no held count is recorded
+from before that load (an upper bound), or `· all loaded`. When it is
+positive and no crawl is running, the second line also names the load
+to start — `load: bin/nabu runs start load e-rara` (a running crawl
+loads by itself, between slices and at its end).
+
 The held/remaining numbers are the crawl ledger's last slice (summed
 over the lanes) — the roster never scans `canonical/`, so it answers at
 once; a running crawl shows a newer BEAT line's numbers when the log has

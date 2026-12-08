@@ -3292,7 +3292,13 @@ named by its exception class, never shown as the event) and the newest
 ledgered slice. Each row names whether a written crawl approval stands
 (§20) and the command to act: `bin/nabu runs start crawl SLUG`, `bin/nabu
 runs stop ID` while live (the rake stop for a card-less runner), or why no
-start applies (complete, suspended). The runner only
+start applies (complete, suspended). Beside held/remaining each row shows
+the source's unloaded backlog (below: `unloaded N`, `unloaded ≤N` for an
+upper bound, or `all loaded`), measured from the log's held counts and
+the lanes' last slices against the run ledger's last load — still no
+scan — and, when it is positive and no crawl runs, the load to start
+(`bin/nabu runs start load SLUG`; JSON `unloaded`, `unloaded_exact`,
+`last_load_at`, `load_command`). The runner only
 crawls: it never loads, never syncs, never touches db/; the loop reads the
 log and the crawl ledger and controls nothing in it. A crawl that ends —
 however it ends, whatever this run added — measures its source's UNLOADED

@@ -201,9 +201,7 @@ module Nabu
       end
 
       # The run ledger, read-only (nil on a box that has none).
-      def self.ledger_reader(config)
-        -> { File.file?(config.history_path) ? Nabu::Store.connect(config.history_path, readonly: true) : nil }
-      end
+      def self.ledger_reader(config) = LoadBacklog.ledger(config.history_path)
 
       # The source's backlog tracker: the held history the trickle log and
       # the crawl ledger's last slices already record, the last load read
@@ -430,7 +428,7 @@ module Nabu
           id = queue_load!(added_so_far, measure)
           return if id.nil?
 
-          line("LOAD-PAUSE #{@slug}: #{backlog_line(measure).split(' — ', 2).last} — at least " \
+          line("LOAD-PAUSE #{@slug}: #{measure.describe} — at least " \
                "#{rule.threshold(measure.baseline)} (the declared periodic load); fetching pauses for it")
           outcome = beating { @loader.call(card_id: id, unloaded: measure.unloaded) }
           line("RESUME #{@slug}: the load returned #{outcome} — fetching continues")
@@ -559,15 +557,7 @@ module Nabu
           measure
         end
 
-        def backlog_line(measure)
-          since = measure.last_load_at&.utc&.iso8601
-          where = if !measure.positive? then ""
-                  elsif since.nil? then " (never loaded)"
-                  elsif measure.exact then " since the last load (begun #{since})"
-                  else " (an upper bound: no held count is recorded from before the last load, begun #{since})"
-                  end
-          "BACKLOG #{@slug}: held #{measure.held} — #{measure.render}#{where}"
-        end
+        def backlog_line(measure) = "BACKLOG #{@slug}: held #{measure.held} — #{measure.describe}"
 
         # The crawl → load follow-up's card: a carded crawl whose source
         # owes a load — its unloaded backlog positive, whatever this run

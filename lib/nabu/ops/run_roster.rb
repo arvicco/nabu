@@ -72,22 +72,41 @@ module Nabu
         def to_json_h = to_h.transform_keys(&:to_s)
       end
 
+      # +unloaded+: the source's unloaded backlog (LoadBacklog::Measure,
+      # nil = unmeasured); +load_command+: the load to start when it is
+      # positive and no crawl runs (a running crawl loads itself).
       Row = Data.define(:slug, :state, :pid, :reason, :held, :remaining, :counts_from, :lanes, :last_event,
-                        :last_event_at, :approval, :run_card, :log, :start_command, :stop_command, :no_start) do
+                        :last_event_at, :approval, :run_card, :log, :start_command, :stop_command, :no_start,
+                        :unloaded, :load_command) do
+        def initialize(unloaded: nil, load_command: nil, **rest) = super
+
         def to_json_h
           { "slug" => slug, "state" => state, "pid" => pid, "reason" => reason, "held" => held,
             "remaining" => remaining, "counts_from" => counts_from, "lanes" => lanes.map(&:to_json_h),
             "last_event" => last_event, "last_event_at" => last_event_at&.utc&.iso8601,
             "approval" => approval&.to_json_h, "run_card" => run_card, "log" => log,
-            "start_command" => start_command, "stop_command" => stop_command, "no_start" => no_start }
+            "start_command" => start_command, "stop_command" => stop_command, "no_start" => no_start,
+            "unloaded" => unloaded&.unloaded, "unloaded_exact" => unloaded&.exact,
+            "last_load_at" => last_load_text, "load_command" => load_command }
+        end
+
+        def last_load_text
+          at = unloaded&.last_load_at
+          at&.utc&.iso8601
         end
       end
 
-      def initialize(registry:, canonical_dir:, local_dir:, alive: ProcessProbe.method(:alive?))
+      LOAD = "bin/nabu runs start load %<slug>s"
+
+      # +ledger+: a callable returning a read-only run-ledger handle (nil
+      # when the box has none — nothing ever loaded); nil = the backlog is
+      # not measured. Handles are disconnected here.
+      def initialize(registry:, canonical_dir:, local_dir:, alive: ProcessProbe.method(:alive?), ledger: nil)
         @registry = registry
         @canonical_dir = canonical_dir
         @local_dir = local_dir
         @alive = alive
+        @last_load = ledger && LoadBacklog.last_load_reader(ledger)
       end
 
       # Every paced-crawl source's row, in display order (ORDER, then slug).
@@ -125,6 +144,8 @@ module Nabu
                  ["approval", approval_text(row.approval)], ["run card", row.run_card || "—"], ["log", row.log || "—"],
                  ["start", row.start_command || "—"], ["stop", row.stop_command || "—"]]
         pairs << ["no start", row.no_start] if row.no_start
+        pairs << ["unloaded", row.unloaded.describe] if row.unloaded
+        pairs << ["load", row.load_command] if row.load_command
         width = pairs.map { |label, _| label.size }.max + 2
         "#{pairs.map { |label, value| format("%-#{width}s %s", "#{label}:", value) }.join("\n")}\n"
       end
@@ -140,7 +161,8 @@ module Nabu
         return "held unknown, remaining unknown" if row.held.nil?
 
         text = "held #{Eta.commas(row.held)}, remaining #{Eta.commas(row.remaining)}"
-        row.counts_from == "log" ? "#{text} (as logged)" : text
+        text = "#{text} (as logged)" if row.counts_from == "log"
+        row.unloaded ? "#{text} · #{row.unloaded.render}" : text
       end
 
       def self.approval_text(approval)
@@ -150,10 +172,11 @@ module Nabu
       end
 
       def self.command_text(row)
-        return "stop: #{row.stop_command}" if row.stop_command
-        return "start: #{row.start_command}" if row.start_command
-
-        "no start: #{row.no_start}"
+        text = if row.stop_command then "stop: #{row.stop_command}"
+               elsif row.start_command then "start: #{row.start_command}"
+               else "no start: #{row.no_start}"
+               end
+        row.load_command ? "#{text} · load: #{row.load_command}" : text
       end
 
       # The reason or last event, after the command: a stop reason once
@@ -204,10 +227,30 @@ module Nabu
         event, event_at = last_event(paths, lanes)
         held, remaining, from = counts(lanes, paths, running)
         card = crawl_card(slug, pid)
+        unloaded = backlog(slug, held, lanes, paths)
+        load = format(LOAD, slug: slug) if unloaded&.positive? && !running
         Row.new(slug: slug, state: state, pid: (pid if %w[running died].include?(state)), reason: reason,
                 held: held, remaining: remaining, counts_from: from, lanes: lanes, last_event: event,
                 last_event_at: event_at, approval: approval_for(slug), run_card: card&.id,
-                log: (paths.log if File.file?(paths.log)), **commands(slug, state, reason, card, lanes))
+                log: (paths.log if File.file?(paths.log)), unloaded: unloaded, load_command: load,
+                **commands(slug, state, reason, card, lanes))
+      end
+
+      # The unloaded backlog (LoadBacklog) from what is already recorded —
+      # the trickle log's held counts and the lanes' last slices against
+      # the run ledger's last load; nil without a ledger reader, a held
+      # count, or a readable ledger.
+      def backlog(slug, held, lanes, paths)
+        return nil if @last_load.nil? || held.nil?
+
+        last = @last_load.call(slug)
+        return nil if last == :unknown
+
+        slices = lanes.map do |lane|
+          { "at" => lane.last_slice_at&.utc&.iso8601, "held" => { "after" => lane.held } } if lane.last_slice_at
+        end
+        marks = LoadBacklog.marks_from_log(paths.log) + LoadBacklog.marks_from_slices(slices)
+        LoadBacklog.measure(marks: marks, held: held, last_load_at: last)
       end
 
       def state_of(entry, lanes, paths, pid, running, summary)

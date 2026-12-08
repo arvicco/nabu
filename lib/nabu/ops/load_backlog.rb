@@ -53,9 +53,15 @@ module Nabu
           "unloaded #{'≤' unless exact}#{unloaded.to_s.reverse.scan(/\d{1,3}/).join(',').reverse}"
         end
 
-        def to_json_h
-          { "unloaded" => unloaded, "exact" => exact, "baseline" => baseline,
-            "last_load_at" => last_load_at&.utc&.iso8601 }
+        # The render with what it is measured against.
+        def describe
+          return render unless positive?
+
+          since = last_load_at&.utc&.iso8601
+          return "#{render} (never loaded)" if since.nil?
+          return "#{render} since the last load (begun #{since})" if exact
+
+          "#{render} (an upper bound: no held count is recorded from before the last load, begun #{since})"
         end
       end
 
@@ -113,6 +119,12 @@ module Nabu
         baseline = base ? base.first.held : 0
         Measure.new(held: held, baseline: baseline, unloaded: [held - baseline, 0].max, exact: !base.nil?,
                     last_load_at: last_load_at)
+      end
+
+      # The run ledger at +history_path+ as a callable returning a
+      # read-only handle — nil on a box that has none (nothing ever loaded).
+      def self.ledger(history_path)
+        -> { File.file?(history_path) ? Nabu::Store.connect(history_path, readonly: true) : nil }
       end
 
       # The ledger reader the runner and the roster share: slug → the last

@@ -1716,7 +1716,8 @@ namespace :trickle do
 
     config = Nabu::Config.load
     roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
-                                      canonical_dir: config.canonical_dir, local_dir: config.local_dir)
+                                      canonical_dir: config.canonical_dir, local_dir: config.local_dir,
+                                      ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path))
     print Nabu::Ops::RunRoster.render(roster.rows)
   end
 end
