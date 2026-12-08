@@ -255,6 +255,18 @@ class ReconstructionBookTest < Minitest::Test
     refute_match(/`[a-z0-9-]+-[a-z0-9-]+`,/, combined, "no source inventory creeps into the strategy section")
   end
 
+  # The receiving half of a box transfer is one command, never a hand
+  # sequence of copies and checks.
+  def test_moving_one_source_receives_with_one_command
+    [rendered, committed].each do |text|
+      moving = section(text, SECTIONS[7])
+      assert_includes moving, "bin/nabu reconstruct receive DEST --scope SLUG"
+      assert_includes moving, "bin/nabu reconstruct backupset --scope SLUG --export DEST"
+      refute_includes moving, "rsync", "no hand copy on the receiving box"
+      refute_includes moving, "bin/nabu enable SLUG", "receive enables the source itself"
+    end
+  end
+
   def test_manual_class_links_each_recipe
     manual = rendered[/^### .*`manual`.*?(?=^### )/m]
     refute_nil manual

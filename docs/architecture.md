@@ -3665,6 +3665,34 @@ A correct partial copy therefore reads correct, and a missing, short or
 changed file inside the scope still fails, with the file and byte delta
 stated.
 
+**Receiving a scoped copy is one command.** `reconstruct receive DEST
+--scope S` (`Reconstruction::Receive`) runs the receiving box's whole
+half in order and stops at the first failure: (1) the drive's copy
+against its own record for the scope (the scoped check over DEST);
+(2) the copy into the checkout — each tree the record names in the
+scope (`canonical/<slug>`, or its `.attic/`) and, beside each crawl
+tree, the approvals and run cards the export carried for it
+(`Carry.state_files` read over `DEST/local`); (3) the checkout against
+the same record; (4) the positions card against the record; (5) the
+received sources enabled through `nabu enable`'s own gateway; (6) each
+received source's next command (`runs start load SLUG`, and `runs start
+crawl SLUG` where the record carries a crawl position) — it starts
+nothing. Files travel by `rsync -a` through `Nabu::Shell.run`, the
+export's own tool: it keeps the mtimes, permissions and symlinks the
+digests were taken over, and a re-run copies only what changed, so a
+second receive is a no-op and an interrupted one resumes. There is no
+`--delete`: nothing here the drive lacks is removed, and the
+after-copy check names any such file. Before anything copies, receive
+refuses a crawl running here, a crawl tree here newer than the drive's
+recorded position, a position this box has already seen past the
+drive's (`positions --forget SLUG` is the deliberate step back), an
+attic whose source has no tree here yet (a first fetch wants an empty
+directory), and a scope taking the instance or the vectors — those are
+restored by the combined path, never merged into a running box's own
+`local/`. `--dry-run` checks the drive, lists the files new or changed
+per path, states any refusal and writes nothing; `--root DIR` receives
+into another tree's `canonical/` and `local/` (a one-box drill).
+
 **How strict the arrival check is.** `reconstruct verify --against
 MANIFEST` compares every source of the record with this box. Carried
 trees and pinned downloads must match the reference's counts exactly. A
