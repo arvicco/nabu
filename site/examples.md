@@ -631,6 +631,63 @@ urn:nabu:rea:Tatian — Tatian [goh]
     lat  Et cum oratis, non eritis sicut hypochritæ, qui amant in sinagogis …
 ```
 
+## For the Scandinavist
+
+*The [Germanic desk]({{ '/axis/germanic/' | relative_url }}); live run of 8 December 2026.*
+
+A saga is held twice: in a normalised reading edition and letter by
+letter from the vellum. Gunnar's words on turning back at the slope,
+from Njáls saga, come first from the Saga Corpus:
+
+```
+$ bin/nabu search "fögur er hlíðin" --source saga-corpus
+urn:nabu:saga-corpus:f04:1.75.8.2 [isl]
+  Þá mælti hann: «[Fögur] er hlíðin svo að mér hefir hún aldrei j…
+```
+
+The same sentence as the scribe of Möðruvallabók wrote it, from the
+Menota archive, found by typing the manuscript's own spelling:
+
+```
+$ bin/nabu search "fogr er hliðin"
+urn:nabu:menota:am-132-fol-njals-saga:27ra.27 [isl]
+  at hliðarenda . ok mællti : [fogr] er hliðin , sua at
+```
+
+Where the manuscripts are lemmatised, one headword gathers every
+spelling, in Norwegian and Icelandic hands alike — *konungr*, "king",
+written *konongum* in a Norwegian law fragment and *conungr* in an
+Icelandic history:
+
+```
+$ bin/nabu search --lemma konungr --source menota --limit 2
+urn:nabu:menota:am-1056-ix-4to:2rA.2 [nor]  konungr → (no surface form)
+  skal með konongum eða oðrum
+urn:nabu:menota:am-113-b-fol:1r.16 [isl]  konungr → (no surface form)
+  Harfagra , eſ fyrſtr varþ þeꜱ kynſ einn conungr
+```
+
+East of the mountains the same word runs through the Old Swedish
+rhymed chronicle of Duke Erik:
+
+```
+$ bin/nabu search "konung erik" --source fornsvenska --limit 2
+urn:nabu:fornsvenska:erikskronikan-ur-spegelbergs-bok-codex-holm-d2:3442.1 [sv]
+  [konung] erik ok konung birge
+urn:nabu:fornsvenska:erikskronikan-ur-spegelbergs-bok-codex-holm-d2:4788.1 [sv]
+  [Konung] hakon ok konung Erik
+```
+
+And the shelf reaches forward into Danish literature: the opening line
+of the national song, as Herman Bang quotes it in a novel, from the
+Arkiv for Dansk Litteratur:
+
+```
+$ bin/nabu search "Der er et yndigt Land" --source adl --limit 1
+urn:nabu:adl:bang05val:225.1 [da]
+  [Der] er et yndigt Land,
+```
+
 ## Typing a citation loosely
 
 A citation typed from memory rarely arrives clean. `clarify` resolves
