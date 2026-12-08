@@ -1,0 +1,168 @@
+<?xml version="1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="root">
+  <teiHeader xml:id="id39d45387-4f86-4b5c-a471-58f81725116e">
+    <fileDesc xml:id="id708a556c-5525-4d54-bde7-9b509726650a">
+      <titleStmt xml:id="id8837bb11-bc23-4d86-a171-50e9326b0627">
+        <title xml:id="id4b45e788-464c-426c-b0d8-e7e143e6b10d" level="s">Søren Kierkegaards Skrifter</title>
+        <title xml:id="id6b0fb301-4375-41e9-98e2-8eca57c42d23">Familien Heiberg</title>
+        <title xml:id="id914822a2-c3d0-4851-a190-5a10869a497e" type="short">B70</title>
+        <author xml:id="idfdc69c08-4fbd-40a0-bd2d-0c7b8626e5f0">
+          <name xml:id="id9843607d-bc50-4717-b7bb-08b102d301c8">Søren Kierkegaard</name>
+        </author>
+        <editor xml:id="id19ae8a54-ba28-4f46-b796-950e3aa50bff">
+          <name xml:id="id3acac4a2-c7dd-4572-b69e-ed637bd71c03">Niels Jørgen Cappelørn</name>
+          <name xml:id="idb558ee11-6d28-4284-a827-3b715e34a247">Joakim Garff</name>
+          <name xml:id="idd4c20381-8f45-4a99-b32a-59538225ee3b">Johnny Kondrup</name>
+          <name xml:id="id51e0feb4-a569-423a-848a-a519995e1327">Tonny Aagaard Olesen</name>
+          <name xml:id="id2ebb80e6-0922-492e-9436-32c8cc05443d">Steen Tullberg</name>
+        </editor>
+        <respStmt xml:id="idcf9cc8cc-3ff0-4746-aa2a-1b2c5873008c">
+          <resp xml:id="id2324aabd-dea8-46c2-b2db-f47441b36a3a">etableret af</resp>
+          <name xml:id="id5defbd55-89f8-4e0f-8793-b90c7f26110c">Elise Iuul</name>
+          <name xml:id="idcb2ae132-e768-4c26-9c81-c1ccfecff996">Rasmus Sevelsted</name>
+        </respStmt>
+        <respStmt xml:id="idab6eb41c-42e8-4032-9bb9-34e90ad0d8d8">
+          <resp xml:id="idabbb83d2-9dbf-4fa4-aac2-05613a24c764">elektronisk redigeret af</resp>
+          <name xml:id="idb78841d3-a891-4030-a26a-12666e7b0843">Karsten Kynde</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt xml:id="id965907f4-4e6e-4afb-bea4-ae091902aa92">
+        <authority xml:id="id98247e82-6f28-477b-8838-62ad1e00280a">Søren Kierkegaard Forskningscenteret 2012</authority>
+        <availability xml:id="id627d42a9-6b19-47ef-90b5-923c975a33ef" status="restricted">
+          <p xml:id="id37a643ea-bad6-4413-9f60-09cca7a0dad8">copyright</p>
+        </availability>
+      </publicationStmt>
+      <seriesStmt xml:id="id25ff2abe-76ac-4b54-9c6e-ea94f2ce250c">
+        <title xml:id="SKS">Søren Kierkegaards Skrifter</title>
+        <biblScope xml:id="id6a9d2275-e2bd-4222-9215-c47ab4e8bfef" unit="volume">28</biblScope>
+        <biblScope xml:id="idccc74325-081f-4cac-bd8c-cde88287e9b2" unit="file">http://sks.dk/b70/txt.xml</biblScope>
+      </seriesStmt>
+      <sourceDesc xml:id="idb6f4067f-1401-4015-a252-137104065e24">
+        <listWit xml:id="idd6ed849b-deb4-49c6-b849-08448e7b1dd5">
+          <listWit xml:id="ide55cd9b7-c2b7-460c-8cbf-42af5dbcf470">
+            <head xml:id="id77c65044-5284-412e-9c5e-0fae958ac9f0">Manuskripter</head>
+            <witness xml:id="Ms.">KA, D pk. 2 læg 10 og 12; RA, Johan Ludvig Heibergs arkiv og Johanne Luise Heibergs arkiv</witness>
+            <witness xml:id="R">Renskrift i Kierkegaards hånd</witness>
+            <witness xml:id="K">Kierkegaards kladdemateriale</witness>
+          </listWit>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc xml:id="id28c53c6b-ab3c-4db0-9e09-09c882625558">
+      <correspDesc xml:id="correspDesc70">
+        <correspAction xml:id="idf68f459f-750f-48ea-830d-67febfa65eab" type="sent">
+          <name xml:id="idec016ce6-e91f-4b9a-bc57-f5c3221d0688">Heiberg, J.L.</name>
+          <date xml:id="id4d1f04ea-6359-403b-8114-4ce352bc6cd1" when="18360316"/>
+        </correspAction>
+        <correspAction xml:id="id564ff6c3-5cd9-4da7-b501-c938ec822704" type="received">
+          <name xml:id="id752a201e-7d15-40ab-99ed-4ab1976fe1c1">SK</name>
+        </correspAction>
+        <correspContext xml:id="correspContext1">
+          <p xml:id="id9133c6e1-49f3-47c5-b410-38b0d9462157">
+            <name xml:id="idce2e49ba-4d9e-4cdf-b97d-34b6ca430975">Johan Ludvig Heiberg, Johanne Luise Heiberg og Thomasine Gyllembourg</name>
+          </p>
+        </correspContext>
+      </correspDesc>
+      <correspDesc xml:id="correspDesc77">
+        <correspAction xml:id="id9ed0870f-bcf8-4a94-ba21-abcd5f38b590" type="sent">
+          <name xml:id="idee8b5485-8350-480e-9879-c5d2088ce542">SK</name>
+          <date xml:id="id2f66c2cc-318f-4c9d-b77b-19871e989a75" when="18510800" source="supplied"/>
+        </correspAction>
+        <correspAction xml:id="id382cc2a5-cadd-4872-acea-7ca4f3cd6baa" type="received">
+          <name xml:id="idadae7caf-c8ba-491f-a8bc-296610975a11">Heiberg, J.L.</name>
+        </correspAction>
+        <correspContext xml:id="idd4f0361a-c314-400f-8f0f-bc7ef80e0271" sameAs="#correspContext1">
+          <p xml:id="id16a0b3ae-be8b-4b89-837a-216bec6cbaee"/>
+        </correspContext>
+      </correspDesc>
+    </profileDesc>
+    <encodingDesc xml:id="id564cdcd8-5fc7-4d07-9784-71420ba9f797">
+      <tagsDecl xml:id="idae04da5d-63c8-4db7-a91c-9185d3249fcb">
+        <rendition scheme="css" xml:id="und">text-decoration: underline</rendition>
+        <rendition xml:id="ita" scheme="css">font-style: italic</rendition>
+        <rendition scheme="free" xml:id="lat">Latin hand, in SKS rendered sans-serif</rendition>
+        <rendition xml:id="sup" scheme="css">vertical-align: super; font-size:      80%;</rendition>
+        <rendition xml:id="lineHight1" scheme="css">line-height:150%</rendition>
+        <rendition xml:id="lineHight2" scheme="css">line-height:200%</rendition>
+        <rendition xml:id="komma" selector="rdg" scope="before">content:", "</rendition>
+        <rendition xml:id="size1" scheme="css">font-size: 120%</rendition>
+        <rendition xml:id="til" selector="add" scope="after">content:" tilføjet"</rendition>
+        <rendition xml:id="fs" selector="rdg" scope="before">content:"først skrevet "</rendition>
+        <rendition xml:id="aef" selector="rdg" scope="before">content:"ændret fra "</rendition>
+        <rendition xml:id="sletfor" selector="rdg" scope="before">content:"foran er slettet "</rendition>
+        <rendition xml:id="uvis" selector="rdg" scope="before">content:"&lt; "</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="ind">text-indent: 1em</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="ind2">text-indent: 2em</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="lang">margin-left: 2em</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="xlang">margin-left: 3em</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="x2lang">margin-left: 4em</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="x3lang">margin-left: 5em</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="x6lang">margin-left: 8em</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="cen">text-align:center</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="bag">text-align: right</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="bagind">text-align: right;
+    margin-right: 1em</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="baglang">text-align: right; margin-right: 2em</rendition>
+        <rendition selector="p,l,cell" scheme="css" xml:id="bagxlang">text-align: right; margin-right: 3em</rendition>
+        <rendition xml:id="udspark" selector="table" scheme="css">width:100%</rendition>
+        <rendition selector="cell" scheme="css" xml:id="topkant">border-top:thin solid</rendition>
+      </tagsDecl>
+    </encodingDesc>
+    <revisionDesc xml:id="id7baafc91-3850-4dfd-9612-1fe68f44ae7e">
+      <change xml:id="id7aed4b9a-6f8b-40f9-b108-9530e4fd1d22">Transformed to TEI by style sheet <bibl xml:id="idf2e63ab1-6c49-4d96-af93-b8bfff4e10f0" type="file">kn12tei.xsl</bibl> version <idno xml:id="id6e9b0488-b6f4-468f-987a-0dbd1b6afc71" type="version">1.9</idno> as of <date xml:id="id2fd412dd-ded3-4efe-b018-f42112c0a135">2017-02-21</date> by <name xml:id="id6b6f076d-3660-4d40-825f-04055c6e8cff">Karsten Kynde</name>, <orgName xml:id="idea70a85d-0295-4b24-b3b6-5c76b605f992">Det Kongelige Bibiliotek</orgName>, <placeName xml:id="idf452851e-f605-4792-aac9-4bcff6ac3a09">København</placeName></change>
+      <change xml:id="id4073c14d-004b-4799-940b-718bcf247dc5" when="20130220">Kierkegaard Normalformat vers. 1, <bibl xml:id="id86a67ec6-b353-4abe-95ff-b9b0b083d8d4"><idno xml:id="iddc8dd2b7-c863-444b-b4dc-1cfae0ba0afc" type="version">1.8</idno>, <biblScope xml:id="id7e33a559-06a4-4d37-b0cb-7b31d6d74c5a" unit="file">http://sks.dk/b70/txt.xml</biblScope></bibl></change>
+    </revisionDesc>
+  </teiHeader>
+  <text xml:id="idc5ee0a6c-bb39-4e54-8877-12246f44ef5e" type="ms" subtype="lettersAndDedications">
+    <body xml:id="ide15bddd5-4f3f-4cd7-a8c2-dfcde7bf2862">
+      <div xml:id="id19bb6e1f-79f2-4482-8daf-6f53b765d13f" type="correspondance" corresp="#correspContext1">
+        <head xml:id="ide564a38a-305f-4a09-8bbd-389c446da348" type="topText" n="Heiberg og Th. Gyllembourg"/>
+        <div type="letter" n="70" xml:id="n70" corresp="#correspDesc70">
+          <head xml:id="id97374bd0-9c63-479f-96b4-64563fac2441" type="letterHeader" n="Fra J.L. Heiberg &#xB7; 16. marts 1836 &#xB7; til SK"/>
+          <opener xml:id="id9612bc25-9588-45b5-8844-9445b27f1561">
+</opener>
+          <div xml:id="idc89a45a6-b5df-4191-8bfb-943afd23f5e4" type="mainText">
+            <p xml:id="id9f8d66fa-de5d-45c9-a764-02c1ab3cdfe2" rendition="#ind"><pb xml:id="s1r" n="1r" rend="supplied"/><milestone xml:id="idac81ad3f-0f90-44a0-b475-ff1fac71f831" unit="entry" edRef="#BogA" n="6"/><pb xml:id="ss123" edRef="#SKS" n="123"/><pb xml:id="ss124" edRef="#SKS" n="124"/><pb xml:id="ss125" edRef="#SKS" n="125"/>Hermed 6 Extra-Aftryk af <ref type="commentary" target="kom.xml#b-5002" xml:id="b-5002"><choice xml:id="id605ee1e1-4e54-4c2d-854f-e7d485152e48"><abbr xml:id="ide96c5199-580c-4075-b0cf-17d668a071a2">Fl. Post</abbr><expan xml:id="id6f5636e7-7ff9-435c-a6cc-406cc16794e5">Kjøbenhavns flyvende Post</expan></choice><choice xml:id="id6fe85a13-fe88-4892-976b-3fc70ab57d3e"><abbr xml:id="id0e1ef769-838e-4885-824f-6c25932209d0">N<hi xml:id="idd7b57f7a-c79a-4cc0-8700-ea32fbc74dca" rendition="#sup">o</hi></abbr><expan xml:id="idb3dbcfe5-a101-4ecc-be3c-0ad8250b4e5a">Nummer</expan></choice> 82 &amp; 83</ref>. At Forsinkelsen ikke er min Skyld, veed De formodentlig allerede ved <ref type="commentary" target="kom.xml#b-5004" xml:id="b-5004">Hr. <persName xml:id="id2bb59d0d-ee25-4d8f-9336-ea818ac75e4a" key="Langhoff, Boe S&#xF8;ren">Langhoff</persName></ref>. </p>
+            <p xml:id="idc3a31040-5885-47be-ae7f-e75bea4257ce" rendition="#ind">Tak endnu engang for Afhandlingen! Den har fornøiet mig endnu mere ved den nye Gjennemlæsning. </p>
+          </div>
+          <closer xml:id="idbe4af2f7-f389-4823-ad22-0dbca8c25c4f">
+            <signed xml:id="idaa4eda36-ee23-4ff4-887c-4e5cd21308e7">
+              <table xml:id="id601f8ff7-88b1-4527-892e-4bc474fb1d47" cols="2" rows="1" rendition="#udspark">
+                <row xml:id="id72751ca4-05e3-4b4d-9093-e45226cc2fcf">
+                  <cell xml:id="ide508fc46-eb20-408c-868a-f3ec678d04b1" rendition="#ind"><date xml:id="id70f20134-a4cc-4e7a-b232-ad82c122518c" when="18360316">16 Marts 1836</date>.</cell>
+                  <cell xml:id="id0f9af723-84ec-45b9-ae3a-5e30594bd8c2" rendition="#bagxlang">Ærbødigst</cell>
+                </row>
+              </table>
+              <l xml:id="idc248f689-9273-4a0d-b42d-65cc0d0ff346" rendition="#baglang">
+                <persName xml:id="id3173fc99-1fc9-44d9-bfaf-a3fa8d8c9f71" key="Heiberg, Johan Ludvig">
+                  <ref type="commentary" target="kom.xml#b-5006" xml:id="b-5006">JL Heiberg</ref>
+                </persName>
+              </l>
+            </signed>
+          </closer>
+        </div>
+        <div type="letter" n="77" xml:id="n77" corresp="#correspDesc77">
+          <head xml:id="idad8a5c2e-8aaa-4243-bae3-5b5205fa54db" type="letterHeader" n="Fra SK &#xB7; udateret [aug. 1851] &#xB7; til J.L. Heiberg"/>
+          <opener xml:id="id101b84f8-dc27-4676-8f34-d5179c98b03f">
+            <salute xml:id="id45863e09-a45b-4e97-9350-8a2618766635">
+              <l xml:id="idf5bbd4e3-f91d-451a-87e3-4164b62ce61d" rendition="#lang"><pb xml:id="id3a73de2c-de6d-43aa-bd0f-e27ba75abadb" n="1r" rend="supplied"/><milestone xml:id="ida5247c70-b3ca-4d7a-92a1-214afb1a4612" unit="entry" edRef="#BogA" n="282"/><ref type="commentary" target="kom.xml#b-5059" xml:id="b-5059"><pb xml:id="ss135" edRef="#SKS" n="135"/>Høivelbaarne Hr Etatsraad</ref>!</l>
+            </salute>
+          </opener>
+          <div xml:id="id5e1d543c-7e98-439b-afc1-56dfacb05007" type="mainText">
+            <p xml:id="idaecd7155-ea8d-4cc6-96c3-988b191c1738" rend="decoration">
+              <figure xml:id="idd462cd77-5144-4da5-9d5f-c7da44240a18" type="blank"/>
+            </p>
+            <p xml:id="id43c533c3-4922-4b3f-9f54-e1b17bd7f5ac" rendition="#ind">Tilgiv, at jeg uleiliger <app xml:id="id126848cc-c693-4175-a19d-1713e1d0ea3a"><lem xml:id="id3f18c127-8fc1-442e-a5e3-66499995b327">Dem!</lem><rdg xml:id="id4605c511-c297-4665-9131-e4ace533f220"><del xml:id="ida384d942-1de6-496d-a045-7e841f88f792" instant="unknown" rendition="#uvis">Dem, Hr Etatsraad!</del></rdg></app> Jeg vilde bede Dem <app xml:id="id9563533f-db47-4858-8a37-97c9c145d3e4"><lem xml:id="id624b4e52-d8c2-4e01-9a04-6279356912aa" varSeq="2">have</lem><rdg xml:id="id2ef2610c-bd0d-4a24-8291-896f0a990168" varSeq="1"><del xml:id="id4b8f1dcd-fc64-4035-ba93-c097e4ceca25" instant="unknown" rendition="#sletfor">at</del></rdg></app> den Godhed at <ref type="commentary" target="kom.xml#b-5060" xml:id="b-5060">tilstille</ref> <ref type="commentary" target="kom.xml#b-4202" xml:id="b-4202">Deres Frue</ref> <ref type="commentary" target="kom.xml#b-4203" xml:id="b-4203">medfølgende, for hende bestemte lille Pakke</ref>. </p>
+            <p xml:id="idb9a677b3-7f19-4118-ba27-ac38d603f966" rendition="#ind">Som <ref type="commentary" target="kom.xml#b-5061" xml:id="b-5061">hiint standhaftige Tretal, om hvilket <persName xml:id="id3407b87e-f987-4ebe-b993-221fa97c8355" key="Sokrates">Socrates</persName> taler, hellere vilde finde sig i Alt end at blive et Firtal</ref>: med en saadan <app xml:id="id92702ed1-5081-4624-acef-57736c484bbe"><lem xml:id="id7d0d97c4-f75d-4c1d-8f16-b121f49c650e"><add xml:id="id6d3cda3a-48d9-4afe-be76-69c8cc1b880d">Vedholdenhed</add></lem><rdg xml:id="id7d2cca13-b790-4fbd-b278-1acd5e898b55"><del xml:id="idb2e08afc-5d74-4b16-bfc7-7845c81ba6f8" instant="false" rendition="#aef">Haardnakkethed</del></rdg></app> har jeg, vistnok plagende Dem, holdt fast ved <ref type="commentary" target="kom.xml#b-5063" xml:id="b-5063">min første Beslutning, at De skulde have et Exemplar af Alt hvad der kommer fra mig</ref>. Jeg erkjender <choice xml:id="id0669de32-e548-48f6-a84a-2120145401a3"><abbr xml:id="idbb7af60c-e354-45ae-b6c7-c9b3316ae33f"><ref type="commentary" target="kom.xml#b-5064" xml:id="b-5064">fuldk.</ref></abbr><expan xml:id="idba8ead45-ede3-4180-b1ca-ff9ded6d2455">fuldkommen</expan></choice>, hvor <app xml:id="idaeada354-7125-4b1b-869d-1194a197a394"><lem xml:id="idefa9f6f9-8c18-40cb-b136-2a4a47840a3f"><add xml:id="id73af44e6-f6f4-470d-b1f6-d90091e8048a">sandt</add></lem><rdg xml:id="id5d8e0899-c73e-46ef-8417-d931b61ddd59"><del xml:id="idc8a1586f-ada2-49b1-a03a-4553eeb9a843" instant="false" rendition="#aef">rigtigt</del></rdg></app> det er, hvad <app xml:id="id3c0bf903-a9e8-4ca9-b28c-f23b3aed4c15"><lem xml:id="idd123c394-b78a-4fc5-8074-4b21718d030b">De</lem><rdg xml:id="id4fc2ed8a-d68c-43e2-9f52-6b25e8cf5d54"><del xml:id="id256f5c18-57eb-48a7-a814-80df6b52c22f" instant="true" rendition="#fs">det</del></rdg></app> engang <app xml:id="id4519c007-11a7-4ad0-a7b2-7c4880c3f516"><lem xml:id="ide69abb55-d415-40fe-b563-7b0fa3cbd2c8">i</lem><rdg xml:id="id25dc5e19-e264-4bd3-b483-166907e71d34"><del xml:id="id9b09f110-263a-4780-913f-8ebcc87e5230" instant="true" rendition="#fs">Sam</del></rdg></app> en Samtale yttrede, at jeg overøser Dem med Bøger; jeg erkjender det i den Grad, at jeg forstaaer, at det er Dem, <ref type="commentary" target="kom.xml#b-5066" xml:id="b-5066">Hr <choice xml:id="id40e3c1da-2d5b-4ea0-9a68-3fc6d7545f3f"><abbr xml:id="id5d160492-de9b-453e-bfe2-b75df5bbdd45">E.</abbr><expan xml:id="ida2b3c65c-011b-47d7-9693-f7fee5dfac51">Etatsraad</expan></choice></ref>, der, medens jeg har været <app xml:id="id308c8edc-a53b-45c5-8279-6633b579a007"><lem xml:id="id55ae53cc-d536-4c4f-9ce4-b49cc5222d43"><add xml:id="id55b21039-0a6a-4f8c-bc44-1660e486cf9f">vedholdende</add></lem><rdg xml:id="ide533ff38-1782-44b6-bf48-c895d0f84857"><del xml:id="id4fe7cb33-506d-4454-8be6-154ae484791f" instant="false" rendition="#aef">haardnakket</del></rdg></app> i at følge min Lyst, har viist Standhaftighed eller Taalmodighed <app xml:id="id83660400-c5c6-473a-9143-660180e24121"><lem xml:id="idc14b0f26-0b8b-423b-bf12-13b4c5b0ff44">ved</lem><rdg xml:id="id0a3b02fa-b8d2-434a-88a7-8aec00b54b51"><del xml:id="id9abffe83-cf04-414e-a008-6967857ab518" instant="false" rendition="#aef">ved:</del></rdg></app> at <app xml:id="id13c1a78b-837f-45d6-b42f-6b69649a1c0b"><lem xml:id="id83234132-5fd4-4e29-b605-6b4c3f4fd976"><add xml:id="id0024aad0-e70b-45ca-87b3-0b89e4f8c338">ville</add></lem><rdg xml:id="id2a575af5-5593-442d-984b-ba8e800012b7"><del xml:id="id76664308-5d81-4bf1-9977-e1e9984b9624" instant="false" rendition="#aef">skulle</del></rdg></app> finde <app xml:id="idba20537c-7ca5-4409-bccd-5024af83e613"><lem xml:id="id8cd4603c-0194-402e-a6a5-17136cfdf218"><add xml:id="id8872d745-ab41-4e97-9b0b-1566212138f9">Dem</add></lem><rdg xml:id="idb03644da-222b-41d8-bb2e-2ed5d93e2997"><del xml:id="id9e5fca21-eeb7-4158-bdfd-b648718f2ee7" instant="false" rendition="#aef">sig</del></rdg></app> i, at udholde disse stadige Overøsninger. </p>
+            <p xml:id="id8284f0f8-b762-4585-af50-2e797637f8e5" rendition="#ind">Tillad da, at jeg engang gjør en lille Forandring. De modtager herved <ref type="commentary" target="kom.xml#b-5067" xml:id="b-5067">et Exemplar af en lille Bog</ref>. Men <ref type="commentary" target="kom.xml#b-5068" xml:id="b-5068">samtidigen er en anden udkommet, og Exemplaret af den har jeg tilladt mig at bestemme for Deres Frue</ref>. Det er <ref type="commentary" target="kom.xml#b-5069" xml:id="b-5069">saa vist</ref> ikke <ref type="commentary" target="kom.xml#b-5070" xml:id="b-5070">af Oeconomie</ref>, eller som om jeg var blevet forandret, nei, men <app xml:id="idcbf337e1-3418-4689-971a-75eb9962f6f1"><lem xml:id="id64ab70fa-f6ec-4b3a-9aa0-52dc651b6e70">da</lem><rdg xml:id="idc9b023ee-22d3-4a82-ac76-bf8573fd0a58"><del xml:id="id2948a051-6d1b-454b-85ba-115a0ecba81a" instant="true" rendition="#fs">dog</del></rdg></app> jeg alligevel havde bestemt et Exemplar for Deres Frue, frygtede <app xml:id="ida40281c0-35c8-4347-9805-57c714085526"><lem xml:id="id4f79e297-ee1b-46e8-aab4-42bf6ec55cf6">jeg,</lem><rdg xml:id="ida606a4b1-5ab5-4519-a87b-904b56af77f3"><del xml:id="ide7eda219-fa7f-40bd-8961-3b7be5020a15" instant="unknown" rendition="#uvis">jeg for,</del></rdg></app> at det <app xml:id="id98bc8010-ea3f-47d1-8203-879ddfb1049e"><lem xml:id="id36ef1a2b-6bbb-4c9d-8f51-32422c982990"><add xml:id="id06f7c1a8-1d36-416a-b57e-1a82a7247a8a" instant="false" rendition="#til">da</add></lem></app> skulde blive altfor galt med disse Overøsninger, naar det nu endog blev to Exemplarer. </p>
+          </div>
+          <closer xml:id="id1110d51a-aad4-4686-954f-06e7e7f1097c">
+            <signed xml:id="id187fdf6c-1347-4045-8ebf-5933f4356a9c">
+              <l xml:id="id9f875ebe-c03f-4c55-be6a-ab478aead39b" rendition="#baglang">Deres Ærbødige.</l>
+            </signed>
+          </closer>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

@@ -456,6 +456,9 @@ module Nabu
           #                             summary's reign line; place = the heading's village
           "sillok" => :structured,
           "sjw" => :structured,
+          "sks" => :structured, # a work's first-publication day (the SKS header); journals,
+          #                       notebooks, papers and letters by their own dated entries and
+          #                       letters' envelope — no class (typed dates); no place claim
           "sl-wikisource" => :structured,
           "slavistics-pd" => :structured, # the text's own edition year (a facsimile
           #                                 reprint keeps its first edition's); the imprint

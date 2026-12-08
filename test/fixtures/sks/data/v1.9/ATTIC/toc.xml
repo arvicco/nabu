@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+
+<title></title>
+</head>
+<body>
+<div id="sticky1">
+<p>Udtrukket information fra "Indhold" fra sks.dk og
+tilpasset.<br />
+<span class="wasHidden">Rød tekst eksisterede som skjult
+information eller tooltip.</span> <span class="new">Grøn tekst er
+information tilføjet af Bo K.S.</span><br />
+fra <a href="http://sks.dk/forside/skr.asp?sort=tit" target=
+"_blank">http://sks.dk/forside/skr.asp?sort=tit</a></p>
+<div>SKS-B</div>
+</div>
+<table>
+<tbody>
+<tr>
+<th>Bind</th>
+<th>side</th>
+<th>Kort titel</th> <!-- abbreviation in uppercase -->
+<th>Intern</th>
+<th>DA titel</th>
+<th>EN titel</th>
+<th>Pseudonym</th>
+<th>Dato</th>
+<th>ISO-dato</th> <!-- date  position() = 9 -->
+<th>til-Dato</th>
+<th>ISO-til-Dato</th> <!-- position() = 11 -->
+</tr>
+<tr>
+<td>14</td>
+<td>183</td>
+<td>AF</td>
+<td>AF</td>
+<td>I Anledning af et anonymt Forslag til mig i dette Blads Nr.
+79</td>
+<td>On the Occation of an Anonymous Proposal to Me in No. 79 of
+This Newspaper</td>
+<td><span>~071</span></td>
+<td>7 apr 1855</td>
+<td>1855-04-07</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>26</td>
+<td>407</td>
+<td>NB36</td>
+<td>NB36</td>
+<td>Journalen NB36</td>
+<td>Journal NB36</td>
+<td><span>~156</span></td>
+<td>13 dec 1854</td>
+<td>1854-12-13</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
