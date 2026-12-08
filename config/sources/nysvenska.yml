@@ -1,4 +1,4 @@
-nysvenska:   # 02-sources row 483
+nysvenska:   # 02-sources row 485
   adapter: Nabu::Adapters::Nysvenska
   adopted: "2026-12-08"
   # germanic: Swedish from the Reformation to the late 18th century — the

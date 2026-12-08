@@ -1,5 +1,5 @@
 sources:
-  nysvenska:   # 02-sources row 483
+  nysvenska:   # 02-sources row 485
     # kind machine-postured — kind_map.yml metadata part (the corpus id is the label).
     lect: {posture: dates, note: "sv on every text; every text is dated, so the registry bands
         stage each one by its own dating — sv:early [1526, 1732] for the Vasa Bible books, the

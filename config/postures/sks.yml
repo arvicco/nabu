@@ -1,5 +1,5 @@
 sources:
-  sks:   # 02-sources row 483
+  sks:   # 02-sources row 484
     # kind machine-postured — kind_map.yml metadata sks_group (the edition's
     # directory ids: work / journal / notebook / papers / letters / dedications).
     lect: {posture: identity, note: "da, the modern bare anchor: Kierkegaard's Danish of 1829–1855,

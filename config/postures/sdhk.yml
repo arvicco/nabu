@@ -1,5 +1,5 @@
 sources:
-  sdhk:   # 02-sources row 484
+  sdhk:   # 02-sources row 486
     # kind machine-postured — kind_map.yml source_kind legal.
     # lect machine-postured — config/lect_overrides.yml holds the German part at
     # West Germanic (gmw); the lat/sv/no parts stage by date-band inference over

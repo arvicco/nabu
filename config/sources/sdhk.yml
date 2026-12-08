@@ -1,4 +1,4 @@
-sdhk:   # 02-sources row 484
+sdhk:   # 02-sources row 486
   adapter: Nabu::Adapters::Sdhk
   adopted: "2026-12-08"
   # germanic: the Swedish, German and Norwegian charters; romance: the Latin

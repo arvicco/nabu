@@ -1,0 +1,49 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Files of the MeMo corpus v1.1 Hugging Face dataset at the pinned revision
+# 7205897f1f3ee65e296072f3e96d49488e54e8ce, raw-GET from its resolve URLs.
+# Every text file is a trim (whole pages, trailing spaces dropped), so
+# adapter_test stays null.
+source: memo
+adapter_test:
+retrieved: '2026-12-08'
+files:
+- path: texts/1887_NielsenC_Rejsen.txt
+  url: https://huggingface.co/datasets/MiMe-MeMo/Corpus-v1.1/resolve/7205897f1f3ee65e296072f3e96d49488e54e8ce/texts/1887_NielsenC_Rejsen.txt
+  whole: false
+  trim: pages 1 and 14 of 14 kept, the line-final spaces dropped
+- path: texts/1890_Drachmann_Forskrevet_1.txt
+  url: https://huggingface.co/datasets/MiMe-MeMo/Corpus-v1.1/resolve/7205897f1f3ee65e296072f3e96d49488e54e8ce/texts/1890_Drachmann_Forskrevet_1.txt
+  whole: false
+  trim: pages 1, 74-75, 211-212 of 574 kept with their original breaks (three and four newlines), the
+    line-final spaces dropped
+- path: texts/1890_Drachmann_Forskrevet_2.txt
+  url: https://huggingface.co/datasets/MiMe-MeMo/Corpus-v1.1/resolve/7205897f1f3ee65e296072f3e96d49488e54e8ce/texts/1890_Drachmann_Forskrevet_2.txt
+  whole: false
+  trim: page 1 of 310 kept, the line-final spaces dropped
+- path: texts/1895_LieJ_NaarSolGaarNed.txt
+  url: https://huggingface.co/datasets/MiMe-MeMo/Corpus-v1.1/resolve/7205897f1f3ee65e296072f3e96d49488e54e8ce/texts/1895_LieJ_NaarSolGaarNed.txt
+  whole: false
+  trim: the first ten and the last two page segments kept; line-final spaces dropped and the BOM-only
+    lines written empty (U+FEFF opening a page with text kept)
+- path: normalized/1887_NielsenC_Rejsen.txt
+  url: https://huggingface.co/datasets/MiMe-MeMo/Corpus-v1.1/resolve/7205897f1f3ee65e296072f3e96d49488e54e8ce/normalized/1887_NielsenC_Rejsen.txt
+  whole: false
+  trim: the rejected-grain specimen; page 1 of 14 kept, the line-final spaces dropped
+- path: memo_all.vrt
+  url: https://huggingface.co/datasets/MiMe-MeMo/Corpus-v1.1/resolve/7205897f1f3ee65e296072f3e96d49488e54e8ce/memo_all.vrt
+  whole: false
+  trim: the rejected-grain specimen; the first 15 lines of the 2.5 GB file, verbatim
+- path: MeMo-corpus-metadata-v1.1-2023-06-20.csv
+  url: https://huggingface.co/datasets/MiMe-MeMo/Corpus-v1.1/resolve/7205897f1f3ee65e296072f3e96d49488e54e8ce/MeMo-corpus-metadata-v1.1-2023-06-20.csv
+  whole: false
+  trim: the header and 6 of 915 rows, byte-identical lines
+- path: dataset-card.md
+  url: https://huggingface.co/datasets/MiMe-MeMo/Corpus-v1.1/resolve/7205897f1f3ee65e296072f3e96d49488e54e8ce/README.md
+  whole: false
+  trim: the card's first 12 lines (YAML header, title, byline, opening paragraphs)
+- path: hf-tree.json
+  refetchable: false
+  reason: the adapter's own pinned-listing sidecar, assembled by fetch from three tree-API answers and cut
+    to the fixture's files; entries verbatim from the API

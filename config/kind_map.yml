@@ -1884,6 +1884,17 @@ sources:
       "papers": "the loose papers of SKS 27: excerpts, drafts, sermons, notes — a manuscript group, no
         one genre (48)"
   rsti:               # census 2026-11-16 (canonical, every record through the adapter): 184 of
+  memo:               # census 2026-12-08: the 858 texts/ volumes, whole-corpus dry parse
+    # The corpus IS a corpus of novels — the card: "The corpus consists of
+    # novels, i.e. long works of narrative fiction", every original novel
+    # by a Danish or Norwegian author published in Denmark 1870–99 (no
+    # reprints, translations or serials). The catalogue's only genre-ish
+    # column is the project's tentative historical-novel flag (y 65 / n 310
+    # / blank 482), a sub-class the house taxonomy does not split; it rides
+    # as metadata "historical". A whole-source declaration (the eltec-srp
+    # shape), the parse-time mapping call.
+    source_kind: literary/narrative/novel
+  rsti:             # census 2026-11-16 (canonical, every record through the adapter): 184 of
     #                    the inventory's docs carry the text item's OCHRE "Genre" property — the
     #                    editions and shells; the inventory-only records (unpublished, no-text)
     #                    carry none and stay kind-less, never guessed. A closed eight-value list.
