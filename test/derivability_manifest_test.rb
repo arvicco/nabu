@@ -32,7 +32,8 @@ class DerivabilityManifestTest < Minitest::Test
         passage_entities passage_entity_names passage_facets passages person_index person_index_names
         person_index_texts
         place_crosswalk place_index
-        place_index_names provenance sign_concordances source_aggregates source_records source_stats
+        place_index_names provenance same_sentence_links sign_concordances source_aggregates source_records
+        source_stats
         source_stats_languages sources urn_notes
       ]
     },

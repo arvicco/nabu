@@ -1,0 +1,18 @@
+# config/same_sentence.yml — the source precedence of the same-sentence
+# link (Store::SameSentenceLinks; docs/architecture.md, the
+# same_sentence_links table).
+#
+# The same hand-annotated sentence can be held in more than one source: a
+# collector corpus takes over older treebanks, and a treebank is
+# republished inside a collection. Every source keeps and shows its own
+# copy; library-wide gold totals and the published gold-lemma frequency
+# tables count a linked sentence ONCE, under its PRIMARY copy — the copy
+# of the highest-ranked source below. Origin treebanks rank above their
+# republications, republications above collectors. Sources not listed
+# rank below every listed one, in slug order.
+precedence:
+  - proiel   # the PROIEL treebank (Greek, Latin, Gothic, Old Church Slavonic, Classical Armenian)
+  - torot    # the Tromsø Old Russian and OCS Treebank (PROIEL's sister project)
+  - llct1    # the Late Latin Charter Treebank
+  - ud       # Universal Dependencies — its PROIEL, TOROT and LLCT treebanks are conversions of the above
+  - glaux    # GLAUx — absorbed the AGDT, Gorman, Pedalion, PROIEL and Harrington trees
