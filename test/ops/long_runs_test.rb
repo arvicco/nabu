@@ -327,6 +327,36 @@ class LongRunsTest < Minitest::Test
     assert_empty cards.all, "no card is written for a refused start"
   end
 
+  # `rake trickle:start[SLUG]` IS `nabu runs start crawl SLUG`: the same
+  # Control#start! — scope check, starter rule, the crawl's checks — so no
+  # crawl starts off the carded path. Shown over the real registry with a
+  # refusal that spawns nothing: the loop, holding no approval, is refused
+  # by the starter rule before the crawl's own checks are asked (one
+  # subprocess; a throwaway canonical/ and local/).
+  def test_the_rake_start_is_the_runs_start
+    require "open3"
+    require "yaml"
+    project = File.expand_path("../..", __dir__)
+    sources = File.join(project, "config", "sources")
+    slug = Nabu::SourceRegistry.load(sources).each_source.find do |entry|
+      entry.adapter_class.method_defined?(:paced_crawls) && Nabu::PacedCrawl.suspension(entry.adapter_class)
+    rescue Nabu::ValidationError
+      false
+    end&.slug
+    refute_nil slug, "the real registry declares a suspended paced crawl"
+    config = File.join(@tmp, "nabu.yml")
+    File.write(config, YAML.dump("paths" => { "canonical" => @config.canonical_dir, "db" => File.join(@tmp, "db"),
+                                              "local" => @config.local_dir, "sources" => sources }))
+
+    _out, err, status = Open3.capture3({ "NABU_CONFIG" => config, "NABU_RUN_BY" => "loop" }, RbConfig.ruby, "-S",
+                                       "rake", "-f", File.join(project, "Rakefile"), "trickle:start[#{slug}]",
+                                       chdir: project)
+
+    refute status.success?
+    assert_match(/trickle:start refused — #{L::OWNER_ONLY}; the loop starts one only under the owner's written/, err)
+    refute_path_exists File.join(@config.local_dir, "trickle"), "nothing was spawned"
+  end
+
   # -- the load child's body ---------------------------------------------------
 
   class Recorded

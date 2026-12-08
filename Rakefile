@@ -1671,8 +1671,9 @@ end
 #
 # start and stop are thin aliases of the long-run control surface's crawl
 # kind (Nabu::Ops::LongRuns — `bin/nabu runs start crawl SLUG` / `runs stop
-# ID`): the same runner, checks, files and messages. They keep the owner's
-# rake path as it was: no starter rule is asked here.
+# ID`): the same runner, checks, files and messages. start IS that start
+# (Control#start!: the scope, the starter rule, the crawl's own checks, the
+# run card), so no crawl runs off the carded path.
 namespace :trickle do
   trickle_setup = lambda do |args, task|
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
@@ -1691,9 +1692,8 @@ namespace :trickle do
 
   desc "Detach a standing paced crawl of SOURCE at its declared pace (trickle:start[slug])"
   task :start, %i[slug] do |_t, args|
-    slug, registry, control = trickle_setup.call(args, "start")
-    entry = registry[slug] or abort "unknown source: #{slug}"
-    control.start_crawl(entry)
+    slug, _registry, control = trickle_setup.call(args, "start")
+    control.start!(kind: "crawl", scope: slug)
   rescue Nabu::Ops::LongRuns::Refused => e
     abort "trickle:start refused — #{e.message}"
   end

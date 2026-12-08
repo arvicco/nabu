@@ -230,7 +230,8 @@ before run cards)`), and `trickle:status` / `trickle:stop` read and stop
 it exactly as before; it gets a card from its next start.
 
 The same runner starts as `bin/nabu runs start crawl wellcome` (and stops
-as `bin/nabu runs stop <card id>`); the rake tasks are thin aliases of it.
+as `bin/nabu runs stop <card id>`); the rake tasks are thin aliases of it
+— `trickle:start` is that very start, starter rule and run card included.
 
 ## Loading what it fetched
 

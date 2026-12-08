@@ -3322,8 +3322,9 @@ source itself when nothing else writes (`LongRuns::CrawlFollowUp`, §20);
 otherwise the card stays queued with the reason on it.
 `trickle:start` and `trickle:stop` are thin aliases of the long-run control
 surface's crawl kind (`Nabu::Ops::LongRuns`, `nabu runs start crawl SLUG`,
-§20): the same checks, files and messages, and the rake path asks no
-starter rule. The detach itself is `Nabu::Ops::DetachedSpawn`, the one
+§20): `trickle:start` IS that start (`Control#start!` — the scope, the
+starter rule, the crawl's own checks, the run card), so no crawl runs
+off the carded path. The detach itself is `Nabu::Ops::DetachedSpawn`, the one
 spawn every long run uses. The on-disk state under `local/trickle/` keeps
 its names and formats, so a runner started by older code (one with no run
 card) is still read by the roster, stopped by `trickle:stop` and
@@ -3500,8 +3501,9 @@ nothing else writes: any live run that is not fetch-only (a sync, a load,
 an index writer, a side-store writer, a rebuild, or a kind the table does
 not know) holds it back, as does any refusal of the overlap table; the card
 then stays queued with the reason on it (`note`, a `HELD` line in the
-trickle log), startable by id as before. A crawl that was not approved (the
-rake alias run with `NABU_RUN_BY=loop`) only queues, as before. The load
+trickle log), startable by id as before. A crawl that was not approved
+only queues (no start path admits one now: the rake alias asks the same
+starter rule as `runs start`). The load
 needs no approval of its own and is not charged to the crawl's: the ruling
 grants it.
 
