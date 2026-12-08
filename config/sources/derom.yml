@@ -17,7 +17,10 @@ derom:   # P56-4, 02-sources row 146
   # reconstruction of Proto-Romance, from the openly downloadable Ortolang
   # workspace `derom` (ortolang.fr/market/corpora/derom → the
   # repository.ortolang.fr content API, `latest` root — snapshot 4, market
-  # tag v1, published 2025-07-24). CENSUS (2026-08-02, 21 bounded probes):
+  # tag v1, published 2025-07-24; RE-SYNCED 2026-12-08 from snapshot 5,
+  # tag v2, published 2026-12-03: 17 further placeholder stubs, no new
+  # article — still 233 entries; licence re-read, CC BY-NC-SA 4.0,
+  # unchanged). CENSUS (2026-08-02, 21 bounded probes):
   # FIVE open collections — DÉRom 1/2/3 full articles (110+40+38), 45
   # renvoi stubs (Mertens 2021 -ura derivatives: gloss + PDF link), 280
   # "potiches en attente" placeholders (<NonRedige/> — parser-skipped);
