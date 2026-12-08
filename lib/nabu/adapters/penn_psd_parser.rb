@@ -148,6 +148,18 @@ module Nabu
     #     ordinal; each is RECORDED on the document metadata as
     #     "unidentified_trees" ([{sequence, after: <the preceding ID>,
     #     text}]), never dropped silently and never given an invented ID.
+    # - :farpahc (the Faroese Parsed Historical Corpus 0.1, IcePaHC's
+    #   sister treebank — censused over all three files,
+    #   test/fixtures/farpahc/README.md): everything :icepahc does (the
+    #   header comment, the case suffix, "$" splits, <dash/> markup, the
+    #   "FILE,.N" tail), with two real differences in the bytes:
+    #   - word atoms carry NO lemma (no word atom in the release holds a
+    #     hyphen); only punctuation keeps the fused ".-." shape, split as
+    #     :icepahc splits it;
+    #   - LB is a word-class tag — the verb blíva "become" (LB, LBDI, LBPI
+    #     …; the release's own tagged view lists "blíva LB") — so (LB …)
+    #     is a real token on the surface, never a verse-line break;
+    #   - no ID-less block is censused: one raises (the :helipad rule).
     # - :ipchg (the Indiana Parsed Corpus of Historical High German —
     #   censused over all 146 current files, test/fixtures/ipchg/README.md):
     #   - atoms are "form=lemma", split on the LAST "=" that has text on
@@ -208,14 +220,16 @@ module Nabu
       # punctuation forms censused in HeliPaD; opening quotes would need a
       # family extension, noted rather than guessed).
       NO_SPACE_BEFORE = /\A[,.;:!?]+\z/
-      CONVENTIONS = %i[helipad ppche icepahc ipchg pceec].freeze
+      CONVENTIONS = %i[helipad ppche icepahc farpahc ipchg pceec].freeze
       # Profiles that skip ID-less CODE-only marker blocks.
       MARKER_PROFILES = %i[ppche ipchg pceec].freeze
       # Profiles whose urn tail is the ID after its first comma.
-      COMMA_TAIL_PROFILES = %i[ppche icepahc ipchg pceec].freeze
-      # The CorpusSearch header comment opening every IcePaHC file.
+      COMMA_TAIL_PROFILES = %i[ppche icepahc farpahc ipchg pceec].freeze
+      # The CorpusSearch header comment opening every IcePaHC/FarPaHC file.
       HEADER_COMMENT = %r{\A\s*/\*.*?\*/}m
-      private_constant :EMPTY_CATEGORY, :NO_SPACE_BEFORE, :HEADER_COMMENT, :MARKER_PROFILES, :COMMA_TAIL_PROFILES
+      HEADER_PROFILES = %i[icepahc farpahc].freeze
+      private_constant :EMPTY_CATEGORY, :NO_SPACE_BEFORE, :HEADER_COMMENT, :MARKER_PROFILES, :COMMA_TAIL_PROFILES,
+                       :HEADER_PROFILES
 
       # Same signature family as EpidocParser/ConlluParser/ProielParser#parse.
       def parse(source, urn:, language:, title: nil, canonical_path: nil, id_prefix: nil,
@@ -250,7 +264,7 @@ module Nabu
       # NFC once, here, at the adapter boundary.
       def read_blocks(source, path)
         content = source.is_a?(String) ? File.read(source, encoding: Encoding::UTF_8) : source.read
-        content = content.sub(HEADER_COMMENT, "") if @conventions == :icepahc
+        content = content.sub(HEADER_COMMENT, "") if HEADER_PROFILES.include?(@conventions)
         PsdReader.new(Normalize.nfc(content), path).blocks
       end
 
@@ -414,7 +428,10 @@ module Nabu
           @path = path
           @ordinal = ordinal
           @ppche = conventions == :ppche
-          @icepahc = conventions == :icepahc
+          # :farpahc reads its leaves by the :icepahc rules; only the LB
+          # line-break reading is IcePaHC's alone (class notes).
+          @icepahc = %i[icepahc farpahc].include?(conventions)
+          @line_breaks = conventions == :icepahc
           @ipchg = conventions == :ipchg
           @pceec = conventions == :pceec
           @require_id = require_id
@@ -475,7 +492,7 @@ module Nabu
         def add_leaf(label, atom)
           if label == "CODE" || (@ipchg && label == "META")
             @tokens << { "code" => atom[/\A<(.*)>\z/, 1] || atom }
-          elsif @icepahc && label == "LB"
+          elsif @line_breaks && label == "LB"
             @tokens << { "code" => "LB" }
           elsif atom.match?(EMPTY_CATEGORY)
             @tokens << { "tag" => label, "empty" => atom }

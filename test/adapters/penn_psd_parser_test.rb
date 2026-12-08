@@ -376,6 +376,45 @@ class PennPsdParserTest < Minitest::Test
     refute icepahc(GRAMMAR).metadata.key?("unidentified_trees"), "nothing to record → no key"
   end
 
+  # --- the FarPaHC conventions profile (the farpahc fixture, version 0.1) -----
+  #
+  # The IcePaHC scheme (header comment, case-suffixed tags, "$" splits,
+  # <dash/> markup, the "FILE,.N" tail) with two real differences: word
+  # atoms carry no lemma (only punctuation keeps its fused ".-." shape),
+  # and LB is a verb tag (blíva, "become"), never a verse-line break.
+
+  FARPAHC_PSD = File.join(Nabu::TestSupport.fixtures("farpahc"), "farpahc-v0.1", "psd")
+  MATTHEW = File.join(FARPAHC_PSD, "1823.ntmatt.rel-bib.psd")
+
+  def farpahc(path, **)
+    parser.parse(path, urn: "urn:nabu:farpahc:x", language: "fao", conventions: :farpahc, **)
+  end
+
+  def test_farpahc_lb_is_the_verb_bliva_and_stays_on_the_surface
+    passage = farpahc(MATTHEW).find { |p| p.urn.end_with?(":568") }
+    assert_equal "men tann, ið verður trúfastur til endan, hann skal blíva sáligur.", passage.text
+    assert_includes passage.annotations.fetch("tokens"), { "form" => "blíva", "pos" => "LB" }
+    refute_includes icepahc(MATTHEW).find { |p| p.urn.end_with?(":568") }.text, "blíva",
+                    "the :icepahc profile reads (LB …) as a line break and would drop the verb"
+  end
+
+  def test_farpahc_words_carry_no_lemma_and_punctuation_keeps_its_fused_shape
+    tokens = farpahc(MATTHEW).find { |p| p.urn.end_with?(":4") }.annotations.fetch("tokens")
+    assert_equal [{ "code" => "VS:I_2M" }, { "form" => "Abraham", "pos" => "NPR", "morph" => "N" },
+                  { "form" => "átti", "pos" => "VBDI" }, { "form" => "Isák", "pos" => "NPR", "morph" => "A" },
+                  { "form" => ";", "lemma" => ";", "pos" => "." }], tokens
+  end
+
+  def test_farpahc_shares_the_icepahc_header_split_and_entity_rules
+    matthew = farpahc(MATTHEW)
+    assert_equal "urn:nabu:farpahc:x:1", matthew.first.urn
+    assert_equal "Evangelium Sankta Mathæussa.", matthew.first.text
+    assert_equal "Men táið Jesus var borin í Heim í Bethlehem í Judea, á Dögum Herodissa Kongar, sí, tá komu " \
+                 "vísir Menn úr Eysturlandi til Jerusalem,",
+                 matthew.find { |p| p.urn.end_with?(":59") }.text
+    assert_includes matthew.find { |p| p.urn.end_with?(":111") }.text, "Kamelu-Hári"
+  end
+
   # --- the IPCHG conventions profile (the ipchg fixture) ----------------------
   #
   # Header blocks of CODE leaves open every file; atoms are "form=lemma"

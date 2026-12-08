@@ -246,6 +246,8 @@ module Nabu
           "extrabiblical" => :work_era, # each ETCBC book's attributed era (config/work_eras.yml,
           #                               keyed on metadata "book"); place = the find-site hash
           #                               (ancient name + Pleiades id) the adapter's table carries
+          "farpahc" => :structured, # the file-name year, the corpus's own dating of each translation
+          #                           (one-year envelope; the info record's Date rides date_record)
           "first1k-greek" => :edition_year_text,
           "formulae-open" => :structured, # P164: the charter edition's dateline <date> children
           #                                 (when / notBefore-notAfter envelope; class-less — the
