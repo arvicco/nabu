@@ -256,6 +256,95 @@ class RunRosterTest < Minitest::Test
     assert_match(/held unknown, remaining unknown/, R.render(roster(registry(["stopped", StoppedAdapter])).rows))
   end
 
+  # -- the unloaded backlog ------------------------------------------------------
+
+  # The run ledger with one landed load of +slug+ begun at +started+.
+  def ledger_reader(slug, started)
+    path = File.join(@root, "history.sqlite3")
+    ledger = Nabu::Store::Ledger.open!(path)
+    if started
+      ledger[:runs].insert(source_slug: slug, kind: "sync", started_at: started.getlocal,
+                           loaded_at: (started + 60).getlocal, finished_at: (started + 60).getlocal,
+                           status: "succeeded")
+    end
+    ledger.disconnect
+    -> { Nabu::Store.connect(path, readonly: true) }
+  end
+
+  def backlog_roster(reg, ledger)
+    R.new(registry: reg, canonical_dir: @canonical, local_dir: @local, alive: @alive, ledger: ledger)
+  end
+
+  STOPPED_LOG = "2026-12-01T09:00:00Z SLICE stopped/stopped #1 [yield]: +2 held, held 10, remaining 8 (2 asked)\n" \
+                "2026-12-01T10:00:00Z SUMMARY stopped: 2 slice(s), +4 held, held 12, remaining 6, 1h — " \
+                "#{STOP_REASON}\n".freeze
+
+  # Held against held: what the source held when its last load began
+  # (the log's newest count before it) against what it holds now.
+  def test_the_backlog_is_what_was_fetched_since_the_last_load_began_with_the_load_command
+    trickle("stopped", log: STOPPED_LOG)
+    last_slice("stopped", "stopped", at: "2026-12-01T10:00:00Z", held: [10, 12])
+    reg = registry(["stopped", StoppedAdapter])
+    roster = backlog_roster(reg, ledger_reader("stopped", Time.utc(2026, 12, 1, 9, 30)))
+    stopped = roster.row("stopped")
+
+    assert_equal [2, true], [stopped.unloaded.unloaded, stopped.unloaded.exact]
+    assert_equal "bin/nabu runs start load stopped", stopped.load_command
+    lines = R.render(roster.rows).lines(chomp: true)
+    assert_match(/\A  stopped +stopped +held 12, remaining 6 · unloaded 2 +approval: none\z/, lines[1])
+    assert_match(%r{\A      start: bin/nabu runs start crawl stopped · load: bin/nabu runs start load stopped · stop},
+                 lines[2])
+    json = stopped.to_json_h
+    assert_equal [2, true, "2026-12-01T09:30:00Z", "bin/nabu runs start load stopped"],
+                 json.values_at("unloaded", "unloaded_exact", "last_load_at", "load_command")
+    assert_match(/^unloaded: +unloaded 2 since the last load \(begun 2026-12-01T09:30:00Z\)$/, R.detail(stopped))
+    refute_path_exists File.join(@local, "trickle", "stopped.held.json"), "the roster writes nothing"
+  end
+
+  def test_a_source_loaded_after_its_last_fetch_reads_all_loaded_and_hints_no_load
+    trickle("stopped", log: STOPPED_LOG)
+    last_slice("stopped", "stopped", at: "2026-12-01T10:00:00Z", held: [10, 12])
+    roster = backlog_roster(registry(["stopped", StoppedAdapter]),
+                            ledger_reader("stopped", Time.utc(2026, 12, 1, 11)))
+    stopped = roster.row("stopped")
+    assert_equal 0, stopped.unloaded.unloaded
+    assert_nil stopped.load_command
+    assert_match(/held 12, remaining 6 · all loaded /, R.render(roster.rows))
+  end
+
+  # A complete crawl owes its load all the same; a running one loads
+  # itself (no hint); without a mark before the load the number is an
+  # upper bound, marked as one.
+  def test_the_load_hint_stands_beside_no_start_but_never_beside_a_running_crawl
+    last_slice("complete", "complete", at: "2026-12-03T10:00:00Z", classification: "cone_exhausted",
+                                       held: [20, 20], remaining: [0, 0])
+    trickle("running", pid: LIVE_PID, log: "2026-12-06T09:00:00Z START running/running (pid 4242): held 10, " \
+                                           "remaining 8 — delay 1s/request, slice 5\n")
+    last_slice("running", "running", at: "2026-12-06T09:30:00Z", held: [10, 12])
+    reg = registry(["complete", CompleteAdapter], ["running", RunningAdapter])
+    roster = backlog_roster(reg, ledger_reader("other", Time.utc(2026, 12, 7)))
+
+    complete = roster.row("complete")
+    assert_equal [20, true], [complete.unloaded.unloaded, complete.unloaded.exact], "never loaded: all it holds"
+    assert_match(%r{\A      no start: the crawl ledger .* · load: bin/nabu runs start load complete},
+                 R.render(roster.rows).lines(chomp: true).find { |text| text.include?("no start: the crawl") })
+    running = roster.row("running")
+    assert_equal 12, running.unloaded.unloaded
+    assert_nil running.load_command, "a running crawl loads itself"
+
+    roster = backlog_roster(reg, ledger_reader("complete", Time.utc(2026, 12, 2)))
+    assert_equal [20, false], roster.row("complete").unloaded.to_h.values_at(:unloaded, :exact)
+    assert_match(/held 20, remaining 0 · unloaded ≤20/, R.render(roster.rows))
+  end
+
+  def test_without_a_run_ledger_reader_the_backlog_is_unmeasured
+    trickle("stopped", log: STOPPED_LOG)
+    last_slice("stopped", "stopped", at: "2026-12-01T10:00:00Z", held: [10, 12])
+    stopped = row(registry(["stopped", StoppedAdapter]), "stopped")
+    assert_nil stopped.unloaded
+    assert_nil stopped.load_command
+  end
+
   # -- approvals ----------------------------------------------------------------
 
   def test_an_approval_in_force_is_named_and_an_absent_one_says_none
@@ -315,7 +404,7 @@ class RunRosterTest < Minitest::Test
     seed_all
     rows = roster(full_registry).rows.map(&:to_json_h)
     keys = %w[slug state pid reason held remaining counts_from lanes last_event last_event_at approval run_card log
-              start_command stop_command no_start]
+              start_command stop_command no_start unloaded unloaded_exact last_load_at load_command]
     rows.each { |hash| assert_equal keys, hash.keys }
     complete = rows.find { |hash| hash["slug"] == "complete" }
     assert_equal [{ "name" => "complete", "last_slice_at" => "2026-12-03T10:00:00Z",

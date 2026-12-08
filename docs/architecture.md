@@ -3241,6 +3241,9 @@ runbook `docs/manual/trickle-runner.md`). A rail slice is a phase's capped
 allotment; a source whose cone is days of requests at its committed pace
 (wellcome: ~30k bnumbers at one request per 30 s) also gets an owner-fired
 STANDING crawl that runs outside phase work. `trickle:start[SLUG]` refuses a
+source its adapter declares suspended (a `Schedule`'s `suspended:` — the
+declaration the roster reads, through the same `PacedCrawl.suspension`,
+refused in the roster's own words with the declared reason; no override), a
 source without paced lanes or with a lane declaring no positive delay, a
 second trickle of the same source (a live pidfile), and a source whose
 `FetchLock` a sync or rail step holds; otherwise it spawns a fresh ruby that
@@ -3289,20 +3292,60 @@ named by its exception class, never shown as the event) and the newest
 ledgered slice. Each row names whether a written crawl approval stands
 (§20) and the command to act: `bin/nabu runs start crawl SLUG`, `bin/nabu
 runs stop ID` while live (the rake stop for a card-less runner), or why no
-start applies (complete, suspended). The runner only
+start applies (complete, suspended). Beside held/remaining each row shows
+the source's unloaded backlog (below: `unloaded N`, `unloaded ≤N` for an
+upper bound, or `all loaded`), measured from the log's held counts and
+the lanes' last slices against the run ledger's last load — still no
+scan — and, when it is positive and no crawl runs, the load to start
+(`bin/nabu runs start load SLUG`; JSON `unloaded`, `unloaded_exact`,
+`last_load_at`, `load_command`). The runner only
 crawls: it never loads, never syncs, never touches db/; the loop reads the
 log and the crawl ledger and controls nothing in it. A crawl that ends —
-however it ends — having added payloads writes a QUEUED `load` run card for
-its source (§20; one per source, a standing one reused) and logs a
-`QUEUED` line naming it before STOP/SUMMARY. After the runner is done and
+however it ends, whatever this run added — measures its source's UNLOADED
+BACKLOG (`Nabu::Ops::LoadBacklog`) and logs it as a `BACKLOG` line: the
+payloads held now minus the payloads held when the source's last load
+BEGAN, held against held, so it never compares payloads with documents
+(a page-, zip- or shard-grain source counts another unit in the
+catalog). The held history is read from what the box already keeps —
+the trickle log's stamped START / BEAT / SLICE lines (summed over the
+lanes) and SUMMARY totals, the crawl ledger's last slices, and the run's
+own marks as it goes; the last load is the newest run-ledger row of the
+source whose load landed (`loaded_at` set, not failed or aborted — a
+sync, a rebuild replay, a crawl's own load), by its start time, so what
+was fetched while it ran counts as unloaded. When no held count is
+recorded from before that load the measure is an upper bound (everything
+held), said so — it errs toward one load too many, never toward fetched
+text left unloaded; a source never loaded owes all it holds. (Limits: a
+fetch-only sync stamps `loaded_at` too and reads as a load; a
+multi-lane source's marks under-count until every lane has logged —
+again toward loading.) A positive backlog writes a QUEUED `load` run
+card for its source (§20; one per source, a standing one reused) and
+logs a `QUEUED` line naming it before STOP/SUMMARY; without a readable
+run ledger the run's own `+N held` decides, as before. A LONG crawl also
+loads while it runs: between slices, when the lane's declared periodic
+load is due (`PacedCrawl::LoadRule`, the `Schedule`'s `periodic_load:`;
+nil = load at the end only), it queues the load, logs `LOAD-PAUSE`, runs
+the load in its own process exactly as the end's follow-up does (the
+same approval rule and writer check; the `FetchLock` stays held, so no
+second fetcher can start, and the crawl fetches nothing meanwhile, its
+card still beating), then logs `RESUME` and crawls on; a stop asked
+during the load takes effect after it. Due = the backlog at least
+max(`min_payloads`, `share` × the held count the last load read) and
+at least `min_interval` since that load began and since the run's last
+try. The default (`DEFAULT_PERIODIC_LOAD`: 500, a quarter, six hours)
+reflects that a load re-parses the whole source: the share keeps the
+summed re-parse work of all loads within a constant factor of one
+final load, the floor spares small sources, the interval caps the
+share of wall time spent paused. After the runner is done and
 its `FetchLock` released, the detached child of an APPROVED crawl — started
 by the owner, or under a written run approval (§20) — loads that one
 source itself when nothing else writes (`LongRuns::CrawlFollowUp`, §20);
 otherwise the card stays queued with the reason on it.
 `trickle:start` and `trickle:stop` are thin aliases of the long-run control
 surface's crawl kind (`Nabu::Ops::LongRuns`, `nabu runs start crawl SLUG`,
-§20): the same checks, files and messages, and the rake path asks no
-starter rule. The detach itself is `Nabu::Ops::DetachedSpawn`, the one
+§20): `trickle:start` IS that start (`Control#start!` — the scope, the
+starter rule, the crawl's own checks, the run card), so no crawl runs
+off the carded path. The detach itself is `Nabu::Ops::DetachedSpawn`, the one
 spawn every long run uses. The on-disk state under `local/trickle/` keeps
 its names and formats, so a runner started by older code (one with no run
 card) is still read by the roster, stopped by `trickle:stop` and
@@ -3479,8 +3522,9 @@ nothing else writes: any live run that is not fetch-only (a sync, a load,
 an index writer, a side-store writer, a rebuild, or a kind the table does
 not know) holds it back, as does any refusal of the overlap table; the card
 then stays queued with the reason on it (`note`, a `HELD` line in the
-trickle log), startable by id as before. A crawl that was not approved (the
-rake alias run with `NABU_RUN_BY=loop`) only queues, as before. The load
+trickle log), startable by id as before. A crawl that was not approved
+only queues (no start path admits one now: the rake alias asks the same
+starter rule as `runs start`). The load
 needs no approval of its own and is not charged to the crawl's: the ruling
 grants it.
 

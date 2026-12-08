@@ -208,16 +208,22 @@ module Nabu
                     declared reason / idle / never run
         held        held and remaining from the crawl ledger's last slice
                     (a running crawl's newer log line when it has one);
-                    "unknown" when no slice is recorded — never a scan
+                    "unknown" when no slice is recorded — never a scan;
+                    then "unloaded N" (payloads held now minus those held
+                    when the last load began; "≤N" an upper bound) or
+                    "all loaded"
         approval    the owner's written crawl approval for the source, in
                     force or spent (`nabu runs approvals` details it)
         command     `bin/nabu runs start crawl SLUG` to start or resume;
                     when live, `bin/nabu runs stop ID`; for a complete or
-                    suspended crawl, why no start applies
+                    suspended crawl, why no start applies; with an
+                    unloaded backlog and no crawl running,
+                    `bin/nabu runs start load SLUG`
 
       With SLUG: that source in full, lane by lane. Reads only (the
-      trickle state files, the crawl ledgers, the run cards and the
-      approvals); `rake trickle:status` prints the same roster.
+      trickle state files, the crawl ledgers, the run cards, the
+      approvals and the run ledger's last load); `rake trickle:status`
+      prints the same roster.
 
       Examples:
         nabu runs roster
@@ -229,7 +235,8 @@ module Nabu
       config = Nabu::Config.load
       alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
       roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
-                                        canonical_dir: config.canonical_dir, local_dir: config.local_dir, alive: alive)
+                                        canonical_dir: config.canonical_dir, local_dir: config.local_dir, alive: alive,
+                                        ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path))
       return roster_all(roster) if slug.nil?
 
       row = roster.row(slug) or
