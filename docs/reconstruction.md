@@ -201,15 +201,10 @@ bundle exec rake "trickle:stop[SLUG]"
 bin/nabu reconstruct backupset --scope SLUG --export DEST
 
 # on the other box, in its checkout
-bin/nabu reconstruct check DEST/reconstruction-manifest.yml --root DEST --scope SLUG
-rsync -a DEST/canonical/SLUG/ canonical/SLUG/
-rsync -a DEST/local/config/run_approvals/ local/config/run_approvals/
-rsync -a DEST/local/runs/ local/runs/
-bin/nabu reconstruct check DEST/reconstruction-manifest.yml --scope SLUG
-bin/nabu reconstruct positions --against DEST/reconstruction-manifest.yml
-bin/nabu enable SLUG
-bin/nabu runs start crawl SLUG
+bin/nabu reconstruct receive DEST --scope SLUG
 ```
+
+`receive` checks the drive's copy against its own record, copies the source's tree and its carried approvals and run cards into the checkout (never deleting anything here the drive lacks), checks the checkout against the same record, prints the crawl positions, enables the source, and prints the commands that continue it there (`bin/nabu runs start load SLUG`, and `bin/nabu runs start crawl SLUG` for a crawl); it starts nothing. It stops at the first failure, and refuses before copying anything when the crawl tree here is newer than the drive's, when this box has already seen a newer position, or when the crawl is running here. A second receive of the same copy copies nothing; `--dry-run` shows what would be copied and writes nothing.
 
 The copy carries the crawl's position in its tree (the held payloads and the crawl ledger) and, beside it, the source's approvals and run cards with their processes stripped: a card that was running arrives stopped, naming the command that resumes it, and an approval's open run arrives closed, its terms and what earlier runs consumed unchanged. The crawl continues from the copied position, never from the start. Each box remembers the newest position it has seen of each crawl, and a crawl start refuses a tree older than that — a copy from an earlier point restored over a newer one; `bin/nabu reconstruct positions` shows the tree here, the newest seen here and the copy's position, and `--forget SLUG` is the deliberate step back.
 
