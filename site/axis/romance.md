@@ -22,9 +22,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 45 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 46 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 7 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 8 December 2026)</span> |
 |---|---|---|---|---|
 | `analecta-hymnica` | texts | open | wired · manual | 55 docs / 17,211 passages |
 | `aranese` | texts | attribution | wired · manual | 2 docs / 839,816 passages |
@@ -60,11 +60,12 @@ A source wears every desk it serves — these 45 answer this desk. Holdings are 
 | `pleias-french-books` | texts | open | wired · manual | 6,477 docs / 1,107,938 passages |
 | `saenkoromance` | dictionary | attribution | wired · manual | 465 entries |
 | `salom` | texts | attribution | wired · manual | 1 docs / 10,685 passages |
+| `sdhk` | texts | attribution | wired · manual | 12,169 docs / 150,522 passages |
 | `socinian-letters` | texts | attribution | wired · manual | 1,869 docs / 18,067 passages |
 | `theatre-classique` | texts | nc | wired · manual | 1,939 docs / 1,601,085 passages |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
 | `ud` | treebank | nc | wired · manual | 97 docs / 339,886 passages |
-| `wellcome` | texts | open | wired · manual | 4,772 docs / 1,130,632 passages |
+| `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
 | `wiktionary-ca` | dictionary | attribution | wired · manual | 198,685 entries |
 | `wiktionary-frm` | dictionary | attribution | wired · manual | 4,956 entries |
 | `wiktionary-fro` | dictionary | attribution | wired · manual | 9,280 entries |
@@ -72,9 +73,9 @@ A source wears every desk it serves — these 45 answer this desk. Holdings are 
 | `wiktionary-osp` | dictionary | attribution | wired · manual | 1,501 entries |
 | `wiktionary-pro` | dictionary | attribution | wired · manual | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 7 December 2026)</span>: `lat` 205,838 · `cat` 199,652 · `fra` 90,158 · `fro` 9,502 · `oci` 7,530 · `frm` 4,959 · `osp` 2,185 · `roa-opt` 1,682 · `spa` 1,217 · `eng` 747 … and 36 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 8 December 2026)</span>: `lat` 217,917 · `cat` 199,652 · `fra` 94,297 · `eng` 9,839 · `fro` 9,502 · `oci` 7,530 · `frm` 4,959 · `sv` 3,593 · `osp` 2,185 · `spa` 1,910 … and 47 more (`nabu axis romance` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 7 December 2026): `orv` 9 · `ota` 5 · `lzh` 4 · `cop` 3 · `egy` 3 … and 21 more (`nabu axis romance` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 8 December 2026): `orv` 9 · `ota` 5 · `lzh` 4 · `cop` 3 · `egy` 3 … and 20 more (`nabu axis romance` lists all).
 
 ## The desk's instruments
 

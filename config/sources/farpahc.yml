@@ -2,7 +2,7 @@ farpahc:   # 02-sources row 483
   adapter: Nabu::Adapters::Farpahc
   adopted: "2026-12-08"
   axes: [germanic]
-  wired: false   # adapter built; flips after the verified first sync
+  wired: true    # first sync verified 2026-12-08: 3 documents / 3,713 passages, 0 errored, 27 skipped by rule — the dry parse exactly
   # FarPaHC — the Faroese Parsed Historical Corpus 0.1 (Ingason, Rögnvaldsson,
   # Sigurðsson, Wallenberg; University of Iceland 2012; CLARIN-IS hdl
   # 20.500.12537/92, deposited 2020): three Faroese Bible translations —

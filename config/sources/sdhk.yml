@@ -4,9 +4,9 @@ sdhk:   # 02-sources row 486
   # germanic: the Swedish, German and Norwegian charters; romance: the Latin
   # ones (two thirds of the set), the llct1 charter precedent.
   axes: [germanic, romance]
-  wired: false   # until the first real sync is verified. EXPECT 12,169 documents /
-                 # 150,522 passages, 0 errored, 157 skipped by rule (sdhk-ovrigt),
-                 # 0 unrecognized (dry parse of the five files, 2026-12-08).
+  wired: true    # first sync verified 2026-12-08: 12,169 documents / 150,522 passages, 0 errored,
+                 # 157 skipped by rule (sdhk-ovrigt), 0 unrecognized — the dry parse
+                 # of the five files exactly.
   sync_policy: manual   # one file per language part on Språkbanken's download
                         # shelf; the records were last updated 2015
   # SDHK — Svenskt Diplomatariums huvudkartotek (Riksarkivet), the medieval

@@ -4,9 +4,8 @@ nysvenska:   # 02-sources row 485
   # germanic: Swedish from the Reformation to the late 18th century — the
   # Swedish line's next rung after fornsvenska.
   axes: [germanic]
-  wired: false   # until the first real sync is verified. EXPECT 59 documents /
-                 # 222,049 passages, 0 errored, 0 skipped (dry parse of the eleven
-                 # files, 2026-12-08).
+  wired: true    # first sync verified 2026-12-08: 59 documents / 222,049 passages, 0 errored,
+                 # 0 skipped — the dry parse of the eleven files exactly.
   sync_policy: manual   # one file per corpus on Språkbanken's download shelf;
                         # the corpora are frozen (records updated 2013–2019)
   # Språkbanken Text (University of Gothenburg), sprakbanken.se/nedladdningar/

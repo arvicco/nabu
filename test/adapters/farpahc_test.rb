@@ -256,14 +256,14 @@ class FarpahcTest < Minitest::Test
 
   # --- registry ------------------------------------------------------------------
 
-  def test_registry_resolves_farpahc_unwired_with_the_manifest
+  def test_registry_resolves_farpahc_wired_with_the_manifest
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["farpahc"]
     refute_nil entry, "farpahc must be registered in config/sources/"
     assert_equal Nabu::Adapters::Farpahc, entry.adapter_class
     assert_equal Nabu::Adapters::Farpahc.manifest, entry.manifest
     assert_equal "frozen", entry.sync_policy
-    refute entry.wired, "wired only after a verified first sync"
+    assert entry.wired, "wired after the verified first sync"
   end
 
   # --- fetch ---------------------------------------------------------------------

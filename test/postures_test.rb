@@ -577,7 +577,7 @@ class PosturesTest < Minitest::Test
                  "adl ADDED — identity (the Archive of Danish Literature's FRI volumes, bare da: modern " \
                  "Danish by authors born 1731–1912, past the da:old band): 239→240; farpahc ADDED — " \
                  "PENDING bare fao (the Faroese Parsed Historical Corpus; no Faroese node exists in " \
-                 "nabu-lects — the candidate is a fo anchor with the fao codemap alias): 240→241; " \
+                 "nabu-lects — the candidate is a fao anchor with the fo codemap alias): 240→241; " \
                  "sks ADDED — identity (Søren Kierkegaards Skrifter, bare da: Kierkegaard's Danish of " \
                  "1829–1855, past the da:old band): 241→242; nysvenska ADDED — " \
                  "dates (sv staged onto sv:old / sv:early by each text's own dating, post-1732 texts " \
@@ -747,7 +747,7 @@ class PosturesTest < Minitest::Test
     # rea and ycoe leave identity for their facet rules: 172→170.
     # mqdq joins dates (lat staged by the era-class envelope): 45→46.
     # adl joins identity (bare da, modern Danish): 170→171.
-    # farpahc joins pending on a fo (Faroese) anchor mint — no Faroese node
+    # farpahc joins pending on a fao (Faroese) anchor mint — no Faroese node
     # exists in nabu-lects; the documents carry bare fao: pending 0→1.
     # sks joins identity (bare da, Kierkegaard's Danish): 171→172.
     # nysvenska joins dates (sv staged by each text's dating): 46→47.

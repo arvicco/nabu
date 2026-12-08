@@ -2,9 +2,10 @@ sources:
   farpahc:
     # kind machine-postured — the farpahc fold in kind_map.yml over the file
     # name's genre code (rel-bib on all three texts → scripture).
-    lect: {posture: pending, note: "candidate: a Faroese anchor in nabu-lects — fo (glottocode
-        faro1244, parent non, the isl/sv/da/no pattern) with the codemap alias fao → fo; the
-        registry holds no Faroese node, so the documents carry the record's own code fao, bare.
+    lect: {posture: pending, note: "candidate: a Faroese anchor in nabu-lects — fao (glottocode
+        faro1244, parent non, the isl pattern) with the codemap alias fo → fao; the registry
+        holds no Faroese node yet (the mint is proposed), so the documents carry the record's
+        own code fao, bare.
         Faroese descends from the West Norse of the Norse settlement of the islands (9th c.) and
         has no written record between a few medieval charters and the 19th-century standard; the
         three texts (1823, 1928, 1936) all fall in that modern written era, so no stage is needed

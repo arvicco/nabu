@@ -261,12 +261,12 @@ class SksTest < Minitest::Test
     assert_equal revisions, catalog[:documents].select_hash(:urn, :revision)
   end
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["sks"]
     refute_nil entry, "sks must be registered in config/sources/"
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired only after the first real sync is verified"
+    assert entry.wired, "wired after the verified first sync"
     assert_equal ["germanic"], entry.axes
     assert_equal ADAPTER.manifest, entry.manifest
   end

@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these 40 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 7 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 8 December 2026)</span> |
 |---|---|---|---|---|
 | `aio` | inscriptions | attribution | wired · manual | 4,002 docs / 67,429 passages |
 | `analecta-hymnica` | texts | open | wired · manual | 55 docs / 17,211 passages |
@@ -56,11 +56,11 @@ A source wears every desk it serves — these 40 answer this desk. Holdings are 
 | `ud` | treebank | nc | wired · manual | 97 docs / 339,886 passages |
 | `usep` | texts | nc | wired · manual | 3,993 docs / 11,205 passages |
 | `vulgate` | texts | open | wired · manual | 73 docs / 35,809 passages |
-| `wellcome` | texts | open | wired · manual | 4,772 docs / 1,130,632 passages |
+| `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 7 December 2026)</span>: `grc` 150,471 · `lat` 76,880 · `eng` 11,186 · `gmy` 5,890 · `deu` 1,077 · `lab` 787 · `ita` 678 · `grc-Latn` 510 · `fra` 423 · `nld` 80 … and 22 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 8 December 2026)</span>: `grc` 150,489 · `lat` 80,872 · `eng` 20,278 · `gmy` 5,890 · `fra` 4,562 · `deu` 2,541 · `ita` 1,896 · `lab` 787 · `spa` 700 · `grc-Latn` 510 … and 32 more (`nabu axis classical` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 7 December 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `egy` 3 … and 22 more (`nabu axis classical` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 8 December 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `egy` 3 … and 22 more (`nabu axis classical` lists all).
 
 ## The desk's instruments
 

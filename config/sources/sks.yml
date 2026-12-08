@@ -4,7 +4,7 @@ sks:   # 02-sources row 484
   # germanic: Kierkegaard's Danish of the 1830s–1850s — the Golden Age
   # beside the Archive of Danish Literature on the Germanic desk's Danish line.
   axes: [germanic]
-  wired: false   # adapter built; awaiting the first real sync
+  wired: true    # first sync verified 2026-12-08: 211 documents / 44,242 passages, 0 errored, 649 skipped by rule — the dry parse exactly
   sync_policy: manual   # the git repository (master); a re-sync re-reads it
   # Søren Kierkegaards Skrifter (Søren Kierkegaard Forskningscenteret,
   # 1997–2013) in the Royal Danish Library's TEI release,

@@ -4,7 +4,7 @@ memo:   # 02-sources row 487
   # germanic: late-19th-century Danish prose — the Germanic desk's Danish
   # line beside adl, the Modern Breakthrough's whole novel output.
   axes: [germanic]
-  wired: false   # adapter built; the first sync is still to run
+  wired: true    # first sync verified 2026-12-08: 858 documents / 269,728 passages, 0 errored, 859 skipped by rule — the dry parse exactly
   sync_policy: manual   # a pinned Hugging Face revision; a re-sync re-reads the listing
   # MeMo corpus v1.1 (University of Copenhagen, Measuring Modernity):
   # huggingface.co/datasets/MiMe-MeMo/Corpus-v1.1 at revision 7205897f —

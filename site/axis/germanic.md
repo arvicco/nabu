@@ -26,9 +26,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 58 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 63 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 7 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 8 December 2026)</span> |
 |---|---|---|---|---|
 | `adl` | texts | open | wired · manual | 161 docs / 520,701 passages |
 | `aspr` | texts | attribution | wired · manual | 349 docs / 30,550 passages |
@@ -47,6 +47,7 @@ A source wears every desk it serves — these 58 answer this desk. Holdings are 
 | `eebo-tcp` | texts | open | wired · manual | 60,325 docs / 25,065,921 passages |
 | `emmo` | texts | attribution | wired · manual | 100 docs / 196 passages |
 | `evans-tcp` | texts | open | wired · manual | 5,012 docs / 1,724,124 passages |
+| `farpahc` | texts | attribution | wired · frozen | 3 docs / 3,713 passages |
 | `fornsvenska` | texts | attribution | wired · manual | 155 docs / 170,872 passages |
 | `fsv-lexica` | dictionary | attribution | wired · manual | 51,811 entries |
 | `grand-tour` | texts | attribution | wired · frozen | 4 docs / 515 passages |
@@ -57,9 +58,11 @@ A source wears every desk it serves — these 58 answer this desk. Holdings are 
 | `iswoc` | texts | nc | wired · frozen | 5 docs / 2,536 passages |
 | `leme` | dictionary | attribution | wired · manual | 943,211 entries |
 | `med-headwords` | dictionary | nc | wired · manual | 57,094 entries |
+| `memo` | texts | open | wired · manual | 858 docs / 269,728 passages |
 | `menota` | texts | attribution | wired · manual | 91 docs / 229,501 passages |
 | `menotec` | texts | nc | wired · manual | 7 docs / 20,308 passages |
 | `nb-no` | texts | open | wired · manual | 9 docs / 3,940 passages |
+| `nysvenska` | texts | attribution | wired · manual | 59 docs / 222,049 passages |
 | `pceec2` | treebank | nc | wired · manual | 4,969 docs / 105,382 passages |
 | `pcmep` | treebank | research_private | wired · manual | 57 docs / 21,693 passages |
 | `perseus-anglit` | texts | attribution | wired · manual | 2 docs / 86 passages |
@@ -72,10 +75,12 @@ A source wears every desk it serves — these 58 answer this desk. Holdings are 
 | `rundata` | inscriptions | odbl | wired · manual | 30,647 docs / 30,645 passages |
 | `runesdb` | texts | attribution | wired · manual | 983 docs / 1,981 passages |
 | `saga-corpus` | texts | attribution | wired · frozen | 49 docs / 101,308 passages |
+| `sdhk` | texts | attribution | wired · manual | 12,169 docs / 150,522 passages |
+| `sks` | texts | open | wired · manual | 211 docs / 44,242 passages |
 | `stationers-register` | texts | attribution | wired · manual | 10,453 docs / 26,047 passages |
 | `statutes-realm` | texts | open | wired · manual | 661 docs / 8,053 passages |
 | `ud` | treebank | nc | wired · manual | 97 docs / 339,886 passages |
-| `wellcome` | texts | open | wired · manual | 4,772 docs / 1,130,632 passages |
+| `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
 | `wiktionary-dum` | dictionary | attribution | wired · manual | 2,342 entries |
 | `wiktionary-enm` | dictionary | attribution | wired · manual | 56,687 entries |
 | `wiktionary-gmh` | dictionary | attribution | wired · manual | 2,142 entries |
@@ -91,9 +96,9 @@ A source wears every desk it serves — these 58 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 7 December 2026)</span>: `en` 605,200 · `ita` 167,236 · `lat` 143,889 · `enm` 118,681 · `non` 97,017 · `ang` 71,256 · `fra` 61,677 · `sv` 53,407 · `spa` 28,397 · `got` 23,059 … and 48 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 8 December 2026)</span>: `en` 605,200 · `ita` 168,454 · `lat` 155,968 · `enm` 118,682 · `non` 97,017 · `ang` 71,257 · `fra` 65,816 · `sv` 57,058 · `spa` 29,090 · `got` 23,059 … and 55 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 7 December 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `cop` 3 … and 19 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 8 December 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `cop` 3 … and 19 more (`nabu axis germanic` lists all).
 
 ## The desk's instruments
 

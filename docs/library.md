@@ -972,6 +972,24 @@ of copyright, from Wessel and Baggesen through the Golden Age to the
 Modern Breakthrough, one document per printed volume, cited by printed
 page. Volumes under DSL's rights are not read.
 
+Beside it stand `sks` — Søren Kierkegaards Skrifter, the works, journals,
+notebooks, loose papers and letters in the critical edition's TEI (CC0),
+the editors' commentary left out — and `memo`, the novels of the Modern
+Breakthrough: every volume of the MeMo corpus, Danish and Norwegian
+novels first printed 1870–1899, in the original spelling, one passage
+per printed page.
+
+The Swedish line runs on from `fornsvenska` in two sources from
+Språkbanken's shelf: `nysvenska` — Early Modern and eighteenth-century
+Swedish (the Vasa Bible's New Testament, the Vasa letters, the Stockholm
+town books, chronicles and laws, the 1734 law with its preparatory
+works, Dalin, Bellman) — and `sdhk`, the medieval charters of Sweden in
+Latin, Swedish, German and Norwegian, one document per charter, dated
+and placed by the register's own fields.
+
+`farpahc` adds the first Faroese: three Bible translations (Matthew
+1823, Acts and John from the 1937 New Testament) as parsed trees.
+
 ## 8ak. The P83 wave — the EEBO door (`eebo-tcp`; P83 — first sync owner-fired 2026-08-27, wired 2026-08-27)
 
 | | |

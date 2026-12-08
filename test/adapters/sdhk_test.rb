@@ -32,10 +32,10 @@ module Adapters
 
     # -- registry / manifest --------------------------------------------------
 
-    def test_registered_unwired_manual
+    def test_registered_wired_manual
       row = Nabu::RegistryTree.load(File.expand_path("../../config/sources", __dir__)).fetch("sdhk")
       assert_equal "Nabu::Adapters::Sdhk", row.fetch("adapter")
-      assert_equal false, row.fetch("wired"), "unwired until the first real sync is verified"
+      assert_equal true, row.fetch("wired"), "wired after the verified first sync"
       assert_equal "2026-12-08", row.fetch("adopted")
       assert_equal "manual", row.fetch("sync_policy")
       assert_equal %w[germanic romance], row.fetch("axes")
