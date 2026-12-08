@@ -103,6 +103,51 @@ module Nabu
     end
     FLAT_CODEC = FlatCodec
 
+    # When a long-running crawl loads between slices: the source's unloaded
+    # backlog (Ops::LoadBacklog) at least max(+min_payloads+, +share+ × the
+    # held count its last load read) AND at least +min_interval+ seconds
+    # since that load began (and since the run's own last try).
+    #
+    # Why that shape: a load re-parses the WHOLE source, so its cost grows
+    # with what is held. A count-only threshold would reload a big source
+    # again and again for a sliver of new text; the share makes every load
+    # read at least that fraction more than the last, so the re-parse work
+    # of all loads together stays within a constant factor of one final
+    # load (a geometric series: 1/share + 1 — 5× at a quarter). The floor
+    # keeps a small source from loading after every slice, and the
+    # interval caps the share of wall time a long crawl spends paused in
+    # its own loads (a half-hour load at most every six hours) — and keeps
+    # an upper-bound measure (LoadBacklog: no held count from before the
+    # last load) from asking twice in a row.
+    LoadRule = Data.define(:min_payloads, :share, :min_interval) do
+      def initialize(min_payloads:, share:, min_interval:)
+        raise ArgumentError, "min_payloads must be a positive Integer" unless
+          min_payloads.is_a?(Integer) && min_payloads.positive?
+        raise ArgumentError, "share must be a non-negative Numeric" unless share.is_a?(Numeric) && share >= 0
+        raise ArgumentError, "min_interval must be non-negative seconds" unless
+          min_interval.is_a?(Numeric) && min_interval >= 0
+
+        super
+      end
+
+      # The backlog that is due, given what the last load read (+baseline+).
+      def threshold(baseline) = [min_payloads, (share * baseline.to_i).ceil].max
+
+      # Is a load due for +measure+ (LoadBacklog::Measure) at +now+?
+      # +last_try+: when this run last tried one (nil = never).
+      def due?(measure, now:, last_try: nil)
+        return false unless measure&.positive? && measure.unloaded >= threshold(measure.baseline)
+
+        since = [measure.last_load_at, last_try].compact.max
+        since.nil? || now - since >= min_interval
+      end
+    end
+
+    # const: the periodic load every Schedule declares unless it names its
+    # own — 500 payloads or a quarter of what the last load read, whichever
+    # is more, at most every six hours (LoadRule says why)
+    DEFAULT_PERIODIC_LOAD = LoadRule.new(min_payloads: 500, share: 0.25, min_interval: 6 * 3600)
+
     # The declared cadence the phase slate reads off the adapter: how
     # often the lane runs, how many slices a phase spends, and how many
     # consecutive zero-yield slices stop a chained run. +suspended+ (a
@@ -110,8 +155,13 @@ module Nabu
     # ratified posture of a source whose crawl waits on upstream (e.g.
     # "await upstream OCR serving") — `rail:plan` skips it, printing the
     # reason, and the boards' rail roster must mark it SUSPENDED.
-    Schedule = Data.define(:cadence, :slices_per_phase, :stop_after_zero_slices, :suspended) do
-      def initialize(cadence:, slices_per_phase:, stop_after_zero_slices:, suspended: nil)
+    #
+    # +periodic_load+ (a LoadRule; nil = load at the crawl's end only): when
+    # a RUNNING trickle (Ops::Trickle) pauses between slices to load what
+    # it has fetched.
+    Schedule = Data.define(:cadence, :slices_per_phase, :stop_after_zero_slices, :suspended, :periodic_load) do
+      def initialize(cadence:, slices_per_phase:, stop_after_zero_slices:, suspended: nil,
+                     periodic_load: DEFAULT_PERIODIC_LOAD)
         unless suspended.nil? || (suspended.is_a?(String) && !suspended.strip.empty?)
           raise ArgumentError, "suspended names its reason (a non-empty String) or is nil"
         end

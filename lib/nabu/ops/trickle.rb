@@ -166,7 +166,10 @@ module Nabu
         card = RunCards::Recorder.new(cards: cards, warn: ->(line) { warn("#{Time.now.utc.iso8601} #{line}") })
         runner = Runner.new(slug: slug, engines: engines, paths: paths, card: card, approval_id: approval_id,
                             guard_factory: approval_id && guard_factory(config, approval_id),
-                            positions: CrawlPositions.new(dir: paths.dir), loads: tracker(config, slug, engines, paths))
+                            positions: CrawlPositions.new(dir: paths.dir), loads: tracker(config, slug, engines, paths),
+                            loader: lambda { |card_id:, unloaded:|
+                              follow_up_load(config, cards, entry, approval_id, card_id, unloaded, signals: [])
+                            })
         %w[TERM INT].each { |signal| trap(signal) { runner.request_stop! } }
         summary = FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) { runner.run! }
         follow_up(config, cards, entry, approval_id, summary)
@@ -184,11 +187,17 @@ module Nabu
       end
 
       def self.follow_up(config, cards, entry, approval_id, summary)
+        follow_up_load(config, cards, entry, approval_id, summary.load_card, summary.unloaded || summary.added)
+      end
+
+      # The crawl's own load of +card_id+ under the approval rule
+      # (LongRuns::CrawlFollowUp). +signals+: [] while the crawl still runs
+      # (a periodic load) — its TERM/INT stay the crawl's graceful stop.
+      def self.follow_up_load(config, cards, entry, approval_id, card_id, added, signals: %w[TERM INT])
         require_relative "long_runs"
         LongRuns::CrawlFollowUp.new(cards: cards, slug: entry.slug, deferred: entry.index_deferred?,
                                     started_by: RunCards.started_by, approval_id: approval_id, out: $stdout,
-                                    ledger: ledger_reader(config), added: summary.unloaded || summary.added)
-                               .run!(summary.load_card)
+                                    ledger: ledger_reader(config), added: added, signals: signals).run!(card_id)
       end
 
       # The run ledger, read-only (nil on a box that has none).
@@ -205,7 +214,7 @@ module Nabu
         LoadBacklog::Tracker.new(marks: LoadBacklog.marks_from_log(paths.log) + LoadBacklog.marks_from_slices(slices),
                                  last_load: -> { last_load.call(slug) })
       end
-      private_class_method :guard_factory, :follow_up, :ledger_reader, :tracker
+      private_class_method :guard_factory, :follow_up, :follow_up_load, :ledger_reader, :tracker
 
       # Detach the runner through the one long-run spawn (Ops::DetachedSpawn:
       # a fresh ruby, its output appended to the log; setsid keeps the pid,
@@ -247,14 +256,19 @@ module Nabu
         # (LoadBacklog::Tracker) — marked with the held count at every
         # lane start, slice and end; the end queues the load whenever the
         # backlog is positive (nil = the run's own yield decides, as
-        # before).
+        # before). +loader+: the crawl's own load of its queued card
+        # (card_id:, unloaded: → the follow-up's outcome symbol), run
+        # between slices when the lane's declared periodic load
+        # (PacedCrawl::LoadRule) is due — the crawl fetches nothing while it
+        # runs (nil = load at the end only).
         def initialize(slug:, engines:, paths:, pid: Process.pid, now: NOW, clock: MONOTONIC, sleeper: SLEEP,
-                       card: nil, approval_id: nil, guard_factory: nil, positions: nil, loads: nil)
+                       card: nil, approval_id: nil, guard_factory: nil, positions: nil, loads: nil, loader: nil)
           Trickle.check_lanes!(slug, engines)
           @slug = slug
           @paths = paths
           @positions = positions
           @loads = loads
+          @loader = loader
           @pid = pid
           @card = card
           @approval_id = approval_id
@@ -391,11 +405,51 @@ module Nabu
             return reason if reason
 
             zero_streak = report.zero_yield? ? zero_streak + 1 : 0
-            next if zero_streak < budget
+            if zero_streak >= budget
+              return "#{zero_streak} consecutive zero-yield slice(s) — the declared budget " \
+                     "(stop_after_zero_slices: #{budget}); read the last slice report before restarting"
+            end
 
-            return "#{zero_streak} consecutive zero-yield slice(s) — the declared budget " \
-                   "(stop_after_zero_slices: #{budget}); read the last slice report before restarting"
+            periodic_load!(engine.spec.schedule.periodic_load)
           end
+        end
+
+        # Between slices of a crawl that goes on: when the lane's declared
+        # periodic load is due (LoadRule#due? over the backlog), queue the
+        # load and run it here — fetching paused, the crawl card still
+        # beating — then continue. A stop asked during the load takes
+        # effect after it, at the next stop check.
+        def periodic_load!(rule)
+          return if rule.nil? || @loads.nil? || @loader.nil? || @card.nil? || stop_requested?
+
+          measure = @loads.measure(held_total)
+          now = @now.call.utc
+          return unless rule.due?(measure, now: now, last_try: @last_load_try)
+
+          @last_load_try = now
+          id = queue_load!(added_so_far, measure)
+          return if id.nil?
+
+          line("LOAD-PAUSE #{@slug}: #{backlog_line(measure).split(' — ', 2).last} — at least " \
+               "#{rule.threshold(measure.baseline)} (the declared periodic load); fetching pauses for it")
+          outcome = beating { @loader.call(card_id: id, unloaded: measure.unloaded) }
+          line("RESUME #{@slug}: the load returned #{outcome} — fetching continues")
+        end
+
+        def added_so_far = @state.sum { |lane, (held, _)| held - @start_held.to_h.fetch(lane, held) }
+
+        # The crawl card's heartbeat kept while the block runs (a load is
+        # minutes of silence for the crawl).
+        def beating
+          beater = Thread.new do
+            loop do
+              sleep(@card_heartbeat)
+              @card.beat!
+            end
+          end
+          yield
+        ensure
+          beater&.kill
         end
 
         # The slice's Report, or nil after a transient failure's backoff

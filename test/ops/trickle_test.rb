@@ -33,12 +33,13 @@ class TrickleTest < Minitest::Test
     FileUtils.rm_rf(@tmp)
   end
 
-  def spec(slice: 2, stop_after: 2, delay: 0.01)
+  def spec(slice: 2, stop_after: 2, delay: 0.01, periodic_load: P::DEFAULT_PERIODIC_LOAD)
     P::Spec.new(
       name: "books", ledger_file: ".trickle-test.json",
       classes: { denied: "denied", empty: "empty", timeout: "timeout-stuck" },
       delay: delay, slice: slice,
-      schedule: P::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: stop_after)
+      schedule: P::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: stop_after,
+                                periodic_load: periodic_load)
     )
   end
 
@@ -624,6 +625,75 @@ class TrickleTest < Minitest::Test
     assert_nil summary.unloaded
     assert_equal "crawl run #{cards.all.find { |c| c.kind == 'crawl' }.id}: +1 held",
                  cards.all.find { |card| card.kind == "load" }.queued_by
+  end
+
+  # -- the periodic load while the crawl runs ---------------------------------------
+
+  # A rule small enough for a test cone: 2 payloads, any share, 1 hour.
+  SMALL_RULE = Nabu::PacedCrawl::LoadRule.new(min_payloads: 2, share: 0.5, min_interval: 3600)
+
+  # The loader stands in for the crawl's own load (CrawlFollowUp): it
+  # records what it was handed and what the crawl had fetched by then, and
+  # stamps the run ledger's last load (+last+) at the clock's now.
+  def periodic_runner(eng, last:, clock:, cards: run_cards, loads: [])
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(_) {})
+    # Held nothing just before the last load: the measure is exact.
+    marks = [Nabu::Ops::LoadBacklog::Mark.new(at: last[0] - 1, held: 0)]
+    tracker = Nabu::Ops::LoadBacklog::Tracker.new(marks: marks, last_load: -> { last[0] })
+    loader = lambda do |card_id:, unloaded:|
+      loads << [card_id, unloaded, @held.keys.dup]
+      last[0] = clock[0]
+      :loaded
+    end
+    T::Runner.new(slug: "alpha", engines: { "books" => eng }, paths: @paths, pid: 4242, card: recorder,
+                  loads: tracker, loader: loader, now: -> { clock[0] })
+  end
+
+  def test_a_long_crawl_loads_between_slices_past_its_threshold_then_crawls_on
+    clock = [Time.utc(2026, 12, 8, 12)]
+    last = [clock[0] - 7200] # loaded two hours ago, holding nothing then
+    loads = []
+    tick = ->(_id) { clock[0] += 1 }
+    eng = engine(universe: %w[a b c d e f], periodic_load: SMALL_RULE, hook: tick)
+    summary = periodic_runner(eng, last: last, clock: clock, loads: loads).run!
+
+    assert_equal 1, loads.size, "one load: the next one waits its interval"
+    card_id, unloaded, fetched = loads.first
+    assert_equal [2, %w[a b]], [unloaded, fetched], "the load ran after the first slice, before any further fetch"
+    assert_equal "cone end — every lane exhausted", summary.stop_reason
+    assert_equal 6, @held.size, "the crawl went on after its load"
+    lines = log_lines
+    pause = lines.index { |text| text.match?(/ LOAD-PAUSE alpha: /) }
+    resume = lines.index { |text| text.match?(/ RESUME alpha: /) }
+    assert pause && resume && pause < resume
+    assert_match(/LOAD-PAUSE alpha: unloaded 2 since the last load .* — at least 2 \(the declared periodic load\); /,
+                 lines[pause])
+    assert_match(/RESUME alpha: the load returned loaded — fetching continues/, lines[resume])
+    assert_match(/QUEUED load of alpha \(run card #{card_id}\)/, lines[pause - 1])
+    assert_equal 4, summary.unloaded, "c..f landed after the load began"
+  end
+
+  def test_no_periodic_load_below_the_threshold_or_without_a_declared_rule
+    clock = [Time.utc(2026, 12, 8, 12)]
+    loads = []
+    rule = Nabu::PacedCrawl::LoadRule.new(min_payloads: 10, share: 0.5, min_interval: 3600)
+    eng = engine(universe: %w[a b c d], periodic_load: rule)
+    periodic_runner(eng, last: [clock[0] - 7200], clock: clock, loads: loads).run!
+    assert_empty loads, "4 unloaded never reached 10"
+
+    @held.clear
+    FileUtils.rm_rf(File.join(@tmp, "canonical"))
+    eng = engine(universe: %w[a b c d], periodic_load: nil)
+    periodic_runner(eng, last: [clock[0] - 7200], clock: clock, loads: loads).run!
+    assert_empty loads, "no declared rule: the crawl loads at its end only"
+  end
+
+  def test_no_periodic_load_inside_the_interval_since_the_last_load
+    clock = [Time.utc(2026, 12, 8, 12)]
+    loads = []
+    eng = engine(universe: %w[a b c d], periodic_load: SMALL_RULE)
+    periodic_runner(eng, last: [clock[0] - 60], clock: clock, loads: loads).run!
+    assert_empty loads
   end
 
   def test_an_unwritable_card_directory_never_fails_the_crawl

@@ -3315,7 +3315,22 @@ multi-lane source's marks under-count until every lane has logged —
 again toward loading.) A positive backlog writes a QUEUED `load` run
 card for its source (§20; one per source, a standing one reused) and
 logs a `QUEUED` line naming it before STOP/SUMMARY; without a readable
-run ledger the run's own `+N held` decides, as before. After the runner is done and
+run ledger the run's own `+N held` decides, as before. A LONG crawl also
+loads while it runs: between slices, when the lane's declared periodic
+load is due (`PacedCrawl::LoadRule`, the `Schedule`'s `periodic_load:`;
+nil = load at the end only), it queues the load, logs `LOAD-PAUSE`, runs
+the load in its own process exactly as the end's follow-up does (the
+same approval rule and writer check; the `FetchLock` stays held, so no
+second fetcher can start, and the crawl fetches nothing meanwhile, its
+card still beating), then logs `RESUME` and crawls on; a stop asked
+during the load takes effect after it. Due = the backlog at least
+max(`min_payloads`, `share` × the held count the last load read) and
+at least `min_interval` since that load began and since the run's last
+try. The default (`DEFAULT_PERIODIC_LOAD`: 500, a quarter, six hours)
+reflects that a load re-parses the whole source: the share keeps the
+summed re-parse work of all loads within a constant factor of one
+final load, the floor spares small sources, the interval caps the
+share of wall time spent paused. After the runner is done and
 its `FetchLock` released, the detached child of an APPROVED crawl — started
 by the owner, or under a written run approval (§20) — loads that one
 source itself when nothing else writes (`LongRuns::CrawlFollowUp`, §20);

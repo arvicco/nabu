@@ -265,6 +265,15 @@ rebuild) holds it back, and the card stays queued with the reason on it
 (a `HELD` line in the trickle log; `bin/nabu runs show <id>` prints it).
 A crawl the loop started without an approval only queues, as before.
 
+A long crawl does not wait for its end to load. Between slices, once
+the unloaded backlog reaches 500 payloads or a quarter of what the last
+load read (whichever is more), and at least six hours after the last
+load began, it pauses fetching, logs a `LOAD-PAUSE` line, loads the
+same way, logs `RESUME`, and crawls on. An adapter can declare its own
+threshold (`periodic_load:` on its `Schedule`) or none (`nil`: load at
+the end only). A stop asked during that load takes effect once the
+load is over.
+
 A queued card waits in `bin/nabu runs` under `queued`; `bin/nabu runs
 start <id>` detaches its load; `bin/nabu runs stop <id>` cancels it
 instead.
