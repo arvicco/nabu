@@ -81,6 +81,18 @@ class PacedCrawlTest < Minitest::Test
   # Due at max(min_payloads, share × what the last load read) unloaded,
   # and min_interval after the last load began and after the run's own
   # last try.
+  # A class's constants can include autoload stubs (Ruby 3.3's Object
+  # carries one for SortedSet that raises when touched). Reading a
+  # declaration must never load one.
+  def test_schedules_of_never_triggers_an_autoload
+    holder = Class.new
+    holder.autoload(:NeverLoaded, "/nonexistent/nabu-never-loaded")
+
+    assert_empty Nabu::PacedCrawl.schedules_of(holder)
+    assert_nil Nabu::PacedCrawl.suspension(holder)
+    assert holder.autoload?(:NeverLoaded), "the stub is left untouched"
+  end
+
   def test_the_load_rule_is_due_past_its_threshold_and_its_interval
     rule = PC::LoadRule.new(min_payloads: 500, share: 0.25, min_interval: 3600)
     now = Time.utc(2026, 12, 8, 12)

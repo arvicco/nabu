@@ -175,8 +175,14 @@ module Nabu
     # Every Schedule +klass+ declares — a bare Schedule constant or a
     # Spec constant's — distinct, in constant order (the rail roster rule
     # Ops::RailPlan and the boards' suspension probe share).
+    #
+    # A constant still behind an autoload stub is skipped unread: a
+    # declaration is never one, and touching a stub loads it (Ruby 3.3's
+    # Object carries one for SortedSet that raises).
     def self.schedules_of(klass)
       klass.constants(false).filter_map do |name|
+        next if klass.autoload?(name, false)
+
         case klass.const_get(name, false)
         in Schedule => schedule then schedule
         in Spec => spec then spec.schedule
