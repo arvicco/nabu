@@ -84,7 +84,7 @@ module Nabu
       end
 
       def read_part(path)
-        path.end_with?(".bz2") ? Nabu::Shell.run("bzcat", path) : File.read(path, encoding: "UTF-8")
+        path.end_with?(".bz2") ? Nabu::Shell.run("bzcat", path) : SourceRead.utf8_file(path, label: "Språkbanken part")
       end
 
       def find_part(workdir, part)

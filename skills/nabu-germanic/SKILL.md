@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "adl aspr blbooks bosworth-toller cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp fornsvenska fsv-lexica grand-tour hab-edoc helipad icepahc ipchg iswoc leme med-headwords menota menotec nb-no pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus stationers-register statutes-realm ud wellcome wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-got wiktionary-non wiktionary-ofs wiktionary-sco wulfila ycoe ycoep zoega"
+  sources: "adl aspr blbooks bosworth-toller cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fsv-lexica grand-tour hab-edoc helipad icepahc ipchg iswoc leme med-headwords memo menota menotec nb-no nysvenska pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm ud wellcome wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-got wiktionary-non wiktionary-ofs wiktionary-sco wulfila ycoe ycoep zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -40,6 +40,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `eebo-tcp` | EEBO-TCP — Early English Books Online, Text Creation Partnership (Phases I–II) | open |
 | `emmo` | EMMO — Early Modern Manuscripts Online (Folger Shakespeare Library) | attribution |
 | `evans-tcp` | Evans-TCP — Early American Imprints, Text Creation Partnership | open |
+| `farpahc` | FarPaHC — Faroese Parsed Historical Corpus 0.1 | attribution |
 | `fornsvenska` | Fornsvenska textbanken — Old Swedish laws, prose and verse (Språkbanken Text) | attribution |
 | `fsv-lexica` | Språkbanken Old Swedish dictionaries — Söderwall, Söderwall supplement, Schlyter (Karp LMF) | attribution |
 | `grand-tour` | Grand Tour digital — early-modern travel journals (Herzog August Bibliothek Wolfenbüttel) | attribution |
@@ -50,9 +51,11 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `iswoc` | ISWOC Treebank — Old English texts | nc |
 | `leme` | LEME — Lexicons of Early Modern English (University of Toronto), the LEME-XML texts on TSpace | attribution |
 | `med-headwords` | Middle English Dictionary — headwords, variant spellings and entry ids (MED editors' list) | nc |
+| `memo` | MeMo corpus v1.1 — Danish and Norwegian novels 1870–1899 (Measuring Modernity) | open |
 | `menota` | Menota — the Medieval Nordic Text Archive (clarino.uib.no) | attribution |
 | `menotec` | Menotec — Old Norwegian treebanks + the Poetic Edda (Codex Regius), PROIEL scheme | nc |
 | `nb-no` | Nasjonalbiblioteket — public-domain books, page OCR (National Library of Norway) | open |
+| `nysvenska` | Early Modern Swedish — Språkbanken Text's historical corpora (Vasa letters, chronicles, Bellman, the 1734 law) | attribution |
 | `pceec2` | PCEEC2 — Parsed Corpus of Early English Correspondence, second edition | nc |
 | `pcmep` | PCMEP — Parsed Corpus of Middle English Poetry (Zimmermann) | research_private |
 | `perseus-anglit` | Perseus Digital Library — canonical Old English literature (Beowulf) | attribution |
@@ -65,6 +68,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `rundata` | Rundata — Scandinavian Runic-text Database (SRDB, via rundata.info) | odbl |
 | `runesdb` | RuneS-DB — runic inscriptions of the Göttingen Academy project RuneS (TEI) | attribution |
 | `saga-corpus` | The Saga Corpus (Fornritin) — Old Icelandic sagas, tagged and lemmatized, modern spelling | attribution |
+| `sdhk` | SDHK medieval charters — Latin, Swedish, German and Norwegian (Riksarkivet via Språkbanken Text) | attribution |
+| `sks` | Søren Kierkegaards Skrifter — Kierkegaard's writings in the SKS edition (TEI) | open |
 | `stationers-register` | Stationers' Register Online — the copy entries of Registers A–D, 1557–1640 | attribution |
 | `statutes-realm` | Statutes of the Realm, vols 5–7 (1625–1701; Raithby, via British History Online) | open |
 | `ud` | Universal Dependencies — ancient treebanks | nc |

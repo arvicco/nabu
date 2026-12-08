@@ -125,7 +125,7 @@ module Nabu
           crawl_slugs.each { |slug| refuse_crawl!(slug) }
           items.select { |item| item.kind == "attics" }.each do |item|
             tree = File.join(@root, "canonical", item.slug)
-            next if Dir.exist?(tree) && (Dir.children(tree) - [".attic"]).any?
+            next if Dir.exist?(tree) && (Dir.children(tree).sort - [".attic"]).any?
 
             raise Refused, "#{item.rel}: #{item.slug} has no tree here yet — sync it first (bin/nabu enable " \
                            "#{item.slug} && bin/nabu sync #{item.slug}: a first fetch wants an empty directory), " \

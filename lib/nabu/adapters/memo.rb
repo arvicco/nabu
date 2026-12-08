@@ -509,7 +509,7 @@ module Nabu
       # path, nil when the held file already matched.
       def land!(workdir, entry, target)
         path = File.join(workdir, target)
-        return nil if File.file?(path) && blob_sha(File.binread(path)) == entry["oid"]
+        return nil if File.file?(path) && blob_sha(SourceRead.binary_file(path, &:read)) == entry["oid"]
 
         sleep(@delay) if @delay.positive?
         body, = get(format(RESOLVE_URL, entry["path"]))
