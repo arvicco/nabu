@@ -1173,7 +1173,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 2,851 documents / 798,687 passages
-    canonical_display: 5.7 GB
+    canonical_display: 5.8 GB
   e84000:
     name: 84000 — Translating the Words of the Buddha (English Kangyur translations)
     license_class: nc
@@ -3540,7 +3540,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 211 documents / 44,242 passages
-    canonical_display: 472 MB
+    canonical_display: 461 MB
   sl-lexica:
     name: sl-lexica — Slovenian historical dictionary shelf (ZRC SAZU / CLARIN.SI)
     license_class: attribution
