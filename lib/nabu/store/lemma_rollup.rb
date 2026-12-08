@@ -24,7 +24,12 @@ module Nabu
     #   the passage_lemmas grain (one row per distinct lemma per passage);
     #   per-token counts are not stored anywhere derived, and re-reading
     #   annotations_json here would be the live scan this table exists to
-    #   avoid. documents counts distinct documents.
+    #   avoid. documents counts distinct documents. occurrences_once /
+    #   documents_once (migration 057) leave out the passages the
+    #   same-sentence link discounts (Store::SameSentenceLinks: a gold
+    #   sentence held in several sources counts under its primary copy
+    #   only) — what library-wide gold figures read; occurrences /
+    #   documents stay every copy, the per-source view.
     # - language_curve: documents + passages per (language, century, basis,
     #   source), language = the passage code falling back to the document's.
     # - language_mix: one row per live document — its sorted distinct
@@ -76,7 +81,8 @@ module Nabu
       # The insert column lists, in projection order (named, never read off
       # the dataset — Dataset#columns would execute the grouped query).
       COLUMNS = {
-        LEMMA_TABLE => %i[lemma language century basis grade source_id occurrences documents],
+        LEMMA_TABLE => %i[lemma language century basis grade source_id occurrences documents
+                          occurrences_once documents_once],
         CURVE_TABLE => %i[language century basis source_id documents passages],
         MIX_TABLE => %i[document_id source_id urn languages language_count switches]
       }.freeze
@@ -92,8 +98,17 @@ module Nabu
       FULLTEXT_ALIAS = :rollup_fulltext
       DATES_TABLE = :rollup_document_dates
 
-      # What one build wrote, with its elapsed wall time.
-      Summary = Data.define(:lemma_rows, :curve_rows, :mix_rows, :seconds)
+      # What one build wrote, with its elapsed wall time; +links+ is the
+      # same-sentence link build that heads a wholesale run
+      # (SameSentenceLinks::Summary, nil on a per-source refresh).
+      Summary = Data.define(:lemma_rows, :curve_rows, :mix_rows, :seconds, :links) do
+        def initialize(lemma_rows:, curve_rows:, mix_rows:, seconds:, links: nil)
+          super
+        end
+      end
+
+      # The alias the same-sentence link table joins under.
+      LINK_ALIAS = :ssl
 
       module_function
 
@@ -105,16 +120,19 @@ module Nabu
 
       # Wholesale recompute of all three rollups. +fulltext_path+ names the
       # fulltext.sqlite3 file (nil / absent = no lemma rows). Callers
-      # announce the one "lemma rollups" stage themselves.
-      def rebuild!(catalog:, fulltext_path:)
+      # announce the one "lemma rollups" stage themselves. The
+      # same-sentence links rebuild FIRST (their *_once columns read them);
+      # +precedence+ nil reads config/same_sentence.yml.
+      def rebuild!(catalog:, fulltext_path:, precedence: nil)
         started = clock
         return Summary.new(lemma_rows: 0, curve_rows: 0, mix_rows: 0, seconds: 0.0) unless available?(catalog)
 
+        links = SameSentenceLinks.rebuild!(catalog: catalog, fulltext_path: fulltext_path, precedence: precedence)
         with_dates(catalog) do
           mix = replace!(catalog, MIX_TABLE, mix_dataset(catalog, nil))
           curve = replace!(catalog, CURVE_TABLE, curve_dataset(catalog, nil))
           lemmas = replace_lemmas!(catalog, fulltext_path, nil)
-          Summary.new(lemma_rows: lemmas, curve_rows: curve, mix_rows: mix, seconds: clock - started)
+          Summary.new(lemma_rows: lemmas, curve_rows: curve, mix_rows: mix, seconds: clock - started, links: links)
         end
       end
 
@@ -251,14 +269,30 @@ module Nabu
                       .join(:documents, id: passages[:document_id])
              end
         dates = Sequel[:dates]
-        ds.left_join(Sequel.as(DATES_TABLE, :dates), document_id: documents[:id])
-          .where(lemmas[:tier] => GRADES, passages[:withdrawn] => false, documents[:withdrawn] => false)
-          .group(lemmas[:lemma_folded], lemmas[:language], dates[:century], dates[:basis],
-                 lemmas[:tier], documents[:source_id])
-          .select(lemmas[:lemma_folded].as(:lemma), lemmas[:language], dates[:century], dates[:basis],
-                  lemmas[:tier].as(:grade), documents[:source_id],
-                  Sequel.function(:count).*.as(:occurrences),
-                  Sequel.function(:count, documents[:id]).distinct.as(:documents))
+        grouped = ds.left_join(Sequel.as(DATES_TABLE, :dates), document_id: documents[:id])
+                    .where(lemmas[:tier] => GRADES, passages[:withdrawn] => false, documents[:withdrawn] => false)
+                    .group(lemmas[:lemma_folded], lemmas[:language], dates[:century], dates[:basis],
+                           lemmas[:tier], documents[:source_id])
+                    .select(lemmas[:lemma_folded].as(:lemma), lemmas[:language], dates[:century], dates[:basis],
+                            lemmas[:tier].as(:grade), documents[:source_id],
+                            Sequel.function(:count).*.as(:occurrences),
+                            Sequel.function(:count, documents[:id]).distinct.as(:documents))
+        return grouped unless SameSentenceLinks.available?(catalog)
+
+        # The count-once columns: a passage the same-sentence link discounts
+        # (counted = false) leaves them; an unlinked passage has no row.
+        discounted = { Sequel[LINK_ALIAS][:counted] => false }
+        grouped.left_join(Sequel.as(SameSentenceLinks::TABLE, LINK_ALIAS), passage_id: passages[:id])
+               .select_append(Sequel.function(:sum, Sequel.case([[discounted, 0]], 1)).as(:occurrences_once),
+                              Sequel.function(:count, Sequel.case([[discounted, nil]], documents[:id]))
+                                    .distinct.as(:documents_once))
+      end
+
+      # The lemma_rollup insert columns: the count-once pair only on a
+      # catalog carrying migration 057 (an older one keeps its old shape).
+      def lemma_columns(catalog)
+        columns = COLUMNS.fetch(LEMMA_TABLE)
+        SameSentenceLinks.available?(catalog) ? columns : columns - %i[occurrences_once documents_once]
       end
 
       def live_passages(catalog, source_id)
@@ -290,12 +324,12 @@ module Nabu
         end
       end
 
-      def replace!(catalog, table, dataset, source_id: nil)
+      def replace!(catalog, table, dataset, source_id: nil, columns: COLUMNS.fetch(table))
         catalog.transaction do
           scope = source_id ? catalog[table].where(source_id: source_id) : catalog[table]
           scope.delete
           before = catalog[table].count
-          catalog[table].import(COLUMNS.fetch(table), dataset)
+          catalog[table].import(columns, dataset)
           catalog[table].count - before
         end
       end
@@ -316,7 +350,8 @@ module Nabu
             return 0
           end
 
-          replace!(catalog, LEMMA_TABLE, lemma_dataset(catalog, source_id), source_id: source_id)
+          replace!(catalog, LEMMA_TABLE, lemma_dataset(catalog, source_id), source_id: source_id,
+                                                                            columns: lemma_columns(catalog))
         ensure
           catalog.run("DETACH DATABASE #{FULLTEXT_ALIAS}")
         end
@@ -343,7 +378,7 @@ module Nabu
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
       private_class_method :astronomical, :floor_half, :century_of_astronomical, :mix_dataset,
-                           :curve_dataset, :lemma_dataset, :live_passages, :with_dates, :replace!,
+                           :curve_dataset, :lemma_dataset, :lemma_columns, :live_passages, :with_dates, :replace!,
                            :replace_lemmas!, :attachable?, :lemma_source?, :require_v2_attached_lemmas!, :clock
     end
   end
