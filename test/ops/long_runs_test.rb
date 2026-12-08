@@ -298,6 +298,35 @@ class LongRunsTest < Minitest::Test
     assert_match(/alpha has no paced_crawls lanes/, error.message)
   end
 
+  # A crawl suspended by declaration is never started — by `runs start`
+  # nor by the rake alias (which calls the same start) — and the refusal
+  # reads the same declaration, in the same words, as the roster.
+  class SuspendedLanes
+    LANE = Nabu::PacedCrawl::Spec.new(
+      name: "pages", ledger_file: ".pages.json", classes: { denied: "denied" }, delay: 1, slice: 5,
+      schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 1, stop_after_zero_slices: 3,
+                                               suspended: "await upstream OCR serving")
+    )
+
+    def paced_crawls(_dir) = raise("a suspended crawl must be refused before its lanes are built")
+  end
+
+  def test_a_suspended_crawl_is_refused_with_its_declared_reason_and_never_spawned
+    @registry["alpha"] = Entry.new("alpha", true, SuspendedLanes.new)
+    spawned = []
+    trickle = lambda do |slug|
+      Nabu::Ops::Trickle::Control.new(paths: trickle_paths(slug), canonical_dir: @config.canonical_dir,
+                                      alive: ->(_) { false }, spawner: ->(**args) { (spawned << args) && 888 },
+                                      out: @out, sleeper: ->(_) {}, cards: cards)
+    end
+    error = assert_raises(L::Refused) { control(trickle: trickle).start!(kind: "crawl", scope: "alpha") }
+    assert_equal "alpha is #{Nabu::PacedCrawl.suspension_note('await upstream OCR serving')}", error.message
+    assert_match(/suspended by declaration: await upstream OCR serving — no start applies until the declaration is /,
+                 error.message)
+    assert_empty spawned
+    assert_empty cards.all, "no card is written for a refused start"
+  end
+
   # -- the load child's body ---------------------------------------------------
 
   class Recorded

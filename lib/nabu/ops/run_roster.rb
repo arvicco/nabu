@@ -213,7 +213,7 @@ module Nabu
       def state_of(entry, lanes, paths, pid, running, summary)
         return ["running", nil] if running
 
-        suspension = PacedCrawl.schedules_of(entry.adapter_class).find(&:suspended?)&.suspended
+        suspension = PacedCrawl.suspension(entry.adapter_class)
         return ["suspended", suspension] if suspension
         return ["complete", nil] if !lanes.empty? && lanes.all? { |lane| cone_done?(lane) }
         return ["died", "pid #{pid} gone without its SUMMARY line"] if pid
@@ -302,8 +302,7 @@ module Nabu
           stop = card ? format(STOP, id: card.id) : format(STOP_CARDLESS, slug: slug)
           { start_command: nil, stop_command: stop, no_start: "already running" }
         when "suspended"
-          { start_command: nil, stop_command: nil,
-            no_start: "suspended by declaration: #{reason} — no start applies until the declaration is lifted" }
+          { start_command: nil, stop_command: nil, no_start: PacedCrawl.suspension_note(reason) }
         when "complete"
           at = lanes.filter_map(&:last_slice_at).max
           { start_command: nil, stop_command: nil,

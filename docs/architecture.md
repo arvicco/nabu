@@ -3241,6 +3241,9 @@ runbook `docs/manual/trickle-runner.md`). A rail slice is a phase's capped
 allotment; a source whose cone is days of requests at its committed pace
 (wellcome: ~30k bnumbers at one request per 30 s) also gets an owner-fired
 STANDING crawl that runs outside phase work. `trickle:start[SLUG]` refuses a
+source its adapter declares suspended (a `Schedule`'s `suspended:` — the
+declaration the roster reads, through the same `PacedCrawl.suspension`,
+refused in the roster's own words with the declared reason; no override), a
 source without paced lanes or with a lane declaring no positive delay, a
 second trickle of the same source (a live pidfile), and a source whose
 `FetchLock` a sync or rail step holds; otherwise it spawns a fresh ruby that

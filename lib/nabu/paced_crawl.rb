@@ -135,6 +135,17 @@ module Nabu
       end.compact.uniq
     end
 
+    # The suspension +klass+ declares — the reason of its first suspended
+    # Schedule (schedules_of), nil when none. The ONE reader the run
+    # roster's "suspended" state and the crawl start's refusal share, so
+    # what the roster says and what a start does cannot drift apart.
+    def self.suspension(klass) = schedules_of(klass).find(&:suspended?)&.suspended
+
+    # The words both say about a declared suspension.
+    def self.suspension_note(reason)
+      "suspended by declaration: #{reason} — no start applies until the declaration is lifted"
+    end
+
     # One crawl lane's knobs. +classes+ maps each terminal Outcome status
     # (:denied / :empty / :timeout) to its ledger class name; +subclasses+
     # optionally names further classes per status (an upstream with two

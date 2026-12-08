@@ -44,6 +44,9 @@ stop: bundle exec rake "trickle:stop[wellcome]"; status: bundle exec rake trickl
 
 Refusals (nothing is started; the command exits nonzero):
 
+- `wellcome is suspended by declaration: <reason> — no start applies
+  until the declaration is lifted` — the adapter's code parks the crawl
+  (the roster's `suspended` row, the same words); there is no override.
 - `… has no paced_crawls lanes …` — not a paced-crawl source.
 - `a trickle of wellcome is already running (pid N) …` — one trickle per
   source; stop it first.

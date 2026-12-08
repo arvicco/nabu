@@ -617,10 +617,16 @@ module Nabu
         end
 
         # The crawl kind (and `rake trickle:start`): the trickle's own start.
+        # A crawl its adapter declares suspended (PacedCrawl.suspension —
+        # the declaration the roster reads) is refused before anything is
+        # built or spawned; there is no override.
         def start_crawl(entry, approval: nil)
+          adapter = entry.build_adapter
+          reason = PacedCrawl.suspension(adapter.class)
+          raise Refused, "#{entry.slug} is #{PacedCrawl.suspension_note(reason)}" if reason
+
           unpriced = Price.new(seconds: nil, note: "unpriced")
           fit!(approval, price: unpriced, kind: "crawl", scope: entry.slug) if approval
-          adapter = entry.build_adapter
           canonical = File.join(@config.canonical_dir, entry.slug)
           engines = adapter.respond_to?(:paced_crawls) ? adapter.paced_crawls(canonical) : {}
           trickle = @trickle.call(entry.slug)
