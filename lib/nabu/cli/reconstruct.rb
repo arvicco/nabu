@@ -5,6 +5,7 @@ require "yaml"
 require_relative "../ops/reconstruction/plan"
 require_relative "../ops/reconstruction/verify"
 require_relative "../ops/reconstruction/backup_set"
+require_relative "../ops/reconstruction/destination"
 require_relative "../ops/reconstruction/manifest"
 require_relative "../ops/reconstruction/scope"
 require_relative "../ops/reconstruction/transfer"
@@ -73,7 +74,21 @@ module Nabu
       flags stay behind) and writes DEST/reconstruction-manifest.yml,
       digesting every byte of the COPY. The restore on the receiving box is
       one rsync back, proven by `reconstruct check` there — for a scoped
-      copy, the one command `reconstruct receive DEST --scope SCOPE`.
+      copy of sources, the one command `reconstruct receive DEST --scope
+      SCOPE`.
+
+      --whole carries the whole library: every source's tree whatever its
+      last sync measured, each attic inside its tree, beside the instance
+      and the vectors. Nothing is re-fetched on the receiving box; its
+      restore is one rsync back and the rebuild.
+
+      --export checks DEST before anything else: it must be a directory
+      or creatable, on a mounted volume when it lies under /Volumes (the
+      refusal lists the mounted ones), and — once the set is sized — with
+      room for what the copy still lacks. The sizing, the copy and the
+      digest each show a live line on the terminal (path n of N, bytes
+      done of the total, rate, time left); in a log, one line per 30
+      seconds.
 
       --scope SCOPE takes part of the set: source slugs, desks, or the
       path classes instance, vectors, crawls, manual, huge, attics,
@@ -102,19 +117,31 @@ module Nabu
     option :sizes, type: :boolean, default: true, desc: "size each entry with du (skip for an instant card)"
     option :export, type: :string, desc: "materialize the set here, with the reference manifest beside it"
     option :scope, type: :string, desc: "take part of the set: slugs, desks, instance/vectors/crawls/manual/huge/attics"
+    option :whole, type: :boolean, default: false, desc: "the whole library: carry every source tree, re-fetch nothing"
     def backupset
       config = Nabu::Config.load
+      destination = options[:export] && Nabu::Ops::Reconstruction::Destination.new(options[:export])
+      destination&.check_path!
       ledger = open_readonly(config.history_path)
       registry = Nabu::SourceRegistry.load(config.sources_path)
       classes = Nabu::Ops::Reconstruction::SourceClass.from_config(config)
       result = Nabu::Ops::Reconstruction::BackupSet.new(
         registry: registry, verdicts: classes.verdicts, ledger: ledger,
         canonical_dir: config.canonical_dir, local_dir: config.local_dir, vectors_path: config.vectors_path,
-        threshold: (options[:threshold] * 60).to_i, sizes: options[:sizes]
+        threshold: (options[:threshold] * 60).to_i, sizes: options[:sizes], whole: options[:whole],
+        on_size: sizing_line
       ).build
+      close_sizing_line
       result = result.within(parse_scope(options[:scope], registry)) if options[:scope]
-      say Nabu::Ops::Reconstruction::BackupSet.render(result)
-      export(config, registry, result, options[:export]) if options[:export]
+      say Nabu::Ops::Reconstruction::BackupSet.render(result, compact: !destination.nil?)
+      return unless destination
+
+      destination.check_space!(options[:sizes] ? result.total_bytes : nil)
+      export(config, registry, result, destination.path)
+    rescue Nabu::Ops::Reconstruction::Destination::Refused, Nabu::Ops::Reconstruction::CrawlPause::Error,
+           Nabu::Shell::Error, SystemCallError => e
+      close_sizing_line
+      raise Thor::Error, "reconstruct backupset#{' --export' if options[:export]}: #{e.message}"
     ensure
       ledger&.disconnect
     end
@@ -237,8 +264,11 @@ module Nabu
     def check(path)
       manifest = Nabu::Ops::Reconstruction::Manifest.load(path)
       scope = options[:scope] && parse_scope(options[:scope], Nabu::SourceRegistry.load(Nabu::Config.load.sources_path))
-      rows = Nabu::Ops::Reconstruction::Manifest.check(manifest, root: options[:root] || Config::PROJECT_ROOT,
-                                                                 scope: scope)
+      progress = byte_progress
+      rows = progress.watch do
+        Nabu::Ops::Reconstruction::Manifest.check(manifest, root: options[:root] || Config::PROJECT_ROOT,
+                                                            scope: scope, progress: progress)
+      end
       say Nabu::Ops::Reconstruction::Manifest.render_check(rows, reference: manifest["reference"], scope: scope,
                                                                  total: Array(manifest["trees"]).size)
       bad = rows.count { |row| row.status != :ok }
@@ -334,8 +364,9 @@ module Nabu
       def run_receive(here, registry, manifest, dest, root, scope)
         dry = options[:dry_run]
         marks = Nabu::Ops::CrawlPositions.new(dir: File.join(here.local_dir, Nabu::Ops::Trickle::DIRNAME))
+        progress = byte_progress
         receive = Nabu::Ops::Reconstruction::Receive.new(
-          manifest: manifest, drive: dest, root: root, scope: scope, marks: marks,
+          manifest: manifest, drive: dest, root: root, scope: scope, marks: marks, progress: progress,
           position: ->(slug, dir) { crawl_position(registry, slug, dir) },
           running: lambda { |slug|
             paths = Nabu::Ops::Trickle::Paths.for(local_dir: here.local_dir, slug: slug)
@@ -344,16 +375,16 @@ module Nabu
         )
         say "reconstruct receive#{' (dry run — nothing is written)' if dry}: scope #{scope} from #{dest} into #{root}"
         say "1. the drive's copy against its record"
-        receive.check_drive!
+        progress.watch { receive.check_drive! }
         items = receive.plan
         say "2. the copy"
         say Nabu::Ops::Reconstruction::Receive.render_plan(items, dry_run: dry)
         receive.refuse!(items)
         unless dry
-          copied = receive.copy!(items)
+          copied = progress.watch { receive.copy!(items) }
           say "copied #{copied} file(s)#{' — already here, nothing to copy' if copied.zero?}"
           say "3. this checkout against the record"
-          receive.check_here!
+          progress.watch { receive.check_here! }
         end
         say "4. positions"
         # The card for the received crawls only (the record names every
@@ -417,12 +448,43 @@ module Nabu
         File.exist?(path) ? Nabu::Store.connect(path, readonly: true) : nil
       end
 
+      # The live line of a pass over bytes (copy, digest, check), on
+      # stderr beside every other progress line; the terminal's width is
+      # the one-physical-row clamp's.
+      def byte_progress
+        Nabu::ByteProgress.new(io: $stderr, width: -> { Nabu::CLI::ProgressLine.width })
+      end
+
+      # The sizing pass (one `du` per path — minutes on a full library)
+      # names the path it is on: rewritten in place on a terminal, one
+      # opening line in a log.
+      def sizing_line
+        return nil unless options[:sizes]
+
+        @sized = 0
+        lambda do |path|
+          @sized += 1
+          if $stderr.tty?
+            label = path.delete_prefix("#{self.class.library_root}/")
+            $stderr.print(Nabu::CLI::ProgressLine.render(lead: "  sizing the set: path #{@sized} ", label: label,
+                                                         tail: ""))
+          elsif @sized == 1
+            warn "  sizing the set (one du per path)…"
+          end
+        end
+      end
+
+      def close_sizing_line
+        $stderr.print("\r\e[K") if @sized&.positive? && $stderr.tty?
+        @sized = nil
+      end
+
       # digest_root: where the trees are digested (the export's copy);
       # nil digests the live tree in place. The record always describes
       # the WHOLE set (all_entries); a scoped export passes digest_scope,
       # the earlier record's trees and the digests the copy already took.
       def build_manifest(config, registry, catalog, set, trees:, digest_root: nil, digest_scope: nil,
-                         previous_trees: [], digests: {}, positions: nil)
+                         previous_trees: [], digests: {}, positions: nil, progress: nil)
         absent = Nabu::Ops::Reconstruction::Verify.absent_layers(
           capabilities: YAML.safe_load_file(CAPABILITIES_PATH),
           homes: Nabu::Ops::Reconstruction::Verify::Homes.from_config(config)
@@ -431,7 +493,7 @@ module Nabu
           registry: registry, catalog: catalog, entries: set.all_entries,
           root: self.class.library_root, canonical_dir: config.canonical_dir, trees: trees, digest_root: digest_root,
           as_of: Date.today.iso8601, absent_layers: absent, digest_scope: digest_scope,
-          previous_trees: previous_trees, digests: digests, positions: positions,
+          previous_trees: previous_trees, digests: digests, positions: positions, progress: progress,
           commit: Nabu::Shell.run("git", "-C", Config::PROJECT_ROOT, "rev-parse", "HEAD").strip
         ).build
       end
@@ -451,25 +513,36 @@ module Nabu
         # COPIED (its lanes read over DEST), the "which copy is newest" the
         # other box reads with `reconstruct positions --against`.
         positions = ->(slug) { crawl_position(registry, slug, File.join(dest, "canonical", slug)) }
+        progress = byte_progress
         builder = lambda do |digest_root:, digest_scope:, previous_trees:, digests:|
           build_manifest(config, registry, catalog, result, trees: true, digest_root: digest_root,
                                                             digest_scope: digest_scope, previous_trees: previous_trees,
-                                                            digests: digests, positions: positions)
+                                                            digests: digests, positions: positions, progress: progress)
         end
         crawl_state = ->(slug) { Nabu::Ops::Reconstruction::Carry.state_files(local_dir: config.local_dir, slug: slug) }
         transfer = Nabu::Ops::Reconstruction::Transfer.new(result: result, root: self.class.library_root, dest: dest,
                                                            manifest: builder, out: $stdout, crawl_state: crawl_state,
-                                                           pause: crawl_pause(config, registry))
-        transfer.run!
-        if result.scope
-          say "reconstruct backupset: wrote #{transfer.manifest_path} — on the receiving box, in its checkout: " \
-              "`bin/nabu reconstruct receive DEST --scope #{result.scope}`"
-        else
-          say "reconstruct backupset: wrote #{transfer.manifest_path} — on the receiving box: restore with one " \
-              "rsync back, then `nabu reconstruct check #{Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE}`"
-        end
+                                                           pause: crawl_pause(config, registry), progress: progress)
+        progress.watch { transfer.run! }
+        say "reconstruct backupset: wrote #{transfer.manifest_path}"
+        say export_next_step(result)
       ensure
         catalog&.disconnect
+      end
+
+      # What the receiving box runs. `receive` moves sources only: a copy
+      # that takes the instance or the vectors (the whole set, or a scope
+      # naming them) is restored by one rsync back and proven by check.
+      def export_next_step(result)
+        scope = result.scope
+        if scope && !scope.classes.to_a.intersect?(Nabu::Ops::Reconstruction::Receive::NOT_RECEIVED)
+          return "on the receiving box, in its checkout: `bin/nabu reconstruct receive DEST --scope #{scope}`"
+        end
+
+        record = Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE
+        scoped = scope ? " --scope #{scope}" : ""
+        "on the receiving box: `bin/nabu reconstruct check DEST/#{record} --root DEST#{scoped}`, then in its " \
+          "checkout `rsync -a DEST/ ./` and `bin/nabu reconstruct check #{record}#{scoped}`"
       end
 
       # A live crawl is paused for the length of its own tree's copy,

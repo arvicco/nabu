@@ -3763,6 +3763,30 @@ A correct partial copy therefore reads correct, and a missing, short or
 changed file inside the scope still fails, with the file and byte delta
 stated.
 
+**The whole library, and what the operator sees.** `reconstruct
+backupset --whole` puts every wired source's tree in the set whatever
+its last sync measured (`BackupSet`'s `whole:`), so each attic travels
+inside its tree, no attic-only entry remains and nothing is re-fetched
+on the receiver; its restore is one rsync back, and the card says so. An
+export judges its destination FIRST (`Reconstruction::Destination`),
+before the set is sized: a directory or creatable, its volume mounted
+when the path lies under `/Volumes` (the refusal lists the mounted
+volumes), and — once sized — room for what the copy still lacks; a
+refusal is one line, and a system error during the copy is reported the
+same way. Every pass over the set's bytes reports to one
+`Nabu::ByteProgress`: the copy (each file's size as rsync lands it, via
+`--out-format`; an entry settles at its full size, so files already at
+the destination count as done), the digest and `reconstruct check`
+(files are hashed in 8 MiB chunks, so one large file moves the line),
+and `receive`'s two checks and its copy. The line names the path, its
+place among the paths, bytes done of the total, percent, rate, time
+left and elapsed; on a terminal it is rewritten in place and clamped to
+one row, in a log it prints every 30 seconds, and a heartbeat thread
+re-renders it while a single statement holds. The sizing pass (one `du`
+per path, each tree sized once) names the path it is on. With
+`--export` the card is one line per path class; the full list stays the
+card on its own.
+
 **Receiving a scoped copy is one command.** `reconstruct receive DEST
 --scope S` (`Reconstruction::Receive`) runs the receiving box's whole
 half in order and stops at the first failure: (1) the drive's copy

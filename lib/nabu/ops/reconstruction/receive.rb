@@ -56,7 +56,9 @@ module Nabu
         # the receiving checkout. scope: a Scope. marks: this box's
         # CrawlPositions. position: (slug, dir) → the crawl Position of a
         # tree, nil when none. running: slug → a live crawl pid here, nil.
-        def initialize(manifest:, drive:, root:, scope:, marks:, position:, running:, out: $stdout)
+        # progress: a ByteProgress for the two checks and the copy.
+        def initialize(manifest:, drive:, root:, scope:, marks:, position:, running:, out: $stdout, progress: nil)
+          @progress = progress
           @manifest = manifest
           @drive = File.expand_path(drive)
           @root = File.expand_path(root)
@@ -135,19 +137,16 @@ module Nabu
 
         # Copy every item (rsync -a, never --delete); returns the files copied.
         def copy!(items)
-          items.sum do |item|
-            source = File.join(@drive, item.rel)
-            target = File.join(@root, item.rel)
-            if File.directory?(source)
-              FileUtils.mkdir_p(target)
-              Nabu::Shell.run("rsync", "-a", "#{source}/", "#{target}/")
-            else
-              FileUtils.mkdir_p(File.dirname(target))
-              Nabu::Shell.run("rsync", "-a", source, "#{File.dirname(target)}/")
-            end
-            @out.puts("  received #{item.rel} (#{plural(item.pending)})")
+          progress = @progress || ByteProgress::Null.new
+          progress.phase("receive", total: nil, count: items.size)
+          copied = items.sum do |item|
+            progress.entry(item.rel)
+            copy_item(item, progress)
+            progress.interrupt { @out.puts("  received #{item.rel} (#{plural(item.pending)})") }
             item.pending
           end
+          progress.finish
+          copied
         end
 
         def self.render_plan(items, dry_run:)
@@ -160,8 +159,20 @@ module Nabu
 
         private
 
+        def copy_item(item, progress)
+          source = File.join(@drive, item.rel)
+          target = File.join(@root, item.rel)
+          if File.directory?(source)
+            FileUtils.mkdir_p(target)
+            BackupSet.rsync(["rsync", "-a", BackupSet::OUT_FORMAT, "#{source}/", "#{target}/"], progress)
+          else
+            FileUtils.mkdir_p(File.dirname(target))
+            BackupSet.rsync(["rsync", "-a", BackupSet::OUT_FORMAT, source, "#{File.dirname(target)}/"], progress)
+          end
+        end
+
         def check!(root, failure)
-          rows = Manifest.check(@manifest, root: root, scope: @scope)
+          rows = Manifest.check(@manifest, root: root, scope: @scope, progress: @progress || ByteProgress::Null.new)
           @out.print(Manifest.render_check(rows, reference: @manifest["reference"], scope: @scope,
                                                  total: Array(@manifest["trees"]).size))
           bad = rows.count { |row| row.status != :ok }
