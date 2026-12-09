@@ -198,12 +198,15 @@ class ReconstructionBackupSetTest < Minitest::Test
     File.write(File.join(@canonical, "alpha", "a.txt"), "x" * 5000)
     text = BackupSet.render(build(whole: true, sizes: true), compact: true)
 
-    assert_match(%r{^ +-  the instance \(local/\)}, text)
-    assert_match(/^ +[\d.]+ KiB  3 source trees$/, text)
-    assert_match(/^ +-  2 manual-drop trees$/, text)
-    assert_match(/^ +-  paced-crawl trees$/, text)
+    # An empty directory sizes as 0 on APFS and as one block on ext4: the
+    # size column is "-" or a figure, the class words are the claim.
+    size = /(?:-|[\d.]+ \S+)/
+    assert_match(%r{^ +#{size}  the instance \(local/\)}, text)
+    assert_match(/^ +#{size}  3 source trees$/, text)
+    assert_match(/^ +#{size}  2 manual-drop trees$/, text)
+    assert_match(/^ +#{size}  paced-crawl trees$/, text)
     refute_includes text, @canonical, "no path is listed"
-    assert_includes text, "backup set: 8 paths"
+    assert_match(/^backup set: 8 paths/, text)
   end
 
   def test_each_tree_is_sized_once_and_announced_before_its_du
