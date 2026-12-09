@@ -2,6 +2,7 @@
 
 require "digest"
 require "find"
+require_relative "../../byte_progress"
 require "fileutils"
 require "json"
 require "pathname"
@@ -93,10 +94,13 @@ module Nabu
         # Position) of a crawl tree as copied — given, the record carries a
         # crawls: section, the "which copy is newest" a receiving box reads
         # (`reconstruct positions --against`).
+        # progress: a ByteProgress told each tree as it is digested and the
+        # bytes as they are read (the caller opens and closes the pass).
         def initialize(registry:, catalog:, root:, canonical_dir:, commit:, as_of:, entry_paths: nil, entries: nil,
                        trees: true, absent_layers: [], digest_root: nil, held_count: nil, pins: nil,
-                       digest_scope: nil, previous_trees: [], digests: {}, positions: nil)
+                       digest_scope: nil, previous_trees: [], digests: {}, positions: nil, progress: nil)
           @positions = positions
+          @progress = progress || ByteProgress::Null.new
           @registry = registry
           @catalog = catalog
           @entries = entries || Array(entry_paths).map { |path| TreeEntry.new(path: path, kind: nil, slug: nil) }
@@ -169,32 +173,61 @@ module Nabu
         def self.load(path) = YAML.safe_load_file(path)
 
         # { "bytes", "files", "sha256" } for a path, or nil when absent.
-        def self.digest(path)
+        # on_bytes: called with each chunk's size as it is read.
+        def self.digest(path, on_bytes: nil)
           stat = File.lstat(path)
           if stat.symlink?
             target = File.readlink(path)
             { "bytes" => target.bytesize, "files" => 1, "sha256" => Digest::SHA256.hexdigest(target) }
           elsif stat.directory?
-            directory_digest(path)
+            directory_digest(path, on_bytes)
           else
-            { "bytes" => stat.size, "files" => 1, "sha256" => Digest::SHA256.file(path).hexdigest }
+            { "bytes" => stat.size, "files" => 1, "sha256" => file_sha(path, on_bytes) }
           end
         rescue Errno::ENOENT
           nil
         end
 
+        CHUNK = 8 * 1024 * 1024
+
+        # A file's sha256, read in chunks so a multi-gigabyte file reports
+        # its progress (the digest equals Digest::SHA256.file's).
+        def self.file_sha(path, on_bytes)
+          return Digest::SHA256.file(path).hexdigest if on_bytes.nil?
+
+          sha = Digest::SHA256.new
+          File.open(path, "rb") do |file|
+            while (chunk = file.read(CHUNK))
+              sha.update(chunk)
+              on_bytes.call(chunk.bytesize)
+            end
+          end
+          sha.hexdigest
+        end
+        private_class_method :file_sha
+
         # Re-digest every trees[] path under root and compare — only the
         # trees +scope+ takes, when given (a partial receiver is checked on
         # what it took, never failed for what it did not).
-        def self.check(manifest, root:, scope: nil)
+        # progress: a ByteProgress — the pass is opened here over the
+        # record's own byte counts and closed with its summary.
+        def self.check(manifest, root:, scope: nil, progress: ByteProgress::Null.new)
           trees = Array(manifest["trees"])
           trees = trees.select { |tree| scope.tree?(**tag(tree)) } if scope
+          progress.phase("check", total: trees.sum { |tree| tree["bytes"].to_i }, count: trees.size)
+          rows = check_rows(trees, root, progress)
+          progress.finish
+          rows
+        end
+
+        def self.check_rows(trees, root, progress)
           trees.map do |tree|
+            progress.entry(tree["path"], bytes: tree["bytes"])
             if tree["sha256"].nil?
               next CheckRow.new(path: tree["path"], status: :undigested, expected: tree, actual: nil)
             end
 
-            actual = digest(File.expand_path(tree["path"], root))
+            actual = digest(File.expand_path(tree["path"], root), on_bytes: progress.method(:add))
             status = if actual.nil? then :absent
                      elsif actual["sha256"] == tree["sha256"] && actual["bytes"] == tree["bytes"] then :ok
                      else :mismatch
@@ -202,6 +235,7 @@ module Nabu
             CheckRow.new(path: tree["path"], status: status, expected: tree, actual: actual)
           end
         end
+        private_class_method :check_rows
 
         def self.tag(tree) = Scope.tree_tag(tree)
 
@@ -248,7 +282,7 @@ module Nabu
         end
         private_class_method :count_delta
 
-        def self.directory_digest(dir)
+        def self.directory_digest(dir, on_bytes = nil)
           lines = []
           bytes = 0
           prefix = "#{dir.chomp('/')}/"
@@ -263,7 +297,7 @@ module Nabu
               sha = Digest::SHA256.hexdigest(target)
             else
               bytes += stat.size
-              sha = Digest::SHA256.file(path).hexdigest
+              sha = file_sha(path, on_bytes)
             end
             lines << "#{relpath}\t#{sha}\n".b
           end
@@ -361,7 +395,9 @@ module Nabu
               next row.merge(prior&.dig("sha256") ? prior.slice(*undigested.keys) : undigested)
             end
 
-            digest = @digests[rel] || self.class.digest(File.join(@digest_root, rel))
+            @progress.entry(rel, bytes: entry.respond_to?(:bytes) ? entry.bytes : nil)
+            digest = @digests[rel] || self.class.digest(File.join(@digest_root, rel), on_bytes: @progress.method(:add))
+            @progress.entry_done
             next if digest.nil?
 
             row.merge(digest)

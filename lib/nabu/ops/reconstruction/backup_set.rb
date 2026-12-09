@@ -4,6 +4,7 @@ require "fileutils"
 require "pathname"
 require_relative "source_class"
 require_relative "../../eta"
+require_relative "../../byte_progress"
 
 module Nabu
   module Ops
@@ -66,13 +67,15 @@ module Nabu
         # whole set (the one full reference record describes all of it);
         # uncarried: scope slugs whose tree is not in the set at all (they
         # re-sync from upstream on the receiver).
+        # whole: the set carries every source tree (--whole) — nothing is
+        # left to re-fetch but what no tree holds.
         Result = Data.define(:entries, :threshold, :resync_count, :resync_seconds, :resync_unmeasured,
-                             :all_entries, :scope, :uncarried) do
+                             :all_entries, :scope, :uncarried, :whole) do
           def initialize(entries:, threshold:, resync_count:, resync_seconds:, resync_unmeasured:,
-                         all_entries: nil, scope: nil, uncarried: [])
+                         all_entries: nil, scope: nil, uncarried: [], whole: false)
             super(entries: entries, threshold: threshold, resync_count: resync_count,
                   resync_seconds: resync_seconds, resync_unmeasured: resync_unmeasured,
-                  all_entries: all_entries || entries, scope: scope, uncarried: uncarried)
+                  all_entries: all_entries || entries, scope: scope, uncarried: uncarried, whole: whole)
           end
 
           def total_bytes = entries.sum { |entry| entry.bytes.to_i }
@@ -85,8 +88,14 @@ module Nabu
           end
         end
 
+        # whole: carry every wired source's tree, measured or not — the
+        # whole library, nothing re-fetched. on_size: called with each
+        # path before its `du` (the sizing pass is minutes on a full
+        # library; the caller shows it).
         def initialize(registry:, verdicts:, ledger:, canonical_dir:, local_dir:, vectors_path:,
-                       threshold: HUGE_SYNC_SECONDS, sizes: true)
+                       threshold: HUGE_SYNC_SECONDS, sizes: true, whole: false, on_size: nil)
+          @whole = whole
+          @on_size = on_size
           @registry = registry
           @verdicts = verdicts
           @ledger = ledger
@@ -101,11 +110,26 @@ module Nabu
           entries = instance_entries + rail_entries + manual_entries + huge_entries + attic_entries
           count, seconds, unmeasured = resync_remainder(entries)
           Result.new(entries: entries, threshold: @threshold, resync_count: count,
-                     resync_seconds: seconds, resync_unmeasured: unmeasured)
+                     resync_seconds: seconds, resync_unmeasured: unmeasured, whole: @whole)
         end
 
-        def self.render(result)
-          lines = ["reconstruct backupset — the combined path: back up these, re-sync the rest", ""]
+        CLASS_WORDS = {
+          "instance" => "the instance (local/) — nothing regenerates it",
+          "vectors" => "the semantic vectors",
+          "crawls" => "paced-crawl trees",
+          "manual" => "manual-drop trees",
+          "huge" => "source trees",
+          "attics" => "attics of trees not carried",
+          "crawl_state" => "crawl state files"
+        }.freeze
+
+        # compact: one line per path class instead of one per path — the
+        # card an export prints before it copies (a whole library is
+        # hundreds of paths; the full list is the card on its own).
+        def self.render(result, compact: false)
+          title = "the combined path: back up these, re-sync the rest"
+          title = "the whole library: every source tree carried" if result.whole
+          lines = ["reconstruct backupset — #{title}", ""]
           if result.scope
             lines[0] += " (scope: #{result.scope} — #{result.entries.size} of #{result.all_entries.size} paths)"
             unless result.uncarried.empty?
@@ -113,10 +137,7 @@ module Nabu
               lines << ""
             end
           end
-          result.entries.each do |entry|
-            size = (entry.bytes ? human(entry.bytes) : "-").rjust(8)
-            lines << "  #{size}  #{entry.path}  — #{entry.reason}"
-          end
+          lines.concat(compact ? class_lines(result) : entry_lines(result))
           lines << ""
           total = result.total_bytes
           sized = total.positive? ? " · #{human(total)}" : nil
@@ -125,14 +146,49 @@ module Nabu
                       "#{Eta.format_seconds(result.resync_seconds)} summed measured compute"
           remainder += " · #{result.resync_unmeasured} unmeasured" if result.resync_unmeasured.positive?
           lines << remainder
-          lines << "threshold: a last sync at/past #{result.threshold / 60} min puts a tree in the set"
+          unless result.whole
+            lines << "threshold: a last sync at/past #{result.threshold / 60} min puts a tree in the set"
+          end
           lines << ""
-          lines << "restore order: 1. reconstruct check --root DEST  2. clone + bundle install + rake tools:*  " \
-                   "3. restore the set, .attic/ subtrees aside  4. enable + sync the remainder desk by desk " \
-                   "(the Book's command path)  5. restore the .attic/ subtrees (after each source's first " \
-                   "sync)  6. the rebuild  7. reconstruct verify --against"
+          lines << restore_order(result)
           "#{lines.join("\n")}\n"
         end
+
+        def self.entry_lines(result)
+          result.entries.map do |entry|
+            size = (entry.bytes ? human(entry.bytes) : "-").rjust(8)
+            "  #{size}  #{entry.path}  — #{entry.reason}"
+          end
+        end
+        private_class_method :entry_lines
+
+        def self.class_lines(result)
+          result.entries.group_by(&:kind).map do |kind, entries|
+            bytes = entries.sum { |entry| entry.bytes.to_i }
+            size = (bytes.positive? ? human(bytes) : "-").rjust(10)
+            count = entries.size == 1 ? "" : "#{entries.size} "
+            "  #{size}  #{count}#{CLASS_WORDS.fetch(kind.to_s, kind.to_s)}"
+          end
+        end
+        private_class_method :class_lines
+
+        # An attic-only entry (canonical/SLUG/.attic of a tree the set does
+        # not carry) is restored after its source's first sync — a git
+        # source's first fetch clones into an empty directory. An attic
+        # INSIDE a carried tree travels with the tree.
+        def self.restore_order(result)
+          if result.scope.nil? && result.entries.none? { |entry| entry.kind == "attics" } && result.resync_count.zero?
+            return "restore order: 1. reconstruct check --root DEST  2. clone + bundle install + rake tools:*  " \
+                   "3. rsync -a DEST/ into the checkout  4. reconstruct check  5. the rebuild  " \
+                   "6. reconstruct verify --against"
+          end
+
+          "restore order: 1. reconstruct check --root DEST  2. clone + bundle install + rake tools:*  " \
+            "3. restore the set, its attic-only entries aside (an attic inside a carried tree travels with it)  " \
+            "4. enable + sync the remainder desk by desk (the Book's command path)  5. restore the attic-only " \
+            "entries (after each source's first sync)  6. the rebuild  7. reconstruct verify --against"
+        end
+        private_class_method :restore_order
 
         # Materialize the computed set under dest at its repo-relative
         # paths (rsync per entry, so a re-run refreshes in place and an
@@ -150,24 +206,42 @@ module Nabu
         # around: (entry, rel, copy) → wraps one entry's copy (copy.call
         # runs the rsync) — the transfer's hook for pausing a live crawl
         # around its own tree (Reconstruction::Transfer).
-        def self.export(result, root:, dest:, around: nil)
+        #
+        # progress: a ByteProgress — one entry per path, the bytes of each
+        # file as rsync reports it copied (--out-format; files already at
+        # dest are reported by no line and settle with their entry).
+        def self.export(result, root:, dest:, around: nil, progress: ByteProgress::Null.new)
           root = File.expand_path(root)
           result.entries.each do |entry|
             rel = Pathname(File.expand_path(entry.path)).relative_path_from(Pathname(root)).to_s
             yield rel, entry.bytes if block_given?
+            progress.entry(rel, bytes: entry.bytes)
             # Per entry, into its own parent under dest: portable where
             # rsync --relative's /./ anchor is not (macOS openrsync).
             target = File.join(dest, File.dirname(rel))
             copy = lambda do
               FileUtils.mkdir_p(target)
-              Nabu::Shell.run(*rsync_argv(entry, File.join(root, rel), "#{target}/"))
+              rsync(rsync_argv(entry, File.join(root, rel), "#{target}/"), progress)
             end
             around ? around.call(entry, rel, copy) : copy.call
+            progress.entry_done
+          end
+        end
+
+        # One line per transferred item: "<bytes> <name>". A directory's
+        # own line (name ending "/") carries no file bytes.
+        OUT_FORMAT = "--out-format=%l %n"
+
+        # Run one rsync, reporting each copied file's bytes as it lands.
+        def self.rsync(argv, progress)
+          Nabu::Shell.stream(*argv) do |line|
+            bytes, name = line.split(" ", 2)
+            progress.add(bytes.to_i) if bytes&.match?(/\A\d+\z/) && name && !name.chomp.end_with?("/")
           end
         end
 
         def self.rsync_argv(entry, source, target)
-          argv = ["rsync", "-a", "--delete"]
+          argv = ["rsync", "-a", "--delete", OUT_FORMAT]
           unless entry.excludes.empty?
             # Anchored at the transfer root, which holds the entry's own
             # basename: "/local/trickle/*.pid".
@@ -178,19 +252,7 @@ module Nabu
         end
         private_class_method :rsync_argv
 
-        def self.human(bytes)
-          return "#{bytes} B" if bytes < 1024
-
-          units = %w[KiB MiB GiB TiB]
-          value = bytes.to_f
-          unit = units[0]
-          units.each do |u|
-            value /= 1024
-            unit = u
-            break if value < 1024
-          end
-          format("%<value>.1f %<unit>s", value: value, unit: unit)
-        end
+        def self.human(bytes) = ByteProgress.human(bytes)
 
         private
 
@@ -223,7 +285,7 @@ module Nabu
         # human hours, not compute, so the tree is carried by class or by
         # the manual_drop flag beside another class (a granted drop).
         def manual_entries
-          (drop_slugs - crawl_slugs).filter_map do |slug|
+          @manual_entries ||= (drop_slugs - crawl_slugs).filter_map do |slug|
             tree = File.join(@canonical_dir, slug)
             next unless Dir.exist?(tree)
 
@@ -242,14 +304,17 @@ module Nabu
           @drop_slugs ||= @verdicts.select { |v| v.klass == :manual || v.manual_drop }.map(&:slug)
         end
 
+        # Memoized with manual_entries: the attic pass asks both again, and
+        # each entry is one `du` of its tree.
         def huge_entries
           wired_slugs = @registry.each_source.select(&:wired).map(&:slug)
-          (wired_slugs - crawl_slugs - drop_slugs).sort.filter_map do |slug|
-            seconds = Eta.last_sync(@ledger, slug: slug)&.seconds
-            next unless seconds && seconds >= @threshold
-
+          @huge_entries ||= (wired_slugs - crawl_slugs - drop_slugs).sort.filter_map do |slug|
             tree = File.join(@canonical_dir, slug)
             next unless Dir.exist?(tree)
+            next entry(tree, "the whole library — carried, not re-fetched", kind: "huge", slug: slug) if @whole
+
+            seconds = Eta.last_sync(@ledger, slug: slug)&.seconds
+            next unless seconds && seconds >= @threshold
 
             entry(tree, "extra-huge: last re-sync measured #{Eta.format_seconds(seconds)}", kind: "huge", slug: slug)
           end
@@ -287,6 +352,7 @@ module Nabu
         end
 
         def entry(path, reason, excludes: [], kind: nil, slug: nil)
+          @on_size&.call(path) if @sizes
           Entry.new(path: path, reason: reason, bytes: @sizes ? size_of(path) : nil, excludes: excludes, kind: kind,
                     slug: slug)
         end

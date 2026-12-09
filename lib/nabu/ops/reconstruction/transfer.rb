@@ -38,8 +38,12 @@ module Nabu
         # before the crawl resumes (nil = no crawl is live, or none is
         # looked for).
         # digest: path → its digest (Manifest.digest; a seam for tests).
+        # progress: a ByteProgress — the copy and the digest are each one
+        # pass on it (the manifest callable reports its trees to the same
+        # object); without one, each path is announced as one plain line.
         def initialize(result:, root:, dest:, manifest:, out: $stdout, crawl_state: nil,
-                       scrub: Carry.method(:scrub!), pause: nil, digest: Manifest.method(:digest))
+                       scrub: Carry.method(:scrub!), pause: nil, digest: Manifest.method(:digest), progress: nil)
+          @progress = progress
           @pause = pause
           @digest = digest
           @result = result
@@ -59,20 +63,43 @@ module Nabu
         def run!
           previous = previous_trees
           set = with_crawl_state(@result)
-          BackupSet.export(set, root: @root, dest: @dest, around: method(:copy_entry)) do |rel, bytes|
-            sized = bytes ? " (#{BackupSet.human(bytes)})" : ""
-            @out.puts("  exporting #{rel}#{sized}")
-          end
+          copy(set)
           scrub_copy
-          @out.puts("exported #{set.entries.size} path(s) to #{@dest}; digesting into the record " \
-                    "(reads every carried byte)…")
+          say("exported #{set.entries.size} path(s) to #{@dest}; digesting into the record " \
+              "(reads every carried byte)…")
+          @progress&.phase("digest", total: bytes_of(@result), count: @result.entries.size)
           record = @manifest.call(digest_root: @dest, digest_scope: @result.scope, previous_trees: previous,
                                   digests: @digests)
+          @progress&.finish
           Manifest.write(record, manifest_path)
           record
         end
 
         private
+
+        def copy(set)
+          @progress&.phase("copy", total: bytes_of(set), count: set.entries.size)
+          BackupSet.export(set, root: @root, dest: @dest, around: method(:copy_entry),
+                                progress: @progress || ByteProgress::Null.new) do |rel, bytes|
+            next if @progress
+
+            sized = bytes ? " (#{BackupSet.human(bytes)})" : ""
+            @out.puts("  exporting #{rel}#{sized}")
+          end
+          @progress&.finish
+        end
+
+        # A sized set's bytes; nil when its sizes were skipped.
+        def bytes_of(set)
+          total = set.entries.sum { |entry| entry.bytes.to_i }
+          total.positive? ? total : nil
+        end
+
+        # A durable line: the live progress line (when one is shown)
+        # steps aside for it.
+        def say(line)
+          @progress ? @progress.interrupt { @out.puts(line) } : @out.puts(line)
+        end
 
         # A scoped copy that leaves the instance behind still carries each
         # copied crawl source's own state files (crawl_state entries: copied,
@@ -97,9 +124,9 @@ module Nabu
           done = @scrub.call(local_dir: local)
           return if done.values.all?(&:empty?)
 
-          @out.puts("runner state stripped from the copy: #{done[:cards].size} run card(s) carried as " \
-                    "stopped-resumable, #{done[:approvals].size} approval(s) with open runs closed, " \
-                    "#{done[:removed].size} pid/stop/seen file(s) removed")
+          say("runner state stripped from the copy: #{done[:cards].size} run card(s) carried as " \
+              "stopped-resumable, #{done[:approvals].size} approval(s) with open runs closed, " \
+              "#{done[:removed].size} pid/stop/seen file(s) removed")
         end
 
         # A crawl tree is copied with its live crawl paused and checked
@@ -116,6 +143,7 @@ module Nabu
         end
 
         def exact!(rel)
+          say("  #{rel}: checking the copy against the tree (reads both in full)…")
           paused = @digest.call(File.join(@root, rel))
           copied = @digest.call(File.join(@dest, rel))
           unless paused == copied
@@ -125,7 +153,7 @@ module Nabu
           end
 
           @digests[rel] = copied
-          @out.puts("  #{rel}: the copy matches the paused tree exactly (#{words(copied)})")
+          say("  #{rel}: the copy matches the paused tree exactly (#{words(copied)})")
         end
 
         def words(digest)

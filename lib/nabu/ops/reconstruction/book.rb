@@ -326,12 +326,24 @@ module Nabu
            "digested, every other path keeps the digest of an earlier copy to the same place. " \
            "`bin/nabu reconstruct check` and `bin/nabu reconstruct verify --against` take the same " \
            "`--scope` option, so a correct partial copy reads correct.", "",
-           "Restore order, on the receiving box: prove the bytes arrived with `bin/nabu reconstruct check " \
-           "DEST/reconstruction-manifest.yml --root DEST`, then clone and tools (section 1), then restore the " \
-           "set — all but its `.attic/` subtrees — then enable and sync the remainder desk by desk (section 3), " \
-           "then restore the `.attic/` subtrees, each after its source's first sync (a git source's first " \
-           "fetch clones into an empty directory, and a restored attic alone makes it non-empty), then the " \
-           "rebuild (section 4), then `bin/nabu reconstruct verify --against` the same manifest."]
+           "The whole library travels with `bin/nabu reconstruct backupset --whole --export DEST`: every " \
+           "source's tree whatever its last sync measured, each attic inside its tree, beside the instance " \
+           "and the vectors. Nothing is re-fetched on the receiving box: after the arrival check and the " \
+           "clone, `rsync -a DEST/ ./` in the checkout restores it, a second `bin/nabu reconstruct check` " \
+           "proves the checkout, and the rebuild and `bin/nabu reconstruct verify --against` follow.", "",
+           "An export judges DEST before it sizes or copies anything: a directory, or creatable; on a " \
+           "mounted volume when under `/Volumes` (the refusal lists the mounted ones); and with room for " \
+           "what the copy still lacks. The sizing, the copy, the digest and `reconstruct check` each show " \
+           "one live line — the path, its place among the paths, bytes done of the total, the rate and the " \
+           "time left — rewritten in place on a terminal and printed every 30 seconds in a log.", "",
+           "Restore order, for the combined set on the receiving box: prove the bytes arrived with " \
+           "`bin/nabu reconstruct check DEST/reconstruction-manifest.yml --root DEST`, then clone and tools " \
+           "(section 1), then restore the set — all but its attic-only entries (the `.attic/` of a tree the " \
+           "set does not carry; an attic inside a carried tree travels with it) — then enable and sync the " \
+           "remainder desk by desk (section 3), then restore the attic-only entries, each after its " \
+           "source's first sync (a git source's first fetch clones into an empty directory, and a restored " \
+           "attic alone makes it non-empty), then the rebuild (section 4), then `bin/nabu reconstruct verify " \
+           "--against` the same manifest."]
         end
 
         # The operator's commands for moving one source (and its crawl) to

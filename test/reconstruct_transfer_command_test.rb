@@ -140,6 +140,74 @@ class ReconstructTransferCommandTest < Minitest::Test
 
   def record = Manifest.load(File.join(@drive, Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE))
 
+  # --- the destination is judged first, in one plain line -------------------
+
+  # The owner's failed first export (2026-12-09): the destination named a
+  # drive that was not mounted; the command sized the set, printed the
+  # whole card, then died in a stack trace at the first mkdir.
+  def test_an_unmounted_destination_is_refused_before_the_card_in_one_line
+    crawl_on_box_a
+    gone = "/Volumes/NABU-TEST-NO-SUCH-VOLUME/nabu-move"
+    out, err, status = on_box(@box_a) { run_cli(["reconstruct", "backupset", "--whole", "--export", gone]) }
+
+    assert_equal 1, status
+    assert_empty out, "no card before the refusal"
+    assert_match(%r{\Areconstruct backupset --export: no volume is mounted at /Volumes/NABU-TEST-NO-SUCH-VOLUME — },
+                 err)
+    assert_includes err, "mounted now:"
+    refute_match(/fileutils|Errno|\.rb:\d+/, err, "no stack trace")
+    assert_equal 1, err.lines.size
+  end
+
+  def test_a_destination_that_cannot_be_created_is_refused_in_one_line
+    locked = File.join(@tmp, "locked")
+    FileUtils.mkdir_p(locked)
+    FileUtils.chmod(0o555, locked)
+    out, err, status = on_box(@box_a) do
+      run_cli(["reconstruct", "backupset", "--export", File.join(locked, "x", "y"), "--no-sizes"])
+    end
+
+    assert_equal 1, status
+    assert_empty out
+    assert_match(/cannot be created: .*locked is not writable/, err)
+  ensure
+    FileUtils.chmod(0o755, locked)
+  end
+
+  # --- the whole library, with a line for every pass -------------------------
+
+  def test_a_whole_export_shows_each_pass_and_names_the_restore_that_works
+    crawl_on_box_a
+    out, err, status = on_box(@box_a) { run_cli(["reconstruct", "backupset", "--whole", "--export", @drive]) }
+
+    assert_nil status, err
+    assert_includes out, "the whole library: every source tree carried"
+    assert_match(/^ +\S+ \S+  paced-crawl trees$/, out, "the card is one line per class")
+    refute_includes out, "exporting ", "no line per path: the live line names the path"
+    assert_includes err, "sizing the set"
+    assert_match(%r{^  copy 0/\d+ }, err, "the copy opens its line")
+    assert_match(/^  copy: \d+ path\(s\), .* in /, err, "and closes it with a summary")
+    assert_match(/^  digest: \d+ path\(s\), .* in /, err)
+    assert_includes out,
+                    "on the receiving box: `bin/nabu reconstruct check DEST/reconstruction-manifest.yml --root DEST`"
+    assert_includes out, "`rsync -a DEST/ ./`"
+    refute_includes out, "reconstruct receive", "receive refuses the instance and the vectors"
+    assert_path_exists File.join(tree(@drive), "a.xml")
+  end
+
+  def test_check_shows_its_pass
+    crawl_on_box_a
+    export
+    out, err, status = on_box(@box_a) do
+      run_cli(["reconstruct", "check", File.join(@drive, "reconstruction-manifest.yml"), "--root", @drive,
+               "--scope", "rail"])
+    end
+
+    assert_nil status, err
+    assert_includes out, "ok         canonical/rail"
+    assert_match(/^  check: 1 path\(s\), .* in /, err)
+  end
+
   # --- the export wiring ----------------------------------------------------
 
   def test_export_pauses_the_live_crawl_and_carries_its_state_and_position

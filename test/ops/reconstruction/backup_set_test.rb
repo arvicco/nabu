@@ -161,8 +161,89 @@ class ReconstructionBackupSetTest < Minitest::Test
     assert_includes text, "upstream-deleted bytes"
     assert_includes text, "re-sync remainder: 3 wired sources"
     assert_includes text, "restore order:"
-    assert_match(%r{sync the remainder desk by desk.*restore the \.attic/ subtrees \(after each source's first sync\)},
+    assert_match(/sync the remainder desk by desk.*restore the attic-only entries \(after each source's first sync\)/,
                  text, "a restored attic alone blocks a git source's first clone")
+    assert_includes text, "an attic inside a carried tree travels with it"
+  end
+
+  # --whole: every wired source's tree is carried, measured or not; the
+  # attics travel inside their trees and nothing is left to re-fetch.
+  def test_whole_carries_every_wired_tree_and_leaves_no_attic_only_entry
+    result = build(whole: true)
+
+    %w[alpha huge gamma rail byhand slowhand].each do |slug|
+      assert_includes paths(result), File.join(@canonical, slug)
+    end
+    refute(result.entries.any? { |entry| entry.kind == "attics" }, "an attic inside a carried tree is no entry")
+    assert_equal 1, result.resync_count, "only the module with no tree is left"
+
+    text = BackupSet.render(result)
+
+    assert_includes text, "the whole library: every source tree carried"
+    assert_includes text, "the whole library — carried, not re-fetched"
+    refute_includes text, "extra-huge"
+    refute_includes text, "threshold:"
+  end
+
+  def test_a_set_with_nothing_to_resync_and_no_attic_only_entry_restores_by_one_copy
+    @registry = Nabu::SourceRegistry.new([entry("alpha"), entry("huge"), entry("rail"), entry("gamma"),
+                                          entry("byhand"), entry("slowhand")])
+    text = BackupSet.render(build(whole: true))
+
+    assert_includes text, "3. rsync -a DEST/ into the checkout  4. reconstruct check  5. the rebuild"
+    refute_includes text, "attic"
+  end
+
+  def test_the_compact_card_is_one_line_per_class
+    File.write(File.join(@canonical, "alpha", "a.txt"), "x" * 5000)
+    text = BackupSet.render(build(whole: true, sizes: true), compact: true)
+
+    assert_match(%r{^ +-  the instance \(local/\)}, text)
+    assert_match(/^ +[\d.]+ KiB  3 source trees$/, text)
+    assert_match(/^ +-  2 manual-drop trees$/, text)
+    assert_match(/^ +-  paced-crawl trees$/, text)
+    refute_includes text, @canonical, "no path is listed"
+    assert_includes text, "backup set: 8 paths"
+  end
+
+  def test_each_tree_is_sized_once_and_announced_before_its_du
+    announced = []
+    build(whole: true, sizes: true, on_size: ->(path) { announced << path })
+
+    assert_equal announced.uniq, announced, "no tree is sized twice"
+    assert_equal 8, announced.size
+  end
+
+  # The copy reports its bytes as they land: each file rsync copies, and
+  # an entry settled at its end (a re-run copies nothing and still counts).
+  class Recorder
+    attr_reader :events
+
+    def initialize = @events = []
+    def entry(label, bytes: nil) = @events << [:entry, label, bytes]
+    def add(bytes) = @events << [:add, bytes]
+    def entry_done = @events << [:done]
+  end
+
+  def test_export_reports_each_copied_files_bytes
+    File.write(File.join(@canonical, "rail", "page.xml"), "x" * 4321)
+    File.write(File.join(@canonical, "rail", "two.xml"), "y" * 1000)
+    dest = File.join(@tmp, "drive")
+    result = build
+
+    first = Recorder.new
+    BackupSet.export(result, root: @tmp, dest: dest, progress: first)
+
+    assert_includes first.events, [:entry, "canonical/rail", nil]
+    assert_includes first.events, [:add, 4321]
+    assert_includes first.events, [:add, 1000]
+    assert_equal result.entries.size, first.events.count([:done])
+
+    again = Recorder.new
+    BackupSet.export(result, root: @tmp, dest: dest, progress: again)
+
+    refute_includes again.events, [:add, 4321], "nothing is copied twice"
+    assert_equal result.entries.size, again.events.count([:done])
   end
 
   def test_export_materializes_the_set_at_repo_relative_paths_and_is_rerunnable
