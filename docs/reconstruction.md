@@ -112,11 +112,11 @@ Further acquisition recipes that serve no single registered source:
 - [IvdNT corpora (Gysseling, Oudnederlands) — acquisition](manual/ivdnt-corpora.md)
 - [Steingass 1892 — acquisition (library-shelf reference scan)](manual/steingass-1892.md)
 
-### Re-fetched under a recorded license grant — `granted`, 17 sources
+### Re-fetched under a recorded license grant — `granted`, 18 sources
 
 Access rides a license grant from the source, recorded in the instance config; with it in place the adapter re-fetches like any other. Obtaining a grant is a matter between the instance holder and the source, outside this public page.
 
-`aclt`, `ceipp-rongorongo`, `niupepa`,
+`aclt`, `bokselskap`, `ceipp-rongorongo`, `niupepa`,
 `starling`, plus 13 not listed (grant-gated holdings that are not public).
 
 ### Re-obtained under the source's terms — `restricted`, 7 sources

@@ -998,6 +998,14 @@ and placed by the register's own fields.
 `farpahc` adds the first Faroese: three Bible translations (Matthew
 1823, Acts and John from the 1937 New Testament) as parsed trees.
 
+`bokselskap` carries Norwegian on past the Middle Ages: the digital
+editions of Det norske språk- og litteraturselskap (bokselskap.no) —
+Magnus Lagabøte's laws and the medieval ballads, the Reformation
+chroniclers, Petter Dass, Holberg and Wessel, Wergeland, Bjørnson,
+Ibsen, Garborg, Hamsun and Undset — one document per edition, in the
+editions' own spelling, the editors' introductions and apparatus left
+out. Used on granted terms, credited beside every passage.
+
 ## 8ak. The P83 wave — the EEBO door (`eebo-tcp`; P83 — first sync owner-fired 2026-08-27, wired 2026-08-27)
 
 | | |

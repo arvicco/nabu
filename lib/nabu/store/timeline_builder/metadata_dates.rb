@@ -119,6 +119,9 @@ module Nabu
           #                               place = the title page's imprint town
           "blbooks" => :structured, # the BL catalogue's print year (raw_date ranges widen it),
           #                           class edition; place = the catalogued imprint place
+          "bokselskap" => :structured, # the catalogue's "Utgitt" year (first publication; the
+          #                              composition year of the medieval texts), else the title
+          #                              page's year; one-year envelope, no class; no place field
           "br-wikisource" => :edition_year_text, # P140: the scan Index Year= print year
           #                                         (≤ 1900, the dated cone; date_class edition)
           "bu-ajami" => :structured, # P124-1: a typed source-reference year or a date the item

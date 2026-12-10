@@ -1,0 +1,41 @@
+bokselskap:   # 02-sources row 488
+  adapter: Nabu::Adapters::Bokselskap
+  adopted: "2026-12-10"
+  # germanic: Norwegian literature from the medieval law and ballads to the
+  # 20th century — the Germanic desk's Norwegian line beside menota's Old
+  # Norwegian and memo's Dano-Norwegian novels.
+  axes: [germanic]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual   # a growing catalogue; a re-sync asks only for zips not yet held
+  index_policy: deferred   # paced-crawl citizen: ~1.3M passages expected (5 samples: 13,448), far past the in-place row budget — the index runs once after the load
+  # Bokselskap (bokselskap.no) — Det norske språk- og litteraturselskap's
+  # digital library with the National Library of Norway: 484 editions at
+  # the 2026-12-10 census (catalogue and download page agree), medieval to
+  # 20th century, from bokselskap.no's own transcriptions and NSL's, the
+  # National Library's, Henrik Ibsens skrifter's and other partners'
+  # critical editions, all TEI P5 served as XHTML. Document = edition, one
+  # html zip from the download page (tekster/html/<slug>.zip, stored
+  # verbatim under editions/), passage = paragraph / verse line / heading /
+  # stage direction (urn:nabu:bokselskap:<slug>:<division>.<k>). The
+  # epub/mobi/pdf twins, the online-reader pages and the catalogue's 913
+  # letter rows are rejected grains. Paced at 1 request a second (robots.txt
+  # names no delay), the whole cone in one slice, resumable via
+  # .bokselskap-crawl.json. Language nor (codemap → no), deliberately
+  # coarse: nothing upstream names a language form.
+  # EXPECTED FIRST SYNC (sample-estimated, the gate reconciles): ~484
+  # documents; ~486 requests, ~150–250 MB of zips, 10–15 min paced.
+  # The fetch right is not conveyed by a public licence, so a public clone
+  # does not carry it — the grant gate demands a recorded acknowledgment
+  # before the first fetch.
+  grant_required: true
+  grant:
+    terms: >-
+      the edition files used in a private research library only; the
+      editions credited (bokselskap.no, Det norske språk- og
+      litteraturselskap and each edition's publisher) beside every passage;
+      nothing republished
+    request_hint: >-
+      Contact bokselskap.no (Det norske språk- og litteraturselskap; the
+      address on the site's contact page) for a license grant, and promise
+      private research use only, credit beside every passage, and no
+      republication of the texts.

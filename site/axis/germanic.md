@@ -33,6 +33,7 @@ A source wears every desk it serves — these 64 answer this desk. Holdings are 
 | `adl` | texts | open | wired · manual | 161 docs / 520,701 passages |
 | `aspr` | texts | attribution | wired · manual | 349 docs / 30,550 passages |
 | `blbooks` | texts | open | wired · manual | 2,497 docs / 230,206 passages |
+| `bokselskap` | texts | research_private | not yet wired | not synced yet |
 | `bosworth-toller` | dictionary | attribution | wired · manual | 62,815 entries |
 | `cleasby-vigfusson` | dictionary | attribution | wired · manual | 35,207 entries |
 | `cme` | texts | open | wired · manual | 297 docs / 1,355,279 passages |
