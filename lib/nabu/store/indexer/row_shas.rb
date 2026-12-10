@@ -55,7 +55,13 @@ module Nabu
       # to clear from the fts+lemma grain; +upserted_ids+ — the live ones
       # among them, to re-derive; +slice_ids+/+slice_urns+ — the source's
       # whole key set, for the lanes that keep their whole-slice heal.
-      HealDiff = Data.define(:changed_ids, :changed_urns, :upserted_ids, :slice_ids, :slice_urns)
+      # +upserted_urns+ — the urns of +upserted_ids+; +recorded_changed+ —
+      # how many changed ids the sidecar records (the index holds them);
+      # +landed_ids+ — live, unrecorded ids the index nonetheless holds
+      # (probed on the sidecar-diff grain only, else empty). The last three
+      # serve the sidecar delta; the heal never reads them.
+      HealDiff = Data.define(:changed_ids, :changed_urns, :upserted_ids, :slice_ids, :slice_urns, :upserted_urns,
+                             :recorded_changed, :landed_ids)
 
       # Diff the catalog's live (id, sha8) set for +source_id+ against the
       # sidecar's, or nil when the sidecar cannot answer (absent table,
@@ -68,7 +74,11 @@ module Nabu
       # row that a LATER load withdrew before this heal, leaving it neither
       # live nor recorded — is closed by probing the source's unrecorded
       # non-live ids against the index itself (rowid lookups, reads only).
-      def exact_heal_diff(catalog, fulltext, source_id)
+      # +slice: false+ (the sidecar delta) skips collecting the source's whole
+      # key set — the delta grain never reads it, and at millions of rows
+      # it is the walk's one O(source) allocation — and probes for
+      # +landed_ids+ (sidecar_delta's note).
+      def exact_heal_diff(catalog, fulltext, source_id, slice: true)
         return nil unless fts_contentless?(fulltext) && fulltext.table_exists?(ROW_SHAS_TABLE)
 
         recorded = fulltext[ROW_SHAS_TABLE].where(source_id: source_id).order(:rowid)
@@ -80,23 +90,29 @@ module Nabu
           recorded_ids << row[:rowid]
           recorded_shas << row[:sha].to_s.b
         end
-        walk_heal_diff(catalog, fulltext, source_id, recorded_ids, recorded_shas)
+        walk_heal_diff(catalog, fulltext, source_id, recorded_ids, recorded_shas, slice: slice)
       end
 
-      def walk_heal_diff(catalog, fulltext, source_id, recorded_ids, recorded_shas)
+      def walk_heal_diff(catalog, fulltext, source_id, recorded_ids, recorded_shas, slice: true)
         changed = Set.new
         changed_urns = []
         upserted = Set.new
+        upserted_urns = []
         slice_ids = Set.new
         slice_urns = []
         unseen = [] # [id, urn] of non-live, unrecorded rows — probed below
+        suspects = [] # [id, urn] of live, unrecorded rows below the recorded tail (sidecar_delta note)
+        recorded_changed = 0
         cursor = 0
         source_passage_states(catalog, source_id).each do |row|
           id = row.fetch(:passage_id)
-          slice_ids << id
-          slice_urns << row.fetch(:urn)
+          if slice
+            slice_ids << id
+            slice_urns << row.fetch(:urn)
+          end
           while cursor < recorded_ids.size && recorded_ids[cursor] < id
             changed << recorded_ids[cursor] # recorded, but no longer the source's row at all
+            recorded_changed += 1
             cursor += 1
           end
           sha = nil
@@ -114,15 +130,73 @@ module Nabu
           end
           changed << id
           changed_urns << row.fetch(:urn)
-          upserted << id if live
+          recorded_changed += 1 unless sha.nil?
+          next unless live
+
+          upserted << id
+          upserted_urns << row.fetch(:urn)
+          suspects << [id, row.fetch(:urn)] if !slice && sha.nil? && !recorded_ids.empty? && id < recorded_ids.last
         end
         changed.merge(recorded_ids[cursor..])
+        recorded_changed += recorded_ids.size - cursor
         indexed_unseen(fulltext, unseen).each do |id, urn|
           changed << id
           changed_urns << urn
         end
         HealDiff.new(changed_ids: changed, changed_urns: changed_urns, upserted_ids: upserted,
-                     slice_ids: slice_ids, slice_urns: slice_urns)
+                     slice_ids: slice_ids, slice_urns: slice_urns, upserted_urns: upserted_urns,
+                     recorded_changed: recorded_changed, landed_ids: indexed_unseen(fulltext, suspects).map(&:first))
+      end
+
+      # == The sidecar delta — the diff grain for a refresh with no load delta
+      #
+      # A refresh that holds no usable load delta (the deferred `index
+      # refresh`, a load whose delta overflowed IndexDelta::CAP) used to
+      # rewrite the source's WHOLE slice: every row the source already had
+      # was deleted and re-inserted, so a load that only ADDED documents
+      # doomed all the unchanged ones too (MEASURED 2026-12-08: a +21,242-
+      # volume wellcome load deleted 1,130,632 unchanged rows, passed
+      # REWRITE_CEILING and rebuilt the whole 144M-row index as a shadow —
+      # 75 minutes for what is a tail append). The row-sha sidecar already
+      # records what the index holds per row, so the exact heal diff above
+      # answers the same question outside a crash: the rows whose catalog
+      # state moved against it. This turns that diff into an uncapped
+      # IndexDelta, so the refresh runs the delta grain on every lane — an
+      # add-only load appends, a revision rewrites only its own rows.
+      #
+      # nil when the sidecar cannot answer for +source_id+ (exact_heal_diff
+      # nil: no sidecar, the legacy shape, no rows recorded for it) — the
+      # caller keeps the whole-slice rewrite.
+      #
+      # +doomed+ is the rows the index holds among the delta's ids — the
+      # write-path classifier's "deleted" (fts_write_counts): the changed
+      # ids the sidecar records, plus +landed+. Outside a pending marker
+      # (a pending slice heals instead) the sidecar is never behind a run
+      # that finished, so the only unrecorded rows the index can hold are a
+      # slice indexed before the sidecar existed and since topped up by
+      # delta writes — rows with ids BELOW the recorded tail (ids only
+      # grow). Those live unrecorded ids, and only those, are probed against
+      # the index; the rows the index holds among them (+landed+) count as
+      # deleted, so the run deletes before it appends and never indexes a
+      # rowid twice. An add-only load's new ids sit above the tail: no
+      # probe at all. Their OLD char-postings contribution is unknowable,
+      # so a non-empty +landed+ flags the source's postings stale
+      # (refresh_source!), never a silent double count.
+      #
+      # What the sha cannot see — registry postures (a source's lemma tier,
+      # its fuzzy-lane flag) and index derivation code — is not in the
+      # diff; a re-derivation after such a change is the whole-slice
+      # refresh's (`index refresh --whole-slice`) or the rebuild's.
+      SidecarDiff = Data.define(:delta, :doomed, :landed)
+
+      def sidecar_delta(catalog, fulltext, source_id)
+        diff = exact_heal_diff(catalog, fulltext, source_id, slice: false) or return nil
+
+        removed = diff.changed_ids - diff.upserted_ids
+        delta = IndexDelta.exact(upserted_ids: diff.upserted_ids, removed_ids: removed,
+                                 upserted_urns: diff.upserted_urns,
+                                 removed_urns: diff.changed_urns - diff.upserted_urns)
+        SidecarDiff.new(delta: delta, doomed: diff.recorded_changed + diff.landed_ids.size, landed: diff.landed_ids)
       end
 
       # Which of the [id, urn] pairs the index still holds (rowid lookups —

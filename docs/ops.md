@@ -139,10 +139,14 @@ What each command does and its exit contract:
   (attic included), config/, local/ (shelves, instance config, the history
   ledger), and `.docs/` (owner ruling 2026-08-11) — to a mounted external volume. **Nothing
   under db/ ever ships**: `nabu rebuild` re-derives it (the P77-r12
-  contract, §9). Read-only on canonical/. **Exit 1** if the target volume is
+  contract, §9) — except the semantic vectors (`db/vectors.sqlite3`),
+  which no rebuild makes and which `nabu backup` therefore does not
+  carry either (`nabu embed` re-earns them; the whole-library transfer
+  of §9b does carry them). Read-only on canonical/. **Exit 1** if the target volume is
   not mounted (the mount-point guard, §9), any rsync section fails, or the
   ledger still sits at the pre-P71 db/ home (run `nabu migrate-local`). Full
-  detail — the external-volume workflow, the guard, restore, the drill — is §9.
+  detail — the external-volume workflow, the guard, restore, the drill — is §9;
+  moving the library to another machine on a carried drive is §9b.
 
 ### What `nabu sync <source>` actually does
 
@@ -650,6 +654,15 @@ bundle exec bin/nabu sync --all && \
 bundle exec rake fixtures:check                               # monthly (optional)
 bundle exec rake ops:drill                                    # restore drill (§9)
 bundle exec bin/nabu runs                                     # what runs on this box (§8c)
+bundle exec bin/nabu runs roster                              # every paced crawl: state, held, unloaded (§8c)
+
+# Rebuild the derived db/ (§9a) — price first:
+bundle exec bin/nabu rebuild --dry-run                        # full: the plan + the priced preflight
+bundle exec bin/nabu rebuild --incremental --dry-run          # incremental: clean/dirty per source
+
+# Move the library to another machine on a carried drive (§9b):
+bundle exec bin/nabu reconstruct backupset --whole --export /Volumes/Drive/nabu   # sending machine
+bundle exec bin/nabu reconstruct receive /Volumes/Drive/nabu                      # receiving machine, fresh clone
 
 # Install / test-fire / remove a job (repeat per label):
 sed -e "s#__NABU_ROOT__#$PWD#g" \
@@ -680,12 +693,14 @@ On this box run them as `bundle exec rake …` (§2).
 | `rake gaiji:aozora_ids[census]` | Regenerate the Aozora IDS display lane from the checked-in description census. | Pure function of the census tsv; drift-pinned by test. |
 | `rake fold:xct[verbs]` | Regenerate the Classical Tibetan verb-stem fold module. | Same stamp caveat, xct scope. |
 | `rake site:data` | Regenerate `site/_data/` (desks + census) from the registries and the live catalog. | Run where the catalog exists. |
-| `rake site:refresh` | The one gate refresh: `site:data` + `site:axes`. | The standard pre-release step (§12). |
+| `rake site:refresh` | The one gate refresh: `site:data` + `site:axes` + `site:sources`. | The standard pre-release step (§12). |
 | `rake site:preview` | Serve the site locally for staged-change review (port 4747). | Read-only. |
 | `rake site:axes` | Regenerate the per-axis site pages (one per registry axis — 28 as of October 2026) + index from registry, fragments, and LIVE catalog counts. | Run only where the catalog exists (main checkout) — a catalog-less run degrades holdings. |
 | `rake site:check` | Drift check: source-dossier descriptions vs docs/library.md. | Exit 1 on drift; never generates. |
 | `rake docs:verify` / `rake "docs:verify[network]"` | Run the taught command flows (both quickstarts, the README install block, the MCP recipes) in a fresh-clone sandbox; one OK/FAIL verdict line per documented claim. Plan: `config/docs_verify.yml`. | Offline by default (network steps print NET; an unroutable proxy guards the rest); `[network]` adds the real starter-shelf sync (~690 MB). Exit 1 on any FAIL. Verifies the committed HEAD. |
 | `rake ops:drill` | Fresh-machine restore drill against a throwaway copy (§9). | Long; owner-fired. |
+| `rake tools:embed` / `rake "tools:stanza[LANG]"` / `rake tools:hooks` / `rake tools:status` | The external tools, one idempotent task each: the semantic-search stack (venv, model, sqlite-vec), the silver-lemma stack (`LANG` defaults to `la`), the git hook pack; `tools:status` is the board of what is installed where. The ONLY install route — never a hand-run list of shell steps. | Network for `embed`/`stanza`; re-runnable. Recipes: [manual/embed-venv.md](manual/embed-venv.md), [manual/silver-lemma-venv.md](manual/silver-lemma-venv.md), [manual/git-hooks.md](manual/git-hooks.md). A received library (§9b) installs `tools:embed tools:hooks` before its rebuild. |
+| `rake "trickle:start[SLUG]"` / `rake "trickle:stop[SLUG]"` / `rake trickle:status` | `trickle:start` is `bin/nabu runs start crawl SLUG` (the same checks, run card and refusals); `trickle:stop` asks the source's crawl to stop by slug (`bin/nabu runs stop ID` does it by run card, and is the one way to stop the other long-run kinds); `trickle:status` prints the same roster as `bin/nabu runs roster` (§8c). | Network (start). Runbook: [manual/trickle-runner.md](manual/trickle-runner.md). |
 | `rake "db:snapshot[TARGET_DIR]"` | Online snapshot of every `db/*.sqlite3` into an existing, empty-of-those-names dir, one `VACUUM INTO` per file (WAL-safe; a plain copy under WAL is the corruption trap). Prints per-file size + elapsed and a SUMMARY line. A CACHE of derived state — it saves a rebuild's hours, never unique data. | Owner-fired. Refuses a missing/non-writable/occupied target and a running rebuild. Restore: `rake "db:restore[DIR]"` (next row). |
 | `rake "db:restore[SNAPSHOT_DIR]"` | Put a `db:snapshot` back: each db file the snapshot holds is dropped WITH its `-wal`/`-shm` sidecars, then the snapshot copy is copied in. Prints a SUMMARY line with the stamp note (the restored catalog carries the snapshot's stamps — code merged since reads dirty to `rebuild --incremental --dry-run`). | Owner-fired. Refuses (nothing touched) an empty source, a running rebuild, or any process holding one of the files open — the holders are named. Design: `Nabu::Ops::DbSnapshot.restore!`. |
 | `rake rebuild:census` | The full rebuild's BEFORE picture (§9a step 1): per-source documents/passages/fulltext membership, per dictionary-kind source its live entries, the library totals, every db file's size and the quarantine baselines, into `local/rebuild/census-<UTC stamp>.json` (never overwritten). | Seconds (O(1) aggregate reads + one grouped dictionary-entry count). Refuses a pre-054 catalog (`aggregates:backfill` first). Design: `Nabu::Ops::RebuildCensus`. |
@@ -708,8 +723,8 @@ table at start: each refuses (one line, exit 1) beside a live rebuild,
 | Command | What / when | Notes |
 |---|---|---|
 | `bin/nabu runs` / `bin/nabu runs show ID` / `--json` | Every run card, live first, then the queued ones, then the 20 most recent ended ones (`--all`: every one): state, kind, scope, pid, start and age (live) or duration and exit status (ended), who started it, the card id. A live trickle with no card (started by older code) gets its own line. `show ID` (an id or a unique prefix) prints one card in full: timestamps, heartbeat, the price announced at start, log path, result line. Reach for it before starting anything long, and whenever a run's fate is in question. | Read-only and quasi-instant: the cards plus a pid probe each. A card still `running` whose process is gone reads `died`; one whose declared heartbeat has gone silent for 5 intervals reads `stalled`; one past 2× its announced price reads `overrun`. `runs close-stale` is the separate ledger remedy (§11). |
-| `bin/nabu runs roster [SLUG]` / `--json` | Every source whose adapter declares paced crawls, whether or not it ever ran here (same as `rake trickle:status`): state — running (pid), stopped with the runner's own reason, died, complete (the crawl ledger marks every lane's cone exhausted), suspended by declaration with its reason, idle (crawled only by sync / rail steps), never run — held / remaining, the last event, whether a written crawl approval stands, and the command to act (`runs start crawl SLUG`; `runs stop ID` while live; why no start applies when complete or suspended). `SLUG` shows one source lane by lane. | Read-only and quasi-instant: declarations, the trickle state files, the crawl ledgers' last slices, the run cards and the approvals — never a scan of `canonical/`; a count no slice recorded reads `unknown`. Sorted live, stopped/died, never run/idle, complete/suspended. Runbook: [trickle-runner.md](manual/trickle-runner.md). |
-| `bin/nabu runs start KIND SCOPE` / `start ID` | Detach a long run from the terminal. Kinds: `crawl SLUG` (the trickle, same as `rake "trickle:start[SLUG]"`); `load SLUG` (`sync SLUG --parse-only`, then `index refresh SLUG` when the source's index policy is deferred); `embed corpus` (`nabu embed`, priced over a cheap count of the unembedded passages); `lemma LANGUAGE` (`nabu lemma-enrich LANGUAGE`); `reuse SCOPE` (`nabu reuse build SCOPE`); `maintain corpus` (`nabu index maintain`). `ID` starts a queued card — the load a crawl queued. A crawl that ends having added payloads loads them itself when it was started by the owner or under an approval and nothing else writes; otherwise its load card stays queued, the reason on the card (`runs show ID`). | Each run is priced at start from the stage ledger (unpriced, said plainly, when it holds no timing) and asks the overlap table with its own kind; its log sits beside its card in `local/runs/`. The owner starts any of them. With `NABU_RUN_BY=loop` it starts only under a matching approval (`runs approve`, next row) that the run as priced fits inside; the refusal names the missing approval, the other scope approved, the revocation, the spent limit, the live sibling, or the price past the hours left. |
+| `bin/nabu runs roster [SLUG]` / `--json` | Every source whose adapter declares paced crawls, whether or not it ever ran here (same as `rake trickle:status`): state — running (pid), stopped with the runner's own reason, died, complete (the crawl ledger marks every lane's cone exhausted), suspended by declaration with its reason, idle (crawled only by sync / rail steps), never run — held / remaining, then the unloaded backlog (`unloaded N`: payloads held now minus those held when the last load began; `unloaded ≤N` when only an upper bound is known; `all loaded`), the last event, whether a written crawl approval stands, and the command to act (`runs start crawl SLUG`; `runs stop ID` while live; why no start applies when complete or suspended; `runs start load SLUG` when text is unloaded and no crawl runs). `SLUG` shows one source lane by lane. | Read-only and quasi-instant: declarations, the trickle state files, the crawl ledgers' last slices, the run cards, the approvals and the run ledger's last load — never a scan of `canonical/`; a count no slice recorded reads `unknown`. Sorted live, stopped/died, never run/idle, complete/suspended. Runbook: [trickle-runner.md](manual/trickle-runner.md). |
+| `bin/nabu runs start KIND SCOPE` / `start ID` | Detach a long run from the terminal. Kinds: `crawl SLUG` (the trickle, same as `rake "trickle:start[SLUG]"`); `load SLUG` (`sync SLUG --parse-only`, then `index refresh SLUG` when the source's index policy is deferred); `embed corpus` (`nabu embed`, priced over a cheap count of the unembedded passages); `lemma LANGUAGE` (`nabu lemma-enrich LANGUAGE`); `reuse SCOPE` (`nabu reuse build SCOPE`); `maintain corpus` (`nabu index maintain`). `ID` starts a queued card — the load a crawl queued. Fetched text loads by itself: every crawl end measures the source's unloaded backlog and, whatever the run added and however it ended, a positive backlog queues a load card; a crawl started by the owner or under an approval then runs that load itself when nothing else writes (otherwise the card stays queued, the reason on it — `runs show ID`). A long crawl does not wait for its end: between slices, once the backlog reaches 500 payloads or a quarter of what the last load read (whichever is more) and six hours have passed since that load began, it pauses, loads and crawls on (an adapter may declare its own threshold). Detail: [manual/trickle-runner.md](manual/trickle-runner.md) "Loading what it fetched". | Each run is priced at start from the stage ledger (unpriced, said plainly, when it holds no timing) and asks the overlap table with its own kind; a load's price scales its parse by the payloads fetched since its last load and its index step by the rows those add (an append, or — past the rewrite ceiling — the whole-index rebuild, named in the price), and is unpriced, with the reason, when either part cannot be scaled;its log sits beside its card in `local/runs/`. The owner starts any of them. With `NABU_RUN_BY=loop` it starts only under a matching approval (`runs approve`, next row) that the run as priced fits inside; the refusal names the missing approval, the other scope approved, the revocation, the spent limit, the live sibling, or the price past the hours left. |
 | `bin/nabu runs approve KIND SCOPE [--hours N] [--passages N] [--bytes N] [--share PCT --of WHOLE] --words "..."` / `runs approvals` / `runs revoke ID` | The owner's written approval of a run the loop may start — and restart after a death — for exactly that kind and scope (`local/config/run_approvals/<id>.yml`: limits, the price announced now, the words verbatim, every run started under it and what it consumed). `approvals` lists them with what was used and what is left; `revoke` ends one (a live run under it stops at its next progress check). | Owner-only: `approve` and `revoke` refuse with `NABU_RUN_BY=loop`. At least one limit; hours fit every kind, passages embed and lemma (the command's own `--limit`), bytes embed / lemma / reuse (the store's growth), a share embed (`--of unembedded`, measured at the first start and frozen). The tighter limit binds; every run under the approval counts against the same limits. A wider scope or higher limit needs a new approval. |
 | `bin/nabu runs changed [--since ID\|TIME] [--mark]` / `--json` | The cards whose state changed since the stored marker (new cards, moved states, a death), since a time (ISO 8601), or since a card's last event — the session's turn-start read. | Read-only except `--mark`, which stores the marker (`local/runs/read.mark`) after printing. With no marker yet it names every live or queued run. |
 | `bin/nabu runs watch` / `--interval N` / `--once` | Poll the cards and print one line whenever a run's state changes (started, finished with exit status and result line, stopped, cancelled, queued, stopping, died, stalled, overrun); the first poll names every live and queued run. `--once` is the cron/hook check. | Reads only — never signals or restarts. `--once` exits 1 when a run that should be live reads died, stalled or overrun; `runs stop ID` closes a died card so it stops counting. Default interval 60 s. |
@@ -725,7 +740,9 @@ It does **nothing** for *local* disk loss — a dead SSD takes canonical/, the
 history ledger, and the derived dbs with it. `nabu backup` is the answer the
 concept always promised: **"restorable from an rsync backup with zero
 services."** File-level, no database dump, no daemon — just files on another
-disk that a bare `rsync` (or Finder drag) could restore.
+disk that a bare `rsync` (or Finder drag) could restore. (Moving a
+working library to another machine is a different job with its own
+commands: §9b.)
 
 ### What gets backed up (the P71 three-folder contract)
 
@@ -855,6 +872,7 @@ The promise is a machine with *nothing* but a clone and the backup disk:
    rsync -a /Volumes/NabuBackup/nabu/canonical/  ./canonical/
    rsync -a /Volumes/NabuBackup/nabu/config/     ./config/
    rsync -a /Volumes/NabuBackup/nabu/local/      ./local/
+   rsync -a /Volumes/NabuBackup/nabu/.docs/      ./.docs/    # if you keep working notes
    ```
    (Restoring *into a different root*? Point nabu at it without editing code:
    `export NABU_ROOT=/restored NABU_CONFIG=/restored/config/nabu.yml` and run
@@ -866,7 +884,13 @@ The promise is a machine with *nothing* but a clone and the backup disk:
    ```
    Rebuild drops and re-derives catalog + fulltext + every derived lane; the
    ledger (`local/history.sqlite3`) rode inside `local/`, so run
-   history/pins/baselines survive.
+   history/pins/baselines survive. Its preflight prints the price and
+   the disk need before anything is written; on this box, which has no
+   database yet, the disk line reads `no database here — nothing to
+   drop` and estimates the build from `canonical/` (§9a step 2).
+   The semantic vectors are the one layer the backup does not bring
+   back: after `rake tools:embed`, `nabu embed` re-earns them (a long,
+   owner-fired run — [embed.md](embed.md)).
 5. **Verify integrity:**
    ```sh
    bundle exec bin/nabu verify     # re-hash canonical against the catalog → exit 0 clean
@@ -874,7 +898,10 @@ The promise is a machine with *nothing* but a clone and the backup disk:
    ```
 
 That is the whole fresh-machine path: clone, install, rsync, (rebuild), verify.
-No services, no database server, no cloud.
+No services, no database server, no cloud. When the old machine still
+works, §9b's whole-library transfer is the better route: it carries the
+vectors too, proves every byte by digest on both ends, and receives in
+one command.
 
 ### The restore drill — prove it without waiting for a disaster
 
@@ -989,7 +1016,19 @@ owner-fired. Three commands, in order, each with what to expect:
    and counted apart in the price line as `<k> priced from a sync row`; a
    rebuild row always wins), the disk
    line (`need ≈ … available at the drop …`) and `writers: none`, ending
-   `verdict: CLEAR`. Then the usual stage lines until the result block.
+   `verdict: CLEAR`. On a machine with no database yet (a restore, or a
+   received copy, §9b) there is nothing to drop, so the disk line reads
+   `disk: no database here — nothing to drop; the build is estimated at
+   ≈ … (<basis>)` and `need ≈ … (1.25× the estimate …); available …`.
+   The basis is named: a carried transfer record's figure of the sending
+   machine's databases when the checkout holds one
+   (`reconstruction-manifest.yml`), else the canonical trees that record
+   lists, else `canonical/` here — each of the last two times 1.5, the
+   measured ratio of databases to canonical. A shortfall refuses the run
+   as on any machine. `bin/nabu rebuild --dry-run` prints the same
+   preflight (after the per-source plan) and changes nothing — the way
+   to read the price before deciding.
+   Then the usual stage lines until the result block.
    Follow it from another terminal with `tail -f` on the printed log path:
    every stage opens with its estimate and closes with its elapsed, and
    the index watcher's lines (a stall heartbeat after 10 min without a
@@ -1050,6 +1089,21 @@ Afterwards, outside the proof: `bundle exec rake aggregates:embed_census`
 re-fills the per-source vector coverage (it reads NULL after a rebuild —
 vectors outlive rebuilds and are censused explicitly).
 
+**Full or incremental.** The full rebuild above is the reference: it
+drops the catalog and the fulltext family and replays every source.
+`bin/nabu rebuild --incremental` keeps the catalog and re-derives only
+the sources whose derivation stamp is dirty (their canonical tree, their
+parser, the fold or config they read moved since they were stamped),
+plus the builders and the index when their own code moved. Size it
+first with `bin/nabu rebuild --incremental --dry-run`: one `clean` /
+`dirty` line per source, the drift named, nothing touched. That verdict
+list is the only sizing instrument for an incremental — the plain
+`rebuild --dry-run` lists every source by definition, because the full
+rebuild replays them all. A change to the shared derivation code
+dirties every stamp, so its "incremental" is a full replay; §6 covers
+the stamp cases that need no replay. An incremental needs an existing
+catalog — a machine with no database takes the full rebuild.
+
 **The disk model.** Drop-first, not shadow/swap-in: the old catalog and
 fulltext files are deleted, then fresh ones written, so the run needs about
 the size of what it replaces (the preflight prices 1.25× as a declared
@@ -1065,6 +1119,137 @@ back — refused while a rebuild runs or any process holds a db file open
 (holders named), each file dropped with its sidecars before the copy. The
 restored catalog carries the snapshot's stamps; a rebuild remains the
 reference restore path for db/.
+
+---
+
+## 9b. Moving the library to another machine — a carried drive
+
+`nabu backup` (§9) is the standing insurance copy. Moving the library
+to another machine is the `reconstruct` family's job: an export on the
+sending machine writes a copy plus a record of every byte in it onto a
+drive, the drive is carried across, and one command on the receiving
+machine checks the copy, takes it in and checks it again. The full
+design is the [Reconstruction Book](reconstruction.md) §7–§8; this
+section is the operator's view.
+
+### What each copy carries
+
+| | `nabu backup` | `reconstruct backupset --whole --export DEST` | `reconstruct backupset --export DEST` (the combined set) |
+|---|---|---|---|
+| `canonical/` | every tree, attics included | every registered tree (modules too), each attic inside its tree | only the expensive trees — paced crawls, manual drops, trees whose last sync took 30 min or more (`--threshold`) — and the attics of the rest; everything else re-syncs on the receiver |
+| `config/` | yes | no — it comes with the clone | no — it comes with the clone |
+| `local/` (the instance) | yes | yes | yes |
+| `db/vectors.sqlite3` | no | yes | yes |
+| `.docs/` (working notes) | yes, when present | yes, when present | yes, when present |
+| rest of `db/` | never | never — the receiver rebuilds | never — the receiver rebuilds |
+| proof | `rake ops:drill` (a full restore rehearsal) | a sha256 record of every carried tree (`reconstruction-manifest.yml` at the top of DEST), re-checked on arrival | the same record |
+| destination | a mounted external volume (mount-point guard) | any directory, checked first (below) | the same |
+
+Running copies travel stopped: the export leaves crawl pid files and
+stop flags behind, a run card still marked running arrives stopped
+(naming the command that resumes it), and an approval's open run arrives
+closed. A crawl running on the sending machine is paused for the length
+of its own source's copy and resumed afterwards. The export needs a
+catalog on the sending machine (it reads the census and the canaries
+from it).
+
+### The whole library
+
+On the sending machine:
+
+```sh
+bundle exec bin/nabu reconstruct backupset --whole --export /Volumes/Drive/nabu
+```
+
+It checks DEST before it sizes or copies anything — a directory or
+creatable, on a mounted volume when under `/Volumes` (the refusal lists
+the mounted ones), with room for what the copy still lacks — and refuses
+in one line otherwise. The sizing, the copy and the digest each show one
+live line: the path, its place among the paths, bytes done of the total,
+the rate and the time left (in a log, one line every 30 seconds). The
+copy is `rsync -a --delete` per entry, so a re-export to the same DEST
+resumes and prunes what the live tree dropped. It ends `reconstruct
+backupset: wrote DEST/reconstruction-manifest.yml` and names the
+receiving command.
+
+On the receiving machine, in a fresh clone with `bundle install` done:
+
+```sh
+bin/nabu reconstruct receive /Volumes/Drive/nabu
+```
+
+Four numbered steps, stopping with one line at the first failure:
+(1) the drive's copy is checked against its record; (2) it is copied in
+— `local/`, the vectors, every source tree with its attic, `.docs/`,
+then the record itself beside `db/` — with `rsync -a`, never deleting;
+(3) the checkout is checked against the same record; (4) what remains is
+printed, never run:
+
+```
+bundle exec rake tools:embed tools:hooks
+bin/nabu rebuild          # hours-class; --dry-run first prints its price and disk need
+bin/nabu reconstruct verify --against reconstruction-manifest.yml --strict
+```
+
+Before copying anything it refuses a checkout that already holds a
+library (`db/catalog.sqlite3`), one holding an instance of its own
+(files under `local/` the drive does not carry), a record that is not a
+whole copy's, and a volume without room for the copy plus the rebuild
+after it (the record carries the sending machine's database size; the
+rebuild's preflight reads the same figure, §9a step 2). Interrupted, it
+is run again as it was: the drive is re-checked and the copy continues
+without copying twice. `--dry-run` checks the drive and lists the copy,
+writing nothing.
+
+### Part of the library — one source or a few
+
+```sh
+# sending machine (stop a crawl of SLUG first, or let the export pause it)
+bundle exec bin/nabu reconstruct backupset --scope SLUG --export /Volumes/Drive/nabu
+# receiving machine, in its own checkout
+bin/nabu reconstruct receive /Volumes/Drive/nabu --scope SLUG
+```
+
+`--scope` takes source slugs, desks, or the path classes `crawls`,
+`manual`, `huge`, `attics` (and, for the export, `instance`, `vectors`,
+`notes` — those three are not taken in by a scoped receive; they come
+with the whole copy), comma-separated. The scoped receive checks the
+drive, copies the scope's trees (and, beside a crawl, its approvals and
+run cards), checks the checkout, prints the crawl positions, records any
+licence grant the copy carries, enables the received sources, and prints
+each one's next command (`bin/nabu runs start load SLUG`, plus `runs
+start crawl SLUG` where a crawl position arrived); it starts nothing. It
+refuses a crawl running here, a crawl tree here newer than the drive's,
+and a position this machine has already seen past
+(`bin/nabu reconstruct positions` shows them; `--forget SLUG` is the
+deliberate step back). Never crawl the same source on both machines at
+once — the tools cannot see the other machine.
+
+After the load, `bin/nabu reconstruct verify --against
+/Volumes/Drive/nabu/reconstruction-manifest.yml --scope SLUG --strict`
+compares that part alone with the sending machine.
+
+A combined-set or instance-carrying copy that is neither whole nor a
+scope of sources is restored by hand, as the export's closing line says:
+`bin/nabu reconstruct check DEST/reconstruction-manifest.yml --root DEST`,
+then `rsync -a DEST/ ./` in the checkout, then `bin/nabu reconstruct
+check reconstruction-manifest.yml`; the Book's §7 gives the restore
+order for the combined set.
+
+### Checking an arrival
+
+- `bin/nabu reconstruct check MANIFEST [--root DIR] [--scope SCOPE]` —
+  re-digests each carried tree: one line per tree, `ok` / `MISMATCH` /
+  `ABSENT` / `UNDIGESTED`, exit 1 on any of the last three. Working
+  notes edited since the copy read `MISMATCH` — the notes moved, not the
+  copy. A missing or malformed record is refused in one line.
+- `bin/nabu reconstruct verify --against MANIFEST [--scope SCOPE]
+  [--strict]` — after the rebuild: per-source counts against the sending
+  machine (carried trees must match exactly; re-synced ones may drift
+  but fail when unsearchable or more than 2% short), the record's
+  canaries probed in the index. With `--strict`, only failures exit 1.
+- `bin/nabu reconstruct verify` (no record) probes the live library
+  against the published census instead.
 
 ---
 

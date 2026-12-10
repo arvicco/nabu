@@ -220,7 +220,7 @@ class SourceRegistryTest < Minitest::Test
   def test_shipped_registry_defers_only_the_paced_crawl_index_citizens
     registry = Nabu::SourceRegistry.load(File.expand_path("../config/sources", __dir__))
     deferred = registry.each_source.select(&:index_deferred?).map(&:slug).sort
-    assert_equal %w[dicta-library e-rara ndl-kotenseki niupepa ntvmr pleias-french-books wellcome], deferred
+    assert_equal %w[bokselskap dicta-library e-rara ndl-kotenseki niupepa ntvmr pleias-french-books wellcome], deferred
   end
 
   def test_non_hash_entry_raises_naming_the_slug
@@ -1692,8 +1692,8 @@ class SourceRegistryTest < Minitest::Test
     registry = Nabu::SourceRegistry.load(File.expand_path("../config/sources", __dir__),
                                          provenance_path: false)
     gated = registry.each_source.select(&:grant_required?)
-    assert_equal %w[aclt ceipp-rongorongo niupepa starling titus-avestan titus-bactrian titus-khotanese titus-manichaica
-                    titus-old-albanian titus-old-frisian titus-old-lithuanian
+    assert_equal %w[aclt bokselskap ceipp-rongorongo niupepa starling titus-avestan titus-bactrian titus-khotanese
+                    titus-manichaica titus-old-albanian titus-old-frisian titus-old-lithuanian
                     titus-old-prussian titus-osco-umbrian titus-pahlavi titus-sogdian titus-tocharian-a
                     titus-tocharian-b], gated.map(&:slug).sort
     gated.each do |entry|

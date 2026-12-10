@@ -1,0 +1,24 @@
+sources:
+  bokselskap:   # 02-sources row 489
+    # kind machine-postured — kind_map.yml facet genre (the catalogue's
+    # own genre labels, normalized to its filter's spelling).
+    lect: {posture: pending, note: "candidate: the Norwegian written standards as registry nodes — nb
+        (Bokmål, with riksmål and the Dano-Norwegian of the 19th century as its older stage or
+        stages) and nn (Nynorsk, landsmål from Aasen's 1853 Prøver) under the no anchor — plus a
+        per-edition language-form claim to assign them: nothing upstream names one (no catalogue
+        field, no lang attribute in the XHTML; the EPUB twin's OPF says dc:language no), so the
+        candidates are the TEI files the publisher has offered (their langUsage) or a reviewed
+        per-edition table. Until then nor (→ no) on every edition, deliberately coarse; the
+        medieval law and ballads already stage to no:old / no:mid by the registry's date bands.
+        Residue: the two Latin Nidaros liturgical books (Missale 1519, Breviarium) carry nor too
+        and want per-document rulings"}
+    dating: {posture: partial, note: "the catalogue's 'Utgitt' year on 467 of 484 editions (the
+        first publication; the composition year of the medieval texts), else the title page's own
+        year — a one-year envelope, no class, on the :structured lane. The ballad volumes and a
+        few source texts carry 0 and no year on the title page: undated"}
+    places: {posture: unplaced, note: "no catalogue field names a place; places of printing live
+        only in the edition statements' prose (Kristiania, Oslo), which ride raw"}
+    script: {posture: implied, note: "Latin alphabet throughout — the Fraktur prints transcribed in
+        roman type; the editions' own spelling kept verbatim (Aa, capitalized nouns, the landsmål
+        and riksmål norms of their day), the medieval law in diplomatic transcription with its
+        expansions joined into the words"}

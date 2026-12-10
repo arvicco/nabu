@@ -979,6 +979,14 @@ Breakthrough: every volume of the MeMo corpus, Danish and Norwegian
 novels first printed 1870–1899, in the original spelling, one passage
 per printed page.
 
+The Norwegian line reaches the nineteenth century with `ibsen-skrifter`
+— Henrik Ibsens skrifter, the University of Oslo's scholarly edition
+(CC BY-NC): every play from Catilina to Når vi døde vågner, the early
+versions and the unprinted plays as texts of their own, the poems, and
+some 2,400 letters 1844–1905, in the edition's main texts and Ibsen's
+own Dano-Norwegian spelling. A play, a poem or a letter is one
+document; each letter carries its recipient, place of writing and date.
+
 The Swedish line runs on from `fornsvenska` in two sources from
 Språkbanken's shelf: `nysvenska` — Early Modern and eighteenth-century
 Swedish (the Vasa Bible's New Testament, the Vasa letters, the Stockholm
@@ -989,6 +997,15 @@ and placed by the register's own fields.
 
 `farpahc` adds the first Faroese: three Bible translations (Matthew
 1823, Acts and John from the 1937 New Testament) as parsed trees.
+
+`bokselskap` carries Norwegian on past the Middle Ages: the digital
+editions of Det norske språk- og litteraturselskap (bokselskap.no) —
+Magnus Lagabøte's laws and the medieval ballads, the Reformation
+chroniclers, Petter Dass, Holberg and Wessel, Wergeland, Bjørnson,
+Ibsen, Garborg, Hamsun and Undset — one document per edition, in the
+editions' own spelling, the editors' introductions and apparatus left
+out. Used on granted terms, credited beside every passage. Held so far:
+47 of the 484 editions; the fetch of the rest is suspended.
 
 ## 8ak. The P83 wave — the EEBO door (`eebo-tcp`; P83 — first sync owner-fired 2026-08-27, wired 2026-08-27)
 

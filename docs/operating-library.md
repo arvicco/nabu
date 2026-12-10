@@ -95,6 +95,20 @@ derive counts (unchanged counts = zero drift):
 nabu sync pleiades ; nabu sync trismegistos-geo ; nabu sync cigs ; nabu sync chgis
 ```
 
+**Paced crawls and other long runs.** A source too large to fetch at
+its upstream's pace in one sitting is crawled by a detached run that
+survives the terminal: `bin/nabu runs start crawl <slug>` starts (or
+resumes) it, `bin/nabu runs roster` shows every declared crawl — state,
+held and remaining, what is still unloaded, and the command to act —
+and `bin/nabu runs stop <id>` stops it. Fetched text loads by itself:
+between slices once enough has accumulated, and at the crawl's end
+(`bin/nabu runs start load <slug>` loads by hand). `bin/nabu runs`
+lists every long run on the box — crawls, loads, rebuilds, index work,
+`embed`, `lemma-enrich` — live first, with `runs watch` (one line per
+state change) and `runs changed` (what moved since a marker) beside it.
+Detail: [ops.md](ops.md) §8c and
+[manual/trickle-runner.md](manual/trickle-runner.md).
+
 **Fixture drift** — monthly, `rake fixtures:check`; a drifted fixture
 is re-cut with `rake fixtures:refresh[<source>]` (network,
 deliberate). Detail: ops.md §1, maintenance-and-extension.md §6.
@@ -103,8 +117,12 @@ deliberate). Detail: ops.md §1, maintenance-and-extension.md §6.
 
 `db/` is derived — a pure function of `canonical/` + `config/` +
 `local/` — and `nabu rebuild` regenerates it wholesale;
-`nabu rebuild --incremental` replays only changed sources. The
-etiquette that was previously only tribal:
+`nabu rebuild --incremental` replays only changed sources. Both are
+priced before they run: `nabu rebuild --dry-run` prints the full
+rebuild's preflight (the summed price from the stage ledger, the disk
+need, any writer that blocks it), and `nabu rebuild --incremental
+--dry-run` the clean/dirty verdict per source ([ops.md](ops.md) §9a).
+The etiquette that was previously only tribal:
 
 - **Never census or report from a mid-rebuild catalog** — a partial
   db answers confidently and wrongly. Wait for the close-out.
@@ -136,7 +154,14 @@ etiquette that was previously only tribal:
 Backup and restore: the three permanent folders are the backup
 (`canonical/`, `config/`, `local/`); `db/` is never backed up.
 **[ops.md](ops.md)** §9 (backup + `rake ops:drill`) and
-**[restore.md](restore.md)** (the two restore paths).
+**[restore.md](restore.md)** (the restore paths).
+
+Moving the library to another machine on a carried drive is two
+commands: `nabu reconstruct backupset --whole --export DEST` on the
+sending machine, then `nabu reconstruct receive DEST` in a fresh clone
+on the receiving one (it checks, copies and re-checks, then prints the
+tools install, the rebuild and the verify to run). A few sources move
+the same way with `--scope SLUG` on both. **[ops.md](ops.md)** §9b.
 
 ## 5 · Enrichment campaigns (owner-fired, long)
 
@@ -202,7 +227,7 @@ publishing and releasing are decisions a human signs, by policy.
 
 ## 9 · Talking to the library
 
-The MCP server (`nabu mcp`) and its 13 tools:
+The MCP server (`nabu mcp`) and its read-only tools:
 **[mcp.md](mcp.md)** — registration per client, the
 restricted-source exclusion stance, and (per §4 above) the
 restart-after-rebuild rule.

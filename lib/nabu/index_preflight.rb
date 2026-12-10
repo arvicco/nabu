@@ -133,12 +133,19 @@ module Nabu
     # (check_fallback!) as the "index_rebuild" stage. Returns the priced
     # stages (shadows, then the fallback; empty without either), whose
     # seconds the caller adds to the watcher's estimate.
+    #
+    # +writes+ ({ slug => Indexer::FtsWritePath } — Indexer.fts_write_forecasts,
+    # `index refresh` only) names each member's passages_fts write unit
+    # and its rows; the plan prices that unit BY ITS ROWS (price_write)
+    # instead of repeating the slice stage's last run, and the priced
+    # units join the returned stages so the watcher's estimate
+    # (refresh_estimate) and kill deadline cover the run they front.
     def gate!(history_path:, slugs:, accept_long:, out: $stderr, shadows: [], deadline_minutes: nil,
-              fallback: false)
+              fallback: false, writes: {})
       return [] if slugs.empty?
 
       ledger = Store.connect(history_path, readonly: true) if File.exist?(history_path)
-      plans = slugs.map { |slug| plan(ledger, slug: slug) }
+      plans = slugs.map { |slug| plan(ledger, slug: slug, write: writes[slug]) }
       priced = shadows.map { |forecast| price_shadow(ledger, forecast) }
       rebuild = price_fallback(ledger) if fallback
       # Every plan prints before the first refusal: the owner sees the
@@ -149,10 +156,89 @@ module Nabu
       check_fallback!(rebuild, accept_long: accept_long, deadline_minutes: deadline_minutes) if rebuild
       check_shadow!(plans, shadows, priced, accept_long: accept_long, deadline_minutes: deadline_minutes)
       plans.each { |each_plan| check!(each_plan, accept_long: accept_long) }
-      rebuild ? priced + [rebuild] : priced
+      units = plans.flat_map { |each_plan| each_plan.stages.select { |stage| UNIT_STAGES.value?(stage.stage) } }
+      priced + units + [rebuild].compact
     ensure
       ledger&.disconnect
     end
+
+    # == The write unit, priced by its rows
+    #
+    # MEASURED (2026-12-08): e-rara's `index refresh` printed its slice at
+    # 4m06s — the stage's LAST run, over 1,072,513 rows — while the run it
+    # fronted wrote 3,446,025 rows and deleted 798,687; the watcher armed
+    # its kill at 15 minutes (2.5x the estimate, floored) and killed the
+    # writer inside the stage, the slice left pending. A last run is a
+    # price only for a run of the same size. The write-path classifier
+    # already knows the unit this run takes and its rows (FtsWritePath),
+    # and every unit run ledgers the rows it touched (fts_append: rows
+    # written; fts_rewrite: written + deleted), so the unit is priced at
+    # the ledger's per-row pace times THIS run's rows. The pace is the
+    # rated row with the most rows (StageTimings.largest — a small run's
+    # fixed tail would be multiplied by millions). No rated row: the unit
+    # CANNOT be scaled, the line says so, and the figure is the
+    # conservative floor from its rows (the shadow's floor) — never a
+    # last run offered as the price.
+    UNIT_STAGES = { append: "fts_append", rewrite: "fts_rewrite", fallback: "fts_rewrite" }.freeze
+
+    # The rows a unit's ledger row counts (the refresh's timed_sync_stage
+    # rows_of): written for an append; written + deleted for a rewrite.
+    def unit_rows(write) = write.path == :append ? write.written : write.written + write.deleted
+
+    # +write+ priced as a Stage under +slug+, or nil when it has no
+    # in-place unit (nil, or a :shadow — priced by the shadow stage).
+    def price_write(ledger, slug, write)
+      stage = write && UNIT_STAGES[write.path] or return nil
+
+      rows = unit_rows(write)
+      rated = Store::StageTimings.largest(ledger, kind: "sync", stage: stage)
+      if rated.nil?
+        return Stage.new(scope: slug, stage: stage, seconds: rows.to_f / SHADOW_FLOOR_ROWS_PER_SECOND,
+                         ledgered: false,
+                         basis: "UNPRICED — no rated #{stage} row in the ledger, so the rows cannot be scaled; " \
+                                "conservative floor at #{Eta.commas(SHADOW_FLOOR_ROWS_PER_SECOND)} rows/s over " \
+                                "#{Eta.commas(rows)} rows")
+      end
+
+      seconds = rated[:seconds].to_f * rows / rated[:rows]
+      Stage.new(scope: slug, stage: stage, seconds: seconds, ledgered: true,
+                basis: "ledger: #{format_duration(rated[:seconds])} over #{Eta.commas(rated[:rows])} rows " \
+                       "(the biggest rated #{stage} run), scaled for #{Eta.commas(rows)} rows")
+    end
+
+    # A LOAD's index step priced before its parse (LongRuns.load_price) from
+    # the Indexer::LoadForecast: the write unit by its rows; a :shadow
+    # forecast as the whole-index shadow over its rows PLUS the in-place
+    # remainder it still writes (the lemma/sidecar rows of every written
+    # passage, priced at the append pace — the shadow path's index_slice).
+    def price_load_index(ledger, slug:, forecast:)
+      write = forecast.write
+      return [price_write(ledger, slug, write)].compact unless write.path == :shadow
+
+      shadow = Store::Indexer::ShadowForecast.new(scope: slug, slugs: [slug], rows: forecast.shadow_rows)
+      remainder = Store::Indexer::FtsWritePath.new(path: :append, written: write.written, deleted: 0, forecast: nil)
+      [price_shadow(ledger, shadow), price_write(ledger, slug, remainder)]
+    end
+
+    # The watcher's estimate for a refresh over +scopes+: the ledger's
+    # last-run slice stages, except the index_slice of a scope whose unit
+    # +priced+ carries (the unit times the slice stage inside it), plus
+    # every priced stage. nil when nothing is known.
+    def refresh_estimate(ledger, scopes:, priced:)
+      scaled = priced.select { |stage| UNIT_STAGES.value?(stage.stage) }.map(&:scope)
+      slices = IndexWatcher.ledger_estimate(ledger, kind: "sync", scopes: scopes - scaled,
+                                                    stages: IndexWatcher::REFRESH_STAGES).to_f
+      unless scaled.empty?
+        slices += IndexWatcher.ledger_estimate(ledger, kind: "sync", scopes: scaled,
+                                                       stages: IndexWatcher::REFRESH_STAGES - [SLICE_STAGE]).to_f
+      end
+      total = slices + priced.sum(&:seconds)
+      total.positive? ? total : nil
+    end
+
+    # The slice stage a priced unit contains (Indexer times index_slice
+    # inside the fts_append/fts_rewrite unit).
+    SLICE_STAGE = "index_slice"
 
     # The fallback priced as a Stage (the fallback note): the rebuild's
     # measured corpus index stages summed, or an unledgered zero-second
@@ -287,25 +373,36 @@ module Nabu
       value == value.floor ? value.to_i.to_s : value.to_s
     end
 
-    def plan(ledger, slug:, stages: IndexWatcher::REFRESH_STAGES)
-      return Plan.new(slug: slug, stages: []) unless Store::StageTimings.table?(ledger)
+    # The last-run stages carry their honest basis: a fixed per-run cost
+    # read from the last run, not scaled to this one.
+    LAST_RUN = "last run, not scaled"
 
+    # +write+ (gate!'s note): the member's forecast write unit — priced by
+    # its rows and planned in place of the slice stage it contains. A
+    # :shadow write keeps the slice stage (its in-place remainder), labeled.
+    def plan(ledger, slug:, stages: IndexWatcher::REFRESH_STAGES, write: nil)
+      unit = price_write(ledger, slug, write)
+      return Plan.new(slug: slug, stages: [unit].compact) unless Store::StageTimings.table?(ledger)
+
+      stages -= [SLICE_STAGE] if unit
       rows = stages.filter_map do |stage|
         last = Store::StageTimings.last(ledger, kind: "sync", scope: slug, stage: stage)
-        Stage.new(scope: slug, stage: stage, seconds: last[:seconds].to_f) if last
+        Stage.new(scope: slug, stage: stage, seconds: last[:seconds].to_f, basis: LAST_RUN) if last
       end
-      Plan.new(slug: slug, stages: rows)
+      Plan.new(slug: slug, stages: [unit, *rows].compact)
     end
 
     # The printed plan: one header with the predicted total, one line per
-    # stage. Empty when nothing was planned (the non-tty no-estimate rule:
-    # "first run — no estimate" on every tiny sync is noise).
+    # stage with its basis. Empty when nothing was planned (the non-tty
+    # no-estimate rule: "first run — no estimate" on every tiny sync is noise).
     def lines(plan)
       return [] if plan.stages.empty?
 
       ["index preflight: #{plan.slug} — predicted inline index work " \
-       "~#{format_duration(plan.total)} (ledger, latest run per stage):"] +
-        plan.stages.map { |row| "  #{row.stage} (#{row.scope}): #{format_duration(row.seconds)}" }
+       "~#{format_duration(plan.total)} (ledger, per stage):"] +
+        plan.stages.map do |row|
+          "  #{row.stage} (#{row.scope}): #{format_duration(row.seconds)}#{" — #{row.basis}" if row.basis}"
+        end
     end
 
     # Raise Refused when the plan's total passes +budget+ and the owner

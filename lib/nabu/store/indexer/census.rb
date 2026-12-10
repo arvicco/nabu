@@ -16,8 +16,9 @@ module Nabu
 
       # The source's whole key set for a whole-contribution census: the
       # slice's own keys where the run already holds them, else one keyed
-      # read (a bulk delta — test-scale only; a real delta never reaches
-      # the bulk threshold under the delta cap).
+      # read (a bulk delta — a load delta never reaches the bulk threshold
+      # under its cap, but the uncapped sidecar diff of a big add-only load
+      # does: O(source) reads inside a run that is O(added) in writes).
       def census_whole_ids(catalog, source_id, ids, heal, use_delta)
         return heal.slice_ids if heal
         return ids unless use_delta

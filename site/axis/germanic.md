@@ -26,13 +26,14 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 63 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 65 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 8 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 10 December 2026)</span> |
 |---|---|---|---|---|
 | `adl` | texts | open | wired · manual | 161 docs / 520,701 passages |
 | `aspr` | texts | attribution | wired · manual | 349 docs / 30,550 passages |
 | `blbooks` | texts | open | wired · manual | 2,497 docs / 230,206 passages |
+| `bokselskap` | texts | research_private | not yet wired | nothing held yet |
 | `bosworth-toller` | dictionary | attribution | wired · manual | 62,815 entries |
 | `cleasby-vigfusson` | dictionary | attribution | wired · manual | 35,207 entries |
 | `cme` | texts | open | wired · manual | 297 docs / 1,355,279 passages |
@@ -53,6 +54,7 @@ A source wears every desk it serves — these 63 answer this desk. Holdings are 
 | `grand-tour` | texts | attribution | wired · frozen | 4 docs / 515 passages |
 | `hab-edoc` | texts | attribution | wired · manual | 1,050 docs / 37,229 passages |
 | `helipad` | treebank | attribution | wired · manual | 1 docs / 3,549 passages |
+| `ibsen-skrifter` | texts | nc | wired · manual | 2,728 docs / 97,098 passages |
 | `icepahc` | treebank | attribution | wired · manual | 61 docs / 73,029 passages |
 | `ipchg` | treebank | attribution | wired · manual | 145 docs / 59,229 passages |
 | `iswoc` | texts | nc | wired · frozen | 5 docs / 2,536 passages |
@@ -96,9 +98,9 @@ A source wears every desk it serves — these 63 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 8 December 2026)</span>: `en` 605,200 · `ita` 168,454 · `lat` 155,968 · `enm` 118,682 · `non` 97,017 · `ang` 71,257 · `fra` 65,816 · `sv` 57,058 · `spa` 29,090 · `got` 23,059 … and 55 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 10 December 2026)</span>: `en` 605,203 · `ita` 168,454 · `lat` 155,968 · `enm` 118,682 · `non` 97,017 · `ang` 71,257 · `fra` 65,816 · `sv` 57,059 · `spa` 29,090 · `got` 23,059 … and 57 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 8 December 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `cop` 3 … and 19 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 10 December 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `cop` 3 … and 19 more (`nabu axis germanic` lists all).
 
 ## The desk's instruments
 

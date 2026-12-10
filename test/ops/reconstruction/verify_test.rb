@@ -547,6 +547,15 @@ class ReconstructionVerifyTest < Minitest::Test
     assert_match(/capability homes: not compared under a scope/, card)
   end
 
+  # A box that took one source is counted on that source: the presence
+  # line never names the whole registry's live sources.
+  def test_a_scoped_presence_line_counts_the_scope
+    card = Verify.render(scoped(partial_reference, "greek"))
+
+    assert_match(/^presence: 1 live source\(s\) in the scope; 0 hold nothing$/, card)
+    refute_match(/presence: #{@registry.each_source.count} live sources/, card)
+  end
+
   def test_a_path_class_scope_takes_the_sources_carried_as_that_class
     result = scoped(partial_reference, "crawls")
     assert_equal ["greek"], result.source_rows.map(&:slug)

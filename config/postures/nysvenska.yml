@@ -5,9 +5,9 @@ sources:
         stage each one by its own dating — sv:early [1526, 1732] for the Vasa Bible books, the
         chronicles, the town book, most of the miscellany and the early preparatory volumes,
         sv:old for the registry of 1521–1525 (the band's own convention: sv:early opens with
-        the 1526 New Testament); texts after 1732 (Bellman, the 1734 law, Dalin 1732–1734,
-        forarbeten volumes reaching 1736) and spans across 1526 or 1732 stay bare sv — the
-        registry has no later Swedish stage"}
+        the 1526 New Testament), sv:late [1732, 1900] for Bellman, the 1734 law, Dalin and
+        the preparatory volumes that fall after 1732; a text whose dating spans 1526 or 1732
+        sits inside no one band and stays bare sv"}
     dating: {posture: dated, note: "59 of 59 texts: upstream's datefrom/dateto years (no
         class); Bellman by the author's life years (1740–1795), two undated lag1734 chapters
         by the law's year and two undated forarbeten volumes by the series' span (1686–1736),

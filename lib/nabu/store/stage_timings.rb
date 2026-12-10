@@ -84,6 +84,19 @@ module Nabu
         row && (row[:seconds].to_f / row[:rows])
       end
 
+      # The rated +stage+ row of ANY scope that recorded the MOST rows —
+      # {seconds:, rows:} or nil. The price of a big write reads it rather
+      # than the latest row: an fts write unit carries a fixed tail (the
+      # eager consolidation, the merge probe — ~20 s on the live box), so a
+      # small run's seconds-per-row, scaled to millions of rows, prices the
+      # tail millions of times over; the biggest run amortizes it best.
+      def largest(ledger, kind:, stage:)
+        return nil unless table?(ledger)
+
+        ledger[TABLE].where(kind: kind, stage: stage).where(Sequel[:rows] >= 1)
+                     .order(Sequel.desc(:rows), Sequel.desc(:id)).select(:seconds, :rows).first
+      end
+
       def table?(ledger)
         !ledger.nil? && ledger.table_exists?(TABLE)
       end

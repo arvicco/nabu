@@ -38,36 +38,94 @@ module Nabu
       # known before its load, so the sync preflight never forecasts).
       ShadowForecast = Data.define(:scope, :slugs, :rows)
 
-      def fts_shadow_forecasts(catalog:, fulltext:, slugs:, rewrite_ceiling: REWRITE_CEILING, ledger: nil)
-        return [] unless incremental_ready?(fulltext) && fts_contentless?(fulltext)
+      # Both halves of the refresh's forecast from ONE read of each
+      # member's counts (the sidecar diff walks the source once):
+      # +shadows+ — the ShadowForecast list above; +writes+ — { slug =>
+      # FtsWritePath } the decision each member's passages_fts write will
+      # take (:shadow for every member of a forecast wave shadow), which the
+      # preflight prices by its rows (IndexPreflight.price_write).
+      # +diff+ is the run's grain (slice_plan's sidecar diff — what `index
+      # refresh` runs unless told --whole-slice).
+      FtsForecast = Data.define(:shadows, :writes)
+
+      def fts_forecasts(catalog:, fulltext:, slugs:, rewrite_ceiling: REWRITE_CEILING, ledger: nil, diff: false)
+        none = FtsForecast.new(shadows: [], writes: {})
+        return none unless incremental_ready?(fulltext) && fts_contentless?(fulltext)
 
         source_ids = catalog[:sources].where(slug: slugs.uniq).to_hash(:slug, :id)
         members = slugs.uniq.select { |slug| source_ids[slug] }
-        counts = members.to_h { |slug| [slug, forecast_counts(catalog, fulltext, slug, source_ids[slug])] }
+        counts = members.to_h { |slug| [slug, forecast_counts(catalog, fulltext, slug, source_ids[slug], diff: diff)] }
         ids_of = ->(group) { group.map { |slug| source_ids[slug] } }
         path_of = lambda do |group|
-          fts_write_path(catalog, fulltext, member_ids: ids_of.call(group), written: group.sum do |slug|
-            counts[slug][0]
-          end,
+          fts_write_path(catalog, fulltext, member_ids: ids_of.call(group),
+                                            written: group.sum { |slug| counts[slug][0] },
                                             deleted: group.sum { |slug| counts[slug][1] }, ceiling: rewrite_ceiling,
-                                            ledger: ledger).path
+                                            ledger: ledger)
         end
-        if members.size > 1 && path_of.call(members) == :shadow
-          return [shadow_forecast(catalog, fulltext, "corpus", members, ids_of.call(members))]
+        if members.size > 1 && path_of.call(members).path == :shadow
+          writes = members.to_h do |slug|
+            [slug, FtsWritePath.new(path: :shadow, written: counts[slug][0], deleted: counts[slug][1], forecast: nil)]
+          end
+          return FtsForecast.new(shadows: [shadow_forecast(catalog, fulltext, "corpus", members, ids_of.call(members))],
+                                 writes: writes)
         end
 
-        members.filter_map do |slug|
-          next unless path_of.call([slug]) == :shadow
+        writes = members.to_h { |slug| [slug, path_of.call([slug])] }
+        shadows = members.filter_map do |slug|
+          next unless writes[slug].path == :shadow
 
           shadow_forecast(catalog, fulltext, slug, [slug], ids_of.call([slug]))
         end
+        FtsForecast.new(shadows: shadows, writes: writes)
       end
+
+      # == The load's forecast — before the parse, by what it will add
+      #
+      # A load's price is set before its parse runs, so the refresh's own
+      # forecast (above) cannot answer yet. What the price CAN know is the
+      # rows the load will add (+added_rows+ — the caller's count of the
+      # fetched payloads × the source's passages per document) and which
+      # grain the index step will take: with the source's sidecar rows on
+      # record the step diffs (sidecar_delta) and an add-only load is a
+      # pure append of +added_rows+; without them (+diff+ false, or a slice
+      # the sidecar cannot answer for) it rewrites the whole slice — every
+      # indexed row doomed — and past the ceiling that is the whole-index
+      # shadow, whose rows (+shadow_rows+: the sidecar's rows outside the
+      # source plus the source's rows after the load) the price must carry.
+      # nil when the index cannot take an incremental step at all (absent
+      # tables, the legacy shape: the full-rebuild fallback is priced by
+      # its own gate). Read-only.
+      LoadForecast = Data.define(:write, :shadow_rows)
+
+      def fts_load_forecast(catalog:, fulltext:, slug:, added_rows:, rewrite_ceiling: REWRITE_CEILING, ledger: nil,
+                            diff: true)
+        return nil unless incremental_ready?(fulltext) && fts_contentless?(fulltext)
+
+        source_id = catalog[:sources].where(slug: slug).get(:id)
+        recorded = source_id && !fulltext[ROW_SHAS_TABLE].where(source_id: source_id).empty?
+        written, deleted =
+          if source_id.nil? || (diff && recorded) then [added_rows, 0]
+          else
+            whole = live_passages(catalog).where(Sequel[:documents][:source_id] => source_id).count
+            [whole + added_rows, fts_deleted_rows(catalog, fulltext, source_id, ids: nil)]
+          end
+        write = fts_write_path(catalog, fulltext, member_ids: [source_id].compact, written: written, deleted: deleted,
+                                                  ceiling: rewrite_ceiling, ledger: ledger)
+        shadow_rows = (fulltext[ROW_SHAS_TABLE].exclude(source_id: source_id).count + written if write.path == :shadow)
+        LoadForecast.new(write: write, shadow_rows: shadow_rows)
+      end
+
+      def fts_shadow_forecasts(**) = fts_forecasts(**).shadows
+
+      def fts_write_forecasts(**) = fts_forecasts(**).writes
 
       # A member's [written, deleted] as its refresh would count them — the
       # whole slice by query on the rewrite grain; the exact heal diff when
-      # a pending marker makes the run a heal.
-      def forecast_counts(catalog, fulltext, slug, source_id)
-        plan = (slice_plan(catalog, fulltext, slug: slug, source_id: source_id) if slice_pending?(fulltext, slug))
+      # a pending marker makes the run a heal; the sidecar diff on the
+      # +diff+ grain.
+      def forecast_counts(catalog, fulltext, slug, source_id, diff: false)
+        plan = (slice_plan(catalog, fulltext, slug: slug, source_id: source_id, diff: diff) if
+          diff || slice_pending?(fulltext, slug))
         fts_write_counts(catalog, fulltext, source_id, plan: plan)
       end
 

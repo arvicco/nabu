@@ -1,0 +1,17 @@
+ibsen-skrifter:   # 02-sources row 488
+  adapter: Nabu::Adapters::IbsenSkrifter
+  adopted: "2026-12-10"
+  # germanic: the Dano-Norwegian written language of 19th-century Norway —
+  # the Germanic desk's Norwegian line, beside Kierkegaard and the Danish
+  # Golden Age on the Danish one.
+  axes: [germanic]
+  wired: true
+  sync_policy: manual   # a manual drop of the edition's main-text archive (Corpus.zip)
+  # Henrik Ibsens skrifter (Centre for Ibsen Studies, University of Oslo):
+  # Ibsen's plays (38 files: every play, early versions as their own
+  # files), 2,428 letters and 262 poems in the edition's main texts, HIS TEI
+  # (ManualDrop, docs/manual/ibsen-skrifter.md). Document = a play, a
+  # letter, a poem (urn:nabu:ibsen-skrifter:<edition id>); passage = one
+  # verse line, paragraph, stage direction, heading or letter block by its
+  # ordinal. LICENCE: the edition's home page, "Ibsens tekster: CC BY-NC
+  # 4.0" (every file header: "© cc by-nc 4.0") → nc.

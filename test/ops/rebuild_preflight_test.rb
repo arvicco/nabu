@@ -28,9 +28,11 @@ class RebuildPreflightTest < Minitest::Test
   def catalog = File.join(@db_dir, "catalog.sqlite3")
   def fulltext = File.join(@db_dir, "fulltext.sqlite3")
 
-  def preflight(slugs: %w[pap cdli], free: 10_000_000, holders: [], ps_text: "", trickle_dir: nil)
+  def preflight(slugs: %w[pap cdli], free: 10_000_000, holders: [], ps_text: "", trickle_dir: nil,
+                record_path: nil)
     P.new(db_dir: @db_dir, catalog_path: catalog, fulltext_path: fulltext, canonical_dir: @canonical,
           slugs: slugs, ledger: @ledger, trickle_dir: trickle_dir, free_bytes: ->(_dir) { free },
+          record_path: record_path,
           holders: lambda { |paths|
             @holder_calls << paths
             holders
@@ -149,6 +151,58 @@ class RebuildPreflightTest < Minitest::Test
     assert tight.disk.tight?
     refute tight.blocked?, "inside the declared margin is a warning, never a refusal"
     assert_match(/inside the margin/, P.render(tight).join("\n"))
+  end
+
+  # A fresh box (a clone with a received copy, no db/ yet) drops nothing,
+  # so "what it replaces" is zero and any disk passed. The need comes from
+  # the carried record's figure of the reference box's databases.
+  def test_a_box_with_no_database_takes_the_need_from_the_carried_record
+    path = File.join(@dir, "reconstruction-manifest.yml")
+    File.write(path, "schema: 1\ndb: {bytes: 40000}\ntrees: []\n")
+
+    disk = preflight(free: 45_000, record_path: path).disk
+    assert_equal 0, disk.drop_bytes
+    assert_equal 40_000, disk.build_bytes
+    assert_equal 50_000, disk.need
+    assert disk.tight?, "inside the margin"
+
+    report = preflight(free: 30_000, record_path: path).report
+    assert report.blocked?, "a fresh box short of the build is refused"
+    text = P.render(report).join("\n")
+    assert_match(/no database here — nothing to drop; the build is estimated at ≈ 39\.1 KB \(the carried record: /,
+                 text)
+    assert_match(/verdict: BLOCKED — disk: the fresh build needs ≈ 39\.1 KB \(estimated: /, text)
+    refute_match(/need ≈ 0 B/, text)
+  end
+
+  # Without that figure, the canonical trees the record lists (or, with no
+  # record, canonical/ itself) times the stated ratio.
+  def test_a_box_with_no_database_and_no_db_figure_estimates_from_canonical
+    path = File.join(@dir, "reconstruction-manifest.yml")
+    File.write(path, <<~YAML)
+      schema: 1
+      trees:
+        - {path: "canonical/pap", source: "pap", bytes: 10000}
+        - {path: "local", kind: "instance", bytes: 99999}
+    YAML
+    disk = preflight(record_path: path).disk
+    assert_equal (10_000 * P::CANONICAL_RATIO).round, disk.build_bytes
+    assert_match(/canonical trees the carried record lists × #{P::CANONICAL_RATIO}/, disk.fresh.basis)
+
+    write_bytes(File.join(@canonical, "blob"), 200_000)
+    bare = preflight(record_path: File.join(@dir, "absent.yml")).disk
+    assert_operator bare.build_bytes, :>=, (200_000 * P::CANONICAL_RATIO).round
+    assert_match(%r{canonical/ here × #{P::CANONICAL_RATIO}}, bare.fresh.basis)
+  end
+
+  def test_a_box_with_a_database_keeps_what_it_replaces
+    write_bytes(catalog, 4_000)
+    path = File.join(@dir, "reconstruction-manifest.yml")
+    File.write(path, "schema: 1\ndb: {bytes: 40000}\ntrees: []\n")
+
+    disk = preflight(record_path: path).disk
+    assert_nil disk.fresh
+    assert_equal 4_000, disk.build_bytes
   end
 
   def test_lsof_field_output_parses_into_pid_command_path_rows

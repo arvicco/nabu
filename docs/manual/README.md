@@ -65,11 +65,15 @@ Live sources whose acquisition is manual today:
 - [gpc.md](gpc.md) — the GPC open subset: supplied by the GPC editors
   by email (gpc@geiriadur.ac.uk); a site publication of the subset is
   upstream's announced future channel.
+- [ibsen-skrifter.md](ibsen-skrifter.md) — Henrik Ibsens skrifter: the
+  edition's main-text archive `Corpus.zip` (plays, letters, poems); the
+  whole edition is public on DataverseNO (CC BY-NC 4.0).
 - [suda-translations.md](suda-translations.md) — the Suda On Line entry
   export: one zip supplied by the SOL's maintainer by email (no bulk
   download exists; CC BY-NC-SA).
 - [trismegistos-geo.md](trismegistos-geo.md) — Trismegistos Geo table
-  dump (captcha + POST form; the one true ManualDrop adapter).
+  dump (captcha + POST form; a ManualDrop adapter like the email
+  deliveries above).
 
 Sources acquired by hand during their build (2026-08), now fetched
 unattended by their adapters — kept replayable in case the automated
@@ -129,9 +133,11 @@ class):
 - [embed-venv.md](embed-venv.md) — the Python/sentence-transformers
   venv `nabu embed` needs (P93-4); same class, same rules.
 - [trickle-runner.md](trickle-runner.md) — the standing paced crawl
-  (`rake trickle:start|stop|status`): one detached crawl of a large
-  slow-paced source at its declared pace, outside phase work; fire,
-  watch and stop commands with what to expect.
+  (`bin/nabu runs start crawl SLUG`, `runs roster`, `runs stop ID`;
+  the `rake trickle:start|stop|status` aliases): one detached crawl of
+  a large slow-paced source at its declared pace, loading what it
+  fetched by itself; fire, watch and stop commands with what to
+  expect.
 - [git-hooks.md](git-hooks.md) — the local git hook pack
   (`rake tools:hooks`): conflict markers, the mid-rebuild hold, and
   commit-message hygiene; no network, symlinks only.

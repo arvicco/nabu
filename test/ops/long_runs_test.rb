@@ -37,7 +37,10 @@ class LongRunsTest < Minitest::Test
 
   def cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(@config.local_dir), alive: ->(pid) { @alive[pid] })
 
-  def control(started_by: "owner", ledger: -> {}, spawn_pid: 777, dies_at_birth: false, **seams)
+  # +backlog+/+index_forecast+ default to "nothing measured" — the test
+  # registry is no paced-crawl roster; the priced tests plant both.
+  def control(started_by: "owner", ledger: -> {}, spawn_pid: 777, dies_at_birth: false, backlog: ->(_slug) {},
+              index_forecast: ->(_slug, _added) {}, **seams)
     spawner = lambda do |script:, args:, log:|
       @spawned << [script, args, log]
       @alive[spawn_pid] = true unless dies_at_birth
@@ -45,7 +48,8 @@ class LongRunsTest < Minitest::Test
     end
     L::Control.new(config: @config, registry: @registry, cards: cards, out: @out, started_by: started_by,
                    spawner: spawner, alive: ->(pid) { @alive.fetch(pid, false) }, sleeper: ->(_) {},
-                   signal: ->(sig, pid) { @signals << [sig, pid] }, ledger: ledger, **seams)
+                   signal: ->(sig, pid) { @signals << [sig, pid] }, ledger: ledger, backlog: backlog,
+                   index_forecast: index_forecast, **seams)
   end
 
   def ledger_with(rows)
@@ -53,6 +57,36 @@ class LongRunsTest < Minitest::Test
     rows.each { |stage, seconds| Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "alpha", stage: stage, seconds: seconds) }
     ledger
   end
+
+  # The index step's forecast for a load (LongRuns::IndexForecast): an
+  # append of +rows+ on the sidecar-diff grain, or a whole-slice shadow.
+  def append_index(rows, per_document: 10.0)
+    write = Nabu::Store::Indexer::FtsWritePath.new(path: :append, written: rows, deleted: 0, forecast: nil)
+    L::IndexForecast.new(forecast: Nabu::Store::Indexer::LoadForecast.new(write: write, shadow_rows: nil),
+                         added_rows: rows, per_document: per_document, reason: nil)
+  end
+
+  def shadow_index(written:, deleted:, shadow_rows:)
+    write = Nabu::Store::Indexer::FtsWritePath.new(path: :shadow, written: written, deleted: deleted, forecast: nil)
+    L::IndexForecast.new(forecast: Nabu::Store::Indexer::LoadForecast.new(write: write, shadow_rows: shadow_rows),
+                         added_rows: written - deleted, per_document: 10.0, reason: nil)
+  end
+
+  # A ledger that can price a load of alpha: the parse+load 240 s over 100
+  # rows, the append pace 90 s over 300,000 rows, the shadow 3,600 s over
+  # 100,000,000 rows.
+  def scalable_ledger
+    ledger = Nabu::Store::Ledger.open!(File.join(@tmp, "history.sqlite3"))
+    timings = Nabu::Store::StageTimings
+    timings.record!(ledger, kind: "sync", scope: "alpha", stage: "load", seconds: 240, rows: 100)
+    timings.record!(ledger, kind: "sync", scope: "other", stage: "fts_append", seconds: 90, rows: 300_000)
+    timings.record!(ledger, kind: "sync", scope: "corpus", stage: "fts_shadow", seconds: 3_600, rows: 100_000_000)
+    ledger
+  end
+
+  # Control seams that scale a load of alpha: nothing unloaded beyond the
+  # ledger's last read, and an append of 300,000 rows (= 90 s).
+  def scaled_seams = { backlog: ->(_slug) { 0 }, index_forecast: ->(_slug, _added) { append_index(300_000) } }
 
   # -- the starter rule ------------------------------------------------------
 
@@ -85,8 +119,8 @@ class LongRunsTest < Minitest::Test
   # -- the load kind ---------------------------------------------------------
 
   def test_a_load_start_primes_its_card_prices_it_from_the_ledger_and_detaches_the_child
-    ledger = ledger_with([["load", 240], ["index_slice", 60], ["fts_merge", 30]])
-    pid = control(ledger: -> { ledger }).start!(kind: "load", scope: "alpha")
+    ledger = scalable_ledger
+    pid = control(ledger: -> { ledger }, **scaled_seams).start!(kind: "load", scope: "alpha")
 
     assert_equal 777, pid
     script, args, log = @spawned.first
@@ -97,7 +131,8 @@ class LongRunsTest < Minitest::Test
     card = cards.find(id)
     assert_equal ["queued", "owner", 330.0, log], [card.state, card.started_by, card.price_seconds, card.log],
                  "the child begins the card; the starter primes it"
-    assert_match(/ledger: load ~4m .* \+ index ~1m30s \(2 stage\(s\)\)/, card.price_note)
+    assert_match(/ledger: load ~4m .* \+ index ~1m30s \(fts_append scaled: the append of ~300,000 rows/,
+                 card.price_note)
     text = @out.string
     assert_match(/\Aload alpha started \(pid 777\) — sync --parse-only, then index refresh \(index policy deferred\); /,
                  text)
@@ -483,15 +518,68 @@ class LongRunsTest < Minitest::Test
 
   # -- the load price ------------------------------------------------------------
 
-  def test_the_load_price_reads_the_sync_forecasts_ledger_rows
-    ledger = ledger_with([["load", 100], ["index_slice", 20]])
-    price = L.load_price(ledger, slug: "alpha")
-    assert_equal 120.0, price.seconds
+  def test_the_load_price_scales_both_parts_from_the_ledger
+    ledger = scalable_ledger
+    price = L.load_price(ledger, slug: "alpha", added: 100, index: append_index(300_000))
+    assert_in_delta 480.0 + 90.0, price.seconds, 0.001, "the parse doubled (100 → 200 rows) + the append's 90 s"
     assert price.priced?
-    refute L.load_price(nil, slug: "alpha").priced?
-    refute L.load_price(ledger, slug: "beta").priced?, "another source's rows never price this one"
+    refute price.whole_index
+    refute L.load_price(nil, slug: "alpha", added: 100, index: append_index(1)).priced?
+    refute L.load_price(ledger, slug: "beta", added: 100, index: append_index(1)).priced?,
+           "another source's rows never price this one"
   ensure
     ledger&.disconnect
+  end
+
+  # The 2026-12-08 wellcome price: the last run's 4m43s parse plus the
+  # last run's 43 s slice, printed "not scaled", fronted a 2h27m load.
+  # A part that cannot be scaled leaves the load unpriced — said, with the
+  # last run labeled — never a small number offered as the price.
+  def test_a_load_that_cannot_be_scaled_is_unpriced_and_says_why
+    ledger = scalable_ledger
+    unscaled = L.load_price(ledger, slug: "alpha", index: append_index(300_000))
+    refute unscaled.priced?
+    assert_equal "unpriced — the parse+load cannot be scaled to this load; ledger: load ~4m (last run 4m over 100 " \
+                 "rows; not scaled: what was fetched since is not counted here)", unscaled.note
+
+    no_index = L.load_price(ledger, slug: "alpha", added: 100)
+    refute no_index.priced?
+    assert_match(/\Aunpriced — the index step cannot be scaled \(no index forecast was taken\); ledger: load ~8m/,
+                 no_index.note)
+    reason = L::IndexForecast.new(forecast: nil, added_rows: nil, per_document: nil, reason: "a stated reason")
+    stated = L.load_price(ledger, slug: "alpha", added: 100, index: reason)
+    assert_match(/cannot be scaled \(a stated reason\)/, stated.note)
+  ensure
+    ledger&.disconnect
+  end
+
+  # Past the rewrite ceiling the load's index step rebuilds the whole
+  # index: the price says so and carries it.
+  def test_a_load_past_the_ceiling_prices_the_whole_index_shadow
+    ledger = scalable_ledger
+    index = shadow_index(written: 5_939_759, deleted: 1_130_632, shadow_rows: 144_419_721)
+    price = L.load_price(ledger, slug: "alpha", added: 100, index: index)
+
+    assert price.whole_index
+    shadow = 3_600 * 144_419_721 / 100_000_000.0
+    remainder = 90 * 5_939_759 / 300_000.0
+    assert_in_delta 480 + shadow + remainder, price.seconds, 0.01
+    assert_match(/fts_shadow scaled \+ fts_append scaled: the whole-slice shadow — 5,939,759 written, /, price.note)
+    assert_match(/1,130,632 deleted, past the 1,000,000-row rewrite ceiling: INCLUDING the whole-index shadow /,
+                 price.note)
+    assert_match(/shadow rebuild over ~144,419,721 rows/, price.note)
+  ensure
+    ledger&.disconnect
+  end
+
+  # The forecast from the box's stores (read-only): the rows the payloads
+  # add, the grain the index step will take.
+  def test_the_index_forecast_reads_the_box_stores
+    refute L.index_forecast(@config, slug: "alpha", added: nil).scalable?
+    assert_equal "what was fetched since is not counted here",
+                 L.index_forecast(@config, slug: "alpha", added: nil).reason
+    assert_equal "no catalog or fulltext index on this box yet",
+                 L.index_forecast(@config, slug: "alpha", added: 5).reason
   end
 
   def ledger_with_load(seconds:, rows:)
@@ -502,24 +590,24 @@ class LongRunsTest < Minitest::Test
 
   def test_a_crawl_s_load_price_scales_the_last_run_by_the_payloads_the_crawl_added
     ledger = ledger_with_load(seconds: 420, rows: 869)
-    price = L.load_price(ledger, slug: "alpha", added: 1982)
+    price = L.load_price(ledger, slug: "alpha", added: 1982, index: append_index(0))
     assert_in_delta 420 * 2851 / 869.0, price.seconds, 0.001
-    assert_equal "ledger: load ~22m58s (last run 7m over 869 rows; scaled for 2,851: those + the 1,982 " \
-                 "payload(s) the crawl added)", price.note
+    assert price.note.start_with?("ledger: load ~22m58s (last run 7m over 869 rows; scaled for 2,851: those + " \
+                                  "the 1,982 payload(s) the crawl added) + index"), price.note
 
-    unscaled = L.load_price(ledger, slug: "alpha")
-    assert_in_delta 420.0, unscaled.seconds, 0.001
-    assert_equal "ledger: load ~7m (last run 7m over 869 rows; not scaled: what was fetched since is not " \
-                 "counted here)", unscaled.note
+    unscaled = L.load_price(ledger, slug: "alpha", index: append_index(0))
+    refute unscaled.priced?
+    assert_match(/not scaled: what was fetched since is not counted here/, unscaled.note)
   ensure
     ledger&.disconnect
   end
 
   def test_a_load_price_without_a_recorded_row_count_says_it_is_not_scaled
     ledger = ledger_with_load(seconds: 420, rows: nil)
-    price = L.load_price(ledger, slug: "alpha", added: 1982)
-    assert_in_delta 420.0, price.seconds, 0.001
-    assert_equal "ledger: load ~7m (last run 7m; not scaled: the last run recorded no row count)", price.note
+    price = L.load_price(ledger, slug: "alpha", added: 1982, index: append_index(0))
+    refute price.priced?
+    assert_equal "unpriced — the parse+load cannot be scaled to this load; ledger: load ~7m (last run 7m; not " \
+                 "scaled: the last run recorded no row count)", price.note
     refute L.load_price(ledger, slug: "beta", added: 5).priced?, "no ledger row stays unpriced, scaled or not"
   ensure
     ledger&.disconnect
@@ -624,8 +712,10 @@ class LongRunsTest < Minitest::Test
 
   def test_a_run_priced_past_the_hours_left_is_refused
     id = approve(hours: 0.05)
-    ledger = ledger_with([["load", 240], ["index_slice", 60], ["fts_merge", 30]])
-    error = assert_raises(L::Refused) { loop_control(ledger: -> { ledger }).start!(kind: "load", scope: "alpha") }
+    ledger = scalable_ledger
+    error = assert_raises(L::Refused) do
+      loop_control(ledger: -> { ledger }, **scaled_seams).start!(kind: "load", scope: "alpha")
+    end
     assert_match(/\Aapproval #{id}: the run is priced ~5m30s \(ledger: load .*\), /, error.message)
     assert_match(/, more than the 3m its hours limit leaves\z/, error.message)
     assert_empty @spawned
@@ -961,9 +1051,15 @@ class LongRunsTest < Minitest::Test
   def test_a_crawl_s_own_load_is_priced_for_what_the_crawl_added
     ledger = ledger_with_load(seconds: 420, rows: 869)
     id = queued_load
+    forecasts = []
     real_follow_up(load_runner: ->(card:, **) { card.finish!(state: "finished", exit_status: 0, result: "ok") && 0 },
-                   ledger: -> { ledger }, added: 1982).run!(id)
+                   ledger: -> { ledger }, added: 1982,
+                   index_forecast: lambda { |added|
+                     forecasts << added
+                     append_index(0)
+                   }).run!(id)
     card = cards.find(id)
+    assert_equal [1982], forecasts, "the index step is forecast for what the crawl added"
     assert_in_delta 420 * 2851 / 869.0, card.price_seconds, 0.001
     assert_match(/scaled for 2,851: those \+ the 1,982 payload\(s\) the crawl added/, card.price_note)
   end

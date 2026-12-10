@@ -32,10 +32,13 @@ module Nabu
     # contract) is config/grants.yml — the SOURCE OF TRUTH: record! writes
     # it first (the ledger row is a historical mirror), acknowledged?
     # reads it first (ledger fallback covers pre-P70 boxes), and a restore
-    # from canonical+config alone keeps every grant.
-    def initialize(ledger:, grants_path: nil)
+    # from canonical+config alone keeps every grant. +provenance_path+ is
+    # the instance's local/config/grants-provenance.yml (who granted, when
+    # — SourceRegistry::GRANTS_PROVENANCE), written only by #carry!.
+    def initialize(ledger:, grants_path: nil, provenance_path: nil)
       @ledger = ledger
       @grants_path = grants_path
+      @provenance_path = provenance_path
     end
 
     # Has this source's grant already been acknowledged? Config file first
@@ -72,13 +75,8 @@ module Nabu
       # P70: the config file is written FIRST — the durable record; the
       # ledger row is the historical mirror.
       if @grants_path
-        grants = config_grants + [{ "source" => slug, "how" => how,
-                                    "at" => Time.now.strftime("%Y-%m-%d"), "terms" => terms }]
-        FileUtils.mkdir_p(File.dirname(@grants_path))
-        File.write(@grants_path,
-                   "# config/grants.yml — the owner's recorded grant agreements (P70:\n" \
-                   "# the source of truth; the ledger row is a historical mirror).\n" +
-                   YAML.dump("grants" => grants))
+        write_grants(config_grants + [{ "source" => slug, "how" => how,
+                                        "at" => Time.now.strftime("%Y-%m-%d"), "terms" => terms }])
       end
       # The ledger mirror — skipped honestly when no ledger (or a pre-P42
       # one) is around: config is the source of truth either way.
@@ -87,6 +85,20 @@ module Nabu
       @ledger[:grant_acknowledgments].insert(
         source_slug: slug, terms: terms, how: how, created_at: Time.now
       )
+    end
+
+    # A box transfer's arrival (`reconstruct receive`): the source's grant
+    # row as the sending box recorded it (+grant+: its grants.yml row, the
+    # date and how kept — the agreement is the same one, carried) and, when
+    # the sending box held one, its +provenance+ row, appended to the
+    # instance's provenance file (the owner's other rows and comments
+    # kept). Returns the slug recorded; nil (a no-op) when already recorded here.
+    def carry!(slug:, grant:, provenance: nil)
+      return nil if acknowledged?(slug)
+
+      write_grants(config_grants + [grant.merge("source" => slug)])
+      carry_provenance!(slug, provenance) if provenance && @provenance_path
+      slug
     end
 
     # Does a typed answer acknowledge the grant? (case-insensitive, stripped —
@@ -136,6 +148,26 @@ module Nabu
     # grant-blocked source it skips — never a mid-batch prompt.
     def self.skip_line(slug)
       "skipped (grant required): #{slug} — run `nabu sync #{slug}` to review the terms"
+    end
+
+    private
+
+    def write_grants(grants)
+      FileUtils.mkdir_p(File.dirname(@grants_path))
+      File.write(@grants_path,
+                 "# config/grants.yml — the owner's recorded grant agreements (P70:\n" \
+                 "# the source of truth; the ledger row is a historical mirror).\n" +
+                 YAML.dump("grants" => grants))
+    end
+
+    def carry_provenance!(slug, row)
+      held = File.file?(@provenance_path) ? File.read(@provenance_path) : ""
+      rows = YAML.safe_load(held, permitted_classes: [Date]) || {}
+      return if rows.is_a?(Hash) && rows.key?(slug)
+
+      FileUtils.mkdir_p(File.dirname(@provenance_path))
+      text = held.empty? || held.end_with?("\n") ? held : "#{held}\n"
+      File.write(@provenance_path, text + YAML.dump(slug => row).delete_prefix("---\n"))
     end
   end
 end

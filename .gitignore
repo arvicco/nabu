@@ -16,6 +16,10 @@
 /tmp/
 /log/
 
+# A received box-transfer record (reconstruct receive places it beside db/):
+# private — it names access-gated holdings and grant provenance
+/reconstruction-manifest.yml
+
 # Research exports (nabu export, P121-1): output files + their manifests
 /exports/
 

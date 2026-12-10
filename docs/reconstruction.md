@@ -85,7 +85,7 @@ Each upstream is harvested by a polite paced crawl that resumes slice by slice: 
 `damos`, `korpus16`, `mdz-protestant`, `ndl-kotenseki`, `ntvmr`, `pleias-french-books`,
 `wellcome`.
 
-### Re-acquired by a manual recipe — `manual`, 16 sources
+### Re-acquired by a manual recipe — `manual`, 17 sources
 
 Upstream serves these only to a human. Each has its recipe in docs/manual/; the files are dropped where the recipe says, and `bin/nabu sync SLUG` loads them (until then the sync prints the acquisition card).
 
@@ -99,6 +99,7 @@ Upstream serves these only to a human. Each has its recipe in docs/manual/; the 
 - [`goryeosa`](manual/goryeosa.md)
 - [`goryeosa-jeoryo`](manual/goryeosa-jeoryo.md)
 - [`gpc`](manual/gpc.md)
+- [`ibsen-skrifter`](manual/ibsen-skrifter.md)
 - [`itkc`](manual/itkc.md)
 - [`pcmep`](manual/pcmep.md)
 - [`sillok`](manual/sillok.md)
@@ -111,11 +112,11 @@ Further acquisition recipes that serve no single registered source:
 - [IvdNT corpora (Gysseling, Oudnederlands) — acquisition](manual/ivdnt-corpora.md)
 - [Steingass 1892 — acquisition (library-shelf reference scan)](manual/steingass-1892.md)
 
-### Re-fetched under a recorded license grant — `granted`, 17 sources
+### Re-fetched under a recorded license grant — `granted`, 18 sources
 
 Access rides a license grant from the source, recorded in the instance config; with it in place the adapter re-fetches like any other. Obtaining a grant is a matter between the instance holder and the source, outside this public page.
 
-`aclt`, `ceipp-rongorongo`, `niupepa`,
+`aclt`, `bokselskap`, `ceipp-rongorongo`, `niupepa`,
 `starling`, plus 13 not listed (grant-gated holdings that are not public).
 
 ### Re-obtained under the source's terms — `restricted`, 7 sources
@@ -181,17 +182,18 @@ A full reconstruction is the honest worst case; a full backup is the fastest res
 - the paced-crawl trees — every source whose adapter declares a crawl schedule, whatever its class — months-class to re-crawl politely;
 - the manual-drop trees — every source with a manual recipe, whatever its class — human-hours to re-acquire, no unattended route;
 - every tree whose last re-sync measured at or past 30 minutes — re-syncable, but worth carrying;
-- the `.attic/` subtrees of everything else — upstream-deleted bytes no re-fetch restores.
+- the `.attic/` subtrees of everything else — upstream-deleted bytes no re-fetch restores;
+- the checkout's working notes, `.docs/`, when present — gitignored, so no clone brings them back.
 
 `bin/nabu reconstruct backupset --export DEST` materializes the set under DEST at its repo-relative paths (a re-export prunes what the live tree no longer holds) and writes the reference manifest beside it — the private file carrying the reference's census, per-source counts (a crawl source's held count beside its loaded ones), canaries, and a sha256 content digest of every tree as copied (`bin/nabu reconstruct manifest` prints it on its own). Runner state does not travel live: the export leaves crawl pid files and stop flags behind, rewrites the copy's run cards still marked running as stopped (each naming the command that resumes it on the receiver) and closes the open runs of the copy's approvals; a long run resumes there from what it already wrote — a crawl from the position its tree and ledger carry.
 
-Part of the set travels the same way: `--scope` (source slugs, desks, or the path classes `instance`, `vectors`, `crawls`, `manual`, `huge`, `attics`) narrows the card and the copy, and the manifest beside the copy stays one full record of the whole set — the part just copied is digested, every other path keeps the digest of an earlier copy to the same place. `bin/nabu reconstruct check` and `bin/nabu reconstruct verify --against` take the same `--scope` option, so a correct partial copy reads correct.
+Part of the set travels the same way: `--scope` (source slugs, desks, or the path classes `instance`, `vectors`, `crawls`, `manual`, `huge`, `attics`, `notes`) narrows the card, its sizing and the copy, and the manifest beside the copy stays one full record of the whole set — the part just copied is digested, every other path keeps the digest of an earlier copy to the same place. `bin/nabu reconstruct check` and `bin/nabu reconstruct verify --against` take the same `--scope` option, so a correct partial copy reads correct.
 
-The whole library travels with `bin/nabu reconstruct backupset --whole --export DEST`: every source's tree whatever its last sync measured, each attic inside its tree, beside the instance and the vectors. Nothing is re-fetched on the receiving box: after the arrival check and the clone, `rsync -a DEST/ ./` in the checkout restores it, a second `bin/nabu reconstruct check` proves the checkout, and the rebuild and `bin/nabu reconstruct verify --against` follow.
+The whole library travels with `bin/nabu reconstruct backupset --whole --export DEST`, the whole-library export: every registered tree in `canonical/` (the modules included) whatever its last sync measured, each attic inside its tree, beside the instance, the vectors and the checkout's working notes, `.docs/`, when present; its record also names the size of the reference's databases. Nothing is re-fetched on the receiving box. There, in a fresh clone (`bundle install` done), one command, `bin/nabu reconstruct receive DEST`, checks the drive's copy against its record, copies it into the checkout (the record beside `db/`), and checks the checkout against the same record; it refuses, in one line and before copying anything, a checkout that already holds a library or an instance of its own, and a disk without room for the copy and the rebuild that follows. Interrupted, it is run again and continues. It then prints what remains, in order, and runs none of it: `bundle exec rake tools:embed tools:hooks`, the rebuild (section 4; its preflight sizes the disk need from the record's figure), and `bin/nabu reconstruct verify --against reconstruction-manifest.yml --strict`.
 
 An export judges DEST before it sizes or copies anything: a directory, or creatable; on a mounted volume when under `/Volumes` (the refusal lists the mounted ones); and with room for what the copy still lacks. The sizing, the copy, the digest and `reconstruct check` each show one live line — the path, its place among the paths, bytes done of the total, the rate and the time left — rewritten in place on a terminal and printed every 30 seconds in a log.
 
-Restore order, for the combined set on the receiving box: prove the bytes arrived with `bin/nabu reconstruct check DEST/reconstruction-manifest.yml --root DEST`, then clone and tools (section 1), then restore the set — all but its attic-only entries (the `.attic/` of a tree the set does not carry; an attic inside a carried tree travels with it) — then enable and sync the remainder desk by desk (section 3), then restore the attic-only entries, each after its source's first sync (a git source's first fetch clones into an empty directory, and a restored attic alone makes it non-empty), then the rebuild (section 4), then `bin/nabu reconstruct verify --against` the same manifest.
+Restore order, for the combined set (not `--whole`) on the receiving box: prove the bytes arrived with `bin/nabu reconstruct check DEST/reconstruction-manifest.yml --root DEST`, then clone and tools (section 1), then restore the set — all but its attic-only entries (the `.attic/` of a tree the set does not carry; an attic inside a carried tree travels with it) — then enable and sync the remainder desk by desk (section 3), then restore the attic-only entries, each after its source's first sync (a git source's first fetch clones into an empty directory, and a restored attic alone makes it non-empty), then the rebuild (section 4), then `bin/nabu reconstruct verify --against` the same manifest.
 
 ## 8 · Moving one source to the other box
 
@@ -208,7 +210,7 @@ bin/nabu reconstruct backupset --scope SLUG --export DEST
 bin/nabu reconstruct receive DEST --scope SLUG
 ```
 
-`receive` checks the drive's copy against its own record, copies the source's tree and its carried approvals and run cards into the checkout (never deleting anything here the drive lacks), checks the checkout against the same record, prints the crawl positions, enables the source, and prints the commands that continue it there (`bin/nabu runs start load SLUG`, and `bin/nabu runs start crawl SLUG` for a crawl); it starts nothing. It stops at the first failure, and refuses before copying anything when the crawl tree here is newer than the drive's, when this box has already seen a newer position, or when the crawl is running here. A second receive of the same copy copies nothing; `--dry-run` shows what would be copied and writes nothing.
+`receive` checks the drive's copy against its own record, copies the source's tree and its carried approvals and run cards into the checkout (never deleting anything here the drive lacks), checks the checkout against the same record, prints the crawl positions, records the source's licence grant when the copy carries one, enables the source, and prints the commands that continue it there (`bin/nabu runs start load SLUG`, and `bin/nabu runs start crawl SLUG` for a crawl); it starts nothing. It stops at the first failure, and refuses before copying anything when the crawl tree here is newer than the drive's, when this box has already seen a newer position, or when the crawl is running here. A second receive of the same copy copies nothing; `--dry-run` shows what would be copied and writes nothing.
 
 The copy carries the crawl's position in its tree (the held payloads and the crawl ledger) and, beside it, the source's approvals and run cards with their processes stripped: a card that was running arrives stopped, naming the command that resumes it, and an approval's open run arrives closed, its terms and what earlier runs consumed unchanged. The crawl continues from the copied position, never from the start. Each box remembers the newest position it has seen of each crawl, and a crawl start refuses a tree older than that — a copy from an earlier point restored over a newer one; `bin/nabu reconstruct positions` shows the tree here, the newest seen here and the copy's position, and `--forget SLUG` is the deliberate step back.
 

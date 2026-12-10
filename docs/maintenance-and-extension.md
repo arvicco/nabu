@@ -25,7 +25,7 @@ check pins the agreement. The map:
 | Commands & flags | The CLI itself — `bin/nabu help <command>` carries worked examples | README feature table (a pointer summary); site *Tools* page | The test suite pins CLI behavior; docs demos are dated live-run pastes |
 | Search folding & display rules | Folding: [conventions §9](conventions.md) + the folding code (test-pinned). Fonts/terminal setup: [docs/display.md](display.md) | Per-axis display notes in `site/axis/_fragments.yml` | Fragments header rule: name no font/feature display.md doesn't |
 | Architecture & invariants | [docs/architecture.md](architecture.md) | — | CLAUDE.md rule: implementation deviations update the doc in the same change |
-| Operations (schedules, alarms, backup/restore, release rail) | [docs/ops.md](ops.md) — the runbook | §1 cadence table below (the summary view) | Owner-executed drills (`rake ops:drill`) |
+| Operations (schedules, alarms, backup/restore, moving the library between machines, long runs, release rail) | [docs/ops.md](ops.md) — the runbook | §1 cadence table below (the summary view) | Owner-executed drills (`rake ops:drill`) |
 | Per-document license | Catalog rows (`license` class as data, per document) | Every CLI/MCP surface prints the label; README/site summaries | Per-source terms recorded in 02-sources.md; license baselines probed by `nabu health` |
 
 Two corollaries worth stating plainly. **The catalog is the territory;
@@ -42,7 +42,8 @@ The operative schedule, commands, and launchd templates live in
 
 | Frequency | Action | Mechanism |
 |---|---|---|
-| Nightly | `nabu backup` (canonical/ + config/ + local/ + .docs/ — NOTHING under db/ is ever backed up, owner ruling 2026-08-16; rebuild is the restore path for db/) + `nabu verify` (hash canonical vs catalog) | launchd jobs (ops.md templates) |
+| Nightly | `nabu backup` (canonical/ + config/ + local/ + .docs/ — NOTHING under db/ is ever backed up, owner ruling 2026-08-16; rebuild is the restore path for db/, `nabu embed` for its one non-rebuilt layer, the vectors) + `nabu verify` (re-parse canonical, compare content hashes with the catalog) | launchd jobs (ops.md templates) |
+| As needed | Moving the library to another machine: `nabu reconstruct backupset --whole --export DEST`, then `nabu reconstruct receive DEST` in a fresh clone there (ops.md §9b) | Manual, a carried drive |
 | Weekly | `nabu sync --all` → `nabu health` → `nabu health --remote` | launchd or manual; health trend rules flag anomalies |
 | Monthly *(optional)* | `rake fixtures:check` — upstream **format** drift the fixtures no longer match | launchd (ops.md templates) |
 | Quarterly | Review `runs` anomalies, upstream release notes for git-based sources, RuboCop/gem updates; library.md full review (§10) | Manual, ~1 hour |

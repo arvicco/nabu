@@ -169,7 +169,8 @@ module Nabu
                             positions: CrawlPositions.new(dir: paths.dir), loads: tracker(config, slug, engines, paths),
                             loader: lambda { |card_id:, unloaded:|
                               follow_up_load(config, cards, entry, approval_id, card_id, unloaded, signals: [])
-                            })
+                            },
+                            pricer: load_pricer(config, slug))
         %w[TERM INT].each { |signal| trap(signal) { runner.request_stop! } }
         summary = FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) { runner.run! }
         follow_up(config, cards, entry, approval_id, summary)
@@ -197,7 +198,23 @@ module Nabu
         require_relative "long_runs"
         LongRuns::CrawlFollowUp.new(cards: cards, slug: entry.slug, deferred: entry.index_deferred?,
                                     started_by: RunCards.started_by, approval_id: approval_id, out: $stdout,
-                                    ledger: ledger_reader(config), added: added, signals: signals).run!(card_id)
+                                    ledger: ledger_reader(config), added: added, signals: signals,
+                                    index_forecast: lambda { |count|
+                                      LongRuns.index_forecast(config, slug: entry.slug, added: count)
+                                    }).run!(card_id)
+      end
+
+      # The periodic load's pricer (Runner +pricer+): unloaded → the load's
+      # scaled price, read through short read-only handles.
+      def self.load_pricer(config, slug)
+        require_relative "long_runs"
+        lambda do |unloaded|
+          ledger = ledger_reader(config).call
+          index = LongRuns.index_forecast(config, slug: slug, added: unloaded)
+          LongRuns.load_price(ledger, slug: slug, added: unloaded, index: index)
+        ensure
+          ledger&.disconnect
+        end
       end
 
       # The run ledger, read-only (nil on a box that has none).
@@ -212,7 +229,7 @@ module Nabu
         LoadBacklog::Tracker.new(marks: LoadBacklog.marks_from_log(paths.log) + LoadBacklog.marks_from_slices(slices),
                                  last_load: -> { last_load.call(slug) })
       end
-      private_class_method :guard_factory, :follow_up, :follow_up_load, :ledger_reader, :tracker
+      private_class_method :guard_factory, :follow_up, :follow_up_load, :ledger_reader, :tracker, :load_pricer
 
       # Detach the runner through the one long-run spawn (Ops::DetachedSpawn:
       # a fresh ruby, its output appended to the log; setsid keeps the pid,
@@ -258,15 +275,20 @@ module Nabu
         # (card_id:, unloaded: → the follow-up's outcome symbol), run
         # between slices when the lane's declared periodic load
         # (PacedCrawl::LoadRule) is due — the crawl fetches nothing while it
-        # runs (nil = load at the end only).
+        # runs (nil = load at the end only). +pricer+: unloaded → the load's
+        # SCALED price (LongRuns::Price, from LongRuns.load_price) read
+        # before a periodic load starts (periodic_refusal; nil = unpriced
+        # loads run as before).
         def initialize(slug:, engines:, paths:, pid: Process.pid, now: NOW, clock: MONOTONIC, sleeper: SLEEP,
-                       card: nil, approval_id: nil, guard_factory: nil, positions: nil, loads: nil, loader: nil)
+                       card: nil, approval_id: nil, guard_factory: nil, positions: nil, loads: nil, loader: nil,
+                       pricer: nil)
           Trickle.check_lanes!(slug, engines)
           @slug = slug
           @paths = paths
           @positions = positions
           @loads = loads
           @loader = loader
+          @pricer = pricer
           @pid = pid
           @card = card
           @approval_id = approval_id
@@ -425,13 +447,48 @@ module Nabu
           return unless rule.due?(measure, now: now, last_try: @last_load_try)
 
           @last_load_try = now
+          price = @pricer&.call(measure.unloaded)
+          if (reason = periodic_refusal(price))
+            line("LOAD-DEFERRED #{@slug}: #{measure.describe} — #{reason}; fetching continues, the backlog loads " \
+                 "at the crawl's end")
+            return
+          end
           id = queue_load!(added_so_far, measure)
           return if id.nil?
 
           line("LOAD-PAUSE #{@slug}: #{measure.describe} — at least " \
-               "#{rule.threshold(measure.baseline)} (the declared periodic load); fetching pauses for it")
+               "#{rule.threshold(measure.baseline)} (the declared periodic load); " \
+               "#{"priced #{price.render}; " if price}fetching pauses for it")
           outcome = beating { @loader.call(card_id: id, unloaded: measure.unloaded) }
           line("RESUME #{@slug}: the load returned #{outcome} — fetching continues")
+        end
+
+        # Why a due periodic load must not start, or nil. The load pauses
+        # the crawl for its whole run, so the rule reads its SCALED price
+        # (the parse by the backlog, the index step by the rows it adds —
+        # LongRuns.load_price). Never between slices: a load whose index
+        # step rebuilds the whole index (the shadow past the rewrite
+        # ceiling — an O(corpus) arrival event, the 2026-12-08 wellcome
+        # shape); one priced past what the run's approval hours still
+        # leave; one that cannot be priced while such a limit stands (it
+        # cannot be shown to fit). Without a limit an unpriced load runs:
+        # its own steps price their work after the parse and arm their
+        # watchers on that (IndexPreflight — the index refresh's kill
+        # deadline covers its scaled estimate by construction).
+        def periodic_refusal(price)
+          return nil if price.nil?
+          return "its index step rebuilds the whole index (#{price.render}) — never a between-slices pause" if
+            price.whole_index
+
+          left = @guard&.seconds_left
+          return nil if left.nil?
+          unless price.priced?
+            return "#{price.note} — it cannot be shown to fit the #{format_duration(left)} its approval's hours " \
+                   "limit leaves"
+          end
+          return nil if price.seconds <= left
+
+          "priced #{price.render}, more than the #{format_duration(left)} its approval's hours limit leaves"
         end
 
         def added_so_far = @state.sum { |lane, (held, _)| held - @start_held.to_h.fetch(lane, held) }

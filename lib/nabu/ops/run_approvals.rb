@@ -500,6 +500,14 @@ module Nabu
         # The passages this run may process (nil = not limited).
         def passages = @allotted.passages&.floor
 
+        # The seconds this run's hours allotment still leaves (nil = not
+        # limited) — what a step the run would start must fit inside.
+        def seconds_left
+          return nil unless @allotted.seconds
+
+          [@allotted.seconds - (@clock.call - @started), 0].max
+        end
+
         # nil while the run may go on; else the one line naming the limit.
         def check
           return @reason if @reason

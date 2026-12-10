@@ -47,6 +47,18 @@ module Nabu
         @overflowed = false
       end
 
+      # An UNCAPPED delta built whole from sets already in hand — the
+      # sidecar diff (Indexer.sidecar_delta), whose sets are the exact
+      # movement the catalog shows against the index; never overflowed.
+      def self.exact(upserted_ids:, removed_ids:, upserted_urns:, removed_urns:)
+        new(cap: Float::INFINITY).tap do |delta|
+          delta.upserted_ids.merge(upserted_ids)
+          delta.removed_ids.merge(removed_ids)
+          delta.upserted_urns.merge(upserted_urns)
+          delta.removed_urns.merge(removed_urns)
+        end
+      end
+
       def stage_upsert(id, urn) = stage(:upsert, id, urn)
       def stage_remove(id, urn) = stage(:remove, id, urn)
 

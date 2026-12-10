@@ -64,14 +64,17 @@ module Nabu
       # and heal grains count their own key sets. Written is the run's live
       # insert scope; deleted comes from the sidecar's membership
       # (fts_deleted_rows).
+      # A sidecar-diff plan carries its own exact count (SidecarDiff#doomed —
+      # the walk already knows which changed ids the index holds).
       def fts_write_counts(catalog, fulltext, source_id, plan: nil, delta: nil)
         whole = plan.nil? || (!plan.use_delta && plan.heal.nil?)
         written =
           if whole then live_passages(catalog).where(Sequel[:documents][:source_id] => source_id).count
-          elsif plan.use_delta then delta.upserted_ids.size
+          elsif plan.use_delta then (delta || plan.delta).upserted_ids.size
           else plan.heal.upserted_ids.size
           end
-        deleted = fts_deleted_rows(catalog, fulltext, source_id, ids: (plan.ids unless whole),
+        deleted = plan&.sidecar&.doomed ||
+                  fts_deleted_rows(catalog, fulltext, source_id, ids: (plan.ids unless whole),
                                                                  healing: plan&.healing || false)
         [written, deleted]
       end

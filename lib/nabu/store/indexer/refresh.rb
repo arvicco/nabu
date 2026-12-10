@@ -63,7 +63,8 @@ module Nabu
                           ledger: nil, lemma_shelf: nil, lemma_filter_slugs: nil,
                           bulk_threshold: BULK_SLICE_THRESHOLD, delta: nil,
                           row_budget: IN_PLACE_ROW_BUDGET, rewrite_ceiling: REWRITE_CEILING,
-                          consolidation_limit: GOVERNOR_LEVEL_LIMIT, plan: nil, fts_prebuilt: false)
+                          consolidation_limit: GOVERNOR_LEVEL_LIMIT, plan: nil, fts_prebuilt: false,
+                          diff: false)
         unless incremental_ready?(fulltext)
           # The fallback is the WHOLE index (~4h on the live corpus) —
           # announced with the rebuild's measured corpus index stages,
@@ -97,7 +98,10 @@ module Nabu
         # (refresh_sources!) hands in the plan it took BEFORE its own
         # pending markers and shadow swap, so the entry state read here is
         # the source's own, never the wave's.
-        plan ||= slice_plan(catalog, fulltext, slug: slug, source_id: source_id, delta: delta)
+        plan ||= slice_plan(catalog, fulltext, slug: slug, source_id: source_id, delta: delta, diff: diff)
+        # The delta the run works: the load's own, or the sidecar diff's
+        # (slice_plan's +diff+ grain) — nil on the whole-slice and heal grains.
+        delta = plan.delta
         healing = plan.healing
         prior_shape = plan.prior_shape
         use_delta = plan.use_delta
@@ -161,7 +165,8 @@ module Nabu
         census_whole = bulk || census_baseline?(fulltext, slug)
         whole_ids = (census_whole_ids(catalog, source_id, ids, heal, use_delta) if census_whole)
         if use_delta
-          progress&.stage("index delta: #{slug} — #{delta.upserted_ids.size} changed / " \
+          grain = plan.diffed? ? "index diff (catalog vs the row-sha sidecar)" : "index delta"
+          progress&.stage("#{grain}: #{slug} — #{delta.upserted_ids.size} changed / " \
                           "#{delta.removed_ids.size} removed rows")
         end
         if heal
@@ -204,7 +209,12 @@ module Nabu
                 end
                 # The postings decrements read the sidecar, so they are taken
                 # before its rows go (char_postings_basis).
-                postings_basis = (char_postings_basis(catalog, fulltext, source_id, slug, ids) if use_delta)
+                # A sidecar diff that found landed unrecorded rows cannot
+                # recover their old contribution: nil flags the postings
+                # stale (sidecar_delta note).
+                postings_basis = if use_delta && !plan.sidecar&.landed&.any?
+                                   char_postings_basis(catalog, fulltext, source_id, slug, ids)
+                                 end
                 # FIRST destructive write: the doomed rows' sidecar shas
                 # (ROW_SHAS_TABLE invariant — removed before their fts/lemma rows).
                 delete_row_shas(fulltext, ids)
@@ -468,9 +478,20 @@ module Nabu
       # crashed run's +prior_shape+, the exact +heal+ diff), whether it
       # works the load's delta, and the +ids+/+urns+ it rewrites
       # (+slice_ids+ the whole-slice lanes' key set).
-      SlicePlan = Data.define(:healing, :prior_shape, :use_delta, :heal, :ids, :urns, :slice_ids)
+      # +delta+ is the delta the run works (the load's, or the sidecar
+      # diff's — nil off the delta grain); +sidecar+ the SidecarDiff when it
+      # is the diff's (nil otherwise).
+      SlicePlan = Data.define(:healing, :prior_shape, :use_delta, :heal, :ids, :urns, :slice_ids, :delta, :sidecar) do
+        def diffed? = !sidecar.nil?
+      end
 
-      def slice_plan(catalog, fulltext, slug:, source_id:, delta: nil)
+      # +diff+ (the sidecar-diff grain, Indexer.sidecar_delta): with no
+      # usable load delta and no heal, diff the catalog against the row-sha
+      # sidecar instead of rewriting the whole slice — the `index refresh`
+      # and overflowed-delta grain. Off by default: the incremental
+      # rebuild's replay keeps the whole slice, because what it re-derives
+      # is a CODE change the content shas cannot see.
+      def slice_plan(catalog, fulltext, slug:, source_id:, delta: nil, diff: false)
         # P111-1b: a refresh entered over an unfinished marker is a HEAL —
         # the prior run crashed mid-slice, so a load delta cannot cover the
         # crashed run's missing work. The crashed run's recorded transaction
@@ -483,7 +504,10 @@ module Nabu
         # id is legitimately unindexed on entry.)
         healing = slice_pending?(fulltext, slug)
         prior_shape = (slice_shape(fulltext, slug) if healing)
-        use_delta = !delta.nil? && !delta.overflowed? && !healing
+        delta = nil if delta&.overflowed? || healing
+        sidecar = (sidecar_delta(catalog, fulltext, source_id) if delta.nil? && diff && !healing)
+        delta ||= sidecar&.delta
+        use_delta = !delta.nil?
         # The exact heal (ROW_SHAS_TABLE note): with the sidecar on hand the
         # fts+lemma grain re-does exactly the drifted rows. EVERY other lane
         # keeps its whole-slice heal on +slice_ids+: the cjk and trigram
@@ -502,7 +526,7 @@ module Nabu
             source_passage_keys(catalog, source_id)
           end
         SlicePlan.new(healing: healing, prior_shape: prior_shape, use_delta: use_delta, heal: heal,
-                      ids: ids, urns: urns, slice_ids: heal ? heal.slice_ids : ids)
+                      ids: ids, urns: urns, slice_ids: heal ? heal.slice_ids : ids, delta: delta, sidecar: sidecar)
       end
 
       # == The wave refresh: one shadow pass for many sources
@@ -552,11 +576,12 @@ module Nabu
       # to that member's alone (a dictionary's reflexes_changed). Returns
       # { slug => the source's live passage count }.
       def refresh_sources!(catalog:, fulltext:, slugs:, row_budget: IN_PLACE_ROW_BUDGET,
-                           rewrite_ceiling: REWRITE_CEILING, ledger: nil, progress: nil, member_opts: {}, **opts)
+                           rewrite_ceiling: REWRITE_CEILING, ledger: nil, progress: nil, member_opts: {}, diff: false,
+                           **opts)
         slugs = slugs.uniq
         each_member = lambda do |slug, **extra|
           refresh_source!(catalog: catalog, fulltext: fulltext, slug: slug, row_budget: row_budget,
-                          rewrite_ceiling: rewrite_ceiling, ledger: ledger, progress: progress,
+                          rewrite_ceiling: rewrite_ceiling, ledger: ledger, progress: progress, diff: diff,
                           **opts, **member_opts.fetch(slug, {}), **extra)
         end
         return slugs.to_h { |slug| [slug, each_member.call(slug)] } if slugs.size < 2
@@ -571,7 +596,7 @@ module Nabu
         source_ids = catalog[:sources].where(slug: slugs).to_hash(:slug, :id)
         members = slugs.select { |slug| source_ids[slug] }
         plans = members.to_h do |slug|
-          [slug, slice_plan(catalog, fulltext, slug: slug, source_id: source_ids[slug])]
+          [slug, slice_plan(catalog, fulltext, slug: slug, source_id: source_ids[slug], diff: diff)]
         end
         wave = wave_shadow_decision(catalog, fulltext, plans, source_ids, rewrite_ceiling, ledger: ledger,
                                                                                            progress: progress)

@@ -390,6 +390,10 @@ module Nabu
                                         slugs: slugs, ledger: ledger,
                                         trickle_dir: File.join(config.local_dir, Nabu::Ops::Trickle::DIRNAME),
                                         live_runs: -> { run_cards(config).live },
+                                        # A received copy's record, beside db/ (the
+                                        # fresh-box estimate when no db exists).
+                                        record_path: File.join(File.dirname(config.db_dir),
+                                                               Nabu::Ops::RebuildPreflight::RECORD_FILE),
                                         **self.class.rebuild_preflight_seams).report
       ensure
         ledger&.disconnect

@@ -1883,6 +1883,23 @@ sources:
         manuscript carrier, no one genre (15)"
       "papers": "the loose papers of SKS 27: excerpts, drafts, sermons, notes — a manuscript group, no
         one genre (48)"
+  ibsen-skrifter:     # census 2026-12-10: the 2,728 documents of the main-text archive, whole dry parse
+    # No genre field upstream; the kind is the archive's own division into
+    # three directories (Corpus/Drama, Corpus/Letters, Corpus/Poems), carried
+    # per document as ibsen_kind.
+    metadata: [ibsen_kind]
+    map:
+      "drama": literary/drama                    # 38 — the plays, every version its own file (Catilina
+      #                                            1850 and 1875 …), the unprinted and unfinished ones
+      #                                            (Fjeldfuglen, Svanhild, Hvide heste, the epic Brand —
+      #                                            a verse narrative draft the edition files with the
+      #                                            plays; declared coarse)
+      "letter": letter                           # 2,428 — private letters, business letters to publishers
+      #                                            and theatres, open letters and visiting cards in one
+      #                                            series, so the bare head
+      "poem": literary/poetry                    # 262 — lyric and occasional verse (prologues, songs for
+      #                                            festivities, weddings and funerals); no per-poem genre
+      #                                            upstream, so the poetry head
   memo:               # census 2026-12-08: the 858 texts/ volumes, whole-corpus dry parse
     # The corpus IS a corpus of novels — the card: "The corpus consists of
     # novels, i.e. long works of narrative fiction", every original novel
@@ -1893,6 +1910,44 @@ sources:
     # as metadata "historical". A whole-source declaration (the eltec-srp
     # shape), the parse-time mapping call.
     source_kind: literary/narrative/novel
+  bokselskap:         # census 2026-12-10: the catalogue page whole, 484 editions (4 carry no genre)
+    # The catalogue's own genre field (data-sjanger, a comma/semicolon list
+    # per edition), each label normalized at parse time to the spelling of
+    # the page's Sjanger filter ("dagbøker" → "Dagbøker/memoarer",
+    # "salmer_sang" → "Salmer/sanger"). Counts = editions carrying the label.
+    facet: genre
+    map:
+      "Romaner": literary/narrative/novel        # 166 — Bjørnson, Lie, Kielland, Skram, Hamsun, Undset …
+      "Skuespill": literary/drama                # 58 — Ibsen, Bjørnson, Brun's tragedies, Wergeland's farces
+      "Dikt": literary/poetry                    # 46 — the collected and selected poems, verse cycles
+      "Noveller": literary/narrative/tale        # 46 — short stories (the house tale: told stories
+      #                                            shorter than the novel)
+      "Dagbøker/memoarer": literary/diary        # 34 — diaries (Absalon Pederssøn, Amundsen's sledge
+      #                                            diary) and memoirs alike; the house diary head holds both
+      "Artikler": literary/essay                 # 33 — essays, articles, polemics, criticism
+      "Brev": letter                             # 30 — letter editions (Backer–Garborg, Bjørnson's
+      #                                            Danish correspondence, Koren's letters home)
+      "Fagressurser": paratext                   # 20 — modern reference matter (2017–2025 mostly):
+      #                                            bibliographies, archive catalogues, registers of music
+      #                                            set to the poets' works, the ballad edition's articles
+      #                                            and title index — text about texts, not works
+      "Reiseskildringer": literary/diary/travelogue  # 15 — travel books (Vinje's Ferdaminni,
+      #                                            Thoresen's coast pictures, Angell's Montenegro on skis)
+      "Folkelivsskildringer": literary           # 14 — sketches of country and town life (Sundt, Muus,
+      #                                            Turi's Sámi account): descriptive prose the house
+      #                                            subheads do not split — the bare literary head
+      "Eventyr": literary/narrative/tale         # 9 — folk tales and legends (Asbjørnsen and Moe, Faye,
+      #                                            Qvigstad) and literary tales (Lie's Trold)
+      "Ballader": literary/poetry                # 9 — the medieval ballads (Norske mellomalderballadar):
+      #                                            sung narrative verse, the poetry head
+      "Salmer/sanger": hymn-prayer/hymn          # 7 — Dorothe Engelbretsdatter's and Petter Dass's hymns,
+      #                                            Peder Rafn's song book: hymns lead the label
+      "Sagaer": literary/narrative               # 2 — the kings' sagas and Njála in 19th-c. translation
+      "Kokebøker": scholarly/recipe              # 1 — Hanna Winsnes' household manual (1845)
+    deliberate:
+      "Kildetekster": "source texts — the catalogue's provenance class (laws, chronicles, accounts, letters, diaries) beside the real genre, not a genre (52)"
+      "Historiske kildetekster": "the same provenance class in a longer spelling (1, Den norske krønike)"
+      "Samlinger": "a collection — the volume's form, not its genre (41)"
   rsti:             # census 2026-11-16 (canonical, every record through the adapter): 184 of
     #                    the inventory's docs carry the text item's OCHRE "Genre" property — the
     #                    editions and shells; the inventory-only records (unpublished, no-text)
