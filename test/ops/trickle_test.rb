@@ -635,7 +635,7 @@ class TrickleTest < Minitest::Test
   # The loader stands in for the crawl's own load (CrawlFollowUp): it
   # records what it was handed and what the crawl had fetched by then, and
   # stamps the run ledger's last load (+last+) at the clock's now.
-  def periodic_runner(eng, last:, clock:, cards: run_cards, loads: [])
+  def periodic_runner(eng, last:, clock:, cards: run_cards, loads: [], **seams)
     recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(_) {})
     # Held nothing just before the last load: the measure is exact.
     marks = [Nabu::Ops::LoadBacklog::Mark.new(at: last[0] - 1, held: 0)]
@@ -646,7 +646,80 @@ class TrickleTest < Minitest::Test
       :loaded
     end
     T::Runner.new(slug: "alpha", engines: { "books" => eng }, paths: @paths, pid: 4242, card: recorder,
-                  loads: tracker, loader: loader, now: -> { clock[0] })
+                  loads: tracker, loader: loader, now: -> { clock[0] }, **seams)
+  end
+
+  # -- the periodic load knows its price (the load's scaled price) -----------
+  # A periodic load pauses the crawl for its whole run; the rule now reads
+  # the load's SCALED price (LongRuns.load_price — parse scaled by the
+  # backlog, the index step by the rows it adds) before it starts one.
+
+  Price = Nabu::Ops::LongRuns::Price
+
+  def priced_periodic(price, **seams)
+    clock = [Time.utc(2026, 12, 8, 12)]
+    loads = []
+    asked = []
+    eng = engine(universe: %w[a b c d], periodic_load: SMALL_RULE, hook: ->(_id) { clock[0] += 1 })
+    pricer = lambda do |unloaded|
+      asked << unloaded
+      price
+    end
+    periodic_runner(eng, last: [clock[0] - 7200], clock: clock, loads: loads, pricer: pricer, **seams).run!
+    [loads, asked, log_lines]
+  end
+
+  def test_a_priced_periodic_load_runs_and_says_its_price
+    loads, asked, lines = priced_periodic(Price.new(seconds: 90, note: "ledger: scaled"))
+
+    assert_equal 1, loads.size
+    assert_equal [2], asked, "priced for the backlog it would load"
+    assert_match(/LOAD-PAUSE alpha: .*\(the declared periodic load\); priced ~1m30s \(ledger: scaled\); fetching /,
+                 lines.grep(/LOAD-PAUSE/).first)
+  end
+
+  # A shadow is never a between-slices pause: the whole index rebuilt for
+  # a sliver of backlog is the 2026-12-08 wellcome load's shape.
+  def test_a_periodic_load_whose_index_step_rebuilds_the_whole_index_is_deferred
+    price = Price.new(seconds: 9_000, note: "ledger: ... INCLUDING the whole-index shadow", whole_index: true)
+    loads, _asked, lines = priced_periodic(price)
+
+    assert_empty loads, "no load between slices"
+    deferred = lines.grep(/LOAD-DEFERRED alpha: /).first
+    assert_match(/its index step rebuilds the whole index/, deferred)
+    assert_match(/the backlog loads at the crawl's end/, deferred)
+    refute(lines.any? { |text| text.include?("QUEUED load") && text.include?("LOAD-PAUSE") })
+  end
+
+  def guarded(hours:, clock:)
+    id = approved_crawl(hours: hours)
+    lambda do |run_id|
+      Nabu::Ops::RunApprovals::Guard.begin!(approvals: approvals, approval_id: id, run_id: run_id, pid: 4242,
+                                            clock: -> { clock.first })
+    end
+  end
+
+  def test_a_periodic_load_priced_past_the_approvals_hours_left_is_deferred
+    factory = guarded(hours: 1, clock: [0.0])
+    loads, _asked, lines = priced_periodic(Price.new(seconds: 7_200, note: "ledger: scaled"),
+                                           approval_id: "x", guard_factory: factory)
+
+    assert_empty loads
+    assert_match(/priced ~2h \(ledger: scaled\), more than the 60m00s its approval.s hours limit leaves/,
+                 lines.grep(/LOAD-DEFERRED/).first)
+  end
+
+  def test_an_unpriced_periodic_load_under_an_hours_limit_is_deferred_and_without_one_runs
+    unpriced = Price.new(seconds: nil, note: "unpriced — the index step cannot be scaled (why)")
+    loads, _asked, lines = priced_periodic(unpriced, approval_id: "x", guard_factory: guarded(hours: 1, clock: [0.0]))
+    assert_empty loads
+    assert_match(/unpriced — the index step cannot be scaled \(why\) — it cannot be shown to fit the 60m00s/,
+                 lines.grep(/LOAD-DEFERRED/).first)
+
+    @held.clear
+    FileUtils.rm_rf(File.join(@tmp, "canonical"))
+    loads, = priced_periodic(unpriced)
+    assert_equal 1, loads.size, "no limit to overrun: the load's own steps price and supervise themselves"
   end
 
   def test_a_long_crawl_loads_between_slices_past_its_threshold_then_crawls_on

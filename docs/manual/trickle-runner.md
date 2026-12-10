@@ -277,10 +277,15 @@ A long crawl does not wait for its end to load. Between slices, once
 the unloaded backlog reaches 500 payloads or a quarter of what the last
 load read (whichever is more), and at least six hours after the last
 load began, it pauses fetching, logs a `LOAD-PAUSE` line, loads the
-same way, logs `RESUME`, and crawls on. An adapter can declare its own
-threshold (`periodic_load:` on its `Schedule`) or none (`nil`: load at
-the end only). A stop asked during that load takes effect once the
-load is over.
+same way, logs `RESUME`, and crawls on. Before it pauses it prices the
+load for that backlog (the parse scaled by the payloads, the index step
+by the rows they add). It skips the pause, with a `LOAD-DEFERRED` line
+saying why, when the index step would rebuild the whole index, or when
+the run is under an approval whose hours limit the price does not fit
+(or cannot be shown to fit, the load being unpriced); the backlog then
+loads at the crawl's end. An adapter can declare its own threshold
+(`periodic_load:` on its `Schedule`) or none (`nil`: load at the end
+only). A stop asked during that load takes effect once the load is over.
 
 A queued card waits in `bin/nabu runs` under `queued`; `bin/nabu runs
 start <id>` detaches its load; `bin/nabu runs stop <id>` cancels it

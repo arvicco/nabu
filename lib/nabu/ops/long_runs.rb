@@ -94,36 +94,119 @@ module Nabu
         value.empty? ? nil : value
       end
 
-      Price = Data.define(:seconds, :note) do
+      # +whole_index+: the price includes a whole-index shadow rebuild (the
+      # load's index step passes the rewrite ceiling) — the periodic load
+      # rule never starts one between slices (Trickle's periodic_load!).
+      Price = Data.define(:seconds, :note, :whole_index) do
+        def initialize(seconds:, note:, whole_index: false) = super
         def priced? = !seconds.nil?
         def render = priced? ? "~#{Nabu::Eta.format_seconds(seconds)} (#{note})" : note
       end
 
-      # A load's price, read from the stage-timings ledger by the readers
-      # the sync and refresh forecasts already use: the source's latest
-      # parse+load (Eta.for, kind sync, stage load) plus its latest index
-      # stages (IndexPreflight.plan — the stages an inline sync or the
-      # deferred refresh runs). No load row = unpriced, said plainly. A
-      # forecast fts shadow build is the refresh's own preflight's to price.
+      # A load's index step as the price sees it before the parse
+      # (LongRuns.index_forecast): +forecast+ the Indexer::LoadForecast for
+      # +added_rows+ (the fetched payloads × +per_document+, the source's
+      # mean passages per document), or nil with +reason+ saying why the
+      # step cannot be scaled.
+      IndexForecast = Data.define(:forecast, :added_rows, :per_document, :reason) do
+        def scalable? = !forecast.nil?
+      end
+
+      # A load's price, read from the stage-timings ledger, SCALED to what
+      # this load will read and write (the proportionality law; MEASURED
+      # 2026-12-08: a wellcome load priced at its last run — 5m27s, "not
+      # scaled" — took 2h27m). Two parts, each scaled or the load unpriced:
       #
-      # +added+: the payloads a crawl added since (its SUMMARY's +N held).
-      # With it and the last run's recorded document count, the load
-      # stage scales to that count plus +added+ (Eta's drift scaling —
-      # the last run's time over rows that have grown); the note says it
-      # is scaled and from what, or why it is not.
-      def self.load_price(ledger, slug:, added: nil)
+      #   - the parse+load: the source's latest load stage (Eta.for, kind
+      #     sync, stage load) scaled from the rows that run read to those
+      #     plus +added+ (the payloads a crawl added since); without
+      #     +added+ or a recorded row count it cannot be scaled;
+      #   - the index step: the write unit +index+ forecasts (an append of
+      #     the added rows on the sidecar-diff grain, or the whole-slice
+      #     rewrite — and past the ceiling the whole-index shadow, priced
+      #     IN the figure and flagged whole_index) priced by its rows
+      #     (IndexPreflight.price_load_index); no forecast, no price.
+      #
+      # A part that cannot be scaled leaves the load UNPRICED, the note
+      # saying which and why with the last-run figures labeled as such —
+      # never a last run's small number offered as the price.
+      def self.load_price(ledger, slug:, added: nil, index: nil)
         basis = Nabu::Eta.for(ledger, kind: "sync", scope: slug, stage: "load")
         return Price.new(seconds: nil, note: "unpriced — the ledger holds no load timing for #{slug}") unless
           basis.real?
 
         rows = basis.basis_rows&.positive? && added ? basis.basis_rows + added : nil
         load = rows ? Nabu::Eta.for(ledger, kind: "sync", scope: slug, stage: "load", rows: rows) : basis
-        plan = Nabu::IndexPreflight.plan(ledger, slug: slug)
-        index = plan.total.to_f
-        note = "ledger: load #{load.render.delete_suffix(')')}#{scale_note(load, added)})"
-        note += " + index ~#{Nabu::Eta.format_seconds(index)} (#{plan.stages.size} stage(s))" if index.positive?
-        Price.new(seconds: load.seconds + index, note: note)
+        load_text = "load #{load.render.delete_suffix(')')}#{scale_note(load, added)})"
+        unless load.scaled_rows
+          return Price.new(seconds: nil, note: "unpriced — the parse+load cannot be scaled to this load; " \
+                                               "ledger: #{load_text}")
+        end
+        unless index&.scalable?
+          reason = index&.reason || "no index forecast was taken"
+          return Price.new(seconds: nil, note: "unpriced — the index step cannot be scaled (#{reason}); " \
+                                               "ledger: #{load_text}")
+        end
+
+        stages = Nabu::IndexPreflight.price_load_index(ledger, slug: slug, forecast: index.forecast)
+        whole = stages.any? { |stage| stage.stage == Nabu::IndexPreflight::SHADOW_STAGE }
+        Price.new(seconds: load.seconds + stages.sum(&:seconds), whole_index: whole,
+                  note: "ledger: #{load_text} + index ~#{Nabu::Eta.format_seconds(stages.sum(&:seconds))} " \
+                        "(#{index_words(index, stages)})")
       end
+
+      def self.index_words(index, stages)
+        write = index.forecast.write
+        rows = "~#{Nabu::Eta.commas(index.added_rows)} rows (~#{index.per_document.round(1)} passages/document)"
+        words = stages.map { |stage| "#{stage.stage} #{stage.ledgered ? 'scaled' : 'UNPRICED floor'}" }.join(" + ")
+        return "#{words}: the append of #{rows}" if write.path == :append
+
+        line = "#{words}: the whole-slice #{write.path} — #{Nabu::Eta.commas(write.written)} written, " \
+               "#{Nabu::Eta.commas(write.deleted)} deleted"
+        return line unless write.path == :shadow
+
+        "#{line}, past the #{Nabu::Eta.commas(Nabu::Store::Indexer::REWRITE_CEILING)}-row rewrite ceiling: " \
+          "INCLUDING the whole-index shadow rebuild over ~#{Nabu::Eta.commas(index.forecast.shadow_rows)} rows"
+      end
+      private_class_method :index_words
+
+      # The load's index forecast from this box's stores, read-only
+      # (IndexForecast note). +added+ nil (what was fetched since is not
+      # counted) or a source with no documents on record yet cannot be
+      # scaled; neither can an index that takes no incremental step.
+      def self.index_forecast(config, slug:, added:)
+        unscalable = ->(reason) { IndexForecast.new(forecast: nil, added_rows: nil, per_document: nil, reason: reason) }
+        return unscalable.call("what was fetched since is not counted here") if added.nil?
+        unless File.exist?(config.catalog_path) && File.exist?(config.fulltext_path)
+          return unscalable.call("no catalog or fulltext index on this box yet")
+        end
+
+        catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+        fulltext = Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+        per_document = passages_per_document(catalog, slug) or
+          return unscalable.call("#{slug} has no documents on record to size its passages per document")
+
+        added_rows = (added * per_document).ceil
+        forecast = Nabu::Store::Indexer.fts_load_forecast(catalog: catalog, fulltext: fulltext, slug: slug,
+                                                          added_rows: added_rows)
+        return unscalable.call("the index takes no incremental step (the full-rebuild fallback)") if forecast.nil?
+
+        IndexForecast.new(forecast: forecast, added_rows: added_rows, per_document: per_document, reason: nil)
+      ensure
+        fulltext&.disconnect
+        catalog&.disconnect
+      end
+
+      # The source's mean live passages per live document (the O(1)
+      # source_aggregates row), or nil when it has none on record.
+      def self.passages_per_document(catalog, slug)
+        source_id = catalog[:sources].where(slug: slug).get(:id) or return nil
+        return nil unless Nabu::Store::SourceAggregates.available?(catalog)
+
+        row = Nabu::Store::SourceAggregates.fetch(catalog, source_id)
+        row.documents_count.to_i.positive? ? row.passages_count.to_f / row.documents_count : nil
+      end
+      private_class_method :passages_per_document
 
       def self.scale_note(load, added)
         return "; not scaled: the last run recorded no row count" unless load.basis_rows&.positive?
@@ -444,12 +527,15 @@ module Nabu
       # the ruling grants it.
       #
       # +added+: the payloads the crawl added (its SUMMARY's +N held) — the
-      # load's price scales by it (LongRuns.load_price). +streamer+ and
-      # +signals+ are the default load's seams (the suite runs the real
+      # load's price scales by it (LongRuns.load_price). +index_forecast+:
+      # added → the load's IndexForecast (LongRuns.index_forecast over the
+      # box's stores; nil = none taken, the load then unpriced). +streamer+
+      # and +signals+ are the default load's seams (the suite runs the real
       # LoadRun over a stand-in command and traps no signal).
       class CrawlFollowUp
         def initialize(cards:, slug:, deferred:, started_by:, approval_id:, out:, ledger: -> {}, load_runner: nil,
-                       added: nil, streamer: Nabu::Shell.method(:stream), signals: %w[TERM INT])
+                       added: nil, streamer: Nabu::Shell.method(:stream), signals: %w[TERM INT],
+                       index_forecast: nil)
           @cards = cards
           @slug = slug
           @deferred = deferred
@@ -461,6 +547,7 @@ module Nabu
           @added = added
           @streamer = streamer
           @signals = signals
+          @index_forecast = index_forecast
         end
 
         def approved? = @started_by == "owner" || !@approval_id.nil?
@@ -521,7 +608,7 @@ module Nabu
 
         def load_price
           ledger = @ledger.call
-          LongRuns.load_price(ledger, slug: @slug, added: @added)
+          LongRuns.load_price(ledger, slug: @slug, added: @added, index: @index_forecast&.call(@added))
         ensure
           ledger&.disconnect
         end
@@ -550,7 +637,8 @@ module Nabu
         def initialize(config:, registry:, cards:, out: $stdout, started_by: RunCards.started_by,
                        spawner: DetachedSpawn.method(:spawn), alive: ProcessProbe.method(:alive?),
                        sleeper: ->(seconds) { sleep(seconds) }, signal: ->(sig, pid) { Process.kill(sig, -pid) },
-                       ledger: nil, trickle: nil, approvals: nil, measure: nil, size: nil)
+                       ledger: nil, trickle: nil, approvals: nil, measure: nil, size: nil, backlog: nil,
+                       index_forecast: nil)
           @config = config
           @registry = registry
           @cards = cards
@@ -565,6 +653,9 @@ module Nabu
           @approvals = approvals || RunApprovals.new(dir: RunApprovals.dir(config.local_dir), alive: alive)
           @measure = measure || ->(kind, _scope) { default_measure(kind) }
           @size = size || ->(kind, scope) { LongRuns.size_meter(config, kind: kind, scope: scope) }
+          @backlog = backlog || ->(slug) { default_backlog(slug) }
+          @index_forecast = index_forecast ||
+                            ->(slug, added) { LongRuns.index_forecast(config, slug: slug, added: added) }
         end
 
         attr_reader :approvals
@@ -893,7 +984,24 @@ module Nabu
           pid
         end
 
-        def price_for(slug) = with_ledger { |ledger| LongRuns.load_price(ledger, slug: slug) }
+        # A load's price scaled to the source's unloaded backlog (the run
+        # roster's measure — what its crawls fetched since the last load)
+        # and the index step that backlog forecasts; unpriced, said so,
+        # when either cannot be scaled.
+        def price_for(slug)
+          added = @backlog.call(slug)
+          index = @index_forecast.call(slug, added)
+          with_ledger { |ledger| LongRuns.load_price(ledger, slug: slug, added: added, index: index) }
+        end
+
+        # The unloaded backlog the run roster measures for +slug+ (nil when
+        # it is no paced-crawl source or nothing is measured).
+        def default_backlog(slug)
+          require_relative "run_roster"
+          roster = RunRoster.new(registry: @registry, canonical_dir: @config.canonical_dir,
+                                 local_dir: @config.local_dir, ledger: LoadBacklog.ledger(@config.history_path))
+          roster.row(slug)&.unloaded&.unloaded
+        end
 
         def with_ledger
           ledger = @ledger.call
