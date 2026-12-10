@@ -3183,10 +3183,27 @@ class CLITest < Minitest::Test
       assert_match(/rebuild preflight — read before anything is dropped/, out)
       assert_match(/price: ~0s summed over 0 of \d+ stages .* UNPRICED/, out, "a fresh box prices nothing, honestly")
       assert_match(/load corpus\s+unpriced/, out)
-      assert_match(/disk: drop-first/, out)
-      assert_match(/available at the drop/, out, "free space is read off the nearest existing dir (no db/ yet)")
+      assert_match(%r{disk: no database here — nothing to drop; the build is estimated at ≈ .* \(canonical/ here × },
+                   out, "a fresh box estimates from its canonical/, never 'need ≈ 0 B'")
+      refute_match(/need ≈ 0 B/, out)
+      assert_match(/available \d/, out, "free space is read off the nearest existing dir (no db/ yet)")
       assert_match(/verdict: CLEAR/, out)
       assert_equal logs_before, Dir[File.join(ENV.fetch("NABU_LOG_DIR"), "rebuild-*.log")], "a dry run logs nothing"
+    end
+  end
+
+  # A received whole-library copy: no db/ yet, and the carried record
+  # beside it names the reference box's databases — the need is that
+  # figure, and a disk short of it is refused before anything runs.
+  def test_rebuild_dry_run_on_a_received_copy_takes_the_need_from_the_record
+    with_rebuild_env do |config|
+      record = File.join(File.dirname(config.db_dir), "reconstruction-manifest.yml")
+      File.write(record, "schema: 1\ndb: {bytes: #{2**50}}\ntrees: []\n")
+      out, _err, status = with_config(config) { run_cli(%w[rebuild --dry-run]) }
+
+      assert_nil status
+      assert_match(/the build is estimated at ≈ 1024\.0 TB \(the carried record: the reference box's databases\)/, out)
+      assert_match(/verdict: BLOCKED — disk: the fresh build needs/, out)
     end
   end
 

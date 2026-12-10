@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "time"
+require "yaml"
 
 require_relative "../eta"
 require_relative "../shell"
@@ -41,7 +42,11 @@ module Nabu
     #   frees — but a dropped file some process still holds open (a
     #   long-lived `nabu mcp` reader) keeps its blocks until that process
     #   lets go, so when the run DEPENDS on those freed bytes the holders
-    #   are probed (lsof) and their files do not count as freed.
+    #   are probed (lsof) and their files do not count as freed. A box
+    #   with no database (a fresh clone holding a received copy) replaces
+    #   nothing, so the build is ESTIMATED instead (Fresh): the carried
+    #   record's figure of the reference box's databases, else its
+    #   canonical trees — or canonical/ here — times CANONICAL_RATIO.
     # - THE WRITERS. Anything that would write the catalog or the
     #   canonical tree under the run: the catalog write window held (a
     #   sync's load, an index refresh, the diet — CatalogWriteLock), a
@@ -65,6 +70,18 @@ module Nabu
       # and growth since the last build. A declared margin, not a
       # measurement — so only a shortfall BEFORE it refuses.
       DISK_HEADROOM = 1.25
+
+      # The databases a rebuild writes over the canonical bytes it reads —
+      # the fresh-box estimate when no carried record names the reference
+      # box's database size. MEASURED 2026-12-10 on the reference box:
+      # catalog + fulltext family with sidecars 272 GiB over canonical/
+      # 188 GiB = 1.44; rounded up, a declared ratio like the headroom.
+      CANONICAL_RATIO = 1.5
+
+      # The record an export writes and a whole receive restores beside
+      # db/ (Reconstruction::Transfer::MANIFEST_FILE — named here, not
+      # required, so the preflight stays free of the transfer code).
+      RECORD_FILE = "reconstruction-manifest.yml"
 
       # Process-table writers: sync, a non-dry rebuild, an index refresh or
       # maintain pass (the commands that write db/ or canonical/).
@@ -94,14 +111,23 @@ module Nabu
 
       # +files+: [[path, bytes]] the rebuild drops. +pinned+: [[pid,
       # command, path]] holders of those files (probed only when needed).
-      Disk = Data.define(:files, :free_bytes, :pinned) do
+      # +fresh+: the estimate of a build that replaces nothing (no database
+      # on the box), nil when there are files to replace.
+      Disk = Data.define(:files, :free_bytes, :pinned, :fresh) do
+        def initialize(files:, free_bytes:, pinned:, fresh: nil) = super
         def drop_bytes = files.sum { |_, bytes| bytes }
         def pinned_bytes = files.select { |path, _| pinned.any? { |_, _, held| held == path } }.sum { |_, b| b }
         def available = free_bytes && (free_bytes + drop_bytes - pinned_bytes)
-        def need = drop_bytes * DISK_HEADROOM
-        def short? = !available.nil? && drop_bytes > available
+        # What the fresh build is priced at: what it replaces, or the estimate.
+        def build_bytes = fresh ? fresh.bytes : drop_bytes
+        def need = build_bytes * DISK_HEADROOM
+        def short? = !available.nil? && build_bytes > available
         def tight? = !available.nil? && !short? && need > available
       end
+
+      # A build with nothing to replace, estimated: +bytes+, and +basis+ —
+      # the one clause naming where the figure came from.
+      Fresh = Data.define(:bytes, :basis)
 
       # +run_class+: the holder's resource class in the overlap table
       # (Ops::RunAdmission); +blocking+ is the table's answer for a
@@ -121,7 +147,8 @@ module Nabu
         def blockers
           lines = writers.select(&:blocking).map { |writer| "#{writer.kind}: #{writer.detail}" }
           if disk.short?
-            lines << "disk: the fresh build needs ≈ #{RebuildPreflight.human(disk.drop_bytes)} (what it replaces) " \
+            basis = disk.fresh ? "estimated: #{disk.fresh.basis}" : "what it replaces"
+            lines << "disk: the fresh build needs ≈ #{RebuildPreflight.human(disk.build_bytes)} (#{basis}) " \
                      "but only #{RebuildPreflight.human(disk.available)} is available at the drop"
           end
           lines
@@ -138,10 +165,13 @@ module Nabu
       # real probes; tests hand in their own.
       # +live_runs+: the live run cards (RunCards#live) — the writers no
       # lock or process pattern names (side-store runs) come from them.
+      # +record_path+: a carried transfer record, read only when the box has
+      # no database to replace (the fresh-box estimate, Fresh).
       def initialize(db_dir:, catalog_path:, fulltext_path:, canonical_dir:, slugs:, ledger: nil, trickle_dir: nil,
                      free_bytes: method(:df_free_bytes), holders: RebuildPreflight.method(:lsof_holders),
                      ps_output: -> { GitHooks.ps_output }, own_pids: [Process.pid, Process.ppid],
-                     live_runs: -> { [] })
+                     live_runs: -> { [] }, record_path: nil)
+        @record_path = record_path
         @live_runs = live_runs
         @db_dir = db_dir
         @catalog_path = catalog_path
@@ -203,19 +233,79 @@ module Nabu
 
       # -- the disk ---------------------------------------------------------------
 
-      def dropped_paths
-        [@catalog_path, @fulltext_path, *Store::Lanes.paths_for(@fulltext_path)]
+      def dropped_paths = self.class.dropped_paths(catalog_path: @catalog_path, fulltext_path: @fulltext_path)
+
+      # The catalog and the fulltext family, each with its sidecars — the
+      # files a full rebuild deletes and writes anew.
+      def self.dropped_paths(catalog_path:, fulltext_path:)
+        [catalog_path, fulltext_path, *Store::Lanes.paths_for(fulltext_path)]
           .flat_map { |path| [path, "#{path}-wal", "#{path}-shm"] }
+      end
+
+      # The bytes those files hold now — the figure an export records as
+      # the reference box's databases (the receiver's fresh-box estimate).
+      def self.database_bytes(catalog_path:, fulltext_path:)
+        dropped_paths(catalog_path: catalog_path, fulltext_path: fulltext_path)
+          .select { |path| File.file?(path) }.sum { |path| File.size(path) }
       end
 
       def disk
         files = dropped_paths.select { |path| File.file?(path) }.map { |path| [path, File.size(path)] }
         free = @free_bytes.call(@db_dir)
         drop = files.sum { |_, bytes| bytes }
+        fresh = drop.zero? ? self.class.fresh_estimate(record: read_record, canonical_dir: @canonical_dir) : nil
         # Holders matter only when the run needs the freed bytes: free
         # space alone covering the build makes pinning irrelevant.
         pinned = free.nil? || free >= drop * DISK_HEADROOM ? [] : @holders.call(files.map(&:first))
-        Disk.new(files: files, free_bytes: free, pinned: pinned)
+        Disk.new(files: files, free_bytes: free, pinned: pinned, fresh: fresh)
+      end
+
+      # The build a box with no database faces, estimated (Fresh): the
+      # record's figure of the reference box's databases; else the
+      # canonical trees the record lists, times CANONICAL_RATIO; else
+      # canonical/ here (one du), times the same ratio. +record+: a
+      # parsed transfer record or nil. Shared with the whole receive's
+      # disk check (the copy and this build must both fit).
+      def self.fresh_estimate(record:, canonical_dir:)
+        db = record.is_a?(Hash) ? record.dig("db", "bytes") : nil
+        if db.to_i.positive?
+          return Fresh.new(bytes: db.to_i, basis: "the carried record: the reference box's databases")
+        end
+
+        trees = record.is_a?(Hash) ? canonical_tree_bytes(record) : 0
+        if trees.positive?
+          return Fresh.new(bytes: (trees * CANONICAL_RATIO).round,
+                           basis: "the canonical trees the carried record lists × #{CANONICAL_RATIO}, " \
+                                  "the measured databases-over-canonical ratio")
+        end
+
+        Fresh.new(bytes: (du_bytes(canonical_dir) * CANONICAL_RATIO).round,
+                  basis: "canonical/ here × #{CANONICAL_RATIO}, the measured databases-over-canonical ratio")
+      end
+
+      # The bytes of a record's whole canonical trees (canonical/SLUG,
+      # never an attic subtree — it lies inside its tree when both ride).
+      def self.canonical_tree_bytes(record)
+        Array(record["trees"]).select { |tree| tree["path"].to_s.match?(%r{\Acanonical/[^/]+\z}) }
+                              .sum { |tree| tree["bytes"].to_i }
+      end
+      private_class_method :canonical_tree_bytes
+
+      def self.du_bytes(dir)
+        return 0 unless File.directory?(dir)
+
+        Shell.run("du", "-sk", dir).to_i * 1024
+      rescue Shell::Error
+        0
+      end
+      private_class_method :du_bytes
+
+      def read_record
+        return nil unless @record_path && File.file?(@record_path)
+
+        YAML.safe_load_file(@record_path)
+      rescue Psych::Exception
+        nil
       end
 
       # Available bytes on the volume holding +dir+ (`df -k`, asked of its
@@ -410,20 +500,33 @@ module Nabu
 
         def disk_lines
           disk = @report.disk
-          out = ["  disk: drop-first — the run deletes #{human(disk.drop_bytes)} " \
-                 "(#{disk.files.size} file(s): catalog + fulltext family with sidecars), then builds fresh ones"]
+          out = if disk.fresh
+                  ["  disk: no database here — nothing to drop; the build is estimated at " \
+                   "≈ #{human(disk.fresh.bytes)} (#{disk.fresh.basis})"]
+                else
+                  ["  disk: drop-first — the run deletes #{human(disk.drop_bytes)} " \
+                   "(#{disk.files.size} file(s): catalog + fulltext family with sidecars), then builds fresh ones"]
+                end
           if disk.free_bytes.nil?
             out << "    free space unreadable (df) — the need is ≈ #{human(disk.need)}; check by hand"
             return out
           end
-          out << "    need ≈ #{human(disk.need)} (#{DISK_HEADROOM}× what it replaces — a declared margin); " \
-                 "available at the drop #{human(disk.available)} (free now #{human(disk.free_bytes)} + freed by " \
-                 "the drop #{human(disk.drop_bytes - disk.pinned_bytes)})"
+          if disk.fresh
+            out << "    need ≈ #{human(disk.need)} (#{DISK_HEADROOM}× the estimate — a declared margin); " \
+                   "available #{human(disk.available)}"
+          else
+            out << "    need ≈ #{human(disk.need)} (#{DISK_HEADROOM}× what it replaces — a declared margin); " \
+                   "available at the drop #{human(disk.available)} (free now #{human(disk.free_bytes)} + freed by " \
+                   "the drop #{human(disk.drop_bytes - disk.pinned_bytes)})"
+          end
           disk.pinned.each do |pid, command, path|
             out << "    ⚠ pid #{pid} (#{command}) holds #{File.basename(path)} open — its " \
                    "#{human(disk.files.to_h.fetch(path, 0))} stay pinned after the drop until it lets go"
           end
-          out << "    ⚠ inside the margin: the build fits only if it does not outgrow what it replaces" if disk.tight?
+          if disk.tight?
+            out << "    ⚠ inside the margin: the build fits only if it does not outgrow " \
+                   "#{disk.fresh ? 'the estimate' : 'what it replaces'}"
+          end
           out
         end
 
