@@ -753,6 +753,8 @@ class PosturesTest < Minitest::Test
     # sks joins identity (bare da, Kierkegaard's Danish): 171→172.
     # nysvenska joins dates (sv staged by each text's dating): 46→47.
     # memo joins identity (bare da, the MeMo novels 1870–1899): 172→173.
-    assert_equal({ "dates" => 47, "codemap" => 23, "identity" => 173, "pending" => 1 }, by_posture)
+    # farpahc leaves pending for identity — the registry gained the Faroese
+    # anchor fao: pending 1→0, identity 173→174.
+    assert_equal({ "dates" => 47, "codemap" => 23, "identity" => 174 }, by_posture)
   end
 end
