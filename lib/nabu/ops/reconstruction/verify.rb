@@ -527,12 +527,13 @@ module Nabu
         # The reference narrowed to the scope's sources (by slug, desk, or
         # the path class of their carried trees): the library-wide census,
         # the capability homes and the new-source list belong to the whole
-        # holding and are not compared; presence reads the scope's sources.
+        # holding and are not compared; presence reads — and counts — the
+        # scope's sources.
         def run_scoped(all)
           kinds = Scope.source_kinds(@against)
           sources = all.select { |slug, _| @scope.source?(slug, kinds[slug]) }
           Result.new(census_path: nil, as_of: @against.dig("reference", "as_of")&.to_s,
-                     census: [], live_sources: live_slugs.size,
+                     census: [], live_sources: (live_slugs & sources.keys).size,
                      missing_sources: missing_sources & sources.keys, canaries: manifest_canaries(sources),
                      capability_gaps: {}, tools_checked: 0, reference: @against["reference"] || {},
                      source_rows: source_rows(sources), new_sources: [], scope: @scope,
@@ -726,7 +727,11 @@ module Nabu
 
           def presence
             missing = @result.missing_sources
-            line = "presence: #{@result.live_sources} live sources; #{missing.size} hold nothing"
+            line = if @result.scope
+                     "presence: #{@result.live_sources} live source(s) in the scope; #{missing.size} hold nothing"
+                   else
+                     "presence: #{@result.live_sources} live sources; #{missing.size} hold nothing"
+                   end
             missing.empty? ? line : "#{line}: #{missing.join(', ')}"
           end
 
