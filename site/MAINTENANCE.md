@@ -96,7 +96,11 @@ At **every phase gate**, alongside the README/library.md truthfulness pass
    library.md by hand.
 3. **New tools/flags**: tools.md gains or amends its subsection, with a
    real command (+ README-sourced output snippet where one exists — never
-   invent output).
+   invent output). Its **Maintenance** section restates, in plain words,
+   the operator commands of docs/ops.md (the library transfer, backup,
+   sync cadence, rebuild, health checks, long runs, tool installs): a
+   change to any of those commands amends that section in the same
+   change as ops.md.
 4. **License changes** (a license_watch alarm, a class change): the
    source's note in `site/_data/source_notes.yml` (then `rake
    site:sources`) updated immediately, not just at gates — same trigger rule as

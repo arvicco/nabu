@@ -646,24 +646,142 @@ what you said; `--list` enumerates.
 $ bin/nabu note urn:nabu:ccmh:mar:mt "Collate against Jagić 1883 before citing."
 ```
 
-The remaining commands keep the collection alive: `nabu quickstart` syncs
-a curated starter shelf (four sources, about 690 MB) and prints the first
-commands to try; `nabu sync` fetches and
-loads a source (idempotent and non-destructive, with every run recorded);
-`nabu status` and `nabu health` report per-source counts, run history, and
-upstream drift — `health` also checks a set of mechanical invariants
-(failed or partial loads, configuration-versus-catalog mismatches, pending
-migrations, quarantine counts measured against an audited baseline) so
-that a sync that did not do what it claimed is surfaced rather than
-discovered; `nabu verify` re-parses every canonical file and compares
-content hashes against the catalog; `nabu rebuild` regenerates the entire
-database from canonical data, proven byte-identical by test; and
-`nabu backup` copies everything non-derivable to external storage, with a
-rehearsed restore drill. These are documented in the repository's
-[operations runbook](https://github.com/arvicco/nabu/blob/main/docs/ops.md).
+The commands that keep the collection itself in order — syncing,
+health checks, rebuilds, backups, moving the library to another
+machine — are gathered under [Maintenance](#maintenance) below.
 
 These instruments read best in use. The
 [Examples]({{ '/examples/' | relative_url }}) put them in the hands of a
 classicist, a papyrologist, an assyriologist and others — real sessions, end
 to end — and each [research desk]({{ '/axis/' | relative_url }}) then gathers
 the commands, shelves and terminal setup for one field.
+
+## Maintenance
+
+This section is for whoever runs a copy of the library. Each task is
+one command, run from the checkout; the full runbook — schedules, what
+each failure means, every flag — is the repository's
+[operations runbook](https://github.com/arvicco/nabu/blob/main/docs/ops.md).
+
+**Moving the whole library to another machine** goes on a carried
+drive. On the machine that holds the library, with the drive plugged
+in:
+
+```
+$ bin/nabu reconstruct backupset --whole --export /Volumes/Drive/nabu
+```
+
+It checks the drive first — a path that is not on a mounted drive, or
+a drive without room, is refused in one line before anything is
+copied — then copies every source, your own shelves and settings, the
+semantic-search vectors and your working notes, and writes beside them
+a record of every byte copied. One progress line shows the path, the
+bytes done of the total, the rate and the time left; for a large
+library this is hours. On the new machine, in a fresh clone of the
+repository with `bundle install` done:
+
+```
+$ bin/nabu reconstruct receive /Volumes/Drive/nabu
+```
+
+It checks the drive's copy against the record, copies it in, checks
+the copy again, and prints the three commands that remain — the tool
+install, the rebuild, and a final verify against the record — without
+running them. It stops with one line at the first problem: a checkout
+that already holds a library, a disk without room for the copy and the
+rebuild after it, a file that does not match its record. Interrupted,
+run it again and it continues. No source is fetched again on the new
+machine. The full procedure is §9b of the
+[operations runbook](https://github.com/arvicco/nabu/blob/main/docs/ops.md); the design is the
+[Reconstruction Book](https://github.com/arvicco/nabu/blob/main/docs/reconstruction.md).
+
+**Moving only some sources** is the same pair, narrowed with `--scope`
+(source names or a desk, comma-separated): `reconstruct backupset
+--scope SLUG --export DRIVE` on one machine, `reconstruct receive DRIVE
+--scope SLUG` on the other. The receive enables the sources and prints
+the command that loads each one (`bin/nabu runs start load SLUG`). A
+paced crawl carries on from the point the copy reached; never run the
+same crawl on both machines at once.
+
+**Backup, and proving it restores.** `bin/nabu backup` copies the
+permanent folders — the fetched sources with their attic of
+upstream-deleted files, the configuration, your own shelves and the run
+history — to the external drive named in `local/config/settings.yml`
+(or `--to PATH`), one line per folder and a summary. When the drive is
+not mounted it refuses with exit 1 rather than fill the internal disk.
+The derived database is never backed up (a restore rebuilds it), and
+neither are the semantic-search vectors (`nabu embed` makes them again;
+the drive transfer above carries them).
+
+```
+$ bundle exec rake ops:drill
+```
+
+proves the backup restores by doing it — back up, restore into a
+scratch folder, rebuild, verify, replay known queries — and ends
+`RESTORABLE` or `NOT RESTORABLE`. It rebuilds the whole library, so it
+takes hours. The fresh-machine steps are the
+[restore guide](https://github.com/arvicco/nabu/blob/main/docs/restore.md).
+
+**Keeping sources current.** `bin/nabu sync SOURCE` fetches a source
+and loads it; a desk name syncs the desk's enabled sources, and `--all`
+every enabled source on an automatic schedule. A sync never deletes:
+files upstream removed are kept in the source's attic and their
+documents marked withdrawn, and a sync that would withdraw more than a
+fifth of a source stops before changing anything. `bin/nabu status
+--remote` first asks every upstream whether it has changed, so a sync is
+a choice made with the reason in view. On a new machine,
+`bin/nabu quickstart` syncs a starter shelf (four sources, about
+690 MB) and prints the first commands to try. The cadence — a nightly
+backup and verify, a weekly sync and health check — ships as macOS
+launchd templates in `ops/launchd/`, installed by hand when wanted
+(runbook §1–§4).
+
+**Rebuilding the derived database.** Everything under `db/` is derived
+from the fetched sources and the settings. `bin/nabu rebuild`
+regenerates it from scratch (a second rebuild of the same sources
+reproduces the passages byte for byte, by test) — hours on a large
+library — after first
+printing its price: the time summed from earlier runs, the disk space it
+needs against what is free, and any other process writing to the
+library. A disk shortfall or a running writer refuses before anything is
+deleted; `bin/nabu rebuild --dry-run` prints the price and changes
+nothing. `bin/nabu rebuild --incremental` keeps the database and redoes
+only the sources that changed; `--incremental --dry-run` lists them, one
+`clean` or `dirty` line per source. A change to the shared parsing code
+marks every source dirty, which makes the incremental as long as a full
+rebuild.
+
+**Checking health.** `bin/nabu status` prints one line per source:
+what is held and its last sync, flagging only what needs a look.
+`bin/nabu health` reads the run history and checks a set of invariants
+— failed or partial loads, quarantine jumps, a known query that stopped
+answering — and prints the findings only, with exit 1 on a serious one.
+`bin/nabu verify` re-parses every fetched file and compares it with
+what the database recorded, the check against disk rot and tampering;
+it reads every source, so it runs long, and lists any mismatch with
+exit 1. `bin/nabu index doctor` reports the search index: its segment
+counts against the engine's limit, and which state of each source the
+index serves. `bin/nabu reconstruct verify` probes the whole library
+against the published census — counts, every source present, one search
+probe per source.
+
+**What is running.** Long jobs — paced crawls of slow sources, loads,
+rebuilds, index work, the enrichment runs — each keep a run card.
+`bin/nabu runs` lists them, live first: state, duration, who started
+it, exit status; a run whose process vanished reads `died`, one past
+twice its announced time `overrun`. `bin/nabu runs roster` shows every
+paced crawl — held, remaining, what is not yet loaded, and the command
+to start or stop it. `bin/nabu runs start crawl SLUG` detaches a crawl
+that outlives the terminal and loads what it fetched by itself;
+`bin/nabu runs stop ID` stops a run; `bin/nabu runs watch` prints a line
+whenever a run changes state.
+
+**Installing the external tools.** Semantic search and machine
+lemmatization run on local Python tools, each installed by one rake
+task that is safe to repeat: `bundle exec rake tools:embed` (semantic
+search), `bundle exec rake "tools:stanza[la]"` (the lemmatizer, one
+language per run), `bundle exec rake tools:hooks` (the repository's git
+hooks), and `bundle exec rake tools:status` to see what is installed
+where. There is no other install route — never a list of shell steps to
+follow by hand.

@@ -9,14 +9,20 @@ pace, until the crawl is done or something stops it. It needs no open
 terminal or session, survives the one that started it, and resumes
 where it left off when started again.
 
-It only **crawls**: payloads land in `canonical/<slug>/` through the
-source's paced-crawl engine, and nothing is loaded into the catalog.
-Loading stays with the normal sync, run whenever you want the new
-material searchable:
+It **crawls**: payloads land in `canonical/<slug>/` through the
+source's paced-crawl engine. Loading them into the catalog (and the
+search index) is a separate run, which the crawl starts by itself —
+between slices once enough has accumulated, and at its end — when it
+was started by the owner or under a written approval (see "Loading
+what it fetched" below). To load by hand at any time:
 
 ```sh
-bin/nabu sync <slug> --parse-only
+bin/nabu runs start load <slug>
 ```
+
+(the detached form of `bin/nabu sync <slug> --parse-only`, followed by
+`bin/nabu index refresh <slug>` when the source's index policy is
+deferred).
 
 The executable truth is `Nabu::Ops::Trickle`
 (`lib/nabu/ops/trickle.rb`), exercised by `test/ops/trickle_test.rb`;
@@ -25,8 +31,10 @@ architecture §19 has the design.
 ## Which sources
 
 Any source whose adapter declares paced-crawl lanes (`paced_crawls`):
-today wellcome, ndl-kotenseki, damos, niupepa, korpus16,
-mdz-protestant, pleias-french-books. Any other slug is refused.
+today wellcome, ndl-kotenseki, damos, e-rara, niupepa, korpus16,
+mdz-protestant, ntvmr, pleias-french-books (`bin/nabu runs roster`
+lists them live, with any declared suspension). Any other slug is
+refused.
 
 ## Fire
 
@@ -209,8 +217,9 @@ The wellcome zip lane asks one bnumber per 30 seconds
 
 of continuous crawling, landing roughly 9 GB of zips under
 `canonical/wellcome/zips/`. Fire it once, check `trickle:status` when
-convenient, load with `bin/nabu sync wellcome --parse-only` whenever the
-held count has moved enough to matter, and let it run. If the machine
+convenient, and let it run: it loads what it fetched between slices
+and at its end (or load by hand with `bin/nabu runs start load
+wellcome` whenever the roster's `unloaded` count matters). If the machine
 sleeps or restarts, `trickle:status` reports `died`; start it again.
 
 ## Where the state lives
