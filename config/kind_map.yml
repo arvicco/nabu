@@ -1883,6 +1883,23 @@ sources:
         manuscript carrier, no one genre (15)"
       "papers": "the loose papers of SKS 27: excerpts, drafts, sermons, notes — a manuscript group, no
         one genre (48)"
+  ibsen-skrifter:     # census 2026-12-10: the 2,728 documents of the main-text archive, whole dry parse
+    # No genre field upstream; the kind is the archive's own division into
+    # three directories (Corpus/Drama, Corpus/Letters, Corpus/Poems), carried
+    # per document as ibsen_kind.
+    metadata: [ibsen_kind]
+    map:
+      "drama": literary/drama                    # 38 — the plays, every version its own file (Catilina
+      #                                            1850 and 1875 …), the unprinted and unfinished ones
+      #                                            (Fjeldfuglen, Svanhild, Hvide heste, the epic Brand —
+      #                                            a verse narrative draft the edition files with the
+      #                                            plays; declared coarse)
+      "letter": letter                           # 2,428 — private letters, business letters to publishers
+      #                                            and theatres, open letters and visiting cards in one
+      #                                            series, so the bare head
+      "poem": literary/poetry                    # 262 — lyric and occasional verse (prologues, songs for
+      #                                            festivities, weddings and funerals); no per-poem genre
+      #                                            upstream, so the poetry head
   memo:               # census 2026-12-08: the 858 texts/ volumes, whole-corpus dry parse
     # The corpus IS a corpus of novels — the card: "The corpus consists of
     # novels, i.e. long works of narrative fiction", every original novel

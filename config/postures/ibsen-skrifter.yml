@@ -1,0 +1,30 @@
+sources:
+  ibsen-skrifter:   # 02-sources row 488
+    # kind machine-postured — kind_map.yml metadata ibsen_kind (the archive's own
+    # three directories: Drama / Letters / Poems).
+    lect: {posture: pending, note: "candidate: a Dano-Norwegian node in nabu-lects — the
+        variety da/no (Danish written as the standard language of Norway, 1536 to the
+        1907 spelling reform) with the codemap row da-no → da/no, the edition's own
+        xml:lang tag; the registry holds no Dano-Norwegian node (the no anchor's note
+        keeps written Norwegian after 1525 outside it, the da anchor has no variety), so
+        the documents carry the edition's code da-no, bare, until the mint. The letters
+        Ibsen wrote in German, French, Italian, English, Swedish and Hungarian (and the one
+        the edition tags Danish) carry de/fr/it/en/sv/hu/da, bare: they are dated letters, so the date-band
+        inference stages those inside a band (de:new, en:late, sv:late end at 1900; the
+        post-1900 letters stay bare honestly). Quotations
+        in other languages stay inside their host passage (declared coarse)"}
+    dating: {posture: dated, note: "every document: a play by its base witness (the typed
+        days of a serial first print, else the edition's 'tekstgrunnlag: 1. utg. YYYY',
+        else a manuscript's written date); a letter by its header origDate (@when, or the
+        notBefore/notAfter window; one typed 1991 under a written 1891 rejected as an
+        upstream slip, kept raw); a poem by the editors' contents-table dating, else its
+        earliest dated witness, else the collection imprint, else the editors' period.
+        Typed dates, no class"}
+    places: {posture: named, note: "a letter's place of writing (the header origPlace,
+        all 2,428 letters) rides 'place', title-cased from the header's capitals, with the
+        edition's name-register id; no gazetteer link upstream. A print's publication place
+        rides 'imprint_place' and a manuscript's holding library 'repository' — never a
+        place claim; plays and poems stay unplaced"}
+    script: {posture: implied, note: "Latin alphabet in the prints' and manuscripts' own
+        orthography (aa for å, capitalized nouns, and from the 1870s the reformed spelling
+        with lower-case nouns), as the edition establishes it"}

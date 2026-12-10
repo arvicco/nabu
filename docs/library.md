@@ -979,6 +979,14 @@ Breakthrough: every volume of the MeMo corpus, Danish and Norwegian
 novels first printed 1870–1899, in the original spelling, one passage
 per printed page.
 
+The Norwegian line reaches the nineteenth century with `ibsen-skrifter`
+— Henrik Ibsens skrifter, the University of Oslo's scholarly edition
+(CC BY-NC): every play from Catilina to Når vi døde vågner, the early
+versions and the unprinted plays as texts of their own, the poems, and
+some 2,400 letters 1844–1905, in the edition's main texts and Ibsen's
+own Dano-Norwegian spelling. A play, a poem or a letter is one
+document; each letter carries its recipient, place of writing and date.
+
 The Swedish line runs on from `fornsvenska` in two sources from
 Språkbanken's shelf: `nysvenska` — Early Modern and eighteenth-century
 Swedish (the Vasa Bible's New Testament, the Vasa letters, the Stockholm

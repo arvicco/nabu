@@ -1,0 +1,9 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: ibsen-skrifter
+adapter_test: test/adapters/ibsen_skrifter_test.rb
+retrieved: 2026-12-10
+files:
+  - path: Corpus.zip
+    refetchable: false
+    reason: a re-pack of three members of the edition's main-text archive Corpus.zip (no per-file URL; CC BY-NC 4.0) — Norma, the poems file and the 1844–1871 letters file, each trimmed by whole elements, plus one macOS AppleDouble member verbatim (README recipe)

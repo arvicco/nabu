@@ -285,6 +285,12 @@ module Nabu
           "hrcak-marulana" => :structured, # the record's datacite Issued year (class edition)
           "icepahc" => :structured, # the file-name year, the corpus's own dating of each text (one-
           #                           year envelope; the info record's Date prose rides date_record)
+          "ibsen-skrifter" => :structured, # a play's base witness (first print's day/year or a
+          #                                  manuscript's written date), a letter's origDate
+          #                                  (@when, or the notBefore/notAfter window), a poem's
+          #                                  earliest dated witness else the editors' contents-table
+          #                                  year / collection imprint — typed dates, no class;
+          #                                  place = a letter's place of writing (origPlace)
           "iedc" => :iso_prefix_key,
           "ig-cyprus" => :structured, # IG XV 1,1: origDate prose, unsigned BCE years and
           #                             centuries (the syllabary's era); place = origPlace

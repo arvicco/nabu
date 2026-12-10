@@ -895,6 +895,12 @@ sources:
       genre_code: genre_code  # folds); genre = the info record's free text (Bible translation 3);
       genre: genre            # book = Matthew · Acts · John, from the text id
       book: book
+  ibsen-skrifter:             # census 2026-12-10 (dry parse of the main-text archive): 2,428 letters
+    fields:
+      recipient: recipient    # the header's recipient name(s) verbatim, capitals as written
+      #                         (POUL LIEUNGH …) on every letter; array — one row per name
+      sender: sender          # HENRIK IBSEN on nearly all; co-signed letters name both
+      collection: collection  # the 262 poems' collection id (Diht · D1850-71ht · BlaDigtftht …)
   pcmep:                      # every file name's period band, verbatim (M1a · M1b · M2a · M2b ·
     fields: #                   M3 — the site's table; counts land with the first sync)
       period: period
