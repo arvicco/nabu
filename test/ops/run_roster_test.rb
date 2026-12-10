@@ -425,10 +425,15 @@ class RunRosterTest < Minitest::Test
       entry.adapter_class.method_defined?(:paced_crawls)
     rescue Nabu::ValidationError
       false
-    end.map(&:slug)
+    end
+    # The stopped-state probe needs a source the roster can show as
+    # stopped: one suspended by declaration reads "suspended" whatever
+    # its trickle log says.
+    stoppable = declared.find { |entry| Nabu::PacedCrawl.suspension(entry.adapter_class).nil? }.slug
+    declared = declared.map(&:slug)
     refute_empty declared
-    trickle(declared.first, log: "2026-12-01T10:00:00Z SUMMARY #{declared.first}: 1 slice(s), +0 held, held 1, " \
-                                 "remaining 1, 1s — stop requested\n")
+    trickle(stoppable, log: "2026-12-01T10:00:00Z SUMMARY #{stoppable}: 1 slice(s), +0 held, held 1, " \
+                            "remaining 1, 1s — stop requested\n")
     config = File.join(@root, "nabu.yml")
     File.write(config, YAML.dump("paths" => { "canonical" => @canonical, "db" => File.join(@root, "db"),
                                               "local" => @local, "sources" => sources }))
@@ -439,7 +444,7 @@ class RunRosterTest < Minitest::Test
     assert status.success?, err
     assert_match(/\Apaced crawls: #{declared.size} declared — /, out)
     declared.each { |slug| assert_match(/^  #{Regexp.escape(slug)} /, out, "#{slug} missing from the roster") }
-    assert_match(/^  #{Regexp.escape(declared.first)} +stopped /, out)
+    assert_match(/^  #{Regexp.escape(stoppable)} +stopped /, out)
     refute_path_exists File.join(@root, "db"), "the roster writes nothing"
   end
 
