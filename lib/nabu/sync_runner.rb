@@ -183,19 +183,24 @@ module Nabu
     end
 
     # The explicit index refresh (`nabu index refresh <slug>`, P168): the
-    # full slice refresh of one registered source — the same reindex! the
-    # sync path runs (delta nil = the whole slice, so a deferred wave's
-    # rows all land and a pending/behind slice heals), with the same stage
-    # announcements and stage timings, then the lemma rollups the sync
-    # path refreshes after a reindex. Returns the source's live passage
-    # count. An unknown slug is a ValidationError; an index-inert grain
-    # (no passages, no dictionary entries) has no slice to refresh.
-    def index_entry(slug, progress: nil)
+    # slice refresh of one registered source — the same reindex! the sync
+    # path runs, with the same stage announcements and stage timings, then
+    # the lemma rollups the sync path refreshes after a reindex. It holds
+    # no load delta, so it works the SIDECAR DIFF (Indexer.sidecar_delta):
+    # the rows whose catalog state moved against the row-sha sidecar — a
+    # deferred wave's added rows append, the unchanged rows stay put, and a
+    # pending slice still heals. +whole_slice+ rewrites every row of the
+    # slice instead (a registry posture change the content shas cannot
+    # see; a source whose sidecar cannot answer takes it anyway). Returns
+    # the source's live passage count. An unknown slug is a
+    # ValidationError; an index-inert grain (no passages, no dictionary
+    # entries) has no slice to refresh.
+    def index_entry(slug, progress: nil, whole_slice: false)
       entry, adapter = indexable_entry(slug)
       # The standalone refresh writes the same window a sync's index slice
       # does, so it queues behind any concurrent writer the same way.
       catalog_write_window(slug, progress) do
-        indexed = reindex!(entry, adapter, progress)
+        indexed = reindex!(entry, adapter, progress, diff: !whole_slice && sidecar_grain?(entry))
         refresh_lemma_rollups(entry, adapter, nil, indexed)
         indexed
       end
@@ -205,8 +210,9 @@ module Nabu
     # every slug validated before any write, then ONE writer open running
     # Store::Indexer.refresh_sources! — an over-budget passages_fts write
     # is paid once for the whole wave, not once per source — and each
-    # member's lemma rollups after. Returns { slug => live passage count }.
-    def index_entries(slugs, progress: nil)
+    # member's lemma rollups after; the members work the sidecar diff like
+    # #index_entry (+whole_slice+ likewise). Returns { slug => live passage count }.
+    def index_entries(slugs, progress: nil, whole_slice: false)
       members = slugs.uniq.map { |slug| indexable_entry(slug) }
       require "fileutils"
       FileUtils.mkdir_p(File.dirname(@config.fulltext_path))
@@ -223,6 +229,7 @@ module Nabu
           counts = Store::Indexer.refresh_sources!(catalog: @db, fulltext: fulltext,
                                                    slugs: members.map { _1.first.slug },
                                                    member_opts: member_opts, progress: progress,
+                                                   diff: !whole_slice && members.all? { sidecar_grain?(_1.first) },
                                                    **refresh_options)
           if full_build
             Store::SourceAggregates.index_rebuilt!(@db)
@@ -238,6 +245,12 @@ module Nabu
     end
 
     private
+
+    # Whether +entry+'s refresh may work the sidecar diff: not when its
+    # adapter loads a secondary dictionary lane, whose lemma/reflex state
+    # the content shas cannot see (the reindex_delta rationale) — such a
+    # source keeps the whole slice.
+    def sidecar_grain?(entry) = entry.adapter_class.dictionary_lane.nil?
 
     # P84-1: the local-lemmas shelf when it exists on this box — an absent
     # shelf projects nothing, honestly (the silver-lemma pass is skipped).
@@ -457,7 +470,10 @@ module Nabu
             nil
           end
         else
-          reindex!(entry, adapter, progress, delta: reindex_delta(load_report, lane_report))
+          # A lane-bearing sync keeps the whole slice (reindex_delta): the
+          # state its lane moved is invisible to the content shas the
+          # sidecar diff reads, so it is no grain for it either.
+          reindex!(entry, adapter, progress, delta: reindex_delta(load_report, lane_report), diff: lane_report.nil?)
         end
       # The per-source lane refreshes open no stage (each is seconds);
       # --verbose still explains them as one step (Ops::StageGuide).
@@ -904,7 +920,11 @@ module Nabu
     # The ONE writer open behind both a sync's inline index step and
     # `nabu index refresh` (which rides index_entry here) — so the
     # index-writer cache profile threads through this single site.
-    def reindex!(entry, adapter, progress = nil, delta: nil)
+    # +diff+ (default on): with no usable delta — none handed in, or the
+    # load's delta overflowed its cap — the refresh works the sidecar diff
+    # instead of rewriting the whole slice (Indexer.sidecar_delta); off
+    # only for an explicit --whole-slice refresh.
+    def reindex!(entry, adapter, progress = nil, delta: nil, diff: true)
       require "fileutils"
       FileUtils.mkdir_p(File.dirname(@config.fulltext_path))
       fulltext = Store.connect_fulltext(@config.fulltext_path, writer_profile: :index)
@@ -914,7 +934,7 @@ module Nabu
       # refresh creates the tables.
       full_build = !Store::Indexer.incremental_ready?(fulltext)
       members = Store::Indexer.refresh_source!(catalog: @db, fulltext: fulltext, slug: entry.slug,
-                                               delta: delta,
+                                               delta: delta, diff: diff,
                                                reflexes_changed: adapter.class.content_kind == :dictionary,
                                                progress: progress,
                                                **refresh_options)

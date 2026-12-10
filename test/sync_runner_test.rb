@@ -1271,11 +1271,15 @@ class SyncRunnerTest < Minitest::Test
     runner.sync("breaker")
 
     # Simulate the load-landed-reindex-never-ran state: the source's fts
-    # rows gone AND no slice row (not a pending one — none at all).
+    # rows gone AND no slice row (not a pending one — none at all). A
+    # reindex that never ran wrote no sidecar sha either (the sidecar is
+    # never ahead of the index), so the row is unrecorded too — the state
+    # the heal's sidecar diff reads.
     max_id = Nabu::Store::Passage.dataset.max(:id)
     fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
     begin
       fulltext[:passages_fts].where(rowid: max_id).delete
+      fulltext[Nabu::Store::Indexer::ROW_SHAS_TABLE].where(rowid: max_id).delete
       if fulltext.table_exists?(Nabu::Store::Indexer::SLICE_REFRESHES_TABLE)
         fulltext[Nabu::Store::Indexer::SLICE_REFRESHES_TABLE]
           .where(slug: "breaker").delete
@@ -1481,6 +1485,67 @@ class SyncRunnerTest < Minitest::Test
     end
     refute_nil Nabu::Store::StageTimings.last(@ledger, kind: "sync", scope: "breaker", stage: "index_slice"),
                "the refresh records the sync path's stage timings"
+  end
+
+  # The deferred refresh works the SIDECAR DIFF, not the whole slice: a
+  # load that only added a document touches only that document's rows.
+  # The proof is a tampered fts row of an UNCHANGED passage (its sidecar
+  # sha left standing): a whole-slice rewrite would restore it; the diff
+  # grain must leave it alone while the added passage lands.
+  def tampered_deferred_refresh(whole_slice: false)
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(deferred_entry("breaker", BreakerAdapter)))
+    runner.sync("breaker")
+    runner.index_entry("breaker")
+    tampered = Nabu::Store::Passage.first(urn: "urn:cts:test:w1:1").id
+    with_fulltext { |fulltext| fulltext[:passages_fts].where(rowid: tampered).delete }
+    BreakerAdapter.urns = %w[urn:cts:test:w1 urn:cts:test:w2]
+    runner.sync("breaker")
+    stages = []
+    reporter = Nabu::ProgressReporter.new(on_stage: ->(label, _eta) { stages << label })
+    indexed = runner.index_entry("breaker", progress: reporter, whole_slice: whole_slice)
+    rowids = with_fulltext { |fulltext| fulltext[:passages_fts].select_map(Sequel.lit("rowid")) }
+    [indexed, tampered, rowids, stages]
+  end
+
+  def with_fulltext
+    fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+    yield fulltext
+  ensure
+    fulltext&.disconnect
+  end
+
+  def test_index_entry_works_the_sidecar_diff
+    indexed, tampered, rowids, stages = tampered_deferred_refresh
+
+    assert_equal 2, indexed, "the count stays the source's live total"
+    refute_includes rowids, tampered, "the unchanged passage's row was not rewritten — the refresh diffed"
+    assert_includes rowids, Nabu::Store::Passage.first(urn: "urn:cts:test:w2:1").id, "the added passage landed"
+    assert_includes stages, "index diff (catalog vs the row-sha sidecar): breaker — 1 changed / 0 removed rows"
+    assert_includes stages, "fts write path: breaker — append (1 written, 0 deleted; forecast n/a)"
+    refute slice_behind?
+  end
+
+  # --whole-slice keeps the old contract: every row re-derived.
+  def test_index_entry_whole_slice_rewrites_every_row
+    _indexed, tampered, rowids, stages = tampered_deferred_refresh(whole_slice: true)
+
+    assert_includes rowids, tampered, "the whole-slice rewrite re-derived the unchanged passage too"
+    refute(stages.any? { |line| line.start_with?("index diff") }, stages.inspect)
+  end
+
+  def test_the_wave_refresh_works_the_sidecar_diff
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(deferred_entry("breaker", BreakerAdapter)))
+    runner.sync("breaker")
+    runner.index_entries(["breaker"])
+    tampered = Nabu::Store::Passage.first(urn: "urn:cts:test:w1:1").id
+    with_fulltext { |fulltext| fulltext[:passages_fts].where(rowid: tampered).delete }
+    BreakerAdapter.urns = %w[urn:cts:test:w1 urn:cts:test:w2]
+    runner.sync("breaker")
+
+    assert_equal({ "breaker" => 2 }, runner.index_entries(["breaker"]))
+    refute_includes with_fulltext { |fulltext| fulltext[:passages_fts].select_map(Sequel.lit("rowid")) }, tampered
   end
 
   def slice_behind?

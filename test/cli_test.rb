@@ -6189,7 +6189,10 @@ class CLITest < Minitest::Test
 
       assert_equal 1, status
       assert_match(/index preflight: lit — predicted inline index work ~40m/, err)
-      assert_match(/lit's predicted inline index work/, err, "the wave refuses before any write")
+      # The rated append pace is any scope's (a row costs what a row
+      # costs), so both members price at it; the first refusal stops the wave.
+      assert_match(/predicted inline index work \(~40m00s\) exceeds the 15m00s inline budget/, err,
+                   "the wave refuses before any write")
     end
   end
 
@@ -6206,6 +6209,22 @@ class CLITest < Minitest::Test
     end
   end
 
+  # The refresh works the catalog-vs-sidecar diff (the deferred wave's one
+  # new row appends); --whole-slice rewrites the slice as before.
+  def test_index_refresh_diffs_and_whole_slice_rewrites
+    with_deferred_wave do |config|
+      _out, err, status = with_config(config) { run_cli(%w[index refresh pap --deadline 30]) }
+      assert_nil status, err
+      assert_match(%r{index diff \(catalog vs the row-sha sidecar\): pap — 1 changed / 0 removed rows}, err)
+      assert_match(/fts write path: pap — append \(1 written, 0 deleted/, err)
+
+      _out, err, status = with_config(config) { run_cli(%w[index refresh pap --whole-slice --deadline 30]) }
+      assert_nil status, err
+      refute_match(/index diff/, err)
+      assert_match(/fts write path: pap — rewrite \(2 written, 2 deleted/, err)
+    end
+  end
+
   def test_index_refresh_refuses_an_unknown_slug_naming_the_valid_set
     with_deferred_wave do |config|
       _out, err, status = with_config(config) { run_cli(%w[index refresh nope]) }
@@ -6217,10 +6236,16 @@ class CLITest < Minitest::Test
 
   # The preflight gate (the proportionality law, tool side): the stage plan
   # with ledger times prints BEFORE the db is touched, and a predicted
-  # inline run past the budget refuses unless --accept-long.
+  # inline run past the budget refuses unless --accept-long. A sync (its
+  # load not yet parsed) plans the slice stage's last run; an `index
+  # refresh` prices its write unit by the rows it will write — here a
+  # rated append pace of 40 minutes a row, over the one row the deferred
+  # wave added.
   def plant_long_index_history(config, slug: "pap")
     ledger = Nabu::Store::Ledger.open!(config.history_path)
     Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: slug, stage: "index_slice", seconds: 40 * 60)
+    Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: slug, stage: "fts_append", seconds: 40 * 60,
+                                              rows: 1)
   ensure
     ledger&.disconnect
   end
@@ -6233,7 +6258,8 @@ class CLITest < Minitest::Test
 
       assert_equal 1, status
       assert_match(/index preflight: pap — predicted inline index work ~40m/, err)
-      assert_match(/index_slice/, err)
+      assert_match(/fts_append \(pap\): 40m00s — ledger: .*scaled for 1 rows/, err,
+                   "the unit priced by the rows this run writes")
       assert_match(/--accept-long/, err)
       assert_equal before, File.mtime(config.fulltext_path), "the refused run never opened the index"
     end
@@ -6304,15 +6330,17 @@ class CLITest < Minitest::Test
   # real 1M-row rewrite ceiling, so the forecast is pinned (the forecast itself
   # is tested against real runs in the indexer suite).
   def with_forecast_shadow(rows: 95_000_000)
-    real = Nabu::Store::Indexer.method(:fts_shadow_forecasts)
+    real = Nabu::Store::Indexer.method(:fts_forecasts)
     seen = []
-    Nabu::Store::Indexer.define_singleton_method(:fts_shadow_forecasts) do |slugs:, **|
+    Nabu::Store::Indexer.define_singleton_method(:fts_forecasts) do |slugs:, **|
       seen << slugs
-      [Nabu::Store::Indexer::ShadowForecast.new(scope: "corpus", slugs: slugs, rows: rows)]
+      Nabu::Store::Indexer::FtsForecast.new(
+        shadows: [Nabu::Store::Indexer::ShadowForecast.new(scope: "corpus", slugs: slugs, rows: rows)], writes: {}
+      )
     end
     yield seen
   ensure
-    Nabu::Store::Indexer.define_singleton_method(:fts_shadow_forecasts, real)
+    Nabu::Store::Indexer.define_singleton_method(:fts_forecasts, real)
   end
 
   def plant_wave_history(config, shadow_seconds: 3_600)

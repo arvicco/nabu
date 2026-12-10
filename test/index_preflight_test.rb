@@ -286,4 +286,102 @@ class IndexPreflightTest < Minitest::Test
     assert_equal 1, priced.size
     assert_match(/index_rebuild/, out)
   end
+
+  # -- the write unit priced by its rows -------------------------------------
+  # The plan used to repeat each stage's LAST run: e-rara's refresh priced
+  # its slice at 4m06s (the last run, over 1,072,513 rows) while the run
+  # it fronted wrote 3,446,025 rows and deleted 798,687 — the watcher's
+  # 15-minute deadline (2.5x the estimate, floored) killed it inside the
+  # stage. The classifier's forecast (Indexer.fts_write_forecasts) names
+  # the unit and its rows; the gate prices the unit by them.
+
+  def write(path, written:, deleted: 0)
+    Nabu::Store::Indexer::FtsWritePath.new(path: path, written: written, deleted: deleted, forecast: nil)
+  end
+
+  def write_gate(writes, slugs: %w[e-rara], accept_long: true, shadows: [])
+    out = StringIO.new
+    priced = Preflight.gate!(history_path: history_path, slugs: slugs, accept_long: accept_long, out: out,
+                             shadows: shadows, writes: writes)
+    [priced, out.string]
+  end
+
+  # The e-rara ledger as it stood: the slice's last run, and the rated
+  # rewrite rows (the biggest one prices the per-row cost).
+  def plant_the_erara_ledger
+    record("e-rara", "index_slice", 246.1)
+    record("e-rara", "postings_swaps", 0.0)
+    record_rows("e-rara", "fts_rewrite", 104.7, 380_503)
+    record_rows("e-rara", "fts_rewrite", 246.1, 1_072_513)
+    record_rows("small", "fts_rewrite", 20.0, 3_713) # tiny runs carry the fixed tail — never the rate
+  end
+
+  def test_the_rewrite_unit_is_priced_by_the_rows_it_touches
+    plant_the_erara_ledger
+    priced, out = write_gate({ "e-rara" => write(:rewrite, written: 3_446_025, deleted: 798_687) })
+    unit = priced.find { |stage| stage.stage == "fts_rewrite" }
+
+    assert_in_delta 246.1 * (3_446_025 + 798_687) / 1_072_513.0, unit.seconds, 0.01,
+                    "~16m14s, not the 4m06s last run"
+    assert unit.ledgered
+    assert_match(/scaled for 4,244,712 rows/, unit.basis)
+    assert_match(/index preflight: e-rara — predicted inline index work ~16m1\ds/, out)
+    assert_match(/fts_rewrite \(e-rara\): 16m1\ds — .*scaled for 4,244,712 rows/, out)
+    refute_match(/index_slice/, out, "the unit contains the slice stage — never counted twice")
+    assert_match(/postings_swaps \(e-rara\): 0\.0s — last run, not scaled/, out)
+  end
+
+  def test_a_scaled_unit_past_the_budget_refuses_without_accept_long
+    plant_the_erara_ledger
+    error = assert_raises(Preflight::Refused) do
+      write_gate({ "e-rara" => write(:rewrite, written: 3_446_025, deleted: 798_687) }, accept_long: false)
+    end
+    assert_match(/e-rara's predicted inline index work \(~16m1\ds\) exceeds the 15m00s inline budget/, error.message)
+  end
+
+  def test_an_append_is_priced_at_the_rated_append_pace
+    record_rows("adl", "fts_append", 33.0, 520_701)
+    priced, = write_gate({ "wellcome" => write(:append, written: 4_809_127) }, slugs: %w[wellcome])
+    unit = priced.find { |stage| stage.stage == "fts_append" }
+
+    assert_in_delta 33.0 * 4_809_127 / 520_701.0, unit.seconds, 0.01
+    assert_equal "wellcome", unit.scope
+  end
+
+  def test_a_unit_with_no_rated_row_says_it_cannot_be_scaled_and_takes_the_floor
+    record("wellcome", "index_slice", 43.4) # the last run: never offered as the price
+    priced, out = write_gate({ "wellcome" => write(:append, written: 4_809_127) }, slugs: %w[wellcome])
+    unit = priced.find { |stage| stage.stage == "fts_append" }
+
+    refute unit.ledgered
+    assert_in_delta 4_809_127.0 / Preflight::SHADOW_FLOOR_ROWS_PER_SECOND, unit.seconds
+    assert_match(/UNPRICED — no rated fts_append row in the ledger, so the rows cannot be scaled; conservative floor/,
+                 unit.basis)
+    assert_match(/fts_append \(wellcome\): 5m2\ds — UNPRICED/, out)
+  end
+
+  # A shadow-classified write is priced by the shadow stage (above); its
+  # in-place remainder keeps the slice's last run, labeled as such.
+  def test_a_shadow_write_prices_no_unit
+    record("wellcome", "index_slice", 365)
+    priced, out = write_gate({ "wellcome" => write(:shadow, written: 5_939_759, deleted: 1_130_632) },
+                             slugs: %w[wellcome])
+
+    assert_empty(priced.reject { |stage| stage.stage == Preflight::SHADOW_STAGE })
+    assert_match(/index_slice \(wellcome\): 6m05s — last run, not scaled/, out)
+  end
+
+  # The watcher's estimate (and so its kill deadline) is the priced plan:
+  # the scaled unit replaces its scope's last-run slice stage.
+  def test_the_refresh_estimate_carries_the_scaled_unit
+    plant_the_erara_ledger
+    priced, = write_gate({ "e-rara" => write(:rewrite, written: 3_446_025, deleted: 798_687) })
+    estimate = Preflight.refresh_estimate(@ledger, scopes: %w[e-rara corpus], priced: priced)
+
+    assert_in_delta 246.1 * 4_244_712 / 1_072_513.0, estimate, 0.01
+    assert_operator Nabu::IndexWatcher.deadline_for(estimate: estimate), :>, 2_400,
+                    "the deadline now covers the run it fronts (2.5x ~16m)"
+    assert_in_delta 246.1, Preflight.refresh_estimate(@ledger, scopes: %w[e-rara corpus], priced: []), 0.01,
+                    "without a forecast the ledger's last runs, as before"
+  end
 end
