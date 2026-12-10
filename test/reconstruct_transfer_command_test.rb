@@ -208,6 +208,26 @@ class ReconstructTransferCommandTest < Minitest::Test
     assert_match(/^  check: 1 path\(s\), .* in /, err)
   end
 
+  def test_check_refuses_a_record_that_is_not_there_in_one_line
+    missing = File.join(@drive, "reconstruction-manifest.yml")
+    _out, err, status = on_box(@box_a) { run_cli(["reconstruct", "check", missing]) }
+
+    assert_equal 1, status
+    assert_includes err, "reconstruct check: no record at #{missing}"
+    assert_includes err, "restore the copy first"
+    refute_includes err, "Errno"
+  end
+
+  def test_check_refuses_a_file_that_is_not_a_record
+    path = File.join(@drive, "notes.yml")
+    FileUtils.mkdir_p(@drive)
+    File.write(path, "just: text\n")
+    _out, err, status = on_box(@box_a) { run_cli(["reconstruct", "check", path]) }
+
+    assert_equal 1, status
+    assert_includes err, "reconstruct check: #{path} is not a transfer record"
+  end
+
   # --- the export wiring ----------------------------------------------------
 
   def test_export_pauses_the_live_crawl_and_carries_its_state_and_position

@@ -262,7 +262,7 @@ module Nabu
     option :root, type: :string, desc: "the tree the manifest's paths resolve against (default: the project root)"
     option :scope, type: :string, desc: "check only this part of the record (slugs, desks, path classes)"
     def check(path)
-      manifest = Nabu::Ops::Reconstruction::Manifest.load(path)
+      manifest = load_check_record(path)
       scope = options[:scope] && parse_scope(options[:scope], Nabu::SourceRegistry.load(Nabu::Config.load.sources_path))
       progress = byte_progress
       rows = progress.watch do
@@ -528,6 +528,26 @@ module Nabu
         say export_next_step(result)
       ensure
         catalog&.disconnect
+      end
+
+      # The record `check` reads. A record that is not there is the usual
+      # state of a box before the copy is restored: one line naming the
+      # path as resolved and the step that puts it there, never a trace.
+      def load_check_record(path)
+        full = File.expand_path(path)
+        unless File.file?(full)
+          raise Thor::Error, "reconstruct check: no record at #{full} — restore the copy first " \
+                             "(the record travels at the top of an export's DEST), or name the record by its full path"
+        end
+
+        record = begin
+          Nabu::Ops::Reconstruction::Manifest.load(full)
+        rescue Psych::Exception
+          nil
+        end
+        return record if record.is_a?(Hash) && record["trees"].is_a?(Array)
+
+        raise Thor::Error, "reconstruct check: #{full} is not a transfer record (no list of trees in it)"
       end
 
       # What the receiving box runs. `receive` moves sources only: a copy
