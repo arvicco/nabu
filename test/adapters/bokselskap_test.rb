@@ -69,10 +69,11 @@ class BokselskapTest < Minitest::Test
     assert_equal BASE, manifest.upstream_url
   end
 
-  def test_the_lane_paces_one_request_a_second_and_takes_the_cone_in_one_slice
+  def test_the_lane_paces_one_request_in_five_seconds_and_takes_the_cone_in_three_slices
     spec = ADAPTER::EDITION_CRAWL
-    assert_in_delta 1.0, spec.delay, 0.001, "robots.txt names no crawl delay; one request a second"
-    assert_operator spec.slice, :>, 484, "the 484-zip census fits one slice"
+    assert_in_delta 5.0, spec.delay, 0.001, "the host cut a one-a-second fetch off after 47 zips"
+    assert_equal 200, spec.slice, "a slice is about 20 minutes at that pace"
+    assert_equal 3, spec.schedule.slices_per_phase, "three slices take the 484-zip census"
     assert_equal %w[denied no-html timeout-stuck server-error], spec.class_names
   end
 

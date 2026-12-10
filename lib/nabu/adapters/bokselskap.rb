@@ -93,10 +93,11 @@ module Nabu
     # Every sync re-reads the two census pages (paced like the crawl; a
     # download page listing no zip, or fewer than CENSUS_FLOOR of the held
     # page's, aborts before anything lands). EDITION_CRAWL is one paced GET
-    # per zip in the download page's order, the whole cone in one slice
-    # (SLICE > 484), held = editions/<slug>.zip. robots.txt (re-read
-    # 2026-12-10) disallows only /wp-admin/ and names no crawl delay; the
-    # lane paces at DELAY = 1 s. Ledgered in .bokselskap-crawl.json and
+    # per zip in the download page's order, SLICE zips a sync (three
+    # slices take the 484-zip cone), held = editions/<slug>.zip. robots.txt
+    # (re-read 2026-12-10) disallows only /wp-admin/ and names no crawl
+    # delay; the lane paces at DELAY = 5 s — at one request a second the
+    # host stopped accepting connections after 47 zips (2026-12-10). Ledgered in .bokselskap-crawl.json and
     # never re-asked: 403/404 or a body that is not a zip ("denied"), a zip
     # with no HTML member ("no-html"), a timeout or 5xx after the retries
     # ("timeout-stuck" / "server-error"). A held zip is never re-fetched:
@@ -200,10 +201,13 @@ module Nabu
       LEDGER_FILE = ".bokselskap-crawl.json"
 
       # const: crawl politeness pause, not a corpus claim — robots.txt names
-      # no crawl delay; one request a second.
-      DELAY = 1.0
-      # The whole cone in one slice: 484 zips at the census, ~10 min paced.
-      SLICE = 600
+      # no crawl delay, but the first real fetch at one request a second was
+      # cut off by the host after 47 zips (connections refused for minutes,
+      # 2026-12-10): one request every five seconds.
+      DELAY = 5.0
+      # 200 zips a slice, about 20 minutes paced: the 484-zip census takes
+      # three syncs, each resuming where the last stopped.
+      SLICE = 200
       TIMEOUT_ATTEMPTS = 3
       TIMEOUT_BACKOFF = 5.0
       OUTAGE_RUN = 3
@@ -213,15 +217,15 @@ module Nabu
       # A re-read download page listing fewer zips than this share of the
       # held page's is a broken page, never a catalogue that shrank.
       CENSUS_FLOOR = 0.9
-      # The edition lane's declared schedule: a one-shot cone — one slice
-      # takes every edition, later syncs ask only for new zips.
+      # The edition lane's declared schedule: a one-shot cone in three
+      # slices; later syncs ask only for new zips.
       EDITION_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "editions", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: NO_HTML, timeout: STUCK },
         subclasses: { timeout: [SERVER_ERROR] },
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
         outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
-        schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 1, stop_after_zero_slices: 1)
+        schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 1)
       )
       LEDGER_CLASSES = EDITION_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404, 410].freeze
