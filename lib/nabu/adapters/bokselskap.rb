@@ -218,14 +218,19 @@ module Nabu
       # held page's is a broken page, never a catalogue that shrank.
       CENSUS_FLOOR = 0.9
       # The edition lane's declared schedule: a one-shot cone in three
-      # slices; later syncs ask only for new zips.
+      # slices; later syncs ask only for new zips. SUSPENDED: the first
+      # real fetch (2026-12-10) took 47 zips, then the host refused every
+      # IPv4 connection from the crawling address and still did a quarter
+      # of an hour later — a block, respected as one. The 47 held zips
+      # parse; the rest waits for a route the publisher chooses.
       EDITION_CRAWL = Nabu::PacedCrawl::Spec.new(
         name: "editions", ledger_file: LEDGER_FILE,
         classes: { denied: "denied", empty: NO_HTML, timeout: STUCK },
         subclasses: { timeout: [SERVER_ERROR] },
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
         outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
-        schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 1)
+        schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 1,
+                                                 suspended: "the host blocked the crawling address after 47 archives")
       )
       LEDGER_CLASSES = EDITION_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404, 410].freeze

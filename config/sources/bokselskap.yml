@@ -22,8 +22,9 @@ bokselskap:   # 02-sources row 488
   # names no delay; the host cut a faster fetch off), 200 zips a sync, resumable via
   # .bokselskap-crawl.json. Language nor (codemap → no), deliberately
   # coarse: nothing upstream names a language form.
-  # EXPECTED FIRST SYNC (sample-estimated, the gate reconciles): ~484
-  # documents; ~486 requests, ~150–250 MB of zips, 10–15 min paced.
+  # FIRST SYNC 2026-12-10: 47 of 484 editions (50,687 passages), then the
+  # host blocked the crawling address; the crawl is suspended by
+  # declaration and the source stays unwired until the rest is held.
   # The fetch right is not conveyed by a public licence, so a public clone
   # does not carry it — the grant gate demands a recorded acknowledgment
   # before the first fetch.

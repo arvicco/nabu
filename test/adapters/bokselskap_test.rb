@@ -74,6 +74,7 @@ class BokselskapTest < Minitest::Test
     assert_in_delta 5.0, spec.delay, 0.001, "the host cut a one-a-second fetch off after 47 zips"
     assert_equal 200, spec.slice, "a slice is about 20 minutes at that pace"
     assert_equal 3, spec.schedule.slices_per_phase, "three slices take the 484-zip census"
+    assert_predicate spec.schedule, :suspended?, "the host blocked the first real fetch; no start applies"
     assert_equal %w[denied no-html timeout-stuck server-error], spec.class_names
   end
 
