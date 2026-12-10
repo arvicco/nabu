@@ -310,7 +310,9 @@ module Nabu
            "re-acquire, no unattended route;",
            "- every tree whose last re-sync measured at or past #{minutes} minutes — re-syncable, but worth " \
            "carrying;",
-           "- the `.attic/` subtrees of everything else — upstream-deleted bytes no re-fetch restores.", "",
+           "- the `.attic/` subtrees of everything else — upstream-deleted bytes no re-fetch restores;",
+           "- the checkout's working notes, `.docs/`, when present — gitignored, so no clone brings them " \
+           "back.", "",
            "`bin/nabu reconstruct backupset --export DEST` materializes the set under DEST at its " \
            "repo-relative paths (a re-export prunes what the live tree no longer holds) and writes the " \
            "reference manifest beside it — the private file carrying the reference's census, per-source " \
@@ -321,22 +323,32 @@ module Nabu
            "on the receiver) and closes the open runs of the copy's approvals; a long run resumes there from what " \
            "it already wrote — a crawl from the position its tree and ledger carry.", "",
            "Part of the set travels the same way: `--scope` (source slugs, desks, or the path classes " \
-           "`instance`, `vectors`, `crawls`, `manual`, `huge`, `attics`) narrows the card and the copy, and " \
+           "`instance`, `vectors`, `crawls`, `manual`, `huge`, `attics`, `notes`) narrows the card, its sizing " \
+           "and the copy, and " \
            "the manifest beside the copy stays one full record of the whole set — the part just copied is " \
            "digested, every other path keeps the digest of an earlier copy to the same place. " \
            "`bin/nabu reconstruct check` and `bin/nabu reconstruct verify --against` take the same " \
            "`--scope` option, so a correct partial copy reads correct.", "",
-           "The whole library travels with `bin/nabu reconstruct backupset --whole --export DEST`: every " \
-           "source's tree whatever its last sync measured, each attic inside its tree, beside the instance " \
-           "and the vectors. Nothing is re-fetched on the receiving box: after the arrival check and the " \
-           "clone, `rsync -a DEST/ ./` in the checkout restores it, a second `bin/nabu reconstruct check` " \
-           "proves the checkout, and the rebuild and `bin/nabu reconstruct verify --against` follow.", "",
+           "The whole library travels with `bin/nabu reconstruct backupset --whole --export DEST`, the " \
+           "whole-library export: every registered tree in `canonical/` (the modules included) whatever its " \
+           "last sync measured, each attic inside its tree, beside the instance, the vectors and the " \
+           "checkout's working notes, `.docs/`, when present; its record also names the size of the " \
+           "reference's databases. Nothing is re-fetched on the receiving box. There, in a fresh clone " \
+           "(`bundle install` done), one command, `bin/nabu reconstruct receive DEST`, checks the drive's " \
+           "copy against its record, copies it into the checkout (the record beside `db/`), and checks the " \
+           "checkout against the same record; it refuses, in one line and before copying anything, a " \
+           "checkout that already holds a library or an instance of its own, and a disk without room for " \
+           "the copy and the rebuild that follows. Interrupted, it is run again and continues. It then " \
+           "prints what remains, in order, and runs none of it: `bundle exec rake tools:embed tools:hooks`, " \
+           "the rebuild (section 4; its preflight sizes the disk need from the record's figure), and " \
+           "`bin/nabu reconstruct verify --against reconstruction-manifest.yml --strict`.", "",
            "An export judges DEST before it sizes or copies anything: a directory, or creatable; on a " \
            "mounted volume when under `/Volumes` (the refusal lists the mounted ones); and with room for " \
            "what the copy still lacks. The sizing, the copy, the digest and `reconstruct check` each show " \
            "one live line — the path, its place among the paths, bytes done of the total, the rate and the " \
            "time left — rewritten in place on a terminal and printed every 30 seconds in a log.", "",
-           "Restore order, for the combined set on the receiving box: prove the bytes arrived with " \
+           "Restore order, for the combined set (not `--whole`) on the receiving box: prove the bytes " \
+           "arrived with " \
            "`bin/nabu reconstruct check DEST/reconstruction-manifest.yml --root DEST`, then clone and tools " \
            "(section 1), then restore the set — all but its attic-only entries (the `.attic/` of a tree the " \
            "set does not carry; an attic inside a carried tree travels with it) — then enable and sync the " \
@@ -365,7 +377,8 @@ module Nabu
            "```", "",
            "`receive` checks the drive's copy against its own record, copies the source's tree and its carried " \
            "approvals and run cards into the checkout (never deleting anything here the drive lacks), checks " \
-           "the checkout against the same record, prints the crawl positions, enables the source, and prints " \
+           "the checkout against the same record, prints the crawl positions, records the source's licence " \
+           "grant when the copy carries one, enables the source, and prints " \
            "the commands that continue it there (`bin/nabu runs start load SLUG`, and `bin/nabu runs start " \
            "crawl SLUG` for a crawl); it starts nothing. It stops at the first failure, and refuses before " \
            "copying anything when the crawl tree here is newer than the drive's, when this box has already " \

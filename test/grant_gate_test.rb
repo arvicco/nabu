@@ -105,6 +105,31 @@ class GrantGateTest < Minitest::Test
                  Nabu::GrantGate.skip_line("starling")
   end
 
+  # A box transfer carries a source's grant: the row arrives as recorded
+  # on the box that holds it (its date and how kept), and the provenance
+  # row beside it lands in the instance file — appended, the owner's own
+  # rows and comments kept; a second carry is a no-op.
+  def test_carry_records_the_grant_row_and_its_provenance_once
+    Dir.mktmpdir do |dir|
+      grants = File.join(dir, "local", "config", "grants.yml")
+      provenance = File.join(dir, "local", "config", "grants-provenance.yml")
+      FileUtils.mkdir_p(File.dirname(provenance))
+      File.write(provenance, "# the owner's memo\nother:\n  grantor: Someone\n")
+      gate = Nabu::GrantGate.new(ledger: nil, grants_path: grants, provenance_path: provenance)
+      row = { "source" => "starling", "how" => "typed", "at" => "2026-07-23", "terms" => "any use" }
+
+      assert_equal "starling", gate.carry!(slug: "starling", grant: row, provenance: { "grantor" => "A. Grantor" })
+      assert_nil gate.carry!(slug: "starling", grant: row, provenance: { "grantor" => "A. Grantor" }), "a no-op"
+
+      assert gate.acknowledged?("starling")
+      assert_equal [row], gate.config_grants
+      text = File.read(provenance)
+      assert_includes text, "# the owner's memo"
+      assert_equal({ "other" => { "grantor" => "Someone" }, "starling" => { "grantor" => "A. Grantor" } },
+                   YAML.safe_load(text))
+    end
+  end
+
   def test_a_ledger_without_the_table_reads_as_unacknowledged
     bare = Nabu::Store::Ledger.connect("sqlite::memory:") # no migrations → no table
     gate = Nabu::GrantGate.new(ledger: bare)

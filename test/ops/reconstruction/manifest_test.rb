@@ -256,6 +256,29 @@ class ReconstructionManifestTest < Minitest::Test
     assert_match(/^    canary: \{urn: "urn:g:1:1", phrase: "\\"/, text)
   end
 
+  # An export's record says what it is (whole), the reference box's
+  # database size (the receiver's rebuild disk figure) and the licence
+  # grants of the sources it carries — terms with newlines and quotes
+  # round-trip intact.
+  def test_an_export_record_carries_whole_the_database_size_and_the_grants
+    grants = { "greek" => { "grant" => { "source" => "greek", "how" => "typed", "at" => "2026-07-23",
+                                         "terms" => "fetch for research;\nno \"redistribution\"" },
+                            "provenance" => { "grantor" => "a library", "date" => "2026-07-20" } } }
+    manifest = build(whole: true, db_bytes: 123_456, grants: grants)
+    text = Manifest.render(manifest)
+
+    assert_equal manifest, YAML.safe_load(text)
+    assert_match(/^whole: true$/, text)
+    assert_match(/^db: \{bytes: 123456\}$/, text)
+    assert_equal grants, YAML.safe_load(text)["grants"]
+
+    plain = Manifest.render(build)
+    refute_match(/^(whole|db|grants):/, plain, "a stand-alone manifest carries none of them")
+    combined = Manifest.render(build(whole: false))
+    assert_match(/^whole: false$/, combined, "an export of the combined set says so")
+    assert_equal false, YAML.safe_load(combined)["whole"]
+  end
+
   def test_yaml_ambiguous_slugs_render_quoted
     @registry = Nabu::SourceRegistry.new([entry("yes"), entry("plain-slug")])
     text = Manifest.render(build)

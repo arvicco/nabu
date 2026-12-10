@@ -34,6 +34,12 @@ module Nabu
 
         attr_reader :path
 
+        # Bytes available on the volume holding +path+ (its nearest
+        # existing ancestor), nil when df cannot say.
+        def self.available(path) = new(path).available
+
+        def available = @free.call(ancestor)
+
         # Raises Refused unless the destination is, or can become, a
         # writable directory on a mounted volume.
         def check_path!

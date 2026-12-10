@@ -185,13 +185,36 @@ class ReconstructionBackupSetTest < Minitest::Test
     refute_includes text, "threshold:"
   end
 
+  # A module (a sister repository, wired: false by construction) and an
+  # unwired source with a tree are part of the library on disk too: the
+  # whole copy carries every registered tree, so nothing is fetched there.
+  def test_whole_carries_module_and_unwired_trees_too
+    FileUtils.mkdir_p(File.join(@canonical, "lects"))
+    FileUtils.mkdir_p(File.join(@canonical, "cold"))
+    result = build(whole: true)
+
+    assert_includes paths(result), File.join(@canonical, "lects")
+    assert_includes paths(result), File.join(@canonical, "cold")
+    refute_includes paths(build), File.join(@canonical, "lects"), "the combined set re-fetches a module"
+  end
+
   def test_a_set_with_nothing_to_resync_and_no_attic_only_entry_restores_by_one_copy
     @registry = Nabu::SourceRegistry.new([entry("alpha"), entry("huge"), entry("rail"), entry("gamma"),
                                           entry("byhand"), entry("slowhand")])
-    text = BackupSet.render(build(whole: true))
+    text = BackupSet.render(build(threshold: 0))
 
     assert_includes text, "3. rsync -a DEST/ into the checkout  4. reconstruct check  5. the rebuild"
     refute_includes text, "attic"
+  end
+
+  # The whole library restores by the one receive command.
+  def test_the_whole_library_restores_by_the_one_receive_command
+    text = BackupSet.render(build(whole: true))
+
+    assert_includes text, "2. in the clone: reconstruct receive DEST (checks the drive, copies the set in, " \
+                          "checks the checkout)  3. rake tools:embed tools:hooks  4. the rebuild  " \
+                          "5. reconstruct verify --against reconstruction-manifest.yml --strict"
+    refute_includes text, "rsync -a DEST/"
   end
 
   def test_the_compact_card_is_one_line_per_class
@@ -341,6 +364,35 @@ class ReconstructionBackupSetTest < Minitest::Test
     assert_path_exists File.join(dest, "canonical", "rail", "page.xml")
     refute_path_exists File.join(dest, "local")
     refute_path_exists File.join(dest, "vectors.sqlite3")
+  end
+
+  # A scoped card sizes only what its scope takes: the rest of the set is
+  # listed in the full record, never measured (a du of a whole library is
+  # minutes).
+  def test_a_scoped_build_sizes_only_its_scope
+    announced = []
+    result = build(whole: true, sizes: true, scope: scope("rail"), on_size: ->(path) { announced << path })
+
+    assert_equal [File.join(@canonical, "rail")], announced
+    sized = result.all_entries.reject { |e| e.bytes.nil? }.map(&:path)
+    assert_equal [File.join(@canonical, "rail")], sized
+    assert_equal [File.join(@canonical, "rail")], result.within(scope("rail")).entries.map(&:path)
+  end
+
+  # --- the checkout's working notes --------------------------------------------
+
+  def test_the_working_notes_travel_as_their_own_path_class_when_present
+    notes = File.join(@tmp, ".docs")
+    FileUtils.mkdir_p(notes)
+    result = build(whole: true, notes_dir: notes)
+
+    entry = result.entries.find { |e| e.path == notes }
+    assert_equal "notes", entry&.kind
+    assert_includes BackupSet.render(result, compact: true), "the checkout's working notes (.docs/)"
+    assert_equal [notes], build(whole: true, notes_dir: notes).within(scope("notes")).entries.map(&:path)
+
+    FileUtils.rm_rf(notes)
+    refute(build(whole: true, notes_dir: notes).entries.any? { |e| e.kind == "notes" }, "absent: no entry")
   end
 
   def test_sizes_come_from_du_when_asked

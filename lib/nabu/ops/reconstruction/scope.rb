@@ -21,11 +21,12 @@ module Nabu
       #       huge      every tree whose last re-sync measured past the
       #                 threshold
       #       attics    every carried .attic/ subtree
+      #       notes     the checkout's working notes (.docs/), when present
       #   * a source SLUG — that source's tree (whole, or its attic);
       #   * a desk (axis) or functional-set name — its member slugs.
       # The path-class words are reserved: they are matched first.
       class Scope
-        CLASSES = %w[instance vectors crawls manual huge attics].freeze
+        CLASSES = %w[instance vectors crawls manual huge attics notes].freeze
 
         attr_reader :slugs, :classes, :text
 
@@ -50,7 +51,7 @@ module Nabu
 
         # A reference-manifest tree row's path class and source: its own
         # tags, else read off a record that predates them by its path
-        # (local → instance, …/vectors.sqlite3 → vectors,
+        # (local → instance, …/vectors.sqlite3 → vectors, .docs → notes,
         # canonical/<slug>/.attic → attics, canonical/<slug> → that source,
         # class unknown).
         def self.tree_tag(tree)
@@ -59,6 +60,7 @@ module Nabu
           source = tree["source"]
           kind ||= "instance" if path == "local"
           kind ||= "vectors" if File.basename(path) == "vectors.sqlite3"
+          kind ||= "notes" if path == ".docs"
           if (match = path.match(%r{\Acanonical/([^/]+)(/\.attic)?\z}))
             source ||= match[1]
             kind ||= "attics" if match[2]

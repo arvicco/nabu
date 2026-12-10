@@ -33,7 +33,9 @@ module Nabu
       #     (HUGE_SYNC_SECONDS; --threshold overrides): re-syncing is
       #     possible, planning around it is better;
       #   * every other attic-flagged source's canonical/<slug>/.attic/ —
-      #     upstream-deleted bytes no re-fetch restores.
+      #     upstream-deleted bytes no re-fetch restores;
+      #   * the checkout's working notes (.docs/), when present — gitignored,
+      #     so no clone brings them back.
       #
       # Everything else re-syncs from upstream (the Book's three-grain
       # command path), and the card prints that remainder's summed measured
@@ -91,9 +93,15 @@ module Nabu
         # whole: carry every wired source's tree, measured or not — the
         # whole library, nothing re-fetched. on_size: called with each
         # path before its `du` (the sizing pass is minutes on a full
-        # library; the caller shows it).
+        # library; the caller shows it). scope: a Scope — only the paths
+        # it takes are sized (the card and the export narrow to it with
+        # Result#within; the rest stays listed, unsized). notes_dir: the
+        # checkout's working notes (.docs/), carried when it exists.
         def initialize(registry:, verdicts:, ledger:, canonical_dir:, local_dir:, vectors_path:,
-                       threshold: HUGE_SYNC_SECONDS, sizes: true, whole: false, on_size: nil)
+                       threshold: HUGE_SYNC_SECONDS, sizes: true, whole: false, on_size: nil, scope: nil,
+                       notes_dir: nil)
+          @scope = scope
+          @notes_dir = notes_dir
           @whole = whole
           @on_size = on_size
           @registry = registry
@@ -107,7 +115,7 @@ module Nabu
         end
 
         def build
-          entries = instance_entries + rail_entries + manual_entries + huge_entries + attic_entries
+          entries = instance_entries + rail_entries + manual_entries + huge_entries + attic_entries + notes_entries
           count, seconds, unmeasured = resync_remainder(entries)
           Result.new(entries: entries, threshold: @threshold, resync_count: count,
                      resync_seconds: seconds, resync_unmeasured: unmeasured, whole: @whole)
@@ -120,6 +128,7 @@ module Nabu
           "manual" => "manual-drop trees",
           "huge" => "source trees",
           "attics" => "attics of trees not carried",
+          "notes" => "the checkout's working notes (.docs/)",
           "crawl_state" => "crawl state files"
         }.freeze
 
@@ -177,6 +186,11 @@ module Nabu
         # source's first fetch clones into an empty directory. An attic
         # INSIDE a carried tree travels with the tree.
         def self.restore_order(result)
+          if result.whole && result.scope.nil?
+            return "restore order: 1. clone + bundle install  2. in the clone: reconstruct receive DEST (checks " \
+                   "the drive, copies the set in, checks the checkout)  3. rake tools:embed tools:hooks  " \
+                   "4. the rebuild  5. reconstruct verify --against reconstruction-manifest.yml --strict"
+          end
           if result.scope.nil? && result.entries.none? { |entry| entry.kind == "attics" } && result.resync_count.zero?
             return "restore order: 1. reconstruct check --root DEST  2. clone + bundle install + rake tools:*  " \
                    "3. rsync -a DEST/ into the checkout  4. reconstruct check  5. the rebuild  " \
@@ -270,6 +284,12 @@ module Nabu
           entries
         end
 
+        def notes_entries
+          return [] unless @notes_dir && Dir.exist?(@notes_dir)
+
+          [entry(@notes_dir, "the checkout's working notes — gitignored, no clone brings them back", kind: "notes")]
+        end
+
         def rail_entries
           crawl_slugs.filter_map do |slug|
             tree = File.join(@canonical_dir, slug)
@@ -306,9 +326,12 @@ module Nabu
 
         # Memoized with manual_entries: the attic pass asks both again, and
         # each entry is one `du` of its tree.
+        # --whole takes every registered tree on disk — modules (wired:
+        # false by construction) and unwired sources included: the whole
+        # library is what canonical/ holds, and nothing is fetched there.
         def huge_entries
-          wired_slugs = @registry.each_source.select(&:wired).map(&:slug)
-          @huge_entries ||= (wired_slugs - crawl_slugs - drop_slugs).sort.filter_map do |slug|
+          candidates = @registry.each_source.select { |entry| @whole || entry.wired }.map(&:slug)
+          @huge_entries ||= (candidates - crawl_slugs - drop_slugs).sort.filter_map do |slug|
             tree = File.join(@canonical_dir, slug)
             next unless Dir.exist?(tree)
             next entry(tree, "the whole library — carried, not re-fetched", kind: "huge", slug: slug) if @whole
@@ -352,8 +375,9 @@ module Nabu
         end
 
         def entry(path, reason, excludes: [], kind: nil, slug: nil)
-          @on_size&.call(path) if @sizes
-          Entry.new(path: path, reason: reason, bytes: @sizes ? size_of(path) : nil, excludes: excludes, kind: kind,
+          sized = @sizes && (@scope.nil? || @scope.tree?(kind: kind, source: slug))
+          @on_size&.call(path) if sized
+          Entry.new(path: path, reason: reason, bytes: sized ? size_of(path) : nil, excludes: excludes, kind: kind,
                     slug: slug)
         end
 

@@ -22,8 +22,11 @@ module Nabu
       #
       #   schema: 1
       #   reference: {commit: "<git HEAD sha>", as_of: "YYYY-MM-DD"}
+      #   whole: true | false              # an export's record only: --whole or not
       #   census: {documents: N, passages: N, language_codes: N, live_sources: N}
       #   capability_homes: {absent: ["<layer>", ...]}   # the reference's own gaps
+      #   db: {bytes: N}                   # an export's record only: the
+      #                                    # catalog + fulltext family it held
       #   sources:
       #     <slug>:
       #       transport: carried | resynced
@@ -35,11 +38,16 @@ module Nabu
       #       canary: {urn: "...", phrase: "\"w1 w2 w3 w4\""}
       #   crawls:                          # an export's record only
       #     <slug>: {held: N, settled: N, at: "<last slice>", box: "<host>"}
+      #   grants:                          # an export's record only
+      #     <slug>:
+      #       grant: {source: "<slug>", how: "...", at: "...", terms: "..."}
+      #       provenance: {grantor: "...", date: "...", thread: "..."}  # when held
       #   trees:
       #     - {path: "local", bytes: N, files: N, sha256: "<hex>"}
       #
-      # The format is frozen at schema 1; kind, held and pins are optional
-      # keys a schema-1 reader that predates them simply ignores. The parsed YAML
+      # The format is frozen at schema 1; kind, held, pins, whole, db and
+      # grants are optional keys a schema-1 reader that predates them
+      # simply ignores. The parsed YAML
       # hash IS the interface: consumers read it with Manifest.load (a plain
       # YAML.safe_load_file) and index the string keys above — there is no
       # wrapper object to keep in step. Census and per-source counts read
@@ -96,9 +104,20 @@ module Nabu
         # (`reconstruct positions --against`).
         # progress: a ByteProgress told each tree as it is digested and the
         # bytes as they are read (the caller opens and closes the pass).
+        # whole: an export's record says whether it is a --whole export's
+        # (true: a whole receive takes it in one command) or not (false);
+        # nil (a stand-alone manifest) says nothing. db_bytes: the reference box's catalog + fulltext
+        # family (a receiving box with no database sizes its rebuild by
+        # it). grants: slug → {"grant" => its grants.yml row, "provenance"
+        # => its grants-provenance.yml row} for the carried sources fetched
+        # under a recorded grant (a receive records them there).
         def initialize(registry:, catalog:, root:, canonical_dir:, commit:, as_of:, entry_paths: nil, entries: nil,
                        trees: true, absent_layers: [], digest_root: nil, held_count: nil, pins: nil,
-                       digest_scope: nil, previous_trees: [], digests: {}, positions: nil, progress: nil)
+                       digest_scope: nil, previous_trees: [], digests: {}, positions: nil, progress: nil,
+                       whole: nil, db_bytes: nil, grants: nil)
+          @whole = whole
+          @db_bytes = db_bytes
+          @grants = grants
           @positions = positions
           @progress = progress || ByteProgress::Null.new
           @registry = registry
@@ -120,26 +139,28 @@ module Nabu
         end
 
         def build
-          record = {
-            "schema" => SCHEMA,
-            "reference" => { "commit" => @commit, "as_of" => @as_of },
-            "census" => census,
-            # The reference's own gaps, so the receiving verify can tell a
-            # shared gap (parity) from one the reconstruction introduced.
-            "capability_homes" => { "absent" => @absent_layers.sort },
-            "sources" => Verify.reference_slugs(@registry).to_h { |slug| [slug, source_row(slug)] }
-          }
+          record = { "schema" => SCHEMA, "reference" => { "commit" => @commit, "as_of" => @as_of } }
+          record["whole"] = @whole unless @whole.nil?
+          record["census"] = census
+          # The reference's own gaps, so the receiving verify can tell a
+          # shared gap (parity) from one the reconstruction introduced.
+          record["capability_homes"] = { "absent" => @absent_layers.sort }
+          record["db"] = { "bytes" => @db_bytes } if @db_bytes
+          record["sources"] = Verify.reference_slugs(@registry).to_h { |slug| [slug, source_row(slug)] }
           record["crawls"] = crawls if @positions
+          record["grants"] = @grants.sort.to_h if @grants && !@grants.empty?
           record.merge("trees" => @trees ? trees : [])
         end
 
         # The frozen YAML text (flow-style leaves, as the format above).
         def self.render(manifest)
           lines = ["schema: #{manifest['schema']}",
-                   "reference: #{flow(manifest['reference'])}",
-                   "census: #{flow(manifest['census'])}"]
+                   "reference: #{flow(manifest['reference'])}"]
+          lines << "whole: #{manifest['whole']}" if manifest.key?("whole")
+          lines << "census: #{flow(manifest['census'])}"
           absent = manifest.dig("capability_homes", "absent")
           lines << "capability_homes: {absent: [#{Array(absent).map { |layer| JSON.generate(layer) }.join(', ')}]}"
+          lines << "db: #{flow(manifest['db'])}" if manifest.key?("db")
           sources = manifest["sources"] || {}
           lines << (sources.empty? ? "sources: {}" : "sources:")
           sources.each do |slug, row|
@@ -157,6 +178,7 @@ module Nabu
             lines << (crawls.empty? ? "crawls: {}" : "crawls:")
             crawls.each { |slug, position| lines << "  #{key(slug)}: #{flow(position)}" }
           end
+          lines.concat(grant_lines(manifest["grants"])) if manifest.key?("grants")
           trees = manifest["trees"] || []
           lines << (trees.empty? ? "trees: []" : "trees:")
           trees.each do |tree|
@@ -164,6 +186,22 @@ module Nabu
           end
           "#{lines.join("\n")}\n"
         end
+
+        # The grants: section — each carried source's grant row and, when
+        # the box holds it, its provenance row (every value quoted: terms
+        # are free text).
+        def self.grant_lines(grants)
+          grants ||= {}
+          lines = [grants.empty? ? "grants: {}" : "grants:"]
+          grants.each do |slug, rows|
+            lines << "  #{key(slug)}:"
+            %w[grant provenance].each do |part|
+              lines << "    #{part}: #{flow(rows[part])}" if rows[part]
+            end
+          end
+          lines
+        end
+        private_class_method :grant_lines
 
         def self.write(manifest, path)
           FileUtils.mkdir_p(File.dirname(path))

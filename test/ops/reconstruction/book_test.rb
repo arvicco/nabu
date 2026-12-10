@@ -267,6 +267,22 @@ class ReconstructionBookTest < Minitest::Test
     end
   end
 
+  # The whole library is received by one command too: the Book's restore
+  # order for a `--whole` copy names it, never a hand rsync.
+  def test_the_whole_library_restores_with_one_receive_command
+    [rendered, committed].each do |text|
+      combined = section(text, SECTIONS[6])
+      whole = combined[/The whole library travels.*?(?=\n\n)/m]
+      refute_nil whole, "the whole-library paragraph"
+      assert_includes whole, "`bin/nabu reconstruct backupset --whole --export DEST`"
+      assert_includes whole, "`bin/nabu reconstruct receive DEST`"
+      assert_includes whole, "`bundle exec rake tools:embed tools:hooks`"
+      assert_includes whole, "`bin/nabu reconstruct verify --against reconstruction-manifest.yml --strict`"
+      assert_includes whole, "working notes, `.docs/`, when present"
+      refute_includes whole, "rsync -a DEST/"
+    end
+  end
+
   def test_manual_class_links_each_recipe
     manual = rendered[/^### .*`manual`.*?(?=^### )/m]
     refute_nil manual

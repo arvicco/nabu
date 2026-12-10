@@ -188,10 +188,8 @@ class ReconstructTransferCommandTest < Minitest::Test
     assert_match(%r{^  copy 0/\d+ }, err, "the copy opens its line")
     assert_match(/^  copy: \d+ path\(s\), .* in /, err, "and closes it with a summary")
     assert_match(/^  digest: \d+ path\(s\), .* in /, err)
-    assert_includes out,
-                    "on the receiving box: `bin/nabu reconstruct check DEST/reconstruction-manifest.yml --root DEST`"
-    assert_includes out, "`rsync -a DEST/ ./`"
-    refute_includes out, "reconstruct receive", "receive refuses the instance and the vectors"
+    assert_includes out, "on the receiving box, in a fresh clone's checkout: `bin/nabu reconstruct receive DEST`"
+    refute_includes out, "rsync -a DEST/", "the whole library is received by one command"
     assert_path_exists File.join(tree(@drive), "a.xml")
   end
 
@@ -356,7 +354,233 @@ class ReconstructTransferCommandTest < Minitest::Test
     export("instance")
     _out, err, status = receive(scope: "instance")
     assert_equal 1, status
-    assert_match(/the scope takes instance — receive moves sources/, err)
+    assert_match(/the scope takes instance — receive --scope moves sources/, err)
     refute_path_exists @box_b
+  end
+
+  # --- a source fetched under a recorded licence grant ------------------------
+
+  GRANTED_RAIL = <<~YAML
+    rail:
+      adapter: TransferCommandCrawlAdapter
+      wired: true
+      grant_required: true
+      grant:
+        terms: one delivery, research use only
+        request_hint: ask the source
+  YAML
+
+  # Box A holds rail under a recorded grant, with its provenance.
+  def grant_rail_on_box_a
+    File.write(@config.sources_path, GRANTED_RAIL)
+    FileUtils.mkdir_p(File.dirname(@config.grants_path))
+    File.write(@config.grants_path, YAML.dump("grants" => [{ "source" => "rail", "how" => "typed",
+                                                             "at" => "2026-07-23",
+                                                             "terms" => "one delivery, research use only" }]))
+    File.write(File.join(@config.local_dir, "config", "grants-provenance.yml"),
+               "rail:\n  grantor: the source\n  date: '2026-07-20'\n")
+  end
+
+  def granted_on?(box)
+    Nabu::GrantGate.new(ledger: nil, grants_path: File.join(box, "local", "config", "grants.yml"))
+                   .acknowledged?("rail")
+  end
+
+  # The scoped copy leaves local/ behind, so the grant must travel in the
+  # record: without it `runs start load rail` is refused on the receiver
+  # ("fetch requires a GRANT this public clone does not carry").
+  def test_a_scoped_receive_records_the_carried_grant_and_its_provenance
+    crawl_on_box_a
+    grant_rail_on_box_a
+    export
+    assert_equal "typed", record.dig("grants", "rail", "grant", "how")
+
+    out, err, status = receive
+    assert_nil status, err
+    assert granted_on?(@box_b), "the grant arrived through the gateway"
+    assert_match(/recorded the licence grant of rail \(carried by the copy\)/, out)
+    provenance = YAML.safe_load_file(File.join(@box_b, "local", "config", "grants-provenance.yml"))
+    assert_equal({ "grantor" => "the source", "date" => "2026-07-20" }, provenance["rail"])
+
+    again, = receive
+    refute_match(/recorded the licence grant/, again, "a second receive records nothing twice")
+  end
+
+  # --- the whole library, received in one command ----------------------------
+
+  # Box A as a whole library: the crawl tree with an attic inside it, the
+  # instance (with the grant), the vectors, the working notes.
+  def whole_library_on_box_a
+    crawl_on_box_a
+    grant_rail_on_box_a
+    FileUtils.mkdir_p(File.join(tree(@box_a), ".attic"))
+    File.write(File.join(tree(@box_a), ".attic", "gone.xml"), "<gone/>")
+    File.write(@config.vectors_path, "vectors")
+    FileUtils.mkdir_p(File.join(@box_a, ".docs", "plans"))
+    File.write(File.join(@box_a, ".docs", "plans", "board.md"), "# board\n")
+  end
+
+  def export_whole
+    on_box(@box_a) { run_cli(["reconstruct", "backupset", "--whole", "--export", @drive]) }
+  end
+
+  def receive_whole(*extra)
+    on_box(@box_a) { run_cli(["reconstruct", "receive", @drive, "--root", @box_b, *extra]) }
+  end
+
+  def with_free_bytes(bytes)
+    original = CLI.method(:free_bytes)
+    CLI.define_singleton_method(:free_bytes) { |_path| bytes }
+    yield
+  ensure
+    CLI.define_singleton_method(:free_bytes, original)
+  end
+
+  def test_the_whole_library_is_received_in_one_command
+    whole_library_on_box_a
+    _out, err, status = export_whole
+    assert_nil status, err
+    assert_equal true, record["whole"]
+    assert_operator record.dig("db", "bytes"), :>, 0, "the record names the databases' size"
+    assert_includes record["trees"].map { |t| t["path"] }, ".docs"
+
+    out, err, status = receive_whole
+    assert_nil status, err
+    %w[canonical/rail local db/vectors.sqlite3 .docs].each do |rel|
+      assert_equal Manifest.digest(File.join(@drive, rel)), Manifest.digest(File.join(@box_b, rel)), rel
+    end
+    assert_equal "<gone/>", File.read(File.join(tree(@box_b), ".attic", "gone.xml")), "the attic is copied"
+    assert_path_exists File.join(@box_b, "reconstruction-manifest.yml"), "the record lands beside db/"
+    assert granted_on?(@box_b), "the grant came with local/"
+    order = ["1. the drive's copy against its record", "2. the copy", "3. this checkout against the record",
+             "4. next"]
+    lines = out.lines.map(&:strip)
+    positions = order.map { |text| lines.index { |line| line.start_with?(text) } }
+    assert positions.all?, "every step is reported: #{out}"
+    assert_equal positions.sort, positions
+    assert_match(/^  bundle exec rake tools:embed tools:hooks$/, out)
+    assert_match(%r{^  bin/nabu rebuild }, out)
+    assert_match(%r{^  bin/nabu reconstruct verify --against reconstruction-manifest.yml --strict$}, out)
+    assert_match(/^  receive: \d+ path\(s\), .* in /, err, "the copy shows its live line")
+    refute_path_exists File.join(@box_b, "db", "catalog.sqlite3"), "nothing was run"
+  end
+
+  # Interrupted mid-copy (a file of the copy missing here, nothing else
+  # changed), the same command continues: only what is missing is copied.
+  def test_an_interrupted_whole_receive_continues_when_run_again
+    whole_library_on_box_a
+    export_whole
+    receive_whole
+    FileUtils.rm(File.join(tree(@box_b), "a.xml"))
+    FileUtils.rm_rf(File.join(@box_b, ".docs"))
+    FileUtils.rm(File.join(@box_b, "reconstruction-manifest.yml"))
+
+    out, err, status = receive_whole
+    assert_nil status, err
+    assert_match(/copied 2 file\(s\)/, out)
+    assert_path_exists File.join(tree(@box_b), "a.xml")
+    assert_path_exists File.join(@box_b, "reconstruction-manifest.yml")
+
+    again, = receive_whole
+    assert_match(/copied 0 file\(s\) — already here, nothing to copy/, again)
+  end
+
+  def test_a_whole_receive_refuses_a_checkout_that_holds_a_library
+    whole_library_on_box_a
+    export_whole
+    FileUtils.mkdir_p(File.join(@box_b, "db"))
+    File.write(File.join(@box_b, "db", "catalog.sqlite3"), "")
+
+    _out, err, status = receive_whole
+    assert_equal 1, status
+    assert_match(/\Areconstruct receive: this checkout already holds a library/, err.lines.last)
+    refute_path_exists tree(@box_b)
+  end
+
+  def test_a_whole_receive_refuses_a_checkout_with_an_instance_of_its_own
+    whole_library_on_box_a
+    export_whole
+    FileUtils.mkdir_p(File.join(@box_b, "local", "config"))
+    File.write(File.join(@box_b, "local", "config", "lect_rulings.yml"), "own: rulings\n")
+
+    _out, err, status = receive_whole
+    assert_equal 1, status
+    assert_match(%r{holds an instance of its own: 1 file\(s\) under local/ the drive does not carry },
+                 err)
+    assert_includes err, "(e.g. local/config/lect_rulings.yml)"
+    refute_path_exists tree(@box_b)
+  end
+
+  # Room for the copy AND the rebuild after it (the record's database
+  # figure, with the rebuild's headroom) — one line, nothing copied.
+  def test_a_whole_receive_refuses_a_volume_without_room_for_the_copy_and_the_rebuild
+    whole_library_on_box_a
+    export_whole
+    copy = record["trees"].sum { |t| t["bytes"].to_i }
+
+    _out, err, status = with_free_bytes(copy + 1) { receive_whole }
+    assert_equal 1, status
+    line = err.lines.last
+    assert_match(/has \S+ \S+ free; the copy still needs \S+ \S+ \(of \S+ \S+\) and the rebuild after it ≈ /, line)
+    assert_match(/1\.25× the carried record: the reference box's databases\) — \S+ \S+ short$/, line)
+    refute_match(/\.rb:\d+/, err, "no stack trace")
+    refute_path_exists tree(@box_b)
+  end
+
+  # A record written before exports said `whole:` is judged by its shape:
+  # the instance carried and no attic-only entry is what a whole export
+  # always wrote.
+  def test_a_record_that_predates_the_whole_flag_is_judged_by_its_shape
+    receive = Nabu::Ops::Reconstruction::Receive
+    shaped = { "trees" => [{ "path" => "local" }, { "path" => "canonical/rail" }] }
+
+    assert receive.whole_record?(shaped)
+    refute receive.whole_record?(shaped.merge("whole" => false))
+    refute receive.whole_record?("trees" => [{ "path" => "local" }, { "path" => "canonical/x/.attic" }])
+    refute receive.whole_record?("trees" => [{ "path" => "canonical/rail" }])
+  end
+
+  # --- a scoped card sizes its scope; a scoped verify counts its scope -------
+
+  def test_a_scoped_card_sizes_only_its_scope
+    whole_library_on_box_a
+    sized = []
+    original = Nabu::Shell.method(:run)
+    Nabu::Shell.define_singleton_method(:run) do |*argv|
+      sized << argv.last if argv.first == "du"
+      original.call(*argv)
+    end
+    out, err, status = on_box(@box_a) { run_cli(["reconstruct", "backupset", "--whole", "--scope", "rail"]) }
+
+    assert_nil status, err
+    assert_equal [tree(@box_a)], sized, "only the scope's path is measured"
+    assert_match(/scope: rail — 1 of 4 paths/, out)
+  ensure
+    Nabu::Shell.define_singleton_method(:run, original)
+  end
+
+  def test_a_scoped_verify_counts_the_scope_in_its_presence_line
+    File.write(@config.sources_path, "rail:\n  adapter: #{TransferCommandCrawlAdapter.name}\n  wired: true\n" \
+                                     "other:\n  adapter: TestAdapter\n  wired: true\n")
+    crawl_on_box_a
+    export
+    out, err, status = on_box(@box_a) do
+      run_cli(["reconstruct", "verify", "--against", File.join(@drive, "reconstruction-manifest.yml"),
+               "--scope", "rail"])
+    end
+
+    assert_nil status, err
+    assert_match(/^presence: 1 live source\(s\) in the scope; /, out)
+    refute_match(/^presence: 2 live sources/, out)
+  end
+
+  def test_a_whole_receive_refuses_a_record_of_the_combined_set
+    crawl_on_box_a
+    on_box(@box_a) { run_cli(["reconstruct", "backupset", "--export", @drive, "--no-sizes"]) }
+
+    _out, err, status = receive_whole
+    assert_equal 1, status
+    assert_match(/the record at .* is the combined set, not the whole library — receive part of it with --scope/, err)
+    refute_path_exists tree(@box_b)
   end
 end

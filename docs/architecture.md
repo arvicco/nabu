@@ -690,7 +690,7 @@ language_notes(id, lang_code, kind[name|family|context|…], body, source,
 - `nabu verify` re-hashes canonical files (attic included) against the catalog — bitrot/tamper check, cronnable. Verify's reparse map is **first-wins per urn, mirroring the loader's collision seam** — and a urn claimed by more than one canonical parse is reported as its own issue kind (`:duplicate_urn`), never as opaque sha noise (P77-r10).
 - **The determinism contract (P77-r11 — the drill_pure lesson made law).** `db/` is a pure function of the three permanent folders ONLY if two adapter properties hold: **discover mints unique, stable ids** (no two canonical inputs may claim one urn — collisions make stored content an artifact of encounter order) and **parse is pure** (same ref, same content hash, every run). Enforcement is layered, because no single layer sees everything: (1) the **conformance suite** asserts uniqueness AND urn+content stability across two independent passes — every adapter, every `rake test`, but fixture-bound; (2) the **loader** counts within-pass collisions first-class (`LoadReport#collided`, journaled as provenance `collision` events, rendered in every sync/rebuild line) — live data, but only per run; (3) **verify** reports `:duplicate_urn` on its full reparse — cronnable over the whole library; (4) the **drill** gates on `rebuild_collided.zero?` and fails NOT RESTORABLE on any verify issue — the end-to-end proof, with evidence retained in its workspace; (5) the **determinism census** (`test/determinism_census_test.rb`) denies the code the constructs that make order or chance an input at all: `Dir.children`/`Dir.entries` must sort within their own statement, `Dir.glob sort: false` is banned, and randomness in lib/ is allowlisted-with-reason or absent. New allowlist entries are deliberate decisions, never drive-bys.
 - Backups: the three permanent folders — canonical/ + config/ + local/ (P71; `nabu backup`, P7-2, makes it operational) — and NOTHING derived (owner ruling 2026-08-16, closing the earlier convenience tier of derived-db backups: the tier hauled ~120 GB of disposable db into every backup and drill workspace). The ledger (local/history.sqlite3) rides inside local/: the only copy of run history, pins, baselines, and durable revisions. The derived dbs (catalog/fulltext/lects/links) are disposable — `nabu rebuild` re-mints them all, and rebuild IS the restore path for db/. `nabu backup` also ships a FOURTH default section, `.docs/` (owner-ruled 2026-08-11): the steering record — decision register, plan docs, surveys — owner input with no other home; non-contract (an absent dir is a clean skip). The restore drill is single-mode since P77-r12: `rake ops:drill` proves db/ fully derives from the permanent folders (`ops:drill_pure` remains as an alias). Its cadence is recorded, not remembered: a successful drill — like a clean full-library `rake fixtures:check` — stamps `local/proofs/<proof>.yml` (last-success time, UTC; loop-written instance state on the `local/trickle/` pattern, `Nabu::Ops::ProofCadence`), and `rake boards:check` flags either proof unstamped or older than 60 days (no `local/proofs/` = an announced skip).
-- **The full rebuild is priced, watched and proven (ops §9a).** BEFORE: the full `nabu rebuild` and its `--dry-run` announce `Ops::RebuildPreflight` before anything is dropped — the per-stage price from the ledger's latest `stage_timings` rows (every replayable load + every profiled corpus stage; a source never rebuilt is priced from its heaviest sync load row, labelled as that estimate; unpriced stages listed, never guessed) beside the last completed full run's wall time (`rebuild_runs`); the drop-first disk arithmetic (the rebuild deletes the catalog and fulltext family, then writes fresh files: need ≈ what it replaces × a declared 1.25 margin vs free space + the freed bytes, minus files a live process holds open — probed only when the run depends on them); and the writers (the catalog write window's holder, any held fetch lock — a sync or trickle runner — and sync/rebuild/index writer processes). A writer, or a shortfall before the margin, refuses before the drop. DURING: the real run writes its own flushed log (`Ops::RunLog`, the drill's log home) — the full preflight, every stage open with its estimate and close with its elapsed, the watcher's stall/overrun lines, and a last line saying COMPLETED or that the run did NOT complete (no resume: drop-first, so the re-run starts clean). AFTER: `rake rebuild:census` (taken before the run) writes the per-source counts, file sizes and quarantine baselines to `local/rebuild/` (`Ops::RebuildCensus`, its one writer, never overwriting); `rake rebuild:verify` (`Ops::RebuildVerify`) is the one read-only proof against the newest census captured before the run — run, counts, aggregates, fulltext coverage, stamps, fold storage, sizes, deleted-file readers, integrity, inspect-shaped text — exit 1 on any FAIL. The snapshot's restore is one command too (`rake "db:restore[DIR]"`, `DbSnapshot.restore!`).
+- **The full rebuild is priced, watched and proven (ops §9a).** BEFORE: the full `nabu rebuild` and its `--dry-run` announce `Ops::RebuildPreflight` before anything is dropped — the per-stage price from the ledger's latest `stage_timings` rows (every replayable load + every profiled corpus stage; a source never rebuilt is priced from its heaviest sync load row, labelled as that estimate; unpriced stages listed, never guessed) beside the last completed full run's wall time (`rebuild_runs`); the drop-first disk arithmetic (the rebuild deletes the catalog and fulltext family, then writes fresh files: need ≈ what it replaces — on a box with no database, the fresh-box estimate of §21 — × a declared 1.25 margin vs free space + the freed bytes, minus files a live process holds open — probed only when the run depends on them); and the writers (the catalog write window's holder, any held fetch lock — a sync or trickle runner — and sync/rebuild/index writer processes). A writer, or a shortfall before the margin, refuses before the drop. DURING: the real run writes its own flushed log (`Ops::RunLog`, the drill's log home) — the full preflight, every stage open with its estimate and close with its elapsed, the watcher's stall/overrun lines, and a last line saying COMPLETED or that the run did NOT complete (no resume: drop-first, so the re-run starts clean). AFTER: `rake rebuild:census` (taken before the run) writes the per-source counts, file sizes and quarantine baselines to `local/rebuild/` (`Ops::RebuildCensus`, its one writer, never overwriting); `rake rebuild:verify` (`Ops::RebuildVerify`) is the one read-only proof against the newest census captured before the run — run, counts, aggregates, fulltext coverage, stamps, fold storage, sizes, deleted-file readers, integrity, inspect-shaped text — exit 1 on any FAIL. The snapshot's restore is one command too (`rake "db:restore[DIR]"`, `DbSnapshot.restore!`).
 
 ## 9. The MCP read-only surface
 
@@ -3739,11 +3739,13 @@ stays ONE full record of the whole holding — every source row, every
 backup-set path — and the instruments take a `--scope` that narrows
 what they look at (`Reconstruction::Scope`): source slugs, desk names
 (expanded through the registry's axis membership), and the path classes
-`instance` (local/), `vectors`, `crawls`, `manual`, `huge` and `attics`
-— the kind every backup-set entry carries (`BackupSet::Entry#kind`,
+`instance` (local/), `vectors`, `crawls`, `manual`, `huge`, `attics`
+and `notes` (the checkout's working notes, `.docs/`, when present) —
+the kind every backup-set entry carries (`BackupSet::Entry#kind`,
 recorded on each `trees[]` row as `kind` and `source`).
 
-- `reconstruct backupset --scope S` lists that part of the set; with
+- `reconstruct backupset --scope S` lists — and sizes — only that part
+  of the set (the rest stays in the record, unmeasured); with
   `--export DEST` it copies only that part (`Reconstruction::Transfer`),
   digests the copy of that part, and writes the full record beside it:
   every path outside the scope keeps the digest an earlier export to the
@@ -3755,19 +3757,32 @@ recorded on each `trees[]` row as `kind` and `source`).
   compared", never absent. An undigested tree inside the scope fails —
   the record cannot prove it.
 - `reconstruct verify --against MANIFEST --scope S` compares only the
-  scope's sources (by slug, desk, or the class of their carried trees);
-  the library-wide census, the capability homes and the new-source list
+  scope's sources (by slug, desk, or the class of their carried trees),
+  and its presence line counts the scope's live sources; the
+  library-wide census, the capability homes and the new-source list
   belong to the whole holding and are not compared.
+
+The working notes are checked like any carried tree: right after a copy
+they must match the record; notes edited on the receiving box since then
+read MISMATCH (the notes moved — a scope without `notes` leaves them out).
 
 A correct partial copy therefore reads correct, and a missing, short or
 changed file inside the scope still fails, with the file and byte delta
 stated.
 
 **The whole library, and what the operator sees.** `reconstruct
-backupset --whole` puts every wired source's tree in the set whatever
-its last sync measured (`BackupSet`'s `whole:`), so each attic travels
+backupset --whole` puts every registered tree in `canonical/` in the set
+— wired sources whatever their last sync measured, unwired ones and the
+modules (sister repositories) too (`BackupSet`'s `whole:`) — beside the
+instance, the vectors and the working notes, so each attic travels
 inside its tree, no attic-only entry remains and nothing is re-fetched
-on the receiver; its restore is one rsync back, and the card says so. An
+on the receiver. The export's record says `whole: true` (`false` for the
+combined set), names the size of this box's databases (`db: {bytes}` —
+the catalog and fulltext family `RebuildPreflight` would drop), and
+carries the licence grant row (`grants.yml`) and provenance row
+(`grants-provenance.yml`) of every carried source recorded as granted.
+Its restore is the one whole receive below, and the card and the
+closing line say so. An
 export judges its destination FIRST (`Reconstruction::Destination`),
 before the set is sized: a directory or creatable, its volume mounted
 when the path lies under `/Volumes` (the refusal lists the mounted
@@ -3787,6 +3802,32 @@ per path, each tree sized once) names the path it is on. With
 `--export` the card is one line per path class; the full list stays the
 card on its own.
 
+**Receiving the whole library is one command.** `reconstruct receive
+DEST` with no scope, in a fresh clone, takes a whole copy: (1) the
+drive's copy against its record, every tree; (2) every tree copied into
+the checkout by `rsync -a` (never `--delete`; attics inside their
+trees), then the record itself beside `db/` — where `reconstruct verify
+--against reconstruction-manifest.yml` and the rebuild's disk estimate
+read it; (3) the checkout against the same record; then it PRINTS, never
+runs, what remains: `bundle exec rake tools:embed tools:hooks`, the
+rebuild, and `reconstruct verify --against reconstruction-manifest.yml
+--strict`. Before anything copies it refuses, one line each, a record
+that is not a whole copy's (a record predating the `whole` key counts
+when it carries the instance and no attic-only entry), a checkout that
+already holds a library (`db/catalog.sqlite3`) or an instance of its own
+(files under `local/` the drive does not carry — the instance is
+restored, never merged), and a volume without room for what the copy
+still lacks plus the rebuild after it
+(`RebuildPreflight.fresh_estimate` × the 1.25 headroom). Interrupted, the
+same command continues: rsync copies only what is missing.
+
+A box with no database replaces nothing, so the rebuild preflight's
+"what it replaces" would be zero; it prices the build by
+`RebuildPreflight.fresh_estimate` instead — the record's `db` figure,
+else the canonical trees the record lists, else `canonical/` here, each
+of the last two × `CANONICAL_RATIO` (1.5; measured 1.44 on the
+reference box) — and says which.
+
 **Receiving a scoped copy is one command.** `reconstruct receive DEST
 --scope S` (`Reconstruction::Receive`) runs the receiving box's whole
 half in order and stops at the first failure: (1) the drive's copy
@@ -3795,8 +3836,11 @@ against its own record for the scope (the scoped check over DEST);
 scope (`canonical/<slug>`, or its `.attic/`) and, beside each crawl
 tree, the approvals and run cards the export carried for it
 (`Carry.state_files` read over `DEST/local`); (3) the checkout against
-the same record; (4) the positions card against the record; (5) the
-received sources enabled through `nabu enable`'s own gateway; (6) each
+the same record; (4) the positions card against the record; (5) each
+received source's licence grant the record carries, written through the
+grants gateway (`GrantGate#carry!`: the row as the sending box recorded
+it, its provenance row appended to the instance's provenance file), then
+the received sources enabled through `nabu enable`'s own gateway; (6) each
 received source's next command (`runs start load SLUG`, and `runs start
 crawl SLUG` where the record carries a crawl position) — it starts
 nothing. Files travel by `rsync -a` through `Nabu::Shell.run`, the
@@ -3809,9 +3853,9 @@ refuses a crawl running here, a crawl tree here newer than the drive's
 recorded position, a position this box has already seen past the
 drive's (`positions --forget SLUG` is the deliberate step back), an
 attic whose source has no tree here yet (a first fetch wants an empty
-directory), and a scope taking the instance or the vectors — those are
-restored by the combined path, never merged into a running box's own
-`local/`. `--dry-run` checks the drive, lists the files new or changed
+directory), and a scope taking the instance, the vectors or the notes —
+those come with the whole receive, never merged into a running box's
+own. `--dry-run` checks the drive, lists the files new or changed
 per path, states any refusal and writes nothing; `--root DIR` receives
 into another tree's `canonical/` and `local/` (a one-box drill).
 
