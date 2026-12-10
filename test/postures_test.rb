@@ -587,7 +587,7 @@ class PosturesTest < Minitest::Test
                  "written Danish norm declared coarse, nationality a facet): 243→244; ibsen-skrifter " \
                  "ADDED — PENDING bare da-no (Henrik Ibsens skrifter, the edition's own tag for " \
                  "Dano-Norwegian; no Dano-Norwegian node exists in nabu-lects — the candidate is a " \
-                 "da/no variety with the da-no codemap row): 244→245; bokselskap ADDED — " \
+                 "nb:dano stage with the da-no codemap row): 244→245; bokselskap ADDED — " \
                  "pending (nor on every edition; the nb/nn standards and a per-edition language-form " \
                  "claim are the candidates — nothing upstream names one): 245→246"
     # The epigraphic-belt registry package (merged + canonical-synced
@@ -760,7 +760,7 @@ class PosturesTest < Minitest::Test
     # memo joins identity (bare da, the MeMo novels 1870–1899): 172→173.
     # farpahc leaves pending for identity — the registry gained the Faroese
     # anchor fao: pending 1→0, identity 173→174.
-    # ibsen-skrifter joins pending on a da/no (Dano-Norwegian) variety mint —
+    # ibsen-skrifter joins pending on an nb:dano (Dano-Norwegian) stage mint —
     # the documents carry the edition's bare da-no: pending 0→1.
     # bokselskap joins pending on the nb/nn mint and a per-edition
     # language-form claim (nor → no on every edition): pending 1→2.

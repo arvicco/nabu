@@ -5,7 +5,7 @@ ibsen-skrifter:   # 02-sources row 488
   # the Germanic desk's Norwegian line, beside Kierkegaard and the Danish
   # Golden Age on the Danish one.
   axes: [germanic]
-  wired: false   # awaiting the first real sync
+  wired: true
   sync_policy: manual   # a manual drop of the edition's main-text archive (Corpus.zip)
   # Henrik Ibsens skrifter (Centre for Ibsen Studies, University of Oslo):
   # Ibsen's plays (38 files: every play, early versions as their own
