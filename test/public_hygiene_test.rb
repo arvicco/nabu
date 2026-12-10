@@ -134,6 +134,27 @@ class PublicHygieneTest < Minitest::Test
 
   ROOT = File.expand_path("..", __dir__)
 
+  # Every file tracked at the repository root, by name. The root is the
+  # first thing a visitor reads, and a scratch file saved there rides
+  # `git add -A` into the public tree unnoticed (a saved third-party web
+  # page did, 2026-11). A new root file is a deliberate act: add its name
+  # here in the same change.
+  ROOT_FILES = %w[
+    .dockerignore .gitignore .mcp.json .rubocop.yml AGENTS.md CITATION.cff
+    CLAUDE.md CONTRIBUTING.md Dockerfile Gemfile Gemfile.lock LICENSE
+    README.md Rakefile SECURITY.md glama.json llms-install.md render.yaml
+    server.json
+  ].freeze
+
+  def test_the_repository_root_carries_only_its_named_files
+    at_root = tracked_files.reject { |rel| rel.include?("/") }
+
+    assert_empty at_root - ROOT_FILES,
+                 "a file is tracked at the repository root that is not named in ROOT_FILES " \
+                 "(a scratch file? move it, or name it there deliberately)"
+    assert_empty ROOT_FILES - at_root, "ROOT_FILES names a file that is no longer tracked"
+  end
+
   def test_tracked_files_carry_no_internal_workflow_markers
     offenders = []
     tracked_files.each do |rel|
