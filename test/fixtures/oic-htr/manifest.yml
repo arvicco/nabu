@@ -1,0 +1,28 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file is a trim of a file at tag v0.1 (commit 2874bf0) of
+# github.com/NKCZ/oicen-corpus-parchment-1150-1450 → fetched for URL
+# liveness only; the parquet LFS pointer is git's own blob, not a raw GET.
+source: oic-htr
+adapter_test:
+retrieved: '2026-12-11'
+files:
+- path: TextLinesData/textlines.csv
+  url: https://media.githubusercontent.com/media/NKCZ/oicen-corpus-parchment-1150-1450/2874bf08a7d2ebd0f661556c5321203847864155/TextLinesData/textlines.csv
+  whole: false
+  trim: the header + the rows of five manuscripts (some pages/lines only), byte-verbatim, upstream order (README.md)
+- path: catalog/manuscripts_before_1450.csv
+  url: https://raw.githubusercontent.com/NKCZ/oicen-corpus-parchment-1150-1450/2874bf08a7d2ebd0f661556c5321203847864155/manuscripts_before_1450.csv
+  whole: false
+  trim: the header + nine rows, byte-verbatim; landed under catalog/ as the adapter's fetch does (README.md)
+- path: TextLinesData/textlines.parquet
+  whole: true
+  trim: none
+  refetchable: false
+  reason: the Git LFS pointer blob of TextLinesData/textlines.parquet at the tag (read via the GitHub contents
+    API) — a rejected-grain specimen; a raw GET returns the 111,926,849-byte payload instead
+- path: Handrit/AM 325 XI 2 o 4to/oicen_catmus/AM04-0325-XI-2-o-0001r.xml
+  url: https://raw.githubusercontent.com/NKCZ/oicen-corpus-parchment-1150-1450/2874bf08a7d2ebd0f661556c5321203847864155/Handrit/AM%20325%20XI%202%20o%204to/oicen_catmus/AM04-0325-XI-2-o-0001r.xml
+  whole: false
+  trim: the first TextRegion's first TextLine with its first three Words, re-serialized (README.md) — a rejected-grain specimen

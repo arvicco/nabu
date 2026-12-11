@@ -1,0 +1,25 @@
+oic-htr:   # 02-sources row 503
+  adapter: Nabu::Adapters::OicHtr
+  adopted: "2026-12-11"
+  # germanic: the manuscript layer of Old Icelandic/Norse — 373 parchment
+  # codices and fragments 1150–1450 beside menota's diplomatic editions and
+  # saga-corpus's normalized texts.
+  axes: [germanic]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: frozen   # pinned to tag v0.1 (commit 2874bf0); a new release = an owner re-pin
+  # OICEN corpus (N. K. Czindrity, github.com/NKCZ/oicen-corpus-parchment-
+  # 1150-1450, release v0.1 2026-12-06, also deposited as
+  # doi:10.5281/zenodo.24891727) — every AM / GKS / Holm perg parchment
+  # manuscript whose ONP dating midpoint falls in 1150–1449, transcribed
+  # by OICEN-HTR v1.0 with NO post-correction (text_nature machine-htr on
+  # every document). Manuscripts with a Menota, EAE or EMROON edition are
+  # left out upstream, with exceptions. Fetched from the author's GitHub
+  # release (Zenodo is not contacted): the line table TextLinesData/
+  # textlines.csv (297 MB, the LFS payload) and manuscripts_before_1450.csv
+  # (the ONP/Handrit join), both sha256-pinned to the tag; the ~2.6 GB of
+  # PAGE XML (the same text with glyph coordinates) is never fetched.
+  # Document = manuscript folder (shelfmark), passage = page.
+  # LICENSE: CC BY-SA 4.0 — the README's "License" section: "The license
+  # of the corpus is CC BY-SA 4.0" (read 2026-12-11) → attribution; the
+  # medieval texts themselves are public domain.
+  license_watch: https://github.com/NKCZ/oicen-corpus-parchment-1150-1450

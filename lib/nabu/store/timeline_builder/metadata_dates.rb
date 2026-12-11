@@ -399,6 +399,11 @@ module Nabu
           #                           country + the WGS84 pair place it; its findDate is the
           #                           DISCOVERY date (survey year), never a dating claim
           "ogham" => :century_prose,
+          "oic-htr" => :structured, # the manuscript's ONP dating: the envelope of every year
+          #                           its joined ONP rows name (later hands included), raw =
+          #                           the dating strings; unjoined folders take the corpus's
+          #                           own 1150–1449 window (date_basis corpus_scope); no place
+          #                           of writing in the asset (repository = present location)
           "okhc" => :year_key,
           "openmgh" => :printed_year_text,
           "otdo" => :date_text_prose, # the header's free-prose Date ("ca. 797, end of the reign of

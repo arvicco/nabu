@@ -26,7 +26,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 65 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 66 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 10 December 2026)</span> |
 |---|---|---|---|---|
@@ -65,6 +65,7 @@ A source wears every desk it serves — these 65 answer this desk. Holdings are 
 | `menotec` | texts | nc | wired · manual | 7 docs / 20,308 passages |
 | `nb-no` | texts | open | wired · manual | 9 docs / 3,940 passages |
 | `nysvenska` | texts | attribution | wired · manual | 59 docs / 222,049 passages |
+| `oic-htr` | texts | attribution | not yet wired | nothing held yet |
 | `pceec2` | treebank | nc | wired · manual | 4,969 docs / 105,382 passages |
 | `pcmep` | treebank | research_private | wired · manual | 57 docs / 21,693 passages |
 | `perseus-anglit` | texts | attribution | wired · manual | 2 docs / 86 passages |
