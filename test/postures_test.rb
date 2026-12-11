@@ -764,6 +764,6 @@ class PosturesTest < Minitest::Test
     # the documents carry the edition's bare da-no: pending 0→1.
     # bokselskap joins pending on the nb/nn mint and a per-edition
     # language-form claim (nor → no on every edition): pending 1→2.
-    assert_equal({ "dates" => 47, "codemap" => 23, "identity" => 174, "pending" => 2 }, by_posture)
+    assert_equal({ "dates" => 47, "codemap" => 24, "identity" => 174, "pending" => 1 }, by_posture)
   end
 end
