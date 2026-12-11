@@ -1,0 +1,17 @@
+sources:
+  ambuda:   # 02-sources row 496
+    # kind machine-postured — kind_map.yml metadata collection (Ambuda's own
+    # shelf slugs from metadata.json).
+    lect: {posture: identity, note: "san~deva on every document: nothing in the export names a
+        language stage (no period, school or register field; the shelves name genres — Upaniṣad,
+        stotra, kāvya — not stages), so the bare code stands, deliberately coarse. The Prakrit
+        speeches of Bhāsa's plays are pra passages (the chāyā choice's own xml:lang), bare: the
+        export does not say which Prakrit"}
+    dating: {posture: undatable, note: "the catalogue and headers carry no composition date; the
+        source records' publication years (1910, 1938, 1948, 1961 …) are print years and stay
+        inside the edition string, never a timeline claim; authors ride as names only"}
+    places: {posture: unplaced, note: "no origin place in the asset; the publisher places of the
+        print editions (Madras, Adyar) are printing places inside the edition string — most read
+        'TODO: publisher location' upstream"}
+    script: {posture: qualified, note: "Devanāgarī throughout (san-Deva); the GRETIL-converted
+        files were transliterated to Devanāgarī by Ambuda with GRETIL's word splits kept"}

@@ -3747,7 +3747,56 @@ sources:
       "Sanskrit -- later works -- 20th century": "a period shelf (when written), not a genre claim"
       "Tibetan -- Translation": "a language shelf (the Tibetan rendering of a Buddhist work), not a genre claim"
       "Tibetan": "a language shelf, not a genre claim"
-  ecco-tcp:           # 3,101 docs; the header's Gale subject module, <IDNO TYPE="ContentSet">
+  ambuda:            # census: 344 catalogue entries, 2026-12-11 — metadata.json's collections
+    metadata: collection   # (Ambuda's shelf slugs, the text's own shelf, 49 texts on two);
+    #                   folded as the gretil ladder folds the same shelves. Counts = texts
+    #                   in the 2026-05-12 build; 0 = a shelf Ambuda lists, empty today.
+    map:
+      # -- Upaniṣads: śruti (the gretil "Veda -- Upaniṣad" fold)
+      "mukhyopanishadah": scripture              # 1 — the principal Upaniṣads
+      "muktikopanishadah": scripture             # 13 — the Muktikā canon's 108
+      "anya-upanishadah": scripture              # 66 — the other (minor, sectarian) Upaniṣads
+      # -- stotras: hymns to a deity, by the deity Ambuda shelves them under
+      "stotrani": hymn-prayer/hymn               # 71
+      "devistotrani": hymn-prayer/hymn           # 38
+      "shivastotrani": hymn-prayer/hymn          # 69
+      "vishnustotrani": hymn-prayer/hymn         # 19
+      "krshnastotrani": hymn-prayer/hymn         # 6
+      "ramastotrani": hymn-prayer/hymn           # 13
+      "venkateshastotrani": hymn-prayer/hymn     # 5
+      "ganeshastotrani": hymn-prayer/hymn        # 11
+      "subrahmanyastotrani": hymn-prayer/hymn    # 7
+      "suryastotrani": hymn-prayer/hymn          # 2
+      "sarasvatistotrani": hymn-prayer/hymn      # 1
+      # -- Vedānta: the darśana's manuals (the gretil "Philosophy -- Vedānta" fold)
+      "vedanta": literary/wisdom                 # 1
+      "advaitavedanta": literary/wisdom          # 0
+      "prakaranagranthah": literary/wisdom       # 28 — the Advaita prakaraṇa manuals
+      "dvaitavedanta": literary/wisdom           # 1
+      "vishishtadvaitavedanta": literary/wisdom  # 1
+      # -- kāvya and the epics
+      "kavyani": literary                        # 11 — kāvya not further shelved
+      "shravyakavyani": literary/poetry          # 12 — kāvya to be heard: poetry
+      "mahakavyani": literary/poetry             # 4 — the court epics (gretil "Poetry -- Kāvya")
+      "drshyakavyani": literary/drama            # 6 — kāvya to be seen: the plays (Bhāsa)
+      "itihasau": literary/narrative/epic        # 2 — the Mahābhārata and the Rāmāyaṇa
+      # -- śāstra (the gretil Śāstra folds)
+      "nitishastrani": literary/wisdom/proverbs  # 2 — the nīti (gnomic) collections
+      "dharmashastrani": legal/law               # 0
+      "arthashastrani": scholarly                # 0
+      "kamashastrani": scholarly                 # 0
+      # -- the vedāṅgas (the gretil Vedāṅga folds)
+      "kalpa": ritual                            # 0
+      "vyakaranam": lexical/grammar              # 0
+      "shiksha": lexical/grammar                 # 0 — phonetics (the prātiśākhya fold)
+      "niruktam": lexical/glossary               # 0 — etymological glossing
+      "chandas": scholarly                       # 0 — metrics (the gretil Chandas fold)
+      "jyotisham": [scholarly/astronomy, divination/astrology]  # 0 — the gretil jyotiṣa split
+    deliberate:
+      "upanishadah": "a parent shelf, never a text's own (0 texts)"
+      "shastrani": "a parent shelf, never a text's own (0 texts)"
+      "vedangani": "a parent shelf, never a text's own (0 texts)"
+  ecco-tcp:          # 3,101 docs; the header's Gale subject module, <IDNO TYPE="ContentSet">
     #                   (metadata content_set, on every file — census 2026-11-03 over both zips).
     # A module is the subject SHELF the Gale ECCO edition filed the source book on, so
     # only the modules that ARE one house class fold; the shelves spanning several

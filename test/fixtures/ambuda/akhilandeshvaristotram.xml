@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title type="main">अखिलाण्डेश्वरीस्तोत्रम्</title>
+        <title type="sub">A machine-readable edition</title>
+        <principal>Arun Prasad</principal>
+        <respStmt>
+          <persName>Arun Prasad</persName>
+          <resp>Creation of machine-readable version.</resp>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <authority>Ambuda (https://ambuda.org)</authority>
+        <availability>
+          <p>Distributed by Ambuda under a Creative Commons CC0 1.0 Universal Licence (public domain)</p>
+        </availability>
+        <date>2026-04-07</date>
+      </publicationStmt>
+      <notesStmt>
+        <note>This text has been created by direct export from Ambuda's proofing environment.</note>
+      </notesStmt>
+      <sourceDesc>
+        <bibl>
+          <title>स्तोत्रार्णवः</title>
+          <editor>
+            <name>V. Chandrasekaran, M.A., L.T.</name>
+          </editor>
+          <publisher>Government Oriental Manuscripts Library</publisher>
+          <pubPlace>Madras</pubPlace>
+          <date>1961</date>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p>Ambuda is an online library of Sanskrit literature.</p>
+      </projectDesc>
+      <editorialDesc>
+        <normalization>
+          <p>Normalization of whitespace around dandas and other punctuation marks.</p>
+        </normalization>
+      </editorialDesc>
+    </encodingDesc>
+    <revisionDesc/>
+  </teiHeader>
+  <text xml:id="akhilandeshvaristotram" xml:lang="sa">
+    <body>
+      <title n="title">१. ॥ अथ अखिलाण्डेश्वरीस्तोत्रम् ॥</title>
+      <lg n="1">
+        <l>ओङ्कारार्णवमध्यगे त्रिपथगे ओङ्कारवीजात्मिके</l>
+        <l>ओङ्कारेण सुखप्रदे शुभकरे ओङ्कारबिन्दुप्रिये ।</l>
+        <l>ओङ्कारे जगदम्बिके शशिकले ओङ्कारपीठस्थिते</l>
+        <l>दासोऽहं तव पादपद्मयुगलं वन्देऽखिलाण्डेश्वरि ॥ १ ॥</l>
+      </lg>
+      <lg n="2">
+        <l>ह्रीङ्कारार्णववर्णमध्यनिलये ह्रीङ्कारवर्णात्मके</l>
+        <l>ह्रीङ्काराब्धिसुचारुचान्द्रकधरे ह्रीङ्कारनादप्रिये ।</l>
+        <l>ह्रीङ्कारे त्रिपुरेश्वरी सुचरिते ह्रीङ्कारपीठस्थिते</l>
+        <l>दासोऽहं तव पादपद्मयुगलं वन्देऽखिलाण्डेश्वरि ॥ २ ॥</l>
+      </lg>
+      <lg n="3">
+        <l>श्रीचक्राङ्कितभूषणोज्ज्वलमुखे श्रीराजराजेश्वरि</l>
+        <l>श्रीकण्ठार्धशरीरभागनिलये श्रीजम्बुनाथप्रिये ।</l>
+        <l>श्रीकान्तस्य सहोदरे सुमनसे श्रीबिन्दुपीठप्रिये</l>
+        <l>दासोऽहं तव पादपद्मयुगलं वन्देऽखिलाण्डेश्वरि ॥ ३ ॥</l>
+      </lg>
+      <lg n="4">
+        <l>कस्तूरीतिलकोज्ज्वले कलिहरे क्लीङ्कारबीजात्मिके</l>
+        <l>कल्याणी जगदीश्वरी भगवती कादम्बवासप्रिये ।</l>
+        <l>कामाक्षी सकलेश्वरी शुभकरे कीङ्कारपीठस्थिते</l>
+        <l>दासोऽहं तव पादपद्मयुगलं वन्देऽखिलाण्डेश्वरि ॥ ४ ॥</l>
+      </lg>
+      <lg n="5">
+        <l>नादे नारदतुम्बुरादिविनुते नारायणी मङ्गले</l>
+        <l>नानालङ्कृतहारनूपुरधरे नासामणीभासुरे ।</l>
+        <l>नानाभक्तसुपूज्यपादकमले नागारिमध्यस्थले</l>
+        <l>दासोऽहं तव पादपद्मयुगलं वन्देऽखिलाण्डेश्वरि ॥ ५ ॥</l>
+      </lg>
+      <lg n="6">
+        <l>श्यामाङ्गी शरदिन्दुकोटिवदने सिद्धान्तमार्गप्रिये</l>
+        <l>शान्ते शारदविग्रहे शुभकरे शास्त्रादिषड्दर्शने ।</l>
+        <l>शर्वाणी परमात्मिके परशिवे प्रत्यक्षसिद्धिप्रदे</l>
+        <l>दासोऽहं तव पादपद्मयुगलं वन्देऽखिलाण्डेश्वरि ॥ ६ ॥</l>
+      </lg>
+      <lg n="7">
+        <l>माङ्गल्ये मधुरप्रिये मधुमती माङ्गल्यसूत्रोज्ज्वले</l>
+        <l>माहात्म्यश्रवणे सुते सुतमयी माहेश्वरी चिन्मयि ।</l>
+        <l>मान्धा<subst>
+            <del>(ता)</del>
+            <add>[तृ]</add>
+          </subst>प्रमुखादिपूजितपदे मन्त्रा<subst>
+            <del>(र्ध)</del>
+            <add>[र्थ]</add>
+          </subst>सिद्धिप्रदे</l>
+        <l>दासोऽहं तव पादपद्मयुगलं वन्देऽखिलाण्डेश्वरि ॥ ७ ॥</l>
+      </lg>
+      <lg n="8">
+        <l>तत्त्वे तत्त्वमयी परात्परमयि ज्योतिर्मयी चिन्मयि</l>
+        <l>नादे नादमयी सदाशिवमयी तत्त्वार्थसारा<subst>
+            <del>मयि</del>
+            <add>[त्मिके]</add>
+          </subst>।</l>
+        <l>शब्दब्रह्ममयी चराचरमयी वेदान्तरूपात्मिके</l>
+        <l>दासोऽहं तव पादपद्मयुगलं वन्देऽखिलाण्डेश्वरि ॥ ८ ॥</l>
+      </lg>
+      <lg n="9">
+        <l>कदम्बवृक्षमूले त्वं वासिनि शुभधारिणि ।</l>
+        <l>धराधरसुते देवि मङ्गलं कुरु शङ्करि ॥ ९ ॥</l>
+      </lg>
+      <lg n="10">
+        <l>ध्यात्वा त्वां देवि दशकं ये पठन्ति भृगोर्दिने ।</l>
+        <l>तेषां च धनमायुष्यमारोग्यं पुत्रसंपदः ॥ १० ॥</l>
+      </lg>
+      <trailer n="trailer">॥ इति श्री अखिलाण्डेश्वरीस्तोत्रं सम्पूर्णम् ॥</trailer>
+    </body>
+  </text>
+</TEI>
