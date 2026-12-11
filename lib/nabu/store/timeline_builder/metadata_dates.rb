@@ -99,6 +99,8 @@ module Nabu
           #                                    are medieval; the imprint rides "imprint" — no place)
           "aozora" => :structured, # the index's 初出 first publication (class composition),
           #                          else the 底本 first-edition year (class edition)
+          "arak29-bible" => :structured, # the edition year the index heading states (1895, class
+          #                                edition); the imprint place rides raw as pub_place
           "archiv-slav-phil" => :structured, # each volume's title-page year
           "armepic" => :structured, # each inscription's origDate (when-custom one-year envelope,
           #                           or the notBefore/notAfter-custom century); place = the

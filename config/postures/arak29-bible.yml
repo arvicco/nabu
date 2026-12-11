@@ -1,0 +1,17 @@
+sources:
+  arak29-bible:   # 02-sources row 490
+    # kind machine-postured — kind_map.yml source_kind scripture (the
+    # whole-source Bible precedent: elizabeth-bible, vulgate, eng-web).
+    lect: {posture: identity, note: "xcl on every passage — the bare code IS the claim: the Classical
+        Armenian (grabar) Bible translation, the registry's own founding text for xcl; the 1895 print
+        carries no Middle or Modern Armenian, and the edition year is the print's, never a reason to
+        stage the language later"}
+    dating: {posture: dated, note: "the edition year the index heading states ('Classical Armenian
+        Bible [1895 Constantinople]', each chapter page '[(1895)]') → 1895, class edition on the
+        :structured lane (the elizabeth-bible precedent); the translation's own 5th-century date is
+        the registry's xcl band, not an upstream claim"}
+    places: {posture: unplaced, note: "the heading's imprint place (Constantinople) rides raw as
+        pub_place — the printing place, not a text place; nothing else names one"}
+    script: {posture: implied, note: "Armenian script throughout (xcl ⇒ Armn; metadata script Armn),
+        the print's classical orthography verbatim; the ASCII grave accents the site types for the comma-like
+        բութ kept as served, never mapped to U+055D"}

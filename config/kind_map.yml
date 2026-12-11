@@ -2350,6 +2350,8 @@ sources:
     source_kind: scripture   # P154: the eBible Pacific Bibles — every document a Bible book
   elizabeth-bible:
     source_kind: scripture   # P152: the Elizabeth Bible, the whole source is the Bible
+  arak29-bible:
+    source_kind: scripture   # the Classical Armenian Bible: every document a Bible book
   sblgnt:
     source_kind: scripture
   macula-greek:

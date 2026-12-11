@@ -229,6 +229,11 @@ class DerivabilityWritersTest < Minitest::Test
   # and the record pages under inscriptions/<ksm_idx>.html.gz (gzipped,
   # tmp+rename); its .nrich-geumseokmun-crawl.json ledger is written by the
   # paced-crawl engine — the same crawl law kind.
+  # The arak29-bible adapter writes canonical/arak29-bible/ inside
+  # Adapter#fetch: the book index under book/index.html (written only after
+  # its truncation defense) and the chapter and note pages under
+  # book/<page>.htm (tmp+rename); its .arak29-bible-crawl.json ledger is
+  # written by the paced-crawl engine — the same crawl law kind.
   # The e-rara adapter writes canonical/e-rara/ inside Adapter#fetch: the
   # dropped title list (moved in by ManualDrop with its .manual-fetch.json
   # pin), each work's METS under works/<otid>.xml and each title's MODS
@@ -468,7 +473,8 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/mnc_wikisource.rb nabu/adapters/shiratori_shm.rb nabu/adapters/nb_no.rb
     nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
-    nabu/adapters/bokselskap.rb nabu/adapters/comma.rb nabu/adapters/nrich_geumseokmun.rb
+    nabu/adapters/arak29_bible.rb nabu/adapters/bokselskap.rb nabu/adapters/comma.rb
+    nabu/adapters/nrich_geumseokmun.rb
     nabu/adapters/e_rara.rb nabu/adapters/rea.rb
     nabu/language_shelf.rb nabu/lemma_shelf.rb nabu/date_shelf.rb nabu/meter_shelf.rb
     nabu/library_shelf.rb nabu/note_shelf.rb
