@@ -1,0 +1,20 @@
+sources:
+  dsbc:   # 02-sources row 493
+    lect: {posture: pending, note: "candidate: a Buddhist Hybrid Sanskrit node under san (Edgerton's
+        BHS — the mixed Sanskrit of the Mahāyāna sūtras, avadānas and the Mahāvastu, c. 1st c. BCE
+        onward; no ISO 639-3 code) plus a per-text language-form claim to assign it: nothing
+        upstream names one (no header field, no lang attribute, no catalogue column), so the
+        candidates are a reviewed per-text table drawn from the sūtra/avadāna/vinaya titles. Until
+        then san-Latn on every text, deliberately coarse — the śāstras, stotras and tantras are
+        classical Sanskrit, the sūtras largely BHS, and the bare code claims neither"}
+    dating: {posture: undatable, note: "no header field or catalogue column carries a composition
+        date; the publicationStmt date 2008 is the digitization's, never a timeline claim. Author
+        attributions (24 texts) ride as metadata author, undated"}
+    places: {posture: unplaced, note: "no header field or catalogue column names a place; the
+        printed editions' imprints are not carried by the TEI conversion"}
+    script: {posture: qualified, note: "romanized throughout (every file: 'Text Version:
+        Romanized'); the language tag san-Latn states the script. The editions' own ṃ/ṁ
+        spellings stay verbatim"}
+    kind: {posture: unclassified, note: "no genre field in the header or the catalogue; the DSBC
+        website's own section labels are not part of the bulk route. The titles' -sūtra / -stotra /
+        -ṭīkā endings are not mined as a genre claim"}
