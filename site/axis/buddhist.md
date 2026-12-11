@@ -13,30 +13,32 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these sixteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 10 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 11 December 2026)</span> |
 |---|---|---|---|---|
 | `bdrc-transcriptions` | texts | open | wired · manual | 1,160 docs / 99,571 passages |
 | `cbeta` | texts | nc | wired · manual | 4,323 docs / 10,867,827 passages |
 | `derge-kangyur` | texts | open | wired · manual | 1,198 docs / 458,972 passages |
 | `derge-tengyur` | texts | open | wired · manual | 3,362 docs / 890,184 passages |
 | `dpd` | dictionary | nc | wired · manual | 89,763 entries |
+| `dsbc` | texts | nc | wired · manual | 427 docs / 162,308 passages |
 | `e84000` | texts | nc | wired · manual | 388 docs / 124,223 passages / 56,794 entries |
 | `gretil` | texts | nc | wired · manual | 784 docs / 714,263 passages |
 | `lotsawa-house` | texts | nc | wired · manual | 6,388 docs / 413,067 passages |
 | `mvp` | dictionary | open | wired · manual | 9,379 entries |
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
 | `ptg` | dictionary | attribution | wired · manual | 4,276 entries |
+| `rkts-kanjur` | texts | attribution | wired · manual | 1,914 docs / 1,182,652 passages |
 | `sarit` | texts | attribution | wired · manual | 83 docs / 346,313 passages |
 | `suttacentral` | texts | open | wired · auto | 12,399 docs / 699,639 passages |
 | `tipitaka-lk` | texts | research_private | wired · auto | 563 docs / 456,965 passages |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 10 December 2026)</span>: `pli` 97,454 · `xct` 64,867 · `san` 10,449 · `eng` 7,152 · `lzh` 5,602 · `cmg` 1,069 · `mnc` 1,068 · `san-Latn` 822 · `en` 389 · `cmn` 279 … and 8 more (`nabu axis buddhist` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 11 December 2026)</span>: `pli` 97,454 · `xct` 66,781 · `san` 10,449 · `eng` 7,152 · `lzh` 5,602 · `san-Latn` 1,249 · `cmg` 1,069 · `mnc` 1,068 · `en` 389 · `cmn` 279 … and 8 more (`nabu axis buddhist` lists all).
 
-**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 10 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
+**Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 11 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
 
 ## The desk's instruments
 

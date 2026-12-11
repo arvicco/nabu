@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: epigraphy
   origin: hand-tuned
-  sources: "aio armepic ashli ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc edb edcs edh edr elephantine extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos lexlep lexlep-words memis nabu-places obi-burmese ociana ogham open-etruscan papyri-ddbdp paramara pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep"
+  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc edb edcs edh edr elephantine extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos lexlep lexlep-words memis nabu-places obi-burmese ociana ogham open-etruscan papyri-ddbdp paramara pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep"
 ---
 
 # The Papyrologist-Epigraphist — the `epigraphy` desk
@@ -26,6 +26,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `aio` | AIO — Attic Inscriptions Online (British School at Athens) | attribution |
 | `armepic` | ArmEpiC — Armenian Epigraphic Corpus, ArtsakhEpiC (EPFL DHLAB) | nc |
 | `ashli` | AshLI — Ashmolean Latin Inscriptions (Alison E. Cooley, University of Warwick) | attribution |
+| `calfa-inscriptions` | Corpus Inscriptionum Armenicarum Electronicum — the Divan hay vimagrutʻyan, vols I–X (Calfa) | attribution |
 | `ceipom` | CEIPoM — Corpus of the Epigraphy of the Italian Peninsula in the 1st Millennium BCE (Pitts, KU Leuven; Zenodo v1.3) | attribution |
 | `ceipp-rongorongo` | CEIPP rongorongo corpus — the Barthel-code transliteration of the Easter Island inscriptions (kohaumotu.org) | nc |
 | `damos` | DĀMOS — Database of Mycenaean at Oslo (the Linear B corpus) | nc |

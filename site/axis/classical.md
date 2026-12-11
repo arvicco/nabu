@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these 41 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 10 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 11 December 2026)</span> |
 |---|---|---|---|---|
 | `aio` | inscriptions | attribution | wired · manual | 4,002 docs / 67,429 passages |
 | `analecta-hymnica` | texts | open | wired · manual | 55 docs / 17,211 passages |
@@ -23,7 +23,7 @@ A source wears every desk it serves — these 41 answer this desk. Holdings are 
 | `cgpg` | texts | attribution | wired · manual | 232 docs / 18,701 passages |
 | `cllg-freed` | texts | attribution | wired · manual | 6,290 docs / 1,258,099 passages |
 | `cllg-sc` | texts | attribution | wired · manual | 366 docs / 94,713 passages |
-| `comma` | texts | attribution | not yet wired | not synced yet |
+| `comma` | texts | attribution | wired · manual | 200 docs / 97,216 passages |
 | `corpus-corporum` | texts | nc | wired · manual | 5,263 docs / 902,214 passages |
 | `croala` | texts | attribution | wired · manual | 571 docs / 309,223 passages |
 | `damos` | texts | nc | wired · manual | 5,890 docs / 14,421 passages |
@@ -59,9 +59,9 @@ A source wears every desk it serves — these 41 answer this desk. Holdings are 
 | `vulgate` | texts | open | wired · manual | 73 docs / 35,809 passages |
 | `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 10 December 2026)</span>: `grc` 150,489 · `lat` 96,535 · `eng` 20,287 · `gmy` 5,890 · `fra` 4,648 · `deu` 2,953 · `ita` 1,920 · `lab` 787 · `spa` 701 · `grc-Latn` 510 … and 32 more (`nabu axis classical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 11 December 2026)</span>: `grc` 150,489 · `lat` 96,665 · `eng` 20,287 · `gmy` 5,890 · `fra` 4,648 · `deu` 2,953 · `ita` 1,920 · `lab` 787 · `spa` 701 · `grc-Latn` 510 … and 34 more (`nabu axis classical` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 10 December 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `egy` 3 … and 22 more (`nabu axis classical` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 11 December 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `egy` 3 … and 20 more (`nabu axis classical` lists all).
 
 ## The desk's instruments
 

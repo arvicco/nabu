@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: indic
   origin: hand-tuned
-  sources: "dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd gretil gretil-legacy gu-wikisource kannada-texts madurai mahan-kosh mw nabu-data osbct paramara prakrit-texts sarit shabados siddham sii-clean suttacentral tamilex te-wikisource tipitaka-lk ud vedaweb wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pra wiktionary-si wiktionary-ta wiktionary-te"
+  sources: "ambuda dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gretil gretil-legacy gu-wikisource kannada-texts madurai mahan-kosh mw nabu-data osbct paramara prakrit-texts sarit shabados siddham sii-clean suttacentral tamilex te-wikisource tipitaka-lk ud vedaweb wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pra wiktionary-si wiktionary-ta wiktionary-te"
 ---
 
 # The Indologist — the `indic` desk
@@ -23,12 +23,14 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `ambuda` | Ambuda — the online Sanskrit library (TEI export) | attribution |
 | `dacon` | DACON — Diachronic Annotated Corpus of Newar (O'Neill & Meelen) | attribution |
 | `dcs` | Digital Corpus of Sanskrit (DCS) — gold lemmatized CoNLL-U | attribution |
 | `dharma-deccan` | DHARMA Task Force B — South Asian inscriptions (Deccan, Āndhra, Karnataka, Odisha, Bengal, Gujarat) | attribution |
 | `dharma-mdt` | DHARMA text metadata (mdt-texts) — dating and typology rows for the DHARMA inscription corpora | attribution |
 | `dharma-tamil` | DHARMA Tamil-country epigraphy (Task Force A) | attribution |
 | `dpd` | Digital Pāḷi Dictionary — dpd-db release text export | nc |
+| `dsbc` | Digital Sanskrit Buddhist Canon (DSBC, University of the West) | nc |
 | `gretil` | GRETIL — Göttingen Register of Electronic Texts in Indian Languages (TEI corpus) | nc |
 | `gretil-legacy` | GRETIL legacy e-texts — Prakrit, New Indo-Aryan and Dravidian collections | nc |
 | `gu-wikisource` | Gujarati Wikisource — the bhakti cone (Narsinh Mehta · Mirabai · Dayaram · Akho · Premanand; Bruhat Kavyadohan) | attribution |

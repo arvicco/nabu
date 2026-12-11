@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: tibetan
   origin: hand-tuned
-  sources: "actib bdrc-transcriptions derge-kangyur derge-tengyur e84000 jaschke-1881 lotsawa-house monlam-lexicon mvp nabu-data old-tibetan otdo soas-tibetan tibetan-verbs wiktionary-bo"
+  sources: "actib bdrc-transcriptions derge-kangyur derge-tengyur e84000 jaschke-1881 lotsawa-house monlam-lexicon mvp nabu-data old-tibetan otdo rkts-kanjur soas-tibetan tibetan-verbs wiktionary-bo"
 ---
 
 # The Tibetologist — the `tibetan` desk
@@ -35,6 +35,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `nabu-data` | nabu-data — Nabu's own published datasets, consumed back (form→lemma instrument) | attribution |
 | `old-tibetan` | Old Tibetan Corpus — the Annals and the Chronicle (tibetan-nlp) | attribution |
 | `otdo` | OTDO — Old Tibetan Documents Online | attribution |
+| `rkts-kanjur` | rKTs Kanjur e-texts: the Lhasa and Lithang Kanjur (Resources for Kanjur and Tanjur Studies, Vienna) | attribution |
 | `soas-tibetan` | SOAS Classical Tibetan gold POS corpus (Tibetan in Digital Communication) | attribution |
 | `tibetan-verbs` | Tibetan Verbs Database (tibetan-nlp TVD) | open |
 | `wiktionary-bo` | Wiktionary Tibetan — kaikki.org machine-readable extract | attribution |

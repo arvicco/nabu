@@ -11,7 +11,7 @@
 - slug: epigraphy
   persona: The Papyrologist-Epigraphist
   blurb: reads what survives on stone, sherd, papyrus and tablet, lacunae and all
-  members: 51
+  members: 52
 - slug: slavic
   persona: The Slavicist
   blurb: Cyril and Methodius to the damaskini, canon to vernacular
@@ -24,7 +24,7 @@
 - slug: celtic
   persona: The Celticist
   blurb: from Lepontic stones to the Old Irish glossators
-  members: 12
+  members: 13
 - slug: italic
   persona: The Italicist
   blurb: the languages of pre-Roman Italy, Oscan to Etruscan to Raetic
@@ -32,11 +32,11 @@
 - slug: etym
   persona: The Comparative Indo-Europeanist
   blurb: laryngeals, reflex chains, the long descent of words
-  members: 28
+  members: 29
 - slug: biblical
   persona: The Biblical scholar
   blurb: one text across Hebrew, Greek, Latin, Syriac, Coptic and English witnesses
-  members: 31
+  members: 33
 - slug: hebrew
   persona: The Hebraist
   blurb: Masoretic vowels, Qumran consonants, the Aramaic of the Targums
@@ -48,7 +48,7 @@
 - slug: ethiopic
   persona: The Ethiopicist
   blurb: 'Aksum to the scriptoria: Enoch, Jubilees, and the Geʿez Bible'
-  members: 4
+  members: 5
 - slug: arabic
   persona: The Arabist
   blurb: the Islamicate library whole, Quran and hadith to falsafa and adab
@@ -73,19 +73,19 @@
 - slug: indic
   persona: The Indologist
   blurb: Veda to sastra, the Sanskrit library and its instruments
-  members: 35
+  members: 37
 - slug: buddhist
   persona: The Buddhologist
   blurb: the dharma across the Pali, Sanskrit, Chinese and Tibetan canons
-  members: 14
+  members: 16
 - slug: tibetan
   persona: The Tibetologist
   blurb: the Land of Snows from Dunhuang documents to the complete Derge canon
-  members: 15
+  members: 16
 - slug: korean
   persona: The Koreanist
   blurb: the hanmun state record and the first hangul vernacular
-  members: 12
+  members: 13
 - slug: sea
   persona: The Southeast Asianist
   blurb: 'the Indic cosmopolis at its eastern edge: Sanskrit charters beside the vernaculars
@@ -102,7 +102,7 @@
 - slug: turkic
   persona: The Turkologist
   blurb: the runiform steppe to the Chagatai chancery, one literary continuum
-  members: 13
+  members: 14
 - slug: mongolic
   persona: The Mongolist
   blurb: the Secret History's empire in its own words, hanzi transcription beside
@@ -112,7 +112,7 @@
   persona: The Americanist
   blurb: the colonial record of the indigenous Americas, Zapotec testaments to the
     Andean chronicle
-  members: 3
+  members: 4
 - slug: africa
   persona: The Africanist
   blurb: Ajami manuscripts beyond the Nile–Ethiopia axis, Hausa praise poems to Wolof

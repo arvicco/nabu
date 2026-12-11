@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: etym
   origin: hand-tuned
-  sources: "acd calfa-lexicon cldf-spine clics csd derom dyenindoeuropean edl etruscan-loans iecor kitchensemitic liv mcd meloniromance nabu-lects peirosst robbeetstriangulation sabellic-loans saenkoromance sagartst savelyevturkic starling tlopo uralex westoldturkic wiktionary-recon wold zhangrgyalrong"
+  sources: "acd calfa-lexicon cldf-spine clics csd derom dyenindoeuropean edl etruscan-loans iecor kaufman-pmed kitchensemitic liv mcd meloniromance nabu-lects peirosst robbeetstriangulation sabellic-loans saenkoromance sagartst savelyevturkic starling tlopo uralex westoldturkic wiktionary-recon wold zhangrgyalrong"
 ---
 
 # The Comparative Indo-Europeanist — the `etym` desk
@@ -33,6 +33,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `edl` | de Vaan — Etymological Dictionary of Latin (Brill 2008), LiLa LOD skeleton (CIRCSE) | nc |
 | `etruscan-loans` | Etruscan → Latin loans — en.wiktionary curation | attribution |
 | `iecor` | IE-CoR — Indo-European Cognate Relationships database (lexibank/iecor v1.2.1) | attribution |
+| `kaufman-pmed` | A Preliminary Mayan Etymological Dictionary (Kaufman with Justeson 2003; lexibank/kaufmanpmed CLDF) | attribution |
 | `kitchensemitic` | Kitchen et al. 2009 Bayesian phylogenetic analysis of Semitic languages (lexibank/kitchensemitic CLDF v2.1) | nc |
 | `liv` | LIV — Lexikon der indogermanischen Verben (Rix 2001), LiLa LOD (CIRCSE) | attribution |
 | `mcd` | Micronesian Comparative Dictionary (Bender et al. 2003; lexibank/mcd CLDF v2.0) | attribution |

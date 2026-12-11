@@ -48,15 +48,16 @@ latin-romance:
   - socinian-letters
   - wellcome
   - e-rara
+  - comma
 papyri: [papyri-ddbdp]
 latin-inscriptions: [edh, edcs, edb, irt, usep, ashli]
 greek-inscriptions: [aio, ircyr]
-armenian-inscriptions: [armepic]
+armenian-inscriptions: [armepic, calfa-inscriptions]
 inscriptions-of-italy: [edr]
-celtic: [corph, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource]
+celtic: [corph, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, manx-texts]
 coptic: [coptic-scriptorium, kyprianos, paths-colophons]
-sanskrit: [gretil, vedaweb]
-indic-expansion: [sarit, suttacentral, dcs, dacon, gretil-legacy, osbct, tipitaka-lk]
+sanskrit: [gretil, vedaweb, ambuda]
+indic-expansion: [sarit, suttacentral, dcs, dacon, gretil-legacy, osbct, tipitaka-lk, dsbc]
 south-asia:
   - dharma-tamil
   - dharma-deccan
@@ -95,9 +96,9 @@ hebrew-aramaic: [oshb, bhsa, dss, extrabiblical, etcbc-targum, sefaria, iip, dtu
 elephantine: [elephantine]
 arabic-persian: [openiti, ganjoor, diccas, corpus-coranicum, quranic-corpus, corpus-coranicum-manuscripts, corpus-coranicum-variants, tanzil]
 iranian-silk-road: [iedc, skjaervo-khotanese, shkz, perseus-farsilit]
-turkic-mongolic: [atmo, altaica-shm, mnc-wikisource, shiratori-shm, mongolic-pd, tr-wikisource, turkic-pd, makhzan, ottoman-ocr]
+turkic-mongolic: [atmo, altaica-shm, mnc-wikisource, shiratori-shm, mongolic-pd, tr-wikisource, turkic-pd, makhzan, ottoman-ocr, belgu]
 egyptian: [aes, tla-hf, pnm, drat]
-ethiopic: [betamasaheft-works, traces]
+ethiopic: [betamasaheft-works, traces, theot]
 pre-roman-italy: [ceipom, itant, open-etruscan, tir, lexlep, isicily]
 aegean: [damos, sigla, ig-cyprus]
 biblical-editions: [vulgate, sblgnt, stepbible-tagnt, opengnt, macula-greek, cntr, eng-web, ebible-pacific]
@@ -137,6 +138,7 @@ slavic:
   - slavistics-pd
   - archiv-slav-phil
   - korpus16
+  - birchbark
 baltic-finnic-basque: [senie, vakk, vks, bim-sahcoba, digar-corpora]
 chinese:
   - kanripo
@@ -159,6 +161,7 @@ tibetan:
   - old-tibetan
   - soas-tibetan
   - jaschke-1881
+  - rkts-kanjur
 japanese: [aozora, ndl-kotenseki, honkoku, ja-wikisource, kokubunken, kouigenji, ninjal-textdb, oncoj]
 southeast-asia:
   - dharma-khmer
@@ -209,6 +212,7 @@ germanic:
   - nysvenska
   - sdhk
   - farpahc
+  - oic-htr
 africa: [africa-pd, bu-ajami, old-nubian-ud]
 americas: [ticha, guaman-poma]
 pacific: [niupepa, ceipp-rongorongo]
