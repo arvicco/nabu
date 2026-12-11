@@ -148,7 +148,7 @@ module Nabu
         # the reference = not a pinned source.
         # held_nothing: the reference recorded the source holding nothing
         # at all (no documents, no passages, no crawl payloads, no pinned
-        # download, not a module tree) — absent here, it is :empty, a
+        # download; for a module, no tree) — absent here, it is :empty, a
         # faithful copy of an empty row, never a miss.
         SourceRow = Data.define(:slug, :transport, :expected_documents, :expected_passages, :documents,
                                 :passages, :present, :expected_held, :held, :expected_pins, :pins,
@@ -578,11 +578,13 @@ module Nabu
         end
 
         # The reference recorded nothing held for this source (see
-        # SourceRow#held_nothing). A module row always counts as held: it
-        # arrives as a tree, judged by its presence.
+        # SourceRow#held_nothing). A module arrives as a tree: it held
+        # nothing only when its row says the reference had no tree
+        # (`tree: false`; an older record without the key counts as held).
         def held_nothing?(row)
-          row["kind"] != "module" && row["pins"].nil? &&
-            %w[documents passages held].all? { |key| row[key].to_i.zero? }
+          return row["tree"] == false if row["kind"] == "module"
+
+          row["pins"].nil? && %w[documents passages held].all? { |key| row[key].to_i.zero? }
         end
 
         # A module row arrives as its canonical tree (it holds no

@@ -3907,7 +3907,8 @@ into another tree's `canonical/` and `local/` (a one-box drill).
 **How strict the arrival check is.** `reconstruct verify --against
 MANIFEST` compares every source of the record with this box. A source
 the reference recorded holding nothing (no documents, passages, crawl
-payloads or pin, not a module) and absent here is counted as empty in
+payloads or pin; a module whose tree the reference lacked, recorded
+`tree: false`) and absent here is counted as empty in
 the reference, never a miss; a source the reference held anything of
 and absent here stays a failure. Carried
 trees and pinned downloads must match the reference's counts exactly. A

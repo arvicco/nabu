@@ -513,6 +513,17 @@ class ReconstructionVerifyTest < Minitest::Test
     assert_equal :exact, against_with(hash, homes: module_homes).source_rows.first.status
   end
 
+  # A module whose tree the reference itself lacked (`tree: false`) is
+  # empty in the reference, not a miss; a row without the key (an older
+  # record) is judged as held.
+  def test_a_module_the_reference_held_no_tree_of_is_empty_not_missing
+    hash = manifest("lects" => manifest_source("resynced", 0, 0).merge("kind" => "module", "tree" => false))
+
+    result = against_with(hash, homes: module_homes)
+    assert_equal :empty, result.source_rows.first.status
+    refute result.failed?(strict: true)
+  end
+
   # A crawl source loads only after its crawl ends, so the reference's
   # loaded count is not what its tree holds: the manifest records HELD,
   # and the receiver compares its own held count after its rebuild.

@@ -33,6 +33,8 @@ module Nabu
       #     <slug>:
       #       transport: carried | resynced
       #       kind: module                 # only on a module row
+      #       tree: false                  # only on a module row whose tree
+      #                                    # the reference itself lacks
       #       documents: N
       #       passages: N
       #       held: N                      # only on a crawl source's row
@@ -47,8 +49,8 @@ module Nabu
       #   trees:
       #     - {path: "local", bytes: N, files: N, sha256: "<hex>"}
       #
-      # The format is frozen at schema 1; kind, held, pins, whole, scope, db
-      # and grants are optional keys a schema-1 reader that predates them
+      # The format is frozen at schema 1; kind, tree, held, pins, whole,
+      # scope, db and grants are optional keys a schema-1 reader that predates them
       # simply ignores. The parsed YAML
       # hash IS the interface: consumers read it with Manifest.load (a plain
       # YAML.safe_load_file) and index the string keys above — there is no
@@ -174,6 +176,7 @@ module Nabu
             lines << "  #{key(slug)}:"
             lines << "    transport: #{row['transport']}"
             lines << "    kind: #{row['kind']}" if row.key?("kind")
+            lines << "    tree: #{row['tree']}" if row.key?("tree")
             lines << "    documents: #{scalar(row['documents'])}"
             lines << "    passages: #{scalar(row['passages'])}"
             lines << "    held: #{scalar(row['held'])}" if row.key?("held")
@@ -394,6 +397,11 @@ module Nabu
             "live_sources" => live_slugs.size }
         end
 
+        def module_tree_held?(slug)
+          tree = File.join(@canonical_dir, slug)
+          Dir.exist?(tree) && !Dir.empty?(tree)
+        end
+
         def source_row(slug)
           id = source_ids[slug]
           counts = if id.nil? then { live_documents: 0, live_passages: 0 }
@@ -401,7 +409,13 @@ module Nabu
                    else { live_documents: nil, live_passages: nil }
                    end
           row = { "transport" => carried?(slug) ? "carried" : "resynced" }
-          row["kind"] = "module" if @registry[slug]&.feature_module?
+          if @registry[slug]&.feature_module?
+            row["kind"] = "module"
+            # A module is held as its tree: say so when the reference
+            # itself has none (a receiver then reads its absence as
+            # faithful, never a miss).
+            row["tree"] = false unless module_tree_held?(slug)
+          end
           row["documents"] = counts[:live_documents]
           row["passages"] = counts[:live_passages]
           held = @held_count.call(slug)

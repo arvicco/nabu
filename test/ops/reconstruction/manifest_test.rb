@@ -86,6 +86,12 @@ class ReconstructionManifestTest < Minitest::Test
     refute manifest["sources"]["gated"].key?("kind")
     assert_equal 3, manifest["census"]["live_sources"], "the census keeps the published public-only count"
     assert_equal manifest, YAML.safe_load(Manifest.render(manifest))
+    assert_equal false, manifest["sources"]["lects"]["tree"], "no canonical/lects on the reference: said so"
+    refute manifest["sources"]["gated"].key?("tree"), "only a module row carries the tree flag"
+
+    FileUtils.mkdir_p(File.join(@canonical, "lects"))
+    File.write(File.join(@canonical, "lects", "lects.yml"), "x")
+    refute build["sources"]["lects"].key?("tree"), "a module tree held on the reference needs no flag"
   end
 
   # A crawl's loaded count is not what its tree holds: the manifest records
