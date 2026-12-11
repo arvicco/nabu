@@ -90,11 +90,11 @@ class BelguTest < Minitest::Test
     assert_nil ADAPTER.record_for("u1", "Kár23", records)
   end
 
-  def test_the_source_is_registered_unwired
+  def test_the_source_is_registered_live
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))[SLUG]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "live since the verified first sync of 2026-12-11"
   end
 
   # --- discover ------------------------------------------------------------------

@@ -1,0 +1,81 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Members of Ambuda's export archives (ambuda-xml.zip, ambuda-text.zip) and
+# the headers file, from https://ambuda.org/texts/downloads/ (build of
+# 2026-05-12). Archive members cannot be re-fetched one by one, so the
+# sentinel skips them; the README records the re-cut recipe.
+source: ambuda
+adapter_test:
+retrieved: '2026-12-11'
+files:
+- path: akhilandeshvaristotram.xml
+  refetchable: false
+  provenance: archive-member
+  reason: "a member of Ambuda's export archive — re-cut from the archive per the README"
+  copied: '2026-12-11'
+  whole: true
+  trim: "none"
+- path: karnabharam.txt
+  refetchable: false
+  provenance: archive-member
+  reason: "a member of Ambuda's export archive — re-cut from the archive per the README"
+  copied: '2026-12-11'
+  whole: false
+  trim: "the first 40 lines of the plain-text twin (member of ambuda-text.zip)"
+- path: karnabharam.xml
+  refetchable: false
+  provenance: archive-member
+  reason: "a member of Ambuda's export archive — re-cut from the archive per the README"
+  copied: '2026-12-11'
+  whole: false
+  trim: "the opening through p6, then p46–p49; closing tags reinstated"
+- path: kumarasambhavam.xml
+  refetchable: false
+  provenance: archive-member
+  reason: "a member of Ambuda's export archive — re-cut from the archive per the README"
+  copied: '2026-12-11'
+  whole: false
+  trim: "canto 1 verses 1–3 and canto 2 verses 1–2; closing tags reinstated"
+- path: mahabharatam.xml
+  refetchable: false
+  provenance: archive-member
+  reason: "a member of Ambuda's export archive — re-cut from the archive per the README"
+  copied: '2026-12-11'
+  whole: false
+  trim: "adhyāya 1.1 verses 0–2 and 1.2 verses 1–2; closing tags reinstated"
+- path: mathamnayopanishat.xml
+  refetchable: false
+  provenance: archive-member
+  reason: "a member of Ambuda's export archive — re-cut from the archive per the README"
+  copied: '2026-12-11'
+  whole: true
+  trim: "none"
+- path: metadata.json
+  refetchable: false
+  provenance: archive-member
+  reason: "a member of Ambuda's export archive — re-cut from the archive per the README"
+  copied: '2026-12-11'
+  whole: false
+  trim: "the catalogue trimmed to the fixture texts, its collections list whole"
+- path: ramarakshastotram-translation.xml
+  refetchable: false
+  provenance: archive-member
+  reason: "a member of Ambuda's export archive — re-cut from the archive per the README"
+  copied: '2026-12-11'
+  whole: false
+  trim: "a rejected-grain specimen (a Hindi translation) — the README recipe"
+- path: shrivyasayogicaritam.xml
+  refetchable: false
+  provenance: archive-member
+  reason: "a member of Ambuda's export archive — re-cut from the archive per the README"
+  copied: '2026-12-11'
+  whole: false
+  trim: "the titles, the first head and six verse groups; closing tags reinstated"
+- path: tei-headers.xml
+  refetchable: false
+  provenance: archive-member
+  reason: "a member of Ambuda's export archive — re-cut from the archive per the README"
+  copied: '2026-12-11'
+  whole: false
+  trim: "the corpus header and the first two TEI headers (its own download)"

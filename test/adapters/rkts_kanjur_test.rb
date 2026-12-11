@@ -31,11 +31,11 @@ module Adapters
 
     # -- registry / manifest ----------------------------------------------------
 
-    def test_registry_resolves_rkts_kanjur_unwired_until_the_first_real_sync
+    def test_registry_resolves_rkts_kanjur_live
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["rkts-kanjur"]
       refute_nil entry, "rkts-kanjur must be registered in config/sources/"
-      refute entry.wired, "wired: false until the first real sync is verified"
+      assert entry.wired, "live since the verified first sync of 2026-12-11"
       assert_equal "manual", entry.sync_policy
       assert_equal %w[tibetan buddhist], entry.axes
       assert_equal "rkts-kanjur", entry.adapter_class.manifest.id

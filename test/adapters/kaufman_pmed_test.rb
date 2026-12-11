@@ -163,12 +163,12 @@ module Adapters
 
     # --- registry -----------------------------------------------------------------------------
 
-    def test_registered_unwired_and_manual_on_the_etym_and_americas_desks
+    def test_registered_live_and_manual_on_the_etym_and_americas_desks
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["kaufman-pmed"]
       refute_nil entry
       assert_equal KLASS, entry.adapter_class
-      refute entry.wired, "wired flips only after the verified first sync"
+      assert entry.wired, "live since the verified first sync of 2026-12-11"
       assert_equal "manual", entry.sync_policy
       assert_equal %w[americas etym], entry.axes.sort
     end

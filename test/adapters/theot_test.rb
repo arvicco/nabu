@@ -271,12 +271,12 @@ class TheotTest < Minitest::Test
     assert_equal revisions, catalog[:documents].select_hash(:urn, :revision)
   end
 
-  def test_registry_resolves_theot_unwired_without_a_grant_gate
+  def test_registry_resolves_theot_live_without_a_grant_gate
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "live since the verified first sync of 2026-12-11"
     refute entry.grant_required?, "admitted with credit: no grant gate"
   end
 

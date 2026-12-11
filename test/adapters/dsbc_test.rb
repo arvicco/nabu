@@ -241,13 +241,13 @@ class DsbcTest < Minitest::Test
 
   # --- registry ------------------------------------------------------------------------
 
-  def test_registry_resolves_dsbc_unwired
+  def test_registry_resolves_dsbc_live
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
     assert_equal "manual", entry.sync_policy
-    refute entry.wired, "unwired until the first real sync is verified"
+    assert entry.wired, "live since the verified first sync of 2026-12-11"
   end
 
   private
