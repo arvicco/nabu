@@ -313,8 +313,9 @@ module Nabu
            "- the `.attic/` subtrees of everything else — upstream-deleted bytes no re-fetch restores;",
            "- the checkout's working notes, `.docs/`, when present — gitignored, so no clone brings them " \
            "back.", "",
-           "`bin/nabu reconstruct backupset --export DEST` materializes the set under DEST at its " \
-           "repo-relative paths (a re-export prunes what the live tree no longer holds) and writes the " \
+           "`bin/nabu reconstruct backupset --export /Volumes/Drive/nabu` (any folder on the transport " \
+           "drive) materializes the set under that folder at its repo-relative paths (a re-export prunes " \
+           "what the live tree no longer holds) and writes the " \
            "reference manifest beside it — the private file carrying the reference's census, per-source " \
            "counts (a crawl source's held count beside its loaded ones), canaries, and a sha256 content " \
            "digest of every tree as copied (`bin/nabu reconstruct manifest` prints it on its own). Runner " \
@@ -329,12 +330,14 @@ module Nabu
            "digested, every other path keeps the digest of an earlier copy to the same place. " \
            "`bin/nabu reconstruct check` and `bin/nabu reconstruct verify --against` take the same " \
            "`--scope` option, so a correct partial copy reads correct.", "",
-           "The whole library travels with `bin/nabu reconstruct backupset --whole --export DEST`, the " \
+           "The whole library travels with `bin/nabu reconstruct backupset --whole --export " \
+           "/Volumes/Drive/nabu`, the " \
            "whole-library export: every registered tree in `canonical/` (the modules included) whatever its " \
            "last sync measured, each attic inside its tree, beside the instance, the vectors and the " \
            "checkout's working notes, `.docs/`, when present; its record also names the size of the " \
            "reference's databases. Nothing is re-fetched on the receiving box. There, in a fresh clone " \
-           "(`bundle install` done), one command, `bin/nabu reconstruct receive DEST`, checks the drive's " \
+           "(`bundle install` done) and with the drive plugged in, one command, `bin/nabu reconstruct " \
+           "receive`, with no argument, finds the export on the mounted drive (and names it), checks the drive's " \
            "copy against its record, copies it into the checkout (the record beside `db/`), and checks the " \
            "checkout against the same record; it refuses, in one line and before copying anything, a " \
            "checkout that already holds a library or an instance of its own, and a disk without room for " \
@@ -342,14 +345,15 @@ module Nabu
            "prints what remains, in order, and runs none of it: `bundle exec rake tools:embed tools:hooks`, " \
            "the rebuild (section 4; its preflight sizes the disk need from the record's figure), and " \
            "`bin/nabu reconstruct verify --against reconstruction-manifest.yml --strict`.", "",
-           "An export judges DEST before it sizes or copies anything: a directory, or creatable; on a " \
+           "An export judges its folder before it sizes or copies anything: a directory, or creatable; on a " \
            "mounted volume when under `/Volumes` (the refusal lists the mounted ones); and with room for " \
            "what the copy still lacks. The sizing, the copy, the digest and `reconstruct check` each show " \
            "one live line — the path, its place among the paths, bytes done of the total, the rate and the " \
            "time left — rewritten in place on a terminal and printed every 30 seconds in a log.", "",
            "Restore order, for the combined set (not `--whole`) on the receiving box: prove the bytes " \
            "arrived with " \
-           "`bin/nabu reconstruct check DEST/reconstruction-manifest.yml --root DEST`, then clone and tools " \
+           "`bin/nabu reconstruct check` (with no argument it finds the export on the mounted drive and " \
+           "checks the drive's copy), then clone and tools " \
            "(section 1), then restore the set — all but its attic-only entries (the `.attic/` of a tree the " \
            "set does not carry; an attic inside a carried tree travels with it) — then enable and sync the " \
            "remainder desk by desk (section 3), then restore the attic-only entries, each after its " \
@@ -366,16 +370,18 @@ module Nabu
            "the other, and either may continue a paced crawl from the latest point reached. The one rule the " \
            "tools cannot enforce across boxes: never crawl the same source on both boxes at the same moment.",
            "", "To move SLUG's crawl to the other box — stop it here, copy it, check it there, continue it " \
-               "there (DEST is the transport drive):", "",
+               "there (the transport drive plugged in on each box in turn):", "",
            "```",
            "# on this box",
            "bundle exec rake \"trickle:stop[SLUG]\"",
-           "bin/nabu reconstruct backupset --scope SLUG --export DEST",
+           "bin/nabu reconstruct backupset --scope SLUG --export /Volumes/Drive/nabu",
            "",
            "# on the other box, in its checkout",
-           "bin/nabu reconstruct receive DEST --scope SLUG",
+           "bin/nabu reconstruct receive --scope SLUG",
            "```", "",
-           "`receive` checks the drive's copy against its own record, copies the source's tree and its carried " \
+           "`receive` finds the export of that scope on the mounted drive (several are listed and one is " \
+           "named as its argument), checks the drive's copy against its own record, copies the source's " \
+           "tree and its carried " \
            "approvals and run cards into the checkout (never deleting anything here the drive lacks), checks " \
            "the checkout against the same record, prints the crawl positions, records the source's licence " \
            "grant when the copy carries one, enables the source, and prints " \
@@ -398,8 +404,9 @@ module Nabu
            "resumes it. The other box then holds the point the copy reached while this box crawls past it, " \
            "so restoring that copy back here is refused as older.", "",
            "After the receiving box loads the source (`bin/nabu runs start load SLUG`, or its rebuild), " \
-           "`bin/nabu reconstruct verify --against DEST/reconstruction-manifest.yml --scope SLUG --strict` " \
-           "compares that source alone with the reference."]
+           "`bin/nabu reconstruct verify --against /Volumes/Drive/nabu/reconstruction-manifest.yml --scope " \
+           "SLUG --strict` compares that source alone with the reference (the receive prints it with the " \
+           "drive's real folder)."]
         end
 
         def verification

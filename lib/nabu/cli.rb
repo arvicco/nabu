@@ -63,8 +63,20 @@ module Nabu
       # next run sweeps, announced.
       super
     rescue Interrupt
-      warn "\ninterrupted — partial work is staged safely; the next run cleans up and starts fresh."
+      warn "\n#{interrupted_line(given_args)}"
       exit 130
+    end
+
+    # What a re-run does after a ^C: the generic line, or a command's own
+    # where a re-run continues rather than starting fresh.
+    INTERRUPTED_LINES = {
+      %w[reconstruct receive] => "interrupted — run the same command again: it checks the drive again and " \
+                                 "continues the copy; what already arrived is not copied twice."
+    }.freeze
+    INTERRUPTED_GENERIC = "interrupted — partial work is staged safely; the next run cleans up and starts fresh."
+
+    def self.interrupted_line(args)
+      INTERRUPTED_LINES.fetch(Array(args).first(2), INTERRUPTED_GENERIC)
     end
 
     # The --display flag, shared by every command that renders passage text to

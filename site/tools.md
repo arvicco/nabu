@@ -677,15 +677,19 @@ copied — then copies every source, your own shelves and settings, the
 semantic-search vectors and your working notes, and writes beside them
 a record of every byte copied. One progress line shows the path, the
 bytes done of the total, the rate and the time left; for a large
-library this is hours. On the new machine, in a fresh clone of the
-repository with `bundle install` done:
+library this is hours. It ends by naming the folder it wrote and the
+command for the other machine. On the new machine, in a fresh clone of
+the repository with `bundle install` done and the drive plugged in:
 
 ```
-$ bin/nabu reconstruct receive /Volumes/Drive/nabu
+$ bin/nabu reconstruct receive
 ```
 
-It checks the drive's copy against the record, copies it in, checks
-the copy again, and prints the three commands that remain — the tool
+No path is needed: it finds the copy on the mounted drive and names it
+in its first line (when the drives hold more than one copy it lists
+them and asks for one, e.g. `bin/nabu reconstruct receive
+/Volumes/Drive/nabu`). It checks the drive's copy against the record,
+copies it in, checks the copy again, and prints the three commands that remain — the tool
 install, the rebuild, and a final verify against the record — without
 running them. It stops with one line at the first problem: a checkout
 that already holds a library, a disk without room for the copy and the
@@ -697,8 +701,9 @@ machine. The full procedure is §9b of the
 
 **Moving only some sources** is the same pair, narrowed with `--scope`
 (source names or a desk, comma-separated): `reconstruct backupset
---scope SLUG --export DRIVE` on one machine, `reconstruct receive DRIVE
---scope SLUG` on the other. The receive enables the sources and prints
+--scope SLUG --export /Volumes/Drive/nabu` on one machine, `reconstruct
+receive --scope SLUG` on the other (it finds the copy of that scope on
+the mounted drive). The receive enables the sources and prints
 the command that loads each one (`bin/nabu runs start load SLUG`). A
 paced crawl carries on from the point the copy reached; never run the
 same crawl on both machines at once.

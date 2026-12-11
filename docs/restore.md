@@ -54,18 +54,24 @@ commands rather than by hand: every byte is recorded by digest on the
 way out and checked on the way in, the vectors travel too, and nothing
 is re-fetched.
 
-1. On the old box: `bin/nabu reconstruct backupset --whole --export
-   /Volumes/Drive/nabu` — the destination is checked first, then one
-   live progress line each for the sizing, the copy and the digest.
-2. On the new box, in a fresh clone with `bundle install` done:
-   `bin/nabu reconstruct receive /Volumes/Drive/nabu` — checks the
-   drive's copy, copies it in, checks the checkout, and prints what
-   remains without running it: `bundle exec rake tools:embed
-   tools:hooks`, `bin/nabu rebuild`, `bin/nabu reconstruct verify
-   --against reconstruction-manifest.yml --strict`.
+1. On the old box, the drive plugged in: `bin/nabu reconstruct
+   backupset --whole --export /Volumes/Drive/nabu` (any folder on the
+   drive) — the destination is checked first, then one live progress
+   line each for the sizing, the copy and the digest. It ends by naming
+   the folder and the receiving command.
+2. On the new box, in a fresh clone with `bundle install` done and the
+   drive plugged in: `bin/nabu reconstruct receive` — no path: it finds
+   the export on the mounted drive and names it in its first line, then
+   checks the drive's copy, copies it in, checks the checkout, and
+   prints what remains without running it: `bundle exec rake
+   tools:embed tools:hooks`, `bin/nabu rebuild`, `bin/nabu reconstruct
+   verify --against reconstruction-manifest.yml --strict`. If the
+   drives hold more than one export it lists them and asks for one:
+   `bin/nabu reconstruct receive /Volumes/Drive/nabu`.
 
 Moving only some sources is the same pair with `--scope SLUG` on both
-commands. Detail: [ops.md](ops.md) §9b; design: the
+commands (`bin/nabu reconstruct receive --scope SLUG` finds the export
+of that scope). Detail: [ops.md](ops.md) §9b; design: the
 [Reconstruction Book](reconstruction.md) §7–§8.
 
 ## Path 1 — carry the assets by hand (a copy, then an hours-class rebuild)

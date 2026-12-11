@@ -23,6 +23,8 @@ module Nabu
       #   schema: 1
       #   reference: {commit: "<git HEAD sha>", as_of: "YYYY-MM-DD"}
       #   whole: true | false              # an export's record only: --whole or not
+      #   scope: "<scope>"                 # a scoped export's record only: the scope
+      #                                    # of the export that last wrote it
       #   census: {documents: N, passages: N, language_codes: N, live_sources: N}
       #   capability_homes: {absent: ["<layer>", ...]}   # the reference's own gaps
       #   db: {bytes: N}                   # an export's record only: the
@@ -45,8 +47,8 @@ module Nabu
       #   trees:
       #     - {path: "local", bytes: N, files: N, sha256: "<hex>"}
       #
-      # The format is frozen at schema 1; kind, held, pins, whole, db and
-      # grants are optional keys a schema-1 reader that predates them
+      # The format is frozen at schema 1; kind, held, pins, whole, scope, db
+      # and grants are optional keys a schema-1 reader that predates them
       # simply ignores. The parsed YAML
       # hash IS the interface: consumers read it with Manifest.load (a plain
       # YAML.safe_load_file) and index the string keys above — there is no
@@ -110,12 +112,15 @@ module Nabu
         # family (a receiving box with no database sizes its rebuild by
         # it). grants: slug → {"grant" => its grants.yml row, "provenance"
         # => its grants-provenance.yml row} for the carried sources fetched
-        # under a recorded grant (a receive records them there).
+        # under a recorded grant (a receive records them there). scope: a
+        # scoped export's scope text (how a receiving box finds the export
+        # of the scope it asks for on its mounted drives).
         def initialize(registry:, catalog:, root:, canonical_dir:, commit:, as_of:, entry_paths: nil, entries: nil,
                        trees: true, absent_layers: [], digest_root: nil, held_count: nil, pins: nil,
                        digest_scope: nil, previous_trees: [], digests: {}, positions: nil, progress: nil,
-                       whole: nil, db_bytes: nil, grants: nil)
+                       whole: nil, db_bytes: nil, grants: nil, scope: nil)
           @whole = whole
+          @scope = scope
           @db_bytes = db_bytes
           @grants = grants
           @positions = positions
@@ -141,6 +146,7 @@ module Nabu
         def build
           record = { "schema" => SCHEMA, "reference" => { "commit" => @commit, "as_of" => @as_of } }
           record["whole"] = @whole unless @whole.nil?
+          record["scope"] = @scope if @scope
           record["census"] = census
           # The reference's own gaps, so the receiving verify can tell a
           # shared gap (parity) from one the reconstruction introduced.
@@ -157,6 +163,7 @@ module Nabu
           lines = ["schema: #{manifest['schema']}",
                    "reference: #{flow(manifest['reference'])}"]
           lines << "whole: #{manifest['whole']}" if manifest.key?("whole")
+          lines << "scope: #{JSON.generate(manifest['scope'])}" if manifest.key?("scope")
           lines << "census: #{flow(manifest['census'])}"
           absent = manifest.dig("capability_homes", "absent")
           lines << "capability_homes: {absent: [#{Array(absent).map { |layer| JSON.generate(layer) }.join(', ')}]}"

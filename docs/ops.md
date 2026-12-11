@@ -662,7 +662,7 @@ bundle exec bin/nabu rebuild --incremental --dry-run          # incremental: cle
 
 # Move the library to another machine on a carried drive (§9b):
 bundle exec bin/nabu reconstruct backupset --whole --export /Volumes/Drive/nabu   # sending machine
-bundle exec bin/nabu reconstruct receive /Volumes/Drive/nabu                      # receiving machine, fresh clone
+bundle exec bin/nabu reconstruct receive                      # receiving machine, fresh clone: finds the drive's export
 
 # Install / test-fire / remove a job (repeat per label):
 sed -e "s#__NABU_ROOT__#$PWD#g" \
@@ -1144,7 +1144,7 @@ section is the operator's view.
 
 ### What each copy carries
 
-| | `nabu backup` | `reconstruct backupset --whole --export DEST` | `reconstruct backupset --export DEST` (the combined set) |
+| | `nabu backup` | `reconstruct backupset --whole --export DIR` | `reconstruct backupset --export DIR` (the combined set) |
 |---|---|---|---|
 | `canonical/` | every tree, attics included | every registered tree (modules too), each attic inside its tree | only the expensive trees — paced crawls, manual drops, trees whose last sync took 30 min or more (`--threshold`) — and the attics of the rest; everything else re-syncs on the receiver |
 | `config/` | yes | no — it comes with the clone | no — it comes with the clone |
@@ -1152,7 +1152,7 @@ section is the operator's view.
 | `db/vectors.sqlite3` | no | yes | yes |
 | `.docs/` (working notes) | yes, when present | yes, when present | yes, when present |
 | rest of `db/` | never | never — the receiver rebuilds | never — the receiver rebuilds |
-| proof | `rake ops:drill` (a full restore rehearsal) | a sha256 record of every carried tree (`reconstruction-manifest.yml` at the top of DEST), re-checked on arrival | the same record |
+| proof | `rake ops:drill` (a full restore rehearsal) | a sha256 record of every carried tree (`reconstruction-manifest.yml` at the top of the export's folder), re-checked on arrival | the same record |
 | destination | a mounted external volume (mount-point guard) | any directory, checked first (below) | the same |
 
 Running copies travel stopped: the export leaves crawl pid files and
@@ -1165,28 +1165,41 @@ from it).
 
 ### The whole library
 
-On the sending machine:
+On the sending machine, the drive plugged in (any folder on it will do):
 
 ```sh
 bundle exec bin/nabu reconstruct backupset --whole --export /Volumes/Drive/nabu
 ```
 
-It checks DEST before it sizes or copies anything — a directory or
+It checks the folder before it sizes or copies anything — a directory or
 creatable, on a mounted volume when under `/Volumes` (the refusal lists
 the mounted ones), with room for what the copy still lacks — and refuses
 in one line otherwise. The sizing, the copy and the digest each show one
 live line: the path, its place among the paths, bytes done of the total,
 the rate and the time left (in a log, one line every 30 seconds). The
-copy is `rsync -a --delete` per entry, so a re-export to the same DEST
-resumes and prunes what the live tree dropped. It ends `reconstruct
-backupset: wrote DEST/reconstruction-manifest.yml` and names the
-receiving command.
+copy is `rsync -a --delete` per entry, so a re-export to the same
+folder resumes and prunes what the live tree dropped. It ends
+`reconstruct backupset: wrote /Volumes/Drive/nabu/reconstruction-manifest.yml`
+and names the receiving command, which takes no path.
 
-On the receiving machine, in a fresh clone with `bundle install` done:
+On the receiving machine, in a fresh clone with `bundle install` done
+and the drive plugged in:
 
 ```sh
-bin/nabu reconstruct receive /Volumes/Drive/nabu
+bin/nabu reconstruct receive
 ```
+
+No path to carry between the machines: with no argument it looks for
+an export's record (`reconstruction-manifest.yml`) on every mounted
+volume — at the top of each and one or two folders down, never deeper;
+the system volume and unreadable folders are skipped — and names the
+one it found in its first line. Several found: it lists each (folder,
+the record's date, size, whole library or scope) and stops; name one,
+e.g. `bin/nabu reconstruct receive /Volumes/Drive/nabu`. None found: it
+says so and names the volumes it looked on. A path that does not exist,
+or one holding an unexpanded shell variable (`'$D'` in single quotes
+reaches the tool as the two characters `$D`), is named in one line
+followed by what the mounted drives do hold.
 
 Four numbered steps, stopping with one line at the first failure:
 (1) the drive's copy is checked against its record; (2) it is copied in
@@ -1206,9 +1219,10 @@ library (`db/catalog.sqlite3`), one holding an instance of its own
 (files under `local/` the drive does not carry), a record that is not a
 whole copy's, and a volume without room for the copy plus the rebuild
 after it (the record carries the sending machine's database size; the
-rebuild's preflight reads the same figure, §9a step 2). Interrupted, it
-is run again as it was: the drive is re-checked and the copy continues
-without copying twice. `--dry-run` checks the drive and lists the copy,
+rebuild's preflight reads the same figure, §9a step 2). Interrupted —
+Ctrl-C, which says so, or a hard kill — it is run again as it was: the
+drive is re-checked and the copy continues without copying twice; temp
+files a killed copy left behind are swept before the after-copy check. `--dry-run` checks the drive and lists the copy,
 writing nothing.
 
 ### Part of the library — one source or a few
@@ -1216,9 +1230,12 @@ writing nothing.
 ```sh
 # sending machine (stop a crawl of SLUG first, or let the export pause it)
 bundle exec bin/nabu reconstruct backupset --scope SLUG --export /Volumes/Drive/nabu
-# receiving machine, in its own checkout
-bin/nabu reconstruct receive /Volumes/Drive/nabu --scope SLUG
+# receiving machine, in its own checkout, the drive plugged in
+bin/nabu reconstruct receive --scope SLUG
 ```
+
+The scoped export's record names its scope, and the receive looks only
+for an export of the scope it is given.
 
 `--scope` takes source slugs, desks, or the path classes `crawls`,
 `manual`, `huge`, `attics` (and, for the export, `instance`, `vectors`,
@@ -1237,19 +1254,24 @@ once — the tools cannot see the other machine.
 
 After the load, `bin/nabu reconstruct verify --against
 /Volumes/Drive/nabu/reconstruction-manifest.yml --scope SLUG --strict`
-compares that part alone with the sending machine.
+compares that part alone with the sending machine — the receive prints
+this line with the drive's real folder.
 
 A combined-set or instance-carrying copy that is neither whole nor a
-scope of sources is restored by hand, as the export's closing line says:
-`bin/nabu reconstruct check DEST/reconstruction-manifest.yml --root DEST`,
-then `rsync -a DEST/ ./` in the checkout, then `bin/nabu reconstruct
-check reconstruction-manifest.yml`; the Book's §7 gives the restore
-order for the combined set.
+scope of sources is restored by hand, as the export's closing line says
+(naming the real folder): `bin/nabu reconstruct check` (no argument: it
+finds the export on the mounted drive and checks the drive's copy),
+then `rsync -a /Volumes/Drive/nabu/ ./` in the checkout, then
+`bin/nabu reconstruct check reconstruction-manifest.yml`; the Book's §7
+gives the restore order for the combined set.
 
 ### Checking an arrival
 
-- `bin/nabu reconstruct check MANIFEST [--root DIR] [--scope SCOPE]` —
-  re-digests each carried tree: one line per tree, `ok` / `MISMATCH` /
+- `bin/nabu reconstruct check [MANIFEST] [--root DIR] [--scope SCOPE]` —
+  with no MANIFEST, finds the export on the mounted drive and checks
+  the drive's copy (`--root DIR` checks DIR against it instead); with
+  one (a record, or the folder holding it), checks under `--root`
+  (default: this checkout). It re-digests each carried tree: one line per tree, `ok` / `MISMATCH` /
   `ABSENT` / `UNDIGESTED`, exit 1 on any of the last three. Working
   notes edited since the copy read `MISMATCH` — the notes moved, not the
   copy. A missing or malformed record is refused in one line.

@@ -279,6 +279,17 @@ class ReconstructionManifestTest < Minitest::Test
     assert_equal false, YAML.safe_load(combined)["whole"]
   end
 
+  # A scoped export's record names its scope: a receiving box finds the
+  # export of the scope it asks for on its mounted drives by it.
+  def test_a_scoped_export_record_names_its_scope
+    scoped = build(whole: false, scope: "greek,instance")
+    text = Manifest.render(scoped)
+
+    assert_match(/^scope: "greek,instance"$/, text)
+    assert_equal scoped, YAML.safe_load(text)
+    refute_match(/^scope:/, Manifest.render(build(whole: true)))
+  end
+
   def test_yaml_ambiguous_slugs_render_quoted
     @registry = Nabu::SourceRegistry.new([entry("yes"), entry("plain-slug")])
     text = Manifest.render(build)

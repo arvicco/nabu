@@ -61,6 +61,11 @@ module Nabu
 
         NOT_RECEIVED = %w[instance vectors notes].freeze
 
+        # rsync's temp file beside the file it is writing: "." + the name +
+        # "." + random letters and digits (6 in rsync, 10 in openrsync). A
+        # hard kill mid-copy leaves one behind.
+        RSYNC_TEMP = /\A\.(.+)\.[A-Za-z0-9]{6,10}\z/
+
         # One path to copy: rel (repo-relative, the same under DEST and
         # here), its path class (a Scope class, or "crawl_state"), its
         # source, how many files under it differ here (rsync's quick check:
@@ -173,8 +178,9 @@ module Nabu
         end
 
         # Copy every item (rsync -a, never --delete); returns the files
-        # copied (as rsync reports them). A whole copy then puts the record
-        # beside db/.
+        # copied (as rsync reports them). The temp files a killed earlier
+        # copy left are then swept (#sweep_temp_files!), and a whole copy
+        # puts the record beside db/.
         def copy!(items)
           progress = @progress || ByteProgress::Null.new
           sized = items.map(&:bytes)
@@ -187,8 +193,23 @@ module Nabu
             count
           end
           progress.finish
+          sweep_temp_files!(items)
           place_record! if whole?
           copied
+        end
+
+        # Remove what a hard-killed earlier copy left under the received
+        # paths: rsync temp files (RSYNC_TEMP) the drive does not carry —
+        # the after-copy check would read their tree as mismatched. Returns
+        # the paths removed.
+        def sweep_temp_files!(items)
+          removed = items.flat_map { |item| temp_files(item) }.uniq
+          removed.each { |path| File.delete(path) }
+          unless removed.empty?
+            example = Pathname(removed.first).relative_path_from(Pathname(@root))
+            @out.puts("  removed #{removed.size} leftover temp file(s) of an interrupted copy (e.g. #{example})")
+          end
+          removed
         end
 
         # Record each received source's licence grant here (and its
@@ -326,6 +347,33 @@ module Nabu
           # By rsync like every other carried file (mtime kept).
           Nabu::Shell.run("rsync", "-a", File.join(@drive, Transfer::MANIFEST_FILE), "#{@root}/")
           @out.puts("  the record placed beside db/: #{Transfer::MANIFEST_FILE}")
+        end
+
+        # The rsync temp files under (or, for a file, beside) one received
+        # path that the drive does not carry. A directory is walked by
+        # find(1) for dot-files only (a whole tree's walk in C, not Ruby).
+        def temp_files(item)
+          target = File.join(@root, item.rel)
+          if File.directory?(target) && !File.symlink?(target)
+            found = Nabu::Shell.run("find", target, "-type", "f", "-name", ".*").lines.map(&:chomp)
+            found.select { |path| temp_here?(path) }
+          else
+            dir = File.dirname(target)
+            name = File.basename(target)
+            return [] unless File.directory?(dir)
+
+            Dir.children(dir).filter_map do |child|
+              path = File.join(dir, child)
+              path if child.match(RSYNC_TEMP)&.[](1) == name && temp_here?(path)
+            end
+          end
+        end
+
+        def temp_here?(path)
+          return false unless File.basename(path).match?(RSYNC_TEMP)
+
+          rel = Pathname(path).relative_path_from(Pathname(@root)).to_s
+          !(File.exist?(File.join(@drive, rel)) || File.symlink?(File.join(@drive, rel)))
         end
 
         def copy_item(item, progress)

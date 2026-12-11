@@ -3826,8 +3826,8 @@ per path, each tree sized once) names the path it is on. With
 `--export` the card is one line per path class; the full list stays the
 card on its own.
 
-**Receiving the whole library is one command.** `reconstruct receive
-DEST` with no scope, in a fresh clone, takes a whole copy: (1) the
+**Receiving the whole library is one command.** `reconstruct receive`
+with no scope, in a fresh clone, takes a whole copy: (1) the
 drive's copy against its record, every tree; (2) every tree copied into
 the checkout by `rsync -a` (never `--delete`; attics inside their
 trees), then the record itself beside `db/` — where `reconstruct verify
@@ -3843,7 +3843,27 @@ already holds a library (`db/catalog.sqlite3`) or an instance of its own
 restored, never merged), and a volume without room for what the copy
 still lacks plus the rebuild after it
 (`RebuildPreflight.fresh_estimate` × the 1.25 headroom). Interrupted, the
-same command continues: rsync copies only what is missing.
+same command continues: rsync copies only what is missing, and the rsync
+temp files a hard-killed copy left (`.NAME.XXXXXX`, absent on the drive)
+are swept before the after-copy check would read them as a mismatch; a
+Ctrl-C says a re-run continues (`Nabu::CLI.interrupted_line`).
+
+**The receiving side needs no path** (`Reconstruction::Discovery`). With
+no argument, `receive` and `check` look for an export's record on every
+mounted volume — the entries of `/Volumes` (`NABU_TRANSFER_VOLUMES`, a
+`:`-list, stands in for it: a drill aid) — at the top of each volume and
+one or two folders down, never deeper; the system volume (an entry
+resolving to `/`), hidden entries and unreadable folders are skipped
+quietly, and a file that is not a transfer record is no export. One
+found is named in the command's first line and used; several are listed
+(folder, the record's date, the bytes it digested, whole library or
+scope) and the command stops for one to be named; none names the
+volumes looked on. With `--scope`, only a record of that scope counts: a
+scoped export's record carries `scope:` (the scope of the export that
+last wrote it). A path that does not exist, or that holds an unexpanded
+shell variable (`$`), is one line followed by that same listing. The
+export's closing line names the real folder and gives the receiving
+command without a path; the card's restore order does the same.
 
 A box with no database replaces nothing, so the rebuild preflight's
 "what it replaces" would be zero; it prices the build by
@@ -3852,7 +3872,7 @@ else the canonical trees the record lists, else `canonical/` here, each
 of the last two × `CANONICAL_RATIO` (1.5; measured 1.44 on the
 reference box) — and says which.
 
-**Receiving a scoped copy is one command.** `reconstruct receive DEST
+**Receiving a scoped copy is one command.** `reconstruct receive
 --scope S` (`Reconstruction::Receive`) runs the receiving box's whole
 half in order and stops at the first failure: (1) the drive's copy
 against its own record for the scope (the scoped check over DEST);
@@ -3866,7 +3886,8 @@ grants gateway (`GrantGate#carry!`: the row as the sending box recorded
 it, its provenance row appended to the instance's provenance file), then
 the received sources enabled through `nabu enable`'s own gateway; (6) each
 received source's next command (`runs start load SLUG`, and `runs start
-crawl SLUG` where the record carries a crawl position) — it starts
+crawl SLUG` where the record carries a crawl position), and the verify
+to run after the load, naming the drive's record — it starts
 nothing. Files travel by `rsync -a` through `Nabu::Shell.run`, the
 export's own tool: it keeps the mtimes, permissions and symlinks the
 digests were taken over, and a re-run copies only what changed, so a

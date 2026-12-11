@@ -134,8 +134,9 @@ module Nabu
 
         # compact: one line per path class instead of one per path — the
         # card an export prints before it copies (a whole library is
-        # hundreds of paths; the full list is the card on its own).
-        def self.render(result, compact: false)
+        # hundreds of paths; the full list is the card on its own). dest:
+        # the folder an export is writing to (its restore order names it).
+        def self.render(result, compact: false, dest: nil)
           title = "the combined path: back up these, re-sync the rest"
           title = "the whole library: every source tree carried" if result.whole
           lines = ["reconstruct backupset — #{title}", ""]
@@ -151,15 +152,16 @@ module Nabu
           total = result.total_bytes
           sized = total.positive? ? " · #{human(total)}" : nil
           lines << "backup set: #{result.entries.size} paths#{sized}"
-          remainder = "re-sync remainder: #{result.resync_count} wired sources · " \
-                      "#{Eta.format_seconds(result.resync_seconds)} summed measured compute"
-          remainder += " · #{result.resync_unmeasured} unmeasured" if result.resync_unmeasured.positive?
-          lines << remainder
+          # A whole copy re-syncs nothing: no remainder, no threshold.
           unless result.whole
+            remainder = "re-sync remainder: #{result.resync_count} wired sources · " \
+                        "#{Eta.format_seconds(result.resync_seconds)} summed measured compute"
+            remainder += " · #{result.resync_unmeasured} unmeasured" if result.resync_unmeasured.positive?
+            lines << remainder
             lines << "threshold: a last sync at/past #{result.threshold / 60} min puts a tree in the set"
           end
           lines << ""
-          lines << restore_order(result)
+          lines << restore_order(result, dest)
           "#{lines.join("\n")}\n"
         end
 
@@ -184,20 +186,24 @@ module Nabu
         # An attic-only entry (canonical/SLUG/.attic of a tree the set does
         # not carry) is restored after its source's first sync — a git
         # source's first fetch clones into an empty directory. An attic
-        # INSIDE a carried tree travels with the tree.
-        def self.restore_order(result)
+        # INSIDE a carried tree travels with the tree. The receiving box
+        # finds the export on its mounted drive (receive and check with no
+        # argument); only a hand rsync needs the folder, named when known.
+        def self.restore_order(result, dest = nil)
           if result.whole && result.scope.nil?
-            return "restore order: 1. clone + bundle install  2. in the clone: reconstruct receive DEST (checks " \
-                   "the drive, copies the set in, checks the checkout)  3. rake tools:embed tools:hooks  " \
+            return "restore order: 1. clone + bundle install  2. in the clone, the drive plugged in: reconstruct " \
+                   "receive (it finds the export on the mounted drive; checks the drive, copies the set in, checks " \
+                   "the checkout)  3. rake tools:embed tools:hooks  " \
                    "4. the rebuild  5. reconstruct verify --against reconstruction-manifest.yml --strict"
           end
+          check = "1. reconstruct check (it finds the export on the mounted drive and checks its copy)  "
           if result.scope.nil? && result.entries.none? { |entry| entry.kind == "attics" } && result.resync_count.zero?
-            return "restore order: 1. reconstruct check --root DEST  2. clone + bundle install + rake tools:*  " \
-                   "3. rsync -a DEST/ into the checkout  4. reconstruct check  5. the rebuild  " \
-                   "6. reconstruct verify --against"
+            return "restore order: #{check}2. clone + bundle install + rake tools:*  " \
+                   "3. rsync -a #{dest || "<the export's folder>"}/ into the checkout  4. reconstruct check " \
+                   "reconstruction-manifest.yml  5. the rebuild  6. reconstruct verify --against"
           end
 
-          "restore order: 1. reconstruct check --root DEST  2. clone + bundle install + rake tools:*  " \
+          "restore order: #{check}2. clone + bundle install + rake tools:*  " \
             "3. restore the set, its attic-only entries aside (an attic inside a carried tree travels with it)  " \
             "4. enable + sync the remainder desk by desk (the Book's command path)  5. restore the attic-only " \
             "entries (after each source's first sync)  6. the rebuild  7. reconstruct verify --against"
