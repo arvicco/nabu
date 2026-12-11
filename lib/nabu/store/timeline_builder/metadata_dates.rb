@@ -109,6 +109,9 @@ module Nabu
           #                                   (radiocarbon / burial terminus; an edition inherits its
           #                                   manuscript's); place = the excavated findspot when provenanced
           "bdcamoes" => :structured,
+          "belgu" => :structured, # the find header's Date (centuries, CE years, a closing year
+          #                         span; prose raw only); place = the find place + the exact or
+          #                         locality coordinates ("geo")
           "ben-yehuda" => :structured, # upstream's period band of the person whose Hebrew it is
           #                               (900–1700; the ancient band open below, to 900), class
           #                               composition — the dump carries no finer date

@@ -1,0 +1,35 @@
+belgu:   # 02-sources row 492
+  adapter: Nabu::Adapters::Belgu
+  adopted: "2026-12-11"
+  axes: [turkic]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual   # a pinned, tagged release; a new snapshot is an adapter edit
+  # Belgü (belgu.org; github.com/humanova/belgu) — the catalogue of Old
+  # Turkic runic inscriptions: 750 finds (Orkhon and Mongolia, Yenisei,
+  # Altai, Talas, Fergana, Kazakhstan, Europe, the Turfan and Dunhuang
+  # manuscripts), every published edition of each side by side —
+  # bitig.kz (the N. Bazylkhan 2005 text base), the Turkic Academy's Türk
+  # Bitig Yazıtları Kataloğu (2023–2026), the Uppsala Database of Turkic
+  # Runiform Inscriptions and VATEC's Irk Bitig. Read from the author's
+  # GitHub release of the rendered site (tag snapshot-2026-12-08,
+  # belgu-offline-2026-12-08.zip, 757,699,527 bytes, sha256-pinned),
+  # unpacked whole (13,440 files, ~1.07 GB) → the new belgu-html reading.
+  # Document = find page with a reading (urn:nabu:belgu:<find>); passage =
+  # one line of one edition (…:<edition key>.<row>): the Unicode runic as
+  # text with the transcription as annotation, or the transcription when
+  # the edition prints no runic for the line. The ◇ lines (a sign of
+  # disputed value; the site shows only bitig.kz's font keys) keep the
+  # keys verbatim as an annotation and read their transcription. Every
+  # translation (modern, and the machine English) left out; descriptions,
+  # data sheets and images too. Date, find place, coordinates (exact and
+  # locality only), region, status and each edition's credit mined.
+  # Licence: per edition as Belgü states ("Texts, readings, translations,
+  # images and data stay under their sources' terms, as credited on the
+  # site."): bitig.kz ©, Uppsala CC BY-NC-SA 4.0, the catalogue and VATEC
+  # no licence stated; the inscriptions are public domain; admitted with
+  # credit → nc. Restricted fixtures in local/fixtures/belgu/.
+  # EXPECTED FIRST SYNC (the adapter over the whole unpacked release,
+  # 2026-12-11): 573 documents / 4,857 passages, 0 errors; 177 find
+  # pages skipped by rule (175 without a reading, 2 with only Sogdian or
+  # Brahmi readings) + 12,689 other release files skipped by rule, 0
+  # unrecognized. One GET (757.7 MB).
