@@ -3040,3 +3040,14 @@ it stands in single manuscripts of the 14th to 20th centuries, verse
 by verse where the project has versified it, otherwise column by
 column (169 manuscript transcriptions / 30,644 passages). Drafts; held
 for private research, credited.
+
+**`dsbc`** — the Digital Sanskrit Buddhist Canon (University of the
+West; keyed by the Nagarjuna Institute, Kathmandu), in the TEI
+conversion of the Intellexus project: the Mahāyāna sūtras, dhāraṇīs
+and the great tantras with their commentaries and sādhanas, the
+treatises of Nāgārjuna, Asaṅga, Vasubandhu, Candrakīrti and Śāntideva,
+the Mahāvastu and the avadānas, and the stotra and ritual literature
+of Nepalese Buddhism, in romanized Sanskrit (427 texts / 162,308
+passages). Works written or restored into Sanskrit in modern times are
+left out; 152 texts name their GRETIL counterpart. Noncommercial
+research use, credited.

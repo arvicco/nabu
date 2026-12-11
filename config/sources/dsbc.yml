@@ -5,7 +5,7 @@ dsbc:   # 02-sources row 493
   # śāstra, tantra, stotra, avadāna and vinaya — beside gretil's Buddhist
   # slice (the gretil precedent: language desk + domain desk).
   axes: [indic, buddhist]
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: manual   # the meta-repository is a 2026 working tree; a re-sync is a sparse pull of its DSBC cone
   # The Digital Sanskrit Buddhist Canon (University of the West; keyed by
   # the Nagarjuna Institute of Exact Methods, Kathmandu), from the TEI
