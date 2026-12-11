@@ -1,0 +1,25 @@
+comma:   # 02-sources row 502
+  adapter: Nabu::Adapters::Comma
+  adopted: "2026-12-11"
+  axes: [classical, romance]   # the Latin-continuum precedent (openmgh, corpus-corporum) + Old French
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual   # a pinned revision; widening the scope (config/comma/selection.yml) is a re-sync
+  # CoMMA (huggingface.co/datasets/comma-project/comma-jsonl, curated by
+  # Thibault Clérice, Inria) — UNCORRECTED HTR (Kraken, CATMuS models) of
+  # medieval manuscripts in Latin and Old French, 801–1600, harvested over
+  # IIIF from Biblissima+'s partners (the IRHT's BVMM, Gallica, e-codices,
+  # the Bayerische Staatsbibliothek …): "more than 23,000 manuscripts",
+  # "over 2.5 billion tokens", mean CER 9.7%. Seven JSONL parts at the
+  # pinned revision dfaacb6e, 26,820,995,350 bytes; one line = one
+  # digitization. Document = manuscript (urn:nabu:comma:<Biblissima Q-id>),
+  # passage = a block of 20 recognized lines (…:<n>), the margins after
+  # (…:m<n>); text_nature machine-htr. Mined: notBefore/notAfter (the
+  # witness's copying date), shelfmark with holding city and library,
+  # upstream's language fields; no origin place is carried.
+  # SCOPE (owner ruling 2026-12-11): a declared 200-manuscript SAMPLE first
+  # (config/comma/sample.tsv — 130 Latin, 70 French, spread over century and
+  # holding library), each fetched by one ranged GET of its line: 200
+  # requests, 91,207,025 bytes. The whole set is `scope: all` in
+  # config/comma/selection.yml — a config change, no code change.
+  # LICENCE: the dataset card "License: CC-BY 4.0" (YAML cc-by-4.0) →
+  # attribution.

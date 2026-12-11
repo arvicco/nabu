@@ -1,0 +1,33 @@
+{
+  "scope": "sample",
+  "rows": [
+    {
+      "id": "Q206689",
+      "part": "parts_0000.jsonl",
+      "offset": 0,
+      "bytes": 13161,
+      "language": "fre"
+    },
+    {
+      "id": "Q239912",
+      "part": "parts_0000.jsonl",
+      "offset": 13161,
+      "bytes": 11404,
+      "language": "fre"
+    },
+    {
+      "id": "Q209840",
+      "part": "parts_0000.jsonl",
+      "offset": 24565,
+      "bytes": 6873,
+      "language": "lat"
+    },
+    {
+      "id": "Q240708",
+      "part": "parts_0000.jsonl",
+      "offset": 31438,
+      "bytes": 2756,
+      "language": "lat"
+    }
+  ]
+}

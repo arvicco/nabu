@@ -1,0 +1,4 @@
+# The fixture selection: the four real lines of the trimmed part
+# (fetch/parts_0000.jsonl), their offsets into THAT file.
+scope: sample
+sample: sample.tsv

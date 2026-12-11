@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 40 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 41 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 10 December 2026)</span> |
 |---|---|---|---|---|
@@ -23,6 +23,7 @@ A source wears every desk it serves — these 40 answer this desk. Holdings are 
 | `cgpg` | texts | attribution | wired · manual | 232 docs / 18,701 passages |
 | `cllg-freed` | texts | attribution | wired · manual | 6,290 docs / 1,258,099 passages |
 | `cllg-sc` | texts | attribution | wired · manual | 366 docs / 94,713 passages |
+| `comma` | texts | attribution | not yet wired | not synced yet |
 | `corpus-corporum` | texts | nc | wired · manual | 5,263 docs / 902,214 passages |
 | `croala` | texts | attribution | wired · manual | 571 docs / 309,223 passages |
 | `damos` | texts | nc | wired · manual | 5,890 docs / 14,421 passages |

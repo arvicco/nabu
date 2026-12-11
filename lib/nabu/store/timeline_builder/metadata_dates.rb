@@ -151,6 +151,8 @@ module Nabu
           #                           as a century envelope (class composition, 7 of 368);
           #                           else the SC volumes' print years (EDITION_FALLBACK)
           "cme" => :edition_year_text,
+          "comma" => :structured, # each manuscript's notBefore/notAfter (the witness's copying
+          #                         date, no class); the holding library rides metadata only — no place
           "comenius" => :structured, # P153: the title page's docDate @when (one year), its
           #                            printed wording raw ("LÉTA PÁNĚ MDCXIX")
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
