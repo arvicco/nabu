@@ -51,10 +51,11 @@ module Nabu
   # it), scaled by the rows it recorded when it recorded them; with no
   # row at all, a conservative floor from the forecast's row count
   # (SHADOW_FLOOR_ROWS_PER_SECOND) — and returns the priced stages so the
-  # watcher's deadline covers slices + shadow together. And it refuses
-  # up front (check_shadow!) whenever a kill would land inside the stage
-  # or the run is long and unaccepted, naming the stage, its price, and
-  # the flags that proceed.
+  # watcher's estimate (its OVERRUN basis; the watcher kills only a
+  # stalled writer) covers slices + shadow together. And it refuses up
+  # front (check_shadow!) whenever a typed --deadline would land inside
+  # the stage or the run is long and unaccepted, naming the stage, its
+  # price, and the flags that proceed — except a heal (the heal note).
   #
   # == The full-rebuild fallback
   #
@@ -139,9 +140,23 @@ module Nabu
     # and its rows; the plan prices that unit BY ITS ROWS (price_write)
     # instead of repeating the slice stage's last run, and the priced
     # units join the returned stages so the watcher's estimate
-    # (refresh_estimate) and kill deadline cover the run they front.
+    # (refresh_estimate — the OVERRUN basis) covers the run it fronts.
+    #
+    # == The heal: never refused for length
+    #
+    # +heal+ (`index refresh` over slices that are ALL pending — the marker
+    # a killed or crashed index step leaves) prints the plan like any run
+    # but is never refused for being long: the failure line of a dead
+    # index step names `bin/nabu index refresh SLUG` as THE command that
+    # heals it, and that command must work as typed — a refusal asking
+    # for --accept-long or --deadline would hand the operator a chore for
+    # work the index already owes (2026-12-08). The run is supervised by
+    # the watcher's stall kill, which never kills a writer making
+    # progress, so the price is information, not a hazard. Only a typed
+    # --deadline that cannot cover the forecast still refuses: the
+    # operator's own flag would kill the run inside its stage.
     def gate!(history_path:, slugs:, accept_long:, out: $stderr, shadows: [], deadline_minutes: nil,
-              fallback: false, writes: {})
+              fallback: false, writes: {}, heal: false)
       return [] if slugs.empty?
 
       ledger = Store.connect(history_path, readonly: true) if File.exist?(history_path)
@@ -153,9 +168,14 @@ module Nabu
       out.puts(plans.flat_map { |each_plan| lines(each_plan) }) if plans.any?(&:total)
       out.puts(shadows.zip(priced).map { |forecast, stage| shadow_line(forecast, stage) }) unless priced.empty?
       out.puts(fallback_line(rebuild)) if rebuild
-      check_fallback!(rebuild, accept_long: accept_long, deadline_minutes: deadline_minutes) if rebuild
-      check_shadow!(plans, shadows, priced, accept_long: accept_long, deadline_minutes: deadline_minutes)
-      plans.each { |each_plan| check!(each_plan, accept_long: accept_long) }
+      if heal
+        out.puts("index preflight: heal — #{slugs.join(', ')} pending (a killed or crashed index step); a heal " \
+                 "is never refused for length, the price above is information")
+      end
+      long_ok = accept_long || heal
+      check_fallback!(rebuild, accept_long: long_ok, deadline_minutes: deadline_minutes) if rebuild
+      check_shadow!(plans, shadows, priced, accept_long: long_ok, deadline_minutes: deadline_minutes)
+      plans.each { |each_plan| check!(each_plan, accept_long: long_ok) }
       units = plans.flat_map { |each_plan| each_plan.stages.select { |stage| UNIT_STAGES.value?(stage.stage) } }
       priced + units + [rebuild].compact
     ensure

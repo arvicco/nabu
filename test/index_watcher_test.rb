@@ -54,98 +54,55 @@ class IndexWatcherTest < Minitest::Test
     held&.close
   end
 
-  # -- evidence coverage ----------------------------------------------------
+  # -- the kill policy --------------------------------------------------------
 
-  # A kill may only be armed on evidence that describes the run: for a
-  # named-scope command every non-corpus scope needs its OWN ledger
-  # history. A first sync's "estimate" is otherwise the corpus riders'
-  # seconds alone (measured 2026-11-12: a healthy 1.26M-row first-sync
-  # shadow build killed at the 15m floor armed off 40.9s of corpus rows).
-  def test_evidence_covers_requires_every_named_scope_to_have_history
-    ledger = Sequel.sqlite
-    ledger.create_table(:stage_timings) do
-      primary_key :id
-      String :kind, null: false
-      String :scope, null: false
-      String :stage, null: false
-      Float :seconds, null: false
-      Integer :rows
-      Time :finished_at, null: false
-    end
-    ledger[:stage_timings].insert(kind: "sync", scope: "corpus", stage: "stats", seconds: 40.9,
-                                  finished_at: Time.now)
-    ledger[:stage_timings].insert(kind: "sync", scope: "pap", stage: "index", seconds: 120.0,
-                                  finished_at: Time.now)
-
-    refute Watcher.evidence_covers?(ledger, kind: "sync", scopes: %w[newsrc corpus]),
-           "a first sync has no own-scope history — corpus riders are not evidence about it"
-    assert Watcher.evidence_covers?(ledger, kind: "sync", scopes: %w[pap corpus])
-    assert Watcher.evidence_covers?(ledger, kind: "sync", scopes: nil),
-           "an unscoped command's estimate sums everything — full coverage by construction"
-    refute Watcher.evidence_covers?(ledger, kind: "sync", scopes: %w[pap newsrc corpus]),
-           "one uncovered scope poisons the whole estimate"
+  # The default never kills on wall time: an estimate is one past run
+  # (2026-12-08: a 15-minute kill armed off a ledger estimate taken when
+  # the source was a seventh of its size killed the writer at 3,446,000
+  # of 3,446,025 rows). Only a typed --deadline arms a wall-clock kill.
+  def test_no_estimate_ever_arms_a_wall_clock_kill
+    assert_nil Watcher.deadline_for
+    assert_nil Watcher.deadline_for(override_minutes: nil)
   end
 
-  def test_evidence_coverage_is_stage_grained_because_killed_runs_flush_partial_history
-    ledger = Sequel.sqlite
-    ledger.create_table(:stage_timings) do
-      primary_key :id
-      String :kind, null: false
-      String :scope, null: false
-      String :stage, null: false
-      Float :seconds, null: false
-      Integer :rows
-      Time :finished_at, null: false
-    end
-    # The killed first sync's residue: fetch and load flushed, the index
-    # stage (the one the kill endangers) never did.
-    ledger[:stage_timings].insert(kind: "sync", scope: "pap", stage: "fetch", seconds: 59.0,
-                                  finished_at: Time.now)
-    ledger[:stage_timings].insert(kind: "sync", scope: "pap", stage: "load", seconds: 589.0,
-                                  finished_at: Time.now)
-
-    assert Watcher.evidence_covers?(ledger, kind: "sync", scopes: %w[pap corpus]),
-           "scope-level coverage exists"
-    refute Watcher.evidence_covers?(ledger, kind: "sync", scopes: %w[pap corpus],
-                                            stages: Watcher::REFRESH_STAGES),
-           "but the index stages have no history — the estimate omits the dominant cost, no kill"
-
-    ledger[:stage_timings].insert(kind: "sync", scope: "pap", stage: "index_slice", seconds: 900.0,
-                                  finished_at: Time.now)
-    assert Watcher.evidence_covers?(ledger, kind: "sync", scopes: %w[pap corpus],
-                                            stages: Watcher::REFRESH_STAGES),
-           "a completed index stage makes the history honest evidence"
+  def test_an_explicit_deadline_is_a_wall_clock_kill_and_zero_disables_it
+    assert_equal 600, Watcher.deadline_for(override_minutes: 10)
+    assert_nil Watcher.deadline_for(override_minutes: 0)
   end
 
-  # -- deadline arithmetic --------------------------------------------------
-
-  def test_the_deadline_prices_estimate_uncertainty_at_two_and_a_half_times
-    assert_in_delta 2.5 * 3_600, Watcher.deadline_for(estimate: 3_600)
-  end
-
-  def test_the_deadline_never_falls_below_the_floor
-    assert_equal Watcher::MIN_DEADLINE_SECONDS, Watcher.deadline_for(estimate: 30)
-  end
-
-  def test_no_estimate_means_no_deadline_only_heartbeats
-    assert_nil Watcher.deadline_for(estimate: nil)
-    assert_nil Watcher.deadline_for(estimate: 0)
-  end
-
-  def test_the_flag_overrides_the_estimate_and_zero_disables_the_kill
-    assert_equal 600, Watcher.deadline_for(estimate: 3_600, override_minutes: 10)
-    assert_nil Watcher.deadline_for(estimate: 3_600, override_minutes: 0)
-  end
-
-  def test_an_unarmed_default_ignores_the_estimate_but_obeys_the_flag
-    assert_nil Watcher.deadline_for(estimate: 3_600, arm_default: false)
-    assert_equal 600, Watcher.deadline_for(estimate: 3_600, override_minutes: 10, arm_default: false)
+  def test_the_stall_kill_arms_by_default_and_never_on_a_no_kill_command_or_deadline_zero
+    assert_equal Watcher::STALL_KILL_SECONDS, Watcher.stall_kill_for
+    assert_equal Watcher::STALL_KILL_SECONDS, Watcher.stall_kill_for(override_minutes: 10)
+    assert_nil Watcher.stall_kill_for(override_minutes: 0), "--deadline 0 means never kill"
+    assert_nil Watcher.stall_kill_for(arm_default: false), "a rebuild arms no kill unless asked"
   end
 
   def test_the_unarmed_default_announces_itself_as_a_policy_not_a_gap
     line = Watcher.arming_line(deadline: nil, estimate: 3_600, kill_default: false)
     assert_match(/heartbeats only — this command arms no kill by default/, line)
     assert_match(/--deadline MINUTES arms one/, line)
+  end
+
+  def test_the_default_arming_line_names_the_stall_kill_and_the_estimate_only_as_the_overrun_basis
+    line = Watcher.arming_line(deadline: nil, estimate: 360, stall_kill: Watcher::STALL_KILL_SECONDS)
+    assert_match(/armed — kills the writer only after 30m00s with NO progress/, line)
+    assert_match(/a slow writer is never killed; ledger estimate ~6m00s, an OVERRUN line past 2x it/, line)
+  end
+
+  # A typed --deadline is the kill's basis — the line says so, never
+  # "the ledger's estimate" (the sync line once named the estimate even
+  # when the deadline came from the flag).
+  def test_an_explicit_deadline_names_the_flag_as_its_basis
+    line = Watcher.arming_line(deadline: 1_800, estimate: 360, stall_kill: Watcher::STALL_KILL_SECONDS)
+    assert_match(/armed — kills the writer at 30m00s wall clock \(--deadline\), or after 30m00s with NO progress/,
+                 line)
+    refute_match(/the ledger's/, line)
+  end
+
+  def test_ps_cpu_times_parse_in_every_shape
+    assert_in_delta 1.23, Watcher.cpu_seconds("0:01.23")
+    assert_in_delta 3_723, Watcher.cpu_seconds("01:02:03")
+    assert_in_delta 86_400 + 3_723, Watcher.cpu_seconds("1-01:02:03")
   end
 
   def test_the_estimate_sums_each_stages_latest_ledger_row
@@ -299,12 +256,28 @@ class IndexWatcherTest < Minitest::Test
     pid
   end
 
-  def watcher(writer_pid:, deadline:, slug: nil)
+  # A writer that TICKS (freshens the heartbeat every 50ms) and ignores
+  # SIGTERM: progressing work only a wall clock or SIGKILL ends.
+  def spawn_ticking_writer
+    heartbeat = @heartbeat
+    fork do
+      trap("TERM") { nil }
+      loop do
+        File.write(heartbeat, "load_tick 2000\nstage index slice: pap\n")
+        sleep 0.05
+      end
+    end
+  end
+
+  def watcher(writer_pid:, deadline:, slug: nil, stall_kill: nil, estimate: nil)
     File.write(@heartbeat, "stage index slice: pap\n")
     Watcher.new(writer_pid: writer_pid, heartbeat_path: @heartbeat, fulltext_path: @fulltext_path,
                 label: "index refresh pap", deadline: deadline, slug: slug, log_path: @log,
-                sample_seconds: 0.05, stall_seconds: 0.2, heartbeat_every: 0.2, kill_grace: 0.3)
+                sample_seconds: 0.05, stall_seconds: 0.2, heartbeat_every: 0.2, kill_grace: 0.3,
+                stall_kill: stall_kill, estimate: estimate, overrun_floor: 0, overrun_every: 60)
   end
+
+  def watcher_running?(pid) = Process.wait(pid, Process::WNOHANG).nil?
 
   # The fulltext a killed bulk write leaves: a journaled intent under the
   # writer's pid, deletemerge=0 applied, the slice marked finished by an
@@ -337,10 +310,107 @@ class IndexWatcherTest < Minitest::Test
     db = Nabu::Store.connect_fulltext(@fulltext_path, readonly: true)
     assert_equal 10, db[:passages_fts_config].where(k: "deletemerge").get(:v), "deletemerge restored"
     assert_empty db[Intents::TABLE].all
-    assert Indexer.slice_pending?(db, "pap"), "the killed slice reads pending — the next sync heals it"
+    assert Indexer.slice_pending?(db, "pap"), "the killed slice reads pending — index refresh heals it"
     db.disconnect
     refute File.exist?("#{@fulltext_path}-wal") && File.size("#{@fulltext_path}-wal").positive?,
            "the WAL was truncated"
+  end
+
+  # THE ORDER (2026-12-08): a writer making progress is never killed.
+  # It ticks well past twice its estimate: the OVERRUN line prints, the
+  # writer lives.
+  def test_a_writer_ticking_past_its_estimate_is_never_killed
+    @writer = spawn_ticking_writer
+    w = watcher(writer_pid: @writer, deadline: nil, stall_kill: 0.5, estimate: 0.1)
+    @watcher_pid = w.start!
+    sleep 1.5 # three stall windows, fifteen estimates
+
+    assert watcher_running?(@watcher_pid), "the watcher still watches"
+    assert Watcher.alive?(@writer), "a ticking writer is never killed, however far past its estimate"
+    log = File.read(@log)
+    assert_match(/OVERRUN — index refresh pap running .*, past 2× its ledger estimate .*still running, no kill/, log)
+    refute_match(/killing/, log)
+    w.stop!
+    @watcher_pid = nil
+  end
+
+  # No tick, no index-file write, no CPU for the stall window: the writer
+  # is blocked, not slow — the stall kill fires, the hygiene leaves the
+  # slice pending and names the one command that heals it.
+  def test_a_writer_with_no_progress_for_the_stall_window_is_killed
+    @writer = spawn_stuck_writer
+    seed_killed_bulk_state(@writer)
+    @watcher_pid = watcher(writer_pid: @writer, deadline: nil, slug: "pap", stall_kill: 0.5).start!
+    Process.wait(@watcher_pid)
+    _, status = Process.wait2(@writer)
+    @writer = nil
+    @watcher_pid = nil
+
+    assert_equal Signal.list.fetch("KILL"), status.termsig
+    log = File.read(@log)
+    assert_match(/no progress for .* no heartbeat tick, no write to fulltext.sqlite3 or its WAL, no CPU .* killing it/,
+                 log)
+    assert_match(%r{slice pap left pending — heal: bin/nabu index refresh pap\z}, log.lines.last.chomp)
+    db = Nabu::Store.connect_fulltext(@fulltext_path, readonly: true)
+    assert Indexer.slice_pending?(db, "pap")
+    db.disconnect
+  end
+
+  # An fts5 merge or a shadow build ticks nothing for minutes but WRITES
+  # the index file: file growth alone is progress, and the stall clock
+  # starts only once the writes stop.
+  def test_index_file_growth_alone_counts_as_progress
+    @writer = spawn_stuck_writer
+    seed_killed_bulk_state(@writer)
+    @watcher_pid = watcher(writer_pid: @writer, deadline: nil, slug: "pap", stall_kill: 0.5).start!
+    db = Nabu::Store.connect_fulltext(@fulltext_path)
+    db.create_table(:growth) { String :payload }
+    15.times do
+      db[:growth].insert(payload: "x" * 4_096)
+      sleep 0.1
+    end
+    assert watcher_running?(@watcher_pid), "a writer whose index file keeps growing is not stalled"
+    assert Watcher.alive?(@writer)
+    db.disconnect
+
+    Process.wait(@watcher_pid)
+    _, status = Process.wait2(@writer)
+    @writer = nil
+    @watcher_pid = nil
+    assert_equal Signal.list.fetch("KILL"), status.termsig, "once the writes stop, the stall clock runs out"
+  end
+
+  # A read-heavy phase (a sidecar diff walk, a census snapshot, a sort
+  # spilling to the temp dir) ticks nothing and writes nothing inside one
+  # statement, but burns CPU: the writer's process tree spending CPU is
+  # progress too.
+  def test_cpu_spent_by_the_writer_counts_as_progress
+    @writer = fork do
+      trap("TERM") { nil }
+      loop { nil }
+    end
+    w = watcher(writer_pid: @writer, deadline: nil, stall_kill: 0.5)
+    @watcher_pid = w.start!
+    sleep 1.5
+
+    assert watcher_running?(@watcher_pid)
+    assert Watcher.alive?(@writer), "a writer burning CPU is working, not blocked"
+    w.stop!
+    @watcher_pid = nil
+  end
+
+  # The operator's typed --deadline stays a wall-clock kill: their choice,
+  # progress or not.
+  def test_an_explicit_deadline_still_kills_a_progressing_writer_at_the_wall_clock
+    @writer = spawn_ticking_writer
+    @watcher_pid = watcher(writer_pid: @writer, deadline: 0.6, stall_kill: 30).start!
+    Process.wait(@watcher_pid)
+    _, status = Process.wait2(@writer)
+    @writer = nil
+    @watcher_pid = nil
+
+    assert_equal Signal.list.fetch("KILL"), status.termsig
+    assert_match(/deadline .* passed — killing the writer/, File.read(@log))
   end
 
   # A writer QUEUED at the catalog write window is waiting, not working:

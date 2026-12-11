@@ -100,10 +100,10 @@ class IndexPreflightTest < Minitest::Test
 
   def history_path = File.join(@dir, "history.sqlite3")
 
-  def gate(slugs: %w[ndl wellcome], shadows: [shadow], accept_long: false, deadline: nil)
+  def gate(slugs: %w[ndl wellcome], shadows: [shadow], accept_long: false, deadline: nil, heal: false)
     out = StringIO.new
     priced = Preflight.gate!(history_path: history_path, slugs: slugs, accept_long: accept_long, out: out,
-                             shadows: shadows, deadline_minutes: deadline)
+                             shadows: shadows, deadline_minutes: deadline, heal: heal)
     [priced, out.string]
   end
 
@@ -115,18 +115,16 @@ class IndexPreflightTest < Minitest::Test
     record("corpus", "fts_shadow", 3_600)
   end
 
-  def test_an_unledgered_shadow_left_the_deadline_blind_and_the_forecast_prices_it
+  def test_an_unledgered_shadow_left_the_estimate_blind_and_the_forecast_prices_it
     plant_the_incident_ledger
     slices = Nabu::IndexWatcher.ledger_estimate(@ledger, kind: "sync", scopes: %w[ndl wellcome corpus],
                                                          stages: Nabu::IndexWatcher::REFRESH_STAGES)
-    blind = Nabu::IndexWatcher.deadline_for(estimate: slices)
 
-    assert_operator blind, :<, 3_600, "the slice-only deadline dies inside the hour-long shadow (the incident)"
+    assert_operator slices, :<, 3_600, "the slice-only estimate misses the hour-long shadow (the incident)"
     priced, out = gate(accept_long: true)
-    deadline = Nabu::IndexWatcher.deadline_for(estimate: slices + priced.sum(&:seconds))
 
     assert_equal([["corpus", "fts_shadow", 3_600.0]], priced.map { |row| [row.scope, row.stage, row.seconds] })
-    assert_operator deadline, :>=, (748 + 35 + 3_600) * Nabu::IndexWatcher::DEADLINE_FACTOR
+    assert_operator slices + priced.sum(&:seconds), :>=, 748 + 35 + 3_600, "the estimate prices the shadow"
     assert_match(/fts_shadow \(corpus — ndl \+ wellcome\).*~95,000,000 rows.*60m00s/, out)
   end
 
@@ -379,9 +377,37 @@ class IndexPreflightTest < Minitest::Test
     estimate = Preflight.refresh_estimate(@ledger, scopes: %w[e-rara corpus], priced: priced)
 
     assert_in_delta 246.1 * 4_244_712 / 1_072_513.0, estimate, 0.01
-    assert_operator Nabu::IndexWatcher.deadline_for(estimate: estimate), :>, 2_400,
-                    "the deadline now covers the run it fronts (2.5x ~16m)"
+    assert_operator estimate, :>, 15 * 60, "the estimate now prices the run it fronts (~16m, not the 4m last run)"
     assert_in_delta 246.1, Preflight.refresh_estimate(@ledger, scopes: %w[e-rara corpus], priced: []), 0.01,
                     "without a forecast the ledger's last runs, as before"
+  end
+
+  # -- the heal: never refused for length -----------------------------------
+
+  # A dead index step's failure line names `bin/nabu index refresh SLUG`;
+  # over its pending slice that command must run as typed — the price
+  # prints, the length never refuses.
+  def test_a_heal_prints_its_price_but_is_never_refused_for_length
+    plant_the_incident_ledger
+    assert_raises(Preflight::Refused) { gate }
+
+    priced, out = gate(heal: true)
+    assert_equal ["fts_shadow"], priced.map(&:stage)
+    assert_match(/fts_shadow \(corpus — ndl \+ wellcome\).*60m00s/, out, "the price still prints")
+    assert_match(/index preflight: heal — ndl, wellcome pending .* never refused for length/, out)
+  end
+
+  def test_a_heal_with_an_unpriced_shadow_proceeds
+    assert_raises(Preflight::Refused) { gate(slugs: %w[ndl], shadows: [shadow(slugs: %w[ndl])]) }
+    priced, = gate(slugs: %w[ndl], shadows: [shadow(slugs: %w[ndl])], heal: true)
+    refute(priced.find { |stage| stage.stage == "fts_shadow" }.ledgered, "the unpriced shadow is not a refusal")
+  end
+
+  # The operator's own typed --deadline still refuses when it would kill
+  # the heal inside its stage: their flag, their wall clock.
+  def test_a_heal_still_refuses_a_typed_deadline_that_cannot_cover_it
+    plant_the_incident_ledger
+    error = assert_raises(Preflight::Refused) { gate(heal: true, deadline: 30) }
+    assert_match(/--deadline 30 cannot cover it/, error.message)
   end
 end

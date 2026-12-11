@@ -216,6 +216,10 @@ module Nabu
             "Leaves this source's search-index slice for later: the source is declared index_policy: " \
             "deferred (a paced crawl), so the new documents are not searchable until `nabu index refresh " \
             "<slug>` runs — once per crawl wave."
+      stage :index_step_heal, /\Aindex heal: \S+ — the index step failed\b/,
+            "Re-runs this source's index step once after it failed: the slice it left is healed in place, " \
+            "so the sync still ends searchable; a second failure ends the sync and names " \
+            "`bin/nabu index refresh <slug>`."
       stage :alignment_registry_refresh, /\Aalignment refs: \S+ — registry changed\b/,
             "Rebuilds the verse-alignment index alone: config/alignments.yml changed since it was built and " \
             "this source holds a witness, so `nabu align` sees the new registry without a full rebuild."

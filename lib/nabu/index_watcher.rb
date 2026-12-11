@@ -27,23 +27,44 @@ module Nabu
   #     suspected only when the marker is an index stage) and repeats it
   #     every HEARTBEAT_EVERY while the stall lasts — a grind becomes a
   #     visible, timed event instead of a hang.
-  #   - DEADLINE: at ~2× the stage ledger's estimate (deadline_for — never
-  #     under MIN_DEADLINE_SECONDS; the command's --deadline flag
-  #     overrides, 0 disables the kill; no history = heartbeats only) it
+  #   - THE STALL KILL (the default): the watcher never kills a writer
+  #     that is making progress. It kills only after STALL_KILL_SECONDS in
+  #     which the writer showed NO progress of any kind — no heartbeat
+  #     tick, no write to the fulltext file or its WAL/journal (the size
+  #     or mtime of either moving: an fts5 merge, the shadow build — a
+  #     table inside the same file — and a checkpoint all write there
+  #     while ticking nothing), and no CPU spent by the writer's process
+  #     tree (the read-only phases: a sidecar diff walk, a census
+  #     snapshot, a sort that spills to the temp dir — inside one
+  #     GVL-held statement, nothing can tick) — and while it was not
+  #     queued at the catalog write window. What is left is a writer
+  #     that is blocked, not slow.
+  #     WHY no wall clock by default (2026-12-08): an `index refresh`
+  #     armed a 15-minute kill off a ledger estimate taken when the
+  #     source was a seventh of its size, and killed the writer at
+  #     3,446,000 of 3,446,025 rows; on 2026-11-21 the same clock killed
+  #     a near-finished consolidation twice, and an hour-long shadow
+  #     build three times — every kill discarded the whole build. An
+  #     estimate is one past run: overrunning it is information (the
+  #     OVERRUN line), never evidence of a hang.
+  #   - DEADLINE: only when the operator types --deadline N (deadline_for)
+  #     — then a wall-clock kill at N minutes, their explicit choice;
+  #     --deadline 0 disables every kill, the stall kill included. A kill
   #     SIGTERMs the writer, and SIGKILLs it after KILL_GRACE_SECONDS — a
   #     GVL-held statement never runs the TERM handler, which is the point.
-  #     The estimate must price EVERY stage the run will pay, not just the
-  #     ones its delta engages: an `index refresh` whose slices priced
-  #     ~13m ran an hour-long whole-index shadow build the estimate never
-  #     named, and the kill — three times — discarded the whole build. So
-  #     the refresh adds the preflight's priced shadow forecast
-  #     (IndexPreflight's shadow note) to the slice estimate it arms from.
+  #   - OVERRUN: the run's estimate (and each budgeted stage's) passed by
+  #     OVERRUN_FACTOR prints one line, repeated every OVERRUN_EVERY while
+  #     it lasts — "still running, no kill".
   #   - HYGIENE, after a kill or after the writer died on its own without a
   #     clean finish: the work its ensure-blocks never ran — a read-write
   #     connect (which replays the engine-config intent journal, restoring
   #     the persisted merge settings — Store::EngineIntents), a TRUNCATE
   #     checkpoint of the WAL, and the refreshed source's slice marker left
-  #     honestly PENDING so the next sync heals it.
+  #     honestly PENDING — its line names the one command that heals it
+  #     (`bin/nabu index refresh SLUG`, no flags: a heal over a pending
+  #     marker is never refused for length — IndexPreflight's heal note).
+  #     A detached run (Ops::LongRuns::LoadRun) runs that heal itself,
+  #     once, before it reports a failure.
   #
   # A clean finish (the supervised block returns or raises — its own
   # ensure-blocks ran) writes "stop" down a pipe; the watcher exits
@@ -76,68 +97,52 @@ module Nabu
     )
     # A writer QUEUED at the catalog write window (its last heartbeat event
     # is the window's waiting announcement) is waiting, not working — that
-    # time is excluded from the kill clock. The deadline prices the
-    # writer's OWN work; the holder it waits on runs under its own watcher.
+    # time is excluded from the kill clocks (the stall kill reads it as
+    # not-stalled). The holder it waits on runs under its own watcher.
     WAITING_EVENT = /\Anote catalog write window: .+ waiting on /
-    # The deadline is DEADLINE_FACTOR × the ledger estimate, floored: a
-    # seconds-scale estimate must not arm a seconds-scale kill (statement
-    # variance on a cold page cache alone exceeds it). The factor prices
-    # estimate UNCERTAINTY, not the estimate (owner, 2026-11-12, after a
-    # healthy first-sync shadow build was killed at the floor): a ledger
-    # estimate is one past run, so the killer stands well back from it.
+    # The suggested explicit deadline's ratio over a priced total (the
+    # preflight's refusals name `--deadline N` sized by it) — a ledger
+    # estimate is one past run, so a hand-typed killer stands well back.
     DEADLINE_FACTOR = 2.5
     MIN_DEADLINE_SECONDS = 15 * 60
     KILL_GRACE_SECONDS = 30
-    # The OVERRUN line: a stage that announced a ledger estimate and is
-    # still open at OVERRUN_FACTOR × it earns one line — informational,
-    # never a kill (the rebuild arms none by default; see deadline_for).
+    # The stall kill's window (class note): this long with NO progress of
+    # any kind — tick, index-file write, process-tree CPU — before a kill.
+    # Three times the first stall line's threshold, so the stall lines at
+    # 10, 15, 20 and 25 minutes have announced it; a working writer shows
+    # one of the three signals within seconds (a tick per 2,000-row batch,
+    # a WAL append per commit, CPU continuously), so only a BLOCKED writer
+    # can go this long without any.
+    STALL_KILL_SECONDS = 30 * 60
+    # The OVERRUN line: a run (or a stage that announced a ledger
+    # estimate) still open at OVERRUN_FACTOR × it earns one line, again
+    # every OVERRUN_EVERY while it lasts — informational, never a kill.
     # const: a policy ratio and floor, not a corpus measurement — floored
     # so a seconds-scale estimate cannot shout over cache noise.
     OVERRUN_FACTOR = 2
     OVERRUN_FLOOR_SECONDS = 5 * 60
+    OVERRUN_EVERY = 30 * 60
+    # The files whose size or mtime moving counts as progress: the
+    # fulltext file itself (the shadow build writes a table inside it)
+    # and its WAL / rollback journal. Never the -shm: readers touch it.
+    PROGRESS_SUFFIXES = ["", "-wal", "-journal"].freeze
 
-    # The kill deadline in seconds, or nil (heartbeats only): the flag
-    # wins (0 = never kill); else DEADLINE_FACTOR × +estimate+, floored.
-    # +arm_default+ false means the command never arms a kill from history
-    # alone — only an explicit flag does. Rebuilds run that way: a
-    # rebuild's ledger estimate is a backward-looking sum, and the very
-    # rebuilds that matter most are the ones that GROW past it (new
-    # sources, a re-flagged lane, a new storage layout) — a kill armed at
-    # 2× yesterday would execute the crash-loss incident on purpose.
-    def self.deadline_for(estimate:, override_minutes: nil, arm_default: true)
-      unless override_minutes.nil?
-        return override_minutes.to_f.positive? ? override_minutes.to_f * 60 : nil
-      end
-      return nil unless arm_default
-      return nil if estimate.nil? || !estimate.positive?
-
-      [estimate * DEADLINE_FACTOR, MIN_DEADLINE_SECONDS].max
+    # The WALL-CLOCK kill deadline in seconds, or nil: only an explicit
+    # positive --deadline arms one (class note — the default never kills
+    # on wall time; an estimate is never a kill basis).
+    def self.deadline_for(override_minutes: nil)
+      override_minutes.to_f.positive? ? override_minutes.to_f * 60 : nil
     end
 
-    # A kill may only be armed on evidence that DESCRIBES the run: every
-    # named non-corpus scope must carry its own history under +kind+, or
-    # the summed "estimate" is just the corpus riders' seconds — about a
-    # first sync it says nothing (measured 2026-11-12: a healthy
-    # 1.26M-row first-sync shadow build killed at the floor, armed off
-    # 40.9s of corpus rows). nil +scopes+ = an unscoped command whose
-    # estimate sums everything it will run: covered by construction.
-    # +stages+ names the stage class whose history must exist (a killed
-    # run flushes the stages that FINISHED, so scope-level history can
-    # exist while the dominant stage — the one the kill endangers — has
-    # no row at all; measured 2026-11-12, the rerun after the first
-    # kill: fetch+parse rows summed to an 11m25s "estimate" with the
-    # index stage absent from it entirely).
-    def self.evidence_covers?(ledger, kind:, scopes:, stages: nil)
-      return true if scopes.nil?
+    # The stall kill's window in seconds, or nil: armed by default;
+    # disabled by an explicit --deadline 0 (never kill) and by a command
+    # whose default arms no kill at all (+arm_default+ false — the
+    # rebuilds: an hours-long owner-fired run is never killed unasked).
+    def self.stall_kill_for(override_minutes: nil, arm_default: true)
+      return nil if !override_minutes.nil? && !override_minutes.to_f.positive?
+      return nil unless arm_default
 
-      own = scopes - ["corpus"]
-      return true if own.empty?
-      return false unless Store::StageTimings.table?(ledger)
-
-      rows = ledger[Store::StageTimings::TABLE].where(kind: kind, scope: own)
-      rows = rows.where(stage: stages) if stages
-      covered = rows.distinct.select_map(:scope)
-      (own - covered).empty?
+      STALL_KILL_SECONDS
     end
 
     # The stage ledger's estimate for a command: the sum of the LATEST row
@@ -158,24 +163,48 @@ module Nabu
 
     def self.alive?(pid) = ProcessProbe.alive?(pid)
 
-    # The one line a supervised command opens with: what the watcher will
-    # do, and on what evidence. The CLI prints it whenever a kill is armed,
-    # and the heartbeats-only case on a tty alone — honesty on a screen,
-    # never noise in a log (the no-estimate note's P78-r3 rule).
-    def self.arming_line(deadline:, estimate:, kill_default: true)
-      fmt = Object.new.extend(DurationFormat)
-      if deadline.nil?
-        unless kill_default
-          return "index watcher: heartbeats only — this command arms no kill by default " \
-                 "(--deadline MINUTES arms one)"
-        end
-        return "index watcher: heartbeats only — no kill deadline (--deadline MINUTES arms one)" if estimate
+    # The one command that heals a pending slice: no flags — a heal over
+    # a pending marker is never refused for length (IndexPreflight).
+    def self.heal_command(slugs) = "bin/nabu index refresh #{Array(slugs).join(' ')}"
 
-        return "index watcher: heartbeats only — no ledger estimate for this run (--deadline MINUTES arms a kill)"
+    # ps's cumulative CPU time ("[[dd-]hh:]mm:ss[.cc]") as seconds.
+    def self.cpu_seconds(text)
+      days, clock = text.include?("-") ? text.split("-", 2) : [0, text]
+      parts = clock.split(":").map(&:to_f).reverse
+      (days.to_i * 86_400) + parts[0].to_f + (parts[1].to_f * 60) + (parts[2].to_f * 3_600)
+    end
+
+    # The one line a supervised command opens with: what the watcher will
+    # do, and on what basis. The CLI prints it whenever a wall-clock kill
+    # is armed (the operator's --deadline), and the default (the stall
+    # kill, or heartbeats only) on a tty alone — honesty on a screen,
+    # never noise on every logged sync (the P78-r3 rule); the watcher's
+    # own stall, overrun and kill lines reach the log when they fire. A
+    # wall-clock deadline only ever comes from --deadline, so the line
+    # names the flag as its basis — the ledger estimate is named only as
+    # what the OVERRUN line measures against.
+    def self.arming_line(deadline:, estimate:, stall_kill: nil, kill_default: true)
+      fmt = Object.new.extend(DurationFormat)
+      overrun = ""
+      overrun = "; ledger estimate ~#{fmt.format_duration(estimate)}, an OVERRUN line past #{OVERRUN_FACTOR}x it" if
+        estimate
+      stall = "after #{fmt.format_duration(stall_kill)} with NO progress (no tick, no index-file write, no CPU)" if
+        stall_kill
+      if deadline
+        also = stall ? ", or #{stall}" : ""
+        return "index watcher: armed — kills the writer at #{fmt.format_duration(deadline)} wall clock " \
+               "(--deadline)#{also}#{overrun}; --deadline 0 disables"
       end
-      basis = estimate ? "the ledger's #{fmt.format_duration(estimate)} estimate" : "--deadline"
-      "index watcher: armed — kills the writer at #{fmt.format_duration(deadline)} (#{basis}; " \
-        "--deadline 0 disables)"
+      if stall
+        return "index watcher: armed — kills the writer only #{stall}; a slow writer is never killed" \
+               "#{overrun}; --deadline 0 disables"
+      end
+      unless kill_default
+        return "index watcher: heartbeats only — this command arms no kill by default " \
+               "(--deadline MINUTES arms one)"
+      end
+
+      "index watcher: heartbeats only — --deadline 0: no kill"
     end
 
     # The sync stages an index refresh runs (Indexer.refresh_source!'s
@@ -190,14 +219,18 @@ module Nabu
     # process, the heartbeat file fed through the progress tee the block
     # receives (call it on the command's reporter), and a clean stop —
     # heartbeat file removed — however the block ends.
+    # +stall_kill+ (seconds, nil = none) arms the stall kill; +estimate+
+    # (seconds, nil = none) is the run's ledger estimate the OVERRUN line
+    # measures against.
     def self.supervise(label:, fulltext_path:, deadline:, heartbeat_path: nil, slug: nil, log_path: nil,
-                       echo: false)
+                       echo: false, stall_kill: nil, estimate: nil)
       heartbeat_path ||= File.join(File.dirname(fulltext_path), ".index-writer-#{Process.pid}.heartbeat")
       FileUtils.mkdir_p(File.dirname(heartbeat_path))
       heartbeat = Heartbeat.new(heartbeat_path)
       heartbeat.beat!("start #{label}")
       watcher = new(writer_pid: Process.pid, heartbeat_path: heartbeat_path, fulltext_path: fulltext_path,
-                    label: label, deadline: deadline, slug: slug, log_path: log_path, echo: echo)
+                    label: label, deadline: deadline, slug: slug, log_path: log_path, echo: echo,
+                    stall_kill: stall_kill, estimate: estimate)
       watcher.start!
       begin
         yield ->(progress) { tee(progress, heartbeat) }
@@ -274,7 +307,8 @@ module Nabu
 
     def initialize(writer_pid:, heartbeat_path:, fulltext_path:, label:, deadline:, slug: nil, log_path: nil,
                    echo: false, sample_seconds: SAMPLE_SECONDS, stall_seconds: STALL_SECONDS,
-                   heartbeat_every: HEARTBEAT_EVERY, kill_grace: KILL_GRACE_SECONDS)
+                   heartbeat_every: HEARTBEAT_EVERY, kill_grace: KILL_GRACE_SECONDS, stall_kill: nil,
+                   estimate: nil, overrun_floor: OVERRUN_FLOOR_SECONDS, overrun_every: OVERRUN_EVERY)
       @writer_pid = writer_pid
       @heartbeat_path = heartbeat_path
       @fulltext_path = fulltext_path
@@ -287,6 +321,10 @@ module Nabu
       @stall = stall_seconds
       @heartbeat_every = heartbeat_every
       @kill_grace = kill_grace
+      @stall_kill = stall_kill
+      @estimate = estimate&.positive? ? estimate : nil
+      @overrun_floor = overrun_floor
+      @overrun_every = overrun_every
     end
 
     # Fork the watcher; returns its pid.
@@ -349,22 +387,110 @@ module Nabu
       last_line = nil
       waited = 0.0
       last_sample = started
+      @last_progress = started
+      @signature = progress_signature
       loop do
         return if stopped?(stop_reader)
         return writer_died! unless self.class.alive?(@writer_pid)
 
         sample = now
-        waited += sample - last_sample if waiting_at_write_window?
+        waiting = waiting_at_write_window?
+        waited += sample - last_sample if waiting
         last_sample = sample
+        @last_progress = sample if progressed? || waiting
         age = tick_age(started)
         if age >= @stall && (last_line.nil? || now - last_line >= @heartbeat_every)
           say(stall_line(age))
           last_line = now
         end
-        overrun = overrun_line
-        say(overrun) if overrun
+        [overrun_line, run_overrun_line(sample - started - waited)].compact.each { |line| say(line) }
         return deadline!(waited) if @deadline && now - started - waited >= @deadline
+        return stall_kill! if @stall_kill && now - @last_progress >= @stall_kill
       end
+    end
+
+    # == Progress (the stall kill's evidence — class note)
+    #
+    # One sample's signature: the heartbeat's mtime (a tick), each
+    # PROGRESS_SUFFIXES file's size and mtime (an index-file write), and
+    # the CPU seconds of the writer's process tree (work inside a
+    # statement that writes nothing yet). Any change between samples is
+    # progress.
+    def progress_signature
+      files = PROGRESS_SUFFIXES.map do |suffix|
+        stat = File.stat("#{@fulltext_path}#{suffix}")
+        [stat.size, stat.mtime]
+      rescue Errno::ENOENT
+        nil
+      end
+      heartbeat = begin
+        File.mtime(@heartbeat_path)
+      rescue Errno::ENOENT
+        nil
+      end
+      [heartbeat, files, tree_cpu_seconds]
+    end
+
+    def progressed?
+      current = progress_signature
+      moved = current != @signature
+      @signature = current
+      moved
+    end
+
+    # The CPU seconds the writer and its descendants (a parse pool, a
+    # git subprocess) have spent — the watcher's own subtree excluded (it
+    # is the writer's child, and its sampling is no writer progress).
+    # nil when ps cannot answer (no evidence either way: unchanged).
+    def tree_cpu_seconds
+      table = Shell.run("ps", "-A", "-o", "pid=,ppid=,time=").lines.filter_map do |line|
+        pid, ppid, time = line.split
+        [pid.to_i, ppid.to_i, self.class.cpu_seconds(time)] if time
+      end
+      children = table.group_by { |_, ppid, _| ppid }
+      cpu = table.to_h { |pid, _, seconds| [pid, seconds] }
+      total = 0.0
+      queue = [@writer_pid]
+      until queue.empty?
+        pid = queue.shift
+        next if pid == Process.pid
+
+        total += cpu.fetch(pid, 0.0)
+        queue.concat(children.fetch(pid, []).map(&:first))
+      end
+      total
+    rescue Shell::Error
+      nil
+    end
+
+    # The stall kill (class note): no progress of any kind for the window.
+    def stall_kill!
+      say("index watcher: no progress for #{format_duration(@stall_kill)} — no heartbeat tick, no write to " \
+          "#{File.basename(@fulltext_path)} or its WAL, no CPU in the writer's process tree, not queued at the " \
+          "write window: the writer is blocked, not slow — killing it (pid #{@writer_pid})")
+      kill_writer!
+      hygiene!
+    end
+
+    # The run-level OVERRUN line (class note): the run still open past
+    # OVERRUN_FACTOR × its estimate (+work+: seconds since the watch began,
+    # write-window queueing excluded), floored; repeated every
+    # +overrun_every+; nil otherwise.
+    def run_overrun_line(work)
+      return nil if @estimate.nil? || work < [@estimate * OVERRUN_FACTOR, @overrun_floor].max
+      return nil if @run_overrun_at && now - @run_overrun_at < @overrun_every
+
+      @run_overrun_at = now
+      quiet = format_duration(now - @last_progress)
+      "index watcher: OVERRUN — #{@label} running #{format_duration(work)}, past #{OVERRUN_FACTOR}× its ledger " \
+        "estimate (~#{format_duration(@estimate)}); still running, no kill — last progress #{quiet} ago " \
+        "(writer pid #{@writer_pid})#{stall_clause}"
+    end
+
+    def stall_clause
+      return "" unless @stall_kill
+
+      "; the stall kill fires only after #{format_duration(@stall_kill)} with no progress at all"
     end
 
     def waiting_at_write_window?
@@ -402,11 +528,11 @@ module Nabu
       marker = stage_marker(lines.reverse.find { |line| line.match?(Heartbeat::MARKER) })
       "index watcher: no progress tick for #{format_duration(age)} — inside one statement " \
         "(#{@label}; writer pid #{@writer_pid}, state #{ProcessProbe.state(@writer_pid) || '?'}, " \
-        "last: #{lines.first}); last stage marker: #{marker}#{merge_suspicion(marker)}"
+        "last: #{lines.first}); last stage marker: #{marker}#{merge_suspicion(marker)}#{stall_clause}"
     rescue Errno::ENOENT
       marker = stage_marker(nil)
       "index watcher: no progress tick for #{format_duration(age)} (#{@label}); " \
-        "last stage marker: #{marker}#{merge_suspicion(marker)}"
+        "last stage marker: #{marker}#{merge_suspicion(marker)}#{stall_clause}"
     end
 
     # A heartbeat marker as quoted: a stage's own label ("stage " dropped),
@@ -420,17 +546,20 @@ module Nabu
     def merge_suspicion(marker) = marker.match?(INDEX_MARKER) ? "; fts5 merge suspected" : ""
 
     # The one line a budgeted stage earns once it is still open at
-    # OVERRUN_FACTOR × its estimate (floored), or nil. Once per stage
-    # opening (keyed by the budget's open epoch); wall clock on both sides.
+    # OVERRUN_FACTOR × its estimate (floored), or nil — again every
+    # +overrun_every+ while the same stage opening (keyed by the budget's
+    # open epoch) stays open; wall clock on both sides.
     def overrun_line
       lines = File.read(@heartbeat_path).lines.map(&:strip)
       opened, seconds = lines.filter_map { |line| line.match(Heartbeat::BUDGET) }.last&.captures&.map(&:to_i)
-      return nil if opened.nil? || @overrun_announced == opened
+      return nil if opened.nil?
+      return nil if @overrun_announced == opened && now - @overrun_said < @overrun_every
 
       elapsed = Time.now.to_i - opened
-      return nil if elapsed < [seconds * OVERRUN_FACTOR, OVERRUN_FLOOR_SECONDS].max
+      return nil if elapsed < [seconds * OVERRUN_FACTOR, @overrun_floor].max
 
       @overrun_announced = opened
+      @overrun_said = now
       marker = stage_marker(lines.reverse.find { |line| line.match?(Heartbeat::MARKER) })
       "index watcher: OVERRUN — #{marker} open #{format_duration(elapsed)}, past #{OVERRUN_FACTOR}× its " \
         "ledger estimate (~#{format_duration(seconds)}); still running, no kill (#{@label}; writer pid " \
@@ -489,7 +618,11 @@ module Nabu
       # +slug+ is one slug, or a wave's array of them (index refresh A B…).
       slugs = Array(@slug)
       slugs.each { |slug| Store::Indexer.mark_slice_pending!(db, slug) }
-      pending = slugs.empty? ? "" : ", slice#{'s' if slugs.size > 1} #{slugs.join(', ')} left pending"
+      pending = ""
+      unless slugs.empty?
+        pending = ", slice#{'s' if slugs.size > 1} #{slugs.join(', ')} left pending — heal: " \
+                  "#{self.class.heal_command(slugs)}"
+      end
       say("index watcher: hygiene: engine config restored, WAL truncated#{pending}")
     ensure
       db&.disconnect

@@ -79,21 +79,25 @@ module Nabu
 
       # Run an index-writing command under the forked index watcher
       # (Nabu::IndexWatcher — the incrementality review's R6): heartbeat
-      # lines once ticks stall, a kill + hygiene at the deadline (2× the
-      # ledger estimate; --deadline MINUTES overrides, 0 disables). The
-      # arming line goes to stderr beside the progress lines. +slug+ names
-      # the source whose slice the hygiene leaves pending after a kill.
+      # lines once ticks stall, OVERRUN lines past 2× the ledger estimate,
+      # and a kill + hygiene only on a STALL (no progress of any kind for
+      # IndexWatcher::STALL_KILL_SECONDS) — never on wall time unless the
+      # owner types --deadline MINUTES (0 disables every kill). The arming
+      # line goes to stderr beside the progress lines. +slug+ names the
+      # source whose slice the hygiene leaves pending after a kill.
       # +arm_kill+ false (the rebuild flavors) = heartbeats only unless the
-      # owner's --deadline arms one (IndexWatcher.deadline_for's rationale).
-      # +log+ (an Ops::RunLog) receives the arming line and every watcher
-      # line too (stall, overrun, deadline) — the terminal keeps them.
+      # owner's --deadline arms one. +log+ (an Ops::RunLog) receives the
+      # arming line and every watcher line too (stall, overrun, kill) —
+      # the terminal keeps them.
       def supervised_index_write(config, label:, estimate:, slug: nil, arm_kill: true, log: nil, &)
-        deadline = Nabu::IndexWatcher.deadline_for(estimate: estimate, override_minutes: options[:deadline],
-                                                   arm_default: arm_kill)
-        arming = Nabu::IndexWatcher.arming_line(deadline: deadline, estimate: estimate, kill_default: arm_kill)
+        deadline = Nabu::IndexWatcher.deadline_for(override_minutes: options[:deadline])
+        stall_kill = Nabu::IndexWatcher.stall_kill_for(override_minutes: options[:deadline], arm_default: arm_kill)
+        arming = Nabu::IndexWatcher.arming_line(deadline: deadline, estimate: estimate, stall_kill: stall_kill,
+                                                kill_default: arm_kill)
         warn arming if deadline || $stderr.tty?
         log&.line(arming)
         Nabu::IndexWatcher.supervise(label: label, fulltext_path: config.fulltext_path, deadline: deadline,
+                                     stall_kill: stall_kill, estimate: estimate,
                                      slug: slug, log_path: log&.path, echo: !log.nil?) do |tee|
           @watch_tee = tee
           yield
@@ -102,17 +106,14 @@ module Nabu
         end
       end
 
-      # The ledger estimate for +kind+ over +scopes+ (IndexWatcher) and
-      # whether that evidence COVERS the named scopes (a kill is armed
-      # only when it does — IndexWatcher.evidence_covers?); read through a
-      # short read-only ledger handle. [nil, false] on a fresh box.
+      # The ledger estimate for +kind+ over +scopes+ (IndexWatcher) — the
+      # basis of the OVERRUN line, never of a kill; read through a short
+      # read-only ledger handle. nil on a fresh box.
       def watcher_estimate(config, kind:, scopes: nil, stages: nil)
         ledger = open_ledger(config)
-        return [nil, false] if ledger.nil?
+        return nil if ledger.nil?
 
-        [Nabu::IndexWatcher.ledger_estimate(ledger, kind: kind, scopes: scopes, stages: stages),
-         Nabu::IndexWatcher.evidence_covers?(ledger, kind: kind, scopes: scopes,
-                                                     stages: Nabu::IndexWatcher::REFRESH_STAGES)]
+        Nabu::IndexWatcher.ledger_estimate(ledger, kind: kind, scopes: scopes, stages: stages)
       ensure
         ledger&.disconnect
       end

@@ -87,19 +87,25 @@ module Nabu
       writer starts and prices it by its rows: the append or rewrite at
       the ledger's per-row pace (else a conservative floor, said so), and
       a shadow pass as its own stage (fts_shadow, from the ledger, else a
-      conservative floor from the shadow's size): the kill deadline then
-      covers slices + shadow. A refresh whose deadline cannot cover the
-      forecast shadow — or whose total is past the inline budget, or
-      whose shadow has no ledger row yet — refuses up front, naming the
-      flags that proceed (--deadline N --accept-long sized to the
-      estimate, or --deadline 0 --accept-long).
+      conservative floor from the shadow's size). A refresh whose total
+      is past the inline budget, or whose shadow has no ledger row yet,
+      or whose typed --deadline cannot cover the forecast shadow, refuses
+      up front, naming the flags that proceed — EXCEPT a heal: when every
+      named slice is pending (a killed or crashed index step), the price
+      prints and the run proceeds as typed, no flags needed.
+
+      The index watcher kills the writer only when it is STALLED — no
+      progress tick, no write to the index file or its WAL, no CPU, for
+      30 minutes; a slow writer past its estimate earns an OVERRUN line,
+      never a kill. --deadline N adds a wall-clock kill (your choice);
+      --deadline 0 disables every kill.
 
       Examples:
         nabu index refresh ndl-kotenseki
         nabu index refresh ndl-kotenseki wellcome pleias-french-books
     HELP
     option :deadline, type: :numeric, banner: "MINUTES",
-                      desc: "Index-watcher kill deadline (default 2x the ledger estimate; 0 = never kill)"
+                      desc: "Wall-clock kill (default none: only a writer stalled 30m is killed; 0 = never kill)"
     option :accept_long, type: :boolean, default: false,
                          desc: "Run even when the preflight predicts more than the inline budget (~15m)"
     option :whole_slice, type: :boolean, default: false,
@@ -128,21 +134,22 @@ module Nabu
       # as its own stage, and its seconds join the watcher's estimate —
       # the refreshed slices are the delta, the shadow the whole index.
       # A not-incremental-ready index is priced as the full-rebuild
-      # fallback it will take (IndexPreflight's fallback note); its
-      # ledgered price is also the evidence that arms the kill.
+      # fallback it will take (IndexPreflight's fallback note). A HEAL —
+      # every named slice pending (a killed or crashed index step) — still
+      # prints its price but is never refused for length: the one command
+      # a failure line names must work as typed (IndexPreflight's heal note).
       forecast = fts_forecast(config, slugs)
       priced = Nabu::IndexPreflight.gate!(history_path: config.history_path, slugs: slugs,
-                                          accept_long: options[:accept_long],
+                                          accept_long: options[:accept_long], heal: heal?(config, slugs),
                                           shadows: forecast.shadows, writes: forecast.writes,
                                           deadline_minutes: options[:deadline],
                                           fallback: rebuild_fallback?(config))
-      evidenced = priced.any? { |stage| stage.stage == Nabu::IndexPreflight::FALLBACK_STAGE && stage.ledgered }
       card = Nabu::Ops::LongRuns::CommandCard.open(kind: "index", scope: scope, local_dir: config.local_dir,
                                                    **refresh_price(config, slugs, priced))
       result = if slugs.one?
-                 run_refresh(config, registry, slugs.first, priced: priced, evidenced: evidenced)
+                 run_refresh(config, registry, slugs.first, priced: priced)
                else
-                 run_wave_refresh(config, registry, slugs, priced: priced, evidenced: evidenced)
+                 run_wave_refresh(config, registry, slugs, priced: priced)
                end
       card.done!(result)
     rescue Nabu::Error => e
@@ -168,15 +175,16 @@ module Nabu
 
       Resumable: a killed run leaves exactly its unfinished flags and the
       merge state it reached — the next run continues there. Fire it
-      between phases (or from cron); the kill deadline defaults to 2x the
-      ledger's estimate of the last run.
+      between phases (or from cron); the index watcher kills it only when
+      stalled (30 minutes with no progress of any kind), never for running
+      past the ledger's estimate of the last run.
 
       Examples:
         nabu index maintain
         nabu index maintain --deadline 0
     HELP
     option :deadline, type: :numeric, banner: "MINUTES",
-                      desc: "Index-watcher kill deadline (default 2x the ledger estimate; 0 = never kill)"
+                      desc: "Wall-clock kill (default none: only a writer stalled 30m is killed; 0 = never kill)"
     def maintain
       config = Nabu::Config.load
       unless File.exist?(config.fulltext_path)
@@ -280,6 +288,18 @@ module Nabu
         catalog&.disconnect
       end
 
+      # Whether this refresh is a HEAL: every named slice pending (the
+      # marker a killed or crashed index step leaves), read through a
+      # short read-only handle before the writer opens.
+      def heal?(config, slugs)
+        return false unless File.exist?(config.fulltext_path)
+
+        fulltext = Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+        slugs.all? { |slug| Nabu::Store::Indexer.slice_pending?(fulltext, slug) }
+      ensure
+        fulltext&.disconnect
+      end
+
       # Whether the refresh will take the full-rebuild fallback
       # (Store::Indexer.incremental_ready? false — or no index file at
       # all), read through a short read-only handle before the writer opens.
@@ -315,7 +335,7 @@ module Nabu
       # The refresh rides SyncRunner#index_entry (the sync path's own
       # reindex! wiring) and the main CLI's progress reporter, so the
       # stages read exactly as they do inside a sync.
-      def run_refresh(config, registry, slug, priced: [], evidenced: false)
+      def run_refresh(config, registry, slug, priced: [])
         Nabu::Store.assert_writable!(config.catalog_path)
         ledger = Nabu::Store::Ledger.open!(config.history_path)
         catalog = Nabu::Store.connect(config.catalog_path)
@@ -324,11 +344,7 @@ module Nabu
         narrator = Nabu::CLI.new
         started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         estimate = Nabu::IndexPreflight.refresh_estimate(ledger, scopes: [slug, "corpus"], priced: priced)
-        covered = evidenced ||
-                  Nabu::IndexWatcher.evidence_covers?(ledger, kind: "sync", scopes: [slug, "corpus"],
-                                                              stages: Nabu::IndexWatcher::REFRESH_STAGES)
-        indexed = supervise(config, label: "index refresh #{slug}", estimate: estimate, slug: slug,
-                                    arm_kill: covered) do |tee|
+        indexed = supervise(config, label: "index refresh #{slug}", estimate: estimate, slug: slug) do |tee|
           runner.index_entry(slug, progress: tee.call(narrator.progress_reporter), whole_slice: options[:whole_slice])
         end
         narrator.finish_progress
@@ -344,9 +360,9 @@ module Nabu
       # The wave (several slugs): one supervised writer over
       # SyncRunner#index_entries — Store::Indexer.refresh_sources!, so a
       # shadow-classified passages_fts write is ONE shadow pass for the wave.
-      # The estimate and the kill's evidence span every member; the
-      # watcher's hygiene leaves every member pending if the writer dies.
-      def run_wave_refresh(config, registry, slugs, priced: [], evidenced: false)
+      # The estimate spans every member; the watcher's hygiene leaves
+      # every member pending if the writer dies.
+      def run_wave_refresh(config, registry, slugs, priced: [])
         Nabu::Store.assert_writable!(config.catalog_path)
         ledger = Nabu::Store::Ledger.open!(config.history_path)
         catalog = Nabu::Store.connect(config.catalog_path)
@@ -356,11 +372,8 @@ module Nabu
         started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         scopes = slugs + ["corpus"]
         estimate = Nabu::IndexPreflight.refresh_estimate(ledger, scopes: scopes, priced: priced)
-        covered = evidenced ||
-                  Nabu::IndexWatcher.evidence_covers?(ledger, kind: "sync", scopes: scopes,
-                                                              stages: Nabu::IndexWatcher::REFRESH_STAGES)
-        counts = supervise(config, label: "index refresh #{slugs.join(' ')}", estimate: estimate, slug: slugs,
-                                   arm_kill: covered) do |tee|
+        counts = supervise(config, label: "index refresh #{slugs.join(' ')}", estimate: estimate,
+                                   slug: slugs) do |tee|
           runner.index_entries(slugs, progress: tee.call(narrator.progress_reporter),
                                       whole_slice: options[:whole_slice])
         end
@@ -377,17 +390,16 @@ module Nabu
       end
 
       # The index watcher over this command's writes (Nabu::IndexWatcher —
-      # the CLI class's supervised_index_write, for this Thor class).
-      def supervise(config, label:, estimate:, slug: nil, arm_kill: true, &)
-        deadline = Nabu::IndexWatcher.deadline_for(estimate: estimate, override_minutes: options[:deadline],
-                                                   arm_default: arm_kill)
+      # the CLI class's supervised_index_write, for this Thor class): the
+      # stall kill by default, a wall-clock kill only on --deadline N.
+      def supervise(config, label:, estimate:, slug: nil, &)
+        deadline = Nabu::IndexWatcher.deadline_for(override_minutes: options[:deadline])
+        stall_kill = Nabu::IndexWatcher.stall_kill_for(override_minutes: options[:deadline])
         if deadline || $stderr.tty?
-          # An explicit --deadline is the kill's basis, whatever the estimate.
-          basis = options[:deadline].to_f.positive? ? nil : estimate
-          warn Nabu::IndexWatcher.arming_line(deadline: deadline, estimate: basis, kill_default: arm_kill)
+          warn Nabu::IndexWatcher.arming_line(deadline: deadline, estimate: estimate, stall_kill: stall_kill)
         end
         Nabu::IndexWatcher.supervise(label: label, fulltext_path: config.fulltext_path, deadline: deadline,
-                                     slug: slug, &)
+                                     stall_kill: stall_kill, estimate: estimate, slug: slug, &)
       end
 
       # P168: the index_policy: deferred sources and whether each slice
@@ -488,8 +500,10 @@ module Nabu
       end
 
       def stamp_line(slug, stamp, catalog)
-        return "#{slug}: PENDING since #{stamp[:started_at]} (crashed refresh — next sync heals)" if
-          stamp[:finished_at].nil?
+        if stamp[:finished_at].nil?
+          return "#{slug}: PENDING since #{stamp[:started_at]} (killed or crashed refresh — heal: " \
+                 "#{Nabu::IndexWatcher.heal_command(slug)})"
+        end
         return "#{slug}: finished #{stamp[:finished_at]} (pre-stamp row, no state claim)" if
           stamp[:live_rows].nil?
 

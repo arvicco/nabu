@@ -78,7 +78,7 @@ module Nabu
                           "Example: --review script/review-sync-claude. Single-source sync only."
     option :verbose, type: :boolean, default: false, desc: Nabu::Ops::StageGuide::OPTION_DESC
     option :deadline, type: :numeric, banner: "MINUTES",
-                      desc: "Index-watcher kill deadline (default 2x the ledger estimate; 0 = never kill)"
+                      desc: "Wall-clock kill (default none: only a writer stalled 30m is killed; 0 = never kill)"
     option :accept_long, type: :boolean, default: false,
                          desc: "Run even when the index preflight predicts more than the inline budget (~15m)"
     def sync(*slugs)
@@ -427,7 +427,7 @@ module Nabu
       # index work), index_policy: deferred sources (their index step is
       # `index refresh`, gated there), and the --all/--axis/group batches,
       # whose member set resolves later — each member still runs under the
-      # index watcher's deadline.
+      # index watcher.
       def preflight_sync(config, registry, slugs)
         return if options[:fetch_only] || options[:all] || options[:axis]
 
@@ -444,12 +444,11 @@ module Nabu
         return yield if options[:fetch_only]
 
         scopes = slugs.empty? || options[:all] || options[:axis] ? nil : slugs
-        estimate, covered = watcher_estimate(config, kind: "sync", scopes: scopes && (scopes + ["corpus"]))
-        # A first sync (any named source without its own history) runs
-        # heartbeats-only: the estimate describes the corpus riders, not
-        # the unknown source — the rebuild rationale on the sync path.
+        estimate = watcher_estimate(config, kind: "sync", scopes: scopes && (scopes + ["corpus"]))
+        # The estimate is the OVERRUN line's basis only; the kill is the
+        # stall kill (IndexWatcher), which needs no history to be honest.
         supervised_index_write(config, label: "sync #{slugs.join(' ')}".strip, estimate: estimate,
-                                       slug: (slugs.first if slugs.size == 1), arm_kill: covered, &)
+                                       slug: (slugs.first if slugs.size == 1), &)
       end
 
       # The registry entry for one slug, nil when the catalog source is not

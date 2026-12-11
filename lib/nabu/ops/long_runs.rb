@@ -497,7 +497,25 @@ module Nabu
 
       # The load child's body: the parse-only sync, then the deferred
       # refresh when the source's index policy is deferred.
+      #
+      # == A dead index step heals itself
+      #
+      # When the run loses its index writer — the `index refresh` step
+      # fails, or the sync step fails after the index watcher's hygiene
+      # reported its slice left pending (the writer killed on a stall, or
+      # dead without a clean finish) — the run announces one HEAL line and
+      # runs the index refresh ONCE more over the pending marker. A heal
+      # that succeeds lets the run go on (exit 0, the HEAL line in its
+      # log); a second failure ends it failed, its result line naming the
+      # one command that heals it, with no flags (IndexPreflight's heal
+      # note). A stop or a limit is never healed. The periodic and
+      # follow-up loads of a crawl (Ops::Trickle, CrawlFollowUp) run this
+      # same body, so they heal the same way.
       class LoadRun < StepRun
+        HEAL_LABEL = "index refresh"
+        # The index watcher's hygiene line for a slice it left pending.
+        PENDING_LINE = /index watcher: hygiene: .*left pending/
+
         def initialize(slug:, deferred:, card:, **rest)
           super(kind: "load", scope: slug, steps: LoadRun.steps_for(slug, deferred), card: card, **rest)
         end
@@ -511,6 +529,32 @@ module Nabu
           sync = ["sync --parse-only", [BIN, "sync", slug, "--parse-only", "--accept-long"]]
           refresh = ["index refresh", [BIN, "index", "refresh", slug, "--accept-long"]]
           deferred ? [sync, refresh] : [sync]
+        end
+
+        # The heal step's argv: the deferred step's own refresh.
+        def self.heal_argv(slug) = steps_for(slug, true).last.last
+
+        private
+
+        def step(label, argv)
+          @slice_left_pending = false
+          outcome = super
+          return outcome if outcome.nil? || outcome.first == "stopped"
+          return outcome unless label == HEAL_LABEL || @slice_left_pending
+
+          heal = LoadRun.heal_argv(@scope)
+          line("HEAL #{@scope}: #{label} lost its index step (#{outcome.last}) — running the index refresh once " \
+               "more as a heal over the pending slice")
+          healed = super(HEAL_LABEL, heal)
+          return healed if healed.nil? || healed.first == "stopped"
+
+          [healed[0], healed[1], "#{healed[2]} — after one heal retry; heal with: " \
+                                 "#{Nabu::IndexWatcher.heal_command(@scope)}"]
+        end
+
+        def take(text)
+          super
+          @slice_left_pending = true if utf8(text).match?(PENDING_LINE)
         end
       end
 
