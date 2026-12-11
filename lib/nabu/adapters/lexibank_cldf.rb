@@ -23,7 +23,7 @@ module Nabu
     # call sites; a declaration-only subclass satisfies the contract with
     # no change outside this family.
     #
-    # == Pinning: two arms, both immutable or declared
+    # == Pinning: three arms, each immutable or declared
     #
     # - ZenodoRelease — the dataset's GitHub release archived by the
     #   Zenodo integration: a versioned record (its own DOI) holding one
@@ -32,6 +32,14 @@ module Nabu
     #   mass-deletion breaker → complete; a body missing the pin aborts
     #   before any tree mutation. A new upstream release is a new record:
     #   the owner re-pins URL + sha.
+    # - CommitArchive — for a tagless repository still being EDITED
+    #   upstream, where following the default branch would let every sync
+    #   land a different dataset: GitHub's commit-addressed archive
+    #   (codeload …/zip/<commit>, the cntr precedent) through the same
+    #   ZipFetch rail and sha256 pin. The content is fixed by the commit
+    #   in the URL, so an upstream push never moves the source; GitHub
+    #   regenerating the archive bytes fails the pin loudly with the tree
+    #   untouched (re-verify the commit, re-pin).
     # - GitRepository — for the lexibank repositories that have never cut
     #   a release (no tag, no Zenodo record): the house GitFetch of the
     #   repository (the meloniromance precedent), sparse to the CLDF
@@ -52,6 +60,25 @@ module Nabu
       ZenodoRelease = Data.define(:tag, :record, :url, :sha256) do
         def doi = "10.5281/zenodo.#{record}"
         def label = tag
+        def fetch_label = "zenodo #{tag}"
+      end
+
+      # A GitHub commit-addressed archive (codeload zip) of a tagless,
+      # still-edited repository: +commit+ is a full 40-hex sha, +sha256+
+      # the archive body's hard pin (both checked at construction).
+      CommitArchive = Data.define(:repo_url, :commit, :sha256) do
+        def initialize(repo_url:, commit:, sha256:)
+          raise ArgumentError, "commit must be a full 40-hex sha, got #{commit.inspect}" unless
+            commit.match?(/\A[0-9a-f]{40}\z/)
+          raise ArgumentError, "sha256 must be 64 hex, got #{sha256.inspect}" unless sha256.match?(/\A[0-9a-f]{64}\z/)
+
+          super
+        end
+
+        def url = "#{repo_url.sub('https://github.com/', 'https://codeload.github.com/')}/zip/#{commit}"
+        def tag = commit[0, 8]
+        def label = "commit #{tag}"
+        def fetch_label = label
       end
 
       # A tagless repository fetched by GitFetch; +commit+ is the head
@@ -71,21 +98,27 @@ module Nabu
       # whose value rides the set body under a label (zhangrgyalrong's
       # Gloss_in_Source — the Chinese character the Old Chinese row reads);
       # +judgment_notes+ likewise names extra cognates.csv columns (the
-      # Savelyev & Robbeets per-set Root).
+      # Savelyev & Robbeets per-set Root), and +set_notes+ extra
+      # cognatesets.csv columns (kaufmanpmed's Semantic_Field).
       Dataset = Data.define(:slug, :name, :title, :label, :language, :license, :license_class,
                             :upstream_url, :release, :word_from, :varieties, :proto_varieties,
-                            :concept_notes, :judgment_notes, :rejected_grains) do
+                            :concept_notes, :judgment_notes, :set_notes, :rejected_grains) do
         def initialize(slug:, name:, title:, label:, language:, license:, upstream_url:, release:,
                        license_class: "attribution", word_from: :form, varieties: {},
-                       proto_varieties: [], concept_notes: {}, judgment_notes: {}, rejected_grains: {})
+                       proto_varieties: [], concept_notes: {}, judgment_notes: {}, set_notes: {},
+                       rejected_grains: {})
           super(slug: slug, name: name, title: title, label: label, language: language, license: license,
                 license_class: license_class, upstream_url: upstream_url, release: release,
                 word_from: word_from, varieties: varieties.freeze, proto_varieties: proto_varieties.freeze,
                 concept_notes: concept_notes.freeze, judgment_notes: judgment_notes.freeze,
-                rejected_grains: rejected_grains.freeze)
+                set_notes: set_notes.freeze, rejected_grains: rejected_grains.freeze)
         end
 
         def zenodo? = release.is_a?(ZenodoRelease)
+
+        # Both zip arms (a Zenodo record, a commit archive): one ZipFetch
+        # rail and one sha256 pin.
+        def archive? = zenodo? || release.is_a?(CommitArchive)
       end
 
       PARSER_FAMILY = "lexibank-cldf"
@@ -114,12 +147,12 @@ module Nabu
       # Members mint dictionary_reflexes rows (health holds the promise).
       def self.reflex_bearing? = true
 
-      # Zenodo arms HEAD the immutable artifact; git arms ride the default
-      # :git probe against the repository.
-      def self.remote_probe_strategy = dataset.zenodo? ? :http_zip : :git
+      # Zip arms (Zenodo, commit archive) HEAD the immutable artifact; git
+      # arms ride the default :git probe against the repository.
+      def self.remote_probe_strategy = dataset.archive? ? :http_zip : :git
 
       def self.http_probe_targets
-        return [] unless dataset.zenodo?
+        return [] unless dataset.archive?
 
         [Nabu::Adapter::HttpProbeTarget.new(
           label: "#{dataset.slug}-#{dataset.release.tag}.zip", zip_url: dataset.release.url,
@@ -127,10 +160,10 @@ module Nabu
         )]
       end
 
-      # +pin+ overrides the Zenodo sha256 (tests; an owner re-pin drill).
+      # +pin+ overrides the zip arm's sha256 (tests; an owner re-pin drill).
       def initialize(pin: nil)
         super()
-        @pin = pin || (dataset.zenodo? ? dataset.release.sha256 : nil)
+        @pin = pin || (dataset.archive? ? dataset.release.sha256 : nil)
       end
 
       def dataset = self.class.dataset
@@ -183,7 +216,7 @@ module Nabu
       def census(document_ref) = parser.read(document_ref.path).census
 
       def fetch(workdir, progress: nil, force: false)
-        return zenodo_fetch(workdir, progress: progress, force: force) if dataset.zenodo?
+        return archive_fetch(workdir, progress: progress, force: force) if dataset.archive?
 
         release = dataset.release
         git_fetch!(repo_url: release.repo_url, workdir: workdir, progress: progress, force: force,
@@ -196,10 +229,10 @@ module Nabu
         LexibankCldfParser.new(slug: dataset.slug, language: dataset.language, label: dataset.label,
                                word_from: dataset.word_from, varieties: dataset.varieties,
                                proto_varieties: dataset.proto_varieties, concept_notes: dataset.concept_notes,
-                               judgment_notes: dataset.judgment_notes)
+                               judgment_notes: dataset.judgment_notes, set_notes: dataset.set_notes)
       end
 
-      def zenodo_fetch(workdir, progress:, force:)
+      def archive_fetch(workdir, progress:, force:)
         release = dataset.release
         fetch = Nabu::ZipFetch.new(url: release.url, dir: workdir,
                                    attic_dir: File.join(workdir, ATTIC_DIRNAME), progress: progress)
@@ -211,7 +244,7 @@ module Nabu
         ensure
           fetch.cleanup!
         end
-        base = fetch.not_modified? ? "not modified (304)" : "zenodo #{release.tag} sha pin verified"
+        base = fetch.not_modified? ? "not modified (304)" : "#{release.fetch_label} sha pin verified"
         Nabu::FetchReport.new(sha: fetch.sha, fetched_at: Time.now,
                               notes: [base, attic_notes(fetch.atticked)].compact.join("; "))
       rescue ZipFetch::Error, Nabu::Shell::Error => e
@@ -221,10 +254,16 @@ module Nabu
       def verify_pin!(fetch)
         return if fetch.not_modified? || fetch.sha == @pin
 
-        raise Nabu::FetchError,
-              "#{dataset.slug}: downloaded artifact misses the release sha256 pin (expected #{@pin}, " \
-              "got #{fetch.sha}) — Zenodo records are immutable, so this is corruption or an " \
-              "unannounced re-release; verify #{dataset.release.url} and re-pin only after reading the record"
+        raise Nabu::FetchError, "#{dataset.slug}: downloaded artifact misses the release sha256 pin " \
+                                "(#{dataset.release.fetch_label}; expected #{@pin}, got #{fetch.sha}) — " \
+                                "#{pin_miss_reading}; verify #{dataset.release.url} and re-pin only after " \
+                                "reading the record"
+      end
+
+      def pin_miss_reading
+        return "Zenodo records are immutable, so this is corruption or an unannounced re-release" if dataset.zenodo?
+
+        "the commit fixes the content, so this is corruption or GitHub regenerating the archive bytes"
       end
     end
   end

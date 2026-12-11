@@ -1,0 +1,52 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+# All files are trims of files INSIDE GitHub's commit-addressed archive of
+# lexibank/kaufmanpmed at c29bbfb1bcd1f7d211cc72047e9dcb32e86db930 — the
+# archive is the fetchable unit (its checkout applies upstream's
+# `*.csv eol=crlf`, so a raw blob GET returns different line endings).
+source: kaufman-pmed
+adapter_test:
+retrieved: "2026-12-11"
+files:
+  - path: cldf/cognates.csv
+    refetchable: false
+    provenance: local-trim
+    reason: extracted from the commit-addressed archive (codeload zip at c29bbfb1) — re-cut per README
+    copied: "2026-12-11"
+    whole: false
+    trim: 38 records kept — the README recipe
+  - path: cldf/cognatesets.csv
+    refetchable: false
+    provenance: local-trim
+    reason: extracted from the commit-addressed archive (codeload zip at c29bbfb1) — re-cut per README
+    copied: "2026-12-11"
+    whole: false
+    trim: 4 records kept — the README recipe
+  - path: cldf/forms.csv
+    refetchable: false
+    provenance: local-trim
+    reason: extracted from the commit-addressed archive (codeload zip at c29bbfb1) — re-cut per README
+    copied: "2026-12-11"
+    whole: false
+    trim: 39 records kept — the README recipe
+  - path: cldf/languages.csv
+    refetchable: false
+    provenance: local-trim
+    reason: extracted from the commit-addressed archive (codeload zip at c29bbfb1) — re-cut per README
+    copied: "2026-12-11"
+    whole: false
+    trim: 34 records kept — the README recipe
+  - path: cldf/parameters.csv
+    refetchable: false
+    provenance: local-trim
+    reason: extracted from the commit-addressed archive (codeload zip at c29bbfb1) — re-cut per README
+    copied: "2026-12-11"
+    whole: false
+    trim: 10 records kept — the README recipe
+  - path: raw/pmed.txt
+    refetchable: false
+    provenance: local-trim
+    reason: extracted from the commit-addressed archive (codeload zip at c29bbfb1) — the rejected-grain specimen
+    copied: "2026-12-11"
+    whole: false
+    trim: lines 1–11 (title page) and 5674–5684 (the pM *xiib' etymology) kept

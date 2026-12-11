@@ -1,0 +1,40 @@
+ID,Local_ID,Language_ID,Parameter_ID,Value,Form,Segments,Comment,Source,Cognacy,Loan,Graphemes,Profile,Description,Sic,Doubt
+pM-tofight-1,,pM,tofight,*ty'a7,*ty'a7,,,,,,,,to fight//,false,false
+pM-male-1,,pM,male,*xiib',*xiib',,,,,,,,male//,false,false
+YUK-hombrevaron-1,,YUK,hombrevaron,xiib' (+m),xiib' (+m),,,,,,,,"hombre, varo*n//",false,false
+EpM-male-1,,EpM,male,"<xi-bi, MALE> /xiib'/",<xi-bi,,,,,,,,male//,false,false
+pCh-male-1,,pCh,male,*xib',*xib',,,,,,,,//male,false,false
+MCH-hombre-1,,MCH,hombre,#xip,#xip,,,,,,,,hombre//,false,false
+TUZ-varon-1,,TUZ,varon,xi:b',xi:b',,,,,,,,varo*n//,false,false
+TZO-varon-3,,TZO,varon,#xib-choc,#xib-choc,,,,,,,,varo*n//,false,false
+TZE-varon-3,,TZE,varon,#xichoc,#xichoc,,,,,,,,varo*n//,false,false
+HuepEM-nogloss-3,,HuepEM,nogloss,*jool.oom,*jool.oom,,,,,,,,,false,false
+EpM-head-2,,EpM,head,<HEAD-mi> /jooloom/,<HEAD-mi>,,,,,,,,head//,false,false
+QEQe-cabeza-1,,QEQe,cabeza,jolom,jolom,,,,,,,,cabeza//,false,false
+QEQe-tos-1,,QEQe,tos,jolomb'ej,jolomb'ej,,,,,,,,tos//,false,false
+TOJ-cabeza-1,,TOJ,cabeza,7olom (sic),7olom (sic),,,,,,,,cabeza//,false,false
+CHJ-cabeza-1,,CHJ,cabeza,jolom,jolom,,,,,,,,cabeza//,false,false
+QAN-cabeza-1,,QAN,cabeza,jolom,jolom,,,,,,,,cabeza//,false,false
+QAN-cabeza-2,,QAN,cabeza,jolom-ej,jolom-ej,,,,,,,,cabeza//,false,false
+AKA-cabeza-1,,AKA,cabeza,jolom-eh,jolom-eh,,,,,,,,cabeza//,false,false
+POP-cabeza-1,,POP,cabeza,holom,holom,,,,,,,,cabeza//,false,false
+MAMs-cabeza-1,,MAMs,cabeza,joolon,joolon,,,,,,,,cabeza//,false,false
+KCH-cabeza-1,,KCH,cabeza,joloom,joloom,,,,,,,,cabeza//,false,false
+KCHn-cabeza-1,,KCHn,cabeza,jolom-aj,jolom-aj,,,,,,,,cabeza//,false,false
+KCHq-cabeza-1,,KCHq,cabeza,jolom-aaj,jolom-aaj,,,,,,,,cabeza//,false,false
+KCHc-cabeza-1,,KCHc,cabeza,jolom-aaj,jolom-aaj,,,,,,,,cabeza//,false,false
+KCHk-cabeza-1,,KCHk,cabeza,u-jolom,u-jolom,,,,,,,,cabeza//,false,false
+SIP-cabeza-1,,SIP,cabeza,jlom,jlom,,,,,,,,cabeza//,false,false
+SAK-cabeza-1,,SAK,cabeza,jolom,jolom,,,,,,,,cabeza//,false,false
+KAQ-cabeza-1,,KAQ,cabeza,jolom,jolom,,,,,,,,cabeza//,false,false
+KAQp-cabeza-1,,KAQp,cabeza,jolom-aj,jolom-aj,,,,,,,,cabeza//,false,false
+KAQc-cabeza-1,,KAQc,cabeza,jolom-aj,jolom-aj,,,,,,,,cabeza//,false,false
+KAQi-cabeza-1,,KAQi,cabeza,jolom-aj,jolom-aj,,,,,,,,cabeza//,false,false
+pPOQ-cabeza-1,,pPOQ,cabeza,#jolom,#jolom,,,,,,,,cabeza//,false,false
+PQMp-cabeza-1,,PQMp,cabeza,jaloom,jaloom,,,,,,,,cabeza//,false,false
+PQMj-cabeza-1,,PQMj,cabeza,jaluam,jaluam,,,,,,,,cabeza//,false,false
+QEQ-cabeza-1,,QEQ,cabeza,jolom,jolom,,,,,,,,cabeza//,false,false
+QEQw-cabeza-1,,QEQw,cabeza,jolom,jolom,,,,,,,,cabeza//,false,false
+pWMpWa-nogloss-3,,pWMpWa,nogloss,*7alVj,*7alVj,,,,,,,,,false,false
+WAS-milpa-1,,WAS,milpa,7alej,7alej,,,,,,,,milpa//,false,false
+TOJ-milpa-1,,TOJ,milpa,alaj,alaj,,,,,,,,milpa//,false,false
