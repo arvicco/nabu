@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: slavic
   origin: generated
-  sources: "archiv-slav-phil bg-wikisource ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys mdz-protestant mk-wikisource pl-wikisource ponomar prague-bible-1488 prilit proiel ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-sh"
+  sources: "archiv-slav-phil bg-wikisource birchbark ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys mdz-protestant mk-wikisource pl-wikisource ponomar prague-bible-1488 prilit proiel ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-sh"
 ---
 
 # The Slavicist — the `slavic` desk
@@ -25,6 +25,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | --- | --- | --- |
 | `archiv-slav-phil` | Archiv für slavische Philologie, Bd. 1–35 (archive.org scans, uncorrected OCR) | open |
 | `bg-wikisource` | Bulgarian Wikisource — medieval charters + История славянобългарска | attribution |
+| `birchbark` | Birchbark letters — the gramoty.ru edition (birchbark-restoration dataset) | attribution |
 | `ccmh` | CCMH — Corpus Cyrillo-Methodianum Helsingiense (Kielipankki) | attribution |
 | `comenius` | Comenius — TEI editions of J. A. Komenský's Czech writings (DJAK 3, LINDAT) | attribution |
 | `cs-wikisource` | Czech Wikisource — censused premodern works (Dalimil · Bible kralická · Komenský · Harant) | attribution |

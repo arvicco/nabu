@@ -86,6 +86,12 @@ class ReconstructionManifestTest < Minitest::Test
     refute manifest["sources"]["gated"].key?("kind")
     assert_equal 3, manifest["census"]["live_sources"], "the census keeps the published public-only count"
     assert_equal manifest, YAML.safe_load(Manifest.render(manifest))
+    assert_equal false, manifest["sources"]["lects"]["tree"], "no canonical/lects on the reference: said so"
+    refute manifest["sources"]["gated"].key?("tree"), "only a module row carries the tree flag"
+
+    FileUtils.mkdir_p(File.join(@canonical, "lects"))
+    File.write(File.join(@canonical, "lects", "lects.yml"), "x")
+    refute build["sources"]["lects"].key?("tree"), "a module tree held on the reference needs no flag"
   end
 
   # A crawl's loaded count is not what its tree holds: the manifest records
@@ -277,6 +283,17 @@ class ReconstructionManifestTest < Minitest::Test
     combined = Manifest.render(build(whole: false))
     assert_match(/^whole: false$/, combined, "an export of the combined set says so")
     assert_equal false, YAML.safe_load(combined)["whole"]
+  end
+
+  # A scoped export's record names its scope: a receiving box finds the
+  # export of the scope it asks for on its mounted drives by it.
+  def test_a_scoped_export_record_names_its_scope
+    scoped = build(whole: false, scope: "greek,instance")
+    text = Manifest.render(scoped)
+
+    assert_match(/^scope: "greek,instance"$/, text)
+    assert_equal scoped, YAML.safe_load(text)
+    refute_match(/^scope:/, Manifest.render(build(whole: true)))
   end
 
   def test_yaml_ambiguous_slugs_render_quoted

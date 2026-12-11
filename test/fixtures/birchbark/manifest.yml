@@ -1,0 +1,15 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The one fixture is a documented TRIM (13 byte-verbatim lines of the
+# sha-pinned file), so adapter_test stays null: a re-run against the full
+# file would false-fail the fixture-count assertions; drift is caught by the
+# adapter's own sha pin at any real fetch.
+source: birchbark
+adapter_test:
+retrieved: 2026-12-11
+files:
+  - path: birchbark_classes.jsonl
+    url: https://raw.githubusercontent.com/Maximkou1/birchbark-restoration/678b1e927544f1d12807c6ee41e0d12cb21038ef/data/birchbark_classes.jsonl
+    whole: false
+    trim: 13 byte-verbatim lines of 1,259 (upstream lines 34/101/279/374/413/586/849/1032/1051/1162/1172/1181/1235) — 1,214,698 B -> ~14 KB; the list and reasons in README.md

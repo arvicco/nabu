@@ -1,0 +1,218 @@
+# The CoMMA sample: 200 manuscripts of comma-project/comma-jsonl at the
+# pinned revision dfaacb6e79900e09f14a9fcd1fb13a1d595c2e0a, each named by
+# its line's part, byte offset and length (one ranged GET apiece;
+# 91,207,025 bytes for the 200). Drawn 2026-12-11 from 927 lines read in
+# fifteen 40 MB windows (parts_0000 at 25%, 27% and 70% of its size; the
+# other six parts at 25% and 70%). Eligible: the catalogue names exactly
+# one language, lat or fre, and the dataset's own text class agrees
+# (Truly/Massively Latin, resp. French); at least 200 tokens; a line of at
+# most 3,000,000 bytes. Quotas Latin 130, French 70, spread evenly over
+# the centuries of notBefore (a short stratum's surplus goes to the
+# others): Latin 9th–16th 17/17/16/16/16/16/16/16, French 13th–16th
+# 12/12/23/23. Inside a stratum: round-robin over holding libraries (the
+# shelfmark before its first comma), the library with the fewest picks
+# first, then by name; inside a library the lowest (part, offset). 99
+# libraries; 12,665,411 tokens and 1,898,826 lines by upstream's counts.
+# The language, date and shelfmark columns are descriptive only — the
+# fetched line is authoritative.
+biblissima_id	part	offset	bytes	language	not_before	not_after	shelfmark
+Q239672	parts_0000.jsonl	913143646	22031	lat	1301	1325	Douai. Bibliothèque municipale, Ms. 310
+Q206578	parts_0000.jsonl	916106758	2406094	lat	801	1200	Angers. Bibliothèque municipale, Ms. 309
+Q208308	parts_0000.jsonl	920195262	2287998	lat	1401	1500	Soissons. Bibliothèque municipale, Ms. 25
+Q239279	parts_0000.jsonl	922488440	791940	fre	1401	1500	Valenciennes. Bibliothèque municipale, Ms. 300
+Q188216	parts_0000.jsonl	924404301	359273	lat	801	900	Saint-Gall. Stiftsbibliothek, Cod. Sang. 240
+Q206689	parts_0000.jsonl	925272965	13161	fre	1301	1400	Chantilly. Bibliothèque et Archives du Château, Ms. 3
+Q239912	parts_0000.jsonl	929741650	11404	fre	1401	1425	Douai. Bibliothèque municipale, Ms. 766
+Q209840	parts_0000.jsonl	929753054	6873	lat	801	1100	Angers. Bibliothèque municipale, Ms. 166
+Q52942	parts_0000.jsonl	930001526	40888	fre	1505	1505	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 949
+Q240708	parts_0000.jsonl	930042414	2756	lat	801	900	Cambrai. Médiathèque d'agglomération, Ms. 365
+Q239589	parts_0000.jsonl	930045170	6677	lat	1140	1160	Douai. Bibliothèque municipale, Ms. 223
+Q276762	parts_0000.jsonl	930066808	479083	fre	1401	1500	Roanne. Médiathèque, Ms. 12
+Q203406	parts_0000.jsonl	930547227	22348	lat	1101	1500	Lyon. Bibliothèque municipale, Ms 474
+Q276262	parts_0000.jsonl	931759460	378818	fre	1401	1500	Paris. Bibliothèque Sainte-Geneviève, Ms. 1302
+Q49524	parts_0000.jsonl	942118794	880448	fre	1212	1214	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 24766
+Q47095	parts_0000.jsonl	943009513	783628	fre	1351	1351	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 1566
+Q205456	parts_0000.jsonl	944491123	6671	fre	1501	1600	Saint-Omer. Bibliothèque d'agglomération, Ms. 362
+Q47525	parts_0000.jsonl	944497794	183358	fre	1501	1600	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 1723
+Q148177	parts_0000.jsonl	946160370	609983	fre	1501	1600	Lille. Archives départementales du Nord, 130 H 138*
+Q51423	parts_0000.jsonl	947523187	105009	fre	1501	1600	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 5095
+Q262699	parts_0000.jsonl	948383930	451109	lat	1301	1400	Munich. Bayerische Staatsbibliothek, Clm 39
+Q311522	parts_0000.jsonl	948835039	361459	lat	1101	1200	Charleville-Mézières. Bibliothèque municipale, Ms. 121
+Q277198	parts_0000.jsonl	949216271	379735	fre	1501	1600	Soissons. Bibliothèque municipale, Ms. 201
+Q66267	parts_0000.jsonl	949596006	2713575	lat	875	1000	Paris. Bibliothèque nationale de France, Département des manuscrits, Latin 7900A
+Q240947	parts_0000.jsonl	952339304	2848	lat	1501	1600	Cambrai. Médiathèque d'agglomération, Ms. 791
+Q240740	parts_0000.jsonl	1001111256	28596	fre	1301	1500	Cambrai. Médiathèque d'agglomération, Ms. 400
+Q404003	parts_0000.jsonl	1001176021	8573	lat	1101	1200	Paris. École nationale supérieure des beaux-arts, Mn.Mas 19
+Q238288	parts_0000.jsonl	1001184594	19595	lat	1001	1100	Paris. Bibliothèque Mazarine, Ms 573
+Q62381	parts_0000.jsonl	1002855402	150291	lat	950	1050	Paris. Bibliothèque nationale de France, Département des manuscrits, Latin 17868
+Q276716	parts_0000.jsonl	1003319993	27261	fre	1401	1500	Reims. Bibliothèque de Reims, Ms. 793
+Q202412	parts_0000.jsonl	1003347254	686878	lat	900	910	Zurich. Zentralbibliothek, Ms. C 60
+Q139666	parts_0000.jsonl	1007324500	1118708	fre	1410	1410	Genève. Bibliothèque de Genève, Ms. fr. 190/2
+Q169299	parts_0000.jsonl	1008443208	67535	fre	1301	1400	Montpellier. Bibliothèque interuniversitaire, Section Médecine, H 437
+Q209186	parts_0000.jsonl	1008510743	175494	lat	1401	1500	Rennes. Bibliothèque de Rennes métropole, Ms 1219
+Q277630	parts_0000.jsonl	1009358020	925156	fre	1401	1500	Troyes. Médiathèque du Grand Troyes, Ms. 1041
+Q404075	parts_0000.jsonl	1010283176	3173	lat	1501	1600	Paris. École nationale supérieure des beaux-arts, Mn.Mas 88
+Q262588	parts_0000.jsonl	1010286349	653898	lat	901	925	Munich. Bayerische Staatsbibliothek, Clm 3810
+Q186412	parts_0000.jsonl	1010940247	875527	lat	801	1000	Reims. Bibliothèque de Reims, Ms. 129
+Q48298	parts_0000.jsonl	1011815774	1795387	fre	1201	1300	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 20126
+Q68559	parts_0000.jsonl	1013900148	580071	fre	1320	1350	Paris. Bibliothèque nationale de France, Département des manuscrits, NAF 4338
+Q169319	parts_0000.jsonl	1014492846	8619	lat	1001	1200	Montpellier. Bibliothèque interuniversitaire, Section Médecine, H 48
+Q132175	parts_0000.jsonl	1016391810	1995792	lat	1301	1400	Bourges. Bibliothèque municipale, Ms. 190
+Q47577	parts_0000.jsonl	1018387602	642686	fre	1501	1600	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 17527
+Q136276	parts_0000.jsonl	1021505391	124881	lat	1401	1500	Cologny. Fondation Martin Bodmer, Cod. Bodmer 7
+Q49994	parts_0000.jsonl	1022384490	1209194	fre	1201	1300	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 2754
+Q264012	parts_0000.jsonl	1027704215	2766271	fre	1418	1500	Munich. Bayerische Staatsbibliothek, Cod. gall. 3
+Q236067	parts_0000.jsonl	1039488089	14266	lat	1301	1400	Marseille. Archives départementales des Bouches-du-Rhône, 2 G 1859
+Q51728	parts_0000.jsonl	2559804368	12326	fre	1501	1600	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 5946
+Q270626	parts_0000.jsonl	2560151317	13398	fre	1201	1300	Dijon. Bibliothèque municipale, Ms. 2926
+Q52979	parts_0000.jsonl	2563619346	2193617	fre	1270	1290	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 95
+Q240974	parts_0000.jsonl	2565924060	19049	lat	901	1000	Cambrai. Médiathèque d'agglomération, Ms. 854
+Q48955	parts_0000.jsonl	2566473091	1421367	fre	1503	1505	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 224
+Q218768	parts_0000.jsonl	2573370461	131667	fre	1400	1499	Cologny. Fondation Martin Bodmer, Cod. Bodmer 113
+Q109804	parts_0000.jsonl	2575044414	172123	fre	1501	1600	Paris. Bibliothèque nationale de France, Département des manuscrits, NAF 11716
+Q136186	parts_0000.jsonl	2579768633	205741	lat	1301	1400	Clermont-Ferrand. Bibliothèque du Patrimoine, Ms. 246
+Q209119	parts_0000.jsonl	2579974374	273012	lat	801	1000	Avranches. Bibliothèque municipale Edouard Le Héricher, Ms. 238
+Q208959	parts_0000.jsonl	2590044118	166615	lat	1480	1490	Rodez. Société des lettres, sciences et arts de l'Aveyron, Ms. 1
+Q276054	parts_0000.jsonl	2593038604	150988	fre	1501	1600	Paris. Bibliothèque nationale de France, Département des manuscrits, NAF 719
+Q205219	parts_0001.jsonl	829030422	776936	fre	1501	1600	Saint-Omer. Bibliothèque d'agglomération, Ms. 752
+Q136175	parts_0001.jsonl	830934178	486490	lat	1301	1400	Clermont-Ferrand. Bibliothèque du Patrimoine, Ms. 153
+Q242450	parts_0001.jsonl	831423358	2459	lat	1504	1507	Grenoble. Bibliothèque municipale, Ms.1317 Rés.
+Q139600	parts_0001.jsonl	832281289	12964	lat	1101	1200	Ganagobie. Prieuré Notre-Dame, Ms. 1 (Man/3/C)
+Q276081	parts_0001.jsonl	833788056	322431	fre	1501	1600	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 18668
+Q241314	parts_0001.jsonl	834110487	15368	lat	1101	1200	Paris. Bibliothèque interuniversitaire de la Sorbonne, MS 188
+Q69069	parts_0001.jsonl	836516787	2227	lat	994	1049	Paris. Bibliothèque nationale de France, Département des manuscrits, NAL 1447
+Q49745	parts_0001.jsonl	836951247	2764	fre	1301	1400	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 25523
+Q275694	parts_0001.jsonl	838762083	2055	fre	1509	1509	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 2005
+Q268543	parts_0001.jsonl	838803431	128420	fre	1201	1300	Bordeaux. Bibliothèque municipale, Ms. 674
+Q277539	parts_0001.jsonl	839109561	460278	fre	1501	1600	Tours. Archives départementales d'Indre-et-Loire, E DEP 020/E9
+Q263760	parts_0001.jsonl	839569839	132073	lat	1503	1503	Munich. Bayerische Staatsbibliothek, Clm 953
+Q208255	parts_0001.jsonl	840069547	305260	lat	1501	1600	Soissons. Bibliothèque municipale, Ms. 13
+Q169159	parts_0001.jsonl	840497879	7960	lat	901	1000	Montpellier. Bibliothèque interuniversitaire, Section Médecine, H 211
+Q169222	parts_0001.jsonl	840505839	6142	lat	901	1000	Montpellier. Bibliothèque interuniversitaire, Section Médecine, H 310
+Q242423	parts_0001.jsonl	840706424	9227	lat	1201	1300	Grenoble. Bibliothèque municipale, Ms.384 Rés.
+Q206615	parts_0001.jsonl	845232571	322720	fre	1401	1500	Chartres. Bibliothèque municipale, Ms. 400
+Q49406	parts_0001.jsonl	850680844	1577844	fre	1301	1400	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 24365
+Q207179	parts_0001.jsonl	853459019	569236	lat	1301	1400	Metz. Bibliothèque-médiathèque, MS 585
+Q203645	parts_0001.jsonl	857892379	16787	fre	1201	1300	Lyon. Bibliothèque municipale, Ms P.A. 77
+Q243179	parts_0001.jsonl	858006589	2120899	lat	1101	1300	Nîmes. Bibliothèque Carré d'art, Ms. 52
+Q204304	parts_0001.jsonl	860131071	18222	lat	1225	1250	Caen. Bibliothèque de la Communauté d'agglomération de Caen la mer, Ms. 621
+Q203639	parts_0001.jsonl	860212416	4851	lat	1501	1600	Lyon. Bibliothèque municipale, Ms P.A. 41
+Q206756	parts_0001.jsonl	860338220	35267	fre	1401	1500	Chantilly. Bibliothèque et Archives du Château, Ms. 859
+Q204163	parts_0001.jsonl	860379165	2280	lat	1301	1400	Strasbourg. Bibliothèque nationale et universitaire, Ms.0.125
+Q238991	parts_0001.jsonl	860868288	146825	lat	1473	1498	Paris. Bibliothèque de la Compagnie des prêtres de Saint-Sulpice, CP 3
+Q49442	parts_0001.jsonl	861941276	189688	fre	1301	1400	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 2439
+Q69487	parts_0001.jsonl	862135916	2184	lat	901	1100	Paris. Bibliothèque nationale de France, Département des manuscrits, NAL 2248
+Q151297	parts_0001.jsonl	862420626	6858	lat	901	1000	Mâcon. Médiathèque, Ms. 81
+Q206666	parts_0001.jsonl	862427484	62436	lat	1301	1325	Leuven. Katholieke Universiteit Leuven Bibliotheken, G165
+Q209289	parts_0001.jsonl	862489920	72609	fre	1401	1498	Versailles. Bibliothèque municipale, Ms. L. 162
+Q403813	parts_0001.jsonl	2305841084	32285	fre	1401	1500	Paris. École nationale supérieure des beaux-arts, Ms.Mas 26
+Q271946	parts_0001.jsonl	2307138291	229703	fre	1401	1500	Lille. Médiathèque municipale Jean Lévy, Ms. 311
+Q311786	parts_0001.jsonl	2307367994	914635	lat	1201	1300	Dijon. Archives départementales de la Côte-d'Or, 11 H 67 (cartulaire 167)
+Q271914	parts_0001.jsonl	2314808291	351526	fre	1501	1600	Lille. Médiathèque municipale Jean Lévy, Ms. 345
+Q206759	parts_0001.jsonl	2318095796	16741	fre	1401	1500	Chantilly. Bibliothèque et Archives du Château, Ms. 1337
+Q48738	parts_0001.jsonl	2322052293	224262	fre	1201	1300	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 2199
+Q51631	parts_0001.jsonl	2322276555	119777	fre	1501	1600	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 5709
+Q207726	parts_0001.jsonl	2323816881	852230	lat	1001	1100	Arras. Médiathèque municipale, Ms. 129
+Q52212	parts_0001.jsonl	2324805565	492184	fre	1201	1300	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 748
+Q208518	parts_0001.jsonl	2328849954	2158	fre	1467	1477	Arras. Médiathèque municipale, Ms. 742
+Q203844	parts_0001.jsonl	2328852112	2016	fre	1420	1430	Strasbourg. Bibliothèque nationale et universitaire, Ms.0.522
+Q241859	parts_0001.jsonl	2328855164	247314	lat	1501	1600	Colmar. Bibliothèque municipale, Ms. 223
+Q275167	parts_0001.jsonl	2329817437	143647	fre	1301	1400	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 2039
+Q270126	parts_0001.jsonl	2329992382	394650	fre	1401	1507	Chaumont. Bibliothèque municipale, Ms. 159
+Q236638	parts_0001.jsonl	2331546106	1834789	lat	1450	1475	Le Puy-en-Velay. Cloître de la cathédrale, Trésor d'art religieux, 2
+Q208490	parts_0001.jsonl	2338676535	240649	fre	1501	1600	Soissons. Bibliothèque municipale, Ms. 204
+Q240991	parts_0001.jsonl	2340836221	5289	lat	801	900	Cambrai. Médiathèque d'agglomération, Ms. 928
+Q271936	parts_0001.jsonl	2340875088	764241	fre	1401	1500	Lille. Médiathèque municipale Jean Lévy, Ms. 371
+Q242869	parts_0001.jsonl	2342458660	561193	fre	1401	1500	Lille. Médiathèque municipale Jean Lévy, Ms. 364
+Q48090	parts_0001.jsonl	2343019853	630037	fre	1201	1300	Paris. Bibliothèque nationale de France, Département des manuscrits, Français 19531
+Q208837	parts_0001.jsonl	2343740894	205933	fre	1501	1600	Soissons. Bibliothèque municipale, Ms. 199
+Q130536	parts_0001.jsonl	2343986921	6853	lat	1201	1300	Avignon. Bibliothèque municipale Ceccano, Ms 288
+Q209471	parts_0001.jsonl	2343993774	38734	lat	1501	1600	Caen. Bibliothèque de la Communauté d'agglomération de Caen la mer, Rés. B 980
+Q206132	parts_0002.jsonl	1174725861	671218	lat	901	1000	Vendôme. Bibliothèque municipale, Ms. 53
+Q208072	parts_0002.jsonl	1177068836	826036	lat	1201	1250	Semur-en-Auxois. Bibliothèque municipale, Ms. 12
+Q235179	parts_0002.jsonl	1177894872	1199230	fre	1250	1275	Blois. Bibliothèque Abbé Grégoire, Ms. 34
+Q237806	parts_0002.jsonl	1180069868	25446	lat	1401	1500	Amiens. Bibliothèques d'Amiens Métropole, Ms. Lescalopier 21
+Q206342	parts_0002.jsonl	1180095314	3354	lat	1001	1100	Orléans. Médiathèque, MS 190
+Q420023	parts_0002.jsonl	1192135791	296242	lat	1501	1600	Le Mans. Médiathèque Louis Aragon, Ms. 176
+Q206618	parts_0002.jsonl	1192705530	41105	lat	1001	1200	Chartres. Bibliothèque municipale, Ms. 56
+Q418023	parts_0002.jsonl	1192883554	1647464	fre	1501	1600	Annonay. Bibliothèque communautaire Saint-Exupéry, FV 91 GAR.1
+Q236218	parts_0002.jsonl	1210202454	17257	lat	901	1000	Orléans. Médiathèque, MS 48
+Q237799	parts_0002.jsonl	1211566994	96289	lat	1501	1525	Amiens. Bibliothèques d'Amiens Métropole, Ms. 2540
+Q235451	parts_0002.jsonl	1211966161	9841	lat	1101	1150	Châlons-en-Champagne. Bibliothèque municipale, Ms. 67
+Q421143	parts_0002.jsonl	1213231240	528296	lat	1175	1200	Plancherine. Abbaye Notre-Dame de Tamié, Archives, Ms. 8
+Q418428	parts_0003.jsonl	1154290031	91649	lat	1501	1550	Besançon. Bibliothèque municipale, Ms. 539
+Q242476	parts_0003.jsonl	1173163566	192583	fre	1490	1510	Grenoble. Bibliothèque municipale, Ms.608 Rés.
+Q412311	parts_0003.jsonl	3215263651	2456021	lat	1301	1400	Bordeaux. Bibliothèque municipale, Ms. 758
+Q235628	parts_0003.jsonl	3218753720	12544	lat	1109	1111	Dijon. Bibliothèque municipale, Ms. 14
+Q412505	parts_0003.jsonl	3225977280	78666	lat	901	1100	Chartres. Bibliothèque municipale, Ms. 57
+Q421689	parts_0003.jsonl	3226055946	249737	lat	1201	1300	Saint-Omer. Bibliothèque d'Agglomération, Ms. 426
+Q241122	parts_0003.jsonl	3226527038	17751	lat	1125	1150	Boulogne-sur-Mer. Bibliothèque municipale des Annonciades, Ms. 37
+Q418296	parts_0003.jsonl	3226544789	166957	lat	1509	1512	Caen. Archives départementales du Calvados, 6 G 157
+Q419454	parts_0003.jsonl	3226711746	14245	lat	1289	1290	Colmar. Bibliothèque municipale, Ms. 185 (57)
+Q120875	parts_0003.jsonl	3228260232	21625	lat	1401	1600	Abbeville. Bibliothèque municipale, Ms. 10
+Q421061	parts_0004.jsonl	1118082584	683745	lat	1483	1493	Paris. Bibliothèque de l'Église Saint-Gervais, Ms. non coté
+Q204074	parts_0004.jsonl	1118766329	25724	lat	1301	1400	Prague. Musée national, Bibliothèque, XVII.A.4
+Q238919	parts_0004.jsonl	1118792053	3596	lat	1501	1600	Paris. Bibliothèque Mazarine, Ms 3896
+Q208525	parts_0004.jsonl	1119225854	101035	fre	1367	1368	Provins. Bibliothèque Alain Peyrefitte, Ms. 167
+Q182746	parts_0004.jsonl	1120795715	4587	lat	1001	1200	Paris. Bibliothèque Mazarine, Ms 525
+Q235966	parts_0004.jsonl	1120800302	5700	lat	1175	1200	Gray. Bibliothèque municipale, Ms. 1
+Q203136	parts_0004.jsonl	1121575418	643982	fre	1522	1579	Angers. Bibliothèque municipale, Ms. 751
+Q203854	parts_0004.jsonl	1123409223	538404	lat	1015	1040	Avranches. Bibliothèque municipale Edouard Le Héricher, Ms. 38
+Q203881	parts_0004.jsonl	1124446275	1357786	lat	1001	1200	Avranches. Bibliothèque municipale Edouard Le Héricher, Ms. 128
+Q419939	parts_0004.jsonl	1125804061	124738	lat	901	1000	Laon. Bibliothèque Suzanne Martinet, Ms. 288
+Q205665	parts_0004.jsonl	1126136985	321552	lat	840	860	Autun. Bibliothèque municipale, S 40 (36)
+Q135652	parts_0004.jsonl	1126458537	126072	lat	901	1000	Chartres. Bibliothèque municipale, Ms. 62
+Q207052	parts_0004.jsonl	1129372730	544448	lat	1101	1200	Metz. Bibliothèque-médiathèque, MS 450
+Q236393	parts_0004.jsonl	1129917178	331856	lat	1201	1300	Paris. Bibliothèque Sainte-Geneviève, Ms. 394
+Q234904	parts_0004.jsonl	1130249034	4177	lat	1375	1400	Avignon. Bibliothèque municipale Ceccano, Ms. 127
+Q237555	parts_0004.jsonl	1130253211	63096	lat	1401	1500	Lyon. Bibliothèque Diderot, Mss & R 30
+Q204386	parts_0004.jsonl	1130316307	877268	fre	1401	1500	Tours. Bibliothèque municipale, Ms. 1011
+Q279217	parts_0004.jsonl	3110081176	1662690	fre	1501	1600	Arras. Médiathèque municipale, Ms. 594 (tome 2)
+Q237493	parts_0004.jsonl	3112872012	7325	lat	1001	1100	Vendôme. Bibliothèque municipale, Ms. 103
+Q235192	parts_0004.jsonl	3114777731	2772303	lat	1275	1300	Bourges. Bibliothèque municipale, Ms. 7
+Q419267	parts_0004.jsonl	3123744847	1200611	lat	1401	1500	Chaumont. Bibliothèque municipale, Ms. 24
+Q246358	parts_0004.jsonl	3125722456	1423960	lat	1301	1400	Toulouse. Bibliothèque municipale, Ms. 156
+Q422625	parts_0004.jsonl	3136568579	103511	fre	1401	1500	Valenciennes. Bibliothèque municipale, Ms. 1016
+Q421958	parts_0004.jsonl	3139490107	6257	lat	1301	1400	Sélestat. Bibliothèque humaniste, Ms. 56
+Q237431	parts_0004.jsonl	3139496364	4744	lat	1501	1600	Villemaur-sur-Vanne. Église, non coté
+Q206285	parts_0004.jsonl	3139501108	12605	lat	901	1100	Orléans. Médiathèque, MS 80
+Q208354	parts_0004.jsonl	3139760126	365893	lat	1001	1100	Arras. Médiathèque municipale, Ms. 169
+Q209593	parts_0005.jsonl	1004981132	98434	lat	1301	1400	Tours. Bibliothèque municipale, Ms. 213
+Q121943	parts_0005.jsonl	1015931332	947635	lat	1001	1100	Angers. Bibliothèque municipale, Ms. 280
+Q236832	parts_0005.jsonl	1018890292	15087	lat	801	900	Rouen. Bibliothèque municipale, Ms. 1379
+Q237659	parts_0005.jsonl	1019717644	803387	lat	1175	1200	Amiens. Bibliothèques d'Amiens Métropole, Ms. 94
+Q204644	parts_0005.jsonl	1024278821	293439	lat	801	900	Saint-Omer. Bibliothèque d'agglomération, Ms. 267
+Q417528	parts_0005.jsonl	1026788003	287997	lat	901	1000	Berlin. Staatsbibliothek, Ms. Phill. 1777
+Q417364	parts_0005.jsonl	1034392517	213948	lat	901	1100	Troyes. Médiathèque du Grand Troyes, Ms. 2291
+Q207903	parts_0005.jsonl	1036245396	233782	lat	1175	1200	Auxerre. Trésor de la Cathédrale, Ms. 4
+Q205003	parts_0005.jsonl	1040601981	1525193	lat	1462	1502	Bourg-en-Bresse. Médiathèque Elisabeth et Roger Vailland, Ms. 46
+Q151857	parts_0005.jsonl	2813743842	1145742	lat	1201	1300	Meaux. Médiathèque Luxembourg, Ms. 64
+Q421329	parts_0005.jsonl	2814911863	2493	lat	1001	1200	Rodez. Archives départementales de l'Aveyron, F 37
+Q417903	parts_0005.jsonl	2814929480	2626	lat	1117	1120	Angers. Archives départementales de Maine-et-Loire, 39 H 2 n° 14
+Q205029	parts_0005.jsonl	2814932106	18853	lat	1401	1500	Cluny. Musée d'Art et d'Archéologie, Mns 40
+Q208463	parts_0005.jsonl	2824686590	162435	lat	1001	1100	Arras. Médiathèque municipale, Ms. 1025
+Q208901	parts_0005.jsonl	2829337163	1886628	lat	1201	1400	Chantilly. Bibliothèque et Archives du Château, Ms. 280
+Q204365	parts_0005.jsonl	2842203140	266141	lat	1501	1525	Caen. Bibliothèque de la Communauté d'agglomération de Caen la mer, Ms. 181
+Q242923	parts_0005.jsonl	2844626004	2636063	lat	1001	1050	Nantes. Musée Thomas Dobrée, Ms. 1
+Q234859	parts_0005.jsonl	2847262067	15012	lat	1301	1400	Avignon. Archives départementales de Vaucluse, 1 G 10
+Q419524	parts_0006.jsonl	539378033	64702	fre	1236	1283	Dainville. Archives départementales du Pas-de-Calais, A 1
+Q120876	parts_0006.jsonl	541305796	25893	lat	1401	1600	Abbeville. Bibliothèque municipale, Ms. 11
+Q420036	parts_0006.jsonl	542841309	2468627	lat	801	1000	Le Mans. Médiathèque Louis Aragon, Ms. 213
+Q207084	parts_0006.jsonl	551407441	1833109	lat	1225	1250	Beaune. Bibliothèque municipale Gaspard Monge, Ms. 14
+Q420383	parts_0006.jsonl	556478390	759185	fre	1363	1581	Montauban. Archives départementales de Tarn-et-Garonne, 3 E 121 AA 4
+Q422586	parts_0006.jsonl	559984331	83438	lat	1501	1600	Valence. Médiathèque publique et universitaire, Ms. 34
+Q418303	parts_0006.jsonl	560695042	615182	fre	1422	1433	Caen. Archives départementales du Calvados, 6 G 169
+Q204104	parts_0006.jsonl	564951726	60358	lat	1440	1460	Bayeux. Médiathèque municipale, Ms. 58
+Q234756	parts_0006.jsonl	565406435	133001	lat	1270	1280	Aix-en-Provence. Bibliothèque Méjanes, Ms. 1554
+Q235886	parts_0006.jsonl	572393950	5026	lat	1201	1225	Dole. Médiathèque, 13MS/M/1
+Q146499	parts_0006.jsonl	572770990	516467	lat	801	900	Laon. Bibliothèque Suzanne Martinet, Ms. 63
+Q421501	parts_0006.jsonl	573316315	1916976	lat	1401	1500	Rodez. Médiathèque municipale, Ms. 2
+Q421938	parts_0006.jsonl	1523932515	9315	lat	801	900	Strasbourg. Médiathèques de la Ville et de l'Eurométropole, Ms. 680
+Q422984	parts_0006.jsonl	1527623857	501270	lat	1290	1310	Collection particulière, CP 434
+Q422222	parts_0006.jsonl	1534204071	101510	fre	1501	1600	Toulouse. Bibliothèque de Toulouse, Ms 836
+Q420219	parts_0006.jsonl	1534629663	4784	lat	1201	1225	Loches. Bibliothèque municipale, Ms. 28
+Q238049	parts_0006.jsonl	1537359917	53727	lat	1001	1300	Paris. Bibliothèque Mazarine, Ms 205
+Q401663	parts_0006.jsonl	1538150116	119832	lat	801	900	Albi. Médiathèque Pierre-Amalric, RES MS B 0041
+Q206556	parts_0006.jsonl	1539628289	3439	lat	901	1200	Angers. Bibliothèque municipale, Ms. 157
+Q417535	parts_0006.jsonl	1539631728	361527	lat	801	900	Berlin. Staatsbibliothek, Ms. Phill. 1829
+Q412135	parts_0006.jsonl	1539993255	956013	lat	1001	1200	Bordeaux. Bibliothèque municipale, Ms. 36

@@ -1,0 +1,628 @@
+
+
+
+
+
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>금석문검색 - 판독문/해석문 비교보기</title>
+<link rel="stylesheet" type="text/css" href="/kor/resource/css/2015/popup/popup.css">
+<link rel="stylesheet" href="/bigfoot-default/dist/bigfoot-number.css"/>
+<link rel="stylesheet" type="text/css" href="/css/jquery-ui.css">
+<link rel="stylesheet" type="text/css" href="/kor/resource/2022/css/font.css" />
+<script type="text/javascript" src="/js/jquery-1.8.3.js"></script>
+<script type="text/javascript" src="/js/jquery-ui.js"></script>
+<!-- <script type="text/javascript" src="/bigfoot-default/dist/bigfoot.min.js"></script> -->
+<script type="text/javascript" src="/bigfoot-default/dist/bigfoot.js"></script>
+<style type="text/css">
+#info-popup {
+    min-height: 1000px;
+}
+.view_scroll {
+    position: absolute;
+    right: 0px;
+    /* bottom: 12px; */
+    height: 41px;
+    width: 218px;
+}
+.view_scroll em {
+    width: 41px;
+    text-align: center;
+    font-size: 12px;
+    color: #454545;
+    display: inline-block;
+    position: absolute;
+    top: 10px;
+    left: 0;
+}
+i, em, address {
+    font-style: normal;
+}
+.view_scroll em.rt {
+    left: 177px;
+}
+.slider_sort {
+    width: 125px;
+    top: 10px;
+    left: 43px;
+    background: #eeeeee url(/images/slide_right.gif) no-repeat right;
+}
+.ui-slider .ui-slider-range {
+    position: absolute;
+    z-index: 1;
+    font-size: .7em;
+    display: block;
+    border: 0;
+    background-position: 0 0;
+    background: url(/images/slide_left.gif) no-repeat;
+}
+/* Contents */
+.contentsWrap {/*  position: absolute; top: 152px; left: 20px; bottom: 13px; right: 20px; */}
+
+.contentsWrap .conLeft { display: inline-block; width: 49.5%; height: 820px; overflow: hidden; margin-bottom: 30px;}
+.contentsWrap .conLeft.w0_w100 { width: 0%;}
+.contentsWrap .conLeft.w25_w75 { width: 24.5%;}
+.contentsWrap .conLeft.w50_w50 { width: 49.5%;}
+.contentsWrap .conLeft.w75_w25 { width: 74.5%;}
+.contentsWrap .conLeft.w100_w0 { width: 99.5%;}
+
+.contentsWrap .conRight {display: inline-block; width: 49.5%; height: 820px; overflow: hidden; border-left: 1px dashed #c6c6c6; margin-bottom: 30px;}
+.contentsWrap .conRight.w0_w100 { width: 99.5%; left: 0; }
+.contentsWrap .conRight.w25_w75 { width: 74.5%; left: 24.5% }
+.contentsWrap .conRight.w50_w50 { width: 49.5%; left: 49.5%; }
+.contentsWrap .conRight.w75_w25 { width: 24.5%; left: 74.5% }
+.contentsWrap .conRight.w100_w0 { width: 0%; left: 99.5%; }
+
+.contentsWrap .contents.lt { padding: 20px 40px 20px 20px; }
+.contentsWrap .contents.rt { padding: 20px 20px 20px 40px; }
+.contentsWrap .contents .org { font-size: 1.75em; line-height: 1.8; }
+.contentsWrap .contents .con { font-size: 1.3em; line-height: 1.8; }
+
+.height100 { height: 100%!important;}
+.height1200 { height: 1200px!important;}
+.height3000 { height: 3000px!important;}
+
+.fl_lt { float:left!important;}
+.fl_rt { float:right!important;}
+
+.ft_10 { font-size: 10px!important;}
+.ft_12 { font-size: 12px!important;}
+.width10 { width: 10px!important;}
+.width1024 { width: 1024px!important;}
+.width1022 { width: 1022px!important;}
+
+.photo_bbox {width: 1330px;}
+.photo_bimg {width: 1330px;}
+.photo_bimg ul li {width: 1328px;}
+
+.footnotes {
+	display: inline-block;
+	border-top: 3px solid #c6c6c6;
+	margin-top: 25px;
+	width: 96%;
+	padding: 10px 20px 5px 0px;
+}
+.footnotes > ol {
+	list-style: auto;
+	display: block;
+	padding-inline-start: 0px;
+	margin-left: 22px;
+	/*display: inline-grid;*/
+}
+.footnotes > ol > li {
+	/*display: block;*/
+	width: auto;
+	height: auto;
+	border: none;
+	margin-left: 3px;
+	width: 95%!important;
+	/*word-break: keep-all;*/
+}
+.footnotes > ol > li > p {
+	display: inline;
+}
+
+</style>
+
+<!-- <script type="text/javascript" src="/kor/resource/css/2015/popup/jquery.js"></script> -->
+<script type="text/javascript" src="/common/resources/js/global_common.js"></script>
+
+<script type='text/javascript'>
+
+	// 글씨 크게/작게
+	function fnChangeFontSize(targets, inc) {
+		$(targets).each(function() {
+			var currentFontSize = $(this).css("font-size");
+			var num = parseFloat(currentFontSize, 10);
+			var unit = currentFontSize.slice(-2);
+			//console.log("currentFontSize=" + currentFontSize + ";num=" + num + ";unit=" + unit);
+			
+			var newNum = num + 3 * inc;
+			if (newNum >= 10 && newNum <= 36) {
+				//console.log(num + "-->" + newNum);
+				$(this).css({"font-size": newNum + unit});
+			}
+			
+			if($(this).find("img").length > 0){
+				for(var i = 0; i < $(this).find("img").length; i++){
+					$(this).find("img").eq(i).css({"width": newNum + unit});
+					$(this).find("img").eq(i).css({"height": newNum + unit});
+				}
+			}
+		});
+	}
+	
+	// 본문 출력
+	function bodyPrint() {
+		var leftYes = true;
+		var rightYes = true;
+		
+		$(".photo_bimg").eq(0).hide();
+		
+		$(".photo_bbox").addClass('width1024');
+		$(".photo_bimg").addClass('width1024');
+		$(".photo_bimg ul li").addClass('width1022');
+		
+		//$(".contentsWrapSuperDiv").addClass('height1200');
+		//$(".contentsWrapSuperDiv").addClass('height3000');
+		$(".photo_bimg").css("overflow","visible");
+		
+		$(".contentsWrapDiv").addClass('height100');
+		
+		// 왼쪽 콘텐츠만 활성화 상태
+		if($("#conLeft").attr("class").indexOf("w100_w0") > -1){
+			rightYes = false;
+		}
+		
+		// 오른쪽 콘텐츠만 활성화 상태
+		if($("#conLeft").attr("class").indexOf("w0_w100") > -1){
+			leftYes = false;
+		}
+		
+		if($("#conLeft").attr("class").indexOf("w25_w75") > -1){
+			$(".contentsWrapSuperDiv").addClass('height3000');
+			$("#conLeft").addClass('fl_lt');
+		}
+		if($("#conLeft").attr("class").indexOf("w75_w25") > -1){
+			$(".contentsWrapSuperDiv").addClass('height3000');
+			$("#conRight").addClass('fl_rt');
+		}
+		
+		if(leftYes){
+			$("#conLeft").addClass('height100');
+			$("#leftContent").addClass('height100');
+			$("#conLeft").addClass('fl_lt');
+		}
+		if(rightYes){
+			$("#conRight").addClass('height100');
+			$("#rightContent").addClass('height100');
+			$("#conRight").addClass('fl_rt');
+		}
+		
+		window.print();
+		
+		$(".photo_bimg").eq(0).show();
+		$(".photo_bbox").removeClass('width1024');
+		$(".photo_bimg").removeClass('width1024');
+		$(".photo_bimg ul li").removeClass('width1022');
+		//$(".contentsWrapSuperDiv").removeClass('height1200');
+		//$(".contentsWrapSuperDiv").removeClass('height3000');
+		$(".photo_bimg").css("overflow","hidden");
+		$(".contentsWrapDiv").removeClass('height100');
+		$("#conLeft").removeClass('height100');
+		$("#conLeft").removeClass('fl_lt');
+		$("#leftContent").removeClass('height100');
+		$("#conRight").removeClass('height100');
+		$("#conRight").removeClass('fl_rt');
+		$("#rightContent").removeClass('height100');
+	}
+	
+	// 슬라이드 바 이동 시 뷰 영역 변경
+	function fnResizeDiv(value) {
+		$("#conLeft").removeClass('w0_w100').removeClass('w25_w75').removeClass('w50_w50').removeClass('w75_w25').removeClass('w100_w0');
+		$("#conRight").removeClass('w0_w100').removeClass('w25_w75').removeClass('w50_w50').removeClass('w75_w25').removeClass('w100_w0');
+		
+		$("#panDokType1").removeClass("ft_12");
+		$("#pandokSelect1").removeClass("ft_12");
+		$("#ltSizeUpBtn").removeClass("ft_10");
+		$("#ltSizeUpImg").removeClass("width10");
+		$("#ltSizeDownBtn").removeClass("ft_10");
+		$("#ltSizeDownImg").removeClass("width10");
+		
+		$("#panDokType2").removeClass("ft_12");
+		$("#pandokSelect2").removeClass("ft_12");
+		$("#rtSizeUpBtn").removeClass("ft_10");
+		$("#rtSizeUpImg").removeClass("width10");
+		$("#rtSizeDownBtn").removeClass("ft_10");
+		$("#rtSizeDownImg").removeClass("width10");
+		
+		if (value == 0) {
+			$("#conLeft").addClass("w0_w100");
+			$("#conRight").addClass("w0_w100");
+		} else if (value == 25) {
+			$("#conLeft").addClass("w25_w75");
+			$("#conRight").addClass("w25_w75");
+			
+			$("#panDokType1").addClass("ft_12");
+			$("#pandokSelect1").addClass("ft_12");
+			$("#ltSizeUpBtn").addClass("ft_10");
+			$("#ltSizeUpImg").addClass("width10");
+			$("#ltSizeDownBtn").addClass("ft_10");
+			$("#ltSizeDownImg").addClass("width10");
+		} else if (value == 50) {
+			$("#conLeft").addClass("w50_w50");
+			$("#conRight").addClass("w50_w50");
+		} else if (value == 75) {
+			$("#conLeft").addClass("w75_w25");
+			$("#conRight").addClass("w75_w25");
+			
+			$("#panDokType2").addClass("ft_12");
+			$("#pandokSelect2").addClass("ft_12");
+			$("#rtSizeUpBtn").addClass("ft_10");
+			$("#rtSizeUpImg").addClass("width10");
+			$("#rtSizeDownBtn").addClass("ft_10");
+			$("#rtSizeDownImg").addClass("width10");
+		} else if (value == 100 ) {
+			$("#conLeft").addClass("w100_w0");
+			$("#conRight").addClass("w100_w0");
+		}
+	}
+	
+	// 슬라이드 바 이동
+	function fnMoveSlider(flag) {
+		if (flag == "o") {
+			$('.slider_sort').slider('value', 100);
+			fnResizeDiv(100);
+		} else if (flag == "t") {
+			$('.slider_sort').slider('value', 0);
+			fnResizeDiv(0);
+		}
+	}
+	
+	$(document).ready(function(){
+		// 슬라이드 바
+		$('.slider_sort').slider({
+			range: 'min',
+			value: 50,
+			min: 0,
+			max: 100,
+			step: 25,
+			slide: function(event, ui) {
+				fnResizeDiv(ui.value);
+			}
+		});
+		
+		// 모바일 체크
+		var isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent) ? true : false;
+		if(isMobile) {
+			//mobile
+			$("body").css("width","1330px");
+			$("body").css("height","800px");
+		} else{
+			//PC
+		}
+		
+		// 우측 텍스트 영역 조정
+		if($(".contentsWrapDiv").find("p").length > 0){
+			for(var i = 0; i < $(".contentsWrapDiv").find("p").length; i++){
+				var pTag = $(".contentsWrapDiv").find("p").eq(i);
+				if((pTag.attr("id") == undefined || pTag.attr("id") == "" ) && pTag.html() == ""){
+					pTag.remove();
+				}
+			}
+		}
+		if($("#conRight").parents("#text_all").length < 1){
+			var vClone = $("#conRight").clone();
+			$("#conRight").remove();
+			$("#text_all").append(vClone);
+		}
+		
+		// 주석 영역 조정
+		/* 
+		if($("#conLeft .footnotes").length > 0){
+			console.log($("#conLeft .footnotes").html());
+			var vFtNote = '';
+			vFtNote += '	<div class="footnotes">';
+			vFtNote += $("#conLeft .footnotes").html() + '';
+			vFtNote += '	</div>';
+			
+			$("#conLeft .footnotes").remove();
+			$("#leftContent").append(vFtNote);
+		}
+		if($("#conRight .footnotes").length > 0){
+			var vFtNote = '';
+			vFtNote += '	<div class="footnotes">';
+			vFtNote += $("#conRight .footnotes").html() + '';
+			vFtNote += '	</div>';
+			
+			$("#conRight .footnotes").remove();
+			$("#rightContent").append(vFtNote);
+		}
+		var set_at = "N";
+		var vNewDtNum = 1;
+		// 각주, 주석(=설명) 넘버링 조정
+		setTimeout ( function (){
+			if($(".bigfoot-footnote__button").length > 0 && set_at == "N"){
+				$(".footnote-print-only").remove();
+				for(var i = 0; i < $(".bigfoot-footnote__button").length;i ++){
+					// 현재 내가 속한 div의 id
+					var vPid = $(".bigfoot-footnote__button").eq(i).parents(".contView").attr("id");
+					// 자동으로 부여받았던 각주 버튼의 id값
+					var vOldId = $(".bigfoot-footnote__button").eq(i).attr("id").replace("fnref:","");
+					// 새롭게 부여할 각주버튼의 id값
+					var vId = $(".bigfoot-footnote__button").eq(i).data("footnote-number");
+					
+					// 각주버튼의 id 새롭게 부여
+					$(".bigfoot-footnote__button").eq(i).attr("id","fnref:"+vId);
+					
+					if($("#"+vPid).find("li").length > 0){
+						for(var x = 0; x < $("#"+vPid).find("li").length; x++){
+							// 각주버튼의 설명(=해설)들 id값 
+							var vLid = $("#"+vPid).find("li").eq(x).attr("id");
+							vLid = vLid.replace("fn:","");
+							if(vLid == vOldId && $("#"+vPid).find("li").eq(x).attr("class").indexOf("renum") < 0){
+								// 각주버튼의 설명(=해설)들 id값 새롭게 부여
+								$("#"+vPid).find("li").eq(x).addClass("renum");
+								$("#"+vPid).find("li").eq(x).attr("id","fn:"+vId);
+								$("#"+vPid).find("li").eq(x).find("a").attr("href","#fnref:"+vId);
+								//$("#"+vPid).find("li").eq(x).prepend("<span>"+vId+".</span>");
+								break;
+							}
+						}
+					}
+					
+					// 왼쪽 판독문, 오른쪽 판독문 둘다 활성화 되었을때
+					// 실직적으로 부여되있는 고유 id는 왼쪽 판독문부터 오른쪽 판독문까지 쭈욱 이어져있지만 겉으로 보기에는 왼쪽 판독문 넘버링 따로, 오른쪽 판독문 넘버링 따로 보이게끔 설정
+					// 고유 id => 왼쪽판독문 1,2,3,4, 오른쪽판독문 5,6,7,8
+					// 보이는 num => 왼쪽파독문 1,2,3,4 오른쪽판독문 1,2,3,4 
+					if(vPid == "rightContent"){
+						$(".bigfoot-footnote__button").eq(i).attr("data-footnote-number",vNewDtNum);
+						vNewDtNum = vNewDtNum + 1;
+					}
+				}
+				set_at = "Y";
+			}
+		}, 800 );
+		 */
+		
+		$("#leftContent > img").css("width","15px");
+		$("#leftContent > img").css("height","17px");
+		
+		$("#rightContent > img").css("width","15px");
+		$("#rightContent > img").css("height","17px");
+		
+		// 주석기능 js 실행
+		fn_bigfootInit();
+
+		setTimeout(function() {
+			$("#conRight > li.footnote").each(function() {
+		        $(".photo_bimg ul").append($(this));
+		    });
+		}, 100);
+	});
+	
+	/** 작성자(판독자) 변경 이벤트 처리 **/
+	function fnSelectPanDok(pan_idx, target) {
+		/** ajax 호출 하여 판독문 Clob 조회 **/
+		var url = '/ajaxPandokClob.do';
+		var param = new Array();
+		param = {pan_idx : pan_idx };
+		var successFn = function(json) {
+			if (json.rs.length > 0) {
+				for (var i = 0; i < json.rs.length; i++) {
+					var fd = json.rs[i];
+					if(target == "lt"){
+						$("#leftContent").html(fd.sol_pan_txt);
+					} else{
+						$("#rightContent").html(fd.sol_pan_txt);
+					}
+				}
+				// 주석기능 js 실행
+				fn_bigfootInit();
+			}
+		}
+		// AJAX 실행
+		fn_ajax_json(url, param, successFn, null);
+		
+		if(target == "lt"){
+			if("" == ""){
+				location.href="/kor/ksmPandokView.do?ksm_idx=3&pan_idx1="+pan_idx;				
+			} else{
+				location.href="/kor/ksmPandokView.do?ksm_idx=3&pan_idx1="+pan_idx+"&pan_idx2=";
+			}
+		} else{
+			location.href="/kor/ksmPandokView.do?ksm_idx=3&pan_idx1=&pan_idx2="+pan_idx;
+		}
+	}
+	
+	/**
+	 * 판독문  / 해석문 선택
+	 */
+	function fnSelectPanDokType(val,target){
+		/** ajax 호출 하여 판독문 or 해석문의 작성자 목록 조회 **/
+		var url = '/kor/ksmPandokWriter.do';
+		var param = new Array();
+		param = {ksm_idx : "3" , PanDokType : val};
+		var successFn = function(json) {
+			var v_target = target;
+			
+			if(v_target == "lt"){
+				$("#pandokSelect1").remove();
+				
+				var html = "";
+				html += '<select name="pandokSelect1" id="pandokSelect1" class="listmenu01origi" title="작성자 선택" onchange="fnSelectPanDok(this.value,\'lt\');">';
+				
+				if(json.rs.length > 0){
+					for (var i = 0; i < json.rs.length; i++) {
+// 						html += '<option value="' + json.rs[i].pan_idx + '">' + json.rs[i].sol_pan_psn + '</option>';
+// 						if(i == 0){
+// 							fnSelectPanDok(json.rs[i].pan_idx, v_target);
+// 						}
+						fnSelectPanDok(json.rs[i].pan_idx, v_target);
+					}
+				} else{
+					html += '<option value="">없음</option>';
+				}
+				html += '</select>';
+					
+				$("#pandokSelectBoxLt").append(html);
+			} else{
+				$("#pandokSelect2").remove();
+				
+				var html = "";
+				html += '<select name="pandokSelect2" id="pandokSelect2" class="listmenu01origi" title="작성자 선택" onchange="fnSelectPanDok(this.value,\'rt\');">';
+				
+				if(json.rs.length > 0){
+					for (var i = 0; i < json.rs.length; i++) {
+// 						html += '<option value="' + json.rs[i].pan_idx + '">' + json.rs[i].sol_pan_psn + '</option>';
+// 						if(i == 0){
+// 							fnSelectPanDok(json.rs[i].pan_idx, v_target);
+// 						}
+						fnSelectPanDok(json.rs[i].pan_idx, v_target);
+					}
+				} else{
+					html += '<option value="">없음</option>';
+				}
+				html += '</select>';
+					
+				$("#pandokSelectBoxRt").append(html);
+			}
+		}
+		// AJAX 실행
+		fn_ajax_json(url, param, successFn, null);
+	}
+	
+	// 주석기능 js 실행
+	function fn_bigfootInit(){
+		var bigfoot = $.bigfoot(
+			{
+				positionContent: true,
+				actionOriginalFN: 'ignore',
+				activateOnHover: true,
+				preventPageScroll: false,
+				hoverDelay: 250,
+				deleteOnUnhover: true,
+				numberResetSelector: '.contView'  // 영역별로 1부터 자동 리셋
+			}
+		);
+	}
+	
+	$(document).on("click", "a[href^='#fnref']", function(e) {
+	    // photo_bimg ul의 스크롤/위치 초기화
+	    $(".photo_bimg ul").css("position", "");
+	    $(".photo_bimg").animate({ scrollTop: 0, scrollLeft: 0 }, 0);
+	    return false;
+	});
+</script>
+
+</head>
+
+<form name="pandokForm" id="pandokForm" method="post" action="/kor/ksmaRemainUsrView.do?menuIdx=" >
+	<input name="ksm_no" type="hidden" value="" />
+	<input name="owner_no" type="hidden" value="" />
+	<input name="pandok_no" type="hidden" value="" />
+	<input name="pandok_no2" type="hidden" value="" />
+</form>
+
+<div id="info-popup">
+	<h1 class="hide">국가유산 지식이음</h1>
+	<h2><img src="/kor/resource/css/2015/popup/ico1.png" alt="">판독문/해석문</h2>
+	<div class="view-size-btn">
+		<a href="javascript:self.close();" title="화면 닫기">닫기<img src="/kor/resource/css/2015/popup/btn-close.png" alt="화면닫기"></a>
+	</div>
+	
+	<div class="webPhotoList">
+		<div class="photo_bbox" style="margin-top:0px; height: 85px;">
+			<div class="photo_bimg" style="overflow: hidden;">
+				<div style="text-align:left; width:100%;">
+					<br>* 판독문 내 글자 깨짐은 금석문 특이한자 구현을 위해 이미지한자로 전수 교체하여 이용상의 편의를 높이고자 순차적으로 작업을 진행중에 있습니다. 이용에 참고해 주시기 바랍니다.
+				</div>
+				<div class="select-group" style="width: inherit; height: 35px;">
+					<div class="select-left" style="width:85%; height: 35px;">
+						
+					</div>
+					<div class="select-right view-size-btn" style="width:13.8%; right: 0px; padding: 0px; top: 6px;">
+						<a href="#link" title="글자크기 확대 버튼" onclick="fnChangeFontSize('.contView', +1); return false;" style="padding: 2px 4px; font-size: 12px; margin-left: 20px;">
+							가<img src="/kor/resource/css/2015/popup/btn-size-up.png" alt="확대+" style="width: 10px; display: inline-block;">
+						</a>
+						<a href="#link" title="글자크기 축소 버튼" onclick="fnChangeFontSize('.contView', -1); return false;" style="padding: 2px 4px; font-size: 12px;">
+							가<img src="/kor/resource/css/2015/popup/btn-size-down.png" alt="축소-" style="width: 10px; display: inline-block;">
+						</a>
+						<a href="#link" title="인쇄 버튼" onclick="bodyPrint(); return false;" style="padding: 2px 4px; font-size: 13px;">
+							인쇄<img src="/kor/img/printer.png" alt="인쇄" style="width: 13px; display: inline-block; margin-left: 6px; padding: 0px; background-color: #fff;">
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="photo_bbox contentsWrapSuperDiv" style="margin-top:0px; height: 900px;">
+			<div class="photo_bimg" style="overflow: hidden;">
+				<ul>
+					<li class="center contentsWrapDiv" style="height:830px;">
+						<!-- 텍스트 + 텍스트 시작 -->
+						<div id="text_all" class="contentsWrap">
+							<div id="conLeft" class="conLeft ">	
+								<div class="select-group" style="width: 100%;">
+									<div class="select-left" style="margin-left: 10px;" id="pandokSelectBoxLt">
+										<select name="panDokType1" id="panDokType1" class="listmenu01origi" title="판독문/해석문 선택" onchange="fnSelectPanDokType(this.value,'lt');">
+											<option value="">전체</option>
+											<option value="P" >판독문</option>
+											<option value="H" >해석문</option>
+										</select>
+										
+										<select name="pandokSelect1" id="pandokSelect1" class="listmenu01origi" title="작성자 선택" onchange="fnSelectPanDok(this.value,'lt');">
+											
+												<option value="15274" >『가평군 금석문집』</option>
+											
+												<option value="15273" >김혜완</option>
+											
+										</select>
+									</div>
+									<div class="select-right view-size-btn" style="right: 10px; padding: 0px; top: -1px;">
+										
+									</div>
+								</div>
+								<p id="leftContent" class="contView" style="height: 740px; margin: 10px; padding: 15px 5px 15px 15px; border: 1px solid #c6c6c6; border-radius: 5px; background: #fbfbfb; overflow-y: auto; color: #545454; font-size: 14px; line-height: 160%; white-space: pre-line;"></p>
+							</div>
+							<div id="conRight" class="conRight" >	
+								<div class="select-group" style="width: 100%;">
+									<div class="select-left" style="margin-left: 10px;" id="pandokSelectBoxRt">
+										<select name="panDokType2" id="panDokType2" class="listmenu01origi" title="판독문/해석문 선택" onchange="fnSelectPanDokType(this.value,'rt');">
+											<option value="">전체</option>
+											<option value="P" >판독문</option>
+											<option value="H" >해석문</option>
+										</select>
+										
+										<select name="pandokSelect2" id="pandokSelect2" class="listmenu01origi" title="작성자 선택" onchange="fnSelectPanDok(this.value,'rt');">
+											
+												<option value="15274" >『가평군 금석문집』</option>
+											
+												<option value="15273" >김혜완</option>
+											
+										</select>
+									</div>
+									<div class="select-right view-size-btn" style="right: 10px; padding: 0px; top: -1px;">
+										<a id="rtSizeUpBtn" href="#link" title="글자크기 확대 버튼" onclick="fnChangeFontSize('#rightContent', +1); return false;" style="padding: 2px 4px; font-size: 12px; margin: 0px;">
+											가<img src="/kor/resource/css/2015/popup/btn-size-up.png" alt="확대+" id="rtSizeUpImg" style="width: 10px; display: inline-block;">
+										</a>
+										<a id="rtSizeDownBtn" href="#link" title="글자크기 축소 버튼" onclick="fnChangeFontSize('#rightContent', -1); return false;" style="padding: 2px 4px; font-size: 12px; margin: 0px;">
+										가<img src="/kor/resource/css/2015/popup/btn-size-down.png" alt="축소-" id="rtSizeDownImg" style="width: 10px; display: inline-block;">
+									</a>
+									</div>
+								</div>
+								<p id="rightContent" class="contView" style="height: 740px; margin: 10px; padding: 15px 5px 15px 15px; border: 1px solid #c6c6c6; border-radius: 5px; background: #fbfbfb; overflow-x: clip; overflow-y: auto; color: #545454; font-size: 14px; line-height: 160%; white-space: pre-line;"></p>
+							</div>
+						</div>
+						<!-- 텍스트 + 텍스트 끝 -->
+						
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+</body>
+</html>

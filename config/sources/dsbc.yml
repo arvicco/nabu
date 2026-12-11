@@ -1,0 +1,30 @@
+dsbc:   # 02-sources row 493
+  adapter: Nabu::Adapters::Dsbc
+  adopted: "2026-12-11"
+  # indic + buddhist: the Sanskrit Buddhist canon as a canon — sūtra,
+  # śāstra, tantra, stotra, avadāna and vinaya — beside gretil's Buddhist
+  # slice (the gretil precedent: language desk + domain desk).
+  axes: [indic, buddhist]
+  wired: true
+  sync_policy: manual   # the meta-repository is a 2026 working tree; a re-sync is a sparse pull of its DSBC cone
+  # The Digital Sanskrit Buddhist Canon (University of the West; keyed by
+  # the Nagarjuna Institute of Exact Methods, Kathmandu), from the TEI
+  # conversion of the Intellexus project (github.com/con-jo-ry/ilx_skt,
+  # corpus/dsbc/ + metadata/dsbc.csv — a sparse GitFetch cone of 35 MB in a
+  # 662 MB repository; no page crawl of dsbcproject.org). 455 files at the
+  # 2026-12-11 census: 427 documents, 1 text-less record and 27 modern
+  # works (20th-century compositions and modern restorations into Sanskrit
+  # from Pali, Tibetan or Chinese) skipped by rule. Document = text
+  # (urn:nabu:dsbc:<DSBC book number>), passage = blank-line block, print
+  # line or paired half-verses (urn …:<div>.<k>); romanized only (every
+  # file says "Text Version: Romanized"). Census parse 2026-12-11: 427
+  # documents, 162,308 passages, 0 errors. 152 of the 427 are also held by
+  # gretil — each such document names its gretil urn (gretil_witness).
+  # LICENSE nc — the DSBC usage policy, verbatim in every file: "These
+  # e-texts are compiled and provided by the University of the West
+  # strictly for noncommercial educational and research purposes. Rights in
+  # the compilation, indexing, and transliteration are held by the
+  # University of the West. Reproduction of DSBC contents without permission
+  # is prohibited." The texts are pre-modern and in the public domain; the
+  # claim is the digitizer's, admitted and credited, never redistributed
+  # (fixtures in local/fixtures/dsbc/).

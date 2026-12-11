@@ -1,0 +1,32 @@
+sources:
+  calfa-inscriptions:   # 02-sources row 491
+    # kind machine-postured — kind_map.yml facet object_type (the notice's
+    # monument label: tombstones and khachkars fold, buildings name no genre).
+    lect: {posture: identity, note: "xcl — the registry's Classical Armenian anchor: the
+        inscriptions keep the learned written register (grabar) from the early Middle Ages
+        to the 19th century, with Middle Armenian features in the later stones — upstream
+        calls the corpus 'silver data in Old and Middle Armenian'. The armepic reading
+        holds at corpus grain (a carving date does not reclassify a conservative written
+        register), so no date staging into axm; xcl carries no banded stages, so the
+        date-band inference leaves it bare (7,098 of 7,348 documents). The diaspora volumes
+        (VII–VIII) tag each printed line by its script: Cyrillic lines rus (854 lines; 175
+        documents with no Armenian line), Latin-letter lines und (349 lines — Polish, Latin
+        and German epitaphs the script cannot tell apart; 75 documents), declared coarse.
+        The 19th-century Armenian stones there stay xcl at corpus grain"}
+    dating: {posture: partial, note: "the Divan editors' AD conversions in the transcription
+        (the parenthesized year after an Armenian-era date: four digits 1000–1950, or three
+        digits 400–999 beside an era word) as one envelope, earliest–latest, on the
+        :structured lane — 2,909 of 7,348 notices, years 853–1911. Undated: inscriptions whose year
+        is lost or never written, and the modern stones that write a bare year without the
+        editors' parenthesis. The editors' century attributions in the notes are NOT mined
+        (they mix the monument's date with the inscription's), declared coarse"}
+    places: {posture: named, note: "region grain: the Divan volume's region in upstream's
+        own English gloss of the title page (The city of Ani, Goris, Sisian and Ghapan
+        districts, Vayots Dzor, Gegharkunik, Artsakh, Ijevan district, Ukraine, Moldova,
+        Russian Federation, Lori province, Shirak province) on every notice via the region
+        key. The village headings of the printed page are not in the notices; the monument
+        label (a church, a monastery, a cemetery) rides metadata and the object_type facet,
+        declared coarse"}
+    script: {posture: implied, note: "Armenian script (xcl ⇒ Armn), transcribed in capitals as
+        the printed Divan sets them, with its diplomatic signs (restorations, the stone's
+        errors, line boundaries, the editors' parenthesized AD years) kept verbatim"}

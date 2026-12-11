@@ -1,0 +1,22 @@
+sources:
+  belgu:   # 02-sources row 492
+    lect: {posture: identity, note: "bare otk (the nabu-lects Old Turkic anchor — its note names the
+        runiform corpus, Orkhon, Yenisei, Altai, Talas) on every document; Belgü names no language
+        form per find. The Turfan and Dunhuang runic manuscripts (region 'Turfan & Dunhuang
+        manuscripts', the Irk Bitig among them) are oui-period texts by date and place — a candidate
+        facet rule region → oui, held back as a classification call; deliberately coarse"}
+    dating: {posture: partial, note: "the find header's Date on 639 of 750 finds: 'Nth–Mth c.' → a
+        century envelope, 'YYYY–YYYY CE' → years, a closing '(744–840)' → those years (the
+        :structured lane, no class — the object's date as the catalogue gives it); prose labels
+        ('Late Avar period', 'Saltovo-Mayaki (Khazar) period') ride raw only"}
+    places: {posture: named, note: "the find header's Place (the find place) on 729 of 750 finds,
+        with the find index's coordinates when exact (bitig.kz, Uppsala) or a locality geocode
+        (Belgü's gazetteer); district, province and region centres stay as coord_level without a
+        point; the region rides as a facet; the Held field (present location) is metadata only"}
+    script: {posture: implied, note: "otk ⇒ Orkh on the runic lines (Unicode Old Turkic, the
+        editions' font keys mapped by Belgü); a line an edition prints without runic reads its Latin
+        transcription, annotation script Latn; the ◇ lines (disputed sign value) carry no runic —
+        their bitig.kz font keys ride verbatim as runic_legacy_keys"}
+    kind: {posture: unclassified, note: "no genre field: the finds are epitaphs, royal memorial
+        stelae, rock texts, object marks, coins, vessels and the Irk Bitig book of omens, and only 66
+        register entries carry an object type ('rock inscription', 'graffito', 'vessel')"}

@@ -6197,14 +6197,16 @@ class CLITest < Minitest::Test
   end
 
   # Index writers supervise themselves (Nabu::IndexWatcher): the refresh
-  # runs under a forked watcher, armed by --deadline here, and the
+  # runs under a forked watcher, armed by --deadline here — the flag named
+  # as the wall clock's basis, the stall kill beside it — and the
   # heartbeat file it feeds is gone when the command ends.
   def test_index_refresh_runs_under_the_index_watcher
     with_deferred_wave do |config|
       _out, err, status = with_config(config) { run_cli(%w[index refresh pap --deadline 30]) }
 
       assert_nil status, err
-      assert_match(/index watcher: armed — kills the writer at 30m00s \(--deadline; --deadline 0 disables\)/, err)
+      assert_match(/index watcher: armed — kills the writer at 30m00s wall clock \(--deadline\), or after 30m00s/, err)
+      assert_match(/with NO progress/, err)
       assert_empty Dir.glob(File.join(config.db_dir, ".index-writer-*.heartbeat")), "the heartbeat is cleaned up"
     end
   end
@@ -6304,21 +6306,25 @@ class CLITest < Minitest::Test
       assert_equal 1, status
       assert_match(/predicted index_rebuild \(corpus\) — the fulltext index is not incremental-ready/, err)
       assert_match(/FULL index rebuild/, err)
-      assert_match(/--deadline 633 --accept-long/, err)
+      assert_match(/Proceed with --accept-long — or schedule it as an owner-fired rebuild/, err)
+      refute_match(/--deadline/, err, "no refusal suggests a wall-clock kill")
       assert_equal before, File.mtime(config.fulltext_path), "the refused run never opened the index"
     end
   end
 
-  def test_index_refresh_prices_the_rebuild_fallback_into_the_watcher_deadline
+  # The priced fallback is the run's estimate — its card's price and the
+  # watcher's OVERRUN basis — but never a kill: the default kills only a
+  # stalled writer.
+  def test_index_refresh_prices_the_rebuild_fallback_into_the_watcher_estimate
     with_deferred_wave do |config|
       break_incremental_readiness(config)
       plant_rebuild_index_history(config)
       out, err, status = with_config(config) { run_cli(%w[index refresh pap --accept-long]) }
 
       assert_nil status, err
-      # 253m of measured rebuild index stages at 2.5x — armed on that
-      # evidence though pap has no sync history of its own.
-      assert_match(/index watcher: armed — kills the writer at 632m30s/, err)
+      refute_match(/kills the writer at/, err, "no wall-clock kill without --deadline")
+      card = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir)).all.first
+      assert_in_delta 15_180, card.price_seconds, 1, "253m of measured rebuild index stages price the run"
       assert_match(/FULL index rebuild/, err, "the run announces the fallback stage itself")
       assert_match(/index refresh: pap — indexed 2 passages/, out)
     end
@@ -6356,7 +6362,7 @@ class CLITest < Minitest::Test
     ledger&.disconnect
   end
 
-  def test_index_refresh_prices_the_forecast_shadow_into_the_watcher_deadline
+  def test_index_refresh_prices_the_forecast_shadow_into_the_watcher_estimate
     with_two_source_wave do |config|
       plant_wave_history(config)
       with_forecast_shadow do |seen|
@@ -6365,8 +6371,11 @@ class CLITest < Minitest::Test
         assert_nil status, err
         assert_equal [%w[pap lit]], seen, "the forecast reads the wave's members"
         assert_match(/predicted fts_shadow \(corpus — pap \+ lit\)/, err)
-        # 12m of slices + the 60m shadow, at 2.5x — never the slices' 30m.
-        assert_match(/index watcher: armed — kills the writer at 180m00s/, err)
+        # 12m of slices + the 60m shadow — never the slices' 12m alone —
+        # and no wall-clock kill armed from it.
+        refute_match(/kills the writer at/, err)
+        card = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(config.local_dir)).all.first
+        assert_in_delta 72 * 60, card.price_seconds, 1
         assert_match(/wave of 2 sources/, out)
       end
     end
@@ -6382,8 +6391,8 @@ class CLITest < Minitest::Test
         assert_equal 1, status
         assert_match(/index refresh: index preflight: this refresh will run the passages_fts shadow build/, err)
         assert_match(/stage fts_shadow \(corpus — pap \+ lit\)/, err)
-        assert_match(/--deadline 180 --accept-long/, err)
-        assert_match(/--deadline 0 --accept-long/, err)
+        assert_match(/Proceed with --accept-long$/, err)
+        refute_match(/--deadline/, err, "no refusal suggests a wall-clock kill")
       end
       assert_equal before, File.mtime(config.fulltext_path), "the refused run never opened the index"
     end
@@ -6415,21 +6424,47 @@ class CLITest < Minitest::Test
         _out, err, status = with_config(config) { run_cli(%w[index refresh pap lit --accept-long --deadline 90]) }
 
         assert_nil status, err
-        assert_match(/index watcher: armed — kills the writer at 90m00s/, err)
+        assert_match(/index watcher: armed — kills the writer at 90m00s wall clock \(--deadline\)/, err)
       end
     end
   end
 
-  def test_index_refresh_names_an_unpriced_forecast_shadow
+  # An unpriced shadow is said so, and is no refusal of its own: its
+  # conservative floor (2M rows at 15k/s ~2m13s) plus the 6m slice stays
+  # inside the budget, so the run proceeds.
+  def test_index_refresh_names_an_unpriced_forecast_shadow_and_proceeds
     with_deferred_wave do |config|
       plant_wave_history(config, shadow_seconds: nil)
       with_forecast_shadow(rows: 2_000_000) do
-        _out, err, status = with_config(config) { run_cli(%w[index refresh pap]) }
+        out, err, status = with_config(config) { run_cli(%w[index refresh pap]) }
 
-        assert_equal 1, status
+        assert_nil status, err
         assert_match(/UNPRICED — no fts_shadow row in the ledger/, err)
-        assert_match(/no ledger row prices it yet/, err)
+        refute_match(/no ledger row prices it yet/, err)
+        assert_match(/index refresh: pap — indexed/, out)
       end
+    end
+  end
+
+  # A person at a terminal is not refused for length: the price prints,
+  # one line says it is running past the budget, and it runs. The same
+  # command off a terminal (the suite's default) refuses as before.
+  def test_index_refresh_typed_at_a_terminal_runs_past_the_budget
+    with_deferred_wave do |config|
+      plant_long_index_history(config)
+      real = Nabu::IndexPreflight.method(:attended?)
+      Nabu::IndexPreflight.define_singleton_method(:attended?) { |**| true }
+      begin
+        out, err, status = with_config(config) { run_cli(%w[index refresh pap]) }
+      ensure
+        Nabu::IndexPreflight.define_singleton_method(:attended?, real)
+      end
+
+      assert_nil status, err
+      assert_match(/index preflight: pap — predicted inline index work ~40m/, err)
+      assert_match(%r{longer than the 15m00s inline budget — running; Ctrl-C stops it and `bin/nabu index refresh pap`},
+                   err)
+      assert_match(/index refresh: pap — indexed 2 passages/, out)
     end
   end
 
@@ -6445,6 +6480,61 @@ class CLITest < Minitest::Test
       assert_equal 1, status
       assert_match(/index preflight: pap — predicted inline index work ~40m/, err)
       assert_match(/--accept-long/, err)
+    end
+  end
+
+  # A dead index step's failure line names `bin/nabu index refresh SLUG`
+  # — no flags. Over a pending slice that command runs as typed even when
+  # the preflight prices it past the inline budget: a heal is never
+  # refused for length (it still prints its price).
+  def mark_pap_pending(config)
+    fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+    Nabu::Store::Indexer.mark_slice_pending!(fulltext, "pap")
+  ensure
+    fulltext&.disconnect
+  end
+
+  def test_index_refresh_over_a_pending_slice_heals_without_flags
+    with_deferred_wave do |config|
+      plant_long_index_history(config)
+      mark_pap_pending(config)
+      out, err, status = with_config(config) { run_cli(%w[index refresh pap]) }
+
+      assert_nil status, err
+      assert_match(/index preflight: pap — predicted inline index work ~40m/, err, "the price still prints")
+      assert_match(/index preflight: heal — pap pending .* never refused for length/, err)
+      assert_match(/index refresh: pap — indexed 2 passages/, out)
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+      refute Nabu::Store::Indexer.slice_pending?(fulltext, "pap"), "the heal cleared the marker"
+      fulltext.disconnect
+    end
+  end
+
+  def test_index_doctor_names_the_heal_command_for_a_pending_slice
+    with_deferred_wave do |config|
+      mark_pap_pending(config)
+      out, _err, status = with_config(config) { run_cli(%w[index doctor]) }
+
+      assert_nil status
+      assert_match(%r{pap: PENDING since .* \(killed or crashed refresh — heal: bin/nabu index refresh pap\)}, out)
+      refute_match(/next sync heals/, out)
+    end
+  end
+
+  # The sync's arming line names the basis of its kill truthfully: a
+  # --deadline the operator typed is the flag, never "the ledger's
+  # estimate" (the estimate is named only as the OVERRUN line's basis).
+  def test_sync_arming_line_names_a_typed_deadline_as_its_basis
+    with_sync_env(wired: true) do |config|
+      FileUtils.mkdir_p(File.dirname(config.history_path))
+      ledger = Nabu::Store::Ledger.open!(config.history_path)
+      Nabu::Store::StageTimings.record!(ledger, kind: "sync", scope: "corpus", stage: "index_slice", seconds: 60)
+      ledger.disconnect
+      _out, err, status = with_config(config) { run_cli(%w[sync corpus --parse-only --deadline 30]) }
+
+      assert_nil status, err
+      assert_match(/index watcher: armed — kills the writer at 30m00s wall clock \(--deadline\)/, err)
+      refute_match(/the ledger's/, err)
     end
   end
 

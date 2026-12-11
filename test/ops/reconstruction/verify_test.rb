@@ -425,6 +425,30 @@ class ReconstructionVerifyTest < Minitest::Test
     assert_match(/new since the reference: chinese, dict, empty/, card)
   end
 
+  # A source the reference recorded holding NOTHING (registered, never
+  # loaded there) and absent here is a faithful copy, not a miss — the
+  # owner's drill ended in 453 such false failures. A source the
+  # reference held documents for stays a failure when absent here.
+  def test_a_source_empty_in_the_reference_and_absent_here_is_no_finding
+    faithful = against(manifest("greek" => manifest_source("carried", 1, 2, "urn:g:1:0"),
+                                "never-synced" => manifest_source("resynced", 0, 0)))
+    row = faithful.source_rows.find { |r| r.slug == "never-synced" }
+    assert_equal :empty, row.status
+    refute row.failure?
+    refute faithful.failed?(strict: true), "a faithful copy of a reference with an empty source passes strict"
+    card = Verify.render(faithful)
+    assert_match(/1 exact, .* 0 missing, 1 empty in the reference \(nothing to compare\)/, card)
+    refute_match(/never-synced/, card, "an empty reference row is counted, never listed")
+    refute_match(/FAIL/, card)
+    assert_match(/summary: 0 failure-class finding\(s\)/, card)
+
+    held = against(manifest("held-there" => manifest_source("resynced", 3, 7, "urn:h:1:0", phrase: "\"x\""),
+                            "never-synced" => manifest_source("resynced", 0, 0)))
+    assert_equal :missing, held.source_rows.find { |r| r.slug == "held-there" }.status
+    assert held.failed?(strict: true), "the reference held documents; this box holds none"
+    assert_match(/FAIL held-there: missing — the reference held it/, Verify.render(held))
+  end
+
   def test_against_mode_does_not_fail_strict_on_census_drift_or_empty_presence
     hash = manifest
     hash["census"]["documents"] = 99
@@ -487,6 +511,17 @@ class ReconstructionVerifyTest < Minitest::Test
     FileUtils.mkdir_p(File.join(@tmp, "canonical", "lects"))
     File.write(File.join(@tmp, "canonical", "lects", "lects.yml"), "x")
     assert_equal :exact, against_with(hash, homes: module_homes).source_rows.first.status
+  end
+
+  # A module whose tree the reference itself lacked (`tree: false`) is
+  # empty in the reference, not a miss; a row without the key (an older
+  # record) is judged as held.
+  def test_a_module_the_reference_held_no_tree_of_is_empty_not_missing
+    hash = manifest("lects" => manifest_source("resynced", 0, 0).merge("kind" => "module", "tree" => false))
+
+    result = against_with(hash, homes: module_homes)
+    assert_equal :empty, result.source_rows.first.status
+    refute result.failed?(strict: true)
   end
 
   # A crawl source loads only after its crawl ends, so the reference's

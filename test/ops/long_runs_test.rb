@@ -445,6 +445,89 @@ class LongRunsTest < Minitest::Test
                  card.finished[:result])
   end
 
+  # -- a dead index step heals itself -------------------------------------------
+
+  # The 2026-12-08 shape: the refresh's writer was killed; the same run
+  # re-runs the index refresh once over the pending slice, announced in
+  # one HEAL line, and ends done (exit 0).
+  def test_a_failed_index_refresh_is_retried_once_as_a_heal_and_the_run_succeeds
+    refreshes = 0
+    streamer = lambda do |*argv, &block|
+      next block.call("loaded sync\n") unless argv[1] == "index"
+
+      refreshes += 1
+      if refreshes == 1
+        block.call("index watcher: hygiene: engine config restored, WAL truncated, slice alpha left pending — " \
+                   "heal: bin/nabu index refresh alpha\n")
+        raise Nabu::Shell::Error.new("killed", status: 1, stderr: "")
+      end
+      block.call("index refresh: alpha — indexed 3 passages\n")
+    end
+    run, _calls, card = load_run(streamer: streamer)
+
+    assert_equal 0, run.run!
+    assert_equal 2, refreshes
+    assert_equal ["finished", 0], card.finished.values_at(:state, :exit_status)
+    assert_match(/last: index refresh: alpha — indexed 3 passages/, card.finished[:result])
+    heal = @out.string.lines.grep(/ HEAL /)
+    assert_equal 1, heal.size, "one HEAL line"
+    assert_match(/HEAL alpha: index refresh lost its index step \(failed at index refresh \(exit 1\)/, heal.first)
+  end
+
+  def test_an_index_refresh_that_fails_again_ends_the_run_naming_the_one_heal_command
+    calls = []
+    streamer = lambda do |*argv, &block|
+      calls << argv
+      next block.call("loaded sync\n") unless argv[1] == "index"
+
+      block.call("index refresh: boom\n")
+      raise Nabu::Shell::Error.new("boom", status: 1, stderr: "")
+    end
+    run, _calls, card = load_run(streamer: streamer)
+
+    assert_equal 1, run.run!
+    assert_equal 3, calls.size, "sync, refresh, ONE heal — never a third refresh"
+    assert_equal "finished", card.finished[:state]
+    assert_match(/failed at index refresh \(exit 1\): index refresh: boom — after one heal retry; /,
+                 card.finished[:result])
+    assert_match(%r{heal with: bin/nabu index refresh alpha \(0\.0s\)\z}, card.finished[:result])
+  end
+
+  # An inline source's sync dies in its index step (the watcher's hygiene
+  # reports the slice left pending): the run heals with the index
+  # refresh. A sync that fails for any other reason is not healed.
+  def test_a_sync_whose_index_writer_died_heals_with_one_index_refresh
+    calls = []
+    streamer = lambda do |*argv, &block|
+      calls << argv
+      next block.call("index refresh: alpha — indexed 3 passages\n") if argv[1] == "index"
+
+      block.call("index watcher: hygiene: engine config restored, WAL truncated, slice alpha left pending — " \
+                 "heal: bin/nabu index refresh alpha\n")
+      raise Nabu::Shell::Error.new("killed", status: 137, stderr: "")
+    end
+    run, _calls, card = load_run(deferred: false, streamer: streamer)
+
+    assert_equal 0, run.run!
+    assert_equal [L::BIN, "index", "refresh", "alpha", "--accept-long"], calls.last
+    assert_equal ["finished", 0], card.finished.values_at(:state, :exit_status)
+    assert_match(/HEAL alpha: sync --parse-only lost its index step/, @out.string)
+  end
+
+  def test_a_sync_failing_outside_its_index_step_is_not_healed
+    calls = []
+    streamer = lambda do |*argv, &block|
+      calls << argv
+      block.call("parse error\n")
+      raise Nabu::Shell::Error.new("boom", status: 1, stderr: "")
+    end
+    run, = load_run(deferred: false, streamer: streamer)
+
+    assert_equal 1, run.run!
+    assert_equal 1, calls.size
+    refute_match(/HEAL/, @out.string)
+  end
+
   def test_a_stop_request_ends_the_load_at_the_step_in_flight_or_the_next_boundary
     run = nil
     streamer = lambda do |*argv, &_block|

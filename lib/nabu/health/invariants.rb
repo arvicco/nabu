@@ -359,6 +359,10 @@ module Nabu
                                       "\"1848>F\", \"1857+1890\") — when it was found, never the " \
                                       "inscription's dating (the ociana stance); the Production " \
                                       "event projects the date" },
+        "oic-htr" => { "settlement" => "the holding library's city (Copenhagen / Reykjavík / " \
+                                       "Stockholm — a PRESENT location, never an origin)",
+                       "date_basis" => "the basis qualifier (\"onp_dating\" / \"corpus_scope\") of " \
+                                       "the projected date — machinery, never a second date" },
         "menota" => { "settlement" => "the holding library's city (a PRESENT location — the " \
                                       "MetadataDates menota note)" },
         "oracc" => { "regnal_dates" => "consumed: OraccDates bands it at reign precision when " \

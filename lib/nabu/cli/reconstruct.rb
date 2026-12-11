@@ -6,6 +6,7 @@ require_relative "../ops/reconstruction/plan"
 require_relative "../ops/reconstruction/verify"
 require_relative "../ops/reconstruction/backup_set"
 require_relative "../ops/reconstruction/destination"
+require_relative "../ops/reconstruction/discovery"
 require_relative "../ops/reconstruction/manifest"
 require_relative "../ops/reconstruction/scope"
 require_relative "../ops/reconstruction/transfer"
@@ -36,6 +37,11 @@ module Nabu
     # Bytes free on the volume holding +path+ (the whole receive's room
     # check) — a seam for the CLI tests.
     def self.free_bytes(path) = Nabu::Ops::Reconstruction::Destination.available(path)
+
+    # The directories whose entries are the mounted volumes an export is
+    # looked for on (/Volumes; NABU_TRANSFER_VOLUMES stands in for it — a
+    # drill aid, read at each call).
+    def self.volume_dirs = Nabu::Ops::Reconstruction::Discovery.volume_dirs
 
     desc "plan", "The ordered bootstrap plan from a bare clone, with this box's measured estimates"
     long_desc <<~HELP, wrap: false
@@ -74,22 +80,27 @@ module Nabu
       measured compute, and the restore order. The checkout's working
       notes (.docs/), when present, ride the set as their own path class.
       Read-only — except
-      --export DEST, which materializes the set under DEST at its
+      --export DIR (a folder on the transport drive, e.g.
+      /Volumes/Drive/nabu), which materializes the set under DIR at its
       repo-relative paths (rsync -a --delete per entry: re-runnable,
       resumes, prunes what the live tree dropped; crawl pid files and stop
-      flags stay behind) and writes DEST/reconstruction-manifest.yml,
-      digesting every byte of the COPY. The restore on the receiving box is
-      one rsync back, proven by `reconstruct check` there — for a scoped
-      copy of sources, the one command `reconstruct receive DEST --scope
-      SCOPE`.
+      flags stay behind) and writes DIR/reconstruction-manifest.yml,
+      digesting every byte of the COPY. Its closing lines name the folder
+      and the receiving command, which needs no path: on the receiving box,
+      with the drive plugged in, `reconstruct receive` and `reconstruct
+      check` with no argument find the export on the mounted drive. The
+      restore there is one rsync back, proven by `reconstruct check` — for
+      a scoped copy of sources, the one command `reconstruct receive
+      --scope SCOPE`.
 
       --whole is the WHOLE-LIBRARY export: every registered tree in
       canonical/ (modules included) whatever its last sync measured, each
       attic inside its tree, beside the instance, the vectors and the
       working notes. Nothing is re-fetched on the receiving box: in a fresh
-      clone there, `reconstruct receive DEST` takes it in one command.
+      clone there, `reconstruct receive` (no argument) takes it in one
+      command.
 
-      --export checks DEST before anything else: it must be a directory
+      --export checks its folder before anything else: it must be a directory
       or creatable, on a mounted volume when it lies under /Volumes (the
       refusal lists the mounted ones), and — once the set is sized — with
       room for what the copy still lacks. The sizing, the copy and the
@@ -103,8 +114,9 @@ module Nabu
       sizes) only that part; --export copies only it, and the record
       beside it stays the ONE
       full reference record: the part is digested from the copy, every
-      other path keeps the digest an earlier export to the same DEST made
-      (or is recorded undigested). A slug whose tree is not in the set is
+      other path keeps the digest an earlier export to the same folder made
+      (or is recorded undigested); the record names the scope, so the
+      receiving box finds the export of the scope it asks for. A slug whose tree is not in the set is
       named as re-synced on the receiver.
 
       A crawl running on this box is PAUSED for the length of its own
@@ -148,7 +160,7 @@ module Nabu
       ).build
       close_sizing_line
       result = result.within(scope) if scope
-      say Nabu::Ops::Reconstruction::BackupSet.render(result, compact: !destination.nil?)
+      say Nabu::Ops::Reconstruction::BackupSet.render(result, compact: !destination.nil?, dest: destination&.path)
       return unless destination
 
       destination.check_space!(options[:sizes] ? result.total_bytes : nil)
@@ -182,7 +194,8 @@ module Nabu
       found), when a pinned download differs at all (a recorded sha256
       changed or missing), or when it comes back more than 2% short of the
       reference's documents, passages or held count (1.9% short passes,
-      with a note). Each failure prints as one FAIL line naming the source
+      with a note). A source the reference recorded holding nothing and
+      absent here is counted as empty in the reference — not a miss. Each failure prints as one FAIL line naming the source
       and its numbers. With --strict, only failure-class findings exit 1 —
       never resynced drift.
 
@@ -262,9 +275,18 @@ module Nabu
       ledger&.disconnect
     end
 
-    desc "check MANIFEST", "Re-digest a manifest's carried trees here: did the transported bytes arrive intact?"
+    desc "check [MANIFEST]", "Re-digest a manifest's carried trees here: did the transported bytes arrive intact?"
     long_desc <<~HELP, wrap: false
-      Loads a reference manifest (reconstruct manifest --out) and re-digests
+      With no argument (the usual form, the drive plugged in): finds the
+      export on the mounted drives — its reconstruction-manifest.yml at the
+      top of a volume or one or two folders down — names it in one line,
+      and checks the drive's copy against it (--root DIR checks DIR
+      instead). Several exports found are listed, and the command stops
+      asking for one as the argument; none found names the volumes looked
+      at. With --scope, only an export of that scope is looked for.
+
+      Given MANIFEST (a record, or the export folder holding one): loads
+      it and re-digests
       each trees[] path under --root (default: the project root), comparing
       bytes and sha256. One line per tree — ok / MISMATCH / ABSENT /
       UNDIGESTED — and a nonzero exit on any of the last three. Read-only.
@@ -282,13 +304,21 @@ module Nabu
     HELP
     option :root, type: :string, desc: "the tree the manifest's paths resolve against (default: the project root)"
     option :scope, type: :string, desc: "check only this part of the record (slugs, desks, path classes)"
-    def check(path)
-      manifest = load_check_record(path)
+    def check(path = nil)
       scope = options[:scope] && parse_scope(options[:scope], Nabu::SourceRegistry.load(Nabu::Config.load.sources_path))
+      root = options[:root] || Config::PROJECT_ROOT
+      if path.nil?
+        dest = find_export(scope, command: "check")
+        root = options[:root] || dest
+        say "  checking #{options[:root] ? File.expand_path(root) : "the drive's copy"} against its record"
+        path = File.join(dest, Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE)
+      else
+        path = given_record(path, command: "check")
+      end
+      manifest = load_check_record(path)
       progress = byte_progress
       rows = progress.watch do
-        Nabu::Ops::Reconstruction::Manifest.check(manifest, root: options[:root] || Config::PROJECT_ROOT,
-                                                            scope: scope, progress: progress)
+        Nabu::Ops::Reconstruction::Manifest.check(manifest, root: root, scope: scope, progress: progress)
       end
       say Nabu::Ops::Reconstruction::Manifest.render_check(rows, reference: manifest["reference"], scope: scope,
                                                                  total: Array(manifest["trees"]).size)
@@ -333,16 +363,31 @@ module Nabu
       say Nabu::Ops::Reconstruction::Positions.render(rows, record: record)
     end
 
-    desc "receive DEST [--scope SCOPE]", "Take a copy from the transport drive into this checkout, in one command"
+    desc "receive [DEST] [--scope SCOPE]", "Take a copy from the transport drive into this checkout, in one command"
     long_desc <<~HELP, wrap: false
-      THE WHOLE LIBRARY — `reconstruct receive DEST` (no --scope), in a
-      fresh clone's checkout, from a `backupset --whole --export DEST`
-      copy. In order, stopping with one line at the first failure:
+      No path is needed: with the drive plugged in, `reconstruct receive`
+      finds the export on the mounted drives — its
+      reconstruction-manifest.yml at the top of a volume or one or two
+      folders down (never deeper; the system volume and unreadable entries
+      are skipped) — and names it in one line before anything else.
+      Several found: each is listed (folder, the record's date, size, the
+      whole library or its scope) and the command stops, asking for one as
+      the argument DEST. None found: it says so and names the volumes
+      looked at. With --scope, only an export of that scope is looked for.
+      A DEST that does not exist, or that holds an unexpanded shell
+      variable ($…), is named in one line followed by what the mounted
+      drives do hold. NABU_TRANSFER_VOLUMES (folders separated by ":")
+      stands in for /Volumes — a drill aid for a one-machine rehearsal.
+
+      THE WHOLE LIBRARY — `reconstruct receive` (no --scope), in a
+      fresh clone's checkout, from a `backupset --whole --export` copy. In
+      order, stopping with one line at the first failure:
 
         1. check the drive's copy against its record (every tree);
         2. copy it into this checkout — local/, db/vectors.sqlite3, every
            source tree with the attic inside it, the working notes (.docs/)
-           — rsync -a, never --delete, then the record itself beside db/.
+           — rsync -a, never --delete (temp files a killed earlier copy
+           left are swept), then the record itself beside db/.
            Before anything copies it REFUSES a checkout that already
            holds a library (db/catalog.sqlite3) or an instance of its own
            (files under local/ the drive does not carry), and a volume
@@ -354,15 +399,16 @@ module Nabu
            and the verify (bin/nabu reconstruct verify --against
            reconstruction-manifest.yml --strict).
 
-      Interrupted, it is run again as it was: the drive is checked again,
-      and the copy continues — what already arrived is not copied twice.
+      Interrupted (Ctrl-C, or a hard kill), it is run again as it was: the
+      drive is checked again, and the copy continues — what already
+      arrived is not copied twice.
 
-      PART OF IT — `reconstruct receive DEST --scope SCOPE`, the receiving
-      half of `reconstruct backupset --scope SCOPE --export DEST`. In
+      PART OF IT — `reconstruct receive --scope SCOPE`, the receiving
+      half of `reconstruct backupset --scope SCOPE --export DIR`. In
       order, stopping with a message at the first failure:
 
         1. check the drive's copy against its own record for the scope
-           (reconstruct check DEST/reconstruction-manifest.yml --root DEST);
+           (what `reconstruct check --scope SCOPE` does);
         2. copy the scope's files into this checkout — each carried source
            tree (canonical/SLUG, or its .attic/) and, beside a crawl tree,
            the approvals and run cards the export carried (processes
@@ -381,7 +427,8 @@ module Nabu
            received sources in this box's profile (nabu enable);
         6. print each received source's next command — `bin/nabu runs
            start load SLUG`, and `bin/nabu runs start crawl SLUG` where a
-           crawl position arrived. Nothing is started.
+           crawl position arrived — and the verify against the drive's
+           record after the load. Nothing is started.
 
       A second receive of the same copy copies nothing. --dry-run checks
       the drive, lists what would be copied (files new or changed here per
@@ -394,13 +441,17 @@ module Nabu
                    desc: "the part the export took (slugs, desks, crawls/manual/…); none: the whole copy"
     option :dry_run, type: :boolean, default: false, desc: "check and list what would be copied; write nothing"
     option :root, type: :string, desc: "receive into this tree instead of this checkout (a drill's scratch tree)"
-    def receive(dest)
+    def receive(dest = nil)
       config = Nabu::Config.load
       registry = Nabu::SourceRegistry.load(config.sources_path)
       scope = options[:scope] && parse_scope(options[:scope], registry)
-      manifest_path = File.join(File.expand_path(dest), Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE)
-      raise Thor::Error, "reconstruct receive: no record at #{manifest_path} — not an export's DEST" unless
-        File.file?(manifest_path)
+      manifest_path = if dest.nil?
+                        File.join(find_export(scope, command: "receive"),
+                                  Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE)
+                      else
+                        given_record(dest, command: "receive", folder: true)
+                      end
+      dest = File.dirname(manifest_path)
 
       root = File.expand_path(options[:root] || self.class.library_root)
       here = options[:root] ? receiving_config(config, root) : config
@@ -492,6 +543,10 @@ module Nabu
         receive_enable(here, registry, receive.slugs, dry: dry)
         say "6. next — nothing was started#{"; run these in the checkout at #{root}" if options[:root]}:"
         receive_next_steps(receive)
+        return if receive.slugs.empty?
+
+        record = File.join(dest, Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE)
+        say "  after the load: bin/nabu reconstruct verify --against #{record} --scope #{scope} --strict"
       end
 
       def receive_enable(here, registry, slugs, dry:)
@@ -516,6 +571,53 @@ module Nabu
           say "  #{slug}: not carried by the copy — re-sync it here: bin/nabu enable #{slug} && bin/nabu sync #{slug}"
         end
         say "  (nothing received)" if receive.slugs.empty? && receive.uncarried.empty?
+      end
+
+      # The export on the mounted drives (no path given): exactly one
+      # found is named in one line and its folder returned; several are
+      # listed, none names the volumes looked at — each a stop.
+      def find_export(scope, command:)
+        discovery = Nabu::Ops::Reconstruction::Discovery.new(volume_dirs: self.class.volume_dirs)
+        found = discovery.records(scope: scope)
+        of_scope = scope ? " of scope #{scope}" : ""
+        if found.size == 1
+          say "reconstruct #{command}: the export on the mounted drive: #{found.first.describe}"
+          return found.first.dest
+        end
+        if found.empty?
+          lines = ["reconstruct #{command}: no export#{of_scope} is on a mounted drive — #{discovery.looked_at}; " \
+                   "plug the drive in, or name the export's folder as the argument"]
+          lines.concat(discovery.listing) if scope && discovery.records.any?
+          raise Thor::Error, lines.join("\n")
+        end
+
+        lines = ["reconstruct #{command}: #{found.size} exports#{of_scope} are on the mounted drives — name the " \
+                 "one to take:"]
+        lines.concat(found.map { |row| "    #{row.describe}" })
+        lines << "  e.g. bin/nabu reconstruct #{command} #{found.first.dest}#{" --scope #{scope}" if scope}"
+        raise Thor::Error, lines.join("\n")
+      end
+
+      # The record a given path names (folder: a receive's DEST, the
+      # folder holding the record; else a record, or a folder holding
+      # one). A path holding an unexpanded shell variable, a folder that
+      # does not exist or one with no record is one line followed by what
+      # the mounted drives do hold — never a bare "no record".
+      def given_record(path, command:, folder: false)
+        full = File.expand_path(path)
+        record = File.directory?(full) ? File.join(full, Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE) : full
+        problem = if path.include?("$")
+                    "#{path.inspect} was not expanded by the shell (single quotes keep a $ as typed) — and no " \
+                      "folder needs naming: with no argument, #{command} finds the export on the mounted drive"
+                  elsif folder && !File.directory?(full)
+                    "there is no folder #{full}"
+                  elsif !File.file?(record)
+                    "no record at #{record} — #{folder ? 'that folder is not an export' : 'not an export record'}"
+                  end
+        return record unless problem
+
+        listing = Nabu::Ops::Reconstruction::Discovery.new(volume_dirs: self.class.volume_dirs).listing
+        raise Thor::Error, (["reconstruct #{command}: #{problem}"] + listing).join("\n")
       end
 
       # The instance's grant-provenance file (SourceRegistry's default
@@ -604,10 +706,11 @@ module Nabu
       end
 
       # What only an export's record carries: whether it is the whole
-      # library, this box's database size (the receiver's rebuild disk
-      # figure), and the licence grants of the sources the set carries.
+      # library, the scope a scoped export took, this box's database size
+      # (the receiver's rebuild disk figure), and the licence grants of the
+      # sources the set carries.
       def export_record_parts(config, set)
-        { whole: set.whole,
+        { whole: set.whole, scope: set.scope&.to_s,
           db_bytes: Nabu::Ops::RebuildPreflight.database_bytes(catalog_path: config.catalog_path,
                                                                fulltext_path: config.fulltext_path),
           grants: carried_grants(config, set) }
@@ -663,7 +766,7 @@ module Nabu
                                                            pause: crawl_pause(config, registry), progress: progress)
         progress.watch { transfer.run! }
         say "reconstruct backupset: wrote #{transfer.manifest_path}"
-        say export_next_step(result)
+        say export_next_step(result, dest)
       ensure
         catalog&.disconnect
       end
@@ -688,23 +791,29 @@ module Nabu
         raise Thor::Error, "reconstruct #{command}: #{full} is not a transfer record (no list of trees in it)"
       end
 
-      # What the receiving box runs: the whole library is one `receive
-      # DEST` in a fresh clone; a scope of sources one `receive --scope`; a
-      # copy taking the instance, the vectors or the notes without the
-      # whole library is restored by one rsync back, proven by check.
-      def export_next_step(result)
+      # What the receiving box runs, naming the real folder: the whole
+      # library is one `receive` (no path: it finds the export on the
+      # mounted drive) in a fresh clone; a scope of sources one `receive
+      # --scope`; a copy taking the instance, the vectors or the notes
+      # without the whole library is restored by one rsync back, proven by
+      # check.
+      def export_next_step(result, dest)
         scope = result.scope
+        found = "it finds the export on the mounted drive (here: #{dest})"
         if result.whole && scope.nil?
-          return "on the receiving box, in a fresh clone's checkout: `bin/nabu reconstruct receive DEST`"
+          return "on the receiving box, in a fresh clone's checkout, with this drive plugged in: " \
+                 "`bin/nabu reconstruct receive` — #{found}"
         end
         if scope && !scope.classes.to_a.intersect?(Nabu::Ops::Reconstruction::Receive::NOT_RECEIVED)
-          return "on the receiving box, in its checkout: `bin/nabu reconstruct receive DEST --scope #{scope}`"
+          return "on the receiving box, in its checkout, with this drive plugged in: " \
+                 "`bin/nabu reconstruct receive --scope #{scope}` — #{found}"
         end
 
         record = Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE
         scoped = scope ? " --scope #{scope}" : ""
-        "on the receiving box: `bin/nabu reconstruct check DEST/#{record} --root DEST#{scoped}`, then in its " \
-          "checkout `rsync -a DEST/ ./` and `bin/nabu reconstruct check #{record}#{scoped}`"
+        "on the receiving box, with this drive plugged in: `bin/nabu reconstruct check#{scoped}` (#{found} and " \
+          "checks its copy), then in its checkout `rsync -a #{dest}/ ./` and " \
+          "`bin/nabu reconstruct check #{record}#{scoped}`"
       end
 
       # A live crawl is paused for the length of its own tree's copy,

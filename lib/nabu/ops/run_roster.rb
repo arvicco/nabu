@@ -44,6 +44,13 @@ module Nabu
     #              suspended or complete (no_start says why); stop, when
     #              live: `bin/nabu runs stop ID` (its run card), or the
     #              rake stop for a trickle started before run cards.
+    #   index      the source's fulltext slice when it is NOT current:
+    #              pending (a killed or crashed index step left its
+    #              marker) or behind (loaded rows the index lacks) — two
+    #              O(1) probes (Store::Indexer.slice_pending? /
+    #              slice_behind?). A loaded source whose slice is either
+    #              never reads "all loaded": the row says which, and names
+    #              the one command that heals it (HEAL).
     class RunRoster
       START = "bin/nabu runs start crawl %<slug>s"
       STOP = "bin/nabu runs stop %<id>s"
@@ -56,6 +63,7 @@ module Nabu
       LABELS = { "running" => "running", "stopped" => "stopped", "died" => "died", "idle" => "idle",
                  "never-run" => "never run", "complete" => "complete", "suspended" => "suspended" }.freeze
       LOGGED_RE = /held (\d+), remaining (\d+)/
+      HEAL = "bin/nabu index refresh %<slug>s"
 
       # One paced lane's last ledgered slice (all nil but the name when the
       # ledger holds none); +added+: what that slice landed.
@@ -75,10 +83,13 @@ module Nabu
       # +unloaded+: the source's unloaded backlog (LoadBacklog::Measure,
       # nil = unmeasured); +load_command+: the load to start when it is
       # positive and no crawl runs (a running crawl loads itself).
+      # +index_state+: "pending" / "behind" when the source's fulltext
+      # slice is not current (nil = current, or not probed); +heal_command+
+      # the command that heals it.
       Row = Data.define(:slug, :state, :pid, :reason, :held, :remaining, :counts_from, :lanes, :last_event,
                         :last_event_at, :approval, :run_card, :log, :start_command, :stop_command, :no_start,
-                        :unloaded, :load_command) do
-        def initialize(unloaded: nil, load_command: nil, **rest) = super
+                        :unloaded, :load_command, :index_state, :heal_command) do
+        def initialize(unloaded: nil, load_command: nil, index_state: nil, heal_command: nil, **rest) = super
 
         def to_json_h
           { "slug" => slug, "state" => state, "pid" => pid, "reason" => reason, "held" => held,
@@ -87,7 +98,8 @@ module Nabu
             "approval" => approval&.to_json_h, "run_card" => run_card, "log" => log,
             "start_command" => start_command, "stop_command" => stop_command, "no_start" => no_start,
             "unloaded" => unloaded&.unloaded, "unloaded_exact" => unloaded&.exact,
-            "last_load_at" => last_load_text, "load_command" => load_command }
+            "last_load_at" => last_load_text, "load_command" => load_command, "index_state" => index_state,
+            "heal_command" => heal_command }
         end
 
         def last_load_text
@@ -100,13 +112,35 @@ module Nabu
 
       # +ledger+: a callable returning a read-only run-ledger handle (nil
       # when the box has none — nothing ever loaded); nil = the backlog is
-      # not measured. Handles are disconnected here.
-      def initialize(registry:, canonical_dir:, local_dir:, alive: ProcessProbe.method(:alive?), ledger: nil)
+      # not measured. Handles are disconnected here. +index_state+: a
+      # callable slug → "pending" / "behind" / nil (RunRoster.index_reader);
+      # nil = the slices are not probed.
+      def initialize(registry:, canonical_dir:, local_dir:, alive: ProcessProbe.method(:alive?), ledger: nil,
+                     index_state: nil)
         @registry = registry
         @canonical_dir = canonical_dir
         @local_dir = local_dir
         @alive = alive
         @last_load = ledger && LoadBacklog.last_load_reader(ledger)
+        @index_state = index_state
+      end
+
+      # The slice probe over this box's stores (the index column note),
+      # through short read-only handles per call; nil (current) when the
+      # box has no fulltext index or no catalog.
+      def self.index_reader(fulltext_path:, catalog_path:)
+        lambda do |slug|
+          next nil unless File.file?(fulltext_path) && File.file?(catalog_path)
+
+          fulltext = Store.connect_fulltext(fulltext_path, readonly: true)
+          catalog = Store.connect(catalog_path, readonly: true)
+          if Store::Indexer.slice_pending?(fulltext, slug) then "pending"
+          elsif Store::Indexer.slice_behind?(fulltext, catalog, slug) then "behind"
+          end
+        ensure
+          catalog&.disconnect
+          fulltext&.disconnect
+        end
       end
 
       # Every paced-crawl source's row, in display order (ORDER, then slug).
@@ -146,6 +180,7 @@ module Nabu
         pairs << ["no start", row.no_start] if row.no_start
         pairs << ["unloaded", row.unloaded.describe] if row.unloaded
         pairs << ["load", row.load_command] if row.load_command
+        pairs << ["index", "#{index_text(row)} — heal: #{row.heal_command}"] if row.index_state
         width = pairs.map { |label, _| label.size }.max + 2
         "#{pairs.map { |label, value| format("%-#{width}s %s", "#{label}:", value) }.join("\n")}\n"
       end
@@ -162,7 +197,17 @@ module Nabu
 
         text = "held #{Eta.commas(row.held)}, remaining #{Eta.commas(row.remaining)}"
         text = "#{text} (as logged)" if row.counts_from == "log"
-        row.unloaded ? "#{text} · #{row.unloaded.render}" : text
+        backlog = row.unloaded&.render
+        backlog = "loaded" if backlog == "all loaded" && row.index_state
+        [text, backlog, (index_text(row) if row.index_state)].compact.join(" · ")
+      end
+
+      # The slice state when not current: what it means, in words.
+      def self.index_text(row)
+        case row.index_state
+        when "pending" then "index PENDING (a killed or crashed index step)"
+        else "index BEHIND (loaded rows not yet indexed)"
+        end
       end
 
       def self.approval_text(approval)
@@ -176,7 +221,8 @@ module Nabu
                elsif row.start_command then "start: #{row.start_command}"
                else "no start: #{row.no_start}"
                end
-        row.load_command ? "#{text} · load: #{row.load_command}" : text
+        text = "#{text} · load: #{row.load_command}" if row.load_command
+        row.heal_command ? "#{text} · heal: #{row.heal_command}" : text
       end
 
       # The reason or last event, after the command: a stop reason once
@@ -202,7 +248,8 @@ module Nabu
       end
 
       def self.stamp(time) = time ? time.utc.strftime("%Y-%m-%d %H:%M UTC") : "(undated)"
-      private_class_method :state_text, :counts_text, :approval_text, :command_text, :event_text, :lane_text, :stamp
+      private_class_method :state_text, :counts_text, :approval_text, :command_text, :event_text, :lane_text, :stamp,
+                           :index_text
 
       private
 
@@ -229,10 +276,12 @@ module Nabu
         card = crawl_card(slug, pid)
         unloaded = backlog(slug, held, lanes, paths)
         load = format(LOAD, slug: slug) if unloaded&.positive? && !running
+        index = @index_state&.call(slug)
         Row.new(slug: slug, state: state, pid: (pid if %w[running died].include?(state)), reason: reason,
                 held: held, remaining: remaining, counts_from: from, lanes: lanes, last_event: event,
                 last_event_at: event_at, approval: approval_for(slug), run_card: card&.id,
                 log: (paths.log if File.file?(paths.log)), unloaded: unloaded, load_command: load,
+                index_state: index, heal_command: (format(HEAL, slug: slug) if index),
                 **commands(slug, state, reason, card, lanes))
       end
 

@@ -49,6 +49,10 @@ sources:
     xct:
       script: tibt
       note: Classical Tibetan, held in Wylie (EWTS) romanization
+  rkts-kanjur:
+    xct:
+      script: tibt
+      note: the Lhasa and Lithang Kanjur xylographs, held in EWTS romanization (Adarsha's e-texts)
   otdo:
     otb:
       script: tibt

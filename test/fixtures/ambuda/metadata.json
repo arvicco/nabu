@@ -1,0 +1,352 @@
+{
+  "api_version": "1",
+  "created_at": "2026-05-12T02:25:15.910370+00:00",
+  "collections": [
+    {
+      "slug": "upanishadah",
+      "title": "उपनिषदः",
+      "parent_slug": null
+    },
+    {
+      "slug": "mukhyopanishadah",
+      "title": "मुख्योपनिषदः",
+      "parent_slug": "upanishadah"
+    },
+    {
+      "slug": "mahakavyani",
+      "title": "महाकाव्यानि",
+      "parent_slug": "shravyakavyani"
+    },
+    {
+      "slug": "prakaranagranthah",
+      "title": "प्रकरणग्रन्थाः",
+      "parent_slug": "advaitavedanta"
+    },
+    {
+      "slug": "drshyakavyani",
+      "title": "दृश्यकाव्यानि",
+      "parent_slug": "kavyani"
+    },
+    {
+      "slug": "ganeshastotrani",
+      "title": "गणेशस्तोत्राणि",
+      "parent_slug": "stotrani"
+    },
+    {
+      "slug": "advaitavedanta",
+      "title": "अद्वैतवेदान्तः",
+      "parent_slug": "vedanta"
+    },
+    {
+      "slug": "krshnastotrani",
+      "title": "कृष्णस्तोत्राणि",
+      "parent_slug": "vishnustotrani"
+    },
+    {
+      "slug": "dharmashastrani",
+      "title": "धर्मशास्त्राणि",
+      "parent_slug": "shastrani"
+    },
+    {
+      "slug": "shiksha",
+      "title": "शिक्षा",
+      "parent_slug": "vedangani"
+    },
+    {
+      "slug": "vedanta",
+      "title": "वेदान्तः",
+      "parent_slug": null
+    },
+    {
+      "slug": "muktikopanishadah",
+      "title": "मुक्तिकोपनिषदः",
+      "parent_slug": "upanishadah"
+    },
+    {
+      "slug": "shravyakavyani",
+      "title": "श्रव्यकाव्यानि",
+      "parent_slug": "kavyani"
+    },
+    {
+      "slug": "devistotrani",
+      "title": "देवीस्तोत्राणि",
+      "parent_slug": "stotrani"
+    },
+    {
+      "slug": "ramastotrani",
+      "title": "रामस्तोत्राणि",
+      "parent_slug": "vishnustotrani"
+    },
+    {
+      "slug": "dvaitavedanta",
+      "title": "द्वैतवेदान्तः",
+      "parent_slug": "vedanta"
+    },
+    {
+      "slug": "arthashastrani",
+      "title": "अर्थशास्त्राणि",
+      "parent_slug": "shastrani"
+    },
+    {
+      "slug": "chandas",
+      "title": "छन्दः",
+      "parent_slug": "vedangani"
+    },
+    {
+      "slug": "anya-upanishadah",
+      "title": "अन्या उपनिषदः",
+      "parent_slug": "upanishadah"
+    },
+    {
+      "slug": "vishnustotrani",
+      "title": "विष्णुस्तोत्राणि",
+      "parent_slug": "stotrani"
+    },
+    {
+      "slug": "venkateshastotrani",
+      "title": "वेङ्कटेशस्तोत्राणि",
+      "parent_slug": "vishnustotrani"
+    },
+    {
+      "slug": "vishishtadvaitavedanta",
+      "title": "विशिष्टाद्वैतवेदान्तः",
+      "parent_slug": "vedanta"
+    },
+    {
+      "slug": "kamashastrani",
+      "title": "कामशास्त्राणि",
+      "parent_slug": "shastrani"
+    },
+    {
+      "slug": "vedangani",
+      "title": "वेदाङ्गानि",
+      "parent_slug": null
+    },
+    {
+      "slug": "niruktam",
+      "title": "निरुक्तम्",
+      "parent_slug": "vedangani"
+    },
+    {
+      "slug": "itihasau",
+      "title": "इतिहासौ",
+      "parent_slug": null
+    },
+    {
+      "slug": "shivastotrani",
+      "title": "शिवस्तोत्राणि",
+      "parent_slug": "stotrani"
+    },
+    {
+      "slug": "vyakaranam",
+      "title": "व्याकरणम्",
+      "parent_slug": "vedangani"
+    },
+    {
+      "slug": "nitishastrani",
+      "title": "नीतिशास्त्राणि",
+      "parent_slug": "shastrani"
+    },
+    {
+      "slug": "kavyani",
+      "title": "काव्यानि",
+      "parent_slug": null
+    },
+    {
+      "slug": "jyotisham",
+      "title": "ज्योतिषम्",
+      "parent_slug": "vedangani"
+    },
+    {
+      "slug": "sarasvatistotrani",
+      "title": "सरस्वतीस्तोत्राणि",
+      "parent_slug": "stotrani"
+    },
+    {
+      "slug": "subrahmanyastotrani",
+      "title": "सुब्रह्मण्यस्तोत्राणि",
+      "parent_slug": "stotrani"
+    },
+    {
+      "slug": "shastrani",
+      "title": "शास्त्राणि",
+      "parent_slug": null
+    },
+    {
+      "slug": "kalpa",
+      "title": "कल्पः",
+      "parent_slug": "vedangani"
+    },
+    {
+      "slug": "stotrani",
+      "title": "स्तोत्राणि",
+      "parent_slug": null
+    },
+    {
+      "slug": "suryastotrani",
+      "title": "सूर्यस्तोत्राणि",
+      "parent_slug": "stotrani"
+    }
+  ],
+  "texts": [
+    {
+      "slug": "mahabharatam",
+      "title": "mahAbhAratam",
+      "alternate_titles": [],
+      "created_at": null,
+      "updated_at": "2025-12-18T07:08:52+00:00",
+      "language": "sa",
+      "status": null,
+      "parent_slug": null,
+      "author": {
+        "slug": "vyasa",
+        "name": "व्यासः"
+      },
+      "source": null,
+      "license": null,
+      "collections": [
+        "itihasau"
+      ],
+      "urls": null
+    },
+    {
+      "slug": "kumarasambhavam",
+      "title": "kumArasambhavam",
+      "alternate_titles": [],
+      "created_at": null,
+      "updated_at": "2025-12-18T07:08:52+00:00",
+      "language": "sa",
+      "status": null,
+      "parent_slug": null,
+      "author": {
+        "slug": "kalidasa",
+        "name": "कालिदासः"
+      },
+      "source": {
+        "title": "Kumārasaṃbhava",
+        "author": null,
+        "editor": null,
+        "publisher": null,
+        "publisher_place": null,
+        "publication_year": null
+      },
+      "license": null,
+      "collections": [
+        "mahakavyani"
+      ],
+      "urls": null
+    },
+    {
+      "slug": "ramarakshastotram-translation",
+      "title": "Translation",
+      "alternate_titles": [],
+      "created_at": "2025-12-14T21:57:00.757927+00:00",
+      "updated_at": "2025-12-14T21:57:00.757927+00:00",
+      "language": "hi",
+      "status": null,
+      "parent_slug": "ramarakshastotram",
+      "author": null,
+      "source": null,
+      "license": "CC0 1.0",
+      "collections": [],
+      "urls": {
+        "xml": "https://d2qwxvec4qlzjt.cloudfront.net/text-exports/ramarakshastotram-translation.xml",
+        "text": "https://d2qwxvec4qlzjt.cloudfront.net/text-exports/ramarakshastotram-translation.txt"
+      }
+    },
+    {
+      "slug": "karnabharam",
+      "title": "कर्णभारम्",
+      "alternate_titles": [],
+      "created_at": "2026-01-19T20:58:40.951970+00:00",
+      "updated_at": "2026-01-19T20:58:40.951976+00:00",
+      "language": "sa",
+      "status": "p1",
+      "parent_slug": null,
+      "author": {
+        "slug": "bhasa",
+        "name": "भासः"
+      },
+      "source": null,
+      "license": "CC0 1.0",
+      "collections": [
+        "drshyakavyani"
+      ],
+      "urls": null
+    },
+    {
+      "slug": "shrivyasayogicaritam",
+      "title": "श्रीव्यासयोगिचरितम्",
+      "alternate_titles": [],
+      "created_at": "2026-01-24T16:29:16.912113+00:00",
+      "updated_at": "2026-01-24T16:29:16.912119+00:00",
+      "language": "सोमनाथः",
+      "status": "p0",
+      "parent_slug": null,
+      "author": null,
+      "source": null,
+      "license": "CC0 1.0",
+      "collections": [
+        "dvaitavedanta"
+      ],
+      "urls": null
+    },
+    {
+      "slug": "mathamnayopanishat",
+      "title": "मठाम्नायोपनिषत्",
+      "alternate_titles": [],
+      "created_at": "2026-02-16T23:30:56.724726+00:00",
+      "updated_at": "2026-02-16T23:30:56.724729+00:00",
+      "language": "sa",
+      "status": "p1",
+      "parent_slug": null,
+      "author": {
+        "slug": "rshayah",
+        "name": "(ऋषयः)"
+      },
+      "source": {
+        "title": "मठाम्नायोपनिषत्",
+        "author": null,
+        "editor": null,
+        "publisher": "आड्यार्पुस्तकालयः",
+        "publisher_place": "TODO: publisher location",
+        "publication_year": "1938"
+      },
+      "license": "CC0 1.0",
+      "collections": [
+        "anya-upanishadah"
+      ],
+      "urls": {
+        "xml": "https://d2qwxvec4qlzjt.cloudfront.net/text-exports/mathamnayopanishat.xml",
+        "text": null
+      }
+    },
+    {
+      "slug": "akhilandeshvaristotram",
+      "title": "अखिलाण्डेश्वरीस्तोत्रम्",
+      "alternate_titles": [],
+      "created_at": "2026-04-07T05:07:49.034101+00:00",
+      "updated_at": "2026-04-07T05:07:49.034108+00:00",
+      "language": "sa",
+      "status": "p1",
+      "parent_slug": null,
+      "author": null,
+      "source": {
+        "title": "अखिलाण्डेश्वरीस्तोत्रम्",
+        "author": null,
+        "editor": null,
+        "publisher": "Government Oriental Manuscripts Library",
+        "publisher_place": "Madras",
+        "publication_year": "1961"
+      },
+      "license": null,
+      "collections": [
+        "devistotrani"
+      ],
+      "urls": {
+        "xml": "https://d2qwxvec4qlzjt.cloudfront.net/text-exports/akhilandeshvaristotram.xml",
+        "text": null
+      }
+    }
+  ]
+}

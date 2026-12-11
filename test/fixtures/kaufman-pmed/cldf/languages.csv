@@ -1,0 +1,35 @@
+ID,Name,Glottocode,Glottolog_Name,ISO639P3code,Macroarea,Latitude,Longitude,Family,Abbr,Group,Source,Is_Proto
+AKA,Akateko',west2635,,,,,,,,,,false
+CHJ,Chuj,chuj1250,,,,,,,,,,false
+EpM,Epigraphic Mayan,epig1241,,,,,,,,,,false
+HuepEM,,,,,,,,,,,,false
+KAQ,Kaqchikeel,kaqc1270,,,,,,,,,,false
+KAQc,Comalapa,kaqc1270,,,,,,,,,,false
+KAQi,San Andres Itzapa,kaqc1270,,,,,,,,,,false
+KAQp,Patzu*n,kaqc1270,,,,,,,,,,false
+KCH,K'iche7 /k'iche7 ch'aab'al/,kich1262,,,,,,,,,,false
+KCHc,Chichicastenango,kich1262,,,,,,,,,,false
+KCHk,Chicaj,kich1262,,,,,,,,,,false
+KCHn,Nahuala*,kich1262,,,,,,,,,,false
+KCHq,Quiche*,kich1262,,,,,,,,,,false
+MAMs,"ost = Southern Mam, esp. of Ostuncalco",mamm1241,,,,,,,,,,false
+MCH,"Mocho* /mo:cho7/ (""Motozintleco"")",moto1243,,,,,,,,,,false
+pCh,proto-Ch\'olan,chol1287,,,,,,,,,,true
+pM,proto-Mayan,maya1287,,,,,,,,,,true
+POP,Popti7,popt1235,,,,,,,,,,false
+pPOQ,,,,,,,,,,,,true
+PQMj,San Lui*s Jilotepeque,poqo1253,,,,,,,,,,false
+PQMp,Pali*n,poqo1253,,,,,,,,,,false
+pWMpWa,,,,,,,,,,,,false
+QAN,Q'anjob'al,qanj1241,,,,,,,,,,false
+QEQ,Q'eqchi7,kekc1242,,,,,,,,,,false
+QEQe,Eastern (Lanqui*n and Cahabo*n),kekc1242,,,,,,,,,,false
+QEQw,"Western (Coba*n, Chamelco)",kekc1242,,,,,,,,,,false
+SAK,Sakapulteko,saca1238,,,,,,,,,,false
+SIP,Sipakapense,sipa1247,,,,,,,,,,false
+TOJ,Tojol 7ab'al,tojo1241,,,,,,,,,,false
+TUZ,Tuzanteco /mu:chu7/,tuza1238,,,,,,,,,,false
+TZE,Tzeltal /b'atz'il k'op/,tzel1254,,,,,,,,,,false
+TZO,Tzotzil /b\'atz\'i k\'op/,tzot1259,,,,,,,,,,false
+WAS,Wasteko /teenek/,huas1242,,,,,,,,,,false
+YUK,Yukateko /maHya/,yuca1254,,,,,,,,,,false

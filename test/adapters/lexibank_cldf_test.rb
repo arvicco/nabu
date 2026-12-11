@@ -38,6 +38,18 @@ class LexibankCldfTest < Minitest::Test
     )
   end
 
+  ARCHIVE_URL = "https://codeload.github.com/lexibank/archivedemo/zip/#{'b' * 40}".freeze
+
+  class ArchiveDemo < Nabu::Adapters::LexibankCldf
+    DATASET = Dataset.new(
+      slug: "acd", name: "Archive demo", title: "Archive demo shelf", label: "ARCH", language: "map",
+      license: "CC BY 4.0 (demo)", upstream_url: "https://github.com/lexibank/archivedemo",
+      release: Nabu::Adapters::LexibankCldf::CommitArchive.new(
+        repo_url: "https://github.com/lexibank/archivedemo", commit: "b" * 40, sha256: "0" * 64
+      )
+    )
+  end
+
   class Undeclared < Nabu::Adapters::LexibankCldf; end
 
   def adapter(pin: nil) = ZenodoDemo.new(pin: pin)
@@ -200,6 +212,44 @@ class LexibankCldfTest < Minitest::Test
   def test_fetch_wraps_http_failures_as_fetch_errors
     stub_request(:get, ZIP_URL).to_return(status: 503)
     Dir.mktmpdir { |workdir| assert_raises(Nabu::FetchError) { adapter.fetch(workdir) } }
+  end
+
+  # --- fetch: the commit-archive arm (WebMock only) -----------------------------------------
+
+  def test_the_commit_archive_addresses_github_codeload_by_commit_and_probes_it
+    release = ArchiveDemo.dataset.release
+    assert_equal ARCHIVE_URL, release.url
+    assert_equal "commit bbbbbbbb", release.label
+    assert_equal :http_zip, ArchiveDemo.remote_probe_strategy
+    assert_equal [ARCHIVE_URL], ArchiveDemo.http_probe_targets.map(&:zip_url)
+    assert_equal ["acd-bbbbbbbb.zip"], ArchiveDemo.http_probe_targets.map(&:label)
+  end
+
+  def test_the_commit_archive_refuses_a_non_commit_or_a_malformed_pin
+    assert_raises(ArgumentError) do
+      Nabu::Adapters::LexibankCldf::CommitArchive.new(repo_url: "https://github.com/a/b", commit: "main",
+                                                      sha256: "0" * 64)
+    end
+    assert_raises(ArgumentError) do
+      Nabu::Adapters::LexibankCldf::CommitArchive.new(repo_url: "https://github.com/a/b", commit: "b" * 40,
+                                                      sha256: "abc")
+    end
+  end
+
+  def test_the_commit_archive_lands_only_a_body_that_matches_its_pin
+    body = zip_body
+    stub_request(:get, ARCHIVE_URL).to_return(status: 200, body: body)
+    Dir.mktmpdir do |workdir|
+      error = assert_raises(Nabu::FetchError) { ArchiveDemo.new.fetch(workdir) }
+      assert_match(/sha256 pin/, error.message)
+      assert_match(/commit bbbbbbbb/, error.message)
+      refute File.exist?(File.join(workdir, "cldf")), "a refused fetch leaves the tree untouched"
+    end
+    Dir.mktmpdir do |workdir|
+      report = ArchiveDemo.new(pin: Digest::SHA256.hexdigest(body)).fetch(workdir)
+      assert_match(/commit bbbbbbbb sha pin verified/, report.notes)
+      assert_equal ["acd:cldf"], ArchiveDemo.new.discover(workdir).map(&:id)
+    end
   end
 
   # --- fetch: the git arm ------------------------------------------------------------------

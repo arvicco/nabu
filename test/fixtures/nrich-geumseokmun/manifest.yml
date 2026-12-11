@@ -1,0 +1,29 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml.
+source: nrich-geumseokmun
+adapter_test:
+retrieved: 2026-12-11
+files:
+  - path: canonical/catalog/rows-00001-00500.xml
+    url: http://portal.nrich.go.kr/kor/openapi.do?idx=51&firstindex=1&recordcountperpage=1000
+    whole: false
+    trim: the response prolog + the <data> records of ksm_idx 3 and 1149, verbatim
+  - path: canonical/catalog/rows-00501-01000.xml
+    url: http://portal.nrich.go.kr/kor/openapi.do?idx=51&firstindex=1&recordcountperpage=1000
+    whole: false
+    trim: the response prolog + the <data> record of ksm_idx 2512, verbatim
+  - path: canonical/inscriptions/3.html.gz
+    url: https://portal.nrich.go.kr/kor/ksmUsrView.do?menuIdx=584&ksm_idx=3
+    whole: false
+    trim: record sections only (detail, copyright note, overview, readings/translations), re-serialized, gzipped
+  - path: canonical/inscriptions/1149.html.gz
+    url: https://portal.nrich.go.kr/kor/ksmUsrView.do?menuIdx=584&ksm_idx=1149
+    whole: false
+    trim: record sections only, re-serialized, gzipped
+  - path: canonical/inscriptions/2512.html.gz
+    url: https://portal.nrich.go.kr/kor/ksmUsrView.do?menuIdx=584&ksm_idx=2512
+    whole: false
+    trim: record sections only; readings 8495, 8494, 8485 and translation 8496 kept of sixteen rows; gzipped
+  - path: canonical/inscriptions/3-pandok.html
+    url: https://portal.nrich.go.kr/kor/ksmPandokView.do?ksm_idx=3
+    whole: true

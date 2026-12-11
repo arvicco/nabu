@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 246, lect.size,
+    assert_equal 259, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -589,7 +589,32 @@ class PosturesTest < Minitest::Test
                  "Dano-Norwegian; no Dano-Norwegian node exists in nabu-lects — the candidate is a " \
                  "nb:dano stage with the da-no codemap row): 244→245; bokselskap ADDED — " \
                  "pending (nor on every edition; the nb/nn standards and a per-edition language-form " \
-                 "claim are the candidates — nothing upstream names one): 245→246"
+                 "claim are the candidates — nothing upstream names one): 245→246; kaufman-pmed " \
+                 "ADDED — PENDING bare myn (the Preliminary Mayan Etymological Dictionary; no Mayan " \
+                 "node exists in nabu-lects — the candidate is the myn family package): 246→247; " \
+                 "manx-texts ADDED — pending (bare gv; no Manx node exists in nabu-lects — the candidate " \
+                 "is a gv anchor under mga with the glv codemap alias): 247→248; " \
+                 "belgu ADDED — identity (bare otk on every find of the Belgü runic catalogue): 248→249; " \
+                 "rkts-kanjur ADDED — identity xct (the Lhasa and Lithang Kanjur, the derge-kangyur " \
+                 "posture): 249→250; " \
+                 "ambuda ADDED — identity (san-Deva, Ambuda's Sanskrit library; no stage field upstream, " \
+                 "the Prakrit speeches bare pra): 250→251; " \
+                 "oic-htr ADDED — identity non (the OICEN HTR manuscripts; \"Old Icelandic/Norse\" is the " \
+                 "deposit's whole claim, the Norwegian codices among them declared coarse): 251→252; " \
+                 "calfa-inscriptions ADDED — identity (the Divan inscriptions, bare xcl: the learned " \
+                 "written register at corpus grain, the armepic reading): 252→253; " \
+                 "comma ADDED — dates (CoMMA HTR: lat staged by the witness date band, French emitted " \
+                 "fro/frm by the same date): 253→254; " \
+                 "birchbark ADDED — pending (bare orv on the gramoty.ru letters; an Old Novgorodian " \
+                 "dialect node under orv and a region rule are the candidates): 254→255; " \
+                 "nrich-geumseokmun ADDED — codemap lzh → zho/lit (the sillok mold: the Korean " \
+                 "inscriptions' readings; their Hangul lines and the -ko translations ko): 255→256; " \
+                 "theot ADDED — identity gez (THEOT's Ethiopic OT manuscript transcriptions; the registry " \
+                 "node, no stages): 256→257; " \
+                 "arak29-bible ADDED — identity xcl (the Classical Armenian Bible, the registry's founding " \
+                 "text for xcl): 257→258; " \
+                 "dsbc ADDED — pending (san-Latn on every text; a Buddhist Hybrid Sanskrit node and a " \
+                 "per-text language-form claim are the candidates — nothing upstream names one): 258→259"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -764,6 +789,9 @@ class PosturesTest < Minitest::Test
     # the documents carry the edition's bare da-no: pending 0→1.
     # bokselskap joins pending on the nb/nn mint and a per-edition
     # language-form claim (nor → no on every edition): pending 1→2.
-    assert_equal({ "dates" => 47, "codemap" => 23, "identity" => 174, "pending" => 2 }, by_posture)
+    # kaufman-pmed joins pending on the Mayan family mint (myn + its branches
+    # and pro stage; nothing Mayan exists in nabu-lects): pending 1→2; manx-texts
+    # joins pending on a gv (Manx) anchor mint: 2→3.
+    assert_equal({ "dates" => 48, "codemap" => 25, "identity" => 181, "pending" => 5 }, by_posture)
   end
 end

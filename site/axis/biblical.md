@@ -13,10 +13,11 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 31 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 33 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 10 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 11 December 2026)</span> |
 |---|---|---|---|---|
+| `arak29-bible` | texts | nc | not yet wired | not synced yet |
 | `betamasaheft-works` | texts | attribution | wired · auto | 3,825 docs / 66,940 passages |
 | `bhsa` | texts | nc | wired · manual | 39 docs / 23,213 passages |
 | `bridging` | crosswalk module | attribution | wired · manual | nothing held yet |
@@ -44,14 +45,15 @@ A source wears every desk it serves — these 31 answer this desk. Holdings are 
 | `stepbible-tagnt` | texts | attribution | wired · manual | 27 docs / 7,958 passages |
 | `syriac-corpus` | texts | attribution | wired · manual | 632 docs / 134,726 passages |
 | `syriac-htr-gt` | texts | attribution | wired · manual | 273 docs / 20,706 passages |
+| `theot` | texts | research_private | wired · manual | 169 docs / 30,644 passages |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
 | `ud` | treebank | nc | wired · manual | 97 docs / 339,886 passages |
 | `vulgate` | texts | open | wired · manual | 73 docs / 35,809 passages |
 | `wulfila` | texts | nc | wired · manual | 21 docs / 4,340 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 10 December 2026)</span>: `hbo` 30,774 · `gez` 3,803 · `eng` 1,142 · `syc` 1,028 · `cop` 505 · `arc` 411 · `grc` 321 · `chu` 153 · `lat` 85 · `ron-Cyrl` 79 … and 11 more (`nabu axis biblical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 11 December 2026)</span>: `hbo` 30,774 · `gez` 3,972 · `eng` 1,142 · `syc` 1,028 · `cop` 505 · `arc` 411 · `grc` 321 · `chu` 153 · `lat` 85 · `ron-Cyrl` 79 … and 11 more (`nabu axis biblical` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 10 December 2026): `orv` 9 · `ota` 5 · `lzh` 4 · `egy` 3 · `frm` 3 … and 22 more (`nabu axis biblical` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 11 December 2026): `orv` 9 · `ota` 5 · `lzh` 4 · `egy` 3 · `frm` 3 … and 22 more (`nabu axis biblical` lists all).
 
 ## The desk's instruments
 

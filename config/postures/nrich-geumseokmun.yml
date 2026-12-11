@@ -1,0 +1,22 @@
+sources:
+  nrich-geumseokmun:   # 02-sources row 495
+    # kind machine-postured — kind_map.yml facet genre (the genre term each
+    # record's name ends in: 신도비, 묘갈, 묘지명, 선정비 …).
+    lect: {posture: codemap, note: "lzh → zho/lit (the sillok mold — Literary Chinese as written
+        in Korea) for the readings. Their Hangul lines carry ko and stage through the registry's
+        Korean ladder by the record's date (the 1536 Yi Yuntak stele's warning → okm:lmk, the later
+        Hangul stones → ko:emod/ko:mod, the okhc precedent). The -ko translation siblings are
+        modern Korean prose and carry no date: bare ko, honestly. The script decides a line's
+        language — nothing upstream names one, only 판독문 (reading) vs 해석문 (translation)"}
+    dating: {posture: dated, note: "the record page's 연대: every year it names outside the reign
+        glosses, centuries as their span, the envelope of all — 5,368 of the 6,554 API records at
+        the 2026-12-11 census; a 연대 naming none falls back to the era (시대) as the dynasty's
+        conventional span (ERA_BANDS, raw 'era: …'), Lelang through the colonial period — 1,166
+        more. 20 stay undated (시대미상 10, the Bronze/Iron-age and Neolithic objects 9, '고대' 1)"}
+    places: {posture: named, note: "the find-spot (출토지) as written on the record page — a
+        modern Korean address or site name, Chinese and Japanese find-spots for objects abroad;
+        미상 places nothing. The present location (소재지) and holder (소장처) ride metadata only,
+        never the place claim"}
+    script: {posture: implied, note: "Han characters for the readings (the portal's rare-glyph
+        images written 〓 with their media ids annotated), Hangul for the vernacular lines and the
+        translations; the readings' line breaks and full-width layout spaces kept"}

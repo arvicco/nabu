@@ -1,0 +1,24 @@
+manx-texts:   # 02-sources row 498
+  adapter: Nabu::Adapters::ManxTexts
+  adopted: "2026-12-11"
+  # celtic: classical Manx Gaelic — the first Manx held, beside Irish and
+  # Scottish Gaelic on the Goidelic line.
+  axes: [celtic]
+  wired: true
+  sync_policy: manual   # an active repository; a re-sync pulls master through GitFetch
+  # Manx texts (github.com/david-allison/manx-search-data, the data behind
+  # the Manx corpus search): 829 works at master cde76d2 (2026-12-11), one
+  # directory each — manifest.json.txt + document.csv (bilingual Manx/English
+  # rows) + license.txt. Document = work, passage = CSV row with Manx
+  # (urn:nabu:manx-texts:<ident>:<row>). The rights cut: works dated before
+  # 1930 are taken (438: the 18th–19th-century religious prints, the Acts
+  # abstracts 1901–1929, ballads, newspaper Manx, Edward Faragher's papers),
+  # the 391 later works skip by rule (Carn, the revival columns, the
+  # 1948–53 recordings — no post-1930 author is recorded dead before 1956).
+  # The English column rides only where the work's licence file states it
+  # public domain (period English); modern translations and the
+  # transcribers' notes are left out. Language gv (no registry node yet:
+  # the lect posture is pending). Licence per work, taken at face value:
+  # the original Manx stated public domain, the corrected Manx and the
+  # English translations CC BY 4.0 / Isle of Man OGL → attribution. Fetch:
+  # GitFetch sparse to OpenData/ + README.md + LICENSE (~12 MB of CSV).

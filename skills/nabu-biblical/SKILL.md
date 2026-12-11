@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: biblical
   origin: hand-tuned
-  sources: "betamasaheft-works bhsa bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla macula-greek opengnt oshb peshitta sblgnt sdbh sefaria stepbible-tagnt syriac-corpus syriac-htr-gt typikon-bible ud vulgate wulfila"
+  sources: "betamasaheft-works bhsa bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla macula-greek opengnt oshb peshitta sblgnt sdbh sefaria stepbible-tagnt syriac-corpus syriac-htr-gt theot typikon-bible ud vulgate wulfila"
 ---
 
 # The Biblical scholar — the `biblical` desk
@@ -49,6 +49,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `stepbible-tagnt` | TAGNT — Translators Amalgamated Greek New Testament (STEPBible / Tyndale House) | attribution |
 | `syriac-corpus` | Digital Syriac Corpus (srophe, 632 TEI documents) | attribution |
 | `syriac-htr-gt` | Syriac HTR ground truth — ÖNB Cod. Syr. 1 and St Mark's Monastery MS 36 (HTR Winter School, Vienna) | attribution |
+| `theot` | THEOT — Ethiopic Old Testament manuscript transcriptions (Textual History of the Ethiopic Old Testament) | research_private |
 | `typikon-bible` | typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic and the Old Georgian Bible (dump 2026-09-21) | attribution |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 | `vulgate` | Biblia Sacra Vulgata Clementina (Tweedale/eBible.org, via open-bibles) | open |

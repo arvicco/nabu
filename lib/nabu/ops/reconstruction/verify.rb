@@ -146,10 +146,16 @@ module Nabu
         # expected_pins / pins: a pinned source's recorded fetch-state
         # digests on the reference and here (Reconstruction::Pins); nil on
         # the reference = not a pinned source.
+        # held_nothing: the reference recorded the source holding nothing
+        # at all (no documents, no passages, no crawl payloads, no pinned
+        # download; for a module, no tree) — absent here, it is :empty, a
+        # faithful copy of an empty row, never a miss.
         SourceRow = Data.define(:slug, :transport, :expected_documents, :expected_passages, :documents,
-                                :passages, :present, :expected_held, :held, :expected_pins, :pins) do
+                                :passages, :present, :expected_held, :held, :expected_pins, :pins,
+                                :held_nothing) do
           def initialize(slug:, transport:, expected_documents:, expected_passages:, documents:, passages:,
-                         present:, expected_held: nil, held: nil, expected_pins: nil, pins: nil)
+                         present:, expected_held: nil, held: nil, expected_pins: nil, pins: nil,
+                         held_nothing: false)
             super
           end
 
@@ -164,7 +170,7 @@ module Nabu
           def exact_required? = !resynced? || pinned?
 
           def status
-            return :missing unless present
+            return held_nothing ? :empty : :missing unless present
             return :pin_mismatch if pinned? && pins.to_h != expected_pins
             return :unknown if pairs.nil?
             return :exact if pairs.all? { |_, expected, live| expected.to_i == live.to_i }
@@ -567,8 +573,18 @@ module Nabu
                           expected_passages: row["passages"], documents: documents, passages: passages,
                           present: !id.nil? && module_tree?(slug, row), expected_held: expected_held,
                           held: expected_held.nil? ? nil : @held_count.call(slug), expected_pins: expected_pins,
-                          pins: expected_pins && @pins.call(slug))
+                          pins: expected_pins && @pins.call(slug), held_nothing: held_nothing?(row))
           end
+        end
+
+        # The reference recorded nothing held for this source (see
+        # SourceRow#held_nothing). A module arrives as a tree: it held
+        # nothing only when its row says the reference had no tree
+        # (`tree: false`; an older record without the key counts as held).
+        def held_nothing?(row)
+          return row["tree"] == false if row["kind"] == "module"
+
+          row["pins"].nil? && %w[documents passages held].all? { |key| row[key].to_i.zero? }
         end
 
         # A module row arrives as its canonical tree (it holds no
@@ -745,11 +761,12 @@ module Nabu
                    "#{rows.size} in the reference — #{tally[:exact].to_i} exact, #{tally[:drift].to_i} drift, " \
                    "#{tally[:mismatch].to_i} MISMATCH, #{tally[:short].to_i} SHORT, " \
                    "#{tally[:pin_mismatch].to_i} PIN MISMATCH, #{tally[:missing].to_i} missing" \
+                   "#{", #{tally[:empty]} empty in the reference (nothing to compare)" if tally[:empty]}" \
                    "#{", #{tally[:unknown]} unknown (no source_stats)" if tally[:unknown]}; " \
                    "#{@result.new_sources.size} new since the reference"
             # Crawl rows always print: their loaded counts differ from the
             # reference's by construction, and that delta is worth seeing.
-            lines = rows.select { |row| row.status != :exact || row.crawl? }.map do |row|
+            lines = rows.select { |row| row.status != :empty && (row.status != :exact || row.crawl?) }.map do |row|
               format("  %-20<s>s %-9<t>s %<b>s", s: row.slug, t: row.transport, b: source_body(row))
             end
             lines << "  new since the reference: #{@result.new_sources.join(', ')}" unless @result.new_sources.empty?

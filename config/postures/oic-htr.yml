@@ -1,0 +1,24 @@
+sources:
+  oic-htr:
+    kind: {posture: unclassified, note: "nothing genre-shaped in the asset: the line table
+        carries shelfmarks and page ids only, the manuscript list ONP datings and the
+        codex nicknames (Flateyjarbók, Hauksbók — names, not genres); no contents or
+        work titles. A per-codex kind would need the Handrit TEI msItem titles, which
+        the deposit does not carry"}
+    lect: {posture: identity, note: "bare non at source grain — the deposit's whole claim is
+        \"Old Icelandic/Norse\" and nothing names a variety per manuscript. Declared coarse:
+        most codices are Icelandic, but Norwegian ones ride the same code (AM 619 4to the Old
+        Norwegian Homily Book, Holm perg 34 4to Magnus Lagabøte's law); an
+        isl:old/isl:mid or no:old staging per codex would need a per-shelfmark origin census"}
+    dating: {posture: dated, note: "the joined ONP manuscript datings (manuscripts_before_1450.csv
+        dating column: \"c1300\", \"c1250-1300\", multi-hand \"c1387-1395, c1450-1500\") →
+        the envelope of every year named, MetadataDates :structured, date_basis onp_dating,
+        raw = the strings; the Handrit origDate bounds ride per record. Two unjoined folders
+        take the corpus's own 1150–1449 selection window (date_basis corpus_scope)"}
+    places: {posture: unplaced, note: "the asset names no place of writing; the holding
+        institution (Handrit TEI path: Den Arnamagnæanske Samling, Copenhagen / Stofnun Árna
+        Magnússonar, Reykjavík; Holm perg → Kungliga biblioteket, Stockholm) rides as
+        repository + settlement — a PRESENT location, never an origin claim"}
+    script: {posture: implied, note: "Latin script in graphemic HTR transcription — MUFI-range
+        letter forms (ſ ꝺ ꞇ ꝼ ʀ ᴍ), Tironian ⁊, combining abbreviation marks (h̅ k̅gr v͛), all
+        verbatim; uncorrected (text_nature machine-htr)"}

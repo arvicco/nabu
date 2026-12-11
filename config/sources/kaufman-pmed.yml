@@ -1,0 +1,23 @@
+kaufman-pmed:   # 02-sources row 501
+  adapter: Nabu::Adapters::KaufmanPmed
+  adopted: "2026-12-11"
+  axes: [americas, etym]
+  wired: true
+                 # 3,034 entries / 37,810 reflex rows; 44 listed sets with a
+                 # reconstruction but no judged member skipped by rule
+                 # (3,034 + 44 = the 3,078 rows of cognatesets.csv; README:
+                 # 3,034 cognate sets, 40,424 lexemes).
+  sync_policy: manual
+  # Kaufman with Justeson, A Preliminary Mayan Etymological Dictionary
+  # (2003, FAMSI report 01051) in the lexibank CLDF edition (Buitrago &
+  # Forkel; github.com/lexibank/kaufmanpmed). License: the README's own
+  # statement "This dataset is licensed under a CC-BY-4.0 license" (the
+  # repository ships no LICENSE file; the statement is taken as the
+  # grant) → attribution, credit Kaufman & Justeson and the CLDF editors.
+  # The repository is tagless and still edited upstream: the fetch is the
+  # commit-addressed GitHub archive of main @ c29bbfb1 (2026-11-25),
+  # sha256-pinned, one 1.8 MB request. Sets head with their proto-Mayan
+  # (or sub-group) reconstruction; Kaufman's semantic field rides each
+  # body. languages.csv carries Glottocodes only (no ISO 639-3): members
+  # stay display-only until the lect registry carries the Mayan family.
+  # Dictionary language `myn` (ISO 639-5 Mayan).

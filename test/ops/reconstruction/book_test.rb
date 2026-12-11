@@ -164,7 +164,7 @@ class ReconstructionBookTest < Minitest::Test
                               "whatever its class"
     assert_includes combined, "manual-drop trees — every source with a manual recipe, whatever its class"
     assert_match(%r{`\.attic/` subtrees .*after .*first sync}m, combined)
-    assert_includes combined, "--root DEST"
+    assert_includes combined, "it finds the export on the mounted drive and checks the drive's copy"
     assert_match(/pid files and stop flags/, combined)
     assert_match(/run cards .* approvals/m, combined)
   end
@@ -246,7 +246,7 @@ class ReconstructionBookTest < Minitest::Test
     assert_includes combined, "reconstruct backupset"
     assert_includes combined, "`local/` whole"
     assert_includes combined, ".attic/"
-    assert_includes combined, "--export DEST"
+    assert_includes combined, "--export /Volumes/Drive/nabu"
     assert_includes combined, "reconstruct check"
     assert_includes combined, "verify --against"
     assert_includes combined, "Restore order,"
@@ -260,8 +260,9 @@ class ReconstructionBookTest < Minitest::Test
   def test_moving_one_source_receives_with_one_command
     [rendered, committed].each do |text|
       moving = section(text, SECTIONS[7])
-      assert_includes moving, "bin/nabu reconstruct receive DEST --scope SLUG"
-      assert_includes moving, "bin/nabu reconstruct backupset --scope SLUG --export DEST"
+      assert_includes moving, "bin/nabu reconstruct receive --scope SLUG"
+      assert_includes moving, "bin/nabu reconstruct backupset --scope SLUG --export /Volumes/Drive/nabu"
+      refute_match(/\bDEST\b/, moving, "no placeholder the operator must carry between boxes")
       refute_includes moving, "rsync", "no hand copy on the receiving box"
       refute_includes moving, "bin/nabu enable SLUG", "receive enables the source itself"
     end
@@ -274,12 +275,12 @@ class ReconstructionBookTest < Minitest::Test
       combined = section(text, SECTIONS[6])
       whole = combined[/The whole library travels.*?(?=\n\n)/m]
       refute_nil whole, "the whole-library paragraph"
-      assert_includes whole, "`bin/nabu reconstruct backupset --whole --export DEST`"
-      assert_includes whole, "`bin/nabu reconstruct receive DEST`"
+      assert_includes whole, "`bin/nabu reconstruct backupset --whole --export /Volumes/Drive/nabu`"
+      assert_includes whole, "`bin/nabu reconstruct receive`, with no argument"
+      refute_match(/\bDEST\b/, combined, "no placeholder the operator must carry between boxes")
       assert_includes whole, "`bundle exec rake tools:embed tools:hooks`"
       assert_includes whole, "`bin/nabu reconstruct verify --against reconstruction-manifest.yml --strict`"
       assert_includes whole, "working notes, `.docs/`, when present"
-      refute_includes whole, "rsync -a DEST/"
     end
   end
 

@@ -1,0 +1,34 @@
+ambuda:   # 02-sources row 496
+  adapter: Nabu::Adapters::Ambuda
+  adopted: "2026-12-11"
+  # indic: Sanskrit texts in Devanāgarī — the Upaniṣads, the stotra
+  # literature, Vedānta manuals, kāvya, Bhāsa's plays and the two epics.
+  axes: [indic]
+  wired: true
+  sync_policy: manual   # one zip; Ambuda rebuilds the export as the library grows
+  # Ambuda (ambuda.org) — the volunteer-run online Sanskrit library. Its
+  # TEI export ambuda-xml.zip (downloads page; 7,749,659 bytes, the
+  # 2026-05-12 build, served from CloudFront after a 302): 344 TEI files,
+  # one per text, + metadata.json (the catalogue: author, collections,
+  # source edition, licence, proofing status, parent text). Document =
+  # text (urn:nabu:ambuda:<slug>), passage = verse group / prose block /
+  # heading / colophon / the print's title lines, cited by upstream's own
+  # n (urn:nabu:ambuda:mahabharatam:1.1.0, …:karnabharam:p47). Ambuda's
+  # reading text: corr over sic, add over del, footnotes dropped; a
+  # Prakrit speech in a play is a pra passage with its Sanskrit chāyā
+  # beside it. The plain-text twin (ambuda-text.zip), tei-headers.xml and
+  # the two Hindi documents (a modern translation and a modern
+  # commentary) are skipped by rule.
+  # LICENCE (per text): CC0 1.0 where Ambuda states it — the file's
+  # availability "Distributed by Ambuda under a Creative Commons CC0 1.0
+  # Universal Licence" or the catalogue's license field (323 texts) →
+  # open; the three GRETIL-converted files keep GRETIL's CC BY-NC-SA 4.0
+  # <licence> → nc; the other 16 under the site's statement on the
+  # downloads page — "The big missing field right now is license
+  # information. Generally, any text that provides a non-null `source` is
+  # in the public domain." The underlying texts are pre-modern Sanskrit
+  # and public domain; admitted with credit to Ambuda → attribution (the
+  # source class).
+  # EXPECTED at first sync: 342 documents / 111,972 passages, 0 errors,
+  # 2 skipped by rule, 0 unrecognized (the dry parse of the 2026-05-12
+  # build through the adapter, 2026-12-11).

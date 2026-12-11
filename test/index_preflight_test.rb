@@ -100,10 +100,11 @@ class IndexPreflightTest < Minitest::Test
 
   def history_path = File.join(@dir, "history.sqlite3")
 
-  def gate(slugs: %w[ndl wellcome], shadows: [shadow], accept_long: false, deadline: nil)
+  def gate(slugs: %w[ndl wellcome], shadows: [shadow], accept_long: false, deadline: nil, heal: false,
+           attended: false)
     out = StringIO.new
     priced = Preflight.gate!(history_path: history_path, slugs: slugs, accept_long: accept_long, out: out,
-                             shadows: shadows, deadline_minutes: deadline)
+                             shadows: shadows, deadline_minutes: deadline, heal: heal, attended: attended)
     [priced, out.string]
   end
 
@@ -115,18 +116,16 @@ class IndexPreflightTest < Minitest::Test
     record("corpus", "fts_shadow", 3_600)
   end
 
-  def test_an_unledgered_shadow_left_the_deadline_blind_and_the_forecast_prices_it
+  def test_an_unledgered_shadow_left_the_estimate_blind_and_the_forecast_prices_it
     plant_the_incident_ledger
     slices = Nabu::IndexWatcher.ledger_estimate(@ledger, kind: "sync", scopes: %w[ndl wellcome corpus],
                                                          stages: Nabu::IndexWatcher::REFRESH_STAGES)
-    blind = Nabu::IndexWatcher.deadline_for(estimate: slices)
 
-    assert_operator blind, :<, 3_600, "the slice-only deadline dies inside the hour-long shadow (the incident)"
+    assert_operator slices, :<, 3_600, "the slice-only estimate misses the hour-long shadow (the incident)"
     priced, out = gate(accept_long: true)
-    deadline = Nabu::IndexWatcher.deadline_for(estimate: slices + priced.sum(&:seconds))
 
     assert_equal([["corpus", "fts_shadow", 3_600.0]], priced.map { |row| [row.scope, row.stage, row.seconds] })
-    assert_operator deadline, :>=, (748 + 35 + 3_600) * Nabu::IndexWatcher::DEADLINE_FACTOR
+    assert_operator slices + priced.sum(&:seconds), :>=, 748 + 35 + 3_600, "the estimate prices the shadow"
     assert_match(/fts_shadow \(corpus — ndl \+ wellcome\).*~95,000,000 rows.*60m00s/, out)
   end
 
@@ -147,20 +146,23 @@ class IndexPreflightTest < Minitest::Test
     refute priced.first.ledgered
   end
 
-  def test_an_unpriced_shadow_refuses_without_accept_long
-    error = assert_raises(Preflight::Refused) { gate(shadows: [shadow(rows: 1_500_000)]) }
-
-    assert_match(/passages_fts shadow build — stage fts_shadow \(corpus — ndl \+ wellcome\)/, error.message)
-    assert_match(/UNPRICED/, error.message)
-    assert_match(/no ledger row prices it yet/, error.message)
-    assert_match(/Proceed with --deadline 15 \(/, error.message, "the floor's 100s total arms at the 15m floor")
-    assert_match(/--deadline 0 --accept-long/, error.message)
-  end
-
-  def test_an_unpriced_shadow_proceeds_on_the_suggested_explicit_deadline
-    priced, = gate(shadows: [shadow(rows: 1_500_000)], deadline: 15)
+  # With no estimate-based kill, a missing price protects nothing: an
+  # UNPRICED shadow inside the budget (its conservative floor counted)
+  # proceeds, the shadow line saying it is unpriced.
+  def test_an_unpriced_shadow_inside_the_budget_proceeds_saying_so
+    priced, out = gate(shadows: [shadow(rows: 1_500_000)])
 
     assert_equal 1, priced.size
+    refute priced.first.ledgered
+    assert_match(/predicted fts_shadow \(corpus — ndl \+ wellcome\).*UNPRICED — no fts_shadow row/, out)
+  end
+
+  def test_an_unpriced_shadow_past_the_budget_refuses_like_any_long_run
+    error = assert_raises(Preflight::Refused) { gate(shadows: [shadow(rows: 95_000_000)]) }
+
+    assert_match(/UNPRICED/, error.message)
+    assert_match(/past the 15m00s inline budget, so refusing to start\. Proceed with --accept-long\z/,
+                 error.message)
   end
 
   def test_a_priced_shadow_past_the_budget_refuses_naming_the_stage_and_the_flags
@@ -171,9 +173,8 @@ class IndexPreflightTest < Minitest::Test
     assert_match(/priced ~60m00s/, error.message)
     assert_match(/predicted total with the slices ~73m03s/, error.message)
     assert_match(/past the 15m00s inline budget/, error.message)
-    assert_match(/--deadline 183 --accept-long/, error.message, "2.5x the priced total, rounded up")
-    assert_match(/no explicit deadline under 92 is accepted — 1.25x/, error.message, "the margined minimum")
-    assert_match(/--deadline 0 --accept-long/, error.message)
+    assert_match(/Proceed with --accept-long\z/, error.message)
+    refute_match(/--deadline/, error.message, "a refusal never suggests a wall-clock kill")
   end
 
   def test_an_explicit_deadline_that_cannot_cover_the_priced_total_refuses_even_with_accept_long
@@ -181,6 +182,10 @@ class IndexPreflightTest < Minitest::Test
 
     error = assert_raises(Preflight::Refused) { gate(accept_long: true, deadline: 60) }
     assert_match(/--deadline 60 cannot cover it/, error.message)
+    assert_match(/Proceed without --deadline \(the index watcher then kills only a stalled writer\)\z/,
+                 error.message)
+    error = assert_raises(Preflight::Refused) { gate(deadline: 60) }
+    assert_match(/Proceed without --deadline .* and with --accept-long\z/, error.message)
   end
 
   # The margined boundary (COVER_MARGIN): a deadline above the priced
@@ -257,8 +262,8 @@ class IndexPreflightTest < Minitest::Test
     assert_match(/FULL index rebuild/, error.message)
     assert_match(/priced ~253m00s/, error.message)
     assert_match(/past the 15m00s inline budget/, error.message)
-    assert_match(/--deadline 633 --accept-long/, error.message, "2.5x the priced total, rounded up")
-    assert_match(/--deadline 0 --accept-long/, error.message)
+    assert_match(/Proceed with --accept-long — or schedule it as an owner-fired rebuild\z/, error.message)
+    refute_match(/--deadline/, error.message)
   end
 
   def test_an_explicit_deadline_that_cannot_cover_the_fallback_refuses_even_with_accept_long
@@ -266,6 +271,7 @@ class IndexPreflightTest < Minitest::Test
 
     error = assert_raises(Preflight::Refused) { fallback_gate(accept_long: true, deadline: 60) }
     assert_match(/--deadline 60 cannot cover it/, error.message)
+    assert_match(/Proceed without --deadline \(the index watcher then kills only a stalled writer\)/, error.message)
     assert_equal 1, fallback_gate(accept_long: true, deadline: 0).first.size
     assert_equal 1, fallback_gate(accept_long: true, deadline: 400).first.size
   end
@@ -379,9 +385,77 @@ class IndexPreflightTest < Minitest::Test
     estimate = Preflight.refresh_estimate(@ledger, scopes: %w[e-rara corpus], priced: priced)
 
     assert_in_delta 246.1 * 4_244_712 / 1_072_513.0, estimate, 0.01
-    assert_operator Nabu::IndexWatcher.deadline_for(estimate: estimate), :>, 2_400,
-                    "the deadline now covers the run it fronts (2.5x ~16m)"
+    assert_operator estimate, :>, 15 * 60, "the estimate now prices the run it fronts (~16m, not the 4m last run)"
     assert_in_delta 246.1, Preflight.refresh_estimate(@ledger, scopes: %w[e-rara corpus], priced: []), 0.01,
                     "without a forecast the ledger's last runs, as before"
+  end
+
+  # -- the heal: never refused for length -----------------------------------
+
+  # A dead index step's failure line names `bin/nabu index refresh SLUG`;
+  # over its pending slice that command must run as typed — the price
+  # prints, the length never refuses.
+  def test_a_heal_prints_its_price_but_is_never_refused_for_length
+    plant_the_incident_ledger
+    assert_raises(Preflight::Refused) { gate }
+
+    priced, out = gate(heal: true)
+    assert_equal ["fts_shadow"], priced.map(&:stage)
+    assert_match(/fts_shadow \(corpus — ndl \+ wellcome\).*60m00s/, out, "the price still prints")
+    assert_match(/index preflight: heal — ndl, wellcome pending .* never refused for length/, out)
+  end
+
+  def test_a_heal_with_a_long_unpriced_shadow_proceeds
+    assert_raises(Preflight::Refused) { gate(slugs: %w[ndl], shadows: [shadow(slugs: %w[ndl])]) }
+    priced, = gate(slugs: %w[ndl], shadows: [shadow(slugs: %w[ndl])], heal: true)
+    refute(priced.find { |stage| stage.stage == "fts_shadow" }.ledgered, "the unpriced shadow is not a refusal")
+  end
+
+  # The operator's own typed --deadline still refuses when it would kill
+  # the heal inside its stage: their flag, their wall clock.
+  def test_a_heal_still_refuses_a_typed_deadline_that_cannot_cover_it
+    plant_the_incident_ledger
+    error = assert_raises(Preflight::Refused) { gate(heal: true, deadline: 30) }
+    assert_match(/--deadline 30 cannot cover it/, error.message)
+  end
+
+  # -- attended: a person at the terminal is not refused for length ---------
+
+  def test_an_attended_long_run_prints_one_line_and_proceeds
+    plant_the_incident_ledger
+    priced, out = gate(attended: true)
+
+    assert_equal ["fts_shadow"], priced.map(&:stage)
+    assert_match(/fts_shadow \(corpus — ndl \+ wellcome\).*60m00s/, out, "the price prints")
+    assert_match(/index preflight: longer than the 15m00s inline budget — running; Ctrl-C stops it and /, out)
+    assert_match(%r{`bin/nabu index refresh ndl wellcome` continues}, out)
+  end
+
+  def test_an_unattended_long_run_is_still_refused
+    plant_the_incident_ledger
+    assert_raises(Preflight::Refused) { gate(attended: false) }
+  end
+
+  def test_an_attended_plan_past_the_budget_proceeds_and_a_short_one_says_nothing
+    record("ndl", "index_slice", 16 * 60)
+    _, out = gate(slugs: %w[ndl], shadows: [], attended: true)
+    assert_match(/longer than the 15m00s inline budget — running/, out)
+
+    record("ndl", "index_slice", 60)
+    _, out = gate(slugs: %w[ndl], shadows: [], attended: true)
+    refute_match(/longer than/, out)
+  end
+
+  def test_attended_still_refuses_a_typed_deadline_that_cannot_cover_it
+    plant_the_incident_ledger
+    error = assert_raises(Preflight::Refused) { gate(attended: true, deadline: 30) }
+    assert_match(/--deadline 30 cannot cover it/, error.message)
+  end
+
+  def test_attended_means_stdin_and_stderr_both_a_terminal
+    tty = Struct.new(:tty?)
+    assert Preflight.attended?(stdin: tty.new(true), stderr: tty.new(true))
+    refute Preflight.attended?(stdin: tty.new(false), stderr: tty.new(true)), "a script's piped stdin"
+    refute Preflight.attended?(stdin: tty.new(true), stderr: tty.new(false)), "stderr to a log"
   end
 end

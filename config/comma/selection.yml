@@ -1,0 +1,14 @@
+# What the comma source fetches (Nabu::Adapters::Comma; the fetch vendors
+# this selection into canonical/comma/selection.json and discovery reads
+# that copy).
+#
+#   scope: sample — only the manuscripts sample.tsv names, one ranged GET
+#                   of exactly each manuscript's line (91 MB for the 200)
+#   scope: all    — the seven JSONL parts of the pinned revision whole
+#                   (26,820,995,350 bytes, sha256-pinned), every line
+#
+# The sample is the first stage: 200 manuscripts loaded and searchable so
+# the usefulness of uncorrected HTR can be judged before the whole set.
+# Widening is this one line; the next sync then fetches the parts.
+scope: sample
+sample: sample.tsv

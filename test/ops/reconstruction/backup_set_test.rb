@@ -203,7 +203,12 @@ class ReconstructionBackupSetTest < Minitest::Test
                                           entry("byhand"), entry("slowhand")])
     text = BackupSet.render(build(threshold: 0))
 
-    assert_includes text, "3. rsync -a DEST/ into the checkout  4. reconstruct check  5. the rebuild"
+    assert_includes text, "1. reconstruct check (it finds the export on the mounted drive and checks its copy)  "
+    assert_includes text, "3. rsync -a <the export's folder>/ into the checkout  4. reconstruct check " \
+                          "reconstruction-manifest.yml  5. the rebuild"
+    exported = BackupSet.render(build(threshold: 0), dest: "/Volumes/Drive/nabu-move")
+    assert_includes exported, "3. rsync -a /Volumes/Drive/nabu-move/ into the checkout"
+    refute_match(/\bDEST\b/, exported)
     refute_includes text, "attic"
   end
 
@@ -211,10 +216,12 @@ class ReconstructionBackupSetTest < Minitest::Test
   def test_the_whole_library_restores_by_the_one_receive_command
     text = BackupSet.render(build(whole: true))
 
-    assert_includes text, "2. in the clone: reconstruct receive DEST (checks the drive, copies the set in, " \
-                          "checks the checkout)  3. rake tools:embed tools:hooks  4. the rebuild  " \
+    assert_includes text, "2. in the clone, the drive plugged in: reconstruct receive (it finds the export on " \
+                          "the mounted drive; checks the drive, copies the set in, checks the checkout)  " \
+                          "3. rake tools:embed tools:hooks  4. the rebuild  " \
                           "5. reconstruct verify --against reconstruction-manifest.yml --strict"
-    refute_includes text, "rsync -a DEST/"
+    refute_match(/\bDEST\b/, text)
+    refute_includes text, "re-sync remainder", "nothing is re-synced from a whole copy"
   end
 
   def test_the_compact_card_is_one_line_per_class

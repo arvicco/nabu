@@ -971,6 +971,48 @@ class SyncRunnerTest < Minitest::Test
     assert_match(/after the load: slice boom/, run.notes)
   end
 
+  # A dead index step heals itself: the inline step that raises is
+  # announced and re-run once over the slice it left; the sync succeeds.
+  def test_an_inline_index_step_that_fails_once_heals_itself
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    original = Nabu::Store::Indexer.method(:refresh_source!)
+    calls = 0
+    stages = []
+    reporter = Nabu::ProgressReporter.new(on_stage: ->(label, _eta) { stages << label })
+    flaky = lambda do |**kwargs|
+      calls += 1
+      raise Nabu::Error, "slice boom" if calls == 1
+
+      original.call(**kwargs)
+    end
+    outcome = swapping_singleton(Nabu::Store::Indexer, :refresh_source!, flaky) do
+      runner.sync("breaker", progress: reporter)
+    end
+
+    assert_equal 2, calls, "exactly one retry"
+    assert_equal 1, outcome.indexed
+    healed = /\Aindex heal: breaker — the index step failed \(slice boom\); retrying it once/
+    assert(stages.any? { |label| label.match?(healed) }, stages.inspect)
+    assert_equal "succeeded", last_run_status
+  end
+
+  def test_an_inline_index_step_that_fails_twice_names_the_heal_command
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    calls = 0
+    error = assert_raises(Nabu::SyncRunner::IndexStepFailed) do
+      swapping_singleton(Nabu::Store::Indexer, :refresh_source!, lambda { |**|
+        calls += 1
+        raise Nabu::Error, "slice boom"
+      }) { runner.sync("breaker") }
+    end
+
+    assert_equal 2, calls, "one retry, never more"
+    assert_match(/\Aslice boom — the index step failed again after one heal retry; /, error.message)
+    assert_match(%r{heal with: bin/nabu index refresh breaker\z}, error.message)
+  end
+
   def test_a_healthy_sync_closes_its_row_succeeded_with_both_stamps
     BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
     make_runner(registry(entry("breaker", BreakerAdapter, wired: true))).sync("breaker")

@@ -523,6 +523,28 @@ sources:
       #                                            named person; upstream's own note ("subtype
       #                                            of construction, commemoration") folds here
       #                                            as the votive act, ruled 2026-11-04
+  calfa-inscriptions: # the notice's monument label (the printed Divan's heading over each
+    #                   inscription: the carrier — a tombstone, a khachkar — or the building it
+    #                   is cut on), folded by PREFIX so the plural, genitive, "on the …" and
+    #                   "fragment of …" forms join their head. Counts = notices with a
+    #                   transcription, census 2026-12-11 (7,348 notices, 1,699 distinct labels). OPEN
+    #                   vocabulary: a building or monastery name (church, gavit, zhamatun) names
+    #                   where the text is cut, not what it is — donations, building records and
+    #                   memorials alike stand on church walls — so those mint nothing.
+    facet: object_type
+    vocabulary: open
+    prefix_map:
+      "ՏԱՊԱՆԱՔԱՐ": funerary/epitaph              # 865 + 48 "ՏԱՊԱՆԱՔԱՐԻ ՎՐԱ" + 24 genitive … —
+      #                                            the tombstone (tapanakʻar), its epitaph
+      "Տապանաքար": funerary/epitaph              # 448 — the same label set in lower case
+      #                                            (the diaspora volumes)
+      "ԳԵՐԵԶՄԱՆԱՔԱՐ": funerary/epitaph           # 21 — the gravestone (gerezmanakʻar)
+      "ԽԱՉՔԱՐ": dedicatory/votive                # 1,067 + 73 plural + 63 genitive + 46 "on the" +
+      #                                            23 fragments … — the cross-stone erected for a
+      #                                            named soul; the armepic fold ("khachkar
+      #                                            erection" → dedicatory/votive, ruled 2026-11-04)
+      "Խաչքար": dedicatory/votive                # 110 — lower case
+      "ԽԱԶՔԱՐ": dedicatory/votive                # 55 — the machine reading's Զ for Չ, kept verbatim
   dio-epidoc:         # the articles' keywords/term — Die Deutschen Inschriften's own
     #                   Textsorte per inscription (German; "X / X" doublets fold once at
     #                   parse time). Counts = DOCUMENTS carrying the label, the full-dump
@@ -1910,6 +1932,81 @@ sources:
     # as metadata "historical". A whole-source declaration (the eltec-srp
     # shape), the parse-time mapping call.
     source_kind: literary/narrative/novel
+  birchbark:          # census 2026-12-11: the pinned birchbark_classes.jsonl whole, 1,254 letters
+    # gramoty.ru's own Жанр labels (several per letter joined " // ", split at
+    # parse time); a letter whose genre is "-" offers its Категория label
+    # instead (the last block). Counts = letters carrying the label.
+    facet: genre
+    map:
+      "частное письмо": letter/private              # 617 — the private letters
+      "донесение": letter/official                  # 5 — a report sent to a lord or official
+      "отчет": administrative                       # 2 — an account rendered of work or goods
+      "долговой список или запись": administrative/account  # 84 — lists of debtors and sums owed
+      "фрагмент делового содержания": administrative  # 64 — business fragments, the head only
+      "хозяйственная запись": administrative        # 39 — household and estate notes
+      "реестр доходов или выплат": administrative/register  # 22 — registers of income or payments
+      "реестр натурального сбора": administrative/register  # 20 — registers of dues in kind
+      "запись о земельных владениях": administrative/register  # 4 — land-holding records
+      "опись имущества": administrative/list        # 10 — inventories of property
+      "список имен": administrative/list            # 9 — bare lists of names
+      "расписка": administrative/receipt            # 5 — receipts
+      "память": administrative                      # 1 — a memorandum
+      "челобитная": legal/petition                  # 55 — petitions to a lord (the peasants' and
+      #                                               stewards' челобитья)
+      "петиция": legal/petition                     # 17 — petitions of other form
+      "завещание": legal                            # 13 — testaments (the legal head; no will sub)
+      "договор": legal/contract                     # 3 — agreements
+      "купчая": legal/contract                      # 2 — deeds of purchase
+      "поручительство": legal/contract              # 1 — a surety
+      "судебная запись": legal/court                # 8 — court records
+      "судебный протокол": legal/court              # 3 — court protocols
+      "показания": legal/court                      # 4 — testimony
+      "повестка": legal/court                       # 3 — summonses
+      "список свидетелей": legal/court              # 4 — lists of witnesses to a case or deed
+      "ярлычок с именем": mark/label                # 20 — tags bearing a name
+      "ярлычок-аннотация": mark/label               # 8 — tags describing what they were tied to
+      "ярлычок-адрес": mark/label                   # 5 — address tags
+      "подпись к рисунку": mark/label               # 3 — captions to drawings
+      "иконопись": mark/label                       # 5 — the icon painter's labels (saints' names
+      #                                               written for the figures, 915-И)
+      "владельческая надпись на предмете": mark/ownership  # 8 — ownership inscriptions on objects
+      "азбука": school                              # 19 — alphabets (Onfim's among them)
+      "склады": school                              # 5 — syllable tables
+      "проба пера": school                          # 5 — pen trials
+      "упражнение в письме": school                 # 1 — a writing exercise
+      "цифры": school                               # 4 — numeral rows
+      "словарик": lexical/glossary                  # 1 — the little glossary
+      "литургический текст": ritual/liturgy         # 14 — liturgical texts (Slavonic; the Latin
+      #                                               Venite, 488)
+      "поминание": ritual/liturgy                   # 14 — lists of names for commemoration in the
+      #                                               liturgy
+      "молитва": hymn-prayer/prayer                 # 5 — prayers
+      "проповедь": sermon                           # 2 — sermon fragments
+      "библейская цитата": scripture                # 1 — a biblical quotation
+      "экзегетика": exegesis                        # 1 — an exegetical note
+      "вотивная надпись": dedicatory/votive         # 1 — the Greek votive to St Mercurius (552)
+      "заговор": magic/incantation                  # 7 — charms (the Karelian 292, the German 753)
+      "заклятие": magic/incantation                 # 2 — spells
+      "оберег": magic/amulet                        # 2 — protective amulets
+      "пророчество": divination/oracle              # 1 — an eschatological prophecy (Переясл. Ряз. 1)
+      "гадательная надпись": divination             # 1 — a divinatory inscription (Пск. 5)
+      "календарная запись": scholarly               # 2 — calendar reckonings
+      "загадка": literary/wisdom/riddle             # 2 — riddles ("есть градъ межу нобомъ и землею…")
+      "дразнилка": literary/poetry                  # 2 — teasing rhymes
+      "игровой текст": literary                     # 1 — a game text, literary not further classed
+      "фрагмент литературного содержания": literary  # 2 — literary fragments, the head only
+      "интерпретация неясна": unknown               # 5 — upstream's own "interpretation unclear"
+      "отдельные буквы": unknown                    # 6 — isolated letters: no text to class
+      "псевдонадпись": unknown                      # 3 — imitation writing (the legible three;
+      #                                               the textless ones are skipped)
+      # -- the Категория fallback (genre "-")
+      "фрагменты неопределенного содержания": unknown  # 105 — fragments of undetermined content
+      "письма": letter                              # 7 — letters, private vs official unstated
+      "ярлычки": mark/label                         # 1 — tags
+      "деловые записи": administrative              # 1 — business records
+      "varia": unknown                              # 1 — upstream's miscellany
+    deliberate:
+      "фрагмент церковного содержания": "a fragment of church content — a domain, not a genre (9; scripture, liturgy or prayer cannot be told)"
   bokselskap:         # census 2026-12-10: the catalogue page whole, 484 editions (4 carry no genre)
     # The catalogue's own genre field (data-sjanger, a comma/semicolon list
     # per edition), each label normalized at parse time to the spelling of
@@ -2253,6 +2350,8 @@ sources:
     source_kind: scripture   # P154: the eBible Pacific Bibles — every document a Bible book
   elizabeth-bible:
     source_kind: scripture   # P152: the Elizabeth Bible, the whole source is the Bible
+  arak29-bible:
+    source_kind: scripture   # the Classical Armenian Bible: every document a Bible book
   sblgnt:
     source_kind: scripture
   macula-greek:
@@ -2282,6 +2381,9 @@ sources:
   typikon-bible:
     source_kind: scripture   # P153: whole Bible editions (the 1688 Bucharest Bible; since 2026-11-03
     #                          also the Elizabeth Bible and the Old Georgian Bible — every document a Bible book)
+  theot:
+    source_kind: scripture   # THEOT's transcriptions — every document one Old Testament book as one
+    #                          Ethiopic manuscript carries it
   suda-translations:
     source_kind: lexical     # P154: the Suda is a lexicon-encyclopedia — every passage translates one
     #                          alphabetical entry (headword + gloss/article); the house's lexical head,
@@ -2343,6 +2445,8 @@ sources:
     source_kind: scripture
   derge-tengyur:
     source_kind: scripture
+  rkts-kanjur:
+    source_kind: scripture   # the Lhasa and Lithang Kanjur — the canon itself
   litopys:
     source_kind: historiography/chronicle   # P117: the passage shelf IS the Ipatiev chronicle
   scat:                      # 2026-10-20: the whole corpus IS hagiography — 24 saints' lives
@@ -3745,7 +3849,56 @@ sources:
       "Sanskrit -- later works -- 20th century": "a period shelf (when written), not a genre claim"
       "Tibetan -- Translation": "a language shelf (the Tibetan rendering of a Buddhist work), not a genre claim"
       "Tibetan": "a language shelf, not a genre claim"
-  ecco-tcp:           # 3,101 docs; the header's Gale subject module, <IDNO TYPE="ContentSet">
+  ambuda:            # census: 344 catalogue entries, 2026-12-11 — metadata.json's collections
+    metadata: collection   # (Ambuda's shelf slugs, the text's own shelf, 49 texts on two);
+    #                   folded as the gretil ladder folds the same shelves. Counts = texts
+    #                   in the 2026-05-12 build; 0 = a shelf Ambuda lists, empty today.
+    map:
+      # -- Upaniṣads: śruti (the gretil "Veda -- Upaniṣad" fold)
+      "mukhyopanishadah": scripture              # 1 — the principal Upaniṣads
+      "muktikopanishadah": scripture             # 13 — the Muktikā canon's 108
+      "anya-upanishadah": scripture              # 66 — the other (minor, sectarian) Upaniṣads
+      # -- stotras: hymns to a deity, by the deity Ambuda shelves them under
+      "stotrani": hymn-prayer/hymn               # 71
+      "devistotrani": hymn-prayer/hymn           # 38
+      "shivastotrani": hymn-prayer/hymn          # 69
+      "vishnustotrani": hymn-prayer/hymn         # 19
+      "krshnastotrani": hymn-prayer/hymn         # 6
+      "ramastotrani": hymn-prayer/hymn           # 13
+      "venkateshastotrani": hymn-prayer/hymn     # 5
+      "ganeshastotrani": hymn-prayer/hymn        # 11
+      "subrahmanyastotrani": hymn-prayer/hymn    # 7
+      "suryastotrani": hymn-prayer/hymn          # 2
+      "sarasvatistotrani": hymn-prayer/hymn      # 1
+      # -- Vedānta: the darśana's manuals (the gretil "Philosophy -- Vedānta" fold)
+      "vedanta": literary/wisdom                 # 1
+      "advaitavedanta": literary/wisdom          # 0
+      "prakaranagranthah": literary/wisdom       # 28 — the Advaita prakaraṇa manuals
+      "dvaitavedanta": literary/wisdom           # 1
+      "vishishtadvaitavedanta": literary/wisdom  # 1
+      # -- kāvya and the epics
+      "kavyani": literary                        # 11 — kāvya not further shelved
+      "shravyakavyani": literary/poetry          # 12 — kāvya to be heard: poetry
+      "mahakavyani": literary/poetry             # 4 — the court epics (gretil "Poetry -- Kāvya")
+      "drshyakavyani": literary/drama            # 6 — kāvya to be seen: the plays (Bhāsa)
+      "itihasau": literary/narrative/epic        # 2 — the Mahābhārata and the Rāmāyaṇa
+      # -- śāstra (the gretil Śāstra folds)
+      "nitishastrani": literary/wisdom/proverbs  # 2 — the nīti (gnomic) collections
+      "dharmashastrani": legal/law               # 0
+      "arthashastrani": scholarly                # 0
+      "kamashastrani": scholarly                 # 0
+      # -- the vedāṅgas (the gretil Vedāṅga folds)
+      "kalpa": ritual                            # 0
+      "vyakaranam": lexical/grammar              # 0
+      "shiksha": lexical/grammar                 # 0 — phonetics (the prātiśākhya fold)
+      "niruktam": lexical/glossary               # 0 — etymological glossing
+      "chandas": scholarly                       # 0 — metrics (the gretil Chandas fold)
+      "jyotisham": [scholarly/astronomy, divination/astrology]  # 0 — the gretil jyotiṣa split
+    deliberate:
+      "upanishadah": "a parent shelf, never a text's own (0 texts)"
+      "shastrani": "a parent shelf, never a text's own (0 texts)"
+      "vedangani": "a parent shelf, never a text's own (0 texts)"
+  ecco-tcp:          # 3,101 docs; the header's Gale subject module, <IDNO TYPE="ContentSet">
     #                   (metadata content_set, on every file — census 2026-11-03 over both zips).
     # A module is the subject SHELF the Gale ECCO edition filed the source book on, so
     # only the modules that ARE one house class fold; the shelves spanning several
@@ -4611,3 +4764,130 @@ sources:
     #                   alike; no per-charter type field. Instruments of law dominate, so the
     #                   whole-source claim is the legal head, never a sub.
     source_kind: legal
+  manx-texts:         # census 2026-12-11: the 438 works dated before 1930 (the loaded slice),
+    #                   whole dry parse. Two labels per work: the manifest's own "type" (where
+    #                   it has one, split at " / " at parse time — "Poem / Prayer") and the
+    #                   collection folder the work sits in. Folders that are a genre fold;
+    #                   folders named for a person, a period or an archive are declared not-genre.
+    #                   Counts = works carrying the label.
+    facet: genre
+    map:
+      # -- the manifest's type labels
+      "Poem": literary/poetry                    # 20 — incl. "poem"; ballads, laments, occasional verse
+      "Tract": theology                          # 11 — the Manx versions of the Religious Tract
+      #                                            Society's tracts: edifying narratives and doctrine
+      #                                            for the faithful — prose of faith, no one sub
+      "Letter": letter                           # 9
+      "humorous vignette": literary/narrative/tale  # 7 — short comic prose sketches in the newspapers
+      "Bannag": literary/narrative/tale          # 5 — Manx "bannag", a short yarn or anecdote
+      "folklore": literary/narrative/tale        # 5 — incl. "Folklore"; told folk tales and beliefs
+      "Traditionary Ballad": literary/poetry     # 4
+      "Story": literary/narrative/tale           # 4
+      "folk story": literary/narrative/tale      # 4 — incl. "Folk Story"
+      "Ballad": literary/poetry                  # 3
+      "Arrane": literary/poetry                  # 2 — Manx "arrane", a song
+      "song": literary/poetry                    # 2 — the lyric as printed
+      "Prayer": hymn-prayer/prayer               # 2 — incl. the "Poem / Prayer" half
+      "Advert": periodical/newspaper             # 2 — a newspaper's advertisement matter, in Manx
+      "newspaper advertisement'": periodical/newspaper  # 1 — upstream's spelling, the stray quote kept
+      "letter to a newspaper": letter            # 1 — the "/ editorial" half folds below
+      "Letter to the newspaper.": letter         # 1
+      "editorial": periodical/newspaper          # 1
+      "Current affairs": periodical/newspaper    # 1 — a newspaper column
+      "Religious Song": hymn-prayer/hymn         # 1
+      "Hymn": hymn-prayer/hymn                   # 1
+      "Hymns": hymn-prayer/hymn                  # 1 — Killey's Manx Watts, Divine Songs for children
+      "Carval": hymn-prayer/hymn                 # 1 — the Manx carval, the carol sung at Oie'l Verree
+      "Printed Carval": hymn-prayer/hymn         # 2 — incl. "printed carval"
+      "Political Broadside": oratory             # 1 — a printed address to the voters: speech to persuade
+      "Speech": oratory                          # 1
+      "Sermon": sermon                           # 1
+      "religious poem on the fall of man": literary/poetry  # 1 ("…man?" — the global ? strip)
+      "Lament": literary/poetry                  # 1 — the "Poem / Lament" half: a secular elegy
+      "Folk Song": literary/poetry               # 1
+      "humorous verse": literary/poetry          # 1
+      "Children's rhymes": literary/poetry       # 1
+      "Official Letter": letter/official         # 1 — the "Printed Pamphlet / Official Letter /
+      #                                            Translation." work; its other halves are deliberate
+      "Proverbs": literary/wisdom/proverbs       # 1 — also the Proverbs folder
+      "word list": lexical/word-list             # 1
+      "culinary": scholarly/recipe               # 1 — Manx dishes and their recipes
+      # -- the collection folders that name a genre
+      "Acts": legal/law                          # 32 — the Manx abstracts of the Acts of Tynwald
+      #                                            promulgated on Tynwald Hill, 1901–1929
+      "Ballads": literary/poetry                 # 19
+      "Tracts": theology                         # 11 — as "Tract" above
+      "Homilies": sermon/homily                  # 8 — the Manx Book of Homilies (1820–1830) and
+      #                                            two narrative tracts filed with them
+      "Letters": letter                          # 4
+      "Religious Songs": hymn-prayer/hymn        # 2
+      "Carvals": hymn-prayer/hymn                # 2
+      "Sermons Project": sermon                  # 1
+    deliberate:
+      "Printed Pamphlet": "a print format, not a genre — beside the work's Official Letter label (1)"
+      "Printed sheet": "a print format, not a genre (1)"
+      "Translation.": "a relation to another text, not a genre — beside Official Letter (1)"
+      "various": "a miscellany's own label — Roeder's Manx Notes and Queries, no one kind (1)"
+      "biographical, folklore, scientific, music": "a miscellany's topic list, no one kind (1)"
+      "NedBeg": "a person's papers — Edward Faragher (Ned Beg Hom Ruy) of Cregneash: poems, hymns,
+        letters, stories and translations alike (165)"
+      "Ann Kneale": "a translator's name — her Manx versions of Methodist tracts carry no further
+        label (6)"
+      "J J Knnen": "a person's name (J. J. Kneen), not a genre (1)"
+      "secular printed material 1750-1900": "a period shelf of secular print — every kind (119)"
+      "secular printed material - 1900 - 1921": "a period shelf of secular print — every kind (40)"
+      "secular printed material - 1921 - 1973": "a period shelf of secular print — every kind (6)"
+      "secular printed material - 1921 - 1990": "a period shelf of secular print — every kind (2)"
+      "miscellaneous religious printed 1600 - 1900": "a period shelf of religious print — catechisms,
+        sermons, hymns, scripture portions alike (8)"
+      "religious printed material 20C": "a period shelf of religious print (1)"
+      "temperance": "a cause, not a genre — temperance songs, addresses and tracts alike (4)"
+      "temperance - methodist": "a cause, not a genre (1)"
+      "iMuseum": "the archive the items were transcribed from, not a genre (2)"
+      "Manx Miscelleny": "an anthology title, not a genre (1)"
+      "Brooillagh 2": "a collection title — Manx words and phrases found inside English texts (1)"
+  nrich-geumseokmun:  # census 2026-12-11: the 6,554 Open API record names. The database's own
+    #                   type field (유형: 비, 묘지, 종, 와·전 …) names the object, not the text;
+    #                   the genre is the term the record's name ends in, cut at parse time
+    #                   (NrichGeumseokmun::GENRE_TERMS, the longest term) — 3,863 names carry
+    #                   one; 2,691 (a bare 비, objects: bells, mirrors, tiles, seals, vessels)
+    #                   carry none and make no claim. Counts = API records.
+    facet: genre
+    map:
+      # -- the tomb: steles and epitaph tablets
+      "신도비": funerary/epitaph                 # 547 — the spirit-path stele, the dead man's life
+      "묘갈": funerary/epitaph                   # 483 — the round-headed grave stele
+      "묘갈명": funerary/epitaph                 # 2
+      "묘표": funerary/epitaph                   # 368 — the grave marker with its short epitaph
+      "묘비": funerary/epitaph                   # 274
+      "묘지명": funerary/epitaph                 # 210 — the buried epitaph tablet with its verse
+      "묘지": funerary/epitaph                   # 177
+      "지석": funerary/epitaph                   # 41 — the buried tablet (誌石)
+      "릉표": funerary/epitaph                   # 45 — a royal tomb's marker stele
+      "능표": funerary/epitaph                   # 2
+      "영비": funerary/epitaph                   # 1 — 靈碑, the Yi Yuntak tomb stele (1536)
+      "탑비": funerary/epitaph                   # 103 — a monk's stupa stele, his life and verse
+      # -- honors for persons
+      "불망비": honorific                        # 497 — "never forgotten": an official's merit stele
+      "선정비": honorific                        # 339 — good-government stele for a magistrate
+      "송덕비": honorific                        # 98 — a stele praising virtue
+      "거사비": honorific                        # 66 — raised when a magistrate left office
+      "공덕비": honorific                        # 18
+      "청덕비": honorific                        # 18
+      "애민비": honorific                        # 23
+      "정려비": honorific                        # 77 — the state's gate-of-honor stele for virtue
+      "효자비": honorific                        # 77 — for a filial son
+      "열녀비": honorific                        # 14 — for a virtuous woman
+      "충신비": honorific                        # 0 at the census — a loyal subject's stele
+      "유허비": honorific                        # 146 — marks where a worthy lived or stayed
+      # -- the built thing, the realm, the altar
+      "중수비": building                         # 23 — repair of a temple, shrine or bridge
+      "중건비": building                         # 5
+      "창건비": building                         # 4
+      "순수비": royal                            # 3 — King Jinheung's tour steles (568)
+      "척화비": royal                            # 26 — the regent's 1871 edict against the West
+      "정계비": boundary                         # 1 — the 1712 Mount Baekdu boundary stele
+      "제단비": ritual                           # 11 — an altar's stele
+      "단비": ritual                             # 16
+      # 사적비 (85), 기적비 (27), 기념비 (36) — a place's or an event's record stele — have
+      # no house class (no commemorative head) and stay unmapped, counted.

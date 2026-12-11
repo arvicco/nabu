@@ -271,8 +271,9 @@ class RunRosterTest < Minitest::Test
     -> { Nabu::Store.connect(path, readonly: true) }
   end
 
-  def backlog_roster(reg, ledger)
-    R.new(registry: reg, canonical_dir: @canonical, local_dir: @local, alive: @alive, ledger: ledger)
+  def backlog_roster(reg, ledger, index_state: nil)
+    R.new(registry: reg, canonical_dir: @canonical, local_dir: @local, alive: @alive, ledger: ledger,
+          index_state: index_state)
   end
 
   STOPPED_LOG = "2026-12-01T09:00:00Z SLICE stopped/stopped #1 [yield]: +2 held, held 10, remaining 8 (2 asked)\n" \
@@ -310,6 +311,54 @@ class RunRosterTest < Minitest::Test
     assert_equal 0, stopped.unloaded.unloaded
     assert_nil stopped.load_command
     assert_match(/held 12, remaining 6 · all loaded /, R.render(roster.rows))
+  end
+
+  # The 2026-12-08 roster read "all loaded" over a source whose index
+  # slice a killed writer had left pending. Loaded is not indexed: the row
+  # says which state the slice is in and names the one command that heals.
+  def test_a_loaded_source_whose_index_slice_is_pending_or_behind_never_reads_all_loaded
+    trickle("stopped", log: STOPPED_LOG)
+    last_slice("stopped", "stopped", at: "2026-12-01T10:00:00Z", held: [10, 12])
+    reg = registry(["stopped", StoppedAdapter])
+    ledger = ledger_reader("stopped", Time.utc(2026, 12, 1, 11))
+
+    { "pending" => /index PENDING \(a killed or crashed index step\)/,
+      "behind" => /index BEHIND \(loaded rows not yet indexed\)/ }.each do |state, words|
+      roster = backlog_roster(reg, ledger, index_state: ->(_slug) { state })
+      row = roster.row("stopped")
+      lines = R.render(roster.rows).lines(chomp: true)
+
+      refute_match(/all loaded/, lines[1], "#{state}: loaded is not indexed")
+      assert_match(/held 12, remaining 6 · loaded · /, lines[1])
+      assert_match(words, lines[1])
+      assert_match(%r{\A {6}start: bin/nabu runs start crawl stopped · heal: bin/nabu index refresh stopped · },
+                   lines[2])
+      assert_equal [state, "bin/nabu index refresh stopped"], row.to_json_h.values_at("index_state", "heal_command")
+      assert_match(%r{^index: +.* — heal: bin/nabu index refresh stopped$}, R.detail(row))
+    end
+
+    current = backlog_roster(reg, ledger, index_state: ->(_slug) {})
+    assert_match(/held 12, remaining 6 · all loaded /, R.render(current.rows))
+    refute_match(/heal:/, R.render(current.rows))
+  end
+
+  # The default probe reads the box's own stores (read-only): a pending
+  # marker reads pending; no index file reads current.
+  def test_the_index_reader_probes_the_pending_marker_and_the_missing_index
+    fulltext_path = File.join(@root, "fulltext.sqlite3")
+    catalog_path = File.join(@root, "catalog.sqlite3")
+    reader = R.index_reader(fulltext_path: fulltext_path, catalog_path: catalog_path)
+    assert_nil reader.call("stopped"), "no index on the box: nothing to claim"
+
+    catalog = Nabu::Store.connect(catalog_path)
+    Nabu::Store.migrate!(catalog)
+    catalog.disconnect
+    fulltext = Nabu::Store.connect_fulltext(fulltext_path)
+    Nabu::Store::Indexer.mark_slice_pending!(fulltext, "stopped")
+    fulltext.disconnect
+
+    assert_equal "pending", reader.call("stopped")
+    assert_nil reader.call("other"), "a source with no live rows and no marker is current"
   end
 
   # A complete crawl owes its load all the same; a running one loads
@@ -404,7 +453,8 @@ class RunRosterTest < Minitest::Test
     seed_all
     rows = roster(full_registry).rows.map(&:to_json_h)
     keys = %w[slug state pid reason held remaining counts_from lanes last_event last_event_at approval run_card log
-              start_command stop_command no_start unloaded unloaded_exact last_load_at load_command]
+              start_command stop_command no_start unloaded unloaded_exact last_load_at load_command index_state
+              heal_command]
     rows.each { |hash| assert_equal keys, hash.keys }
     complete = rows.find { |hash| hash["slug"] == "complete" }
     assert_equal [{ "name" => "complete", "last_slice_at" => "2026-12-03T10:00:00Z",

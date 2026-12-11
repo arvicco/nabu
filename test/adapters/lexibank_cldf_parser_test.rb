@@ -171,6 +171,41 @@ class LexibankCldfParserTest < Minitest::Test
     refute_match(/^root: /, bare.body, "undeclared, the column rides nowhere")
   end
 
+  # --- set notes, nulls, nameless varieties (kaufman-pmed) ---------------------------------
+
+  def test_declared_cognateset_columns_ride_the_body
+    notes = { "Semantic_Field" => "semantic field" }
+    set = entry(read("kaufman-pmed", language: "myn", set_notes: notes), "153")
+    assert_includes set.body, "semantic field: KINSHIP & SOCIAL ORGANIZATION"
+    bare = entry(read("kaufman-pmed", language: "myn"), "153")
+    refute_match(/^semantic field: /, bare.body, "undeclared, the column rides nowhere")
+  end
+
+  def test_a_python_none_cell_is_a_null_never_a_gloss
+    # kaufmanpmed's pylexibank build writes a missing Description — and the
+    # "nogloss" concept's Name — as the literal None.
+    milpa = entry(read("kaufman-pmed", language: "myn"), "2064")
+    assert_equal "*7alVj", milpa.headword
+    assert_equal "milpa//", milpa.gloss, "head concept and Description both null: the first member's concept"
+    assert_includes milpa.body, "concept: milpa//"
+    refute_match(/\bNone\b/, milpa.body)
+    assert_equal "male//", entry(read("kaufman-pmed", language: "myn"), "153").gloss, "a real Description stands"
+  end
+
+  def test_a_nameless_variety_is_labelled_by_its_upstream_id
+    result = read("kaufman-pmed", language: "myn")
+    assert_includes entry(result, "2064").body, "reconstruction: pWMpWa *7alVj"
+    pqom = entry(result, "426").reflexes.find { |r| r.word == "#jolom" }
+    assert_equal %w[kaufman-pmed-pPOQ pPOQ], [pqom.lang_code, pqom.lang_name],
+                 "an Is_Proto row with no Name: the namespaced code, the sigil as its name"
+  end
+
+  def test_a_listed_set_without_judgments_is_counted_never_minted
+    result = read("kaufman-pmed", language: "myn")
+    assert_equal %w[153 426 2064], result.entries.map(&:entry_id)
+    assert_equal 1, result.census[:sets_without_judgments], "set 4 (pM *ty'a7) has no judged member"
+  end
+
   def test_unknown_strategy_is_refused
     assert_raises(ArgumentError) { read("acd", language: "map", word_from: :segments) }
   end

@@ -1,0 +1,25 @@
+sources:
+  comma:   # 02-sources row 502
+    kind: {posture: unclassified, note: "no genre-shaped field in the shipped lines — the
+        card's scopecontent column is absent from comma-jsonl; the Biblissima+ record behind
+        each biblissima_id carries the content description (a metadata-expansion lane)"}
+    lect: {posture: dates, note: "one rule over upstream's own fields (Comma.language_for):
+        the catalogue's language_normalized when it names one code, else the dataset's text
+        class (Truly/Massively Latin or French), else lat when listed. lat rides bare and
+        date-band inference stages it by the witness's copying date (lat:med to 1350,
+        lat:ren 1350-1550, lat:new from 1550; envelopes straddling a seam stay bare).
+        French is emitted as fro (envelope closing by 1400) or frm (inside 1400-1600) — the
+        registry's existing nodes, by the same witness date; an envelope straddling 1400
+        rides fro, frm's registry parent, declared coarse: the copy's date dates the
+        language of the copy, not the work's composition. Other single codes (ita, oci,
+        ces …) ride as given; the sample holds lat and French only"}
+    dating: {posture: dated, note: "notBefore/notAfter on every line (:structured, no class —
+        the manuscript's own copying date from Biblissima+ and the holding institution);
+        the card warns some providers write 800 for the 9th century — kept as given, raw
+        beside"}
+    places: {posture: unplaced, note: "no origin place is carried; the shelfmark's city and
+        library are the PRESENT holding (holding_place, holding_library) — metadata only,
+        never a place claim"}
+    script: {posture: implied, note: "Latin script in medieval hands (Caroline, Textualis,
+        Cursiva, Beneventan) read by uncorrected HTR (text_nature machine-htr): abbreviation
+        marks, MUFI private-use characters and misreadings as recognized, mean CER 9.7%"}

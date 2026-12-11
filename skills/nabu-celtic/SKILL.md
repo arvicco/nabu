@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: celtic
   origin: generated
-  sources: "br-wikisource corph cy-wikisource gpc lexlep lexlep-words ogham riig stgall-priscian ud wiktionary-br wiktionary-recon"
+  sources: "br-wikisource corph cy-wikisource gpc lexlep lexlep-words manx-texts ogham riig stgall-priscian ud wiktionary-br wiktionary-recon"
 ---
 
 # The Celticist — the `celtic` desk
@@ -29,6 +29,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `gpc` | GPC — Geiriadur Prifysgol Cymru (open subset) | attribution |
 | `lexlep` | Lexicon Leponticum (LexLep) — Cisalpine Celtic inscriptions (Univ. Vienna) | nc |
 | `lexlep-words` | Lexicon Leponticum — Dictionary of Attested Forms (Univ. Vienna) | nc |
+| `manx-texts` | Manx texts — the classical Manx Gaelic corpus of the Manx corpus search (works before 1930) | attribution |
 | `ogham` | OG(H)AM — Ogham in 3D v2.0 (DIAS / Maynooth) | nc |
 | `riig` | RIIG — Recueil informatisé des inscriptions gauloises (Ausonius/ANR) | attribution |
 | `stgall-priscian` | St Gall Priscian Glosses (St Gallen, Stiftsbibliothek 904) — digital edition v2.1 | attribution |

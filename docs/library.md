@@ -2966,3 +2966,88 @@ variants, component signs, transliteration values and descriptive tags.
 A module on the Egyptian sign card: encoded signs gain JSesh's
 relations and values, and some three thousand signs Unicode never
 encoded get a card of their own. CC BY 4.0 (that file only).
+
+**`kaufman-pmed`** — A Preliminary Mayan Etymological Dictionary
+(Terrence Kaufman with John Justeson, 2003), as the lexibank CLDF
+dataset: the reconstructed vocabulary of proto-Mayan and of the
+family's branches, each reconstruction with its reflexes in the
+attested languages from Wasteko to Mocho', colonial Ch'olti' and
+Classic Maya glyphic spellings among them (3,034 cognate sets). The
+first Mayan dictionary in the library. CC BY 4.0.
+
+**`manx-texts`** — the texts behind the Manx corpus search (David
+Allison, Rob Teare and others): Manx Gaelic written before 1930 — the
+1763 Gospels and Acts, Bishop Wilson's sermons, the Book of Homilies,
+catechisms and tracts, carvals and ballads, newspaper prose, the Manx
+abstracts of the Acts of Tynwald, and the papers of the fisherman-poet
+Edward Faragher (437 works / 28,570 lines). Period English rides beside
+the Manx where it is itself old. The first Manx in the library.
+
+**`ambuda`** — Ambuda's volunteer-proofed Sanskrit library in
+Devanāgarī: some 80 Upaniṣads, about two hundred stotras, the Vedānta
+manuals ascribed to Śaṅkara, the plays of the Bhāsa cycle with their
+Prakrit speeches and Sanskrit chāyā, the court epics and lyric, the
+two epics (342 texts / 111,972 passages). CC0 for the proofed texts.
+
+**`belgu`** — the Belgü catalogue of the Old Turkic runic inscriptions:
+the memorial stelae of the Türk and Uyghur khaganates (Tonyukuk, Kül
+Tigin, Bilge Kagan), the Yenisei epitaphs, the rock texts of the Altai
+and Talas, the runic manuscripts of Turfan and Dunhuang with the Irk
+Bitig — every published edition of each find side by side, runic text
+and transcription, each credited to its editor (573 finds / 4,857
+lines). Translations are not taken.
+
+**`rkts-kanjur`** — the Lhasa and Lithang editions of the Tibetan
+Kanjur as e-texts (rKTs, University of Vienna; keyed by Adarsha), in
+EWTS romanization, each text cited by folio and line and tied to its
+Derge counterpart by the rKTs work number (1,914 texts / 1,182,652
+lines). Two more witnesses beside the Derge Kanjur. CC0.
+
+**`calfa-inscriptions`** — the Corpus of Armenian Inscriptions (Divan
+hay vimagrutʻyan, 1960–2017) in Calfa's digital version: donation
+records, building inscriptions, epitaphs and khachkar dedications from
+Ani, Syunik, Vayots Dzor, Gegharkunik, Artsakh, Lori, Shirak and the
+diaspora, the printed edition's diplomatic signs kept (7,348
+inscriptions / 21,304 lines). Machine-read from the printed volumes
+unless a researcher's correction is marked. CC BY-SA 4.0.
+
+**`comma`** — CoMMA: the text read by machine from the images of
+medieval manuscripts in French and other libraries — Latin and Old
+French, 9th to 16th century, raw and unnormalized, about one character
+in ten wrong. Held as a declared sample of 200 manuscripts (97,216
+blocks of twenty lines) from 99 libraries; the first text in the
+library taken from manuscripts rather than editions of these works.
+CC BY 4.0.
+
+**`oic-htr`** — the OICEN corpus: a machine transcription of the Old
+Norse–Icelandic parchment manuscripts of 1150–1450 in the Arnamagnæan,
+Old Royal and Stockholm collections, page by page in the scribes' own
+letter forms and abbreviations, uncorrected, with a confidence score on
+every line (373 manuscripts / 25,792 pages). Mostly books no edition
+covers. CC BY-SA 4.0.
+
+**`birchbark`** — the birchbark letters of medieval Rus' in the
+gramoty.ru edition, one letter a document, with its town, date band
+and the edition's genre label; among them a Karelian charm, a German
+charm, a Latin psalm and a Greek votive (1,254 letters). The same
+edition's text is also held with line breaks and morphology as the UD
+Birchbark treebank; this source adds the per-letter catalogue and five
+texts the treebank lacks.
+
+**`theot`** — the Textual History of the Ethiopic Old Testament
+(Delamarter and Niccum): the Gǝʿǝz text of 28 Old Testament books as
+it stands in single manuscripts of the 14th to 20th centuries, verse
+by verse where the project has versified it, otherwise column by
+column (169 manuscript transcriptions / 30,644 passages). Drafts; held
+for private research, credited.
+
+**`dsbc`** — the Digital Sanskrit Buddhist Canon (University of the
+West; keyed by the Nagarjuna Institute, Kathmandu), in the TEI
+conversion of the Intellexus project: the Mahāyāna sūtras, dhāraṇīs
+and the great tantras with their commentaries and sādhanas, the
+treatises of Nāgārjuna, Asaṅga, Vasubandhu, Candrakīrti and Śāntideva,
+the Mahāvastu and the avadānas, and the stotra and ritual literature
+of Nepalese Buddhism, in romanized Sanskrit (427 texts / 162,308
+passages). Works written or restored into Sanskrit in modern times are
+left out; 152 texts name their GRETIL counterpart. Noncommercial
+research use, credited.

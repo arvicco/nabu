@@ -211,7 +211,11 @@ module Nabu
                     "unknown" when no slice is recorded — never a scan;
                     then "unloaded N" (payloads held now minus those held
                     when the last load began; "≤N" an upper bound) or
-                    "all loaded"
+                    "all loaded" — but never "all loaded" over an index
+                    slice that is not current: "loaded · index PENDING"
+                    (a killed or crashed index step) or "index BEHIND"
+                    (loaded rows not yet indexed), the command line then
+                    naming the heal: `bin/nabu index refresh SLUG`
         approval    the owner's written crawl approval for the source, in
                     force or spent (`nabu runs approvals` details it)
         command     `bin/nabu runs start crawl SLUG` to start or resume;
@@ -234,9 +238,11 @@ module Nabu
     def roster(slug = nil)
       config = Nabu::Config.load
       alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
+      index = Nabu::Ops::RunRoster.index_reader(fulltext_path: config.fulltext_path, catalog_path: config.catalog_path)
       roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
                                         canonical_dir: config.canonical_dir, local_dir: config.local_dir, alive: alive,
-                                        ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path))
+                                        ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path),
+                                        index_state: index)
       return roster_all(roster) if slug.nil?
 
       row = roster.row(slug) or

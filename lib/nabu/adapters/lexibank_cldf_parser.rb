@@ -83,6 +83,12 @@ module Nabu
     #   judgment order ("; "-joined). The Savelyev & Robbeets bundles state
     #   each set's root there ("*oglan", "*u-matu") — the authors' root
     #   label, not a form row of any variety, so it never heads the set.
+    # - SET NOTES: likewise extra cognatesets.csv columns (+set_notes+,
+    #   column => label), one line per non-null cell — kaufmanpmed files
+    #   every set under Kaufman's semantic field ("BIRDS", "MAIZE").
+    # - NULLS: a label cell (Description, a concept's Name, a set note)
+    #   spelled None is pylexibank's serialization of a Python null, read
+    #   as blank; a variety with no Name is labelled by its own ID.
     #
     # == Word strategies (declared per dataset, never sniffed)
     #
@@ -118,7 +124,7 @@ module Nabu
       BRACED = /\A(?<trans>[^{}]*?)\s*\{(?<orth>[^{}]*)\}\s*\z/
 
       def initialize(slug:, language:, label:, word_from: :form, varieties: {}, proto_varieties: [],
-                     concept_notes: {}, judgment_notes: {})
+                     concept_notes: {}, judgment_notes: {}, set_notes: {})
         unless WORD_STRATEGIES.include?(word_from)
           raise ArgumentError, "word_from must be one of #{WORD_STRATEGIES.join(', ')}"
         end
@@ -131,6 +137,7 @@ module Nabu
         @proto_varieties = proto_varieties.to_set
         @concept_notes = concept_notes
         @judgment_notes = judgment_notes
+        @set_notes = set_notes
       end
 
       def read(cldf_dir)
@@ -249,12 +256,14 @@ module Nabu
         variety["Is_Proto"].to_s.casecmp?("true") || @proto_varieties.include?(variety.fetch("ID"))
       end
 
-      # The set's meaning: the reconstruction's concept; without one, the
-      # set's own Description (csd labels head-less sets "vermin (6)" while
-      # their members gloss "ant") before the first member's concept.
+      # The set's meaning: the reconstruction's concept; without one (no
+      # head, or a head whose concept is null — kaufmanpmed's "nogloss"),
+      # the set's own Description (csd labels head-less sets "vermin (6)"
+      # while their members gloss "ant") before the first member's concept.
       def set_concept(set, head, members, tables)
-        return concept_name(head, tables) if head
-        return set["Description"].strip unless blank?(set["Description"])
+        named = head && concept_name(head, tables)
+        return named if named
+        return set["Description"].strip unless null?(set["Description"])
 
         concept_name(members.first.last, tables)
       end
@@ -262,12 +271,20 @@ module Nabu
       def concept_name(form, tables)
         parameter = tables.fetch(:parameters)[form["Parameter_ID"]]
         name = parameter && parameter["Name"]
-        blank?(name) ? nil : name.strip
+        null?(name) ? nil : name.strip
       end
 
       def gloss(set, concept)
-        text = blank?(set["Description"]) ? concept : set["Description"]
+        text = null?(set["Description"]) ? concept : set["Description"]
         blank?(text) ? nil : nfc(text.gsub(/\s+/, " ").strip)
+      end
+
+      # A variety's human name; a variety upstream leaves nameless
+      # (kaufmanpmed's combined-level sigla pEMpGQ, pWMpWa, its pPOQ) is
+      # labelled by its own ID — upstream's sigil, never an invented name.
+      def variety_label(variety)
+        name = variety["Name"].to_s
+        name.strip.empty? ? variety.fetch("ID") : name
       end
 
       def body_text(set_id, set, head, concept, members, tables)
@@ -280,6 +297,7 @@ module Nabu
                   end)
         lines.concat(concept_note_lines(head || members.first.last, tables))
         lines.concat(judgment_note_lines(members.map(&:first)))
+        lines.concat(cognateset_note_lines(set))
         lines << "set: #{set['Name'].strip}" if informative_name?(set, set_id, head)
         lines.concat(etymon_lines(set, tables))
         lines << "comment: #{set['Comment'].strip}" unless blank?(set["Comment"])
@@ -315,6 +333,15 @@ module Nabu
         end
       end
 
+      # A dataset's declared extra cognatesets.csv columns (+set_notes+,
+      # column => label), one line per non-null cell.
+      def cognateset_note_lines(set)
+        @set_notes.filter_map do |column, label|
+          value = set[column].to_s.strip
+          null?(value) ? nil : "#{label}: #{value}"
+        end
+      end
+
       def python_list_items(value)
         return nil unless value.match?(PY_LIST)
 
@@ -336,7 +363,7 @@ module Nabu
       def reconstruction_line(head, set, tables)
         variety = variety!(tables, head)
         level = blank?(set["Level"]) ? "" : " (level #{set['Level'].strip})"
-        "reconstruction: #{variety.fetch('Name')} #{words(head).map(&:first).join(' ~ ')}#{level}"
+        "reconstruction: #{variety_label(variety)} #{words(head).map(&:first).join(' ~ ')}#{level}"
       end
 
       def etymon_lines(set, tables)
@@ -350,7 +377,7 @@ module Nabu
           events = tables.fetch(:borrowings)[form.fetch("ID")] || []
           next [] if events.empty? && !loan_flag?(form)
 
-          who = "#{variety!(tables, form).fetch('Name')} #{words(form).map(&:first).join(' ~ ')}"
+          who = "#{variety_label(variety!(tables, form))} #{words(form).map(&:first).join(' ~ ')}"
           next ["loan: #{who}"] if events.empty?
 
           events.map { |event| "loan: #{who}#{loan_source(event)}" }
@@ -377,7 +404,7 @@ module Nabu
             word: word, roman: roman,
             word_folded: fold_member(word, language), roman_folded: roman && fold_member(roman, language),
             borrowed: borrowed, uncertain: uncertain,
-            lang_name: nfc(variety.fetch("Name").to_s.tr("_", " ").strip)
+            lang_name: nfc(variety_label(variety).tr("_", " ").strip)
           )
         end
       end
@@ -457,6 +484,12 @@ module Nabu
       def nfc(text) = Nabu::Normalize.nfc(text)
 
       def blank?(value) = value.to_s.strip.empty?
+
+      # Blank, or the literal None a pylexibank build writes for a Python
+      # null (kaufmanpmed's Descriptions and its "nogloss" concept Name) —
+      # a serialization, not upstream text (the PY_LIST precedent). Read
+      # only on the label cells (Description, concept Name, set notes).
+      def null?(value) = blank?(value) || value.to_s.strip == "None"
     end
   end
 end

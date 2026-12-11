@@ -1,0 +1,27 @@
+calfa-inscriptions:   # 02-sources row 491
+  adapter: Nabu::Adapters::CalfaInscriptions
+  adopted: "2026-12-11"
+  axes: [epigraphy]   # no Caucasus/Armenian desk exists yet (the armepic precedent)
+  wired: true
+  sync_policy: manual   # corrections arrive continuously upstream; the fetch is pinned to one commit, a re-pin is the owner's call
+  # Corpus Inscriptionum Armenicarum Electronicum (Calfa with Inalco;
+  # epigraphy.calfa.fr, data github.com/calfa-co/armenian-inscriptions-data):
+  # the inscription notices of the ten printed volumes of the Divan hay
+  # vimagrutʻyan (Corpus of Armenian Inscriptions, Institute of Archaeology
+  # and Ethnography, NAS Armenia, 1960–2017) — Ani, Syunik, Vayots Dzor,
+  # Gegharkunik, Artsakh, Ijevan, Lori, Shirak, and the diaspora volumes
+  # (Ukraine/Moldova, Russia). Machine-read by a vision-language pipeline,
+  # corrected by researchers through the site; the corrections shadow the
+  # extraction. notices.jsonl + corrections.json at commit bb3a9d94
+  # (2026-12-02), sha256-pinned. Document = notice
+  # (urn:nabu:calfa-inscriptions:<id>), passage = printed line of the
+  # diplomatic transcription, its language by script (xcl; the diaspora
+  # volumes' Cyrillic lines rus, Latin-letter lines und). LICENSE: the site verbatim "The data are
+  # released under the Creative Commons Attribution-ShareAlike 4.0 licence"
+  # (no LICENSE file in the repo) → attribution; the inscriptions themselves
+  # are medieval and early modern, public domain. Cite the printed volume
+  # first, then the digital corpus.
+  # EXPECTED FIRST SYNC (full-file census through the adapter's rules,
+  # 2026-12-11): 2 GETs, 13,279,972 + 67,732 bytes, seconds; 7,348
+  # documents / 21,304 passages, 244 notices skipped by rule (no
+  # transcription) = upstream's 7,592.

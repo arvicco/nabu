@@ -1,0 +1,220 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "tmpdir"
+require "fileutils"
+
+# Manx texts: the manx-search-data corpus, one document per WORK directory
+# (manifest.json.txt + document.csv + license.txt), one passage per CSV row
+# carrying Manx, ONLY the works dated before 1930. The fixture
+# (test/fixtures/manx-texts/README.md names every grain) is a repository-
+# shaped tree/ with four real works — Edward Faragher's hymn (whole; the
+# Diplomatic column), the 1823 tract Balley-beg (period English, the Manx
+# Original column, pages), the 1908 Acts abstracts (an "en" row) and the
+# Brooillagh fragment collection (no manifest date: the rows' own Date
+# cells) — the 1939 Giense Manninagh as the modern rejected specimen, the
+# Carn collection's licence note and readme, and the root README.md and
+# LICENSE; plus defects/ holding Ned Beg's Parable, whose CSV carries a
+# Windows-1252 byte. No network: fetch runs against a local git repo.
+class ManxTextsTest < Minitest::Test
+  include StoreTestDB
+  include AdapterConformance
+
+  FIXTURES = Nabu::TestSupport.fixtures("manx-texts")
+  TREE = File.join(FIXTURES, "tree")
+  DEFECTS = File.join(FIXTURES, "defects")
+  ADAPTER = Nabu::Adapters::ManxTexts
+  URN = "urn:nabu:manx-texts:"
+  TAKEN = %w[Acts-1908 Balley-beg-ayns-sleityn-y-Raank Brooillagh NedBeg-Ayr-yn-Toilshey].freeze
+
+  def conformance_adapter = ADAPTER.new
+  def conformance_workdir = TREE
+  def conformance_expected_source_id = "manx-texts"
+
+  def document(ident, root: TREE)
+    adapter = ADAPTER.new
+    ref = adapter.discover(root).find { |r| r.id == "#{URN}#{ident}" }
+    refute_nil ref, "no ref for #{ident}"
+    adapter.parse(ref)
+  end
+
+  def passage(doc, tail)
+    doc.find { |p| p.urn == "#{doc.urn}:#{tail}" } || flunk("no passage #{tail} in #{doc.urn}")
+  end
+
+  # --- manifest ----------------------------------------------------------------
+
+  def test_manifest_takes_the_per_work_statements_at_face_value
+    manifest = ADAPTER.manifest
+    assert_equal "manx-texts", manifest.id
+    assert_equal "attribution", manifest.license_class
+    assert_includes manifest.license, "\"published before January 1, 1926, and is in the public domain worldwide\""
+    assert_includes manifest.license, "Creative Commons Attribution License 4.0"
+    assert_equal "https://github.com/david-allison/manx-search-data", manifest.upstream_url
+    assert_includes manifest.credit, "Rob Teare"
+  end
+
+  # --- discover: the rights cut and the grains ---------------------------------
+
+  def test_discover_yields_the_pre_1930_works_by_ident
+    assert_equal TAKEN.map { |ident| "#{URN}#{ident}" }, ADAPTER.new.discover(TREE).map(&:id)
+  end
+
+  def test_the_modern_work_and_the_furniture_skip_by_rule
+    skips = ADAPTER.new.discovery_skips(TREE)
+    assert_equal 5, skips.skipped_by_rule
+    assert skips.clean?, skips.notes.inspect
+    assert_equal [
+      "LICENSE: skipped by rule — the MIT licence of the repository's validation code — not a data licence",
+      "OpenData/Carn/README.md: skipped by rule — a collection readme (no work of its own)",
+      "OpenData/Carn/license.txt: skipped by rule — a collection-level licence note (no work of its own)",
+      "README.md: skipped by rule — the repository readme (the corpus's aims and layout)",
+      "OpenData/secular printed material - 1921 - 1973/Giense Manninagh: skipped by rule — a modern work " \
+      "(dated 1939-02-17, after the 1930 cut) — in copyright, out of scope"
+    ], skips.notes
+  end
+
+  def test_an_undated_work_skips_and_a_stray_file_is_unrecognized
+    Dir.mktmpdir do |dir|
+      work = File.join(dir, "OpenData", "Ballads", "Hymn")
+      FileUtils.mkdir_p(work)
+      FileUtils.cp_r(Dir[File.join(TREE, "OpenData", "NedBeg", "Ayr yn Toilshey", "*")], work)
+      manifest = JSON.parse(File.read(File.join(work, "manifest.json.txt"), encoding: "bom|utf-8"))
+      File.write(File.join(work, "manifest.json.txt"),
+                 JSON.generate(manifest.except("createdCircaStart", "createdCircaEnd")))
+      File.write(File.join(work, "notes.txt"), "x")
+      File.write(File.join(dir, "Tests.cs"), "x")
+      skips = ADAPTER.new.discovery_skips(dir)
+      assert_equal ["OpenData/Ballads/Hymn: skipped by rule — undated — no year in the manifest or the rows, " \
+                    "so not shown to be before 1930",
+                    "OpenData/Ballads/Hymn/notes.txt: unrecognized — a file in a work directory beside its three",
+                    "Tests.cs: unrecognized — a root file outside the data tree"].sort, skips.notes.sort
+      assert_empty ADAPTER.new.discover(dir).to_a
+    end
+  end
+
+  def test_a_work_nested_in_a_work_is_its_own_document
+    Dir.mktmpdir do |dir|
+      outer = File.join(dir, "OpenData", "Homilies", "Balley Beg")
+      FileUtils.mkdir_p(File.dirname(outer))
+      FileUtils.cp_r(File.join(TREE, "OpenData", "Homilies", "Balley Beg"), outer)
+      FileUtils.cp_r(File.join(TREE, "OpenData", "NedBeg", "Ayr yn Toilshey"), File.join(outer, "Ayr yn Toilshey"))
+      ids = ADAPTER.new.discover(dir).map(&:id)
+      assert_equal ["#{URN}Balley-beg-ayns-sleityn-y-Raank", "#{URN}NedBeg-Ayr-yn-Toilshey"], ids
+      assert ADAPTER.new.discovery_skips(dir).clean?
+    end
+  end
+
+  # --- parse -------------------------------------------------------------------
+
+  def test_ned_begs_hymn_takes_the_manx_column_and_keeps_his_spelling_beside_it
+    doc = document("NedBeg-Ayr-yn-Toilshey")
+    assert_equal "gv", doc.language
+    assert_equal "Ayr yn Toilshey", doc.title
+    assert_equal (1..7).map { |n| "#{doc.urn}:#{n}" }, doc.map(&:urn)
+    first = passage(doc, 2)
+    assert_equal "O Ayr yn toilshey, voyd’s ta çheet dagh gioot", first.text
+    assert_empty first.annotations, "the Diplomatic cell equals the Manx — nothing to carry"
+    assert_equal "Cregnaish", passage(doc, 7).text
+    refute(doc.any? { |p| p.annotations.key?("english") }, "the English is a modern translation")
+    meta = doc.metadata
+    assert_equal({ "not_before" => 1906, "not_after" => 1907, "raw" => "c. 1906-01-01 – 1907-12-31",
+                   "basis" => "circa" }, meta["date"])
+    assert_equal "omitted: a modern translation", meta["english"]
+    assert_equal "NedBeg", meta["collection"]
+    assert_match(/Creative Commons Attribution License 4\.0/, meta["upstream_licence"].fetch("Corrected Manx"))
+    assert_equal({ "genre" => { "values" => ["NedBeg"] } }, meta["facets"])
+  end
+
+  def test_the_tract_keeps_its_period_english_its_print_variants_and_its_pages
+    doc = document("Balley-beg-ayns-sleityn-y-Raank")
+    assert_equal 8, doc.count
+    title = passage(doc, 2)
+    assert_equal "BALLEY-BEG AYNS SLEITYN Y RAANK.", title.text
+    assert_equal({ "page" => "1", "english" => "THE VILLAGE IN THE MOUNTAINS." }, title.annotations)
+    refute(doc.any? { |p| p.urn.end_with?(":1") }, "row 1 has no Manx — no passage, the tails keep row numbers")
+    meta = doc.metadata
+    assert_equal({ "not_before" => 1823, "not_after" => 1823, "raw" => "1823-01-01", "basis" => "created" },
+                 meta["date"])
+    assert_equal "kept: the period English, stated public domain", meta["english"]
+    assert_equal "Sampson Vryling Stoddard Wilder", meta["author"]
+    assert_equal "unknown", meta["translator"]
+    assert_equal "English", meta["original_language"]
+    assert_equal({ "genre" => { "values" => ["Homilies"] },
+                   "author" => { "values" => ["Sampson Vryling Stoddard Wilder"] } }, meta["facets"])
+    assert_equal "https://github.com/david-allison/manx-search-data/tree/master/OpenData/Homilies/Balley%20Beg",
+                 meta["upstream_url"]
+    refute(doc.any? { |p| p.annotations.key?("notes") }, "the transcriber's notes stay out")
+  end
+
+  def test_the_acts_carry_an_untranslated_english_row_as_english
+    doc = document("Acts-1908")
+    english_rows = doc.select { |p| p.language == "en" }
+    assert_equal 1, english_rows.size
+    assert_equal "An Act to amend the Local Government Act, 1886.", english_rows.first.text
+    assert_equal({ "manx_column_language" => "en" }, english_rows.first.annotations)
+    heading = doc.find { |p| p.text.start_with?("YN SLATTYS EECKYN REIHT-ROISH") }
+    refute_nil heading
+    assert_equal "gv", heading.language
+    refute heading.annotations.key?("english"), "the Acts' English layer is the transcriber's (CC BY), not period"
+    assert_equal({ "iMuseum" => "MS D200" }, doc.metadata["archive_refs"])
+  end
+
+  def test_the_fragment_collection_dates_by_its_rows
+    doc = document("Brooillagh")
+    assert_equal 5, doc.count
+    assert_equal 1794, doc.metadata.dig("date", "not_before")
+    assert_equal 1852, doc.metadata.dig("date", "not_after")
+    assert_equal "rows", doc.metadata.dig("date", "basis")
+    gressan = passage(doc, 4)
+    assert_equal "gressan", gressan.text
+    assert_equal "29/09/1852", gressan.annotations["date"]
+    assert_equal "Mona's Herald", gressan.annotations["source"]
+    variant = passage(doc, 3)
+    assert_equal "Jeeagh shiu cre ta me er gheddyn voish Aspick Murrey ... cha nel eh er yarrood me.",
+                 variant.annotations["manx_original"]
+  end
+
+  def test_a_windows_1252_byte_quarantines_the_work
+    adapter = ADAPTER.new
+    ref = adapter.discover(DEFECTS).first
+    assert_equal "#{URN}NedBegParableAgainstPersecution", ref.id
+    error = assert_raises(Nabu::ParseError) { adapter.parse(ref) }
+    assert_match(/document\.csv is not valid UTF-8/, error.message)
+  end
+
+  def test_a_work_with_no_manx_rows_is_skipped_not_damaged
+    Dir.mktmpdir do |dir|
+      work = File.join(dir, "OpenData", "Acts", "Slattysyn 1908")
+      FileUtils.mkdir_p(work)
+      FileUtils.cp_r(Dir[File.join(TREE, "OpenData", "Acts", "Slattysyn 1908", "*")], work)
+      lines = File.readlines(File.join(work, "document.csv"))
+      File.write(File.join(work, "document.csv"), lines.first(8).join)
+      adapter = ADAPTER.new
+      assert_raises(Nabu::DocumentSkipped) { adapter.parse(adapter.discover(dir).first) }
+    end
+  end
+
+  # --- fetch -------------------------------------------------------------------
+
+  def test_fetch_clones_sparse_and_reports_the_head
+    Dir.mktmpdir do |dir|
+      upstream = File.join(dir, "upstream")
+      FileUtils.cp_r(TREE, upstream)
+      FileUtils.mkdir_p(File.join(upstream, "TestData"))
+      File.write(File.join(upstream, "TestData", "Documents.cs"), "// validation code\n")
+      git = ->(*args) { Nabu::Shell.run("git", "-C", upstream, *args) }
+      git.call("init", "--quiet", "--initial-branch=master")
+      git.call("add", "-A")
+      git.call("-c", "user.email=t@example.invalid", "-c", "user.name=t", "commit", "--quiet", "-m", "seed")
+      head = git.call("rev-parse", "HEAD").strip
+      adapter = ADAPTER.new
+      adapter.define_singleton_method(:repo_url) { "file://#{upstream}" }
+      canonical = File.join(dir, "canonical")
+      report = adapter.fetch(canonical)
+      assert_equal head, report.sha
+      refute File.exist?(File.join(canonical, "TestData")), "the validation code stays outside the cone"
+      assert_equal TAKEN.map { |ident| "#{URN}#{ident}" }, adapter.discover(canonical).map(&:id)
+    end
+  end
+end

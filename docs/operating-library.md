@@ -157,11 +157,13 @@ Backup and restore: the three permanent folders are the backup
 **[restore.md](restore.md)** (the restore paths).
 
 Moving the library to another machine on a carried drive is two
-commands: `nabu reconstruct backupset --whole --export DEST` on the
-sending machine, then `nabu reconstruct receive DEST` in a fresh clone
-on the receiving one (it checks, copies and re-checks, then prints the
-tools install, the rebuild and the verify to run). A few sources move
-the same way with `--scope SLUG` on both. **[ops.md](ops.md)** §9b.
+commands: `nabu reconstruct backupset --whole --export
+/Volumes/Drive/nabu` on the sending machine, then `nabu reconstruct
+receive` — no path: it finds the export on the mounted drive — in a
+fresh clone on the receiving one (it checks, copies and re-checks, then
+prints the tools install, the rebuild and the verify to run). A few
+sources move the same way with `--scope SLUG` on both.
+**[ops.md](ops.md)** §9b.
 
 ## 5 · Enrichment campaigns (owner-fired, long)
 

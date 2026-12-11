@@ -143,7 +143,7 @@ module Nabu
 
       # The edition's xml:lang tags → the library's codes: "da-no" is kept
       # as the edition writes it (the Dano-Norwegian written language; the
-      # lect posture names the registry node it awaits); the other letters'
+      # registry's codemap resolves it to nb:dano); the other letters'
       # ISO 639-2/B tags fold to the ISO 639-1 codes the registry anchors.
       LANGUAGES = {
         "da-no" => "da-no", "dan" => "da", "ger" => "de", "fre" => "fr", "ita" => "it",

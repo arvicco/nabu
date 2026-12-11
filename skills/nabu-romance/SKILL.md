@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: romance
   origin: generated
-  sources: "analecta-hymnica aranese bdcamoes bfm bim-sahcoba cantigas cantus corpus-corporum croala ctilc cv-sardinian derom digiliblt disco divinum-officium e-rara formulae-open gregobase hab-edoc hrcak-marulana josephus-latin littre llct1 lo-congres mazarinades meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique typikon-bible ud wellcome wiktionary-ca wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
+  sources: "analecta-hymnica aranese bdcamoes bfm bim-sahcoba cantigas cantus comma corpus-corporum croala ctilc cv-sardinian derom digiliblt disco divinum-officium e-rara formulae-open gregobase hab-edoc hrcak-marulana josephus-latin littre llct1 lo-congres mazarinades meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique typikon-bible ud wellcome wiktionary-ca wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
 ---
 
 # The Romanist — the `romance` desk
@@ -30,6 +30,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `bim-sahcoba` | BIM/SAHCOBA — Syntactically Annotated Historical Corpus in Basque (HiTZ, University of the Basque Country) | attribution |
 | `cantigas` | Cantigas Medievais Galego-Portuguesas (Projeto Littera) | attribution |
 | `cantus` | Cantus Database — inventories of chant in medieval manuscripts | nc |
+| `comma` | CoMMA — HTR of medieval Latin and Old French manuscripts (declared sample) | attribution |
 | `corpus-corporum` | Corpus Córporum — Patrologia Latina (mlat.uzh.ch, Univ. of Zurich) | nc |
 | `croala` | Croatiae auctores Latini — CroALa (Jovanović, ed.) | attribution |
 | `ctilc` | CTILC public-domain works slice — Corpus Textual Informatitzat de la Llengua Catalana (IEC) | attribution |

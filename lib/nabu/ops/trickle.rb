@@ -472,9 +472,10 @@ module Nabu
         # shape); one priced past what the run's approval hours still
         # leave; one that cannot be priced while such a limit stands (it
         # cannot be shown to fit). Without a limit an unpriced load runs:
-        # its own steps price their work after the parse and arm their
-        # watchers on that (IndexPreflight — the index refresh's kill
-        # deadline covers its scaled estimate by construction).
+        # its own steps price their work after the parse (IndexPreflight)
+        # and run under the index watcher, which kills only a stalled
+        # writer; a load whose index step dies heals itself once
+        # (LongRuns::LoadRun).
         def periodic_refusal(price)
           return nil if price.nil?
           return "its index step rebuilds the whole index (#{price.render}) — never a between-slices pause" if

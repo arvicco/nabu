@@ -1,0 +1,28 @@
+rkts-kanjur:   # 02-sources row 494
+  adapter: Nabu::Adapters::RktsKanjur
+  adopted: "2026-12-11"
+  axes: [tibetan, buddhist]  # two more Kanjur witnesses beside the held Derge
+  wired: true
+  sync_policy: manual
+  # rKTs — Resources for Kanjur and Tanjur Studies (University of Vienna),
+  # github.com/brunogml/rKTs: the Lhasa Kanjur (sigla H; Zhol blocks
+  # 1920–1934) and the Lithang Kanjur (sigla J; 'Jang Sa tham / Lijiang
+  # blocks 1608–1621, at Lithang from 1698) as Adarsha's full e-texts in
+  # EWTS, one XML file per printed volume (H 100 files 156,990,392 bytes,
+  # J 110 files 152,709,445 bytes, census at 0d1f88cb 2026-12-11), keyed
+  # by rKTs's catalogue of each edition (H 812 items, J 1,121).
+  # Document = one catalogue item (urn:nabu:rkts-kanjur:h21, j8-b),
+  # metadata rkts = the rKTs work id that relates the same text across
+  # editions, derge_toh = the held derge-kangyur document(s) of that work;
+  # passage = one folio line (h21:249a.1), a line two texts share in both.
+  # Skipped by rule: the ref-less catalogue item, items whose span the
+  # e-text volume does not carry, the empty H 4126.xml and the
+  # uncatalogued Lithang par byang volume J 1KG9977.xml. The English
+  # catalogue notes are modern annotation, left out.
+  # LICENSE: the repository README, verbatim — "The data is under the CC0
+  # License. If you use these files we ask you to provide a reference to
+  # this github repository and to the rKTs project."; the e-texts are
+  # Adarsha's (etexts/README.md), which states no licence; the texts are
+  # public domain canonical scripture. Admitted with credit → attribution.
+  # FETCH: one sparse GitFetch of the 3.6 GB repository — etexts/H,
+  # etexts/J, the H, J and D catalogues and both READMEs (~310 MB).

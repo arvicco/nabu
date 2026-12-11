@@ -1,0 +1,796 @@
+<?xml version="1.0" encoding="UTF-8"?>					
+<outline>					
+<name>Derge</name>					
+<BDRC>22084</BDRC>					
+<creator type="hasScribe">Bruno Lainé</creator>					
+<revision>03.2020</revision>					
+					
+<item>					
+<rkts>6</rkts>					
+<ref>D6</ref>					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>1b1-310a7</p></loc>					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>1b1-333a7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>1b1-310a7</p></loc>				
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>1b1-333a7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>1b1-310a7</p></loc>		
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>1b1-333a7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>1b1-310a7</p></loc>
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>1b1-333a7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>1b1-310a7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>1b1-333a7</p></loc>
+<tib>'dul ba phran tshegs kyi gzhi</tib>					
+<skttrans>bi na ya k+Shu dra ka bstu</skttrans>					
+<bampo>1.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>1b1-14a7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>1b1-14a7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>1b1-14a7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>1b1-14a7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>1b1-14a7</p></loc>
+</bampo>					
+<bampo>2.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>14a7-27b5</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>14a7-27b5</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>14a7-27b5</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>14a7-27b5</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>14a7-27b5</p></loc>
+</bampo>					
+<bampo>3.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>27b5-41b3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>27b5-41b3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>27b5-41b3</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>27b5-41b3</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>27b5-41b3</p></loc>
+</bampo>					
+<bampo>4.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>41b3-51b1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>41b3-51b1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>41b3-51b1</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>41b3-51b1</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>41b3-51b1</p></loc>
+</bampo>					
+<bampo>5.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>51b1-63a2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>51b1-63a2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>51b1-63a2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>51b1-63a2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>51b1-63a2</p></loc>
+</bampo>					
+<chap>					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>65b2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>65b2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>65b2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>65b2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>65b2</p></loc>
+</chap>					
+<bampo>6.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>63a2-74a5</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>63a2-74a5</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>63a2-74a5</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>63a2-74a5</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>63a2-74a5</p></loc>
+</bampo>					
+<bampo>7.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>74a5-85b3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>74a5-85b3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>74a5-85b3</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>74a5-85b3</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>74a5-85b3</p></loc>
+</bampo>					
+<bampo>8.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>85b3-97a3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>85b3-97a3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>85b3-97a3</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>85b3-97a3</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>85b3-97a3</p></loc>
+</bampo>					
+<bampo>9.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>97a3-108a3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>97a3-108a3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>97a3-108a3</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>97a3-108a3</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>97a3-108a3</p></loc>
+</bampo>					
+<bampo>10.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>108a3-121a2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>108a3-121a2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>108a3-121a2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>108a3-121a2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>108a3-121a2</p></loc>
+</bampo>					
+<bampo>11.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>121a3-133a4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>121a3-133a4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>121a3-133a4</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>121a3-133a4</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>121a3-133a4</p></loc>
+</bampo>					
+<bampo>12.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>133a5-144b7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>133a5-144b7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>133a5-144b7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>133a5-144b7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>133a5-144b7</p></loc>
+</bampo>					
+<bampo>13.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>144b7-156b6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>144b7-156b6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>144b7-156b6</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>144b7-156b6</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>144b7-156b6</p></loc>
+</bampo>					
+<chap>					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>158b5</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>158b5</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>158b5</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>158b5</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>158b5</p></loc>
+</chap>					
+<bampo>14.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>156b6-168a2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>156b6-168a2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>156b6-168a2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>156b6-168a2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>156b6-168a2</p></loc>
+</bampo>					
+<bampo>15.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>168a2-178b4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>168a2-178b4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>168a2-178b4</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>168a2-178b4</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>168a2-178b4</p></loc>
+</bampo>					
+<bampo>16.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>178b4-192a2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>178b4-192a2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>178b4-192a2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>178b4-192a2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>178b4-192a2</p></loc>
+</bampo>					
+<chap>					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>201a7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>201a7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>201a7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>201a7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>201a7</p></loc>
+</chap>					
+<bampo>17.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>192a2-205a3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>192a2-205a3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>192a2-205a3</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>192a2-205a3</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>192a2-205a3</p></loc>
+</bampo>					
+<bampo>18.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>205a3-217b6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>205a3-217b6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>205a3-217b6</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>205a3-217b6</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>205a3-217b6</p></loc>
+</bampo>					
+<bampo>19.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>217b6-229a1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>217b6-229a1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>217b6-229a1</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>217b6-229a1</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>217b6-229a1</p></loc>
+</bampo>					
+<chap>					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>236b1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>236b1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>236b1</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>236b1</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>236b1</p></loc>
+</chap>					
+<bampo>20.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>229a1-241a4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>229a1-241a4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>229a1-241a4</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>229a1-241a4</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>229a1-241a4</p></loc>
+</bampo>					
+<bampo>21.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>241a4-252a1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>241a4-252a1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>241a4-252a1</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>241a4-252a1</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>241a4-252a1</p></loc>
+</bampo>					
+<bampo>22.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>252a1-261b7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>252a1-261b7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>252a1-261b7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>252a1-261b7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>252a1-261b7</p></loc>
+</bampo>					
+<chap>					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>264b3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>264b3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>264b3</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>264b3</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>264b3</p></loc>
+</chap>					
+<bampo>23.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>261b7-273a3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>261b7-273a3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>261b7-273a3</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>261b7-273a3</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>261b7-273a3</p></loc>
+</bampo>					
+<bampo>24.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>273a3-281a2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>273a3-281a2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>273a3-281a2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>273a3-281a2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>273a3-281a2</p></loc>
+</bampo>					
+<bampo>25.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>281a2-289b3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>281a2-289b3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>281a2-289b3</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>281a2-289b3</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>281a2-289b3</p></loc>
+</bampo>					
+<bampo>26.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>289b3-299a6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>289b3-299a6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>289b3-299a6</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>289b3-299a6</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>289b3-299a6</p></loc>
+</bampo>					
+<bampo>27.					
+<loc><set>MW22084</set><vol>'dul ba, tha</vol><voln>10</voln><json>0895</json><psection>'dul ba</psection><p>299a6-310a7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, tha</vol><voln>10</voln><json>3CN20685</json><psection>'dul ba</psection><p>299a6-310a7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, tha</vol><voln>10</voln><json>1KG9136</json><psection>'dul ba</psection><p>299a6-310a7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, tha</vol><voln>10</voln><json>6357</json><psection>'dul ba</psection><p>299a6-310a7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, tha</vol><voln>10</voln><json>1ER960</json><psection>'dul ba</psection><p>299a6-310a7</p></loc>
+</bampo>					
+<bampo>28.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>1b1-13a4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>1b1-13a4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>1b1-13a4</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>1b1-13a4</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>1b1-13a4</p></loc>
+</bampo>					
+<bampo>29.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>13a4-24a6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>13a4-24a6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>13a4-24a6</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>13a4-24a6</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>13a4-24a6</p></loc>
+</bampo>					
+<bampo>30.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>24a6-37a2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>24a6-37a2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>24a6-37a2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>24a6-37a2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>24a6-37a2</p></loc>
+</bampo>					
+<bampo>31.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>37a2-50b2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>37a2-50b2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>37a2-50b2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>37a2-50b2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>37a2-50b2</p></loc>
+</bampo>					
+<bampo>32.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>50b2-60b7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>50b2-60b7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>50b2-60b7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>50b2-60b7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>50b2-60b7</p></loc>
+</bampo>					
+<bampo>33.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>60b7-70a7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>60b7-70a7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>60b7-70a7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>60b7-70a7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>60b7-70a7</p></loc>
+</bampo>					
+<bampo>34.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>70a7-87b7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>70a7-87b7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>70a7-87b7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>70a7-87b7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>70a7-87b7</p></loc>
+</bampo>					
+<bampo>35.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>88a1-99b2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>88a1-99b2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>88a1-99b2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>88a1-99b2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>88a1-99b2</p></loc>
+</bampo>					
+<bampo>36.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>99b2-112a7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>99b2-112a7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>99b2-112a7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>99b2-112a7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>99b2-112a7</p></loc>
+</bampo>					
+<bampo>37.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>112a7-122a4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>112a7-122a4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>112a7-122a4</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>112a7-122a4</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>112a7-122a4</p></loc>
+</bampo>					
+<bampo>38.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>122a4-134b1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>122a4-134b1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>122a4-134b1</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>122a4-134b1</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>122a4-134b1</p></loc>
+</bampo>					
+<bampo>39.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>134b1-144a1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>134b1-144a1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>134b1-144a1</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>134b1-144a1</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>134b1-144a1</p></loc>
+</bampo>					
+<chap>					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>144a1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>144a1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>144a1</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>144a1</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>144a1</p></loc>
+</chap>					
+<bampo>40.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>144a1-151a1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>144a1-151a1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>144a1-151a1</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>144a1-151a1</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>144a1-151a1</p></loc>
+</bampo>					
+<bampo>41.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>151a2-159a3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>151a2-159a3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>151a2-159a3</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>151a2-159a3</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>151a2-159a3</p></loc>
+</bampo>					
+<bampo>42.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>159a3-170a6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>159a3-170a6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>159a3-170a6</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>159a3-170a6</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>159a3-170a6</p></loc>
+</bampo>					
+<chap>					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>172b1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>172b1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>172b1</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>172b1</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>172b1</p></loc>
+</chap>					
+<bampo>43.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>170a6-182b3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>170a6-182b3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>170a6-182b3</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>170a6-182b3</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>170a6-182b3</p></loc>
+</bampo>					
+<bampo>44.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>182b3-192a6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>182b3-192a6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>182b3-192a6</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>182b3-192a6</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>182b3-192a6</p></loc>
+</bampo>					
+<bampo>45.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>192a6-201b7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>192a6-201b7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>192a6-201b7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>192a6-201b7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>192a6-201b7</p></loc>
+</bampo>					
+<bampo>46.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>202a1-209b4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>202a1-209b4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>202a1-209b4</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>202a1-209b4</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>202a1-209b4</p></loc>
+</bampo>					
+<bampo>47.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>209b4-218a7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>209b4-218a7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>209b4-218a7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>209b4-218a7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>209b4-218a7</p></loc>
+</bampo>					
+<bampo>48.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>218a7-227a6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>218a7-227a6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>218a7-227a6</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>218a7-227a6</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>218a7-227a6</p></loc>
+</bampo>					
+<bampo>49.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>227a6-237b6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>227a6-237b6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>227a6-237b6</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>227a6-237b6</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>227a6-237b6</p></loc>
+</bampo>					
+<bampo>50.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>237b6-247b2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>237b6-247b2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>237b6-247b2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>237b6-247b2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>237b6-247b2</p></loc>
+</bampo>					
+<bampo>51.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>247b2-258a2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>247b2-258a2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>247b2-258a2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>247b2-258a2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>247b2-258a2</p></loc>
+</bampo>					
+<bampo>52.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>258a2-268b3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>258a2-268b3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>258a2-268b3</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>258a2-268b3</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>258a2-268b3</p></loc>
+</bampo>					
+<bampo>53.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>268b3-276b7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>268b3-276b7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>268b3-276b7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>268b3-276b7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>268b3-276b7</p></loc>
+</bampo>					
+<bampo>54.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>276b7-285b5</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>276b7-285b5</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>276b7-285b5</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>276b7-285b5</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>276b7-285b5</p></loc>
+</bampo>					
+<bampo>55.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>285b5-294b6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>285b5-294b6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>285b5-294b6</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>285b5-294b6</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>285b5-294b6</p></loc>
+</bampo>					
+<bampo>56.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>294b6-304b5</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>294b6-304b5</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>294b6-304b5</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>294b6-304b5</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>294b6-304b5</p></loc>
+</bampo>					
+<bampo>57.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>304b6- 314b7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>304b6- 314b7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>304b6- 314b7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>304b6- 314b7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>304b6- 314b7</p></loc>
+</bampo>					
+<bampo>58.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>314b7-325b2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>314b7-325b2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>314b7-325b2</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>314b7-325b2</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>314b7-325b2</p></loc>
+</bampo>					
+<chap>					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>332a5</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>332a5</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>332a5</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>332a5</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>332a5</p></loc>
+</chap>					
+<bampo>59.					
+<loc><set>MW22084</set><vol>'dul ba, da</vol><voln>11</voln><json>0896</json><psection>'dul ba</psection><p>325b2-333a7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>'dul ba, da</vol><voln>11</voln><json>3CN20686</json><psection>'dul ba</psection><p>325b2-333a7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>'dul ba, da</vol><voln>11</voln><json>1KG9137</json><psection>'dul ba</psection><p>325b2-333a7</p></loc>		
+				<loc><set>MW30532</set><vol>'dul ba, da</vol><voln>11</voln><json>6358</json><psection>'dul ba</psection><p>325b2-333a7</p></loc>
+					<loc><set>MW1ER165</set><vol>'dul ba, da</vol><voln>11</voln><json>1ER961</json><psection>'dul ba</psection><p>325b2-333a7</p></loc>
+</bampo>					
+<coloph>'dul ba phran tshegs kyi gzhi rdzogs so// //rgya gar gyi mkhan po bid+yA ka ra pra b+ha dang / d+har+m+ma shrI pra b+ha dang / lots+tsha ba ban de dpal 'byor gyis bsgyur// //'dul ba lung phran tshegs kyi gzhi 'di sgyur ba'i dus su lots+tsha ba mang pos dum bu mang por bgos te so sor tha dad du bsgyur bas glegs bam du sdom pa'i dus su gnas tha dad du 'thor nas ma tshang bzhin du bsdebs pas/ lung phran tshegs phal che ba ma tshang bar bzhugs pa la/ slad kyis la stod 'ol rgod kyi gtsug lag khang du gnas brtan dar ma seng ges lung sde bzhi bzhengs pa'i tshe dge ba'i bshes gnyen 'dul ba 'dzin pa zhing mo che ba byang chub seng ges phyag len mdzad nas spyir dbus gtsang gi gtsug lag khang rnams na bzhugs pa dang / khyad par du bsam yas mchims phu nas dgas chung ba dang / dge slong tshul khrims yon tan gyis rnyed pa'i lung rnams dpe yon dang 'bad rtsol chen pos btsal te/ de dag la gtugs pas/ lung phran tshegs kha cig la mi bzhugs pa/ kha cig la bzhugs pa rnams kyis bskangs nas bsabs pa ni bam po sum bcu rtsa gsum pa'i dbu sman chen po'i gtam rgyud kyi skabs nas/ sman chen pos smras pa/ gal te de lta na skyugs shig dang / bden nam brdzun blta'o zhes smras pa dang zhes bya ba nas bam po sum cu rtsa bzhi pa'i dbu/ ji tsam na de grong khyer nas byung ba dang / bram ze mong rtul zhes bya bas gos kyi mtha' ma nas 'jus nas zhes bya ba'i bar du bam po gcig chad pa bskangs// //sdom ni/ nga yang sman gyis de bzhin no zhes bya ba'i 'og tu yig tshar gcig chad pa bskangs/ de nas bam po sum bcu rtsa bzhi pa'i smad ne tso spyod gsal gyi skabs rdzogs pa'i/ e ma'o 'di ltar khyod mkhas pa sha stag dang phrad pa ni bsod nams dang ldan no zhes smras so/ /zhes bya ba nas bam po bzhi bcu rtsa gsum pa'i stod// //spyi'i sdom ni/ dge slong ma'i bkur sti bri zhes bya ba'i bar du bam po sum bcu rtsa bzhi pa'i smad nas bzhi bcu rtsa gsum pa'i stod kyi bar bam po dgu chad pa bskangs/ sdom tshig de'i 'og tu sdom tshig yig tshar gcig chad pa bskangs/ de nas bam po bzhi bcu rtsa drug pa'i mjug /bram ze'i khye'u ma sdug gi gleng gzhi'i skabs kyi/ dge sbyong rnams kyi yon po'i spyad kyi log pa'i 'tsho ba de lta bu las slar log pa yin no zhes bya ba nas/ bam po bzhi bcu rtsa brgyad pa'i dbu/ de nas de'i tshe/ bram ze pad ma'i snying po khyim mchog gi sa mthon po zhig na shas che ba'i bram ze rgan rabs rnams dang lhan cig 'dus shing 'khod par gyur to zhes bya ba'i bar du bam po bzhi bcu rtsa bdun pa chad pa bskangs so/ /de nas bam po lnga bcu pa'i mjug /kun dga' bo la gdams pa'i skabs kyi/ kun dga' bo dge slong 'di lta bu ni bdag nyid gling dang / bdag nyid skyabs dang / chos kyi gling dang / chos kyi skyabs kyis gnas par bya'i/ gling gzhan dang / skyabs gzhan gyis ni ma yin no zhes bya ba nas bam po lnga bcu gnyis pa'i stod// //bar sdom ni/ tsa pa la dang tshe'i 'du byed mdzad ces bya ba'i bar du bam po gcig chad pa bskangs te/ spyir bsdoms na bam po bcu gnyis dang / sdom tshig yig tshar gnyis chad pa bskangs pa gang yin pa de nyid gangs can gyi rgyud kyi gnas brtan chen po sdom brtson mkhas pa rnams kyi gtsug gi nor bur gyur cing / 'dul ba dang / mdo sde dang / sde snod kyi ma mo 'dzin pa shAkya'i dge slong shes bya'i nam mkha' la mkhyen pa'i dkyil 'khor rgyas shing / snyan grags kyi 'od zer gyis/ phyogs kun tu khyab par gyur pa mchims thams cad mkhyen pas/ la stod 'ol rgod kyi gtsug lag khang nas dpe phyi gdan drangs nas bstan pa'i 'byung gnas dpal snar thang gi gtsug lag khang du lung sde bzhi tshang la dag par bzhengs shing / de nyid la dpe phyi byas shing / khyad par du'ang ma tshang ba kha bskangs pa'i phran tshegs de nyid la dpe phyi byas nas/ shAkya'i dge sbyong 'jam pa'i dbyangs kyis bzhengs pa'i bka' 'gyur dpe phyi la gdan drangs nas/ dpal ldan rgyal ba'i sde yis/ rgyal ba'i bstan pa phyogs dus kun du dar zhing rgyas par bya ba'i phyir/ thub pa chen po'i bka'/ lung gzhi dang / dge slong pha ma'i rnam 'byed rnam pa gnyis dang / gzhung bla ma rnams kyi ma tshang ba kha bskong bar byed pa'i lung phran tshegs 'di dag cing tshang bar dpal gung thang gi gtsug lag khang du bzhengs so/ /slad nas lung bzhengs pa rnams kyis kyang bam po'i grangs dbu nas rim pa bzhin du grangs 'di bzhin du bri bar bya'o// //["]</coloph>					
+<note></note>					
+<coltitle>'dul ba phran tshegs kyi gzhi</coltitle>					
+<translator>rgya gar gyi mkhan po bid+yA ka ra pra b+ha<rid>bdr:P8211</rid></translator>					
+<translator>d+har+m+ma shrI pra b+ha<rid>#</rid></translator>					
+<translator>lots+tsha ba ban de dpal 'byor<rid>bdr:P4258</rid></translator>					
+</item>
+
+<item>					
+<rkts>18</rkts>					
+<ref>D18</ref>					
+<loc><set>MW22084</set><vol>sher phyin, ka</vol><p>139b6-142a4</p><voln>34</voln><json>0919</json><psection>sher phyin</psection></loc>					
+	<loc><set>MW3CN20612</set><vol>sher phyin, ka</vol><p>139b6-142a4</p><voln>34</voln><json>3CN20689</json><psection>sher phyin</psection></loc>				
+			<loc><set>MW4CZ5369</set><vol>sher phyin, ka</vol><p>139b6-142a4</p><voln>34</voln><json>1KG9160</json><psection>sher phyin</psection></loc>		
+				<loc><set>MW30532</set><vol>sher phyin, ka</vol><p>139b6-142a4</p><voln>34</voln><json>6381</json><psection>sher phyin</psection></loc>
+					<loc><set>MW1ER165</set><vol>sher phyin, ka</vol><p>139b6-142a4</p><voln>34</voln><json>1ER984</json><psection>sher phyin</psection></loc>
+<tib>'phags pa bcom ldan 'das ma shes rab kyi pha rol tu phyin pa lnga bcu pa</tib>					
+<skttrans>Ar+ya b+ha ga ba tI pradz+nyA pA ra mi tA pany+tsA sha ti ka</skttrans>					
+<coloph>'phags pa bcom ldan 'das ma shes rab kyi pha rol tu phyin pa lnga bcu pa rdzogs so</coloph>					
+<note></note>					
+<coltitle>'phags pa bcom ldan 'das ma shes rab kyi pha rol tu phyin pa lnga bcu pa</coltitle>					
+</item>
+
+<item>					
+<rkts>23</rkts>					
+<ref>D23</ref>					
+<loc><set>MW22084</set><vol>sher phyin, ka</vol><p>147b3-147b7</p><voln>34</voln><json>0919</json><psection>sher phyin</psection></loc>					
+	<loc><set>MW3CN20612</set><vol>sher phyin, ka</vol><p>147b3-147b7</p><voln>34</voln><json>3CN20689</json><psection>sher phyin</psection></loc>				
+			<loc><set>MW4CZ5369</set><vol>sher phyin, ka</vol><p>147b3-147b7</p><voln>34</voln><json>1KG9160</json><psection>sher phyin</psection></loc>		
+				<loc><set>MW30532</set><vol>sher phyin, ka</vol><p>147b3-147b7</p><voln>34</voln><json>6381</json><psection>sher phyin</psection></loc>
+					<loc><set>MW1ER165</set><vol>sher phyin, ka</vol><p>147b3-147b7</p><voln>34</voln><json>1ER984</json><psection>sher phyin</psection></loc>
+<tib>de bzhin gshegs pa thams cad kyi yum shes rab kyi pha rol tu phyin ma yi ge gcig ma zhes bya ba</tib>					
+<skttrans>e ka ak+Sha rI mA tA nA ma sarba ta thA ga ta pradz+nyA pA ra mi tA</skttrans>					
+<coloph>de bzhin gshegs pa thams cad kyi yum shes rab kyi pha rol tu phyin ma yi ge gcig ma zhes bya ba rdzogs so</coloph>					
+<note></note>					
+<coltitle>de bzhin gshegs pa thams cad kyi yum shes rab kyi pha rol tu phyin ma yi ge gcig ma zhes bya ba</coltitle>					
+</item>
+
+<item>					
+<rkts>94</rkts>					
+<ref>D94</ref>					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>1b1-340a5</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>1b1-340a5</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>1b1-340a5</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>1b1-340a5</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>1b1-340a5</p></loc>
+<tib>'phags pa bskal pa bzang po pa zhes bya ba theg pa chen po'i mdo</tib>					
+<skttrans>Ar+ya b+ha dra kalpi ka nA ma ma hA yA na sU tra</skttrans>					
+<bampo>1.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>1b1-14a6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>1b1-14a6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>1b1-14a6</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>1b1-14a6</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>1b1-14a6</p></loc>
+</bampo>					
+<bampo>2.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>14a6-27a6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>14a6-27a6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>14a6-27a6</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>14a6-27a6</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>14a6-27a6</p></loc>
+</bampo>					
+<bampo>3.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>27a6-38a3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>27a6-38a3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>27a6-38a3</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>27a6-38a3</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>27a6-38a3</p></loc>
+</bampo>					
+<chap>byang chub sems dpa'i spyod pa la 'jug pa ston pa spyod pa yongs su dag par byed pa zhes bya ba'i le'u ste dang po					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>17a4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>17a4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>17a4</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>17a4</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>17a4</p></loc>
+</chap>					
+<bampo>4.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>38a3-49b4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>38a3-49b4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>38a3-49b4</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>38a3-49b4</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>38a3-49b4</p></loc>
+</bampo>					
+<bampo>5.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>49b4-60b4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>49b4-60b4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>49b4-60b4</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>49b4-60b4</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>49b4-60b4</p></loc>
+</bampo>					
+<bampo>6.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>60b4-72a5</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>60b4-72a5</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>60b4-72a5</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>60b4-72a5</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>60b4-72a5</p></loc>
+</bampo>					
+<bampo>7.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>72a5-84b7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>72a5-84b7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>72a5-84b7</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>72a5-84b7</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>72a5-84b7</p></loc>
+</bampo>					
+<bampo>8.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>84b7-96b1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>84b7-96b1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>84b7-96b1</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>84b7-96b1</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>84b7-96b1</p></loc>
+</bampo>					
+<bampo>9.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>96b1-110a3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>96b1-110a3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>96b1-110a3</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>96b1-110a3</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>96b1-110a3</p></loc>
+</bampo>					
+<bampo>10.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>110a3-123a4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>110a3-123a4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>110a3-123a4</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>110a3-123a4</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>110a3-123a4</p></loc>
+</bampo>					
+<bampo>11.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>123a4-137b1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>123a4-137b1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>123a4-137b1</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>123a4-137b1</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>123a4-137b1</p></loc>
+</bampo>					
+<bampo>12.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>137b1-151a5</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>137b1-151a5</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>137b1-151a5</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>137b1-151a5</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>137b1-151a5</p></loc>
+</bampo>					
+<bampo>13.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>151a5-165a3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>151a5-165a3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>151a5-165a3</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>151a5-165a3</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>151a5-165a3</p></loc>
+</bampo>					
+<bampo>14.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>165a2-179a1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>165a2-179a1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>165a2-179a1</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>165a2-179a1</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>165a2-179a1</p></loc>
+</bampo>					
+<bampo>15.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>179a1-191b3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>179a1-191b3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>179a1-191b3</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>179a1-191b3</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>179a1-191b3</p></loc>
+</bampo>					
+<bampo>16.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>191b4-204b4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>191b4-204b4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>191b4-204b4</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>191b4-204b4</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>191b4-204b4</p></loc>
+</bampo>					
+<bampo>17.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>204b5-218a6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>204b5-218a6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>204b5-218a6</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>204b5-218a6</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>204b5-218a6</p></loc>
+</bampo>					
+<bampo>18.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>218a6-230a4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>218a6-230a4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>218a6-230a4</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>218a6-230a4</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>218a6-230a4</p></loc>
+</bampo>					
+<bampo>19.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>230a4-243b1</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>230a4-243b1</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>230a4-243b1</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>230a4-243b1</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>230a4-243b1</p></loc>
+</bampo>					
+<bampo>20.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>243b1-256a6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>243b1-256a6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>243b1-256a6</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>243b1-256a6</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>243b1-256a6</p></loc>
+</bampo>					
+<bampo>21.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>256a6-268a2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>256a6-268a2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>256a6-268a2</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>256a6-268a2</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>256a6-268a2</p></loc>
+</bampo>					
+<bampo>22.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>268a2-282a2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>268a2-282a2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>268a2-282a2</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>268a2-282a2</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>268a2-282a2</p></loc>
+</bampo>					
+<bampo>23.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>282a2-296a2</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>282a2-296a2</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>282a2-296a2</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>282a2-296a2</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>282a2-296a2</p></loc>
+</bampo>					
+<bampo>24.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>296a2-310b4</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>296a2-310b4</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>296a2-310b4</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>296a2-310b4</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>296a2-310b4</p></loc>
+</bampo>					
+<bampo>25.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>310b4-325a6</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>310b4-325a6</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>310b4-325a6</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>310b4-325a6</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>310b4-325a6</p></loc>
+</bampo>					
+<bampo>26.					
+<loc><set>MW22084</set><vol>mdo sde, ka</vol><voln>45</voln><json>0930</json><psection>mdo sde</psection><p>325a6-340a3</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, ka</vol><voln>45</voln><json>3CN20644</json><psection>mdo sde</psection><p>325a6-340a3</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, ka</vol><voln>45</voln><json>1KG9171</json><psection>mdo sde</psection><p>325a6-340a3</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, ka</vol><voln>45</voln><json>6392</json><psection>mdo sde</psection><p>325a6-340a3</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, ka</vol><voln>45</voln><json>1ER995</json><psection>mdo sde</psection><p>325a6-340a3</p></loc>
+</bampo>					
+<coloph>'phags pa bskal pa bzang po pa zhes bya ba theg pa chen po'i mdo rdzogs s+ho// //rgya gar gyi mkhan po bid+yA ka ra sing ha dang / lots+tsha ba ban de dpal gyi dbyangs kyis bsgyur/ zhu chen gyi lots+tsha ba ban de dpal brtsegs kyis zhus te gtan la phab pa</coloph>					
+<note></note>					
+<coltitle>'phags pa bskal pa bzang po pa zhes bya ba theg pa chen po'i mdo</coltitle>					
+<translator>rgya gar gyi mkhan po bid+yA ka ra sing ha<rid>bdr:P8213</rid></translator>					
+<translator>lots+tsha ba ban de dpal gyi dbyangs<rid>bdr:P8260</rid></translator>					
+<revisor>zhu chen gyi lots+tsha ba ban de dpal brtsegs<rid>bdr:P8182</rid></revisor>					
+</item>
+
+<item>					
+<rkts>249</rkts>					
+<ref>D249</ref>					
+<loc><set>MW22084</set><vol>mdo sde, za</vol><p>59a5-59b7</p><voln>66</voln><json>0951</json><psection>mdo sde</psection></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, za</vol><p>59a5-59b7</p><voln>66</voln><json>3CN20665</json><psection>mdo sde</psection></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, za</vol><p>59a5-59b7</p><voln>66</voln><json>1KG9192</json><psection>mdo sde</psection></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, za</vol><p>59a5-59b7</p><voln>66</voln><json>6413</json><psection>mdo sde</psection></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, za</vol><p>59a5-59b7</p><voln>66</voln><json>1ER1016</json><psection>mdo sde</psection></loc>
+<tib>'phags pa chos bzhi bstan pa zhes bya ba theg pa chen po'i mdo</tib>					
+<skttrans>Ar+ya tsa tur d+harma nir de sha na nA ma ma hA yA na sU tra</skttrans>					
+<coloph>'phags pa chos bzhi bstan pa zhes bya ba theg pa chen po'i mdo rdzogs so// rgya gar gyi mkhan po su ren dra bo d+hi dang / zhu chen gyi lots+tsha ba ban de ye shes sdes bsgyur cing zhus te gtan la phab pa</coloph>					
+<note></note>					
+<coltitle>'phags pa chos bzhi bstan pa zhes bya ba theg pa chen po'i mdo</coltitle>					
+<translator>rgya gar gyi mkhan po su ren dra bo d+hi<rid>bdr:P8228</rid></translator>					
+<translator>zhu chen gyi lots+tsha ba ban de ye shes sde<rid>bdr:P8205</rid></translator>					
+</item>
+
+<item>					
+<rkts>250</rkts>					
+<ref>D250</ref>					
+<loc><set>MW22084</set><vol>mdo sde, za</vol><p>59b7-60a7</p><voln>66</voln><json>0951</json><psection>mdo sde</psection></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, za</vol><p>59b7-60a7</p><voln>66</voln><json>3CN20665</json><psection>mdo sde</psection></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, za</vol><p>59b7-60a7</p><voln>66</voln><json>1KG9192</json><psection>mdo sde</psection></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, za</vol><p>59b7-60a7</p><voln>66</voln><json>6413</json><psection>mdo sde</psection></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, za</vol><p>59b7-60a7</p><voln>66</voln><json>1ER1016</json><psection>mdo sde</psection></loc>
+<tib>chos bzhi pa'i mdo</tib>					
+<skttrans>tsa tur d+harma ka sU tra</skttrans>					
+<coloph>chos bzhi pa'i mdo rdzogs so</coloph>					
+<note></note>					
+</item>
+
+<item>					
+<rkts>261</rkts>					
+<ref>D261</ref>					
+<loc><set>MW22084</set><vol>mdo sde, za</vol><p>283b2-310a7</p><voln>66</voln><json>0951</json><psection>mdo sde</psection></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, za</vol><p>283b2-310a7</p><voln>66</voln><json>3CN20665</json><psection>mdo sde</psection></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, za</vol><p>283b2-310a7</p><voln>66</voln><json>1KG9192</json><psection>mdo sde</psection></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, za</vol><p>283b2-310a7</p><voln>66</voln><json>6413</json><psection>mdo sde</psection></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, za</vol><p>283b2-310a7</p><voln>66</voln><json>1ER1016</json><psection>mdo sde</psection></loc>
+<tib>'phags pa thabs mkhas pa zhes bya ba theg pa chen po'i mdo</tib>					
+<skttrans>Ar+ya u pA ya kau sha l+ya nA ma ma hA yA na sU tra</skttrans>					
+<bampo>1.					
+<loc><set>MW22084</set><vol>mdo sde, za</vol><voln>66</voln><json>0951</json><psection>mdo sde</psection><p>283b2-297b7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, za</vol><voln>66</voln><json>3CN20665</json><psection>mdo sde</psection><p>283b2-297b7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, za</vol><voln>66</voln><json>1KG9192</json><psection>mdo sde</psection><p>283b2-297b7</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, za</vol><voln>66</voln><json>6413</json><psection>mdo sde</psection><p>283b2-297b7</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, za</vol><voln>66</voln><json>1ER1016</json><psection>mdo sde</psection><p>283b2-297b7</p></loc>
+</bampo>					
+<bampo>2.					
+<loc><set>MW22084</set><vol>mdo sde, za</vol><voln>66</voln><json>0951</json><psection>mdo sde</psection><p>298a1-310a7</p></loc>					
+	<loc><set>MW3CN20612</set><vol>mdo sde, za</vol><voln>66</voln><json>3CN20665</json><psection>mdo sde</psection><p>298a1-310a7</p></loc>				
+			<loc><set>MW4CZ5369</set><vol>mdo sde, za</vol><voln>66</voln><json>1KG9192</json><psection>mdo sde</psection><p>298a1-310a7</p></loc>		
+				<loc><set>MW30532</set><vol>mdo sde, za</vol><voln>66</voln><json>6413</json><psection>mdo sde</psection><p>298a1-310a7</p></loc>	
+					<loc><set>MW1ER165</set><vol>mdo sde, za</vol><voln>66</voln><json>1ER1016</json><psection>mdo sde</psection><p>298a1-310a7</p></loc>
+</bampo>					
+<coloph>thabs mkhas pa zhes bya ba theg pa chen po'i mdo rdzogs so</coloph>					
+<note></note>					
+<coltitle>'phags pa thabs mkhas pa zhes bya ba theg pa chen po'i mdo</coltitle>					
+</item>
+</outline>

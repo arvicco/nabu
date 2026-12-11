@@ -23,6 +23,8 @@ module Nabu
       #   schema: 1
       #   reference: {commit: "<git HEAD sha>", as_of: "YYYY-MM-DD"}
       #   whole: true | false              # an export's record only: --whole or not
+      #   scope: "<scope>"                 # a scoped export's record only: the scope
+      #                                    # of the export that last wrote it
       #   census: {documents: N, passages: N, language_codes: N, live_sources: N}
       #   capability_homes: {absent: ["<layer>", ...]}   # the reference's own gaps
       #   db: {bytes: N}                   # an export's record only: the
@@ -31,6 +33,8 @@ module Nabu
       #     <slug>:
       #       transport: carried | resynced
       #       kind: module                 # only on a module row
+      #       tree: false                  # only on a module row whose tree
+      #                                    # the reference itself lacks
       #       documents: N
       #       passages: N
       #       held: N                      # only on a crawl source's row
@@ -45,8 +49,8 @@ module Nabu
       #   trees:
       #     - {path: "local", bytes: N, files: N, sha256: "<hex>"}
       #
-      # The format is frozen at schema 1; kind, held, pins, whole, db and
-      # grants are optional keys a schema-1 reader that predates them
+      # The format is frozen at schema 1; kind, tree, held, pins, whole,
+      # scope, db and grants are optional keys a schema-1 reader that predates them
       # simply ignores. The parsed YAML
       # hash IS the interface: consumers read it with Manifest.load (a plain
       # YAML.safe_load_file) and index the string keys above — there is no
@@ -110,12 +114,15 @@ module Nabu
         # family (a receiving box with no database sizes its rebuild by
         # it). grants: slug → {"grant" => its grants.yml row, "provenance"
         # => its grants-provenance.yml row} for the carried sources fetched
-        # under a recorded grant (a receive records them there).
+        # under a recorded grant (a receive records them there). scope: a
+        # scoped export's scope text (how a receiving box finds the export
+        # of the scope it asks for on its mounted drives).
         def initialize(registry:, catalog:, root:, canonical_dir:, commit:, as_of:, entry_paths: nil, entries: nil,
                        trees: true, absent_layers: [], digest_root: nil, held_count: nil, pins: nil,
                        digest_scope: nil, previous_trees: [], digests: {}, positions: nil, progress: nil,
-                       whole: nil, db_bytes: nil, grants: nil)
+                       whole: nil, db_bytes: nil, grants: nil, scope: nil)
           @whole = whole
+          @scope = scope
           @db_bytes = db_bytes
           @grants = grants
           @positions = positions
@@ -141,6 +148,7 @@ module Nabu
         def build
           record = { "schema" => SCHEMA, "reference" => { "commit" => @commit, "as_of" => @as_of } }
           record["whole"] = @whole unless @whole.nil?
+          record["scope"] = @scope if @scope
           record["census"] = census
           # The reference's own gaps, so the receiving verify can tell a
           # shared gap (parity) from one the reconstruction introduced.
@@ -157,6 +165,7 @@ module Nabu
           lines = ["schema: #{manifest['schema']}",
                    "reference: #{flow(manifest['reference'])}"]
           lines << "whole: #{manifest['whole']}" if manifest.key?("whole")
+          lines << "scope: #{JSON.generate(manifest['scope'])}" if manifest.key?("scope")
           lines << "census: #{flow(manifest['census'])}"
           absent = manifest.dig("capability_homes", "absent")
           lines << "capability_homes: {absent: [#{Array(absent).map { |layer| JSON.generate(layer) }.join(', ')}]}"
@@ -167,6 +176,7 @@ module Nabu
             lines << "  #{key(slug)}:"
             lines << "    transport: #{row['transport']}"
             lines << "    kind: #{row['kind']}" if row.key?("kind")
+            lines << "    tree: #{row['tree']}" if row.key?("tree")
             lines << "    documents: #{scalar(row['documents'])}"
             lines << "    passages: #{scalar(row['passages'])}"
             lines << "    held: #{scalar(row['held'])}" if row.key?("held")
@@ -387,6 +397,11 @@ module Nabu
             "live_sources" => live_slugs.size }
         end
 
+        def module_tree_held?(slug)
+          tree = File.join(@canonical_dir, slug)
+          Dir.exist?(tree) && !Dir.empty?(tree)
+        end
+
         def source_row(slug)
           id = source_ids[slug]
           counts = if id.nil? then { live_documents: 0, live_passages: 0 }
@@ -394,7 +409,13 @@ module Nabu
                    else { live_documents: nil, live_passages: nil }
                    end
           row = { "transport" => carried?(slug) ? "carried" : "resynced" }
-          row["kind"] = "module" if @registry[slug]&.feature_module?
+          if @registry[slug]&.feature_module?
+            row["kind"] = "module"
+            # A module is held as its tree: say so when the reference
+            # itself has none (a receiver then reads its absence as
+            # faithful, never a miss).
+            row["tree"] = false unless module_tree_held?(slug)
+          end
           row["documents"] = counts[:live_documents]
           row["passages"] = counts[:live_passages]
           held = @held_count.call(slug)

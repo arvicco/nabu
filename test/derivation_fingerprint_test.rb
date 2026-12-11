@@ -273,7 +273,7 @@ class DerivationFingerprintTest < Minitest::Test
   # declared config-data input or a fetch-vendored file (parse reads the
   # canonical copy). A new parse-time config file must join the map.
   def test_every_adapter_config_literal_is_covered
-    vendored = %w[config/etruscan_loans.yml config/sabellic_loans.yml]
+    vendored = %w[config/etruscan_loans.yml config/sabellic_loans.yml config/comma/selection.yml]
     declared = Nabu::DerivationFingerprint::CONFIG_DATA_READERS.values.flatten
     found = Dir[adapter_path("*.rb")].flat_map do |file|
       code = File.read(file).lines.grep_v(/\A\s*#/).join

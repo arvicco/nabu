@@ -1,0 +1,28 @@
+theot:   # 02-sources row 499
+  adapter: Nabu::Adapters::Theot
+  adopted: "2026-12-11"
+  # ethiopic + biblical: the Gǝʿǝz Old Testament as its manuscripts carry
+  # it — the biblical desk's Ethiopic witnesses beside betamasaheft-works'
+  # edited texts.
+  axes: [ethiopic, biblical]
+  wired: true
+  sync_policy: manual   # a working repository (drafts revised in place); re-sync on demand
+  # THEOT — the Textual History of the Ethiopic Old Testament
+  # (theotweb.github.io/theot): book-by-book transcriptions of the Gǝʿǝz
+  # Old Testament in a sample of 14th–20th-century manuscripts (EMML, EMIP,
+  # Gunda Gunde, BnF d'Abbadie, Bodleian, Vatican Cerulli, UNESCO, IES …)
+  # and a few printed texts, published as draft Word files in the project
+  # website's GitHub repository (github.com/theotweb/theot). Sparse
+  # GitFetch of docs/reports/**: the .docx transcriptions (178 at the
+  # 2026-12-11 census), the 6 legacy-format files (.doc/.rtf, censused and
+  # skipped) and the book pages (manuscript dates); the PDF variant reports
+  # and the photographs never transfer. Document = one manuscript's text
+  # of one book (urn:nabu:theot:<book>:<siglum>), passage = verse
+  # (<ch>.<v>) in the versified files, else one column or paragraph
+  # (b<k>, annotated folio/column/page). Expect 170 documents + 14 skipped
+  # by rule (7 byte-identical Obadiah copies under exo/, 1 superseded Nahum
+  # draft, 6 legacy-format files). LICENCE: none stated upstream; the
+  # manuscripts are public domain, the transcriptions THEOT's work — held
+  # privately, credited, never republished → research_private on the
+  # ociana/corpus-gysseling non-grant precedent (no grant gate). Fixtures
+  # under the gitignored local/fixtures/theot/.

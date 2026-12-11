@@ -132,6 +132,9 @@ module Nabu
     # the canonical dir without re-loading config).
     attr_reader :config
 
+    # A sync's inline index step failed twice (#inline_reindex!).
+    class IndexStepFailed < Nabu::Error; end
+
     def initialize(config:, registry:, db:, ledger:)
       @config = config
       @registry = registry
@@ -463,7 +466,7 @@ module Nabu
             # The heal path: a pending (crashed) or behind (never-started)
             # slice under a no-op load — the load's empty delta covers none
             # of the missing work, so the full slice rewrite runs (delta nil).
-            reindex!(entry, adapter, progress)
+            inline_reindex!(entry, adapter, progress)
           else
             progress&.stage("index slice: #{entry.slug} skipped — no passage content changed")
             refresh_alignment_registry(entry, progress)
@@ -473,7 +476,8 @@ module Nabu
           # A lane-bearing sync keeps the whole slice (reindex_delta): the
           # state its lane moved is invisible to the content shas the
           # sidecar diff reads, so it is no grain for it either.
-          reindex!(entry, adapter, progress, delta: reindex_delta(load_report, lane_report), diff: lane_report.nil?)
+          inline_reindex!(entry, adapter, progress, delta: reindex_delta(load_report, lane_report),
+                                                    diff: lane_report.nil?)
         end
       # The per-source lane refreshes open no stage (each is seconds);
       # --verbose still explains them as one step (Ops::StageGuide).
@@ -908,6 +912,29 @@ module Nabu
       progress&.stage("alignment refs: #{entry.slug} — registry changed, rebuilt (#{rows} refs)") if rows
     ensure
       fulltext&.disconnect
+    end
+
+    # The sync's inline index step heals itself ONCE (the dead-index-step
+    # rule — Ops::LongRuns::LoadRun's heal note): a step that raises
+    # (an engine error, a Nabu::Error) is announced as a heal and re-run
+    # over the slice it left — pending once its destructive writes began,
+    # so the retry is the exact heal; the load's delta is not reused (it
+    # no longer describes what the index lacks). A second failure ends
+    # the sync failed, its message naming the one command that heals,
+    # with no flags. A process KILLED by the index watcher cannot retry
+    # in-process; the watcher's hygiene line names the same command, and
+    # a detached load (LoadRun) runs it itself.
+    def inline_reindex!(entry, adapter, progress, delta: nil, diff: true)
+      reindex!(entry, adapter, progress, delta: delta, diff: diff)
+    rescue Nabu::Error, Sequel::Error => e
+      progress&.stage("index heal: #{entry.slug} — the index step failed (#{e.message.lines.first&.chomp}); " \
+                      "retrying it once as a heal over the slice it left")
+      begin
+        reindex!(entry, adapter, progress, diff: diff)
+      rescue Nabu::Error, Sequel::Error => again
+        raise IndexStepFailed, "#{again.message.lines.first&.chomp} — the index step failed again after one " \
+                               "heal retry; heal with: #{IndexWatcher.heal_command(entry.slug)}"
+      end
     end
 
     # Incrementally refresh THIS source's slice of the fulltext index from

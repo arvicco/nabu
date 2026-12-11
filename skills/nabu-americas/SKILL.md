@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: americas
   origin: generated
-  sources: "guaman-poma ticha ud"
+  sources: "guaman-poma kaufman-pmed ticha ud"
 ---
 
 # The Americanist — the `americas` desk
@@ -24,6 +24,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | Source | Upstream | License class |
 | --- | --- | --- |
 | `guaman-poma` | Guaman Poma, Nueva corónica y buen gobierno (Royal Danish Library digital edition) | open |
+| `kaufman-pmed` | A Preliminary Mayan Etymological Dictionary (Kaufman with Justeson 2003; lexibank/kaufmanpmed CLDF) | attribution |
 | `ticha` | Ticha — colonial Valley Zapotec texts in TEI (Haverford College) | attribution |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 <!-- nabu:skill-sources:end -->

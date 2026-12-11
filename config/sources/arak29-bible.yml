@@ -1,0 +1,24 @@
+arak29-bible:   # 02-sources row 490
+  adapter: Nabu::Adapters::Arak29Bible
+  adopted: "2026-12-11"
+  # biblical: the whole Classical Armenian Bible, Old and New Testament with
+  # the deuterocanon — the Armenian column beside the Greek, Latin, Syriac,
+  # Coptic and Slavonic witnesses. No Caucasus/Armenian desk exists yet.
+  axes: [biblical]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual   # a finished edition; a re-sync asks only for pages not yet held
+  index_policy: inline   # inline because: the whole Bible is ~35k verse passages, far under the in-place row budget
+  # The Classical Armenian Bible of the Arak29 Charitable Foundation's site
+  # (arak29.org/bible/book/): the 1895 Constantinople print, one HTML page
+  # per chapter (1,335 pages for 75 books at the 2026-12-11 census) with
+  # every word linked to its dictionary form, tag and English gloss, plus
+  # one note page per book (the print's notes behind the chapter markers).
+  # Document = book (urn:nabu:arak29-bible:<osis>), passage = verse
+  # (…:<chapter>.<verse>), tokens carry the lemmas. The KJV column's text,
+  # the unanchored variant-reading pages, the one-note popups and the word
+  # concordance pages are not taken. Paced at one request in five seconds
+  # (robots.txt names no delay), 360 pages a sync, resumable via
+  # .arak29-bible-crawl.json: four syncs take the 1,410-page census.
+  # Language xcl on every passage. No public licence stated (footer
+  # "Copyright (C) 2023"); the 1895 print is public domain — admitted with
+  # credit, class nc.

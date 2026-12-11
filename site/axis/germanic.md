@@ -26,14 +26,14 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 65 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 66 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 10 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 11 December 2026)</span> |
 |---|---|---|---|---|
 | `adl` | texts | open | wired · manual | 161 docs / 520,701 passages |
 | `aspr` | texts | attribution | wired · manual | 349 docs / 30,550 passages |
 | `blbooks` | texts | open | wired · manual | 2,497 docs / 230,206 passages |
-| `bokselskap` | texts | research_private | not yet wired | nothing held yet |
+| `bokselskap` | texts | research_private | not yet wired | 47 docs / 50,687 passages |
 | `bosworth-toller` | dictionary | attribution | wired · manual | 62,815 entries |
 | `cleasby-vigfusson` | dictionary | attribution | wired · manual | 35,207 entries |
 | `cme` | texts | open | wired · manual | 297 docs / 1,355,279 passages |
@@ -65,6 +65,7 @@ A source wears every desk it serves — these 65 answer this desk. Holdings are 
 | `menotec` | texts | nc | wired · manual | 7 docs / 20,308 passages |
 | `nb-no` | texts | open | wired · manual | 9 docs / 3,940 passages |
 | `nysvenska` | texts | attribution | wired · manual | 59 docs / 222,049 passages |
+| `oic-htr` | texts | attribution | wired · frozen | 373 docs / 25,792 passages |
 | `pceec2` | treebank | nc | wired · manual | 4,969 docs / 105,382 passages |
 | `pcmep` | treebank | research_private | wired · manual | 57 docs / 21,693 passages |
 | `perseus-anglit` | texts | attribution | wired · manual | 2 docs / 86 passages |
@@ -98,9 +99,9 @@ A source wears every desk it serves — these 65 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 10 December 2026)</span>: `en` 605,203 · `ita` 168,454 · `lat` 155,968 · `enm` 118,682 · `non` 97,017 · `ang` 71,257 · `fra` 65,816 · `sv` 57,059 · `spa` 29,090 · `got` 23,059 … and 57 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 11 December 2026)</span>: `en` 605,203 · `ita` 168,454 · `lat` 155,968 · `enm` 118,682 · `non` 97,390 · `ang` 71,257 · `fra` 65,816 · `sv` 57,059 · `spa` 29,090 · `got` 23,059 … and 57 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 10 December 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `cop` 3 … and 19 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 11 December 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `cop` 3 … and 19 more (`nabu axis germanic` lists all).
 
 ## The desk's instruments
 

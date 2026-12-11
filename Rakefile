@@ -1743,9 +1743,10 @@ namespace :trickle do
     require "nabu/ops/run_roster"
 
     config = Nabu::Config.load
+    index = Nabu::Ops::RunRoster.index_reader(fulltext_path: config.fulltext_path, catalog_path: config.catalog_path)
     roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
                                       canonical_dir: config.canonical_dir, local_dir: config.local_dir,
-                                      ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path))
+                                      ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path), index_state: index)
     print Nabu::Ops::RunRoster.render(roster.rows)
   end
 end

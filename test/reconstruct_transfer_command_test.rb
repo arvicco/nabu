@@ -42,7 +42,13 @@ class ReconstructTransferCommandTest < Minitest::Test
     @tmp = Dir.mktmpdir("nabu-transfer-cli")
     @box_a = File.join(@tmp, "box-a")
     @box_b = File.join(@tmp, "box-b")
-    @drive = File.join(@tmp, "drive")
+    # The transport drive, as a mounted volume under a scratch volumes
+    # directory (Discovery's environment seam stands in for /Volumes).
+    @vol = File.join(@tmp, "vol")
+    @drive = File.join(@vol, "Drive", "nabu-move")
+    FileUtils.mkdir_p(@vol)
+    @volumes_env = ENV.fetch(Nabu::Ops::Reconstruction::Discovery::ENV_VAR, nil)
+    ENV[Nabu::Ops::Reconstruction::Discovery::ENV_VAR] = @vol
     sources = File.join(@tmp, "config", "sources.yml")
     FileUtils.mkdir_p(File.dirname(sources))
     File.write(sources, "rail:\n  adapter: #{TransferCommandCrawlAdapter.name}\n  wired: true\n")
@@ -57,6 +63,7 @@ class ReconstructTransferCommandTest < Minitest::Test
   end
 
   def teardown
+    ENV[Nabu::Ops::Reconstruction::Discovery::ENV_VAR] = @volumes_env
     FileUtils.remove_entry(@tmp)
   end
 
@@ -188,7 +195,9 @@ class ReconstructTransferCommandTest < Minitest::Test
     assert_match(%r{^  copy 0/\d+ }, err, "the copy opens its line")
     assert_match(/^  copy: \d+ path\(s\), .* in /, err, "and closes it with a summary")
     assert_match(/^  digest: \d+ path\(s\), .* in /, err)
-    assert_includes out, "on the receiving box, in a fresh clone's checkout: `bin/nabu reconstruct receive DEST`"
+    assert_includes out, "on the receiving box, in a fresh clone's checkout, with this drive plugged in: " \
+                         "`bin/nabu reconstruct receive` — it finds the export on the mounted drive (here: #{@drive})"
+    refute_match(/\bDEST\b/, out, "the closing lines name the real folder, never the placeholder")
     refute_includes out, "rsync -a DEST/", "the whole library is received by one command"
     assert_path_exists File.join(tree(@drive), "a.xml")
   end
@@ -212,7 +221,7 @@ class ReconstructTransferCommandTest < Minitest::Test
 
     assert_equal 1, status
     assert_includes err, "reconstruct check: no record at #{missing}"
-    assert_includes err, "restore the copy first"
+    assert_includes err, "on the mounted drives: no export"
     refute_includes err, "Errno"
   end
 
@@ -224,6 +233,165 @@ class ReconstructTransferCommandTest < Minitest::Test
 
     assert_equal 1, status
     assert_includes err, "reconstruct check: #{path} is not a transfer record"
+  end
+
+  # --- no path from the operator: the export is found on the mounted drives --
+
+  # The operator's failed first receive (2026-12-10): a runbook's shell
+  # placeholder in single quotes reached the tool as a literal "$D", and
+  # the tool answered with a bare "no record" line.
+  def test_receive_with_no_argument_finds_the_export_on_the_mounted_drive
+    whole_library_on_box_a
+    export_whole
+    out, err, status = on_box(@box_a) { run_cli(["reconstruct", "receive", "--root", @box_b]) }
+
+    assert_nil status, err
+    first = out.lines.first.chomp
+    assert_match(/\Areconstruct receive: the export on the mounted drive: #{Regexp.escape(@drive)} — \d{4}-\d\d-\d\d, /,
+                 first)
+    assert first.end_with?(", the whole library"), first
+    assert_path_exists File.join(tree(@box_b), "a.xml")
+    assert_path_exists File.join(@box_b, "reconstruction-manifest.yml")
+  end
+
+  def test_receive_with_no_argument_lists_several_exports_and_stops
+    whole_library_on_box_a
+    export_whole
+    other = File.join(@vol, "Spare", "nabu-old")
+    FileUtils.mkdir_p(File.dirname(other))
+    FileUtils.cp_r(@drive, other)
+    out, err, status = on_box(@box_a) { run_cli(["reconstruct", "receive", "--root", @box_b]) }
+
+    assert_equal 1, status
+    assert_empty out
+    assert_match(/\Areconstruct receive: 2 exports are on the mounted drives — name the one to take:/, err)
+    [@drive, other].each do |dest|
+      assert_match(/^    #{Regexp.escape(dest)} — \d{4}-\d\d-\d\d, .*, the whole library$/, err)
+    end
+    assert_includes err, "e.g. bin/nabu reconstruct receive #{@drive}"
+    refute_path_exists tree(@box_b), "nothing copied"
+  end
+
+  def test_receive_with_no_argument_and_no_export_names_the_volumes_looked_at
+    FileUtils.mkdir_p(File.join(@vol, "Drive"))
+    out, err, status = on_box(@box_a) { run_cli(["reconstruct", "receive", "--root", @box_b]) }
+
+    assert_equal 1, status
+    assert_empty out
+    assert_includes err, "reconstruct receive: no export is on a mounted drive — looked on #{File.join(@vol, 'Drive')}"
+  end
+
+  def test_an_unexpanded_shell_placeholder_is_named_and_the_drives_listed
+    whole_library_on_box_a
+    export_whole
+    out, err, status = on_box(@box_a) { run_cli(["reconstruct", "receive", "$D", "--root", @box_b]) }
+
+    assert_equal 1, status
+    assert_empty out
+    lines = err.lines.map(&:chomp)
+    assert_match(/\Areconstruct receive: "\$D" was not expanded by the shell \(single quotes keep a \$ as typed\)/,
+                 lines[0])
+    refute_includes err, "no record at"
+    assert_equal "  on the mounted drives:", lines[1]
+    assert_match(/^    #{Regexp.escape(@drive)} — /, lines[2])
+    refute_path_exists tree(@box_b)
+  end
+
+  def test_a_folder_that_does_not_exist_is_named_and_the_drives_listed
+    gone = File.join(@tmp, "no-such-folder")
+    _out, err, status = on_box(@box_a) { run_cli(["reconstruct", "receive", gone, "--root", @box_b]) }
+
+    assert_equal 1, status
+    assert_match(/\Areconstruct receive: there is no folder #{Regexp.escape(gone)}\n/, err)
+    assert_includes err, "  on the mounted drives: no export — "
+  end
+
+  def test_a_scoped_receive_finds_only_an_export_of_its_scope
+    crawl_on_box_a
+    whole = File.join(@vol, "Other", "whole")
+    on_box(@box_a) { run_cli(["reconstruct", "backupset", "--whole", "--export", whole]) }
+    export
+    out, err, status = on_box(@box_a) { run_cli(["reconstruct", "receive", "--scope", "rail", "--root", @box_b]) }
+
+    assert_nil status, err
+    assert_match(/\Areconstruct receive: the export on the mounted drive: #{Regexp.escape(@drive)} — .*, scoped: rail$/,
+                 out.lines.first.chomp)
+    assert_path_exists File.join(tree(@box_b), "a.xml")
+  end
+
+  def test_check_with_no_argument_checks_the_drives_copy_it_finds
+    crawl_on_box_a
+    export
+    out, err, status = on_box(@box_a) { run_cli(["reconstruct", "check", "--scope", "rail"]) }
+
+    assert_nil status, err
+    assert_match(/\Areconstruct check: the export on the mounted drive: #{Regexp.escape(@drive)} — /, out)
+    assert_includes out, "checking the drive's copy against its record"
+    assert_includes out, "ok         canonical/rail"
+  end
+
+  def test_check_of_an_unexpanded_placeholder_is_named_and_the_drives_listed
+    _out, err, status = on_box(@box_a) { run_cli(["reconstruct", "check", "$D/reconstruction-manifest.yml"]) }
+
+    assert_equal 1, status
+    assert_match(%r{\Areconstruct check: "\$D/reconstruction-manifest.yml" was not expanded by the shell},
+                 err)
+    assert_includes err, "on the mounted drives: no export"
+  end
+
+  # Ctrl-C on a receive: a re-run continues (rsync, the record re-checked),
+  # so the line says so — not the generic "starts fresh".
+  def test_an_interrupted_receive_says_a_re_run_continues
+    whole_library_on_box_a
+    export_whole
+    original = Nabu::Ops::Reconstruction::Receive.instance_method(:copy!)
+    Nabu::Ops::Reconstruction::Receive.send(:define_method, :copy!) { |_items| raise Interrupt }
+    _out, err, status = on_box(@box_a) { run_cli(["reconstruct", "receive", "--root", @box_b]) }
+
+    assert_equal 130, status
+    assert_includes err, "interrupted — run the same command again: it checks the drive again and continues " \
+                         "the copy; what already arrived is not copied twice"
+    refute_includes err, "starts fresh"
+  ensure
+    Nabu::Ops::Reconstruction::Receive.send(:define_method, :copy!, original)
+  end
+
+  # Ctrl-C on an export: a re-run to the same folder resumes (rsync -a
+  # --delete per entry), so the line says so. A plain card keeps the
+  # generic line.
+  def test_an_interrupted_export_says_a_re_run_continues
+    crawl_on_box_a
+    original = Nabu::Ops::Reconstruction::Transfer.instance_method(:run!)
+    Nabu::Ops::Reconstruction::Transfer.send(:define_method, :run!) { raise Interrupt }
+    _out, err, status = on_box(@box_a) { run_cli(["reconstruct", "backupset", "--whole", "--export", @drive]) }
+
+    assert_equal 130, status
+    assert_includes err, "interrupted — run the same command again: the copy continues where it stopped; " \
+                         "what already arrived is not copied twice"
+    refute_includes err, "starts fresh"
+    assert_includes Nabu::CLI.interrupted_line(%w[reconstruct backupset --whole]), "starts fresh"
+    assert_includes Nabu::CLI.interrupted_line(%w[reconstruct backupset --export=/x]), "the copy continues"
+  ensure
+    Nabu::Ops::Reconstruction::Transfer.send(:define_method, :run!, original)
+  end
+
+  # A hard kill mid-copy can leave rsync's temp file (".NAME.XXXXXX")
+  # beside the file it was writing; the re-run sweeps it before the
+  # after-copy check, which would otherwise read the tree as mismatched.
+  def test_a_re_run_receive_sweeps_rsync_temp_files_a_killed_copy_left
+    whole_library_on_box_a
+    export_whole
+    receive_whole
+    FileUtils.rm(File.join(tree(@box_b), "a.xml"))
+    File.write(File.join(tree(@box_b), ".a.xml.mqZLKK9c3a"), "<a")
+    File.write(File.join(@box_b, "db", ".vectors.sqlite3.Xy12Ab"), "vec")
+
+    out, err, status = receive_whole
+    assert_nil status, err
+    refute_path_exists File.join(tree(@box_b), ".a.xml.mqZLKK9c3a")
+    refute_path_exists File.join(@box_b, "db", ".vectors.sqlite3.Xy12Ab")
+    assert_includes out, "removed 2 leftover temp file(s) of an interrupted copy"
+    assert_path_exists File.join(tree(@box_b), "a.xml")
   end
 
   # --- the export wiring ----------------------------------------------------
@@ -242,7 +410,10 @@ class ReconstructTransferCommandTest < Minitest::Test
     assert_equal ["carried", nil], [approval.runs.first.ending, approval.runs.first.pid]
     refute_path_exists File.join(@drive, "local", "trickle"), "no pid file, no seen mark"
     assert_equal({ "held" => 2, "settled" => 2 }, record["crawls"]["rail"].slice("held", "settled"))
-    assert_match(%r{on the receiving box, in its checkout: `bin/nabu reconstruct receive DEST --scope rail`}, out)
+    assert_includes out, "on the receiving box, in its checkout, with this drive plugged in: " \
+                         "`bin/nabu reconstruct receive --scope rail` — it finds the export on the mounted drive " \
+                         "(here: #{@drive})"
+    assert_equal "rail", record["scope"], "the record names the scope its export took"
   end
 
   # --- the receive ----------------------------------------------------------
@@ -270,6 +441,8 @@ class ReconstructTransferCommandTest < Minitest::Test
     assert_includes File.read(File.join(@box_b, "local", "config", "profile.yml")), "rail"
     assert_match(%r{^  bin/nabu runs start load rail$}, out)
     assert_match(%r{^  bin/nabu runs start crawl rail$}, out)
+    verify = "bin/nabu reconstruct verify --against #{@drive}/reconstruction-manifest.yml --scope rail --strict"
+    assert_match(/^  after the load: #{Regexp.escape(verify)}$/, out, "the verify names the drive's real record")
     assert_equal 2, Dir.glob(File.join(tree(@box_b), "*.xml")).size, "nothing was started"
   end
 

@@ -661,6 +661,11 @@ sources:
       authors: author         # 17
       authors_contested: author_contested
       translators_tib: translator  # 664, 202 names
+  rkts-kanjur:                # rKTs's colophon persons (fixture census; J.xml: 326 translator and
+    fields:                   # 42 revisor elements, H.xml: 14 translator) — names verbatim in EWTS
+      translators: translator
+      revisors: reviser
+      section: section        # the catalogue's canon section ('dul ba, sher phyin, mdo sde, rgyud …)
   e84000:                     # the published English translations' source-text persons
     fields:
       authors: author         # the role-less original author (6 publications)

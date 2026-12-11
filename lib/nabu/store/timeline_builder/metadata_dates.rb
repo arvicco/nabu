@@ -99,6 +99,8 @@ module Nabu
           #                                    are medieval; the imprint rides "imprint" — no place)
           "aozora" => :structured, # the index's 初出 first publication (class composition),
           #                          else the 底本 first-edition year (class edition)
+          "arak29-bible" => :structured, # the edition year the index heading states (1895, class
+          #                                edition); the imprint place rides raw as pub_place
           "archiv-slav-phil" => :structured, # each volume's title-page year
           "armepic" => :structured, # each inscription's origDate (when-custom one-year envelope,
           #                           or the notBefore/notAfter-custom century); place = the
@@ -109,6 +111,9 @@ module Nabu
           #                                   (radiocarbon / burial terminus; an edition inherits its
           #                                   manuscript's); place = the excavated findspot when provenanced
           "bdcamoes" => :structured,
+          "belgu" => :structured, # the find header's Date (centuries, CE years, a closing year
+          #                         span; prose raw only); place = the find place + the exact or
+          #                         locality coordinates ("geo")
           "ben-yehuda" => :structured, # upstream's period band of the person whose Hebrew it is
           #                               (900–1700; the ancient band open below, to 900), class
           #                               composition — the dump carries no finer date
@@ -117,6 +122,9 @@ module Nabu
           "bim-sahcoba" => :structured, # the work's imprint year read from the stream's title
           #                               page, else its standard attribution (raw says which);
           #                               place = the title page's imprint town
+          "birchbark" => :structured, # each letter's conventional date band (gramoty.ru's
+          #                             20/25-year interval, its qualifier raw); place = the
+          #                             town the letter was found in, verbatim
           "blbooks" => :structured, # the BL catalogue's print year (raw_date ranges widen it),
           #                           class edition; place = the catalogued imprint place
           "bokselskap" => :structured, # the catalogue's "Utgitt" year (first publication; the
@@ -127,6 +135,9 @@ module Nabu
           "bu-ajami" => :structured, # P124-1: a typed source-reference year or a date the item
           #                            page states (authorship eras class "composition");
           #                            place = the manuscript's Provenance
+          "calfa-inscriptions" => :structured, # the Divan editors' AD conversions in the
+          #                                      transcription (one envelope, earliest–latest);
+          #                                      place = the volume's region (PLACE_KEYS)
           "cantus" => :structured, # the manuscript source's curated century labels (Browse
           #                          Sources /century/ links) as an envelope on every record of
           #                          it — the witness's copying date (basis "source", no class);
@@ -145,6 +156,8 @@ module Nabu
           #                           as a century envelope (class composition, 7 of 368);
           #                           else the SC volumes' print years (EDITION_FALLBACK)
           "cme" => :edition_year_text,
+          "comma" => :structured, # each manuscript's notBefore/notAfter (the witness's copying
+          #                         date, no class); the holding library rides metadata only — no place
           "comenius" => :structured, # P153: the title page's docDate @when (one year), its
           #                            printed wording raw ("LÉTA PÁNĚ MDCXIX")
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
@@ -338,6 +351,10 @@ module Nabu
           "makhzan" => :structured, # each Ottoman manuscript's Volume Date (the copy: a year,
           #                           "c. 1500" circa, "17th c." a century), no class; place =
           #                           upstream's Place of Origin when named (polity grain)
+          "manx-texts" => :structured, # each work's manifest date (created: one year; the
+          #                              createdCircaStart/End pair) or, for the fragment
+          #                              collections, the envelope of the rows' Date cells;
+          #                              no class; no place field
           "mazarinades" => :structured, # the bibliographic entry's typed dates (Moreau,
           #                               Mazarine, Carrier …: the narrowest year envelope);
           #                               place = the imprint pubPlace + its GeoNames ref
@@ -377,6 +394,10 @@ module Nabu
           #                            label (the print IS the document), else the typed Created
           #                            From/To year, else the joined wiki work's Year; place = the
           #                            imprint's first town
+          "nrich-geumseokmun" => :structured, # the record's 연대: every year it names outside the
+          #                                     reign glosses (and centuries), as their envelope; no
+          #                                     year → the era's (시대) dynasty span, raw "era: …";
+          #                                     place = the find-spot (출토지) as written
           "ntvmr" => :structured, # the INTF Liste's century field (III, IV/V, '1291/92') → the
           #                         envelope of every century/year it names; no class (the
           #                         manuscript's own date); the holding library rides metadata
@@ -392,6 +413,11 @@ module Nabu
           #                           country + the WGS84 pair place it; its findDate is the
           #                           DISCOVERY date (survey year), never a dating claim
           "ogham" => :century_prose,
+          "oic-htr" => :structured, # the manuscript's ONP dating: the envelope of every year
+          #                           its joined ONP rows name (later hands included), raw =
+          #                           the dating strings; unjoined folders take the corpus's
+          #                           own 1150–1449 window (date_basis corpus_scope); no place
+          #                           of writing in the asset (repository = present location)
           "okhc" => :year_key,
           "openmgh" => :printed_year_text,
           "otdo" => :date_text_prose, # the header's free-prose Date ("ca. 797, end of the reign of
@@ -449,6 +475,9 @@ module Nabu
           "ref" => :structured,
           "rem" => :structured,
           "ren" => :structured,
+          "rkts-kanjur" => :structured, # each edition's block-carving years (Lhasa 1920–1934,
+          #                               Lithang 1608–1623), date_class edition — the texts
+          #                               themselves are 8th–14th-century translations, undated
           "rsti" => :place_only,
           "ru-wikisource" => :era_band_key,
           "runesdb" => :structured, # P160: the per-find LIDO record's Production event
@@ -518,6 +547,9 @@ module Nabu
           "theatre-classique" => :structured, # the transcribed edition's title-page year (class
           #                                     edition), else the site's periode band
           #                                     (composition); place = the imprint city
+          "theot" => :structured, # each manuscript's date from its THEOT book page ("17th",
+          #                         "l15th", "1588/9" → a century or year envelope, no class);
+          #                         unlisted sigla undated; no place claim
           "tianyige" => :structured, # P154: the record's reign era + year through the
           #                            eras.yml nianhao rows (a one-year envelope, class
           #                            composition on the hash; upstream's western_year
@@ -620,6 +652,11 @@ module Nabu
           # manuscript_region (Emsingo, Rüstringen, West Lauwers …) is the
           # whole claim — region grain, declared coarse in the posture.
           "corpus-oudfries" => "region",
+          # The Divan volume's region (upstream's English gloss of each
+          # volume's title page: "Artsakh", "Lori province", "Ukraine,
+          # Moldova") — the notices carry no village heading, so region
+          # grain is the whole claim, declared coarse in the posture.
+          "calfa-inscriptions" => "region",
           # KorBa's pubPlace role=region (the corpus's own classification
           # of the print/writing place) answers for the 117 of 2,091
           # texts with no role=place town (sejm acts, sermons).

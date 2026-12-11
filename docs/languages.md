@@ -24,8 +24,8 @@ transcriptions) fifth,
 Ancient Greek (`grc` 4.85M — the CLLG wave freed the TLG E canon)
 sixth, and Sumerian (`sux` 3.04M) seventh.
 Below them the seven-figure floor has widened: Korean-tradition
-holdings (`ko` 1.48M via OKHC), Classical Tibetan (`xct` 1.45M — the
-Derge canon), Middle English (`enm` 1.36M), Persian (`fas` 2.80M),
+holdings (`ko` 1.48M via OKHC), Classical Tibetan (`xct` 2.72M — the
+Derge, Lhasa and Lithang canons), Middle English (`enm` 1.36M), Persian (`fas` 2.80M),
 modern Mandarin (`cmn` 1.30M — the modern side of the classical–modern
 parallel corpus, now past the million line), Tamil (`tam` 1.21M),
 German (`de` 1.18M — the DTA print era whole), and Akkadian (`akk`
@@ -213,7 +213,7 @@ module if used), the old `-pro`-suffix string test, the old bracket names.
 | `cmn` | Mandarin (modern) | The modern-Chinese side of the classical–modern parallel corpus (classical-modern, live 2026-08-30): 7,304 chapter documents, each paired line-by-line with its Literary Chinese original under `lzh` (`show --parallel`); 1.30M passages (2026-10-22). |
 | `okm` | Middle Korean | The 용비어천가 shelf (ko-wikisource-mk, live since 2026-08-19): the 1447 hangul epic's 125 cantos of Middle Korean verse in the archaic orthography (arae-a, tone dots — hangul NFC-safe, never NFKC), beside their parallel hanmun. |
 | `ko` | Korean (historical, under the modern tag) | The OKHC historical slice (okhc, P91): 1.48M passages — the Samguk sagi (the oldest Korean history), the Ilseongnok daily records, the ITKC munjip mass and the AKS/Kyujanggak old-literature shelves, each record carrying its own PD-vs-nc label; the hanmun state record itself (sillok, Goryeosa…) rides `lzh`. |
-| `xct` | Classical Tibetan | The Derge canon whole — the Public-Domain Digital Kangyur and Tengyur (1.45M passages as of 2026-10-22, Esukhia's exact woodblock representation, Toh numbers as the crosswalk key), OTDO's Old Tibetan documents beside it under `otb`, and the SOAS gold-annotation lane. |
+| `xct` | Classical Tibetan | The Derge canon whole — the Public-Domain Digital Kangyur and Tengyur (Esukhia's exact woodblock representation, Toh numbers as the crosswalk key) — and the Lhasa and Lithang Kanjur as e-texts from rKTs, tied to their Derge counterparts by work number (2.72M passages in all as of 2026-12-11), OTDO's Old Tibetan documents beside it under `otb`, and the SOAS gold-annotation lane. |
 | `nwc` | Classical Newar | The DACON corpus (dacon, P88): dated Nepalese manuscript colophons and documents — the Newar written tradition's first machine-readable shelf here. |
 | `okz` / `ocm` / `omy` / `osn` / `kaw` / `pyx` / `obr` | The Southeast Asia family (P92) | Old Khmer (the Cœdès K-numbers), Old Mon (the first digital corpus anywhere — two inscriptions inside the Pyu corpus), Old Malay (Kedukan Bukit to the Laguna copperplate), Old Sundanese, Old Javanese (the DHARMA charters + the kakawin editions + the OJW wordnet), Pyu, and Old Burmese (the Bagan stones, Myanmar-script with a transliteration lane) — ten languages the library never held before P92, most in their only machine-readable form. |
 | `de` | German (ENHG → the print era, under the modern tag) | Two shelves: the ReF reference corpus (190 diplomatically transcribed manuscripts of 1350–1650, silver-lemmatized) and — since P94 — the Deutsches Textarchiv whole (dta: 5,478 prints of 1473–1969 at page grain, 729K passages, orthography as printed with ¬-line-break joins; 562 pre-1650 prints staged de:early by print-year inference). Together 1.18M passages; upstream's own `de` tag kept (the `is`/`sv` modern-tag precedent of rule 3). |
