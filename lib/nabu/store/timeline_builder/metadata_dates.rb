@@ -130,6 +130,9 @@ module Nabu
           "bu-ajami" => :structured, # P124-1: a typed source-reference year or a date the item
           #                            page states (authorship eras class "composition");
           #                            place = the manuscript's Provenance
+          "calfa-inscriptions" => :structured, # the Divan editors' AD conversions in the
+          #                                      transcription (one envelope, earliest–latest);
+          #                                      place = the volume's region (PLACE_KEYS)
           "cantus" => :structured, # the manuscript source's curated century labels (Browse
           #                          Sources /century/ links) as an envelope on every record of
           #                          it — the witness's copying date (basis "source", no class);
@@ -635,6 +638,11 @@ module Nabu
           # manuscript_region (Emsingo, Rüstringen, West Lauwers …) is the
           # whole claim — region grain, declared coarse in the posture.
           "corpus-oudfries" => "region",
+          # The Divan volume's region (upstream's English gloss of each
+          # volume's title page: "Artsakh", "Lori province", "Ukraine,
+          # Moldova") — the notices carry no village heading, so region
+          # grain is the whole claim, declared coarse in the posture.
+          "calfa-inscriptions" => "region",
           # KorBa's pubPlace role=region (the corpus's own classification
           # of the print/writing place) answers for the 117 of 2,091
           # texts with no role=place town (sejm acts, sermons).

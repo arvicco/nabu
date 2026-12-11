@@ -13,13 +13,14 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 50 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 51 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 10 December 2026)</span> |
 |---|---|---|---|---|
 | `aio` | inscriptions | attribution | wired · manual | 4,002 docs / 67,429 passages |
 | `armepic` | inscriptions | nc | wired · manual | 50 docs / 374 passages |
 | `ashli` | texts | attribution | wired · manual | 931 docs / 2,042 passages |
+| `calfa-inscriptions` | inscriptions | attribution | not yet wired | nothing held yet |
 | `ceipom` | inscriptions | attribution | wired · frozen | 3,871 docs / 5,303 passages |
 | `ceipp-rongorongo` | texts | nc | wired · manual | 25 docs / 314 passages |
 | `damos` | texts | nc | wired · manual | 5,890 docs / 14,421 passages |

@@ -523,6 +523,28 @@ sources:
       #                                            named person; upstream's own note ("subtype
       #                                            of construction, commemoration") folds here
       #                                            as the votive act, ruled 2026-11-04
+  calfa-inscriptions: # the notice's monument label (the printed Divan's heading over each
+    #                   inscription: the carrier — a tombstone, a khachkar — or the building it
+    #                   is cut on), folded by PREFIX so the plural, genitive, "on the …" and
+    #                   "fragment of …" forms join their head. Counts = notices with a
+    #                   transcription, census 2026-12-11 (7,348 notices, 1,699 distinct labels). OPEN
+    #                   vocabulary: a building or monastery name (church, gavit, zhamatun) names
+    #                   where the text is cut, not what it is — donations, building records and
+    #                   memorials alike stand on church walls — so those mint nothing.
+    facet: object_type
+    vocabulary: open
+    prefix_map:
+      "ՏԱՊԱՆԱՔԱՐ": funerary/epitaph              # 865 + 48 "ՏԱՊԱՆԱՔԱՐԻ ՎՐԱ" + 24 genitive … —
+      #                                            the tombstone (tapanakʻar), its epitaph
+      "Տապանաքար": funerary/epitaph              # 448 — the same label set in lower case
+      #                                            (the diaspora volumes)
+      "ԳԵՐԵԶՄԱՆԱՔԱՐ": funerary/epitaph           # 21 — the gravestone (gerezmanakʻar)
+      "ԽԱՉՔԱՐ": dedicatory/votive                # 1,067 + 73 plural + 63 genitive + 46 "on the" +
+      #                                            23 fragments … — the cross-stone erected for a
+      #                                            named soul; the armepic fold ("khachkar
+      #                                            erection" → dedicatory/votive, ruled 2026-11-04)
+      "Խաչքար": dedicatory/votive                # 110 — lower case
+      "ԽԱԶՔԱՐ": dedicatory/votive                # 55 — the machine reading's Զ for Չ, kept verbatim
   dio-epidoc:         # the articles' keywords/term — Die Deutschen Inschriften's own
     #                   Textsorte per inscription (German; "X / X" doublets fold once at
     #                   parse time). Counts = DOCUMENTS carrying the label, the full-dump

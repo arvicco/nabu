@@ -1,0 +1,20 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Both files are documented TRIMS of upstream's files at the pinned commit
+# (Nabu::Adapters::CalfaInscriptions::COMMIT): 8 whole notice lines of
+# notices.jsonl, and 2 whole records of corrections.json re-serialized in
+# upstream's own style. A fresh fetch returns the full files, so adapter_test
+# stays null (the count-based test would false-fail against them).
+source: calfa-inscriptions
+adapter_test: null
+retrieved: 2026-12-11
+files:
+  - path: notices/notices.jsonl
+    url: https://raw.githubusercontent.com/calfa-co/armenian-inscriptions-data/bb3a9d94cb822db889351e7733a02c2e358e5bf2/notices.jsonl
+    whole: false
+    trim: "8 of 7,592 lines, byte-verbatim, upstream order: v1-n53, v3-n5, v3-n377, v3-n765, v5-n1, v7-n305, v7-n344, v7-n568"
+  - path: corrections/corrections.json
+    url: https://raw.githubusercontent.com/calfa-co/armenian-inscriptions-data/bb3a9d94cb822db889351e7733a02c2e358e5bf2/corrections.json
+    whole: false
+    trim: "the v3-n5 and v5-n1 records of 100, re-serialized as upstream does (sorted keys, one-space indent, UTF-8)"
