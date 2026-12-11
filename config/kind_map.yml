@@ -1932,6 +1932,81 @@ sources:
     # as metadata "historical". A whole-source declaration (the eltec-srp
     # shape), the parse-time mapping call.
     source_kind: literary/narrative/novel
+  birchbark:          # census 2026-12-11: the pinned birchbark_classes.jsonl whole, 1,254 letters
+    # gramoty.ru's own Жанр labels (several per letter joined " // ", split at
+    # parse time); a letter whose genre is "-" offers its Категория label
+    # instead (the last block). Counts = letters carrying the label.
+    facet: genre
+    map:
+      "частное письмо": letter/private              # 617 — the private letters
+      "донесение": letter/official                  # 5 — a report sent to a lord or official
+      "отчет": administrative                       # 2 — an account rendered of work or goods
+      "долговой список или запись": administrative/account  # 84 — lists of debtors and sums owed
+      "фрагмент делового содержания": administrative  # 64 — business fragments, the head only
+      "хозяйственная запись": administrative        # 39 — household and estate notes
+      "реестр доходов или выплат": administrative/register  # 22 — registers of income or payments
+      "реестр натурального сбора": administrative/register  # 20 — registers of dues in kind
+      "запись о земельных владениях": administrative/register  # 4 — land-holding records
+      "опись имущества": administrative/list        # 10 — inventories of property
+      "список имен": administrative/list            # 9 — bare lists of names
+      "расписка": administrative/receipt            # 5 — receipts
+      "память": administrative                      # 1 — a memorandum
+      "челобитная": legal/petition                  # 55 — petitions to a lord (the peasants' and
+      #                                               stewards' челобитья)
+      "петиция": legal/petition                     # 17 — petitions of other form
+      "завещание": legal                            # 13 — testaments (the legal head; no will sub)
+      "договор": legal/contract                     # 3 — agreements
+      "купчая": legal/contract                      # 2 — deeds of purchase
+      "поручительство": legal/contract              # 1 — a surety
+      "судебная запись": legal/court                # 8 — court records
+      "судебный протокол": legal/court              # 3 — court protocols
+      "показания": legal/court                      # 4 — testimony
+      "повестка": legal/court                       # 3 — summonses
+      "список свидетелей": legal/court              # 4 — lists of witnesses to a case or deed
+      "ярлычок с именем": mark/label                # 20 — tags bearing a name
+      "ярлычок-аннотация": mark/label               # 8 — tags describing what they were tied to
+      "ярлычок-адрес": mark/label                   # 5 — address tags
+      "подпись к рисунку": mark/label               # 3 — captions to drawings
+      "иконопись": mark/label                       # 5 — the icon painter's labels (saints' names
+      #                                               written for the figures, 915-И)
+      "владельческая надпись на предмете": mark/ownership  # 8 — ownership inscriptions on objects
+      "азбука": school                              # 19 — alphabets (Onfim's among them)
+      "склады": school                              # 5 — syllable tables
+      "проба пера": school                          # 5 — pen trials
+      "упражнение в письме": school                 # 1 — a writing exercise
+      "цифры": school                               # 4 — numeral rows
+      "словарик": lexical/glossary                  # 1 — the little glossary
+      "литургический текст": ritual/liturgy         # 14 — liturgical texts (Slavonic; the Latin
+      #                                               Venite, 488)
+      "поминание": ritual/liturgy                   # 14 — lists of names for commemoration in the
+      #                                               liturgy
+      "молитва": hymn-prayer/prayer                 # 5 — prayers
+      "проповедь": sermon                           # 2 — sermon fragments
+      "библейская цитата": scripture                # 1 — a biblical quotation
+      "экзегетика": exegesis                        # 1 — an exegetical note
+      "вотивная надпись": dedicatory/votive         # 1 — the Greek votive to St Mercurius (552)
+      "заговор": magic/incantation                  # 7 — charms (the Karelian 292, the German 753)
+      "заклятие": magic/incantation                 # 2 — spells
+      "оберег": magic/amulet                        # 2 — protective amulets
+      "пророчество": divination/oracle              # 1 — an eschatological prophecy (Переясл. Ряз. 1)
+      "гадательная надпись": divination             # 1 — a divinatory inscription (Пск. 5)
+      "календарная запись": scholarly               # 2 — calendar reckonings
+      "загадка": literary/wisdom/riddle             # 2 — riddles ("есть градъ межу нобомъ и землею…")
+      "дразнилка": literary/poetry                  # 2 — teasing rhymes
+      "игровой текст": literary                     # 1 — a game text, literary not further classed
+      "фрагмент литературного содержания": literary  # 2 — literary fragments, the head only
+      "интерпретация неясна": unknown               # 5 — upstream's own "interpretation unclear"
+      "отдельные буквы": unknown                    # 6 — isolated letters: no text to class
+      "псевдонадпись": unknown                      # 3 — imitation writing (the legible three;
+      #                                               the textless ones are skipped)
+      # -- the Категория fallback (genre "-")
+      "фрагменты неопределенного содержания": unknown  # 105 — fragments of undetermined content
+      "письма": letter                              # 7 — letters, private vs official unstated
+      "ярлычки": mark/label                         # 1 — tags
+      "деловые записи": administrative              # 1 — business records
+      "varia": unknown                              # 1 — upstream's miscellany
+    deliberate:
+      "фрагмент церковного содержания": "a fragment of church content — a domain, not a genre (9; scripture, liturgy or prayer cannot be told)"
   bokselskap:         # census 2026-12-10: the catalogue page whole, 484 editions (4 carry no genre)
     # The catalogue's own genre field (data-sjanger, a comma/semicolon list
     # per edition), each label normalized at parse time to the spelling of

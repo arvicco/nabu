@@ -1,0 +1,24 @@
+birchbark:   # 02-sources row 500
+  adapter: Nabu::Adapters::Birchbark
+  adopted: "2026-12-11"
+  # slavic: the birchbark letters of Novgorod and the other old Russian
+  # towns, 11th–15th c. — the vernacular East Slavic line beside the UD
+  # Birchbark treebank and TOROT.
+  axes: [slavic]
+  wired: false   # flips after the verified first sync. Expected (whole-file dry parse of the
+                 # pinned birchbark_classes.jsonl, 2026-12-11): 1,254 documents / 1,254
+                 # passages, 0 errors, 5 skipped by rule (textless records), 0 unrecognized;
+                 # all 1,254 dated and placed.
+  sync_policy: manual   # one sha256-pinned file at a commit; a new commit is a re-pin
+  # The gramoty.ru edition ("Древнерусские берестяные грамоты", НИУ ВШЭ and
+  # Институт славяноведения РАН) as gathered from the site by the
+  # birchbark-restoration repository (data/birchbark_classes.jsonl, 1,259
+  # records, 1,214,698 B). Document = letter (urn:nabu:birchbark:<town>-
+  # <number>), one passage = the edited text verbatim, editorial brackets
+  # and the gatherer's [GAP] marks kept. Date band → date, town → place,
+  # genre (else category) → kind. LICENCE: the repository's Apache License
+  # 2.0; gramoty.ru's footer claims copyright and states no terms; the
+  # letters are medieval texts → attribution, the site and the gatherer
+  # credited. The same edition's text for 1,249 letters is held in the ud
+  # source's Birchbark treebank — this row is the per-letter catalogue
+  # (town, genre, date qualifier) over it, never deduplicated.

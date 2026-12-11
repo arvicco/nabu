@@ -13,12 +13,13 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 42 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 43 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 10 December 2026)</span> |
 |---|---|---|---|---|
 | `archiv-slav-phil` | texts | open | wired · manual | 33 docs / 22,348 passages |
 | `bg-wikisource` | texts | attribution | wired · manual | 26 docs / 220 passages |
+| `birchbark` | texts | attribution | not yet wired | not synced yet |
 | `ccmh` | texts | attribution | wired · manual | 19 docs / 28,786 passages |
 | `comenius` | texts | attribution | wired · manual | 12 docs / 1,384 passages |
 | `cs-wikisource` | texts | attribution | wired · manual | 330 docs / 4,748 passages |

@@ -120,6 +120,9 @@ module Nabu
           "bim-sahcoba" => :structured, # the work's imprint year read from the stream's title
           #                               page, else its standard attribution (raw says which);
           #                               place = the title page's imprint town
+          "birchbark" => :structured, # each letter's conventional date band (gramoty.ru's
+          #                             20/25-year interval, its qualifier raw); place = the
+          #                             town the letter was found in, verbatim
           "blbooks" => :structured, # the BL catalogue's print year (raw_date ranges widen it),
           #                           class edition; place = the catalogued imprint place
           "bokselskap" => :structured, # the catalogue's "Utgitt" year (first publication; the
