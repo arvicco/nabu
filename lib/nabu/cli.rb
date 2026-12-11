@@ -74,9 +74,18 @@ module Nabu
                                  "continues the copy; what already arrived is not copied twice."
     }.freeze
     INTERRUPTED_GENERIC = "interrupted — partial work is staged safely; the next run cleans up and starts fresh."
+    # An export (backupset --export) re-run to the same folder resumes:
+    # rsync -a --delete per entry copies only what is missing or changed.
+    INTERRUPTED_EXPORT = "interrupted — run the same command again: the copy continues where it stopped; what " \
+                         "already arrived is not copied twice."
 
     def self.interrupted_line(args)
-      INTERRUPTED_LINES.fetch(Array(args).first(2), INTERRUPTED_GENERIC)
+      args = Array(args)
+      if args.first(2) == %w[reconstruct backupset] && args.any? { |arg| arg.to_s.start_with?("--export") }
+        return INTERRUPTED_EXPORT
+      end
+
+      INTERRUPTED_LINES.fetch(args.first(2), INTERRUPTED_GENERIC)
     end
 
     # The --display flag, shared by every command that renders passage text to

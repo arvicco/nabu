@@ -1295,8 +1295,10 @@ bin/nabu reconstruct receive
 - `bin/nabu reconstruct verify --against MANIFEST [--scope SCOPE]
   [--strict]` — after the rebuild: per-source counts against the sending
   machine (carried trees must match exactly; re-synced ones may drift
-  but fail when unsearchable or more than 2% short), the record's
-  canaries probed in the index. With `--strict`, only failures exit 1.
+  but fail when unsearchable or more than 2% short; a source the
+  sending machine recorded holding nothing is counted as empty there,
+  not compared), the record's canaries probed in the index. With
+  `--strict`, only failures exit 1.
 - `bin/nabu reconstruct verify` (no record) probes the live library
   against the published census instead.
 

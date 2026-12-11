@@ -48,7 +48,9 @@ module Nabu
           end
 
           def describe
-            size = bytes ? ByteProgress.human(bytes) : "size not recorded"
+            # The bytes of the files the record digested — less than the
+            # export card's du figure, which counts disk blocks.
+            size = bytes ? "#{ByteProgress.human(bytes)} of files" : "size not recorded"
             "#{dest} — #{as_of || 'undated'}, #{size}, #{kind_words}"
           end
 

@@ -356,6 +356,25 @@ class ReconstructTransferCommandTest < Minitest::Test
     Nabu::Ops::Reconstruction::Receive.send(:define_method, :copy!, original)
   end
 
+  # Ctrl-C on an export: a re-run to the same folder resumes (rsync -a
+  # --delete per entry), so the line says so. A plain card keeps the
+  # generic line.
+  def test_an_interrupted_export_says_a_re_run_continues
+    crawl_on_box_a
+    original = Nabu::Ops::Reconstruction::Transfer.instance_method(:run!)
+    Nabu::Ops::Reconstruction::Transfer.send(:define_method, :run!) { raise Interrupt }
+    _out, err, status = on_box(@box_a) { run_cli(["reconstruct", "backupset", "--whole", "--export", @drive]) }
+
+    assert_equal 130, status
+    assert_includes err, "interrupted — run the same command again: the copy continues where it stopped; " \
+                         "what already arrived is not copied twice"
+    refute_includes err, "starts fresh"
+    assert_includes Nabu::CLI.interrupted_line(%w[reconstruct backupset --whole]), "starts fresh"
+    assert_includes Nabu::CLI.interrupted_line(%w[reconstruct backupset --export=/x]), "the copy continues"
+  ensure
+    Nabu::Ops::Reconstruction::Transfer.send(:define_method, :run!, original)
+  end
+
   # A hard kill mid-copy can leave rsync's temp file (".NAME.XXXXXX")
   # beside the file it was writing; the re-run sweeps it before the
   # after-copy check, which would otherwise read the tree as mismatched.

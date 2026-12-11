@@ -194,7 +194,8 @@ module Nabu
       found), when a pinned download differs at all (a recorded sha256
       changed or missing), or when it comes back more than 2% short of the
       reference's documents, passages or held count (1.9% short passes,
-      with a note). Each failure prints as one FAIL line naming the source
+      with a note). A source the reference recorded holding nothing and
+      absent here is counted as empty in the reference — not a miss. Each failure prints as one FAIL line naming the source
       and its numbers. With --strict, only failure-class findings exit 1 —
       never resynced drift.
 

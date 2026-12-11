@@ -42,7 +42,7 @@ class ReconstructionDiscoveryTest < Minitest::Test
     assert_equal [top, one, two], discovery.records.map(&:dest)
     found = discovery.records.find { |row| row.dest == one }
     assert_equal ["2026-12-10", 150, true], [found.as_of, found.bytes, found.whole]
-    assert_match(/\A#{Regexp.escape(one)} — 2026-12-10, 150 B, the whole library\z/, found.describe)
+    assert_match(/\A#{Regexp.escape(one)} — 2026-12-10, 150 B of files, the whole library\z/, found.describe)
     assert_includes discovery.records.find { |row| row.dest == two }.describe, "scoped: rail"
   end
 
