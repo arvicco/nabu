@@ -389,9 +389,11 @@ class IndexWatcherTest < Minitest::Test
       trap("TERM") { nil }
       loop { nil }
     end
-    w = watcher(writer_pid: @writer, deadline: nil, stall_kill: 0.5)
+    # `ps` reports CPU time to the whole second on Linux (hundredths on
+    # macOS), so the stall window must span more than one such step.
+    w = watcher(writer_pid: @writer, deadline: nil, stall_kill: 3.0)
     @watcher_pid = w.start!
-    sleep 1.5
+    sleep 5
 
     assert watcher_running?(@watcher_pid)
     assert Watcher.alive?(@writer), "a writer burning CPU is working, not blocked"
