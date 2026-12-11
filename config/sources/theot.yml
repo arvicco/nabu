@@ -5,7 +5,7 @@ theot:   # 02-sources row 499
   # it — the biblical desk's Ethiopic witnesses beside betamasaheft-works'
   # edited texts.
   axes: [ethiopic, biblical]
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: manual   # a working repository (drafts revised in place); re-sync on demand
   # THEOT — the Textual History of the Ethiopic Old Testament
   # (theotweb.github.io/theot): book-by-book transcriptions of the Gǝʿǝz

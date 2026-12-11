@@ -4,7 +4,7 @@ ambuda:   # 02-sources row 496
   # indic: Sanskrit texts in Devanāgarī — the Upaniṣads, the stotra
   # literature, Vedānta manuals, kāvya, Bhāsa's plays and the two epics.
   axes: [indic]
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: manual   # one zip; Ambuda rebuilds the export as the library grows
   # Ambuda (ambuda.org) — the volunteer-run online Sanskrit library. Its
   # TEI export ambuda-xml.zip (downloads page; 7,749,659 bytes, the

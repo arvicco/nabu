@@ -2,7 +2,7 @@ calfa-inscriptions:   # 02-sources row 491
   adapter: Nabu::Adapters::CalfaInscriptions
   adopted: "2026-12-11"
   axes: [epigraphy]   # no Caucasus/Armenian desk exists yet (the armepic precedent)
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: manual   # corrections arrive continuously upstream; the fetch is pinned to one commit, a re-pin is the owner's call
   # Corpus Inscriptionum Armenicarum Electronicum (Calfa with Inalco;
   # epigraphy.calfa.fr, data github.com/calfa-co/armenian-inscriptions-data):

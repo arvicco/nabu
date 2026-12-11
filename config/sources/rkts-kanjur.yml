@@ -2,7 +2,7 @@ rkts-kanjur:   # 02-sources row 494
   adapter: Nabu::Adapters::RktsKanjur
   adopted: "2026-12-11"
   axes: [tibetan, buddhist]  # two more Kanjur witnesses beside the held Derge
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: manual
   # rKTs — Resources for Kanjur and Tanjur Studies (University of Vienna),
   # github.com/brunogml/rKTs: the Lhasa Kanjur (sigla H; Zhol blocks

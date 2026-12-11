@@ -4,7 +4,7 @@ manx-texts:   # 02-sources row 498
   # celtic: classical Manx Gaelic — the first Manx held, beside Irish and
   # Scottish Gaelic on the Goidelic line.
   axes: [celtic]
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: manual   # an active repository; a re-sync pulls master through GitFetch
   # Manx texts (github.com/david-allison/manx-search-data, the data behind
   # the Manx corpus search): 829 works at master cde76d2 (2026-12-11), one

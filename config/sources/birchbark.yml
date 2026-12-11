@@ -5,7 +5,7 @@ birchbark:   # 02-sources row 500
   # towns, 11th–15th c. — the vernacular East Slavic line beside the UD
   # Birchbark treebank and TOROT.
   axes: [slavic]
-  wired: false   # flips after the verified first sync. Expected (whole-file dry parse of the
+  wired: true
                  # pinned birchbark_classes.jsonl, 2026-12-11): 1,254 documents / 1,254
                  # passages, 0 errors, 5 skipped by rule (textless records), 0 unrecognized;
                  # all 1,254 dated and placed.

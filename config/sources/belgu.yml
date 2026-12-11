@@ -2,7 +2,7 @@ belgu:   # 02-sources row 492
   adapter: Nabu::Adapters::Belgu
   adopted: "2026-12-11"
   axes: [turkic]
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: manual   # a pinned, tagged release; a new snapshot is an adapter edit
   # Belgü (belgu.org; github.com/humanova/belgu) — the catalogue of Old
   # Turkic runic inscriptions: 750 finds (Orkhon and Mongolia, Yenisei,

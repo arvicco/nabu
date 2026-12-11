@@ -5,7 +5,7 @@ oic-htr:   # 02-sources row 503
   # codices and fragments 1150–1450 beside menota's diplomatic editions and
   # saga-corpus's normalized texts.
   axes: [germanic]
-  wired: false   # flip after the first real sync is verified
+  wired: true
   sync_policy: frozen   # pinned to tag v0.1 (commit 2874bf0); a new release = an owner re-pin
   # OICEN corpus (N. K. Czindrity, github.com/NKCZ/oicen-corpus-parchment-
   # 1150-1450, release v0.1 2026-12-06, also deposited as

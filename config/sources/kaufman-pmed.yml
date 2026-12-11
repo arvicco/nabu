@@ -2,7 +2,7 @@ kaufman-pmed:   # 02-sources row 501
   adapter: Nabu::Adapters::KaufmanPmed
   adopted: "2026-12-11"
   axes: [americas, etym]
-  wired: false   # first sync pending. Expected (full dry parse at the pin):
+  wired: true
                  # 3,034 entries / 37,810 reflex rows; 44 listed sets with a
                  # reconstruction but no judged member skipped by rule
                  # (3,034 + 44 = the 3,078 rows of cognatesets.csv; README:
