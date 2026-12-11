@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 256, lect.size,
+    assert_equal 257, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -608,7 +608,9 @@ class PosturesTest < Minitest::Test
                  "birchbark ADDED — pending (bare orv on the gramoty.ru letters; an Old Novgorodian " \
                  "dialect node under orv and a region rule are the candidates): 254→255; " \
                  "nrich-geumseokmun ADDED — codemap lzh → zho/lit (the sillok mold: the Korean " \
-                 "inscriptions' readings; their Hangul lines and the -ko translations ko): 255→256"
+                 "inscriptions' readings; their Hangul lines and the -ko translations ko): 255→256; " \
+                 "theot ADDED — identity gez (THEOT's Ethiopic OT manuscript transcriptions; the registry " \
+                 "node, no stages): 256→257"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -786,6 +788,6 @@ class PosturesTest < Minitest::Test
     # kaufman-pmed joins pending on the Mayan family mint (myn + its branches
     # and pro stage; nothing Mayan exists in nabu-lects): pending 1→2; manx-texts
     # joins pending on a gv (Manx) anchor mint: 2→3.
-    assert_equal({ "dates" => 48, "codemap" => 25, "identity" => 179, "pending" => 4 }, by_posture)
+    assert_equal({ "dates" => 48, "codemap" => 25, "identity" => 180, "pending" => 4 }, by_posture)
   end
 end

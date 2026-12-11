@@ -1,0 +1,18 @@
+sources:
+  theot:   # 02-sources row 499
+    # kind machine-postured — kind_map.yml source_kind scripture (every
+    # document is one Old Testament book in one manuscript).
+    lect: {posture: identity, note: "gez on every document — Gǝʿǝz, the registry node; no stages
+        minted (the band is deliberately absent: the language stays liturgically alive), and the
+        manuscripts' 14th–20th-century dates ride the timeline, not a lect claim"}
+    dating: {posture: partial, note: "each manuscript's date from its book page's own sample list
+        and best-representative lines (\"EMML6686_17th\", \"Gunda Gunde 106 (1682-1706)\") — a
+        century or year envelope, no class, on the :structured lane; Ludolf's 1701 Psalter by the
+        year in its file name. Sigla the page does not list (or lists undated, the New Ge'ez
+        Bible) stay undated"}
+    places: {posture: unplaced, note: "the sigla name holding collections (EMML, EMIP, Gunda
+        Gunde, BnF d'Abbadie, the Bodleian), never a place of writing; the files name none — the
+        siglum rides raw"}
+    script: {posture: implied, note: "Ethiopic fidäl throughout, the manuscripts' own word
+        divider and punctuation (፡ ። ፨) and Ethiopic numerals kept; the project's editorial marks
+        ( ) { } [ ] ‹ › + _ verbatim inside the text"}

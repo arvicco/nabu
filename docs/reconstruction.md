@@ -119,13 +119,13 @@ Access rides a license grant from the source, recorded in the instance config; w
 `aclt`, `bokselskap`, `ceipp-rongorongo`, `niupepa`,
 `starling`, plus 13 not listed (grant-gated holdings that are not public).
 
-### Re-obtained under the source's terms — `restricted`, 7 sources
+### Re-obtained under the source's terms — `restricted`, 8 sources
 
 The license class forbids redistribution, so there is no public mirror to fall back on: the asset must be re-obtained from the source under its terms.
 
 `freising` (research_private), `ociana` (research_private), `quranic-corpus` (research_private),
-`seal` (research_private), `tipitaka-lk` (research_private), `ycoe` (research_private),
-`ycoep` (research_private).
+`seal` (research_private), `theot` (research_private), `tipitaka-lk` (research_private),
+`ycoe` (research_private), `ycoep` (research_private).
 
 ### The local shelves — 5 shelves
 

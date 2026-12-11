@@ -545,6 +545,9 @@ module Nabu
           "theatre-classique" => :structured, # the transcribed edition's title-page year (class
           #                                     edition), else the site's periode band
           #                                     (composition); place = the imprint city
+          "theot" => :structured, # each manuscript's date from its THEOT book page ("17th",
+          #                         "l15th", "1588/9" → a century or year envelope, no class);
+          #                         unlisted sigla undated; no place claim
           "tianyige" => :structured, # P154: the record's reign era + year through the
           #                            eras.yml nianhao rows (a one-year envelope, class
           #                            composition on the hash; upstream's western_year
