@@ -1,0 +1,20 @@
+sources:
+  kaufman-pmed:
+    kind: {posture: unclassified, note: "a dictionary shelf — the Preliminary Mayan
+        Etymological Dictionary by its own title; kind folds documents only"}
+    lect: {posture: pending, note: "candidate: a Mayan package in nabu-lects — the myn
+        family anchor (ISO 639-5, Glottolog maya1287) with its pro stage (Proto-Mayan,
+        Kaufman's pM, the dictionary language and the head of 609 minted sets), the branch
+        nodes Huastecan / Yucatecan / Ch'olan-Tzeltalan / Q'anjob'alan / K'ichean-Mamean
+        for the sub-group protos, and the attested languages (Glottocode → ISO crosswalk
+        from upstream's languages.csv) — then the varieties map on the declaration. Until
+        then the shelf's language is bare myn, attested members wear their Glottocode
+        (display-only) and protos the namespaced kaufman-pmed-<ID>"}
+    dating: {posture: undatable, note: "a reference dataset — no dates in the CLDF tables
+        (the 2003 dictionary's own source tags stay in the rejected raw/ plaintext);
+        Epigraphic Mayan and colonial varieties are named in the member labels, not dated"}
+    places: {posture: unplaced, note: "languages.csv carries no coordinates (the
+        Latitude/Longitude columns are empty for all 129 varieties)"}
+    script: {posture: implied, note: "Kaufman's Mayanist practical orthography (7 for the
+        glottal stop, b' for the implosive, * and # marking reconstructions); Classic Maya
+        hieroglyphic spellings ride as <syllable-LOGOGRAM> transliterations"}

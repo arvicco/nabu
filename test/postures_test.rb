@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 246, lect.size,
+    assert_equal 247, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -589,7 +589,9 @@ class PosturesTest < Minitest::Test
                  "Dano-Norwegian; no Dano-Norwegian node exists in nabu-lects — the candidate is a " \
                  "nb:dano stage with the da-no codemap row): 244→245; bokselskap ADDED — " \
                  "pending (nor on every edition; the nb/nn standards and a per-edition language-form " \
-                 "claim are the candidates — nothing upstream names one): 245→246"
+                 "claim are the candidates — nothing upstream names one): 245→246; kaufman-pmed " \
+                 "ADDED — PENDING bare myn (the Preliminary Mayan Etymological Dictionary; no Mayan " \
+                 "node exists in nabu-lects — the candidate is the myn family package): 246→247"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -764,6 +766,8 @@ class PosturesTest < Minitest::Test
     # the documents carry the edition's bare da-no: pending 0→1.
     # bokselskap joins pending on the nb/nn mint and a per-edition
     # language-form claim (nor → no on every edition): pending 1→2.
-    assert_equal({ "dates" => 47, "codemap" => 24, "identity" => 174, "pending" => 1 }, by_posture)
+    # kaufman-pmed joins pending on the Mayan family mint (myn + its branches
+    # and pro stage; nothing Mayan exists in nabu-lects): pending 1→2.
+    assert_equal({ "dates" => 47, "codemap" => 24, "identity" => 174, "pending" => 2 }, by_posture)
   end
 end
