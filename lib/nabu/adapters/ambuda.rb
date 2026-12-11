@@ -73,6 +73,8 @@ module Nabu
       SLUG = "ambuda"
       ZIP_URL = "https://ambuda.org/texts/downloads/ambuda-xml.zip"
       METADATA_FILE = "metadata.json"
+      # Workdir entries that are not export members (see #entries).
+      FURNITURE = [METADATA_FILE, "README.md", "manifest.yml"].freeze
       URN_PREFIX = "urn:nabu:ambuda:"
       LANGUAGE = "san-Deva"
       SANSKRIT = "sa"
@@ -159,11 +161,11 @@ module Nabu
         result
       end
 
-      # Dotfiles (the ZipFetch state, the attic), the catalogue and a
-      # README.md (a fixture tree's provenance note; the zip carries none)
-      # are not export members.
+      # Dotfiles (the ZipFetch state, the attic), the catalogue, and a fixture
+      # tree's README.md and manifest.yml (its provenance note and sentinel
+      # manifest; the zip carries neither) are not export members.
       def entries(workdir)
-        Dir.children(workdir).reject { |name| name.start_with?(".") || [METADATA_FILE, "README.md"].include?(name) }
+        Dir.children(workdir).reject { |name| name.start_with?(".") || FURNITURE.include?(name) }
                              .sort
                              .map { |name| File.join(workdir, name) }
                              .select { |path| File.file?(path) }
