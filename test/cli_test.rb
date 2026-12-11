@@ -6306,7 +6306,8 @@ class CLITest < Minitest::Test
       assert_equal 1, status
       assert_match(/predicted index_rebuild \(corpus\) — the fulltext index is not incremental-ready/, err)
       assert_match(/FULL index rebuild/, err)
-      assert_match(/--deadline 633 --accept-long/, err)
+      assert_match(/Proceed with --accept-long — or schedule it as an owner-fired rebuild/, err)
+      refute_match(/--deadline/, err, "no refusal suggests a wall-clock kill")
       assert_equal before, File.mtime(config.fulltext_path), "the refused run never opened the index"
     end
   end
@@ -6390,8 +6391,8 @@ class CLITest < Minitest::Test
         assert_equal 1, status
         assert_match(/index refresh: index preflight: this refresh will run the passages_fts shadow build/, err)
         assert_match(/stage fts_shadow \(corpus — pap \+ lit\)/, err)
-        assert_match(/--deadline 180 --accept-long/, err)
-        assert_match(/--deadline 0 --accept-long/, err)
+        assert_match(/Proceed with --accept-long$/, err)
+        refute_match(/--deadline/, err, "no refusal suggests a wall-clock kill")
       end
       assert_equal before, File.mtime(config.fulltext_path), "the refused run never opened the index"
     end
@@ -6428,16 +6429,42 @@ class CLITest < Minitest::Test
     end
   end
 
-  def test_index_refresh_names_an_unpriced_forecast_shadow
+  # An unpriced shadow is said so, and is no refusal of its own: its
+  # conservative floor (2M rows at 15k/s ~2m13s) plus the 6m slice stays
+  # inside the budget, so the run proceeds.
+  def test_index_refresh_names_an_unpriced_forecast_shadow_and_proceeds
     with_deferred_wave do |config|
       plant_wave_history(config, shadow_seconds: nil)
       with_forecast_shadow(rows: 2_000_000) do
-        _out, err, status = with_config(config) { run_cli(%w[index refresh pap]) }
+        out, err, status = with_config(config) { run_cli(%w[index refresh pap]) }
 
-        assert_equal 1, status
+        assert_nil status, err
         assert_match(/UNPRICED — no fts_shadow row in the ledger/, err)
-        assert_match(/no ledger row prices it yet/, err)
+        refute_match(/no ledger row prices it yet/, err)
+        assert_match(/index refresh: pap — indexed/, out)
       end
+    end
+  end
+
+  # A person at a terminal is not refused for length: the price prints,
+  # one line says it is running past the budget, and it runs. The same
+  # command off a terminal (the suite's default) refuses as before.
+  def test_index_refresh_typed_at_a_terminal_runs_past_the_budget
+    with_deferred_wave do |config|
+      plant_long_index_history(config)
+      real = Nabu::IndexPreflight.method(:attended?)
+      Nabu::IndexPreflight.define_singleton_method(:attended?) { |**| true }
+      begin
+        out, err, status = with_config(config) { run_cli(%w[index refresh pap]) }
+      ensure
+        Nabu::IndexPreflight.define_singleton_method(:attended?, real)
+      end
+
+      assert_nil status, err
+      assert_match(/index preflight: pap — predicted inline index work ~40m/, err)
+      assert_match(%r{longer than the 15m00s inline budget — running; Ctrl-C stops it and `bin/nabu index refresh pap`},
+                   err)
+      assert_match(/index refresh: pap — indexed 2 passages/, out)
     end
   end
 

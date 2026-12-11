@@ -87,12 +87,15 @@ module Nabu
       writer starts and prices it by its rows: the append or rewrite at
       the ledger's per-row pace (else a conservative floor, said so), and
       a shadow pass as its own stage (fts_shadow, from the ledger, else a
-      conservative floor from the shadow's size). A refresh whose total
-      is past the inline budget, or whose shadow has no ledger row yet,
-      or whose typed --deadline cannot cover the forecast shadow, refuses
-      up front, naming the flags that proceed — EXCEPT a heal: when every
-      named slice is pending (a killed or crashed index step), the price
-      prints and the run proceeds as typed, no flags needed.
+      conservative floor from the shadow's size, said UNPRICED). A
+      refresh whose total is past the inline budget (~15m) proceeds when
+      you typed it at a terminal — it prints the price and "longer than
+      the inline budget — running; Ctrl-C stops it and `bin/nabu index
+      refresh SLUG` continues" — and off a terminal (a detached run, a
+      script) refuses up front, asking for --accept-long. A heal — every
+      named slice pending (a killed or crashed index step) — is never
+      refused for length. A typed --deadline that cannot cover the
+      forecast refuses everywhere: leave it off.
 
       The index watcher kills the writer only when it is STALLED — no
       progress tick, no write to the index file or its WAL, no CPU, for
@@ -107,7 +110,7 @@ module Nabu
     option :deadline, type: :numeric, banner: "MINUTES",
                       desc: "Wall-clock kill (default none: only a writer stalled 30m is killed; 0 = never kill)"
     option :accept_long, type: :boolean, default: false,
-                         desc: "Run even when the preflight predicts more than the inline budget (~15m)"
+                         desc: "Run past the inline budget (~15m) off a terminal; at a terminal it runs anyway"
     option :whole_slice, type: :boolean, default: false,
                          desc: "Rewrite every row of each slice instead of the catalog-vs-sidecar diff"
     def refresh(*slugs)
@@ -143,7 +146,7 @@ module Nabu
                                           accept_long: options[:accept_long], heal: heal?(config, slugs),
                                           shadows: forecast.shadows, writes: forecast.writes,
                                           deadline_minutes: options[:deadline],
-                                          fallback: rebuild_fallback?(config))
+                                          fallback: rebuild_fallback?(config), attended: Nabu::IndexPreflight.attended?)
       card = Nabu::Ops::LongRuns::CommandCard.open(kind: "index", scope: scope, local_dir: config.local_dir,
                                                    **refresh_price(config, slugs, priced))
       result = if slugs.one?

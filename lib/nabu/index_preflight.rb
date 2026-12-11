@@ -120,6 +120,10 @@ module Nabu
 
     module_function
 
+    # Whether a person typed the command: stdin and stderr both a terminal
+    # (gate!'s attended note). The IO pair is injectable for the suite.
+    def attended?(stdin: $stdin, stderr: $stderr) = stdin.tty? && stderr.tty?
+
     # The CLI's one call: read the plan for each of +slugs+ through a
     # short read-only ledger handle (no ledger = a fresh box = no
     # history), print every plan to +out+, then refuse the first one past
@@ -155,8 +159,19 @@ module Nabu
     # progress, so the price is information, not a hazard. Only a typed
     # --deadline that cannot cover the forecast still refuses: the
     # operator's own flag would kill the run inside its stage.
+    #
+    # == Attended: a person at the terminal is not refused for length
+    #
+    # +attended+ (attended? — stdin and stderr both a terminal: a person
+    # typed the command) turns the inline-budget refusal into one line —
+    # "longer than the inline budget — running; Ctrl-C stops it and
+    # `bin/nabu index refresh SLUG` continues" — and proceeds: the person
+    # watching the price print is the acceptance, and the interrupted run
+    # leaves a pending slice that command heals. Off a terminal (a
+    # detached run, a script, an agent) the refusal stands: an unattended
+    # long pass must be asked for with --accept-long.
     def gate!(history_path:, slugs:, accept_long:, out: $stderr, shadows: [], deadline_minutes: nil,
-              fallback: false, writes: {}, heal: false)
+              fallback: false, writes: {}, heal: false, attended: false)
       return [] if slugs.empty?
 
       ledger = Store.connect(history_path, readonly: true) if File.exist?(history_path)
@@ -173,6 +188,11 @@ module Nabu
                  "is never refused for length, the price above is information")
       end
       long_ok = accept_long || heal
+      if !long_ok && attended && past_budget?(plans, priced, rebuild)
+        out.puts("index preflight: longer than the #{format_duration(BUDGET_SECONDS)} inline budget — running; " \
+                 "Ctrl-C stops it and `#{IndexWatcher.heal_command(slugs)}` continues")
+        long_ok = true
+      end
       check_fallback!(rebuild, accept_long: long_ok, deadline_minutes: deadline_minutes) if rebuild
       check_shadow!(plans, shadows, priced, accept_long: long_ok, deadline_minutes: deadline_minutes)
       plans.each { |each_plan| check!(each_plan, accept_long: long_ok) }
@@ -295,12 +315,34 @@ module Nabu
         end
       return nil if reason.nil?
 
-      minutes = [(total * IndexWatcher::DEADLINE_FACTOR / 60).ceil, IndexWatcher::MIN_DEADLINE_SECONDS / 60].max
       raise Refused, "index preflight: this refresh falls back to the FULL index rebuild (the fulltext index is " \
                      "not incremental-ready) — stage #{FALLBACK_STAGE} (corpus), the whole index rebuilt, priced " \
-                     "~#{format_duration(total)} (#{stage.basis}); #{reason}, so refusing to start. Proceed with " \
-                     "--deadline #{minutes} --accept-long (#{IndexWatcher::DEADLINE_FACTOR}x the priced total), " \
-                     "or --deadline 0 --accept-long (never kill) — or schedule it as an owner-fired rebuild"
+                     "~#{format_duration(total)} (#{stage.basis}); #{reason}, so refusing to start. " \
+                     "#{proceed_words(deadline_minutes, total, accept_long: accept_long, budget: budget)} — or " \
+                     "schedule it as an owner-fired rebuild"
+    end
+
+    # What a refusal suggests (never a --deadline: a typed deadline is a
+    # wall-clock kill, the very hazard the watcher's stall kill removed):
+    # drop a deadline that cannot cover the run, add --accept-long when the
+    # run is past the budget.
+    def proceed_words(deadline_minutes, total, accept_long:, budget:)
+      fixes = []
+      if deadline_minutes.to_f.positive? && deadline_minutes.to_f < cover_minutes(total)
+        fixes << "without --deadline (the index watcher then kills only a stalled writer)"
+      end
+      fixes << "with --accept-long" if !accept_long && total > budget
+      "Proceed #{fixes.join(' and ')}"
+    end
+
+    # Whether the run is past the inline budget anywhere a refusal for
+    # length would fire (check!, check_shadow!, check_fallback!).
+    def past_budget?(plans, priced, rebuild, budget: BUDGET_SECONDS)
+      return true if plans.any? { |each_plan| each_plan.total && each_plan.total > budget }
+      return true if rebuild&.ledgered && rebuild.seconds > budget
+      return false if priced.empty?
+
+      plans.sum { |each_plan| each_plan.total || 0 } + priced.sum(&:seconds) > budget
     end
 
     # One forecast shadow priced as a Stage (class note): the latest
@@ -339,16 +381,17 @@ module Nabu
       "#{SHADOW_STAGE} (#{forecast.scope}#{members})"
     end
 
-    # The honest refusal for a forecast shadow (class note). A kill inside
-    # the stage discards the whole build, so the run refuses when:
-    #   - an explicit positive --deadline is under cover_minutes — the
-    #     priced total (slices + shadow) with COVER_MARGIN on top: the
-    #     kill would land inside the stage, --accept-long or not;
-    #   - without --accept-long, the priced total passes +budget+, or the
-    #     shadow is UNPRICED (no ledger row — the floor is a guess, not
-    #     evidence) and no explicit --deadline sized the run.
-    # Otherwise it proceeds; a computed deadline (DEADLINE_FACTOR × the
-    # priced total) covers the total by construction.
+    # The honest refusal for a forecast shadow (class note). The run
+    # refuses when:
+    #   - a TYPED positive --deadline is under cover_minutes — the priced
+    #     total (slices + shadow) with COVER_MARGIN on top: the operator's
+    #     wall-clock kill would land inside the stage and discard the
+    #     whole build, --accept-long or not;
+    #   - without --accept-long, the priced total passes +budget+.
+    # An UNPRICED shadow (no ledger row) is no refusal of its own: the
+    # watcher kills only a stalled writer, so a missing price protects
+    # nothing — the shadow line says it is unpriced, its conservative
+    # floor joins the total, and the ordinary budget rule decides.
     def check_shadow!(plans, shadows, priced, accept_long:, deadline_minutes:, budget: BUDGET_SECONDS)
       return nil if priced.empty?
 
@@ -361,28 +404,22 @@ module Nabu
           nil
         elsif total > budget
           "the total is past the #{format_duration(budget)} inline budget"
-        elsif deadline_minutes.nil? && priced.any? { |stage| !stage.ledgered }
-          "no ledger row prices it yet"
         end
       return nil if reason.nil?
 
-      raise Refused, shadow_refusal(shadows, priced, total, reason, long: total > budget)
+      proceed = proceed_words(deadline_minutes, total, accept_long: accept_long, budget: budget)
+      raise Refused, shadow_refusal(shadows, priced, total, reason, proceed: proceed)
     end
 
-    def shadow_refusal(shadows, priced, total, reason, long:)
+    def shadow_refusal(shadows, priced, total, reason, proceed:)
       stages = shadows.zip(priced).map do |forecast, stage|
         price = stage.ledgered ? "priced ~#{format_duration(stage.seconds)} (#{stage.basis})" : stage.basis
         "stage #{describe_shadow(forecast)}, the whole index rewritten append-only over " \
           "~#{Eta.commas(forecast.rows)} rows with the fts governor's consolidation inside it — #{price}"
       end
-      minutes = [(total * IndexWatcher::DEADLINE_FACTOR / 60).ceil, IndexWatcher::MIN_DEADLINE_SECONDS / 60].max
-      sized = "--deadline #{minutes}#{' --accept-long' if long}"
       "index preflight: this refresh will run the passages_fts shadow build — #{stages.join('; ')}; " \
-        "predicted total with the slices ~#{format_duration(total)}, and #{reason}. A kill inside the " \
-        "stage discards the whole build (the retry restarts it from zero), so refusing to start. " \
-        "Proceed with #{sized} (#{IndexWatcher::DEADLINE_FACTOR}x the priced total; no explicit deadline " \
-        "under #{cover_minutes(total)} is accepted — #{COVER_MARGIN}x), or " \
-        "--deadline 0 --accept-long (never kill)"
+        "predicted total with the slices ~#{format_duration(total)}, and #{reason}, so refusing to start. " \
+        "#{proceed}"
     end
 
     # The least explicit --deadline (minutes) that covers +total+ seconds.
@@ -426,7 +463,8 @@ module Nabu
     end
 
     # Raise Refused when the plan's total passes +budget+ and the owner
-    # did not accept a long run; nil otherwise.
+    # did not accept a long run (--accept-long, a heal, or a person at the
+    # terminal — gate!'s attended note); nil otherwise.
     def check!(plan, accept_long:, budget: BUDGET_SECONDS)
       return nil if accept_long || plan.total.nil? || plan.total <= budget
 

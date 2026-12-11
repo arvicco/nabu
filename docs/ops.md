@@ -720,6 +720,16 @@ table at start: each refuses (one line, exit 1) beside a live rebuild,
 `index refresh` / `index maintain` beside another live index writer, and
 `embed` / `lemma-enrich` beside another live run of the same store.
 
+`sync` and `index refresh` also print their index price before they
+start. Past the ~15-minute inline budget, a command typed at a terminal
+prints `longer than the inline budget — running; Ctrl-C stops it and
+bin/nabu index refresh SLUG continues` and runs; off a terminal (a
+detached run, a script) it refuses and asks for `--accept-long`. A
+refresh over pending slices (a heal) is never refused for length. A
+typed `--deadline` that cannot cover the forecast refuses everywhere —
+no refusal ever suggests one: leave it off, and the index watcher kills
+only a stalled writer.
+
 | Command | What / when | Notes |
 |---|---|---|
 | `bin/nabu runs` / `bin/nabu runs show ID` / `--json` | Every run card, live first, then the queued ones, then the 20 most recent ended ones (`--all`: every one): state, kind, scope, pid, start and age (live) or duration and exit status (ended), who started it, the card id. A live trickle with no card (started by older code) gets its own line. `show ID` (an id or a unique prefix) prints one card in full: timestamps, heartbeat, the price announced at start, log path, result line. Reach for it before starting anything long, and whenever a run's fate is in question. | Read-only and quasi-instant: the cards plus a pid probe each. A card still `running` whose process is gone reads `died`; one whose declared heartbeat has gone silent for 5 intervals reads `stalled`; one past 2× its announced price reads `overrun`. `runs close-stale` is the separate ledger remedy (§11). |

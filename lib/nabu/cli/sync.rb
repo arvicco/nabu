@@ -80,7 +80,7 @@ module Nabu
     option :deadline, type: :numeric, banner: "MINUTES",
                       desc: "Wall-clock kill (default none: only a writer stalled 30m is killed; 0 = never kill)"
     option :accept_long, type: :boolean, default: false,
-                         desc: "Run even when the index preflight predicts more than the inline budget (~15m)"
+                         desc: "Run past the inline index budget (~15m) off a terminal; at a terminal it runs anyway"
     def sync(*slugs)
       # Thor hands unknown flags through as positional args, so a typo
       # (--fetch-onli) or a trailing --help would fire the REAL slugs
@@ -433,7 +433,7 @@ module Nabu
 
         gated = slugs.select { |slug| (entry = registry[slug]) && !entry.index_deferred? }
         Nabu::IndexPreflight.gate!(history_path: config.history_path, slugs: gated,
-                                   accept_long: options[:accept_long])
+                                   accept_long: options[:accept_long], attended: Nabu::IndexPreflight.attended?)
       end
 
       # A sync writes the index (its slice refresh), so it runs under the
