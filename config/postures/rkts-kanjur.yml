@@ -4,8 +4,9 @@ sources:
     lect: {posture: identity, note: "xct — the canonical translation language, Classical Tibetan, on
         every document; nothing upstream names a finer stage, and the Lithang volumes' Chinese
         margin titles fall on the 1a title pages no text owns"}
-    dating: {posture: dated, note: "each edition's block-carving years as the edition-class envelope
-        (Lhasa 1920–1934, Lithang 1608–1623 incl. the par byang's Tianqi 3 dedication) — a per-edition
+    dating: {posture: dated, note: "each edition's completion as the edition-class envelope, from rKTs' own
+        collection pages (Lhasa: early 20th century, completed 1934; Lithang: completed 1621, the par
+        byang's dedication Tianqi 3 = 1623) — a per-edition
         constant, :structured lane; the texts themselves are 8th–14th-century translations whose
         colophons carry no dates (declared coarse)"}
     places: {posture: unplaced, note: "the printing places ride metadata 'imprint' (Zhol, Lhasa;

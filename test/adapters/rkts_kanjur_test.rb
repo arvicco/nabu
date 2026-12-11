@@ -153,9 +153,9 @@ module Adapters
 
     def test_editions_carry_their_print_dating_as_an_edition_class_envelope
       lhasa = doc("h21").metadata["date"]
-      assert_equal [1920, 1934, "edition"], lhasa.values_at("not_before", "not_after", "class")
+      assert_equal [1900, 1934, "edition"], lhasa.values_at("not_before", "not_after", "class")
       lithang = doc("j19").metadata["date"]
-      assert_equal [1608, 1623, "edition"], lithang.values_at("not_before", "not_after", "class")
+      assert_equal [1621, 1623, "edition"], lithang.values_at("not_before", "not_after", "class")
       assert_includes doc("j19").metadata["imprint"], "Lijiang"
     end
 

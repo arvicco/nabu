@@ -6,9 +6,9 @@ module Nabu
   module Adapters
     # rkts-kanjur: two more witnesses of the Tibetan Kanjur beside the held
     # Derge (derge-kangyur) — the LHASA Kanjur (rKTs sigla H; the Zhol
-    # blocks carved 1920–1934 under the Thirteenth Dalai Lama) and the
+    # blocks, carved in the early 20th century and completed in 1934) and the
     # LITHANG Kanjur (sigla J; the blocks carved at 'Jang Sa tham, Lijiang,
-    # 1608–1621 for the Naxi ruler Mu Zeng, moved to Lithang in 1698) — as
+    # completed in 1621, later moved to Lithang) — as
     # the full e-texts served by rKTs, Resources for Kanjur and Tanjur
     # Studies (Vienna; github.com/brunogml/rKTs). The e-texts are
     # Adarsha's (etexts/README.md: "H | Adarsha", "J | Adarsha"), laid on
@@ -97,17 +97,21 @@ module Nabu
         Edition.new(
           sigla: "H", name: "Lhasa",
           catalog: File.join("Collections", "H Lhasa Kanjur", "H.xml"), etexts: File.join("etexts", "H"),
-          date: { "not_before" => 1920, "not_after" => 1934, "class" => "edition",
-                  "raw" => "Lhasa (Zhol) Kanjur: blocks carved 1920–1934 under the Thirteenth Dalai Lama" },
+          # rKTs' own collection page: "In the early 20th century a new set of
+          # carved block were produced in Lhasa … The work was completed in 1934."
+          date: { "not_before" => 1900, "not_after" => 1934, "class" => "edition",
+                  "raw" => "Lhasa (Zhol) Kanjur: blocks carved in the early 20th century, completed 1934 (rKTs)" },
           imprint: "Zhol par khang, Lhasa"
         ),
         Edition.new(
           sigla: "J", name: "Lithang",
           catalog: File.join("Collections", "J Lithang Kanjur", "J.xml"), etexts: File.join("etexts", "J"),
-          date: { "not_before" => 1608, "not_after" => 1623, "class" => "edition",
-                  "raw" => "'Jang Sa tham / Lithang Kanjur: blocks carved at Lijiang 1608–1621 for the Naxi " \
-                           "ruler Mu Zeng (Karma Mi pham bsod nams rab brtan), the edition's par byang dated " \
-                           "Tianqi 3 (1623); the blocks moved to Lithang in 1698" },
+          # rKTs' own collection page: "Date of production: 1621 … this edition
+          # which was completed in 1621"; the upper bound is the edition's own
+          # par byang, dated Tianqi 3 (1623).
+          date: { "not_before" => 1621, "not_after" => 1623, "class" => "edition",
+                  "raw" => "'Jang Sa tham / Lithang Kanjur: completed at Lijiang in 1621 (rKTs), the " \
+                           "edition's par byang dated Tianqi 3 (1623); the blocks were later moved to Lithang" },
           imprint: "'Jang Sa tham (Lijiang), later Lithang"
         )
       ].freeze
@@ -124,8 +128,8 @@ module Nabu
         license: "Repository README, verbatim: \"The data is under the CC0 License. If you use these files we " \
                  "ask you to provide a reference to this github repository and to the rKTs project.\" The " \
                  "e-texts are Adarsha's (etexts/README.md: H and J \"Adarsha\"), which states no licence; the " \
-                 "texts themselves — canonical scripture, the Lhasa blocks of 1920–1934 and the Lithang blocks " \
-                 "of 1608–1621 — are public domain. Admitted with credit.",
+                 "texts themselves — canonical scripture, the Lhasa blocks completed in 1934 and the Lithang blocks " \
+                 "completed in 1621 — are public domain. Admitted with credit.",
         license_class: "attribution",
         upstream_url: REPO_URL,
         parser_family: "rkts-etext",
