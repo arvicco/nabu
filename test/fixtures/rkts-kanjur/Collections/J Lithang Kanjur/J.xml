@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<outline>
+Lithang Kanjur
+
+<item>
+<rkts>18</rkts>
+<ref>J19</ref>
+<loc><set>MW4CZ7445</set><vol>sna tshogs, ka</vol><voln>34</voln><json>1KG9901</json><psection>sna tshogs</psection><p>164b8-167a6</p></loc>
+<tib>'phags pa bcom ldan 'das ma shes rab kyi pha rol tu phyin pa lnga bcu pa'o</tib>
+<skttrans></skttrans>
+<coloph>'phags pa bcom ldan 'das ma shes rab kyi pha rol tu phyin pa lnga bcu pa rdzogs s+ho//</coloph>
+<note></note>
+</item>
+
+<item>
+<rkts>23</rkts>
+<ref>J20</ref>
+<loc><set>MW4CZ7445</set><vol>sna tshogs, ka</vol><voln>34</voln><json>1KG9901</json><psection>sna tshogs</psection><p>167a6-167b4</p></loc>
+<tib>de bzhin gshegs pa thams cad kyi yum shes rab kyi pha rol tu phyin ma yi ge gcig ma zhes bya ba</tib>
+<skttrans></skttrans>
+<coloph>de bzhin gshegs pa thams cad kyi yum shes rab kyi pha rol tu phyin ma yi ge gcig ma zhes bya ba rdzogs so//</coloph>
+<note></note>
+</item>
+
+<item>
+<rkts>249</rkts>
+<ref>J191</ref>
+<loc><set>MW4CZ7445</set><vol>mdo sde, za</vol><voln>61</voln><json>1KG9928</json><psection>mdo sde</psection><p>61a2-61b4</p></loc>
+<tib>'phags pa chos bzhi bstan pa zhes bya ba theg pa chen po'i mdo</tib>
+<skttrans>Ar+ya tsa tur d+harma nir de sha na nA ma ma hA yA na sU tra</skttrans>
+<coloph>'phags pa chos bzhi bstan pa zhes bya ba theg pa chen po'i mdo/_/rdzogs so//_//rgya gar gyi mkhan po su ren dra bo d+hi dang/_zhu chen gyi lo ts+tsha ba ban de ye shes sdes bsgyur cing zhus te gtan la phab pa//</coloph>
+<coltitle>'phags pa chos bzhi bstan pa zhes bya ba theg pa chen po'i mdo</coltitle>
+<translator>rgya gar gyi mkhan po su ren dra bo d+hi<rid>bdr:P8228</rid></translator>
+<translator>zhu chen gyi lo ts+tsha ba ban de ye shes sde<rid>bdr:P8205</rid></translator>
+<note></note>
+</item>
+
+<item>
+<rkts>250</rkts>
+<ref>J192</ref>
+<loc><set>MW4CZ7445</set><vol>mdo sde, za</vol><voln>61</voln><json>1KG9928</json><psection>mdo sde</psection><p>61b4-62a5</p></loc>
+<tib>chos bzhi pa'i mdo</tib>
+<skttrans>tsa tur d+harma ka sU tra</skttrans>
+<coloph>chos bzhi pa'i mdo/_/rdzogs so//</coloph>
+<coltitle>chos bzhi pa'i mdo</coltitle>
+<note></note>
+</item>
+
+<item>
+<rkts>261</rkts>
+<ref>J202(b)</ref>
+<loc><set>MW4CZ7445</set><vol>mdo sde, za</vol><voln>61</voln><json>1KG9928</json><psection>mdo sde</psection><p>302a7-331a7</p></loc>
+<tib>'phags pa thabs mkhas pa zhes bya ba theg pa chen po'i mdo</tib>
+<skttrans>Ar+ya u pa ya kau sha l+ya nA ma ma hA yA na sU tra</skttrans>
+<coloph>thabs mkhas pa zhes bya ba theg pa chen po'i mdo rdzogs s+ho/_/sh+la ka drug brgya ste bam po gnyis//</coloph>
+<coltitle>thabs mkhas pa zhes bya ba theg pa chen po'i mdo</coltitle>
+<bampo>1.<loc><set></set><vol>mdo sde, za</vol><voln>61</voln><json>1KG9928</json><psection>mdo sde</psection><p>302a7</p></loc></bampo>
+<bampo>2.<loc><set></set><vol>mdo sde, za</vol><voln>61</voln><json>1KG9928</json><psection>mdo sde</psection><p>317b4</p></loc></bampo>
+<note>The consecration formula is inserted on the end of the colophon.</note>
+</item>
+
+<item>
+<rkts>825</rkts>
+<loc><set>MW4CZ7445</set><vol>rgyud 'bum, wa</vol><voln>103</voln><json>1KG9970</json><psection>rgyud 'bum</psection><p>1b1-106a8</p></loc>
+<tib>de bzhin gshegs pa thams cad kyi thugs gsang ba'i ye shes don gyi snying po khro bo rdo rje'i rigs kun 'dus rig pa'i mdo rnal 'byor grub pa'i rgyud ces bya ba theg pa chen po'i mdo</tib>
+<skttrans></skttrans>
+<coloph></coloph>
+<note></note>
+</item>
+</outline>

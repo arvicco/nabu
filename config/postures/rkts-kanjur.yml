@@ -1,0 +1,15 @@
+sources:
+  rkts-kanjur:   # 02-sources row 494
+    # kind: machine-postured — kind_map.yml source_kind scripture (the derge shelves' fold).
+    lect: {posture: identity, note: "xct — the canonical translation language, Classical Tibetan, on
+        every document; nothing upstream names a finer stage, and the Lithang volumes' Chinese
+        margin titles fall on the 1a title pages no text owns"}
+    dating: {posture: dated, note: "each edition's block-carving years as the edition-class envelope
+        (Lhasa 1920–1934, Lithang 1608–1623 incl. the par byang's Tianqi 3 dedication) — a per-edition
+        constant, :structured lane; the texts themselves are 8th–14th-century translations whose
+        colophons carry no dates (declared coarse)"}
+    places: {posture: unplaced, note: "the printing places ride metadata 'imprint' (Zhol, Lhasa;
+        'Jang Sa tham, later Lithang) beside the edition date, never a place claim; the catalogue's
+        translationplace field is empty on all but one Lithang item"}
+    script: {posture: implied, note: "held in EWTS (Extended Wylie) romanization throughout — the
+        artifact script, Tibetan dbu can xylographs, rides config/artifact_scripts.yml"}

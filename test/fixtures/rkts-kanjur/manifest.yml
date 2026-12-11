@@ -1,0 +1,58 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Everything is fetched at the commit 0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179;
+# the volume e-texts and catalogues are documented TRIMS (fetched for
+# URL-liveness only, never byte-compared), so adapter_test stays null.
+source: rkts-kanjur
+adapter_test: null
+retrieved: 2026-12-11
+files:
+  - path: etexts/README.md
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/etexts/README.md
+    whole: true
+    trim: none
+  - path: etexts/H/4036.xml
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/etexts/H/4036.xml
+    whole: false
+    trim: lines 1-6, 6512-6516 of the 6,516-line original (head + tail of H6, volume 10)
+  - path: etexts/H/4037.xml
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/etexts/H/4037.xml
+    whole: false
+    trim: lines 1-5, 6930-6934, 7109 of the 7,109-line original (head + tail of H6, volume 11)
+  - path: etexts/H/4060.xml
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/etexts/H/4060.xml
+    whole: false
+    trim: lines 1-2, 3459-3549, 6174 of the 6,174-line original (H21-H23, folios 248b6-255a5)
+  - path: etexts/H/4073.xml
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/etexts/H/4073.xml
+    whole: false
+    trim: lines 1-5, 6555-6559 of the 6,559-line original (head + tail of H95)
+  - path: etexts/H/4126.xml
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/etexts/H/4126.xml
+    whole: true
+    trim: none (upstream's 0-byte placeholder volume)
+  - path: etexts/J/1KG9901.xml
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/etexts/J/1KG9901.xml
+    whole: false
+    trim: lines 1-3, 2618-2663, 4546 of the 4,546-line original (J19, J20)
+  - path: etexts/J/1KG9928.xml
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/etexts/J/1KG9928.xml
+    whole: false
+    trim: lines 1-3, 988-1009, 4819-4823, 5282-5285 of the 5,285-line original (J191, J192, head + tail of J202(b))
+  - path: etexts/J/1KG9977.xml
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/etexts/J/1KG9977.xml
+    whole: false
+    trim: lines 1-9, 935 of the 935-line original (the uncatalogued par byang volume head)
+  - path: Collections/H Lhasa Kanjur/H.xml
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/Collections/H%20Lhasa%20Kanjur/H.xml
+    whole: false
+    trim: header + items H6, H21, H22, H23, H95, H95a, H95b of 812
+  - path: Collections/J Lithang Kanjur/J.xml
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/Collections/J%20Lithang%20Kanjur/J.xml
+    whole: false
+    trim: header + items J19, J20, J191, J192, J202(b) and the ref-less rkts-825 item, of 1,121
+  - path: Collections/D Derge Kanjur/D.xml
+    url: https://raw.githubusercontent.com/brunogml/rKTs/0d1f88cb5d8eefc4c02c823ca6ad4ec6e277c179/Collections/D%20Derge%20Kanjur/D.xml
+    whole: false
+    trim: header + items D6, D18, D23, D94, D249, D250, D261 of 1,122

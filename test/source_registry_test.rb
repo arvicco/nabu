@@ -1258,7 +1258,7 @@ class SourceRegistryTest < Minitest::Test
     assert_equal %w[titus-khotanese titus-tocharian-a titus-tocharian-b], registry.blocked_axis_members("buddhist"),
                  "the grant-gated TITUS Buddhist corpora ride buddhist, excluded from the public listing"
     assert_equal %w[bdrc-transcriptions cbeta derge-kangyur derge-tengyur dpd e84000 gretil lotsawa-house mvp
-                    osbct ptg sarit suttacentral tipitaka-lk],
+                    osbct ptg rkts-kanjur sarit suttacentral tipitaka-lk],
                  registry.public_axis_members("buddhist").sort
   end
 
