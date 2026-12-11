@@ -392,6 +392,10 @@ module Nabu
           #                            label (the print IS the document), else the typed Created
           #                            From/To year, else the joined wiki work's Year; place = the
           #                            imprint's first town
+          "nrich-geumseokmun" => :structured, # the record's 연대: every year it names outside the
+          #                                     reign glosses (and centuries), as their envelope; no
+          #                                     year → the era's (시대) dynasty span, raw "era: …";
+          #                                     place = the find-spot (출토지) as written
           "ntvmr" => :structured, # the INTF Liste's century field (III, IV/V, '1291/92') → the
           #                         envelope of every century/year it names; no class (the
           #                         manuscript's own date); the holding library rides metadata

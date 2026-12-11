@@ -1,0 +1,32 @@
+nrich-geumseokmun:   # 02-sources row 495
+  adapter: Nabu::Adapters::NrichGeumseokmun
+  adopted: "2026-12-11"
+  cjk_index: true   # the CJK bigram substring lane: the readings are Literary Chinese
+  # korean: the peninsula's inscriptions from Lelang and the Three Kingdoms to
+  # the colonial period; epigraphy: the documentary corpus at the object grain
+  # (find-spots, materials, the readings of several scholars side by side).
+  axes: [korean, epigraphy]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual   # a slowly growing database; a re-sync asks only for pages not yet held
+  index_policy: deferred   # paced-crawl citizen: 14 slices of 500 pages; the index runs once after the load
+  # 한국금석문 — the Korean inscriptions database of the National Research
+  # Institute of Cultural Heritage (국립문화유산연구원), portal.nrich.go.kr:
+  # the keyless Open API (idx=51, read over http in ranges of 500 rows; 6,557
+  # rows at the 2026-12-11 census, metadata only) is the universe, and each
+  # record page (ksmUsrView.do, stored gzipped under inscriptions/) is the
+  # document: every 판독문 reading → one passage per line
+  # (urn:nabu:nrich-geumseokmun:<ksm_idx>:<pan_idx>.<k>), Literary Chinese
+  # (lzh) or, line by line, Korean (ko) where the Hangul outnumbers the Han.
+  # Mined per record: the 연대 date (else the era's span), the find-spot
+  # (출토지), material, type, the genre term of the name (kind_map).
+  # The bulk 판독/해석문 Excel export is rejected (its name and label columns
+  # are empty). Paced at one request in five seconds, 500 pages a sync,
+  # resumable via .nrich-geumseokmun-crawl.json.
+  # LICENCE: KOGL Type 1 (공공누리 제1유형, attribution) on the Open API and
+  # Data Set pages and on 6,548 of the 6,554 records; the record's own code
+  # rides metadata "license".
+  # The modern Korean translations (해석문) ride as -ko siblings under Type 0/1
+  # records only (the five Type 4 and one Type 2 records keep theirs out).
+  translations: true
+  siblings: ["-ko"]   # literal tail — ksm_idx values are bare integers, never ending in -ko
+  license_watch: https://portal.nrich.go.kr/kor/apiView.do?menuIdx=665&idx=51&data_table=RP_KSM

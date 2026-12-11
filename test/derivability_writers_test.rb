@@ -223,6 +223,12 @@ class DerivabilityWritersTest < Minitest::Test
   # lines under sample/<Q-id>.jsonl, and in the all scope the pinned parts
   # with their index and stamp under parts/ (tmp+rename) — the fetched
   # asset, the same law kind.
+  # The nrich-geumseokmun adapter writes canonical/nrich-geumseokmun/ inside
+  # Adapter#fetch: the Open API census ranges under catalog/rows-*.xml
+  # (written only after the whole census passed its truncation defense)
+  # and the record pages under inscriptions/<ksm_idx>.html.gz (gzipped,
+  # tmp+rename); its .nrich-geumseokmun-crawl.json ledger is written by the
+  # paced-crawl engine — the same crawl law kind.
   # The e-rara adapter writes canonical/e-rara/ inside Adapter#fetch: the
   # dropped title list (moved in by ManualDrop with its .manual-fetch.json
   # pin), each work's METS under works/<otid>.xml and each title's MODS
@@ -462,7 +468,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/mnc_wikisource.rb nabu/adapters/shiratori_shm.rb nabu/adapters/nb_no.rb
     nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
-    nabu/adapters/bokselskap.rb nabu/adapters/comma.rb
+    nabu/adapters/bokselskap.rb nabu/adapters/comma.rb nabu/adapters/nrich_geumseokmun.rb
     nabu/adapters/e_rara.rb nabu/adapters/rea.rb
     nabu/language_shelf.rb nabu/lemma_shelf.rb nabu/date_shelf.rb nabu/meter_shelf.rb
     nabu/library_shelf.rb nabu/note_shelf.rb

@@ -4841,3 +4841,48 @@ sources:
       "iMuseum": "the archive the items were transcribed from, not a genre (2)"
       "Manx Miscelleny": "an anthology title, not a genre (1)"
       "Brooillagh 2": "a collection title — Manx words and phrases found inside English texts (1)"
+  nrich-geumseokmun:  # census 2026-12-11: the 6,554 Open API record names. The database's own
+    #                   type field (유형: 비, 묘지, 종, 와·전 …) names the object, not the text;
+    #                   the genre is the term the record's name ends in, cut at parse time
+    #                   (NrichGeumseokmun::GENRE_TERMS, the longest term) — 3,863 names carry
+    #                   one; 2,691 (a bare 비, objects: bells, mirrors, tiles, seals, vessels)
+    #                   carry none and make no claim. Counts = API records.
+    facet: genre
+    map:
+      # -- the tomb: steles and epitaph tablets
+      "신도비": funerary/epitaph                 # 547 — the spirit-path stele, the dead man's life
+      "묘갈": funerary/epitaph                   # 483 — the round-headed grave stele
+      "묘갈명": funerary/epitaph                 # 2
+      "묘표": funerary/epitaph                   # 368 — the grave marker with its short epitaph
+      "묘비": funerary/epitaph                   # 274
+      "묘지명": funerary/epitaph                 # 210 — the buried epitaph tablet with its verse
+      "묘지": funerary/epitaph                   # 177
+      "지석": funerary/epitaph                   # 41 — the buried tablet (誌石)
+      "릉표": funerary/epitaph                   # 45 — a royal tomb's marker stele
+      "능표": funerary/epitaph                   # 2
+      "영비": funerary/epitaph                   # 1 — 靈碑, the Yi Yuntak tomb stele (1536)
+      "탑비": funerary/epitaph                   # 103 — a monk's stupa stele, his life and verse
+      # -- honors for persons
+      "불망비": honorific                        # 497 — "never forgotten": an official's merit stele
+      "선정비": honorific                        # 339 — good-government stele for a magistrate
+      "송덕비": honorific                        # 98 — a stele praising virtue
+      "거사비": honorific                        # 66 — raised when a magistrate left office
+      "공덕비": honorific                        # 18
+      "청덕비": honorific                        # 18
+      "애민비": honorific                        # 23
+      "정려비": honorific                        # 77 — the state's gate-of-honor stele for virtue
+      "효자비": honorific                        # 77 — for a filial son
+      "열녀비": honorific                        # 14 — for a virtuous woman
+      "충신비": honorific                        # 0 at the census — a loyal subject's stele
+      "유허비": honorific                        # 146 — marks where a worthy lived or stayed
+      # -- the built thing, the realm, the altar
+      "중수비": building                         # 23 — repair of a temple, shrine or bridge
+      "중건비": building                         # 5
+      "창건비": building                         # 4
+      "순수비": royal                            # 3 — King Jinheung's tour steles (568)
+      "척화비": royal                            # 26 — the regent's 1871 edict against the West
+      "정계비": boundary                         # 1 — the 1712 Mount Baekdu boundary stele
+      "제단비": ritual                           # 11 — an altar's stele
+      "단비": ritual                             # 16
+      # 사적비 (85), 기적비 (27), 기념비 (36) — a place's or an event's record stele — have
+      # no house class (no commemorative head) and stay unmapped, counted.
