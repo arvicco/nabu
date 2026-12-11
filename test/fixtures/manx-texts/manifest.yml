@@ -1,0 +1,99 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Files from the Manx corpus repository (github.com/david-allison/manx-search-data,
+# master at cde76d2, 2026-12-07), commit-addressed raw URLs. tree/ and defects/
+# prefix upstream's own paths. Four CSVs and one CSV specimen are trims, so
+# adapter_test stays null.
+source: manx-texts
+adapter_test:
+retrieved: '2026-12-11'
+files:
+- path: "defects/OpenData/NedBeg/A Parable Against Persecution in Imitation of Scripture Language/document.csv"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/NedBeg/A%20Parable%20Against%20Persecution%20in%20Imitation%20of%20Scripture%20Language/document.csv
+  whole: false
+  trim: "lines 1–9 of 16 (line 9 carries the 0x92 byte), every kept line byte-identical"
+- path: "defects/OpenData/NedBeg/A Parable Against Persecution in Imitation of Scripture Language/license.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/NedBeg/A%20Parable%20Against%20Persecution%20in%20Imitation%20of%20Scripture%20Language/license.txt
+  whole: true
+  trim: none
+- path: "defects/OpenData/NedBeg/A Parable Against Persecution in Imitation of Scripture Language/manifest.json.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/NedBeg/A%20Parable%20Against%20Persecution%20in%20Imitation%20of%20Scripture%20Language/manifest.json.txt
+  whole: true
+  trim: none
+- path: tree/LICENSE
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/LICENSE
+  whole: true
+  trim: none
+- path: "tree/OpenData/Acts/Slattysyn 1908/document.csv"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Acts/Slattysyn%201908/document.csv
+  whole: false
+  trim: "lines 1–13 and 92–93 of 94 (header, the title rows, two Acts' abstracts, the untranslated English row and the row after it), every kept line byte-identical"
+- path: "tree/OpenData/Acts/Slattysyn 1908/license.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Acts/Slattysyn%201908/license.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/Acts/Slattysyn 1908/manifest.json.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Acts/Slattysyn%201908/manifest.json.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/Brooillagh 2/document.csv"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Brooillagh%202/document.csv
+  whole: false
+  trim: "lines 1–6 of 545 (header + five dated fragments), every kept line byte-identical"
+- path: "tree/OpenData/Brooillagh 2/license.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Brooillagh%202/license.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/Brooillagh 2/manifest.json.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Brooillagh%202/manifest.json.txt
+  whole: true
+  trim: none
+- path: tree/OpenData/Carn/README.md
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Carn/README.md
+  whole: true
+  trim: none
+- path: tree/OpenData/Carn/license.txt
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Carn/license.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/Homilies/Balley Beg/document.csv"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Homilies/Balley%20Beg/document.csv
+  whole: false
+  trim: "lines 1–11 of 86 (header + the title page and the first story paragraphs), every kept line byte-identical"
+- path: "tree/OpenData/Homilies/Balley Beg/license.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Homilies/Balley%20Beg/license.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/Homilies/Balley Beg/manifest.json.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Homilies/Balley%20Beg/manifest.json.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/NedBeg/Ayr yn Toilshey/document.csv"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/NedBeg/Ayr%20yn%20Toilshey/document.csv
+  whole: true
+  trim: none
+- path: "tree/OpenData/NedBeg/Ayr yn Toilshey/license.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/NedBeg/Ayr%20yn%20Toilshey/license.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/NedBeg/Ayr yn Toilshey/manifest.json.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/NedBeg/Ayr%20yn%20Toilshey/manifest.json.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/secular printed material - 1921 - 1973/Giense Manninagh/document.csv"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Giense%20Manninagh/document.csv
+  whole: false
+  trim: "the header line only (the rejected modern specimen keeps no text)"
+- path: "tree/OpenData/secular printed material - 1921 - 1973/Giense Manninagh/license.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Giense%20Manninagh/license.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/secular printed material - 1921 - 1973/Giense Manninagh/manifest.json.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Giense%20Manninagh/manifest.json.txt
+  whole: true
+  trim: none
+- path: tree/README.md
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/README.md
+  whole: true
+  trim: none

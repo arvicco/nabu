@@ -99,7 +99,7 @@ Gothic on the proiel/ud treebanks beside the West and North Germanic branches: O
 
 Continental Celtic epigraphy (RIIG, Lexicon Leponticum and its word shelf), ogham Primitive Irish, CorPH's Early Irish, the St Gall Priscian glosses in Latin and Old Irish, the UD Old Irish treebanks, the kaikki attested-Celtic extracts riding wiktionary-recon, and the GPC open subset as the Welsh dictionary shelf.
 
-**Members** (12): `br-wikisource`, `corph`, `cy-wikisource`, `gpc`, `lexlep`, `lexlep-words`, `ogham`, `riig`, `stgall-priscian`, `ud`, `wiktionary-br`, `wiktionary-recon`
+**Members** (13): `br-wikisource`, `corph`, `cy-wikisource`, `gpc`, `lexlep`, `lexlep-words`, `manx-texts`, `ogham`, `riig`, `stgall-priscian`, `ud`, `wiktionary-br`, `wiktionary-recon`
 
 ### italic
 

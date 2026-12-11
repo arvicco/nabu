@@ -1,0 +1,21 @@
+sources:
+  manx-texts:   # 02-sources row 498
+    # kind machine-postured — kind_map.yml facet genre (the manifest's type
+    # labels and the collection folders).
+    lect: {posture: pending, note: "candidate: gv (Manx, glottocode manx1243) as a registry anchor
+        under mga, the Goidelic sister of ga and gd, with the 639-3 alias glv → gv in the codemap.
+        Until the node exists every work carries bare gv; the corpus is classical (pre-1930)
+        Manx throughout — the 1748 Bible orthography of the religious prints, the 19th-century
+        newspaper Manx and Edward Faragher's own spelling — with no stage split proposed (the
+        attested record begins with Phillips's Prayer Book, c. 1610, and runs unbroken to the
+        last native speakers). Rows upstream marks as English or Latin carry en / la"}
+    dating: {posture: dated, note: "every taken work dated: the manifest's created date (a
+        one-year envelope, the day raw) or its createdCircaStart/End pair, else the fragment
+        collections' row Date cells (envelope of the row years) — :structured, no class. The
+        same date decides the 1930 rights cut"}
+    places: {posture: unplaced, note: "no place field: the collection is the Isle of Man's own
+        literature; one work carries placeOfPublication (kept raw), and localities named in
+        author strings ('Walter Clarke, Ramsey', 'Edward Faragher, Cregneash') ride raw"}
+    script: {posture: implied, note: "Latin alphabet, the English-based Manx orthography of the
+        prints as transcribed; Edward Faragher's papers in the transcriber's corrected spelling
+        with his own as the diplomatic annotation"}

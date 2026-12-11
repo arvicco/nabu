@@ -4611,3 +4611,85 @@ sources:
     #                   alike; no per-charter type field. Instruments of law dominate, so the
     #                   whole-source claim is the legal head, never a sub.
     source_kind: legal
+  manx-texts:         # census 2026-12-11: the 438 works dated before 1930 (the loaded slice),
+    #                   whole dry parse. Two labels per work: the manifest's own "type" (where
+    #                   it has one, split at " / " at parse time — "Poem / Prayer") and the
+    #                   collection folder the work sits in. Folders that are a genre fold;
+    #                   folders named for a person, a period or an archive are declared not-genre.
+    #                   Counts = works carrying the label.
+    facet: genre
+    map:
+      # -- the manifest's type labels
+      "Poem": literary/poetry                    # 20 — incl. "poem"; ballads, laments, occasional verse
+      "Tract": theology                          # 11 — the Manx versions of the Religious Tract
+      #                                            Society's tracts: edifying narratives and doctrine
+      #                                            for the faithful — prose of faith, no one sub
+      "Letter": letter                           # 9
+      "humorous vignette": literary/narrative/tale  # 7 — short comic prose sketches in the newspapers
+      "Bannag": literary/narrative/tale          # 5 — Manx "bannag", a short yarn or anecdote
+      "folklore": literary/narrative/tale        # 5 — incl. "Folklore"; told folk tales and beliefs
+      "Traditionary Ballad": literary/poetry     # 4
+      "Story": literary/narrative/tale           # 4
+      "folk story": literary/narrative/tale      # 4 — incl. "Folk Story"
+      "Ballad": literary/poetry                  # 3
+      "Arrane": literary/poetry                  # 2 — Manx "arrane", a song
+      "song": literary/poetry                    # 2 — the lyric as printed
+      "Prayer": hymn-prayer/prayer               # 2 — incl. the "Poem / Prayer" half
+      "Advert": periodical/newspaper             # 2 — a newspaper's advertisement matter, in Manx
+      "newspaper advertisement'": periodical/newspaper  # 1 — upstream's spelling, the stray quote kept
+      "letter to a newspaper": letter            # 1 — the "/ editorial" half folds below
+      "Letter to the newspaper.": letter         # 1
+      "editorial": periodical/newspaper          # 1
+      "Current affairs": periodical/newspaper    # 1 — a newspaper column
+      "Religious Song": hymn-prayer/hymn         # 1
+      "Hymn": hymn-prayer/hymn                   # 1
+      "Hymns": hymn-prayer/hymn                  # 1 — Killey's Manx Watts, Divine Songs for children
+      "Carval": hymn-prayer/hymn                 # 1 — the Manx carval, the carol sung at Oie'l Verree
+      "Printed Carval": hymn-prayer/hymn         # 2 — incl. "printed carval"
+      "Political Broadside": oratory             # 1 — a printed address to the voters: speech to persuade
+      "Speech": oratory                          # 1
+      "Sermon": sermon                           # 1
+      "religious poem on the fall of man": literary/poetry  # 1 ("…man?" — the global ? strip)
+      "Lament": literary/poetry                  # 1 — the "Poem / Lament" half: a secular elegy
+      "Folk Song": literary/poetry               # 1
+      "humorous verse": literary/poetry          # 1
+      "Children's rhymes": literary/poetry       # 1
+      "Official Letter": letter/official         # 1 — the "Printed Pamphlet / Official Letter /
+      #                                            Translation." work; its other halves are deliberate
+      "Proverbs": literary/wisdom/proverbs       # 1 — also the Proverbs folder
+      "word list": lexical/word-list             # 1
+      "culinary": scholarly/recipe               # 1 — Manx dishes and their recipes
+      # -- the collection folders that name a genre
+      "Acts": legal/law                          # 32 — the Manx abstracts of the Acts of Tynwald
+      #                                            promulgated on Tynwald Hill, 1901–1929
+      "Ballads": literary/poetry                 # 19
+      "Tracts": theology                         # 11 — as "Tract" above
+      "Homilies": sermon/homily                  # 8 — the Manx Book of Homilies (1820–1830) and
+      #                                            two narrative tracts filed with them
+      "Letters": letter                          # 4
+      "Religious Songs": hymn-prayer/hymn        # 2
+      "Carvals": hymn-prayer/hymn                # 2
+      "Sermons Project": sermon                  # 1
+    deliberate:
+      "Printed Pamphlet": "a print format, not a genre — beside the work's Official Letter label (1)"
+      "Printed sheet": "a print format, not a genre (1)"
+      "Translation.": "a relation to another text, not a genre — beside Official Letter (1)"
+      "various": "a miscellany's own label — Roeder's Manx Notes and Queries, no one kind (1)"
+      "biographical, folklore, scientific, music": "a miscellany's topic list, no one kind (1)"
+      "NedBeg": "a person's papers — Edward Faragher (Ned Beg Hom Ruy) of Cregneash: poems, hymns,
+        letters, stories and translations alike (165)"
+      "Ann Kneale": "a translator's name — her Manx versions of Methodist tracts carry no further
+        label (6)"
+      "J J Knnen": "a person's name (J. J. Kneen), not a genre (1)"
+      "secular printed material 1750-1900": "a period shelf of secular print — every kind (119)"
+      "secular printed material - 1900 - 1921": "a period shelf of secular print — every kind (40)"
+      "secular printed material - 1921 - 1973": "a period shelf of secular print — every kind (6)"
+      "secular printed material - 1921 - 1990": "a period shelf of secular print — every kind (2)"
+      "miscellaneous religious printed 1600 - 1900": "a period shelf of religious print — catechisms,
+        sermons, hymns, scripture portions alike (8)"
+      "religious printed material 20C": "a period shelf of religious print (1)"
+      "temperance": "a cause, not a genre — temperance songs, addresses and tracts alike (4)"
+      "temperance - methodist": "a cause, not a genre (1)"
+      "iMuseum": "the archive the items were transcribed from, not a genre (2)"
+      "Manx Miscelleny": "an anthology title, not a genre (1)"
+      "Brooillagh 2": "a collection title — Manx words and phrases found inside English texts (1)"

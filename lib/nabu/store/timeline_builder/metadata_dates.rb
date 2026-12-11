@@ -338,6 +338,10 @@ module Nabu
           "makhzan" => :structured, # each Ottoman manuscript's Volume Date (the copy: a year,
           #                           "c. 1500" circa, "17th c." a century), no class; place =
           #                           upstream's Place of Origin when named (polity grain)
+          "manx-texts" => :structured, # each work's manifest date (created: one year; the
+          #                              createdCircaStart/End pair) or, for the fragment
+          #                              collections, the envelope of the rows' Date cells;
+          #                              no class; no place field
           "mazarinades" => :structured, # the bibliographic entry's typed dates (Moreau,
           #                               Mazarine, Carrier …: the narrowest year envelope);
           #                               place = the imprint pubPlace + its GeoNames ref
