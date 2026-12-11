@@ -1265,6 +1265,23 @@ then `rsync -a /Volumes/Drive/nabu/ ./` in the checkout, then
 `bin/nabu reconstruct check reconstruction-manifest.yml`; the Book's §7
 gives the restore order for the combined set.
 
+### Rehearsing on one machine
+
+`NABU_TRANSFER_VOLUMES` (folders separated by `:`) stands in for
+`/Volumes` in the search `receive` and `check` make — a drill aid. A
+scratch folder of pretend drives and two scratch clones (the sending
+one with a catalog: a few sources enabled and synced) rehearse the
+whole move without a second machine or a real drive:
+
+```sh
+export NABU_TRANSFER_VOLUMES=/path/to/scratch/vol
+# in the sending clone
+bundle exec bin/nabu reconstruct backupset --whole --export /path/to/scratch/vol/Drive/nabu-move
+# in the receiving clone
+bin/nabu reconstruct check
+bin/nabu reconstruct receive
+```
+
 ### Checking an arrival
 
 - `bin/nabu reconstruct check [MANIFEST] [--root DIR] [--scope SCOPE]` —

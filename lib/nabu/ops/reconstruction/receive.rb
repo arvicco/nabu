@@ -362,7 +362,7 @@ module Nabu
             name = File.basename(target)
             return [] unless File.directory?(dir)
 
-            Dir.children(dir).filter_map do |child|
+            Dir.children(dir).sort.filter_map do |child|
               path = File.join(dir, child)
               path if child.match(RSYNC_TEMP)&.[](1) == name && temp_here?(path)
             end
