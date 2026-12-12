@@ -81,6 +81,48 @@ anchors:
     stages:
       pro: {name: Proto-Celtic, mode: reconstructed, ord: 5, wikt: cel-pro}
 
+  cel-bry:
+    name: Brythonic
+    kind: family
+    parent: cel
+    glottocode: bryt1239
+    note: "Wiktionary's family code cel-bry (alias Brittonic); no ISO
+           639-5 code. The P-Celtic branch of Britain and Brittany:
+           Welsh, Cornish and Breton, the extinct Cumbric of the Old
+           North (ISO xcb, unminted) and — on the commoner reading —
+           Pictish (xpi, whose edge stays unclaimed, see its note).
+           Wiktionary splits it into Western Brythonic (cel-brw: Welsh,
+           Cumbric) and Southwestern Brythonic (cel-brs: Cornish,
+           Breton); both stay prose — no consumer separates them and
+           neither carries a reconstruction (the zle precedent).
+           Wiktionary and Glottolog (Celtic > Insular Celtic >
+           Brythonic) hang it on Insular Celtic (cel-ins); that clade
+           is contested against the Gallo-Brittonic (P-Celtic)
+           grouping, and the registry already hangs the Goidelic line
+           (pgl) directly on cel:pro, so the edge is cel and Insular
+           Celtic stays prose — the contested-intermediates
+           discipline. Descent: owl, oco and obt continue cel-bry:pro.
+           Corpus: none at family grain; the reconstruction is its
+           first consumer"
+    stages:
+      pro: {name: Proto-Brythonic, mode: reconstructed, ord: 5, wikt: cel-bry-pro,
+            note: "British Celtic, the common ancestor of Welsh, Cornish
+                   and Breton, spoken across Britain south of the Forth
+                   until the 5th–6th c., when the loss of final
+                   syllables and syncope (Jackson's chronology) yield
+                   the Neo-Brittonic languages. Known from names in
+                   Greek and Latin sources (Ptolemy's Geography, the
+                   Antonine Itinerary, the Vindolanda tablets), Late
+                   Iron Age coin legends and the loan relations with
+                   Latin and Old English; the comparative
+                   reconstruction follows Jackson, Language and History
+                   in Early Britain (1953) and Schrijver, Studies in
+                   British Celtic Historical Phonology (1995).
+                   Wiktionary's Early and Late Brythonic (bry-ear,
+                   bry-lat) are etymology-only slices of this stage and
+                   stay unminted. Corpus: the Wiktionary Proto-Brythonic
+                   reconstruction pages (798 senses)"}
+
   # ── Latin and Romance ──────────────────────────────────────────────────────
 
   lat:
@@ -1357,7 +1399,10 @@ anchors:
 
   owl:
     name: Old Welsh
-    parent: cel:pro
+    parent: cel-bry:pro
+    note: "parent re-wired 2026-12-12 from cel:pro to the newly minted
+           cel-bry:pro (the most-specific-ancestor rule, the sl/zls
+           precedent); Western Brythonic (cel-brw) stays prose"
 
   wlm:
     name: Middle Welsh
@@ -1389,7 +1434,10 @@ anchors:
 
   obt:
     name: Old Breton
-    parent: cel:pro
+    parent: cel-bry:pro
+    note: "parent re-wired 2026-12-12 from cel:pro to the newly minted
+           cel-bry:pro (the most-specific-ancestor rule, the sl/zls
+           precedent); Southwestern Brythonic (cel-brs) stays prose"
 
   xbm:
     name: Middle Breton
@@ -1414,7 +1462,10 @@ anchors:
 
   oco:
     name: Old Cornish
-    parent: cel:pro
+    parent: cel-bry:pro
+    note: "parent re-wired 2026-12-12 from cel:pro to the newly minted
+           cel-bry:pro (the most-specific-ancestor rule, the sl/zls
+           precedent); Southwestern Brythonic (cel-brs) stays prose"
 
   cnx:
     name: Middle Cornish
@@ -2162,6 +2213,23 @@ anchors:
       ved: {name: Vedic Sanskrit,     ord: 10, note: "IANA variant precedent: sa-vaidika"}
       epi: {name: Epic Sanskrit,      ord: 20, note: "IANA variant precedent: sa-itihasa"}
       cla: {name: Classical Sanskrit, ord: 30, note: "IANA variant precedent: sa-laukika"}
+    varieties:
+      bhs: {name: Buddhist Hybrid Sanskrit, kind: register, wikt: sa-bhs,
+            note: "the literary language of the Buddhist schools of
+                   northern India outside the Theravada — the Mahāvastu
+                   of the Lokottaravādins, the Lalitavistara, the
+                   Saddharmapuṇḍarīka and the other Mahāyāna sūtras, the
+                   Gilgit manuscripts: a Middle Indo-Aryan base
+                   progressively Sanskritized, which Franklin Edgerton
+                   named and described (Buddhist Hybrid Sanskrit Grammar
+                   and Dictionary, 1953) in three strata, from verse
+                   that is still largely Prakrit to prose that is nearly
+                   standard Sanskrit. A register, not a stage: it runs
+                   beside Epic and Classical Sanskrit from the first
+                   centuries CE, and no ISO 639-3 code exists (the
+                   registry's own tag; Wiktionary's etymology-only
+                   sa-bhs). Consumer: Edgerton's dictionary in the
+                   Cologne digital Sanskrit lexicon (17,839 entries)"}
 
   pli:
     name: Pali
@@ -2919,6 +2987,41 @@ anchors:
             note: "the Kralice Bible (1579–93; one-volume 1613), Veleslavín,
                    Komenský. Corpus: cs-wikisource's 1613 Kralice print
                    and Komenský"}
+
+  sk:
+    name: Slovak
+    parent: zlw
+    glottocode: slov1269
+    note: "ISO 639-1 sk, 639-2/T and 639-3 slk, 639-2/B slo. West
+           Slavic, Czech–Slovak subgroup (Glottolog czec1260, unminted —
+           see zlw), so sk hangs directly on zlw beside cs. Slovak
+           history divides at the codifications: before Anton
+           Bernolák's (Dissertatio philologico-critica de litteris
+           Slavorum, 1787) the written languages of the territory were
+           Latin, Czech and German, and Slovak surfaces as Slovakisms in
+           Czech texts and as the cultivated 'cultural Slovak' of the
+           16th–18th c.; Ľudovít Štúr's central-Slovak standard (1843,
+           reformed by Hodža and Hattala 1852) is the modern language,
+           the bare anchor's open end. The one premodern rung is minted
+           as a stage (the pl/cs shape); Wiktionary's zlw-osk Old
+           Slovak is a separate language there, a stage here, and the
+           codemap carries the crosswalk"
+    stages:
+      old: {name: Old Slovak, band: [1000, 1787], ord: 10, wikt: zlw-osk,
+            band_note: "Wiktionary's definition of Old Slovak, the
+                        pre-standard period from the 11th c. to
+                        Bernolák's codification of 1787, in two halves
+                        (11th–15th c. and 16th–18th c.) that stay
+                        unminted; approximate",
+            note: "witnesses: Slovak names and glosses in Latin
+                   charters from the 11th c.; the Žilina town book
+                   (Žilinská kniha, kept 1378–1561, with the 1473
+                   Slovakized Czech translation of the Magdeburg law);
+                   the Spiš prayers (c. 1480); the Camaldolese Bible
+                   (1756–1759) at the close. The standard lexicon is
+                   the Historický slovník slovenského jazyka (Slovak
+                   Academy of Sciences, 1991–2008). Corpus: the
+                   Wiktionary Old Slovak entries (995 senses)"}
 
   # ── Others forced by holdings ──────────────────────────────────────────────
 
@@ -6444,6 +6547,96 @@ anchors:
            minted — no consumer holds colonial Q'eqchi' text. Corpus:
            wold-qeqchi (the World Loanword Database vocabulary, 1,995
            entries); kaufman-pmed (QEQ and its dialects)"
+
+  # ── Uto-Aztecan ─────────────────────────────────────────────────────────
+  # Tree verified 2026-12-12 against Glottolog (utoa1244 > Southern
+  # Uto-Aztecan sout3136 > Corachol-Aztecan cora1261 > Aztec azte1234 >
+  # Western Nahuatl > Central Nahuatl > clas1250); Wiktionary codes
+  # against Module:families/data (azc; azc-nah, parent azc) and
+  # Module:languages/data/exceptional (azc-pro, azc-nah-pro). Only the
+  # coded nodes are minted: Southern Uto-Aztecan and Corachol-Aztecan
+  # carry neither an ISO 639-5 nor a Wiktionary code and stay prose (the
+  # myn / omq shape); the Wiktionary families azc-num, azc-tak, azc-pim,
+  # azc-trc stay unminted until a consumer holds their languages.
+
+  azc:
+    name: Uto-Aztecan
+    kind: family
+    glottocode: utoa1244
+    note: "ISO 639-5 azc; Wiktionary azc. Some thirty living and
+           extinct languages from Oregon and Idaho to El Salvador:
+           Numic, Takic, Hopi and Tübatulabal in the north; Tepiman,
+           Taracahitic, Corachol and Nahuan in the south. Sapir
+           (1913–1919) established the family; the Northern vs
+           Southern Uto-Aztecan split (Glottolog's sout3136) is
+           disputed and stays prose, as does Corachol-Aztecan
+           (cora1261), Glottolog's grouping of Cora and Huichol with
+           Nahuan. No parent edge: the larger Aztec-Tanoan proposal
+           is unproven. Attestation is colonial: Nahuatl in Latin
+           letters from the 1530s, the Tepiman and Taracahitic mission
+           grammars of the 17th–18th c.; the pre-conquest Aztec
+           pictorial writing, partly phonetic, records names. Corpus:
+           none at family grain; Classical Nahuatl is its first member"
+    stages:
+      pro: {name: Proto-Uto-Aztecan, mode: reconstructed, ord: 5, wikt: azc-pro,
+            note: "reconstructed since Sapir; the standard sets are
+                   Miller, Uto-Aztecan Cognate Sets (1967), Langacker
+                   (1977) for the grammar and Stubbs, Uto-Aztecan: A
+                   Comparative Vocabulary (2011). The homeland (Great
+                   Basin and the Southwest vs Hill's maize-farming
+                   Mesoamerican origin) is contested. Wiktionary's
+                   reconstruction pages file here; consumer: the
+                   etymologies of the Wiktionary Classical Nahuatl
+                   dictionary"}
+
+  azc-nah:
+    name: Nahuan
+    kind: family
+    parent: azc
+    glottocode: azte1234
+    note: "Wiktionary's family code azc-nah (alias Aztecan), Glottolog's
+           Aztec; ISO's collective nah 'Nahuatl languages' names the
+           same group (the codemap row). Pochutec of the Oaxaca coast
+           (extinct, recorded by Boas in 1917) against General Aztec:
+           Nahuatl and Pipil (ppl, El Salvador), whose dialects fall
+           into a Western Periphery, an Eastern Periphery, Huasteca
+           and the Central group of the Valley of Mexico (Canger 1980,
+           1988; Lastra, Las áreas dialectales del náhuatl moderno,
+           1986). The subgroups carry no standard code and stay prose,
+           and the modern Nahuatl languages (ISO nhn, nhe, ngu, nch …)
+           stay unminted until a consumer holds their text. Corpus:
+           none at family grain"
+    stages:
+      pro: {name: Proto-Nahuan, mode: reconstructed, ord: 5, wikt: azc-nah-pro,
+            note: "Proto-Aztecan in the older literature —
+                   reconstructed by Campbell & Langacker (Proto-Aztecan
+                   vowels, 1978) and Dakin (La evolución fonológica del
+                   protonáhuatl, 1982). Consumer: the etymologies of the
+                   Wiktionary Classical Nahuatl dictionary"}
+
+  nci:
+    name: Classical Nahuatl
+    parent: azc-nah
+    glottocode: clas1250
+    band: [1521, 1700]
+    band_note: "the alphabetic record of central Mexico from the
+                conquest through the 17th c., approximate — Olmos's Arte
+                (1547) and Molina's Vocabulario (1555, 1571) to
+                Carochi's Arte (1645) and the Bancroft Dialogues; the
+                period Lockhart's three stages of contact span (The
+                Nahuas After the Conquest, 1992)"
+    note: "ISO 639-3 nci (individual, historical); Wiktionary nci.
+           The Nahuatl of Tenochtitlan and the Valley of Mexico, the
+           Aztec lingua franca written in Latin letters by the
+           mendicant grammarians and their native collaborators:
+           Sahagún's Florentine Codex (1577), the Cantares Mexicanos,
+           Chimalpahin's annals, the Huei tlamahuiçoltica (1649), and
+           a mass of notarial and municipal documents. Glottolog files
+           it under Central Nahuatl (cent2258); that subgroup is
+           uncoded, so the edge is azc-nah. The modern Central Nahuatl
+           dialects continue it; the descent stays prose until a
+           consumer holds their text. Corpus: the Wiktionary Classical
+           Nahuatl dictionary (4,651 words)"
 
   sio:
     name: Siouan
