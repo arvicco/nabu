@@ -817,6 +817,11 @@ sources:
       pos: word_class         # every PS @EXPAN verbatim (57,959 over 57,086 entries; 8 POS empty):
       #                         noun 27,098 · verb 10,323 · adjective 8,732 · adverb 4,167 ·
       #                         gerund 4,032 · participle 2,183 · preposition 257 · phrase 220 …
+  fritzner:                   # census 2026-12-13 over reader/resources/dictionary.txt (42,021 entries)
+    entry_fields:
+      pos: word_class         # the builder's word-class field verbatim, 71 values: m 10,765 · f 8,799 ·
+      #                         adj 7,745 · n 7,694 · v 3,216 · adv 1,677 · n pl 415 · f pl 255 … (the
+      #                         386 "uten ordklasse" placeholders carry none)
   littre:                     # census 2026-11-02 over xml/a.xml … z.xml (78,483 articles)
     entry_fields:
       pos: word_class         # the printed gram verbatim: s. m. 25,277 · s. f. 19,701 · adj. 14,680 ·
