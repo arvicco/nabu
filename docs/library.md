@@ -3039,7 +3039,7 @@ texts the treebank lacks.
 (Delamarter and Niccum): the Gǝʿǝz text of 28 Old Testament books as
 it stands in single manuscripts of the 14th to 20th centuries, verse
 by verse where the project has versified it, otherwise column by
-column (169 manuscript transcriptions / 30,644 passages). Drafts; held
+column (170 manuscript transcriptions / 32,630 passages). Drafts; held
 for private research, credited.
 
 **`dsbc`** — the Digital Sanskrit Buddhist Canon (University of the
@@ -3052,3 +3052,40 @@ of Nepalese Buddhism, in romanized Sanskrit (427 texts / 162,308
 passages). Works written or restored into Sanskrit in modern times are
 left out; 152 texts name their GRETIL counterpart. Noncommercial
 research use, credited.
+
+**The Cologne Sanskrit dictionaries** — seven more from the Cologne
+Digital Sanskrit Lexicon beside Monier-Williams, each entry headed in
+IAST and searchable on the same folded headword: **`pwg`**, Böhtlingk
+and Roth's great Petersburg dictionary (1855–75; 123,366 entries,
+German, some 800,000 references); **`pw`**, Böhtlingk's shorter
+Petersburg dictionary (1879–89; 170,556 entries); **`ap90`**, Apte's
+Practical Sanskrit-English Dictionary in its first edition of 1890
+(34,882); **`gra`**, Grassmann's Wörterbuch zum Rig-Veda (1873–75;
+12,783 entries — every word of the Saṃhitā with every verse it occurs
+in, each occurrence linked to the held Ṛgveda verse); **`bhsd`**,
+Edgerton's Buddhist Hybrid Sanskrit Dictionary (1953; 17,839); and the
+two great Sanskrit–Sanskrit dictionaries of nineteenth-century
+Calcutta, **`skd`** Śabdakalpadruma (42,531) and **`vcp`** Vācaspatyam
+(50,135). Citations of the Ṛgveda in the Petersburg dictionaries and
+Apte resolve to the verse. CC BY-NC-SA 3.0 (The Sanskrit Library and
+Thomas Malten).
+
+**The Wiktionary dictionaries, second wave** — twenty-six more shelves
+cut from the English Wiktionary's machine-readable extraction
+(**`wiktextract`**, the shared module they are all read from), each
+with glosses, etymons and descendant trees: Old English
+(`wiktionary-ang`) and Ancient Greek (`wiktionary-grc`), beside
+Bosworth–Toller and LSJ; Old High German, Old Saxon and Old Dutch
+(`wiktionary-goh`, `wiktionary-osx`, `wiktionary-odt`); Old Polish, Old Czech, Old East
+Slavic, Old Slovak and Old Ruthenian (`wiktionary-zlw-opl`,
+`wiktionary-zlw-ocs`, `wiktionary-orv`, `wiktionary-zlw-osk`, `wiktionary-zle-ort`); the reconstructed
+vocabularies of Proto-Celtic, Proto-Brythonic, Proto-Finnic,
+Proto-Samic, Proto-Uralic, Proto-Turkic, Proto-Japonic and
+Proto-Iranian (`wiktionary-cel-pro`, `wiktionary-cel-bry-pro`, `wiktionary-urj-fin-pro`,
+`wiktionary-smi-pro`, `wiktionary-urj-pro`, `wiktionary-trk-pro`, `wiktionary-jpx-pro`, `wiktionary-ira-pro`); Old
+Persian (`wiktionary-peo`); Classical Nahuatl and Old Tupi
+(`wiktionary-nci`, `wiktionary-tpw`) — the first lexicons of the Americas desk;
+Sanskrit and Pali (`wiktionary-sa`, `wiktionary-pi`); Cornish, Manx and Scottish
+Gaelic (`wiktionary-kw`, `wiktionary-gv`, `wiktionary-gd`). Community dictionaries, not
+scholarly ones; their use is the etymological network. CC BY-SA and
+GFDL.
