@@ -1,0 +1,16 @@
+sources:
+  hawramani-lexicon:
+    # lect: machine-postured — the ara → ara:cla row in config/lect_overrides.yml.
+    kind: {posture: unclassified, note: "dictionary shelves (content_kind dictionary) — the kind
+        axis folds documents only, so a kind_map row would be inert; each shelf is one component
+        dictionary of the site, by its own title"}
+    dating: {posture: undatable, note: "dictionary shelves — the asset carries no document dates;
+        the one date the site states per component, its author's death year ('Ibn Manẓūr, Lisān
+        al-ʿArab (d. 1311 CE)'), rides each shelf title; it dates the work, not an entry, and the
+        shelves have no document row to carry it"}
+    places: {posture: unplaced, note: "place names ride entry bodies; Yāqūt's Muʿjam al-Buldān
+        is a dictionary OF places, but its headwords carry no coordinates or gazetteer ids — a
+        later place-link lane, never a document place"}
+    script: {posture: implied, note: "Unicode Arabic script throughout (headwords and entries);
+        the bilingual components (Dozy's Supplément in French, Salmoné in English) gloss in Latin
+        script, marked per entry by meta_language"}

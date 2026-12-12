@@ -487,6 +487,18 @@ sources:
     # tag, which wiktionary-ar and openiti also carry); this row
     # transcribes the book's own definition onto the existing node.
     ara: { lect: "ara:cla", tier: certain }
+  hawramani-lexicon:
+    # The Arabic Lexicon's admitted components are the classical Arabic
+    # lexica (Kitāb al-ʿAin, the Ṣiḥāḥ, the Muḥkam, Lisān al-ʿArab, the
+    # Qāmūs, the Tāj al-ʿArūs …) and the classical gharīb and term
+    # dictionaries — dictionaries of the ʿarabiyya, the registry's ara:cla
+    # stage. Approximation, not certain: Dozy's Supplément gathers the
+    # post-classical (Andalusian and Maghribi) vocabulary the classical
+    # lexica omit, and Salmoné's 1889 learner's dictionary covers the
+    # nineteenth-century written language; no finer post-classical stage
+    # is claimed for them. The shelves store ara (the house Arabic tag);
+    # the contemporary components are excluded and never stored.
+    ara: { lect: "ara:cla", tier: approximation }
   corpus-coranicum:
     # The Cairo 1924 Qurʾān: the text of the Qurʾān is the founding
     # document of Classical Arabic — the ʿarabiyya the grammarians
