@@ -305,11 +305,11 @@ layers:
     command: "nabu reuse build SCOPE"
     desc: per-scope gram postings the parallels postings engine scores from; stamped, staleness in nabu reuse status
   vectors:
-    home: db/vectors.sqlite3
+    home: local/vectors.sqlite3
     producer: enrichment
     cost: time_heavy
     command: "nabu embed"
-    desc: never dropped by rebuild; rows keyed by model + urn + text sha
+    desc: instance data beside the mined layers, never touched by rebuild; rows keyed by model + urn + text sha
 
   # The owner shelves (local/shelves/, architecture §16).
   notes_shelf:
