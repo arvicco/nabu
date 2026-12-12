@@ -153,7 +153,7 @@ module Nabu
       # (unzip -p via Nabu::Shell — no gem, the house rule).
       def record_lines(document_ref)
         member = document_ref.metadata["member"]
-        return File.foreach(document_ref.path) if member.nil?
+        return SourceRead.utf8_lines(document_ref.path, label: manifest.id) if member.nil?
 
         Nabu::Shell.run("unzip", "-p", document_ref.path, member)
                    .force_encoding(Encoding::UTF_8).each_line
