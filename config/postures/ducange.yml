@@ -1,0 +1,17 @@
+sources:
+  ducange:
+    # lect: machine-postured — the ducange rows in config/lect_overrides.yml
+    # (lat → lat:med for the Latin glossarium; the Glossaire français's fro
+    # rides its bare anchor, the identity claim).
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Du Cange's is the dictionary of medieval Latin by its own
+        title, with its Glossaire français"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no typed dates;
+        the work's layers (Du Cange 1678, the Benedictines 1733–1736, Carpentier 1766, Henschel
+        1840–1850, Favre 1883–1887) are edition-class, which the inference law excludes, and
+        ride entry annotations as layers, never dates; the charter years Du Cange quotes
+        (\"Charta ann. 1269\") are printed prose inside the bodies, never a document date"}
+    places: {posture: unplaced, note: "places and peoples ride entry bodies (the charters'
+        provenances, Gall./Hisp./Ital. vernacular labels), never a document place"}
+    script: {posture: implied, note: "Latin script throughout (the Latin and French as printed,
+        æ/œ ligatures kept), with Greek-script quotations in <foreign xml:lang=\"grc\">"}

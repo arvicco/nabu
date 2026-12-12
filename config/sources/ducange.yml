@@ -1,0 +1,25 @@
+ducange:
+  adapter: Nabu::Adapters::Ducange
+  adopted: "2026-12-13"
+  axes: [classical, romance]  # the openmgh/corpus-corporum precedent: the continuum's Latin side
+  wired: false   # EXPECT 25 dictionary docs (24 letter files A–Z less J/U → shelf
+                 # ducange, 90,388 lat entries; glossaire.tei → shelf ducange-fr,
+                 # 24,223 fro entries) = 114,611 entries, 0 errored, 3 rule skips
+                 # (the Kosh apparatus); dry parse of the full files 2026-12-13.
+                 # Eyeball `nabu define feudum --lang lat`.
+  # Du Cange, Glossarium mediae et infimae latinitatis (éd. Favre, Niort
+  # 1883–1887) in the École nationale des chartes TEI (the edition of
+  # ducange.enc.sorbonne.fr), from the ducange/ directory of
+  # github.com/cceh/kosh_data — sparse clone, the repo holds five other
+  # dictionaries. Licence, every letter file's teiHeader <availability>
+  # verbatim: "… selon les termes de la licence Creative Commons :
+  # « Paternité - Pas d'Utilisation Commerciale - Pas de Modification ;
+  # 2.0 France »" (CC BY-NC-ND 2.0 FR, © École nationale des chartes;
+  # derived publications to carry the link, the source file's date and
+  # the ENC's names) → class nc, the house class for NC-ND text (e84000,
+  # pedecerto). The 1883–1887 print is public domain. Medieval Latin
+  # headwords (lat → lat:med via config/lect_overrides.yml); the Glossaire
+  # français as its own Old French shelf. New family ducange-tei; edition
+  # layers (Du Cange / Benedictines / Carpentier / Henschel / Favre) ride
+  # entry annotations.
+  sync_policy: manual

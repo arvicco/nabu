@@ -443,6 +443,21 @@ sources:
     # tag); this row puts the book on da:old as an approximation — the
     # stage its title and its oldest evidence name.
     da: { lect: "da:old", tier: approximation }
+  ducange:
+    # Du Cange's Glossarium mediae et infimae latinitatis is by title and
+    # scope the dictionary of medieval Latin — the vocabulary of the
+    # charters, chronicles, laws and liturgy of the Middle Ages that the
+    # classical lexica lack (the registry's lat:med stage, the node the
+    # held formulae, MGH and corpus-corporum Latin resolve to). The shelf
+    # stores lat (the house Latin tag, which lewis-short carries) so
+    # `define --lang lat` meets it. Tier approximation, stated: the
+    # word-list also reaches back into late-antique Latin (Tertullian,
+    # the Theodosian Code) and forward past the registry's 1350 seam
+    # (Henschel's and Favre's additions quote 15th–16th-c. documents) —
+    # the title's "media et infima latinitas" is wider than the 600–1350
+    # band, and no finer per-entry date exists in the asset. The
+    # Glossaire français shelf (fro) keeps its bare Old French anchor.
+    lat: { lect: "lat:med", tier: approximation }
   lane-lexicon:
     # Lane's Arabic-English Lexicon is by title page and scope a lexicon
     # of the CLASSICAL language: compiled from the classical Arabic
