@@ -32,6 +32,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Punjabi.jsonl"
+      LANG_CODE = "pa"
       DICTIONARY_SLUG = "wiktionary-pa"
       LANGUAGE = "pan"
       TITLE = "Wiktionary — Punjabi (kaikki.org extract)"

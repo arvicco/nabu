@@ -40,7 +40,15 @@ module Nabu
     # Single upstream repo, so the inherited clone/ff-only-pull fetch applies
     # verbatim. Registered sync_policy: manual (config/sources/) — unlike the
     # frozen proiel-treebank, TOROT still gets occasional releases, so it is
-    # re-syncable but not on a live schedule.
+    # re-syncable but not on a live schedule. NOTE: the held repo stopped at
+    # its 2020 release; the current release is syntacticus/
+    # syntacticus-treebank-data tag 20230428, subtree torot/ (read
+    # 2026-12-12): 53 texts against the 40 held, licence CC BY-NC-SA 4.0,
+    # EVERY sentence id renumbered (no held passage urn survives; ~98% of
+    # the held sentence texts recur under new ids), and 9,660 of its 45,175
+    # sentences carry status "annotated" (not reviewed) — the held files
+    # carry only "reviewed". Adopting it is a relocation of canonical/torot
+    # plus those two consequences, not a pull.
     class Torot < Proiel
       # CC BY-NC-SA 3.0 (US) → license_class "nc".
       MANIFEST = Nabu::SourceManifest.new(

@@ -1,0 +1,180 @@
+# sent_id = IKUVINA-I-1
+# text = este persklum aves anzeriates enetu pernaies pusnaes
+1	este	_	DET	_	Case=Acc|Gender=Neut|Number=Sing	2	det	_	_
+2	persklum	_	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	5	obj	_	_
+3	aves	_	NOUN	_	Case=Abl|Number=Plur	5	obl	_	_
+4	anzeriates	_	VERB	_	Case=Abl|Number=Plur|Tense=Past|VerbForm=Part	3	acl	_	_
+5	enetu	_	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+6	pernaies	_	ADJ	_	Case=Abl|Number=Plur	3	amod	_	_
+7	pusnaes	_	ADJ	_	Case=Abl|Number=Plur	6	conj	_	_
+
+# sent_id = IKUVINA-I-2
+# text = preveres treplanes iuve krapuvi tre buf fetu
+1-2	preveres	_	_	_	_	_	_	_	_
+1	pre	pre	ADP	_	_	2	case	_	_
+2	veres	_	NOUN	_	Case=Abl|Number=Plur	8	obl	_	_
+3	treplanes	_	ADJ	_	Case=Abl|Number=Plur	2	amod	_	_
+4	iuve	_	PROPN	_	Case=Dat|Number=Sing	8	iobj	_	_
+5	krapuvi	_	ADJ	_	Case=Dat|Number=Sing	4	amod	_	_
+6	tre	_	NUM	_	_	7	nummod	_	_
+7	buf	_	NOUN	_	Case=Acc|Number=Plur	8	obj	_	_
+8	fetu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-3
+# text = arvia ustentu
+1	arvia	_	NOUN	_	Case=Acc|Number=Plur	2	obl	_	_
+2	ustentu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-4
+# text = vatuva ferine feitu
+1	vatuva	_	NOUN	_	Case=Acc|Number=Plur	3	obj	_	_
+2	ferine	_	NOUN	_	Case=Loc|Number=Sing	3	obl	_	_
+3	feitu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-5
+# text = heris vinu heri puni ukriper fisiu tutaper ikuvina feitu
+1	heris	_	CCONJ	_	_	2	cc	_	_
+2	vinu	_	NOUN	_	Case=Abl|Number=Sing	11	obl	_	_
+3	heri	_	CCONJ	_	_	4	cc	_	_
+4	puni	_	NOUN	_	Case=Abl|Number=Sing	2	conj	_	_
+5-6	ukriper	_	_	_	_	_	_	_	_
+5	ukri	_	NOUN	_	Case=Abl|Number=Sing	11	obl	_	_
+6	per	per	ADP	_	_	5	case	_	_
+7	fisiu	_	ADJ	_	Case=Abl|Number=Sing	5	amod	_	_
+8-9	tutaper	_	_	_	_	_	_	_	_
+8	tuta	_	NOUN	_	Case=Abl|Number=Sing	5	conj	_	_
+9	per	per	ADP	_	_	8	case	_	_
+10	ikuvina	_	ADJ	_	Case=Abl|Number=Sing	8	amod	_	_
+11	feitu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-6
+# text = sevum kutef pesnimu ařepes arves
+1	sevum	_	PRON	_	Case=Acc|Number=Sing	3	obj	_	_
+2	kutef	_	VERB	_	Tense=Pres|VerbForm=Part	3	advcl	_	_
+3	pesnimu	_	VERB	_	_	0	root	_	_
+4	ařepes	_	NOUN	_	Case=Abl|Number=Plur	3	obl	_	_
+5	arves	_	NOUN	_	Case=Abl|Number=Plur	4	conj	_	_
+
+# sent_id = IKUVINA-I-7
+# text = pusveres treplanes tref sif kumiaf feitu trebe iuvie ukriper fisiu tutaper ikuvina
+1-2	pusveres	_	_	_	_	_	_	_	_
+1	pust	post	ADP	_	_	2	case	_	_
+2	veres	_	NOUN	_	Case=Abl|Number=Plur	7	obl	_	_
+3	treplanes	_	ADJ	_	Case=Abl|Number=Plur	2	amod	_	_
+4	tref	_	NUM	_	_	5	nummod	_	_
+5	sif	_	NOUN	_	Case=Acc|Number=Plur	7	obj	_	_
+6	kumiaf	_	ADJ	_	Case=Acc|Number=Plur	5	amod	_	_
+7	feitu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+8	trebe	_	PROPN	_	Case=Dat|Number=Sing	7	iobj	_	_
+9	iuvie	_	ADJ	_	Case=Dat|Number=Sing	8	amod	_	_
+10-11	ukriper	_	_	_	_	_	_	_	_
+10	ukri	_	NOUN	_	Case=Abl|Number=Sing	7	obl	_	_
+11	per	per	ADP	_	_	10	case	_	_
+12	fisiu	_	ADJ	_	Case=Abl|Number=Sing	10	amod	_	_
+13-14	tutaper	_	_	_	_	_	_	_	_
+13	tuta	_	NOUN	_	Case=Abl|Number=Sing	10	conj	_	_
+14	per	per	ADP	_	_	13	case	_	_
+15	ikuvina	_	ADJ	_	Case=Abl|Number=Sing	13	amod	_	_
+
+# sent_id = IKUVINA-I-8
+# text = supa sumtu
+1	supa	_	NOUN	_	Case=Acc|Gender=Neut|Number=Plur	2	obj	_	_
+2	sumtu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-9
+# text = arvia ustentu
+1	arvia	_	NOUN	_	Case=Acc|Number=Plur	2	obj	_	_
+2	ustentu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-10
+# text = puni fetu
+1	puni	_	NOUN	_	Case=Abl|Number=Sing	2	obl	_	_
+2	fetu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-11
+# text = kutef pesnimu ařepes arves
+1	kutef	_	VERB	_	Tense=Pres|VerbForm=Part	2	advcl	_	_
+2	pesnimu	_	VERB	_	_	0	root	_	_
+3	ařepes	_	NOUN	_	Case=Abl|Number=Plur	2	obl	_	_
+4	arves	_	NOUN	_	Case=Abl|Number=Plur	3	conj	_	_
+
+# sent_id = IKUVINA-I-12
+# text = preveres tesenakes tre buf fetu marte krapuvi fetu ukripe fisiu tutaper ikuvina
+1-2	preveres	_	_	_	_	_	_	_	_
+1	pre	pre	ADP	_	_	2	case	_	_
+2	veres	_	NOUN	_	Case=Abl|Number=Plur	6	obl	_	_
+3	tesenakes	_	ADJ	_	Case=Abl|Number=Plur	2	amod	_	_
+4	tre	_	NUM	_	_	5	nummod	_	_
+5	buf	_	NOUN	_	Case=Acc|Number=Plur	6	obj	_	_
+6	fetu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+7	marte	_	PROPN	_	Case=Dat|Gender=Masc|Number=Sing	6	iobj	_	_
+8	krapuvi	_	ADJ	_	Case=Dat|Gender=Masc|Number=Sing	7	amod	_	_
+9	fetu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	6	conj	_	_
+10-11	ukripe	_	_	_	_	_	_	_	_
+10	ukri	_	NOUN	_	Case=Abl|Number=Sing	9	obl	_	_
+11	pe	per	ADP	_	_	10	case	_	_
+12	fisiu	_	ADJ	_	Case=Abl|Number=Sing	10	amod	_	_
+13-14	tutaper	_	_	_	_	_	_	_	_
+13	tuta	_	NOUN	_	Case=Abl|Number=Sing	10	conj	_	_
+14	per	per	ADP	_	_	13	case	_	_
+15	ikuvina	_	ADJ	_	Case=Abl|Number=Sing	13	amod	_	_
+
+# sent_id = IKUVINA-I-13
+# text = arviu ustentu
+1	arviu	_	NOUN	_	Case=Acc|Number=Plur	2	obj	_	_
+2	ustentu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-14
+# text = vatuva ferine fetu
+1	vatuva	_	NOUN	_	Case=Acc|Number=Plur	3	obj	_	_
+2	ferine	_	NOUN	_	Case=Loc|Number=Sing	3	obl	_	_
+3	fetu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-15
+# text = puni fetu
+1	puni	_	NOUN	_	Case=Abl|Number=Sing	2	obl	_	_
+2	fetu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-16
+# text = kutef pesnimu ařepes arves
+1	kutef	_	VERB	_	Tense=Pres|VerbForm=Part	2	advcl	_	_
+2	pesnimu	_	VERB	_	_	0	root	_	_
+3	ařepes	_	NOUN	_	Case=Abl|Number=Plur	2	obl	_	_
+4	arves	_	NOUN	_	Case=Abl|Number=Plur	3	conj	_	_
+
+# sent_id = IKUVINA-I-17
+# text = pusveres tesenakes tref sif feliuf fetu fise saçi ukriper fisiu tutaper ikuvina
+1-2	pusveres	_	_	_	_	_	_	_	_
+1	pust	post	ADP	_	_	2	case	_	_
+2	veres	_	NOUN	_	Case=Abl|Number=Plur	7	obl	_	_
+3	tesenakes	_	ADJ	_	Case=Abl|Number=Plur	2	amod	_	_
+4	tref	_	NUM	_	_	5	nummod	_	_
+5	sif	_	NOUN	_	Case=Acc|Number=Plur	7	obj	_	_
+6	feliuf	_	ADJ	_	Case=Acc|Number=Plur	5	amod	_	_
+7	fetu	_	VERB	_	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+8	fise	_	PROPN	_	_	7	iobj	_	_
+9	saçi	_	PROPN	_	_	8	amod	_	_
+10-11	ukriper	_	_	_	_	_	_	_	_
+10	ukri	_	NOUN	_	Case=Abl|Number=Sing	7	obl	_	_
+11	per	per	ADP	_	_	10	case	_	_
+12	fisiu	_	ADJ	_	Case=Abl|Number=Sing	10	amod	_	_
+13-14	tutaper	_	_	_	_	_	_	_	_
+13	tuta	_	NOUN	_	Case=Abl|Number=Sing	10	conj	_	_
+14	per	per	ADP	_	_	13	case	_	_
+15	ikuvina	_	ADJ	_	Case=Abl|Number=Sing	13	amod	_	_
+
+# sent_id = IKUVINA-I-18
+# text = puni fetu
+1	puni	_	NOUN	_	Case=Abl|Number=Sing	2	obl	_	_
+2	fetu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-19
+# text = supa sumtu
+1	supa	_	NOUN	_	Case=Acc|Gender=Neut|Number=Plur	2	obj	_	_
+2	sumtu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+
+# sent_id = IKUVINA-I-20
+# text = arviu ustentu
+1	arviu	_	NOUN	_	Case=Acc|Number=Plur	2	obj	_	_
+2	ustentu	_	VERB	2SImF	Mood=Imp|Number=Sing|Person=2|Tense=Fut|VerbForm=Fin	0	root	_	_
+

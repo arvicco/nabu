@@ -47,10 +47,14 @@ module Nabu
     #   index      the source's fulltext slice when it is NOT current:
     #              pending (a killed or crashed index step left its
     #              marker) or behind (loaded rows the index lacks) — two
-    #              O(1) probes (Store::Indexer.slice_pending? /
-    #              slice_behind?). A loaded source whose slice is either
-    #              never reads "all loaded": the row says which, and names
-    #              the one command that heals it (HEAL).
+    #              cheap probes: the pending marker's one-row lookup
+    #              (Store::Indexer.slice_pending?) and slice_behind?, which
+    #              finds the source's highest live passage id from its
+    #              document rows and index lookups (never a count or a walk
+    #              of its passages) and looks it up in the index. A loaded
+    #              source whose slice is either never reads "all loaded":
+    #              the row says which, and names the one command that
+    #              heals it (HEAL).
     class RunRoster
       START = "bin/nabu runs start crawl %<slug>s"
       STOP = "bin/nabu runs stop %<id>s"
@@ -67,8 +71,12 @@ module Nabu
 
       # One paced lane's last ledgered slice (all nil but the name when the
       # ledger holds none); +added+: what that slice landed.
-      Lane = Data.define(:name, :last_slice_at, :classification, :held, :added, :remaining) do
-        def initialize(name:, last_slice_at: nil, classification: nil, held: nil, added: nil, remaining: nil) = super
+      # +census+: the slice's universe size (nil when the ledger predates it).
+      Lane = Data.define(:name, :last_slice_at, :classification, :held, :added, :remaining, :census) do
+        def initialize(name:, last_slice_at: nil, classification: nil, held: nil, added: nil, remaining: nil,
+                       census: nil)
+          super
+        end
 
         def to_json_h
           { "name" => name, "last_slice_at" => last_slice_at&.utc&.iso8601, "classification" => classification,
@@ -320,8 +328,15 @@ module Nabu
       end
 
       # The rail plan's exhaustion rule (RailPlan): the last slice found
-      # the cone's end, or left nothing selectable.
-      def cone_done?(lane) = lane.classification == "cone_exhausted" || lane.remaining&.zero?
+      # the cone's end, or left nothing selectable — over a census that
+      # held something. A slice over an EMPTY census (the list a never-
+      # synced source fetches was never fetched: nothing held, nothing to
+      # select) found no cone at all, never its end.
+      def cone_done?(lane)
+        return false if lane.census&.zero?
+
+        lane.classification == "cone_exhausted" || lane.remaining&.zero?
+      end
 
       # The lanes' last slices, read from the crawl ledgers alone; [] when
       # the adapter cannot build its lanes offline.
@@ -334,7 +349,8 @@ module Nabu
           held = slice.dig("held", "after")
           before = slice.dig("held", "before")
           Lane.new(name: name.to_s, last_slice_at: time(slice["at"]), classification: slice["classification"],
-                   held: held, added: held && before && (held - before), remaining: slice.dig("remaining", "after"))
+                   held: held, added: held && before && (held - before), remaining: slice.dig("remaining", "after"),
+                   census: slice["census"])
         end
       rescue Nabu::Error, JSON::ParserError
         []

@@ -1,0 +1,9 @@
+sources:
+  wiktionary-ang:
+    kind: {posture: unclassified}
+    lect: {posture: identity, note: "ang, the registry anchor — the bosworth-toller / ycoe posture; the registry carries no Old English stage or dialect node, and Wiktionary entries carry no per-entry date or dialect field to stage by"}
+    dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
+        attestation dates as fields; quotation years, where present, ride entry bodies"}
+    places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name
+        entries ride as entries"}
+    script: {posture: implied, note: "Latin script with Old English letters (æ, þ, ð, ƿ) and editorial macrons, as Wiktionary spells headwords"}

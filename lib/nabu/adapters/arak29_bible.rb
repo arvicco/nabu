@@ -434,6 +434,16 @@ module Nabu
         { PAGE_CRAWL.name => page_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches the index first (one GET, defended as
+      # #fetch defends it); a held index is left to the syncs. The index's
+      # note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        return nil if held_index(workdir)
+
+        refresh_index!(workdir, progress)
+      end
+
       # The page lane over +workdir+: the held index's pages in order
       # (narrowed by +only+), held = book/<page>.
       def page_crawl(workdir, progress: nil)

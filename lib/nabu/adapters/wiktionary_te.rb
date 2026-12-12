@@ -31,6 +31,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Telugu.jsonl"
+      LANG_CODE = "te"
       DICTIONARY_SLUG = "wiktionary-te"
       LANGUAGE = "tel"
       TITLE = "Wiktionary — Telugu (kaikki.org extract)"

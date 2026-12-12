@@ -1,0 +1,19 @@
+sources:
+  pwg:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Böhtlingk–Roth is a Sanskrit–German dictionary by its own
+        title"}
+    lect: {posture: identity, note: "san — the whole language, Vedic through classical and the
+        lexicographers, by the dictionary's own scope; its <lang>ved.</lang>/ep./klass. labels
+        (543/97/89 in 123,366 entries) are register remarks on single senses, far too sparse
+        to stage the shelf, so the bare anchor is the honest claim"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        work's own publication span (St. Petersburg, Kaiserliche Akademie der Wissenschaften,
+        1855–1875, 7 vols.) is edition-class, which the inference law excludes; the cited texts
+        are cited by siglum without dates"}
+    places: {posture: unplaced, note: "place and people names ride entry bodies, never a
+        document place"}
+    script: {posture: qualified, note: "IAST romanization (transcoded from Cologne's SLP1 at
+        the adapter boundary, accents kept; the Vedic svarita mark ^ passes through as MW's
+        does); never Devanāgarī. Greek, Arabic, Russian, Hebrew and Mongolian comparanda are
+        in their own scripts"}

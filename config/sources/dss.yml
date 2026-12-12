@@ -24,7 +24,9 @@ dss:
   # every .tf header machine-readable "@license=Creative Commons
   # Attribution-NonCommercial 4.0 International License" + docs/about.md's
   # Abegg grant ("Martin Abegg graciously gave permission ... under a
-  # CC-BY-NC license") → class nc, never redistributed. Version PINNED tf/2.0
+  # CC-BY-NC license") → class nc, never redistributed. Version PINNED tf/2.0.6
+  # (re-pinned 2026-12-12 from tf/2.0 — release v2.0.6, corrected ETCBC
+  # parsing; dry parse 1,001 docs / 52,895 passages, 4,752 changed)
   # (the sparse cone IS the pin). NOT ingested (silver, the goo300k/imp
   # discipline): the ML-derived *_etcbc features and the v2.0 clause/
   # phrase nodes (125/315, all in 1Qisaa — about.md: "trained on BHSA ...

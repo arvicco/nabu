@@ -1,0 +1,17 @@
+wiktionary-zlw-ocs:   # 02-sources row 527
+  adapter: Nabu::Adapters::WiktionaryZlwOcs
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [slavic]
+  wired: true    # first sync verified 2026-12-12: the zlw-ocs split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 4,305 entries /
+                 # 2,936 reflex rows (281 etymon + 2,655 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Old Czech entries (lang_code zlw-ocs; "4,207 distinct
+  # words", 4,305 records in the 2026-10-30 extraction): the library's first
+  # Old Czech dictionary: lemmas with Proto-Slavic etymons and descendant
+  # trees into Czech, Kashubian and Polish. Language zlw-ocs. Beside it: no
+  # Old Czech dictionary is held (the prague-bible-1488 text is). The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -333,6 +333,57 @@ class LongRunsTest < Minitest::Test
     assert_match(/alpha has no paced_crawls lanes/, error.message)
   end
 
+  # A paced source holding no crawl list (its census never fetched) whose
+  # adapter cannot fetch one at crawl start is refused before anything is
+  # spawned — never a zero slice called "cone end". An adapter declaring
+  # the list hook (ensure_crawl_census!) starts: the runner seeds it.
+  class ListLanes
+    LANE = Nabu::PacedCrawl::Spec.new(
+      name: "pages", ledger_file: ".pages.json", classes: { denied: "denied" }, delay: 1, slice: 5,
+      schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 1, stop_after_zero_slices: 3)
+    )
+
+    def initialize(ids) = @ids = ids
+
+    def paced_crawls(dir, progress: nil)
+      { "pages" => Nabu::PacedCrawl::Engine.new(spec: LANE, dir: dir, progress: progress, universe: -> { @ids },
+                                                held: ->(_) { false }, fetch_one: ->(_) { raise "no network" }) }
+    end
+  end
+
+  class SeedingListLanes < ListLanes
+    def ensure_crawl_census!(*) = raise("the start never fetches — the runner seeds")
+  end
+
+  def crawl_start_with(adapter)
+    @registry["alpha"] = Entry.new("alpha", true, adapter)
+    spawned = []
+    trickle = lambda do |slug|
+      Nabu::Ops::Trickle::Control.new(paths: trickle_paths(slug), canonical_dir: @config.canonical_dir,
+                                      alive: ->(pid) { pid == 888 }, spawner: ->(**args) { (spawned << args) && 888 },
+                                      out: @out, sleeper: ->(_) {}, cards: cards)
+    end
+    [control(trickle: trickle), spawned]
+  end
+
+  def test_a_crawl_with_no_list_and_no_way_to_fetch_one_is_refused_and_never_spawned
+    control, spawned = crawl_start_with(ListLanes.new([]))
+    error = assert_raises(L::Refused) { control.start!(kind: "crawl", scope: "alpha") }
+    assert_match(/\Aalpha holds no crawl list \(every lane's census is empty\) and its adapter cannot fetch one /,
+                 error.message)
+    assert_match(%r{bin/nabu sync alpha}, error.message)
+    assert_empty spawned
+  end
+
+  def test_a_crawl_with_a_held_list_or_a_list_hook_starts
+    [ListLanes.new(%w[a b]), SeedingListLanes.new([])].each do |adapter|
+      control, spawned = crawl_start_with(adapter)
+      FileUtils.rm_f(trickle_paths.pid)
+      control.start!(kind: "crawl", scope: "alpha")
+      assert_equal 1, spawned.size, adapter.class.name
+    end
+  end
+
   # A crawl suspended by declaration is never started — by `runs start`
   # nor by the rake alias (which calls the same start) — and the refusal
   # reads the same declaration, in the same words, as the roster.

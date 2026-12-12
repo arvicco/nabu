@@ -368,5 +368,37 @@ module Adapters
       snapshot = ->(list) { list.map { |e| [e.entry_id, e.headword, e.body] } }
       assert_equal snapshot.call(parse), snapshot.call(parse)
     end
+
+    # -- the CDSL family seam --------------------------------------------------------
+
+    # MW's parser shares its record primitives with the other Cologne
+    # dictionaries (CdslXmlParser). The whole parsed output of every MW
+    # fixture — every field of every entry, citation, reflex and crossref —
+    # is pinned byte for byte, digests taken on the parser as it stood
+    # before the family existed: a change to the shared base that moves
+    # MW's output fails here.
+    MW_OUTPUT_DIGESTS = {
+      "mw.xml" => [11, "84d64bc46555304465cb6c3fbaaf6b47296bdaa19e09ec9eab26de8df8719700"],
+      "crossrefs-slice.xml" => [4, "21e3bf702a6629bd1c39542d4ea4bca2f5e689f7433d908da6ec407d201504c6"],
+      "mining-slice.xml" => [18, "703f03542e4b15ed1de7d1b2e539ca70d674ac2ad378a92232df0f4bac456000"]
+    }.freeze
+
+    def plain(value)
+      case value
+      when Data then value.to_h.transform_values { |inner| plain(inner) }
+      when Array then value.map { |inner| plain(inner) }
+      when Hash then value.transform_values { |inner| plain(inner) }
+      else value
+      end
+    end
+
+    def test_mw_output_is_byte_identical_to_the_pre_family_parser
+      MW_OUTPUT_DIGESTS.each do |file, (count, digest)|
+        path = File.join(Nabu::TestSupport.fixtures("mw"), file)
+        parsed = Nabu::Adapters::MwXmlParser.new.entries(File.foreach(path))
+        assert_equal count, parsed.size, file
+        assert_equal digest, Digest::SHA256.hexdigest(JSON.generate(plain(parsed))), "#{file}: MW output moved"
+      end
+    end
   end
 end

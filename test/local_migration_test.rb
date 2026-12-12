@@ -86,6 +86,48 @@ class LocalMigrationTest < Minitest::Test
     end
   end
 
+  # The cost law: the semantic vectors move db/ -> local/ with their
+  # sidecars, by rename (Nabu::VectorsHome — the same move the first use
+  # of the store makes on its own).
+  def test_moves_the_vectors_store_with_its_sidecars
+    with_tree do |root, config|
+      FileUtils.mkdir_p(File.join(root, "db"))
+      File.write(File.join(root, "db", "vectors.sqlite3"), "main")
+      File.write(File.join(root, "db", "vectors.sqlite3-wal"), "wal")
+      result = Nabu::LocalMigration.run(config: config, vectors_holders: ->(_paths) { [] })
+      assert_includes result.moved, "vectors.sqlite3"
+      assert_equal "main", File.read(File.join(root, "local", "vectors.sqlite3"))
+      assert_equal "wal", File.read(File.join(root, "local", "vectors.sqlite3-wal"))
+      refute File.exist?(File.join(root, "db", "vectors.sqlite3"))
+      assert_empty Nabu::LocalMigration.run(config: config, vectors_holders: ->(_paths) { [] }).moved,
+                   "idempotent"
+    end
+  end
+
+  def test_a_held_vectors_store_waits_and_says_why
+    with_tree do |root, config|
+      FileUtils.mkdir_p(File.join(root, "db"))
+      File.write(File.join(root, "db", "vectors.sqlite3"), "main")
+      result = Nabu::LocalMigration.run(config: config, vectors_holders: ->(paths) { [[9, "ruby", paths[0]]] })
+      assert_empty result.moved
+      assert_equal 1, result.waiting.size
+      assert_match(/pid 9 \(ruby\)/, result.waiting.first)
+      assert File.exist?(File.join(root, "db", "vectors.sqlite3"))
+    end
+  end
+
+  def test_never_clobbers_a_vectors_store_already_at_home
+    with_tree do |root, config|
+      FileUtils.mkdir_p([File.join(root, "db"), File.join(root, "local")])
+      File.write(File.join(root, "db", "vectors.sqlite3"), "legacy")
+      File.write(File.join(root, "local", "vectors.sqlite3"), "home")
+      result = Nabu::LocalMigration.run(config: config, vectors_holders: ->(_paths) { [] })
+      assert_includes result.conflicts, "vectors.sqlite3"
+      assert_equal "home", File.read(File.join(root, "local", "vectors.sqlite3"))
+      assert File.exist?(File.join(root, "db", "vectors.sqlite3"))
+    end
+  end
+
   def test_never_clobbers_a_ledger_already_at_home
     with_tree do |root, config|
       FileUtils.mkdir_p(File.join(root, "db"))

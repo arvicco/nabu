@@ -1,6 +1,7 @@
 wiktionary-frm:   # P154, 02-sources row 349
   adapter: Nabu::Adapters::WiktionaryFrm
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [romance]
   wired: true   # first sync verified 2026-11-03: 4,956 entries
   # The kaikki Middle French extraction (4,956 records / "4714 distinct

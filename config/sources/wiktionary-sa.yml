@@ -1,0 +1,19 @@
+wiktionary-sa:   # 02-sources row 542
+  adapter: Nabu::Adapters::WiktionarySa
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [indic]
+  wired: true    # first sync verified 2026-12-12: the sa split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 15,065 entries /
+                 # 61,763 reflex rows (6,948 etymon + 54,815 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Sanskrit entries (lang_code sa; "11,760 distinct
+  # words", 15,065 records in the 2026-10-30 extraction): a Sanskrit
+  # dictionary of Wiktionary's lemmas with Proto-Indo-Iranian,
+  # Proto-Indo-Aryan and PIE etymons and descendant trees into the Prakrits,
+  # Pali and the New Indo-Aryan languages (54,815 descendant rows). Language
+  # san. Beside it: mw (Monier-Williams, 193,890 entries) and the DCS lexicon
+  # are the scholarly dictionaries and stay primary. The WiktionaryKaikki mold
+  # on the wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

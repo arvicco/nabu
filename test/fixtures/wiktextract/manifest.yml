@@ -1,0 +1,21 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: wiktextract
+adapter_test: null
+retrieved: 2026-12-12
+files:
+  - path: raw-wiktextract-data.jsonl.gz
+    refetchable: false
+    reason: >-
+      a trim of the 3 GB raw extraction (10 lines cut by HTTP range
+      requests at the byte offsets the README lists); a whole-file GET
+      for liveness would download 3 GB
+    trim: >-
+      10 complete JSONL lines of https://kaikki.org/dictionary/raw-wiktextract-data.jsonl,
+      byte-verbatim in dump order, gzipped
+  - path: postprocessed/kaikki.org-dictionary-Aramaic.jsonl
+    url: https://kaikki.org/dictionary/Aramaic/kaikki.org-dictionary-Aramaic.jsonl
+    whole: false
+    trim: >-
+      the 5 complete JSONL lines with word in {אתרא, קריתא} (pos noun),
+      byte-verbatim in upstream order, of 2,396 lines

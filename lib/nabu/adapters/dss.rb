@@ -12,11 +12,17 @@ module Nabu
     #
     # == Version pin and fetch
     #
-    # PINNED to the frozen tf/2.0 dataset directory (79 files ≈ 139 MB of
-    # the 206 MB repo): the sparse GitFetch cone declares ["tf/2.0",
-    # "docs/about.md"] (about.md carries the Abegg license grant). Older
-    # version dirs (tf/0.1..1.9) and the docs/programs/log trees never
-    # materialize.
+    # PINNED to the tf/2.0.6 dataset directory (79 files ≈ 140 MB; release
+    # v2.0.6 of 2026-12-09): the sparse GitFetch cone declares
+    # ["tf/2.0.6", "docs/about.md"] (about.md carries the Abegg license
+    # grant). Older version dirs and the docs/programs/log trees never
+    # materialize. Re-pinned 2026-12-12 from tf/2.0 (frozen upstream):
+    # the same 79 features and the same otype census; 18 *_etcbc/g_cons
+    # files carry the corrected ETCBC parsing (1QIsa-b's hand-corrected
+    # morphology among it), so 4,752 of 52,895 passages change and none
+    # is added or withdrawn (dry parse against the held catalog). GitFetch
+    # widens a sparse cone as a union, so the held tf/2.0 stays on disk
+    # beside tf/2.0.6 (unread) after the re-pin sync.
     #
     # == License (both quoted verbatim, retrieved 2026-07-18)
     #
@@ -144,13 +150,13 @@ module Nabu
       REPO_URL = "https://github.com/ETCBC/dss"
 
       # The sparse cone: the pinned dataset + the license grant.
-      SPARSE_PATHS = ["tf/2.0", "docs/about.md"].freeze
+      SPARSE_PATHS = ["tf/2.0.6", "docs/about.md"].freeze
 
-      TF_DIR = File.join("tf", "2.0").freeze
+      TF_DIR = File.join("tf", "2.0.6").freeze
 
       MANIFEST = Nabu::SourceManifest.new(
         id: "dss",
-        name: "DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0)",
+        name: "DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0.6)",
         license: "CC BY-NC 4.0 (every .tf header verbatim: \"@license=Creative Commons " \
                  "Attribution-NonCommercial 4.0 International License\"; docs/about.md verbatim: " \
                  "\"Martin Abegg graciously gave permission to Jarod Jacobs to use his data and to " \

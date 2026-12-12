@@ -35,6 +35,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-OttomanTurkish.jsonl"
+      LANG_CODE = "ota"
       DICTIONARY_SLUG = "wiktionary-ota"
       LANGUAGE = "ota"
       TITLE = "Wiktionary — Ottoman Turkish (kaikki.org extract)"

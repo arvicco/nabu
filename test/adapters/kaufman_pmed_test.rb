@@ -69,15 +69,31 @@ module Adapters
       assert_equal %w[YUK EpM pCh MCH TUZ TZO TZE].size, male.reflexes.size
     end
 
-    def test_members_wear_glottocodes_and_protos_stay_namespaced_until_the_registry_has_mayan
+    # The varieties the lect registry holds land on their nodes; the rest
+    # stay display-only (Glottocode, or the namespaced proto code).
+    def test_registry_varieties_carry_their_codes_and_the_rest_stay_display_only
       male = entry("153")
+      epm = male.reflexes.find { |r| r.lang_name == "Epigraphic Mayan" }
+      assert_equal %w[emy emy], [epm.lang_code, epm.language]
       yuk = male.reflexes.find { |r| r.lang_name.start_with?("Yukateko") }
       assert_equal ["yuca1254", nil, "xiib' (+m)"], [yuk.lang_code, yuk.language, yuk.word]
       pch = male.reflexes.find { |r| r.lang_name == "proto-Ch\\'olan" }
       assert_equal ["kaufman-pmed-pCh", nil], [pch.lang_code, pch.language],
                    "a reconstructed variety never wears its family's Glottocode"
-      epm = male.reflexes.find { |r| r.lang_name == "Epigraphic Mayan" }
-      assert_equal "epig1241", epm.lang_code
+      qeq = entry("426").reflexes.select { |r| r.lang_code == "kek" }
+      assert_equal ["Eastern (Lanqui*n and Cahabo*n)", "Q'eqchi7",
+                    "Western (Coba*n, Chamelco)"], qeq.map(&:lang_name).uniq.sort,
+                   "Q'eqchi' and its dialects all land on kek"
+    end
+
+    def test_the_varieties_map_names_only_registry_nodes
+      assert_equal({ "EpM" => "emy", "EpMCh" => "emy", "EpMYu" => "emy", "CHT" => "myn-chl",
+                     "QEQ" => "kek", "QEQcah" => "kek", "QEQcha" => "kek", "QEQe" => "kek",
+                     "QEQlan" => "kek", "QEQw" => "kek" }, KLASS.dataset.varieties)
+      registry = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+      (KLASS.dataset.varieties.values.uniq + [KLASS.dataset.language]).each do |code|
+        assert registry.lect(registry.resolve(code)), "#{code} resolves to a registry node"
+      end
     end
 
     def test_the_comment_and_the_level_label_ride_the_body

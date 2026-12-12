@@ -1,0 +1,21 @@
+wiktionary-trk-pro:   # 02-sources row 534
+  adapter: Nabu::Adapters::WiktionaryTrkPro
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, turkic]
+  wired: true    # first sync verified 2026-12-12: the trk-pro split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 1,151 entries /
+                 # 30,994 reflex rows (67 etymon + 30,927 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Proto-Turkic entries (lang_code trk-pro; "1,070
+  # distinct words", 1,151 records in the 2026-10-30 extraction): a
+  # Proto-Turkic reconstruction shelf: reconstructed headwords with descendant
+  # trees into Turkish, Ottoman Turkish, Azerbaijani, Altai, Kazakh, Chuvash
+  # and the other Turkic languages (30,927 descendant rows) — the hub the
+  # Turkic shelves' etymon edges point at. Language trk-pro. Beside it:
+  # starling-turcet (the Turkic part of the Altaic Etymological Dictionary,
+  # 2,017 entries) is the scholarly reconstruction, inside a contested Altaic
+  # frame; this shelf stands beside it, never merged. The WiktionaryKaikki
+  # mold on the wiktextract route (the split of the shared dump, no request of
+  # its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

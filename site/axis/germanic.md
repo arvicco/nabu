@@ -7,7 +7,7 @@ description: >-
 
 > The Germanicist — Gothic and Old English to the Norse sagas and the runestones, the word-hoard of all three branches.
 
-Gothic on the proiel/ud treebanks beside the West and North Germanic branches: Old English verse (ASPR) and prose (ISWOC) with Bosworth-Toller, Old Icelandic (IcePaHC via ud), Old Norwegian and the Poetic Edda (Menotec), the Medieval Nordic manuscript archive (Menota), the Corpus of Middle English (CME), early-modern English at scale (EEBO-TCP), Beowulf again in Klaeber's edition with its aligned English (perseus-anglit), the Old Saxon Heliand (HeliPaD), Middle High German manuscripts (ReM), Middle Low German and Low Rhenish (ReN), the German print era whole (DTA, 1473–1969), and the runic inscriptions (Rundata, dual-tagged epigraphy).
+All three branches, oldest layer to the print era. Gothic: the Wulfila Bible lemmatized, beside the proiel/ud treebanks. English: Old English verse and prose parsed (ASPR, YCOE, YCOEP, ISWOC) with Bosworth-Toller and Beowulf in Klaeber's edition (perseus-anglit); Middle English (CME, PCMEP, the MED headword list); early modern English at scale (EEBO-TCP, ECCO-TCP, Evans-TCP, PCEEC2's letters, EMMO's manuscripts, LEME's lexicons, the Stationers' Register, the Statutes of the Realm, British Library and Wellcome books). Continental West Germanic: Old High German and Old Saxon (ReA, the Heliand in HeliPaD), Middle High German (ReM), Early New High German (ReF, IPCHG), Middle Low German and Low Rhenish (ReN), the German print era (DTA, the Wolfenbüttel editions, the Deutsche Inschriften), Old Dutch, Early Middle Dutch and Old Frisian (the INT corpora), Dutch literature and newspapers (DBNL, Delpher), historical Yiddish (PPCHY). North Germanic: Old Icelandic sagas and manuscripts (IcePaHC, the Saga Corpus, Menota, the OICEN transcriptions) with Cleasby-Vigfusson and Zoëga, Faroese (FarPaHC), Old Norwegian and the Poetic Edda (Menotec), Old and early modern Swedish (Fornsvenska, Söderwall and Schlyter, Språkbanken's early modern Swedish corpora, the SDHK charters), Danish and Norwegian literature (ADL, Kierkegaard, Ibsen, MeMo, the Norwegian National Library), and the runic inscriptions (Rundata, RuneS, dual-tagged epigraphy). The Wiktionary historical-language shelves (Gothic, Old Norse, Old Swedish, Old Frisian, Middle Dutch, Middle English, Middle High German, Scots) round it out.
 
 The desk spans all three Germanic branches. **East** is Gothic (Wulfila,
 gold-lemmatized in PROIEL). **West** runs Old English (ASPR verse, ISWOC
@@ -26,9 +26,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 66 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 70 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 11 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 12 December 2026)</span> |
 |---|---|---|---|---|
 | `adl` | texts | open | wired · manual | 161 docs / 520,701 passages |
 | `aspr` | texts | attribution | wired · manual | 349 docs / 30,550 passages |
@@ -82,15 +82,19 @@ A source wears every desk it serves — these 66 answer this desk. Holdings are 
 | `sks` | texts | open | wired · manual | 211 docs / 44,242 passages |
 | `stationers-register` | texts | attribution | wired · manual | 10,453 docs / 26,047 passages |
 | `statutes-realm` | texts | open | wired · manual | 661 docs / 8,053 passages |
-| `ud` | treebank | nc | wired · manual | 97 docs / 339,886 passages |
+| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
 | `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
+| `wiktionary-ang` | dictionary | attribution | wired · manual | 68,904 entries |
 | `wiktionary-dum` | dictionary | attribution | wired · manual | 2,342 entries |
 | `wiktionary-enm` | dictionary | attribution | wired · manual | 56,687 entries |
 | `wiktionary-gmh` | dictionary | attribution | wired · manual | 2,142 entries |
 | `wiktionary-gmq-osw` | dictionary | attribution | wired · manual | 1,440 entries |
+| `wiktionary-goh` | dictionary | attribution | wired · manual | 3,744 entries |
 | `wiktionary-got` | dictionary | attribution | wired · manual | 23,034 entries |
 | `wiktionary-non` | dictionary | attribution | wired · manual | 11,403 entries |
+| `wiktionary-odt` | dictionary | attribution | wired · manual | 1,876 entries |
 | `wiktionary-ofs` | dictionary | attribution | wired · manual | 654 entries |
+| `wiktionary-osx` | dictionary | attribution | wired · manual | 2,337 entries |
 | `wiktionary-sco` | dictionary | attribution | wired · manual | 6,042 entries |
 | `wulfila` | texts | nc | wired · manual | 21 docs / 4,340 passages |
 | `ycoe` | texts | research_private | wired · frozen | 100 docs / 109,657 passages |
@@ -99,9 +103,9 @@ A source wears every desk it serves — these 66 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 11 December 2026)</span>: `en` 605,203 · `ita` 168,454 · `lat` 155,968 · `enm` 118,682 · `non` 97,390 · `ang` 71,257 · `fra` 65,816 · `sv` 57,059 · `spa` 29,090 · `got` 23,059 … and 57 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 12 December 2026)</span>: `en` 605,203 · `ita` 168,454 · `lat` 155,968 · `ang` 140,161 · `enm` 118,682 · `non` 97,390 · `fra` 65,816 · `sv` 57,059 · `spa` 29,090 · `got` 23,059 … and 57 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 11 December 2026): `orv` 9 · `oge` 5 · `ota` 5 · `lzh` 4 · `cop` 3 … and 19 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 12 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `lzh` 4 … and 20 more (`nabu axis germanic` lists all).
 
 ## The desk's instruments
 

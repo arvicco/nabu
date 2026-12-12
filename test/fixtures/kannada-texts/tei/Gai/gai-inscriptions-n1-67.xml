@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../schemas/tei_all.rng" schematypens="http://relaxng.org/ns/structure/1.0" type="application/xml"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" version="5.0" n="Gai">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title type="main" xml:lang="en">Text of the Inscriptions (of 8th, 9th and 10th centuries A.D.)</title>
+        <respStmt>
+          <resp>transcription of the page images by two independent readings (Claude subagents), merging and adjudication of the differences against the page images</resp>
+          <persName xml:id="Claude">Claude</persName>
+        </respStmt>
+        <respStmt>
+          <resp>proofreading and correction of the whole text</resp>
+          <persName xml:id="AO" ref="http://viaf.org/viaf/372149294434280521495"><forename>Andrew</forename><surname>Ollett</surname></persName>
+        </respStmt>
+        <respStmt>
+          <resp>editorial intervention marked in the text by parentheses (corrections, additions, unclear letters) and the footnotes of the printed edition (placeholder: the person behind the siglum GSG is to be confirmed)</resp>
+          <persName xml:id="GSG"><surname>Gai</surname></persName>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <authority>Kannada Digital Texts Project</authority>
+        <availability status="restricted"><p>Placeholder: the source is a scanned book (file gai-inscriptions-text.pdf, 56 pages, printed pp. 110-165); rights to be clarified before distribution.</p></availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title>Text of the Inscriptions (of 8th, 9th and 10th centuries A.D.)</title>
+          <note>Chapter III of a book whose title page is not in the PDF; printed pp. 110-164 (the PDF has the text of 109 inscriptions; its last page, the beginning of an Index Verborum, is not part of this file). Editor, title, publisher and date to be filled in.</note>
+        </bibl>
+        <listBibl>
+          <bibl xml:id="RICE">B. Lewis Rice, Epigraphia Carnatica (the readings of the footnotes signed RICE) [placeholder, to be confirmed]</bibl>
+          <bibl xml:id="FLEET">J. F. Fleet, readings in the Indian Antiquary (the footnotes signed FLEET) [placeholder, to be confirmed]</bibl>
+        </listBibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p>Transliteration is ISO-15919 with ṟ (ಱ) and ḻ (ೞ) kept apart from r and ḷ, and e/o short, ē/ō long; vocalic r is r̥ (Gai prints ṛ). Capital letters of the print are lower-cased in the text of the inscriptions. Anusvāra is kept as printed (ṁ), also before stops (the other texts of the project write the class nasal). Headings (<gi>head</gi>) keep Gai's romanization and capitals.</p>
+        <p>Structure: <gi>group</gi> of <gi>text</gi>, one per inscription (<att>n</att> = its serial number; the numbers printed are in the <gi>head</gi>; Nos. 26 and 47-50 have none in the print), inside <gi>group</gi> type="century". <gi>head</gi> = the reference, number, date and place printed above the text. <gi>lb</gi> n = the line number printed at the left margin; <gi>lb</gi> break="no" follows a line that ends in a hyphen (the hyphen of the print is kept: it may divide a word or a compound). <gi>pb</gi> n = the page number of the print.</p>
+        <p>Word junctions: Gai writes "=" between two words that are written together on the stone (sandhi). Here "x = y" becomes "x y" when y begins with a vowel (its vowel is part of the preceding letter) or when x ends in a consonant and y begins with a consonant. A vowel-initial word that is not so joined is written with "°" before the vowel, also a vowel-initial member of a compound after a hyphen when the letter before the hyphen is a vowel (śrī-°akālavarṣa). Two words, the first ending in a consonant and the second beginning with one, that are not joined are separated by "·" (a middle dot, without spaces). A "=" in any other position is kept as printed.</p>
+        <p>Editorial interventions of the print: (1) parentheses in the Kannada text, kept as printed until each has been classified (gai_parens.py): <gi>choice</gi> resp="#GSG" with <gi>orig</gi> and <gi>reg</gi> for a correction, <gi>unclear</gi> resp="#GSG" for an addition or an unclear letter; (2) the footnotes, to be encoded as <gi>app</gi> with <gi>rdg</gi> source="#RICE" or "#FLEET"; until then each is kept in an XML comment at the place of its mark. Notes of the editor in English ("Skt. verse.", "(Other side)", "etc." ...) are <gi>note</gi> type="editorial" xml:lang="en". Square brackets, asterisks, dots for lacunae, the bars | and || and the metrical signs are as printed.</p>
+      </projectDesc>
+    </encodingDesc>
+  </teiHeader>
+  <text xml:lang="kan-Latn">
+    <group>
+      <pb n="110"/>
+      <head xml:lang="en">TEXT OF THE INSCRIPTIONS <hi rend="italic">(of 8th, 9th and 10th centuries A.D.)</hi></head>
+      <group type="century" n="8">
+        <head xml:lang="en">8th Century A.D.</head>
+        <text n="1" xml:id="Gai.001">
+          <body>
+            <head xml:lang="en"><seg type="source"><hi rend="italic">The Indian Antiquary</hi>, Vol. VIII, p. 285.</seg> <seg type="number">No. 1.</seg> <seg type="date">A.D. 709.</seg> <seg type="place">At—Aihoḷe, Bijapur Dist. (Bombay Province).</seg></head>
+            <ab>
+              <lb n="1"/>svasti śrī-vijayāditya-saty<unclear>ā</unclear>śraya-śrī pr̥<choice resp="#GSG"><orig>thu</orig><reg>thi</reg></choice>vivallabha mah<unclear resp="#GSG">ā</unclear>-r<unclear resp="#GSG">āj-ādhirāja-para</unclear>-
+              <lb n="2" break="no"/>mēśvara-bhaṭārara<unclear resp="#GSG">r</unclear>·trayōdaśa-varṣamuṁ <choice resp="#GSG"><orig>mu</orig><reg>mū</reg></choice>ṟu-tiṁgaḷ-uḷ·koṭṣāre °āśvayuja-pñ(r)ṇṇamā-
+              <lb n="3" break="no"/>saduḷ·viśupaduḷ °eḻtugolugasaṇiyā °ittaddu pūravaḷagosāsigarā maṟu-
+              <lb n="4" break="no"/>dharmma-tusavanin paḍed eppaṭṭādu °oṁdu gāṇaduḷ °ondu soṁṭige <choice resp="#GSG"><orig>tē</orig><reg>tai</reg></choice>lam āge koṭṭ<unclear resp="#GSG">ā</unclear>ra<unclear resp="#GSG">r</unclear>·bhaṭārargge
+              <lb n="5"/><unclear>yā</unclear> dattiyān kiḍipon vāraṇ<unclear resp="#GSG">ā</unclear>siyuḷ·s<unclear resp="#GSG">ā</unclear>sirvvar-pparvvaru<unclear resp="#GSG">ṁ</unclear> kaviley(u([mā*]n konda lōkakke sandon °akkum
+            </ab>
+          </body>
+        </text>
+        <text n="3" xml:id="Gai.003">
+          <body>
+            <head xml:lang="en"><seg type="source"><hi rend="italic">IA</hi> VIII. 286 (LVIII):</seg> <seg type="number">No. 3.</seg> <seg type="date"><hi rend="italic">About</hi> A.D. 732-3.</seg> <seg type="place">At—Aihoḷe, Bijapur Dist., Bombay Province.</seg></head>
+            <ab>
+              <lb n="1"/>svasti vi<choice resp="#GSG"><orig>kkra</orig><reg>kra</reg></choice>māditya-satyāśraya śrī-<choice resp="#GSG"><orig>pri</orig><reg>pr̥</reg></choice>thivīvallabha mahārāj-ādhirāja
+              <lb n="2"/>paramēśvara bhaṭāra<add resp="#GSG">r</add>·<choice resp="#GSG"><orig>pri</orig><reg>pr̥</reg></choice>thivirājyaṁ-geye pesadorā magan·revaḍibaddar āṭada-
+              <lb n="3" break="no"/>°āḷekomara-siṅgana dēgulala °āditya-bhaṭārage koṭṭudu [ | ] tamage suṁ<choice resp="#GSG"><orig>kkaṁ</orig><reg>kaṁ</reg></choice> bīḷdalli
+              <lb n="4"/>°ondu pēṟige °<choice resp="#GSG"><orig>o</orig><reg>oṁ</reg></choice>-mānaṁ bhaṇḍa-vēṟige °aydu visavaṁ °ele-vēṟige °ayvattu [ | ] °initum·rāja<seg type="parenthesis">(ja)</seg>-śrāvitaṁ
+              <lb n="5"/>mahājana-muṁ-na<choice resp="#GSG"><orig>ka</orig><reg>ga</reg></choice>ra-śrāvitaṁ || °idān-salisuge °āvon-ānuṁ kiḍipon-uḷḷoḍe vāraṇāsi<add resp="#GSG">ya</add> °o<unclear resp="#GSG">ṁ</unclear>d<unclear resp="#GSG">u</unclear>-
+              <lb n="6" break="no"/>sāsira kavileyuṁ sāsi<choice resp="#GSG"><orig>rba</orig><reg>rbar</reg></choice> parvarumān konda lōkakke sandon akkuṁ
+            </ab>
+          </body>
+        </text>
+      </group>
+      <group type="century" n="9">
+        <head xml:lang="en">9th Century A.D.</head>
+        <text n="67" xml:id="Gai.067">
+          <body>
+            <head xml:lang="en"><seg type="source"><hi rend="italic">JA</hi> XI. p. 126.</seg> <seg type="number">No. 67.</seg> <seg type="date"><hi rend="italic">Śaka</hi> 726 = A.D. 804.</seg> <seg type="place">AT—?</seg></head>
+            <ab>
+              <lb n="1"/>svasti śaka-nr̥pa-kāḷ-ātīta-saṁvatsaraṁgaḷ °ēḻnūr <choice resp="#GSG"><orig>°ī</orig><reg>°i</reg></choice>rppatt-āṟane-
+              <lb n="2" break="no"/>yā subhānu °e<choice resp="#GSG"><orig>mbhā</orig><reg>mbā</reg></choice> varṣadā vai<choice resp="#GSG"><orig>sā</orig><reg>śā</reg></choice>kha-māsa-kr̥ṣna-pa-
+              <lb n="3" break="no"/>kṣa-pañca<choice resp="#GSG"><orig>mē</orig><reg>mī</reg></choice>-br̥haspa<choice resp="#GSG"><orig>tī</orig><reg>ti</reg></choice>vāram-ā<choice resp="#GSG"><orig>gī</orig><reg>gi</reg></choice>sva<choice resp="#GSG"><orig>stī</orig><reg>sti</reg></choice> prabhū-
+              <lb n="4" break="no"/>tavarṣa-śrīpr̥<choice resp="#GSG"><orig>thu</orig><reg>thi</reg></choice>vīvallabha mahārājā<choice resp="#GSG"><orig>dhī</orig><reg>dhi</reg></choice>rāja-pa<unclear resp="#GSG">ra</unclear>mē-
+              <lb n="5" break="no"/>śvara-gōyindara bhaṭārarā gāmuṇḍabbegaḷ·mahādē-
+              <lb n="6" break="no"/>vi<choice resp="#GSG"><orig>yā</orig><reg>ya</reg></choice>r °ā<choice resp="#GSG"><orig>gī</orig><reg>gi</reg></choice> rā<choice resp="#GSG"><orig>jyā</orig><reg>jye</reg></choice>pra<unclear resp="#GSG">va</unclear>rddhamāna-kāladoḷ·
+              <lb n="7"/>kañciyan-āḷvā dantiganame geḷdu kappa<unclear resp="#GSG">ṁ</unclear>-goḷa-
+              <lb n="8" break="no"/>l·bandalli tuṁgabhadreyā taḍiyoḷ-tāṇa-bīḍuga-
+              <lb n="9" break="no"/>ḷ iḻdu rāmēśvara °emba tīrtthadā modaloḷ·mepp-i-
+              <lb n="10" break="no"/>kki porada pandigaḷan iṟiyal banda<choice resp="#GSG"><orig>llī</orig><reg>lli</reg></choice> tīrttham-oḷpa-
+              <lb n="11" break="no"/>n=kaṇḍu śivadhari °emba goravargge mu (?muṁ)du(?)mbeya-
+              <lb n="12" break="no"/>manuntu kī<choice resp="#GSG"><orig>tthi</orig><reg>rtti</reg></choice>vammō<unclear resp="#GSG">rmma</unclear> rāja-parmēśvaradattamān- viṭṭā<unclear resp="#GSG">r</unclear> | l-
+              <lb n="13" break="no"/>idaṁ keḍisidaroḷ <choice resp="#GSG"><orig>a</orig><reg>ā</reg></choice>r appoḍe °int-app-āt·
+              <lb n="14-17"/>svadattāṁ <note type="editorial" xml:lang="en">etc. Skt. lines.</note>
+              <lb n="17"/>pūrvva-sthiti ku-
+              <lb n="18" break="no"/>nd °emba toṟe mēre
+              <lb n="19"/><note type="editorial" xml:lang="en">Skt. line.</note>
+            </ab>
+          </body>
+        </text>
+      </group>
+    </group>
+  </text>
+</TEI>

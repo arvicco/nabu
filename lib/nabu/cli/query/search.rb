@@ -1420,6 +1420,7 @@ module Nabu
         catalog = open_catalog(config)
         raise Thor::Error, "no catalog — run nabu sync or nabu rebuild" unless catalog
 
+        FileUtils.mkdir_p(File.dirname(config.vectors_path)) # local/ may not exist on a fresh clone
         vectors = Nabu::Store.connect(config.vectors_path)
         finder = Nabu::Query::Similar.new(catalog: catalog, vectors: vectors)
         page = finder.run(urn, limit: options[:limit].to_i, language: options[:lang])

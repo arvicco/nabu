@@ -34,6 +34,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Aramaic.jsonl"
+      LANG_CODE = "arc"
       DICTIONARY_SLUG = "wiktionary-arc"
       LANGUAGE = "arc"
       TITLE = "Wiktionary — Aramaic (kaikki.org extract)"

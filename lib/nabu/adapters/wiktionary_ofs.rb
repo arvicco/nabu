@@ -32,6 +32,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-OldFrisian.jsonl"
+      LANG_CODE = "ofs"
       DICTIONARY_SLUG = "wiktionary-ofs"
       LANGUAGE = "ofs"
       TITLE = "Wiktionary — Old Frisian (kaikki.org extract)"

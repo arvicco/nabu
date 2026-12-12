@@ -342,6 +342,81 @@ module Store
       assert_equal 1, stage_rows("fts_shadow").size, "only the planted row — no shadow ran"
     end
 
+    # -- a PARTIAL record (some of a source's indexed rows unrecorded) -------------
+    # "other" indexed, then half its sidecar rows gone: the shape of a
+    # slice indexed before the sidecar existed and topped up by recorded
+    # deltas since. ANY recorded row used to vouch for the whole slice, so
+    # a shadow streamed other's membership from the sidecar and silently
+    # dropped the unrecorded half.
+
+    def partial_sidecar
+      indexed_corpus
+      seed("other", 4)
+      refresh!("other")
+      ids = other_ids
+      @fulltext[Indexer::ROW_SHAS_TABLE].where(rowid: ids.first(2)).delete
+      ids
+    end
+
+    def other_ids = @catalog[:passages].where(document_id: document("other").id).order(:id).select_map(:id)
+
+    def test_a_partial_record_keeps_every_indexed_row_through_an_over_ceiling_write
+      ids = partial_sidecar
+      revise("old", 6, withdraw: 4)
+      spy = Spy.new([])
+      refresh!("old", rewrite_ceiling: 0, progress: spy)
+
+      assert_match(%r{\Afts write path: old — fallback \(36 written, 40 deleted; forecast n/a\) — .*sidecar incomplete},
+                   path_lines(spy).first.to_s, "a partial record cannot vouch for a shadow")
+      assert_empty stage_rows("fts_shadow")
+      assert_equal 4, @fulltext[:passages_fts].where(rowid: ids).count, "other keeps all 4 rows, not the 2 recorded"
+    end
+
+    def test_the_recorded_predicate_means_every_indexed_row_is_recorded
+      recorded = ->(slug) { Indexer.fts_membership_recorded?(@catalog, @fulltext, source(slug).id) }
+      ids = partial_sidecar
+      seed("fresh", 3) # in the catalog, never indexed: no rows, no record
+
+      assert recorded.call("old"), "fully recorded"
+      assert recorded.call("fresh"), "nothing indexed, nothing to record"
+      refute recorded.call("other"), "2 of 4 indexed rows recorded"
+      @fulltext[Indexer::ROW_SHAS_TABLE].where(rowid: ids).delete
+      refute recorded.call("other"), "4 indexed, none recorded"
+      refute Indexer.shadow_ready?(@catalog, @fulltext, [source("old").id])
+      assert Indexer.shadow_ready?(@catalog, @fulltext, [source("other").id]), "the member's own slice never blocks"
+    end
+
+    def test_a_partial_record_fallback_is_idempotent_and_a_rebuild_restores_the_shadow
+      ids = partial_sidecar
+      revise("old", 6, withdraw: 4)
+      2.times { refresh!("old", rewrite_ceiling: 0) }
+
+      assert_equal 4, @fulltext[:passages_fts].where(rowid: ids).count
+      assert_equal 36 + 4, rowids(@fulltext).size, "a second run changes nothing"
+      rebuild!
+      revise("old", 2)
+      spy = Spy.new([])
+      refresh!("old", rewrite_ceiling: 0, progress: spy)
+
+      assert_match(/\Afts write path: old — shadow /, path_lines(spy).first.to_s, "the rebuilt record vouches again")
+      assert_oracles(:shadow)
+    end
+
+    # The source's OWN slice: a partial record under-counted the rows a
+    # whole-slice write dooms (only the recorded ones); every slice row
+    # now counts, as for a slice with no record at all.
+    def test_a_partial_own_record_counts_every_doomed_row
+      indexed_corpus
+      old_ids = @catalog[:passages].where(document_id: document("old").id).order(:id).select_map(:id)
+      @fulltext[Indexer::ROW_SHAS_TABLE].where(rowid: old_ids.first(2)).delete
+      seed("old", 2, from: 40)
+      spy = Spy.new([])
+      refresh!("old", progress: spy)
+
+      assert_match(/\Afts write path: old — rewrite \(42 written, 42 deleted/, path_lines(spy).first.to_s)
+      assert_oracles(:rewrite)
+    end
+
     # -- the decision table (the classifier over counts) ----------------------------
 
     def test_the_decision_table

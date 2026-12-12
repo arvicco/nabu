@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "adl aspr blbooks bosworth-toller cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fsv-lexica grand-tour hab-edoc helipad ibsen-skrifter icepahc ipchg iswoc leme med-headwords memo menota menotec nb-no nysvenska oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm ud wellcome wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-got wiktionary-non wiktionary-ofs wiktionary-sco wulfila ycoe ycoep zoega"
+  sources: "adl aspr blbooks bosworth-toller cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fsv-lexica grand-tour hab-edoc helipad ibsen-skrifter icepahc ipchg iswoc leme med-headwords memo menota menotec nb-no nysvenska oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -76,13 +76,17 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `statutes-realm` | Statutes of the Realm, vols 5–7 (1625–1701; Raithby, via British History Online) | open |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 | `wellcome` | Wellcome Collection — digitised printed books, OCR full text (pre-1800 cone) | open |
+| `wiktionary-ang` | Wiktionary Old English — kaikki.org machine-readable extract | attribution |
 | `wiktionary-dum` | Wiktionary Middle Dutch — kaikki.org machine-readable extract | attribution |
 | `wiktionary-enm` | Wiktionary Middle English — kaikki.org machine-readable extract | attribution |
 | `wiktionary-gmh` | Wiktionary Middle High German — kaikki.org machine-readable extract | attribution |
 | `wiktionary-gmq-osw` | Wiktionary Old Swedish — kaikki.org machine-readable extract | attribution |
+| `wiktionary-goh` | Wiktionary Old High German — kaikki.org machine-readable extract | attribution |
 | `wiktionary-got` | Wiktionary Gothic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-non` | Wiktionary Old Norse — kaikki.org machine-readable extract | attribution |
+| `wiktionary-odt` | Wiktionary Old Dutch — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ofs` | Wiktionary Old Frisian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-osx` | Wiktionary Old Saxon — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sco` | Wiktionary Scots — kaikki.org machine-readable extract | attribution |
 | `wulfila` | Project Wulfila — the Gothic Bible (Streitberg 1919), lemmatized and tagged | nc |
 | `ycoe` | YCOE — York-Toronto-Helsinki Parsed Corpus of Old English Prose | research_private |

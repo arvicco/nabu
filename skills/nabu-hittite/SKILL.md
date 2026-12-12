@@ -25,7 +25,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | --- | --- | --- |
 | `aclt` | ACLT — Annotated Corpus of Luwian Texts (Yakubovich) | research_private |
 | `hittite-glossed` | Glossed Hittite Texts with German Translation (Zenodo) | open |
-| `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.3, Zenodo 20328284) | attribution |
+| `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | attribution |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 | `wiktionary-hit` | Wiktionary Hittite — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->

@@ -1,6 +1,7 @@
 wiktionary-non:   # P154, 02-sources row 346
   adapter: Nabu::Adapters::WiktionaryNon
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [germanic]
   wired: true   # first sync verified 2026-11-03: 11,403 entries
   # The kaikki Old Norse extraction (11,403 records / "10103 distinct

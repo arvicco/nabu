@@ -1,0 +1,17 @@
+wiktionary-zlw-osk:   # 02-sources row 529
+  adapter: Nabu::Adapters::WiktionaryZlwOsk
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [slavic]
+  wired: true    # first sync verified 2026-12-12: the zlw-osk split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 517 entries /
+                 # 310 reflex rows (58 etymon + 252 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Old Slovak entries (lang_code zlw-osk; "505 distinct
+  # words", 517 records in the 2026-10-30 extraction): the library's first Old
+  # Slovak dictionary: lemmas with Proto-Slavic and Hungarian etymons and
+  # descendant trees into Slovak. Language zlw-osk. Beside it: no Slovak
+  # dictionary of any period is held. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

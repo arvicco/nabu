@@ -21,7 +21,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these thirteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 11 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 12 December 2026)</span> |
 |---|---|---|---|---|
 | `bibyeonsa` | texts | attribution | wired · manual | 273 docs / 93,528 passages |
 | `goryeosa` | texts | attribution | wired · manual | 138 docs / 31,207 passages |
@@ -29,7 +29,7 @@ A source wears every desk it serves — these thirteen answer this desk. Holding
 | `itkc` | texts | attribution | wired · manual | 758 docs / 27,371 passages |
 | `itkc-catalog` | feature module | nc | wired · manual | nothing held yet |
 | `ko-wikisource-mk` | texts | attribution | wired · manual | 1 docs / 159 passages |
-| `nrich-geumseokmun` | texts | attribution | not yet wired | not synced yet |
+| `nrich-geumseokmun` | texts | attribution | not yet wired | 999 docs / 25,520 passages |
 | `okhc` | texts | nc | wired · manual | 1,198,779 docs / 3,542,662 passages |
 | `robbeetstriangulation` | dictionary | attribution | wired · manual | 3,173 entries |
 | `sillok` | texts | attribution | wired · manual | 743 docs / 414,321 passages |
@@ -37,7 +37,7 @@ A source wears every desk it serves — these thirteen answer this desk. Holding
 | `wiktionary-ko` | dictionary | attribution | wired · manual | 64,457 entries |
 | `wiktionary-okm` | dictionary | attribution | wired · manual | 1,033 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 11 December 2026)</span>: `lzh` 1,121,896 · `ko` 122,823 · `jpn` 17,997 · `tut` 3,173 · `en` 2,735 · `okm` 1,039 · `fra` 25.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 12 December 2026)</span>: `lzh` 1,122,395 · `ko` 123,323 · `jpn` 17,997 · `tut` 3,173 · `en` 2,735 · `okm` 1,039 · `fra` 25.
 
 ## The desk's instruments
 

@@ -1,0 +1,9 @@
+sources:
+  wiktionary-zlw-ocs:
+    kind: {posture: unclassified}
+    lect: {posture: codemap, note: "zlw-ocs → cs:old through the universal codemap row (nabu-lects): Wiktionary's code for Old Czech resolves to the registry's Old Czech stage of cs; every entry carries the one code"}
+    dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
+        attestation dates as fields; quotation years, where present, ride entry bodies"}
+    places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name
+        entries ride as entries"}
+    script: {posture: implied, note: "Latin script"}

@@ -1,0 +1,19 @@
+wiktionary-urj-pro:   # 02-sources row 536
+  adapter: Nabu::Adapters::WiktionaryUrjPro
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: true    # first sync verified 2026-12-12: the urj-pro split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 672 entries /
+                 # 5,034 reflex rows (48 etymon + 4,986 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Proto-Uralic entries (lang_code urj-pro; "651
+  # distinct words", 672 records in the 2026-10-30 extraction): a Proto-Uralic
+  # reconstruction shelf: reconstructed headwords with descendant trees into
+  # Proto-Finnic, Proto-Samic, Proto-Mordvinic, Hungarian and the Samoyed
+  # reconstructions, and Indo-Iranian loan etymons. Language urj-pro. Beside
+  # it: uralex (UraLex 2.0) holds basic-vocabulary cognate sets across Uralic,
+  # not a Proto-Uralic lexicon. The WiktionaryKaikki mold on the wiktextract
+  # route (the split of the shared dump, no request of its own); CC BY-SA +
+  # GFDL → attribution.
+  sync_policy: manual

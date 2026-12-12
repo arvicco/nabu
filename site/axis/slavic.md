@@ -13,9 +13,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 43 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 48 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 11 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 12 December 2026)</span> |
 |---|---|---|---|---|
 | `archiv-slav-phil` | texts | open | wired · manual | 33 docs / 22,348 passages |
 | `bg-wikisource` | texts | attribution | wired · manual | 26 docs / 220 passages |
@@ -55,17 +55,22 @@ A source wears every desk it serves — these 43 answer this desk. Holdings are 
 | `sr-wikisource` | texts | attribution | wired · manual | 4,607 docs / 581,423 passages |
 | `torot` | treebank | nc | wired · manual | 40 docs / 33,085 passages |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
-| `ud` | treebank | nc | wired · manual | 97 docs / 339,886 passages |
+| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
 | `uk-wikisource` | texts | attribution | wired · manual | 7 docs / 541 passages |
 | `vuk-danicic` | texts | open | wired · manual | 66 docs / 31,102 passages |
 | `wiktionary-cu` | dictionary | attribution | wired · manual | 4,615 entries |
+| `wiktionary-orv` | dictionary | attribution | wired · manual | 901 entries |
 | `wiktionary-sh` | dictionary | attribution | wired · manual | 70,466 entries |
+| `wiktionary-zle-ort` | dictionary | attribution | wired · manual | 707 entries |
+| `wiktionary-zlw-ocs` | dictionary | attribution | wired · manual | 4,305 entries |
+| `wiktionary-zlw-opl` | dictionary | attribution | wired · manual | 3,353 entries |
+| `wiktionary-zlw-osk` | dictionary | attribution | wired · manual | 517 entries |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 11 December 2026)</span>: `sl` 142,058 · `srp` 75,102 · `be` 35,159 · `pol` 6,942 · `chu` 5,083 · `hrv` 2,324 · `orv` 2,276 · `pl` 2,091 · `mkd` 836 · `ces` 331 … and 18 more (`nabu axis slavic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 12 December 2026)</span>: `sl` 142,058 · `srp` 75,102 · `be` 35,159 · `pol` 6,942 · `chu` 5,083 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,177 · `hrv` 2,324 · `pl` 2,091 … and 22 more (`nabu axis slavic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 11 December 2026): `ota` 5 · `lzh` 4 · `cop` 3 · `egy` 3 · `frm` 3 … and 22 more (`nabu axis slavic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 12 December 2026): `pro` 6 · `ota` 5 · `frm` 4 · `fro` 4 · `lzh` 4 … and 23 more (`nabu axis slavic` lists all).
 
 ## The desk's instruments
 

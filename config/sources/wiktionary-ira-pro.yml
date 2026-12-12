@@ -1,0 +1,19 @@
+wiktionary-ira-pro:   # 02-sources row 538
+  adapter: Nabu::Adapters::WiktionaryIraPro
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, iranian]
+  wired: true    # first sync verified 2026-12-12: the ira-pro split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 415 entries /
+                 # 10,443 reflex rows (531 etymon + 9,912 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Proto-Iranian entries (lang_code ira-pro; "401
+  # distinct words", 415 records in the 2026-10-30 extraction): a
+  # Proto-Iranian reconstruction shelf: reconstructed headwords with
+  # Proto-Indo-Iranian and PIE etymons and descendant trees into Avestan, Old
+  # Persian, Middle Persian, Sogdian, Persian and Kurdish. Language ira-pro.
+  # Beside it: starling-iranet (480 rows) is the cognation base of an Iranian
+  # wordlist, not a reconstruction lexicon. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

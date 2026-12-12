@@ -450,6 +450,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/hrcak_marulana_fetch.rb
     nabu/fetch/hab_edoc_fetch.rb
     nabu/adapters/corpus_coranicum_clone.rb
+    nabu/adapters/wiktextract.rb nabu/adapters/wiktextract_shelf.rb
     nabu/fetch/sefaria_fetch.rb nabu/fetch/titus_fetch.rb nabu/url_download.rb
     nabu/fetch/litopys_fetch.rb
     nabu/fetch/wiki_fetch.rb nabu/fetch/zip_fetch.rb

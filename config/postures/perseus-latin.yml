@@ -1,10 +1,14 @@
 sources:
   perseus-latin:
     kind: {posture: pending, note: "candidate: TEI textClass ingestion (unruled)"}
-    dating: {posture: dated, note: "edition class only: the sourceDesc imprint year of the
-        printed edition (metadata source_date → date_class edition, 312 of 322 editions); no
-        Latin concordance is held (glaux/diorisis are Greek), so the works' composition eras
-        stay unclaimed"}
+    dating: {posture: dated, note: "the dates are the printed editions' IMPRINT years, not the
+        works' dates: the sourceDesc imprint year (metadata source_date → date_class edition;
+        census 2026-12-12: 581 of 596 live documents, 1567–1955, none before the print era).
+        No composition date is claimed for any Latin work. The house reads an edition-class
+        lane as `dated` (the blbooks/nb-no precedent); the class label carries the caveat.
+        A composition donor now exists but is not joined: mqdq's per-author-work era codes
+        (class composition) could cross-walk the poets the TLG-concordance way the Greek
+        side does — unbuilt, so nothing claims it"}
     places: {posture: unplaced, note: "the header names only the PRINTING place (imprint
         pubPlace), never an origin; the passage-grain inline layer (EpidocParser
         annotations entities: placeName @key verbatim — tgn,<id> Getty TGN and

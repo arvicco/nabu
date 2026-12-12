@@ -2,14 +2,19 @@ sources:
   kaufman-pmed:
     kind: {posture: unclassified, note: "a dictionary shelf — the Preliminary Mayan
         Etymological Dictionary by its own title; kind folds documents only"}
-    lect: {posture: pending, note: "candidate: a Mayan package in nabu-lects — the myn
-        family anchor (ISO 639-5, Glottolog maya1287) with its pro stage (Proto-Mayan,
-        Kaufman's pM, the dictionary language and the head of 609 minted sets), the branch
-        nodes Huastecan / Yucatecan / Ch'olan-Tzeltalan / Q'anjob'alan / K'ichean-Mamean
-        for the sub-group protos, and the attested languages (Glottocode → ISO crosswalk
-        from upstream's languages.csv) — then the varieties map on the declaration. Until
-        then the shelf's language is bare myn, attested members wear their Glottocode
-        (display-only) and protos the namespaced kaufman-pmed-<ID>"}
+    lect: {posture: identity, note: "myn — the registry's Mayan family anchor (ISO 639-5,
+        Glottolog maya1287) is the shelf language, and every set's headword takes it: the
+        lexibank seam gives a set's reconstruction the shelf language, so the 609 sets headed
+        by proto-Mayan (pM) sit on myn, not on its myn:pro stage — declared coarse; a per-set
+        head language would be a parser change, not a mapping. The varieties map on the
+        declaration sends the members the registry holds onto their nodes: Epigraphic Mayan
+        (EpM, and the epigraphic forms tagged Ch?/Yu?, EpMCh/EpMYu) → emy; colonial Ch'olti'
+        (CHT) → myn-chl; Q'eqchi' and its five dialect rows (QEQ, QEQcah, QEQcha, QEQe,
+        QEQlan, QEQw) → kek. Every other attested member keeps its Glottocode (display-only):
+        the registry mints a modern Mayan language only when a consumer holds its text, and
+        none does yet. The sub-group protos (proto-Ch'olan, proto Eastern Mayan …) keep the
+        namespaced kaufman-pmed-<ID>: no Mayan branch carries an ISO 639-5 or Wiktionary code,
+        so the registry mints none"}
     dating: {posture: undatable, note: "a reference dataset — no dates in the CLDF tables
         (the 2003 dictionary's own source tags stay in the rejected raw/ plaintext);
         Epigraphic Mayan and colonial varieties are named in the member labels, not dated"}

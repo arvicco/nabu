@@ -1,6 +1,7 @@
 wiktionary-ofs:   # P154, 02-sources row 359
   adapter: Nabu::Adapters::WiktionaryOfs
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [germanic]
   wired: true   # first sync verified 2026-11-03: 654 entries
   # The kaikki Old Frisian extraction (654 records / "610 distinct words",

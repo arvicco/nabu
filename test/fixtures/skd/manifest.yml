@@ -1,0 +1,19 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Both files live INSIDE upstream's skdxml.zip (no per-file raw URL),
+# so neither is whole-file byte-comparable by a plain GET: skd.xml is a
+# documented TRIM and the header is a verbatim zip member — the sentinel
+# fetches the zip URL for liveness only.
+source: skd
+adapter_test: test/adapters/skd_test.rb
+retrieved: 2026-12-12
+files:
+  - path: skd.xml
+    url: https://www.sanskrit-lexicon.uni-koeln.de/scans/SKDScan/2020/downloads/skdxml.zip
+    whole: false
+    trim: 4 record lines of 42531 (upstream lines 5, 63, 7592, 38692) + the frame lines; recipe in README.md
+  - path: skdheader.xml
+    url: https://www.sanskrit-lexicon.uni-koeln.de/scans/SKDScan/2020/downloads/skdxml.zip
+    whole: false
+    trim: verbatim member xml/skdheader.xml of the zip (the operative CC BY-NC-SA 3.0 grant; whole FILE inside the zip)

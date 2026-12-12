@@ -1,0 +1,21 @@
+sources:
+  bhsd:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Edgerton's is a Buddhist Hybrid Sanskrit–English dictionary
+        by its own title"}
+    lect: {posture: pending, note: "candidate: a Buddhist Hybrid Sanskrit node under san — the
+        dsbc candidate verbatim (Edgerton's BHS: the mixed Sanskrit of the Mahāyāna sūtras,
+        avadānas, vinaya and the Mahāvastu, c. 1st c. BCE onward; no ISO 639-3 code, no
+        Glottolog languoid). The dictionary IS the lexicon of that register — every headword
+        is a BHS word or a BHS sense — so once the node exists the whole shelf resolves to it
+        by one lect_overrides row (san → the node), no per-entry claim needed. Until then bare
+        san, deliberately coarse"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        work's own publication year (New Haven, Yale University Press, 1953; Delhi reprint
+        1977) is edition-class, which the inference law excludes, and the texts it cites are
+        cited by siglum and page (Mv, LV, Divy, SP …) without dates"}
+    places: {posture: unplaced, note: "place names (n. of a city, a mountain) ride entry bodies,
+        never a document place"}
+    script: {posture: qualified, note: "IAST romanization throughout — the headword transcoded
+        from Cologne's SLP1 key, the prose Sanskrit printed IAST upstream; never Devanāgarī.
+        Tibetan comparanda (<tib>) are Wylie transliteration"}

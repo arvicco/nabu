@@ -3,8 +3,8 @@
 module Nabu
   module Adapters
     # LiLa Lemma Bank — CIRCSE's knowledge base of Latin canonical forms
-    # (215,102 lemmas), registered as a FEATURE MODULE (kind: module), not a
-    # text source. It mints NO catalog rows and needs NO migration: it is a
+    # (264,636 lemmas + hypolemmas at the 2026-10-19 dump), registered as a
+    # FEATURE MODULE (kind: module), not a text source. It mints NO catalog rows and needs NO migration: it is a
     # pure READ seam (Nabu::Lila) — the Latin lemma spine, joining lemma lanes
     # the way the CJK character-desk crosswalks join Han glyphs. `nabu sync
     # lila` (owner-run) lands the Turtle dump under canonical/lila/, and

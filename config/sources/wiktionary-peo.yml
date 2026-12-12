@@ -1,0 +1,19 @@
+wiktionary-peo:   # 02-sources row 539
+  adapter: Nabu::Adapters::WiktionaryPeo
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [iranian]
+  wired: true    # first sync verified 2026-12-12: the peo split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 587 entries /
+                 # 4,593 reflex rows (498 etymon + 4,095 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Old Persian entries (lang_code peo; "572 distinct
+  # words", 587 records in the 2026-10-30 extraction): an Old Persian
+  # dictionary in cuneiform: lemmas of the Achaemenid royal inscriptions with
+  # Proto-Iranian, Indo-Iranian and Median etymons and descendant trees into
+  # Middle Persian, Persian and the Akkadian/Elamite/Greek renderings.
+  # Language peo. Beside it: oracc-ario-peo (ORACC's Old Persian glossary, 413
+  # entries) is corpus-anchored to the inscriptions and stays primary for
+  # attestation. The WiktionaryKaikki mold on the wiktextract route (the split
+  # of the shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

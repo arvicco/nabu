@@ -34,6 +34,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-OldNorse.jsonl"
+      LANG_CODE = "non"
       DICTIONARY_SLUG = "wiktionary-non"
       LANGUAGE = "non"
       TITLE = "Wiktionary — Old Norse (kaikki.org extract)"

@@ -31,6 +31,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Scots.jsonl"
+      LANG_CODE = "sco"
       DICTIONARY_SLUG = "wiktionary-sco"
       LANGUAGE = "sco"
       TITLE = "Wiktionary — Scots (kaikki.org extract)"

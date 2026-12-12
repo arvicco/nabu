@@ -61,7 +61,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sdhk` | SDHK medieval charters — Latin, Swedish, German and Norwegian (Riksarkivet via Språkbanken Text) | attribution |
 | `socinian-letters` | Die sozinianischen Briefwechsel — the Socinian correspondence (AdW Mainz) | attribution |
 | `theatre-classique` | Théâtre Classique — Paul Fièvre's TEI corpus of French plays | nc |
-| `typikon-bible` | typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic and the Old Georgian Bible (dump 2026-09-21) | attribution |
+| `typikon-bible` | typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic and the Old Georgian Bible (dump 2026-10-31) | attribution |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 | `wellcome` | Wellcome Collection — digitised printed books, OCR full text (pre-1800 cone) | open |
 | `wiktionary-ca` | Wiktionary Catalan — kaikki.org machine-readable extract | attribution |

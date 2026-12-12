@@ -26,12 +26,16 @@ module Nabu
     # carried the oldest Germanic package — goh:late, ang:o1–o4 and the Old
     # High German and Old English dialects: 185 → 190 stages, 33 → 44
     # varieties; the same day's fifteenth cut carried the four Coptic
-    # dialects — fay, akh, lyc, oxy: 44 → 48 varieties, 265 → 271 codemap).
+    # dialects — fay, akh, lyc, oxy: 44 → 48 varieties, 265 → 271 codemap;
+    # the 2026-12-12 sixteenth cut carried the Nordic and Norwegian waves,
+    # the Mayan nodes, Manx and the birchbark pair — fao, nb, nn, myn, emy,
+    # myn-chl, kek, gv, krl, orv/novg: 356 → 365 anchors, 190 → 196 stages,
+    # 48 → 49 varieties, 271 → 276 codemap).
     module RegistryCensus
-      ANCHORS = 356
-      STAGES = 190
-      VARIETIES = 48
-      CODEMAP_ROWS = 271
+      ANCHORS = 365
+      STAGES = 196
+      VARIETIES = 49
+      CODEMAP_ROWS = 276
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

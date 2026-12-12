@@ -207,6 +207,15 @@ module Adapters
       end
     end
 
+    # The bare host 301s every path to www.typikon.info (read 2026-12-12) —
+    # the manifest's own versionUrl — so the pin names the www host.
+    def test_the_pin_is_the_2026_10_31_dump_on_the_www_host
+      assert_equal "https://www.typikon.info/dump/2026-10-31/", Nabu::Adapters::TypikonBible::DUMP_URL
+      Nabu::Adapters::TypikonBible::FILES.each_value do |url, _filename|
+        assert url.start_with?(Nabu::Adapters::TypikonBible::DUMP_URL), url
+      end
+    end
+
     def test_fetch_wraps_http_failure_in_fetch_error
       stub_request(:get, /typikon\.info/).to_return(status: 503)
       Dir.mktmpdir do |dir|

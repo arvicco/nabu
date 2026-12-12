@@ -1,6 +1,7 @@
 wiktionary-okm:   # P154, 02-sources row 360
   adapter: Nabu::Adapters::WiktionaryOkm
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [korean]
   wired: true   # first sync verified 2026-11-03: 1,033 entries
   # The kaikki Middle Korean extraction (1,033 records / "965 distinct

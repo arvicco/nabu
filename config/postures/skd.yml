@@ -1,0 +1,15 @@
+sources:
+  skd:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Śabdakalpadruma is a Sanskrit–Sanskrit encyclopaedic
+        dictionary by its own title"}
+    lect: {posture: identity, note: "san — the whole lexicographical tradition it compiles
+        (kośas, śāstras, purāṇas, tantras), no stage claim; the bare anchor is the honest
+        claim"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        work's own publication span (Calcutta, 1822–1858; the CDSL text is the 1886 Vasu
+        edition) is edition-class, which the inference law excludes"}
+    places: {posture: unplaced, note: "place names (kāśmīraḥ …) ride entry bodies, never a
+        document place"}
+    script: {posture: qualified, note: "IAST romanization (transcoded from Cologne's SLP1 at
+        the adapter boundary); never Devanāgarī"}

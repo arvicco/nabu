@@ -31,6 +31,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Occitan.jsonl"
+      LANG_CODE = "oc"
       DICTIONARY_SLUG = "wiktionary-oc"
       LANGUAGE = "oci"
       TITLE = "Wiktionary — Occitan (kaikki.org extract)"

@@ -1,6 +1,7 @@
 wiktionary-hit:
   adapter: Nabu::Adapters::WiktionaryHit
   adopted: "2026-09-13"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   group: signs  # the wiktionary-sux precedent — the cuneiform card's sense lane
   axes: [hittite, cuneiform]
   wired: true   # P99-7; first sync verified 2026-09-14 (481 entries; define 𒉿𒀀𒋻 → "water")

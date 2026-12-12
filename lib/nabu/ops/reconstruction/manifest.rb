@@ -221,14 +221,15 @@ module Nabu
         def self.load(path) = YAML.safe_load_file(path)
 
         # { "bytes", "files", "sha256" } for a path, or nil when absent.
-        # on_bytes: called with each chunk's size as it is read.
-        def self.digest(path, on_bytes: nil)
+        # on_bytes: called with each chunk's size as it is read. skip: file
+        # paths relative to a directory, left out of its digest.
+        def self.digest(path, on_bytes: nil, skip: [])
           stat = File.lstat(path)
           if stat.symlink?
             target = File.readlink(path)
             { "bytes" => target.bytesize, "files" => 1, "sha256" => Digest::SHA256.hexdigest(target) }
           elsif stat.directory?
-            directory_digest(path, on_bytes)
+            directory_digest(path, on_bytes, skip)
           else
             { "bytes" => stat.size, "files" => 1, "sha256" => file_sha(path, on_bytes) }
           end
@@ -263,19 +264,32 @@ module Nabu
           trees = Array(manifest["trees"])
           trees = trees.select { |tree| scope.tree?(**tag(tree)) } if scope
           progress.phase("check", total: trees.sum { |tree| tree["bytes"].to_i }, count: trees.size)
-          rows = check_rows(trees, root, progress)
+          rows = check_rows(trees, root, progress, legacy_vectors: legacy_vectors?(manifest))
           progress.finish
           rows
         end
 
-        def self.check_rows(trees, root, progress)
+        # Does the record carry the semantic vectors as a tree of their own
+        # (an export written before they moved into local/)?
+        def self.legacy_vectors?(manifest)
+          Array(manifest["trees"]).any? { |tree| tree["path"] == Scope::LEGACY_VECTORS }
+        end
+
+        # Beside such a record's own vectors tree, local/ was recorded
+        # without them; on a checkout that received them they live inside
+        # local/ — compared as their own tree, left out of local/'s.
+        VECTOR_FILES = %w[vectors.sqlite3 vectors.sqlite3-wal vectors.sqlite3-shm].freeze
+
+        def self.check_rows(trees, root, progress, legacy_vectors: false)
           trees.map do |tree|
             progress.entry(tree["path"], bytes: tree["bytes"])
             if tree["sha256"].nil?
               next CheckRow.new(path: tree["path"], status: :undigested, expected: tree, actual: nil)
             end
 
-            actual = digest(File.expand_path(tree["path"], root), on_bytes: progress.method(:add))
+            skip = legacy_vectors && tree["path"] == "local" ? VECTOR_FILES : []
+            path = File.expand_path(located(tree["path"], root), root)
+            actual = digest(path, on_bytes: progress.method(:add), skip: skip)
             status = if actual.nil? then :absent
                      elsif actual["sha256"] == tree["sha256"] && actual["bytes"] == tree["bytes"] then :ok
                      else :mismatch
@@ -286,6 +300,23 @@ module Nabu
         private_class_method :check_rows
 
         def self.tag(tree) = Scope.tree_tag(tree)
+
+        # The semantic vectors' home on a checkout (inside local/).
+        VECTORS_HOME = "local/vectors.sqlite3"
+
+        # Where a recorded path lands on a receiving checkout: as recorded,
+        # except an older record's separate vectors tree, which lands at
+        # its local/ home.
+        def self.landing(rel) = rel == Scope::LEGACY_VECTORS ? VECTORS_HOME : rel
+
+        # Where a recorded path is found under +root+: as recorded (a drive
+        # written before the move holds the vectors there), else where it
+        # lands (a checkout that received them).
+        def self.located(rel, root)
+          return rel if rel != Scope::LEGACY_VECTORS || File.exist?(File.join(root, rel))
+
+          landing(rel)
+        end
 
         # total: the record's whole tree count (a scoped check says how
         # many it left uncompared).
@@ -330,7 +361,7 @@ module Nabu
         end
         private_class_method :count_delta
 
-        def self.directory_digest(dir, on_bytes = nil)
+        def self.directory_digest(dir, on_bytes = nil, skip = [])
           lines = []
           bytes = 0
           prefix = "#{dir.chomp('/')}/"
@@ -339,6 +370,8 @@ module Nabu
             next if stat.directory?
 
             relpath = path.delete_prefix(prefix)
+            next if skip.include?(relpath)
+
             if stat.symlink?
               target = File.readlink(path)
               bytes += target.bytesize

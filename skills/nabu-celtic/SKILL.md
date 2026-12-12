@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: celtic
   origin: generated
-  sources: "br-wikisource corph cy-wikisource gpc lexlep lexlep-words manx-texts ogham riig stgall-priscian ud wiktionary-br wiktionary-recon"
+  sources: "br-wikisource corph cy-wikisource gpc lexlep lexlep-words manx-texts ogham riig stgall-priscian ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon"
 ---
 
 # The Celticist — the `celtic` desk
@@ -29,12 +29,17 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `gpc` | GPC — Geiriadur Prifysgol Cymru (open subset) | attribution |
 | `lexlep` | Lexicon Leponticum (LexLep) — Cisalpine Celtic inscriptions (Univ. Vienna) | nc |
 | `lexlep-words` | Lexicon Leponticum — Dictionary of Attested Forms (Univ. Vienna) | nc |
-| `manx-texts` | Manx texts — the classical Manx Gaelic corpus of the Manx corpus search (works before 1930) | attribution |
+| `manx-texts` | Manx texts — the classical Manx Gaelic corpus of the Manx corpus search (works before 1930, anonymous works to 1955) | attribution |
 | `ogham` | OG(H)AM — Ogham in 3D v2.0 (DIAS / Maynooth) | nc |
 | `riig` | RIIG — Recueil informatisé des inscriptions gauloises (Ausonius/ANR) | attribution |
 | `stgall-priscian` | St Gall Priscian Glosses (St Gallen, Stiftsbibliothek 904) — digital edition v2.1 | attribution |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 | `wiktionary-br` | Wiktionary Breton — kaikki.org machine-readable extract | attribution |
+| `wiktionary-cel-bry-pro` | Wiktionary Proto-Brythonic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-cel-pro` | Wiktionary Proto-Celtic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-gd` | Wiktionary Scottish Gaelic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-gv` | Wiktionary Manx — kaikki.org machine-readable extract | attribution |
+| `wiktionary-kw` | Wiktionary Cornish — kaikki.org machine-readable extract | attribution |
 | `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese — kaikki.org machine-readable extracts (Proto-Slavic, PIE, Proto-Germanic, Proto-Balto-Slavic, Proto-West Germanic, Proto-Italic, Proto-Indo-Iranian; Old Irish, Middle Irish, Middle Welsh, Umbrian, Etruscan, Chinese) | attribution |
 <!-- nabu:skill-sources:end -->
 

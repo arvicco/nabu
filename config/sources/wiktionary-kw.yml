@@ -1,0 +1,17 @@
+wiktionary-kw:   # 02-sources row 544
+  adapter: Nabu::Adapters::WiktionaryKw
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [celtic]
+  wired: true    # first sync verified 2026-12-12: the kw split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 8,121 entries /
+                 # 5,285 reflex rows (5,251 etymon + 34 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Cornish entries (lang_code kw; "7,255 distinct
+  # words", 8,121 records in the 2026-10-30 extraction): the library's first
+  # Cornish dictionary: Wiktionary's lemmas (Middle, Late and revived Cornish
+  # under one code) with Proto-Brythonic, Proto-Celtic and English etymons.
+  # Language cor. Beside it: only a 48-entry glossary (leme, Symons 1644) is
+  # held. The WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

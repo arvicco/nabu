@@ -578,6 +578,36 @@ rules:
     map:
       "18": "chu:ncs"
 
+  # ── The birchbark letters (gramoty.ru): the town where each letter was
+  # found rides the findspot facet (config/facet_map.yml), verbatim in
+  # Russian. Old Novgorodian (orv/novg) is Zaliznyak's древненовгородский
+  # диалект — by his definition (Древненовгородский диалект, 2nd ed.,
+  # 2004) the language of the letters from Novgorod and its land, whose
+  # finds are Novgorod itself (the lead letters included), Staraya Russa
+  # and Torzhok. Pskov is a separate, closely related dialect
+  # (древнепсковский) that the registry does not mint, so its letters stay
+  # bare orv; so do the letters of Smolensk, Tver, Moscow, Zvenigorod
+  # Galitsky, Vitebsk, Mstislavl, Pereyaslavl Ryazansky and Staraya
+  # Ryazan, outside the Novgorod land, and the single Vologda letter,
+  # which the definition does not name. The rule reads orv documents
+  # only: the Karelian charm (krl), the German charm (goh), the Latin
+  # psalm (lat) and the Greek votive (grc), all found in Novgorod, keep
+  # their own codes. Tier approximation: the find town is upstream's own
+  # field and the dialect is defined by its land, but the registry's node
+  # note records that some letters found there are written in the
+  # standard register rather than the dialect — a reading per letter, not
+  # per town; the per-document overlay (the lect journal) refines those,
+  # and a hand ruling always wins over this rule's row.
+  - id: orv-birchbark-novgorod
+    tier: approximation
+    sources: [birchbark]
+    code: orv
+    facet: findspot
+    map:
+      "Новгород": "orv/novg"
+      "Старая Русса": "orv/novg"
+      "Торжок": "orv/novg"
+
   # ── PCMEP (the Parsed Corpus of Middle English Poetry): every file name
   # carries its period band (M1a.TheGrave.psd), minted verbatim as the
   # period facet. The bands are the Helsinki Corpus sub-periods the

@@ -1,10 +1,10 @@
 sources:
   ud:
     kind: {posture: unclassified, note: "every treebank README's Genre line (UD genre tags,
-        all 46 treebanks) rides each split document as the genre facet, verbatim — never
+        all 51 treebanks) rides each split document as the genre facet, verbatim — never
         kind-folded: a split file mixes whatever its treebank mixes, so one kind over the
-        union would misstate each text (census 2026-10-19; the ten UD v2.19 newcomers'
-        lines read at the r2.19 tag 2026-11-16 and 2026-11-26)"}
+        union would misstate each text (census 2026-10-19; the fifteen UD v2.19 newcomers'
+        lines read at the r2.19 tag 2026-11-16, 2026-11-26 and 2026-12-12)"}
     # lect machine-postured (codemap + the 2026-10-11 gn → gn:old override,
     # the ruled narrow exception to D57-f: the Old Guaraní treebank is a
     # stage witness and the only gn-claiming document); the lzh treebanks →
@@ -32,6 +32,15 @@ sources:
     # registry nodes through per-code overrides (config/lect_overrides.yml):
     # pra → pra:aso (the Ashokan stage), sv → sv:early (äldre nysvenska,
     # 1526–1732) and uk → uk@zhelekh (the Zhelekhivka orthography).
+    # The five 2.19 riders resolve by identity too (checked against
+    # canonical/nabu-lects 2026-12-12): xum (umbrian-ikuvina, parent itc),
+    # pro (old-occitan-corag — Gascon under UD's Old Occitan prefix; its
+    # 1564 Stil sits past pro's band to 1500 and oc/gascon exists, but one
+    # code covers the treebank, deliberately coarse), fro and frm (the two
+    # ALTM Norman legal texts, beside PROFITEROLE's fro/frm) and san
+    # (sanskrit-ufal, the Pañcatantra; sa → san as for sanskrit-vedic). No
+    # registry mint is needed and no override is added (pro, fro, frm and
+    # san are each claimed by more than one ud document).
     dating: {posture: partial, note: "the sentence-comment dates of four treebanks (census
         2026-10-19): birchbark date_created on 1,203 letters (25 bands), rnc created on 56
         documents, ruthenian date/created on 83, egyptian-pc date on 3,089 sentences (5th/6th
@@ -39,13 +48,18 @@ sources:
         a document envelope (UdSentenceDates). Three v2.19 treebanks date by treebank-level
         rules (UdSentenceDates::DERIVED, read at the r2.19 tag 2026-11-26): the year each
         Zhelekhivka newdoc id ends in (1892, 1921, 1917), Swedish-Modern's NT1526 newdoc
-        (1526), and DIPI's Ashokan edicts at the README's reign band (268–232 BCE). The other
-        39 treebanks state no date (the first six v2.19 newcomers' sentence comments carry
+        (1526), and DIPI's Ashokan edicts at the README's reign band (268–232 BCE). Three more
+        read the year (or range) each sent_id opens with — the date the README gives the text
+        (read at r2.19, 2026-12-12): CorAG's seven Gascon legal texts (1214-1342_Deux, 1251_Bagn
+        … 1460_Bearn, 1564_Stil) and the two ALTM Norman texts (1314_Atir, 1425_Style). The
+        other 41 treebanks state no date (the first six v2.19 newcomers' sentence comments carry
         none — their works' eras, e.g. CronOc's late-13th-c. Roman de Lagrasse or MidGLauRo's
         12th/17th-c. novels, live only in README prose: curated-band candidates, declared not
         faked; manchu-gdud is reference-grammar examples, undatable)"}
     places: {posture: named, note: "egyptian-pc's place comment (Saqqara, all 3,089 sentences)
         and DIPI's edict site — its sent_id prefix (Girnar, Shahbazgarhi, Kalsi, Mansehra,
         Jaugada, Dhauli; 84 sentences) — ride the UdSentenceDates rows; no other treebank
-        states a place"}
+        states a place (CorAG's sent_id short names abbreviate its texts — Orthez, Bearn,
+        Deux for Entre-Deux-Mers — and stay unread as places, declared coarseness; the ALTM
+        READMEs place both texts in Normandy only in prose)"}
     script: {posture: implied}

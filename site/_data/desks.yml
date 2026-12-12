@@ -3,7 +3,7 @@
 - slug: classical
   persona: The Classicist
   blurb: Greek and Latin letters read whole, Homer to the late grammarians
-  members: 41
+  members: 42
 - slug: romance
   persona: The Romanist
   blurb: the Latin-to-vernacular continuum, charter Latin to Roland to the troubadours
@@ -15,16 +15,16 @@
 - slug: slavic
   persona: The Slavicist
   blurb: Cyril and Methodius to the damaskini, canon to vernacular
-  members: 43
+  members: 48
 - slug: germanic
   persona: The Germanicist
   blurb: Gothic and Old English to the Norse sagas and the runestones, the word-hoard
     of all three branches
-  members: 66
+  members: 70
 - slug: celtic
   persona: The Celticist
   blurb: from Lepontic stones to the Old Irish glossators
-  members: 13
+  members: 18
 - slug: italic
   persona: The Italicist
   blurb: the languages of pre-Roman Italy, Oscan to Etruscan to Raetic
@@ -32,7 +32,7 @@
 - slug: etym
   persona: The Comparative Indo-Europeanist
   blurb: laryngeals, reflex chains, the long descent of words
-  members: 29
+  members: 38
 - slug: biblical
   persona: The Biblical scholar
   blurb: one text across Hebrew, Greek, Latin, Syriac, Coptic and English witnesses
@@ -69,15 +69,15 @@
   persona: The Iranologist
   blurb: the Avesta to the Achaemenid inscriptions, Old Iranian liturgy toward Middle
     Persian
-  members: 8
+  members: 10
 - slug: indic
   persona: The Indologist
   blurb: Veda to sastra, the Sanskrit library and its instruments
-  members: 37
+  members: 46
 - slug: buddhist
   persona: The Buddhologist
   blurb: the dharma across the Pali, Sanskrit, Chinese and Tibetan canons
-  members: 16
+  members: 17
 - slug: tibetan
   persona: The Tibetologist
   blurb: the Land of Snows from Dunhuang documents to the complete Derge canon
@@ -98,11 +98,11 @@
 - slug: japonic
   persona: The Japanologist
   blurb: Old Japanese song to the Sino-Japanese dictionary tradition
-  members: 17
+  members: 18
 - slug: turkic
   persona: The Turkologist
   blurb: the runiform steppe to the Chagatai chancery, one literary continuum
-  members: 14
+  members: 15
 - slug: mongolic
   persona: The Mongolist
   blurb: the Secret History's empire in its own words, hanzi transcription beside
@@ -112,7 +112,7 @@
   persona: The Americanist
   blurb: the colonial record of the indigenous Americas, Zapotec testaments to the
     Andean chronicle
-  members: 4
+  members: 6
 - slug: africa
   persona: The Africanist
   blurb: Ajami manuscripts beyond the Nile–Ethiopia axis, Hausa praise poems to Wolof

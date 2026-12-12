@@ -208,3 +208,22 @@ ud:
   # EXPECTED SYNC DELTA at the next `bin/nabu sync ud`: +4 repo clones /
   # +4 docs / +1,248 passages (84 + 81 + 735 + 348). The fetch-breaker
   # minimum tripping count moves 9 → 10 (0.2 × 46 = 9.2).
+  # 2026-12-12: TREEBANKS grew to FIFTY-ONE — five historical v2.19
+  # treebanks the earlier passes left out (every fact read at the r2.19
+  # tag; all LICENSE.txt + README metadata CC BY-SA 4.0 → attribution):
+  #   umbrian-ikuvina (xum; the Iguvine Tables I, III, IV, V-Umbrian,
+  #     202 sent., test only),
+  #   old-occitan-corag (pro; seven Gascon legal texts 1214–1564, 1,995
+  #     sent. over train/dev/test),
+  #   old-french-altm (fro; Atiremens et jugiés d'eschequiers, 1314,
+  #     553 sent., test only),
+  #   middle-french-altm (frm; Coutume, style et usage … de Normandie,
+  #     1425, 217 sent., test only),
+  #   sanskrit-ufal (san; the Pañcatantra's opening, 230 sent., test only).
+  # CorAG and both ALTM texts date by the year each sent_id opens with
+  # (UdSentenceDates::DERIVED). Each repo's master is the tag plus eval.log
+  # commits only — no pin to move.
+  # EXPECTED SYNC DELTA at the next `bin/nabu sync ud`: +5 repo clones /
+  # +7 docs (CorAG ships three splits) / +3,197 passages
+  # (202 + 1,995 + 553 + 217 + 230). The fetch-breaker minimum tripping
+  # count moves 10 → 11 (0.2 × 51 = 10.2).

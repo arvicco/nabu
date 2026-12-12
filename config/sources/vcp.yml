@@ -1,0 +1,14 @@
+vcp:   # 02-sources row 510
+  adapter: Nabu::Adapters::Vcp
+  adopted: "2026-12-12"
+  axes: [indic]
+  wired: true    # first sync verified 2026-12-12
+                 # EXPECT 1 dictionary doc → 50,135 san entries, 0 errored,
+                 # no citation rows (VCP carries no <ls>); eyeball `nabu define ahvala`.
+  # Tārānātha Tarkavācaspati, Vācaspatyam (Calcutta, 1873–1884) — Cologne
+  # CDSL code VCP, zip vcpxml.zip (11.0 MB). Licence (vcpheader.xml):
+  # "Copyright © 2014 The Sanskrit Library and Thomas Malten … Creative
+  # Commons Attribution Non-Commercial Share Alike license" — CC BY-NC-SA
+  # 3.0, class nc (the mw class); the print is public domain. Sanskrit
+  # headwords and Sanskrit explanations (IAST, from SLP1). Family cdsl-xml.
+  sync_policy: manual

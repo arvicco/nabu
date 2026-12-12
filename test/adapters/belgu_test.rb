@@ -202,6 +202,29 @@ class BelguTest < Minitest::Test
     refute document("tb-170").metadata.key?("date"), "the Irk Bitig page states no date"
   end
 
+  # --- search ----------------------------------------------------------------------
+
+  # A runic line's transcription rides in its annotations, out of the main
+  # index's reach; the declared "transcription" layer (Nabu::AnnotationKeys)
+  # puts it in the annotations lane, so `search --annotations` finds the
+  # runic passage by the Latin a reader types. Loaded through the real
+  # Loader, the lane derived by the targeted builder, queried through the
+  # search's own read side.
+  def test_a_runic_lines_transcription_is_found_by_annotation_search
+    require_fixtures!
+    catalog = store_test_db
+    fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
+    source = Nabu::Store::Source.create(slug: SLUG, name: SLUG, adapter_class: ADAPTER.name, license_class: "nc")
+    Nabu::Store::Loader.new(db: catalog, source: source).load_from(ADAPTER.new, workdir: FIXTURES, full: true)
+    Nabu::Store::AnnotationIndex.build_source!(catalog: catalog, fulltext: fulltext, slug: SLUG)
+    hits = Nabu::Query::AnnotationSearch.new(catalog: catalog, fulltext: fulltext).run("atïm bän")
+    assert_equal ["#{URN}tb-488:u1.7"], hits.map(&:urn)
+    assert_equal "transcription", hits.first.layer
+    assert_equal "𐰼𐱃𐰃𐰢:𐰴𐱁𐰴𐱈:𐰋𐰤", hits.first.text
+  ensure
+    fulltext&.disconnect
+  end
+
   # --- fetch ---------------------------------------------------------------------
 
   def test_fetch_unpacks_the_pinned_release_into_the_workdir

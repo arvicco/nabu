@@ -223,7 +223,7 @@ module Nabu
       live passage of the embed-flagged sources (registry
       `embed_index: true` — the literary core; the trial priced the full
       library as a measured NO) with the trial's model
-      (multilingual-e5-base, venv worker) into db/vectors.sqlite3 — the
+      (multilingual-e5-base, venv worker) into local/vectors.sqlite3 — the
       store `search --similar` reads.
 
       INCREMENTAL BY CONSTRUCTION (the ruling's design constraint): rows
@@ -263,6 +263,7 @@ module Nabu
 
       admit_long_command!(config, kind: "embed", scope: "corpus", label: "embed") unless options[:status]
       catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+      FileUtils.mkdir_p(File.dirname(config.vectors_path)) # local/ may not exist on a fresh clone
       vectors = Nabu::Store.connect(config.vectors_path)
       begin
         embedder = Nabu::Embed.new(

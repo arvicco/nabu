@@ -22,3 +22,11 @@ files:
     url: https://raw.githubusercontent.com/aso2101/kannada_texts/main/tei/N%C4%81gavarma%20II/n%C4%81gavarma-kar%E1%B9%87%C4%81%E1%B9%ADakabh%C4%81%E1%B9%A3%C4%81bh%C5%AB%E1%B9%A3a%E1%B9%87am.xml
     whole: false
     trim: "teiHeader + the opening anuṣṭubh + section 1 sūtras 1-4 with the kan-Latn example lists (upstream lines 1-130, 4790-4793)"
+  - path: tei/Gai/gai-inscriptions-n1-67.xml
+    url: https://raw.githubusercontent.com/aso2101/kannada_texts/main/tei/Gai/gai-inscriptions.xml
+    whole: false
+    trim: "teiHeader + group opening + 8th-century group with inscriptions 1 and 3 + the 9th-century group opening with inscription 67 + the closing tags (upstream lines 1-62, 121-133, 1245-1271, 2376-2379)"
+  - path: tei/Nāgavarma I/nāgavarma-chandōmbudhi-a1.xml
+    url: https://raw.githubusercontent.com/aso2101/kannada_texts/main/tei/N%C4%81gavarma%20I/n%C4%81gavarma-chand%C5%8Dmbudhi.xml
+    whole: false
+    trim: "teiHeader + adhikāra 1 stanzas 1-2 + the closing trailers (upstream lines 1-44, 1627-1632)"

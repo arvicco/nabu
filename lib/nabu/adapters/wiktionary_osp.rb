@@ -31,6 +31,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-OldSpanish.jsonl"
+      LANG_CODE = "osp"
       DICTIONARY_SLUG = "wiktionary-osp"
       LANGUAGE = "osp"
       TITLE = "Wiktionary — Old Spanish (kaikki.org extract)"

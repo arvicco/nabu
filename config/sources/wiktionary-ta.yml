@@ -1,6 +1,7 @@
 wiktionary-ta:   # 02-sources row 283
   adapter: Nabu::Adapters::WiktionaryTa
   adopted: "2026-10-21"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
   wired: true    # first sync verified 2026-10-21: 13,855 entries (the lane census exactly)
                  # eyeball nabu define கோடி ("very", ← Sanskrit कोटि), then flip.

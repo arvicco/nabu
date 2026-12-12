@@ -40,7 +40,9 @@ module Nabu
         "latín" => "lat"
       }.freeze
 
-      OBRAS_KEY = "Abreviaturas HSMS"
+      # Upstream spelled the works table's key column in the plural until
+      # late 2026 and in the singular since; either keys the table.
+      OBRAS_KEYS = ["Abreviaturas HSMS", "Abreviatura HSMS"].freeze
       CODICES_KEY = "Abreviatura HSMS"
 
       # nil when the tables are not in the acquisition (an older
@@ -58,7 +60,7 @@ module Nabu
       end
 
       def initialize(obras_rows:, codices_rows:)
-        @works = index_rows(obras_rows, OBRAS_KEY) { |pick| work_record(pick) }
+        @works = index_rows(obras_rows, OBRAS_KEYS) { |pick| work_record(pick) }
         @codices = index_rows(codices_rows, CODICES_KEY) { |pick| codex_record(pick) }
                    .transform_values(&:first)
       end
@@ -99,6 +101,7 @@ module Nabu
       def index_rows(rows, key_header, &build)
         return {} if rows.empty?
 
+        key_header = Array(key_header).find { |name| rows.first.include?(name) } || Array(key_header).first
         header = Header.new(rows.first, key: key_header)
         rows.drop(1).each_with_object({}) do |row, index|
           siglum = header.value(row, key_header) or next

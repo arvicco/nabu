@@ -1,6 +1,7 @@
 wiktionary-dv:   # 02-sources row 288
   adapter: Nabu::Adapters::WiktionaryDv
   adopted: "2026-10-21"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
   wired: true    # first sync verified 2026-10-21: 2,047 entries (the lane census exactly)
                  # eyeball nabu define ފޮތް ("book", ← Prakrit 𑀧𑀼𑀢𑁆𑀣), then flip.
