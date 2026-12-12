@@ -197,6 +197,23 @@ module Nabu
     # what the roster says and what a start does cannot drift apart.
     def self.suspension(klass) = schedules_of(klass).find(&:suspended?)&.suspended
 
+    # The optional crawl-list hook: an adapter whose list of ids (a book
+    # index, an API census) only its fetch reads declares
+    # ensure_crawl_census!(workdir, progress:) — fetch the list into
+    # +workdir+ when it is not held (one shape with the adapters'
+    # ensure_census!), returning a one-line note, or nil when it was held.
+    # The trickle runner calls it before its first slice, so a crawl of a
+    # never-synced source seeds its own list instead of finding an empty
+    # cone.
+    def self.seeds_census?(adapter) = adapter.respond_to?(:ensure_crawl_census!)
+
+    # The hook bound to +workdir+ (nil when the adapter declares none).
+    def self.census_seed(adapter, workdir, progress = nil)
+      return nil unless seeds_census?(adapter)
+
+      -> { adapter.ensure_crawl_census!(workdir, progress: progress) }
+    end
+
     # The words both say about a declared suspension.
     def self.suspension_note(reason)
       "suspended by declaration: #{reason} — no start applies until the declaration is lifted"
@@ -536,6 +553,10 @@ module Nabu
         @requests = 0
         @ledger = nil
       end
+
+      # Whether the universe names no id at all (no list held), read
+      # offline — no held? scan.
+      def universe_empty? = @universe.call.empty?
 
       # Every request this engine has made (slices and probes alike).
       attr_reader :requests

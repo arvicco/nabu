@@ -312,6 +312,32 @@ class NrichGeumseokmunTest < Minitest::Test
     end
   end
 
+  # The crawl-list hook the trickle runner calls before its first slice:
+  # a never-synced tree gets its API census; a held one is left alone.
+  def test_the_crawl_list_hook_fetches_the_census_only_when_none_is_held
+    Dir.mktmpdir do |dir|
+      assert Nabu::PacedCrawl.seeds_census?(adapter)
+      assert adapter.paced_crawls(dir).values.all?(&:universe_empty?), "a never-synced tree holds no list"
+      stub_census
+      lines = []
+      note = adapter.ensure_crawl_census!(dir, progress: ->(line) { lines << line })
+      assert_equal "census 2 API records in 1 range(s)", note
+      assert_match(/census: http/, lines.join)
+      refute adapter.paced_crawls(dir).values.any?(&:universe_empty?), "the crawl now has its list"
+      assert_nil adapter.ensure_crawl_census!(dir), "a held census is not fetched again"
+      assert_requested :get, format(API, 1, 500), times: 1
+      refute File.exist?(File.join(dir, "inscriptions")), "the hook fetches no page"
+    end
+  end
+
+  def test_the_crawl_list_hook_raises_when_the_census_answers_nothing
+    Dir.mktmpdir do |dir|
+      stub_request(:get, format(API, 1, 500)).to_return(status: 200, body: "<?xml version=\"1.0\"?><list></list>")
+      error = assert_raises(Nabu::FetchError) { adapter.ensure_crawl_census!(dir) }
+      assert_match(/answered no record/, error.message)
+    end
+  end
+
   def test_a_census_answering_no_record_aborts_before_anything_lands
     Dir.mktmpdir do |dir|
       stub_request(:get, format(API, 1, 500)).to_return(status: 200, body: "<?xml version=\"1.0\"?><list></list>")

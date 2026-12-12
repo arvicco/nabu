@@ -3299,8 +3299,10 @@ source its adapter declares suspended (a `Schedule`'s `suspended:` — the
 declaration the roster reads, through the same `PacedCrawl.suspension`,
 refused in the roster's own words with the declared reason; no override), a
 source without paced lanes or with a lane declaring no positive delay, a
-second trickle of the same source (a live pidfile), and a source whose
-`FetchLock` a sync or rail step holds; otherwise it spawns a fresh ruby that
+second trickle of the same source (a live pidfile), a source whose
+`FetchLock` a sync or rail step holds, and a source holding no crawl list
+(every lane's census empty) whose adapter cannot fetch one at crawl start;
+otherwise it spawns a fresh ruby that
 calls `setsid` (detached from the starting terminal or agent session) and
 holds the source's `FetchLock` for its whole life — so a fetching sync of
 the source fails fast instead of doubling the request rate, while
@@ -3309,7 +3311,14 @@ stored. The runner reuses each lane's ONE engine across slices, so the
 engine's own delay paces across slice boundaries, and pauses one delay
 before each lane's first request (a restart never hits upstream sooner than
 the declared pace after the previous run); it never chooses a pace of its
-own. Slices run back to back until the cone ends (every lane
+own. Before the first lane it makes sure of the crawl list: an adapter whose
+list (a book index, an API census) only its fetch reads declares the
+optional hook `ensure_crawl_census!` (`PacedCrawl.seeds_census?`), which the
+runner calls under the FetchLock — it fetches the list into the tree when
+none is held (a `SEED` log line) — and a run whose every lane still has an
+empty census ends `no crawl list held …`, never as a cone end (the roster
+and the rail plan likewise never read a slice over an empty census as the
+cone's end). Slices run back to back until the cone ends (every lane
 `cone-exhausted`), the lane's declared `stop_after_zero_slices` budget, an
 upstream clean stop or outage abort, a stop request, or a fatal error. A
 TRANSIENT upstream failure (a FetchError carrying a non-429 HTTP 5xx or a

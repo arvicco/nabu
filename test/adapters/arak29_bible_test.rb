@@ -265,6 +265,33 @@ class Arak29BibleTest < Minitest::Test
     end
   end
 
+  # The crawl-list hook the trickle runner calls before its first slice:
+  # a never-synced tree gets its index (one GET); a held one is left alone.
+  def test_the_crawl_list_hook_fetches_the_index_only_when_none_is_held
+    require_fixtures!
+    Dir.mktmpdir do |dir|
+      assert Nabu::PacedCrawl.seeds_census?(adapter)
+      assert adapter.paced_crawls(dir).values.all?(&:universe_empty?), "a never-synced tree holds no list"
+      stub_index
+      lines = []
+      note = adapter.ensure_crawl_census!(dir, progress: ->(line) { lines << line })
+      assert_match(/\Aindex: 6 books, 7 chapter pages/, note)
+      assert_match(/index: #{PAGES}/, lines.join)
+      refute adapter.paced_crawls(dir).values.any?(&:universe_empty?), "the crawl now has its list"
+      assert_nil adapter.ensure_crawl_census!(dir), "a held index is not fetched again"
+      assert_requested :get, "#{PAGES}/", times: 1
+      assert_empty Dir.children(File.join(dir, "book")) - ["index.html"], "the hook fetches no page"
+    end
+  end
+
+  def test_the_crawl_list_hook_raises_when_the_index_lists_nothing
+    Dir.mktmpdir do |dir|
+      stub_request(:get, "#{PAGES}/").to_return(status: 200, body: "<html><body>maintenance</body></html>")
+      error = assert_raises(Nabu::FetchError) { adapter.ensure_crawl_census!(dir) }
+      assert_match(/the index lists no chapter page/, error.message)
+    end
+  end
+
   def test_an_index_listing_no_chapter_aborts_before_anything_lands
     Dir.mktmpdir do |dir|
       stub_request(:get, "#{PAGES}/").to_return(status: 200, body: "<html><body>maintenance</body></html>")

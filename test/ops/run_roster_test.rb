@@ -116,11 +116,12 @@ class RunRosterTest < Minitest::Test
     File.write(File.join(dir, "#{slug}.pid"), "#{pid}\n") if pid
   end
 
-  def last_slice(slug, lane, at:, classification: "yield", held: [10, 12], remaining: [8, 6])
+  def last_slice(slug, lane, at:, classification: "yield", held: [10, 12], remaining: [8, 6], census: nil)
     dir = File.join(@canonical, slug)
     FileUtils.mkdir_p(dir)
     slice = { "at" => at, "classification" => classification, "held" => { "before" => held[0], "after" => held[1] },
               "remaining" => { "before" => remaining[0], "after" => remaining[1] } }
+    slice["census"] = census if census
     File.write(File.join(dir, ".#{lane}.json"), JSON.generate("denied" => [], "last_slice" => slice))
   end
 
@@ -239,6 +240,20 @@ class RunRosterTest < Minitest::Test
     assert_equal "complete", complete.state
     assert_nil complete.start_command
     assert_match(/cone exhausted/, complete.no_start)
+  end
+
+  # A slice over an EMPTY census (a never-synced source whose list was
+  # never fetched: nothing held, nothing to select) is no cone end: the
+  # source is not complete and a start applies (the start seeds the list).
+  def test_a_slice_over_an_empty_census_never_reads_complete
+    trickle("complete", log: "2026-12-12T03:12:41Z SUMMARY complete: 1 slice(s), +0 held, held 0, remaining 0, " \
+                             "5.0s — cone end — every lane exhausted\n")
+    last_slice("complete", "complete", at: "2026-12-12T03:12:41Z", classification: "cone_exhausted",
+                                       held: [0, 0], remaining: [0, 0], census: 0)
+    row = row(registry(["complete", CompleteAdapter]), "complete")
+    refute_equal "complete", row.state, "nothing held and no census is no finished crawl"
+    assert_equal "bin/nabu runs start crawl complete", row.start_command
+    assert_nil row.no_start
   end
 
   def test_a_declared_suspension_reads_suspended_with_its_reason_and_no_start

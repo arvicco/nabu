@@ -132,6 +132,63 @@ class TrickleTest < Minitest::Test
     assert_equal 4, summary.remaining
   end
 
+  # -- the crawl list (a never-synced source) --------------------------------
+  # A source whose list (book index, API census) is fetched by its sync
+  # holds none before its first sync: the runner's +seed+ (the adapter's
+  # ensure_crawl_census! hook) fetches it before the first slice, and a
+  # run over an empty census ends saying so — never "cone end".
+
+  def test_the_seed_fetches_the_list_before_the_first_slice
+    universe = []
+    seeded = []
+    seed = lambda do
+      seeded << log_lines.size
+      universe.push("a", "b", "c")
+      "index: 3 pages"
+    end
+    summary = T::Runner.new(slug: "alpha", engines: { "books" => engine(universe: universe) }, paths: @paths,
+                            pid: 4242, sleeper: ->(_) {}, seed: seed).run!
+
+    assert_equal [0], seeded, "seeded once, before anything else was logged"
+    assert_equal "cone end — every lane exhausted", summary.stop_reason
+    assert_equal %w[a b c], @held.keys
+    assert_match(/\A\S+Z SEED alpha: index: 3 pages\z/, log_lines.first)
+    assert_match(%r{START alpha/books .*held 0, remaining 3}, log_lines[1])
+  end
+
+  def test_a_seed_that_fetches_nothing_leaves_a_held_list_alone
+    summary = T::Runner.new(slug: "alpha", engines: { "books" => engine(universe: %w[a]) }, paths: @paths,
+                            pid: 4242, sleeper: ->(_) {}, seed: -> {}).run!
+
+    assert_equal "cone end — every lane exhausted", summary.stop_reason
+    assert_empty log_lines.grep(/ SEED /), "nothing fetched, nothing to say"
+  end
+
+  def test_a_failed_seed_stops_the_run_with_its_reason_and_no_slice
+    seed = -> { raise Nabu::FetchError, "alpha: the index lists no chapter page" }
+    summary = T::Runner.new(slug: "alpha", engines: { "books" => engine(universe: []) }, paths: @paths,
+                            pid: 4242, sleeper: ->(_) {}, seed: seed).run!
+
+    assert_match(/\Ano crawl list: fetching it failed — alpha: the index lists no chapter page/, summary.stop_reason)
+    refute_match(/cone end/, summary.stop_reason)
+    assert_empty log_lines.grep(/ (START|SLICE) /)
+    refute File.exist?(File.join(@tmp, "canonical", "alpha", ".trickle-test.json")),
+           "no zero slice is ledgered as the cone's end"
+  end
+
+  def test_an_empty_census_stops_the_run_never_as_a_cone_end
+    [nil, -> {}].each do |seed|
+      FileUtils.rm_f(@paths.log)
+      summary = T::Runner.new(slug: "alpha", engines: { "books" => engine(universe: []) }, paths: @paths,
+                              pid: 4242, sleeper: ->(_) {}, seed: seed).run!
+
+      assert_match(/\Ano crawl list held — every lane's census is empty/, summary.stop_reason)
+      refute_match(/cone end/, summary.stop_reason)
+      assert_empty log_lines.grep(/ (START|SLICE) /)
+    end
+    refute File.exist?(File.join(@tmp, "canonical", "alpha", ".trickle-test.json"))
+  end
+
   def test_a_fatal_error_stops_the_runner_with_the_summary_and_no_pidfile
     eng = engine(universe: %w[a b c], hook: ->(id) { raise Nabu::FetchError, "HTTP 400 for #{id}" if id == "b" })
     summary = runner({ "books" => eng }).run!

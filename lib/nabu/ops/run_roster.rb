@@ -71,8 +71,12 @@ module Nabu
 
       # One paced lane's last ledgered slice (all nil but the name when the
       # ledger holds none); +added+: what that slice landed.
-      Lane = Data.define(:name, :last_slice_at, :classification, :held, :added, :remaining) do
-        def initialize(name:, last_slice_at: nil, classification: nil, held: nil, added: nil, remaining: nil) = super
+      # +census+: the slice's universe size (nil when the ledger predates it).
+      Lane = Data.define(:name, :last_slice_at, :classification, :held, :added, :remaining, :census) do
+        def initialize(name:, last_slice_at: nil, classification: nil, held: nil, added: nil, remaining: nil,
+                       census: nil)
+          super
+        end
 
         def to_json_h
           { "name" => name, "last_slice_at" => last_slice_at&.utc&.iso8601, "classification" => classification,
@@ -324,8 +328,15 @@ module Nabu
       end
 
       # The rail plan's exhaustion rule (RailPlan): the last slice found
-      # the cone's end, or left nothing selectable.
-      def cone_done?(lane) = lane.classification == "cone_exhausted" || lane.remaining&.zero?
+      # the cone's end, or left nothing selectable — over a census that
+      # held something. A slice over an EMPTY census (the list a never-
+      # synced source fetches was never fetched: nothing held, nothing to
+      # select) found no cone at all, never its end.
+      def cone_done?(lane)
+        return false if lane.census&.zero?
+
+        lane.classification == "cone_exhausted" || lane.remaining&.zero?
+      end
 
       # The lanes' last slices, read from the crawl ledgers alone; [] when
       # the adapter cannot build its lanes offline.
@@ -338,7 +349,8 @@ module Nabu
           held = slice.dig("held", "after")
           before = slice.dig("held", "before")
           Lane.new(name: name.to_s, last_slice_at: time(slice["at"]), classification: slice["classification"],
-                   held: held, added: held && before && (held - before), remaining: slice.dig("remaining", "after"))
+                   held: held, added: held && before && (held - before), remaining: slice.dig("remaining", "after"),
+                   census: slice["census"])
         end
       rescue Nabu::Error, JSON::ParserError
         []
