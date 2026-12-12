@@ -81,6 +81,9 @@ module Nabu
                       desc: "Wall-clock kill (default none: only a writer stalled 30m is killed; 0 = never kill)"
     option :accept_long, type: :boolean, default: false,
                          desc: "Run past the inline index budget (~15m) off a terminal; at a terminal it runs anyway"
+    option :lock_wait, type: :numeric, banner: "MINUTES",
+                       desc: "How long to wait for another writer's catalog lock (default: off a terminal " \
+                             "15, or #{Nabu::Store::LOCK_WAIT_ENV}; at a terminal 0 = fail at once)"
     def sync(*slugs)
       # Thor hands unknown flags through as positional args, so a typo
       # (--fetch-onli) or a trailing --help would fire the REAL slugs
@@ -122,7 +125,10 @@ module Nabu
       # load with a BusyException stack. A COOPERATIVE peer (a parallel
       # sync inside its catalog write window) is queued behind instead,
       # announcing the wait like any queued window writer.
-      Nabu::Store.assert_writable!(config.catalog_path, waiter: slugs.empty? ? "sync" : slugs.join(","))
+      # Off a terminal a busy catalog is waited out up to a bound (a queued
+      # chain behind a long writer), one line at each end of the wait.
+      Nabu::Store.assert_writable!(config.catalog_path, waiter: slugs.empty? ? "sync" : slugs.join(","),
+                                                        wait: Nabu::Store.lock_wait_seconds(flag: options[:lock_wait]))
       registry = Nabu::SourceRegistry.load(config.sources_path)
       preflight_sync(config, registry, slugs)
       # Ledger FIRST: open_or_create_ledger lifts a pre-P7-1 catalog's history
@@ -384,8 +390,16 @@ module Nabu
                     desc: "With --shelf source: themes, comma-separated"
     option :key_works, type: :string, banner: "URN,URN",
                        desc: "With --shelf source: key works as catalog urns, comma-separated"
+    option :lock_wait, type: :numeric, banner: "MINUTES",
+                       desc: "How long to wait for another writer's catalog lock (default: off a terminal " \
+                             "15, or #{Nabu::Store::LOCK_WAIT_ENV}; at a terminal 0 = fail at once)"
     def ingest(*paths)
       config = Nabu::Config.load
+      # The catalog write pre-flight BEFORE anything lands on a shelf: a
+      # held catalog fails (or, off a terminal, waits out its bound) with
+      # the one lock sentence, never a stack from the shelf sync.
+      Nabu::Store.assert_writable!(config.catalog_path, waiter: "ingest",
+                                                        wait: Nabu::Store.lock_wait_seconds(flag: options[:lock_wait]))
       return ingest_shelf(config, paths) if options[:shelf]
 
       if paths.empty?
@@ -1240,6 +1254,11 @@ module Nabu
         say format_sync_outcome(outcome)
         print_discovery_accounting(outcome)
         print_sync_warnings(outcome)
+      rescue Sequel::DatabaseError => e
+        # A writer arriving after the pre-flight: the same one sentence.
+        raise unless Nabu::Store.busy_error?(e)
+
+        raise Nabu::CatalogBusyError, config.catalog_path
       ensure
         db&.disconnect
         ledger&.disconnect

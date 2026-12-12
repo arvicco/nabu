@@ -273,14 +273,89 @@ module Nabu
     # the command's own writes take the window again where they need it.
     # +waiter+ names the command in the waiting line; +announce+ is the
     # window's announce seam (stderr by default).
-    def assert_writable!(path, waiter: "pre-flight", announce: nil)
+    #
+    # == The bounded wait (unattended chains, 2026-12-13)
+    #
+    # A chain of queued commands behind a long writer used to fail link by
+    # link at this pre-flight. +wait+ (seconds; 0 = fail at once, the
+    # default here — the CLI resolves it with #lock_wait_seconds) lets a
+    # busy re-probe poll instead, every +poll+ seconds, OUTSIDE the window
+    # (so cooperative peers are never blocked by a waiter), with one line
+    # when the wait starts — naming the catalog's other holders through the
+    # +holders+ probe ([[pid, command, path]], lsof by default) — and one
+    # when it ends. A wait that runs out raises CatalogBusyError saying so.
+    def assert_writable!(path, waiter: "pre-flight", announce: nil, wait: 0, poll: LOCK_WAIT_POLL_S,
+                         holders: nil, clock: -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) })
       return nil unless File.file?(path.to_s)
       return nil unless write_probe_busy?(path)
 
-      CatalogWriteLock.hold(db_dir: File.dirname(path.to_s), slug: waiter, announce: announce) do
-        raise Nabu::CatalogBusyError, path if write_probe_busy?(path)
+      say = announce || ->(line) { warn(line) }
+      started = nil
+      loop do
+        busy = CatalogWriteLock.hold(db_dir: File.dirname(path.to_s), slug: waiter, announce: announce) do
+          write_probe_busy?(path)
+        end
+        break unless busy
+        raise Nabu::CatalogBusyError, path unless wait.positive?
+
+        if started.nil?
+          started = clock.call
+          probe = holders || lambda do |paths|
+            require_relative "ops/rebuild_preflight"
+            Ops::RebuildPreflight.lsof_holders(paths)
+          end
+          say.call("waiting for the catalog lock held by #{lock_holder_phrase(probe.call([path.to_s]))} " \
+                   "— up to #{wait_words(wait)}")
+        end
+        raise Nabu::CatalogBusyError.new(path, waited: wait_words(wait)) if clock.call - started >= wait
+
+        sleep [poll, wait].min
       end
+      say.call("catalog lock free after #{(clock.call - started).round}s — continuing") if started
       nil
+    end
+
+    # Seconds between re-probes of a bounded wait — the probe itself is a
+    # quarter second, so this costs nothing while a writer runs.
+    # const: poll cadence, not a corpus claim
+    LOCK_WAIT_POLL_S = 5
+    # The unattended default bound (minutes) and the env that changes it.
+    # const: an operator bound, not a corpus claim
+    LOCK_WAIT_DEFAULT_MIN = 15
+    LOCK_WAIT_ENV = "NABU_CATALOG_LOCK_WAIT"
+
+    # The wait bound in seconds for a write command's pre-flight: an
+    # explicit +flag+ (minutes) wins; an +attended+ run (a person at a
+    # terminal, who re-runs) otherwise fails fast; an unattended one waits
+    # LOCK_WAIT_ENV minutes, else LOCK_WAIT_DEFAULT_MIN. 0 = fail at once.
+    def lock_wait_seconds(flag:, env: ENV, attended: IndexPreflight.attended?)
+      minutes = if flag then flag
+                elsif attended then 0
+                else env.fetch(LOCK_WAIT_ENV, nil).to_s.strip.then { |v| v.empty? ? LOCK_WAIT_DEFAULT_MIN : v }
+                end
+      value = Float(minutes, exception: false)
+      if value.nil? || value.negative?
+        raise Nabu::ValidationError, "catalog lock wait: #{minutes.inspect} is not a number of minutes " \
+                                     "(#{LOCK_WAIT_ENV} / --lock-wait; 0 = fail at once)"
+      end
+      (value * 60).round
+    end
+
+    # "pid N (command)", "one of pid N (c), pid M (d)", or "another
+    # process" — the catalog's other open handles (this process excluded).
+    # lsof cannot tell the writer from readers, so several are named.
+    def lock_holder_phrase(rows)
+      others = rows.reject { |pid, _, _| pid == Process.pid }.uniq { |pid, _, _| pid }
+      named = others.map { |pid, command, _| command ? "pid #{pid} (#{command})" : "pid #{pid}" }
+      return "another process" if named.empty?
+
+      named.size == 1 ? named.first : "one of #{named.join(', ')}"
+    end
+
+    def wait_words(seconds)
+      return "#{(seconds / 60).round} min" if seconds >= 60 && (seconds % 60).zero?
+
+      "#{format('%g', seconds)}s"
     end
 
     # One BEGIN IMMEDIATE on a throwaway short-timeout connection, released

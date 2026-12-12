@@ -2745,11 +2745,69 @@ class CLITest < Minitest::Test
       Nabu::Store.migrate!(holder)
       holder.run("BEGIN IMMEDIATE")
       begin
-        _o, err, status = with_config(config) { run_cli(%w[sync a --parse-only]) }
+        _o, err, status = with_env("NABU_CATALOG_LOCK_WAIT" => "0") do
+          with_config(config) { run_cli(%w[sync a --parse-only]) }
+        end
         assert_equal 1, status
         assert_match(/locked by another process/, err)
         assert_match(/wait for it/i, err)
+        refute_match(/waiting for the catalog lock/, err, "a 0 bound fails at once")
         refute_match(/BusyException|\.rb:\d+:in/, err, "no stack vomit — the whole point")
+      ensure
+        holder.run("ROLLBACK")
+        holder.disconnect
+      end
+    end
+  end
+
+  # The bounded wait (a queued chain behind a long writer): off a terminal a
+  # held catalog is waited out up to --lock-wait, one line naming the wait,
+  # and a wait that runs out fails with the same one sentence.
+  def test_sync_off_a_terminal_waits_its_bound_for_a_held_catalog
+    with_locked_catalog do |config|
+      started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      _o, err, status = with_config(config) { run_cli(%w[sync a --parse-only --lock-wait 0.01]) }
+      assert_equal 1, status
+      assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - started, :>=, 1, "it waited"
+      assert_match(/^waiting for the catalog lock held by .* — up to 1s$/, err)
+      assert_match(/locked by another process .*after waiting 1s/, err)
+      refute_match(/BusyException|\.rb:\d+:in/, err)
+    end
+  end
+
+  # `nabu ingest --shelf source` on a held catalog: the one lock sentence,
+  # never a backtrace — and nothing lands on the shelf first.
+  def test_ingest_shelf_source_on_a_held_catalog_prints_the_one_lock_line
+    with_locked_catalog(local_source: true) do |config|
+      _o, err, status = with_env("NABU_CATALOG_LOCK_WAIT" => "0") do
+        with_config(config) { run_cli(%w[ingest --shelf source a --yes --description Texts.]) }
+      end
+      assert_equal 1, status
+      assert_equal 1, err.lines.size, err
+      assert_match(/locked by another process/, err)
+      refute_match(/BusyException|\.rb:\d+:in/, err)
+      refute_path_exists File.join(config.canonical_dir, "local-source", "a.md"), "nothing lands before the lock"
+    end
+  end
+
+  def with_locked_catalog(local_source: false)
+    Dir.mktmpdir("nabu-cli-busy") do |root|
+      dir = File.join(root, "canonical", "a")
+      FileUtils.mkdir_p(dir)
+      File.write(File.join(dir, "a.txt"), "Iliad\nμῆνιν\n")
+      sources = File.join(root, "sources.yml")
+      yaml = +"a:\n  adapter: TestAdapter\n  wired: true\n  sync_policy: auto\n"
+      yaml << "local-source:\n  adapter: Nabu::Adapters::LocalSource\n  wired: true\n  kind: shelf\n" if local_source
+      File.write(sources, yaml)
+      config = Nabu::Config.new(canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
+                                sources_path: sources,
+                                config_path: File.join(File.dirname(sources), "config", "nabu.yml"))
+      FileUtils.mkdir_p(config.db_dir)
+      holder = Nabu::Store.connect(config.catalog_path)
+      Nabu::Store.migrate!(holder)
+      holder.run("BEGIN IMMEDIATE")
+      begin
+        yield config
       ensure
         holder.run("ROLLBACK")
         holder.disconnect
