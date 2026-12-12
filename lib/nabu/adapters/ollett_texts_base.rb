@@ -105,7 +105,8 @@ module Nabu
           urn: document_ref.id, default_language: self.class::DEFAULT_LANGUAGE,
           language_overrides: self.class::LANGUAGE_REPAIRS,
           refine: ->(metadata) { refine_metadata(metadata) },
-          fallback_grant: self.class::README_GRANT
+          fallback_grant: self.class::README_GRANT,
+          refine_passage: ->(annotations, head_segs) { refine_passage(annotations, head_segs) }
         )
       end
 
@@ -128,6 +129,11 @@ module Nabu
       # Subclass hook: censused corrections and attributed dates.
       def refine_metadata(metadata)
         metadata
+      end
+
+      # Subclass hook: a passage's annotations given its head's typed segs.
+      def refine_passage(annotations, _head_segs)
+        annotations
       end
 
       def tei_paths(workdir)

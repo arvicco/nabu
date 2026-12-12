@@ -150,7 +150,11 @@ module Nabu
       # +refine+ receives the mined metadata hash and returns the one the
       # Document carries (the adapter's censused corrections and attributed
       # dates); nil values drop their key.
-      def parse(path, urn:, default_language:, language_overrides: {}, refine: nil, fallback_grant: nil)
+      # +refine_passage+ receives a passage's annotations and its head's
+      # typed segs ({} when none) and returns the annotations it carries
+      # (Gai's per-inscription date and place); the segs are never stored.
+      def parse(path, urn:, default_language:, language_overrides: {}, refine: nil, fallback_grant: nil,
+                refine_passage: nil)
         xml = read(path)
         header = Header.new(xml, path: path, grants: @grants)
         license = header.license!(fallback: fallback_grant)
@@ -160,7 +164,7 @@ module Nabu
                     .call
         metadata = header.metadata.merge(license).merge("text_languages" => census(units))
         metadata = refine.call(metadata) if refine
-        build(units, urn: urn, language: language, path: path, metadata: metadata)
+        build(units, urn: urn, language: language, path: path, metadata: metadata, refine_passage: refine_passage)
       end
 
       # Whitespace-collapsed text of a node (header fields).
@@ -192,15 +196,17 @@ module Nabu
         units.map(&:language).tally.sort.to_h
       end
 
-      def build(units, urn:, language:, path:, metadata:)
+      def build(units, urn:, language:, path:, metadata:, refine_passage: nil)
         document = Document.new(urn: urn, language: language, title: metadata["title"], canonical_path: path,
                                 metadata: metadata.compact)
         seen = Hash.new(0)
         units.each_with_index do |unit, sequence|
           seen[unit.citation] += 1
           citation = seen[unit.citation] == 1 ? unit.citation : "#{unit.citation}:b#{seen[unit.citation]}"
+          annotations = unit.annotations.except("head_segs")
+          annotations = refine_passage.call(annotations, unit.annotations.fetch("head_segs", {})) if refine_passage
           document << Passage.new(urn: "#{urn}:#{citation}", language: unit.language,
-                                  text: Normalize.nfc(unit.text), annotations: unit.annotations,
+                                  text: Normalize.nfc(unit.text), annotations: annotations.compact,
                                   sequence: sequence)
         end
         raise ParseError, "#{path}: no citable passages found in <text><body>" if document.empty?
@@ -397,8 +403,8 @@ module Nabu
 
         private
 
-        def frame(component, head)
-          { component: component, head: head, counters: Hash.new(0) }
+        def frame(component, head, head_segs = {})
+          { component: component, head: head, head_segs: head_segs, counters: Hash.new(0) }
         end
 
         def walk(container, base_text:)
@@ -430,11 +436,23 @@ module Nabu
         # An inner <text> of a <group>: a citation component by its @n, its
         # body's head the annotation head; its body and back walk in place.
         def walk_inner_text(text, base_text:)
-          head = OllettTeiParser.squish(text.at_xpath("t:body/t:head | t:head", NS))
-          @frames << frame(OllettTeiParser.presence(text["n"].to_s.strip), head)
+          head_node = text.at_xpath("t:body/t:head | t:head", NS)
+          head = OllettTeiParser.squish(head_node)
+          @frames << frame(OllettTeiParser.presence(text["n"].to_s.strip), head, head_segs(head_node))
           @pending_labels = []
           walk(text, base_text: base_text)
           @frames.pop
+        end
+
+        # The head's typed segs ({ "date" => "A.D. 709.", "place" => … }),
+        # whitespace-collapsed; {} when it carries none.
+        def head_segs(head_node)
+          return {} if head_node.nil?
+
+          head_node.xpath("t:seg[@type]", NS).each_with_object({}) do |seg, segs|
+            text = OllettTeiParser.squish(seg)
+            segs[seg["type"]] ||= text if text
+          end
         end
 
         # An lg wrapping further lgs (outside notes) is a container.
@@ -472,6 +490,7 @@ module Nabu
             "page" => start_page,
             "pages" => start_pages.empty? ? nil : start_pages,
             "head" => innermost_head,
+            "head_segs" => innermost_head_segs,
             "base_text" => base_text || nil,
             "type" => node["type"],
             "lines" => kind == VERSE ? line_count(node) : nil
@@ -495,6 +514,13 @@ module Nabu
 
         def innermost_head
           @frames.reverse.find { |f| f[:head] }&.fetch(:head)
+        end
+
+        # The typed segs of the head innermost_head names, or nil (never
+        # stored: the parse's refine_passage hook reads and drops them).
+        def innermost_head_segs
+          segs = @frames.reverse.find { |f| f[:head] }&.fetch(:head_segs)
+          segs.nil? || segs.empty? ? nil : segs
         end
 
         # @met on the unit, else the nearest ancestor lg/div's, else a
