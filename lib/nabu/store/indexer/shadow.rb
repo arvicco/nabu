@@ -139,8 +139,11 @@ module Nabu
 
       # -- the shadow build (SHADOW_TABLE note) -----------------------------
 
-      # The sidecar names every OTHER source's indexed membership
-      # (fts_membership_recorded? per source). O(sources) point lookups.
+      # The sidecar names every OTHER source's indexed membership, row for
+      # row (fts_membership_recorded? per source — a partial record is not
+      # membership). One doclist walk per source with indexed rows: ~15 s
+      # over the whole 148M-row live index (measured 2026-12-12), once per
+      # shadow decision; stops at the first source that cannot vouch.
       def shadow_ready?(catalog, fulltext, source_id)
         return false unless fulltext.table_exists?(ROW_SHAS_TABLE)
 

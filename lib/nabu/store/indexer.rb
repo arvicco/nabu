@@ -446,8 +446,9 @@ module Nabu
       #     the sidecar and the aggregates are plain B-trees (no tombstone
       #     pathology) and keep their in-place slice writes, with the fts
       #     half of each batch skipped. The shadow needs a COMPLETE sidecar
-      #     (shadow_ready?): a slice indexed before the sidecar existed has
-      #     no recorded membership, so a shadow would silently drop it —
+      #     (shadow_ready?): a slice indexed before the sidecar existed —
+      #     or recorded only in part — has rows with no recorded
+      #     membership, so a shadow would silently drop them —
       #     that file stays in place, announced, until the next full
       #     rebuild backfills the sidecar.
       #   - the trigram lane (its own file, Store::Lanes): Lanes.build!
