@@ -2,7 +2,7 @@ pw:   # 02-sources row 506
   adapter: Nabu::Adapters::Pw
   adopted: "2026-12-12"
   axes: [indic]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-12
                  # EXPECT 1 dictionary doc → 170,556 san entries, 0 errored,
                  # 109,628 citation rows (1,100 ṚV. at verse grain);
                  # eyeball `nabu define me`.

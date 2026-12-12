@@ -193,11 +193,11 @@ module CdslDictionaryChecks
     assert_equal [1], db[:dictionary_entries].select_map(:revision).uniq
   end
 
-  def test_registry_row_exists_unwired_with_manual_sync_policy
+  def test_registry_row_is_wired_with_manual_sync_policy
     entry = Nabu::SourceRegistry.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "sources"))[cdsl_slug]
     refute_nil entry, "config/sources/ registers #{cdsl_slug}"
     assert_equal cdsl_adapter_class, entry.adapter_class
     assert_equal "manual", entry.sync_policy
-    refute entry.wired, "wired: false until the first real sync is verified"
+    assert entry.wired, "first sync verified 2026-12-12"
   end
 end

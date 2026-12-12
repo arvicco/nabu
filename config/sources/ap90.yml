@@ -2,7 +2,7 @@ ap90:   # 02-sources row 507
   adapter: Nabu::Adapters::Ap90
   adopted: "2026-12-12"
   axes: [indic]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-12
                  # EXPECT 1 dictionary doc → 34,882 san entries, 0 errored,
                  # 47,379 citation rows (218 Rv. at verse grain);
                  # eyeball `nabu define adhana`.

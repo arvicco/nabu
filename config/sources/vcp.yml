@@ -2,7 +2,7 @@ vcp:   # 02-sources row 510
   adapter: Nabu::Adapters::Vcp
   adopted: "2026-12-12"
   axes: [indic]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-12
                  # EXPECT 1 dictionary doc → 50,135 san entries, 0 errored,
                  # no citation rows (VCP carries no <ls>); eyeball `nabu define ahvala`.
   # Tārānātha Tarkavācaspati, Vācaspatyam (Calcutta, 1873–1884) — Cologne

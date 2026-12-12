@@ -5,7 +5,7 @@ bhsd:   # 02-sources row 504
   # (Mahāvastu, Lalitavistara, Divyāvadāna, Saddharmapuṇḍarīka …) beside
   # MW on the Sanskrit desk, and the Buddhist desk's first Sanskrit lexicon.
   axes: [indic, buddhist]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-12
                  # EXPECT 1 dictionary doc → 17,839 san entries, 0 errored,
                  # 48,419 citation rows (none resolved: no held edition carries
                  # the cited page.line numbering); eyeball `nabu define dharma`.

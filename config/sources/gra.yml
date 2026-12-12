@@ -2,7 +2,7 @@ gra:   # 02-sources row 508
   adapter: Nabu::Adapters::Gra
   adopted: "2026-12-12"
   axes: [indic]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-12
                  # EXPECT 1 dictionary doc → 12,783 san entries (12,785
                  # records less 2 whole-record deletions), 0 errored, 140,387
                  # citation rows (137,767 ṚV. links at verse grain);
