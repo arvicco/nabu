@@ -85,7 +85,7 @@ module Nabu
         "jigong" => [23_864_380, "jigong-alignment-dataset-1.0.0.zip", "Jigong 祭公"],
         "jinteng" => [23_870_159, "jinteng-alignment-dataset-1.0.0.zip", "Jinteng 金縢"],
         "laozi" => [23_296_353, "laozi-alignment-dataset-1.0.0.zip", "Laozi 老子"],
-        "lunyu" => [23_516_909, "lunyu-alignment-dataset-1.0.0.zip", "Lunyu 論語"],
+        "lunyu" => [24_233_751, "lunyu-alignment-dataset-1.0.1.zip", "Lunyu 論語"],
         "shaner" => [23_323_410, "shaner-alignment-dataset-1.0.0.zip", "Shan'er 善而"],
         "shentudi" => [23_395_550, "shentudi-alignment-dataset-1.0.1.zip", "Shentu Di Meets the Duke of Zhou 申徒狄見周公"],
         "shijing" => [23_270_426, "odes-alignment-dataset-1.0.4.zip", "Aligning the Odes 詩"]
