@@ -64,7 +64,7 @@ module Nabu
                           bulk_threshold: BULK_SLICE_THRESHOLD, delta: nil,
                           row_budget: IN_PLACE_ROW_BUDGET, rewrite_ceiling: REWRITE_CEILING,
                           consolidation_limit: GOVERNOR_LEVEL_LIMIT, plan: nil, fts_prebuilt: false,
-                          diff: false)
+                          diff: false, shadow_gate: nil)
         unless incremental_ready?(fulltext)
           # The fallback is the WHOLE index (~4h on the live corpus) —
           # announced with the rebuild's measured corpus index stages,
@@ -143,7 +143,8 @@ module Nabu
                      fts_written, fts_deleted = fts_write_counts(catalog, fulltext, source_id, plan: plan,
                                                                                                delta: delta)
                      fts_write_path(catalog, fulltext, member_ids: [source_id], written: fts_written,
-                                                       deleted: fts_deleted, ceiling: rewrite_ceiling, ledger: ledger)
+                                                       deleted: fts_deleted, ceiling: rewrite_ceiling, ledger: ledger,
+                                                       progress: progress)
                    end
         build_shadow = fts_path&.path == :shadow
         shadow = fts_prebuilt || build_shadow
@@ -152,6 +153,16 @@ module Nabu
         # The shadow's decision line precedes its own timed stage; the
         # in-place paths carry theirs as their stage label (below).
         progress&.stage(fts_path_line(slug, fts_path)) if build_shadow
+        # The held shadow (ShadowHeld note): nothing written yet but the
+        # orphan drop, so a hold leaves the slice exactly as it was — marked
+        # pending for the heal (a heal's own marker kept, shape and all).
+        if build_shadow && shadow_gate
+          rows = shadow_rows_at(fulltext, source_id, fts_path)
+          if shadow_gate.call(slug: slug, decision: fts_path, rows: rows) == :hold
+            mark_slice_pending!(fulltext, slug, shape: "atomic") unless healing
+            raise ShadowHeld.new(slug: slug, decision: fts_path, rows: rows)
+          end
+        end
         trigram_ids = use_delta ? delta.changed_ids : slice_ids
         trigram_shadow = trigram_ids.size > row_budget && trigram_touched?(fulltext, slug, Array(fuzzy_slugs))
         # The shadow writes passages_fts nowhere in place — its deferral
@@ -621,7 +632,7 @@ module Nabu
         counts = plans.map { |slug, plan| fts_write_counts(catalog, fulltext, source_ids[slug], plan: plan) }
         decision = fts_write_path(catalog, fulltext, member_ids: plans.keys.map { |slug| source_ids[slug] },
                                                      written: counts.sum(&:first), deleted: counts.sum(&:last),
-                                                     ceiling: ceiling, ledger: ledger)
+                                                     ceiling: ceiling, ledger: ledger, progress: progress)
         return decision if decision.path == :shadow
 
         if decision.path == :fallback

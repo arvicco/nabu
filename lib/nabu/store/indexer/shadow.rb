@@ -102,7 +102,11 @@ module Nabu
         return nil unless incremental_ready?(fulltext) && fts_contentless?(fulltext)
 
         source_id = catalog[:sources].where(slug: slug).get(:id)
-        recorded = source_id && !fulltext[ROW_SHAS_TABLE].where(source_id: source_id).empty?
+        # The diff grain needs the source's slice WHOLLY recorded — the
+        # readiness test's own completeness predicate, never "any sidecar
+        # row" (a partial record diffs nothing it cannot name).
+        recorded = source_id && !fulltext[ROW_SHAS_TABLE].where(source_id: source_id).empty? &&
+                   fts_membership_recorded?(catalog, fulltext, source_id)
         written, deleted =
           if source_id.nil? || (diff && recorded) then [added_rows, 0]
           else
@@ -116,6 +120,41 @@ module Nabu
       end
 
       def fts_shadow_forecasts(**) = fts_forecasts(**).shadows
+
+      # == The held shadow: an unattended run never walks into it
+      #
+      # MEASURED (2026-12-12): a re-sync far behind upstream was priced
+      # from its slice's last run (seconds); after the parse its rewrite
+      # passed the ceiling and the writer took the whole-index shadow —
+      # ~149M rows re-derived, ~70 min — holding the catalog's write
+      # window, unattended. So refresh_source! takes a +shadow_gate+: at
+      # the moment the write path is decided, a :shadow decision is handed
+      # to the gate with the rows the shadow would hold (shadow_rows_at);
+      # a gate answering :hold stops the refresh BEFORE its first write —
+      # the slice marked pending (the ordinary heal marker, so `index
+      # doctor` lists it and `index refresh` heals it), and ShadowHeld
+      # raised carrying the decision and the rows for the caller's line.
+      class ShadowHeld < Nabu::Error
+        attr_reader :slug, :decision, :rows
+
+        def initialize(slug:, decision:, rows:)
+          @slug = slug
+          @decision = decision
+          @rows = rows
+          super("#{slug}: index step held before the whole-index shadow (~#{rows} rows)")
+        end
+      end
+
+      # The rows a single-source shadow would hold, read in O(1) where the
+      # index's averages record answers (its row total, less the rows the
+      # run deletes, plus the rows it writes — fts_path_forecast's read),
+      # else counted from the sidecar (shadow_forecast's definition).
+      def shadow_rows_at(fulltext, source_id, decision)
+        total = FtsStructure.total_rows(fulltext, TABLE)
+        return [total - decision.deleted, 0].max + decision.written if total
+
+        fulltext[ROW_SHAS_TABLE].exclude(source_id: source_id).count + decision.written
+      end
 
       def fts_write_forecasts(**) = fts_forecasts(**).writes
 

@@ -29,19 +29,29 @@ module Nabu
       # The decision itself, over counts already taken (fts_write_counts).
       # +member_ids+ are the refreshed sources (one, or a wave's), whose
       # complement shadow_ready? must be able to name.
-      def fts_write_path(catalog, fulltext, member_ids:, written:, deleted:, ceiling:, ledger: nil)
+      # +progress+ hears one line before the readiness check (shadow_ready?
+      # — one index walk per other source, tens of seconds on the live
+      # library), which otherwise runs silent.
+      def fts_write_path(catalog, fulltext, member_ids:, written:, deleted:, ceiling:, ledger: nil, progress: nil)
         decide = ->(path, forecast = nil) { FtsWritePath.new(path:, written:, deleted:, forecast:) }
         # A legacy contentful file has no sidecar and no shadow: in place, always.
         return decide.call(:rewrite) unless fts_contentless?(fulltext)
         return decide.call(:append) if deleted.zero?
 
-        ready = -> { shadow_ready?(catalog, fulltext, member_ids) }
+        ready = lambda do
+          progress&.stage(READINESS_LINE)
+          shadow_ready?(catalog, fulltext, member_ids)
+        end
         if deleted <= ceiling
           forecast = fts_path_forecast(fulltext, ledger, written: written, deleted: deleted)
           return decide.call(forecast.flips? && ready.call ? :shadow : :rewrite, forecast)
         end
         decide.call(ready.call ? :shadow : :fallback)
       end
+
+      # The line announcing the shadow's readiness check (fts_write_path).
+      READINESS_LINE = "shadow readiness: checking the row-sha sidecar records every other source's indexed rows " \
+                       "(the whole-index shadow's precondition — one index walk per source)"
 
       # The mid band's ledger-priced comparison: the rewrite at the latest
       # rated fts_rewrite row's seconds-per-row over the rows it touches
