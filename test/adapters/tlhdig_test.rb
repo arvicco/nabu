@@ -340,14 +340,14 @@ class TlhdigTest < Minitest::Test
       refs = adapter.discover(work).to_a
       assert_equal ALL_URNS, refs.map(&:id), "identity is the CTH layout, not the corpus directory"
       assert(refs.all? { |ref| ref.path.include?("_Beta_04/") })
-      assert_empty Dir.glob(File.join(work, "TLHbasisONLINE25_1_ZENODO_Beta_03", "**", "*.xml")),
-                   "the old files left the live root (their empty folder skeleton stays, passed over)"
+      refute Dir.exist?(File.join(work, "TLHbasisONLINE25_1_ZENODO_Beta_03")),
+             "the old tree left the live root, its emptied directory skeleton with it"
       refute_empty Dir.glob(File.join(work, Nabu::Adapter::ATTIC_DIRNAME, "**", "*.xml")),
                    "the old tree is atticked, never deleted"
     end
   end
 
-  def test_two_corpus_directories_holding_manuscripts_are_ambiguous
+  def test_two_corpus_directories_are_ambiguous
     Dir.mktmpdir do |work|
       %w[TLHbasisONLINE25_1_ZENODO_Beta_03 TLHbasisONLINE25_1_ZENODO_Beta_04].each do |name|
         FileUtils.mkdir_p(File.join(work, name))

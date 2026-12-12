@@ -72,8 +72,8 @@ class ZipFetchTest < Minitest::Test
     locals + centrals + eocd
   end
 
-  def sync!(guard: nil)
-    Nabu::ZipFetch.sync!(url: URL, dir: @dir, attic_dir: @attic, guard: guard)
+  def sync!(guard: nil, attic_dir: @attic, keep: [])
+    Nabu::ZipFetch.sync!(url: URL, dir: @dir, attic_dir: attic_dir, guard: guard, keep: keep)
   end
 
   # P78-r4 (the goryeosa-jeoryo live crash): when `unzip` fails on a
@@ -183,6 +183,53 @@ class ZipFetchTest < Minitest::Test
     manifest = JSON.parse(File.read(File.join(@attic, Nabu::GitFetch::ATTIC_MANIFEST)))
     assert_equal result.sha, manifest.fetch("gone.json"),
                  "the manifest records the zip sha the file vanished at"
+  end
+
+  # A new zip that renames its top directory (the TLHdig Beta 0.3 → 0.4
+  # re-pin) dooms every old file: the attic move must take the emptied
+  # directory skeleton with it, or the stale top directory reads as an
+  # empty corpus beside the new one. Non-empty directories stay.
+  def test_directories_emptied_by_the_attic_move_are_removed
+    stub_zip({ "Corpus_03/CTH 1/a.xml" => "one", "Corpus_03/CTH 2/b.xml" => "two",
+               "shared/kept.json" => "kept", "shared/sub/gone.json" => "gone", "junk/x" => "x" })
+    sync!
+    stub_zip({ "Corpus_04/CTH 1/a.xml" => "one", "Corpus_04/CTH 2/b.xml" => "two",
+               "shared/kept.json" => "kept", "junk/x" => "x" })
+    sync!
+
+    assert_equal %w[Corpus_04 junk shared], live_entries
+    refute Dir.exist?(File.join(@dir, "shared", "sub")), "an emptied subdirectory goes too"
+    assert_equal "kept", File.read(File.join(@dir, "shared", "kept.json")), "a non-empty directory stays"
+    assert_equal "one", File.read(File.join(@attic, "Corpus_03", "CTH 1", "a.xml")), "the old tree is atticked"
+  end
+
+  # The attic nested inside the live tree (the adapters' canonical/<slug>/
+  # .attic layout) is never pruned, nor is a declared keep path, even when
+  # empty; a skeleton left by an earlier fetch is cleared on the next one,
+  # a 304 included (empty directories carry no content and no identity).
+  def test_the_nested_attic_and_keep_paths_survive_and_old_skeletons_heal
+    attic = File.join(@dir, ".attic")
+    stub_zip({ "Corpus_03/a.xml" => "one", "b.json" => "b" })
+    sync!(attic_dir: attic)
+    FileUtils.mkdir_p(File.join(@dir, "sidecar", "empty"))
+    FileUtils.mkdir_p(File.join(attic, "empty-shelf"))
+    stub_zip({ "Corpus_04/a.xml" => "one", "b.json" => "b" })
+    sync!(attic_dir: attic, keep: ["sidecar"])
+
+    assert_equal %w[.attic Corpus_04 b.json sidecar], live_entries
+    assert Dir.exist?(File.join(@dir, "sidecar", "empty")), "a keep path is never pruned"
+    assert Dir.exist?(File.join(attic, "empty-shelf")), "nothing inside the attic is pruned"
+    assert_equal "one", File.read(File.join(attic, "Corpus_03", "a.xml"))
+
+    FileUtils.mkdir_p(File.join(@dir, "Corpus_02", "CTH 9")) # an earlier fetch's leftover skeleton
+    stub_request(:get, URL).to_return(status: 304)
+    assert sync!(attic_dir: attic, keep: ["sidecar"]).not_modified
+    refute Dir.exist?(File.join(@dir, "Corpus_02")), "a 304 still clears an empty skeleton"
+    assert_equal "one", File.read(File.join(@dir, "Corpus_04", "a.xml"))
+  end
+
+  def live_entries
+    Dir.children(@dir).sort - [Nabu::ZipFetch::STATE_FILE]
   end
 
   def test_first_attic_copy_wins
