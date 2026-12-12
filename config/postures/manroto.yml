@@ -1,0 +1,23 @@
+sources:
+  manroto:
+    # kind is machine-postured by the kind_map rule (genre): every fascicle
+    # carries the archive's own name for itself, "dangse" (the heading
+    # TONGKI FUKA SINDAHA HERGEN I DANGSE, the archive in dotted script).
+    lect: {posture: identity, note: "mnc — the registry's Manchu anchor, whose band opens on
+        exactly these Old Manchu records (the Fe Dangse era). The archive's pre-reform
+        orthography is Old Manchu; no stage below mnc exists in the registry, so the bare
+        anchor is the honest claim"}
+    dating: {posture: dated, note: "every record's opening clause is read for its stated date
+        (sexagenary or regnal year → the Gregorian year the Manchu year begins in, Manchu
+        month, leap flag, day; 1,768 of 3,630 records state one) and rides the passage as
+        entry_date; each fascicle carries its year envelope on the :structured lane,
+        bracketed between the years its records and their neighbours state in the reign's
+        chronological order (Taizu 1607–1626, Tiancong 1627–1632, Chongde 1636). Months and
+        days stay in the Manchu calendar — an 11th/12th-month record can fall in the next
+        Gregorian year, declared coarse"}
+    places: {posture: unplaced, note: "the file carries no place field; the records name
+        their places in prose (Liaodong, Mukden, Ula, the Chinese cities), a future rider,
+        declared"}
+    script: {posture: qualified, note: "Möllendorff romanization (Latn), upper case as typed
+        upstream; the file's ASCII diacritics U\" S\" Z\" transcoded to Ū Š Ž at the adapter
+        boundary, the apostrophe series (G' K' TS') verbatim; never the Manchu script"}

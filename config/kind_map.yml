@@ -4962,3 +4962,11 @@ sources:
       "refutation": theology/polemic             # 1 — Eznik's Refutation of the Sects: a named error
       #                                            refuted (the polemic sub)
       "letter": letter                           # 1 — Giwt's letter to Vačʿē
+  manroto:            # census 2026-12-13: the archive's own name for itself, carried by all 180
+    #                   fascicles (each opens TONGKI FUKA SINDAHA HERGEN I DANGSE)
+    facet: genre
+    map:
+      "dangse": historiography/annals            # 180 — the court's dated day-by-day record of the
+      #                                            reigns (the 滿洲實錄 "veritable records" fold of
+      #                                            mnc-wikisource): the records themselves, letters
+      #                                            and edicts entered under their days

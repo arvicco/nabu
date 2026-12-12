@@ -351,6 +351,10 @@ module Nabu
           "makhzan" => :structured, # each Ottoman manuscript's Volume Date (the copy: a year,
           #                           "c. 1500" circa, "17th c." a century), no class; place =
           #                           upstream's Place of Origin when named (polity grain)
+          "manroto" => :structured, # the fascicle's year envelope, bracketed from the years its
+          #                           records state (sexagenary or regnal, the Gregorian year the
+          #                           Manchu year begins in) in the reign's chronological order;
+          #                           no class; no place
           "manx-texts" => :structured, # each work's manifest date (created: one year; the
           #                              createdCircaStart/End pair) or, for the fragment
           #                              collections, the envelope of the rows' Date cells;
