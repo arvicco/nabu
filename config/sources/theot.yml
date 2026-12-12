@@ -18,8 +18,10 @@ theot:   # 02-sources row 499
   # skipped) and the book pages (manuscript dates); the PDF variant reports
   # and the photographs never transfer. Document = one manuscript's text
   # of one book (urn:nabu:theot:<book>:<siglum>), passage = verse
-  # (<ch>.<v>) in the versified files, else one column or paragraph
-  # (b<k>, annotated folio/column/page). Expect 170 documents + 14 skipped
+  # (<ch>.<v>) in the versified files and the New Ge'ez Bible's printed
+  # numbering, else one column or paragraph (b<k>, annotated
+  # folio/column/page). Expect 170 documents / 31,558 passages (dry parse
+  # 2026-12-13) + 14 skipped
   # by rule (7 byte-identical Obadiah copies under exo/, 1 superseded Nahum
   # draft, 6 legacy-format files). LICENCE: none stated upstream; the
   # manuscripts are public domain, the transcriptions THEOT's work — held
