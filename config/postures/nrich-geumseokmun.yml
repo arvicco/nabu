@@ -12,11 +12,14 @@ sources:
         glosses, centuries as their span, the envelope of all — 5,368 of the 6,554 API records at
         the 2026-12-11 census; a 연대 naming none falls back to the era (시대) as the dynasty's
         conventional span (ERA_BANDS, raw 'era: …'), Lelang through the colonial period — 1,166
-        more. 20 stay undated (시대미상 10, the Bronze/Iron-age and Neolithic objects 9, '고대' 1)"}
+        more. 20 stay undated (시대미상 10, the Bronze/Iron-age and Neolithic objects 9, '고대' 1).
+        Over the full crawl's 6,356 inscription documents (2026-12-13): 5,219 dated by year
+        (82.1%), 1,129 by era (17.8%), 8 undated (0.1%)"}
     places: {posture: named, note: "the find-spot (출토지) as written on the record page — a
         modern Korean address or site name, Chinese and Japanese find-spots for objects abroad;
         미상 places nothing. The present location (소재지) and holder (소장처) ride metadata only,
-        never the place claim"}
+        never the place claim. Over the full crawl's 6,356 inscription documents (2026-12-13):
+        4,018 placed (63.2%); the rest have no find-spot or 미상"}
     script: {posture: implied, note: "Han characters for the readings (the portal's rare-glyph
         images written 〓 with their media ids annotated), Hangul for the vernacular lines and the
         translations; the readings' line breaks and full-width layout spaces kept"}

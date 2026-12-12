@@ -22,6 +22,11 @@ nrich-geumseokmun:   # 02-sources row 495
   # The bulk 판독/해석문 Excel export is rejected (its name and label columns
   # are empty). Paced at one request in five seconds, 500 pages a sync,
   # resumable via .nrich-geumseokmun-crawl.json.
+  # EXPECT (dry parse of the full crawl, 2026-12-13): 12,479 documents
+  # (6,356 readings + 6,123 -ko translations) / 248,490 passages, 0 errored;
+  # 201 skipped by rule (200 records holding no 판독문 reading, 1 record —
+  # ksm_idx 14758 — whose page the portal answers with its error page).
+  # 6,557 API rows = 6,556 held + 1 ledgered; the search page counts 6,660.
   # LICENCE: KOGL Type 1 (공공누리 제1유형, attribution) on the Open API and
   # Data Set pages and on 6,548 of the 6,554 records; the record's own code
   # rides metadata "license".

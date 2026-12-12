@@ -80,13 +80,27 @@ module Nabu
     #   photo images, the PDF research reports and the bibliography
     #   (참고문헌) — not texts; never fetched.
     #
-    # == Reconciliation (census 2026-12-11)
+    # == Reconciliation (census 2026-12-11; the full crawl, 2026-12-13)
     #
-    # The search page counts 6,660 inscriptions; the Open API serves 6,557
-    # rows (6,554 distinct ksm_idx read). The 103 the API does not list
-    # are not enumerable without paging the search page and are not taken.
-    # Expected after the full crawl: held + ledgered = the API rows; of the
-    # held pages, those with no 판독문 row are skipped by rule (counted).
+    # The search page counts 6,660 inscriptions (re-read 2026-12-13); the
+    # Open API serves 6,557 rows, 6,557 distinct ksm_idx. The 103 the API
+    # does not list are not enumerable without paging the search page and
+    # are not taken.
+    #
+    # The finished crawl: 6,557 = 6,556 held + 1 ledgered. The one is
+    # ksm_idx 14758 (하홍도 묘갈 河弘度 墓碣, 1672, Hadong): the API lists it,
+    # but its record page redirects to the portal's error page (error.do,
+    # "페이지를 찾을 수 없습니다", re-checked 2026-12-13 while other records
+    # answer) — ledgered no-record, and discover counts it as skipped by
+    # rule. Of the 6,556 held pages, 200 hold no 판독문 row (skipped by
+    # rule, counted); the other 6,356 are the inscription documents
+    # (151,921 line passages). With `translations: true`, 6,123 of them
+    # mint the -ko sibling (96,569 line passages): the 233 that do not hold
+    # no 해석문 row or sit under a KOGL Type 2/4 code. Hence 12,479
+    # documents (6,356 readings + 6,123 translations) and 248,490 passages
+    # for 6,556 records: the ratio is the reading/translation pair, never
+    # several documents per face or per reader (every reading of a record
+    # rides one document).
     #
     # == The fetch (the paced-crawl rail, architecture §19)
     #
@@ -685,7 +699,25 @@ module Nabu
         end
         unrecognized << "#{CATALOG_DIRNAME}/rows-*.xml absent — the census was never fetched" if
           held.nil? && refs.any?
+        skipped.concat(ledgered_skips(workdir, held))
         { refs: refs, skipped: skipped, unrecognized: unrecognized + stray_files(workdir) }
+      end
+
+      # Census records the crawl ledgered terminally (the portal served no
+      # record page for them) and that hold no page: counted, by id.
+      def ledgered_skips(workdir, held)
+        path = File.join(workdir, LEDGER_FILE)
+        return [] unless held && File.file?(path)
+
+        ledger = JSON.parse(SourceRead.utf8_file(path, label: "#{SLUG} crawl ledger"))
+        LEDGER_CLASSES.flat_map do |klass|
+          ids = Array(ledger[klass]).map(&:to_s).select { |id| held.key?(id) && !File.file?(page_path(workdir, id)) }
+          ids.map do |id|
+            "#{id}: the portal served no record page (ledgered #{klass}) — nothing to mint, skipped by rule"
+          end
+        end
+      rescue JSON::ParserError
+        []
       end
 
       # Held pages in ksm_idx order (numeric), then anything else by name.
