@@ -10,5 +10,14 @@ sillok:
   # Fetch resolves the CURRENT atchFileId per dataset (DataGoKrFetch —
   # the id bumps on upstream file replacement; resolved by the P78
   # acquisition round), then normal ZipFetch per dataset subdir.
+  # Licence re-read 2026-12-12 — the two datasets now DIFFER. 15053647
+  # (Taejo–Cheoljong) reads "공공저작물 : 출처표시 (제 1유형)(인공지능 학습용)"
+  # — KOGL Type 1, attribution only. 15053646 (Gojong/Sunjong, the
+  # gojong-sunjong/ subdir: 70 documents) reads "공공저작물 : 출처표시,
+  # 상업적 이용금지, 변경금지 (제 4유형)" — KOGL Type 4, attribution +
+  # no commercial use + no derivatives. The 2026-08-18 reading was
+  # "이용허락범위 제한 없음" for both (the adapter's manifest string still
+  # records that). The source class is left at attribution here; the
+  # Type 4 half is stricter than that class.
   license_watch: https://www.data.go.kr/data/15053647/fileData.do
   sync_policy: manual
