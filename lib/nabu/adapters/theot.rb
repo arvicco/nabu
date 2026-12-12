@@ -61,7 +61,15 @@ module Nabu
     #
     # The cone holds 178 .docx + 5 .doc + 1 .rtf = 184 transcription files.
     # Expected: 170 documents + 14 skipped by rule (7 misfiled Obadiah
-    # copies, 1 superseded Nahum draft, 6 legacy-format files).
+    # copies, 1 superseded Nahum draft, 6 legacy-format files). Dry parse
+    # of the live tree through the adapter (2026-12-12): 170 documents /
+    # 32,630 passages, 0 quarantined. One .docx — Proverbs in the New Ge'ez
+    # Bible — is a "Strict Open XML" save (w:conformance="strict"), its
+    # wordprocessingml under the ISO namespace
+    # http://purl.oclc.org/ooxml/wordprocessingml/main; the reader picks
+    # the document root's namespace (strict or transitional), so it reads
+    # like the rest (1,986 passages, the printed edition's paragraphs). The
+    # first sync, before that, read it as empty and quarantined it.
     #
     # == Documents and passages
     #
@@ -197,6 +205,9 @@ module Nabu
       LEGACY = /\.(?:doc|rtf)\z/i
 
       WORD_NS = { "w" => "http://schemas.openxmlformats.org/wordprocessingml/2006/main" }.freeze
+      # Word's "Strict Open XML" save names the same vocabulary under the
+      # ISO strict namespace (the New Ge'ez Bible Proverbs).
+      WORD_STRICT_NS = { "w" => "http://purl.oclc.org/ooxml/wordprocessingml/main" }.freeze
       DOCUMENT_XML = "word/document.xml".b
 
       ETHIOPIC = /\p{Ethiopic}/
@@ -510,14 +521,15 @@ module Nabu
         entry = zip.entries.find { |member| member.name == DOCUMENT_XML } or
           raise ParseError, "#{path}: not a Word document (no word/document.xml)"
         xml = Nokogiri::XML(SourceRead.utf8_member(zip, entry, label: path))
-        xml.xpath("//w:body//w:p", WORD_NS).flat_map { |paragraph| paragraph_lines(paragraph) }
+        names = xml.root&.namespace&.href == WORD_STRICT_NS.fetch("w") ? WORD_STRICT_NS : WORD_NS
+        xml.xpath("//w:body//w:p", names).flat_map { |paragraph| paragraph_lines(paragraph, names) }
       rescue Nabu::ZipReader::Error => e
         raise ParseError, "#{path}: #{e.message}"
       end
 
-      def paragraph_lines(paragraph)
+      def paragraph_lines(paragraph, names)
         lines = [+""]
-        paragraph.xpath(".//w:t|.//w:tab|.//w:br|.//w:cr", WORD_NS).each do |node|
+        paragraph.xpath(".//w:t|.//w:tab|.//w:br|.//w:cr", names).each do |node|
           case node.name
           when "t" then lines.last << node.text
           when "tab" then lines.last << " "
