@@ -1,0 +1,27 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Each fixture is a line-verbatim trim (header kept whole, a few <p> entry
+# blocks kept) of one of the archive's 18 TEI files, so whole: false — a raw
+# GET returns the FULL file and is fetched for URL-liveness only, never
+# byte-compared. Re-apply the README trim after any refresh.
+source: early-irish-glossaries
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: Y.xml
+    url: https://zenodo.org/api/records/8262354/files/Y.xml/content
+    whole: false
+    trim: header + entries Y.1, Y.2, Y.20, YAdd.82, Y.292a, Y.301, YAdd.1301 (1,300 upstream) (378,953 B -> 6,166 B)
+  - path: H1a.xml
+    url: https://zenodo.org/api/records/8262354/files/H1a.xml/content
+    whole: false
+    trim: header + entries H1a.1, H1a.2, H1a.1116 (1,244 upstream) (149,012 B -> 3,895 B)
+  - path: D1.xml
+    url: https://zenodo.org/api/records/8262354/files/D1.xml/content
+    whole: false
+    trim: header + entries D1.1, D1.44, D1.513, D1.641 (646 upstream) (116,910 B -> 4,357 B)
+  - path: OM2.xml
+    url: https://zenodo.org/api/records/8262354/files/OM2.xml/content
+    whole: false
+    trim: header + entries OM2.1, OM2.5-6, OM2.37, OM2.50, OM2.137 (133 upstream) (23,777 B -> 4,599 B)

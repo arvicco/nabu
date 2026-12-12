@@ -531,6 +531,9 @@ module Nabu
           "wurzburg-glosses" => :structured, # the codex, upstream's "about the 8th century"
           #                                    (700–800) on every column; orig_place "Ireland (?)"
           #                                    hedged, Würzburg rides "repository" only
+          "early-irish-glossaries" => :structured, # the glossaries' composition, upstream's
+          #                                          "compiled from the seventh or eighth century
+          #                                          onwards" (600–, class composition)
           "statutes-realm" => :structured, # P160-7: the act title's reign + session label
           #                                  (Old Style legal year → [Y, Y+1]) met with vol. 7's
           #                                  Rot. Parl. regnal citation (StatutesRealmDating)

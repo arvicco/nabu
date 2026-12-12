@@ -2390,6 +2390,9 @@ sources:
   wurzburg-glosses:
     source_kind: scholarly/commentary   # the glosses ARE a running commentary on the Pauline
     #                                     epistles (the stgall-priscian fold on the same desk)
+  early-irish-glossaries:
+    source_kind: lexical/glossary   # Sanas Cormaic, O'Mulconry, Dúil Dromma Cetta, Loman,
+    #                                 Irsan: medieval headword-and-explanation glossaries
   archiv-slav-phil:
     source_kind: scholarly   # Jagić's Archiv für slavische Philologie volumes
   analecta-hymnica:

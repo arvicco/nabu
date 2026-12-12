@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml [
+<!ENTITY aolig "AO-LIG">
+<!ENTITY aoligacute "ÁO-LIG">
+]>
+<?oxygen RNGSchema="eigp.rng" type="xml"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>O'Mulconry's Glossary, version OM2</title>
+            <respStmt>
+               <resp>Early Irish Glossaries Project</resp>
+               <name>Paul Russell</name>
+               <name>Sharon Arbuthnot</name>
+               <name>Pádraic Moran</name>
+            </respStmt>
+            <funder>Arts and Humanities Research Council</funder>
+         </titleStmt>
+         <editionStmt>
+            <edition>Electronic edition prepared by the Early Irish Glossaries Project</edition>
+            <respStmt>
+               <resp>First draft</resp>
+               <name>Pádraic Moran</name>
+            </respStmt>
+            <respStmt>
+               <resp>Revised after collation against manuscript images and original: 25 Apr 2017</resp>
+               <name>Pádraic Moran</name>
+            </respStmt>
+         </editionStmt>
+         <publicationStmt>
+            <publisher><ref target="http://www.asnc.cam.ac.uk/irishglossaries/">Early Irish Glossaries Project</ref></publisher>
+            <pubPlace>Cambridge</pubPlace>
+            <address>
+               <addrLine>Department of Anglo-Saxon, Norse and Celtic</addrLine>
+               <addrLine>University of Cambridge</addrLine>
+               <addrLine>9 West Road</addrLine>
+               <addrLine>Cambridge CB3 9DP</addrLine>
+               <addrLine>England</addrLine>
+            </address>
+            <date>July 2009</date>
+         </publicationStmt>
+         <sourceDesc>
+            <msDesc>
+               <msIdentifier>
+                  <settlement>Dublin</settlement>
+                  <repository>Trinity College</repository>
+                  <idno>1317 (H.2.15b)</idno>
+               </msIdentifier>
+            </msDesc>
+            <bibl>W. Stokes (ed.), ‘O’Mulconry’s Glossary’, Archiv für celtische Lexicographie, 1 (1900), pp. 232–324 </bibl>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <projectDesc><p>Encoded for the Early Irish Glossaries Project. </p></projectDesc>
+         <editorialDecl><p>For detail of editorial practices, see document ‘Transcription Notes’ available on the <ref target="http://www.asnc.cam.ac.uk/irishglossaries/">project website</ref>.</p></editorialDecl>
+         <refsDecl><p>References number are keyed to entries in a MySQL database running on the project website, which is used to generate concordance tables.</p></refsDecl>
+      </encodingDesc>
+      <profileDesc>
+         <langUsage>
+            <language ident="gle">Irish (mostly Old and Middle)</language>
+            <language ident="lat">Latin (often medieval orthography, sometimes corrupt)</language>
+            <language ident="grc">Ancient Greek (Latin script, sometimes corrupt)</language>
+            <language ident="heb">Hebrew (Latin script, often corrupt)</language>
+            <language ident="cym">Welsh (or possibly other Brittonic)</language>
+            <language ident="non">Old Norse</language>
+            <language ident="eng">Old English</language>
+            <language ident="qpi">Pictish</language>
+         </langUsage>
+      </profileDesc>
+   </teiHeader>
+   <text>
+      <body>
+         
+<div xml:id="OM2">
+<p xml:id="OM2.1">
+<w type="hw" lemma="danae">Dana</w> <w>ebraice</w> <w>iudium</w> <w>ar</w> <w>forbair</w> <w>comlonn</w> <w>go</w> <w>ruga</w> <w>dia</w> <w>breth</w> <w>fair</w>.
+</p>
+<p xml:id="OM2.5-6">
+<w type="hw" lemma="díbech">Dibeach</w> <w>grece</w> <w>aisiodhach</w> <w>sainte</w>. <w>Diba</w> .i. <w>sitis</w>. <w>no</w> <w>ní</w> <w>bech</w> <w>quia</w> <w>apes</w> <w>in</w> commun<del>e</del>i <w>viunt</w>.
+</p>
+<p xml:id="OM2.37">
+<w type="hw" lemma="Érainn">Erainn</w> .i. <w>fir</w> <w>Er<ex>ainn</ex></w> .i. <w>dairind</w> .i. <w>fine</w> <w>daire</w> <w>doimthigh</w> <w>maic</w> <w>luigaid</w> <w>maic</w> <w>iotha</w> <w>na</w> <w>tuata</w> <w>erainn</w> <w>sin</w>. <w>ba</w> <w>diobh</w> <w>battar</w> <w>riogha</w> <cb n="p. 41b"/> <w>riogha</w> <w>muman</w> <w>re</w> <w>n-eog<ex>an</ex><ex>acht</ex></w>.
+</p>
+<p xml:id="OM2.50">
+<w type="hw" lemma="fáebar">F&aolig;bhar</w> a <w>fabro</w> .i. <w>on</w> <w>gabainn</w>.
+</p>
+<p xml:id="OM2.137">
+<w type="hw" lemma="gafann">Gaffa</w>
+</p>
+</div>
+      
+      </body>   
+   </text>
+</TEI>
