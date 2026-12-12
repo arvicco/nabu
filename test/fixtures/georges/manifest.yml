@@ -1,0 +1,24 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: georges
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: georges_teil1.json
+    url: https://raw.githubusercontent.com/Poliorcetes/Georges-Lateinisch-Deutsch/main/georges_teil1.json
+    whole: false
+    trim: >-
+      the 5 elements at array positions 0, 1, 1780, 2693, 8994 of 13,707
+      (georges_000001, georges_000002, georges_001785, georges_002702,
+      georges_008993), byte-verbatim inside the real envelope head and trailer
+  - path: georges_teil4.json
+    url: https://raw.githubusercontent.com/Poliorcetes/Georges-Lateinisch-Deutsch/main/georges_teil4.json
+    whole: false
+    trim: >-
+      the 2 elements at array positions 2746 and 13166 of 13,710
+      (georges_043866, georges_054289), byte-verbatim inside the real
+      envelope head and trailer
+  - path: index.html
+    url: https://raw.githubusercontent.com/Poliorcetes/Georges-Lateinisch-Deutsch/main/index.html
+    whole: true
+    trim: none (the rejected grain's specimen, kept whole)
