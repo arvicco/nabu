@@ -62,6 +62,54 @@ class BackupTest < Minitest::Test
     refute_path_exists File.join(@target, "canonical"), "the refusal is up front, before any rsync"
   end
 
+  # The semantic vectors are time-heavy instance data under local/ — the
+  # local/ section carries them, sidecars included, with no section of
+  # their own.
+  def test_the_vectors_ride_inside_the_local_section
+    write_local_file("vectors.sqlite3", "SQLite format 3\0vectors")
+    write_local_file("vectors.sqlite3-wal", "frames")
+
+    result = backup(allow_unmounted: true).run
+
+    assert_predicate result, :ok?
+    assert_equal "SQLite format 3\0vectors", File.read(File.join(@target, "local", "vectors.sqlite3"))
+    assert_path_exists File.join(@target, "local", "vectors.sqlite3-wal")
+    assert_equal %w[canonical config local docs], result.sections.map(&:name)
+  end
+
+  # A box still holding the old db/vectors.sqlite3: the backup moves it
+  # home first (the store's first use), so the local/ section carries it.
+  def test_an_old_layout_vectors_store_is_moved_home_and_backed_up
+    write_db_file("vectors.sqlite3", "SQLite format 3\0vectors")
+    Nabu::VectorsHome.holders = ->(_paths) { [] }
+
+    result = nil
+    _, err = capture_io { result = backup(allow_unmounted: true).run }
+
+    assert_predicate result, :ok?
+    assert_match(/moved the semantic vectors store/, err)
+    assert_path_exists File.join(@target, "local", "vectors.sqlite3")
+    refute_path_exists File.join(@target, "db")
+  ensure
+    Nabu::VectorsHome.holders = nil
+  end
+
+  # While a process holds the old file it cannot move — and nothing under
+  # db/ ships: the backup refuses rather than silently miss the vectors.
+  def test_a_held_old_layout_vectors_store_refuses_the_backup
+    write_db_file("vectors.sqlite3", "SQLite format 3\0vectors")
+    Nabu::VectorsHome.holders = ->(paths) { [[77, "ruby", paths.first]] }
+
+    error = nil
+    capture_io { error = assert_raises(Nabu::Backup::Error) { backup(allow_unmounted: true).run } }
+
+    assert_match(/vectors/, error.message)
+    assert_match(/pid 77|in use/, error.message)
+    refute_path_exists File.join(@target, "canonical"), "the refusal is up front, before any rsync"
+  ensure
+    Nabu::VectorsHome.holders = nil
+  end
+
   # P70 REVERSAL of the P58-1 note, completed 2026-08-16: the lect journal
   # is DERIVED (rebuild re-mints it from config/lect_rulings.yml + rules +
   # infer-dates) — it never rides in a backup at all, present or not.
