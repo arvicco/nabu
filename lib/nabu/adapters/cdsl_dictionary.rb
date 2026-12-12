@@ -12,7 +12,7 @@ module Nabu
     # declares only the facts that differ:
     #
     #   MANIFEST        - the Nabu::SourceManifest (upstream_url = the zip)
-    #   CODE            - Cologne's dictionary code (bhs, pwg, pw, ap90, gra):
+    #   CODE            - Cologne's dictionary code (bhs, pwg, pw, ap90, gra, skd, vcp):
     #                     names the zip (<code>xml.zip), its member
     #                     (xml/<code>.xml) and the plain fixture file
     #   DICTIONARY_SLUG - the shelf slug (= manifest id)

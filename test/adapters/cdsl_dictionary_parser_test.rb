@@ -41,6 +41,17 @@ module Adapters
                   'śas].</old></chg> <div n="TS"><chg type="del" n="85" src="gra"><old>-ā {162,5}.' \
                   "</old></chg></div></body><tail><L>8727</L><pc>1389</pc></tail></H1>"
 
+    # ap90.xml L235: a correction INSIDE an <s>.
+    AP90_CHG_IN_S = '<H1><h><key1>aG</key1><key2>aG</key2></h><body><s><chg type="chg" src="cdsl" ' \
+                    'date="20170131" href="https://github.com/sanskrit-lexicon/CORRECTIONS/issues/335" ' \
+                    'note="missing virama"><old>aGa</old><new>aG</new></chg></s>  = <s>aMG</s> <ab>q. v.</ab> ' \
+                    "-(10 <ab>U.</ab>) To wrong, sin.</body><tail><L>235</L><pc>0016-a</pc></tail></H1>"
+
+    def test_a_correction_inside_sanskrit_transcodes_its_new_text
+      entry = parse(AP90_CHG_IN_S).first
+      assert_equal "agh = aṃgh q. v. -(10 U.) To wrong, sin.", entry.body
+    end
+
     # The siglum must match whole: the Prātiśākhya is not the Saṃhitā.
     def test_a_mapped_siglum_matches_whole
       row = parse(PW_PRATISAKHYA, citation_works: { "ṚV." => RV }).first.citations.first

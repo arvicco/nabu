@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE vcp SYSTEM "vcp.dtd">
+<!-- Copyright Universitat Koln 2013 -->
+<vcp>
+<H1><h><key1>a</key1><key2>a</key2></h><body><s>a  pu0 avati rakzati atati sAtatyena tizWatIti vA ava</s>—<s>ata</s>— <lb/><s>vA qa . vizRO </s>“<s>akAro vizRuruddizwa ukArastu maheSvaraH .</s> <lb/><s>makArastu smftobrahmA praRavastu trayAtmaka</s>”<s> iti . asya</s> <lb/><s>(vizRoH) apatyam ata iY iH (kAmaH) asya (vizRoH)</s> <lb/><s>patnI NIp I (lakzmIH) .</s></body><tail><L>1</L><pc>0035,a</pc></tail></H1>
+<H1><h><key1>agrediDizu</key1><key2>agrediDizu</key2></h><body><s><chg type="chg" src="cdsl" date="20170901" user="SergeA" href="https://github.com/sanskrit-lexicon/alternateheadwords/issues/23" note="*+"><old>agredizizu</old><new>agrediDizu</new></chg>(zU)  pu0 diDiM DEryyaM syati nirasyati, so</s>—<s>kU</s> <lb/><s>zatvam diDizUH dvirUQA punarBUyozit agre gaRanIyA diDi-</s> <lb/><s>zUryasya aluk sa0 kabaBAvaH pf0 vA hrasvaH . punarBUvivAhakA-</s> <lb/><s>riRi . prAganUQajyezWaBaginyAH prAgUQakanizWaBaginyAM strI .</s> <lb/>“<s>jyezWAyAM yadyanUQAyAM kanyAyAmuhyate'nujA . sA cAgre-</s> <lb/><s>diDizUrjYeyA pUrvvA tu diDizUH smfteti, manuH etatpakze</s> <lb/><s>ca agre jyezWAvivAhAt pUrvvaM diDizUH jyezWAvivAhakAlA</s> <lb/><s>sahanarUpaDEryyalopakAriRIti vigrahaH . dIrGAnta evAyam .</s></body><tail><L>427</L><pc>0067,b</pc></tail></H1>
+<H1><h><key1>ahvala</key1><key2>ahvala</key2></h><body><s>ahvala  tri0 na hvalati calati hvala</s>—<s>ac na0 ta0 1 BallAtake .</s> <lb/><s>2 vihvalaBinne tri0 .</s> <div n="P"><s>iti SrItArAnATatarkavAcaspatiBawwAcAryyasaNkalite</s> <lb/><s>vAcaspatye vfhadaBiDAne akArAdikaSabdasamUhaH samAptaH .</s></div></body><tail><L>6211</L><pc>0587,a</pc></tail></H1>
+</vcp>

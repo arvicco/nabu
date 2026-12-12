@@ -20,7 +20,7 @@ module Nabu
     # The PWG vocabulary (<s>, <is>, <ls> with @n on 11,272, <div n="…">,
     # <lex>, <chg>); PW cites far less than PWG (109,634 <ls>) and its
     # commonest sigla are catalogue and anthology references (Chr., OPP.
-    # CAT., Spr.). Citations resolved: ṚV. only, as in PWG (1,100 of 1,812
+    # CAT., Spr.). Citations resolved: ṚV. only, as in PWG (1,100 of 1,713
     # ṚV. citations parse to a verse; many PW ṚV. references
     # name a hymn only, "ṚV. 10,116", and stay at document grain).
     #

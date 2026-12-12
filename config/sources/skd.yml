@@ -1,0 +1,15 @@
+skd:   # 02-sources row 509
+  adapter: Nabu::Adapters::Skd
+  adopted: "2026-12-12"
+  axes: [indic]
+  wired: false   # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 42,531 san entries, 0 errored,
+                 # no citation rows (SKD carries no <ls>); eyeball `nabu define akāraṇa`.
+  # Rādhākāntadeva, Śabdakalpadruma (Calcutta, 1822–1858; the Vasu edition
+  # of 1886) — Cologne CDSL code SKD, zip skdxml.zip (9.4 MB). Licence
+  # (skdheader.xml): "Copyright © 2014 The Sanskrit Library and Thomas
+  # Malten … Creative Commons Attribution Non-Commercial Share Alike
+  # license" — CC BY-NC-SA 3.0, class nc (the mw class); the print is public
+  # domain. Sanskrit headwords and Sanskrit explanations (IAST, from SLP1).
+  # Family cdsl-xml.
+  sync_policy: manual

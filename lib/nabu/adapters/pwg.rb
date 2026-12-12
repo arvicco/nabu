@@ -27,7 +27,7 @@ module Nabu
     #
     # Citations resolved: ṚV. only — "ṚV. 5,86,5" → the held GRETIL
     # Ṛgveda (Aufrecht) at verse grain (MwSigla's RV. work: the maṇḍala.
-    # sūkta.verse numbering is edition-independent). 52,282 of the 58,131
+    # sūkta.verse numbering is edition-independent). 52,280 of the 56,138
     # ṚV. citations (@n restorations included) parse to a verse, the rest
     # name a hymn or a range and stay at document grain; "ṚV. PRĀTIŚ." (the
     # Prātiśākhya) never matches. Every other siglum is the honest-miss

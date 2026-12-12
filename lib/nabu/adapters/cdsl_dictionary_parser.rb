@@ -74,12 +74,16 @@ module Nabu
       # +locus_spans+: BHS prints the locus after the siglum in a
       # <span class='ls'> sibling — joined onto the <ls> label.
       # +rv_links+: mint Grassmann's {hymn,verse} links as ṚV citations.
-      def initialize(language:, citation_works: {}, locus_spans: false, rv_links: false)
+      # +glosses+: false for the Sanskrit–Sanskrit dictionaries (SKD, VCP),
+      # whose opening clause is as often etymology, gender or a lexicon
+      # quotation as a meaning — no gloss is guessed, the body carries all.
+      def initialize(language:, citation_works: {}, locus_spans: false, rv_links: false, glosses: true)
         super()
         @language = language
         @citation_works = citation_works
         @locus_spans = locus_spans
         @rv_links = rv_links
+        @glosses = glosses
       end
 
       # Parse +lines+ (any Enumerable of record lines) → DictionaryEntry
@@ -125,7 +129,7 @@ module Nabu
           entry_id: record[:l], key_raw: record[:key2].empty? ? record[:key1] : record[:key2],
           language: @language, headword: headword,
           headword_folded: Nabu::Normalize.search_form(headword, language: @language),
-          gloss: body && gloss(body),
+          gloss: @glosses && body ? gloss(body) : nil,
           body: Nabu::Normalize.nfc(body ? render(body) : ""),
           citations: body ? citations(body) : [],
           annotations: annotations(record)
@@ -147,6 +151,23 @@ module Nabu
       # A <div> is a sense break; unlike MW's empty <div/> breaks, PWG, PW
       # and Grassmann WRAP their divisions, so the content is walked after
       # the break.
+      # A correction can sit INSIDE an <s> (PW 31, AP90 194, SKD 114, VCP
+      # 88 times): its <new> is SLP1 like the rest and transcodes with it.
+      # (MW's own <s> render reads direct text only and is left as it is.)
+      def sanskrit(node)
+        out = +""
+        node.children.each do |child|
+          if child.text?
+            out << Nabu::Slp1.to_iast(child.text)
+          elsif child.element? && child.name == "srs"
+            out << "̂"
+          elsif child.element? && child.name != "old"
+            out << sanskrit(child)
+          end
+        end
+        out.unicode_normalize(:nfc)
+      end
+
       def walk_element(child, buffer)
         return if child.name == "old"
         return super unless child.name == "div"

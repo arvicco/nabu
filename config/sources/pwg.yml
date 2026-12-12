@@ -4,7 +4,7 @@ pwg:   # 02-sources row 505
   axes: [indic]
   wired: false   # flip after the first real sync is verified
                  # EXPECT 1 dictionary doc → 123,366 san entries, 0 errored,
-                 # 801,794 citation rows (52,282 ṚV. at verse grain);
+                 # 801,794 citation rows (52,280 ṚV. at verse grain);
                  # eyeball `nabu define ajma`.
   # Böhtlingk and Roth, Sanskrit-Wörterbuch (St. Petersburg, 1855–1875),
   # the great Petersburg dictionary — Cologne CDSL code PWG, zip pwgxml.zip

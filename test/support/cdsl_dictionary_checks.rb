@@ -4,7 +4,7 @@ require "tmpdir"
 require "fileutils"
 
 # The shared checks for a Cologne CDSL dictionary on the CdslDictionary
-# base (bhsd, pwg, pw, ap90, gra). A dictionary shelf serves entries, not
+# base (bhsd, pwg, pw, ap90, gra, skd, vcp). A dictionary shelf serves entries, not
 # passages, so — the DefinitionsShelfChecks stance — it mirrors
 # AdapterConformance for the dictionary shape: manifest validity and
 # license class, one discover ref under one stable id for both the plain
