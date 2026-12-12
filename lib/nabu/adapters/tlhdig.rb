@@ -7,29 +7,43 @@ require_relative "aoxml_parser"
 module Nabu
   module Adapters
     # TLHdig — Thesaurus Linguarum Hethaeorum digitalis (P31-1): the
-    # Hittite corpus. Beta Version 0.3 as ONE frozen Zenodo deposit
-    # (record 20328284, published 2026-05-21; TLHbasisONLINE25_1_ZENODO_
-    # Beta_03.zip, 74,449,198 bytes, Zenodo md5 f9acbc8db3111cc7dd88d82f
-    # 7819a912 verified byte-for-byte at fixture time, sha256-pinned
-    # below) — 23,937 per-manuscript AOxml files in 826 "CTH n_XML_
-    # <project>" folders (663 distinct CTH numbers; the site claims >98%
-    # of published Hittite fragments). A thin composition of the
+    # Hittite corpus. Beta Version 0.4 as ONE frozen Zenodo deposit
+    # (record 24373727, published 2026-11-19; TLHbasisONLINE25_1_ZENODO_
+    # Beta_04.zip, 78,999,594 bytes, Zenodo md5 a31a1ac9808ac77432466a910
+    # ed85969 verified byte-for-byte at the re-pin, sha256-pinned below).
+    # Beta 0.3 (record 20328284, 74,449,198 bytes) is deprecated upstream:
+    # 0.4 "contains only a few more texts" and corrects XML errors
+    # systematically (record description). A thin composition of the
     # AoxmlParser family; the adapter owns identity (the CTH folder
     # layout), the fetch pin, and the quarantine-honesty stance.
+    #
+    # == Reconciliation (Beta 0.4, re-pin census 2026-12-12)
+    #
+    # The record says "24,318 individual XML files"; the corpus directory
+    # holds 24,131 *.xml + 182 *.css + 4 *.odt + 1 *.ods = 24,318 (the
+    # record counts every non-.DS_Store file but the one extensionless
+    # AOxml), in 808 CTH folders. Of the 24,131 refs: 219 line-less stubs
+    # skip by rule at parse, 32 quarantine (18 render every line empty,
+    # 14 are not well-formed XML), 23,880 documents / 411,875 passages
+    # load; the KUB 31.116 older twin is the one discovery skip by rule.
+    # Beta 0.3 read 23,486 documents / 402,195 passages with 230
+    # quarantined: the ~450 damaged files of 0.3 shrink to 251.
     #
     # == Identity: the folder layout IS the catalog
     #
     #   urn:nabu:tlhdig:<cth>:<project>:<manuscript>
     #   626 : hfr : kbo.52.195+   ← "CTH 626_XML_HFR/KBo 52.195+.xml"
     #
-    # CTH numbers repeat across TWO sub-project folders (163 numbers)
-    # and the same publication siglum recurs under different CTH numbers
-    # (132 basenames — provenance-distinct filings, never deduped), so
-    # all three segments carry identity. The one upstream twin — CTH
-    # 999_XML_TLH holds byte-identical KUB 46.39+.xml in two project
-    # bins — is skipped by rule after the first (path-sorted) copy,
-    # censused in discovery_skips; a NON-identical collision would be
-    # real damage and raises instead. CTH 670's "CTH 670-NNNN-NNNN"
+    # CTH numbers repeat across TWO sub-project folders (163 numbers in
+    # Beta 0.3) and the same publication siglum recurs under different CTH
+    # numbers (132 basenames — provenance-distinct filings, never
+    # deduped), so all three segments carry identity. Beta 0.3's one
+    # upstream twin — CTH 999_XML_TLH holding byte-identical KUB 46.39+.xml
+    # in two project bins — was skipped by rule after the first
+    # (path-sorted) copy; Beta 0.4 files the copies under CTH 999_XML_TLH
+    # and CTH 999_XML_BESRIT, two identities. The rule stays: a
+    # byte-identical urn twin is censused in discovery_skips, a
+    # NON-identical collision is real damage and raises. CTH 670's "CTH 670-NNNN-NNNN"
     # range subfolders are pagination, not identity.
     #
     # == The silver stance (the lemma-tier verdict, censused)
@@ -46,9 +60,10 @@ module Nabu
     #
     # == Quarantine honesty (Beta reality)
     #
-    # 224 files are not well-formed XML and 226 more carry no
-    # transliteration lines (the deposit's own description: "XML errors
-    # and inconsistencies" are work in progress). The malformed ones and
+    # Beta 0.3: 224 files were not well-formed XML and 226 more carried no
+    # transliteration lines (Beta 0.4: 14 not well-formed, 18 rendering
+    # empty, 219 stubs; the deposit's own description: "XML errors and
+    # inconsistencies" are work in progress). The malformed ones and
     # the line-bearing-but-empty ones quarantine as ParseError at sync,
     # loud and censused, never patched. The quarantine review 2026-11-13
     # read the reasons: 220 of the 226 are line-less STUBS (witness block
@@ -65,15 +80,21 @@ module Nabu
     # carries a __MACOSX sibling next to the corpus directory — kept in
     # canonical (the artifact stays whole); discover simply never scans
     # it. License: the Zenodo record's license field is cc-by-4.0 →
-    # attribution, with the prescribed citation verbatim in the
-    # manifest. Registry enabled: false, sync_policy manual.
+    # attribution; the 0.4 record prescribes no citation, so the manifest
+    # carries the 0.3 form with the 0.4 version, date and DOI. Registry
+    # sync_policy manual.
+    #
+    # A re-pin renames the corpus directory (…_Beta_03 → …_Beta_04), so
+    # every held path is doomed and the >20% withdrawal breaker trips by
+    # construction: the re-pin sync runs with --force. The old tree goes
+    # to the attic (ZipFetch), never deleted.
     class Tlhdig < Nabu::Adapter
-      ZIP_URL = "https://zenodo.org/records/20328284/files/TLHbasisONLINE25_1_ZENODO_Beta_03.zip"
+      ZIP_URL = "https://zenodo.org/records/24373727/files/TLHbasisONLINE25_1_ZENODO_Beta_04.zip"
 
-      # sha256 of the 74,449,198-byte zip, computed from the 2026-07-19
-      # census download whose md5 (f9acbc8db3111cc7dd88d82f7819a912)
+      # sha256 of the 78,999,594-byte zip, computed from the 2026-12-12
+      # re-pin download whose md5 (a31a1ac9808ac77432466a910ed85969)
       # matched the Zenodo record's published checksum exactly.
-      ZIP_SHA256 = "c845a23223bb9461eeb215f5ede0e223c8871473873c6123eadaeb72114fcd36"
+      ZIP_SHA256 = "3ec8ca10fde9d73106310f346b1790bf11ce538bcf855721cd75fa92b2d0f798"
 
       # The corpus directory inside the zip (its __MACOSX sibling and
       # .DS_Store stragglers stay in canonical, unscanned).
@@ -85,12 +106,12 @@ module Nabu
 
       MANIFEST = Nabu::SourceManifest.new(
         id: "tlhdig",
-        name: "TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.3, Zenodo 20328284)",
-        license: "CC BY 4.0 (Zenodo record 20328284 license field cc-by-4.0, both Beta versions; " \
-                 "cite verbatim: \"Thesaurus Linguarum Hethaeorum digitalis, hethiter.net/: " \
-                 "TLHdig – Beta Version 0.3 (2025-11-01)\")",
+        name: "TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727)",
+        license: "CC BY 4.0 (Zenodo record 24373727 license field cc-by-4.0, as for every Beta version; " \
+                 "cite: \"Thesaurus Linguarum Hethaeorum digitalis, hethiter.net/: " \
+                 "TLHdig – Beta Version 0.4 (Zenodo, 2026-11-19, doi:10.5281/zenodo.24373727)\")",
         license_class: "attribution",
-        upstream_url: "https://doi.org/10.5281/zenodo.20328284",
+        upstream_url: "https://doi.org/10.5281/zenodo.24373727",
         parser_family: "aoxml"
       )
 
@@ -107,7 +128,7 @@ module Nabu
 
       def self.http_probe_targets
         [Nabu::Adapter::HttpProbeTarget.new(
-          label: "TLHdig-Beta03.zip", zip_url: ZIP_URL, metadata_url: nil,
+          label: "TLHdig-Beta04.zip", zip_url: ZIP_URL, metadata_url: nil,
           state_subdir: "", state_file: Nabu::ZipFetch::STATE_FILE
         )]
       end
@@ -185,7 +206,7 @@ module Nabu
       end
 
       def fetch_notes(fetch)
-        base = fetch.not_modified? ? "not modified (304)" : "Zenodo Beta 0.3 sha pin verified"
+        base = fetch.not_modified? ? "not modified (304)" : "Zenodo Beta 0.4 sha pin verified"
         [base, attic_notes(fetch.atticked)].compact.join("; ")
       end
 
@@ -231,10 +252,11 @@ module Nabu
       end
 
       # P118-R4 (the held-but-dark audit): Beta 0.3 ships ONE manuscript
-      # twice — "KUB 31.116.xml" and an EXTENSIONLESS "KUB 31.116" whose
-      # AOxml header adds the 2025-06-10 re-annotation (the only
-      # extensionless AOxml in the deposit, 2026-10-11 census; the other
-      # extensionless files are CSS/webarchive junk). The *.xml walk never
+      # twice (Beta 0.4 too, both files byte-identical to 0.3's) —
+      # "KUB 31.116.xml" and an EXTENSIONLESS "KUB 31.116" whose AOxml
+      # header adds the 2025-06-10 re-annotation (the only extensionless
+      # AOxml in the deposit, 2026-10-11 census; the other extensionless
+      # files are CSS/webarchive junk). The *.xml walk never
       # saw the later edit. Rule: an extensionless AOxml sibling whose
       # header's latest date is LATER wins; the older twin skips by rule
       # (censused with the duplicates). A tie keeps the .xml.
@@ -282,17 +304,33 @@ module Nabu
 
       # The fixture dir carries CTH folders at its root; a real sync
       # unpacks the corpus directory beside __MACOSX, so the root is the
-      # single TLHbasis* entry. No CTH folders anywhere = pre-fetch.
+      # TLHbasis* entry that holds manuscripts. A re-pin renames that
+      # directory (…_Beta_03 → …_Beta_04): ZipFetch atticks the old files
+      # but leaves their empty folder skeleton behind, so an emptied
+      # TLHbasis* directory is passed over (it sorts first and would
+      # otherwise read as a corpus of nothing). Two directories that both
+      # hold manuscripts are an ambiguous tree — raised, never guessed.
+      # No CTH folders anywhere = pre-fetch.
       def corpus_root(workdir)
         return workdir unless Dir.glob(File.join(workdir, "CTH *")).empty?
 
-        Dir.children(workdir)
-           .sort
-           .grep(CORPUS_DIR_PATTERN)
-           .map { |name| File.join(workdir, name) }
-           .find { |path| File.directory?(path) }
+        roots = Dir.children(workdir)
+                   .sort
+                   .grep(CORPUS_DIR_PATTERN)
+                   .map { |name| File.join(workdir, name) }
+                   .select { |path| File.directory?(path) && holds_manuscripts?(path) }
+        if roots.size > 1
+          raise ParseError, "#{workdir}: #{roots.map { |path| File.basename(path) }.join(', ')} " \
+                            "all hold manuscripts — one corpus directory expected"
+        end
+
+        roots.first
       rescue Errno::ENOENT
         nil
+      end
+
+      def holds_manuscripts?(path)
+        Dir.glob(File.join(path, "CTH *", "**", "*")).any? { |entry| File.file?(entry) }
       end
     end
   end

@@ -13,11 +13,12 @@ tlhdig:
                    # throughout — then flip).
   # TLHdig — Thesaurus Linguarum Hethaeorum digitalis (hethiter.net/TLHdig,
   # Hethitologie-Portal Mainz): the Hittite corpus — >98% of published
-  # fragments in transliteration. Beta 0.3 as ONE frozen Zenodo deposit
-  # (record 20328284, 2026-05-21; 74,449,198 bytes, Zenodo md5
-  # f9acbc8db3111cc7dd88d82f7819a912 verified byte-for-byte, sha256-pinned
-  # in the adapter) — 23,937 AOxml manuscripts in 826 CTH folders (663
-  # CTH numbers; folder suffix = contributing HPM sub-project → facets).
+  # fragments in transliteration. Beta 0.4 as ONE frozen Zenodo deposit
+  # (record 24373727, 2026-11-19; 78,999,594 bytes, Zenodo md5
+  # a31a1ac9808ac77432466a910ed85969 verified byte-for-byte, sha256-pinned
+  # in the adapter) — 24,131 AOxml manuscripts in 808 CTH folders (Beta 0.3,
+  # record 20328284, deprecated upstream: 23,937 in 826, 663 CTH
+  # numbers); folder suffix = contributing HPM sub-project → facets.
   # THE mrp HYPOTHESIS LAYER RIDES VERBATIM; it is upstream's own
   # candidate machinery (annot editor="auto"; 27.4% of analyzed words
   # multi-candidate unresolved), so lemma_tier: silver — only the
@@ -31,11 +32,14 @@ tlhdig:
   # TLHdig lemma keys → 205 = 67.0% join (215 = 70.3% vs all candidates).
   # LICENSE: Zenodo license field cc-by-4.0 (both Beta versions) →
   # attribution; the prescribed citation rides the manifest verbatim.
-  # QUARANTINE HONESTY: ~450 damaged files (not well-formed XML +
-  # line-less stubs) quarantine loudly at sync — Beta reality, censused,
-  # never patched. The versioned DOI is immutable: a pin mismatch is
+  # QUARANTINE HONESTY: damaged files quarantine loudly at sync — Beta
+  # reality, censused, never patched (Beta 0.3: 230 quarantined; Beta 0.4
+  # dry parse: 32, plus 219 line-less stubs skipped by rule). The versioned DOI is immutable: a pin mismatch is
   # corruption, never an update; new Beta versions mint NEW Zenodo
-  # records (an owner-verified re-pin, journaled — Beta 0.2 stays the
-  # deprecated predecessor record).
+  # records (an owner-verified re-pin, journaled — Beta 0.2 and 0.3 stay
+  # deprecated predecessor records). RE-PIN SYNC (0.3 → 0.4):
+  # bin/nabu sync tlhdig --force — the corpus directory is renamed, so the
+  # withdrawal breaker trips by construction; the old tree is atticked.
+  # Expect 23,880 documents / 411,875 passages, 32 quarantined.
   sync_policy: manual
   lemma_tier: silver

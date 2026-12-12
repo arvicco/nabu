@@ -10,12 +10,30 @@ the Zenodo record's own published checksum at download — and
 **sha256 `c845a23223bb9461eeb215f5ede0e223c8871473873c6123eadaeb72114fcd36`**
 (the adapter's `ZIP_SHA256` pin, computed from that verified download).
 
+## The Beta 0.4 re-pin (2026-12-12)
+
+The adapter now pins Beta Version 0.4:
+https://zenodo.org/records/24373727/files/TLHbasisONLINE25_1_ZENODO_Beta_04.zip
+(record https://zenodo.org/records/24373727, DOI 10.5281/zenodo.24373727,
+published 2026-11-19; 78,999,594 bytes, **md5
+`a31a1ac9808ac77432466a910ed85969`** verified against the record, **sha256
+`3ec8ca10fde9d73106310f346b1790bf11ce538bcf855721cd75fa92b2d0f798`**). Beta
+0.3 is deprecated upstream. Checked 2026-12-12 with `cmp`: every fixture file
+below except `quarantine/KUB 10.7.xml` is byte-identical at the same path in
+the 0.4 corpus directory `TLHbasisONLINE25_1_ZENODO_Beta_04/`; KUB 10.7 is no
+longer shipped at `CTH 612_XML_TLH/` (0.4 corrected XML errors
+systematically), so that exemplar stays a Beta 0.3 specimen of the
+not-well-formed shape, which 0.4 still carries in 14 files. The CTH 999 twin
+noted below is gone in 0.4: the two KUB 46.39+ copies sit in
+`CTH 999_XML_TLH/` and `CTH 999_XML_BESRIT/`, two identities.
+
 ## License
 
-Zenodo record license field, both Beta versions: **`cc-by-4.0`** →
-class `attribution`. Prescribed citation (verbatim, carried in the
-manifest): "Thesaurus Linguarum Hethaeorum digitalis, hethiter.net/:
-TLHdig – Beta Version 0.3 (2025-11-01)".
+Zenodo record license field, every Beta version: **`cc-by-4.0`** →
+class `attribution`. Prescribed citation for Beta 0.3 (verbatim):
+"Thesaurus Linguarum Hethaeorum digitalis, hethiter.net/: TLHdig – Beta
+Version 0.3 (2025-11-01)". The 0.4 record prescribes none; the manifest
+carries the same form with the 0.4 version, Zenodo date and DOI.
 
 ## Recipe
 
