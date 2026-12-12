@@ -24,6 +24,10 @@ typikon-bible:   # P153, 02-sources row 330
                  # Eyeball nabu show urn:nabu:typikon-bible:ro-1688:bytie:1.1 and
                  # :ioilya:4.6 (canon_ref ioilya.3.6), 5 random verses, probe
                  # nabu search with a 1688 string (Дм҃нзе́ꙋ), then flip.
+  # RE-PIN 2026-12-12 to dump 2026-10-31 (www.typikon.info — the bare host
+  # now 301s): bin/nabu sync typikon-bible. The admitted verse files are
+  # byte-identical (manifest sha256); bible-editions + bible-books and the
+  # manifest change. EXPECT 229 docs / 105,698 passages, 0 changed.
   sync_policy: manual
   # The Bible layer of the typikon.info "Уставные чтения" dump (Zenodo
   # 10.5281/zenodo.22883965), EDITION-GATED: admitted is ro-1688, the 1688
