@@ -1,6 +1,7 @@
 wiktionary-dum:   # P154, 02-sources row 354
   adapter: Nabu::Adapters::WiktionaryDum
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [germanic]
   wired: true   # first sync verified 2026-11-03: 2,342 entries
   # The kaikki Middle Dutch extraction (2,342 records / "2031 distinct

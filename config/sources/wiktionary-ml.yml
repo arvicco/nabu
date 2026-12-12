@@ -1,6 +1,7 @@
 wiktionary-ml:   # 02-sources row 285
   adapter: Nabu::Adapters::WiktionaryMl
   adopted: "2026-10-21"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
   wired: true    # first sync verified 2026-10-21: 11,505 entries (the lane census exactly)
                  # eyeball nabu define പുസ്തകം ("book", ← Sanskrit पुस्तक), then flip.

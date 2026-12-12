@@ -39,6 +39,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-OldAnatolianTurkish.jsonl"
+      LANG_CODE = "trk-oat"
       DICTIONARY_SLUG = "wiktionary-trk-oat"
       LANGUAGE = "trk-oat"
       TITLE = "Wiktionary — Old Anatolian Turkish (kaikki.org extract)"

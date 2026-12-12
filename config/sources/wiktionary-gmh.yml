@@ -1,6 +1,7 @@
 wiktionary-gmh:   # P154, 02-sources row 355
   adapter: Nabu::Adapters::WiktionaryGmh
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [germanic]
   wired: true   # first sync verified 2026-11-03: 2,142 entries
   # The kaikki Middle High German extraction (2,142 records / "1958 distinct

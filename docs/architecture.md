@@ -1225,6 +1225,28 @@ the seed data for a future reconstruction/etymology shelf (see the
 improvements register). Citations start empty (Wiktionary quotations are
 unanchored — the B-T precedent).
 
+**The wiktionary family's fetch route: one shared download, split by
+language.** kaikki labels the per-language JSONL files the family first
+read "DEPRECATED, will be removed in the near future" and points to its
+raw extraction (one JSONL of every language, ~3 GB gzipped, ~27 GB
+plain, refreshed about weekly), to be filtered by `lang_code`. The
+`wiktextract` row (`kind: module`, zero catalog rows) downloads that file
+resumably (a `.part` file and Range/If-Range against the ETag) and cuts
+`canonical/wiktextract/split/<lang_code>.jsonl` for every code the
+family reads in ONE streaming pass (gzip decoded on the fly, a regex
+prefilter, the top-level `lang_code` decides; lines byte-verbatim in dump
+order; byte progress on the compressed stream). Every `wiktionary-*` row
+`requires: [wiktextract]`; its fetch makes no request: it hard-links its
+language's split into its own canonical dir under the file name it always
+read (a copy across file systems) and writes a pin beside it (the dump's
+url and Last-Modified for the remote probe, the file's sha256). A code the
+split lacks is cut on demand; a new dump re-cuts every code in one pass;
+one pass at a time (an flock). The split carries the same records in the
+same order as the per-language files (ranged samples, 2026-12-12), so the
+positional collision suffixes — and with them every entry URN — survive
+the switch; only the post-processing's regrouped relation lists differ,
+which surface as ordinary revisions.
+
 **Entry↔entry cross-references (P123-1, migration 039).** Citations point
 OUT of the shelf at corpus passages; `dictionary_crossrefs` holds the
 pointers an entry makes to ANOTHER headword of the SAME dictionary — only

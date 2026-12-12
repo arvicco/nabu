@@ -37,6 +37,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-SerboCroatian.jsonl"
+      LANG_CODE = "sh"
       DICTIONARY_SLUG = "wiktionary-sh"
       LANGUAGE = "srp"
       TITLE = "Wiktionary — Serbo-Croatian (kaikki.org extract)"

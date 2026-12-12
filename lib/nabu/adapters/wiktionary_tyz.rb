@@ -17,7 +17,7 @@ module Nabu
     #
     # The local FILENAME is ASCII ("Tay") while upstream's artifact name is
     # "kaikki.org-dictionary-Tày.jsonl" (percent-encoded in the URL):
-    # FileFetch takes the two separately, and an ASCII name keeps the
+    # the fetch places the split under the local name, and an ASCII name keeps the
     # canonical tree clear of filesystem normalization drift (APFS
     # preserves NFC/NFD bytes, discover's glob would have to match them).
     #
@@ -43,6 +43,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Tay.jsonl"
+      LANG_CODE = "tyz"
       DICTIONARY_SLUG = "wiktionary-tyz"
       LANGUAGE = "tyz"
       TITLE = "Wiktionary — Tày (kaikki.org extract)"

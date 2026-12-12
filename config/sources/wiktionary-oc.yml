@@ -1,6 +1,7 @@
 wiktionary-oc:   # P154, 02-sources row 366
   adapter: Nabu::Adapters::WiktionaryOc
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [romance]
   wired: true   # first sync verified 2026-11-03: 7,521 entries
   # The kaikki Occitan extraction (7,521 records / "7175 distinct words",

@@ -1,6 +1,7 @@
 wiktionary-za:   # P156, 02-sources row 374
   adapter: Nabu::Adapters::WiktionaryZa
   adopted: "2026-11-04"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [sinitic]
   wired: true    # first sync verified 2026-11-04: 3,577 entries / 2 stubs skipped — exact.
                  # define gvaq answers with the MC 過 loan etymology.

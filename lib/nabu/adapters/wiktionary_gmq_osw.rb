@@ -33,6 +33,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-OldSwedish.jsonl"
+      LANG_CODE = "gmq-osw"
       DICTIONARY_SLUG = "wiktionary-gmq-osw"
       LANGUAGE = "sv"
       TITLE = "Wiktionary — Old Swedish (kaikki.org extract)"

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "wiktionary_jsonl_parser"
+require_relative "wiktextract_shelf"
 
 module Nabu
   module Adapters
@@ -31,12 +32,11 @@ module Nabu
     # per-language JSONL below (46,091,411 bytes at fixture time, 4,615
     # lines, one JSON object per line).
     #
-    # DEPRECATION CAVEAT: the per-language JSONL is labelled "DEPRECATED,
-    # will be removed in the near future" (wiktextract issue #1178). It is
-    # the artifact the site itself builds on and serves today; if it 404s
-    # (clean FetchError, sync aborts), the durable fallback is filtering the
-    # full enwiktionary extract (~2.6 GB compressed) by lang_code == "cu" —
-    # recorded in docs/02-sources.md.
+    # THE ROUTE: the per-language JSONL is labelled "DEPRECATED, will be
+    # removed in the near future" (wiktextract issue #1178). The fetch
+    # places the lang_code "cu" split of the raw wiktextract dump under the
+    # same file name (WiktextractShelf; the Wiktextract class note) — the
+    # same records in the same order, so entry URNs do not move.
     #
     # == License
     #
@@ -48,15 +48,14 @@ module Nabu
     #
     # == fetch / sync policy
     #
-    # Single-file HTTP via Nabu::FileFetch (the Bosworth-Toller path:
-    # conditional GET on Last-Modified, sha256 pin, attic + mass-deletion
-    # guard). kaikki re-extracts regularly, but re-syncs are an owner call
-    # (each one re-mints revisions across the shelf) → sync_policy: manual,
-    # enabled: false until the owner-fired first real sync. The
-    # remote-health probe HEADs the JSONL (:http_zip strategy); kaikki has
-    # no probe-shaped license endpoint, so the license row honestly reads
-    # unchecked — drift is caught by re-reading the dictionary index page at
-    # any real refetch.
+    # No network of its own: the wiktextract module (requires:) downloads
+    # and splits; this fetch links the split into place with a pin.
+    # kaikki re-extracts regularly, but re-syncs are an owner call (each
+    # one re-mints revisions across the shelf) → sync_policy: manual. The
+    # remote-health probe HEADs the shared dump (:http_zip strategy);
+    # kaikki has no probe-shaped license endpoint, so the license row
+    # honestly reads unchecked — drift is caught by re-reading the
+    # dictionary index page at any real refetch.
     class WiktionaryCu < Nabu::Adapter
       MANIFEST = Nabu::SourceManifest.new(
         id: "wiktionary-cu",
@@ -70,6 +69,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-OldChurchSlavonic.jsonl"
+      LANG_CODE = "cu"
       DICTIONARY_SLUG = "wiktionary-cu"
       LANGUAGE = "chu"
       TITLE = "Wiktionary — Old Church Slavonic (kaikki.org extract)"
@@ -86,18 +86,16 @@ module Nabu
       # dictionary_reflexes rows. Health checks this promise (P18-7).
       def self.reflex_bearing? = true
 
-      # The probe HEADs the JSONL itself: reachability + Last-Modified drift
-      # vs the .file-fetch.json pin — and, given the deprecation flag, the
-      # early warning that upstream pulled the file. metadata_url nil — see
-      # the class note.
+      # The probe HEADs the shared wiktextract dump: reachability +
+      # Last-Modified drift vs the placement pin (WiktextractShelf).
       def self.remote_probe_strategy = :http_zip
 
       def self.http_probe_targets
-        [Nabu::Adapter::HttpProbeTarget.new(
-          label: FILENAME, zip_url: MANIFEST.upstream_url, metadata_url: nil,
-          state_subdir: "", state_file: Nabu::FileFetch::STATE_FILE
-        )]
+        [WiktextractShelf.probe_target(label: FILENAME)]
       end
+
+      # The Wiktionary lang_code this shelf reads from the split.
+      def self.wiktextract_codes = [LANG_CODE]
 
       # One DocumentRef for the one JSONL. A workdir without the file yields
       # nothing (the day-one pre-fetch state); the same walk works under the
@@ -127,17 +125,13 @@ module Nabu
         raise Nabu::ParseError, "wiktionary-cu: #{document_ref.id}: #{e.message}"
       end
 
-      # Download the single upstream JSONL via FileFetch (conditional GET,
-      # sha pin, attic + guard contract). No network in tests: WebMock stubs.
-      def fetch(workdir, progress: nil, force: false)
-        result = Nabu::FileFetch.sync!(
-          url: manifest.upstream_url, dir: workdir, filename: FILENAME,
-          attic_dir: File.join(workdir, ATTIC_DIRNAME), progress: progress,
-          guard: ->(doomed) { guard_mass_deletion!(workdir, doomed, force: force) }
+      # No network: the language's split of the wiktextract dump, placed
+      # under FILENAME (WiktextractShelf; nothing is deleted, no breaker).
+      def fetch(workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
+        WiktextractShelf.fetch!(
+          source_id: manifest.id, workdir: workdir, progress: progress,
+          placements: [WiktextractShelf::Placement.new(code: LANG_CODE, subdir: "", filename: FILENAME)]
         )
-        FetchReport.new(sha: result.sha, fetched_at: Time.now, notes: attic_notes(result.atticked))
-      rescue FileFetch::Error => e
-        raise Nabu::FetchError, "wiktionary-cu fetch failed into #{workdir}: #{e.message}"
       end
     end
   end

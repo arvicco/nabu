@@ -40,6 +40,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Persian.jsonl"
+      LANG_CODE = "fa"
       DICTIONARY_SLUG = "wiktionary-fa"
       LANGUAGE = "fas"
       TITLE = "Wiktionary — Persian (kaikki.org extract)"

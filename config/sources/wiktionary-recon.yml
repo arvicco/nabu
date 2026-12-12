@@ -1,6 +1,7 @@
 wiktionary-recon:
   adapter: Nabu::Adapters::WiktionaryRecon
   adopted: "2026-07-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   # P35-0 vs the D35 draft: +celtic/italic/sinitic/japonic — the manifest's own attested extracts
   # (sga/mga/wlm Celtic, xum/ett Italic-Etruscan, zho, ojp); etym stays the primary desk
   # P107-6: +turkic/mongolic — the attested otk/oui/chg and mnc extracts (same precedent)

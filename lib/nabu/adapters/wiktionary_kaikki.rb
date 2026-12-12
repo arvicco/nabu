@@ -1,19 +1,23 @@
 # frozen_string_literal: true
 
 require_relative "wiktionary_jsonl_parser"
+require_relative "wiktextract_shelf"
 
 module Nabu
   module Adapters
     # The shared per-language kaikki.org shelf base (P99-7): the
     # wiktionary-cu/bo/sux mold — one kaikki per-language JSONL extraction
     # of English Wiktionary as one dictionary shelf (parser family
-    # wiktionary-jsonl, FileFetch, descendants minted as reflexes) —
+    # wiktionary-jsonl, descendants minted as reflexes) —
     # extracted into ONE class now that the mold has its fourth and fifth
     # occupants. A subclass declares only the facts that differ:
     #
     #   MANIFEST         - the Nabu::SourceManifest (id, kaikki URL, the
     #                      verbatim dual-license statement)
-    #   FILENAME         - the kaikki artifact name discover globs for
+    #   LANG_CODE        - the Wiktionary lang_code the shelf's records carry
+    #                      (the wiktextract split key)
+    #   FILENAME         - the file name discover globs for (the kaikki
+    #                      per-language artifact name, kept)
     #   DICTIONARY_SLUG  - the shelf slug (= manifest id, by convention)
     #   LANGUAGE         - the stored language tag (639-3 where one exists)
     #   TITLE            - the DictionaryDocument display title
@@ -25,12 +29,16 @@ module Nabu
     # wiktionary-sux) predate the base and keep their own copies of the
     # mold — folding them in is a separate refactor, not a rider.
     #
-    # DEPRECATION CAVEAT (the wiktionary-cu class note, family-wide): the
-    # per-language JSONL artifacts are labelled "DEPRECATED, will be
-    # removed in the near future" upstream (wiktextract issue #1178). They
-    # serve today; if one 404s (clean FetchError, sync aborts), the
-    # durable fallback is filtering the full enwiktionary extract by the
-    # language's lang_code — recorded per source in docs/02-sources.md.
+    # THE ROUTE: kaikki labels its per-language JSONL files "DEPRECATED,
+    # will be removed in the near future" (wiktextract issue #1178), so
+    # the family reads the raw extraction instead: the wiktextract module
+    # downloads it once and splits it by lang_code, and a shelf's fetch
+    # places its language's split under FILENAME (WiktextractShelf; the
+    # Wiktextract class note has kaikki's wording and the sizes). The
+    # file name, the document id and the entry URNs are what the
+    # per-language GET produced. A subclass's MANIFEST still names the
+    # language's kaikki listing (the per-language file of the retired
+    # route on the elder shelves); the fetch never reads it.
     #
     # LICENSE, verbatim kaikki.org/dictionary/ "Copyright and license":
     # "This data is made available under the same licenses as Wiktionary -
@@ -56,17 +64,16 @@ module Nabu
         # this promise (P18-7).
         def reflex_bearing? = true
 
-        # The probe HEADs the JSONL itself: reachability + Last-Modified
-        # drift vs the .file-fetch.json pin — and, given the deprecation
-        # flag, the early warning that upstream pulled the file.
+        # The probe HEADs the shared dump: reachability + Last-Modified
+        # drift vs the shelf's placement pin (a newer dump reads behind).
         def remote_probe_strategy = :http_zip
 
         def http_probe_targets
-          [Nabu::Adapter::HttpProbeTarget.new(
-            label: self::FILENAME, zip_url: manifest.upstream_url, metadata_url: nil,
-            state_subdir: "", state_file: Nabu::FileFetch::STATE_FILE
-          )]
+          [WiktextractShelf.probe_target(label: self::FILENAME)]
         end
+
+        # The Wiktionary lang_codes this shelf reads from the split.
+        def wiktextract_codes = [self::LANG_CODE]
       end
 
       def discover(workdir, &block)
@@ -94,15 +101,14 @@ module Nabu
         raise Nabu::ParseError, "#{manifest.id}: #{document_ref.id}: #{e.message}"
       end
 
-      def fetch(workdir, progress: nil, force: false)
-        result = Nabu::FileFetch.sync!(
-          url: manifest.upstream_url, dir: workdir, filename: self.class::FILENAME,
-          attic_dir: File.join(workdir, ATTIC_DIRNAME), progress: progress,
-          guard: ->(doomed) { guard_mass_deletion!(workdir, doomed, force: force) }
+      # No network: the language's split of the wiktextract dump, placed
+      # under FILENAME (nothing is ever deleted, so no breaker runs).
+      def fetch(workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
+        WiktextractShelf.fetch!(
+          source_id: manifest.id, workdir: workdir, progress: progress,
+          placements: [WiktextractShelf::Placement.new(code: self.class::LANG_CODE, subdir: "",
+                                                       filename: self.class::FILENAME)]
         )
-        FetchReport.new(sha: result.sha, fetched_at: Time.now, notes: attic_notes(result.atticked))
-      rescue FileFetch::Error => e
-        raise Nabu::FetchError, "#{manifest.id} fetch failed into #{workdir}: #{e.message}"
       end
     end
   end

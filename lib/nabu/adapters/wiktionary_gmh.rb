@@ -32,6 +32,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-MiddleHighGerman.jsonl"
+      LANG_CODE = "gmh"
       DICTIONARY_SLUG = "wiktionary-gmh"
       LANGUAGE = "gmh"
       TITLE = "Wiktionary — Middle High German (kaikki.org extract)"

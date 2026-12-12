@@ -47,6 +47,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Vietnamese.jsonl"
+      LANG_CODE = "vi"
       DICTIONARY_SLUG = "wiktionary-vi"
       LANGUAGE = "vi"
       TITLE = "Wiktionary — Vietnamese (kaikki.org extract)"

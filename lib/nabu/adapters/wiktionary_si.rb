@@ -33,6 +33,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Sinhalese.jsonl"
+      LANG_CODE = "si"
       DICTIONARY_SLUG = "wiktionary-si"
       LANGUAGE = "sin"
       TITLE = "Wiktionary — Sinhala (kaikki.org extract)"

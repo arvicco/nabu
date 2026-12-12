@@ -36,6 +36,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Dhivehi.jsonl"
+      LANG_CODE = "dv"
       DICTIONARY_SLUG = "wiktionary-dv"
       LANGUAGE = "div"
       TITLE = "Wiktionary — Dhivehi (kaikki.org extract)"

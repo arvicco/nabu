@@ -1,6 +1,7 @@
 wiktionary-ca:   # P154, 02-sources row 362
   adapter: Nabu::Adapters::WiktionaryCa
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [romance]
   wired: true   # first sync verified 2026-11-03: 198,685 entries
   # The kaikki Catalan extraction (198,685 records / "189801 distinct

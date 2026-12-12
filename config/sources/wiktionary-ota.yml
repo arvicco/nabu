@@ -1,6 +1,7 @@
 wiktionary-ota:   # 02-sources row 448
   adapter: Nabu::Adapters::WiktionaryOta
   adopted: "2026-11-27"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [turkic]
   wired: true    # first sync verified 2026-11-27, exact: 10,016 entries
                  # (one ~34 MB JSONL GET). EXPECTED FIRST SYNC: 1 dictionary doc →

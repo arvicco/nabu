@@ -1,0 +1,19 @@
+wiktextract:
+  adapter: Nabu::Adapters::Wiktextract
+  adopted: "2026-12-12"
+  kind: module   # machinery-only — the wiktionary family's shared download, zero catalog rows
+  axes: [etym]
+  wired: false   # first fetch pending: one resumable GET of the 3.08 GB .gz
+                 # (raw-wiktextract-data.jsonl.gz, Last-Modified 2026-10-30),
+                 # then one streaming split pass over its 26.6 GB of JSONL
+                 # into split/<lang_code>.jsonl for every family code.
+  # kaikki.org's raw wiktextract extraction of English Wiktionary (Tatu
+  # Ylönen's wiktextract; the enwiktionary dump of 2026-10-01, extracted
+  # 2026-10-30; "updated regularly (usually at least once a week)"). The
+  # per-language JSONL files the wiktionary shelves used to GET are
+  # labelled "DEPRECATED, will be removed in the near future"; the
+  # tracking issue (tatuylonen/wiktextract #1178) directs users to the raw
+  # file filtered "by the `lang_code` entry". Every wiktionary-* row
+  # requires this module and places its language's split under the file
+  # name it always read. CC BY-SA + GFDL → attribution.
+  sync_policy: manual
