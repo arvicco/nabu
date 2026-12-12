@@ -1,0 +1,24 @@
+jastrow:
+  adapter: Nabu::Adapters::Jastrow
+  adopted: "2026-12-13"
+  axes: [hebrew]
+  wired: false   # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 32,512 entries (29,400 heb +
+                 # 3,112 arc by Jastrow's "ch." label; Sefaria's lexicon
+                 # collection holds 32,512 "Jastrow Dictionary" documents on
+                 # the 2026-12-12 dump — no residue), 0 errored, 94,982
+                 # citation rows (6,635 Tanakh verses onto oshb; the Talmud,
+                 # Targum and Midrash refs kept without a work key), 66,255
+                 # crossrefs; the fetch downloads the 2.72 GB public dump once
+                 # and keeps the 32,512 entry documents; eyeball
+                 # `nabu define אבא --lang heb` (Jastrow's אַבָּא I, "my father",
+                 # answers under arc: `nabu define אבא --lang arc`).
+  # Marcus Jastrow, A Dictionary of the Targumim, the Talmud Babli and
+  # Yerushalmi, and the Midrashic Literature (London, Luzac, 1903) as
+  # Sefaria serves it (lexicon "Jastrow Dictionary"). Same route as bdb
+  # (Sefaria's public MongoDB dump, the only bulk carrier of the lexicons;
+  # the API would be 32,512 requests, about 45 hours at one per 5 s).
+  # Licence (Sefaria version record /api/texts/versions/Jastrow, read
+  # 2026-12-13): versionTitle "London, Luzac, 1903", license "Public
+  # Domain" → class open; credit Sefaria. Family sefaria-lexicon.
+  sync_policy: manual

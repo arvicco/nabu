@@ -1,0 +1,13 @@
+sources:
+  jastrow:
+    # lect: machine-postured — the heb → heb:rab and arc → arc:mid rows in
+    # config/lect_overrides.yml.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Jastrow's is a Rabbinic Hebrew and Jewish Aramaic–English
+        dictionary"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no dates; the
+        print's own year (London, Luzac, 1903) is edition-class; the references name Talmud,
+        Targum and Midrash passages, kept as citation rows, not dates"}
+    places: {posture: unplaced, note: "the asset carries no place field; names ride entry bodies"}
+    script: {posture: implied, note: "Hebrew square script, pointed headwords, English prose — the
+        script the languages imply"}

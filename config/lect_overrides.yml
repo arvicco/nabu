@@ -768,3 +768,17 @@ sources:
     # stores the bare arc the dump's "ara.biblical" lexicon tag maps to.
     # This row transcribes the book's own definition onto the existing node.
     arc: { lect: "arc:bib", tier: certain }
+  jastrow:
+    # Jastrow's Dictionary of the Targumim, the Talmud Babli and Yerushalmi,
+    # and the Midrashic Literature is by its title the lexicon of the
+    # rabbinic corpus. Its Hebrew is the Hebrew of the Mishnah, Tosefta and
+    # Midrash — the registry's heb:rab (Rabbinic Hebrew) — including the
+    # Biblical words it marks "b. h.", which it treats in their rabbinic
+    # use: tier certain. Its Aramaic ("ch.", Chaldaic) spans the Targums and
+    # both Talmuds without ever saying which dialect, so the dialect
+    # anchors tmr (Jewish Babylonian) and jpa (Jewish Palestinian) cannot
+    # be chosen per entry; the registry's arc:mid (Middle, Jewish literary
+    # Aramaic) is the period stage all three registers fall in. Tier
+    # approximation: an entry may be any one of them.
+    heb: { lect: "heb:rab", tier: certain }
+    arc: { lect: "arc:mid", tier: approximation }

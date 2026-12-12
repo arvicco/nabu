@@ -76,9 +76,13 @@ module Nabu
       # for the crossref targets ({ "BDB" => "bdb-full", … }); +own_slug+:
       # this shelf's slug (its crossrefs carry no to_dictionary);
       # +entry_language+: a callable doc → language for shelves whose
-      # entries differ (Jastrow), nil for single-language shelves.
-      def initialize(lexicon:, language:, dictionaries:, own_slug:, entry_language: nil)
+      # entries differ (Jastrow), nil for single-language shelves;
+      # +italic_gloss+: take the gloss from the first italic run (Jastrow
+      # prints its English meanings in italics after the references) rather
+      # than the first sense's whole text.
+      def initialize(lexicon:, language:, dictionaries:, own_slug:, entry_language: nil, italic_gloss: false)
         @lexicon = lexicon
+        @italic_gloss = italic_gloss
         @language = language
         @dictionaries = dictionaries
         @own_slug = own_slug
@@ -146,7 +150,8 @@ module Nabu
         parts = [document["ordinal"], document["headword"]]
         alternatives = Array(document["alt_headwords"]).map { |word| html_text(word.is_a?(Hash) ? word["word"] : word) }
         parts << "(#{alternatives.join(', ')})" unless alternatives.reject(&:empty?).empty?
-        parts << labeled("pl.", html_text(document["plural_form"]))
+        plurals = Array(document["plural_form"]).map { |form| html_text(form) }.reject(&:empty?)
+        parts << labeled("pl.", plurals.join(", "))
         parts << html_text(content["morphology"])
         parts << html_text(document["language_code"])
         parts << html_text(document["language_reference"])
@@ -179,7 +184,8 @@ module Nabu
       end
 
       def gloss(document, language)
-        first = first_definition(document.dig("content", "senses"))
+        italic = @italic_gloss && first_italic(document.dig("content", "senses"))
+        first = italic || first_definition(document.dig("content", "senses"))
         return nil if first.nil?
 
         text = html_text(first).sub(/\A[\s.,;:—-]+/, "")
@@ -187,6 +193,21 @@ module Nabu
 
         text = "#{text[0, GLOSS_MAX].sub(/\s+\S*\z/, '')}…" if text.length > GLOSS_MAX
         display(text, language)
+      end
+
+      # The first <i> run with a letter in it, tree order, as HTML-free text.
+      def first_italic(senses)
+        Array(senses).each do |sense|
+          next unless sense.is_a?(Hash)
+
+          if sense["definition"].is_a?(String) && sense["definition"].include?("<i>")
+            run = Nokogiri::HTML.fragment(sense["definition"]).css("i").map(&:text).find { |text| text.match?(/\p{L}/) }
+            return run if run
+          end
+          nested = first_italic(sense["senses"])
+          return nested if nested
+        end
+        nil
       end
 
       def first_definition(senses)
@@ -206,7 +227,9 @@ module Nabu
       def fragments(document)
         html = []
         collect_html(document["content"], html)
-        %w[notes derivatives language_reference].each { |key| html << document[key] if document[key].is_a?(String) }
+        %w[language_code language_reference notes derivatives].each do |key|
+          html << document[key] if document[key].is_a?(String)
+        end
         html.map { |source| Nokogiri::HTML.fragment(source) }
       end
 

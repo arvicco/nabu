@@ -58,6 +58,10 @@ module Nabu
       # held entry count aborts (re-run with --force when intended).
       SHRINK_THRESHOLD = 0.5
 
+      # SefariaLexiconParser keywords beyond the shared ones (a subclass
+      # overrides: Jastrow's italic gloss).
+      PARSER_OPTIONS = {}.freeze
+
       class << self
         def manifest
           self::MANIFEST
@@ -144,7 +148,8 @@ module Nabu
       def parser
         SefariaLexiconParser.new(
           lexicon: self.class::LEXICON, language: self.class::LANGUAGE, dictionaries: DICTIONARIES,
-          own_slug: self.class::DICTIONARY_SLUG, entry_language: method(:entry_language)
+          own_slug: self.class::DICTIONARY_SLUG, entry_language: method(:entry_language),
+          **self.class::PARSER_OPTIONS
         )
       end
 
