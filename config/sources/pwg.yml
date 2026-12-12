@@ -1,0 +1,16 @@
+pwg:   # 02-sources row 505
+  adapter: Nabu::Adapters::Pwg
+  adopted: "2026-12-12"
+  axes: [indic]
+  wired: false   # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 123,366 san entries, 0 errored,
+                 # 801,794 citation rows (52,282 ṚV. at verse grain);
+                 # eyeball `nabu define ajma`.
+  # Böhtlingk and Roth, Sanskrit-Wörterbuch (St. Petersburg, 1855–1875),
+  # the great Petersburg dictionary — Cologne CDSL code PWG, zip pwgxml.zip
+  # (17.1 MB; the member is 65 MB). Licence (pwgheader.xml): "Copyright ©
+  # 2014 The Sanskrit Library and Thomas Malten … Creative Commons
+  # Attribution Non-Commercial Share Alike license" — CC BY-NC-SA 3.0, class
+  # nc (the mw class); the 1855–1875 print is public domain. Sanskrit
+  # headwords (IAST, from SLP1), German glosses. Family cdsl-xml.
+  sync_policy: manual

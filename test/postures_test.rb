@@ -616,7 +616,11 @@ class PosturesTest < Minitest::Test
                  "dsbc ADDED — pending (san-Latn on every text; a Buddhist Hybrid Sanskrit node and a " \
                  "per-text language-form claim are the candidates — nothing upstream names one): 258→259; " \
                  "birchbark RETIRED — the orv-birchbark-novgorod rule machine-postures it once the " \
-                 "registry carries orv/novg (the shadowing rule): 259→258"
+                 "registry carries orv/novg (the shadowing rule): 259→258; " \
+                 "gne dictionary shelves ADD four — pwg/pw/ap90 identity san (whole-language dictionaries, " \
+                 "Vedic-to-classical scope, bare anchor), bhsd PENDING on the Buddhist Hybrid Sanskrit " \
+                 "node (the dsbc candidate); gra is machine-postured by its san → san:ved override (no " \
+                 "declaration): 258→259"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override

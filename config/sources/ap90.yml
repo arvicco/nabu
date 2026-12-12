@@ -1,0 +1,18 @@
+ap90:   # 02-sources row 507
+  adapter: Nabu::Adapters::Ap90
+  adopted: "2026-12-12"
+  axes: [indic]
+  wired: false   # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 34,882 san entries, 0 errored,
+                 # 47,379 citation rows (218 Rv. at verse grain);
+                 # eyeball `nabu define adhana`.
+  # Apte, The Practical Sanskrit-English Dictionary (Poona, 1890, first
+  # edition) — Cologne CDSL code AP90, zip ap90xml.zip (4.3 MB). Licence
+  # (ap90header.xml): "Copyright © 2014 The Sanskrit Library and Thomas
+  # Malten … Creative Commons Attribution Non-Commercial Share Alike
+  # license" — CC BY-NC-SA 3.0, class nc (the mw class); the 1890 print is
+  # public domain. Not AP (the 1957–1959 revised edition): its header grants
+  # nothing ("No part of this publication may be stored … without the
+  # permission of Prasad Prakashan"). Sanskrit headwords (IAST, from SLP1),
+  # English glosses. Family cdsl-xml.
+  sync_policy: manual
