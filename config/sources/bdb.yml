@@ -1,0 +1,22 @@
+bdb:
+  adapter: Nabu::Adapters::Bdb
+  adopted: "2026-12-13"
+  axes: [biblical, hebrew]
+  wired: false   # flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 11,015 hbo entries (Sefaria's
+                 # lexicon collection holds 11,015 "BDB Dictionary" documents
+                 # on the 2026-12-12 dump — no residue), 0 errored, 135,979
+                 # citation rows (135,866 Tanakh verse refs onto oshb), 17,152
+                 # crossrefs; the fetch downloads the 2.72 GB public dump once
+                 # and keeps the 11,015 entry documents; eyeball
+                 # `nabu define אוה --lang hbo`.
+  # Brown, Driver & Briggs, A Hebrew and English Lexicon of the Old
+  # Testament (Oxford, 1906) — the FULL article text as Sefaria serves it
+  # (lexicon "BDB Dictionary"), shelf slug bdb-full: hebrew-lexicon's "bdb"
+  # shelf is the OSHB outline, a different digitization with different ids.
+  # Route: Sefaria's public MongoDB dump (storage.googleapis.com/
+  # sefaria-mongo-backup/dump_small.tar.gz), the only bulk carrier of the
+  # lexicons — the API serves one entry per request. Licence (Sefaria
+  # version record /api/texts/versions/BDB, read 2026-12-13): license
+  # "Public Domain" → class open; credit Sefaria. Family sefaria-lexicon.
+  sync_policy: manual
