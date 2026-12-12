@@ -420,6 +420,28 @@ class DerivabilityWritersTest < Minitest::Test
   # when its bytes change) inside Adapter#fetch, declared in the adapter's
   # materialized_paths — the ben_yehuda_period_fetch law kind, a pinned
   # sidecar beside the git tree.
+  # The census sees renames and removals too (a moved or deleted file
+  # changes persistent state as surely as a written one), so these are
+  # named as well: vectors_home renames the semantic vectors store and
+  # its sidecars from db/ into local/ once (the cost law's home; a
+  # same-volume rename, nothing re-embedded) — the local_migration law
+  # kind. ops/reconstruction/transfer removes, at a caller-named export
+  # destination, the stale vectors copy an earlier export left at its
+  # old db/ place once the copy carries them inside local/ — the
+  # manifest's caller-named-output law kind; ops/reconstruction/carry
+  # removes the runner pid/stop/seen files from that COPY's local/
+  # trickle/, and ops/reconstruction/receive removes rsync temp files a
+  # killed earlier copy left under the received paths — the same
+  # box-transfer kind, never this box's own state. export/writer renames
+  # its staging file into the caller-named export path (tmp+rename) —
+  # the caller-named-output law kind. store.rb's drop_database_files!
+  # and store/lanes' swap-in remove/rename derived db/ files and their
+  # sidecars (the DERIVED law kind); store/reuse_postings swaps and
+  # drops its own local/reuse/ build through its gateway (guarded below
+  # by test_the_reuse_postings_store_writes_only_through_its_gateway).
+  # tool_bootstrap deletes its downloaded sqlite-vec tarball under
+  # tools/ after the sha check and unpack — `rake tools:*` scratch,
+  # outside the three permanent folders.
   WRITER_ALLOWLIST = %w[
     nabu/store/text_normalized_diet.rb
     nabu/ops/rebuild_census.rb nabu/ops/db_snapshot.rb
@@ -493,10 +515,29 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/fixture_sentinel.rb nabu/local_migration.rb
     nabu/canonical_identity_cache.rb nabu/git_identity_cache.rb
     nabu/model_shelf.rb nabu/model_budget.rb nabu/ops/parallels_bench.rb
+    nabu/vectors_home.rb nabu/ops/reconstruction/transfer.rb
+    nabu/ops/reconstruction/carry.rb nabu/ops/reconstruction/receive.rb
+    nabu/export/writer.rb nabu/store.rb nabu/store/lanes.rb nabu/store/reuse_postings.rb
+    nabu/tool_bootstrap.rb
   ].freeze
 
+  # Writes, renames and removals: every call that changes a file on disk.
+  WRITER_PATTERN = /File\.(write|binwrite|rename|delete|unlink)\b|IO\.write|
+                    FileUtils\.(mv|cp|rm|rm_f|rm_r|rm_rf|remove_entry|remove_file|remove_dir)\b|
+                    Dir\.(rmdir|delete|unlink)\b/x
+
+  def test_the_writer_pattern_sees_renames_and_removals
+    ["File.write(p, x)", "File.rename(a, b)", "File.delete(p)", "File.unlink(p)", "FileUtils.mv(a, b)",
+     "FileUtils.rm_f(p)", "FileUtils.rm_rf(d)", "FileUtils.remove_entry(d)", "Dir.rmdir(d)"].each do |call|
+      assert_match WRITER_PATTERN, call, "the writer census must see #{call}"
+    end
+    ["File.read(p)", "File.exist?(p)", "File.rename_me", "FileUtils.mkdir_p(d)"].each do |call|
+      refute_match WRITER_PATTERN, call
+    end
+  end
+
   def test_file_writers_are_allowlisted
-    offenders = grep_files(/File\.(write|binwrite)|IO\.write|FileUtils\.(mv|cp)\b/) - WRITER_ALLOWLIST
+    offenders = grep_files(WRITER_PATTERN) - WRITER_ALLOWLIST
     assert_empty offenders,
                  "persistent-file writer outside the gateway census: #{offenders.join(', ')} — " \
                  "declare it here deliberately and name what it writes and its law kind"
