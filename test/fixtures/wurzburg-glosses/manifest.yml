@@ -1,0 +1,15 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The single fixture is a trim (17 of 3,648 glosses, values verbatim) of the
+# 2.7 MB Zenodo JSON, so whole: false — a raw GET of the URL returns the FULL
+# file and is fetched for URL-liveness only, never byte-compared. Re-apply
+# the README trim after any refresh.
+source: wurzburg-glosses
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: Wb_Content_1_0.json
+    url: https://zenodo.org/api/records/5508250/files/Wb_Content_1_0.json/content
+    whole: false
+    trim: 17 glosses in 8 MS columns (Rom. 1a, 1b, 2a, 2b, 4a, 7c; 1 Cor. 7c, 8d; Heb. 33a), values verbatim (2,761,872 B -> 18,437 B)

@@ -2387,6 +2387,9 @@ sources:
     source_kind: scholarly/commentary   # P126: the glosses ARE a commentary on Priscian's
     #                                     grammar (Hofman's edition title: "The Sankt Gall
     #                                     Priscian Commentary")
+  wurzburg-glosses:
+    source_kind: scholarly/commentary   # the glosses ARE a running commentary on the Pauline
+    #                                     epistles (the stgall-priscian fold on the same desk)
   archiv-slav-phil:
     source_kind: scholarly   # Jagić's Archiv für slavische Philologie volumes
   analecta-hymnica:

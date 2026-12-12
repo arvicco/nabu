@@ -159,7 +159,8 @@ module Nabu
     # man'yōgana), Aozora's ruby readings ({base:, reading:} — the kana a
     # reader types for the kanji the text prints), the hangul readings of
     # the Korean wikisource's hanmun (kor), the Latin text CorPH's and the
-    # St Gall Priscian's Old Irish glosses sit on (lat), Lotsawa House's
+    # St Gall Priscian's Old Irish glosses sit on (lat), the Pauline verse
+    # each Würzburg gloss sits on (lat, the corph latin_text shape), Lotsawa House's
     # recitation phonetics for its Tibetan verse (:generic — the site's own
     # phonetic system, not EWTS), and the Latin transcriptions of the Old
     # Turkic runic lines (tr-wikisource's Orkhon stelae, Belgü's editions —
@@ -204,6 +205,7 @@ module Nabu
       "aozora" => [Spec.new(key: "ruby", field: "reading")],
       "ko-wikisource-mk" => [Spec.new(key: "reading", fold: "kor")],
       "stgall-priscian" => [Spec.new(key: "priscian", fold: "lat")],
+      "wurzburg-glosses" => [Spec.new(key: "latin_text", fold: "lat")],
       "lotsawa-house" => [Spec.new(key: "phonetics", fold: :generic)],
       "tr-wikisource" => [Spec.new(key: "transcription")],
       "belgu" => [Spec.new(key: "transcription")]

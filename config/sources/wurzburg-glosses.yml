@@ -1,0 +1,22 @@
+wurzburg-glosses:
+  adapter: Nabu::Adapters::WurzburgGlosses
+  adopted: "2026-12-13"
+  axes: [celtic]
+  wired: false   # EXPECT at first sync (dry parse of the full v1.0 file, 2026-12-13):
+                 # 133 documents / 3,648 passages (sga 3,511 · lat 137), 0 errors;
+                 # probe `nabu show urn:nabu:wurzburg-glosses:5a:12` and
+                 # `nabu search "ocech cenélu serbe"` (→ …:2a:22, "Wb. 2a22")
+  sync_policy: manual
+  # The Würzburg glosses on the Pauline epistles (Würzburg,
+  # Universitätsbibliothek, M.p.th.f.12; upstream: "dated to about the 8th
+  # century") — the Old Irish and Latin glosses as printed in Thesaurus
+  # Palaeohibernicus I (1901), digital text by Adrian Doyle (2018), with the
+  # Latin verse and lemma each gloss sits on, the scribal hand, the
+  # Thesaurus footnotes and English translation. One JSON file on Zenodo
+  # (record 5508250, v1.0, 2021-09-14), FileFetch sha256-pinned in the
+  # adapter. Document = MS column, passage = gloss cited as the edition
+  # numbers it ("Wb. 5a12" = urn:nabu:wurzburg-glosses:5a:12).
+  # Licence: the Zenodo record's license field "cc-by-4.0" (Creative Commons
+  # Attribution 4.0 International); the record states the text was created
+  # "with the kind permission of the Dublin Institute for Advanced Studies"
+  # → class attribution (read 2026-12-13).

@@ -32,6 +32,10 @@ module Nabu
   #   old-nubian-ud          120 / 124      translations.translation (Russian)
   #   guaman-poma             43 / 5,911    translation (Spanish of Quechua)
   #   ko-wikisource-mk        29 / 159      modern (modern-Korean rendering)
+  #   wurzburg-glosses     3,367 / 3,648    translation (Thesaurus Palaeohibernicus
+  #                                          English; adapter dry parse 2026-12-13,
+  #                                          pre-sync — "No translation available."
+  #                                          mints nothing)
   #   tr-wikisource          212 / 214      translation (modern Turkish of the
   #                                          Orkhon lines; adapter dry parse
   #                                          2026-11-27, pre-sync — the 2
@@ -80,7 +84,8 @@ module Nabu
       "stgall-priscian" => [Spec.new(key: "translation")],
       "tamilex" => [Spec.new(key: "translation", reject: TAMILEX_TODO)],
       "tr-wikisource" => [Spec.new(key: "translation")],
-      "ud" => [CONLLU_TRANSLATIONS]
+      "ud" => [CONLLU_TRANSLATIONS],
+      "wurzburg-glosses" => [Spec.new(key: "translation")]
     }.freeze
 
     # A layer must carry at least one letter: "...", "…", ". . .", and the

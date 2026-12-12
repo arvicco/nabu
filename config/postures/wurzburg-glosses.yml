@@ -1,0 +1,16 @@
+sources:
+  wurzburg-glosses:
+    # kind: machine-postured — kind_map.yml source_kind scholarly/commentary.
+    lect: {posture: dates, note: "measured mix (full file, 2026-12-13): passages sga 3,511 /
+        lat 137 — a gloss is lat only when its tagged form holds no letters outside the [GLat]
+        Latin spans, the .i./rl./ɫ. connectives and editorial comments; every column votes sga.
+        Every column dates 700–800, so the date-band grain leaves sga bare (no stages, banded
+        to 900) — the stgall-priscian shape on the same desk"}
+    dating: {posture: dated, note: "the manuscript, upstream's own statement ('dated to about
+        the 8th century') → 700–800 on every column (:structured lane); the scribal hands ride
+        each gloss undated — upstream dates none of them"}
+    places: {posture: named, note: "orig_place 'Ireland (?)' — the standard attribution of an
+        Irish-written codex, hedged because the dataset itself names no place; Würzburg
+        (Universitätsbibliothek) is the holding library and rides 'repository' only"}
+    script: {posture: implied, note: "Latin script for sga and lat alike (metadata script
+        Latn); the translations' few Greek words are English apparatus, not text"}

@@ -1,0 +1,314 @@
+[
+    {
+        "epistle": "EPISTOLA AD ROMANOS.",
+        "folios": [
+            {
+                "folio": "f. 1a",
+                "glosses": [
+                    {
+                        "tphPage": "499",
+                        "glossNo": "1",
+                        "latLine": "Rom. I. 8",
+                        "latin": "Primum quidem gratias ago Deo meo per Iesum Christum quia fides uestra praedicatur in uniuerso mundo.",
+                        "lemma": "meo",
+                        "lemPos": "30",
+                        "glossFullTags": "[ie].i.[/ie] [GLat]generaliter[/GLat] airisdia do cách isinchétne tuiste [GLat]aliter deo meo Specialiter[/GLat] óre donécomnacht [GLat]spiritum sanctum sibi et gratiam praedicationis[/GLat]",
+                        "glossHand": "Hand Two",
+                        "glossText": ".i. <em>generaliter</em> airisdia do cách isinchétne tuiste <em>aliter deo meo Specialiter</em> óre donécomnacht <em>spiritum sanctum sibi et gratiam praedicationis</em>",
+                        "glossFNs": ".i. <em>generaliter</em> airisdia do cách isinchétne tuiste <em>aliter deo meo Specialiter</em> óre donécomnacht <em>spiritum sanctum sibi et gratiam praedicationis</em>",
+                        "footnotes": [
+                            "g: In do-n-é-com-nacht, as in tecomnacht Wb. 26d 23, donecomnacht 25c 26, 33d 8, doécomnacht 14c 33 (from *to-en-com-anacht), the com is perfective"
+                        ],
+                        "glossTrans": "i.e. <em>generaliter</em>, for He is God unto every one in the primal creation. <em>Aliter Deo meo specialiter</em>, because He has imparted<sup>g</sup> <em>Spiritum sanctum sibi</em>, etc."
+                    },
+                    {
+                        "tphPage": "499",
+                        "glossNo": "2",
+                        "latLine": "Rom. I. 8",
+                        "latin": "Primum quidem gratias ago Deo meo per Iesum Christum quia fides uestra praedicatur in uniuerso mundo.",
+                        "lemma": "Christum",
+                        "lemPos": "44",
+                        "glossFullTags": "[ie].i.[/ie] isdiasom domsa hóre nocretim í[Con]s[/Con]u [GLat]christo ut ipse dixit nemo uenit ad patrem[/GLat][a] [etc]rl.[/etc]",
+                        "glossHand": "Hand Two",
+                        "glossText": ".i. isdiasom domsa hóre nocretim ísu <em>christo ut ipse dixit nemo uenit ad patrem</em> rl.",
+                        "glossFNs": ".i. isdiasom domsa hóre nocretim ísu <em>christo ut ipse dixit nemo uenit ad patrem</em><sup>a</sup> rl.",
+                        "footnotes": [
+                            "a: John xiv. 6"
+                        ],
+                        "glossTrans": "i.e. He is God unto me because I believe in Jesus, etc."
+                    }
+                ]
+            },
+            {
+                "folio": "f. 1b",
+                "glosses": [
+                    {
+                        "tphPage": "500",
+                        "glossNo": "10, 11",
+                        "latLine": "Rom. I. 16",
+                        "latin": "Non enim erubesco euangelium. Iudeo primum et Greco.",
+                        "lemma": "euangelium",
+                        "lemPos": "18",
+                        "glossFullTags": "[ie].i.[/ie] ní mebul lemm p[Con]re[/Con]cept sos[Con]céli[/Con] [ie].i.[/ie] precept [GLat]passionis et incarnationis christi quia secuntur uirtutes[/GLat] [ie].i.[/ie] [GLat]resurexionem et ascentionem et....[/GLat]",
+                        "glossHand": "Hand Two",
+                        "glossText": ".i. ní mebul lemm precept soscéli .i. precept <em>passionis et incarnationis christi quia secuntur uirtutes</em> .i. <em>resurexionem et ascentionem et....</em>",
+                        "glossFNs": ".i. ní mebul lemm precept soscéli .i. precept <em>passionis et incarnationis christi quia secuntur uirtutes</em> .i. <em>resurexionem et ascentionem et....</em>",
+                        "footnotes": null,
+                        "glossTrans": "i.e. I am not ashamed to preach the gospel. i.e. to preach the <em>Passio</em>, etc."
+                    },
+                    {
+                        "tphPage": "500",
+                        "glossNo": "16",
+                        "latLine": "Rom. I. 21",
+                        "latin": "non sicut Deum glorificauerunt. obscuratum est insipiens cór eorum.",
+                        "lemma": "Deum",
+                        "lemPos": "10",
+                        "glossFullTags": "[ie].i.[/ie] am[Con]al[/Con] as badia[h]",
+                        "glossHand": "Hand Two",
+                        "glossText": ".i. amal as badia",
+                        "glossFNs": ".i. amal as badia<sup>h</sup>",
+                        "footnotes": [
+                            "h: This seems a confusion of amal as ndia ‘sicut Deum’ and amal ní bad dia ‘tanquam non esset Deus’"
+                        ],
+                        "glossTrans": "No translation available."
+                    }
+                ]
+            },
+            {
+                "folio": "f. 2a",
+                "glosses": [
+                    {
+                        "tphPage": "504",
+                        "glossNo": "8a",
+                        "latLine": "Rom. III. 7",
+                        "latin": "Si enim ueritas Dei in meo mendacio habundauit in gloriam ipsius, quid adhuc et ego tamquam peccator iudicor?",
+                        "lemma": "habundauit",
+                        "lemPos": "36",
+                        "glossFullTags": "madmóo de [GLat]ueritas dei[/GLat]",
+                        "glossHand": "Hand Two",
+                        "glossText": "madmóo de <em>ueritas dei</em>",
+                        "glossFNs": "madmóo de <em>ueritas dei</em>",
+                        "footnotes": null,
+                        "glossTrans": "if <em>veritas Dei</em> be the greater."
+                    },
+                    {
+                        "tphPage": "504",
+                        "glossNo": "21",
+                        "latLine": "Rom. III. 12",
+                        "latin": "Omnes declinauerunt, simul inutiles facti sunt; non est qui faciat bonum, non est usque ad unum.",
+                        "lemma": "unum",
+                        "lemPos": "91",
+                        "glossFullTags": "cid cossin nóin [vel]ɫ.[/vel] cosin nóin [ie].i.[/ie] co cr[Con]ist[/Con] ar nifarnic sede nach maid arachiun isindomun",
+                        "glossHand": "Hand Two",
+                        "glossText": "cid cossin nóin ɫ. cosin nóin .i. co crist ar nifarnic sede nach maid arachiun isindomun",
+                        "glossFNs": "cid cossin nóin ɫ. cosin nóin .i. co crist ar nifarnic sede nach maid arachiun isindomun",
+                        "footnotes": null,
+                        "glossTrans": "as much as one (<em>ἕως ἑνός</em>), or until the one, that is, until Christ, for He found not anyone good before Him in the world."
+                    }
+                ]
+            },
+            {
+                "folio": "f. 2b",
+                "glosses": [
+                    {
+                        "tphPage": "504",
+                        "glossNo": "22",
+                        "latLine": "Rom. III. 14",
+                        "latin": "Quorum ós maledictione et amaritudine plenum est.",
+                        "lemma": "amaritudine",
+                        "lemPos": "26",
+                        "glossFullTags": "[ie].i.[/ie] ocech cenélu serbe",
+                        "glossHand": "Hand Two",
+                        "glossText": ".i. ocech cenélu serbe",
+                        "glossFNs": ".i. ocech cenélu serbe",
+                        "footnotes": null,
+                        "glossTrans": "i.e. of every kind of bitterness."
+                    },
+                    {
+                        "tphPage": "504",
+                        "glossNo": "23",
+                        "latLine": "Rom. III. 14",
+                        "latin": "Quorum ós maledictione et amaritudine plenum est.",
+                        "lemma": "est",
+                        "lemPos": "45",
+                        "glossFullTags": "[ie].i.[/ie] doberat maldactin forcách",
+                        "glossHand": "Hand Two",
+                        "glossText": ".i. doberat maldactin forcách",
+                        "glossFNs": ".i. doberat maldactin forcách",
+                        "footnotes": null,
+                        "glossTrans": "i.e. who curse every one."
+                    },
+                    {
+                        "tphPage": "504",
+                        "glossNo": "1",
+                        "latLine": "Rom. III. 15",
+                        "latin": "Veloces pedes eorum ad effundendum sanguinem.",
+                        "lemma": "sanguinem",
+                        "lemPos": "35",
+                        "glossFullTags": "[ie].i.[/ie] islúud leu teistiu fuile [GLat]ut gentes, etc.[/GLat]",
+                        "glossHand": "Hand Two",
+                        "glossText": ".i. islúud leu teistiu fuile <em>ut gentes, etc.</em>",
+                        "glossFNs": ".i. islúud leu teistiu fuile <em>ut gentes, etc.</em>",
+                        "footnotes": null,
+                        "glossTrans": "i.e. they have an impulse to pour out blood <em>ut gentes</em>, etc."
+                    },
+                    {
+                        "tphPage": "506",
+                        "glossNo": "22",
+                        "latLine": "Rom. III. 31",
+                        "latin": "Legem ergo destruimus per fidem? Absit; sed legem statuimus.",
+                        "lemma": "statuimus",
+                        "lemPos": "50",
+                        "glossFullTags": "[ie].i.[/ie] [GLat]dum probamus uerum esse quod promissit ut dabo uobís [Res]cor[/Res] carnium[/GLat] [ie].i.[/ie] tarési [GLat]lapidei[/GLat][b] condid imdibe spir[Con]tálde[/Con] [GLat]et[/GLat] [c]ni[/c] ... coscrad [GLat]legis[/GLat]",
+                        "glossHand": "Hand Two",
+                        "glossText": ".i. <em>dum probamus uerum esse quod promissit ut dabo uobís (cor) carnium</em> .i. tarési <em>lapidei</em> condid imdibe spirtálde <em>et</em> ni ... coscrad <em>legis</em>",
+                        "glossFNs": ".i. <em>dum probamus uerum esse quod promissit ut dabo uobís (cor) carnium</em> .i. tarési <em>lapidei</em><sup>b</sup> condid imdibe spirtálde <em>et</em> ni<sup>c</sup> ... coscrad <em>legis</em>",
+                        "footnotes": [
+                            "b: Cf. Ezekiel xxxvi. 26: et auferam cor lapideum de carne uestra, et dabo uobis cor carneum",
+                            "c: MS. seems in",
+                            "e: The glossator refers to the flint knives with which circumcision was performed. See Exodus iv. 25; Joshua v. 2–3, and Fel. Oeng. p. xxx. in cloch de quo facta est circumcisio"
+                        ],
+                        "glossTrans": "i.e. instead of the stony<sup>e</sup> so that it is a spiritual circumcision and not destruction of (the) Law."
+                    },
+                    {
+                        "tphPage": "506",
+                        "glossNo": "23",
+                        "latLine": "Rom. IV. 1",
+                        "latin": "Abracham, patrem nostrum, secundum carnem.",
+                        "lemma": "carnem",
+                        "lemPos": "35",
+                        "glossFullTags": "[ie].i.[/ie] [GLat]secundum circumcisionem carnis[/GLat] [vel]ɫ.[/vel] ishé arnathir iarcolinn [GLat]quia de genere abrachae fuerunt[/GLat]",
+                        "glossHand": "Hand Two",
+                        "glossText": ".i. <em>secundum circumcisionem carnis</em> ɫ. ishé arnathir iarcolinn <em>quia de genere abrachae fuerunt</em>",
+                        "glossFNs": ".i. <em>secundum circumcisionem carnis</em> ɫ. ishé arnathir iarcolinn <em>quia de genere abrachae fuerunt</em>",
+                        "footnotes": null,
+                        "glossTrans": "he is our father according to the flesh, <em>quia</em>, etc."
+                    }
+                ]
+            },
+            {
+                "folio": "f. 4a",
+                "glosses": [
+                    {
+                        "tphPage": "516",
+                        "glossNo": "1",
+                        "latLine": "Rom. VIII. 9",
+                        "latin": "Uos autem in carne non estis, sed in spiritu; si tamen Spiritus Dei habitat in uobis.",
+                        "lemma": "Uos",
+                        "lemPos": "0",
+                        "glossFullTags": "[GLat]romani[/GLat]",
+                        "glossHand": "Hand Two",
+                        "glossText": "<em>romani</em>",
+                        "glossFNs": "<em>romani</em>",
+                        "footnotes": null,
+                        "glossTrans": "No translation available."
+                    }
+                ]
+            },
+            {
+                "folio": "f. 7c",
+                "glosses": [
+                    {
+                        "tphPage": "542",
+                        "glossNo": "11",
+                        "latLine": "Rom. XVI. 25",
+                        "latin": "Ei autem, qui potens est uos confirmare iuxta euangelium meum, et praedicationem Iesu Christi, secundum reuelationem misterii.",
+                        "lemma": "praedicationem",
+                        "lemPos": "66",
+                        "glossFullTags": "isech[c]",
+                        "glossHand": "Hand One (Prima Manus)",
+                        "glossText": "isech",
+                        "glossFNs": "isech<sup>c</sup>",
+                        "footnotes": [
+                            "c: a prima manu. leg. .i. sech? quo vocabulo glossator iudicare voluit, ante praedicationem verbum ‘juxta’ esse supplendum, Zimmer"
+                        ],
+                        "glossTrans": "No translation available."
+                    },
+                    {
+                        "tphPage": "542",
+                        "glossNo": "16",
+                        "latLine": "Rom. XVI. 27",
+                        "latin": "Solo sapienti Deo, per Iesum Christum.",
+                        "lemma": "Christum",
+                        "lemPos": "29",
+                        "glossFullTags": "[ie].i.[/ie] [GLat]per incarnationem Christi[/GLat] roirladigsetar genti do hiriss",
+                        "glossHand": "Hand Two",
+                        "glossText": ".i. <em>per incarnationem Christi</em> roirladigsetar genti do hiriss",
+                        "glossFNs": ".i. <em>per incarnationem Christi</em> roirladigsetar genti do hiriss",
+                        "footnotes": null,
+                        "glossTrans": "i.e. <em>per incarnationem Christi</em> the Gentiles have become obedient to (the) faith."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "epistle": "EPISTOLA AD CORINTHIOS I.",
+        "folios": [
+            {
+                "folio": "f. 7c",
+                "glosses": [
+                    {
+                        "tphPage": "543",
+                        "glossNo": "17",
+                        "latLine": "1 Cor. - No Chapter or Verse Information Available",
+                        "latin": "Corintii sunt Achaiae et hii similiter ab apostolís audierunt uerbum ueritatis. Et subuer[si] sunt multifarie á falsís ápostolís quidam ad pilosophiae uerbosam eloquentiam. Alii ad sectam legis iudaicae inducti sunt. Hos reuocat apostolus ad ueram euangelicam fidem et euangelicam sapientiam.",
+                        "lemma": "sunt",
+                        "lemPos": "94",
+                        "glossFullTags": "[ie].i.[/ie] [GLat]a ueritate[/GLat]",
+                        "glossHand": "Hand Two",
+                        "glossText": ".i. <em>a ueritate</em>",
+                        "glossFNs": ".i. <em>a ueritate</em>",
+                        "footnotes": null,
+                        "glossTrans": "No translation available."
+                    }
+                ]
+            },
+            {
+                "folio": "f. 8d",
+                "glosses": [
+                    {
+                        "tphPage": "548",
+                        "glossNo": "3",
+                        "latLine": "1 Cor. III. 15",
+                        "latin": "Si cuius opus arserit, detrimentum patietur; ipse autem saluus erit.",
+                        "lemma": "detrimentum",
+                        "lemPos": "23",
+                        "glossFullTags": "[ie].i.[/ie] díith [ie].i.[/ie] [GLat]mercedis dum non bene custodit gregem[/GLat]. [Com]in marg.[/Com] dernum[e]",
+                        "glossHand": "Hand One (Prima Manus) and Hand Two",
+                        "glossText": ".i. díith .i. <em>mercedis dum non bene custodit gregem</em>. [in marg.] dernum",
+                        "glossFNs": ".i. díith .i. <em>mercedis dum non bene custodit gregem</em>. [in marg.] dernum<sup>e</sup>",
+                        "footnotes": [
+                            "e: a prima manu, from di-ess-ro-sním? see Sarauw, Irske Studier, p. 73"
+                        ],
+                        "glossTrans": "i.e. loss ...."
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "epistle": "EPISTOLA AD HEBRAEOS.",
+        "folios": [
+            {
+                "folio": "f. 33a",
+                "glosses": [
+                    {
+                        "tphPage": "707",
+                        "glossNo": "1",
+                        "latLine": "Heb. III. 3",
+                        "latin": "Amplioris enim gloriae iste prae Moysi dignus est habitus, quanto ampliorem honorem habet domus, qui fabricauit illam.",
+                        "lemma": "quanto",
+                        "lemPos": "59",
+                        "glossFullTags": "[ie].i.[/ie] cemeit",
+                        "glossHand": "Hand Three",
+                        "glossText": ".i. cemeit",
+                        "glossFNs": ".i. cemeit",
+                        "footnotes": null,
+                        "glossTrans": "i.e. how much!"
+                    }
+                ]
+            }
+        ]
+    }
+]
