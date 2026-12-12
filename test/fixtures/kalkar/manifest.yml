@@ -1,0 +1,17 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: kalkar
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: resources/dictionary.json.gz
+    url: https://raw.githubusercontent.com/stscoundrel/old-danish-dictionary/main/resources/dictionary.json.gz
+    whole: false
+    trim: >-
+      the 7 records at array positions 0, 3, 11, 416, 680, 37491, 42590
+      (Abbot, Abe, Abe, Aftyste, Aasen, Ting, Venderne.), byte-verbatim
+      objects in upstream order, re-gzipped, of 45,245
+  - path: src/abbreviations.ts
+    url: https://raw.githubusercontent.com/stscoundrel/old-danish-dictionary/main/src/abbreviations.ts
+    whole: true
+    trim: none

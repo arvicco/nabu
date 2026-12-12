@@ -432,6 +432,17 @@ sources:
     # tag) so the dictionary-language filter meets fornsvenska; this row
     # transcribes the books' own definition onto the existing node.
     sv: { lect: "sv:old", tier: certain }
+  kalkar:
+    # Kalkar's Ordbog til det ældre danske Sprog is by title a dictionary
+    # of Danish 1300–1700: the Middle Danish (gammeldansk) of the laws,
+    # charters and early religious prose, and the early modern prints up
+    # to 1700. The registry's da:old stage (1100–1525, Early and Late
+    # Middle Danish folded) holds the older half; the 1525–1700 tail has
+    # no stage of its own (bare da is the modern open end), and no entry
+    # prints its own date. The shelf stores da (the held Danish texts'
+    # tag); this row puts the book on da:old as an approximation — the
+    # stage its title and its oldest evidence name.
+    da: { lect: "da:old", tier: approximation }
   lane-lexicon:
     # Lane's Arabic-English Lexicon is by title page and scope a lexicon
     # of the CLASSICAL language: compiled from the classical Arabic
