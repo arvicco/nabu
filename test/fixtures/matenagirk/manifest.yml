@@ -1,0 +1,56 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The deposit is ONE versioned-immutable Zenodo zip (MatenagirkHayots.zip,
+# sha-pinned in the adapter); no file has an individual raw URL, so every
+# entry is refetchable: false. adapter_test is null: every entry is a
+# documented trim.
+source: matenagirk
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: MH_1_1_03_Koriun_HYE_text.vert
+    refetchable: false
+    reason: >-
+      member mh_zenodo_20250208/MH_1_1_03_Koriun_HYE_text.vert of
+      MatenagirkHayots.zip on Zenodo record 14841249 (retrieved 2026-12-13)
+      — trimmed; no per-file raw URL exists
+    whole: false
+    trim: the doc line, every token block of edition pages 229-230, the closing doc line, byte-verbatim
+  - path: MH_1_1_01_Gregor_Lus_HYE_text.vert
+    refetchable: false
+    reason: >-
+      member mh_zenodo_20250208/MH_1_1_01_Gregor_Lus_HYE_text.vert of
+      MatenagirkHayots.zip on Zenodo record 14841249 (retrieved 2026-12-13)
+      — trimmed; no per-file raw URL exists
+    whole: false
+    trim: the doc line, every token block of edition page 148, the closing doc line, byte-verbatim
+  - path: MH_1_1_08_Mambre_HYE_text.vert
+    refetchable: false
+    reason: >-
+      member mh_zenodo_20250208/MH_1_1_08_Mambre_HYE_text.vert of
+      MatenagirkHayots.zip on Zenodo record 14841249 (retrieved 2026-12-13)
+      — trimmed; no per-file raw URL exists
+    whole: false
+    trim: the doc line, every token block of edition pages 1095 and 1111, the closing doc line, byte-verbatim
+  - path: MH_1_1_03_Koriun_HYE_text.txt
+    refetchable: false
+    reason: >-
+      member of MatenagirkHayots.zip on Zenodo record 14841249 (retrieved
+      2026-12-13) — rejected-grain specimen (plain text)
+    whole: false
+    trim: the REAL first 30 lines, byte-verbatim
+  - path: MH_1_1_03_Koriun_HYE_ocr.txt
+    refetchable: false
+    reason: >-
+      member of MatenagirkHayots.zip on Zenodo record 14841249 (retrieved
+      2026-12-13) — rejected-grain specimen (raw OCR)
+    whole: false
+    trim: the REAL first 30 lines, byte-verbatim
+  - path: MH_1_1_01_Gregor_Lus_HYE_ocr..txt
+    refetchable: false
+    reason: >-
+      member of MatenagirkHayots.zip on Zenodo record 14841249 (retrieved
+      2026-12-13) — rejected-grain specimen (raw OCR, the double-dot spelling)
+    whole: false
+    trim: the REAL first 20 lines, byte-verbatim

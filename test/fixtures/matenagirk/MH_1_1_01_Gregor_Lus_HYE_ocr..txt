@@ -1,0 +1,20 @@
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_01_Gregor_Lus_HYE_ed_000001 $9=NNN1
+ՍՐԲՈՅՆ ԳՐԻԳՈՐԻ ՀԱՅՈՑ ԼՈՒՍԱՒՈՐՉԻ ԱՍԱՑԵԱՒ ՃԱՌՍ
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_01_Gregor_Lus_HYE_ed_000001 $9=NNN2
+ՅԱՃԱԽԱՊԱՏՈՒՄՍ ԵՒ ԼՈՒՍԱՒՈՐ ՎԱՐԴԱՊԵՏՈՒԹԻՒՆՍ
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_01_Gregor_Lus_HYE_ed_000001 $9=NNN3
+ՅԱՂԱԳՍ ԱՒԳՏԻ ԼՍՈՂԱՑ
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_01_Gregor_Lus_HYE_ed_000001 $9=NNN4
+Ա
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_01_Gregor_Lus_HYE_ed_000001 $9=NNN5
+ՅԱՂԱԳՍ ԱՄԵՆԱՍՈՒՐԲ
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_01_Gregor_Lus_HYE_ed_000001 $9=NNN6
+ԵՐՐՈՐԴՈՒԹԵԱՆ
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_01_Gregor_Lus_HYE_ed_000001 $9=NNN7
+1 Մի է բնութիւն եւ գոյութիւն Ամե-
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_01_Gregor_Lus_HYE_ed_000001 $9=NNN8
+նասուրբ Երրորդութեանն, եւ իւր է ինք-
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_01_Gregor_Lus_HYE_ed_000001 $9=NNN9
+նութիւնն եւ ոչ յայլմէ գոյութենէն։
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_01_Gregor_Lus_HYE_ed_000001 $9=NNN10
+2 Զանսկզբանցն ունի զպատճառսն Հայր

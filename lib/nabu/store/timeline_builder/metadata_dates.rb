@@ -355,6 +355,8 @@ module Nabu
           #                              createdCircaStart/End pair) or, for the fragment
           #                              collections, the envelope of the rows' Date cells;
           #                              no class; no place field
+          "matenagirk" => :structured, # the doc id's "5th Cent." era label as the composition
+          #                              envelope 401–500 (class composition); no place
           "mazarinades" => :structured, # the bibliographic entry's typed dates (Moreau,
           #                               Mazarine, Carrier …: the narrowest year envelope);
           #                               place = the imprint pubPlace + its GeoNames ref

@@ -97,6 +97,27 @@ class CgpgVertParserTest < Minitest::Test
     end
   end
 
+  # The Matenagirk dialect (the same producers' Classical Armenian
+  # verticals): ed.-page ids with a stray TAB after the tag, the lemma in
+  # the fourth column with the segmented analysis kept from the third, and
+  # a one-column apparatus row kept as a form-only token.
+  def test_the_matenagirk_dialect_reads_the_armenian_verticals
+    path = File.join(Nabu::TestSupport.fixtures("matenagirk"), "MH_1_1_01_Gregor_Lus_HYE_text.vert")
+    volume = Nabu::Adapters::CgpgVertParser.new(dialect: Nabu::Adapters::Matenagirk::MATENAGIRK).pages(path)
+    assert_equal "MH 5th Cent. Arm. Auth. - Grigor Lusavorich", volume.doc_id
+    assert_equal [148], volume.pages.keys
+    tokens = volume.pages[148].tokens
+    assert_includes tokens, { "form" => "(var." }
+    assert(tokens.all? { |token| token["lemma"].nil? || !token["lemma"].include?("@") },
+           "the lemma is the bare fourth column, never the segmented analysis")
+    assert_equal [0, 0], [volume.empty_form_tokens, volume.lost_tokens]
+  end
+
+  def test_the_default_dialect_refuses_a_matenagirk_vertical
+    path = File.join(Nabu::TestSupport.fixtures("matenagirk"), "MH_1_1_03_Koriun_HYE_text.vert")
+    assert_raises(Nabu::ParseError) { Nabu::Adapters::CgpgVertParser.new.pages(path) }
+  end
+
   def test_a_file_with_no_tokens_is_a_parse_error
     Dir.mktmpdir do |dir|
       path = File.join(dir, "empty.vert")

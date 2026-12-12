@@ -48,6 +48,34 @@ module Nabu
     #   deposit-wide) — a spreadsheet formula error upstream that ate the
     #   token: counted as lost_tokens.
     #
+    # == Dialects: the Digital Matenagirk Hayots verticals (2026-12-13)
+    #
+    # The same GREgORI/Calfa pipeline produced the Classical Armenian
+    # verticals of the matenagirk source (Zenodo 14841249) in the same
+    # one-block-per-token, five-column shape. A Dialect names the three
+    # places those files differ; DEFAULT is CGPG's, byte for byte:
+    #
+    # - token id: CGPG's "PDF Page P, Line L - word id N" vs Matenagirk's
+    #   "ed. page E - PDF page P (word id N)", "N (ed. page E - word id N)"
+    #   (paragraph-numbered letters) and "text T, chap. C, par. P (ed. page
+    #   E - word id N)" (Mambre's homilies). +position+ maps an id to
+    #   [page, line]; an id it does not know (nil) falls through to the
+    #   token-row reader exactly as before (CGPG: a lost token). Upstream's
+    #   <w> lines sometimes end in a stray TAB; the open tag allows it.
+    # - the lemma column: CGPG's third column is the lemma and the fourth
+    #   its folded copy; Matenagirk's third column is the segmented analysis
+    #   ("զ@բան@ն" — preposition @ lemma @ article; "այր (արանց)" — the
+    #   headword with its disambiguating form) and the fourth the bare
+    #   lemma. +lemma_column+ picks the lemma; +analysis_column+ keeps the
+    #   segmented analysis as "analysis" where it differs from the lemma.
+    # - a one-column row: CGPG's "#NOM?" (a lost token) vs Matenagirk's
+    #   bare apparatus words ("(var.", the edition's variant marker,
+    #   unanalysed): +bare_forms+ keeps such a row as a form-only token.
+    #
+    # +line_key+ names the line grouping on the token ("line" for CGPG's OCR
+    # line; "section" for Matenagirk's paragraph labels, which group a
+    # page's tokens by upstream section in the page text).
+    #
     # == Two reads
     #
     # #parse mints the whole volume as one document (the volume grain);
@@ -55,9 +83,22 @@ module Nabu
     # loss census — for the work carve, which takes a set of pages out of
     # a volume (Cgpg's carve plan) and must sum only its own losses.
     class CgpgVertParser
-      DOC_OPEN = /\A<doc id="([^"]*)">\z/
-      TOKEN_OPEN = /\A<w id="PDF Page (\d+), Line (\d+) - word id (\d+)">\z/
+      DOC_OPEN = /\A<doc id="([^"]*)">\s*\z/
+      W_OPEN = /\A<w id="([^"]*)">\s*\z/
+      CGPG_ID = /\APDF Page (\d+), Line (\d+) - word id (\d+)\z/
       NO_ANALYSIS = "∅"
+
+      # How one producer's verticals differ (see "Dialects" above).
+      Dialect = Data.define(:label, :position, :lemma_column, :analysis_column, :bare_forms, :line_key)
+
+      DEFAULT = Dialect.new(
+        label: "cgpg",
+        position: lambda { |id|
+          match = id.match(CGPG_ID) or next nil
+          [Integer(match[1], 10), Integer(match[2], 10)]
+        },
+        lemma_column: 2, analysis_column: nil, bare_forms: false, line_key: "line"
+      )
 
       # One PDF page: its text (tokens space-joined per OCR line, lines
       # "\n"-joined), its tokens, and the tokens upstream lost on it.
@@ -67,6 +108,10 @@ module Nabu
       # whole file's loss totals (a page whose every token was lost has no
       # Page, but its losses still count here).
       Volume = Data.define(:doc_id, :pages, :empty_form_tokens, :lost_tokens)
+
+      def initialize(dialect: DEFAULT)
+        @dialect = dialect
+      end
 
       def parse(path, urn:, language:, title:, metadata: {})
         volume = pages(path)
@@ -107,13 +152,13 @@ module Nabu
 
       def read(path)
         state = { doc_id: nil, pages: {}, losses: {}, position: nil }
-        SourceRead.utf8_file(path, label: "cgpg").each_line(chomp: true) { |line| step(state, line, path) }
+        SourceRead.utf8_file(path, label: @dialect.label).each_line(chomp: true) { |line| step(state, line, path) }
         state
       end
 
       def step(state, line, path)
-        if (match = line.match(TOKEN_OPEN))
-          state[:position] = [Integer(match[1], 10), Integer(match[2], 10)]
+        if (position = token_position(line))
+          state[:position] = position
         elsif (match = line.match(DOC_OPEN))
           raise ParseError, "#{path}: a second <doc> element (#{match[1]})" if state[:doc_id]
 
@@ -123,23 +168,34 @@ module Nabu
         end
       end
 
+      def token_position(line)
+        match = line.match(W_OPEN) or return nil
+        @dialect.position.call(match[1])
+      end
+
       def token_row(state, line, path)
         columns = line.split("\t", -1)
         raise ParseError, "#{path}: a token row outside any <w> block" if state[:position].nil?
 
         page, line_no = state[:position]
         losses = state[:losses][page] ||= [0, 0]
-        return losses[1] += 1 unless columns.size == 5
+        return losses[1] += 1 unless columns.size == 5 || bare_form?(columns)
         return losses[0] += 1 if columns[0].empty?
 
         lines = state[:pages][page] ||= {}
         (lines[line_no] ||= []) << token(columns, line_no)
       end
 
+      def bare_form?(columns)
+        @dialect.bare_forms && columns.size == 1 && !columns[0].strip.empty?
+      end
+
       def token(columns, line_no)
-        form, _form_folded, lemma, _lemma_folded, pos = columns
-        { "form" => Normalize.nfc(form), "lemma" => analysis(lemma) && Normalize.nfc(lemma),
-          "pos" => analysis(pos), "line" => line_no }.compact
+        lemma = analysis(columns[@dialect.lemma_column].to_s)
+        segmented = @dialect.analysis_column && analysis(columns[@dialect.analysis_column].to_s)
+        { "form" => Normalize.nfc(columns[0]), "lemma" => lemma && Normalize.nfc(lemma),
+          "analysis" => (Normalize.nfc(segmented) if segmented && segmented != lemma),
+          "pos" => analysis(columns[4].to_s), @dialect.line_key => line_no }.compact
       end
 
       def analysis(value)

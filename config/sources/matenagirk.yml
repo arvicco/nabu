@@ -1,0 +1,36 @@
+matenagirk:
+  adapter: Nabu::Adapters::Matenagirk
+  adopted: "2026-12-13"
+  # classical: the nearest literary lane for late-antique letters — no
+  # Caucasus/Armenian desk exists yet (the arak29-bible / armepic note).
+  axes: [classical]
+  wired: false   # flip after the first real sync is verified
+                 # bin/nabu enable matenagirk && bin/nabu sync matenagirk
+                 # (one 12.2 MB Zenodo GET, sha256-pinned). EXPECT 13 docs /
+                 # 2,136 passages (edition pages), 0 errored, 26 files skipped
+                 # by rule (the plain-text and raw-OCR deliveries) — dry parse
+                 # of the whole deposit through the adapter 2026-12-13:
+                 # 570,366 tokens (570,263 lemmatized), 22 empty-form rows, 0
+                 # lost; ~5 s parse. Eyeball nabu show
+                 # urn:nabu:matenagirk:koriun:p229 ("Բնագիր Ա ՊԱՏՄՈՒԹԻՒՆ ՎԱՐՈՒՑ
+                 # ԵՒ ՄԱՀՈՒԱՆ") and 5 random pages; probe nabu search
+                 # "Զազքանազեան" (Koriun p229); then flip.
+  sync_policy: manual   # a versioned-immutable Zenodo record; a new version is a new record the owner re-pins
+  index_policy: inline   # inline because: 2,136 page passages, far under the in-place row budget
+  # Digital Matenagirk Hayots (GREgORI, UCLouvain, with Calfa; 2023–2024):
+  # the thirteen fifth-century authors of Matenagirk Hayots vols. 1–2 —
+  # Grigor Lusavorich's Yačaxapatum, Sahak's canons, Koriun, the
+  # Buzandaran, Eznik, Ełišē, Giwt, Mambre, Anania, Yovhannēs Mandakuni,
+  # Agatʿangełos, Movsēs Xorenacʿi, Łazar Pʿarpecʿi — as Sketch Engine
+  # verticals (the cgpg-vert family, MATENAGIRK dialect). Zenodo record
+  # 14841249, license field cc-by-4.0, "Creative Commons Attribution 4.0
+  # International" → attribution. Document = author file (no work markup
+  # inside a file); passage = edition page. Overlap: the UD CAVaL treebank
+  # holds Movsēs Xorenacʿi book I chapters (Arak29's digital text, another
+  # witness of the same work) beside the Gospels; arak29-bible,
+  # calfa-inscriptions and calfa-lexicon share no text with these authors.
+  # Upstream on its analysis: "Text transcriptions (OCR; accuracy 99,81%)
+  # and linguistic analysis (lemmatization and POS-tagging; accuracy under
+  # evaluation) are performed with AI models … with minimal manual
+  # proofreading of the results" — machine lemmas:
+  lemma_tier: silver

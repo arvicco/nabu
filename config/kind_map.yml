@@ -4950,3 +4950,15 @@ sources:
       "단비": ritual                             # 16
       # 사적비 (85), 기적비 (27), 기념비 (36) — a place's or an event's record stele — have
       # no house class (no commemorative head) and stay unmapped, counted.
+  matenagirk:         # census 2026-12-13: the per-author genre label of Matenagirk::WORKS, one per
+    #                   single-genre author file (10 of 13; the mixed files make no claim), named
+    #                   from each file's own opening heading (ՃԱՌՔ, ՊԱՏՄՈՒԹԻՒՆ, ԹՈՒՂԹ …)
+    facet: genre
+    map:
+      "homilies": sermon/homily                  # 3 — Grigor's Yačaxapatum, Mambre's and Mandakuni's
+      #                                            Čaṙkʿ: discourses composed for delivery
+      "history": historiography                  # 4 — the Buzandaran, Agatʿangełos, Movsēs, Łazar
+      "vita": hagiography/vita                   # 1 — Koriun's Life of Mashtots, the saint's life
+      "refutation": theology/polemic             # 1 — Eznik's Refutation of the Sects: a named error
+      #                                            refuted (the polemic sub)
+      "letter": letter                           # 1 — Giwt's letter to Vačʿē

@@ -1,0 +1,30 @@
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN1
+Բնագիր Ա
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN2
+1ՊԱՏՄՈՒԹԻՒՆ ՎԱՐՈՒՑ ԵՒ ՄԱՀՈՒԱՆ ԱՌՆ ԵՐԱՆԵԼՒՈՅ ՍՐԲՈՅՆ
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN3
+ՄԵՍՐՈՊԱՅ ՎԱՐԴԱՊԵՏԻ ՄԵՐՈՅ ԹԱՐԳՄԱՆՉԻ
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN4
+Ի ԿՈՐԻՒՆ2 ՎԱՐԴԱՊԵՏԷ ՅԱՇԱԿԵՐՏԷ ՆՈՐԻՆ
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN5
+[Ա]
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN6
+1Զազքանազեան ազգին եւ զՀայաս-
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN7
+տան†3† աշխարհին զաստուածապարգեւ
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN8
+գրոյն, եթէ ե՛րբ եւ յորում ժամանակի մա-
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN9
+տակարարեցաւ եւ որպիսի՛ արամբ այնպի-
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN10
+սի նորոգատուր աստուածեղէն շնորհս ե-
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN11
+րեւեցաւ եւ վասն նորին լուսաւոր վարդա-
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN12
+պետութեան4† եւ հրեշտակաբար կրաւնիցն
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN13
+առաքինութեան զմտաւ ածելով յիշատա-
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN14
+կարանս առանձին մատենանշան†5† ծաղկե-
+$0=000 $1=AAA $2=BBB $3=CCC $4=DDD $5=EEE $6=FFF $7=GGG $8=MH_1_1_03_Koriun_HYE_ed_000001 $9=NNN15
+ցուցանել եւ մինչ դեռ անդէն ի խորհրդա-
