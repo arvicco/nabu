@@ -78,6 +78,32 @@ class JsonArraySplitterTest < Minitest::Test
     assert_raises(Nabu::JsonArraySplitter::Error) { slices('[{"a":1}] {"b":2}') }
   end
 
+  # An array embedded as the LAST member of an envelope object (the
+  # Georges part files: {"teil": 1, "teile": 4, "eintraege": [...]}) is
+  # walked from +offset+ — offsets stay file offsets — and the bytes after
+  # its closing ] must match +trailer+ exactly (strict: anything else
+  # still raises).
+  def test_an_embedded_array_is_walked_from_an_offset_up_to_a_declared_trailer
+    content = "{\"teil\": 1, \"eintraege\": [{\"a\":1},{\"b\":\"]}\"}]}\n"
+    offset = content.index("[")
+    with_file(content) do |path|
+      [1, 3, Nabu::JsonArraySplitter::CHUNK_SIZE].each do |chunk_size|
+        splitter = Nabu::JsonArraySplitter.new(path, chunk_size: chunk_size, offset: offset, trailer: /\s*\}\s*/n)
+        parsed = splitter.each.map { |off, length| JSON.parse(File.binread(path, length, off)) }
+        assert_equal [{ "a" => 1 }, { "b" => "]}" }], parsed
+      end
+    end
+  end
+
+  def test_an_embedded_array_with_an_unexpected_trailer_raises
+    content = '{"eintraege": [{"a":1}], "more": 2}'
+    with_file(content) do |path|
+      splitter = Nabu::JsonArraySplitter.new(path, offset: content.index("["), trailer: /\s*\}\s*/n)
+      error = assert_raises(Nabu::JsonArraySplitter::Error) { splitter.each.to_a }
+      assert_match(/after the closing \]/, error.message)
+    end
+  end
+
   def test_each_without_a_block_is_an_enumerator
     with_file('[{"a":1}]') do |path|
       assert_kind_of Enumerator, Nabu::JsonArraySplitter.new(path).each
