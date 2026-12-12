@@ -1,0 +1,15 @@
+sources:
+  biblia-medieval:
+    # kind: machine-postured — kind_map.yml source_kind scripture.
+    lect: {posture: identity, note: "osp, the bare Old Spanish anchor — the registry has no
+        Old Spanish stages, so the code is the claim for every manuscript (13th to 15th
+        century alike); the copying dates ride the dating layer"}
+    dating: {posture: partial, note: "each manuscript's COPYING date as the project's
+        manuscript index states it (MetadataDates :structured, no class) — 'hacia 1250' ±10,
+        'primera mitad del siglo XV' 1401–1450, ranges as stated; the index dates no copy for
+        Escorial I.Y.6, Y.I.8, I.I.2, O-I-11, BNM 9556 (Lucena), the General Estoria rows
+        without a codex tag and the verses tagged to two codices — those documents carry none"}
+    places: {posture: unplaced, note: "the holding library and shelfmark ride metadata
+        (shelfmark) — holding facts, not places of copying or composition; the index names
+        no scriptorium"}
+    script: {posture: implied}

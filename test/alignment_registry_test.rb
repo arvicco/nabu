@@ -296,8 +296,9 @@ class AlignmentRegistryTest < Minitest::Test
     witnesses = Nabu::AlignmentRegistry.load(path).work("nt").witnesses
     assert_equal "SyrNT (Syriac, SEDRA)", witnesses[17].label
     assert_equal "Wulfila (Gothic, Streitberg)", witnesses[18].label, "the last edition witness before the CNTR layer"
-    cntr = witnesses.drop(19)
-    assert_equal 189, cntr.size
+    cntr = witnesses.drop(19).first(189)
+    assert(witnesses.drop(19 + 189).all? { |w| w.label.start_with?("Biblia Medieval ") },
+           "only the medieval Castilian manuscripts follow the CNTR layer")
     assert(cntr.all? { |w| w.document_urn.start_with?("urn:nabu:cntr:") && w.extractor == "proiel-citation" })
     assert_equal ["CNTR P1", "urn:nabu:cntr:p1"], [cntr.first.label, cntr.first.document_urn]
     assert_equal "urn:nabu:cntr:p52", cntr.find { |w| w.label == "CNTR P52" }.document_urn
@@ -310,6 +311,11 @@ class AlignmentRegistryTest < Minitest::Test
     work = Nabu::AlignmentRegistry.load(path).work("ot")
     refute_nil work, "config/alignments.yml must register the ot work (P11-5)"
     labels = work.witnesses.map(&:label)
+    # The medieval Castilian manuscripts (biblia-medieval) form one block,
+    # one witness per manuscript, between the Bohairic and Slavonic legs.
+    castilian, labels = labels.partition { |label| label.start_with?("Biblia Medieval ") }
+    assert_equal 23, castilian.size
+    assert_equal castilian, work.witnesses.map(&:label)[-24..-2]
     assert_equal ["LXX (Swete, First1K)", "vulgate (Clementine)", "OSHB (WLC, Masoretic)",
                   "BHSA (ETCBC, Masoretic)", "WEB (English)",
                   "Targum (Onkelos/Jonathan/Writings)", "Peshitta (Syriac, ETCBC)",
@@ -421,10 +427,13 @@ class AlignmentRegistryTest < Minitest::Test
                   "OSHB (WLC, Masoretic)", "BHSA (ETCBC, Masoretic)", "Targum (Psalms)",
                   "Peshitta (Syriac, ETCBC)", "Sahidic psalter (CoptOT, Coptic Scriptorium)",
                   "Elizabeth Bible (Church Slavonic)"],
-                 work.witnesses.map(&:label),
+                 work.witnesses.map(&:label).take(9),
                  "P26-3 adds the MT psalter, P30-4 the BHSA psalter (same remap), P30-3 the " \
                  "Psalms Targum, P31-4 the Peshitta psalter (same remap again); the OE Paris " \
                  "Psalter stays deferred (line grain)"
+    castilian = work.witnesses.drop(9)
+    assert_equal 8, castilian.size, "then the eight medieval Castilian psalters"
+    assert(castilian.all? { |w| w.label.start_with?("Biblia Medieval ") && w.numbering.system == "Hebrew (Masoretic)" })
     lxx, vulgate, web, oshb, bhsa, targum, peshitta = work.witnesses
     assert_equal "PSA", lxx.book_for("urn:cts:greekLit:tlg0527.tlg027.1st1K-grc1")
     assert_nil lxx.numbering, "the LXX Greek numbering IS the work vocabulary"
@@ -503,8 +512,10 @@ class AlignmentRegistryTest < Minitest::Test
     assert_nil bohairic.numbering, "Greek/Vulgate-scheme numbering IS the work vocabulary"
     expected = BOHAIRIC_OT_BOOKS.to_h { |token, tail| ["urn:nabu:coptic-scriptorium:ot.#{tail}.bohairic_ed", token] }
     assert_equal expected, bohairic.documents
-    assert_equal "Peshitta (Syriac, ETCBC)", work.witnesses[-3].label, "the Bohairic column follows the Peshitta"
-    assert_equal "Bohairic OT (Coptic Scriptorium)", work.witnesses[-2].label
+    labels = work.witnesses.map(&:label)
+    bohairic_at = labels.index("Bohairic OT (Coptic Scriptorium)")
+    assert_equal "Peshitta (Syriac, ETCBC)", labels[bohairic_at - 1], "the Bohairic column follows the Peshitta"
+    assert labels[bohairic_at + 1].start_with?("Biblia Medieval "), "the Castilian block follows the Bohairic"
   end
 
   # The Elizabeth Bible (P152, getBible csielizabeth) joins all three works.

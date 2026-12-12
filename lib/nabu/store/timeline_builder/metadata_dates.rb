@@ -119,6 +119,9 @@ module Nabu
           #                               composition — the dump carries no finer date
           "bfm" => :iso_keys,
           "bg-wikisource" => :structured,
+          "biblia-medieval" => :structured, # each manuscript's copying date as the project's
+          #                                   manuscript index states it (no class); the holding
+          #                                   library rides metadata only — no place
           "bim-sahcoba" => :structured, # the work's imprint year read from the stream's title
           #                               page, else its standard attribution (raw says which);
           #                               place = the title page's imprint town

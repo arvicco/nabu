@@ -2411,6 +2411,10 @@ sources:
     source_kind: scripture   # P152: the Elizabeth Bible, the whole source is the Bible
   arak29-bible:
     source_kind: scripture   # the Classical Armenian Bible: every document a Bible book
+  biblia-medieval:
+    source_kind: scripture   # the medieval Castilian Bibles: every document one manuscript's
+    #                          book (the General Estoria's biblical parts are carried with
+    #                          upstream's glosses already removed, so they are scripture too)
   sblgnt:
     source_kind: scripture
   macula-greek:
