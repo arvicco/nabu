@@ -1,7 +1,10 @@
 sources:
   wiktionary-zle-ort:
     kind: {posture: unclassified}
-    lect: {posture: pending, note: "candidate: the codemap row zle-ort → orv:ruth (the registry already carries the stage Ruthenian (prosta mova) of orv; only the code is unmapped) — a nabu-lects mint"}
+    lect: {posture: codemap, note: "zle-ort → orv:ruth through the universal codemap row
+        (nabu-lects, 2026-12-12): the registry's Ruthenian (prosta mova) stage of orv.
+        Wiktionary's Old Ruthenian code, stored verbatim; every entry carries it, so the whole
+        shelf lands on the stage"}
     dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
         attestation dates as fields; quotation years, where present, ride entry bodies"}
     places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name

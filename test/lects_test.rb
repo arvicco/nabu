@@ -216,6 +216,20 @@ class LectsTest < Minitest::Test
     assert_equal "gmq:pro", lects.resolve("gmq-pro", source: "some-other-source")
   end
 
+  # The 2026-12-12 registry mint: the shelves whose postures waited on it
+  # now resolve onto the new nodes — the Wiktionary codes through the
+  # universal codemap, Edgerton's san through its per-source override.
+  def test_the_wiktionary_dictionary_wave_codes_resolve_onto_the_minted_nodes
+    { "nci" => "nci", "cel-bry-pro" => "cel-bry:pro", "zlw-osk" => "sk:old",
+      "urj-fin-pro" => "urj-fin:pro", "smi-pro" => "smi:pro", "zle-ort" => "orv:ruth" }.each do |code, lect|
+      assert_equal lect, lects.resolve(code), "#{code} resolves onto #{lect}"
+      assert lects.lect(lect), "#{lect} is a registry node"
+    end
+    assert_equal "san/bhs", lects.resolve("san", source: "bhsd"),
+                 "Edgerton's dictionary is the lexicon of the Buddhist Hybrid Sanskrit register"
+    assert_equal "san", lects.resolve("san", source: "mw"), "other Sanskrit shelves stay bare san"
+  end
+
   def test_resolve_without_an_overrides_path_never_applies_any_override
     bare = Nabu::Lects.load(FIXTURES)
     assert_equal "lat/vul", bare.resolve("la-vul", source: "derom"),

@@ -93,6 +93,15 @@ sources:
     # carry); this row transcribes the book's own definition onto the
     # existing node.
     san: { lect: "san:ved", tier: certain }
+  bhsd:
+    # Edgerton's Buddhist Hybrid Sanskrit Dictionary is by title and scope
+    # the lexicon of one register — the mixed Sanskrit of the Mahāyāna
+    # sūtras, avadānas, vinaya and the Mahāvastu: every headword is a BHS
+    # word or a BHS sense. The registry's san/bhs register (nabu-lects,
+    # 2026-12-12) is that node. The shelf stores san (the house Sanskrit
+    # tag, the gra shape); this row transcribes the book's own definition
+    # onto the existing node.
+    san: { lect: "san/bhs", tier: certain }
   sblgnt:
     # The SBL Greek New Testament — certain.
     grc: { lect: "grc:koi", tier: certain }
