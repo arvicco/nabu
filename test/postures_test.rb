@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 259, lect.size,
+    assert_equal 258, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -614,7 +614,9 @@ class PosturesTest < Minitest::Test
                  "arak29-bible ADDED — identity xcl (the Classical Armenian Bible, the registry's founding " \
                  "text for xcl): 257→258; " \
                  "dsbc ADDED — pending (san-Latn on every text; a Buddhist Hybrid Sanskrit node and a " \
-                 "per-text language-form claim are the candidates — nothing upstream names one): 258→259"
+                 "per-text language-form claim are the candidates — nothing upstream names one): 258→259; " \
+                 "birchbark RETIRED — the orv-birchbark-novgorod rule machine-postures it once the " \
+                 "registry carries orv/novg (the shadowing rule): 259→258"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -797,6 +799,9 @@ class PosturesTest < Minitest::Test
     # kaufman-pmed leaves pending for identity — the registry gained the Mayan
     # family myn (the shelf language) and emy, myn-chl, kek (the varieties
     # map): pending 4→3, identity 182→183.
-    assert_equal({ "dates" => 48, "codemap" => 25, "identity" => 183, "pending" => 3 }, by_posture)
+    # birchbark leaves the declarations — the orv-birchbark-novgorod rule
+    # machine-postures it (Old Novgorodian on the Novgorod-land letters):
+    # pending 3→2.
+    assert_equal({ "dates" => 48, "codemap" => 25, "identity" => 183, "pending" => 2 }, by_posture)
   end
 end

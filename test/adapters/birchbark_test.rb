@@ -146,6 +146,40 @@ class BirchbarkTest < Minitest::Test
     end
   end
 
+  # The find town projects as the findspot facet (config/facet_map.yml) and
+  # the orv-birchbark-novgorod rule stages the East Slavic letters of the
+  # Novgorod land (Novgorod, Staraya Russa, Torzhok) onto Old Novgorodian.
+  # Letters from other towns stay bare orv; the letters in other languages
+  # (krl, lat here) are never touched — the rule reads orv documents only.
+  def test_the_novgorod_land_letters_stage_onto_old_novgorodian
+    catalog = Nabu::Store.connect("sqlite::memory:")
+    Nabu::Store.migrate!(catalog)
+    source = catalog[:sources].insert(slug: "birchbark", name: "Birchbark", adapter_class: ADAPTER.name,
+                                      license_class: "attribution")
+    adapter = ADAPTER.new
+    adapter.discover(FIXTURES).each do |ref|
+      doc = adapter.parse(ref)
+      catalog[:documents].insert(source_id: source, urn: doc.urn, language: doc.language,
+                                 content_sha256: "x", metadata_json: JSON.generate(doc.metadata))
+    end
+    facet_map = Nabu::FacetMap.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "facet_map.yml"))
+    Nabu::Store::FacetBuilder.refresh_source!(catalog: catalog, slug: "birchbark", facet_map: facet_map)
+    rules = Nabu::LectRules.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_facet_rules.yml"))
+    rule = rules.find("orv-birchbark-novgorod") || flunk("the shipped rules file must carry the rule")
+    assert_equal %w[birchbark orv findspot], [*rule.sources, rule.code, rule.facet]
+    journal = Nabu::Store::LectJournal.connect("sqlite::memory:")
+    Nabu::Store::LectJournal.migrate!(journal)
+    rules.apply!(rule, catalog: catalog, journal: journal)
+    assigned = journal[:lect_assignments].select_hash(:urn, :lect_id)
+    novgorod_land = %w[novgorod-1029-980 novgorod-109 novgorod-199 novgorod-732 novgorod-9
+                       novgorod-915i novgorod-lead-1 staraya-russa-13]
+    assert_equal novgorod_land.to_h { |slug| ["#{URN}#{slug}", "orv/novg"] }, assigned,
+                 "Smolensk and Staraya Ryazan stay bare orv; the Karelian and Latin letters are untouched"
+  ensure
+    journal&.disconnect
+    catalog&.disconnect
+  end
+
   def test_derived_and_model_fields_never_ride
     meta = document("novgorod-109").metadata
     %w[target masked date_target category_mapped date_interval].each do |key|
