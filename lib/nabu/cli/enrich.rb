@@ -223,7 +223,7 @@ module Nabu
       live passage of the embed-flagged sources (registry
       `embed_index: true` — the literary core; the trial priced the full
       library as a measured NO) with the trial's model
-      (multilingual-e5-base, venv worker) into db/vectors.sqlite3 — the
+      (multilingual-e5-base, venv worker) into local/vectors.sqlite3 — the
       store `search --similar` reads.
 
       INCREMENTAL BY CONSTRUCTION (the ruling's design constraint): rows

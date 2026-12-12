@@ -139,10 +139,11 @@ What each command does and its exit contract:
   (attic included), config/, local/ (shelves, instance config, the history
   ledger), and `.docs/` (owner ruling 2026-08-11) — to a mounted external volume. **Nothing
   under db/ ever ships**: `nabu rebuild` re-derives it (the P77-r12
-  contract, §9) — except the semantic vectors (`db/vectors.sqlite3`),
-  which no rebuild makes and which `nabu backup` therefore does not
-  carry either (`nabu embed` re-earns them; the whole-library transfer
-  of §9b does carry them). Read-only on canonical/. **Exit 1** if the target volume is
+  contract, §9). The semantic vectors, which no rebuild makes, live in
+  local/ (`local/vectors.sqlite3`) and ride the local/ section; a box
+  still holding the old `db/vectors.sqlite3` has it moved home first (a
+  rename), and while a process holds that file the backup refuses.
+  Read-only on canonical/. **Exit 1** if the target volume is
   not mounted (the mount-point guard, §9), any rsync section fails, or the
   ledger still sits at the pre-P71 db/ home (run `nabu migrate-local`). Full
   detail — the external-volume workflow, the guard, restore, the drill — is §9;
@@ -898,9 +899,10 @@ The promise is a machine with *nothing* but a clone and the backup disk:
    the disk need before anything is written; on this box, which has no
    database yet, the disk line reads `no database here — nothing to
    drop` and estimates the build from `canonical/` (§9a step 2).
-   The semantic vectors are the one layer the backup does not bring
-   back: after `rake tools:embed`, `nabu embed` re-earns them (a long,
-   owner-fired run — [embed.md](embed.md)).
+   The semantic vectors came back inside `local/` with the rest of the
+   instance (`local/vectors.sqlite3`); a backup taken before they moved
+   there lacks them, and then, after `rake tools:embed`, `nabu embed`
+   re-earns them (a long, owner-fired run — [embed.md](embed.md)).
 5. **Verify integrity:**
    ```sh
    bundle exec bin/nabu verify     # re-hash canonical against the catalog → exit 0 clean
@@ -909,9 +911,8 @@ The promise is a machine with *nothing* but a clone and the backup disk:
 
 That is the whole fresh-machine path: clone, install, rsync, (rebuild), verify.
 No services, no database server, no cloud. When the old machine still
-works, §9b's whole-library transfer is the better route: it carries the
-vectors too, proves every byte by digest on both ends, and receives in
-one command.
+works, §9b's whole-library transfer is the better route: it proves
+every byte by digest on both ends and receives in one command.
 
 ### The restore drill — prove it without waiting for a disaster
 
@@ -1148,8 +1149,7 @@ section is the operator's view.
 |---|---|---|---|
 | `canonical/` | every tree, attics included | every registered tree (modules too), each attic inside its tree | only the expensive trees — paced crawls, manual drops, trees whose last sync took 30 min or more (`--threshold`) — and the attics of the rest; everything else re-syncs on the receiver |
 | `config/` | yes | no — it comes with the clone | no — it comes with the clone |
-| `local/` (the instance) | yes | yes | yes |
-| `db/vectors.sqlite3` | no | yes | yes |
+| `local/` (the instance, the semantic vectors inside it) | yes | yes | yes |
 | `.docs/` (working notes) | yes, when present | yes, when present | yes, when present |
 | rest of `db/` | never | never — the receiver rebuilds | never — the receiver rebuilds |
 | proof | `rake ops:drill` (a full restore rehearsal) | a sha256 record of every carried tree (`reconstruction-manifest.yml` at the top of the export's folder), re-checked on arrival | the same record |
@@ -1203,8 +1203,11 @@ followed by what the mounted drives do hold.
 
 Four numbered steps, stopping with one line at the first failure:
 (1) the drive's copy is checked against its record; (2) it is copied in
-— `local/`, the vectors, every source tree with its attic, `.docs/`,
-then the record itself beside `db/` — with `rsync -a`, never deleting;
+— `local/` (the vectors inside it), every source tree with its attic,
+`.docs/`, then the record itself beside `db/` — with `rsync -a`, never
+deleting (an export written before the vectors moved into `local/`
+carries them as `db/vectors.sqlite3`; they land at
+`local/vectors.sqlite3`);
 (3) the checkout is checked against the same record; (4) what remains is
 printed, never run:
 
@@ -1238,9 +1241,9 @@ The scoped export's record names its scope, and the receive looks only
 for an export of the scope it is given.
 
 `--scope` takes source slugs, desks, or the path classes `crawls`,
-`manual`, `huge`, `attics` (and, for the export, `instance`, `vectors`,
-`notes` — those three are not taken in by a scoped receive; they come
-with the whole copy), comma-separated. The scoped receive checks the
+`manual`, `huge`, `attics` (and, for the export, `instance` — the
+vectors inside it — and `notes`: those two are not taken in by a scoped
+receive; they come with the whole copy), comma-separated. The scoped receive checks the
 drive, copies the scope's trees (and, beside a crawl, its approvals and
 run cards), checks the checkout, prints the crawl positions, records any
 licence grant the copy carries, enables the received sources, and prints
