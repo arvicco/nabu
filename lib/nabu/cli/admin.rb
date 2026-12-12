@@ -22,13 +22,13 @@ module Nabu
 
     # A one-time instance migration: hidden from `nabu help` (every box has
     # run it), still callable — the legacy-config refusals name it as the fix.
-    desc "migrate-local", "Move the instance files (rulings, grants, profile…) from config/ to local/config/ (P71)",
+    desc "migrate-local", "Move the instance files (rulings, grants, profile, ledger, vectors…) into local/",
          hide: true
     def migrate_local
       config = Nabu::Config.load
       result = Nabu::LocalMigration.run(config: config)
       result.moved.each do |name|
-        from, to = if name == Nabu::Config::HISTORY_DB_FILENAME
+        from, to = if [Nabu::Config::HISTORY_DB_FILENAME, Nabu::VectorsHome::FILENAME].include?(name)
                      ["db/", "local/"]
                    elsif Nabu::LocalMigration::SHELF_SLUGS.include?(name)
                      ["canonical/", "local/shelves/"]
@@ -41,7 +41,9 @@ module Nabu
         say "CONFLICT: #{name} exists at BOTH its legacy home and local/ — the local copy governs; " \
             "reconcile and delete the straggler by hand", :yellow
       end
-      say "nothing to move — the local/ layout is current" if result.moved.empty? && result.conflicts.empty?
+      result.waiting.each { |line| say line, :yellow }
+      nothing = result.moved.empty? && result.conflicts.empty? && result.waiting.empty?
+      say "nothing to move — the local/ layout is current" if nothing
     end
 
     desc "rebuild", "Rebuild the derived db/ from canonical/ (parse-only; no fetch)"

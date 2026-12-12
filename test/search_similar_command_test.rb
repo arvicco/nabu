@@ -55,6 +55,7 @@ class SearchSimilarCommandTest < Minitest::Test
       catalog = Nabu::Store.connect(config.catalog_path)
       Nabu::Store.migrate!(catalog)
       Nabu::Store.setup!(catalog)
+      FileUtils.mkdir_p(config.local_dir)
       vectors = Nabu::Store.connect(config.vectors_path)
       Nabu::Embed.ensure_schema!(vectors)
       vectors[Nabu::Embed::META_TABLE].insert(model: Nabu::Embed::MODEL, dim: 4, encoding: "i8",

@@ -263,6 +263,7 @@ module Nabu
 
       admit_long_command!(config, kind: "embed", scope: "corpus", label: "embed") unless options[:status]
       catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+      FileUtils.mkdir_p(File.dirname(config.vectors_path)) # local/ may not exist on a fresh clone
       vectors = Nabu::Store.connect(config.vectors_path)
       begin
         embedder = Nabu::Embed.new(
