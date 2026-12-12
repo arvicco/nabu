@@ -1,0 +1,16 @@
+sources:
+  clark-hall:
+    # lect: not declared — a dictionary shelf (outside the passage census);
+    # the shelf language ang, the registry's Old English anchor, is the claim
+    # (the bosworth-toller precedent; the book is Old English at large, with
+    # no stage or dialect to state).
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Clark Hall's is an Old English–English dictionary by its own
+        title"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        edition's own year (Cambridge, 1916, 2nd ed.) is edition-class, which the inference law
+        excludes; the cited texts are cited by siglum without dates"}
+    places: {posture: unplaced, note: "place and people names ride entry bodies, never a
+        document place"}
+    script: {posture: implied, note: "Latin script with the Old English letters (æ, ð, þ) and
+        the book's length marks (ā, ǣ, ȳ) and ge- signs (+, ±)"}

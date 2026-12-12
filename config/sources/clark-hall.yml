@@ -1,0 +1,24 @@
+clark-hall:
+  adapter: Nabu::Adapters::ClarkHall
+  adopted: "2026-12-13"
+  axes: [germanic]
+  wired: false   # EXPECT 1 dictionary doc → 36,700 ang entries (36,680 articles +
+                 # 20 addenda articles printed in place), 0 errored, 0 rule skips;
+                 # 11,459 crossrefs, all resolved by anchor; eyeball
+                 # `nabu define wyrd --lang ang` ("fate, chance, fortune, destiny"),
+                 # then flip. sha256 pin at the census fetch 2026-12-13:
+                 # 34324665835507e19f644d23f3578c2bb4d1d4f5a6a0fb428e103830aab28077
+                 # (5,548,299 B, Last-Modified 2021-04-11).
+  # J. R. Clark Hall, A Concise Anglo-Saxon Dictionary (2nd ed., Cambridge
+  # 1916) — Project Gutenberg ebook 31543, the HTML edition, one GET from the
+  # project's mirror gutenberg.pglaf.org (the robot policy: "The Project
+  # Gutenberg website is intended for human users only"; mirrors are the
+  # sanctioned automated route). Licence: the catalogue page reads
+  # "Copyright Status: Public domain in the USA." (the author died 1932);
+  # the Project Gutenberg License §1.C: "we do not claim a right to prevent
+  # you from copying, distributing, performing, displaying or creating
+  # derivative works based on the work as long as all references to Project
+  # Gutenberg are removed" — the parse keeps the dictionary region only →
+  # license_class open. Old English headwords, English glosses; beside
+  # bosworth-toller, deliberately unmerged. Family gutenberg-html.
+  sync_policy: manual
