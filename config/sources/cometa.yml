@@ -27,3 +27,7 @@ cometa:
   # (p<page>.r<region>); <page> = the image sequence, also the PDF page.
   # Licence: the record's license field "cc-by-4.0" (Creative Commons
   # Attribution 4.0 International) → attribution.
+  # Overlap: Additional 21218 (Philomena B) is also held as the UD
+  # old-occitan-cronoc treebank. That treebank was built from this corpus's
+  # transcription, checked against the manuscript and segmented. Both are
+  # kept as different layers of one witness.

@@ -108,6 +108,19 @@ module Nabu
     # model's training set, not this corpus), so the manuscript count is
     # the one upstream figure to reconcile, and it holds.
     #
+    # == Overlap with held Old Occitan text
+    #
+    # One manuscript is held in another form. The UD old-occitan-cronoc
+    # treebank is the Roman de Philomena of BL Additional 21218 (manuscript
+    # B), built from THIS corpus's transcription: its README says the
+    # COMETA text "was checked against the manuscript and manually
+    # segmented into sentences and tokens", with some readings corrected.
+    # Both are kept, because they are different layers of one witness. The
+    # treebank gives corrected and annotated sentences; this source gives
+    # the manuscript's own lines and pages. The other UD Old Occitan
+    # treebank (CorAG, seven Gascon legal texts) and the held Occitan
+    # dictionaries do not overlap with this source.
+    #
     # == Axes
     #
     # Language pro (Old Occitan, the registry anchor; the record's own
