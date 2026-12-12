@@ -792,6 +792,8 @@ class PosturesTest < Minitest::Test
     # kaufman-pmed joins pending on the Mayan family mint (myn + its branches
     # and pro stage; nothing Mayan exists in nabu-lects): pending 1→2; manx-texts
     # joins pending on a gv (Manx) anchor mint: 2→3.
-    assert_equal({ "dates" => 48, "codemap" => 25, "identity" => 181, "pending" => 5 }, by_posture)
+    # manx-texts leaves pending for identity — the registry gained the Manx
+    # anchor gv: pending 5→4, identity 181→182.
+    assert_equal({ "dates" => 48, "codemap" => 25, "identity" => 182, "pending" => 4 }, by_posture)
   end
 end

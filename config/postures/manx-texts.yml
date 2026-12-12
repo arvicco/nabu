@@ -2,13 +2,13 @@ sources:
   manx-texts:   # 02-sources row 498
     # kind machine-postured — kind_map.yml facet genre (the manifest's type
     # labels and the collection folders).
-    lect: {posture: pending, note: "candidate: gv (Manx, glottocode manx1243) as a registry anchor
-        under mga, the Goidelic sister of ga and gd, with the 639-3 alias glv → gv in the codemap.
-        Until the node exists every work carries bare gv; the corpus is classical (pre-1930)
-        Manx throughout — the 1748 Bible orthography of the religious prints, the 19th-century
-        newspaper Manx and Edward Faragher's own spelling — with no stage split proposed (the
-        attested record begins with Phillips's Prayer Book, c. 1610, and runs unbroken to the
-        last native speakers). Rows upstream marks as English or Latin carry en / la"}
+    lect: {posture: identity, note: "gv — the registry anchor Manx (glottocode manx1243, under mga
+        beside ga and gd; the codemap aliases 639-3 glv to it). Every work carries bare gv and the
+        bare code is the claim: the corpus is classical (pre-1930) Manx throughout — the 1748 Bible
+        orthography of the religious prints, the 19th-century newspaper Manx and Edward Faragher's
+        own spelling — and the anchor carries no stages (the record before 1700 is the Phillips
+        Prayer Book and a few fragments; nothing separates Early from Late Manx). Rows upstream
+        marks as English or Latin carry en / la"}
     dating: {posture: dated, note: "every taken work dated: the manifest's created date (a
         one-year envelope, the day raw) or its createdCircaStart/End pair, else the fragment
         collections' row Date cells (envelope of the row years) — :structured, no class. The
