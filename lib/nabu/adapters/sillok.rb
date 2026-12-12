@@ -60,9 +60,11 @@ module Nabu
       MANIFEST = Nabu::SourceManifest.new(
         id: "sillok",
         name: "조선왕조실록 원문 — Veritable Records of the Joseon Dynasty (NIKH)",
-        license: "이용허락범위 제한 없음 (data.go.kr datasets 15053647 + 15053646, " \
-                 "useScopeCode COEX07, verified 2026-08-18; KOGL framework) — owner ruling " \
-                 "D47-a: attribution, credit the institute",
+        license: "data.go.kr 15053647 (Taejo–Cheoljong): 공공저작물 : 출처표시 (제 1유형)(인공지능 학습용) — KOGL Type 1, " \
+                 "attribution; data.go.kr 15053646 (Gojong/Sunjong): 공공저작물 : 출처표시, " \
+                 "상업적 이용금지, 변경금지 (제 4유형) — KOGL Type 4, attribution + no commercial " \
+                 "use + no derivatives, carried per document as nc (이용허락범위 re-read " \
+                 "2026-12-12) — owner ruling D47-a: attribution, credit the institute",
         license_class: "attribution",
         upstream_url: "https://www.data.go.kr/data/15053647/fileData.do",
         parser_family: "nikh-xml",

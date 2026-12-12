@@ -22,8 +22,11 @@ class SillokTest < Minitest::Test
   def test_manifest_carries_the_data_go_kr_grant
     manifest = adapter.manifest
     assert_equal "sillok", manifest.id
-    assert_equal "attribution", manifest.license_class, "D47-a: 제한 없음 → attribution, credit the institute"
-    assert_match(/제한 없음/, manifest.license)
+    assert_equal "attribution", manifest.license_class, "D47-a: attribution, credit the institute"
+    assert_includes manifest.license, "공공저작물 : 출처표시 (제 1유형)", "15053647 reads KOGL Type 1"
+    assert_includes manifest.license, "공공저작물 : 출처표시, 상업적 이용금지, 변경금지 (제 4유형)",
+                    "15053646 reads KOGL Type 4"
+    refute_match(/제한 없음/, manifest.license, "the 2026-08-18 reading no longer stands (re-read 2026-12-12)")
     assert_equal "nikh-xml", manifest.parser_family
     assert_match(/국사편찬위원회|National Institute of Korean History/, manifest.credit)
   end
