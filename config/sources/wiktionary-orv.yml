@@ -1,0 +1,19 @@
+wiktionary-orv:   # 02-sources row 528
+  adapter: Nabu::Adapters::WiktionaryOrv
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [slavic]
+  wired: false   # first sync pending: the orv split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 901 entries /
+                 # 6,195 reflex rows (863 etymon + 5,332 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Old East Slavic entries (lang_code orv; "866 distinct
+  # words", 901 records in the 2026-10-30 extraction): the first Old East
+  # Slavic dictionary shelf of any size: lemmas with Proto-Slavic,
+  # Balto-Slavic and Old Church Slavonic etymons and descendant trees into
+  # Ukrainian, Belarusian, Russian and Old Ruthenian. Language orv. Beside it:
+  # the litopys glossaries (three small Old Russian word lists, 61–688
+  # entries) are period glossaries, not a dictionary. The WiktionaryKaikki
+  # mold on the wiktextract route (the split of the shared dump, no request of
+  # its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

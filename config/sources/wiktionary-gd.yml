@@ -1,0 +1,17 @@
+wiktionary-gd:   # 02-sources row 546
+  adapter: Nabu::Adapters::WiktionaryGd
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [celtic]
+  wired: false   # first sync pending: the gd split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 18,271 entries /
+                 # 5,731 reflex rows (5,530 etymon + 201 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Scottish Gaelic entries (lang_code gd; "17,138
+  # distinct words", 18,271 records in the 2026-10-30 extraction): the
+  # library's first Scottish Gaelic dictionary: lemmas with Old Irish, Middle
+  # Irish and Proto-Celtic etymons. Language gla. Beside it: no other Scottish
+  # Gaelic dictionary is held. The WiktionaryKaikki mold on the wiktextract
+  # route (the split of the shared dump, no request of its own); CC BY-SA +
+  # GFDL → attribution.
+  sync_policy: manual

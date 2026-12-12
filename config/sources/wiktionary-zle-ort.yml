@@ -1,0 +1,19 @@
+wiktionary-zle-ort:   # 02-sources row 530
+  adapter: Nabu::Adapters::WiktionaryZleOrt
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [slavic]
+  wired: false   # first sync pending: the zle-ort split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 707 entries /
+                 # 2,814 reflex rows (869 etymon + 1,945 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Old Ruthenian entries (lang_code zle-ort; "692
+  # distinct words", 707 records in the 2026-10-30 extraction): the library's
+  # first Old Ruthenian (Ruthenian, prosta mova) dictionary: the chancery and
+  # literary language of the Grand Duchy of Lithuania, with Old East Slavic
+  # etymons and descendant trees into Ukrainian, Belarusian and Rusyn.
+  # Language zle-ort. Beside it: no Ruthenian dictionary is held (nasovic is
+  # 19th-c. Belarusian). The WiktionaryKaikki mold on the wiktextract route
+  # (the split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

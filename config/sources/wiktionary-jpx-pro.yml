@@ -1,0 +1,19 @@
+wiktionary-jpx-pro:   # 02-sources row 537
+  adapter: Nabu::Adapters::WiktionaryJpxPro
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, japonic]
+  wired: false   # first sync pending: the jpx-pro split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 470 entries /
+                 # 9,349 reflex rows (2 etymon + 9,347 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Proto-Japonic entries (lang_code jpx-pro; "429
+  # distinct words", 470 records in the 2026-10-30 extraction): a
+  # Proto-Japonic reconstruction shelf: reconstructed headwords with
+  # descendant trees into Old Japanese (the wiktionary-ojp crosswalk),
+  # Japanese and the Ryukyuan languages. Language jpx-pro. Beside it:
+  # starling-japet (Starostin's Proto-Japanese, 1,705 entries) is a scholarly
+  # reconstruction inside the Altaic frame; this shelf stands beside it. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

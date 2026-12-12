@@ -1,0 +1,18 @@
+wiktionary-goh:   # 02-sources row 523
+  adapter: Nabu::Adapters::WiktionaryGoh
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [germanic]
+  wired: false   # first sync pending: the goh split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 3,744 entries /
+                 # 26,965 reflex rows (2,293 etymon + 24,672 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Old High German entries (lang_code goh; "3,519
+  # distinct words", 3,744 records in the 2026-10-30 extraction): the first
+  # full Old High German dictionary shelf: lemmas with Proto-West Germanic and
+  # Proto-Germanic etymons and descendant trees into Middle High German,
+  # German and the dialects. Language goh. Beside it: wold-oldhighgerman
+  # (WOLD, 1,258 meanings) is a loanword-typology vocabulary, not a
+  # dictionary. The WiktionaryKaikki mold on the wiktextract route (the split
+  # of the shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

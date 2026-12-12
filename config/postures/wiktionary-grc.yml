@@ -1,0 +1,9 @@
+sources:
+  wiktionary-grc:
+    kind: {posture: unclassified}
+    lect: {posture: identity, note: "grc, the registry anchor; the shelf carries every period Wiktionary files under Ancient Greek (Homeric to Koine) under one code and no per-entry date, so no stage is claimed"}
+    dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
+        attestation dates as fields; quotation years, where present, ride entry bodies"}
+    places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name
+        entries ride as entries"}
+    script: {posture: implied, note: "Greek polytonic headwords, the language's written norm"}

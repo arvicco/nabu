@@ -1,0 +1,19 @@
+wiktionary-ang:   # 02-sources row 521
+  adapter: Nabu::Adapters::WiktionaryAng
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [germanic]
+  wired: false   # first sync pending: the ang split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 68,904 entries /
+                 # 114,644 reflex rows (10,819 etymon + 103,825 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Old English entries (lang_code ang; "66,074 distinct
+  # words", 68,904 records in the 2026-10-30 extraction): the second Old
+  # English dictionary beside Bosworth–Toller: Wiktionary's lemmas and
+  # inflected forms with Proto-West Germanic and Proto-Germanic etymons and
+  # descendant trees into Middle English, Scots and English. Language ang.
+  # Beside it: bosworth-toller (Bosworth & Toller, 62,815 entries) is the
+  # scholarly dictionary and stays primary. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

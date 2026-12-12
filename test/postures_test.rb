@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 264, lect.size,
+    assert_equal 290, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -810,6 +810,6 @@ class PosturesTest < Minitest::Test
     # birchbark leaves the declarations — the orv-birchbark-novgorod rule
     # machine-postures it (Old Novgorodian on the Novgorod-land letters):
     # pending 3→2.
-    assert_equal({ "dates" => 48, "codemap" => 25, "identity" => 188, "pending" => 3 }, by_posture)
+    assert_equal({ "dates" => 48, "codemap" => 36, "identity" => 197, "pending" => 9 }, by_posture)
   end
 end

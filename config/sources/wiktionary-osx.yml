@@ -1,0 +1,17 @@
+wiktionary-osx:   # 02-sources row 524
+  adapter: Nabu::Adapters::WiktionaryOsx
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [germanic]
+  wired: false   # first sync pending: the osx split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 2,337 entries /
+                 # 9,860 reflex rows (1,714 etymon + 8,146 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Old Saxon entries (lang_code osx; "2,236 distinct
+  # words", 2,337 records in the 2026-10-30 extraction): the library's first
+  # Old Saxon dictionary: lemmas with Proto-West Germanic and Proto-Germanic
+  # etymons and descendant trees into Middle Low German and Low German.
+  # Language osx. Beside it: no other Old Saxon dictionary is held. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

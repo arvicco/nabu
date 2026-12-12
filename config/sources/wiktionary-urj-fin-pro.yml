@@ -1,0 +1,20 @@
+wiktionary-urj-fin-pro:   # 02-sources row 531
+  adapter: Nabu::Adapters::WiktionaryUrjFinPro
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # first sync pending: the urj-fin-pro split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 3,188 entries /
+                 # 30,477 reflex rows (1,696 etymon + 28,781 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Proto-Finnic entries (lang_code urj-fin-pro; "3,013
+  # distinct words", 3,188 records in the 2026-10-30 extraction): the
+  # library's first Proto-Finnic reconstruction shelf: reconstructed headwords
+  # with Proto-Uralic, Proto-Finno-Permic and Germanic/Baltic loan etymons and
+  # descendant trees into Finnish, Estonian, Võro, Votic, Ingrian, Karelian,
+  # Veps and Livonian. Language urj-fin-pro. Beside it: uralex (UraLex 2.0,
+  # 3,792 Uralic basic-vocabulary cognate sets) covers basic vocabulary across
+  # the family, not Proto-Finnic as a lexicon. The WiktionaryKaikki mold on
+  # the wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

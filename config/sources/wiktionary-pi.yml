@@ -1,0 +1,18 @@
+wiktionary-pi:   # 02-sources row 543
+  adapter: Nabu::Adapters::WiktionaryPi
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [indic]
+  wired: false   # first sync pending: the pi split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 10,706 entries /
+                 # 3,609 reflex rows (1,870 etymon + 1,739 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Pali entries (lang_code pi; "8,830 distinct words",
+  # 10,706 records in the 2026-10-30 extraction): a Pali dictionary of
+  # Wiktionary's lemmas with Sanskrit etymons and descendant trees into Thai,
+  # Khmer, Burmese and Lao — and headwords in the several scripts Pali is
+  # written in. Language pli. Beside it: dpd (the Digital Pāḷi Dictionary,
+  # 89,763 entries) is far fuller and stays primary. The WiktionaryKaikki mold
+  # on the wiktextract route (the split of the shared dump, no request of its
+  # own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

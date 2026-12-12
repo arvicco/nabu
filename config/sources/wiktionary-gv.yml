@@ -1,0 +1,16 @@
+wiktionary-gv:   # 02-sources row 545
+  adapter: Nabu::Adapters::WiktionaryGv
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [celtic]
+  wired: false   # first sync pending: the gv split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 3,627 entries /
+                 # 2,289 reflex rows (2,287 etymon + 2 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Manx entries (lang_code gv; "3,199 distinct words",
+  # 3,627 records in the 2026-10-30 extraction): the library's first Manx
+  # dictionary: lemmas with Old and Middle Irish, Proto-Celtic and PIE
+  # etymons. Language glv. Beside it: no other Manx dictionary is held. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual
