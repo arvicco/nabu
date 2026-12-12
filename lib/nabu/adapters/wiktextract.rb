@@ -8,6 +8,7 @@ require "zlib"
 
 require_relative "../byte_progress"
 require_relative "../redirect_follow"
+require_relative "../fetch/wiki_fetch"
 
 module Nabu
   module Adapters
@@ -374,7 +375,7 @@ module Nabu
         def part_meta_path = "#{part_path}.json"
 
         def head!
-          response = @http.head(@url)
+          response = @http.head(@url, nil, { "User-Agent" => Nabu::WikiFetch::USER_AGENT })
           unless response.status == 200
             raise Nabu::FetchError, "wiktextract: HEAD #{@url} answered HTTP #{response.status}"
           end
@@ -419,8 +420,10 @@ module Nabu
                                   "re-run the sync to resume from the .part file"
         end
 
+        # Named the house way: the host serves an HTTP library's default
+        # client name at about a fifteenth of the speed (measured 2026-12-12).
         def stream!(offset, remote)
-          headers = {}
+          headers = { "User-Agent" => Nabu::WikiFetch::USER_AGENT }
           if offset.positive?
             headers["Range"] = "bytes=#{offset}-"
             headers["If-Range"] = remote[:etag] || remote[:last_modified]

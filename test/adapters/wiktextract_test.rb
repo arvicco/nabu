@@ -177,6 +177,10 @@ class WiktextractTest < Minitest::Test
                                            .sync!
       assert_equal body, File.binread(File.join(dir, "dump.gz"))
       refute File.exist?(File.join(dir, "dump.gz.part"))
+      # Both requests name the client the house way (the host serves the
+      # HTTP library's default client name at a fraction of the speed).
+      assert_requested(:head, URL, headers: { "User-Agent" => %r{\Anabu/} })
+      assert_requested(:get, URL, headers: { "User-Agent" => %r{\Anabu/} })
     end
   end
 
