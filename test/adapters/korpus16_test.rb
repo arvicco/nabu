@@ -326,6 +326,32 @@ module Adapters
       end
     end
 
+    # The crawl-list hook the trickle runner calls before its first slice:
+    # a never-synced tree gets the index (one GET, no reading page); a
+    # held index is left to the syncs.
+    def test_the_crawl_list_hook_fetches_the_index_only_when_none_is_held
+      stub_portal
+      Dir.mktmpdir do |dir|
+        adapter = quiet
+        assert Nabu::PacedCrawl.seeds_census?(adapter)
+        assert adapter.paced_crawls(dir).values.all?(&:universe_empty?), "a never-synced tree holds no list"
+        note = adapter.ensure_crawl_census!(dir)
+        assert_equal "index: 5 book(s)", note
+        refute adapter.paced_crawls(dir).values.any?(&:universe_empty?), "the crawl now has its list"
+        assert_nil adapter.ensure_crawl_census!(dir), "a held index is not fetched again"
+        assert_requested :get, Adapter::INDEX_URL, times: 1
+        refute File.exist?(File.join(dir, "books")), "the hook fetches no reading page"
+      end
+    end
+
+    def test_the_crawl_list_hook_raises_when_the_index_lists_no_book
+      stub_request(:get, Adapter::INDEX_URL).to_return(status: 200, body: "<html><body></body></html>")
+      Dir.mktmpdir do |dir|
+        error = assert_raises(Nabu::FetchError) { quiet.ensure_crawl_census!(dir) }
+        assert_match(/no books/, error.message)
+      end
+    end
+
     def test_an_index_without_books_aborts
       stub_request(:get, Adapter::INDEX_URL).to_return(status: 200, body: "<html><body></body></html>")
       Dir.mktmpdir do |dir|
