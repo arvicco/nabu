@@ -1,0 +1,32 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+# URLs are pinned at commit 02768b0c37d6102be4899fc0eb57f9d348195243 (the
+# retrieval snapshot; master moves).
+source: pdlrefwk
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: data/viaf66541464/001/viaf66541464.001.perseus-eng1.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-pdlrefwk/02768b0c37d6102be4899fc0eb57f9d348195243/data/viaf66541464/001/viaf66541464.001.perseus-eng1.xml
+    whole: false
+    trim: header + letter Α (n0-n3, n3639) + letter Λ (λόγος, n19870); closing tags re-added (20 MB -> 17 KB)
+  - path: data/viaf88890045/001/viaf88890045.001.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-pdlrefwk/02768b0c37d6102be4899fc0eb57f9d348195243/data/viaf88890045/001/viaf88890045.001.xml
+    whole: false
+    trim: line 1 + header + front + letter A (abactores, abaculus, aediles, arena); closing tags re-added (24 MB -> 64 KB)
+  - path: data/viaf88890045/002/viaf88890045.002.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-pdlrefwk/02768b0c37d6102be4899fc0eb57f9d348195243/data/viaf88890045/002/viaf88890045.002.xml
+    whole: false
+    trim: header + letter A (abacaenum, abae, abdera); closing tags re-added (31 MB -> 26 KB)
+  - path: data/viaf88890045/003/viaf88890045.003.perseus-eng1.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-pdlrefwk/02768b0c37d6102be4899fc0eb57f9d348195243/data/viaf88890045/003/viaf88890045.003.perseus-eng1.xml
+    whole: false
+    trim: header + letter A (abaeus 1, abantidas 1, abdias 1, antipater 13 with 13a and 14); closing tags re-added (36 MB -> 27 KB)
+  - path: data/viaf32364342/001/viaf32364342.001.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-pdlrefwk/02768b0c37d6102be4899fc0eb57f9d348195243/data/viaf32364342/001/viaf32364342.001.xml
+    whole: false
+    trim: the first 45 lines — the rejected Zoëga file's specimen
+  - path: data/viaf39744457/001/viaf39744457.001.perseus-eng1.xml
+    url: https://raw.githubusercontent.com/PerseusDL/canonical-pdlrefwk/02768b0c37d6102be4899fc0eb57f9d348195243/data/viaf39744457/001/viaf39744457.001.perseus-eng1.xml
+    whole: false
+    trim: the first 230 lines — the rejected grammar's specimen

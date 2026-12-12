@@ -240,4 +240,46 @@ class LexiconTeiParserTest < Minitest::Test
     resolved = db[:dictionary_crossrefs].where(kind: "etym").to_h { |row| [row[:target], row[:to_entry_id]] }
     assert_equal({ "bis" => nil, "metrum" => metrum }, resolved, "bis is not held in the fixture — honestly unresolved")
   end
+
+  # -- the Middle Liddell shape (canonical-pdlrefwk): <entry>, not
+  # <entryFree>; Unicode Greek text under a betacode @key; the base-word
+  # pointer is an <xr><ref> inside <etym>.
+
+  MIDDLE_LIDDELL = File.join(Nabu::TestSupport.fixtures("pdlrefwk"),
+                             "data/viaf66541464/001/viaf66541464.001.perseus-eng1.xml")
+
+  def middle_liddell
+    @middle_liddell ||= Nabu::Adapters::LexiconTeiParser.new.entries(
+      MIDDLE_LIDDELL, language: "grc", entry_element: "entry", key_betacode: true, etym: :xr
+    )
+  end
+
+  def test_middle_liddell_entries_stream_from_the_entry_element
+    assert_equal %w[n0 n1 n2 n3 n3639 n19870], middle_liddell.map(&:entry_id)
+  end
+
+  def test_middle_liddell_keeps_unicode_text_and_folds_the_betacode_key
+    logos = middle_liddell.find { |e| e.entry_id == "n19870" }
+    assert_equal "λόγος", logos.headword
+    assert_equal "λογοσ", logos.headword_folded
+    assert_equal "lo/gos", logos.key_raw
+    assert_equal "the word", logos.gloss
+    assert_includes logos.body, "Lat. oratio"
+    assert_includes logos.body, "ὡς ἔχει λόγον, = ὡς ἔοικεν, Dem.:—",
+                    "the DTD-defined &equals;/&mdash; resolve instead of vanishing"
+    homograph = middle_liddell.find { |e| e.entry_id == "n3" }
+    assert_equal "αατοσ", homograph.headword_folded, "the trailing homograph digit folds off"
+  end
+
+  def test_middle_liddell_etym_refs_become_etym_crossrefs
+    aages = middle_liddell.find { |e| e.entry_id == "n1" }
+    assert_equal([%w[etym ἄγνυμι αγνυμι]], aages.crossrefs.map { |x| [x.kind, x.target, x.target_folded] })
+    logos = middle_liddell.find { |e| e.entry_id == "n19870" }
+    assert_equal "λεγω", logos.crossrefs.first.target_folded, "the pointer's homograph digit folds off"
+  end
+
+  def test_the_lsj_defaults_are_unchanged_by_the_new_options
+    menis = parse(LSJ_MU, language: "grc", betacode: true).find { |e| e.key_raw == "mh=nis" }
+    assert_equal "μῆνις", menis.headword
+  end
 end

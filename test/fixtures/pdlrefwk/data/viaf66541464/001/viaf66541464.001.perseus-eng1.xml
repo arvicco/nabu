@@ -1,0 +1,269 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE TEI.2 PUBLIC "-//TEI P4//DTD Main DTD Driver File//EN" "http://www.tei-c.org/Vault/P4/xml/schema/dtd/tei2.dtd" [
+                        <!ENTITY % TEI.XML "INCLUDE">
+                        <!ENTITY % PersDict PUBLIC "-//Perseus P4//DTD Perseus Dictionaries//EN" "http://www.perseus.tufts.edu/DTD/1.0/PersDict.dtd" >
+                        %PersDict;]>
+<TEI.2>
+  <teiHeader type="text">
+  <fileDesc>
+  <titleStmt>
+	<title>An Intermediate Greek-English Lexicon</title>
+	<title type="sub">Machine readable text</title>
+	<author>Henry George Liddell</author>
+	<author>Robert Scott</author>
+      <respStmt>
+          <resp>Prepared under the supervision of</resp>
+          <name>Lisa Cerrato</name>
+          <name>William Merrill</name>
+          <name>Elli Mylonas</name>
+          <name>David Smith</name>
+      </respStmt>
+      <funder n="org:AnnCPB">Annenberg Foundation</funder>
+
+  </titleStmt>
+      <publicationStmt>
+          <publisher>Trustees of Tufts University</publisher>
+          <pubPlace>Medford, MA</pubPlace>
+          <authority>Perseus Project</authority>
+      </publicationStmt>
+  <sourceDesc>
+	<biblStruct>
+	  <monogr>
+	  <author>Liddell and Scott</author>
+	  <title>An Intermediate Greek-English Lexicon</title>
+	  <imprint>
+	  <pubPlace>Oxford</pubPlace>
+	  <publisher>Clarendon Press</publisher>
+	  <date>1889</date>
+	  </imprint>
+	  </monogr>
+	  <idno type="ISBN">0199102066</idno>
+	</biblStruct>
+  </sourceDesc>
+  </fileDesc>
+
+  <encodingDesc>
+  <refsDecl doctype="TEI.2">
+	<state unit="entry" n="chunk"/>
+  </refsDecl>
+  <refsDecl doctype="TEI.2">
+	<state unit="alphabetic letter"/>
+	<state unit="entry" n="chunk"/>
+  </refsDecl>
+  </encodingDesc>
+  
+  <profileDesc>
+  <langUsage>
+      <language id="en">English</language>
+      <language id="greek">Greek</language>
+      <language id="la">Latin</language>
+      <language id="fr">French</language>
+  </langUsage>
+  </profileDesc>
+  
+  <revisionDesc>
+  <change><date>28 Jan 1998</date>
+	<respStmt><name>DAS</name><resp>ed.</resp></respStmt>
+	<item>
+$Log: ml.xml,v $
+Revision 1.11  2014-12-23 16:32:05  lcerrato
+added numerical notations for pi entry. Needs to be done throughout text.
+
+Revision 1.10  2014-11-14 18:43:49  lcerrato
+accent in wrong place genitive of xqw/n
+
+Revision 1.9  2011-03-31 19:30:35  lcerrato
+minor fixes with english appearing in greek tags, etc.
+
+Revision 1.8  2011-03-29 14:55:13  lcerrato
+removed &lpar; and &rpar; from within Greek tags as these were unbalanced and causing user confusion when looking at the xml text
+
+Revision 1.7  2011-03-24 15:40:44  lcerrato
+continued commenting out exclamation points which were being used to indicate roots and fixed root text to upper case letters as in text, found roots which had not been marked as such
+
+Revision 1.6  2011-03-24 01:59:44  lcerrato
+commented out exclamation points which were being used to indicate roots and fixed root text to upper case letters as in text
+
+Revision 1.5  2011-03-23 21:53:51  lcerrato
+put english words which appear in note tags labeled greek into foreign lang tags (doric, ionic, attic, etc) and commented out stray exclamation points which began 790 greek words in note tags; not sure if the exclamation points serve a purpose or are remnant of other work
+
+Revision 1.4  2011-03-23 16:48:37  lcerrato
+removed failing on lembuf [] text which was breaking up entries and must have been inserted as an error
+
+Revision 1.3  2011-03-23 16:38:02  lcerrato
+fixed typos lampa/so=a kadd|e XXX r(|e/os and incorrect diaresis tagging +i to i/+; also fixed a_privat, a_copul, and a_euphon to include initial alpha but kept these designations in comments in case they are used elsewhere in P
+
+Revision 1.2  2010/07/13 20:51:23  lcerrato
+pryaed for by the people changed to prayed for by the people
+
+Revision 1.1  2009/12/01 18:27:59  rsingh04
+moved more xml files around based on copyright status
+
+Revision 1.9  2009/09/08 20:35:12  lcerrato
+fixed typo
+
+Revision 1.8  2009/07/31 18:40:25  rsingh04
+removed long and short marks from key attribute in entryFree tags so user can access any entry from the jump box without needing to input those marks
+
+Revision 1.7  2009/06/19 17:40:17  rsingh04
+changed D.H. to dh in entry keys
+
+Revision 1.6  2009/05/19 21:05:48  lcerrato
+fixed bad bibls
+
+Revision 1.5  2009/01/21 20:37:09  lcerrato
+fixed 20 obols to seven obols in entry for shekel
+
+Revision 1.4  2004/12/14 19:42:20  packel
+added entry/sense ids; fixed bad empty tags
+
+Revision 1.3  2004/12/03 20:11:37  packel
+corrected some duplicate keys caused by fixing the compound verbs
+
+Revision 1.2  2004/12/02 23:29:11  packel
+added key attributes to compound verb entries
+
+Revision 1.1  2004/11/22 17:07:40  packel
+converted to P4/XML
+	
+Revision 1.20  2004/10/18 18:17:47  packel
+added div0s; changed orth 'a)da/mas,' to a)da/mas
+
+Revision 1.19  2004/10/07 14:18:11  packel
+removed &ast;s in entry keys
+
+Revision 1.18  2004/10/05 21:34:13  packel
+Aligned dictionary entries with the LSJ.
+
+Revision 1.17  2004/09/08 15:49:42  packel
+Changed doctype to TEI P4
+
+Revision 1.16  2004/09/01 15:44:25  packel
+Fixed thirty-odd words that had multiple entries but no number afterward to
+differentiate the entries (e.g., si=gma, si=gma is now si=gma1, si=gma2).
+
+Revision 1.15  2004/06/15 19:31:34  lcerrato
+changed nothwithstanding to notwithstanding
+
+Revision 1.14  2003/02/04 21:21:51  lcerrato
+fixed typo kuma entry swoln to swollen
+
+Revision 1.13  2001/12/05 15:15:58  gcrane
+shifted the lemma for "pa/nth" to be "pa/nth|"
+
+Revision 1.12  2001/04/20 21:58:57  dasmith
+Added funder.
+
+Revision 1.11  2001/04/05 18:26:02  lcerrato
+added trans tags to noeo^ entry where missing
+
+Revision 1.10  2000/10/06 23:20:04  dasmith
+Tagged inflectional info as Greek.
+
+Revision 1.9  2000/10/06 21:44:13  dasmith
+Added author and ISBN to head.
+Use new DTD subset.
+Explicitly tag lemmata and cross references as Greek.
+
+Revision 1.8  2000/03/04 20:25:11  dasmith
+Standardized language IDs.
+Added key attribute to entry.
+
+Revision 1.7  1998/08/24 19:15:31  jrydberg
+finished trans tags and added new prep. defs.
+
+Revision 1.6  1998/08/20 17:12:45  jrydberg
+Included greek words within trans tags where appropriate
+
+Revision 1.5  1998/08/19 20:50:08  jrydberg
+Replaced all "(trans) or (/trans)" with " or "
+
+Revision 1.4  1998/08/19 18:23:58  jrydberg
+Corrected trans tagging for short defs. through a)mfote/rwqen.
+
+Revision 1.3  1998/08/17 20:24:43  jrydberg
+*** empty log message ***
+
+Revision 1.2  1998/08/17 19:38:25  jrydberg
+Updated entry for *)agamemno/neos
+
+Revision 1.1  1998/08/14 15:38:33  textgod
+Added to repository.
+
+</item>
+</change>
+</revisionDesc>
+</teiHeader>
+<text>
+<body>
+<div0 n="*a" type="alphabetic letter">
+<head lang="greek">Α</head>
+<entry id="n0" type="main" key="a)a/atos">
+<form><orth lang="greek" extent="full">ἀάατος</orth></form>
+<etym><foreign lang="greek">ἀάα_τος</foreign> from <foreign lang="greek">α</foreign> privat. <!-- a_privat --> <foreign lang="greek">ἀάω.</foreign></etym>
+<sense id="n0.0" n="0" level="0"><foreign lang="greek">ἀάα_τος</foreign>: in <usg>Il.</usg> with penult. long, <trans><tr>not to be injured, inviolable</tr></trans>, <foreign lang="greek">νῦν μοι ὄμοσσον ἀάα_τον Στυγὸς ὕδωρ</foreign>, because the gods swore their most binding oaths thereby.</sense>
+<etym><foreign lang="greek">ἀάατος</foreign> from <foreign lang="greek">α</foreign> copulat. <!-- a_copul -->, <foreign lang="greek">ἀάω.</foreign></etym>
+<sense id="n0.1" n="0" level="0"><foreign lang="greek">ἀάατος</foreign>: in <usg>Od.</usg> with penult. short, <trans><tr>hurtful, perilous, aweful</tr></trans>; <foreign lang="greek">ἄεθλος ἀάατος.</foreign></sense>
+</entry>
+
+<entry id="n1" type="main" key="a)agh/s">
+<form><orth lang="greek" extent="full">ἀαγής</orth></form>
+<etym><xr><ref lang="greek" targOrder="U">ἄγνυμι</ref></xr></etym>
+<sense id="n1.0" n="0" level="0"><trans><tr>unbroken, not to be broken, hard, strong</tr></trans>, <usg>Od.</usg>, <usg>Theocr.</usg></sense>
+</entry>
+
+<entry id="n2" type="main" key="a)/aptos">
+<form><orth lang="greek" extent="full">ἄαπτος</orth></form>
+<etym><xr><ref lang="greek" targOrder="U">ἅπτομαι</ref></xr></etym>
+<sense id="n2.0" n="0" level="0"><trans><tr>not to be touched, resistless, invincible</tr></trans>, <foreign lang="greek">χεῖρες ἄαπτοι</foreign> <usg>Hom.</usg>, <usg>Hes.</usg></sense>
+</entry>
+
+<entry id="n3" type="main" key="a)/atos1">
+<form><orth lang="greek" extent="full">ἄατος</orth></form>
+<etym><foreign lang="greek">ἄω</foreign> C</etym>
+<sense id="n3.0" n="0" level="0"><trans><tr>insatiate</tr></trans>, c. gen., <foreign lang="greek">Ἄρης ἆτος πολέμοιο</foreign> <usg>Il.</usg></sense>
+</entry>
+
+
+<entry id="n3639" type="cv" key="a)pala/omai">
+<form><orth lang="greek" extent="full">ἀπαλάομαι</orth></form>
+<sense id="n3639.0" n="0" level="0">Pass. <trans><tr>to go astray, wander</tr></trans>, <usg>Hes.</usg></sense>
+</entry>
+
+</div0>
+<div0 n="*l" type="alphabetic letter">
+<head lang="greek">Λ</head>
+<entry id="n19870" type="main" key="lo/gos">
+<form><orth lang="greek" extent="full">λόγος</orth></form>
+<note lang="greek" type="alt" anchored="yes">λόγος, ὁ,</note>
+<etym><xr><ref lang="greek" targOrder="U">λέγω3</ref></xr></etym>
+<sense id="n19870.0" n="0" level="0">(A) <trans><tr>the word</tr> or <tr>that by which the inward thought is expressed</tr></trans>, Lat. <foreign lang="la">oratio</foreign>;  and, (B) <trans><tr>the inward thought itself</tr></trans>, Lat. <foreign lang="la">ratio.</foreign></sense>
+<sense id="n19870.1" n="A" level="1">Lat. <foreign lang="la">vox, oratio, that which is said</foreign> or <trans><tr>spoken</tr></trans>: </sense>
+<sense id="n19870.2" n="I" level="2"><trans><tr>a word</tr></trans>, pl. <trans><tr>words</tr></trans>, i. e. <trans><tr>language, talk</tr></trans>, <usg>Hom.</usg>, etc.;  <foreign lang="greek">λόγου ἕνεκα</foreign>, Lat. <foreign lang="la">dicis causa</foreign>, merely for <trans><tr>talking's</tr></trans> sake, <usg>Plat.</usg>;  <foreign lang="greek">λόγῳ</foreign> <trans><tr>in word, in pretence</tr></trans>, opp. to  <foreign lang="greek">ἔργῳ</foreign> (in deed, in reality), <usg>Hdt.</usg>, attic</sense>
+<sense id="n19870.3" n="II" level="2"><trans><tr>a word, saying, statement</tr></trans>, <usg>Thuc.</usg>: <trans><tr>an oracle</tr></trans>, <usg>Pind.</usg>, <usg>Plat.</usg>:&mdash; <trans><tr>a saying, maxim, proverb</tr></trans>, <usg>Pind.</usg>, <usg>Aesch.</usg></sense>
+<sense id="n19870.4" n="2" level="3"><trans><tr>an assertion, promise</tr></trans>, <usg>Soph.</usg></sense>
+<sense id="n19870.5" n="3" level="3"><trans><tr>a resolution</tr></trans>, <foreign lang="greek">κοινῷ λ.</foreign> by common <trans><tr>consent</tr></trans>, <usg>Hdt.</usg></sense>
+<sense id="n19870.6" n="4" level="3"><trans><tr>a condition</tr></trans>, <foreign lang="greek">ἐπὶ λόγῳ τοιῷδε</foreign> <usg>id=Hdt.</usg></sense>
+<sense id="n19870.7" n="5" level="3"><trans><tr>a command</tr></trans>, <usg>Aesch.</usg></sense>
+<sense id="n19870.8" n="III" level="2"><trans><tr>speech, discourse, conversation</tr></trans>, <foreign lang="greek">εἰς λόγους ἐλθεῖν, συνελθεῖν, ἀφικέσθαι τινί</foreign> <usg>Hdt.</usg>, attic; <foreign lang="greek">λόγου μεῖζον, κρεῖσσον</foreign> beyond <trans><tr>expression</tr></trans>, <usg>Hdt.</usg>, <usg>Thuc.</usg>; <foreign lang="greek">λόγου ἄξιον</foreign> worth <trans><tr>mention</tr></trans>, <usg>Hdt.</usg></sense>
+<sense id="n19870.9" n="2" level="3"><trans><tr>right of speech, power to speak</tr></trans>, <foreign lang="greek">λόγον αἰτεῖσθαι</foreign> <usg>Thuc.</usg>;  <foreign lang="greek">διδόναι</foreign> <usg>Xen.</usg></sense>
+<sense id="n19870.10" n="3" level="3"><trans><tr>talk</tr></trans> about one, <trans><tr>report, repute</tr></trans>, Lat. <foreign lang="la">fama</foreign>, <foreign lang="greek">λόγος</foreign>, <usg>Hdt.</usg>, attic;  <foreign lang="greek">λόγος ἐστί, λόγος ἔχει, κατέχει, φέρεται</foreign>, c. acc. et inf., so <trans><tr>the story</tr></trans> goes, Lat. <foreign lang="la">fama fert</foreign>, <usg>Hdt.</usg>, attic</sense>
+<sense id="n19870.11" n="4" level="3"><trans><tr>speech, language</tr></trans>, <usg>Plat.</usg></sense>
+<sense id="n19870.12" n="IV" level="2"><trans><tr>a saying, tale, story</tr></trans>, opp. on the one hand to mere fable (<foreign lang="greek">μῦθος</foreign>), on the other, to regular history  (<foreign lang="greek">ἱστορία</foreign>), <usg>Hdt.</usg>, <usg>Thuc.</usg>, etc.: then, <trans><tr>a fictitious story, fable</tr></trans>, like those of Aesop, <usg>Hdt.</usg>, <usg>Plat.</usg></sense>
+<sense id="n19870.13" n="2" level="3"><trans><tr>a narrative</tr></trans>, and in pl. <trans><tr>histories, history</tr></trans>, <usg>Hdt.</usg>: in sg. <trans><tr>one part of such a work</tr></trans>, <usg>id=Hdt.</usg></sense>
+<sense id="n19870.14" n="V" level="2">generally, <trans><tr>prose-writing, prose</tr></trans>, <usg>Xen.</usg>, etc.</sense>
+<sense id="n19870.15" n="VI" level="2"><trans><tr>a speech, oration</tr></trans>, <usg>Oratt.</usg></sense>
+<sense id="n19870.16" n="VII" level="2">like <foreign lang="greek">ῥῆμα</foreign>, <trans><tr>the thing spoken of, the subject</tr> or <tr>matter of the</tr></trans>  <foreign lang="greek">λόγος</foreign>, <usg>Hdt.</usg>, attic</sense>
+<sense id="n19870.17" n="VIII" level="2"><trans><tr>that which is stated, a proposition, position, principle</tr></trans>, <usg>Plat.</usg>: also  = <ref lang="greek" targOrder="U">ὁρισμός</ref>, <trans><tr>a definition</tr></trans>, <usg>id=Plat.</usg></sense>
+<sense id="n19870.18" n="B" level="1">Lat. <foreign lang="la">ratio, thought, reason</foreign>, <foreign lang="greek">οὐκ ἔχει λόγον</foreign> admits not of <trans><tr>reason</tr></trans>, <usg>Soph.</usg>;  <foreign lang="greek">ὀρθὸς λ.</foreign> <usg>Plat.</usg>;  <foreign lang="greek">ὡς ἔχει λόγον, &equals; ὡς ἔοικεν</foreign>, <usg>Dem.</usg>:&mdash; <foreign lang="greek">κατὰ λόγον</foreign> agreeably to <trans><tr>reason</tr></trans>, <usg>Plat.</usg>;  <foreign lang="greek">μετὰ λόγου</foreign> <usg>id=Plat.</usg></sense>
+<sense id="n19870.19" n="2" level="3"><trans><tr>an opinion, expectation</tr></trans>, <usg>Hdt.</usg></sense>
+<sense id="n19870.20" n="3" level="3"><trans><tr>a reason, ground, plea</tr></trans>, <usg>Soph.</usg>, etc.;  <foreign lang="greek">ἐκ τίνος λόγου</foreign>;  on what <trans><tr>ground?</tr></trans> <usg>Aesch.</usg>;  <foreign lang="greek">ἐξ οὐδενὸς λ.</foreign> <usg>Soph.</usg>, etc.</sense>
+<sense id="n19870.21" n="4" level="3"><foreign lang="greek">ὁ λόγος αἱρέει</foreign>, c. acc. et inf., <trans><tr>it stands to reason that . .</tr></trans> , Lat. <foreign lang="la">ratio evincit</foreign>, <usg>Hdt.</usg></sense>
+<sense id="n19870.22" n="II" level="2"><trans><tr>account, consideration, esteem, regard</tr></trans>, <foreign lang="greek">λόγον βροτῶν οὐκ ἔσχεν οὐδένα</foreign> <usg>Aesch.</usg>;  <foreign lang="greek">Μαρδονίου λόγος οὐδεὶς γίγνεται</foreign> <usg>Hdt.</usg>;  <foreign lang="greek">λόγου οὐδενὸς γενέσθαι</foreign> to be of no <trans><tr>account</tr></trans>, <usg>id=Hdt.</usg>;  <foreign lang="greek">λόγου ποιεῖσθαί τινα</foreign> or  <foreign lang="greek">τι</foreign>, to make <trans><tr>account of</tr></trans> a person or thing, <usg>id=Hdt.</usg>;&mdash;so, <foreign lang="greek">ἐν οὐδενὶ λόγῳ ποιεῖσθαι</foreign> <usg>id=Hdt.</usg>;&mdash; <foreign lang="greek">ἐν ἀνδρὸς λόγῳ εἶναι</foreign> <trans><tr>to be reckoned</tr></trans> as a man, <usg>id=Hdt.</usg></sense>
+<sense id="n19870.23" n="2" level="3"><trans><tr>an account</tr></trans>, <foreign lang="greek">λόγον διδόναι τινός</foreign> to give <trans><tr>an account</tr></trans> of a thing, <usg>id=Hdt.</usg>, attic; so, <foreign lang="greek">λόγον παρέχειν</foreign> <usg>Plat.</usg>;  <foreign lang="greek">λ. λαμβάνειν παρά τινος</foreign> <usg>Dem.</usg>;  <foreign lang="greek">λ. ἀπαιτεῖν</foreign> <usg>id=Dem.</usg>; <foreign lang="greek">ὑπέχειν</foreign> <usg>Plat.</usg>, <usg>Dem.</usg>, etc.;  <foreign lang="greek">ἐγγράφειν</foreign> <usg>Dem.</usg>, etc.;  <foreign lang="greek">ἀποφέρειν</foreign> <usg>Aeschin.</usg>; cf.  <foreign lang="greek">λογιστής.</foreign> </sense>
+<sense id="n19870.24" n="III" level="2"><trans><tr>due relation, proportion, analogy</tr></trans>, <foreign lang="greek">κατὰ λόγον τινός</foreign> or  <foreign lang="greek">τινί</foreign> <usg>Hdt.</usg>, attic</sense>
+<sense id="n19870.25" n="C" level="1"><foreign lang="greek">Ὁ ΛΟΓ́ΟΣ</foreign>, the <trans><tr>Logos</tr></trans> or Word, comprising both senses of <trans><tr>Thought</tr></trans> and <trans><tr>Word</tr></trans>, <usg>NTest.</usg></sense>
+</entry>
+</div0>
+</body></text></TEI.2>

@@ -4,6 +4,7 @@ require "nokogiri"
 
 require_relative "../betacode"
 require_relative "../normalize"
+require_relative "named_entities"
 
 module Nabu
   module Adapters
@@ -42,6 +43,9 @@ module Nabu
     #   XR_KINDS for the census.
     class LexiconTeiParser
       ENTRY_ELEMENT = "entryFree"
+      # Strict as before, minus the per-reference "Entity not defined"
+      # warnings the unfetchable DTD would print (resolved in #entry_dom).
+      READER_OPTIONS = Nokogiri::XML::ParseOptions.new.nowarning
 
       # First <tr> or italic run of the FIRST sense, in document order,
       # skipping quote translations (anything inside <cit>) and grammatical
@@ -97,6 +101,11 @@ module Nabu
       #     "derived" (UP) reflex per Greek item.
       # Everything else is prose ("id.", "from the root tem, whence also
       # temno") and mints nothing — never a guess at prose.
+      #
+      # :xr — the Middle Liddell marks its base word as a tagged pointer,
+      # <etym><xr><ref targOrder="U">ἄγνυμι</ref></xr></etym>; such an
+      # <xr> becomes an "etym" crossref (instead of "see") and the etym's
+      # prose mints nothing.
       #
       # Lewis & Short's cognate-language labels → catalog tags, the closed
       # table (label census over the 1,995 cognate-chain etyms, counts in
@@ -158,16 +167,24 @@ module Nabu
       LS_FORM_AFTER_LABEL = /\A,?\s*(?:root\s+(?:in\s+)?)?(?<word>\p{L}[\p{L}\p{M}'’-]*+)(?<abbrev>\.?)/
 
       # Parse +path+ and return its DictionaryEntry values in file order.
-      # +etym+ turns on <etym> mining (:lsj or :lewis_short, class note);
-      # nil (the default) reads none.
-      def entries(path, language:, betacode: false, etym: nil)
+      # +etym+ turns on <etym> mining (:lsj, :lewis_short or :xr, class
+      # note); nil (the default) reads none.
+      #
+      # The Middle Liddell (canonical-pdlrefwk's Intermediate
+      # Greek-English Lexicon) is the same PersDict P4 with two
+      # differences the options carry: its entries are <entry>, not
+      # <entryFree> (+entry_element+), and only its @key is betacode —
+      # orths, quotes and refs are Unicode (+key_betacode+ true with
+      # +betacode+ false). The defaults keep LSJ/Lewis & Short unchanged.
+      def entries(path, language:, betacode: false, etym: nil, entry_element: ENTRY_ELEMENT, key_betacode: betacode)
         collected = []
+        options = { language: language, betacode: betacode, key_betacode: key_betacode, etym: etym }
         File.open(path) do |io|
-          Nokogiri::XML::Reader(io, path).each do |node|
+          Nokogiri::XML::Reader(io, path, nil, READER_OPTIONS).each do |node|
             next unless node.node_type == Nokogiri::XML::Reader::TYPE_ELEMENT
-            next unless node.name == ENTRY_ELEMENT
+            next unless node.name == entry_element
 
-            collected << build_entry(entry_element(node), language: language, betacode: betacode, etym: etym)
+            collected << build_entry(entry_dom(node), **options)
           end
         end
         collected
@@ -178,25 +195,30 @@ module Nabu
       private
 
       # One entry's subtree as its own small DOM (entries never nest).
-      def entry_element(node)
-        fragment = Nokogiri::XML.fragment(node.outer_xml)
+      # The entry's markup keeps its entity references verbatim (the DTD
+      # that defines them is unfetchable offline); they resolve here
+      # (NamedEntities) — the Middle Liddell's &mdash;/&equals; would
+      # otherwise vanish. LSJ and Lewis & Short use only the XML
+      # built-ins, so their entries parse byte-identically.
+      def entry_dom(node)
+        fragment = Nokogiri::XML.fragment(NamedEntities.resolve(node.outer_xml))
         fragment.children.find(&:element?)
       end
 
-      def build_entry(elem, language:, betacode:, etym:)
+      def build_entry(elem, language:, betacode:, key_betacode:, etym:)
         key = elem["key"]
-        raise Nabu::ParseError, "lexicon-tei: entryFree without @key (id #{elem['id'].inspect})" if key.nil?
+        raise Nabu::ParseError, "lexicon-tei: #{elem.name} without @key (id #{elem['id'].inspect})" if key.nil?
 
         entry_id = elem["id"] || key
         etym_crossrefs, etym_reflexes = etym_edges(elem, mode: etym, language: language)
         Nabu::DictionaryEntry.new(
           entry_id: entry_id, key_raw: key, language: language,
-          headword: headword(elem, key, betacode: betacode),
-          headword_folded: fold_key(key, language: language, betacode: betacode),
+          headword: headword(elem, key, betacode: betacode, key_betacode: key_betacode),
+          headword_folded: fold_key(key, language: language, betacode: key_betacode),
           gloss: gloss(elem),
           body: body(elem, betacode: betacode),
           citations: citations(elem),
-          crossrefs: crossrefs(elem, language: language, betacode: betacode) + etym_crossrefs,
+          crossrefs: crossrefs(elem, language: language, betacode: betacode, etym_xr: etym == :xr) + etym_crossrefs,
           reflexes: etym_reflexes
         )
       end
@@ -333,10 +355,14 @@ module Nabu
       end
 
       # P123-1: one crossref per <xr>/<ref>; kind per XR_KINDS (census there).
-      def crossrefs(elem, language:, betacode:)
+      # With +etym_xr+ (the :xr etym mode) a pointer inside <etym> is the
+      # base word the headword is formed from — kind "etym". Middle
+      # Liddell census 2026-12-13: all 12,280 of its <xr> sit in <etym>.
+      def crossrefs(elem, language:, betacode:, etym_xr: false)
         elem.xpath(".//xr").flat_map do |xr|
           lbl = collapse(xr.at_xpath("./lbl")&.text.to_s)
           kind = XR_KINDS.fetch(lbl.downcase.delete(" "), "see")
+          kind = "etym" if etym_xr && xr.ancestors("etym").any?
           xr.xpath("./ref").filter_map { |ref| crossref(ref, lbl, kind, language: language, betacode: betacode) }
         end
       end
@@ -352,10 +378,10 @@ module Nabu
                                      target: target, target_folded: folded.strip.empty? ? nil : folded)
       end
 
-      def headword(elem, key, betacode:)
+      def headword(elem, key, betacode:, key_betacode: betacode)
         orth = elem.at_xpath(".//orth")
         raw = orth ? collapse(orth.text) : key
-        raw = Betacode.decode(raw) if betacode
+        raw = Betacode.decode(raw) if orth ? betacode : key_betacode
         Nabu::Normalize.nfc(raw)
       end
 

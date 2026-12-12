@@ -1,0 +1,410 @@
+<?xml version="1.0"?>     
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Dictionary of Greek and Roman Geography (1854)</title>
+                <editor role="editor">William Smith, LLD</editor> <sponsor>Perseus Project, Tufts University</sponsor>
+                <principal>Gregory Crane</principal>
+                <respStmt>
+                    <resp>Prepared under the supervision of</resp>
+                    <name>Lisa Cerrato</name>
+                    <name>David Mimno</name>
+                </respStmt>
+                <funder n="org:NEH">National Endowment For The Humanities (NEH)</funder>
+                <funder n="org:Tufts">Tufts University</funder>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>Trustees of Tufts University</publisher>
+                <pubPlace>Medford, MA</pubPlace>
+                <authority>Perseus Project</authority>
+                <date type="release">2004-07-20</date>
+            </publicationStmt>
+            <sourceDesc>
+                <biblStruct>
+                    <monogr>
+                        <title>Dictionary of Greek and Roman Geography, illustrated by numerous
+                            engravings on wood</title>
+                        <editor role="editor">William Smith, LLD</editor>
+                        <imprint>
+                            <pubPlace>London</pubPlace>
+                            <publisher>Walton and Maberly, Upper Gower Street and Ivy Lane,
+                                Paternoster Row; John Murray, Albemarle Street.</publisher>
+                            <date>1854</date>
+                        </imprint>
+                    </monogr>
+                </biblStruct>
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc>
+            <refsDecl>
+                <refState unit="id"/>
+            </refsDecl>
+            <refsDecl>
+                <refState unit="alphabetic letter"/>
+                <refState n="chunk" unit="entry"/>
+            </refsDecl>
+            <refsDecl>
+                <refState unit="page"/>
+            </refsDecl>
+        </encodingDesc>
+        <profileDesc>
+            <langUsage>
+                <language ident="en">English </language>
+                <language ident="la">Latin </language>
+                <language ident="greek">Greek </language>
+                <language ident="fr">French </language>
+                <language ident="it">Italian </language>
+                <language ident="es">Spanish </language>
+                <language ident="he">Hebrew </language>
+                <language ident="xarabic">Arabic, transliterated </language>
+            </langUsage>
+        </profileDesc>
+    </teiHeader>
+    <text>
+        <front>
+            <pb n="vii"/>
+
+
+            <div type="preface">
+                <head>PREFACE.</head>
+
+                <p>The present work completes the Series of Classical Dictionaries, and forms, with
+                    the Dictionaries of <quote>Greek and Roman Antiquities</quote> and <quote>Greek
+                        and Roman Biography</quote> already published, an Encyclopaedia of Classical
+                    Antiquity. The Dictionary of Geography, like the other two works, is designed
+                    mainly to illustrate the Greek and Roman writers, and to enable a diligent
+                    student to read them in the most profitable manner; but it has been thought
+                    advisable to include the geographical names which occur in the Sacred
+                    Scriptures, and thus to make the work a Dictionary of Ancient Geography in the
+                    widest acceptation of the term. The name <quote>Greek and Roman</quote> has
+                    however been retained, partly for the sake of uniformity, but chiefly to
+                    indicate the principal object of the work.</p>
+
+                <p>Our knowledge of ancient Geography has been much enlarged within the last few
+                    years by the researches of modern travellers, many of whom have united an
+                    accurate knowledge of the ancient writers with great powers of observation and
+                    accuracy of description. There are few countries of the ancient world which have
+                    not been explored and described by our own countrymen; but a knowledge of the
+                    results thus obtained is confined to a few, and has not yet been made available
+                    for the purposes of instruction. Hitherto there has not existed, either in the
+                    English or in the German language, any work sufficiently comprehensive and
+                    accurate to satisfy the demands of modern scholarship. The German works upon
+                    this subject are unusually scanty. In English, the only systematic works worthy
+                    of mention are the well-known treatises of Cramer upon Greece, Italy, and Asia
+                    Minor, which however have now become obsolete. Since the publication of his
+                        <title>Greece,</title> for instance, we have had the incomparable travels of
+                    Colonel Leake, the results of the discoveries of the French Commission in the
+                    Peloponnesus, and the works of Ross, Ulrichs, Curtius, and other learned German
+                    travellers. No apology is therefore necessary for the publication of a new work
+                    upon Ancient Geography, which is in many respects more needed by the student
+                    than the two former Dictionaries.</p>
+
+                <p>This work is an historical as well as a geographical one. An account is given of
+                    the political history both of countries and cities under their respective names;
+                    and an attempt is made to trace, as far as possible, the history of the more
+                    important buildings of the cities, and to give an account of their present
+                    condition, wherever they still, exist. The history is, for the most part,
+                    brought down to the fall of the Western Empire in the year 476 of our era: but
+                    it was impossible to observe any general rule upon <pb n="viii"/>this point; and
+                    it has sometimes been necessary to trace the history of a town through the
+                    middle ages, in order to explain the existing remains of antiquity.</p>
+
+                <p>Separate articles are given to the geographical names which occur in the chief
+                    classical authors, as well as to those which are found in the Geographers and
+                    Itineraries, wherever the latter are of importance in consequence of their
+                    connection with more celebrated names, or of their representing modern
+                    towns,--or from other causes. But it has been considered worse than useless to
+                    load the work with a barren list of names, many of them corrupt, and of which
+                    absolutely nothing is known. The reader, however, is not to conclude that a name
+                    is altogether omitted till he has consulted the Index; since in some cases an
+                    account is given, under other articles, of names which did not deserve a
+                    separate notice.</p>
+
+                <p>The Illustrations consist of plans of cities, districts, and battles,
+                    representations of public buildings and other ancient works, and coins of the
+                    more important places. The second volume of the work will be followed by an
+                    Atlas of Ancient Geography, which will be on a sufficiently large scale to be of
+                    service to the more advanced student.</p>
+                <closer><signed>William Smith.</signed>
+                    <dateline>London, December, 1853.</dateline></closer>
+            </div>
+
+
+            <div type="author">
+                <head>List of Authors</head>
+                <table>
+
+                    <row xml:id="author.C.R.S">
+                        <cell>C. R. S.</cell>
+                        <cell>Charles Roach Smith, F. S. A.</cell>
+                    </row>
+
+                    <row xml:id="author.E.B.J">
+                        <cell>E. B. J.</cell>
+                        <cell>Edward Boucher James, M. A. Fellow and Tutor of Queen's College,
+                            Oxford.</cell>
+                    </row>
+
+                    <row xml:id="author.E.H.B">
+                        <cell>E. H. B.</cell>
+                        <cell>Edward Herbert Bunbury, M. A. Late Fellow of Trinity College,
+                            Cambridge.</cell>
+                    </row>
+
+                    <row xml:id="author.G.B">
+                        <cell>G. B.</cell>
+                        <cell>George Butler, M. A. Late Fellow of Exeter College, Oxford.</cell>
+                    </row>
+
+                    <row xml:id="author.G.F.B">
+                        <cell>G. F. B.</cell>
+                        <cell>George Ferguson Bowen, M. A. Late Fellow of Brasenose College,
+                            Oxford.</cell>
+                    </row>
+
+                    <row xml:id="author.G.L">
+                        <cell>G. L.</cell>
+                        <cell>George Long, M. A. Late Fellow of Trinity College, Cambridge.</cell>
+                    </row>
+
+                    <row xml:id="author.G.W">
+                        <cell>G. W.</cell>
+                        <cell>George Williams, B. D. Fellow of King's College, Cambridge.</cell>
+                    </row>
+
+                    <row xml:id="author.H.W">
+                        <cell>H. W.</cell>
+                        <cell>Henry Walford, M. A. Of Wadham College, Oxford.</cell>
+                    </row>
+
+                    <row xml:id="author.J.R">
+                        <cell>J. R.</cell>
+                        <cell>John Robson, B. A. Of the University of London.</cell>
+                    </row>
+
+                    <row xml:id="author.J.S.H">
+                        <cell>J. S. H.</cell>
+                        <cell>J. S. Howson, M. A. Principal of the Collegiate Institution,
+                            Liverpool.</cell>
+                    </row>
+
+                    <row xml:id="author.L.S">
+                        <cell>L. S.</cell>
+                        <cell>Leonhard Schmitz, PH. D., LL. D., F. R. S. E. Rector of the High
+                            School of Edinburgh.</cell>
+                    </row>
+
+                    <row xml:id="author.P.S">
+                        <cell>P. S.</cell>
+                        <cell>Philip Smith, B. A. Head Master of Mill Hill School.</cell>
+                    </row>
+
+                    <row xml:id="author.R.G.L">
+                        <cell>R. G. L.</cell>
+                        <cell>Robert Gordon Latham, M. A. Late Fellow of King's College,
+                            Cambridge.</cell>
+                    </row>
+
+                    <row xml:id="author.T.H.D">
+                        <cell>T. H. D.</cell>
+                        <cell>Thomas H. Dyer.</cell>
+                    </row>
+
+                    <row xml:id="author.V">
+                        <cell>V.</cell>
+                        <cell>W. S. W. Vaux, M. A. Of the British Museum.</cell>
+                    </row>
+
+                    <row xml:id="author.W.B.D">
+                        <cell>W. B. D.</cell>
+                        <cell>William Bodham Donne.</cell>
+                    </row>
+
+                    <row xml:id="author.W.R">
+                        <cell>W. R.</cell>
+                        <cell>William Ramsay, M. A. Professor of Humanity in the University of
+                            Glasgow.</cell>
+                    </row>
+                </table>
+
+            </div>
+        </front>
+        <body>
+            <pb xml:id="p.1.1" n="1"/>
+
+            <div type="alphabetic letter" n="A">
+                <head>A</head>
+
+
+                <div type="entry" xml:id="abacaenum-geo">
+                    <head>ABACAENUM</head>
+
+                    <p><label xml:lang="la">ABACAENUM</label> (<label xml:lang="greek">*)aba/kainon</label>,
+                        Diod., Steph. Byz.: <label xml:lang="greek">*)aba/kaina</label>, Ptol.: Eth.
+                            <label xml:lang="greek">*)abakaini=nos</label>: nr. <label xml:lang="la"
+                            >Tripi</label>, Ru.), a city of Sicily, situated about 4 miles from the
+                        N. coast, between Tyndaris and Mylae, and 8 from the former city. It was a
+                        city of the Siculi, and does not appear to have ever received a Greek
+                        colony, though it partook largely of the influence of Greek art and
+                        civilisation. Its territory originally included that of Tyndaris, which was
+                        separated from it by the elder Dionysius when he founded that city in B.C.
+                        396 (<bibl n="Diod. 14.78">Diod. 14.78</bibl>). From the way in which it is
+                        mentioned in the wars of Dionysius, Agathocles, and Hieron (<bibl
+                            n="Diod. 14.90">Diod. 14.90</bibl>, <bibl n="Diod. 19.65">19.65</bibl>,
+                            <bibl n="Diod. 19.110">110</bibl>, xxii. Exc. Hoeschel. p. 499), it is
+                        clear that it was a place of power and importance: but from the time of
+                        Hieron it disappears from history, and no mention is found of it in the
+                        Verrine orations of Cicero. Its name is, however, found in Ptolemy (<bibl
+                            n="Ptol. 3.4.12">3.4.12</bibl>), so that it appears to have still
+                        continued to exist in his day. Its decline was probably owing to the
+                        increasing prosperity of the neighbouring city of Tyndaris.</p>
+
+                    <p>There can be little doubt that the ruins visible in the time of Fazello, at
+                        the foot of the hill on which the modern town of <title>Tripi</title> is
+                        situated, were those of Abacaenum. He speaks of fragments of masonry,
+                        prostrate columns, and the vestiges of walls, indicating the site of a large
+                        city, but which had been destroyed to its foundations. The locality does not
+                        seem to have been examined by any more recent traveller. (Fazellus,
+                            <title>de Reb. Sic.</title> 9.7; Cluver. <title>Sicil. Ant.</title> p.
+                        386.)</p>
+
+                    <p>There are found coins of Abacaenum, both in silver and copper. The boar and
+                        acorn, which are the common type of the former, evidently refer to the great
+                        forests of oak which still cover the neigh. bouring mountains, and afford
+                        pasture to large herds of swine. <figure xml:id="fig.10001">
+                            <head>COIN OF ABACAENUM.</head>
+                        </figure>
+                    </p>
+                    <byline>[<ref target="author.E.H.B">E.H.B</ref>]</byline>
+                </div>
+                <div type="entry" xml:id="abae-geo">
+                    <head>ABAE</head>
+
+                    <p><label xml:lang="la">ABAE</label> (<label xml:lang="greek">*)/abai</label>. Eth.
+                            <label xml:lang="greek">*)abai=os</label>, Eth. <label xml:lang="greek"
+                            >*)/abantes</label>: near <label xml:lang="la">Exarkh&oacute;</label>, Ru.),
+                        an ancient town of Phocis, near the frontiers of the Opuntian Locrians, said
+                        to have been built by the Argive Abas, son of Lynceus and. Hypermnestra, and
+                        grandson of Danaus. Near the town and on the road towards Hyampolis was an
+                        ancient temple and oracle of Apollo, who hence derived the surname of
+                            <title>Abaeus.</title> So celebrated was this oracle, that it was
+                        consulted both by Croesus and by Mardonius. Before the Persian invasion the
+                        temple was richly adorned with treasuries and votive offerings. It was twice
+                        destroyed by fire; the first time by the Persians in their march through
+                        Phocis (B.C. 480), and a second time by the Boeotians in the Sacred or
+                        Phocian war (B.C. 346). Hadrian caused a smaller temple to be built near the
+                        ruins of the former one. In the new temple there were three ancient statues
+                        in brass of Apollo, Leto, and Artemis, which had been dedicated by the
+                        Abaei, and had perhaps been saved from the former temple. The ancient agora
+                        and the ancient theatre still existed in the town in the time of Pausanias.
+                        According to the statement; of Aristotle, as preserved by Strabo, Thracians
+                        from the Phocian town of Abae emigrated to Euboea, and gave to the
+                        inhabitants the name of Abantes. The ruins of Abae are on a peaked hill to
+                        the W. of <title>Exarkh&oacute;.</title> There are now no remains on the
+                        summit of the peak; but the walls and some of the gates may still be traced
+                        on the SW. side. There are also remains of the walls, which formed the
+                        inclosure of the temple. (<bibl n="Paus. 10.35">Paus. 10.35</bibl>; <bibl
+                            n="Hdt. 1.46">Hdt. 1.46</bibl>, <bibl n="Hdt. 8.134">8.134</bibl>, <bibl
+                            n="Hdt. 8.33">33</bibl>; <bibl n="Diod. 16.530">Diod. 16.530</bibl>;
+                        Strab. pp. 423, 445; Steph. Byz. s.v. Gell, <title>Itinerary,</title> p.
+                        226; Leake, <title>Northern Greece,</title> vol. ii. p. 163, seq.)</p>
+                </div>
+                <div type="entry" xml:id="abdera-geo">
+                    <head>ABDE&acute;RA</head>
+
+                    <p><label xml:lang="la">ABDE&acute;RA</label>
+                    </p>
+
+
+                    <div type="subentry" xml:id="abdera-geo-1">
+                        <head>1.</head>
+
+                        <p>(<label xml:lang="greek">ta\ *)/abdhra,</label> also <foreign xml:lang="greek"
+                                >*)/abdhron</foreign> or <foreign xml:lang="la">-os;</foreign>
+                            Abdera,--orum, <bibl n="Liv. 45.29">Liv. 45.29</bibl>; Abdera,--ae,
+                                <bibl n="Plin. Nat. 25.53">Plin. Nat. 25.53</bibl>:
+                                <title>Eth.</title>
+                            <foreign xml:lang="greek">*)abdhri/ths,</foreign> Abderites or--ita: Adj.
+                                <foreign xml:lang="greek">*)abdhritiko/s,</foreign> Abderiticus,
+                            Abderitanus), a town upon the southern coast of Thrace, at some distance
+                            to the E. of the river Nestus. Herodotus, indeed, in one passage
+                            (7.126), speaks of the river as flowing through Abdera (6 <foreign
+                                xml:lang="greek">o( di' *(abdh/rwn r(e/wn *ne/stos,</foreign> but cf.
+                            100.109, <foreign xml:lang="greek">kata\ *)/abdhra</foreign>). According to
+                            mythology, it was founded by Heracles in honour of his favourite
+                            Abderus. (Strab. p. 331.) History, however, mentions Timesius or
+                            Timesias of Clazomenae as its first founder. (<bibl n="Hdt. 1.168">Hdt.
+                                1.168</bibl>.) His colony was unsuccessful, and he was driven out by
+                            the Thracians. Its date is fixed by Eusebius, B.C. 656. In B.C. 541, the
+                            inhabitants of Teos, unable to resist Harpagus, who had been left by
+                            Cyrus, after his capture of Sardis, to complete the subjugation of
+                            Ionia, and unwilling to submit to him, took ship and sailed to Thrace,
+                            and there recolonised Abdera. (Herod. <hi rend="italics">l.c.;</hi>
+                            Scymnus Chius, 665; Strab. p. 644.) Fifty years afterwards, when Xerxes
+                            invaded Greece, Abdera seems to have become a place of considerable
+                            importance, and is mentioned as one of the cities which had the
+                            expensive honour of entertaining the great king on his .march into
+                            Greece. (<bibl n="Hdt. 7.120">Hdt. 7.120</bibl>.) On his flight after
+                            the battle of Salamis, Xerxes stopped at Abdera, and acknowledged the
+                            hospitality of its inhabitants by presenting them with a tiara and
+                            scymitar of gold. Thucydides (<bibl n="Thuc. 2.97">2.97</bibl>) mentions
+                            Abdera as the westernmost limit of the kingdom of the Odrysae when at
+                            its height at the beginning of the Peloponnesian war. In B.C. 408 Abdera
+                            was reduced under the power of Athens by Thrasybulus, then one of the
+                            Athenian generals in that quarter. (<bibl n="Diod. 13.72">Diod.
+                                13.72</bibl>.) Diodorus speaks of it as being then in a very
+                            flourishing state. The first blow to its prosperity was given in a war
+                            in which it was engaged B.C. 376 with the Triballi, who had at this time
+                            become one of the most powerful tribes of Thrace. After a partial
+                            success, the Abderitae were nearly cut to pieces in a second engagement,
+                            but were rescued by Chabrias with an Athenian force. (<bibl
+                                n="Diod. 15.36">Diod. 15.36</bibl>.) But little mention of Abdera
+                            occurs after this. Pliny speaks of it as being in his time a free city
+                            (4.18). In later times it seems to have sunk into a place of small
+                            repute. It is said in the middle ages to have had the name of
+                            Polystylus. Dr. Clarke (<title>Travels,</title> vol. iii. p. 422)
+                            mentions his having searched in vain on the east bank of the Nestus for
+                            any traces of Abdera, probably from imagining it to have stood close to
+                            the river.</p>
+
+                        <p>Abdera was the birthplace of several famous persons: among others, of the
+                            philosophers Protagoras, Democritus, and Anaxarchus. In spite of this,
+                            its inhabitants passed into a proverb for dullness and stupidity. (<bibl
+                                n="Juv. 10.50">Juv. 10.50</bibl>; Martial, <bibl n="Mart. 10.25.4"
+                                >10.25. 4</bibl>; <bibl n="Cic. Att. 4.1.6">Cic. Att. 4.1. 6</bibl>,
+                                <bibl n="Cic. Att. 4.7.7">7.7</bibl>.)</p>
+
+                        <p>Mullets from Abdera were considered especial dainties (<bibl
+                                n="Ath. 3.118">Athen. 3.118</bibl>). It was also famous for
+                            producing the cuttle-fish (<foreign xml:lang="la">Id.</foreign> p. 324).
+                                <figure xml:id="fig.10002">
+                                <head>COIN OF ABDERA.</head>
+                            </figure> [<ref target="author.H.W">H.W</ref>]</p>
+                    </div>
+
+
+                    <div type="subentry" xml:id="abdera-geo-2">
+                        <head>2.</head>
+
+                        <p>(<label xml:lang="greek">ta\ *)/abdhra</label>, <label xml:lang="greek"
+                                >*ab)/dhra,</label> Strab.; <foreign xml:lang="greek"
+                                >*)/abdara,</foreign> Ptol.; <foreign xml:lang="greek">to\
+                                *)/abdhron,</foreign> Ephor. ap. <bibl n="Stephanus-bio-6">Steph. B.
+                                sub voce</bibl>: <title>Eth.</title>
+                            <foreign xml:lang="greek">*)abdhri/ths</foreign>: <title>Adra</title> or,
+                            according to some, <title>Almeria</title>), a city of Hispania Baetica,
+                            on the S. coast, between Malaca and Carthago Nova, founded by the
+                            Carthaginians. (Strab. pp. 157, 8; <bibl n="Stephanus-bio-6">Steph. B.
+                                sub voce</bibl>
+                            <bibl n="Plin. Nat. 3.1.3">Plin. Nat. 3.1. s. 3</bibl>.) There are coins
+                            of the city, some of a very ancient period, with Phoenician characters,.
+                            and others of the reign of Tiberius, from which the place appears to
+                            have been either a colony or a municipium. (Rasche, s.v. Eckhel,
+                            vol.i.p. 13.) [<ref target="author.P.S">P.S</ref>]</p>
+                    </div>
+                </div>
+            </div>
+        </body>
+    </text>
+</TEI>
