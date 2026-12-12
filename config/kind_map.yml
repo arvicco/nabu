@@ -2242,6 +2242,59 @@ sources:
       "DC 1585": catechesis           # Ta kratki wirtemberski catechismvs — the short Württemberg catechism
       "TfC 1595": catechesis          # Ta celi catehismvs, eni psalmi — the catechism-hymnal composite
       "ZK 1595": catechesis           # Katechismvs doctoria Martina Luthra — Luther's catechism (Znojilšek)
+  cometa:             # the record's own work titles, one manuscript's works "; "-joined in
+    #                   metadata "works" (the global ";" split cuts them apart). 17 manuscripts,
+    #                   28 titles (2026-12-13); witness sigla ride "witness", never the title.
+    metadata: works
+    map:
+      # -- romance, epic, verse narrative
+      "Le Roman de Flamenca": literary/narrative/novel       # verse romance of jealousy and
+      #                                                         courtly love — the romance is the novel sub
+      "Roman de Philomena": [literary/narrative, historiography]  # 2 — Charlemagne's taking of
+      #   Carcassonne and Narbonne and the founding of Lagrasse, a legendary prose history
+      "Chanson de la Croisade contre les Albigeois": [historiography/chronicle, literary/narrative/epic]
+      #   the crusade told in epic laisses: a verse chronicle in chanson-de-geste form
+      "Traduction occitane de l’Évangile de Nicodème": literary/narrative  # verse retelling of the
+      #   apocryphal gospel (Passion, Descent into Hell) — not canonical scripture
+      "traduction occitane de la légende du bois de la Croix": literary/narrative/tale  # the legend
+      #   of the Cross's wood from Adam's grave to Calvary
+      # -- lyric and didactic verse
+      "Tenson entre Aicart et Girard": literary/poetry       # a troubadour debate poem (tenso)
+      "Trepas du roy Robert de Sicile, comte de Provence": literary/poetry  # a planh: secular lament
+      #   in verse on Robert of Anjou's death — not addressed to the divine
+      "traduction occitane (version B) du poème français sur les quinze signes de la fin du monde : Los XV signes que veno": literary/poetry
+      #   the Fifteen Signs before Doomsday, a didactic poem
+      "Version occitane des Plaintes de la Vierge": hymn-prayer/lament  # planctus Mariae — Mary's
+      #   lament at the Cross, the devotional lament the hymn-prayer head names
+      "Planh de la Vierge": hymn-prayer/lament               # the same genre, a second planh
+      "le repentir du pécheur": hymn-prayer/prayer           # a penitent's confession addressed to God
+      # -- saints' lives
+      "La Vida de Santa Enimia": hagiography/vita            # verse life of St Enimia
+      "Vida de sant Honorat": hagiography/vita               # Raimon Feraut's verse life of St
+      "La vida de sant Honorat": hagiography/vita            #   Honoratus of Lérins (3 witnesses)
+      "La vie de sainte Douceline": hagiography/vita         # prose life of the Beguine Douceline
+      "Vie de saint Elzéar": hagiography/vita
+      "Vie de Sainte Delphine": hagiography/vita
+      "Barlam et Josaphas": hagiography/vita                 # the Christianized Buddha legend, told
+      #                                                         as the two saints' life
+      # -- religious prose
+      "Libre de vicis et de vertutz, rédaction A": theology/treatise  # the moral treatise of vices
+      #   and virtues (the Somme le roi tradition)
+      "Traduction d’une vision de Marguerite d’Oingt": theology  # a Carthusian prioress's
+      #   visionary prose, translated
+      "Fragment de sermon, en occitan": sermon
+      "Début d’une prétendue Lettre de Jesus Crist": letter  # the apocryphal letter from heaven —
+      #   a letter by form, the title's own word
+      "doctrinal": catechesis                                # a doctrinal: instruction in the faith
+      # -- learned prose
+      "Las leys d’amors": [lexical/grammar, literary/essay/criticism]  # the Toulouse Consistori's
+      #   grammar and poetics of Occitan verse
+      "traduction occitane de la Mulomedicina": scholarly/medicine  # veterinary medicine for horses
+      "traité de diététique en occitan": scholarly/medicine
+      "la recepta del vi": scholarly/recipe                  # a recipe for wine
+      # -- law
+      "Les sentences arbitrales entre l’abbé de Saint-Géraud et les consuls de cette ville (1280 et 1298)": legal/court
+      #   two arbitration awards between Aurillac's abbot and its consuls
   vulgate:
     source_kind: scripture
   prague-bible-1488:

@@ -1,0 +1,29 @@
+cometa:
+  adapter: Nabu::Adapters::Cometa
+  adopted: "2026-12-13"
+  # romance: the Romance desk's Old Occitan literature — romance, verse
+  # chronicle, hagiography, grammar and poetics, law and medicine.
+  axes: [romance]
+  wired: false   # flip after the first real sync is verified
+  # EXPECT (dry parse of the full page-xml.zip, 2026-12-13): 17 documents
+  # (the record's 17 manuscripts) / 50,101 passages (46,969 verse lines in
+  # 7 manuscripts + 3,132 prose regions in 10) over 2,701 pages, 758,787
+  # tokens; 34 Transkribus metadata.xml/mets.xml members skipped by rule,
+  # 0 unrecognized, 0 errored. Eyeball nabu show urn:nabu:cometa:bmc-34
+  # (Flamenca), 5 random passages, probe nabu search "Que Flamenca penra
+  # sim voil" (→ urn:nabu:cometa:bmc-34:p0001.r1.l11), then flip.
+  sync_policy: manual   # a versioned Zenodo deposit — a new version is a new pin
+  # COMETA — Corpus de l'occitan médiéval comparatif et annoté: Provence
+  # et Languedoc, ed. Marinus Wiedner (Zenodo 15300719, DOI
+  # 10.5281/zenodo.15300719, 2025-05-01). Old Occitan prose and verse
+  # from 17 manuscripts (Flamenca, the Leys d'amors, the Song of the
+  # Albigensian Crusade, three Honorat witnesses, two Philomena, saints'
+  # lives, the Aurillac sentences, medicine …), transcribed with a
+  # Transkribus model and then "revu et corrigé … manuellement" by the
+  # editor; abbreviations resolved. One md5-pinned download: the record's
+  # page-xml.zip (32.7 MB), stored verbatim and read in-process (CP850
+  # member names). Document = manuscript; passage = written line for
+  # verse manuscripts (p<page>.r<region>.l<line>), text region for prose
+  # (p<page>.r<region>); <page> = the image sequence, also the PDF page.
+  # Licence: the record's license field "cc-by-4.0" (Creative Commons
+  # Attribution 4.0 International) → attribution.

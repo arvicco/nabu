@@ -1,0 +1,17 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# One file: a verbatim-member trim of the record's page-xml.zip (members
+# copied raw, central directory rebuilt) — fetched for URL-liveness only,
+# never byte-compared. adapter_test is null: the trim's counts are pinned.
+source: cometa
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: page-xml.zip
+    url: https://zenodo.org/api/records/15300719/files/page-xml.zip/content
+    whole: false
+    trim: >-
+      16 of 2,769 members copied raw — Harley_3041/ whole, Latin_901/ metadata+mets+pages
+      0001-0002, BmC-34/ metadata+pages 0001-0002, Français_25425/ (CP850 name) metadata+page
+      0001; central directory rebuilt (README.md has the recipe)
