@@ -758,3 +758,13 @@ sources:
     # mixture, not a definition. A per-charter gml/de split is a later
     # refinement.
     de: { lect: "gmw", tier: approximation }
+  bdb-aramaic:
+    # The Aramaic part of Brown–Driver–Briggs (Oxford, 1906) is by its own
+    # title and scope the lexicon of the Aramaic of the Old Testament —
+    # Daniel 2:4b–7:28, Ezra 4:8–6:18 and 7:12–26, Jer 10:11 and the two
+    # words of Gen 31:47; its headwords are the words of those passages
+    # (of the 4,857 links in its entries, 3,273 cite Daniel and 1,055 Ezra).
+    # That is the registry's arc:bib stage (Biblical Aramaic); the shelf
+    # stores the bare arc the dump's "ara.biblical" lexicon tag maps to.
+    # This row transcribes the book's own definition onto the existing node.
+    arc: { lect: "arc:bib", tier: certain }
