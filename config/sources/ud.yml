@@ -8,7 +8,7 @@ ud:
   # Bohairic Gospel of Mark cop) — existing axes that gain a treebank. The
   # four new language lanes xcl/fro/frm/ota have NO existing desk, so they
   # ride axis-less (minting new axes is an owner decision, not this packet's).
-  axes: [classical, romance, slavic, germanic, celtic, hittite, indic, sinitic, cuneiform, egyptian, hebrew, biblical, turkic, americas]  # romance: P45-1 (llct/udante Latin continuum + ro-nonstandard + the P43-1 profiterole Old French); turkic: P107-6 (Tonqq); americas: P117-5 (Tupinamba-TuDeT, Guarani-OldTuDeT)
+  axes: [classical, romance, slavic, germanic, celtic, italic, hittite, indic, sinitic, cuneiform, egyptian, hebrew, biblical, turkic, americas]  # romance: P45-1 (llct/udante Latin continuum + ro-nonstandard + the P43-1 profiterole Old French); turkic: P107-6 (Tonqq); americas: P117-5 (Tupinamba-TuDeT, Guarani-OldTuDeT); italic: 2026-12-13 (Umbrian-IKUVINA, the Iguvine Tables)
   # P49-r4 audit: THE archetype pack — ~40 treebanks in 18+ languages serving
   # twelve desks, and upstream adds treebanks in any language at all. Whole-
   # grain attribution made `nabu language hbo` claim all twelve desks off

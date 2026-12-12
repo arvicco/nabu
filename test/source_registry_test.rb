@@ -1231,6 +1231,7 @@ class SourceRegistryTest < Minitest::Test
     # Manifest-verified corrections vs the draft table (see the P35-0 report):
     assert_includes registry["ud"].axes, "sinitic", "UD ships two lzh treebanks (P32-0)"
     assert_includes(registry["ud"].axes, "celtic", "UD ships two sga treebanks")
+    assert_includes(registry["ud"].axes, "italic", "UD ships the Umbrian Iguvine Tables treebank (IKUVINA)")
     assert_includes registry["suttacentral"].axes, "sinitic", "the lzh Agamas (P32-1)"
     assert_equal registry["lexlep"].axes, registry["lexlep-words"].axes,
                  "the two grains of one wiki share their desks"
