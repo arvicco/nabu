@@ -3,7 +3,7 @@ wiktionary-osx:   # 02-sources row 524
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [germanic]
-  wired: false   # first sync pending: the osx split of the wiktextract dump.
+  wired: true    # first sync verified 2026-12-12: the osx split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 2,337 entries /
                  # 9,860 reflex rows (1,714 etymon + 8,146 descendant),
                  # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).

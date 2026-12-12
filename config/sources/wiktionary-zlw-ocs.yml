@@ -3,7 +3,7 @@ wiktionary-zlw-ocs:   # 02-sources row 527
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [slavic]
-  wired: false   # first sync pending: the zlw-ocs split of the wiktextract dump.
+  wired: true    # first sync verified 2026-12-12: the zlw-ocs split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 4,305 entries /
                  # 2,936 reflex rows (281 etymon + 2,655 descendant),
                  # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).

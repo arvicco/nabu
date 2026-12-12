@@ -3,7 +3,7 @@ wiktionary-grc:   # 02-sources row 522
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [classical]
-  wired: false   # first sync pending: the grc split of the wiktextract dump.
+  wired: true    # first sync verified 2026-12-12: the grc split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 69,171 entries /
                  # 62,706 reflex rows (5,737 etymon + 56,969 descendant),
                  # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).

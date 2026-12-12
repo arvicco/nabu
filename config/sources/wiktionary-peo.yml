@@ -3,7 +3,7 @@ wiktionary-peo:   # 02-sources row 539
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [iranian]
-  wired: false   # first sync pending: the peo split of the wiktextract dump.
+  wired: true    # first sync verified 2026-12-12: the peo split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 587 entries /
                  # 4,593 reflex rows (498 etymon + 4,095 descendant),
                  # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).

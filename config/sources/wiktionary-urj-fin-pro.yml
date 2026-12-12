@@ -3,7 +3,7 @@ wiktionary-urj-fin-pro:   # 02-sources row 531
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym]
-  wired: false   # first sync pending: the urj-fin-pro split of the wiktextract dump.
+  wired: true    # first sync verified 2026-12-12: the urj-fin-pro split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 3,188 entries /
                  # 30,477 reflex rows (1,696 etymon + 28,781 descendant),
                  # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).

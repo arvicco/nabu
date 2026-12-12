@@ -3,7 +3,7 @@ wiktionary-sa:   # 02-sources row 542
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
-  wired: false   # first sync pending: the sa split of the wiktextract dump.
+  wired: true    # first sync verified 2026-12-12: the sa split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 15,065 entries /
                  # 61,763 reflex rows (6,948 etymon + 54,815 descendant),
                  # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).

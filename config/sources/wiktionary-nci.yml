@@ -3,7 +3,7 @@ wiktionary-nci:   # 02-sources row 540
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [americas]
-  wired: false   # first sync pending: the nci split of the wiktextract dump.
+  wired: true    # first sync verified 2026-12-12: the nci split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 4,697 entries /
                  # 855 reflex rows (277 etymon + 578 descendant),
                  # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).

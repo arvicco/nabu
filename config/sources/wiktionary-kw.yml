@@ -3,7 +3,7 @@ wiktionary-kw:   # 02-sources row 544
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [celtic]
-  wired: false   # first sync pending: the kw split of the wiktextract dump.
+  wired: true    # first sync verified 2026-12-12: the kw split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 8,121 entries /
                  # 5,285 reflex rows (5,251 etymon + 34 descendant),
                  # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).

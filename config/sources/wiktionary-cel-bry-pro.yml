@@ -3,7 +3,7 @@ wiktionary-cel-bry-pro:   # 02-sources row 535
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, celtic]
-  wired: false   # first sync pending: the cel-bry-pro split of the wiktextract dump.
+  wired: true    # first sync verified 2026-12-12: the cel-bry-pro split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 741 entries /
                  # 5,829 reflex rows (867 etymon + 4,962 descendant),
                  # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).

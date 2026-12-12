@@ -3,7 +3,7 @@ wiktionary-pi:   # 02-sources row 543
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
-  wired: false   # first sync pending: the pi split of the wiktextract dump.
+  wired: true    # first sync verified 2026-12-12: the pi split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 10,706 entries /
                  # 3,609 reflex rows (1,870 etymon + 1,739 descendant),
                  # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).

@@ -3,7 +3,7 @@ wiktionary-tpw:   # 02-sources row 541
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [americas]
-  wired: false   # first sync pending: the tpw split of the wiktextract dump.
+  wired: true    # first sync verified 2026-12-12: the tpw split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 1,563 entries /
                  # 2,448 reflex rows (364 etymon + 2,084 descendant),
                  # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
