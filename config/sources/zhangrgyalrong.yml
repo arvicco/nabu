@@ -11,6 +11,10 @@ zhangrgyalrong:
   # edition (CC BY-NC 4.0): Old Chinese (Baxter-Sagart), Middle Chinese,
   # Cogtse and Brag-bar Situ, Japhug, Zbu and Classical Tibetan — 122
   # cognate sets headed by their concept, each carrying the Chinese
-  # character its Old/Middle Chinese rows read. Never released: sparse
-  # GitFetch of the default branch (head 51cdc519 at intake). The source
-  # Value is the reflex word. Dictionary language `sit`.
+  # character its Old/Middle Chinese rows read. Released v1.0 on
+  # 2026-11-25 (Zenodo 10.5281/zenodo.24530863); re-pinned 2026-12-12 from
+  # the git arm (head 51cdc519 at intake) to that record's zip, sha256-pinned
+  # — same 122 entries / 603 reflex rows, no entry changes. The first sync
+  # after the re-pin attics the old checkout's .git metadata (ZipFetch
+  # owns the tree from then on). The source Value is the reflex word.
+  # Dictionary language `sit`.
