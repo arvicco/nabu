@@ -331,6 +331,39 @@ class ReconstructionManifestTest < Minitest::Test
     assert_match(%r{ABSENT\s+canonical/chinese}, text)
   end
 
+  # A record written before the vectors moved into local/ carries them as
+  # their own tree at db/vectors.sqlite3, local/ recorded without them. A
+  # drive still holds them there; a receiving checkout holds them at
+  # local/vectors.sqlite3 — both check clean against the same record.
+  def test_an_old_records_vectors_tree_checks_at_either_place
+    plant("drive/local/ledger.txt", "rows")
+    plant("drive/db/vectors.sqlite3", "vec")
+    manifest = { "trees" => [
+      { "path" => "local", "kind" => "instance" }.merge(Manifest.digest(File.join(@tmp, "drive", "local"))),
+      { "path" => "db/vectors.sqlite3", "kind" => "vectors" }
+        .merge(Manifest.digest(File.join(@tmp, "drive", "db", "vectors.sqlite3")))
+    ] }
+    assert_equal %i[ok ok], Manifest.check(manifest, root: File.join(@tmp, "drive")).map(&:status)
+
+    plant("box/local/ledger.txt", "rows")
+    plant("box/local/vectors.sqlite3", "vec")
+    plant("box/local/vectors.sqlite3-shm", "index")
+    assert_equal %i[ok ok], Manifest.check(manifest, root: File.join(@tmp, "box")).map(&:status)
+
+    assert_equal "local/vectors.sqlite3", Manifest.landing("db/vectors.sqlite3")
+    assert_equal "canonical/x", Manifest.landing("canonical/x")
+  end
+
+  # Only beside such a tree is local/ compared without the vectors.
+  def test_a_current_records_local_tree_holds_the_vectors
+    plant("local/ledger.txt", "rows")
+    plant("local/vectors.sqlite3", "vec")
+    manifest = { "trees" => [{ "path" => "local" }.merge(Manifest.digest(File.join(@tmp, "local")))] }
+    plant("box/local/ledger.txt", "rows")
+
+    assert_equal [:mismatch], Manifest.check(manifest, root: File.join(@tmp, "box")).map(&:status)
+  end
+
   def test_check_on_another_root_passes_when_the_bytes_arrived_intact
     plant("local/ledger.txt", "rows")
     manifest = build(entry_paths: [File.join(@tmp, "local")])

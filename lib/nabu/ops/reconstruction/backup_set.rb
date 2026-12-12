@@ -17,9 +17,8 @@ module Nabu
       # records, never a hand list:
       #
       #   * local/ whole — the instance (rulings, grants, shelves, the
-      #     ledger, the mined layers): non-derivable, no upstream;
-      #   * db/vectors.sqlite3 — the one time-heavy enrichment living in
-      #     db/ (the cost law's documented exception);
+      #     ledger, the mined layers, the semantic vectors): non-derivable
+      #     or time-heavy, no upstream;
       #   * every paced-crawl source's canonical tree (the rail_paced class,
       #     or the crawl flag beside any other class) — months-class to
       #     re-crawl politely;
@@ -57,7 +56,7 @@ module Nabu
         # excludes: rsync patterns relative to the entry's own directory.
         # kind: the path class a Scope names it by (Scope::CLASSES);
         # slug: the source whose tree (or attic) it is, nil for the
-        # instance and the vectors.
+        # instance.
         Entry = Data.define(:path, :reason, :bytes, :excludes, :kind, :slug) do
           def initialize(path:, reason:, bytes:, excludes: [], kind: nil, slug: nil)
             super
@@ -97,6 +96,10 @@ module Nabu
         # it takes are sized (the card and the export narrow to it with
         # Result#within; the rest stays listed, unsized). notes_dir: the
         # checkout's working notes (.docs/), carried when it exists.
+        # vectors_path: where the semantic vectors are in use — inside
+        # local_dir (carried with it), or, on a box whose store could not
+        # yet move home (Nabu::VectorsHome), the old db/ file, carried as
+        # an instance path of its own so the export never misses it.
         def initialize(registry:, verdicts:, ledger:, canonical_dir:, local_dir:, vectors_path:,
                        threshold: HUGE_SYNC_SECONDS, sizes: true, whole: false, on_size: nil, scope: nil,
                        notes_dir: nil)
@@ -123,7 +126,6 @@ module Nabu
 
         CLASS_WORDS = {
           "instance" => "the instance (local/) — nothing regenerates it",
-          "vectors" => "the semantic vectors",
           "crawls" => "paced-crawl trees",
           "manual" => "manual-drop trees",
           "huge" => "source trees",
@@ -279,15 +281,19 @@ module Nabu
         def instance_entries
           entries = []
           if Dir.exist?(@local_dir)
-            entries << entry(@local_dir, "the instance: rulings, grants, shelves, ledger, mined layers " \
-                                         "(non-derivable; crawl pid files and stop flags stay behind)",
+            entries << entry(@local_dir, "the instance: rulings, grants, shelves, ledger, mined layers, " \
+                                         "semantic vectors (crawl pid files and stop flags stay behind)",
                              excludes: RUNNER_STATE_EXCLUDES, kind: "instance")
           end
-          if File.exist?(@vectors_path)
-            entries << entry(@vectors_path, "semantic vectors — time-heavy enrichment (the cost-law " \
-                                            "exception in db/)", kind: "vectors")
+          if File.exist?(@vectors_path) && !inside?(@vectors_path, @local_dir)
+            entries << entry(@vectors_path, "semantic vectors still at their old db/ place (they move into " \
+                                            "local/ when no process holds them)", kind: "instance")
           end
           entries
+        end
+
+        def inside?(path, dir)
+          File.expand_path(path).start_with?("#{File.expand_path(dir)}/")
         end
 
         def notes_entries
