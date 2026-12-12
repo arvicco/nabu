@@ -916,7 +916,7 @@ rack, grouped:
   offsets, a map of quotation across the Islamicate tradition
   (CC BY-NC-SA).
 - **Lexical and registry spines.** `lila` — the LiLa Lemma Bank:
-  215,102 canonical Latin forms with orthographic variants, the
+  264,636 canonical Latin forms with orthographic variants, the
   linked-data spine of Latin lexical resources (CC BY-SA).
   `cldf-spine` — Concepticon's 4,033 concept sets + Glottolog's 27,177
   languoids, the identifier systems the comparativist modules (WOLD,

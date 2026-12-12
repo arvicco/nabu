@@ -1,0 +1,56 @@
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix lila: <http://lila-erc.eu/ontologies/lila/> .
+@prefix lilaLemma: <http://lila-erc.eu/data/id/lemma/> .
+@prefix lilaIpolemma: <http://lila-erc.eu/data/id/hypolemma/> .
+@prefix dcterm: <http://purl.org/dc/terms/> .
+@prefix lilaPrefix: <http://lila-erc.eu/data/id/prefix/> .
+@prefix lilaSuffix: <http://lila-erc.eu/data/id/suffix/> .
+@prefix lilaBase: <http://lila-erc.eu/data/id/base/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+
+lilaLemma:LemmaBank a void:Dataset;
+  dcterm:title "The LiLa Lemma Collection";
+  rdfs:label "LiLa Lemma Collection";
+  dcterm:description "The Lemma Bank is a collection of approximately 200,000 canonical forms for Latin that is used to interlink the linguistic resources in the LiLa Knowledge Base.";
+  dcterm:source <https://doi.org/10.5281/zenodo.1492133>;
+  dcterm:publisher <http://www.wikidata.org/entity/Q89883181>;
+  dcterm:license <http://www.wikidata.org/entity/Q18199165>;
+  void:vocabulary <http://lila-erc.eu/ontologies/lila>, <http://www.w3.org/ns/lemon/ontolex>;
+  dcterm:bibliographicCitation "Passarotti, M., Mambrini, F., Franzini, G., Cecchini, F., Litta, E., Moretti, G., Ruffolo, P., & Sprugnoli, R. (2020). Interlinking through Lemmas. The Lexical Collection of the LiLa Knowledge Base of Linguistic Resources for Latin. Studi e Saggi Linguistici, 58(1), 177-212. doi:https://doi.org/10.4454/ssl.v58i1.277";
+  void:DatasetDescription <http://doi.org/10.5281/zenodo.4017229> .
+
+lilaLemma:27986 a lila:Lemma;
+  rdfs:label "affranchisamentum";
+  lila:hasPOS lila:noun;
+  dcterm:isPartOf lilaLemma:LemmaBank;
+  lila:hasInflectionType lila:n2n;
+  lila:hasGender lila:neuter;
+  ontolex:writtenRep "affranchisamentom"@la, "affranchisamentum"@la, "affrancisamentom"@la,
+    "affrancisamentum"@la .
+
+lilaLemma:83005 a lila:Lemma;
+  rdfs:label "subsides";
+  lila:hasPOS lila:noun;
+  dcterm:isPartOf lilaLemma:LemmaBank;
+  lila:hasInflectionType lila:n3;
+  lila:hasGender lila:masculine;
+  ontolex:writtenRep "subsides"@la .
+
+lilaIpolemma:3 a lila:Hypolemma;
+  rdfs:label "abacinissimus";
+  lila:hasPOS lila:adjective;
+  dcterm:isPartOf lilaLemma:LemmaBank;
+  lila:hasInflectionType lila:n6;
+  lila:hasDegree lila:superlative;
+  ontolex:writtenRep "abacinissimus"@la, "abacinissumus"@la .
+
+lilaIpolemma:97523 a lila:Hypolemma;
+  rdfs:label "eclipsans";
+  lila:hasPOS lila:adjective;
+  dcterm:isPartOf lilaLemma:LemmaBank;
+  lila:hasInflectionType lila:n71;
+  lila:hasDegree lila:positive;
+  ontolex:writtenRep "eclipsans"@la, "eclypsans"@la .
+
+lilaLemma:27986 lila:hasSuffix lilaSuffix:6 .
