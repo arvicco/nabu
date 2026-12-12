@@ -50,12 +50,20 @@ module Nabu
     # == Languages
     #
     # languages.csv carries no ISO 639-3 code, only Glottocodes (47 of
-    # them): attested members wear their Glottocode as lang_code and stay
-    # display-only; reconstructed varieties wear the namespaced
-    # kaufman-pmed-<ID> (a proto never wears its family's Glottocode). The
-    # lect registry holds no Mayan node yet; the dictionary language is
-    # `myn` (ISO 639-5 Mayan), and the +varieties+ map stays empty until
-    # the registry mint lands (config/postures/kaufman-pmed.yml).
+    # them). The dictionary language is `myn` (ISO 639-5 Mayan, the lect
+    # registry's family anchor). The +varieties+ map sends the members the
+    # registry holds onto their nodes: Epigraphic Mayan (EpM, and the two
+    # epigraphic forms Kaufman tags with a Ch'olan or Yukatekan lean,
+    # EpMCh / EpMYu) → emy; colonial Ch'olti' (CHT) → myn-chl; Q'eqchi'
+    # and its five dialect rows (QEQ, QEQcah, QEQcha, QEQe, QEQlan, QEQw)
+    # → kek. Every other attested member wears its Glottocode as lang_code
+    # and stays display-only (the registry mints a modern Mayan language
+    # only when a consumer holds its text); reconstructed varieties wear
+    # the namespaced kaufman-pmed-<ID> (a proto never wears its family's
+    # Glottocode). The proto-Mayan reconstructions (pM) only ever head a
+    # set, and a set's headword takes the shelf language, so the 609
+    # pM-headed sets sit on myn, not on its myn:pro stage
+    # (config/postures/kaufman-pmed.yml).
     class KaufmanPmed < LexibankCldf
       DATASET = Dataset.new(
         slug: "kaufman-pmed",
@@ -74,6 +82,11 @@ module Nabu
           commit: "c29bbfb1bcd1f7d211cc72047e9dcb32e86db930", # main @ 2026-11-25
           sha256: "71c3808a6b90749dbc8efac50165bd4256f310293a69b51bfc6924d817918073"
         ),
+        varieties: {
+          "EpM" => "emy", "EpMCh" => "emy", "EpMYu" => "emy", "CHT" => "myn-chl",
+          "QEQ" => "kek", "QEQcah" => "kek", "QEQcha" => "kek", "QEQe" => "kek",
+          "QEQlan" => "kek", "QEQw" => "kek"
+        },
         set_notes: { "Semantic_Field" => "semantic field", "Semantic_Subfield" => "semantic subfield" },
         rejected_grains: {
           "raw" => "upstream's plaintext of the 2003 dictionary (pmed.txt) and its bibliography"

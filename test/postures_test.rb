@@ -794,6 +794,9 @@ class PosturesTest < Minitest::Test
     # joins pending on a gv (Manx) anchor mint: 2→3.
     # manx-texts leaves pending for identity — the registry gained the Manx
     # anchor gv: pending 5→4, identity 181→182.
-    assert_equal({ "dates" => 48, "codemap" => 25, "identity" => 182, "pending" => 4 }, by_posture)
+    # kaufman-pmed leaves pending for identity — the registry gained the Mayan
+    # family myn (the shelf language) and emy, myn-chl, kek (the varieties
+    # map): pending 4→3, identity 182→183.
+    assert_equal({ "dates" => 48, "codemap" => 25, "identity" => 183, "pending" => 3 }, by_posture)
   end
 end
