@@ -18,6 +18,16 @@ module Nabu
   # identity changed WITHOUT reopening (reopen stays lazy, on the next
   # real call), and ::watch runs that sweep on a timer so the disk
   # frees within the interval of a rebuild, tool calls or none.
+  #
+  # == A store that moves
+  #
+  # A path may be given as a callable, resolved at every use (the
+  # semantic vectors store moved from db/ to local/ — Nabu::VectorsHome —
+  # and a server started before the move must follow it). The identity
+  # carries the resolved path beside (device, inode), because a rename
+  # keeps the inode: a store renamed to its new place still reads as
+  # changed, the old handle is dropped and the next call opens the new
+  # path, which the open block receives as its argument.
   class ReadonlyOpener
     # Seconds between watchdog sweeps — frees a rebuilt file's disk
     # within about a minute on an idle server.
@@ -27,6 +37,8 @@ module Nabu
     # +also+: further files the handle reads through (the links union
     # attaches the mined-layers store) — the identity covers every one, so
     # a store appearing, vanishing or being replaced reopens the handle.
+    # Any path may be a callable (resolved per use, see the class doc);
+    # the open block is passed the resolved first path.
     def initialize(path, *also, &open)
       @paths = [path, *also]
       @open = open
@@ -43,7 +55,7 @@ module Nabu
           drop
         elsif current != @identity
           drop
-          @handle = @open.call
+          @handle = @open.call(current.first.first)
           @identity = current
         end
         @handle
@@ -86,17 +98,20 @@ module Nabu
       @identity = nil
     end
 
-    # (device, inode) — a file replaced in place (delete + recreate)
-    # changes inode, which is how a rebuild is noticed — per file; nil
-    # when every file is absent.
+    # (path, device, inode) — a file replaced in place (delete +
+    # recreate) changes inode, which is how a rebuild is noticed; a
+    # callable path that resolves elsewhere changes the path, which is how
+    # a moved store is noticed — per file; nil when every file is absent.
+    # The first entry always carries the resolved first path.
     def file_identity
-      identities = @paths.map do |path|
-        next nil unless File.exist?(path)
+      identities = @paths.map do |spec|
+        path = spec.respond_to?(:call) ? spec.call : spec
+        next [path] unless File.exist?(path)
 
         stat = File.stat(path)
-        [stat.dev, stat.ino]
+        [path, stat.dev, stat.ino]
       end
-      identities.compact.empty? ? nil : identities
+      identities.all? { |identity| identity.size == 1 } ? nil : identities
     end
   end
 end

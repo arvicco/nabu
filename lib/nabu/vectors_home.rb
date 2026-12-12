@@ -56,6 +56,26 @@ module Nabu
 
     def legacy_path(db_dir) = File.join(db_dir, FILENAME)
 
+    # Where the store is right now, without moving anything: the old file
+    # while it is still there, else the home. Resolved at every use by
+    # long-lived readers, so a move made by another process is followed.
+    def current_path(db_dir:, local_dir:)
+      legacy = legacy_path(db_dir)
+      File.exist?(legacy) ? legacy : home_path(local_dir)
+    end
+
+    # The long-lived read-only handle on the store (the `nabu mcp` server's
+    # vectors slot): a Nabu::ReadonlyOpener over #current_path, so a store
+    # moved home underneath a running server is re-opened at its new place
+    # on the next use, and the watchdog's sweep releases the old handle.
+    def opener(db_dir:, local_dir:)
+      require_relative "readonly_opener"
+      require_relative "store"
+      ReadonlyOpener.new(-> { current_path(db_dir: db_dir, local_dir: local_dir) }) do |path|
+        Store.connect(path, readonly: true)
+      end
+    end
+
     # Move the old store home if it can; never raises for a conflict (the
     # migrate-local report names it instead). Returns an Outcome.
     def relocate(db_dir:, local_dir:, holders: self.holders)
