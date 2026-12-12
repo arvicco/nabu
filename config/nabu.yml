@@ -13,7 +13,7 @@ paths:
   # pipeline. Default: <project>/canonical
   canonical: canonical
 
-  # Derived SQLite layer (catalog.sqlite3, vectors.sqlite3). Fully rebuildable
+  # Derived SQLite layer (catalog.sqlite3, fulltext.sqlite3). Fully rebuildable
   # from canonical/ via `nabu rebuild`, so it is safe to delete.
   # Default: <project>/db
   db: db

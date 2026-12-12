@@ -21,11 +21,17 @@ module Nabu
       local-language local-library local-notes local-place local-source
     ].freeze
 
-    Result = Data.define(:moved, :conflicts)
+    # waiting: one line per store that could not move now (held open,
+    # or on another volume) — it keeps serving from the old place.
+    Result = Data.define(:moved, :conflicts, :waiting) do
+      def initialize(moved:, conflicts:, waiting: []) = super
+    end
 
     module_function
 
-    def run(config:)
+    # vectors_holders: the open-file probe for the vectors move
+    # (VectorsHome.holders by default; a seam for tests).
+    def run(config:, vectors_holders: VectorsHome.holders)
       moved = []
       conflicts = []
       INSTANCE_FILES.each do |name|
@@ -44,7 +50,22 @@ module Nabu
       end
       migrate_ledger(config, moved, conflicts)
       migrate_shelves(config, moved, conflicts)
-      Result.new(moved: moved, conflicts: conflicts)
+      waiting = migrate_vectors(config, moved, conflicts, vectors_holders)
+      Result.new(moved: moved, conflicts: conflicts, waiting: waiting)
+    end
+
+    # The cost law: the semantic vectors (time-heavy, embed-only) move
+    # db/ -> local/ with their sidecars — the very rename the store's
+    # first use makes on its own (Nabu::VectorsHome), here for a box that
+    # wants it done now. Returns the waiting lines.
+    def migrate_vectors(config, moved, conflicts, holders)
+      outcome = VectorsHome.relocate(db_dir: config.db_dir, local_dir: config.local_dir, holders: holders)
+      case outcome.status
+      when :moved then moved << VectorsHome::FILENAME
+      when :conflict then conflicts << VectorsHome::FILENAME
+      when :held, :cross_volume then return [VectorsHome.waiting_line(outcome)]
+      end
+      []
     end
 
     # P71-2: the owner shelves move canonical/ -> local/shelves/ whole

@@ -1,6 +1,7 @@
 wiktionary-pa:   # P154, 02-sources row 365
   adapter: Nabu::Adapters::WiktionaryPa
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
   wired: true   # first sync verified 2026-11-03: 10,749 entries
   # The kaikki Punjabi extraction (10,749 records / "9533 distinct words",

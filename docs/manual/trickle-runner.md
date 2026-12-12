@@ -56,6 +56,14 @@ Refusals (nothing is started; the command exits nonzero):
   until the declaration is lifted` — the adapter's code parks the crawl
   (the roster's `suspended` row, the same words); there is no override.
 - `… has no paced_crawls lanes …` — not a paced-crawl source.
+- `… holds no crawl list (every lane's census is empty) and its adapter
+  cannot fetch one at crawl start …` — the source's list of ids (its
+  census, index or manual-drop list) was never fetched and its adapter
+  has no way to fetch it at crawl start; `bin/nabu sync <slug>` (or the
+  manual drop) brings it. A source whose list only its sync fetches but
+  whose adapter declares the crawl-list hook (arak29-bible,
+  nrich-geumseokmun) is NOT refused: the runner fetches the list before
+  its first slice (a `SEED` line in the log says what it fetched).
 - `a trickle of wellcome is already running (pid N) …` — one trickle per
   source; stop it first.
 - `a sync or rail step is fetching wellcome …` — a sync or rail step of
@@ -98,7 +106,8 @@ paced crawls: 9 declared — 1 running, 1 stopped, 5 complete, 2 suspended
 The states: `running (pid N)`; `stopped` with the runner's own reason
 (its SUMMARY line); `died (pid N)` — a pidfile whose process is gone
 without the SUMMARY line; `complete` — the crawl ledger's last slice of
-every lane found the cone's end; `suspended` — declared in the adapter's
+every lane found the cone's end (a slice over an EMPTY census — nothing
+held, no list — is never read as complete); `suspended` — declared in the adapter's
 code, with its reason; `idle` — never trickled here, but sync or rail
 steps have crawled it; `never run`. The `approval:` column names a
 written crawl approval when one stands (`bin/nabu runs approvals`
@@ -182,6 +191,11 @@ The SUMMARY line names the reason:
 
 - `cone end — every lane exhausted` — the crawl is complete (the roster
   then reads `complete`: no start applies).
+- `no crawl list held — every lane's census is empty …` / `no crawl
+  list: fetching it failed — …` — there was nothing to crawl: the list
+  was never fetched, or the crawl-list hook's fetch failed (its message
+  says why). No slice ran and nothing is ledgered; start again once
+  upstream answers, or sync the source.
 - `N consecutive zero-yield slice(s) — the declared budget …` — the
   source's own declared stop (a refusal desert or a block); read the
   last slice reports in the log before restarting.

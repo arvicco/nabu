@@ -14,9 +14,10 @@ require "fileutils"
 # canonical/ mirrors the repository's docs/reports/ tree — five transcription
 # DOCX verbatim (Obadiah in EMML 6686, versified; Song of Songs in EMML 2064,
 # columns; Nahum in EMIP 949 draft 08, columns; Exodus in EMML 7865, pages;
-# Psalm 151 in EMIP 99, versified), the rejected specimens (the
-# byte-identical Obadiah copy under exo/, Nahum's superseded draft 05, a Ruth
-# .doc) and the five matching book pages.
+# Psalm 151 in EMIP 99, versified), Proverbs in the New Ge'ez Bible (a
+# Strict Open XML save, trimmed to its first 30 paragraphs), the rejected
+# specimens (the byte-identical Obadiah copy under exo/, Nahum's superseded
+# draft 05, a Ruth .doc) and the six matching book pages.
 class TheotTest < Minitest::Test
   include StoreTestDB
   include AdapterConformance
@@ -26,7 +27,7 @@ class TheotTest < Minitest::Test
   ROOT = Nabu::TestSupport.local_fixtures(SLUG)
   FIXTURES = File.join(ROOT, "canonical")
   URN = "urn:nabu:theot:"
-  DOCS = %w[exo:emmll-7865 nam:emip-949 oba:emml-6686 ps2:emip0099 sng:emml-2064].freeze
+  DOCS = %w[exo:emmll-7865 nam:emip-949 oba:emml-6686 pro:the-new-ge-ez-bible ps2:emip0099 sng:emml-2064].freeze
 
   def conformance_adapter = ADAPTER.new
   def conformance_expected_source_id = SLUG
@@ -199,6 +200,21 @@ class TheotTest < Minitest::Test
     refute(doc.any? { |p| p.text.include?("image name") }, "the image-name lines are marks, never text")
   end
 
+  # Word's "Strict Open XML" save (w:conformance="strict") names the
+  # wordprocessingml namespace http://purl.oclc.org/ooxml/…, not the
+  # transitional schemas.openxmlformats.org one; the New Ge'ez Bible
+  # Proverbs is the one such file upstream and read as empty before.
+  def test_a_strict_open_xml_file_reads_like_any_other
+    doc = document("pro:the-new-ge-ez-bible")
+    assert_equal "Proverbs in The New Ge'ez Bible (MTR)", doc.title
+    assert_equal "block", doc.metadata["layout"]
+    assert_equal 25, doc.size, "the trimmed print's first 30 paragraphs, past the front matter"
+    assert_equal "መጽሐፈ ምሳሌ", passage(doc, "b1").text
+    assert(doc.any? { |p| p.text == "1 ምሳሌያተ ሰሎሞን ወልደ ዳዊት ዘነግሠ ለእስራኤል በኢየሩሳሌም።" },
+           "the printed verse number stays in its line, verbatim")
+    assert_equal "THEOT Proverbs in The New Ge’ez Bible", doc.metadata["front_matter"].first
+  end
+
   # --- metadata ---------------------------------------------------------------------
 
   def test_the_front_matter_rides_as_metadata
@@ -260,10 +276,10 @@ class TheotTest < Minitest::Test
                                         license_class: "research_private")
     first = Nabu::Store::Loader.new(db: catalog, source: source)
                                .load_from(ADAPTER.new, workdir: conformance_workdir, full: true)
-    assert_equal 5, first.added
+    assert_equal 6, first.added
     assert_equal 0, first.errored
     counts = [catalog[:documents].count, catalog[:passages].count]
-    assert_equal [5, 7 + 6 + 23 + 8 + 25], counts
+    assert_equal [6, 7 + 6 + 23 + 25 + 8 + 25], counts
     revisions = catalog[:documents].select_hash(:urn, :revision)
     Nabu::Store::Loader.new(db: catalog, source: source)
                        .load_from(ADAPTER.new, workdir: conformance_workdir, full: true)

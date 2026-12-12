@@ -1,13 +1,151 @@
 {
   "name": "Выгрузка корпуса «Уставные чтения»",
   "source": "https://www.typikon.info",
-  "builtAt": "2026-09-21",
-  "version": "2026-09-21",
-  "versionUrl": "https://www.typikon.info/dump/2026-09-21/",
+  "builtAt": "2026-10-31",
+  "version": "2026-10-31",
+  "versionUrl": "https://www.typikon.info/dump/2026-10-31/",
   "doi": "10.5281/zenodo.22883964",
   "citation": "Корпус «Уставные чтения» (typikon.info), CC BY 4.0",
   "licenseUrl": "https://www.typikon.info/license",
   "layers": [
+    {
+      "id": "chants",
+      "title": "Церковнославянский певческий корпус",
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Корпус «Уставные чтения» (typikon.info), CC BY 4.0",
+      "rationale": "Певческие тексты и структура книг из базы typikon-rules: каноны, древний акафист, молитвы, рубрики, зачины и связи. CC BY относится к работе проекта над набором и разметкой; не заменяет условий исходных изданий. Экспорт ограничен перечисленными церковнославянскими книгами; современные службы, сборники акафистов и переводы с неуточнёнными условиями исключены. Файл chant-coverage перечисляет включённые и исключённые строки по языкам; это не вся база движка.",
+      "files": [
+        {
+          "path": "chants/chant-editions.jsonl.gz",
+          "title": "Издания, источники и условия исходных книг",
+          "records": 5,
+          "bytes": 703,
+          "sha256": "6a592a3aa69e91d6d8a80c38e8373e0a1a10919829c685628511e96f095e4cea"
+        },
+        {
+          "path": "chants/chant-positions.jsonl.gz",
+          "title": "Места песнопений в службе",
+          "records": 64,
+          "bytes": 1879,
+          "sha256": "c1601849d079ffb3c6e454d5fa42cc485ede1c65b3aa797cac7330e6cebaf110"
+        },
+        {
+          "path": "chants/chant-groups.jsonl.gz",
+          "title": "Группы песнопений и источники",
+          "records": 22709,
+          "bytes": 755328,
+          "sha256": "283cfaf35110bb06238d2a5c74028e536fbec490c14b6f0eced8b066bf7bffc5"
+        },
+        {
+          "path": "chants/chant-canons.jsonl.gz",
+          "title": "Каноны",
+          "records": 1596,
+          "bytes": 32418,
+          "sha256": "1da9b7aab227af5ab8a8ee29e8bb413fa23bb1ef5e8a7a12f12d9e0ecf7d0497"
+        },
+        {
+          "path": "chants/chant-akathists.jsonl.gz",
+          "title": "Акафист Постной Триоди",
+          "records": 1,
+          "bytes": 345,
+          "sha256": "0da0edca4f44fba9d54636babd81615f2fdc7aa51878e2629b2d6bb773730a73"
+        },
+        {
+          "path": "chants/chant-prayers.jsonl.gz",
+          "title": "Молитвы Минеи",
+          "records": 365,
+          "bytes": 4566,
+          "sha256": "368b72e8fb044023afcf5ed6777001cbc003dc05acaccf215c3fc32f84b326ad"
+        },
+        {
+          "path": "chants/chant-items.jsonl.gz",
+          "title": "Тексты и порядок певческих позиций",
+          "records": 95673,
+          "bytes": 11871535,
+          "sha256": "f7a4896b6c6098334d91894a01bc3034432609cfc85cf7659ce665990e302af2"
+        },
+        {
+          "path": "chants/chant-rubrics.jsonl.gz",
+          "title": "Рубрики книг",
+          "records": 13287,
+          "bytes": 701613,
+          "sha256": "9580b29ee6fa958ef2cf6c706a537c64270c5a4cbcfe3c85b43fac496b1049b8"
+        },
+        {
+          "path": "chants/chant-links.jsonl.gz",
+          "title": "Связи между включёнными текстами",
+          "records": 25992,
+          "bytes": 363381,
+          "sha256": "b49224ac0921f0612ff5433392199923663a40c5e988bfcce930f8f742d2a850"
+        },
+        {
+          "path": "chants/chant-incipits.jsonl.gz",
+          "title": "Зачины включённых текстов",
+          "records": 94755,
+          "bytes": 2180112,
+          "sha256": "5e6d1e0908ce0783bb14ff4a44edd39a8b7dc47a165fe1c63f4aaa08f1ad0fd9"
+        },
+        {
+          "path": "chants/chant-source-keys.jsonl.gz",
+          "title": "Ключи исходных книг",
+          "records": 0,
+          "bytes": 20,
+          "sha256": "f1b651238a58fe290baec6c5e32f3bdb1943dd2bd582f02569231f7a757c7837"
+        },
+        {
+          "path": "chants/chant-coverage.jsonl.gz",
+          "title": "Охват выгрузки и исключения",
+          "records": 8,
+          "bytes": 493,
+          "sha256": "34c4a64d8ce23718130738a29c2124cb9e6b180fa0ddbbf248ca86986ad9bd35"
+        }
+      ],
+      "notShipped": [
+        {
+          "what": "Современные службы, прочие акафисты и переводы",
+          "why": "Условия этих исходных собраний не уточнены; они не получают лицензию проекта автоматически.",
+          "where": "Каталоги и источники доступны в разделах /chants, /canons и /akathists; состав выгрузки — chant-coverage.jsonl.gz."
+        }
+      ]
+    },
+    {
+      "id": "chant-witnesses",
+      "title": "Указатель источников певческой мастерской",
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "attribution": "Корпус «Уставные чтения» (typikon.info), CC BY 4.0",
+      "rationale": "Составленный проектом указатель произведений и свидетельств: коды, источники, атрибуции, ссылки, версии и контрольные суммы исходников znamen.ru. Это метаданные происхождения, а не полные нотные исходники или обученная модель. Условия внешних источников сохранены отдельно.",
+      "files": [
+        {
+          "path": "chant-witnesses/witness-works.jsonl.gz",
+          "title": "Произведения и варианты кодов",
+          "records": 2144,
+          "bytes": 19412,
+          "sha256": "ffe0c033102e4558e716581b97de216c4d0f8ae8534c72f151e2ddb1649a2a65"
+        },
+        {
+          "path": "chant-witnesses/witness-sources.jsonl.gz",
+          "title": "Свидетельства, источники и атрибуции",
+          "records": 2700,
+          "bytes": 193799,
+          "sha256": "ab52f230eec20ec0831e3a9f1d7e67807f8794f5268b73481f2d89e998bff60e"
+        }
+      ],
+      "notShipped": [
+        {
+          "what": "Полные исходники znamen.ru и модель kruczie",
+          "why": "У исходников нет стандартной лицензии набора данных, пакет kruczie помечен UNLICENSED. В эту выгрузку их тела и модель не включены и под CC BY не перелицензированы.",
+          "where": "Исходники — по url/sourceUrl каждой записи; исходные условия: https://znamen.ru/org.php#usl. Версия используемой модели указана в документации мастерской."
+        }
+      ]
+    },
     {
       "id": "corpus",
       "title": "Корпус уставных чтений",
@@ -23,9 +161,9 @@
         {
           "path": "corpus/texts.jsonl.gz",
           "title": "Тексты корпуса",
-          "records": 7972,
-          "bytes": 9279942,
-          "sha256": "8cebb5ca25e1aee8f35b5183e30aee4232e1b95ec00dd3a88b67ca3c39c8d0c7",
+          "records": 7986,
+          "bytes": 9533969,
+          "sha256": "1b7c19a782f88d6016de6b9ab52b52f1667b7eba9ab0ec93b7674fc26c0eed32",
           "droppedFields": {
             "adminInfo": "служебные пометки набора, читателю снаружи не нужны",
             "fileId": "внутренняя ссылка на файл нашего хранилища",
@@ -37,8 +175,8 @@
           "path": "corpus/books.jsonl.gz",
           "title": "Книги собрания",
           "records": 50,
-          "bytes": 40762,
-          "sha256": "85ac8b507335182c57febab892a3ee414b6ae4b9e26bc241721ea3e0657ced68"
+          "bytes": 42017,
+          "sha256": "f0b216e79e43ee6a3fdee37052e544b958a747663f861cd4cd33309d004a04a1"
         },
         {
           "path": "corpus/months.jsonl.gz",
@@ -51,15 +189,15 @@
           "path": "corpus/days.jsonl.gz",
           "title": "Дни с расписанными чтениями",
           "records": 759,
-          "bytes": 57122,
-          "sha256": "01dcad410a2a62b59b80245c1b86a46c5c35bffd6877783282871d7db9371726"
+          "bytes": 59041,
+          "sha256": "dfca8636a73ce352706caac437781ffbc49804c49ae5a762535ab2f86df13778"
         },
         {
           "path": "corpus/weeks.jsonl.gz",
           "title": "Седмицы подвижного круга",
           "records": 73,
-          "bytes": 3029,
-          "sha256": "0edaed3d182193addc4869340e0781a034b38a41f24d17f427d3633b79b464dc"
+          "bytes": 2929,
+          "sha256": "fd190ca8e3a7592975ad17ab0a6f387e9fc7501568146696480046e2d85f81f9"
         },
         {
           "path": "corpus/signs.jsonl.gz",
@@ -71,9 +209,9 @@
         {
           "path": "corpus/pericopes.jsonl.gz",
           "title": "Зачала",
-          "records": 1067,
-          "bytes": 28538,
-          "sha256": "ed248f6dc189b2225c1fba7ab7a86f552d08bb3fb7178f64662a13634e4e684f"
+          "records": 1079,
+          "bytes": 34360,
+          "sha256": "ef006f10ae673dacf556dfe027b476413addf0f5f2691a4a0055ea3f1d586f9b"
         },
         {
           "path": "corpus/sources.jsonl.gz",
@@ -110,9 +248,9 @@
         {
           "path": "corpus/memories.jsonl.gz",
           "title": "Памяти святцев",
-          "records": 1750,
-          "bytes": 88282,
-          "sha256": "e7b7019d6abf1a0198540b5015b251ad52f7f60279bd46af4fd72fb927792cec"
+          "records": 1897,
+          "bytes": 118187,
+          "sha256": "6812b6b162200feb9e82a1a89ef3c4a80bd4fabd66166e485a34828410d832ad"
         },
         {
           "path": "corpus/memory-saint-links.jsonl.gz",
@@ -131,9 +269,9 @@
         {
           "path": "corpus/accents.jsonl.gz",
           "title": "Словарь ударений по корпусу",
-          "records": 187750,
-          "bytes": 1720977,
-          "sha256": "09d903f27f2fca414d8a5efd166a2baf8506d0ce384643df3d83f9a7bb80fa5c",
+          "records": 189341,
+          "bytes": 1738098,
+          "sha256": "25b661cff49c1ee600653d0d6d55924956543d6352a0b8d5aaad74539cdc4dcf",
           "note": "Основа -> где стоит ударение и сколько раз так написано. Выводится из текстов этого же слоя, поэтому отдаётся вместе с ними: два миллиона ударных словоформ, размеченных вручную за годы набора. Только по нашему корпусу — словарь церковнославянского, которым дополнен публичный /api/v2/accents, взят со стороны и сюда не входит."
         },
         {
@@ -163,23 +301,77 @@
         {
           "path": "corpus/dedications.jsonl.gz",
           "title": "Словарь посвящений храмов",
-          "records": 134,
-          "bytes": 17824,
-          "sha256": "aadf1387f935582d468e437348ee1863e253afcada5852cb65e03c12fd83eb5e",
+          "records": 263,
+          "bytes": 32371,
+          "sha256": "5c68f28181ba476202c556fc0b1525cf7256ef643a8a2482c47c546c72cb4bdd",
           "note": "Наш разбор имён храмов: чему посвящён престол. Им размечен слой temples."
         },
         {
           "path": "corpus/saints.jsonl.gz",
           "title": "Каталог святых",
-          "records": 1961,
-          "bytes": 183888,
-          "sha256": "7998de680e8d1e4730383f05c4e96304c97449b16df85b3ffe685c760b2b5004",
+          "records": 2406,
+          "bytes": 265986,
+          "sha256": "d20900cba7e24586977cc72400fd943f4028c3e6e193cf4da2413343af90cc9c",
           "droppedFields": {
             "imageUrl": "изображение со стороны dneslov.org, условия на него не заявлены",
             "roundelUrl": "то же",
             "externals": "ссылки на чужие карточки, перенесены как есть"
           },
           "note": "Наше здесь — сведение, отождествление, имена и связи. Поля, перенесённые из святцев dneslov.org, сняты: их владелец условий нигде не объявил."
+        }
+      ]
+    },
+    {
+      "id": "fathers",
+      "title": "Святоотеческие и уставные чтения",
+      "license": {
+        "id": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International",
+        "url": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "doi": "10.5281/zenodo.22982514",
+      "attribution": "Корпус «Уставные чтения» (typikon.info), CC BY 4.0",
+      "rationale": "Срез слоя corpus: святоотеческие памятники и жития, по которым уставные чтения выкладываются отдельной записью архива, чтобы на них можно было ссылаться своим DOI. Наше здесь то же, что в корпусе — набор, ударения, разметка, привязка к уставу, — и идёт под той же лицензией CC BY 4.0. Сами памятники в общественном достоянии по возрасту; сканы принадлежат РГБ, lib-fond и НЭБ и наружу не идут — идут ссылки на них. Те же строки есть и в corpus/texts — это объявленное устройство, а не недосмотр: корпусная запись осталась как была опубликована, отеческая отдаёт свой срез поверх неё.",
+      "files": [
+        {
+          "path": "fathers/books.jsonl.gz",
+          "title": "Отеческие книги собрания",
+          "records": 35,
+          "bytes": 25619,
+          "sha256": "1b21cd1e94cb56a83ecafb01ad0d8789fa4122f304cd1c4f4e1f6e8c4b77af78",
+          "note": "Книги из списка src/scripts/lib/fathers.ts: толкования, беседы, аскетика, торжественники, синаксари и жития (прологи)."
+        },
+        {
+          "path": "fathers/texts.jsonl.gz",
+          "title": "Тексты отцов и житий",
+          "records": 2944,
+          "bytes": 4657875,
+          "sha256": "cd57855a9aa4796146fe3301c046ee13b950d91b2ecc3d3d2506bd1cc93ed4e2",
+          "note": "Снятые поля — те же, что у corpus/texts. У части текстов readiness: presence — пустая заглушка с описанием и ссылкой на скан; полная сводка готовности — в файле readiness."
+        },
+        {
+          "path": "fathers/sources.jsonl.gz",
+          "title": "Описания рукописей, по которым набираются тексты слоя",
+          "records": 34,
+          "bytes": 2389,
+          "sha256": "2558ed903ebed22c93880785c7e07639ece3c7ec3badde77da2b8e61b9c2762e",
+          "note": "Те записи sources, чей url — префикс ссылки (link) хотя бы одного отеческого текста. Сами сканы принадлежат хранилищам."
+        },
+        {
+          "path": "fathers/readings.jsonl.gz",
+          "title": "Уставная привязка: дни и слоты службы, где читается каждый текст",
+          "records": 2142,
+          "bytes": 27685,
+          "sha256": "50e6ba5595c12f525126f8e61a1418bef8d36ddbf9b0958afd4f785735f12428",
+          "note": "Выводится из days: у какого дня, в каком слоте службы стоит чтение этого текста. Дни целиком остаются в слое corpus — связь по их _id."
+        },
+        {
+          "path": "fathers/readiness.jsonl.gz",
+          "title": "Свод готовности текстов по книгам",
+          "records": 35,
+          "bytes": 1365,
+          "sha256": "91e35fb3ea94469e1fde5342c004ed5aa4503f03976d75490322fd791e5a52a1",
+          "note": "Сколько текстов каждой книги в каком статусе: ready — вычитан, texted — отекстован и ждёт сверки, presence — заглушка со ссылкой на скан; прочие статусы (correcting и др.) перечислены как есть, чтобы сводка сходилась с числом текстов."
         }
       ]
     },
@@ -200,15 +392,15 @@
           "title": "Издания Библии",
           "records": 11,
           "bytes": 30529,
-          "sha256": "e9c4edc66c7e346f1c9a542c52aedbed293f60d21eb1f0039415e72788a0833d",
+          "sha256": "8f730b26313da10ff5edf758e2838bfc83327ce605331c3331cfbcd429408f49",
           "note": "С правилами согласования (mapping) и ссылкой на источник оцифровки."
         },
         {
           "path": "bible/bible-books.jsonl.gz",
           "title": "Книги изданий с привязкой к канону",
           "records": 754,
-          "bytes": 25171,
-          "sha256": "d76f4c2e1831a6cf6d9413b33629546b50ede73365ebf59252ed12ea5297a885"
+          "bytes": 25169,
+          "sha256": "9406906916414c135e29cf89e333e42a07f5e7273de5dc1ce72c142f0a1c317f"
         },
         {
           "path": "bible/bible-concordance.jsonl.gz",
@@ -386,8 +578,8 @@
           "path": "temples/temples.jsonl.gz",
           "title": "Храмы с престолами",
           "records": 64854,
-          "bytes": 5865841,
-          "sha256": "39ae2d0263697d6e59f9105f0dfe43834e778589f64b5501ce4ad88f8696d1ad",
+          "bytes": 6858247,
+          "sha256": "0885bfc33209c0643788ba58dd2533272a83967501da99c386a31bd2f8af2e7e",
           "note": "Присоединяется к dedications и saints из слоя corpus по их идентификаторам."
         }
       ]
@@ -399,6 +591,7 @@
     "notes": "рабочие заметки набора",
     "channelPosts": "очередь автопостинга, служебное",
     "mentionCandidates": "черновики разметки упоминаний, не выверены",
+    "saint_proposals": "рабочая очередь предложений святых к добавлению: черновики со статусами и разбором дублей, не выверены человеком — то же, что mentionCandidates",
     "parishEdits": "правки приходского расписания — чужие данные приходов, живут в typikon-users",
     "parishSchedules": "то же",
     "parishSettings": "то же",

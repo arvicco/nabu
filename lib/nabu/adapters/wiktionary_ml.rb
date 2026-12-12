@@ -35,6 +35,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Malayalam.jsonl"
+      LANG_CODE = "ml"
       DICTIONARY_SLUG = "wiktionary-ml"
       LANGUAGE = "mal"
       TITLE = "Wiktionary — Malayalam (kaikki.org extract)"

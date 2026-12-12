@@ -28,7 +28,7 @@ class ReconstructionScopeTest < Minitest::Test
 
   def test_an_unknown_token_or_an_empty_scope_is_refused
     error = assert_raises(Nabu::ValidationError) { Scope.parse("e-rara,nope", registry: registry) }
-    assert_match(/"nope" is not a source, a desk or a path class \(instance, vectors, crawls/, error.message)
+    assert_match(/"nope" is not a source, a desk or a path class \(instance, crawls/, error.message)
     assert_raises(Nabu::ValidationError) { Scope.parse(" , ", registry: registry) }
   end
 
@@ -38,7 +38,17 @@ class ReconstructionScopeTest < Minitest::Test
     assert scope.tree?(kind: "crawls", source: "e-rara")
     assert scope.tree?(kind: "instance")
     refute scope.tree?(kind: "crawls", source: "wellcome")
-    refute scope.tree?(kind: "vectors")
+    refute scope.tree?(kind: "notes")
+  end
+
+  # The vectors are part of the instance: an older record's separate
+  # vectors tree (tagged "vectors", or untagged) reads as the instance's,
+  # so a scope taking the instance takes it and a source scope never does.
+  def test_an_old_records_vectors_tree_is_the_instances
+    instance = { kind: "instance", source: nil }
+    assert_equal instance, Scope.tree_tag({ "path" => "db/vectors.sqlite3", "kind" => "vectors" })
+    assert_equal instance, Scope.tree_tag({ "path" => "db/vectors.sqlite3" })
+    assert_raises(Nabu::ValidationError) { Scope.parse("vectors", registry: registry) }
   end
 
   def test_sources_are_taken_by_slug_or_by_the_class_of_their_carried_paths

@@ -1,0 +1,19 @@
+wiktionary-grc:   # 02-sources row 522
+  adapter: Nabu::Adapters::WiktionaryGrc
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [classical]
+  wired: true    # first sync verified 2026-12-12: the grc split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 69,171 entries /
+                 # 62,706 reflex rows (5,737 etymon + 56,969 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Ancient Greek entries (lang_code grc; "65,105
+  # distinct words", 69,171 records in the 2026-10-30 extraction): a second
+  # Ancient Greek dictionary beside LSJ: Wiktionary's lemmas and forms with
+  # PIE and Proto-Hellenic etymons and descendant trees into Modern Greek,
+  # Latin and the European loan lanes. Language grc. Beside it: lsj
+  # (Liddell–Scott–Jones, 116,497 entries) is the scholarly dictionary and
+  # stays primary. The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

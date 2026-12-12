@@ -32,6 +32,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-OldOccitan.jsonl"
+      LANG_CODE = "pro"
       DICTIONARY_SLUG = "wiktionary-pro"
       LANGUAGE = "pro"
       TITLE = "Wiktionary — Old Occitan (kaikki.org extract)"

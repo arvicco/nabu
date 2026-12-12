@@ -65,6 +65,7 @@ module Nabu
           set = with_crawl_state(@result)
           copy(set)
           scrub_copy
+          prune_old_vectors(set)
           say("exported #{set.entries.size} path(s) to #{@dest}; digesting into the record " \
               "(reads every carried byte)…")
           @progress&.phase("digest", total: bytes_of(@result), count: @result.entries.size)
@@ -127,6 +128,22 @@ module Nabu
           say("runner state stripped from the copy: #{done[:cards].size} run card(s) carried as " \
               "stopped-resumable, #{done[:approvals].size} approval(s) with open runs closed, " \
               "#{done[:removed].size} pid/stop/seen file(s) removed")
+        end
+
+        # An export written before the vectors moved into local/ left them
+        # at DEST/db/vectors.sqlite3. Once this copy carries local/ — the
+        # vectors inside it — and no old-place entry of its own (a box
+        # whose store has not moved yet), that copy is stale: removed, so
+        # a hand rsync of DEST back never plants two stores.
+        def prune_old_vectors(set)
+          return unless set.entries.any? { |entry| entry.kind == "instance" && entry.slug.nil? }
+
+          old = File.join(@dest, Scope::LEGACY_VECTORS)
+          here = File.join(File.expand_path(@root), Scope::LEGACY_VECTORS)
+          return if set.entries.any? { |entry| File.expand_path(entry.path) == here } || !File.exist?(old)
+
+          ["", "-wal", "-shm"].each { |suffix| FileUtils.rm_f("#{old}#{suffix}") }
+          say("removed the vectors an earlier export left at #{Scope::LEGACY_VECTORS} — they ride inside local/ now")
         end
 
         # A crawl tree is copied with its live crawl paused and checked

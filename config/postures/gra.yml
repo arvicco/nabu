@@ -1,0 +1,15 @@
+sources:
+  gra:
+    # lect: machine-postured — the san → san:ved row in config/lect_overrides.yml.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Grassmann's is a Vedic Sanskrit–German dictionary of one
+        text by its own title"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        work's own publication span (Leipzig, F. A. Brockhaus, 1873–1875, 6 parts) is
+        edition-class, which the inference law excludes; every occurrence it lists is a Ṛgveda
+        verse, minted as a citation onto the held Ṛgveda, not a date"}
+    places: {posture: unplaced, note: "river, people and place names of the Ṛgveda ride entry
+        bodies, never a document place"}
+    script: {posture: qualified, note: "IAST romanization with the Vedic accents — the headword
+        transcoded from Cologne's SLP1 key, the prose Sanskrit printed IAST upstream; never
+        Devanāgarī"}

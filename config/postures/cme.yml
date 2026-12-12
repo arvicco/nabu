@@ -10,10 +10,14 @@ sources:
         languages) and ride document metadata verbatim, never the claim"
     dating:
       posture: dated
-      note: "P109-4 (the unmined-metadata drain): the SOURCE EDITION's print year(s)
-        project with date_class 'edition' — an 1886 edition of a 1200
-        text is still not a composition claim, and the class label says
-        exactly that; the e-text pub_date stays machinery (declared,
+      note: "the dates are the SOURCE EDITIONS' print years, not the Middle
+        English texts' dates (P109-4, the unmined-metadata drain): they
+        project with date_class 'edition' (census 2026-12-12: 269 of 297
+        live documents, print years 1593–1989) — an 1886 edition of a 1200
+        text is still not a composition claim, and no composition date is
+        claimed for any text. The house reads an edition-class lane as
+        `dated` (the blbooks/nb-no precedent); the class label carries the
+        caveat. The e-text pub_date stays machinery (declared,
         Invariants::MINING_EXEMPT). Real per-text composition/MS dates
         live in the MED HyperBibliography stencils, not publicly
         downloadable — 'exceptions ... on request' (an owner ask via the

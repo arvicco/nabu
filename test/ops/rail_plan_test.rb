@@ -258,6 +258,17 @@ class RailPlanTest < Minitest::Test
     assert_equal({ "ndl-kotenseki" => "await upstream OCR serving" }, Nabu::Ops::RailPlan.suspensions(registry))
   end
 
+  # A last slice over an EMPTY census (the list never fetched) found no
+  # cone at all — never an exhausted one.
+  def test_a_slice_over_an_empty_census_is_not_exhausted
+    Dir.mktmpdir("nabu-rail-plan") do |canonical|
+      write_last_slice(canonical, "alpha", ".alpha.json", "classification" => "cone_exhausted", "census" => 0,
+                                                          "remaining" => { "before" => 0, "after" => 0 })
+      result = Nabu::Ops::RailPlan.new(registry: @registry, ledger: @ledger, canonical_dir: canonical).plan
+      assert_empty result.exhausted
+    end
+  end
+
   def test_a_source_never_crawled_is_not_exhausted
     Dir.mktmpdir("nabu-rail-plan") do |canonical|
       result = Nabu::Ops::RailPlan.new(registry: @registry, ledger: @ledger, canonical_dir: canonical).plan

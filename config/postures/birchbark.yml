@@ -2,14 +2,12 @@ sources:
   birchbark:   # 02-sources row 500
     # kind machine-postured — kind_map.yml facet genre (gramoty.ru's own
     # genre labels, else its category).
-    lect: {posture: pending, note: "candidate: an Old Novgorodian dialect node under orv (Zaliznyak's
-        древненовгородский диалект — the North-Western Old East Slavic of the Novgorod land, attested
-        in the birchbark letters of the 11th–15th c.; Glottolog carries no languoid below oldr1238) —
-        then a region rule assigning it to the letters found in Novgorod, Staraya Russa and Torzhok.
-        Until then orv on every East Slavic letter, deliberately coarse; the Smolensk, Tver, Moscow,
-        Zvenigorod, Vitebsk, Mstislavl and Ryazan letters stay orv in any case. Residue: Karelian
-        charm 292 carries krl, which has no registry node (candidate: krl under urj-fin); 753 goh,
-        488 lat and 552 grc resolve on held anchors"}
+    # lect: machine-postured by the orv-birchbark-novgorod rule
+    # (config/lect_facet_rules.yml) — the letters found in Novgorod, Staraya
+    # Russa and Torzhok onto Old Novgorodian (orv/novg); the other towns'
+    # letters stay bare orv. The Karelian charm 292 (krl), the German charm
+    # 753 (goh), the Latin psalm 488 (lat) and the Greek votive 552 (grc)
+    # resolve on their registry anchors.
     dating: {posture: dated, note: "every letter carries gramoty.ru's conventional date band
         (date_interval, 20 or 25 years — 1025–1050 to 1450–1500) → the :structured envelope; the
         label rides raw with its qualifier ('с вероятным смещением назад'); the stratigraphic and

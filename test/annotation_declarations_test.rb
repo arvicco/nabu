@@ -52,7 +52,8 @@ class AnnotationDeclarationsTest < Minitest::Test
     "ko-wikisource-mk" => { "reading" => ["kor", nil, "해동육룡비"] },
     "stgall-priscian" => { "priscian" => ["lat", nil, "cum omnis eloquentiae doctrinam"] },
     "lotsawa-house" => { "phonetics" => [:generic, nil, "tongpé ngang lé pé nyi dü zhi teng"] },
-    "tr-wikisource" => { "transcription" => [:passage, nil, "TeŊRİ: TeG: TeŊRİDE: BOLMuŞ: TÜRK: BİLGE: KaGaN"] }
+    "tr-wikisource" => { "transcription" => [:passage, nil, "TeŊRİ: TeG: TeŊRİDE: BOLMuŞ: TÜRK: BİLGE: KaGaN"] },
+    "belgu" => { "transcription" => [:passage, nil, "är atïm ...[1] bän"] }
   }.freeze
 
   # slug => [the adapter as sources.yml configures it, the fixture workdir]
@@ -88,8 +89,15 @@ class AnnotationDeclarationsTest < Minitest::Test
     "ko-wikisource-mk" => rig(Nabu::Adapters::KoWikisourceMk, "ko-wikisource-mk"),
     "stgall-priscian" => rig(Nabu::Adapters::StgallPriscian, "stgall-priscian"),
     "lotsawa-house" => rig(Nabu::Adapters::LotsawaHouse, "lotsawa-house", translations: true),
-    "tr-wikisource" => rig(Nabu::Adapters::TrWikisource, "tr-wikisource")
+    "tr-wikisource" => rig(Nabu::Adapters::TrWikisource, "tr-wikisource"),
+    # The editions' terms keep Belgü's fixture in local/fixtures/belgu/.
+    "belgu" => [-> { Nabu::Adapters::Belgu.new },
+                -> { File.join(Nabu::TestSupport.local_fixtures("belgu"), "canonical") }]
   }.freeze
+
+  # Rigs whose fixture bytes live in the gitignored local/fixtures/ — the
+  # pin skips on a public clone (and fails on a box carrying local/fixtures).
+  LOCAL_RIGS = %w[belgu].freeze
 
   # Declared keys no fixture document carries (their trimmed editions keep
   # only header notes or none) — each still pinned below the adapter where
@@ -158,6 +166,10 @@ class AnnotationDeclarationsTest < Minitest::Test
     next if NO_FIXTURE.key?(slug)
 
     define_method(:"test_#{slug.tr('-', '_')}_declarations_match_adapter_output") do
+      if LOCAL_RIGS.include?(slug) && !Nabu::TestSupport.local_fixtures?(slug)
+        skip "#{slug}: local/fixtures/#{slug}/ absent (restricted fixture)"
+      end
+
       layers = fixture_layers(slug)
       keys.each do |key, (_fold, _field, specimen)|
         texts = layers.select { |label, _text| label == key }.map(&:last)

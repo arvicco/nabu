@@ -294,3 +294,43 @@ files:
     url: https://raw.githubusercontent.com/UniversalDependencies/UD_Ukrainian-Zhelekhivka/r2.19/README.md
     whole: false
     trim: the machine-readable metadata block only (15 lines; Genre news)
+  - path: umbrian-ikuvina/xum_ikuvina-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Umbrian-IKUVINA/r2.19/xum_ikuvina-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of xum_ikuvina-ud-test.conllu (202 blocks upstream, 76,324 B -> 7,291 B)
+  - path: old-occitan-corag/pro_corag-ud-test-slices.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Old_Occitan-CorAG/r2.19/pro_corag-ud-test.conllu
+    whole: false
+    trim: first 2 complete sentence blocks of each of the seven text runs of pro_corag-ud-test.conllu (239 blocks upstream, 462,854 B -> 36,259 B)
+  - path: old-french-altm/fro_altm-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Old_French-ALTM/r2.19/fro_altm-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of fro_altm-ud-test.conllu (553 blocks upstream, 1,064,080 B -> 30,127 B)
+  - path: middle-french-altm/frm_altm-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Middle_French-ALTM/r2.19/frm_altm-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of frm_altm-ud-test.conllu (217 blocks upstream, 585,637 B -> 69,423 B)
+  - path: sanskrit-ufal/sa_ufal-ud-test-head20.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Sanskrit-UFAL/r2.19/sa_ufal-ud-test.conllu
+    whole: false
+    trim: first 20 complete sentence blocks of sa_ufal-ud-test.conllu (230 blocks upstream, 424,719 B -> 46,451 B)
+  - path: umbrian-ikuvina/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Umbrian-IKUVINA/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre nonfiction)
+  - path: old-occitan-corag/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Old_Occitan-CorAG/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre legal)
+  - path: old-french-altm/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Old_French-ALTM/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre legal)
+  - path: middle-french-altm/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Middle_French-ALTM/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre legal)
+  - path: sanskrit-ufal/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Sanskrit-UFAL/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre fiction)

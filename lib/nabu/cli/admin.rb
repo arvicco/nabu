@@ -22,13 +22,13 @@ module Nabu
 
     # A one-time instance migration: hidden from `nabu help` (every box has
     # run it), still callable — the legacy-config refusals name it as the fix.
-    desc "migrate-local", "Move the instance files (rulings, grants, profile…) from config/ to local/config/ (P71)",
+    desc "migrate-local", "Move the instance files (rulings, grants, profile, ledger, vectors…) into local/",
          hide: true
     def migrate_local
       config = Nabu::Config.load
       result = Nabu::LocalMigration.run(config: config)
       result.moved.each do |name|
-        from, to = if name == Nabu::Config::HISTORY_DB_FILENAME
+        from, to = if [Nabu::Config::HISTORY_DB_FILENAME, Nabu::VectorsHome::FILENAME].include?(name)
                      ["db/", "local/"]
                    elsif Nabu::LocalMigration::SHELF_SLUGS.include?(name)
                      ["canonical/", "local/shelves/"]
@@ -41,7 +41,9 @@ module Nabu
         say "CONFLICT: #{name} exists at BOTH its legacy home and local/ — the local copy governs; " \
             "reconcile and delete the straggler by hand", :yellow
       end
-      say "nothing to move — the local/ layout is current" if result.moved.empty? && result.conflicts.empty?
+      result.waiting.each { |line| say line, :yellow }
+      nothing = result.moved.empty? && result.conflicts.empty? && result.waiting.empty?
+      say "nothing to move — the local/ layout is current" if nothing
     end
 
     desc "rebuild", "Rebuild the derived db/ from canonical/ (parse-only; no fetch)"
@@ -337,13 +339,17 @@ module Nabu
                      would miss them; file-level or nothing)
         config/      the project definition (registries, rules, postures)
         local/       THE INSTANCE: owner rulings, grants, profile, the
-                     history ledger, acquisitions — never in the repo
+                     history ledger, acquisitions, and the time-heavy
+                     enrichments (the mined layers, the semantic vectors)
+                     — never in the repo
 
       Everything under db/ is derived (`nabu rebuild` regenerates it from
       the three folders) and is NEVER backed up (owner ruling 2026-08-16):
       restore = clone the repo, rsync the folders back, `nabu rebuild`.
       A pre-P71 box whose ledger still sits at db/history.sqlite3 is
-      refused up front — run `nabu migrate-local` first, then back up.
+      refused up front — run `nabu migrate-local` first, then back up. A
+      box still holding db/vectors.sqlite3 has it moved into local/ first
+      (a rename); while a process holds that file the backup is refused.
 
       Target: local/config/settings.yml `backup: target:` (a path under a
       mounted external volume), overridable with --to PATH.

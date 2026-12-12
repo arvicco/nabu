@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: iranian
   origin: generated
-  sources: "cdli ganjoor iedc oracc perseus-farsilit shkz skjaervo-khotanese wiktionary-fa"
+  sources: "cdli ganjoor iedc oracc perseus-farsilit shkz skjaervo-khotanese wiktionary-fa wiktionary-ira-pro wiktionary-peo"
 ---
 
 # The Iranologist — the `iranian` desk
@@ -31,6 +31,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `shkz` | ŠKZ — the trilingual Kaʿba-ye Zartošt inscription (aligned) | open |
 | `skjaervo-khotanese` | Skjaervø — Khotanese Manuscripts from Chinese Turkestan (BL records) | open |
 | `wiktionary-fa` | Wiktionary Persian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-ira-pro` | Wiktionary Proto-Iranian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-peo` | Wiktionary Old Persian — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

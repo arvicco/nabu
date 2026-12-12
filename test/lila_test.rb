@@ -83,6 +83,41 @@ class LilaTest < Minitest::Test
     assert_operator resolver.size, :>, 8, "eight blocks, several with extra variant keys"
   end
 
+  # --- the 2026-10-19 dump shape (compact Turtle, test/fixtures/lila/README.md)
+
+  DUMP_2026 = File.join(Nabu::TestSupport.fixtures("lila"), "rdf-2026-10-19", "lemmaBank.ttl")
+
+  def new_dump_resolver
+    @new_dump_resolver ||= Nabu::Lila.load(DUMP_2026)
+  end
+
+  def test_the_2026_dump_reads_its_lowercase_hypolemma_prefix
+    # The 2026-10-19 dump spells the hypolemma prefix lilaIpolemma (the
+    # 2025 dump: lilaIpoLemma) — every hypolemma would drop without it.
+    records = new_dump_resolver.lookup("eclypsans")
+    assert_equal 1, records.size
+    assert records.first.hypolemma
+    assert_equal "http://lila-erc.eu/data/id/hypolemma/97523", records.first.lila_id
+    assert_equal %w[eclipsans eclypsans], records.first.variants
+  end
+
+  def test_the_2026_dump_reads_written_reps_wrapped_onto_a_continuation_line
+    records = new_dump_resolver.lookup("affrancisamentum")
+    assert_equal 1, records.size, "the fourth spelling sits on the wrapped line"
+    assert_equal "http://lila-erc.eu/data/id/lemma/27986", records.first.lila_id
+    assert_equal %w[affranchisamentom affranchisamentum affrancisamentom affrancisamentum],
+                 records.first.variants
+  end
+
+  def test_the_2026_dump_keeps_plain_lemmas_and_ignores_the_standalone_triples
+    rec = new_dump_resolver.lookup("subsides").first
+    assert_equal "http://lila-erc.eu/data/id/lemma/83005", rec.lila_id
+    assert_equal "noun", rec.pos
+    assert_equal 1, new_dump_resolver.lookup("affranchisamentum").size,
+                 "the one-line hasSuffix triple mints no second record"
+    assert_empty new_dump_resolver.lookup("LiLa Lemma Collection"), "the dataset block is no lemma"
+  end
+
   # --- feature detection: absent tree → nil (byte-identical define) ---------
 
   def test_load_default_is_nil_without_a_canonical_tree

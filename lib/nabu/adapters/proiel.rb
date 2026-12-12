@@ -24,10 +24,13 @@ module Nabu
     #
     # Single upstream repo (unlike UD's N repos), so the Perseus git clone/pull
     # pattern applies verbatim. NOTE FOR THE FUTURE: proiel-treebank is FROZEN at
-    # release 20180408 — its successor is proiel/syntacticus-treebank-data. This
-    # adapter is registered sync_policy: frozen; when the corpus migrates,
-    # point upstream_url at the successor (and re-verify the schema) rather than
-    # expecting new commits here.
+    # release 20180408 — its successor is syntacticus/syntacticus-treebank-data,
+    # tag 20230428, subtree proiel/ (the same twelve texts, same schema and
+    # sentence ids; +303 sentences, per-source license CC BY-NC-SA 4.0 —
+    # read 2026-12-12). This adapter is registered sync_policy: frozen; when
+    # the corpus migrates, point upstream_url at the successor rather than
+    # expecting new commits here — the held clone's origin is the old repo,
+    # so the move is a relocation of canonical/proiel, not a pull.
     #
     # == License
     #

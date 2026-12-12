@@ -33,6 +33,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Korean.jsonl"
+      LANG_CODE = "ko"
       DICTIONARY_SLUG = "wiktionary-ko"
       LANGUAGE = "ko"
       TITLE = "Wiktionary — Korean (kaikki.org extract)"

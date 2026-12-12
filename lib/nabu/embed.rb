@@ -12,14 +12,14 @@ module Nabu
   # embed-flagged sources' live passages (registry `embed_index: true` —
   # the literary core; the P79-5 trial's full-library extrapolation was a
   # measured NO) with the trial's model via a venv worker, into
-  # db/vectors.sqlite3.
+  # local/vectors.sqlite3 (instance data under the cost law — Nabu::VectorsHome).
   #
   # == The incremental contract (the owner's design constraint)
   #
   # Vectors key on (model, urn) and carry the sha of the EXACT text that
   # was embedded — NEVER passage ids, which a rebuild re-mints. So:
-  # - `nabu rebuild` never touches vectors.sqlite3 (rebuild deletes the
-  #   catalog/fulltext files by name; this file survives untouched and
+  # - `nabu rebuild` never touches vectors.sqlite3 (it lives in local/;
+  #   rebuild regenerates only db/ — this file survives untouched and
   #   its rows stay VALID — they are a pure function of canonical text).
   # - every `nabu embed` run is a delta: a passage is skipped when its
   #   (model, urn) row already carries the sha of its current embed

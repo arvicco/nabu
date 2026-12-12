@@ -84,18 +84,19 @@ module Nabu
       # crash (ROW_SHAS_TABLE invariant: never ahead of it). +ids+ nil is
       # the whole slice (the source's every sidecar row). Conservative —
       # every doomed id counts — wherever the sidecar cannot vouch: no
-      # sidecar or the legacy shape; the source's own slice predating the
-      # sidecar (fts_membership_recorded?); and a heal's whole-slice
+      # sidecar or the legacy shape; the source's own slice not wholly
+      # recorded (fts_membership_recorded?); and a heal's whole-slice
       # rewrite. A heal's exact diff (the one case the sidecar may sit
       # BEHIND the index: a bulk run killed between a batch's fts insert
-      # and its sidecar upsert) also probes its unrecorded ids against the
-      # index itself, so a crashed append's landed tail counts as deleted
-      # and the heal deletes it before re-appending.
+      # and its sidecar upsert) probes its unrecorded ids against the
+      # index itself — exact over a partial record, so it skips the
+      # whole-slice check — and a crashed append's landed tail counts as
+      # deleted and the heal deletes it before re-appending.
       def fts_deleted_rows(catalog, fulltext, source_id, ids:, healing: false)
         unknown = -> { ids ? ids.size : source_passage_count(catalog, source_id) }
         return unknown.call unless fts_contentless?(fulltext) && fulltext.table_exists?(ROW_SHAS_TABLE)
         return unknown.call if ids.nil? && healing
-        return unknown.call unless fts_membership_recorded?(catalog, fulltext, source_id)
+        return unknown.call unless (ids && healing) || fts_membership_recorded?(catalog, fulltext, source_id)
         return fulltext[ROW_SHAS_TABLE].where(source_id: source_id).count if ids.nil?
 
         ids.to_a.each_slice(BATCH_SIZE).sum do |batch|
@@ -106,16 +107,35 @@ module Nabu
         end
       end
 
-      # Whether the sidecar names +source_id+'s indexed membership: it has
-      # sidecar rows, or no indexed rows at all (its first and last live
-      # passages probed in the index — a slice that predates the sidecar
-      # was written whole, so both would be there). Two point lookups.
+      # Whether the sidecar names EVERY row of +source_id+'s slice the index
+      # holds: the index's own count of the source's rows (its source
+      # sentinel token's doclist, fts_source_rows) is no more than the
+      # sidecar's count. The sidecar is never ahead of the index
+      # (ROW_SHAS_TABLE invariant), so under it the test is equality —
+      # equal counts, equal membership. False for a record that is PARTIAL
+      # (a slice indexed before the sidecar existed and topped up by
+      # recorded deltas since; a bulk run killed between a batch's fts
+      # insert and its sidecar upsert) or absent under indexed rows: any
+      # recorded row used to vouch for the whole slice, and a shadow
+      # streaming the membership from the sidecar dropped the rest. A
+      # sidecar AHEAD of the index (a recorded row the index lost) still
+      # vouches: the shadow re-derives that row from the catalog, a heal,
+      # never a loss. False where the index cannot be counted by source
+      # (no source column). Nothing indexed, nothing recorded: recorded.
+      # Cost: one doclist walk (~10M rows/s measured, 2026-12-12) plus an
+      # indexed sidecar count.
       def fts_membership_recorded?(catalog, fulltext, source_id)
-        return true unless fulltext[ROW_SHAS_TABLE].where(source_id: source_id).empty?
+        return false unless fts_source_column?(fulltext)
 
-        scope = live_passages(catalog).where(Sequel[:documents][:source_id] => source_id)
-        probes = [scope.min(Sequel[:passages][:id]), scope.max(Sequel[:passages][:id])].compact
-        probes.empty? || fulltext[TABLE].where(rowid: probes).empty?
+        slug = catalog[:sources].where(id: source_id).get(:slug) or return true
+
+        fts_source_rows(fulltext, slug) <= fulltext[ROW_SHAS_TABLE].where(source_id: source_id).count
+      end
+
+      # The rows passages_fts holds for +slug+ — its source sentinel token
+      # counted through the index (CREATE_TABLE note), never the catalog.
+      def fts_source_rows(fulltext, slug)
+        fulltext[TABLE].where(Sequel.lit("passages_fts MATCH ?", %(source : "#{source_token(slug)}"))).count
       end
 
       # Every passage of the source, withdrawn included (the slice key
@@ -133,7 +153,8 @@ module Nabu
                "#{Eta.commas(decision.deleted)} deleted; forecast #{fts_forecast_words(decision.forecast)})"
         return line unless decision.path == :fallback
 
-        "#{line} — past the rewrite ceiling, but the row-sha sidecar incomplete (a slice predating it): " \
+        "#{line} — past the rewrite ceiling, but the row-sha sidecar incomplete (a slice predating it, or " \
+          "recorded only in part): " \
           "writing in place under the governor until a full rebuild backfills it"
       end
 

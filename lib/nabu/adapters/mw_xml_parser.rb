@@ -1,9 +1,6 @@
 # frozen_string_literal: true
 
-require "nokogiri"
-
-require_relative "../normalize"
-require_relative "../slp1"
+require_relative "cdsl_xml_parser"
 require_relative "mw_sigla"
 require_relative "mw_entry_links"
 
@@ -64,15 +61,14 @@ module Nabu
     #   <s> is the target (a "cf. A, B, C" list yields A); headword-keyed
     #   like P123-1 (IAST display, generic fold with the compound seams
     #   dropped — the same shape key1 folds to).
-    class MwXmlParser
+    #
+    # The record primitives (line parse, display render, <s> transcode,
+    # @n restoration, gloss walk) are the family base, CdslXmlParser.
+    class MwXmlParser < CdslXmlParser
       LANGUAGE = "san"
 
       MAIN_RECORD = /\AH[1-4]\z/
       CONTINUATION = /\AH[1-4][ABCE]\z/
-
-      # Body elements that never contribute display text: page/column
-      # apparatus, machine-readable info (decoded separately), print marks.
-      SKIPPED_ELEMENTS = %w[info pb pc pcol lbinfo note mark edit pic C H P vlex sic hwtype].freeze
 
       # MW cognate-language labels → catalog language tags: the dictionary's
       # own front-matter abbreviation list (mw-survey §4 census; P57-5
@@ -153,24 +149,12 @@ module Nabu
         end
       end
 
-      # One line → { tag:, main:, key1:, key2:, hom:, l:, body: } or nil for the
-      # frame lines (<?xml…, DOCTYPE, comments, <mw>, </mw>).
+      def family = "mw-xml"
+
+      # The family record plus +main+ (an H1–H4 line opens an entry).
       def parse_record(line)
-        return nil unless line.lstrip.start_with?("<H")
-
-        element = Nokogiri::XML.fragment(line).children.find(&:element?)
-        return nil if element.nil? || !element.name.match?(/\AH[1-4][ABCE]?\z/)
-
-        {
-          tag: element.name, main: element.name.match?(MAIN_RECORD),
-          key1: element.at_xpath("h/key1")&.text.to_s,
-          key2: element.at_xpath("h/key2")&.text.to_s,
-          hom: element.at_xpath("h/hom")&.text.to_s,
-          l: element.at_xpath("tail/L")&.text.to_s,
-          body: element.at_xpath("body")
-        }
-      rescue Nokogiri::XML::SyntaxError => e
-        raise Nabu::ParseError, "mw-xml: unparseable record line: #{e.message}"
+        record = super or return nil
+        record.merge(main: record[:tag].match?(MAIN_RECORD))
       end
 
       def build_entry(group)
@@ -200,46 +184,6 @@ module Nabu
         grammar = grammar_line(group)
         lines << grammar if grammar
         Nabu::Normalize.nfc(lines.join("\n"))
-      end
-
-      def render(node)
-        buffer = +""
-        walk(node, buffer)
-        buffer.gsub(/[ \t]+/, " ").gsub(/ *\n+ */, "\n").strip
-      end
-
-      def walk(node, buffer)
-        node.children.each do |child|
-          if child.text?
-            buffer << child.text.gsub(/\s+/, " ")
-          elsif child.element?
-            walk_element(child, buffer)
-          end
-        end
-      end
-
-      def walk_element(child, buffer)
-        case child.name
-        when "s" then buffer << sanskrit(child)
-        when "div", "br", "lb" then buffer << "\n"
-        when *SKIPPED_ELEMENTS then nil
-        else walk(child, buffer)
-        end
-      end
-
-      # <s> SLP1 → IAST. <srs/> marks a sandhi long vowel printed with a
-      # circumflex (mw-meta2) — rendered as the combining circumflex on the
-      # preceding vowel; <shortlong/> (may-be-long) adds nothing.
-      def sanskrit(node)
-        out = +""
-        node.children.each do |child|
-          if child.text?
-            out << Nabu::Slp1.to_iast(child.text)
-          elsif child.element? && child.name == "srs"
-            out << "̂"
-          end
-        end
-        out.unicode_normalize(:nfc)
       end
 
       # -- gloss ---------------------------------------------------------------
@@ -287,35 +231,6 @@ module Nabu
         text && strip_leading_parenthetical(text)
       end
 
-      # Walk the body's direct children; the block classifies each as
-      # :take / :skip / :stop. Taken elements render like the display body.
-      def collect_gloss(body)
-        buffer = +""
-        body.children.each do |child|
-          case yield(child)
-          when :stop then break
-          when :take
-            child.text? ? buffer << child.text.gsub(/\s+/, " ") : walk_element(child, buffer)
-          end
-        end
-        text = buffer.tr("\n", " ").strip
-        text.empty? ? nil : text
-      end
-
-      # Balanced-paren strip of ONE leading "(…)," group — MW opens many
-      # entries with a parenthetical etymology before the actual gloss.
-      def strip_leading_parenthetical(text)
-        return text unless text.start_with?("(")
-
-        depth = 0
-        text.each_char.with_index do |char, index|
-          depth += 1 if char == "("
-          depth -= 1 if char == ")"
-          return text[(index + 1)..].sub(/\A[\s,]+/, "") if depth.zero?
-        end
-        text
-      end
-
       # -- citations -------------------------------------------------------------
 
       # Ibid propagation: an "ib." inherits the work of the citation right
@@ -348,14 +263,6 @@ module Nabu
           urn_raw: Nabu::Normalize.nfc(raw), cts_work: cts_work,
           citation: citation, label: Nabu::Normalize.nfc(label)
         )
-      end
-
-      # The @n attribute restores the elided context of continuation
-      # citations upstream pre-resolved (survey §3): print "15" carries
-      # n="RV. viii, 96," → "RV. viii, 96, 15".
-      def restored_label(element)
-        restored = [element["n"], element.text].compact.join(" ")
-        restored.gsub(/\s+/, " ").strip
       end
 
       # -- cross-references (P124-3; census at CROSSREF_QV_GAP) ---------------------

@@ -33,6 +33,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Akkadian.jsonl"
+      LANG_CODE = "akk"
       DICTIONARY_SLUG = "wiktionary-akk"
       LANGUAGE = "akk"
       TITLE = "Wiktionary — Akkadian (kaikki.org extract)"

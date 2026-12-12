@@ -8,10 +8,14 @@ sources:
         with kn:old/kn:mid stages and the kan → kn codemap row, so kan-Latn resolves;
         per-work staging onto the Old/Middle bands is a future facet-rule look (the
         corpus spans Pampa 941 to Honnamma); san-Latn resolves as before"}
-    dating: {posture: partial, note: "6 of 16 works dated by the repository README (941 ×2,
-        953, ca. 1042 ×3) — attributed COMPOSITION class on the :structured lane; the TEI
-        headers carry only edition years; the other ten works stay undated, declared"}
+    dating: {posture: partial, note: "11 of 20 works dated by the repository README (941 ×2,
+        953, ca. 990, ca. 995, ca. 1000 ×2, ca. 1042 ×3, ca. 1230) and Gai's inscriptions by
+        their file title (8th-10th centuries, 701-1000) — attributed COMPOSITION class on the
+        :structured lane; the TEI headers carry only edition years; the other eight works stay
+        undated, declared"}
     places: {posture: unplaced, note: "the headers name only the modern editions' imprint
-        places (Hampi, Mysore, Bengaluru) — never the works'"}
+        places (Hampi, Mysore, Bengaluru) — never the works'; Gai's inscriptions print a
+        find-place in each one's head, carried verbatim in the passage head annotation, not yet
+        a place claim (declared coarse)"}
     script: {posture: qualified, note: "ISO-15919 romanization of Kannada-script editions;
         the Kannada script itself is not carried"}

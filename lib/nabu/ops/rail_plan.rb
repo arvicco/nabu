@@ -216,8 +216,11 @@ module Nabu
         !engines.empty? && engines.all? { |engine| cone_done?(engine.last_slice) }
       end
 
+      # A slice over an empty census found no cone, never its end (the
+      # list a never-synced source fetches was never fetched).
       def cone_done?(last_slice)
         return false unless last_slice.is_a?(Hash)
+        return false if last_slice["census"] == 0 # rubocop:disable Style/NumericPredicate
 
         last_slice["classification"] == "cone_exhausted" || last_slice.dig("remaining", "after") == 0 # rubocop:disable Style/NumericPredicate
       end

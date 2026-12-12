@@ -23,13 +23,13 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these twelve answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 11 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 12 December 2026)</span> |
 |---|---|---|---|---|
 | `ban-wikisource` | texts | attribution | wired · manual | 1,252 docs / 21,491 passages |
 | `dharma-campa` | texts | attribution | wired · auto | 122 docs / 2,740 passages |
-| `dharma-javanese-texts` | texts | attribution | wired · auto | 97 docs / 70,947 passages |
-| `dharma-khmer` | texts | attribution | wired · auto | 1,326 docs / 54,635 passages |
-| `dharma-nusantara` | texts | attribution | wired · auto | 307 docs / 6,214 passages |
+| `dharma-javanese-texts` | texts | attribution | wired · auto | 101 docs / 72,011 passages |
+| `dharma-khmer` | texts | attribution | wired · auto | 1,334 docs / 55,863 passages |
+| `dharma-nusantara` | texts | attribution | wired · auto | 308 docs / 6,252 passages |
 | `dharma-pyu` | texts | attribution | wired · auto | 145 docs / 629 passages |
 | `jv-wikisource` | texts | attribution | wired · manual | 36 docs / 2,855 passages |
 | `ms-wikisource` | texts | attribution | wired · manual | 64 docs / 5,081 passages |
@@ -38,7 +38,7 @@ A source wears every desk it serves — these twelve answer this desk. Holdings 
 | `su-wikisource` | texts | attribution | wired · manual | 78 docs / 8,351 passages |
 | `th-wikisource` | texts | attribution | wired · manual | 92 docs / 11,006 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 11 December 2026)</span>: `kaw` 3,633 · `obr` 1,121 · `okz-Latn` 874 · `kaw-Bali` 701 · `ban-Bali` 542 · `san-Latn` 494 · `kaw-Latn` 271 · `pyx-Latn` 124 · `tha` 92 · `ocm-Latn` 75 … and 17 more (`nabu axis sea` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 12 December 2026)</span>: `kaw` 3,633 · `obr` 1,121 · `okz-Latn` 880 · `kaw-Bali` 701 · `ban-Bali` 542 · `san-Latn` 496 · `kaw-Latn` 276 · `pyx-Latn` 124 · `tha` 92 · `ocm-Latn` 75 … and 17 more (`nabu axis sea` lists all).
 
 ## The desk's instruments
 

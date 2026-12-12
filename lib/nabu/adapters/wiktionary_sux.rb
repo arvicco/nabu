@@ -1,13 +1,14 @@
 # frozen_string_literal: true
 
 require_relative "wiktionary_jsonl_parser"
+require_relative "wiktextract_shelf"
 
 module Nabu
   module Adapters
     # Wiktionary-Sumerian (P68-1, the Q8 sign-card sense lane): English
     # Wiktionary's Sumerian entries via the kaikki.org wiktextract
     # extraction — the wiktionary-cu mold verbatim (parser family
-    # wiktionary-jsonl, dictionary shelf, FileFetch, reflexes). What it
+    # wiktionary-jsonl, dictionary shelf, reflexes). What it
     # adds to the library: sense GLOSSES for cuneiform — 1,314 of the
     # 2,499 entries carry pure-cuneiform headwords (𒊬, 𒀭), so the P65
     # cuneiform sign card joins senses by glyph — plus the sux→akk
@@ -21,11 +22,10 @@ module Nabu
     # fixture snapshot 2026-08-10: 2,295,953 bytes, 2,499 lines)
     #
     # https://kaikki.org/dictionary/Sumerian/ — built from the
-    # enwiktionary dump (wiktextract, Tatu Ylönen). DEPRECATION CAVEAT
-    # (the wiktionary-cu class note verbatim): the per-language JSONL is
-    # labelled deprecated upstream; it is what the site serves today, and
-    # the durable fallback is filtering the full extract by
-    # lang_code == "sux" — recorded in docs/02-sources.md.
+    # enwiktionary dump (wiktextract, Tatu Ylönen). THE ROUTE: the
+    # per-language JSONL is labelled deprecated upstream; the fetch places
+    # the lang_code "sux" split of the raw wiktextract dump under the same
+    # file name (WiktextractShelf; the Wiktextract class note).
     #
     # == License
     #
@@ -45,6 +45,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Sumerian.jsonl"
+      LANG_CODE = "sux"
       DICTIONARY_SLUG = "wiktionary-sux"
       LANGUAGE = "sux"
       TITLE = "Wiktionary — Sumerian (kaikki.org extract)"
@@ -62,11 +63,11 @@ module Nabu
       def self.remote_probe_strategy = :http_zip
 
       def self.http_probe_targets
-        [Nabu::Adapter::HttpProbeTarget.new(
-          label: FILENAME, zip_url: MANIFEST.upstream_url, metadata_url: nil,
-          state_subdir: "", state_file: Nabu::FileFetch::STATE_FILE
-        )]
+        [WiktextractShelf.probe_target(label: FILENAME)]
       end
+
+      # The Wiktionary lang_code this shelf reads from the split.
+      def self.wiktextract_codes = [LANG_CODE]
 
       def discover(workdir, &block)
         return enum_for(:discover, workdir) unless block
@@ -93,15 +94,13 @@ module Nabu
         raise Nabu::ParseError, "wiktionary-sux: #{document_ref.id}: #{e.message}"
       end
 
-      def fetch(workdir, progress: nil, force: false)
-        result = Nabu::FileFetch.sync!(
-          url: manifest.upstream_url, dir: workdir, filename: FILENAME,
-          attic_dir: File.join(workdir, ATTIC_DIRNAME), progress: progress,
-          guard: ->(doomed) { guard_mass_deletion!(workdir, doomed, force: force) }
+      # No network: the language's split of the wiktextract dump, placed
+      # under FILENAME (WiktextractShelf; nothing is deleted, no breaker).
+      def fetch(workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
+        WiktextractShelf.fetch!(
+          source_id: manifest.id, workdir: workdir, progress: progress,
+          placements: [WiktextractShelf::Placement.new(code: LANG_CODE, subdir: "", filename: FILENAME)]
         )
-        FetchReport.new(sha: result.sha, fetched_at: Time.now, notes: attic_notes(result.atticked))
-      rescue FileFetch::Error => e
-        raise Nabu::FetchError, "wiktionary-sux fetch failed into #{workdir}: #{e.message}"
       end
     end
   end

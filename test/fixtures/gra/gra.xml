@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gra SYSTEM "gra.dtd">
+<!-- Copyright Universitat Koln 2013 -->
+<gra>
+<H1><h><key1>a</key1><key2>a</key2><hom>1</hom></h><body><hom>1.</hom> <b>(a).</b>  Deutestamm der <per n="3ten/dritten">3.</per> Person, siehe unter idám. Mit ihm zusammengesetzt sind á-tas, á-tra, a-dyá und wahrscheinlich alle Präpositionen und Partikeln der Form a-a, a-i, a-u, in denen zwischen den beiden Vokalen ein Konsonant steht.</body><tail><L>1</L><pc>0001</pc></tail></H1>
+<H1><h><key1>aBiSvasa</key1><key2>aBiSva/sa</key2></h><body><chg type="del" n="7" src="gra"><old><b>abhiśvása,</b>  <ab>m.</ab>, <i>Schnaufen</i> [von śvas mit abhí], daher 2〉 <i>Aufstossen</i> (des Magens).</old></chg> <div n="TS"><chg type="del" n="7" src="gra"><old>-as 2〉 {918,8} (jaṭhárāt).</old></chg></div></body><tail><L>812</L><pc>0086</pc></tail></H1>
+<H1><h><key1>kzIra</key1><key2>kzIra/</key2></h><body><b>kṣīrá,</b>  <ab>n.</ab>, <i>Milch,</i> wahrscheinlich von kṣar, also als die rinnende bezeichnet. <div n="TS">-ám {164,7}; {779,32}; {913,16}. </div><div n="TS">-éṇa {104,3}. </div><div n="TS">-aís {622,9}.</div></body><tail><L>2808</L><pc>0369</pc></tail></H1>
+<H1><h><key1>kzIrapAka</key1><key2>kzIra-pAka/</key2></h><body><b>kṣīra-pāká,</b>  <ab>a.</ab>, <i>in Milch</i> [kṣīrá] <i>gekocht</i> [pāka von pac]. <div n="TS">-ám odanám {686,10}.</div></body><tail><L>2809</L><pc>0369</pc></tail></H1>
+<H1><h><key1>tu</key1><key2>tu/</key2></h><body><b>tú</b> <info vn="add 348 gra"/> <div n="P">1〉 bei Imperativen zweiter Person {462,8}; {477,5}; {547,4}; {678,16}; {704,2}; {784,8}; bei auffordernden Conjunctiven yakṣi {827,6}; 3〉 beī sá {1020,4}; ā́ 〰 nas sá vayati {641,10}.</div></body><tail><L>12384</L><pc>1763</pc></tail></H1>
+</gra>

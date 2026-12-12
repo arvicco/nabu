@@ -46,12 +46,19 @@ module Nabu
     # GitHub-archived (read-only) at its final commit 574c81c (2023-05-02):
     # genuinely frozen, hence sync_policy: frozen (config/sources/), the
     # proiel-treebank precedent. NOTE FOR THE FUTURE: releases moved to
-    # syntacticus/syntacticus-treebank-data (per the README), but as of
-    # 2026-07 that repo's HEAD *predates* the original's final commit and
-    # bundles proiel/ + torot/ + menotec/ subtrees. If it is ever adopted as
-    # upstream, discovery MUST scope to its iswoc/ subdirectory — the sibling
-    # subtrees are the same data already synced by the Proiel and Torot
-    # adapters (double-load hazard, .docs/surveys/oe-survey.md).
+    # syntacticus/syntacticus-treebank-data, tagged 20230428 (commit
+    # 525cee4f of 2023-04-26 — earlier than the original's final commit),
+    # which bundles proiel/ + torot/ + iswoc/ + menotec/ subtrees. Read
+    # whole on 2026-12-12: its iswoc/ carries the same fifteen files, and
+    # the five Old English ones parse to exactly the held sentences, tokens
+    # and texts — the only differences are the per-source <license> (now
+    # CC BY-NC-SA 4.0, as its README) and div ids. The SIBLING subtrees
+    # are NOT the data the Proiel and Torot adapters hold: proiel/ is a
+    # later export (+303 sentences, mostly in cic-att and cic-off), and
+    # torot/ is a newer TOROT release (53 texts against the 40 held, every
+    # sentence id renumbered). If it is ever adopted as upstream, discovery
+    # MUST scope to its iswoc/ subdirectory, and each sibling subtree
+    # belongs to its own adapter only (double-load hazard).
     class Iswoc < Proiel
       # CC BY-NC-SA 3.0 (US) → license_class "nc".
       MANIFEST = Nabu::SourceManifest.new(

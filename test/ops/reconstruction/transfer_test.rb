@@ -73,6 +73,34 @@ class ReconstructionTransferTest < Minitest::Test
                  out: out, **extra).run!
   end
 
+  # --- the vectors ride inside local/ ---------------------------------------
+
+  # A re-export over a copy an earlier export wrote while the vectors were
+  # their own tree at db/vectors.sqlite3: the copy of local/ now holds
+  # them, and the stale old-place copy goes — a hand rsync of the folder
+  # back would otherwise plant both copies on the receiver.
+  def test_a_re_export_prunes_the_vectors_an_earlier_export_left_at_their_old_place
+    plant("local/vectors.sqlite3", "vec")
+    plant("drive/db/vectors.sqlite3", "old vec")
+    out = StringIO.new
+
+    transfer(set, out: out)
+
+    assert_equal "vec", File.read(File.join(@dest, "local", "vectors.sqlite3"))
+    refute_path_exists File.join(@dest, "db", "vectors.sqlite3")
+    assert_match(%r{removed the vectors an earlier export left at db/vectors\.sqlite3}, out.string)
+  end
+
+  # A copy without local/ (a source scope) leaves an old-place copy alone.
+  def test_a_copy_without_the_instance_keeps_the_old_place_copy
+    plant("local/vectors.sqlite3", "vec")
+    plant("drive/db/vectors.sqlite3", "old vec")
+
+    transfer(set.within(scope("crawls")))
+
+    assert_path_exists File.join(@dest, "db", "vectors.sqlite3")
+  end
+
   # --- the crawl position travels with every copy --------------------------
 
   P = Nabu::PacedCrawl

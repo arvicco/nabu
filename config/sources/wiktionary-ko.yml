@@ -1,6 +1,7 @@
 wiktionary-ko:   # P154, 02-sources row 363
   adapter: Nabu::Adapters::WiktionaryKo
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [korean]
   wired: true   # first sync verified 2026-11-03: 64,457 entries
   # The kaikki Korean extraction (64,457 records / "57810 distinct words",

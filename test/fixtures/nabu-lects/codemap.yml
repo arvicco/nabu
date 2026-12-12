@@ -72,6 +72,7 @@ map:
   wel:     cy   # the 639-2/B bibliographic spelling (cym is the /T twin; eebo-tcp emits it, 351k passages)
   iri:     ga   # the retired pre-1989 639-2 code for Irish (eebo-tcp, 33k passages)
   gla:     gd   # 639-2/3 Scottish Gaelic onto the two-letter anchor
+  glv:     gv   # 639-2/3 Manx onto the two-letter anchor
   fre:     fr   # the 639-2/B bibliographic spelling (eebo-tcp, 23k passages)
   por:     pt   # the 639-2/3 spelling onto the two-letter anchor
   ae:      ave  # 639-1 Avestan (the ave anchor carries the old/yng stages)
@@ -87,6 +88,9 @@ map:
                 # legacy MARC records also put gre on ancient editions — a consumer that
                 # knows the item is premodern reads grc at parse time (the nb-no rule)
   nor:     "no" # the macrolanguage alias, claiming nothing historical (quoted: YAML 1.1 reads bare no as false)
+  nob:     nb   # ISO 639-3 Bokmål
+  nno:     nn   # ISO 639-3 Nynorsk
+  da-no:   "nb:dano" # Henrik Ibsens skrifter's own tag for Ibsen's Dano-Norwegian
   dan:     da
   # The Pacific wing (2026-11-02): the 639-2/3 spellings of the newly
   # anchored two-letter codes. haw, rar, rap, rtm, kos and pon carry no
@@ -113,6 +117,7 @@ map:
   # language — the same №11 logic, opposite spelling.
   ar:      ara
   is:      isl
+  fo:      fao  # the 639-1 spelling; the parsed Faroese corpus emits fao
   # The 2026-11-13 sitting's mirror wave: the wiktextract shelves emit
   # 639-1 spellings in their etymology/descendant lines by the tens of
   # thousands (la 27,147 · sa 15,634 · cu 4,654 · zh 2,405 · he 894 …

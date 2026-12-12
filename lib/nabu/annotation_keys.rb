@@ -65,6 +65,11 @@ module Nabu
   #     dry parse 2026-11-27, pre-sync; not in the totals below. Its
   #     letter-by-letter Harf çevirisi "transliteration" is HELD: a
   #     case-coded letter string no reader types)
+  #   belgu                 3,247 / 4,857        transcription           218.5 kB
+  #     (the editions' Latin transcription of each runic line; a line with
+  #     no runic carries its transcription as the passage text instead.
+  #     Live catalog 2026-12-12, counted by SQL json_extract, not in the
+  #     totals below)
   #
   # 31 sources, 2,336,455 layer-bearing passages, 228.5 MB folded layer
   # text (a 194.7 MB lane, trial-built).
@@ -156,7 +161,9 @@ module Nabu
     # the Korean wikisource's hanmun (kor), the Latin text CorPH's and the
     # St Gall Priscian's Old Irish glosses sit on (lat), Lotsawa House's
     # recitation phonetics for its Tibetan verse (:generic — the site's own
-    # phonetic system, not EWTS).
+    # phonetic system, not EWTS), and the Latin transcriptions of the Old
+    # Turkic runic lines (tr-wikisource's Orkhon stelae, Belgü's editions —
+    # the passage's own otk, the text a reader types for the runes).
     #
     # HELD: stgall-priscian notes (manuscript cross-references, "= E
     # 12r4") and terms (the glossed Latin lemmata — a LemmaKeys candidate,
@@ -198,7 +205,8 @@ module Nabu
       "ko-wikisource-mk" => [Spec.new(key: "reading", fold: "kor")],
       "stgall-priscian" => [Spec.new(key: "priscian", fold: "lat")],
       "lotsawa-house" => [Spec.new(key: "phonetics", fold: :generic)],
-      "tr-wikisource" => [Spec.new(key: "transcription")]
+      "tr-wikisource" => [Spec.new(key: "transcription")],
+      "belgu" => [Spec.new(key: "transcription")]
     }.freeze
 
     # A layer must carry at least one letter: "*" anchors, bare verse

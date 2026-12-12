@@ -14,8 +14,8 @@ module Nabu
       # A scope is a comma-separated list of tokens, each one of:
       #   * a PATH CLASS — a kind of backup-set path (BackupSet::Entry#kind):
       #       instance  local/, the instance (rulings, grants, shelves,
-      #                 the ledger, run cards and approvals)
-      #       vectors   db/vectors.sqlite3
+      #                 the ledger, run cards and approvals, the semantic
+      #                 vectors)
       #       crawls    every paced-crawl source's tree
       #       manual    every manual-drop source's tree
       #       huge      every tree whose last re-sync measured past the
@@ -26,7 +26,12 @@ module Nabu
       #   * a desk (axis) or functional-set name — its member slugs.
       # The path-class words are reserved: they are matched first.
       class Scope
-        CLASSES = %w[instance vectors crawls manual huge attics notes].freeze
+        CLASSES = %w[instance crawls manual huge attics notes].freeze
+
+        # Where an export written before the semantic vectors moved into
+        # local/ carried them: a tree of its own (kind "vectors"). Such a
+        # row reads as part of the instance it now belongs to.
+        LEGACY_VECTORS = "db/vectors.sqlite3"
 
         attr_reader :slugs, :classes, :text
 
@@ -51,15 +56,16 @@ module Nabu
 
         # A reference-manifest tree row's path class and source: its own
         # tags, else read off a record that predates them by its path
-        # (local → instance, …/vectors.sqlite3 → vectors, .docs → notes,
-        # canonical/<slug>/.attic → attics, canonical/<slug> → that source,
-        # class unknown).
+        # (local → instance, .docs → notes, canonical/<slug>/.attic →
+        # attics, canonical/<slug> → that source, class unknown). An older
+        # record's separate vectors tree (LEGACY_VECTORS, tagged "vectors"
+        # or untagged) is the instance's, whatever its tag.
         def self.tree_tag(tree)
           path = tree["path"].to_s
           kind = tree["kind"]
           source = tree["source"]
+          kind = "instance" if path == LEGACY_VECTORS
           kind ||= "instance" if path == "local"
-          kind ||= "vectors" if File.basename(path) == "vectors.sqlite3"
           kind ||= "notes" if path == ".docs"
           if (match = path.match(%r{\Acanonical/([^/]+)(/\.attic)?\z}))
             source ||= match[1]
@@ -90,7 +96,7 @@ module Nabu
         end
 
         # Does the scope take a backup-set path of +kind+ belonging to
-        # +source+ (nil for the instance and the vectors)?
+        # +source+ (nil for the instance)?
         def tree?(kind:, source: nil)
           classes.include?(kind.to_s) || (!source.nil? && slugs.include?(source))
         end

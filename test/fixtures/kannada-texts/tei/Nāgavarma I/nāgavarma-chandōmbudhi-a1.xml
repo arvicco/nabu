@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="../../Schemas/tei.rng" schematypens="http://relaxng.org/ns/structure/1.0" type="application/xml"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" version="5.0" n="Chandō">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="kan-Latn">Chandōmbudhi</title>
+        <title xml:lang="kan-Knda">ಛಂದೋಂಬುಧಿ</title>
+        <author><persName>Nāgavarma</persName></author>
+        <respStmt>
+          <persName xml:id="Claude">Claude</persName>
+          <resp>transcription of the verses from the page images (chandombudhi-text.pdf), conversion to ISO, structure; not proofread</resp>
+        </respStmt>
+        <respStmt>
+          <persName xml:id="AO">Andrew Ollett</persName>
+          <resp>checks and corrections (pōḻa for pōṭa, pēḻv- for pēḻb-)</resp>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt><p>Placeholder</p></publicationStmt>
+      <sourceDesc><p>Kannada edition of the Chandōmbudhi with modern Kannada paraphrase (PDF chandombudhi-text.pdf, 146 pp.); only the verses of the text are transcribed, all six adhikāras.</p></sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p>Only the verses (lines aligned at the left, with the verse number between double bars at the end of the last line) are kept; the word-order prose and the modern paraphrase of the edition are not transcribed. The Kannada was converted to ISO transliteration (ಱ = ṟ, ೞ = ḻ, ಳ = ḷ, ಎ/ಒ = e/o, ಏ/ಓ = ē/ō). The attribute <att>met</att> of a verse is the metre name printed before the verse; verses are grouped by the number of syllables of the pāda, read from the scan of the lines. A word with <gi>unclear</gi> contains a letter that the transcribers could not read with certainty.</p>
+      </projectDesc>
+    </encodingDesc>
+  </teiHeader>
+  <text xml:lang="kan-Latn">
+    <body>
+    <div type="adhikāra" n="1">
+      <head>sañjñāprakaraṇaṁ</head>
+      <head>prathamādhikāraṁ</head>
+      <lg n="1" xml:id="Cb.1.v001">
+        <l>śrī-vadhuvaṁ payōdhi-mathanōdbhava-vastu-samūhadoḷ mahā-</l>
+        <l>dēva-samētar ird’ asuraruṁ suraruṁ kuḍe tanna maccugoṇḍ’</l>
+        <l>āvan aśēṣabhū-bhuvana-maṇḍala-vallabhanāda<supplied>nāta</supplied>nī</l>
+        <l>gāvagam emma bēḻpa varamaṁ dayeyiṁ sukavīndra-vallabhaṁ</l>
+      </lg>
+      <lg n="2" xml:id="Cb.1.v002">
+        <l>jaḍegaḷa bambaloppuvalakāvaḷi bhīṣaṇam appa pāvin oḷḍ’</l>
+        <l>uḍuge podaḷda ponduḍuge śakti virājita-śakti śūlavo</l>
+        <l>ḷpiḍida karāsi gauri nija-vallabhey āgire mikka nāki sa</l>
+        <l>yyaḍiya pināki kūrtu namag’ īge varaṅgaḷan utsavaṅgaḷaṁ</l>
+      </lg>
+      <trailer>idu paramēśvara-caraṇāravinda-<choice resp="#AO"><sic>maranda</sic><corr>makaranda</corr></choice>-madhukarāyamāṇa- vibudha-jana-manaḥ-padminī-rāja-haṁsa-kavi-rāja-haṁsa-viracitam appa chandōmbudhiyoḷ ṣaṭ-pratyaya-vivaraṇa-prakaraṇaṁ ṣaṣṭhādhikāraṁ</trailer>
+      <trailer>chandōmbudhi sampūrṇaṁ</trailer>
+    </div>
+    </body>
+  </text>
+</TEI>

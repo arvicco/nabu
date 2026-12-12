@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: slavic
   origin: generated
-  sources: "archiv-slav-phil bg-wikisource birchbark ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys mdz-protestant mk-wikisource pl-wikisource ponomar prague-bible-1488 prilit proiel ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-sh"
+  sources: "archiv-slav-phil bg-wikisource birchbark ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys mdz-protestant mk-wikisource pl-wikisource ponomar prague-bible-1488 prilit proiel ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-orv wiktionary-sh wiktionary-zle-ort wiktionary-zlw-ocs wiktionary-zlw-opl wiktionary-zlw-osk"
 ---
 
 # The Slavicist — the `slavic` desk
@@ -60,12 +60,17 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `slouniki-nasovic` | Насовіч — Словарь бѣлорусскаго нарѣчія (1870), Slouniki digitization | open |
 | `sr-wikisource` | Serbian Wikisource — the oral-tradition cone (епске песме · Ерлангенски рукопис · Vuk) | attribution |
 | `torot` | TOROT — Tromsø Old Russian and OCS Treebank | nc |
-| `typikon-bible` | typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic and the Old Georgian Bible (dump 2026-09-21) | attribution |
+| `typikon-bible` | typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic and the Old Georgian Bible (dump 2026-10-31) | attribution |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 | `uk-wikisource` | Ukrainian Wikisource — the chronicles (Літописи, edition-filtered) | attribution |
 | `vuk-danicic` | The Vuk–Daničić Serbian Bible (NT 1847, OT 1865) — ijekavian text, via Rs1Bible USFM | open |
 | `wiktionary-cu` | Wiktionary OCS — kaikki.org machine-readable extract | attribution |
+| `wiktionary-orv` | Wiktionary Old East Slavic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-sh` | Wiktionary Serbo-Croatian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-zle-ort` | Wiktionary Old Ruthenian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-zlw-ocs` | Wiktionary Old Czech — kaikki.org machine-readable extract | attribution |
+| `wiktionary-zlw-opl` | Wiktionary Old Polish — kaikki.org machine-readable extract | attribution |
+| `wiktionary-zlw-osk` | Wiktionary Old Slovak — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

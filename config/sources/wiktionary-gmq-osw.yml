@@ -1,6 +1,7 @@
 wiktionary-gmq-osw:   # P154, 02-sources row 357
   adapter: Nabu::Adapters::WiktionaryGmqOsw
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [germanic]
   wired: true   # first sync verified 2026-11-03: 1,440 entries
   # The kaikki Old Swedish extraction (1,440 records / "1404 distinct

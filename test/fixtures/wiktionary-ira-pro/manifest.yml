@@ -1,0 +1,15 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: wiktionary-ira-pro
+adapter_test: null
+retrieved: 2026-12-12
+files:
+  - path: kaikki.org-dictionary-ProtoIranian.jsonl
+    refetchable: false
+    reason: >-
+      a trim of the 26.6 GB raw wiktextract extraction, cut by HTTP range
+      requests at the byte offsets the README lists; a whole-file GET for
+      liveness would download the whole extraction
+    trim: >-
+      the 2 complete JSONL lines with word in {tŕ̥šnah, -ayHnah},
+      byte-verbatim in dump order

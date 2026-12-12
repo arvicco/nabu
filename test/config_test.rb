@@ -363,6 +363,72 @@ class ConfigTest < Minitest::Test
     end
   end
 
+  # The cost law: the semantic vectors are time-heavy INSTANCE data —
+  # home local/vectors.sqlite3, beside the mined layers.
+  def test_vectors_path_lives_under_local
+    Dir.mktmpdir do |root|
+      config = Nabu::Config.load(path: File.join(root, "config", "nabu.yml"), root: root)
+      assert_equal File.join(root, "local", "vectors.sqlite3"), config.vectors_path
+      refute config.vectors_path.start_with?(config.db_dir)
+    end
+  end
+
+  # A box with the old layout never reads "no vectors": the first use
+  # renames db/vectors.sqlite3 home (one line on stderr), and while a
+  # process holds it the old file keeps serving, loudly.
+  def test_vectors_path_moves_an_old_layout_store_home_on_first_use
+    Dir.mktmpdir do |root|
+      config = Nabu::Config.load(path: File.join(root, "config", "nabu.yml"), root: root)
+      FileUtils.mkdir_p(File.join(root, "db"))
+      File.write(File.join(root, "db", "vectors.sqlite3"), "vectors")
+
+      Nabu::VectorsHome.holders = ->(_paths) { [] }
+      _, err = capture_io { assert_equal File.join(root, "local", "vectors.sqlite3"), config.vectors_path }
+      assert_match(/moved the semantic vectors store/, err)
+      assert_equal "vectors", File.read(File.join(root, "local", "vectors.sqlite3"))
+      refute_path_exists File.join(root, "db", "vectors.sqlite3")
+    ensure
+      Nabu::VectorsHome.holders = nil
+    end
+  end
+
+  def test_vectors_path_keeps_a_held_old_store_in_use_and_says_so
+    Dir.mktmpdir do |root|
+      config = Nabu::Config.load(path: File.join(root, "config", "nabu.yml"), root: root)
+      FileUtils.mkdir_p(File.join(root, "db"))
+      legacy = File.join(root, "db", "vectors.sqlite3")
+      File.write(legacy, "vectors")
+
+      probes = 0
+      Nabu::VectorsHome.holders = lambda { |paths|
+        probes += 1
+        [[7, "ruby", paths.first]]
+      }
+      _, err = capture_io do
+        assert_equal legacy, config.vectors_path
+        assert_equal legacy, config.vectors_path
+      end
+      assert_equal 1, err.lines.size, "said once per process"
+      assert_equal 1, probes, "the held verdict is not re-probed within one process"
+      assert_match(/still lives at .*db.*migrate-local/, err)
+    ensure
+      Nabu::VectorsHome.holders = nil
+    end
+  end
+
+  def test_vectors_path_refuses_both_copies
+    Dir.mktmpdir do |root|
+      config = Nabu::Config.load(path: File.join(root, "config", "nabu.yml"), root: root)
+      FileUtils.mkdir_p([File.join(root, "db"), File.join(root, "local")])
+      File.write(File.join(root, "db", "vectors.sqlite3"), "old")
+      File.write(File.join(root, "local", "vectors.sqlite3"), "new")
+      Nabu::VectorsHome.holders = ->(_paths) { [] }
+      assert_raises(Nabu::VectorsHome::Conflict) { config.vectors_path }
+    ensure
+      Nabu::VectorsHome.holders = nil
+    end
+  end
+
   # P71-2: the shelf sources live under local/shelves/; every other
   # source stays under canonical/; the pre-P71 legacy location is
   # honored loudly until migrate-local.

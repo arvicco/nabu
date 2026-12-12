@@ -28,7 +28,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `bridging` | ETCBC bridging — OSHB↔BHSA word-level crosswalk (Text-Fabric tf/2021 module) | attribution |
 | `dicta-bavli` | Dicta — the vocalized Babylonian Talmud (Talmud Bavli with Nikud, ktiv male + haser) | attribution |
 | `dicta-library` | Dicta — the Dicta library: AI-OCR'd rabbinic printed books (responsa, commentaries, halakha, derashot, Chassidut) | attribution |
-| `dss` | DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0) | nc |
+| `dss` | DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0.6) | nc |
 | `dtucph-sp` | The CACCHT Samaritan Pentateuch (DT-UCPH, Text-Fabric tf/7.5.0) | nc |
 | `elephantine` | Elephantine — the Berlin ERC papyri and ostraca database | attribution |
 | `etcbc-targum` | ETCBC Targum Corpus — Jewish Aramaic Pentateuch targums (Text-Fabric tf/0.1) | nc |

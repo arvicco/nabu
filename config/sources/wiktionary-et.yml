@@ -1,6 +1,7 @@
 wiktionary-et:   # P154, 02-sources row 364
   adapter: Nabu::Adapters::WiktionaryEt
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [baltic]
   wired: true   # first sync verified 2026-11-03: 13,549 entries
   # The kaikki Estonian extraction (13,549 records / "12657 distinct words",

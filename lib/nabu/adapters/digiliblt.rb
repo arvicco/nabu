@@ -62,6 +62,23 @@ module Nabu
     # holds without atticking (the tarballs themselves are the git-tracked
     # assets the attic/breaker choreography sees). No release cadence →
     # sync_policy manual, wired: false until the owner-fired first sync.
+    #
+    # == Upstream count reconciliation (2026-12-12)
+    #
+    # This lane's upstream has not moved since its last commit (6a847a9f,
+    # 2024-09-17): the four archives hold 373 files = 372 documents + the
+    # damaged dlt000079 (quarantined: "continuation line before any header
+    # comment"). The larger figure, 395, is a DIFFERENT repository:
+    # github.com/lascivaroma/digiliblt, CapiTainS TEI of the digilibLT
+    # texts (LICENSE.md: CC BY-NC-SA 4.0; no lemmas), counted in CTS
+    # editions. Its 393 edition metadata files name 385 distinct dlt ids
+    # (8 texts split over 27 editions); 18 of those ids are not in this
+    # lane (dlt000159 160 231 233 299 384 387 441 571 584 588 589 590 597
+    # 656 657 659 660 — the hermeneumata, the Itinerarium Antonini
+    # Placentini in both recensions, De hortis, the Epitome of
+    # Justinian's Novels…), and 6 of this lane's ids are not there
+    # (dlt000488 489 604 605 619 631). No pin here can reach the 18: they
+    # need that TEI lane (a separate route, its own licence class).
     class Digiliblt < Nabu::Adapter
       REPO_URL = "https://github.com/CIRCSE/digilibLT"
 

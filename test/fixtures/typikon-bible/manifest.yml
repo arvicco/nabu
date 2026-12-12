@@ -6,40 +6,42 @@
 # files, trimmed by book and RE-GZIPPED (whole: false — the gzip bytes
 # differ from upstream's even where every line is kept, as in
 # bible-editions). adapter_test is null: the adapter test asserts
-# slice-level counts. Dump version pinned: 2026-09-21 (retrieved 2026-11-02).
+# slice-level counts. Dump version pinned: 2026-10-31 (manifest, editions and
+# books refreshed 2026-12-12; the verse and concordance slices were cut from
+# 2026-09-21, byte-identical files in 2026-10-31 — README).
 source: typikon-bible
 adapter_test:
 retrieved: 2026-11-02
 files:
   - path: manifest/manifest.json
-    url: https://typikon.info/dump/2026-09-21/manifest.json
+    url: https://www.typikon.info/dump/2026-10-31/manifest.json
     whole: true
     trim:
   - path: bible-editions/bible-editions.jsonl.gz
-    url: https://typikon.info/dump/2026-09-21/bible/bible-editions.jsonl.gz
+    url: https://www.typikon.info/dump/2026-10-31/bible/bible-editions.jsonl.gz
     whole: false
     trim: all 11 lines kept, re-gzipped
   - path: bible-books/bible-books.jsonl.gz
-    url: https://typikon.info/dump/2026-09-21/bible/bible-books.jsonl.gz
+    url: https://www.typikon.info/dump/2026-10-31/bible/bible-books.jsonl.gz
     whole: false
     trim: the 8 book records the verse slices use (754 -> 8 lines), re-gzipped
   - path: bible-verses-ro-1688/bible-verses-ro-1688.jsonl.gz
-    url: https://typikon.info/dump/2026-09-21/bible/bible-verses-ro-1688.jsonl.gz
+    url: https://www.typikon.info/dump/2026-10-31/bible/bible-verses-ro-1688.jsonl.gz
     whole: false
     trim: Joel + Obadiah + the Song of the Three Youths (36312 -> 161 lines), re-gzipped
   - path: bible-verses-cs-eliz/bible-verses-cs-eliz.jsonl.gz
-    url: https://typikon.info/dump/2026-09-21/bible/bible-verses-cs-eliz.jsonl.gz
+    url: https://www.typikon.info/dump/2026-10-31/bible/bible-verses-cs-eliz.jsonl.gz
     whole: false
     trim: Obadiah + 1 Peter (36961 -> 126 lines), re-gzipped; cut 2026-11-03
   - path: bible-verses-ka-mcxeta/bible-verses-ka-mcxeta.jsonl.gz
-    url: https://typikon.info/dump/2026-09-21/bible/bible-verses-ka-mcxeta.jsonl.gz
+    url: https://www.typikon.info/dump/2026-10-31/bible/bible-verses-ka-mcxeta.jsonl.gz
     whole: false
     trim: Obadiah + Philemon (32425 -> 44 lines), re-gzipped; cut 2026-11-03
   - path: bible-verses-ro-1914/bible-verses-ro-1914.jsonl.gz
-    url: https://typikon.info/dump/2026-09-21/bible/bible-verses-ro-1914.jsonl.gz
+    url: https://www.typikon.info/dump/2026-10-31/bible/bible-verses-ro-1914.jsonl.gz
     whole: false
     trim: the rejected-edition specimen — Obadiah (36341 -> 21 lines), re-gzipped
   - path: bible-concordance/bible-concordance.jsonl.gz
-    url: https://typikon.info/dump/2026-09-21/bible/bible-concordance.jsonl.gz
+    url: https://www.typikon.info/dump/2026-10-31/bible/bible-concordance.jsonl.gz
     whole: false
     trim: the rejected-instrument specimen — ro-1688 Obadiah rows (342568 -> 21 lines), re-gzipped

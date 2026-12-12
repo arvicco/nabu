@@ -15,4 +15,7 @@ kannada-texts:   # P118-3
   # "Distributed under a Creative Commons Attribution-ShareAlike 4.0
   # license." (the in-file grant governs over the README's CC-BY 4.0
   # default) -> attribution. Census 2026-10-11: 16 docs / 16,151
-  # passages, 0 quarantines.
+  # passages, 0 quarantines. Upstream grew to 20 files (census
+  # 2026-12-12: + Cavundaraya, Chandombudhi, Karnataka Kadambari, Gai's
+  # inscriptions — no in-file licence, the README's CC BY 4.0 governs):
+  # expected 20 docs / 19,616 passages.

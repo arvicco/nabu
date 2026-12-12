@@ -13,8 +13,11 @@ manx-texts:   # 02-sources row 498
   # (urn:nabu:manx-texts:<ident>:<row>). The rights cut: works dated before
   # 1930 are taken (438: the 18th–19th-century religious prints, the Acts
   # abstracts 1901–1929, ballads, newspaper Manx, Edward Faragher's papers),
-  # the 391 later works skip by rule (Carn, the revival columns, the
-  # 1948–53 recordings — no post-1930 author is recorded dead before 1956).
+  # and so are the anonymous works (author stated "unknown") published to
+  # 1955, 70 years from publication (13: the Acts abstracts 1930–1946, three
+  # 1935–39 newspaper reports, a 1945 carol); the 378 other later works skip
+  # by rule (Carn, the revival columns, the 1948–53 recordings — no
+  # post-1930 author is recorded dead before 1956).
   # The English column rides only where the work's licence file states it
   # public domain (period English); modern translations and the
   # transcribers' notes are left out. Language gv (no registry node yet:

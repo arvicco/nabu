@@ -678,6 +678,79 @@ module Nabu
         "ukrainian-zhelekhivka" => {
           repo: "https://github.com/UniversalDependencies/UD_Ukrainian-Zhelekhivka",
           language: "uk", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # == Five historical treebanks of release 2.19 the earlier passes
+        # left out. Facts read first-hand at the r2.19 tag 2026-12-12
+        # (each master = the tag + eval.log commits only). Each LICENSE.txt
+        # is the identical BY-SA grant ("The treebank is licensed under the
+        # Creative Commons License Attribution-ShareAlike 4.0
+        # International") and each README metadata says `License: CC BY-SA
+        # 4.0` → attribution. Test split only, except CorAG.
+        #
+        # Umbrian — IKUVINA (Mathieu Dehouck): the Iguvine Tables, Tablets
+        # I, III, IV and the Umbrian part of V (README status table; II, VI,
+        # VII and the Latin part of V not yet annotated); stats.xml 202
+        # sentences / 1,162 words / 85 MWT (the postposed pre- splits off:
+        # preveres → pre + veres). Lemmas and features partial upstream.
+        # The README states no date, so none is minted. Language `xum`
+        # (UD's file prefix; the registry anchor, parent itc).
+        "umbrian-ikuvina" => {
+          repo: "https://github.com/UniversalDependencies/UD_Umbrian-IKUVINA",
+          language: "xum", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Old Occitan — CorAG (Corpus de l'Ancien Gascon; Francioni,
+        # Romanova, Ziane, Calvet et al., CRISCO Caen): medieval and early
+        # modern legal texts in Gascon — the Entre-Deux-Mers customs, the
+        # Coutume de Banières of 1251 and 1260, the Orthez butchers' charter
+        # (1270), the Herrère charter (1278), the Fors de Béarn (1460) and
+        # the 1564 Stil de la justicy deu pais de Bearn; stats.xml 1,995
+        # sentences / 72,998 words over train/dev/test (the README's second
+        # split table, 1,486 sentences, is stale against the files — the
+        # files and stats.xml are the count). "Lemmas: not available"
+        # upstream. Each sent_id opens with its text's year and short name
+        # (1460_Bearn_…) — the dating lane reads it. Language `pro`, UD's
+        # own prefix: Gascon is filed under Old Occitan; the 1564 Stil falls
+        # past the registry's pro band (to 1500) and the oc/gascon variety
+        # exists, but one code covers the treebank — deliberately coarse.
+        "old-occitan-corag" => {
+          repo: "https://github.com/UniversalDependencies/UD_Old_Occitan-CorAG",
+          language: "pro", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Old French — ALTM (AUTOMATED Legal Texts Medieval; Romanova,
+        # Ziane, Goux, Daoudi, Larrivée; Caen): the Norman Atiremens et
+        # jugiés d'eschequiers, "dated 1314" (README), from Génestal &
+        # Tardif's 1921 edition; stats.xml 553 sentences / 15,285 words /
+        # 209 MWT. Sent_ids open 1314_Atir_ — the dating lane reads the
+        # year. Language `fro`.
+        "old-french-altm" => {
+          repo: "https://github.com/UniversalDependencies/UD_Old_French-ALTM",
+          language: "fro", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Middle French — ALTM (same team): the first ten chapters of the
+        # Norman Coutume, style et usage au temps des Échiquiers de
+        # Normandie, "dated 1425" (README), from Marnier's 1847 edition;
+        # stats.xml 217 sentences / 7,084 words / 131 MWT. Sentences wholly
+        # in Latin were excluded upstream; Latin words inside French
+        # sentences carry MISC Lang=la. Sent_ids open 1425_Style_. Language
+        # `frm`.
+        "middle-french-altm" => {
+          repo: "https://github.com/UniversalDependencies/UD_Middle_French-ALTM",
+          language: "frm", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Sanskrit — UFAL (Puneet Dwivedi, Daniel Zeman, Erica Biagetti;
+        # ÚFAL Prague): the Pañcatantra's preface and the opening of the
+        # Mitrabheda, Devanagari with `# translit` (rides the passage's
+        # "translit" annotation); stats.xml 230 sentences / 1,843 words /
+        # 259 MWT (the sandhi compounds). Comments NOT whitelisted —
+        # declared coarseness: `# ryder` (Ryder's English rendering),
+        # `# text_fr`, `# orig`/`# ptext`/`# wtext` variant readings and
+        # the wikisource link lines. not-to-release/ holds combined.conllu,
+        # parsed.conllu (an automatic parse) and a UDPipe model: never
+        # walked (only the treebank dir's top-level *.conllu is). Language:
+        # UD's `sa` carried as `san` (the sanskrit-vedic precedent).
+        "sanskrit-ufal" => {
+          repo: "https://github.com/UniversalDependencies/UD_Sanskrit-UFAL",
+          language: "san", license: "CC BY-SA 4.0", license_class: "attribution"
         }
       }.freeze
 

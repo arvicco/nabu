@@ -1,0 +1,9 @@
+sources:
+  wiktionary-zlw-osk:
+    kind: {posture: unclassified}
+    lect: {posture: pending, note: "candidate: a Slovak anchor sk (parent zlw; ISO 639-1 sk, 639-3 slk aliasing) with an old stage carrying wikt zlw-osk, and the codemap row zlw-osk → sk:old — the registry has no Slovak node at all; a nabu-lects mint, not taken here"}
+    dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
+        attestation dates as fields; quotation years, where present, ride entry bodies"}
+    places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name
+        entries ride as entries"}
+    script: {posture: implied, note: "Latin script"}

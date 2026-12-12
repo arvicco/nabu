@@ -83,7 +83,21 @@ module Nabu
     # the caller's recognized grants (URL target or prose) and recorded
     # verbatim (`license_statement` = authority + availability prose). An
     # absent grant — the Śvētāmbara Āgama template comment "add whatever
-    # license you like" — or an unrecognized one is a ParseError.
+    # license you like" — or an unrecognized one is a ParseError, unless
+    # the caller passes a `fallback_grant:` (the repository's own "unless
+    # specified otherwise" statement, Kannada): then a file that specifies
+    # no recognized grant — a "Placeholder" availability, or none at all —
+    # takes the fallback, and whatever its availability does say rides
+    # verbatim as `license_in_file`. A recognized in-file grant always wins.
+    #
+    # == A group of texts
+    #
+    # `<text><group>` of inner `<text n>` (Gai's inscription corpus, one
+    # inner text per inscription inside per-century groups): every `group`
+    # is transparent (its head never enters the text), every inner `text`
+    # is a citation component by its @n — upstream's own serial — with the
+    # head inside its body (reference, number, date, place) as the `head`
+    # annotation. `<front>` is not text.
     #
     # == DOM
     #
@@ -136,10 +150,10 @@ module Nabu
       # +refine+ receives the mined metadata hash and returns the one the
       # Document carries (the adapter's censused corrections and attributed
       # dates); nil values drop their key.
-      def parse(path, urn:, default_language:, language_overrides: {}, refine: nil)
+      def parse(path, urn:, default_language:, language_overrides: {}, refine: nil, fallback_grant: nil)
         xml = read(path)
         header = Header.new(xml, path: path, grants: @grants)
-        license = header.license!
+        license = header.license!(fallback: fallback_grant)
         declared = language_overrides[header.siglum] || header.text_language || default_language
         language = resolve_language(declared, path: path)
         units = Walk.new(xml, path: path, language: language, resolver: ->(code) { resolve_language(code, path: path) })
@@ -215,12 +229,17 @@ module Nabu
         end
 
         # The per-file grant gate: { "license", "license_statement",
-        # "license_url" } or a ParseError.
-        def license!
+        # "license_url" } or a ParseError — or, with a +fallback+ ({ label:,
+        # url:, statement: }), the fallback plus the file's own words.
+        def license!(fallback: nil)
           availability = at("//t:teiHeader//t:publicationStmt/t:availability")
           prose = OllettTeiParser.squish(availability)
           targets = availability ? availability.xpath(".//t:ref/@target | .//t:licence/@target", NS).map(&:value) : []
           label = match_grant(targets, prose.to_s)
+          if label.nil? && fallback
+            return { "license" => fallback.fetch(:label), "license_statement" => fallback.fetch(:statement),
+                     "license_url" => fallback[:url], "license_in_file" => prose }.compact
+          end
           unless label
             detail = prose ? "unrecognized grant #{prose.inspect}" : "no grant in <availability> (template comment)"
             raise ParseError, "#{File.basename(@path)}: license gate: #{detail}"
@@ -355,8 +374,8 @@ module Nabu
         end
 
         def call
-          body = @xml.at_xpath("/t:TEI/t:text/t:body", NS)
-          raise ParseError, "#{File.basename(@path)}: no <text><body> found" unless body
+          body = @xml.at_xpath("/t:TEI/t:text/t:body", NS) || @xml.at_xpath("/t:TEI/t:text/t:group", NS)
+          raise ParseError, "#{File.basename(@path)}: no <text><body> or <text><group> found" unless body
 
           walk(body, base_text: false)
           walk_back
@@ -386,7 +405,8 @@ module Nabu
           container.element_children.each do |child|
             case child.name
             when "div" then walk_div(child, base_text: base_text)
-            when "head", "lb", "cb", "milestone", "caesura", *DROPPED then nil
+            when "text" then walk_inner_text(child, base_text: base_text)
+            when "front", "head", "lb", "cb", "milestone", "caesura", *DROPPED then nil
             when "pb" then page_break(child)
             when "label" then @pending_labels << child
             when "lg" then container_lg?(child) ? walk(child, base_text: base_text) : unit(child, VERSE, base_text)
@@ -404,6 +424,16 @@ module Nabu
           @frames << frame(OllettTeiParser.presence(div["n"].to_s.strip), head)
           @pending_labels = []
           walk(div, base_text: base_text)
+          @frames.pop
+        end
+
+        # An inner <text> of a <group>: a citation component by its @n, its
+        # body's head the annotation head; its body and back walk in place.
+        def walk_inner_text(text, base_text:)
+          head = OllettTeiParser.squish(text.at_xpath("t:body/t:head | t:head", NS))
+          @frames << frame(OllettTeiParser.presence(text["n"].to_s.strip), head)
+          @pending_labels = []
+          walk(text, base_text: base_text)
           @frames.pop
         end
 

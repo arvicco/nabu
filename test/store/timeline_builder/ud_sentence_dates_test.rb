@@ -169,6 +169,59 @@ module Store
       assert_empty rows_for(MANCHU), "reference-grammar examples state no date or place"
     end
 
+    # The v2.19 riders: CorAG's and ALTM's sent_ids open with the text's
+    # own year (or year range) and short name — 1460_Bearn_1_1_254_1_5 —
+    # the date each README gives its texts. IKUVINA and UFAL state none.
+    SENT_ID_YEARS = %w[old-occitan-corag old-french-altm middle-french-altm umbrian-ikuvina sanskrit-ufal].freeze
+    CORAG = "urn:nabu:ud:old-occitan-corag:pro_corag-ud-test-slices"
+    ALTM_FRO = "urn:nabu:ud:old-french-altm:fro_altm-ud-test-head20"
+    ALTM_FRM = "urn:nabu:ud:middle-french-altm:frm_altm-ud-test-head20"
+
+    def load_sent_id_fixtures
+      @db = store_test_db
+      source = Nabu::Store::Source.create(slug: "ud", name: "UD", adapter_class: "T", license_class: "nc")
+      Dir.mktmpdir do |workdir|
+        SENT_ID_YEARS.each { |slug| File.symlink(File.join(FIXTURES, slug), File.join(workdir, slug)) }
+        Nabu::Store::Loader.new(db: @db, source: source)
+                           .load_from(Nabu::Adapters::UniversalDependencies.new, workdir: workdir, full: true)
+      end
+    end
+
+    # CorAG's seven texts, two sentences each in the fixture: one run per
+    # text — the Entre-Deux-Mers customs at their 1214–1342 range, the rest
+    # at their year — under a 1214…1564 envelope; the raw is upstream's own
+    # year_name prefix.
+    def test_corag_texts_date_by_their_sent_id_year
+      load_sent_id_fixtures
+      lane.build(catalog: @db)
+      envelope, *runs = rows_for(CORAG)
+      assert_equal [1214, 1564, "range"], envelope.values_at(:not_before, :not_after, :precision)
+      columns = %i[not_before not_after precision date_raw passage_seq_from passage_seq_to]
+      assert_equal([[1214, 1342, "range", "1214-1342_Deux", 0, 1], [1251, 1251, "year", "1251_Bagn", 2, 3],
+                    [1260, 1260, "year", "1260_Bagn", 4, 5], [1270, 1270, "year", "1270_Orthez", 6, 7],
+                    [1278, 1278, "year", "1278_Herr", 8, 9], [1460, 1460, "year", "1460_Bearn", 10, 11],
+                    [1564, 1564, "year", "1564_Stil", 12, 13]],
+                   runs.map { |row| row.values_at(*columns) })
+      assert(runs.all? { |row| row[:place_name].nil? }, "no place is read from the short names")
+    end
+
+    # Each ALTM treebank is one dated text: the envelope alone.
+    def test_altm_texts_date_by_their_sent_id_year
+      load_sent_id_fixtures
+      lane.build(catalog: @db)
+      assert_equal([[1314, 1314, "year", "1314_Atir"]],
+                   rows_for(ALTM_FRO).map { |row| row.values_at(:not_before, :not_after, :precision, :date_raw) })
+      assert_equal([[1425, 1425, "year", "1425_Style"]],
+                   rows_for(ALTM_FRM).map { |row| row.values_at(:not_before, :not_after, :precision, :date_raw) })
+    end
+
+    def test_umbrian_and_pancatantra_stay_undated
+      load_sent_id_fixtures
+      lane.build(catalog: @db)
+      assert_empty rows_for("urn:nabu:ud:umbrian-ikuvina:xum_ikuvina-ud-test-head20")
+      assert_empty rows_for("urn:nabu:ud:sanskrit-ufal:sa_ufal-ud-test-head20")
+    end
+
     # The censused claim grammar.
     def test_claim_grammar
       assert_equal [1430, 1450, "range"], lane.claim_bounds("1430-1450")

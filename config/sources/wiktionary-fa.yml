@@ -1,6 +1,7 @@
 wiktionary-fa:   # P153, 02-sources row 321
   adapter: Nabu::Adapters::WiktionaryFa
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [iranian]
   wired: true   # first sync 2026-11-02 exactly on census (20,350 entries, 0 errored); define دل → heart green
                  # (one ~96 MB JSONL GET). EXPECT 1 dictionary doc → 20,350 entries /

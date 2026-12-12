@@ -19,11 +19,9 @@ require "tmpdir"
 # top-level attic — the UD precedent) plus the crosswalk loader contract.
 class WiktionaryReconTest < Minitest::Test
   include StoreTestDB
+  include WiktextractDump
 
   FIXTURES = Nabu::TestSupport.fixtures("wiktionary-recon")
-
-  URLS = Nabu::Adapters::WiktionaryRecon::EXTRACTS
-         .transform_values { |e| e.fetch(:url) }.freeze
 
   def adapter = Nabu::Adapters::WiktionaryRecon.new
 
@@ -358,67 +356,43 @@ class WiktionaryReconTest < Minitest::Test
     assert_equal ["ka"], descendants.call(baex)
   end
 
-  # --- fetch (WebMock only, no network) ----------------------------------------
+  # --- fetch: the wiktextract route (no network) -------------------------------
 
-  def stub_all(status: 200)
-    URLS.each_value do |url|
-      if status == 200
-        stub_request(:get, url).to_return(
-          status: 200, body: %({"word":"x","pos":"noun","lang_code":"t","senses":[]}\n),
-          headers: { "Last-Modified" => "Thu, 09 Jul 2026 00:00:00 GMT" }
-        )
-      else
-        stub_request(:get, url).to_return(status: status)
-      end
+  # A dump holding one tiny record per extract code: one split pass, then
+  # every extract placed into its own subdir beside its pin.
+  def test_fetch_places_each_extract_into_its_own_subdir
+    lines = Nabu::Adapters::WiktionaryRecon.wiktextract_codes.map do |code|
+      %({"word": "x", "pos": "noun", "lang_code": "#{code}", "senses": []}\n)
     end
-  end
-
-  def test_fetch_downloads_each_extract_into_its_own_subdir
-    stub_all
-    Dir.mktmpdir do |workdir|
+    with_wiktextract_dump(lines) do |canonical|
+      workdir = File.join(canonical, "wiktionary-recon")
       report = adapter.fetch(workdir)
       assert_instance_of Nabu::FetchReport, report
       assert_match(/\A\h{64}\z/, report.sha)
-      assert_match(/sla-pro/, report.notes)
-      assert_match(/iir-pro/, report.notes)
-      assert_match(/wlm/, report.notes)
-      assert_match(/xum/, report.notes)
-      assert_match(/ett/, report.notes)
-      assert_match(/ojp/, report.notes)
-      assert_match(/zho/, report.notes)
-      assert_match(/otk/, report.notes)
-      assert_match(/mnc/, report.notes)
-      assert_match(/txb/, report.notes)
-      assert_match(/gmy/, report.notes)
-      assert_match(/xcl/, report.notes)
-      assert_match(/ os /, report.notes)
+      %w[sla-pro iir-pro wlm xum ett ojp zh otk mnc txb gmy xcl os].each do |code|
+        assert_match(/(\A| )#{Regexp.escape(code)} 1 records/, report.notes)
+      end
       assert_equal 25, adapter.discover(workdir).count, "all twenty-five extracts discoverable in place"
-      %w[proto-slavic proto-indo-european proto-germanic proto-balto-slavic
-         proto-west-germanic proto-italic proto-indo-iranian
-         old-irish middle-irish middle-welsh umbrian etruscan old-japanese
-         old-turkic old-uyghur chagatai manchu tocharian-b tocharian-a mycenaean-greek
-         old-armenian middle-armenian old-georgian ossetian].each do |subdir|
-        assert File.file?(File.join(workdir, subdir, Nabu::FileFetch::STATE_FILE)),
-               "per-extract FileFetch state under #{subdir}/"
+      Nabu::Adapters::WiktionaryRecon::EXTRACTS.each_value do |extract|
+        assert File.file?(File.join(workdir, extract.fetch(:subdir), Nabu::Adapters::WiktextractShelf::PIN_FILE)),
+               "per-extract placement pin under #{extract.fetch(:subdir)}/"
       end
     end
   end
 
-  def test_fetch_wraps_http_failure_in_fetch_error
-    # the upstream files are flagged DEPRECATED — a future 404 must fail clean
-    stub_all(status: 404)
-    Dir.mktmpdir do |workdir|
-      assert_raises(Nabu::FetchError) { adapter.fetch(workdir) }
+  def test_fetch_without_the_wiktextract_dump_fails_clean
+    Dir.mktmpdir do |canonical|
+      assert_raises(Nabu::FetchError) { adapter.fetch(File.join(canonical, "wiktionary-recon")) }
     end
   end
 
   # --- remote-health probe shape -------------------------------------------------
 
-  def test_probe_targets_head_each_jsonl_with_per_extract_state
+  def test_probe_targets_head_the_shared_dump_with_per_extract_pins
     assert_equal :http_zip, Nabu::Adapters::WiktionaryRecon.remote_probe_strategy
     targets = Nabu::Adapters::WiktionaryRecon.http_probe_targets
     assert_equal 25, targets.size
-    assert_equal URLS.values.sort, targets.map(&:zip_url).sort
+    assert_equal [Nabu::Adapters::Wiktextract::DUMP_URL], targets.map(&:zip_url).uniq
     assert_equal %w[chagatai chinese etruscan manchu middle-armenian middle-irish middle-welsh mycenaean-greek
                     old-armenian old-georgian old-irish old-japanese old-turkic old-uyghur ossetian
                     proto-balto-slavic proto-germanic
@@ -427,7 +401,7 @@ class WiktionaryReconTest < Minitest::Test
                  targets.map(&:state_subdir).sort
     targets.each do |target|
       assert_nil target.metadata_url
-      assert_equal Nabu::FileFetch::STATE_FILE, target.state_file
+      assert_equal Nabu::Adapters::WiktextractShelf::PIN_FILE, target.state_file
     end
   end
 

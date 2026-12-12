@@ -16,7 +16,7 @@ require "tmpdir"
 #   kaikki_adapter_class -> the WiktionaryKaikki subclass
 #   kaikki_slug          -> the shelf slug (= manifest id)
 #   kaikki_filename      -> the kaikki artifact name
-#   kaikki_url           -> the per-language JSONL URL
+#   kaikki_url           -> the manifest URL (the language's kaikki listing)
 #   kaikki_language      -> the stored language tag
 #   kaikki_entry_count   -> the trimmed fixture's entry count
 module KaikkiShelfChecks
@@ -77,9 +77,34 @@ module KaikkiShelfChecks
     end
   end
 
-  def test_probe_heads_the_jsonl
+  # The wiktextract route, end to end on the fixture: a dump holding the
+  # shelf's records (behind one line of another language) splits, the
+  # fetch places the split under kaikki_filename, and the parse mints the
+  # fixture's entry ids — no network.
+  def test_fetch_places_its_language_from_the_wiktextract_dump
+    lines = File.readlines(File.join(kaikki_fixtures, kaikki_filename), mode: "rb")
+    other = %({"word": "x", "pos": "noun", "lang": "Elsewhere", "lang_code": "zz-none", "senses": []}\n)
+    extend WiktextractDump
+
+    with_wiktextract_dump([other, *lines]) do |canonical|
+      adapter = kaikki_adapter_class.new
+      workdir = File.join(canonical, kaikki_slug)
+      report = adapter.fetch(workdir)
+      assert_match(/\A\h{64}\z/, report.sha)
+      assert_equal lines.join, File.binread(File.join(workdir, kaikki_filename))
+      fetched = adapter.parse(adapter.discover(workdir).first).map(&:entry_id)
+      assert_equal kaikki_document.map(&:entry_id), fetched
+    end
+  end
+
+  # The wiktextract route: the probe HEADs the shared dump and reads drift
+  # from the shelf's placement pin; the shelf's code is in the one-pass
+  # split list.
+  def test_probe_heads_the_shared_dump_against_the_placement_pin
     targets = kaikki_adapter_class.http_probe_targets
-    assert_equal [kaikki_url], targets.map(&:zip_url)
+    assert_equal [Nabu::Adapters::Wiktextract::DUMP_URL], targets.map(&:zip_url)
+    assert_equal [Nabu::Adapters::WiktextractShelf::PIN_FILE], targets.map(&:state_file)
     assert_equal :http_zip, kaikki_adapter_class.remote_probe_strategy
+    assert_empty kaikki_adapter_class.wiktextract_codes - Nabu::Adapters::Wiktextract::FAMILY_CODES
   end
 end

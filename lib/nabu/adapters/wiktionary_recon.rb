@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "wiktionary_jsonl_parser"
+require_relative "wiktextract_shelf"
 
 module Nabu
   module Adapters
@@ -55,11 +56,12 @@ module Nabu
     # validation unchanged; sga/mga/wlm ARE ISO 639-3 and pass as
     # themselves).
     #
-    # DEPRECATION CAVEAT: like the OCS extract, the per-language JSONL is
-    # labelled "DEPRECATED, will be removed in the near future" (wiktextract
-    # issue #1178) yet is what the site itself serves. A future 404 is a
-    # clean FetchError; the durable fallback is filtering the full
-    # enwiktionary extract by lang_code — recorded in docs/02-sources.md.
+    # THE ROUTE: the per-language JSONL files are labelled "DEPRECATED,
+    # will be removed in the near future" (wiktextract issue #1178); each
+    # extract's lang_code split of the raw wiktextract dump is placed
+    # under the file name it always had (WiktextractShelf; the
+    # Wiktextract class note). An extract's `url` below names the retired
+    # per-language file it was first read from; the fetch never reads it.
     #
     # == License
     #
@@ -71,13 +73,10 @@ module Nabu
     #
     # == fetch / sync policy
     #
-    # Thirteen FileFetch single-file syncs, one per extract, each in ITS OWN
-    # subdir (FileFetch is one-file-per-dir by design: any other file in
-    # the dir is doomed, and there is one state file per dir), attics under
-    # the shared top-level <workdir>/.attic/<subdir>/ so discover_with_attic
-    # finds retained files — the UD multi-repo choreography: ALL extracts
-    # prepare (tree untouched), the mass-deletion breaker sees the whole
-    # SET, then all complete. sync_policy: manual; the P17-3 extracts land
+    # One placement per extract, each in ITS OWN subdir beside its pin
+    # (the layout the retired per-file GETs left; attics stay under the
+    # shared top-level <workdir>/.attic/<subdir>/ so discover_with_attic
+    # finds any retained file). sync_policy: manual; the P17-3 extracts land
     # in the live catalog at the next owner-fired sync (~60 MB across the
     # four new GETs, +7,586 entries); likewise the P25-2 Celtic extracts
     # (~22.4 MB across three GETs, +8,097 entries) and the P32-5 Old
@@ -106,6 +105,7 @@ module Nabu
           filename: "kaikki.org-dictionary-ProtoSlavic.jsonl",
           url: "https://kaikki.org/dictionary/Proto-Slavic/kaikki.org-dictionary-ProtoSlavic.jsonl",
           language: "sla-pro",
+          lang_code: "sla-pro",
           title: "Wiktionary — Proto-Slavic (kaikki.org extract)"
         }.freeze,
         "wiktionary-ine-pro" => {
@@ -114,6 +114,7 @@ module Nabu
           url: "https://kaikki.org/dictionary/Proto-Indo-European/" \
                "kaikki.org-dictionary-ProtoIndoEuropean.jsonl",
           language: "ine-pro",
+          lang_code: "ine-pro",
           title: "Wiktionary — Proto-Indo-European (kaikki.org extract)"
         }.freeze,
         "wiktionary-gem-pro" => {
@@ -121,6 +122,7 @@ module Nabu
           filename: "kaikki.org-dictionary-ProtoGermanic.jsonl",
           url: "https://kaikki.org/dictionary/Proto-Germanic/kaikki.org-dictionary-ProtoGermanic.jsonl",
           language: "gem-pro",
+          lang_code: "gem-pro",
           title: "Wiktionary — Proto-Germanic (kaikki.org extract)"
         }.freeze,
         # -- P17-3 (recon shelf part 2; survey .docs/surveys/recon2-survey.md §5) --
@@ -130,6 +132,7 @@ module Nabu
           url: "https://kaikki.org/dictionary/Proto-Balto-Slavic/" \
                "kaikki.org-dictionary-ProtoBaltoSlavic.jsonl",
           language: "ine-bsl-pro",
+          lang_code: "ine-bsl-pro",
           title: "Wiktionary — Proto-Balto-Slavic (kaikki.org extract)"
         }.freeze,
         "wiktionary-gmw-pro" => {
@@ -138,6 +141,7 @@ module Nabu
           url: "https://kaikki.org/dictionary/Proto-West%20Germanic/" \
                "kaikki.org-dictionary-ProtoWestGermanic.jsonl",
           language: "gmw-pro",
+          lang_code: "gmw-pro",
           title: "Wiktionary — Proto-West Germanic (kaikki.org extract)"
         }.freeze,
         "wiktionary-itc-pro" => {
@@ -145,6 +149,7 @@ module Nabu
           filename: "kaikki.org-dictionary-ProtoItalic.jsonl",
           url: "https://kaikki.org/dictionary/Proto-Italic/kaikki.org-dictionary-ProtoItalic.jsonl",
           language: "itc-pro",
+          lang_code: "itc-pro",
           title: "Wiktionary — Proto-Italic (kaikki.org extract)"
         }.freeze,
         "wiktionary-iir-pro" => {
@@ -153,6 +158,7 @@ module Nabu
           url: "https://kaikki.org/dictionary/Proto-Indo-Iranian/" \
                "kaikki.org-dictionary-ProtoIndoIranian.jsonl",
           language: "iir-pro",
+          lang_code: "iir-pro",
           title: "Wiktionary — Proto-Indo-Iranian (kaikki.org extract)"
         }.freeze,
         # -- P25-2 (Celtic axis; survey .docs/surveys/celtic-survey.md) --
@@ -164,6 +170,7 @@ module Nabu
           filename: "kaikki.org-dictionary-OldIrish.jsonl",
           url: "https://kaikki.org/dictionary/Old%20Irish/kaikki.org-dictionary-OldIrish.jsonl",
           language: "sga",
+          lang_code: "sga",
           title: "Wiktionary — Old Irish (kaikki.org extract)"
         }.freeze,
         "wiktionary-mga" => {
@@ -171,6 +178,7 @@ module Nabu
           filename: "kaikki.org-dictionary-MiddleIrish.jsonl",
           url: "https://kaikki.org/dictionary/Middle%20Irish/kaikki.org-dictionary-MiddleIrish.jsonl",
           language: "mga",
+          lang_code: "mga",
           title: "Wiktionary — Middle Irish (kaikki.org extract)"
         }.freeze,
         "wiktionary-wlm" => {
@@ -178,6 +186,7 @@ module Nabu
           filename: "kaikki.org-dictionary-MiddleWelsh.jsonl",
           url: "https://kaikki.org/dictionary/Middle%20Welsh/kaikki.org-dictionary-MiddleWelsh.jsonl",
           language: "wlm",
+          lang_code: "wlm",
           title: "Wiktionary — Middle Welsh (kaikki.org extract)"
         }.freeze,
         # -- P29-1 rider (the CEIPoM Italic axis): Umbrian, the only
@@ -190,6 +199,7 @@ module Nabu
           filename: "kaikki.org-dictionary-Umbrian.jsonl",
           url: "https://kaikki.org/dictionary/Umbrian/kaikki.org-dictionary-Umbrian.jsonl",
           language: "xum",
+          lang_code: "xum",
           title: "Wiktionary — Umbrian (kaikki.org extract)"
         },
         # -- P29-0 (the Etruscan axis; OpenEtruscan packet rider) --
@@ -205,6 +215,7 @@ module Nabu
           filename: "kaikki.org-dictionary-Etruscan.jsonl",
           url: "https://kaikki.org/dictionary/Etruscan/kaikki.org-dictionary-Etruscan.jsonl",
           language: "ett",
+          lang_code: "ett",
           title: "Wiktionary — Etruscan (kaikki.org extract)"
         }.freeze,
         # -- P32-5 (the Sino axis opens): Old Japanese, ATTESTED, the
@@ -222,6 +233,7 @@ module Nabu
           filename: "kaikki.org-dictionary-OldJapanese.jsonl",
           url: "https://kaikki.org/dictionary/Old%20Japanese/kaikki.org-dictionary-OldJapanese.jsonl",
           language: "ojp",
+          lang_code: "ojp",
           title: "Wiktionary — Old Japanese (kaikki.org extract)"
         },
         # -- P107-6 (the Central Asia seed basket) -- six ATTESTED
@@ -234,6 +246,7 @@ module Nabu
           filename: "kaikki.org-dictionary-OldTurkic.jsonl",
           url: "https://kaikki.org/dictionary/Old%20Turkic/kaikki.org-dictionary-OldTurkic.jsonl",
           language: "otk",
+          lang_code: "otk",
           title: "Wiktionary — Old Turkic (kaikki.org extract)"
         },
         "wiktionary-oui" => {
@@ -241,6 +254,7 @@ module Nabu
           filename: "kaikki.org-dictionary-OldUyghur.jsonl",
           url: "https://kaikki.org/dictionary/Old%20Uyghur/kaikki.org-dictionary-OldUyghur.jsonl",
           language: "oui",
+          lang_code: "oui",
           title: "Wiktionary — Old Uyghur (kaikki.org extract)"
         },
         "wiktionary-chg" => {
@@ -248,6 +262,7 @@ module Nabu
           filename: "kaikki.org-dictionary-Chagatai.jsonl",
           url: "https://kaikki.org/dictionary/Chagatai/kaikki.org-dictionary-Chagatai.jsonl",
           language: "chg",
+          lang_code: "chg",
           title: "Wiktionary — Chagatai (kaikki.org extract)"
         },
         "wiktionary-mnc" => {
@@ -255,6 +270,7 @@ module Nabu
           filename: "kaikki.org-dictionary-Manchu.jsonl",
           url: "https://kaikki.org/dictionary/Manchu/kaikki.org-dictionary-Manchu.jsonl",
           language: "mnc",
+          lang_code: "mnc",
           title: "Wiktionary — Manchu (kaikki.org extract)"
         },
         "wiktionary-txb" => {
@@ -262,6 +278,7 @@ module Nabu
           filename: "kaikki.org-dictionary-TocharianB.jsonl",
           url: "https://kaikki.org/dictionary/Tocharian%20B/kaikki.org-dictionary-TocharianB.jsonl",
           language: "txb",
+          lang_code: "txb",
           title: "Wiktionary — Tocharian B (kaikki.org extract)"
         },
         "wiktionary-xto" => {
@@ -269,6 +286,7 @@ module Nabu
           filename: "kaikki.org-dictionary-TocharianA.jsonl",
           url: "https://kaikki.org/dictionary/Tocharian%20A/kaikki.org-dictionary-TocharianA.jsonl",
           language: "xto",
+          lang_code: "xto",
           title: "Wiktionary — Tocharian A (kaikki.org extract)"
         },
         # -- Mycenaean Greek, ATTESTED, the P29-1 Umbrian rider shape
@@ -285,6 +303,7 @@ module Nabu
           filename: "kaikki.org-dictionary-MycenaeanGreek.jsonl",
           url: "https://kaikki.org/dictionary/Mycenaean%20Greek/kaikki.org-dictionary-MycenaeanGreek.jsonl",
           language: "gmy",
+          lang_code: "gmy",
           title: "Wiktionary — Mycenaean Greek (kaikki.org extract)"
         },
         # -- The Caucasus four, ATTESTED (the P29-1 shape: real codes, no
@@ -308,6 +327,7 @@ module Nabu
           filename: "kaikki.org-dictionary-OldArmenian.jsonl",
           url: "https://kaikki.org/dictionary/Old%20Armenian/kaikki.org-dictionary-OldArmenian.jsonl",
           language: "xcl",
+          lang_code: "xcl",
           title: "Wiktionary — Old Armenian (kaikki.org extract)"
         },
         "wiktionary-axm" => {
@@ -315,6 +335,7 @@ module Nabu
           filename: "kaikki.org-dictionary-MiddleArmenian.jsonl",
           url: "https://kaikki.org/dictionary/Middle%20Armenian/kaikki.org-dictionary-MiddleArmenian.jsonl",
           language: "axm",
+          lang_code: "axm",
           title: "Wiktionary — Middle Armenian (kaikki.org extract)"
         },
         "wiktionary-oge" => {
@@ -322,6 +343,7 @@ module Nabu
           filename: "kaikki.org-dictionary-OldGeorgian.jsonl",
           url: "https://kaikki.org/dictionary/Old%20Georgian/kaikki.org-dictionary-OldGeorgian.jsonl",
           language: "oge",
+          lang_code: "oge",
           title: "Wiktionary — Old Georgian (kaikki.org extract)"
         },
         "wiktionary-os" => {
@@ -329,6 +351,7 @@ module Nabu
           filename: "kaikki.org-dictionary-Ossetian.jsonl",
           url: "https://kaikki.org/dictionary/Ossetian/kaikki.org-dictionary-Ossetian.jsonl",
           language: "os",
+          lang_code: "os",
           title: "Wiktionary — Ossetian (kaikki.org extract)"
         },
         # -- P32-3 (the Sino reconstruction shelf; OWNER-APPROVED disk
@@ -349,6 +372,7 @@ module Nabu
           filename: "kaikki.org-dictionary-Chinese.jsonl",
           url: "https://kaikki.org/dictionary/Chinese/kaikki.org-dictionary-Chinese.jsonl",
           language: "zho",
+          lang_code: "zh",
           title: "Wiktionary — Chinese (kaikki.org extract; Middle/Old Chinese readings)",
           historical_sounds: true,
           # P123-1: NO crossref extraction here. Census 2026-10-13: the zh
@@ -379,18 +403,18 @@ module Nabu
       # dictionary_reflexes rows. Health checks this promise (P18-7).
       def self.reflex_bearing? = true
 
-      # One HEAD per extract, each against its own subdir's FileFetch state
-      # (Last-Modified drift + the DEPRECATED-file early warning).
+      # One HEAD of the shared wiktextract dump per extract, drift read
+      # against each subdir's placement pin (WiktextractShelf).
       def self.remote_probe_strategy = :http_zip
 
       def self.http_probe_targets
         EXTRACTS.values.map do |extract|
-          Nabu::Adapter::HttpProbeTarget.new(
-            label: extract.fetch(:filename), zip_url: extract.fetch(:url), metadata_url: nil,
-            state_subdir: extract.fetch(:subdir), state_file: Nabu::FileFetch::STATE_FILE
-          )
+          WiktextractShelf.probe_target(label: extract.fetch(:filename), subdir: extract.fetch(:subdir))
         end
       end
+
+      # The Wiktionary lang_codes the extracts read from the split.
+      def self.wiktextract_codes = EXTRACTS.values.map { |extract| extract.fetch(:lang_code) }
 
       # One DocumentRef per extract file, in EXTRACTS order. A workdir
       # without a file simply yields fewer refs (the day-one pre-fetch
@@ -435,39 +459,17 @@ module Nabu
         raise Nabu::ParseError, "wiktionary-recon: #{document_ref.id}: #{e.message}"
       end
 
-      # Download the extracts two-phase (the UD choreography): all
-      # prepare with the live tree untouched, the breaker sees the combined
-      # doomed set, then all complete. Report: last extract's sha (the
-      # single-pin convention), per-extract shas in notes.
-      def fetch(workdir, progress: nil, force: false)
-        fetches = file_fetches(workdir, progress)
-        fetches.each_value(&:prepare!)
-        guard_mass_deletion!(workdir, fetches.values.flat_map(&:doomed_paths), force: force)
-        fetches.each_value(&:complete!)
-        Nabu::FetchReport.new(sha: fetches.values.last.sha, fetched_at: Time.now,
-                              notes: fetch_notes(fetches))
-      rescue FileFetch::Error => e
-        raise Nabu::FetchError, "wiktionary-recon fetch failed into #{workdir}: #{e.message}"
-      end
-
-      private
-
-      def file_fetches(workdir, progress)
-        EXTRACTS.transform_values do |extract|
-          Nabu::FileFetch.new(
-            url: extract.fetch(:url), dir: File.join(workdir, extract.fetch(:subdir)),
-            filename: extract.fetch(:filename),
-            attic_dir: File.join(workdir, ATTIC_DIRNAME, extract.fetch(:subdir)),
-            progress: progress
-          )
+      # No network: each extract's split of the wiktextract dump (one
+      # split pass covers them all), placed into its own subdir under the
+      # file name discover globs for. Nothing is deleted, so no breaker
+      # runs. Report: the last extract's sha (the single-pin convention),
+      # per-extract counts and shas in the notes.
+      def fetch(workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
+        placements = EXTRACTS.values.map do |extract|
+          WiktextractShelf::Placement.new(code: extract.fetch(:lang_code), subdir: extract.fetch(:subdir),
+                                          filename: extract.fetch(:filename))
         end
-      end
-
-      def fetch_notes(fetches)
-        shas = fetches.map do |slug, fetch|
-          "#{EXTRACTS.fetch(slug).fetch(:language)} #{fetch.sha[0, 8]}"
-        end
-        [shas.join(" · "), attic_notes(fetches.values.flat_map(&:atticked))].compact.join("; ")
+        WiktextractShelf.fetch!(source_id: MANIFEST.id, workdir: workdir, placements: placements, progress: progress)
       end
     end
   end

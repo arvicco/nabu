@@ -58,7 +58,7 @@ module Adapters
     # -- census (otype.tf rides the fixture WHOLE — the census of record) -----
 
     def test_the_whole_otype_census_matches_the_briefed_numbers_exactly
-      dataset = Nabu::Adapters::TextFabric::Dataset.new(File.join(FIXTURES, "tf", "2.0"))
+      dataset = Nabu::Adapters::TextFabric::Dataset.new(File.join(FIXTURES, "tf", "2.0.6"))
       counts = dataset.type_ranges.keys.to_h { |type| [type, dataset.type_count(type)] }
       assert_equal 1_430_241, counts["sign"]
       assert_equal 500_995, counts["word"]
@@ -183,8 +183,10 @@ module Adapters
         "lang_etcbc" => "Hebrew", "vs_etcbc" => "qal", "vt_etcbc" => "perf",
         "ps_etcbc" => "p2", "nu_etcbc" => "pl"
       }.each { |name, value| assert_equal value, token[name], "#{name} rides verbatim under its upstream name" }
-      assert token["note_etcbc"].start_with?("Abegg maakt er een lang perfectum 2m plur van"),
-             "the annotator's parsing note rides verbatim (Dutch, as shipped)"
+      # tf/2.0 shipped this note in Dutch ("Abegg maakt er een lang perfectum
+      # 2m plur van…"); tf/2.0.6 rewrote it in English.
+      assert token["note_etcbc"].start_with?("Long 2mp perfect -תמה (Abegg vqp2mp), coded [TM&H."),
+             "the annotator's parsing note rides verbatim (as shipped in tf/2.0.6)"
       %w[sp_etcbc gn_etcbc book_etcbc g_prs_etcbc].each do |name|
         refute token.key?(name), "#{name} is absent upstream for this word — absent here"
       end

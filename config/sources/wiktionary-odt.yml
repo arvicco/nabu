@@ -1,0 +1,18 @@
+wiktionary-odt:   # 02-sources row 525
+  adapter: Nabu::Adapters::WiktionaryOdt
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [germanic]
+  wired: true    # first sync verified 2026-12-12: the odt split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 1,876 entries /
+                 # 13,675 reflex rows (2,032 etymon + 11,643 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Old Dutch entries (lang_code odt; "1,814 distinct
+  # words", 1,876 records in the 2026-10-30 extraction): the library's first
+  # Old Dutch dictionary: lemmas with Proto-West Germanic and Proto-Germanic
+  # etymons and descendant trees into Middle Dutch (the wiktionary-dum
+  # crosswalk), Dutch and Afrikaans. Language odt. Beside it: no other Old
+  # Dutch dictionary is held. The WiktionaryKaikki mold on the wiktextract
+  # route (the split of the shared dump, no request of its own); CC BY-SA +
+  # GFDL → attribution.
+  sync_policy: manual

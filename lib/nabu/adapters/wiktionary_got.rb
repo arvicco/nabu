@@ -32,6 +32,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Gothic.jsonl"
+      LANG_CODE = "got"
       DICTIONARY_SLUG = "wiktionary-got"
       LANGUAGE = "got"
       TITLE = "Wiktionary — Gothic (kaikki.org extract)"

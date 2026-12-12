@@ -1,6 +1,7 @@
 wiktionary-syc:   # P154, 02-sources row 351
   adapter: Nabu::Adapters::WiktionarySyc
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [syriac]
   wired: true   # first sync verified 2026-11-03: 3,911 entries
   # The kaikki Classical Syriac extraction (3,911 records / "2761 distinct

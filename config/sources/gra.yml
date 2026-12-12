@@ -1,0 +1,17 @@
+gra:   # 02-sources row 508
+  adapter: Nabu::Adapters::Gra
+  adopted: "2026-12-12"
+  axes: [indic]
+  wired: true    # first sync verified 2026-12-12
+                 # EXPECT 1 dictionary doc → 12,783 san entries (12,785
+                 # records less 2 whole-record deletions), 0 errored, 140,387
+                 # citation rows (137,767 ṚV. links at verse grain);
+                 # eyeball `nabu define kṣīra`.
+  # Grassmann, Wörterbuch zum Rig-Veda (Leipzig, 1873–1875) — Cologne CDSL
+  # code GRA, zip graxml.zip (2.2 MB). Licence (graheader.xml): "Copyright
+  # © 2014 The Sanskrit Library and Thomas Malten … Creative Commons
+  # Attribution Non-Commercial Share Alike license" — CC BY-NC-SA 3.0, class
+  # nc (the mw class); the 1873–1875 print is public domain. Vedic Sanskrit
+  # headwords (IAST, from SLP1), German glosses; lect san:ved through the
+  # gra row of config/lect_overrides.yml. Family cdsl-xml.
+  sync_policy: manual

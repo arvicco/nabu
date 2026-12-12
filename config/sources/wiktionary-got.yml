@@ -1,6 +1,7 @@
 wiktionary-got:   # P154, 02-sources row 347
   adapter: Nabu::Adapters::WiktionaryGot
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [germanic]
   wired: true   # first sync verified 2026-11-03: 23,034 entries
   # The kaikki Gothic extraction (23,034 records / "22781 distinct words",

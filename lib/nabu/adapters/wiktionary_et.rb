@@ -33,6 +33,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Estonian.jsonl"
+      LANG_CODE = "et"
       DICTIONARY_SLUG = "wiktionary-et"
       LANGUAGE = "et"
       TITLE = "Wiktionary — Estonian (kaikki.org extract)"

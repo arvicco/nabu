@@ -13,6 +13,7 @@ require "tmpdir"
 # བྱང་ཆུབ་སེམས་དཔའ (bodhisattva).
 class WiktionaryBoTest < Minitest::Test
   include StoreTestDB
+  include WiktextractDump
 
   FIXTURES = Nabu::TestSupport.fixtures("wiktionary-bo")
 
@@ -130,46 +131,37 @@ class WiktionaryBoTest < Minitest::Test
     assert_equal "dz", dz.language, "a shape-valid unmapped code passes through as itself"
   end
 
-  # --- fetch (WebMock only, no network) ----------------------------------------
+  # --- fetch: the wiktextract route (no network) -------------------------------
 
-  def test_fetch_downloads_the_jsonl_and_returns_report
-    stub_request(:get, KAIKKI_URL).to_return(
-      status: 200,
-      body: File.binread(File.join(FIXTURES, "kaikki.org-dictionary-Tibetan.jsonl")),
-      headers: { "Last-Modified" => "Sat, 25 Jul 2026 05:52:00 GMT" }
-    )
-    Dir.mktmpdir do |workdir|
+  def test_fetch_places_the_bo_split_and_returns_report
+    lines = File.readlines(File.join(FIXTURES, "kaikki.org-dictionary-Tibetan.jsonl"), mode: "rb")
+    with_wiktextract_dump(lines) do |canonical|
+      workdir = File.join(canonical, "wiktionary-bo")
       report = adapter.fetch(workdir)
       assert_instance_of Nabu::FetchReport, report
       assert_match(/\A\h{64}\z/, report.sha)
-      assert_equal 1, adapter.discover(workdir).count, "the fetched jsonl is discoverable in place"
-
-      stub_request(:get, KAIKKI_URL)
-        .with(headers: { "If-Modified-Since" => "Sat, 25 Jul 2026 05:52:00 GMT" })
-        .to_return(status: 304)
-      assert_equal report.sha, adapter.fetch(workdir).sha, "a 304 keeps the pinned sha"
+      assert_equal 1, adapter.discover(workdir).count, "the placed jsonl is discoverable in place"
+      assert_equal report.sha, adapter.fetch(workdir).sha, "an unchanged split keeps the pinned sha"
     end
   end
 
-  def test_fetch_wraps_http_failure_in_fetch_error
-    # the upstream file is flagged DEPRECATED — a future 404 must fail clean
-    stub_request(:get, KAIKKI_URL).to_return(status: 404)
-    Dir.mktmpdir do |workdir|
-      assert_raises(Nabu::FetchError) { adapter.fetch(workdir) }
+  def test_fetch_without_the_wiktextract_dump_fails_clean
+    Dir.mktmpdir do |canonical|
+      assert_raises(Nabu::FetchError) { adapter.fetch(File.join(canonical, "wiktionary-bo")) }
     end
   end
 
   # --- remote-health probe shape -------------------------------------------------
 
-  def test_probe_targets_head_the_jsonl_with_no_metadata_endpoint
+  def test_probe_targets_head_the_shared_dump_with_no_metadata_endpoint
     assert_equal :http_zip, Nabu::Adapters::WiktionaryBo.remote_probe_strategy
     targets = Nabu::Adapters::WiktionaryBo.http_probe_targets
     assert_equal 1, targets.size
     target = targets.first
-    assert_equal KAIKKI_URL, target.zip_url
+    assert_equal Nabu::Adapters::Wiktextract::DUMP_URL, target.zip_url
     assert_nil target.metadata_url, "kaikki serves no probe-shaped license endpoint; the " \
                                     "license is re-read from the dictionary index page at any refetch"
-    assert_equal Nabu::FileFetch::STATE_FILE, target.state_file
+    assert_equal Nabu::Adapters::WiktextractShelf::PIN_FILE, target.state_file
   end
 
   # --- DictionaryLoader contract (idempotency / revision / urn / reflexes) --------

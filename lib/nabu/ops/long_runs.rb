@@ -764,10 +764,23 @@ module Nabu
           fit!(approval, price: unpriced, kind: "crawl", scope: entry.slug) if approval
           canonical = File.join(@config.canonical_dir, entry.slug)
           engines = adapter.respond_to?(:paced_crawls) ? adapter.paced_crawls(canonical) : {}
+          refuse_listless!(entry.slug, adapter, engines)
           trickle = @trickle.call(entry.slug)
           approval ? trickle.start!(engines: engines, approval: approval.id) : trickle.start!(engines: engines)
         rescue Trickle::Refused => e
           raise Refused, e.message
+        end
+
+        # A crawl needs a list to walk: a source holding none (every lane's
+        # census empty — its sync never fetched it) whose adapter cannot
+        # fetch one at crawl start (no PacedCrawl.seeds_census? hook) is
+        # refused here, read offline; with the hook the runner seeds it.
+        def refuse_listless!(slug, adapter, engines)
+          return if engines.empty? || PacedCrawl.seeds_census?(adapter)
+          return unless engines.values.all?(&:universe_empty?)
+
+          raise Refused, "#{slug} holds no crawl list (every lane's census is empty) and its adapter cannot fetch " \
+                         "one at crawl start — `bin/nabu sync #{slug}` fetches it (or its manual drop brings it)"
         end
 
         # The crawl stop by slug (`rake trickle:stop`, and `runs stop` of a

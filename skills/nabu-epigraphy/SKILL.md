@@ -69,7 +69,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | nc |
 | `sii-clean` | South Indian Inscriptions — DHARMA editions and conversions | attribution |
 | `tir` | Thesaurus Inscriptionum Raeticarum (TIR) — Raetic corpus of record (Univ. Vienna) | nc |
-| `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.3, Zenodo 20328284) | attribution |
+| `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | attribution |
 | `trismegistos` | Trismegistos TexRelations — the cross-project concordance crosswalk (links instrument) | attribution |
 | `trismegistos-geo` | Trismegistos Geo — places database (gazetteer instrument) | attribution |
 | `ucd` | UCD — Unicode Character Database core (universal character-identity instrument) | open |

@@ -72,7 +72,7 @@ module Nabu
     long_desc <<~HELP, wrap: false
       Between a full backup and the bare-clone rebuild sits the practical
       strategy: back up only what is expensive or impossible to re-acquire —
-      local/ (the instance), the vectors enrichment, every paced-crawl tree
+      local/ (the instance, the semantic vectors inside it), every paced-crawl tree
       and every manual-drop tree (whatever the source's class), every tree
       whose last re-sync measured at/past the threshold, and the attic
       subtrees of everything else — and re-sync the rest from upstream.
@@ -95,7 +95,7 @@ module Nabu
 
       --whole is the WHOLE-LIBRARY export: every registered tree in
       canonical/ (modules included) whatever its last sync measured, each
-      attic inside its tree, beside the instance, the vectors and the
+      attic inside its tree, beside the instance (the vectors inside it) and the
       working notes. Nothing is re-fetched on the receiving box: in a fresh
       clone there, `reconstruct receive` (no argument) takes it in one
       command.
@@ -109,7 +109,7 @@ module Nabu
       seconds.
 
       --scope SCOPE takes part of the set: source slugs, desks, or the
-      path classes instance, vectors, crawls, manual, huge, attics, notes,
+      path classes instance, crawls, manual, huge, attics, notes,
       comma-separated (e.g. --scope e-rara,instance). The card lists (and
       sizes) only that part; --export copies only it, and the record
       beside it stays the ONE
@@ -141,7 +141,7 @@ module Nabu
     option :sizes, type: :boolean, default: true, desc: "size each entry with du (skip for an instant card)"
     option :export, type: :string, desc: "materialize the set here, with the reference manifest beside it"
     option :scope, type: :string,
-                   desc: "take part of the set: slugs, desks, instance/vectors/crawls/manual/huge/attics/notes"
+                   desc: "take part of the set: slugs, desks, instance/crawls/manual/huge/attics/notes"
     option :whole, type: :boolean, default: false,
                    desc: "the whole-library export: every source tree, re-fetch nothing"
     def backupset
@@ -292,7 +292,7 @@ module Nabu
       UNDIGESTED — and a nonzero exit on any of the last three. Read-only.
 
       --scope SCOPE re-digests only the trees that part of the record
-      names (slugs, desks, or the path classes instance, vectors, crawls,
+      names (slugs, desks, or the path classes instance, crawls,
       manual, huge, attics, notes): a correct partial copy reads correct,
       and the trees outside the scope are counted as not compared, never
       absent.
@@ -384,10 +384,12 @@ module Nabu
       order, stopping with one line at the first failure:
 
         1. check the drive's copy against its record (every tree);
-        2. copy it into this checkout — local/, db/vectors.sqlite3, every
+        2. copy it into this checkout — local/ (the vectors inside it), every
            source tree with the attic inside it, the working notes (.docs/)
            — rsync -a, never --delete (temp files a killed earlier copy
-           left are swept), then the record itself beside db/.
+           left are swept), then the record itself beside db/. An export
+           written before the vectors moved into local/ carries them as
+           db/vectors.sqlite3: they land at local/vectors.sqlite3.
            Before anything copies it REFUSES a checkout that already
            holds a library (db/catalog.sqlite3) or an instance of its own
            (files under local/ the drive does not carry), and a volume
@@ -418,7 +420,7 @@ module Nabu
            a position this box has already seen past the drive's (the
            deliberate step back: reconstruct positions --forget SLUG), an
            attic whose source has no tree here yet, and a scope taking the
-           instance, the vectors or the working notes (they come with the
+           instance or the working notes (they come with the
            whole copy);
         3. check this checkout against the same record for the scope;
         4. print the positions card against the record;
@@ -794,7 +796,7 @@ module Nabu
       # What the receiving box runs, naming the real folder: the whole
       # library is one `receive` (no path: it finds the export on the
       # mounted drive) in a fresh clone; a scope of sources one `receive
-      # --scope`; a copy taking the instance, the vectors or the notes
+      # --scope`; a copy taking the instance or the notes
       # without the whole library is restored by one rsync back, proven by
       # check.
       def export_next_step(result, dest)

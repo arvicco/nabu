@@ -10,4 +10,9 @@ sjw:
   # 298 members / members up to 19 MB; the first sync is a multi-hour
   # parse+load and should run attended once, with the P78-r2 ETAs
   # narrating. The nikh-xml family streams (P78-2a), so memory stays flat.
+  # Licence re-read 2026-12-12: the dataset page's 이용허락범위 now reads
+  # "공공저작물 : 출처표시 (제 1유형)(인공지능 학습용)" — KOGL Type 1,
+  # attribution only (the 2026-08-18 reading was "이용허락범위 제한 없음";
+  # the adapter's manifest string still records that). Class unchanged:
+  # attribution, credit the institute.
   license_watch: https://www.data.go.kr/data/15064218/fileData.do

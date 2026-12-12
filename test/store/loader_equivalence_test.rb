@@ -61,7 +61,10 @@ module Store
     # UD v2.19 treebanks (Ashokan Prakrit, Manchu, the 1526 Swedish New
     # Testament, Zhelekhivka Ukrainian: four new documents; no loader
     # change — the adapter change alone yields this digest).
-    FIXTURE_DIGEST = "709b2284b7fb9b225ceeac4e9309f46ec2cb57b959d6010083805154c2dba135"
+    # Re-taken again when the ud fixture tree gained five more historical
+    # UD v2.19 treebanks (Umbrian, Gascon, two Norman French, the
+    # Pañcatantra: seven new documents; no loader change).
+    FIXTURE_DIGEST = "445eb9b66edd1e1fb12b3ce76209da927c930d3a01a8ccb0c5b8093dc63951d8"
     WALK_DIGEST = "cf74dd259cfabc229a7828f6e8dc1c662aaf6eba4bb06dd3221af04eefe0fbcb"
 
     def test_fixture_corpora_load_byte_identically_on_both_grains

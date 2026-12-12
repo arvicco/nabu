@@ -42,10 +42,12 @@ class UniversalDependenciesTest < Minitest::Test
     "urn:nabu:ud:latin-udante:la_udante-ud-test-head50",
     "urn:nabu:ud:manchu-gdud:mnc_gdud-ud-test",
     "urn:nabu:ud:middle-armenian-armtdp:axm_armtdp-ud-test",
+    "urn:nabu:ud:middle-french-altm:frm_altm-ud-test-head20",
     "urn:nabu:ud:middle-french-profiterole:frm_profiterole-ud-test-head50",
     "urn:nabu:ud:old-east-slavic-birchbark:orv_birchbark-ud-test-head50",
     "urn:nabu:ud:old-east-slavic-rnc:orv_rnc-ud-test-head50",
     "urn:nabu:ud:old-east-slavic-ruthenian:orv_ruthenian-ud-test-head50",
+    "urn:nabu:ud:old-french-altm:fro_altm-ud-test-head20",
     "urn:nabu:ud:old-french-profiterole:fro_profiterole-ud-test-head50",
     "urn:nabu:ud:old-georgian-glc:oge_glc-ud-test-head20",
     "urn:nabu:ud:old-georgian-midglauro:oge_midglauro-ud-test-head20",
@@ -53,6 +55,7 @@ class UniversalDependenciesTest < Minitest::Test
     "urn:nabu:ud:old-irish-dipsgg:incomplete-head10",
     "urn:nabu:ud:old-irish-dipsgg:sga_dipsgg-ud-test-head50",
     "urn:nabu:ud:old-irish-dipwbg:sga_dipwbg-ud-test",
+    "urn:nabu:ud:old-occitan-corag:pro_corag-ud-test-slices",
     "urn:nabu:ud:old-occitan-cronoc:pro_cronoc-ud-test-head20",
     "urn:nabu:ud:ottoman-boun:ota_boun-ud-test-head50",
     "urn:nabu:ud:ottoman-dudu:ota_dudu-ud-test-head50",
@@ -60,11 +63,13 @@ class UniversalDependenciesTest < Minitest::Test
     "urn:nabu:ud:phrygian-kul:xpg_kul-ud-test-head50",
     "urn:nabu:ud:prakrit-dipi:pra_dipi-ud-test",
     "urn:nabu:ud:romanian-nonstandard:ro_nonstandard-ud-test-head50",
+    "urn:nabu:ud:sanskrit-ufal:sa_ufal-ud-test-head20",
     "urn:nabu:ud:sanskrit-vedic:sa_vedic-ud-test-head50",
     "urn:nabu:ud:swedish-modern:sv_modern-ud-test-head20",
     "urn:nabu:ud:tangut-mica:txg_mica-ud-test-head20",
     "urn:nabu:ud:tupinamba-tudet:tpn_tudet-ud-test-head50",
-    "urn:nabu:ud:ukrainian-zhelekhivka:uk_zhelekhivka-ud-test-slices"
+    "urn:nabu:ud:ukrainian-zhelekhivka:uk_zhelekhivka-ud-test-slices",
+    "urn:nabu:ud:umbrian-ikuvina:xum_ikuvina-ud-test-head20"
   ].freeze
 
   # --- AdapterConformance hooks -------------------------------------------
@@ -604,6 +609,69 @@ class UniversalDependenciesTest < Minitest::Test
     end
   end
 
+  # Five historical treebanks of release 2.19 the earlier passes left out
+  # (facts read at the r2.19 tag 2026-12-12; each master is the tag plus an
+  # eval.log only). Every LICENSE.txt is the identical BY-SA 4.0 grant and
+  # every README metadata says `License: CC BY-SA 4.0` → attribution. All
+  # test split only except CorAG (train/dev/test). Same tuple shape as
+  # UD_219. Languages: UD's file prefixes, sa carried as san (the
+  # sanskrit-vedic precedent). CorAG's fixture is the first two blocks of
+  # each of its seven texts; the other four are head-20 trims.
+  UD_219_RIDERS = {
+    "umbrian-ikuvina" => ["UD_Umbrian-IKUVINA", "xum", "CC BY-SA 4.0", "attribution",
+                          "xum_ikuvina-ud-test-head20", 20, %w[nonfiction], "IKUVINA-I-1",
+                          "este persklum aves anzeriates enetu pernaies pusnaes"],
+    "old-occitan-corag" => ["UD_Old_Occitan-CorAG", "pro", "CC BY-SA 4.0", "attribution",
+                            "pro_corag-ud-test-slices", 14, %w[legal], "1214-1342_Deux_1_1_7_115_5",
+                            "loquau mort sens heretey, sa molher esposet"],
+    "old-french-altm" => ["UD_Old_French-ALTM", "fro", "CC BY-SA 4.0", "attribution",
+                          "fro_altm-ud-test-head20", 20, %w[legal], "1314_Atir_1_1_1_1_1",
+                          "Premierement, l' en doit savoir que un homme"],
+    "middle-french-altm" => ["UD_Middle_French-ALTM", "frm", "CC BY-SA 4.0", "attribution",
+                             "frm_altm-ud-test-head20", 20, %w[legal], "1425_Style_1_1_1_1_1",
+                             "Il est à noter que l' en ne plaide"],
+    "sanskrit-ufal" => ["UD_Sanskrit-UFAL", "san", "CC BY-SA 4.0", "attribution",
+                        "sa_ufal-ud-test-head20", 20, %w[fiction], "panc0.s1",
+                        "पञ्चतन्त्रम् कथामुखम्"]
+  }.freeze
+
+  def test_ud_219_riders_register_and_round_trip
+    treebanks = Nabu::Adapters::UniversalDependencies::TREEBANKS
+    adapter = Nabu::Adapters::UniversalDependencies.new
+    UD_219_RIDERS.each do |slug, (repo, language, license, license_class, stem, blocks, genres, sent_id, opening)|
+      assert_equal ["https://github.com/UniversalDependencies/#{repo}", language, license, license_class],
+                   treebanks.fetch(slug).values_at(:repo, :language, :license, :license_class), slug
+      urn = "urn:nabu:ud:#{slug}:#{stem}"
+      document = adapter.parse(ud_ref(urn))
+      assert_equal blocks, document.size, "#{slug}: sentence blocks in the fixture"
+      assert_equal language, document.language, slug
+      assert_equal license_class, document.license_override, slug
+      assert_equal genres, document.metadata["genres"], "#{slug}: the README Genre line"
+      first = document.passages.first
+      assert_equal "#{urn}:#{sent_id}", first.urn, slug
+      assert first.text.start_with?(Nabu::Normalize.nfc(opening)), "#{slug}: #{first.text}"
+    end
+  end
+
+  # What rides from the riders: the Pañcatantra's transliteration (`#
+  # translit`, a READING_COMMENTS key) and the MWT splits of the Umbrian
+  # enclitic chains and the Sanskrit sandhi compounds.
+  def test_ud_219_riders_layers_ride_through
+    adapter = Nabu::Adapters::UniversalDependencies.new
+    sanskrit = adapter.parse(ud_ref("urn:nabu:ud:sanskrit-ufal:sa_ufal-ud-test-head20")).passages
+    assert_equal "pañcatantram kathāmukham", sanskrit.first.annotations["translit"]
+    compound = sanskrit.find { |passage| passage.urn.end_with?(":panc0.s2b") } || flunk("panc0.s2b")
+    assert_equal [%w[1-2 महाकविभ्यो], %w[1 महा], %w[2 कविभ्यो]],
+                 compound.annotations["tokens"].first(3).map { |token| token.values_at("id", "form") },
+                 "the compound is the MWT range, its members the words"
+
+    umbrian = adapter.parse(ud_ref("urn:nabu:ud:umbrian-ikuvina:xum_ikuvina-ud-test-head20")).passages
+    split = umbrian.find { |passage| passage.text.include?("preveres") } || flunk("preveres")
+    assert_equal [%w[1-2 preveres], %w[1 pre], %w[2 veres]],
+                 split.annotations["tokens"].first(3).map { |token| token.values_at("id", "form") },
+                 "the postposed pre- (ablative + case marker) splits off as its own word"
+  end
+
   # What rides from the four: the Ukrainian and Swedish newdoc ids (the
   # dating lane's year source), the Ashokan Leiden-bracketed `# orig`
   # reading and the Prakrit MWT compounds, and Manchu's translations (80
@@ -715,7 +783,9 @@ class UniversalDependenciesTest < Minitest::Test
                       old-georgian-glc middle-armenian-armtdp
                       old-georgian-midglauro pali-palicanon tangut-mica
                       old-occitan-cronoc avestan-old
-                      prakrit-dipi manchu-gdud swedish-modern ukrainian-zhelekhivka].freeze
+                      prakrit-dipi manchu-gdud swedish-modern ukrainian-zhelekhivka
+                      umbrian-ikuvina old-occitan-corag old-french-altm middle-french-altm
+                      sanskrit-ufal].freeze
   BARE_SLUGS = %w[ancient-greek-perseus gothic-proiel greek-proiel latin-ittb latin-perseus
                   sanskrit-vedic old-irish-dipsgg].freeze
 
@@ -1202,14 +1272,14 @@ class UniversalDependenciesTest < Minitest::Test
       adapter = ud_pointing_at(upstreams)
       adapter.fetch(workdir)
 
-      # First repo gains a file; the LAST TEN repos each lose their only
-      # treebank file. Re-derived at FORTY-SIX treebanks (the four
-      # historical v2.19 newcomers): the guard trips on strictly greater,
-      # `doomed > 0.2 × ingestible`, so 10 > 0.2 × 46 = 9.2 trips while 9
-      # does not — 10 is the new minimum tripping count (it was 9 at
-      # forty-two treebanks).
+      # First repo gains a file; the LAST ELEVEN repos each lose their only
+      # treebank file. Re-derived at FIFTY-ONE treebanks (the five v2.19
+      # riders — Umbrian, Gascon, the two Norman legal texts, Pañcatantra):
+      # the guard trips on strictly greater, `doomed > 0.2 × ingestible`,
+      # so 11 > 0.2 × 51 = 10.2 trips while 10 does not — 11 is the new
+      # minimum tripping count (it was 10 at forty-six treebanks).
       first = slugs.first
-      doomed = slugs.last(10)
+      doomed = slugs.last(11)
       File.write(File.join(upstreams[first], "new.txt"), "new\n")
       git(upstreams[first], "add", ".")
       git(upstreams[first], "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "-m", "grow")
@@ -1227,7 +1297,7 @@ class UniversalDependenciesTest < Minitest::Test
       refute Dir.exist?(File.join(workdir, ".attic"))
 
       report = adapter.fetch(workdir, force: true)
-      assert_includes report.notes, "atticked 10"
+      assert_includes report.notes, "atticked 11"
       doomed.each do |slug|
         assert File.file?(File.join(workdir, ".attic", slug, "#{slug}.conllu")),
                "the attic preserves the <treebank>/<file> shape discover expects"

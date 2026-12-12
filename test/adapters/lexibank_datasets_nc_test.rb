@@ -18,7 +18,7 @@ class LexibankDatasetsNcTest < Minitest::Test
   EXPECTED = [
     Expect.new(klass: Nabu::Adapters::Kitchensemitic, language: "sem", arm: :zenodo,
                entry_ids: %w[1_all-B 2_ashes-F 17_dog-A], headwords: %w[All Ashes Dog], reflexes: 14, skips: 1),
-    Expect.new(klass: Nabu::Adapters::Zhangrgyalrong, language: "sit", arm: :git,
+    Expect.new(klass: Nabu::Adapters::Zhangrgyalrong, language: "sit", arm: :zenodo,
                entry_ids: %w[1 14 22], headwords: ["the axe", "the bovine", "to protect"], reflexes: 15, skips: 0),
     Expect.new(klass: Nabu::Adapters::Peirosst, language: "sit", arm: :git,
                entry_ids: %w[1-2693 1--1 3-262], headwords: %w[all all bark], reflexes: 14, skips: 0)

@@ -1,6 +1,7 @@
 wiktionary-tyz:   # P156, 02-sources row 375
   adapter: Nabu::Adapters::WiktionaryTyz
   adopted: "2026-11-04"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [sinitic]
   wired: true    # first sync verified 2026-11-04: 1,501 entries / 14 stubs skipped — exact.
                  # define "ải chải" answers.

@@ -65,6 +65,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Arabic.jsonl"
+      LANG_CODE = "ar"
       DICTIONARY_SLUG = "wiktionary-ar"
       LANGUAGE = "ara"
       TITLE = "Wiktionary — Arabic (kaikki.org extract)"

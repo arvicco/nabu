@@ -13,9 +13,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 29 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 38 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 11 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 12 December 2026)</span> |
 |---|---|---|---|---|
 | `acd` | dictionary | attribution | wired · manual | 10,857 entries |
 | `calfa-lexicon` | dictionary | nc | wired · manual | 86,067 entries |
@@ -43,15 +43,24 @@ A source wears every desk it serves — these 29 answer this desk. Holdings are 
 | `tlopo` | dictionary | attribution | wired · manual | 2,821 entries |
 | `uralex` | dictionary | attribution | wired · manual | 3,792 entries |
 | `westoldturkic` | dictionary | attribution | wired · manual | 480 entries |
+| `wiktextract` | feature module | attribution | wired · manual | nothing held yet |
+| `wiktionary-cel-bry-pro` | dictionary | attribution | wired · manual | 741 entries |
+| `wiktionary-cel-pro` | dictionary | attribution | wired · manual | 1,613 entries |
+| `wiktionary-ira-pro` | dictionary | attribution | wired · manual | 415 entries |
+| `wiktionary-jpx-pro` | dictionary | attribution | wired · manual | 470 entries |
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
+| `wiktionary-smi-pro` | dictionary | attribution | wired · manual | 1,839 entries |
+| `wiktionary-trk-pro` | dictionary | attribution | wired · manual | 1,151 entries |
+| `wiktionary-urj-fin-pro` | dictionary | attribution | wired · manual | 3,188 entries |
+| `wiktionary-urj-pro` | dictionary | attribution | wired · manual | 672 entries |
 | `wold` | dictionary | attribution | wired · manual | 64,289 entries |
 | `zhangrgyalrong` | dictionary | nc | wired · manual | 122 entries |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 11 December 2026)</span>: `xcl` 94,608 · `ine` 19,815 · `rus` 18,239 · `tbq` 12,950 · `map` 10,857 · `ine-pro` 9,140 · `tut` 8,929 · `gem-pro` 7,743 · `sit` 7,048 · `lat` 5,419 … and 79 more (`nabu axis etym` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 12 December 2026)</span>: `xcl` 94,608 · `ine` 19,815 · `rus` 18,239 · `tbq` 12,950 · `map` 10,857 · `ine-pro` 9,140 · `tut` 8,929 · `gem-pro` 7,743 · `sit` 7,048 · `lat` 5,419 … and 84 more (`nabu axis etym` lists all).
 
-**Carried in by multilingual packs** (`wiktionary-recon`, `wold` — whole-source members whose other languages ride along, as of 11 December 2026): `zho` 327,296 · `sga` 6,688 · `gmw-pro` 5,578 · `sla-pro` 5,461 · `mnc` 2,577 … and 55 more (`nabu axis etym` lists all).
+**Carried in by multilingual packs** (`wiktionary-recon`, `wold` — whole-source members whose other languages ride along, as of 12 December 2026): `zho` 327,296 · `sga` 6,688 · `gmw-pro` 5,578 · `sla-pro` 5,461 · `mnc` 2,577 … and 55 more (`nabu axis etym` lists all).
 
 ## The desk's instruments
 

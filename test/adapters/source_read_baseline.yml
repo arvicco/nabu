@@ -453,6 +453,13 @@ viet_wikisource.rb:
   reads: 2
 westoldturkic.rb:
   reads: 2
+# wiktextract.rb / wiktextract_shelf.rb: fetch-side byte streams (the dump's
+# .part file, the gzip split, lock and pin files) — not text reads of a
+# canonical document; the shelves parse their split through the family parser.
+wiktextract.rb:
+  reads: 8
+wiktextract_shelf.rb:
+  reads: 1
 wiktionary_jsonl_parser.rb:
   reads: 1
 wold.rb:

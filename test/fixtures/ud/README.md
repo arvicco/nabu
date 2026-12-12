@@ -767,3 +767,53 @@ International. The complete license text is available at:
 http://creativecommons.org/licenses/by-sa/4.0/legalcode" — and all four
 README metadata blocks say "License: CC BY-SA 4.0" → attribution
 override.
+
+## The v2.19 riders (retrieved 2026-12-12)
+
+Five more historical treebanks of release 2.19 the earlier passes left
+out, cut from the **r2.19 tag** (each repo's master is the tag plus
+`eval.log` commits only — same data). Each `<dir>/README.md` is the
+machine-readable metadata block only. Counts are stats.xml at the tag,
+re-censused on the file (`# sent_id` lines).
+
+| Dir / file | Repo (tag commit) | Upstream | Fixture |
+|---|---|---|---|
+| `umbrian-ikuvina/xum_ikuvina-ud-test-head20.conllu` | `UD_Umbrian-IKUVINA` (f9f1e644) | 202 blocks, 1,162 words, 85 MWT; 76,324 B, sha256 `77f0f1ce…1935e8b` | first 20 blocks, 7,291 B |
+| `old-occitan-corag/pro_corag-ud-test-slices.conllu` | `UD_Old_Occitan-CorAG` (c69b0c55) | test 239 blocks / 10,196 words / 261 MWT (train 1,611, dev 145; 1,995 total); test 462,854 B, sha256 `c825f47c…ac39ca8c` | first 2 blocks of each of the 7 text runs (56/12/4/5/7/95/60), 14 blocks, 36,259 B |
+| `old-french-altm/fro_altm-ud-test-head20.conllu` | `UD_Old_French-ALTM` (9c83b7c1) | 553 blocks, 15,285 words, 209 MWT; 1,064,080 B, sha256 `d628cf9e…9cb8dfaf` | first 20 blocks, 30,127 B |
+| `middle-french-altm/frm_altm-ud-test-head20.conllu` | `UD_Middle_French-ALTM` (25f3e570) | 217 blocks, 7,084 words, 131 MWT; 585,637 B, sha256 `9e0a1b48…aa4397fe1` | first 20 blocks, 69,423 B |
+| `sanskrit-ufal/sa_ufal-ud-test-head20.conllu` | `UD_Sanskrit-UFAL` (dfb6802f) | 230 blocks, 1,843 words, 259 MWT; 424,719 B, sha256 `8e956d19…74aa6f` | first 20 blocks, 46,451 B |
+
+- **IKUVINA** (Mathieu Dehouck): the Iguvine Tables; the README status
+  table marks Tablets I, III, IV and the Umbrian part of V annotated (II,
+  VI, VII and V's Latin part not yet). sent_id `IKUVINA-<tablet>-<n>`;
+  runs in the test file: I 119, V 14, III 69. Lemmas and features partial.
+  No date or place stated. Genre `nonfiction`. Language `xum`.
+- **CorAG** (Francioni, Romanova, Ziane, Calvet et al., CRISCO Caen):
+  Gascon legal texts; each sent_id opens with the text's year (or range)
+  and short name — `1214-1342_Deux`, `1251_Bagn`, `1260_Bagn`,
+  `1270_Orthez`, `1278_Herr`, `1460_Bearn`, `1564_Stil` — the dating
+  lane's source. The README's second split table (1,486 sentences) is
+  stale against the files; stats.xml and the files agree on 1,995.
+  `Lemmas: not available`; MISC `original=` carries corrections to the
+  digitized original. Genre `legal`. Language `pro`.
+- **ALTM** (Romanova, Ziane, Goux, Daoudi, Larrivée; Caen): two Norman
+  legal texts — Old French `1314_Atir` (Atiremens et jugiés
+  d'eschequiers, "dated 1314") and Middle French `1425_Style` (Coutume,
+  style et usage au temps des Échiquiers de Normandie, "dated 1425");
+  sentences wholly in Latin excluded upstream, Latin words inside French
+  sentences carry MISC `Lang=la`. Genre `legal`. Languages `fro`, `frm`.
+- **UFAL** (Dwivedi, Zeman, Biagetti): the Pañcatantra's preface and the
+  opening of the Mitrabheda; `# translit` per block (rides "translit");
+  `# ryder` (Ryder's English), `# text_fr`, `# orig`/`# ptext`/`# wtext`
+  readings and wikisource link comments are not whitelisted. Upstream's
+  delivery grains: the one test conllu (taken) and `not-to-release/` —
+  `combined.conllu`, `parsed.conllu` (an automatic parse), `model.udpipe`
+  and a stats.xml: outside the treebank dir's top level, never walked.
+  Genre `fiction`. Language `sa` → `san`.
+
+Licenses (read verbatim at the r2.19 tag, 2026-12-12): all five
+LICENSE.txt files are the identical BY-SA grant — "The treebank is
+licensed under the Creative Commons License Attribution-ShareAlike 4.0
+International." — and all five README metadata blocks say "License: CC
+BY-SA 4.0" → attribution override.

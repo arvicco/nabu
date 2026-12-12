@@ -17,6 +17,8 @@ class OllettTeiParserTest < Minitest::Test
   JANNA = File.join(KANNADA, "tei", "Janna", "janna-anantanāthapurāṇaṁ-a1.xml")
   HONNAMMA = File.join(KANNADA, "tei", "Honnamma", "honnamma-hadibadeyadharma-iso-s1-9.xml")
   KABHABHU = File.join(KANNADA, "tei", "Nāgavarma II", "nāgavarma-karṇāṭakabhāṣābhūṣaṇam-s1-4.xml")
+  GAI = File.join(KANNADA, "tei", "Gai", "gai-inscriptions-n1-67.xml")
+  CHANDO = File.join(KANNADA, "tei", "Nāgavarma I", "nāgavarma-chandōmbudhi-a1.xml")
   GAUDAVAHO = File.join(PRAKRIT, "tei", "Vākpatirāja", "GaüḍVa-1-3.xml")
   DESINAMAMALA = File.join(PRAKRIT, "tei", "Hēmacandra", "DēNāMā-1-2.xml")
   TARA = File.join(PRAKRIT, "tei", "Bappabhaṭṭi", "Tārā-1-3.xml")
@@ -210,6 +212,58 @@ class OllettTeiParserTest < Minitest::Test
   def test_a_grant_outside_the_recognized_set_fails_the_gate
     error = assert_raises(Nabu::ParseError) { parse(SETU, default_language: "pra-Latn") }
     assert_match(/license gate: unrecognized grant/, error.message)
+  end
+
+  # -- the repository-level fallback grant ---------------------------------
+
+  README_GRANT = { label: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/",
+                   statement: "Repository README: \"Unless specified otherwise …\"" }.freeze
+
+  def test_fallback_grant_admits_a_placeholder_availability_and_keeps_its_words
+    doc = parser.parse(GAI, urn: "urn:t", default_language: "kan-Latn", fallback_grant: README_GRANT)
+    assert_equal "CC BY 4.0", doc.metadata["license"]
+    assert_equal "https://creativecommons.org/licenses/by/4.0/", doc.metadata["license_url"]
+    assert_equal README_GRANT[:statement], doc.metadata["license_statement"]
+    assert_match(/\APlaceholder: the source is a scanned book/, doc.metadata["license_in_file"])
+  end
+
+  def test_fallback_grant_admits_a_file_with_no_availability_at_all
+    doc = parser.parse(CHANDO, urn: "urn:t", default_language: "kan-Latn", fallback_grant: README_GRANT)
+    assert_equal "CC BY 4.0", doc.metadata["license"]
+    refute doc.metadata.key?("license_in_file"), "nothing in the file to record"
+  end
+
+  def test_an_in_file_grant_still_wins_over_the_fallback
+    doc = parser.parse(PAMPA, urn: "urn:t", default_language: "kan-Latn", fallback_grant: README_GRANT)
+    assert_equal "CC BY-SA 4.0", doc.metadata["license"]
+    refute doc.metadata.key?("license_in_file")
+  end
+
+  def test_without_a_fallback_a_placeholder_still_fails_the_gate
+    error = assert_raises(Nabu::ParseError) { parse(GAI) }
+    assert_match(/license gate: unrecognized grant "Placeholder/, error.message)
+  end
+
+  # -- a group of texts (Gai's inscription corpus) --------------------------
+
+  def test_group_of_texts_cites_each_inner_text_by_its_n
+    doc = parser.parse(GAI, urn: "urn:t", default_language: "kan-Latn", fallback_grant: README_GRANT)
+    assert_equal(%w[1.p1 3.p1 67.p1], doc.map { |p| p.urn.delete_prefix("urn:t:") })
+    first = passage(doc, "1.p1")
+    assert_equal "kan-Latn", first.language
+    assert_equal "ordinal", first.annotations["addressing"]
+    assert_equal "110", first.annotations["page"]
+    assert_match(/\AThe Indian Antiquary, Vol\. VIII, p\. 285\. No\. 1\. A\.D\. 709\. At—Aihoḷe/,
+                 first.annotations["head"])
+    opening = "svasti śrī-vijayāditya-satyāśraya-śrī pr̥thivivallabha mahā-rāj-ādhirāja-para-mēśvara"
+    assert first.text.start_with?(opening), first.text
+  end
+
+  def test_group_heads_stay_out_of_the_text
+    doc = parser.parse(GAI, urn: "urn:t", default_language: "kan-Latn", fallback_grant: README_GRANT)
+    text = doc.map(&:text).join("\n")
+    refute_match(/Century A\.D\.|TEXT OF THE INSCRIPTIONS|Indian Antiquary/, text)
+    assert_match(/No\. 67\. Śaka 726 = A\.D\. 804\./, passage(doc, "67.p1").annotations["head"])
   end
 
   def test_not_well_formed_upstream_file_quarantines

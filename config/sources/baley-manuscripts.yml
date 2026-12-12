@@ -22,4 +22,9 @@ baley-manuscripts:   # P153, 02-sources row 334
   # LICENSE.md: CC BY 4.0 project-authored data (images under separate
   # permissions, never taken; verified 2026-11-02) → attribution. Zenodo
   # versions are immutable; a new version is a new record → manual.
+  # Lunyu re-pinned 2026-12-12 to v1.0.1 (record 24233751, 2026-11-14): a new
+  # Jeongbaekdong photograph and image geometry only — the dataset/ text
+  # members are byte-identical to v1.0.0's, so the re-sync changes no
+  # passage (dry parse: 19 docs / 4,626 passages, 0 changed); only the
+  # three Lunyu documents' DOI metadata moves.
   sync_policy: manual

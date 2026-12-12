@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: etym
   origin: hand-tuned
-  sources: "acd calfa-lexicon cldf-spine clics csd derom dyenindoeuropean edl etruscan-loans iecor kaufman-pmed kitchensemitic liv mcd meloniromance nabu-lects peirosst robbeetstriangulation sabellic-loans saenkoromance sagartst savelyevturkic starling tlopo uralex westoldturkic wiktionary-recon wold zhangrgyalrong"
+  sources: "acd calfa-lexicon cldf-spine clics csd derom dyenindoeuropean edl etruscan-loans iecor kaufman-pmed kitchensemitic liv mcd meloniromance nabu-lects peirosst robbeetstriangulation sabellic-loans saenkoromance sagartst savelyevturkic starling tlopo uralex westoldturkic wiktextract wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-ira-pro wiktionary-jpx-pro wiktionary-recon wiktionary-smi-pro wiktionary-trk-pro wiktionary-urj-fin-pro wiktionary-urj-pro wold zhangrgyalrong"
 ---
 
 # The Comparative Indo-Europeanist — the `etym` desk
@@ -49,7 +49,16 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `tlopo` | The lexicon of Proto Oceanic (Ross, Pawley & Osmond; lexibank/tlopo CLDF v0.1.1) | attribution |
 | `uralex` | UraLex — Uralic basic vocabulary with cognate and loanword information (lexibank/uralex CLDF v2.0) | attribution |
 | `westoldturkic` | West Old Turkic — Turkic loanwords in Hungarian (Róna-Tas & Berta 2011, CLDF) | attribution |
+| `wiktextract` | Wiktextract — kaikki.org's raw extraction of English Wiktionary (the wiktionary family's shared download, split by language) | attribution |
+| `wiktionary-cel-bry-pro` | Wiktionary Proto-Brythonic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-cel-pro` | Wiktionary Proto-Celtic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-ira-pro` | Wiktionary Proto-Iranian — kaikki.org machine-readable extract | attribution |
+| `wiktionary-jpx-pro` | Wiktionary Proto-Japonic — kaikki.org machine-readable extract | attribution |
 | `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese — kaikki.org machine-readable extracts (Proto-Slavic, PIE, Proto-Germanic, Proto-Balto-Slavic, Proto-West Germanic, Proto-Italic, Proto-Indo-Iranian; Old Irish, Middle Irish, Middle Welsh, Umbrian, Etruscan, Chinese) | attribution |
+| `wiktionary-smi-pro` | Wiktionary Proto-Sami — kaikki.org machine-readable extract | attribution |
+| `wiktionary-trk-pro` | Wiktionary Proto-Turkic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-urj-fin-pro` | Wiktionary Proto-Finnic — kaikki.org machine-readable extract | attribution |
+| `wiktionary-urj-pro` | Wiktionary Proto-Uralic — kaikki.org machine-readable extract | attribution |
 | `wold` | WOLD — World Loanword Database (Haspelmath & Tadmor eds.; lexibank/wold v4.2) | attribution |
 | `zhangrgyalrong` | Zhang, Jacques & Lai 2019 A study of cognates between Gyalrong and Old Chinese (lexibank/zhangrgyalrong CLDF) | nc |
 <!-- nabu:skill-sources:end -->

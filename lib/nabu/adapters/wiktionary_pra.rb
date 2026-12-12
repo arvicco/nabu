@@ -36,6 +36,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Prakrit.jsonl"
+      LANG_CODE = "pra"
       DICTIONARY_SLUG = "wiktionary-pra"
       LANGUAGE = "pra"
       TITLE = "Wiktionary — Prakrit (kaikki.org extract)"

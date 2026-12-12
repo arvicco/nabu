@@ -41,6 +41,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Zhuang.jsonl"
+      LANG_CODE = "za"
       DICTIONARY_SLUG = "wiktionary-za"
       LANGUAGE = "za"
       TITLE = "Wiktionary — Zhuang (kaikki.org extract)"

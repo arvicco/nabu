@@ -33,6 +33,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Tamil.jsonl"
+      LANG_CODE = "ta"
       DICTIONARY_SLUG = "wiktionary-ta"
       LANGUAGE = "tam"
       TITLE = "Wiktionary — Tamil (kaikki.org extract)"

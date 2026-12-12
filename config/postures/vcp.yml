@@ -1,0 +1,13 @@
+sources:
+  vcp:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Vācaspatyam is a Sanskrit–Sanskrit dictionary by its
+        own title"}
+    lect: {posture: identity, note: "san — the whole language as the grammarians and kośas
+        record it, no stage claim; the bare anchor is the honest claim"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        work's own publication span (Calcutta, 1873–1884, 6 vols.) is edition-class, which the
+        inference law excludes"}
+    places: {posture: unplaced, note: "place names ride entry bodies, never a document place"}
+    script: {posture: qualified, note: "IAST romanization (transcoded from Cologne's SLP1 at
+        the adapter boundary); never Devanāgarī"}

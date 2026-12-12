@@ -386,6 +386,16 @@ module Nabu
         { PAGE_CRAWL.name => page_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on
+      # a never-synced tree fetches the API census first (its paced
+      # ranges, defended as #fetch defends them); a held census is left to
+      # the syncs. The census note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        return nil if census(workdir)
+
+        refresh_census!(workdir, progress)
+      end
+
       def page_crawl(workdir, progress: nil)
         Nabu::PacedCrawl::Engine.new(
           spec: PAGE_CRAWL.with(delay: @delay, slice: @slice, timeout_backoff: @timeout_backoff),

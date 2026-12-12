@@ -7,6 +7,20 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-12 (sixteenth cut)** — four registry entries:
+  the Nordic wave (fao Faroese, no:mid, sv:late), the two Norwegian
+  written standards (nb with nb:dano and nb:riks, nn with nn:land;
+  codemap nob, nno, da-no), the first Mayan nodes and Manx (the family
+  myn with its myn:pro stage, emy, myn-chl, kek; gv with codemap
+  glv → gv) and the birchbark pair (the orv/novg Old Novgorodian
+  dialect variety, krl Karelian). The kaufman-pmed varieties map and
+  the birchbark place rule in `config/lect_facet_rules.yml` target
+  them. 356 → 365 anchors, 190 → 196 stages, 48 → 49 varieties,
+  271 → 276 codemap rows. Copied verbatim from canonical/nabu-lects
+  (commit `d8ce80e3084e`, `main`). `lects.yml` 357,656 B, sha256
+  `b970688f92712a1bcff491211f2e257dc951ef060da2d96536ba959f3047012c`;
+  `codemap.yml` 16,849 B, sha256
+  `84693735f3ff4f4677c81ecf0e28f173d99e0a94b1aae344f9a2fb03e0688be6`.
 - **Retrieved 2026-11-30 (fifteenth cut)** — the Coptic dialect
   package: four dialect varieties under cop — fay (Fayyumic), akh
   (Akhmimic), lyc (Lycopolitan), oxy (Mesokemic) — with their codemap

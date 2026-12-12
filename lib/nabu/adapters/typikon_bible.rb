@@ -5,7 +5,8 @@ require "json"
 module Nabu
   module Adapters
     # typikon-bible — the Bible layer of the "Уставные чтения" (Typikon
-    # Readings) corpus dump of typikon.info (dump 2026-09-21, Zenodo
+    # Readings) corpus dump of typikon.info (dump 2026-10-31; the corpus DOI
+    # 10.5281/zenodo.22883964, the 2026-09-21 dump mirrored as Zenodo
     # 10.5281/zenodo.22883965): verse texts of Bible editions aligned to
     # the Church Slavonic (Elizabethan) versification, with a 342,568-row
     # numbering concordance across eleven editions. The family is
@@ -131,8 +132,20 @@ module Nabu
     # `records` reconcile exactly (36,312 · 36,961 · 32,425). Expected
     # sync: 229 documents / 105,698 passages (79/36,312 + 77/36,961 +
     # 73/32,425), 0 errored.
+    #
+    # == Re-pin to the 2026-10-31 dump (2026-12-12)
+    #
+    # The three admitted verse files carry the same sha256 in both dumps'
+    # manifests (and on the wire); bible-editions and bible-books changed
+    # (a mapping note of the Chuvash edition; updatedAt stamps on 77 book
+    # records of other editions), the bible layer's licence and rationale
+    # did not. Dry parse against the held catalog: 229 documents /
+    # 105,698 passages, none changed, no document title or metadata
+    # changed. The new dump adds the chants layer and others; this source
+    # reads the bible layer only. The bare host now 301s to
+    # www.typikon.info, the manifest's own versionUrl, which DUMP_URL names.
     class TypikonBible < Nabu::Adapter
-      DUMP_URL = "https://typikon.info/dump/2026-09-21/"
+      DUMP_URL = "https://www.typikon.info/dump/2026-10-31/"
 
       # subdir => [url, landed filename] — fetch and probe read the same rows.
       FILES = {
@@ -181,7 +194,7 @@ module Nabu
       MANIFEST = Nabu::SourceManifest.new(
         id: "typikon-bible",
         name: "typikon.info Bible layer — the 1688 Bucharest Bible, the Elizabeth Bible in Church Cyrillic " \
-              "and the Old Georgian Bible (dump 2026-09-21)",
+              "and the Old Georgian Bible (dump 2026-10-31)",
         license: "CC BY 4.0 (manifest.json bible layer license CC-BY-4.0; rationale verbatim: \"Румынскую " \
                  "кириллицу 1688 и китайский Новый Завет 1910 набирали мы — они под лицензией слоя\"; " \
                  "citation \"Корпус «Уставные чтения» (typikon.info), CC BY 4.0\", DOI 10.5281/zenodo.22883964); " \

@@ -33,6 +33,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-ClassicalSyriac.jsonl"
+      LANG_CODE = "syc"
       DICTIONARY_SLUG = "wiktionary-syc"
       LANGUAGE = "syc"
       TITLE = "Wiktionary — Classical Syriac (kaikki.org extract)"

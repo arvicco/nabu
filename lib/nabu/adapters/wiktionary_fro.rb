@@ -33,6 +33,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-OldFrench.jsonl"
+      LANG_CODE = "fro"
       DICTIONARY_SLUG = "wiktionary-fro"
       LANGUAGE = "fro"
       TITLE = "Wiktionary — Old French (kaikki.org extract)"

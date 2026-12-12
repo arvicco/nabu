@@ -1,0 +1,9 @@
+sources:
+  wiktionary-orv:
+    kind: {posture: unclassified}
+    lect: {posture: identity, note: "orv, the registry anchor; entries carry no per-entry date, so no stage (early/mid/ruth) is claimed"}
+    dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
+        attestation dates as fields; quotation years, where present, ride entry bodies"}
+    places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name
+        entries ride as entries"}
+    script: {posture: implied, note: "Cyrillic, with the early letters (ѣ, ъ, ь, ѫ) as Wiktionary spells them"}

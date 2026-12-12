@@ -55,6 +55,17 @@ module Nabu
     # the reason on the card. A crawl under an approval is held to the
     # approval's hours by its Guard, asked with every stop check.
     #
+    # THE CRAWL LIST: a source whose list of ids (a book index, an API
+    # census) is fetched by its sync holds none before its first sync. Its
+    # adapter declares the optional hook ensure_crawl_census!
+    # (PacedCrawl.seeds_census?), and the runner calls it under the
+    # FetchLock before the first lane starts (a SEED line says what it
+    # fetched; it fetches nothing when the list is held). A run whose every
+    # lane then has an EMPTY census ends saying no list is held — never
+    # "cone end", and no zero slice is ledgered as the cone's end; a start
+    # of a source with no list and no hook is refused before anything is
+    # spawned (LongRuns::Control#start_crawl).
+    #
     # The loop READS its state; nothing in it is loop-controlled. All of it
     # lives in local/trickle/ (inside the gitignored instance folder,
     # created on demand):
@@ -159,7 +170,9 @@ module Nabu
         config = Nabu::Config.load
         entry = Nabu::SourceRegistry.load(config.sources_path)[slug] or raise Refused, "unknown source: #{slug}"
         progress = ->(line) { $stdout.print("  #{line}") }
-        engines = entry.build_adapter.paced_crawls(File.join(config.canonical_dir, slug), progress: progress)
+        adapter = entry.build_adapter
+        workdir = File.join(config.canonical_dir, slug)
+        engines = adapter.paced_crawls(workdir, progress: progress)
         paths = Paths.for(local_dir: config.local_dir, slug: slug)
         cards = RunCards.new(dir: RunCards.dir(config.local_dir))
         # The card's one warning line goes to stderr — appended to the log.
@@ -170,7 +183,7 @@ module Nabu
                             loader: lambda { |card_id:, unloaded:|
                               follow_up_load(config, cards, entry, approval_id, card_id, unloaded, signals: [])
                             },
-                            pricer: load_pricer(config, slug))
+                            pricer: load_pricer(config, slug), seed: PacedCrawl.census_seed(adapter, workdir, progress))
         %w[TERM INT].each { |signal| trap(signal) { runner.request_stop! } }
         summary = FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) { runner.run! }
         follow_up(config, cards, entry, approval_id, summary)
@@ -279,11 +292,16 @@ module Nabu
         # SCALED price (LongRuns::Price, from LongRuns.load_price) read
         # before a periodic load starts (periodic_refusal; nil = unpriced
         # loads run as before).
+        # +seed+: the adapter's crawl-list hook (ensure_crawl_census!,
+        # bound to the workdir) → a note when it fetched, nil when the list
+        # was held; raises a Nabu::Error when it cannot fetch (nil = the
+        # adapter declares none).
         def initialize(slug:, engines:, paths:, pid: Process.pid, now: NOW, clock: MONOTONIC, sleeper: SLEEP,
                        card: nil, approval_id: nil, guard_factory: nil, positions: nil, loads: nil, loader: nil,
-                       pricer: nil)
+                       pricer: nil, seed: nil)
           Trickle.check_lanes!(slug, engines)
           @slug = slug
+          @seed = seed
           @paths = paths
           @positions = positions
           @loads = loads
@@ -383,14 +401,32 @@ module Nabu
 
         def line(text) = @log.puts("#{@now.call.utc.iso8601} #{text}")
 
-        # The stop reason: every lane in turn, slices back to back.
+        # The stop reason: the crawl list made sure of, then every lane in
+        # turn, slices back to back.
         def drive
+          reason = ensure_list
+          return reason if reason
+
           @engines.each do |lane, engine|
             start_lane(lane, engine)
             reason = drive_lane(lane, engine)
             return reason if reason
           end
           "cone end — every lane exhausted"
+        end
+
+        # nil when there is a list to crawl; the stop reason otherwise.
+        def ensure_list
+          begin
+            note = @seed&.call
+          rescue Nabu::Error => e
+            return "no crawl list: fetching it failed — #{e.message}"
+          end
+          line("SEED #{@slug}: #{note}") if note
+          return nil unless @engines.values.all?(&:universe_empty?)
+
+          "no crawl list held — every lane's census is empty, nothing to crawl " \
+            "(#{@seed ? 'the fetched list names no id' : 'its sync fetches the list'})"
         end
 
         def start_lane(lane, engine)

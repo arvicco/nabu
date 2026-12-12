@@ -1,0 +1,18 @@
+wiktionary-tpw:   # 02-sources row 541
+  adapter: Nabu::Adapters::WiktionaryTpw
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [americas]
+  wired: true    # first sync verified 2026-12-12: the tpw split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 1,563 entries /
+                 # 2,448 reflex rows (364 etymon + 2,084 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Old Tupi entries (lang_code tpw; "1,311 distinct
+  # words", 1,563 records in the 2026-10-30 extraction): the library's first
+  # Old Tupi (Tupinambá) dictionary: lemmas with Proto-Tupi-Guarani and
+  # Proto-Tupian etymons and descendant trees into Nheengatu and Brazilian
+  # Portuguese. Language tpw. Beside it: no Tupian dictionary is held (the
+  # TuDeT treebank is). The WiktionaryKaikki mold on the wiktextract route
+  # (the split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

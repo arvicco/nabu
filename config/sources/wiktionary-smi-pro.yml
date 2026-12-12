@@ -1,0 +1,18 @@
+wiktionary-smi-pro:   # 02-sources row 532
+  adapter: Nabu::Adapters::WiktionarySmiPro
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: true    # first sync verified 2026-12-12: the smi-pro split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 1,839 entries /
+                 # 12,830 reflex rows (978 etymon + 11,852 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Proto-Sami entries (lang_code smi-pro; "1,830
+  # distinct words", 1,839 records in the 2026-10-30 extraction): the
+  # library's first Proto-Samic reconstruction shelf: reconstructed headwords
+  # with Proto-Uralic, Proto-Finnic and Germanic loan etymons and descendant
+  # trees into the nine Sámi languages. Language smi-pro. Beside it: no
+  # Proto-Samic lexicon is held. The WiktionaryKaikki mold on the wiktextract
+  # route (the split of the shared dump, no request of its own); CC BY-SA +
+  # GFDL → attribution.
+  sync_policy: manual

@@ -32,6 +32,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-MiddleFrench.jsonl"
+      LANG_CODE = "frm"
       DICTIONARY_SLUG = "wiktionary-frm"
       LANGUAGE = "frm"
       TITLE = "Wiktionary — Middle French (kaikki.org extract)"

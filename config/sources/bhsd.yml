@@ -1,0 +1,21 @@
+bhsd:   # 02-sources row 504
+  adapter: Nabu::Adapters::Bhsd
+  adopted: "2026-12-12"
+  # indic + buddhist: the dictionary of the Buddhist Sanskrit literature
+  # (Mahāvastu, Lalitavistara, Divyāvadāna, Saddharmapuṇḍarīka …) beside
+  # MW on the Sanskrit desk, and the Buddhist desk's first Sanskrit lexicon.
+  axes: [indic, buddhist]
+  wired: true    # first sync verified 2026-12-12
+                 # EXPECT 1 dictionary doc → 17,839 san entries, 0 errored,
+                 # 48,419 citation rows (none resolved: no held edition carries
+                 # the cited page.line numbering); eyeball `nabu define dharma`.
+  # Edgerton, Buddhist Hybrid Sanskrit Grammar and Dictionary, vol. II:
+  # Dictionary (Yale University Press, 1953) — Cologne CDSL code BHS, zip
+  # bhsxml.zip (2.6 MB). Licence (bhsheader.xml): "Copyright © 2014 The
+  # Sanskrit Library and Thomas Malten … All rights reserved other than
+  # those granted under the Creative Commons Attribution Non-Commercial
+  # Share Alike license" — CC BY-NC-SA 3.0, class nc (the mw class); the
+  # 1953 work itself is in copyright, the CDSL grant is the operative
+  # licence. Sanskrit headwords (IAST, from SLP1), English glosses. Family
+  # cdsl-xml.
+  sync_policy: manual

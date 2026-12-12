@@ -384,12 +384,12 @@ class ReconstructTransferCommandTest < Minitest::Test
     receive_whole
     FileUtils.rm(File.join(tree(@box_b), "a.xml"))
     File.write(File.join(tree(@box_b), ".a.xml.mqZLKK9c3a"), "<a")
-    File.write(File.join(@box_b, "db", ".vectors.sqlite3.Xy12Ab"), "vec")
+    File.write(File.join(@box_b, "local", ".vectors.sqlite3.Xy12Ab"), "vec")
 
     out, err, status = receive_whole
     assert_nil status, err
     refute_path_exists File.join(tree(@box_b), ".a.xml.mqZLKK9c3a")
-    refute_path_exists File.join(@box_b, "db", ".vectors.sqlite3.Xy12Ab")
+    refute_path_exists File.join(@box_b, "local", ".vectors.sqlite3.Xy12Ab")
     assert_includes out, "removed 2 leftover temp file(s) of an interrupted copy"
     assert_path_exists File.join(tree(@box_b), "a.xml")
   end
@@ -582,7 +582,7 @@ class ReconstructTransferCommandTest < Minitest::Test
   # --- the whole library, received in one command ----------------------------
 
   # Box A as a whole library: the crawl tree with an attic inside it, the
-  # instance (with the grant), the vectors, the working notes.
+  # instance (with the grant and the vectors inside it), the working notes.
   def whole_library_on_box_a
     crawl_on_box_a
     grant_rail_on_box_a
@@ -619,9 +619,11 @@ class ReconstructTransferCommandTest < Minitest::Test
 
     out, err, status = receive_whole
     assert_nil status, err
-    %w[canonical/rail local db/vectors.sqlite3 .docs].each do |rel|
+    %w[canonical/rail local .docs].each do |rel|
       assert_equal Manifest.digest(File.join(@drive, rel)), Manifest.digest(File.join(@box_b, rel)), rel
     end
+    assert_equal "vectors", File.read(File.join(@box_b, "local", "vectors.sqlite3")), "the vectors ride in local/"
+    refute_includes record["trees"].map { |t| t["path"] }, "db/vectors.sqlite3", "no separate vectors entry"
     assert_equal "<gone/>", File.read(File.join(tree(@box_b), ".attic", "gone.xml")), "the attic is copied"
     assert_path_exists File.join(@box_b, "reconstruction-manifest.yml"), "the record lands beside db/"
     assert granted_on?(@box_b), "the grant came with local/"
@@ -636,6 +638,57 @@ class ReconstructTransferCommandTest < Minitest::Test
     assert_match(%r{^  bin/nabu reconstruct verify --against reconstruction-manifest.yml --strict$}, out)
     assert_match(/^  receive: \d+ path\(s\), .* in /, err, "the copy shows its live line")
     refute_path_exists File.join(@box_b, "db", "catalog.sqlite3"), "nothing was run"
+  end
+
+  # An export written before the vectors moved into local/: they travel as
+  # their own tree at db/vectors.sqlite3 (kind "vectors"), and local/ does
+  # not hold them. Rewrites the drive and its record into that shape.
+  def make_the_export_an_old_generation_one
+    FileUtils.mkdir_p(File.join(@drive, "db"))
+    File.rename(File.join(@drive, "local", "vectors.sqlite3"), File.join(@drive, "db", "vectors.sqlite3"))
+    old = record
+    trees = old["trees"].map do |tree|
+      tree["path"] == "local" ? tree.merge(Manifest.digest(File.join(@drive, "local"))) : tree
+    end
+    vectors = { "path" => "db/vectors.sqlite3", "kind" => "vectors" }
+    trees.insert(1, vectors.merge(Manifest.digest(File.join(@drive, "db", "vectors.sqlite3"))))
+    Manifest.write(old.merge("trees" => trees), File.join(@drive, Nabu::Ops::Reconstruction::Transfer::MANIFEST_FILE))
+  end
+
+  def test_an_old_generation_whole_export_lands_the_vectors_at_their_local_home
+    whole_library_on_box_a
+    export_whole
+    make_the_export_an_old_generation_one
+
+    out, err, status = receive_whole
+    assert_nil status, err
+    assert_equal "vectors", File.read(File.join(@box_b, "local", "vectors.sqlite3"))
+    refute_path_exists File.join(@box_b, "db", "vectors.sqlite3"), "never at the old place"
+    after = out[out.index("3. this checkout")..]
+    assert_match(%r{^  ok +db/vectors\.sqlite3$}, after, "found at its home after the copy")
+    assert_match(%r{^  db/vectors\.sqlite3 -> local/vectors\.sqlite3  — }, out, "the plan names where it lands")
+
+    again, err, status = receive_whole
+    assert_nil status, err
+    assert_match(/copied 0 file\(s\) — already here, nothing to copy/, again, "a re-run copies nothing twice")
+
+    checked, err, status = on_box(@box_a) { run_cli(["reconstruct", "check", @drive, "--root", @box_b]) }
+    assert_nil status, err
+    refute_match(/ABSENT|MISMATCH/, checked)
+  end
+
+  # A scoped receive never takes the instance — an old record's vectors
+  # tree included.
+  def test_an_old_generation_scoped_receive_leaves_the_vectors_behind
+    crawl_on_box_a
+    File.write(@config.vectors_path, "vectors")
+    export_whole
+    make_the_export_an_old_generation_one
+
+    _out, err, status = receive
+    assert_nil status, err
+    refute_path_exists File.join(@box_b, "local", "vectors.sqlite3")
+    refute_path_exists File.join(@box_b, "db", "vectors.sqlite3")
   end
 
   # Interrupted mid-copy (a file of the copy missing here, nothing else
@@ -727,7 +780,7 @@ class ReconstructTransferCommandTest < Minitest::Test
 
     assert_nil status, err
     assert_equal [tree(@box_a)], sized, "only the scope's path is measured"
-    assert_match(/scope: rail — 1 of 4 paths/, out)
+    assert_match(/scope: rail — 1 of 3 paths/, out)
   ensure
     Nabu::Shell.define_singleton_method(:run, original)
   end

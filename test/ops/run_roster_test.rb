@@ -6,6 +6,7 @@ require "stringio"
 require "json"
 require "open3"
 require "yaml"
+require "logger"
 require "nabu/ops/run_roster"
 
 # The roster of every known paced long run (Nabu::Ops::RunRoster): one row
@@ -115,11 +116,12 @@ class RunRosterTest < Minitest::Test
     File.write(File.join(dir, "#{slug}.pid"), "#{pid}\n") if pid
   end
 
-  def last_slice(slug, lane, at:, classification: "yield", held: [10, 12], remaining: [8, 6])
+  def last_slice(slug, lane, at:, classification: "yield", held: [10, 12], remaining: [8, 6], census: nil)
     dir = File.join(@canonical, slug)
     FileUtils.mkdir_p(dir)
     slice = { "at" => at, "classification" => classification, "held" => { "before" => held[0], "after" => held[1] },
               "remaining" => { "before" => remaining[0], "after" => remaining[1] } }
+    slice["census"] = census if census
     File.write(File.join(dir, ".#{lane}.json"), JSON.generate("denied" => [], "last_slice" => slice))
   end
 
@@ -238,6 +240,20 @@ class RunRosterTest < Minitest::Test
     assert_equal "complete", complete.state
     assert_nil complete.start_command
     assert_match(/cone exhausted/, complete.no_start)
+  end
+
+  # A slice over an EMPTY census (a never-synced source whose list was
+  # never fetched: nothing held, nothing to select) is no cone end: the
+  # source is not complete and a start applies (the start seeds the list).
+  def test_a_slice_over_an_empty_census_never_reads_complete
+    trickle("complete", log: "2026-12-12T03:12:41Z SUMMARY complete: 1 slice(s), +0 held, held 0, remaining 0, " \
+                             "5.0s — cone end — every lane exhausted\n")
+    last_slice("complete", "complete", at: "2026-12-12T03:12:41Z", classification: "cone_exhausted",
+                                       held: [0, 0], remaining: [0, 0], census: 0)
+    row = row(registry(["complete", CompleteAdapter]), "complete")
+    refute_equal "complete", row.state, "nothing held and no census is no finished crawl"
+    assert_equal "bin/nabu runs start crawl complete", row.start_command
+    assert_nil row.no_start
   end
 
   def test_a_declared_suspension_reads_suspended_with_its_reason_and_no_start
@@ -359,6 +375,41 @@ class RunRosterTest < Minitest::Test
 
     assert_equal "pending", reader.call("stopped")
     assert_nil reader.call("other"), "a source with no live rows and no marker is current"
+  end
+
+  # The roster probes every paced source on each render: its behind probe
+  # must never count (or join-walk) the source's passages — the count over
+  # a multi-million-row source took seconds per source (live: 52 s a roster).
+  def test_the_index_reader_never_counts_the_sources_passages
+    fulltext_path = File.join(@root, "fulltext.sqlite3")
+    catalog_path = File.join(@root, "catalog.sqlite3")
+    catalog = Nabu::Store.connect(catalog_path)
+    Nabu::Store.migrate!(catalog)
+    source = catalog[:sources].insert(slug: "stopped", name: "S", adapter_class: "X", license_class: "open")
+    document = catalog[:documents].insert(source_id: source, urn: "urn:d", content_sha256: "x")
+    fulltext = Nabu::Store.connect_fulltext(fulltext_path)
+    Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext)
+    fulltext.disconnect
+    catalog[:passages].insert(document_id: document, urn: "urn:d:1", sequence: 0, text: "a", text_normalized: "a",
+                              content_sha_raw: "x")
+    catalog.disconnect
+
+    log = StringIO.new
+    connect = Nabu::Store.method(:connect)
+    # A hand-rolled stub: minitest 6 ships no minitest/mock.
+    begin
+      Nabu::Store.singleton_class.define_method(:connect) do |*args, **opts|
+        connect.call(*args, **opts).tap { |db| db.loggers << Logger.new(log) }
+      end
+      state = R.index_reader(fulltext_path: fulltext_path, catalog_path: catalog_path).call("stopped")
+    ensure
+      Nabu::Store.singleton_class.define_method(:connect, connect)
+    end
+
+    assert_equal "behind", state, "the loaded row was never indexed"
+    assert_match(/passages/, log.string, "the probe read the catalog")
+    refute_match(/count\(/i, log.string)
+    refute_match(/JOIN/i, log.string)
   end
 
   # A complete crawl owes its load all the same; a running one loads

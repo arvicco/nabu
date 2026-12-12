@@ -15,3 +15,7 @@ files:
     url: https://raw.githubusercontent.com/CIRCSE/LiLa_Lemma-Bank/HEAD/rdf/lemmaBank.ttl
     whole: false
     trim: prefix header + 8 real subject blocks, byte-verbatim (84 MB -> ~2 KB)
+  - path: rdf-2026-10-19/lemmaBank.ttl
+    url: https://raw.githubusercontent.com/CIRCSE/LiLa_Lemma-Bank/3f18a54f/rdf/lemmaBank.ttl
+    whole: false
+    trim: prefix header + dataset block + 4 subject blocks + 1 one-line triple, byte-verbatim (73 MB -> ~2.6 KB)

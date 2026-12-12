@@ -32,6 +32,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Breton.jsonl"
+      LANG_CODE = "br"
       DICTIONARY_SLUG = "wiktionary-br"
       LANGUAGE = "bre"
       TITLE = "Wiktionary — Breton (kaikki.org extract)"

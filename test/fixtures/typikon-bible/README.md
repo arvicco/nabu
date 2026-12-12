@@ -2,7 +2,8 @@
 
 Real lines of the "Выгрузка корпуса «Уставные чтения»" dump, version
 2026-09-21 ([typikon.info/dump/2026-09-21/](https://typikon.info/dump/2026-09-21/),
-Zenodo 10.5281/zenodo.22883965, DOI of the corpus 10.5281/zenodo.22883964).
+Zenodo 10.5281/zenodo.22883965, DOI of the corpus 10.5281/zenodo.22883964),
+refreshed to version 2026-10-31 on 2026-12-12 (see below).
 
 - **Retrieved:** 2026-11-02, by plain GETs of
   `https://typikon.info/dump/2026-09-21/<path>` (paths in manifest.yml).
@@ -21,6 +22,20 @@ Zenodo 10.5281/zenodo.22883965, DOI of the corpus 10.5281/zenodo.22883964).
   two testaments carry different witness dates). The cs-eliz and
   ka-mcxeta slices were cut 2026-11-03 from the dump files fetched that
   day (sha256 equal to manifest.json's: 6c269a1e… and e4c1cd6d…).
+
+## The 2026-10-31 refresh (2026-12-12)
+
+Retrieved from `https://www.typikon.info/dump/2026-10-31/` (the bare host
+301s there). `manifest/manifest.json` is the 2026-10-31 manifest, WHOLE and
+byte-verbatim (six layers now: chants, chant-witnesses, corpus, fathers,
+bible, temples). `bible-editions` (all 11 lines) and `bible-books` (the same
+8 records) were re-cut from the 2026-10-31 files by the recipe above; the 8
+book records are byte-identical to the 2026-09-21 ones, and one editions
+line changed (cv-ipb-cu's mapping note — an edition outside the ruled set).
+Every verse file this fixture slices — ro-1688, cs-eliz, ka-mcxeta, ro-1914
+— and the concordance carry the same sha256 in both manifests, so those
+slices stand as cut. The downloaded editions and books files matched the
+manifest's sha256 (8f730b26… and 9406906f…).
 
 ## Upstream delivery grains
 

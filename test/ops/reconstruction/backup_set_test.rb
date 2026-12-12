@@ -28,7 +28,7 @@ class ReconstructionBackupSetTest < Minitest::Test
     @tmp = Dir.mktmpdir("nabu-backupset")
     @canonical = File.join(@tmp, "canonical")
     @local = File.join(@tmp, "local")
-    @vectors = File.join(@tmp, "vectors.sqlite3")
+    @vectors = File.join(@local, "vectors.sqlite3")
     FileUtils.mkdir_p(@local)
     File.write(@vectors, "v")
     %w[alpha huge rail gamma byhand slowhand].each { |slug| FileUtils.mkdir_p(File.join(@canonical, slug)) }
@@ -68,11 +68,11 @@ class ReconstructionBackupSetTest < Minitest::Test
 
   def paths(result) = result.entries.map(&:path)
 
-  def test_the_set_holds_instance_vectors_rail_huge_and_foreign_attics
+  def test_the_set_holds_the_instance_rail_huge_and_foreign_attics
     result = build
 
     assert_includes paths(result), @local
-    assert_includes paths(result), @vectors
+    refute_includes paths(result), @vectors, "the vectors ride inside local/, no entry of their own"
     assert_includes paths(result), File.join(@canonical, "rail")
     assert_includes paths(result), File.join(@canonical, "huge")
     assert_includes paths(result), File.join(@canonical, "gamma", ".attic")
@@ -236,7 +236,7 @@ class ReconstructionBackupSetTest < Minitest::Test
     assert_match(/^ +#{size}  2 manual-drop trees$/, text)
     assert_match(/^ +#{size}  paced-crawl trees$/, text)
     refute_includes text, @canonical, "no path is listed"
-    assert_match(/^backup set: 8 paths/, text)
+    assert_match(/^backup set: 7 paths/, text)
   end
 
   def test_each_tree_is_sized_once_and_announced_before_its_du
@@ -244,7 +244,7 @@ class ReconstructionBackupSetTest < Minitest::Test
     build(whole: true, sizes: true, on_size: ->(path) { announced << path })
 
     assert_equal announced.uniq, announced, "no tree is sized twice"
-    assert_equal 8, announced.size
+    assert_equal 7, announced.size
   end
 
   # The copy reports its bytes as they land: each file rsync copies, and
@@ -291,7 +291,7 @@ class ReconstructionBackupSetTest < Minitest::Test
     assert_includes seen, "local"
     assert_equal "rows", File.read(File.join(dest, "local", "ledger.txt"))
     assert_equal "<p/>", File.read(File.join(dest, "canonical", "rail", "page.xml"))
-    assert_path_exists File.join(dest, "vectors.sqlite3")
+    assert_path_exists File.join(dest, "local", "vectors.sqlite3"), "the vectors ride inside local/"
     assert_path_exists File.join(dest, "canonical", "gamma", ".attic")
 
     File.write(File.join(@local, "ledger.txt"), "rows2")
@@ -344,22 +344,35 @@ class ReconstructionBackupSetTest < Minitest::Test
     kinds = build.entries.to_h { |e| [e.path.delete_prefix("#{@tmp}/"), [e.kind, e.slug]] }
 
     assert_equal ["instance", nil], kinds["local"]
-    assert_equal ["vectors", nil], kinds["vectors.sqlite3"]
     assert_equal %w[crawls rail], kinds["canonical/rail"]
     assert_equal %w[manual byhand], kinds["canonical/byhand"]
     assert_equal %w[huge huge], kinds["canonical/huge"]
     assert_equal %w[attics gamma], kinds["canonical/gamma/.attic"]
+    refute(kinds.keys.any? { |path| path.end_with?("vectors.sqlite3") }, "the vectors ride inside local/")
+  end
+
+  # A box whose vectors could not yet move home (a process held the old
+  # db/ file) still carries them: an instance path of their own.
+  def test_vectors_still_at_their_old_place_ride_as_an_instance_path
+    FileUtils.rm(@vectors)
+    legacy = File.join(@tmp, "db", "vectors.sqlite3")
+    FileUtils.mkdir_p(File.dirname(legacy))
+    File.write(legacy, "v")
+    kinds = build(vectors_path: legacy).entries.to_h { |e| [e.path.delete_prefix("#{@tmp}/"), e.kind] }
+
+    assert_equal "instance", kinds["db/vectors.sqlite3"]
+    assert_equal "instance", kinds["local"]
   end
 
   def test_a_scope_takes_its_part_and_names_what_it_cannot_carry
-    result = build.within(scope("rail,gamma,alpha,vectors"))
+    result = build.within(scope("rail,gamma,alpha,instance"))
 
-    assert_equal %w[canonical/gamma/.attic canonical/rail vectors.sqlite3],
+    assert_equal %w[canonical/gamma/.attic canonical/rail local],
                  result.entries.map { |e| e.path.delete_prefix("#{@tmp}/") }.sort
     assert_equal build.entries.size, result.all_entries.size, "the whole set stays beside the part"
     assert_equal ["alpha"], result.uncarried, "alpha re-syncs: nothing of it is in the set"
     text = BackupSet.render(result)
-    assert_match(/scope: rail,gamma,alpha,vectors — 3 of \d+ paths/, text)
+    assert_match(/scope: rail,gamma,alpha,instance — 3 of \d+ paths/, text)
     assert_match(/not in the set \(re-synced from upstream on the receiver\): alpha/, text)
   end
 
@@ -370,7 +383,6 @@ class ReconstructionBackupSetTest < Minitest::Test
 
     assert_path_exists File.join(dest, "canonical", "rail", "page.xml")
     refute_path_exists File.join(dest, "local")
-    refute_path_exists File.join(dest, "vectors.sqlite3")
   end
 
   # A scoped card sizes only what its scope takes: the rest of the set is

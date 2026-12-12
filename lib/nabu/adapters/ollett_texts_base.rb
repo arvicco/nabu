@@ -35,6 +35,9 @@ module Nabu
     # template comment "add whatever license you like") — no grant, no
     # ingest. The parser re-verifies every admitted file's grant (the
     # license gate), so a file that slips the peek still quarantines.
+    # A subclass declaring README_GRANT (the repository's own "unless
+    # specified otherwise" grant) drops rule (2): its grantless files take
+    # that grant at parse, their own availability words kept verbatim.
     #
     # == Fetch
     #
@@ -54,6 +57,10 @@ module Nabu
 
       EXCLUDED = {}.freeze
       LANGUAGE_REPAIRS = {}.freeze
+      # The repository's own default grant ({ label:, url:, statement: }) for
+      # files that specify no recognized grant of their own, or nil (no
+      # fallback: such a file is excluded at discovery or quarantines).
+      README_GRANT = nil
 
       # The availability element of a raw TEI file and whether it says
       # anything once comments are stripped.
@@ -97,7 +104,8 @@ module Nabu
           document_ref.path,
           urn: document_ref.id, default_language: self.class::DEFAULT_LANGUAGE,
           language_overrides: self.class::LANGUAGE_REPAIRS,
-          refine: ->(metadata) { refine_metadata(metadata) }
+          refine: ->(metadata) { refine_metadata(metadata) },
+          fallback_grant: self.class::README_GRANT
         )
       end
 
@@ -138,7 +146,7 @@ module Nabu
       def exclusion(workdir, path)
         declared = self.class::EXCLUDED[relative(workdir, path)]
         return declared if declared
-        return nil if grant_text?(path)
+        return nil if self.class::README_GRANT || grant_text?(path)
 
         "no license in the file (<availability> holds only the upstream template comment) — not ingested"
       end

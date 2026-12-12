@@ -300,10 +300,8 @@ module Nabu
            "and re-sync everything else from upstream with the commands of section 3. The set — computed " \
            "from the instance's own records by `bin/nabu reconstruct backupset`, with sizes, reasons and " \
            "the re-sync remainder — holds:", "",
-           "- `local/` whole — the instance: rulings, grants, the shelves, the ledger and the mined layers " \
-           "(nothing upstream serves them);",
-           "- `db/vectors.sqlite3` — the time-heavy semantic-vector enrichment (the cost law's documented " \
-           "exception living in `db/`);",
+           "- `local/` whole — the instance: rulings, grants, the shelves, the ledger, the mined layers and " \
+           "the semantic vectors (nothing upstream serves them, or they are time-heavy to regenerate);",
            "- the paced-crawl trees — every source whose adapter declares a crawl schedule, whatever its " \
            "class — months-class to re-crawl politely;",
            "- the manual-drop trees — every source with a manual recipe, whatever its class — human-hours to " \
@@ -324,7 +322,7 @@ module Nabu
            "on the receiver) and closes the open runs of the copy's approvals; a long run resumes there from what " \
            "it already wrote — a crawl from the position its tree and ledger carry.", "",
            "Part of the set travels the same way: `--scope` (source slugs, desks, or the path classes " \
-           "`instance`, `vectors`, `crawls`, `manual`, `huge`, `attics`, `notes`) narrows the card, its sizing " \
+           "`instance`, `crawls`, `manual`, `huge`, `attics`, `notes`) narrows the card, its sizing " \
            "and the copy, and " \
            "the manifest beside the copy stays one full record of the whole set — the part just copied is " \
            "digested, every other path keeps the digest of an earlier copy to the same place. " \
@@ -333,7 +331,7 @@ module Nabu
            "The whole library travels with `bin/nabu reconstruct backupset --whole --export " \
            "/Volumes/Drive/nabu`, the " \
            "whole-library export: every registered tree in `canonical/` (the modules included) whatever its " \
-           "last sync measured, each attic inside its tree, beside the instance, the vectors and the " \
+           "last sync measured, each attic inside its tree, beside the instance (the vectors inside it) and the " \
            "checkout's working notes, `.docs/`, when present; its record also names the size of the " \
            "reference's databases. Nothing is re-fetched on the receiving box. There, in a fresh clone " \
            "(`bundle install` done) and with the drive plugged in, one command, `bin/nabu reconstruct " \

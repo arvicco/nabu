@@ -41,6 +41,16 @@ module Nabu
   # carrying its own label/variants and a lila:isHypolemma pointer to its
   # parent Lemma; both are indexed (the variants live on both).
   #
+  # The dump of 2026-10-19 (CIRCSE commit 3f18a54f) is compact Turtle in a
+  # different hand: "lilaLemma:83005 a lila:Lemma;" with two-space
+  # predicates, the hypolemma prefix spelled lilaIpolemma (lower-case l),
+  # long writtenRep lists wrapped onto continuation lines that open with the
+  # next quoted form, and the word-formation links moved to one-line triples
+  # after the blocks ("lilaLemma:27986 lila:hasSuffix lilaSuffix:6 ."), which
+  # the subject pattern skips. Lemma and hypolemma ids are unchanged between
+  # the two dumps (the eight fixture ids, checked). Census of that dump:
+  # 168,792 lemmas + 95,844 hypolemmas.
+  #
   # == Why a dependency-free line parser, not an RDF gem
   #
   # The dump is machine-emitted D2RQ output: rigidly one triple per line,
@@ -66,7 +76,10 @@ module Nabu
     LILA_LANGUAGE = "lat"
 
     # The four line shapes the seam reads (class note).
-    SUBJECT = /\A(lilaLemma|lilaIpoLemma):(\S+)\s+a\s+lila:(Lemma|Hypolemma)\b/
+    SUBJECT = /\A(lilaLemma|lilaIpoLemma|lilaIpolemma):(\S+)\s+a\s+lila:(Lemma|Hypolemma)\b/
+    # The 2026-10-19 dump wraps a long writtenRep list onto indented
+    # continuation lines that open with the next quoted form.
+    REP_CONTINUATION = /\A"[^"]*"@la/
     LABEL = /\Ardfs:label\s+"([^"]*)"/
     POS = /\Alila:hasPOS\s+lila:(\S+?)\s*[;.]/
     WRITTEN_REP = /"([^"]*)"@la/
@@ -118,7 +131,7 @@ module Nabu
         current[:label] = lm[1]
       elsif (pm = POS.match(stripped))
         current[:pos] = pm[1]
-      elsif stripped.start_with?("ontolex:writtenRep")
+      elsif stripped.start_with?("ontolex:writtenRep") || REP_CONTINUATION.match?(stripped)
         current[:reps].concat(stripped.scan(WRITTEN_REP).flatten)
       end
     end
@@ -128,7 +141,7 @@ module Nabu
       forms = ([current[:label]] + current[:reps]).compact.reject(&:empty?)
       return if forms.empty?
 
-      base = current[:prefix] == "lilaIpoLemma" ? HYPOLEMMA_IRI : LEMMA_IRI
+      base = current[:prefix] == "lilaLemma" ? LEMMA_IRI : HYPOLEMMA_IRI
       record = Record.new(
         lila_id: "#{base}#{current[:id]}",
         form: current[:label] || current[:reps].first,

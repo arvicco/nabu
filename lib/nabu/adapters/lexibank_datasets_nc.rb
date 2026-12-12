@@ -58,8 +58,12 @@ module Nabu
     # is the published spelling (the asterisked Old Chinese, the Gyalrong
     # prefix hyphen); Form rewrites the hyphen as "+" — so :value. The
     # concept's Gloss_in_Source is the Chinese character the Old/Middle
-    # Chinese rows read, carried on the body. Never released (no tag, no
-    # Zenodo record) — git arm.
+    # Chinese rows read, carried on the body. Released 2026-11-25 as v1.0
+    # (Zenodo 24530863, GitHub tag v1.0 = commit b5b8dece) — Zenodo arm,
+    # re-pinned 2026-12-12 from the git arm (commit 51cdc519). The
+    # release's CLDF reads identically: 122 sets / 603 reflex rows, every
+    # entry's content hash unchanged; parameters.csv lists 308 concepts
+    # against 120 before, the extra ones named by no form.
     class Zhangrgyalrong < LexibankCldf
       DATASET = Dataset.new(
         slug: "zhangrgyalrong",
@@ -70,15 +74,18 @@ module Nabu
         language: "sit",
         license: "CC BY-NC 4.0 (README verbatim: \"This dataset is licensed under a " \
                  "https://creativecommons.org/licenses/by-nc/4.0/ license\"; LICENSE (Attribution-" \
-                 "NonCommercial 4.0 International) + cldf-metadata.json dc:license agree; cite Zhang, " \
+                 "NonCommercial 4.0 International) + cldf-metadata.json dc:license agree; Zenodo " \
+                 "10.5281/zenodo.24530863 cc-by-nc-4.0; cite Zhang, " \
                  "Jacques & Lai 2019, A study of cognates between Gyalrong and Old Chinese, Journal of " \
                  "Language Relationship 17(1), 73-92)",
         license_class: "nc",
-        upstream_url: "https://github.com/lexibank/zhangrgyalrong",
-        release: LexibankCldf::GitRepository.new(
-          repo_url: "https://github.com/lexibank/zhangrgyalrong",
-          commit: "51cdc51964a9a3c0d194f01b6d1ab89c56db2613"
+        upstream_url: "https://doi.org/10.5281/zenodo.24530863",
+        release: LexibankCldf::ZenodoRelease.new(
+          tag: "v1.0", record: 24_530_863,
+          url: "https://zenodo.org/api/records/24530863/files/lexibank/zhangrgyalrong-v1.0.zip/content",
+          sha256: "014ab487f5bd52e6cdd93b12f75a98522c0b211443b3022da2b8e6f5c888178d"
         ),
+        rejected_grains: { "raw" => "upstream's pre-CLDF source tables and concept mappings" },
         word_from: :value,
         concept_notes: { "Gloss_in_Source" => "Chinese character" }
       )

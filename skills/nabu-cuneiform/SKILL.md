@@ -35,7 +35,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `pna` | PNA — A Social Network of the Prosopography of the Neo-Assyrian Empire (person authority) | attribution |
 | `rsti` | RSTI — Ras Shamra Tablet Inventory (U. Chicago CORPUS/OCHRE; the inscribed objects of Ugarit and Ras Ibn Hani) | nc |
 | `seal` | SEAL — Sources of Early Akkadian Literature | research_private |
-| `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.3, Zenodo 20328284) | attribution |
+| `tlhdig` | TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727) | attribution |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 | `wiktionary-akk` | Wiktionary Akkadian — kaikki.org machine-readable extract | attribution |
 | `wiktionary-hit` | Wiktionary Hittite — kaikki.org machine-readable extract | attribution |

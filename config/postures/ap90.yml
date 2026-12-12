@@ -1,0 +1,14 @@
+sources:
+  ap90:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Apte's is a Sanskrit–English dictionary by its own title"}
+    lect: {posture: identity, note: "san — Apte's scope is the classical language (its sigla
+        are the kāvya, drama, śāstra and smṛti canon: R., Ms., Ku., Ś., Śi., U.), with Vedic
+        words marked Ved. one by one; a classical-stage override would mis-claim the Ved.
+        entries, so the bare anchor is the honest claim"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        work's own publication year (Poona, Shiralkar, 1890, first edition) is edition-class,
+        which the inference law excludes; the cited texts are cited by siglum without dates"}
+    places: {posture: unplaced, note: "place names ride entry bodies, never a document place"}
+    script: {posture: qualified, note: "IAST romanization (transcoded from Cologne's SLP1 at
+        the adapter boundary); never Devanāgarī"}

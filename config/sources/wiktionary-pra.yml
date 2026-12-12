@@ -1,6 +1,7 @@
 wiktionary-pra:   # 02-sources row 287
   adapter: Nabu::Adapters::WiktionaryPra
   adopted: "2026-10-21"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
   wired: true    # first sync verified 2026-10-21: 2,712 entries, 20,311 reflex rows (the lane census exactly)
                  # eyeball nabu define 𑀫𑀳𑀼 ("honey") and its NIA descendants, then flip.

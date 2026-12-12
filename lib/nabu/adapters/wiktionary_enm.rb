@@ -34,6 +34,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-MiddleEnglish.jsonl"
+      LANG_CODE = "enm"
       DICTIONARY_SLUG = "wiktionary-enm"
       LANGUAGE = "enm"
       TITLE = "Wiktionary — Middle English (kaikki.org extract)"

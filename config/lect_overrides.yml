@@ -84,6 +84,15 @@ sources:
     # The corpus IS the Rigveda — Vedic Sanskrit by definition (the D57-f
     # certain class; the same claim the dcs "rv" facet rule makes per text).
     san: { lect: "san:ved", tier: certain }
+  gra:
+    # Grassmann's Wörterbuch zum Rig-Veda is by title page and scope the
+    # lexicon of ONE text, the Ṛgveda: every headword is a Ṛgvedic word
+    # and every occurrence it lists is a Ṛgveda verse — the registry's
+    # san:ved stage, the node vedaweb resolves to. The shelf stores san
+    # (the house Sanskrit tag, which mw and the other Cologne shelves
+    # carry); this row transcribes the book's own definition onto the
+    # existing node.
+    san: { lect: "san:ved", tier: certain }
   sblgnt:
     # The SBL Greek New Testament — certain.
     grc: { lect: "grc:koi", tier: certain }

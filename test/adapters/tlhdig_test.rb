@@ -5,11 +5,13 @@ require "tmpdir"
 require "fileutils"
 require "digest"
 
-# Nabu::Adapters::Tlhdig (P31-1): the Hittite corpus — TLHdig Beta 0.3 as
-# one frozen Zenodo deposit (record 20328284; 74,449,198 bytes, md5
-# f9acbc8db3111cc7dd88d82f7819a912 verified against the record's own
-# checksum at fixture time, sha256-pinned in the adapter), 23,937
-# per-manuscript AOxml files in 826 CTH folders. Identity is the folder
+# Nabu::Adapters::Tlhdig (P31-1): the Hittite corpus — TLHdig Beta 0.4 as
+# one frozen Zenodo deposit (record 24373727; 78,999,594 bytes, md5
+# a31a1ac9808ac77432466a910ed85969 verified against the record's own
+# checksum at the re-pin, sha256-pinned in the adapter), 24,131
+# per-manuscript AOxml files in 808 CTH folders. The fixture files were
+# cut from Beta 0.3 and are byte-identical in 0.4 (but for the
+# not-well-formed exemplar, which 0.4 no longer ships). Identity is the folder
 # layout (urn:nabu:tlhdig:<cth>:<project>:<manuscript>); the candidate
 # morphology is upstream's own hypothesis layer, so sources.yml registers
 # lemma_tier: silver and only the disambiguated subset mints lemma keys.
@@ -59,7 +61,7 @@ class TlhdigTest < Minitest::Test
     assert_equal "attribution", manifest.license_class
     assert_includes manifest.license,
                     "Thesaurus Linguarum Hethaeorum digitalis, hethiter.net/: " \
-                    "TLHdig – Beta Version 0.3 (2025-11-01)"
+                    "TLHdig – Beta Version 0.4 (Zenodo, 2026-11-19, doi:10.5281/zenodo.24373727)"
     assert_includes manifest.license, "cc-by-4.0"
     assert_equal "aoxml", manifest.parser_family
   end
@@ -279,16 +281,20 @@ class TlhdigTest < Minitest::Test
   # -- fetch (WebMock only, no network) ---------------------------------------
 
   def zip_body
-    @zip_body ||= Dir.mktmpdir do |dir|
-      corpus = File.join(dir, CORPUS_DIR)
+    @zip_body ||= zip_body_for(CORPUS_DIR)
+  end
+
+  def zip_body_for(corpus_dir)
+    Dir.mktmpdir do |dir|
+      corpus = File.join(dir, corpus_dir)
       Dir.glob(File.join(workdir, "CTH *")).each do |folder|
         FileUtils.mkdir_p(File.join(corpus, File.basename(folder)))
         FileUtils.cp_r(Dir.glob(File.join(folder, "*")), File.join(corpus, File.basename(folder)))
       end
-      FileUtils.mkdir_p(File.join(dir, "__MACOSX", CORPUS_DIR))
-      File.write(File.join(dir, "__MACOSX", CORPUS_DIR, "._junk"), "AppleDouble junk")
+      FileUtils.mkdir_p(File.join(dir, "__MACOSX", corpus_dir))
+      File.write(File.join(dir, "__MACOSX", corpus_dir, "._junk"), "AppleDouble junk")
       zip = File.join(dir, "corpus.zip")
-      Dir.chdir(dir) { Nabu::Shell.run("zip", "-q", "-r", zip, CORPUS_DIR, "__MACOSX") }
+      Dir.chdir(dir) { Nabu::Shell.run("zip", "-q", "-r", zip, corpus_dir, "__MACOSX") }
       File.binread(zip)
     end
   end
@@ -309,6 +315,46 @@ class TlhdigTest < Minitest::Test
       assert File.directory?(File.join(work, "__MACOSX")),
              "the artifact lands whole — junk exclusion is a discovery rule, not a fetch mutilation"
       assert_equal ALL_URNS, adapter.discover(work).to_a.map(&:id)
+    end
+  end
+
+  # The Beta 0.3 → 0.4 re-pin renames the corpus directory: every held
+  # path is doomed, so the withdrawal breaker trips unless forced; forced,
+  # the old tree goes to the attic and discover reads the new one alone.
+  def test_a_re_pin_renaming_the_corpus_directory_trips_the_breaker_then_attics_the_old_tree
+    old_body = zip_body_for("TLHbasisONLINE25_1_ZENODO_Beta_03")
+    new_body = zip_body_for("TLHbasisONLINE25_1_ZENODO_Beta_04")
+    Dir.mktmpdir do |work|
+      stub_zenodo(old_body)
+      Nabu::Adapters::Tlhdig.new(pin: Digest::SHA256.hexdigest(old_body)).fetch(work)
+      stub_request(:get, Nabu::Adapters::Tlhdig::ZIP_URL)
+        .to_return(status: 200, body: new_body,
+                   headers: { "Last-Modified" => "Thu, 19 Nov 2026 00:00:00 GMT" })
+      repin = Nabu::Adapters::Tlhdig.new(pin: Digest::SHA256.hexdigest(new_body))
+
+      assert_raises(Nabu::SyncAborted) { repin.fetch(work) }
+      assert(adapter.discover(work).all? { |ref| ref.path.include?("_Beta_03/") },
+             "an aborted re-pin leaves the held tree in place")
+
+      repin.fetch(work, force: true)
+      refs = adapter.discover(work).to_a
+      assert_equal ALL_URNS, refs.map(&:id), "identity is the CTH layout, not the corpus directory"
+      assert(refs.all? { |ref| ref.path.include?("_Beta_04/") })
+      assert_empty Dir.glob(File.join(work, "TLHbasisONLINE25_1_ZENODO_Beta_03", "**", "*.xml")),
+                   "the old files left the live root (their empty folder skeleton stays, passed over)"
+      refute_empty Dir.glob(File.join(work, Nabu::Adapter::ATTIC_DIRNAME, "**", "*.xml")),
+                   "the old tree is atticked, never deleted"
+    end
+  end
+
+  def test_two_corpus_directories_holding_manuscripts_are_ambiguous
+    Dir.mktmpdir do |work|
+      %w[TLHbasisONLINE25_1_ZENODO_Beta_03 TLHbasisONLINE25_1_ZENODO_Beta_04].each do |name|
+        FileUtils.mkdir_p(File.join(work, name))
+        FileUtils.cp_r(File.join(workdir, "CTH 314_XML_TLH"), File.join(work, name))
+      end
+      error = assert_raises(Nabu::ParseError) { adapter.discover(work).to_a }
+      assert_match(/one corpus directory expected/, error.message)
     end
   end
 

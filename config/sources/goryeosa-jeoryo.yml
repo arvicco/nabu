@@ -9,5 +9,10 @@ goryeosa-jeoryo:
   # (DataGoKrFetch), then one ZipFetch into the flat workdir. 36 members
   # kj_000..kj_035 (~22 MB unpacked) + one stray mojibake .jpg the census
   # counts loudly; nikh-xml family.
+  # Licence re-read 2026-12-12: the dataset page's 이용허락범위 now reads
+  # "공공저작물 : 출처표시 (제 1유형)(인공지능 학습용)" — KOGL Type 1,
+  # attribution only (the 2026-08-18 reading was "이용허락범위 제한 없음";
+  # the adapter's manifest string still records that). Class unchanged:
+  # attribution, credit the institute.
   license_watch: https://www.data.go.kr/data/15115521/fileData.do
   sync_policy: manual

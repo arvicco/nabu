@@ -145,8 +145,14 @@ caffeinate -i bin/nabu embed        # the build (first run ~20 h; interrupt and 
 bin/nabu search --similar <urn>     # use it
 ```
 
-The store lives in `db/vectors.sqlite3` beside the catalog. It is
-expensive-derived: rebuilds never drop it, and `nabu embed` alone
-maintains it. Switching to a better model someday is a deliberate,
+The store lives in `local/vectors.sqlite3`, the instance's own data
+beside the mined layers: it is time-heavy (half a day to regenerate),
+so rebuilds never touch it, `nabu embed` alone maintains it, and `nabu
+backup` carries it with the rest of `local/`. A box that still holds
+the old `db/vectors.sqlite3` has it renamed into `local/` (with its
+`-wal`/`-shm`) by the first command that opens the store, which says so
+in one line; while a process (an embed run started before the move)
+holds the old file it keeps serving from there and the line says what
+finishes the move. Switching to a better model someday is a deliberate,
 separate build — new fingerprints land beside the old, never silently
 over them.

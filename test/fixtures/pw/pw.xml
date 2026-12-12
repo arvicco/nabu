@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pw SYSTEM "pw.dtd">
+<!-- Copyright Universitat Koln 2013 -->
+<pw>
+<H1><h><key1>a</key1><key2>a</key2><hom>1</hom></h><body><hom>1.</hom> <s>a</s>  <lex>Pron.</lex> der 3ten Person. Davon <s>asmE/, asyE/, asmA/t, asyA/s, asya/, asmi/n, asyA/m, AByA/m, eBi/s, ABi/s, eBya/s, ABya/s, ezA/m, AsA/m ezu/, Asu/</s> <i>Diesem, diesem hier</i> <ab>u. s. w.</ab> Unbetont <ab>Subst.</ab> <i>ihm, ihr</i> <ab>u. s. w.</ab> <ab>Vgl.</ab> <s>ayam, ayA, idam, ima, iyam, ena, enA</s>.<info hui="1"/></body><tail><L>1</L><pc>1-001-a</pc></tail></H1>
+<H1><h><key1>a</key1><key2>*a</key2><hom>3</hom></h><body><hom>3.</hom> *<s>a</s>  <ab>Interj.</ab><info hui="3"/></body><tail><L>3</L><pc>1-001-a</pc></tail></H1>
+<H1><h><key1>me</key1><key2>me</key2><hom>1</hom></h><body><hom>1.</hom> √<s>me</s>  enklitischer <ab>Gen.</ab> und <ab>Dat.</ab> zu <s>aha/m</s> <i>ich</i>. Nach <ls>VĀMANA 5,2,11</ls> auch = <s>mayA</s>, nach <ls><chg type="chg" src="cdsl" date="20160119" user="Jim Funderburk" href="https://github.com/sanskrit-lexicon/CORRECTIONS/issues/242" note="PISHEL spelling error"><old>PISHEL .</old><new>PISCHEL</new></chg></ls> in <ls>Z. d. d. m. G. 35,715</ls> = <s>mA</s> <i>mich</i> <ls>ṚV. 5,12,3</ls>.<info hui="1"/></body><tail><L>88557</L><pc>5-103-b</pc></tail></H1>
+</pw>

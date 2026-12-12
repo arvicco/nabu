@@ -32,6 +32,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-MiddleDutch.jsonl"
+      LANG_CODE = "dum"
       DICTIONARY_SLUG = "wiktionary-dum"
       LANGUAGE = "dum"
       TITLE = "Wiktionary — Middle Dutch (kaikki.org extract)"

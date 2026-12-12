@@ -31,6 +31,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Kannada.jsonl"
+      LANG_CODE = "kn"
       DICTIONARY_SLUG = "wiktionary-kn"
       LANGUAGE = "kan"
       TITLE = "Wiktionary — Kannada (kaikki.org extract)"

@@ -104,6 +104,24 @@ class CLITest < Minitest::Test
     assert Nabu::CLI.all_commands.key?("migrate_local"), "hidden, not removed"
   end
 
+  def test_migrate_local_moves_the_vectors_store_and_says_so_in_one_line
+    Dir.mktmpdir do |root|
+      FileUtils.mkdir_p([File.join(root, "config"), File.join(root, "db")])
+      File.write(File.join(root, "db", "vectors.sqlite3"), "vectors")
+      Nabu::VectorsHome.holders = ->(_paths) { [] }
+      saved = ENV.to_h.slice("NABU_ROOT", "NABU_CONFIG")
+      ENV["NABU_ROOT"] = root
+      ENV["NABU_CONFIG"] = File.join(root, "config", "nabu.yml")
+      out, _err, status = run_cli(["migrate-local"])
+      assert_nil status
+      assert_equal "moved   db/vectors.sqlite3 -> local/vectors.sqlite3\n", out
+      assert_path_exists File.join(root, "local", "vectors.sqlite3")
+    ensure
+      %w[NABU_ROOT NABU_CONFIG].each { |key| saved&.key?(key) ? ENV[key] = saved[key] : ENV.delete(key) }
+      Nabu::VectorsHome.holders = nil
+    end
+  end
+
   def test_exit_on_failure_is_enabled
     assert Nabu::CLI.exit_on_failure?
   end

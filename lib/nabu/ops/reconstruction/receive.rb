@@ -59,7 +59,11 @@ module Nabu
       class Receive
         class Refused < Nabu::Error; end
 
-        NOT_RECEIVED = %w[instance vectors notes].freeze
+        # The semantic vectors are part of the instance (local/); an export
+        # written before they moved there carries them as a tree of their
+        # own (db/vectors.sqlite3), read as the instance's (Scope.tree_tag)
+        # and landed at their local/ home (Manifest.landing).
+        NOT_RECEIVED = %w[instance notes].freeze
 
         # rsync's temp file beside the file it is writing: "." + the name +
         # "." + random letters and digits (6 in rsync, 10 in openrsync). A
@@ -71,9 +75,10 @@ module Nabu
         # source, how many files under it differ here (rsync's quick check:
         # absent, or another size or mtime — nil for a whole copy, which
         # does not walk every file before it copies), and its recorded
-        # bytes (nil when unrecorded).
-        Item = Data.define(:rel, :kind, :slug, :pending, :bytes) do
-          def initialize(rel:, kind:, slug:, pending:, bytes: nil) = super
+        # bytes (nil when unrecorded). here: where it lands in this
+        # checkout (rel, except an older record's vectors tree).
+        Item = Data.define(:rel, :kind, :slug, :pending, :bytes, :here) do
+          def initialize(rel:, kind:, slug:, pending:, bytes: nil, here: Manifest.landing(rel)) = super
         end
 
         # manifest: the record at DEST (Manifest.load). drive: DEST. root:
@@ -231,10 +236,11 @@ module Nabu
           lines = ["#{verb} #{items.size} path(s) from the drive — nothing here is deleted:"]
           items.each do |item|
             sized = item.bytes && "  — #{ByteProgress.human(item.bytes)}"
+            name = item.here == item.rel ? item.rel : "#{item.rel} -> #{item.here}"
             lines << if item.pending.nil?
-                       "  #{item.rel}#{sized}"
+                       "  #{name}#{sized}"
                      else
-                       "  #{item.rel}  — #{item.pending} file(s) new or changed here"
+                       "  #{name}  — #{item.pending} file(s) new or changed here"
                      end
           end
           lines << "  (nothing — the scope takes no carried path)" if items.empty?
@@ -288,12 +294,33 @@ module Nabu
                          "merged over another instance"
         end
 
+        # Files under local/ here that the copy did not bring: neither on
+        # the drive's local/, nor landed from elsewhere on it (an older
+        # record's vectors tree), nor the temp file of a copy a hard kill
+        # interrupted (swept after the copy).
         def own_instance_files
           here = File.join(@root, "local")
           return [] unless Dir.exist?(here)
 
-          own = files(here).reject { |rel| rel.empty? || File.exist?(File.join(@drive, "local", rel)) }
+          landed = trees.filter_map do |tree|
+            rel = Manifest.landing(tree["path"])
+            rel.delete_prefix("local/") if rel != tree["path"] && rel.start_with?("local/")
+          end
+          own = files(here).reject do |rel|
+            rel.empty? || File.exist?(File.join(@drive, "local", rel)) || landed.include?(rel) ||
+              interrupted_copy?(rel, landed)
+          end
           own.map { |rel| "local/#{rel}" }.sort
+        end
+
+        # An rsync temp file ("." + name + "." + letters) of a file the copy
+        # brings into local/.
+        def interrupted_copy?(rel, landed)
+          name = File.basename(rel).match(RSYNC_TEMP)&.[](1)
+          return false if name.nil?
+
+          sibling = File.join(File.dirname(rel), name).delete_prefix("./")
+          File.exist?(File.join(@drive, "local", sibling)) || landed.include?(sibling)
         end
 
         # Room for what the copy still lacks plus the rebuild that follows
@@ -319,14 +346,14 @@ module Nabu
         # What an interrupted earlier receive already put here (one du per
         # path that exists — none on a fresh clone), shown on the live line.
         def held_bytes(items)
-          present = items.select { |item| File.exist?(File.join(@root, item.rel)) }
+          present = items.select { |item| File.exist?(File.join(@root, item.here)) }
           return 0 if present.empty?
 
           progress = @progress || ByteProgress::Null.new
           progress.phase("size here", total: nil, count: present.size)
           held = present.sum do |item|
             progress.entry(item.rel)
-            bytes = du(File.join(@root, item.rel))
+            bytes = du(File.join(@root, item.here))
             progress.add(bytes)
             progress.entry_done
             bytes
@@ -353,7 +380,7 @@ module Nabu
         # path that the drive does not carry. A directory is walked by
         # find(1) for dot-files only (a whole tree's walk in C, not Ruby).
         def temp_files(item)
-          target = File.join(@root, item.rel)
+          target = File.join(@root, item.here)
           if File.directory?(target) && !File.symlink?(target)
             found = Nabu::Shell.run("find", target, "-type", "f", "-name", ".*").lines.map(&:chomp)
             found.select { |path| temp_here?(path) }
@@ -378,7 +405,7 @@ module Nabu
 
         def copy_item(item, progress)
           source = File.join(@drive, item.rel)
-          target = File.join(@root, item.rel)
+          target = File.join(@root, item.here)
           if File.directory?(source)
             FileUtils.mkdir_p(target)
             counted_rsync(["rsync", "-a", BackupSet::OUT_FORMAT, "#{source}/", "#{target}/"], progress)

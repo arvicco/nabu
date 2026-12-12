@@ -627,7 +627,7 @@ module Nabu
         if decision.path == :fallback
           progress&.stage("index wave: #{plans.keys.join(', ')} — #{decision.deleted} rows deleted past the " \
                           "#{ceiling}-row rewrite ceiling, but the row-sha sidecar incomplete outside the wave " \
-                          "(a slice predating it): each source refreshes on its own path")
+                          "(a slice predating it, or recorded only in part): each source refreshes on its own path")
         end
         nil
       end

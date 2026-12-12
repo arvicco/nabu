@@ -1334,6 +1334,26 @@ anchors:
            consumer separates it. Consumer: 10,198 held passages of
            early-modern Gaelic printing (eebo-tcp)"
 
+  gv:
+    name: Manx
+    parent: mga
+    glottocode: manx1243
+    note: "ISO 639-1 gv, 639-2/3 glv. The Goidelic language of the Isle
+           of Man, continuing Middle Irish beside Irish (ga) and Scottish
+           Gaelic (gd); parent mga, the shared most-specific attested
+           ancestor. Written from its first text on — John Phillips's
+           translation of the Prayer Book, c. 1610 — in an English-based
+           spelling independent of the Gaelic script and orthography.
+           The printed standard was fixed by the 1763 Gospels and Acts
+           and the Bible of 1771–1775 under Bishops Wilson and
+           Hildesley. The last traditional native speaker, Ned Maddrell,
+           died in 1974; the language has been revived since. No stage
+           is minted: the record before 1700 is the Phillips Prayer Book
+           and a few fragments, and no consumer separates Early from
+           Late Manx. Consumer: manx-texts (some 440 works before 1930 —
+           the religious print of the 18th and 19th centuries, ballads
+           and carvals, newspaper prose, Edward Faragher's papers)"
+
 
   owl:
     name: Old Welsh
@@ -2663,6 +2683,25 @@ anchors:
       early: {name: Early Old East Slavic, ord: 10, note: "the birchbark era"}
       mid:   {name: Middle Russian span,   ord: 20}
       ruth:  {name: Ruthenian (prosta mova), ord: 30}
+    varieties:
+      novg: {name: Old Novgorodian, kind: dialect,
+             note: "the North-Western Old East Slavic of the Novgorod land
+                    (древненовгородский диалект), described by Andrei
+                    Zaliznyak (Древненовгородский диалект, 1995; 2nd ed.
+                    2004) from the birchbark letters of the 11th–15th c.;
+                    Pskov is its close neighbour. Hallmarks: the
+                    nominative singular masculine in -е (Иване), no
+                    second palatalization of velars (кѣле for цѣлъ), the
+                    merger of ц and ч (цоканье), its own reflexes of
+                    *tj/*dj and *tl/*dl. A regional dialect running
+                    through the early and middle stages — hence a
+                    variety, not a stage. Glottolog has no languoid below
+                    Old Russian (oldr1238). Corpus: the birchbark letters
+                    found at Novgorod, Staraya Russa and Torzhok (about
+                    1,200 of the 1,254 letters of the gramoty.ru edition;
+                    also held as the UD Birchbark treebank and in PROIEL).
+                    No rule assigns it yet: the standard-register letters
+                    among them need a per-letter reading"}
 
   ru:
     name: Russian
@@ -3350,6 +3389,36 @@ anchors:
     note: "parent is the ATTESTED runic stage, per the most-specific-ancestor
            rule (attested lect preferred over gmq:pro)"
 
+  fao:
+    name: Faroese
+    parent: non
+    glottocode: faro1244
+    band: [1298, null]
+    band_note: "the written record, approximate: opened by the
+                Seyðabrævið (the Sheep Letter of 1298, a Norwegian
+                royal ordinance for the islands whose Faroese copies
+                show the first local features); open — the national
+                language of the Faroe Islands"
+    note: "the West Norse language of the Faroe Islands, descended
+           from the Old Norse of the 9th-century settlement and
+           closest to Icelandic (the two are the Insular Scandinavian
+           pair). The medieval record is thin — the Sheep Letter and
+           the Húsavík letters (1403–1405) — and after the
+           Reformation Danish was the islands' only written
+           language for three centuries, Faroese living in the
+           ballads (kvæði). Writing resumes with Svabo's ballad
+           collections and dictionary (1770s–1780s) in phonetic
+           spelling, Lyngbye's printed Sigurd ballads (1822) and
+           Schrøter's Gospel of Matthew (1823); Hammershaimb's
+           etymological orthography of 1846 is the standard still
+           in use, and Dahl's New Testament (1937) and Bible (1961)
+           its church norm. No stages: the medieval fragments and
+           the modern standard are too unlike in kind and too far
+           apart for one ladder, and no consumer holds the former.
+           Consumer: the Faroese Parsed Historical Corpus (Matthew
+           1823 in Schrøter's pre-standard spelling; Acts and John
+           from the 1937 New Testament)"
+
   nrn:
     name: Norn
     parent: non
@@ -3423,21 +3492,44 @@ anchors:
                      1541 set a conservative norm (the letters å ä ö,
                      full case and verbal plural endings on the
                      page long after speech had lost them) that the
-                     1703 Charles XII Bible still follows. Post-1732
-                     Swedish stays bare sv — no consumer holds it.
-                     Consumer: the Universal Dependencies treebank of
-                     the 1526 New Testament (735 sentences),
-                     previously on bare sv"}
+                     1703 Charles XII Bible still follows. Consumers:
+                     the Universal Dependencies treebank of the 1526
+                     New Testament (735 sentences), previously on
+                     bare sv; Språkbanken's äldre nysvenska texts
+                     (the Vasa letters, the Stockholm town books,
+                     chronicles and laws)"}
+      late: {name: Late Modern Swedish, band: [1732, 1900], ord: 30,
+             band_note: "yngre nysvenska by Swedish philological
+                         convention: opened by Dalin's Then Swänska
+                         Argus (1732–1734), whose plain periodical
+                         prose is the conventional break with the
+                         chancery style, and closed about 1900, where
+                         nusvenska is counted from (Strindberg's
+                         prose of the 1880s and the spelling reform
+                         of 1906 are the two usual markers — the
+                         round year sits between them); adjacent to
+                         sv:early with no gap",
+             note: "the Swedish of the Age of Liberty, the Gustavian
+                    era and the 19th century: the law code of 1734
+                    (Sveriges Rikes Lag), the Swedish Academy (1786)
+                    and Leopold's spelling treatise of 1801 settle
+                    orthography; the written verbal plural
+                    (vi gingo) and much of the older case and gender
+                    marking persist on the page while speech has
+                    dropped them. Swedish after 1900 stays bare sv —
+                    no consumer holds it. Consumer: Språkbanken's
+                    yngre nysvenska texts (Dalin, the 1734 law and
+                    its preparatory works, Bellman — 27 texts),
+                    previously on bare sv"}
 
   "no":
     name: Norwegian
     parent: non
     note: "ISO 639-1 no / 639-2/3 nor is the MACROLANGUAGE covering the
            two modern written standards, Bokmål (nb/nob) and Nynorsk
-           (nn/nno) — standards, not stages; both deliberately unminted
-           until a consumer holds modern Norwegian text. When one does,
-           the descent question is a trap the single-parent tree cannot
-           dodge: Bokmål continues the DANISH written norm of the union
+           (nn/nno) — standards, not stages, minted as the child anchors
+           nb and nn. The descent question is a trap the single-parent
+           tree cannot dodge: Bokmål continues the DANISH written norm of the union
            centuries over a Norwegian substrate, Nynorsk was built on
            the dialects continuing Middle Norwegian — prose here, never
            edges, per the contact doctrine. Parent is the undivided Old
@@ -3446,10 +3538,119 @@ anchors:
       old: {name: Old Norwegian, band: [1050, 1350], ord: 10,
             band_note: "conventional Norwegian philology (gammelnorsk),
                         approximate — the Christianization-era scribal
-                        emergence to the Black Death; mellomnorsk
-                        [1350, 1525] is the next rung, deliberately
-                        unminted until a consumer can materialize it"}
+                        emergence to the Black Death; adjacent to
+                        no:mid with no gap"}
+      mid: {name: Middle Norwegian, band: [1350, 1525], ord: 20,
+            band_note: "conventional Norwegian philology
+                        (mellomnorsk), approximate — from the Black
+                        Death (1349–1350), which broke the scribal
+                        tradition, to the Reformation era, after
+                        which Danish is the written language of
+                        Norway (the union's chancery from 1536)",
+            note: "the transitional written Norwegian of the late
+                   Middle Ages, known almost wholly from charters
+                   (the Diplomatarium Norvegicum is its corpus): the
+                   Old Norwegian case system and verbal person
+                   agreement dissolve, vowels in endings reduce, and
+                   Swedish and then Danish chancery forms enter the
+                   writing as the Kalmar Union shifts the scribes'
+                   models — so that the latest charters are Danish
+                   with Norwegian traces rather than the reverse.
+                   Written Norwegian after 1525 is that Danish norm
+                   and stays outside this anchor (the anchor note's
+                   descent caveat). Consumer: the Norwegian part of
+                   the Swedish charter register SDHK (47 charters
+                   dated 1350–1501), previously on bare no"}
 
+  nb:
+    name: Norwegian Bokmål
+    parent: "no"
+    glottocode: norw1259
+    band: [1814, null]
+    band_note: "opened by the dissolution of the union with Denmark
+                (1814), after which the Danish written norm of Norway
+                has a history of its own; open — a living standard.
+                Texts written in Norway before 1814 are Danish (da),
+                per the no note"
+    note: "the written standard that continues the DANISH norm of the
+           union centuries over a Norwegian substrate (ISO 639-1 nb /
+           639-3 nob; Glottolog norw1259). Classification: North
+           Germanic; filed under the Norwegian macro-anchor as one of
+           its two standards — its descent from written Danish is
+           contact history told here in prose, never an edge (the no
+           note; the contact doctrine). Its ladder is a ladder of
+           orthographic reforms, each a dated public act: the Danish
+           norm kept after 1814 and Norwegianized in vocabulary and
+           idiom (Wergeland; Knud Knudsen's programme of fornorsking
+           from the 1840s; the Scandinavian spelling meeting of 1869);
+           the reform of 1907, the first official Norwegian
+           orthography of this standard (p, t, k for Danish b, d, g
+           after vowels, Norwegian plurals and preterites), from which
+           it is Riksmål; the reforms of 1917 and 1938, which bring in
+           å, the feminine gender and forms shared with Nynorsk; the
+           name Bokmål by act of the Storting in 1929. Attestation:
+           continuous print from 1814. Corpus held: Henrik Ibsens
+           skrifter (plays, poems and letters 1844–1905) and the
+           Bokselskap editions; the Norwegian-authored novels of
+           1870–1899 in the Danish–Norwegian novel corpus are
+           candidates"
+    stages:
+      dano: {name: Dano-Norwegian, band: [1814, 1907], ord: 10,
+             band_note: "from the end of the Danish union to the
+                         spelling reform of 1907; conventional
+                         (dansk-norsk)",
+             note: "Danish orthography and grammar carrying Norwegian
+                    vocabulary, idiom and, increasingly, spellings led
+                    by Norwegian pronunciation — the language of
+                    Wergeland, Welhaven, Collett, Bjørnson, Ibsen, Lie,
+                    Kielland and Skram. Inside the band the spelling
+                    itself moves: aa and capitalised nouns give way to
+                    å and lower-case nouns in the writers who followed
+                    the 1869 meeting (Ibsen from Digte, 1871). The
+                    edition tag da-no (Henrik Ibsens skrifter) names
+                    this stage"}
+      riks: {name: Riksmål, band: [1907, 1938], ord: 20,
+             band_note: "from the reform of 1907 to the reform of
+                         1938; adjacent to nb:dano with no gap. The
+                         official name is Bokmål from 1929; the open
+                         end after 1938 is the bare anchor",
+             note: "the first officially Norwegian orthography of the
+                    standard and its 1917 revision — Hamsun's and
+                    Undset's written language"}
+  nn:
+    name: Norwegian Nynorsk
+    parent: "no"
+    glottocode: norw1262
+    band: [1853, null]
+    band_note: "opened by Ivar Aasen's Prøver af Landsmaalet i Norge
+                (1853), the first texts in the norm his grammar (1848,
+                1864) and dictionary (1850, 1873) built; open — a
+                living standard"
+    note: "the written standard Ivar Aasen constructed from the rural
+           dialects, chiefly western and inland, that continue Middle
+           Norwegian, deliberately apart from the Danish norm (ISO
+           639-1 nn / 639-3 nno; Glottolog norw1262). Classification:
+           North Germanic, West Scandinavian in its dialect base;
+           filed under the Norwegian macro-anchor as one of its two
+           standards. Descent: from the spoken dialects, with Old
+           Norse as Aasen's guide in choosing among their forms — a
+           codification, so no edge to no:mid is claimed. First
+           writers: Aasen himself, A. O. Vinje (the weekly Dølen from
+           1858), Arne Garborg; given equal official standing with
+           the Dano-Norwegian standard in 1885; first official
+           orthography 1901. Attestation: print from 1853. Corpus
+           held: the landsmål and nynorsk editions of Bokselskap
+           (Garborg's Haugtussa, Aukrust, Duun)"
+    stages:
+      land: {name: Landsmål, band: [1853, 1929], ord: 10,
+             band_note: "from Aasen's first printed specimens to the
+                         Storting's renaming of the standard in 1929;
+                         the modern standard after 1929 is the bare
+                         anchor",
+             note: "the standard under its first name, in Aasen's norm
+                    and the 1901 and 1917 orthographies — Vinje,
+                    Garborg, Sivle, Aukrust, the early Duun and
+                    Vesaas"}
   da:
     name: Danish
     parent: non
@@ -5769,6 +5970,19 @@ anchors:
                    almanacs and Lizelius' first Finnish newspaper (1775–76).
                    Corpus: VKS — every text inside the band"}
 
+
+  krl:
+    name: Karelian
+    parent: urj-fin
+    glottocode: kare1335
+    note: "ISO 639-3 krl. North Finnic, the closest relative of Finnish,
+           spoken in Russian Karelia and the Tver region. Its first
+           witness is also the oldest written Finnic of any kind:
+           Novgorod birchbark letter 292, a charm against lightning of
+           the mid-13th century, in Cyrillic. A continuous written
+           tradition begins only in the 19th century (Gospel
+           translations from 1804). No stage is minted. Corpus: the one
+           birchbark letter (birchbark)"
   et:
     name: Estonian
     parent: urj-fin
@@ -6127,6 +6341,109 @@ anchors:
                    notaries. Corpus: ticha (93 documents — the printed
                    works plus the Valley manuscripts, dated 1633–1832 in
                    the consuming lane's census)"}
+
+  # ── Mayan ───────────────────────────────────────────────────────────────
+  # Tree verified 2026-12-11 against Glottolog (maya1287 and its newick
+  # export); Wiktionary codes against Module:families/data (myn is the
+  # only Mayan family code) and Module:languages/data/exceptional
+  # (myn-pro, myn-chl). No Mayan branch carries an ISO 639-5 or
+  # Wiktionary code, so none is minted (the omq shape): the branches are
+  # the prose of the myn note and every member hangs on myn.
+
+  myn:
+    name: Mayan
+    kind: family
+    glottocode: maya1287
+    note: "ISO 639-5 myn; Wiktionary myn. Some thirty languages of
+           southern Mexico, Guatemala and Belize, about six million
+           speakers today. Classification after Kaufman (1976, 1990;
+           Campbell & Kaufman 1985), which Glottolog follows: Huastecan
+           (huas1241 — Wastek hus, Chicomuceltec cob) split first; Core
+           Mayan (core1254) divides into Yucatecan (yuca1252 — Yucatec
+           yua, Lacandon lac, Itzaj itz, Mopan mop), Western Mayan
+           (west2865: Cholan-Tzeltalan chol1286 — Ch'ol ctu, Chontal chf,
+           Ch'orti' caa, Tzeltal tzh, Tzotzil tzo — and
+           Kanjobalan-Chujean kanj1261 — Chuj cac, Tojolab'al toj,
+           Q'anjob'al kjb, Akateko knj, Popti' jac, Mocho' mhc) and
+           Eastern Mayan (Quichean-Mamean quic1274 — Mam mam, Tektiteko
+           ttc, Ixil ixl, Awakateko agu, K'iche' quc, Kaqchikel cak,
+           Tz'utujil tzj, Sakapulteko quv, Sipakapense qum, Uspanteko
+           usp, Poqomchi' poh, Poqomam poc, Q'eqchi' kek). None of these
+           branch nodes carries an ISO 639-5 or Wiktionary code and none
+           is minted; Kaufman's wider groupings (Greater Lowland, Central
+           Mayan) are contested and stay labels in the consuming
+           dataset. Attestation: the Classic Maya hieroglyphic
+           inscriptions (emy, from the late first millennium BCE) are the
+           oldest written record of any American language family;
+           alphabetic writing begins with the mendicant grammars and the
+           native-hand colonial texts (the Popol Vuh, the Annals of the
+           Kaqchikels, the Books of Chilam Balam, the Calepino de Motul).
+           The modern languages stay unminted until a consumer holds
+           their text, kek excepted. Corpus: kaufman-pmed (the
+           Preliminary Mayan Etymological Dictionary, 3,034 cognate sets
+           over 129 varieties); wold-qeqchi"
+    stages:
+      pro: {name: Proto-Mayan, mode: reconstructed, ord: 5, wikt: myn-pro,
+            note: "Kaufman's pM — reconstructed by Kaufman (1964, 1969,
+                   2003) and Campbell & Kaufman (1985); homeland placed
+                   in the Cuchumatanes highlands, breakup dated by
+                   Kaufman's glottochronology to c. 2200 BCE (indicative
+                   only). Corpus: the proto-Mayan-headed sets of
+                   kaufman-pmed (609). The sub-group protos the
+                   dictionary reconstructs beside pM (proto Eastern,
+                   Western and Central Mayan, proto-Ch'olan,
+                   proto-Yukatekan, proto Greater K'iche'an …) stay
+                   display-only, the poz:pro note's subgroup-proto
+                   ruling"}
+
+  emy:
+    name: Epigraphic Mayan
+    parent: myn
+    glottocode: epig1241
+    band: [-300, 1600]
+    band_note: "the hieroglyphic record as the field delimits it,
+                approximate — from the earliest readable texts (San
+                Bartolo, 3rd–2nd c. BCE) through the Classic floruit
+                (250–900 CE) to the Postclassic codices (Dresden,
+                Madrid, Paris) and the last glyphic literacy of the
+                early colonial period"
+    note: "ISO 639-3 emy (individual, historical); Wiktionary emy.
+           Classic Maya: the prestige written language of the Maya
+           lowlands, a Ch'olan language by the consensus of Houston,
+           Robertson & Stuart (2000), written in a logo-syllabic script
+           on stelae, lintels, ceramics, bone and the screenfold
+           codices. Parent myn: its branch (Cholan-Tzeltalan chol1286 >
+           Cholan chol1287) is uncoded. Corpus: kaufman-pmed (445
+           glyphic forms as transliterations with phonemic readings);
+           no inscription corpus is held"
+
+  myn-chl:
+    name: Ch'olti'
+    parent: emy
+    glottocode: chol1283
+    band: [1600, 1700]
+    band_note: "the one witness's span, approximate — Morán's manuscript
+                (copied 1695) and the earlier Arte it transmits"
+    note: "Wiktionary code myn-chl; no ISO 639-3 code. The extinct
+           Ch'olan language of the Manche Ch'ol region (southern Petén
+           and Belize), known from one source: the Arte y vocabulario
+           de la lengua cholti (Francisco Morán, 1695). Wiktionary
+           files it as the stage after emy, the closest descendant of
+           the inscriptions' language and the ancestor of Ch'orti'
+           (caa); the edge follows that. Corpus: kaufman-pmed (CHT)"
+
+  kek:
+    name: Q'eqchi'
+    parent: myn
+    glottocode: kekc1242
+    note: "ISO 639-3 kek. The K'ichean language of the Verapaz, Petén
+           and southern Belize (Eastern Mayan > Greater K'iche'an,
+           uncoded, see myn), with about a million speakers the second
+           Mayan language of Guatemala. Written since the Dominican
+           doctrinas of the 16th-century Verapaz mission; no stage is
+           minted — no consumer holds colonial Q'eqchi' text. Corpus:
+           wold-qeqchi (the World Loanword Database vocabulary, 1,995
+           entries); kaufman-pmed (QEQ and its dialects)"
 
   sio:
     name: Siouan

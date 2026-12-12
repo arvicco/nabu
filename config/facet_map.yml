@@ -219,6 +219,12 @@ sources:
       manuscript: manuscript  # ALL (12 codices: Jus Municipale Frisonum 47 · Fivelgo MS 27 · First
       #                         Rüstringen MS 23 · First Emsingo MS 21 …); genre = the
       genre: genre            # text_category_1..3 ladder, one row per level (folded by kind_map)
+  birchbark:                  # census 2026-12-12: 1,254 letters, the find town on ALL — 13 towns
+    fields: #                   (Новгород 1,141 · Старая Русса 57 · Торжок 19 · Смоленск 12 ·
+      place: findspot         # Псков 8 · Тверь 5 · Москва 4 · Звенигород Галицкий 3 · one each
+      #                         at Витебск, Вологда, Мстиславль, Переяславль Рязанский, Старая
+      #                         Рязань), verbatim — projected so the ruled orv-birchbark-novgorod
+      #                         lect rule can read it
   corpus-oudnederlands:       # 17 of 89 works carry the witnessLocalization region
     fields: #                   (Groningen 5 · Zuid-Nederrijn 4 · Friesland 2 …); the place
       region: region          # lane falls back to it for the 7 place-less ones

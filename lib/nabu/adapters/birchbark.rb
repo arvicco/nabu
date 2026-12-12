@@ -56,7 +56,10 @@ module Nabu
     #   "-" offers its `category` label instead. Both labels ride verbatim
     #   in metadata.
     # - language: orv. Four records are not East Slavic and carry their own
-    #   code (LANGUAGES below, from gramoty.ru's content lines).
+    #   code (LANGUAGES below, from gramoty.ru's content lines). The town
+    #   projects as the findspot facet (config/facet_map.yml), and the
+    #   orv-birchbark-novgorod lect rule stages the letters of the Novgorod
+    #   land (Novgorod, Staraya Russa, Torzhok) onto Old Novgorodian.
     #
     # == Relation to the held birchbark material
     #
@@ -116,7 +119,7 @@ module Nabu
 
       # The records that are not East Slavic, by gramoty.ru's content line
       # and the text itself: 292 "Заговор на карельском языке" (Karelian,
-      # ISO krl — no registry node yet), 753 "Заговор на немецком языке"
+      # ISO krl), 753 "Заговор на немецком языке"
       # (mid-11th c. by the stratigraphy — Old High German at its upper
       # band), 488 the Latin Venite exultemus, 552 a Greek votive to St
       # Mercurius the stratelates.

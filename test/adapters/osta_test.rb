@@ -173,6 +173,21 @@ module Adapters
       assert_equal "Leyes del estilo", works.first["titulo"]
     end
 
+    # Upstream renamed the works table's key column to the singular it
+    # already used on the codices table (seen 2026-12-12); both spellings key.
+    def test_the_works_table_keys_on_either_spelling_of_the_siglum_header
+      %w[Abreviaturas Abreviatura].each do |word|
+        tables = Nabu::Adapters::OstaTables.new(
+          obras_rows: [["#{word} HSMS", "lengua 1"], %w[XYZ castellano]], codices_rows: []
+        )
+        assert_equal "osp", tables.language_for("XYZ"), "#{word} HSMS"
+      end
+      error = assert_raises(Nabu::Error) do
+        Nabu::Adapters::OstaTables.new(obras_rows: [["Sigla", "lengua 1"], %w[XYZ castellano]], codices_rows: [])
+      end
+      assert_match(/expected header/, error.message)
+    end
+
     def test_language_resolves_from_the_works_table_majority
       tables = Nabu::Adapters::OstaTables.load(File.join(FIXTURES, "tables"))
       refute_nil tables

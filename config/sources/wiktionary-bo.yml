@@ -1,6 +1,7 @@
 wiktionary-bo:
   adapter: Nabu::Adapters::WiktionaryBo
   adopted: "2026-07-28"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [tibetan]
   wired: true   # flipped 2026-07-28 (owner ruling "flip them all wired"; first sync verified live: 3,651 entries (exact))
                    # bin/nabu sync wiktionary-bo (one ~4.5 MB JSONL GET),

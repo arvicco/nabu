@@ -1,6 +1,7 @@
 wiktionary-arc:   # P154, 02-sources row 352
   adapter: Nabu::Adapters::WiktionaryArc
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [hebrew]
   wired: true   # first sync verified 2026-11-03: 2,396 entries
   # The kaikki Aramaic extraction (2,396 records / "2072 distinct words",

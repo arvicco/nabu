@@ -42,7 +42,7 @@ The operative schedule, commands, and launchd templates live in
 
 | Frequency | Action | Mechanism |
 |---|---|---|
-| Nightly | `nabu backup` (canonical/ + config/ + local/ + .docs/ — NOTHING under db/ is ever backed up, owner ruling 2026-08-16; rebuild is the restore path for db/, `nabu embed` for its one non-rebuilt layer, the vectors) + `nabu verify` (re-parse canonical, compare content hashes with the catalog) | launchd jobs (ops.md templates) |
+| Nightly | `nabu backup` (canonical/ + config/ + local/ + .docs/ — NOTHING under db/ is ever backed up, owner ruling 2026-08-16; rebuild is the restore path for db/; the time-heavy vectors ride in local/) + `nabu verify` (re-parse canonical, compare content hashes with the catalog) | launchd jobs (ops.md templates) |
 | As needed | Moving the library to another machine: `nabu reconstruct backupset --whole --export DEST`, then `nabu reconstruct receive DEST` in a fresh clone there (ops.md §9b) | Manual, a carried drive |
 | Weekly | `nabu sync --all` → `nabu health` → `nabu health --remote` | launchd or manual; health trend rules flag anomalies |
 | Monthly *(optional)* | `rake fixtures:check` — upstream **format** drift the fixtures no longer match | launchd (ops.md templates) |
@@ -96,7 +96,7 @@ This note *is* the adapter's spec and becomes the fixture-selection guide.
 ## 5. Schema and model evolution
 
 - **Migrations forward-only**, one track per db (catalog/ledger/links/lects, each with its own `schema_info`), and `nabu rebuild` must work from any released schema version. The standing guards: the forward-only tracks themselves (an applied migration is never edited), `Ledger.open_with_lift!` (the one-shot pre-P7-1 catalog lift every write path runs on open), and the derivability manifest test — every store under db/ must name the rebuild stage that re-mints it.
-- **Embedding model changes**: the vector lane is built (`nabu embed` → `db/vectors.sqlite3`, `search --similar`; [embed.md](embed.md)). Every stored fingerprint names the model, its dimension, and the text checksum it was made from, so a model switch is a deliberate, separate build whose fingerprints land beside the old ones — never over them. Cutover and rollback are a choice of which model's vectors `--similar` reads. Never mutate vectors in place.
+- **Embedding model changes**: the vector lane is built (`nabu embed` → `local/vectors.sqlite3`, `search --similar`; [embed.md](embed.md)). Every stored fingerprint names the model, its dimension, and the text checksum it was made from, so a model switch is a deliberate, separate build whose fingerprints land beside the old ones — never over them. Cutover and rollback are a choice of which model's vectors `--similar` reads. Never mutate vectors in place.
 - **URN policy is frozen.** Minting rules for ad-hoc URNs, once used, never change (they're in citations, notes, exports). If a rule proves wrong, new rule applies to new documents only; old URNs get an `aliases` row if remapping is truly needed.
 - **Prompt versions are schema too** (design-stage, alongside HTR/glossing): when model-driven enrichment lands, its prompts live in `config/prompts/` under version numbers; provenance rows record which version produced each artifact. Prompt changes are commits, reviewable and bisectable.
 

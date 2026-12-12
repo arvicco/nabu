@@ -39,6 +39,15 @@ class BaleyManuscriptsTest < Minitest::Test
     assert_match(/Baley/, manifest.credit)
   end
 
+  # Lunyu 1.0.1 (2026-11-14) supersedes 1.0.0: the changelog touches only
+  # the Jeongbaekdong photograph and image geometry; its dataset/ text
+  # members are byte-identical to 1.0.0's (compared at the re-pin).
+  def test_the_lunyu_deposit_pins_its_current_version
+    record, file, = Nabu::Adapters::BaleyManuscripts::DEPOSITS.fetch("lunyu")
+    assert_equal 24_233_751, record
+    assert_equal "lunyu-alignment-dataset-1.0.1.zip", file
+  end
+
   def test_discover_takes_manuscript_and_edition_witnesses_in_manifest_order
     assert_equal [AISONG_CHENQI, AISONG_ANDA, JINTENG], adapter.discover(FIXTURES).map(&:id)
   end

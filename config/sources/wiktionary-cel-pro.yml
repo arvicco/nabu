@@ -1,0 +1,21 @@
+wiktionary-cel-pro:   # 02-sources row 533
+  adapter: Nabu::Adapters::WiktionaryCelPro
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym, celtic]
+  wired: true    # first sync verified 2026-12-12: the cel-pro split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 1,613 entries /
+                 # 19,697 reflex rows (1,193 etymon + 18,504 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Proto-Celtic entries (lang_code cel-pro; "1,588
+  # distinct words", 1,613 records in the 2026-10-30 extraction): the
+  # library's first Proto-Celtic reconstruction shelf: reconstructed headwords
+  # with PIE etymons and descendant trees into Proto-Brythonic, Old Irish,
+  # Middle Welsh, Irish, Welsh, Scottish Gaelic, Breton, Cornish and Manx —
+  # the hub the Celtic shelves' etymon edges point at (1,835 dangling cel-pro
+  # edges censused 2026-10-19). Language cel-pro. Beside it:
+  # starling-lexstat-celt (679 rows) is a lexicostatistical wordlist, not a
+  # reconstruction lexicon. The WiktionaryKaikki mold on the wiktextract route
+  # (the split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

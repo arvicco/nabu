@@ -1,6 +1,7 @@
 wiktionary-sh:   # P154, 02-sources row 361
   adapter: Nabu::Adapters::WiktionarySh
   adopted: "2026-11-02"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [slavic]
   wired: true   # first sync verified 2026-11-03: 70,466 entries
   # The kaikki Serbo-Croatian extraction (70,466 records / "66998 distinct

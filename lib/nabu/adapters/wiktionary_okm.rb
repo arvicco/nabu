@@ -32,6 +32,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-MiddleKorean.jsonl"
+      LANG_CODE = "okm"
       DICTIONARY_SLUG = "wiktionary-okm"
       LANGUAGE = "okm"
       TITLE = "Wiktionary — Middle Korean (kaikki.org extract)"

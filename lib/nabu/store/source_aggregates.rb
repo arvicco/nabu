@@ -161,8 +161,8 @@ module Nabu
       # recounted from the catalog (one documents scan + one passages-join
       # scan — the SourceStats.aggregate truth), fulltext columns from the
       # index's own records — the finish stamp's live_rows/finished_at, the
-      # pending marker, and the O(1) max-id behind probe. A source without a
-      # stamp that is not behind was built by a full rebuild (which clears
+      # pending marker, and the max-id behind probe (no count, no passage
+      # walk). A source without a stamp that is not behind was built by a full rebuild (which clears
       # the stamps): its membership is its live count. +fulltext+ nil means
       # no index file — nothing is a member, everything with passages is
       # behind. Returns the number of rows written.

@@ -72,7 +72,7 @@ class ReconstructionPlanTest < Minitest::Test
                          "cost" => "ruled", "command" => "nabu note URN TEXT" },
       "mined_links" => { "home" => "local/mined-links.sqlite3", "producer" => "enrichment",
                          "cost" => "time_heavy", "command" => "nabu links mine SCOPE" },
-      "vectors" => { "home" => "db/vectors.sqlite3", "producer" => "enrichment", "cost" => "time_heavy",
+      "vectors" => { "home" => "local/vectors.sqlite3", "producer" => "enrichment", "cost" => "time_heavy",
                      "command" => "nabu embed" },
       "dates_shelf" => { "home" => "local/shelves/local-dates/", "producer" => "enrichment", "cost" => "acquired",
                          "command" => "nabu silver-dates --import FILE" },

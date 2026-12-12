@@ -1,0 +1,17 @@
+wiktionary-nci:   # 02-sources row 540
+  adapter: Nabu::Adapters::WiktionaryNci
+  adopted: "2026-12-12"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [americas]
+  wired: true    # first sync verified 2026-12-12: the nci split of the wiktextract dump.
+                 # EXPECTED FIRST SYNC: 1 dictionary doc → 4,697 entries /
+                 # 855 reflex rows (277 etymon + 578 descendant),
+                 # 0 headwordless skips (census 2026-12-12 of the 2026-10-30 extraction).
+  # English Wiktionary's Classical Nahuatl entries (lang_code nci; "4,651
+  # distinct words", 4,697 records in the 2026-10-30 extraction): the
+  # library's first Classical Nahuatl dictionary — the first lexicon layer for
+  # the Americas desk's Nahuatl: lemmas with Proto-Nahuan, Proto-Uto-Aztecan
+  # and Spanish etymons. Language nci. Beside it: no Nahuatl dictionary is
+  # held. The WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

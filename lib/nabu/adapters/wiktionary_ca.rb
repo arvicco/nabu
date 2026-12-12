@@ -32,6 +32,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Catalan.jsonl"
+      LANG_CODE = "ca"
       DICTIONARY_SLUG = "wiktionary-ca"
       LANGUAGE = "cat"
       TITLE = "Wiktionary — Catalan (kaikki.org extract)"

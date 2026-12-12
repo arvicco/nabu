@@ -1,13 +1,14 @@
 # frozen_string_literal: true
 
 require_relative "wiktionary_jsonl_parser"
+require_relative "wiktextract_shelf"
 
 module Nabu
   module Adapters
     # The Wiktionary-Tibetan adapter (P48-4): English Wiktionary's Tibetan
     # entries via the kaikki.org wiktextract extraction — the third shelf of
     # the tibetan-lexica packet, riding the wiktionary-cu shape EXACTLY
-    # (same parser family, same FileFetch path, same DictionaryDocument/
+    # (same parser family, same fetch route, same DictionaryDocument/
     # Entry model). Dictionary slug wiktionary-bo, stored language "bod"
     # (639-3, the san/chu convention; kaikki's own lang_code is the 639-1
     # "bo" and stays in the raw record — `--lang bo/tib` reach the shelf
@@ -25,12 +26,10 @@ module Nabu
     # Tibetan (otb) per-language extracts do NOT exist upstream (404s
     # verified) — this is the one kaikki Tibetan artifact.
     #
-    # DEPRECATION CAVEAT (the wiktionary-cu caveat verbatim): the
-    # per-language JSONL is labelled "DEPRECATED, will be removed in the
-    # near future" (wiktextract issue #1178). It serves today; if it 404s
-    # (clean FetchError, sync aborts), the durable fallback is filtering
-    # the full enwiktionary extract by lang_code == "bo" — recorded in
-    # docs/02-sources.md.
+    # THE ROUTE: the per-language JSONL is labelled "DEPRECATED, will be
+    # removed in the near future" (wiktextract issue #1178); the fetch
+    # places the lang_code "bo" split of the raw wiktextract dump under the
+    # same file name (WiktextractShelf; the Wiktextract class note).
     #
     # == License
     #
@@ -51,6 +50,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Tibetan.jsonl"
+      LANG_CODE = "bo"
       DICTIONARY_SLUG = "wiktionary-bo"
       LANGUAGE = "bod"
       TITLE = "Wiktionary — Tibetan (kaikki.org extract)"
@@ -67,18 +67,16 @@ module Nabu
       # dictionary_reflexes rows. Health checks this promise (P18-7).
       def self.reflex_bearing? = true
 
-      # The probe HEADs the JSONL itself: reachability + Last-Modified
-      # drift vs the .file-fetch.json pin — and, given the deprecation
-      # flag, the early warning that upstream pulled the file. metadata_url
-      # nil — see the class note.
+      # The probe HEADs the shared wiktextract dump: reachability +
+      # Last-Modified drift vs the placement pin (WiktextractShelf).
       def self.remote_probe_strategy = :http_zip
 
       def self.http_probe_targets
-        [Nabu::Adapter::HttpProbeTarget.new(
-          label: FILENAME, zip_url: MANIFEST.upstream_url, metadata_url: nil,
-          state_subdir: "", state_file: Nabu::FileFetch::STATE_FILE
-        )]
+        [WiktextractShelf.probe_target(label: FILENAME)]
       end
+
+      # The Wiktionary lang_code this shelf reads from the split.
+      def self.wiktextract_codes = [LANG_CODE]
 
       # One DocumentRef for the one JSONL. A workdir without the file
       # yields nothing (the day-one pre-fetch state); the same walk works
@@ -108,17 +106,13 @@ module Nabu
         raise Nabu::ParseError, "wiktionary-bo: #{document_ref.id}: #{e.message}"
       end
 
-      # Download the single upstream JSONL via FileFetch (conditional GET,
-      # sha pin, attic + guard contract). No network in tests: WebMock stubs.
-      def fetch(workdir, progress: nil, force: false)
-        result = Nabu::FileFetch.sync!(
-          url: manifest.upstream_url, dir: workdir, filename: FILENAME,
-          attic_dir: File.join(workdir, ATTIC_DIRNAME), progress: progress,
-          guard: ->(doomed) { guard_mass_deletion!(workdir, doomed, force: force) }
+      # No network: the language's split of the wiktextract dump, placed
+      # under FILENAME (WiktextractShelf; nothing is deleted, no breaker).
+      def fetch(workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
+        WiktextractShelf.fetch!(
+          source_id: manifest.id, workdir: workdir, progress: progress,
+          placements: [WiktextractShelf::Placement.new(code: LANG_CODE, subdir: "", filename: FILENAME)]
         )
-        FetchReport.new(sha: result.sha, fetched_at: Time.now, notes: attic_notes(result.atticked))
-      rescue FileFetch::Error => e
-        raise Nabu::FetchError, "wiktionary-bo fetch failed into #{workdir}: #{e.message}"
       end
     end
   end

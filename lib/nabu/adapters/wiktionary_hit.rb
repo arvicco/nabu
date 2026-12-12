@@ -33,6 +33,7 @@ module Nabu
       )
 
       FILENAME = "kaikki.org-dictionary-Hittite.jsonl"
+      LANG_CODE = "hit"
       DICTIONARY_SLUG = "wiktionary-hit"
       LANGUAGE = "hit"
       TITLE = "Wiktionary — Hittite (kaikki.org extract)"

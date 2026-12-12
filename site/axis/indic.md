@@ -13,11 +13,13 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 37 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 46 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 11 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 12 December 2026)</span> |
 |---|---|---|---|---|
 | `ambuda` | texts | attribution | wired · manual | 342 docs / 111,972 passages |
+| `ap90` | dictionary | nc | wired · manual | 34,882 entries |
+| `bhsd` | dictionary | nc | wired · manual | 17,839 entries |
 | `dacon` | texts | attribution | wired · manual | 4 docs / 977 passages |
 | `dcs` | treebank | attribution | wired · auto | 15,900 docs / 769,373 passages / 300,763 entries |
 | `dharma-deccan` | texts | attribution | wired · auto | 1,711 docs / 28,391 passages |
@@ -25,10 +27,11 @@ A source wears every desk it serves — these 37 answer this desk. Holdings are 
 | `dharma-tamil` | texts | attribution | wired · auto | 1,275 docs / 18,133 passages |
 | `dpd` | dictionary | nc | wired · manual | 89,763 entries |
 | `dsbc` | texts | nc | wired · manual | 427 docs / 162,308 passages |
+| `gra` | dictionary | nc | wired · manual | 12,783 entries |
 | `gretil` | texts | nc | wired · manual | 784 docs / 714,263 passages |
 | `gretil-legacy` | texts | nc | wired · manual | 22 docs / 83,383 passages |
 | `gu-wikisource` | texts | attribution | wired · manual | 207 docs / 1,462 passages |
-| `kannada-texts` | texts | attribution | wired · auto | 16 docs / 16,151 passages |
+| `kannada-texts` | texts | attribution | wired · auto | 20 docs / 19,616 passages |
 | `madurai` | texts | attribution | wired · manual | 755 docs / 1,214,683 passages |
 | `mahan-kosh` | dictionary | attribution | wired · manual | 64,218 entries |
 | `mw` | dictionary | nc | wired · manual | 193,890 entries |
@@ -36,28 +39,34 @@ A source wears every desk it serves — these 37 answer this desk. Holdings are 
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
 | `paramara` | texts | attribution | wired · manual | 114 docs / 2,373 passages |
 | `prakrit-texts` | texts | attribution | wired · auto | 22 docs / 27,124 passages |
+| `pw` | dictionary | nc | wired · manual | 170,556 entries |
+| `pwg` | dictionary | nc | wired · manual | 123,366 entries |
 | `sarit` | texts | attribution | wired · manual | 83 docs / 346,313 passages |
 | `shabados` | texts | open | wired · auto | 127 docs / 141,264 passages |
 | `siddham` | texts | attribution | wired · manual | 427 docs / 6,334 passages |
 | `sii-clean` | texts | attribution | wired · auto | 18,903 docs / 318,689 passages |
+| `skd` | dictionary | nc | wired · manual | 42,531 entries |
 | `suttacentral` | texts | open | wired · auto | 12,399 docs / 699,639 passages |
 | `tamilex` | texts | nc | wired · auto | 7,913 docs / 15,309 passages |
 | `te-wikisource` | texts | attribution | wired · manual | 453 docs / 208,794 passages |
 | `tipitaka-lk` | texts | research_private | wired · auto | 563 docs / 456,965 passages |
-| `ud` | treebank | nc | wired · manual | 97 docs / 339,886 passages |
+| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
+| `vcp` | dictionary | nc | wired · manual | 50,135 entries |
 | `vedaweb` | texts | attribution | wired · manual | 1,028 docs / 10,552 passages |
 | `wiktionary-dv` | dictionary | attribution | wired · manual | 2,047 entries |
 | `wiktionary-kn` | dictionary | attribution | wired · manual | 2,741 entries |
 | `wiktionary-ml` | dictionary | attribution | wired · manual | 11,505 entries |
 | `wiktionary-pa` | dictionary | attribution | wired · manual | 10,749 entries |
+| `wiktionary-pi` | dictionary | attribution | wired · manual | 10,706 entries |
 | `wiktionary-pra` | dictionary | attribution | wired · manual | 2,712 entries |
+| `wiktionary-sa` | dictionary | attribution | wired · manual | 15,065 entries |
 | `wiktionary-si` | dictionary | attribution | wired · manual | 1,281 entries |
 | `wiktionary-ta` | dictionary | attribution | wired · manual | 13,855 entries |
 | `wiktionary-te` | dictionary | attribution | wired · manual | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 11 December 2026)</span>: `san` 511,752 · `pli` 97,455 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `tel-Latn` 5,104 · `eng` 4,796 · `kan-Latn` 3,850 … and 33 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 12 December 2026)</span>: `san` 978,910 · `pli` 108,161 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `tel-Latn` 5,104 · `eng` 4,796 · `kan-Latn` 3,854 … and 33 more (`nabu axis indic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 11 December 2026): `lat` 11 · `grc` 9 · `orv` 9 · `oge` 5 · `ota` 5 … and 24 more (`nabu axis indic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 12 December 2026): `lat` 11 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 25 more (`nabu axis indic` lists all).
 
 ## The desk's instruments
 

@@ -29,7 +29,10 @@ module Nabu
   # sits at db/history.sqlite3 (non-derivable history, no other copy) is
   # REFUSED up front — silently excluding the only copy would be the
   # disaster — and told to `nabu migrate-local` first: the ledger is a
-  # local artifact and rides inside the local/ section.
+  # local artifact and rides inside the local/ section. The semantic
+  # vectors (time-heavy, embed-only) ride there too, beside the mined
+  # layers; an old-layout db/vectors.sqlite3 is moved home before the
+  # copy, or the backup refuses while a process holds it.
   #
   # == The mount-point guard (owner-mandated 2026-07-07)
   #
@@ -111,6 +114,7 @@ module Nabu
 
       guard_mount!
       guard_ledger_home!
+      guard_vectors_home!
       started = clock
       results = sections.map { |section| run_section(section) }
       Result.new(target: @target, dry_run: @dry_run, sections: results, duration: clock - started)
@@ -145,6 +149,21 @@ module Nabu
             "backup: the ledger still lives at #{@config.history_path} (pre-P71 layout) and the " \
             "backup ships nothing under db/ — run `nabu migrate-local` to move it into local/, " \
             "then back up."
+    end
+
+    # The semantic vectors are time-heavy instance data under local/ (the
+    # cost law), carried by the local/ section. A box still holding the old
+    # db/vectors.sqlite3 has it moved home here, by the store's own first
+    # use (Config#vectors_path); while a process holds it, it cannot move
+    # and nothing under db/ ships — refused, never silently missed.
+    def guard_vectors_home!
+      path = @config.vectors_path
+      return if path.start_with?("#{@config.local_dir}/") || !File.exist?(path)
+
+      raise Error,
+            "backup: the semantic vectors are still at #{path} (in use; see the line above) and the backup " \
+            "ships nothing under db/ — back up again once that process ends: the next nabu command moves them " \
+            "into local/."
     end
 
     def sections

@@ -1,6 +1,7 @@
 wiktionary-kn:   # 02-sources row 286
   adapter: Nabu::Adapters::WiktionaryKn
   adopted: "2026-10-21"
+  requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [indic]
   wired: true    # first sync verified 2026-10-21: 2,741 entries (the lane census exactly)
                  # eyeball nabu define ಒಂದು ("one", ← Proto-Dravidian *onṯu), then flip.

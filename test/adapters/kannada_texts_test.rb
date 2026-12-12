@@ -6,7 +6,7 @@ require "fileutils"
 
 # kannada-texts (P118-3): the Kannada Digital Texts Project's TEI tree
 # (github.com/aso2101/kannada_texts) composing the `ollett-tei` family.
-# Fixtures: four trimmed real files (test/fixtures/kannada-texts/README.md).
+# Fixtures: six trimmed real files (test/fixtures/kannada-texts/README.md).
 class KannadaTextsTest < Minitest::Test
   include AdapterConformance
   include StoreTestDB
@@ -17,6 +17,8 @@ class KannadaTextsTest < Minitest::Test
   JANNA = "urn:nabu:kannada-texts:janna-anantanāthapurāṇaṁ-a1"
   KABHABHU = "urn:nabu:kannada-texts:nāgavarma-karṇāṭakabhāṣābhūṣaṇam-s1-4"
   PAMPA = "urn:nabu:kannada-texts:pampa-ādipurāṇaṁ-a1"
+  GAI = "urn:nabu:kannada-texts:gai-inscriptions-n1-67"
+  CHANDO = "urn:nabu:kannada-texts:nāgavarma-chandōmbudhi-a1"
 
   def conformance_adapter
     Nabu::Adapters::KannadaTexts.new
@@ -43,7 +45,7 @@ class KannadaTextsTest < Minitest::Test
 
   def test_discover_mints_nfc_stem_urns_in_order
     refs = conformance_adapter.discover(FIXTURES).to_a
-    assert_equal [HONNAMMA, JANNA, KABHABHU, PAMPA], refs.map(&:id)
+    assert_equal [GAI, HONNAMMA, JANNA, CHANDO, KABHABHU, PAMPA], refs.map(&:id)
     refs.each { |ref| assert ref.id.unicode_normalized?(:nfc), ref.id }
     assert_equal "tei/Pampa/pampa-ādipurāṇaṁ-a1.xml", refs.last.metadata["repo_path"]
     assert_predicate conformance_adapter.discovery_skips(FIXTURES), :clean?
@@ -63,7 +65,40 @@ class KannadaTextsTest < Minitest::Test
     assert_equal({ "not_before" => 941, "not_after" => 941,
                    "raw" => "941 (the repository README's date for the work)" }, pampa["date"])
     assert_equal "ca. 1042 (the repository README's date for the work)", parsed(KABHABHU).metadata.dig("date", "raw")
-    assert_nil parsed(JANNA).metadata["date"], "the README dates no Janna — never guessed"
+    assert_equal "ca. 1230 (the repository README's date for the work)", parsed(JANNA).metadata.dig("date", "raw")
+  end
+
+  def test_files_without_an_in_file_grant_take_the_readme_cc_by
+    gai = parsed(GAI).metadata
+    assert_equal "CC BY 4.0", gai["license"]
+    assert_equal "https://creativecommons.org/licenses/by/4.0/", gai["license_url"]
+    assert_includes gai["license_statement"], "Unless specified otherwise, the data provided in this repository " \
+                                              "is made available under a CC-BY 4.0 license."
+    assert_match(/rights to be clarified before distribution/, gai["license_in_file"])
+    chando = parsed(CHANDO).metadata
+    assert_equal "CC BY 4.0", chando["license"]
+    assert_nil chando["license_in_file"], "Chandōmbudhi has no <availability> at all"
+  end
+
+  def test_machine_read_files_are_marked_by_siglum
+    assert_equal "machine-ocr", parsed(CHANDO).metadata["text_nature"]
+    assert_match(/not proofread/, parsed(CHANDO).metadata["ocr_note"])
+    assert_equal "corrected-ocr", parsed(GAI).metadata["text_nature"]
+    assert_match(/proofread by Andrew Ollett/, parsed(GAI).metadata["ocr_note"])
+    assert_nil parsed(PAMPA).metadata["text_nature"], "the keyed editions carry no OCR mark"
+  end
+
+  def test_new_readme_dates_and_the_inscription_centuries
+    assert_equal({ "not_before" => 995, "not_after" => 995,
+                   "raw" => "ca. 995 (the repository README's date for the work)" }, parsed(CHANDO).metadata["date"])
+    assert_equal({ "not_before" => 701, "not_after" => 1000,
+                   "raw" => "8th, 9th and 10th centuries A.D. (the file's title)" }, parsed(GAI).metadata["date"])
+  end
+
+  def test_inscriptions_cite_by_gai_serial
+    doc = parsed(GAI)
+    assert_equal "kan-Latn", doc.language
+    assert_equal(%W[#{GAI}:1.p1 #{GAI}:3.p1 #{GAI}:67.p1], doc.passages.map(&:urn))
   end
 
   def test_honnamma_text_tag_is_repaired_and_noted
@@ -96,7 +131,7 @@ class KannadaTextsTest < Minitest::Test
                                         adapter_class: "Nabu::Adapters::KannadaTexts", license_class: "attribution")
     first = Nabu::Store::Loader.new(db: catalog, source: source).load_from(conformance_adapter, workdir: FIXTURES,
                                                                                                 full: true)
-    assert_equal 4, first.added
+    assert_equal 6, first.added
     assert_equal 0, first.errored
     counts = [catalog[:documents].count, catalog[:passages].count]
     revisions = catalog[:documents].select_hash(:urn, :revision)
@@ -124,7 +159,7 @@ class KannadaTextsTest < Minitest::Test
       assert_match(/\A[0-9a-f]{40}\z/, report.sha)
       assert File.file?(File.join(work, "README.md"))
       refute File.exist?(File.join(work, "raw")), "raw/ OCR inputs never materialize"
-      assert_equal 4, adapter.discover(work).count
+      assert_equal 6, adapter.discover(work).count
     end
   end
 
