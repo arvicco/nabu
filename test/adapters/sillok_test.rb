@@ -57,6 +57,17 @@ class SillokTest < Minitest::Test
     assert_includes first.text, "【陰曆戊辰三月十四日】", "원주 notes ride inline, verbatim"
   end
 
+  # Dataset 15053646 (the Gojong and Sunjong reigns: volume ids wza_,
+  # wzb_, wzc_) reads KOGL Type 4 on its own page — attribution, no
+  # commercial use, no derivatives — so its volumes carry the house NC-ND
+  # class per document; 15053647's volumes keep the source class.
+  def test_the_gojong_sunjong_volumes_carry_their_kogl_type_4_class
+    documents = adapter.discover(FIXTURES).to_h { |ref| [ref.id, adapter.parse(ref)] }
+    assert_equal "nc", documents.fetch("urn:nabu:sillok:wzc_121").license_override
+    assert_nil documents.fetch("urn:nabu:sillok:waa_200").license_override
+    assert_nil documents.fetch("urn:nabu:sillok:wqa_000").license_override
+  end
+
   def test_document_metadata_carries_the_structured_date_for_the_timeline
     ref = adapter.discover(FIXTURES).find { |r| r.id == "urn:nabu:sillok:wzc_121" }
     date = adapter.parse(ref).metadata["date"]
