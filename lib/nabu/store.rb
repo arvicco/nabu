@@ -178,7 +178,9 @@ module Nabu
     # row estimates, not the real distribution of a 62.8M-passage corpus.
     # ANALYZE rewrites sqlite_stat1; +analysis_limit+ caps how many rows per
     # index the pass samples so it stays BOUNDED on a huge table — the full
-    # pass is unbounded, the bounded pass measured 148s at 62.8M passages.
+    # pass is unbounded, the bounded pass measured 148s at 62.8M passages
+    # (2026-07) and ~335 s on the live library by 2026-12 — why a sync's
+    # pass keeps a freshness window (SyncRunner::ANALYZE_FRESH_SECONDS).
     # 1000 is SQLite's own recommended bounded-analyze value: a fixed engine
     # tuning knob (larger only buys marginally better estimates for more time),
     # NOT a corpus measurement, so no growth wave can make it stale.

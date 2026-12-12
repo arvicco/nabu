@@ -51,4 +51,32 @@ class CLIWarningLinesTest < Minitest::Test
       ["  ! #{breaker_text('failing', 13)}", :red]
     ], cli.send(:sync_warning_lines, outcome)
   end
+
+  # A held whole-index step: the stop line leads the warnings (yellow —
+  # a status, not an error), and the counts line says HELD.
+  def test_a_held_index_step_prints_its_stop_line_first
+    price = Nabu::IndexPreflight::Stage.new(scope: "lsj", stage: "fts_shadow", seconds: 4_200.0, ledgered: true,
+                                            basis: "ledger: last run 70m00s over 149,000,000 rows; scaled for " \
+                                                   "149,000,000")
+    held = Nabu::SyncRunner::IndexHeld.new(slug: "lsj", written: 1_200_000, deleted: 1_100_000,
+                                           rows: 149_000_000, price: price)
+    outcome = Nabu::SyncRunner::Outcome.new(slug: "lsj", fetch_report: nil, load_report: report, breaker: nil,
+                                            indexed: held, warnings: [], discovery: nil)
+
+    assert_equal [["  lsj: index step HELD — the write path is the whole-index passages_fts shadow: ~149,000,000 " \
+                   "rows to re-derive (this slice: 1,200,000 written, 1,100,000 deleted), forecast ~70m00s (ledger: " \
+                   "last run 70m00s over 149,000,000 rows; scaled for 149,000,000). Not started (no terminal " \
+                   "attached, no --allow-whole-index): the load is in and the slice is left pending (index doctor " \
+                   "lists it). Run the index step with: bin/nabu index refresh lsj", :yellow]],
+                 cli.send(:sync_warning_lines, outcome)
+    assert_includes cli.send(:format_sync_outcome, outcome), "  index HELD (whole-index shadow — see below)"
+  end
+
+  def test_a_skipped_planner_stats_pass_is_stated_with_its_age
+    skipped = Nabu::SyncRunner::AnalyzeSkipped.new(age: 754.0, scope: "catalog + index")
+    out, = capture_io { cli.send(:print_analyzed, skipped) }
+
+    assert_equal "  analyze skipped: the last catalog + index planner-stats pass finished 12m34s ago " \
+                 "(under the 60m00s window; --reanalyze forces it)\n", out
+  end
 end

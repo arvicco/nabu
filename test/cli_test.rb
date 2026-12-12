@@ -6554,7 +6554,10 @@ class CLITest < Minitest::Test
       _out, err, status = with_config(config) { run_cli(%w[sync pap --parse-only]) }
 
       assert_equal 1, status
-      assert_match(/index preflight: pap — predicted inline index work ~40m/, err)
+      # A sync's slice size is the parse's: the last run is no price.
+      assert_match(/index preflight: pap — inline index work unknown until parsed .* ~40m00s in all:/, err)
+      assert_match(/index_slice \(pap\): 40m00s — unknown until parsed/, err)
+      assert_match(/pap's last-run inline index work \(this run's unknown until parsed\)/, err)
       assert_match(/--accept-long/, err)
     end
   end

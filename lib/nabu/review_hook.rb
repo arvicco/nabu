@@ -50,7 +50,8 @@ module Nabu
         fetched_sha: outcome.fetch_report&.sha,
         counts: {
           added: report.added, updated: report.updated, skipped: report.skipped,
-          withdrawn: report.withdrawn, errored: report.errored, indexed: outcome.indexed
+          withdrawn: report.withdrawn, errored: report.errored,
+          indexed: outcome.indexed.is_a?(SyncRunner::IndexHeld) ? "held" : outcome.indexed
         },
         quarantine: quarantine_section(ledger, outcome.slug, report.errored),
         discovery: discovery_section(outcome.discovery),

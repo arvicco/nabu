@@ -58,16 +58,62 @@ module Nabu
 
     # Post-load ANALYZE fires only after a BULK load — a sync that
     # added/updated/withdrew strictly more than this many rows (P42-4). The
-    # bounded ANALYZE is still seconds-scale on the live corpus (measured 148s),
-    # so re-planning after a 0-row skip-run — the common re-sync — is pure
-    # waste; a maintenance touch of a few rows leaves the planner's existing
-    # distribution representative. This counts the LOAD's size, not a fraction
+    # bounded ANALYZE is minutes-scale on the live library (measured 148 s
+    # at 62.8M passages in 2026-07; ~335 s by 2026-12), so re-planning after
+    # a 0-row skip-run — the common re-sync — is pure waste; a maintenance
+    # touch of a few rows leaves the planner's existing distribution
+    # representative. This counts the LOAD's size, not a fraction
     # of the corpus: it asks "was this a bulk change worth re-planning for",
     # which no corpus growth can make stale (a bulk load is a bulk load at any
     # scale). `nabu rebuild` re-derives everything, so it always analyzes and
     # backstops sub-threshold syncs regardless.
     # const: changed-row floor that marks a load "bulk" (load-size, not corpus-fraction)
     ANALYZE_MIN_CHANGED_ROWS = 10_000
+
+    # A bulk load skips the pass when the last completed one (any sync's,
+    # or a rebuild's — the stage ledger's "analyze" rows, stamped at
+    # completion) is younger than this: planner statistics describe the
+    # whole library's distribution, which one more bulk load barely moves,
+    # and a run of bulk syncs (MEASURED 2026-12: seven dictionary syncs in a
+    # row, seven identical ~335 s passes, 39 minutes) re-planned it each
+    # time. The skip is stated with the pass's age; --reanalyze forces it.
+    # const: freshness window for the planner-statistics pass (a policy, not a census)
+    ANALYZE_FRESH_SECONDS = 60 * 60
+
+    # The ledger kinds whose "analyze" rows cover the catalog AND the
+    # index (a sync over an index-bearing source, a rebuild, an
+    # incremental rebuild). An index-inert sync's catalog-only pass
+    # records under ANALYZE_CATALOG_STAGE, which vouches for the catalog alone.
+    ANALYZE_KINDS = %w[sync rebuild incremental].freeze
+    ANALYZE_STAGE = "analyze"
+    ANALYZE_CATALOG_STAGE = "analyze_catalog"
+
+    # A bulk load's planner-statistics pass skipped as fresh: +age+ the
+    # seconds since the last pass covering +scope+ completed.
+    AnalyzeSkipped = Data.define(:age, :scope)
+
+    # A sync whose index step was HELD before the whole-index shadow
+    # (Store::Indexer::ShadowHeld): an unattended run, no --allow-whole-index.
+    # The load is in; the slice is pending. +price+ is the shadow priced
+    # from its own ledger stage (IndexPreflight.price_shadow) — the rows
+    # it would re-derive at the last shadow's pace, or the floor, said so.
+    IndexHeld = Data.define(:slug, :written, :deleted, :rows, :price) do
+      def price_words
+        figure = Nabu::IndexPreflight.format_duration(price.seconds)
+        "~#{Nabu::Eta.commas(rows)} rows to re-derive (this slice: #{Nabu::Eta.commas(written)} written, " \
+          "#{Nabu::Eta.commas(deleted)} deleted), forecast ~#{figure} (#{price.basis})"
+      end
+
+      # The stop line: the measured price and the one command that runs
+      # the held step (a heal over the pending marker — never refused for
+      # length, IndexPreflight's heal note).
+      def line
+        "#{slug}: index step HELD — the write path is the whole-index passages_fts shadow: #{price_words}. " \
+          "Not started (no terminal attached, no --allow-whole-index): the load is in and the slice is left " \
+          "pending (index doctor lists it). " \
+          "Run the index step with: #{Nabu::IndexWatcher.heal_command(slug)}"
+      end
+    end
 
     # What one source's sync did. Mirrors Rebuild::Outcome. On a tripped breaker
     # load_report is nil and #aborted? is true, with +breaker+ carrying the
@@ -147,13 +193,22 @@ module Nabu
     # unknown slug is a ValidationError. Returns an Outcome; a tripped breaker
     # returns Outcome#aborted? (the `runs` row is recorded "aborted"). Any other
     # Nabu::Error (fetch failure, ...) propagates after its failure is recorded.
-    def sync(slug, parse_only: false, fetch_only: false, force: false, progress: nil)
+    #
+    # +allow_whole_index+: the index step may run the whole-index shadow
+    # (an attended terminal, or --allow-whole-index from a chain that
+    # priced it) — announced with its price first. Without it a shadow
+    # decision HOLDS the step (Outcome#indexed is an IndexHeld).
+    # +reanalyze+: a bulk load's planner-statistics pass runs even when
+    # the last one is fresh (ANALYZE_FRESH_SECONDS).
+    def sync(slug, parse_only: false, fetch_only: false, force: false, progress: nil, allow_whole_index: false,
+             reanalyze: false)
       raise ValidationError, "--fetch-only contradicts --parse-only" if parse_only && fetch_only
 
       entry = @registry[slug]
       raise ValidationError, "unknown source #{slug.inspect}" if entry.nil?
 
-      sync_entry(entry, parse_only: parse_only, fetch_only: fetch_only, force: force, progress: progress)
+      sync_entry(entry, parse_only: parse_only, fetch_only: fetch_only, force: force, progress: progress,
+                        allow_whole_index: allow_whole_index, reanalyze: reanalyze)
     end
 
     # Sync every ENABLED kind: source with sync_policy "auto". Returns { slug => Outcome |
@@ -163,7 +218,8 @@ module Nabu
     # sweep is intersected with it (sync --all = the enabled set only); nil
     # keeps the whole registry sweep (an unconfigured box, or a --parse-only
     # repair run — the CLI decides).
-    def sync_all(parse_only: false, fetch_only: false, force: false, progress: nil, enabled: nil)
+    def sync_all(parse_only: false, fetch_only: false, force: false, progress: nil, enabled: nil,
+                 allow_whole_index: false, reanalyze: false)
       raise ValidationError, "--fetch-only contradicts --parse-only" if parse_only && fetch_only
 
       sweep = live_enabled
@@ -176,7 +232,8 @@ module Nabu
             GrantRequired.new(slug: entry.slug)
           else
             begin
-              sync_entry(entry, parse_only: parse_only, fetch_only: fetch_only, force: force, progress: progress)
+              sync_entry(entry, parse_only: parse_only, fetch_only: fetch_only, force: force, progress: progress,
+                                allow_whole_index: allow_whole_index, reanalyze: reanalyze)
             rescue Nabu::Error => e
               e
             end
@@ -335,7 +392,8 @@ module Nabu
       @registry.each_source.select { |entry| entry.source? && entry.wired && entry.sync_policy == "auto" }
     end
 
-    def sync_entry(entry, parse_only:, force:, progress:, fetch_only: false)
+    def sync_entry(entry, parse_only:, force:, progress:, fetch_only: false, allow_whole_index: false,
+                   reanalyze: false)
       # The credentials seam: a gated upstream's stored credential resolves
       # BEFORE anything else — an absent one refuses with the gateway
       # command, before any network and before any run row.
@@ -387,7 +445,8 @@ module Nabu
         post_load_outcome(entry: entry, source: source, adapter: adapter, workdir: workdir, run: run,
                           fetch_report: fetch_report, load_report: load_report, lane_report: lane_report,
                           progress: progress, module_before: module_before,
-                          module_held_before: module_held_before)
+                          module_held_before: module_held_before,
+                          gate: shadow_gate(allow_whole_index, progress), reanalyze: reanalyze)
       end
     ensure
       window&.release
@@ -422,7 +481,7 @@ module Nabu
     # inside RunRecorder.close so the run row's terminal state is written
     # only once all of it returns.
     def post_load_outcome(entry:, source:, adapter:, workdir:, run:, fetch_report:, load_report:, lane_report:,
-                          progress:, module_before:, module_held_before:)
+                          progress:, module_before:, module_held_before:, gate: nil, reanalyze: false)
       discovery = adapter.discovery_skips(workdir)
       record_discovery_notes(run, discovery)
       update_source_state(source, entry, fetch_report)
@@ -455,7 +514,9 @@ module Nabu
       # loudly; `nabu index refresh <slug>` (#index_entry) runs it once per
       # wave. The slice stays visibly behind meanwhile (slice_behind? →
       # index doctor / health).
-      indexed =
+      # The held shadow (IndexHeld): +gate+ answers :hold off a terminal
+      # without --allow-whole-index, and the step stops at its decision.
+      indexed = begin
         if index_inert?(adapter)
           nil
         elsif entry.index_deferred?
@@ -466,7 +527,7 @@ module Nabu
             # The heal path: a pending (crashed) or behind (never-started)
             # slice under a no-op load — the load's empty delta covers none
             # of the missing work, so the full slice rewrite runs (delta nil).
-            inline_reindex!(entry, adapter, progress)
+            inline_reindex!(entry, adapter, progress, gate: gate)
           else
             progress&.stage("index slice: #{entry.slug} skipped — no passage content changed")
             refresh_alignment_registry(entry, progress)
@@ -477,8 +538,11 @@ module Nabu
           # state its lane moved is invisible to the content shas the
           # sidecar diff reads, so it is no grain for it either.
           inline_reindex!(entry, adapter, progress, delta: reindex_delta(load_report, lane_report),
-                                                    diff: lane_report.nil?)
+                                                    diff: lane_report.nil?, gate: gate)
         end
+      rescue Store::Indexer::ShadowHeld => e
+        held_index(e)
+      end
       # The per-source lane refreshes open no stage (each is seconds);
       # --verbose still explains them as one step (Ops::StageGuide).
       progress&.explain("post-load lanes: #{entry.slug}")
@@ -500,7 +564,7 @@ module Nabu
                   enrichments: refresh_enrichments(entry),
                   place_index: refresh_place_index(entry),
                   person_index: refresh_person_index(entry),
-                  analyzed: analyze_after_load(combined_report, adapter, entry.slug),
+                  analyzed: analyze_after_load(combined_report, adapter, entry.slug, force: reanalyze),
                   lect_staging: lect_staging_census(entry),
                   dictionary_lane: lane_report,
                   module_delta: module_delta(entry, adapter, workdir, module_before, fetch_report,
@@ -695,20 +759,38 @@ module Nabu
     # table carries three b-tree indexes the lemma/etym/vocab joins choose
     # between, so its stats plan too; ops §10). Returns a Store::AnalyzeReport,
     # or nil when the load was sub-threshold so the report line stays silent.
-    def analyze_after_load(load_report, adapter, slug)
+    # A pass younger than ANALYZE_FRESH_SECONDS covering this scope skips
+    # it (AnalyzeSkipped, stated with its age) unless +force+.
+    def analyze_after_load(load_report, adapter, slug, force: false, fresh_seconds: ANALYZE_FRESH_SECONDS)
       return nil unless bulk_load?(load_report)
 
-      seconds = Store.analyze!(@db)
-      scope = "catalog"
-      unless index_inert?(adapter)
-        seconds += analyze_fulltext!
-        scope = "catalog + index"
+      inert = index_inert?(adapter)
+      scope = inert ? "catalog" : "catalog + index"
+      unless force
+        age = last_analyze_age(catalog_only: inert)
+        return AnalyzeSkipped.new(age: age, scope: scope) if age && age < fresh_seconds
       end
+
+      seconds = Store.analyze!(@db)
+      seconds += analyze_fulltext! unless inert
       # The ANALYZE pass grows with the catalog/index, so its wall time
-      # lands in the stage ledger (the sync's estimate must not omit it).
-      Store::StageTimings.record!(@ledger, kind: "sync", scope: slug, stage: "analyze",
-                                           seconds: seconds)
+      # lands in the stage ledger (the sync's estimate must not omit it);
+      # its completion stamp is what the freshness window reads.
+      Store::StageTimings.record!(@ledger, kind: "sync", scope: slug,
+                                           stage: inert ? ANALYZE_CATALOG_STAGE : ANALYZE_STAGE, seconds: seconds)
       Store::AnalyzeReport.new(seconds: seconds, scope: scope)
+    end
+
+    # Seconds since the latest completed planner-statistics pass that
+    # covers the needed scope (ANALYZE_KINDS note), nil when the ledger
+    # holds none.
+    def last_analyze_age(catalog_only:)
+      return nil unless Store::StageTimings.table?(@ledger)
+
+      stages = catalog_only ? [ANALYZE_STAGE, ANALYZE_CATALOG_STAGE] : [ANALYZE_STAGE]
+      finished = @ledger[Store::StageTimings::TABLE].where(kind: ANALYZE_KINDS, stage: stages)
+                                                    .order(Sequel.desc(:id)).get(:finished_at)
+      finished && (Time.now - finished)
     end
 
     # A load counts as bulk when it changed strictly more than
@@ -924,13 +1006,19 @@ module Nabu
     # with no flags. A process KILLED by the index watcher cannot retry
     # in-process; the watcher's hygiene line names the same command, and
     # a detached load (LoadRun) runs it itself.
-    def inline_reindex!(entry, adapter, progress, delta: nil, diff: true)
-      reindex!(entry, adapter, progress, delta: delta, diff: diff)
+    # A held shadow (ShadowHeld) is no failure: it passes through, never
+    # retried as a heal.
+    def inline_reindex!(entry, adapter, progress, delta: nil, diff: true, gate: nil)
+      reindex!(entry, adapter, progress, delta: delta, diff: diff, shadow_gate: gate)
+    rescue Store::Indexer::ShadowHeld
+      raise
     rescue Nabu::Error, Sequel::Error => e
       progress&.stage("index heal: #{entry.slug} — the index step failed (#{e.message.lines.first&.chomp}); " \
                       "retrying it once as a heal over the slice it left")
       begin
-        reindex!(entry, adapter, progress, diff: diff)
+        reindex!(entry, adapter, progress, diff: diff, shadow_gate: gate)
+      rescue Store::Indexer::ShadowHeld
+        raise
       rescue Nabu::Error, Sequel::Error => again
         raise IndexStepFailed, "#{again.message.lines.first&.chomp} — the index step failed again after one " \
                                "heal retry; heal with: #{IndexWatcher.heal_command(entry.slug)}"
@@ -951,7 +1039,9 @@ module Nabu
     # load's delta overflowed its cap — the refresh works the sidecar diff
     # instead of rewriting the whole slice (Indexer.sidecar_delta); off
     # only for an explicit --whole-slice refresh.
-    def reindex!(entry, adapter, progress = nil, delta: nil, diff: true)
+    # +shadow_gate+: Store::Indexer's shadow gate (the sync's #shadow_gate;
+    # nil — `index refresh` — lets the shadow run as decided).
+    def reindex!(entry, adapter, progress = nil, delta: nil, diff: true, shadow_gate: nil)
       require "fileutils"
       FileUtils.mkdir_p(File.dirname(@config.fulltext_path))
       fulltext = Store.connect_fulltext(@config.fulltext_path, writer_profile: :index)
@@ -963,7 +1053,7 @@ module Nabu
       members = Store::Indexer.refresh_source!(catalog: @db, fulltext: fulltext, slug: entry.slug,
                                                delta: delta, diff: diff,
                                                reflexes_changed: adapter.class.content_kind == :dictionary,
-                                               progress: progress,
+                                               progress: progress, shadow_gate: shadow_gate,
                                                **refresh_options)
       # Migration 054: the O(1) accounting row records the finished slice
       # (the refresh's return IS its live membership) and clears fts_behind.
@@ -975,6 +1065,29 @@ module Nabu
       members
     ensure
       fulltext&.disconnect
+    end
+
+    # The sync's shadow gate (Store::Indexer::ShadowHeld note): allowed,
+    # the shadow's price prints before it starts and the step runs;
+    # otherwise the step holds at its decision.
+    def shadow_gate(allow, progress)
+      lambda do |slug:, decision:, rows:|
+        return :hold unless allow
+
+        held = held_price(slug, decision, rows)
+        progress&.stage("index slice: #{slug} — whole-index shadow ahead: #{held.price_words}; running")
+        :run
+      end
+    end
+
+    def held_index(error) = held_price(error.slug, error.decision, error.rows)
+
+    # The shadow priced from its own ledger stage — the latest fts_shadow
+    # row scaled by its rows, else the conservative floor.
+    def held_price(slug, decision, rows)
+      forecast = Store::Indexer::ShadowForecast.new(scope: slug, slugs: [slug], rows: rows)
+      IndexHeld.new(slug: slug, written: decision.written, deleted: decision.deleted, rows: rows,
+                    price: IndexPreflight.price_shadow(@ledger, forecast))
     end
 
     # The registry/config-derived kwargs every slice refresh takes — one

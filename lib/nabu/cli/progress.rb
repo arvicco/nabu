@@ -263,6 +263,12 @@ module Nabu
       def print_analyzed(analyzed)
         return unless analyzed
 
+        if analyzed.is_a?(Nabu::SyncRunner::AnalyzeSkipped)
+          window = format_duration(Nabu::SyncRunner::ANALYZE_FRESH_SECONDS)
+          return say "  analyze skipped: the last #{analyzed.scope} planner-stats pass finished " \
+                     "#{format_duration(analyzed.age)} ago (under the #{window} window; --reanalyze forces it)"
+        end
+
         say "  analyzed #{analyzed.scope} (planner stats refreshed, #{format('%.1f', analyzed.seconds)}s)"
       end
 

@@ -84,6 +84,13 @@ module Nabu
     option :lock_wait, type: :numeric, banner: "MINUTES",
                        desc: "How long to wait for another writer's catalog lock (default: off a terminal " \
                              "15, or #{Nabu::Store::LOCK_WAIT_ENV}; at a terminal 0 = fail at once)"
+    option :allow_whole_index, type: :boolean, default: false,
+                               desc: "Let the index step rebuild the whole index (the passages_fts shadow) off a " \
+                                     "terminal; without it an unattended sync holds that step, prices it and names " \
+                                     "the command that runs it"
+    option :reanalyze, type: :boolean, default: false,
+                       desc: "Refresh planner statistics after a bulk load even when the last pass is under an " \
+                             "hour old"
     def sync(*slugs)
       # Thor hands unknown flags through as positional args, so a typo
       # (--fetch-onli) or a trailing --help would fire the REAL slugs
@@ -446,7 +453,7 @@ module Nabu
         return if options[:fetch_only] || options[:all] || options[:axis]
 
         gated = slugs.select { |slug| (entry = registry[slug]) && !entry.index_deferred? }
-        Nabu::IndexPreflight.gate!(history_path: config.history_path, slugs: gated,
+        Nabu::IndexPreflight.gate!(history_path: config.history_path, slugs: gated, until_parsed: true,
                                    accept_long: options[:accept_long], attended: Nabu::IndexPreflight.attended?)
       end
 
@@ -703,7 +710,7 @@ module Nabu
           say "#{slug}: last sync took #{Nabu::Eta.format_seconds(eta.seconds)}"
         end
         outcome = runner.sync(slug, parse_only: options[:parse_only], fetch_only: options[:fetch_only],
-                                    force: options[:force], progress: progress_reporter)
+                                    force: options[:force], progress: progress_reporter, **sync_runner_switches)
         finish_progress
         raise Thor::Error, "#{slug}: #{outcome.breaker.message}" if outcome.aborted?
 
@@ -833,7 +840,8 @@ module Nabu
       def sync_all(runner, enabled:)
         filter = options[:parse_only] ? nil : enabled
         results = runner.sync_all(parse_only: options[:parse_only], fetch_only: options[:fetch_only],
-                                  force: options[:force], progress: progress_reporter, enabled: filter)
+                                  force: options[:force], progress: progress_reporter, enabled: filter,
+                                  **sync_runner_switches)
         finish_progress
         return say("Nothing to sync: no wired, auto-cadence sources.") if results.empty?
 
@@ -909,10 +917,23 @@ module Nabu
       end
 
       # The text seam (test/cli_warning_lines_test.rb): [line, colour] pairs.
+      # A held index step (SyncRunner::IndexHeld) rides first: its stop
+      # line — the price and the one command that runs the step — is the
+      # run's status, not an error (the sync exits 0).
       def sync_warning_lines(outcome)
-        outcome.warnings.map do |finding|
+        held = outcome.indexed.is_a?(Nabu::SyncRunner::IndexHeld) ? [["  #{outcome.indexed.line}", :yellow]] : []
+        held + outcome.warnings.map do |finding|
           ["  ! #{finding.message}", finding.kind == :parse_breaker ? :red : :yellow]
         end
+      end
+
+      # The runner's whole-index and planner-stats switches: the shadow
+      # runs when a person is at the terminal or --allow-whole-index says
+      # a chain priced it; --reanalyze forces the planner-stats pass.
+      # Commands without these options read them as off.
+      def sync_runner_switches
+        { allow_whole_index: options[:allow_whole_index] || Nabu::IndexPreflight.attended?,
+          reanalyze: options[:reanalyze] || false }
       end
 
       # -- quickstart (P18-2) -------------------------------------------------
@@ -1021,7 +1042,7 @@ module Nabu
       def run_core_syncs(runner, registry, members: registry.requires_closure(registry.core_members))
         failures = []
         members.each do |member|
-          outcome = runner.sync(member, progress: progress_reporter)
+          outcome = runner.sync(member, progress: progress_reporter, **sync_runner_switches)
           finish_progress
           if outcome.aborted?
             failures << [member, outcome.breaker.message]
@@ -1042,7 +1063,7 @@ module Nabu
       def run_starter_syncs(runner)
         failures = []
         self.class.starter_sources.each do |starter|
-          outcome = runner.sync(starter.slug, progress: progress_reporter)
+          outcome = runner.sync(starter.slug, progress: progress_reporter, **sync_runner_switches)
           finish_progress
           if outcome.aborted?
             failures << [starter.slug, outcome.breaker.message]
@@ -1247,7 +1268,7 @@ module Nabu
         ledger = open_or_create_ledger(config)
         db = open_or_create_catalog(config)
         runner = Nabu::SyncRunner.new(config: config, registry: registry, db: db, ledger: ledger)
-        outcome = runner.sync(slug, progress: progress_reporter)
+        outcome = runner.sync(slug, progress: progress_reporter, **sync_runner_switches)
         finish_progress
         raise Thor::Error, "#{slug}: #{outcome.breaker.message}" if outcome.aborted?
 
@@ -1406,6 +1427,7 @@ module Nabu
       # — the line says so loudly and names the command that pays it.
       def format_sync_indexed(outcome)
         return "  index DEFERRED — run bin/nabu index refresh #{outcome.slug}" if outcome.indexed == :deferred
+        return "  index HELD (whole-index shadow — see below)" if outcome.indexed.is_a?(Nabu::SyncRunner::IndexHeld)
         return "" if outcome.indexed.nil? || outcome.indexed.zero?
 
         "  indexed #{outcome.indexed} passages (#{outcome.slug})"

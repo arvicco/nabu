@@ -1366,11 +1366,20 @@ truth:
   (a clean-swept run touched no rows, so the existing stats still hold).
 - **`nabu sync`** ANALYZEs only after a **bulk** load — one that
   added/updated/withdrew more than `SyncRunner::ANALYZE_MIN_CHANGED_ROWS`
-  rows. The bounded pass is still seconds-scale (measured **148 s** at 62.8M
-  passages), so re-planning after the common 0-row skip-run would be pure
-  waste; a maintenance touch of a handful of rows leaves the distribution
+  rows. The bounded pass is minutes-scale (measured **148 s** at 62.8M
+  passages in 2026-07, **~335 s** on the live library by 2026-12), so
+  re-planning after the common 0-row skip-run would be pure waste; a
+  maintenance touch of a handful of rows leaves the distribution
   representative. A sub-threshold sync prints nothing; a bulk one prints
   `analyzed catalog + index (planner stats refreshed, N.Ns)`.
+- **The freshness window.** A bulk sync also skips the pass when the last
+  completed one covering its scope (a sync's, a rebuild's or an incremental
+  rebuild's `analyze` row in the stage ledger, stamped at completion) is
+  younger than `SyncRunner::ANALYZE_FRESH_SECONDS` (60 minutes), and says
+  so: `analyze skipped: the last catalog + index planner-stats pass finished
+  12m34s ago (under the 60m00s window; --reanalyze forces it)`. A run of bulk
+  syncs (seven dictionary syncs in a row once spent 39 minutes on seven
+  identical passes) re-plans once. `nabu sync --reanalyze` forces the pass.
 
 **Bounded, not full.** `PRAGMA analysis_limit = 1000` (`Store::ANALYSIS_LIMIT`,
 SQLite's recommended value) caps how many rows per index the pass samples, so
