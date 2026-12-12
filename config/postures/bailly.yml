@@ -1,0 +1,16 @@
+sources:
+  bailly:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Bailly's is a Greek–French dictionary by its own title"}
+    lect: {posture: identity, note: "grc — the registry's Ancient Greek anchor; the dictionary
+        spans Homer, the classical and Hellenistic authors and the Byzantine writers, so no one
+        stage (grc:hom, grc:cla, grc:koi, grc:byz) fits the whole; the asset carries no
+        per-entry period field (the author abbreviations are print citations)"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        work's own history (Bailly's print dictionary and its revisions, the 2020 digital
+        revision) is edition-class, which the inference law excludes"}
+    places: {posture: unplaced, note: "place, people and tribe names (αἰαντίς, λόκρισσα) are
+        entries of their own and ride entry bodies, never a document place"}
+    script: {posture: implied, note: "polytonic Greek headwords and examples (tonos, not oxia,
+        since the v1.2 build); French in Latin script; the prosody marks in brackets ride the
+        bodies"}
