@@ -51,14 +51,21 @@ module Nabu
       end
 
       def parse(path)
-        doc = Nokogiri::XML(File.read(path, encoding: Encoding::UTF_8), &:strict)
+        parse_xml(File.read(path, encoding: Encoding::UTF_8), label: path)
+      end
+
+      # The same reading over a page held in memory — a zip member read
+      # in-process (cometa's page-xml.zip, whose member names unzip cannot
+      # write); +label+ names it in errors.
+      def parse_xml(xml, label:)
+        doc = Nokogiri::XML(xml, &:strict)
         doc.remove_namespaces!
         page = doc.at_xpath("/PcGts/Page") or
-          raise Nabu::ParseError, "#{path}: no PcGts/Page element (not a PAGE file)"
+          raise Nabu::ParseError, "#{label}: no PcGts/Page element (not a PAGE file)"
 
         build_page(doc, page)
       rescue Nokogiri::XML::SyntaxError => e
-        raise Nabu::ParseError, "#{path}: malformed XML: #{e.message}"
+        raise Nabu::ParseError, "#{label}: malformed XML: #{e.message}"
       end
 
       private
