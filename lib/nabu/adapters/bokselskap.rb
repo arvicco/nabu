@@ -413,6 +413,17 @@ module Nabu
         { EDITION_CRAWL.name => edition_crawl(workdir, progress: progress) }
       end
 
+      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on a
+      # never-synced tree fetches the two census pages first (paced and
+      # defended as #fetch does); a held census is left to the syncs. The
+      # census note, or nil when it was held.
+      def ensure_crawl_census!(workdir, progress: nil)
+        return nil if census(workdir)
+
+        FileUtils.mkdir_p(workdir)
+        refresh_census!(workdir, progress)
+      end
+
       # The edition lane over +workdir+: the held download page's zips in
       # order (narrowed by +only+), held = editions/<slug>.zip.
       def edition_crawl(workdir, progress: nil)

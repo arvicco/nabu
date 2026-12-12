@@ -315,6 +315,26 @@ class BokselskapTest < Minitest::Test
     end
   end
 
+  # The crawl-list hook the trickle runner calls before its first slice:
+  # a never-synced tree gets the two census pages (no zip); a held census
+  # is left to the syncs.
+  def test_the_crawl_list_hook_fetches_the_census_only_when_none_is_held
+    Dir.mktmpdir do |dir|
+      assert Nabu::PacedCrawl.seeds_census?(adapter)
+      assert adapter.paced_crawls(dir).values.all?(&:universe_empty?), "a never-synced tree holds no list"
+      stub_census
+      lines = []
+      note = adapter.ensure_crawl_census!(dir, progress: ->(line) { lines << line })
+      assert_match(/\Acensus 5 html zips/, note)
+      assert_match(%r{bokselskap census: #{BASE}/hjelp_om/nedlastingsside}, lines.join)
+      refute adapter.paced_crawls(dir).values.any?(&:universe_empty?), "the crawl now has its list"
+      assert_nil adapter.ensure_crawl_census!(dir), "a held census is not fetched again"
+      assert_requested :get, "#{BASE}/hjelp_om/nedlastingsside", times: 1
+      assert_requested :get, "#{BASE}/boker", times: 1
+      refute File.exist?(File.join(dir, "editions")), "the hook fetches no zip"
+    end
+  end
+
   def test_a_download_page_listing_no_zip_aborts_before_anything_lands
     Dir.mktmpdir do |dir|
       require_fixtures!
