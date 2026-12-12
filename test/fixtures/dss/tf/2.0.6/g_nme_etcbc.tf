@@ -3,13 +3,13 @@
 @convertedBy=Martijn Naaijer, Dirk Roorda and Thijs Amersfoort
 @createdBy=Martin G. Abegg, Martijn Naaijer, ETCBC
 @createdDate=2026
-@description=The consonantal representation of the univalent final consonant of a word in BHSA transliteration.
+@description=The consonantal representation of the nominal ending of a word in BHSA transliteration.
 @license=Creative Commons Attribution-NonCommercial 4.0 International License
 @licenseUrl=http://creativecommons.org/licenses/by-nc/4.0/
 @source=Automatic generated morphological parsing corrected by Thijs Amersfoort
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-04-13T06:48:25+00:00Z
+@dateWritten=2026-12-09T12:58:17+00:00Z
 
 1655451	
 
@@ -1364,6 +1364,7 @@
 
 
 
+/H
 
 
 
@@ -1388,15 +1389,18 @@
 
 
 
+/T
 
 
 
 
 
 
+/M
 
 
 
+/H
 
 
 
@@ -1406,12 +1410,14 @@
 
 
 
+/M
 
 
 
 
 
 
+/H
 
 
 
@@ -1420,21 +1426,15 @@
 
 
 
+/H
 
 
 
 
 
+/M
 
-
-
-
-
-
-
-
-
-
+/JM
 
 
 
@@ -1455,17 +1455,20 @@
 
 
 2070096	
+/JM
 
 
+/WTJ
 
 
-H
 
 
 
 
 
+/J
 
+/M
 
 
 
@@ -1476,15 +1479,21 @@ H
 
 
 
+/T
 
+/TJ
 
+/TJ
 
+/J
 
 
+/JM
 
 
 
 
+/JM
 
 
 
@@ -1495,9 +1504,10 @@ H
 
 
 
+/J
 
+/M
 
-H
 
 
 
@@ -1507,11 +1517,16 @@ H
 
 
 
+/T
 
+/TJ
 
+/J
 
+/TJ
 
 
+/JM
 
 
 
@@ -1520,6 +1535,7 @@ H
 
 
 
+/J
 
 
 
@@ -1536,14 +1552,18 @@ H
 
 
 
+/H
 
 
 
+/H
 
 
 
+/TJ
 
 
+/J
 
 
 
@@ -1574,36 +1594,16 @@ H
 
 
 
+/T
 
+/J
 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/J
 
 
 
@@ -1649,7 +1649,7 @@ H
 
 
 
-
+/J
 
 
 

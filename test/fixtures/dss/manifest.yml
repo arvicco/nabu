@@ -8,236 +8,237 @@
 # the DSS adapter test asserts slice-level counts, which untrimmed upstream
 # files would false-fail. Re-trim per the README table after any refresh.
 # Pinned upstream commit:
-# 2403d16654984fc5567a5bd263086d9ad2a7a1dd (master, retrieved 2026-07-18).
+# 2403d16654984fc5567a5bd263086d9ad2a7a1dd (master, retrieved 2026-07-18);
+# 18 *_etcbc/g_cons slices re-cut from tf/2.0.6 on 2026-12-12 (README).
 source: dss
 adapter_test:
 retrieved: 2026-07-18
 files:
-  - path: tf/2.0/after.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/after.tf
+  - path: tf/2.0.6/after.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/after.tf
     whole: false
     trim: slice sign+word entries (5192280 B -> 17346 B)
-  - path: tf/2.0/alt.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/alt.tf
+  - path: tf/2.0.6/alt.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/alt.tf
     whole: false
     trim: slice sign entries (4028 B -> 556 B)
-  - path: tf/2.0/biblical.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/biblical.tf
+  - path: tf/2.0.6/biblical.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/biblical.tf
     whole: false
     trim: slice cluster/fragment/line/scroll/word entries (536438 B -> 1760 B)
-  - path: tf/2.0/book.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/book.tf
+  - path: tf/2.0.6/book.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/book.tf
     whole: false
     trim: slice word entries (856457 B -> 1886 B)
-  - path: tf/2.0/chapter.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/chapter.tf
+  - path: tf/2.0.6/chapter.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/chapter.tf
     whole: false
     trim: slice word entries (599762 B -> 1321 B)
-  - path: tf/2.0/cl.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/cl.tf
+  - path: tf/2.0.6/cl.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/cl.tf
     whole: false
     trim: slice word entries (2175309 B -> 8579 B)
-  - path: tf/2.0/cor.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/cor.tf
+  - path: tf/2.0.6/cor.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/cor.tf
     whole: false
     trim: slice sign entries (24721 B -> 899 B)
-  - path: tf/2.0/fragment.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/fragment.tf
+  - path: tf/2.0.6/fragment.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/fragment.tf
     whole: false
     trim: slice fragment+line entries (268441 B -> 1250 B)
-  - path: tf/2.0/full.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/full.tf
+  - path: tf/2.0.6/full.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/full.tf
     whole: false
     trim: slice word entries (3586074 B -> 12538 B)
-  - path: tf/2.0/glyph.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/glyph.tf
+  - path: tf/2.0.6/glyph.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/glyph.tf
     whole: false
     trim: slice sign+word entries (7358405 B -> 26304 B)
-  - path: tf/2.0/gn.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/gn.tf
+  - path: tf/2.0.6/gn.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/gn.tf
     whole: false
     trim: slice word entries (1451933 B -> 6133 B)
-  - path: tf/2.0/halfverse.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/halfverse.tf
+  - path: tf/2.0.6/halfverse.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/halfverse.tf
     whole: false
     trim: header-only (zero in-slice entries) (2552 B -> 552 B)
-  - path: tf/2.0/intl.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/intl.tf
+  - path: tf/2.0.6/intl.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/intl.tf
     whole: false
     trim: header-only (zero in-slice entries) (4993 B -> 589 B)
-  - path: tf/2.0/lang.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/lang.tf
+  - path: tf/2.0.6/lang.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/lang.tf
     whole: false
     trim: slice sign+word entries (418353 B -> 2156 B)
-  - path: tf/2.0/lex.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/lex.tf
+  - path: tf/2.0.6/lex.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/lex.tf
     whole: false
     trim: slice word entries (lex-node block dropped) (4452296 B -> 16715 B)
-  - path: tf/2.0/line.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/line.tf
+  - path: tf/2.0.6/line.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/line.tf
     whole: false
     trim: slice line entries (119086 B -> 1119 B)
-  - path: tf/2.0/md.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/md.tf
+  - path: tf/2.0.6/md.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/md.tf
     whole: false
     trim: slice word entries (26309 B -> 585 B)
-  - path: tf/2.0/merr.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/merr.tf
+  - path: tf/2.0.6/merr.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/merr.tf
     whole: false
     trim: header-only (zero in-slice entries) (555 B -> 540 B)
-  - path: tf/2.0/morpho.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/morpho.tf
+  - path: tf/2.0.6/morpho.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/morpho.tf
     whole: false
     trim: slice word entries (2369611 B -> 8934 B)
-  - path: tf/2.0/nu.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/nu.tf
+  - path: tf/2.0.6/nu.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/nu.tf
     whole: false
     trim: slice word entries (1451288 B -> 6130 B)
-  - path: tf/2.0/oslots.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/oslots.tf
+  - path: tf/2.0.6/oslots.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/oslots.tf
     whole: false
     trim: slice cluster/fragment/line/scroll/word nodes, gap-anchored (14394455 B -> 27047 B)
-  - path: tf/2.0/otext.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/otext.tf
+  - path: tf/2.0.6/otext.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/otext.tf
     whole: true
     trim:
-  - path: tf/2.0/otype.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/otype.tf
+  - path: tf/2.0.6/otype.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/otype.tf
     whole: true
     trim:
-  - path: tf/2.0/ps.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/ps.tf
+  - path: tf/2.0.6/ps.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/ps.tf
     whole: false
     trim: slice word entries (481024 B -> 1044 B)
-  - path: tf/2.0/punc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/punc.tf
+  - path: tf/2.0.6/punc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/punc.tf
     whole: false
     trim: slice word entries (329665 B -> 1611 B)
-  - path: tf/2.0/rec.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/rec.tf
+  - path: tf/2.0.6/rec.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/rec.tf
     whole: false
     trim: slice sign entries (1886681 B -> 3409 B)
-  - path: tf/2.0/rem.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/rem.tf
+  - path: tf/2.0.6/rem.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/rem.tf
     whole: false
     trim: slice sign entries (10396 B -> 1032 B)
-  - path: tf/2.0/script.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/script.tf
+  - path: tf/2.0.6/script.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/script.tf
     whole: false
     trim: slice sign+word entries (61876 B -> 3850 B)
-  - path: tf/2.0/scroll.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/scroll.tf
+  - path: tf/2.0.6/scroll.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/scroll.tf
     whole: false
     trim: slice scroll+fragment+line entries (378532 B -> 1997 B)
-  - path: tf/2.0/sp.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/sp.tf
+  - path: tf/2.0.6/sp.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/sp.tf
     whole: false
     trim: slice word entries (2836506 B -> 9351 B)
-  - path: tf/2.0/st.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/st.tf
+  - path: tf/2.0.6/st.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/st.tf
     whole: false
     trim: slice word entries (871409 B -> 5503 B)
-  - path: tf/2.0/type.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/type.tf
+  - path: tf/2.0.6/type.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/type.tf
     whole: false
     trim: slice sign+cluster+word entries (10781272 B -> 35333 B)
-  - path: tf/2.0/unc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/unc.tf
+  - path: tf/2.0.6/unc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/unc.tf
     whole: false
     trim: slice sign entries (652154 B -> 1749 B)
-  - path: tf/2.0/vac.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/vac.tf
+  - path: tf/2.0.6/vac.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/vac.tf
     whole: false
     trim: slice sign entries (32498 B -> 972 B)
-  - path: tf/2.0/verse.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/verse.tf
+  - path: tf/2.0.6/verse.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/verse.tf
     whole: false
     trim: slice word entries (563822 B -> 1312 B)
-  - path: tf/2.0/vs.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/vs.tf
+  - path: tf/2.0.6/vs.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/vs.tf
     whole: false
     trim: slice word entries (819020 B -> 2144 B)
-  - path: tf/2.0/vt.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/vt.tf
+  - path: tf/2.0.6/vt.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/vt.tf
     whole: false
     trim: slice word entries (838258 B -> 1943 B)
-  - path: tf/2.0/book_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/book_etcbc.tf
+  - path: tf/2.0.6/book_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/book_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (3665019 B -> 10345 B)
-  - path: tf/2.0/g_cons.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/g_cons.tf
+  - path: tf/2.0.6/g_cons.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/g_cons.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (56950 B -> 601 B)
-  - path: tf/2.0/g_lex_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/g_lex_etcbc.tf
+  - path: tf/2.0.6/g_lex_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/g_lex_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (49847 B -> 624 B)
-  - path: tf/2.0/g_nme_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/g_nme_etcbc.tf
+  - path: tf/2.0.6/g_nme_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/g_nme_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (560486 B -> 2332 B)
-  - path: tf/2.0/g_pfm_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/g_pfm_etcbc.tf
+  - path: tf/2.0.6/g_pfm_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/g_pfm_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (8050 B -> 556 B)
-  - path: tf/2.0/g_prs_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/g_prs_etcbc.tf
+  - path: tf/2.0.6/g_prs_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/g_prs_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (1547824 B -> 5886 B)
-  - path: tf/2.0/g_vbe_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/g_vbe_etcbc.tf
+  - path: tf/2.0.6/g_vbe_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/g_vbe_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (6645 B -> 569 B)
-  - path: tf/2.0/g_vbs_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/g_vbs_etcbc.tf
+  - path: tf/2.0.6/g_vbs_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/g_vbs_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (1982 B -> 558 B)
-  - path: tf/2.0/gn_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/gn_etcbc.tf
+  - path: tf/2.0.6/gn_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/gn_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (693422 B -> 1338 B)
-  - path: tf/2.0/lang_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/lang_etcbc.tf
+  - path: tf/2.0.6/lang_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/lang_etcbc.tf
     whole: false
     trim: slice sign+word entries, ETCBC-harmonized layer added 2026-10-01 (13704218 B -> 45756 B)
-  - path: tf/2.0/lex_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/lex_etcbc.tf
+  - path: tf/2.0.6/lex_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/lex_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (1820101 B -> 6399 B)
-  - path: tf/2.0/lex_utf8_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/lex_utf8_etcbc.tf
+  - path: tf/2.0.6/lex_utf8_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/lex_utf8_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (3925646 B -> 16085 B)
-  - path: tf/2.0/morph_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/morph_etcbc.tf
+  - path: tf/2.0.6/morph_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/morph_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (79827 B -> 613 B)
-  - path: tf/2.0/note_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/note_etcbc.tf
+  - path: tf/2.0.6/note_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/note_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (2782 B -> 848 B)
-  - path: tf/2.0/nu_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/nu_etcbc.tf
+  - path: tf/2.0.6/nu_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/nu_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (1508893 B -> 5692 B)
-  - path: tf/2.0/ps_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/ps_etcbc.tf
+  - path: tf/2.0.6/ps_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/ps_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (1505988 B -> 5517 B)
-  - path: tf/2.0/sp_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/sp_etcbc.tf
+  - path: tf/2.0.6/sp_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/sp_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (1285662 B -> 3231 B)
-  - path: tf/2.0/uvf_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/uvf_etcbc.tf
+  - path: tf/2.0.6/uvf_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/uvf_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (488901 B -> 2263 B)
-  - path: tf/2.0/vs_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/vs_etcbc.tf
+  - path: tf/2.0.6/vs_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/vs_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (1586041 B -> 5641 B)
-  - path: tf/2.0/vt_etcbc.tf
-    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0/vt_etcbc.tf
+  - path: tf/2.0.6/vt_etcbc.tf
+    url: https://raw.githubusercontent.com/ETCBC/dss/master/tf/2.0.6/vt_etcbc.tf
     whole: false
     trim: slice word entries, ETCBC-harmonized layer added 2026-10-01 (1637168 B -> 5723 B)

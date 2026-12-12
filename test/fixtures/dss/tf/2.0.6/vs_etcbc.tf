@@ -1,15 +1,17 @@
 @node
 @acronym=dss-additions
-@convertedBy=Martijn Naaijer, Dirk Roorda and Thijs Amersfoort
+@convertedBy=Martijn Naaijer and Dirk Roorda
 @createdBy=Martin G. Abegg, Martijn Naaijer, ETCBC
-@createdDate=2026
-@description=The consonantal representation of the pronominal suffix of a word in BHSA transliteration.
+@createdDate=2020
+@dateWritten=2026-11-04T11:57:59+00:00Z
+@description=Dead Sea Scrolls: additions based on BHSA and machine learning
 @license=Creative Commons Attribution-NonCommercial 4.0 International License
 @licenseUrl=http://creativecommons.org/licenses/by-nc/4.0/
-@source=Automatic generated morphological parsing corrected by Thijs Amersfoort
+@source=Martijn Naaijer's data files, personal communication
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-04-13T06:48:24+00:00Z
+@writtenBy=Text-Fabric
+@dateWritten=2026-11-04T12:00:14+00:00Z
 
 1655451	NA
 NA
@@ -30,13 +32,11 @@ NA
 NA
 NA
 NA
-H
 NA
 NA
 NA
 NA
 NA
-1655477	NA
 NA
 NA
 NA
@@ -45,7 +45,6 @@ NA
 NA
 NA
 NA
-1655487	NA
 NA
 NA
 NA
@@ -56,19 +55,18 @@ NA
 NA
 NA
 NA
-W
 NA
 NA
 NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
 NA
 NA
-1655511	NA
 NA
 NA
 NA
@@ -77,7 +75,6 @@ NA
 NA
 NA
 NA
-1655521	NA
 NA
 NA
 NA
@@ -90,7 +87,6 @@ NA
 NA
 NA
 NA
-1655535	W
 NA
 NA
 NA
@@ -99,13 +95,13 @@ NA
 NA
 NA
 NA
+pual
 NA
 NA
 NA
 NA
 NA
 NA
-1655551	NA
 NA
 NA
 NA
@@ -120,12 +116,13 @@ NA
 NA
 NA
 NA
+pual
 NA
 NA
 NA
+qal
 NA
 NA
-1655572	NA
 NA
 NA
 NA
@@ -136,7 +133,6 @@ NA
 NA
 NA
 NA
-1655584	NA
 NA
 NA
 NA
@@ -153,23 +149,20 @@ NA
 NA
 NA
 NA
-1655602	NA
 NA
+hif
 NA
 NA
 NA
 NA
 NA
 NA
-N
 NA
-W
 NA
 NA
 NA
 NA
 NA
-1655619	NA
 NA
 NA
 NA
@@ -181,17 +174,13 @@ NA
 NA
 NA
 NA
-W
 NA
-1655634	NA
 NA
 NA
 NA
-W
 NA
 NA
 NA
-1655643	NA
 NA
 NA
 NA
@@ -208,13 +197,11 @@ NA
 NA
 NA
 NA
-1655661	W
 NA
 NA
 NA
 NA
 NA
-1655668	NA
 NA
 NA
 NA
@@ -230,9 +217,7 @@ NA
 NA
 NA
 NA
-1655685	NA
 NA
-1655688	NA
 NA
 NA
 NA
@@ -255,8 +240,8 @@ NA
 NA
 NA
 NA
+qal
 NA
-1655713	NA
 NA
 NA
 NA
@@ -271,41 +256,36 @@ NA
 NA
 NA
 NA
+qal
 NA
-1655730	NA
 NA
 NA
 NA
 NA
 NA
-W
 NA
 NA
 NA
-1655741	>
 NA
 NA
 NA
 NA
 NA
-1655748	NA
 NA
 NA
 NA
 NA
 NA
-W
 NA
-W
 NA
 NA
 NA
 NA
 NA
 NA
+qal
 NA
 NA
-1655766	NA
 NA
 NA
 NA
@@ -315,16 +295,12 @@ NA
 NA
 NA
 NA
-W
 NA
 NA
 NA
-1655781	NA
 NA
 NA
 NA
-1655786	NA
-K
 NA
 NA
 NA
@@ -332,7 +308,6 @@ NA
 NA
 NA
 NA
-1655796	NA
 NA
 NA
 NA
@@ -341,7 +316,6 @@ NA
 NA
 NA
 NA
-N
 NA
 NA
 NA
@@ -349,8 +323,8 @@ NA
 NA
 NA
 NA
+qal
 NA
-1655815	NA
 NA
 NA
 NA
@@ -363,7 +337,6 @@ NA
 NA
 NA
 NA
-1655829	NA
 NA
 NA
 NA
@@ -373,9 +346,9 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
-1655842	NA
 NA
 NA
 NA
@@ -386,7 +359,6 @@ NA
 NA
 NA
 NA
-1655854	NA
 NA
 NA
 NA
@@ -396,6 +368,7 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
@@ -410,7 +383,6 @@ NA
 NA
 NA
 NA
-1655879	NA
 NA
 NA
 NA
@@ -422,9 +394,6 @@ NA
 NA
 NA
 NA
-N
-M
-1655894	NA
 NA
 NA
 NA
@@ -441,10 +410,10 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
-1655915	NA
 NA
 NA
 NA
@@ -462,9 +431,9 @@ NA
 NA
 NA
 NA
-1655934	NA
 NA
 NA
+qal
 NA
 NA
 NA
@@ -482,13 +451,10 @@ NA
 NA
 NA
 NA
-W
 NA
 NA
-W
 NA
 NA
-1655961	NA
 NA
 NA
 NA
@@ -504,10 +470,10 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
-1655981	NA
 NA
 NA
 NA
@@ -521,10 +487,10 @@ NA
 NA
 NA
 NA
-1655996	NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
@@ -535,20 +501,19 @@ NA
 NA
 NA
 NA
-1656011	NA
 NA
 NA
 NA
-1656016	NA
 NA
+qal
 NA
 NA
 NA
 NA
 NA
+qal
 NA
 NA
-1656026	NA
 NA
 NA
 NA
@@ -556,7 +521,6 @@ NA
 NA
 NA
 NA
-1656035	NA
 NA
 NA
 NA
@@ -568,12 +532,13 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
+qal
 NA
 NA
 NA
-1656053	NA
 NA
 NA
 NA
@@ -586,7 +551,7 @@ NA
 NA
 NA
 NA
-1656067	NA
+qal
 NA
 NA
 NA
@@ -602,11 +567,11 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
 NA
-1656088	NA
 NA
 NA
 NA
@@ -623,7 +588,7 @@ NA
 NA
 NA
 NA
-1656106	NA
+qal
 NA
 NA
 NA
@@ -637,13 +602,12 @@ NA
 NA
 NA
 NA
-H
 NA
 NA
 NA
 NA
 NA
-1656127	NA
+qal
 NA
 NA
 NA
@@ -654,12 +618,12 @@ NA
 NA
 NA
 NA
-1656139	NA
 NA
 NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
@@ -674,9 +638,9 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
-1656162	NA
 NA
 NA
 NA
@@ -686,7 +650,6 @@ NA
 NA
 NA
 NA
->
 NA
 NA
 NA
@@ -694,7 +657,6 @@ NA
 NA
 NA
 NA
-1656181	NA
 NA
 NA
 NA
@@ -703,7 +665,6 @@ NA
 NA
 NA
 NA
-W
 NA
 NA
 NA
@@ -715,9 +676,9 @@ NA
 NA
 NA
 NA
-1656203	NA
 NA
 NA
+qal
 NA
 NA
 NA
@@ -732,9 +693,9 @@ NA
 NA
 NA
 NA
-1656221	NA
 NA
 NA
+qal
 NA
 NA
 NA
@@ -746,15 +707,16 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
-1656239	NA
 NA
 NA
 NA
+qal
 NA
-1656245	NA
+qal
 NA
 NA
 NA
@@ -766,15 +728,14 @@ NA
 NA
 NA
 NA
-HM
 NA
 NA
 NA
 NA
 NA
-1656264	NA
 NA
 NA
+qal
 NA
 NA
 NA
@@ -789,14 +750,14 @@ NA
 NA
 NA
 NA
-H
+qal
 NA
-1656284	NA
 NA
 NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
@@ -805,16 +766,15 @@ NA
 NA
 NA
 NA
-W
 NA
 NA
->
 NA
 NA
-1656305	NA
 NA
 NA
+qal
 NA
+qal
 NA
 NA
 NA
@@ -823,20 +783,18 @@ NA
 NA
 NA
 NA
-W
 NA
 NA
-1656321	NA
 NA
 NA
 NA
 NA
 NA
+qal
 NA
-K
 NA
-W
 NA
+qal
 NA
 NA
 NA
@@ -844,13 +802,11 @@ NA
 NA
 NA
 NA
-1656340	NA
 NA
 NA
 NA
 NA
 NA
-W
 NA
 NA
 NA
@@ -864,11 +820,11 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
 NA
-1656365	NA
 NA
 NA
 NA
@@ -882,7 +838,6 @@ NA
 NA
 NA
 NA
-1656380	NA
 NA
 NA
 NA
@@ -893,7 +848,6 @@ NA
 NA
 NA
 NA
-1656392	NA
 NA
 NA
 NA
@@ -903,9 +857,6 @@ NA
 NA
 NA
 NA
-N
-M
-1656405	NA
 NA
 NA
 NA
@@ -921,13 +872,11 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
 NA
-N
-M
-1656428	NA
 NA
 NA
 NA
@@ -941,12 +890,13 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
+qal
 NA
 NA
 NA
-H
 NA
 NA
 NA
@@ -959,42 +909,33 @@ NA
 NA
 NA
 NA
-1656461	NA
 NA
 NA
 NA
 NA
 NA
 NA
-W
 NA
 NA
 NA
 NA
-1656474	N
-N
-1656477	NA
 NA
 NA
 NA
 NA
 NA
 NA
-K
 NA
 NA
 NA
-W
 NA
 NA
 NA
 NA
 NA
 NA
-1656496	N
-M
-1656499	NA
 NA
+qal
 NA
 NA
 NA
@@ -1014,11 +955,9 @@ NA
 NA
 NA
 NA
-W
 NA
 NA
 NA
-1656525	NA
 NA
 NA
 NA
@@ -1030,7 +969,6 @@ NA
 NA
 NA
 NA
-1656538	NA
 NA
 NA
 NA
@@ -1045,12 +983,10 @@ NA
 NA
 NA
 NA
-H
 NA
 NA
 NA
 NA
-1656559	NA
 NA
 NA
 NA
@@ -1061,6 +997,7 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
@@ -1071,7 +1008,6 @@ NA
 NA
 NA
 NA
-1656581	NA
 NA
 NA
 NA
@@ -1090,7 +1026,6 @@ NA
 NA
 NA
 NA
-1656601	NA
 NA
 NA
 NA
@@ -1103,36 +1038,28 @@ NA
 NA
 NA
 NA
-H
 NA
 NA
 NA
 NA
 NA
 NA
-W
 NA
-HM
 NA
 NA
 NA
 NA
 NA
 NA
-1657366	NA
-1657368	NA
 NA
 NA
-HJ
 NA
-1657374	NA
 NA
 NA
 NA
 NA
 NA
 NA
-1657382	NA
 NA
 NA
 NA
@@ -1146,13 +1073,11 @@ NA
 NA
 NA
 NA
-1657399	NA
 NA
 NA
 NA
 NA
 NA
-1657406	NA
 NA
 NA
 NA
@@ -1161,7 +1086,6 @@ NA
 NA
 NA
 NA
-H
 NA
 NA
 NA
@@ -1172,18 +1096,13 @@ NA
 NA
 NA
 NA
-1657427	NA
 NA
 NA
 NA
 NA
 NA
 NA
-H
-1657436	NA
 NA
-1657440	HJ
-1657442	NA
 NA
 NA
 NA
@@ -1202,27 +1121,19 @@ NA
 NA
 NA
 NA
-1657462	NA
 NA
-HJ
 NA
 NA
 NA
 NA
-H
 NA
 NA
 NA
-H
 NA
-H
 NA
-HWN
 NA
 NA
 NA
-1657482	NA
-1657484	NA
 NA
 NA
 NA
@@ -1236,17 +1147,14 @@ NA
 NA
 NA
 NA
-1657499	NA
 NA
 NA
 NA
 NA
 NA
-1657506	NA
 NA
 NA
 NA
-HJ
 NA
 NA
 NA
@@ -1255,41 +1163,233 @@ NA
 NA
 NA
 NA
-1657520	NA
 NA
-HJ
 NA
-1657526	NA
 NA
-HWN
+NA
+NA
+NA
+NA
+qal
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+1657365	NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+afel
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+pael
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+pael
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+peal
+NA
+NA
+peal
+NA
+NA
+NA
+NA
+NA
+afel
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+afel
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+peal
+NA
+NA
+NA
+NA
+NA
+peal
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+pael
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+afel
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+pael
+NA
+pael
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+afel
+NA
+NA
+NA
+NA
+NA
+NA
+peal
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+haf
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
 1802285	NA
 NA
 NA
+qal
 NA
-W
 NA
 NA
 NA
+qal
 NA
-M
-1802296	NA
 NA
-M
 NA
+piel
 NA
 NA
-HM
 NA
+qal
 NA
 NA
+qal
 NA
+qal
 NA
+qal
 NA
 NA
 NA
 NA
+qal
 NA
-H
+qal
 NA
 NA
 NA
@@ -1304,27 +1404,29 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
 NA
 NA
 NA
 NA
-1802335	NA
 NA
 NA
 NA
 NA
 NA
 NA
+nif
 NA
 NA
 NA
+qal
 NA
 NA
 NA
+qal
 NA
-1802350	NA
 NA
 NA
 NA
@@ -1333,97 +1435,103 @@ NA
 NA
 NA
 NA
+qal
 NA
 NA
+qal
 NA
 NA
+1850414	NA
 NA
 NA
 NA
-1850415	NA
+peal
 NA
 NA
 NA
-1850421	NA
 NA
 NA
+NA
+NA
+NA
+NA
+NA
+1868315	NA
+NA
+qal
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+qal
 NA
 2070096	NA
 NA
 NA
+qal
 NA
-K
 NA
 NA
 NA
-KH
+qal
 NA
-KH
 NA
 NA
 NA
 NA
 NA
 NA
-2070114	NA
 NA
 NA
 NA
-K
+qal
 NA
 NA
-W
 NA
-W
 NA
-W
+qal
 NA
-W
 NA
 NA
 NA
-2070134	NA
 NA
 NA
 NA
-KH
 NA
 NA
 NA
-K
 NA
-K
 NA
 NA
 NA
 NA
 NA
+qal
 NA
-2070152	NA
 NA
 NA
 NA
-K
+qal
 NA
 NA
-W
 NA
-W
 NA
-W
 NA
-W
 NA
 NA
 NA
-2070170	NA
 NA
 NA
+qal
 NA
 NA
 NA
 NA
-KM
+qal
 NA
 NA
 NA
@@ -1434,26 +1542,22 @@ NA
 NA
 NA
 NA
-KM
 NA
-W
 NA
-W
+qal
 NA
 NA
 NA
-W
 NA
 NA
-2070200	NA
 NA
-W
 NA
 NA
-W
+qal
 NA
 NA
 NA
+qal
 NA
 NA
 NA
@@ -1463,65 +1567,100 @@ NA
 NA
 NA
 NA
-W
-2070225	KM
 NA
 NA
-M
 NA
 NA
+qal
 NA
-KM
 NA
 NA
 NA
 NA
 NA
-KM
-2070240	NA
 NA
 NA
-M
+qal
 NA
-KM
 NA
 NA
-M
 NA
 NA
-KH
 NA
 NA
 NA
 NA
-KH
 NA
 NA
 NA
 NA
 NA
-KH
 NA
 NA
-KH
-2070267	NA
-M
 NA
 NA
 NA
-KH
+qal
 NA
 NA
 NA
-KH
+NA
+NA
+NA
+qal
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+piel
+NA
+NA
+NA
+NA
+piel
+NA
+NA
+NA
+qal
+NA
+NA
+NA
+NA
+qal
+NA
+NA
+NA
+NA
+NA
+qal
+NA
+NA
+qal
+NA
+NA
+qal
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
+NA
 2071910	NA
+qal
+NA
+NA
+qal
 NA
 NA
 NA
 NA
-KM
-NA
-NA
+qal
 NA
 NA
 NA

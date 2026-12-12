@@ -3,13 +3,15 @@
 @convertedBy=Martijn Naaijer and Dirk Roorda
 @createdBy=Martin G. Abegg, Martijn Naaijer, ETCBC
 @createdDate=2020
+@dateWritten=2026-11-04T12:00:10+00:00Z
 @description=Dead Sea Scrolls: additions based on BHSA and machine learning
 @license=Creative Commons Attribution-NonCommercial 4.0 International License
 @licenseUrl=http://creativecommons.org/licenses/by-nc/4.0/
 @source=Martijn Naaijer's data files, personal communication
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2023-08-21T08:34:07Z
+@writtenBy=Text-Fabric
+@dateWritten=2026-11-10T06:10:49+00:00Z
 
 1802285	NA
 m

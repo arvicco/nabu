@@ -9,7 +9,7 @@
 @source=Automatic generated morphological parsing corrected by Thijs Amersfoort
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-04-13T06:48:25+00:00Z
+@dateWritten=2026-12-09T12:58:17+00:00Z
 
 1655451	בְּ
 חרובה
@@ -1347,7 +1347,6 @@
 עַל
 הַ
 שַׁעַר
-1868323	
 1868326	הלך
 תֹּולָע
 2070096	בְּ

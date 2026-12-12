@@ -1,7 +1,8 @@
 # DSS fixture — Dead Sea Scrolls (Abegg/ETCBC, P30-5)
 
-Byte-verbatim trimmed slices of the frozen `tf/2.0` Text-Fabric dataset of
-[github.com/ETCBC/dss](https://github.com/ETCBC/dss).
+Byte-verbatim trimmed slices of the `tf/2.0.6` Text-Fabric dataset of
+[github.com/ETCBC/dss](https://github.com/ETCBC/dss) (cut from `tf/2.0`,
+re-pinned 2026-12-12 — see "The tf/2.0.6 re-pin" below).
 
 - **Retrieved:** 2026-07-18, from commit
   `2403d16654984fc5567a5bd263086d9ad2a7a1dd` (master), via raw GETs of
@@ -83,6 +84,21 @@ openscriptures HebrewStrong.xml the same fold. Against the trimmed
 `test/fixtures/hebrew-lexicon` slice the number is 19/372 (that fixture
 is itself a trim). Measured and journaled (02-sources row 88) — the join
 is NOT built.
+
+## The tf/2.0.6 re-pin (2026-12-12)
+
+The fixture directory moved from `tf/2.0/` to `tf/2.0.6/` (release v2.0.6,
+2026-12-09; repository commit `039e5370` or later — the cone was read at
+the head of 2026-12-12). Of the 79 upstream files, 61 are byte-identical
+between `tf/2.0` and `tf/2.0.6` (otype/otext included), so their slices
+stand as cut. The 18 that differ — `g_cons`, `g_lex/g_nme/g_pfm/g_prs/
+g_vbe/g_vbs_etcbc`, `gn/lex/lex_utf8/morph/note/nu/ps/sp/uvf/vs/vt_etcbc`
+— were re-cut from `tf/2.0.6` over the same keep set (the union of every
+node the slices already carried), headers and value lines byte-verbatim;
+the same re-cut over `tf/2.0` reproduces the old slices byte-identically.
+Visible in the slices: 11Q19 word 1868317's `note_etcbc` is rewritten in
+English, word 1868323 gains a note, and several `vt_etcbc` values move
+from `ptca` to `ptcp`.
 
 ## Trim recipe (scripted; re-run per this table after any refresh)
 

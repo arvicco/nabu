@@ -9,7 +9,7 @@
 @source=Automatic generated morphological parsing corrected by Thijs Amersfoort
 @valueType=str
 @writtenBy=Text-Fabric
-@dateWritten=2026-04-13T06:48:24+00:00Z
+@dateWritten=2026-12-09T12:58:17+00:00Z
 
 1868316	W
 <FJTMH
