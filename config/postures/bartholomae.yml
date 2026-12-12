@@ -1,0 +1,15 @@
+sources:
+  bartholomae:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only"}
+    lect: {posture: identity, note: "bare ave and peo per entry, both registry anchors; the
+        Gathic / Young Avestan split is Bartholomae's per-article tag (j, g, jg …) and mixed
+        within one book, so it rides the aiw_language annotation and no ave stage is claimed
+        source-wide"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        work's own publication year (Strassburg, 1904) is edition-class, which the inference
+        law excludes"}
+    places: {posture: unplaced, note: "place, river and people names of the Avesta and the
+        Achaemenid inscriptions ride entry bodies, never a document place"}
+    script: {posture: qualified, note: "Bartholomae's Latin-letter transliteration (with
+        Greek ϑ δ γ), never the Avestan or Old Persian cuneiform script"}

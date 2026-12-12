@@ -1,0 +1,25 @@
+bartholomae:
+  adapter: Nabu::Adapters::Bartholomae
+  adopted: "2026-12-13"
+  axes: [iranian]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 7,959 entries (ave 7,654, peo
+                 # 305), 0 errored, 6,751 carrying the draft English layer,
+                 # 1,070 without a German meaning (dry parse 2026-12-13 of
+                 # the v6.9 page, 20,027,659 bytes, sha256 49fbf526…adefb20;
+                 # the page's own data array holds 7,959 articles);
+                 # eyeball `nabu define ahura`.
+  # Christian Bartholomae, Altiranisches Wörterbuch (Strassburg, 1904), in
+  # the edition of the Corpus Avesticum Berolinense (Alberto Cantera, FU
+  # Berlin), CAB edition v6.9 — the library's first Avestan dictionary:
+  # Avestan and Old Persian headwords in Bartholomae's transliteration,
+  # German articles, CAB's draft English glosses as a separate layer. ONE
+  # static page (cab.geschkult.fu-berlin.de/dictionaries/
+  # Bartholomae_Dictionary.html) whose aiw-data script is the dictionary
+  # as JSON; FileFetch with a sha256 pin. Licence, the site-wide notice
+  # verbatim: "Corpus Avesticum Berolinense © 2018 by Alberto Cantera is
+  # licensed under Creative Commons Attribution-NonCommercial-ShareAlike
+  # 4.0 International" — the 1904 print is public domain, the encoding
+  # and the English glosses are CAB's → nc. robots.txt 404 (no rules).
+  # Family aiw-json.
+  sync_policy: manual
