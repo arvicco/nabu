@@ -1,0 +1,31 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+# URLs are pinned at commit 8c00cb244761aa23659421a8cbbbf7a3b27b7d59 (the
+# retrieval snapshot; master moves).
+source: abbott-smith
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: abbott-smith.tei.xml
+    url: https://raw.githubusercontent.com/translatable-exegetical-tools/Abbott-Smith/8c00cb244761aa23659421a8cbbbf7a3b27b7d59/abbott-smith.tei.xml
+    whole: false
+    trim: >-
+      byte-verbatim line ranges — header, letter Α (α, ἀγαπάω, ἀγάπη), letter Γ
+      (the γαμίζω/γαμίσκω superEntry), letter Ε (ἐνκαίνια), the Appendix A head
+      and two rows; closing tags re-added (5.7 MB -> 13 KB)
+  - path: abbott-smith.tei_lemma.xml
+    url: https://raw.githubusercontent.com/translatable-exegetical-tools/Abbott-Smith/8c00cb244761aa23659421a8cbbbf7a3b27b7d59/abbott-smith.tei_lemma.xml
+    whole: false
+    trim: header + the ἀγάπη entry, closing tags re-added — the rejected twin's specimen
+  - path: gnt2asLookups.js
+    url: https://raw.githubusercontent.com/translatable-exegetical-tools/Abbott-Smith/8c00cb244761aa23659421a8cbbbf7a3b27b7d59/gnt2asLookups.js
+    whole: false
+    trim: the first 20 lines — the rejected lookup table's specimen
+  - path: releases/v0.1/abbott-smith.v0.1.xml
+    url: https://raw.githubusercontent.com/translatable-exegetical-tools/Abbott-Smith/8c00cb244761aa23659421a8cbbbf7a3b27b7d59/releases/v0.1/abbott-smith.v0.1.xml
+    whole: false
+    trim: the first 36 lines + the α|G1 entry line — a superseded release's specimen
+  - path: releases/sword/abbott-smith.osis.xml
+    url: https://raw.githubusercontent.com/translatable-exegetical-tools/Abbott-Smith/8c00cb244761aa23659421a8cbbbf7a3b27b7d59/releases/sword/abbott-smith.osis.xml
+    whole: false
+    trim: the first 21 lines — the SWORD conversion's specimen

@@ -1,0 +1,20 @@
+abbott-smith:
+  adapter: Nabu::Adapters::AbbottSmith
+  adopted: "2026-12-13"
+  axes: [classical, biblical]
+  wired: false   # EXPECT (dry parse of the full abbott-smith.tei.xml, 2026-12-13):
+                 # 1 dictionary doc → 5,896 grc entries, 0 errored; 257 Appendix A
+                 # principal-parts rows skipped inside the file; 17 files skipped
+                 # by rule (the tei_lemma twin, gnt2asLookups.js, the 12 pre-1.0
+                 # release files under releases/v*/, the 2 SWORD files, the PDF
+                 # scan). 45,148 citations, 37,346 onto SBLGNT books. Clone ~97 MB
+                 # (the 32 MB PDF and its history); parse ~1.5 s. Eyeball nabu
+                 # define ἀγάπη (gloss "love", Strong's G26, LXX אַהֲבָה, NT
+                 # citations resolving onto sblgnt), then flip.
+  # G. Abbott-Smith, A Manual Greek Lexicon of the New Testament (New
+  # York: Scribner's, 1922), the TEI edition of the translatable-exegetical-
+  # tools project (CrossWire TEI dialect). LICENSE: README verbatim "The
+  # lexicon (abbott-smith.tei.xml), including the marked up version in this
+  # repository, is in the public domain." (read 2026-12-13) → open.
+  # Upstream finished in 2017 and is touched rarely → manual.
+  sync_policy: manual

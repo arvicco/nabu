@@ -467,6 +467,16 @@ sources:
     # band, and no finer per-entry date exists in the asset. The
     # Glossaire français shelf (fro) keeps its bare Old French anchor.
     lat: { lect: "lat:med", tier: approximation }
+  abbott-smith:
+    # Abbott-Smith's Manual Greek Lexicon is by title and scope a lexicon
+    # of the New Testament: its headwords are the NT vocabulary, and its
+    # preface calls "the diction of the apostolic writers" "simply the
+    # common speech of the Greek-speaking world at the time when the New
+    # Testament books were written" — the registry's Koine stage,
+    # grc:koi. The shelf stores grc (the house Ancient Greek tag
+    # LSJ carries); this row transcribes the book's own definition onto
+    # the existing node.
+    grc: { lect: "grc:koi", tier: certain }
   lane-lexicon:
     # Lane's Arabic-English Lexicon is by title page and scope a lexicon
     # of the CLASSICAL language: compiled from the classical Arabic
