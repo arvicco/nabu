@@ -3,9 +3,10 @@
 require "test_helper"
 
 # Wiktionary-Latin: the lang_code "la" split of kaikki's wiktextract
-# extraction on the shared WiktionaryKaikki base. Trimmed-real fixture: 2
-# raw-dump records (amicus noun · amici, a form-of record), selected by
-# rule (README). Stored code lat.
+# extraction on the shared WiktionaryKaikki base, with the family's
+# form-of opt-in on. Trimmed-real fixture: 3 raw-dump records (euro, a
+# record mixing a form-of sense and a lemma sense · the amicus noun · amici,
+# a form-of-only record), selected by rule (README). Stored code lat.
 class WiktionaryLaTest < Minitest::Test
   include KaikkiShelfChecks
 
@@ -14,6 +15,7 @@ class WiktionaryLaTest < Minitest::Test
   def kaikki_filename = "kaikki.org-dictionary-Latin.jsonl"
   def kaikki_url = "https://kaikki.org/dictionary/Latin/"
   def kaikki_language = "lat"
+  # 3 records, the form-of-only amici skipped by rule.
   def kaikki_entry_count = 2
 
   def test_the_lemma_reads_with_its_gloss_and_etymon
@@ -24,12 +26,23 @@ class WiktionaryLaTest < Minitest::Test
     assert(entry.reflexes.any? { |r| !r.etymon? && r.lang_code == "it" && r.word == "amico" })
   end
 
-  # The family rule: a form-of record is an entry like any other — Latin's
-  # 838,821 of 893,463 records ride this path.
-  def test_a_form_of_record_is_kept_as_its_own_entry
-    entry = kaikki_document.entries.find { |e| e.entry_id == "amici:noun" }
-    assert_equal "inflection of amīcus", entry.gloss
-    assert_equal "lat", entry.language
+  def test_the_shelf_opts_into_the_form_of_rule
+    assert Nabu::Adapters::WiktionaryLa.skip_form_of_only?
+  end
+
+  def test_a_form_of_only_record_is_skipped_and_counted_by_rule
+    assert_equal %w[euro:noun amicus:noun], kaikki_document.map(&:entry_id)
+    skips = kaikki_adapter_class.new.discovery_skips(kaikki_fixtures)
+    assert_equal 1, skips.skipped_by_rule
+    assert_equal 0, skips.unrecognized
+    assert_equal ["1 form-of-only records skipped by rule: inflected forms are answered by the lemma layer"],
+                 skips.notes
+  end
+
+  def test_a_record_mixing_lemma_and_form_of_senses_is_kept_whole
+    euro = kaikki_document.entries.find { |e| e.entry_id == "euro:noun" }
+    assert_includes euro.body, "dative/ablative singular of eurus"
+    assert_includes euro.body, "Euro (monetary unit)"
   end
 
   def test_the_registry_row_waits_unwired_on_the_wiktextract_module
