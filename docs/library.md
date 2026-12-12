@@ -2980,8 +2980,9 @@ Allison, Rob Teare and others): Manx Gaelic written before 1930 — the
 1763 Gospels and Acts, Bishop Wilson's sermons, the Book of Homilies,
 catechisms and tracts, carvals and ballads, newspaper prose, the Manx
 abstracts of the Acts of Tynwald, and the papers of the fisherman-poet
-Edward Faragher (437 works / 28,570 lines). Period English rides beside
-the Manx where it is itself old. The first Manx in the library.
+Edward Faragher — with the anonymous prints of 1930–1947 beside them (the
+later Acts abstracts, newspaper reports, a carol). Period English rides
+beside the Manx where it is itself old. The first Manx in the library.
 
 **`ambuda`** — Ambuda's volunteer-proofed Sanskrit library in
 Devanāgarī: some 80 Upaniṣads, about two hundred stotras, the Vedānta

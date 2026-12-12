@@ -6,13 +6,15 @@ require "fileutils"
 
 # Manx texts: the manx-search-data corpus, one document per WORK directory
 # (manifest.json.txt + document.csv + license.txt), one passage per CSV row
-# carrying Manx, ONLY the works dated before 1930. The fixture
-# (test/fixtures/manx-texts/README.md names every grain) is a repository-
-# shaped tree/ with four real works — Edward Faragher's hymn (whole; the
-# Diplomatic column), the 1823 tract Balley-beg (period English, the Manx
-# Original column, pages), the 1908 Acts abstracts (an "en" row) and the
-# Brooillagh fragment collection (no manifest date: the rows' own Date
-# cells) — the 1939 Giense Manninagh as the modern rejected specimen, the
+# carrying Manx, ONLY the works dated before 1930 plus the anonymous works
+# published to 1955. The fixture (test/fixtures/manx-texts/README.md names
+# every grain) is a repository-shaped tree/ with five real works — Edward
+# Faragher's hymn (whole; the Diplomatic column), the 1823 tract Balley-beg
+# (period English, the Manx Original column, pages), the 1908 Acts
+# abstracts (an "en" row), the Brooillagh fragment collection (no manifest
+# date: the rows' own Date cells) and the anonymous 1939 newspaper report
+# Giense Manninagh — the 1939 letter of J. Gell (a named author) and the
+# anonymous 1975 column Ard-choonceil as the modern rejected specimens, the
 # Carn collection's licence note and readme, and the root README.md and
 # LICENSE; plus defects/ holding Ned Beg's Parable, whose CSV carries a
 # Windows-1252 byte. No network: fetch runs against a local git repo.
@@ -25,7 +27,9 @@ class ManxTextsTest < Minitest::Test
   DEFECTS = File.join(FIXTURES, "defects")
   ADAPTER = Nabu::Adapters::ManxTexts
   URN = "urn:nabu:manx-texts:"
-  TAKEN = %w[Acts-1908 Balley-beg-ayns-sleityn-y-Raank Brooillagh NedBeg-Ayr-yn-Toilshey].freeze
+  TAKEN = %w[Acts-1908 Balley-beg-ayns-sleityn-y-Raank Brooillagh Giense-Manninagh-1939
+             NedBeg-Ayr-yn-Toilshey].freeze
+  GIENSE = File.join("OpenData", "secular printed material - 1921 - 1973", "Giense Manninagh")
 
   def conformance_adapter = ADAPTER.new
   def conformance_workdir = TREE
@@ -56,22 +60,51 @@ class ManxTextsTest < Minitest::Test
 
   # --- discover: the rights cut and the grains ---------------------------------
 
-  def test_discover_yields_the_pre_1930_works_by_ident
+  def test_discover_yields_the_pre_1930_and_the_anonymous_pre_1956_works_by_ident
     assert_equal TAKEN.map { |ident| "#{URN}#{ident}" }, ADAPTER.new.discover(TREE).map(&:id)
   end
 
-  def test_the_modern_work_and_the_furniture_skip_by_rule
+  def test_the_modern_works_and_the_furniture_skip_by_rule
     skips = ADAPTER.new.discovery_skips(TREE)
-    assert_equal 5, skips.skipped_by_rule
+    assert_equal 6, skips.skipped_by_rule
     assert skips.clean?, skips.notes.inspect
     assert_equal [
       "LICENSE: skipped by rule — the MIT licence of the repository's validation code — not a data licence",
       "OpenData/Carn/README.md: skipped by rule — a collection readme (no work of its own)",
       "OpenData/Carn/license.txt: skipped by rule — a collection-level licence note (no work of its own)",
       "README.md: skipped by rule — the repository readme (the corpus's aims and layout)",
-      "OpenData/secular printed material - 1921 - 1973/Giense Manninagh: skipped by rule — a modern work " \
-      "(dated 1939-02-17, after the 1930 cut) — in copyright, out of scope"
+      "OpenData/secular printed material - 1921 - 1973/Correspondence in Manx 2: skipped by rule — a modern " \
+      "work (dated 1939-01-24, after the 1930 cut; author J. Gell, not anonymous) — in copyright, out of scope",
+      "OpenData/secular printed material - 1974 - 1990/Fockle Ayns Dty Cleash/Ard-choonceil: skipped by rule — " \
+      "an anonymous modern work (dated 1975-03-01, after 1955 — under 70 years from publication) — in " \
+      "copyright, out of scope"
     ], skips.notes
+  end
+
+  # Anonymous means the manifest's author statement reads "unknown" and
+  # nothing else: a named likely author, a named original poet or a missing
+  # author field is not a statement of anonymity.
+  def test_only_an_author_stated_unknown_is_anonymous
+    {
+      { "author" => "Unknown" } => true,
+      { "author" => " unknown " } => true,
+      { "Author" => "unknown" } => true,
+      { "author" => "unknown, Manx read out by Archdeacon Kewley, likely author of the Manx" } => false,
+      { "author" => "Unknown / William Wordsworth (in notes)" } => false,
+      { "author" => "Breagagh" } => false,
+      {} => false
+    }.each do |author, taken|
+      Dir.mktmpdir do |dir|
+        work = File.join(dir, GIENSE)
+        FileUtils.mkdir_p(work)
+        FileUtils.cp_r(Dir[File.join(TREE, GIENSE, "*")], work)
+        path = File.join(work, "manifest.json.txt")
+        manifest = JSON.parse(File.read(path, encoding: "bom|utf-8")).except("author")
+        File.write(path, JSON.generate(manifest.merge(author)))
+        expected = taken ? ["#{URN}Giense-Manninagh-1939"] : []
+        assert_equal expected, ADAPTER.new.discover(dir).map(&:id), author.inspect
+      end
+    end
   end
 
   def test_an_undated_work_skips_and_a_stray_file_is_unrecognized
@@ -158,6 +191,19 @@ class ManxTextsTest < Minitest::Test
     assert_equal "gv", heading.language
     refute heading.annotations.key?("english"), "the Acts' English layer is the transcriber's (CC BY), not period"
     assert_equal({ "iMuseum" => "MS D200" }, doc.metadata["archive_refs"])
+  end
+
+  def test_the_anonymous_1939_report_is_taken_with_its_period_english
+    doc = document("Giense-Manninagh-1939")
+    assert_equal "Giense Manninagh ec Rhumsaa", doc.title
+    assert_equal (1..11).map { |n| "#{doc.urn}:#{n}" }, doc.map(&:urn)
+    assert_equal "GIENSE MANNINAGH EC RHUMSAA", passage(doc, 1).text
+    assert_equal "MANX GIENSE AT RAMSEY", passage(doc, 1).annotations["english"]
+    meta = doc.metadata
+    assert_equal({ "not_before" => 1939, "not_after" => 1939, "raw" => "1939-02-17", "basis" => "created" },
+                 meta["date"])
+    assert_equal "Unknown", meta["author"]
+    assert_equal "kept: the period English, stated public domain", meta["english"]
   end
 
   def test_the_fragment_collection_dates_by_its_rows

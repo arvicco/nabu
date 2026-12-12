@@ -3,7 +3,7 @@
 #
 # Files from the Manx corpus repository (github.com/david-allison/manx-search-data,
 # master at cde76d2, 2026-12-07), commit-addressed raw URLs. tree/ and defects/
-# prefix upstream's own paths. Four CSVs and one CSV specimen are trims, so
+# prefix upstream's own paths. Four CSVs and two CSV specimens are trims, so
 # adapter_test stays null.
 source: manx-texts
 adapter_test:
@@ -81,16 +81,40 @@ files:
   url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/NedBeg/Ayr%20yn%20Toilshey/manifest.json.txt
   whole: true
   trim: none
-- path: "tree/OpenData/secular printed material - 1921 - 1973/Giense Manninagh/document.csv"
-  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Giense%20Manninagh/document.csv
+- path: "tree/OpenData/secular printed material - 1921 - 1973/Correspondence in Manx 2/document.csv"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Correspondence%20in%20Manx%202/document.csv
   whole: false
   trim: "the header line only (the rejected modern specimen keeps no text)"
+- path: "tree/OpenData/secular printed material - 1921 - 1973/Correspondence in Manx 2/license.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Correspondence%20in%20Manx%202/license.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/secular printed material - 1921 - 1973/Correspondence in Manx 2/manifest.json.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Correspondence%20in%20Manx%202/manifest.json.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/secular printed material - 1921 - 1973/Giense Manninagh/document.csv"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Giense%20Manninagh/document.csv
+  whole: true
+  trim: none
 - path: "tree/OpenData/secular printed material - 1921 - 1973/Giense Manninagh/license.txt"
   url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Giense%20Manninagh/license.txt
   whole: true
   trim: none
 - path: "tree/OpenData/secular printed material - 1921 - 1973/Giense Manninagh/manifest.json.txt"
   url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Giense%20Manninagh/manifest.json.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/secular printed material - 1974 - 1990/Fockle Ayns Dty Cleash/Ard-choonceil/document.csv"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201974%20-%201990/Fockle%20Ayns%20Dty%20Cleash/Ard-choonceil/document.csv
+  whole: false
+  trim: "the header line only (the rejected modern specimen keeps no text)"
+- path: "tree/OpenData/secular printed material - 1974 - 1990/Fockle Ayns Dty Cleash/Ard-choonceil/license.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201974%20-%201990/Fockle%20Ayns%20Dty%20Cleash/Ard-choonceil/license.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/secular printed material - 1974 - 1990/Fockle Ayns Dty Cleash/Ard-choonceil/manifest.json.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201974%20-%201990/Fockle%20Ayns%20Dty%20Cleash/Ard-choonceil/manifest.json.txt
   whole: true
   trim: none
 - path: tree/README.md
