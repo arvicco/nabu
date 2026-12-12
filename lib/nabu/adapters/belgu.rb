@@ -75,7 +75,9 @@ module Nabu
     # its transcription as the text (script Latn, text_layer
     # transcription). Annotations name the edition (label + siglum), the
     # shown line number, the edition's record id and the face or section
-    # heading.
+    # heading. The "transcription" annotation is a declared searchable
+    # layer (Nabu::AnnotationKeys, folded as the passage's otk), so
+    # `search --annotations` finds a runic line by the Latin a reader types.
     #
     # The ◇ lines: a sign of disputed value — the site keeps bitig.kz's
     # stored font keys in the original font and never maps the line to
