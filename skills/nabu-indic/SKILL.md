@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: indic
   origin: hand-tuned
-  sources: "ambuda dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gretil gretil-legacy gu-wikisource kannada-texts madurai mahan-kosh mw nabu-data osbct paramara prakrit-texts sarit shabados siddham sii-clean suttacentral tamilex te-wikisource tipitaka-lk ud vedaweb wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pra wiktionary-si wiktionary-ta wiktionary-te"
+  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gu-wikisource kannada-texts madurai mahan-kosh mw nabu-data osbct paramara prakrit-texts pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex te-wikisource tipitaka-lk ud vcp vedaweb wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
 ---
 
 # The Indologist — the `indic` desk
@@ -24,6 +24,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | Source | Upstream | License class |
 | --- | --- | --- |
 | `ambuda` | Ambuda — the online Sanskrit library (TEI export) | attribution |
+| `ap90` | Apte — The Practical Sanskrit-English Dictionary, 1890 (Cologne CDSL) | nc |
+| `bhsd` | Edgerton — Buddhist Hybrid Sanskrit Dictionary (Cologne CDSL) | nc |
 | `dacon` | DACON — Diachronic Annotated Corpus of Newar (O'Neill & Meelen) | attribution |
 | `dcs` | Digital Corpus of Sanskrit (DCS) — gold lemmatized CoNLL-U | attribution |
 | `dharma-deccan` | DHARMA Task Force B — South Asian inscriptions (Deccan, Āndhra, Karnataka, Odisha, Bengal, Gujarat) | attribution |
@@ -31,6 +33,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `dharma-tamil` | DHARMA Tamil-country epigraphy (Task Force A) | attribution |
 | `dpd` | Digital Pāḷi Dictionary — dpd-db release text export | nc |
 | `dsbc` | Digital Sanskrit Buddhist Canon (DSBC, University of the West) | nc |
+| `gra` | Grassmann — Wörterbuch zum Rig-Veda (Cologne CDSL) | nc |
 | `gretil` | GRETIL — Göttingen Register of Electronic Texts in Indian Languages (TEI corpus) | nc |
 | `gretil-legacy` | GRETIL legacy e-texts — Prakrit, New Indo-Aryan and Dravidian collections | nc |
 | `gu-wikisource` | Gujarati Wikisource — the bhakti cone (Narsinh Mehta · Mirabai · Dayaram · Akho · Premanand; Bruhat Kavyadohan) | attribution |
@@ -42,21 +45,27 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `osbct` | Sixth Buddhist Council Tipiṭaka (Chaṭṭhasaṅgītipiṭaka) — Unicode corpus (IEBH / BTHAR) | nc |
 | `paramara` | Paramāra epigraphy — the Siddham network's Zenodo community (PennGlobal PMR texts) | attribution |
 | `prakrit-texts` | Prakrit Digital Texts Project — Prakrit literature in TEI (A. Ollett) | attribution |
+| `pw` | Böhtlingk — Sanskrit-Wörterbuch in kürzerer Fassung (Cologne CDSL) | nc |
+| `pwg` | Böhtlingk–Roth — Sanskrit-Wörterbuch, the great Petersburg dictionary (Cologne CDSL) | nc |
 | `sarit` | SARIT — Search and Retrieval of Indic Texts (scholarly TEI editions) | attribution |
 | `shabados` | Shabad OS — Gurbāṇī and Panthic texts (Gurmukhī primary text) | open |
 | `siddham` | Siddham Epigraphic Archive — texts in EpiDoc (Gupta-age Sanskrit epigraphy) | attribution |
 | `sii-clean` | South Indian Inscriptions — DHARMA editions and conversions | attribution |
+| `skd` | Rādhākāntadeva — Śabdakalpadruma (Cologne CDSL) | nc |
 | `suttacentral` | SuttaCentral — bilara-data segmented canon (Pali Tipiṭaka + Chinese Āgamas + aligned English) | open |
 | `tamilex` | TAMILEX — critical editions of the classical Tamil corpus (Universität Hamburg) | nc |
 | `te-wikisource` | Telugu Wikisource — the classical cone (kāvya, prabandha, śataka; prints to 1930) | attribution |
 | `tipitaka-lk` | tipitaka.lk — Buddha Jayanthi Tripiṭaka and aṭṭhakathā, Pāli and Sinhala (Path Nirvana) | research_private |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
+| `vcp` | Tārānātha Tarkavācaspati — Vācaspatyam (Cologne CDSL) | nc |
 | `vedaweb` | VedaWeb — the Rigveda with the University of Zurich morphological annotation (Cologne Center for eHumanities) | attribution |
 | `wiktionary-dv` | Wiktionary Dhivehi — kaikki.org machine-readable extract | attribution |
 | `wiktionary-kn` | Wiktionary Kannada — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ml` | Wiktionary Malayalam — kaikki.org machine-readable extract | attribution |
 | `wiktionary-pa` | Wiktionary Punjabi — kaikki.org machine-readable extract | attribution |
+| `wiktionary-pi` | Wiktionary Pali — kaikki.org machine-readable extract | attribution |
 | `wiktionary-pra` | Wiktionary Prakrit — kaikki.org machine-readable extract | attribution |
+| `wiktionary-sa` | Wiktionary Sanskrit — kaikki.org machine-readable extract | attribution |
 | `wiktionary-si` | Wiktionary Sinhala — kaikki.org machine-readable extract | attribution |
 | `wiktionary-ta` | Wiktionary Tamil — kaikki.org machine-readable extract | attribution |
 | `wiktionary-te` | Wiktionary Telugu — kaikki.org machine-readable extract | attribution |

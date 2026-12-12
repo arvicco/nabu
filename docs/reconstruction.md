@@ -35,7 +35,7 @@ The sister repositories are `kind: module` sources like any other: `bin/nabu syn
 
 Every registered source falls in exactly one class: the route by which its canonical asset would come back.
 
-### Re-fetched from stable public URLs — `public_stable`, 419 sources
+### Re-fetched from stable public URLs — `public_stable`, 453 sources
 
 The adapter fetches each of these unattended from stable public URLs, and the enable/sync commands expand axis and group names — so pick the grain you actually want, from one source to the whole library; no per-source inventory is needed here.
 
@@ -51,19 +51,19 @@ bin/nabu enable SLUG && bin/nabu sync SLUG
 bin/nabu enable korean && bin/nabu sync korean
 ```
 
-[`classical`](axes.md#classical) (41), [`romance`](axes.md#romance) (47),
-[`epigraphy`](axes.md#epigraphy) (52), [`slavic`](axes.md#slavic) (43),
-[`germanic`](axes.md#germanic) (66), [`celtic`](axes.md#celtic) (13),
-[`italic`](axes.md#italic) (13), [`etym`](axes.md#etym) (29),
+[`classical`](axes.md#classical) (42), [`romance`](axes.md#romance) (47),
+[`epigraphy`](axes.md#epigraphy) (52), [`slavic`](axes.md#slavic) (48),
+[`germanic`](axes.md#germanic) (70), [`celtic`](axes.md#celtic) (18),
+[`italic`](axes.md#italic) (13), [`etym`](axes.md#etym) (38),
 [`biblical`](axes.md#biblical) (33), [`hebrew`](axes.md#hebrew) (19),
 [`syriac`](axes.md#syriac) (8), [`ethiopic`](axes.md#ethiopic) (5),
 [`arabic`](axes.md#arabic) (16), [`hittite`](axes.md#hittite) (5),
 [`cuneiform`](axes.md#cuneiform) (17), [`egyptian`](axes.md#egyptian) (14),
-[`iranian`](axes.md#iranian) (8), [`indic`](axes.md#indic) (37),
-[`buddhist`](axes.md#buddhist) (16), [`tibetan`](axes.md#tibetan) (16),
+[`iranian`](axes.md#iranian) (10), [`indic`](axes.md#indic) (46),
+[`buddhist`](axes.md#buddhist) (17), [`tibetan`](axes.md#tibetan) (16),
 [`korean`](axes.md#korean) (13), [`sea`](axes.md#sea) (12), [`sinitic`](axes.md#sinitic) (32),
-[`japonic`](axes.md#japonic) (17), [`turkic`](axes.md#turkic) (14),
-[`mongolic`](axes.md#mongolic) (7), [`americas`](axes.md#americas) (4),
+[`japonic`](axes.md#japonic) (18), [`turkic`](axes.md#turkic) (15),
+[`mongolic`](axes.md#mongolic) (7), [`americas`](axes.md#americas) (6),
 [`africa`](axes.md#africa) (3), [`baltic`](axes.md#baltic) (5),
 [`pacific`](axes.md#pacific) (3), [`local`](axes.md#local) (5).
 
@@ -135,11 +135,12 @@ The shelves are the instance's own holdings, kept under `local/`: no upstream se
 
 ### The attic — what no re-fetch restores
 
-Some canonical trees keep files their upstream has since deleted, preserved under `canonical/<slug>/.attic/` by the fetch. These are the honest irreplaceables: no re-fetch restores those bytes, and a backup is the only route back for them. On the reference instance this book was generated from, 15 sources carry an attic:
+Some canonical trees keep files their upstream has since deleted, preserved under `canonical/<slug>/.attic/` by the fetch. These are the honest irreplaceables: no re-fetch restores those bytes, and a backup is the only route back for them. On the reference instance this book was generated from, 20 sources carry an attic:
 
-`betamasaheft-works`, `cbeta`, `dcs`, `dharma-javanese-texts`, `dharma-khmer`, `kanripo`,
-`oracc`, `papyri-ddbdp`, `perseus-greek`, `perseus-latin`, `sefaria`, `suda-translations`,
-`suttacentral`, `ucd`, `ud`.
+`betamasaheft-works`, `cbeta`, `dcs`, `dharma-javanese-texts`, `dharma-khmer`,
+`dharma-nusantara`, `isicily`, `kanripo`, `oracc`, `osta`, `papyri-ddbdp`, `perseus-greek`,
+`perseus-latin`, `sefaria`, `suda-translations`, `suttacentral`, `tlhdig`, `ucd`, `ud`,
+`zhangrgyalrong`.
 
 ## 4 · Derivation
 
@@ -159,7 +160,7 @@ These are the layers `bin/nabu rebuild` deliberately does not regenerate (the co
 | `lect_rulings` | ruled | write_through | `nabu lect assign \| withdraw \| apply-rules` | `local/config/lect_rulings.yml` |
 | `mined_links` | time_heavy | enrichment | `nabu links mine SCOPE \| nabu parallels --batch SCOPE` | `local/mined-links.sqlite3` |
 | `reuse_postings` | time_heavy | enrichment | `nabu reuse build SCOPE` | `local/reuse/<build>/ (manifest + gram-hash shards)` |
-| `vectors` | time_heavy | enrichment | `nabu embed` | `db/vectors.sqlite3` |
+| `vectors` | time_heavy | enrichment | `nabu embed` | `local/vectors.sqlite3` |
 | `notes_shelf` | ruled | write_through | `nabu note URN\|CODE TEXT` | `local/shelves/local-notes/` |
 | `language_dossiers` | ruled | write_through | `nabu ingest --shelf language CODE \| nabu language --export-dossiers \| nabu lect dossiers` | `local/shelves/local-language/` |
 | `source_dossiers` | ruled | write_through | `nabu ingest --shelf source SLUG \| nabu list --export-source-dossiers` | `local/shelves/local-source/` |
@@ -171,14 +172,13 @@ These are the layers `bin/nabu rebuild` deliberately does not regenerate (the co
 
 ## 6 · Verification
 
-The published census is the reference a reconstruction is measured against. As of 11 December 2026 it stands at 3,619,619 documents and 148,881,413 passages in 305 language codes, across 425 live sources of 476 registry rows (`site/_data/census.yml`, regenerated by `rake site:refresh`). `bin/nabu reconstruct verify` probes a rebuilt instance against them in one command: the census diff, every live source's presence, one full-text search canary per source (loaded-but-unsearchable is the failure it catches) and each tool's data homes; `--strict` turns any drift into a nonzero exit. Against a reference box's manifest, `bin/nabu reconstruct verify --against MANIFEST` compares per source instead — every wired source the reference held, non-public ones and modules included: carried trees must match the reference's counts exactly, re-synced trees may drift (upstream moved), a crawl source is compared on its held count (a crawl loads only after it ends), a module on its canonical tree, the manifest's own canaries are resolved by URN in the rebuilt catalog and probed there, and a capability gap the reference itself shares is parity, not failure. A re-synced source still fails when it is loaded but not searchable, when a pinned download differs at all from the reference's recorded sha256, or when it comes back more than 2% short of the reference's documents or passages (held, for a crawl); each failure is one plain line naming the source and its numbers, and a shortfall inside the line is stated as a note. `bin/nabu reconstruct plan` prints this book's order as a live card with measured time estimates from the instance's own history, and `rake reconstruction:census` its per-class source counts, attic list and `local/` inventory.
+The published census is the reference a reconstruction is measured against. As of 12 December 2026 it stands at 3,621,085 documents and 148,940,862 passages in 305 language codes, across 458 live sources of 510 registry rows (`site/_data/census.yml`, regenerated by `rake site:refresh`). `bin/nabu reconstruct verify` probes a rebuilt instance against them in one command: the census diff, every live source's presence, one full-text search canary per source (loaded-but-unsearchable is the failure it catches) and each tool's data homes; `--strict` turns any drift into a nonzero exit. Against a reference box's manifest, `bin/nabu reconstruct verify --against MANIFEST` compares per source instead — every wired source the reference held, non-public ones and modules included: carried trees must match the reference's counts exactly, re-synced trees may drift (upstream moved), a crawl source is compared on its held count (a crawl loads only after it ends), a module on its canonical tree, the manifest's own canaries are resolved by URN in the rebuilt catalog and probed there, and a capability gap the reference itself shares is parity, not failure. A re-synced source still fails when it is loaded but not searchable, when a pinned download differs at all from the reference's recorded sha256, or when it comes back more than 2% short of the reference's documents or passages (held, for a crawl); each failure is one plain line naming the source and its numbers, and a shortfall inside the line is stated as a note. `bin/nabu reconstruct plan` prints this book's order as a live card with measured time estimates from the instance's own history, and `rake reconstruction:census` its per-class source counts, attic list and `local/` inventory.
 
 ## 7 · The combined path
 
 A full reconstruction is the honest worst case; a full backup is the fastest restore. Between them sits the practical strategy: back up only what is expensive or impossible to re-acquire, and re-sync everything else from upstream with the commands of section 3. The set — computed from the instance's own records by `bin/nabu reconstruct backupset`, with sizes, reasons and the re-sync remainder — holds:
 
-- `local/` whole — the instance: rulings, grants, the shelves, the ledger and the mined layers (nothing upstream serves them);
-- `db/vectors.sqlite3` — the time-heavy semantic-vector enrichment (the cost law's documented exception living in `db/`);
+- `local/` whole — the instance: rulings, grants, the shelves, the ledger, the mined layers and the semantic vectors (nothing upstream serves them, or they are time-heavy to regenerate);
 - the paced-crawl trees — every source whose adapter declares a crawl schedule, whatever its class — months-class to re-crawl politely;
 - the manual-drop trees — every source with a manual recipe, whatever its class — human-hours to re-acquire, no unattended route;
 - every tree whose last re-sync measured at or past 30 minutes — re-syncable, but worth carrying;
@@ -187,9 +187,9 @@ A full reconstruction is the honest worst case; a full backup is the fastest res
 
 `bin/nabu reconstruct backupset --export /Volumes/Drive/nabu` (any folder on the transport drive) materializes the set under that folder at its repo-relative paths (a re-export prunes what the live tree no longer holds) and writes the reference manifest beside it — the private file carrying the reference's census, per-source counts (a crawl source's held count beside its loaded ones), canaries, and a sha256 content digest of every tree as copied (`bin/nabu reconstruct manifest` prints it on its own). Runner state does not travel live: the export leaves crawl pid files and stop flags behind, rewrites the copy's run cards still marked running as stopped (each naming the command that resumes it on the receiver) and closes the open runs of the copy's approvals; a long run resumes there from what it already wrote — a crawl from the position its tree and ledger carry.
 
-Part of the set travels the same way: `--scope` (source slugs, desks, or the path classes `instance`, `vectors`, `crawls`, `manual`, `huge`, `attics`, `notes`) narrows the card, its sizing and the copy, and the manifest beside the copy stays one full record of the whole set — the part just copied is digested, every other path keeps the digest of an earlier copy to the same place. `bin/nabu reconstruct check` and `bin/nabu reconstruct verify --against` take the same `--scope` option, so a correct partial copy reads correct.
+Part of the set travels the same way: `--scope` (source slugs, desks, or the path classes `instance`, `crawls`, `manual`, `huge`, `attics`, `notes`) narrows the card, its sizing and the copy, and the manifest beside the copy stays one full record of the whole set — the part just copied is digested, every other path keeps the digest of an earlier copy to the same place. `bin/nabu reconstruct check` and `bin/nabu reconstruct verify --against` take the same `--scope` option, so a correct partial copy reads correct.
 
-The whole library travels with `bin/nabu reconstruct backupset --whole --export /Volumes/Drive/nabu`, the whole-library export: every registered tree in `canonical/` (the modules included) whatever its last sync measured, each attic inside its tree, beside the instance, the vectors and the checkout's working notes, `.docs/`, when present; its record also names the size of the reference's databases. Nothing is re-fetched on the receiving box. There, in a fresh clone (`bundle install` done) and with the drive plugged in, one command, `bin/nabu reconstruct receive`, with no argument, finds the export on the mounted drive (and names it), checks the drive's copy against its record, copies it into the checkout (the record beside `db/`), and checks the checkout against the same record; it refuses, in one line and before copying anything, a checkout that already holds a library or an instance of its own, and a disk without room for the copy and the rebuild that follows. Interrupted, it is run again and continues. It then prints what remains, in order, and runs none of it: `bundle exec rake tools:embed tools:hooks`, the rebuild (section 4; its preflight sizes the disk need from the record's figure), and `bin/nabu reconstruct verify --against reconstruction-manifest.yml --strict`.
+The whole library travels with `bin/nabu reconstruct backupset --whole --export /Volumes/Drive/nabu`, the whole-library export: every registered tree in `canonical/` (the modules included) whatever its last sync measured, each attic inside its tree, beside the instance (the vectors inside it) and the checkout's working notes, `.docs/`, when present; its record also names the size of the reference's databases. Nothing is re-fetched on the receiving box. There, in a fresh clone (`bundle install` done) and with the drive plugged in, one command, `bin/nabu reconstruct receive`, with no argument, finds the export on the mounted drive (and names it), checks the drive's copy against its record, copies it into the checkout (the record beside `db/`), and checks the checkout against the same record; it refuses, in one line and before copying anything, a checkout that already holds a library or an instance of its own, and a disk without room for the copy and the rebuild that follows. Interrupted, it is run again and continues. It then prints what remains, in order, and runs none of it: `bundle exec rake tools:embed tools:hooks`, the rebuild (section 4; its preflight sizes the disk need from the record's figure), and `bin/nabu reconstruct verify --against reconstruction-manifest.yml --strict`.
 
 An export judges its folder before it sizes or copies anything: a directory, or creatable; on a mounted volume when under `/Volumes` (the refusal lists the mounted ones); and with room for what the copy still lacks. The sizing, the copy, the digest and `reconstruct check` each show one live line — the path, its place among the paths, bytes done of the total, the rate and the time left — rewritten in place on a terminal and printed every 30 seconds in a log.
 

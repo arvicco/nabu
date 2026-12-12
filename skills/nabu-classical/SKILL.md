@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "aio analecta-hymnica ashli cgpg cllg-freed cllg-sc comma corpus-corporum croala damos dbbe digiliblt diorisis dprr e-rara first1k-greek formulae-open glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla lexica lila mqdq noscemus openmgh pedecerto perseus-greek perseus-latin proiel pta sigla suda-translations ud usep vulgate wellcome"
+  sources: "aio analecta-hymnica ashli cgpg cllg-freed cllg-sc comma corpus-corporum croala damos dbbe digiliblt diorisis dprr e-rara first1k-greek formulae-open glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla lexica lila mqdq noscemus openmgh pedecerto perseus-greek perseus-latin proiel pta sigla suda-translations ud usep vulgate wellcome wiktionary-grc"
 ---
 
 # The Classicist — the `classical` desk
@@ -64,6 +64,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `usep` | USEP — the U.S. Epigraphy Project (Brown University Library) | nc |
 | `vulgate` | Biblia Sacra Vulgata Clementina (Tweedale/eBible.org, via open-bibles) | open |
 | `wellcome` | Wellcome Collection — digitised printed books, OCR full text (pre-1800 cone) | open |
+| `wiktionary-grc` | Wiktionary Ancient Greek — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

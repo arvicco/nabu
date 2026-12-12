@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: buddhist
   origin: generated
-  sources: "bdrc-transcriptions cbeta derge-kangyur derge-tengyur dpd dsbc e84000 gretil lotsawa-house mvp osbct ptg rkts-kanjur sarit suttacentral tipitaka-lk"
+  sources: "bdrc-transcriptions bhsd cbeta derge-kangyur derge-tengyur dpd dsbc e84000 gretil lotsawa-house mvp osbct ptg rkts-kanjur sarit suttacentral tipitaka-lk"
 ---
 
 # The Buddhologist — the `buddhist` desk
@@ -24,6 +24,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | Source | Upstream | License class |
 | --- | --- | --- |
 | `bdrc-transcriptions` | BDRC Tibetan transcriptions (ACIP Sungbum, Palri Parkhang, Berkeley) | open |
+| `bhsd` | Edgerton — Buddhist Hybrid Sanskrit Dictionary (Cologne CDSL) | nc |
 | `cbeta` | CBETA — Chinese Buddhist Electronic Text Archive | nc |
 | `derge-kangyur` | Digital Derge Kangyur (Esukhia/Barom proofreading of the UVA-SOAS 2013 eKangyur) | open |
 | `derge-tengyur` | Digital Derge Tengyur (Esukhia/Barom Theksum Choling faithful copy of the Derge edition) | open |

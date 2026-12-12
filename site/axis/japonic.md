@@ -20,15 +20,15 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these seventeen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 11 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 12 December 2026)</span> |
 |---|---|---|---|---|
 | `aozora` | texts | open | wired · manual | 17,195 docs / 2,991,807 passages |
 | `edrdg` | dictionary | attribution | wired · manual | 231,322 entries |
 | `haga-jinmei` | dictionary | open | wired · manual | 54,558 entries |
 | `hdic` | dictionary | attribution | wired · manual | 96,414 entries |
-| `honkoku` | texts | attribution | wired · manual | 6,092 docs / 129,458 passages |
+| `honkoku` | texts | attribution | wired · manual | 6,326 docs / 135,208 passages |
 | `ja-wikisource` | texts | attribution | wired · manual | 838 docs / 88,745 passages |
 | `kokubunken` | texts | attribution | wired · manual | 3 docs / 1,723 passages |
 | `kouigenji` | texts | attribution | wired · manual | 54 docs / 25,065 passages |
@@ -40,11 +40,12 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 | `oncoj-lexicon` | dictionary | attribution | wired · frozen | 5,869 entries |
 | `robbeetstriangulation` | dictionary | attribution | wired · manual | 3,173 entries |
 | `unihan` | dictionary | open | wired · manual | 102,998 entries |
+| `wiktionary-jpx-pro` | dictionary | attribution | wired · manual | 470 entries |
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 11 December 2026)</span>: `jpn` 454,974 · `zho` 430,294 · `lzh` 63,807 · `ojp` 11,413 · `tut` 3,173.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 12 December 2026)</span>: `jpn` 455,208 · `zho` 430,294 · `lzh` 63,807 · `ojp` 11,413 · `tut` 3,173 · `jpx-pro` 470.
 
-**Carried in by multilingual packs** (`wiktionary-recon` — whole-source members whose other languages ride along, as of 11 December 2026): `xcl` 8,541 · `sga` 6,688 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 18 more (`nabu axis japonic` lists all).
+**Carried in by multilingual packs** (`wiktionary-recon` — whole-source members whose other languages ride along, as of 12 December 2026): `xcl` 8,541 · `sga` 6,688 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 18 more (`nabu axis japonic` lists all).
 
 ## The desk's instruments
 
