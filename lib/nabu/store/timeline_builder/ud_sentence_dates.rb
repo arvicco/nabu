@@ -75,6 +75,13 @@ module Nabu
         #                  "under the reign of Ashoka (r. 268--232 BCE)"),
         #                  placed by its sent_id prefix (girnar-1-1); an
         #                  unknown prefix mints the band without a place
+        #   sent_id_year — the year (or year range) the sentence's own
+        #                  sent_id opens with, before the text's short name
+        #                  (CorAG 1460_Bearn_…, 1214-1342_Deux_…; ALTM
+        #                  1314_Atir_…, 1425_Style_…) — the date each README
+        #                  gives its texts (read at r2.19, 2026-12-12); raw
+        #                  = the year_name prefix
+        SENT_ID_YEAR = /\A((\d{4})(?:-(\d{4}))?_[^_]+)_/
         DERIVED = {
           "ukrainian-zhelekhivka" => { newdoc_year: /_(\d{4})\z/ },
           "swedish-modern" => { newdoc_year: /\ANT(\d{4}):/ },
@@ -82,7 +89,10 @@ module Nabu
             band: [-268, -232, "reign"], raw: "reign of Ashoka (r. 268–232 BCE)",
             sites: { "girnar" => "Girnar", "shahbazgarhi" => "Shahbazgarhi", "kalsi" => "Kalsi",
                      "mansehra" => "Mansehra", "jaugada" => "Jaugada", "dhauli" => "Dhauli" }
-          }
+          },
+          "old-occitan-corag" => { sent_id_year: SENT_ID_YEAR },
+          "old-french-altm" => { sent_id_year: SENT_ID_YEAR },
+          "middle-french-altm" => { sent_id_year: SENT_ID_YEAR }
         }.freeze
 
         module_function
@@ -201,10 +211,23 @@ module Nabu
             year = Integer(year, 10)
             return { key: [newdoc, newdoc, nil], raw: newdoc, bounds: [year, year, "year"], place: nil }
           end
+          return sent_id_claim(newdoc, urn, rule[:sent_id_year]) if rule[:sent_id_year]
 
           site = urn.to_s.split(":").last.to_s.split("-").first
           place = rule[:sites][site]
           { key: [newdoc, rule[:raw], place], raw: rule[:raw], bounds: rule[:band], place: place }
+        end
+
+        # The sent_id_year claim: the year (or range) opening the sentence's
+        # sent_id — the last urn segment — or nil when it does not open so
+        # (a backwards range is not guessed).
+        def sent_id_claim(newdoc, urn, pattern)
+          match = pattern.match(urn.to_s.split(":").last.to_s) or return nil
+          from = Integer(match[2], 10)
+          bounds = match[3] ? ordered(from, Integer(match[3], 10)) : [from, from, "year"]
+          return nil if bounds.nil?
+
+          { key: [newdoc, match[1], nil], raw: match[1], bounds: bounds, place: nil }
         end
 
         # A date claim → [not_before, not_after, precision], or nil. ";"

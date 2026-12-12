@@ -1889,7 +1889,11 @@ newdoc-scoped metadata whitelist carries each sentence's date/created/
 date_created and place comments into passage annotations, and the lane
 projects passage-grain runs (one per stretch sharing upstream document id
 + claim) plus a document envelope (axis_source `ud-sentences`; dynasty
-labels band through `config/period_bands.yml`). The `LitopysAnnalDates`
+labels band through `config/period_bands.yml`). Treebanks whose sentences carry
+no date comment but whose upstream ids or README state one date through
+treebank-level rules (`UdSentenceDates::DERIVED`: a year in the newdoc
+id, a reign band placed by sent_id site prefix, or the year a sentence's
+own sent_id opens with). The `LitopysAnnalDates`
 lane is the ChronicleAnnals mold read from the catalog: the Ipatiev
 chronicle's per-column annal-year keys (the site's "[6360 (852)]"
 markers, the `annal_years` annotation) become one passage-grain row per
