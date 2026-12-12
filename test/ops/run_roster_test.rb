@@ -6,6 +6,7 @@ require "stringio"
 require "json"
 require "open3"
 require "yaml"
+require "logger"
 require "nabu/ops/run_roster"
 
 # The roster of every known paced long run (Nabu::Ops::RunRoster): one row
@@ -359,6 +360,41 @@ class RunRosterTest < Minitest::Test
 
     assert_equal "pending", reader.call("stopped")
     assert_nil reader.call("other"), "a source with no live rows and no marker is current"
+  end
+
+  # The roster probes every paced source on each render: its behind probe
+  # must never count (or join-walk) the source's passages — the count over
+  # a multi-million-row source took seconds per source (live: 52 s a roster).
+  def test_the_index_reader_never_counts_the_sources_passages
+    fulltext_path = File.join(@root, "fulltext.sqlite3")
+    catalog_path = File.join(@root, "catalog.sqlite3")
+    catalog = Nabu::Store.connect(catalog_path)
+    Nabu::Store.migrate!(catalog)
+    source = catalog[:sources].insert(slug: "stopped", name: "S", adapter_class: "X", license_class: "open")
+    document = catalog[:documents].insert(source_id: source, urn: "urn:d", content_sha256: "x")
+    fulltext = Nabu::Store.connect_fulltext(fulltext_path)
+    Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext)
+    fulltext.disconnect
+    catalog[:passages].insert(document_id: document, urn: "urn:d:1", sequence: 0, text: "a", text_normalized: "a",
+                              content_sha_raw: "x")
+    catalog.disconnect
+
+    log = StringIO.new
+    connect = Nabu::Store.method(:connect)
+    # A hand-rolled stub: minitest 6 ships no minitest/mock.
+    begin
+      Nabu::Store.singleton_class.define_method(:connect) do |*args, **opts|
+        connect.call(*args, **opts).tap { |db| db.loggers << Logger.new(log) }
+      end
+      state = R.index_reader(fulltext_path: fulltext_path, catalog_path: catalog_path).call("stopped")
+    ensure
+      Nabu::Store.singleton_class.define_method(:connect, connect)
+    end
+
+    assert_equal "behind", state, "the loaded row was never indexed"
+    assert_match(/passages/, log.string, "the probe read the catalog")
+    refute_match(/count\(/i, log.string)
+    refute_match(/JOIN/i, log.string)
   end
 
   # A complete crawl owes its load all the same; a running one loads

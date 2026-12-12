@@ -94,7 +94,11 @@ module Nabu
       end
 
       # The catalog state a finished slice serves: [live row count, max
-      # live passage id]. Two bounded B-tree queries.
+      # live passage id]. Both aggregates walk EVERY passage row of the
+      # source (passages ⋈ documents, the withdrawn flags read off the
+      # rows): seconds on a multi-million-row source (wellcome 5.9M rows,
+      # ~21 s warm). Callers that need only the max use
+      # source_max_live_passage_id.
       def source_live_stats(catalog, slug)
         scope = catalog[:passages]
                 .join(:documents, id: Sequel[:passages][:document_id])
@@ -102,6 +106,75 @@ module Nabu
                 .where(Sequel[:passages][:withdrawn] => false, Sequel[:documents][:withdrawn] => false)
                 .where(Sequel[:sources][:slug] => slug)
         [scope.count, scope.max(Sequel[:passages][:id])]
+      end
+
+      # The source's highest LIVE passage id (source_live_stats' max, the
+      # same withdrawn rules) without counting and without walking the
+      # source's passages. It rests on the loader's id discipline (both
+      # tables AUTOINCREMENT, nothing ever hard-deleted, Store::Loader):
+      # a passage gets its id either when its document is inserted (at
+      # revision 1, right after the document row) or when a REVISION of the
+      # document adds it (the revision bumps documents.revision). So every
+      # passage of a never-revised document is older than every passage of
+      # any later document. Hence:
+      #   1. walk the source's live documents newest first
+      #      (documents_source_id_index, descending) until one holds a live
+      #      passage — its max live id M; every never-revised older
+      #      document's passages are below M;
+      #   2. then only the revised documents (revision > 1) can hold a
+      #      higher id: their per-document max ids come off the covering
+      #      passages_document_id_sequence_index, and only those above M
+      #      are read for their withdrawn flags.
+      # Cost: one documents pass over the source's document rows (small:
+      # ndl-kotenseki's 73k documents read in well under a second cold)
+      # plus index lookups for the newest document and the revised ones.
+      # A source whose every document was revised pays an index-only pass
+      # over its passages — still no row reads. nil when the source has no
+      # live passage (or is unknown).
+      def source_max_live_passage_id(catalog, slug)
+        source_id = catalog[:sources].where(slug: slug).get(:id) or return nil
+        documents = catalog[:documents].where(source_id: source_id, withdrawn: false)
+        best = newest_live_passage_id(catalog, documents)
+        revised = documents.where { revision > 1 }.select_map(:id)
+        revised.each_slice(MAX_PROBE_BATCH) do |ids|
+          above = catalog[:passages].where(document_id: ids).group(:document_id)
+                                    .having { max(:id) > (best || 0) }.select_map(:document_id)
+          above.each do |document_id|
+            live = document_max_live_passage_id(catalog, document_id)
+            best = live if live && (best.nil? || live > best)
+          end
+        end
+        best
+      end
+      MAX_PROBE_BATCH = 500
+
+      # Step 1 of source_max_live_passage_id: the newest live document
+      # holding a live passage, read in descending-id pages (early exit).
+      def newest_live_passage_id(catalog, documents)
+        before = nil
+        loop do
+          page = documents.reverse(:id)
+          page = page.where { id < before } if before
+          ids = page.limit(MAX_PROBE_BATCH / 10).select_map(:id)
+          return nil if ids.empty?
+
+          ids.each do |document_id|
+            live = document_max_live_passage_id(catalog, document_id)
+            return live if live
+          end
+          before = ids.last
+        end
+      end
+
+      # One document's highest live passage id: the covering index's max
+      # first (no row read); the row-reading filtered max only when that
+      # highest row is withdrawn.
+      def document_max_live_passage_id(catalog, document_id)
+        passages = catalog[:passages].where(document_id: document_id)
+        top = passages.max(:id) or return nil
+        return top unless passages.where(id: top).get(:withdrawn)
+
+        passages.where(withdrawn: false).max(:id)
       end
 
       # Whether +slug+'s last slice refresh never finished (a crashed run —
@@ -122,10 +195,12 @@ module Nabu
       # This probe asks the index itself: a slice is BEHIND when the
       # source's max live passage id is absent from passages_fts (every
       # indexed passage lands there — the CJK/trigram lanes are additive).
-      # O(1): one bounded B-tree max + one fts rowid lookup. A source with
-      # no live passages is vacuously current.
+      # Not O(1) — one pass over the source's document rows plus index
+      # lookups (source_max_live_passage_id), never a count or a walk of
+      # its passages — then one fts rowid lookup. A source with no live
+      # passages is vacuously current.
       def slice_behind?(fulltext, catalog, slug)
-        _count, max_id = source_live_stats(catalog, slug)
+        max_id = source_max_live_passage_id(catalog, slug)
         return false if max_id.nil?
 
         fulltext[TABLE].where(rowid: max_id).empty?

@@ -1291,6 +1291,111 @@ module Store
       assert_equal @catalog[:passages].max(:id), stamp[:max_passage_id]
     end
 
+    # -- the behind probe: the highest live passage id, index-bounded --------
+    # slice_behind? asks whether the source's highest LIVE passage id sits
+    # in passages_fts. The id is found without counting or walking every
+    # passage of the source (source_max_live_passage_id), and must agree
+    # with source_live_stats' max in every case below.
+
+    def behind? = Nabu::Store::Indexer.slice_behind?(@fulltext, @catalog, "s")
+
+    def assert_max_agrees
+      _count, max_id = Nabu::Store::Indexer.source_live_stats(@catalog, "s")
+      found = Nabu::Store::Indexer.source_max_live_passage_id(@catalog, "s")
+      max_id.nil? ? assert_nil(found) : assert_equal(max_id, found)
+    end
+
+    def test_behind_is_false_when_the_live_max_id_is_indexed
+      doc = make_document(urn: "urn:d:s")
+      make_passage(doc, urn: "urn:d:s:1", text_normalized: "alpha", sequence: 0)
+      make_passage(doc, urn: "urn:d:s:2", text_normalized: "beta", sequence: 1)
+      rebuild!
+
+      refute behind?
+      assert_max_agrees
+    end
+
+    def test_behind_is_true_when_the_live_max_id_is_missing_from_the_index
+      doc = make_document(urn: "urn:d:s")
+      make_passage(doc, urn: "urn:d:s:1", text_normalized: "alpha", sequence: 0)
+      rebuild!
+      newer = make_document(urn: "urn:d:s2")
+      make_passage(newer, urn: "urn:d:s2:1", text_normalized: "gamma", sequence: 0)
+
+      assert behind?, "a landed load whose reindex never ran reads behind"
+      assert_max_agrees
+    end
+
+    def test_withdrawn_highest_rows_are_not_counted_as_behind
+      doc = make_document(urn: "urn:d:s")
+      make_passage(doc, urn: "urn:d:s:1", text_normalized: "alpha", sequence: 0)
+      rebuild!
+      make_passage(doc, urn: "urn:d:s:2", text_normalized: "beta", sequence: 1, withdrawn: true)
+      gone = make_document(urn: "urn:d:gone", withdrawn: true)
+      make_passage(gone, urn: "urn:d:gone:1", text_normalized: "delta", sequence: 0)
+      hollow = make_document(urn: "urn:d:hollow")
+      make_passage(hollow, urn: "urn:d:hollow:1", text_normalized: "eps", sequence: 0, withdrawn: true)
+
+      refute behind?, "withdrawn passages and passages of withdrawn documents are not live"
+      assert_max_agrees
+    end
+
+    def test_a_source_with_no_passages_is_current
+      refute behind?, "no documents at all"
+      assert_nil Nabu::Store::Indexer.source_max_live_passage_id(@catalog, "s")
+      make_document(urn: "urn:d:empty")
+      refute behind?, "a document without passages"
+      assert_max_agrees
+      assert_nil Nabu::Store::Indexer.source_max_live_passage_id(@catalog, "nope"), "an unknown source"
+    end
+
+    # A revision may add a passage to an OLDER document after newer ones
+    # were loaded: the new passage is the source's highest id although its
+    # document is not the newest. The probe must still find it.
+    def test_a_revision_added_passage_in_an_older_document_is_the_max
+      old = make_document(urn: "urn:d:old")
+      make_passage(old, urn: "urn:d:old:1", text_normalized: "alpha", sequence: 0)
+      newer = make_document(urn: "urn:d:new")
+      make_passage(newer, urn: "urn:d:new:1", text_normalized: "beta", sequence: 0)
+      rebuild!
+      old.this.update(revision: 2)
+      make_passage(old, urn: "urn:d:old:2", text_normalized: "gamma", sequence: 1)
+
+      assert behind?
+      assert_max_agrees
+    end
+
+    def test_other_sources_rows_never_count
+      other = Nabu::Store::Source.create(slug: "o", name: "O", adapter_class: "TestAdapter", license_class: "open")
+      doc = make_document(urn: "urn:d:s")
+      make_passage(doc, urn: "urn:d:s:1", text_normalized: "alpha", sequence: 0)
+      rebuild!
+      foreign = make_document(urn: "urn:d:o", source: other)
+      make_passage(foreign, urn: "urn:d:o:1", text_normalized: "beta", sequence: 0)
+
+      refute behind?, "another source's unindexed row is not this slice's"
+      assert_max_agrees
+    end
+
+    # The probe behind the roster and `index doctor` neither counts nor
+    # aggregates over the source's passages: per-document lookups only.
+    def test_the_behind_probe_issues_no_count_over_passages
+      doc = make_document(urn: "urn:d:s")
+      make_passage(doc, urn: "urn:d:s:1", text_normalized: "alpha", sequence: 0)
+      rebuild!
+      log = StringIO.new
+      @catalog.loggers << Logger.new(log)
+      begin
+        behind?
+      ensure
+        @catalog.loggers.clear
+      end
+
+      refute_empty log.string
+      refute_match(/count\(/i, log.string)
+      refute_match(/JOIN/i, log.string, "no passages ⋈ documents walk")
+    end
+
     # A P111-era slice_refreshes table (no stamp columns) upgrades in place
     # at the next refresh instead of crashing on the unknown columns.
     def test_refresh_upgrades_a_p111_era_marker_table

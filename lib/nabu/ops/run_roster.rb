@@ -47,10 +47,14 @@ module Nabu
     #   index      the source's fulltext slice when it is NOT current:
     #              pending (a killed or crashed index step left its
     #              marker) or behind (loaded rows the index lacks) — two
-    #              O(1) probes (Store::Indexer.slice_pending? /
-    #              slice_behind?). A loaded source whose slice is either
-    #              never reads "all loaded": the row says which, and names
-    #              the one command that heals it (HEAL).
+    #              cheap probes: the pending marker's one-row lookup
+    #              (Store::Indexer.slice_pending?) and slice_behind?, which
+    #              finds the source's highest live passage id from its
+    #              document rows and index lookups (never a count or a walk
+    #              of its passages) and looks it up in the index. A loaded
+    #              source whose slice is either never reads "all loaded":
+    #              the row says which, and names the one command that
+    #              heals it (HEAL).
     class RunRoster
       START = "bin/nabu runs start crawl %<slug>s"
       STOP = "bin/nabu runs stop %<id>s"
