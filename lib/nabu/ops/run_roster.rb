@@ -9,13 +9,16 @@ require_relative "../process_probe"
 require_relative "run_cards"
 require_relative "run_approvals"
 require_relative "trickle"
+require_relative "run_roster_table"
 
 module Nabu
   module Ops
     # The ROSTER of every known paced long run: one row per registered
     # source whose adapter declares paced crawls (#paced_crawls — the seam
     # the trickle runner drives), whatever this box holds for it. Behind
-    # `bin/nabu runs roster` and `rake trickle:status`.
+    # `bin/nabu runs roster` and `rake trickle:status`: a table at a glance
+    # (RunRoster.table, the default), the two-line form behind --detail
+    # (RunRoster.render), one source in full (RunRoster.detail).
     #
     # Read from declarations, ledgers and state files only — quasi-instant,
     # never a scan of canonical/ (no engine's universe or held? oracle is
@@ -162,14 +165,24 @@ module Nabu
 
       def slugs = rows.map(&:slug)
 
-      # The roster as the terminal reads it: a header, then two lines per
-      # source (the state line; the command and the last event or reason).
-      def self.render(rows)
+      # The roster's one-line summary: how many crawls, how many per state.
+      def self.summary_line(rows)
         counts = rows.map(&:state).tally
         summary = LABELS.filter_map { |state, label| "#{counts[state]} #{label}" if counts[state] }
-        head = "paced crawls: #{rows.size} declared#{" — #{summary.join(', ')}" unless rows.empty?}"
+        "paced crawls: #{rows.size} declared#{" — #{summary.join(', ')}" unless rows.empty?}"
+      end
+
+      # The roster at a glance: one table row per source, cut to +width+
+      # (RunRoster::Table) — the default of `runs roster` and `rake
+      # trickle:status`.
+      def self.table(rows, width: Table::DEFAULT_WIDTH) = Table.render(rows, width: width)
+
+      # The roster in detail (`runs roster --detail`): the summary line,
+      # then two lines per source (the state line; the command and the last
+      # event or reason).
+      def self.render(rows)
         width = [rows.map { |row| row.slug.size }.max || 0, 20].max
-        lines = [head]
+        lines = [summary_line(rows)]
         rows.each do |row|
           lines << format("  %-#{width}s %-20s %-36s approval: %s", row.slug, state_text(row), counts_text(row),
                           approval_text(row.approval)).rstrip

@@ -3387,7 +3387,15 @@ upper bound, or `all loaded`), measured from the log's held counts and
 the lanes' last slices against the run ledger's last load — still no
 scan — and, when it is positive and no crawl runs, the load to start
 (`bin/nabu runs start load SLUG`; JSON `unloaded`, `unloaded_exact`,
-`last_load_at`, `load_command`). The runner only
+`last_load_at`, `load_command`). The roster prints as a table at a
+glance by default (`RunRoster::Table`, from the same Row values, no
+query of its own): one fixed-column row per source — state (marked `!`
+when the last load or slice failed), held, remaining, unloaded,
+approval, the last event's date and one word — sorted running, stopped,
+never run, suspended, complete, and cut to the terminal width (100
+columns off a terminal); the two-line form with the commands and
+reasons is `runs roster --detail`, and `runs roster SLUG` one source in
+full. The runner only
 crawls: it never loads, never syncs, never touches db/; the loop reads the
 log and the crawl ledger and controls nothing in it. A crawl that ends —
 however it ends, whatever this run added — measures its source's UNLOADED

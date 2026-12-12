@@ -452,6 +452,18 @@ class RunsCommandTest < Minitest::Test
       assert_nil status, err
       lines = out.lines(chomp: true)
       assert_equal "paced crawls: 2 declared — 1 running, 1 never run", lines[0]
+      assert_match(/\A  source +state +held +remaining +unloaded +approval +last event\z/, lines[1])
+      assert_match(/\A  busy +running +3 +9 +3 +none +2026-12-06 start\z/, lines[2])
+      assert_match(/\A  quiet +never run +\? +\? +— +none +—\z/, lines[3])
+      assert_match(%r{\Adetail: bin/nabu runs roster --detail }, lines.last)
+      assert(lines.all? { |text| text.length <= 100 }, "cut to 100 columns off a terminal")
+      refute_match(/plain/, out)
+
+      out, err, status = with_control_seams([]) { with_config(config) { run_cli(%w[runs roster --detail]) } }
+
+      assert_nil status, err
+      lines = out.lines(chomp: true)
+      assert_equal "paced crawls: 2 declared — 1 running, 1 never run", lines[0]
       assert_match(/\A  busy +running \(pid 777\) +held 3, remaining 9 \(as logged\) · unloaded 3 +approval: none\z/,
                    lines[1])
       assert_match(%r{\A      stop: bin/nabu runs stop #{id} · last 2026-12-06 09:00 UTC: START busy}, lines[2])
@@ -477,6 +489,10 @@ class RunsCommandTest < Minitest::Test
                                                                  "remaining" => { "before" => 9, "after" => 5 } }))
 
       out, err, status = with_control_seams([]) { with_config(config) { run_cli(%w[runs roster]) } }
+      assert_nil status, err
+      assert_match(/^  quiet +idle +4 +5 +4 +none +2026-12-06 yield$/, out)
+
+      out, err, status = with_control_seams([]) { with_config(config) { run_cli(%w[runs roster --detail]) } }
       assert_nil status, err
       assert_match(/^  quiet +idle +held 4, remaining 5 · unloaded 4 /, out)
       assert_match(%r{^      start: bin/nabu runs start crawl quiet · load: bin/nabu runs start load quiet}, out)

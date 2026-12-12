@@ -98,8 +98,9 @@ nabu sync pleiades ; nabu sync trismegistos-geo ; nabu sync cigs ; nabu sync chg
 **Paced crawls and other long runs.** A source too large to fetch at
 its upstream's pace in one sitting is crawled by a detached run that
 survives the terminal: `bin/nabu runs start crawl <slug>` starts (or
-resumes) it, `bin/nabu runs roster` shows every declared crawl — state,
-held and remaining, what is still unloaded, and the command to act —
+resumes) it, `bin/nabu runs roster` shows every declared crawl in a
+table — state, held and remaining, what is still unloaded, approval and
+the last event (`--detail` adds the command to act) —
 and `bin/nabu runs stop <id>` stops it. Fetched text loads by itself:
 between slices once enough has accumulated, and at the crawl's end
 (`bin/nabu runs start load <slug>` loads by hand). `bin/nabu runs`

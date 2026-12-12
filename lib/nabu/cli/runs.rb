@@ -197,9 +197,23 @@ module Nabu
     desc "roster [SLUG]", "Every declared paced crawl: its state, held/remaining, approval and the command to act"
     long_desc <<~HELP, wrap: false
       One row per registered source whose adapter declares paced crawls,
-      whether or not it ever ran on this box: live first, then stopped or
-      died, then never run (or crawled only by sync / rail steps: idle),
-      then complete or suspended. Each row states:
+      whether or not it ever ran on this box. The default is a table at a
+      glance — the summary line, then one row per crawl, cut to the
+      terminal width (100 columns when the output is no terminal):
+
+        source · state · held · remaining · unloaded · approval · last event
+
+      sorted running, stopped / died, never run / idle, suspended,
+      complete, then by name. The state carries "!" when the last load or
+      slice failed (a load that exited non-zero or died, a crash, an index
+      slice left pending, a fatal stop); unloaded reads "0" when all is
+      loaded and "—" when unmeasured; approval is the time left on one in
+      force, "spent" or "none"; last event is its date and one word
+      (yield, zero-yield, exhausted, loaded, failed, stopped, …).
+
+      --detail prints two lines per crawl instead: live first, then
+      stopped or died, then never run (or crawled only by sync / rail
+      steps: idle), then complete or suspended. Each states:
 
         state       running (pid) / stopped, with the runner's own stop
                     reason / died (its pid gone without the SUMMARY line) /
@@ -227,14 +241,17 @@ module Nabu
       With SLUG: that source in full, lane by lane. Reads only (the
       trickle state files, the crawl ledgers, the run cards, the
       approvals and the run ledger's last load); `rake trickle:status`
-      prints the same roster.
+      prints the same table.
 
       Examples:
         nabu runs roster
+        nabu runs roster --detail
         nabu runs roster wellcome
         nabu runs roster --json
     HELP
     option :json, type: :boolean, default: false, desc: "Machine-readable output (one object per source)"
+    option :detail, type: :boolean, default: false,
+                    desc: "Two lines per crawl (the command to act, the reason, the last event) instead of the table"
     def roster(slug = nil)
       config = Nabu::Config.load
       alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
@@ -472,7 +489,10 @@ module Nabu
       end
 
       def roster_all(roster)
-        say(options[:json] ? JSON.pretty_generate(roster.rows.map(&:to_json_h)) : Nabu::Ops::RunRoster.render(roster.rows))
+        return say(JSON.pretty_generate(roster.rows.map(&:to_json_h))) if options[:json]
+        return say(Nabu::Ops::RunRoster.render(roster.rows)) if options[:detail]
+
+        say(Nabu::Ops::RunRoster.table(roster.rows, width: Nabu::Ops::RunRoster::Table.width))
       end
 
       def find_card(ref, verb)

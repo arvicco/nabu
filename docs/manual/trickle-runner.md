@@ -84,12 +84,39 @@ source's census or do a full sync, stop the trickle, sync, start again.
 bundle exec rake trickle:status
 ```
 
-(or `bin/nabu runs roster`, the same output; `bin/nabu runs roster
-wellcome` shows one source lane by lane, `--json` one object per
-source). EXPECT the ROSTER: a header, then two lines for EVERY source
-whose adapter declares paced crawls — whether or not it ever ran on
-this box — live first, then stopped or died, then never run, then
-complete or suspended:
+(or `bin/nabu runs roster`, the same output). EXPECT the ROSTER as a
+table at a glance: the summary line, a header, then ONE row for EVERY
+source whose adapter declares paced crawls — whether or not it ever
+ran on this box — sorted running, stopped or died, never run or idle,
+suspended, complete, then by name; each row cut to the terminal width
+(100 columns when the output is no terminal):
+
+```
+paced crawls: 4 declared — 1 running, 1 stopped, 1 complete, 1 suspended
+  source    state        held  remaining  unloaded  approval  last event
+  wellcome  running    22,240      7,699         6  none      2026-12-06 beat
+  e-rara    stopped !   3,485     19,280     5,683  none      2026-11-29 failed
+  ntvmr     suspended       ?          ?         —  none      —
+  damos     complete    5,890          0         0  none      2026-11-13 exhausted
+! the last load or slice failed
+detail: bin/nabu runs roster --detail (commands and reasons) · bin/nabu runs roster SLUG
+```
+
+The columns: the state (below), marked `!` when the last load or
+slice failed — a load that exited non-zero or died, a crash trace, an
+index slice left pending, a fatal stop or an outage abort; held and
+remaining (`?` when no slice is recorded); unloaded (below; `0` all
+loaded, `—` unmeasured); approval — the time left on a written crawl
+approval in force, `spent`, or `none`; the last event's date and one
+word (`yield`, `zero-yield`, `exhausted`, `loaded`, `loading`,
+`failed`, `stopped`, `queued`, or the event's own keyword such as
+`start` or `beat`).
+
+`bin/nabu runs roster --detail` prints the same roster with the
+commands and reasons: two lines per source, live first, then stopped
+or died, then never run, then complete or suspended (`bin/nabu runs
+roster wellcome` shows one source lane by lane, `--json` one object per
+source):
 
 ```
 paced crawls: 9 declared — 1 running, 1 stopped, 5 complete, 2 suspended
@@ -111,7 +138,7 @@ held, no list — is never read as complete); `suspended` — declared in the ad
 code, with its reason; `idle` — never trickled here, but sync or rail
 steps have crawled it; `never run`. The `approval:` column names a
 written crawl approval when one stands (`bin/nabu runs approvals`
-details it). The second line is the command to act — start/resume,
+details it). The detail's second line is the command to act — start/resume,
 stop while live (the rake stop for a runner started before run cards),
 or why no start applies — then the stop reason or the last event.
 
