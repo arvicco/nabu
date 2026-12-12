@@ -1,0 +1,19 @@
+sources:
+  mayhew-skeat:
+    # lect: not declared — a dictionary shelf (outside the passage census);
+    # the shelf language enm, the registry's Middle English anchor, is the
+    # claim. Declared coarse: the book's span (1150–1580) runs past the enm
+    # band (1100–1500) into the sixteenth century, and its entries carry no
+    # per-article date to stage them by.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Mayhew & Skeat's is a Middle English–English dictionary by
+        its own title"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates per
+        article; the title's span (A.D. 1150 to 1580) is the work's scope and the edition year
+        (Oxford, 1888) is edition-class, which the inference law excludes; the cited texts are
+        cited by siglum"}
+    places: {posture: unplaced, note: "place names and the dialect remarks ride entry bodies,
+        never a document place"}
+    script: {posture: implied, note: "Latin script with the Middle English letters (ȝ, þ, ð,
+        æ) as printed, u for consonantal v where the sources have it; Greek comparanda in
+        Greek script"}
