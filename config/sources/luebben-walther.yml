@@ -1,0 +1,24 @@
+luebben-walther:
+  adapter: Nabu::Adapters::LuebbenWalther
+  adopted: "2026-12-13"
+  axes: [germanic]
+  wired: false   # EXPECT 1 dictionary doc → 31,398 gml entries, 0 errored, 0 rule
+                 # skips; 2,124 equals crossrefs (pointer articles, resolved by
+                 # folded headword at load); eyeball `nabu define hense --lang gml`
+                 # ("Gesellschaft"; hanse is its printed variant), then flip.
+                 # sha256 pin at the census fetch 2026-12-13:
+                 # 2acf96534f9f073367bdfeba40e0c56caf465c1d310cac9e9f513bc5f9e91c3c
+                 # (2,942,661 B, Last-Modified 2024-10-17).
+  # August Lübben & Christoph Walther, Mittelniederdeutsches Handwörterbuch
+  # (Norden and Leipzig, 1888) — Project Gutenberg ebook 61948, the HTML
+  # edition, one GET from the project's mirror gutenberg.pglaf.org (the robot
+  # policy sends automated clients to the mirrors). Licence: the catalogue
+  # page reads "Copyright Status: Public domain in the USA." (Lübben died
+  # 1884, Walther 1914); the Project Gutenberg License §1.C: "we do not claim
+  # a right to prevent you from copying, distributing, performing, displaying
+  # or creating derivative works based on the work as long as all references
+  # to Project Gutenberg are removed" — the parse keeps the dictionary region
+  # only → license_class open. Middle Low German headwords, German glosses;
+  # the first dictionary for the held Middle Low German texts. Family
+  # gutenberg-html.
+  sync_policy: manual
