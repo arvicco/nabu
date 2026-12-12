@@ -8,12 +8,13 @@ require "fileutils"
 # (manifest.json.txt + document.csv + license.txt), one passage per CSV row
 # carrying Manx, ONLY the works dated before 1930 plus the anonymous works
 # published to 1955. The fixture (test/fixtures/manx-texts/README.md names
-# every grain) is a repository-shaped tree/ with five real works — Edward
+# every grain) is a repository-shaped tree/ with seven real works — Edward
 # Faragher's hymn (whole; the Diplomatic column), the 1823 tract Balley-beg
 # (period English, the Manx Original column, pages), the 1908 Acts
 # abstracts (an "en" row), the Brooillagh fragment collection (no manifest
-# date: the rows' own Date cells) and the anonymous 1939 newspaper report
-# Giense Manninagh — the 1939 letter of J. Gell (a named author) and the
+# date: the rows' own Date cells), the anonymous 1939 newspaper report
+# Giense Manninagh, and the two qualified-"unknown" anonymous works, the
+# 1936 Acts abstracts and the 1942 Goody Blake as Harry Gill — the 1939 letter of J. Gell (a named author) and the
 # anonymous 1975 column Ard-choonceil as the modern rejected specimens, the
 # Carn collection's licence note and readme, and the root README.md and
 # LICENSE; plus defects/ holding Ned Beg's Parable, whose CSV carries a
@@ -27,8 +28,8 @@ class ManxTextsTest < Minitest::Test
   DEFECTS = File.join(FIXTURES, "defects")
   ADAPTER = Nabu::Adapters::ManxTexts
   URN = "urn:nabu:manx-texts:"
-  TAKEN = %w[Acts-1908 Balley-beg-ayns-sleityn-y-Raank Brooillagh Giense-Manninagh-1939
-             NedBeg-Ayr-yn-Toilshey].freeze
+  TAKEN = %w[Acts-1908 Acts-1936 Balley-beg-ayns-sleityn-y-Raank Brooillagh Giense-Manninagh-1939
+             Goody-Blake-as-Harry-Gill NedBeg-Ayr-yn-Toilshey].freeze
   GIENSE = File.join("OpenData", "secular printed material - 1921 - 1973", "Giense Manninagh")
 
   def conformance_adapter = ADAPTER.new
@@ -81,16 +82,21 @@ class ManxTextsTest < Minitest::Test
     ], skips.notes
   end
 
-  # Anonymous means the manifest's author statement reads "unknown" and
-  # nothing else: a named likely author, a named original poet or a missing
-  # author field is not a statement of anonymity.
-  def test_only_an_author_stated_unknown_is_anonymous
+  # Anonymous means the manifest's author statement LEADS with "unknown":
+  # alone, or qualified after a comma or a slash by who read the text out or
+  # whose poem it renders (the 1936 Acts abstracts, the 1942 Wordsworth
+  # version). A statement naming an author first — even with an "unknown"
+  # later in it — a pseudonym, or a missing author field is not a
+  # statement of anonymity.
+  def test_only_an_author_statement_leading_with_unknown_is_anonymous
     {
       { "author" => "Unknown" } => true,
       { "author" => " unknown " } => true,
       { "Author" => "unknown" } => true,
-      { "author" => "unknown, Manx read out by Archdeacon Kewley, likely author of the Manx" } => false,
-      { "author" => "Unknown / William Wordsworth (in notes)" } => false,
+      { "author" => "unknown, Manx read out by Archdeacon Kewley, likely author of the Manx" } => true,
+      { "author" => "Unknown / William Wordsworth (in notes)" } => true,
+      { "author" => "Chalse y Crayne (introduction by 'unknown')" } => false,
+      { "author" => "Unknownson" } => false,
       { "author" => "Breagagh" } => false,
       {} => false
     }.each do |author, taken|
@@ -204,6 +210,26 @@ class ManxTextsTest < Minitest::Test
                  meta["date"])
     assert_equal "Unknown", meta["author"]
     assert_equal "kept: the period English, stated public domain", meta["english"]
+  end
+
+  def test_the_1936_acts_abstracts_read_out_by_kewley_are_taken_as_anonymous
+    doc = document("Acts-1936")
+    assert_equal "Slattysyn 1936", doc.title
+    assert_equal [6, 7, 8].map { |n| "#{doc.urn}:#{n}" }, doc.map(&:urn), "the English-only print lines mint nothing"
+    assert_equal "1.— Yn Slattys Soilshey as Pooar Electragh Lhiasaghey Nuy Cheead Yeig Queig as Feed.",
+                 passage(doc, 6).text
+    assert_equal({ "not_before" => 1936, "not_after" => 1936, "raw" => "1936-07-06", "basis" => "created" },
+                 doc.metadata["date"])
+    assert_equal "unknown, Manx read out by Archdeacon Kewley, likely author of the Manx", doc.metadata["author"]
+  end
+
+  def test_the_1942_wordsworth_version_by_an_unnamed_translator_is_taken_as_anonymous
+    doc = document("Goody-Blake-as-Harry-Gill")
+    assert_equal "Goody Blake as Harry Gill", doc.title
+    assert_equal (1..8).map { |n| "#{doc.urn}:#{n}" }, doc.map(&:urn)
+    assert_equal "O cre ta’n oyr jeh, sleih my chree,", passage(doc, 2).text
+    refute(doc.any? { |p| p.annotations.key?("english") }, "the 2026 translation stays out")
+    assert_equal 1942, doc.metadata.dig("date", "not_after")
   end
 
   def test_the_fragment_collection_dates_by_its_rows
