@@ -1,0 +1,24 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Files are github.com/CIRCSE/QuintusEnniusOperaOmnia at commit 1ad7f23b
+# (master, last pushed 2026-07-02); README.md has the trim rule.
+source: ennius
+# adapter_test is null: two of the conllu files are documented TRIMS (whole: false).
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: conllu_documents/Annales.conllu
+    url: https://raw.githubusercontent.com/CIRCSE/QuintusEnniusOperaOmnia/1ad7f23be861a5b29807fe6fbf8e8fcd202368cd/conllu_documents/Annales.conllu
+    whole: false
+    trim: the header block + every sentence block of the first 29 fragments (Fr. 001-032), 33 of 459 blocks
+  - path: conllu_documents/Comoediarum_Fragmenta.conllu
+    url: https://raw.githubusercontent.com/CIRCSE/QuintusEnniusOperaOmnia/1ad7f23be861a5b29807fe6fbf8e8fcd202368cd/conllu_documents/Comoediarum_Fragmenta.conllu
+    whole: true
+    trim: none
+  - path: conllu_documents/Satura.conllu
+    url: https://raw.githubusercontent.com/CIRCSE/QuintusEnniusOperaOmnia/1ad7f23be861a5b29807fe6fbf8e8fcd202368cd/conllu_documents/Satura.conllu
+    whole: false
+    trim: the header block + every sentence block of Fr. 700-702, 3 of 44 blocks
+  - path: ttl/Ennius_corpus.ttl
+    url: https://raw.githubusercontent.com/CIRCSE/QuintusEnniusOperaOmnia/1ad7f23be861a5b29807fe6fbf8e8fcd202368cd/ttl/Ennius_corpus.ttl
+    whole: true
+    trim: none

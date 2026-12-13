@@ -200,6 +200,15 @@ class ReconstructTransferCommandTest < Minitest::Test
     refute_match(/\bDEST\b/, out, "the closing lines name the real folder, never the placeholder")
     refute_includes out, "rsync -a DEST/", "the whole library is received by one command"
     assert_path_exists File.join(tree(@drive), "a.xml")
+    # The whole export is the second backup copy: checked against the
+    # live tree and recorded in the backup ledger as a verified transfer.
+    assert_match(/^second copy: verified — all \d+ files present when the copy began are on the drive/, out)
+    assert_match(/^  verify: \d+ path\(s\), .* in /, err)
+    ledger = Nabu::Store::Ledger.connect(@config.history_path)
+    row = ledger[:backup_runs].first
+    assert_equal ["transfer", @drive, true], [row[:kind], row[:target], row[:verified]]
+  ensure
+    ledger&.disconnect
   end
 
   def test_check_shows_its_pass

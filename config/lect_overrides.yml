@@ -69,6 +69,19 @@ sources:
   digiliblt:
     # The corpus is defined as "testi latini tardoantichi" — certain.
     lat: { lect: "lat:late", tier: certain }
+  csel:
+    # The Corpus Scriptorum Ecclesiasticorum Latinorum is by its own title
+    # and scope the Latin of the Church writers from Tertullian (c. 200) to
+    # the end of antiquity — the registry's lat:late band [200, 600] holds
+    # the bulk (Cyprian, Lactantius, Hilary, Ambrose, Augustine, Jerome,
+    # Cassian, Salvian, Ennodius, Boethius, the Christian poets). Tier
+    # APPROXIMATION, not certain: the series also prints a few early-medieval
+    # authors past the band — Adamnan and Bede (De locis sanctis, 7th–8th
+    # c.), Remigius of Auxerre's commentary on Sedulius (9th c.) and Petrus
+    # Diaconus' De locis sanctis (12th c.). The church register (lat/ecc) is
+    # not claimed — Boethius' Consolatio and the Isagoge commentary are
+    # philosophy, Minucius and Arnobius address pagans.
+    lat: { lect: "lat:late", tier: approximation }
   digiliblt-tei:
     # The same library's texts that its lemmatized lane cannot carry —
     # "testi latini tardoantichi" by the corpus's definition (the digiliblt
@@ -146,6 +159,11 @@ sources:
     # P61-3 (D60-b): Demotic papyri held as Latin transliteration — the
     # surface claim; the artifact's Egyd rides config/artifact_scripts.yml.
     egy-Egyd: { lect: "egy~latn", tier: certain }
+  papygreek:
+    # The PapyGreek Treebanks: Greek documentary papyri and ostraca,
+    # ca. 300 BCE–700 CE — the papyri-ddbdp reading of the same documents
+    # (approximation: the late Roman and Byzantine tail is post-Koine).
+    grc: { lect: "grc:koi", tier: approximation }
   perseus-greek:
     # Classical canon — approximation; Homer refines to grc:hom per-doc.
     grc: { lect: "grc:cla", tier: approximation }
@@ -166,6 +184,15 @@ sources:
     # Egyptian by standard Egyptological coupling (the registry's egy:dem
     # band note), a transcription of upstream's own Egyd onto the existing
     # stage node, not a judgment.
+    egy-Egyd: { lect: "egy:dem~latn", tier: certain }
+  pathyris-topography:
+    # The Ptolemaic documents of Pathyris (dated 199–30 BCE by upstream's
+    # own typed dates): the Greek is documentary Koine — approximation, the
+    # papyri-ddbdp row. The Demotic excerpts are HELD as Egyptological
+    # transliteration (every one carries ȝ/ḥ/ỉ/ʿ…, measured on the full
+    # file 2026-12-13): surface ~latn, Demotic stage — the elephantine row;
+    # the artifact's Egyd rides config/artifact_scripts.yml.
+    grc: { lect: "grc:koi", tier: approximation }
     egy-Egyd: { lect: "egy:dem~latn", tier: certain }
   openiti:
     # OpenITI is the premodern Classical Arabic written tradition —
@@ -293,6 +320,26 @@ sources:
     # patristic lessons through medieval hymnody to twentieth-century
     # feasts, so no stage is claimed at source grain. Tier certain: a
     # register transcription of the corpus's identity, not a reading.
+    lat: { lect: "lat/ecc", tier: certain }
+  birchbark:
+    # The one Latin letter of the birchbark set, 488, is a liturgical text
+    # (gramoty.ru's own genre "литургический текст", category "церковные
+    # тексты": the Venite exultemus with office cues), dated 1380–1400 by
+    # gramoty.ru's conventional band. Left bare, date-band inference staged it to lat:ren,
+    # the humanists' Latin — the cantus mistake. It takes the stageless
+    # Ecclesiastical register instead, transcribing upstream's own genre
+    # label (the cantus/gregobase shape). The other three non-East-Slavic
+    # letters (krl, grc, goh) and every orv letter are untouched.
+    lat: { lect: "lat/ecc", tier: certain }
+  bokselskap:
+    # The only Latin editions of the catalogue are the two Nidaros
+    # liturgical books, Missale Nidrosiense (printed 1519) and Breviarium
+    # Nidrosiense — the adapter tags exactly these two lat (Latin by their
+    # titles and text; every other edition carries nor). They are the
+    # Nidaros rite's own books, Ecclesiastical Latin by definition: the
+    # stageless register claim the cantus/divinum-officium rows make, which
+    # also keeps date-band inference from staging the Missale's 1519 print
+    # year to lat:ren.
     lat: { lect: "lat/ecc", tier: certain }
   mazarinades:
     # The mazarinades ARE the pamphlets of the Fronde, 1648–1653, by the
@@ -680,6 +727,12 @@ sources:
     # one late text, the Vulgate Apocalypse, is staged lat:late/ecc per
     # document by the perseus-latin-treebank-vulgate facet rule.
     lat: { lect: "lat:cla", tier: approximation }
+  ennius:
+    # Quintus Ennius opera omnia is one author's complete fragments, Ennius
+    # (239–169 BCE) — inside the registry's lat:arch band (−700…−75), whose
+    # own note names Ennius among Old Latin's authors. The corpus's own
+    # definition is the stage: certain.
+    lat: { lect: "lat:arch", tier: certain }
   korpus16:
     # Korpus 16 IS the Early Modern Slovene print corpus by its own
     # definition — "Korpus besedil slovenskih protestantskih piscev 16.
@@ -800,6 +853,18 @@ sources:
     # approximation: an entry may be any one of them.
     heb: { lect: "heb:rab", tier: certain }
     arc: { lect: "arc:mid", tier: approximation }
+  cuc:
+    # The Ugaritic corpus's tablets are the Late Bronze Age archives of
+    # Ugarit and Ras Ibn Hani (14th–12th c. BCE); upstream marks the
+    # language per word, and what it calls "Akkadian" (46 lines; the
+    # tablets KTU 1.67 and 1.69 whole) is Akkadian written there — the
+    # western-periphery scribal Akkadian the registry's akk/peri variety
+    # names Ugarit for, in the
+    # Middle Babylonian period (akk:mb, −1600 to −1000). Tier
+    # approximation: upstream says only "Akkadian"; period and variety are
+    # the archive's, not a per-tablet claim. uga, xhu and und stay bare —
+    # the registry carries no stages for them.
+    akk: { lect: "akk:mb/peri", tier: approximation }
   krupnik:
     # Krupnik & Silbermann's Dictionary of the Talmud (London, 1927) is by
     # its title and its quotations the lexicon of the rabbinic corpus — the

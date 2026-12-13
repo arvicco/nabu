@@ -1,11 +1,11 @@
 sources:
   perseus-greek:
-    kind: {posture: pending, note: "candidate: TEI textClass ingestion (unruled)"}
     dating: {posture: dated, note: "two labeled classes: the sourceDesc imprint year of the
         printed edition (metadata source_date → date_class edition, 767 of 770 grc editions)
-        and the TLG concordance lane — 760 grc editions join a glaux/diorisis composition
-        envelope by their CTS author.work id (axis_source tlg-concordance, date_class
-        composition, the witness named in date_raw)"}
+        and the TLG concordance lane — grc editions join a glaux, diorisis or cllg-freed
+        (the TLG canon's century dating) composition envelope by their CTS author.work id
+        (axis_source tlg-concordance, date_class composition, the witness named in date_raw;
+        dry census 2026-12-13: 763 of 769)"}
     places: {posture: unplaced, note: "the header names only the PRINTING place (imprint
         pubPlace), never an origin; the passage-grain inline layer (EpidocParser
         annotations entities: placeName @key verbatim — tgn,<id> Getty TGN and

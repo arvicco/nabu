@@ -21,8 +21,8 @@ module Nabu
     #
     # 31,111 entries (Sefaria's lexicon collection holds 31,111 — no
     # residue), 0 errored; 2,656 citation rows (2,654 onto the held oshb
-    # text); 68,430 crossrefs, nearly all Klein → Klein (the derivation
-    # chains of the Notes).
+    # text); 68,435 crossrefs, nearly all Klein → Klein (the derivation
+    # chains of the Notes; 5 of them from refs lists alone).
     #
     # == Licence (Sefaria version record, read 2026-12-13)
     #
@@ -44,6 +44,9 @@ module Nabu
       DICTIONARY_SLUG = "klein"
       TITLE = "A Comprehensive Etymological Dictionary of the Hebrew Language (Klein, 1987) — Hebrew–English"
       LANGUAGE = "heb"
+      # listed_refs: 5 entries' refs lists name a Klein entry their text
+      # never links (dry parse of the 2026-12-12 dump).
+      PARSER_OPTIONS = { listed_refs: true }.freeze
     end
   end
 end

@@ -348,6 +348,12 @@ module Nabu
       profile.measure(scope: RebuildProfile::CORPUS, stage: :aes_titles) do
         AesAedTitles.new(catalog: db, canonical_dir: @config.canonical_dir).run
       end
+      # The work registry: f(documents, config/works.yml), behind the title
+      # crosswalks so a work's title can read the refilled ones.
+      progress&.stage("works")
+      profile.measure(scope: RebuildProfile::CORPUS, stage: :works) do
+        Store::WorkRegistry.rebuild!(catalog: db)
+      end
       # P61-3: the artifact-script lane — pure function of stored codes +
       # config/artifact_scripts.yml, re-derived wholesale like the stats.
       progress&.stage("artifact scripts", eta: corpus_eta(ledger, "artifact_scripts"))

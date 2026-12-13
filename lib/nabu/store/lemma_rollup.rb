@@ -92,6 +92,7 @@ module Nabu
       # The date class a NULL document_axes.date_class stands for (migration
       # 034: the artifact/typed date the source asserts about the object).
       ARTIFACT_BASIS = "artifact"
+      EDITION_BASIS = "edition"
 
       # The schema alias the fulltext file is attached under, and the
       # connection-scoped temp table holding one dated row per document.
@@ -122,15 +123,23 @@ module Nabu
       # fulltext.sqlite3 file (nil / absent = no lemma rows). Callers
       # announce the one "lemma rollups" stage themselves. The
       # same-sentence links rebuild FIRST (their *_once columns read them);
-      # +precedence+ nil reads config/same_sentence.yml.
-      def rebuild!(catalog:, fulltext_path:, precedence: nil)
+      # +precedence+ nil reads config/same_sentence.yml. +progress+: a
+      # callable handed each stage's name as it begins (a StatementTicker's
+      # #stage — each stage is one long statement nothing in this process
+      # can tick through); nil = silent.
+      def rebuild!(catalog:, fulltext_path:, precedence: nil, progress: nil)
         started = clock
         return Summary.new(lemma_rows: 0, curve_rows: 0, mix_rows: 0, seconds: 0.0) unless available?(catalog)
 
+        progress&.call("same-sentence links")
         links = SameSentenceLinks.rebuild!(catalog: catalog, fulltext_path: fulltext_path, precedence: precedence)
+        progress&.call("document dates")
         with_dates(catalog) do
+          progress&.call("language mix")
           mix = replace!(catalog, MIX_TABLE, mix_dataset(catalog, nil))
+          progress&.call("date curve")
           curve = replace!(catalog, CURVE_TABLE, curve_dataset(catalog, nil))
+          progress&.call("lemma rollup")
           lemmas = replace_lemmas!(catalog, fulltext_path, nil)
           Summary.new(lemma_rows: lemmas, curve_rows: curve, mix_rows: mix, seconds: clock - started, links: links)
         end
@@ -171,9 +180,15 @@ module Nabu
         dated_basis = Sequel.case([[dated, Sequel.function(:coalesce, :date_class, ARTIFACT_BASIS)]], nil)
         document_grain = catalog[:document_axes].where(passage_seq_from: nil)
         upstream_dated = SilverDates.upstream(document_grain).where(dated).select(:document_id)
+        # A print edition's year joins the envelope only when no other
+        # upstream row dates the text (the search window's rule).
+        klass = Sequel.function(:coalesce, :date_class, ARTIFACT_BASIS)
+        text_dated = SilverDates.upstream(document_grain).where(dated).exclude(klass => EDITION_BASIS)
+                                .select(:document_id)
         envelope = document_grain
                    .where(Sequel.|(Sequel.~(axis_source: SilverDates::AXIS_SOURCE),
                                    Sequel.~(document_id: upstream_dated)))
+                   .where(Sequel.|(Sequel.~(klass => EDITION_BASIS), Sequel.~(document_id: text_dated)))
                    .group(:document_id)
                    .select(:document_id,
                            Sequel.function(:min, :not_before).as(:nb),

@@ -378,6 +378,8 @@ module Store
       rev = timeline_for("urn:nabu:corpus-corporum:rev")
       assert_equal([354, 430], [rev[:not_before], rev[:not_after]],
                    "corpus-corporum's reversed composition envelopes normalize (the health anomaly)")
+      assert_equal "composition", rev[:date_class],
+                   "every corpus-corporum lane dates the work or its author's life — the composition class"
     end
 
     # P73-2 (the itant TM lift): the geonames-labeled findspot lane
@@ -451,7 +453,7 @@ module Store
       comp = timeline_for("urn:nabu:syriac-corpus:c1")
       assert_equal [337, 337, "composition"], comp.values_at(:not_before, :not_after, :date_class)
       trans = timeline_for("urn:nabu:syriac-corpus:t1")
-      assert_equal [550, 550, nil], trans.values_at(:not_before, :not_after, :date_class),
+      assert_equal [550, 550, "artifact"], trans.values_at(:not_before, :not_after, :date_class),
                    "a translation-typed date is dated but NOT composition-classed"
     end
 
@@ -589,7 +591,8 @@ module Store
       assert_equal "era", row[:precision], "a script-tradition span is an era claim"
       assert_equal "Safaitic script tradition", row[:date_raw]
       assert_equal "Km 612 32 km W. of Badana", row[:place_name], "the place lane still rides"
-      assert_nil row[:date_class], "the inscription's own (artifact) dating class, attributed by tradition"
+      assert_equal "artifact", row[:date_class],
+                   "the inscription's own (artifact) dating class, attributed by tradition"
       assert_equal(-800, timeline_for("urn:nabu:ociana:OCIANA_0035040")[:not_before])
       assert_nil timeline_for("urn:nabu:ociana:OCIANA_0099999"),
                  "the Thamudic pending file has no ruled span and no place — no row"
@@ -776,7 +779,7 @@ module Store
         row = timeline_for("urn:nabu:otdo:#{id}")
         assert_equal bounds, [row[:not_before], row[:not_after]], values[id]
         assert_equal values[id], row[:date_raw], "the prose rides verbatim"
-        assert_nil row[:date_class], "the manuscript/inscription's own dating — artifact class"
+        assert_equal "artifact", row[:date_class], "the manuscript/inscription's own dating — artifact class"
       end
       assert_nil timeline_for("urn:nabu:otdo:j"), "undatable mints nothing"
       assert_nil timeline_for("urn:nabu:otdo:k"), "a bare query mark mints nothing"
@@ -1054,7 +1057,7 @@ module Store
       seed_metadata_doc("honkoku", "urn:nabu:honkoku:p:m2", { "label" => "no NDL record" })
       build!
       row = timeline_for("urn:nabu:honkoku:p:m1")
-      assert_equal [1605, 1605, "NDL catalog record (pid 2532153): [慶長10(1605)]", nil],
+      assert_equal [1605, 1605, "NDL catalog record (pid 2532153): [慶長10(1605)]", "artifact"],
                    row.values_at(:not_before, :not_after, :date_raw, :date_class)
       assert_nil timeline_for("urn:nabu:honkoku:p:m2"), "no record, no row"
     end
@@ -1141,7 +1144,7 @@ module Store
       build!
       row = timeline_for("urn:nabu:corpus-oudfries:R1-K17")
       assert_equal [1250, 1300], [row[:not_before], row[:not_after]]
-      assert_nil row[:date_class], "the witness date is an artifact date"
+      assert_equal "artifact", row[:date_class], "the witness date is an artifact date"
       assert_equal "Rüstringen", row[:place_name]
     end
 
@@ -1268,7 +1271,7 @@ module Store
       row = timeline_for("urn:nabu:ren:hamb-uk-1301-1350")
       assert_equal [1329, 1329, "1329", "Hamburg"],
                    row.values_at(:not_before, :not_after, :date_raw, :place_name)
-      assert_nil row[:date_class], "an upstream-typed artifact dating — no composition class"
+      assert_equal "artifact", row[:date_class], "an upstream-typed artifact dating — no composition class"
       assert_equal [1300, 1350], timeline_for("urn:nabu:ren:prose").values_at(:not_before, :not_after)
       assert_nil timeline_for("urn:nabu:ren:sibling-less"), "no sibling, no claim — no row"
     end
@@ -1309,7 +1312,7 @@ module Store
       row = timeline_for("urn:nabu:dclp:64388")
       assert_equal [300, 399], [row[:not_before], row[:not_after]]
       assert_equal "papyri-ddbdp", row[:axis_source]
-      assert_nil row[:date_class], "an artifact date"
+      assert_equal "artifact", row[:date_class], "an artifact date"
       assert_equal "tm:1524 tm:2722", row[:place_ref]
     end
 
@@ -1328,7 +1331,7 @@ module Store
       summary = build!
       row = timeline_for("urn:nabu:fornsvenska:aldre-vastgotalagen")
       assert_equal [1280, 1290, "1280–1290"], [row[:not_before], row[:not_after], row[:date_raw]]
-      assert_nil row[:date_class], "an upstream-typed text dating is NOT the composition class"
+      assert_equal "artifact", row[:date_class], "an upstream-typed text dating is NOT the composition class"
       assert_nil timeline_for("urn:nabu:fornsvenska:dateless"),
                  "empty compact bounds mint nothing — never guessed"
       assert_equal 1, summary.metadata_dates.fetch("fornsvenska")

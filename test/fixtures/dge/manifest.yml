@@ -1,0 +1,27 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file is a TRIM of a real volume file at the pinned commit (the
+# file's own header and closing lines verbatim, a handful of whole
+# <entry> elements cut out verbatim), so a fresh GET returns the full file
+# and is fetched for URL-liveness only.
+source: dge
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: xdge1.xml
+    url: https://raw.githubusercontent.com/dge-csic/xdge_xml/8118ff7d9b21684276d774e92578bf777e2eedd2/xdge1.xml
+    whole: false
+    trim: header + 8 of 8,882 entries verbatim (Α, ἀ-2, ἀαδεῖν, ἀϜαλαλκάνα, ἀγκών, ἀγόμφιος, ἄεδνος1, αἰακτός); recipe in README.md
+  - path: xdge2.xml
+    url: https://raw.githubusercontent.com/dge-csic/xdge_xml/8118ff7d9b21684276d774e92578bf777e2eedd2/xdge2.xml
+    whole: false
+    trim: header + the volume's first 3 of 11,756 entries verbatim (ἄλλᾳ, ἀλλάβης, ἀλλάγδην)
+  - path: xdge8.xml
+    url: https://raw.githubusercontent.com/dge-csic/xdge_xml/8118ff7d9b21684276d774e92578bf777e2eedd2/xdge8.xml
+    whole: false
+    trim: header + 2 of 5,044 entries verbatim (ἐξαφίημι, ἐπισκήπτω — the volume's last entry)
+  - path: monstre_css.xml
+    url: https://raw.githubusercontent.com/dge-csic/xdge_xml/8118ff7d9b21684276d774e92578bf777e2eedd2/monstre_css.xml
+    whole: false
+    trim: header + the first of 15 entries verbatim (the rejected grain's specimen)

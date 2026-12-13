@@ -1,0 +1,500 @@
+# sent_id = Latin_SenecaYounger_HercF_poetry-307
+# text = postquam est ad oras Taenari uentum et nitor percussit oculos lucis ignotae nouus resumit animos uictus et uastas furens quassat catenas paene uictorem abstulit pronumque retro uexit et mouit gradu
+# speaker = Theseus
+1	postquam	postquam	SCONJ	T	_	6	mark	_	LiLaflcat=i
+2	est	sum	AUX	Z4	Aspect=Imp|InflClass=LatAnom|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	6	aux:pass	_	LASLAVariant=2|LiLaflcat=v6
+3	ad	ad	ADP	R	AdpType=Prep	4	case	_	LASLAVariant=2|LiLaflcat=i
+4	oras	ora	NOUN	A1	Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Plur	6	obl:lmod	_	LiLaflcat=n1
+5	Taenari	taenarus	PROPN	A2	Case=Gen|Gender=Fem,Masc|InflClass=IndEurO|NameType=Geo|Number=Sing	4	nmod	_	LASLAVariant=N|LiLaflcat=n2
+6	uentum	uenio	VERB	Y4	Aspect=Perf|Case=Nom|Degree=Pos|Gender=Neut|InflClass=LatI|InflClass[nominal]=IndEurO|Number=Sing|VerbForm=Part|Voice=Pass	14	advcl	_	LiLaflcat=v4
+7	et	et	CCONJ	S	_	9	cc	_	LASLAVariant=2|LiLaflcat=i
+8	nitor	nitor	NOUN	A3	Case=Nom|Gender=Masc|InflClass=IndEurX|Number=Sing	9	nsubj	_	LASLAVariant=1|LiLaflcat=n3
+9	percussit	percutio	VERB	B5	Aspect=Perf|InflClass=LatI2|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	6	conj	_	LiLaflcat=v5
+10	oculos	oculus	NOUN	A2	Case=Acc|Gender=Masc|InflClass=IndEurO|Number=Plur	9	obj	_	LiLaflcat=n2
+11	lucis	lux	NOUN	A3	Case=Gen|Gender=Fem|InflClass=IndEurX|Number=Sing	8	nmod	_	LiLaflcat=n3
+12	ignotae	ignotus	ADJ	C1	Case=Gen|Degree=Pos|Gender=Fem|InflClass=IndEurA|Number=Sing	11	amod	_	LiLaflcat=n6
+13	nouus	nouus	ADJ	C1	Case=Nom|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	8	amod	_	LiLaflcat=n6
+14	resumit	resumo	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	LiLaflcat=v3
+15	animos	animus	NOUN	A2	Case=Acc|Gender=Masc|InflClass=IndEurO|Number=Plur	14	obj	_	LiLaflcat=n2
+16	uictus	uinco	VERB	B3	Aspect=Perf|Case=Nom|Degree=Pos|Gender=Masc|InflClass=LatX|InflClass[nominal]=IndEurO|Number=Sing|VerbForm=Part|Voice=Pass	14	advcl:pred	_	LiLaflcat=v3
+17	et	et	CCONJ	S	_	20	cc	_	LASLAVariant=2|LiLaflcat=i
+18	uastas	uastus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Fem|InflClass=IndEurA|Number=Plur	21	amod	_	LiLaflcat=n6
+19	furens	furens	ADJ	C5	Case=Nom|Degree=Pos|Gender=Masc|InflClass=IndEurI|Number=Sing	20	advcl:pred	_	LiLaflcat=n7
+20	quassat	quasso	VERB	B1	Aspect=Imp|InflClass=LatA|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	14	conj	_	LiLaflcat=v1
+21	catenas	catena	NOUN	A1	Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Plur	20	obj	_	LiLaflcat=n1
+22	paene	paene	ADV	M	Degree=Pos	24	advmod	_	LiLaflcat=i
+23	uictorem	uictor	NOUN	A3	Case=Acc|Gender=Masc|InflClass=IndEurX|Number=Sing	24	obj	_	LiLaflcat=n3
+24	abstulit	aufero	VERB	B6	Aspect=Perf|InflClass=LatAnom|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	14	conj	_	LiLaflcat=v6
+25-26	pronumque	_	_	_	_	_	_	_	_
+25	pronum	pronus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	28	advcl:pred	_	LiLaflcat=n6
+26	que	que	CCONJ	S	_	28	cc	_	LiLaflcat=i
+27	retro	retro	ADV	M	Degree=Pos	28	advmod:lmod	_	LASLAVariant=1|LiLaflcat=i
+28	uexit	ueho	VERB	B3	Aspect=Perf|InflClass=LatX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	24	conj	_	LiLaflcat=v3
+29	et	et	CCONJ	S	_	30	cc	_	LASLAVariant=2|LiLaflcat=i
+30	mouit	moueo	VERB	B2	Aspect=Perf|InflClass=LatE|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	24	conj	_	LiLaflcat=v2
+31	gradu	gradus	NOUN	A4	Case=Abl|Gender=Masc|InflClass=IndEurU|Number=Sing	30	obl	_	LiLaflcat=n4
+
+# sent_id = Latin_SenecaYounger_HercF_poetry-308
+# text = tunc et meas respexit Alcides manus geminis uterque uiribus tractum canem ira furentem et bella temptantem inrita intulimus orbi
+# speaker = Theseus
+1	tunc	tunc	ADV	M	Degree=Pos	4	advmod:tmod	_	LiLaflcat=i
+2	et	et	ADV	M	Degree=Pos	6	advmod:emph	_	LASLAVariant=1|LiLaflcat=i
+3	meas	meus	DET	F	Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Plur|Number[psor]=Sing|Person[psor]=1|Poss=Yes|PronType=Prs	6	det	_	LiLaflcat=n6
+4	respexit	respicio	VERB	B5	Aspect=Perf|InflClass=LatI2|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	0	root	_	LiLaflcat=v5
+5	Alcides	alcides	PROPN	A7	Case=Nom|Gender=Masc|InflClass=IndEurA|NameType=Giv|Number=Sing|Variant=Greek	4	nsubj	_	LASLAVariant=N|LiLaflcat=n1
+6	manus	manus	NOUN	A4	Case=Acc|Gender=Fem|InflClass=IndEurU|Number=Plur	4	obj	_	LASLAVariant=1|LiLaflcat=n4
+7	geminis	geminus	ADJ	C1	Case=Abl|Degree=Pos|Gender=Fem|InflClass=IndEurA|Number=Plur	9	amod	_	LiLaflcat=n6
+8	uterque	uterque	DET	L	Case=Nom|Gender=Masc|InflClass=LatPron|Number=Sing|PronType=Ind	18	nsubj	_	LiLaflcat=p
+9	uiribus	uis	NOUN	A3	Case=Abl|Gender=Fem|InflClass=IndEurI|Number=Plur	10	obl	_	LiLaflcat=n3
+10	tractum	traho	VERB	B3	Aspect=Perf|Case=Acc|Degree=Pos|Gender=Masc|InflClass=LatX|InflClass[nominal]=IndEurO|Number=Sing|VerbForm=Part|Voice=Pass	18	advcl:pred	_	LiLaflcat=v3
+11	canem	canis	NOUN	A3	Case=Acc|Gender=Masc|InflClass=IndEurI|Number=Sing	18	obj	_	LiLaflcat=n3
+12	ira	ira	NOUN	A1	Case=Abl|Gender=Fem|InflClass=IndEurA|Number=Sing	13	obl	_	LiLaflcat=n1
+13	furentem	furo	VERB	B3	Aspect=Imp|Case=Acc|Degree=Pos|Gender=Masc|InflClass=LatX|InflClass[nominal]=IndEurI|Number=Sing|VerbForm=Part|Voice=Act	11	acl	_	LiLaflcat=v3
+14	et	et	CCONJ	S	_	16	cc	_	LASLAVariant=2|LiLaflcat=i
+15	bella	bellum	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Plur	16	obj	_	LiLaflcat=n2
+16	temptantem	tento	VERB	B1	Aspect=Imp|Case=Acc|Degree=Pos|Gender=Masc|InflClass=LatA|InflClass[nominal]=IndEurI|Number=Sing|VerbForm=Part|Voice=Act	13	conj	_	LiLaflcat=v1
+17	inrita	irritus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Neut|InflClass=IndEurO|Number=Plur	15	amod	_	LiLaflcat=n6
+18	intulimus	infero	VERB	B6	Aspect=Perf|InflClass=LatAnom|Mood=Ind|Number=Plur|Person=1|Tense=Past|VerbForm=Fin|Voice=Act	4	conj	_	LiLaflcat=v6
+19	orbi	orbis	NOUN	A3	Case=Dat|Gender=Masc|InflClass=IndEurI|Number=Sing	18	obl:lmod	_	LiLaflcat=n3
+
+# sent_id = Latin_SenecaYounger_HercF_poetry-309
+# text = uidit ut clarum diem et pura nitidi spatia conspexit poli oborta nox est lumina in terram dedit compressit oculos et diem inuisum expulit faciemque retroflexit atque omni petit ceruice terram tum sub Herculeas caput abscondit umbras
+# speaker = Theseus
+1	uidit	uideo	VERB	B2	Aspect=Perf|InflClass=LatE|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	11	advcl	_	LiLaflcat=v2
+2	ut	ut	SCONJ	T	_	1	mark	_	LASLAVariant=4|LiLaflcat=i
+3	clarum	clarus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	4	amod	_	LiLaflcat=n6
+4	diem	dies	NOUN	A5	Case=Acc|Gender=Masc|InflClass=IndEurE|Number=Sing	1	obj	_	LiLaflcat=n5
+5	et	et	CCONJ	S	_	9	cc	_	LASLAVariant=2|LiLaflcat=i
+6	pura	purus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Neut|InflClass=IndEurO|Number=Plur	8	amod	_	LiLaflcat=n6
+7	nitidi	nitidus	ADJ	C1	Case=Gen|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	10	amod	_	LiLaflcat=n6
+8	spatia	spatium	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Plur	9	obj	_	LiLaflcat=n2
+9	conspexit	conspicio	VERB	B5	Aspect=Perf|InflClass=LatI2|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	1	conj	_	LiLaflcat=v5
+10	poli	polus	NOUN	A2	Case=Gen|Gender=Masc|InflClass=IndEurO|Number=Sing	8	nmod	_	LiLaflcat=n2
+11	oborta	oborior	VERB	Y4	Aspect=Perf|Case=Nom|Degree=Pos|Gender=Fem|InflClass=LatI|InflClass[nominal]=IndEurA|Number=Sing|VerbForm=Part|Voice=Pass	0	root	_	LiLaflcat=v4
+12	nox	nox	NOUN	A3	Case=Nom|Gender=Fem|InflClass=IndEurI|Number=Sing	11	nsubj	_	LiLaflcat=n3
+13	est	sum	AUX	Z4	Aspect=Imp|InflClass=LatAnom|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	11	aux:pass	_	LASLAVariant=2|LiLaflcat=v6
+14	lumina	lumen	NOUN	A3	Case=Acc|Gender=Neut|InflClass=IndEurX|Number=Plur	17	obj	_	LiLaflcat=n3
+15	in	in	ADP	R	AdpType=Prep	16	case	_	LiLaflcat=i
+16	terram	terra	NOUN	A1	Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Sing	17	obl:lmod	_	LiLaflcat=n1
+17	dedit	do	VERB	B1	Aspect=Perf|InflClass=LatA|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	11	conj	_	LiLaflcat=v1
+18	compressit	comprimo	VERB	B3	Aspect=Perf|InflClass=LatX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	17	conj	_	LiLaflcat=v3
+19	oculos	oculus	NOUN	A2	Case=Acc|Gender=Masc|InflClass=IndEurO|Number=Plur	18	obj	_	LiLaflcat=n2
+20	et	et	CCONJ	S	_	23	cc	_	LASLAVariant=2|LiLaflcat=i
+21	diem	dies	NOUN	A5	Case=Acc|Gender=Masc|InflClass=IndEurE|Number=Sing	23	obj	_	LiLaflcat=n5
+22	inuisum	inuisus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	21	amod	_	LASLAVariant=1|LiLaflcat=n6
+23	expulit	expello	VERB	B3	Aspect=Perf|InflClass=LatX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	17	conj	_	LiLaflcat=v3
+24-25	faciemque	_	_	_	_	_	_	_	_
+24	faciem	facies	NOUN	A5	Case=Acc|Gender=Fem|InflClass=IndEurE|Number=Sing	26	obj	_	LiLaflcat=n5
+25	que	que	CCONJ	S	_	26	cc	_	LiLaflcat=i
+26	retroflexit	retroflecto	VERB	B3	Aspect=Perf|InflClass=LatX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	23	conj	_	LiLaflcat=v3
+27	atque	atque	CCONJ	S	_	29	cc	_	LASLAVariant=1|LiLaflcat=i
+28	omni	omnis	DET	L	Case=Abl|Gender=Fem|InflClass=IndEurI|Number=Sing|PronType=Tot	30	det	_	LiLaflcat=n7
+29	petit	peto	VERB	B3	Aspect=Perf|InflClass=LatX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	23	conj	_	LiLaflcat=v3
+30	ceruice	ceruix	NOUN	A3	Case=Abl|Gender=Fem|InflClass=IndEurX|Number=Sing	29	obl	_	LiLaflcat=n3
+31	terram	terra	NOUN	A1	Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Sing	29	obj	_	LiLaflcat=n1
+32	tum	tum	ADV	M	Degree=Pos	36	advmod:lmod	_	LiLaflcat=i
+33	sub	sub	ADP	R	AdpType=Prep	37	case	_	LiLaflcat=i
+34	Herculeas	herculeus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Fem|InflClass=IndEurA|NameType=Giv|Number=Plur	37	amod	_	LASLAVariant=A|LiLaflcat=n6
+35	caput	caput	NOUN	A3	Case=Acc|Gender=Neut|InflClass=IndEurX|Number=Sing	36	obj	_	LiLaflcat=n3
+36	abscondit	abscondo	VERB	B3	Aspect=Perf|InflClass=LatX|Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin|Voice=Act	29	conj	_	LiLaflcat=v3
+37	umbras	umbra	NOUN	A1	Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Plur	36	obl:lmod	_	LiLaflcat=n1
+
+# sent_id = Latin_SenecaYounger_Ag_poetry-224
+# text = nullus hunc terror nec impotentis procella Fortunae mouet aut iniqui flamma Tonantis
+# speaker = Chorus_Iliadum
+1	nullus	nullus	DET	L	Case=Nom|Gender=Masc|InflClass=LatPron|Number=Sing|PronType=Neg	3	det	_	LiLaflcat=p
+2	hunc	hic	DET	I	Case=Acc|Gender=Masc|InflClass=LatPron|Number=Sing|PronType=Dem	8	obj	_	LASLAVariant=1|LiLaflcat=p
+3	terror	terror	NOUN	A3	Case=Nom|Gender=Masc|InflClass=IndEurX|Number=Sing	8	nsubj	_	LiLaflcat=n3
+4	nec	nec	CCONJ	S	Polarity=Neg	6	cc	_	LASLAVariant=2|LiLaflcat=i
+5	impotentis	impotens	ADJ	C5	Case=Gen|Degree=Pos|Gender=Fem|InflClass=IndEurI|Number=Sing	7	amod	_	LiLaflcat=n7
+6	procella	procella	NOUN	A1	Case=Nom|Gender=Fem|InflClass=IndEurA|Number=Sing	3	conj	_	LiLaflcat=n1
+7	Fortunae	fortuna	PROPN	A1	Case=Gen|Gender=Fem|InflClass=IndEurA|Number=Sing	6	nmod	_	LASLAVariant=N|LiLaflcat=n1
+8	mouet	moueo	VERB	B2	Aspect=Imp|InflClass=LatE|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	LiLaflcat=v2
+9	aut	aut	CCONJ	S	_	11	cc	_	LiLaflcat=i
+10	iniqui	iniquus	ADJ	C1	Case=Gen|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	12	amod	_	LASLAVariant=2|LiLaflcat=n6
+11	flamma	flamma	NOUN	A1	Case=Nom|Gender=Fem|InflClass=IndEurA|Number=Sing	3	conj	_	LiLaflcat=n1
+12	Tonantis	tonans	ADJ	C5	Case=Gen|Degree=Pos|Gender=Masc|InflClass=IndEurI|Number=Sing	11	nmod	_	LASLAVariant=A|LiLaflcat=n7
+
+# sent_id = Latin_SenecaYounger_Ag_poetry-225
+# text = perrumpet omne seruitium contemptor leuium deorum qui uultus Acherontis atri qui Styga tristem non tristis uidet audetque uitae ponere finem
+# speaker = Chorus_Iliadum
+1	perrumpet	perrumpo	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	0	root	_	LiLaflcat=v3
+2	omne	omnis	DET	L	Case=Acc|Gender=Neut|InflClass=IndEurI|Number=Sing|PronType=Tot	3	det	_	LiLaflcat=n7
+3	seruitium	seruitium	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Sing	1	obj	_	LiLaflcat=n2
+4	contemptor	contemptor	NOUN	A3	Case=Nom|Gender=Masc|InflClass=IndEurX|Number=Sing	1	nsubj	_	LiLaflcat=n3
+5	leuium	leuis	ADJ	C4	Case=Gen|Degree=Pos|Gender=Masc|InflClass=IndEurI|Number=Plur	6	amod	_	LASLAVariant=1|LiLaflcat=n7
+6	deorum	deus	NOUN	A2	Case=Gen|Gender=Masc|InflClass=IndEurO|Number=Plur	4	nmod	_	LiLaflcat=n2
+7	qui	qui	PRON	J	Case=Nom|Gender=Masc|InflClass=LatPron|Number=Sing|PronType=Rel	11	parataxis	_	LASLAVariant=1|LiLaflcat=p
+8	uultus	uultus	NOUN	A4	Case=Acc|Gender=Masc|InflClass=IndEurU|Number=Plur	7	orphan	_	LiLaflcat=n4
+9	Acherontis	acheron	PROPN	A3	Case=Gen|Gender=Masc|InflClass=IndEurX|NameType=Geo|Number=Sing	8	nmod	_	LASLAVariant=N|LiLaflcat=n3
+10	atri	ater	ADJ	C1	Case=Gen|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	9	amod	_	LiLaflcat=n6
+11	qui	qui	PRON	J	Case=Nom|Gender=Masc|InflClass=LatPron|Number=Sing|PronType=Rel	16	nsubj	_	LASLAVariant=1|LiLaflcat=p
+12	Styga	styx	PROPN	A7	Case=Acc|Gender=Fem|InflClass=IndEurX|NameType=Geo|Number=Sing|Variant=Greek	16	obj	_	LASLAVariant=N|LiLaflcat=n3
+13	tristem	tristis	ADJ	C4	Case=Acc|Degree=Pos|Gender=Fem|InflClass=IndEurI|Number=Sing	12	amod	_	LiLaflcat=n7
+14	non	non	PART	P	Polarity=Neg	15	advmod:neg	_	LiLaflcat=i
+15	tristis	tristis	ADJ	C4	Case=Nom|Degree=Pos|Gender=Masc|InflClass=IndEurI|Number=Sing	16	advcl:pred	_	LiLaflcat=n7
+16	uidet	uideo	VERB	B2	Aspect=Imp|InflClass=LatE|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	4	conj	_	LiLaflcat=v2
+17-18	audetque	_	_	_	_	_	_	_	_
+17	audet	audeo	VERB	B2	Aspect=Imp|InflClass=LatE|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	16	conj	_	LiLaflcat=v2
+18	que	que	CCONJ	S	_	17	cc	_	LiLaflcat=i
+19	uitae	uita	NOUN	A1	Case=Dat|Gender=Fem|InflClass=IndEurA|Number=Sing	20	obl:arg	_	LiLaflcat=n1
+20	ponere	pono	VERB	B3	Aspect=Imp|InflClass=LatX|InflClass[nominal]=Ind|VerbForm=Inf|Voice=Act	17	xcomp	_	LiLaflcat=v3
+21	finem	finis	NOUN	A3	Case=Acc|Gender=Fem,Masc|InflClass=IndEurI|Number=Sing	20	obj	_	LiLaflcat=n3
+
+# sent_id = Latin_SenecaYounger_Ag_poetry-226
+# text = alta pax nullos ciuium coetus timet aut minaces uictoris iras non maria asperis insana coris non acies feras puluereamue nubem motam barbaricis equitum cateruis non urbe cum tota populos cadentes hostica muros populante flamma indomitumue bellum par ille regi par superis erit
+# speaker = Chorus_Iliadum
+1	alta	altus	ADJ	C1	Case=Nom|Degree=Pos|Gender=Fem|InflClass=IndEurA|Number=Sing	2	amod	_	LiLaflcat=n6
+2	pax	pax	NOUN	A3	Case=Nom|Gender=Fem|InflClass=IndEurX|Number=Sing	6	nsubj	_	LiLaflcat=n3
+3	nullos	nullus	DET	L	Case=Acc|Gender=Masc|InflClass=LatPron|Number=Plur|PronType=Neg	5	det	_	LiLaflcat=p
+4	ciuium	ciuis	NOUN	A3	Case=Gen|Gender=Fem,Masc|InflClass=IndEurI|Number=Plur	5	nmod	_	LiLaflcat=n3
+5	coetus	coetus	NOUN	A4	Case=Acc|Gender=Masc|InflClass=IndEurU|Number=Plur	6	obj	_	LiLaflcat=n4
+6	timet	timeo	VERB	B2	Aspect=Imp|InflClass=LatE|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	LiLaflcat=v2
+7	aut	aut	CCONJ	S	_	10	cc	_	LiLaflcat=i
+8	minaces	minax	ADJ	C5	Case=Acc|Degree=Pos|Gender=Fem|InflClass=IndEurI|Number=Plur	10	amod	_	LiLaflcat=n7
+9	uictoris	uictor	NOUN	A3	Case=Gen|Gender=Masc|InflClass=IndEurX|Number=Sing	10	nmod	_	LiLaflcat=n3
+10	iras	ira	NOUN	A1	Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Plur	5	conj	_	LiLaflcat=n1
+11	non	non	PART	P	Polarity=Neg	12	advmod:neg	_	LiLaflcat=i
+12	maria	mare	NOUN	A3	Case=Acc|Gender=Neut|InflClass=IndEurI|Number=Plur	5	conj	_	LiLaflcat=n3
+13	asperis	asper	ADJ	C1	Case=Abl|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Plur	15	amod	_	LiLaflcat=n6
+14	insana	insanus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Neut|InflClass=IndEurO|Number=Plur	12	amod	_	LiLaflcat=n6
+15	coris	caurus	NOUN	A2	Case=Abl|Gender=Masc|InflClass=IndEurO|NameType=Met|Number=Plur	14	obl	_	LiLaflcat=n2
+16	non	non	PART	P	Polarity=Neg	17	advmod:neg	_	LiLaflcat=i
+17	acies	acies	NOUN	A5	Case=Acc|Gender=Fem|InflClass=IndEurE|Number=Plur	5	conj	_	LiLaflcat=n5
+18	feras	ferus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Fem|InflClass=IndEurA|Number=Plur	17	amod	_	LASLAVariant=2|LiLaflcat=n6
+19-20	puluereamue	_	_	_	_	_	_	_	_
+19	pulueream	puluereus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Fem|InflClass=IndEurA|Number=Sing	21	amod	_	LiLaflcat=n6
+20	ue	ue	CCONJ	S	_	21	cc	_	LiLaflcat=i
+21	nubem	nubes	NOUN	A3	Case=Acc|Gender=Fem|InflClass=IndEurI|Number=Sing	5	conj	_	LiLaflcat=n3
+22	motam	moueo	VERB	B2	Aspect=Perf|Case=Acc|Degree=Pos|Gender=Fem|InflClass=LatE|InflClass[nominal]=IndEurA|Number=Sing|VerbForm=Part|Voice=Pass	21	acl	_	LiLaflcat=v2
+23	barbaricis	barbaricus	ADJ	C1	Case=Dat|Degree=Pos|Gender=Fem|InflClass=IndEurA|Number=Plur	25	amod	_	LiLaflcat=n6
+24	equitum	eques	NOUN	A3	Case=Gen|Gender=Fem,Masc|InflClass=IndEurX|Number=Plur	25	nmod	_	LiLaflcat=n3
+25	cateruis	caterua	NOUN	A1	Case=Abl|Gender=Fem|InflClass=IndEurA|Number=Plur	22	obl:agent	_	LiLaflcat=n1
+26	non	non	PART	P	Polarity=Neg	30	advmod:neg	_	LiLaflcat=i
+27	urbe	urbs	NOUN	A3	Case=Abl|Gender=Fem|InflClass=IndEurI|Number=Sing	31	obl	_	LiLaflcat=n3
+28	cum	cum	ADP	R	AdpType=Prep	27	case	_	LASLAVariant=2|LiLaflcat=i
+29	tota	totus	DET	L	Case=Abl|Gender=Fem|InflClass=LatPron|Number=Sing|PronType=Tot	27	det	_	LiLaflcat=p
+30	populos	populus	NOUN	A2	Case=Acc|Gender=Masc|InflClass=IndEurO|Number=Plur	5	conj	_	LASLAVariant=1|LiLaflcat=n2
+31	cadentes	cado	VERB	B3	Aspect=Imp|Case=Acc|Degree=Pos|Gender=Masc|InflClass=LatX|InflClass[nominal]=IndEurI|Number=Plur|VerbForm=Part|Voice=Act	30	acl	_	LiLaflcat=v3
+32	hostica	hosticus	ADJ	C1	Case=Abl|Degree=Pos|Gender=Fem|InflClass=IndEurA|Number=Sing	35	advcl:abs	_	LiLaflcat=n6
+33	muros	murus	NOUN	A2	Case=Acc|Gender=Masc|InflClass=IndEurO|Number=Plur	34	obj	_	LiLaflcat=n2
+34	populante	populor	VERB	B1	Aspect=Imp|Case=Abl|Degree=Pos|Gender=Fem|InflClass=LatA|InflClass[nominal]=IndEurI|Number=Sing|VerbForm=Part|Voice=Act	31	advcl:abs	_	LiLaflcat=v1
+35	flamma	flamma	NOUN	A1	Case=Abl|Gender=Fem|InflClass=IndEurA|Number=Sing	34	nsubj	_	LiLaflcat=n1
+36-37	indomitumue	_	_	_	_	_	_	_	_
+36	indomitum	indomitus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Neut|InflClass=IndEurO|Number=Sing	38	amod	_	LiLaflcat=n6
+37	ue	ue	CCONJ	S	_	38	cc	_	LiLaflcat=i
+38	bellum	bellum	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Sing	30	conj	_	LiLaflcat=n2
+39	par	par	ADJ	C5	Case=Nom|Degree=Pos|Gender=Masc|InflClass=IndEurI|Number=Sing	6	parataxis	_	LASLAVariant=2|LiLaflcat=n7
+40	ille	ille	DET	I	Case=Nom|Gender=Masc|InflClass=LatPron|Number=Sing|PronType=Dem	39	nsubj	_	LiLaflcat=p
+41	regi	rex	NOUN	A3	Case=Dat|Gender=Masc|InflClass=IndEurX|Number=Sing	39	obl:arg	_	LiLaflcat=n3
+42	par	par	ADJ	C5	Case=Nom|Degree=Pos|Gender=Masc|InflClass=IndEurI|Number=Sing	39	conj	_	LASLAVariant=2|LiLaflcat=n7
+43	superis	superi	NOUN	A2	Case=Dat|Gender=Masc|InflClass=IndEurO|Number=Plur	42	obl:arg	_	LiLaflcat=n2
+44	erit	sum	AUX	B6	Aspect=Imp|InflClass=LatAnom|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin	39	cop	_	LASLAVariant=1|LiLaflcat=v6
+
+# sent_id = TacGerma-Q-01-178
+# text = ita sede finibusque in sua ripa mente animoque nobiscum agunt cetera similes Batauis nisi quod ipso adhuc terrae suae solo et caelo acrius animantur
+1	ita	ita	ADV	M	PronType=Dem	7	orphan	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-178_1
+2	sede	sedes	NOUN	A3	Case=Abl|Gender=Fem|InflClass=IndEurX|Number=Sing	7	orphan	_	LiLaflcat=n3|UniqueTokenId=TacGerma-Q-01-178_2
+3-4	finibusque	_	_	_	_	_	_	_	UniqueTokenId=TacGerma-Q-01-178_3-4
+3	finibus	finis	NOUN	A3	Case=Abl|Gender=Masc|InflClass=IndEurI|Number=Plur	2	conj	_	LiLaflcat=n3|UniqueTokenId=TacGerma-Q-01-178_3
+4	que	que	CCONJ	S	_	3	cc	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-178_4
+5	in	in	ADP	R	_	7	case	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-178_5
+6	sua	suus	DET	H	Case=Abl|Gender=Fem|InflClass=IndEurA|Number=Sing|Person[psor]=3|Poss=Yes|PronType=Prs|Reflex=Yes	7	det	_	LiLaflcat=n6|UniqueTokenId=TacGerma-Q-01-178_6
+7	ripa	ripa	NOUN	A1	Case=Abl|Gender=Fem|InflClass=IndEurA|Number=Sing	0	root	_	LiLaflcat=n1|UniqueTokenId=TacGerma-Q-01-178_7
+8	mente	mens	NOUN	A3	Case=Abl|Gender=Fem|InflClass=IndEurI|Number=Sing	13	obl	_	LiLaflcat=n3|UniqueTokenId=TacGerma-Q-01-178_8
+9-10	animoque	_	_	_	_	_	_	_	UniqueTokenId=TacGerma-Q-01-178_9-10
+9	animo	animus	NOUN	A2	Case=Abl|Gender=Masc|InflClass=IndEurO|Number=Sing	8	conj	_	LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-178_9
+10	que	que	CCONJ	S	_	9	cc	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-178_10
+11-12	nobiscum	_	_	_	_	_	_	_	UniqueTokenId=TacGerma-Q-01-178_11-12
+11	nobis	nos	PRON	E	Case=Abl|InflClass=LatAnom|Number=Plur|Person=1|PronType=Prs	13	obl	_	LiLaflcat=p|UniqueTokenId=TacGerma-Q-01-178_11
+12	cum	cum	ADP	R	_	11	case	_	LASLAVariant=2|LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-178_12
+13	agunt	ago	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	7	conj	_	LiLaflcat=v3|TraditionalMood=Indicativus|TraditionalTense=Praesens|UniqueTokenId=TacGerma-Q-01-178_13
+14	cetera	ceterus	DET	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Plur|PronType=Con	15	obl	_	LASLAVariant=1|LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-178_14
+15	similes	similis	ADJ	C4	Case=Nom|Gender=Masc|InflClass=IndEurI|Number=Plur	7	advcl:pred	_	LiLaflcat=n7|UniqueTokenId=TacGerma-Q-01-178_15
+16	Batauis	batauus	ADJ	A2	Case=Dat|Gender=Masc|InflClass=IndEurO|NameType=Nat|Number=Plur	15	obl:arg	_	LASLAVariant=N|LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-178_16
+17	nisi	nisi	SCONJ	T	Polarity=Neg	27	mark	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-178_17
+18	quod	quod	SCONJ	T	PronType=Rel	27	mark	_	LASLAVariant=2|LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-178_18
+19	ipso	ipse	DET	I	Case=Abl|Form=Emp|Gender=Neut|InflClass=LatPron|Number=Sing|PronType=Dem	23	det	_	LiLaflcat=p|UniqueTokenId=TacGerma-Q-01-178_19
+20	adhuc	adhuc	ADV	M	AdvType=Tim|Compound=Yes	22	advmod:tmod	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-178_20
+21	terrae	terra	NOUN	A1	Case=Gen|Gender=Fem|InflClass=IndEurA|Number=Sing	23	nmod	_	LiLaflcat=n1|UniqueTokenId=TacGerma-Q-01-178_21
+22	suae	suus	DET	H	Case=Gen|Gender=Fem|InflClass=IndEurA|Number=Sing|Person[psor]=3|Poss=Yes|PronType=Prs|Reflex=Yes	21	det	_	LiLaflcat=n6|UniqueTokenId=TacGerma-Q-01-178_22
+23	solo	solum	NOUN	A2	Case=Abl|Gender=Neut|InflClass=IndEurO|Number=Sing	27	obl	_	LASLAVariant=1|LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-178_23
+24	et	et	CCONJ	S	_	25	cc	_	LASLAVariant=2|LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-178_24
+25	caelo	caelum	NOUN	A2	Case=Abl|Gender=Neut|InflClass=IndEurO|Number=Sing	23	conj	_	LASLAVariant=1|LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-178_25
+26	acrius	acriter	ADV	M	Degree=Cmp	27	advmod	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-178_26
+27	animantur	animo	VERB	B1	Aspect=Imp|InflClass=LatA|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	15	advcl	_	LiLaflcat=v1|TraditionalMood=Indicativus|TraditionalTense=Praesens|UniqueTokenId=TacGerma-Q-01-178_27
+
+# sent_id = TacGerma-Q-01-179
+# text = non numerauerim inter Germaniae populos quamquam trans Rhenum Danuuiumque consederint eos qui decumates agros exercent leuissimus quisque Gallorum et inopia audax dubiae possessionis solum occupauere mox limite acto promotisque praesidiis sinus imperii et pars prouinciae habentur
+1	non	non	PART	P	Polarity=Neg	2	advmod:neg	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-179_1
+2	numerauerim	numero	VERB	B1	Aspect=Perf|InflClass=LatA|Mood=Sub|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	LASLAVariant=1|LiLaflcat=v1|TraditionalMood=Subiunctivus|TraditionalTense=Perfectum|UniqueTokenId=TacGerma-Q-01-179_2
+3	inter	inter	ADP	R	_	5	case	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-179_3
+4	Germaniae	germania	PROPN	A1	Case=Gen|Gender=Fem|InflClass=IndEurA|NameType=Geo|Number=Sing	5	nmod	_	LASLAVariant=N|LiLaflcat=n1|UniqueTokenId=TacGerma-Q-01-179_4
+5	populos	populus	NOUN	A2	Case=Acc|Gender=Masc|InflClass=IndEurO|Number=Plur	2	obl	_	LASLAVariant=1|LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-179_5
+6	quamquam	quamquam	SCONJ	T	PronType=Rel	11	mark	_	LASLAVariant=2|LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-179_6
+7	trans	trans	ADP	R	_	8	case	_	LASLAVariant=2|LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-179_7
+8	Rhenum	rhenus	PROPN	A2	Case=Acc|Gender=Masc|InflClass=IndEurO|NameType=Geo|Number=Sing	11	obl:lmod	_	LASLAVariant=N|LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-179_8
+9-10	Danuuiumque	_	_	_	_	_	_	_	UniqueTokenId=TacGerma-Q-01-179_9-10
+9	Danuuium	danuuius	PROPN	A2	Case=Acc|Gender=Masc|InflClass=IndEurO|NameType=Geo|Number=Sing	8	conj	_	LASLAVariant=N|LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-179_9
+10	que	que	CCONJ	S	_	9	cc	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-179_10
+11	consederint	consido	VERB	B3	Aspect=Perf|InflClass=LatX|Mood=Sub|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	2	advcl	_	LiLaflcat=v3|TraditionalMood=Subiunctivus|TraditionalTense=Perfectum|UniqueTokenId=TacGerma-Q-01-179_11
+12	eos	is	PRON	I	Case=Acc|Gender=Masc|InflClass=LatPron|Number=Plur|Person=3|PronType=Prs	2	obj	_	LiLaflcat=p|UniqueTokenId=TacGerma-Q-01-179_12
+13	qui	qui	PRON	J	Case=Nom|Gender=Masc|InflClass=LatPron|Number=Plur|PronType=Rel	16	nsubj	_	LASLAVariant=1|LiLaflcat=p|UniqueTokenId=TacGerma-Q-01-179_13
+14	decumates	decumates	ADJ	C4	Case=Acc|Gender=Masc|InflClass=IndEurI|Number=Plur	15	amod	_	LiLaflcat=n7|UniqueTokenId=TacGerma-Q-01-179_14
+15	agros	ager	NOUN	A2	Case=Acc|Gender=Masc|InflClass=IndEurO|Number=Plur	16	obj	_	LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-179_15
+16	exercent	exerceo	VERB	B2	Aspect=Imp|InflClass=LatE|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	12	acl:relcl	_	LiLaflcat=v2|TraditionalMood=Indicativus|TraditionalTense=Praesens|UniqueTokenId=TacGerma-Q-01-179_16
+17	leuissimus	leuis	ADJ	C4	Case=Nom|Degree=Abs|Gender=Masc|InflClass=IndEurO|Number=Sing	26	nsubj	_	LASLAVariant=1|LiLaflcat=n6|UniqueTokenId=TacGerma-Q-01-179_17
+18	quisque	quisque	DET	L	Case=Nom|Gender=Masc|InflClass=LatPron|Number=Sing|PronType=Tot	17	det	_	LASLAVariant=2|LiLaflcat=p|UniqueTokenId=TacGerma-Q-01-179_18
+19	Gallorum	gallus	ADJ	A2	Case=Gen|Gender=Masc|InflClass=IndEurO|NameType=Nat|Number=Plur	17	nmod	_	LASLAVariant=N|LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-179_19
+20	et	et	CCONJ	S	_	22	cc	_	LASLAVariant=2|LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-179_20
+21	inopia	inopia	NOUN	A1	Case=Abl|Gender=Fem|InflClass=IndEurA|Number=Sing	22	obl	_	LiLaflcat=n1|UniqueTokenId=TacGerma-Q-01-179_21
+22	audax	audax	ADJ	C5	Case=Nom|Gender=Masc|InflClass=IndEurI|Number=Sing	17	conj	_	LiLaflcat=n7|UniqueTokenId=TacGerma-Q-01-179_22
+23	dubiae	dubius	ADJ	C1	Case=Gen|Gender=Fem|InflClass=IndEurA|Number=Sing	24	amod	_	LiLaflcat=n6|UniqueTokenId=TacGerma-Q-01-179_23
+24	possessionis	possessio	NOUN	A3	Case=Gen|Gender=Fem|InflClass=IndEurX|Number=Sing	25	nmod	_	LiLaflcat=n3|UniqueTokenId=TacGerma-Q-01-179_24
+25	solum	solum	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Sing	26	obj	_	LASLAVariant=1|LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-179_25
+26	occupauere	occupo	VERB	B1	Aspect=Perf|InflClass=LatA|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	2	conj	_	LASLAVariant=2|LiLaflcat=v1|TraditionalMood=Indicativus|TraditionalTense=Perfectum|UniqueTokenId=TacGerma-Q-01-179_26
+27	mox	mox	ADV	M	AdvType=Tim	29	advmod:tmod	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-179_27
+28	limite	limes	NOUN	A3	Case=Abl|Gender=Masc|InflClass=IndEurX|Number=Sing	29	nsubj:pass	_	LiLaflcat=n3|UniqueTokenId=TacGerma-Q-01-179_28
+29	acto	ago	VERB	B3	Aspect=Perf|Case=Abl|Gender=Masc|InflClass=LatX|InflClass[nominal]=IndEurO|Number=Sing|VerbForm=Part|Voice=Pass	38	advcl:abs	_	LiLaflcat=v3|TraditionalMood=Participium|TraditionalTense=Perfectum|UniqueTokenId=TacGerma-Q-01-179_29
+30-31	promotisque	_	_	_	_	_	_	_	UniqueTokenId=TacGerma-Q-01-179_30-31
+30	promotis	promoueo	VERB	B2	Aspect=Perf|Case=Abl|Gender=Neut|InflClass=LatE|InflClass[nominal]=IndEurO|Number=Plur|VerbForm=Part|Voice=Pass	29	conj	_	LiLaflcat=v2|TraditionalMood=Participium|TraditionalTense=Perfectum|UniqueTokenId=TacGerma-Q-01-179_30
+31	que	que	CCONJ	S	_	30	cc	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-179_31
+32	praesidiis	praesidium	NOUN	A2	Case=Abl|Gender=Neut|InflClass=IndEurO|Number=Plur	30	nsubj:pass	_	LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-179_32
+33	sinus	sinus	NOUN	A4	Case=Nom|Gender=Masc|InflClass=IndEurU|Number=Plur	38	xcomp	_	LiLaflcat=n4|UniqueTokenId=TacGerma-Q-01-179_33
+34	imperii	imperium	NOUN	A2	Case=Gen|Gender=Neut|InflClass=IndEurO|Number=Sing	33	nmod	_	LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-179_34
+35	et	et	CCONJ	S	_	36	cc	_	LASLAVariant=2|LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-179_35
+36	pars	pars	NOUN	A3	Case=Nom|Gender=Fem|InflClass=IndEurI|Number=Sing	33	conj	_	LiLaflcat=n3|UniqueTokenId=TacGerma-Q-01-179_36
+37	prouinciae	prouincia	NOUN	A1	Case=Gen|Gender=Fem|InflClass=IndEurA|Number=Sing	36	nmod	_	LiLaflcat=n1|UniqueTokenId=TacGerma-Q-01-179_37
+38	habentur	habeo	VERB	B2	Aspect=Imp|InflClass=LatE|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	26	conj	_	LiLaflcat=v2|TraditionalMood=Indicativus|TraditionalTense=Praesens|UniqueTokenId=TacGerma-Q-01-179_38
+
+# sent_id = TacGerma-Q-01-180
+# text = ultra hos Chatti initium sedis ab Hercynio saltu incohant non ita effusis ac palustribus locis ut ceterae ciuitates in quas Germania patescit durant siquidem colles paulatim rarescunt et Chattos suos saltus Hercynius prosequitur simul atque deponit
+1	ultra	ultra	ADP	R	_	2	case	_	LASLAVariant=2|LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_1
+2	hos	hic	DET	I	Case=Acc|Gender=Masc|InflClass=LatPron|Number=Plur|PronType=Dem	9	obl:lmod	_	LASLAVariant=1|LiLaflcat=p|UniqueTokenId=TacGerma-Q-01-180_2
+3	Chatti	chatti	NOUN	A2	Case=Nom|Gender=Masc|InflClass=IndEurO|NameType=Nat|Number=Plur	9	nsubj	_	LASLAVariant=N|LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-180_3
+4	initium	initium	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Sing	9	obj	_	LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-180_4
+5	sedis	sedes	NOUN	A3	Case=Gen|Gender=Fem|InflClass=IndEurX|Number=Sing	4	nmod	_	LiLaflcat=n3|UniqueTokenId=TacGerma-Q-01-180_5
+6	ab	ab	ADP	R	_	8	case	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_6
+7	Hercynio	hercynius	ADJ	C1	Case=Abl|Gender=Masc|InflClass=IndEurO|NameType=Geo|Number=Sing	8	amod	_	LASLAVariant=A|LiLaflcat=n6|UniqueTokenId=TacGerma-Q-01-180_7
+8	saltu	saltus	NOUN	A4	Case=Abl|Gender=Masc|InflClass=IndEurU|Number=Sing	9	obl:lmod	_	LASLAVariant=2|LiLaflcat=n4|UniqueTokenId=TacGerma-Q-01-180_8
+9	incohant	incoho	VERB	B1	Aspect=Imp|InflClass=LatA|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	LiLaflcat=v1|TraditionalMood=Indicativus|TraditionalTense=Praesens|UniqueTokenId=TacGerma-Q-01-180_9
+10	non	non	PART	P	Polarity=Neg	15	advmod:neg	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_10
+11	ita	ita	ADV	M	PronType=Dem	12	advmod	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_11
+12	effusis	effusus	ADJ	C1	Case=Abl|Gender=Neut|InflClass=IndEurO|Number=Plur	15	amod	_	LiLaflcat=n6|UniqueTokenId=TacGerma-Q-01-180_12
+13	ac	atque	CCONJ	S	Form=Emp	14	cc	_	LASLAVariant=1|LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_13
+14	palustribus	paluster	ADJ	C3	Case=Abl|Gender=Neut|InflClass=IndEurI|Number=Plur	12	conj	_	LiLaflcat=n7|UniqueTokenId=TacGerma-Q-01-180_14
+15	locis	locus	NOUN	A2	Case=Abl|Gender=Neut|InflClass=IndEurO|Number=Plur	9	conj	_	LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-180_15
+16	ut	ut	SCONJ	N	PronType=Rel	18	mark	_	LASLAVariant=1|LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_16
+17	ceterae	ceterus	DET	C1	Case=Nom|Gender=Fem|InflClass=IndEurA|Number=Plur|PronType=Con	18	det	_	LiLaflcat=n6|UniqueTokenId=TacGerma-Q-01-180_17
+18	ciuitates	ciuitas	NOUN	A3	Case=Nom|Gender=Fem|InflClass=IndEurX|Number=Plur	15	advcl:cmp	_	LiLaflcat=n3|UniqueTokenId=TacGerma-Q-01-180_18
+19	in	in	ADP	R	_	20	case	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_19
+20	quas	qui	PRON	J	Case=Acc|Gender=Fem|InflClass=LatPron|Number=Plur|PronType=Rel	22	obl:lmod	_	LASLAVariant=1|LiLaflcat=p|UniqueTokenId=TacGerma-Q-01-180_20
+21	Germania	germania	PROPN	A1	Case=Nom|Gender=Fem|InflClass=IndEurA|NameType=Geo|Number=Sing	22	xcomp	_	LASLAVariant=N|LiLaflcat=n1|UniqueTokenId=TacGerma-Q-01-180_21
+22	patescit	patesco	VERB	B3	Aspect=Inch|InflClass=LatX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	18	acl:relcl	_	LiLaflcat=v3|TraditionalMood=Indicativus|TraditionalTense=Praesens|UniqueTokenId=TacGerma-Q-01-180_22
+23	durant	duro	VERB	B1	Aspect=Imp|InflClass=LatA|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	28	advcl	_	LiLaflcat=v1|TraditionalMood=Indicativus|TraditionalTense=Praesens|UniqueTokenId=TacGerma-Q-01-180_23
+24-25	siquidem	_	_	_	_	_	_	_	UniqueTokenId=TacGerma-Q-01-180_24-25
+24	si	si	SCONJ	T	_	23	mark	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_24
+25	quidem	quidem	PART	M	_	28	discourse	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_25
+26	colles	collis	NOUN	A3	Case=Nom|Gender=Masc|InflClass=IndEurI|Number=Plur	23	nsubj	_	LiLaflcat=n3|UniqueTokenId=TacGerma-Q-01-180_26
+27	paulatim	paulatim	ADV	M	_	28	advmod	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_27
+28	rarescunt	raresco	VERB	B3	Aspect=Inch|InflClass=LatX|Mood=Ind|Number=Plur|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	15	conj:expl	_	LiLaflcat=v3|TraditionalMood=Indicativus|TraditionalTense=Praesens|UniqueTokenId=TacGerma-Q-01-180_28
+29	et	et	CCONJ	S	_	34	cc	_	LASLAVariant=2|LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_29
+30	Chattos	chatti	NOUN	A2	Case=Acc|Gender=Masc|InflClass=IndEurO|NameType=Nat|Number=Plur	34	obj	_	LASLAVariant=N|LiLaflcat=n2|UniqueTokenId=TacGerma-Q-01-180_30
+31	suos	suus	DET	H	Case=Acc|Gender=Masc|InflClass=IndEurO|Number=Plur|Person[psor]=3|Poss=Yes|PronType=Prs|Reflex=Yes	30	det	_	LiLaflcat=n6|UniqueTokenId=TacGerma-Q-01-180_31
+32	saltus	saltus	NOUN	A4	Case=Nom|Gender=Masc|InflClass=IndEurU|Number=Sing	34	nsubj	_	LASLAVariant=2|LiLaflcat=n4|UniqueTokenId=TacGerma-Q-01-180_32
+33	Hercynius	hercynius	ADJ	C1	Case=Nom|Gender=Masc|InflClass=IndEurO|NameType=Geo|Number=Sing	32	amod	_	LASLAVariant=A|LiLaflcat=n6|UniqueTokenId=TacGerma-Q-01-180_33
+34	prosequitur	prosequor	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Pass	28	conj	_	LiLaflcat=v3|TraditionalMood=Indicativus|TraditionalTense=Praesens|UniqueTokenId=TacGerma-Q-01-180_34
+35	simul	simul	ADV	M	AdvType=Tim	37	advmod:tmod	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_35
+36	atque	atque	CCONJ	S	Form=Emp	37	cc	_	LiLaflcat=i|UniqueTokenId=TacGerma-Q-01-180_36
+37	deponit	depono	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	34	conj	_	LiLaflcat=v3|TraditionalMood=Indicativus|TraditionalTense=Praesens|UniqueTokenId=TacGerma-Q-01-180_37
+
+# sent_id = Latin_SenecaYounger_Oedip_poetry-190
+# text = inuisa proles sed tamen peior parens quam gnatus utero rursus infausto grauis
+# speaker = Laius (Creon)
+1	inuisa	inuisus	ADJ	C1	Case=Nom|Degree=Pos|Gender=Fem|InflClass=IndEurA|Number=Sing	0	root	_	LASLAVariant=1|LiLaflcat=n6
+2	proles	proles	NOUN	A3	Case=Nom|Gender=Fem|InflClass=IndEurI|Number=Sing	1	nsubj	_	LiLaflcat=n3
+3	sed	sed	CCONJ	S	_	5	cc	_	LiLaflcat=i
+4	tamen	tamen	ADV	M	Degree=Pos	5	advmod	_	LiLaflcat=i
+5	peior	malus	ADJ	C1	Case=Nom|Degree=Cmp|Gender=Masc|InflClass=IndEurX|Number=Sing	1	conj	_	LASLAVariant=3|LiLaflcat=n7
+6	parens	parens	NOUN	A3	Case=Nom|Gender=Masc|InflClass=IndEurI|Number=Sing	5	nsubj	_	LASLAVariant=1|LiLaflcat=n3
+7	quam	quam	SCONJ	N	PronType=Rel	8	mark	_	LASLAVariant=1|LiLaflcat=i
+8	gnatus	natus	NOUN	A2	Case=Nom|Gender=Masc|InflClass=IndEurO|Number=Sing	5	advcl:cmp	_	LASLAVariant=1|LiLaflcat=n2
+9	utero	uterus	NOUN	A2	Case=Abl|Gender=Masc|InflClass=IndEurO|Number=Sing	12	obl	_	LiLaflcat=n2
+10	rursus	rursus	ADV	M	Degree=Pos	12	advmod	_	LiLaflcat=i
+11	infausto	infaustus	ADJ	C1	Case=Abl|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	9	amod	_	LiLaflcat=n6
+12	grauis	grauis	ADJ	C4	Case=Nom|Degree=Pos|Gender=Masc|InflClass=IndEurI|Number=Sing	8	amod	_	LiLaflcat=n7
+
+# sent_id = Latin_SenecaYounger_Oedip_poetry-191
+# text = te te cruenta sceptra qui dextra geris te pater inultus urbe cum tota petam et mecum Erinyn pronubam thalami traham traham sonantis uerbera incestam domum uertam et Penates impio Marte obteram
+# speaker = Laius (Creon)
+1	te	tu	PRON	E	Case=Acc|InflClass=LatAnom|Number=Sing|Person=2|PronType=Prs	14	obj	_	LiLaflcat=p
+2	te	tu	PRON	E	Case=Acc|InflClass=LatAnom|Number=Sing|Person=2|PronType=Prs	1	flat:redup	_	LiLaflcat=p
+3	cruenta	cruentus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Neut|InflClass=IndEurO|Number=Plur	4	amod	_	LiLaflcat=n6
+4	sceptra	sceptrum	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Plur	7	obj	_	LiLaflcat=n2
+5	qui	qui	PRON	J	Case=Nom|Gender=Masc|InflClass=LatPron|Number=Sing|PronType=Rel	7	nsubj	_	LASLAVariant=1|LiLaflcat=p
+6	dextra	dextera	NOUN	A1	Case=Abl|Gender=Fem|InflClass=IndEurA|Number=Sing	7	obl	_	LiLaflcat=n1
+7	geris	gero	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	1	acl	_	LiLaflcat=v3
+8	te	tu	PRON	E	Case=Acc|InflClass=LatAnom|Number=Sing|Person=2|PronType=Prs	1	conj	_	LiLaflcat=p
+9	pater	pater	NOUN	A3	Case=Nom|Gender=Masc|InflClass=IndEurX|Number=Sing	14	advcl:pred	_	LiLaflcat=n3
+10	inultus	inultus	ADJ	C1	Case=Nom|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	9	amod	_	LiLaflcat=n6
+11	urbe	urbs	NOUN	A3	Case=Abl|Gender=Fem|InflClass=IndEurI|Number=Sing	14	obl	_	LiLaflcat=n3
+12	cum	cum	ADP	R	AdpType=Prep	11	case	_	LASLAVariant=2|LiLaflcat=i
+13	tota	totus	DET	L	Case=Abl|Gender=Fem|InflClass=LatPron|Number=Sing|PronType=Tot	11	det	_	LiLaflcat=p
+14	petam	peto	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	0	root	_	LiLaflcat=v3
+15	et	et	CCONJ	S	_	21	cc	_	LASLAVariant=2|LiLaflcat=i
+16-17	mecum	_	_	_	_	_	_	_	_
+16	me	ego	PRON	E	Case=Abl|InflClass=LatAnom|Number=Sing|Person=1|PronType=Prs	21	obl	_	LiLaflcat=p
+17	cum	cum	ADP	R	AdpType=Prep	16	case	_	LASLAVariant=2|LiLaflcat=i
+18	Erinyn	erinnys	PROPN	A7	Case=Acc|Gender=Fem|InflClass=IndEurX|NameType=Rel|Number=Sing|Variant=Greek	21	obj	_	LASLAVariant=N|LiLaflcat=n?e
+19	pronubam	pronubus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Fem|InflClass=IndEurA|Number=Sing	18	amod	_	LiLaflcat=n6
+20	thalami	thalamus	NOUN	A2	Case=Gen|Gender=Masc|InflClass=IndEurO|Number=Sing	19	nmod	_	LiLaflcat=n2
+21	traham	traho	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	14	conj	_	LiLaflcat=v3
+22	traham	traho	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	21	flat:redup	_	LiLaflcat=v3
+23	sonantis	sono	VERB	B1	Aspect=Imp|Case=Gen|Degree=Pos|Gender=Fem,Masc,Neut|InflClass=LatA|InflClass[nominal]=IndEurI|Number=Sing|VerbForm=Part|Voice=Act	24	nmod	_	LASLAVariant=1|LiLaflcat=v1
+24	uerbera	uerber	NOUN	A3	Case=Acc|Gender=Neut|InflClass=IndEurX|Number=Plur	22	obj	_	LiLaflcat=n3
+25	incestam	incestus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Fem|InflClass=IndEurA|Number=Sing	26	amod	_	LASLAVariant=2|LiLaflcat=n6
+26	domum	domus	NOUN	A6	Case=Acc|Gender=Fem|InflClass=IndEurU|Number=Sing	27	obj	_	LiLaflcat=n4
+27	uertam	uerto	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	14	conj	_	LiLaflcat=v3
+28	et	et	CCONJ	S	_	32	cc	_	LASLAVariant=2|LiLaflcat=i
+29	Penates	penates	PROPN	A3	Case=Acc|Gender=Masc|InflClass=IndEurI|NameType=Rel|Number=Plur	32	obj	_	LASLAVariant=N|LiLaflcat=n3
+30	impio	impius	ADJ	C1	Case=Abl|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	31	amod	_	LiLaflcat=n6
+31	Marte	mars	PROPN	A3	Case=Abl|Gender=Masc|InflClass=IndEurX|NameType=Rel|Number=Sing	32	obl	_	LASLAVariant=N|LiLaflcat=n3
+32	obteram	obtero	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	14	conj	_	LiLaflcat=v3
+
+# sent_id = Latin_SenecaYounger_Oedip_poetry-192
+# text = proinde pulsum finibus regem ocius agite exulem quocumque funesto gradu solum relinquat uere florifero uirens reparabit herbas spiritus puros dabit uitalis aura ueniet et siluis decor Letum Luesque Mors Labor Tabes Dolor comitatus illo dignus excedent simul et ipse rapidis gressibus sedes uolet effugere nostras sed graues pedibus moras addam et tenebo reptet incertus uiae baculo senili triste praetemptans iter eripite terras auferam caelum pater
+# speaker = Laius (Creon)
+1	proinde	proinde	ADV	M	Degree=Pos	6	advmod	_	LiLaflcat=i
+2	pulsum	pello	VERB	B3	Aspect=Perf|Case=Acc|Degree=Pos|Gender=Masc,Neut|InflClass=LatX|InflClass[nominal]=IndEurO|Number=Sing|VerbForm=Part|Voice=Pass	4	acl	_	LiLaflcat=v3
+3	finibus	finis	NOUN	A3	Case=Abl|Gender=Fem,Masc|InflClass=IndEurI|Number=Plur	2	obl	_	LiLaflcat=n3
+4	regem	rex	NOUN	A3	Case=Acc|Gender=Masc|InflClass=IndEurX|Number=Sing	6	obj	_	LiLaflcat=n3
+5	ocius	ociter	ADV	M	Degree=Cmp	6	advmod:tmod	_	LiLaflcat=i
+6	agite	ago	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	LiLaflcat=v3
+7	exulem	exsul	NOUN	A3	Case=Acc|Gender=Masc|InflClass=IndEurX|Number=Sing	6	advcl:pred	_	LiLaflcat=n3
+8	quocumque	quocumque	ADV	M	Degree=Pos	12	advmod	_	LASLAVariant=2|LiLaflcat=i
+9	funesto	funestus	ADJ	C1	Case=Abl|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	10	amod	_	LiLaflcat=n6
+10	gradu	gradus	NOUN	A4	Case=Abl|Gender=Masc|InflClass=IndEurU|Number=Sing	12	obl	_	LiLaflcat=n4
+11	solum	solum	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Sing	12	obj	_	LASLAVariant=1|LiLaflcat=n2
+12	relinquat	relinquo	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	16	advcl:relcl	_	LiLaflcat=v3
+13	uere	uer	NOUN	A3	Case=Abl|Gender=Neut|InflClass=IndEurX|Number=Sing	16	obl	_	LiLaflcat=n3
+14	florifero	florifer	ADJ	C1	Case=Abl|Degree=Pos|Gender=Neut|InflClass=IndEurO|Number=Sing	13	amod	_	LiLaflcat=n6
+15	uirens	uireo	VERB	B2	Aspect=Imp|Case=Nom|Degree=Pos|Gender=Fem,Masc,Neut|InflClass=LatE|InflClass[nominal]=IndEurI|Number=Sing|VerbForm=Part|Voice=Act	16	advcl:pred	_	LASLAVariant=2|LiLaflcat=v2
+16	reparabit	reparo	VERB	B1	Aspect=Imp|InflClass=LatA|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	6	conj	_	LASLAVariant=2|LiLaflcat=v1
+17	herbas	herba	NOUN	A1	Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Plur	16	obj	_	LiLaflcat=n1
+18	spiritus	spiritus	NOUN	A4	Case=Acc|Gender=Masc|InflClass=IndEurU|Number=Plur	20	obj	_	LiLaflcat=n4
+19	puros	purus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Plur	18	amod	_	LiLaflcat=n6
+20	dabit	do	VERB	B1	Aspect=Imp|InflClass=LatA|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	16	conj	_	LiLaflcat=v1
+21	uitalis	uitalis	ADJ	C4	Case=Nom|Degree=Pos|Gender=Fem|InflClass=IndEurI|Number=Sing	22	amod	_	LiLaflcat=n7
+22	aura	aura	NOUN	A1	Case=Nom|Gender=Fem|InflClass=IndEurA|Number=Sing	23	nsubj	_	LiLaflcat=n1
+23	ueniet	uenio	VERB	B4	Aspect=Imp|InflClass=LatI|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	16	conj	_	LiLaflcat=v4
+24	et	et	ADV	M	Degree=Pos	26	advmod:emph	_	LASLAVariant=1|LiLaflcat=i
+25	siluis	silua	NOUN	A1	Case=Dat|Gender=Fem|InflClass=IndEurA|Number=Plur	26	obl	_	LiLaflcat=n1
+26	decor	decor	NOUN	A3	Case=Nom|Gender=Masc|InflClass=IndEurX|Number=Sing	22	conj	_	LiLaflcat=n3
+27	Letum	letum	PROPN	A2	Case=Nom|Gender=Neut|InflClass=IndEurO|Number=Sing	37	nsubj	_	LASLAVariant=N|LiLaflcat=n2
+28-29	Luesque	_	_	_	_	_	_	_	_
+28	Lues	lues	PROPN	A3	Case=Nom|Gender=Masc|InflClass=IndEurX|Number=Sing	27	conj	_	LASLAVariant=N|LiLaflcat=n3
+29	que	que	CCONJ	S	_	28	cc	_	LiLaflcat=i
+30	Mors	mors	PROPN	A3	Case=Nom|Gender=Fem,Masc,Neut|InflClass=IndEurI|Number=Sing	27	conj	_	LASLAVariant=N|LiLaflcat=n3
+31	Labor	labor	PROPN	A3	Case=Nom|Gender=Masc|InflClass=IndEurX|Number=Sing	27	conj	_	LASLAVariant=N|LiLaflcat=n3
+32	Tabes	tabes	PROPN	A3	Case=Nom|Gender=Masc|InflClass=IndEurI|Number=Sing	27	conj	_	LASLAVariant=N|LiLaflcat=n3
+33	Dolor	dolor	PROPN	A3	Case=Nom|Gender=Masc|InflClass=IndEurX|Number=Sing	27	conj	_	LASLAVariant=N|LiLaflcat=n3
+34	comitatus	comitatus	NOUN	A4	Case=Nom|Gender=Masc|InflClass=IndEurU|Number=Sing	27	conj:expl	_	LASLAVariant=1|LiLaflcat=n4
+35	illo	ille	DET	I	Case=Abl|Gender=Masc,Neut|InflClass=LatPron|Number=Sing|PronType=Dem	36	obl:arg	_	LiLaflcat=p
+36	dignus	dignus	ADJ	C1	Case=Nom|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	34	amod	_	LiLaflcat=n6
+37	excedent	excedo	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Plur|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	6	conj	_	LASLAVariant=1|LiLaflcat=v3
+38	simul	simul	ADV	M	Degree=Pos	37	advmod:tmod	_	LASLAVariant=1|LiLaflcat=i
+39	et	et	CCONJ	S	_	44	cc	_	LASLAVariant=2|LiLaflcat=i
+40	ipse	ipse	DET	I	Case=Nom|Form=Emp|Gender=Masc|InflClass=LatPron|Number=Sing|PronType=Dem	44	nsubj	_	LiLaflcat=p
+41	rapidis	rapidus	ADJ	C1	Case=Abl|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Plur	42	amod	_	LiLaflcat=n6
+42	gressibus	gressus	NOUN	A4	Case=Abl|Gender=Masc|InflClass=IndEurU|Number=Plur	45	obl	_	LiLaflcat=n4
+43	sedes	sedes	NOUN	A3	Case=Acc|Gender=Fem|InflClass=IndEurX|Number=Plur	45	obj	_	LiLaflcat=n3
+44	uolet	uolo	VERB	B6	Aspect=Imp|InflClass=LatAnom|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	6	conj	_	LASLAVariant=3|LiLaflcat=v6
+45	effugere	effugio	VERB	B5	Aspect=Imp|InflClass=LatI2|InflClass[nominal]=Ind|VerbForm=Inf|Voice=Act	44	xcomp	_	LiLaflcat=v5
+46	nostras	noster	DET	F	Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Plur|Number[psor]=Plur|Person[psor]=1|Poss=Yes|PronType=Prs	43	det	_	LiLaflcat=n6
+47	sed	sed	CCONJ	S	_	51	cc	_	LiLaflcat=i
+48	graues	grauis	ADJ	C4	Case=Acc|Degree=Pos|Gender=Fem|InflClass=IndEurI|Number=Plur	50	amod	_	LiLaflcat=n7
+49	pedibus	pes	NOUN	A3	Case=Dat|Gender=Masc|InflClass=IndEurX|Number=Plur	51	obl:arg	_	LiLaflcat=n3
+50	moras	mora	NOUN	A1	Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Plur	51	obj	_	LiLaflcat=n1
+51	addam	addo	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	44	conj	_	LiLaflcat=v3
+52	et	et	CCONJ	S	_	53	cc	_	LASLAVariant=2|LiLaflcat=i
+53	tenebo	teneo	VERB	B2	Aspect=Imp|InflClass=LatE|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	51	conj	_	LiLaflcat=v2
+54	reptet	repto	VERB	B1	Aspect=Imp|InflClass=LatA|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	44	conj	_	LiLaflcat=v1
+55	incertus	incertus	ADJ	C1	Case=Nom|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Sing	54	advcl:pred	_	LiLaflcat=n6
+56	uiae	uia	NOUN	A1	Case=Gen|Gender=Fem|InflClass=IndEurA|Number=Sing	55	obl	_	LiLaflcat=n1
+57	baculo	baculum	NOUN	A2	Case=Abl|Gender=Neut|InflClass=IndEurO|Number=Sing	60	obl	_	LiLaflcat=n2
+58	senili	senilis	ADJ	C4	Case=Abl|Degree=Pos|Gender=Neut|InflClass=IndEurI|Number=Sing	57	amod	_	LiLaflcat=n7
+59	triste	tristis	ADJ	C4	Case=Acc|Degree=Pos|Gender=Neut|InflClass=IndEurI|Number=Sing	61	amod	_	LiLaflcat=n7
+60	praetemptans	praetento	VERB	B1	Aspect=Imp|Case=Nom|Degree=Pos|Gender=Masc|InflClass=LatA|InflClass[nominal]=IndEurI|Number=Sing|VerbForm=Part|Voice=Act	54	advcl:pred	_	LiLaflcat=v1
+61	iter	iter	NOUN	A3	Case=Acc|Gender=Neut|InflClass=IndEurX|Number=Sing	60	obj	_	LiLaflcat=n3
+62	eripite	eripio	VERB	B5	Aspect=Imp|InflClass=LatI2|Mood=Imp|Number=Plur|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	6	conj	_	LiLaflcat=v5
+63	terras	terra	NOUN	A1	Case=Acc|Gender=Fem|InflClass=IndEurA|Number=Plur	62	obj	_	LiLaflcat=n1
+64	auferam	aufero	VERB	B6	Aspect=Imp|InflClass=LatAnom|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	6	conj	_	LiLaflcat=v6
+65	caelum	caelum	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Sing	64	obj	_	LASLAVariant=1|LiLaflcat=n2
+66	pater	pater	NOUN	A3	Case=Nom|Gender=Masc|InflClass=IndEurX|Number=Sing	64	advcl:pred	_	LiLaflcat=n3
+
+# sent_id = SenPhoen-P-17-182
+# text = i redde amorem fratribus pacem omnibus et impia arma matris oppositu impedi
+# speaker = Satelles
+1	i	eo	VERB	B6	Aspect=Imp|InflClass=LatAnom|Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+2	redde	reddo	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	1	conj	_	_
+3	amorem	amor	NOUN	A3	Case=Acc|Gender=Masc|InflClass=IndEurX|Number=Sing	2	obj	_	_
+4	fratribus	frater	NOUN	A3	Case=Dat|Gender=Masc|InflClass=IndEurX|Number=Plur	2	obl:arg	_	_
+5	pacem	pax	NOUN	A3	Case=Acc|Gender=Fem|InflClass=IndEurX|Number=Sing	3	conj	_	_
+6	omnibus	omnis	DET	L	Case=Dat|Gender=Fem,Masc,Neut|InflClass=IndEurI|Number=Plur|PronType=Tot	5	orphan	_	_
+7	et	et	CCONJ	S	_	12	cc	_	_
+8	impia	impius	ADJ	C1	Case=Acc|Degree=Pos|Gender=Neut|InflClass=IndEurO|Number=Plur	9	amod	_	_
+9	arma	arma	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Plur	12	obj	_	_
+10	matris	mater	NOUN	A3	Case=Gen|Gender=Fem|InflClass=IndEurX|Number=Sing	11	nmod	_	_
+11	oppositu	oppositus	NOUN	A4	Case=Abl|Gender=Masc|InflClass=IndEurU|Number=Sing	12	obl	_	_
+12	impedi	impedio	VERB	B4	Aspect=Imp|InflClass=LatI|Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	1	conj	_	_
+
+# sent_id = SenPhoen-P-17-183
+# text = perge o parens et concita celerem gradum compesce tela fratribus ferrum excute nudum inter enses pectus infestos tene aut solue bellum mater aut prima excipe
+# speaker = Antigona
+1	perge	pergo	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	0	root	_	_
+2	o	o	PART	U	PartType=Emp	3	advmod:emph	_	_
+3	parens	parens	NOUN	A3	Case=Voc|Gender=Masc,Neut|InflClass=IndEurI|Number=Sing	1	vocative	_	_
+4	et	et	CCONJ	S	_	5	cc	_	_
+5	concita	concito	VERB	B1	Aspect=Imp|InflClass=LatA|Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	1	conj	_	_
+6	celerem	celer	ADJ	C3	Case=Acc|Degree=Pos|Gender=Masc|InflClass=IndEurI|Number=Sing	7	amod	_	_
+7	gradum	gradus	NOUN	A4	Case=Acc|Gender=Masc|InflClass=IndEurU|Number=Sing	5	obj	_	_
+8	compesce	compesco	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	1	conj	_	_
+9	tela	telum	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Plur	8	obj	_	_
+10	fratribus	frater	NOUN	A3	Case=Dat|Gender=Masc|InflClass=IndEurX|Number=Plur	12	obl:arg	_	_
+11	ferrum	ferrum	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Sing	12	obj	_	_
+12	excute	excutio	VERB	B5	Aspect=Imp|InflClass=LatI2|Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	1	conj	_	_
+13	nudum	nudus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Neut|InflClass=IndEurO|Number=Sing	11	amod	_	_
+14	inter	inter	ADP	R	AdpType=Prep	15	case	_	_
+15	enses	ensis	NOUN	A3	Case=Acc|Gender=Masc|InflClass=IndEurI|Number=Plur	18	obl:lmod	_	_
+16	pectus	pectus	NOUN	A3	Case=Acc|Gender=Neut|InflClass=IndEurX|Number=Sing	18	obj	_	_
+17	infestos	infestus	ADJ	C1	Case=Acc|Degree=Pos|Gender=Masc|InflClass=IndEurO|Number=Plur	15	amod	_	_
+18	tene	teneo	VERB	B2	Aspect=Imp|InflClass=LatE|Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	1	conj	_	_
+19	aut	aut	CCONJ	S	_	20	cc	_	_
+20	solue	soluo	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	18	conj	_	_
+21	bellum	bellum	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Sing	20	obj	_	_
+22	mater	mater	NOUN	A3	Case=Voc|Gender=Fem|InflClass=IndEurX|Number=Sing	20	vocative	_	_
+23	aut	aut	CCONJ	S	_	25	cc	_	_
+24	prima	primus	ADJ	D2	Case=Nom|Degree=Abs|Gender=Fem|InflClass=IndEurA|Number=Sing|NumType=Ord	25	advcl:pred	_	_
+25	excipe	excipio	VERB	B5	Aspect=Imp|InflClass=LatI2|Mood=Imp|Number=Sing|Person=2|Tense=Pres|VerbForm=Fin|Voice=Act	20	conj	_	_
+
+# sent_id = SenPhoen-P-17-184
+# text = ibo ibo et armis obuium opponam caput stabo inter arma petere qui fratrem uolet petat ante matrem
+# speaker = Iocasta
+1	ibo	eo	VERB	B6	Aspect=Imp|InflClass=LatAnom|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	0	root	_	_
+2	ibo	eo	VERB	B6	Aspect=Imp|InflClass=LatAnom|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	1	flat:redup	_	_
+3	et	et	CCONJ	S	_	6	cc	_	_
+4	armis	arma	NOUN	A2	Case=Dat|Gender=Neut|InflClass=IndEurO|Number=Plur	5	obl	_	_
+5	obuium	obuius	ADJ	C1	Case=Acc|Degree=Pos|Gender=Neut|InflClass=IndEurO|Number=Sing	7	amod	_	_
+6	opponam	oppono	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	1	conj	_	_
+7	caput	caput	NOUN	A3	Case=Acc|Gender=Neut|InflClass=IndEurX|Number=Sing	6	obj	_	_
+8	stabo	sto	VERB	B1	Aspect=Imp|InflClass=LatA|Mood=Ind|Number=Sing|Person=1|Tense=Fut|VerbForm=Fin|Voice=Act	1	conj	_	_
+9	inter	inter	ADP	R	AdpType=Prep	10	case	_	_
+10	arma	arma	NOUN	A2	Case=Acc|Gender=Neut|InflClass=IndEurO|Number=Plur	8	obl:lmod	_	_
+11	petere	peto	VERB	B3	Aspect=Imp|InflClass=LatX|InflClass[nominal]=Ind|VerbForm=Inf|Voice=Act	14	xcomp	_	_
+12	qui	qui	PRON	J	Case=Nom|Gender=Masc|InflClass=LatPron|Number=Sing|PronType=Rel	14	nsubj	_	_
+13	fratrem	frater	NOUN	A3	Case=Acc|Gender=Masc|InflClass=IndEurX|Number=Sing	14	obj	_	_
+14	uolet	uolo	VERB	B6	Aspect=Imp|InflClass=LatAnom|Mood=Ind|Number=Sing|Person=3|Tense=Fut|VerbForm=Fin|Voice=Act	15	csubj:relcl	_	_
+15	petat	peto	VERB	B3	Aspect=Imp|InflClass=LatX|Mood=Sub|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin|Voice=Act	8	conj	_	_
+16	ante	ante	ADV	M	Degree=Pos	15	advmod:tmod	_	_
+17	matrem	mater	NOUN	A3	Case=Acc|Gender=Fem|InflClass=IndEurX|Number=Sing	15	obj	_	_
+

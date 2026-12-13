@@ -67,7 +67,10 @@ module Store
     # Re-taken again when the torot fixtures moved to the 20230428 release
     # (peter whole at 83 sentences, zogr trimmed to 64; every sentence and
     # token id renumbered upstream; no loader change).
-    FIXTURE_DIGEST = "ae915617d4402e14441cc507372ace5e50275c6e88c993f6847cef1b83aa9f52"
+    # Re-taken again when the ud fixture tree gained UD_Latin-CIRCSE (one
+    # new document, 15 passages; no loader change — the tree without it
+    # still yields the previous digest).
+    FIXTURE_DIGEST = "48ad619c0f6df3bd0dc5ce8908fdb2441a27ee95dcccb2348a377f26bccfc52f"
     WALK_DIGEST = "cf74dd259cfabc229a7828f6e8dc1c662aaf6eba4bb06dd3221af04eefe0fbcb"
 
     def test_fixture_corpora_load_byte_identically_on_both_grains

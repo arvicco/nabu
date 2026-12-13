@@ -108,6 +108,20 @@ module Query
       assert_equal "grc", page.language
     end
 
+    def test_the_pool_holds_every_stored_code_of_the_anchors_language
+      skip "sqlite-vec extension not installed on this box" unless extension_present?
+
+      plant_meta
+      make_passage(urn: "urn:d:1:a", text: "da a", sequence: 0, language: "da")
+      make_passage(urn: "urn:d:1:b", text: "dan b", sequence: 1, language: "dan")
+      plant_vector(urn: "urn:d:1:a", values: [127, 0, 0, 0], language: "da")
+      plant_vector(urn: "urn:d:1:b", values: [126, 9, 0, 0], language: "dan")
+
+      page = similar.run("urn:d:1:a", limit: 5, language: "dan")
+      assert_equal %w[urn:d:1:b], page.results.map(&:urn),
+                   "da and dan are one language: the filter passes and the neighbor serves"
+    end
+
     # -- the honest refusals (run everywhere) --------------------------------
 
     def test_a_language_other_than_the_anchors_is_refused_never_widened
@@ -119,6 +133,18 @@ module Query
       assert_match(/same-language only/, error.message)
       assert_match(/grc/, error.message, "the refusal names the anchor's own language")
       assert_match(/lat/, error.message)
+    end
+
+    def test_another_code_of_the_anchors_language_is_not_refused
+      plant_meta
+      make_passage(urn: "urn:d:1:a", text: "da a", sequence: 0, language: "da")
+      plant_vector(urn: "urn:d:1:a", values: [127, 0, 0, 0], language: "da")
+
+      begin
+        similar.run("urn:d:1:a", limit: 5, language: "dan")
+      rescue Nabu::Error => e
+        refute_match(/same-language only/, e.message, "dan names the anchor's own language (da)")
+      end
     end
 
     def test_absent_store_names_the_build_command

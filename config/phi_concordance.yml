@@ -1,0 +1,99 @@
+# config/phi_concordance.yml — the Latin author concordance
+# (Nabu::PhiConcordance; consumer: Store::TimelineBuilder::PhiConcordanceDates).
+#
+# The Latin side of the TLG concordance lane. Perseus Latin dates each
+# edition only by its print (the sourceDesc imprint year, class edition),
+# and its CTS urns carry a PHI or Stoa author number (phi0690, stoa0045),
+# not a date. The held witness that dates Latin authors is Musisque Deoque
+# (canonical/mqdq, CC BY-SA 4.0): every file header names its author with
+# an author code (VERG) and the author's life dates ("70 - 19 a.") beside
+# the work's era code. The two numbering systems never meet upstream, so
+# this table is the join: one row per Perseus textgroup, naming the MQDQ
+# author code of the SAME person. The lane then dates every Latin edition
+# of the author by the author's life span (composition falls within it),
+# or, where MQDQ states no clean life span ("saec. I p.", "† 524",
+# "348 - post 405"), by the envelope of MQDQ's own era codes for that
+# author's works — both class composition, the witness and the key named
+# in date_raw.
+#
+# A row WITHOUT `mqdq` records a textgroup deliberately left undated: the
+# author is absent from MQDQ (it is a corpus of verse, so most prose
+# authors are), or MQDQ's homonym is a different person. Nothing is
+# guessed. Every row carries its reasoning (`note`). Translations are
+# never dated here (only the Latin editions, the TLG lane's stance).
+witness: mqdq
+targets: [perseus-latin]
+authors:
+  phi0119: {mqdq: PLAVT, note: "T. Maccius Plautus, the comedies — MQDQ's PLAVT is the same author"}
+  phi0134: {mqdq: TER, note: "P. Terentius Afer, the comedies"}
+  phi0426: {note: "Bellum Africum, transmitted with Caesar but not his (a Caesarian officer's account);
+      MQDQ holds no author for it"}
+  phi0428: {note: "Bellum Alexandrinum, ascribed to Hirtius, not Caesar; MQDQ holds no author for it"}
+  phi0430: {note: "Bellum Hispaniense, an anonymous Caesarian account; MQDQ holds no author for it"}
+  phi0448: {mqdq: CAES, note: "C. Iulius Caesar, the commentarii — MQDQ's CAES (his verse fragments)
+      is the same man"}
+  phi0472: {mqdq: CATVLL, note: "C. Valerius Catullus"}
+  phi0474: {mqdq: CIC, note: "M. Tullius Cicero — MQDQ's CIC (his verse) is the same man"}
+  phi0478: {mqdq: CIC_Q, note: "Q. Tullius Cicero, the Commentariolum petitionis — MQDQ's CIC_Q,
+      Marcus's brother"}
+  phi0550: {mqdq: LVCR, note: "T. Lucretius Carus, De rerum natura"}
+  phi0588: {note: "Cornelius Nepos — a prose biographer, absent from MQDQ"}
+  phi0620: {mqdq: PROP, note: "Sextus Propertius"}
+  phi0631: {note: "Sallust — a prose historian, absent from MQDQ"}
+  phi0660: {mqdq: TIB, note: "Albius Tibullus; the corpus Tibullianum's Sulpicia poems (phi0660.phi003)
+      ride his life span, declared coarse — she wrote in his circle. MQDQ's SVLPICIA is the
+      Domitianic poet, a different woman, so never used"}
+  phi0690: {mqdq: VERG, note: "P. Vergilius Maro"}
+  phi0692: {mqdq: VERG_APP, note: "the Appendix Vergiliana — MQDQ files it as VERG_APP with no author
+      dates ('aetatis incertae'), so its own era code answers"}
+  phi0836: {note: "A. Cornelius Celsus, De medicina — prose, absent from MQDQ"}
+  phi0845: {mqdq: COLVM, note: "L. Iunius Moderatus Columella — MQDQ files his verse book (Res rustica
+      X); 'saec. I me.' is no life span, so MQDQ's era code answers"}
+  phi0860: {note: "Q. Curtius Rufus — a prose historian, absent from MQDQ"}
+  phi0893: {mqdq: HOR, note: "Q. Horatius Flaccus"}
+  phi0914: {note: "Livy — a prose historian, absent from MQDQ"}
+  phi0917: {mqdq: LVCAN, note: "M. Annaeus Lucanus"}
+  phi0959: {mqdq: OV, note: "P. Ovidius Naso"}
+  phi0969: {mqdq: PERS, note: "A. Persius Flaccus"}
+  phi0972: {mqdq: PETRON, note: "Petronius Arbiter — MQDQ gives only his death ('† 66'), so its era
+      code answers"}
+  phi0975: {mqdq: PHAEDR, note: "Phaedrus, Augusti libertus — 'saec. I p.' is no life span; the era
+      code answers"}
+  phi0978: {note: "the elder Pliny — prose, absent from MQDQ (MQDQ's PLIN is his nephew)"}
+  phi1002: {note: "Quintilian — prose, absent from MQDQ"}
+  phi1014: {note: "the elder Seneca — MQDQ's SEN is his son, so never used"}
+  phi1017: {mqdq: SEN, note: "L. Annaeus Seneca the younger, Cordubensis"}
+  phi1020: {mqdq: STAT, note: "P. Papinius Statius"}
+  phi1035: {mqdq: VAL_FL, note: "Valerius Flaccus — 'saec. I ex.' is no life span; the era code answers"}
+  phi1038: {note: "Valerius Maximus — prose, absent from MQDQ"}
+  phi1056: {note: "Vitruvius — prose, absent from MQDQ"}
+  phi1212: {mqdq: APVL, note: "L. Apuleius Madaurensis"}
+  phi1242: {note: "L. Annaeus Florus the epitomator — MQDQ's FLOR is the Hadrianic poet of that name,
+      whose identity with the historian is disputed, so never used"}
+  phi1254: {note: "Aulus Gellius — prose, absent from MQDQ"}
+  phi1276: {mqdq: IVV, note: "D. Iunius Iuvenalis"}
+  phi1294: {mqdq: MART, note: "M. Valerius Martialis"}
+  phi1318: {mqdq: PLIN, note: "C. Plinius Caecilius Secundus, the younger Pliny — MQDQ's PLIN"}
+  phi1345: {mqdq: SIL, note: "Ti. Catius Asconius Silius Italicus — 'cos. 68, † 101' is no life span;
+      the era code answers"}
+  phi1348: {note: "Suetonius — MQDQ's SVET is the verses quoted in his Caesars, dated by their authors,
+      not by him, so never used"}
+  phi1351: {note: "Tacitus — a prose historian, absent from MQDQ"}
+  phi2003: {note: "Apicius, De re coquinaria — absent from MQDQ"}
+  phi2331: {note: "the Historia Augusta — absent from MQDQ"}
+  stoa0023: {note: "Ammianus Marcellinus — a prose historian, absent from MQDQ"}
+  stoa0040: {mqdq: AVG, note: "Aurelius Augustinus, bishop of Hippo"}
+  stoa0045: {mqdq: AVSON, note: "D. Magnus Ausonius of Bordeaux"}
+  stoa0054: {note: "Bede — absent from MQDQ"}
+  stoa0058: {mqdq: BOETH, note: "Boethius — MQDQ gives only his death ('† 524'); the era code answers"}
+  stoa0079: {note: "M. Porcius Cato, De agri cultura — absent from MQDQ (the Disticha Catonis are not
+      his)"}
+  stoa0089: {mqdq: CLAVD, note: "Claudius Claudianus — 'saec. IV - V in.' is no life span; the era code
+      answers"}
+  stoa0162: {mqdq: HIER, note: "Jerome (Hieronymus Stridonensis)"}
+  stoa0203: {note: "Minucius Felix — absent from MQDQ"}
+  stoa0238: {mqdq: PRVD, note: "Aurelius Prudentius Clemens — '348 - post 405' leaves the end open; the
+      era code answers"}
+  stoa0255: {mqdq: SEN, note: "L. Annaeus Seneca the younger — the Stoa numbering of his dialogues"}
+  stoa0261: {mqdq: SIDON, note: "C. Sollius Apollinaris Sidonius"}
+  stoa0275: {mqdq: TERT, note: "Q. Septimius Florens Tertullianus"}

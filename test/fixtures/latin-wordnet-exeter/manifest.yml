@@ -1,0 +1,77 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Files are github.com/ThomasK81/latinwordnet2 at commit a5620e46e8, the
+# 2019-08-05 export (README.md has the row-selection rule). Upstream names the
+# tables *.csv.bz2 but serves plain CSV; the names are kept as served.
+source: latin-wordnet-exeter
+# adapter_test is null: every table is a documented TRIM (whole: false).
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: csv/lwn2-a-lemmas-synsets.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-a-lemmas-synsets.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-a-lemmas.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-a-lemmas.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-a-relations.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-a-relations.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-a-synsets.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-a-synsets.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-n-lemmas-synsets.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-n-lemmas-synsets.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-n-lemmas.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-n-lemmas.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-n-relations.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-n-relations.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-n-synsets.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-n-synsets.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-r-lemmas-synsets.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-r-lemmas-synsets.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-r-lemmas.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-r-lemmas.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-r-relations.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-r-relations.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-r-synsets.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-r-synsets.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-semfields.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-semfields.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-v-lemmas-synsets.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-v-lemmas-synsets.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-v-lemmas.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-v-lemmas.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-v-relations.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-v-relations.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe
+  - path: csv/lwn2-v-synsets.csv.bz2
+    url: https://raw.githubusercontent.com/ThomasK81/latinwordnet2/a5620e46e81821d010ea88e1c778a0717f1a8c4f/csv/lwn2-v-synsets.csv.bz2
+    whole: false
+    trim: chosen rows copied verbatim in upstream order — the README recipe

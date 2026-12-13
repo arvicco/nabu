@@ -398,7 +398,9 @@ module Site
         totals = data.fetch("disk")
         assert_equal "22 GB", totals["canonical_display"], "the whole tree, blocked holdings' bytes included"
         assert_equal "693 MB", totals["starter_display"], "the quickstart-tagged starter set"
-        assert_equal "<1 MB", totals["derived_display"], "the catalog's own sqlite files beside it"
+        # The freshly migrated, empty catalog itself: it crossed 1 MB when the
+        # works tables and the required date class joined the schema.
+        assert_equal "1 MB", totals["derived_display"], "the catalog's own sqlite files beside it"
       end
     end
 
@@ -414,6 +416,21 @@ module Site
       assert_equal "6.4 GB", Nabu::Ops::SiteData.disk_display(6_709_576)
       assert_equal "143 GB", Nabu::Ops::SiteData.disk_display(150_243_732)
       assert_equal "<1 MB", Nabu::Ops::SiteData.disk_display(12)
+    end
+
+    # The language census folds by the registry's code: a language stored
+    # under two codes (English as en and eng, Danish as da and dan) is one
+    # row carrying the sum and every stored code it sums.
+    def test_language_census_folds_stored_codes_by_the_registry_code
+      rows = [{ language: "en", passages: 29_099_544 }, { language: "eng", passages: 3_279_051 },
+              { language: "da", passages: 834_704 }, { language: "dan", passages: 5_484 },
+              { language: "lat", passages: 10_516_282 }, { language: "gkm", passages: 12 }]
+      folded = Nabu::Ops::SiteData.fold_languages(rows)
+      assert_equal(%w[en lat da gkm], folded.map { |row| row["code"] })
+      assert_equal({ "code" => "en", "passages" => 32_378_595, "millions" => "32.4", "stored" => %w[en eng] },
+                   folded.first)
+      assert_equal %w[da dan], folded[2]["stored"]
+      assert_equal %w[gkm], folded.last["stored"], "a stage claim is its own row"
     end
 
     def test_sources_data_carries_every_key_the_pages_cite

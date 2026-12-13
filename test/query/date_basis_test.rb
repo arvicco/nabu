@@ -11,6 +11,31 @@ class QueryDateBasisTest < Minitest::Test
                  "the projection mints exactly the class the filter names"
   end
 
+  def test_the_silver_lane_name_is_the_projections
+    assert_equal Nabu::Store::SilverDates::AXIS_SOURCE, Nabu::Query::DateBasis::SILVER_AXIS_SOURCE
+  end
+
+  # The primary-row rank: composition, artifact, edition, then the silver
+  # lane whatever class it carries; a NULL class (pre-058) is artifact.
+  def test_rank_orders_the_classes_and_puts_the_silver_lane_last
+    basis = Nabu::Query::DateBasis
+    ranks = [{ date_class: "composition" }, { date_class: "artifact" }, { date_class: nil },
+             { date_class: "edition" }, { date_class: "composition", axis_source: "silver-dates" }]
+            .map { |row| basis.rank(row) }
+    assert_equal [0, 1, 1, 2, 3], ranks
+  end
+
+  def test_rank_expr_agrees_with_rank
+    db = Sequel.sqlite
+    db.create_table(:document_axes) do
+      String :axis_source
+      String :date_class
+    end
+    rows = [%w[a composition], %w[a artifact], ["a", nil], %w[a edition], %w[silver-dates composition]]
+    rows.each { |source, klass| db[:document_axes].insert(axis_source: source, date_class: klass) }
+    assert_equal [0, 1, 1, 2, 3], db[:document_axes].select_map(Nabu::Query::DateBasis.rank_expr)
+  end
+
   def test_absent_value_is_no_filter
     assert_nil Nabu::Query::DateBasis.parse(nil)
   end

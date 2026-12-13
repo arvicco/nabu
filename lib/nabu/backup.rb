@@ -1,11 +1,21 @@
 # frozen_string_literal: true
 
+require "English"
 require "fileutils"
+require_relative "byte_progress"
+require_relative "backup/tree_check"
+require_relative "backup/generations"
+require_relative "backup/instance_homes"
+require_relative "backup/export_record"
+require_relative "ops/space_forecast"
+require_relative "ops/reconstruction/backup_set"
 
 module Nabu
   # `nabu backup` — the concept's unmet promise made real (architecture §8,
   # P7-2): a file-level rsync snapshot of everything that is NOT re-derivable,
-  # to a config-driven external-volume target.
+  # to a config-driven external-volume target — as dated, hard-linked
+  # GENERATIONS, each verified against the live tree and recorded in the
+  # ledger, so a backup is known to have run.
   #
   # == The backup set (the P70 two-folder contract)
   #
@@ -17,6 +27,9 @@ module Nabu
   #   promise is "restorable from an rsync backup", not "from the git remotes".
   # - config/ — every decision: the registries, rules/overrides/postures,
   #   lect rulings, grants, creep acceptances, the box profile.
+  # - local/ — the instance, whole: the ledger, the semantic vectors, the
+  #   mined layers, the owner shelves and the instance config (InstanceHomes
+  #   names each home from its gateway; every run states them with sizes).
   #
   # NOTHING UNDER db/ SHIPS, EVER (owner ruling 2026-08-16, closing
   # the db/ convenience tier): everything under db/ regenerates via
@@ -45,14 +58,32 @@ module Nabu
   # device id differs from the volume root's parent — a genuine mount, not a
   # same-disk directory). `--allow-unmounted` bypasses the guard for
   # deliberately-local targets (the drill, tests, a same-disk scratch copy).
+  # A target inside the library itself is refused whatever the flags.
   #
-  # == rsync mechanics
+  # == Generations, the run, and its record
   #
-  # Each section rsyncs into its OWN subdirectory of the target (canonical/,
-  # config/, local/) — `-a --delete` is scoped to those subdirs, NEVER to the
-  # volume root, so a stray file beside the target is never touched and the
-  # boot-disk footgun stays contained even if the guard is bypassed.
-  # `--dry-run` prints the plan and changes nothing.
+  # One run, in order — every step inside the one command:
+  #   1. the ledger row opens (Store::BackupRuns; a dry run records nothing);
+  #   2. the guards (no target, mount, inside the library, ledger home,
+  #      vectors home) — a refusal closes the row "refused" with its reason;
+  #   3. MEASURE: each section's files and bytes, and the bytes the new
+  #      generation must store afresh against its link base (TreeCheck);
+  #      the SPACE PREFLIGHT refuses when the target's volume lacks that
+  #      need × NEED_HEADROOM;
+  #   4. COPY: each section rsyncs into TARGET/generations/<UTC stamp>/<name>
+  #      with --link-dest at the base generation's copy, so an unchanged
+  #      file is a hard link, never a second copy (Generations);
+  #   5. VERIFY: each section's live tree against its copy (TreeCheck);
+  #   6. the generation's marker is written (the copy is complete), the
+  #      retention rule prunes — only after a VERIFIED run — and the row
+  #      closes with the sections, the instance homes, the sizes and the
+  #      verdict.
+  # Steps 3–5 each show one live progress line (ByteProgress).
+  #
+  # `-a --delete` is scoped to each section's own directory inside the new
+  # generation, NEVER to the volume root, so a stray file beside the target
+  # is never touched. `--dry-run` measures and prices the run and changes
+  # nothing.
   #
   # == WAL sidecars (P17-7)
   #
@@ -60,64 +91,103 @@ module Nabu
   # connection is open a `history.sqlite3-wal` beside it holds recently
   # committed transactions the main file does not yet contain (plus a
   # `-shm` index). The local/ DIRECTORY copy carries live sidecars for
-  # free and its `--delete` prunes stale ones at the target (restoring an
-  # OUTDATED -wal next to a NEWER main file would make SQLite replay old
-  # frames over newer data). A backup taken while a writer is
-  # mid-transaction can still tear ACROSS files, exactly as it could
-  # pre-WAL — the drill (`rake ops:drill`) is the proof either way.
+  # free, and each generation is written fresh, so no stale sidecar ever
+  # sits beside a newer main file in a generation (restoring an OUTDATED
+  # -wal next to a NEWER main file would make SQLite replay old frames over
+  # newer data). A backup taken while a writer is mid-transaction can still
+  # tear ACROSS files, exactly as it could pre-WAL — the drill (`rake
+  # ops:drill`) is the proof either way; the verification counts such
+  # files as changed during the copy.
   class Backup
     # Raised when the backup cannot safely proceed (no target configured, or the
     # mount-point guard tripped). Loud on purpose — a refused backup is a
     # feature, a silent one is a disaster.
     class Error < Nabu::Error; end
 
+    # const: generations kept by the retention rule — a week of nightly
+    # copies; unchanged files are shared by hard link, so a generation
+    # costs only what changed that day.
+    KEEP = 7
+
+    # const: the space preflight's margin over the measured new bytes
+    # (directories, the marker, files that grow during the copy).
+    NEED_HEADROOM = 1.1
+
+    # One section's measured plan: its link base and TreeCheck::Measure
+    # (nil when the source is absent).
+    Planned = Data.define(:section, :base, :measure)
+
     # One member of the backup set — always a directory whose CONTENTS
-    # rsync (with --delete, scoped to its own target subdir).
-    Section = Data.define(:name, :source, :dest)
+    # rsync (with --delete, scoped to its own directory in the generation).
+    # +dir+: its directory name inside a generation.
+    Section = Data.define(:name, :source, :dir)
 
     # What one section's rsync did (or would do, under --dry-run).
     # status: :ok | :skipped (source absent) | :failed (rsync nonzero).
-    SectionResult = Data.define(:name, :source, :dest, :status, :files, :bytes, :duration, :detail) do
+    # +base+: the link base it was copied against; +need+: its new bytes.
+    SectionResult = Data.define(:name, :source, :dest, :status, :files, :bytes, :duration, :detail, :base,
+                                :need) do
       def ok? = status != :failed
       def ran? = status == :ok
     end
 
-    # The whole run. ok? iff no section failed.
-    Result = Data.define(:target, :dry_run, :sections, :duration) do
-      def ok? = sections.none? { |section| section.status == :failed }
+    # The whole run. ok? iff no section failed and (a real run) the copy
+    # verified. +generation+: the generation's directory; +checks+: name →
+    # TreeCheck::Check; +pruned+: generation names the retention removed.
+    Result = Data.define(:target, :dry_run, :sections, :duration, :generation, :checks, :pruned, :homes,
+                         :free) do
+      def initialize(target:, dry_run:, sections:, duration:, generation: nil, checks: {}, pruned: [], homes: [],
+                     free: nil)
+        super
+      end
+
+      def verified? = !dry_run && sections.none? { |s| s.status == :failed } && checks.values.all?(&:clean?)
+      def ok? = sections.none? { |section| section.status == :failed } && (dry_run || verified?)
       def failed = sections.select { |section| section.status == :failed }
       def files = sections.sum(&:files)
       def bytes = sections.sum(&:bytes)
+      def need = sections.sum(&:need)
     end
 
-    def initialize(config:, target: nil, dry_run: false,
-                   allow_unmounted: false, shell: Nabu::Shell, stat: File.method(:stat))
+    def initialize(config:, target: nil, dry_run: false, allow_unmounted: false, shell: Nabu::Shell,
+                   stat: File.method(:stat), ledger: nil, progress: ByteProgress::Null.new,
+                   free_bytes: Ops::SpaceForecast.method(:free_bytes), now: -> { Time.now }, keep: KEEP)
       @config = config
       @target = (target && !target.to_s.strip.empty? ? File.expand_path(target.to_s) : config.backup_target)
       @dry_run = dry_run
       @allow_unmounted = allow_unmounted
       @shell = shell
       @stat = stat
+      @ledger = ledger
+      @progress = progress
+      @free_bytes = free_bytes
+      @now = now
+      @keep = keep
     end
 
     attr_reader :target
 
-    # Guard, then rsync each section, then summarize. Raises Backup::Error for
-    # the up-front refusals (no target / not mounted); a per-section rsync
-    # failure is captured in the Result (status :failed) so the report is
+    # The run (class note). Raises Backup::Error for the up-front refusals
+    # (closing the ledger row "refused"); a per-section rsync failure or a
+    # failed verification is captured in the Result so the report is
     # honest and the CLI can still exit nonzero.
     def run
-      if @target.nil?
-        raise Error,
-              "backup: no target — set backup.target in local/config/settings.yml (the box overlay) or pass --to PATH"
-      end
-
-      guard_mount!
-      guard_ledger_home!
-      guard_vectors_home!
       started = clock
-      results = sections.map { |section| run_section(section) }
-      Result.new(target: @target, dry_run: @dry_run, sections: results, duration: clock - started)
+      @generations = @target && Generations.new(@target)
+      @name = @generations&.fresh_name(@now.call)
+      open_row
+      guard!
+      plan = measure
+      guard_space!(plan)
+      return planned(plan, started) if @dry_run
+
+      finish(verify(copy(plan)), started)
+    rescue Error => e
+      Store::BackupRuns.refuse!(@ledger, @row, e.message)
+      @row = nil
+      raise
+    ensure
+      Store::BackupRuns.fail!(@ledger, @row, "interrupted: #{$ERROR_INFO&.message}") if @row && @open
     end
 
     # Exposed for the CLI's pre-flight message and for direct guard tests.
@@ -127,6 +197,25 @@ module Nabu
 
     private
 
+    def open_row
+      return if @dry_run || @ledger.nil?
+
+      @row = Store::BackupRuns.start!(@ledger, kind: "volume", target: @target || "(no target)", generation: @name)
+      @open = true
+    end
+
+    def guard!
+      if @target.nil?
+        raise Error,
+              "backup: no target — set backup.target in local/config/settings.yml (the box overlay) or pass --to PATH"
+      end
+
+      guard_mount!
+      guard_inside_library!
+      guard_ledger_home!
+      guard_vectors_home!
+    end
+
     def guard_mount!
       return if @allow_unmounted
       return if mounted?
@@ -135,6 +224,29 @@ module Nabu
             "backup: volume not mounted — refusing to back up onto the boot disk. " \
             "The target #{@target} is not on a mounted external volume. Mount it, " \
             "or pass --allow-unmounted for a deliberately-local target."
+    end
+
+    # A target that IS the library root, or lies inside one of the
+    # copied folders, would copy the library into itself.
+    def guard_inside_library!
+      root = File.expand_path("..", @config.config_dir)
+      target = real(@target)
+      inside = sections.map { |section| real(section.source) }.any? do |dir|
+        target == dir || target.start_with?("#{dir}/")
+      end
+      return unless inside || target == real(root)
+
+      raise Error, "backup: the target #{@target} is inside the library (#{root}) — give a path on the backup volume"
+    end
+
+    # The path with its nearest existing ancestor resolved (/var and
+    # /private/var name one directory).
+    def real(path)
+      path = File.expand_path(path)
+      return File.realpath(path) if File.exist?(path)
+
+      parent = File.dirname(path)
+      parent == path ? path : File.join(real(parent), File.basename(path))
     end
 
     # A pre-P71 box's ledger sits at db/history.sqlite3 — non-derivable
@@ -173,18 +285,17 @@ module Nabu
       # acquisitions) are the WHOLE permanent set. Everything under db/
       # is derived and NEVER ships (owner ruling 2026-08-16 — class doc);
       # `nabu rebuild` is the restore path for all of it. The ledger
-      # rides INSIDE local/ (the dir copy carries its WAL sidecars and
-      # prunes stale ones via --delete; guard_ledger_home! refuses a
-      # pre-P71 box until it migrates).
+      # rides INSIDE local/ (guard_ledger_home! refuses a pre-P71 box
+      # until it migrates).
       [
-        Section.new(name: "canonical", source: @config.canonical_dir, dest: File.join(@target, "canonical")),
-        Section.new(name: "config", source: @config.config_dir, dest: File.join(@target, "config")),
-        Section.new(name: "local", source: @config.local_dir, dest: File.join(@target, "local")),
+        Section.new(name: "canonical", source: @config.canonical_dir, dir: "canonical"),
+        Section.new(name: "config", source: @config.config_dir, dir: "config"),
+        Section.new(name: "local", source: @config.local_dir, dir: "local"),
         # Owner-ruled 2026-08-11: .docs/ — the steering record
         # (decision register, plan docs, surveys) — is owner input with no
         # other copy anywhere. Non-contract (db/ derives from the three
         # folders alone) but backed up by default; absent dir = clean skip.
-        Section.new(name: "docs", source: docs_dir, dest: File.join(@target, ".docs"))
+        Section.new(name: "docs", source: docs_dir, dir: ".docs")
       ]
     end
 
@@ -193,60 +304,165 @@ module Nabu
       File.expand_path("../.docs", @config.config_dir)
     end
 
-    def run_section(section)
-      started = clock
-      return skipped(section, started) unless File.exist?(section.source)
+    def generation_path = @generations.path(@name)
 
-      FileUtils.mkdir_p(section.dest) unless @dry_run
-      @shell.run(*rsync_argv(section))
-      done(section, :ok, started)
-    rescue Nabu::Shell::Error => e
-      SectionResult.new(name: section.name, source: section.source, dest: section.dest,
-                        status: :failed, files: 0, bytes: 0, duration: clock - started,
-                        detail: e.stderr.to_s.strip.empty? ? e.message : e.stderr.strip)
-    end
+    # -- 3. measure + the space preflight ------------------------------------
 
-    # The section directory's CONTENTS (trailing slash), --delete scoped
-    # to its own target subdir.
-    def rsync_argv(section)
-      argv = ["rsync", "-a", "--delete"]
-      argv << "--dry-run" if @dry_run
-      argv << File.join(section.source, "") << section.dest
-      argv
-    end
-
-    def skipped(section, started)
-      SectionResult.new(name: section.name, source: section.source, dest: section.dest,
-                        status: :skipped, files: 0, bytes: 0, duration: clock - started,
-                        detail: "source absent")
-    end
-
-    # Summarize what was backed up from the SOURCE side (version-independent —
-    # we never parse rsync's output, which differs between openrsync on macOS
-    # and GNU rsync). files/bytes describe the snapshot's contents.
-    def done(section, status, started)
-      files, bytes = measure_tree(section.source)
-      SectionResult.new(name: section.name, source: section.source, dest: section.dest,
-                        status: status, files: files, bytes: bytes, duration: clock - started, detail: nil)
-    end
-
-    def measure_tree(root)
-      files = 0
-      bytes = 0
-      Dir.glob("**/*", File::FNM_DOTMATCH, base: root).each do |rel|
-        path = File.join(root, rel)
-        next unless File.file?(path)
-
-        files += 1
-        bytes += safe_size(path)
+    def measure
+      @progress.phase("measure", total: nil, count: sections.size)
+      plans = sections.map do |section|
+        @progress.entry(section.name)
+        base = @generations.base_for(section.dir)
+        found = (TreeCheck.measure(section.source, base: base) { |b| @progress.add(b) } if File.exist?(section.source))
+        @progress.entry_done
+        Planned.new(section: section, base: base, measure: found)
       end
-      [files, bytes]
+      @progress.finish
+      plans
     end
 
-    def safe_size(path)
-      File.size(path)
-    rescue SystemCallError
-      0
+    def guard_space!(plan)
+      need = (plan.sum { |each| each.measure&.need.to_i } * NEED_HEADROOM).round
+      @free = @free_bytes.call(@target)
+      return if @free.nil? || need <= @free
+
+      raise Error, "backup: this generation needs ≈ #{ByteProgress.human(need)} on the target's volume " \
+                   "(the bytes not already in #{@generations.newest_marked || 'an earlier copy'}, " \
+                   "×#{NEED_HEADROOM}) and #{ByteProgress.human(@free)} is free — " \
+                   "#{ByteProgress.human(need - @free)} short; free space on the volume first"
+    end
+
+    def planned(plan, started)
+      results = plan.map do |each|
+        next skipped(each) if each.measure.nil?
+
+        result_for(each, :ok, 0.0, nil)
+      end
+      Result.new(target: @target, dry_run: true, sections: results, duration: clock - started,
+                 generation: generation_path, checks: {}, pruned: [], homes: InstanceHomes.for(@config), free: @free)
+    end
+
+    # -- 4. copy --------------------------------------------------------------
+
+    def copy(plan)
+      FileUtils.mkdir_p(generation_path)
+      total = plan.sum { |each| each.measure&.bytes.to_i }
+      @copy_started = Time.now
+      @progress.phase("copy", total: total, count: plan.size)
+      results = plan.map { |each| copy_section(each) }
+      @progress.finish
+      results
+    end
+
+    def copy_section(each)
+      return skipped(each) if each.measure.nil?
+
+      started = clock
+      @progress.entry(each.section.name, bytes: each.measure.bytes)
+      dest = File.join(generation_path, each.section.dir)
+      FileUtils.mkdir_p(dest)
+      @shell.stream(*rsync_argv(each, dest)) { |line| progress_line(line) }
+      @progress.entry_done
+      result_for(each, :ok, clock - started, nil)
+    rescue Nabu::Shell::Error => e
+      @progress.entry_done
+      detail = e.stderr.to_s.strip.empty? ? e.message : e.stderr.strip
+      result_for(each, :failed, clock - started, detail)
+    end
+
+    # The section directory's CONTENTS (trailing slash) into its own
+    # directory of the generation, hard-linking what the base already holds.
+    def rsync_argv(each, dest)
+      argv = ["rsync", "-a", "--delete", Ops::Reconstruction::BackupSet::OUT_FORMAT]
+      argv << "--link-dest=#{each.base}" if each.base
+      argv << File.join(each.section.source, "") << dest
+    end
+
+    # rsync's "<bytes> <name>" line per item (BackupSet::OUT_FORMAT).
+    def progress_line(line)
+      bytes, name = line.split(" ", 2)
+      @progress.add(bytes.to_i) if bytes&.match?(/\A\d+\z/) && name && !name.chomp.end_with?("/")
+    end
+
+    def result_for(each, status, duration, detail)
+      SectionResult.new(name: each.section.name, source: each.section.source,
+                        dest: @name && File.join(generation_path, each.section.dir), status: status,
+                        files: each.measure.files, bytes: each.measure.bytes, duration: duration,
+                        detail: detail, base: each.base, need: each.measure.need)
+    end
+
+    def skipped(each)
+      SectionResult.new(name: each.section.name, source: each.section.source,
+                        dest: File.join(generation_path, each.section.dir), status: :skipped, files: 0, bytes: 0,
+                        duration: 0.0, detail: "source absent", base: nil, need: 0)
+    end
+
+    # -- 5. verify ------------------------------------------------------------
+
+    def verify(results)
+      ran = results.reject { |section| section.status == :skipped }
+      @progress.phase("verify", total: ran.sum(&:bytes), count: ran.size)
+      checks = ran.to_h do |section|
+        @progress.entry(section.name, bytes: section.bytes)
+        check = TreeCheck.compare(section.source, section.dest, before: @copy_started) { |b| @progress.add(b) }
+        @progress.entry_done
+        [section.name, check]
+      end
+      @progress.finish
+      [results, checks]
+    end
+
+    # -- 6. marker, retention, the record -------------------------------------
+
+    def finish(copied, started)
+      results, checks = copied
+      homes = InstanceHomes.for(@config)
+      result = Result.new(target: @target, dry_run: false, sections: results, duration: clock - started,
+                          generation: generation_path, checks: checks, pruned: [], homes: homes, free: @free)
+      @generations.write_marker(@name, marker(result))
+      pruned = result.verified? ? @generations.prune!(keep: @keep, current: @name) : []
+      result = result.with(pruned: pruned)
+      close_row(result)
+      result
+    end
+
+    def marker(result)
+      { "generation" => @name, "verified" => result.verified?, "finished_at" => Time.now.utc.iso8601,
+        "files" => result.files, "bytes" => result.bytes, "sections" => section_record(result),
+        "homes" => home_record(result.homes) }
+    end
+
+    def section_record(result)
+      result.sections.to_h do |section|
+        check = result.checks[section.name]
+        [section.name, { "status" => section.status.to_s, "files" => section.files, "bytes" => section.bytes,
+                         "new_bytes" => section.need, "changed_during_copy" => check&.changed,
+                         "mismatches" => check&.mismatch_count, "detail" => section.detail }.compact]
+      end
+    end
+
+    def home_record(homes)
+      local = "#{@config.local_dir}/"
+      homes.map do |home|
+        { "name" => home.name, "path" => "local/#{home.path.delete_prefix(local)}", "present" => home.present,
+          "bytes" => home.bytes, "writer" => home.writer }
+      end
+    end
+
+    def close_row(result)
+      return if @row.nil?
+
+      notes = unless result.verified?
+                failed = result.failed.map(&:name)
+                short = result.checks.reject { |_, check| check.clean? }.keys
+                [("rsync failed: #{failed.join(', ')}" unless failed.empty?),
+                 ("copy differs from the live tree: #{short.join(', ')}" unless short.empty?)].compact.join("; ")
+              end
+      Store::BackupRuns.finish!(@ledger, @row, status: result.ok? ? "succeeded" : "failed",
+                                               verified: result.verified?, files: result.files, bytes: result.bytes,
+                                               sections: section_record(result), homes: home_record(result.homes),
+                                               notes: notes)
+      @open = false
     end
 
     def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)

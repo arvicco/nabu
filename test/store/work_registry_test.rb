@@ -1,0 +1,323 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "tmpdir"
+
+module Store
+  # Store::WorkRegistry: the derived work registry — one work across the
+  # documents that hold it, keyed on identifiers the held data already
+  # carries. The urns, titles and metadata fields are real catalogue rows
+  # (2026-12-13): the Iliad held four times in Greek plus Perseus' English,
+  # the Kangyur/84000 pair, an EDH/EDR inscription sharing its
+  # Trismegistos number, CDLI exemplars of one lexical composite.
+  class WorkRegistryTest < Minitest::Test
+    include StoreTestDB
+
+    REGISTRY = Nabu::Store::WorkRegistry
+    ILIAD = "cts:tlg0012.tlg001"
+
+    def setup
+      @catalog = store_test_db
+      @sources = {}
+      @dir = Dir.mktmpdir("nabu-works")
+    end
+
+    def teardown
+      @catalog.disconnect
+      FileUtils.rm_rf(@dir)
+    end
+
+    # -- rig -----------------------------------------------------------------
+
+    def source(slug)
+      @sources[slug] ||= Nabu::Store::Source.create(slug: slug, name: slug, adapter_class: "TestAdapter",
+                                                    license_class: "open")
+    end
+
+    def document(slug, urn, language:, title: nil, metadata: {}, withdrawn: false)
+      Nabu::Store::Document.create(source_id: source(slug).id, urn: urn, title: title, language: language,
+                                   content_sha256: "x", revision: 1, withdrawn: withdrawn,
+                                   metadata_json: JSON.generate(metadata))
+    end
+
+    def declared(yaml)
+      path = File.join(@dir, "works.yml")
+      File.write(path, yaml)
+      REGISTRY.load_declared(path)
+    end
+
+    def build(declared: REGISTRY::Declared.new(holders: []))
+      REGISTRY.rebuild!(catalog: @catalog, declared: declared)
+    end
+
+    def work(key)
+      @catalog[:works].where(key: key).first
+    end
+
+    # urn => role for the work filed under +key+.
+    def holdings(key)
+      @catalog[:work_documents]
+        .join(:documents, id: :document_id)
+        .where(work_id: work(key).fetch(:id))
+        .to_h { |row| [row.fetch(:urn), row.fetch(:role)] }
+    end
+
+    def seed_iliad
+      document("perseus-greek", "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2",
+               language: "grc", title: "Iliad", metadata: { "cts_work" => "tlg0012.tlg001" })
+      document("perseus-greek", "urn:cts:greekLit:tlg0012.tlg001.perseus-eng4", language: "eng", title: "Iliad")
+      document("cllg-freed", "urn:cts:greekLit:tlg0012.tlg001.cllg-grc1", language: "grc", title: "Ilias",
+                                                                          metadata: { "tlg" => "tlg0012.tlg001" })
+      document("glaux", "urn:nabu:glaux:0012-001", language: "grc", title: "Homerus — Ilias",
+                                                   metadata: { "tm_text" => "1218", "work" => "Ilias" })
+      document("diorisis", "urn:nabu:diorisis:0012:001", language: "grc", title: "Homer — Iliad",
+                                                         metadata: { "tlg_author" => "0012", "tlg_id" => "001" })
+    end
+
+    # -- the literary canon --------------------------------------------------
+
+    def test_the_iliad_is_one_work_across_four_greek_holdings_and_a_translation
+      seed_iliad
+      summary = build
+
+      iliad = work(ILIAD)
+      assert_equal "Iliad", iliad.fetch(:title)
+      assert_equal "grc", iliad.fetch(:language)
+      assert_equal 5, iliad.fetch(:documents)
+      assert_equal({ "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2" => "edition",
+                     "urn:cts:greekLit:tlg0012.tlg001.perseus-eng4" => "translation",
+                     "urn:cts:greekLit:tlg0012.tlg001.cllg-grc1" => "edition",
+                     "urn:nabu:glaux:0012-001" => "edition",
+                     "urn:nabu:diorisis:0012:001" => "edition" }, holdings(ILIAD))
+      assert_equal 1, summary.works
+      assert_equal 5, summary.documents
+    end
+
+    def test_a_work_is_found_by_every_title_and_identifier_its_holdings_carry
+      seed_iliad
+      build
+
+      names = work(ILIAD).fetch(:names).split("\n").reject(&:empty?)
+      %w[iliad ilias homer-iliad homerus-ilias tlg0012-tlg001].each do |name|
+        assert_includes names, name
+      end
+      assert_equal [ILIAD], JSON.parse(work(ILIAD).fetch(:identifiers))
+    end
+
+    def test_a_work_held_once_is_not_registered
+      document("perseus-greek", "urn:cts:greekLit:tlg0012.tlg002.perseus-grc2", language: "grc", title: "Odyssey")
+      build
+
+      assert_equal 0, @catalog[:works].count
+    end
+
+    def test_withdrawn_documents_hold_nothing
+      document("perseus-greek", "urn:cts:greekLit:tlg0012.tlg002.perseus-grc2", language: "grc", title: "Odyssey")
+      document("cllg-freed", "urn:cts:greekLit:tlg0012.tlg002.cllg-grc1", language: "grc", title: "Odyssea",
+                                                                          withdrawn: true)
+      build
+
+      assert_equal 0, @catalog[:works].count
+    end
+
+    def test_glaux_split_documents_are_excerpts_of_their_tlg_work
+      document("perseus-greek", "urn:cts:greekLit:tlg0007.tlg051.perseus-grc1", language: "grc",
+                                                                                title: "Agis and Cleomenes")
+      document("glaux", "urn:nabu:glaux:0007-051a", language: "grc", title: "Plutarchus — Agis et Cleomenes")
+      document("glaux", "urn:nabu:glaux:0007-051b", language: "grc", title: "Plutarchus — Agis et Cleomenes")
+      build
+
+      assert_equal({ "urn:cts:greekLit:tlg0007.tlg051.perseus-grc1" => "edition",
+                     "urn:nabu:glaux:0007-051a" => "excerpt",
+                     "urn:nabu:glaux:0007-051b" => "excerpt" }, holdings("cts:tlg0007.tlg051"))
+    end
+
+    def test_pta_joins_the_tlg_editions_and_sources_chretiennes_by_tlg_and_cpg
+      # Sozomen, Historia ecclesiastica: PTA files it under its own pta urn
+      # and states the TLG number and CPG beside it.
+      identifiers = { "CPG" => "6030", "Pinakes-Oeuvre" => "6836", "PTA" => "pta0012.pta001",
+                      "TLG" => "tlg2048.tlg001" }
+      document("pta", "urn:cts:pta:pta0012.pta001.pta-grc1",
+               language: "grc", title: "Historia ecclesiastica",
+               metadata: { "cpg" => "6030", "tlg" => "tlg2048.tlg001", "identifiers" => identifiers })
+      document("first1k-greek", "urn:cts:greekLit:tlg2048.tlg001.1st1K-grc1", language: "grc",
+                                                                              title: "Historia Ecclesiastica")
+      document("cllg-sc", "urn:cts:greekLit:tlg2048.tlg001.sc-cllg-grc1",
+               language: "grc", title: "Histoire ecclésiastique, Livres I-IX (SC 306, 418, 495, 516)",
+               metadata: { "identifiers" => { "CPG" => "6030", "ISBN" => "978-2-204-02135-7" } })
+      build
+
+      assert_equal 1, @catalog[:works].count
+      assert_equal "cts:tlg2048.tlg001", @catalog[:works].get(:key)
+      assert_equal %w[cpg:6030 cts:pta0012.pta001 cts:tlg2048.tlg001 pinakes:6836],
+                   JSON.parse(@catalog[:works].get(:identifiers))
+    end
+
+    def test_lasla_files_its_book_documents_as_excerpts_of_the_declared_cts_work
+      document("perseus-latin", "urn:cts:latinLit:phi0448.phi001.perseus-lat2", language: "lat",
+                                                                                title: "Gallic War")
+      document("lasla", "urn:nabu:lasla:CaesBG1", language: "lat", title: "Caesar — Bellum Gallicum (CaesBG1)",
+                                                  metadata: { "lasla_code" => "CaesBG1" })
+      document("lasla", "urn:nabu:lasla:CaesBG2", language: "lat", title: "Caesar — Bellum Gallicum (CaesBG2)",
+                                                  metadata: { "lasla_code" => "CaesBG2" })
+      build
+
+      assert_equal({ "urn:cts:latinLit:phi0448.phi001.perseus-lat2" => "edition",
+                     "urn:nabu:lasla:CaesBG1" => "excerpt", "urn:nabu:lasla:CaesBG2" => "excerpt" },
+                   holdings("cts:phi0448.phi001"))
+    end
+
+    # -- the Kangyur and its translations ------------------------------------
+
+    def test_a_tohoku_number_joins_the_derge_text_and_its_84000_translation
+      document("derge-kangyur", "urn:nabu:derge-kangyur:toh1-1", language: "xct")
+      document("e84000", "urn:nabu:e84000:toh1-1", language: "en", title: "The Chapter on Going Forth")
+      build
+
+      toh = work("toh:1-1")
+      assert_equal "xct", toh.fetch(:language)
+      assert_equal "The Chapter on Going Forth", toh.fetch(:title)
+      assert_equal({ "urn:nabu:derge-kangyur:toh1-1" => "edition", "urn:nabu:e84000:toh1-1" => "translation" },
+                   holdings("toh:1-1"))
+    end
+
+    # -- inscriptions and papyri ---------------------------------------------
+
+    def test_edh_and_edr_editions_of_one_inscription_share_its_trismegistos_number
+      document("edh", "urn:nabu:edh:hd000001", language: "lat", metadata: { "tm_nr" => "251193" })
+      document("edr", "urn:nabu:edr:edr078902", language: "lat", metadata: { "tm_nr" => "251193" })
+      build
+
+      assert_equal({ "urn:nabu:edh:hd000001" => "edition", "urn:nabu:edr:edr078902" => "edition" },
+                   holdings("tm:251193"))
+    end
+
+    def test_a_cross_reference_to_another_database_record_joins_that_record
+      document("irt", "urn:nabu:irt:irt0001", language: "lat", metadata: { "edh" => "059004" })
+      document("edh", "urn:nabu:edh:hd059004", language: "lat")
+      document("isicily", "urn:nabu:isicily:isic000001",
+               language: "lat", metadata: { "edcs" => "21900531", "related" => ["edcs:21900531"] })
+      document("edcs", "urn:nabu:edcs:21900531", language: "lat", title: "CIL 10, 07190",
+                                                 metadata: { "edcs_id" => "EDCS-21900531" })
+      build
+
+      assert_equal %w[urn:nabu:edh:hd059004 urn:nabu:irt:irt0001], holdings("urn:nabu:edh:hd059004").keys.sort
+      assert_equal %w[urn:nabu:edcs:21900531 urn:nabu:isicily:isic000001],
+                   holdings("urn:nabu:edcs:21900531").keys.sort
+    end
+
+    def test_cross_references_from_an_undeclared_source_link_nothing
+      # ETCSL's related urns point at OTHER compositions: a reference, not
+      # the same text.
+      document("etcsl", "urn:nabu:etcsl:0.1.2", language: "sux",
+                                                title: "Ur III catalogue at Yale (Y1) -- a composite transliteration",
+                                                metadata: { "related" => ["urn:nabu:etcsl:2.4.1.5"] })
+      document("etcsl", "urn:nabu:etcsl:2.4.1.5",
+               language: "sux",
+               title: "A šir-namšub (?) to Nanna for Ur-Namma (Ur-Namma E) -- a composite transliteration")
+      build
+
+      assert_equal 0, @catalog[:works].count
+    end
+
+    def test_tablet_exemplars_are_witnesses_of_their_composite
+      document("cdli", "urn:nabu:cdli:p000001", language: "qpc", title: "CDLI Lexical 000002, ex. 065",
+                                                metadata: { "related" => ["urn:nabu:cdli:q000002"] })
+      document("cdli", "urn:nabu:cdli:p000002", language: "qpc", title: "CDLI Lexical 000002, ex. 066",
+                                                metadata: { "related" => ["urn:nabu:cdli:q000002"] })
+      build
+
+      composite = work("urn:nabu:cdli:q000002")
+      assert_equal "CDLI Lexical 000002", composite.fetch(:title)
+      assert_equal({ "urn:nabu:cdli:p000001" => "witness", "urn:nabu:cdli:p000002" => "witness" },
+                   holdings("urn:nabu:cdli:q000002"))
+    end
+
+    def test_an_oracc_edition_of_a_tablet_joins_cdlis_record_by_its_p_number
+      document("cdli", "urn:nabu:cdli:p500443", language: "akk", title: "UF 13, 201-268")
+      document("oracc", "urn:nabu:oracc:aemw-alalakh-idrimi:P500443", language: "akk",
+                                                                      title: "Statue of Idrimi Body Inscription")
+      document("oracc", "urn:nabu:oracc:aemw-alalakh-idrimi:P500443-en",
+               language: "eng", title: "Statue of Idrimi Body Inscription (English translation)")
+      build
+
+      assert_equal %w[urn:nabu:cdli:p500443 urn:nabu:oracc:aemw-alalakh-idrimi:P500443],
+                   holdings("urn:nabu:cdli:p500443").keys.sort
+    end
+
+    # -- the declared exceptions ---------------------------------------------
+
+    def test_a_declared_holder_joins_the_work_with_its_declared_role
+      seed_iliad
+      document("papyri-ddbdp", "urn:nabu:dclp:60896", language: "grc", title: "Iliad I 152-181",
+                                                      metadata: { "tm_nr" => "60896" })
+      summary = build(declared: declared(<<~YAML))
+        works:
+          cts:tlg0012.tlg001:
+            - urn: urn:nabu:dclp:60896
+              role: witness
+              evidence: DCLP keyword "Homerus; Ilias 01.152-181"
+      YAML
+
+      assert_equal "witness", holdings(ILIAD).fetch("urn:nabu:dclp:60896")
+      assert_equal "declared", @catalog[:work_documents]
+        .join(:documents, id: :document_id).where(urn: "urn:nabu:dclp:60896").get(:basis)
+      assert_equal 1, summary.declared
+    end
+
+    def test_a_declared_holder_the_catalog_lacks_is_counted_missing
+      seed_iliad
+      summary = build(declared: declared(<<~YAML))
+        works:
+          cts:tlg0012.tlg001:
+            - urn: urn:nabu:dclp:99999999
+              role: witness
+              evidence: none held
+      YAML
+
+      assert_equal 0, summary.declared
+      assert_equal ["urn:nabu:dclp:99999999"], summary.declared_missing
+    end
+
+    def test_a_declared_role_outside_the_four_is_refused
+      assert_raises(Nabu::ValidationError) { declared(<<~YAML) }
+        works:
+          cts:tlg0012.tlg001:
+            - urn: urn:nabu:dclp:60896
+              role: copy
+              evidence: x
+      YAML
+    end
+
+    def test_the_shipped_exceptions_file_loads_and_every_holder_states_its_evidence
+      table = REGISTRY.load_declared
+      refute_empty table.holders
+      table.holders.each { |holder| refute_empty holder.evidence.to_s.strip, holder.urn }
+    end
+
+    # -- derivation ----------------------------------------------------------
+
+    def test_a_rebuild_is_idempotent
+      seed_iliad
+      build
+      first = [@catalog[:works].order(:key).all, @catalog[:work_documents].order(:work_id, :document_id).all]
+      build
+      second = [@catalog[:works].order(:key).all, @catalog[:work_documents].order(:work_id, :document_id).all]
+
+      assert_equal first, second
+    end
+
+    def test_the_summary_counts_works_by_identifier_family_and_times_the_build
+      seed_iliad
+      document("edh", "urn:nabu:edh:hd000001", language: "lat", metadata: { "tm_nr" => "251193" })
+      document("edr", "urn:nabu:edr:edr078902", language: "lat", metadata: { "tm_nr" => "251193" })
+      summary = build
+
+      assert_equal({ "cts" => 1, "tm" => 1 }, summary.by_family)
+      assert_operator summary.seconds, :>=, 0
+      line = REGISTRY.report_line(summary)
+      assert_match(/2 works · 7 documents/, line)
+      assert_match(/cts 1/, line)
+    end
+  end
+end

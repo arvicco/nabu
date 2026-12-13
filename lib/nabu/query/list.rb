@@ -6,6 +6,7 @@ require_relative "../normalize"
 require_relative "../timeline"
 require_relative "catalog_join"
 require_relative "dictionary_language"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -216,7 +217,7 @@ module Nabu
         dataset = @catalog[:documents]
                   .join(:sources, id: Sequel[:documents][:source_id])
                   .where(Sequel[:sources][:slug] => slug)
-        dataset = dataset.where(Sequel[:documents][:language] => Nabu::Languages.code_variants(lang)) if lang
+        dataset = dataset.where(Sequel[:documents][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
         dataset = dataset.where(license_expr => license) if license
         if withdrawn_only
           dataset = dataset.where(

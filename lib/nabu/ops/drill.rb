@@ -227,7 +227,7 @@ module Nabu
 
         backup = back_up(target)
         ensure_backup_ok!(backup)
-        restore(target, machine)
+        restore(backup.generation, machine)
         restored = restored_config(machine)
 
         rebuild = rebuild_restored(restored)
@@ -335,13 +335,14 @@ module Nabu
         raise Error, "backup failed before restore — #{failed}"
       end
 
-      # The restore side of the drill: rsync each backed-up section back into a
-      # fresh machine root — exactly what an operator does on new hardware after
+      # The restore side of the drill: rsync each backed-up section of the
+      # run's generation (TARGET/generations/<stamp>/) back into a fresh
+      # machine root — exactly what an operator does on new hardware after
       # cloning the repo. The three permanent folders, nothing else (db/ must
       # re-derive — the law's claim, and the backup carries nothing more).
-      def restore(target, machine)
+      def restore(generation, machine)
         %w[canonical config local].each do |sub|
-          src = File.join(target, sub)
+          src = File.join(generation, sub)
           next unless Dir.exist?(src)
 
           dest = File.join(machine, sub)

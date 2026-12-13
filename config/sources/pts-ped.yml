@@ -1,0 +1,20 @@
+pts-ped:
+  adapter: Nabu::Adapters::PtsPed
+  adopted: "2026-12-13"
+  axes: [indic, buddhist]
+  wired: true    # first sync verified 2026-12-13. EXPECT 1 dictionary doc (PTSPED-2021) → 15,654 pli entries, 0 errored, 51 rows
+                 # skipped by rule (3 front matter + 48 hyphenless converter twins) = the file's
+                 # 15,705 rows; 15,261 entries yield a gloss. Dry parse 2026-12-13 of the tab file
+                 # at commit a88ef815. Eyeball `nabu define mettā --lang pli` (gloss "love, amity,
+                 # sympathy, friendliness, active interest in others"), then flip.
+  # The Pali Text Society's Pāli-English Dictionary (Rhys Davids and Stede,
+  # 1921–1925; the 2015 corrected reprint by Norman, Pruitt and Jackson),
+  # Buddhadust's proofread digital text with the etymologies, as vpnry's
+  # roman tab file (github.com/vpnry/ptsped, commit a88ef815 of
+  # 2021-10-14, the repository's last; sha256-pinned zip, 2.4 MB). Pāḷi
+  # headwords, English articles; language pli. Beside DPD, unmerged.
+  # Licence (README "## License", verbatim): "Corrected reprint © The Pali
+  # Text Society / Commercial Rights Reserved / Creative Commons Licence
+  # by-nc/3.0/" — CC BY-NC 3.0, class nc (read 2026-12-13). Family
+  # pts-ped-tab.
+  sync_policy: frozen   # pinned to one commit of a repository last pushed 2021-10-14; a re-pin is deliberate

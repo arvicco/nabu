@@ -59,7 +59,7 @@ registry currently tags to it.
 
 The Greco-Roman literary lane: the Perseus canons and First1KGreek, Diorisis, LSJ and Lewis & Short, the grc/lat treebanks, and the Vulgate wearing its Latin-literature hat beside its scripture one.
 
-**Members** (51): `abbott-smith`, `aio`, `analecta-hymnica`, `ashli`, `bailly`, `cgpg`, `cllg-freed`, `cllg-sc`, `comma`, `corpus-corporum`, `croala`, `damos`, `dbbe`, `digiliblt`, `digiliblt-tei`, `diorisis`, `dprr`, `ducange`, `e-rara`, `first1k-greek`, `formulae-open`, `georges`, `glaux`, `glt`, `hypotactic`, `ig-cyprus`, `ircyr`, `irt`, `josephus-latin`, `lasla`, `lexica`, `lila`, `matenagirk`, `mqdq`, `noscemus`, `openmgh`, `pdlrefwk`, `pedecerto`, `perseus-greek`, `perseus-latin`, `perseus-latin-treebank`, `proiel`, `pta`, `sigla`, `suda-translations`, `ud`, `usep`, `vulgate`, `wellcome`, `wiktionary-grc`, `wiktionary-la`
+**Members** (59): `abbott-smith`, `aio`, `analecta-hymnica`, `ashli`, `bailly`, `cgpg`, `cllg-freed`, `cllg-sc`, `comma`, `corpus-corporum`, `croala`, `csel`, `damos`, `dbbe`, `dfhg`, `dge`, `digiliblt`, `digiliblt-tei`, `diorisis`, `dprr`, `ducange`, `e-rara`, `ennius`, `first1k-greek`, `formulae-open`, `georges`, `glaux`, `glt`, `hypotactic`, `ig-cyprus`, `ircyr`, `irt`, `josephus-latin`, `lasla`, `latin-wordnet-circse`, `latin-wordnet-exeter`, `lexica`, `ligre`, `lila`, `matenagirk`, `mqdq`, `noscemus`, `openmgh`, `papygreek`, `pdlrefwk`, `pedecerto`, `perseus-greek`, `perseus-latin`, `perseus-latin-treebank`, `proiel`, `pta`, `sigla`, `suda-translations`, `ud`, `usep`, `vulgate`, `wellcome`, `wiktionary-grc`, `wiktionary-la`
 
 ### romance
 
@@ -75,7 +75,7 @@ The Latin-to-vernacular continuum: CroALa's medieval and neo-Latin opens the des
 
 Documentary corpora at the artifact grain: papyri, the Latin/Greek and Levantine and Sicilian inscription databases, the Continental Celtic, Italic and Tyrsenian editions, ogham stones, Hittite tablets — the shelves where fragment search and findspots earn their keep.
 
-**Members** (52): `aio`, `armepic`, `ashli`, `calfa-inscriptions`, `ceipom`, `ceipp-rongorongo`, `damos`, `dharma-campa`, `dharma-deccan`, `dharma-khmer`, `dharma-nusantara`, `dharma-pyu`, `dharma-tamil`, `dio-epidoc`, `edb`, `edcs`, `edh`, `edr`, `elephantine`, `extrabiblical`, `ig-cyprus`, `iip`, `ircyr`, `irt`, `isicily`, `itant`, `kyprianos`, `lexlep`, `lexlep-words`, `memis`, `nabu-places`, `nrich-geumseokmun`, `obi-burmese`, `ociana`, `ogham`, `open-etruscan`, `papyri-ddbdp`, `paramara`, `pgp-geniza`, `pleiades`, `riig`, `rundata`, `runesdb`, `siddham`, `sigla`, `sii-clean`, `tir`, `tlhdig`, `trismegistos`, `trismegistos-geo`, `ucd`, `usep`
+**Members** (55): `aio`, `armepic`, `ashli`, `calfa-inscriptions`, `ceipom`, `ceipp-rongorongo`, `damos`, `dharma-campa`, `dharma-deccan`, `dharma-khmer`, `dharma-nusantara`, `dharma-pyu`, `dharma-tamil`, `dio-epidoc`, `edb`, `edcs`, `edh`, `edr`, `elephantine`, `extrabiblical`, `ig-cyprus`, `iip`, `ircyr`, `irt`, `isicily`, `itant`, `kyprianos`, `latinnow`, `lexlep`, `lexlep-words`, `memis`, `nabu-places`, `nrich-geumseokmun`, `obi-burmese`, `ociana`, `ogham`, `open-etruscan`, `papygreek`, `papyri-ddbdp`, `paramara`, `pathyris-topography`, `pgp-geniza`, `pleiades`, `riig`, `rundata`, `runesdb`, `siddham`, `sigla`, `sii-clean`, `tir`, `tlhdig`, `trismegistos`, `trismegistos-geo`, `ucd`, `usep`
 
 ### slavic
 
@@ -99,7 +99,7 @@ All three branches, oldest layer to the print era. Gothic: the Wulfila Bible lem
 
 Continental Celtic epigraphy (RIIG, Lexicon Leponticum and its word shelf), ogham Primitive Irish, CorPH's Early Irish, the St Gall Priscian glosses in Latin and Old Irish, the UD Old Irish treebanks, the kaikki attested-Celtic extracts riding wiktionary-recon, and the GPC open subset as the Welsh dictionary shelf.
 
-**Members** (20): `br-wikisource`, `corph`, `cy-wikisource`, `early-irish-glossaries`, `gpc`, `lexlep`, `lexlep-words`, `manx-texts`, `ogham`, `riig`, `stgall-priscian`, `ud`, `wiktionary-br`, `wiktionary-cel-bry-pro`, `wiktionary-cel-pro`, `wiktionary-gd`, `wiktionary-gv`, `wiktionary-kw`, `wiktionary-recon`, `wurzburg-glosses`
+**Members** (21): `br-wikisource`, `corph`, `cy-wikisource`, `early-irish-glossaries`, `gpc`, `lexlep`, `lexlep-words`, `manx-texts`, `ogham`, `pomic`, `riig`, `stgall-priscian`, `ud`, `wiktionary-br`, `wiktionary-cel-bry-pro`, `wiktionary-cel-pro`, `wiktionary-gd`, `wiktionary-gv`, `wiktionary-kw`, `wiktionary-recon`, `wurzburg-glosses`
 
 ### italic
 
@@ -179,7 +179,7 @@ The cuneiform-culture shelves: Oracc and CDLI, ETCSL's Sumerian literature, eBL'
 
 The Egyptian-Coptic continuum: the TLA corpora and word list (tla-hf, aes, aed), the Coptic lexicon with its egy-cop crosswalk, and Coptic Scriptorium.
 
-**Members** (14): `aed`, `aes`, `ccl`, `coptic-scriptorium`, `drat`, `edubba-overlay`, `elephantine`, `jsesh-signs`, `kyprianos`, `paths-colophons`, `pnm`, `tla-hf`, `ud`, `unikemet`
+**Members** (15): `aed`, `aes`, `ccl`, `coptic-scriptorium`, `drat`, `edubba-overlay`, `elephantine`, `jsesh-signs`, `kyprianos`, `paths-colophons`, `pathyris-topography`, `pnm`, `tla-hf`, `ud`, `unikemet`
 
 ### iranian
 
@@ -195,7 +195,7 @@ The Iranian-language lane, Zoroastrian canon at its heart: the TITUS Avesta (Old
 
 The Sanskrit, Prakrit and Pali lane: GRETIL and SARIT, the DCS treebank, Monier-Williams, the Vedic UD treebank, and SuttaCentral's canon.
 
-**Members** (46): `ambuda`, `ap90`, `bhsd`, `dacon`, `dcs`, `dharma-deccan`, `dharma-mdt`, `dharma-tamil`, `dpd`, `dsbc`, `gra`, `gretil`, `gretil-legacy`, `gu-wikisource`, `kannada-texts`, `madurai`, `mahan-kosh`, `mw`, `nabu-data`, `osbct`, `paramara`, `prakrit-texts`, `pw`, `pwg`, `sarit`, `shabados`, `siddham`, `sii-clean`, `skd`, `suttacentral`, `tamilex`, `te-wikisource`, `tipitaka-lk`, `ud`, `vcp`, `vedaweb`, `wiktionary-dv`, `wiktionary-kn`, `wiktionary-ml`, `wiktionary-pa`, `wiktionary-pi`, `wiktionary-pra`, `wiktionary-sa`, `wiktionary-si`, `wiktionary-ta`, `wiktionary-te`
+**Members** (47): `ambuda`, `ap90`, `bhsd`, `dacon`, `dcs`, `dharma-deccan`, `dharma-mdt`, `dharma-tamil`, `dpd`, `dsbc`, `gra`, `gretil`, `gretil-legacy`, `gu-wikisource`, `kannada-texts`, `madurai`, `mahan-kosh`, `mw`, `nabu-data`, `osbct`, `paramara`, `prakrit-texts`, `pts-ped`, `pw`, `pwg`, `sarit`, `shabados`, `siddham`, `sii-clean`, `skd`, `suttacentral`, `tamilex`, `te-wikisource`, `tipitaka-lk`, `ud`, `vcp`, `vedaweb`, `wiktionary-dv`, `wiktionary-kn`, `wiktionary-ml`, `wiktionary-pa`, `wiktionary-pi`, `wiktionary-pra`, `wiktionary-sa`, `wiktionary-si`, `wiktionary-ta`, `wiktionary-te`
 
 ### buddhist
 
@@ -203,7 +203,7 @@ The Sanskrit, Prakrit and Pali lane: GRETIL and SARIT, the DCS treebank, Monier-
 
 Cross-cutting by design: SuttaCentral, CBETA, SARIT, and GRETIL whole — membership is whole-source, so GRETIL rides here although only part of its shelf is Buddhist — and the Derge Kangyur and Tengyur: the fourth canon leg.
 
-**Members** (17): `bdrc-transcriptions`, `bhsd`, `cbeta`, `derge-kangyur`, `derge-tengyur`, `dpd`, `dsbc`, `e84000`, `gretil`, `lotsawa-house`, `mvp`, `osbct`, `ptg`, `rkts-kanjur`, `sarit`, `suttacentral`, `tipitaka-lk`
+**Members** (18): `bdrc-transcriptions`, `bhsd`, `cbeta`, `derge-kangyur`, `derge-tengyur`, `dpd`, `dsbc`, `e84000`, `gretil`, `lotsawa-house`, `mvp`, `osbct`, `ptg`, `pts-ped`, `rkts-kanjur`, `sarit`, `suttacentral`, `tipitaka-lk`
 
 ### tibetan
 

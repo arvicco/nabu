@@ -1,0 +1,14 @@
+sources:
+  pts-ped:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the PTS's is a Pāli–English dictionary by its own title"}
+    lect: {posture: identity, note: "pli — the registry's Pali node; the dictionary covers the
+        canon, the commentaries and the later Pāli literature under one headword list, and the
+        asset carries no per-entry period field"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        work's own history (the 1921–1925 print, the 2015 corrected reprint, Buddhadust's 2021
+        proofreading) is edition-class, which the inference law excludes"}
+    places: {posture: unplaced, note: "place, people and tribe names are entries of their own and
+        ride entry bodies, never a document place"}
+    script: {posture: implied, note: "Pāḷi in roman transliteration (ṃ ṅ ñ ṭ ḍ ṇ ḷ ā ī ū); English
+        articles with Sanskrit, Greek and other cognates in the etymologies verbatim"}

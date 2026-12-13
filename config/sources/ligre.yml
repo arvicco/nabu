@@ -1,0 +1,19 @@
+ligre:
+  adapter: Nabu::Adapters::Ligre
+  adopted: "2026-12-13"
+  kind: module   # machinery-only — a Greek lemma-spine read seam (Nabu::Ligre), zero catalog rows
+  axes: [classical]
+  wired: true    # first sync verified 2026-12-13. EXPECT (Nabu::Ligre over the full ttl/ligre_lemmabank.ttl of tag v0.8.1, read
+                 # 2026-12-13): 100,203 records = 100,200 live lemmas + 3 retired IRIs — the VoID
+                 # description advertises 100,200 lila:Lemma / 100,203 entities; the source list
+                 # data/ligre_lemmas.tsv has 100,323 rows, its spelling clusters collapsing into
+                 # extra writtenReps (100,271). Sparse cone: the 26.7 MB dump + LICENSE,
+                 # LICENSE-DATA.md, README; load ~3 s.
+  # LiGre, the Lemma Bank for Ancient Greek (Ghent University; Swaelens,
+  # Mambrini and Passarotti 2026), built on the LiLa Lemma model — the Greek
+  # twin of the held lila module. Zenodo concept DOI 10.5281/zenodo.24085996.
+  # LICENSE-DATA.md (verbatim): "The LiGre Lemma Bank data is licensed under
+  # the Creative Commons Attribution-ShareAlike 4.0 International licence
+  # (CC BY-SA 4.0)" (the code is MIT) → attribution. Releases are never
+  # changed (corrections ship as new releases) → pinned to the tag, manual.
+  sync_policy: manual

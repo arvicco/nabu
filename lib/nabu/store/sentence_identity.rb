@@ -54,6 +54,11 @@ module Nabu
     #   the Septuagint after the Codex Alexandrinus (its README), a
     #   manuscript, so it stays apart from GLAUx's edited Septuagint.
     # - lasla: the document's LASLA code (config table: code → CTS work).
+    # - ud CIRCSE: UD_Latin-CIRCSE's texts are LASLA's (its README); the
+    #   sent_id names the work — LASLA's own sentence id for the Phoenissae
+    #   and the Germania (SenPhoen-P-17-1), CIRCSE's for the other three
+    #   tragedies (Latin_SenecaYounger_HercF_poetry-1) — and the same
+    #   LASLA table gives the CTS work.
     # - birchbark letters: TOROT's div_title and UD_Old_East_Slavic-
     #   Birchbark's newdoc id both carry the letter number ("St. R. 35" /
     #   "texts/birchbark/St_R_35"; "49" / "049"): a letter is its own text.
@@ -129,6 +134,12 @@ module Nabu
       # PTNK sentence-id heads that name an edited text (the Septuagint
       # sentences follow a manuscript and name none).
       PTNK = { "Masoretic" => "hebrew-bible" }.freeze
+      # UD_Latin-CIRCSE's own sent_id heads → the LASLA code of the text
+      # (its README: every text was received from LASLA's Opera Latina);
+      # its later texts carry LASLA's own sentence id, code first.
+      CIRCSE_WORKS = { "Latin_SenecaYounger_HercF" => "SenHerFu", "Latin_SenecaYounger_Ag" => "SenAgamn",
+                       "Latin_SenecaYounger_Oedip" => "SenOedip" }.freeze
+      LASLA_SENTENCE = /\A([A-Z][a-z]+[A-Z][A-Za-z]+\d*)-[A-Z]-/
       # Pyramid owners as aes labels them ("Pepi I.") and as UD_Egyptian-PC
       # spells them ("Pepi"; Pepi II by his throne name Neferkare).
       KINGS = { "unas" => "unas", "teti" => "teti", "pepi i" => "pepi-i", "pepi" => "pepi-i",
@@ -196,7 +207,7 @@ module Nabu
       def derived(copy, table)
         case copy.source
         when "proiel" then ["sentence:proiel:#{copy.tail}"]
-        when "ud" then ud(copy)
+        when "ud" then ud(copy, table)
         when "glaux" then glaux(copy)
         when "perseus-latin-treebank" then cts(*CTS.match(copy.document.split(":").last.to_s)&.captures)
         when "lasla" then [lasla(copy, table)]
@@ -209,9 +220,10 @@ module Nabu
         end.to_a
       end
 
-      def ud(copy)
+      def ud(copy, table)
         treebank = copy.document.split(":")[3]
         if PROIEL_TREEBANKS.include?(treebank) then ["sentence:proiel:#{copy.tail}"]
+        elsif treebank == "latin-circse" then [circse(copy.tail, table)]
         elsif PERSEUS_TREEBANKS.include?(treebank) then cts(*CTS.match(copy.tail)&.captures)
         elsif treebank.end_with?("-ptnk") then [PTNK[copy.tail[/\A[^-]+/]]&.then { "text:#{_1}" }]
         elsif treebank == "old-east-slavic-birchbark" then [birchbark(copy.newdoc_id.to_s[%r{birchbark/(.+)\z}, 1])]
@@ -234,6 +246,15 @@ module Nabu
 
       def lasla(copy, table)
         work = table.lasla_works[copy.metadata["lasla_code"].to_s.sub(/\d+\z/, "")]
+        work && "text:#{work}"
+      end
+
+      # A UD_Latin-CIRCSE sentence's work: the LASLA code its sent_id opens
+      # with (SenPhoen-P-17-1 — LASLA's own id), or the one CIRCSE's own id
+      # names (Latin_SenecaYounger_HercF_poetry-1), through the LASLA table.
+      def circse(tail, table)
+        code = CIRCSE_WORKS[tail[/\A(.+)_poetry-/, 1]] || tail[LASLA_SENTENCE, 1]
+        work = code && table.lasla_works[code.sub(/\d+\z/, "")]
         work && "text:#{work}"
       end
 

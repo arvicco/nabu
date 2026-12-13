@@ -265,7 +265,7 @@ class RebuildTest < Minitest::Test
     assert_equal ["corpus", "honkoku ndl catalog", "timeline", "silver dates", "silver meter", "place apply",
                   "facets", "kind axis", "passage facets", "entity index", "entry facets", "hiero postings",
                   "sign concordances", "lect journal",
-                  "lect facets", "dictionary stats", "derge titles", "aes titles", "artifact scripts",
+                  "lect facets", "dictionary stats", "derge titles", "aes titles", "works", "artifact scripts",
                   "source stats", "fulltext index", "lemma rollups", "links", "analyze",
                   "lects wal checkpoint"],
                  stages

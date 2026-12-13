@@ -1,0 +1,14 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# A vendored JSON Schema, not a source sample: the MCP Bundle manifest schema
+# v0.3 from github.com/modelcontextprotocol/mcpb, main at commit 70fe3b34cd
+# (README.md), copied verbatim.
+source: mcpb
+# adapter_test is null: no adapter reads this file (test/ops/demo_bundle_test.rb
+# validates the demo bundle's manifest against it).
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: mcpb-manifest-v0.3.schema.json
+    url: https://raw.githubusercontent.com/modelcontextprotocol/mcpb/70fe3b34cd6dff1b3bba046638edc72a6467a4fb/schemas/mcpb-manifest-v0.3.schema.json
+    whole: true
+    trim: none

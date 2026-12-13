@@ -438,7 +438,7 @@ module Query
       @catalog[:document_axes].insert(document_id: second, not_before: -300, not_after: -200, **silver)
 
       upstream = show("urn:d:1").timeline
-      assert_equal [-113, "hgv", nil], [upstream.not_before, upstream.axis_source, upstream.date_class]
+      assert_equal [-113, "hgv", "artifact"], [upstream.not_before, upstream.axis_source, upstream.date_class]
       estimate = show("urn:d:2").timeline
       assert_equal [-300, "silver"], [estimate.not_before, estimate.date_class]
     end

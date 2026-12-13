@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala damos dbbe digiliblt digiliblt-tei diorisis dprr ducange e-rara first1k-greek formulae-open georges glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla lexica lila matenagirk mqdq noscemus openmgh pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
+  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala csel damos dbbe dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius first1k-greek formulae-open georges glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila matenagirk mqdq noscemus openmgh papygreek pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
 ---
 
 # The Classicist — the `classical` desk
@@ -34,14 +34,18 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `comma` | CoMMA — HTR of medieval Latin and Old French manuscripts (declared sample) | attribution |
 | `corpus-corporum` | Corpus Córporum — Patrologia Latina (mlat.uzh.ch, Univ. of Zurich) | nc |
 | `croala` | Croatiae auctores Latini — CroALa (Jovanović, ed.) | attribution |
+| `csel` | Open Greek and Latin — Corpus Scriptorum Ecclesiasticorum Latinorum (CSEL) | attribution |
 | `damos` | DĀMOS — Database of Mycenaean at Oslo (the Linear B corpus) | nc |
 | `dbbe` | Database of Byzantine Book Epigrams (DBBE, Ghent University) — archive | open |
+| `dfhg` | Digital Fragmenta Historicorum Graecorum (DFHG) — Müller's FHG with Latin translations | attribution |
+| `dge` | Diccionario Griego-Español (DGE en línea, CSIC) — TEI volumes 1–8 | nc |
 | `digiliblt` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CIRCSE CoNLL-U) | attribution |
 | `digiliblt-tei` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CapiTainS TEI, texts not in the lemmatized lane) | nc |
 | `diorisis` | Diorisis Ancient Greek Corpus (Vatri & McGillivray, figshare v1 2018) | attribution |
 | `dprr` | DPRR — Digital Prosopography of the Roman Republic (person authority) | nc |
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis (École nationale des chartes TEI) | nc |
 | `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | research_private |
+| `ennius` | Quintus Ennius opera omnia (CIRCSE, LiLa) | nc |
 | `first1k-greek` | Open Greek and Latin — First1KGreek | attribution |
 | `formulae-open` | Formulae – Litterae – Chartae: formulae-open (early medieval charters) | attribution |
 | `georges` | Georges, Ausführliches lateinisch-deutsches Handwörterbuch (8th ed., 1913) — Poliorcetes JSON | open |
@@ -53,12 +57,16 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `irt` | IRT2021 — Inscriptions of Roman Tripolitania (Reynolds, Ward-Perkins, Bodard, Roueché et al.; King's College London) | attribution |
 | `josephus-latin` | The Latin Josephus — Antiquitates, Bellum, Contra Apionem, De excidio (latinjosephus.org v3.0) | attribution |
 | `lasla` | LASLA — Latin corpus of the Laboratoire d'Analyse Statistique des Langues Anciennes (Liège), CIRCSE LiLa-linked CoNLL-U release | nc |
+| `latin-wordnet-circse` | Latin WordNet — CIRCSE revision (LiLa: Linking Latin) | nc |
+| `latin-wordnet-exeter` | Latin WordNet 2.0 — the Exeter export | attribution |
 | `lexica` | Perseus Lexica — LSJ + Lewis & Short | attribution |
+| `ligre` | LiGre Lemma Bank — Ancient Greek lemmas (lemma-spine instrument) | attribution |
 | `lila` | LiLa Lemma Bank — Latin canonical forms (lemma-spine instrument) | attribution |
 | `matenagirk` | Digital Matenagirk Hayots — fifth-century Classical Armenian authors (OCR, lemmatized) | attribution |
 | `mqdq` | Musisque Deoque — Latin poetry from the beginnings to the 7th century | attribution |
 | `noscemus` | NOSCEMUS Digital Sourcebook — early modern scientific Latin (Transkribus HTR) | attribution |
 | `openmgh` | openMGH — Monumenta Germaniae Historica editions (MGH / BSB, digital MGH) | attribution |
+| `papygreek` | PapyGreek Treebanks — Greek documentary papyri (orig and reg layers) | attribution |
 | `pdlrefwk` | Perseus reference works — Middle Liddell + Smith's Antiquities, Geography and Biography | attribution |
 | `pedecerto` | Pedecerto — Digital Latin Metre (Udine/Ca' Foscari): hexameter + verse scansions | nc |
 | `perseus-greek` | Perseus Digital Library — canonical Greek literature | attribution |

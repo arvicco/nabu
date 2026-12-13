@@ -90,6 +90,15 @@ class BokselskapTest < Minitest::Test
     assert_nil ADAPTER.catalogue_entry_for("brand", entries)
   end
 
+  # The download page's missale.zip and breviarium.zip are the Nidaros
+  # liturgical books (catalogue /boker/missale, /boker/breviarium) — Latin,
+  # not the nor every other edition carries.
+  def test_the_two_nidaros_liturgical_books_are_latin_every_other_edition_nor
+    assert_equal "lat", ADAPTER.edition_language("missale")
+    assert_equal "lat", ADAPTER.edition_language("breviarium")
+    SAMPLES.each { |slug| assert_equal "nor", ADAPTER.edition_language(slug) }
+  end
+
   # --- census --------------------------------------------------------------------
 
   def test_the_download_page_lists_the_html_zips_in_its_own_order

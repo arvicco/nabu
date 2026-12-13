@@ -183,6 +183,8 @@ module Nabu
           "corpus-oudnederlands" => :bounds_keys,
           "croala" => :year_range,
           "cs-wikisource" => :edition_year_text,
+          "csel" => :edition_year_text, # the Perseus family: the CSEL volume's imprint year (class
+          #                               edition); the asset dates no work and no author
           "ctilc" => :structured,
           "cy-wikisource" => :edition_year_text, # P140: the scan Index Year= print year
           #                                         (1547–1800 prints + the censused later
@@ -203,6 +205,9 @@ module Nabu
           "delpher-newspapers" => :structured, # P173: the issue's own dc:date (no class — the
           #                                      print IS the publication); place = the DIDL's
           #                                      place of publication (dcx:creation spatial)
+          "dfhg" => :structured, # each volume's stated span (the repo READMEs) as the historians'
+          #                        composition envelope (class composition, basis volume); volume
+          #                        5 falls back to the printed volume's year (EDITION_FALLBACK)
 
           "dharma-deccan" => :structured, # P118-2: Ollett's origDate + the Vengī metadata TSV;
           #                                 place = the origPlace placeName (findspot)
@@ -254,6 +259,8 @@ module Nabu
           #                                   (1757, class edition) — the rendering is undated
           "eltec-srp" => :structured, # P117-2: the firstEdition's typed years, place
           #                             = its pubPlace (publication place)
+          "ennius" => :structured, # every fragment's author, Ennius (239–169 BCE) — his life
+          #                          as the works' composition envelope (class composition)
           "emmo" => :structured, # the Folger catalogue's per-manuscript date (class
           #                        composition, one-year envelope from partial dates) with
           #                        the dateline writing place — the adapter minted both
@@ -352,6 +359,10 @@ module Nabu
           "kyprianos" => :structured, # a text's own copy dates, a catalogue manuscript's date
           #                             earliest/latest (signed years, no class — the object's
           #                             date); place = the findspot + its Trismegistos place id
+          "latinnow" => :structured, # each inscribed object's date_range_start/end (signed
+          #                            years, 0/0 = no date; "cert" uncertain); place = the
+          #                            place name + the joined Pleiades/TM/GeoNames/Wikidata
+          #                            refs + the row's own WGS84 point
           "litopys" => :era_band_key,
           "llct1" => :structured, # P164: every charter's own year (714–869) — an
           #                         original's artifact year (no class), a copy's act year
@@ -445,6 +456,9 @@ module Nabu
           "ottoman-ocr" => :structured, # each work's attributed composition era (class composition,
           #                               the adapter's COMPOSITION table) else its print year (class
           #                               edition; a Hijri-only label as its CE envelope); no place
+          "papygreek" => :structured, # document_meta's IDP/HGV writing-date envelope (one-sided
+          #                             where upstream gives one bound); place = the region
+          #                             label's country ("Egypt: U15" → Egypt)
           "papyri-ddbdp" => :structured, # the DCLP literary documents' header origDate
           #                                envelope + findspot (PapyriHeader); the DDbDP
           #                                texts carry no date/place keys — their rows are
@@ -464,6 +478,9 @@ module Nabu
           "paths-colophons" => :structured, # the colophon's own Era-of-the-Martyrs year read from
           #                                   its text (AM Y → 283+Y/284+Y, the copy date, no
           #                                   class); place = the toponym list of tagged placeNames
+          "pathyris-topography" => :structured, # upstream's typed date_from/date_to → signed
+          #                                       years (the Date label raw); place = Pathyris,
+          #                                       Trismegistos Geo 1628, the dataset's own scope
           "pceec2" => :structured, # each letter's METADATA date (a year, "?" conjectural, "1510S"
           #                          the decade), the corpus's own letter record
           "pcmep" => :structured, # the file-name period band (M1a 1150–1200 … M3 1350–1420)
@@ -556,6 +573,8 @@ module Nabu
           "early-irish-glossaries" => :structured, # the glossaries' composition, upstream's
           #                                          "compiled from the seventh or eighth century
           #                                          onwards" (600–, class composition)
+          "pomic" => :structured, # each text's composition date, the annotation manual's DATE
+          #                         line (13 of 14; the Three Drinking Horns undated)
           "statutes-realm" => :structured, # P160-7: the act title's reign + session label
           #                                  (Old Style legal year → [Y, Y+1]) met with vol. 7's
           #                                  Rot. Parl. regnal citation (StatutesRealmDating)
@@ -630,7 +649,12 @@ module Nabu
         # composition era (author-era), not an object — their rows carry
         # date_class "composition". croala's year ranges were the class's
         # precedent (its lect=dates posture rides exactly these bands).
-        COMPOSITION = %w[croala diorisis glaux disco vuk-danicic elektire kannada-texts].freeze
+        # corpus-corporum's three lanes (the catalog's work_composition
+        # year, the author's born/died band, the header's author_date
+        # ladder) all date the work or its author's life, never the Migne
+        # print, so its rows join the class too.
+        COMPOSITION = %w[croala diorisis glaux disco vuk-danicic elektire kannada-texts
+                         corpus-corporum].freeze
 
         # P104-1: sources whose place claim rides a differently-named
         # metadata field. An override key is a findspot vocabulary with
@@ -828,10 +852,13 @@ module Nabu
         # the edition spans) for the 361 of 368 works the catalog dates no
         # composition century for (census 2026-11-12). cllg-freed: the
         # biblStruct print year for the works the TLG canon dates "Varia" /
-        # "Incertum" (487 of 6,626).
+        # "Incertum" (487 of 6,626). dfhg: Müller's printed volume year for
+        # the 22 historians no volume span dates (volume 5; volume 2's whole
+        # histories; census 2026-12-13).
         EDITION_FALLBACK = {
           "cllg-freed" => %w[edition_year].freeze,
           "cllg-sc" => %w[edition_year].freeze,
+          "dfhg" => %w[edition_year].freeze,
           "formulae-open" => %w[source_date].freeze,
           "pta" => %w[edition_year source_date].freeze
         }.freeze

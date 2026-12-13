@@ -1,0 +1,15 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# File is github.com/CIRCSE/latinWordnet-revision at the v2.0 release commit
+# 4e91d7ffe8 (README.md has the trim rule).
+source: latin-wordnet-circse
+# adapter_test is null: the one file is a documented TRIM (whole: false).
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: lwn31.ttl
+    url: https://raw.githubusercontent.com/CIRCSE/latinWordnet-revision/4e91d7ffe8c5db74a61df98dbc29a9e4880ce066/lwn31.ttl
+    whole: false
+    trim: >-
+      verbatim paragraphs — the @prefix block, the Lexicon node, every statement
+      about three entries (babylon, urbs, aduersus), their senses and synsets,
+      and two relation-target synsets (47.8 MB -> 41 KB)

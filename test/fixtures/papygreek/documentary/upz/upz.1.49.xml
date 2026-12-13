@@ -1,0 +1,34 @@
+<treebank xmlns:saxon="http://saxon.sf.net/" text_id="55795" format="aldt" version="1.5" direction="ltr" xml:lang="grc">
+  <annotator name="Marja Vierros" address="vierrosm@gmail.com" role="approved" date="2020-04-28" layer="reg"/>
+  <annotator name="Marja Vierros" address="vierrosm@gmail.com" role="approved" date="2020-04-28" layer="orig"/>
+  <annotator name="Jamie Vesterinen" address="jamie.vesterinen@gmail.com" role="annotated" date="2019-12-11" layer="reg"/>
+  <annotator name="Jamie Vesterinen" address="jamie.vesterinen@gmail.com" role="annotated" date="2019-12-11" layer="orig"/>
+  <document_meta name="upz.1.49.xml" series_name="upz" series_type="documentary" tm_id="3440" hgv_id="3440" date_not_before="" date_not_after="-161" place_name="Egypt: L01"/>
+  <hand_meta name="m1" id="1">
+    <text_type hypercategory="ADMINISTRATION" category="Petition" subcategory="Hypomnema"/>
+    <person pg_id="107" tm_id="343197" role="author" handwriting="" honorific_epithet="" ethnic_label="" occupation="twin (διδύμη)" domicile="" age="" education="" name="Taues (Ταυης)" gender="2" uncertain=""/>
+    <person pg_id="108" tm_id="8776" role="author" handwriting="" honorific_epithet="" ethnic_label="" occupation="twin (διδύμη)" domicile="" age="" education="" name="Taous (Ταους)" gender="2" uncertain=""/>
+    <person pg_id="109" tm_id="13276" role="addressee" handwriting="" honorific_epithet="" ethnic_label="" occupation="diadochos (διάδοχος), hypodioiketes (ὑποδιοικητής)" domicile="" age="" education="" name="Sarapion (Σαραπίων)" gender="1" uncertain=""/>
+    <person pg_id="105" tm_id="35723" role="writer" handwriting="" honorific_epithet="" ethnic_label="" occupation="" domicile="" age="" education="Non-professional" name="Apollonios (Ἀπολλώνιος), son of Glaukias" gender="1" uncertain=""/>
+  </hand_meta>
+  <sentence id="1">
+    <word id="1" orig_form="Σαραπίωνι" lemma_orig="Σαραπίων" postag_orig="n-s---md-" relation_orig="OBJ" head_orig="18" form_reg="Σαραπίωνι" lemma_reg="Σαραπίων" postag_reg="n-s---md-" relation_reg="OBJ" head_reg="18" textpart="" line_n="1" lang="grc" hand="m1"/>
+    <word id="2" orig_form="τῶν" lemma_orig="ὁ" postag_orig="l-p---mg-" relation_orig="ATR" head_orig="3" form_reg="τῶν" lemma_reg="ὁ" postag_reg="l-p---mg-" relation_reg="ATR" head_reg="3" textpart="" line_n="1" lang="grc" hand="m1"/>
+    <word id="3" orig_form="διαδόχων" lemma_orig="διάδοχος" postag_orig="n-p---mg-" relation_orig="ATR_CO" head_orig="4" form_reg="διαδόχων" lemma_reg="διάδοχος" postag_reg="n-p---mg-" relation_reg="ATR_CO" head_reg="4" textpart="" line_n="1" lang="grc" hand="m1"/>
+    <word id="4" orig_form="καὶ" lemma_orig="καί" postag_orig="c--------" relation_orig="COORD" head_orig="1" form_reg="καὶ" lemma_reg="καί" postag_reg="c--------" relation_reg="COORD" head_reg="1" textpart="" line_n="1" lang="grc" hand="m1"/>
+    <word id="5" orig_form="ὑποδιοικητῆι" lemma_orig="ὑποδιοικητής" postag_orig="n-s---md-" relation_orig="ATR_CO" head_orig="4" form_reg="ὑποδιοικητῆι" lemma_reg="ὑποδιοικητής" postag_reg="n-s---md-" relation_reg="ATR_CO" head_reg="4" textpart="" line_n="2" lang="grc" hand="m1"/>
+    <word id="6" orig_form="παρ" lemma_orig="παρά" postag_orig="r--------" relation_orig="AuxP" head_orig="18" form_reg="παρ&lt;ὰ&gt;" lemma_reg="παρά" postag_reg="r--------" relation_reg="AuxP" head_reg="18" textpart="" line_n="2" lang="grc" hand="m1"/>
+    <word id="7" orig_form="Θαυῆτος" lemma_orig="Ταυης" postag_orig="n-s---fg-" relation_orig="ADV_CO" head_orig="8" form_reg="Θαυῆτος" lemma_reg="Ταυης" postag_reg="n-s---fg-" relation_reg="ADV_CO" head_reg="8" textpart="" line_n="2" lang="grc" hand="m1"/>
+    <word id="8" orig_form="καὶ" lemma_orig="καί" postag_orig="c--------" relation_orig="COORD" head_orig="6" form_reg="καὶ" lemma_reg="καί" postag_reg="c--------" relation_reg="COORD" head_reg="6" textpart="" line_n="3" lang="grc" hand="m1"/>
+    <word id="9" orig_form="Θαῦτος" lemma_orig="Ταους" postag_orig="n-s---fg-" relation_orig="ADV_CO" head_orig="8" form_reg="Θαῦτος" lemma_reg="Ταους" postag_reg="n-s---fg-" relation_reg="ADV_CO" head_reg="8" textpart="" line_n="3" lang="grc" hand="m1"/>
+    <word id="10" orig_form="διδιμῶν" lemma_orig="δίδυμος" postag_orig="a-p---fg_" relation_orig="ATR" head_orig="8" form_reg="διδυμῶν" lemma_reg="δίδυμος" postag_reg="a-p---fg_" relation_reg="ATR" head_reg="8" textpart="" line_n="3" lang="grc" hand="m1"/>
+    <word id="11" orig_form="τῶν" lemma_orig="ὁ" postag_orig="l-p---fg-" relation_orig="ATR" head_orig="12" form_reg="τῶν" lemma_reg="ὁ" postag_reg="l-p---fg-" relation_reg="ATR" head_reg="12" textpart="" line_n="3" lang="grc" hand="m1"/>
+    <word id="12" orig_form="λειτουρ|γουσῶν" lemma_orig="λειτουργέω" postag_orig="v-pppafg-" relation_orig="APOS" head_orig="10" form_reg="λειτουρ|γουσῶν" lemma_reg="λειτουργέω" postag_reg="v-pppafg-" relation_reg="APOS" head_reg="10" textpart="" line_n="4" lang="grc" hand="m1"/>
+    <word id="13" orig_form="ἐν" lemma_orig="ἐν" postag_orig="r--------" relation_orig="AuxP" head_orig="12" form_reg="ἐν" lemma_reg="ἐν" postag_reg="r--------" relation_reg="AuxP" head_reg="12" textpart="" line_n="4" lang="grc" hand="m1"/>
+    <word id="14" orig_form="τῶι" lemma_orig="ὁ" postag_orig="l-s---nd-" relation_orig="ATR" head_orig="" form_reg="τῶι" lemma_reg="ὁ" postag_reg="l-s---nd-" relation_reg="ATR" head_reg="" textpart="" line_n="4" lang="grc" hand="m1"/>
+    <word id="15" orig_form="πρὸς" lemma_orig="πρός" postag_orig="r--------" relation_orig="AuxP" head_orig="" form_reg="πρὸς" lemma_reg="πρός" postag_reg="r--------" relation_reg="AuxP" head_reg="" textpart="" line_n="4" lang="grc" hand="m1"/>
+    <word id="16" orig_form="Μέμφει" lemma_orig="Μεμφις" postag_orig="n-s---fd-" relation_orig="ATR" head_orig="15" form_reg="Μέμφει" lemma_reg="Μεμφις" postag_reg="n-s---fd-" relation_reg="ATR" head_reg="15" textpart="" line_n="4" lang="grc" hand="m1"/>
+    <word id="17" orig_form="μεγ" lemma_orig="" postag_orig="" relation_orig="" head_orig="" form_reg="μεγ" lemma_reg="" postag_reg="" relation_reg="" head_reg="" textpart="" line_n="5" lang="grc" hand="m1"/>
+    <word id="18" orig_form="[0]" lemma_orig="" postag_orig="" relation_orig="PRED" head_orig="0" form_reg="[0]" lemma_reg="" postag_reg="" relation_reg="PRED" head_reg="0" insertion_id="0017e" artificial="elliptic" textpart="" line_n="" lang="" hand=""/>
+  </sentence>
+</treebank>

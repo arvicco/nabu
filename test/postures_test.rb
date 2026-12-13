@@ -197,6 +197,24 @@ class PosturesTest < Minitest::Test
     end
   end
 
+  # The Austronesian cognate shelves' lect notes once claimed PAn/PMP
+  # "land on" map:pro / poz:pro while nothing mapped them: a note may name
+  # those stages as landing only when the dataset's varieties map does.
+  def test_austronesian_shelf_notes_claim_no_proto_landing_the_varieties_map_lacks
+    require "nabu/adapters/lexibank_datasets"
+    { "acd" => Nabu::Adapters::Acd, "mcd" => Nabu::Adapters::Mcd, "tlopo" => Nabu::Adapters::Tlopo }
+      .each do |slug, adapter|
+        note = postures.declarations.find { |d| d.slug == slug && d.layer == "lect" }.note
+        mapped = adapter::DATASET.varieties.values
+        { "map-pro" => "map:pro", "poz-pro" => "poz:pro" }.each do |code, stage|
+          next if mapped.include?(code)
+
+          refute_match(/(land|ride)s? on #{Regexp.escape(stage)}|#{Regexp.escape(stage)}[^.;]*\(the 2026-11-13 sitting/,
+                       note, "#{slug}: nothing maps #{code}, so the note may not say it lands on #{stage}")
+        end
+      end
+  end
+
   def test_pending_rows_carry_the_candidate_as_a_note_on_every_layer
     postures.declarations.select { |d| d.posture == "pending" }.each do |declaration|
       refute_nil declaration.note,
@@ -219,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 301, lect.size,
+    assert_equal 306, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -627,7 +645,14 @@ class PosturesTest < Minitest::Test
                  "declaration): 259→263; the Sanskrit–Sanskrit pair skd/vcp ADDED — identity san: 259→260; " \
                  "wiktionary-la ADDED — identity lat (every period of Latin under one code): 290→291; " \
                  "bartholomae ADDED — identity (ave and peo per entry; the Gathic/Young split per article): 291→292; " \
-                 "mhdbdb ADDED — identity gmh (every text's own langUsage; no de:early stage claimed): 300→301"
+                 "mhdbdb ADDED — identity gmh (every text's own langUsage; no de:early stage claimed): 300→301; " \
+                 "bokselskap RETIRED — its lat → lat/ecc override (the two Nidaros liturgical books) " \
+                 "machine-postures it (the shadowing rule); the nor editions stay bare no: 301→300; " \
+                 "dfhg ADDED — dates (the Greek historians staged by each volume's stated span): 300→301; " \
+                 "cuc RETIRED — its override row stages akk on akk:mb/peri and machine-postures it " \
+                 "(the shadowing rule): 301→300; dge, pomic, pts-ped and the two Latin WordNets ADDED — " \
+                 "identity (grc; sga/mga by the registry bands; pli; lat): 300→305; latinnow ADDED — " \
+                 "pending on the Palaeohispanic anchors (xib/xce/txr/xls, xaq): 305→306"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -826,6 +851,15 @@ class PosturesTest < Minitest::Test
     # to the shared code table, Classical Nahuatl to identity and
     # Edgerton's dictionary to a machine rule: pending 9 → 2.
     # mhdbdb joins identity (gmh, every text's own langUsage): identity 208→209.
-    assert_equal({ "dates" => 49, "codemap" => 41, "identity" => 209, "pending" => 2 }, by_posture)
+    # bokselskap leaves the declarations — its lat → lat/ecc override (the
+    # two Nidaros liturgical books) machine-postures it: pending 2→1.
+    # dfhg joins dates (grc staged by each volume's stated composition span;
+    # only volume 3 falls inside one band): 49→50.
+    # cuc leaves the declarations — its override row stages akk on akk:mb/peri
+    # and machine-postures it: identity 209→208. dge (grc), pomic (sga/mga by
+    # the registry bands), pts-ped (pli) and the CIRCSE and Exeter Latin
+    # WordNets (lat) join identity: 208→213. latinnow joins as pending on the
+    # Palaeohispanic anchors its release names: pending 1→2.
+    assert_equal({ "dates" => 50, "codemap" => 41, "identity" => 213, "pending" => 2 }, by_posture)
   end
 end

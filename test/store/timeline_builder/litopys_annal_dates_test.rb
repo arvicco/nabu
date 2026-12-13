@@ -46,7 +46,7 @@ module Store
       first = rows.first
       assert_equal [1283, 1284, "am", "litopys-annals"],
                    first.values_at(:not_before, :not_after, :precision, :axis_source)
-      assert_nil first[:date_class], "the annal dates its entry, as the torot annals do"
+      assert_equal "artifact", first[:date_class], "the annal dates its entry, as the torot annals do"
       assert_nil first[:place_name]
     end
 

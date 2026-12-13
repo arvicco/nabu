@@ -1088,7 +1088,8 @@ module Nabu
         def default_backlog(slug)
           require_relative "run_roster"
           roster = RunRoster.new(registry: @registry, canonical_dir: @config.canonical_dir,
-                                 local_dir: @config.local_dir, ledger: LoadBacklog.ledger(@config.history_path))
+                                 local_dir: @config.local_dir, ledger: LoadBacklog.ledger(@config.history_path),
+                                 documents: RunRoster.documents_reader(catalog_path: @config.catalog_path))
           roster.row(slug)&.unloaded&.unloaded
         end
 

@@ -10,6 +10,7 @@ require_relative "catalog_join"
 require_relative "lect_filter"
 require_relative "stored_snippet"
 require_relative "term_frequency"
+require_relative "language_aliases"
 
 module Nabu
   # Query surface over the derived store (architecture §2: lib/nabu/query/).
@@ -53,7 +54,7 @@ module Nabu
     # the P42-3 language column (feature-detected; the column appears at the
     # owner's next full rebuild), the plain path composes the filter into
     # the MATCH itself — `(<query>) AND language : ("0langgrc" OR …)`, the
-    # Indexer's sentinel tokens over the code_variants equivalence set — and
+    # Indexer's sentinel tokens over the LanguageAliases equivalence set — and
     # drops the catalog-side language WHERE; visibility and license stay
     # catalog-side. In-MATCH, lang can no longer starve the window, so it
     # also stops counting toward the P35-6 incomplete-page hint. Two edges,
@@ -156,10 +157,25 @@ module Nabu
 
       # const: postings pulled per keyset seek in --scan (engine knob)
       SCAN_MODE_PAGE = 10_000
-      # const: postings walked before --scan gives up and announces the
-      # truncation (engine knob — each page is one cheap rowid-seek MATCH
-      # plus one bounded catalog probe, so the worst case stays interactive)
+      # const: postings the DEFAULT mode's filtered walk reads before it
+      # stops and says so (engine knob — each page is one cheap rowid-seek
+      # MATCH plus one bounded catalog probe, so the worst case stays
+      # interactive). --scan passes no ceiling: the reader asked for the
+      # whole walk.
       SCAN_MODE_CEILING = 200_000
+
+      # The filtered walk (search must never answer a false "no matches"):
+      # a ranked window or a guard sample that the catalog-side filters
+      # thinned below the page is COMPLETED by walking the term's matches in
+      # corpus order through the same filters — the --scan machinery, bounded
+      # by +walk_ceiling+ postings. A walk that reaches the end of the match
+      # list makes a short (or empty) page the truth; a walk the ceiling cut
+      # says so and names --scan, which walks every match.
+      WALK_CEILING = SCAN_MODE_CEILING
+      WALK_NOTE = "filters thinned the ranked window — completed by a corpus-order walk of the " \
+                  "term's matches under the filters"
+      SAMPLED_WALK_NOTE = "#{RANK_SKIP_NOTE} — filters thinned the sample; completed by a " \
+                          "corpus-order walk of the term's matches under the filters".freeze
 
       # The guard threshold, as a stubbable seam for surface-level tests
       # (crossing 1M postings in a fixture corpus is not reasonable).
@@ -341,44 +357,57 @@ module Nabu
       def run(query, lang: nil, license: nil, limit: 20, urn: nil, from: nil, to: nil, place: nil,
               facets: nil, source: nil, sources: nil, loans: nil, meter: nil, meter_pattern: nil,
               exact: false, word: false, words: false, lect: nil, script: nil, within: nil,
-              date_basis: nil,
-              scan_ceiling: SCAN_CEILING, ubiquity_threshold: self.class.ubiquity_threshold)
-        @incomplete_hint = nil
-        @rank_note = nil
-        @meter_note = nil
-        @words_note = nil
-        @word_grain = nil
-        @place_note = nil
+              date_basis: nil, scan_ceiling: SCAN_CEILING, walk_ceiling: WALK_CEILING,
+              ubiquity_threshold: self.class.ubiquity_threshold)
+        reset_notes
         raise Nabu::Error, WORD_REFUSAL if word && self.class.word_refusal_for(query)
 
         variants = query_variants(query, lang: lang, source: source, sources: sources)
         return [] if variants.first.strip.empty? # generic form first; extras never add characters
 
-        filters = { lang: lang, license: license, from: from, to: to, place: place_resolution(place),
-                    facets: facets, source: source, sources: sources, loans: loans,
-                    meter: meter, meter_pattern: meter_pattern,
-                    script: script_code(script), within: within_spec(within),
-                    date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect))
+        filters = search_filters(lang: lang, license: license, from: from, to: to, place: place, facets: facets,
+                                 source: source, sources: sources, loans: loans, meter: meter,
+                                 meter_pattern: meter_pattern, lect: lect, script: script, within: within,
+                                 date_basis: date_basis)
         page = if exact || word
                  verified_page(variants, query, filters, limit: limit, urn: urn,
                                                          scan_ceiling: scan_ceiling, exact: exact, word: word)
                else
-                 folded_page(variants, filters, limit: limit, urn: urn, ubiquity_threshold: ubiquity_threshold)
+                 # A window the catalog-side filters thinned is completed by
+                 # the filtered walk (WALK_CEILING note) — a short page is
+                 # the truth, or says it was bounded.
+                 folded_page(variants, filters, limit: limit, urn: urn, ubiquity_threshold: ubiquity_threshold,
+                                                walk_ceiling: walk_ceiling)
                end
         page = word_grain_page(page, query) if words
-        # P75 C-10: a guard-sampled page thinned below its limit by active
-        # CATALOG-SIDE filters is the starvation genus — the note teaches
-        # the mode built for that question instead of serving degenerate
-        # pages silently. A lang (P42-3) or source/axis (P81-3) that rode
-        # IN the MATCH filtered the draw itself, so it never thins and
-        # never fires this.
-        catalog_side = catalog_side_filters(filters)
-        if @rank_note && page.size < limit && filters_active?(catalog_side)
-          @rank_note = "#{@rank_note} — filters thinned the sampled page; " \
-                       "--scan walks the filtered set deterministically"
-        end
         note_meter(meter, meter_pattern, empty: page.empty?)
         page.map { |row| build_result(row, query, exact: exact, word: word) }
+      end
+
+      # The total of +query+'s matches under the filters (`search --count`):
+      # exact, never sampled. With no catalog-side filter it is one FTS
+      # count over the MATCH (index-side lang/source included); otherwise
+      # the term's matches are walked in corpus order, +scan_page+ postings
+      # at a time, each page counted through the catalog filters. Unbounded
+      # by design — the reader asked for the total — and cost-linear in the
+      # term's posting count. Same MATCH and filter semantics as #run.
+      def count(query, lang: nil, license: nil, from: nil, to: nil, place: nil, facets: nil, source: nil,
+                sources: nil, loans: nil, meter: nil, meter_pattern: nil, lect: nil, script: nil, within: nil,
+                date_basis: nil, scan_page: SCAN_MODE_PAGE)
+        reset_notes
+        variants = query_variants(query, lang: lang, source: source, sources: sources)
+        return 0 if variants.first.strip.empty?
+
+        filters = search_filters(lang: lang, license: license, from: from, to: to, place: place, facets: facets,
+                                 source: source, sources: sources, loans: loans, meter: meter,
+                                 meter_pattern: meter_pattern, lect: lect, script: script, within: within,
+                                 date_basis: date_basis)
+        index_match = index_match_filter(filters)
+        filters = catalog_side_filters(filters)
+        cjk = cjk_lane_expression(variants)
+        return fts_count(variants, index_match) unless cjk || filters_active?(filters)
+
+        counted_walk(walk_lanes(variants, cjk), filters, scan_page: scan_page, index_match: index_match)
       end
 
       # One attic hit (P93-2): the withdrawn passage, its
@@ -464,31 +493,35 @@ module Nabu
       # constraints without materializing the posting list) and intersects
       # each posting page with the catalog filters until the page fills.
       # Deterministic by contract — no rank, no sample, same MATCH
-      # semantics as #run. Bounded by +scan_ceiling+ postings walked; the
-      # truncation is announced via #incomplete_hint, never silent.
+      # semantics as #run. The reader asked for the whole walk, so no
+      # ceiling applies unless +scan_ceiling+ names one (a test/tuning
+      # seam); a ceiling that cuts the walk is announced via
+      # #incomplete_hint, never silent. A pure-CJK query walks the bigram
+      # lane too, so the scan sees what the ranked page sees.
       def run_scan(query, lang: nil, license: nil, limit: 20, from: nil, to: nil, place: nil,
                    facets: nil, source: nil, sources: nil, loans: nil, meter: nil, meter_pattern: nil,
                    lect: nil, script: nil, within: nil, date_basis: nil,
-                   scan_page: SCAN_MODE_PAGE, scan_ceiling: SCAN_MODE_CEILING)
-        @incomplete_hint = nil
-        @meter_note = nil
-        @words_note = nil
-        @word_grain = nil
-        @place_note = nil
+                   scan_page: SCAN_MODE_PAGE, scan_ceiling: nil)
+        reset_notes
         @rank_note = SCAN_MODE_NOTE
         variants = query_variants(query, lang: lang, source: source, sources: sources)
         return [] if variants.first.strip.empty?
 
-        filters = { lang: lang, license: license, from: from, to: to, place: place_resolution(place),
-                    facets: facets, source: source, sources: sources, loans: loans,
-                    meter: meter, meter_pattern: meter_pattern, script: script_code(script),
-                    within: within_spec(within),
-                    date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect))
+        filters = search_filters(lang: lang, license: license, from: from, to: to, place: place, facets: facets,
+                                 source: source, sources: sources, loans: loans, meter: meter,
+                                 meter_pattern: meter_pattern, lect: lect, script: script, within: within,
+                                 date_basis: date_basis)
         index_match = index_match_filter(filters)
         filters = catalog_side_filters(filters)
 
-        page = scan_walk(variants, filters, limit: limit, scan_page: scan_page,
-                                            scan_ceiling: scan_ceiling, index_match: index_match)
+        page, walked = lanes_walk(walk_lanes(variants, cjk_lane_expression(variants)), filters,
+                                  limit: limit, page_size: scan_page, ceiling: scan_ceiling,
+                                  index_match: index_match)
+        if walked
+          @incomplete_hint = "--scan walked the first #{walked} matches in corpus order — " \
+                             "deeper matches were not checked (narrow the filters or the term)"
+        end
+        page = page.sort_by { |row| row.fetch(:passage_id) }
         note_meter(meter, meter_pattern, empty: page.empty?)
         page.map { |row| build_result(row, query, exact: false, word: false) }
       end
@@ -506,12 +539,7 @@ module Nabu
       def run_sign(values, lang: nil, license: nil, limit: 20, from: nil, to: nil, place: nil,
                    facets: nil, source: nil, sources: nil, loans: nil, lect: nil, script: nil,
                    date_basis: nil, ubiquity_threshold: self.class.ubiquity_threshold)
-        @incomplete_hint = nil
-        @rank_note = nil
-        @meter_note = nil
-        @words_note = nil
-        @word_grain = nil
-        @place_note = nil
+        reset_notes
         variants = values.flat_map { |value| Nabu::Normalize.query_forms(value.to_s) }
                          .reject { |form| form.strip.empty? }.uniq
         return [] if variants.empty?
@@ -520,7 +548,8 @@ module Nabu
                     facets: facets, source: source, sources: sources, loans: loans,
                     script: script_code(script),
                     date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect))
-        page = folded_page(variants, filters, limit: limit, urn: nil, ubiquity_threshold: ubiquity_threshold)
+        page = folded_page(variants, filters, limit: limit, urn: nil, ubiquity_threshold: ubiquity_threshold,
+                                              walk_ceiling: WALK_CEILING)
         page.map { |row| build_result(row, matched_value(row, values), exact: false, word: false) }
       end
 
@@ -606,6 +635,28 @@ module Nabu
 
       private
 
+      # Every per-run note starts nil (each attr's reset-every-run contract).
+      def reset_notes
+        @incomplete_hint = nil
+        @rank_note = nil
+        @meter_note = nil
+        @words_note = nil
+        @word_grain = nil
+        @place_note = nil
+      end
+
+      # The one filter hash #run, #run_scan and #count share — the raw
+      # surface args resolved once (place identities, script tag, radius,
+      # date basis, lect).
+      def search_filters(lang:, license:, from:, to:, place:, facets:, source:, sources:, loans:, meter:,
+                         meter_pattern:, lect:, script:, within:, date_basis:)
+        { lang: lang, license: license, from: from, to: to, place: place_resolution(place),
+          facets: facets, source: source, sources: sources, loans: loans,
+          meter: meter, meter_pattern: meter_pattern,
+          script: script_code(script), within: within_spec(within),
+          date_basis: Nabu::Query::DateBasis.parse(date_basis) }.merge(lect_filter(lect))
+      end
+
       # The Buckwalter shelves: their search form is the Arabic the stored
       # Buckwalter encodes (QuranicCorpus.search_source), so a Buckwalter-
       # TYPED query only meets them through the same rendering.
@@ -668,7 +719,7 @@ module Nabu
       # corpus order; it is just drawn from the whole corpus, announced by
       # the note. A fixture-scale corpus samples exhaustively (the attempt
       # budget dwarfs the posting list), where sample == the full match set.
-      def folded_page(variants, filters, limit:, urn:, ubiquity_threshold:)
+      def folded_page(variants, filters, limit:, urn:, ubiquity_threshold:, walk_ceiling:)
         index_match = index_match_filter(filters)
         filters = catalog_side_filters(filters)
         ranked = urn ? true : rank?(variants, ubiquity_threshold)
@@ -685,7 +736,9 @@ module Nabu
                  sampled_hits_with_literal_fallback(variants, inner_limit: inner_limit,
                                                               index_match: index_match)
                end
-        return [] if hits.empty?
+        # An empty RANKED window is the whole match set (nothing matched);
+        # an empty sample only means the draws missed.
+        return [] if hits.empty? && (ranked || !filters_active?(filters))
 
         ordered_ids = hits.map { |row| row.fetch(:passage_id) }
         rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
@@ -693,11 +746,38 @@ module Nabu
         # A sampled page (guard fired) is cut in DRAW order for unbiasedness,
         # then sorted for presentation — id order reads as corpus order.
         page = page.sort_by { |row| row.fetch(:passage_id) } unless ranked
-        note_page_completeness(
-          window_exhausted: hits.size >= inner_limit,
-          filters_active: filters_active?(filters), page_size: page.size, limit: limit
-        )
+        window_exhausted = hits.size >= inner_limit
+        if urn.nil? && page.size < limit && filters_active?(filters) && (window_exhausted || !ranked)
+          return completed_page(page, walk_lanes(variants, cjk), filters, limit: limit, ranked: ranked,
+                                                                          walk_ceiling: walk_ceiling,
+                                                                          index_match: index_match)
+        end
+
+        note_page_completeness(window_exhausted: window_exhausted, filters_active: filters_active?(filters),
+                               page_size: page.size, limit: limit)
         page
+      end
+
+      # The filtered walk (WALK_CEILING note): +page+ (the thinned window's
+      # survivors) topped up from the term's matches in corpus order under
+      # the same catalog filters. Ranked survivors keep their rank order and
+      # lead; a sampled page re-sorts into corpus order. The walk reaching
+      # the end of the match list leaves no hint — the page is the truth;
+      # a ceiling cut says so and names --scan.
+      def completed_page(page, lanes, filters, limit:, ranked:, walk_ceiling:, index_match:)
+        seen = page.to_h { |row| [row.fetch(:passage_id), true] }
+        extra, walked = lanes_walk(lanes, filters, limit: limit - page.size, page_size: SCAN_MODE_PAGE,
+                                                   ceiling: walk_ceiling, index_match: index_match, seen: seen)
+        page += extra
+        page = page.sort_by { |row| row.fetch(:passage_id) } unless ranked
+        @rank_note = ranked ? WALK_NOTE : SAMPLED_WALK_NOTE
+        @incomplete_hint = walk_truncated_hint(walked) if walked
+        page
+      end
+
+      def walk_truncated_hint(walked)
+        "the filtered walk read the first #{walked} matches in corpus order and stopped — deeper " \
+          "matches were not checked; --scan walks every match"
       end
 
       # The guard verdict: rank when the estimated candidate set is bounded
@@ -713,13 +793,13 @@ module Nabu
       # The composed `language :` MATCH conjunct for +lang+ — nil when no
       # --lang is active or the index predates the P42-3 column (the caller
       # then leaves the filter catalog-side, exactly the old path). Tokens
-      # are the Indexer's sentinel mint over the code_variants equivalence
+      # are the Indexer's sentinel mint over the LanguageAliases equivalence
       # set (P40-r2: the typed code always a member), ORed inside one column
       # filter so any stored spelling of the language matches.
       def index_language_match(lang)
         return nil unless lang && index_language_column?
 
-        tokens = Nabu::Languages.code_variants(lang).map { |code| Store::Indexer.language_token(code) }
+        tokens = Nabu::Query::LanguageAliases.variants(lang).map { |code| Store::Indexer.language_token(code) }
         "language : (#{tokens.map { |token| %("#{token}") }.join(' OR ')})"
       end
 
@@ -929,43 +1009,132 @@ module Nabu
                                             ranked: ranked, index_match: index_match)
       end
 
-      # The --scan posting walk (P75 C-10): pages of (passage_id, rowid) in
-      # rowid = corpus order, each intersected with the catalog filters;
-      # keyset-paged on the last rowid so no posting is ever re-walked.
-      def scan_walk(variants, filters, limit:, scan_page:, scan_ceiling:, index_match:)
-        page = []
+      # The posting lanes a walk reads, each in rowid (= corpus) order: the
+      # main fts table, plus the CJK bigram lane when the query rides it
+      # (its substring matches are invisible to the main table).
+      def walk_lanes(variants, cjk)
+        lanes = [[:main, variants]]
+        lanes << [:cjk, cjk] if cjk
+        lanes
+      end
+
+      # The posting walk (P75 C-10, and the default mode's completion):
+      # each lane's postings in corpus order, page by page, intersected with
+      # the catalog filters until +limit+ rows survive or every lane is
+      # exhausted. +seen+ ({passage_id => true}) skips rows already on the
+      # page and dedupes across lanes. +ceiling+ (nil = none) bounds the
+      # postings read per lane. Returns [rows, walked] — walked is the
+      # posting count when a ceiling cut the walk, nil when it was whole.
+      def lanes_walk(lanes, filters, limit:, page_size:, ceiling:, index_match:, seen: {})
+        rows = []
+        cut = nil
+        lanes.each do |lane|
+          break if rows.size >= limit
+
+          lane_rows, walked = lane_walk(lane, filters, limit: limit - rows.size, page_size: page_size,
+                                                       ceiling: ceiling, index_match: index_match, seen: seen)
+          rows.concat(lane_rows)
+          cut = [cut, walked].compact.max
+        end
+        [rows, cut]
+      end
+
+      # One lane's walk (#lanes_walk), keyset-paged on the last rowid so no
+      # posting is ever re-read.
+      def lane_walk(lane, filters, limit:, page_size:, ceiling:, index_match:, seen:)
+        rows = []
         after = 0
         walked = 0
         loop do
-          hits = scan_posting_page(variants, after_rowid: after, page_size: scan_page,
-                                             index_match: index_match)
+          size = ceiling ? [page_size, ceiling - walked].min : page_size
+          hits = lane_posting_page(lane, after_rowid: after, page_size: size, index_match: index_match)
           break if hits.empty?
 
-          collect_scan_survivors(hits, filters, into: page, limit: limit)
+          collect_scan_survivors(hits.reject { |hit| seen[hit.fetch(:passage_id)] }, filters,
+                                 into: rows, limit: limit, seen: seen)
           walked += hits.size
           after = hits.last.fetch(:scan_rowid)
-          break if page.size >= limit || hits.size < scan_page
-
-          next unless walked >= scan_ceiling
-
-          @incomplete_hint = "--scan walked the first #{walked} matches in corpus order — " \
-                             "deeper matches were not checked (narrow the filters or the term)"
-          break
+          break if rows.size >= limit || hits.size < size
+          return [rows, walked] if ceiling && walked >= ceiling
         end
-        page.first(limit)
+        [rows, nil]
       end
 
       # Which of one posting page's passages survive the catalog filters,
       # appended in corpus order (the collect_verified shape, with the
-      # filters themselves as the verification).
-      def collect_scan_survivors(hits, filters, into:, limit:)
+      # filters themselves as the verification), each marked seen.
+      def collect_scan_survivors(hits, filters, into:, limit:, seen:)
+        return if hits.empty?
+
         ordered_ids = hits.map { |row| row.fetch(:passage_id) }
         rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
         ordered_ids.each do |id|
           row = rows[id] or next
+          seen[id] = true
           into << row
           break if into.size >= limit
         end
+      end
+
+      # The --count walk: every posting of every lane, each page counted
+      # through the catalog filters (ids deduped across lanes).
+      def counted_walk(lanes, filters, scan_page:, index_match:)
+        seen = {}
+        lanes.sum do |lane|
+          total = 0
+          after = 0
+          loop do
+            hits = lane_posting_page(lane, after_rowid: after, page_size: scan_page, index_match: index_match)
+            break if hits.empty?
+
+            ids = hits.map { |hit| hit.fetch(:passage_id) }.reject { |id| seen[id] }
+            ids.each { |id| seen[id] = true } if lanes.size > 1
+            total += catalog_count(ids, filters) unless ids.empty?
+            after = hits.last.fetch(:scan_rowid)
+            break if hits.size < scan_page
+          end
+          total
+        end
+      end
+
+      def catalog_count(passage_ids, filters)
+        visible_passages(**filters).where(Sequel[:passages][:id] => passage_ids).count
+      end
+
+      # One FTS count over the MATCH (+index_match+ composed) — the
+      # filter-free --count, with the literal-fallback symmetry.
+      def fts_count(variants, index_match)
+        count_match(match_expression(variants), index_match)
+      rescue Sequel::DatabaseError => e
+        raise unless e.message.match?(/fts5|unterminated string|no such column/)
+
+        count_match(match_expression(variants.map { |variant| literal_expression(variant) }), index_match)
+      end
+
+      def count_match(match, index_match)
+        match = "(#{match}) AND #{index_match}" if index_match
+        @fulltext[Store::Indexer::TABLE].where(Sequel.lit("passages_fts MATCH ?", match)).count
+      end
+
+      def lane_posting_page(lane, after_rowid:, page_size:, index_match:)
+        kind, payload = lane
+        if kind == :cjk
+          cjk_scan_hits(payload, after_rowid: after_rowid, page_size: page_size, index_match: index_match)
+        else
+          scan_posting_page(payload, after_rowid: after_rowid, page_size: page_size, index_match: index_match)
+        end
+      end
+
+      # The CJK lane's corpus-order posting page (rowid = passages.id).
+      def cjk_scan_hits(expression, after_rowid:, page_size:, index_match:)
+        expression = "(#{expression}) AND #{index_match}" if index_match
+        @fulltext[Store::Indexer::CJK_TABLE]
+          .where(Sequel.lit("passages_cjk MATCH ?", expression))
+          .where(Sequel.lit("rowid > ?", after_rowid))
+          .select(Sequel.lit("rowid").as(:passage_id), Sequel.lit("rowid").as(:scan_rowid))
+          .order(Sequel.lit("rowid"))
+          .limit(page_size)
+          .all
       end
 
       def scan_posting_page(variants, after_rowid:, page_size:, index_match:)

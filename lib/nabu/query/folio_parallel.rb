@@ -3,6 +3,7 @@
 require "json"
 
 require_relative "../languages"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -185,7 +186,7 @@ module Nabu
       end
 
       def expand(code)
-        variants = Nabu::Languages.code_variants(code)
+        variants = Nabu::Query::LanguageAliases.variants(code)
         variants | variants.filter_map { |c| STAGE_FOLD[c] }
       end
 

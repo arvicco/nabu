@@ -142,7 +142,24 @@ module Nabu
       # Align +ref+ (a citation like "MARK 2.3", or a passage urn to pivot
       # from) across the witnesses of +work+ (default: the sole registered
       # work). Raises Align::Error on every caller-fixable state.
+      #
+      # When the curated registry cannot answer — no registered work attests
+      # the ref, an unknown --work, an unaligned urn, or a sole work none of
+      # whose witnesses holds it — the work registry answers instead
+      # (Query::WorkAlign: "Iliad 1.1" across every holding of the Iliad);
+      # when it cannot either, the registry's own answer stands.
       def run(ref, work: nil, long: false)
+        result = registry_run(ref, work: work, long: long)
+        return result unless result.is_a?(Result) && result.witnesses.none? { |witness| witness.status == :ok }
+
+        held_work(ref, work) || result
+      rescue Error => e
+        held_work(ref, work) || raise(e)
+      end
+
+      private
+
+      def registry_run(ref, work:, long:)
         ensure_registry!
         ensure_index!
         spec = range_spec(ref)
@@ -154,7 +171,9 @@ module Nabu
                    witnesses: witnesses(target, normalized))
       end
 
-      private
+      def held_work(ref, work)
+        WorkAlign.new(catalog: @catalog).run(ref, work: work)
+      end
 
       # -- range / chapter (P11-8) ---------------------------------------------
 
@@ -492,3 +511,7 @@ module Nabu
     end
   end
 end
+
+# The work-registry fallback (loaded after Align: it reuses Align::Error and
+# the Result shapes).
+require_relative "work_align"

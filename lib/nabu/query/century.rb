@@ -2,6 +2,7 @@
 
 require_relative "../timeline"
 require_relative "../normalize"
+require_relative "date_basis"
 
 module Nabu
   module Query
@@ -72,9 +73,26 @@ module Nabu
         ds = ds.where(Sequel.expr(axes[:not_after] => nil) | (axes[:not_after] >= from)) if from
         ds = ds.where(Sequel.expr(axes[:not_before] => nil) | (axes[:not_before] <= to)) if to
         ds = ds.where(Sequel.ilike(axes[:place_name], place)) if place
+        ds = ds.where(text_date(axes))
         ds.select(axes[:document_id].as(:document_id),
                   axes[:not_before].as(:not_before),
                   axes[:not_after].as(:not_after)).all
+      end
+
+      # TRUE for any row but an edition-class one, and for an edition row
+      # (a print year) only when its document has no other upstream dated
+      # document-grain row — the search window's rule (CatalogJoin#text_date),
+      # so a work held with its composition date never buckets again at
+      # its print.
+      def text_date(axes)
+        klass = ->(table) { Sequel.function(:coalesce, table[:date_class], DateBasis::ARTIFACT) }
+        other = Sequel[:text_axes]
+        texts = Store::SilverDates.upstream(@catalog.from(Sequel.as(:document_axes, :text_axes)), axes: other)
+                                  .where(other[:document_id] => axes[:document_id], other[:passage_seq_from] => nil)
+                                  .where(Sequel.|(Sequel.~(other[:not_before] => nil),
+                                                  Sequel.~(other[:not_after] => nil)))
+                                  .exclude(klass.call(other) => DateBasis::EDITION)
+        Sequel.|(Sequel.~(klass.call(axes) => DateBasis::EDITION), ~texts.exists)
       end
 
       # Keep only timeline rows whose document attests the term (any live passage,

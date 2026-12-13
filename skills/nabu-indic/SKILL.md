@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: indic
   origin: hand-tuned
-  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gu-wikisource kannada-texts madurai mahan-kosh mw nabu-data osbct paramara prakrit-texts pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex te-wikisource tipitaka-lk ud vcp vedaweb wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
+  sources: "ambuda ap90 bhsd dacon dcs dharma-deccan dharma-mdt dharma-tamil dpd dsbc gra gretil gretil-legacy gu-wikisource kannada-texts madurai mahan-kosh mw nabu-data osbct paramara prakrit-texts pts-ped pw pwg sarit shabados siddham sii-clean skd suttacentral tamilex te-wikisource tipitaka-lk ud vcp vedaweb wiktionary-dv wiktionary-kn wiktionary-ml wiktionary-pa wiktionary-pi wiktionary-pra wiktionary-sa wiktionary-si wiktionary-ta wiktionary-te"
 ---
 
 # The Indologist — the `indic` desk
@@ -45,6 +45,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `osbct` | Sixth Buddhist Council Tipiṭaka (Chaṭṭhasaṅgītipiṭaka) — Unicode corpus (IEBH / BTHAR) | nc |
 | `paramara` | Paramāra epigraphy — the Siddham network's Zenodo community (PennGlobal PMR texts) | attribution |
 | `prakrit-texts` | Prakrit Digital Texts Project — Prakrit literature in TEI (A. Ollett) | attribution |
+| `pts-ped` | PTS Pāli-English Dictionary — Buddhadust's proofread text, vpnry tab file (2021) | nc |
 | `pw` | Böhtlingk — Sanskrit-Wörterbuch in kürzerer Fassung (Cologne CDSL) | nc |
 | `pwg` | Böhtlingk–Roth — Sanskrit-Wörterbuch, the great Petersburg dictionary (Cologne CDSL) | nc |
 | `sarit` | SARIT — Search and Retrieval of Indic Texts (scholarly TEI editions) | attribution |

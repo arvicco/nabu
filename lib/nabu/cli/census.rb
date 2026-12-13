@@ -52,6 +52,7 @@ module Nabu
       # verdicts as-is (with their age).
       ledger = options[:remote] ? probe_upstreams(config, registry) : open_ledger(config)
       announce_run_health(ledger)
+      announce_backup_health(ledger, config)
       db = open_catalog(config)
       # `status SOURCE` is the detail block — UNSCOPED (explicit naming is
       # explicit intent; any source, focused or not). The bare/--long/--axis

@@ -29,8 +29,10 @@ module Nabu
     # entry-level grammar labels (pos_list), alternative headwords, the
     # emended reading and the phrase of use ride the head line; "equals"
     # (16 entries) names an equivalent headword — an equals crossref inside
-    # the shelf. The "biblical" flag (890 entries) and Sefaria's prev/next
-    # headword chain are not rendered.
+    # the shelf. The "biblical" flag (890 entries true, the rest absent —
+    # the words the Bible also uses) rides the "flags" annotation by name,
+    # projected under the period facet (config/facet_map.yml); it is not
+    # rendered in the body, nor is Sefaria's prev/next headword chain.
     #
     # == Links
     #
@@ -69,6 +71,7 @@ module Nabu
       TITLE = "A Dictionary of the Talmud (Krupnik & Silbermann, 1927) — " \
               "Rabbinic Hebrew and Jewish Aramaic explained in Hebrew, with English and German"
       LANGUAGE = "heb"
+      PARSER_OPTIONS = { flags: %w[biblical] }.freeze
     end
   end
 end

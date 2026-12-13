@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these seventeen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
 |---|---|---|---|---|
@@ -30,6 +30,7 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 | `mvp` | dictionary | open | wired · manual | 9,379 entries |
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
 | `ptg` | dictionary | attribution | wired · manual | 4,276 entries |
+| `pts-ped` | dictionary | nc | wired · frozen | 15,654 entries |
 | `rkts-kanjur` | texts | attribution | wired · manual | 1,914 docs / 1,182,652 passages |
 | `sarit` | texts | attribution | wired · manual | 83 docs / 346,313 passages |
 | `suttacentral` | texts | open | wired · auto | 12,399 docs / 699,639 passages |
@@ -37,7 +38,7 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `pli` 97,454 · `xct` 66,781 · `san` 28,288 · `eng` 7,152 · `lzh` 5,602 · `san-Latn` 1,249 · `cmg` 1,069 · `mnc` 1,068 · `en` 389 · `cmn` 279 … and 8 more (`nabu axis buddhist` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `pli` 113,108 · `xct` 66,781 · `san` 28,288 · `eng` 7,152 · `lzh` 5,602 · `san-Latn` 1,249 · `cmg` 1,069 · `mnc` 1,068 · `en` 389 · `cmn` 279 … and 8 more (`nabu axis buddhist` lists all).
 
 **Carried in by multilingual packs** (`lotsawa-house` — whole-source members whose other languages ride along, as of 13 December 2026): `fra` 624 · `spa` 333 · `deu` 277 · `por` 142 · `ita` 74 … and 1 more (`nabu axis buddhist` lists all).
 

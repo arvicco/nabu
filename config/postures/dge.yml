@@ -1,0 +1,20 @@
+sources:
+  dge:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the DGE is a Greek–Spanish dictionary by its own title"}
+    lect: {posture: identity, note: "grc — the registry's Ancient Greek anchor; the dictionary
+        runs from the Mycenaean tablets and Homer through the classical and Hellenistic authors,
+        the papyri and inscriptions to the early Byzantine writers, so no one stage fits the
+        whole; the 647 Mycenaean entries are Greek-alphabet reconstructions (*ἀϜαλαλκάνα) with
+        the Linear B spelling in the body, and the asset carries no per-entry period field"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset dates nothing of its own:
+        the <date> elements (V a.C., III d.C.) date the CITED inscription or papyrus inside a
+        reference, never the entry, and the volumes' print years are edition-class, which the
+        inference law excludes"}
+    places: {posture: unplaced, note: "the <placeName> elements give the provenance of a CITED
+        inscription or papyrus inside a reference; place and people names are entries of their
+        own (ana NP) and ride entry bodies, never a document place"}
+    script: {posture: implied, note: "polytonic Greek headwords and quotations, with the
+        print's prosody marks (ᾰ ῐ ῡ), digamma and some Private Use Area glyphs for epigraphic
+        letter forms kept verbatim; Spanish in Latin script; Linear B in the syllabic
+        transcription (a-wa-ra-ka-na)"}

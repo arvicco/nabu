@@ -1,0 +1,25 @@
+papygreek:
+  adapter: Nabu::Adapters::Papygreek
+  adopted: "2026-12-13"
+  axes: [epigraphy, classical]
+  wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of all 558 documentary/ files of tag v3.0 through the adapter,
+                 # read 2026-12-13): 558 documents / 4,554 passages, 0 errored, 0 skipped —
+                 # upstream's README advertises 558 texts / 4,557 sentences / 65,702 tokens; the
+                 # three sentences short hold placeholder nodes only. 55,057 lemma-bearing tokens
+                 # (gold). Whole clone ~4 MB; parse ~2 s. Every document links to the held
+                 # papyri-ddbdp edition of its papyrus through its Trismegistos number (tm:<n>
+                 # reference edges). Probe: nabu search "γράψον μοι τὴν φάσιν" → o.claud.2.236:2;
+                 # nabu search --lemma λαμβάνω --source papygreek → gold hits; then flip.
+  # The PapyGreek Treebanks (Digital Grammar of Greek Documentary Papyri,
+  # University of Helsinki): 558 Greek documentary papyri and ostraca,
+  # ca. 300 BCE–700 CE, every word hand-annotated for lemma, morphology
+  # and dependency (AGDT 2.0 guidelines) in two layers — the original
+  # spelling and the editors' regularization — reviewed by the project's
+  # board: gold. Family agdt-xml (PapygreekParser). The passage text reads
+  # the regularized layer (the house DDbDP rule, reg over orig); the
+  # original layer rides each token verbatim and the passage as text_orig.
+  # LICENSE (README, verbatim): "The treebanks are licensed under a CC
+  # BY-SA 4.0 License (see LICENSE file)"; LICENSE: "Attribution-ShareAlike
+  # 4.0 International" → attribution. Pinned to the release tag v3.0
+  # (10 October 2023) → manual.
+  sync_policy: manual

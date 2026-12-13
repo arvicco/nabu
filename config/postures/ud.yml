@@ -1,10 +1,12 @@
 sources:
   ud:
     kind: {posture: unclassified, note: "every treebank README's Genre line (UD genre tags,
-        all 51 treebanks) rides each split document as the genre facet, verbatim — never
+        all 52 treebanks) rides each split document as the genre facet, verbatim — never
         kind-folded: a split file mixes whatever its treebank mixes, so one kind over the
         union would misstate each text (census 2026-10-19; the fifteen UD v2.19 newcomers'
-        lines read at the r2.19 tag 2026-11-16, 2026-11-26 and 2026-12-12)"}
+        lines read at the r2.19 tag 2026-11-16, 2026-11-26 and 2026-12-12; latin-circse's
+        'fiction poetry' 2026-12-13 — each of its splits mixes four Seneca tragedies with
+        Tacitus' prose Germania, the case in point)"}
     # lect machine-postured (codemap + the 2026-10-11 gn → gn:old override,
     # the ruled narrow exception to D57-f: the Old Guaraní treebank is a
     # stage witness and the only gn-claiming document); the lzh treebanks →
@@ -41,6 +43,9 @@ sources:
     # (sanskrit-ufal, the Pañcatantra; sa → san as for sanskrit-vedic). No
     # registry mint is needed and no override is added (pro, fro, frm and
     # san are each claimed by more than one ud document).
+    # latin-circse (2026-12-13) claims lat like the five other Latin
+    # treebanks and stays the bare anchor under D57-f (its texts are
+    # classical, lat:cla, but lat is shared with ITTB, LLCT and UDante).
     dating: {posture: partial, note: "the sentence-comment dates of four treebanks (census
         2026-10-19): birchbark date_created on 1,203 letters (25 bands), rnc created on 56
         documents, ruthenian date/created on 83, egyptian-pc date on 3,089 sentences (5th/6th
@@ -51,8 +56,10 @@ sources:
         (1526), and DIPI's Ashokan edicts at the README's reign band (268–232 BCE). Three more
         read the year (or range) each sent_id opens with — the date the README gives the text
         (read at r2.19, 2026-12-12): CorAG's seven Gascon legal texts (1214-1342_Deux, 1251_Bagn
-        … 1460_Bearn, 1564_Stil) and the two ALTM Norman texts (1314_Atir, 1425_Style). The
-        other 41 treebanks state no date (the first six v2.19 newcomers' sentence comments carry
+        … 1460_Bearn, 1564_Stil) and the two ALTM Norman texts (1314_Atir, 1425_Style).
+        latin-circse's texts, named by each sent_id, date by their authors' lives, class
+        composition (2026-12-13): Seneca the Younger c. 4 BCE – 65 CE for the four tragedies,
+        Tacitus c. 56 – c. 120 for the Germania. The other 41 treebanks state no date (the first six v2.19 newcomers' sentence comments carry
         none — their works' eras, e.g. CronOc's late-13th-c. Roman de Lagrasse or MidGLauRo's
         12th/17th-c. novels, live only in README prose: curated-band candidates, declared not
         faked; manchu-gdud is reference-grammar examples, undatable)"}

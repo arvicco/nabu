@@ -652,6 +652,24 @@ class SyncRunnerTest < Minitest::Test
     LiveEnabled.reset!
   end
 
+  # The space preflight: an allowed shadow the disk cannot hold is held at
+  # its decision, the slice pending, the reason on the progress line.
+  def test_an_allowed_shadow_without_disk_room_is_held
+    runner = shadow_bound_runner
+    stages = []
+    reporter = Nabu::ProgressReporter.new(on_stage: ->(label, _eta) { stages << label })
+    original = Nabu::Ops::SpaceForecast.method(:free_bytes)
+    Nabu::Ops::SpaceForecast.define_singleton_method(:free_bytes) { |_path| 1 }
+    outcome = runner.sync("live-enabled", allow_whole_index: true, progress: reporter)
+
+    assert_kind_of Nabu::SyncRunner::IndexHeld, outcome.indexed
+    assert(stages.any? { |label| label.match?(/shadow needs ≈ .* short.*; holding the whole-index shadow/) },
+           stages.inspect)
+  ensure
+    Nabu::Ops::SpaceForecast.define_singleton_method(:free_bytes, original) if original
+    LiveEnabled.reset!
+  end
+
   # --- the held cjk lane append ----------------------------------------------
 
   # A source flagged `cjk_index: true` after the lane was built, re-synced
@@ -739,6 +757,22 @@ class SyncRunnerTest < Minitest::Test
     runner.sync("breaker", parse_only: true)
     assert_equal 0, @db[:passage_facet_values].count
     assert_equal 0, @db[:passage_facets].count
+  end
+
+  # The lect facet slice follows a changed load too: a source override
+  # stages the newly loaded documents at once, so the sync's staging census
+  # reads them staged — never "unstaged" until the next builders refresh.
+  def test_sync_refreshes_the_lect_facet_slice_before_the_staging_census
+    FileUtils.cp_r(Nabu::TestSupport.fixtures("nabu-lects"), File.join(@canonical, "nabu-lects"))
+    FileUtils.mkdir_p(File.join(@root, "config"))
+    File.write(File.join(@root, "config", "lect_overrides.yml"),
+               "sources:\n  breaker:\n    grc: { lect: \"grc:koi\", tier: approximation }\n")
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2])
+    report = make_runner(registry(entry("breaker", BreakerAdapter, wired: true))).sync("breaker", parse_only: true)
+
+    assert_equal %w[grc:koi grc:koi], @db[:document_facets].where(facet: "lect").select_map(:value)
+    assert_equal 0, report.lect_staging.unstaged
+    assert_equal 2, report.lect_staging.stageable
   end
 
   # The inline-entity slice follows a changed load the same way: a source
@@ -1063,6 +1097,39 @@ class SyncRunnerTest < Minitest::Test
     runner.sync("breaker", parse_only: true)
     assert_equal({ "https://example.invalid/breaker" => "sha-abc" }, ledger_pins("breaker"),
                  "no fetch, no re-pin")
+  end
+
+  # The retrieval date rides the pin: a fetching sync stamps it, a
+  # parse-only sync (nothing retrieved) leaves it.
+  def test_a_fetching_sync_dates_its_pin_and_parse_only_keeps_the_date
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker")
+    fetched = Nabu::Store::Pin.first(source_slug: "breaker").fetched_at
+    assert_match(/\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\z/, fetched, "ISO 8601 UTC")
+
+    @ledger[:pins].where(source_slug: "breaker").update(fetched_at: "2026-01-02T00:00:00Z")
+    runner.sync("breaker", parse_only: true)
+    assert_equal "2026-01-02T00:00:00Z", Nabu::Store::Pin.first(source_slug: "breaker").fetched_at
+  end
+
+  # Every sync ends by recording the library state in the ledger (a row
+  # only when the state moved), so a citation can name it and its date.
+  def test_a_sync_records_the_library_state_when_it_moves
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker")
+    assert_equal 1, @ledger[:library_states].count
+    row = @ledger[:library_states].first
+    assert_equal Nabu::Ops::LibraryState.compute(catalog: @db, ledger: @ledger), row[:state_id]
+    assert_equal "sync breaker", row[:trigger]
+
+    runner.sync("breaker", parse_only: true) # nothing changed
+    assert_equal 1, @ledger[:library_states].count, "an unchanged state records nothing"
+
+    BreakerAdapter.urns = %w[urn:cts:test:w1 urn:cts:test:w2]
+    runner.sync("breaker", parse_only: true)
+    assert_equal 2, @ledger[:library_states].count, "an added document moves the state"
   end
 
   # --- errors -------------------------------------------------------------

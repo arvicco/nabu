@@ -1,0 +1,11 @@
+sources:
+  pathyris-topography:
+    # lect: machine-postured — the egy-Egyd and grc rows in config/lect_overrides.yml.
+    # kind: machine-postured by its config/kind_map.yml block.
+    dating: {posture: dated, note: "upstream's typed date_from/date_to on all 82 documents →
+        the signed-year envelope (:structured lane); the Date label (\"BC 120 Oct 2\",
+        alternatives \"BC 155 Dec 19? BC 144 Dec 16?\") rides raw"}
+    places: {posture: linked, note: "Pathyris (Trismegistos Geo 1628) on every document — the
+        dataset's own scope, the town inside its peristasis; each record's quarter rides
+        'location' and the TM place ids it cites ride 'tm_places' verbatim"}
+    script: {posture: qualified}

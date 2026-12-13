@@ -24,10 +24,13 @@ module Nabu
     #    schedule (found by its `cadence: :per_phase` declaration in
     #    lib/nabu/adapters — the declarations are the roster, never a
     #    remembered list) must have a sync run in the ledger NEWER than
-    #    the previous phase's merge date (the second-newest "merged
-    #    YYYY-MM-DD" in the phase register): a source quiet across a whole
-    #    phase cycle owes slices and flags. A source whose Schedule is
-    #    declared suspended owes nothing (given +suspensions+).
+    #    the previous phase's merge date (the second-newest phase row's
+    #    merge stamp in the phase register): a source quiet across a whole
+    #    phase cycle owes slices and flags. A crawl ledgers a run only when
+    #    it loads, so its own activity counts too (given +crawl_activity+:
+    #    running now, a crawl card, a logged event or slice). A source
+    #    whose Schedule is declared suspended owes nothing (given
+    #    +suspensions+).
     #
     # 3. ROSTER SUSPENSION — given +suspensions+ ({slug => reason or nil},
     #    the code's Schedule declarations: Ops::RailPlan.suspensions), the
@@ -39,7 +42,9 @@ module Nabu
     #    roster section or no suspensions map skips the probe.
     class AcquisitionCheck
       PLAN = /\Ap(\d+)-plan\.md\z/
-      MERGED = /merged (\d{4}-\d{2}-\d{2})/
+      MERGED = /\bmerged\b[^\d\n]{0,40}?(\d{4}-\d{2}-\d{2})/i
+      PHASE_ROW = /^## P\d+\b/
+      TIME_LINE = "**Time"
       PER_PHASE = /cadence:\s*:per_phase/
       JUSTIFIED = { odd: /carries no acquisition/i, even: /carries no outreach/i }.freeze
       SEGMENT = { odd: /acquisition segment/i, even: /outreach segment/i }.freeze
@@ -51,11 +56,39 @@ module Nabu
         def clean? = findings.empty?
       end
 
-      def initialize(boards_dir:, adapters_dir:, ledger_path:, suspensions: nil)
+      # +crawl_activity+: slug → the Date the source's paced crawl last
+      # did anything, nil when never (AcquisitionCheck.crawl_activity). A
+      # crawl writes the run ledger only when it loads, so a crawl that has
+      # fetched for days without a load is seen through this alone; nil =
+      # the ledger only.
+      def initialize(boards_dir:, adapters_dir:, ledger_path:, suspensions: nil, crawl_activity: nil)
         @boards_dir = boards_dir
         @adapters_dir = adapters_dir
         @ledger_path = ledger_path
         @suspensions = suspensions
+        @crawl_activity = crawl_activity
+      end
+
+      # The crawl-activity reader over what the run roster and the run
+      # cards already hold (both read from state files, no scan): a crawl
+      # running now (its roster row, or a live crawl card) is active
+      # +today+, and so is a complete one (every cone exhausted — it owes
+      # nothing); otherwise the newest of its roster row's last event (the
+      # log's last stamped line or the last ledgered slice) and its crawl
+      # cards' start, heartbeat and finish. +rows+: objects answering slug,
+      # state and last_event_at (RunRoster::Row); +cards+: RunCards::Card.
+      def self.crawl_activity(rows:, cards:, today: Date.today)
+        crawls = cards.select { |card| card.kind == "crawl" }
+        lambda do |slug|
+          row = rows.find { |each| each.slug == slug }
+          mine = crawls.select { |card| card.scope == slug }
+          next today if row&.state == "running" || mine.any?(&:live?)
+          # A complete crawl has nothing left to fetch: no slice can be owed.
+          next today if row&.state == "complete"
+
+          times = [row&.last_event_at, *mine.flat_map { |card| [card.started_at, card.heartbeat_at, card.finished_at] }]
+          times.compact.max&.utc&.to_date
+        end
       end
 
       def run
@@ -87,16 +120,25 @@ module Nabu
         plans.max_by { |(_, number)| number }
       end
 
-      # The previous phase's merge date: the SECOND-newest merged stamp in
-      # the register (the newest may be the phase just closed). Fewer than
-      # two dated rows: too young a register to judge, skip.
+      # The previous phase's merge date: the SECOND-newest phase row's merge
+      # (the newest may be the phase just closed). ONE date per phase row —
+      # the first merge stamp on its Time line, whatever its case or what
+      # stands between the word and the date ("MERGED by the owner
+      # 2026-12-10", "MERGED 2026-12-11T13:59:30Z") — so a sister merge on
+      # the same line, or a merge named in a row's body, never counts as a
+      # phase of its own. A row whose pull request is still open has none.
+      # Fewer than two dated rows: too young a register to judge, skip.
       def previous_merge_date
         path = File.join(@boards_dir, "phase-register.md")
         return nil unless File.file?(path)
 
-        dates = File.read(path, encoding: Encoding::UTF_8).scan(MERGED).flatten
-                    .map { |d| Date.parse(d) }.sort.reverse
-        dates[1]
+        rows = File.read(path, encoding: Encoding::UTF_8).split(PHASE_ROW).drop(1)
+        dates = rows.filter_map do |row|
+          time_line = row.lines.find { |line| line.start_with?(TIME_LINE) }
+          stamp = time_line&.match(MERGED)
+          Date.parse(stamp[1]) if stamp
+        end
+        dates.sort.reverse[1]
       end
 
       def rail_slugs
@@ -156,7 +198,7 @@ module Nabu
 
           rail_slugs.filter_map do |slug|
             last = db[:runs].where(source_slug: slug).max(:started_at)
-            last_day = last && Date.parse(last.to_s)
+            last_day = [last && Date.parse(last.to_s), @crawl_activity&.call(slug)].compact.max
             next if last_day && last_day >= cutoff
 
             seen = last_day ? "last ran #{last_day}" : "has never run"

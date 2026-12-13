@@ -227,3 +227,20 @@ ud:
   # +7 docs (CorAG ships three splits) / +3,197 passages
   # (202 + 1,995 + 553 + 217 + 230). The fetch-breaker minimum tripping
   # count moves 10 → 11 (0.2 × 51 = 10.2).
+  # 2026-12-13: TREEBANKS grew to FIFTY-TWO — latin-circse
+  # (UD_Latin-CIRCSE, CIRCSE Milan): Seneca's Hercules furens, Agamemnon,
+  # Oedipus and Phoenissae and Tacitus' Germania — LASLA's tokens, lemmas
+  # and morphology (README: "received … from the Opera Latina corpus built
+  # by the LASLA laboratory") with trees made by hand at CIRCSE; gold.
+  # LICENSE.txt verbatim "The treebank is licensed under the Creative
+  # Commons License Attribution-ShareAlike 4.0 International" + README
+  # metadata "License: CC BY-SA 4.0" → attribution. Master = the r2.19 tag
+  # + eval.log only. The sentences are lasla's too: 1,962 of 1,972 have an
+  # identical copy in LASLA's file of the same work, declared one text
+  # through config/same_sentence.yml (lasla_works) so the gold totals count
+  # them once. Dated by the authors' lives (UdSentenceDates, class
+  # composition). EXPECT (dry parse of the three r2.19 files through the
+  # adapter, 2026-12-13): +1 repo clone / +3 docs (train 918, dev 161,
+  # test 893) / +1,972 passages / 29,055 words, every one lemma-bearing —
+  # exactly stats.xml's 1,972 sentences / 29,055 words. The fetch-breaker
+  # minimum tripping count stays 11 (0.2 × 52 = 10.4).

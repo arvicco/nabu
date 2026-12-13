@@ -74,9 +74,11 @@ module Nabu
     # in raw; "Not later than" the far bound only; "Middle of 8th cent."
     # raw only) and a verbatim "place" ("At—" dropped, "AT—?" none). Census
     # 2026-12-13 over the live file: 109 inscriptions, 108 dated within
-    # 675–996, 1 raw only; 54 placed. Passage grain: the document-grain
-    # timeline does not project them yet (the openmgh charter lane is the
-    # mold for one). The head still rides whole. The other eight works carry no date
+    # 675–996, 1 raw only; 54 placed. The timeline projects them at
+    # passage grain (Store::TimelineBuilder::PassageDates, axis source
+    # "kannada-texts-inscriptions": 108 rows on the 2026-12-13 sync), beside
+    # the document's 701–1000 envelope. The head still rides whole. The
+    # other eight works carry no date
     # anywhere in the asset: undated, never guessed. Seven files (Harihara
     # ×2, Honnamma, Kanakadāsa ×2, Rāghavāṅka, Ratnākaravarṇi) carry their
     # sourceDesc only inside an XML

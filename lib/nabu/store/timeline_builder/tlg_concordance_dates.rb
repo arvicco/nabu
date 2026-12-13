@@ -25,7 +25,10 @@ module Nabu
       #
       # Precedence: glaux first (bounded ranges; lettered work parts —
       # 0007-051a/-051b — envelope onto the shared work), else diorisis
-      # (its single signed year). Only ORIGINAL-language editions (grc*)
+      # (its single signed year), else cllg-freed (the TLG canon's own
+      # century dating of the work, parsed at load into the metadata
+      # "date" envelope — "c. 8 B.C." → -800..-701; its CTS urn carries
+      # the same tlgNNNN.tlgNNN key). Only ORIGINAL-language editions (grc*)
       # row; translations date nothing here (the MetadataDates
       # translation-sibling stance). Census 2026-10-18: 758 of 769
       # perseus-greek grc editions and 479 of 1,088 first1k-greek join.
@@ -34,10 +37,11 @@ module Nabu
         AXIS_SOURCE = "tlg-concordance"
         TARGETS = %w[perseus-greek first1k-greek].freeze
         # In precedence order.
-        WITNESSES = %w[glaux diorisis].freeze
+        WITNESSES = %w[glaux diorisis cllg-freed].freeze
 
         GLAUX_URN = /\Aurn:nabu:glaux:(\d{4})-(\d{3})[a-z]?\z/
         DIORISIS_URN = /\Aurn:nabu:diorisis:(\d{4}):(\d{3})\z/
+        CLLG_URN = /\Aurn:cts:greekLit:tlg(\d{4})\.tlg(\d{3})\.cllg-/
         TARGET_URN = /\Aurn:cts:greekLit:(tlg\d{4})\.(tlg\d{3})\./
         ORIGINAL_LANGUAGE = "grc"
         BATCH = 2_000
@@ -69,8 +73,14 @@ module Nabu
             bounds = [MetadataDates.signed_year(meta["start_date"]), MetadataDates.signed_year(meta["end_date"])]
             bounds.compact.empty? ? nil : bounds
           end
-          diorisis.transform_values { |bounds| { bounds: bounds, witness: "diorisis" } }
-                  .merge(glaux.transform_values { |bounds| { bounds: bounds, witness: "glaux" } })
+          cllg = witness_rows(catalog, "cllg-freed", CLLG_URN) do |meta|
+            date = meta["date"]
+            bounds = date.is_a?(Hash) ? [date["not_before"], date["not_after"]] : []
+            bounds.compact.empty? ? nil : bounds
+          end
+          { "cllg-freed" => cllg, "diorisis" => diorisis, "glaux" => glaux }.reduce({}) do |table, (witness, rows)|
+            table.merge(rows.transform_values { |bounds| { bounds: bounds, witness: witness } })
+          end
         end
 
         # {key => envelope} for one witness source: every live document

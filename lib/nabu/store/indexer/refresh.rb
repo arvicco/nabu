@@ -176,8 +176,9 @@ module Nabu
           mark_slice_pending!(fulltext, slug, shape: "atomic") unless healing
           raise ShadowHeld.new(slug: slug, decision: cjk_plan, rows: cjk_plan.rows)
         end
-        trigram_ids = use_delta ? delta.changed_ids : slice_ids
-        trigram_shadow = trigram_ids.size > row_budget && trigram_touched?(fulltext, slug, Array(fuzzy_slugs))
+        trigram_rows = trigram_write_rows(catalog, fulltext, slug, Array(fuzzy_slugs),
+                                          use_delta ? delta.changed_ids : slice_ids, delta_grain: use_delta)
+        trigram_shadow = trigram_rows > row_budget && trigram_touched?(fulltext, slug, Array(fuzzy_slugs))
         # The shadow writes passages_fts nowhere in place — its deferral
         # recipe has nothing to govern (the cjk lane, when present, keeps it).
         governed -= [TABLE] if shadow
@@ -397,7 +398,7 @@ module Nabu
         consolidate_deferred_merges!(fulltext, governed, slug: slug, ledger: ledger, progress: progress)
         if trigram_shadow
           timed_sync_stage(ledger, slug, "trigram_shadow",
-                           "trigram lane: shadow build (#{trigram_ids.size} rows over the #{row_budget}-row " \
+                           "trigram lane: shadow build (#{trigram_rows} rows over the #{row_budget}-row " \
                            "in-place budget — the lane file rebuilt whole)", progress,
                            eta: trigram_shadow_eta(ledger, fulltext, slug)) do
             rebuild_trigram!(catalog: catalog, fulltext: fulltext, fuzzy_slugs: Array(fuzzy_slugs))

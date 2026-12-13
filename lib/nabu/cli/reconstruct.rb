@@ -766,11 +766,37 @@ module Nabu
         transfer = Nabu::Ops::Reconstruction::Transfer.new(result: result, root: self.class.library_root, dest: dest,
                                                            manifest: builder, out: $stdout, crawl_state: crawl_state,
                                                            pause: crawl_pause(config, registry), progress: progress)
-        progress.watch { transfer.run! }
+        # A whole export is the second backup copy (Backup::ExportRecord):
+        # recorded in the backup ledger and checked against the live tree.
+        record = export_record(config, result, dest, progress)
+        started = Time.now
+        verdict = progress.watch do
+          transfer.run!
+          record&.close!(copy_started: started)
+        end
         say "reconstruct backupset: wrote #{transfer.manifest_path}"
+        say verdict.line if verdict
         say export_next_step(result, dest)
+        return unless verdict && !verdict.verified?
+
+        raise Thor::Error, "reconstruct backupset --export: the copy differs from the live tree"
+      rescue Nabu::Error, SystemCallError => e
+        record&.fail!(e)
+        raise
       ensure
         catalog&.disconnect
+        @record_ledger&.disconnect
+      end
+
+      # The second-copy record of a whole export (nil for a scoped one).
+      def export_record(config, result, dest, progress)
+        return nil unless result.whole && result.scope.nil?
+
+        @record_ledger = Nabu::Store::Ledger.open!(config.history_path)
+        record = Nabu::Backup::ExportRecord.new(ledger: @record_ledger, result: result,
+                                                root: self.class.library_root, dest: dest, progress: progress)
+        record.open!
+        record
       end
 
       # The record `check` reads. A record that is not there is the usual

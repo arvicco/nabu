@@ -10,11 +10,15 @@ sources:
   acd:
     kind: {posture: unclassified, note: "a dictionary shelf — the Austronesian Comparative
         Dictionary (comparative/etymological) by its own title; kind folds documents only"}
-    lect: {posture: identity, note: "map — the nabu-lects Austronesian anchor; the PAn/PMP
-        set heads ride map:pro / poz:pro (the 2026-11-13 sitting, PR #48) and the other
-        reconstructed varieties their codemap aliases (pqe-pro, poz-oce-pro, poz-mic-pro,
-        poz-pol-pro); reflexes carry their varieties' ISO codes bare; the subgroup protos
-        (PWMP, PCEMP, PPh …) stay display-only per the registry's recorded depth ruling"}
+    lect: {posture: identity, note: "map — the nabu-lects Austronesian anchor; every set,
+        whatever its head's level, files under the shelf language map: the head's
+        reconstruction (PAn, PMP, …) rides the body's reconstruction line, and no seam yet
+        maps a head to its proto stage (map:pro / poz:pro exist in the registry, minted
+        2026-11-13; the same seam as kaufman-pmed's Proto-Mayan heads on myn). Member
+        reflexes of PEMP/POc/PMc/PPn ride their codemap aliases (pqe-pro, poz-oce-pro,
+        poz-mic-pro, poz-pol-pro); the other reflexes carry their varieties' ISO codes bare;
+        the subgroup protos (PWMP, PCEMP, PPh …) stay display-only per the registry's
+        recorded depth ruling"}
     dating: {posture: undatable, note: "a reference dataset — the release carries no dates"}
     places: {posture: unplaced, note: "variety coordinates are doculect reference points, not
         findspots — no place claim at dictionary grain"}

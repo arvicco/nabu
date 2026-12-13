@@ -78,7 +78,8 @@ of that scope). Detail: [ops.md](ops.md) §9b; design: the
 
 1. Clone the repo, `bundle install`.
 2. Copy `canonical/`, `config/`, and `local/` from the old box (or
-   from a `nabu backup` copy — [ops.md](ops.md) §9) — and `.docs/` if
+   from a `nabu backup` generation, `/Volumes/NabuBackup/nabu/generations/<stamp>/`
+   — [ops.md](ops.md) §9) — and `.docs/` if
    you keep the steering record, which the backup carries by default.
 3. `bin/nabu rebuild` — one command re-derives the catalog, the
    fulltext index, and every derived lane (timeline, facets, place

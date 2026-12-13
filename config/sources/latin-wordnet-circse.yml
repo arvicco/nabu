@@ -1,0 +1,27 @@
+latin-wordnet-circse:
+  adapter: Nabu::Adapters::LatinWordnetCircse
+  adopted: "2026-12-13"
+  axes: [classical]
+  wired: true    # first sync verified 2026-12-13. until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 15,295 entries (14,913 on a LiLa
+                 # lemma, 382 on a LiLa hypolemma), 63,824 senses over 68,394
+                 # synsets (dry parse 2026-12-13 of lwn31.ttl at release
+                 # v2.0, commit 4e91d7ffe8, 47,819,551 bytes, about 10 s).
+                 # Upstream's own
+                 # count: 15,295 ontolex:LexicalEntry and 63,824
+                 # ontolex:LexicalSense nodes in the file — accepted 15,295,
+                 # skipped 0. Every entry names its LiLa lemma: 15,295 of
+                 # 15,295 resolve to an id in the held lemma bank
+                 # (canonical/lila, the 2026-10-19 dump), labels agreeing.
+  # The manually revised Latin WordNet of the LiLa project (CIRCSE,
+  # Università Cattolica del Sacro Cuore, Milan): Minozzi's Latin WordNet
+  # checked lemma by lemma against the OLD, Lewis & Short and Georges and
+  # re-mapped to Princeton WordNet 3.1 synsets — a word-sense shelf joined
+  # to the held LiLa lemma bank by lemma identifier. Licence, README
+  # "## Copyright" read 2026-12-13: "This resource is licensed under a
+  # Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+  # License." The Turtle file's Lexicon node names CC BY-SA 4.0
+  # (wikidata Q18199165); the stricter README grant is taken → nc.
+  # Sparse git fetch of the one file + README, pinned to the v2.0 release
+  # tag (the counted commit; the revision is ongoing).
+  sync_policy: manual

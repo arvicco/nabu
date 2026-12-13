@@ -55,7 +55,7 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 | `sr-wikisource` | texts | attribution | wired · manual | 4,607 docs / 581,423 passages |
 | `torot` | treebank | nc | wired · manual | 53 docs / 45,175 passages |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
-| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
+| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `uk-wikisource` | texts | attribution | wired · manual | 7 docs / 541 passages |
 | `vuk-danicic` | texts | open | wired · manual | 66 docs / 31,102 passages |
 | `wiktionary-cu` | dictionary | attribution | wired · manual | 4,615 entries |

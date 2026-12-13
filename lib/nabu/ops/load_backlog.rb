@@ -31,7 +31,9 @@ module Nabu
     #
     # The baseline is the newest mark at or before the last load's start.
     # When there is none (the load predates every mark this box kept) the
-    # measure is an UPPER BOUND — everything held — and says so: it errs
+    # measure is an UPPER BOUND — everything held, less the documents the
+    # catalog holds for the source when the caller read that count — and
+    # says so: it errs
     # toward one load too many (a load re-reads idempotently), never toward
     # fetched text left unloaded. A source never loaded owes all it holds.
     #
@@ -43,7 +45,7 @@ module Nabu
       Mark = Data.define(:at, :held)
 
       # +exact+ false: no mark precedes the last load — +unloaded+ is an
-      # upper bound (baseline 0).
+      # upper bound (baseline 0, or the catalog's document count).
       Measure = Data.define(:held, :baseline, :unloaded, :exact, :last_load_at) do
         def positive? = unloaded.positive?
 
@@ -61,7 +63,8 @@ module Nabu
           return "#{render} (never loaded)" if since.nil?
           return "#{render} since the last load (begun #{since})" if exact
 
-          "#{render} (an upper bound: no held count is recorded from before the last load, begun #{since})"
+          bounded = "; held less the #{baseline} document(s) loaded" if baseline.positive?
+          "#{render} (an upper bound: no held count is recorded from before the last load, begun #{since}#{bounded})"
         end
       end
 
@@ -109,14 +112,21 @@ module Nabu
       end
 
       # The backlog, nil when +held+ is unknown. +last_load_at+ nil = the
-      # source was never loaded.
-      def self.measure(marks:, held:, last_load_at:)
+      # source was never loaded. +loaded+: the catalog's live document
+      # count for the source (nil = not read) — used ONLY when no mark
+      # precedes the last load, as the baseline of the upper bound: a
+      # source loaded before this box kept held counts (every source last
+      # loaded before the measure shipped) would otherwise read everything
+      # it holds as unloaded. Still marked inexact; a source whose payload
+      # yields several documents can read low through it, so a mark, when
+      # there is one, always wins.
+      def self.measure(marks:, held:, last_load_at:, loaded: nil)
         return nil if held.nil?
         return Measure.new(held: held, baseline: 0, unloaded: held, exact: true, last_load_at: nil) if
           last_load_at.nil?
 
         base = marks.each_with_index.select { |each, _| each.at <= last_load_at }.max_by { |each, i| [each.at, i] }
-        baseline = base ? base.first.held : 0
+        baseline = base ? base.first.held : loaded.to_i
         Measure.new(held: held, baseline: baseline, unloaded: [held - baseline, 0].max, exact: !base.nil?,
                     last_load_at: last_load_at)
       end

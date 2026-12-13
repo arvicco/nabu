@@ -491,6 +491,19 @@ class CLITest < Minitest::Test
     end
   end
 
+  # --dictionary keeps one shelf: the Proto-Slavic entry answers from its
+  # own dictionary, and a shelf that does not hold the headword misses.
+  def test_define_dictionary_keeps_one_shelf
+    with_recon_shelf do |config|
+      out, _err, status = with_config(config) { run_cli(["define", "*bogъ", "--dictionary", "wiktionary-sla-pro"]) }
+      assert_nil status
+      assert_match(/urn:nabu:dict:wiktionary-sla-pro:/, out)
+      out, = with_config(config) { run_cli(["define", "*bogъ", "--dictionary", "wiktionary-ine-pro"]) }
+      refute_match(/urn:nabu:dict:wiktionary-sla-pro:/, out)
+      assert_match(/searched dictionary wiktionary-ine-pro only/, out, "the miss names the scope it searched")
+    end
+  end
+
   def test_etym_prints_the_etymon_ascent_under_each_entry
     with_recon_shelf do |config|
       out, _err, status = with_config(config) { run_cli(%w[etym *suka]) }
@@ -3553,11 +3566,38 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(["backup", "--to", target, "--allow-unmounted"]) }
 
       assert_nil status, "a clean backup exits 0"
-      assert_match(/Backup → #{Regexp.escape(target)}/, out)
-      assert_match(/canonical\s+ok/, out)
-      assert_match(/OK\b/, out)
-      assert File.exist?(File.join(target, "canonical", "corpus", "one.txt"))
-      assert File.exist?(File.join(target, "config", "sources.yml"))
+      assert_match(/Backup → #{Regexp.escape(target)}  generation \d{8}T\d{6}Z/, out)
+      assert_match(/canonical\s+ok .*✓ verified/, out)
+      assert_match(/instance homes carried: the history ledger/, out)
+      assert_match(/verified, OK\b/, out)
+      assert_match(/^backup: last verified \d{4}-\d{2}-\d{2} \(today\) → #{Regexp.escape(target)}/, out)
+      assert_equal 1, Dir.glob(File.join(target, "generations", "*", "canonical", "corpus", "one.txt")).size
+      assert_equal 1, Dir.glob(File.join(target, "generations", "*", "config", "sources.yml")).size
+    end
+  end
+
+  # The record a run leaves is what --status reads: the ledger rows, the
+  # generations on the target, and each copy's verdict — exit 1 while a
+  # copy is overdue (here the second copy: no whole-library export yet).
+  def test_backup_status_reads_the_record_and_fails_while_a_copy_is_overdue
+    with_backup_env do |config, target|
+      with_config(config) { run_cli(["backup", "--to", target, "--allow-unmounted"]) }
+      out, err, status = with_config(config) { run_cli(["backup", "--status", "--to", target]) }
+
+      assert_match(/backup runs \(newest first\):\n  \d{4}-\d{2}-\d{2}  volume\s+succeeded .*verified → /, out)
+      assert_match(/generations at .*generations:\n  \d{8}T\d{6}Z  verified/, out)
+      assert_match(/^backup: last verified .*\(today\)/, out)
+      assert_match(/^⚠ second copy: no verified second copy on record/, out)
+      assert_equal 1, status
+      assert_match(/second copy overdue/, err)
+    end
+  end
+
+  def test_backup_status_without_any_record_fails_loudly
+    with_backup_env do |config, target|
+      out, _err, status = with_config(config) { run_cli(["backup", "--status", "--to", target]) }
+      assert_match(/no backup on record/, out)
+      assert_equal 1, status
     end
   end
 
@@ -3567,7 +3607,8 @@ class CLITest < Minitest::Test
 
       assert_nil status
       assert_match(/dry run/i, out)
-      refute File.exist?(File.join(target, "canonical")), "dry-run writes nothing"
+      assert_match(/space: the new generation needs ≈ /, out)
+      refute File.exist?(target), "dry-run writes nothing"
     end
   end
 
@@ -3584,7 +3625,7 @@ class CLITest < Minitest::Test
 
       assert_equal 1, status
       assert_match(/volume not mounted/i, err)
-      refute File.exist?(File.join(target, "canonical"))
+      refute File.exist?(File.join(target, "generations"))
     end
   end
 
@@ -3595,6 +3636,9 @@ class CLITest < Minitest::Test
     refute_match(/skip-derived/, out,
                  "the derived convenience tier is gone (owner ruling 2026-08-16) — db/ is never backed up")
     assert_match(/NEVER backed up/i, out, "the help states the db/ exclusion plainly")
+    assert_match(%r{local/vectors\.sqlite3}, out, "the help names the vectors the copy carries")
+    assert_match(/GENERATION/, out)
+    assert_match(/--status/, out)
     assert_match(/Examples:/, out)
   end
 
@@ -5489,6 +5533,32 @@ class CLITest < Minitest::Test
     end
   end
 
+  # --count: the exact total under the filters, one line instead of a page;
+  # refused (by name) with the modes it does not total.
+  def test_search_count_totals_the_matches_under_the_filters
+    with_dated_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[search στρατηγος --count]) }
+      assert_nil status
+      assert_match(/^3 passages match \(every match counted under the filters\)$/, out)
+      refute_match(/urn:nabu:ddbdp/, out, "a count prints no page")
+
+      out, _err, status = with_config(config) { run_cli(%w[search στρατηγος --place Oxyrhynchus --count]) }
+      assert_nil status
+      assert_match(/^2 passages match/, out)
+
+      out, = with_config(config) { run_cli(%w[search στρατηγος --place Arsinoites --from 1 --to 700 --count]) }
+      assert_match(/^1 passage matches/, out)
+
+      _out, err, status = with_config(config) { run_cli(%w[search στρατηγος --count --fuzzy]) }
+      assert_equal 1, status
+      assert_match(/--count .* does not compose with --fuzzy/, err)
+
+      _out, err, status = with_config(config) { run_cli(%w[search --place Arsinoites --count]) }
+      assert_equal 1, status
+      assert_match(/--count needs a query term or --lemma/, err)
+    end
+  end
+
   # P75 C-9 (owner ruling): --within LAT,LON,KM cuts by the coordinates lane and
   # legalizes a term-less browse; a malformed spec is refused with the shape.
   def test_search_within_filters_by_radius
@@ -6710,6 +6780,29 @@ class CLITest < Minitest::Test
     end
   end
 
+  # The backup alarm rides the same surfaces: a box with a backup on
+  # record prints each copy's age, ⚠ past the threshold.
+  def test_status_and_doctor_print_the_backup_age_and_the_space_forecast
+    with_fuzzy_corpus do |config|
+      ledger = Nabu::Store::Ledger.open!(config.history_path)
+      at = Time.now - (9 * 86_400)
+      id = Nabu::Store::BackupRuns.start!(ledger, kind: "volume", target: "/Volumes/B/nabu", at: at)
+      Nabu::Store::BackupRuns.finish!(ledger, id, status: "succeeded", verified: true, at: at)
+      ledger.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[status]) }
+      assert_nil status
+      assert_match(%r{^⚠ backup: the last verified backup is 9 days old .* past the 7-day threshold; run: bin/nabu},
+                   out)
+      assert_match(/^⚠ second copy: no verified second copy on record/, out)
+
+      out, _err, status = with_config(config) { run_cli(%w[index doctor]) }
+      assert_nil status
+      assert_match(/^⚠ backup: the last verified backup is 9 days old/, out)
+      assert_match(/^disk: .* free; the largest pass, the whole-index shadow, needs ≈ /, out)
+    end
+  end
+
   def test_index_doctor_without_an_index_says_so
     with_empty_registry_env do |config|
       out, _err, status = with_config(config) { run_cli(%w[index doctor]) }
@@ -6841,6 +6934,57 @@ class CLITest < Minitest::Test
     end
   end
 
+  # A missing precision prints nothing — never an empty "()" — and a
+  # composition date beside an edition year is the one the card shows,
+  # labeled with its class.
+  def test_show_timeline_without_precision_prints_no_empty_parentheses
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:b")
+      catalog[:document_axes].where(document_id: doc[:id]).update(precision: nil, place_name: nil)
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
+      assert_nil status
+      assert_match(/date: 591–602 CE$/, out)
+      refute_match(/\(\)/, out)
+    end
+  end
+
+  def test_show_prefers_and_labels_the_composition_date_over_the_edition_year
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:b")
+      catalog[:document_axes].where(document_id: doc[:id])
+                             .update(not_before: 1881, not_after: 1881, precision: nil, place_name: nil,
+                                     date_class: "edition", axis_source: "perseus-latin")
+      catalog[:document_axes].insert(document_id: doc[:id], not_before: -70, not_after: -19,
+                                     date_class: "composition", axis_source: "phi-concordance",
+                                     date_raw: "dated by the mqdq concordance (VERG): 70 - 19 a.")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
+      assert_nil status
+      assert_match(/date: 70–19 BCE \[composition — dated by the mqdq concordance \(VERG\): 70 - 19 a\.\]$/, out)
+      refute_match(/1881/, out)
+    end
+  end
+
+  def test_show_labels_an_edition_year_that_dates_alone
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:b")
+      catalog[:document_axes].where(document_id: doc[:id])
+                             .update(not_before: 1881, not_after: 1881, precision: nil, place_name: nil,
+                                     date_class: "edition", date_raw: "1881")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
+      assert_nil status
+      assert_match(/date: 1881 CE \[edition — the print, not the text\]$/, out)
+    end
+  end
+
   def test_vocab_by_century_buckets_the_dated_corpus
     with_dated_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[vocab --by-century]) }
@@ -6882,6 +7026,25 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[search --lemma λεγω]) }
       assert_nil status
       assert_match(/:64498 \[grc\]/, out)
+    end
+  end
+
+  # --scan composes with --lemma (every attestation walked through the
+  # filters, no ceiling) and needs a filter; --count totals the lemma.
+  def test_search_lemma_composes_with_scan_and_count
+    with_treebank_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[search --lemma λέγω --source ud --scan]) }
+      assert_nil status
+      assert_match(/:64498 \[grc\]  λέγω → εἶπας/, out, "the walked page renders like any lemma page")
+
+      _out, err, status = with_config(config) { run_cli(%w[search --lemma λέγω --scan]) }
+      assert_equal 1, status
+      assert_match(/--lemma --scan is the filter-first walk — give a filter/, err)
+
+      out, _err, status = with_config(config) { run_cli(%w[search --lemma λέγω --source ud --count]) }
+      assert_nil status
+      assert_match(/^\d+ passages? attests? λέγω \(every attestation counted under the filters\)$/, out)
+      refute_match(/64498/, out, "a count prints no page")
     end
   end
 
@@ -8904,18 +9067,20 @@ class CLITest < Minitest::Test
   # -- the exhausted-inner-window honesty hint (P35-6, dev-loop §6b) ---------
   # The P34 gate repro at the CLI: with_window_corpus (private helper below)
   # fills the limit×10 inner window with rows the catalog-side filter
-  # rejects, so every search surface serves a clean-looking empty page —
-  # which must now announce itself. (P42-3: plain-search --lang left this
+  # rejects, so every search surface served a clean-looking empty page —
+  # which had to announce itself. (P42-3: plain-search --lang left this
   # filter class — it rides in the MATCH now, pinned below — so these pins
-  # starve on the still-catalog-side --license.)
+  # starve on the still-catalog-side --license.) Plain search and --lemma
+  # now complete the starved page by walking every match through the
+  # filters, so their empty page is the truth, not a maybe.
 
-  def test_search_incomplete_page_under_filters_prints_the_hint
+  def test_search_filtered_page_is_walked_before_it_says_no_matches
     with_window_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search arma --license nc --limit 1]) }
-      assert_nil status, "an incomplete page is a note, never a failure"
-      assert_match(/no matches/i, out)
-      assert_match(/page may be incomplete under these filters — raise --limit/, out,
-                   "the P34 gate lie: an empty page with matches beyond the inner window must say so")
+      assert_nil status
+      assert_match(/no matches/i, out, "no nc passage carries arma — the walk proved it")
+      assert_match(/note: filters thinned the ranked window — completed by a corpus-order walk/, out)
+      refute_match(/page may be incomplete/, out, "a whole walk leaves nothing to doubt")
 
       full, _err2, = with_config(config) { run_cli(%w[search arma --lang lat --limit 1]) }
       refute_match(/page may be incomplete/, full, "a full page carries no hint")
@@ -8986,12 +9151,13 @@ class CLITest < Minitest::Test
     end
   end
 
-  def test_lemma_search_incomplete_page_under_filters_prints_the_hint
+  def test_lemma_search_filtered_page_walks_past_the_window
     with_window_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search --lemma λέγω --license nc --limit 1]) }
       assert_nil status
-      assert_match(/no matches/i, out)
-      assert_match(/page may be incomplete under these filters — raise --limit/, out)
+      assert_match(/^urn:w:nc:1 \[grc\]  λέγω → εἶπας$/, out,
+                   "the nc attestation beyond the window is reached by the filtered walk")
+      refute_match(/page may be incomplete/, out)
     end
   end
 

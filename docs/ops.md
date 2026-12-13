@@ -143,8 +143,11 @@ What each command does and its exit contract:
   local/ (`local/vectors.sqlite3`) and ride the local/ section; a box
   still holding the old `db/vectors.sqlite3` has it moved home first (a
   rename), and while a process holds that file the backup refuses.
-  Read-only on canonical/. **Exit 1** if the target volume is
-  not mounted (the mount-point guard, §9), any rsync section fails, or the
+  Read-only on canonical/. Each run writes a hard-linked GENERATION,
+  verifies it against the live tree and records itself in the ledger;
+  `nabu backup --status` reads the record. **Exit 1** if the target volume is
+  not mounted (the mount-point guard, §9), the volume lacks room, any rsync
+  section fails, the copy does not verify, or the
   ledger still sits at the pre-P71 db/ home (run `nabu migrate-local`). Full
   detail — the external-volume workflow, the guard, restore, the drill — is §9;
   moving the library to another machine on a carried drive is §9b.
@@ -761,7 +764,7 @@ commands: §9b.)
 |---|---|---|
 | `canonical/` | the universal asset | The fetched corpus — **including every `.attic/`** |
 | `config/` | the project definition | Registries, rules, postures — what the corpus *is* |
-| `local/` | THE INSTANCE | Owner shelves (`local/shelves/`), instance config (`local/config/` — rulings, grants, profile, settings), the ledger (`local/history.sqlite3` — the **only** copy of runs/pins/baselines/revisions/probes, the grant/creep historical mirrors, and the `stage_timings` ETA history, P78-r1) |
+| `local/` | THE INSTANCE | Owner shelves (`local/shelves/` — language, library, source, notes, lemmas, places), instance config (`local/config/` — rulings, grants, approvals, profile, settings), the ledger (`local/history.sqlite3` — the **only** copy of runs/pins/baselines/revisions/probes, the grant/creep historical mirrors, the `stage_timings` ETA history, P78-r1, and the backup record itself), the semantic vectors (`local/vectors.sqlite3`), the mined link layers (`local/mined-links.sqlite3`), the silver lemma cache, the reuse postings, run cards, standing proofs, crawl state. Every run names each of these homes with its size (`Backup::InstanceHomes`) |
 | `.docs/` | the steering record | Owner working material with no other copy (owner ruling 2026-08-11) — non-contract, backed up by default |
 
 **Nothing under `db/` is ever backed up** (owner ruling 2026-08-16, closing the
@@ -784,10 +787,69 @@ backup is a lie.
 **WAL sidecars (P17-7).** The ledger runs `journal_mode=WAL` (architecture §5),
 so while a connection is open a `history.sqlite3-wal` beside it holds recently
 committed transactions the main file does not yet contain (plus a `-shm`
-index). The `local/` **directory copy** carries live sidecars for free, and its
-`--delete` prunes a sidecar at the target whose source counterpart has been
-checkpointed away (restoring an outdated `-wal` next to a newer main file would
-replay old frames over newer data).
+index). The `local/` **directory copy** carries live sidecars for free, and
+each generation is written fresh, so a sidecar the source has checkpointed away
+is absent from the new generation (restoring an outdated `-wal` next to a newer
+main file would replay old frames over newer data).
+
+### Generations, verification and the record
+
+One command does the whole run, every step inside it:
+
+1. **guards** — a target, a mounted volume (below), a target outside the
+   library, the ledger and vectors at their `local/` homes;
+2. **measure** — each folder's files and bytes, and what is NEW since the
+   last generation (files not already there at the same size and mtime);
+   the **space preflight** refuses when the volume lacks room for the new
+   bytes ×1.1;
+3. **copy** — into `TARGET/generations/<UTC stamp>/` with
+   `rsync --link-dest` at the previous generation, so every unchanged file
+   is a hard link and a generation costs only what changed. A target still
+   holding the old single-copy layout (`TARGET/canonical`, …) is the first
+   generation's link base — no second full copy — and is left in place;
+4. **verify** — every file present when the copy began is checked in the
+   generation (size and modification time; a symlink by its target); files
+   written during the copy are counted, never failed;
+5. **retention** — only after a verified run: the newest 7 verified
+   generations stay, older ones (and unfinished ones older than the newest
+   verified) are removed — only stamp-named directories under
+   `TARGET/generations/`, nothing else on the volume;
+6. **record** — a `backup_runs` row in the ledger: when, the target, the
+   generation, the sections and instance homes with sizes, verified or
+   not. A refused run (unmounted volume, no room) is recorded too, with its
+   reason.
+
+Measure, copy and verify each show one live progress line (rewritten in place
+on a terminal, every 30 s in a log).
+
+**The alarm.** Two copies are watched: the backup (this command — loud past
+**7 days** since its last VERIFIED run) and the **second copy**, the
+whole-library export for the other box (`nabu reconstruct backupset --whole
+--export /Volumes/<drive>/nabu`, §9b — loud past **30 days**; the export now
+checks its copy against the live tree and records itself as a `transfer` run).
+A newer failed run never resets a copy's clock. The lines appear in
+`nabu status`, `nabu index doctor`, `nabu health` (ANOMALY, exit 1) and
+`rake boards:check` (STALE, exit 1), on a box with a backup target or any run
+on record:
+
+```
+backup: last verified 2026-12-13 (today) → /Volumes/NabuBackup/nabu, generation 20261213T023000Z
+⚠ second copy: no verified second copy on record (a whole-library export for the second box); run: bin/nabu reconstruct backupset --whole --export /Volumes/<drive>/nabu
+```
+
+`nabu backup --status` prints the ledger's latest runs, the generations on the
+target (verified / NOT verified / unfinished, with sizes) and the same lines,
+and exits 1 while a copy is overdue.
+
+**The space forecast.** Beside the backup lines, `nabu health` and
+`nabu index doctor` hold free disk against the largest whole-library pass —
+the whole-index shadow (priced at the fulltext file's size, the stage
+ledger's last `fts_shadow` time beside it) and a full rebuild (its 1.25×
+headroom beyond what its drop frees). Below it, health reports an ANOMALY.
+The same check runs as a preflight on every whole-index shadow: `index
+refresh` refuses before writing, and an allowed sync holds the index step at
+its decision (the held line names `bin/nabu index refresh SLUG`). The full
+rebuild's own preflight (§9a) already blocks on a disk shortfall.
 
 ### The target: a mounted external volume
 
@@ -850,21 +912,25 @@ drill uses it; a same-disk scratch copy might too). Never pass it to the nightly
 job — a failed nightly backup because the disk is detached is a *feature*: it
 shows up red in the log instead of quietly corrupting your only copy.
 
-`rsync -a --delete` is scoped to each section's **subdirectory** of the target
-(`…/nabu/canonical`, `…/nabu/config`, `…/nabu/local`, `…/nabu/.docs`), never to the volume root —
-so a file sitting beside the target is never swept, and even with the guard
-bypassed the blast radius is contained.
+`rsync -a --delete` is scoped to each section's **directory in the new
+generation** (`…/nabu/generations/<stamp>/canonical`, `…/config`, `…/local`,
+`…/.docs`), never to the volume root — so a file sitting beside the target is
+never swept, and even with the guard bypassed the blast radius is contained.
 
 ### Usage
 
 ```sh
 nabu backup                       # to the configured volume (guarded)
 nabu backup --to /Volumes/X/nabu  # explicit target
-nabu backup --dry-run             # print the rsync plan, change nothing
+nabu backup --dry-run             # measure and price the run, change nothing
+nabu backup --status              # the record, the generations, each copy's age
 ```
 
-Each run prints one line per section (files, size, duration) and a summary; any
-section's failure makes the whole run exit 1 with an honest per-section report.
+Each run prints one line per section (files, size, new bytes, duration, ✓
+verified), the instance homes it carried with their sizes, and a summary; any
+section's failure or a copy that does not verify makes the whole run exit 1
+with an honest per-section report (the generation is kept, marked NOT
+verified, and never counted).
 
 ### Restore procedure (fresh machine, step by step)
 
@@ -878,12 +944,17 @@ The promise is a machine with *nothing* but a clone and the backup disk:
    ```
 2. **Attach the backup volume** (`hdiutil attach …` for the sparsebundle, or
    just plug in the real disk).
-3. **rsync the data back** from the backup into the checkout:
+3. **rsync the data back** from the newest verified generation into the
+   checkout (`bin/nabu backup --status --to /Volumes/NabuBackup/nabu` lists
+   the generations — it reads them from the volume, so it works on a box with
+   no ledger yet; an older generation restores a file deleted before the
+   latest run):
    ```sh
-   rsync -a /Volumes/NabuBackup/nabu/canonical/  ./canonical/
-   rsync -a /Volumes/NabuBackup/nabu/config/     ./config/
-   rsync -a /Volumes/NabuBackup/nabu/local/      ./local/
-   rsync -a /Volumes/NabuBackup/nabu/.docs/      ./.docs/    # if you keep working notes
+   G=/Volumes/NabuBackup/nabu/generations/20261213T023000Z   # the generation to restore
+   rsync -a "$G/canonical/"  ./canonical/
+   rsync -a "$G/config/"     ./config/
+   rsync -a "$G/local/"      ./local/
+   rsync -a "$G/.docs/"      ./.docs/    # if you keep working notes
    ```
    (Restoring *into a different root*? Point nabu at it without editing code:
    `export NABU_ROOT=/restored NABU_CONFIG=/restored/config/nabu.yml` and run
@@ -1514,8 +1585,13 @@ automatically; no per-release action.
    2026-11-07: the demo image's number IS the release number; the
    step-7 tag surfaces then follow via the pinned-tag guard, `rake
    demo:publish` refuses a drifted server.json, and the release
-   workflow fails a release whose server.json was not bumped).
-   Commit all three on the phase branch, so the bumps ride the gate PR
+   workflow fails a release whose server.json was not bumped); **bump
+   `mcpb/manifest.json` with it** (its `version` AND the image tag in
+   both `args` lists — the demo bundle the release workflow packs and
+   attaches; `test/ops/demo_bundle_test.rb` fails until it matches
+   `Nabu::VERSION`, and the workflow's bundle job fails a release it
+   does not match).
+   Commit all four on the phase branch, so the bumps ride the gate PR
    the owner merges (the loop never pushes to `main`).
 3. **Tag** — only after the owner has merged the PR carrying the bumps:
    the tag is minted by the GitHub release itself, pointed at the merge

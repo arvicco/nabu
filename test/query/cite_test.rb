@@ -1,0 +1,160 @@
+# frozen_string_literal: true
+
+require "test_helper"
+require "json"
+require "nabu/query/cite"
+
+module Nabu
+  module Query
+    # `nabu cite`: one passage or document as a citation — the source's own
+    # credit and licence, the upstream pin and its retrieval date, the Nabu
+    # version and the library state — in text, BibTeX and CSL-JSON. Dates
+    # only, never a time of day.
+    class CiteTest < Minitest::Test
+      include StoreTestDB
+
+      DOC = "urn:nabu:demo:iliad"
+      PASSAGE = "urn:nabu:demo:iliad:1"
+
+      def setup
+        @catalog = store_test_db
+        @ledger = ledger_test_db
+        source = @catalog[:sources].insert(
+          slug: "demo", name: "Demo Corpus", adapter_class: "TestAdapter", license_class: "attribution",
+          license: "CC BY 4.0", upstream_url: "https://example.invalid/demo",
+          credit: "Demo Project & Friends", last_ingest_identity: "git:abc"
+        )
+        doc = @catalog[:documents].insert(source_id: source, urn: DOC, title: "Iliad", language: "grc",
+                                          content_sha256: "d0c5ha", revision: 2, withdrawn: false)
+        @catalog[:passages].insert(document_id: doc, urn: PASSAGE, sequence: 0, language: "grc",
+                                   text: "μῆνιν ἄειδε θεὰ", text_normalized: "μηνιν αειδε θεα",
+                                   content_sha_raw: "5a55a6e", revision: 3, withdrawn: false, annotations_json: "{}")
+        @ledger[:pins].insert(source_slug: "demo", repo_url: "https://example.invalid/demo",
+                              last_sync_sha: "0123456789abcdef0123", fetched_at: "2026-12-01T23:30:00Z")
+        Ops::LibraryState.record!(catalog: @catalog, ledger: @ledger, trigger: "rebuild",
+                                  at: Time.utc(2026, 12, 2, 8))
+      end
+
+      def cite(urn) = Cite.new(catalog: @catalog, ledger: @ledger).run(urn)
+
+      def test_a_passage_citation_carries_every_fact
+        citation = cite(PASSAGE)
+        assert_equal :passage, citation.grain
+        assert_equal "Iliad", citation.title
+        assert_equal DOC, citation.document_urn
+        assert_equal "5a55a6e", citation.content_sha256
+        assert_equal 3, citation.revision
+        assert_equal "Demo Corpus", citation.source_name
+        assert_equal "CC BY 4.0", citation.license
+        assert_equal "attribution", citation.license_class
+        assert_equal "Demo Project & Friends", citation.credit
+        assert_equal ["0123456789abcdef0123"], citation.pins.map(&:sha)
+        assert_equal Date.new(2026, 12, 1), citation.retrieved
+        assert_equal :fetched, citation.pins.first.basis
+        assert_equal Nabu::VERSION, citation.nabu_version
+        assert_equal Ops::LibraryState.compute(catalog: @catalog, ledger: @ledger), citation.state.id
+        assert_equal Date.new(2026, 12, 2), citation.state.since
+      end
+
+      def test_a_document_citation_uses_the_document_hash
+        citation = cite(DOC)
+        assert_equal :document, citation.grain
+        assert_equal "d0c5ha", citation.content_sha256
+        assert_equal 2, citation.revision
+      end
+
+      def test_a_document_licence_override_wins
+        @catalog[:documents].where(urn: DOC).update(license_override: "nc")
+        assert_equal "nc", cite(PASSAGE).license_class
+      end
+
+      def test_unknown_urn_is_nil
+        assert_nil cite("urn:nabu:demo:nothing")
+      end
+
+      def test_a_pin_without_a_retrieval_date_falls_back_to_the_last_sync
+        @ledger[:pins].update(fetched_at: nil)
+        @ledger[:runs].insert(source_slug: "demo", kind: "sync", started_at: Time.new(2026, 11, 20, 10),
+                              finished_at: Time.new(2026, 11, 20, 11), status: "succeeded")
+        citation = cite(PASSAGE)
+        assert_equal :synced, citation.pins.first.basis
+        assert_equal Date.new(2026, 11, 20), citation.retrieved
+        assert_match(/last synced 2026-11-20 \(retrieval date not recorded\)/, CiteFormat.text(citation))
+      end
+
+      def test_text_format
+        text = CiteFormat.text(cite(PASSAGE))
+        expected = <<~TEXT
+          Iliad. #{PASSAGE} (passage, revision 3).
+          Demo Corpus (demo), https://example.invalid/demo — upstream pin 0123456789ab, retrieved 2026-12-01.
+          Credit: Demo Project & Friends
+          Licence: CC BY 4.0 [attribution]
+          Content sha256: 5a55a6e
+          Cited from Nabu #{Nabu::VERSION}, library state #{cite(PASSAGE).state.id} (2026-12-02).
+        TEXT
+        assert_equal expected, text
+      end
+
+      def test_bibtex_format_escapes_and_dates
+        bib = CiteFormat.bibtex(cite(PASSAGE))
+        assert_match(/\A@misc\{nabu:demo:iliad:1,\n/, bib)
+        assert_includes bib, "  title = {Iliad, #{PASSAGE}},"
+        assert_includes bib, "  publisher = {Demo Corpus},"
+        assert_includes bib, "  howpublished = {\\url{https://example.invalid/demo}},"
+        assert_includes bib, "  version = {0123456789abcdef0123},"
+        assert_includes bib, "  urldate = {2026-12-01},"
+        assert_includes bib, "  year = {2026},"
+        assert_includes bib, "Credit: Demo Project \\& Friends"
+        assert_match(/library state [0-9a-f]{16} \(2026-12-02\)/, bib)
+        assert bib.end_with?("}\n")
+      end
+
+      def test_csl_json_format
+        item = JSON.parse(CiteFormat.csl_json(cite(PASSAGE))).fetch(0)
+        assert_equal PASSAGE, item["id"]
+        assert_equal "dataset", item["type"]
+        assert_equal "Iliad", item["title"]
+        assert_equal "Demo Corpus", item["publisher"]
+        assert_equal "https://example.invalid/demo", item["URL"]
+        assert_equal "0123456789abcdef0123", item["version"]
+        assert_equal({ "date-parts" => [[2026, 12, 1]] }, item["accessed"])
+        custom = item["custom"]
+        assert_equal "CC BY 4.0", custom["license"]
+        assert_equal "attribution", custom["license_class"]
+        assert_equal "Demo Project & Friends", custom["credit"]
+        assert_equal "5a55a6e", custom["content_sha256"]
+        assert_equal Nabu::VERSION, custom["nabu_version"]
+        assert_equal "2026-12-02", custom["library_state_date"]
+        assert_match(/\A[0-9a-f]{16}\z/, custom["library_state"])
+      end
+
+      # The public-surface rule: a citation carries dates, never a time of day.
+      def test_no_format_carries_a_time_of_day
+        citation = cite(PASSAGE)
+        [CiteFormat.text(citation), CiteFormat.bibtex(citation), CiteFormat.csl_json(citation)].each do |out|
+          refute_match(/\d{1,2}:\d{2}/, out.gsub(/urn:\S+/, ""), "no clock time in #{out}")
+          refute_match(/T\d{2}/, out)
+        end
+      end
+
+      def test_multiple_pins_are_all_named
+        @ledger[:pins].insert(source_slug: "demo", repo_url: "https://example.invalid/demo-two",
+                              last_sync_sha: "fedcba9876543210", fetched_at: "2026-12-05T01:00:00Z")
+        citation = cite(PASSAGE)
+        assert_equal 2, citation.pins.size
+        assert_equal Date.new(2026, 12, 5), citation.retrieved, "the latest retrieval"
+        text = CiteFormat.text(citation)
+        assert_includes text, "upstream pins https://example.invalid/demo@0123456789ab, " \
+                              "https://example.invalid/demo-two@fedcba987654, retrieved 2026-12-05"
+      end
+
+      def test_without_a_ledger_the_citation_still_renders
+        citation = Cite.new(catalog: @catalog, ledger: nil).run(PASSAGE)
+        assert_empty citation.pins
+        text = CiteFormat.text(citation)
+        assert_includes text, "Demo Corpus (demo), https://example.invalid/demo — upstream pin not recorded."
+        assert_includes text, "(not yet recorded)"
+      end
+    end
+  end
+end

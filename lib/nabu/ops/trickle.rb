@@ -185,12 +185,31 @@ module Nabu
                             },
                             pricer: load_pricer(config, slug), seed: PacedCrawl.census_seed(adapter, workdir, progress))
         %w[TERM INT].each { |signal| trap(signal) { runner.request_stop! } }
-        summary = FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug) { runner.run! }
-        follow_up(config, cards, entry, approval_id, summary)
+        hold = ->(&run) { FetchLock.hold(canonical_dir: config.canonical_dir, slug: slug, &run) }
+        crawl_then_load(runner, hold: hold,
+                                follow_up: ->(summary) { follow_up(config, cards, entry, approval_id, summary) })
       rescue FetchLock::AlreadyHeld, Refused => e
         warn("#{Time.now.utc.iso8601} REFUSED #{slug}: #{e.message}")
         File.delete(paths.pid) if paths && Trickle.read_pid(paths.pid) == Process.pid
         exit 1
+      end
+
+      # The crawl, under +hold+ (the fetch lock: hold.call { … }), then its
+      # load follow-up (+follow_up+: summary → …) once the lock is
+      # released. The run answers every Nabu::Error itself; any other
+      # exception still ends it with its SUMMARY (Runner#run!'s ensure),
+      # and the load of what it fetched follows all the same before the
+      # exception goes on to the log. A run that never began (the lock
+      # held elsewhere) has no summary and loads nothing. Returns the
+      # summary.
+      def self.crawl_then_load(runner, hold:, follow_up:)
+        finished = false
+        summary = hold.call { runner.run! }
+        finished = true
+        follow_up.call(summary)
+        summary
+      ensure
+        follow_up.call(runner.summary) if !finished && runner.summary
       end
 
       def self.guard_factory(config, approval_id)
@@ -328,6 +347,10 @@ module Nabu
         # The signal path's stop (TERM/INT in the daemon): same effect as
         # the flag file.
         def request_stop! = @stop = true
+
+        # The run's Summary once its end is written (nil before) — also
+        # after an unexpected exception (Trickle.crawl_then_load).
+        attr_reader :summary
 
         def stop_requested? = @stop || File.exist?(@paths.stop) || !@guard&.check.nil?
 
@@ -633,8 +656,9 @@ module Nabu
           state = ["stop requested", @guard&.reason].include?(reason) ? "stopped" : "finished"
           @guard&.finish!(ending: state)
           @card&.finish!(state: state, exit_status: reason.start_with?("fatal", "refused") ? 1 : 0, result: summary)
-          Summary.new(slug: @slug, slices: @slices, added: added, held: held, remaining: remaining,
-                      stop_reason: reason, elapsed: elapsed, load_card: load_card, unloaded: measure&.unloaded)
+          @summary = Summary.new(slug: @slug, slices: @slices, added: added, held: held, remaining: remaining,
+                                 stop_reason: reason, elapsed: elapsed, load_card: load_card,
+                                 unloaded: measure&.unloaded)
         ensure
           cleanup!
         end

@@ -11,6 +11,10 @@ name: Demo release
 #   registry-publish  publish ./server.json to the official MCP Registry
 #                     (GitHub OIDC; skipped when that version is already
 #                     listed — the registry refuses re-publishing a version)
+#   bundle            validate and pack mcpb/ into the one-file MCP Bundle
+#                     (nabu-ancient-corpora-<version>.mcpb) with the format's
+#                     own pinned CLI, and attach it to the release; the
+#                     bundle starts the same published image (Docker needed)
 #
 # Never runs on push or pull_request: only on a published release, or by
 # hand (workflow_dispatch), where `jobs` picks one half alone.
@@ -22,8 +26,12 @@ on:
       jobs:
         description: "Which jobs to run"
         type: choice
-        options: [all, registry-publish, image-smoke]
+        options: [all, registry-publish, image-smoke, bundle]
         default: all
+      release_tag:
+        description: "Release (vX.Y.Z) the bundle job attaches to; empty = build only"
+        type: string
+        default: ""
       image:
         description: "Image the smoke pulls"
         type: string
@@ -128,3 +136,49 @@ jobs:
       - name: Publish server.json
         if: steps.listed.outputs.listed == 'false'
         run: ./mcp-publisher publish ./server.json
+
+  bundle:
+    if: github.event_name == 'release' || inputs.jobs == 'all' || inputs.jobs == 'bundle'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # gh release upload
+    env:
+      # The format's own CLI (npm @anthropic-ai/mcpb), pinned exactly.
+      MCPB_CLI_VERSION: "2.1.2"
+      TAG: ${{ github.event.release.tag_name || inputs.release_tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read the bundle manifest
+        id: manifest
+        run: |
+          version=$(jq -r .version mcpb/manifest.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "file=nabu-ancient-corpora-$version.mcpb" >> "$GITHUB_OUTPUT"
+      # The same one version line as server.json: the bundle starts the
+      # release's own image tag, so a manifest left behind fails here.
+      - name: The bundle version must equal the release version
+        if: env.TAG != ''
+        env:
+          VERSION: ${{ steps.manifest.outputs.version }}
+        run: |
+          if [ "$VERSION" != "${TAG#v}" ]; then
+            echo "mcpb/manifest.json says $VERSION but the release is ${TAG#v}; bump it with server.json." >&2
+            exit 1
+          fi
+      - name: Validate and pack
+        env:
+          FILE: ${{ steps.manifest.outputs.file }}
+        run: |
+          npx --yes "@anthropic-ai/mcpb@${MCPB_CLI_VERSION}" validate mcpb/manifest.json
+          npx --yes "@anthropic-ai/mcpb@${MCPB_CLI_VERSION}" pack mcpb "$FILE"
+          npx --yes "@anthropic-ai/mcpb@${MCPB_CLI_VERSION}" info "$FILE"
+          # zipinfo prints the mode as "?rwxr-xr-x": the CLI stores
+          # permission bits without a file-type bit.
+          unzip -Z "$FILE" server/nabu-docker | grep -Eq '^.rwx' || { echo "the launcher lost its executable bit" >&2; exit 1; }
+          echo "sha256 $(sha256sum "$FILE" | cut -d' ' -f1)  $FILE" >> "$GITHUB_STEP_SUMMARY"
+      - name: Attach to the release
+        if: env.TAG != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: ${{ steps.manifest.outputs.file }}
+        run: gh release upload "$TAG" "$FILE" --clobber

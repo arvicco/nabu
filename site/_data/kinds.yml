@@ -3,125 +3,125 @@
 as_of: 13 December 2026
 classes:
 - head: literary
-  documents: 840260
-  documents_display: '840,260'
-  sources: 95
+  documents: 841776
+  documents_display: '841,776'
+  sources: 104
 - head: administrative
-  documents: 502365
-  documents_display: '502,365'
-  sources: 35
+  documents: 502941
+  documents_display: '502,941'
+  sources: 39
 - head: historiography
-  documents: 359423
-  documents_display: '359,423'
-  sources: 52
+  documents: 360940
+  documents_display: '360,940'
+  sources: 60
 - head: funerary
-  documents: 348068
-  documents_display: '348,068'
-  sources: 24
-- head: ritual
-  documents: 195481
-  documents_display: '195,481'
-  sources: 29
+  documents: 355692
+  documents_display: '355,692'
+  sources: 27
 - head: mark
-  documents: 182039
-  documents_display: '182,039'
-  sources: 20
+  documents: 196885
+  documents_display: '196,885'
+  sources: 21
+- head: ritual
+  documents: 195627
+  documents_display: '195,627'
+  sources: 33
 - head: legal
-  documents: 69814
-  documents_display: '69,814'
-  sources: 63
+  documents: 70608
+  documents_display: '70,608'
+  sources: 69
 - head: dedicatory
-  documents: 59942
-  documents_display: '59,942'
-  sources: 19
+  documents: 62740
+  documents_display: '62,740'
+  sources: 20
 - head: letter
-  documents: 50787
-  documents_display: '50,787'
-  sources: 47
+  documents: 52137
+  documents_display: '52,137'
+  sources: 54
 - head: scripture
-  documents: 32513
-  documents_display: '32,513'
-  sources: 68
+  documents: 32622
+  documents_display: '32,622'
+  sources: 72
 - head: royal
   documents: 30778
   documents_display: '30,778'
   sources: 10
 - head: scholarly
-  documents: 28780
-  documents_display: '28,780'
-  sources: 49
-- head: hymn-prayer
-  documents: 23049
-  documents_display: '23,049'
-  sources: 43
+  documents: 29249
+  documents_display: '29,249'
+  sources: 55
 - head: building
-  documents: 22575
-  documents_display: '22,575'
-  sources: 15
+  documents: 23675
+  documents_display: '23,675'
+  sources: 16
+- head: hymn-prayer
+  documents: 23215
+  documents_display: '23,215'
+  sources: 49
 - head: honorific
-  documents: 22211
-  documents_display: '22,211'
-  sources: 12
+  documents: 22907
+  documents_display: '22,907'
+  sources: 13
 - head: divination
-  documents: 22036
-  documents_display: '22,036'
-  sources: 22
+  documents: 22062
+  documents_display: '22,062'
+  sources: 25
 - head: lexical
-  documents: 19018
-  documents_display: '19,018'
-  sources: 38
+  documents: 19052
+  documents_display: '19,052'
+  sources: 41
 - head: paratext
-  documents: 18303
-  documents_display: '18,303'
-  sources: 7
+  documents: 18563
+  documents_display: '18,563'
+  sources: 10
 - head: periodical
   documents: 12467
   documents_display: '12,467'
   sources: 11
 - head: boundary
-  documents: 10585
-  documents_display: '10,585'
-  sources: 10
+  documents: 11333
+  documents_display: '11,333'
+  sources: 11
 - head: sermon
-  documents: 8205
-  documents_display: '8,205'
-  sources: 26
+  documents: 8500
+  documents_display: '8,500'
+  sources: 31
 - head: theology
-  documents: 6863
-  documents_display: '6,863'
-  sources: 22
+  documents: 8228
+  documents_display: '8,228'
+  sources: 28
 - head: magic
-  documents: 5928
-  documents_display: '5,928'
-  sources: 18
+  documents: 6147
+  documents_display: '6,147'
+  sources: 19
 - head: school
-  documents: 5367
-  documents_display: '5,367'
-  sources: 15
-- head: exegesis
-  documents: 3374
-  documents_display: '3,374'
-  sources: 21
-- head: hagiography
-  documents: 2127
-  documents_display: '2,127'
-  sources: 14
-- head: oratory
-  documents: 1697
-  documents_display: '1,697'
-  sources: 12
-- head: philosophy
-  documents: 990
-  documents_display: '990'
-  sources: 4
-- head: catechesis
-  documents: 818
-  documents_display: '818'
+  documents: 5424
+  documents_display: '5,424'
   sources: 16
-unclassified_sources: 137
-unknown_documents: 48217
-unknown_documents_display: '48,217'
-unmapped_documents: 14450
-unmapped_documents_display: '14,450'
-unclassified_documents: 746135
-unclassified_documents_display: '746,135'
+- head: exegesis
+  documents: 3779
+  documents_display: '3,779'
+  sources: 25
+- head: oratory
+  documents: 2784
+  documents_display: '2,784'
+  sources: 18
+- head: hagiography
+  documents: 2660
+  documents_display: '2,660'
+  sources: 17
+- head: philosophy
+  documents: 1498
+  documents_display: '1,498'
+  sources: 10
+- head: catechesis
+  documents: 912
+  documents_display: '912'
+  sources: 19
+unclassified_sources: 132
+unknown_documents: 50175
+unknown_documents_display: '50,175'
+unmapped_documents: 14460
+unmapped_documents_display: '14,460'
+unclassified_documents: 744222
+unclassified_documents_display: '744,222'

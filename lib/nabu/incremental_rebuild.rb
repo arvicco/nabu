@@ -331,6 +331,12 @@ module Nabu
         progress&.stage("aes titles")
         ledgered_stage(ledger, "aes_titles") { AesAedTitles.new(catalog: db, canonical_dir: @config.canonical_dir).run }
       end
+      # The work registry re-derives wholesale whenever a replay moved
+      # documents or the builder code / config/works.yml drifted.
+      if builders_ran
+        progress&.stage("works")
+        ledgered_stage(ledger, "works") { Store::WorkRegistry.rebuild!(catalog: db) }
+      end
       healed = false
       if index_dirty
         # P112-4: the covering mechanism — index-core drift re-derives the

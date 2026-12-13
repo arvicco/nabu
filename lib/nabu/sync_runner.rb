@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "ops/library_state"
+
 module Nabu
   # `nabu sync` — the network-facing counterpart to Rebuild (architecture §3,
   # §8). One source at a time: reconcile its row from the manifest, fetch the
@@ -460,13 +462,15 @@ module Nabu
       # post-load stage below and closes only when the sync's LAST stage
       # returns — "succeeded" means the operation finished, index slice and
       # lane refreshes included; a death in any of them leaves the open row.
-      Store::RunRecorder.close([run]) do
+      outcome = Store::RunRecorder.close([run]) do
         post_load_outcome(entry: entry, source: source, adapter: adapter, workdir: workdir, run: run,
                           fetch_report: fetch_report, load_report: load_report, lane_report: lane_report,
                           progress: progress, module_before: module_before,
                           module_held_before: module_held_before,
                           gate: shadow_gate(allow_whole_index, progress), reanalyze: reanalyze)
       end
+      record_library_state(entry)
+      outcome
     ensure
       window&.release
     end
@@ -625,6 +629,11 @@ module Nabu
 
       facet_map = Nabu::FacetMap.load_default(config: @config)
       Store::FacetBuilder.refresh_source!(catalog: @db, slug: entry.slug, facet_map: facet_map)
+      # The lect slice too (FacetBuilder keeps its rows, never refreshes
+      # them): new documents carry their override / codemap resolution at
+      # once, and the staging census below reads them staged.
+      Store::LectFacets.refresh_source!(catalog: @db, registry: Nabu::Lects.load_default(config: @config),
+                                        slug: entry.slug)
       # The passage-grain facet slice follows the same load (no lane lags a sync).
       Store::PassageFacetBuilder.refresh_source!(catalog: @db, slug: entry.slug, facet_map: facet_map)
       # So does the inline-entity slice (config/entity_index.yml's roster).
@@ -645,6 +654,9 @@ module Nabu
       # The TLG concordance joins the Greek CTS editions to glaux/diorisis
       # composition dates — a sync of either side re-derives it.
       Store::TimelineBuilder::TlgConcordanceDates.refresh_source!(catalog: @db, slug: entry.slug)
+      # Its Latin twin joins perseus-latin to mqdq's author dates through
+      # the ruled config/phi_concordance.yml.
+      Store::TimelineBuilder::PhiConcordanceDates.refresh_source!(catalog: @db, slug: entry.slug)
       # P122-1: a load may have minted documents an armed shelf estimates
       # (or withdrawn some) — re-project the silver-date lane wholesale (a
       # shelf-sized pass; an unarmed or absent shelf touches nothing).
@@ -1093,6 +1105,7 @@ module Nabu
     def shadow_gate(allow, progress)
       lambda do |slug:, decision:, rows:|
         return :hold unless allow
+        return :hold unless shadow_space?(slug, decision, progress)
 
         held = held_price(slug, decision, rows)
         progress&.stage("index slice: #{slug} — #{held.what} ahead: #{held.price_words}; running")
@@ -1101,6 +1114,20 @@ module Nabu
     end
 
     def held_index(error) = held_price(error.slug, error.decision, error.rows)
+
+    # The shadow's space preflight (Ops::SpaceForecast): a whole-index
+    # shadow the disk cannot hold is held at its decision like an
+    # unallowed one — a full disk mid-build loses the whole pass. A cjk
+    # append writes no shadow.
+    def shadow_space?(slug, decision, progress)
+      return true if decision.path == :cjk_append
+
+      Ops::SpaceForecast.check_shadow!(fulltext_path: @config.fulltext_path)
+      true
+    rescue Ops::SpaceForecast::Short => e
+      progress&.stage("index slice: #{slug} — #{e.message}; holding the whole-index shadow")
+      false
+    end
 
     # The shadow priced from its own ledger stage — the latest fts_shadow
     # row scaled by its rows, else the conservative floor. A cjk append
@@ -1303,15 +1330,30 @@ module Nabu
       return if repos.empty?
 
       slug = entry.slug
+      # The retrieval date (ledger migration 016): ISO 8601 UTC, read back
+      # as a date by citations; a pre-016 ledger has no column to write.
+      dated = Store::Pin.columns.include?(:fetched_at)
+      fetched = (fetch_report.fetched_at.is_a?(Time) ? fetch_report.fetched_at : Time.now).utc.iso8601
       repos.each do |repo_url, sha|
+        attrs = { last_sync_sha: sha }
+        attrs[:fetched_at] = fetched if dated
         row = Store::Pin.first(source_slug: slug, repo_url: repo_url)
         if row
-          row.update(last_sync_sha: sha)
+          row.update(attrs)
         else
-          Store::Pin.create(source_slug: slug, repo_url: repo_url, last_sync_sha: sha)
+          Store::Pin.create(source_slug: slug, repo_url: repo_url, **attrs)
         end
       end
       Store::Pin.where(source_slug: slug).exclude(repo_url: repos.keys).delete
+    end
+
+    # The citable library state (Ops::LibraryState), recorded once the
+    # sync's run row has closed — a ledger row only when the state moved.
+    # Cheap by construction (per-source rows, never a passage scan).
+    def record_library_state(entry)
+      return if @ledger.nil?
+
+      Ops::LibraryState.record!(catalog: @db, ledger: @ledger, trigger: "sync #{entry.slug}")
     end
 
     def single_repo_pin(entry, fetch_report)

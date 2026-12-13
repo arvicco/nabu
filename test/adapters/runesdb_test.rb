@@ -285,9 +285,9 @@ class RunesdbTest < Minitest::Test
                  "the three harvested finds; the sibling and the unharvested finds mint no row"
     rows = db[:document_axes].join(:documents, id: :document_id)
                              .select_hash(:urn, %i[not_before not_after place_name place_lat place_lon date_class])
-    assert_equal [700, 900, "Hackness", 54.321533, -0.538513, nil], rows.fetch(HACKNESS)
-    assert_equal [210, 310, "Himlingøje", 55.3735957300715, 12.2153125207149, nil], rows.fetch(HIMLINGOJE)
-    assert_equal [1325, 1325, nil, nil, nil, nil], rows.fetch(MANUSCRIPT), "dated, never placed at its library"
+    assert_equal [700, 900, "Hackness", 54.321533, -0.538513, "artifact"], rows.fetch(HACKNESS)
+    assert_equal [210, 310, "Himlingøje", 55.3735957300715, 12.2153125207149, "artifact"], rows.fetch(HIMLINGOJE)
+    assert_equal [1325, 1325, nil, nil, nil, "artifact"], rows.fetch(MANUSCRIPT), "dated, never placed at its library"
   ensure
     db&.disconnect
   end

@@ -15,9 +15,10 @@ only the document SET of `lexicon_entry.bson` was trimmed, dump order kept.
   `b362d70b…551761`, 130,495 documents across eleven lexicons) and
   `./dump/sefaria/lexicon.bson` (3,649 bytes, sha256 `1429acb9…ffe4dc4`, the
   eleven lexicon records).
-- **Kept** in `lexicon_entry.bson` (36 documents; the twelve added on
-  2026-12-13 for the last three shelves were cut from the same held
-  member, the 24 earlier ones byte-identical to it):
+- **Kept** in `lexicon_entry.bson` (39 documents; the twelve added on
+  2026-12-13 for the last three shelves, and the Jastrow B00752, Klein
+  A01840 and Krupnik KRU05571 specimens added the same day, were cut from the same
+  held member, the earlier ones byte-identical to it):
   - "BDB Dictionary" BDB00001 א, BDB00002 אָב (a cross-reference only),
     BDB00201 אָוָה (Piel and Hithpael stems, verse references), BDB00567
     אַלּוּף² (a chapter-level reference), BDB05717 מָצַץ (body pointing that
@@ -26,9 +27,12 @@ only the document SET of `lexicon_entry.bson` was trimmed, dump order kept.
   - "Jastrow Dictionary" A00016 אֵב ("b. h."), A00017 אַבָּא I ("ch. = h.",
     a homograph numeral), A00025 אֲבַב ("ch."), A01814 אֲלוּמָּא (Aramaic
     whose plural carries pointing NFC would reorder; its label links the
-    next word), A03033 אֲרוֹמִי ("h.");
+    next word), A03033 אֲרוֹמִי ("h."), B00752 בִּית (its link to בי"ת is cut
+    at the gershayim inside the HTML attribute; the refs list holds the
+    whole ref);
   - "Klein Dictionary" A00027 אבה (Bible references, etymology,
-    derivatives), A00206 אֶגִיפְּטוֹלוֹגְיָה (FW), B00612 בָּלוּל, B00613 בָּלוּם
+    derivatives), A00206 אֶגִיפְּטוֹלוֹגְיָה (FW), A01840 אֶפִּיקוֹרוֹס (its refs list
+    names אֶפִּיקוֹרְסִי, which its text never links), B00612 בָּלוּל, B00613 בָּלוּם
     (per-sense period labels);
   - "Sefer HaShorashim" A001 אבב (a Talmud parallel), A004 אבח, A011 אגד
     (a Mishnah parallel);
@@ -39,7 +43,8 @@ only the document SET of `lexicon_entry.bson` was trimmed, dump order kept.
     אֶבְגִינוֹס (an alternative headword), KRU00033 אבדוקים (content a bare
     HTML string, a Jerusalem Talmud ref), KRU03036 בְּסַם (two verb stems,
     Targum and Talmud refs, integer sense numbers), KRU03478 בָּתַר (an
-    "equals" headword), KRU01819 אָפָר (a Mishnah ref) — dump order;
+    "equals" headword), KRU01819 אָפָר (a Mishnah ref), KRU05571 דָּת (the
+    "biblical" flag) — dump order;
   - "Ben Yehuda Dictionary" BY-00002 א"א, BY-00997 אַסִּיר (a footnote, a
     link to אָסִיר), BY-10030 מוֹרֶה I (footnotes carrying links),
     BY-18292 ק"ש (pointing that is not NFC-stable);

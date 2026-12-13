@@ -924,6 +924,17 @@ sources:
     entries_display: '1,193'
     holdings: 1,193 entries
     canonical_display: 7 MB
+  csel:
+    name: Open Greek and Latin — Corpus Scriptorum Ecclesiasticorum Latinorum (CSEL)
+    license_class: attribution
+    documents: 271
+    documents_display: '271'
+    passages: 84368
+    passages_display: '84,368'
+    entries: 0
+    entries_display: '0'
+    holdings: 271 documents / 84,368 passages
+    canonical_display: 138 MB
   ctilc:
     name: CTILC public-domain works slice — Corpus Textual Informatitzat de la Llengua
       Catalana (IEC)
@@ -1084,6 +1095,29 @@ sources:
     entries_display: '233'
     holdings: 233 entries
     canonical_display: 7 MB
+  dfhg:
+    name: Digital Fragmenta Historicorum Graecorum (DFHG) — Müller's FHG with Latin
+      translations
+    license_class: attribution
+    documents: 552
+    documents_display: '552'
+    passages: 10185
+    passages_display: '10,185'
+    entries: 0
+    entries_display: '0'
+    holdings: 552 documents / 10,185 passages
+    canonical_display: 32 MB
+  dge:
+    name: Diccionario Griego-Español (DGE en línea, CSIC) — TEI volumes 1–8
+    license_class: nc
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 64373
+    entries_display: '64,373'
+    holdings: 64,373 entries
+    canonical_display: 125 MB
   dharma-campa:
     name: DHARMA Campā inscriptions (Old Cham epigraphy)
     license_class: attribution
@@ -1609,6 +1643,17 @@ sources:
     entries_display: '0'
     holdings: 84 documents / 37,624 passages
     canonical_display: 357 MB
+  ennius:
+    name: Quintus Ennius opera omnia (CIRCSE, LiLa)
+    license_class: nc
+    documents: 6
+    documents_display: '6'
+    passages: 750
+    passages_display: '750'
+    entries: 0
+    entries_display: '0'
+    holdings: 6 documents / 750 passages
+    canonical_display: 2 MB
   etcbc-syriac:
     name: ETCBC Syriac Corpus — morphologically parsed Classical Syriac (Text-Fabric
       tf/0.92)
@@ -2497,6 +2542,39 @@ sources:
     entries_display: '0'
     holdings: 242 documents / 95,974 passages
     canonical_display: 586 MB
+  latin-wordnet-circse:
+    name: 'Latin WordNet — CIRCSE revision (LiLa: Linking Latin)'
+    license_class: nc
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 15295
+    entries_display: '15,295'
+    holdings: 15,295 entries
+    canonical_display: 51 MB
+  latin-wordnet-exeter:
+    name: Latin WordNet 2.0 — the Exeter export
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 74787
+    entries_display: '74,787'
+    holdings: 74,787 entries
+    canonical_display: 46 MB
+  latinnow:
+    name: LatinNow — inscribed objects of the north-western Roman provinces (LatinNowProjectData)
+    license_class: attribution
+    documents: 37106
+    documents_display: '37,106'
+    passages: 37106
+    passages_display: '37,106'
+    entries: 0
+    entries_display: '0'
+    holdings: 37,106 documents / 37,106 passages
+    canonical_display: 47 MB
   leme:
     name: LEME — Lexicons of Early Modern English (University of Toronto), the LEME-XML
       texts on TSpace
@@ -3274,6 +3352,17 @@ sources:
     entries_display: '0'
     holdings: 59 documents / 7,470 passages
     canonical_display: 290 MB
+  papygreek:
+    name: PapyGreek Treebanks — Greek documentary papyri (orig and reg layers)
+    license_class: attribution
+    documents: 558
+    documents_display: '558'
+    passages: 4554
+    passages_display: '4,554'
+    entries: 0
+    entries_display: '0'
+    holdings: 558 documents / 4,554 passages
+    canonical_display: 22 MB
   papyri-ddbdp:
     name: Papyri.info — Duke Databank of Documentary Papyri + Digital Corpus of Literary
       Papyri
@@ -3310,6 +3399,18 @@ sources:
     entries_display: '0'
     holdings: 263 documents / 271 passages
     canonical_display: 1 MB
+  pathyris-topography:
+    name: Pathyris Topography Database — quarters, streets and houses of Ptolemaic
+      Pathyris in Greek and Demotic documents
+    license_class: attribution
+    documents: 82
+    documents_display: '82'
+    passages: 374
+    passages_display: '374'
+    entries: 0
+    entries_display: '0'
+    holdings: 82 documents / 374 passages
+    canonical_display: "<1 MB"
   pceec2:
     name: PCEEC2 — Parsed Corpus of Early English Correspondence, second edition
     license_class: nc
@@ -3468,6 +3569,17 @@ sources:
     entries_display: '0'
     holdings: 18,666 documents / 60,478 passages
     canonical_display: 56 MB
+  pomic:
+    name: POMIC — Parsed Old and Middle Irish Corpus, version 0.1 (Lash, DIAS 2014)
+    license_class: research_private
+    documents: 14
+    documents_display: '14'
+    passages: 2578
+    passages_display: '2,578'
+    entries: 0
+    entries_display: '0'
+    holdings: 14 documents / 2,578 passages
+    canonical_display: 2 MB
   ponomar:
     name: Ponomar — Church Slavonic service texts (the Hours kit)
     license_class: attribution
@@ -3557,6 +3669,18 @@ sources:
     entries_display: '4,276'
     holdings: 4,276 entries
     canonical_display: "<1 MB"
+  pts-ped:
+    name: PTS Pāli-English Dictionary — Buddhadust's proofread text, vpnry tab file
+      (2021)
+    license_class: nc
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 15654
+    entries_display: '15,654'
+    holdings: 15,654 entries
+    canonical_display: 6 MB
   pw:
     name: Böhtlingk — Sanskrit-Wörterbuch in kürzerer Fassung (Cologne CDSL)
     license_class: nc
@@ -4501,13 +4625,13 @@ sources:
   ud:
     name: Universal Dependencies — ancient treebanks
     license_class: nc
-    documents: 104
-    documents_display: '104'
-    passages: 343083
-    passages_display: '343,083'
+    documents: 107
+    documents_display: '107'
+    passages: 345055
+    passages_display: '345,055'
     entries: 0
     entries_display: '0'
-    holdings: 104 documents / 343,083 passages
+    holdings: 107 documents / 345,055 passages
     canonical_display: 1.1 GB
   uk-wikisource:
     name: Ukrainian Wikisource — the chronicles (Літописи, edition-filtered)
@@ -5771,11 +5895,11 @@ shelves:
     - torot
     - ud
     - iswoc
-    documents: 174
-    documents_display: '174'
-    passages: 442415
-    passages_display: '442,415'
-    size_display: 174 / 442,415
+    documents: 177
+    documents_display: '177'
+    passages: 444387
+    passages_display: '444,387'
+    size_display: 177 / 444,387
   cuneiform:
     sources:
     - oracc
@@ -6177,6 +6301,6 @@ shelves:
     passages_display: '15,130'
     size_display: 1,490 / 15,130
 disk:
-  canonical_display: 203 GB
+  canonical_display: 204 GB
   derived_display: 292 GB
   starter_display: 779 MB

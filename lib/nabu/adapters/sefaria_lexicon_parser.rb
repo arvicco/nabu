@@ -65,7 +65,9 @@ module Nabu
     # a guess. BDB's Strong numbers become crossrefs onto the OSHB Strong's
     # shelf (hebrew-lexicon), whose ids are the same numbers. A dictionary
     # ref in the entry's refs list that no link carries (Levita's pointer
-    # to the Radak root he glosses; opt-in, listed_refs) is a crossref too;
+    # to the Radak root he glosses, Klein's unlinked derivatives, Jastrow's
+    # gershayim headwords whose link attribute the inner quote cuts short;
+    # opt-in, listed_refs) is a crossref too;
     # Krupnik's "equals"
     # headwords are equals crossrefs inside the shelf.
     #
@@ -102,12 +104,15 @@ module Nabu
       # than the first sense's whole text; +listed_refs+: mint crossrefs from
       # the dictionary refs of the entry's refs list too (Levita's pointer to
       # the Radak root — the shelves whose links already carry their
-      # crossrefs leave it off).
+      # crossrefs leave it off); +flags+: the entry document's boolean
+      # fields recorded by name in the "flags" annotation when true
+      # (Krupnik's "biblical").
       def initialize(lexicon:, language:, dictionaries:, own_slug:, entry_language: nil, italic_gloss: false,
-                     listed_refs: false)
+                     listed_refs: false, flags: [])
         @lexicon = lexicon
         @italic_gloss = italic_gloss
         @listed_refs = listed_refs
+        @flags = flags
         @language = language
         @dictionaries = dictionaries
         @own_slug = own_slug
@@ -150,7 +155,7 @@ module Nabu
           gloss: gloss(document, language),
           body: display(lines.join("\n"), language),
           citations: citations(links),
-          crossrefs: crossrefs(links, language) + listed_crossrefs(document, links, language) +
+          crossrefs: crossrefs(links, language, listed_refs(document)) + listed_crossrefs(document, links, language) +
                      equals_crossrefs(document, language) + strong_crossrefs(document),
           annotations: annotations(document, language)
         )
@@ -343,10 +348,16 @@ module Nabu
         match ? [match[1], match[2]] : [ref, nil]
       end
 
-      def crossrefs(links, language)
+      # +listed+: the entry's refs list (listed_refs shelves) — a link whose
+      # ref is the head of a listed ref cut at a gershayim (the HTML
+      # attribute data-ref="Jastrow, בי"ת 1" ends at the inner quote) mints
+      # nothing: the whole ref comes from the list (listed_crossrefs).
+      def crossrefs(links, language, listed = [])
         seen = {}
         links.filter_map do |link|
           ref = Normalize.nfc(link["data-ref"].to_s.strip)
+          next if listed.any? { |whole| whole.start_with?("#{ref}\"") }
+
           crossref = dictionary_crossref(ref, collapse(link.text), language)
           next if crossref.nil? || seen[ref]
 
@@ -360,9 +371,17 @@ module Nabu
         return [] unless @listed_refs
 
         linked = links.to_h { |link| [Normalize.nfc(link["data-ref"].to_s.strip), true] }
-        Array(document["refs"]).grep(String).map { |ref| Normalize.nfc(ref.strip) }.uniq.filter_map do |ref|
+        listed_refs(document).filter_map do |ref|
           dictionary_crossref(ref, "", language) unless linked[ref]
         end
+      end
+
+      # The entry's refs list, NFC, de-duplicated ([] on shelves that leave
+      # the list unread).
+      def listed_refs(document)
+        return [] unless @listed_refs
+
+        Array(document["refs"]).grep(String).map { |ref| Normalize.nfc(ref.strip) }.uniq
       end
 
       def dictionary_crossref(ref, text, language)
@@ -409,6 +428,8 @@ module Nabu
         notes["language"] = language unless language == @language
         labels = language_labels(document)
         notes["labels"] = labels unless labels.empty?
+        flags = @flags.select { |flag| document[flag] == true }
+        notes["flags"] = flags unless flags.empty?
         notes
       end
 

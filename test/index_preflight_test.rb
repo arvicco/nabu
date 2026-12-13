@@ -180,6 +180,24 @@ class IndexPreflightTest < Minitest::Test
     assert_match(/predicted fts_shadow \(corpus — ndl \+ wellcome\).*UNPRICED — no fts_shadow row/, out)
   end
 
+  # The space preflight runs for a forecast shadow — after the prices
+  # print, whatever --accept-long says — and only for one.
+  def test_a_forecast_shadow_runs_the_space_preflight_even_when_accepted
+    short = -> { raise Nabu::Ops::SpaceForecast::Short, "disk: the whole-index shadow needs ≈ 8.0 GiB" }
+    out = StringIO.new
+    error = assert_raises(Nabu::Ops::SpaceForecast::Short) do
+      Preflight.gate!(history_path: history_path, slugs: %w[ndl], accept_long: true, out: out,
+                      shadows: [shadow(rows: 1_000)], space: short)
+    end
+    assert_match(/needs ≈ 8\.0 GiB/, error.message)
+    assert_match(/predicted fts_shadow/, out.string, "the price prints before the refusal")
+
+    called = false
+    Preflight.gate!(history_path: history_path, slugs: %w[ndl], accept_long: true, out: StringIO.new,
+                    shadows: [], space: -> { called = true })
+    refute called, "no whole-index pass, no space check"
+  end
+
   def test_an_unpriced_shadow_past_the_budget_refuses_like_any_long_run
     error = assert_raises(Preflight::Refused) { gate(shadows: [shadow(rows: 95_000_000)]) }
 

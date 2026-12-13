@@ -174,6 +174,21 @@ module Store
       refute dated.key?(placed.id), "a place-only document is undated, never bucketed"
     end
 
+    # A print edition's year never widens the envelope of a text another
+    # upstream row dates: the Aeneid buckets in the 1st century BCE by its
+    # composition, not at a midpoint between 70 BCE and its 1881 print. An
+    # edition year alone still dates its document, under its own basis.
+    def test_an_edition_year_joins_the_envelope_only_when_nothing_else_dates_the_text
+      aeneid = document(@gold, "urn:e:aeneid")
+      date(aeneid, -70, -19, date_class: "composition")
+      date(aeneid, 1881, 1881, date_class: "edition")
+      print = document(@gold, "urn:e:print")
+      date(print, 1881, 1881, date_class: "edition")
+      rows = Nabu::Store::LemmaRollup.document_dates(@catalog).as_hash(:document_id, %i[century basis])
+      assert_equal [-1, "composition"], rows.fetch(aeneid.id)
+      assert_equal [19, "edition"], rows.fetch(print.id)
+    end
+
     # P122-1: a silver estimate dates only what no upstream row dates, under
     # its own basis — it never widens or relabels an upstream envelope.
     def test_silver_estimates_fill_only_the_upstream_gap_under_their_own_basis
@@ -283,6 +298,16 @@ module Store
       TABLES.each do |table|
         assert_equal first.fetch(table), @catalog[table].order(*@catalog[table].columns).all, table.to_s
       end
+    end
+
+    # Each stage is announced as it begins (a ticker can then say which
+    # long statement it is waiting on).
+    def test_a_wholesale_build_announces_each_stage_as_it_begins
+      seed
+      stages = []
+      Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path,
+                                        progress: ->(stage) { stages << stage })
+      assert_equal ["same-sentence links", "document dates", "language mix", "date curve", "lemma rollup"], stages
     end
 
     def test_refresh_source_matches_the_wholesale_build

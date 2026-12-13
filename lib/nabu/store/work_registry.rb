@@ -1,0 +1,539 @@
+# frozen_string_literal: true
+
+require "json"
+require "yaml"
+
+module Nabu
+  module Store
+    # The work registry: one work across the documents that hold it. The
+    # library holds the Iliad four times in Greek (Perseus, the CLLG
+    # Thesaurus edition, GLAUx, Diorisis) beside Perseus' English, and
+    # nothing in a document row says they are one work. This builder files
+    # every live document under the work its OWN held identifiers name, and
+    # records the role each holding plays — edition, witness, translation
+    # or excerpt — in two derived tables (migration 058): `works` and
+    # `work_documents`.
+    #
+    # == Where the identity comes from
+    #
+    # Identifiers the held data already carries, never a title match:
+    # - CTS works: every `urn:cts:<namespace>:<group>.<work>.<edition>`
+    #   document (Perseus, First1KGreek, the CLLG editions, PTA, Formulae,
+    #   the Perseus treebanks) files under "cts:<group>.<work>". GLAUx's
+    #   urn is the TLG number ("0012-001" → tlg0012.tlg001; a split
+    #   "0007-051a" is an excerpt of tlg0007.tlg051), Diorisis states it in
+    #   tlg_author/tlg_id, PTA in tlg (beside its own pta urn), LASLA's code
+    #   maps through the same table the same-sentence identity reads
+    #   (config/same_sentence.yml lasla_works).
+    # - Patristic clavis numbers: PTA's cpg and Pinakes oeuvre id, the
+    #   Sources Chrétiennes volumes' CPG and pinakes identifiers.
+    # - Tohoku numbers: the Degé Kangyur/Tengyur text and 84000's English
+    #   translation carry the same toh number in their urns.
+    # - Trismegistos text numbers (tm_nr / tm / Trismegistos fields, and
+    #   "tm:" entries in a record's related list) join the editions of one
+    #   inscription or papyrus across EDH, EDR, the papyri, I.Sicily and
+    #   the rest.
+    # - Record cross-references a source states as the SAME text in another
+    #   database (RELATED_SOURCES: I.Sicily's EDCS/EDR/EDH numbers, IRT's
+    #   EDH number, eBL/Achemenet/Oracc pointing at the CDLI tablet record)
+    #   join that record. Other sources' related lists (ETCSL's
+    #   cross-references to other compositions) are references, not
+    #   identity, and join nothing.
+    # - CDLI P-numbers: an Oracc edition of tablet P500443 and CDLI's own
+    #   record are one tablet. A tablet that names a Q-number composite
+    #   (CDLI "Lexical 000002, ex. 065") is that composite's WITNESS — it
+    #   joins the composite's work without merging it with the other
+    #   compositions the same tablet may carry.
+    # Where the data cannot say it, config/works.yml declares a holder
+    # under a work key with its role and the evidence (the DCLP papyri of
+    # the Iliad, the Arabic and Polish Iliads).
+    #
+    # Documents sharing an identifier are one work, transitively; a work
+    # held by one document only is not registered (nothing to connect).
+    # The Taishō numbers CBETA carries have no second holder in the
+    # library today, so no CBETA work registers — declared coarseness.
+    #
+    # == Roles
+    #
+    # declared role > witness (a tablet of a composite) > excerpt (GLAUx's
+    # split documents, LASLA's one-book documents) > translation (a holding
+    # whose language is not the work's) > edition. The work's language is its CTS text group's
+    # (tlg/pta → grc, phi/stoa → lat), else the commonest language among
+    # holdings outside the translation-only sources (84000).
+    #
+    # == Cost
+    #
+    # One temp table of identifier rows filled per rule — SQL json_extract
+    # over the declared sources' documents, a document-urn GLOB, one pass
+    # over the declared related lists — then a grouped query keeps the
+    # identifiers two documents share, a union over those, one keyed read
+    # of the linked documents, and a wholesale rewrite of the two tables.
+    # No passage is read. Rebuilt in every builder pass.
+    module WorkRegistry
+      WORKS = :works
+      HOLDINGS = :work_documents
+      TOKENS = :work_identity_tokens
+      ROLES = %w[edition witness translation excerpt].freeze
+      CONFIG_PATH = File.expand_path("../../../config/works.yml", __dir__)
+
+      # Sources whose every document is a translation (84000 translates the
+      # Kangyur and Tengyur into English).
+      TRANSLATION_SOURCES = %w[e84000].freeze
+
+      # Trismegistos fields, by the sources that carry them.
+      TM_FIELDS = {
+        "$.tm_nr" => %w[edh edr papyri-ddbdp edb elephantine kyprianos],
+        "$.tm" => %w[isicily damos usep itant riig]
+      }.freeze
+
+      # A single-record pointer into another database, stated as the same
+      # text: source => { json path => urn template }.
+      POINTER_FIELDS = {
+        "isicily" => { "$.edcs" => "urn:nabu:edcs:%s" },
+        "irt" => { "$.edh" => "urn:nabu:edh:hd%s" }
+      }.freeze
+
+      # Sources whose related list names the SAME text in another database.
+      RELATED_SOURCES = %w[papyri-ddbdp ceipom isicily usep itant tir ashli irt ircyr
+                           coptic-scriptorium achemenet ebl oracc cdli].freeze
+      # The related-urn targets that are a text record (CDLI seal S-numbers
+      # are other objects and join nothing).
+      RECORD_URN = /\Aurn:nabu:(?:edh:hd\d+|edcs:\d+|edr:edr\d+|cdli:[pq]\d+|oracc:[^:]+:[PQ]\d+)\z/
+      COMPOSITE_URN = /\Aurn:nabu:cdli:q\d+\z/
+
+      # Sources read row by row in Ruby (small; their identity lives in the
+      # urn or a metadata field a rule decodes).
+      RUBY_SOURCES = %w[glaux diorisis lasla pta cllg-sc derge-kangyur derge-tengyur e84000
+                        coptic-scriptorium oracc].freeze
+      CTS_URN = /\Aurn:cts:[^:]+:([^.:]+)\.([^.:]+)\./
+      CANONICAL_GROUP = /\A(?:tlg|phi|stoa)\d/
+      GROUP_LANGUAGE = { "tlg" => "grc", "pta" => "grc", "phi" => "lat", "stoa" => "lat" }.freeze
+      # Key preference: the family a work is filed under when its holdings
+      # carry several identifiers.
+      FAMILY_RANK = %w[declared cts toh cpg pinakes composite tm record phi].freeze
+
+      Holder = Data.define(:key, :urn, :role, :evidence)
+      Declared = Data.define(:holders)
+      Summary = Data.define(:works, :documents, :by_family, :declared, :declared_missing, :conflations,
+                            :seconds) do
+        def initialize(declared_missing: [], conflations: 0, **) = super
+      end
+
+      module_function
+
+      def available?(catalog)
+        catalog.table_exists?(WORKS) && catalog.table_exists?(HOLDINGS)
+      end
+
+      # The ruled exceptions (config/works.yml): works: { key => [ {urn,
+      # role, evidence}, … ] }. Validated loudly: an unknown role or a
+      # holder without its evidence is a config error.
+      def load_declared(path = CONFIG_PATH)
+        config = File.file?(path) ? YAML.safe_load_file(path) : nil
+        works = (config || {}).fetch("works", nil) || {}
+        holders = works.flat_map do |key, entries|
+          Array(entries).map { |entry| declared_holder(path, key.to_s, entry) }
+        end
+        Declared.new(holders: holders)
+      end
+
+      def declared_holder(path, key, entry)
+        urn, role, evidence = entry.values_at("urn", "role", "evidence").map { |value| value.to_s.strip }
+        unless ROLES.include?(role)
+          raise ValidationError, "#{path}: #{key} #{urn}: role #{role.inspect} is not one of #{ROLES.join(', ')}"
+        end
+        raise ValidationError, "#{path}: #{key}: a holder needs a urn and its evidence" if urn.empty? || evidence.empty?
+
+        Holder.new(key: key, urn: urn, role: role, evidence: evidence)
+      end
+
+      # Re-derive both tables wholesale. Returns a Summary.
+      def rebuild!(catalog:, declared: load_declared)
+        started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+        catalog.synchronize do
+          catalog.create_table!(TOKENS, temp: true) do
+            Integer :document_id, null: false
+            String :token, null: false
+            String :kind, null: false
+          end
+          builder = Build.new(catalog, declared)
+          summary = builder.run
+          catalog.drop_table?(TOKENS)
+          summary.with(seconds: Process.clock_gettime(Process::CLOCK_MONOTONIC) - started)
+        end
+      end
+
+      # "works: 2 works · 7 documents (cts 1, tm 1) · declared 1 · 0.4s"
+      def report_line(summary)
+        families = summary.by_family.sort_by { |family, count| [-count, family] }
+                                    .map { |family, count| "#{family} #{count}" }.join(", ")
+        line = "works: #{summary.works} works · #{summary.documents} documents"
+        line << " (#{families})" unless families.empty?
+        line << " · declared #{summary.declared}"
+        line << " (#{summary.declared_missing.size} not held)" unless summary.declared_missing.empty?
+        line << " · #{summary.conflations} carrying two canonical CTS works" if summary.conflations.positive?
+        line << " · #{format('%.1f', summary.seconds)}s"
+        line
+      end
+
+      # The family a work key belongs to (the summary's tally).
+      def family(key)
+        return "composite" if key.match?(COMPOSITE_URN)
+        return "record" if key.start_with?("urn:")
+
+        key.split(":", 2).first
+      end
+
+      # A title or identifier folded for lookup — the same-sentence title
+      # fold (marks, case and punctuation dropped), so the query side folds
+      # identically.
+      def fold(text) = SentenceIdentity.fold_title(text)
+
+      # One build: the token pass, the union, the write.
+      class Build
+        # One work in the making: its documents (joined by shared
+        # identifiers), its witnesses (document => the composite token) and
+        # the witness tokens it answers to.
+        Component = Struct.new(:documents, :witnesses, :tokens)
+
+        def initialize(catalog, declared)
+          @catalog = catalog
+          @declared = declared
+          @excerpts = Set.new
+          @declared_roles = {}
+          @declared_missing = []
+          @source_ids = catalog[:sources].select_hash(:slug, :id)
+        end
+
+        def run
+          collect_tokens
+          components = union
+          write(components)
+        end
+
+        private
+
+        def tokens = @catalog[TOKENS]
+
+        def live(slugs = nil)
+          dataset = @catalog[:documents].where(Sequel[:documents][:withdrawn] => false)
+          slugs ? dataset.where(Sequel[:documents][:source_id] => @source_ids.values_at(*slugs).compact) : dataset
+        end
+
+        def insert(rows)
+          rows.each_slice(5_000) { |slice| tokens.import(%i[document_id token kind], slice) }
+        end
+
+        # -- the identifier rows ----------------------------------------------
+
+        def collect_tokens
+          insert(live.where(Sequel.lit("documents.urn GLOB 'urn:cts:*'")).select_map(%i[id urn]).filter_map do |id, urn|
+            group, work = CTS_URN.match(urn)&.captures
+            [id, "cts:#{group}.#{work}", "same"] if group
+          end)
+          ruby_rules
+          tm_fields
+          pointer_fields
+          related_lists
+          declared_holders
+          self_urns
+        end
+
+        def ruby_rules
+          rows = live(RUBY_SOURCES).join(:sources, id: :source_id)
+                                   .select_map([Sequel[:documents][:id], Sequel[:documents][:urn],
+                                                Sequel[:sources][:slug], Sequel[:documents][:metadata_json]])
+          insert(rows.flat_map do |id, urn, slug, json|
+            identifiers(id, urn, slug, json).compact.uniq.map { |token| [id, token, "same"] }
+          end)
+        end
+
+        def identifiers(id, urn, slug, json)
+          case slug
+          when "glaux" then glaux(id, urn)
+          when "diorisis" then diorisis(parse(json))
+          when "lasla" then [lasla(id, parse(json))]
+          when "pta" then pta(parse(json))
+          when "cllg-sc" then cllg_sc(urn, parse(json))
+          when "derge-kangyur", "derge-tengyur", "e84000" then [urn[/:toh([\w-]+)\z/, 1]&.then { "toh:#{_1}" }]
+          when "coptic-scriptorium" then [trismegistos(parse(json)["Trismegistos"])]
+          when "oracc" then [urn[/:([PQ]\d{6})\z/, 1]&.then { "urn:nabu:cdli:#{_1.downcase}" }]
+          else []
+          end
+        end
+
+        def parse(json)
+          JSON.parse(json.to_s)
+        rescue JSON::ParserError
+          {}
+        end
+
+        def glaux(id, urn)
+          author, work, part = urn.match(/:(\d{4})-(\d{3})([a-z]?)\z/)&.captures
+          return [] unless author
+
+          @excerpts << id unless part.empty?
+          ["cts:tlg#{author}.tlg#{work}"]
+        end
+
+        def diorisis(meta)
+          author, work = meta.values_at("tlg_author", "tlg_id")
+          author && work ? ["cts:tlg#{author}.tlg#{work}"] : []
+        end
+
+        # A LASLA code names the work, a trailing number its book
+        # ("CaesBG1" is book 1 of the Gallic War): a book is an excerpt.
+        def lasla(id, meta)
+          @lasla_works ||= SentenceIdentity.load_table.lasla_works
+          code = meta["lasla_code"].to_s
+          work = @lasla_works[code.sub(/\d+\z/, "")]
+          return nil unless work
+
+          @excerpts << id if code.match?(/\d\z/)
+          "cts:#{work}"
+        end
+
+        def pta(meta)
+          ids = meta["identifiers"].is_a?(Hash) ? meta["identifiers"] : {}
+          [meta["tlg"].to_s.match?(/\Atlg\d{4}\.tlg\d{3}\z/) ? "cts:#{meta['tlg']}" : nil,
+           clavis("cpg", meta["cpg"] || ids["CPG"]), clavis("pinakes", ids["Pinakes-Oeuvre"])]
+        end
+
+        def cllg_sc(urn, meta)
+          editions = Array(meta["editions"]).grep(Hash).map { |edition| edition["identifiers"] }
+          [meta["identifiers"], *editions].grep(Hash).flat_map do |set|
+            [clavis("cpg", set["CPG"]), clavis("pinakes", set["pinakes"])]
+          end + [clavis("pinakes", urn[/\Apinakes:(\d+):/, 1])]
+        end
+
+        def clavis(family, value)
+          value = value.to_s.strip
+          value.match?(/\A\d[\d.]*\z/) ? "#{family}:#{value}" : nil
+        end
+
+        # "108370", or upstream's link "<a href='…/text/107926'>107926</a>".
+        def trismegistos(value)
+          number = value.to_s[/\A\s*(\d+)\s*\z/, 1] || value.to_s[%r{trismegistos\.org/text/(\d+)}, 1]
+          number && "tm:#{number}"
+        end
+
+        def tm_fields
+          TM_FIELDS.each do |path, slugs|
+            value = Sequel.function(:json_extract, Sequel[:documents][:metadata_json], path)
+            insert(live(slugs).where(Sequel.lit("CAST(? AS TEXT) GLOB '[0-9]*'", value))
+                              .select_map([Sequel[:documents][:id], value.as(:value)])
+                              .map { |id, number| [id, "tm:#{number}", "same"] })
+          end
+        end
+
+        def pointer_fields
+          POINTER_FIELDS.each do |slug, fields|
+            fields.each do |path, template|
+              value = Sequel.function(:json_extract, Sequel[:documents][:metadata_json], path)
+              rows = live([slug]).exclude(value => nil).select_map([Sequel[:documents][:id], value.as(:value)])
+              insert(rows.select { |_id, number| number.to_s.match?(/\A\d+\z/) }
+                         .map { |id, number| [id, format(template, number), "same"] })
+            end
+          end
+        end
+
+        def related_lists
+          ids = @source_ids.values_at(*RELATED_SOURCES).compact
+          return if ids.empty?
+
+          rows = @catalog.from(:documents, Sequel.lit("json_each(documents.metadata_json, '$.related') AS related"))
+                         .where(Sequel[:documents][:source_id] => ids, Sequel[:documents][:withdrawn] => false)
+                         .where(Sequel.lit("json_valid(documents.metadata_json)"))
+                         .select_map([Sequel[:documents][:id], Sequel[:documents][:urn], Sequel[:related][:value]])
+          insert(rows.filter_map { |id, urn, value| related_token(id, urn, value.to_s) })
+        end
+
+        def related_token(id, urn, value)
+          case value
+          when /\Atm:(\d+)\z/ then [id, "tm:#{Regexp.last_match(1)}", "same"]
+          when /\Aedcs:(\d+)\z/ then [id, "urn:nabu:edcs:#{Regexp.last_match(1)}", "same"]
+          when /\Aedr:(\d+)\z/ then [id, format("urn:nabu:edr:edr%06d", Regexp.last_match(1).to_i), "same"]
+          when /\Aphi:(\d+)\z/ then [id, "phi:#{Regexp.last_match(1)}", "same"]
+          when RECORD_URN
+            target = value.sub(/:([PQ]\d+)\z/) { ":#{Regexp.last_match(1)}" }
+            kind = target.match?(COMPOSITE_URN) && !urn.match?(/:[qQ]\d+\z/) ? "witness" : "same"
+            [id, target, kind]
+          end
+        end
+
+        def declared_holders
+          ids = live.where(Sequel[:documents][:urn] => @declared.holders.map(&:urn)).select_hash(:urn, :id)
+          rows = []
+          @declared.holders.each do |holder|
+            id = ids[holder.urn]
+            next @declared_missing << holder.urn if id.nil?
+
+            @declared_roles[id] = holder.role
+            rows << [id, holder.key, "same"]
+          end
+          insert(rows)
+        end
+
+        # A document whose own urn another holding names carries it too.
+        def self_urns
+          targets = tokens.where(Sequel.lit("token GLOB 'urn:*'")).select(:token)
+          insert(live.where(Sequel[:documents][:urn] => targets).select_map(%i[id urn]).map do |id, urn|
+            [id, urn, "same"]
+          end)
+        end
+
+        # -- the union --------------------------------------------------------
+
+        def union
+          shared = tokens.where(kind: "same").select(:token).group(:token)
+                         .having(Sequel.function(:count, :document_id).distinct > 1)
+          witnessed = tokens.where(kind: "witness").select(:token)
+          pairs = tokens.where(kind: "same").where(Sequel.|({ token: shared }, { token: witnessed }))
+                        .distinct.select_map(%i[document_id token])
+          parent = {}
+          root = lambda do |doc|
+            doc = parent[doc] = parent[parent[doc]] while parent[doc] != doc
+            doc
+          end
+          first = {}
+          pairs.each do |doc, token|
+            parent[doc] ||= doc
+            if (seen = first[token]) then parent[root.call(doc)] = root.call(seen)
+            else first[token] = doc
+            end
+          end
+          components = Hash.new { |hash, key| hash[key] = Component.new(Set.new, {}, Set.new) }
+          pairs.map(&:first).each { |doc| components[root.call(doc)].documents << doc }
+          tokens.where(kind: "witness").distinct.select_map(%i[document_id token]).each do |doc, token|
+            holder = first[token]
+            component = components[holder ? root.call(holder) : "witness:#{token}"]
+            component.tokens << token
+            component.witnesses[doc] ||= token unless component.documents.include?(doc)
+          end
+          components.values.select { |component| (component.documents.size + component.witnesses.size) > 1 }
+        end
+
+        # -- the write --------------------------------------------------------
+
+        def write(components)
+          ids = components.flat_map { |component| component.documents.to_a + component.witnesses.keys }.uniq
+          info = document_info(ids)
+          own = own_tokens(components.flat_map { |component| component.documents.to_a })
+          works = components.map { |component| shape(component, info, own) }.sort_by { |work| work.fetch(:key) }
+          @catalog.transaction do
+            @catalog[HOLDINGS].delete
+            @catalog[WORKS].delete
+            works.each_with_index do |work, index|
+              @catalog[WORKS].insert(work.fetch(:row).merge(id: index + 1))
+              @catalog[HOLDINGS].import(%i[work_id document_id role basis],
+                                        work.fetch(:holdings).map { |holding| [index + 1, *holding] })
+            end
+          end
+          summarize(works)
+        end
+
+        def summarize(works)
+          Summary.new(works: works.size, documents: works.sum { |work| work.fetch(:holdings).size },
+                      by_family: works.map { |work| WorkRegistry.family(work.fetch(:key)) }.tally,
+                      declared: @declared_roles.size, declared_missing: @declared_missing,
+                      conflations: works.count { |work| work.fetch(:canonical) > 1 }, seconds: 0)
+        end
+
+        def document_info(ids)
+          ids.each_slice(5_000).with_object({}) do |slice, info|
+            @catalog[:documents].join(:sources, id: :source_id).where(Sequel[:documents][:id] => slice)
+                                .select(Sequel[:documents][:id], Sequel[:documents][:urn], Sequel[:documents][:title],
+                                        Sequel[:documents][:language], Sequel[:sources][:slug])
+                                .each { |row| info[row.fetch(:id)] = row }
+          end
+        end
+
+        def own_tokens(ids)
+          ids.each_slice(5_000).with_object(Hash.new { |hash, key| hash[key] = [] }) do |slice, own|
+            tokens.where(kind: "same", document_id: slice).distinct.select_map(%i[document_id token])
+                  .each { |doc, token| own[doc] << token }
+          end
+        end
+
+        def shape(component, info, own)
+          identifiers = (component.documents.flat_map { |doc| own[doc] } + component.tokens.to_a).uniq.sort
+          key = identifiers.min_by { |token| rank(token) }
+          docs = (component.documents.to_a + component.witnesses.keys).filter_map { |doc| info[doc] }
+          language = work_language(key, docs)
+          holdings = docs.map do |doc|
+            id = doc.fetch(:id)
+            role = role(id, doc, component, language)
+            basis = if @declared_roles.key?(id) then "declared"
+                    elsif component.witnesses.key?(id) then component.witnesses[id]
+                    else own[id].min_by { |token| rank(token) }
+                    end
+            [id, role, basis.to_s]
+          end
+          roles = holdings.to_h { |id, role, _basis| [id, role] }
+          { key: key, holdings: holdings.sort,
+            canonical: identifiers.count { |token| token.match?(/\Acts:(?:tlg|phi|stoa)\d/) },
+            row: { key: key, title: title(docs, roles, language), language: language,
+                   identifiers: JSON.generate(identifiers), names: names(docs, identifiers),
+                   documents: holdings.size } }
+        end
+
+        def rank(token)
+          family = token_family(token)
+          sub = family == "cts" && !token.delete_prefix("cts:").match?(CANONICAL_GROUP) ? 1 : 0
+          [FAMILY_RANK.index(family) || FAMILY_RANK.size, sub, token]
+        end
+
+        def token_family(token)
+          return "declared" if @declared.holders.any? { |holder| holder.key == token }
+          return "composite" if token.match?(COMPOSITE_URN)
+          return "record" if token.start_with?("urn:")
+
+          token.split(":", 2).first
+        end
+
+        def role(id, doc, component, language)
+          return @declared_roles[id] if @declared_roles.key?(id)
+          return "witness" if component.witnesses.key?(id)
+          return "excerpt" if @excerpts.include?(id)
+          return "translation" if language && doc.fetch(:language) != language
+
+          "edition"
+        end
+
+        def work_language(key, docs)
+          group = key.to_s[/\Acts:([a-z]+)\d/, 1]
+          return GROUP_LANGUAGE[group] if GROUP_LANGUAGE.key?(group)
+
+          originals = docs.reject do |doc|
+            TRANSLATION_SOURCES.include?(doc.fetch(:slug)) || @declared_roles.key?(doc.fetch(:id))
+          end
+          tally = originals.filter_map { |doc| doc.fetch(:language) }.tally
+          tally.min_by { |language, count| [-count, language] }&.first
+        end
+
+        # The commonest edition title in the work's language (an author
+        # prefix "Homer — " and a CDLI exemplar tail ", ex. 065" dropped),
+        # the shortest on a tie; any holding's title when no edition has one.
+        def title(docs, roles, language)
+          pool = docs.select { |doc| roles[doc.fetch(:id)] == "edition" && doc.fetch(:language) == language }
+          pool = docs if pool.none? { |doc| doc.fetch(:title) }
+          titles = pool.filter_map { |doc| short_title(doc.fetch(:title)) }
+          titles.tally.min_by { |text, count| [-count, text.length, text] }&.first
+        end
+
+        def short_title(title)
+          text = title.to_s.split(" — ").last.to_s.sub(/, ex\. \d+\z/, "").strip
+          text.empty? ? nil : text
+        end
+
+        def names(docs, identifiers)
+          forms = docs.flat_map { |doc| [doc.fetch(:title), short_title(doc.fetch(:title))] }
+          forms += identifiers.flat_map { |token| [token, token.sub(/\A(?:cts|tm|cpg|pinakes|phi):/, "")] }
+          forms += identifiers.grep(/\Atoh:/).map { |token| token.delete(":") }
+          folded = forms.compact.map { |form| WorkRegistry.fold(form) }.reject(&:empty?).uniq.sort
+          "\n#{folded.join("\n")}\n"
+        end
+      end
+    end
+  end
+end

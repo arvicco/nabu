@@ -6,8 +6,10 @@ sources:
     # (config/lect_facet_rules.yml) — the letters found in Novgorod, Staraya
     # Russa and Torzhok onto Old Novgorodian (orv/novg); the other towns'
     # letters stay bare orv. The Karelian charm 292 (krl), the German charm
-    # 753 (goh), the Latin psalm 488 (lat) and the Greek votive 552 (grc)
-    # resolve on their registry anchors.
+    # 753 (goh) and the Greek votive 552 (grc) resolve on their registry
+    # anchors; the Latin liturgical text 488 (lat, 1380–1400) takes the
+    # Ecclesiastical register lat/ecc by its per-source override
+    # (config/lect_overrides.yml) instead of a date-band stage.
     dating: {posture: dated, note: "every letter carries gramoty.ru's conventional date band
         (date_interval, 20 or 25 years — 1025–1050 to 1450–1500) → the :structured envelope; the
         label rides raw with its qualifier ('с вероятным смещением назад'); the stratigraphic and

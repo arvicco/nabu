@@ -447,8 +447,12 @@ class DerivabilityWritersTest < Minitest::Test
   # by test_the_reuse_postings_store_writes_only_through_its_gateway).
   # tool_bootstrap deletes its downloaded sqlite-vec tarball under
   # tools/ after the sha check and unpack — `rake tools:*` scratch,
-  # outside the three permanent folders.
+  # outside the three permanent folders. backup/generations writes each
+  # generation's marker file and prunes old generations on the BACKUP
+  # VOLUME — a copy of the library kept outside the tree, never the
+  # library's own state (the box-transfer kind, like reconstruction/).
   WRITER_ALLOWLIST = %w[
+    nabu/backup/generations.rb
     nabu/store/text_normalized_diet.rb
     nabu/ops/rebuild_census.rb nabu/ops/db_snapshot.rb
     nabu/index_watcher.rb
@@ -557,8 +561,11 @@ class DerivabilityWritersTest < Minitest::Test
   # else; and every file that names the store's path is a deliberate
   # reader or a pass-through to the gateway. (nabu/cli/reconstruct.rb:
   # reader — the plan card's measured mine times via MinedLinks.layers_at,
-  # a read-only open.)
+  # a read-only open. nabu/backup/instance_homes.rb: names the path in the
+  # backup's inventory of instance homes and measures its size — never
+  # opens it.)
   MINED_PATH_ALLOWLIST = %w[
+    nabu/backup/instance_homes.rb
     nabu/cli/admin.rb nabu/cli/links.rb nabu/cli/reconstruct.rb nabu/config.rb nabu/health/invariants.rb
     nabu/health/local_check.rb
     nabu/links_mine_commands.rb nabu/mined_layers.rb nabu/rebuild.rb nabu/store/index_maintenance.rb

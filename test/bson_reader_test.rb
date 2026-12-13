@@ -14,7 +14,7 @@ class BsonReaderTest < Minitest::Test
 
   def test_raw_documents_split_on_their_length_prefixes_and_cover_the_file
     raws = raw_documents
-    assert_equal 36, raws.size
+    assert_equal 39, raws.size
     assert_equal File.size(ENTRIES), raws.sum(&:bytesize)
     raws.each { |raw| assert_equal raw.bytesize, raw.unpack1("l<") }
   end

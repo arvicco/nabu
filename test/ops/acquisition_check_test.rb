@@ -82,6 +82,114 @@ class AcquisitionCheckTest < Minitest::Test
     end
   end
 
+  # A crawl writes the run ledger only when it LOADS: a crawl running for
+  # days, fetching all along, has no ledger row until its first load. Its
+  # own activity (live, a run card, a slice) counts as the source running.
+  def test_a_crawl_running_or_crawled_since_the_merge_counts_though_it_never_loaded
+    plan = "# P173\nAcquisition segment: slices below.\n"
+    with_board(plan_name: "p173-plan.md", plan_text: plan) do |dir, adapters, ledger, _db|
+      quiet = check(dir, adapters, ledger)
+      assert_match(/rail source wellcome has never run/, quiet.findings.join("\n"))
+
+      fetched = ->(slug) { Date.new(2026, 11, 21) if slug == "wellcome" }
+      active = Nabu::Ops::AcquisitionCheck.new(boards_dir: dir, adapters_dir: adapters, ledger_path: ledger,
+                                               crawl_activity: fetched)
+      assert_predicate active.run, :clean?, active.run.findings.join("\n")
+
+      stale = Nabu::Ops::AcquisitionCheck.new(boards_dir: dir, adapters_dir: adapters, ledger_path: ledger,
+                                              crawl_activity: ->(_slug) { Date.new(2026, 11, 2) })
+      assert_match(/rail source wellcome last ran 2026-11-02 — before/, stale.run.findings.join("\n"))
+    end
+  end
+
+  RosterRow = Struct.new(:slug, :state, :last_event_at, keyword_init: true)
+  CrawlCard = Struct.new(:kind, :scope, :live, :started_at, :heartbeat_at, :finished_at, keyword_init: true) do
+    def live? = live
+  end
+
+  def test_a_complete_crawl_owes_no_slice
+    today = Date.new(2026, 12, 13)
+    rows = [RosterRow.new(slug: "done", state: "complete", last_event_at: Time.utc(2026, 11, 24)),
+            RosterRow.new(slug: "parked", state: "stopped", last_event_at: Time.utc(2026, 11, 24))]
+    activity = Nabu::Ops::AcquisitionCheck.crawl_activity(rows: rows, cards: [], today: today)
+
+    assert_equal today, activity.call("done"), "nothing is left to fetch, so no slice can be owed"
+    assert_equal Date.new(2026, 11, 24), activity.call("parked")
+  end
+
+  def test_crawl_activity_reads_live_crawls_as_today_and_otherwise_the_newest_crawl_event
+    today = Date.new(2026, 12, 13)
+    rows = [RosterRow.new(slug: "running", state: "running", last_event_at: Time.utc(2026, 12, 1)),
+            RosterRow.new(slug: "sliced", state: "stopped", last_event_at: Time.utc(2026, 12, 5, 10)),
+            RosterRow.new(slug: "carded", state: "stopped", last_event_at: Time.utc(2026, 11, 1)),
+            RosterRow.new(slug: "live-card", state: "stopped", last_event_at: nil),
+            RosterRow.new(slug: "quiet", state: "never-run", last_event_at: nil)]
+    cards = [CrawlCard.new(kind: "crawl", scope: "carded", live: false, started_at: Time.utc(2026, 12, 2),
+                           heartbeat_at: Time.utc(2026, 12, 3), finished_at: nil),
+             CrawlCard.new(kind: "load", scope: "quiet", live: true, started_at: Time.utc(2026, 12, 12)),
+             CrawlCard.new(kind: "crawl", scope: "live-card", live: true, started_at: Time.utc(2026, 11, 2))]
+    activity = Nabu::Ops::AcquisitionCheck.crawl_activity(rows: rows, cards: cards, today: today)
+
+    assert_equal today, activity.call("running")
+    assert_equal Date.new(2026, 12, 5), activity.call("sliced")
+    assert_equal Date.new(2026, 12, 3), activity.call("carded")
+    assert_equal today, activity.call("live-card")
+    assert_nil activity.call("quiet"), "a load card is no crawl"
+    assert_nil activity.call("unknown")
+  end
+
+  # The register's recent row shapes, copied with the identifiers
+  # neutralized (phase numbers, pull-request numbers, commit ids and
+  # titles): an upper-case MERGED, a timestamp after the date, "by the
+  # owner" between the word and the date, a second (sister) merge on the
+  # newest row's own Time line, a later "merged" in a row's body, and an
+  # open pull request. Newest first, as the register is kept.
+  RECENT_ROWS = <<~REG
+    # Phase register — the cost-and-yield ledger
+
+    ---
+
+    ## P905 · A phase
+    **Time: 2h23m adoption→handover** ; PR #85 MERGED 2026-12-13 (https://github.com/example/repo/pull/85, merge commit 0000001) and sister PR #11 MERGED 2026-12-13 (merge commit 0000002); both branches deleted.. **Summary:** text.
+
+    ## P904 · A phase
+    **Time: 2h30m (adoption 2026-12-12T23:22:36Z → gate handover; lanes; suite runs); PR #84 MERGED 2026-12-12 (https://github.com/example/repo/pull/84, merge commit 0000003; branch deleted).**
+    - **Shipped:**
+      - a sister mint merged 2026-12-14 and synced
+
+    ## P903 · A phase
+    **Time: 3h50m (adoption → gate handover); PR #83 MERGED 2026-12-11T13:59:30Z (merge commit 0000004; sister #59 merged 13:59:18Z); branch deleted 2026-12-12.**
+
+    ## P902 · A phase
+    **Time: 1h46m (adoption → gate handover); PR #82 MERGED by the owner 2026-12-10 (merge 0000005); sister PR #58 merged the same day.**
+
+    ## P901 · A phase
+    **Time: 3h46m adoption→gate handover (wall time dominated by the first syncs + index); PR #81 open.** The even phase.
+
+    ## P900 · A phase
+    **Time: 4h41m adoption→gate handover; PR #80 merged 2026-11-13; the owner's full rebuild ran on the merged head (10h29m, clean).**
+  REG
+
+  def test_the_previous_merge_is_read_from_the_registers_recent_row_shapes
+    plan = "# P907\nAcquisition segment: slices below.\n"
+    with_board(plan_name: "p907-plan.md", plan_text: plan, register: RECENT_ROWS) do |dir, adapters, ledger, db|
+      db[:runs].insert(source_slug: "wellcome", started_at: Time.utc(2026, 12, 11), status: "succeeded")
+      report = check(dir, adapters, ledger)
+
+      assert_equal ["rail source wellcome last ran 2026-12-11 — before the previous phase's merge (2026-12-12); " \
+                    "it owes slices (the per-phase schedule it declares in code)"], report.findings
+    end
+  end
+
+  def test_one_merge_date_per_phase_row_so_two_merges_on_the_newest_row_never_shadow_the_previous_phase
+    register = RECENT_ROWS.sub("PR #84 MERGED 2026-12-12", "PR #84 MERGED 2026-12-13")
+    with_board(plan_name: "p907-plan.md", plan_text: "Acquisition segment.\n", register: register) do |dir, adapters,
+                                                                                                         ledger, db|
+      db[:runs].insert(source_slug: "wellcome", started_at: Time.utc(2026, 12, 12), status: "succeeded")
+      assert_match(/previous phase's merge \(2026-12-13\)/, check(dir, adapters, ledger).findings.join("\n"))
+    end
+  end
+
   ROSTER = <<~MD
     # Source Acquisition Plan
 

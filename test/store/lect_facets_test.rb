@@ -160,6 +160,29 @@ module Store
       refute_includes stats_rows.map { |kind, key, _| [kind, key] }, %w[lect grc:koi]
     end
 
+    # A sync lands new documents of one source: its slice is recomputed
+    # (the new codemap document gains its row, a stale row goes), other
+    # sources stay untouched, and the census keys it moves are re-counted.
+    def test_refresh_source_recomputes_one_sources_slice_and_its_census_keys
+      Nabu::Store::LectFacets.rebuild!(catalog: @catalog, registry: registry)
+      plain = @catalog[:sources].where(slug: "plain").get(:id)
+      fresh = @catalog[:documents].insert(source_id: plain, urn: "urn:m:fresh", language: "la-med",
+                                          content_sha256: "x")
+      @catalog[:document_facets].insert(document_id: @docs["urn:m:identity"], facet: "lect", value: "stale:row")
+      @catalog[:document_facets].insert(document_id: @docs["urn:m:override"], facet: "lect", value: "other:row")
+      @catalog[:document_facets].where(document_id: @docs["urn:m:override"], value: "roa:pro").delete
+
+      count = Nabu::Store::LectFacets.refresh_source!(catalog: @catalog, registry: registry, slug: "plain")
+
+      assert_equal 2, count
+      rows = lect_rows
+      assert_equal "lat:med", rows[fresh], "the newly loaded document is staged"
+      refute_includes rows.keys, @docs["urn:m:identity"], "a stale row of the source goes"
+      assert_equal "other:row", rows[@docs["urn:m:override"]], "another source's rows stay as they were"
+      assert_includes stats_rows, ["lect", "lat:med", 2]
+      assert_includes stats_rows, ["bare", "lat", 1]
+    end
+
     def test_stats_match_a_live_aggregation_after_any_sequence
       Nabu::Store::LectFacets.rebuild!(catalog: @catalog, registry: registry)
       live = @catalog[:document_facets]

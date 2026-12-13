@@ -1,0 +1,38 @@
+# config/works.yml — the ruled exceptions of the work registry
+# (Store::WorkRegistry; docs/architecture.md §10, the work registry).
+#
+# The registry is derived: documents are filed under a work by the
+# identifiers their own data carries (CTS works, TLG numbers, Tohoku
+# numbers, Trismegistos numbers, CDLI P/Q numbers, record cross-
+# references). This file declares the holders the data cannot place —
+# each under the work key it joins, with its role (edition, witness,
+# translation or excerpt) and the evidence, read from the held record.
+# A declared holder the catalog does not hold is reported, never an error.
+#
+# works:
+#   <work key>:
+#     - urn: <document urn>
+#       role: <edition|witness|translation|excerpt>
+#       evidence: <what in the held record says so>
+works:
+  # Homer, Iliad. The DCLP papyri carry their own Trismegistos number (the
+  # papyrus), not the work's; their records name the work.
+  cts:tlg0012.tlg001:
+    - urn: urn:nabu:dclp:60896
+      role: witness
+      evidence: 'DCLP keywords "Homerus; Ilias 01.152-181"; title "Iliad I 152-181"'
+    - urn: urn:nabu:dclp:60764
+      role: witness
+      evidence: 'DCLP keywords "Homerus; Ilias 08.169-177, 198-213, 306-324"; title "Iliad VIII 169-324"'
+    - urn: urn:nabu:dclp:60253
+      role: witness
+      evidence: 'DCLP title "Iliad 14.311-326 with interlinear explanations" (keywords: scholia minora)'
+    - urn: urn:nabu:dclp:61066
+      role: witness
+      evidence: 'DCLP title "Small fragments of a papyrus codex of the Iliad"'
+    - urn: urn:nabu:openiti:1343SulaymanBustani.Iliadha.Hindawi085205353-ara1
+      role: translation
+      evidence: 'OpenITI META "Title: الإلياذة", "Author: هوميروس" (Homer); Sulayman al-Bustani''s Arabic Iliad'
+    - urn: urn:nabu:korba:HomPrzybIliada
+      role: translation
+      evidence: 'KorBa header author "Homerus", title "Iliady Księga Pierwsza" (a Polish rendering of book 1, dated 1790)'

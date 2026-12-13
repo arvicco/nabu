@@ -1,0 +1,24 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Each fixture is a tree-verbatim trim (whole tree blocks copied byte for
+# byte, joined by the file's own blank line) of one of the 14 corpus files,
+# so whole: false — a raw GET returns the FULL file and is fetched for
+# URL-liveness only, never byte-compared. Re-apply the README trim after any
+# refresh.
+source: pomic
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: cam/cam.psd
+    url: https://www.dias.ie/wp-content/uploads/2014/04/cam.psd
+    whole: false
+    trim: trees cam.0-cam.4 and cam.25 (38 upstream) (33,620 B -> 4,914 B)
+  - path: mass/mass.psd
+    url: https://www.dias.ie/wp-content/uploads/2014/04/mass.psd
+    whole: false
+    trim: trees mass.36, mass.37, mass.37 (the repeated ID) (53 upstream) (59,849 B -> 10,061 B)
+  - path: fr/fr.psd
+    url: https://www.dias.ie/wp-content/uploads/2014/04/fr.psd
+    whole: false
+    trim: trees fr.139, fr.140, fr.141 and the second fr.140 (196 upstream) (106,237 B -> 1,101 B)

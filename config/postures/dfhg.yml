@@ -1,0 +1,20 @@
+sources:
+  dfhg:
+    # kind: machine-postured (kind_map source_kind historiography).
+    lect: {posture: dates, note: "each record's language read from its text (Greek letters the
+        majority → grc; Latin script → lat, or fra on French accents/function words — Langlois'
+        Armenian historians in volume 5 part 2); the document takes its records' majority. The
+        date-band inference stages over the per-volume composition span: volume 3 (247 BC–306 CE)
+        falls inside grc:koi; volumes 1, 2 and 4 straddle band edges and stay bare grc, as do the
+        undated volume 5 and the Latin and French documents. Coarse by declaration: the quotation's
+        wording is often the witness's (a Byzantine lexicon's epitome of a Hellenistic historian)"}
+    dating: {posture: partial, note: "upstream's own volume descriptions (the repo READMEs) give
+        each volume's span — vol. 1 6th–2nd c. BC, vol. 2 520–247 BC, vol. 3 247 BC–306 CE, vol. 4
+        306–610 CE — as date class composition (basis volume, the cgpg precedent) on 530 of 552
+        documents; volume 5 (both parts) and volume 2's three whole histories (Diodorus, Polybius,
+        Dionysius of Halicarnassus, named beside the span) are undated and fall back to the printed
+        volume's year (edition_year, class edition)"}
+    places: {posture: unplaced, note: "the files name no place of composition; the imprint Paris is
+        the printer's, and the place names inside the fragments are content, not metadata"}
+    script: {posture: implied, note: "Greek in polytonic Greek letters, Latin and French in the Latin
+        alphabet, as Müller printed them (his circumflexed Latin genitives kept)"}

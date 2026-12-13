@@ -15,3 +15,11 @@ atmo:   # P107-4
   # declared honest-coarse ("Turki" = late Chagatai / early modern
   # Uyghur; a finer node is a future registry call). CC BY-SA 4.0
   # verbatim on the project's licensing page.
+  # FROZEN AT CAPTURE: the project host was retired and redirects every
+  # path to the Archive-It capture of 2026-09-16
+  # (https://wayback.archive-it.org/219/20260916124811/https://uyghur.linguistics.indiana.edu);
+  # the fetch reads that capture. Compared 2026-12-13: the index and all
+  # 15 published transcripts are byte-identical to the held copy, so URNs
+  # and counts are unchanged (15 documents / 4,934 lines). No new content
+  # can arrive; a re-fetch only reproduces the snapshot. The licence page
+  # in the capture reads the same CC BY-SA 4.0 sentence.

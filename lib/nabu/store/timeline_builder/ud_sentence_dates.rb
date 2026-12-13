@@ -28,9 +28,10 @@ module Nabu
       # Plus the treebank-level DERIVED claims (UD v2.19): the Zhelekhivka
       # articles' and the 1526 New Testament's years from their own newdoc
       # ids, and DIPI's Ashokan edicts — the reign band, placed by site.
-      # Every claim dates the text itself (the letter, the charter, the
+      # Every such claim dates the text itself (the letter, the charter, the
       # pyramid inscription, the newspaper article, the edict) — the
-      # artifact class (date_class NULL).
+      # artifact class (date_class NULL). The one exception: UD_Latin-CIRCSE's
+      # classical texts date by their authors' lives, class composition.
       #
       # Rows (axis_source "ud-sentences"):
       #   * a passage-grain run per stretch of consecutive sentences sharing
@@ -81,7 +82,16 @@ module Nabu
         #                  1314_Atir_…, 1425_Style_…) — the date each README
         #                  gives its texts (read at r2.19, 2026-12-12); raw
         #                  = the year_name prefix
+        #   sent_id_authors — UD_Latin-CIRCSE: the sent_id names the text
+        #                  (Latin_SenecaYounger_HercF_poetry-1, TacGerma-Q-01-1),
+        #                  and each text dates by its author's life, class
+        #                  composition (the work's era, not a witness's):
+        #                  Seneca the Younger c. 4 BCE – 65 CE, Tacitus
+        #                  c. 56 – c. 120 (the handbook dates — OCD⁴)
         SENT_ID_YEAR = /\A((\d{4})(?:-(\d{4}))?_[^_]+)_/
+        SENECA = [[-4, 65, "range"], "Seneca the Younger (c. 4 BCE – 65 CE)"].freeze
+        TACITUS = [[56, 120, "range"], "Tacitus (c. 56 – c. 120)"].freeze
+        COMPOSITION = "composition"
         DERIVED = {
           "ukrainian-zhelekhivka" => { newdoc_year: /_(\d{4})\z/ },
           "swedish-modern" => { newdoc_year: /\ANT(\d{4}):/ },
@@ -92,7 +102,10 @@ module Nabu
           },
           "old-occitan-corag" => { sent_id_year: SENT_ID_YEAR },
           "old-french-altm" => { sent_id_year: SENT_ID_YEAR },
-          "middle-french-altm" => { sent_id_year: SENT_ID_YEAR }
+          "middle-french-altm" => { sent_id_year: SENT_ID_YEAR },
+          "latin-circse" => {
+            sent_id_authors: { /\ALatin_SenecaYounger_/ => SENECA, /\ASenPhoen-/ => SENECA, /\ATacGerma-/ => TACITUS }
+          }
         }.freeze
 
         module_function
@@ -212,6 +225,7 @@ module Nabu
             return { key: [newdoc, newdoc, nil], raw: newdoc, bounds: [year, year, "year"], place: nil }
           end
           return sent_id_claim(newdoc, urn, rule[:sent_id_year]) if rule[:sent_id_year]
+          return author_claim(newdoc, urn, rule[:sent_id_authors]) if rule[:sent_id_authors]
 
           site = urn.to_s.split(":").last.to_s.split("-").first
           place = rule[:sites][site]
@@ -228,6 +242,17 @@ module Nabu
           return nil if bounds.nil?
 
           { key: [newdoc, match[1], nil], raw: match[1], bounds: bounds, place: nil }
+        end
+
+        # The sent_id_authors claim: the author's life of the text the
+        # sentence's sent_id names (class composition), or nil when no
+        # pattern names it.
+        def author_claim(newdoc, urn, authors)
+          sent_id = urn.to_s.split(":").last.to_s
+          _, (bounds, raw) = authors.find { |pattern, _| pattern.match?(sent_id) }
+          return nil unless bounds
+
+          { key: [newdoc, raw, nil], raw: raw, bounds: bounds, place: nil, date_class: COMPOSITION }
         end
 
         # A date claim → [not_before, not_after, precision], or nil. ";"
@@ -275,18 +300,22 @@ module Nabu
         def envelope_row(document_id, runs)
           dated = runs.select { |run| run[:bounds] }
           places = runs.filter_map { |run| run[:place] }.uniq
+          classes = dated.map { |run| run[:date_class] }.uniq
           row(document_id, envelope_bounds(dated), envelope_raw(dated), places.empty? ? nil : places.join("; "),
-              nil, nil)
+              nil, nil, date_class: classes.size == 1 ? classes.first : nil)
         end
 
         def run_row(document_id, run)
-          row(document_id, run[:bounds], run[:raw], run[:place], run[:from_seq], run[:to_seq])
+          row(document_id, run[:bounds], run[:raw], run[:place], run[:from_seq], run[:to_seq],
+              date_class: run[:date_class])
         end
 
-        def row(document_id, bounds, raw, place, from_seq, to_seq)
+        # date_class: NULL (the artifact's own date) except the composition
+        # claims (sent_id_authors).
+        def row(document_id, bounds, raw, place, from_seq, to_seq, date_class: nil)
           { document_id: document_id,
             not_before: bounds&.at(0), not_after: bounds&.at(1), precision: bounds&.at(2),
-            date_raw: raw, place_name: place,
+            date_raw: raw, place_name: place, date_class: date_class,
             passage_seq_from: from_seq, passage_seq_to: to_seq,
             axis_source: AXIS_SOURCE }
         end

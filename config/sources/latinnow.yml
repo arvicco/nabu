@@ -1,0 +1,33 @@
+latinnow:
+  adapter: Nabu::Adapters::Latinnow
+  adopted: "2026-12-13"
+  axes: [epigraphy]
+  # The edh/edr/edcs epigraphy precedent: damaged Latin inscriptions are the
+  # trigram fragment desk's designed constituency, and silver lemmas land
+  # only where Lewis-Short attests them.
+  fuzzy_index: true
+  lemma_dictionary_filter: true
+  wired: true    # first sync verified 2026-12-13. EXPECTED FIRST SYNC (whole-table dry parse through the adapter, 2026-12-13,
+                 # upstream commit d89def076efda0ccb8ef4dcbbc2309ff1649cc16):
+                 # bin/nabu sync latinnow — one sparse git clone (the three tables + readme,
+                 # ~42 MB of tables; the GIS layers and the zipped EAGLE table stay
+                 # outside the cone). EXPECT 37,106 docs / 37,106 passages, 0
+                 # errored; skipped by rule 92,396 (EDCS 67,053, EDH 20,940, RIG 427 — held
+                 # first-party as edcs/edh/riig; 3,650 rows without a text; 278 texts
+                 # without a letter; 48 GR placeholders), 0 unrecognized: 129,502 rows in
+                 # all, the count the readme advertises. Parse ~10 s single-process
+                 # measured. Eyeball nabu show urn:nabu:latinnow:300066 (RIB 66, the
+                 # Lympne altar of L. Aufidius Pantera) and 5 random, probe
+                 # nabu search "Pantera", then flip.
+  # LatinNow — the inscribed-objects database of the ERC project LatinNow
+  # (University of Nottingham, 2017–2023), released on GitHub as
+  # LatinNow/LatinNowProjectData (version 0.1). readme.md, verbatim: "The
+  # data released in this repository is licensed under the Creative Commons
+  # Attribute License (CC-BY-4.0)" → attribution. A THIRD-PARTY
+  # AGGREGATION: its texts come from RIB, Hispania Epigraphica Online,
+  # PETRAE, Ubi Erat Lupa, IGEP, Last Statues of Antiquity and the
+  # project's own sets, credited per document by the "collection" field;
+  # each collection is superseded here whenever a first-party route to it
+  # opens. The EDCS, EDH and RIG rows are skipped by rule (held as edcs,
+  # edh and riig). Version 0.1 of a closed project: re-syncs are manual.
+  sync_policy: manual

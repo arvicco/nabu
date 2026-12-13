@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="xdge_xml.css" type="text/css"?><?oxygen RNGSchema="xdge.rng" type="xml"?><TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="xdge2" xml:lang="spa">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>DGE en línea (2)</title>
+        <author>Diccionario Griego-Español</author>
+        <principal>Sabine Thuillier</principal>
+        <respStmt>
+          <resp>2012-2014: specification, encoding</resp>
+          <name>Sabine Thuillier (DGE)</name>
+        </respStmt>
+        <respStmt>
+          <resp>2012: data conversion, encoding</resp>
+          <name>Juan Rodríguez Somolinos (DGE)</name>
+        </respStmt>
+        <respStmt>
+          <resp>2012-2013: XML validations/transformations</resp>
+          <name>Frédéric Glorieux</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>CSIC</publisher>
+        <address>
+          <addrLine>C/ Albasanz, 26-28</addrLine>
+          <addrLine>28037 Madrid</addrLine>
+          <addrLine>tel. : +34 91 602 23 00</addrLine>
+          <addrLine>http://dge.cchs.csic.es/</addrLine>
+          <addrLine>dge@cchs.csic.es</addrLine>
+        </address>
+        <availability status="restricted">
+          <licence target="http://creativecommons.org/licenses/by-nc-sa/3.0/es/"> The contents may be copied, distributed and publicly communicated under the following conditions: Non-Commercial: We want to encourage scholarly and scientific use of our electronic resources; Share Alike: We allow derivative works to be created as long as they are subject to the same license; Attribution: We ask that any reference, copy or derivative publication of these resources include: a link to the URL of the latest version of the resource on our website; the date of the file consulted. Indication of the license for use and distribution should be expressly stated in this way when necessary. </licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl><title>Diccionario Griego-Español, vol. II</title> Madrid: Consejo Superior de Investigaciones Científicas 1991</bibl>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <entry type="xref" xml:id="ἄλλᾳ">
+        <form>
+          <orth type="lemma">ἄλλᾳ</orth>
+          <orth type="lemma">ἀλλᾷ</orth>
+        </form>
+        <xr><lbl>v.</lbl> <ref>ἄλλῃ</ref>.</xr>
+      </entry>
+      <entry type="xref" xml:id="ἀλλάβης">
+        <form>
+          <orth type="lemma">ἀλλάβης</orth>
+        </form>
+        <xr><lbl>v.</lbl> <ref>ἀλάβης</ref>.</xr>
+      </entry>
+      <entry ana="adv" xml:id="ἀλλάγδην">
+        <form>
+          <orth type="lemma">ἀλλάγδην</orth>
+        </form>
+        <sense xml:id="ἀλλάγδην_1">
+          <usg>adv.</usg>
+          <def>alternativamente</def>
+          <cit>
+            <quote xml:lang="grc">ἤματος ... δέ τε νυκτὸς ἔασιν ἀλλάγδην</quote>
+            <bibl><author>Doroth.</author><biblScope>323.4</biblScope></bibl>, cf.
+            <bibl><author>Hdn.Gr.</author><biblScope>1.508</biblScope></bibl>.
+          </cit>
+        </sense>
+        <etym><xr><lbl>Cf.</lbl> <ref>ἀλλαγή</ref></xr>.</etym>
+      </entry>
+    </body>
+  </text>
+</TEI>

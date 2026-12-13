@@ -3028,6 +3028,26 @@ module Store
       end
     end
 
+    # A source flagged fuzzy since the last build gets its WHOLE slice into
+    # the trigram lane, even on a delta run whose changed rows are few — so
+    # the row budget measures the slice that lane will actually write, and a
+    # large newly flagged source is rebuilt whole, never written in place.
+    def test_a_newly_flagged_source_past_the_budget_rebuilds_the_trigram_lane_on_a_delta_run
+      doc = make_document(urn: "urn:d:s")
+      %w[alpha beta gamma delta].each_with_index do |word, index|
+        make_passage(doc, urn: "urn:d:s:#{index + 1}", text_normalized: word, sequence: index, sha: sha_hex(word))
+      end
+      rebuild! # no fuzzy slugs — the source is outside the trigram lane
+      spy = BulkSpy.new
+      refresh!(delta: delta_of(upserted: %w[urn:d:s:2]), row_budget: 3, fuzzy_slugs: ["s"], progress: spy)
+
+      line = spy.stages.find { |stage| stage.start_with?("trigram lane: shadow build") }
+      refute_nil line, "the whole-slice write is over budget, so the lane is rebuilt (#{spy.stages.inspect})"
+      assert_includes line, "4 rows over the 3-row"
+      assert_equal %w[urn:d:s:1 urn:d:s:2 urn:d:s:3 urn:d:s:4], trigrams.select_map(:urn).sort
+      assert_equal %w[s], trigram_scope.select_map(:slug)
+    end
+
     EtaSpy = Struct.new(:etas) do
       def stage(label, eta: nil, **) = ((self.etas ||= {})[label] = eta)
       def load_tick(*); end

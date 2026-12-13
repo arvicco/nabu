@@ -1,0 +1,33 @@
+ennius:
+  adapter: Nabu::Adapters::Ennius
+  adopted: "2026-12-13"
+  axes: [classical]
+  wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of all six conllu_documents files through the adapter,
+                 # CIRCSE/QuintusEnniusOperaOmnia master 1ad7f23b of 2026-07-02, read
+                 # 2026-12-13): 6 documents / 750 passages (one per fragment: Annales 434,
+                 # Tragoediarum Fragmenta 202, Comoediarum Fragmenta 4, E fabulis incerti
+                 # nominis 49, Satura 18, Varia 43), 0 errored; 1 skipped-by-rule line only
+                 # if ttl/ is present (it lies outside the sparse cone). Upstream's README
+                 # advertises 763 fragments / 9,476 tokens and names the 13 fragments it
+                 # excluded — 763 − 13 = 750, exact; its tokens are the files' 9,476 token
+                 # lines incl. multiword ranges (886 sentence blocks, 9,265 words, 7,935
+                 # lemma-bearing, gold). Sparse cone [conllu_documents, README.md] ~1.3 MB;
+                 # parse ~1 s. Probe: nabu search "pedibus magnum pulsatis" → Annales
+                 # Fr. 001 (urn:nabu:ennius:annales:001); nabu search --lemma lacrimo
+                 # --source ennius → gold hits in the Annales and the comedies; then flip.
+  # Quintus Ennius opera omnia (CIRCSE, Università Cattolica, Milan; LiLa:
+  # Linking Latin): every surviving fragment of Ennius (239–169 BCE) — the
+  # Annales, the tragedies, comedies, Saturae and the minor works —
+  # lemmatized and part-of-speech tagged by hand from the annotation of an
+  # MA thesis and linked to the LiLa Lemma Bank (README) → gold; no trees.
+  # One document per subcorpus, one passage per fragment under the
+  # corpus's own running fragment number. Family digiliblt-conllu (the
+  # LilaFragmentsConlluParser member: no sent_id or text, the fragment
+  # citation the only address). The ttl/ RDF of the same texts is a
+  # rejected grain. The held mqdq source carries the same verses as plain
+  # text (Skutsch's Annales); not a gold source, so no same-sentence link.
+  # LICENSE (repository README, verbatim): "This resource is licensed under
+  # a Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+  # International License" → nc (the corpus RDF names the same licence,
+  # Wikidata Q42553662). Upstream last pushed 2026-07-02 → manual.
+  sync_policy: manual

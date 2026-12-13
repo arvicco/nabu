@@ -11,7 +11,8 @@ require "fileutils"
 #
 # Data-driven: one seeded corpus, one CASES table — a future surface joins
 # by adding a row (argv + the announcement its render must carry). The rows
-# pin TODAY's honesty vocabulary: the inner-window hint (all four search
+# pin TODAY's honesty vocabulary: plain search's filtered-walk note (and the
+# lemma walk's completed page), the inner-window hint (the other search
 # surfaces), the fuzzy scope line, the script-miss hint, define's P34-r2
 # render-cap tail, list's shared enumeration tail, the H9 unreadable-
 # annotations notes, and show --tokens' honest absences.
@@ -19,13 +20,20 @@ class RenderConformanceTest < Minitest::Test
   CASES = {
     # (--license, not --lang: P42-3 moved plain-search --lang into the MATCH,
     # where it cannot starve; license stays catalog-side and still must announce.)
-    "search: a filter-emptied page announces the exhausted inner window" =>
+    # Plain search no longer stops at an exhausted inner window: a page the
+    # filters thinned is completed by a corpus-order walk of the term's
+    # matches, so an empty page is the truth and the render says how it was
+    # reached (a walk cut by its ceiling names --scan: test/query/search_test).
+    "search: a filter-emptied page explains the walk that completed it" =>
       [%w[search arma --license nc --limit 1],
-       /page may be incomplete under these filters — raise --limit/],
+       /filters thinned the ranked window — completed by a corpus-order walk/],
     "search --near: the same announcement" =>
       [%w[search arma --near cano --lang grc --limit 1], /page may be incomplete under these filters/],
-    "search --lemma: the same announcement" =>
-      [%w[search --lemma λέγω --license nc --limit 1], /page may be incomplete under these filters/],
+    # The lemma path walks the lemma's attestations the same way: the nc row
+    # behind the exhausted window is reached, never hidden behind a hint (a
+    # ceiling-cut walk names --scan: test/query/lemma_search_test).
+    "search --lemma: a filter-thinned window is completed, never a false empty" =>
+      [%w[search --lemma λέγω --license nc --limit 1], /urn:w:nc:1 \[grc\]  λέγω → εἶπας/],
     "search --fuzzy: the same announcement" =>
       [%w[search --fuzzy arma --lang grc --limit 1], /page may be incomplete under these filters/],
     "search --fuzzy: every render names its documentary scope" =>

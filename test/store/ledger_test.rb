@@ -259,8 +259,13 @@ module Store
       # reason (P93-2) + 011 runs.loaded_at (the row closes at operation end)
       # + 012 the "abandoned" run status (runs close-stale) + 013 runs.pid
       # (the dead-row sweep) + 014 rebuild_runs (machine-visible rebuilds)
-      # + 015 runs.lanes_at (the lanes-ran marker)
-      assert_equal 15, db[:schema_info].get(:version)
+      # + 015 runs.lanes_at (the lanes-ran marker) + 016 library_states
+      # and pins.fetched_at (the citable state, the retrieval date)
+      # + 017 backup_runs (a backup known to have run)
+      assert_equal 17, db[:schema_info].get(:version)
+      assert db.table_exists?(:library_states)
+      assert_includes db[:pins].columns, :fetched_at
+      assert db.table_exists?(:backup_runs)
       assert_includes db[:runs].columns, :loaded_at
       assert db.table_exists?(:stage_timings)
       assert db.table_exists?(:quarantine_baselines)

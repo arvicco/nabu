@@ -105,6 +105,14 @@ module Nabu
         Nabu::Store::RebuildRuns.health_lines(ledger).each { |line| say line }
       end
 
+      # The backup lines `nabu status` and `nabu index doctor` share: the
+      # age of each copy's last VERIFIED run (Store::BackupRuns), a ⚠ line
+      # past its threshold. Only on a box that keeps backups (a target
+      # configured, or a run on record).
+      def announce_backup_health(ledger, config)
+        Nabu::Store::BackupRuns.watched_alarms(ledger, target: config.backup_target).each { |alarm| say alarm.line }
+      end
+
       # Open the history ledger for writing: create + migrate it, and lift a
       # pre-P7-1 catalog's runs/pins/baselines into it (one-shot; the catalog
       # is then migrated forward, dropping the moved tables).

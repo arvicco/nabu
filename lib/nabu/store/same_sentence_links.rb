@@ -69,11 +69,12 @@ module Nabu
     # four-word sentence is weak evidence even within one work. Short
     # cross-source matches are still RECORDED (linked = false, every copy
     # counted), so the report shows what the floor leaves double-counted.
-    # Words are whitespace tokens after the punctuation drop: a script
-    # written without spaces measures as one word and never links —
-    # deliberate coarseness (no gold corpus in such a script is held twice
-    # today); a hyphenated transliteration (Sumerian, Egyptian) measures
-    # each hyphen-joined part as a word.
+    # Words are the whitespace tokens of the text as written that carry a
+    # letter or a digit (word_count): a script written without spaces
+    # measures as one word and never links — deliberate coarseness (no gold
+    # corpus in such a script is held twice today); a hyphenated
+    # transliteration (Sumerian, Egyptian) measures each hyphen-joined word
+    # as one, though the search fold splits its signs apart.
     #
     # == The primary copy: a declared precedence
     #
@@ -133,6 +134,18 @@ module Nabu
       # The group key text of a stored search form.
       def key_text(folded)
         folded.to_s.gsub(KEY_STRIP, " ").split.join(" ")
+      end
+
+      # The words of a passage as written: its whitespace tokens that carry
+      # a letter or a digit. A transliteration's hyphen-joined signs and
+      # bracketed determinatives stay one word ("{d}en-lil2-le" is one), a
+      # free-standing punctuation token is none. +key+ (the key text)
+      # answers for a passage with no stored text.
+      def word_count(text, key)
+        tokens = text.to_s.split
+        return key.split.size if tokens.empty?
+
+        tokens.count { |token| token.match?(/[\p{L}\p{N}]/) }
       end
 
       # Wholesale drop-and-reproject. +precedence+ and +identity+ (a
@@ -254,11 +267,11 @@ module Nabu
                                  Sequel[:documents][:withdrawn] => false)
                           .exclude(language => nil)
                           .select(Sequel[:passages][:id], Sequel[:documents][:source_id], language.as(:language),
-                                  Sequel[:passages][:text_search])
+                                  Sequel[:passages][:text_search], Sequel[:passages][:text])
                           .map do |row|
           text = key_text(row[:text_search])
           [row[:id], row[:source_id], row[:language], Digest::SHA256.hexdigest(text)[0, 32],
-           text.count(" ") + (text.empty? ? 0 : 1), lemmas.fetch(row[:id])]
+           word_count(row[:text], text), lemmas.fetch(row[:id])]
         end
       end
 

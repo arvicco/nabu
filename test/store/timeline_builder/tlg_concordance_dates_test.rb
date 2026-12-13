@@ -61,6 +61,35 @@ module Store
       assert_equal [-800, -701], [iliad[0][:not_before], iliad[0][:not_after]]
     end
 
+    # The CLLG Freed corpus carries the TLG canon's own century dating per
+    # work (metadata date, class composition) under the same tlgNNNN.tlgNNN
+    # key: the third witness, after glaux and diorisis.
+    def test_the_cllg_freed_canon_date_answers_where_glaux_and_diorisis_hold_nothing
+      seed("cllg-freed", "urn:cts:greekLit:tlg0012.tlg001.cllg-grc1",
+           metadata: { "date" => { "class" => "composition", "not_before" => -800, "not_after" => -701,
+                                   "raw" => "c. 8 B.C." } })
+      seed("cllg-freed", "urn:cts:greekLit:tlg0085.tlg011.cllg-grc1",
+           metadata: { "date" => { "class" => "composition", "not_before" => -500, "not_after" => -401,
+                                   "raw" => "5 B.C." } })
+      seed("diorisis", "urn:nabu:diorisis:0085:011", metadata: { "creation_date" => "-458" })
+      seed("perseus-greek", "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2")
+      seed("first1k-greek", "urn:cts:greekLit:tlg0085.tlg011.1st1K-grc1")
+      LANE.build(catalog: @db)
+      iliad = rows_for("urn:cts:greekLit:tlg0012.tlg001.perseus-grc2").fetch(0)
+      assert_equal [-800, -701], [iliad[:not_before], iliad[:not_after]]
+      assert_equal "dated by the cllg-freed concordance (tlg0012.tlg001): -800–-701", iliad[:date_raw]
+      oresteia = rows_for("urn:cts:greekLit:tlg0085.tlg011.1st1K-grc1").fetch(0)
+      assert_equal [-458, -458], [oresteia[:not_before], oresteia[:not_after]], "diorisis outranks the canon century"
+      assert_empty rows_for("urn:cts:greekLit:tlg0012.tlg001.cllg-grc1"), "a witness is never its own target"
+    end
+
+    def test_a_cllg_freed_sync_refreshes_the_lane
+      seed("cllg-freed", "urn:cts:greekLit:tlg0012.tlg001.cllg-grc1",
+           metadata: { "date" => { "not_before" => -800, "not_after" => -701 } })
+      seed("perseus-greek", "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2")
+      assert_equal 1, LANE.refresh_source!(catalog: @db, slug: "cllg-freed")
+    end
+
     # glaux splits some works into lettered parts (0007-051a / 0007-051b);
     # the parts envelope onto the one TLG work they share.
     def test_lettered_glaux_parts_envelope_onto_the_shared_work

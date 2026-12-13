@@ -131,15 +131,37 @@ module Nabu
       # when the box has none — nothing ever loaded); nil = the backlog is
       # not measured. Handles are disconnected here. +index_state+: a
       # callable slug → "pending" / "behind" / nil (RunRoster.index_reader);
-      # nil = the slices are not probed.
+      # nil = the slices are not probed. +documents+: a callable slug →
+      # the catalog's live document count for the source, nil unknown
+      # (RunRoster.documents_reader) — it bounds a backlog that has no held
+      # count from before the last load (LoadBacklog.measure); nil = unread.
       def initialize(registry:, canonical_dir:, local_dir:, alive: ProcessProbe.method(:alive?), ledger: nil,
-                     index_state: nil)
+                     index_state: nil, documents: nil)
         @registry = registry
         @canonical_dir = canonical_dir
         @local_dir = local_dir
         @alive = alive
         @last_load = ledger && LoadBacklog.last_load_reader(ledger)
         @index_state = index_state
+        @documents = documents
+      end
+
+      # The source's live document count from its source_aggregates row
+      # (one indexed lookup, never a count of documents), through a short
+      # read-only handle per call; nil when the box has no catalog, the
+      # catalog no aggregates table, or the source no row.
+      def self.documents_reader(catalog_path:)
+        lambda do |slug|
+          next nil unless File.file?(catalog_path)
+
+          catalog = Store.connect(catalog_path, readonly: true)
+          next nil unless Store::SourceAggregates.available?(catalog)
+
+          catalog[Store::SourceAggregates::TABLE]
+            .join(:sources, id: :source_id).where(Sequel[:sources][:slug] => slug).get(:documents_count)
+        ensure
+          catalog&.disconnect
+        end
       end
 
       # The slice probe over this box's stores (the index column note),
@@ -334,7 +356,10 @@ module Nabu
           { "at" => lane.last_slice_at&.utc&.iso8601, "held" => { "after" => lane.held } } if lane.last_slice_at
         end
         marks = LoadBacklog.marks_from_log(paths.log) + LoadBacklog.marks_from_slices(slices)
-        LoadBacklog.measure(marks: marks, held: held, last_load_at: last)
+        # The catalog is asked only when no mark precedes the last load.
+        unbounded = !last.nil? && marks.none? { |mark| mark.at <= last }
+        loaded = @documents&.call(slug) if unbounded
+        LoadBacklog.measure(marks: marks, held: held, last_load_at: last, loaded: loaded)
       end
 
       def state_of(entry, lanes, paths, pid, running, summary)

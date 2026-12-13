@@ -209,6 +209,36 @@ module Nabu
     #   - superscript brackets ("M=r=" for Mʳ, "w=ch=") and the word-
     #     initial "$" of an emended word stay in the token form and leave
     #     the surface ("M=r=" → "Mr").
+    # - :pomic (the Parsed Old and Middle Irish Corpus, version 0.1 —
+    #   censused over all 14 files, test/fixtures/pomic/README.md):
+    #   - the (ID …) leaf sits INSIDE the content root, its first child
+    #     ("( (IP-MAT (ID cam.4) …))"), never beside it; exactly one per
+    #     tree, as everywhere;
+    #   - every tree carries the editor's English translation as a
+    #     (TRANS: "…") leaf, words joined by "_": never text, never a
+    #     token — the "translation" annotation, underscores read as spaces
+    #     and the enclosing quote marks dropped (the tree keeps it verbatim);
+    #   - atoms are forms only: the hyphen is the corpus's own compound /
+    #     preverb boundary (as-ber, dag-imratib), never a lemma split;
+    #     tags are "<word class>-<case>" (N-N, NS-A, P+D-D): a final
+    #     -N/-A/-G/-D/-V segment is the case → "morph" (the manual's dash
+    #     tags), the rest "pos";
+    #   - word division is the corpus's ("all mutations count as separate
+    #     words"): a written mutation — (NAS n), (GEM h) — is its own token
+    #     and renders as its own word; (LEN LEN), the unwritten lenition,
+    #     is a null element ({"tag" => "LEN", "empty" => "LEN"}, also its
+    #     "lEN"/"len" spellings), no surface;
+    #   - (CODE …) leaves (page and verse numbers, "[" "]" brackets,
+    #     "hymn_omitted", "poetry_omitted") ride the code lane; a tree of
+    #     CODE leaves only (an omitted poem) mints no passage;
+    #   - a tree whose every word sits inside a LATIN constituent (the
+    #     Latin lemmata the Irish homilies and commentaries quote, FW
+    #     words and their CONJ) is a Latin passage: language "lat", the
+    #     document keeps its Irish code; a tree mixing the two stays Irish;
+    #   - IDs are "FILE.N" — the +id_prefix:+ tail; an ID repeated within a
+    #     file (upstream numbering slips: mass.37 twice) keeps its bare
+    #     tail on its first minted passage and takes "~2", "~3" … after,
+    #     in document order (never merged, never dropped).
     #
     # +metadata:+ / +license_override:+ pass through to the Document;
     # +annotate:+ (a callable, verbatim ID → Hash) merges adapter-derived
@@ -220,7 +250,10 @@ module Nabu
       # punctuation forms censused in HeliPaD; opening quotes would need a
       # family extension, noted rather than guessed).
       NO_SPACE_BEFORE = /\A[,.;:!?]+\z/
-      CONVENTIONS = %i[helipad ppche icepahc farpahc ipchg pceec].freeze
+      CONVENTIONS = %i[helipad ppche icepahc farpahc ipchg pceec pomic].freeze
+      # :pomic — the language of a tree whose every word sits in a LATIN
+      # constituent.
+      LATIN = "lat"
       # Profiles that skip ID-less CODE-only marker blocks.
       MARKER_PROFILES = %i[ppche ipchg pceec].freeze
       # Profiles whose urn tail is the ID after its first comma.
@@ -288,6 +321,7 @@ module Nabu
       end
 
       def build_document(blocks, document:, path:, id_prefix:)
+        @seen_tails = Hash.new(0)
         blocks.each_with_index do |block, sequence|
           next if MARKER_PROFILES.include?(@conventions) && marker_block?(block)
           next if %i[icepahc ipchg].include?(@conventions) && block_id(block).nil?
@@ -314,10 +348,11 @@ module Nabu
 
       def passage(sentence, document:, sequence:, id_prefix:, block:)
         annotations = { "tokens" => sentence.tokens, "id" => sentence.id, "tree" => serialize(block) }
+        annotations["translation"] = sentence.translation if sentence.translation
         annotations = annotations.merge(@annotate.call(sentence.id).compact) if @annotate
         Passage.new(
-          urn: "#{document.urn}:#{urn_tail(sentence.id, id_prefix)}",
-          language: document.language,
+          urn: "#{document.urn}:#{unique_tail(urn_tail(sentence.id, id_prefix))}",
+          language: sentence.latin ? LATIN : document.language,
           text: sentence.text,
           annotations: annotations,
           sequence: sequence
@@ -335,6 +370,16 @@ module Nabu
 
         prefix = id_prefix && "#{id_prefix}."
         prefix && id.start_with?(prefix) ? id.delete_prefix(prefix) : id
+      end
+
+      # :pomic — a tail repeated within the file takes "~n" from its second
+      # minted passage on (class notes); every other profile keeps the
+      # tail as is (a repeat stays the duplicate-urn error it always was).
+      def unique_tail(tail)
+        return tail unless @conventions == :pomic
+
+        @seen_tails[tail] += 1
+        @seen_tails[tail] == 1 ? tail : "#{tail}~#{@seen_tails[tail]}"
       end
 
       # One-line canonical S-expression of a parsed node — atoms verbatim,
@@ -392,7 +437,7 @@ module Nabu
 
       # A finished sentence: the upstream ID, the reconstructed surface
       # text, and the ordered tokens lane.
-      PsdSentence = Data.define(:id, :text, :tokens)
+      PsdSentence = Data.define(:id, :text, :tokens, :translation, :latin)
       private_constant :PsdSentence
 
       # Walks one top-level block: peels the (ID …) leaf off the top level,
@@ -422,6 +467,10 @@ module Nabu
         PCEEC_OPENING = ["(", "["].freeze
         PCEEC_CLOSING = /\A[)\]]\z/
         PCEEC_MARKUP = /\A<[^>]*>\z/
+        # :pomic — the translation leaf's label and the case dash tag.
+        POMIC_TRANSLATION = "TRANS:"
+        POMIC_CASE = /\A(.+)-([NAGDV])\z/
+        POMIC_LATIN = "LATIN"
 
         def initialize(block, path:, ordinal:, conventions: :helipad, require_id: true)
           @block = block
@@ -434,22 +483,36 @@ module Nabu
           @line_breaks = conventions == :icepahc
           @ipchg = conventions == :ipchg
           @pceec = conventions == :pceec
+          @pomic = conventions == :pomic
           @require_id = require_id
           @tokens = []
           @text = +""
           @join_next = false
+          @translations = []
+          @latin_depth = 0
+          @words = { latin: 0, other: 0 }
         end
 
         def call
           id = extract_id!
           content_nodes.each { |node| walk(node) }
-          PsdSentence.new(id: id, text: @text.freeze, tokens: @tokens)
+          translation = @translations.empty? ? nil : @translations.join(" ")
+          latin = @words[:latin].positive? && @words[:other].zero?
+          PsdSentence.new(id: id, text: @text.freeze, tokens: @tokens, translation: translation, latin: latin)
         end
 
         private
 
+        # :pomic nests the (ID …) leaf one level down, inside the content
+        # root (class notes); every other profile keeps it at the top.
+        def id_carriers
+          return @block unless @pomic
+
+          @block + @block.select { |node| node.is_a?(Array) && !leaf?(node) }.flat_map { |node| node.drop(1) }
+        end
+
         def extract_id!
-          ids = @block.filter_map { |node| leaf_text(node) if leaf?(node) && node.first == "ID" }
+          ids = id_carriers.filter_map { |node| leaf_text(node) if leaf?(node) && node.first == "ID" }
           return ids.first if ids.size == 1
           return nil if ids.empty? && !@require_id
 
@@ -486,10 +549,15 @@ module Nabu
                               "atoms and subtrees"
           end
 
+          latin = @pomic && node.first.start_with?(POMIC_LATIN)
+          @latin_depth += 1 if latin
           children.each { |child| walk(child) }
+          @latin_depth -= 1 if latin
         end
 
         def add_leaf(label, atom)
+          return pomic_leaf(label, atom) if @pomic
+
           if label == "CODE" || (@ipchg && label == "META")
             @tokens << { "code" => atom[/\A<(.*)>\z/, 1] || atom }
           elsif @line_breaks && label == "LB"
@@ -517,6 +585,35 @@ module Nabu
             append_surface(token.fetch("form"))
             @tokens << token
           end
+        end
+
+        # :pomic — the nested ID is skipped (already read), the translation
+        # collected, LEN a null element, CODE the code lane, everything else
+        # a form-only token on the surface (class notes).
+        def pomic_leaf(label, atom)
+          case label
+          when "ID" then nil
+          when POMIC_TRANSLATION then @translations << pomic_translation(atom)
+          when "CODE" then @tokens << { "code" => atom }
+          else
+            silent = atom.match?(EMPTY_CATEGORY) || lenition?(label, atom)
+            return @tokens << { "tag" => label, "empty" => atom } if silent
+
+            case_match = POMIC_CASE.match(label)
+            token = { "form" => atom, "pos" => case_match ? case_match[1] : label }
+            token["morph"] = case_match[2] if case_match
+            append_surface(atom)
+            @words[@latin_depth.positive? ? :latin : :other] += 1 if atom.match?(/\p{L}/)
+            @tokens << token
+          end
+        end
+
+        def lenition?(label, atom) = label == "LEN" && atom.casecmp?("LEN")
+
+        # '"In_the_name_of_the_most_high_God."' → "In the name of the most
+        # high God." (the enclosing quote marks dropped, "_" read as space).
+        def pomic_translation(atom)
+          atom.sub(/\A["']/, "").sub(/"\z/, "").tr("_", " ").squeeze(" ").strip
         end
 
         # :ppche atoms are forms (no lemma); word^gloss splits on the first

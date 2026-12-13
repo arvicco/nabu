@@ -142,11 +142,13 @@ module Nabu
       # prints its price but is never refused for length: the one command
       # a failure line names must work as typed (IndexPreflight's heal note).
       forecast = fts_forecast(config, slugs)
+      space = -> { Nabu::Ops::SpaceForecast.check_shadow!(fulltext_path: config.fulltext_path) }
       priced = Nabu::IndexPreflight.gate!(history_path: config.history_path, slugs: slugs,
                                           accept_long: options[:accept_long], heal: heal?(config, slugs),
                                           shadows: forecast.shadows, writes: forecast.writes,
                                           deadline_minutes: options[:deadline],
-                                          fallback: rebuild_fallback?(config), attended: Nabu::IndexPreflight.attended?)
+                                          fallback: rebuild_fallback?(config), attended: Nabu::IndexPreflight.attended?,
+                                          space: space)
       card = Nabu::Ops::LongRuns::CommandCard.open(kind: "index", scope: scope, local_dir: config.local_dir,
                                                    **refresh_price(config, slugs, priced))
       result = if slugs.one?
@@ -447,6 +449,11 @@ module Nabu
 
         ledger = Nabu::Store::Ledger.open!(config.history_path)
         Nabu::Store::RebuildRuns.health_lines(ledger).each { |line| say line }
+        Nabu::Store::BackupRuns.watched_alarms(ledger, target: config.backup_target).each { |alarm| say alarm.line }
+        # The space forecast: free disk against the largest whole-library
+        # pass (the whole-index shadow, a full rebuild).
+        space = Nabu::Ops::SpaceForecast.verdict(config: config, ledger: ledger).line
+        say space if space
       ensure
         ledger&.disconnect
       end

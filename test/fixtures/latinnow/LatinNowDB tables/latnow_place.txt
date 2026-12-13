@@ -1,0 +1,21 @@
+﻿id_code	place_name	place_type_usage	place_geo	place_ref_pleiades	place_ref_tm	notes	place_ref_geonames	parent_region	geo_source	related_inscription_total	place_ref_edh	place_ref_wikidata	is_provisional	place_name_sort	modified_datetime_iso	modified_user	province_id	parent_region_id	shape_code	zone_id
+1	Preignan	FMO	43.712000 0.631001		23245		2985474	Gers	O	15		Q1006217	False	Preignan	2024-12-08T18:58:37Z	Designer	18706	0	P	9
+3	Genouilly	FMO	47.191346 1.888520		22636		3016306	Cher	O	3		Q835508	False	Genouilly	2024-12-08T18:51:17Z	Designer	18706	0	P	9
+4	Périgueux	FMO	45.187058 0.722008	138650	23249		2987967	Dordogne	O	176		Q6588	False	Périgueux	2024-08-19T13:39:18Z		18706	0	P	9
+12	Saint-Bertrand-de-Comminges	FMO	43.027741 0.573521	246477	22505		2981381	Haute-Garonne	O	322		Q632081	False	Saint-Bertrand-de-Comminges	2024-08-19T13:39:19Z	Designer	18706	0	P	9
+1828	Lympne	FMO	51.077762 1.028078	79647	14967		2643308	Kent	O	22			False	Lympne	2024-08-19T13:33:53Z		18709	0	P	7
+1865	Lincoln	FMO	53.234863 -0.538436	79395	13683		2644487	Lincolnshire	O	128			False	Lincoln	2024-08-19T13:33:55Z		18709	0	P	7
+2889	Bonn	FMO	50.732704 7.096311	108818	24468		2946447	Nordrhein-Westfalen	O	537		Q586	False	Bonn	2023-02-26T15:36:02Z		18711	0	P	13
+3159	Nyon	FMO	46.380833 6.238391	177496	19874		2659422	Vaud	O	48			False	Nyon	2023-02-26T15:36:52Z	Designer	18712	0	P	14
+7705	Córdoba	F	37.884683 -4.779171	256128	19895		2519240	Córdoba	P	685		Q5818	False	Córdoba	2025-10-20T17:08:31Z	Designer	18635	0	P	23
+7882	Carmona	F	37.470305 -5.646469	256058	26206		2520118	Seville	P	76			False	Carmona	2023-02-26T15:48:24Z		18635	0	P	23
+7966	Fuente Obejuna	F	38.26667 -5.41667		38597		2517515	Córdoba	G	22			False	Fuente Obejuna	2023-02-26T15:48:29Z		18635	0	P	23
+8392	El Ejido	F	36.775074 -2.812733	265977	25978		2518494	Almeria	P	10			False	El Ejido	2023-02-26T15:49:00Z		18635	0	P	23
+10403	Tarragona	F	41.116892 1.258338	246349	3371		3108288	Tarragona	P	2599		Q15088	False	Tarragona	2025-10-20T16:23:37Z	Designer	18713	0	P	8
+11183	Roses	F	42.264227 3.180059		38902		6534115	Girona	V	5		Q11822	False	Roses	2025-09-24T12:23:55Z	Designer	18713	0	P	8
+11424	Ubierna	F	42.492644 -3.698354	236378	51629		3107355	Burgos	V	1			False	Ubierna	2025-10-10T15:40:27Z		18713	0	P	8
+11607	Elche	F	38.2396 -0.6953	265922	27403	Archaeological site in Elche, Spain	2518559	Alicante	P	141		Q4892904	False	Elche	2024-08-19T13:37:05Z	Designer	18713	0	P	8
+14474	Ameixial	F	37.36528 -7.96224			Not in TM.	2271747	Faro	G	3			False	Ameixial	2023-02-26T15:59:14Z		18715	0	P	24
+17116	City of London	OR	51.513335 -0.088949	79574	11298		2643741	England	P	872		Q23311	False	London, City of	2024-08-19T13:35:26Z	Designer	18709	0	P	7
+18770	Pech Maho	FMO	43.037296 2.967739	249960	14384			Aude	P	56		Q3373902	False	Pech Maho	2023-02-26T16:01:43Z	Designer	18716	0	P	12
+20093	Tolsum	FMO	53.140916 5.547023		13141			Friesland	V	1	G007871	Q2067536	False	Tolsum	2024-11-22T19:37:43Z	Designer	19462	0	P	6

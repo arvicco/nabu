@@ -1104,6 +1104,56 @@ class InvariantsTest < Minitest::Test
     end
   end
 
+  # -- the backup alarm and the space forecast ---------------------------------
+
+  def test_a_box_with_a_backup_target_and_no_verified_backup_is_loud
+    findings = Nabu::Health::Invariants.new(registry: nil, catalog: nil, fulltext: nil, ledger: @ledger, now: @now,
+                                            backup_target: "/Volumes/B/nabu").global
+    backup = findings.select { |f| f.kind == :backup_age }
+    assert_equal 2, backup.size, "both copies: the volume backup and the second copy"
+    assert backup.all?(&:loud?)
+    assert_match(/no verified backup on record/, backup.first.message)
+  end
+
+  def test_a_backup_past_seven_days_is_loud_and_a_fresh_one_silent
+    seed_backup("volume", at: @now - (8 * 86_400))
+    seed_backup("transfer", at: @now - (2 * 86_400))
+    findings = Nabu::Health::Invariants.new(registry: nil, catalog: nil, fulltext: nil, ledger: @ledger,
+                                            now: @now).global.select { |f| f.kind == :backup_age }
+    assert_equal 1, findings.size
+    assert_match(/8 days old .* past the 7-day threshold/, findings.first.message)
+
+    seed_backup("volume", at: @now - 3_600)
+    findings = Nabu::Health::Invariants.new(registry: nil, catalog: nil, fulltext: nil, ledger: @ledger,
+                                            now: @now).global.select { |f| f.kind == :backup_age }
+    assert_empty findings
+  end
+
+  def test_a_box_that_keeps_no_backups_hears_nothing
+    findings = Nabu::Health::Invariants.new(registry: nil, catalog: nil, fulltext: nil, ledger: @ledger,
+                                            now: @now).global
+    assert_empty(findings.select { |f| f.kind == :backup_age })
+  end
+
+  def test_free_space_below_the_largest_pass_is_loud
+    pass = Nabu::Ops::SpaceForecast::Pass.new(name: "the whole-index shadow", need: 100 * (1024**3), basis: "x")
+    short = Nabu::Ops::SpaceForecast::Verdict.new(free: 40 * (1024**3), passes: [pass])
+    finding = Nabu::Health::Invariants.new(registry: nil, catalog: nil, fulltext: nil, ledger: nil,
+                                           space: -> { short }).global.find { |f| f.kind == :space_short }
+    assert_predicate finding, :loud?
+    assert_match(/40\.0 GiB free; the largest pass, the whole-index shadow, needs ≈ 100\.0 GiB .* 60\.0 GiB short/,
+                 finding.message)
+
+    roomy = Nabu::Ops::SpaceForecast::Verdict.new(free: 400 * (1024**3), passes: [pass])
+    assert_nil(Nabu::Health::Invariants.new(registry: nil, catalog: nil, fulltext: nil, ledger: nil,
+                                            space: -> { roomy }).global.find { |f| f.kind == :space_short })
+  end
+
+  def seed_backup(kind, at:)
+    id = Nabu::Store::BackupRuns.start!(@ledger, kind: kind, target: "/Volumes/B/nabu", at: at)
+    Nabu::Store::BackupRuns.finish!(@ledger, id, status: "succeeded", verified: true, at: at)
+  end
+
   # -- the mined layers (the cost law) -----------------------------------------
 
   def mined_invariants(root, now: @now)

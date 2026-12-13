@@ -79,7 +79,7 @@ module Nabu
       # their local/shelves/ home. Defaults to the plain canonical join.
       def initialize(registry:, catalog:, fulltext:, ledger:, canonical_dir: nil, now: Time.now,
                      creep_acceptances_path: nil, workdir_resolver: nil, place_ref_errata_path: nil,
-                     lects: nil, links_journal_path: nil, mined_links_path: nil)
+                     lects: nil, links_journal_path: nil, mined_links_path: nil, backup_target: nil, space: nil)
         @registry = registry
         @catalog = catalog
         @fulltext = fulltext
@@ -103,6 +103,12 @@ module Nabu
         # The cost law: the mined-layers store (local/mined-links.sqlite3)
         # for the per-layer staleness/orphan census; nil skips it honestly.
         @mined_links_path = mined_links_path
+        # The backup alarm (Store::BackupRuns): the configured target makes
+        # the box a watched one; nil with no run on record stays silent.
+        @backup_target = backup_target
+        # The space forecast: a callable answering an
+        # Ops::SpaceForecast::Verdict; nil skips the check.
+        @space = space
       end
 
       # All invariant findings for one registry entry, in a stable order.
@@ -141,7 +147,9 @@ module Nabu
           *mined_layer_findings,
           silver_meter_layer,
           *index_segment_pressure,
-          stale_open_runs
+          stale_open_runs,
+          *backup_age,
+          space_short
         ].compact
       end
 
@@ -1661,6 +1669,25 @@ module Nabu
           "after start — killed runs nobody noticed (e.g. #{examples.join(' · ')})#{load_note}; " \
           "a later run of the source supersedes the row — re-run any source without one, " \
           "then close the rows: bin/nabu runs close-stale"
+      end
+
+      # -- the backup alarm and the space forecast (global) ---------------------
+
+      # Loud per copy whose last VERIFIED run is past its threshold, or
+      # that has none on record (Store::BackupRuns) — on a box that keeps
+      # backups. A copy within its threshold says nothing here.
+      def backup_age
+        Store::BackupRuns.watched_alarms(@ledger, target: @backup_target, now: @now).select(&:loud?).map do |alarm|
+          Finding.new(kind: :backup_age, severity: :loud, message: alarm.line.delete_prefix("⚠ "))
+        end
+      end
+
+      # Loud when free space is below the largest whole-library pass.
+      def space_short
+        verdict = @space&.call
+        return nil unless verdict&.short?
+
+        Finding.new(kind: :space_short, severity: :loud, message: verdict.line.delete_prefix("⚠ "))
       end
 
       # -- shared lookups -------------------------------------------------------

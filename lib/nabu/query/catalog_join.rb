@@ -3,6 +3,7 @@
 require_relative "place_filter"
 require_relative "date_basis"
 require_relative "../store/silver_dates"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -119,7 +120,7 @@ module Nabu
                          Sequel[:documents][:withdrawn] => false)
         dataset = dataset.where(Sequel[:sources][:slug] => source) if source
         dataset = dataset.where(Sequel[:sources][:slug] => sources) if sources && !sources.empty?
-        dataset = dataset.where(Sequel[:passages][:language] => Nabu::Languages.code_variants(lang)) if lang
+        dataset = dataset.where(Sequel[:passages][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
         dataset = dataset.where(license_expr => license) if license
         if date_basis
           dataset = dataset.where(primary_date_exists(date_basis, from: from, to: to))
@@ -193,14 +194,16 @@ module Nabu
       # date evidence overlaps the window, or when the document carries no
       # upstream date evidence at all (the honest-undated stance). A dated
       # row keeps its own window∧place agreement. The place-only lane is
-      # untouched.
+      # untouched. The window reads the TEXT's dates (#text_date): an
+      # edition-class row (a print year) answers only for a document with
+      # no other upstream dated row.
       def timeline_exists(from:, to:, place:)
         axes = Sequel[:document_axes]
         sub = upstream_axes(axes)
         resolution = PlaceFilter.coerce(place)
         sub = sub.where(place_match(axes, resolution)) if resolution
         if from || to
-          sub.where(Sequel.|(Sequel.&(dated_row(axes), window_overlap(axes, from: from, to: to)),
+          sub.where(Sequel.|(Sequel.&(dated_row(axes), text_date(axes), window_overlap(axes, from: from, to: to)),
                              Sequel.&(~dated_row(axes), document_dates_fit(from: from, to: to))))
              .exists
         else
@@ -241,7 +244,24 @@ module Nabu
         evidence = Store::SilverDates.upstream(@catalog.from(Sequel.as(:document_axes, :date_axes)), axes: dates)
                                      .where(dates[:document_id] => Sequel[:documents][:id])
                                      .where(dated_row(dates))
-        Sequel.|(~evidence.exists, evidence.where(window_overlap(dates, from: from, to: to)).exists)
+        Sequel.|(~evidence.exists,
+                 evidence.where(text_date(dates)).where(window_overlap(dates, from: from, to: to)).exists)
+      end
+
+      # TRUE when a dated row may answer the window as the TEXT's date: any
+      # row but an edition-class one, and an edition row (a print year)
+      # only when its document has no other upstream dated row. The Aeneid
+      # dated 1881 by Greenough's edition and 70–19 BCE by its composition
+      # answers `--to 100`, never `--from 1800`; a print with nothing else
+      # still answers by its year. A NULL class (a pre-058 catalog) reads
+      # as artifact.
+      def text_date(axes)
+        other = Sequel[:text_axes]
+        texts = Store::SilverDates.upstream(@catalog.from(Sequel.as(:document_axes, :text_axes)), axes: other)
+                                  .where(other[:document_id] => axes[:document_id])
+                                  .where(dated_row(other))
+                                  .exclude(date_class_expr(other) => Nabu::Query::DateBasis::EDITION)
+        Sequel.|(Sequel.~(date_class_expr(axes) => Nabu::Query::DateBasis::EDITION), ~texts.exists)
       end
 
       # The --date-basis filter (P122-1): a correlated EXISTS over the
@@ -273,7 +293,7 @@ module Nabu
         @catalog.from(Sequel.as(:document_axes, :rival_axes))
                 .where(rival[:document_id] => primary[:document_id])
                 .where(dated_document_grain(rival))
-                .where(sorts_before([[Store::SilverDates.rank_expr(rival), Store::SilverDates.rank_expr(primary)],
+                .where(sorts_before([[Nabu::Query::DateBasis.rank_expr(rival), Nabu::Query::DateBasis.rank_expr(primary)],
                                      [date_key(rival), date_key(primary)], [rival[:id], primary[:id]]]))
       end
 

@@ -519,6 +519,65 @@ class PennPsdParserTest < Minitest::Test
     assert(pceec(SIGNET).any? { |p| p.text.include?("þ") })
   end
 
+  # --- the POMIC conventions profile (the pomic fixture, version 0.1) ---------
+
+  POMIC = Nabu::TestSupport.fixtures("pomic")
+
+  def pomic(stem)
+    parser.parse(File.join(POMIC, stem, "#{stem}.psd"), urn: "urn:nabu:pomic:#{stem}", language: "sga",
+                                                        id_prefix: stem, conventions: :pomic)
+  end
+
+  def test_pomic_the_id_nested_in_the_root_mints_the_tail
+    cambrai = pomic("cam")
+    assert_equal(%w[0 1 2 3 4 25], cambrai.map { |p| p.urn.split(":").last })
+    assert_equal "cam.4", cambrai.passages[4].annotations.fetch("id")
+    refute(cambrai.flat_map { |p| p.annotations.fetch("tokens") }.any? { |t| t["form"]&.start_with?("cam.") })
+  end
+
+  def test_pomic_the_translation_is_an_annotation_never_text
+    first = pomic("cam").first
+    assert_equal "in nomine dei summi.", first.text
+    assert_equal "In the name of the most high God.", first.annotations.fetch("translation")
+    refute(first.annotations.fetch("tokens").any? { |t| t["pos"] == "TRANS:" })
+    assert_includes first.annotations.fetch("tree"), "(TRANS: \"In_the_name_of_the_most_high_God.\")"
+  end
+
+  def test_pomic_mutations_keep_the_corpus_word_division_and_lenition_is_silent
+    sentence = pomic("cam").passages[4]
+    assert sentence.text.start_with?("insce in sō as-ber ar fēda īsu fri cach n ōen din cenēlu doīne are n " \
+                                     "indarbe"), sentence.text
+    tokens = sentence.annotations.fetch("tokens")
+    assert_includes tokens, { "form" => "n", "pos" => "NAS" }
+    assert_includes tokens, { "tag" => "LEN", "empty" => "LEN" }
+    assert_includes tokens, { "form" => "fēda", "pos" => "N", "morph" => "N" }
+    assert_includes tokens, { "form" => "as-ber", "pos" => "PV+VB" }, "the hyphen is a preverb boundary"
+    assert_includes tokens, { "form" => "din", "pos" => "P+D", "morph" => "D" }
+    assert_includes tokens, { "form" => "indarbe", "pos" => "VB-SUBJ" }
+    refute_includes sentence.text, "LEN"
+  end
+
+  def test_pomic_code_leaves_ride_the_code_lane_and_code_only_trees_mint_nothing
+    fingal = pomic("fr")
+    assert_equal %w[139 141], fingal.map { |p| p.urn.split(":").last }, "fr.140 is an omitted poem, twice"
+    codes = fingal.passages.last.annotations.fetch("tokens").filter_map { |t| t["code"] }
+    assert_equal %w[[ ]], codes
+    assert_equal "Sing that again,\" said she. .", fingal.first.annotations.fetch("translation")
+  end
+
+  def test_pomic_a_tree_wholly_inside_latin_constituents_is_a_latin_passage
+    cambrai = pomic("cam")
+    assert_equal %w[lat lat lat lat sga sga], cambrai.map(&:language)
+    assert_equal "sga", cambrai.language, "the document keeps its Irish code"
+    assert_equal "sga", cambrai.passages[5].language, "cam.25: Irish words around the editor's <…> brackets"
+  end
+
+  def test_pomic_a_repeated_id_takes_a_numbered_tail
+    mass = pomic("mass")
+    assert_equal(%w[36 37 37~2], mass.map { |p| p.urn.split(":").last })
+    assert_equal(%w[mass.37 mass.37], mass.passages.last(2).map { |p| p.annotations.fetch("id") })
+  end
+
   def test_an_unknown_conventions_profile_is_an_argument_error
     assert_raises(ArgumentError) { parser.parse(FIXTURE, urn: URN, language: "osx", conventions: :ycoe) }
   end

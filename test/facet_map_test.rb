@@ -133,6 +133,8 @@ class FacetMapTest < Minitest::Test
     assert_equal({ "tradition" => "tradition", "script" => "script" }, map.entry_fields_for("wilkens-oui"))
     # Klein's period labels (NH · PBH · MH · BH · FW) filter entries by period.
     assert_equal({ "labels" => "period" }, map.entry_fields_for("klein"))
+    # Krupnik's "biblical" flag files its words under the same period facet.
+    assert_equal({ "flags" => "period" }, map.entry_fields_for("krupnik"))
   end
 
   def test_shipped_config_projects_sillok_subjects_and_itkc_genres_at_passage_grain

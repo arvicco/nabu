@@ -4,6 +4,7 @@ require "json"
 
 require_relative "sibling_families"
 require_relative "folio_parallel"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -249,7 +250,7 @@ module Nabu
         return nil if candidates.nil?
 
         rows = candidates
-               .where(language: Nabu::Languages.code_variants(lang))
+               .where(language: Nabu::Query::LanguageAliases.variants(lang))
                .exclude(urn: document.fetch(:urn))
                .select(:id, :urn, :title, :language)
                .all

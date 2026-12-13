@@ -6,6 +6,7 @@ require_relative "axes"
 require_relative "../lects"
 require_relative "../query/catalog_join"
 require_relative "../store/lect_facets"
+require_relative "../query/language_aliases"
 
 module Nabu
   module Export
@@ -151,7 +152,7 @@ module Nabu
         dataset = dataset.where(Sequel[:sources][:slug] => @sources) if @sources
         if @langs
           dataset = dataset.where(documents[:language] => @langs.flat_map do |code|
-            Nabu::Languages.code_variants(code)
+            Nabu::Query::LanguageAliases.variants(code)
           end)
         end
         dataset = dataset.where(license_expr => license_classes) if license_classes

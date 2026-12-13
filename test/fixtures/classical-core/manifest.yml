@@ -1,0 +1,20 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Extra witness files for test/classical_core_axes_test.rb. Both live INSIDE
+# the frozen Diorisis figshare v1 zip (no per-file raw URL), byte-verbatim
+# WHOLE files of their in-zip entries: whole: false only because the URL is
+# the 194 MB zip, not the file (the test/fixtures/diorisis precedent).
+# adapter_test is null: no adapter owns this directory.
+source: classical-core
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: "diorisis/Hymns (0013) - Hymn 14 to the Mother of the Gods (014).xml"
+    url: https://ndownloader.figshare.com/files/11296247
+    whole: false
+    trim: "byte-verbatim WHOLE of the in-zip file (14 KB) — whole: false only because the URL is the 194 MB zip, not the file"
+  - path: "diorisis/New Testament (0031) - 2 John (024).xml"
+    url: https://ndownloader.figshare.com/files/11296247
+    whole: false
+    trim: "byte-verbatim WHOLE of the in-zip file (63 KB) — whole: false only because the URL is the 194 MB zip, not the file"

@@ -13,14 +13,17 @@ lat: Latin — classics, Vulgate, charters, and ~195K inscriptions
 sux: Sumerian — Ur III administration to the great lexical lists
 grc: Ancient Greek — Homer through the papyri to both New Testaments
 fra: French — the classical stage whole, Corneille to Giraudoux in their printed editions
+fr: French — the classical stage whole, Corneille to Giraudoux in their printed editions
 jpn: Japanese — Aozora Bunko and the Diet Library's classical OCR, ruby readings preserved
 xct: Classical Tibetan — the Derge Kangyur and Tengyur
 enm: Middle English — the Corpus of Middle English, Chaucer to the mystery plays
 fas: Persian — the OpenITI Persian shelf
+fa: Persian — the OpenITI Persian shelf
 akk: Akkadian — ORACC gold corpora, CDLI, the eBL Fragmentarium
 san-Latn: Sanskrit (romanized) — GRETIL/SARIT/DCS transliteration and the Vedic treebank
 san: Sanskrit (native script) — the DCS and Devanagari editions
 tam: Tamil (native script) — the Project Madurai classical e-texts at line grain
+ta: Tamil — the Project Madurai classical e-texts at line grain, with the romanized editions
 eng: English — the translation layer, never an original
 de: German — editions, apparatus and translations across the corpus
 ko: Korean — the historical shelf's vernacular hangeul and record lanes

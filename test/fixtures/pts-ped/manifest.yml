@@ -1,0 +1,14 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The fixture is a row-verbatim trim of the one file inside upstream's zip
+# (no per-file raw URL), so whole: false — the sentinel fetches the zip URL
+# for liveness only, never byte-compared.
+source: pts-ped
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: PTSPED-2021
+    url: https://raw.githubusercontent.com/vpnry/ptsped/a88ef8153a75f15c0ecc8d23c4a7348a33a53991/tabfiles/Tabfile_PTSPED-2021.zip
+    whole: false
+    trim: 14 of the zip member's 15,705 rows, bytes verbatim, in file order; recipe in README.md

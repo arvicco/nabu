@@ -317,6 +317,18 @@ class LectsTest < Minitest::Test
     end
   end
 
+  # Liturgical Latin dated by a witness, not by the humanists: the Latin
+  # documents of two otherwise vernacular sources take the stageless
+  # Ecclesiastical register instead of the date-band stage (lat:ren).
+  def test_the_liturgical_latin_of_vernacular_sources_rides_the_ecclesiastical_register
+    %w[birchbark bokselskap].each do |source|
+      assert_equal "lat/ecc", lects.resolve("lat", source: source), "#{source}'s Latin is liturgical"
+      assert_equal "certain", lects.override_tier(source, "lat")
+    end
+    assert lects.lect("lat/ecc"), "lat/ecc is a registry node"
+    assert_equal "orv", lects.resolve("orv", source: "birchbark"), "the letters' own code is untouched"
+  end
+
   def test_the_live_overrides_file_carries_the_promoted_tiers
     assert_equal "approximation", lects.override_tier("etcsl", "sux"),
                  "the first owner ruling's stated source-grain tier, machine-readable since P81 U-5"

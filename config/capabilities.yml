@@ -49,6 +49,10 @@ capabilities:
     desc: read a passage, range or document by urn (withdrawn items flagged, notes shown)
     surfaces: {cli: [show], mcp: [nabu_show]}
     layers: [catalog, facets_timeline, shelf_indexes, ledger]
+  citation:
+    desc: cite a passage or document — credit, licence, upstream pin and retrieval date, Nabu version, library state
+    surfaces: {cli: [cite]}
+    layers: [catalog, ledger]
   clarify:
     desc: normalize a partial or misspelled title/reference into urns and candidates
     surfaces: {cli: [clarify], mcp: [nabu_clarify]}
@@ -96,7 +100,7 @@ capabilities:
     layers: [entity_index, facets_timeline, dictionaries, catalog]
   holdings_census:
     desc: what the library holds and its sync state — shelves, sources, axes, kinds
-    surfaces: {cli: [status, list, kind, axis], mcp: [nabu_status]}
+    surfaces: {cli: [status, list, kind, axis, changelog], mcp: [nabu_status]}
     layers: [catalog, facets_timeline, shelf_indexes, source_dossiers, ledger, project_config,
              instance_config]
   notes:

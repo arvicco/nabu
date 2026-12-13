@@ -768,6 +768,41 @@ user scope:
 Restart Claude Desktop after editing. The `nabu` tools then appear in the
 tools menu of any conversation.
 
+### The demo as a one-file bundle (`.mcpb`)
+
+For the public demo there is a shorter route than editing a config file:
+every GitHub release after 1.9.0 carries `nabu-ancient-corpora-<version>.mcpb`, an
+[MCP Bundle](https://github.com/modelcontextprotocol/mcpb) that a desktop
+app supporting the format (Claude Desktop on macOS and Windows) installs
+when it is opened.
+
+**Docker is required.** The bundle holds no server code, only a manifest,
+an icon and a small launcher: it starts the same published image as every
+other demo route, `docker run -i --rm ghcr.io/arvicco/nabu-ancient-corpora:1.9.0`.
+Install Docker (Docker Desktop on macOS and Windows) and keep it running.
+
+1. Download the `.mcpb` file from the release's assets on
+   <https://github.com/arvicco/nabu/releases>.
+2. Open it: double-click it, drag it onto the Claude Desktop window, or use
+   **Settings → Extensions → Advanced settings → Install Extension…**.
+3. Review the install dialog and confirm. The bundle is unsigned, so the
+   dialog may say so; there is nothing to configure.
+4. Start a conversation. The first call pulls the image, which takes a
+   while once; the `nabu_` tools then answer from the demo library. A
+   good first check: ask for `nabu_status`.
+
+If the extension reports that it cannot start, check that `docker info`
+works in a terminal. On macOS and Linux the launcher looks for `docker` in
+the usual install locations as well as the app's own `PATH`, and prints one
+plain line on the extension log when Docker is missing; on Windows the
+bundle calls `docker` directly, so it must be on the `PATH`.
+
+Maintainers: the bundle's source is `mcpb/` (manifest, icon, launcher).
+`.github/workflows/demo-release.yml` validates and packs it with the
+format's own CLI and attaches it to the release; its `version` and image
+tag follow the release version like `server.json`, which
+`test/ops/demo_bundle_test.rb` checks offline against the vendored schema.
+
 ### Agent frameworks — LangChain, LlamaIndex
 
 Any framework with an MCP stdio client can load the tools. The examples
@@ -905,7 +940,13 @@ made every tool refuse an argument its schema does not declare (an
 used to be silently ignored); the 2026-11-27 bump added nabu_define's
 `root`/`scheme` keys (additive — `lemma` stops being schema-required, one of
 the two is required at call time; the root answer is its own payload
-shape, the lemma answer unchanged; pinned in `test/mcp/tools_root_test.rb`).
+shape, the lemma answer unchanged; pinned in `test/mcp/tools_root_test.rb`);
+the 2026-12-13 bump added nabu_search's `scan`/`count` keys (additive — the
+CLI's `--scan`/`--count`: `scan` walks every match of a query or lemma
+through the filters, `count` answers its own `{count, note}` payload with
+restricted license classes held out unless `include_restricted`; a filtered
+page under neither flag is completed by the bounded walk the CLI uses, its
+note naming the walk).
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |
@@ -925,6 +966,9 @@ Live MCP servers serve the old schema until restarted.
 | Fragment search | `search --fuzzy` | `nabu_search` `fuzzy: true` — `Query::Fuzzy`, the CLI's composition set (minus the CLI-only `--loans`; `source`/`axis` since 2026-11-10) | **added 2026-10-22** (pinned) |
 | Annotation-held translations search | `search --translations` | `nabu_search` `translations: true` — `Query::TranslationSearch`, lang/license/source/axis/limit | **added 2026-10-22** (pinned) |
 | Declared annotation-layer search | `search --annotations` (`Query::AnnotationSearch` — the `Nabu::AnnotationKeys` layers: standardized/regularized spellings, margin notes, footnotes, editors' notes) | `nabu_search` `annotations: true` — `Query::AnnotationSearch`, lang/license/source/axis/limit | **added 2026-11-07** (pinned) |
+| Held-work alignment | `nabu align "Iliad 1.1"` (the work registry fallback, `Query::WorkAlign`) | `nabu_align` — the same `Query::Align#run`, so a ref the curated registry cannot answer resolves through the work registry with no schema change | parity (shared query path) |
+| One hit per work and citation | `search --by-work` (`Query::Works#group`) | — | **documented gap** — MCP exposure pending (a `by_work` key on `nabu_search` would be a schema bump) |
+| The work line on a shown document | `nabu show` work line (`Query::Works#memberships`) | — | **documented gap** — MCP exposure pending (an additive `work` key on `nabu_show`) |
 | Token gloss-line search | `search --gloss-lines` (`Query::GlossLineSearch` — passages whose token glosses match, bhsa/achemenet/aes/tlhdig) | — | **documented gap** — MCP exposure pending (the `translations: true` shape is the template) |
 | Beta Code input | `search --betacode` (query, `--lemma`, `--near` decoded; each decode echoed) | `nabu_search` `betacode: true` — the same `Betacode.decode_query`, decode echoed in a present-only `betacode` key | **added 2026-10-22** (pinned both sides) |
 | The sense desk | `nabu sense TERM [--gloss]` | `nabu_search` `sense` (+ `sense_gloss`) — `Query::Senses`, the desk's senses + citing passages with their tokens | **added 2026-10-22** (pinned; `source` since 2026-11-10; the no-term census stays CLI-only) |

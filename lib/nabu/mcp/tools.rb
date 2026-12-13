@@ -33,6 +33,7 @@ require_relative "../lects"
 require_relative "../pleiades"
 require_relative "../sign_list"
 require_relative "envelope"
+require_relative "../ops/library_state"
 
 module Nabu
   module MCP
@@ -408,10 +409,29 @@ module Nabu
         raise InvalidArguments, "arguments must be an object" unless arguments.is_a?(Hash)
 
         reject_unknown_arguments!(name, tool, arguments)
-        with_grace { send(tool.fetch(:handler), arguments) }
+        with_library_state(with_grace { send(tool.fetch(:handler), arguments) })
       end
 
       private
+
+      # The library state in the result envelope (MCP's _meta): the state
+      # id the answer was read from and the date it was first recorded (nil
+      # when no rebuild or sync has recorded it yet) — what `nabu cite`
+      # prints, so an answer quoted from this surface is citable. Computed
+      # live from per-source rows (Ops::LibraryState — never a passage
+      # scan). No ledger or no catalog configured: the result is returned
+      # untouched; a busy or locked store skips the key, never the answer.
+      def with_library_state(result)
+        catalog = resolve(@catalog)
+        ledger = resolve(@ledger)
+        return result if catalog.nil? || ledger.nil? || !result.is_a?(Hash)
+
+        state = Nabu::Ops::LibraryState.current(catalog: catalog, ledger: ledger)
+        meta = { "nabu/library_state" => { "id" => state.id, "recorded" => state.since&.iso8601 } }
+        result.merge(_meta: (result[:_meta] || {}).merge(meta))
+      rescue Sequel::DatabaseError
+        result
+      end
 
       # The ONE unknown-argument gate, for every tool (contract bump
       # 2026-11-10): MCP transports do not enforce a schema's

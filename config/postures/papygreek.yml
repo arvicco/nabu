@@ -1,0 +1,14 @@
+sources:
+  papygreek:
+    # kind is machine-postured by the kind_map rule (metadata genre: each hand's
+    # EVWRIT text type, "<HYPERCATEGORY>: <category>"). lect is machine-postured by
+    # the lect_overrides row (grc → grc:koi, tier approximation — the papyri-ddbdp
+    # shape for the same documents).
+    dating: {posture: dated, note: "document_meta date_not_before/date_not_after, the IDP/HGV
+        writing-date envelope (signed years, -400..700), on all 558 files; one-sided where
+        upstream gives one bound (44 lack the first, 31 the second)"}
+    places: {posture: named, note: "document_meta place_name is an IDP region label ('Egypt: U15',
+        'Egypt: Eastern Desert', 'Jordan'): the country before the colon is the place claim, the label
+        rides verbatim as place_label (nome numbers are region codes, unresolved); 46 files leave it
+        empty. The precise place reaches through the tm: edge to the papyri-ddbdp edition's HGV place"}
+    script: {posture: implied}

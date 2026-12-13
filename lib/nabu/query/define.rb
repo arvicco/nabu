@@ -9,6 +9,7 @@ require_relative "etymon_ascent"
 require_relative "scan_anchors"
 require_relative "root_link"
 require_relative "../facet_map"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -179,7 +180,11 @@ module Nabu
       # +facets+ ({facet name => pattern}, AND'd) narrows every lookup —
       # direct and fallback alike — to entries the entry facet surface tags
       # (#entry_facet_in): `define 仏 --facet domain=Buddhism`.
-      def run(lemma, lang: nil, limit: DEFAULT_LIMIT, lect: nil, facets: nil)
+      #
+      # +dictionary+ (a slug) keeps one shelf: a dictionary slug names that
+      # dictionary, a source slug every dictionary of that source (lexica →
+      # LSJ and Lewis & Short); a slug neither carries matches nothing.
+      def run(lemma, lang: nil, limit: DEFAULT_LIMIT, lect: nil, facets: nil, dictionary: nil)
         return [] unless shelf?
 
         term = lemma.to_s.strip
@@ -214,11 +219,12 @@ module Nabu
           variants = (variants + verb_lemma_variants(bare, lang: lang)).uniq
         end
 
-        rows = entry_rows(variants, lang: lang, limit: limit, recon_only: recon_only, lect: lect, facets: facets)
+        rows = entry_rows(variants, lang: lang, limit: limit, recon_only: recon_only, lect: lect, facets: facets,
+                                    dictionary: dictionary)
         return rows.map { |row| build_result(row) } unless rows.empty?
         return [] if recon_only # the reconstruction shelves are not LiLa's domain
 
-        lila_fallback(term, lang: lang, limit: limit, lect: lect, facets: facets)
+        lila_fallback(term, lang: lang, limit: limit, lect: lect, facets: facets, dictionary: dictionary)
       end
 
       # Batch short-gloss lookup for lemma-search integration (P11-4):
@@ -291,7 +297,7 @@ module Nabu
         @catalog.table_exists?(:dictionary_entries)
       end
 
-      def entry_rows(variants, lang:, limit:, recon_only: false, lect: nil, facets: nil)
+      def entry_rows(variants, lang:, limit:, recon_only: false, lect: nil, facets: nil, dictionary: nil)
         dataset = @catalog[:dictionary_entries]
                   .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
                   .join(:sources, id: Sequel[:dictionaries][:source_id])
@@ -300,6 +306,10 @@ module Nabu
         dataset = dataset.where(recon_shelf_expr) if recon_only
         dataset = dataset.where(lect_shelf_expr(lect)) if lect
         dataset = dataset.where(DictionaryLanguage.filter(@catalog, lang)) if lang
+        if dictionary
+          dataset = dataset.where(Sequel.|({ Sequel[:dictionaries][:slug] => dictionary },
+                                           { Sequel[:sources][:slug] => dictionary }))
+        end
         (facets || {}).each { |facet, pattern| dataset = dataset.where(entry_facet_in(facet, pattern)) }
         dataset = dataset.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id])
         # limit: nil = every matching shelf (P34-r2 — the CLI fetches all and
@@ -489,7 +499,7 @@ module Nabu
       # <canonical>". No LiLa tree, a non-Latin --lang, an unmapped form, or a
       # canonical form still absent from the shelf all yield [] — an honest
       # miss, byte-identical to before when LiLa is absent.
-      def lila_fallback(term, lang:, limit:, lect: nil, facets: nil)
+      def lila_fallback(term, lang:, limit:, lect: nil, facets: nil, dictionary: nil)
         return [] unless lat_eligible?(lang)
 
         resolver = lila or return []
@@ -508,7 +518,8 @@ module Nabu
 
         results = seen.values.flat_map do |canonical|
           rows = entry_rows(Nabu::Normalize.query_forms(canonical),
-                            lang: LILA_LANGUAGE, limit: limit, recon_only: false, lect: lect, facets: facets)
+                            lang: LILA_LANGUAGE, limit: limit, recon_only: false, lect: lect, facets: facets,
+                            dictionary: dictionary)
           rows.map { |row| build_result(row, via_lila: "#{term} → #{canonical}") }
         end
         limit ? results.first(limit) : results
@@ -517,7 +528,7 @@ module Nabu
       # LiLa is Latin-only: fall back when the query is unconstrained (a bare
       # `define <form>` carries no language) or --lang names Latin.
       def lat_eligible?(lang)
-        lang.nil? || Nabu::Languages.code_variants(lang.to_s).include?(LILA_LANGUAGE)
+        lang.nil? || Nabu::Query::LanguageAliases.variants(lang.to_s).include?(LILA_LANGUAGE)
       end
 
       # Feature-detect + memoize the resolver (class note). :auto loads it from
@@ -546,7 +557,7 @@ module Nabu
       # The table is Sanskrit-only: expand when the query is unconstrained
       # or --lang names Sanskrit (the lat_eligible? shape).
       def san_eligible?(lang)
-        lang.nil? || Nabu::Languages.code_variants(lang.to_s).include?(FORM_LEMMA_LANGUAGE)
+        lang.nil? || Nabu::Query::LanguageAliases.variants(lang.to_s).include?(FORM_LEMMA_LANGUAGE)
       end
 
       # Feature-detect + memoize the table (:auto → canonical/nabu-data;
@@ -579,7 +590,7 @@ module Nabu
       # or --lang names a Tibetan subtag (the san_eligible? shape, three
       # subtags wide).
       def tibetan_eligible?(lang)
-        lang.nil? || Nabu::Languages.code_variants(lang.to_s).intersect?(VERB_LEMMA_LANGUAGES)
+        lang.nil? || Nabu::Query::LanguageAliases.variants(lang.to_s).intersect?(VERB_LEMMA_LANGUAGES)
       end
 
       # Feature-detect + memoize the table (:auto → canonical/nabu-data;

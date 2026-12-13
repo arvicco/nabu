@@ -195,6 +195,8 @@ module Nabu
       result = show_query.run(urn)
       raise Thor::Error, "urn not found: #{urn}" if result.nil?
 
+      @show_upstream = show_upstream_line(config, catalog, result)
+
       # --segmented (P54-2): the word-broken Tibetan rendering. The
       # segmentation is Query::Show's (the one serializer MCP shares); here
       # we only swap texts on a copy of the result — or keep the plain
@@ -212,6 +214,7 @@ module Nabu
       print_show_senses(result, catalog: catalog, config: config) if options[:senses]
       print_show_roots(result, catalog: catalog) if options[:roots]
       print_linked_footer(config, result.urn)
+      print_work_footer(catalog, result)
       print_notes_footer(catalog, result)
       print_display_footer
     rescue Nabu::Query::Range::Error, Nabu::Query::Random::Error,
@@ -228,6 +231,11 @@ module Nabu
     # Show marks the parse failure (ANNOTATIONS_UNREADABLE) and every
     # render that would have used the lane says so.
     ANNOTATIONS_UNREADABLE_NOTE = "stored annotations are unreadable (invalid JSON) — skipped"
+
+    # Other holdings listed per work on the show work line before the
+    # "… and N more" tail.
+    # const: a render cap, not a corpus census
+    WORK_HOLDINGS_SHOWN = 8
 
     no_commands do
       # `show --random` (P11-9): N random visible passages, each in the standard
@@ -330,6 +338,29 @@ module Nabu
         say "  credit: #{credit}" unless credit.empty?
       end
 
+      # The upstream line: the source's pin(s) and retrieval date from the
+      # history ledger (Query::UpstreamPins — a pin fetched before the
+      # ledger dated its pins falls back to the last sync's date, labeled).
+      # Set only by `show URN`; absent pins print nothing.
+      def print_upstream
+        say "  upstream: #{@show_upstream}" if @show_upstream
+      end
+
+      def show_upstream_line(config, catalog, result)
+        return nil unless result.respond_to?(:source_slug) && result.source_slug
+
+        ledger = File.exist?(config.history_path) ? Nabu::Store.connect(config.history_path, readonly: true) : nil
+        source = catalog[:sources].where(slug: result.source_slug).select(:upstream_url, :last_sync_sha).first
+        pins = Nabu::Query::UpstreamPins.for_source(ledger, result.source_slug,
+                                                    upstream_url: source&.dig(:upstream_url),
+                                                    fallback_sha: source&.dig(:last_sync_sha))
+        return nil if pins.empty?
+
+        Nabu::Query::UpstreamPins.phrase(pins).delete_prefix("upstream ")
+      ensure
+        ledger&.disconnect
+      end
+
       # P44-7: the meter line — shown only when the passage carries a scansion
       # enrichment (pedecerto over held Perseus-Latin verse), byte-identical
       # absence otherwise. "meter: H DSDS (pedecerto)": metrical code, foot
@@ -391,6 +422,7 @@ module Nabu
         say "  source: #{passage.source_slug}   license: #{passage.license_class}   " \
             "sequence: #{passage.sequence}   revision: #{passage.revision}"
         print_credit(passage)
+        print_upstream
         print_lect(passage)
         print_timeline(passage.timeline)
         print_findspot(passage)
@@ -460,6 +492,7 @@ module Nabu
                                                  at: document.withdrawn_at)}#{retired_tag(document)}"
         say "  source: #{document.source_slug}   license: #{document.license_class}   revision: #{document.revision}"
         print_credit(document)
+        print_upstream
         print_timeline(document.timeline)
         print_findspot(document)
         print_artifact(document)
@@ -482,6 +515,7 @@ module Nabu
         say "#{range.urn}#{title}#{lang}#{withdrawn_tag(range.withdrawn)}#{retired_tag(range)}"
         say "  source: #{range.source_slug}   license: #{range.license_class}   revision: #{range.revision}"
         print_credit(range)
+        print_upstream
         print_timeline(range.timeline)
         say "  range: #{range.start_urn} … #{range.end_urn}  " \
             "[#{range.passages.size} of #{range.total} passages]"
@@ -547,6 +581,14 @@ module Nabu
         if span && timeline.date_class == Nabu::Store::SilverDates::DATE_CLASS
           # P122-1: an estimate is never dressed as an upstream date.
           say "  date: #{span} [silver — #{timeline.date_raw}]#{place}"
+        elsif span && timeline.date_class == Nabu::Query::DateBasis::COMPOSITION
+          # The work's composition date, labeled with its basis (the
+          # concordance lanes name their witness in date_raw).
+          basis = timeline.date_raw.to_s.empty? ? "" : " — #{timeline.date_raw}"
+          say "  date: #{span}#{precision_note(timeline.precision)} [composition#{basis}]#{place}"
+        elsif span && timeline.date_class == Nabu::Query::DateBasis::EDITION
+          # A print edition's year, shown only when nothing dates the text.
+          say "  date: #{span} [edition — the print, not the text]#{place}"
         elsif span
           say "  date: #{span}#{precision_note(timeline.precision)}#{place}"
         elsif timeline.place_name
@@ -560,7 +602,7 @@ module Nabu
       # words beyond the always-silent exact/range/year keep their plain
       # informative note ("(period)") — width, not doubt.
       def precision_note(precision)
-        return "" if %w[exact range year].include?(precision)
+        return "" if precision.to_s.strip.empty? || %w[exact range year].include?(precision)
 
         gloss = Nabu::Certainty.gloss(:hgv_precision, precision)
         return " (#{gloss})" if gloss
@@ -773,6 +815,30 @@ module Nabu
       # The `show` footer (P16-1): one "linked:" line, ONLY when the links
       # journal holds edges touching this urn — zero-signal silence otherwise
       # (no journal, no edges, nothing printed). Read-only, absent-file-safe.
+      # The work line (the work registry, Store::WorkRegistry): the work
+      # the shown document holds, its role there, and the work's other
+      # holdings — every other edition, translation, excerpt and witness
+      # the library has of it. Silent for a document in no work and on a
+      # catalog without the registry.
+      def print_work_footer(catalog, result)
+        urn = case result
+              when Nabu::Query::Show::PassageResult then result.document_urn
+              when Nabu::Query::Show::DocumentResult, Nabu::Query::Show::RangeResult then result.urn
+              end
+        return if urn.nil?
+
+        Nabu::Query::Works.new(catalog: catalog).memberships(urn).each do |membership|
+          others = membership.others
+          noun = others.size == 1 ? "holding" : "holdings"
+          count = others.empty? ? "" : "; #{others.size} other #{noun}"
+          say "  work: #{membership.title} (#{membership.key}) — this document: #{membership.role}#{count}"
+          others.first(WORK_HOLDINGS_SHOWN).each do |other|
+            say "    #{other.urn} [#{other.language}] #{other.source_slug}, #{other.role}"
+          end
+          say "    … and #{others.size - WORK_HOLDINGS_SHOWN} more" if others.size > WORK_HOLDINGS_SHOWN
+        end
+      end
+
       def print_linked_footer(config, urn)
         journal = Nabu::Store::LinkLayers.open_readonly(config)
         return if journal.nil?

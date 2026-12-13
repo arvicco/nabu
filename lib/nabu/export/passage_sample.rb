@@ -8,6 +8,7 @@ require_relative "../languages"
 require_relative "../script_check"
 require_relative "../timeline"
 require_relative "../query/catalog_join"
+require_relative "../query/language_aliases"
 
 module Nabu
   module Export
@@ -241,8 +242,11 @@ module Nabu
                                      .where(passages[:withdrawn] => false, documents[:withdrawn] => false)
         dataset = dataset.where(Sequel[:sources][:slug] => @sources) if @sources
         dataset = dataset.exclude(Sequel[:sources][:slug] => @exclude_sources) if @exclude_sources
-        dataset = dataset.where(language_expr => @langs.flat_map { |code| Nabu::Languages.code_variants(code) }) \
-          if @langs
+        if @langs
+          dataset = dataset.where(language_expr => @langs.flat_map do |code|
+            Nabu::Query::LanguageAliases.variants(code)
+          end)
+        end
         dataset = dataset.where(license_expr => license_classes) if license_classes
         dataset = dataset.where(not_ocr) if @exclude_ocr
         dataset = dataset.where(proofread_document).where(proofread_page) if @exclude_unproofread

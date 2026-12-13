@@ -191,7 +191,7 @@ module Nabu
     # shadow itself is held at its decision, after the parse
     # (SyncRunner::IndexHeld).
     def gate!(history_path:, slugs:, accept_long:, out: $stderr, shadows: [], deadline_minutes: nil,
-              fallback: false, writes: {}, heal: false, attended: false, until_parsed: false)
+              fallback: false, writes: {}, heal: false, attended: false, until_parsed: false, space: nil)
       return [] if slugs.empty?
 
       ledger = Store.connect(history_path, readonly: true) if File.exist?(history_path)
@@ -203,6 +203,12 @@ module Nabu
       out.puts(plans.flat_map { |each_plan| lines(each_plan) }) if plans.any?(&:total)
       out.puts(shadows.zip(priced).map { |forecast, stage| shadow_line(forecast, stage) }) unless priced.empty?
       out.puts(fallback_line(rebuild)) if rebuild
+      # The space preflight (Ops::SpaceForecast): a whole-index pass — the
+      # forecast shadow or the full-rebuild fallback — writes the index a
+      # second time before the first goes; +space+ refuses when the disk
+      # cannot hold it. Never waived by --accept-long or a heal: a full
+      # disk mid-build loses the whole pass.
+      space&.call if shadows.any? || fallback
       if heal
         out.puts("index preflight: heal — #{slugs.join(', ')} pending (a killed or crashed index step); a heal " \
                  "is never refused for length, the price above is information")

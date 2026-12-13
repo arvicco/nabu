@@ -85,6 +85,29 @@ class LoadBacklogTest < Minitest::Test
     assert_equal [0, 70, false], [measure.baseline, measure.unloaded, measure.exact]
   end
 
+  # The roster read "unloaded ≤73,090" over a source whose 73,090 titles
+  # were all loaded: the load predated every held count the box kept.
+  # Without a mark, the documents the catalog holds for the source bound
+  # the figure — still an upper bound, now a tight one.
+  def test_without_a_mark_the_catalogs_document_count_bounds_the_upper_bound
+    measure = B.measure(marks: [mark(5, 60)], held: 73_090, last_load_at: at(3), loaded: 73_090)
+    assert_equal [0, false], [measure.unloaded, measure.exact]
+    assert_equal "all loaded", measure.render
+
+    partial = B.measure(marks: [], held: 70, last_load_at: at(3), loaded: 50)
+    assert_equal [20, false], [partial.unloaded, partial.exact]
+    assert_equal "unloaded ≤20", partial.render
+    assert_equal 0, B.measure(marks: [], held: 70, last_load_at: at(3), loaded: 90).unloaded
+  end
+
+  # A mark before the load is the exact measure: the document count never
+  # overrides it (documents and payloads may be different units).
+  def test_a_mark_before_the_load_wins_over_the_document_count
+    measure = B.measure(marks: [mark(1, 10)], held: 40, last_load_at: at(3), loaded: 40)
+    assert_equal [10, 30, true], [measure.baseline, measure.unloaded, measure.exact]
+    assert_equal 40, B.measure(marks: [], held: 40, last_load_at: nil, loaded: 40).unloaded, "never loaded"
+  end
+
   def test_the_backlog_never_reads_negative_and_unknown_held_measures_nothing
     measure = B.measure(marks: [mark(1, 90)], held: 70, last_load_at: at(3))
     assert_equal 0, measure.unloaded

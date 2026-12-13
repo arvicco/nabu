@@ -9,17 +9,17 @@ adapter_test:
 retrieved: "2026-09-28"
 files:
   - path: index.xhtml
-    url: https://uyghur.linguistics.indiana.edu/manuscripts/index.xhtml
+    url: https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/manuscripts/index.xhtml
     refetchable: true
     whole: true
     trim: none
   - path: Jarring_Prov_2.transcript.xml
-    url: https://uyghur.linguistics.indiana.edu/manuscripts/Jarring_Prov_2.transcript.xml
+    url: https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/manuscripts/Jarring_Prov_2.transcript.xml
     refetchable: true
     whole: false
     trim: TEI header + first 3 of 96 tei:surface elements, closing tags intact
   - path: Jarring_Prov_24.transcript.xml
-    url: https://uyghur.linguistics.indiana.edu/manuscripts/Jarring_Prov_24.transcript.xml
+    url: https://wayback.archive-it.org/219/20260916124811id_/https://uyghur.linguistics.indiana.edu/manuscripts/Jarring_Prov_24.transcript.xml
     refetchable: true
     whole: false
     trim: TEI header + first 3 of 80 tei:surface elements, closing tags intact

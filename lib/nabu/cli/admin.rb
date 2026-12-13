@@ -339,10 +339,13 @@ module Nabu
                      files that exist nowhere else — a per-slug git mirror
                      would miss them; file-level or nothing)
         config/      the project definition (registries, rules, postures)
-        local/       THE INSTANCE: owner rulings, grants, profile, the
-                     history ledger, acquisitions, and the time-heavy
-                     enrichments (the mined layers, the semantic vectors)
-                     — never in the repo
+        local/       THE INSTANCE, whole: the history ledger, the semantic
+                     vectors (local/vectors.sqlite3 — half a day of
+                     embedding), the mined link layers, the owner shelves
+                     (language, library, source, notes, lemmas, places),
+                     the instance config (rulings, grants, approvals,
+                     settings) — never in the repo. Each run lists every
+                     one of these homes with its size.
 
       Everything under db/ is derived (`nabu rebuild` regenerates it from
       the three folders) and is NEVER backed up (owner ruling 2026-08-16):
@@ -351,6 +354,29 @@ module Nabu
       refused up front — run `nabu migrate-local` first, then back up. A
       box still holding db/vectors.sqlite3 has it moved into local/ first
       (a rename); while a process holds that file the backup is refused.
+
+      ONE COMMAND, every step inside it:
+        1. the guards: a target, a mounted volume, not inside the library;
+        2. measure: what each folder holds and what is new since the last
+           generation — and a SPACE PREFLIGHT: refused when the volume
+           lacks room for the new bytes;
+        3. copy: a new GENERATION, TARGET/generations/<UTC stamp>/, whose
+           unchanged files are hard links into the previous one (one bad
+           night never overwrites the last good copy);
+        4. verify: every file present when the copy began is checked in
+           the copy (size and modification time);
+        5. retention: after a VERIFIED run, the newest #{Nabu::Backup::KEEP} verified
+           generations stay, older ones go;
+        6. the run is recorded in the ledger (when, the set and its sizes,
+           the target, verified or not) — refusals included.
+      Steps 2–4 each show one live progress line.
+
+      --status prints the ledger's record and the generations on the target,
+      and exits 1 when a copy is overdue: the backup past
+      #{Nabu::Store::BackupRuns::VOLUME_MAX_AGE_DAYS} days, or the second copy (a whole-library export for
+      the other box: `nabu reconstruct backupset --whole --export DIR`) past
+      #{Nabu::Store::BackupRuns::TRANSFER_MAX_AGE_DAYS} days. `nabu status`, `nabu health` and `nabu index doctor` print the
+      same lines.
 
       Target: local/config/settings.yml `backup: target:` (a path under a
       mounted external volume), overridable with --to PATH.
@@ -361,29 +387,42 @@ module Nabu
       it mounts. backup REFUSES this unless --allow-unmounted (for deliberately
       local targets: the drill, a scratch copy).
 
-      --dry-run prints the rsync plan and changes nothing.
+      --dry-run measures and prices the run and changes nothing.
 
       Examples:
         nabu backup                                   # to the configured volume
         nabu backup --to /Volumes/NabuBackup/nabu     # explicit target
         nabu backup --dry-run                          # show the plan
+        nabu backup --status                           # when did each copy last verify?
     HELP
     option :to, type: :string,
                 desc: "Target path override (default: backup.target in the local/config/settings.yml overlay)"
-    option :dry_run, type: :boolean, default: false, desc: "Print the rsync plan and change nothing"
+    option :dry_run, type: :boolean, default: false, desc: "Measure and price the run; change nothing"
     option :allow_unmounted, type: :boolean, default: false,
                              desc: "Skip the mount-point guard (for a deliberately-local target)"
+    option :status, type: :boolean, default: false,
+                    desc: "Print the backup record and the generations; exit 1 when a copy is overdue"
     def backup
       config = Nabu::Config.load
-      result = Nabu::Backup.new(
-        config: config, target: options[:to],
-        dry_run: options[:dry_run], allow_unmounted: options[:allow_unmounted]
-      ).run
+      return backup_status(config) if options[:status]
+
+      ledger = options[:dry_run] ? nil : open_or_create_ledger(config)
+      progress = Nabu::ByteProgress.new(io: $stderr, width: -> { Nabu::CLI::ProgressLine.width })
+      result = progress.watch do
+        Nabu::Backup.new(
+          config: config, target: options[:to], ledger: ledger, progress: progress,
+          dry_run: options[:dry_run], allow_unmounted: options[:allow_unmounted]
+        ).run
+      end
       print_backup(result)
+      Nabu::Store::BackupRuns.lines(ledger).each { |line| say line } if ledger
       raise Thor::Error, backup_failure_summary(result) unless result.ok?
     rescue Nabu::Backup::Error => e
-      # No target, or the mount-point guard tripped: a clean stderr message + exit 1.
+      # No target, a guard, or no room: a clean stderr message + exit 1
+      # (the ledger row says "refused" with the same reason).
       raise Thor::Error, e.message
+    ensure
+      ledger&.disconnect
     end
 
     no_commands do
@@ -440,6 +479,7 @@ module Nabu
         log.line(outcome)
         print_result(result)
         print_profile(result.profile) if options[:profile]
+        record_library_state(config, trigger: "rebuild")
       ensure
         finish_rebuild_card(card, outcome)
         if log
@@ -539,20 +579,28 @@ module Nabu
         "verify: #{pluralize(result.issues.size, 'document')} failed the integrity check"
       end
 
-      # Render `backup`: the target + mode banner, one line per section (name,
-      # status, files/size/duration or the failure detail), then a summary.
+      # Render `backup`: the target + generation banner, one line per section
+      # (name, status, files/size/new bytes/duration or the failure detail,
+      # and its verification), the instance homes carried, the retention,
+      # then a summary.
       def print_backup(result)
-        say "#{result.dry_run ? 'Backup plan (dry run — nothing changes)' : 'Backup'} → #{result.target}"
-        result.sections.each { |section| say "  #{format_backup_section(section)}" }
+        generation = File.basename(result.generation.to_s)
+        head = result.dry_run ? "Backup plan (dry run — nothing changes)" : "Backup"
+        say "#{head} → #{result.target}  generation #{generation}"
+        result.sections.each { |section| say "  #{format_backup_section(section, result.checks[section.name])}" }
+        say "  #{backup_homes_line(result.homes)}"
+        say "  #{backup_space_line(result)}" if result.dry_run
+        say "  retention: removed #{result.pruned.join(', ')}" if result.pruned.any?
         say "  #{backup_summary(result)}"
       end
 
-      def format_backup_section(section)
+      def format_backup_section(section, check)
         label = section.name.ljust(10)
         case section.status
         when :ok
+          linked = section.base ? ", new #{human_bytes(section.need)}" : ""
           "#{label} #{section.status.to_s.ljust(8)} #{pluralize(section.files, 'file')}, " \
-          "#{human_bytes(section.bytes)}  (#{format('%.2fs', section.duration)}) → #{section.dest}"
+            "#{human_bytes(section.bytes)}#{linked}  (#{format('%.2fs', section.duration)})#{check_words(check)}"
         when :skipped
           "#{label} #{'skipped'.ljust(8)} #{section.detail} (#{section.source})"
         else
@@ -560,15 +608,96 @@ module Nabu
         end
       end
 
+      def check_words(check)
+        return "" if check.nil?
+        return "  ✓ verified#{changed_words(check)}" if check.clean?
+
+        shown = check.mismatches.first(3).join(", ")
+        "  ✗ #{pluralize(check.mismatch_count, 'file')} differ from the live tree (#{shown})"
+      end
+
+      def changed_words(check)
+        check.changed.positive? ? " (#{pluralize(check.changed, 'file')} changed during the copy)" : ""
+      end
+
+      # The non-derivable homes under local/ this copy carries, by size.
+      def backup_homes_line(homes)
+        present = homes.select(&:present).map { |home| "#{home.name} #{human_bytes(home.bytes)}" }
+        absent = homes.reject(&:present).map(&:name)
+        line = "instance homes carried: #{present.join(' · ')}"
+        absent.empty? ? line : "#{line} (not on this box: #{absent.join(', ')})"
+      end
+
+      def backup_space_line(result)
+        free = result.free ? "#{human_bytes(result.free)} free on the target's volume" : "free space unreadable"
+        "space: the new generation needs ≈ #{human_bytes(result.need)}; #{free}"
+      end
+
       def backup_summary(result)
         verb = result.dry_run ? "would back up" : "backed up"
         base = "#{verb} #{pluralize(result.files, 'file')}, #{human_bytes(result.bytes)} " \
-               "in #{format('%.2fs', result.duration)}"
-        result.ok? ? "#{base} — OK" : "#{base} — #{pluralize(result.failed.size, 'section')} FAILED"
+               "(#{human_bytes(result.need)} new) in #{format('%.2fs', result.duration)}"
+        return "#{base} — #{pluralize(result.failed.size, 'section')} FAILED" if result.failed.any?
+        return "#{base} — OK" if result.dry_run
+        return "#{base} — copy NOT verified; the generation is kept but not counted" unless result.verified?
+
+        "#{base} — verified, OK"
       end
 
       def backup_failure_summary(result)
-        "backup: #{pluralize(result.failed.size, 'section')} failed — #{result.failed.map(&:name).join(', ')}"
+        failed = result.failed
+        return "backup: the copy differs from the live tree — not counted as a backup" if failed.empty?
+
+        "backup: #{pluralize(failed.size, 'section')} failed — #{failed.map(&:name).join(', ')}"
+      end
+
+      # `backup --status`: the ledger's latest runs, each copy's verdict
+      # and the generations on the target; exit 1 when a copy is overdue.
+      def backup_status(config)
+        ledger = open_ledger(config)
+        target = options[:to] ? File.expand_path(options[:to]) : config.backup_target
+        rows = Nabu::Store::BackupRuns.recent(ledger, limit: 10)
+        say rows.empty? ? "backup runs: none on record" : "backup runs (newest first):"
+        rows.each { |row| say "  #{format_backup_row(row)}" }
+        print_generations(target)
+        say "⚠ backup: no ledger on this box — no backup on record" if ledger.nil?
+        alarms = ledger ? Nabu::Store::BackupRuns.alarms(ledger) : []
+        alarms.each { |alarm| say alarm.line }
+        loud = alarms.select(&:loud?)
+        raise Thor::Error, "backup --status: no backup on record" if ledger.nil?
+        return if loud.empty?
+
+        labels = loud.map { |alarm| Nabu::Store::BackupRuns::LABELS.fetch(alarm.kind) }
+        raise Thor::Error, "backup --status: #{labels.join(' and ')} overdue"
+      ensure
+        ledger&.disconnect
+      end
+
+      def format_backup_row(row)
+        verdict = row[:verified] ? "verified" : "not verified"
+        size = row[:bytes] ? "#{human_bytes(row[:bytes])}, " : ""
+        notes = row[:notes].to_s.empty? ? "" : " — #{row[:notes].to_s.lines.first.to_s.strip[0, 100]}"
+        "#{row[:started_at].to_s[0, 10]}  #{row[:kind].ljust(8)} #{row[:status].ljust(9)} #{size}#{verdict} → " \
+          "#{row[:target]}#{" (#{row[:generation]})" if row[:generation]}#{notes}"
+      end
+
+      def print_generations(target)
+        return say("generations: no target configured") if target.nil?
+
+        generations = Nabu::Backup::Generations.new(target)
+        names = generations.all
+        return say("generations at #{target}: none (or the volume is not mounted)") if names.empty?
+
+        say "generations at #{File.join(target, Nabu::Backup::Generations::DIRNAME)}:"
+        names.reverse_each do |name|
+          marker = generations.marker(name)
+          state = if marker.nil? then "unfinished"
+                  elsif marker["verified"] then "verified"
+                  else "NOT verified"
+                  end
+          size = marker && marker["bytes"] ? " · #{human_bytes(marker['bytes'])}" : ""
+          say "  #{name}  #{state}#{size}"
+        end
       end
 
       def human_bytes(bytes)
@@ -624,6 +753,7 @@ module Nabu
         end
         finish_progress
         print_incremental_result(result)
+        record_library_state(config, trigger: "rebuild --incremental")
         outcome = "rebuild --incremental COMPLETED"
       rescue Nabu::Error => e
         raise Thor::Error, e.message
@@ -948,7 +1078,9 @@ module Nabu
           place_ref_errata_path: File.join(config.config_dir, "place_ref_errata.yml"),
           lects: Nabu::Lects.load_default(config: config),
           links_journal_path: config.links_path,
-          mined_links_path: config.mined_links_path
+          mined_links_path: config.mined_links_path,
+          backup_target: config.backup_target,
+          space: -> { Nabu::Ops::SpaceForecast.verdict(config: config, ledger: ledger) }
         ).run
         seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
         print_local_health(report, all: options[:all], seconds: seconds)

@@ -82,11 +82,12 @@ class DrillTest < Minitest::Test
     Dir.mktmpdir("nabu-drill-work") do |workspace|
       Nabu::Ops::Drill.new(config: live_config, workspace: workspace).run
       # The backup landed under the workspace, not beside the source.
-      assert_path_exists File.join(workspace, "target", "canonical", "corpus", "one.txt")
+      copies = Dir.glob(File.join(workspace, "target", "generations", "*", "canonical", "corpus", "one.txt"))
+      assert_equal 1, copies.size
       assert_path_exists File.join(workspace, "machine", "db", "catalog.sqlite3")
       # P77-r12: the backup hauls NO derived db — the machine's catalog
       # above came from the rebuild, never from the target.
-      refute_path_exists File.join(workspace, "target", "db", "catalog.sqlite3")
+      assert_empty Dir.glob(File.join(workspace, "target", "**", "db", "catalog.sqlite3"))
     end
     assert_equal before, source_snapshot, "the drill must read, never mutate, its source"
   end
@@ -358,6 +359,11 @@ class DrillTest < Minitest::Test
       end
 
       Nabu::Shell.run(*argv)
+    end
+
+    def stream(*argv, &)
+      run(*argv) if argv.first == "rsync" && argv.any? { |a| a.include?(@match) }
+      Nabu::Shell.stream(*argv, &)
     end
   end
 

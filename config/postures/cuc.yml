@@ -2,12 +2,11 @@ sources:
   cuc:
     # kind machine-postured — the cuc fold in config/kind_map.yml over the KTU
     # catalogue division (metadata ktu_category, projected by config/facet_map.yml).
-    lect: {posture: identity, note: "the bare codes are the claim, at LINE grain from upstream's
-        word-grain language feature (tf/0.4.0): uga on 9,003 passages, xhu (Hurrian) 252, akk
-        (Akkadian) 46 — no line mixes two; und on the 89 lines upstream assigns no language
-        (two-language tablets that never say which word is which, and KTU 5.24, 5.27, 7.191).
-        uga, xhu and akk carry no stages in the registry; the Akkadian of Ugarit is the akk
-        peripheral variety, not claimed here because upstream says only 'Akkadian'"}
+    # lect machine-postured — the cuc row in config/lect_overrides.yml stages
+    # akk on akk:mb/peri; uga, xhu (Hurrian) and und stay bare codes, at LINE
+    # grain from upstream's word-grain language feature (tf/0.4.0): uga on
+    # 9,003 passages, xhu 252, akk 46 — no line mixes two; und on the 89 lines
+    # upstream assigns no language.
     dating: {posture: undatable, note: "the asset carries no date feature (46 tf/0.4.0 files
         censused 2026-12-13); the Late Bronze Age era is the uga registry band, not an upstream
         claim per tablet"}

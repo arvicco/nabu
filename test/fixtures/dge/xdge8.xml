@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="xdge_xml.css" type="text/css"?>
+<?oxygen RNGSchema="xdge.rng" type="xml"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="xdge8" xml:lang="spa">
+  <teiHeader>
+    <fileDesc>
+    <titleStmt>
+    <title>DGE en línea (8)</title>
+    <author>Diccionario Griego-Español</author>
+    <principal>Sabine Thuillier</principal>
+    <respStmt>
+    <resp>2012-2014: specification, encoding</resp>
+    <name>Sabine Thuillier (DGE)</name>
+    </respStmt>
+    <respStmt>
+    <resp>2012: data conversion, encoding</resp>
+    <name>Juan Rodríguez Somolinos (DGE)</name>
+    </respStmt>
+    <respStmt>
+    <resp>2021-2022: XML validations/transformations</resp>
+    <name>Frédéric Glorieux</name>
+    </respStmt>
+    </titleStmt>
+    <publicationStmt>
+    <publisher>CSIC</publisher>
+    <address>
+    <addrLine>C/ Albasanz, 26-28</addrLine>
+    <addrLine>28037 Madrid</addrLine>
+    <addrLine>tel. : +34 91 602 23 00</addrLine>
+    <addrLine>http://dge.cchs.csic.es/</addrLine>
+    <addrLine>dge@cchs.csic.es</addrLine>
+    </address>
+    <availability status="restricted">
+    <licence target="http://creativecommons.org/licenses/by-nc-sa/3.0/es/"> The contents may be copied, distributed and publicly communicated under the following conditions: Non-Commercial: We want to encourage scholarly and scientific use of our electronic resources; Share Alike: We allow derivative works to be created as long as they are subject to the same license; Attribution: We ask that any reference, copy or derivative publication of these resources include: a link to the URL of the latest version of the resource on our website; the date of the file consulted. Indication of the license for use and distribution should be expressly stated in this way when necessary. </licence>
+    </availability>
+    </publicationStmt>
+    <sourceDesc>
+    <bibl><title>Diccionario Griego-Español, vol. VII</title> Madrid: Consejo Superior de Investigaciones Científicas 2009</bibl>
+    </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <entry ana="v" xml:id="ἐξαφίημι">
+        <form>
+          <orth type="lemma">ἐξαφίημι</orth>
+          <form type="morfologia"> [aum. ἐξηφ-
+          <bibl><author>I.</author><title>BI</title> <biblScope>4.379</biblScope></bibl>]
+          </form>
+        </form>
+        <sense rend="num" xml:id="ἐξαφίημι_A">
+          <num>A</num> <usg>tr.</usg><milestone unit="label"/>
+          <sense rend="num" xml:id="ἐξαφίημι_AI">
+            <num>I</num> <usg>c. ac. de cosa o abstr.</usg><milestone unit="label"/>
+            <sense rend="num" xml:id="ἐξαφίημι_AI1">
+              <num>1</num> <def>soltar</def>, <def>dejar escapar</def><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">πλοῦτον</quote>
+                <bibl><author>S.</author><title>Fr.</title><biblScope>314.162</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">δάκρυα</quote>
+                <bibl><author>Chrys.</author><biblScope>M.52.446</biblScope></bibl>.
+              </cit>
+              <sense xml:id="ἐξαφίημι_AI1-1">
+                <pc>;</pc> <def>dejar caer</def>, <def>perder</def>
+                <cit>
+                  <quote xml:lang="grc">βαλάντιον χιλίων νομισμάτων</quote>
+                  <bibl><title>Apoph.Patr.Sys.</title><biblScope>6.19</biblScope></bibl>.
+                </cit>
+              </sense>
+            </sense>
+            <sense rend="num" xml:id="ἐξαφίημι_AI2">
+              <num>2</num> <def>soltar</def>, <def>dejar suelto</def><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">κουφίζων τὸ πρὸς τὴν κεφαλὴν μέρος τῆς σανίδος ἐξάφιε</quote>
+                <bibl><author>Aët.</author><biblScope>6.87</biblScope></bibl>.
+              </cit>
+            </sense>
+            <sense rend="num" xml:id="ἐξαφίημι_AI3">
+              <num>3</num> <def>exhalar</def><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">πνεῦμα</quote>
+                <bibl><author>Artem.</author><biblScope>1.14</biblScope></bibl>.
+              </cit>
+            </sense>
+            <sense rend="num" xml:id="ἐξαφίημι_AI4">
+              <num>4</num> <def>dejar libre</def>, <def>desalojar</def><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">τὴν οἰκίαν</quote> <usg>por impago del alquiler</usg>
+                <bibl><title>SB</title> <biblScope>12182.1.8</biblScope> <note>(<date>III d.C.</date>)</note></bibl>.
+              </cit>
+            </sense>
+          </sense>
+          <sense rend="num" xml:id="ἐξαφίημι_AII">
+            <num>II</num> <usg>c. ac. de animados</usg><milestone unit="label"/>
+            <sense rend="num" xml:id="ἐξαφίημι_AII1">
+              <num>1</num> <def>soltar</def>, <def>dejar salir</def><milestone unit="label"/>
+              <cit>
+                <usg>de anim.</usg>
+                <quote xml:lang="grc">εἰς ... τὴν αὐλὴν ἐξαφιᾶσι τὸν Ἆπιν</quote>
+                <bibl><author>Str.</author><biblScope>17.1.31</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">τὰ ... ζῷα τῆς λάρνακος ἐξαφίησιν</quote> <usg>ref. a Noé</usg>,
+                <bibl><author>I.</author><title>AI</title> <biblScope>1.92</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>de espíritus</usg>
+                <quote xml:lang="grc">τὰ πνεύματα τῶν δαιμόνων</quote>
+                <bibl><title>PMag.</title><biblScope>15.16</biblScope></bibl>, cf.
+                <bibl><author>Ath.Al.</author><title>Ar.</title><biblScope>3.56.4</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>c. pred.</usg>
+                <quote xml:lang="grc">ἠξίου ... ἐξαφεῖναι σῶον αὐτόν</quote>
+                <quote xml:lang="spa">pedía que le dejaran libre sin daño</quote>
+                <bibl><author>LXX</author> <title><hi>2</hi>Ma.</title><biblScope>12.24</biblScope></bibl>.
+              </cit>
+            </sense>
+            <sense rend="num" xml:id="ἐξαφίημι_AII2">
+              <num>2</num> <def>dejar salir<hi> a las crías en el parto</hi></def>, <def>parir</def><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">ἐξαφιᾶσι καὶ δέχονται εἰς ἑαυτοὺς τοὺς νεοττούς</quote>
+                <quote xml:lang="spa">paren y reciben en su seno a sus alevines</quote>
+                <bibl><author>Arist.</author><title>HA</title> <biblScope>565<hi rend="sup">b</hi>24</biblScope></bibl>, cf.
+                <bibl><biblScope>568<hi rend="sup">a</hi>14</biblScope></bibl>.
+              </cit>
+            </sense>
+          </sense>
+          <sense rend="num" xml:id="ἐξαφίημι_AIII">
+            <num>III</num> <usg>milit.</usg><milestone unit="label"/>
+            <sense rend="num" xml:id="ἐξαφίημι_AIII1">
+              <num>1</num> <usg>c. ac. de proyectiles</usg> <def>lanzar</def>, <def>disparar</def><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">(παλτόν)</quote>
+                <bibl><author>X.</author><title>Eq.</title><biblScope>12.12</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">τὸν πέτρον</quote>
+                <bibl><author>Bito</author> <biblScope>47.7</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">βέλη καὶ σφενδόνας</quote>
+                <bibl><author>Polyaen.</author><biblScope>8.23.5</biblScope></bibl>
+              </cit>
+              <sense xml:id="ἐξαφίημι_AIII1-1">
+                <pc>;</pc>
+                <cit>
+                  <usg>en v. med. mismo sent.</usg>
+                  <quote xml:lang="grc">λίθους</quote>
+                  <bibl><author>Ps.Callisth.</author><biblScope>1.46.6</biblScope></bibl>.
+                </cit>
+              </sense>
+            </sense>
+            <sense rend="num" xml:id="ἐξαφίημι_AIII2">
+              <num>2</num> <usg>c. ac. de pers.</usg> <def>hacer salir</def>, <def>sacar</def><milestone unit="label"/>
+              <cit>
+                <usg>tropas al campo de batalla</usg>
+                <quote xml:lang="grc">τοὺς γροσφομάχους</quote>
+                <bibl><author>Plb.</author><biblScope>10.39.1</biblScope></bibl>, cf.
+                <bibl><author>I.</author><title>AI</title> <biblScope>8.376</biblScope></bibl>.
+              </cit>
+            </sense>
+          </sense>
+        </sense>
+        <sense rend="num" xml:id="ἐξαφίημι_B">
+          <num>B</num> <usg>intr. en v. med.</usg><milestone unit="label"/>
+          <sense rend="num" xml:id="ἐξαφίημι_BI">
+            <num>I</num> <def>liberarse</def><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">(πατήρ) ἐξαφεῖται τοῦδε</quote>
+              <quote xml:lang="spa">(mi padre) se ha liberado de eso</quote>
+              <bibl><author>S.</author><title>Tr.</title><biblScope>72</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">ὅ γε μὴν χρήματα δοὺς ἐξηφίετο</quote>
+              <bibl><author>I.</author><title rend="lc">AI</title> <biblScope rend="lc">8.376</biblScope></bibl>
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="ἐξαφίημι_BII">
+            <num>II</num><milestone unit="label"/>
+            <sense rend="num" xml:id="ἐξαφίημι_BII1">
+              <num>1</num> <def>echarse atrás</def>, <def>retirarse</def><milestone unit="label"/>
+              <cit>
+                <usg>c. gen.</usg>
+                <quote xml:lang="grc">καθιστάμενοι μὴ ἐξαφίωνται φόνου</quote>
+                <quote xml:lang="spa">manteniéndose firmes para no echarse atrás ante la masacre</quote>
+                <bibl><author>I.</author><title>AI</title> <biblScope>18.5</biblScope></bibl>.
+              </cit>
+            </sense>
+            <sense rend="num" xml:id="ἐξαφίημι_BII2">
+              <num>2</num> <def>renunciar a</def>, <def>perder la propiedad de</def><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">ἐξαφήσομαι τῶν ... περονείδων (<hi>sic</hi>)</quote>
+                <bibl><title>Stud.Pal.</title><biblScope>20.2.17</biblScope> <note>(<date>I d.C.</date>)</note></bibl>.
+              </cit>
+            </sense>
+          </sense>
+        </sense>
+      </entry>
+      <entry ana="v" xml:id="ἐπισκήπτω">
+        <form>
+          <orth type="lemma">ἐπισκήπτω</orth>
+          <form type="morfologia"> [perf. inf. ἐπεσκηφέναι
+          <bibl><author>D.L.</author><biblScope>1.118</biblScope></bibl>]
+          </form>
+        </form>
+        <sense rend="num" xml:id="ἐπισκήπτω_A">
+          <num>A</num> <usg>tr.</usg><milestone unit="label"/>
+          <sense rend="num" xml:id="ἐπισκήπτω_AI">
+            <num>I</num> <usg>c. ac. de cosa</usg><milestone unit="label"/>
+            <sense rend="num" xml:id="ἐπισκήπτω_AI1">
+              <num>1</num> <usg>c. dat. de cosa o lugar</usg> <def>apoyar en<hi> o </hi>sobre</def>, <def>dejar caer</def>, <def>descargar sobre</def><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">γᾷ δ' ἐπισκήπτων χέρα</quote>
+                <quote xml:lang="spa">apoyando la mano en tierra</quote> <usg>para ponerla como testigo</usg>,
+                <bibl><author>B.</author><biblScope>8.19</biblScope></bibl>.
+              </cit>
+            </sense>
+            <sense rend="num" xml:id="ἐπισκήπτω_AI2">
+              <num>2</num> <usg>c. dat. de pers.</usg> <def>dejar en manos de</def>, <def>encomendar</def>, <def>confiar</def><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">(τὰ ἱρά) τοῖς πλησιοχώροισι ἐπισκήπτειν κελεύοντας προπέμπειν σφέα ἀπὸ ἑωυτῶν ἐς ἄλλο ἔθνος</quote>
+                <quote xml:lang="spa">encomendaron las ofrendas a sus vecinos, ordenándoles enviarlas desde su territorio hacia otro pueblo</quote>
+                <bibl><author>Hdt.</author><biblScope>4.33</biblScope></bibl>.
+              </cit>
+            </sense>
+          </sense>
+          <sense rend="num" xml:id="ἐπισκήπτω_AII">
+            <num>II</num> <usg>fig., c. ac. abstr. o de acción y compl. de pers. gener. en dat.</usg> <def>descargar</def>, <def>hacer recaer sobre</def>, <def>encargar</def>, <def>encomendar a<hi> formalmente algo a lo que queda obligado el receptor, frec. en juramentos y últimas voluntades</hi></def><milestone unit="label"/>:
+            <sense rend="num" xml:id="ἐπισκήπτω_AIIa">
+              <num>a)</num> <usg>c. ac.</usg><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">ἐς δὲ παῖδ' ἐμὸν Ζεὺς ἐπέσκηψεν τελευτὴν θεσφάτων</quote>
+                <quote xml:lang="spa">sobre mi hijo descargó Zeus<hi>, e.d., </hi>a mi hijo encomendó Zeus el cumplimiento de los oráculos</quote>
+                <bibl><author>A.</author><title>Pers.</title><biblScope>740</biblScope> <note>(var.)</note></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">ὑμῖν ... τήνδ' ἐ. χάριν</quote>
+                <bibl><author>S.</author><title>Ai.</title><biblScope>566</biblScope></bibl>.
+              </cit>
+            </sense>
+            <sense rend="num" xml:id="ἐπισκήπτω_AIIb">
+              <num>b)</num> <usg>gener. c. inf. u or. de inf., c. con matices diversos entre la súplica y la orden</usg> <def>encomendar</def>, <def>instar a</def>, <def>rogar encarecidamente</def>, <def>suplicar</def>, <def>conminar a</def>, <def>mandar</def><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">Μοῖρ' ... ἐπέσκηψε δὲ Πέρσαις πολέμους ... διέπειν</quote>
+                <bibl><author>A.</author><title>Pers.</title><biblScope>103</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">βάξις ... σαφῶς ἐπισκήπτουσα ... ἔξω δόμων ... ὠθεῖν ἐμέ</quote>
+                <quote xml:lang="spa">un oráculo que mandaba claramente arrojarme fuera de la casa</quote>
+                <bibl><author>A.</author><title>Pr.</title><biblScope>664</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">κἀπέσκηψε ... εἶρξαι ... Αἴαντα</quote>
+                <quote xml:lang="spa"><hi> (le) </hi>instó a encerrar a Ayax</quote>
+                <bibl><author>S.</author><title>Ai.</title><biblScope>752</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">ὑμῖν δὲ ταῦτα πάντα ἐπισκήπτω τελεῖν</quote>
+                <bibl><author>S.</author><title>OT</title> <biblScope>252</biblScope></bibl>, cf.
+                <bibl><author>E.</author><title>Rh.</title><biblScope>402</biblScope></bibl>,
+                <bibl><biblScope>840</biblScope></bibl>,
+                <bibl><title>Ph.</title><biblScope>774</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">ὑμῖν τάδε ἐπισκήπτω ..., μὴ περιιδεῖν ...</quote>
+                <bibl><author>Hdt.</author><biblScope>3.65</biblScope></bibl>, cf.
+                <bibl><biblScope>7.158</biblScope></bibl>,
+                <bibl><author>Th.</author><biblScope>2.73</biblScope></bibl>,
+                <bibl><biblScope>3.59</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">μ' ἐπισκήψω ... τούσδε θεῖναι</quote>
+                <quote xml:lang="spa">ordenaré que éstos me entierren</quote>
+                <bibl><author>E.</author><title>Alc.</title><biblScope>365</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">ἐ. αἰδεῖσθαι τὴν ... εὐσέβειαν</quote>
+                <bibl><author>Antipho</author> <biblScope>2.4.11</biblScope></bibl>, cf.
+                <bibl><biblScope>1.1</biblScope></bibl>,
+                <bibl><biblScope>4.3.7</biblScope></bibl>,
+                <bibl><author>Lys.</author><biblScope>13.42</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">κλαίοντας, ἱκετεύοντας ... ἐπισκήπτοντας μηδενὶ τρόπῳ τὸν τῆς Ἑλλάδος ἀλιτήριον στεφανοῦν</quote>
+                <bibl><author>Aeschin.</author><biblScope>3.157</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>c. inf. sobreentendido</usg>
+                <quote xml:lang="grc">πάντα σιγηθήσεται ... ὧν ἐπισκήπτεις πέρι</quote>
+                <quote xml:lang="spa">será silenciado todo aquello sobre lo que me suplicas</quote> <usg>(callar)</usg>,
+                <bibl><author>E.</author><title>IT</title> <biblScope>1077</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>en testamentos</usg>
+                <quote xml:lang="grc">ἐπιδοῦναι ... τῇ θυγατρὶ τάλαντον</quote>
+                <bibl><author>Lys.</author><biblScope>32.6</biblScope></bibl>, cf.
+                <bibl><author>D.</author><biblScope>28.15</biblScope></bibl>,
+                <bibl><biblScope>36.32</biblScope></bibl>,
+                <bibl><author>D.L.</author><biblScope>10.23</biblScope></bibl>,
+                <bibl><author>Aeschin.</author><biblScope>1.146</biblScope></bibl>,
+                <bibl><author>Philostr.</author><title>VS</title> <biblScope>543</biblScope></bibl>,
+                <bibl><author>Chrys.</author><biblScope>M.47.484</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">κατὰ] τὰς διαθήκας ... ἐπέσκηψεν ὥστε ...</quote>
+                <bibl><title>PStras.</title><biblScope>41.12</biblScope> <note>(<date>III d.C.</date>)</note></bibl>
+              </cit>
+              <sense xml:id="ἐπισκήπτω_AIIb-1">
+                <pc>;</pc>
+                <cit>
+                  <usg>tb. c. ac. por dat. de dioses</usg>
+                  <quote xml:lang="grc">ἐπισκήπτοντες θεούς ... μὴ περιιδεῖν ...</quote>
+                  <bibl><author>D.H.</author><biblScope>10.11</biblScope></bibl>,
+                </cit>
+                <cit>
+                  <usg>c. dat. e imperat.</usg>
+                  <quote xml:lang="grc">σοί γ' ἐπισκήπτω τε καὶ προστρέψομαι· ... τάφον θοῦ</quote>
+                  <quote xml:lang="spa">a tí te encomiendo y suplico: coloca la tumba</quote>
+                  <bibl><author>S.</author><title>OT</title> <biblScope>1446</biblScope></bibl>, cf.
+                  <bibl><author>And.</author><title>Myst.</title><biblScope>32</biblScope></bibl>.
+                </cit>
+              </sense>
+            </sense>
+            <sense rend="num" xml:id="ἐπισκήπτω_AIIc">
+              <num>c)</num> <usg>tb. c. ac. int.</usg><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">τοσαῦτα ἐπισκήψαντος</quote>
+                <bibl><author>S.</author><title>Tr.</title><biblScope>803</biblScope></bibl>, cf.
+                <bibl><author>Hdt.</author><biblScope>3.73</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">κλαίοντ', ἐπισκήπτοντα παντοίους λόγους</quote>
+                <quote xml:lang="spa">llorando, haciendo todo tipo de súplicas de palabra</quote>
+                <bibl><author>E.</author><title>Hec.</title><biblScope>840</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">τοιαῦτα περὶ τῶν μετὰ τὸν βίον ἐ.</quote>
+                <bibl><author>Luc.</author><title>Nigr.</title><biblScope>31</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">τὰ τελευταῖα ἀλλήλοις</quote>
+                <bibl><author>Hld.</author><biblScope>8.12.1</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">αὐτόθι με θάψαι· ἐπεσκηφέναι τε ταῦτα Φερεκύδην</quote>
+                <bibl><author>D.L.</author><biblScope rend="lc">1.118</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>c. dos ac.</usg>
+                <quote xml:lang="grc">τοσοῦτον δή σ' ἐ.</quote>
+                <quote xml:lang="spa">tan sólo eso te encomiendo</quote>
+                <bibl><author>S.</author><title>Tr.</title><biblScope>1221</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">πρὸς δεξιᾶς σε τῆσδ' ἐ. τάδε</quote>
+                <bibl><author>E.</author><title>IT</title> <biblScope>701</biblScope></bibl>.
+              </cit>
+            </sense>
+          </sense>
+        </sense>
+        <sense rend="num" xml:id="ἐπισκήπτω_B">
+          <num>B</num> <usg>intr.</usg><milestone unit="label"/>
+          <sense rend="num" xml:id="ἐπισκήπτω_BI">
+            <num>I</num> <usg>en v. act.</usg><milestone unit="label"/>
+            <sense rend="num" xml:id="ἐπισκήπτω_BI1">
+              <num>1</num> <def>apoyarse en</def><milestone unit="label"/>
+              <cit>
+                <usg>c. dat.</usg>
+                <quote xml:lang="grc">γᾷ</quote>
+                <bibl><author>B.</author><biblScope>5.42</biblScope></bibl>.
+              </cit>
+            </sense>
+            <sense rend="num" xml:id="ἐπισκήπτω_BI2">
+              <num>2</num> <usg>c. suj. de cosa o abstr.</usg> <def>caer encima</def>, <def>descargar</def>, <def>precipitarse</def>, <def>abatirse sobre</def><milestone unit="label"/>
+              <cit>
+                <usg>c. rég. en dat., del frío</usg>
+                <quote xml:lang="grc">αἱ ψυχρότητες ... δύστηκτα ... τοῖς χιτῶσι γυμνοῖς ἐπισκήπτουσαι ποιοῦσιν (τὰ σπέρματα)</quote>
+                <quote xml:lang="spa">los fríos hacen a las semillas poco solubles, al caer sobre las cáscaras que han quedado al descubierto</quote>
+                <bibl><author>Plu.</author><biblScope>2.701b</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>fig.</usg>
+                <quote xml:lang="grc">χειμῶνος δίκην ταῖς ἁπάντων ἐπισκήπτων ψυχαῖς (ὁ δαίμων)</quote>
+                <bibl><author>Cyr.</author><biblScope>M.77.432A</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>c. giro prep.</usg>
+                <quote xml:lang="grc">ἐπισκήψαντος τοῦ χυμοῦ τοῦ χολώδους πρὸς τὸ δέρμα</quote>
+                <quote xml:lang="spa">al precipitarse el humor bilioso hacia la piel</quote> <usg>en la ictericia</usg>,
+                <bibl><author>Gal.</author><biblScope>13.228</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>c. adv.</usg>
+                <quote xml:lang="grc">τό ... ὕδωρ ᾗ μάλιστα ἐπισκήψειε</quote>
+                <bibl><author>Procop.</author><title>Pers.</title><biblScope>2.27.14</biblScope></bibl>, cf.
+                <bibl><author>Procop.</author><title>Aed.</title><biblScope>5.3.4</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>fig., c. suj. de abstr. de sent. neg.</usg>
+                <quote xml:lang="grc">πρᾶγμα δεῦρ' ἐπέσκηψεν τόδε</quote>
+                <bibl><author>A.</author><title>Eu.</title><biblScope>482</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">ὀργαὶ δ' ἐπέσκηψαν θεᾶς</quote>
+                <bibl><author>E.</author><title>Hipp.</title><biblScope>438</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">λιμὸς δ' ἀδόκητος ... καὶ λοιμός</quote>
+                <bibl><author>Eus.</author><title>HE</title> <biblScope>9.8.1</biblScope></bibl>, cf.
+                <bibl><author>Euagr.Schol.</author><title>HE</title> <biblScope> 4.29 (p.177)</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>c. rég. en dat.</usg>
+                <quote xml:lang="grc">Μιθριδάτῃ ... δαιμόνια</quote> <usg>ref. a prodigios</usg>,
+                <bibl><author>Plu.</author><title>Sull.</title><biblScope>11</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">ᾧ ἂν Ἔρως ἐπισκήψῃ</quote>
+                <bibl><author>Plu.</author><biblScope>2.767d</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">αὐτῷ ὁ θάνατος</quote>
+                <bibl><author>Philum.</author><title>Ven.</title><biblScope>31.3</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">νόσον κώμαις τισὶν ἐπισκῆψαι μαθών</quote>
+                <bibl><author>Thdt.</author><title>HE</title> <biblScope>5.32.3</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>c. giro prep.</usg>
+                <quote xml:lang="grc">λοιμὸν ... ἐπισκήψαντα εἰς τὴν γῆν ξύμπασαν</quote>
+                <bibl><author>Procop.</author><title>Arc.</title><biblScope>6.22</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>tb. fig. de pers., en cont. bélico</usg>
+                <quote xml:lang="grc">ἐκ τοῦ ἀπροσδοκήτου ἐπισκήψαντες τῷ τῶν πολεμίων στρατοπέδῳ</quote>
+                <bibl><author>Proc.</author><title>Goth.</title><biblScope>3.15.3</biblScope></bibl>.
+              </cit>
+            </sense>
+            <sense rend="num" xml:id="ἐπισκήπτω_BI3">
+              <num>3</num> <def>reprochar</def>, <def>objetar</def>, <def>censurar</def><milestone unit="label"/>
+              <cit>
+                <usg>c. dat. de pers. expreso o sobreentendido</usg>
+                <quote xml:lang="grc">καὶ ἐπισκῆψαι δέ ὡς χρηστός ἐστι</quote>
+                <quote xml:lang="spa">y encima reprocharle<hi> (al bueno) </hi>que es bueno</quote>
+                <bibl><author>Thphr.</author><title>Char.</title><biblScope>29.3</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>c. ac. int.</usg>
+                <quote xml:lang="grc">ἴσως μὲν ἄν τις τὰ τοιαῦτα καὶ Πυθαγόρᾳ ... ἐπισκήψειεν</quote>
+                <bibl><author>Iul.</author><title>Or.</title><biblScope>7.239a</biblScope></bibl>, cf.
+                <bibl><author>Phlp.</author><title>in GC</title> <biblScope>209.12</biblScope></bibl>, cf.
+                <bibl><author>Hsch.</author><biblScope>s.uu. <foreign xml:lang="grc">ἐπισκήπτει</foreign>, <foreign xml:lang="grc">ἐπισκηπτέτω</foreign></biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>c. dat. de abstr.</usg>
+                <quote xml:lang="grc">ἐ. τῇ καταστάσει</quote>
+                <quote xml:lang="spa">censurar el nombramiento</quote> <usg>de un obispo</usg>,
+                <bibl><author>Gr.Naz.</author><title>Ep.</title><biblScope>79.10</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">λεπτότερον ... τοῖς τῆς διαθήκης ἐπισκήψαντες ῥήμασιν</quote>
+                <quote xml:lang="spa">haciendo un ligero reproche a los términos del testamento</quote>
+                <bibl><author>Iust.</author><title>Nou.</title><biblScope>159.1</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>una ley, op.</usg>
+                <quote xml:lang="grc">ἐπαινέω</quote>
+                <bibl><author>Iust.</author><title>Nou.</title><biblScope>7 proem.</biblScope></bibl>
+              </cit>
+            </sense>
+          </sense>
+          <sense rend="num" xml:id="ἐπισκήπτω_BII">
+            <num>II</num> <usg>en v. med., jur.</usg><milestone unit="label"/>
+            <sense rend="num" xml:id="ἐπισκήπτω_BII1">
+              <num>1</num> <def>acusar</def>, <def>inculpar</def><milestone unit="label"/>
+              <cit>
+                <usg>c. dat. de pers.</usg>,
+                <quote xml:lang="grc">καταγεὶς τὴν κεφαλὴν ὑπ' αὐτοῦ οὐκ ἐτόλμησα αὐτῷ ἐπισκήψασθαι</quote>
+                <bibl><author>Lys.</author><biblScope>3.40</biblScope></bibl>, cf.
+                <bibl><author>Pl.</author><title>Lg.</title><biblScope>871e</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">εἰς Ἄρειον Πάγον αὐτῷ ἐπέσκημμαι</quote>
+                <quote xml:lang="spa">lo he denunciado ante el Areópago</quote>
+                <bibl><author>Is.</author><title>Fr.</title><biblScope>137</biblScope></bibl>, cf.
+                <bibl><author>Lys.</author><biblScope>3.39</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>tb. c. gen. de la causa</usg>
+                <quote xml:lang="grc">ἐπισκήπτεσθαι φόνου τὸν ὑὸν τῷ πατρί</quote>
+                <quote xml:lang="spa">que el hijo acuse de asesinato al padre</quote>
+                <bibl><author>Pl.</author><title>Euthphr.</title><biblScope>9a</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>en v. pas. c. suj. de pers.</usg>
+                <quote xml:lang="grc">ὡς αἰτίαν γε τῶνδε ... ἔχων πρὸς τῆς θανούσης τῆσδ' ἐπεσκήπτου μόρων</quote>
+                <quote xml:lang="spa">de tener la responsabilidad de estas muertes eras acusado por ésta al morir</quote>
+                <bibl><author>S.</author><title>Ant.</title><biblScope>1313</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>en v. pas.</usg>
+                <quote xml:lang="grc">ἐὰν ἐπισκηφθῇ τὰ ψευδῆ μαρτυρῆσαι</quote>
+                <quote xml:lang="spa">si fuera acusado de testimoniar en falso</quote>
+                <bibl><author>Pl.</author><title>Lg.</title><biblScope>937b</biblScope></bibl>.
+              </cit>
+            </sense>
+            <sense rend="num" xml:id="ἐπισκήπτω_BII2">
+              <num>2</num> <usg>esp.</usg> <def>acusar de falso testimonio</def>, <def>recusar</def><milestone unit="label"/>
+              <cit>
+                <usg>c. dat. de pers.</usg>
+                <quote xml:lang="grc">τοῖς μάρτυσι</quote>
+                <bibl><title>IG</title> <biblScope>2<hi rend="sup">2</hi>.1258.20</biblScope> <note>(<date>IV a.C.</date>)</note></bibl>, cf.
+                <bibl><author>Pl.</author><title>Tht.</title><biblScope>145c</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">ἐπισκηψάμενος δὲ τῷ μάρτυρι οὐκ ἐπεξῆλθεν</quote>
+                <quote xml:lang="spa">habiendo recusado al testigo, no llevó adelante el proceso</quote>
+                <bibl><author>Lys.</author><biblScope>23.14</biblScope></bibl>,
+              </cit>
+              <cit>
+                <usg>tb. c. gen. del motivo</usg>
+                <quote xml:lang="grc">τινι ... τῶν ψευδομαρτυριῶν ἐπεσκήψατο</quote>
+                <bibl><author>D.</author><biblScope>29.7</biblScope></bibl>.
+              </cit>
+            </sense>
+            <sense rend="num" xml:id="ἐπισκήπτω_BII3">
+              <num>3</num> <def>impugnar<hi> un testimonio</hi></def><milestone unit="label"/>
+              <cit>
+                <quote xml:lang="grc">ταῖς μαρτυρίαις</quote>
+                <bibl><author>D.</author><biblScope>47.1</biblScope></bibl>, cf.
+                <bibl><author>Is.</author><biblScope>3.11</biblScope></bibl>,
+                <bibl><author>Arist.</author><title>Ath.</title><biblScope>68.4.3</biblScope></bibl>,
+                <bibl><title>IG</title> <biblScope>2<hi rend="sup">2</hi>.1258.14</biblScope> <note>(<date>IV a.C.</date>)</note></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">ἐ. (τῇ μαρτυρίᾳ) ὡς ψευδεῖ οὔσῃ</quote>
+                <bibl><author>Din.</author><biblScope>1.52</biblScope></bibl>
+              </cit>
+              <sense xml:id="ἐπισκήπτω_BII3-1">
+                <pc>;</pc>
+                <cit>
+                  <usg>abs.</usg>
+                  <quote xml:lang="grc">ἐπισκηψαμένων δ' ἡμῶν</quote>
+                  <quote xml:lang="spa">presentando nosotros una impugnación</quote> <usg>en un caso de</usg> <foreign xml:lang="grc">διαμαρτυρία</foreign>
+                  <bibl><author>Is.</author><biblScope>5.17</biblScope></bibl>.
+                </cit>
+              </sense>
+            </sense>
+          </sense>
+        </sense>
+      </entry>
+    </body>
+  </text>
+</TEI>

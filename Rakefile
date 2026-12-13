@@ -887,6 +887,10 @@ end
 # And the incident-register status probe (Nabu::Ops::IncidentRegisterCheck):
 # every incident row's (`## <sigil>I-n ·`) bracketed suffix must carry OPEN, CLOSED,
 # FIX-STAGED or MITIGATED — a row without one fails, named; no register skips.
+# And the backup-age probe (Nabu::Ops::BackupAgeCheck): the nightly
+# backup's last verified generation older than 7 days, or the second copy
+# (the whole-library export) older than 30, fails, named; a box that keeps
+# no backups (no target, no run on record) skips.
 # And the embed-staleness probe (Nabu::Ops::EmbedStalenessCheck) —
 # INFORMATIONAL, never fails: the newest embed stamp in vectors.sqlite3
 # held against the newest source addition (first succeeded ledger run);
@@ -935,10 +939,20 @@ namespace :boards do
     decisions.findings.each { |finding| puts "STALE  decision register #{finding}" }
 
     require_relative "lib/nabu/ops/rail_plan"
+    require_relative "lib/nabu/ops/run_roster"
+    # A crawl ledgers a run only when it loads: its roster row and run
+    # cards say whether it ran since (state files, no scan).
+    rail_config = Nabu::Config.load
+    rail_registry = Nabu::SourceRegistry.load(rail_config.sources_path)
+    crawl_activity = Nabu::Ops::AcquisitionCheck.crawl_activity(
+      rows: Nabu::Ops::RunRoster.new(registry: rail_registry, canonical_dir: rail_config.canonical_dir,
+                                     local_dir: rail_config.local_dir).rows,
+      cards: Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(rail_config.local_dir)).all
+    )
     acquisition = Nabu::Ops::AcquisitionCheck.new(
       boards_dir: dir, adapters_dir: File.expand_path("lib/nabu/adapters", __dir__),
       ledger_path: File.expand_path("local/history.sqlite3", __dir__),
-      suspensions: Nabu::Ops::RailPlan.suspensions(Nabu::SourceRegistry.load(Nabu::Config.load.sources_path))
+      suspensions: Nabu::Ops::RailPlan.suspensions(rail_registry), crawl_activity: crawl_activity
     ).run
     acquisition.findings.each { |finding| puts "STALE  acquisition #{finding}" }
 
@@ -971,6 +985,16 @@ namespace :boards do
     cadence = Nabu::Ops::ProofCadence::Check.new(local_dir: File.expand_path("local", __dir__)).run
     cadence.findings.each { |finding| puts "STALE  proof cadence #{finding}" }
 
+    # The backup alarm: each copy's last VERIFIED backup against its
+    # threshold (the nightly volume generation; the whole-library export
+    # for the second box). Overdue = STALE; within = a NOTE line.
+    require_relative "lib/nabu/ops/backup_age_check"
+    backup_config = Nabu::Config.load
+    backups = Nabu::Ops::BackupAgeCheck.new(ledger_path: backup_config.history_path,
+                                            target: backup_config.backup_target).run
+    backups.findings.each { |finding| puts "STALE  #{finding}" }
+    backups.notes.each { |note| puts "NOTE  #{note}" }
+
     # Informational (never joins the failures): the vectors' catch-up is an
     # owner-fired run, so a lag is a fact to see, not a gate to fail.
     require_relative "lib/nabu/ops/embed_staleness_check"
@@ -985,7 +1009,6 @@ namespace :boards do
     # work, never a gate failure. A crawl's scope is complete when the
     # roster reads it so (asked only for such an approval).
     require_relative "lib/nabu/ops/run_approval_check"
-    require_relative "lib/nabu/ops/run_roster"
     roster = nil
     crawl_complete = lambda do |kind, scope|
       next false unless kind == "crawl"
@@ -1008,6 +1031,7 @@ namespace :boards do
     failures << "#{readiness.findings.size} never-synced source(s)" unless readiness.clean?
     failures << "#{liveness.findings.size} never-compiled lect rule(s)" unless liveness.clean?
     failures << "#{cadence.findings.size} overdue standing proof(s)" unless cadence.clean?
+    failures << "#{backups.findings.size} overdue backup copy(ies)" unless backups.clean?
     abort "boards:check — #{failures.join(', ')}" unless failures.empty?
 
     puts "boards:check — #{report.registers.size} register header(s) current: #{report.registers.join(', ')}"
@@ -1374,7 +1398,7 @@ namespace :builders do
   # Verbose (Ops::StageGuide — the intro + one green line per stage):
   # `rake builders:refresh[verbose]` or `rake --verbose builders:refresh`.
   desc "Re-project timeline + places + facets + kind axis + lect facets + " \
-       "dictionary stats + derge titles + lemma rollups over the live catalog ([verbose] explains each stage)"
+       "dictionary stats + derge titles + works + lemma rollups over the live catalog ([verbose] explains each stage)"
   task :refresh, [:verbose] do |_task, args|
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
@@ -1399,6 +1423,7 @@ namespace :builders do
          "lemma rollup #{summary.lemma_rollups.lemma_rows} rows · " \
          "language mix #{summary.lemma_rollups.mix_rows} docs"
     Nabu::Store::SameSentenceLinks.report_lines(catalog).each { |line| puts "  same-sentence #{line}" }
+    puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
   ensure
     catalog&.disconnect
   end
@@ -1417,7 +1442,13 @@ namespace :builders do
       # Pending migrations only (idempotent): 057 adds the link table and
       # the count-once columns — a table create and two O(1) ADD COLUMNs.
       Nabu::Store.migrate!(catalog)
-      summary = Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+      # Each stage is one long statement (the lemma rollup alone has taken
+      # 25 minutes): a forked ticker names it and ticks every minute.
+      require "nabu/statement_ticker"
+      summary = Nabu::StatementTicker.watch do |ticker|
+        Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path,
+                                          progress: ticker.method(:stage))
+      end
       links = summary.links
       abort "builders:same_sentence: the catalog carries no lemma rollups to re-derive" if links.nil?
       puts "same-sentence links: #{links.groups} groups · #{links.linked_sentences} linked sentences · " \
@@ -1427,6 +1458,22 @@ namespace :builders do
     end
     lines = Nabu::Store::SameSentenceLinks.report_lines(catalog)
     puts lines.empty? ? "no same-sentence links" : lines
+  ensure
+    catalog&.disconnect
+  end
+
+  # The work registry alone (Store::WorkRegistry): re-files every live
+  # document under the work its identifiers name, without the whole
+  # builder pass. Applies pending migrations first (058 creates the two
+  # tables). Prints one timing line.
+  desc "Re-derive the work registry (works + work_documents) from the live catalog and config/works.yml"
+  task :works do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    puts Nabu::Store::WorkRegistry.report_line(Nabu::Store::WorkRegistry.rebuild!(catalog: catalog))
   ensure
     catalog&.disconnect
   end
@@ -1784,9 +1831,11 @@ namespace :trickle do
 
     config = Nabu::Config.load
     index = Nabu::Ops::RunRoster.index_reader(fulltext_path: config.fulltext_path, catalog_path: config.catalog_path)
+    documents = Nabu::Ops::RunRoster.documents_reader(catalog_path: config.catalog_path)
     roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
                                       canonical_dir: config.canonical_dir, local_dir: config.local_dir,
-                                      ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path), index_state: index)
+                                      ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path), index_state: index,
+                                      documents: documents)
     print Nabu::Ops::RunRoster.table(roster.rows, width: Nabu::Ops::RunRoster::Table.width)
   end
 end

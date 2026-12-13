@@ -40,6 +40,14 @@ module Nabu
   #                                          Orkhon lines; adapter dry parse
   #                                          2026-11-27, pre-sync — the 2
   #                                          lacuna rows' "[...]" mint nothing)
+  #   pathyris-topography    373 / 374      translation (the database's English
+  #                                          of each Greek or Demotic excerpt;
+  #                                          adapter dry parse 2026-12-13,
+  #                                          pre-sync — one blank cell)
+  #   dfhg                 8,274 / 10,185   translation (Müller's Latin of the
+  #                                          Greek fragments; a French rendering
+  #                                          of the Rosetta Stone — adapter
+  #                                          dry parse 2026-12-13, pre-sync)
   #
   # Deliberately NOT registered: itkc "translation_ref" (an id pointing at
   # the translation, not its text); corph "translation_notes" (editorial
@@ -75,12 +83,14 @@ module Nabu
                               .map { |key| Spec.new(key: key) },
       "corph" => [Spec.new(key: "translation")],
       "corpus-oudnederlands" => [Spec.new(key: "translation", reject: OUDNEDERLANDS_TODO)],
+      "dfhg" => [Spec.new(key: "translation")],
       "diccas" => [Spec.new(key: "gloss_en")],
       "ebl" => [ATF_TR],
       "guaman-poma" => [Spec.new(key: "translation")],
       "hittite-glossed" => [Spec.new(key: "trans_de")],
       "ko-wikisource-mk" => [Spec.new(key: "modern")],
       "old-nubian-ud" => [CONLLU_TRANSLATIONS],
+      "pathyris-topography" => [Spec.new(key: "translation")],
       "stgall-priscian" => [Spec.new(key: "translation")],
       "tamilex" => [Spec.new(key: "translation", reject: TAMILEX_TODO)],
       "tr-wikisource" => [Spec.new(key: "translation")],
