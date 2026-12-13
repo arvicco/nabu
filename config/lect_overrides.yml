@@ -294,6 +294,16 @@ sources:
     # feasts, so no stage is claimed at source grain. Tier certain: a
     # register transcription of the corpus's identity, not a reading.
     lat: { lect: "lat/ecc", tier: certain }
+  birchbark:
+    # The one Latin letter of the birchbark set, 488, is a liturgical text
+    # (gramoty.ru's own genre "литургический текст", category "церковные
+    # тексты": the Venite exultemus with office cues), dated 1380–1400 by
+    # gramoty.ru's conventional band. Left bare, date-band inference staged it to lat:ren,
+    # the humanists' Latin — the cantus mistake. It takes the stageless
+    # Ecclesiastical register instead, transcribing upstream's own genre
+    # label (the cantus/gregobase shape). The other three non-East-Slavic
+    # letters (krl, grc, goh) and every orv letter are untouched.
+    lat: { lect: "lat/ecc", tier: certain }
   mazarinades:
     # The mazarinades ARE the pamphlets of the Fronde, 1648–1653, by the
     # corpus's own definition (Moreau's Bibliographie des mazarinades and
