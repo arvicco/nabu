@@ -3090,7 +3090,7 @@ Gaelic (`wiktionary-kw`, `wiktionary-gv`, `wiktionary-gd`). Community dictionari
 scholarly ones; their use is the etymological network. CC BY-SA and
 GFDL.
 
-## 8bq. The second dictionary wave, and five new branches of text
+## 8bq. The second dictionary wave, and four new branches of text
 
 **Dictionaries for languages that had none.** **`ducange`** — Du Cange's
 *Glossarium mediae et infimae latinitatis* in Favre's edition (1883–1887),
@@ -3138,9 +3138,6 @@ fifth-century authors of *Matenagirk Hayots* (Koriun, the Epic Histories,
 Agathangelos, Eznik, Ełišē, Movsēs Xorenacʿi, Łazar Pʿarpecʿi and six
 more): 2,136 edition pages, machine-read with automatic lemmas; CC BY 4.0.
 
-**The Old Manchu Archive.** **`manroto`** — the Manchu court's own
-chronicle of 1607–1636 whole: 180 fascicles, 3,630 dated records of
-Nurhaci's and Hong Taiji's reigns, in Möllendorff romanization.
 
 **The medieval Castilian Bibles.** **`biblia-medieval`** — every surviving
 translation from the *Fazienda de Ultramar* (about 1230) to the Alba Bible
@@ -3161,7 +3158,10 @@ each with its Latin, its scribal hand and the English translation.
 *Dúil Dromma Cetta*, Loman and Irsan in their eighteen manuscript
 versions, 9,825 entries.
 
-**Built, not yet fetched.** **`hawramani-lexicon`** — the classical Arabic
+**Built, not yet fetched.** **`manroto`** — the Old Manchu Archive, the
+Manchu court's own chronicle of 1607–1636 (180 fascicles, 3,630 dated
+records, Möllendorff romanization); the host answered the download with a
+bot challenge on 2026-12-13. **`hawramani-lexicon`** — the classical Arabic
 dictionaries entry by entry (*Lisān al-ʿArab*, *Tāj al-ʿArūs*, the
 *Qāmūs*, the *Ṣiḥāḥ* and some thirty-five more), one shelf per work; a
 paced crawl of about ninety hours that has not been started.

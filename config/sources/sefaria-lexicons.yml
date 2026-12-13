@@ -3,7 +3,7 @@ sefaria-lexicons:
   adopted: "2026-12-13"
   kind: module   # machinery-only — the Sefaria lexicon shelves' shared download, zero catalog rows
   axes: [hebrew]
-  wired: false   # flip after the first real fetch is verified
+  wired: true    # first sync verified 2026-12-13. flip after the first real fetch is verified
                  # EXPECT one GET of the 2.72 GB public dump
                  # (dump_small.tar.gz), of which the two lexicon members are
                  # kept: lexicon_entry.bson (196,698,901 bytes, 130,495

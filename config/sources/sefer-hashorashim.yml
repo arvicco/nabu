@@ -3,7 +3,7 @@ sefer-hashorashim:
   adopted: "2026-12-13"
   requires: [sefaria-lexicons]   # reads its lexicon from the module's dump members
   axes: [biblical, hebrew]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-13. flip after the first real sync is verified
                  # EXPECT 1 dictionary doc → 2,101 hbo entries (Sefaria's
                  # lexicon collection holds 2,101 "Sefer HaShorashim"
                  # documents on the 2026-12-12 dump — no residue; Levita's 501

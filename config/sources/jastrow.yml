@@ -3,7 +3,7 @@ jastrow:
   adopted: "2026-12-13"
   requires: [sefaria-lexicons]   # reads its lexicon from the module's dump members
   axes: [hebrew]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-13. flip after the first real sync is verified
                  # EXPECT 1 dictionary doc → 32,512 entries (29,400 heb +
                  # 3,112 arc by Jastrow's "ch." label; Sefaria's lexicon
                  # collection holds 32,512 "Jastrow Dictionary" documents on
