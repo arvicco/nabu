@@ -43,6 +43,12 @@ class TranslationKeysTest < Minitest::Test
     refute Keys.registered?("perseus")
   end
 
+  def test_the_pathyris_records_carry_their_english_translation
+    assert_equal [["translation", "North: Peteharsemtheus, son of Pakebkis"]],
+                 Keys.layers({ "translation" => "North: Peteharsemtheus, son of Pakebkis " },
+                             Keys.specs_for("pathyris-topography"))
+  end
+
   def test_stored_json_is_probed_before_parsing
     specs = Keys.specs_for("cdli")
     assert_empty Keys.layers('{"tokens":[]}', specs)
@@ -52,8 +58,11 @@ class TranslationKeysTest < Minitest::Test
   # The registry is a claim about adapter OUTPUT: every registered key must
   # actually come out of the source's adapter on its real fixture, or the
   # index silently goes dark the day an adapter renames a field.
+  # :local = the restricted fixture under local/fixtures/; a String = the
+  # adapter's workdir is that subdirectory of the public fixture (a
+  # whole-file pin kept apart from its README).
   FIXTURE_WORKDIRS = {
-    "aclt" => :local, "corpus-oudnederlands" => :local
+    "aclt" => :local, "corpus-oudnederlands" => :local, "pathyris-topography" => "release"
   }.freeze
 
   Keys::REGISTRY.each_key do |slug|
@@ -72,7 +81,9 @@ class TranslationKeysTest < Minitest::Test
   private
 
   def fixture_workdir(slug)
-    return Nabu::TestSupport.fixtures(slug) unless FIXTURE_WORKDIRS[slug] == :local
+    where = FIXTURE_WORKDIRS[slug]
+    return File.join(Nabu::TestSupport.fixtures(slug), where) if where.is_a?(String)
+    return Nabu::TestSupport.fixtures(slug) unless where == :local
 
     skip "#{slug}: restricted fixture absent (local/fixtures/#{slug})" unless Nabu::TestSupport.local_fixtures?(slug)
     Nabu::TestSupport.local_fixtures(slug)
