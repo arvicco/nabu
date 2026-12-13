@@ -4,7 +4,7 @@ digiliblt-tei:
   axes: [classical, romance]   # the digiliblt dual tag: late-antique Latin, the classical
                                # desk's 2nd–7th c. band and the romance desk's ancestor shelf
   siblings: cts
-  wired: false   # EXPECT (dry parse of the full upstream tree through the adapter, clone
+  wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of the full upstream tree through the adapter, clone
                  # 8132d70 of 2026-12-09, read 2026-12-13): 19 documents / 2,524 passages,
                  # 0 errored; 376 editions skipped by rule (held in the lemmatized digiliblt
                  # lane) — 19 + 376 = the 395 edition files upstream serves. Sparse clone
