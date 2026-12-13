@@ -1937,7 +1937,19 @@ stay verbatim-only) into `not_before`/`not_after`/`place` annotations,
 projected here as one passage-grain row per bounded charter (its issuing
 place as `place_name`, date_class NULL — the charter's own date) plus a
 per-volume envelope (axis_source `openmgh-charters`, beside the volume's
-`edition`-class print year). The coordinates lane The `UdSentenceDates`
+`edition`-class print year). The `PassageDates` lane generalizes that
+stance to a declared registry (`PassageDates::REGISTRY`: slug →
+annotation key, date shape, axis_source) of sources whose passages carry
+a typed date of their own: Gai's Kannada inscriptions (`kannada-texts`,
+the `date` bounds + verbatim `place`, axis_source
+`kannada-texts-inscriptions`) and the Manbun rōtō's records (`manroto`,
+`entry_date`, axis_source `manroto-records` — a record stating its year
+rows that year; one stating only a month or day lies between the year in
+force and the next year a record states, the fascicle's own envelope
+bounding either end). One passage-grain row per dated passage, date_class
+NULL, no document envelope (both sources' documents carry their own
+metadata-lane row); raw-only dates are counted, never rowed. `rake
+builders:passage_dates[SLUG]` re-projects one source. The `UdSentenceDates`
 lane is the NikhEntryDates mold for the UD treebanks: ConlluParser's
 newdoc-scoped metadata whitelist carries each sentence's date/created/
 date_created and place comments into passage annotations, and the lane
@@ -1961,7 +1973,7 @@ source's facet and metadata-timeline slices post-load
 (`FacetBuilder.refresh_source!` + `MetadataDates.refresh_source!` +
 `NikhEntryDates.refresh_source!` + `TlgConcordanceDates.refresh_source!` +
 `OpenmghCharterDates.refresh_source!` + `UdSentenceDates.refresh_source!` +
-`LitopysAnnalDates.refresh_source!`,
+`LitopysAnnalDates.refresh_source!` + `PassageDates.refresh_source!`,
 then `ItkcAuthorDates.refresh_source!`, not load-gated since its module
 mints no documents — mirroring the Indexer's per-source
 refresh) — only the canonical-walking extractors stay rebuild-scoped.
