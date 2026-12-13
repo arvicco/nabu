@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+ <teiHeader>
+  <fileDesc>
+   <titleStmt>
+    <title>A Dictionary of Greek and Roman biography and mythology</title>
+    <editor role="editor">William Smith</editor>
+    
+    <sponsor>Perseus Project, Tufts University</sponsor>
+    <principal>Gregory Crane</principal>
+    <respStmt>
+     <resp>Prepared under the supervision of</resp>
+     <name>Lisa Cerrato</name>
+     <name>David Mimno</name>
+    </respStmt>
+    <funder n="org:NEH">National Endowment For The Humanities (NEH)</funder>
+    <funder n="org:Tufts">Tufts University</funder>
+   </titleStmt>
+   <publicationStmt>
+    <publisher>Trustees of Tufts University</publisher>
+    <pubPlace>Medford, MA</pubPlace>
+    <authority>Perseus Project</authority>
+    <date type="release">2004-07-20</date>
+   </publicationStmt>
+   <sourceDesc>
+    <biblStruct>
+     <monogr>
+      <editor role="editor">William Smith</editor>
+      <title>A Dictionary of Greek and Roman biography and mythology</title>
+      <imprint>
+       <pubPlace>London</pubPlace>
+       <publisher>John Murray, Albemarle Street. Printed by Spottiswoode and Co., New-Street Square and Parliament
+        Street.</publisher>
+       <date>1848, 1873 (printing)</date>
+       <!--<date>In the article on Soranus, we find: "at this present time (1848)" and this date seems
+        to reflect the dates of works cited</date>
+       <date>1873 - probably the printing date</date>-->
+      </imprint>
+     </monogr>
+    </biblStruct>
+   </sourceDesc>
+  </fileDesc>
+  <encodingDesc><refsDecl n="CTS">
+            <cRefPattern matchPattern="(\w+).(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div[@n='$1']/tei:div[@n='$2'])">
+                <p>This pointer pattern extracts entry and person</p>
+            </cRefPattern>
+            <cRefPattern matchPattern="(\w+)" replacementPattern="#xpath(/tei:TEI/tei:text/tei:body/tei:div[@n='$1'])">
+                <p>This pointer pattern extracts entry</p>
+            </cRefPattern>
+        </refsDecl>
+  </encodingDesc>
+  <profileDesc>
+   <langUsage>
+    <language ident="en">English</language>
+    <language ident="greek">Greek</language>
+    <language ident="la">Latin</language>
+    <language ident="fr">French</language>
+    <language ident="it">Italian</language>
+    <language ident="es">Spanish</language>
+    <language ident="de">German</language>
+    <language ident="hebrew">Hebrew</language>
+   </langUsage>
+  </profileDesc>
+ </teiHeader>
+ <text xml:base="urn:cts:pdlrefwk:viaf88890045.003.perseus-eng1">
+  <front>
+   <pb n="vii"/>
+
+
+   <div type="preface">
+    <head>PREFACE.</head>
+
+    <p>The present work has been conducted on the same principles, and is designed mainly for the
+     use of the same persons, as the <title>Dictionary of Greek and Roman Antiquities.</title> It
+     has been long felt by most persons engaged in the study of Antiquity, that something better is
+     required than we yet possess in the English language for illustrating the Biography,
+     Literature, and Mythology of the Greek and Roman writers, and for enabling a diligent student
+     to read them in the most profitable manner. The writings of modern continental philologists, as
+     well as the works of some of our own scholars, have cleared up many of the difficulties
+     connected with these subjects, and enabled us to attain to more correct knowledge and more
+     comprehensive views than were formerly possessed. The articles in this Dictionary have been
+     founded on a careful examination of the original sources; the best modern authorities have been
+     diligently consulted ; and no labour has been spared in order to bring up the subject to the
+     present state of philological learning upon the continent as well as at home.</p>
+
+    <p>A work, like the present, embracing the whole circle of ancient history and literature for
+     upwards of two thousand years, would be the labour of at least one man's life, and could not in
+     any case be written satisfactorily by a single individual, as no one man possesses the
+     requisite knowledge of all the subjects of which it treats. The lives, for instance, of the
+     ancient mathematicians, jurists, and physicians, require in the person who writes them a
+     competent knowledge of mathematics, law, and medicine; and the same remark applies, to a
+     greater or less extent, to the history of philosophy, the arts, and numerous other subjects.
+     The Editor of the present work has been fortunate in obtaining the assistance of scholars, who
+     had made certain departments of antiquity their particular study, and he desires to take this
+     opportunity of returning his best thanks to them for their valuable aid, by which he has been
+     able to produce a work which could not have been accomplished by any single person. The
+     initials of each writer's name are given at the end of the articles he has written, and a list
+     of the names of the contributors is prefixed to the work.</p>
+
+    <p>The biographical articles in this work include the names of all persons of any importance
+     which occur in the Greek and Roman writers, from the earliest times down to the extinction of
+     the Western Empire in the year 476 of our era, and to the extinction of the Eastern Empire by
+     the capture of Constantinople by the Turks in the year 1453. The lives of historical personages
+     occurring in the history of the Byzantine empire are treated with comparative brevity, but
+     accompanied <pb n="viii"/> by sufficient references to ancient writers to enable the reader to
+     obtain further information if he wishes. It has not been thought advisable to omit the lives of
+     such persons altogether, as has usually been done in classical dictionaries; partly because
+     there is no other period short of the one chosen at which a stop can conveniently be made; and
+     still more because the civil history of the Byzantine empire is more or less connected with the
+     history of literature and science, and, down to the capture of Constantinople by the Turks,
+     there was an uninterrupted series of Greek writers, the omission of whose lives and of an
+     account of their works would be a serious deficiency in any work which aspired to give a
+     complete view of Greek literature.</p>
+
+    <p>The relative length of the articles containing the lives of historical persons cannot be
+     fixed, in a work like the present, simply by the importance of a man's life. It would be
+     impossible to give within any reasonable compass a full and elaborate account of the lives of
+     the great actors in Greek and Roman history; nor is it necessary : for the lives of such
+     persons are conspicuous parts of history and, as such, are given at length in historical works.
+     On the contrary, a Dictionary of Greek and Roman Biography is peculiarly useful for the lives
+     of those persons who do not occupy so prominent a position in history, since a knowledge of
+     their actions and character is oftentimes of great importance to a proper understanding of the
+     ancient writers, and information respecting such persons cannot be obtained in any other
+     quarter. Accordingly, such articles have had a space assigned to them in the work which might
+     have been deemed disproportionate if it were not for this consideration. Woodcuts of ancient
+     coins are given, wherever they could be referred to any individual or family. The drawings have
+     been made from originals in the British Museum, except in a few cases where the authority for
+     the drawing is stated in the article.</p>
+
+    <p>More space, relatively, has been given to the Greek and Roman Writers than to any other
+     articles, partly because we have no complete history of Greek and Roman Literature in the
+     English language, and partly because the writings of modern German scholars contain on this
+     subject more than on any other a store of valuable matter which has not yet found its way into
+     English books, and has, hitherto, only partially and in a few instances, exercised any
+     influence on our course of classical instruction. In these articles a full account of the
+     Works, as well as of the Lives, of the Writers is given, and, likewise, a list of the best
+     editions of the works, together with references to the principal modern works upon each
+     subject.</p>
+
+    <p>The lives of all Christian Writers, though usually omitted in similar publications, have
+     likewise been inserted in the present Work, since they constitute an important part of the
+     history of Greek and Roman literature, and an account of their biography and writings can be
+     attained at present only by consulting a considerable number of voluminous works. These
+     articles are written rather from a literary than a theological point of view; and accordingly
+     the discussion of strictly <pb n="ix"/> theological topics, such as the subjects might easily
+     have given rise to, has been carefully avoided.</p>
+
+    <p>Care has been taken to separate the mythological articles from those of an historical nature,
+     as a reference to any part of the book will shew. As it is necessary to discriminate between
+     the Greek and Italian Mythology, an account of the Greek divinities is given under their Greek
+     names, and of the Italian divinities under their Latin names, a practice which is universally
+     adopted by the continental writers, which has received the sanction of some of our own
+     scholars, and is moreover of such importance in guarding against endless confusions and
+     mistakes as to require no apology for its introduction into this work. In the treatment of the
+     articles themselves, the mystical school of interpreters has been avoided, and those principles
+     followed which have been developed by Voss, Buttmann, Welcker, K. O. M&#x9f;ller, Lobeck, and
+     others. Less space, relatively, has been given to these articles than to any other portion of
+     the work, as it has not been considered necessary to repeat all the fanciful speculations which
+     abound in the later Greek writers and in modern books upon this subject.</p>
+
+    <p>The lives of Painters, Sculptors, and Architects, have been treated at considerable length,
+     and an account is given of all their works still extant, or of which there is any record in
+     ancient writers. These articles, it is hoped, will be useful to the artist as well as to the
+     scholar.</p>
+
+    <p>Some difficulty has been experienced respecting the admission or rejection of certain names,
+     but the following is the general principle which has been adopted. The names of all persons are
+     inserted, who are mentioned in more than one passage of an ancient writer: but where a name
+     occurs in only a single passage, and nothing more is known of the person than that passage
+     contains, that name is in general omitted. On the other hand, the names of such persons are
+     inserted when they are intimately connected with some great historical event, or there are
+     other persons of the same name with whom they might be confounded.</p>
+
+    <p>When there are several persons of the same name, the articles have been arranged either in
+     chronological or some alphabetical order. The latter plan has been usually adopted, where there
+     are many persons of one name, as in the case of ALEXANDER, ANTIOCHUS, and others, in which
+     cases a chronological arrangement would stand in the way of ready reference to any particular
+     individual whom the reader might be in search of. In the case of Roman names, the chronological
+     order has, for obvious reasons, been always adopted, and they have been given under the
+     cognomens, and not under the gentile names. There is, however, a separate article devoted to
+     each gens, in which is inserted a list of all the cognomens of that gens.</p>
+
+    <p>In a work written by several persons it is almost impossible to obtain exact uniformity of
+     reference to the ancient Writers, but this has been done as far as was possible. Wherever an
+     author is referred to by page, the particular edition used by the writer is generally stated;
+     but of the writers enumerated below, the following <pb n="x"/> editions are always intended
+     where no others are indicated: <list type="simple">
+      <item>Plato, ed. H. Stephanus, 1578</item>
+      <item>Athenaeus, ed. Casaubon, Paris, 1597</item>
+      <item>the Moralia of Plutarch, ed. Francof. 1620</item>
+      <item>Strabo, ed. Casaubon, Paris, 1620</item>
+      <item>Demosthenes, ed. Reiske, Lips. 1770</item>
+      <item>the other Attic Orators, ed. H. Stephanus, Paris, 1575</item>
+      <item>the Latin Grammarians, ed. H. Putschius, Hanov. 1605</item>
+      <item>Hippocrates, ed. K&#x9f;hn, Lips. 1825-7</item>
+      <item>Erotianus, ed. Franz, Lips. 1780</item>
+      <item>Dioscorides, ed. Sprengel, Lips. 1829-30</item>
+      <item>Aretaeus, ed. Kühn, Lips. 1828</item>
+      <item>Rufus Ephesius, ed. Clinch, Lond. 1726</item>
+      <item>Soranus, ed. Dietz, Regim. Pruss. 1838</item>
+      <item>Galen, ed. Kühn, Lips. 1821-33</item>
+      <item>Oribasius, Aetius, Alexander Trallianus, Paulus Aegineta, Celsus, ed. H. Stephanus,
+       among the Medicae Artis Principes, Paris, 1567</item>
+      <item>Caelius Aurelianus, ed. Amman, Amstel. 4to. 1709.</item>
+     </list></p>
+
+    <p>Names of Places and Nations are not included in the Work, as they will form the subject of
+     the forthcoming <title>Dictionary of Greek and Roman Geography.</title></p>
+    <closer><signed>William Smith.</signed>
+     <dateline>London, October, 1844.</dateline></closer>
+   </div>
+
+
+   <div>
+    <head>List of Authors</head>
+    <table>
+     <row xml:id="author.A.J.C" role="data">
+      <cell role="data" cols="1" rows="1">A. J. C.</cell>
+      <cell role="data" cols="1" rows="1">ALBANY JAMES CHRISTIE, M. A. Late Fellow of Oriel College, Oxford.</cell>
+     </row>
+     <row xml:id="author.A.A" role="data">
+      <cell role="data" cols="1" rows="1">A. A.</cell>
+      <cell role="data" cols="1" rows="1">ALEXANDER ALLEN, Ph. D.</cell>
+     </row>
+     <row xml:id="author.A.G" role="data">
+      <cell role="data" cols="1" rows="1">A. G.</cell>
+      <cell role="data" cols="1" rows="1">ALGERNON GRENFELL, M. A. One of the Masters in Rugby School.</cell>
+     </row>
+     <row xml:id="author.A.H.C" role="data">
+      <cell role="data" cols="1" rows="1">A. H. C.</cell>
+      <cell role="data" cols="1" rows="1">ARTHUR HUGH CLOUGH, M.A. Fellow of Oriel College, Oxford.</cell>
+     </row>
+     <row xml:id="author.A.P.S" role="data">
+      <cell role="data" cols="1" rows="1">A. P. S.</cell>
+      <cell role="data" cols="1" rows="1">ARTHUR PENRYHN STANLEY, M. A. Fellow and Tutor of University College, Oxford.</cell>
+     </row>
+     <row xml:id="author.A.S" role="data">
+      <cell role="data" cols="1" rows="1">A. S.</cell>
+      <cell role="data" cols="1" rows="1">ADOLPH STAHR, Professor in the Gymnasium of Oldenburg.</cell>
+     </row>
+     <row xml:id="author.A.DE.M" role="data">
+      <cell role="data" cols="1" rows="1">A. de M.</cell>
+      <cell role="data" cols="1" rows="1">AUGUSTUS DE MORGAN. Professor of Mathematics in University College, London.</cell>
+     </row>
+     <row xml:id="author.B.J" role="data">
+      <cell role="data" cols="1" rows="1">B. J.</cell>
+      <cell role="data" cols="1" rows="1">BENJAMIN JOWETT, M.A. Fellow and Tutor of Baliol College, Oxford.</cell>
+     </row>
+     <row xml:id="author.C.E.P" role="data">
+      <cell role="data" cols="1" rows="1">C. E. P.</cell>
+      <cell role="data" cols="1" rows="1">CONSTANTINE ESTLIN PRICHARD. B. A. Fellow of Baliol College, Oxford.</cell>
+     </row>
+     <row xml:id="author.C.P.M" role="data">
+      <cell role="data" cols="1" rows="1">C. P. M.</cell>
+      <cell role="data" cols="1" rows="1">CHARLES PETER MASON, B. A. Fellow of University College, London.</cell>
+     </row>
+     <row xml:id="author.C.T.A" role="data">
+      <cell role="data" cols="1" rows="1">C. T. A.</cell>
+      <cell role="data" cols="1" rows="1">CHARLES THOMAS ARNOLD, M. A. One of the Masters in Rugby School.</cell>
+     </row>
+     <row xml:id="author.CH.A.B" role="data">
+      <cell role="data" cols="1" rows="1">Ch. A. B.</cell>
+      <cell role="data" cols="1" rows="1">CHRISTIAN A. BRANDIS, Professor in the University of Bonn.</cell>
+     </row>
+     <row xml:id="author.E.E" role="data">
+      <cell role="data" cols="1" rows="1">E. E.</cell>
+      <cell role="data" cols="1" rows="1">EDWARD ELDER, M. A. Head Master of Durham School.</cell>
+     </row>
+     <row xml:id="author.E.H.B" role="data">
+      <cell role="data" cols="1" rows="1">E. H. B.</cell>
+      <cell role="data" cols="1" rows="1">EDWARD HERBERT BUNBURY, M. A. Late Fellow of Trinity College, Cambridge.</cell>
+     </row>
+     <row xml:id="author.G.E.L.C" role="data">
+      <cell role="data" cols="1" rows="1">G. E. L. C.</cell>
+      <cell role="data" cols="1" rows="1">GEORGE EDWARD LYNCH COTTON, M.A. Fellow of Trinity College, Cambridge; one of the
+       Masters in Rugby School.</cell>
+     </row>
+     <row xml:id="author.G.L" role="data">
+      <cell role="data" cols="1" rows="1">G. L.</cell>
+      <cell role="data" cols="1" rows="1">GEORGE LONG, M. A. Late Fellow of Trinity College, Cambridge.</cell>
+     </row>
+     <row xml:id="author.H.G.L" role="data">
+      <cell role="data" cols="1" rows="1">H. G. L.</cell>
+      <cell role="data" cols="1" rows="1">HENRY GEORGE LIDDELL, M. A. Head Master of Westminster School.</cell>
+     </row>
+     <row xml:id="author.H.H.M" role="data">
+      <cell role="data" cols="1" rows="1">H. H. M.</cell>
+      <cell role="data" cols="1" rows="1">HENRY HART MILMAN, M. A. Prebendary of St. Peter's, Westminster.</cell>
+     </row>
+     <row xml:id="author.J.C.M" role="data">
+      <cell role="data" cols="1" rows="1">J. C. M.</cell>
+      <cell role="data" cols="1" rows="1">JOSEPH CALROW MEANS.</cell>
+     </row>
+     <row xml:id="author.J.E.B" role="data">
+      <cell role="data" cols="1" rows="1">J. E. B.</cell>
+      <cell role="data" cols="1" rows="1">JOHN ERNEST BODE, M. A. Student of Christ Church, Oxford.</cell>
+     </row>
+     <row xml:id="author.J.M.M" role="data">
+      <cell role="data" cols="1" rows="1">J. M. M.</cell>
+      <cell role="data" cols="1" rows="1">JOHN MORELL MACKENZIE, M. A.</cell>
+     </row>
+     <row xml:id="author.J.T.G" role="data">
+      <cell role="data" cols="1" rows="1">J. T. G.</cell>
+      <cell role="data" cols="1" rows="1">JOHN THOMAS GRAVES, M.A., F.R.S.</cell>
+     </row>
+     <row xml:id="author.L.S" role="data">
+      <cell role="data" cols="1" rows="1">L. S.</cell>
+      <cell role="data" cols="1" rows="1">LEONHARD SCHMITZ, Ph. D., F.R.S.E. Rector of the High School of Edinburgh.</cell>
+     </row>
+     <row xml:id="author.L.U" role="data">
+      <cell role="data" cols="1" rows="1">L. U.</cell>
+      <cell role="data" cols="1" rows="1">LUDWIG URLICHS, Professor in the University of Bonn.</cell>
+     </row>
+     <row xml:id="author.P.S" role="data">
+      <cell role="data" cols="1" rows="1">P. S.</cell>
+      <cell role="data" cols="1" rows="1">PHILIP SMITH, B.A. Of University College, London.</cell>
+     </row>
+     <row xml:id="author.R.W" role="data">
+      <cell role="data" cols="1" rows="1">R. W.</cell>
+      <cell role="data" cols="1" rows="1">ROBERT WHISTON, M. A. Fellow of Trinity College, Cambridge.</cell>
+     </row>
+     <row xml:id="author.S.D" role="data">
+      <cell role="data" cols="1" rows="1">S. D.</cell>
+      <cell role="data" cols="1" rows="1">SAMUEL DAVIDSON, LL.D.</cell>
+     </row>
+     <row xml:id="author.T.D" role="data">
+      <cell role="data" cols="1" rows="1">T. D.</cell>
+      <cell role="data" cols="1" rows="1">THOMAS DYER.</cell>
+     </row>
+     <row xml:id="author.W.A.G" role="data">
+      <cell role="data" cols="1" rows="1">W. A. G.</cell>
+      <cell role="data" cols="1" rows="1">WILLIAM ALEXANDER GREENHILL, M. D. Trinity College, Oxford.</cell>
+     </row>
+     <row xml:id="author.W.B.D" role="data">
+      <cell role="data" cols="1" rows="1">W. B. D.</cell>
+      <cell role="data" cols="1" rows="1">WILLIAM BODHAM DONNE.</cell>
+     </row>
+     <row xml:id="author.W.F.D" role="data">
+      <cell role="data" cols="1" rows="1">W. F. D.</cell>
+      <cell role="data" cols="1" rows="1">WILLIAM FISHBURN DONKIN, M.A. Savilian Professor of Astronomy in the University of
+       Oxford.</cell>
+     </row>
+     <row xml:id="author.W.I" role="data">
+      <cell role="data" cols="1" rows="1">W. I.</cell>
+      <cell role="data" cols="1" rows="1">WILLIAM IHNE, Ph. D. Of the University of Bonn.</cell>
+     </row>
+     <row xml:id="author.W.M.G" role="data">
+      <cell role="data" cols="1" rows="1">W. M. G.</cell>
+      <cell role="data" cols="1" rows="1">WILLIAM MAXWELL GUNN, One of the Masters in the High School, Edinburgh.</cell>
+     </row>
+     <row xml:id="author.W.P" role="data">
+      <cell role="data" cols="1" rows="1">W. P.</cell>
+      <cell role="data" cols="1" rows="1">WILLIAM PLATE, LL. D.</cell>
+     </row>
+     <row xml:id="author.W.R" role="data">
+      <cell role="data" cols="1" rows="1">W. R.</cell>
+      <cell role="data" cols="1" rows="1">WILLIAM RAMSAY, M. A. Professor of Humanity in the University of Glasgow.</cell>
+     </row>
+    </table>
+   </div>
+  </front>
+  <body xml:lang="eng" n="urn:cts:pdlrefwk:viaf88890045.003.perseus-eng1">
+   <pb n="1"/>
+
+   <div type="textpart" subtype="alphabetic_letter" n="A">
+    <head>A</head>
+
+
+    <div type="textpart" subtype="entry" xml:id="abaeus-bio-1" n="abaeus_1">
+     <head><persName xml:lang="la"><surname full="yes">Abaeus</surname></persName></head>
+
+     <p>(<persName xml:lang="grc"><surname full="yes">Ἀβαῖος</surname></persName>), a surname of Apollo
+      derived from the town of Abae in Phocis, where the god had a rich temple. (Hesych. <hi rend="ital">s. v.</hi>
+      <foreign xml:lang="grc">Ἄβαι</foreign>; <bibl n="Hdt. 8.33">Hdt. 8.33</bibl>; <bibl n="Paus. 10.35.1">Paus. 10.35.1</bibl>, &amp;c.) </p>
+     <byline>[<ref target="author.L.S">L.S</ref>]</byline>
+    </div>
+    <div type="textpart" subtype="entry" xml:id="abantidas-bio-1" n="abantidas_1">
+     <head><persName xml:lang="la"><surname full="yes">Aba'ntidas</surname></persName></head>
+
+     <p>(<persName xml:lang="grc"><surname full="yes">Ἀβαντίδας</surname></persName>), the son of Paseas,
+      became tyrant of Sicyon after murdering Cleinias, the father of Aratus, <date when-custom="-264">B.
+       C. 264</date>. Aratus, who was then only seven years old, narrowly escaped death. Abantidas
+      was fond of literature, and was accustomed to attend the philosophical discussions of Deinias
+      and Aristotle, the dialectician, in the agora of Sicyon: on one of these occasions he was
+      murdered by his enemies. He was succeeded in the tyranny by his father, who was put to death
+      by Nicocles. (<bibl n="Plut. Arat. 2.3">Plut. Arat. 2. 3</bibl>; <bibl n="Paus. 2.8.2">Paus.
+       2.8.2</bibl>.)</p>
+    </div>
+    <div type="textpart" subtype="entry" xml:id="abdias-bio-1" n="abdias_1">
+     <head><persName xml:lang="la"><surname full="yes">Abdias</surname></persName></head>
+
+     <p>(<persName xml:lang="grc"><surname full="yes">Ἀβδίας</surname></persName>).</p>
+
+     <p>Abdias was called the first Bishop of Babylon.</p>
+
+
+     <div>
+      <head>Works</head>
+
+
+      <div>
+       <head><title>The History of the Apostolical contest</title></head>
+
+       <p>He was the pretended author of an Apocryphal book, entitled <title>The History of the
+         Apostolical contest.</title> This work claims to have been written in Hebrew, to have been
+        translated into Greek by Eutropius, and thence into Latin by Julius Africanus. It was
+        however originally written in Latin, about <date when-custom="910">A. D. 910</date>.</p>
+
+
+       <div>
+        <head>Editions</head>
+
+        <p><bibl>It is printed in Fabricius, <hi rend="ital">Codex Apocryphus Novi Test.</hi> p.
+          402. 8vo. Hamb. 1703.</bibl>
+        </p>
+       </div>
+      </div>
+     </div>
+     <byline>[<ref target="author.A.J.C">A.J.C</ref>]</byline>
+    </div>
+    <div type="textpart" subtype="entry" xml:id="antipater-bio-13" n="antipater_13">
+     <head><persName xml:lang="la"><surname full="yes">Anti'pater</surname></persName></head>
+
+     <p>the name of at least two <hi rend="smallcaps">PHYSICIANS.</hi></p>
+
+
+     <div type="textpart" subtype="entry" xml:id="antipater-bio-13a">
+      <head><persName xml:lang="la"><surname full="yes">Anti'pater</surname></persName></head>
+
+      <p>1. The author of a work <foreign xml:lang="grc">Περὶ Ψυχῆς</foreign>, <title>On the
+        Soul</title>, of which the second book is quoted by the Scholiast on Homer (<hi rend="ital">II.</hi>
+       <foreign xml:lang="grc">λ.</foreign> 115. p. 306, ed. Bekker; Cramer, <hi rend="ital">Anecd. Graeca Paris.</hi> vol. iii. p. 14), in which he said that the soul increased,
+       diminished, and at last perished with the body; and which may very possibly be the work
+       quoted by Diogenes Laertius (7.157), and commonly attributed to Antipater of Tarsus. If he be
+       the physician who is said by Galen (<hi rend="ital">De Meth. Med.</hi> 1.7, vol. x. p. 52;
+        <hi rend="ital">Introd.</hi> 100.4. vol. xiv. p. 684) to have belonged to the sect of the
+       Methodici, he must have lived in or after the first century <hi rend="smallcaps">B. C.;</hi>
+       and this date will agree very well with the fact of his being quoted by Andromachus (ap. Gal.
+        <hi rend="ital">De Compos. Medicare. sec. Locos,</hi> 3.1, 9.2, vol. xii. p. 630, vol. xiii.
+       p. 239), Scribonius Largus (<hi rend="ital">De Compos. Med.</hi> 100.167, p. 221), and
+       Caelius Aurelianus. (<hi rend="ital">De Morb. Ciron.</hi> 2.13, p. 404.) His prescriptions
+       are frequently quoted with approbation by Galen and Aetius, and the second book of his "
+       Epistles" is mentioned by Caelius Aurelianus. (<hi rend="ital">l.c.</hi>)</p>
+     </div>
+
+
+     <div type="textpart" subtype="entry" xml:id="antipater-bio-14" n="antipater_14">
+      <head><persName xml:lang="la"><surname full="yes">Anti'pater</surname></persName></head>
+
+      <p>2. A contemporary of Galen at Rome in the second century after Christ, of whose death and
+       the morbid symptoms that preceded it, a very interesting account is given by that physician.
+        (<hi rend="ital">De Locis Affect.</hi> 4.11, vol. viii. p. 293.) </p>
+      <byline>[<ref target="author.W.A.G">W.A.G</ref>]</byline>
+     </div>
+    </div>
+   </div>
+  </body>
+ </text>
+</TEI>

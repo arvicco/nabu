@@ -1,0 +1,13 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: fritzner
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: reader/resources/dictionary.txt
+    url: https://raw.githubusercontent.com/stscoundrel/old-norwegian-dictionary-builder/main/reader/resources/dictionary.txt
+    whole: false
+    trim: >-
+      the 7 lines at line numbers 0, 202, 203, 14077, 14649, 18347, 29944
+      (-æri, æ, æ, heimr, hetta, kafl?, Side), byte-verbatim in upstream
+      order, of 42,022

@@ -220,8 +220,8 @@ class SourceRegistryTest < Minitest::Test
   def test_shipped_registry_defers_only_the_paced_crawl_index_citizens
     registry = Nabu::SourceRegistry.load(File.expand_path("../config/sources", __dir__))
     deferred = registry.each_source.select(&:index_deferred?).map(&:slug).sort
-    assert_equal %w[bokselskap dicta-library e-rara ndl-kotenseki niupepa nrich-geumseokmun ntvmr pleias-french-books
-                    wellcome], deferred
+    assert_equal %w[bokselskap dicta-library e-rara hawramani-lexicon ndl-kotenseki niupepa nrich-geumseokmun ntvmr
+                    pleias-french-books wellcome], deferred
   end
 
   def test_non_hash_entry_raises_naming_the_slug
@@ -1231,6 +1231,7 @@ class SourceRegistryTest < Minitest::Test
     # Manifest-verified corrections vs the draft table (see the P35-0 report):
     assert_includes registry["ud"].axes, "sinitic", "UD ships two lzh treebanks (P32-0)"
     assert_includes(registry["ud"].axes, "celtic", "UD ships two sga treebanks")
+    assert_includes(registry["ud"].axes, "italic", "UD ships the Umbrian Iguvine Tables treebank (IKUVINA)")
     assert_includes registry["suttacentral"].axes, "sinitic", "the lzh Agamas (P32-1)"
     assert_equal registry["lexlep"].axes, registry["lexlep-words"].axes,
                  "the two grains of one wiki share their desks"
@@ -1244,7 +1245,7 @@ class SourceRegistryTest < Minitest::Test
     assert_includes registry["oracc"].axes, "iranian", "ORACC's ario = Old Persian Achaemenid trilinguals"
     assert_includes registry["cdli"].axes, "iranian", "CDLI catalogs Old Persian (peo) Achaemenid trilinguals"
     assert_includes registry["oracc"].axes, "cuneiform", "still whole-source on the tablet desk"
-    assert_equal %w[cdli ganjoor iedc oracc perseus-farsilit shkz skjaervo-khotanese wiktionary-fa
+    assert_equal %w[bartholomae cdli ganjoor iedc oracc perseus-farsilit shkz skjaervo-khotanese wiktionary-fa
                     wiktionary-ira-pro wiktionary-peo],
                  registry.public_axis_members("iranian"),
                  "the public iranian shelves, in registry order (the blocked Avesta is not advertised)"

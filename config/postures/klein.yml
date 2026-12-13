@@ -1,0 +1,15 @@
+sources:
+  klein:
+    # lect: identity heb — Klein's scope is the Hebrew language of every
+    # period (Biblical, post-Biblical, medieval, modern), the bare anchor's
+    # claim; his per-entry/per-sense period labels (NH, PBH, MH, BH, FW)
+    # ride each entry's "labels" annotation verbatim.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Klein's is an etymological Hebrew–English dictionary"}
+    dating: {posture: undatable, note: "a dictionary shelf — no entry carries a date; the period
+        labels (Biblical, post-Biblical, medieval, new Hebrew) are relative strata, not years,
+        and ride the entry annotations; the print's year (Carta, Jerusalem, 1987) is
+        edition-class"}
+    places: {posture: unplaced, note: "the asset carries no place field; names ride entry bodies"}
+    script: {posture: implied, note: "pointed Hebrew square script for the headwords, English
+        prose — the script the language implies"}

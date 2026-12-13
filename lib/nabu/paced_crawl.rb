@@ -66,6 +66,10 @@ module Nabu
     # The ledger section the engine persists its last report into, beside
     # the classes (each an array of ids).
     LAST_SLICE = "last_slice"
+    # The engine-owned ledger section recording the releases that ran
+    # ({marker => {"at", "class", "released"}}), beside last_slice and
+    # outside every codec.
+    RELEASED = "released"
     REFUSAL_SAMPLES = 3
     LOOKAHEAD_PROBES = 6
     BODY_HEAD_BYTES = 80
@@ -212,6 +216,38 @@ module Nabu
       return nil unless seeds_census?(adapter)
 
       -> { adapter.ensure_crawl_census!(workdir, progress: progress) }
+    end
+
+    # Does a persisted report (Engine#last_slice, the JSON shape) record the
+    # cone's end? The last slice found nothing to select, or left nothing
+    # selectable — over a census that held something (a slice over an EMPTY
+    # census found no cone at all: the list a never-synced source fetches
+    # was never fetched) — and no release has reopened the cone since. The
+    # one rule the run roster and the rail plan read.
+    def self.cone_done?(last_slice)
+      return false unless last_slice.is_a?(Hash)
+      return false if last_slice["census"] == 0 # rubocop:disable Style/NumericPredicate
+      return false if last_slice.key?("reopened")
+
+      last_slice["classification"] == "cone_exhausted" || last_slice.dig("remaining", "after") == 0 # rubocop:disable Style/NumericPredicate
+    end
+
+    # A lane's one-time RELEASE, declared on its Engine (releases:): the
+    # ledgered ids of +ledger_class+ that +select+ (id -> truthy) picks are
+    # handed back to the crawl — unledgered, so the next slice asks them in
+    # cone order — once. The rule exists for a ledger written under a page
+    # test that was wrong: +name+ is its marker in the ledger (the release
+    # never runs again once recorded, so an id truly refused upstream is
+    # ledgered again by the slice that re-asks it, and stays ledgered).
+    # +note+ is the progress line printed when it releases anything, a
+    # format string given %<count>d.
+    Release = Data.define(:name, :ledger_class, :select, :note) do
+      def initialize(name:, ledger_class:, select:, note:)
+        raise ArgumentError, "a release names its marker (a non-empty String)" if name.to_s.strip.empty?
+        raise ArgumentError, "a release's select answers #call(id)" unless select.respond_to?(:call)
+
+        super(name: name.to_s, ledger_class: ledger_class.to_s, select: select, note: note.to_s)
+      end
     end
 
     # The words both say about a declared suspension.
@@ -539,9 +575,12 @@ module Nabu
       SLEEP = ->(seconds) { sleep(seconds) }
       NOW = -> { Time.now.utc }
 
+      # +releases+: the lane's declared one-time Releases, applied in order
+      # at the start of every slice! until each is recorded.
       def initialize(spec:, dir:, universe:, held:, fetch_one:, progress: nil,
-                     clock: MONOTONIC, sleeper: SLEEP, now: NOW)
+                     clock: MONOTONIC, sleeper: SLEEP, now: NOW, releases: [])
         @spec = spec
+        @releases = Array(releases).each { |rule| known_class!(rule.ledger_class) }.freeze
         @dir = dir
         @universe = universe
         @held = held
@@ -560,6 +599,8 @@ module Nabu
 
       # Every request this engine has made (slices and probes alike).
       attr_reader :requests
+      # The lane's declared one-time Releases.
+      attr_reader :releases
 
       # A copy of this engine with +held+ and/or +fetch_one+ wrapped: each
       # override is called as (id, original) — the conformance suite's
@@ -570,7 +611,7 @@ module Nabu
         original_fetch = @fetch_one
         self.class.new(
           spec: spec, dir: dir, universe: @universe, progress: @progress,
-          clock: @clock, sleeper: @sleeper, now: @now,
+          clock: @clock, sleeper: @sleeper, now: @now, releases: @releases,
           held: held ? ->(id) { held.call(id, original_held) } : original_held,
           fetch_one: fetch_one ? ->(id) { fetch_one.call(id, original_fetch) } : original_fetch
         )
@@ -590,9 +631,50 @@ module Nabu
         @last_slice
       end
 
+      # Hand the ids of +class_name+ the block selects back to the crawl:
+      # removed from the class (the block sees its ids, sorted), the ledger
+      # written atomically, the released ids returned (sorted). With
+      # +marker+, the release runs once: a marker already recorded selects
+      # nothing, and a run records it (with its count, even zero). A release
+      # outdates a persisted last slice in place — "reopened" names it and
+      # the held / ledgered / remaining counts are re-read — so a cone the
+      # last slice recorded exhausted reads open (PacedCrawl.cone_done?).
+      def release!(class_name, marker: nil, &select)
+        known_class!(class_name)
+        load_ledger!
+        return [] if marker && released?(marker)
+
+        ids = @ledger[class_name].to_a.sort.select(&select)
+        @ledger[class_name].subtract(ids)
+        @released[marker.to_s] = { "at" => @now.call.iso8601, "class" => class_name, "released" => ids.size } if marker
+        reopen!(class_name, marker, ids.size) if !ids.empty? && @last_slice
+        write_ledger! if marker || !ids.empty?
+        ids
+      end
+
+      # Has the release named +marker+ run on this ledger?
+      def released?(marker)
+        load_ledger! if @ledger.nil?
+        @released.key?(marker.to_s)
+      end
+
+      # The declared releases not yet recorded, {marker => the ids each
+      # would release now} — read off the ledger alone (no universe, no
+      # held?), nothing written.
+      def pending_releases
+        return {} if @releases.empty?
+
+        load_ledger!
+        @releases.reject { |rule| released?(rule.name) }.to_h do |rule|
+          [rule.name, @ledger[rule.ledger_class].to_a.sort.select { |id| rule.select.call(id) }]
+        end
+      end
+
       # Run one slice; returns its Report (also persisted into the ledger).
+      # The declared releases still pending run first.
       def slice!
         load_ledger!
+        apply_releases!
         started = @clock.call
         requests_before = @requests
         before = scan
@@ -627,6 +709,38 @@ module Nabu
       end
 
       private
+
+      def known_class!(class_name)
+        return if spec.class_names.include?(class_name.to_s)
+
+        raise ArgumentError, "#{spec.name}: no ledger class #{class_name.to_s.inspect} " \
+                             "(declared: #{spec.class_names.join(', ')})"
+      end
+
+      def apply_releases!
+        @releases.each do |rule|
+          ids = release!(rule.ledger_class, marker: rule.name) { |id| rule.select.call(id) }
+          say("#{spec.name}: #{format(rule.note, count: ids.size)} (release #{rule.name})") unless ids.empty?
+        end
+      end
+
+      # The persisted report after a release: its counts re-read, the
+      # release named.
+      def reopen!(class_name, marker, count)
+        census = scan
+        slice = @last_slice.merge(
+          "reopened" => { "at" => @now.call.iso8601, "release" => marker&.to_s, "class" => class_name,
+                          "released" => count }.compact,
+          "held" => @last_slice.fetch("held", {}).merge("after" => census.held.size),
+          "remaining" => @last_slice.fetch("remaining", {}).merge("after" => census.selectable.size)
+        )
+        ledgered = slice.fetch("ledgered", {})
+        slice["ledgered"] = ledgered.to_h do |klass, pair|
+          fresh = pair.is_a?(Hash) && census.ledgered.key?(klass)
+          [klass, fresh ? pair.merge("after" => census.ledgered[klass]) : pair]
+        end
+        @last_slice = slice
+      end
 
       def run_slice(census)
         tally = { asked: [], ok: 0, refused: spec.class_names.to_h { |klass| [klass, 0] },
@@ -889,7 +1003,8 @@ module Nabu
         end
         data = {} unless data.is_a?(Hash)
         @last_slice = data[LAST_SLICE]
-        @raw = data.except(LAST_SLICE)
+        @released = data[RELEASED].is_a?(Hash) ? data[RELEASED].dup : {}
+        @raw = data.except(LAST_SLICE, RELEASED)
         loaded = spec.codec.load(@raw)
         @ledger = spec.class_names.to_h { |klass| [klass, loaded.fetch(klass, Set.new).to_set] }
       end
@@ -897,8 +1012,10 @@ module Nabu
       def write_ledger!
         FileUtils.mkdir_p(dir)
         doc = spec.codec.dump(spec.class_names.to_h { |klass| [klass, @ledger[klass].dup] }, @raw)
-        @raw = doc.except(LAST_SLICE)
-        doc = @raw.merge(LAST_SLICE => @last_slice) if @last_slice
+        @raw = doc.except(LAST_SLICE, RELEASED)
+        doc = @raw.dup
+        doc[RELEASED] = @released unless @released.empty?
+        doc[LAST_SLICE] = @last_slice if @last_slice
         File.write("#{ledger_path}.tmp", JSON.pretty_generate(doc))
         File.rename("#{ledger_path}.tmp", ledger_path)
       end

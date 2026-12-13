@@ -357,6 +357,22 @@ module Store
       assert_equal 12 + 4_040, forecast.shadow_rows, "the whole index after the load: other's 12 + old's 4,040"
     end
 
+    # A PARTIAL record (some of the slice's indexed rows recorded, not
+    # all) is no diff grain either: the forecast reads the readiness
+    # test's completeness predicate (fts_membership_recorded?), never
+    # "any sidecar row".
+    def test_a_load_onto_a_partially_recorded_slice_forecasts_the_whole_slice
+      indexed_corpus
+      old_ids = @catalog[:passages].join(:documents, id: :document_id)
+                                   .where(Sequel[:documents][:source_id] => source("old").id)
+                                   .select_map(Sequel[:passages][:id])
+      @fulltext[Indexer::ROW_SHAS_TABLE].where(rowid: old_ids.first(2)).delete
+      forecast = load_forecast("old", 4_000)
+
+      assert_equal [:shadow, 4_040, 40], [forecast.write.path, forecast.write.written, forecast.write.deleted],
+                   "38 of 40 indexed rows recorded: not diffable, every indexed row doomed"
+    end
+
     def test_the_whole_slice_shadow_is_forecast_with_its_rows
       indexed_corpus
       forecast = Indexer.fts_load_forecast(catalog: @catalog, fulltext: @fulltext, slug: "old", added_rows: 10,

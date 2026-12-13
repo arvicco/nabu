@@ -1,0 +1,227 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?oxygen RNGSchema="ducange.rng" type="xml"?>
+<?xml-stylesheet type="text/css" href="ducange_tei.css" title="editor"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Glossarium mediæ et infimæ latinitatis.</title>
+        <principal xml:id="AGJ">Anita Guerreau-Jalabert</principal>
+        <funder>2007-..., École nationale des chartes</funder>
+        <funder>2009-2012, Agence nationale de la recherche, ANR OMNIA</funder>
+        <funder>2008, TGE Adonis (CNRS), CRN TELMA</funder>
+        <respStmt>
+          <resp>2007/04—2010, spécifications, suivi de numérisation, balisage, exploitations applicatives et linguistiques</resp>
+          <name xml:id="FG" ref="frederic.glorieux@enc.sorbonne.fr">Frédéric Glorieux (École nationale des chartes)</name>
+        </respStmt>
+        <respStmt>
+          <resp>2007—2009, numérisation typographique</resp>
+          <name xml:id="DM" ref="dmunteanu@jouve.fr">Dana Munteanu (Société Jouve)</name>
+        </respStmt>
+        <respStmt>
+          <resp>2008/11—2009/02, corrections (unclear, doutes Jouve, validité)</resp>
+          <name xml:id="BS" ref="benoit.simonian@enc.sorbonne.fr">Benoît Simonian (École nationale des chartes)</name>
+        </respStmt>
+      </titleStmt>
+      <extent>TODO, à calculer</extent>
+      <publicationStmt>
+        <date>2009</date>
+        <idno>http://ducange.enc.sorbonne.fr/</idno>
+        <publisher>École nationale des chartes</publisher>
+        <address>
+          <addrLine>19, rue de la Sorbonne</addrLine>
+          <addrLine>75005 Paris.</addrLine>
+          <addrLine>tél. : +33 (0)1 55 42 75 00</addrLine>
+          <addrLine>http://enc.sorbonne.fr/</addrLine>
+          <addrLine>recherche@enc.sorbonne.fr</addrLine>
+        </address>
+        <availability status="restricted">
+          <p>L'École nationale des chartes met à disposition cette ressource électronique structurée, protégée par le code de la propriété intellectuelle sur les bases de données (<ref target="http://www.legifrance.gouv.fr/affichCodeArticle.do?idArticle=LEGIARTI000006279245&amp;cidTexte=LEGITEXT000006069414">L341-1</ref>), selon les termes de la licence Creative Commons : « <ref target="http://creativecommons.org/licenses/by-nc-nd/2.0/fr/">Paternité - Pas d'Utilisation Commerciale - Pas de Modification ; 2.0 France</ref> ».</p>
+          <p><ident>Pas d'Utilisation Commerciale</ident> — Nous souhaitons encourager l'utilisation et l'amélioration de nos ressources électroniques, pour les intérêts de l'enseignement et de la recherche. Toute autorisation au-delà du champ de cette licence doit être obtenue auprès de nous.</p>
+          <p><ident>Pas de Modification</ident> — Afin de mieux servir la communauté scientifique, nous nous engageons à conserver et à toujours offrir publiquement la version la plus à jour de nos ressources électroniques par une URI pérenne. Nous nous engageons à les corriger et à les améliorer, à intégrer les contributions qui lui sont soumises (après validation par un comité scientifique), et à référencer l'origine de ces contributions. Toute modification de la ressource qui ne serait pas reversée à la version de référence sous notre autorité éditoriale doit faire l'objet d'un accord, afin de ne pas disperser les contributions et de permettre les meilleures conditions possibles de collaboration scientifique.</p>
+          <p><ident>Paternité</ident> — L'École nationale des chartes demande à ce que toute publication dérivée de ses ressources électroniques comporte : 
+            <list>
+              <item>un lien vers l'adresse pérennede la dernière version de la ressource sur notre site ;</item>
+              <item>la date du fichier source utilisé ;</item>
+              <item>nos noms.</item>
+            </list>
+          </p>
+          <p>Tout litige soulevé par le non respect des termes de cette licence sera soumis à la juridiction des tribunaux de Paris.</p>
+        </availability>
+      </publicationStmt>
+      <seriesStmt>
+        <title>Éditions en ligne de l'École des chartes</title>
+        <idno type="URI">http://elec.enc.sorbonne.fr/</idno>
+        <idno type="vol">18</idno>
+      </seriesStmt>
+      <sourceDesc>
+        <bibl><author>Charles du Fresne, sieur du Cange</author>, <foreign>et al.</foreign>,
+      <title>Glossarium mediae et infimae latinitatis</title>,
+      éd. augm., Niort : L. Favre, 1883‑1887,
+      10 vol. in-quarto.</bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p>TODO, description scientifique</p>
+      </projectDesc>
+      <samplingDecl>
+        <p>Lettre </p>
+      </samplingDecl>
+      <editorialDecl>
+        <p>L'attitude générale à l'égard du texte imprimé a été d'établir le texte le plus utile au lecteur,
+       ainsi la fidélité n'a pas été jusqu'à conserver la mémoire
+       des coquilles qui ont été corrigées. Cependant, toute information retrouvée a été balisée, 
+      ainsi l'histoire éditoriale de l'ouvrage inscrite par des puces ou des crochets a été formalisée.
+      Les caractères qui peuvent être générés automatiquement n'ont pas été conservés.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2009-04-01" who="FG">TEI Council, présentation du schéma</change>
+      <change when="2008-11" who="FG">Publication O-Z</change>
+      <change when="2008-01" who="FG">Publication O, P, Q</change>
+      <change when="2007-06" who="FG">Cahier des charges Jouve</change>
+      <change when="2007-03" who="FG">Echantillon numérisé par Dataland (200 p.)</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <entry rend="benedictin" xml:id="AAGIATUS">
+        <form><orth type="lemma">AAGIATUS</orth></form><dictScrap xml:id="AAGIATUS-1"><form rend="b">AAGIATUS</form>, egressus annos alienæ tutelæ, Gall. <foreign xml:lang="fro">Majeur, en âge</foreign>. Franciæ Reges regno
+          maturi sunt anno ætatis 14. ex Edicto anni 1375. Ceteri ex jure civili <hi rend="i">Majores</hi>
+          declarantur anno ætatis 25°. Normanni 20°. Chronicon MS. Regum Francorum ex Musæo D. de
+          Cangey, ad Carolum V : <quote xml:lang="lat">Dominus dux Andegavensis frater suus antiquior incepit
+            regnum regere, quod rexit usque ad secundam Octobris postquam Carolus filius dicti Regis
+            fuit Aagiatus ;</quote> id est Major renunciatus, Gall. <foreign xml:lang="fro">declaré Majeur</foreign>. <add rend="henschel">De anno 14°, communi tutelæ fine,
+            videsis Loiselii instit. Consuet. Lib. 1. cap. 1. præcept. 33. et consuet. Par. art. 32.
+            et 268. ibique Laurierum.</add></dictScrap>
+        <dictScrap rend="carpentier" xml:id="AAGIATUS-2">Nostris <foreign xml:lang="fro">Aagié</foreign>,
+          eodem sensu. Lit. ann. 1389. in. Reg. 138. Chartoph. reg. ch. 56 : <quote xml:lang="fro">Nobles personnes
+            messire Jean de Hodenc chevalier, dame Marie de Surcamp sa femme et Martin de Hodenc
+            escuyer leur fils aisné et Aagié, etc.</quote> Hinc <foreign xml:lang="fro">Desagié</foreign> et <foreign xml:lang="fro">Deseagé</foreign>,
+          Annis minor, cujus conditio <foreign xml:lang="fro">Desaaige</foreign> appellabatur. Lit. ann. 1291. tom. 3. Ordinat.
+          reg. Franc. pag. 294. art. 2 : <quote xml:lang="fro">Derekief se aucun heretages eskaoit à enfant
+            Desagié, il doit avoir bail.</quote> Charta ann. 1355. tom. 2. Hist. Leod. pag. 420 :
+            <quote xml:lang="fro">Se ly enfans, auxquels ces heritaiges deveroient parvenir, ou seroient escheus,
+            estoient Desagiez, que ces heritaiges soient vendus par justice.</quote> Lit. remiss.
+          ann. 1377. in Reg. 110. ch. 259. <quote xml:lang="fro">Hennequin qui estoit et est Deseagez, orphenes,
+            pupilles et menre d'ans</quote>, etc. Charta ann. 1353. in Reg. 84. ch. 306 :
+            <quote xml:lang="fro">Accordons que toutefoiz qu'il plaira audit Daurri lui venu en aaige, ou à son
+            tuteur et cureur, ou à personne establie pour lui ou temps comme dessus de son Desaige,
+            etc.</quote> A verbo <foreign xml:lang="fro">Aager</foreign>, unde et <foreign xml:lang="fro">Enaager</foreign>, Aliquem sui juris facere.
+          Lit. Phil. VI. ann. 1331. ex Reg. B Cam. Comput. Paris. fol. 104. 1° : <quote xml:lang="fro">Nostre cher
+            filz Jehan de France... par nous emancipé et Aagé, et sur son aage dispensé quant à
+          ce.</quote> Charta ann. 1310. in Reg. 45. Chartoph. reg. ch. 150 : <quote xml:lang="fro">Ce que lidiz
+            Loeys fera en ce cas,.... soit ferme et estable à touzjours, aussi bien comme se il
+            avoit vint et un an accompliz et passez, ou se il estoit du tout Enaagiez d'aage
+            parfait.</quote> Alia ann. 1319. in Reg. 60. ch. 224 : <quote xml:lang="fro">Comme de par nostre amé et
+            féal Aymar de Poytiers chevalier, pere de nostre bienamée Polie de Poytiers,
+            damoiselle... nous ait esté soupplié... que ladite Polie... vousissens Enaaiger et
+            soupplir ce qui li deffaut de sondit aage nous... ladite damoiselle, laquelle a passé
+            onze ans, Enaagons et volons... que elle puisse... faire toutes choses, tout aussi comme
+            se elle fust en l'aage de quatorze ans.</quote> Denique alia ann. 1322. in Reg. 61. ch.
+          457 : <quote xml:lang="fro">Comme de par la mere... de Marrote et Guillaume enfans et hoirs feu Nicholaus
+            Gentien... nous eust esté requis et supplié que nous les vousissiens Enaager ;.... a
+            esté trouvé que il seroit grant profit auzdis meneurs, se nous leur voulons donner aage,
+            par quoyque il fussent hors de tutirie.</quote>
+          <add rend="henschel">In antiquiss. Burgund. Consuetud.
+            art. 5 : <quote xml:lang="fro">Li hoirs Moindres d'aaige ne respont pas de heritaige jusques il soit
+              aaigiés.</quote> Frequens usus est vocis <hi rend="i">soubzagié</hi>, ut in antiquissima
+            Campanorum art. 20. et in consuet. Castelet. Paris. art. 2. In antiqua Normannorum
+            consuet. cap. 33 : <quote xml:lang="lat">qui sunt de petit aage ;</quote> ibidem : <quote xml:lang="fro">ceux qui sont
+              en non aage ;</quote> ibidem : <quote xml:lang="fro">ceux qui sont dedens aage qui n'ont pas accompli
+              vingt ans</quote> (Simili modo in specul. Sax. lib. 1. cap. 42. et lib. 2. cap. 65.
+            dicitur <hi rend="i">binnen sinen iaren</hi> aut <hi rend="i">dagen</hi>). In assisia Burgensium Hierosol.
+            cap. 14 : <cb n="004c"/>
+            <quote xml:lang="fro">puis que li fis-famylias est d'aage ; c'est puis que il a xv
+            ans.</quote></add></dictScrap>
+      </entry>
+      <entry rend="carpentier" xml:id="AAISIENTIA">
+        <form><orth type="lemma">AAISIENTIA</orth></form><dictScrap xml:id="AAISIENTIA-1"><form rend="b">AAISIENTIA</form>, Facultas utendi ex concessione rebus non suis, idem quod <ref target="AASANTIA">Aasantia</ref> et <ref target="AISANTIA">Aisantia</ref>. Charta ann. 1269. in Chartul.
+          S. Joan. Laudun : <quote xml:lang="lat">Concedens eidem ecclesiæ.... omnimodas Aaisientias, quales,
+            antiquitus in omni territorio et advocatia mea antiqui hospites dictæ ecclesiæ in eadem
+            villa morantes habere solebant.</quote> Nostris olim <hi rend="i">Aaissier</hi>, idem quod Juvare,
+          auxiliari, Gall. <foreign xml:lang="fro">Aider, donner du secours</foreign>. Chron. S. Diom. tom. 3. Collect. Histor.
+          Franc. pag. 244 : <quote xml:lang="fro">Il tournerent à la maison d'un vilain pour demander à boire, et
+            il leur dist que il n'avoit de quoi eulz Aaissier. Aaisier</quote> præterea dixerunt pro
+          Ad tempus vel sub certis conditionibus aliquid commodare, concedere. Charta ann. 1271. in
+          Chartul. Pontiniac. pag. 75 : <quote xml:lang="fro">Je Guiz chevaliers Sires de Chanlost fais asavoir...
+            que li Abbés et li convenz de Pontigny.... m'ont presté et Aaisié leur maison de Sevyes,
+            tant comme il plaira à eux. <note>(Vide infra
+        <hi rend="i">Aisamenta</hi>.)</note></quote></dictScrap>
+      </entry>
+      <entry rend="carpentier" xml:id="AASAMENTUM">
+        <form><orth type="lemma">AASAMENTUM</orth></form><dictScrap xml:id="AASAMENTUM-1"><form rend="b">AASAMENTUM</form>, ut <hi rend="i">Aisamentum</hi>, idem quod supra <ref target="AAISIENTIA">Aaisientia</ref> ;
+          nostris alias <hi rend="i">aisement</hi>, pro quovis commodo. Charta ann. 1205. ex Cod. reg. 9612 :
+            <quote xml:lang="lat">Raymundus de Grancé miles vendidit fratribus Alberippæ pro decem libris
+            Stephanensibus partem pasturarum suarum de Pralax,... tali pacto quod fratres Alberippæ
+            et pastores eorum omne Aasamentum in eis capient ad usum, tam suum quam
+          animalium.</quote></dictScrap>
+      </entry>
+      <entry rend="benedictin" xml:id="AASANTIA">
+        <form><orth type="lemma">AASANTIA</orth></form><dictScrap xml:id="AASANTIA-1"><form rend="b">AASANTIA</form>, <form rend="sc">Aasentia</form>, idem quod <ref target="AISANTIA">Aisantia</ref>, Gall.
+            <foreign xml:lang="fro">Aisance</foreign>. Charta Guilenci Episc. Lingon. de fundatione Albæ-Ripæ ann. 1135. inter
+          Instrum. tom. 4. novæ Gall. Christ. col. 165. C : <quote xml:lang="lat">Insuper addo omnes Aasentias in
+            omnibus terris nostris absque omni redditu et coustumacia.</quote> Ibidem col. 166. D. :
+            <quote xml:lang="lat">Præterea dederunt nobis <pb n="005"/>
+            <cb n="005a"/> omnes Aasentias in finagio arcus subterioris.</quote></dictScrap>
+      </entry>
+      <entry rend="ducange" xml:id="ABACISTA">
+        <form><orth type="lemma">ABACISTA</orth></form><dictScrap xml:id="ABACISTA-1"><form rend="b">ABACISTA</form>. Vide <ref cRef="ABACUS">Abacus</ref>.</dictScrap>
+      </entry>
+      <entry rend="ducange" xml:id="ABACUS1">
+        <form><orth type="lemma">ABACUS</orth><num>1.</num></form><dictScrap xml:id="ABACUS1-1"><form rend="b"><num>1.</num> ABACUS</form>, <add rend="benedictin">Græce <foreign xml:lang="grc">ἁβαξ</foreign></add> Mensa in qua vasa et pocula ad cœnam reponuntur.
+          Glossæ vett. <hi rend="i">Abacus, Delphica</hi>, <foreign xml:lang="grc">μηνιστέριον</foreign>. <add rend="henschel">Delphica est <foreign xml:lang="grc">τρισϰελὴς τράπεζα</foreign> e quibus convivis <hi rend="i">ministrabant</hi>. Vide Vulcanii <cb n="006c"/> onomasticon pag. 1.</add> Glossæ vett. MSS. Corbeienses :
+            <gloss><oVar>Abacus</oVar>, vel <oVar>Abax</oVar>, pars capitelli, vel tabula lusoria, vel mensa marmorea, in qua
+            antiqui mittebant calices.</gloss> Juvenalis sat. 3. v. 203 : <quote xml:lang="lat"><l>Lectus erat Codro Procula minor, urceoli tres,</l><l>Ornamentum Abaci : necnon et parvulus infra</l><l>Cantharus, et recubans sub eodem marmore Chiron.</l></quote></dictScrap>
+      </entry>
+      <entry rend="ducange" xml:id="ABACUS2">
+        <form><orth type="lemma">ABACUS</orth><num>2.</num></form><dictScrap xml:id="ABACUS2-1"><form rend="b"><num>2.</num> ABACUS</form>, quid sonet apud Vitruvium lib. 4. cap. 1 et lib. 7. cap. 3 et 4. docent præ
+          cæteris Bernardinus Baldus de verbor. Vitruvianor. significat. et Salmasius ad Vopiscum p.
+          443.</dictScrap>
+      </entry>
+      <entry rend="ducange" xml:id="ABATIS">
+        <form><orth type="lemma">ABATIS</orth></form><dictScrap xml:id="ABATIS-1"><form rend="b">ABATIS</form>. Papias : <gloss><oVar>Abatis</oVar>, subauditur præpositus, id est, qui batos, id est,
+            mensuras regias, dispersit.</gloss>
+          <add rend="benedictin">Legendum <hi rend="i">dispensat</hi>.</add> Alibi :
+            <gloss><oVar>Abatis</oVar>, qui præest mensuris.</gloss> Gloss. Saxon. Ælfrici :
+          <gloss><oVar>Abatis</oVar>,</gloss> fætfellere. <add rend="henschel">i.
+            e. qui vas implet</add> Guillelmus Brito in Vocab. MS. : <quote xml:lang="lat">Abatis,
+            media correpta, qui cum batis dividit avenam : Batus dicitur Provendre in
+          Gallico.</quote> Alibi : <quote xml:lang="lat">Batus in Gallico, Provender, scil. præbendarium vas, cum
+            quo avena distribuitur equis. Præbenda avenæ,</quote> passim in Computo Hospitii S.
+          Ludovici a nobis descripto in Notis ad Joinvillam pag. 108. Breviloquus : <quote xml:lang="lat">Abatis,
+            qui vel cum bato dividit avenam, vel alia frumenta.</quote> Unde Ebrardus Bethun : <quote xml:lang="lat"><l>Abatis ad cœnam dat equis Abbatis avenam.</l></quote> Olla patella : <quote xml:lang="lat"><l>Lixa, Cliens, Abatis, Botulus, Cocus, Esca, Batellus.</l></quote> Disticha Magistri Cornuti, seu Joannis de Garlandia : <quote xml:lang="lat"><l>Sunt Anaphos, Piscina, Batos, Abatis, Cocus, Orcham.</l></quote></dictScrap>
+        <dictScrap xml:id="ABATIS-2">
+          <add rend="benedictin">Pro <hi rend="i">cocus</hi> f. leg. <hi rend="i">corus</hi>, quæ mensuræ
+            annonariæ species est apud Anglos et Germanos.</add>
+        </dictScrap>
+        <dictScrap xml:id="ABATIS-3">Ubi Glossa : <gloss><oVar>A bato</oVar> dictum <oVar>A batis</oVar> : est proprium nomen
+            neutrius gen. et indeclinabile, et est mensura qua mensuratur præbenda avenæ quæ datur
+            equis in Abatta, vel aliis ad hujus officium deputatis.</gloss> Dicitur igitur <hi rend="i">A
+            batis</hi>, ut <hi rend="i">A secretis, A caliculis</hi>, qui scilicet <hi rend="i">bato præest</hi>. <add rend="henschel">Gemma Gemmarum : <quote xml:lang="lat">abatis, ein
+              futermeister, qui vel quæ bestiis nutrimenta ministrat.</quote></add>
+          <pb n="010"/>
+          <cb n="010a"/></dictScrap>
+        <dictScrap xml:id="ABATIS-4">Cujusmodi autem fuerit <hi rend="i">Abatis</hi> munus, belle describitur
+          in Bulla aurea Caroli IV. Imp. cap. 27 : <quote xml:lang="lat">Imperatore, vel Rege ipso in sede regia,
+            sive solio imperiali sedente, Dux Saxoniæ officium suum agat hoc modo. Ponetur enim ante
+            ædificium sessionis imperialis, vel regiæ, acervus avenæ, tantæ altitudinis, quod
+            pertingat usque ad pectus vel antelam equi, super quo sedebit ipse Dux, et habebit in
+            manu baculum argenteum, et mensuram argenteam, quæ faciant in pondere
+            <mentioned>xjj</mentioned> marcas argenti ; et sedens super equo, primo mensuram eandem
+            de avena plenam accipiet, et famulo primitus venienti ministrabit eandem : quo facto
+            figendo baculum in avenam, recedet, et Vice-marescallus ejus, puta de Pappenheim,
+            accedens, vel eo absente Marescallus Curiæ, ulterius avenam ipsam distribuat.</quote>
+          Unde colligitur <hi rend="i">Abatis</hi> et Marescallorum munus idem fuisse. Jam vero palam et
+          publice in magnatum ædibus avenam officialibus ac domesticis distribui solitam a
+          Camerariis vel Senescallis, docet vetus Poëma MS. <hi rend="i">de Parise la Duchesse</hi> : <quote xml:lang="fro"><l>Quant il orent mangé, el palais sont entrez,</l><l>A une cheminée s'assirent lez à lez.</l><l>Li Chamberlencs commence l'avoine à escrier :</l><l>Qui or veut de l'avoine s'an vingne demander.</l></quote> Bertrandus Clericus in poemate MS. de Girardo Viennensi : <quote xml:lang="fro"><l>Girard appelle Renér,</l><l>Frere, dist-il, queuz est vostre pensez ?</l><l>Sept jors toz plainz avons ci sejornez,</l><l>Qu'à Karlon le Roi n'avons parlé,</l><l>N'a sa Cort ne mangé ne disné,</l><l>Ne pris Avaine ne denier monée.</l></quote> Infra : <quote xml:lang="fro"><l>Et si ne l'ai veu ni esgardé.</l><l>N'à sa cort ne mangé ne disné,</l><l>Ne pris Avaine, un denier recouvré.</l></quote> Rursum : <quote xml:lang="fro"><l>Li Seneschaux se prise a adrener,</l><l>Il ot vestu un frec ermine cher,</l><l>Et un bliaut qui ot fait entaller.</l><l>Donne li ot un nouvel Chevalier,</l><l>Si l'en fist plus orgoillos et fier,</l><l>En sa main tinst un baston de pomer,</l><l>A haute voix commença à hucher :</l><l>Or à l'Avaine, Sergent et Escuier,</l><l>Ou par la Croiz que requerent Paumer,</l><l>Se vos me faite un petit corrocer,</l><l>N'en aurois point pour Deu le droiturer.</l></quote>
+          <add rend="benedictin">Vide <hi rend="i">Abbas curiæ</hi>.</add></dictScrap>
+      </entry>
+      <entry rend="henschel" xml:id="AECENTIA2">
+        <form><orth type="lemma">ÆCENTIA</orth><num>2.</num></form><dictScrap xml:id="AECENTIA2-1"><form rend="b"><num>2.</num> ÆCENTIA</form>, <gloss>Senticetum</gloss>, apud Junium in Glossario Gothico pag. 45.
+        <persName type="author">Adel</persName>.</dictScrap>
+      </entry>
+    </body>
+  </text>
+</TEI>

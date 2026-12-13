@@ -993,6 +993,16 @@ class LongRunsTest < Minitest::Test
     assert_equal [["index maintain", [L::BIN, "index", "maintain"]]], L.command_steps("maintain", "corpus")
   end
 
+  # An explicitly started load is the priced acceptance of its index pass;
+  # the loads a crawl starts for itself are not.
+  def test_only_an_explicitly_started_load_may_take_the_whole_index_pass
+    own = L::LoadRun.steps_for("pap", false)
+    refute_includes own.first.last, "--allow-whole-index", "a crawl's own load holds a whole-index pass"
+    started = L::LoadRun.steps_for("pap", true, whole_index: true)
+    assert_equal [L::BIN, "sync", "pap", "--parse-only", "--accept-long", "--allow-whole-index"], started.first.last
+    assert_equal [L::BIN, "index", "refresh", "pap", "--accept-long"], started.last.last
+  end
+
   def test_stop_of_a_live_command_run_interrupts_its_process_group
     @alive[556] = true
     id = cards.start!(kind: "embed", scope: "corpus", pid: 556, started_by: "owner")

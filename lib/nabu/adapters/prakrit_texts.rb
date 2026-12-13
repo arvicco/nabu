@@ -26,12 +26,20 @@ module Nabu
     # (a work in progress: an unclosed start tag, bare "<|75.|>" markers)
     # and quarantines loudly at parse — 22 load.
     #
-    # EXCLUDED at discovery, censused with notes (discovery_skips):
-    # - the 9 Śvētāmbara Āgama files (Āyāraṅga, Sūyagaḍa, Ṭhāṇa,
-    #   Nāyādhammakahāō, Nisīha, Bṛhatkalpa, Piṇḍanijjutti, Dasavēyāliya,
-    #   Uttarajjhayaṇa) whose availability holds only the upstream template
-    #   comment "<!-- add whatever license you like: -->" — no grant, no
-    #   ingest (the parser's license gate refuses them too);
+    # ADMITTED under the README (2026-12-13, the kannada-texts fallback):
+    # the 9 Śvētāmbara Āgama files (Āyāraṅga, Sūyagaḍa, Ṭhāṇa,
+    # Nāyādhammakahāō, Nisīha, Bṛhatkalpa, Piṇḍanijjutti, Dasavēyāliya,
+    # Uttarajjhayaṇa) whose availability holds only the upstream template
+    # comment "<!-- add whatever license you like: -->". The repository
+    # README states "All of the TEI files include a license. In most, if
+    # not all, cases, the text is distributed under a Creative Commons
+    # Attribution-ShareAlike 4.0 License." — a licence stated in the
+    # repository, taken at face value for the files that state none
+    # (README_GRANT, recorded verbatim as license_statement). Dry parse of
+    # the live tree 2026-12-13: the nine load 9,267 passages (pka-Latn ×8
+    # files, the Piṇḍanijjutti pra-Latn) → 31 documents / 36,391 passages.
+    #
+    # EXCLUDED at discovery, censused with a note (discovery_skips):
     # - Pravarasēna/Sētu.xml — the Sētubandha is the SARIT edition (its
     #   authority is SARIT, CC BY-SA 3.0), ALREADY HELD as
     #   urn:nabu:sarit:pravarasena-setubandha: a declared overlap, not a
@@ -39,7 +47,8 @@ module Nabu
     #
     # == Language
     #
-    # Census of the 22 loading files: document language pra-Latn ×18
+    # Census of the 22 grant-bearing files (2026-10-11; the nine Āgamas
+    # admitted since add pka-Latn ×8 and pra-Latn ×1): document language pra-Latn ×18
     # (Prakrit, the collective code), pka-Latn ×2 (Ardhamāgadhī — the two
     # Āgamas' own tag), san-Latn ×2 (Vararuci's Prākṛtaprakāśa, with and
     # without Bhāmaha — Sanskrit sūtras on Prakrit); passages pra-Latn
@@ -61,12 +70,20 @@ module Nabu
       REPO_URL = "https://github.com/aso2101/prakrit_texts"
       NAME = "Prakrit Digital Texts Project — Prakrit literature in TEI (A. Ollett)"
       LICENSE = "CC BY-SA 4.0 per file (\"Prakrit Digital Texts Project. Distributed under a Creative Commons " \
-                "Attribution-ShareAlike 4.0 license.\"), census 2026-10-11 — only the 23 files carrying it are " \
-                "ingested; class attribution"
+                "Attribution-ShareAlike 4.0 license.\"), census 2026-10-11; the files stating no licence take " \
+                "the README's statement (\"In most, if not all, cases, the text is distributed under a Creative " \
+                "Commons Attribution-ShareAlike 4.0 License.\"), 2026-12-13; class attribution"
       CREDIT = "Prakrit Digital Texts Project — Andrew Ollett; funded by NEH HG-5004113 (SARIT) and the " \
                "Milton Fund, Harvard University; github.com/aso2101/prakrit_texts"
       DEFAULT_LANGUAGE = "pra-Latn"
       ALLOWED_LANGUAGES = %w[pra-Latn pka-Latn san-Latn].freeze
+
+      README_GRANT = {
+        label: "CC BY-SA 4.0", url: "https://creativecommons.org/licenses/by-sa/4.0/",
+        statement: "Repository README: \"All of the TEI files include a license. In most, if not all, cases, " \
+                   "the text is distributed under a Creative Commons Attribution-ShareAlike 4.0 License.\" " \
+                   "(the file specifies no licence of its own)"
+      }.freeze
 
       EXCLUDED = {
         "tei/Pravarasēna/Sētu.xml" =>

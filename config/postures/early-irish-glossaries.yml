@@ -1,0 +1,17 @@
+sources:
+  early-irish-glossaries:
+    # kind: machine-postured — kind_map.yml source_kind lexical/glossary.
+    lect: {posture: identity, note: "sga on every version: upstream's langUsage declares 'Irish
+        (mostly Old and Middle)' and sga is the registry's parent of mga, the coarsest node
+        covering both; an entry whose every word is marked Latin is lat. Declared coarse —
+        upstream does not separate Old from Middle Irish per entry, and the late manuscripts'
+        spellings ride verbatim"}
+    dating: {posture: dated, note: "composition class, upstream's own statement ('compiled from
+        the seventh or eighth century onwards') → not_before 600, open-ended, on every version
+        (:structured lane). The TEI carries no manuscript dates, so the witnesses' copying
+        dates are not minted"}
+    places: {posture: unplaced, note: "the msIdentifier names only the holding library (Dublin
+        Trinity College / RIA / UCD, Oxford Bodleian, London BL — present locations, metadata
+        'repository'); no origin place is stated anywhere in the archive"}
+    script: {posture: implied, note: "Latin script throughout (metadata script Latn); the Greek
+        and Hebrew words are written in Latin letters (upstream's langUsage)"}

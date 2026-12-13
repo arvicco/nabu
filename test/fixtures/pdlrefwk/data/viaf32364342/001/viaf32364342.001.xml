@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-model href="http://www.stoa.org/epidoc/schema/latest/tei-epidoc.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+	<teiHeader>
+		<fileDesc>
+			<titleStmt>
+				<title>XML version of Zoega's Old Icelandic dictionary</title>
+				<respStmt>
+					<resp> Prepared under the supervision of: </resp>
+					<name>created by</name>
+					<name>Kryztof Urban</name>
+				</respStmt>
+			</titleStmt>
+			<publicationStmt>
+				<distributor>CHLT (Cultural Heritage Language Technologies)</distributor>
+			</publicationStmt>
+			<sourceDesc>
+				<bibl>Zoega's Old Icelandic dictionary</bibl>
+			</sourceDesc>
+		</fileDesc>
+		<encodingDesc>
+			<refsDecl>
+				<refState unit="alphabeticLetter"/>
+				<refState unit="entry" n="chunk"/>
+			</refsDecl>
+		</encodingDesc>
+		<profileDesc>
+			<langUsage>
+				<language ident="en">English</language>
+				<language ident="non">Old Norse</language>
+			</langUsage>
+		</profileDesc>
+
+
+	</teiHeader>
+	<text xml:lang="non">
+		<body>
+			<div type="edition">
+				<div type="textpart" subtype="alphabeticLetter" n="a">
+					<head>A</head>
+					<entry key="a">
+						<form>
+							<orth xml:lang="non">a</orth>
+						</form>
+						<sense n="1">

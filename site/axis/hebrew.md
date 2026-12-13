@@ -13,10 +13,12 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these nineteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-five answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 12 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
 |---|---|---|---|---|
+| `bdb-aramaic` | dictionary | open | wired · manual | 863 entries |
+| `bdb-full` | dictionary | open | wired · manual | 11,015 entries |
 | `ben-yehuda` | texts | open | wired · manual | 6,043 docs / 171,359 passages |
 | `bhsa` | texts | nc | wired · manual | 39 docs / 23,213 passages |
 | `bridging` | crosswalk module | attribution | wired · manual | nothing held yet |
@@ -30,16 +32,20 @@ A source wears every desk it serves — these nineteen answer this desk. Holding
 | `hebrew-lexicon` | dictionary | attribution | wired · manual | 21,144 entries |
 | `hexapla` | texts | nc | wired · manual | 19 docs / 16,302 passages |
 | `iip` | inscriptions | nc | wired · manual | 5,499 docs / 17,823 passages |
+| `jastrow` | dictionary | open | wired · manual | 32,512 entries |
+| `klein` | dictionary | nc | wired · manual | 31,111 entries |
 | `oshb` | texts | open | wired · manual | 39 docs / 23,213 passages |
 | `pgp-geniza` | texts | nc | wired · manual | 9,848 docs / 303,860 passages |
 | `sdbh` | dictionary | attribution | wired · manual | 7,932 entries |
 | `sefaria` | texts | open | wired · manual | 2,033 docs / 1,111,873 passages |
+| `sefaria-lexicons` | feature module | nc | wired · manual | nothing held yet |
+| `sefer-hashorashim` | dictionary | open | wired · manual | 2,101 entries |
 | `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
 | `wiktionary-arc` | dictionary | attribution | wired · manual | 2,396 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 12 December 2026)</span>: `hbo` 36,817 · `grc` 6,313 · `arc` 6,093 · `eng` 5,919 · `jrb` 4,068 · `heb` 3,790 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 20 more (`nabu axis hebrew` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `heb` 67,413 · `hbo` 49,933 · `arc` 6,956 · `grc` 6,313 · `eng` 5,919 · `jrb` 4,068 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 20 more (`nabu axis hebrew` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 12 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `frm` 4 · `fro` 4 … and 22 more (`nabu axis hebrew` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `frm` 4 · `fro` 4 … and 22 more (`nabu axis hebrew` lists all).
 
 ## The desk's instruments
 

@@ -1,0 +1,18 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: mayhew-skeat
+adapter_test: test/adapters/mayhew_skeat_test.rb
+retrieved: 2026-12-13
+files:
+  - path: 10625-h.htm
+    url: https://gutenberg.pglaf.org/1/0/6/2/10625/10625-h/10625-h.htm
+    whole: false
+    trim: >-
+      byte-verbatim upstream line ranges 1-88, 603-1015, 1121-1255,
+      6188-6209, 15789-15817, 51358-51369, 62380-62393, 62857-62860 (head,
+      authorities, 34 articles, END marker) of 2,603,357 bytes; recipe in
+      README.md
+  - path: 10625-0.txt
+    url: https://gutenberg.pglaf.org/1/0/6/2/10625/10625-0.txt
+    whole: false
+    trim: upstream lines 1-4 — the rejected plain-text twin's specimen

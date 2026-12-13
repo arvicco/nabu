@@ -304,13 +304,10 @@ module Nabu
 
       # The fixture dir carries CTH folders at its root; a real sync
       # unpacks the corpus directory beside __MACOSX, so the root is the
-      # TLHbasis* entry that holds manuscripts. A re-pin renames that
-      # directory (…_Beta_03 → …_Beta_04): ZipFetch atticks the old files
-      # but leaves their empty folder skeleton behind, so an emptied
-      # TLHbasis* directory is passed over (it sorts first and would
-      # otherwise read as a corpus of nothing). Two directories that both
-      # hold manuscripts are an ambiguous tree — raised, never guessed.
-      # No CTH folders anywhere = pre-fetch.
+      # TLHbasis* entry. A re-pin renames that directory (…_Beta_03 →
+      # …_Beta_04): ZipFetch atticks the old files and removes the emptied
+      # skeleton, so one corpus directory remains. Two are an ambiguous
+      # tree — raised, never guessed. No CTH folders anywhere = pre-fetch.
       def corpus_root(workdir)
         return workdir unless Dir.glob(File.join(workdir, "CTH *")).empty?
 
@@ -318,19 +315,15 @@ module Nabu
                    .sort
                    .grep(CORPUS_DIR_PATTERN)
                    .map { |name| File.join(workdir, name) }
-                   .select { |path| File.directory?(path) && holds_manuscripts?(path) }
+                   .select { |path| File.directory?(path) }
         if roots.size > 1
           raise ParseError, "#{workdir}: #{roots.map { |path| File.basename(path) }.join(', ')} " \
-                            "all hold manuscripts — one corpus directory expected"
+                            "— one corpus directory expected"
         end
 
         roots.first
       rescue Errno::ENOENT
         nil
-      end
-
-      def holds_manuscripts?(path)
-        Dir.glob(File.join(path, "CTH *", "**", "*")).any? { |entry| File.file?(entry) }
       end
     end
   end

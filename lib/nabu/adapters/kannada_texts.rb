@@ -57,7 +57,7 @@ module Nabu
     # inscriptions (proofread in full by Ollett) → corrected-ocr. Each
     # carries the README's own words as ocr_note.
     #
-    # == Dating (declared coarse)
+    # == Dating and places
     #
     # The TEI headers carry only edition years. The repo README dates
     # eleven files' works ("941", "953", "ca. 990", "ca. 995", "ca. 1000",
@@ -65,10 +65,18 @@ module Nabu
     # class on the :structured lane (keyed by the work's siglum, a "ca."
     # year as a one-year envelope with the "ca." kept in raw). Gai's
     # inscriptions take their file title's "8th, 9th and 10th centuries
-    # A.D." as a 701–1000 envelope. DECLARED COARSE: each inscription's
-    # own printed date and find-place ("A.D. 709.", "At—Aihoḷe, Bijapur
-    # Dist.") ride its passage's `head` annotation verbatim, not yet a
-    # per-passage date or place claim. The other eight works carry no date
+    # A.D." as a 701–1000 envelope at document grain, and each inscription
+    # carries its own printed date and find-place as typed segs in its head
+    # (<seg type="date">A.D. 709.</seg> <seg type="place">At—Aihoḷe,
+    # Bijapur Dist. …</seg>): mined onto its passage as a structured
+    # "date" (inscription_date — Gai's own A.D. years, his Śaka and regnal
+    # conversions included; "About"/"c." a one-year envelope with the hedge
+    # in raw; "Not later than" the far bound only; "Middle of 8th cent."
+    # raw only) and a verbatim "place" ("At—" dropped, "AT—?" none). Census
+    # 2026-12-13 over the live file: 109 inscriptions, 108 dated within
+    # 675–996, 1 raw only; 54 placed. Passage grain: the document-grain
+    # timeline does not project them yet (the openmgh charter lane is the
+    # mold for one). The head still rides whole. The other eight works carry no date
     # anywhere in the asset: undated, never guessed. Seven files (Harihara
     # ×2, Honnamma, Kanakadāsa ×2, Rāghavāṅka, Ratnākaravarṇi) carry their
     # sourceDesc only inside an XML
@@ -129,7 +137,54 @@ module Nabu
                                    "proofread by Andrew Ollett — repository README"]
       }.freeze
 
+      # Gai's year after "A.D." — a bare year, an abbreviated range
+      # ("710-20", "893-94"), a parenthesized alternative ("897 (898)") —
+      # or the year before it ("About 750 A.D.").
+      AD_TAIL = /A\.D\.(?<tail>.*)\z/
+      AD_YEARS = /(?<first>\d{3,4})(?:\s*-\s*(?<last>\d{1,4}))?/
+      AD_BEFORE = /(?<year>\d{3,4})\s*A\.D\./
+      NOT_LATER = /\Anot later than/i
+      UNKNOWN_PLACE = /\A[?\s]*\z/
+      PLACE_LEAD = /\A\s*at\s*(?:—|--)\s*/i
+
+      # An inscription's printed date as {not_before, not_after, raw}: the
+      # A.D. years Gai prints (his own Śaka/regnal conversions), every
+      # stated year inside the envelope; "About"/"c." keep their one-year
+      # envelope with the hedge in raw (the README-date shape); "Not later
+      # than" bounds the far side only; a date naming no A.D. year ("Middle
+      # of 8th cent. A.D.") stays raw only.
+      def self.inscription_date(raw)
+        years = if (tail = AD_TAIL.match(raw)) && tail[:tail].match?(AD_YEARS)
+                  tail[:tail].scan(AD_YEARS).flat_map { |first, last| expand_years(first, last) }
+                elsif (before = AD_BEFORE.match(raw))
+                  [before[:year].to_i]
+                else
+                  []
+                end
+        return { "raw" => raw } if years.empty?
+
+        low = NOT_LATER.match?(raw) ? nil : years.min
+        { "not_before" => low, "not_after" => years.max, "raw" => raw }.compact
+      end
+
+      # "710-20" → [710, 720]: the second year's digits replace the first's tail.
+      def self.expand_years(first, last)
+        return [first.to_i] unless last
+
+        [first.to_i, (first[0, first.size - last.size] + last).to_i]
+      end
+
       private
+
+      # Gai's inscriptions: the head's typed date and place segs become the
+      # passage's structured date and find-place (class note).
+      def refine_passage(annotations, head_segs)
+        refined = annotations.dup
+        refined["date"] = self.class.inscription_date(head_segs["date"]) if head_segs["date"]
+        place = head_segs["place"].to_s.sub(PLACE_LEAD, "").delete_suffix(".").strip
+        refined["place"] = place unless place.match?(UNKNOWN_PLACE)
+        refined
+      end
 
       def refine_metadata(metadata)
         refined = metadata.dup

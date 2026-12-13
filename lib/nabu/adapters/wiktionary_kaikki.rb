@@ -74,7 +74,17 @@ module Nabu
 
         # The Wiktionary lang_codes this shelf reads from the split.
         def wiktextract_codes = [self::LANG_CODE]
+
+        # The form-of opt-in (default off: every held shelf mints its
+        # form-of records as entries, ids unchanged). A shelf that declares
+        # it true leaves the records whose senses are ALL form-of pointers
+        # unminted and counts them as skipped by rule (discovery_skips) —
+        # its inflected forms are answered by the lemma layer. A record
+        # mixing lemma and form-of senses is kept whole.
+        def skip_form_of_only? = false
       end
+
+      FORM_OF_NOTE = "form-of-only records skipped by rule: inflected forms are answered by the lemma layer"
 
       def discover(workdir, &block)
         return enum_for(:discover, workdir) unless block
@@ -89,12 +99,25 @@ module Nabu
         end
       end
 
+      # The form-of opt-in's census: one aggregated note naming the count
+      # (a pass over the placed file that parses only the lines naming
+      # form-of). Off: nothing skipped.
+      def discovery_skips(workdir)
+        return Nabu::Adapter::DiscoverySkips.new unless self.class.skip_form_of_only?
+
+        ref = discover(workdir).first or return Nabu::Adapter::DiscoverySkips.new
+        count = WiktionaryJsonlParser.count_form_of_only(ref.path)
+        Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: count, unrecognized: 0,
+                                          notes: count.zero? ? [] : ["#{count} #{FORM_OF_NOTE}"])
+      end
+
       def parse(document_ref)
         document = Nabu::DictionaryDocument.new(
           slug: self.class::DICTIONARY_SLUG, language: self.class::LANGUAGE,
           title: self.class::TITLE, canonical_path: document_ref.path
         )
-        WiktionaryJsonlParser.new(language: self.class::LANGUAGE, reflexes: true, etymons: true)
+        WiktionaryJsonlParser.new(language: self.class::LANGUAGE, reflexes: true, etymons: true,
+                                  skip_form_of: self.class.skip_form_of_only?)
                              .entries(document_ref.path).each { |entry| document << entry }
         document
       rescue Nabu::ValidationError => e

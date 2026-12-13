@@ -16,8 +16,9 @@ sillok:
   # gojong-sunjong/ subdir: 70 documents) reads "공공저작물 : 출처표시,
   # 상업적 이용금지, 변경금지 (제 4유형)" — KOGL Type 4, attribution +
   # no commercial use + no derivatives. The 2026-08-18 reading was
-  # "이용허락범위 제한 없음" for both (the adapter's manifest string still
-  # records that). The source class is left at attribution here; the
-  # Type 4 half is stricter than that class.
+  # "이용허락범위 제한 없음" for both (the manifest string now quotes the
+  # new wording). The source class stays attribution (the Type 1 half);
+  # the Type 4 half's 70 volumes carry license_override nc per document
+  # (the house NC-ND class), keyed on their reign codes wza/wzb/wzc.
   license_watch: https://www.data.go.kr/data/15053647/fileData.do
   sync_policy: manual

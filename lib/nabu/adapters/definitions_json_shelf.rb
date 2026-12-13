@@ -16,6 +16,10 @@ module Nabu
     #   LANGUAGE         - the stored language tag
     #   TITLE            - the DictionaryDocument display title
     #
+    # A subclass whose file is not the definitions-json shape overrides
+    # #entry_parser with its own parser (anything answering
+    # #entries(path) with DictionaryEntry values) — kalkar, fritzner.
+    #
     # Fetch is the house GitFetch (attic + mass-deletion breaker); nothing
     # is materialized beside upstream's tree.
     class DefinitionsJsonShelf < Nabu::Adapter
@@ -57,8 +61,7 @@ module Nabu
           slug: self.class::DICTIONARY_SLUG, language: self.class::LANGUAGE,
           title: self.class::TITLE, canonical_path: document_ref.path
         )
-        DefinitionsJsonParser.new(language: self.class::LANGUAGE)
-                             .entries(document_ref.path).each { |entry| document << entry }
+        entry_parser.entries(document_ref.path).each { |entry| document << entry }
         document
       rescue Nabu::ValidationError => e
         raise Nabu::ParseError, "#{manifest.id}: #{document_ref.id}: #{e.message}"
@@ -69,6 +72,11 @@ module Nabu
       end
 
       private
+
+      # The parser for the accepted file; overridden per shape.
+      def entry_parser
+        DefinitionsJsonParser.new(language: self.class::LANGUAGE)
+      end
 
       # Split out so fetch tests can point a singleton at a local git tmpdir
       # (the house pattern), keeping fetch off the network.

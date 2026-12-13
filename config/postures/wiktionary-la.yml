@@ -1,0 +1,10 @@
+sources:
+  wiktionary-la:
+    kind: {posture: unclassified, note: "a dictionary shelf of Wiktionary's Latin lemmas — the
+        form-of-only records (inflected forms) are skipped by rule, answered by the lemma layer"}
+    lect: {posture: identity, note: "lat, the registry anchor; the shelf's lemmas cover every period Wiktionary files under Latin (Old, Classical, Late, Medieval, New and Ecclesiastical Latin) under one code with no per-entry date field, so no stage is claimed — period labels, where Wiktionary gives them, ride the sense text"}
+    dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
+        attestation dates as fields; quotation years, where present, ride entry bodies"}
+    places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name
+        entries ride as entries"}
+    script: {posture: implied, note: "Latin alphabet headwords as Wiktionary titles them (macrons only in the forms, not the page titles), the language's written norm"}

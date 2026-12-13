@@ -24,6 +24,8 @@ liturgy-chant:
   - ponomar
 latin-romance:
   - digiliblt
+  - biblia-medieval
+  - cometa
   - josephus-latin
   - openmgh
   - formulae-open
@@ -53,8 +55,9 @@ papyri: [papyri-ddbdp]
 latin-inscriptions: [edh, edcs, edb, irt, usep, ashli]
 greek-inscriptions: [aio, ircyr]
 armenian-inscriptions: [armepic, calfa-inscriptions]
+classical-armenian: [arak29-bible, matenagirk]
 inscriptions-of-italy: [edr]
-celtic: [corph, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, manx-texts]
+celtic: [corph, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries]
 coptic: [coptic-scriptorium, kyprianos, paths-colophons]
 sanskrit: [gretil, vedaweb, ambuda]
 indic-expansion: [sarit, suttacentral, dcs, dacon, gretil-legacy, osbct, tipitaka-lk, dsbc]

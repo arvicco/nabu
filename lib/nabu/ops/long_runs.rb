@@ -294,7 +294,7 @@ module Nabu
       def self.load_main(slug, card_id, approval_id = nil)
         child_main("load", slug, card_id, approval_id) do |config, card, guard|
           entry = Nabu::SourceRegistry.load(config.sources_path)[slug] or raise Refused, "unknown source: #{slug}"
-          LoadRun.new(slug: slug, deferred: entry.index_deferred?, card: card, guard: guard)
+          LoadRun.new(slug: slug, deferred: entry.index_deferred?, card: card, guard: guard, whole_index: true)
         end
       end
 
@@ -516,8 +516,15 @@ module Nabu
         # The index watcher's hygiene line for a slice it left pending.
         PENDING_LINE = /index watcher: hygiene: .*left pending/
 
-        def initialize(slug:, deferred:, card:, **rest)
-          super(kind: "load", scope: slug, steps: LoadRun.steps_for(slug, deferred), card: card, **rest)
+        # whole_index: an explicitly started load (the owner's own start,
+        # or a start under the owner's written approval) IS the priced
+        # acceptance of whatever index pass the load needs, so its sync
+        # step may take the whole-index shadow off a terminal. The loads a
+        # crawl starts for itself were never priced for that: they leave
+        # the flag off and a shadow is held with its price line.
+        def initialize(slug:, deferred:, card:, whole_index: false, **rest)
+          steps = LoadRun.steps_for(slug, deferred, whole_index: whole_index)
+          super(kind: "load", scope: slug, steps: steps, card: card, **rest)
         end
 
         # [label, argv] per step. --accept-long: the start of a long run
@@ -525,8 +532,10 @@ module Nabu
         # the inline-budget gate asks for; every other preflight refusal (a
         # deadline that cannot cover a forecast shadow) still stands and
         # ends the run with its own line.
-        def self.steps_for(slug, deferred)
-          sync = ["sync --parse-only", [BIN, "sync", slug, "--parse-only", "--accept-long"]]
+        def self.steps_for(slug, deferred, whole_index: false)
+          argv = [BIN, "sync", slug, "--parse-only", "--accept-long"]
+          argv << "--allow-whole-index" if whole_index
+          sync = ["sync --parse-only", argv]
           refresh = ["index refresh", [BIN, "index", "refresh", slug, "--accept-long"]]
           deferred ? [sync, refresh] : [sync]
         end

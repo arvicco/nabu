@@ -59,7 +59,7 @@ registry currently tags to it.
 
 The Greco-Roman literary lane: the Perseus canons and First1KGreek, Diorisis, LSJ and Lewis & Short, the grc/lat treebanks, and the Vulgate wearing its Latin-literature hat beside its scripture one.
 
-**Members** (42): `aio`, `analecta-hymnica`, `ashli`, `cgpg`, `cllg-freed`, `cllg-sc`, `comma`, `corpus-corporum`, `croala`, `damos`, `dbbe`, `digiliblt`, `diorisis`, `dprr`, `e-rara`, `first1k-greek`, `formulae-open`, `glaux`, `glt`, `hypotactic`, `ig-cyprus`, `ircyr`, `irt`, `josephus-latin`, `lasla`, `lexica`, `lila`, `mqdq`, `noscemus`, `openmgh`, `pedecerto`, `perseus-greek`, `perseus-latin`, `proiel`, `pta`, `sigla`, `suda-translations`, `ud`, `usep`, `vulgate`, `wellcome`, `wiktionary-grc`
+**Members** (49): `abbott-smith`, `aio`, `analecta-hymnica`, `ashli`, `bailly`, `cgpg`, `cllg-freed`, `cllg-sc`, `comma`, `corpus-corporum`, `croala`, `damos`, `dbbe`, `digiliblt`, `diorisis`, `dprr`, `ducange`, `e-rara`, `first1k-greek`, `formulae-open`, `georges`, `glaux`, `glt`, `hypotactic`, `ig-cyprus`, `ircyr`, `irt`, `josephus-latin`, `lasla`, `lexica`, `lila`, `matenagirk`, `mqdq`, `noscemus`, `openmgh`, `pdlrefwk`, `pedecerto`, `perseus-greek`, `perseus-latin`, `proiel`, `pta`, `sigla`, `suda-translations`, `ud`, `usep`, `vulgate`, `wellcome`, `wiktionary-grc`, `wiktionary-la`
 
 ### romance
 
@@ -67,7 +67,7 @@ The Greco-Roman literary lane: the Perseus canons and First1KGreek, Diorisis, LS
 
 The Latin-to-vernacular continuum: CroALa's medieval and neo-Latin opens the desk; late-antique prose, the MGH critical editions, and the Old French treebanks and texts join as their shelves land.
 
-**Members** (47): `analecta-hymnica`, `aranese`, `bdcamoes`, `bfm`, `bim-sahcoba`, `cantigas`, `cantus`, `comma`, `corpus-corporum`, `croala`, `ctilc`, `cv-sardinian`, `derom`, `digiliblt`, `disco`, `divinum-officium`, `e-rara`, `formulae-open`, `gregobase`, `hab-edoc`, `hrcak-marulana`, `josephus-latin`, `littre`, `llct1`, `lo-congres`, `mazarinades`, `meloniromance`, `memis`, `nb-no`, `noscemus`, `openmgh`, `osta`, `pleias-french-books`, `saenkoromance`, `salom`, `sdhk`, `socinian-letters`, `theatre-classique`, `typikon-bible`, `ud`, `wellcome`, `wiktionary-ca`, `wiktionary-frm`, `wiktionary-fro`, `wiktionary-oc`, `wiktionary-osp`, `wiktionary-pro`
+**Members** (50): `analecta-hymnica`, `aranese`, `bdcamoes`, `bfm`, `biblia-medieval`, `bim-sahcoba`, `cantigas`, `cantus`, `cometa`, `comma`, `corpus-corporum`, `croala`, `ctilc`, `cv-sardinian`, `derom`, `digiliblt`, `disco`, `divinum-officium`, `ducange`, `e-rara`, `formulae-open`, `gregobase`, `hab-edoc`, `hrcak-marulana`, `josephus-latin`, `littre`, `llct1`, `lo-congres`, `mazarinades`, `meloniromance`, `memis`, `nb-no`, `noscemus`, `openmgh`, `osta`, `pleias-french-books`, `saenkoromance`, `salom`, `sdhk`, `socinian-letters`, `theatre-classique`, `typikon-bible`, `ud`, `wellcome`, `wiktionary-ca`, `wiktionary-frm`, `wiktionary-fro`, `wiktionary-oc`, `wiktionary-osp`, `wiktionary-pro`
 
 ### epigraphy
 
@@ -91,7 +91,7 @@ Old Church Slavonic and its daughters: the OCS/Old Russian treebanks, the gospel
 
 All three branches, oldest layer to the print era. Gothic: the Wulfila Bible lemmatized, beside the proiel/ud treebanks. English: Old English verse and prose parsed (ASPR, YCOE, YCOEP, ISWOC) with Bosworth-Toller and Beowulf in Klaeber's edition (perseus-anglit); Middle English (CME, PCMEP, the MED headword list); early modern English at scale (EEBO-TCP, ECCO-TCP, Evans-TCP, PCEEC2's letters, EMMO's manuscripts, LEME's lexicons, the Stationers' Register, the Statutes of the Realm, British Library and Wellcome books). Continental West Germanic: Old High German and Old Saxon (ReA, the Heliand in HeliPaD), Middle High German (ReM), Early New High German (ReF, IPCHG), Middle Low German and Low Rhenish (ReN), the German print era (DTA, the Wolfenbüttel editions, the Deutsche Inschriften), Old Dutch, Early Middle Dutch and Old Frisian (the INT corpora), Dutch literature and newspapers (DBNL, Delpher), historical Yiddish (PPCHY). North Germanic: Old Icelandic sagas and manuscripts (IcePaHC, the Saga Corpus, Menota, the OICEN transcriptions) with Cleasby-Vigfusson and Zoëga, Faroese (FarPaHC), Old Norwegian and the Poetic Edda (Menotec), Old and early modern Swedish (Fornsvenska, Söderwall and Schlyter, Språkbanken's early modern Swedish corpora, the SDHK charters), Danish and Norwegian literature (ADL, Kierkegaard, Ibsen, MeMo, the Norwegian National Library), and the runic inscriptions (Rundata, RuneS, dual-tagged epigraphy). The Wiktionary historical-language shelves (Gothic, Old Norse, Old Swedish, Old Frisian, Middle Dutch, Middle English, Middle High German, Scots) round it out.
 
-**Members** (70): `adl`, `aspr`, `blbooks`, `bokselskap`, `bosworth-toller`, `cleasby-vigfusson`, `cme`, `corpus-gysseling`, `corpus-oudfries`, `corpus-oudnederlands`, `dbnl`, `delpher-newspapers`, `dio-epidoc`, `dta`, `ecco-tcp`, `eebo-tcp`, `emmo`, `evans-tcp`, `farpahc`, `fornsvenska`, `fsv-lexica`, `grand-tour`, `hab-edoc`, `helipad`, `ibsen-skrifter`, `icepahc`, `ipchg`, `iswoc`, `leme`, `med-headwords`, `memo`, `menota`, `menotec`, `nb-no`, `nysvenska`, `oic-htr`, `pceec2`, `pcmep`, `perseus-anglit`, `ppchy`, `proiel`, `rea`, `ref`, `rem`, `ren`, `rundata`, `runesdb`, `saga-corpus`, `sdhk`, `sks`, `stationers-register`, `statutes-realm`, `ud`, `wellcome`, `wiktionary-ang`, `wiktionary-dum`, `wiktionary-enm`, `wiktionary-gmh`, `wiktionary-gmq-osw`, `wiktionary-goh`, `wiktionary-got`, `wiktionary-non`, `wiktionary-odt`, `wiktionary-ofs`, `wiktionary-osx`, `wiktionary-sco`, `wulfila`, `ycoe`, `ycoep`, `zoega`
+**Members** (75): `adl`, `aspr`, `blbooks`, `bokselskap`, `bosworth-toller`, `clark-hall`, `cleasby-vigfusson`, `cme`, `corpus-gysseling`, `corpus-oudfries`, `corpus-oudnederlands`, `dbnl`, `delpher-newspapers`, `dio-epidoc`, `dta`, `ecco-tcp`, `eebo-tcp`, `emmo`, `evans-tcp`, `farpahc`, `fornsvenska`, `fritzner`, `fsv-lexica`, `grand-tour`, `hab-edoc`, `helipad`, `ibsen-skrifter`, `icepahc`, `ipchg`, `iswoc`, `kalkar`, `leme`, `luebben-walther`, `mayhew-skeat`, `med-headwords`, `memo`, `menota`, `menotec`, `nb-no`, `nysvenska`, `oic-htr`, `pceec2`, `pcmep`, `perseus-anglit`, `ppchy`, `proiel`, `rea`, `ref`, `rem`, `ren`, `rundata`, `runesdb`, `saga-corpus`, `sdhk`, `sks`, `stationers-register`, `statutes-realm`, `ud`, `wellcome`, `wiktionary-ang`, `wiktionary-dum`, `wiktionary-enm`, `wiktionary-gmh`, `wiktionary-gmq-osw`, `wiktionary-goh`, `wiktionary-got`, `wiktionary-non`, `wiktionary-odt`, `wiktionary-ofs`, `wiktionary-osx`, `wiktionary-sco`, `wulfila`, `ycoe`, `ycoep`, `zoega`
 
 ### celtic
 
@@ -99,7 +99,7 @@ All three branches, oldest layer to the print era. Gothic: the Wulfila Bible lem
 
 Continental Celtic epigraphy (RIIG, Lexicon Leponticum and its word shelf), ogham Primitive Irish, CorPH's Early Irish, the St Gall Priscian glosses in Latin and Old Irish, the UD Old Irish treebanks, the kaikki attested-Celtic extracts riding wiktionary-recon, and the GPC open subset as the Welsh dictionary shelf.
 
-**Members** (18): `br-wikisource`, `corph`, `cy-wikisource`, `gpc`, `lexlep`, `lexlep-words`, `manx-texts`, `ogham`, `riig`, `stgall-priscian`, `ud`, `wiktionary-br`, `wiktionary-cel-bry-pro`, `wiktionary-cel-pro`, `wiktionary-gd`, `wiktionary-gv`, `wiktionary-kw`, `wiktionary-recon`
+**Members** (20): `br-wikisource`, `corph`, `cy-wikisource`, `early-irish-glossaries`, `gpc`, `lexlep`, `lexlep-words`, `manx-texts`, `ogham`, `riig`, `stgall-priscian`, `ud`, `wiktionary-br`, `wiktionary-cel-bry-pro`, `wiktionary-cel-pro`, `wiktionary-gd`, `wiktionary-gv`, `wiktionary-kw`, `wiktionary-recon`, `wurzburg-glosses`
 
 ### italic
 
@@ -107,7 +107,7 @@ Continental Celtic epigraphy (RIIG, Lexicon Leponticum and its word shelf), ogha
 
 The Sabellic, Etruscan, Venetic and Raetic epigraphic shelves (CEIPoM, ItAnt, the Etruscan editions, TIR), Lepontic at the Celtic border, I.Sicily's island mix, and the Sabellic-to-Latin loan lane.
 
-**Members** (13): `burman-concordance`, `ceipom`, `etruscan-loans`, `isicily`, `itant`, `larth-etp`, `lexicon-itant`, `lexlep`, `lexlep-words`, `open-etruscan`, `sabellic-loans`, `tir`, `wiktionary-recon`
+**Members** (14): `burman-concordance`, `ceipom`, `etruscan-loans`, `isicily`, `itant`, `larth-etp`, `lexicon-itant`, `lexlep`, `lexlep-words`, `open-etruscan`, `sabellic-loans`, `tir`, `ud`, `wiktionary-recon`
 
 ### etym
 
@@ -123,7 +123,7 @@ The reconstruction shelves: the kaikki proto-extracts, IE-CoR cognacy, LIV, the 
 
 The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Greek NT, Vulgate and WEB, Peshitta and the Syriac corpus, Coptic Scriptorium, the Targums, and the OSHB-BHSA bridging module. The hebrew and syriac language desks coexist with this hat by design.
 
-**Members** (33): `arak29-bible`, `betamasaheft-works`, `bhsa`, `bridging`, `cntr`, `coptic-scriptorium`, `dss`, `dtucph-sp`, `ebible-pacific`, `elizabeth-bible`, `eng-web`, `etcbc-syriac`, `etcbc-syrnt`, `etcbc-targum`, `extrabiblical`, `hebrew-lexicon`, `hexapla`, `macula-greek`, `ntvmr`, `opengnt`, `oshb`, `peshitta`, `sblgnt`, `sdbh`, `sefaria`, `stepbible-tagnt`, `syriac-corpus`, `syriac-htr-gt`, `theot`, `typikon-bible`, `ud`, `vulgate`, `wulfila`
+**Members** (38): `abbott-smith`, `arak29-bible`, `bdb-aramaic`, `bdb-full`, `betamasaheft-works`, `bhsa`, `biblia-medieval`, `bridging`, `cntr`, `coptic-scriptorium`, `dss`, `dtucph-sp`, `ebible-pacific`, `elizabeth-bible`, `eng-web`, `etcbc-syriac`, `etcbc-syrnt`, `etcbc-targum`, `extrabiblical`, `hebrew-lexicon`, `hexapla`, `macula-greek`, `ntvmr`, `opengnt`, `oshb`, `peshitta`, `sblgnt`, `sdbh`, `sefaria`, `sefer-hashorashim`, `stepbible-tagnt`, `syriac-corpus`, `syriac-htr-gt`, `theot`, `typikon-bible`, `ud`, `vulgate`, `wulfila`
 
 ### hebrew
 
@@ -131,7 +131,7 @@ The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Gre
 
 The Hebrew-and-Aramaic language desk beside the cross-language biblical hat: OSHB, BHSA, DSS, SDBH and the lexicon shelf, the Sefaria Targums, the bridging crosswalk, and IIP's inscriptions of Israel/Palestine.
 
-**Members** (19): `ben-yehuda`, `bhsa`, `bridging`, `dicta-bavli`, `dicta-library`, `dss`, `dtucph-sp`, `elephantine`, `etcbc-targum`, `extrabiblical`, `hebrew-lexicon`, `hexapla`, `iip`, `oshb`, `pgp-geniza`, `sdbh`, `sefaria`, `ud`, `wiktionary-arc`
+**Members** (25): `bdb-aramaic`, `bdb-full`, `ben-yehuda`, `bhsa`, `bridging`, `dicta-bavli`, `dicta-library`, `dss`, `dtucph-sp`, `elephantine`, `etcbc-targum`, `extrabiblical`, `hebrew-lexicon`, `hexapla`, `iip`, `jastrow`, `klein`, `oshb`, `pgp-geniza`, `sdbh`, `sefaria`, `sefaria-lexicons`, `sefer-hashorashim`, `ud`, `wiktionary-arc`
 
 ### syriac
 
@@ -155,7 +155,7 @@ The Ethiopic (Gǝʿǝz) desk in the Oriental-Christian neighborhood: the Beta ma
 
 The OpenITI lane: premodern Arabic and Persian literature at corpus scale — Quran and hadith, history and biography, law and falsafa, the dīwāns and adab — with the Persian shelf (Ḥāfiẓ, Ibn Sīnā) riding the same Arabic-script fold that makes ara/fas cross-searchable — and DiCCAS, disaster accounts excerpted from ten classical sources with catastrophe terminology tagged — and the KITAB text-reuse instrument: upstream-computed reuse edges joining the held OpenITI books pairwise on the intertext desk.
 
-**Members** (16): `althurayya`, `corpus-coranicum`, `corpus-coranicum-manuscripts`, `corpus-coranicum-variants`, `diccas`, `kitab`, `kitab-reuse`, `lane-lexicon`, `makhzan`, `ociana`, `openiti`, `ottoman-ocr`, `pgp-geniza`, `quranic-corpus`, `tanzil`, `wiktionary-ar`
+**Members** (17): `althurayya`, `corpus-coranicum`, `corpus-coranicum-manuscripts`, `corpus-coranicum-variants`, `diccas`, `hawramani-lexicon`, `kitab`, `kitab-reuse`, `lane-lexicon`, `makhzan`, `ociana`, `openiti`, `ottoman-ocr`, `pgp-geniza`, `quranic-corpus`, `tanzil`, `wiktionary-ar`
 
 ### hittite
 
@@ -187,7 +187,7 @@ The Egyptian-Coptic continuum: the TLA corpora and word list (tla-hf, aes, aed),
 
 The Iranian-language lane, Zoroastrian canon at its heart: the TITUS Avesta (Old Iranian liturgy — grant-gated private research, not a public holding) and the Old Persian of the Achaemenid royal inscriptions, which ride the ORACC and CDLI cuneiform shelves whole — their trilinguals' Old Persian column the desk's shared lane with the tablet world — classical Persian literature (Hafez's Divan with its aligned English, perseus-farsilit) — and the Middle Iranian east: Skjærvø's British Library Khotanese editions, the Invisible East catalog's Khotanese/Sogdian/Bactrian/Judeo-Persian documents, and the trilingual ŠKZ inscription with its Parthian and Middle Persian columns.
 
-**Members** (10): `cdli`, `ganjoor`, `iedc`, `oracc`, `perseus-farsilit`, `shkz`, `skjaervo-khotanese`, `wiktionary-fa`, `wiktionary-ira-pro`, `wiktionary-peo`
+**Members** (11): `bartholomae`, `cdli`, `ganjoor`, `iedc`, `oracc`, `perseus-farsilit`, `shkz`, `skjaervo-khotanese`, `wiktionary-fa`, `wiktionary-ira-pro`, `wiktionary-peo`
 
 ### indic
 
@@ -259,7 +259,7 @@ The Turkic historical lane, opening on ATMO's Jarring-collection Turki manuscrip
 
 The Mongolic-Tungusic lane, opening on Street's romanized Secret History via Monumenta Altaica (use granted by the site's maintainer, 2026-09-27) — the kaikki Manchu extract, the zh.wikisource hanzi transmission text and the Manchu corpus asks joining as they land.
 
-**Members** (7): `altaica-shm`, `mnc-wikisource`, `mongolic-pd`, `ptg`, `robbeetstriangulation`, `shiratori-shm`, `wiktionary-recon`
+**Members** (8): `altaica-shm`, `manroto`, `mnc-wikisource`, `mongolic-pd`, `ptg`, `robbeetstriangulation`, `shiratori-shm`, `wiktionary-recon`
 
 ### americas
 

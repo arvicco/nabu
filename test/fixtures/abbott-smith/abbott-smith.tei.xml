@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="./releases/abbott-smith.xsl"?>
+<TEI xmlns="http://www.crosswire.org/2013/TEIOSIS/namespace"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.crosswire.org/2013/TEIOSIS/namespace
+        http://www.crosswire.org/OSIS/teiP5osis.2.5.0.xsd">
+
+ <teiHeader>
+ <fileDesc>
+  <titleStmt>
+   <title>A MANUAL GREEK LEXICON OF THE NEW TESTAMENT</title>
+   <author>G. ABBOTT-SMITH</author>
+  </titleStmt>
+  <editionStmt>
+   <edition>1st</edition>
+  </editionStmt>
+  <publicationStmt>
+   <date>1922</date>
+  </publicationStmt>
+  <sourceDesc>
+   <p>http://archive.org/details/manualgreeklexic00abborich</p>
+  </sourceDesc>
+ </fileDesc>
+ <encodingDesc>
+   <p>Contributors to this project include:</p>
+   <p>Daniel C. Owens</p>
+   <p>Dardo Sordi</p>
+   <p>Chuck Bearden</p>
+   <p>Jonathan Robie</p>
+   <p>Patrick Durusau</p>
+   <p>Stephen Hughes (aka Στέφανος)</p>
+   <p>David Statezni</p>
+   <p>Bram vandenHeuvel</p>
+   <p>Drew Curley</p>
+   <p>Chapel Presson</p>
+   <p>Todd L. Price</p>
+   </encodingDesc>
+</teiHeader>
+
+ <text>
+ <pb n="1" />
+
+ <body>
+ <head type="heading1">MANUAL GREEK LEXICON OF THE NEW TESTAMENT</head>
+
+ <div type="letter" n="Α">
+  <head type="heading2">Α</head>
+
+<entry n="α|G1">
+  <form><orth>Α, α, ἄλφα</orth> (q.v.), <foreign xml:lang="grc">τό</foreign>, indecl., </form>
+  <sense><gloss>alpha</gloss>, the first letter of the Greek alphabet. As a numeral, <foreign xml:lang="grc">αʹ</foreign> = 1, <foreign xml:lang="grc">α͵</foreign> = 1000. As a prefix, it appears to have at least two and perhaps three distinct senses:
+    <sense n="1."><foreign xml:lang="grc">ἀ-</foreign> (before a vowel, <foreign xml:lang="grc">ἀν-</foreign>) <gloss>negative</gloss>, as in <foreign xml:lang="grc">ἄ-γνωστος</foreign>, <foreign xml:lang="grc">ἄ-δικος</foreign>.</sense>
+    <sense n="2."><foreign xml:lang="grc">ἀ-</foreign>, <foreign xml:lang="grc">ἁ-</foreign> <gloss>copulative</gloss>, indicating community and fellowship, as in <foreign xml:lang="grc">ἁ-πλοῦς</foreign>, <foreign xml:lang="grc">ἀ-κολουθέω</foreign>, <foreign xml:lang="grc">ἀ-δελφός</foreign>.</sense>
+    <sense n="3.">An <gloss>intensive</gloss> force (LS, s. <foreign xml:lang="grc">α</foreign>), as in <foreign xml:lang="grc">ἀ-τενίζω</foreign> is sometimes assumed (but v. Boisacq, s.v.).</sense>
+  </sense>
+</entry>
+
+<entry n="ἀγαπάω|G25">
+  <note type="occurrencesNT">143</note>
+  <form><orth>ἀγαπάω</orth>, <foreign xml:lang="grc">-ῶ</foreign>, </form>
+<etym>
+  <seg type="septuagint">[in LXX chiefly for <foreign xml:lang="heb" n="H157">אהב</foreign>;]</seg>
+</etym>
+  <sense><gloss>to love</gloss>, to feel and exhibit esteem and goodwill to a person, to prize and delight in a thing.    <sense n="1.">Of human affection, to men: <foreign xml:lang="grc">τ. πλησίον</foreign>, <ref osisRef="Matt.5.43">Mt 5:43</ref>; <foreign xml:lang="grc">τ. ἐχθρούς</foreign>, <ref osisRef="Matt.5.44">ib. 44</ref>; to Christ, <ref osisRef="John.8.42">Jo 8:42</ref>; to God, <ref osisRef="Matt.22.37">Mt 22:37</ref>; c. acc. rei, <ref osisRef="Luke.11.43">Lk 11:43</ref>, <ref osisRef="John.12.43">Jo 12:43</ref>, <ref osisRef="Eph.5.25">Eph 5:25</ref>, <ref osisRef="2Tim.4.8">II Tim 4:8<!-- sic abbrev --></ref>, <ref osisRef="2Tim.4.10">10</ref>, <ref osisRef="Heb.1.9">He 1:9</ref>, <ref osisRef="1Pet.2.17">I Pe 2:17</ref>, <ref osisRef="1Pet.3.10">3:10</ref>, <ref osisRef="2Pet.2.15">II Pe 2:15</ref>, <ref osisRef="1John.2.15">I Jo 2:15</ref>, <ref osisRef="Rev.12.11">Re 12:11</ref>.</sense>
+    <sense n="2.">Of divine love;
+      <sense n="(a)">God's love: to men, <ref osisRef="Rom.8.37">Ro 8:37</ref>; to Christ, <ref osisRef="John.3.35">Jo 3:35</ref>; </sense>
+      <sense n="(b)">Christ's love: to men, <ref osisRef="Mark.10.21">Mk 10:21</ref>; to God, <ref osisRef="John.14.31">Jo 14:31</ref>; c. cogn. acc., <ref osisRef="John.17.26">Jo 17:26</ref>, <ref osisRef="Eph.2.4">Eph 2:4</ref>.</sense>
+    </sense>
+  </sense>
+  <re><emph>SYN.</emph>: <ref><foreign xml:lang="grc">φιλέω</foreign></ref>. From its supposed etymology (Thayer, LS; but v. also Boisacq) <foreign xml:lang="grc">ἀ.</foreign> is commonly understood properly to denote love based on esteem (<foreign xml:lang="lat">diligo</foreign>), as distinct from that expressed by <ref><foreign xml:lang="grc">φιλέω</foreign></ref> (<foreign xml:lang="lat">amo</foreign>), spontaneous natural affection, emotional and unreasoning. If this distinction holds, <foreign xml:lang="grc">ἀ.</foreign> is fitly used in NT of Christian love to God and man, the spiritual affection which follows the direction of the will, and which, therefore, unlike that feeling which is instinctive and unreasoned, can be commanded as a duty. (Cf. <ref><foreign xml:lang="grc">ἀγάπη</foreign></ref>, and <emph>v</emph>. Tr., <emph>Syn</emph>. §xii; Cremer, 9, 592; and esp. MM, <emph>VGT</emph>, s.v.)</re>
+</entry>
+
+<entry n="ἀγάπη|G26">
+  <note type="occurrencesNT">116</note>
+  <form>† <orth>ἀγάπη</orth>, <foreign xml:lang="grc">-ης, ἡ</foreign> </form>
+<etym>
+  <seg type="septuagint">[in LXX for <foreign xml:lang="heb" n="H160">אַהֲבָה</foreign>, which is also rendered by <ref><foreign xml:lang="grc">ἀγάπησις</foreign></ref> and <ref><foreign xml:lang="grc">φιλία</foreign></ref>;]</seg>
+</etym>
+  <gramGrp/>
+  <sense><gloss>love</gloss>, <gloss>goodwill</gloss>, <gloss>esteem</gloss>. Outside of bibl. and eccl. books, there is no clear instance (with Deiss., <emph>LAE</emph>, 18:4, 70:2, cf. the same writer in <emph>Constr. Quar.</emph>, ii, 4; and with MM, <emph>VGT</emph>, s.v., cf. Dr. Moulton in <emph>Exp. Times</emph>, xxvi, 3, 139). In NT, like <ref><foreign xml:lang="grc">ἀγαπάω</foreign></ref>, <foreign xml:lang="grc">-ῶ</foreign>,
+    <sense n="1.">Of men's love:
+    <sense n="(a)">to one another, <ref osisRef="John.13.35">Jo 13:35</ref>; </sense>
+    <sense n="(b)">to God, <ref osisRef="1John.2.5">I Jo 2:5</ref>.</sense>
+    </sense>
+    <sense n="2.">Of divine love;
+      <sense n="(a)">God's love: to men, <ref osisRef="Rom.5.8">Ro 5:8</ref>; to Christ, <ref osisRef="John.17.26">Jo 17:26</ref>; </sense>
+      <sense n="(b)">Christ's love to men: <ref osisRef="Rom.8.35">Ro 8:35</ref>. </sense>
+    </sense>
+    <sense n="3.">In pl., <gloss>love feasts</gloss>: <ref osisRef="Jude.1.12">Ju 12</ref> (<emph>DB</emph>, iii, 157).</sense>
+  </sense>
+  <re><emph>SYN.</emph>: <ref><foreign xml:lang="grc">φιλία</foreign></ref>. <foreign xml:lang="grc">ἀ.</foreign>, signifying properly (v.s. <ref><foreign xml:lang="grc">ἀγαπάω</foreign></ref>) love which chooses its object, is taken over from LXX, where its connotation is more general, into NT, and there used exclusively to express that spiritual bond of love between God and man and between man and man, in Christ, which is characteristic of Christianity. It is thus<pb n="4" /> distinct from <ref><foreign xml:lang="grc">φιλία</foreign></ref>, <emph>friendship</emph> (<ref osisRef="Jas.4.4">Ja 4:4</ref> only), <ref><foreign xml:lang="grc">στοργή</foreign></ref>, <emph>natural affection</emph> (in NT only in compounds, v.s. <ref><foreign xml:lang="grc">ἄστοργος</foreign></ref>) and <ref><foreign xml:lang="grc">ἔρως</foreign></ref>, <emph>sexual love</emph>, which is not used in NT, its place being taken by <ref><foreign xml:lang="grc">ἐπιθυμία</foreign></ref>. (Cf. <ref><foreign xml:lang="grc">ἀγαπάω</foreign></ref>; and v. Abbott, <emph>Essays</emph>, 70f.; <emph>DB</emph>, vol. i., 555; Cremer, 13, 593; MM, <emph>VGT</emph>, s.v.).</re>
+</entry>
+
+</div>
+ <div type="letter" n="Γ">
+  <head type="heading2">Γ</head>
+
+<superEntry n="γαμίζω|γαμίσκω|G1061">
+  <entry n="γαμίζω">
+    <note type="occurrencesNT">5</note>
+    <form>*† <orth>γαμίζω</orth> </form>
+<etym>
+  <seg type="derivation">(&lt; <foreign xml:lang="grc">γάμος</foreign>), </seg>
+</etym>
+    <sense><gloss>to give in marriage</gloss>, a daughter: <ref osisRef="1Cor.7.38">I Co 7:38</ref>. Pass., <ref osisRef="Matt.22.30">Mt 22:30</ref>, <ref osisRef="Matt.24.38">24:38</ref>, <ref osisRef="Mark.12.25">Mk 12:25</ref>, <ref osisRef="Luke.17.27">Lk 17:27</ref>  <ref osisRef="Luke.20.35">20:35</ref> (WH, mg., <foreign xml:lang="grc">γαμίσκονται</foreign>; cf. <foreign xml:lang="grc">γαμίζω</foreign>).†</sense>
+</entry>
+  <entry n="γαμίσκω|G1061">
+    <note type="occurrencesNT">2</note>
+    <form>* <orth>γαμίσκω</orth>, = <foreign xml:lang="grc">γαμίζω</foreign>, q.v.: <ref osisRef="Luke.20.34">Lk 20:34</ref>,  <ref osisRef="Luke.20.35">35</ref> WH, mg. (Arist.).†</form>
+</entry>
+</superEntry>
+ </div>
+<div type="letter" n="Ε">
+  <head type="heading2">Ε</head>
+
+<entry n="ἐνκαίνια">
+  <note type="occurrencesNT">1</note>
+  <form>† <foreign xml:lang="grc">ἐνκαίνια</foreign> (Rec. <foreign xml:lang="grc">ἐγκ-</foreign>), <foreign xml:lang="grc">-ων, τά</foreign> (&lt; <foreign xml:lang="grc">ἐν, καινός</foreign>), </form>
+<etym>[in LXX for <foreign xml:lang="heb" n="H2598">חֲנֻכָּה</foreign>,
+<ref osisRef="2Esd.6.16-2Esd.6.17">II Es 6:16, 17</ref>, <ref osisRef="Neh.12.27">Ne 12:27</ref>, <ref osisRef="Dan.3.2">Da TH 3:2</ref> (and cf. <foreign xml:lang="grc">ἐγκαινισμός</foreign>, <ref osisRef="Num.7.10">Nu 7:10</ref>, al., <foreign xml:lang="grc">-ισις</foreign>, <ref osisRef="Num.7.88">Nu 7:88</ref>) *;] </etym>
+<sense><gloss>dedication</gloss> (anniversary of the cleansing of the Temple from the defilements of Antiochus Epiphanes) : <ref osisRef="John.10.22">Jo 10:22</ref>.†</sense>
+</entry>
+
+ </div>
+ </body>
+
+ <back>
+<div type="section">
+
+   <head type="heading1">APPENDIX A</head>
+
+   <head type="heading2">THE IRREGULAR VERBS OF THE GREEK NEW TESTAMENT</head>
+
+
+
+ <p>The student is referred to the grammars for the tenses of the regular verbs. The following list comprises those verbs which do not conform to the regular types, with their principal parts and other tenses which occur in the NT, including some which are of regular formation. The list is confined, as a rule (but cf. <foreign xml:lang="grc">ἀνοίγω</foreign>, <foreign xml:lang="grc">οἴγω</foreign>), to simple verbs, from which the form of the compound may usually be determined without difficulty. When a tense occurs only in a compound, the simple form is preceded by a hyphen. Compare a similar list, with helpful notes, which has appeared since this was sent to press, in Moulton's <emph>Grammar</emph>, Vol. II, pt. ii, pp. 225 ff.</p>
+
+
+
+ <p>(a. = active; m. = middle; p. = passive. Alternative forms are enclosed in brackets.)</p>
+
+
+
+<entry><form><form type="lemma"><foreign xml:lang="grc">ἀγγέλλω</foreign></form>, <form type="inflected"><tns>fut.</tns> <foreign xml:lang="grc">-ἀγγελῶ</foreign></form>, <form type="inflected"><tns>pf.</tns> <foreign xml:lang="grc">ἤγγελκα</foreign></form>, <form type="inflected"><gram type="voice">p.</gram> <foreign xml:lang="grc">-ἤγγελμαι</foreign></form>, <form type="inflected"><tns>1 aor.</tns> <foreign xml:lang="grc">ἤγγειλα</foreign></form>, <form type="inflected"><gram type="voice">m.</gram> <foreign xml:lang="grc">-άμην</foreign></form>, <form type="inflected"><tns>2 aor.</tns> <gram type="voice">p.</gram> {Bl., §19, 3) <foreign xml:lang="grc">ἠγγέλην</foreign></form>.</form></entry>
+
+<entry><form><form type="lemma"><foreign xml:lang="grc">-ἄγνυμι</foreign></form>, <form type="inflected"><tns>fut.</tns> <foreign xml:lang="grc">-ἐάξω</foreign></form>, <form type="inflected"><tns>1 aor.</tns> <foreign xml:lang="grc">-ἔαξα</foreign></form>, <form type="inflected"><tns>2 aor.</tns> <gram type="voice">p.</gram> <foreign xml:lang="grc">-ἐάγην</foreign></form>, with irreg. use of augment (Bl., § 15, 2) in <form type="inflected"><tns>fut.</tns> <foreign xml:lang="grc">κατεάξω</foreign></form> and <form type="inflected"><tns>2 aor.</tns> <mood>subjc.</mood> <gram type="voice">p.</gram> <foreign xml:lang="grc">κατεαγῶ</foreign></form>.</form></entry>
+
+ </div>
+ </back>
+ </text>
+</TEI>

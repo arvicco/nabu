@@ -1,0 +1,20 @@
+bailly:
+  adapter: Nabu::Adapters::Bailly
+  adopted: "2026-12-13"
+  axes: [classical]
+  wired: true    # first sync verified 2026-12-13. EXPECT 1 dictionary doc (Bailly2020-grc-fra) → 110,624 grc
+                 # entries (= the .ifo's wordcount), 0 errored, 3 skipped by
+                 # rule (the abbreviation key, two icons); dry parse
+                 # 2026-12-13 of the v1.2 release zip. Eyeball `nabu define
+                 # λόγος --lang grc` (gloss "parole"; "ου (ὁ) : A parole : I la
+                 # parole, en gén. …"), then flip.
+  # Bailly, Dictionnaire grec-français, the 2020 digital revision by
+  # Gérard Gréco, André Charbonnet, Mark De Wilde and Bernard Maréchal,
+  # as the latin-dict StarDict build (release v1.2, sha256-pinned zip,
+  # 12.3 MB). Licence (LICENCE.txt in the zip): "selon les termes de la
+  # licence Creative Commons : « Attribution-NonCommercial-NoDerivatives
+  # 4.0 International »" — CC BY-NC-ND 4.0, class nc; held for private
+  # research, never redistributed or altered. Ancient Greek headwords,
+  # French articles; language grc, the bare anchor (Homer to the
+  # Byzantines). Beside LSJ, deliberately unmerged. Family stardict.
+  sync_policy: manual

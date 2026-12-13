@@ -30,12 +30,15 @@ module Nabu
     # the 2026-12-12 sixteenth cut carried the Nordic and Norwegian waves,
     # the Mayan nodes, Manx and the birchbark pair — fao, nb, nn, myn, emy,
     # myn-chl, kek, gv, krl, orv/novg: 356 → 365 anchors, 190 → 196 stages,
-    # 48 → 49 varieties, 271 → 276 codemap).
+    # 48 → 49 varieties, 271 → 276 codemap; the same day's seventeenth cut
+    # carried the Wiktionary-dictionary wave — azc, azc-nah, nci, cel-bry,
+    # sk, their pro/old stages and the san/bhs register: 365 → 370 anchors,
+    # 196 → 200 stages, 49 → 50 varieties, 276 → 296 codemap).
     module RegistryCensus
-      ANCHORS = 365
-      STAGES = 196
-      VARIETIES = 49
-      CODEMAP_ROWS = 276
+      ANCHORS = 370
+      STAGES = 200
+      VARIETIES = 50
+      CODEMAP_ROWS = 296
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

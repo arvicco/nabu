@@ -1,0 +1,15 @@
+sources:
+  sefer-hashorashim:
+    # lect: identity hbo — the headwords are the roots of Biblical Hebrew,
+    # the book's own scope; the explanatory prose is Radak's medieval
+    # Hebrew, the dictionary's meta-language, not its object.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Sefer HaShorashim is a Biblical Hebrew root dictionary written
+        in Hebrew"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no dates; the
+        work's composition (Narbonne, early 13th century) and the Berlin 1847 print are
+        work- and edition-class facts the asset does not field; its verse references are minted
+        as citations onto the held oshb text"}
+    places: {posture: unplaced, note: "the asset carries no place field; names ride entry bodies"}
+    script: {posture: implied, note: "Hebrew square script throughout, pointed in the quotations —
+        the script the language implies"}

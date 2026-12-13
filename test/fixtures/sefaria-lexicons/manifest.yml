@@ -1,0 +1,31 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Two members of Sefaria's public MongoDB dump (a 2.7 GB tar.gz re-cut
+# daily): no raw GET returns a member by itself, so both entries are
+# refetchable: false. adapter_test is null: the entry trim's counts are
+# pinned.
+source: sefaria-lexicons
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: lexicon_entry.bson
+    refetchable: false
+    reason: >-
+      member ./dump/sefaria/lexicon_entry.bson of
+      https://storage.googleapis.com/sefaria-mongo-backup/dump_small.tar.gz (retrieved
+      2026-12-13) — a re-fetch returns the whole 2.7 GB dump, not the member
+    whole: false
+    trim: >-
+      24 of 130,495 BSON documents kept byte-verbatim in dump order — five BDB, three BDB
+      Aramaic, five Jastrow, four Klein and three Sefer HaShorashim entries, plus one
+      rejected-grain specimen each of BDB Augmented Strong, Krupnik, Halachic Terminology and
+      the Levita Animadversions (README.md names every document)
+  - path: lexicon.bson
+    refetchable: false
+    reason: >-
+      member ./dump/sefaria/lexicon.bson of
+      https://storage.googleapis.com/sefaria-mongo-backup/dump_small.tar.gz (retrieved
+      2026-12-13) — a re-fetch returns the whole 2.7 GB dump, not the member
+    whole: true
+    trim: none (the eleven lexicon records, the whole member verbatim)

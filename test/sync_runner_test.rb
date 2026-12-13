@@ -539,6 +539,119 @@ class SyncRunnerTest < Minitest::Test
     refute File.exist?(config.fulltext_path), "an inert sync creates no fulltext file to analyze"
   end
 
+  # The freshness window: a bulk load skips the pass when the last
+  # completed one is younger than ANALYZE_FRESH_SECONDS — stated, with its
+  # age — runs it when that pass is older or absent, and always runs it
+  # when forced.
+  def plant_analyze(ago:, kind: "sync", stage: "analyze")
+    Nabu::Store::StageTimings.record!(@ledger, kind: kind, scope: "elsewhere", stage: stage, seconds: 335.0,
+                                               at: Time.now - ago)
+  end
+
+  def bulk_breaker_sync(**)
+    BreakerAdapter.reset!(urns: (1..5).map { |i| "urn:cts:test:w#{i}" })
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    force_bulk!(runner)
+    runner.sync("breaker", **)
+  end
+
+  def test_a_fresh_planner_stats_pass_skips_the_next_one_with_its_age
+    plant_analyze(ago: 10 * 60, kind: "rebuild")
+    outcome = bulk_breaker_sync
+
+    assert_kind_of Nabu::SyncRunner::AnalyzeSkipped, outcome.analyzed
+    assert_in_delta 600, outcome.analyzed.age, 30
+    assert_equal "catalog + index", outcome.analyzed.scope
+    refute @db.table_exists?(:sqlite_stat1), "no ANALYZE ran"
+  end
+
+  def test_an_old_planner_stats_pass_runs_the_next_one
+    plant_analyze(ago: 2 * 60 * 60)
+    outcome = bulk_breaker_sync
+
+    assert_kind_of Nabu::Store::AnalyzeReport, outcome.analyzed
+    assert @db.table_exists?(:sqlite_stat1)
+  end
+
+  def test_a_forced_planner_stats_pass_never_skips
+    plant_analyze(ago: 60)
+    outcome = bulk_breaker_sync(reanalyze: true)
+
+    assert_kind_of Nabu::Store::AnalyzeReport, outcome.analyzed
+    assert @db.table_exists?(:sqlite_stat1)
+  end
+
+  # An index-inert sync's catalog-only pass vouches for the catalog
+  # alone: an index-bearing load still analyzes; an inert one skips.
+  def test_a_catalog_only_pass_does_not_vouch_for_the_index
+    plant_analyze(ago: 60, stage: Nabu::SyncRunner::ANALYZE_CATALOG_STAGE)
+
+    assert_kind_of Nabu::Store::AnalyzeReport, bulk_breaker_sync.analyzed
+    runner = make_runner(registry(entry(NotesShelf.slug, NotesShelf, wired: true, kind: "shelf")))
+    force_bulk!(runner)
+    assert_kind_of Nabu::SyncRunner::AnalyzeSkipped, runner.sync(NotesShelf.slug).analyzed
+  end
+
+  # --- the held whole-index shadow ------------------------------------------
+
+  # A ledger pricing the in-place rewrite far above the whole-index
+  # shadow flips the write path to the shadow (the classifier's forecast
+  # flip — the shadow trigger a one-passage fixture can reach).
+  def plant_shadow_flip
+    timings = Nabu::Store::StageTimings
+    timings.record!(@ledger, kind: "sync", scope: "elsewhere", stage: "fts_rewrite", seconds: 100.0, rows: 1)
+    timings.record!(@ledger, kind: "sync", scope: "corpus", stage: "fts_shadow", seconds: 3_600.0, rows: 1_000)
+  end
+
+  def shadow_bound_runner
+    LiveEnabled.reset!
+    runner = make_runner(registry(entry("live-enabled", LiveEnabled, wired: true)))
+    runner.sync("live-enabled") # the first sync builds the index
+    plant_shadow_flip
+    LiveEnabled.text = "β"
+    runner
+  end
+
+  def test_an_unattended_sync_holds_the_whole_index_shadow_and_leaves_the_slice_pending
+    runner = shadow_bound_runner
+    outcome = runner.sync("live-enabled")
+
+    held = outcome.indexed
+    assert_kind_of Nabu::SyncRunner::IndexHeld, held
+    assert_equal 1, outcome.load_report.updated, "the load is in"
+    assert_equal [1, 1, 1], [held.rows, held.written, held.deleted]
+    assert_match(/\Alive-enabled: index step HELD — the write path is the whole-index passages_fts shadow: ~1 rows /,
+                 held.line)
+    assert_match(/forecast ~3\.6s \(ledger: last run 60m00s over 1,000 rows; scaled for 1\)/, held.line)
+    assert held.line.end_with?("Run the index step with: bin/nabu index refresh live-enabled"), held.line
+    fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+    assert Nabu::Store::Indexer.slice_pending?(fulltext, "live-enabled"), "index doctor lists the held slice"
+    fulltext.disconnect
+
+    runner.index_entry("live-enabled") # the named command heals it
+    fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+    refute Nabu::Store::Indexer.slice_pending?(fulltext, "live-enabled")
+    assert_equal 1, fulltext[:passages_fts].where(Sequel.lit("passages_fts MATCH ?", "β")).count
+  ensure
+    fulltext&.disconnect
+    LiveEnabled.reset!
+  end
+
+  def test_an_allowed_sync_prices_the_whole_index_shadow_then_runs_it
+    runner = shadow_bound_runner
+    stages = []
+    reporter = Nabu::ProgressReporter.new(on_stage: ->(label, _eta) { stages << label })
+    outcome = runner.sync("live-enabled", allow_whole_index: true, progress: reporter)
+
+    assert_equal 1, outcome.indexed
+    price = stages.index { |label| label.start_with?("index slice: live-enabled — whole-index shadow ahead: ~1 rows") }
+    refute_nil price, stages.inspect
+    assert_operator(price, :<, stages.index { |label| label.include?("passages_fts shadow build") })
+    assert_equal 2, @ledger[Nabu::Store::StageTimings::TABLE].where(stage: "fts_shadow").count
+  ensure
+    LiveEnabled.reset!
+  end
+
   def load_report(added: 0, updated: 0, withdrawn: 0, skipped: 0, errored: 0)
     Nabu::Store::LoadReport.new(added: added, updated: updated, withdrawn: withdrawn,
                                 skipped: skipped, errored: errored)

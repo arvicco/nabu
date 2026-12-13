@@ -1,0 +1,872 @@
+<?xml version="1.0"?>     <!ENTITY drachm "[drachm]" > <!ENTITY drachm1 "[drachm1]" > <!ENTITY drachm5 "[drachm5]" > <!ENTITY drachm10 "[drachm10]" > <!ENTITY drachm50 "[drachm50]" > <!ENTITY drachm100 "[drachm100]" > <!ENTITY drachm500 "[drachm500]" > <!ENTITY drachm1000 "[drachm1000]" > <!ENTITY drachm5000 "[drachm5000]" > <!ENTITY CC "[CC]" > <!ENTITY CF "[CF]" > <!ENTITY CI "[CI]" > <!ENTITY Dmacr "[Dmacr]" > <!ENTITY Psi "[Psi]" > <!ENTITY breveict "[breveict]" > <!ENTITY drachm1000000 "[drachm1000000]" > <!ENTITY frac160 "[frac160]" > <!ENTITY lceil "[lceil]" > <!ENTITY lg "[lg]" > <!ENTITY macrict "[macrict]" > <!ENTITY macrictict "[macrictict]" > <!ENTITY macrpause "[macrpause]" > <!ENTITY multi "[multi]" > <!ENTITY music1 "[music1]" > <!ENTITY music2 "[music2]" > <!ENTITY music3 "[music3]" > <!ENTITY music4 "[music4]" > <!ENTITY music5 "[music5]" > <!ENTITY music6 "[music6]" > <!ENTITY music7 "[music7]" > <!ENTITY music8 "[music8]" > <!ENTITY music9 "[music9]" > <!ENTITY music10 "[music10]" > <!ENTITY music11 "[music11]" > <!ENTITY music12 "[music12]" > <!ENTITY music13 "[music13]" > <!ENTITY music14 "[music14]" > <!ENTITY music15 "[music15]" > <!ENTITY music16 "[music16]" > <!ENTITY music17 "[music17]" > <!ENTITY music18 "[music18]" > <!ENTITY music19 "[music19]" > <!ENTITY music20 "[music20]" > <!ENTITY music21 "[music21]" > <!ENTITY music22 "[music22]" > <!ENTITY music23 "[music23]" > <!ENTITY otimes "[otimes]" > <!ENTITY pause "[pause]" > <!ENTITY pentaseme "[pentaseme]" > <!ENTITY rceil "[rceil]" > <!ENTITY tetmseme "[tetmseme]" > <!ENTITY tetraseme "[tetraseme]" > <!ENTITY tetrasemeict "[tetrasemeict]" > <!ENTITY tetrasemepause "[tetrasemepause]" > <!ENTITY triseme "[triseme]" > <!ENTITY trisemepause "[trisemepause]" > <!ENTITY uprime "[uprime]" > 
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>A Dictionary of Greek and Roman Antiquities (1890)</title>
+                <editor role="editor">William Smith, LLD</editor>
+                <editor role="editor">William Wayte</editor>
+                <editor role="editor">G. E. Marindin</editor>
+                <sponsor>Perseus Project, Tufts University</sponsor>
+                <principal>Gregory Crane</principal>
+                <respStmt>
+                    <resp>Prepared under the supervision of</resp>
+                    <name>Lisa Cerrato</name>
+                    <name>David Mimno</name>
+                </respStmt>
+                <funder n="org:NEH">National Endowment For The Humanities (NEH)</funder>
+                <funder n="org:Tufts">Tufts University</funder>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>Trustees of Tufts University</publisher>
+                <pubPlace>Medford, MA</pubPlace>
+                <authority>Perseus Project</authority>
+                <date type="release">2004-07-20</date>
+            </publicationStmt> <sourceDesc>
+                <biblStruct>
+                    <monogr>
+                        <title>A Dictionary of Greek and Roman Antiquities</title>
+                        <editor role="editor">William Smith, LLD</editor>
+                        <editor role="editor">William Wayte</editor>
+                        <editor role="editor">G. E. Marindin</editor>
+                        <imprint>
+                            <pubPlace>Albemarle Street, London</pubPlace>
+                            <publisher>John Murray</publisher>
+                            <date>1890</date>
+                        </imprint>
+                    </monogr>
+                </biblStruct>
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc>
+            <refsDecl>
+                <refState unit="id"/>
+            </refsDecl>
+            <refsDecl>
+                <refState unit="alphabetic letter"/>
+                <refState n="chunk" unit="entry"/>
+            </refsDecl>
+            <refsDecl>
+                <refState unit="page"/>
+            </refsDecl>
+        </encodingDesc>
+        <profileDesc>
+            <langUsage>
+                <language ident="en">English </language>
+                <language ident="la">Latin </language>
+                <language ident="greek">Greek </language>
+                <language ident="fr">French </language>
+                <language ident="it">Italian </language>
+                <language ident="es">Spanish </language>
+                <language ident="he">Hebrew </language>
+            </langUsage>
+        </profileDesc>
+    </teiHeader>
+    <text>
+        <front>
+
+            <div type="preface">
+
+                <div>
+                    <head>PREFACE TO THE THIRD EDITION.</head>
+                    <p><hi rend="smallcaps">THE</hi> first Edition of the Dictionary of Greek and
+                        Roman Antiquities was published in 1842; the second, improved and enlarged,
+                        appeared in 1848, since which time the work has been reprinted from the
+                        stereotyped plates without alteration. The fact that forty-two years have
+                        elapsed since any change was made in the work shows of itself that a new
+                        Edition has become necessary. Moreover, these years have been a period of
+                        quite exceptional activity both in classical research and exploration; and
+                        in most, and indeed nearly all, the subjects treated in this work, recent
+                        treatises and recent discoveries have amplified or superseded much of the
+                        information which was available for the writers of the articles in the
+                        former Editions. These are especially subjects relating to constitutional
+                        history and law, religious offices and festivals, architecture and arts in
+                        general, coins, dress, and domestic life. The views held on many of these
+                        subjects have been greatly altered by newly discovered inscriptions, by
+                        additions to museums in this country and elsewhere, and by the labours of
+                        recent scholarship bestowed upon such collections.</p>
+                    <p>Epigraphy alone has revolutionised several departments of knowledge. The
+                        inscriptions known to Boeckh and Orelli forty years ago are almost
+                        insignificant in amount compared with the wealth of material which has
+                        accumulated under their successors. In many cases the discovery of single
+                        inscriptions has had results of unexpected importance. We may instance the
+                        new light thrown upon the laws of Crete by the inscription at Gortyn, and
+                        upon Roman municipal law by those at Malaca and Salpensa, in Spain. Nor has
+                        epigraphy been the only department of archaeological research. The
+                        excavations of ancient sites have not only thrown new light upon the
+                        temples, tombs, theatres, and domestic architecture of the Greeks and
+                        Romans, but have yielded many treasures of art, pottery, and ornaments,
+                        illustrating the domestic life of the ancients. It is only necessary to
+                        allude to the excavations of the pre-historic sites of Troy, Mycenae, and
+                        Tiryns, of Olympia, Halicarnassus, and Ephesus, of the Acropolis of <pb
+                            n="viii"/>Athens, and of many others which cannot be enumerated in the
+                        limits of a Preface.</p>
+                    <p>The literary activity of the period, in reference to classical subjects, has
+                        been scarcely less marked than the vigour of its archaeological
+                        explorations. The constitutional histories both of Greece and Rome have been
+                        rewritten. When the last edition was published, only a small part of the
+                        great work of Grote had appeared: this, since its completion, has now been
+                        supplemented by the researches of Ernst Curtius, Busolt, and others, while
+                        the works of Mommsen and his school have opened up new views of Roman
+                        constitutional law and provincial government. At the same time, the life of
+                        the Greeks and Romans, so long treated as the only <quote>ancients</quote>
+                        worth studying, has come to be regarded less and less as an isolated group
+                        of phenomena. The application of the comparative method to history
+                        (including the history of religions) and philology has furnished a key to
+                        much that before seemed arbitrary and inexplicable. The phrases
+                            <quote>Ancient Law</quote> and <quote>Primitive Culture</quote> have
+                        acquired a new meaning in the hands of eminent writers: much that had been
+                        thought characteristic of man only in the savage state has been shown to
+                        have coexisted with, and even to have survived, the flowering-time of
+                        Graeco-Roman, not to say of modern civilisation. Political changes, too,
+                        have not been without influence upon the modern representatives of the two
+                        great nations of antiquity. The Italians of the Kingdom are pursuing with
+                        renewed vigour and originality the studies which they had never suffered to
+                        fall into decay: the Greeks, in the happier circumstances of the last few
+                        years, have thrown themselves with zeal, if not always with discretion, into
+                        the records of their glorious past. It is not surprising, therefore, that
+                        the archaeological hand-books, to which the former editions of this work
+                        were so much indebted, have either been rewritten (as, for instance, the
+                            <title>Attische Process,</title> the <title>Antiquities</title> of K. F.
+                        Hermann and the Becker-Marquardt series), or altogether superseded by later
+                        works.</p>
+                    <p>Accordingly, it has been found necessary to rewrite a great part, and remodel
+                        the remainder, of the articles in the present Edition, which may therefore
+                        be regarded, to a great extent, as a new work. It contains eight hundred
+                        pages more than the old Edition. One-third of the articles has been entirely
+                        rewritten. The remaining two-thirds have been in all cases greatly altered:
+                        scarcely twenty have been reprinted as they originally stood. There are,
+                        besides, about two hundred additional articles which did not appear in the
+                        old Edition, many of considerable length and importance, by which it is
+                        hoped that all omissions have been supplied. The subjects are more
+                        extensively illustrated than formerly: there are upwards of four hundred and
+                        fifty new woodcuts in the present Edition.</p>
+                    <p>It would take up too much space to give a list of even the most important
+                        works which have been used in the preparation of the articles, <pb n="ix"
+                        />nor is it necessary, as they are in all cases quoted in their proper
+                        places. We may be allowed to mention, as illustrations of the difficulties
+                        under which works like the present are produced, and in explanation of the
+                        length of time during which it has been in progress, that the <title
+                            xml:lang="fr">Dictionnaire des Antiquit&eacute;s Grecques et
+                        Romaines</title> edited by Daremberg and Saglio, commenced in 1877, has as
+                        yet only reached the letter D; that the new series of Hermann's
+                            <title>Antiquities,</title> edited by Bl&uuml;mner and others, was
+                        announced for completion in 1884 and is still unfinished in 1890; and that
+                        the valuable work of Iwan M&uuml;ller is still incomplete. From all
+                        these, so far as they have been available, the greatest assistance has been
+                        derived, and is here thankfully acknowledged.</p>
+                    <p>To the Keepers of Classical Antiquities in the British Museum we must also
+                        express our obligations for much assistance and advice in the course of the
+                        work.</p>
+                    <p>It remains to say a few words respecting the references to ancient writers.
+                        These references are now brought as much as possible to a uniformity, though
+                        an absolute uniformity cannot be claimed for them. Following recent German
+                        (and English) works, we have quoted the Greek and Latin authors, wherever
+                        practicable, from the Editions published by Teubner. There is only one way,
+                        among, scholars, of quoting such authors as Plato, Strabo, Plutarch, and
+                        Athenaeus; yet even this amount of uniformity was not attained by our
+                        predecessors. In these, it is believed, absolute uniformity has now been
+                        introduced. In Thucydides and Herodotus, when the chapters are long, the
+                        sections also have been added, though not uniformly. Such authors as
+                        Polybius and Diodorus are now for the first time quoted from the Teubner
+                        editions, in which the fragments discovered by Mai and others are now
+                        incorporated; whereas in the former Edition there were many references to
+                        Mai and other collections not easily to be procured.</p>
+                    <p>In the Orators we follow all German and most recent English scholars in
+                        quoting by the &sect; &sect; of Bekker's Berlin edition, which
+                        differ from those in the Oxford. In the less voluminous orators this single
+                        reference has been deemed sufficient; but as few students could find their
+                        way among the sixty Demosthenic orations without further help, in these the
+                        usually cited pages (Reiske's) have been added.</p>
+                    <p>Of the numerous references to Cicero, some were to the larger, others to the
+                        smaller chapters in the old edition; the <hi rend="italics">double
+                            reference,</hi> deemed essential by most scholars, has now been supplied
+                        throughout.</p>
+                    <p>In Plautus and Terence contributors have been allowed to quote either by the
+                        lines of the play, or by acts and scenes, both being marked in recent
+                        editions. But Pliny's Natural History is now quoted, according to the modern
+                        fashion, uniformly by the marginal sections of Sillig and Jan.</p>
+                    <p>The references to Clemens Alexandrinus were sometimes difficult to verify,
+                        when only a chapter of twenty or more pages was named; they <pb n="x"/>are
+                        now all to Potter's pages, marked in the margin of all subsequent editions.</p>
+                    <p>The Comic Fragments, to which the references are unusually copious, are cited
+                        by Meineke's <hi rend="italics">numbers</hi> (omitting the name of the
+                        play), so as to be verified either in his larger or smaller editions. The
+                        more recent edition of Kock was incomplete while our work was in progress;
+                        there are a few references to it.</p>
+                    <p>The case of Aristotle's works is peculiar. The books of the Politics, as is
+                        known, are arranged in different orders; and where contributors have
+                        referred both to Bekker's and Susemihl's arrangement, this has been allowed
+                        to stand. But in most cases (though not quite in all) the works of Aristotle
+                        are cited by the pages <hi rend="italics">and lines</hi> of Bekker's Berlin
+                        Edition, which removes all uncertainty.</p>
+                    <p>In conclusion, I have to express my warm thanks to my two colleagues for the
+                        unwearied labour and assiduity which they have bestowed upon the Work. Mr.
+                        Wayte undertook the direction of Vol. I., and Mr. Marindin that of Vol. II.
+                        They have, under my superintendence, selected the contributors, revised the
+                        articles and the proofs as they went through the press, and have themselves
+                        written a large number of important articles.</p>
+                    <p/>
+                    <closer><signed>William Smith.</signed>
+                        <lb/><dateline/><foreign xml:lang="la">November,</foreign> 1890.</closer>
+                </div>
+            </div>
+
+            <div>
+                <head>List of Writers</head>
+                <table>
+                    <head>List of Writers in the new edition.</head>
+                    <row>
+                        <cell>Initials.</cell>
+                        <cell>Names.</cell>
+                    </row>
+                    <row xml:id="author.W.C.F.A">
+                        <cell>W. C. F. A.</cell>
+                        <cell>W. C. F. Anderson, M.A. Professor of Classics in Firth College,
+                            Sheffield.</cell>
+                    </row>
+                    <row xml:id="author.J.I.B">
+                        <cell>J. I. B.</cell>
+                        <cell>J. I. Beare, M.A. Fellow of Trinity College, Dublin.</cell>
+                    </row>
+                    <row xml:id="author.A.H.C">
+                        <cell>A. H. C.</cell>
+                        <cell>A. H. Cooke, M.A. Fellow and Tutor of King's College,
+                        Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.J.L.S.D">
+                        <cell>J. L. S. D.</cell>
+                        <cell>J. L. Strachan Davidson, M.A. Fellow and Tutor of Balliol College,
+                            Oxford.</cell>
+                    </row>
+                    <row xml:id="author.J.H.F">
+                        <cell>J. H. F.</cell>
+                        <cell>J. H. Flather, M.A. Master of Cavendish College, Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.W.W.F">
+                        <cell>W. W. F.</cell>
+                        <cell>W. Warde Fowler, M.A. Sub-Rector of Lincoln College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.E.A.G">
+                        <cell>E. A. G.</cell>
+                        <cell>Ernest A. Gardner, M.A. Fellow of Caius College, Cambridge; Director
+                            of the British Archaeological School, Athens.</cell>
+                    </row>
+                    <row xml:id="author.P.G">
+                        <cell>P. G.</cell>
+                        <cell>Percy Gardner, M.A., Litt.D. Professor of Archaeology in the
+                            University of Oxford.</cell>
+                    </row>
+                    <row xml:id="author.A.G">
+                        <cell>A. G.</cell>
+                        <cell>Alfred Goodwin, M.A. Professor of Classics in University College,
+                            London; formerly Fellow of Balliol College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.J.G">
+                        <cell>J. G.</cell>
+                        <cell>James Gow, Litt.D. Headmaster of High School, Nottingham; formerly
+                            Fellow of Trinity College, Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.A.H.G">
+                        <cell>A. H. G.</cell>
+                        <cell>A. H. Greenidge, B.A. Fellow of Hertford College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.H.H">
+                        <cell>H. H.</cell>
+                        <cell>Hermann Hager, Ph.D. Professor in Owens College, Manchester.</cell>
+                    </row>
+                    <row xml:id="author.E.G.H">
+                        <cell>E. G. H.</cell>
+                        <cell>E. G. Hardy, M.A. Formerly Fellow of Jesus College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.C.B.H">
+                        <cell>C. B. H.</cell>
+                        <cell>C. B. Heberden, M.A. Principal of Brasenose College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.M.R.J">
+                        <cell>M. R. J.</cell>
+                        <cell>Montague Rhodes James, B.A. Fellow of King's College,
+                        Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.R.C.J">
+                        <cell>R. C. J.</cell>
+                        <cell>R. C. Jebb, D., LL.D. Professor of Greek in the University of
+                            Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.W.M.L">
+                        <cell>W. M. L.</cell>
+                        <cell>Wallace M. Lindsay, M.A. Fellow of Jesus College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.G.E.M">
+                        <cell>G. E. M.</cell>
+                        <cell>G. E. Marindin, M.A. Examiner in Greek in the University of London;
+                            formerly Fellow of King's College, Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.J.M">
+                        <cell>J. M.</cell>
+                        <cell>John Marshall, B.A. Late Scholar of Trinity College, Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.J.H.M">
+                        <cell>J. H. M.</cell>
+                        <cell>J. H. Middleton, M.A. Slade Professor in the University of Cambridge,
+                            and Fellow of King's College.</cell>
+                    </row>
+                    <row xml:id="author.D.B.M">
+                        <cell>D. B. M.</cell>
+                        <cell>David B. Monro, M.A. Provost of Oriel College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.J.B.M">
+                        <cell>J. B. M.</cell>
+                        <cell>J. B. Moyle, D.C.L. Fellow and Tutor of New College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.J.R.M">
+                        <cell>J. R. M.</cell>
+                        <cell>J. R. Mozley, M.A. Formerly Fellow of King's College,
+                        Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.A.S.M">
+                        <cell>A. S. M.</cell>
+                        <cell>A. S. Murray, LL.D., F.S.A. Keeper of Greek and Roman Antiquities in
+                            the British Museum.</cell>
+                    </row>
+                    <row xml:id="author.E.M">
+                        <cell>E. M.</cell>
+                        <cell>Ernest Myers, M.A. Formerly Fellow of Wadham College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.H.N">
+                        <cell>H. N.</cell>
+                        <cell>H. Nettleship, M.A. Professor of Latin in the University of
+                        Oxford.</cell>
+                    </row>
+                    <row xml:id="author.C.T.N">
+                        <cell>C. T. N.</cell>
+                        <cell>Sir. C. T. Newton, K.C.B.</cell>
+                    </row>
+                    <row xml:id="author.J.H.O">
+                        <cell>J. H. O.</cell>
+                        <cell>John Henry Onions, M.A. Late Student of Christ Church, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.H.F.P">
+                        <cell>H. F. P.</cell>
+                        <cell>Henry F. Pelham, M.A. Camden Professor of Ancient History in the
+                            University of Oxford, and Fellow of Exeter College.</cell>
+                    </row>
+                    <row xml:id="author.H.A.P">
+                        <cell>H. A. P.</cell>
+                        <cell>H. A. Perry, M.A. Fellow of King's College, Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.L.C.P">
+                        <cell>L. C. P.</cell>
+                        <cell>L. C. Purser, M.A. Fellow of Trinity College, Dublin.</cell>
+                    </row>
+                    <row xml:id="author.F.T.R">
+                        <cell>F. T. R.</cell>
+                        <cell>F. T. Richards, M.A. Fellow of Trinity College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.W.RI">
+                        <cell>W. Ri.</cell>
+                        <cell>William Ridgeway, M.A. Fellow of Caius College, Cambridge; Professor
+                            of Greek in Queen's College, Cork.</cell>
+                    </row>
+                    <row xml:id="author.H.J.R">
+                        <cell>H. J. R.</cell>
+                        <cell>H. J. Roby, M.A. Honorary Fellow of St. John's College,
+                        Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.G.Mc.N.R">
+                        <cell>G. Mc. N. R.</cell>
+                        <cell>G. Mc. Neile Rushforth, M.A. Formerly Scholar of St. John's College,
+                            Oxford.</cell>
+                    </row>
+                    <row xml:id="author.A.H.S">
+                        <cell>A. H. S.</cell>
+                        <cell>A. H. Smith, M.A. Assistant in the Department of Greek and Roman
+                            Antiquities in the British Museum.</cell>
+                    </row>
+                    <row xml:id="author.C.S">
+                        <cell>C. S.</cell>
+                        <cell>Cecil Smith. Assistant in the Department of Greek and Roman
+                            Antiquities in the British Museum.</cell>
+                    </row>
+                    <row xml:id="author.H.B.S">
+                        <cell>H. B. S.</cell>
+                        <cell>Henry Babington Smith, M.A. Of the Education Office; Fellow of Trinity
+                            College, Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.W.S">
+                        <cell>W. S.</cell>
+                        <cell>William Smith, D.C.L., LL.D., Ph.D. Formerly Classical Examiner in the
+                            University of London.</cell>
+                    </row>
+                    <row xml:id="author.H.A.T">
+                        <cell>H. A. T.</cell>
+                        <cell>H. Arnold Tubbs, B.A. Formerly Scholar of Pembroke College,
+                        Oxford.</cell>
+                    </row>
+                    <row xml:id="author.E.W">
+                        <cell>E. W.</cell>
+                        <cell>E. Warre, D.D. Headmaster of Eton College.</cell>
+                    </row>
+                    <row xml:id="author.W.W">
+                        <cell>W. W.</cell>
+                        <cell>William Wayte, M.A. Examiner in Greek in the University of London;
+                            formerly Fellow of King's College, Cambridge, and Professor of Greek in
+                            University College, London.</cell>
+                    </row>
+                    <row xml:id="author.E.A.W">
+                        <cell>E. A. W.</cell>
+                        <cell>E. A. Whittuck, M.A. Fellow and Tutor of Oriel College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.A.S.W">
+                        <cell>A. S. W.</cell>
+                        <cell>A. S. Wilkins, Litt.D., LL.D. Professor of Latin in Owens College,
+                            Manchester.</cell>
+                    </row>
+                    <row xml:id="author.W-kW-h">
+                        <cell>W-k W-h.</cell>
+                        <cell>Warwick Wroth, Assistant in the Department of Coins in the British
+                            Museum.</cell>
+                    </row>
+                </table>
+                <table>
+                    <head>List of writers in the old edition.</head>
+                    <row>
+                        <cell>Initials.</cell>
+                        <cell>NAMES.</cell>
+                    </row>
+                    <row xml:id="author.A.A">
+                        <cell>A. A.</cell>
+                        <cell>Alexander Allen, Ph.D.</cell>
+                    </row>
+                    <row xml:id="author.W.F.D">
+                        <cell>W. F. D.</cell>
+                        <cell>William Fishburn Donkin, M.A. Fellow of University College,
+                        Oxford.</cell>
+                    </row>
+                    <row xml:id="author.W.A.G">
+                        <cell>W. A. G.</cell>
+                        <cell>William Alexander Greenhill, M.D. Trinity College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.B.J">
+                        <cell>B. J.</cell>
+                        <cell>Benjamin Jowett, M.A. Master of Balliol College, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.C.R.K">
+                        <cell>C. R. K.</cell>
+                        <cell>Charles Rann Kennedy, M.A. Late Fellow of Trinity College,
+                        Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.T.H.K">
+                        <cell>T. H. K.</cell>
+                        <cell>Thomas Hewitt Key, M.A. Professor of Comparative Grammar in University
+                            College, London.</cell>
+                    </row>
+                    <row xml:id="author.H.G.L">
+                        <cell>H. G. L.</cell>
+                        <cell>Henry George Liddell, D.D. Dean of Christ Church, Oxford.</cell>
+                    </row>
+                    <row xml:id="author.G.L">
+                        <cell>G. L.</cell>
+                        <cell>George Long, M.A. Late Fellow of Trinity College, Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.J.S.M">
+                        <cell>J. S. M.</cell>
+                        <cell>John Smith Mansfield, M.A. Fellow of Trinity College,
+                        Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.C.P.M">
+                        <cell>C. P. M.</cell>
+                        <cell>Charles Peter Mason, B.A. Fellow of University College, London.</cell>
+                    </row>
+                    <row xml:id="author.W.R">
+                        <cell>W. R.</cell>
+                        <cell>William Ramsay, M.A. Professor of Humanity in the University of
+                            Glasgow.</cell>
+                    </row>
+                    <row xml:id="author.A.R">
+                        <cell>A. R.</cell>
+                        <cell>Anthony Rich, Jun., B.A. Late of Caius College, Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.L.S">
+                        <cell>L. S.</cell>
+                        <cell>Leonhard Schmitz, Ph.D., F.R.S.E. Rector of the High School of
+                            Edinburgh.</cell>
+                    </row>
+                    <row xml:id="author.P.S">
+                        <cell>P. S.</cell>
+                        <cell>Philip Smith, B.A. Of the University of London.</cell>
+                    </row>
+                    <row xml:id="author.W.S.1">
+                        <cell>W. S.</cell>
+                        <cell>William Smith, LL.D., Ph.D.</cell>
+                    </row>
+                    <row xml:id="author.R.W">
+                        <cell>R. W.</cell>
+                        <cell>Robert Whiston, M.A. Fellow of Trinity College, Cambridge.</cell>
+                    </row>
+                    <row xml:id="author.R.N.W">
+                        <cell>R. N. W.</cell>
+                        <cell>Ralph Nicholson Wornum.</cell>
+                    </row>
+                    <row xml:id="author.J.Y">
+                        <cell>J. Y.</cell>
+                        <cell>James Yates, M.A., F.R.S.</cell>
+                    </row>
+                </table>
+            </div>
+
+            <div xml:id="appendix-cn" type="pref" n="2">
+
+                <head>Appendix</head>
+
+                <p><label>Appendix</label> The whole of Volume II. was in type, and Volume I.
+                    already published, when the tract ascribed to Aristotle <title>on the Athenian
+                        Constitution</title> first appeared. The following Appendix shows the
+                    principal points on which the conclusions arrived at in the Dictionary require
+                    to be modified, if that authority is followed, and also supplies references to
+                    several passages of the treatise which support opinions already expressed. In
+                    the first part of the Appendix, which bears on articles in Volume I., Dr. Hager
+                    is responsible for the notes on Civitas, Eisangelia, Emmenoi Dikai, Endeixis,
+                    Epitropus, Eponymus, Euthyne, Exomosia, Exsilium, Heres, Jusjurandum; Mr. Wayte
+                    for the remainder. As regards the notes which refer to articles in Volume II.,
+                    Dr. Hager is responsible for those on Nomos, Paranoias Dike, Prostates tou
+                    Demou, Psephus, Seisachtheia; Mr. Wayte for those on Sitophylaces, Synegorus,
+                    Tamias, Tettaraconta, Tribus, Trieropoei; Mr. Marindin for the remainder. <note
+                        anchored="true" place="inline" resp="AEM">The additional notes from the
+                        Appendix have been inserted into the text of this edition, at the end of the
+                        articles to which they refer, under the heading <quote>(Appendix.)</quote>
+                    </note>
+                </p>
+            </div>
+        </front>
+        <body>
+            <div type="alphabetic letter" n="A">
+                <pb xml:id="p.1.1" n="1"/>
+                <head>A</head>
+                <div type="entry" xml:id="abactores-cn">
+                    <head>
+                        <label>ABACTO&acute;RES</label>
+                    </head>
+                    <p><label>ABACTO&acute;RES</label> [<ref target="abigei-cn" n="U"
+                            >ABIGEI</ref>]</p>
+                </div>
+                <div type="entry" xml:id="abaculus-cn">
+                    <head>
+                        <label>ABAC&acute;ULUS</label>
+                    </head>
+                    <p><label>ABAC&acute;ULUS</label> (<label xml:lang="greek">a)baki/skos</label>),
+                        diminutive of <ref target="abacus-cn" n="U">ABACUS</ref> denoted a
+                        tile of marble, glass, or any other substance used for making ornamental
+                        pavements. They were of various colours (<bibl n="Plin. Nat. 36.199.">Plin.
+                            Nat. 36.199</bibl>; Moschion, ap. <bibl n="Ath. 5.207">Ath. 5.207</bibl>
+                        d.) [<ref target="musivum-opus-cn" n="U">MUSIVUM OPUS</ref></p>
+                    <byline>[<ref target="author.W.W">W.W</ref>]</byline>
+                </div>
+                <div type="entry" xml:id="aediles-cn">
+                    <head>
+                        <label>AEDI&acute;LES</label>
+                    </head>
+                    <p><label>AEDI&acute;LES</label>,</p>
+                    <p>I. <hi rend="smallcaps">AEDILES PLEBIS.</hi> In the year B.C. 494, after the
+                        secession of the plebs to the Mons Sacer, this body was organised for the
+                        first time under magistrates of its own, answering to those of the patrician
+                        community. As the <foreign xml:lang="la">tribuni plebis</foreign> corresponded
+                        to the consuls, so the <foreign xml:lang="la">aediles plebis</foreign>
+                        corresponded to the quaestors; they were the subordinate officers of the
+                        tribunes, at first perhaps appointed by them, but after the Lex Publilia
+                        elected in the plebeian assembly under their presidency, placed under the
+                        same <foreign xml:lang="la">leges sacrae,</foreign> and possessing a sacrosanct
+                        character (<bibl n="Dionys. A. R. 6.90">Dionys. A. R. 6.90</bibl>). The
+                        origin of their name is not certain, but the best interpretation is that
+                        which explains it from their functions as guardians of the temple of Ceres,
+                        in which copies of all the decrees of the senate were preserved (so Niebuhr,
+                            <foreign xml:lang="la">Hist.</foreign> 1.621; Lange, <title>R. A.</title> i.
+                        p. 715; Mommsen, <title>Staatsr.</title> 2.447).<note anchored="true">
+                            <p>Madvig, <title>Verf.</title> 1.422, prefers the old derivation from
+                                    <foreign xml:lang="la">aedes</foreign> in the most general sense,
+                                arguing both from the application of the name also to the patrician
+                                magistrates and from the fact that the title was common in the
+                                    <foreign xml:lang="la">municipia,</foreign> where no such special
+                                relation can be supposed.</p>
+                        </note> After the Lex Publilia they were no longer mere assistants of the
+                        tribunes, but <foreign xml:lang="la">collegae minores.</foreign> By degrees, as
+                        the political side of the functions of the tribunes became the more
+                        important, the aediles came to play a more independent part within the
+                        sphere that was left to them. In B.C. 454, the Lex Aternia Tarpeia conferred
+                        upon them the <foreign xml:lang="la">ius multae dictionis;</foreign> this
+                        carried with it the <foreign xml:lang="la">ius contionis,</foreign> and the
+                            <foreign xml:lang="la">ius edicendi,</foreign> the right of convening and
+                        addressing a meeting of the citizens, and of declaring beforehand the
+                        principles on which they meant to act; but the <foreign xml:lang="la">ius
+                            auspiciorum</foreign> was still wanting; so that they could not be
+                        reckoned as, strictly speaking, <foreign xml:lang="la">magistratus populi
+                            Romani.</foreign> The recorded instances of their action at this period
+                        are such as were due to the direction either of the tribunes or of the
+                        senate. Thus, acting under the orders of the former, they arrested accused
+                        men (<bibl n="Dionys. A. R. 6.90">Dionys. A. R. 6.90</bibl>), and carried
+                        out sentences of death (when confirmed by the popular assembly) by hurling
+                        from the Tarpeian rock (<bibl n="Dionys. A. R. 7.35">Dionys. A. R.
+                        7.35</bibl>, <bibl n="Dionys. A. R. 11.6">11.6</bibl>; <bibl
+                            n="Plut. Cor. 18">Plut. Cor. 18</bibl> ;<bibl n="Liv. 6.20">Liv.
+                        6.20</bibl>). Their superintendence of the publication of the Twelve Tables
+                            (<bibl n="Liv. 3.57">Liv. 3.57</bibl>), of the exclusion of foreign
+                        deities and forms of worship (<bibl n="Liv. 4.30">Liv. 4.30</bibl>), of the
+                        corn supplies (<bibl n="Plin. Nat. 18.15.">Plin. Nat. 18.15</bibl>), and of
+                        the plebeian (Pseud. Ascon. p. 143, Or.) and Roman (<bibl n="Liv. 6.42">Liv.
+                            6.42</bibl>) games, seems to have been the result of special commissions
+                        from the senate or the consuls. As the aediles thus ceased by degrees to be
+                        the mere assistants of the tribunes, they gradually lost their sacrosanct
+                        character, which attached to them only as agents of the inviolable tribunes,
+                        and were ranked in <pb xml:id="p.1.32" n="32"/>this respect with other lesser
+                        magistrates (<bibl n="Liv. 3.55">Liv. 3.55</bibl>). But they never ceased to
+                        be plebeian magistrates, and none but plebeians were eligible; they had no
+                        insignia of office; and were always chosen apart from the curule aediles at
+                        the comitia tributa, under the presidency of a tribune.</p>
+                    <p> II. <hi rend="smallcaps">AEDILES CURULES.</hi> Livy's story (6.42) is that
+                        in commemoration of the passing of the Licinian Rogations, the senate
+                        ordered that a fourth day should be added to the <foreign xml:lang="la">ludi
+                            Romani;</foreign> the plebeian aediles were reluctant to bear the burden
+                        thus imposed upon them; the young patricians volunteered to undertake it;
+                        and a resolution of the senate empowered the dictator to propose to the
+                        people the election of two patrician <foreign xml:lang="la">aediles
+                        curules.</foreign> This story is altogether rejected by Niebuhr (<foreign
+                            xml:lang="la">Hist.</foreign> 3.33 f.), and it is far more probable that we
+                        have here an instance of the desire to absorb into the constitution of the
+                        united community an office which was originally characteristic of the
+                        plebeian revolution (Mommsen, <title>Staatsr.</title> 2.457). Hence we find
+                        after this no traces of any especial connexion between the aediles and the
+                        tribunes: but plebeian and curule aediles alike are regarded as the
+                        subordinates of the consuls (<bibl n="Liv. 39.14">Liv. 39.14</bibl>). Hence
+                        too the curule aedileship the year after its institution to the plebeians
+                            (<bibl n="Liv. 7.1">Liv. 7.1</bibl>); but by a curious provision it was
+                        arranged that the office should be held, not by a patrician and a plebeian
+                        as colleagues, but by two patricians and two plebeians alternately, This
+                        arrangement lasted till B.C. 91, when the plebeian M. Marcellus appears in
+                        the place of a patrician (Mommsen, <title>R&ouml;m. Forsch.</title>
+                        1.97-102), and after that date it was entirely abandoned.<note
+                            anchored="true">
+                            <p>Livy's phrase in 7.1, <quote>postea promiscuum fuit,</quote> is
+                                misleading, as is seen from his own account.</p>
+                        </note> The reason for it seems to lie in the fact that the curule aediles
+                        were jointly responsible for the cost of the games, and this might more
+                        probably have led to discord if the colleagues had belonged to different
+                        orders (Mommsen, <title>Staatsr.</title> 2.488). The curule aediles were
+                        distinguished by the bordered robe (<foreign xml:lang="la">toga
+                        praetexta</foreign>) and the use of the <foreign xml:lang="la">sella
+                        curulis,</foreign> which we find figured on their coins, while the plebeian
+                        aediles wore only the ordinary toga, and their official seat was the
+                            <foreign xml:lang="la">subsellium</foreign> or <foreign xml:lang="la"
+                        >bisellium.</foreign> The former were elected in the comitia tributa, under
+                        the presidency of a magistrate <foreign xml:lang="la">cum imperio,</foreign>
+                        usually the consul, and had from the first the <foreign xml:lang="la">auspicia
+                            minora,</foreign> which were only conferred on the latter at a later
+                        date (before B.C. 340, when we find <foreign xml:lang="la">aediles plebis vitio
+                            creati,</foreign>
+                        <bibl n="Liv. 30.39">Liv. 30.39</bibl>).</p>
+                    <p>Cicero (<title>de Leg.</title> 3.3, 7) defines the aediles as <foreign
+                            xml:lang="la">curatores urbis, annonae, ludorumque sollemnium.</foreign> We
+                        may arrange their functions under these three heads :-- <list>
+                            <item>1. <foreign xml:lang="la">Cura urbis</foreign> (including the district
+                                within a mile of the town: cf. Lex Jul. Mun. 1. 69) : i. e. the
+                                superintendence of the repair and cleansing of the roads and
+                                streets, of the public baths, fountains and aqueducts, of
+                                eating-houses and brothels; the aediles also took care that the
+                                streets were not encumbered by goods offered for sale, or by the
+                                deposit of rubbish, by funerals or carriage traffic (which was
+                                strictly limited and regulated : Lex Jul. Mun. 1. 58 f.), nor
+                                encroached upon by private buildings. Further, they had a general
+                                control in matters of police. We find them either inflicting fines
+                                themselves or acting as prosecutors before the comitia tributa in
+                                cases of witchcraft (<bibl n="Plin. Nat. 18.42.">Plin. Nat.
+                                18.42</bibl>), <foreign xml:lang="la">stuprum</foreign> (<bibl
+                                    n="V. Max. 6.1">V. Max. 6.1</bibl>, <bibl n="V. Max. 6.7"
+                                >7</bibl> ; <bibl n="Liv. 8.22">Liv. 8.22</bibl>; <bibl
+                                    n="Plut. Marc. 2">Plut. Marc. 2</bibl>), fraud on the part of
+                                the <foreign xml:lang="la">pecuarii</foreign> (<bibl n="Liv. 10.23">Liv.
+                                    10.23</bibl>, <bibl n="Liv. 10.47">47</bibl>, &amp;c.),
+                                insolent language (<bibl n="Gel. 10.6">Gel. 10.6</bibl>),
+                                stone-throwing from a window (<bibl n="Gel. 4.14">Gel. 4.14</bibl>),
+                                usury (<bibl n="Liv. 7.28">Liv. 7.28</bibl>; <bibl n="Liv. 10.23"
+                                    >10.23</bibl>; <bibl n="Liv. 35.41">35.41</bibl>, &amp;c.),
+                                and the like. The fines so inflicted were spent upon public
+                                buildings and works of general utility; but more important works,
+                                for which the treasury paid, were in charge of the censors. In many
+                                respects the police functions of the aediles appear to supplement
+                                those of the censors, especially during the period when the censors
+                                were not in office, but their action was doubtless more strictly
+                                limited to the punishment of offences against positive law (Lange,
+                                p. 729). Their control of public buildings does not appear to have
+                                extended beyond a general supervision of their condition and proper
+                                use; the charge of building and repairs lay rather with the censors
+                                or their special commisioners (<title>Vviri muris turribusque
+                                    reficiendis, IIIviri reficiendis aedibus:</title>
+                                <bibl n="Liv. 25.7">Liv. 25.7</bibl>; <bibl n="Liv. 42.6"
+                                >42.6</bibl>).</item>
+                            <item>2. <foreign xml:lang="la">Cura annonae.</foreign> This is properly
+                                only one aspect of the general charge of the market, which was
+                                opened in was so important a part of the duty of the aediles that it
+                                gave them the name by which they are called in Greek writers,
+                                    <foreign xml:lang="greek">a)gorano/moi</foreign> (<bibl
+                                    n="Dionys. A. R. 6.90">Dionys. A. R. 6.90</bibl>). As it was
+                                their duty to superintend trade of all kinds, especially in cattle
+                                and slaves, to look after the quality of the goods exposed for sale
+                                (Plaut. <title>Rud.</title> 374), to destroy unjust weights and
+                                    measures(<bibl n="Juv. 10.100">Juv. 10.100</bibl>; Pers. 1.129),
+                                and to put down usury (<bibl n="Plin. Nat. 33.19.">Plin. Nat.
+                                33.19</bibl>; <bibl n="Liv. 10.23">Liv. 10.23</bibl>, &amp;c.),
+                                so it was especially incumbent upon them to provide for a proper
+                                supply of corn, partly by punishing <foreign xml:lang="la"
+                                >dardanarii</foreign> (forestallers, and regraters), and partly by
+                                purchasing themselves and supplying it at a low rate (<bibl
+                                    n="Liv. 10.11">Liv. 10.11</bibl>: cf. 30.26; 31.4, 50; 33.42).</item>
+                            <item>3. <foreign xml:lang="la">Cura ludorum.</foreign> This must be
+                                distinguished from the general police control of the popular
+                                amusements, exercised for instance when the aediles prohibited the
+                                people from pelting an unpopular man, who was giving a show of
+                                gladiators, with anything but fruit (Macrob. 2.6, 1). It must be
+                                distinguished also from the <hi rend="italics">presidency</hi> of
+                                the games, which was held by a consul or praetor. The aediles had
+                                only to organise the games. This was done nominally at the expense
+                                of the state. Up to the time of the First Punic War, 500,000 asses
+                                were annually allowed for this (<bibl n="Dionys. A. R. 7.71">Dionys.
+                                    A. R. 7.71</bibl>), besides an extra allowance for any official
+                                festivals (Liv. xxii 10; 31.9, &amp;c.). But these sums by no
+                                means sufficed to defray the expenses, especially under the later
+                                republic, when the aediles were expected to spend largely from their
+                                own resources, so that the office became exceedingly burdensome.
+                                Milo and Scaurus especially are noted as having spent large fortunes
+                                on their aedileships (Ascon. <title>Scaur.</title> p. 18;
+                                    <title>Mil.</title> p. 32, Orell.). Cicero kept within moderate
+                                limits (<title>de Off.</title> 2.17, 59), but as a rule an aedile
+                                who did so lost all chance of election to higher office (<title>pro
+                                    Mur.</title> 19, 40), and Sulla failed as a candidate for the
+                                praetorship because he had not been aedile, and given the splendid
+                                shows which the people expected of him (<bibl n="Plut. Sull. 5"
+                                    >Plut. Sull. 5</bibl>). It was a common custom, though forbidden
+                                by law (<bibl n="Liv. 40.44">Liv. 40.44</bibl>), for the aediles to
+                                receive much <pb xml:id="p.1.33" n="33"/>assistance, nominally by way of
+                                loan, from the provinces in decorating the forum, theatre, and
+                                circus with statues and other works of art (<title>ad Att.</title>
+                                5.21, 6.1 ; <title>Verr.</title> 4.59, 133; <title>ad Qu.
+                                fr.</title> 1.1,9, &amp;c. ; <bibl n="Plin. Nat. 35.173.">Plin.
+                                    Nat. 35.173</bibl>). The aediles had to provide the general
+                                decorations and costumes, to organise the processions and the games,
+                                to arrange the seats and preserve order; when plays were given, they
+                                selected the piece, and paid and had also the power of chastising
+                                the actors (<bibl n="Liv. 34.44">Liv. 34.44</bibl>; Plaut.
+                                    <title>Truc.</title> 990; <bibl n="Tac. Ann. 1.70">Tac. Ann.
+                                    1.70</bibl>, &amp;c.).</item>
+                        </list>
+                    </p>
+                    <p>Lange (p. 725) has well shown that the <foreign xml:lang="la">cura
+                        ludorum,</foreign> like most of the functions of the aediles, arose from
+                        their general character as acting under commissions from the superior
+                        magistrates. The <foreign xml:lang="la">ludi Romani</foreign> and <foreign
+                            xml:lang="la">Megalenses</foreign> were always in charge of the curule, the
+                            <foreign xml:lang="la">ludi plebeii</foreign> in that of the plebeian
+                        aediles; other games, such as the <foreign xml:lang="la">Cerealia</foreign> and
+                            <foreign xml:lang="la">Floralia,</foreign> were superintended by either
+                        without distinction, sometimes acting singly, but more commonly as a
+                        college.</p>
+                    <p> III. <hi rend="smallcaps">AEDILES CEREALES.</hi> In B.C. 44 Julius Caesar
+                        added two aediles, with special charge of the <foreign xml:lang="la"
+                        >annona</foreign> and the <foreign xml:lang="la">ludi Cereales</foreign> (<bibl
+                            n="Dig. 1">Dig. 1</bibl>, <bibl n="Dig. 2">2</bibl>, <bibl n="Dig. 2.32"
+                            >2.32</bibl> ; cf. <bibl n="Suet. Jul. 41">Suet. Jul. 41</bibl>). These
+                        continued under the empire, and are mentioned in inscriptions and on coins.</p>
+                    <p> IV. But the functions of the aediles were greatly restricted by Augustus and
+                        his successors; their powers were gradually diminished, and their functions
+                        exercised by new officers created by the emperors. After the battle of
+                        Actium, Augustus appointed a praefectus urbi, who exercised the general
+                        police, which had formerly been one of the duties of the aediles. Their
+                        right of jurisdiction was further transferred to the praetor (<bibl
+                            n="D. C. 53.2">D. C. 53.2</bibl>), who also assumed henceforth the
+                        superintendence of the games (<bibl n="D. C. 54.2">D. C. 54.2</bibl> ; <bibl
+                            n="Tac. Ann. 1.15">Tac. Ann. 1.15</bibl> ; <bibl n="Plin. Ep. 7.11"
+                            >Plin. Ep. 7.11</bibl>, <bibl n="Plin. Ep. 7.4">4</bibl>). Augustus also
+                        took from the aediles, or exercised himself, the office of superintending
+                        the religious rites, the banishing from the city of all foreign ceremonials,
+                        and the superintendence of the temples. Hence no one was willing to hold so
+                        contemptible an office, and Augustus was therefore reduced to the necessity
+                        of compelling persons to take it: persons were accordingly chosen by lot,
+                        out of those who had served the office of quaestor and tribune; and this was
+                        done more than once (<bibl n="D. C. 55.24">D. C. 55.24</bibl>). The last
+                        recorded instance of the splendours of the aedileship is the administration
+                        of Agrippa, who volunteered to take the office, and repaired all the public
+                        buildings and all the roads at his own expense, without drawing anything
+                        from the treasury. (<bibl n="D. C. 49.43">D. C. 49.43</bibl>; <bibl
+                            n="Plin. Nat. 36.122.">Plin. Nat. 36.122</bibl>.) The aedileship had,
+                        however, lost its true character before this time. Agrippa had already been
+                        consul before he accepted the office of aedile. Augustus appointed the
+                        curule aediles specially to the office of putting out fires, and placed a
+                        body of 600 slaves at their command; but the praefecti vigilum afterwards
+                        performed this duty (<bibl n="D. C. 4.21">D. C. 4.21</bibl>). In like manner
+                        the <foreign xml:lang="la">curatores viarum</foreign> were appointed by him to
+                        superintend the roads near the city, and the quatuorviri to superintend
+                        those within Rome. The <foreign xml:lang="la">curatores operum
+                        publicorum</foreign> and the <foreign xml:lang="la">curatores alvei
+                        Tiberis,</foreign> also appointed by Augustus, stripped the aediles of the
+                        remaining few duties that might be called honourable. They lost also the
+                        superintendence of wells or springs, and of the aqueducts. [<ref
+                            target="aquaeductus-cn" n="U">AQUAEDUCTUS</ref>] They retained,
+                        under the early emperors, the superintendence of the markets, the duty of
+                        repressing open licentiousness and disorder: thus the baths, eating-houses,
+                        and brothels were still subject to their inspection, and the registration of
+                        prostitutes was still within their duties (<bibl n="Tac. Ann. 2.85">Tac.
+                            Ann. 2.85</bibl>). We read of the aediles under Augustus making search
+                        after libellous books, in order that they might be burnt; and also under
+                        Tiberius (<bibl n="Tac. Ann. 4.35">Tac. Ann. 4.35</bibl>).</p>
+                    <p>The last mention of aediles is under Gordian III. (A.D. 238-244): cf. Orell.
+                            <title>Inscript.</title> 977.</p>
+                    <p>The history, powers, and duties of the aediles are stated with great
+                        minuteness by Schubert, <foreign xml:lang="la">De Romanorum Aedilibus,</foreign>
+                        lib. iv. Regimontii, 1828. See Hofmann, <foreign xml:lang="la">De Aedilibus
+                            Romanorum,</foreign> Berlin, 1842; cf. Rein in Pauly's
+                            <title>Realenkykl.</title> vol. i. p. 208 if.; Lange,
+                            <title>R&ouml;m. Alt.</title><hi rend="sup">2</hi> 1.2 715-735;
+                        Mommsen, <title>Staatsr.</title> 2.443-491. Full details as to their
+                        municipal duties are given in the Lex Julia Municipalis on the <foreign
+                            xml:lang="la">Tabula Heracleensis</foreign> (<title>C. I. L.</title> i. p.
+                        122), with the commentary of Dirksen, <title>Civil. Abh.</title> Berlin,
+                        1820.</p>
+                    <byline>[<ref target="author.G.L">G.L</ref>] [<ref target="author.A.S.W"
+                        >A.S.W</ref>]</byline>
+                </div>
+                <div type="entry" xml:id="arena-cn">
+                    <head>
+                        <label>ARE&acute;NA</label>
+                    </head>
+                    <p>
+                        <label>ARE&acute;NA</label>
+                    </p>
+
+                    <div type="entry" xml:id="arena-cn-1">
+                        <head>1. Sand.</head>
+                        <p>The composition of Roman mortar and cement is described under <hi
+                                rend="smallcaps">STRUCTURA:</hi> we here notice the different kinds
+                            of sand employed,--a subject to which Vitruvius has devoted a chapter
+                            (2.4). He reckons four kinds of pit sand (<foreign xml:lang="la"
+                            >fossilis</foreign>), besides sea and river sand; the black (<foreign
+                                xml:lang="la">nigra</foreign>), the white (<foreign xml:lang="la"
+                            >cana</foreign>), the red (<hi rend="italics">rubra</hi>), and the
+                            volcanic (<foreign xml:lang="la">carbunculus:</foreign> cf. Varr. <title>L.
+                                L.</title> 1.9, 2). Pliny recognises only the distinctions of sea,
+                            river, and pit sand, not those of colours (<title>H. N.</title> 36.
+                            &sect; &sect; 54, 55). In another chapter (2.6) Vitruvius
+                            describes the <foreign xml:lang="la">pulvis Puteolanus,</foreign> or
+                            volcanic sand of the <pb xml:id="p.1.179" n="179"/>neighbourhood of
+                            Vesuvius, as a different material, unaware that it is substantially
+                            identical with that of the Roman Campagna. The modern name <hi
+                                rend="italics">pozzolana</hi> is applied indifferently to both.</p>
+                    </div>
+
+                    <div>
+                        <head>2. Amphitheatre</head>
+                        <p> [<ref target="amphitheatrum-cn" n="U">AMPHITHEATRUM</ref>]</p>
+                    </div>
+                    <byline>[<ref target="author.W.W">W.W</ref>]</byline>
+                </div>
+            </div>
+        </body>
+    </text>
+</TEI>

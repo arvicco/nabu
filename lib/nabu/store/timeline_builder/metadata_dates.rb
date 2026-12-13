@@ -119,6 +119,9 @@ module Nabu
           #                               composition — the dump carries no finer date
           "bfm" => :iso_keys,
           "bg-wikisource" => :structured,
+          "biblia-medieval" => :structured, # each manuscript's copying date as the project's
+          #                                   manuscript index states it (no class); the holding
+          #                                   library rides metadata only — no place
           "bim-sahcoba" => :structured, # the work's imprint year read from the stream's title
           #                               page, else its standard attribution (raw says which);
           #                               place = the title page's imprint town
@@ -351,10 +354,16 @@ module Nabu
           "makhzan" => :structured, # each Ottoman manuscript's Volume Date (the copy: a year,
           #                           "c. 1500" circa, "17th c." a century), no class; place =
           #                           upstream's Place of Origin when named (polity grain)
+          "manroto" => :structured, # the fascicle's year envelope, bracketed from the years its
+          #                           records state (sexagenary or regnal, the Gregorian year the
+          #                           Manchu year begins in) in the reign's chronological order;
+          #                           no class; no place
           "manx-texts" => :structured, # each work's manifest date (created: one year; the
           #                              createdCircaStart/End pair) or, for the fragment
           #                              collections, the envelope of the rows' Date cells;
           #                              no class; no place field
+          "matenagirk" => :structured, # the doc id's "5th Cent." era label as the composition
+          #                              envelope 401–500 (class composition); no place
           "mazarinades" => :structured, # the bibliographic entry's typed dates (Moreau,
           #                               Mazarine, Carrier …: the narrowest year envelope);
           #                               place = the imprint pubPlace + its GeoNames ref
@@ -528,6 +537,12 @@ module Nabu
           #                                   statement) on every page; orig_place "Ireland (?)"
           #                                   — upstream's hedge — while St Gallen (the holding
           #                                   library) rides "repository", never a place claim
+          "wurzburg-glosses" => :structured, # the codex, upstream's "about the 8th century"
+          #                                    (700–800) on every column; orig_place "Ireland (?)"
+          #                                    hedged, Würzburg rides "repository" only
+          "early-irish-glossaries" => :structured, # the glossaries' composition, upstream's
+          #                                          "compiled from the seventh or eighth century
+          #                                          onwards" (600–, class composition)
           "statutes-realm" => :structured, # P160-7: the act title's reign + session label
           #                                  (Old Style legal year → [Y, Y+1]) met with vol. 7's
           #                                  Rot. Parl. regnal citation (StatutesRealmDating)

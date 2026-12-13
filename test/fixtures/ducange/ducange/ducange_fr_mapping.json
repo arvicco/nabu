@@ -1,0 +1,30 @@
+{
+  "mappings": {
+    "_meta": {
+      "_xpaths": {
+        "id": "./@xml:id",
+        "root": "//tei:entry",
+        "fields": {
+          "lemma": "./tei:form/tei:orth[@type='lemma']",
+          "[rend_sc]": "./tei:dictScrap/tei:form[@rend='sc']",
+          "[ref_cRef]": ".//tei:ref/@cRef",
+          "[ref_target]": ".//tei:ref/@target"
+        }
+      }
+    },
+    "properties": {
+      "lemma": {
+        "type": "text"
+      },
+      "rend_sc": {
+        "type": "text"
+      },
+      "ref_cRef": {
+        "type": "keyword"
+      },
+      "ref_target": {
+        "type": "keyword"
+      }
+    }
+  }
+}

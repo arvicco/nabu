@@ -1,0 +1,12 @@
+sources:
+  bdb-aramaic:
+    # lect: machine-postured — the arc → arc:bib row in config/lect_overrides.yml.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Aramaic part of Brown–Driver–Briggs is a Biblical
+        Aramaic–English lexicon"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no dates; the
+        print's own year (Oxford, 1906) is edition-class; the references are Daniel, Ezra and
+        the other Aramaic verses, minted as citations onto the held oshb text"}
+    places: {posture: unplaced, note: "names ride entry bodies, never a document place"}
+    script: {posture: implied, note: "pointed square script for the headwords and quotations,
+        English prose — the script the language implies"}

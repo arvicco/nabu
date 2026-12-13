@@ -1,0 +1,40 @@
+biblia-medieval:
+  adapter: Nabu::Adapters::BibliaMedieval
+  adopted: "2026-12-13"
+  axes: [romance, biblical]
+  wired: true    # first sync verified 2026-12-13. first sync pending: bin/nabu enable biblia-medieval, then
+                 # bin/nabu sync biblia-medieval (fourteen GETs, 37.4 MB).
+                 # EXPECT 456 docs / 215,662 passages, 0 errored, 0 unrecognized
+                 # (full-set dry parse 2026-12-13): of upstream's 215,704
+                 # lines, 18 blank and 23 empty-text records are skipped and
+                 # one caret-less line continues the record above it. Per
+                 # unit (docs / verses): x1 36/3,262 · x2 79/31,917 ·
+                 # x3 63/26,472 · x4 41/24,555 · x5 7/6,999 · x6 11/9,217 ·
+                 # x7 41/22,843 · x8 12/7,825 · x9 45/27,176 ·
+                 # x10 44/19,696 · x11 18/6,752 · x12 39/22,661 ·
+                 # x13 13/2,037 · x14 7/4,250. Eyeball
+                 # nabu show urn:nabu:biblia-medieval:e3:gen:1.1 and 5
+                 # random verses, probe the search and the alignment, flip.
+  sync_policy: manual
+  # The Biblia Medieval corpus (Andrés Enrique-Arias & F. Javier Pueyo
+  # Mena, 2008-, www.bibliamedieval.es): paleographic transcriptions of
+  # every surviving medieval Castilian Bible translation — the Fazienda
+  # de ultramar, the pre-Alfonsine E6/E8, the General Estoria's biblical
+  # parts, the 15th-century Bibles from the Hebrew (E3, E4, E5/E7, E19,
+  # Ajuda, Évora, Oxford, BNM 10288, RAH 87, Arragel's Alba Bible) and the
+  # loose 15th-century fragments — verse-tagged on one book.chapter.verse
+  # grid. Fourteen caret-delimited downloads (download_codice.php?codice=
+  # x1…x14, no form or login). Document = manuscript × book, passage =
+  # verse; the folio rides each passage.
+  #
+  # Terms (bibliamedieval.es/consulta-corpus/corpus-condiciones, read
+  # 2026-12-13), verbatim: "El corpus Biblia Medieval es un recurso
+  # electrónico de acceso libre y gratuito en la red con las siguientes
+  # CONDICIONES DE USO: Los usuarios citarán adecuadamente el Corpus
+  # Biblia Medieval en los trabajos en que utilicen datos del mismo." —
+  # cite "Andrés ENRIQUE-ARIAS y F. Javier PUEYO MENA (2008-). Biblia
+  # Medieval"; users also report findings, publications and transcription
+  # errors. No commercial or derivative restriction → attribution.
+  # Sibling editions held: osta carries HSMS transcriptions of a few of
+  # the same codices without verse alignment — two editions, never a
+  # dedupe.

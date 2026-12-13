@@ -225,14 +225,16 @@ module Nabu
       @doomed_relpaths.map { |rel| File.join(@dir, rel) }
     end
 
-    # Phase 2 — attic the doomed files, then swap the staged tree in.
+    # Phase 2 — attic the doomed files, then swap the staged tree in, then
+    # remove the directories the attic move emptied.
     def complete!
-      return if @not_modified
-
-      attic_doomed!
-      copy_tree!
-      @doomed_relpaths.each { |rel| FileUtils.rm_f(File.join(@dir, rel)) }
-      write_state!
+      unless @not_modified
+        attic_doomed!
+        copy_tree!
+        @doomed_relpaths.each { |rel| FileUtils.rm_f(File.join(@dir, rel)) }
+        write_state!
+      end
+      prune_empty_dirs!
     end
 
     # Remove the staging dir. ::sync! ensure-calls this; multi-project
@@ -472,10 +474,42 @@ module Nabu
       File.write(path, JSON.pretty_generate(manifest))
     end
 
+    # Remove every empty directory under +dir+, deepest first: the skeleton
+    # an attic move leaves when upstream drops or renames a directory (a
+    # new zip renaming its top directory would otherwise leave the old one
+    # standing EMPTY beside the new, read first as a corpus of nothing).
+    # copy_tree! copies files only, so an empty directory in the live tree
+    # is always such a leftover — which is why a 304 runs this too, healing
+    # a skeleton an earlier fetch left (no file changes; tree identity is
+    # file-based). Never +dir+ itself, never the attic or anything in it,
+    # never a declared keep path; Dir.rmdir refuses a non-empty directory
+    # by construction.
+    def prune_empty_dirs!
+      return unless Dir.exist?(@dir)
+
+      attic_prefix = attic_relprefix
+      Dir.glob("**/", File::FNM_DOTMATCH, base: @dir)
+         .map { |rel| rel.delete_suffix("/") }
+         .reject { |rel| rel.empty? || rel.split("/").any? { |part| %w[. ..].include?(part) } }
+         .reject { |rel| (attic_prefix && "#{rel}/".start_with?(attic_prefix)) || kept?(rel) }
+         .sort_by { |rel| -rel.count("/") }
+         .each { |rel| remove_if_empty(File.join(@dir, rel)) }
+    end
+
+    def remove_if_empty(path)
+      Dir.rmdir(path) if Dir.empty?(path)
+    rescue Errno::ENOTEMPTY, Errno::ENOENT
+      nil
+    end
+
+    # A zip can carry members without the owner-write bit (TLHdig 0.4 has
+    # two); the extracted copy keeps that mode, and the next fetch could not
+    # overwrite it in place. The held copy is replaced, never written into.
     def copy_tree!
       staged_relpaths.each do |rel|
         destination = File.join(@dir, rel)
         FileUtils.mkdir_p(File.dirname(destination))
+        FileUtils.rm_f(destination) if File.file?(destination) && !File.writable?(destination)
         FileUtils.cp(File.join(@tree, rel), destination)
       end
     end

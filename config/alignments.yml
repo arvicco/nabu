@@ -628,6 +628,59 @@ nt:
     - { label: "CNTR Tati", document: "urn:nabu:cntr:tati" }
     - { label: "CNTR TheA", document: "urn:nabu:cntr:thea" }
     - { label: "CNTR Theo", document: "urn:nabu:cntr:theo" }
+    # The medieval Castilian New Testaments (biblia-medieval): E6 (copied ca.
+    # 1250, from the Vulgate) and Martín de Lucena's gospels and Pauline
+    # epistles (BNM 9556). Vulgate grid — measured against the held
+    # Clementine books on 2026-12-13: every numbered verse inside the
+    # Vulgate chapter; chapters exact MAT 28/28, MRK 16/16, LUK 24/24,
+    # ACT 28/28, ROM 16/16 in E6, the Lucena books likewise.
+    - label: "Biblia Medieval Escorial I.i.6 (E6)"
+      extractor: cts-verse
+      documents:
+        MATT: urn:nabu:biblia-medieval:e6:mat
+        MARK: urn:nabu:biblia-medieval:e6:mrk
+        LUKE: urn:nabu:biblia-medieval:e6:luk
+        JOHN: urn:nabu:biblia-medieval:e6:jhn
+        ACTS: urn:nabu:biblia-medieval:e6:act
+        ROM: urn:nabu:biblia-medieval:e6:rom
+        1COR: urn:nabu:biblia-medieval:e6:1co
+        2COR: urn:nabu:biblia-medieval:e6:2co
+        GAL: urn:nabu:biblia-medieval:e6:gal
+        EPH: urn:nabu:biblia-medieval:e6:eph
+        PHIL: urn:nabu:biblia-medieval:e6:php
+        COL: urn:nabu:biblia-medieval:e6:col
+        1THESS: urn:nabu:biblia-medieval:e6:1th
+        2THESS: urn:nabu:biblia-medieval:e6:2th
+        1TIM: urn:nabu:biblia-medieval:e6:1ti
+        2TIM: urn:nabu:biblia-medieval:e6:2ti
+        TIT: urn:nabu:biblia-medieval:e6:tit
+        PHILEM: urn:nabu:biblia-medieval:e6:phm
+        HEB: urn:nabu:biblia-medieval:e6:heb
+        JAS: urn:nabu:biblia-medieval:e6:jas
+        1PET: urn:nabu:biblia-medieval:e6:1pe
+        2PET: urn:nabu:biblia-medieval:e6:2pe
+        1JOHN: urn:nabu:biblia-medieval:e6:1jn
+        2JOHN: urn:nabu:biblia-medieval:e6:2jn
+        3JOHN: urn:nabu:biblia-medieval:e6:3jn
+        JUDE: urn:nabu:biblia-medieval:e6:jud
+        REV: urn:nabu:biblia-medieval:e6:rev
+    - label: "Biblia Medieval Martín de Lucena, Evangelios y epístolas paulinas (BNM 9556)"
+      extractor: cts-verse
+      documents:
+        MATT: urn:nabu:biblia-medieval:luc:mat
+        MARK: urn:nabu:biblia-medieval:luc:mrk
+        LUKE: urn:nabu:biblia-medieval:luc:luk
+        JOHN: urn:nabu:biblia-medieval:luc:jhn
+        ROM: urn:nabu:biblia-medieval:luc:rom
+        1COR: urn:nabu:biblia-medieval:luc:1co
+        2COR: urn:nabu:biblia-medieval:luc:2co
+        GAL: urn:nabu:biblia-medieval:luc:gal
+        2THESS: urn:nabu:biblia-medieval:luc:2th
+        1TIM: urn:nabu:biblia-medieval:luc:1ti
+        2TIM: urn:nabu:biblia-medieval:luc:2ti
+        TIT: urn:nabu:biblia-medieval:luc:tit
+        PHILEM: urn:nabu:biblia-medieval:luc:phm
+        HEB: urn:nabu:biblia-medieval:luc:heb
 
 # P11-5: the Old Testament work — Septuagint (Swete, already in the catalog
 # under first1k-greek's tlg0527) beside the Clementine Vulgate's OT books.
@@ -1069,6 +1122,384 @@ ot:
         MAL: urn:nabu:coptic-scriptorium:ot.mal.bohairic_ed    # 4 chapters (Greek)
         ISA: urn:nabu:coptic-scriptorium:ot.isa.bohairic_ed
         EZK: urn:nabu:coptic-scriptorium:ot.ezek.bohairic_ed
+    # The medieval Castilian Bibles (biblia-medieval, attribution class): one
+    # witness per manuscript the corpus's codex units name (23 here; the
+    # verses tagged to two codices, the untagged rows and the loose
+    # 15th-century fragments attest per-witness). The corpus numbers EVERY
+    # version on the Hebrew/Masoretic grid of its Hebrew Bible, the
+    # Vulgate-derived E6, E8 and General Estoria included. Measured
+    # read-only against the held OSHB books on 2026-12-13: 372 manuscript
+    # books, 183,336 verses, every verse inside the OSHB chapter grid except
+    # verse-0 headings and E8's 2 Chronicles 37 (the Prayer of Manasses,
+    # appended as a 37th chapter); 7,296 of 7,608 chapters end on the
+    # OSHB's exact last verse (the rest are the partial witnesses: the
+    # Fazienda's excerpts, the General Estoria's dropped glosses). So the
+    # Masoretic map mirrors the OSHB witness's conservative holdouts
+    # EXACTLY: 1KI/JER/DAN/PRO/JOL/MAL held out, EZR/NEH/ECC carry no work
+    # token, PSA rides the psalms work with the Masoretic remap. The
+    # deuterocanon follows the VULGATE grid instead (chapters exact against
+    # the held Clementine: TOB 14/14 and JDT 16/16 in E8, WIS 19/19 in E6,
+    # 2MA 15/15 in E3 and E6, BAR 5/5 in E6), so TOB/JDT/WIS/SIR/BAR/1MA/
+    # 2MA map exactly where the Vulgate witness maps them; 3 Esdras, the
+    # Letter of Jeremiah and the Esther/Daniel additions attest per-witness.
+    # "Not synced" until the first `nabu sync biblia-medieval`.
+    - label: "Biblia Medieval Fazienda de ultramar"
+      extractor: cts-verse
+      documents:
+        GEN: urn:nabu:biblia-medieval:faz:gen
+        EXO: urn:nabu:biblia-medieval:faz:exo
+        NUM: urn:nabu:biblia-medieval:faz:num
+        DEU: urn:nabu:biblia-medieval:faz:deu
+        JOS: urn:nabu:biblia-medieval:faz:jos
+        JDG: urn:nabu:biblia-medieval:faz:jdg
+        1SA: urn:nabu:biblia-medieval:faz:1sa
+        2SA: urn:nabu:biblia-medieval:faz:2sa
+        2KI: urn:nabu:biblia-medieval:faz:2ki
+        ISA: urn:nabu:biblia-medieval:faz:isa
+        EZK: urn:nabu:biblia-medieval:faz:ezk
+        HOS: urn:nabu:biblia-medieval:faz:hos
+        AMO: urn:nabu:biblia-medieval:faz:amo
+        OBA: urn:nabu:biblia-medieval:faz:oba
+        JON: urn:nabu:biblia-medieval:faz:jon
+        MIC: urn:nabu:biblia-medieval:faz:mic
+        ZEP: urn:nabu:biblia-medieval:faz:zep
+        HAG: urn:nabu:biblia-medieval:faz:hag
+        ZEC: urn:nabu:biblia-medieval:faz:zec
+        JOB: urn:nabu:biblia-medieval:faz:job
+        RUT: urn:nabu:biblia-medieval:faz:rut
+        LAM: urn:nabu:biblia-medieval:faz:lam
+        TOB: urn:nabu:biblia-medieval:faz:tob
+        JDT: urn:nabu:biblia-medieval:faz:jdt
+        1MA: urn:nabu:biblia-medieval:faz:1ma
+        2MA: urn:nabu:biblia-medieval:faz:2ma
+    - label: "Biblia Medieval Escorial I.i.6 (E6)"
+      extractor: cts-verse
+      documents:
+        ISA: urn:nabu:biblia-medieval:e6:isa
+        EZK: urn:nabu:biblia-medieval:e6:ezk
+        HOS: urn:nabu:biblia-medieval:e6:hos
+        AMO: urn:nabu:biblia-medieval:e6:amo
+        OBA: urn:nabu:biblia-medieval:e6:oba
+        JON: urn:nabu:biblia-medieval:e6:jon
+        MIC: urn:nabu:biblia-medieval:e6:mic
+        NAM: urn:nabu:biblia-medieval:e6:nam
+        HAB: urn:nabu:biblia-medieval:e6:hab
+        ZEP: urn:nabu:biblia-medieval:e6:zep
+        HAG: urn:nabu:biblia-medieval:e6:hag
+        ZEC: urn:nabu:biblia-medieval:e6:zec
+        SNG: urn:nabu:biblia-medieval:e6:sng
+        LAM: urn:nabu:biblia-medieval:e6:lam
+        WIS: urn:nabu:biblia-medieval:e6:wis
+        SIR: urn:nabu:biblia-medieval:e6:sir
+        BAR: urn:nabu:biblia-medieval:e6:bar
+        1MA: urn:nabu:biblia-medieval:e6:1ma
+        2MA: urn:nabu:biblia-medieval:e6:2ma
+    - label: "Biblia Medieval Escorial I.i.8 (E8)"
+      extractor: cts-verse
+      documents:
+        LEV: urn:nabu:biblia-medieval:e8:lev
+        NUM: urn:nabu:biblia-medieval:e8:num
+        DEU: urn:nabu:biblia-medieval:e8:deu
+        JOS: urn:nabu:biblia-medieval:e8:jos
+        JDG: urn:nabu:biblia-medieval:e8:jdg
+        1SA: urn:nabu:biblia-medieval:e8:1sa
+        2SA: urn:nabu:biblia-medieval:e8:2sa
+        2KI: urn:nabu:biblia-medieval:e8:2ki
+        JOB: urn:nabu:biblia-medieval:e8:job
+        RUT: urn:nabu:biblia-medieval:e8:rut
+        EST: urn:nabu:biblia-medieval:e8:est
+        1CH: urn:nabu:biblia-medieval:e8:1ch
+        2CH: urn:nabu:biblia-medieval:e8:2ch
+        TOB: urn:nabu:biblia-medieval:e8:tob
+        JDT: urn:nabu:biblia-medieval:e8:jdt
+    - label: "Biblia Medieval Escorial I.Y.6 (Levítico 1-6, E8's version)"
+      extractor: cts-verse
+      documents:
+        LEV: urn:nabu:biblia-medieval:yi6:lev
+    - label: "Biblia Medieval General Estoria I (ms. A)"
+      extractor: cts-verse
+      documents:
+        GEN: urn:nabu:biblia-medieval:ge1:gen
+        EXO: urn:nabu:biblia-medieval:ge1:exo
+        LEV: urn:nabu:biblia-medieval:ge1:lev
+        NUM: urn:nabu:biblia-medieval:ge1:num
+        DEU: urn:nabu:biblia-medieval:ge1:deu
+    - label: "Biblia Medieval General Estoria II (ms. K)"
+      extractor: cts-verse
+      documents:
+        JOS: urn:nabu:biblia-medieval:ge2k:jos
+        JDG: urn:nabu:biblia-medieval:ge2k:jdg
+    - label: "Biblia Medieval General Estoria II (ms. N)"
+      extractor: cts-verse
+      documents:
+        RUT: urn:nabu:biblia-medieval:ge2n:rut
+    - label: "Biblia Medieval General Estoria II (ms. R)"
+      extractor: cts-verse
+      documents:
+        JDG: urn:nabu:biblia-medieval:ge2r:jdg
+        1SA: urn:nabu:biblia-medieval:ge2r:1sa
+        2SA: urn:nabu:biblia-medieval:ge2r:2sa
+        RUT: urn:nabu:biblia-medieval:ge2r:rut
+    - label: "Biblia Medieval General Estoria III (ms. R)"
+      extractor: cts-verse
+      documents:
+        2KI: urn:nabu:biblia-medieval:ge3r:2ki
+        ISA: urn:nabu:biblia-medieval:ge3r:isa
+        EZK: urn:nabu:biblia-medieval:ge3r:ezk
+        HOS: urn:nabu:biblia-medieval:ge3r:hos
+        AMO: urn:nabu:biblia-medieval:ge3r:amo
+        JON: urn:nabu:biblia-medieval:ge3r:jon
+        MIC: urn:nabu:biblia-medieval:ge3r:mic
+        NAM: urn:nabu:biblia-medieval:ge3r:nam
+        JOB: urn:nabu:biblia-medieval:ge3r:job
+        SNG: urn:nabu:biblia-medieval:ge3r:sng
+        1CH: urn:nabu:biblia-medieval:ge3r:1ch
+        2CH: urn:nabu:biblia-medieval:ge3r:2ch
+        TOB: urn:nabu:biblia-medieval:ge3r:tob
+        WIS: urn:nabu:biblia-medieval:ge3r:wis
+    - label: "Biblia Medieval General Estoria III (Escorial Y.I.8)"
+      extractor: cts-verse
+      documents:
+        2KI: urn:nabu:biblia-medieval:yi8:2ki
+        ISA: urn:nabu:biblia-medieval:yi8:isa
+    - label: "Biblia Medieval General Estoria IV (ms. U)"
+      extractor: cts-verse
+      documents:
+        OBA: urn:nabu:biblia-medieval:ge4:oba
+        HAB: urn:nabu:biblia-medieval:ge4:hab
+        ZEP: urn:nabu:biblia-medieval:ge4:zep
+        HAG: urn:nabu:biblia-medieval:ge4:hag
+        ZEC: urn:nabu:biblia-medieval:ge4:zec
+        LAM: urn:nabu:biblia-medieval:ge4:lam
+        EST: urn:nabu:biblia-medieval:ge4:est
+        JDT: urn:nabu:biblia-medieval:ge4:jdt
+        SIR: urn:nabu:biblia-medieval:ge4:sir
+        BAR: urn:nabu:biblia-medieval:ge4:bar
+    - label: "Biblia Medieval General Estoria V (Escorial I.I.2)"
+      extractor: cts-verse
+      documents:
+        1MA: urn:nabu:biblia-medieval:ge5:1ma
+        2MA: urn:nabu:biblia-medieval:ge5:2ma
+    - label: "Biblia Medieval Escorial I.i.3 (E3)"
+      extractor: cts-verse
+      documents:
+        GEN: urn:nabu:biblia-medieval:e3:gen
+        EXO: urn:nabu:biblia-medieval:e3:exo
+        LEV: urn:nabu:biblia-medieval:e3:lev
+        NUM: urn:nabu:biblia-medieval:e3:num
+        DEU: urn:nabu:biblia-medieval:e3:deu
+        JOS: urn:nabu:biblia-medieval:e3:jos
+        JDG: urn:nabu:biblia-medieval:e3:jdg
+        1SA: urn:nabu:biblia-medieval:e3:1sa
+        2SA: urn:nabu:biblia-medieval:e3:2sa
+        2KI: urn:nabu:biblia-medieval:e3:2ki
+        ISA: urn:nabu:biblia-medieval:e3:isa
+        EZK: urn:nabu:biblia-medieval:e3:ezk
+        HOS: urn:nabu:biblia-medieval:e3:hos
+        AMO: urn:nabu:biblia-medieval:e3:amo
+        OBA: urn:nabu:biblia-medieval:e3:oba
+        JON: urn:nabu:biblia-medieval:e3:jon
+        MIC: urn:nabu:biblia-medieval:e3:mic
+        NAM: urn:nabu:biblia-medieval:e3:nam
+        HAB: urn:nabu:biblia-medieval:e3:hab
+        ZEP: urn:nabu:biblia-medieval:e3:zep
+        HAG: urn:nabu:biblia-medieval:e3:hag
+        ZEC: urn:nabu:biblia-medieval:e3:zec
+        JOB: urn:nabu:biblia-medieval:e3:job
+        RUT: urn:nabu:biblia-medieval:e3:rut
+        SNG: urn:nabu:biblia-medieval:e3:sng
+        LAM: urn:nabu:biblia-medieval:e3:lam
+        EST: urn:nabu:biblia-medieval:e3:est
+        1CH: urn:nabu:biblia-medieval:e3:1ch
+        2CH: urn:nabu:biblia-medieval:e3:2ch
+        1MA: urn:nabu:biblia-medieval:e3:1ma
+        2MA: urn:nabu:biblia-medieval:e3:2ma
+    - label: "Biblia Medieval Biblia de Ajuda"
+      extractor: cts-verse
+      documents:
+        GEN: urn:nabu:biblia-medieval:aju:gen
+        EXO: urn:nabu:biblia-medieval:aju:exo
+        LEV: urn:nabu:biblia-medieval:aju:lev
+        NUM: urn:nabu:biblia-medieval:aju:num
+        DEU: urn:nabu:biblia-medieval:aju:deu
+        JOS: urn:nabu:biblia-medieval:aju:jos
+        JDG: urn:nabu:biblia-medieval:aju:jdg
+    - label: "Biblia Medieval Escorial J.ii.19 (E19)"
+      extractor: cts-verse
+      documents:
+        GEN: urn:nabu:biblia-medieval:e19:gen
+        EXO: urn:nabu:biblia-medieval:e19:exo
+        LEV: urn:nabu:biblia-medieval:e19:lev
+        NUM: urn:nabu:biblia-medieval:e19:num
+        DEU: urn:nabu:biblia-medieval:e19:deu
+        JOS: urn:nabu:biblia-medieval:e19:jos
+        JDG: urn:nabu:biblia-medieval:e19:jdg
+        1SA: urn:nabu:biblia-medieval:e19:1sa
+        2SA: urn:nabu:biblia-medieval:e19:2sa
+        2KI: urn:nabu:biblia-medieval:e19:2ki
+    - label: "Biblia Medieval Escorial I.i.7 (E7)"
+      extractor: cts-verse
+      documents:
+        GEN: urn:nabu:biblia-medieval:e7:gen
+        EXO: urn:nabu:biblia-medieval:e7:exo
+        LEV: urn:nabu:biblia-medieval:e7:lev
+        NUM: urn:nabu:biblia-medieval:e7:num
+        DEU: urn:nabu:biblia-medieval:e7:deu
+        JOS: urn:nabu:biblia-medieval:e7:jos
+        JDG: urn:nabu:biblia-medieval:e7:jdg
+        1SA: urn:nabu:biblia-medieval:e7:1sa
+        2SA: urn:nabu:biblia-medieval:e7:2sa
+        2KI: urn:nabu:biblia-medieval:e7:2ki
+    - label: "Biblia Medieval Escorial I.i.5 (E5)"
+      extractor: cts-verse
+      documents:
+        ISA: urn:nabu:biblia-medieval:e5:isa
+        EZK: urn:nabu:biblia-medieval:e5:ezk
+        HOS: urn:nabu:biblia-medieval:e5:hos
+        AMO: urn:nabu:biblia-medieval:e5:amo
+        OBA: urn:nabu:biblia-medieval:e5:oba
+        JON: urn:nabu:biblia-medieval:e5:jon
+        MIC: urn:nabu:biblia-medieval:e5:mic
+        NAM: urn:nabu:biblia-medieval:e5:nam
+        HAB: urn:nabu:biblia-medieval:e5:hab
+        ZEP: urn:nabu:biblia-medieval:e5:zep
+        HAG: urn:nabu:biblia-medieval:e5:hag
+        ZEC: urn:nabu:biblia-medieval:e5:zec
+        JOB: urn:nabu:biblia-medieval:e5:job
+        RUT: urn:nabu:biblia-medieval:e5:rut
+        SNG: urn:nabu:biblia-medieval:e5:sng
+        LAM: urn:nabu:biblia-medieval:e5:lam
+        EST: urn:nabu:biblia-medieval:e5:est
+        1CH: urn:nabu:biblia-medieval:e5:1ch
+        2CH: urn:nabu:biblia-medieval:e5:2ch
+    - label: "Biblia Medieval Biblia de Évora (Ev)"
+      extractor: cts-verse
+      documents:
+        JOB: urn:nabu:biblia-medieval:ev:job
+        SNG: urn:nabu:biblia-medieval:ev:sng
+        LAM: urn:nabu:biblia-medieval:ev:lam
+        EST: urn:nabu:biblia-medieval:ev:est
+        1CH: urn:nabu:biblia-medieval:ev:1ch
+        2CH: urn:nabu:biblia-medieval:ev:2ch
+    - label: "Biblia Medieval Biblia de Oxford"
+      extractor: cts-verse
+      documents:
+        JOS: urn:nabu:biblia-medieval:oxfor:jos
+        JDG: urn:nabu:biblia-medieval:oxfor:jdg
+        1SA: urn:nabu:biblia-medieval:oxfor:1sa
+        2SA: urn:nabu:biblia-medieval:oxfor:2sa
+        2KI: urn:nabu:biblia-medieval:oxfor:2ki
+        RUT: urn:nabu:biblia-medieval:oxfor:rut
+    - label: "Biblia Medieval Escorial I.i.4 (E4)"
+      extractor: cts-verse
+      documents:
+        GEN: urn:nabu:biblia-medieval:e4:gen
+        EXO: urn:nabu:biblia-medieval:e4:exo
+        LEV: urn:nabu:biblia-medieval:e4:lev
+        NUM: urn:nabu:biblia-medieval:e4:num
+        DEU: urn:nabu:biblia-medieval:e4:deu
+        JOS: urn:nabu:biblia-medieval:e4:jos
+        JDG: urn:nabu:biblia-medieval:e4:jdg
+        1SA: urn:nabu:biblia-medieval:e4:1sa
+        2SA: urn:nabu:biblia-medieval:e4:2sa
+        2KI: urn:nabu:biblia-medieval:e4:2ki
+        ISA: urn:nabu:biblia-medieval:e4:isa
+        EZK: urn:nabu:biblia-medieval:e4:ezk
+        HOS: urn:nabu:biblia-medieval:e4:hos
+        AMO: urn:nabu:biblia-medieval:e4:amo
+        OBA: urn:nabu:biblia-medieval:e4:oba
+        JON: urn:nabu:biblia-medieval:e4:jon
+        MIC: urn:nabu:biblia-medieval:e4:mic
+        NAM: urn:nabu:biblia-medieval:e4:nam
+        HAB: urn:nabu:biblia-medieval:e4:hab
+        ZEP: urn:nabu:biblia-medieval:e4:zep
+        HAG: urn:nabu:biblia-medieval:e4:hag
+        ZEC: urn:nabu:biblia-medieval:e4:zec
+        JOB: urn:nabu:biblia-medieval:e4:job
+        RUT: urn:nabu:biblia-medieval:e4:rut
+        SNG: urn:nabu:biblia-medieval:e4:sng
+        LAM: urn:nabu:biblia-medieval:e4:lam
+        EST: urn:nabu:biblia-medieval:e4:est
+        1CH: urn:nabu:biblia-medieval:e4:1ch
+        2CH: urn:nabu:biblia-medieval:e4:2ch
+        TOB: urn:nabu:biblia-medieval:e4:tob
+        JDT: urn:nabu:biblia-medieval:e4:jdt
+        WIS: urn:nabu:biblia-medieval:e4:wis
+        SIR: urn:nabu:biblia-medieval:e4:sir
+        1MA: urn:nabu:biblia-medieval:e4:1ma
+        2MA: urn:nabu:biblia-medieval:e4:2ma
+    - label: "Biblia Medieval Biblia de la Biblioteca Nacional 10288 (BNM)"
+      extractor: cts-verse
+      documents:
+        ISA: urn:nabu:biblia-medieval:10288:isa
+        EZK: urn:nabu:biblia-medieval:10288:ezk
+        HOS: urn:nabu:biblia-medieval:10288:hos
+        AMO: urn:nabu:biblia-medieval:10288:amo
+        OBA: urn:nabu:biblia-medieval:10288:oba
+        JON: urn:nabu:biblia-medieval:10288:jon
+        MIC: urn:nabu:biblia-medieval:10288:mic
+        NAM: urn:nabu:biblia-medieval:10288:nam
+        HAB: urn:nabu:biblia-medieval:10288:hab
+        ZEP: urn:nabu:biblia-medieval:10288:zep
+        HAG: urn:nabu:biblia-medieval:10288:hag
+        ZEC: urn:nabu:biblia-medieval:10288:zec
+        JOB: urn:nabu:biblia-medieval:10288:job
+        SNG: urn:nabu:biblia-medieval:10288:sng
+        LAM: urn:nabu:biblia-medieval:10288:lam
+        1CH: urn:nabu:biblia-medieval:10288:1ch
+        2CH: urn:nabu:biblia-medieval:10288:2ch
+        WIS: urn:nabu:biblia-medieval:10288:wis
+        SIR: urn:nabu:biblia-medieval:10288:sir
+        2MA: urn:nabu:biblia-medieval:10288:2ma
+    - label: "Biblia Medieval Biblia de la Real Academia de la Historia 87 (RAH)"
+      extractor: cts-verse
+      documents:
+        ISA: urn:nabu:biblia-medieval:rah87:isa
+        EZK: urn:nabu:biblia-medieval:rah87:ezk
+        HOS: urn:nabu:biblia-medieval:rah87:hos
+        AMO: urn:nabu:biblia-medieval:rah87:amo
+        OBA: urn:nabu:biblia-medieval:rah87:oba
+        JON: urn:nabu:biblia-medieval:rah87:jon
+        MIC: urn:nabu:biblia-medieval:rah87:mic
+        NAM: urn:nabu:biblia-medieval:rah87:nam
+        HAB: urn:nabu:biblia-medieval:rah87:hab
+        ZEP: urn:nabu:biblia-medieval:rah87:zep
+        HAG: urn:nabu:biblia-medieval:rah87:hag
+        ZEC: urn:nabu:biblia-medieval:rah87:zec
+        1MA: urn:nabu:biblia-medieval:rah87:1ma
+        2MA: urn:nabu:biblia-medieval:rah87:2ma
+    - label: "Biblia Medieval Biblia de Arragel (Biblia de Alba)"
+      extractor: cts-verse
+      documents:
+        GEN: urn:nabu:biblia-medieval:alb:gen
+        EXO: urn:nabu:biblia-medieval:alb:exo
+        LEV: urn:nabu:biblia-medieval:alb:lev
+        NUM: urn:nabu:biblia-medieval:alb:num
+        DEU: urn:nabu:biblia-medieval:alb:deu
+        JOS: urn:nabu:biblia-medieval:alb:jos
+        JDG: urn:nabu:biblia-medieval:alb:jdg
+        1SA: urn:nabu:biblia-medieval:alb:1sa
+        2SA: urn:nabu:biblia-medieval:alb:2sa
+        2KI: urn:nabu:biblia-medieval:alb:2ki
+        ISA: urn:nabu:biblia-medieval:alb:isa
+        EZK: urn:nabu:biblia-medieval:alb:ezk
+        HOS: urn:nabu:biblia-medieval:alb:hos
+        AMO: urn:nabu:biblia-medieval:alb:amo
+        OBA: urn:nabu:biblia-medieval:alb:oba
+        JON: urn:nabu:biblia-medieval:alb:jon
+        MIC: urn:nabu:biblia-medieval:alb:mic
+        NAM: urn:nabu:biblia-medieval:alb:nam
+        HAB: urn:nabu:biblia-medieval:alb:hab
+        ZEP: urn:nabu:biblia-medieval:alb:zep
+        HAG: urn:nabu:biblia-medieval:alb:hag
+        ZEC: urn:nabu:biblia-medieval:alb:zec
+        JOB: urn:nabu:biblia-medieval:alb:job
+        RUT: urn:nabu:biblia-medieval:alb:rut
+        SNG: urn:nabu:biblia-medieval:alb:sng
+        LAM: urn:nabu:biblia-medieval:alb:lam
+        EST: urn:nabu:biblia-medieval:alb:est
+        1CH: urn:nabu:biblia-medieval:alb:1ch
+        2CH: urn:nabu:biblia-medieval:alb:2ch
     # P152: the Elizabeth Bible's OT (getBible csielizabeth, open) — the ot
     # hub's CHURCH SLAVONIC leg, a modernized-spelling rendering of the 1757
     # edition, Synodal versification. Spot-check read-only against the held
@@ -1338,3 +1769,97 @@ psalms:
       extractor: cts-verse
       documents:
         PSA: urn:nabu:elizabeth-bible:ps  # Greek numbering
+    # The medieval Castilian psalters (biblia-medieval): Hebrew/Masoretic
+    # numbering on the corpus's own grid (Psalm 23:1 is the shepherd verse in
+    # E3, E5, E8, Évora, Arragel, BNM 10288 and the General Estoria; every
+    # verse sits inside the held OSHB psalm), so each rides the SAME
+    # Hebrew→Greek remap as the OSHB and WEB witnesses above; the LXX
+    # join/split psalms drop and attest per-witness.
+    - label: "Biblia Medieval Escorial I.i.8 (E8)"
+      extractor: cts-verse
+      numbering:
+        system: "Hebrew (Masoretic)"
+        ranges:
+          - { from: 1, to: 8, shift: 0 }       # Hebrew 1–8 = Greek 1–8
+          - { from: 11, to: 113, shift: -1 }   # Hebrew 11–113 = Greek 10–112
+          - { from: 117, to: 146, shift: -1 }  # Hebrew 117–146 = Greek 116–145
+          - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
+      documents:
+        PSA: urn:nabu:biblia-medieval:e8:psa
+    - label: "Biblia Medieval General Estoria III (ms. R)"
+      extractor: cts-verse
+      numbering:
+        system: "Hebrew (Masoretic)"
+        ranges:
+          - { from: 1, to: 8, shift: 0 }       # Hebrew 1–8 = Greek 1–8
+          - { from: 11, to: 113, shift: -1 }   # Hebrew 11–113 = Greek 10–112
+          - { from: 117, to: 146, shift: -1 }  # Hebrew 117–146 = Greek 116–145
+          - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
+      documents:
+        PSA: urn:nabu:biblia-medieval:ge3r:psa
+    - label: "Biblia Medieval Escorial I.i.3 (E3)"
+      extractor: cts-verse
+      numbering:
+        system: "Hebrew (Masoretic)"
+        ranges:
+          - { from: 1, to: 8, shift: 0 }       # Hebrew 1–8 = Greek 1–8
+          - { from: 11, to: 113, shift: -1 }   # Hebrew 11–113 = Greek 10–112
+          - { from: 117, to: 146, shift: -1 }  # Hebrew 117–146 = Greek 116–145
+          - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
+      documents:
+        PSA: urn:nabu:biblia-medieval:e3:psa
+    - label: "Biblia Medieval Escorial I.i.5 (E5)"
+      extractor: cts-verse
+      numbering:
+        system: "Hebrew (Masoretic)"
+        ranges:
+          - { from: 1, to: 8, shift: 0 }       # Hebrew 1–8 = Greek 1–8
+          - { from: 11, to: 113, shift: -1 }   # Hebrew 11–113 = Greek 10–112
+          - { from: 117, to: 146, shift: -1 }  # Hebrew 117–146 = Greek 116–145
+          - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
+      documents:
+        PSA: urn:nabu:biblia-medieval:e5:psa
+    - label: "Biblia Medieval Biblia de Évora (Ev)"
+      extractor: cts-verse
+      numbering:
+        system: "Hebrew (Masoretic)"
+        ranges:
+          - { from: 1, to: 8, shift: 0 }       # Hebrew 1–8 = Greek 1–8
+          - { from: 11, to: 113, shift: -1 }   # Hebrew 11–113 = Greek 10–112
+          - { from: 117, to: 146, shift: -1 }  # Hebrew 117–146 = Greek 116–145
+          - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
+      documents:
+        PSA: urn:nabu:biblia-medieval:ev:psa
+    - label: "Biblia Medieval Escorial I.i.4 (E4)"
+      extractor: cts-verse
+      numbering:
+        system: "Hebrew (Masoretic)"
+        ranges:
+          - { from: 1, to: 8, shift: 0 }       # Hebrew 1–8 = Greek 1–8
+          - { from: 11, to: 113, shift: -1 }   # Hebrew 11–113 = Greek 10–112
+          - { from: 117, to: 146, shift: -1 }  # Hebrew 117–146 = Greek 116–145
+          - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
+      documents:
+        PSA: urn:nabu:biblia-medieval:e4:psa
+    - label: "Biblia Medieval Biblia de la Biblioteca Nacional 10288 (BNM)"
+      extractor: cts-verse
+      numbering:
+        system: "Hebrew (Masoretic)"
+        ranges:
+          - { from: 1, to: 8, shift: 0 }       # Hebrew 1–8 = Greek 1–8
+          - { from: 11, to: 113, shift: -1 }   # Hebrew 11–113 = Greek 10–112
+          - { from: 117, to: 146, shift: -1 }  # Hebrew 117–146 = Greek 116–145
+          - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
+      documents:
+        PSA: urn:nabu:biblia-medieval:10288:psa
+    - label: "Biblia Medieval Biblia de Arragel (Biblia de Alba)"
+      extractor: cts-verse
+      numbering:
+        system: "Hebrew (Masoretic)"
+        ranges:
+          - { from: 1, to: 8, shift: 0 }       # Hebrew 1–8 = Greek 1–8
+          - { from: 11, to: 113, shift: -1 }   # Hebrew 11–113 = Greek 10–112
+          - { from: 117, to: 146, shift: -1 }  # Hebrew 117–146 = Greek 116–145
+          - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
+      documents:
+        PSA: urn:nabu:biblia-medieval:alb:psa

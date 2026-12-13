@@ -1,0 +1,25 @@
+mayhew-skeat:
+  adapter: Nabu::Adapters::MayhewSkeat
+  adopted: "2026-12-13"
+  axes: [germanic]
+  wired: true    # first sync verified 2026-12-13. EXPECT 1 dictionary doc → 11,249 enm entries (11,167 articles +
+                 # 82 addenda articles printed in place), 0 errored, 0 rule skips;
+                 # 4,233 crossrefs, all resolved by anchor; eyeball
+                 # `nabu define sweuen --lang enm` ("dream" — the book prints u for
+                 # consonantal v), then flip. sha256 pin at the census fetch
+                 # 2026-12-13:
+                 # b21f8a6537dcb6956516d3b13dabc8c6a688fb517208ce24cb9e970dc8229c86
+                 # (2,603,357 B, Last-Modified 2024-10-28).
+  # A. L. Mayhew & W. W. Skeat, A Concise Dictionary of Middle English from
+  # A.D. 1150 to 1580 (Oxford, 1888) — Project Gutenberg ebook 10625, the
+  # HTML edition, one GET from the project's mirror gutenberg.pglaf.org (the
+  # robot policy sends automated clients to the mirrors). Licence: the
+  # catalogue page reads "Copyright Status: Public domain in the USA." (the
+  # authors died 1916 and 1912); the Project Gutenberg License §1.C: "we do
+  # not claim a right to prevent you from copying, distributing, performing,
+  # displaying or creating derivative works based on the work as long as all
+  # references to Project Gutenberg are removed" — the parse keeps the
+  # dictionary region only → license_class open. Middle English headwords,
+  # English glosses, etymology notes and the cited texts' sigla; beside
+  # med-headwords, deliberately unmerged. Family gutenberg-html.
+  sync_policy: manual

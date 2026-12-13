@@ -1,0 +1,14 @@
+sources:
+  bdb-full:
+    # lect: identity hbo — the shelf language is the claim (the Hebrew of
+    # the Old Testament, the book's own scope); no stage is asserted.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Brown–Driver–Briggs is a Biblical Hebrew–English lexicon"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no dates; the
+        print's own year (Oxford, 1906) is edition-class, which the inference law excludes;
+        every reference it gives is a Tanakh verse, minted as a citation onto the held oshb
+        text, not a date"}
+    places: {posture: unplaced, note: "place and people names of the Hebrew Bible ride entry
+        bodies, never a document place"}
+    script: {posture: implied, note: "pointed Hebrew square script for the headwords and
+        quotations, English prose — the script the language implies"}

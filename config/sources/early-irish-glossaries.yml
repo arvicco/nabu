@@ -1,0 +1,23 @@
+early-irish-glossaries:
+  adapter: Nabu::Adapters::EarlyIrishGlossaries
+  adopted: "2026-12-13"
+  axes: [celtic]
+  wired: true    # first sync verified 2026-12-13. EXPECT at first sync (dry parse of the full archive, 2026-12-13):
+                 # 18 documents / 9,825 passages (sga 9,822 · lat 3; 73,617 tokens, 9,818 headword lemmas), 0 errors;
+                 # probe `nabu show urn:nabu:early-irish-glossaries:Y:1` and
+                 # `nabu search "talmuidecht"` (→ …:Y:1, "Corm. Y 1")
+  sync_policy: manual
+  # The Early Irish Glossaries Database (Paul Russell, Pádraic Moran,
+  # Sharon Arbuthnot; Cambridge, 2006–2009; version 3.3, 2023): Sanas
+  # Cormaic, O'Mulconry's Glossary, Dúil Dromma Cetta, Loman and Irsan —
+  # medieval Irish glossaries "compiled from the seventh or eighth century
+  # onwards" — in 18 manuscript versions, one TEI file each, Zenodo record
+  # 8262354 (2023-08-18). Each file FileFetched into its own folder and
+  # sha256-pinned in the adapter. Document = version, passage = entry
+  # (headword + explanation), cited "Corm. Y 1234" =
+  # urn:nabu:early-irish-glossaries:Y:1234; headwords carry the project's
+  # normalized lemmas as gold tokens.
+  # Licence: the Zenodo record's license field "cc-by-4.0" (Creative Commons
+  # Attribution 4.0 International); the project's downloads page: "Any use
+  # of the text should be appropriately acknowledged." → class attribution
+  # (read 2026-12-13).

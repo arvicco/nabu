@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="http://www.textonline.org/files/abbott-smith/abbott-smith.xsl"?>
+<TEI xmlns="http://www.crosswire.org/2008/TEIOSIS/namespace" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.crosswire.org/2008/TEIOSIS/namespace http://www.crosswire.org/OSIS/teiP5osis.1.4.xsd">
+ <teiHeader>
+ <fileDesc>
+  <titleStmt>
+   <title>A MANUAL GREEK LEXICON OF THE NEW TESTAMENT</title>
+   <author>G. ABBOTT-SMITH</author>
+  </titleStmt>
+  <editionStmt>
+   <edition>1st</edition>
+  </editionStmt>
+  <publicationStmt>
+   <publisher>New York: Charles Scribner's Sons</publisher>
+   <date>1922</date>
+  </publicationStmt>
+  <sourceDesc>
+   <p>http://archive.org/details/manualgreeklexic00abborich</p>
+  </sourceDesc>
+ </fileDesc>
+ </teiHeader>
+ <text>
+ <front> 
+ Version 0.1, July 27, 2012
+   
+<pb n="iii" />
+ <titlePage>
+<docTitle><titlePart type="main">A<lb/>  MANUAL <lb/> GREEK LEXICON<lb/> OF THE <lb/>NEW TESTAMENT</titlePart></docTitle>
+ <byline>BY <lb/><docAuthor>G. ABBOTT-SMITH, D.D., D.C.L.</docAuthor><lb/>PROFESSOR OF NEW TESTAMENT LITERATURE IN THE MONTREAL DIOCESAN<lb/> THEOLOGICAL COLLEGE AND ASSISTANT PROFESSOR IN THE<lb/> ORIENTAL DEPARTMENT IN MCGILL UNIVERSITY</byline>
+ <docImprint>
+  <name type="place">NEW YORK</name><lb/><name>CHARLES SCRIBNER'S SONS</name><lb/> 
+  <date>1922</date>
+<pb n="iv" /><lb />Printed in the United States of America
+ </docImprint>
+ </titlePage>
+<pb n="v" />
+ <div type="letter">
+ <head type="heading2">Α</head>
+ <entry n="α|G1"><form><orth>Α, α, ἄλφα</orth> (q.v.), <foreign xml:lang="grc">τό</foreign>, indecl., </form><sense><def>alpha</def>, the first letter of the Greek alphabet. As a numeral, <foreign xml:lang="grc">α ́</foreign> = 1, <foreign xml:lang="grc">α</foreign> = 1000. As a prefix, it appears to have at least two and perhaps three distinct senses: </sense><sense n="1">1. <foreign xml:lang="grc">ἀ-</foreign> (before a vowel, <foreign xml:lang="grc">ἀν-</foreign>) <def>negative</def>, as in <foreign xml:lang="grc">ἄ-γνωστος, ἄ-δικος</foreign>. </sense><sense n="2">2. <foreign xml:lang="grc">ἀ-, ἁ-</foreign> <def>copulative</def>, indicating community and fellowship, as in <foreign xml:lang="grc">ἁ-πλοῦς, ἀ-κολουθέω, ἀ-δελφός</foreign>. </sense> <sense n="3">3. An intensive force (LS, s. <foreign xml:lang="grc">α</foreign>), as in <foreign xml:lang="grc">ἀ-τενίζω</foreign> is sometimes assumed (but v. Boisacq, s.v.).</sense></entry>

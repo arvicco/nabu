@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-stylesheet href="../transform/glossaire_html.xsl" type="text/xsl"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title/>
+      </titleStmt>
+      <publicationStmt>
+        <p/>
+      </publicationStmt>
+      <sourceDesc>
+        <p/>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <entry xml:id="A" rend="carpentier">
+        <form><orth type="lemma">A</orth></form><dictScrap><form rend="b">A</form> pour En. <hi rend="i">Dire à secret</hi>, en secret. Gl. <ref>A secretis</ref>.</dictScrap>
+      </entry>
+      <entry xml:id="A_AIS" rend="henschel">
+        <form><orth type="lemma">A AIS</orth></form><dictScrap><form rend="b">A AIS</form>, A poil. Gl. <ref target="AISIENTIA">Aisientia</ref>. Voyez <ref target="#AIS">Ais</ref>.</dictScrap>
+      </entry>
+      <entry xml:id="AACHIER" rend="carpentier">
+        <form><orth type="lemma">AACHIER</orth></form><dictScrap><form rend="b">AACHIER</form>, Attirer, engager. Gl. <ref target="ALLECTATIO">Allectatio</ref>. <add>La racine de ces deux mots est le lat. <ref cRef="ESCA">Esca</ref>. Voyez <ref target="#AESCHIER">Aeschier</ref>, et Rayn. tom. III, pag. 142a, aux mots <hi rend="i">Adesc</hi> et <hi rend="i">Adescar</hi>.</add></dictScrap>
+      </entry>
+      <entry xml:id="AAGIE" rend="carpentier">
+        <form><orth type="lemma">AAGIÉ</orth></form><dictScrap><form rend="b">AAGIÉ</form>, Majeur. Il se dit aussi des animaux sevrés. Gl. <ref target="AAGIATUS">Aagiatus</ref>, <add><hi rend="i">Ætas Baroniæ</hi></add> et <hi rend="i">Sequela 7.</hi></dictScrap>
+      </entry>
+      <entry xml:id="AAISIER" rend="carpentier">
+        <form><orth type="lemma">AAISIER</orth></form><dictScrap><form rend="b">AAISIER</form>, Accorder l'usage de quelque chose, prêter. Gl. <ref target="AAISIENTIA">Aaisientia</ref>.</dictScrap>
+      </entry>
+      <entry xml:id="CHAMBERLAIN" rend="carpentier">
+        <form><orth type="lemma">CHAMBERLAIN</orth></form><dictScrap><form rend="b">CHAMBERLAIN</form>, <form rend="sc">Chamberlenc</form>, Chambellan. Gl. <ref target="ABATIS">Abatis</ref>, <ref target="CAMBELLANUS">Cambellanus</ref>, et <ref cRef="CAMERARIUS">Camerarius</ref>. <add>Enfants Haymon, vers 563 : <quote><l>En une chambre vint, son chamberlin hucha.</l></quote></add></dictScrap>
+      </entry>
+      <entry xml:id="CHEVEL1" rend="carpentier">
+        <form><orth type="lemma">CHEVEL</orth><num>1.</num></form><dictScrap><form rend="b"><num>1.</num> CHEVEL</form>. <form rend="sc">Fief chevel</form>, Celui qui relève nûment du roi. Gl. <ref>Feudum capitale</ref> sous <ref target="FEUDUM">Feudum</ref>.</dictScrap>
+      </entry>
+    </body>
+  </text>
+</TEI>

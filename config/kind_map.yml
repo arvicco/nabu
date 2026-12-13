@@ -2242,6 +2242,59 @@ sources:
       "DC 1585": catechesis           # Ta kratki wirtemberski catechismvs — the short Württemberg catechism
       "TfC 1595": catechesis          # Ta celi catehismvs, eni psalmi — the catechism-hymnal composite
       "ZK 1595": catechesis           # Katechismvs doctoria Martina Luthra — Luther's catechism (Znojilšek)
+  cometa:             # the record's own work titles, one manuscript's works "; "-joined in
+    #                   metadata "works" (the global ";" split cuts them apart). 17 manuscripts,
+    #                   28 titles (2026-12-13); witness sigla ride "witness", never the title.
+    metadata: works
+    map:
+      # -- romance, epic, verse narrative
+      "Le Roman de Flamenca": literary/narrative/novel       # verse romance of jealousy and
+      #                                                         courtly love — the romance is the novel sub
+      "Roman de Philomena": [literary/narrative, historiography]  # 2 — Charlemagne's taking of
+      #   Carcassonne and Narbonne and the founding of Lagrasse, a legendary prose history
+      "Chanson de la Croisade contre les Albigeois": [historiography/chronicle, literary/narrative/epic]
+      #   the crusade told in epic laisses: a verse chronicle in chanson-de-geste form
+      "Traduction occitane de l’Évangile de Nicodème": literary/narrative  # verse retelling of the
+      #   apocryphal gospel (Passion, Descent into Hell) — not canonical scripture
+      "traduction occitane de la légende du bois de la Croix": literary/narrative/tale  # the legend
+      #   of the Cross's wood from Adam's grave to Calvary
+      # -- lyric and didactic verse
+      "Tenson entre Aicart et Girard": literary/poetry       # a troubadour debate poem (tenso)
+      "Trepas du roy Robert de Sicile, comte de Provence": literary/poetry  # a planh: secular lament
+      #   in verse on Robert of Anjou's death — not addressed to the divine
+      "traduction occitane (version B) du poème français sur les quinze signes de la fin du monde : Los XV signes que veno": literary/poetry
+      #   the Fifteen Signs before Doomsday, a didactic poem
+      "Version occitane des Plaintes de la Vierge": hymn-prayer/lament  # planctus Mariae — Mary's
+      #   lament at the Cross, the devotional lament the hymn-prayer head names
+      "Planh de la Vierge": hymn-prayer/lament               # the same genre, a second planh
+      "le repentir du pécheur": hymn-prayer/prayer           # a penitent's confession addressed to God
+      # -- saints' lives
+      "La Vida de Santa Enimia": hagiography/vita            # verse life of St Enimia
+      "Vida de sant Honorat": hagiography/vita               # Raimon Feraut's verse life of St
+      "La vida de sant Honorat": hagiography/vita            #   Honoratus of Lérins (3 witnesses)
+      "La vie de sainte Douceline": hagiography/vita         # prose life of the Beguine Douceline
+      "Vie de saint Elzéar": hagiography/vita
+      "Vie de Sainte Delphine": hagiography/vita
+      "Barlam et Josaphas": hagiography/vita                 # the Christianized Buddha legend, told
+      #                                                         as the two saints' life
+      # -- religious prose
+      "Libre de vicis et de vertutz, rédaction A": theology/treatise  # the moral treatise of vices
+      #   and virtues (the Somme le roi tradition)
+      "Traduction d’une vision de Marguerite d’Oingt": theology  # a Carthusian prioress's
+      #   visionary prose, translated
+      "Fragment de sermon, en occitan": sermon
+      "Début d’une prétendue Lettre de Jesus Crist": letter  # the apocryphal letter from heaven —
+      #   a letter by form, the title's own word
+      "doctrinal": catechesis                                # a doctrinal: instruction in the faith
+      # -- learned prose
+      "Las leys d’amors": [lexical/grammar, literary/essay/criticism]  # the Toulouse Consistori's
+      #   grammar and poetics of Occitan verse
+      "traduction occitane de la Mulomedicina": scholarly/medicine  # veterinary medicine for horses
+      "traité de diététique en occitan": scholarly/medicine
+      "la recepta del vi": scholarly/recipe                  # a recipe for wine
+      # -- law
+      "Les sentences arbitrales entre l’abbé de Saint-Géraud et les consuls de cette ville (1280 et 1298)": legal/court
+      #   two arbitration awards between Aurillac's abbot and its consuls
   vulgate:
     source_kind: scripture
   prague-bible-1488:
@@ -2334,6 +2387,12 @@ sources:
     source_kind: scholarly/commentary   # P126: the glosses ARE a commentary on Priscian's
     #                                     grammar (Hofman's edition title: "The Sankt Gall
     #                                     Priscian Commentary")
+  wurzburg-glosses:
+    source_kind: scholarly/commentary   # the glosses ARE a running commentary on the Pauline
+    #                                     epistles (the stgall-priscian fold on the same desk)
+  early-irish-glossaries:
+    source_kind: lexical/glossary   # Sanas Cormaic, O'Mulconry, Dúil Dromma Cetta, Loman,
+    #                                 Irsan: medieval headword-and-explanation glossaries
   archiv-slav-phil:
     source_kind: scholarly   # Jagić's Archiv für slavische Philologie volumes
   analecta-hymnica:
@@ -2352,6 +2411,10 @@ sources:
     source_kind: scripture   # P152: the Elizabeth Bible, the whole source is the Bible
   arak29-bible:
     source_kind: scripture   # the Classical Armenian Bible: every document a Bible book
+  biblia-medieval:
+    source_kind: scripture   # the medieval Castilian Bibles: every document one manuscript's
+    #                          book (the General Estoria's biblical parts are carried with
+    #                          upstream's glosses already removed, so they are scripture too)
   sblgnt:
     source_kind: scripture
   macula-greek:
@@ -4891,3 +4954,23 @@ sources:
       "단비": ritual                             # 16
       # 사적비 (85), 기적비 (27), 기념비 (36) — a place's or an event's record stele — have
       # no house class (no commemorative head) and stay unmapped, counted.
+  matenagirk:         # census 2026-12-13: the per-author genre label of Matenagirk::WORKS, one per
+    #                   single-genre author file (10 of 13; the mixed files make no claim), named
+    #                   from each file's own opening heading (ՃԱՌՔ, ՊԱՏՄՈՒԹԻՒՆ, ԹՈՒՂԹ …)
+    facet: genre
+    map:
+      "homilies": sermon/homily                  # 3 — Grigor's Yačaxapatum, Mambre's and Mandakuni's
+      #                                            Čaṙkʿ: discourses composed for delivery
+      "history": historiography                  # 4 — the Buzandaran, Agatʿangełos, Movsēs, Łazar
+      "vita": hagiography/vita                   # 1 — Koriun's Life of Mashtots, the saint's life
+      "refutation": theology/polemic             # 1 — Eznik's Refutation of the Sects: a named error
+      #                                            refuted (the polemic sub)
+      "letter": letter                           # 1 — Giwt's letter to Vačʿē
+  manroto:            # census 2026-12-13: the archive's own name for itself, carried by all 180
+    #                   fascicles (each opens TONGKI FUKA SINDAHA HERGEN I DANGSE)
+    facet: genre
+    map:
+      "dangse": historiography/annals            # 180 — the court's dated day-by-day record of the
+      #                                            reigns (the 滿洲實錄 "veritable records" fold of
+      #                                            mnc-wikisource): the records themselves, letters
+      #                                            and edicts entered under their days

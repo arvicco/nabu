@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml [
+<!ENTITY aolig "AO-LIG">
+<!ENTITY aoligacute "ÁO-LIG">
+]>
+<?oxygen RNGSchema="eigp.rng" type="xml"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Dúil Dromma Cetta, version D1</title>
+            <respStmt>
+               <resp>Early Irish Glossaries Project</resp>
+               <name>Paul Russell</name>
+               <name>Sharon Arbuthnot</name>
+               <name>Pádraic Moran</name>
+            </respStmt>
+            <funder>Arts and Humanities Research Council</funder>
+         </titleStmt>
+         <editionStmt>
+            <edition>Electronic edition prepared by the Early Irish Glossaries Project</edition>
+            <respStmt>
+               <resp>First draft</resp>
+               <name>Pádraic Moran</name>
+            </respStmt>
+            <!--
+               <respStmt>
+               <resp>Proofing</resp>
+               <name>TO FOLLOW</name>
+            </respStmt>
+            -->
+         </editionStmt>
+         <publicationStmt>
+            <publisher><ref target="http://www.asnc.cam.ac.uk/irishglossaries/">Early Irish Glossaries Project</ref></publisher>
+            <pubPlace>Cambridge</pubPlace>
+            <address>
+               <addrLine>Department of Anglo-Saxon, Norse and Celtic</addrLine>
+               <addrLine>University of Cambridge</addrLine>
+               <addrLine>9 West Road</addrLine>
+               <addrLine>Cambridge CB3 9DP</addrLine>
+               <addrLine>England</addrLine>
+            </address>
+            <date>July 2009</date>
+         </publicationStmt>
+         <sourceDesc>
+            <msDesc>
+               <msIdentifier>
+                  <settlement>Dublin</settlement>
+                  <repository>Trinity College</repository>
+                  <idno>1337 (H.3.18)</idno>
+               </msIdentifier>
+            </msDesc>
+            <bibl>W. Stokes (ed.), ‘Irish Glosses’, Transactions of the Philological Society (1859), pp. 170–97</bibl>
+            <bibl>D. A. Binchy (ed.), Corpus Iuris Hibernici, 6 vols. (Dublin, 1978), II, 604.39–622.12</bibl>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <projectDesc><p>Encoded for the Early Irish Glossaries Project. </p></projectDesc>
+         <editorialDecl><p>For detail of editorial practices, see document ‘Transcription Notes’ available on the <ref target="http://www.asnc.cam.ac.uk/irishglossaries/">project website</ref>.</p></editorialDecl>
+         <refsDecl><p>References number are keyed to entries in a MySQL database running on the project website, which is used to generate concordance tables.</p></refsDecl>
+      </encodingDesc>
+      <profileDesc>
+         <langUsage>
+            <language ident="gle">Irish (mostly Old and Middle)</language>
+            <language ident="lat">Latin (often medieval orthography, sometimes corrupt)</language>
+            <language ident="grc">Ancient Greek (Latin script, sometimes corrupt)</language>
+            <language ident="heb">Hebrew (Latin script, often corrupt)</language>
+            <language ident="cym">Welsh (or possibly other Brittonic)</language>
+            <language ident="non">Old Norse</language>
+            <language ident="eng">Old English</language>
+            <language ident="qpi">Pictish</language>
+         </langUsage>
+      </profileDesc>
+   </teiHeader>
+   <text>
+      <body>
+
+<div xml:id="D1">
+<p xml:id="D1.1">
+<w type="hw" lemma="art 3">Art</w> .i. <w>uasal</w> .i. <w xml:lang="lat">deus</w>
+</p>
+<p xml:id="D1.44">
+<w type="hw" lemma="baiscell"><supplied>B</supplied>oisgell</w> .i. <w>geltan</w>.
+</p>
+<p xml:id="D1.513">
+<w type="hw" lemma="nár 1"><supplied>Nar</supplied></w> .i. <w>uasal</w>. <w xml:lang="lat">unde</w> <w xml:lang="lat">dicitur</w> <w>nar</w> <w>mac</w> guaire
+</p>
+<p xml:id="D1.641">
+<w type="hw" lemma="con-osna">Conosnad</w> .i. coll<ex>ad</ex>. <w xml:lang="lat">ut est</w> <w>intan</w> <w>conosnedh</w> <w>patraic</w> <w>darlais</w> <w>bá</w> <w>ininis</w> <w>na</w> ngæid<ex>el</ex> <w>robid</w>. <note>Written <w>on</w> <w>slip</w> <w>inserted</w> <w>between</w> <w>pp</w>. 70–71.</note>
+</p>
+</div>
+
+      </body>   
+   </text>
+</TEI>

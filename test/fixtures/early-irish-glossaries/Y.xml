@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE xml [
+<!ENTITY aolig "AO-LIG">
+<!ENTITY aoligacute "ÁO-LIG">
+]>
+<?oxygen RNGSchema="eigp.rng" type="xml"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Sanas Cormaic (Cormac's Glossary), version Y</title>
+            <respStmt>
+               <resp>Early Irish Glossaries Project</resp>
+               <name>Paul Russell</name>
+               <name>Sharon Arbuthnot</name>
+               <name>Pádraic Moran</name>
+            </respStmt>
+            <funder>Arts and Humanities Research Council</funder>
+         </titleStmt>
+         <editionStmt>
+            <edition>Electronic edition prepared by the Early Irish Glossaries Project</edition>
+            <respStmt>
+               <resp>First draft</resp>
+               <name>Pádraic Moran</name>
+            </respStmt>
+            <!--
+               <respStmt>
+               <resp>Proofing</resp>
+               <name>TO FOLLOW</name>
+               </respStmt>
+            -->
+         </editionStmt>
+         <publicationStmt>
+            <publisher><ref target="http://www.asnc.cam.ac.uk/irishglossaries/">Early Irish Glossaries Project</ref></publisher>
+            <pubPlace>Cambridge</pubPlace>
+            <address>
+               <addrLine>Department of Anglo-Saxon, Norse and Celtic</addrLine>
+               <addrLine>University of Cambridge</addrLine>
+               <addrLine>9 West Road</addrLine>
+               <addrLine>Cambridge CB3 9DP</addrLine>
+               <addrLine>England</addrLine>
+            </address>
+            <date>July 2009</date>
+         </publicationStmt>
+         <sourceDesc>
+            <msDesc>
+               <msIdentifier>
+                  <settlement>Dublin</settlement>
+                  <repository>Trinity College</repository>
+                  <idno>1337 (H.3.18)</idno>
+                  <msName>Yellow Book of Lecan</msName>
+               </msIdentifier>
+            </msDesc>
+            <bibl>K. Meyer (ed.), ‘Sanas Cormaic’, Anecdota from Irish Manuscripts, IV (Halle, 1912; repr. with Meyer’s corrections added to the text, Felinfach, 1994)</bibl>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <projectDesc><p>Encoded for the Early Irish Glossaries Project. </p></projectDesc>
+         <editorialDecl><p>For detail of editorial practices, see document ‘Transcription Notes’ available on the <ref target="http://www.asnc.cam.ac.uk/irishglossaries/">project website</ref>.</p></editorialDecl>
+         <refsDecl><p>References number are keyed to entries in a MySQL database running on the project website, which is used to generate concordance tables.</p></refsDecl>
+      </encodingDesc>
+      <profileDesc>
+         <langUsage>
+            <language ident="gle">Irish (mostly Old and Middle)</language>
+            <language ident="lat">Latin (often medieval orthography, sometimes corrupt)</language>
+            <language ident="grc">Ancient Greek (Latin script, sometimes corrupt)</language>
+            <language ident="heb">Hebrew (Latin script, often corrupt)</language>
+            <language ident="cym">Welsh (or possibly other Brittonic)</language>
+            <language ident="non">Old Norse</language>
+            <language ident="eng">Old English</language>
+            <language ident="qpi">Pictish</language>
+         </langUsage>
+      </profileDesc>
+   </teiHeader>
+   <text>
+      <body>
+         
+<div xml:id="Y">
+<p xml:id="Y.1">
+<w type="hw" lemma="Ádam">Adam</w> <add>.i. <w xml:lang="lat">terra</w> <w xml:lang="lat">robrum</w></add> i.e. <w xml:lang="lat">hommo</w> ł <w xml:lang="lat">terrigena</w>, <w>on</w> <w>talmuidecht</w>, ł <w xml:lang="lat">truncus</w> .i. <w>tamhan</w>. 
+</p>
+<p xml:id="Y.2">
+<w type="hw" lemma="Adamnán">Adamnan</w> .i. <w xml:lang="lat">homunculus</w> .i. <w>disbegad</w> <w>anma</w> <w>Adaim</w>. 
+</p>
+<p xml:id="Y.20">
+<w type="hw" lemma="arcu">Arco</w> <w>fuin</w> <w>dom</w> <w>Dia</w> .i. <w>adlochur</w> .i. <w xml:lang="lat">postulo</w> <w xml:lang="lat">ueniam</w> <w xml:lang="lat">a</w> <w xml:lang="lat">Deo</w> .i. <w>dotluchor</w> <w>dilgad</w> o <w>Dia</w> .i. <w xml:lang="lat">post</w> <w xml:lang="lat">peccatum</w>. <w xml:lang="lat">aliter</w> <w>arco</w> <w xml:lang="lat">ab</w> <w xml:lang="lat">arceo</w> <cb n="col. 4"/> <w xml:lang="lat">finem</w> <w xml:lang="lat">Deo</w> .i. <w>doimurg</w> m’forcend a <w xml:lang="lat">Deo</w> <w xml:lang="lat">quamuis</w> <w xml:lang="lat">prima</w> <w xml:lang="lat">peccaui</w>.
+</p>
+<p xml:id="YAdd.82">
+<w type="hw" lemma="aislinge">Aislinge</w> .i. <w>lingid</w> <w>as</w>, ł <w xml:lang="lat">absque</w> <w xml:lang="lat">lingæ</w> .i. <w>cen</w> <w>labrad</w> <w>inte</w>.
+</p>
+<p xml:id="Y.292a">
+<w type="hw" lemma="corn">Corn</w> <w xml:lang="lat">a</w> <w xml:lang="lat">cornu</w>.
+</p>
+<p xml:id="Y.301">
+<w type="hw" xml:lang="qpi" lemma="catit">Catit</w> <w>no</w> <w type="hw" xml:lang="qpi">Cartait</w> .i. <w>delg</w> .i. <w>berla</w> <w>Cruithnech</w> .i. <w>delg</w> <w>ara</w> <w>cuiriter</w> a <w>chos</w>. 
+</p>
+<p xml:id="YAdd.1301">
+<w type="hw" lemma="uibne 1">Uibne</w> .i. <w xml:lang="lat">nomen</w> <w>do</w> <w>lestor</w> <w>bic</w> a <w>mbi</w> <w>deog</w>, <w xml:lang="lat">quasi</w> <w>ibni</w> <w>deog</w>, <w>ar</w> <w>cech</w> <w>deidbli</w> <w>fil</w> i <w>mberlæ</w> <w>is</w> <w>an</w> <w>no</w> <w>ene</w> <w>dofuarusccuib</w>, <w xml:lang="lat">ut</w> <w xml:lang="lat">est</w> <w>feran</w>, <w>segene</w>, <w>balene</w>, <w>erene</w>. <w>ibine</w> <w xml:lang="lat">dicitur</w> <w xml:lang="lat">fon</w> <w xml:lang="lat">indus</w>. <w>arroichled</w> <w>iarom</w> <w>edhad</w> <w>as</w>, <w>co</w> <w>nderna</w> <w>ibne</w> <w>de</w>. <w>sic</w> <w>dono</w> <w>suibne</w> <w>intan</w> <w>is</w> <w>do</w> <w>tuirid</w> <w>is</w> <w>dir</w> .i. <w>suibine</w>, <w>arroichleth</w> <w>didiu</w> <w>edhadh</w> <w>ass</w>, <w>co</w> <w>nderrnad</w> <w>suibne</w> <w>ude</w>.
+</p>
+</div>
+
+      </body>   
+   </text>
+</TEI>

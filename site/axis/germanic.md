@@ -26,15 +26,16 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 70 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 75 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 12 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
 |---|---|---|---|---|
 | `adl` | texts | open | wired · manual | 161 docs / 520,701 passages |
 | `aspr` | texts | attribution | wired · manual | 349 docs / 30,550 passages |
 | `blbooks` | texts | open | wired · manual | 2,497 docs / 230,206 passages |
 | `bokselskap` | texts | research_private | not yet wired | 47 docs / 50,687 passages |
 | `bosworth-toller` | dictionary | attribution | wired · manual | 62,815 entries |
+| `clark-hall` | dictionary | open | wired · manual | 36,700 entries |
 | `cleasby-vigfusson` | dictionary | attribution | wired · manual | 35,207 entries |
 | `cme` | texts | open | wired · manual | 297 docs / 1,355,279 passages |
 | `corpus-gysseling` | texts | research_private | wired · manual | 2,226 docs / 207,793 passages |
@@ -50,6 +51,7 @@ A source wears every desk it serves — these 70 answer this desk. Holdings are 
 | `evans-tcp` | texts | open | wired · manual | 5,012 docs / 1,724,124 passages |
 | `farpahc` | texts | attribution | wired · frozen | 3 docs / 3,713 passages |
 | `fornsvenska` | texts | attribution | wired · manual | 155 docs / 170,872 passages |
+| `fritzner` | dictionary | attribution | wired · manual | 42,021 entries |
 | `fsv-lexica` | dictionary | attribution | wired · manual | 51,811 entries |
 | `grand-tour` | texts | attribution | wired · frozen | 4 docs / 515 passages |
 | `hab-edoc` | texts | attribution | wired · manual | 1,050 docs / 37,229 passages |
@@ -58,7 +60,10 @@ A source wears every desk it serves — these 70 answer this desk. Holdings are 
 | `icepahc` | treebank | attribution | wired · manual | 61 docs / 73,029 passages |
 | `ipchg` | treebank | attribution | wired · manual | 145 docs / 59,229 passages |
 | `iswoc` | texts | nc | wired · frozen | 5 docs / 2,536 passages |
+| `kalkar` | dictionary | attribution | wired · manual | 45,204 entries |
 | `leme` | dictionary | attribution | wired · manual | 943,211 entries |
+| `luebben-walther` | dictionary | open | wired · manual | 31,398 entries |
+| `mayhew-skeat` | dictionary | open | wired · manual | 11,249 entries |
 | `med-headwords` | dictionary | nc | wired · manual | 57,094 entries |
 | `memo` | texts | open | wired · manual | 858 docs / 269,728 passages |
 | `menota` | texts | attribution | wired · manual | 91 docs / 229,501 passages |
@@ -103,9 +108,9 @@ A source wears every desk it serves — these 70 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 12 December 2026)</span>: `en` 605,203 · `ita` 168,454 · `lat` 155,968 · `ang` 140,161 · `enm` 118,682 · `non` 97,390 · `fra` 65,816 · `sv` 57,059 · `spa` 29,090 · `got` 23,059 … and 57 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `en` 605,203 · `ang` 176,861 · `ita` 168,454 · `lat` 155,968 · `non` 139,411 · `enm` 129,931 · `fra` 65,816 · `sv` 57,059 · `da` 46,435 · `gml` 31,912 … and 57 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 12 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `lzh` 4 … and 20 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `lzh` 4 … and 20 more (`nabu axis germanic` lists all).
 
 ## The desk's instruments
 

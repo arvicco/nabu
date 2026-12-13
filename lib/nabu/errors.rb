@@ -67,10 +67,12 @@ module Nabu
   # pre-flight so write commands fail with one clean sentence before doing
   # any work — never a BusyException stack minutes into a load.
   class CatalogBusyError < Error
-    def initialize(path)
+    # +waited+: the bound a waiting pre-flight gave up after ("15 min").
+    def initialize(path, waited: nil)
+      after = waited ? " after waiting #{waited}" : ""
       super(
         "#{File.basename(path)} is locked by another process (a sync, rebuild, " \
-        "or lect apply in progress) — wait for it to finish and re-run"
+        "or lect apply in progress)#{after} — wait for it to finish and re-run"
       )
     end
   end

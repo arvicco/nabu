@@ -46,8 +46,9 @@ module Nabu
       MANIFEST = Nabu::SourceManifest.new(
         id: "bibyeonsa",
         name: "비변사등록 원문 — Records of the Border Defense Command (NIKH)",
-        license: "이용허락범위 제한 없음 (data.go.kr dataset 15053636, verified 2026-08-18; " \
-                 "KOGL framework) — owner ruling D47-a: attribution, credit the institute",
+        license: "공공저작물 : 출처표시 (제 1유형)(인공지능 학습용) — KOGL Type 1, attribution (data.go.kr dataset 15053636, " \
+                 "이용허락범위 re-read 2026-12-12) — owner ruling D47-a: attribution, credit the " \
+                 "institute",
         license_class: "attribution",
         upstream_url: "https://www.data.go.kr/data/15053636/fileData.do",
         parser_family: "nikh-xml",

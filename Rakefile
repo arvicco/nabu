@@ -1735,8 +1735,9 @@ namespace :trickle do
 
   # The roster of every declared paced crawl (Nabu::Ops::RunRoster — the
   # same as `bin/nabu runs roster`): every source whose adapter declares
-  # paced crawls, never only the ones with files in local/trickle/.
-  desc "List every declared paced crawl: state, held/remaining, approval, the command to start/stop it"
+  # paced crawls, never only the ones with files in local/trickle/ — as
+  # the at-a-glance table (`bin/nabu runs roster --detail` the two-line form).
+  desc "Table of every declared paced crawl: state, held/remaining, unloaded, approval, last event"
   task :status do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
@@ -1747,7 +1748,7 @@ namespace :trickle do
     roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
                                       canonical_dir: config.canonical_dir, local_dir: config.local_dir,
                                       ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path), index_state: index)
-    print Nabu::Ops::RunRoster.render(roster.rows)
+    print Nabu::Ops::RunRoster.table(roster.rows, width: Nabu::Ops::RunRoster::Table.width)
   end
 end
 

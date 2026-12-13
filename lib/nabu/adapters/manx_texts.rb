@@ -65,40 +65,47 @@ module Nabu
     # rebuild re-derives the same set) is taken whatever its date after
     # 1930. Anonymous is defined from upstream's own field: the manifest's
     # author statement (author / Author / authors / Original Author, the
-    # first non-empty) reads "unknown", case and surrounding space aside,
-    # and NOTHING else. A missing author field is not a statement of
-    # anonymity (the Folklife Survey conversations, 1935 and 1949, name
-    # their speaker in the title; the Gaelg Archive columns simply lack the
-    # field); a pseudonym is a name (the 1953–54 Coraa ny Gael columns by
-    # "Breagagh", "Kione Jiarg" …); and an "unknown" qualified by a name
-    # stays out — Slattysyn 1936 ("unknown, Manx read out by Archdeacon
-    # Kewley, likely author of the Manx") and Goody Blake as Harry Gill
-    # 1942 ("Unknown / William Wordsworth (in notes)"). The rule admits 13
-    # works at this pin, every one stated "unknown"/"Unknown":
+    # first non-empty) LEADS with "unknown", case and surrounding space
+    # aside — the whole statement, or "unknown" before a comma or a slash
+    # that qualifies it. The qualified form covers two near-misses: the
+    # government print Slattysyn 1936 ("unknown, Manx read out by Archdeacon
+    # Kewley, likely author of the Manx" — the reader of the proclamation,
+    # a conjecture, not a byline) and Goody Blake as Harry Gill 1942
+    # ("Unknown / William Wordsworth (in notes)" — Wordsworth wrote the
+    # English poem; the Manx translator, the journal says, "is,
+    # unfortunately, not recorded"). A missing author field is not a
+    # statement of anonymity (the Folklife Survey conversations, 1935 and
+    # 1949, name their speaker in the title; the Gaelg Archive columns
+    # simply lack the field); a pseudonym is a name (the 1953–54 Coraa ny
+    # Gael columns by "Breagagh", "Kione Jiarg" …, and "Chalse y Crayne
+    # (introduction by 'unknown')", whose statement leads with a name),
+    # so they stay out. The rule admits 15 works at this pin:
     #   the Manx abstracts of the Acts of Tynwald (Slattysyn) of 1930, 1931,
-    #   1932, 1938, 1941, 1942, 1944, 1945 and 1946 (that last printed
-    #   1947-07-05) — nine;
+    #   1932, 1936, 1938, 1941, 1942, 1944, 1945 and 1946 (that last printed
+    #   1947-07-05) — ten;
     #   Giense ec Thie-Ooree Chollinson (1935), Giense Manninagh ec Rhumsaa
     #   (1939), Giense Manninagh ec Liverpool (1939) — newspaper reports of
     #   Manx-class dinners;
+    #   Goody Blake as Harry Gill (1942), a Manx version of Wordsworth;
     #   A Carol of Christ's Coming (1945).
     # The one anonymous work after 1955 (Fockle Ayns Dty Cleash:
     # "Ard-choonceil hengagh", 1975) skips by rule.
     #
-    # Census at the pin (dry parse 2026-12-12, the adapter over the live
-    # tree): 829 works → 451 taken (438 pre-1930 — 436 by the manifest
+    # Census at the pin (dry parse 2026-12-13, the adapter over the live
+    # tree): 829 works → 453 taken (438 pre-1930 — 436 by the manifest
     # date, the 2 fragment collections by their row dates, 1794–1912 — and
-    # the 13 anonymous works of 1930–1947), 378 skipped (Carn 174, the
+    # the 15 anonymous works of 1930–1947), 376 skipped (Carn 174, the
     # 1921–1990 newspaper columns and Noon as Noal series, the 1948–53
     # recordings, Culture Vannin reports …), 0 undated; with the 5
-    # furniture files, 383 skipped by rule, 0 unrecognized. The whole
+    # furniture files, 381 skipped by rule, 0 unrecognized. The whole
     # collection by latest year: 1700s 19, 1800–1849 74, 1850–1899 170,
     # 1900–1929 175 (Edward Faragher's papers 166 of them) — taken;
-    # 1930–1959 95 (13 taken as anonymous), 1960–1989 181, 1990 on 115 —
-    # skipped. Of the 451, one (Ned Beg's Parable Against Persecution)
+    # 1930–1959 95 (15 taken as anonymous), 1960–1989 181, 1990 on 115 —
+    # skipped. Of the 453, one (Ned Beg's Parable Against Persecution)
     # carries two Windows-1252 0x92 bytes in its CSV and quarantines as not
-    # valid UTF-8 → 450 documents / 29,157 passages expected (28,570 from
-    # the pre-1930 works, 587 from the anonymous ones).
+    # valid UTF-8 → 452 documents / 29,337 passages expected (28,570 from
+    # the pre-1930 works, 767 from the anonymous ones — Slattysyn 1936 48,
+    # Goody Blake as Harry Gill 132).
     #
     # == Documents and passages
     #
@@ -177,6 +184,9 @@ module Nabu
       # the same set — raise it deliberately with the census).
       ANONYMOUS_UNTIL = 1955
       AUTHOR_KEYS = ["author", "Author", "authors", "Original Author"].freeze
+      # An author statement that LEADS with "unknown": the whole statement,
+      # or "unknown" before a comma or a slash that qualifies it (class note).
+      ANONYMOUS_STATEMENT = %r{\A\s*unknown\s*(?:\z|[,/])}i
 
       ROOT_FURNITURE = {
         "README.md" => "the repository readme (the corpus's aims and layout)",
@@ -384,10 +394,10 @@ module Nabu
         AUTHOR_KEYS.lazy.map { |key| manifest[key] }.find { |v| v.is_a?(String) && !v.strip.empty? }
       end
 
-      # Anonymous = the author statement reads "unknown" and nothing else
-      # (class note).
+      # Anonymous = the author statement leads with "unknown", alone or
+      # qualified after a comma or a slash (class note).
       def anonymous?(manifest)
-        author_of(manifest).to_s.strip.casecmp?("unknown")
+        author_of(manifest).to_s.match?(ANONYMOUS_STATEMENT)
       end
 
       # {"not_before","not_after","raw","basis"} or nil (class note).
@@ -466,9 +476,14 @@ module Nabu
       end
 
       # The English layer is old when a licence section naming English
-      # states it public domain (class note).
+      # states it public domain (class note). "Original Manx, based loosely
+      # on an English original" (Goody Blake as Harry Gill) names the poem
+      # the Manx renders, not an English layer of the file: its English
+      # column is the transcriber's modern translation.
       def english_old?(licence)
-        licence.any? { |heading, body| heading.match?(/English/i) && body.match?(/public domain/i) }
+        licence.any? do |heading, body|
+          heading.match?(/English/i) && !heading.match?(/\ban English original\b/i) && body.match?(/public domain/i)
+        end
       end
 
       # -- passages ---------------------------------------------------------------

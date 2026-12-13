@@ -118,13 +118,19 @@ module Nabu
       # recon extracts, zh excepted — census on WiktionaryRecon#parse).
       # +etymons+ turns on the etymology_templates edges (ETYMON_TEMPLATES;
       # appended after the descendants rows).
+      # +skip_form_of+ (off by default) leaves the form-of-only records
+      # unminted (form_of_only? below) — the shelf counts them through
+      # .count_form_of_only as skipped by rule. Their entry ids are still
+      # reserved in file order, so every kept entry carries exactly the id
+      # it carries with the rule off.
       def initialize(language: "chu", reflexes: false, historical_sounds: false, crossrefs: false,
-                     etymons: false)
+                     etymons: false, skip_form_of: false)
         @language = language
         @reflexes = reflexes
         @crossrefs = crossrefs
         @historical_sounds = historical_sounds
         @etymons = etymons
+        @skip_form_of = skip_form_of
       end
 
       def entries(path)
@@ -132,7 +138,36 @@ module Nabu
         each_record(path).filter_map do |record, line_number|
           next if headwordless?(record)
 
+          if @skip_form_of && self.class.form_of_only?(record)
+            mint_entry_id(record, minted) # reserved, never minted
+            next
+          end
+
           build_entry(record, minted, path: path, line_number: line_number)
+        end
+      end
+
+      # A record whose senses are ALL inflected-form pointers (each sense
+      # carries form_of, or the form-of tag). A sense-less record, and a
+      # record mixing lemma and form-of senses, is not form-of-only.
+      def self.form_of_only?(record)
+        senses = Array(record["senses"])
+        !senses.empty? && senses.all? do |sense|
+          sense.is_a?(Hash) && (sense.key?("form_of") || Array(sense["tags"]).include?("form-of"))
+        end
+      end
+
+      # The form-of-only records of +path+ (headworded ones — the records
+      # #entries would otherwise mint). Only lines naming form-of are
+      # parsed.
+      def self.count_form_of_only(path)
+        SourceRead.utf8_lines(path, label: "wiktionary-jsonl").count do |line|
+          next false unless line.include?("form_of") || line.include?("form-of")
+
+          record = JSON.parse(line)
+          !record["word"].to_s.strip.empty? && form_of_only?(record)
+        rescue JSON::ParserError
+          false
         end
       end
 

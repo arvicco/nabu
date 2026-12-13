@@ -3,7 +3,7 @@
 #
 # Files from the Manx corpus repository (github.com/david-allison/manx-search-data,
 # master at cde76d2, 2026-12-07), commit-addressed raw URLs. tree/ and defects/
-# prefix upstream's own paths. Four CSVs and two CSV specimens are trims, so
+# prefix upstream's own paths. Six CSVs and two CSV specimens are trims, so
 # adapter_test stays null.
 source: manx-texts
 adapter_test:
@@ -119,5 +119,29 @@ files:
   trim: none
 - path: tree/README.md
   url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/README.md
+  whole: true
+  trim: none
+- path: "tree/OpenData/Acts/Slattysyn 1936/document.csv"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Acts/Slattysyn%201936/document.csv
+  whole: false
+  trim: "lines 1–9 of 56 (header, the English-only print lines and the first three abstracts), every kept line byte-identical"
+- path: "tree/OpenData/Acts/Slattysyn 1936/license.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Acts/Slattysyn%201936/license.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/Acts/Slattysyn 1936/manifest.json.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/Acts/Slattysyn%201936/manifest.json.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/secular printed material - 1921 - 1973/Goody Blake as Harry Gill/document.csv"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Goody%20Blake%20as%20Harry%20Gill/document.csv
+  whole: false
+  trim: "lines 1–9 of 137 (header and the first eight verse lines), every kept line byte-identical"
+- path: "tree/OpenData/secular printed material - 1921 - 1973/Goody Blake as Harry Gill/license.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Goody%20Blake%20as%20Harry%20Gill/license.txt
+  whole: true
+  trim: none
+- path: "tree/OpenData/secular printed material - 1921 - 1973/Goody Blake as Harry Gill/manifest.json.txt"
+  url: https://raw.githubusercontent.com/david-allison/manx-search-data/cde76d27d51376795f284c451cb76f7057db4ec4/OpenData/secular%20printed%20material%20-%201921%20-%201973/Goody%20Blake%20as%20Harry%20Gill/manifest.json.txt
   whole: true
   trim: none

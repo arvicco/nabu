@@ -36,8 +36,10 @@ module Nabu
   #
   # A sync's shadow build (Indexer's above-budget path) is an arrival
   # event that fires on the load's size, which the sync preflight —
-  # running before the load — cannot know; there it announces and ticks
-  # itself. An `index refresh` is different: its load already landed, so
+  # running before the load — cannot know; it is priced at its decision,
+  # after the parse, where an unattended sync without --allow-whole-index
+  # holds it (SyncRunner::IndexHeld; gate!'s until_parsed note) and an
+  # attended one prints the price and runs it. An `index refresh` is different: its load already landed, so
   # the shadow is PREDICTABLE (Indexer.fts_shadow_forecasts reads the
   # state the run decides on), and it must be — the refreshed slices are
   # the delta, but the shadow is the whole index (MEASURED 2026-11-21: a
@@ -110,7 +112,11 @@ module Nabu
     COVER_MARGIN = 1.25
 
     # +total+ is nil when nothing was planned (no history).
-    Plan = Data.define(:slug, :stages) do
+    # +until_parsed+ (the sync preflight — until_parsed note): the slice
+    # stage is the last run's, unscaled, and the plan says so.
+    Plan = Data.define(:slug, :stages, :until_parsed) do
+      def initialize(slug:, stages:, until_parsed: false) = super
+
       def total = stages.empty? ? nil : stages.sum(&:seconds)
     end
 
@@ -170,12 +176,26 @@ module Nabu
     # leaves a pending slice that command heals. Off a terminal (a
     # detached run, a script, an agent) the refusal stands: an unattended
     # long pass must be asked for with --accept-long.
+    #
+    # == Until parsed: a sync's index work has no price before its parse
+    #
+    # +until_parsed+ (the sync preflight): MEASURED 2026-12-12 — a re-sync
+    # 1,602 upstream commits behind printed its index slice at 34 s, the
+    # slice's LAST run, unscaled; after the parse its rewrite passed the
+    # ceiling and the writer took the whole-index shadow (~70 min). A
+    # sync's changed rows are unknown before its fetch and parse (nothing
+    # on this box counts what upstream moved), so its plan prints the
+    # slice as "unknown until parsed" and the header says the stages are
+    # the last run's, not a price. The budget refusal still reads their
+    # sum — conservatively, worded as the last run's. The whole-index
+    # shadow itself is held at its decision, after the parse
+    # (SyncRunner::IndexHeld).
     def gate!(history_path:, slugs:, accept_long:, out: $stderr, shadows: [], deadline_minutes: nil,
-              fallback: false, writes: {}, heal: false, attended: false)
+              fallback: false, writes: {}, heal: false, attended: false, until_parsed: false)
       return [] if slugs.empty?
 
       ledger = Store.connect(history_path, readonly: true) if File.exist?(history_path)
-      plans = slugs.map { |slug| plan(ledger, slug: slug, write: writes[slug]) }
+      plans = slugs.map { |slug| plan(ledger, slug: slug, write: writes[slug], until_parsed: until_parsed) }
       priced = shadows.map { |forecast| price_shadow(ledger, forecast) }
       rebuild = price_fallback(ledger) if fallback
       # Every plan prints before the first refusal: the owner sees the
@@ -434,19 +454,24 @@ module Nabu
     # read from the last run, not scaled to this one.
     LAST_RUN = "last run, not scaled"
 
+    # The sync's slice stage (until_parsed note): its size is the parse's.
+    UNTIL_PARSED = "unknown until parsed — the last run's figure, not a price"
+
     # +write+ (gate!'s note): the member's forecast write unit — priced by
     # its rows and planned in place of the slice stage it contains. A
     # :shadow write keeps the slice stage (its in-place remainder), labeled.
-    def plan(ledger, slug:, stages: IndexWatcher::REFRESH_STAGES, write: nil)
+    def plan(ledger, slug:, stages: IndexWatcher::REFRESH_STAGES, write: nil, until_parsed: false)
       unit = price_write(ledger, slug, write)
       return Plan.new(slug: slug, stages: [unit].compact) unless Store::StageTimings.table?(ledger)
 
       stages -= [SLICE_STAGE] if unit
+      unknown = until_parsed && unit.nil?
       rows = stages.filter_map do |stage|
         last = Store::StageTimings.last(ledger, kind: "sync", scope: slug, stage: stage)
-        Stage.new(scope: slug, stage: stage, seconds: last[:seconds].to_f, basis: LAST_RUN) if last
+        basis = unknown && stage == SLICE_STAGE ? UNTIL_PARSED : LAST_RUN
+        Stage.new(scope: slug, stage: stage, seconds: last[:seconds].to_f, basis: basis) if last
       end
-      Plan.new(slug: slug, stages: [unit, *rows].compact)
+      Plan.new(slug: slug, stages: [unit, *rows].compact, until_parsed: unknown)
     end
 
     # The printed plan: one header with the predicted total, one line per
@@ -455,8 +480,16 @@ module Nabu
     def lines(plan)
       return [] if plan.stages.empty?
 
-      ["index preflight: #{plan.slug} — predicted inline index work " \
-       "~#{format_duration(plan.total)} (ledger, per stage):"] +
+      header =
+        if plan.until_parsed
+          "index preflight: #{plan.slug} — inline index work unknown until parsed (the parse sets the rows the " \
+            "index step writes and its write path); the last run's stages, not a price, " \
+            "~#{format_duration(plan.total)} in all:"
+        else
+          "index preflight: #{plan.slug} — predicted inline index work ~#{format_duration(plan.total)} " \
+            "(ledger, per stage):"
+        end
+      [header] +
         plan.stages.map do |row|
           "  #{row.stage} (#{row.scope}): #{format_duration(row.seconds)}#{" — #{row.basis}" if row.basis}"
         end
@@ -468,7 +501,12 @@ module Nabu
     def check!(plan, accept_long:, budget: BUDGET_SECONDS)
       return nil if accept_long || plan.total.nil? || plan.total <= budget
 
-      raise Refused, "index preflight: #{plan.slug}'s predicted inline index work " \
+      work = if plan.until_parsed
+               "last-run inline index work (this run's unknown until parsed)"
+             else
+               "predicted inline index work"
+             end
+      raise Refused, "index preflight: #{plan.slug}'s #{work} " \
                      "(~#{format_duration(plan.total)}) exceeds the #{format_duration(budget)} inline budget — " \
                      "refusing to start. Pass --accept-long to run it inline now, or schedule it " \
                      "between phases"

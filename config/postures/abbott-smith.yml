@@ -1,0 +1,13 @@
+sources:
+  abbott-smith:
+    # lect: machine-postured — the grc → grc:koi row in config/lect_overrides.yml.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only, so a kind_map row would be inert; a Greek-English lexicon of
+        the New Testament by its own title"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        book's own publication (New York, Scribner's, 1922) is edition-class, which the inference
+        law excludes, and the Koine band rides the grc:koi lect"}
+    places: {posture: unplaced, note: "a dictionary shelf — place names are entries (Ἀθῆναι,
+        Ἱεροσόλυμα …), never a document place"}
+    script: {posture: implied, note: "Unicode polytonic Greek headwords, the language's written
+        norm; the Septuagint Hebrew/Aramaic equivalents are pointed Hebrew script"}

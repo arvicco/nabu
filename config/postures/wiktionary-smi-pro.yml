@@ -1,7 +1,8 @@
 sources:
   wiktionary-smi-pro:
     kind: {posture: unclassified}
-    lect: {posture: pending, note: "candidate: the codemap row smi-pro → smi:pro (the registry's Proto-Samic stage of the Saamic family exists and names wikt smi-pro; only the codemap row is missing) — a nabu-lects mint"}
+    lect: {posture: codemap, note: "smi-pro → smi:pro through the universal codemap row
+        (nabu-lects, 2026-12-12): the registry's Proto-Samic stage of the Saamic family"}
     dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
         attestation dates as fields; quotation years, where present, ride entry bodies"}
     places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name

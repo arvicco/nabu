@@ -101,6 +101,43 @@ class KannadaTextsTest < Minitest::Test
     assert_equal(%W[#{GAI}:1.p1 #{GAI}:3.p1 #{GAI}:67.p1], doc.passages.map(&:urn))
   end
 
+  # Each inscription's head carries Gai's own typed segs — date and
+  # find-place — mined onto its passages as a structured date (signed
+  # years; Gai's own Śaka → A.D. conversion, an abbreviated range
+  # expanded) and the place verbatim, "At—" dropped; the head rides whole.
+  def test_each_inscription_carries_its_own_date_and_find_place
+    doc = parsed(GAI)
+    first, third, sixty_seventh = doc.passages.to_a
+    assert_equal({ "not_before" => 709, "not_after" => 709, "raw" => "A.D. 709." }, first.annotations["date"])
+    assert_equal "Aihoḷe, Bijapur Dist. (Bombay Province)", first.annotations["place"]
+    assert_equal({ "not_before" => 732, "not_after" => 733, "raw" => "About A.D. 732-3." }, third.annotations["date"])
+    assert_equal "Aihoḷe, Bijapur Dist., Bombay Province", third.annotations["place"]
+    assert_equal({ "not_before" => 804, "not_after" => 804, "raw" => "Śaka 726 = A.D. 804." },
+                 sixty_seventh.annotations["date"])
+    assert_nil sixty_seventh.annotations["place"], "Gai's \"AT—?\" names no place"
+    assert_match(/No\. 67\./, sixty_seventh.annotations["head"], "the head rides whole beside the claims")
+    refute(doc.passages.any? { |p| p.annotations.key?("head_segs") }, "the seg map is mined, never stored")
+  end
+
+  def test_the_inscription_date_grammar
+    {
+      "A.D. 709." => [709, 709], "A.D. 710-20." => [710, 720], "A.D. 893-94." => [893, 894],
+      "About 750 A.D." => [750, 750], "c. 740 A.D." => [740, 740],
+      "Between A.D. 696-7 & 733-4." => [696, 734], "Not later than A.D. 733-4." => [nil, 734],
+      "Śaka 820 = A.D. 897 (898)." => [897, 898], "Śaka 852 = A.D. 931" => [931, 931],
+      "42nd regnal year ; according to Editor A.D. 767." => [767, 767],
+      "Middle of 8th cent. A.D." => nil
+    }.each do |raw, bounds|
+      date = Nabu::Adapters::KannadaTexts.inscription_date(raw)
+      if bounds.nil?
+        assert_equal({ "raw" => raw }, date, raw)
+      else
+        assert_equal bounds, date.values_at("not_before", "not_after"), raw
+        assert_equal raw, date["raw"]
+      end
+    end
+  end
+
   def test_honnamma_text_tag_is_repaired_and_noted
     doc = parsed(HONNAMMA)
     assert_equal "kan-Latn", doc.language

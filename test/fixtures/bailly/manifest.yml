@@ -1,0 +1,47 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file lives INSIDE upstream's release zip (no per-file raw URL);
+# the StarDict files are a RE-PACK of a real slice (container rebuilt,
+# article bytes verbatim), so none is byte-comparable by a plain GET —
+# the sentinel fetches the zip URL for liveness only.
+source: bailly
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: Bailly2020-grc-fra.ifo
+    url: https://github.com/latin-dict/Bailly2020/releases/download/v1.2/Bailly2020-stardict.zip
+    whole: false
+    trim: the zip member with wordcount/idxfilesize rewritten to the 44-entry slice; recipe in README.md
+  - path: Bailly2020-grc-fra.idx
+    url: https://github.com/latin-dict/Bailly2020/releases/download/v1.2/Bailly2020-stardict.zip
+    whole: false
+    trim: index positions 20–27 and 29590–29625 of 110,624, offsets re-based; recipe in README.md
+  - path: Bailly2020-grc-fra.dict.dz
+    url: https://github.com/latin-dict/Bailly2020/releases/download/v1.2/Bailly2020-stardict.zip
+    whole: false
+    trim: the 44 articles' bytes verbatim, re-gzipped (plain gzip, mtime 0); recipe in README.md
+  - path: Bailly2020-reference.ifo
+    url: https://github.com/latin-dict/Bailly2020/releases/download/v1.2/Bailly2020-stardict.zip
+    whole: false
+    trim: the zip member with wordcount/idxfilesize rewritten to the 5-entry slice
+  - path: Bailly2020-reference.idx
+    url: https://github.com/latin-dict/Bailly2020/releases/download/v1.2/Bailly2020-stardict.zip
+    whole: false
+    trim: index positions 0–4 of 1,253 (A.Aphr … A.Lib), offsets re-based
+  - path: Bailly2020-reference.dict
+    url: https://github.com/latin-dict/Bailly2020/releases/download/v1.2/Bailly2020-stardict.zip
+    whole: false
+    trim: the 5 articles' bytes verbatim, uncompressed as upstream ships it
+  - path: Bailly2020-grc-fra.jpg
+    url: https://github.com/latin-dict/Bailly2020/releases/download/v1.2/Bailly2020-stardict.zip
+    whole: false
+    trim: verbatim whole zip member (the rejected icon's specimen)
+  - path: Bailly2020-reference.jpg
+    url: https://github.com/latin-dict/Bailly2020/releases/download/v1.2/Bailly2020-stardict.zip
+    whole: false
+    trim: verbatim whole zip member (the rejected icon's specimen)
+  - path: LICENCE.txt
+    url: https://github.com/latin-dict/Bailly2020/releases/download/v1.2/Bailly2020-stardict.zip
+    whole: false
+    trim: verbatim whole zip member (the CC BY-NC-ND 4.0 grant)

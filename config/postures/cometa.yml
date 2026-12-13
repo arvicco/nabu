@@ -1,0 +1,18 @@
+sources:
+  cometa:
+    # kind: machine-postured — kind_map.yml folds each manuscript's work titles
+    # (metadata "works", the record's own titles).
+    lect: {posture: identity, note: "pro IS Old Occitan — the record's own language field, the
+        registry anchor, and the code the UD Old Occitan treebanks (CroNoC, CorAG) carry; the
+        Provençal and Languedocien manuscripts are not told apart upstream, so no variety is
+        claimed"}
+    dating: {posture: pending, note: "the deposit dates no manuscript; the candidates are the
+        holding libraries' catalogue datings (BnF Archives et manuscrits, the British Library
+        catalogue, the CCFr for Carcassonne 34 and Toulouse 2884), mostly 13th–14th c. — the
+        record's one year pair (the Aurillac sentences, 1280 and 1298) dates two acts inside NAF
+        11151, not the manuscript"}
+    places: {posture: pending, note: "the record groups the texts as 8 written in Provence and 9
+        in Languedoc without saying which is which; the candidates are the same catalogues'
+        origins per manuscript. The holding library rides metadata repository, never a place"}
+    script: {posture: implied, note: "Latin script as transcribed by the editor: abbreviations
+        resolved, words divided after the DOM, u/v regularized, no apostrophes added"}

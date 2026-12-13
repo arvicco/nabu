@@ -7,6 +7,21 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-13 (seventeenth cut)** — the 2026-12-12 entry
+  for a wave of Wiktionary-derived dictionaries: Uto-Aztecan (the family
+  azc with azc:pro, the Nahuan family azc-nah with azc-nah:pro, nci
+  Classical Nahuatl), Brythonic (the family cel-bry with cel-bry:pro;
+  owl, oco and obt re-wired onto it), Slovak (sk with the stage sk:old)
+  and the Sanskrit register san/bhs Buddhist Hybrid Sanskrit, with
+  twenty codemap rows (zlw-osk, zle-ort, cel-bry-pro, urj-fin-pro,
+  smi-pro, sa-bhs among them). The postures of the Wiktionary shelves
+  and of bhsd target them. 365 → 370 anchors, 196 → 200 stages,
+  49 → 50 varieties, 276 → 296 codemap rows. Copied verbatim from
+  canonical/nabu-lects (commit `1378d94e067b`, `main`). `lects.yml`
+  369,040 B, sha256
+  `b1279558705101f9200d5afa6c255c7da7cfa2727e03d54ee9ae3a774cbca303`;
+  `codemap.yml` 18,518 B, sha256
+  `eae73c1b02491acb0d76c450966e52c730ff761dafd8baf5aca2960b1e20a820`.
 - **Retrieved 2026-12-12 (sixteenth cut)** — four registry entries:
   the Nordic wave (fao Faroese, no:mid, sv:late), the two Norwegian
   written standards (nb with nb:dano and nb:riks, nn with nn:land;

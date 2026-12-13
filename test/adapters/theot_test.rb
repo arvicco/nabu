@@ -15,7 +15,9 @@ require "fileutils"
 # DOCX verbatim (Obadiah in EMML 6686, versified; Song of Songs in EMML 2064,
 # columns; Nahum in EMIP 949 draft 08, columns; Exodus in EMML 7865, pages;
 # Psalm 151 in EMIP 99, versified), Proverbs in the New Ge'ez Bible (a
-# Strict Open XML save, trimmed to its first 30 paragraphs), the rejected
+# Strict Open XML save, trimmed to its first 30 paragraphs plus the head of
+# its second book, Proverbs II, the opening of its chapter 6 and its closing
+# verses and colophon — the numbered layout), the rejected
 # specimens (the byte-identical Obadiah copy under exo/, Nahum's superseded
 # draft 05, a Ruth .doc) and the six matching book pages.
 class TheotTest < Minitest::Test
@@ -207,12 +209,43 @@ class TheotTest < Minitest::Test
   def test_a_strict_open_xml_file_reads_like_any_other
     doc = document("pro:the-new-ge-ez-bible")
     assert_equal "Proverbs in The New Ge'ez Bible (MTR)", doc.title
-    assert_equal "block", doc.metadata["layout"]
-    assert_equal 25, doc.size, "the trimmed print's first 30 paragraphs, past the front matter"
-    assert_equal "መጽሐፈ ምሳሌ", passage(doc, "b1").text
-    assert(doc.any? { |p| p.text == "1 ምሳሌያተ ሰሎሞን ወልደ ዳዊት ዘነግሠ ለእስራኤል በኢየሩሳሌም።" },
-           "the printed verse number stays in its line, verbatim")
     assert_equal "THEOT Proverbs in The New Ge’ez Bible", doc.metadata["front_matter"].first
+    refute_empty doc
+  end
+
+  # The printed edition numbers its own chapters ("1" over "ምዕራፍ ፩") and
+  # verses ("1 ምሳሌያተ …", continuation lines unnumbered): read into the
+  # <ch>.<v> scheme of the versified files. Its second book, Tägsas
+  # ("Proverbs II", መጽሐፈ ተግሣጽ), restarts at chapter 1: its chapters 1–5 are
+  # Proverbs 25–29 and its chapter 6 is Proverbs 31:10–31.
+  def test_the_new_geez_bible_reads_its_printed_chapter_and_verse_numbers
+    doc = document("pro:the-new-ge-ez-bible")
+    assert_equal "numbered", doc.metadata["layout"]
+    tails = doc.map { |p| p.urn.split(":").last }
+    assert_equal %w[1.0 1.1 1.2 1.3 1.4 1.5 1.6 1.7 1.8 1.9 1.10 1.11 1.12 1.13 1.14
+                    25.0 25.1 25.2 25.3 31.10 31.11 31.30 31.31 31.31.1], tails
+    assert_equal "መጽሐፈ ምሳሌ", passage(doc, "1.0").text, "the book's title line is its verse 0"
+    assert_equal "ምሳሌያተ ሰሎሞን ወልደ ዳዊት ዘነግሠ ለእስራኤል በኢየሩሳሌም።", passage(doc, "1.1").text,
+                 "the printed number becomes the citation, the text verbatim"
+    assert_equal "ቀዳሚሃ ለጥበብ ፈሪሀ እግዚአብሔር፤ ወአእምሮ ሠናይት ለኵሉ ዘይገብራ፤ ፈሪሀ እግዚአብሔር ቀዳሜ " \
+                 "ተዐውቆ፤ ጥበበ ወተግሣጸ ይሜንኑ ረሲዓን።", passage(doc, "1.7").text,
+                 "the unnumbered stich lines join their verse with a space"
+    assert_equal "መጽሐፈ ተግሣጽ ዘሰሎሞን", passage(doc, "25.0").text
+    first = passage(doc, "25.1")
+    assert first.text.start_with?("ተግሣጸ ሰሎሞን እለ እንበለ ኑፋቄ ዘጸሐፉ አዕርክቲሁ ለሕዝቅያስ")
+    assert_equal({ "edition_citation" => "II 1:1" }, first.annotations)
+    assert passage(doc, "31.10").text.start_with?("እመቦ ዘረከበ ብእሲተ ጽንዕተ፤")
+    assert_equal({ "edition_citation" => "II 6:1" }, passage(doc, "31.10").annotations)
+    assert_equal "ተፈጸመ ተግሣጸ ሰሎሞን ወልደ ዳዊት ንጉሠ እስራኤል፤ ወስብሐት ለእግዚአብሔር ለዓለመ ዓለም አሜን።",
+                 passage(doc, "31.31.1").text, "the closing colophon cites after the last verse, the Obadiah shape"
+    assert_equal({}, passage(doc, "1.1").annotations, "the first book's numbers are the citation itself")
+    refute(doc.any? { |p| p.text.start_with?("ምዕራፍ") }, "the chapter headings are apparatus, never text")
+  end
+
+  def test_the_new_geez_bible_is_dated_by_its_own_imprint_as_an_edition
+    date = document("pro:the-new-ge-ez-bible").metadata["date"]
+    assert_equal({ "not_before" => 2021, "not_after" => 2021, "class" => "edition",
+                   "raw" => "The Bible Society of Ethiopia (2021)", "basis" => "the edition's front matter" }, date)
   end
 
   # --- metadata ---------------------------------------------------------------------
@@ -279,7 +312,7 @@ class TheotTest < Minitest::Test
     assert_equal 6, first.added
     assert_equal 0, first.errored
     counts = [catalog[:documents].count, catalog[:passages].count]
-    assert_equal [6, 7 + 6 + 23 + 25 + 8 + 25], counts
+    assert_equal [6, 7 + 6 + 23 + 24 + 8 + 25], counts
     revisions = catalog[:documents].select_hash(:urn, :revision)
     Nabu::Store::Loader.new(db: catalog, source: source)
                        .load_from(ADAPTER.new, workdir: conformance_workdir, full: true)

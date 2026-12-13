@@ -84,7 +84,7 @@ module Nabu
       FAMILY_CODES = %w[
         akk ang ar arc axm bo br ca cel-bry-pro cel-pro chg cu dum dv enm et ett fa frm fro
         gd gem-pro gmh gmq-osw gmw-pro gmy goh got grc gv hit iir-pro ine-bsl-pro ine-pro
-        ira-pro itc-pro jpx-pro kn ko kw mga ml mnc nci non oc odt ofs oge ojp okm orv os osp
+        ira-pro itc-pro jpx-pro kn ko kw la mga ml mnc nci non oc odt ofs oge ojp okm orv os osp
         osx ota otk oui pa peo pi pra pro sa sco sga sh si sla-pro smi-pro sux syc ta te tpw
         trk-oat trk-pro txb tyz urj-fin-pro urj-pro vi wlm xcl xto xum za zh zle-ort zlw-ocs
         zlw-opl zlw-osk

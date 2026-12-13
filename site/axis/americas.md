@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these six answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 12 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
 |---|---|---|---|---|
 | `guaman-poma` | texts | open | wired · manual | 1,189 docs / 5,911 passages |
 | `kaufman-pmed` | dictionary | attribution | wired · manual | 3,034 entries |
@@ -24,9 +24,9 @@ A source wears every desk it serves — these six answer this desk. Holdings are
 | `wiktionary-nci` | dictionary | attribution | wired · manual | 4,697 entries |
 | `wiktionary-tpw` | dictionary | attribution | wired · manual | 1,563 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 12 December 2026)</span>: `nci` 4,697 · `myn` 3,034 · `tpw` 1,563 · `spa` 1,280 · `zap` 2.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `nci` 4,697 · `myn` 3,034 · `tpw` 1,563 · `spa` 1,280 · `zap` 2.
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 12 December 2026): `lat` 11 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 29 more (`nabu axis americas` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `lat` 11 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 29 more (`nabu axis americas` lists all).
 
 ## The desk's instruments
 

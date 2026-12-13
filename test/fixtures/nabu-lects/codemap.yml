@@ -176,6 +176,37 @@ map:
   zlw-ocs: cs:old
   cs-ear:  cs:mid
   cu-bgm:  chu:csl/bul
+  # The dictionary wave (2026-12-12, codes verified that day against
+  # Wiktionary's Module:languages/data/exceptional and
+  # Module:etymology_languages/data): Old Slovak, a full language there,
+  # onto the sk stage (the zlw-opl shape); Old Ruthenian, a full language
+  # there with ancestor orv, onto the orv stage that names the prosta
+  # mova, and its two etymology-only children (Middle Belarusian, Middle
+  # Ukrainian) onto the same stage — the period, not yet the daughters.
+  zlw-osk: sk:old
+  zle-ort: orv:ruth
+  zle-mbe: orv:ruth
+  zle-muk: orv:ruth
+  # 639-2/3 Slovak onto the two-letter anchor (slo is the 639-2/B
+  # bibliographic spelling, the cze precedent)
+  slk:     sk
+  slo:     sk
+  # The Sanskrit period codes: ISO 639-3 vsn Vedic and cls Classical
+  # Sanskrit (members of the san macrolanguage) and Wiktionary's
+  # etymology-only children (sa-rig Rigvedic and sa-bra Brahmanic under
+  # vsn, sa-epi Epic) onto san's stages; sa-bhs onto the Buddhist Hybrid
+  # Sanskrit register. sa-neo (New Sanskrit) has no registry slice and
+  # stays identity.
+  vsn:     san:ved
+  sa-rig:  san:ved
+  sa-bra:  san:ved
+  sa-epi:  san:epi
+  cls:     san:cla
+  sa-bhs:  san/bhs
+  # ISO's collective nah 'Nahuatl languages' (Wiktionary: nah 'Nahuatl',
+  # unspecified, under azc-nah) onto the Nahuan family node — the honest
+  # coarse reading of a claim that names no particular Nahuatl
+  nah:     azc-nah
 
   # Greek stages that outgrew their codes
   gkm:     grc:byz
@@ -333,6 +364,13 @@ map:
   map-pro:     map:pro
   poz-pro:     poz:pro
   sio-pro:     sio:pro
+  cel-bry-pro: cel-bry:pro
+  urj-fin-pro: urj-fin:pro
+  smi-pro:     smi:pro
+  azc-pro:     azc:pro
+  azc-nah-pro: azc-nah:pro
+  myn-pro:     myn:pro    # minted 2026-12-11 without its row
+  sqj-pro:     sqj:pro    # minted earlier without its row
 
   # The script-suffix suite (P61): BCP-47-style tags whose script subtag
   # is used per the standard's own semantics -- it describes the CONTENT.

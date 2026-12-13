@@ -1,0 +1,27 @@
+wiktionary-la:
+  adapter: Nabu::Adapters::WiktionaryLa
+  adopted: "2026-12-13"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [classical]
+  wired: true    # first sync verified 2026-12-13. until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 54,642 entries / 257,609 reflex
+                 # rows (9,073 etymon + 248,536 descendant), 64 glossless,
+                 # 0 headwordless skips, and 838,821 form-of-only records
+                 # skipped by rule (dry parse 2026-12-13 of the la split of
+                 # the 2026-10-30 extraction: 893,463 records). The shelf
+                 # opts into the family's form-of rule: a record whose senses
+                 # are all form-of pointers is counted, never minted; the 211
+                 # records mixing lemma and form-of senses are kept whole.
+                 # Upstream advertises "843306 distinct words" (distinct word
+                 # strings; the split holds 893,463 word × part of speech
+                 # records).
+  # English Wiktionary's Latin entries (lang_code la, stored lat): a
+  # second Latin dictionary beside Lewis & Short (in lexica, the scholarly
+  # dictionary, which stays primary) — Wiktionary's lemmas with PIE and
+  # Proto-Italic etymons and descendant trees into the Romance languages
+  # and the European loan lanes. Inflected forms are answered by the lemma
+  # layer (LiLa and the Latin form→lemma table), so Wiktionary's form-of
+  # pages are not loaded. The WiktionaryKaikki mold on the wiktextract
+  # route (the split of the shared dump, no request of its own); CC BY-SA
+  # + GFDL → attribution.
+  sync_policy: manual

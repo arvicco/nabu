@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: hebrew
   origin: hand-tuned
-  sources: "ben-yehuda bhsa bridging dicta-bavli dicta-library dss dtucph-sp elephantine etcbc-targum extrabiblical hebrew-lexicon hexapla iip oshb pgp-geniza sdbh sefaria ud wiktionary-arc"
+  sources: "bdb-aramaic bdb-full ben-yehuda bhsa bridging dicta-bavli dicta-library dss dtucph-sp elephantine etcbc-targum extrabiblical hebrew-lexicon hexapla iip jastrow klein oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim ud wiktionary-arc"
 ---
 
 # The Hebraist — the `hebrew` desk
@@ -23,6 +23,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `bdb-aramaic` | Brown–Driver–Briggs, the Biblical Aramaic lexicon (1906) — Sefaria | open |
+| `bdb-full` | Brown–Driver–Briggs Hebrew and English Lexicon (1906), full text — Sefaria | open |
 | `ben-yehuda` | Project Ben-Yehuda — the public-domain dump, pre-modern layer (piyyut, Andalusian and medieval-to-Renaissance Hebrew) | open |
 | `bhsa` | BHSA — Biblia Hebraica Stuttgartensia Amstelodamensis (ETCBC, Text-Fabric tf/2021) | nc |
 | `bridging` | ETCBC bridging — OSHB↔BHSA word-level crosswalk (Text-Fabric tf/2021 module) | attribution |
@@ -36,10 +38,14 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `hebrew-lexicon` | OSHB Hebrew Lexicon — augmented Strong's + BDB outline (openscriptures) | attribution |
 | `hexapla` | Göttingen Hexapla Database (NAWG) — 2 Samuel and the Psalms (Text-Fabric tf/0.1) | nc |
 | `iip` | Inscriptions of Israel/Palestine (Brown University) | nc |
+| `jastrow` | Jastrow, A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature (1903) — Sefaria | open |
+| `klein` | Klein, A Comprehensive Etymological Dictionary of the Hebrew Language (1987) — Sefaria | nc |
 | `oshb` | Open Scriptures Hebrew Bible (Westminster Leningrad Codex + OSHM morphology) | open |
 | `pgp-geniza` | Princeton Geniza Project — documentary Geniza editions and translations (pgp-metadata) | nc |
 | `sdbh` | UBS Dictionary of Biblical Hebrew (Semantic Dictionary of Biblical Hebrew) | attribution |
 | `sefaria` | Sefaria — Targum shelf + Rabbinic core (Mishnah, Bavli, Minor Tractates, Yerushalmi, Tosefta) + Midrash (Rabbah, halakhic midrashim, Aggadah) + medieval Bible commentaries, Mishneh Torah, Shulchan Arukh, Tur, Zohar and liturgy + Ben Sira and Megillat Ta'anit | open |
+| `sefaria-lexicons` | Sefaria lexicons — the lexicon members of Sefaria's public MongoDB dump (the shared download of the Sefaria lexicon shelves) | nc |
+| `sefer-hashorashim` | Radak (David Kimhi), Sefer HaShorashim (Berlin, 1847) — Sefaria | open |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 | `wiktionary-arc` | Wiktionary Aramaic — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->

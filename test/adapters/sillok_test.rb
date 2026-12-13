@@ -22,8 +22,11 @@ class SillokTest < Minitest::Test
   def test_manifest_carries_the_data_go_kr_grant
     manifest = adapter.manifest
     assert_equal "sillok", manifest.id
-    assert_equal "attribution", manifest.license_class, "D47-a: 제한 없음 → attribution, credit the institute"
-    assert_match(/제한 없음/, manifest.license)
+    assert_equal "attribution", manifest.license_class, "D47-a: attribution, credit the institute"
+    assert_includes manifest.license, "공공저작물 : 출처표시 (제 1유형)", "15053647 reads KOGL Type 1"
+    assert_includes manifest.license, "공공저작물 : 출처표시, 상업적 이용금지, 변경금지 (제 4유형)",
+                    "15053646 reads KOGL Type 4"
+    refute_match(/제한 없음/, manifest.license, "the 2026-08-18 reading no longer stands (re-read 2026-12-12)")
     assert_equal "nikh-xml", manifest.parser_family
     assert_match(/국사편찬위원회|National Institute of Korean History/, manifest.credit)
   end
@@ -55,6 +58,17 @@ class SillokTest < Minitest::Test
     first = document.first
     assert_includes first.text, "純明皇后徽號望"
     assert_includes first.text, "【陰曆戊辰三月十四日】", "원주 notes ride inline, verbatim"
+  end
+
+  # Dataset 15053646 (the Gojong and Sunjong reigns: volume ids wza_,
+  # wzb_, wzc_) reads KOGL Type 4 on its own page — attribution, no
+  # commercial use, no derivatives — so its volumes carry the house NC-ND
+  # class per document; 15053647's volumes keep the source class.
+  def test_the_gojong_sunjong_volumes_carry_their_kogl_type_4_class
+    documents = adapter.discover(FIXTURES).to_h { |ref| [ref.id, adapter.parse(ref)] }
+    assert_equal "nc", documents.fetch("urn:nabu:sillok:wzc_121").license_override
+    assert_nil documents.fetch("urn:nabu:sillok:waa_200").license_override
+    assert_nil documents.fetch("urn:nabu:sillok:wqa_000").license_override
   end
 
   def test_document_metadata_carries_the_structured_date_for_the_timeline

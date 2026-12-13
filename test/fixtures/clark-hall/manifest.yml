@@ -1,0 +1,17 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: clark-hall
+adapter_test: test/adapters/clark_hall_test.rb
+retrieved: 2026-12-13
+files:
+  - path: 31543-h.htm
+    url: https://gutenberg.pglaf.org/3/1/5/4/31543/31543-h/31543-h.htm
+    whole: false
+    trim: >-
+      byte-verbatim upstream line ranges 1-162, 416-1170, 1575-1826,
+      11703-11710, 154660-154740, 156654-156684 (head, abbreviation list,
+      80 articles, END marker) of 5,548,299 bytes; recipe in README.md
+  - path: 31543-0.txt
+    url: https://gutenberg.pglaf.org/3/1/5/4/31543/31543-0.txt
+    whole: false
+    trim: upstream lines 1-24 (the header) — the rejected plain-text twin's specimen

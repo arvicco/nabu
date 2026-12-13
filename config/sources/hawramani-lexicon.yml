@@ -1,0 +1,82 @@
+hawramani-lexicon:
+  adapter: Nabu::Adapters::HawramaniLexicon
+  adopted: "2026-12-13"
+  # arabic: the classical Arabic lexicographical tradition entry by entry —
+  # Kitāb al-ʿAin to the Tāj al-ʿArūs — beside lane-lexicon and
+  # wiktionary-ar on the dictionary shelf.
+  axes: [arabic]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual   # a slowly edited site; a re-sync asks only for posts not yet held
+  index_policy: deferred   # paced-crawl citizen: entries load per slice, the index runs once per wave (index refresh)
+  # The Arabic Lexicon (arabiclexicon.hawramani.com, Ikram Hawramani): one
+  # WordPress post per headword spelling, each post carrying the entries
+  # every component dictionary files under it. The census is the admitted
+  # components' index pages (indexes/<code>.html); each post is fetched
+  # once (entries/<post>.html.gz, gzipped) however many admitted
+  # components share it. Document = one component dictionary (a shelf
+  # named by its code), entry = one component entry on a post (entry_id =
+  # the post id). Paced at one request in five seconds, 720 posts a sync,
+  # resumable via .hawramani-lexicon-crawl.json.
+  # LICENCE: every page's footer, verbatim (read 2026-12-13): "Software and
+  # presentation © 2026 Hawramani.com. All texts belong to the public
+  # domain." → open, credited. robots.txt disallows only /wp-admin/, login,
+  # feeds, embeds, the search and author pages.
+  # COMPONENTS (the dictionary listing, 51 works, 2026-12-13; entries = the
+  # headword links of the component's index page where it was read at the
+  # census, "-" where it was not):
+  #   admitted, pre-modern (36):
+  #     gharib-al-quran-ibn-abbas    Ibn ʿAbbās d. 687             -      (the site: "250-entry")
+  #     kitab-al-ain                 al-Khalīl d. 786              2,723
+  #     ishtiqaq-al-asma             al-Aṣmaʿī d. 831              -
+  #     al-farq                      Ibn Abī Thābit c. 835         -
+  #     gharib-al-hadith-abu-ubayd   Abū ʿUbayd d. 838             1,046
+  #     risalat-al-khatt             Ibn Qutayba d. 885            17
+  #     al-mudhakkar-wal-muannath    Ibn al-Tustarī d. 896 (972)   -
+  #     al-asharat                   Ghulām Thaʿlab d. 957         -
+  #     al-muhit-fil-lugha           al-Ṣāḥib b. ʿAbbād d. c. 995  7,893
+  #     al-sihah                     al-Jawharī d. 1003            5,601
+  #     maqayis-al-lugha             Ibn Fāris d. 1004             4,814
+  #     al-muhkam                    Ibn Sīda d. 1066              6,588
+  #     mufradat-al-raghib           al-Rāghib d. c. 1109          1,608
+  #     asas-al-balagha              al-Zamakhsharī d. 1143        3,729
+  #     al-majmu-al-mughith          Abū Mūsā al-Madīnī d. 1185    2,539
+  #     al-nihaya                    Ibn al-Athīr d. 1210          4,326
+  #     al-mughrib                   al-Muṭarrizī d. 1213          2,316
+  #     mujam-al-buldan              Yāqūt d. 1229                 12,883
+  #     al-shawarid                  al-Ṣaghānī d. 1252            -
+  #     al-ubab                      al-Ṣaghānī d. 1252            1,573
+  #     mukhtar-al-sihah             al-Rāzī d. 1266               3,480
+  #     al-alfaz-al-mukhtalifa       Ibn Mālik d. 1274             -
+  #     al-itimad                    Ibn Mālik d. 1274             -
+  #     lisan-al-arab                Ibn Manẓūr d. 1311            9,245
+  #     tuhfat-al-arib               Abū Ḥayyān d. 1344            -
+  #     al-misbah-al-munir           al-Fayyūmī d. 1368            2,932
+  #     al-tarifat                   al-Jurjānī d. 1413            -
+  #     al-qamus-al-muhit            al-Fīrūzābādī d. 1414         10,325
+  #     maqalid-al-ulum              al-Suyūṭī d. 1505             -
+  #     al-muhadhdhib                al-Suyūṭī d. 1505             -
+  #     majma-bihar-al-anwar         al-Fattinī d. 1578            4,621
+  #     al-tawqif                    al-Munāwī d. 1622             -
+  #     kashf-al-zunun               Kâtip Çelebi d. 1657          4,057
+  #     dastur-al-ulama              Aḥmadnagarī d. 18th c.        2,834
+  #     kashshaf-istilahat           al-Tahānawī d. 1777           3,083
+  #     taj-al-arus                  al-Zabīdī d. 1790             11,835
+  #   admitted, modern public domain (4; author dead > 70 years):
+  #     dozy-supplement              Dozy d. 1883                  8,522
+  #     salmone                      Salmoné, published 1889       6,335
+  #     abjad-al-ulum                Ṣiddīq Ḥasan Khān d. 1890     -
+  #     mufradat-al-farahi           al-Farāhī d. 1930             -
+  #   excluded (11, never crawled): lane (Lane d. 1876, 4,953 — held as
+  #     lane-lexicon, a duplicate); contemporary, in copyright: Badawī
+  #     d. c. 1968, Barakatī d. 1975, Mawdūdī d. 1979, the Sultan Qaboos
+  #     Encyclopedia of Arab Names 1985, al-Muʿjam al-Wasīṭ 1960, Aḥmad
+  #     Mukhtār ʿUmar (two works) d. 2003, ʿĀʾisha ʿAbd al-Raḥmān d. 1998,
+  #     al-Dawsarī (living), al-Hilālī d. 1987.
+  # EXPECT (census 2026-12-13): the 25 admitted index pages read list
+  # 124,925 headword links over 64,553 distinct posts; the 15 unread ones
+  # are small and share root spellings — the first census's union is the
+  # crawl's universe, about 65,000 posts (≈ 90 hours at 5 s). Upstream's
+  # own figure, "229437 entries taken from 47 dictionaries", is the home
+  # page's (stale: the listing has 51); the post sitemaps list 147,474
+  # posts, empty and excluded-only ones included.
+  license_watch: https://arabiclexicon.hawramani.com/

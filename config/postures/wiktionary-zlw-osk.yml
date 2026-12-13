@@ -1,7 +1,10 @@
 sources:
   wiktionary-zlw-osk:
     kind: {posture: unclassified}
-    lect: {posture: pending, note: "candidate: a Slovak anchor sk (parent zlw; ISO 639-1 sk, 639-3 slk aliasing) with an old stage carrying wikt zlw-osk, and the codemap row zlw-osk → sk:old — the registry has no Slovak node at all; a nabu-lects mint, not taken here"}
+    lect: {posture: codemap, note: "zlw-osk → sk:old through the universal codemap row
+        (nabu-lects, 2026-12-12): the registry's Old Slovak stage [1000, 1787] of the Slovak
+        anchor sk (parent zlw). Wiktionary's own code, stored verbatim; every entry carries it,
+        so the whole shelf lands on the stage"}
     dating: {posture: undatable, note: "a dictionary shelf — Wiktionary entries carry no
         attestation dates as fields; quotation years, where present, ride entry bodies"}
     places: {posture: unplaced, note: "a dictionary shelf — no document place; place-name

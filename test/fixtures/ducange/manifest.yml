@@ -1,0 +1,41 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Six files under ducange/ (the clone's own layout). The two letter files
+# and the Glossaire français are line trims (teiHeader + chosen <entry>
+# blocks verbatim), fetched for URL-liveness only; the rejected apparatus
+# files are whole. One of them, ducange/.kosh (the Kosh dataset config,
+# whole, from .../kosh_data/master/ducange/.kosh), is a dotfile the orphan
+# check does not glob; it is recorded in README.md. adapter_test is null:
+# the trims' counts are pinned.
+source: ducange
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: ducange/A.xml
+    url: https://raw.githubusercontent.com/cceh/kosh_data/master/ducange/A.xml
+    whole: false
+    trim: >-
+      the whole teiHeader and <body> opener, then the entries AAGIATUS, AAISIENTIA,
+      AASAMENTUM, AASANTIA, ABACISTA, ABACUS1, ABACUS2, ABATIS, AECENTIA2 whole, then the
+      closing tags
+  - path: ducange/F.xml
+    url: https://raw.githubusercontent.com/cceh/kosh_data/master/ducange/F.xml
+    whole: false
+    trim: >-
+      the whole teiHeader and <body> opener, then the entries FEODIUM, FEUDAGIUM, FEUM whole,
+      then the closing tags
+  - path: ducange/glossaire.tei
+    url: https://raw.githubusercontent.com/cceh/kosh_data/master/ducange/glossaire.tei
+    whole: false
+    trim: >-
+      the whole teiHeader and <body> opener, then the entries A, A_AIS, AACHIER, AAGIE,
+      AAISIER, CHAMBERLAIN, CHEVEL1 whole, then the closing tags
+  - path: ducange/ducange_mapping.json
+    url: https://raw.githubusercontent.com/cceh/kosh_data/master/ducange/ducange_mapping.json
+    whole: true
+    trim: none (a Kosh Elasticsearch field mapping — a rejected apparatus grain)
+  - path: ducange/ducange_fr_mapping.json
+    url: https://raw.githubusercontent.com/cceh/kosh_data/master/ducange/ducange_fr_mapping.json
+    whole: true
+    trim: none (a Kosh Elasticsearch field mapping — a rejected apparatus grain)

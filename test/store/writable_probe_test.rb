@@ -113,6 +113,75 @@ class WritableProbeTest < Minitest::Test
     end
   end
 
+  # The bounded wait (unattended chains, 2026-12-13): a queued command that
+  # finds the catalog held by a non-cooperating writer waits up to its
+  # bound instead of failing at once — one line when the wait starts
+  # (naming the holder), one when it ends — and proceeds once the writer
+  # lets go.
+  def test_a_bounded_wait_outlasts_a_writer_that_lets_go
+    with_db_path do |path, _db|
+      held = Queue.new
+      holder = Thread.new do
+        writer = Sequel.connect(Nabu::Store.sqlite_url(path))
+        writer.run("BEGIN IMMEDIATE")
+        held << true
+        sleep 0.6
+        writer.run("ROLLBACK")
+        writer.disconnect
+      end
+      held.pop(timeout: 5)
+      lines = []
+      Nabu::Store.assert_writable!(path, wait: 900, poll: 0.05, announce: ->(line) { lines << line },
+                                         holders: ->(_paths) { [[4242, "ruby", path]] })
+      holder.join
+      assert_equal 2, lines.size, lines.inspect
+      assert_equal "waiting for the catalog lock held by pid 4242 (ruby) — up to 15 min", lines.first
+      assert_match(/\Acatalog lock free after \d+s — continuing\z/, lines.last)
+    end
+  end
+
+  def test_a_bounded_wait_that_runs_out_fails_with_the_lock_sentence
+    with_db_path do |path, db|
+      db.run("BEGIN IMMEDIATE")
+      begin
+        lines = []
+        error = assert_raises(Nabu::CatalogBusyError) do
+          Nabu::Store.assert_writable!(path, wait: 0.3, poll: 0.05, announce: ->(line) { lines << line },
+                                             holders: ->(_paths) { [] })
+        end
+        assert_match(/locked by another process/, error.message)
+        assert_match(/after waiting 0\.3s/, error.message)
+        assert_match(/held by another process — up to 0\.3s\z/, lines.first)
+      ensure
+        db.run("ROLLBACK")
+      end
+    end
+  end
+
+  def test_the_holder_line_names_several_holders_and_skips_this_process
+    phrase = Nabu::Store.lock_holder_phrase([[Process.pid, "ruby", "x"], [11, "nabu", "x"], [12, "mcp", "x"],
+                                             [12, "mcp", "x-wal"]])
+    assert_equal "one of pid 11 (nabu), pid 12 (mcp)", phrase
+    assert_equal "pid 11 (nabu)", Nabu::Store.lock_holder_phrase([[11, "nabu", "x"]])
+    assert_equal "another process", Nabu::Store.lock_holder_phrase([])
+  end
+
+  # The wait bound: attended runs fail fast (a person is there to re-run);
+  # unattended ones wait 15 minutes by default; the env and the flag
+  # change it, 0 failing at once; an explicit flag applies to attended
+  # runs too.
+  def test_the_lock_wait_bound
+    wait = ->(flag: nil, env: {}, attended: false) { Nabu::Store.lock_wait_seconds(flag:, env:, attended:) }
+    assert_equal 900, wait.call
+    assert_equal 0, wait.call(attended: true)
+    assert_equal 120, wait.call(env: { "NABU_CATALOG_LOCK_WAIT" => "2" })
+    assert_equal 0, wait.call(env: { "NABU_CATALOG_LOCK_WAIT" => "0" })
+    assert_equal 30, wait.call(flag: 0.5, env: { "NABU_CATALOG_LOCK_WAIT" => "2" })
+    assert_equal 60, wait.call(flag: 1, attended: true)
+    assert_raises(Nabu::ValidationError) { wait.call(env: { "NABU_CATALOG_LOCK_WAIT" => "soon" }) }
+    assert_raises(Nabu::ValidationError) { wait.call(flag: -1) }
+  end
+
   def test_a_missing_file_is_not_a_busy_error
     assert_nil Nabu::Store.assert_writable!("/nonexistent/dir/catalog.sqlite3"),
                "absence is the caller's concern (open_or_create handles it) — never a busy lie"

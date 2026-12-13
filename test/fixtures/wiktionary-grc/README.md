@@ -27,6 +27,12 @@ twenty 25 MB windows every 1.3 GB from 1.95 GB): the first record under
 first other record under 15,000 bytes with a worded descendant (a missing
 role falls back to the next glossed record under 6,000 bytes).
 
+Added 2026-12-13, first in dump order: the `τρία` record (num), line 6 of
+the `grc` split of the same extraction — the split's first form-of-only
+record under 1,500 bytes (every sense a form_of pointer), pinning that
+this shelf, without the family's form-of opt-in, mints form-of records as
+entries.
+
 ## Refresh
 
 Ranged GETs of the plain JSONL at the offsets above (each line ends at the

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osis xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace" xmlns:tei="http://www.crosswire.org/2008/TEIOSIS/namespace" xsi:schemaLocation="http://www.bibletechnologies.net/2003/OSIS/namespace        http://www.bibletechnologies.net/osisCore.2.1.1.xsd"><osisText osisRefWork="book" xml:lang="en" osisIDWork="AbbottSmith"><header><work osisWork="AbbottSmith"><title>A Manual Greek Lexicon of the New Testament</title><creator role="aut">G. Abbott-Smith</creator></work><work osisWork="Bible"><refSystem>Bible</refSystem></work></header>
+
+ 
+
+ <div type="book">
+ <div type="majorSection" osisID="Front Matter"> 
+ 
+<hi type="sub"> [p. iii] </hi>
+
+ 
+<title>A<lb/>  MANUAL <lb/> GREEK LEXICON<lb/> OF THE <lb/>NEW TESTAMENT</title>
+ <title>BY <lb/>G. ABBOTT-SMITH, D.D., D.C.L.<lb/>PROFESSOR OF NEW TESTAMENT LITERATURE IN THE MONTREAL DIOCESAN<lb/> THEOLOGICAL COLLEGE AND ASSISTANT PROFESSOR IN THE<lb/> ORIENTAL DEPARTMENT IN MCGILL UNIVERSITY</title>
+ <title>
+  NEW YORK<lb/>CHARLES SCRIBNER'S SONS<lb/> 
+  1922
+
+<hi type="sub"> [p. iv] </hi><lb/>Printed in the United States of America
+ </title>
+ 
+

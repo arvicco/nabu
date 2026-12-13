@@ -62,14 +62,15 @@ module Nabu
     # The cone holds 178 .docx + 5 .doc + 1 .rtf = 184 transcription files.
     # Expected: 170 documents + 14 skipped by rule (7 misfiled Obadiah
     # copies, 1 superseded Nahum draft, 6 legacy-format files). Dry parse
-    # of the live tree through the adapter (2026-12-12): 170 documents /
-    # 32,630 passages, 0 quarantined. One .docx — Proverbs in the New Ge'ez
+    # of the live tree through the adapter (2026-12-13): 170 documents /
+    # 31,558 passages, 0 quarantined. One .docx — Proverbs in the New Ge'ez
     # Bible — is a "Strict Open XML" save (w:conformance="strict"), its
     # wordprocessingml under the ISO namespace
     # http://purl.oclc.org/ooxml/wordprocessingml/main; the reader picks
     # the document root's namespace (strict or transitional), so it reads
-    # like the rest (1,986 passages, the printed edition's paragraphs). The
-    # first sync, before that, read it as empty and quarantined it.
+    # like the rest — 914 passages in the numbered layout (below; 1,986
+    # paragraph blocks before that layout was read). The first sync, before
+    # the namespace fix, read it as empty and quarantined it.
     #
     # == Documents and passages
     #
@@ -80,7 +81,7 @@ module Nabu
     # <book> is the USFM-style book token the alignment registry uses (oba,
     # nam, jol, sng; ps2 = Psalm 151, s3y = the Song of Azariah, lje = the
     # Epistle of Jeremiah); <siglum> is the file name's manuscript siglum,
-    # slugged. Three layouts are read:
+    # slugged. Four layouts are read:
     # - VERSIFIED files label each line "Oba 01:03a", "Psalm 151:1b",
     #   "Deut. 1:1", "Bel 1": one passage per VERSE, cited <ch>.<v> (numbers
     #   unpadded; a flat label cites <v> alone; "01:21.1" — a line the
@@ -89,6 +90,20 @@ module Nabu
     #   labels listed in the "labels" annotation. Verse 0 is the
     #   manuscript's own title or incipit line. A verse label repeated out
     #   of sequence keeps its own passage, suffixed :b2, :b3.
+    # - NUMBERED files (a printed edition's own numbering — the New Ge'ez
+    #   Bible's Proverbs: a bare chapter number over its "ምዕራፍ" heading,
+    #   then "1 ምሳሌያተ …" verse lines whose unnumbered stich lines follow):
+    #   one passage per verse, cited <ch>.<v> like the versified files, the
+    #   printed number dropped from the text, the headings dropped as
+    #   apparatus. A book's title line is its first chapter's verse 0; a
+    #   closing "ተፈጸመ …" colophon cites after the last verse (<ch>.<v>.1,
+    #   the Obadiah shape). A part marker ("Proverbs II") restarts the
+    #   edition's count; its chapters map into the book's citation scheme
+    #   through PART_CHAPTERS (Tägsas 1–5 → Proverbs 25–29, 6 → 31:10–31),
+    #   the edition's own citation kept as "edition_citation" ("II 6:1").
+    #   The edition's chapter 24 (24, 30 and 31:1–9 in the Septuagint order,
+    #   81 verses under one count) keeps its printed numbers, declared:
+    #   its 24.35–24.81 are the edition's, not a Hebrew-order verse.
     # - COLUMN files (the diplomatic drafts: "f. 131r" lines, then one
     #   paragraph per column "(col. 1) …") — one passage per column,
     #   annotated "folio" and "column".
@@ -122,7 +137,9 @@ module Nabu
     # range, and the manuscript's DATE from the book page — a signed-year
     # envelope (:structured lane): "17th" → 1601–1700, "l15th" → 1451–1500,
     # "15-16th" → 1401–1600, "1588/9" → 1588–1589. A siglum the page does
-    # not list (or lists undated) stays undated.
+    # not list (or lists undated) stays undated — except a printed edition
+    # whose front matter carries its imprint ("The Bible Society of
+    # Ethiopia (2021), …", the New Ge'ez Bible): that year, class edition.
     class Theot < Nabu::Adapter
       SLUG = "theot"
       REPO_URL = "https://github.com/theotweb/theot"
@@ -220,6 +237,28 @@ module Nabu
       COLUMN_MARK = /\A\s*\(\s*col\.?\s*(?<column>\d+)\s*\)?\s*/i
       FOLIO_RANGE = /\A\s*(?:ff?|pp?)\.?\s*\d/i
       URL = %r{https?://[^\s<>"]+}
+
+      # The numbered layout of a printed edition (class note).
+      CHAPTER_NUMBER = /\A\d+\z/
+      CHAPTER_HEADING = "ምዕራፍ" # "chapter"
+      NUMBERED_VERSE = /\A(?<v>\d+)\s+(?<text>\p{Ethiopic}.*)\z/
+      PART_MARKER = /\A[A-Za-z][A-Za-z\s]*\s(?<roman>I{1,3})\z/
+      COLOPHON = "ተፈጸመ" # "it is finished" — the closing formula
+      # A later part of a book that restarts its chapter count, keyed
+      # book code → part → its chapter → [the citation chapter, the verse
+      # offset]. The Ethiopic Bible prints Proverbs as two books: Messale
+      # (Proverbs I, chapters 1–24, its chapter 24 carrying 24, 30 and
+      # 31:1–9 in the Septuagint order under one count) and Tägsas
+      # (Proverbs II), whose chapters 1–5 are Proverbs 25–29 — the incipit
+      # of II 1:1 is 25:1, the verse counts 28, 28, 27, 28, 27 those of
+      # 25–29 — and whose chapter 6 is 31:10–31 (II 6:1 is "who can find a
+      # virtuous woman", 22 verses).
+      PART_CHAPTERS = {
+        "pro" => { 2 => { 1 => [25, 0], 2 => [26, 0], 3 => [27, 0], 4 => [28, 0], 5 => [29, 0], 6 => [31, 9] } }
+      }.freeze
+      # A front-matter imprint line, "<publisher> (<year>), …" — the
+      # printed edition's own date, class edition.
+      IMPRINT = /\A(?<imprint>[^()\d]+?\s*\((?<year>1[5-9]\d\d|20\d\d)\))[,.]/
 
       # -- names, sigla, dates (pure; the unit tests drive them) -------------
 
@@ -410,8 +449,10 @@ module Nabu
 
       def parse(document_ref)
         lines = document_lines(document_ref.path)
-        reading = Reading.new(lines, book_name: document_ref.metadata.fetch("book"))
+        reading = Reading.new(lines, book_name: document_ref.metadata.fetch("book"),
+                                     book_code: document_ref.metadata.fetch("book_code").downcase)
         meta = document_ref.metadata.merge(reading.metadata)
+        meta["date"] ||= imprint_date(meta["front_matter"])
         title = "#{meta['book']} in #{meta['siglum']}#{" (#{meta['recension_label']})" if meta['recension_label']}"
         document = Nabu::Document.new(urn: document_ref.id, language: LANGUAGE,
                                       canonical_path: document_ref.path, title: title, metadata: meta)
@@ -506,6 +547,19 @@ module Nabu
         bounds.merge("raw" => raw, "basis" => basis)
       end
 
+      # An undated printed edition's own imprint year from its front matter
+      # (the New Ge'ez Bible: "The Bible Society of Ethiopia (2021), …") —
+      # class edition: the print's date, not the text's.
+      def imprint_date(front)
+        Array(front).each do |line|
+          match = IMPRINT.match(line) or next
+          year = match[:year].to_i
+          return { "not_before" => year, "not_after" => year, "class" => "edition", "raw" => match[:imprint],
+                   "basis" => "the edition's front matter" }
+        end
+        nil
+      end
+
       def book_dates(workdir, dir)
         @book_dates ||= {}
         @book_dates[[workdir, dir]] ||= begin
@@ -543,8 +597,9 @@ module Nabu
       class Reading
         attr_reader :passages, :metadata
 
-        def initialize(lines, book_name:)
+        def initialize(lines, book_name:, book_code:)
           @book_name = Theot.ascii(book_name)
+          @book_code = book_code
           @passages = []
           @dropped = 0
           first = lines.index { |line| verse_label(line) }
@@ -552,6 +607,11 @@ module Nabu
             @layout = "verse"
             front = lines[0...first]
             read_verses(lines[first..])
+          elsif numbered?(lines)
+            @layout = "numbered"
+            first = lines.index { |line| ethiopic_dominant?(line) }
+            front = lines[0...first]
+            read_numbered(lines[first..])
           else
             @layout = "block"
             first = lines.index { |line| ethiopic_dominant?(line) } || lines.size
@@ -614,6 +674,64 @@ module Nabu
             annotations = verse[:split] ? { "labels" => verse[:labels] } : {}
             @passages << { tail: tail, text: text, annotations: annotations }
           end
+        end
+
+        # A printed edition's own numbering: a bare chapter number on its own
+        # line over its "ምዕራፍ" heading.
+        def numbered?(lines)
+          lines.each_cons(2).any? do |number, heading|
+            number.match?(CHAPTER_NUMBER) && heading.start_with?(CHAPTER_HEADING)
+          end
+        end
+
+        # The numbered layout (class note): chapter markers, numbered verse
+        # lines and their unnumbered stich lines, a book's title line as its
+        # first chapter's verse 0, a part marker ("Proverbs II") restarting
+        # the count through the book's PART_CHAPTERS table, and a closing
+        # "ተፈጸመ" colophon cited after the last verse.
+        def read_numbered(lines)
+          verses = []
+          state = { part: 1, chapter: nil, title: nil }
+          lines.each_with_index do |line, index|
+            next if line.empty? || line.start_with?(CHAPTER_HEADING)
+
+            if line.match?(CHAPTER_NUMBER) && lines[index + 1].to_s.start_with?(CHAPTER_HEADING)
+              state[:chapter] = line.to_i
+              verses << numbered_verse(state, 0, state.delete(:title)) if state[:title]
+            elsif (part = PART_MARKER.match(line)) && !line.match?(ETHIOPIC)
+              state[:part] = part[:roman].length
+              state[:chapter] = nil
+            elsif (verse = NUMBERED_VERSE.match(line)) && state[:chapter]
+              verses << numbered_verse(state, verse[:v].to_i, verse[:text])
+            elsif line.match?(ETHIOPIC) && line.start_with?(COLOPHON) && verses.any?
+              last = verses.last
+              verses << last.merge(key: last[:key] + [1], parts: [line], edition: nil)
+            elsif line.match?(ETHIOPIC) && verses.any? && state[:chapter]
+              verses.last[:parts] << line
+            elsif line.match?(ETHIOPIC)
+              state[:title] = line
+            else
+              @dropped += 1
+            end
+          end
+          verses.each do |verse|
+            annotations = verse[:edition] ? { "edition_citation" => verse[:edition] } : {}
+            @passages << { tail: verse[:key].join("."), text: verse[:parts].join(" "), annotations: annotations }
+          end
+        end
+
+        # One numbered verse keyed into the citation scheme: the first part's
+        # numbers as printed, a later part's through PART_CHAPTERS (its own
+        # citation kept as "edition_citation").
+        def numbered_verse(state, verse, text)
+          part, chapter = state.values_at(:part, :chapter)
+          return { key: [chapter, verse], parts: [text], edition: nil } if part == 1
+
+          mapping = PART_CHAPTERS.dig(@book_code, part, chapter) or
+            raise ParseError, "no citation mapping for #{@book_code} part #{part} chapter #{chapter}"
+          mapped, offset = mapping
+          { key: [mapped, verse.zero? ? 0 : verse + offset], parts: [text],
+            edition: verse.zero? ? nil : "#{'I' * part} #{chapter}:#{verse}" }
         end
 
         def read_blocks(lines, marks_from:)

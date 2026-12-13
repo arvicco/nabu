@@ -144,6 +144,23 @@ class SourceReadTest < Minitest::Test
     assert_includes repaired, "</a>̱"
   end
 
+  # Member NAMES are bytes: UTF-8 when they validate, else the archive's
+  # legacy code page the caller names (a DOS-era zip without the Unicode
+  # path field — the cometa deposit's "Fran\x87ais" folders are CP850).
+  def test_a_member_name_decodes_as_utf8_when_valid
+    name = Nabu::Adapters::SourceRead.member_name("Français_1049".b, legacy: Encoding::IBM850)
+
+    assert_equal "Français_1049", name
+    assert_equal Encoding::UTF_8, name.encoding
+  end
+
+  def test_a_non_utf8_member_name_decodes_through_the_named_legacy_code_page
+    name = Nabu::Adapters::SourceRead.member_name("Fran\x87ais_1049".b, legacy: Encoding::IBM850)
+
+    assert_equal "Français_1049", name
+    assert_equal Encoding::UTF_8, name.encoding
+  end
+
   # A structurally broken archive stays Nabu::ZipReader::Error: each caller
   # maps it onto its own contract (quarantine at parse, a complaint at drop).
   def test_a_non_zip_raises_the_zip_readers_own_error

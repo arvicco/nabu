@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "adl aspr blbooks bosworth-toller cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fsv-lexica grand-tour hab-edoc helipad ibsen-skrifter icepahc ipchg iswoc leme med-headwords memo menota menotec nb-no nysvenska oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
+  sources: "adl aspr blbooks bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad ibsen-skrifter icepahc ipchg iswoc kalkar leme luebben-walther mayhew-skeat med-headwords memo menota menotec nb-no nysvenska oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -27,6 +27,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `aspr` | ASPR — The Anglo-Saxon Poetic Records (Krapp & Dobbie; OTA 3009) | attribution |
 | `blbooks` | British Library Digitised Books c.1510–c.1900 — OCR text (pre-1800 cone) | open |
 | `bosworth-toller` | Bosworth-Toller — An Anglo-Saxon Dictionary (LINDAT dump) | attribution |
+| `clark-hall` | Clark Hall — A Concise Anglo-Saxon Dictionary (2nd ed., 1916), Project Gutenberg | open |
 | `cleasby-vigfusson` | Cleasby-Vigfusson, An Icelandic-English Dictionary (1874) — stscoundrel JSON edition | attribution |
 | `cme` | Corpus of Middle English Prose and Verse (Middle English Compendium, Univ. of Michigan) | open |
 | `corpus-gysseling` | Corpus Gysseling — 13th-c. Early Middle Dutch, lemma+POS (INT/IvdNT) | research_private |
@@ -42,6 +43,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `evans-tcp` | Evans-TCP — Early American Imprints, Text Creation Partnership | open |
 | `farpahc` | FarPaHC — Faroese Parsed Historical Corpus 0.1 | attribution |
 | `fornsvenska` | Fornsvenska textbanken — Old Swedish laws, prose and verse (Språkbanken Text) | attribution |
+| `fritzner` | Fritzner, Ordbog over det gamle norske Sprog — stscoundrel edition | attribution |
 | `fsv-lexica` | Språkbanken Old Swedish dictionaries — Söderwall, Söderwall supplement, Schlyter (Karp LMF) | attribution |
 | `grand-tour` | Grand Tour digital — early-modern travel journals (Herzog August Bibliothek Wolfenbüttel) | attribution |
 | `hab-edoc` | Herzog August Bibliothek Wolfenbüttel — digital editions (Editiones Electronicae Guelferbytanae, Wolfenbütteler Digitale Editionen) | attribution |
@@ -50,7 +52,10 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `icepahc` | IcePaHC — Icelandic Parsed Historical Corpus (release 2024.03) | attribution |
 | `ipchg` | IPCHG — Indiana Parsed Corpus of Historical (High) German | attribution |
 | `iswoc` | ISWOC Treebank — Old English texts | nc |
+| `kalkar` | Kalkar, Ordbog til det ældre danske Sprog (1881–1918) — stscoundrel OCR edition | attribution |
 | `leme` | LEME — Lexicons of Early Modern English (University of Toronto), the LEME-XML texts on TSpace | attribution |
+| `luebben-walther` | Lübben & Walther — Mittelniederdeutsches Handwörterbuch (1888), Project Gutenberg | open |
+| `mayhew-skeat` | Mayhew & Skeat — A Concise Dictionary of Middle English (1888), Project Gutenberg | open |
 | `med-headwords` | Middle English Dictionary — headwords, variant spellings and entry ids (MED editors' list) | nc |
 | `memo` | MeMo corpus v1.1 — Danish and Norwegian novels 1870–1899 (Measuring Modernity) | open |
 | `menota` | Menota — the Medieval Nordic Text Archive (clarino.uib.no) | attribution |

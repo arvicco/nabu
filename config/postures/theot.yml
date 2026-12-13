@@ -8,8 +8,9 @@ sources:
     dating: {posture: partial, note: "each manuscript's date from its book page's own sample list
         and best-representative lines (\"EMML6686_17th\", \"Gunda Gunde 106 (1682-1706)\") — a
         century or year envelope, no class, on the :structured lane; Ludolf's 1701 Psalter by the
-        year in its file name. Sigla the page does not list (or lists undated, the New Ge'ez
-        Bible) stay undated"}
+        year in its file name; the New Ge'ez Bible (undated on the page) by its own front-matter
+        imprint, \"The Bible Society of Ethiopia (2021)\" — class edition, the print's year. Other
+        sigla the page does not list (or lists undated) stay undated"}
     places: {posture: unplaced, note: "the sigla name holding collections (EMML, EMIP, Gunda
         Gunde, BnF d'Abbadie, the Bodleian), never a place of writing; the files name none — the
         siglum rides raw"}

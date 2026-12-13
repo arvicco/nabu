@@ -20,6 +20,14 @@ module Nabu
   # before the opening "[", a scalar element at the top level, a truncated
   # file, or bytes after the closing "]" raise Error — a damaged dump is a
   # loud failure, never a silent short read.
+  #
+  # An array embedded in an envelope (the Georges part files carry theirs as
+  # the LAST member of {"teil": 1, "teile": 4, "eintraege": [...]}) is
+  # walked by passing +offset+ (the file offset of its opening "[" —
+  # yielded offsets stay file offsets) and +trailer+ (a regex the bytes
+  # after the closing "]" must match whole; the default admits whitespace
+  # only, the plain-array contract). The caller vouches for the envelope's
+  # head; the splitter stays strict about everything from the "[" on.
   class JsonArraySplitter
     class Error < Nabu::Error; end
 
@@ -34,24 +42,33 @@ module Nabu
     OUTER_SKIP = /[\s,]*/n
     LEADING = /\s*/n
     SKIPS = [LEADING, OUTER_SKIP, INNER_SKIP].freeze
+    # The longest tail kept for the trailer check — a closed array followed
+    # by more than this is damaged whatever the trailer says.
+    TRAILER_MAX = 4096
 
-    def initialize(path, chunk_size: CHUNK_SIZE)
+    def initialize(path, chunk_size: CHUNK_SIZE, offset: 0, trailer: LEADING)
       @path = path
       @chunk_size = chunk_size
+      @offset = offset
+      @trailer = /\A(?:#{trailer.source})\z/n
     end
 
     # Yields [offset, length] per top-level element, in file order.
     def each(&block)
       return enum_for(:each) unless block
 
-      File.open(@path, "rb") { |io| scan(io, &block) }
+      File.open(@path, "rb") do |io|
+        io.seek(@offset)
+        scan(io, &block)
+      end
     end
 
     private
 
     def scan(io)
       buffer = +"".b
-      base = 0 # file offset of buffer[0]
+      tail = +"".b # the bytes after the closing ], held for the trailer check
+      base = @offset # file offset of buffer[0]
       depth = 0
       start = nil
       closed = false
@@ -63,8 +80,9 @@ module Nabu
         scanner = StringScanner.new(buffer)
         loop do
           if closed
-            scanner.skip(LEADING)
-            raise Error, "#{@path}: bytes after the closing ] of the top-level array" unless scanner.eos?
+            tail << scanner.rest
+            scanner.terminate
+            raise Error, "#{@path}: bytes after the closing ] of the top-level array" if tail.bytesize > TRAILER_MAX
 
             break
           end
@@ -101,6 +119,7 @@ module Nabu
         base += consumed
         next unless eof
         raise Error, "#{@path}: truncated — the top-level array never closes" unless closed
+        raise Error, "#{@path}: bytes after the closing ] of the top-level array" unless tail.match?(@trailer)
 
         buffer.clear
       end

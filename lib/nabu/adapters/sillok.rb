@@ -44,12 +44,27 @@ module Nabu
 
       ATTIC_DIRNAME = ".attic"
 
+      # The two datasets' licences differ (re-read 2026-12-12): 15053647
+      # reads "공공저작물 : 출처표시 (제 1유형)(인공지능 학습용)" — KOGL
+      # Type 1, the source class; 15053646 reads "공공저작물 : 출처표시,
+      # 상업적 이용금지, 변경금지 (제 4유형)" — KOGL Type 4, attribution +
+      # no commercial use + no derivatives, the house NC-ND class "nc"
+      # (the formulae-open precedent), carried per document. 15053646 is
+      # exactly the reigns of Gojong (wza_) and Sunjong (wzb_, the appendix
+      # wzc_) — 46 + 6 + 18 = 70 volumes, and 15053647 holds no wz volume —
+      # so the volume id's reign code names the dataset in any workdir
+      # layout (the flat fixture dir included).
+      KOGL_TYPE4_REIGNS = /\Awz[abc]_/
+      KOGL_TYPE4_CLASS = "nc"
+
       MANIFEST = Nabu::SourceManifest.new(
         id: "sillok",
         name: "조선왕조실록 원문 — Veritable Records of the Joseon Dynasty (NIKH)",
-        license: "이용허락범위 제한 없음 (data.go.kr datasets 15053647 + 15053646, " \
-                 "useScopeCode COEX07, verified 2026-08-18; KOGL framework) — owner ruling " \
-                 "D47-a: attribution, credit the institute",
+        license: "data.go.kr 15053647 (Taejo–Cheoljong): 공공저작물 : 출처표시 (제 1유형)(인공지능 학습용) — KOGL Type 1, " \
+                 "attribution; data.go.kr 15053646 (Gojong/Sunjong): 공공저작물 : 출처표시, " \
+                 "상업적 이용금지, 변경금지 (제 4유형) — KOGL Type 4, attribution + no commercial " \
+                 "use + no derivatives, carried per document as nc (이용허락범위 re-read " \
+                 "2026-12-12) — owner ruling D47-a: attribution, credit the institute",
         license_class: "attribution",
         upstream_url: "https://www.data.go.kr/data/15053647/fileData.do",
         parser_family: "nikh-xml",
@@ -185,12 +200,18 @@ module Nabu
         document = Nabu::Document.new(
           urn: document_ref.id, language: LANGUAGE, canonical_path: document_ref.path,
           title: volume.title || volume.id,
-          metadata: { "volume" => volume.id, "date" => date_envelope(volume) }.compact
+          metadata: { "volume" => volume.id, "date" => date_envelope(volume) }.compact,
+          license_override: license_override(document_ref)
         )
         volume.leaves.each_with_index do |leaf, index|
           document << build_passage(document_ref, leaf, index)
         end
         document
+      end
+
+      # KOGL Type 4 on the Gojong/Sunjong volumes; nil keeps the source class.
+      def license_override(document_ref)
+        KOGL_TYPE4_CLASS if document_ref.metadata.fetch("volume").match?(KOGL_TYPE4_REIGNS)
       end
 
       # The MetadataDates :structured shape (P47-r2): the volume's 서기

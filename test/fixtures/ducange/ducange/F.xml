@@ -1,0 +1,118 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?oxygen RNGSchema="ducange.rng" type="xml"?>
+<?xml-stylesheet type="text/css" href="ducange_tei.css" title="editor"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+  <fileDesc>
+    <titleStmt>
+      <title>Glossarium mediæ et infimæ latinitatis.</title>
+      <principal xml:id="AGJ">Anita Guerreau-Jalabert</principal>
+      <funder>2007-..., École nationale des chartes</funder>
+      <funder>2009-2012, Agence nationale de la recherche, ANR OMNIA</funder>
+      <funder>2008, TGE Adonis (CNRS), CRN TELMA</funder>
+      <respStmt>
+        <resp>2007/04—2010, spécifications, suivi de numérisation, balisage, exploitations applicatives et linguistiques</resp>
+        <name xml:id="FG" ref="frederic.glorieux@enc.sorbonne.fr">Frédéric Glorieux (École nationale des chartes)</name>
+      </respStmt>
+      <respStmt>
+        <resp>2007—2009, numérisation typographique</resp>
+        <name xml:id="DM" ref="dmunteanu@jouve.fr">Dana Munteanu (Société Jouve)</name>
+      </respStmt>
+      <respStmt>
+        <resp>2008/11—2009/02, corrections (unclear, doutes Jouve, validité)</resp>
+        <name xml:id="BS" ref="benoit.simonian@enc.sorbonne.fr">Benoît Simonian (École nationale des chartes)</name>
+      </respStmt>
+    </titleStmt>
+    <extent>TODO, à calculer</extent>
+    <publicationStmt>
+      <date>2009</date>
+      <idno>http://ducange.enc.sorbonne.fr/</idno>
+      <publisher>École nationale des chartes</publisher>
+      <address>
+        <addrLine>19, rue de la Sorbonne</addrLine>
+        <addrLine>75005 Paris.</addrLine>
+        <addrLine>tél. : +33 (0)1 55 42 75 00</addrLine>
+        <addrLine>http://enc.sorbonne.fr/</addrLine>
+        <addrLine>recherche@enc.sorbonne.fr</addrLine>
+      </address>
+      <availability status="restricted">
+        <p>
+L'École nationale des chartes met à disposition cette ressource électronique structurée,
+protégée par le code de la propriété intellectuelle sur les bases de données (L341-1),
+selon les termes de la licence Creative Commons :
+« Paternité - Pas d'Utilisation Commerciale - Pas de Modification ; 2.0 France ».
+Cette licence est disponible en ligne http://creativecommons.org/licenses/by-nc-nd/2.0/fr/
+ou par courrier postal à Creative Commons, 171 Second Street, Suite 300, San Francisco, California 94105, USA.
+        </p>
+        <p>
+Pas d'Utilisation Commerciale : L'École nationale des chartes souhaite encourager l'utilisation et
+l'amélioration de ses ressources électroniques, pour les intérêts de l'enseignement et de la recherche.
+Toute autorisation au-delà du champ de cette licence doit être obtenue auprès de l'École nationale des chartes.
+        </p>
+        <p>
+Pas de Modification : Afin de mieux servir la communauté scientifique, l'École nationale des chartes s'engage
+à conserver et à toujours offrir publiquement la version la plus à jour de ses ressources électroniques
+par une URI pérenne. Elle s'engage à les corriger et à les améliorer, à intégrer les contributions qui lui sont
+soumises (après validation par un comité scientifique), et à référencer l'origine de ces contributions.
+Toute modification de la ressource qui ne serait pas reversée à la version de référence sous l'autorité éditoriale
+de l'École nationale des chartes doit faire l'objet de l'accord de celle-ci, afin de ne pas disperser les
+contributions et de permettre les meilleures conditions possibles de collaboration scientifique.
+        </p>
+        <p>
+Paternité : l'École nationale des chartes demande à ce que
+toute publication dérivée de ses ressources électroniques comporte :
+1) le nom de l'École nationale des chartes et, pour les publications électroniques, son logo
+2) l'URI permettant d'accéder à la page citée sur notre site, ou à la page d'accueil de la ressource
+3) la date du fichier source utilisé.
+        </p>
+      </availability>
+    </publicationStmt>
+    <seriesStmt>
+      <title>Éditions en ligne de l'École des chartes</title>
+      <idno type="URI">http://elec.enc.sorbonne.fr/</idno>
+      <idno type="vol">TODO</idno>
+    </seriesStmt>
+    <sourceDesc>
+    <bibl><author>Charles du Fresne, sieur du Cange</author>, <foreign>et al.</foreign>,
+      <title>Glossarium mediae et infimae latinitatis</title>,
+      éd. augm., Niort : L. Favre, 1883‑1887,
+      10 vol. in-quarto.</bibl>
+    </sourceDesc>
+  </fileDesc>
+  <encodingDesc>
+    <projectDesc>
+        <p>TODO, description scientifique</p>
+    </projectDesc>
+    <samplingDecl>
+       <p>Lettre </p>
+    </samplingDecl>
+    <editorialDecl>
+      <p>L'attitude générale à l'égard du texte imprimé a été d'établir le texte le plus utile au lecteur,
+       ainsi la fidélité n'a pas été jusqu'à conserver la mémoire
+       des coquilles qui ont été corrigées. Cependant, toute information retrouvée a été balisée, 
+      ainsi l'histoire éditoriale de l'ouvrage inscrite par des puces ou des crochets a été formalisée.
+      Les caractères qui peuvent être générés automatiquement n'ont pas été conservés.</p>
+    </editorialDecl>
+  </encodingDesc>
+  <revisionDesc>
+    <change when="2009-04-01" who="FG">TEI Council, présentation du schéma</change>
+    <change when="2008-11" who="FG">Publication O-Z</change>
+    <change when="2008-01" who="FG">Publication O, P, Q</change>
+    <change when="2007-06" who="FG">Cahier des charges Jouve</change>
+    <change when="2007-03" who="FG">Echantillon numérisé par Dataland (200 p.)</change>
+  </revisionDesc>
+</teiHeader>
+  <text>
+    <body>
+      <entry xml:id="FEODIUM" rend="ducange">
+        <form><orth type="lemma">FEODIUM</orth></form><dictScrap xml:id="FEODIUM-1"><form rend="b">FEODIUM</form>, <hi rend="i">Feodum, Feodagium, Feodare, Feoderare, Feodatus, etc</hi>. Vide <ref target="FEUDUM">Feudum</ref>.</dictScrap>
+      </entry>
+      <entry xml:id="FEUDAGIUM" rend="carpentier">
+        <form><orth type="lemma">FEUDAGIUM</orth></form><dictScrap xml:id="FEUDAGIUM-1"><form rend="b">FEUDAGIUM</form>, <form rend="sc">Feudarius</form>, <form rend="sc">Feudicialis</form>. Vide in <ref target="FEUDUM">Feudum</ref>.</dictScrap>
+      </entry>
+      <entry xml:id="FEUM" rend="benedictin">
+        <form><orth type="lemma">FEUM</orth></form><dictScrap xml:id="FEUM-1"><form rend="b">FEUM</form>, <form rend="sc">Feus</form>, pro <hi rend="i">Feudum</hi>. Vide in hac voce.</dictScrap>
+      </entry>
+    </body>
+  </text>
+</TEI>

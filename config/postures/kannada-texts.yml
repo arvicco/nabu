@@ -11,11 +11,14 @@ sources:
     dating: {posture: partial, note: "11 of 20 works dated by the repository README (941 ×2,
         953, ca. 990, ca. 995, ca. 1000 ×2, ca. 1042 ×3, ca. 1230) and Gai's inscriptions by
         their file title (8th-10th centuries, 701-1000) — attributed COMPOSITION class on the
-        :structured lane; the TEI headers carry only edition years; the other eight works stay
-        undated, declared"}
-    places: {posture: unplaced, note: "the headers name only the modern editions' imprint
-        places (Hampi, Mysore, Bengaluru) — never the works'; Gai's inscriptions print a
-        find-place in each one's head, carried verbatim in the passage head annotation, not yet
-        a place claim (declared coarse)"}
+        :structured lane; each of Gai's 109 inscriptions also carries its own printed date on its
+        passage (108 bounded: Gai's A.D. years, his Śaka conversions; \"Middle of 8th cent.\"
+        raw only) — passage grain, which the document-grain timeline does not read yet; the TEI
+        headers carry only edition years; the other eight works stay undated, declared"}
+    places: {posture: named, note: "Gai's inscriptions print a find-place in each one's head
+        (\"At—Aihoḷe, Bijapur Dist. (Bombay Province).\"): 54 of the 109 carry one, mined onto
+        the passage as a verbatim place name (\"At—\" dropped; \"AT—?\" names none), gazetteer
+        resolution left to the places lane; the works' headers name only the modern editions'
+        imprint places (Hampi, Mysore, Bengaluru), never a work's"}
     script: {posture: qualified, note: "ISO-15919 romanization of Kannada-script editions;
         the Kannada script itself is not carried"}

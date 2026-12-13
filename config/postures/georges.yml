@@ -1,0 +1,17 @@
+sources:
+  georges:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Georges's is a Latin–German dictionary by its own title"}
+    lect: {posture: identity, note: "lat — the registry's Latin anchor; the dictionary spans
+        Latin from Plautus and the early inscriptions through the classical authors to the
+        Church Fathers and late jurists, so no one stage (lat:late, lat:med) fits the whole;
+        upstream carries no per-entry period field"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates; the
+        work's own publication (8th edition, Hannover 1913–1918) is edition-class, which the
+        inference law excludes, and the authors it cites are print abbreviations (Cic., Verg.,
+        Plaut.), not dates"}
+    places: {posture: unplaced, note: "place and people names (Pisaurum, Achaei) are entries of
+        their own and ride entry bodies, never a document place"}
+    script: {posture: implied, note: "Latin script throughout; the headwords plain, the bold
+        forms in the bodies carry the vowel quantities (virtūs, ūtis), Greek comparanda in
+        Greek script"}

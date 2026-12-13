@@ -59,7 +59,13 @@ sources:
     places: {posture: named, note: "egyptian-pc's place comment (Saqqara, all 3,089 sentences)
         and DIPI's edict site — its sent_id prefix (Girnar, Shahbazgarhi, Kalsi, Mansehra,
         Jaugada, Dhauli; 84 sentences) — ride the UdSentenceDates rows; no other treebank
-        states a place (CorAG's sent_id short names abbreviate its texts — Orthez, Bearn,
-        Deux for Entre-Deux-Mers — and stay unread as places, declared coarseness; the ALTM
-        READMEs place both texts in Normandy only in prose)"}
+        states a place. Re-checked at the r2.19 files 2026-12-13 for CorAG and the two ALTM
+        treebanks: their sentence comments are sent_id, text, len and tags only — no place
+        comment, no newdoc — and the sent_id short names (1214-1342_Deux, 1251_Bagn, 1270_Orthez,
+        1278_Herr, 1460_Bearn, 1564_Stil; 1314_Atir, 1425_Style) are TEXT identifiers: Orthez
+        names the Charte des Boucheries d'Orthez, Deux the Coutumes de l'Entre-Deux-Mers, Bearn
+        the Fors de Béarn, Stil the Stil de la justicy, so reading them as find-places would
+        mean expanding abbreviations from README edition titles — declared coarseness, kept.
+        The ALTM READMEs place both texts in Normandy only in prose (\"medieval legal French
+        from Normandy\"), a region, not a field"}
     script: {posture: implied}

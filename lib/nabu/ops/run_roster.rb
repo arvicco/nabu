@@ -9,13 +9,16 @@ require_relative "../process_probe"
 require_relative "run_cards"
 require_relative "run_approvals"
 require_relative "trickle"
+require_relative "run_roster_table"
 
 module Nabu
   module Ops
     # The ROSTER of every known paced long run: one row per registered
     # source whose adapter declares paced crawls (#paced_crawls — the seam
     # the trickle runner drives), whatever this box holds for it. Behind
-    # `bin/nabu runs roster` and `rake trickle:status`.
+    # `bin/nabu runs roster` and `rake trickle:status`: a table at a glance
+    # (RunRoster.table, the default), the two-line form behind --detail
+    # (RunRoster.render), one source in full (RunRoster.detail).
     #
     # Read from declarations, ledgers and state files only — quasi-instant,
     # never a scan of canonical/ (no engine's universe or held? oracle is
@@ -24,7 +27,8 @@ module Nabu
     #   state      running — the trickle pidfile's process is alive;
     #              suspended — a lane's Schedule declares +suspended:+;
     #              complete — every lane's persisted last slice (the crawl
-    #              ledger's last_slice) records the cone's end;
+    #              ledger's last_slice) records the cone's end, no release
+    #              reopened it and none declared is pending;
     #              died — a pidfile whose process is gone (the runner
     #              removes its pidfile when it ends);
     #              stopped — the runner ended, its reason the SUMMARY line's
@@ -72,9 +76,11 @@ module Nabu
       # One paced lane's last ledgered slice (all nil but the name when the
       # ledger holds none); +added+: what that slice landed.
       # +census+: the slice's universe size (nil when the ledger predates it).
-      Lane = Data.define(:name, :last_slice_at, :classification, :held, :added, :remaining, :census) do
+      # +done+: PacedCrawl.cone_done? of the slice, and no declared release
+      # pending (+remaining+ then counts the ids a pending release hands back).
+      Lane = Data.define(:name, :last_slice_at, :classification, :held, :added, :remaining, :census, :done) do
         def initialize(name:, last_slice_at: nil, classification: nil, held: nil, added: nil, remaining: nil,
-                       census: nil)
+                       census: nil, done: false)
           super
         end
 
@@ -162,14 +168,24 @@ module Nabu
 
       def slugs = rows.map(&:slug)
 
-      # The roster as the terminal reads it: a header, then two lines per
-      # source (the state line; the command and the last event or reason).
-      def self.render(rows)
+      # The roster's one-line summary: how many crawls, how many per state.
+      def self.summary_line(rows)
         counts = rows.map(&:state).tally
         summary = LABELS.filter_map { |state, label| "#{counts[state]} #{label}" if counts[state] }
-        head = "paced crawls: #{rows.size} declared#{" — #{summary.join(', ')}" unless rows.empty?}"
+        "paced crawls: #{rows.size} declared#{" — #{summary.join(', ')}" unless rows.empty?}"
+      end
+
+      # The roster at a glance: one table row per source, cut to +width+
+      # (RunRoster::Table) — the default of `runs roster` and `rake
+      # trickle:status`.
+      def self.table(rows, width: Table::DEFAULT_WIDTH) = Table.render(rows, width: width)
+
+      # The roster in detail (`runs roster --detail`): the summary line,
+      # then two lines per source (the state line; the command and the last
+      # event or reason).
+      def self.render(rows)
         width = [rows.map { |row| row.slug.size }.max || 0, 20].max
-        lines = [head]
+        lines = [summary_line(rows)]
         rows.each do |row|
           lines << format("  %-#{width}s %-20s %-36s approval: %s", row.slug, state_text(row), counts_text(row),
                           approval_text(row.approval)).rstrip
@@ -327,19 +343,16 @@ module Nabu
         ["never-run", nil]
       end
 
-      # The rail plan's exhaustion rule (RailPlan): the last slice found
-      # the cone's end, or left nothing selectable — over a census that
-      # held something. A slice over an EMPTY census (the list a never-
-      # synced source fetches was never fetched: nothing held, nothing to
-      # select) found no cone at all, never its end.
-      def cone_done?(lane)
-        return false if lane.census&.zero?
-
-        lane.classification == "cone_exhausted" || lane.remaining&.zero?
-      end
+      # The rail plan's exhaustion rule (PacedCrawl.cone_done?, which
+      # RailPlan reads too): the last slice found the cone's end, or left
+      # nothing selectable, over a census that held something, and no
+      # release has reopened it since — nor is a declared one pending.
+      def cone_done?(lane) = lane.done
 
       # The lanes' last slices, read from the crawl ledgers alone; [] when
-      # the adapter cannot build its lanes offline.
+      # the adapter cannot build its lanes offline. A declared release not
+      # yet run (Engine#pending_releases — a ledger read, no universe)
+      # adds the ids it hands back to remaining and keeps the cone open.
       def lanes_of(entry)
         engines = entry.build_adapter.paced_crawls(File.join(@canonical_dir, entry.slug))
         engines.map do |name, engine|
@@ -348,9 +361,11 @@ module Nabu
 
           held = slice.dig("held", "after")
           before = slice.dig("held", "before")
+          pending = engine.pending_releases.values.sum(&:size)
+          remaining = slice.dig("remaining", "after")
           Lane.new(name: name.to_s, last_slice_at: time(slice["at"]), classification: slice["classification"],
-                   held: held, added: held && before && (held - before), remaining: slice.dig("remaining", "after"),
-                   census: slice["census"])
+                   held: held, added: held && before && (held - before), remaining: remaining && (remaining + pending),
+                   census: slice["census"], done: pending.zero? && PacedCrawl.cone_done?(slice))
         end
       rescue Nabu::Error, JSON::ParserError
         []

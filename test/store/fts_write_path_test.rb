@@ -273,6 +273,62 @@ module Store
       assert_oracles(:shadow)
     end
 
+    # The readiness check (one index walk per other source — tens of
+    # seconds on a big library) announces itself before it starts.
+    def test_the_readiness_check_announces_itself_first
+      indexed_corpus
+      revise("old", 6, withdraw: 4)
+      spy = Spy.new([])
+      refresh!("old", rewrite_ceiling: 39, progress: spy)
+
+      ready = spy.stages.index(Indexer::READINESS_LINE)
+      refute_nil ready, spy.stages.inspect
+      decided = spy.stages.index { |line| line.start_with?("fts write path: old — shadow") }
+      assert_operator ready, :<, decided
+    end
+
+    # The held shadow: a gate answering :hold stops the refresh at the
+    # decision, before any write — the index untouched, the slice marked
+    # pending (the heal marker), ShadowHeld carrying the decision and the
+    # rows the shadow would hold; the next refresh heals it.
+    def test_a_held_shadow_writes_nothing_and_leaves_the_slice_pending
+      indexed_corpus
+      before = rowids(@fulltext)
+      revise("old", 6, withdraw: 4)
+      seen = []
+      gate = lambda do |slug:, decision:, rows:|
+        seen << [slug, decision.path, rows]
+        :hold
+      end
+      held = assert_raises(Indexer::ShadowHeld) { refresh!("old", rewrite_ceiling: 39, shadow_gate: gate) }
+
+      assert_equal [["old", :shadow, 36]], seen, "40 indexed − 40 deleted + 36 written"
+      assert_equal ["old", :shadow, 36], [held.slug, held.decision.path, held.rows]
+      assert_equal before, rowids(@fulltext), "nothing written"
+      assert_empty stage_rows("fts_shadow")
+      assert Indexer.slice_pending?(@fulltext, "old"), "the held slice is pending — index doctor lists it"
+      refresh!("old", rewrite_ceiling: 39)
+      refute Indexer.slice_pending?(@fulltext, "old")
+      assert_oracles(:shadow)
+    end
+
+    def test_a_gate_that_lets_the_shadow_run_changes_nothing
+      indexed_corpus
+      revise("old", 6, withdraw: 4)
+      refresh!("old", rewrite_ceiling: 39, shadow_gate: ->(**) { :run })
+
+      assert_equal 1, stage_rows("fts_shadow").size
+      assert_oracles(:shadow)
+    end
+
+    def test_the_gate_is_never_asked_about_an_in_place_write
+      indexed_corpus
+      revise("old", 6, withdraw: 4)
+      refresh!("old", rewrite_ceiling: 40, shadow_gate: ->(**) { flunk "asked about a rewrite" })
+
+      assert_oracles(:rewrite)
+    end
+
     # The ledger prices both sides: a rewrite whose last rated run says it
     # would cost more than the whole shadow takes the shadow.
     def plant_rates(rewrite:, shadow:)

@@ -1,0 +1,18 @@
+sources:
+  matenagirk:
+    # kind is machine-postured by the kind_map rule (genre): the per-author
+    # census label of Matenagirk::WORKS (homilies, vita, history, refutation,
+    # letter) where the file is one genre; the mixed files (Sahak's canons
+    # with two letters, Ełišē's History with homilies) and Anania's single
+    # piece (its heading names no genre) make no kind claim.
+    lect: {posture: identity, note: "xcl — the registry's Classical Armenian anchor; the
+        thirteen fifth-century authors are grabar at its core (the registry note names Koriwn,
+        Ełišē and Movsēs Xorenacʿi). xcl carries no banded stages, so no date staging"}
+    dating: {posture: dated, note: "every vertical's doc id reads 'MH 5th Cent. Arm. Auth.' —
+        upstream's attributed era, transcribed as the composition envelope 401–500 (class
+        composition, raw the label) on the :structured lane, all 13 documents. Transcribed, not
+        corrected: Movsēs Xorenacʿi's date is disputed (5th vs 8th c.)"}
+    places: {posture: unplaced, note: "the deposit names no place — no place field, no
+        provenance; the edition's imprint is not in the files"}
+    script: {posture: implied, note: "Armenian script (xcl ⇒ Armn), the printed edition's
+        orthography as OCR'd; capitals where the print sets titles in capitals"}

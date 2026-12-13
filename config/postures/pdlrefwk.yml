@@ -1,0 +1,16 @@
+sources:
+  pdlrefwk:
+    lect: {posture: identity, note: "two bare codes, each the claim: grc for the Middle Liddell (an
+        abridgement of LSJ spanning Homer to the Attic prose writers — no single stage, the LSJ
+        stance) and eng for Smith's three dictionaries (English articles under English-usage
+        headwords)"}
+    kind: {posture: unclassified, note: "dictionary shelves (content_kind dictionary) — the kind
+        axis folds documents only, so a kind_map row would be inert; a Greek-English lexicon and
+        three classical encyclopaedias by their own titles"}
+    dating: {posture: undatable, note: "dictionary shelves — the works' own publication years (1848,
+        1854, 1889, 1890) are edition-class, which the inference law excludes; the Biography's
+        <date when-custom> years ride each article's annotations (years), never a document date"}
+    places: {posture: unplaced, note: "dictionary shelves — the Geography's places are its entries
+        (Athenae, Abdera …) with no coordinates or gazetteer ids in the asset, never a document place"}
+    script: {posture: implied, note: "Unicode polytonic Greek (Middle Liddell; the Smith files'
+        betacode Greek is decoded at parse) and Latin-script English"}

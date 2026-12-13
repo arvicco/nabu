@@ -1,0 +1,20 @@
+fritzner:
+  adapter: Nabu::Adapters::Fritzner
+  adopted: "2026-12-13"
+  axes: [germanic]
+  wired: true    # first sync verified 2026-12-13. git clone (~7 MB). EXPECT 1 dictionary doc → 42,021 non
+                 # entries (42,022 lines, 1 skipped by rule: the page header
+                 # "Side"), 0 errored, 0 files skipped by rule; eyeball
+                 # nabu define heimr --lang non ("heimr, m. … Sted hvor nogen har
+                 # sit Hjem", beside the cleasby-vigfusson and zoega entries) and
+                 # nabu define heimr --facet word_class=m, then flip.
+  # Johan Fritzner, Ordbog over det gamle norske Sprog (1867; 2nd ed.
+  # 1883–1896), the Old Norse dictionary glossed in Dano-Norwegian, in
+  # Sampo Silvennoinen's edition: the pipe-separated origin file of his
+  # old-norwegian-dictionary-builder (the npm package and the SQLite
+  # aggregate's JSON are generated from it). LICENSE: "MIT License /
+  # Copyright (c) 2022 Sampo Silvennoinen"; the text is public domain →
+  # attribution. Transcription provenance not stated upstream. Language
+  # non, declared coarse (the cleasby-vigfusson stance). Word classes
+  # ride as the pos entry facet (config/facet_map.yml).
+  sync_policy: manual

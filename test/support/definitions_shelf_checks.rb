@@ -3,7 +3,7 @@
 require "tmpdir"
 
 # The shared checks for a definitions-json dictionary shelf on the
-# DefinitionsJsonShelf base (cleasby-vigfusson, zoega). A dictionary shelf
+# DefinitionsJsonShelf base (cleasby-vigfusson, zoega, kalkar, fritzner). A dictionary shelf
 # serves entries, not passages, so — the KaikkiShelfChecks stance — it
 # mirrors AdapterConformance for the dictionary shape: manifest validity
 # and license class, one discover ref (nothing before a fetch), the
@@ -19,8 +19,15 @@ require "tmpdir"
 #   shelf_url           -> the upstream repo URL
 #   shelf_language      -> the stored language tag
 #   shelf_entry_count   -> the trimmed fixture's entry count
+#
+# Optional hooks (defaults fit the definitions-json editions):
+#
+#   shelf_license_pattern -> the verbatim LICENSE line the manifest quotes
+#   shelf_skip_patterns   -> one Regexp per rejected-grain note, in order
 module DefinitionsShelfChecks
   def shelf_fixtures = Nabu::TestSupport.fixtures(shelf_slug)
+  def shelf_license_pattern = %r{MIT License / Copyright \(c\) 2020 Sampo Silvennoinen}
+  def shelf_skip_patterns = [/no-markup\.json: skipped by rule — .*lossy twin/]
 
   def shelf_document
     @shelf_document ||= begin
@@ -35,14 +42,14 @@ module DefinitionsShelfChecks
     manifest = shelf_adapter_class.manifest
     assert_kind_of Nabu::SourceManifest, manifest
     assert_equal shelf_slug, manifest.id
-    assert_match(%r{MIT License / Copyright \(c\) 2020 Sampo Silvennoinen}, manifest.license, "LICENSE, verbatim")
+    assert_match(shelf_license_pattern, manifest.license, "LICENSE, verbatim")
     assert_equal "attribution", manifest.license_class
     assert_equal shelf_url, manifest.upstream_url
     assert_equal "definitions-json", manifest.parser_family
     assert_equal :dictionary, shelf_adapter_class.content_kind
   end
 
-  def test_discover_yields_the_markup_file_only_and_nothing_before_a_fetch
+  def test_discover_yields_the_accepted_file_only_and_nothing_before_a_fetch
     adapter = shelf_adapter_class.new
     refs = adapter.discover(shelf_fixtures).to_a
     assert_equal([File.basename(shelf_adapter_class::JSON_PATH)], refs.map { |ref| File.basename(ref.path) })
@@ -50,13 +57,13 @@ module DefinitionsShelfChecks
     Dir.mktmpdir { |empty| assert_empty adapter.discover(empty).to_a }
   end
 
-  # The no-markup twin is pinned as a real specimen beside the accepted
+  # Each rejected grain is pinned as a real specimen beside the accepted
   # file and skips by rule, counted with its note — never silently.
-  def test_the_no_markup_twin_skips_by_rule_with_its_note
+  def test_the_rejected_grains_skip_by_rule_with_their_notes
     skips = shelf_adapter_class.new.discovery_skips(shelf_fixtures)
-    assert_equal 1, skips.skipped_by_rule
+    assert_equal shelf_skip_patterns.size, skips.skipped_by_rule
     assert_equal 0, skips.unrecognized
-    assert_match(/no-markup\.json: skipped by rule — .*lossy twin/, skips.notes.first)
+    shelf_skip_patterns.zip(skips.notes) { |pattern, note| assert_match(pattern, note) }
     Dir.mktmpdir { |empty| assert_equal 0, shelf_adapter_class.new.discovery_skips(empty).skipped_by_rule }
   end
 

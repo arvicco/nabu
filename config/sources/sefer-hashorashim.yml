@@ -1,0 +1,21 @@
+sefer-hashorashim:
+  adapter: Nabu::Adapters::SeferHashorashim
+  adopted: "2026-12-13"
+  requires: [sefaria-lexicons]   # reads its lexicon from the module's dump members
+  axes: [biblical, hebrew]
+  wired: true    # first sync verified 2026-12-13. flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 2,101 hbo entries (Sefaria's
+                 # lexicon collection holds 2,101 "Sefer HaShorashim"
+                 # documents on the 2026-12-12 dump — no residue; Levita's 501
+                 # Animadversions are another lexicon, not taken), 0 errored,
+                 # 23,146 citation rows (22,590 Tanakh verses onto oshb); no
+                 # download of its own (bin/nabu sync sefaria-lexicons first);
+                 # eyeball `nabu define אגד --lang hbo`.
+  # David Kimhi (Radak), Sefer HaShorashim, the Biblical Hebrew root
+  # dictionary, Berlin 1847 edition, as Sefaria serves it (lexicon "Sefer
+  # HaShorashim"). Route: the sefaria-lexicons module (Sefaria's public
+  # MongoDB dump). Licence (Sefaria version record /api/texts/versions/
+  # Sefer_HaShorashim, read 2026-12-13): versionTitle "Sefer HaShorashim,
+  # Berlin 1847", license "Public Domain" → class open; credit Sefaria.
+  # Family sefaria-lexicon.
+  sync_policy: manual

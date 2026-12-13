@@ -111,6 +111,26 @@ class ReadonlyOpenerTest < Minitest::Test
     assert_same handle, opener.call
   end
 
+  # A path given as a callable is resolved at every use: a store renamed
+  # to a new place (same inode) still reopens, and the open block is
+  # handed the new path.
+  def test_a_callable_path_follows_a_renamed_store
+    moved = File.join(@dir, "home", "catalog.sqlite3")
+    seen = []
+    roaming = Nabu::ReadonlyOpener.new(-> { File.exist?(@path) ? @path : moved }) do |path|
+      seen << path
+      FakeDb.new(path, File.open(path, "r"), false).tap { |db| @opened << db }
+    end
+    File.write(@path, "db")
+    before = roaming.call
+    FileUtils.mkdir_p(File.dirname(moved))
+    File.rename(@path, moved)
+    after = roaming.call
+    refute_same before, after, "a rename keeps the inode — the path change must still reopen"
+    assert before.disconnected
+    assert_equal [@path, moved], seen
+  end
+
   def test_to_proc_serves_the_tools_slot_contract
     File.write(@path, "db")
     slot = opener.to_proc

@@ -46,7 +46,8 @@ module Nabu
     #   same links), then div.footnote with two note series per book. Stored
     #   verbatim as book/index.html; it is the census and the crawl order.
     # - the CHAPTER PAGE — TAKEN; the BOOK is the document. A table of rows,
-    #   each an Armenian cell (td bgcolor #FFFFCC: "<b>1:1</b>" and the
+    #   each an Armenian cell (td bgcolor #FFFFCC, #EEEEFF in the
+    #   deuterocanonical books: "<b>1:1</b>" and the
     #   verse, every word an <a title="lemma: tag. Eng: gloss" wordid=…
     #   href=w<n>.htm>) beside a KJV cell (#DDFFDD). A split chapter has a
     #   page label with a suffix (Esther 13 and 13_1, Sirach 33 and 33_1 —
@@ -65,14 +66,33 @@ module Nabu
     #   occurrence of one word form (the page for "ի" is 31 MB); the
     #   analysis it indexes is already in each word's title. Skipped by rule.
     #
-    # == Reconciliation (census 2026-12-11)
+    # == Reconciliation (census 2026-12-11; re-reconciled 2026-12-13)
     #
-    # The index lists 1,335 distinct chapter pages (1,370 links; the 35
-    # repeats are the div.kjv blocks of 3Kings and Neh) and 75 linked note
-    # pages: a universe of 1,410 pages. Esther is listed with nine pages
-    # (11, 12, 1, 2, 3, 13, 4, 13_1, 14); Esther 5–10 are not served
-    # (tEsther_5.htm answers 404). Expected after the full fetch: 75 books,
-    # held + ledgered = 1,410.
+    # The index lists 75 books — 39 Old Testament and 27 New Testament
+    # books in div.arm blocks, the nine deuterocanonical books (Tob, Judith,
+    # Wis, Sir, Bar, 1–3Mac, 1Esdras) in div.arm-blue blocks — with 1,335
+    # distinct chapter pages (1,370 links; the 35 repeats are the div.kjv
+    # blocks of 3Kings and Neh) and 75 linked note pages: a universe of
+    # 1,410 pages. Esther is listed with nine pages (11, 12, 1, 2, 3, 13, 4,
+    # 13_1, 14); Esther 5–10 are not served (tEsther_5.htm answers 404).
+    #
+    # The first crawl (finished 2026-12-12) read only div.arm/div.kjv, so
+    # its census was 66 books, 1,190 chapter pages + 66 note pages = 1,256,
+    # all held, none ledgered; the deuterocanon's 145 chapter pages and 9
+    # note pages were never asked for. With div.arm-blue read, the held
+    # tree parses to 66 books / 31,270 verses, 0 errored, and discover
+    # counts the nine deuterocanonical books as skipped by rule ("awaiting
+    # the crawl"). The next slice (2026-12-13) held the 9 note pages but
+    # ledgered all 145 chapter pages "no-text": the page test then knew
+    # only the yellow Armenian cell, and the deuterocanon prints it on
+    # blue. YELLOW_CELL_RELEASE hands those 145 back once; one more slice
+    # completes the census at 1,410 and the document count at upstream's
+    # 75.
+    #
+    # The first load quarantined four books (Exodus, Psalms, Proverbs,
+    # Song of Songs) on repeated verse labels — the repeat rule below
+    # admits them: 39 repeats in the four books (Ex 39_1.34; Ps 9_1.1–18,
+    # 113_1.1–8, 150_1.1–6; Prov 24_1.1–5; Song 8_1.1–6).
     #
     # == The fetch (the paced-crawl rail, architecture §19)
     #
@@ -107,6 +127,16 @@ module Nabu
     # the superscription as verse 1 (Ps 22:1 "Ի կատարած. Սաղմոս Դաւթի:"),
     # the Greek additions to Esther and Daniel inside their books.
     #
+    # A verse label the book has already cited is a repeat, never a
+    # quarantine: the Greek Psalms 9 and 113 (each two Hebrew psalms) and
+    # Psalm 151 (printed as a second run of Ps 150) restart their numbering
+    # at 1, as do the Greek additions closing Prov 24 and Song 8; Ex 39
+    # prints the label 39:34 a second time where 39:37 stands (its KJV cell
+    # says 39:37). The repeat cites under <chapter>_<k> — the split-page
+    # shape, k the first suffix that is neither a page label of the book
+    # nor already cited (Ps 9_1.1, Ex 39_1.34) — and keeps upstream's label
+    # verbatim as "repeated_label"; its neighbours keep their own citations.
+    #
     # Text = the Armenian cell's words and punctuation, whitespace
     # collapsed, otherwise VERBATIM — including the ASCII grave accents (`)
     # the site types where Armenian punctuation has the comma-like
@@ -129,6 +159,7 @@ module Nabu
     #   crosswalk note ("[3:14]", "Chapter [23]") — the site's mapping onto
     #   the English versification.
     # - "page": the page label of a split chapter's continuation page.
+    # - "repeated_label": upstream's verse label on a repeat (above).
     #
     # == Dropped layers (declared)
     #
@@ -197,6 +228,16 @@ module Nabu
       TITLE = /\A(?<lemma>[^:]+?):\s+(?<morph>\S+?)\.?(?:\s+Eng:(?<gloss>.*))?\s*\z/m
       KJV_REF = /KJV\s+((?:Chapter\s+)?\[[^\]]*\])/
       HEADING = /\[(\d{4})\s+([^\]]+?)\s*\]/
+      # The index's book blocks: div.arm (the Old and New Testament),
+      # div.arm-blue (the nine deuterocanonical books), div.kjv (the second
+      # listing of 3Kings and Neh, folded into the first).
+      BOOK_BLOCKS = "div.arm, div.arm-blue, div.kjv"
+      # The Armenian cell of a chapter page: yellow in the Old and New
+      # Testament, blue in the nine deuterocanonical books (the index's
+      # arm-blue blocks). A page-shape test on the yellow alone ledgered
+      # all 145 deuterocanonical chapters as "no text".
+      ARMENIAN_COLOURS = %w[#FFFFCC #EEEEFF].freeze
+      ARMENIAN_CELLS = ARMENIAN_COLOURS.map { |colour| "//td[@bgcolor='#{colour}']" }.join(" | ").freeze
 
       # Upstream's book code → OSIS book id, in the index's order (OT,
       # deuterocanon, NT). The Kingdoms numbering of the Greek and Armenian
@@ -220,6 +261,19 @@ module Nabu
         "Rev" => "Rev"
       }.freeze
       DEUTEROCANON = %w[Tob Judith Wis Sir Bar 1Mac 2Mac 3Mac 1Esdras].freeze
+      # The one-time release (PacedCrawl::Release) of the pages the
+      # yellow-cell page test ledgered: every "no-text" chapter page of a
+      # deuterocanonical book — the chapter links of the held index's
+      # div.arm-blue blocks, which the page id itself names (t<code>_<n>.htm,
+      # <code> in DEUTEROCANON; 145 pages on the live index). Read off the
+      # id, never the index, so a status read of the ledger can count it.
+      # Run once under its marker: a page truly empty upstream is ledgered
+      # again by the slice that re-asks it, and stays ledgered.
+      YELLOW_CELL_RELEASE = Nabu::PacedCrawl::Release.new(
+        name: "blue-cells-2026-12", ledger_class: NO_TEXT,
+        select: ->(id) { DEUTEROCANON.include?(id.to_s.match(CHAPTER_LINK)&.[](1)) },
+        note: "re-asking %<count>d pages ledgered no-text under the yellow-cell rule"
+      )
       NEW_TESTAMENT = BOOKS.keys.drop_while { |code| code != "Mt" }.freeze
 
       CREDIT = "Arak29 Charitable Foundation (arak29.org) — Classical Armenian Bible [1895 Constantinople]"
@@ -274,7 +328,7 @@ module Nabu
       def self.index(html)
         doc = Nokogiri::HTML(html)
         books = {}
-        doc.css("div.arm, div.kjv").each do |block|
+        doc.css(BOOK_BLOCKS).each do |block|
           labels = block.css("a[href]").filter_map { |a| File.basename(a["href"].to_s).match(CHAPTER_LINK) }
           next if labels.empty?
 
@@ -305,7 +359,7 @@ module Nabu
       # A chapter page → [Row], in page order; [] when it holds no verse row.
       def self.rows(html)
         doc = Nokogiri::HTML(html)
-        doc.xpath("//td[@bgcolor='#FFFFCC']").filter_map do |cell|
+        doc.xpath(ARMENIAN_CELLS).filter_map do |cell|
           label = clean(cell.at_xpath("./b")&.text) or next
           kjv = cell.next_element if cell.next_element&.[]("bgcolor") == "#DDFFDD"
           text, tokens, markers = read_cell(cell)
@@ -445,11 +499,14 @@ module Nabu
       end
 
       # The page lane over +workdir+: the held index's pages in order
-      # (narrowed by +only+), held = book/<page>.
+      # (narrowed by +only+), held = book/<page>. Its one-time release runs
+      # with the lane's next slice, whichever path takes it (#fetch, or the
+      # crawl runner through #paced_crawls); building the lane writes
+      # nothing.
       def page_crawl(workdir, progress: nil)
         Nabu::PacedCrawl::Engine.new(
           spec: PAGE_CRAWL.with(delay: @delay, slice: @slice, timeout_backoff: @timeout_backoff),
-          dir: workdir, progress: progress, sleeper: @sleeper,
+          dir: workdir, progress: progress, sleeper: @sleeper, releases: [YELLOW_CELL_RELEASE],
           universe: -> { universe(workdir) },
           held: ->(name) { File.file?(page_path(workdir, name)) },
           fetch_one: ->(name) { fetch_page!(workdir, name) }
@@ -488,8 +545,9 @@ module Nabu
         tally = { "markers" => 0, "resolved" => 0 }
         passages = []
         seen = Set.new
-        meta.fetch("pages").each do |label|
-          read_page!(passages, seen, urn: document_ref.id, page: label, notes: notes, tally: tally,
+        labels = meta.fetch("pages")
+        labels.each do |label|
+          read_page!(passages, seen, urn: document_ref.id, page: label, labels: labels, notes: notes, tally: tally,
                                      path: File.join(dir, "t#{meta['book']}_#{label}.htm"))
         end
         raise ParseError, "#{document_ref.path}: no passage carries text" if passages.empty?
@@ -503,8 +561,9 @@ module Nabu
 
       private
 
-      # One chapter page's verses onto +passages+; +seen+ guards the urns.
-      def read_page!(passages, seen, urn:, page:, path:, notes:, tally:)
+      # One chapter page's verses onto +passages+; +seen+ guards the urns,
+      # +labels+ are the book's page labels (a repeat's suffix avoids them).
+      def read_page!(passages, seen, urn:, page:, labels:, path:, notes:, tally:)
         rows = self.class.rows(SourceRead.utf8_file(path, label: SLUG))
         raise ParseError, "#{path}: no verse rows — not a chapter page" if rows.empty?
 
@@ -515,20 +574,37 @@ module Nabu
 
           chapter = page if split
           passage_urn = "#{urn}:#{chapter}.#{verse}"
-          raise ParseError, "#{path}: verse #{row.label} repeats #{passage_urn}" unless seen.add?(passage_urn)
+          repeated = !seen.add?(passage_urn)
+          passage_urn = repeat_urn(seen, urn: urn, chapter: chapter, verse: verse, labels: labels) if repeated
           next if row.text.empty?
 
-          passages << passage(passage_urn, row, page: split ? page : nil, notes: notes, tally: tally,
-                                                sequence: passages.size + 1)
+          passages << passage(passage_urn, row, page: split ? page : nil, repeated: repeated, notes: notes,
+                                                tally: tally, sequence: passages.size + 1)
         end
       end
 
-      def passage(urn, row, page:, notes:, tally:, sequence:)
+      # A verse label the book already cited (a restarted sequence — the
+      # Greek Psalm 9's second half, the Greek additions at Prov 24 and
+      # Song 8 — or a label printed twice, Ex 39:34 for 39:37) cites under
+      # <chapter>_<k>, the split-page shape: the first k that is neither a
+      # page label of the book nor already cited.
+      def repeat_urn(seen, urn:, chapter:, verse:, labels:)
+        (1..).each do |k|
+          label = "#{chapter}_#{k}"
+          next if labels.include?(label)
+
+          candidate = "#{urn}:#{label}.#{verse}"
+          return candidate if seen.add?(candidate)
+        end
+      end
+
+      def passage(urn, row, page:, repeated:, notes:, tally:, sequence:)
         resolved = row.markers.map { |number| self.class.resolve(number, notes) }
         tally["markers"] += resolved.size
         tally["resolved"] += resolved.count { |note| note.key?("text") }
         annotations = { "tokens" => row.tokens, "notes" => resolved.empty? ? nil : resolved,
-                        "kjv_verse" => row.kjv_label, "kjv_ref" => row.kjv_ref, "page" => page }.compact
+                        "kjv_verse" => row.kjv_label, "kjv_ref" => row.kjv_ref, "page" => page,
+                        "repeated_label" => (row.label if repeated) }.compact
         Nabu::Passage.new(urn: urn, language: LANGUAGE, sequence: sequence, annotations: annotations,
                           text: SourceRead.nfc(row.text, language: LANGUAGE, source: SLUG))
       end
@@ -624,7 +700,7 @@ module Nabu
         if name.match?(NOTES_LINK)
           body.include?("Footnotes") && body.include?("<a name=")
         else
-          body.include?("bgcolor='#FFFFCC'")
+          ARMENIAN_COLOURS.any? { |colour| body.include?("bgcolor='#{colour}'") }
         end
       end
 

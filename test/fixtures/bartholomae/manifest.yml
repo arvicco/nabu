@@ -1,0 +1,10 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: bartholomae
+adapter_test: test/adapters/bartholomae_test.rb
+retrieved: 2026-12-13
+files:
+  - path: Bartholomae_Dictionary.html
+    url: https://cab.geschkult.fu-berlin.de/dictionaries/Bartholomae_Dictionary.html
+    whole: false
+    trim: the page verbatim with its aiw-data JSON array cut to 8 of 7,959 article objects (running numbers 4, 13, 24, 25, 82, 205, 1236, 1237); recipe in README.md

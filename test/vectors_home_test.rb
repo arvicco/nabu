@@ -122,7 +122,44 @@ class VectorsHomeTest < Minitest::Test
     assert_path_exists File.join(@local, "vectors.sqlite3")
   end
 
+  # A long-lived reader (the `nabu mcp` server's vectors slot) started
+  # while the store sat at its old db/ place follows it home: the path is
+  # resolved at every use, so the next semantic query after the move opens
+  # local/vectors.sqlite3 — no restart.
+  def test_a_long_lived_reader_follows_the_store_home
+    legacy = File.join(@db, "vectors.sqlite3")
+    home = File.join(@local, "vectors.sqlite3")
+    write_row(legacy, "urn:a")
+    reader = HOME.opener(db_dir: @db, local_dir: @local)
+
+    before = reader.call
+    assert_equal 1, before[:vectors].count
+
+    HOME.relocate(db_dir: @db, local_dir: @local, holders: NOBODY)
+    refute_path_exists legacy
+    write_row(home, "urn:b")
+
+    after = reader.call
+    refute_same before, after, "a moved store reopens at its new place"
+    assert_equal home, after.opts[:database]
+    assert_equal %w[urn:a urn:b], after[:vectors].order(:urn).select_map(:urn)
+  ensure
+    after&.disconnect
+  end
+
+  def test_the_reader_resolves_nothing_before_any_store_exists
+    assert_nil HOME.opener(db_dir: @db, local_dir: @local).call
+  end
+
   private
+
+  def write_row(path, urn)
+    db = Sequel.sqlite(path)
+    db.create_table?(:vectors) { String :urn }
+    db[:vectors].insert(urn: urn)
+  ensure
+    db&.disconnect
+  end
 
   def settle(out:, holders: NOBODY)
     HOME.settle!(db_dir: @db, local_dir: @local, out: out, holders: holders)

@@ -228,6 +228,7 @@ module Nabu
         # stale handles on IDLE sessions too — the P93 incident: a deleted
         # pre-rebuild catalog's 118 GB stayed pinned for days because the
         # per-call re-stat never ran without a call.
+        config.vectors_path # the store's first use: moves a db/ store home when nothing holds it
         openers = {
           catalog: Nabu::ReadonlyOpener.new(config.catalog_path) do
             Nabu::Store.connect(config.catalog_path, readonly: true)
@@ -248,10 +249,10 @@ module Nabu
             Nabu::Store::LinkLayers.open_readonly(config)
           end,
           # The vector store, read-only (P93-5): nabu_search's similar_to.
-          # Absent file = never embedded (the honest-note state).
-          vectors: Nabu::ReadonlyOpener.new(config.vectors_path) do
-            Nabu::Store.connect(config.vectors_path, readonly: true)
-          end
+          # Absent file = never embedded (the honest-note state). Its path
+          # is resolved at every use (Nabu::VectorsHome.opener), so a store
+          # moved from db/ to local/ under a running server is followed.
+          vectors: Nabu::VectorsHome.opener(db_dir: config.db_dir, local_dir: config.local_dir)
         }
         Nabu::ReadonlyOpener.watch(openers.values)
         Nabu::MCP::Tools.new(

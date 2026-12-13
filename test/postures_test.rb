@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 290, lect.size,
+    assert_equal 300, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -624,7 +624,9 @@ class PosturesTest < Minitest::Test
                  "gne dictionary shelves ADD four — pwg/pw/ap90 identity san (whole-language dictionaries, " \
                  "Vedic-to-classical scope, bare anchor), bhsd PENDING on the Buddhist Hybrid Sanskrit " \
                  "node (the dsbc candidate); gra is machine-postured by its san → san:ved override (no " \
-                 "declaration): 259→263; the Sanskrit–Sanskrit pair skd/vcp ADDED — identity san: 259→260"
+                 "declaration): 259→263; the Sanskrit–Sanskrit pair skd/vcp ADDED — identity san: 259→260; " \
+                 "wiktionary-la ADDED — identity lat (every period of Latin under one code): 290→291; " \
+                 "bartholomae ADDED — identity (ave and peo per entry; the Gathic/Young split per article): 291→292"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -810,6 +812,18 @@ class PosturesTest < Minitest::Test
     # birchbark leaves the declarations — the orv-birchbark-novgorod rule
     # machine-postures it (Old Novgorodian on the Novgorod-land letters):
     # pending 3→2.
-    assert_equal({ "dates" => 48, "codemap" => 36, "identity" => 197, "pending" => 9 }, by_posture)
+    # wiktionary-la joins identity (lat, every period under one code):
+    # identity 197→198.
+    # bartholomae joins identity (ave/peo per entry, no stage claimed):
+    # identity 198→199.
+    # The dictionary and small-text wave of 2026-12-13 and the registry
+    # mint it followed: nine new identity declarations (the Latin
+    # Wiktionary shelf, Bartholomae, Georges, Bailly, COMETA, the Würzburg
+    # glosses, the Irish glossaries, the Perseus reference works, the
+    # Castilian Bibles, Matenagirk, MANROTO), one dated declaration (the
+    # Irish glossaries' composition span), five shelves moved from pending
+    # to the shared code table, Classical Nahuatl to identity and
+    # Edgerton's dictionary to a machine rule: pending 9 → 2.
+    assert_equal({ "dates" => 49, "codemap" => 41, "identity" => 208, "pending" => 2 }, by_posture)
   end
 end

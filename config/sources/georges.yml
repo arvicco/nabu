@@ -1,0 +1,19 @@
+georges:
+  adapter: Nabu::Adapters::Georges
+  adopted: "2026-12-13"
+  axes: [classical]
+  wired: true    # first sync verified 2026-12-13. EXPECT 4 dictionary docs (georges_teil1–4.json) → 54,831 lat
+                 # entries (13,707 + 13,707 + 13,707 + 13,710), 0 errored,
+                 # 1 skipped by rule (index.html, the viewer page); dry parse
+                 # 2026-12-13 of head 12133d2. Eyeball `nabu define virtus
+                 # --lang lat` (georges_054289, "virtūs, ūtis, f. (vir), ganz
+                 # wie ἀρετή, eig. die Mannheit …"), then flip.
+  # Georges, Ausführliches lateinisch-deutsches Handwörterbuch (8th ed.,
+  # Hannover 1913), the Poliorcetes JSON edition of the Zeno.org text
+  # (git clone, ~32 MB packed, 63.8 MB of JSON). Licence: the repo carries
+  # no LICENSE and no claim of its own; its viewer page states "Gemeinfrei /
+  # Public Domain", and Zeno.org's article pages "Lizenz: Gemeinfrei" — a
+  # public-domain work, class open. Latin headwords, German articles;
+  # language lat, the bare anchor (Plautus to the Church Fathers). Beside
+  # Lewis & Short, deliberately unmerged. Family georges-json.
+  sync_policy: manual

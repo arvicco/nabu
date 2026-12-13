@@ -1,0 +1,17 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The one upstream file is 2.8 MB; the fixture keeps three whole fascicles
+# of it, so it is a documented trim (whole: false) and adapter_test is null.
+source: manroto
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: MANROTO.txt
+    refetchable: false
+    reason: >-
+      https://www.manchustudiesgroup.org/wp-content/uploads/2026/03/MANROTO.txt
+      (retrieved 2026-12-13) — trimmed to three whole fascicles; a re-fetch
+      returns the whole 38,803-line file
+    whole: false
+    trim: every line of fascicles 101, 243 and 311 (locator lines and their overflow lines), byte-verbatim

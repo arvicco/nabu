@@ -62,6 +62,7 @@ instruments, CLI recipes and terminal setup, are the
 | <span id="shelf-latin-inscriptions"></span>[Latin inscriptions](#latin-inscriptions) | Epigraphic Database Heidelberg: epitaphs, dedications, milestones from the whole empire, with genre facets | Republic – Late Antiquity | {{ shelves["latin-inscriptions"].size_display }} | CC BY-SA |
 | <span id="shelf-greek-inscriptions"></span>[Greek inscriptions](#greek-inscriptions) | Attic Inscriptions Online: the inscriptions of Attica in English translation, with AIO's own Greek editions | Archaic – Roman | {{ shelves["greek-inscriptions"].size_display }} | CC BY-SA |
 | <span id="shelf-armenian-inscriptions"></span>[Armenian inscriptions](#armenian-inscriptions) | ArmEpiC: the Artsakh inscriptions — donation records, building texts and khachkars of the monasteries of Khachen, lemmatized and translated | 12th – 20th c. CE | {{ shelves["armenian-inscriptions"].size_display }} | CC BY-NC |
+| <span id="shelf-classical-armenian"></span>[Classical Armenian](#classical-armenian) | The Bible in the Constantinople edition of 1895, every word with its dictionary form and gloss; the thirteen fifth-century authors of Matenagirk Hayots, from Koriun to Łazar Pʿarpecʿi | 5th c. CE; printed 1895 | {{ shelves["classical-armenian"].size_display }} | Non-commercial; CC BY |
 | <span id="shelf-inscriptions-of-italy"></span>[Inscriptions of Italy](#latin-inscriptions) | Epigraphic Database Roma: the peninsula itself, the geographic complement of Heidelberg's provinces — dated and faceted end to end | Republic – Late Antiquity | {{ shelves["inscriptions-of-italy"].size_display }} | CC BY |
 | <span id="shelf-celtic"></span>[Celtic](#celtic) | CorPH Early Irish (gold-lemmatized), the RIIG Gaulish inscriptions, the Ogham in 3D stones | c. 2nd c. BCE – 10th c. CE | {{ shelves["celtic"].size_display }} | CC BY / MIT (ogham held `nc` pending clarification) |
 | <span id="shelf-coptic"></span>[Coptic](#coptic) | Coptic Scriptorium: the complete Sahidic and Bohairic New Testaments, monastic and patristic prose, gold-lemmatized | c. 3rd – 10th c. CE | {{ shelves["coptic"].size_display }} | CC BY per document (source class `nc`) |
@@ -214,6 +215,20 @@ memorial lines asking passers-by for their prayers, each stone
 transcribed diplomatically with its letter-numerals as carved, every
 word lemmatized, the findspots mapped and the dates typed. Written
 Classical Armenian (grabar) with Middle Armenian vernacular features.
+
+## Classical Armenian
+
+Two bodies of grabar, the classical written language. The Bible in the
+Constantinople edition of 1895, as the Arak29 Foundation serves it:
+seventy-five books, the deuterocanonical ones among them, every word
+with its dictionary form, its grammatical tag and an English gloss, and
+the edition's notes beside the verses. And the Digital Matenagirk
+Hayots of the GREgORI project at Louvain: the thirteen authors of the
+fifth century, the first century of Armenian writing — Koriun's Life of
+Mashtots, the Epic Histories, Agathangelos, Eznik, Ełišē, Movsēs
+Xorenacʿi, Łazar Pʿarpecʿi and the homilists — read from the printed
+pages by machine and lemmatized automatically, cited by the page of the
+edition.
 
 ## Celtic
 

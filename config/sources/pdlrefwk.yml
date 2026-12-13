@@ -1,0 +1,20 @@
+pdlrefwk:
+  adapter: Nabu::Adapters::Pdlrefwk
+  adopted: "2026-12-13"
+  axes: [classical]
+  wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of the four full files, 2026-12-13): 4 dictionary
+                 # docs → 70,080 entries, 0 errored, 2 skipped by rule (Zoëga, held
+                 # as zoega; Allen and Greenough, a grammar): middle-liddell 36,491
+                 # grc · smith-biography 19,893 eng · smith-geography 10,292 eng ·
+                 # smith-antiquities 3,404 eng. Clone ~111 MB; parse ~21 s.
+                 # Eyeball nabu define λόγος (Middle Liddell beside LSJ) and
+                 # nabu define Aediles (Smith's Antiquities article), then flip.
+  # PerseusDL/canonical-pdlrefwk: the "Middle Liddell" (Liddell and Scott,
+  # An Intermediate Greek-English Lexicon, 1889) and William Smith's
+  # Dictionaries of Greek and Roman Antiquities (1890), Geography (1854)
+  # and Biography and Mythology (1848) — four dictionary shelves from one
+  # clone. LICENSE: README verbatim "Note these texts may be freely
+  # distributed under a CC BY-SA 4.0 license, subject to the following
+  # restrictions: - You credit Perseus …" (repo licence CC-BY-SA-4.0; read
+  # 2026-12-13) → attribution. Upstream edits are occasional → manual.
+  sync_policy: manual

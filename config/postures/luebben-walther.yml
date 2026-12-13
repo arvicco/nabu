@@ -1,0 +1,16 @@
+sources:
+  luebben-walther:
+    # lect: not declared — a dictionary shelf (outside the passage census);
+    # the shelf language gml, the registry's Middle Low German anchor (no
+    # stages minted), is the claim — the book covers written Middle Low
+    # German at large, with no per-article date or region.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Lübben and Walther's is a Middle Low German–German dictionary
+        by its own title"}
+    dating: {posture: undatable, note: "a dictionary shelf — the asset carries no dates per
+        article; the edition year (Norden and Leipzig, 1888) is edition-class, which the
+        inference law excludes"}
+    places: {posture: unplaced, note: "town and region names ride entry bodies, never a
+        document place"}
+    script: {posture: implied, note: "Latin script with the editors' length marks (â, ê, î, ô,
+        û) on the Middle Low German; Latin and Greek comparanda in their own scripts"}

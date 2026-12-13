@@ -11,5 +11,5 @@ files:
       requests at the byte offsets the README lists; a whole-file GET for
       liveness would download the whole extraction
     trim: >-
-      the 2 complete JSONL lines with word in {πάθος, μήν},
-      byte-verbatim in dump order
+      the 3 complete JSONL lines with word in {τρία, πάθος, μήν},
+      byte-verbatim in dump order (τρία: line 6 of the grc split)

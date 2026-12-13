@@ -164,6 +164,21 @@ class NrichGeumseokmunTest < Minitest::Test
     end
   end
 
+  # A census record the portal served no record page for (ledgered by the
+  # crawl) is counted, never dropped silently.
+  def test_a_ledgered_census_record_is_a_counted_skip
+    staged do |dir|
+      FileUtils.rm(File.join(dir, "inscriptions", "1149.html.gz"))
+      File.write(File.join(dir, ".nrich-geumseokmun-crawl.json"), JSON.generate("no-record" => ["1149"]))
+      refute_includes adapter.discover(dir).map(&:id), "#{URN}1149"
+      skips = adapter.discovery_skips(dir)
+      assert_equal 2, skips.skipped_by_rule, "the popup and the ledgered record"
+      assert_equal 0, skips.unrecognized
+      assert_includes skips.notes, "1149: the portal served no record page (ledgered no-record) — nothing to " \
+                                   "mint, skipped by rule"
+    end
+  end
+
   def test_a_stray_file_is_unrecognized_loudly
     staged do |dir|
       File.write(File.join(dir, "inscriptions", "notes.txt"), "x")
