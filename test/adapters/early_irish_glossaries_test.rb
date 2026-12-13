@@ -31,11 +31,11 @@ module Adapters
 
     # -- registry ---------------------------------------------------------------
 
-    def test_registry_resolves_the_source_unwired_on_the_celtic_desk
+    def test_registry_resolves_the_source_wired_on_the_celtic_desk
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["early-irish-glossaries"]
       refute_nil entry
-      refute entry.wired, "wired only after the first real sync is verified"
+      assert entry.wired, "wired after the verified first sync of 2026-12-13"
       assert_equal "manual", entry.sync_policy
       assert_includes entry.axes, "celtic"
       manifest = entry.adapter_class.manifest

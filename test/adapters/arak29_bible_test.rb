@@ -436,12 +436,12 @@ class Arak29BibleTest < Minitest::Test
     assert_equal revisions, catalog[:documents].select_hash(:urn, :revision)
   end
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "wired after the verified first sync of 2026-12-13"
   end
 
   private

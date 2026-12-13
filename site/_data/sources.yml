@@ -5523,6 +5523,8 @@ shelves:
   latin-romance:
     sources:
     - digiliblt
+    - biblia-medieval
+    - cometa
     - josephus-latin
     - openmgh
     - formulae-open
@@ -5548,11 +5550,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 76966
-    documents_display: '76,966'
-    passages: 16207794
-    passages_display: '16,207,794'
-    size_display: 76,966 / 16,207,794
+    documents: 77439
+    documents_display: '77,439'
+    passages: 16473557
+    passages_display: '16,473,557'
+    size_display: 77,439 / 16,473,557
   papyri:
     sources:
     - papyri-ddbdp
@@ -5592,6 +5594,15 @@ shelves:
     passages: 21678
     passages_display: '21,678'
     size_display: 7,398 / 21,678
+  classical-armenian:
+    sources:
+    - arak29-bible
+    - matenagirk
+    documents: 88
+    documents_display: '88'
+    passages: 37483
+    passages_display: '37,483'
+    size_display: 88 / 37,483
   inscriptions-of-italy:
     sources:
     - edr
@@ -5609,11 +5620,13 @@ shelves:
     - br-wikisource
     - cy-wikisource
     - manx-texts
-    documents: 5611
-    documents_display: '5,611'
-    passages: 240325
-    passages_display: '240,325'
-    size_display: 5,611 / 240,325
+    - wurzburg-glosses
+    - early-irish-glossaries
+    documents: 5762
+    documents_display: '5,762'
+    passages: 253798
+    passages_display: '253,798'
+    size_display: 5,762 / 253,798
   coptic:
     sources:
     - coptic-scriptorium

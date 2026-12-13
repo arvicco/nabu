@@ -212,12 +212,12 @@ module SefariaLexiconChecks
     assert_equal [1], db[:dictionary_entries].select_map(:revision).uniq
   end
 
-  def test_registry_row_requires_the_module_and_is_unwired
+  def test_registry_row_requires_the_module_and_is_wired
     entry = Nabu::SourceRegistry.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "sources"))[lexicon_source]
     refute_nil entry, "config/sources/ registers #{lexicon_source}"
     assert_equal lexicon_adapter_class, entry.adapter_class
     assert_equal ["sefaria-lexicons"], entry.requires
     assert_equal "manual", entry.sync_policy
-    refute entry.wired, "wired only after the first real sync"
+    assert entry.wired, "wired after the verified first sync of 2026-12-13"
   end
 end

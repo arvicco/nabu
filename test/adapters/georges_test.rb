@@ -105,11 +105,11 @@ class GeorgesTest < Minitest::Test
     assert_includes urns.map(&:first), "urn:nabu:dict:georges:georges_054289"
   end
 
-  def test_registry_row_exists_unwired_with_manual_sync_policy
+  def test_registry_row_exists_wired_with_manual_sync_policy
     entry = Nabu::SourceRegistry.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "sources"))["georges"]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
     assert_equal "manual", entry.sync_policy
-    refute entry.wired, "wired: false until the first real sync is verified"
+    assert entry.wired, "wired after the verified first sync of 2026-12-13"
   end
 end

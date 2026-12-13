@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: biblical
   origin: hand-tuned
-  sources: "abbott-smith bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla macula-greek opengnt oshb peshitta sblgnt sdbh sefaria sefer-hashorashim stepbible-tagnt syriac-corpus syriac-htr-gt theot typikon-bible ud vulgate wulfila"
+  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla macula-greek opengnt oshb peshitta sblgnt sdbh sefaria sefer-hashorashim stepbible-tagnt syriac-corpus syriac-htr-gt theot typikon-bible ud vulgate wulfila"
 ---
 
 # The Biblical scholar — the `biblical` desk
@@ -24,6 +24,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | Source | Upstream | License class |
 | --- | --- | --- |
 | `abbott-smith` | Abbott-Smith, A Manual Greek Lexicon of the New Testament (1922) — TEI edition | open |
+| `arak29-bible` | Classical Armenian Bible (1895 Constantinople), lemmatized — Arak29 Charitable Foundation | nc |
 | `bdb-aramaic` | Brown–Driver–Briggs, the Biblical Aramaic lexicon (1906) — Sefaria | open |
 | `bdb-full` | Brown–Driver–Briggs Hebrew and English Lexicon (1906), full text — Sefaria | open |
 | `betamasaheft-works` | Beta maṣāḥǝft Works — Ethiopic literature (Hiob-Ludolf-Zentrum, Hamburg) | attribution |

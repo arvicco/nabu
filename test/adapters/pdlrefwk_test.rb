@@ -87,11 +87,11 @@ class PdlrefwkTest < Minitest::Test
     assert_includes urns.map(&:first), "urn:nabu:dict:middle-liddell:n19870"
   end
 
-  def test_registry_row_exists_unwired_with_manual_sync_policy
+  def test_registry_row_exists_wired_with_manual_sync_policy
     row = Nabu::SourceRegistry.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "sources"))["pdlrefwk"]
     refute_nil row
     assert_equal Nabu::Adapters::Pdlrefwk, row.adapter_class
     assert_equal "manual", row.sync_policy
-    refute row.wired
+    assert row.wired, "wired after the verified first sync of 2026-12-13"
   end
 end

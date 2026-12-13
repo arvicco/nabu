@@ -172,11 +172,11 @@ class BartholomaeTest < Minitest::Test
 
   # --- registry ---------------------------------------------------------------
 
-  def test_registry_row_waits_unwired_with_manual_sync_policy
+  def test_registry_row_waits_wired_with_manual_sync_policy
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     row = registry["bartholomae"]
     assert_equal Nabu::Adapters::Bartholomae, row.adapter_class
-    refute row.wired, "wired flips after the verified first sync"
+    assert row.wired, "wired after the verified first sync of 2026-12-13"
     assert_equal "manual", row.sync_policy
   end
 end
