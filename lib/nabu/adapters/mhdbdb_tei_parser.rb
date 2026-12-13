@@ -157,7 +157,7 @@ module Nabu
       # the Census.
       def body(path, &)
         state = BodyState.new(@token, &)
-        File.open(path) do |io|
+        SourceRead.binary_file(path) do |io|
           Nokogiri::XML::Reader(io, path).each { |node| state.visit(node) }
         end
         state.finish
@@ -168,7 +168,7 @@ module Nabu
       # The bytes up to and including </teiHeader>, closed as a document.
       def header_xml(path)
         head = +""
-        File.foreach(path) do |line|
+        SourceRead.utf8_lines(path, label: "MHDBDB text header") do |line|
           head << line
           break if line.include?("</teiHeader>")
         end

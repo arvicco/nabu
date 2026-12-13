@@ -3,7 +3,7 @@ mhdbdb:
   adopted: "2026-12-13"
   # germanic: the Middle High German shelf beside the Referenzkorpus (rem).
   axes: [germanic]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-13. flip after the first real sync is verified
   # EXPECT (dry parse of the full v1.1.0 zip through the adapter, 2026-12-13):
   # 658 documents (667 texts less the 9 restricted, skipped by rule) /
   # 1,500,502 passages (edition lines; 14,592 carry a ":b" suffix where an

@@ -316,7 +316,7 @@ module Nabu
         def read(path)
           entry = sense = nil
           orth = nil
-          File.open(path) do |io|
+          SourceRead.binary_file(path) do |io|
             Nokogiri::XML::Reader(io, path).each do |node|
               case node.node_type
               when Nokogiri::XML::Reader::TYPE_ELEMENT
@@ -490,7 +490,8 @@ module Nabu
         @tables ||= {}
         @tables[[path, File.file?(path) && File.mtime(path)]] ||=
           if File.file?(path)
-            CSV.read(path, col_sep: ";", headers: true, encoding: "UTF-8").to_h { |row| [row["ID"], row.to_h] }
+            CSV.parse(SourceRead.utf8_file(path, label: "MHDBDB working table"), col_sep: ";", headers: true)
+               .to_h { |row| [row["ID"], row.to_h] }
           else
             {}
           end
