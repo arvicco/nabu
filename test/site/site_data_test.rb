@@ -398,7 +398,9 @@ module Site
         totals = data.fetch("disk")
         assert_equal "22 GB", totals["canonical_display"], "the whole tree, blocked holdings' bytes included"
         assert_equal "693 MB", totals["starter_display"], "the quickstart-tagged starter set"
-        assert_equal "<1 MB", totals["derived_display"], "the catalog's own sqlite files beside it"
+        # The freshly migrated, empty catalog itself: it crossed 1 MB when the
+        # works tables and the required date class joined the schema.
+        assert_equal "1 MB", totals["derived_display"], "the catalog's own sqlite files beside it"
       end
     end
 
