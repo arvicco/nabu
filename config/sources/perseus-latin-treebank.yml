@@ -2,7 +2,7 @@ perseus-latin-treebank:
   adapter: Nabu::Adapters::PerseusLatinTreebank
   adopted: "2026-12-13"
   axes: [classical]
-  wired: false   # EXPECT (dry parse of all 12 v2.1/Latin/texts files through the adapter,
+  wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of all 12 v2.1/Latin/texts files through the adapter,
                  # PerseusDL/treebank_data master of 2024-06-19, read 2026-12-13): 12 documents /
                  # 4,935 passages, 0 errored, 0 skipped (the Greek half lies outside the sparse
                  # cone) — upstream serves 12 Latin files, 4,936 sentences / 79,670 words; the one
