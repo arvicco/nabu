@@ -3183,7 +3183,72 @@ century), cited as the Thesaurus Palaeohibernicus numbers them (Wb. 5a12),
 each with its Latin, its scribal hand and the English translation.
 **`early-irish-glossaries`** — *Sanas Cormaic*, O'Mulconry's Glossary,
 *Dúil Dromma Cetta*, Loman and Irsan in their eighteen manuscript
-versions, 9,825 entries.
+versions, 9,825 entries. **`pomic`** — the Parsed Old and Middle Irish
+Corpus (Lash, DIAS, 2014): fourteen Irish prose texts of about 700 to
+1100, from the Cambrai Homily to the prefaces of the Liber Hymnorum, 2,578
+sentences each tagged, parsed into a phrase-structure tree and set beside
+the editor's English translation; no licence stated, kept for private
+research and credited.
+
+**The Latin Church Fathers.** **`csel`** — the Corpus Scriptorum
+Ecclesiasticorum Latinorum of the Vienna Academy (1866–1934) as Open Greek
+and Latin's EpiDoc: 271 editions of 264 works by 67 authors, Tertullian
+and Cyprian through Ambrose, Augustine, Jerome and Cassian to Ennodius and
+Boethius, with the Christian poets and the pilgrims' accounts of the Holy
+Land; the dates are those of the printed volumes. CC BY-SA 4.0.
+
+**Old Latin, annotated.** **`ennius`** — every surviving fragment of
+Quintus Ennius (239–169 BCE), the Annales, the tragedies, comedies,
+Saturae and minor works: 750 fragments from the CIRCSE centre in Milan,
+every word lemmatized and tagged by hand and tied to the LiLa lemma bank;
+non-commercial.
+
+**Latin inscriptions of the north-western provinces.** **`latinnow`** —
+the released database of the LatinNow project (Nottingham, 2017–2023):
+37,106 inscribed objects not held from their own editions, the Roman
+Inscriptions of Britain, Hispania Epigraphica Online, PETRAE's Aquitaine,
+the Ubi Erat Lupa stone monuments and the Greek inscriptions of Iberia, each with its
+findspot and, where recorded, a date; a few hundred are Greek, Iberian,
+Celtiberian, Gaulish, Lusitanian, Tartessian or Etruscan. CC BY 4.0.
+
+**Latin by meaning.** Two editions of the Latin WordNet, kept apart:
+**`latin-wordnet-circse`**, the Milan revision checked by hand against the
+OLD, Lewis & Short and Georges (15,295 lemmas, 63,824 senses on Princeton
+WordNet synsets, every lemma joined to the LiLa lemma bank;
+non-commercial), and **`latin-wordnet-exeter`**, the Exeter Latin WordNet
+2.0 export of 2019 (74,787 lemmas with principal parts and inflectional
+class, about half of them in synonym sets with English glosses and
+semantic fields; CC BY-SA 4.0).
+
+**Greek: a third dictionary, the lost historians, the papyri in trees.**
+**`dge`** — the *Diccionario Griego–Español* of the CSIC, Madrid, the
+largest dictionary of ancient Greek into a modern language, alpha to
+ἐπισκήπτω in 64,373 Spanish entries covering Mycenaean, papyri,
+inscriptions and Christian authors, its references to the classical texts
+opening the held editions; beside LSJ and Bailly, non-commercial.
+**`dfhg`** — Müller's *Fragmenta Historicorum Graecorum* (1841–1873) in
+the Leipzig digital edition: the lost Greek historians from Hecataeus to
+the Byzantine chroniclers, 552 authors and 10,185 records, each fragment
+with the ancient author who quotes it, Müller's Latin translation and his
+commentary. CC BY-SA 4.0. **`papygreek`** — the PapyGreek Treebanks
+(Helsinki): 558 documentary papyri and ostraca of about 300 BCE to 700 CE,
+4,554 sentences analysed by hand into dependency trees, every word
+recorded both as the scribe spelled it and as regularized, each document
+tied to its full edition in the papyri collection. CC BY-SA 4.0.
+**`ligre`** — the LiGre Lemma Bank (Ghent), 100,200 Ancient Greek
+dictionary forms with stable identifiers on the model of LiLa: a reference
+list for joining Greek corpora and dictionaries, with no text of its own.
+
+**A Ptolemaic town's streets.** **`pathyris-topography`** — every quarter,
+street, house, plot and temple precinct of Pathyris (Gebelein) named in 82
+Greek and Demotic documents of 199–30 BCE, 374 records each giving the
+passage in the original with an English translation and its Trismegistos
+links (Skalec and Suski, 2026; CC BY 4.0).
+
+**Pāli.** **`pts-ped`** — the Pali Text Society's *Pali–English
+Dictionary* (Rhys Davids and Stede, 1921–1925) in the corrected reprint as
+proofread by Buddhadust: 15,654 entries with etymologies and references to
+the canon, beside the Digital Pāḷi Dictionary; CC BY-NC 3.0.
 
 **Built, not yet fetched.** **`manroto`** — the Old Manchu Archive, the
 Manchu court's own chronicle of 1607–1636 (180 fascicles, 3,630 dated
