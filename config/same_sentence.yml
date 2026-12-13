@@ -1,6 +1,7 @@
-# config/same_sentence.yml — the source precedence of the same-sentence
-# link (Store::SameSentenceLinks; docs/architecture.md, the
-# same_sentence_links table).
+# config/same_sentence.yml — the source precedence and the declared text
+# identities of the same-sentence link (Store::SameSentenceLinks,
+# Store::SentenceIdentity; docs/architecture.md, the same_sentence_links
+# table).
 #
 # The same hand-annotated sentence can be held in more than one source: a
 # collector corpus takes over older treebanks, and a treebank is
@@ -13,6 +14,112 @@
 precedence:
   - proiel   # the PROIEL treebank (Greek, Latin, Gothic, Old Church Slavonic, Classical Armenian)
   - torot    # the Tromsø Old Russian and OCS Treebank (PROIEL's sister project)
-  - llct1    # the Late Latin Charter Treebank
-  - ud       # Universal Dependencies — its PROIEL, TOROT and LLCT treebanks are conversions of the above
+  - llct1    # the Late Latin Charter Treebank, part 1
+  - ud       # Universal Dependencies — its Greek and Gothic PROIEL treebanks are conversions of proiel
   - glaux    # GLAUx — absorbed the AGDT, Gorman, Pedalion, PROIEL and Harrington trees
+
+# An identical text is necessary, never sufficient: two copies are the
+# same sentence only when they are the same TEXT — one work in one
+# witness (Store::SentenceIdentity: the rule, and the identities the held
+# data carries itself). This section declares what the held data cannot
+# say: which holders carry one text. A holder is a source slug, or a slug
+# and a document urn (the document, or every document under it). The
+# critical editions of one work are one text; a manuscript is its own.
+identity:
+  texts:
+    # -- one treebank published in two sources (no shared sentence ids) --
+    tla-corpus:
+      # Both are exports of the Thesaurus Linguae Aegyptiae corpus: aes's
+      # urns carry the TLA text and sentence ids, tla-hf is TLA's own
+      # sentence dataset, and both carry the same TLA lemma ids.
+      holders: [aes, tla-hf]
+    dcs-vedic:
+      # UD_Sanskrit-Vedic is the Vedic Treebank of Hellwig et al., built on
+      # the Digital Corpus of Sanskrit's annotation (its README).
+      holders: [dcs, ud urn:nabu:ud:sanskrit-vedic]
+    rem-texts:
+      # IPCHG's Middle High German texts take their word forms and lemmas
+      # from ReM (its source statement: "All texts are adapted from the
+      # ReM, ReF, and DTA corpora").
+      holders: [rem, ipchg]
+
+    # -- the Bibles: the editions of one work --
+    new-testament:
+      # Tischendorf (proiel), Nestle 1904 (macula-greek), OpenGNT, the
+      # STEPBible TAGNT; the Vulgate and the Classical Armenian NT in
+      # their own languages; GLAUx and ud's Perseus files by CTS work
+      # (tlg0031) in the code.
+      holders:
+        - macula-greek
+        - opengnt
+        - stepbible-tagnt
+        - proiel urn:nabu:proiel:greek-nt
+        - proiel urn:nabu:proiel:latin-nt
+        - proiel urn:nabu:proiel:armenian-nt
+    gothic-bible:
+      # The Gothic Bible in proiel and in Wulfila; UD_Gothic-PROIEL is
+      # proiel's Gothic, "Wulfila's Bible translation", its text from the
+      # Wulfila project (its README) — declared whole, so a sentence whose
+      # proiel copy reads differently still reaches Wulfila's.
+      holders: [wulfila, proiel urn:nabu:proiel:gothic-nt, ud urn:nabu:ud:gothic-proiel]
+    hebrew-bible:
+      # The Leningrad codex as BHS/BHSA (bhsa) and the WLC (oshb) edit it;
+      # ud's PTNK "Masoretic-" sentences are BHS too (its README). A Qumran
+      # scroll (dss) is another witness and is absent.
+      holders: [bhsa, oshb]
+
+    # -- classical works PROIEL holds (LASLA, GLAUx and ud's Perseus by code) --
+    tlg0016.tlg001:
+      holders: [proiel urn:nabu:proiel:hdt]   # Herodotus, Histories
+    phi0448.phi001:
+      holders: [proiel urn:nabu:proiel:caes-gal]   # Caesar, De bello Gallico
+    phi0474.phi055:
+      holders: [proiel urn:nabu:proiel:cic-off]   # Cicero, De officiis
+    phi0474.phi057:
+      holders: [proiel urn:nabu:proiel:cic-att]   # Cicero, Epistulae ad Atticum
+
+    # -- one manuscript in several sources --
+    st-gall-priscian:
+      # The Old Irish and Latin glosses of the St Gall Priscian (St. Gallen,
+      # Stiftsbibliothek 904): CorPH's text 0007 (Bernhard Bauer), the St
+      # Gall Priscian Glosses edition, and UD_Old_Irish-DipSGG (drawn from
+      # Bauer's work and Hofman's edition — its README).
+      holders: [corph urn:nabu:corph:0007, stgall-priscian, ud urn:nabu:ud:old-irish-dipsgg]
+    bamberger-glaube-und-beichte:
+      # One text in both reference corpora, both after Steinmeyer's edition.
+      holders: [rea urn:nabu:rea:BamGB1_Bamberger_Glaube_und_Beichte, rem urn:nabu:rem:m089]
+
+    # -- one edition of a saga in IcePaHC and the Saga corpus: IcePaHC
+    # names the 1985–1988 Íslendinga sögur / Sturlunga editions as its
+    # source, the Saga corpus is those editions --
+    finnboga-saga:
+      holders: [icepahc urn:nabu:icepahc:1350.finnbogi.nar-sag, saga-corpus urn:nabu:saga-corpus:f09]
+    grettis-saga:
+      holders: [icepahc urn:nabu:icepahc:1310.grettir.nar-sag, saga-corpus urn:nabu:saga-corpus:f0f]
+    gunnars-saga-keldugnupsfifls:
+      holders:
+        - icepahc urn:nabu:icepahc:1400.gunnar.nar-sag
+        - icepahc urn:nabu:icepahc:1400.gunnar2.nar-sag
+        - saga-corpus urn:nabu:saga-corpus:f0j
+    viglundar-saga:
+      holders: [icepahc urn:nabu:icepahc:1400.viglundur.nar-sag, saga-corpus urn:nabu:saga-corpus:f17]
+    bandamanna-saga-konungsbok:
+      # The Konungsbók text only: IcePaHC's Möðruvallabók text is another
+      # witness.
+      holders: [icepahc urn:nabu:icepahc:1450.bandamenn.nar-sag, saga-corpus urn:nabu:saga-corpus:f01]
+    islendinga-saga:
+      # Íslendinga saga is part of Sturlunga; both from the 1988 edition.
+      holders: [icepahc urn:nabu:icepahc:1250.sturlunga.nar-sag, saga-corpus urn:nabu:saga-corpus:f1f]
+
+  # LASLA codes (less the trailing book number) → CTS work, for the works
+  # another gold source holds (proiel's Caesar and Cicero, ud's Perseus
+  # Latin treebank).
+  lasla_works:
+    CaesBG: phi0448.phi001
+    CicOffic: phi0474.phi055
+    CicCat: phi0474.phi013     # the four Catilinarians, one CTS work
+    PetronSa: phi0972.phi001
+    SalCatil: phi0631.phi001
+    Propert: phi0620.phi001
+    TacHist: phi1351.phi005    # the Perseus treebank files the Historiae here (Hist. 1.7 "Fonteium Capitonem occisum…")
+    VerAen: phi0690.phi003

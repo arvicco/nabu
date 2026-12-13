@@ -1421,7 +1421,8 @@ namespace :builders do
       links = summary.links
       abort "builders:same_sentence: the catalog carries no lemma rollups to re-derive" if links.nil?
       puts "same-sentence links: #{links.groups} groups · #{links.linked_sentences} linked sentences · " \
-           "#{links.discounted_sentences} copies counted once · #{links.short_groups} short groups " \
+           "#{links.discounted_sentences} copies counted once · #{links.short_groups} short groups · " \
+           "#{links.distinct_groups} not one text " \
            "(#{links.seconds.round(1)}s) · lemma rollup #{summary.lemma_rows} rows (#{summary.seconds.round(1)}s)"
     end
     lines = Nabu::Store::SameSentenceLinks.report_lines(catalog)

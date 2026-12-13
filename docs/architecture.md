@@ -487,17 +487,34 @@ same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemm
    -- fold (passages.text_search — the language's own fold) with every
    -- \p{P}/\p{S} character (and the U+02BC elision apostrophe) turned to
    -- a space and whitespace collapsed. Only cross-source groups get rows.
-   -- linked = the key holds >= 5 whitespace words (MIN_WORDS: one- to
-   -- four-word formulas recur independently across texts; shorter
-   -- matches are recorded linked = false, every copy counted, so the
-   -- floor's residue is measurable; unspaced scripts measure one word
-   -- and never link — declared coarseness). counted = false marks a
+   -- An identical key is necessary, never sufficient: within a group,
+   -- copies link only when they are one TEXT — one work in one witness
+   -- (Store::SentenceIdentity). Each copy carries identity tokens from
+   -- the held data (the PROIEL sentence id proiel and ud's Greek/Gothic
+   -- PROIEL conversions share; the CTS work of glaux urns, ud's Perseus
+   -- sentence ids and LASLA codes; birch-bark letter numbers; Rigveda
+   -- hymns; Pyramid Text spell + pyramid; Sumerian composite titles) or
+   -- declared in config/same_sentence.yml `identity: texts:` where the
+   -- data cannot say it (aes/tla-hf as one TLA export, dcs/ud Vedic,
+   -- rem/ipchg, the Bibles' editions, the St Gall Priscian glosses, the
+   -- Íslendinga sögur editions); copies sharing a token, transitively,
+   -- form one component, decided alone. The critical editions of a work
+   -- are one text; a manuscript is its own witness (Marianus vs
+   -- Zographensis, a Qumran scroll vs the Leningrad codex), and one
+   -- formula in two works (Iliad/Odyssey, two charters) is two
+   -- sentences — recorded linked = false, every copy counted.
+   -- linked = the component spans sources and its key holds >= 5
+   -- whitespace words (MIN_WORDS: one- to four-word formulas recur
+   -- independently; shorter matches are recorded linked = false, every
+   -- copy counted, so the floor's residue is measurable; unspaced
+   -- scripts measure one word and never link — declared coarseness).
+   -- counted = false marks a
    -- discounted copy: config/same_sentence.yml declares the source
    -- precedence (origin treebank > republication > collector: proiel,
    -- torot, llct1, then ud, then glaux; unlisted sources below, slug
    -- order); the top source's copies count, a lower source's copies are
    -- discounted up to the largest copy count already counted (lowest
-   -- passage ids first), so a group counts max(copies per source).
+   -- passage ids first), so a component counts max(copies per source).
    -- words / gold_lemmas are the copy's key length and gold
    -- passage_lemmas rows at build time. Cost: one keyset-paged pass over
    -- the gold passage_lemmas rows (passage_id index), a primary-key hop
@@ -506,7 +523,8 @@ same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemm
    -- the head of every wholesale lemma-rollup run (both rebuild flavors,
    -- builders:refresh, `rake builders:same_sentence`, which also prints
    -- the per-language measure — groups, linked sentences, discounted
-   -- copies with their words and gold lemma rows, short matches); a sync
+   -- copies with their words and gold lemma rows, short matches, matches
+   -- that are not one text); a sync
    -- re-derives its source's rollup rows against the standing links.
    -- Readers: lemma_rollup's *_once columns → mul/lemma-frequencies
    -- (Occurrences/Documents, census `same_sentence_occurrences_not_counted`)
