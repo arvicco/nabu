@@ -1,6 +1,5 @@
 sources:
   corpus-corporum:
-    kind: {posture: unclassified}
     lect:
       posture: identity
       note: genuinely mixed Latin at source grain (PL authors 105-1847,

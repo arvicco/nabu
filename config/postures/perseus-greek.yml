@@ -1,6 +1,5 @@
 sources:
   perseus-greek:
-    kind: {posture: pending, note: "candidate: TEI textClass ingestion (unruled)"}
     dating: {posture: dated, note: "two labeled classes: the sourceDesc imprint year of the
         printed edition (metadata source_date → date_class edition, 767 of 770 grc editions)
         and the TLG concordance lane — grc editions join a glaux, diorisis or cllg-freed

@@ -1,6 +1,5 @@
 sources:
   perseus-latin:
-    kind: {posture: pending, note: "candidate: TEI textClass ingestion (unruled)"}
     dating: {posture: dated, note: "two labeled classes: the sourceDesc imprint year of the
         printed edition (metadata source_date → date_class edition; census 2026-12-12: 581 of 596
         live documents, 1567–1955) and the PHI concordance lane — the Latin editions of authors

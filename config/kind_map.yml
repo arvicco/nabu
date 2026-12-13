@@ -5648,3 +5648,677 @@ sources:
       #                                            for their meaning (UPZ), the omen record
       "UNCERTAIN: Mixed": unknown                # 2 — upstream's own "cannot determine"
       "UNCERTAIN: Uncertain": unknown            # 2
+  glaux:              # census 2026-12-13: GENRE_STANDARD over the 1,421 rows of the pinned
+    #                   metadata.txt (the adapter's genre facet, one label per work). The labels
+    #                   name forms and disciplines; each folds to the house class it names.
+    facet: genre
+    map:
+      "Oratory": oratory                         # 221 — the orators, Dio, Libanius, Aristides
+      "Medicine": scholarly/medicine             # 163 — Hippocratic corpus, Galen
+      "Lyric poetry": literary/poetry            # 160 — glaux's broad non-epic verse class: lyric,
+      #                                            elegy, iambus, epigram and the Homeric Hymns alike,
+      #                                            so the poetry sub, not the lyric one
+      "Philosophy": philosophy                   # 118
+      "Biography": historiography                # 86 — Plutarch's Lives, Diogenes Laertius (the house
+      #                                            folds biography to the head, as Suetonius)
+      "Philosophic Dialogue": philosophy/dialogue  # 62 — Plato's dialogues
+      "Rhetoric": oratory                        # 56 — the handbooks and their practice, one head (the
+      #                                            cllg-freed "Rhet." fold)
+      "Commentary": exegesis                     # 55 — Origen on scripture, Porphyry on Homer and Aristotle
+      "Epistolography": letter                   # 43
+      "History": historiography                  # 39
+      "Tragedy": literary/drama                  # 36
+      "Dialogue": literary/wisdom/dialogue       # 36 — Lucian's dialogues: the dialogue form outside the
+      #                                            philosophical schools
+      "Theology": theology                       # 34 — Philo, Clement, Origen, the Didache
+      "Religious Narrative": literary/narrative  # 29 — the Septuagint's narrative books beside apocryphal
+      #                                            testaments and martyr acts: the shared trait is told
+      #                                            story; the canon claim is not the label's (coarse)
+      "Epic poetry": literary/narrative/epic     # 28
+      "Religious History": historiography       # 24 — the Septuagint histories, Acts, Jubilees
+      "Mathematics": scholarly/mathematics       # 23
+      "Religious Epistle": letter                # 22 — the New Testament letters (and the Letter of
+      #                                            Jeremiah): letters by form
+      "Religious Prophecy": scripture            # 19 — the Septuagint prophets and Revelation; the
+      #                                            Shepherd of Hermas and three apocalypses ride along
+      #                                            (coarse)
+      "Narrative": literary/narrative            # 19 — the novels, Aesop, the Alexander Romance
+      "Astronomy/Astrology": [scholarly/astronomy, divination/astrology]  # 17 — upstream joins the two
+      "Scientific Poetry": [literary/poetry, scholarly]  # 14 — Aratus, Nicander, Oppian: verse that
+      #                                            teaches a discipline
+      "Language": lexical                        # 14 — the grammarians and lexicographers
+      "Biology": scholarly                       # 14 — Aristotle's and Theophrastus' natural history
+      "Comedy": literary/drama                   # 13
+      "Geography": scholarly                     # 11 — the house Geography fold
+      "Religious Poetry": hymn-prayer            # 9 — the Psalms and Odes, Clement's hymn
+      "Physics": scholarly                       # 9
+      "Music": scholarly                         # 9 — music theory (the "Mus." fold)
+      "Engineering": scholarly                   # 7 — mechanics (the "Mech." fold)
+      "Military": scholarly                      # 6 — the tacticians (the "Tact." fold)
+      "Religious Wisdom": literary/wisdom        # 4 — Proverbs, Ecclesiastes, Wisdom, Sirach
+      "Mythography": literary/narrative/myth     # 4
+      "Alchemy": scholarly                       # 3
+      "Art": literary/essay                      # 2 — the two Philostrati's Imagines: prose descriptions
+      #                                            of paintings
+      "Oracle": divination/oracle                # 1 — the Chaldaean Oracles
+      "Oneirocritic": divination                 # 1 — Artemidorus (the "Onir." fold)
+    # -- unmapped by design: "Paradoxography" (7) and "Polyhistory" (3), the cllg-freed
+    #    "Paradox." / "Polyhist." stance — collections of marvels and of learning name no one head.
+  diorisis:           # census 2026-12-13: the xenoData subgenre of the 767 loaded files (the 53
+    #                   Septuagint files are skipped at discover). The subgenre is the finer label;
+    #                   each sits under one upstream genre, named in the comment where it matters.
+    facet: subgenre
+    map:
+      "Oratory": oratory                         # 215
+      "Essay": literary/essay                    # 151 — Plutarch's Moralia, Lucian's essays
+      "Biography": historiography                # 77 — the house biography fold
+      "Narrative": scripture                     # genre Religion — the Gospels, Acts and Revelation
+      #                                            (every loaded file under the pair is New Testament)
+      "Philosophy": philosophy                   # 56
+      "Hymns": hymn-prayer/hymn                  # 41 — the Homeric, Callimachean and Orphic hymns
+      "History": historiography                  # 30
+      "Tragedy": literary/drama                  # 28
+      "Theology": theology                       # 23 — genre Religion: the Fathers, and the New Testament
+      #                                            letters under upstream's own label (coarse)
+      "Medicine": scholarly/medicine             # 24
+      "Rhetoric, poetics, criticism": [oratory, literary/essay/criticism]  # 17 — Dionysius of
+      #                                            Halicarnassus, Longinus: rhetoric beside criticism
+      "Letters": letter                          # 17
+      "Comedy": literary/drama                   # 11
+      "Science": scholarly                       # 10
+      "Epic": literary/narrative/epic            # 10
+      "Bucolic": literary/poetry                 # 7 — Theocritus, Bion, Moschus
+      "Military": scholarly                      # 5
+      "Novel": literary/narrative/novel          # 5
+      "Geography": scholarly                     # 4
+      "Choral": literary/poetry/lyric            # 4 — Pindar, Bacchylides
+      "Art History": literary/essay              # 3 — the Imagines, Callistratus
+      "Epigrams": literary/poetry                # 3
+      "Didactic": literary/poetry                # 3 — Hesiod's Works and Days, Aratus
+      "Politics": literary/essay                 # 2 — the Constitutions of Athens and Sparta: prose
+      #                                            essays on a state
+      "Mathematics": scholarly/mathematics       # 2
+      "Hunting": scholarly                       # 2 — Xenophon's and Arrian's Cynegeticus
+      "Psalms": hymn-prayer                      # 2
+      "Protreptics": theology/apologetics        # 2 — Clement's exhortations to the faith
+      "Miscellanea": literary/essay              # 2 — Aelian's Varia Historia
+      "Natural History": scholarly               # 1
+      "Horsemanship": scholarly                  # 1
+      "Grammar": lexical/grammar                 # 1
+      "Homily": sermon/homily                    # 1
+      "Erotic": literary/poetry/love             # 1
+      "Mythology": literary/narrative/myth       # 1 — Pseudo-Apollodorus
+      "Church history": historiography           # 1 — Eusebius
+  perseus-greek:      # census 2026-12-13: no genre field upstream (no textClass, no keywords).
+    # Each CTS urn carries its TLG author.work id, and three held corpora record a genre per TLG
+    # work: glaux (GENRE_STANDARD), diorisis (subgenre) and cllg-freed (the TLG canon's author
+    # epithet). The walk takes the first witness, in that order, whose value folds through the
+    # WITNESS's own rule above; translations take the work's kind. Dry census over the live
+    # catalog 2026-12-13: 1,406 of 1,419 documents (the 13 without: works none of the three
+    # holds, or whose only witness value is unmapped by design).
+    walk: tlg-concordance
+  perseus-latin:      # census 2026-12-13: the 363 CTS works of the 596 live documents. No genre
+    # field upstream (no textClass, no keywords; the perseus-latin-treebank precedent): each
+    # document carries its CTS work (metadata cts_work), so the fold is per work, and per author
+    # (prefix_map) where an author wrote in one kind. Translations carry the same cts_work and
+    # take the work's kind. Exact rows answer before the author prefixes.
+    metadata: [cts_work]
+    map:
+      # -- Cicero: the speeches and rhetorical works fold by prefix below; these are the rest
+      "phi0474.phi040": oratory                  # Orator — the rhetorical handbooks are oratory
+      "phi0474.phi041": oratory                  # De optimo genere oratorum
+      "phi0474.phi043": philosophy               # De re publica
+      "phi0474.phi056": letter                   # Ad familiares
+      "phi0474.phi057": letter                   # Ad Atticum
+      "phi0474.phi058": letter                   # Ad Quintum fratrem
+      "phi0474.phi059": letter                   # Ad Brutum
+      "phi0474.phi072": philosophy               # Timaeus, his Plato translation
+      "phi0478.phi003": letter                   # Q. Cicero's Commentariolum petitionis, a letter to Marcus
+      "phi0550.phi001": [literary/poetry, philosophy]  # Lucretius — Epicurean physics in hexameters
+      # -- Vergil
+      "phi0690.phi001": literary/poetry          # Eclogues
+      "phi0690.phi002": literary/poetry          # Georgics — didactic verse (the diorisis Didactic fold)
+      "phi0690.phi003": literary/narrative/epic  # Aeneid
+      # -- Horace
+      "phi0893.phi001": literary/poetry/lyric    # Odes
+      "phi0893.phi002": hymn-prayer/hymn         # Carmen saeculare, the hymn of the Secular Games
+      "phi0893.phi005": letter/literary          # Epistles — verse letters
+      "phi0893.phi006": [literary/poetry, literary/essay/criticism]  # Ars poetica — criticism in verse
+      # -- Ovid
+      "phi0959.phi001": literary/poetry/love     # Amores
+      "phi0959.phi002": letter/literary          # Heroides — the heroines' verse letters
+      "phi0959.phi004": literary/poetry/love     # Ars amatoria
+      "phi0959.phi005": literary/poetry/love     # Remedia amoris
+      "phi0959.phi006": literary/narrative/epic  # Metamorphoses
+      "phi0959.phi009": letter/literary          # Epistulae ex Ponto
+      # -- Seneca the younger
+      "phi1017.phi010": literary/drama           # Octavia (the tragedies phi001–009 by prefix)
+      "phi1017.phi011": literary                 # Apocolocyntosis — Menippean satire, prose and verse
+      "phi1017.phi013": philosophy               # De beneficiis
+      "phi1017.phi014": philosophy               # De clementia
+      "phi1017.phi015": [letter/literary, philosophy]  # Epistulae morales ad Lucilium
+      # -- Statius
+      "phi1020.phi001": literary/narrative/epic  # Thebaid
+      "phi1020.phi003": literary/narrative/epic  # Achilleid
+      # -- Apuleius
+      "phi1212.phi001": oratory                  # Apologia, his defence speech
+      "phi1212.phi002": literary/narrative/novel  # Metamorphoses
+      "phi1212.phi003": oratory                  # Florida — excerpts of display speeches
+      # -- Tacitus
+      "phi1351.phi003": [literary/wisdom/dialogue, oratory]  # Dialogus de oratoribus
+      # -- Augustine, Ausonius, Boethius
+      "stoa0040.stoa011": letter                 # Epistulae
+      "stoa0045.stoa011": letter/literary        # Ausonius' Epistulae, mostly verse
+      "stoa0045.stoa014": oratory                # Gratiarum actio, his prose speech of thanks
+      "stoa0045.stoa026": hymn-prayer/prayer     # Precationes
+      "stoa0045.stoa027": hymn-prayer            # Versus paschales
+      "stoa0058.stoa001": philosophy             # De consolatione philosophiae
+      # -- Claudian
+      "stoa0089.stoa002": literary/narrative/epic  # De bello Gildonico
+      "stoa0089.stoa003": literary/narrative/epic  # De bello Gothico
+      "stoa0089.stoa004": literary/poetry/praise   # De consulatu Stilichonis
+      "stoa0089.stoa005": literary/narrative/epic  # De raptu Proserpinae
+      "stoa0089.stoa010": literary/poetry/praise   # the verse panegyrics, 010–014
+      "stoa0089.stoa011": literary/poetry/praise
+      "stoa0089.stoa012": literary/poetry/praise
+      "stoa0089.stoa013": literary/poetry/praise
+      "stoa0089.stoa014": literary/poetry/praise
+      # -- Prudentius
+      "stoa0238.stoa001": [hymn-prayer/hymn, hagiography/martyrdom]  # Peristephanon — hymns on martyrs
+      "stoa0238.stoa002": literary/narrative/epic  # Psychomachia, the allegorical epic
+      "stoa0238.stoa003": paratext/preface       # Praefatio
+      "stoa0238.stoa004": hymn-prayer/hymn       # Cathemerinon, the hymns of the day
+      "stoa0238.stoa005": [literary/poetry, theology]  # Apotheosis — doctrine in verse
+      "stoa0238.stoa006": [literary/poetry, theology]  # Hamartigenia
+      "stoa0238.stoa007": [literary/poetry, theology/polemic]  # Contra Symmachum
+      "stoa0238.stoa009": paratext               # Epilogus
+      # -- Sidonius, Tertullian
+      "stoa0261.stoa002": letter                 # Sidonius' Epistulae
+      "stoa0275.stoa009": theology/apologetics   # Apologeticum
+      "stoa0275.stoa027": theology/treatise      # De spectaculis
+    prefix_map:
+      "phi0119.": literary/drama                 # Plautus, the comedies
+      "phi0134.": literary/drama                 # Terence
+      "phi0426.": historiography                 # Bellum Africum
+      "phi0428.": historiography                 # Bellum Alexandrinum
+      "phi0430.": historiography                 # Bellum Hispaniense
+      "phi0448.": historiography                 # Caesar's commentarii
+      "phi0472.": literary/poetry                # Catullus
+      "phi0474.phi00": oratory                   # Cicero phi001–039: the speeches (001–035) and the
+      "phi0474.phi01": oratory                   # rhetorical works (036–039), one practice (the
+      "phi0474.phi02": oratory                   # cllg-freed Rhet. fold)
+      "phi0474.phi03": oratory
+      "phi0474.phi04": philosophy                # the philosophical works 045–049 (040, 041, 043 exact)
+      "phi0474.phi05": philosophy                # 050–055 (the letters 056–059 exact)
+      "phi0588.": historiography                 # Nepos, the lives
+      "phi0620.": literary/poetry/love           # Propertius
+      "phi0631.": historiography                 # Sallust
+      "phi0660.": literary/poetry/love           # Tibullus and Sulpicia, the love elegies
+      "phi0692.": literary/poetry                # the Appendix Vergiliana
+      "phi0836.": scholarly/medicine             # Celsus
+      "phi0845.": scholarly                      # Columella, on agriculture
+      "phi0860.": historiography                 # Curtius Rufus
+      "phi0893.": literary/poetry                # Horace's Epodes and Satires (the rest exact)
+      "phi0914.": historiography                 # Livy, every book
+      "phi0917.": literary/narrative/epic        # Lucan
+      "phi0959.": literary/poetry                # Ovid's Medicamina, Fasti, Tristia, Ibis (rest exact)
+      "phi0969.": literary/poetry                # Persius, satire
+      "phi0972.": literary/narrative/novel       # Petronius
+      "phi0975.": literary/narrative/fable       # Phaedrus
+      "phi0978.": scholarly                      # the elder Pliny's Natural History
+      "phi1002.": oratory                        # Quintilian
+      "phi1014.": oratory                        # the elder Seneca's declamations
+      "phi1017.phi00": literary/drama            # Seneca's tragedies 001–009
+      "phi1020.": literary/poetry                # Statius' Silvae (the epics exact)
+      "phi1035.": literary/narrative/epic        # Valerius Flaccus
+      "phi1038.": historiography                 # Valerius Maximus, exempla from history
+      "phi1056.": scholarly                      # Vitruvius
+      "phi1242.": historiography                 # Florus' epitome
+      "phi1254.": literary/essay                 # Gellius' miscellany
+      "phi1276.": literary/poetry                # Juvenal
+      "phi1294.": literary/poetry                # Martial
+      "phi1318.": letter/literary                # the younger Pliny's letters
+      "phi1345.": literary/narrative/epic        # Silius Italicus
+      "phi1348.": historiography                 # Suetonius' Caesars
+      "phi1351.": historiography                 # Tacitus (the Dialogus exact)
+      "phi2003.": scholarly/recipe               # Apicius
+      "phi2331.": historiography                 # the Historia Augusta
+      "stoa0023.": historiography                # Ammianus
+      "stoa0045.": literary/poetry               # Ausonius' poems (the letters, speech, prayers exact)
+      "stoa0054.": historiography                # Bede's Historia ecclesiastica
+      "stoa0058.": theology/treatise             # Boethius' theological tractates (the Consolation exact)
+      "stoa0079.": scholarly                     # Cato, De agri cultura
+      "stoa0089.": literary/poetry               # Claudian's shorter poems, invectives, epithalamia
+      "stoa0162.": letter                        # Jerome's letters
+      "stoa0203.": theology/apologetics          # Minucius Felix, Octavius
+      "stoa0238.": literary/poetry               # Prudentius' Dittochaeon (the rest exact)
+      "stoa0255.": philosophy                    # Seneca's dialogues and consolations
+      "stoa0261.": literary/poetry               # Sidonius' Carmina (the letters exact)
+  corpus-corporum:    # census 2026-12-13: the 5,263 live Patrologia Latina titles. No genre field
+    # upstream (the teiHeader names title, author, series); the Migne title IS the label — the
+    # cgpg/blbooks title-head precedent. The walk folds each title's head through prefix_map,
+    # first hit in file order, so a specific head ("De vita", "Expositio symboli") stands above
+    # its general one ("De ", "Expositio"). An open vocabulary: a title no rule covers mints
+    # nothing and is censused (`nabu kind census --uncovered corpus-corporum`). Dry census over
+    # the live titles 2026-12-13: 4,771 of 5,263 (90.7%); the residue is bare "Acta",
+    # "Fragmentum", "Excerpta" and one-off heads that name no genre.
+    walk: document-title
+    vocabulary: open
+    prefix_map:
+      # -- about the edition, not a work
+      "Praefatio": paratext/preface              # Migne's and the editors' prefaces
+      "Praefationes": paratext/preface
+      "Prologus": paratext/preface
+      "Prologi": paratext/preface
+      "Prooemium": paratext/preface
+      "Prolegomena": paratext/preface
+      "Epistola dedicatoria": paratext/dedication
+      "Dedicatio": paratext/dedication
+      "Testimonia": paratext/testimonium         # "Testimonia veterum de S. …"
+      "Testimonium": paratext/testimonium
+      "Veterum": paratext/testimonium            # "Veterum testimonia"
+      "Notitia": paratext                        # "Notitia historica in …", the editors' notices
+      "Appendix": paratext                       # the editors' appendices of documents (coarse)
+      "Index": paratext/index
+      "Elenchus": paratext/index
+      "Monitum": paratext/preface                # the Maurist warnings before a work
+      "Praemonitio": paratext/preface
+      "Praelocutio": paratext/preface
+      "Praeloquia": paratext/preface
+      "Ad lectorem": paratext/preface
+      "Argumentum": paratext
+      "Admonitio in": paratext/preface           # "Admonitio in …", the same
+      "Censura": paratext                        # the editors' judgements on authenticity
+      "Observationes": paratext
+      "Adnotationes": paratext                   # the editors' notes
+      "Annotationes": paratext
+      "Notae": paratext
+      "Dissertatio": paratext                    # the editors' dissertations
+      "Supplementum": paratext
+      "Additamentum": paratext
+      # -- the saints
+      "Vita": hagiography/vita
+      "Vitae": hagiography/vita
+      "De vita": hagiography/vita
+      "Passio": hagiography/martyrdom
+      "Martyrium": hagiography/martyrdom
+      "De passione": hagiography/martyrdom
+      "Acta S.": hagiography                     # "Acta S. …", "Acta sanctorum …"
+      "Acta sanct": hagiography
+      "Acta martyr": hagiography/martyrdom
+      "Miracula": hagiography                    # the miracle collections
+      "Miraculum": hagiography
+      "De miraculis": hagiography
+      "Translatio": hagiography                  # the translations of relics
+      "Acta translationis": hagiography
+      "Acta de martyribus": hagiography/martyrdom
+      "Libri miraculorum": hagiography
+      "Laus": hagiography/encomium
+      "De translatione": hagiography
+      "Historia translationis": hagiography
+      "Inventio": hagiography                    # the findings of relics
+      "Revelatio": hagiography
+      "Elogium": hagiography/encomium
+      "Elogia": hagiography/encomium
+      "Encomium": hagiography/encomium
+      "Laudatio": hagiography/encomium
+      "Legenda": hagiography
+      # -- preaching (feast-day titles are sermons for the day)
+      "Sermo": sermon                            # Sermo, Sermones
+      "Homilia": sermon/homily                   # Homilia, Homiliae
+      "Concio": sermon                           # Concio, Conciones
+      "Exhortatio": sermon
+      "Admonitio": sermon                        # moral admonitions (the editors' "Admonitio in" above)
+      "Paraenesis": sermon
+      "Dominica": sermon                         # "Dominica I post …", a Sunday's sermon
+      "In festo": sermon
+      "In adventu": sermon
+      "In annuntiatione": sermon
+      "In ascensione": sermon
+      "In assumptione": sermon
+      "In capite jejunii": sermon
+      "In circumcisione": sermon
+      "In coena": sermon
+      "In conversione": sermon
+      "In feria": sermon
+      "In honorem": sermon
+      "In navitate": sermon                      # upstream's spelling of "nativitate"
+      "In obitu": sermon
+      "In Dominica": sermon
+      "In Septuagesima": sermon
+      "In Quadragesima": sermon
+      "In rogationibus": sermon
+      "In tempore": sermon
+      "In transitu": sermon
+      "In nativitate": sermon
+      "In natali": sermon
+      "In vigilia": sermon
+      "In octava": sermon
+      "In die": sermon
+      "In dedicatione": sermon
+      "In Purificatione": sermon
+      "In Assumptione": sermon
+      "In Annuntiatione": sermon
+      "In Epiphania": sermon
+      "In Pascha": sermon
+      "In Pentecoste": sermon
+      "In Ascensione": sermon
+      "In Coena": sermon
+      "In Cathedra": sermon
+      "In solemnitate": sermon
+      "In verba": sermon                         # "In verba Evangelii …", preached on a text
+      "Verba": sermon
+      # -- commentary on scripture
+      "Commentari": exegesis                     # Commentaria, Commentarius, Commentarii, Commentarium
+      "Expositio fidei": catechesis              # expositions of the creed, before "Expositio"
+      "Expositio symboli": catechesis
+      "Expositio": exegesis                      # Expositio, Expositiones
+      "Explanatio": exegesis
+      "Explicatio": exegesis
+      "Enarratio": exegesis                      # Enarratio, Enarrationes
+      "Interpretatio": exegesis
+      "Glossae": lexical/glossary               # the glossaries, before the Glossa ordinaria
+      "Glossa": exegesis
+      "Postilla": exegesis
+      "Scholia": exegesis
+      "Allegoriae": exegesis
+      "Allegorica": exegesis
+      "Moralia": exegesis                        # "Moralia in …"
+      "Quaestiones in": exegesis                 # questions on a book of scripture
+      "Tractatus in": exegesis
+      "Tractatus super": exegesis
+      "Super ": exegesis
+      "Hexaemeron": exegesis
+      "In Evangeli": exegesis                    # "In Evangelium …", "In Evangelia …"
+      "In epistol": exegesis
+      "In Lamentationes": exegesis
+      "In librum": exegesis
+      "In libros": exegesis
+      "In Cantic": exegesis
+      "In Psalm": exegesis
+      "In Epistol": exegesis
+      "In Genesin": exegesis
+      "In Categorias": philosophy/commentary     # on Aristotle's Categories
+      "In psalm": exegesis
+      "In visionem": exegesis
+      "In prophetiam": exegesis
+      "In orationem": exegesis                   # "In orationem Dominicam"
+      "In regulam": exegesis                     # commentary on the Rule
+      "Catena": exegesis
+      "In Apocalyps": exegesis
+      "In Genesim": exegesis
+      "In Job": exegesis
+      "In Isai": exegesis
+      "In Matth": exegesis
+      "In Luc": exegesis
+      "In Marc": exegesis
+      "In Joann": exegesis
+      "In Ezechiel": exegesis
+      "In Jerem": exegesis
+      "In Daniel": exegesis
+      "In Prophet": exegesis
+      "In parabol": exegesis
+      "In Ecclesiast": exegesis
+      "In Proverbi": exegesis
+      # -- writing the past
+      "Chronic": historiography/chronicle        # Chronicon, Chronica, Chronicum
+      "Aliud chronicon": historiography/chronicle
+      "Annales": historiography/annals
+      "Historia": historiography                 # Historia, Historiae
+      "Liber Pontificalis": historiography       # the papal lives (capital P; the lowercase
+      #                                            "Liber pontificalis" of a see is its rite book)
+      "Liber pontificalis": ritual/liturgy
+      "Gesta": historiography
+      "De gestis": historiography
+      "De rebus gestis": historiography
+      "De bello": historiography
+      "De excidio": historiography
+      "Continuatio": historiography
+      "Narratio": historiography
+      "Relatio": historiography
+      "Genealogia": historiography
+      "Chronologia": historiography
+      "Catalogus": historiography/king-list      # the catalogues of popes, bishops, abbots (coarse)
+      "De viris illustribus": historiography     # the catalogues of writers
+      "De scriptoribus": historiography
+      "Fundatio": historiography                 # foundation narratives of a house
+      "Itinerarium": literary/diary/travelogue
+      "Visio": literary/narrative                # the vision narratives
+      # -- verse
+      "Carm": literary/poetry                    # Carmen, Carmina
+      "Versus": literary/poetry
+      "Rhythm": literary/poetry                  # Rhythmus, Rhythmi, Rhythmica
+      "Epigramma": literary/poetry               # Epigramma, Epigrammata
+      "Poema": literary/poetry                   # Poema, Poemata
+      "Elegia": literary/poetry
+      "Epitaphi": funerary/epitaph               # Epitaphium, Epitaphia
+      "Aliud epitaphium": funerary/epitaph
+      "Hymn": hymn-prayer/hymn                   # Hymnus, Hymni
+      "Sequentia": hymn-prayer/hymn
+      "Prosa": hymn-prayer/hymn                  # the liturgical sequence's other name
+      "Planctus": hymn-prayer/lament
+      "Lamentatio": hymn-prayer/lament
+      # -- prayer and rite
+      "Oratio": hymn-prayer/prayer               # Oratio, Orationes — prayers in the patrology (coarse:
+      #                                            a speech under the word rides along)
+      "Preces": hymn-prayer/prayer
+      "Precatio": hymn-prayer/prayer
+      "Litani": hymn-prayer/prayer               # Litania, Litaniae
+      "Meditatio": hymn-prayer/prayer            # Meditatio, Meditationes — devotions addressed to God
+      "Soliloqui": hymn-prayer/prayer            # Soliloquium, Soliloquia
+      "Benedictio": ritual/liturgy               # Benedictio, Benedictiones
+      "Ordo": ritual/liturgy                     # the Ordines Romani and their kin
+      "Missa": ritual/liturgy                    # Missa, Missae, Missale
+      "Sacramentari": ritual/liturgy
+      "Liber sacramentorum": ritual/liturgy
+      "Officium": ritual/liturgy
+      "Lectiones": ritual/liturgy
+      "Antiphon": ritual/chant
+      "Responsori": ritual/chant
+      "Psalterium": ritual/liturgy
+      "Martyrologium": ritual/festival           # the saints' calendar of feasts
+      "Sanctorale": ritual/festival
+      "Festa": ritual/festival
+      "Horae": ritual/liturgy
+      "Horologium": ritual/liturgy
+      "Commune": ritual/liturgy                  # the Common of the saints
+      "Liturgia": ritual/liturgy
+      "Consecratio": ritual/liturgy
+      "Breviarium": ritual/liturgy               # the breviaries (coarse: a "Breviarium" of history
+      #                                            rides along)
+      "Liber responsalis": ritual/chant
+      "Kalendari": ritual/festival               # Kalendarium
+      "Dies obitualis": ritual/festival          # the anniversaries of the dead kept by a house
+      "Necrologium": ritual/festival
+      "Exorcism": ritual
+      # -- law and its instruments
+      "Diplom": legal                            # Diploma, Diplomata
+      "Chart": legal                             # Charta, Chartae, Chartularium
+      "Privilegi": legal                         # Privilegium, Privilegia
+      "Praecept": legal                          # Praeceptum, Praecepta, Praeceptio(nes) — royal grants
+      "Donatio": legal/contract
+      "Pactum": legal/treaty
+      "Testamentum": legal                       # wills
+      "Juramentum": legal
+      "Placitum": legal/court
+      "Querimonia": legal/petition
+      "Libellus supplex": legal/petition
+      "Bulla": legal
+      "Mandatum": legal
+      "Judic": legal                             # Judicium, Judicatum
+      "Statutum": legal/law
+      "Anathema": legal/law                      # Anathema, Anathematismi — the councils' condemnations
+      "Acta conventus": legal/law                # the acts of the Frankish assemblies
+      "Acta electionis": legal
+      "Libri decretorum": legal/law
+      "Regest": administrative/register          # Regesta, Regestum
+      "Registrum": administrative/register
+      "Leges": legal/law
+      "Lex ": legal/law
+      "Legum": legal/law
+      "Capitular": legal/law                     # Capitulare, Capitularia
+      "Capitula": legal/law                      # the episcopal capitula, church law
+      "Canon": legal/law                         # Canon, Canones, Canones poenitentiales
+      "Poenitentiale": legal/law                 # the penitentials
+      "Liber poenitentialis": legal/law
+      "Decret": legal/law                        # Decretum, Decreta, Decretales
+      "Statuta": legal/law
+      "Constitutio": legal/law                   # Constitutio, Constitutiones
+      "Edictum": legal/law
+      "Rescriptum": legal
+      "Formula": legal                           # the formularies for charters
+      "Concili": legal/law                       # Concilium, Concilia — the councils' acts and canons
+      "Synod": legal/law                         # Synodus, Synodica
+      "Acta synodi": legal/law
+      "Acta concilii": legal/law
+      "Electio": legal                           # election records
+      "Coronatio": ritual                        # coronation orders
+      "Regula": catechesis                       # monastic rules — church orders
+      "Consuetudines": catechesis                # the monastic customaries
+      "Regulae": catechesis
+      "Confessio": catechesis                    # confessions of faith
+      "Professio": catechesis
+      "Symbolum": catechesis
+      "Instructio": catechesis
+      "Institutio": catechesis
+      "Disciplina": catechesis
+      # -- letters
+      "Epistol": letter                          # Epistola, Epistolae, Epistolarum
+      "Epistul": letter
+      "Litterae": letter
+      # -- argued theology
+      "Contra": theology/polemic
+      "Adversus": theology/polemic
+      "Liber contra": theology/polemic
+      "Liber adversus": theology/polemic
+      "Apologet": theology/apologetics           # Apologeticus, Apologeticum
+      "Apologia": theology/apologetics
+      "Liber apologeticus": theology/apologetics
+      "Liber adversum": theology/polemic
+      "Liber parabolarum": literary/wisdom/proverbs
+      "Liber glossarum": lexical/glossary
+      "Liber antiphonarius": ritual/chant
+      "Liber comitis": ritual/liturgy            # the lectionary
+      "Liber diurnus": legal                     # the papal chancery's formulary
+      "Actio gratiarum": oratory
+      "Actus regum": historiography
+      "Libellus apologeticus": theology/apologetics
+      "Divinarum institutionum": theology/apologetics  # Lactantius
+      "Libellus contra": theology/polemic
+      "Invectiva": theology/polemic
+      "Libellus fidei": catechesis
+      "Libellus precum": hymn-prayer/prayer
+      "Commonitorium": theology/treatise
+      "Enchiridion": theology/treatise
+      "Collatio": theology                       # Collatio, Collationes — the monastic conferences
+      "Altercatio": literary/wisdom/dialogue
+      "Pro ": theology/controversial             # "Pro defensione …", "Pro fide …" (coarse)
+      "Libri ad": theology/treatise
+      "Ad ": theology/treatise                   # "Ad uxorem", "Ad nationes": a treatise addressed
+      #                                            to someone (coarse; "Ad lectorem" above)
+      "Responsio": theology/controversial        # Responsio, Responsiones, Responsa
+      "Respons": theology/controversial
+      "Quaestiones": theology/erotapokriseis
+      "Dialog": literary/wisdom/dialogue         # Dialogus, Dialogi — the dialogue form
+      "Disputatio": theology/controversial
+      "Sententia": theology                      # Sententia, Sententiae
+      "Liber sententiarum": theology
+      "Summa": theology
+      "Tractatus": theology/treatise
+      "Speculum": theology                       # the mirrors of conduct
+      "Scala": theology                          # the ladders of the spiritual life
+      "Opuscul": theology                        # Opusculum, Opuscula (coarse)
+      "Liber de": theology/treatise              # "Liber de …", a treatise (coarse)
+      "Libellus de": theology/treatise
+      "Proverbia": literary/wisdom/proverbs
+      "Aenigmata": literary/wisdom/riddle
+      "Ludus": literary/drama                    # the plays ("Ludus de Antichristo")
+      "Comoediae": literary/drama
+      "Panegyricus": oratory
+      "Dicta": literary/wisdom
+      "Flores": literary/wisdom                  # florilegia of sayings
+      # -- the learned disciplines
+      # -- scripture: the Vulgate books Migne prints
+      "Liber Genesis": scripture
+      "Liber Exod": scripture                    # Exodi, Exodus
+      "Liber Levitic": scripture                 # Levitici, Leviticus
+      "Liber Numer": scripture                   # Numeri, Numerorum
+      "Liber Deuteronomii": scripture
+      "Liber Josue": scripture
+      "Liber Judicum": scripture
+      "Liber Ruth": scripture
+      "Liber Regum": scripture
+      "Liber I Regum": scripture
+      "Liber II Regum": scripture
+      "Liber III Regum": scripture
+      "Liber IV Regum": scripture
+      "Liber I Esdrae": scripture
+      "Liber Ezrae": scripture
+      "Liber Nehemiae": scripture
+      "Libri Samuelis": scripture
+      "Liber Paralipomenon": scripture
+      "Liber Esdrae": scripture
+      "Liber Tobiae": scripture
+      "Liber Judith": scripture
+      "Liber Esther": scripture
+      "Liber Job": scripture
+      "Liber Psalmorum": scripture
+      "Psalmi": scripture
+      "Liber Proverbiorum": scripture
+      "Liber Ecclesiastes": scripture
+      "Canticum Canticorum": scripture
+      "Liber Sapientiae": scripture
+      "Liber Ecclesiastic": scripture            # Ecclesiastici, Ecclesiasticus
+      "Liber Isaiae": scripture
+      "Liber Jeremiae": scripture
+      "Liber Ezechielis": scripture
+      "Liber Danielis": scripture
+      "Actus Apostolorum": scripture
+      "Actus apostolorum": scripture
+      "Libri XII Prophetarum": scripture
+      "Evangelium": scripture                    # the Gospels (an apocryphal one would ride along)
+      "Apocalypsis": scripture
+      "Cantic": hymn-prayer/hymn                 # Canticum, Cantica (the Song of Songs above)
+      "Musica": scholarly                        # music theory
+      "Descriptio": scholarly                    # descriptions of Rome, the Holy Land, a house (the
+      #                                            house Geography fold)
+      "Etymologiae": lexical
+      "De musica": scholarly
+      "Micrologus": scholarly                    # Guido's music treatise
+      "De computo": scholarly/astronomy          # the computus of Easter
+      "Computus": scholarly/astronomy
+      "De ratione": scholarly                    # "De ratione temporum / planetarum …"
+      "De mensura": scholarly/mathematics
+      "Geometria": scholarly/mathematics
+      "Arithmetica": scholarly/mathematics
+      "Grammatica": lexical/grammar
+      "Ars ": lexical/grammar                    # "Ars grammatica …"
+      "Nomina": lexical/word-list
+      "Liber nominum": lexical/word-list
+      # -- the "De …" treatise: the patrology's default title head, last (coarse by declaration —
+      #    a few "De …" titles on nature or a war that no rule above caught fold here too)
+      "De ": theology/treatise
+    # A title no head above covers — the fragments, excerpts and collections — answers by a
+    # genre word inside it ("Fragmenta epistolarum", "Excerpta ex chronicis"); every matching
+    # word mints its class.
+    regex_map:
+      '\bepistol': letter
+      '\bsermon': sermon
+      '\bhomili': sermon/homily
+      '\b(carmin|versus\b|versibus)': literary/poetry
+      '\bhymn': hymn-prayer/hymn
+      '\b(vita|vitae)\b': hagiography/vita
+      '\bmiracul': hagiography
+      '\bpassio': hagiography/martyrdom
+      '\b(commentari|expositio)': exegesis
+      '\b(chronic|histori|annal)': historiography
+      '\b(canon|decret|concili|synod)': legal/law
+      '\b(chart|diplom|privilegi)': legal
+      '(?i)\b(kalendari|missa|missae|officio|liturgi|ordinari|pontificali)': ritual/liturgy
+      '(?i)\b(grammatic|glossari|orthographi)': lexical
+      '(?i)\b(contra|adversus)\b': theology/polemic
+      '(?i)\bconfession': catechesis
+      '(?i)\b(statut|poenitential)': legal/law
+      '(?i)\b(rhythm|poema)': literary/poetry
+      '\bde S\. [A-Z]': hagiography               # "Fragmentum de S. Lullo" — about a saint
+      '(?i)\btranslatione\b': hagiography

@@ -77,9 +77,12 @@ module Nabu
 
     VOCABULARIES = %w[closed open].freeze
 
-    # The canonical-tree walkers KindBuilder implements; a walk: value
-    # outside this set is a config error, not a silent no-op.
-    WALKERS = %w[hgv-keywords kr-subclass].freeze
+    # The walkers KindBuilder implements; a walk: value outside this set
+    # is a config error, not a silent no-op. hgv-keywords and kr-subclass
+    # read canonical sidecars; tlg-concordance reads the genre a TLG
+    # author.work id carries in a witness corpus (folded by the WITNESS's
+    # own rule); document-title folds the document title itself.
+    WALKERS = %w[hgv-keywords kr-subclass tlg-concordance document-title].freeze
 
     attr_reader :classes, :split, :strip
 

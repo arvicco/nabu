@@ -2,6 +2,8 @@
 
 require "json"
 
+require_relative "timeline_builder/tlg_concordance_dates"
+
 module Nabu
   module Store
     # The kind-axis projection (P99-2, owner-ruled 2026-09-13): a derived pass beside
@@ -54,6 +56,20 @@ module Nabu
       # post-load seam). Returns the row count; an unruled slug just
       # clears any stale rows and reports zero.
       def refresh_source!(catalog:, kinds:, slug:, canonical_dir: nil)
+        count = refresh_one(catalog, kinds, slug, canonical_dir)
+        # A witness of the tlg-concordance walk re-derives its targets too:
+        # their kind IS the witness's genre (no lane lags a sync).
+        concordance_targets(kinds, slug).each { |target| refresh_one(catalog, kinds, target, canonical_dir) }
+        count
+      end
+
+      def concordance_targets(kinds, slug)
+        return [] if kinds.nil? || !TLG_WITNESSES.include?(slug)
+
+        kinds.sources.select { |target| kinds.walk_for(target) == "tlg-concordance" }
+      end
+
+      def refresh_one(catalog, kinds, slug, canonical_dir)
         source_id = catalog[:sources].where(slug: slug).get(:id)
         doc_ids = catalog[:documents].where(source_id: source_id).select(:id)
         catalog[:document_facets].where(facet: FACET, document_id: doc_ids).delete
@@ -169,12 +185,90 @@ module Nabu
       # metadata field carries. Without canonical_dir the walk skips to
       # zero rows honestly (a caller that cannot name the corpus root).
       def walk_rows(catalog, kinds, slug, canonical_dir, uncovered)
-        return [] if canonical_dir.nil?
+        return [] if canonical_dir.nil? && CANONICAL_WALKERS.include?(kinds.walk_for(slug))
 
         case kinds.walk_for(slug)
         when "hgv-keywords" then hgv_keyword_rows(catalog, kinds, slug, canonical_dir, uncovered)
         when "kr-subclass" then kr_subclass_rows(catalog, kinds, slug, canonical_dir, uncovered)
+        when "tlg-concordance" then tlg_concordance_rows(catalog, kinds, slug)
+        when "document-title" then title_rows(catalog, kinds, slug, uncovered)
         else []
+        end
+      end
+
+      CANONICAL_WALKERS = %w[hgv-keywords kr-subclass].freeze
+
+      # The tlg-concordance walk (catalog-only): the TLG concordance
+      # timeline lane's witnesses, in its precedence order, each with the
+      # urn pattern that yields its tlgNNNN.tlgNNN key.
+      TLG = TimelineBuilder::TlgConcordanceDates
+      TLG_WITNESSES = TLG::WITNESSES
+      TLG_WITNESS_URNS = { "glaux" => TLG::GLAUX_URN, "diorisis" => TLG::DIORISIS_URN,
+                           "cllg-freed" => TLG::CLLG_URN }.freeze
+
+      # Every live document of +slug+ whose CTS urn carries a TLG
+      # author.work id takes the genre a witness corpus records for that
+      # work, folded through the WITNESS's own kind rule: glaux first, then
+      # diorisis, then cllg-freed (the timeline lane's order), the first
+      # witness whose value folds to a class answering. An unmapped witness
+      # value falls through, and no witness means no row (a derived claim
+      # never mints unmapped noise). Translations take the work's kind like
+      # the original. raw = "<witness> <key>: <value>".
+      def tlg_concordance_rows(catalog, kinds, slug)
+        genres = TLG_WITNESSES.to_h { |witness| [witness, witness_genres(catalog, kinds, witness)] }
+        live_documents(catalog, slug).select_map(%i[id urn]).flat_map do |document_id, urn|
+          match = TLG::TARGET_URN.match(urn) or next []
+
+          concordance_kind_rows(kinds, genres, "#{match[1]}.#{match[2]}", document_id)
+        end
+      end
+
+      def live_documents(catalog, slug)
+        catalog[:documents].where(source_id: catalog[:sources].where(slug: slug).select(:id), withdrawn: false)
+      end
+
+      def concordance_kind_rows(kinds, genres, key, document_id)
+        TLG_WITNESSES.each do |witness|
+          (genres[witness][key] || []).each do |value|
+            paths = kinds.normalize(witness, value) - [Nabu::Kinds::UNMAPPED]
+            next if paths.empty?
+
+            raw = "#{witness} #{key}: #{value}"
+            return paths.map { |path| { document_id: document_id, facet: FACET, value: path, raw: raw } }
+          end
+        end
+        []
+      end
+
+      # {tlgNNNN.tlgNNN => [genre values]} for one witness: the field its
+      # own kind rule reads (its metadata field or facet name) off each
+      # live document's metadata_json. A witness without a rule answers {}.
+      def witness_genres(catalog, kinds, witness)
+        rule = kinds.rule_for(witness)
+        field = rule && (rule.metadata&.first || rule.facet)
+        return {} if field.nil?
+
+        pattern = TLG_WITNESS_URNS.fetch(witness)
+        genres = {}
+        live_documents(catalog, witness).select_map(%i[urn metadata_json]).each do |urn, json|
+          match = pattern.match(urn) or next
+          value = JSON.parse(json.to_s.empty? ? "{}" : json)[field].to_s
+          next if value.empty?
+
+          values = (genres["tlg#{match[1]}.tlg#{match[2]}"] ||= [])
+          values << value unless values.include?(value)
+        end
+        genres
+      end
+
+      # The document-title walk (catalog-only): for a source whose title IS
+      # its genre label (Corpus Corporum's "Epistola ad ...", "Vita S. ..."),
+      # each live document's title folds through the rule; raw = the title.
+      def title_rows(catalog, kinds, slug, uncovered)
+        live_documents(catalog, slug).exclude(title: nil).select_map(%i[id title]).flat_map do |document_id, title|
+          fold_paths(kinds, slug, title, document_id, uncovered).uniq.map do |path|
+            { document_id: document_id, facet: FACET, value: path, raw: title }
+          end
         end
       end
 

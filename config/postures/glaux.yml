@@ -1,6 +1,5 @@
 sources:
   glaux:
-    kind: {posture: unclassified}
     # lect declaration retired 2026-10-27: the glaux-dialect-* compose rules
     # (config/lect_facet_rules.yml) machine-posture the source — the per-text
     # DIALECT label refines each date-banded stage onto the registry's grc
