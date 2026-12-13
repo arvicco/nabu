@@ -6,7 +6,7 @@ nrich-geumseokmun:   # 02-sources row 495
   # the colonial period; epigraphy: the documentary corpus at the object grain
   # (find-spots, materials, the readings of several scholars side by side).
   axes: [korean, epigraphy]
-  wired: false   # flip after the first real sync is verified
+  wired: false   # crawl complete and reconciled 2026-12-13; the Literary Chinese readings are not substring-searchable until the CJK lane is rebuilt with this source (the next full or incremental rebuild) — flip after the first real sync is verified
   sync_policy: manual   # a slowly growing database; a re-sync asks only for pages not yet held
   index_policy: deferred   # paced-crawl citizen: 14 slices of 500 pages; the index runs once after the load
   # 한국금석문 — the Korean inscriptions database of the National Research

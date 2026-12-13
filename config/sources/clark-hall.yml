@@ -2,7 +2,7 @@ clark-hall:
   adapter: Nabu::Adapters::ClarkHall
   adopted: "2026-12-13"
   axes: [germanic]
-  wired: false   # EXPECT 1 dictionary doc → 36,700 ang entries (36,680 articles +
+  wired: true    # first sync verified 2026-12-13. EXPECT 1 dictionary doc → 36,700 ang entries (36,680 articles +
                  # 20 addenda articles printed in place), 0 errored, 0 rule skips;
                  # 11,459 crossrefs, all resolved by anchor; eyeball
                  # `nabu define wyrd --lang ang` ("fate, chance, fortune, destiny"),

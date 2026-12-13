@@ -2,7 +2,7 @@ wurzburg-glosses:
   adapter: Nabu::Adapters::WurzburgGlosses
   adopted: "2026-12-13"
   axes: [celtic]
-  wired: false   # EXPECT at first sync (dry parse of the full v1.0 file, 2026-12-13):
+  wired: true    # first sync verified 2026-12-13. EXPECT at first sync (dry parse of the full v1.0 file, 2026-12-13):
                  # 133 documents / 3,648 passages (sga 3,511 · lat 137), 0 errors;
                  # probe `nabu show urn:nabu:wurzburg-glosses:5a:12` and
                  # `nabu search "ocech cenélu serbe"` (→ …:2a:22, "Wb. 2a22")

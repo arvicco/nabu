@@ -3089,3 +3089,79 @@ Sanskrit and Pali (`wiktionary-sa`, `wiktionary-pi`); Cornish, Manx and Scottish
 Gaelic (`wiktionary-kw`, `wiktionary-gv`, `wiktionary-gd`). Community dictionaries, not
 scholarly ones; their use is the etymological network. CC BY-SA and
 GFDL.
+
+## 8bq. The second dictionary wave, and five new branches of text
+
+**Dictionaries for languages that had none.** **`ducange`** — Du Cange's
+*Glossarium mediae et infimae latinitatis* in Favre's edition (1883–1887),
+the dictionary of medieval Latin: 90,388 articles with the Benedictine,
+Carpentier, Henschel and Favre additions marked, and its Old French
+*Glossaire français* (24,223 entries) as a second shelf whose pointers
+lead into the Latin; the École nationale des chartes edition, CC BY-NC-ND.
+**`luebben-walther`** — Lübben and Walther's *Mittelniederdeutsches
+Handwörterbuch* (1888; 31,398 entries), the first dictionary for the
+Middle Low German texts. **`kalkar`** — Kalkar's *Ordbog til det ældre
+danske Sprog* (45,204 entries of Danish 1300–1700, an uncorrected OCR of
+the Bergen facsimile). **`bartholomae`** — Bartholomae's *Altiranisches
+Wörterbuch* (1904) in the Corpus Avesticum Berolinense edition: 7,959
+Avestan and Old Persian articles in German, with draft English glosses as
+a separate layer. **`abbott-smith`** — Abbott-Smith's *Manual Greek
+Lexicon of the New Testament*, 5,896 entries whose references open the
+held Greek New Testament.
+
+**Second witnesses beside the standard dictionaries.** **`georges`** —
+Georges' *Ausführliches lateinisch-deutsches Handwörterbuch* (1913; 54,831
+Latin entries with German articles) and **`wiktionary-la`** — English
+Wiktionary's Latin lexicon (54,642 lemma entries with etymons and Romance
+descendants) beside Lewis & Short. **`bailly`** — Bailly's *Dictionnaire
+grec-français* in the 2020 revision (110,624 entries) and, from
+**`pdlrefwk`**, the Middle Liddell (36,491 entries) beside LSJ; the same
+source brings William Smith's dictionaries of Greek and Roman antiquities,
+geography, and biography and mythology (33,589 articles), each looked up
+by its headword. **`fritzner`** — Fritzner's *Ordbog over det gamle norske
+Sprog* (42,021 entries) beside Cleasby–Vigfusson and Zoëga.
+**`clark-hall`** — Clark Hall's *Concise Anglo-Saxon Dictionary* (36,700
+entries) beside Bosworth–Toller, and **`mayhew-skeat`** — Mayhew and
+Skeat's *Concise Dictionary of Middle English* (11,249 entries).
+
+**The Hebrew and Aramaic dictionaries of Sefaria.** One download
+(**`sefaria-lexicons`**) serves five shelves: **`bdb-full`**, the full
+Brown–Driver–Briggs (11,015 entries, its 136,000 Bible references opening
+the held Masoretic text), with its Aramaic part **`bdb-aramaic`** (863);
+**`jastrow`**, Jastrow's dictionary of the Targumim, Talmud and Midrash
+(32,512 entries); **`klein`**, Klein's etymological dictionary of Hebrew
+(31,111 entries, CC BY-NC); and **`sefer-hashorashim`**, Radak's medieval
+Book of Roots (2,101 roots).
+
+**Classical Armenian literature.** **`matenagirk`** — the thirteen
+fifth-century authors of *Matenagirk Hayots* (Koriun, the Epic Histories,
+Agathangelos, Eznik, Ełišē, Movsēs Xorenacʿi, Łazar Pʿarpecʿi and six
+more): 2,136 edition pages, machine-read with automatic lemmas; CC BY 4.0.
+
+**The Old Manchu Archive.** **`manroto`** — the Manchu court's own
+chronicle of 1607–1636 whole: 180 fascicles, 3,630 dated records of
+Nurhaci's and Hong Taiji's reigns, in Möllendorff romanization.
+
+**The medieval Castilian Bibles.** **`biblia-medieval`** — every surviving
+translation from the *Fazienda de Ultramar* (about 1230) to the Alba Bible
+(1422–1430), 456 manuscript-books and 215,662 verses in palaeographic
+transcription, each manuscript lined up verse by verse with the Hebrew,
+Greek and Latin.
+
+**Old Occitan.** **`cometa`** — seventeen manuscripts from Carcassonne,
+Toulouse, Paris and London: *Flamenca*, the *Leys d'amors*, the Song of
+the Albigensian Crusade, the lives of Honorat, Douceline and Elzéar; 50,101
+verse lines and prose regions, handwriting recognition corrected by hand.
+
+**Old Irish.** **`wurzburg-glosses`** — the 3,648 Old Irish and Latin
+glosses on the Pauline epistles in the Würzburg codex (about the eighth
+century), cited as the Thesaurus Palaeohibernicus numbers them (Wb. 5a12),
+each with its Latin, its scribal hand and the English translation.
+**`early-irish-glossaries`** — *Sanas Cormaic*, O'Mulconry's Glossary,
+*Dúil Dromma Cetta*, Loman and Irsan in their eighteen manuscript
+versions, 9,825 entries.
+
+**Built, not yet fetched.** **`hawramani-lexicon`** — the classical Arabic
+dictionaries entry by entry (*Lisān al-ʿArab*, *Tāj al-ʿArūs*, the
+*Qāmūs*, the *Ṣiḥāḥ* and some thirty-five more), one shelf per work; a
+paced crawl of about ninety hours that has not been started.

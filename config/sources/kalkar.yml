@@ -2,7 +2,7 @@ kalkar:
   adapter: Nabu::Adapters::Kalkar
   adopted: "2026-12-13"
   axes: [germanic]
-  wired: false   # git clone (~35 MB with history). EXPECT 1 dictionary doc →
+  wired: true    # first sync verified 2026-12-13. git clone (~35 MB with history). EXPECT 1 dictionary doc →
                  # 45,204 da entries (45,245 records, 41 skipped by rule for no
                  # definition text), 0 errored, 1 file skipped by rule (the
                  # abbreviation-key module); eyeball nabu define ting --lang da

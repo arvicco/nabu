@@ -2,7 +2,7 @@ pdlrefwk:
   adapter: Nabu::Adapters::Pdlrefwk
   adopted: "2026-12-13"
   axes: [classical]
-  wired: false   # EXPECT (dry parse of the four full files, 2026-12-13): 4 dictionary
+  wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of the four full files, 2026-12-13): 4 dictionary
                  # docs → 70,080 entries, 0 errored, 2 skipped by rule (Zoëga, held
                  # as zoega; Allen and Greenough, a grammar): middle-liddell 36,491
                  # grc · smith-biography 19,893 eng · smith-geography 10,292 eng ·

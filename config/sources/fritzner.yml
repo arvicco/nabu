@@ -2,7 +2,7 @@ fritzner:
   adapter: Nabu::Adapters::Fritzner
   adopted: "2026-12-13"
   axes: [germanic]
-  wired: false   # git clone (~7 MB). EXPECT 1 dictionary doc → 42,021 non
+  wired: true    # first sync verified 2026-12-13. git clone (~7 MB). EXPECT 1 dictionary doc → 42,021 non
                  # entries (42,022 lines, 1 skipped by rule: the page header
                  # "Side"), 0 errored, 0 files skipped by rule; eyeball
                  # nabu define heimr --lang non ("heimr, m. … Sted hvor nogen har

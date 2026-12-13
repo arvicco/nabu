@@ -4,7 +4,7 @@ matenagirk:
   # classical: the nearest literary lane for late-antique letters — no
   # Caucasus/Armenian desk exists yet (the arak29-bible / armepic note).
   axes: [classical]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-13. flip after the first real sync is verified
                  # bin/nabu enable matenagirk && bin/nabu sync matenagirk
                  # (one 12.2 MB Zenodo GET, sha256-pinned). EXPECT 13 docs /
                  # 2,136 passages (edition pages), 0 errored, 26 files skipped

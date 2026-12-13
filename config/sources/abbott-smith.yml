@@ -2,7 +2,7 @@ abbott-smith:
   adapter: Nabu::Adapters::AbbottSmith
   adopted: "2026-12-13"
   axes: [classical, biblical]
-  wired: false   # EXPECT (dry parse of the full abbott-smith.tei.xml, 2026-12-13):
+  wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of the full abbott-smith.tei.xml, 2026-12-13):
                  # 1 dictionary doc → 5,896 grc entries, 0 errored; 257 Appendix A
                  # principal-parts rows skipped inside the file; 17 files skipped
                  # by rule (the tei_lemma twin, gnt2asLookups.js, the 12 pre-1.0

@@ -4,7 +4,7 @@ cometa:
   # romance: the Romance desk's Old Occitan literature — romance, verse
   # chronicle, hagiography, grammar and poetics, law and medicine.
   axes: [romance]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-13. flip after the first real sync is verified
   # EXPECT (dry parse of the full page-xml.zip, 2026-12-13): 17 documents
   # (the record's 17 manuscripts) / 50,101 passages (46,969 verse lines in
   # 7 manuscripts + 3,132 prose regions in 10) over 2,701 pages, 758,787

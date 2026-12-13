@@ -2,7 +2,7 @@ bartholomae:
   adapter: Nabu::Adapters::Bartholomae
   adopted: "2026-12-13"
   axes: [iranian]
-  wired: false   # until the first sync is verified.
+  wired: true    # first sync verified 2026-12-13. until the first sync is verified.
                  # EXPECT 1 dictionary doc → 7,959 entries (ave 7,654, peo
                  # 305), 0 errored, 6,751 carrying the draft English layer,
                  # 1,070 without a German meaning (dry parse 2026-12-13 of

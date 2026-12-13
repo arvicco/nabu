@@ -2,7 +2,7 @@ early-irish-glossaries:
   adapter: Nabu::Adapters::EarlyIrishGlossaries
   adopted: "2026-12-13"
   axes: [celtic]
-  wired: false   # EXPECT at first sync (dry parse of the full archive, 2026-12-13):
+  wired: true    # first sync verified 2026-12-13. EXPECT at first sync (dry parse of the full archive, 2026-12-13):
                  # 18 documents / 9,825 passages (sga 9,822 · lat 3; 73,617 tokens, 9,818 headword lemmas), 0 errors;
                  # probe `nabu show urn:nabu:early-irish-glossaries:Y:1` and
                  # `nabu search "talmuidecht"` (→ …:Y:1, "Corm. Y 1")

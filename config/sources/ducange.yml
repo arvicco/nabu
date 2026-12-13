@@ -2,7 +2,7 @@ ducange:
   adapter: Nabu::Adapters::Ducange
   adopted: "2026-12-13"
   axes: [classical, romance]  # the openmgh/corpus-corporum precedent: the continuum's Latin side
-  wired: false   # EXPECT 25 dictionary docs (24 letter files A–Z less J/U → shelf
+  wired: true    # first sync verified 2026-12-13. EXPECT 25 dictionary docs (24 letter files A–Z less J/U → shelf
                  # ducange, 90,388 lat entries; glossaire.tei → shelf ducange-fr,
                  # 24,223 fro entries) = 114,611 entries, 0 errored, 3 rule skips
                  # (the Kosh apparatus); dry parse of the full files 2026-12-13.

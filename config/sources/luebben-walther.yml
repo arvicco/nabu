@@ -2,7 +2,7 @@ luebben-walther:
   adapter: Nabu::Adapters::LuebbenWalther
   adopted: "2026-12-13"
   axes: [germanic]
-  wired: false   # EXPECT 1 dictionary doc → 31,398 gml entries, 0 errored, 0 rule
+  wired: true    # first sync verified 2026-12-13. EXPECT 1 dictionary doc → 31,398 gml entries, 0 errored, 0 rule
                  # skips; 2,124 equals crossrefs (pointer articles, resolved by
                  # folded headword at load); eyeball `nabu define hense --lang gml`
                  # ("Gesellschaft"; hanse is its printed variant), then flip.

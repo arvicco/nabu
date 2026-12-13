@@ -3,7 +3,7 @@ wiktionary-la:
   adopted: "2026-12-13"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [classical]
-  wired: false   # until the first sync is verified.
+  wired: true    # first sync verified 2026-12-13. until the first sync is verified.
                  # EXPECT 1 dictionary doc → 54,642 entries / 257,609 reflex
                  # rows (9,073 etymon + 248,536 descendant), 64 glossless,
                  # 0 headwordless skips, and 838,821 form-of-only records

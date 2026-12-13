@@ -2,7 +2,7 @@ biblia-medieval:
   adapter: Nabu::Adapters::BibliaMedieval
   adopted: "2026-12-13"
   axes: [romance, biblical]
-  wired: false   # first sync pending: bin/nabu enable biblia-medieval, then
+  wired: true    # first sync verified 2026-12-13. first sync pending: bin/nabu enable biblia-medieval, then
                  # bin/nabu sync biblia-medieval (fourteen GETs, 37.4 MB).
                  # EXPECT 456 docs / 215,662 passages, 0 errored, 0 unrecognized
                  # (full-set dry parse 2026-12-13): of upstream's 215,704

@@ -2,7 +2,7 @@ mayhew-skeat:
   adapter: Nabu::Adapters::MayhewSkeat
   adopted: "2026-12-13"
   axes: [germanic]
-  wired: false   # EXPECT 1 dictionary doc → 11,249 enm entries (11,167 articles +
+  wired: true    # first sync verified 2026-12-13. EXPECT 1 dictionary doc → 11,249 enm entries (11,167 articles +
                  # 82 addenda articles printed in place), 0 errored, 0 rule skips;
                  # 4,233 crossrefs, all resolved by anchor; eyeball
                  # `nabu define sweuen --lang enm` ("dream" — the book prints u for
