@@ -1,0 +1,145 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lila: <http://lila-erc.eu/ontologies/lila/> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://w3id.org/ligre/data/id/lemma/1> a lila:Lemma ;
+    rdfs:label "α" ;
+    lila:hasGender lila:neuter ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "α"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100047> a lila:Lemma ;
+    rdfs:label "Λυσίμαχος" ;
+    lila:hasGender lila:masculine ;
+    lila:hasPOS lila:proper_noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "Λυσίμαχος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100049> a lila:Lemma ;
+    rdfs:label "α" ;
+    lila:hasPOS lila:numeral ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "α"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/10220> a lila:Lemma ;
+    rdfs:label "ἀπενέπω" ;
+    lila:hasPOS lila:verb ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "ἀπενέπω"@grc,
+        "ἀπεννέπω"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/23459> rdfs:label "δίχα" ;
+    dcterms:isReplacedBy <https://w3id.org/ligre/data/id/lemma/23458> ;
+    owl:deprecated true .
+
+<https://w3id.org/ligre/data/id/lemma/54223> a lila:Lemma ;
+    rdfs:label "λόγος" ;
+    lila:hasGender lila:masculine ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "λόγος"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/100152> a lila:Lemma ;
+    rdfs:label "δέομαι" ;
+    lila:hasPOS lila:verb ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/20474> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "δέομαι"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/15308> a lila:Lemma ;
+    rdfs:label "αὐτοκράτωρ" ;
+    lila:hasGender lila:masculine ;
+    lila:hasPOS lila:noun ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "αὐτοκράτωρ"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/20474> a lila:Lemma ;
+    rdfs:label "δέω" ;
+    lila:hasPOS lila:verb ;
+    lila:lemmaVariant <https://w3id.org/ligre/data/id/lemma/100152> ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "δέω"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/23458> a lila:Lemma ;
+    rdfs:label "δίχα" ;
+    lila:hasPOS lila:adverb ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/lemma/LemmaBank> ;
+    ontolex:writtenRep "δίχα"@grc .
+
+<https://w3id.org/ligre/data/id/lemma/LemmaBank> a void:Dataset,
+        dcat:Dataset ;
+    dcterms:bibliographicCitation "Swaelens, C., Mambrini, F., & Passarotti, M. (2026). From Lemmas to Links: A Lemma Bank for Ancient Greek. In Proceedings of Language Technology for Historical and Ancient Languages (LT4HALA), 106-111. ELRA." ;
+    dcterms:conformsTo <http://lila-erc.eu/ontologies/lila> ;
+    dcterms:creator <https://orcid.org/0000-0002-3360-8093>,
+        <https://orcid.org/0000-0002-9806-7187>,
+        <https://orcid.org/0000-0003-0834-7562>,
+        <https://orcid.org/0009-0004-2388-9233> ;
+    dcterms:description "LiGre, the Lemma Bank for Ancient Greek: lemmatized Ancient Greek vocabulary published as linked open data. Each lemma is an instance of the LiLa Lemma class with its written representation (OntoLex-Lemon), part of speech and, for nouns, gender, so that Ancient Greek corpora and lexical resources can be linked through their lemmas as in the LiLa Knowledge Base for Latin."@en ;
+    dcterms:identifier "https://doi.org/10.5281/zenodo.24085996" ;
+    dcterms:isPartOf <https://w3id.org/ligre/data/id/KnowledgeBase> ;
+    dcterms:issued "2026-11-18"^^xsd:date ;
+    dcterms:language <http://lexvo.org/id/iso639-3/grc> ;
+    dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+    dcterms:publisher <https://ror.org/00cv9y106> ;
+    dcterms:title "LiGre Lemma Bank"@en ;
+    void:classPartition [ void:class lila:Lemma ;
+            void:entities 100200 ] ;
+    void:classes 1 ;
+    void:dataDump <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.8.1/ttl/ligre_lemmabank.ttl> ;
+    void:entities 100203 ;
+    void:exampleResource <https://w3id.org/ligre/data/id/lemma/15308> ;
+    void:feature <http://www.w3.org/ns/formats/Turtle> ;
+    void:properties 9 ;
+    void:propertyPartition [ void:property lila:hasPOS ;
+            void:triples 100200 ],
+        [ void:property ontolex:writtenRep ;
+            void:triples 100271 ],
+        [ void:property lila:lemmaVariant ;
+            void:triples 14 ],
+        [ void:property dcterms:isReplacedBy ;
+            void:triples 3 ],
+        [ void:property lila:hasGender ;
+            void:triples 40940 ],
+        [ void:property rdfs:label ;
+            void:triples 100203 ],
+        [ void:property dcterms:isPartOf ;
+            void:triples 100200 ],
+        [ void:property owl:deprecated ;
+            void:triples 3 ],
+        [ void:property rdf:type ;
+            void:triples 100200 ] ;
+    void:sparqlEndpoint <https://ligre.ugent.be/sparql> ;
+    void:triples 542034 ;
+    void:uriSpace "https://w3id.org/ligre/data/id/" ;
+    void:vocabulary lila:,
+        dcterms:,
+        rdfs:,
+        ontolex: ;
+    dcat:distribution [ a dcat:Distribution ;
+            dcterms:issued "2026-11-18"^^xsd:date ;
+            dcterms:license <https://creativecommons.org/licenses/by-sa/4.0/> ;
+            dcterms:title "All lemmas in Turtle"@en ;
+            dcat:accessURL <https://github.com/ligre-lod/ligre_lemmabank/releases/tag/v0.8.1> ;
+            dcat:downloadURL <https://raw.githubusercontent.com/ligre-lod/ligre_lemmabank/v0.8.1/ttl/ligre_lemmabank.ttl> ;
+            dcat:mediaType <https://www.iana.org/assignments/media-types/text/turtle> ],
+        [ a dcat:Distribution ;
+            dcterms:title "SPARQL endpoint"@en ;
+            dcat:accessService <https://ligre.ugent.be/sparql> ;
+            dcat:accessURL <https://ligre.ugent.be/sparql> ] ;
+    dcat:keyword "Ancient Greek"@en,
+        "LiLa"@en,
+        "OntoLex-Lemon"@en,
+        "lemma bank"@en,
+        "lemmatization"@en,
+        "linked data"@en ;
+    dcat:landingPage <https://github.com/ligre-lod/ligre_lemmabank> ;
+    dcat:version "0.8.1" ;
+    foaf:homepage <https://ligre-lod.github.io/> .
