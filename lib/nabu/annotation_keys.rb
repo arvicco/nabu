@@ -70,6 +70,10 @@ module Nabu
   #     no runic carries its transcription as the passage text instead.
   #     Live catalog 2026-12-12, counted by SQL json_extract, not in the
   #     totals below)
+  #   dfhg                  8,032 / 10,185       witness + commentary      2.6 MB
+  #     (each fragment's witness — the source author and passage, Müller's
+  #     Latin lemma — and his commentary; the adapter's dry parse
+  #     2026-12-13, pre-sync, not in the totals below)
   #
   # 31 sources, 2,336,455 layer-bearing passages, 228.5 MB folded layer
   # text (a 194.7 MB lane, trial-built).
@@ -209,7 +213,8 @@ module Nabu
       "wurzburg-glosses" => [Spec.new(key: "latin_text", fold: "lat")],
       "lotsawa-house" => [Spec.new(key: "phonetics", fold: :generic)],
       "tr-wikisource" => [Spec.new(key: "transcription")],
-      "belgu" => [Spec.new(key: "transcription")]
+      "belgu" => [Spec.new(key: "transcription")],
+      "dfhg" => [Spec.new(key: "witness", fold: :generic), Spec.new(key: "commentary", fold: :generic)]
     }.freeze
 
     # A layer must carry at least one letter: "*" anchors, bare verse

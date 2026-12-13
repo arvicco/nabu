@@ -55,7 +55,9 @@ class AnnotationDeclarationsTest < Minitest::Test
     "wurzburg-glosses" => { "latin_text" => ["lat", nil, "Primum quidem gratias ago Deo meo"] },
     "lotsawa-house" => { "phonetics" => [:generic, nil, "tongpé ngang lé pé nyi dü zhi teng"] },
     "tr-wikisource" => { "transcription" => [:passage, nil, "TeŊRİ: TeG: TeŊRİDE: BOLMuŞ: TÜRK: BİLGE: KaGaN"] },
-    "belgu" => { "transcription" => [:passage, nil, "är atïm ...[1] bän"] }
+    "belgu" => { "transcription" => [:passage, nil, "är atïm ...[1] bän"] },
+    "dfhg" => { "witness" => [:generic, nil, "Scholiastes Theocriti iin argumento Idyllii XIII:"],
+                "commentary" => [:generic, nil, "Vide fragm. 7 Hecataei Abderitae."] }
   }.freeze
 
   # slug => [the adapter as sources.yml configures it, the fixture workdir]
@@ -96,7 +98,8 @@ class AnnotationDeclarationsTest < Minitest::Test
     "tr-wikisource" => rig(Nabu::Adapters::TrWikisource, "tr-wikisource"),
     # The editions' terms keep Belgü's fixture in local/fixtures/belgu/.
     "belgu" => [-> { Nabu::Adapters::Belgu.new },
-                -> { File.join(Nabu::TestSupport.local_fixtures("belgu"), "canonical") }]
+                -> { File.join(Nabu::TestSupport.local_fixtures("belgu"), "canonical") }],
+    "dfhg" => rig(Nabu::Adapters::Dfhg, "dfhg")
   }.freeze
 
   # Rigs whose fixture bytes live in the gitignored local/fixtures/ — the
