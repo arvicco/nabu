@@ -1,0 +1,22 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Each file is a header plus whole rows cut byte-for-byte from the upstream
+# table (see README); a fresh fetch returns the full table, so entries are
+# fetched for URL-liveness only and never byte-compared.
+source: latinnow
+adapter_test:
+retrieved: '2026-12-13'
+files:
+- path: LatinNowDB tables/latnow_inscrobj.txt
+  url: https://raw.githubusercontent.com/LatinNow/LatinNowProjectData/main/LatinNowDB%20tables/latnow_inscrobj.txt
+  whole: false
+  trim: the header and 20 of the 129,502 inscribed-object rows, each byte-identical (see README)
+- path: LatinNowDB tables/latnow_place.txt
+  url: https://raw.githubusercontent.com/LatinNow/LatinNowProjectData/main/LatinNowDB%20tables/latnow_place.txt
+  whole: false
+  trim: the header and the 20 place rows the fixture objects name, each byte-identical (see README)
+- path: LatinNowDB tables/latnow_inscrobj_rel_identifier.txt
+  url: https://raw.githubusercontent.com/LatinNow/LatinNowProjectData/main/LatinNowDB%20tables/latnow_inscrobj_rel_identifier.txt
+  whole: false
+  trim: the header and the 52 identifier rows of the 20 fixture objects, each byte-identical (see README)

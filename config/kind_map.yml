@@ -833,6 +833,99 @@ sources:
       "inscriptiones christianae": "a cult context, not a genre — the record's genre label rides
         beside it when EDCS gives one (55,895)"
       "reges": "kings named — a person category inside EDCS's genus list, not a genre (199)"
+  latinnow:           # 37,106 docs (census 2026-12-13), 32,273 with a label; LatinNow's
+    #                   text_type vocabulary (EAGLE-derived, RIB extensions), "|"-joined per
+    #                   record. Upstream's 79-character column truncates a few joined
+    #                   values — those tails ride verbatim below (the "dept instrument"
+    #                   precedent). "(not assigned)" mints nothing at parse time.
+    facet: genre
+    map:
+      "Funerary: epitaph": funerary/epitaph      # 5,891
+      "Funerary": funerary                       # 1,722
+      "Production mark": mark/maker              # 5,764 — stamps on tile, brick, samian
+      "Maker's mark": mark/maker                 # 2,610
+      "Artist's signature": mark/maker           # 13
+      "Owner's Mark": mark/ownership             # 2,714
+      "Owner's Mar": mark/ownership              # 3 — truncated tail
+      "Ow": mark/ownership                       # 2 — truncated tail
+      "Owner's or Maker's Mark": mark            # 1,987 — upstream undecided between the two
+      "Mark of Origin": mark                     # 59
+      "Quarry Inscription": mark                 # 47 — quarry gangs' marks and dates
+      "Stamp": mark/stamp                        # 220
+      "Signacula": mark/stamp                    # 45 — the edcs "signacula" fold
+      "Signacula medicorum": mark/stamp          # 5 — oculists' stamps
+      "Label": mark/label                        # 1,226
+      "Measure: Numeral": mark/label             # 295 — measure notations label the object
+      "Measure: Weight": mark/label              # 194
+      "Measure: Capacity": mark/label            # 127
+      "Measure: Quantity": mark/label            # 63
+      "Measure: Currency": mark/label            # 6
+      "Measure: Age": mark/label                 # 2
+      "Measure": mark/label                      # 2
+      "Measure: Tally Mark": administrative/account # 164 — a count kept, not a label
+      "Seat inscription": mark/ownership         # 8 — the edh seat fold
+      "Religion: Dedication": dedicatory         # 2,212
+      "Religion: Dedicat": dedicatory            # 3 — truncated tail
+      "Religion: Dedica": dedicatory             # 1 — truncated tail
+      "Religion: Ded": dedicatory                # 1 — truncated tail
+      "Dedication": dedicatory                   # 857
+      "Dedication: imperial": dedicatory         # 287
+      "Religion: Votive": dedicatory/votive      # 2,063
+      "Religion: Voti": dedicatory/votive        # 1 — truncated tail
+      "Religion: Vo": dedicatory/votive          # 1 — truncated tail
+      "Religion: Magic": magic                   # 11
+      "Religion: Magic: Defixio": magic/curse    # 207 — the edh "defixio" fold
+      "Religion: Magic: Charm": magic/amulet     # 8
+      "Religion: Magic: Other": magic            # 2
+      "Building": building                       # 1,142
+      "Place marker: milestone": boundary/milestone # 685
+      "Place marker: mil": boundary/milestone    # 1 — truncated tail
+      "Place marker: boundary marker": boundary/terminus # 56
+      "Place marker: boundary marke": boundary/terminus # 1 — truncated tail
+      "termini": boundary/terminus               # 1
+      "Place marker": boundary                   # 1
+      "Pl": boundary                             # 2 — truncated "Place marker…" tail
+      "Itinerary": boundary                      # 7 — stations and distances
+      "Honorific": honorific                     # 582
+      "Honorific (imperial)": honorific          # 78
+      "Honorific: acclamation": honorific        # 43 — the edh "acclamation" fold
+      "Honorific: other": honorific              # 2
+      "Document: Military": administrative       # 307 — strength reports, requests, rosters
+      "Document: Military: Diploma": legal       # 22 — the edh "military diploma" fold
+      "Document: Public": legal                  # 86 — laws, decrees, public acts
+      "Leges": legal/law                         # 33
+      "Tesserae hospitales": legal/treaty        # 20 — the Celtiberian hospitality pacts
+      "Tabula patronatus": legal/treaty          # 9 — patronage pacts
+      "List: Names": administrative/list         # 40
+      "List: Production": administrative/list    # 12
+      "List": administrative/list                # 8
+      "Writing Practice: Alphabet": school       # 42
+      "Writing Practice": school                 # 15
+      "Verse": literary/poetry                   # 156
+      "Calendar": ritual/festival                # 2 — the aio "Sacrificial Calendar" fold
+      "(unknown)": unknown                       # 2,017 — upstream's own cannot-determine
+    deliberate:
+      "Document: Private": "the private-document bucket mixes letters, contracts and accounts on
+        writing tablets — no one class holds it (551)"
+      "Document": "documentary, unspecified (84)"
+      "Religion": "a cult context, not a genre — the record's other labels carry its kind (1,289)"
+      "Relig": "a truncated 'Religion' (1)"
+      "Religion: Other": "a cult context, not a genre (6)"
+      "Inscriptiones Christianae": "a cult context, not a genre — the edcs precedent (166)"
+      "Inscriptiones Christiana": "a truncated 'Inscriptiones Christianae' (4)"
+      "Inscriptiones Christi": "a truncated 'Inscriptiones Christianae' (1)"
+      "Inscriptiones C": "a truncated 'Inscriptiones Christianae' (1)"
+      "Anepigraphic": "no text claimed on the object — not a genre (544)"
+      "Exhortation, slogan or aphorism": "a content claim (a motto or slogan), no ruled class (313)"
+      "Speaking object": "a form claim (the object speaks in the first person), beside its genre (58)"
+      "Speaking obj": "a truncated 'Speaking object' (1)"
+      "Commemorative": "a setting claim beside the record's building/honorific labels (66)"
+      "Monumental": "a scale claim (imperial titulature on public monuments) beside its genre (54)"
+      "Date": "a date notation, not a genre (40)"
+      "Insult": "a content claim, no ruled class (11)"
+      "Ludic: Gaming": "a game board — an object use, no ruled class (7)"
+      "Ludic": "a game object, no ruled class (2)"
+      "Falsum": "a forgery flag, not a genre (5)"
   elephantine:        # 9,034 docs; pipes split upstream composites
     facet: genre
     map:

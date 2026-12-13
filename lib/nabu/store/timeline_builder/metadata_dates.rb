@@ -352,6 +352,10 @@ module Nabu
           "kyprianos" => :structured, # a text's own copy dates, a catalogue manuscript's date
           #                             earliest/latest (signed years, no class — the object's
           #                             date); place = the findspot + its Trismegistos place id
+          "latinnow" => :structured, # each inscribed object's date_range_start/end (signed
+          #                            years, 0/0 = no date; "cert" uncertain); place = the
+          #                            place name + the joined Pleiades/TM/GeoNames/Wikidata
+          #                            refs + the row's own WGS84 point
           "litopys" => :era_band_key,
           "llct1" => :structured, # P164: every charter's own year (714–869) — an
           #                         original's artifact year (no class), a copy's act year

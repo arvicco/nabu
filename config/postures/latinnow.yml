@@ -1,0 +1,20 @@
+sources:
+  latinnow:
+    # kind: machine-postured — the latinnow fold in kind_map.yml over the genre
+    # facet (LatinNow's text_type labels).
+    lect: {posture: pending, note: "each record's own language claim (class note): lat 36,292 and
+        grc 461 stage by the date-band inference like edcs; ett 25, xtg 63, cop 1 and the cel
+        family 4 resolve on registry nodes. Candidate: registry anchors for the Palaeohispanic
+        languages the release names — xib Iberian (137), xce Celtiberian (101), txr Tartessian
+        (7), xls Lusitanian (4) — and xaq Aquitanian (named beside Latin only); until they mint
+        those codes travel bare. und 11 (no claim, '(unknown)', 'Palaeo-Hispanic')"}
+    dating: {posture: partial, note: "6,457 of 37,106 docs: date_range_start/end (signed years;
+        0/0 is upstream's no-date), cert uncertain where upstream's certainty is negative —
+        :structured; the rest carry no date upstream"}
+    places: {posture: linked, note: "all 37,106 docs carry the place name (modern, as LatinNow
+        gives it); 37,098 the row's WGS84 point; 28,214 a Pleiades id and most a TM / GeoNames /
+        Wikidata ref from the joined place table; province and region ride facets"}
+    script: {posture: mixed, note: "Latin script for the Latin texts; Greek, Coptic and the
+        transliterated Palaeohispanic and Etruscan texts per record; the release's own script
+        field (Latin, Greek, Iberian (North-eastern), South-western, Etruscan …) rides the script
+        facet"}
