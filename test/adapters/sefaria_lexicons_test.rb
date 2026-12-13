@@ -12,7 +12,8 @@ class SefariaLexiconsTest < Minitest::Test
   DUMP = Nabu::SefariaLexiconFetch::DUMP_URL
   FIXTURES = Nabu::TestSupport.fixtures("sefaria-lexicons")
   STAMP = "Sat, 12 Dec 2026 01:40:45 GMT"
-  SHELVES = %w[bdb-full bdb-aramaic jastrow klein sefer-hashorashim levita-animadversions krupnik].freeze
+  SHELVES = %w[bdb-full bdb-aramaic jastrow klein sefer-hashorashim levita-animadversions krupnik
+               ben-yehuda-dictionary].freeze
 
   def fixture_raws
     File.open(File.join(FIXTURES, "lexicon_entry.bson"), "rb") { |io| Nabu::BsonReader.each_raw(io).to_a }
@@ -147,7 +148,7 @@ class SefariaLexiconsTest < Minitest::Test
         [slug, adapter.parse(adapter.discover(workdir).first).size]
       end
       assert_equal({ "bdb-full" => 5, "bdb-aramaic" => 3, "jastrow" => 5, "klein" => 4, "sefer-hashorashim" => 3,
-                     "levita-animadversions" => 3, "krupnik" => 6 },
+                     "levita-animadversions" => 3, "krupnik" => 6, "ben-yehuda-dictionary" => 4 },
                    counts)
       assert_requested(:get, DUMP, times: 1)
     end

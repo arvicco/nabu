@@ -1,0 +1,15 @@
+sources:
+  ben-yehuda-dictionary:
+    # lect: identity heb — the dictionary's scope is the Hebrew language of
+    # every period (its title: "of ancient and modern Hebrew"), the bare
+    # anchor's claim; Sefaria's lexicon tag is the same bare "heb". The
+    # dictionary marks no period per entry in a field the asset carries.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Ben-Yehuda's is a historical dictionary of Hebrew written in
+        Hebrew"}
+    dating: {posture: undatable, note: "a dictionary shelf — no entry carries a date field; the
+        quotations' sources are named in plain-text abbreviations inside the bodies, not dated;
+        the print's years (1908–1959) are edition-class"}
+    places: {posture: unplaced, note: "the asset carries no place field; names ride entry bodies"}
+    script: {posture: implied, note: "Hebrew square script, pointed headwords and quotations,
+        Hebrew prose with the occasional European equivalent — the script the language implies"}
