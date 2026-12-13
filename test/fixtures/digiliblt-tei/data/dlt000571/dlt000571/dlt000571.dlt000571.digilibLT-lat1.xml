@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml-model href="../TEI-P5/tei_all.rng" type="application/xml"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Itinerarium Antonini Placentini recensio prior</title>
+            <respStmt>
+               <resp>Correzione linguistica</resp>
+               <name>Bianca Arici</name>
+            </respStmt>
+            <respStmt>
+               <resp>Codifica XML</resp>
+               <name>Bianca Arici</name>
+            </respStmt>
+            <author xml:id="AUT000000">
+               <persName type="usualname">Anonymus</persName>
+               <persName type="fullname">Anonymus</persName>
+               <date from="-0001" to="-0002"/>
+               <note type="bio" xml:lang="it">Autore anonimo</note>
+               <note type="bio" xml:lang="en">Anonymous author</note>
+            </author>
+         </titleStmt>
+         <publicationStmt>
+            <publisher>digilibLT</publisher>
+            <pubPlace>Vercelli</pubPlace>
+            <date>2024</date>
+            <availability status="free">
+               <p>Available under licence from the publishers.</p>
+               <licence target="http://creativecommons.org/licenses/by-nc-sa/3.0/it/"/>
+            </availability>
+            <idno>DLT000571</idno>
+         </publicationStmt>
+         <notesStmt>
+            <note type="opera" xml:lang="it">
+               <p>Edizione di riferimento:</p>
+               <p>Milani C., Itinerarium Antonini Placentini: un viaggio in Terra Santa del 560-570 d.C,, Milano 1977.</p>
+               <p>La tradizione dell’ <hi rend="italic">Itinerarium Antonini Placentini </hi>ci tramanda due versioni dell’opera: una più breve <hi rend="italic">recensio prior</hi> e una seconda e più complessa <hi rend="italic">recensio altera, </hi>di cui esiste anche una<hi rend="italic"> recensio breuiata</hi>. Sebbene per lungo tempo si sia pensato il contrario, alla fine dell’Ottocento, in seguito agli studi di Gildemeister e Geyer, si è giunti alla conclusione che il testo genuino sia tramandato dalla <hi rend="italic">recensio prior</hi>. La <hi rend="italic">recensio altera </hi>è invece un rifacimento di età carolingia - nato nel <hi rend="italic">coté </hi>di quel processo di riforma avviato da Pipino il Breve e continuato dal figlio Carlo Magno, che vede in Alcuino la sua figura più importante. Si nota infatti, nella <hi rend="italic">recensio altera</hi>, una tendenza alla normalizzazione linguistica della lingua latina.</p>
+               <p>La <hi rend="italic">recensio prior </hi>è tramandata dai codici <hi rend="italic">Sangallensis </hi>113 (G) e <hi rend="italic">Rhenaugiensis </hi>(ora <hi rend="italic">Turicensis</hi>) 73 (R), la <hi rend="italic">recensio altera </hi>è invece tramandata da diciannove codici, di cui tre sono perduti. G è il più antico tra i codici e risale a VIII<hi rend="sub">ex. </hi>o a IX<hi rend="sub">in.</hi> e non risente della riforma di Carlo Magno (789, capitolare <hi rend="italic">De scholis</hi>), mentre tutti gli altri testimoni le sono posteriori.</p>
+               <p>L'opera, di autore ignoto, è il resoconto di un viaggio devozionale in Terra Santa. Questo viaggio deve essere avvenuto nella seconda metà del sesto secolo, o al massimo nella prima metà del settimo. Il <hi rend="italic">terminus ante quem </hi>è il 637, data in cui Gerusalemme passò sotto il dominio arabo, all'interno della più grande azione della conquista musulmana della Siria. La menzione di un terremoto a Berito fa propendere in particolare per il 560 circa.</p>
+               <p>Sebbene l’autore dichiari di voler iniziare il suo racconto dal momento della sua partenza dalla città natale, Piacenza, nei fatti esso comincia con la partenza da Costantinopoli verso il Medio Oriente. Vengono passate in rassegna tutte le maggiori città della tradizione biblica, come Cana, Nazareth o Betlemme, ma non mancano riferimenti anche a luoghi specifici, ad esempio il sepolcro di Rachele o il Getsemani. La narrazione si interrompe sulle rive dell’Eufrate, nella <hi rend="italic">recensio altera</hi> si trova anche un paragrafo conclusivo, ma esso è stato sicuramente aggiunto in seguito. Questa situazione si spiega considerando il fatto che chi ha dato origine alle due sillogi della <hi rend="italic">recensio prior</hi> mirava solamente a riunire le descrizioni dei paesi biblici, mentre l’autore della <hi rend="italic">recensio altera</hi> ha poi cercato di dare una <hi rend="italic">facies </hi>più organica al testo.</p>
+               <p>Il latino del testo è ormai molto involuto, tanto da presentare una gran numero di variazioni tarde, come ad esempio un vasto uso del participio presente, che a volte sembra persino sostituire i tempi finiti.</p>
+               <p>Per quanto riguarda la fortuna dell'opera, essa è stata alla base di alcuni passi dell'<hi rend="italic">Historia Francorum </hi>di Gregorio di Tours e del <hi rend="italic">Liber in gloria martyrum</hi>. Si tratta però solo di affinità contenutistiche, come se ne possono riscontrare anche nel <hi rend="italic">De locis sanctis</hi> di Beda o nell'omonima opera di Adamnano di Iona. In questi ultimi casi, tuttavia, i motivi appaiono contaminati anche con altre tradizioni. Rimanendo nel genere dell'<hi rend="italic"> itinerarium</hi>, l' <hi rend="italic">Hodoeporicon</hi> di Willibaldo di Heydenheim (VIII<hi rend="sub">in.</hi>) presenta diverse analogie con l'opera, ma sembra trattarsi solo di ricordi a livello letterario. In linea di massima, in queste descrizioni dei luoghi santi, sembra prevalere il motivo devozionale, evidente nel <hi rend="italic">Liber de locis sanctis </hi>di Pietro Diacono (XII). [Bianca Arici]</p>
+            </note>
+            <note type="opera" xml:lang="en">
+               <p>Reference edition:</p>
+               <p>Milani C., Itinerarium Antonini Placentini: un viaggio in Terra Santa del 560-570 d.C,, Milano 1977.</p>
+               <p>The tradition of <hi rend="italic">Itinerarium Antonini Placentini</hi> (IAP) is divided into two versions of the text: the simpler <hi rend="italic">recensio prior</hi> and the more complex <hi rend="italic">recensio altera</hi> for which there is also a <hi rend="italic">recensio breviata</hi>. In the late nineteenth century, Gildemeister and Geyer demonstrated that the original text is transmitted by the <hi rend="italic">recensio prior</hi> overturning the earlier hypothesis that <hi rend="italic">recensio altera</hi>'s text was the original. The <hi rend="italic">recensio altera</hi> is, in fact, a Carolingian remake, evident in its overall tendency towards normalizing the Latin language throughout the text.</p>
+               <p>The <hi rend="italic">recensio prior</hi> is transmitted by manuscripts <hi rend="italic">Sangallensis</hi> 113 (G) and <hi rend="italic">Rhenaugiensis </hi>(now <hi rend="italic">Turicensis</hi>) 73 (R), while the <hi rend="italic">recensio altera</hi> is transmitted by nineteen manuscripts, three of which have been lost. The oldest manuscript is G which dates back to the end of the eighth century, or at the beginning of the ninth; this is also the only manuscript of this work redacted before Charlemagne's reform (789, Capitulare De scholis).</p>
+               <p>The narrative follows an anonymous author on his pilgrimage to the Holy Land, presumed to have taken place during the second half of the sixth century A.D. or the first half of the seventh. The <hi rend="italic">terminus ante quem</hi> is 637 when Jerusalem was taken by the Arabs during the Muslim conquest of the Levant. The mention of an earthquake in Berito narrows the date down to circa 560.</p>
+               <p>Despite the author stating his intention to begin the account of his travels from his hometown, Piacenza, the narrative actually starts from Constantinople through the Middle East. Cities such as Caanan, Nazareth, and Bethlehem are mentioned, along with significant landmarks for biblical tradition, such as the tomb of Rachel and the Garden of Gethsemane. The text concludes with a mention of the Euphrates River; in the "recensio altera," there is an actual concluding paragraph, quite surely a later addition. This peculiarity can be explained by considering that the author of the <hi rend="italic">recensio prior</hi> aimed to provide an account of the biblical-related stops of the pilgrim, while the author of the <hi rend="italic">recensio altera</hi> sought to give a better-crafted facade to the entire text.</p>
+               <p>Regarding language, the Latin used is far from clear, being rather convoluted and full of variations. Notably, the present participle is widely used, sometimes even substituting finished verbs.</p>
+               <p>Lastly, concerning IAP's <hi rend="italic">Nachleben</hi>, this text is thematically close to some passages of Gregory of Tours' <hi rend="italic">Historia Francorum</hi> and <hi rend="italic">Liber in gloria martyrum</hi>, as well as Bede's <hi rend="italic">De locis sanctis</hi> and Adamnán of Iona's homonymous work. As for the itinerarium genre itself, Willibald's <hi rend="italic">Hodoeporicon</hi> shows some analogies with IAP, but they appear to be mere literary recalls. Generally speaking, these descriptions of <hi rend="italic">loca sancta</hi> are anchored to the devotional aspect, as seen in Peter the Deacon's <hi rend="italic">Liber de locis sanctis</hi>. [Bianca Arici]</p>
+            </note>
+         </notesStmt>
+         <sourceDesc>
+            <bibl type="edition">C. Milani, Itinerarium Antonini Placentini: un viaggio in Terra Santa del 560-570 d.C., Milano 1977.</bibl>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+      <refsDecl n="default" default="true">
+      <citeStructure match="/TEI/text/body/div" use="@n" unit="unknown"/>
+      </refsDecl>
+         <projectDesc>
+            <p>digilibLT. Biblioteca digitale di testi latini tardoantichi.</p>
+            <p>Progetto diretto da Raffaella Tabacco (responsabile della ricerca) e Maurizio Lana</p>
+         </projectDesc>
+         <editorialDecl>
+            <p>
+               <hi rend="bold">Note di trascrizione e codifica del progetto digilibLT </hi>
+            </p>
+            <p>Abbiamo riportato solo il testo stabilito dall'edizione di riferimento non seguendone l'impaginazione. Sono stati invece esclusi dalla digitalizzazione apparati, introduzioni, note e commenti e ogni altro contenuto redatto da editori moderni.</p>
+            <p>I testi sono stati sottoposti a doppia rilettura integrale per garantire la massima correttezza di trascrizione</p>
+            <p>Abbiamo normalizzato le U maiuscole in V seguendo invece l'edizione di riferimento per la distinzione u/v minuscole.</p>
+            <p>Non è stato normalizzato l'uso delle virgolette e dei trattini.</p>
+            <p>Non è stata normalizzata la formattazione nell'intero <hi rend="italic">corpus</hi>: grassetto, corsivo, spaziatura espansa.</p>
+            <p>Sono stati normalizzati e marcati nel modo seguente i diacritici.<lb/> espunzioni: &lt;del&gt;testo&lt;/del&gt; si visualizza [testo] <lb/> integrazioni: &lt;supplied&gt;testo&lt;/supplied&gt; si visualizza &lt;testo&gt;<lb/>
+               <hi rend="italic">loci desperati</hi>:  &lt;unclear&gt;testo&lt;/unclear&gt; o &lt;unclear/&gt; testo si visualizzano †testo† e †testo<lb/> lacuna materiale: &lt;gap/&gt; si visualizza [...]<lb/> lacuna integrata dagli editori: &lt;supplied&gt;&lt;gap/&gt;&lt;/supplied&gt; si visualizza &lt;...&gt;</p>
+            <p>Sono stati marcati i termini in lingua greca &lt;foreign xml:lang="grc"&gt;αβγ&lt;/foreign&gt;</p>
+            <p>Ulteriori informazioni sulle norme di trascrizione e codifica su <ref target="http://digiliblt.lett.unipmn.it/upload/docs/note_di_trascrizione_e_di_codifica.pdf">Note di trascrizione e codifica di testi latini tardoantichi [http://digiliblt.lett.unipmn.it/upload/docs/note_di_trascrizione_e_di_codifica.pdf]</ref>
+            </p>
+         </editorialDecl>
+         <classDecl>
+            <taxonomy>
+               <category xml:id="CAT000018">
+                  <catDesc xml:lang="it">Geografia</catDesc>
+                  <catDesc xml:lang="en">Geography</catDesc>
+               </category>
+               <category xml:id="CAT000033">
+                  <catDesc xml:lang="it">Religione</catDesc>
+                  <catDesc xml:lang="en">Religion</catDesc>
+               </category>
+            </taxonomy>
+         </classDecl>
+      </encodingDesc>
+      <profileDesc>
+         <langUsage>
+            <language ident="la">Latino</language>
+         </langUsage>
+         <creation>
+            <date from="0599" to="0599">560-570</date>
+            <rs type="city"/>
+         </creation>
+      </profileDesc>
+   </teiHeader>
+   <text>
+      <body xml:lang="lat" n="urn:cts:latinLit:dlt000571.dlt000571.digilibLT-lat1">
+         <div type="cap" n="1S">
+            <p>
+               <milestone unit="par" n="1"/>Precedente beato Antonino martyre, ex eo quod a civitate Placentina egressus sum, in quibus sum locis peregrinatus, idest sancta loca. <milestone unit="par" n="2"/> Exeuntibus nobis de Constantinoboli, venimus in insula Cypri in civitate Constancia, in qua requiescit sanctus Epyfanius. Civitas pulchra, diliciosa, ornata palmis dactalorum. <milestone unit="par" n="3"/> Venimus in partes Tyriae in insola Antharidus et inde venimus in Tribulis Syriae, in qua sanctus Leontius requiescit; quae civitas tempore Iustiniani imperatoris subversa est a terremotu cum aliis civitatibus. <milestone unit="par" n="4"/> Venimus exinde Biblo, quae et ipsa subversa est cum hominibus, item in Triarim civitatem, quae et ipsa subversa est similiter. <milestone unit="par" n="5"/> Deinde venimus in civitate splendidissima Berito, in qua nuber studius est litterarum. <milestone unit="par" n="6"/> Que civitas subversa; dicente nobis episcopum civitatis quia cognite persone, quae sciebantur nominatim, excepto peregrini XXX ad breue missi hic perierunt. Ipsa civitas iacit sub montana Libani.</p>
+         </div>
+         <div type="cap" n="1R">
+            <p>Incipit libellus de locis sanctis extramuranis cum intravit Georgius Hierusalem <milestone unit="par" n="1"/> Praecedente beato Antonino martyre, ex eo quo a civitate Placentina egressus sum, in quibus locis sum peregrinatus, idest ad sancta loca. <milestone unit="par" n="2"/> Exeuntibus nobis de Constantinopolim, venimus in insulam Ciprum in civitatem Constantiam, in qua requiescit sanctus Epifanius. Civitas pulchra, deliciosa, ornata palmis dactalorum. <milestone unit="par" n="3"/> Venimus in partes Syriae in insulam Antharidus et inde venimus in Tripolis Syriae, in qua sanctus Leontius requiescit; quae civitas tempore Iustiniani imperatoris subversa est a terraemotu cum aliis civitatibus. <milestone unit="par" n="4"/> Venimus exinde Biblo, quae et ipsa subversa est cum hominibus, item in Triarim civitatem, quae et ipsa subversa similiter. <milestone unit="par" n="5"/> Deinde venimus in civitatem splendidissimam Berito, in qua nuper studium est litterarum. <milestone unit="par" n="6"/> Quae civitas subversa; dicente nobis episcopo civitatis quia cognite persone, quae sciebant nominatim, excepto peregrinis XXX ad breve missi hic perierunt. Ipsa civitas iacet sub montanis Libani.</p>
+         </div>
+         <div type="cap" n="2S">
+            <p>
+               <milestone unit="par" n="1"/> A Berito te ruit et ipsa aderit Libanum; homines in ea pessimi. Illic currit fluvius Asclippius et de fonte unde exsurgit stat. <milestone unit="par" n="2"/> De Sidona venimus Sarapta, quae civitas modica christiana nimis, in qua est cenaculus ille, qui factus fuerat Heliae, et ipse lectus ibi est, ubi recubuit, et alveus marmorius, ubi illa vidua infermentavit. In quo loco multa offeruntur, multe virtutes illic fient. <milestone unit="par" n="3"/> Exeuntibus de Sarapta venimus in civitatem Tyro, inter Sidona et Tyro et Sarapta continuo milia septem. <milestone unit="par" n="4"/> Tyro homines potentes, vita pessima, tanta luxuriae quae dici non potest; genici puplica olosirico vel diversis generis telarum. <milestone unit="par" n="5"/> Et inde venimus Ptolomaida, civitatem honesta, monasteria bona.</p>
+         </div>
+         <div type="cap" n="2R">
+            <p>
+               <milestone unit="par" n="1"/> A Berito venimus Sidona, quae ex parte ruit et ipsa adherit Libano; homines in ea pessimi. Illic currit fluvius Asclipius et de fonte ubi exsurgit stat. <milestone unit="par" n="2"/> De Sidonia venimus Sarphtha, quae civitas modica cristiana nimis, in qua est caena cuius illa quae facta fuerat Heliae, et ipse lectus ibi est, ubi recubuit, et alveus marmoreus, ubi illa vidua infirmentavit. In quo loco multa offeruntur, virtutes multe illic fient. <milestone unit="par" n="3"/> Exeuntes de Saraptha venimus in civitatem Tiro, inter Sidonam et Tirum et Saraphtam continuo milia VII. <milestone unit="par" n="4"/>Tiros civitas, homines potentes, uita pessima, tante luxoriae quae dici non potest; genitia publica, holosyricum. <milestone unit="par" n="5"/> lomaida, civitates honestem, monasteria bona.</p>
+         </div>
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+      </body>
+   </text>
+</TEI>

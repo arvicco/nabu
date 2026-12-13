@@ -1,0 +1,16 @@
+sources:
+  digiliblt-tei:
+    # kind is machine-postured by the kind_map rule (genre): digilibLT's classDecl
+    # categories fold onto lexical/glossary (the Hermeneumata), lexical/grammar,
+    # scholarly (geography, surveying, veterinary medicine); 7 of 19 texts carry no
+    # category and make no claim. lect is machine-postured by the lect_overrides row
+    # (lat → lat:late, tier approximation — the digiliblt shape).
+    dating: {posture: dated, note: "class composition, upstream's own claims: the header's
+        profileDesc creation date — a stated year range in its label ('560-570', '555-556 d.C.')
+        is the envelope, else digilibLT's century-coded @from/@to ('0399' = saec. IV → 301–400);
+        Pacatus' panegyric, with no creation date, takes the year its title names ('Romae a. 389
+        p. Chr.'). 14 of 19 date; Dositheus' Ars, the Leiden Hermeneumata, Gargilius' two works
+        and Cassius Felix carry no date anywhere in the asset"}
+    places: {posture: unplaced, note: "every selected header's creation place is an empty
+        rs type='city'; the sourceDesc names only the printed edition"}
+    script: {posture: implied}

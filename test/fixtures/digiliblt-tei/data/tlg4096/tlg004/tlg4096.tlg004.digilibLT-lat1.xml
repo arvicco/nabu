@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml-model href="../TEI-P5/tei_all.rng" type="application/xml"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Hermeneumata Bruxellensia</title>
+            <respStmt>
+               <resp>Correzione linguistica</resp>
+               <name>Dario Gabutti</name>
+            </respStmt>
+            <respStmt>
+               <resp>Codifica XML</resp>
+               <name>Nadia Rosso</name>
+            </respStmt>
+            <respStmt xml:id="RES000007">
+               <resp xml:lang="it">ideazione e direzione del progetto (ambito linguistico-letterario); preparazione testi e codifica XML; realizzazione schede autori e opere</resp>
+               <resp xml:lang="en">project conception and management (language and literature); text editing; XML encoding; author of introductions to individual authors and works</resp>
+               <persName>
+                  <name>Raffaella Tabacco</name>
+                  <roleName xml:lang="en">Full Professor</roleName>
+                  <roleName xml:lang="it">Professore ordinario</roleName>
+                  <orgName type="email">raffaella.tabacco@uniupo.it</orgName>
+                  <orgName type="inst">Dip. Studi Umanistici - Univ. Piemonte Orientale A.Avogadro</orgName>
+                  <orgName type="web"> </orgName>
+               </persName>
+            </respStmt>
+            <author xml:id="AUT000068">
+               <persName type="usualname">Dositheus (Ps.)</persName>
+               <persName type="fullname"/>
+               <date from="0399" to="0399"/>
+               <note type="bio" xml:lang="it">
+                  <p>Al grammatico Dositeo venne erroneamente attribuita, nel XVI secolo, una compilazione bilingue, greco-latina, composta da testi di natura assai eterogenea, raccolti ai fini dell’istruzione scolastica dei giovani Romani. L’attribuzione è dovuta alla presenza di questa compilazione in almeno due manoscritti che trasmettono l’autentica <hi rend="italic">Ars grammatica</hi> dositeana (Sankt Gallen, Stiftsbibl., 902, e London, British Libr., Harley 5642): essa è collocata di seguito alla stessa e senza alcuna particolare indicazione di autore o titolo che possa distinguerla. La natura bilingue dell’<hi rend="italic">Ars</hi> di Dositeo e di questi testi, chiamati <hi rend="italic">Hermeneumata</hi>, contribuì ulteriormente a trarre in inganno gli studiosi, finché Anatole Boucherie, nel 1868, ne mise in discussione l’attribuzione fino ad allora accolta. Dopo di lui Heinrich Keil, nel 1880, ribadì che, per motivi cronologici, Dositeo non poteva essere l’autore di entrambe le opere, l’<hi rend="italic">Ars</hi> e gli <hi rend="italic">Hermeneumata</hi>.</p>
+                  <p>Questi ultimi, secondo i più recenti studi, risalirebbero alla prima metà del IV secolo, se non alla fine del III. I testi bilingui, per lo più greco-latini, ma, in un paio di recensioni, latino-greci, furono utilizzati come sussidiario nell’insegnamento scolastico per allievi di lingua greca che volevano apprendere il latino, o viceversa. Gli <hi rend="italic">Hermeneumata</hi>, che ci sono giunti in numerose recensioni, a testimonianza della loro diffusione nell’antichità e nel medioevo – i manoscritti pervenutici sono datati dal IX al XVI secolo -, sembra siano stati originariamente articolati in quattro parti ben distinte, sempre bilingui.</p>
+                  <p>I: un dizionario alfabetico, di estensione variabile, comprendente, a seconda delle recensioni, da circa 200 a oltre 3000 lemmi;</p>
+                  <p>II: una serie di glossari distinti per ambito semantico, ad esempio <hi rend="italic">De diis</hi>, <hi rend="italic">De caelo</hi>, <hi rend="italic">De piscibus</hi>, <hi rend="italic">De avibus</hi>, eccetera, detti <hi rend="italic">capitula</hi>;</p>
+                  <p>III: una serie di scene di vita quotidiana, ad esempio ‘al mattino’, ‘a scuola’, ‘a pranzo’, ‘alle terme’, eccetera, detti <hi rend="italic">colloquia</hi>;</p>
+                  <p>IV: una antologia che riunisce numerosi e vari testi – sentenze di Adriano, una raccolta di 18 favole esopiche, un trattato <hi rend="italic">De manumissionibus</hi> (forse tratto da Gaio), genealogie di Igino, un’epitome dell’Iliade, <hi rend="italic">interrogationes</hi> e <hi rend="italic">responsa</hi> di Niciario e di Carfilide, responsi dei sapienti, precetti delfici.</p>
+                  <p>Le recensioni conosciute sono almeno 9, e comprendono anche sottorecensioni. Il loro contenuto può coincidere in alcune sezioni, ma per lo più differisce molto sensibilmente. Esse, nel loro stato attuale, contengono solo parzialmente le quattro parti originarie. [P. Gatti]</p>
+               </note>
+               <note type="bio" xml:lang="en">
+                  <p>In the 16<hi rend="sup">th</hi> c., the <hi rend="italic">grammaticus </hi>Dositheus was erroneously identified as the author of a bilingual (Greco-Latin) compilation of diverse texts - commonly called the <hi rend="italic">Hermeneumata</hi> - that was intended for use by Roman schoolboys. The attribution was made because two manuscripts preserving the compilation place it immediately after Dositheus’ authentic <hi rend="italic">Ars grammatica </hi>without any indication of a new author or title (Sankt Gallen, Stiftsbibliothek 902 and London, British Library, Harley 5642).  Scholars were initially deceived because the Dosithean text and the compilation are both bilingual; in 1868, however, Anatole Boucherie raised questions about the attribution, and Heinrich Keil then proved on chronological grounds in 1860 that Dositheus could not have been the author of both the <hi rend="italic">Ars grammatica </hi>and the <hi rend="italic">Hermeneumata.</hi>
+                  </p>
+                  <p>More recent studies have argued that the <hi rend="italic">Hermeneumata</hi> should be dated to the first half of the 4<hi rend="sup">th</hi> c., if not to the end of the 3<hi rend="sup">rd</hi> c.  The bilingual texts are mostly Greek-to-Latin, but in a pair of recensions are Latin-to-Greek.  Teachers used them as a scholastic aid for Greek-speaking students who wanted to understand Latin or vice versa.  The <hi rend="italic">Hermeneumata</hi> comes down to us in numerous recensions, with manuscripts dating from the 9<hi rend="sup">th</hi> to 16<hi rend="sup">th</hi> c—facts indicating that the compilation had a wide diffusion in antiquity and the middle ages.  It appears from the start to have been divided into four clearly-defined sections, always in two languages:</p>
+                  <p>1: An alphabetical dictionary, the length of which varies from c. 200 to c. 3000 <hi rend="italic">lemmata</hi> depending on the recension.</p>
+                  <p>2: A series of glosses divided into <hi rend="italic">capitula </hi>organized by semantic field, e.g. <hi rend="italic">De diis, De caelo, De piscibus, De avibus</hi>, etc.</p>
+                  <p>3: A collection of so-called <hi rend="italic">colloquia</hi> presenting vignettes of daily life, e.g. “in the morning,” “at school,” “at lunch,” “at the baths,” etc.</p>
+                  <p>4: An anthology encompassing diverse texts: <hi rend="italic">sententiae</hi> of Hadrian, a collection of 18 Aesopic fables, a treatise <hi rend="italic">De manumissionibus</hi> (perhaps written by Gaius), genealogies of Hyginus, an epitome of the <hi rend="italic">Iliad</hi>, the <hi rend="italic">interrogationes </hi>and <hi rend="italic">responsa</hi> of Nicarius and Carphylis, <hi rend="italic">response</hi> of wise men and Delphic precepts.</p>
+                  <p>We know of at least nine recensions, as well as numerous sub-recensions.  Although the content of these occasionally overlaps, there is for the most part a great variability between them.  Only portions of the original four sections are contained in the recensions that have come down to us. [P. Gatti; tr. C. L. Caterine]</p>
+               </note>
+               <ref type="geomap" source="#"/>
+               <ref type="resp" source="#RES000007"/>
+            </author>
+         </titleStmt>
+         <publicationStmt>
+            <publisher>digilibLT</publisher>
+            <pubPlace>Vercelli</pubPlace>
+            <date>2017</date>
+            <availability status="free">
+               <p>Available under licence from the publishers.</p>
+               <licence target="http://creativecommons.org/licenses/by-nc-sa/3.0/it/"/>
+            </availability>
+            <idno>DLT000589</idno>
+         </publicationStmt>
+         <notesStmt>
+            <note type="opera" xml:lang="it">
+               <p>Edizione di riferimento:</p>
+               <p>Hermeneumata pseudodositheana, ed. G. Goetz, Lipsiae 1892, pp. 393-421 (= Corpus glossariorum Latinorum, III) [Fragmentum Bruxellense; Glossarium Leidense].</p>
+               <p>Di questa recensione, giuntaci frammentaria, rimangono soltanto una serie di glosse disposte alfabeticamente e una serie di <hi rend="italic">capitula</hi> (rispettivamente 1765 e 16, secondo l’edizione di Goetz, quella più completa). La tradizione manoscritta è costituita da almeno 5 testimoni (un sesto, un tempo conservato a Bruxelles, è andato perduto): Angers, Bibliothèque Municipale, 477 (461), del IX secolo, da cui, nel 1898, trasse la sua edizione Henri Omont, con parte del glossario (635 glosse) e i 16 <hi rend="italic">capitula</hi>, seguiti da alcuni esempi di declinazione e da poche altre annotazioni di tipo lessicografico; Bruxelles, Bibliothèque Royale “Albert Ier”, 1828-30, del X secolo, da cui, nel 1892, Georg Goetz pubblicò i <hi rend="italic">capitula</hi> con il titolo di <hi rend="italic">Fragmentum Bruxellense</hi>; Cambridge, University Library, Add. 3166, del X-XI secolo; Heidelberg, Universitätsbibliothek, Salem IX 39, del XII secolo; Leiden, Bibliotheek der Rijksuniversiteit, Voss. lat. F. 26, del IX secolo, da cui Goetz, sempre nel 1892, pubblicò la parte glossografica con il titolo di <hi rend="italic">Glossarium Leidense</hi>. [P. Gatti]</p>
+            </note>
+            <note type="opera" xml:lang="en">
+               <p>Reference edition:</p>
+               <p>Hermeneumata pseudodositheana, ed. G. Goetz, Lipsiae 1892, pp. 393-421 (= Corpus glossariorum Latinorum, III) [Fragmentum Bruxellense; Glossarium Leidense].</p>
+               <p>The <hi rend="italic">Hermeneumata Bruxellensia </hi>comes down to us in fragments; all that survives is series of glosses organized alphabetically and a group of <hi rend="italic">capitula</hi> that are numbered 1765 and 16, respectively, in Goetz’s edition (the most complete to date).  The manuscript tradition consists of at least five <hi rend="italic">testimonia</hi>; a sixth, which was once preserved at Brussels, has been lost:</p>
+               <p>1) Angers, Bibliothèque Municipale, 477 (461), from the 9<hi rend="sup">th</hi> c.; this formed the basis of Henri Omont’s 1898 edition, which printed 635 entries from the glossary and 16 <hi rend="italic">capitula</hi>, followed by some examples of declension and a few other lexicographical annotations.</p>
+               <p>2) Brussels, Bibliothèque Royale Albert Ier 1828-30, from the 10<hi rend="sup">th</hi> c.; this formed the basis of Georg Goetz’s 1892 edition of the <hi rend="italic">capitula</hi>, which he printed under the title <hi rend="italic">Fragmentum Bruxellense</hi>.</p>
+               <p>3) Cambridge, University Library, Add. 3166, from the 10<hi rend="sup">th</hi>-11<hi rend="sup">th</hi> c.</p>
+               <p>4) Heidelberg, Universitätsbibliothek, Salem IX 39, from the 12<hi rend="sup">th</hi> c.</p>
+               <p>5) Leiden, Bibliotheek der Rijksuniversiteit, Voss. lat. F. 26, from the 9<hi rend="sup">th</hi> c.; this formed the basis of Goetz’s 1892 edition of the glossary, which he printed under the title <hi rend="italic">Glossarium Leidense.</hi>
+               </p>
+               <p>                                                                                                             [P. Gatti; tr. C. L. Caterine].</p>
+            </note>
+         </notesStmt>
+         <sourceDesc>
+            <bibl type="edition">Hermeneumata pseudodositheana, ed. G. Goetz, Lipsiae 1892, pp. 393-421 (= Corpus glossariorum Latinorum, III) [Fragmentum Bruxellense; Glossarium Leidense].</bibl>
+            <biblStruct type="article" xml:id="BIB001922">
+               <monogr>
+                  <author>
+                     <persName>Debut J.</persName>
+                  </author>
+                  <title level="a">Les Hermeneumata pseudodositheana: une méthode d'apprentissage des langues pour grandes débutants</title>
+                  <imprint>
+                     <date>1984</date>
+                  </imprint>
+                  <biblScope unit="page">61–85</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">Koinonia</title>
+                  <biblScope unit="volume">8</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="edition" xml:id="BIB001925">
+               <monogr>
+                  <author>
+                     <persName>Flammini G.</persName>
+                  </author>
+                  <title level="m">Hermeneumata pseudodositheana Leidensia</title>
+                  <imprint>
+                     <publisher>Teubner</publisher>
+                     <pubPlace>Monachii et Lipsiae</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB001926">
+               <monogr>
+                  <author>
+                     <persName>Gatti P.</persName>
+                  </author>
+                  <title level="a">Nomi di pesci negli Hermeneumata Celtis</title>
+                  <imprint>
+                     <date>2006</date>
+                  </imprint>
+                  <biblScope unit="page">105–121</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">ALMA</title>
+                  <biblScope unit="volume">64</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB002049">
+               <monogr>
+                  <author>
+                     <persName>Flammini G.</persName>
+                  </author>
+                  <title level="a">Prolegomeni alla recensio plenior degli "Hermeneumata pseudodositheana"</title>
+                  <imprint>
+                     <date>1990</date>
+                  </imprint>
+                  <biblScope unit="page">3–43</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">GIF</title>
+                  <biblScope unit="volume">42</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB002050">
+               <monogr>
+                  <author>
+                     <persName>Korhonen K.</persName>
+                  </author>
+                  <title level="a">On the Composition of the "Hermeneumata" Language Manuals</title>
+                  <imprint>
+                     <date>1996</date>
+                  </imprint>
+                  <biblScope unit="page">101–119</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">Arctos</title>
+                  <biblScope unit="volume">30</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="monograph" xml:id="BIB002064">
+               <monogr>
+                  <author>
+                     <persName>Pintaudi R. (a cura di)</persName>
+                  </author>
+                  <title level="m">Marsilio Ficino, Lessico greco-latino: Laur. Ashburn. 1439</title>
+                  <imprint>
+                     <publisher>CNR ILIESI (Lexica Humanistica vol. I)</publisher>
+                     <pubPlace>Roma</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">0–188</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="miscellany" xml:id="BIB002065">
+               <monogr>
+                  <author>
+                     <persName>Schäublin Ch.</persName>
+                  </author>
+                  <title level="m">Catalepton. Festschrift für Bernhard Wyss zum 80. Geburtstag</title>
+                  <imprint>
+                     <publisher>Seminar für Klassische Philologie der Universität Basel</publisher>
+                     <pubPlace>Basel</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">212</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB002066">
+               <monogr>
+                  <author>
+                     <persName>Sicherl M.</persName>
+                  </author>
+                  <title level="a">Pseudodositheana</title>
+                  <biblScope unit="page">183–202</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB002128">
+               <monogr>
+                  <author>
+                     <persName>Omont, H.</persName>
+                  </author>
+                  <title level="a">Glossarium Andegavense. Ms. 477 (461) de la bibliothèque d'Angers</title>
+                  <imprint>
+                     <date>1898</date>
+                  </imprint>
+                  <biblScope unit="page">665–688</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">BECh</title>
+                  <biblScope unit="volume">59</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB002130">
+               <monogr>
+                  <author>
+                     <persName>Ferri, Rolando</persName>
+                  </author>
+                  <title level="a">Hermeneumata Celtis: The making of a Late-antique Bilingual Glossary</title>
+                  <imprint>
+                     <publisher>Fabrizio Serra</publisher>
+                     <pubPlace>Pisa-Roma</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">141–169</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB002132">
+               <monogr>
+                  <author>
+                     <persName>Ferri, Rolando</persName>
+                  </author>
+                  <title level="a">Vulgar Latin in the Bilingual Glossaries: The Unpublished “Hermeneumata Celtis” and their Contribution</title>
+                  <imprint>
+                     <publisher>MOM</publisher>
+                     <pubPlace>Lyon</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">753–763</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="miscellany" xml:id="BIB002133">
+               <monogr>
+                  <author>
+                     <persName>Palme, B.</persName>
+                  </author>
+                  <title level="m">Wiener Papyri als Festgabe zum 60. Geburtstag von Hermann Harrauer</title>
+                  <imprint>
+                     <pubPlace>Wien</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB002134">
+               <monogr>
+                  <author>
+                     <persName>Kramer, J.</persName>
+                  </author>
+                  <title level="a">Die Ämterliste aus dem Wiener Celtis-Glossar</title>
+                  <biblScope unit="page">249–265</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="miscellany" xml:id="BIB002135">
+               <monogr>
+                  <author>
+                     <persName>Kramer,B., Cowey,J. M. S.</persName>
+                  </author>
+                  <title level="m">Paramone: Editionen und Aufsätze von Mitgliedern des Heidelberger Instituts für Papyrologie zwischen 1982 und 2004</title>
+                  <imprint>
+                     <pubPlace>Muenchen-Leipzig</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB002136">
+               <monogr>
+                  <author>
+                     <persName>Kramer, J.</persName>
+                  </author>
+                  <title level="a">Lateinisch-griechishes Glossar: Celtis' Abschrift aus einem Papyruskodex</title>
+                  <biblScope unit="page">43–62</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB002141">
+               <monogr>
+                  <author>
+                     <persName>Mitchell J.</persName>
+                  </author>
+                  <title level="a">Literary performance in the imperial schoolroom as historical reënactment : the evidence of the « Colloquia », scholia to canonical works, and scholia to the « techne » of Dionysius Thrax</title>
+                  <imprint>
+                     <date>2015</date>
+                  </imprint>
+                  <biblScope unit="page">469–502</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">AJPh</title>
+                  <biblScope unit="volume">136</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB002213">
+               <monogr>
+                  <author>
+                     <persName>Dionisotti A.C.</persName>
+                  </author>
+                  <title level="a">From Stephanus to Du Cange: Glossary Stories</title>
+                  <imprint>
+                     <date>1984</date>
+                  </imprint>
+                  <biblScope unit="page">327–330</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">RHT</title>
+                  <biblScope unit="volume">14-15</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="edition" xml:id="BIB001923">
+               <monogr>
+                  <author>
+                     <persName>Dickey E.</persName>
+                  </author>
+                  <title level="m">The Colloquia of the Hermeneumata pseudodositheana, I-II</title>
+                  <imprint>
+                     <publisher>Cambridge University Press</publisher>
+                     <pubPlace>Cambridge; New York</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="edition" xml:id="BIB001924">
+               <monogr>
+                  <author>
+                     <persName>Goetz G.</persName>
+                  </author>
+                  <title level="m">Hermeneumata pseudodositheana (= Corpus glossariorum Latinorum, III)</title>
+                  <imprint>
+                     <publisher>Teubner</publisher>
+                     <pubPlace>Lipsiae</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB001921">
+               <monogr>
+                  <author>
+                     <persName>Dionisotti A.C.</persName>
+                  </author>
+                  <title level="a">From Ausonius' Schooldays? A Schoolbook and its Relatives</title>
+                  <imprint>
+                     <date>1982</date>
+                  </imprint>
+                  <biblScope unit="page">83–125</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">JRS</title>
+                  <biblScope unit="volume">72</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="miscellany" xml:id="BIB002131">
+               <monogr>
+                  <author>
+                     <persName>Biville, F., Lhommé,M.-K. Vallat, D.</persName>
+                  </author>
+                  <title level="m">Latin vulgaire - latin tardif IX. Actes du IXe colloque international sur le latin vulgaire et tardif, Lyon 2-6 septembre 2009.</title>
+                  <imprint>
+                     <publisher>MOM</publisher>
+                     <pubPlace>Lyon</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">1086</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003131">
+               <monogr>
+                  <author>
+                     <persName>Ortoleva, V.</persName>
+                  </author>
+                  <title level="a">Gli Hermeneumata Celtis: osservazioni a proposito di alcuni studi recenti</title>
+                  <imprint>
+                     <date>2018</date>
+                  </imprint>
+                  <biblScope unit="page">229–272</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">WS</title>
+                  <biblScope unit="volume">131</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003904">
+               <monogr>
+                  <author>
+                     <persName>Dickey Eleanor</persName>
+                  </author>
+                  <title level="a">The Hermeneumata Pseudodositheana in the Greek East</title>
+                  <imprint>
+                     <date>2017</date>
+                  </imprint>
+                  <biblScope unit="page">211–230</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">Linguarum.Varietas</title>
+                  <biblScope unit="volume">6</biblScope>
+               </series>
+            </biblStruct>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+      <refsDecl n="default" default="true">
+        <citeStructure match="/TEI/text/body/div" use="@n" unit="section">
+           <citeStructure match=".//dap:self-closing(milestone[@unit='page'])" use="@n" unit="page" delim=":"/>
+        </citeStructure>
+      </refsDecl>
+            
+         <projectDesc>
+            <p>digilibLT. Biblioteca digitale di testi latini tardoantichi.</p>
+            <p>Progetto diretto da Raffaella Tabacco (responsabile della ricerca) e Maurizio Lana</p>
+         </projectDesc>
+         <editorialDecl>
+            <p>
+               <hi rend="bold">Modifiche apportate al testo dell'edizione di riferimento </hi>
+            </p>
+            <p>[inserire eventuali descrizioni di tali modifiche, ricordandosi di togliere le parentesi quadre. Se non ci sono modifiche eliminare questa sezione compreso il suo titolo]</p>
+            <p>
+               <hi rend="bold">Note di trascrizione e codifica specifiche del file </hi>
+            </p>
+            <p>[Specificare eventuali peculiarità di trascrizione e codifica: normalizzazioni grafiche specifiche per questo testo, presenza di glifi o immagini (dichiararne la presenza: le consuetudini per la loro marcatura sono nella sezione seguente e nel file al quale rimanda il link nella sezione seguente... Se non ci sono peculiarità eliminare questa sezione compreso il suo titolo]</p>
+            <p>
+               <hi rend="bold">Note di trascrizione e codifica del progetto digilibLT </hi>
+            </p>
+            <p>Abbiamo riportato solo il testo stabilito dall'edizione di riferimento non seguendone l'impaginazione. Sono stati invece esclusi dalla digitalizzazione apparati, introduzioni, note e commenti e ogni altro contenuto redatto da editori moderni.</p>
+            <p>I testi sono stati sottoposti a doppia rilettura integrale per garantire la massima correttezza di trascrizione</p>
+            <p>Abbiamo normalizzato le U maiuscole in V seguendo invece l'edizione di riferimento per la distinzione u/v minuscole.</p>
+            <p>Non è stato normalizzato l'uso delle virgolette e dei trattini.</p>
+            <p>Non è stata normalizzata la formattazione nell'intero <hi rend="italic">corpus</hi>: grassetto, corsivo, spaziatura espansa.</p>
+            <p>Sono stati normalizzati e marcati nel modo seguente i diacritici.<lb/> espunzioni: &lt;del&gt;testo&lt;/del&gt; si visualizza [testo] <lb/> integrazioni: &lt;supplied&gt;testo&lt;/supplied&gt; si visualizza &lt;testo&gt;<lb/>
+               <hi rend="italic">loci desperati</hi>:  &lt;unclear&gt;testo&lt;/unclear&gt; o &lt;unclear/&gt; testo si visualizzano †testo† e †testo<lb/> lacuna materiale: &lt;gap/&gt; si visualizza [...]<lb/> lacuna integrata dagli editori: &lt;supplied&gt;&lt;gap/&gt;&lt;/supplied&gt; si visualizza &lt;...&gt;</p>
+            <p>Sono stati marcati i termini in lingua greca &lt;foreign xml:lang="grc"&gt;αβγ&lt;/foreign&gt;</p>
+            <p>Ulteriori informazioni sulle norme di trascrizione e codifica su <ref target="http://digiliblt.lett.unipmn.it/upload/docs/note_di_trascrizione_e_di_codifica.pdf">Note di trascrizione e codifica di testi latini tardoantichi [http://digiliblt.lett.unipmn.it/upload/docs/note_di_trascrizione_e_di_codifica.pdf]</ref>
+            </p>
+         </editorialDecl>
+         <charDecl>
+            <char xml:id="char1">
+               <desc>s cum linea subscripta</desc>
+               <localProp name="name" value="_"/>
+               <localProp name="entity" value="_"/>
+               <unicodeProp name="Alpha" value="s cum linea subscripta" version="12.1"/>
+               <mapping type="standard"/>
+            </char>
+            <char xml:id="char2">
+               <desc>n cum linea subscripta</desc>
+               <localProp name="name" value="_"/>
+               <localProp name="entity" value="_"/>
+               <unicodeProp name="Alpha" value="n cum linea subscripta" version="12.1"/>
+               <mapping type="standard"/>
+            </char>
+         </charDecl>
+         <classDecl>
+            <taxonomy>
+               <category xml:id="CAT000022">
+                  <catDesc xml:lang="it">Lessicografia</catDesc>
+                  <catDesc xml:lang="en">Lexicography</catDesc>
+               </category>
+            </taxonomy>
+         </classDecl>
+      </encodingDesc>
+      <profileDesc>
+         <langUsage>
+            <language ident="la">Latino</language>
+         </langUsage>
+         <creation>
+            <date from="0399" to="0399"/>
+            <rs type="city"/>
+         </creation>
+      </profileDesc>
+   </teiHeader>
+   <text>
+      <body xml:lang="lat" n="urn:cts:latinLit:tlg4096.tlg004.digilibLT-lat1">
+         <div type="section" n="fragment">
+            <head>FRAGMENTVM BRVXELLENSE</head>
+            <p>
+               <milestone unit="page" n="p.393col.aGoetz"/> onesato emit<lb/> biblion liber<lb/> proton primus explicit<lb/>
+               <hi rend="bold">periurano decęlo</hi>
+               <lb/> uranus cęlum<lb/> astere stellę<lb/> nefeli nubila<lb/> nomencle nebula<lb/> eudias serenum<lb/> epine • felū • <g ref="#char1">s</g> bnbībum<lb/> ombrus nimbus<lb/> brocetas pluuia<lb/> stalacmos stillicidium<lb/> droscis ros<lb/> stagones gitate<lb/> chion nix<lb/> pageto regelus<lb/> psisto frigus<lb/> astrapes coruscatio<lb/> brone tonitruum<lb/> cranus fulmen <lb/> nix nox<lb/> scorcia enelore <lb/> obse sero<lb/> proi mane<lb/> emera dies<lb/> fos lux<lb/>
+               <hi rend="bold">theon deorum</hi>
+               <lb/> theos deus<lb/>
+               <milestone unit="page" n="p.393col.bGoetz"/> chronos saturnus<lb/> zeus iouis<lb/> elios sol<lb/> ares maris<lb/> posidon neptunus<lb/> efestos uulcanus<lb/> eros cupido<lb/> photos amor<lb/> dionisos liber pater<lb/> ermes mercurius<lb/> eracles erculus<lb/> pan incipus<lb/> iereus sacerdos<lb/>
+               <hi rend="bold">theanon dearum</hi>
+               <lb/> thea dea<lb/> era iurno<lb/> selenę luna<lb/> artimis diana<lb/> afrodite uenus<lb/> athena minerua<lb/> meterteor mater d<g ref="#char2">n</g>i<lb/> ge terra<lb/> rea opis<lb/> demtra ceras<lb/> omonoea concordia<lb/> leto latona<lb/> enso bellona<lb/> erynis furie<lb/> faria isis<lb/> muse camene<lb/>
+               </p>
+         </div>
+         <div type="section" n="glossarium">
+            <head>GLOSSARIVM LEIDENSE</head>
+            <p>
+               <milestone unit="page" n="p.398col.a2Goetz"/> incipiunt interpretationes latinę hoc est hermineomata grecę<lb/> abinitio apoarches<lb/> abalfalittera apoalfagrammatos<lb/> aprimolibro apoprotubiblios<lb/> audi acuson<lb/> audio acuo<lb/> audisti ecuses<lb/> audite acusate<lb/> audiuimus ecusamen<lb/> audiunt acuusin<lb/> audierunt ecusan<lb/> abscondi chrybeni<lb/> absconsum chrypton<lb/> aue chere<lb/>
+               </p>
+         </div>
+      </body>
+   </text>
+</TEI>

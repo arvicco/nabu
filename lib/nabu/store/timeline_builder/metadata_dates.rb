@@ -216,6 +216,9 @@ module Nabu
           "digar-corpora" => :structured, # the ERB record's 008 date1 (u-digits widen to
           #                                 the decade), class edition; place = the 260 imprint
           #                                 place in the print's own form (Perno, Riia)
+          "digiliblt-tei" => :structured, # the header's creation date (a stated year range, else
+          #                                 digilibLT's century-coded @from/@to → the century), else
+          #                                 a year the title names; class composition
           "dio-epidoc" => :structured, # DI 7/77/102: origDate German prose (years, ranges,
           #                              A./M./E. and n.H./n.V./n.D. century fractions, vor/nach/
           #                              "o. früher" open ends); place = Epigraf's location string

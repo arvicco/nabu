@@ -306,6 +306,30 @@ sources:
     # -- unmapped by design (counted in `nabu kind census --unmapped cllg-freed`):
     #    Geogr. 13, Biogr. 11, Perieg. 9, Paradox. 9, Philol. 6, Polyhist. 3,
     #    Didac. 1, Scr. Rerum Nat. 1.
+  digiliblt-tei:      # digilibLT's own subject taxonomy (each header's classDecl categories, English
+    #                   catDesc, pipe-joined at parse time). Counts = the 19 parsed documents of the
+    #                   8132d70 clone (2026-12-13): 12 carry categories; Dositheus' Ars, the Leiden
+    #                   Hermeneumata, Gargilius (2), Pacatus, Julian's Epitome and Cassius Felix carry
+    #                   none and make no kind claim. The taxonomy names subjects; the folds read each
+    #                   as the learned discipline it is.
+    metadata: genre
+    map:
+      "Lexicography": lexical/glossary           # 5 — the Hermeneumata (Monacensia, Amploniana,
+      #                                            Bruxellensia, Vaticana, Fragmentum Parisinum):
+      #                                            Greek–Latin glossaries with their school colloquia
+      "Grammar": lexical/grammar                 # 1 — Ps.-Scaurus on the order of the parts of speech
+      "Geography": scholarly                     # 4 — the Holy Land descriptions (Itinerarium Eucherii,
+      #                                            Theodosius) and both Placentinus recensions; COARSE by
+      #                                            declaration (the house Geography fold): the Placentinus
+      #                                            is a first-person pilgrim's travelogue, which the
+      #                                            subject label cannot tell from description
+      "Land-surveying": scholarly                # 1 — Nipsus' Fluminis varatio, an agrimensor's procedure
+      "Mathematics": scholarly/mathematics       # 1 — the same text: the surveying geometry
+      "Veterinary": scholarly/medicine           # 1 — Palladius' veterinary book: medicine of animals
+      "Zoology": scholarly                       # 1 — the same text's second category
+    deliberate:
+      "Religion": "a subject domain, not a kind — it rides beside Geography on the two Placentinus
+        recensions (the pilgrimage's devotional matter), 2 texts"
   blbooks:            # the BL catalogue title's form noun, cut to ONE head at parse time
     #                   (Adapters::BlbooksTitleGenre — the cgpg precedent: upstream carries no
     #                   genre field, the title IS the label; the main title's earliest form word

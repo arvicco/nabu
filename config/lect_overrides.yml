@@ -69,6 +69,17 @@ sources:
   digiliblt:
     # The corpus is defined as "testi latini tardoantichi" — certain.
     lat: { lect: "lat:late", tier: certain }
+  digiliblt-tei:
+    # The same library's texts that its lemmatized lane cannot carry —
+    # "testi latini tardoantichi" by the corpus's definition (the digiliblt
+    # row above; same corpus, same claim). Tier APPROXIMATION, not certain:
+    # upstream's own creation dates put two texts in the 2nd century, inside
+    # lat:cla's band (Ps.-Scaurus, "saec. II in. (floruit aetate Hadriani)";
+    # Nipsus, coded 0199), and the Itinerarium Antonini Placentini recensio
+    # altera is, by its header's own note, a Carolingian reworking of the
+    # 6th-century text with a normalized Latin. The other dated texts sit
+    # inside lat:late [200, 600] (saec. IV to 560–570).
+    lat: { lect: "lat:late", tier: approximation }
   josephus-latin:
     # The late-antique Latin Josephus: upstream's own datings place every
     # held version inside the registry's lat:late band [200, 600] — De
