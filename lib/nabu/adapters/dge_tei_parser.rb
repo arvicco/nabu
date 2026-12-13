@@ -74,7 +74,7 @@ module Nabu
       # Parse +path+ and return its DictionaryEntry values in file order.
       def entries(path)
         collected = []
-        File.open(path) do |io|
+        SourceRead.binary_file(path) do |io|
           Nokogiri::XML::Reader(io, path, nil, READER_OPTIONS).each do |node|
             next unless node.node_type == Nokogiri::XML::Reader::TYPE_ELEMENT && node.local_name == ENTRY
 

@@ -254,7 +254,7 @@ module Nabu
       end
 
       def parse(document_ref)
-        doc = Nokogiri::XML(File.read(document_ref.path, encoding: "UTF-8"), &:strict)
+        doc = Nokogiri::XML(SourceRead.utf8_file(document_ref.path, label: "dfhg"), &:strict)
         doc.remove_namespaces!
         verify_identity!(doc, document_ref)
         build_document(doc, document_ref)

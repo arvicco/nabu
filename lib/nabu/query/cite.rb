@@ -171,6 +171,8 @@ module Nabu
     # The three renderings of a Cite::Citation. Every date is a calendar
     # date (ISO 8601); no rendering carries a time of day.
     module CiteFormat
+      # const: the closed set of renderings this module implements — a code
+      # enumeration, not a corpus claim
       FORMATS = %w[text bibtex csl-json].freeze
 
       module_function

@@ -181,7 +181,7 @@ module Nabu
         path = File.join(work_dir, "__cts__.xml")
         return nil unless File.file?(path)
 
-        urn = Nokogiri::XML(File.read(path, encoding: "UTF-8")).at_xpath("/ti:work/@urn", CTS)&.value
+        urn = Nokogiri::XML(SourceRead.utf8_file(path, label: "csel work")).at_xpath("/ti:work/@urn", CTS)&.value
         urn&.split(":")&.dig(2)
       end
 
@@ -217,7 +217,7 @@ module Nabu
         path = File.join(File.dirname(document_ref.path), "__cts__.xml")
         return nil unless File.file?(path)
 
-        doc = Nokogiri::XML(File.read(path, encoding: "UTF-8"))
+        doc = Nokogiri::XML(SourceRead.utf8_file(path, label: "csel work"))
         node = doc.xpath("//ti:edition", CTS).find { |edition| edition["urn"] == document_ref.id }
         clean_text(node&.at_xpath("ti:description", CTS)&.text)
       end
