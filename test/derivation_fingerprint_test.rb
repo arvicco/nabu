@@ -580,7 +580,7 @@ class DerivationFingerprintTest < Minitest::Test
     Nabu::DerivationFingerprint::BUILDER_CONFIG_READERS.each_key do |reader|
       assert_match(/\b#{reader}\b/, code, "#{reader} is declared but no builder pass reaches it")
     end
-    table_loaders = %w[PeriodBands RegnalYears ArchiveAxes WorkEras Eras SouthIndianReigns FacetMap Kinds
+    table_loaders = %w[PeriodBands RegnalYears ArchiveAxes WorkEras Eras SouthIndianReigns FacetMap Kinds PhiConcordance
                        EntityIndex ArtifactScripts]
     builder_code = Nabu::DerivationFingerprint.builder_files
                                               .map { |file| File.read(file).lines.grep_v(/\A\s*#/).join }.join("\n")

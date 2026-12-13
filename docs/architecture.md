@@ -1967,7 +1967,15 @@ and attributed composition-era dates as their own labeled class
 EDITION's print year, projected so it can never masquerade as
 composition or artifact dating; era attributions wear `precision`
 "era"; P122-1 added `"silver"` — a model/tool estimate from the
-local-dates shelf, §16, never an upstream claim). `search --date-basis
+local-dates shelf, §16, never an upstream claim). Since migration 058
+every row carries a class: the column is `NOT NULL ON CONFLICT REPLACE
+DEFAULT 'artifact'`, so a writer that omits the class stores
+`"artifact"`. A document's PRIMARY dated row ranks by class first —
+composition, artifact, edition, silver — then by earliest date; the
+`--from`/`--to` window reads every upstream dated row except an
+edition-class one, which answers only for a document with no other
+upstream date (a print year never dates a work its composition date
+places elsewhere). `search --date-basis
 CLASS[,CLASS...]` filters on the class of a document's PRIMARY dated row,
 the holdout discipline as a flag. The self-enforcing half is the
 `unmined_axis_metadata` health invariant: axis-shaped metadata keys with
@@ -2037,8 +2045,15 @@ lane is an in-library JOIN: glaux and diorisis key per-work composition
 dates by TLG author.work ids, which the Perseus/First1K CTS urns also
 carry, so each original-language Greek CTS edition joins a composition
 envelope by urn (axis_source `tlg-concordance`, date_class `composition`,
-date_raw naming the witness and key — glaux first, diorisis fallback);
-a sync of any target or witness re-derives the lane. The
+date_raw naming the witness and key — glaux first, diorisis, then
+cllg-freed's TLG canon century dating);
+a sync of any target or witness re-derives the lane. Its Latin twin,
+`PhiConcordanceDates`, joins the perseus-latin editions' PHI/Stoa author
+numbers to Musisque Deoque author codes through the ruled
+`config/phi_concordance.yml` (one row per textgroup, a reason on each,
+unjoined rows declared) and dates each Latin edition by the author's
+life span as MQDQ's header states it, else by MQDQ's own era codes for
+that author (axis_source `phi-concordance`, date_class `composition`). The
 `ItkcAuthorDates` lane is the same in-library JOIN shape against a
 reference module: the itkc-catalog module holds the ITKC OpenAPI 서지
 records (MO/GO/KP — author, birth/death years, original print year;
@@ -3234,9 +3249,11 @@ one `ExportCLI` command, against the contract stated in `lib/nabu/export.rb`
   envelope, place (name, ref, coordinates), and the genre and kind facets
   (multi-valued facets sorted and `|`-joined). The envelope is ONE row's
   bounds, never a fabricated hull: the primary dated document-grain
-  timeline row (earliest, the row `nabu show` renders), with its precision,
+  timeline row (ranked by class — composition, artifact, edition, then
+  silver — then earliest; the row `nabu show` renders), with its precision,
   minting lane, verbatim upstream string, and date class — `artifact`
-  (migration 034's NULL: the source's own date of the object),
+  (the source's own date of the object; migration 034's NULL, stored
+  explicitly since migration 058),
   `composition`, `edition`, or `silver` (a §16 estimate, the envelope only
   where no upstream row dates the document). `--source`, `--lang`, and
   `--from`/`--to` (CatalogJoin's
