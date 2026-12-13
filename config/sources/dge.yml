@@ -2,7 +2,7 @@ dge:
   adapter: Nabu::Adapters::Dge
   adopted: "2026-12-13"
   axes: [classical]
-  wired: false   # EXPECT 8 dictionary docs (xdge1.xml … xdge8.xml) → 64,373 grc
+  wired: true    # first sync verified 2026-12-13. EXPECT 8 dictionary docs (xdge1.xml … xdge8.xml) → 64,373 grc
                  # entries (= upstream's own tools/xdge_stats.xlsx, one row per
                  # <entry>; 8,882 · 11,756 · 10,837 · 7,548 · 7,072 · 7,125 ·
                  # 6,109 · 5,044), Α – ἐπισκήπτω; 0 errored; 2 skipped by rule

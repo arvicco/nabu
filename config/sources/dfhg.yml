@@ -4,7 +4,7 @@ dfhg:
   # classical: the lost Greek historians, Hecataeus to the Byzantines, in
   # Müller's Fragmenta Historicorum Graecorum with his Latin translations.
   axes: [classical]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-13. flip after the first real sync is verified
   sync_policy: manual   # six static repositories (last upstream push 2019)
   # The Digital Fragmenta Historicorum Graecorum (University of Leipzig, ed.
   # Monica Berti): Karl Müller's FHG (Paris, Didot, 1841–1873) as six git

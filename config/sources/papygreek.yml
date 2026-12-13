@@ -2,7 +2,7 @@ papygreek:
   adapter: Nabu::Adapters::Papygreek
   adopted: "2026-12-13"
   axes: [epigraphy, classical]
-  wired: false   # EXPECT (dry parse of all 558 documentary/ files of tag v3.0 through the adapter,
+  wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of all 558 documentary/ files of tag v3.0 through the adapter,
                  # read 2026-12-13): 558 documents / 4,554 passages, 0 errored, 0 skipped —
                  # upstream's README advertises 558 texts / 4,557 sentences / 65,702 tokens; the
                  # three sentences short hold placeholder nodes only. 55,057 lemma-bearing tokens

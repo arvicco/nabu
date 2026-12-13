@@ -5,7 +5,7 @@ pathyris-topography:
   # papyri-ddbdp neighbourhood (joins by Trismegistos text number);
   # egyptian: the Demotic half of a bilingual Ptolemaic town's records.
   axes: [epigraphy, egyptian]
-  wired: false   # EXPECT at first sync (dry parse of the full pinned xlsx, 2026-12-13):
+  wired: true    # first sync verified 2026-12-13. EXPECT at first sync (dry parse of the full pinned xlsx, 2026-12-13):
                  # 82 documents / 374 passages (grc 206 · egy-Egyd 168), 0 errors —
                  # upstream's own "82 documents" and "374 records" exactly; 0 skipped,
                  # 0 unrecognized (the fetch lands the xlsx alone).
