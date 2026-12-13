@@ -1,0 +1,53 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Eight pages of The Arabic Lexicon under canonical/ (the fetch's own
+# tree): four dictionary index pages and four entry posts (stored gzipped,
+# as the fetch stores them). Every page has the site chrome cut and the
+# index pages are trimmed to a few links, so every entry is a documented
+# trim (whole: false), fetched for URL-liveness only. adapter_test is null:
+# the trims' counts are pinned.
+source: hawramani-lexicon
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: canonical/indexes/lisan-al-arab.html
+    url: https://arabiclexicon.hawramani.com/ibn-manzur-lisan-al-arab/
+    whole: false
+    trim: site chrome cut; the letter-nav keeps 3 of 9,245 links (أ, أَبأ, أبب)
+  - path: canonical/indexes/taj-al-arus.html
+    url: https://arabiclexicon.hawramani.com/murtada-al-zabidi-taj-al-arus-fi-jawahir-al-qamus/
+    whole: false
+    trim: site chrome cut; the letter-nav keeps 3 of 11,835 links (أ, أبأ, أَبب)
+  - path: canonical/indexes/kashshaf-istilahat.html
+    url: https://arabiclexicon.hawramani.com/al-tahanawi-kashshaf-is%e1%b9%adilahat-al-funun-wa-l-ulum/
+    whole: false
+    trim: site chrome cut; the letter-nav keeps 3 of 3,083 links (القلع, القلم, القنّ)
+  - path: canonical/indexes/risalat-al-khatt.html
+    url: https://arabiclexicon.hawramani.com/ibn-qutayba-al-dinawari-risalat-al-khatt-wa-l-qalam/
+    whole: false
+    trim: site chrome cut; all 17 links kept (the whole dictionary)
+  - path: canonical/entries/%d8%a3%d9%8e%d8%a8%d8%a3.html.gz
+    url: https://arabiclexicon.hawramani.com/%d8%a3%d9%8e%d8%a8%d8%a3/
+    whole: false
+    trim: >-
+      /أَبأ/ (post 7, Lisān al-ʿArab) — site chrome cut, body class, article and the first
+      "Similar and related entries" article kept verbatim; gzipped (mtime 0)
+  - path: canonical/entries/%d8%a7%d9%84%d9%82%d9%84%d9%85.html.gz
+    url: https://arabiclexicon.hawramani.com/%d8%a7%d9%84%d9%82%d9%84%d9%85/
+    whole: false
+    trim: >-
+      /القلم/ (post 37696, three components on one post) — site chrome cut, body class, article
+      and the first "Similar and related entries" article kept verbatim; gzipped (mtime 0)
+  - path: canonical/entries/%d8%a7%d9%84%d9%82%d9%8e%d9%84%d9%8e%d9%85.html.gz
+    url: https://arabiclexicon.hawramani.com/%d8%a7%d9%84%d9%82%d9%8e%d9%84%d9%8e%d9%85/
+    whole: false
+    trim: >-
+      /القَلَم/ (post 48304, only an excluded contemporary component — a rejected-grain
+      specimen) — site chrome cut, article kept verbatim; gzipped (mtime 0)
+  - path: canonical/entries/%d8%a7%d8%a8%d8%af.html.gz
+    url: https://arabiclexicon.hawramani.com/%d8%a7%d8%a8%d8%af/
+    whole: false
+    trim: >-
+      /ابد/ (post 131574, only Lane's Lexicon — excluded as a duplicate of lane-lexicon, a
+      rejected-grain specimen) — site chrome cut, article kept verbatim; gzipped (mtime 0)

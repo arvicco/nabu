@@ -1,0 +1,58 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Seven files, each a line trim of one corpus-unit download (the server
+# names the download x<N>_<dd_mm_yy>.txt; the adapter stores it as
+# x<N>/x<N>.txt). Lines are copied byte-exact, so every entry is a
+# documented trim (whole: false), fetched for URL-liveness only, and
+# adapter_test is null: the trims' counts are pinned.
+source: biblia-medieval
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: x1/x1.txt
+    url: https://corpus.bibliamedieval.es/download_codice.php?codice=x1
+    whole: false
+    trim: >-
+      upstream lines 1, 2, 120, 1471, 1704, 2811, 2919-2922 + the final bare LF — Fazienda
+      Genesis and Jonah 2:1, the three 00XIII verses (folio zzz), the Latin + Castilian
+      Psalm 33 fragment (00SAL), the trailing blank line
+  - path: x2/x2.txt
+    url: https://corpus.bibliamedieval.es/download_codice.php?codice=x2
+    whole: false
+    trim: >-
+      upstream lines 1-3, 133-134, 5065, 11776-11777, 12669, 23525-23526, 28602-28604,
+      31904-31907 — Escorial I.Y.6 Leviticus 1 beside E8 Leviticus 7, an E8/E6 bridge verse
+      (0E8E6), E6 Jonah 2:1, Matthew 1, Romans 11:33-35, E8 Psalm 23:1, the duplicated
+      3 Esdras 9:43 record
+  - path: x3/x3.txt
+    url: https://corpus.bibliamedieval.es/download_codice.php?codice=x3
+    whole: false
+    trim: >-
+      upstream lines 1-3, 1344-1345, 2351, 5000-5003, 25055 — General Estoria: a verse-0
+      heading, a |...| gloss gap, an empty-text record (000GE 1:49:32), a text-initial
+      U+FEFF, a blank line between records, a #1#49# inner-verse marker
+  - path: x6/x6.txt
+    url: https://corpus.bibliamedieval.es/download_codice.php?codice=x6
+    whole: false
+    trim: >-
+      upstream lines 6495-6500 — E19 1 Samuel 5, the record whose text continues on a
+      caret-less next line
+  - path: x10/x10.txt
+    url: https://corpus.bibliamedieval.es/download_codice.php?codice=x10
+    whole: false
+    trim: >-
+      upstream lines 9823, 14133, 17022 — BNM 10288 Lamentations 1:1, Lucena's Matthew 1:1
+      (00LUC), a 000XV verse
+  - path: x12/x12.txt
+    url: https://corpus.bibliamedieval.es/download_codice.php?codice=x12
+    whole: false
+    trim: >-
+      upstream lines 2-3, 6909-6911, 15215 — Alba Bible Genesis 1:1-2 (no-break spaces around
+      |), the siglum-less 1 Samuel 1:0 heading, Psalm 23:1
+  - path: x13/x13.txt
+    url: https://corpus.bibliamedieval.es/download_codice.php?codice=x13
+    whole: false
+    trim: >-
+      upstream lines 234, 510, 1842, 1852 — Bienandanzas (BIENA) with a U+FEFF, 000XV,
+      BNM 10288's Lamentations fragment filed again under x13, Salamanca's Esther
