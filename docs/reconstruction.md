@@ -35,7 +35,7 @@ The sister repositories are `kind: module` sources like any other: `bin/nabu syn
 
 Every registered source falls in exactly one class: the route by which its canonical asset would come back.
 
-### Re-fetched from stable public URLs — `public_stable`, 453 sources
+### Re-fetched from stable public URLs — `public_stable`, 477 sources
 
 The adapter fetches each of these unattended from stable public URLs, and the enable/sync commands expand axis and group names — so pick the grain you actually want, from one source to the whole library; no per-source inventory is needed here.
 
@@ -51,19 +51,19 @@ bin/nabu enable SLUG && bin/nabu sync SLUG
 bin/nabu enable korean && bin/nabu sync korean
 ```
 
-[`classical`](axes.md#classical) (42), [`romance`](axes.md#romance) (47),
+[`classical`](axes.md#classical) (49), [`romance`](axes.md#romance) (50),
 [`epigraphy`](axes.md#epigraphy) (52), [`slavic`](axes.md#slavic) (48),
-[`germanic`](axes.md#germanic) (70), [`celtic`](axes.md#celtic) (18),
-[`italic`](axes.md#italic) (13), [`etym`](axes.md#etym) (38),
-[`biblical`](axes.md#biblical) (33), [`hebrew`](axes.md#hebrew) (19),
+[`germanic`](axes.md#germanic) (75), [`celtic`](axes.md#celtic) (20),
+[`italic`](axes.md#italic) (14), [`etym`](axes.md#etym) (38),
+[`biblical`](axes.md#biblical) (38), [`hebrew`](axes.md#hebrew) (25),
 [`syriac`](axes.md#syriac) (8), [`ethiopic`](axes.md#ethiopic) (5),
-[`arabic`](axes.md#arabic) (16), [`hittite`](axes.md#hittite) (5),
+[`arabic`](axes.md#arabic) (17), [`hittite`](axes.md#hittite) (5),
 [`cuneiform`](axes.md#cuneiform) (17), [`egyptian`](axes.md#egyptian) (14),
-[`iranian`](axes.md#iranian) (10), [`indic`](axes.md#indic) (46),
+[`iranian`](axes.md#iranian) (11), [`indic`](axes.md#indic) (46),
 [`buddhist`](axes.md#buddhist) (17), [`tibetan`](axes.md#tibetan) (16),
 [`korean`](axes.md#korean) (13), [`sea`](axes.md#sea) (12), [`sinitic`](axes.md#sinitic) (32),
 [`japonic`](axes.md#japonic) (18), [`turkic`](axes.md#turkic) (15),
-[`mongolic`](axes.md#mongolic) (7), [`americas`](axes.md#americas) (6),
+[`mongolic`](axes.md#mongolic) (8), [`americas`](axes.md#americas) (6),
 [`africa`](axes.md#africa) (3), [`baltic`](axes.md#baltic) (5),
 [`pacific`](axes.md#pacific) (3), [`local`](axes.md#local) (5).
 
@@ -78,12 +78,12 @@ bin/nabu sync --axis classical,romance,epigraphy,slavic,germanic,celtic,italic,e
 
 `enable all` covers every ungated source. `sync --all` runs only the 23 automatic-policy sources: every manual- and frozen-policy source is skipped by it and comes back by name or by desk. Every wired source sits on at least one desk, so the desks together re-acquire the whole library (a source on several desks is visited by each). Syncing is network-bound: a single desk at a time is a fine grain for a staged restore.
 
-### Re-crawled on the paced rail — `rail_paced`, 9 sources
+### Re-crawled on the paced rail — `rail_paced`, 10 sources
 
 Each upstream is harvested by a polite paced crawl that resumes slice by slice: a full re-crawl is months-class wall clock. `rake rail:plan` prints the lanes and `rake rail:step[SLUG]` runs one yield-guarded slice; one slice proves the recipe, the rest is calendar time.
 
-`arak29-bible`, `damos`, `korpus16`, `mdz-protestant`, `ndl-kotenseki`, `nrich-geumseokmun`,
-`ntvmr`, `pleias-french-books`, `wellcome`.
+`arak29-bible`, `damos`, `hawramani-lexicon`, `korpus16`, `mdz-protestant`, `ndl-kotenseki`,
+`nrich-geumseokmun`, `ntvmr`, `pleias-french-books`, `wellcome`.
 
 ### Re-acquired by a manual recipe — `manual`, 17 sources
 

@@ -3133,6 +3133,12 @@ the held Masoretic text), with its Aramaic part **`bdb-aramaic`** (863);
 (31,111 entries, CC BY-NC); and **`sefer-hashorashim`**, Radak's medieval
 Book of Roots (2,101 roots).
 
+**The Classical Armenian Bible.** **`arak29-bible`** — the Bible in
+Classical Armenian in the Constantinople edition of 1895, as the Arak29
+Foundation serves it: 75 books, 35,347 verses, every word with its
+dictionary form, grammatical tag and English gloss, the edition's notes
+beside the verses. Non-commercial; credit Arak29.
+
 **Classical Armenian literature.** **`matenagirk`** — the thirteen
 fifth-century authors of *Matenagirk Hayots* (Koriun, the Epic Histories,
 Agathangelos, Eznik, Ełišē, Movsēs Xorenacʿi, Łazar Pʿarpecʿi and six

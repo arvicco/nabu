@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "aio analecta-hymnica ashli cgpg cllg-freed cllg-sc comma corpus-corporum croala damos dbbe digiliblt diorisis dprr e-rara first1k-greek formulae-open glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla lexica lila mqdq noscemus openmgh pedecerto perseus-greek perseus-latin proiel pta sigla suda-translations ud usep vulgate wellcome wiktionary-grc"
+  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala damos dbbe digiliblt diorisis dprr ducange e-rara first1k-greek formulae-open georges glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla lexica lila matenagirk mqdq noscemus openmgh pdlrefwk pedecerto perseus-greek perseus-latin proiel pta sigla suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
 ---
 
 # The Classicist — the `classical` desk
@@ -23,9 +23,11 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `abbott-smith` | Abbott-Smith, A Manual Greek Lexicon of the New Testament (1922) — TEI edition | open |
 | `aio` | AIO — Attic Inscriptions Online (British School at Athens) | attribution |
 | `analecta-hymnica` | Analecta Hymnica Medii Aevi, Bd. 1–55 (Dreves, Blume, Bannister; archive.org scans, uncorrected OCR) | open |
 | `ashli` | AshLI — Ashmolean Latin Inscriptions (Alison E. Cooley, University of Warwick) | attribution |
+| `bailly` | Bailly, Dictionnaire grec-français (Bailly 2020, Gréco et al.) — latin-dict StarDict build | nc |
 | `cgpg` | CGPG — Calfa/GREgORI Patrologia Graeca (OCR, lemmatized) | attribution |
 | `cllg-freed` | CLLG Freed Corpus (Inria) — the TLG canon as TEI | attribution |
 | `cllg-sc` | CLLG Sources Chrétiennes (Inria) — Greek and Latin patristic editions | attribution |
@@ -37,9 +39,11 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `digiliblt` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CIRCSE CoNLL-U) | attribution |
 | `diorisis` | Diorisis Ancient Greek Corpus (Vatri & McGillivray, figshare v1 2018) | attribution |
 | `dprr` | DPRR — Digital Prosopography of the Roman Republic (person authority) | nc |
+| `ducange` | Du Cange, Glossarium mediae et infimae latinitatis (École nationale des chartes TEI) | nc |
 | `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | research_private |
 | `first1k-greek` | Open Greek and Latin — First1KGreek | attribution |
 | `formulae-open` | Formulae – Litterae – Chartae: formulae-open (early medieval charters) | attribution |
+| `georges` | Georges, Ausführliches lateinisch-deutsches Handwörterbuch (8th ed., 1913) — Poliorcetes JSON | open |
 | `glaux` | GLAUx — the Greek Language Automated (Keersmaekers) | attribution |
 | `glt` | GLT — Greek Orthodox Liturgical Texts (glt.goarch.org): the Byzantine service books in Greek | open |
 | `hypotactic` | Hypotactic — Greek metrical scansions (D. Chamberlain) | attribution |
@@ -50,9 +54,11 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `lasla` | LASLA — Latin corpus of the Laboratoire d'Analyse Statistique des Langues Anciennes (Liège), CIRCSE LiLa-linked CoNLL-U release | nc |
 | `lexica` | Perseus Lexica — LSJ + Lewis & Short | attribution |
 | `lila` | LiLa Lemma Bank — Latin canonical forms (lemma-spine instrument) | attribution |
+| `matenagirk` | Digital Matenagirk Hayots — fifth-century Classical Armenian authors (OCR, lemmatized) | attribution |
 | `mqdq` | Musisque Deoque — Latin poetry from the beginnings to the 7th century | attribution |
 | `noscemus` | NOSCEMUS Digital Sourcebook — early modern scientific Latin (Transkribus HTR) | attribution |
 | `openmgh` | openMGH — Monumenta Germaniae Historica editions (MGH / BSB, digital MGH) | attribution |
+| `pdlrefwk` | Perseus reference works — Middle Liddell + Smith's Antiquities, Geography and Biography | attribution |
 | `pedecerto` | Pedecerto — Digital Latin Metre (Udine/Ca' Foscari): hexameter + verse scansions | nc |
 | `perseus-greek` | Perseus Digital Library — canonical Greek literature | attribution |
 | `perseus-latin` | Perseus Digital Library — canonical Latin literature | attribution |
@@ -65,6 +71,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `vulgate` | Biblia Sacra Vulgata Clementina (Tweedale/eBible.org, via open-bibles) | open |
 | `wellcome` | Wellcome Collection — digitised printed books, OCR full text (pre-1800 cone) | open |
 | `wiktionary-grc` | Wiktionary Ancient Greek — kaikki.org machine-readable extract | attribution |
+| `wiktionary-la` | Wiktionary Latin — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

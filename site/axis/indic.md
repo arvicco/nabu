@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these 46 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 12 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
 |---|---|---|---|---|
 | `ambuda` | texts | attribution | wired · manual | 342 docs / 111,972 passages |
 | `ap90` | dictionary | nc | wired · manual | 34,882 entries |
@@ -38,7 +38,7 @@ A source wears every desk it serves — these 46 answer this desk. Holdings are 
 | `nabu-data` | feature module | attribution | wired · manual | nothing held yet |
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
 | `paramara` | texts | attribution | wired · manual | 114 docs / 2,373 passages |
-| `prakrit-texts` | texts | attribution | wired · auto | 22 docs / 27,124 passages |
+| `prakrit-texts` | texts | attribution | wired · auto | 31 docs / 36,391 passages |
 | `pw` | dictionary | nc | wired · manual | 170,556 entries |
 | `pwg` | dictionary | nc | wired · manual | 123,366 entries |
 | `sarit` | texts | attribution | wired · manual | 83 docs / 346,313 passages |
@@ -64,9 +64,9 @@ A source wears every desk it serves — these 46 answer this desk. Holdings are 
 | `wiktionary-ta` | dictionary | attribution | wired · manual | 13,855 entries |
 | `wiktionary-te` | dictionary | attribution | wired · manual | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 12 December 2026)</span>: `san` 978,910 · `pli` 108,161 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `tel-Latn` 5,104 · `eng` 4,796 · `kan-Latn` 3,854 … and 33 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `san` 978,910 · `pli` 108,161 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `tel-Latn` 5,104 · `eng` 4,796 · `kan-Latn` 3,854 … and 33 more (`nabu axis indic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 12 December 2026): `lat` 11 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 25 more (`nabu axis indic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `lat` 11 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 25 more (`nabu axis indic` lists all).
 
 ## The desk's instruments
 

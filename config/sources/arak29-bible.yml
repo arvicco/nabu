@@ -5,7 +5,7 @@ arak29-bible:   # 02-sources row 490
   # the deuterocanon — the Armenian column beside the Greek, Latin, Syriac,
   # Coptic and Slavonic witnesses. No Caucasus/Armenian desk exists yet.
   axes: [biblical]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync verified 2026-12-13. flip after the first real sync is verified
   sync_policy: manual   # a finished edition; a re-sync asks only for pages not yet held
   index_policy: inline   # inline because: the whole Bible is ~35k verse passages, far under the in-place row budget
   # The Classical Armenian Bible of the Arak29 Charitable Foundation's site
@@ -19,12 +19,12 @@ arak29-bible:   # 02-sources row 490
   # concordance pages are not taken. Paced at one request in five seconds
   # (robots.txt names no delay), 360 pages a sync, resumable via
   # .arak29-bible-crawl.json: four syncs take the 1,410-page census.
-  # EXPECT (dry parse of the held tree, 2026-12-13): 66 documents / 31,270
-  # passages, 0 errored, 9 books skipped by rule (the deuterocanon, awaiting
-  # the crawl — the first crawl's index reader missed their div.arm-blue
-  # blocks, so its census was 1,256 pages, all held). One more sync takes
-  # the 154 remaining pages: then 75 documents, upstream's 75 books
-  # (census 1,410 pages).
+  # EXPECT (load of 2026-12-13, the crawl complete): 75 documents / 35,347
+  # passages, 0 errored, nothing skipped — upstream's 75 books, all 1,410
+  # pages of its index held (1,335 chapter pages + 75 note pages). The
+  # nine deuterocanonical books came in a second pass: the first census
+  # missed their div.arm-blue index blocks and the first page-shape test
+  # their blue cells.
   # Language xcl on every passage. No public licence stated (footer
   # "Copyright (C) 2023"); the 1895 print is public domain — admitted with
   # credit, class nc.

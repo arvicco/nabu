@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: celtic
   origin: generated
-  sources: "br-wikisource corph cy-wikisource gpc lexlep lexlep-words manx-texts ogham riig stgall-priscian ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon"
+  sources: "br-wikisource corph cy-wikisource early-irish-glossaries gpc lexlep lexlep-words manx-texts ogham riig stgall-priscian ud wiktionary-br wiktionary-cel-bry-pro wiktionary-cel-pro wiktionary-gd wiktionary-gv wiktionary-kw wiktionary-recon wurzburg-glosses"
 ---
 
 # The Celticist — the `celtic` desk
@@ -26,6 +26,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `br-wikisource` | Breton Wikisource — the dated 19th-century cone (prints to 1900: Buez ar Saent · Luzel · Barzaz Breiz) | attribution |
 | `corph` | CorPH — Corpus PalaeoHibernicum (ChronHib, Maynooth) | attribution |
 | `cy-wikisource` | Welsh Wikisource — the early-modern cone (Salesbury 1547 · the 1588 and 1620 Bibles · pre-1800 prints · Cyfres y Fil) | attribution |
+| `early-irish-glossaries` | Early Irish Glossaries Database — XML archive (Russell, Moran, Arbuthnot; Zenodo 8262354) | attribution |
 | `gpc` | GPC — Geiriadur Prifysgol Cymru (open subset) | attribution |
 | `lexlep` | Lexicon Leponticum (LexLep) — Cisalpine Celtic inscriptions (Univ. Vienna) | nc |
 | `lexlep-words` | Lexicon Leponticum — Dictionary of Attested Forms (Univ. Vienna) | nc |
@@ -41,6 +42,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `wiktionary-gv` | Wiktionary Manx — kaikki.org machine-readable extract | attribution |
 | `wiktionary-kw` | Wiktionary Cornish — kaikki.org machine-readable extract | attribution |
 | `wiktionary-recon` | Wiktionary reconstructions + attested Celtic, Italic, Etruscan, Old Japanese and Chinese — kaikki.org machine-readable extracts (Proto-Slavic, PIE, Proto-Germanic, Proto-Balto-Slavic, Proto-West Germanic, Proto-Italic, Proto-Indo-Iranian; Old Irish, Middle Irish, Middle Welsh, Umbrian, Etruscan, Chinese) | attribution |
+| `wurzburg-glosses` | Würzburg Old Irish Glosses on the Pauline Epistles (Doyle, Zenodo 5508250) | attribution |
 <!-- nabu:skill-sources:end -->
 
 ## What the shelves hold

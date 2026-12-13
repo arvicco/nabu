@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: biblical
   origin: hand-tuned
-  sources: "betamasaheft-works bhsa bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla macula-greek opengnt oshb peshitta sblgnt sdbh sefaria stepbible-tagnt syriac-corpus syriac-htr-gt theot typikon-bible ud vulgate wulfila"
+  sources: "abbott-smith bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla macula-greek opengnt oshb peshitta sblgnt sdbh sefaria sefer-hashorashim stepbible-tagnt syriac-corpus syriac-htr-gt theot typikon-bible ud vulgate wulfila"
 ---
 
 # The Biblical scholar — the `biblical` desk
@@ -23,8 +23,12 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `abbott-smith` | Abbott-Smith, A Manual Greek Lexicon of the New Testament (1922) — TEI edition | open |
+| `bdb-aramaic` | Brown–Driver–Briggs, the Biblical Aramaic lexicon (1906) — Sefaria | open |
+| `bdb-full` | Brown–Driver–Briggs Hebrew and English Lexicon (1906), full text — Sefaria | open |
 | `betamasaheft-works` | Beta maṣāḥǝft Works — Ethiopic literature (Hiob-Ludolf-Zentrum, Hamburg) | attribution |
 | `bhsa` | BHSA — Biblia Hebraica Stuttgartensia Amstelodamensis (ETCBC, Text-Fabric tf/2021) | nc |
+| `biblia-medieval` | Biblia Medieval — paleographic transcriptions of the medieval Castilian Bibles, verse-aligned | attribution |
 | `bridging` | ETCBC bridging — OSHB↔BHSA word-level crosswalk (Text-Fabric tf/2021 module) | attribution |
 | `cntr` | CNTR — Center for New Testament Restoration electronic transcriptions (early Greek NT witnesses, MES) | attribution |
 | `coptic-scriptorium` | Coptic Scriptorium corpora (release v6.3.1) | nc |
@@ -46,6 +50,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sblgnt` | SBL Greek New Testament (SBLGNT) | attribution |
 | `sdbh` | UBS Dictionary of Biblical Hebrew (Semantic Dictionary of Biblical Hebrew) | attribution |
 | `sefaria` | Sefaria — Targum shelf + Rabbinic core (Mishnah, Bavli, Minor Tractates, Yerushalmi, Tosefta) + Midrash (Rabbah, halakhic midrashim, Aggadah) + medieval Bible commentaries, Mishneh Torah, Shulchan Arukh, Tur, Zohar and liturgy + Ben Sira and Megillat Ta'anit | open |
+| `sefer-hashorashim` | Radak (David Kimhi), Sefer HaShorashim (Berlin, 1847) — Sefaria | open |
 | `stepbible-tagnt` | TAGNT — Translators Amalgamated Greek New Testament (STEPBible / Tyndale House) | attribution |
 | `syriac-corpus` | Digital Syriac Corpus (srophe, 632 TEI documents) | attribution |
 | `syriac-htr-gt` | Syriac HTR ground truth — ÖNB Cod. Syr. 1 and St Mark's Monastery MS 36 (HTR Winter School, Vienna) | attribution |

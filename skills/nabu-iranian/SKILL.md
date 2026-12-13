@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: iranian
   origin: generated
-  sources: "cdli ganjoor iedc oracc perseus-farsilit shkz skjaervo-khotanese wiktionary-fa wiktionary-ira-pro wiktionary-peo"
+  sources: "bartholomae cdli ganjoor iedc oracc perseus-farsilit shkz skjaervo-khotanese wiktionary-fa wiktionary-ira-pro wiktionary-peo"
 ---
 
 # The Iranologist — the `iranian` desk
@@ -23,6 +23,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `bartholomae` | Bartholomae — Altiranisches Wörterbuch (1904), Corpus Avesticum Berolinense edition | nc |
 | `cdli` | CDLI — Cuneiform Digital Library Initiative (2023-10 bulk-dump snapshot) | attribution |
 | `ganjoor` | Ganjoor — the Persian poetry library (classical poets) | attribution |
 | `iedc` | Invisible East Digital Corpus (Oxford) — documentary Islamicate East | open |
