@@ -3143,6 +3143,12 @@ Foundation serves it: 75 books, 35,347 verses, every word with its
 dictionary form, grammatical tag and English gloss, the edition's notes
 beside the verses. Non-commercial; credit Arak29.
 
+**Middle High German, annotated.** **`mhdbdb`** — the Mittelhochdeutsche
+Begriffsdatenbank's 658 open texts, from the Annolied and the
+Kaiserchronik to Parzival, Tristan, the Nibelungenlied and the
+late-medieval cookbooks: 1.5 million edition lines, every word lemmatized
+and linked into the project's concept system; non-commercial.
+
 **Classical Armenian literature.** **`matenagirk`** — the thirteen
 fifth-century authors of *Matenagirk Hayots* (Koriun, the Epic Histories,
 Agathangelos, Eznik, Ełišē, Movsēs Xorenacʿi, Łazar Pʿarpecʿi and six
