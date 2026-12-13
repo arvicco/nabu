@@ -68,7 +68,9 @@ module Store
       assert_equal [[2, 1607, 1608, "range"], [3, 1608, 1608, "year"], [5, 1609, 1609, "year"]], bounds(rows)
       assert_equal ["BOLORI UYUN BIYAI ICE NINGGUN DE", "SUWAYAN BONIO ANIYA", "NENEME SOHON COKO ANIYA UYUN BIYADE"],
                    rows.map { |r| r[:date_raw] }, "the opening clause rides verbatim"
-      assert(rows.all? { |r| r[:axis_source] == "manroto-records" && r[:date_class] == "artifact" && r[:place_name].nil? })
+      assert(rows.all? do |r|
+        r[:axis_source] == "manroto-records" && r[:date_class] == "artifact" && r[:place_name].nil?
+      end)
     end
 
     # Records naming only a month or a day leave the year to the records
