@@ -197,6 +197,24 @@ class PosturesTest < Minitest::Test
     end
   end
 
+  # The Austronesian cognate shelves' lect notes once claimed PAn/PMP
+  # "land on" map:pro / poz:pro while nothing mapped them: a note may name
+  # those stages as landing only when the dataset's varieties map does.
+  def test_austronesian_shelf_notes_claim_no_proto_landing_the_varieties_map_lacks
+    require "nabu/adapters/lexibank_datasets"
+    { "acd" => Nabu::Adapters::Acd, "mcd" => Nabu::Adapters::Mcd, "tlopo" => Nabu::Adapters::Tlopo }
+      .each do |slug, adapter|
+        note = postures.declarations.find { |d| d.slug == slug && d.layer == "lect" }.note
+        mapped = adapter::DATASET.varieties.values
+        { "map-pro" => "map:pro", "poz-pro" => "poz:pro" }.each do |code, stage|
+          next if mapped.include?(code)
+
+          refute_match(/(land|ride)s? on #{Regexp.escape(stage)}|#{Regexp.escape(stage)}[^.;]*\(the 2026-11-13 sitting/,
+                       note, "#{slug}: nothing maps #{code}, so the note may not say it lands on #{stage}")
+        end
+      end
+  end
+
   def test_pending_rows_carry_the_candidate_as_a_note_on_every_layer
     postures.declarations.select { |d| d.posture == "pending" }.each do |declaration|
       refute_nil declaration.note,
