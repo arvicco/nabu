@@ -207,12 +207,13 @@ module MCP
       assert_equal "μῆνιν ἄειδε θεά", hit.fetch("text")
     end
 
-    # The exhausted-inner-window honesty hint (P35-6, dev-loop §6b): MCP asks
-    # limit+1, so limit 1 makes the inner window 20 — twenty short lat rows
-    # fill it, and a catalog-side filter (license here; lang rides in the
-    # MATCH since P42-3) empties the page. The note must announce the
-    # possibly-incomplete page.
-    def test_search_incomplete_page_under_filters_notes_it
+    # The starved filtered window (P35-6, dev-loop §6b): MCP asks limit+1,
+    # so limit 1 makes the inner window 20 — twenty short lat rows fill it,
+    # and a catalog-side filter (license here; lang rides in the MATCH since
+    # P42-3) empties it. The page is now completed by walking every match
+    # through the filters, so an empty answer is the truth and a match
+    # beyond the window is found.
+    def seed_starved_window(nc_hit: false)
       lat = make_document(urn: "urn:w:lat", language: "lat")
       20.times do |i|
         make_passage(lat, urn: "urn:w:lat:#{i}", text: "arma virumque cano", sequence: i, language: "lat")
@@ -220,14 +221,25 @@ module MCP
       grc = make_document(urn: "urn:w:grc", language: "grc")
       make_passage(grc, urn: "urn:w:grc:1", sequence: 0,
                         text: "arma sits far down the rank because this passage carries many more words than the rest")
+      if nc_hit
+        nc = Nabu::Store::Source.create(slug: "nc", name: "NC", adapter_class: "TestAdapter", license_class: "nc")
+        nc_doc = make_document(source: nc, urn: "urn:w:nc", language: "lat")
+        make_passage(nc_doc, urn: "urn:w:nc:1", sequence: 0, language: "lat",
+                             text: "arma once more, in a long line that ranks below every short one")
+      end
       rebuild!
+    end
+
+    def test_search_starved_filtered_page_is_walked_before_it_answers
+      seed_starved_window
 
       result = call("nabu_search", { "query" => "arma", "license" => "nc", "limit" => 1 })
       refute result[:isError]
       body = payload(result)
       assert_empty body.fetch("matches")
-      assert_match(/page may be incomplete under these filters/, body.fetch("note"),
-                   "the filter-emptied page must not masquerade as a clean no-matches")
+      assert_match(/completed by a corpus-order walk/, body.fetch("note"),
+                   "the empty page says it walked every match through the filters")
+      refute_match(/page may be incomplete/, body.fetch("note"), "a whole walk leaves nothing to doubt")
 
       honest = payload(call("nabu_search", { "query" => "arma", "lang" => "lat", "limit" => 1 }))
       refute_match(/page may be incomplete/, honest.fetch("note"), "a full page carries no hint")
@@ -238,6 +250,71 @@ module MCP
       assert_equal ["urn:w:grc:1"], fixed.fetch("matches").map { |hit| hit.fetch("urn") },
                    "the in-MATCH lang filter reaches past the homograph wall over MCP too"
       refute_match(/page may be incomplete/, fixed["note"].to_s)
+    end
+
+    def test_search_finds_the_filtered_match_beyond_the_window
+      seed_starved_window(nc_hit: true)
+
+      body = payload(call("nabu_search", { "query" => "arma", "license" => "nc", "limit" => 1 }))
+      assert_equal ["urn:w:nc:1"], body.fetch("matches").map { |hit| hit.fetch("urn") },
+                   "the CLI's filtered walk serves the MCP page too"
+    end
+
+    # scan (the CLI's --scan): every match walked through the filters, no
+    # ceiling; needs a filter; text or lemma, never with near/words.
+    def test_search_scan_walks_every_match_and_needs_a_filter
+      seed_starved_window(nc_hit: true)
+
+      body = payload(call("nabu_search", { "query" => "arma", "license" => "nc", "scan" => true }))
+      assert_equal(["urn:w:nc:1"], body.fetch("matches").map { |hit| hit.fetch("urn") })
+      assert_match(/corpus-order scan of the filtered set/, body.fetch("note"))
+
+      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_search", { "query" => "arma", "scan" => true })
+      end
+      assert_match(/scan is the filter-first walk — give a filter/, error.message)
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_search", { "query" => "arma", "near" => "cano", "lang" => "lat", "scan" => true })
+      end
+    end
+
+    def test_search_lemma_scan_walks_every_attestation
+      doc = make_document(urn: "urn:l:a")
+      25.times do |i|
+        make_passage(doc, urn: "urn:l:a:#{i}", text: "λέγειν", sequence: i, lemmas: [%w[λέγω λέγειν]])
+      end
+      nc = Nabu::Store::Source.create(slug: "nc", name: "NC", adapter_class: "TestAdapter", license_class: "nc")
+      make_passage(make_document(source: nc, urn: "urn:l:z"), urn: "urn:l:z:1", text: "εἶπας", sequence: 0,
+                                                              lemmas: [%w[λέγω εἶπας]])
+      rebuild!
+
+      body = payload(call("nabu_search", { "lemma" => "λέγω", "source" => "nc", "scan" => true }))
+      assert_equal(["urn:l:z:1"], body.fetch("matches").map { |hit| hit.fetch("urn") })
+      counted = payload(call("nabu_search", { "lemma" => "λέγω", "source" => "nc", "count" => true }))
+      assert_equal 1, counted.fetch("count")
+    end
+
+    # count (the CLI's --count): the exact total under the filters, no page;
+    # restricted license classes stay out of the total unless asked for.
+    def test_search_count_totals_the_matches_under_the_filters
+      seed_starved_window(nc_hit: true)
+      hidden = make_document(source: @private, urn: "urn:w:priv", language: "lat")
+      make_passage(hidden, urn: "urn:w:priv:1", text: "arma privata", sequence: 0, language: "lat")
+      rebuild!
+
+      body = payload(call("nabu_search", { "query" => "arma", "count" => true }))
+      assert_equal 22, body.fetch("count"), "every visible match, the restricted one held out"
+      refute body.key?("matches"), "a count carries no page"
+      assert_match(/every match counted/, body.fetch("note"))
+      assert_equal 23, payload(call("nabu_search", { "query" => "arma", "count" => true,
+                                                     "include_restricted" => true })).fetch("count")
+      assert_equal 1, payload(call("nabu_search", { "query" => "arma", "license" => "nc",
+                                                    "count" => true })).fetch("count")
+
+      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_search", { "query" => "arma", "near" => "cano", "count" => true })
+      end
+      assert_match(/count totals/, error.message)
     end
 
     # -- the ubiquitous-term guard (P42-2) over MCP ---------------------------

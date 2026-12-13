@@ -940,7 +940,13 @@ made every tool refuse an argument its schema does not declare (an
 used to be silently ignored); the 2026-11-27 bump added nabu_define's
 `root`/`scheme` keys (additive — `lemma` stops being schema-required, one of
 the two is required at call time; the root answer is its own payload
-shape, the lemma answer unchanged; pinned in `test/mcp/tools_root_test.rb`).
+shape, the lemma answer unchanged; pinned in `test/mcp/tools_root_test.rb`);
+the 2026-12-13 bump added nabu_search's `scan`/`count` keys (additive — the
+CLI's `--scan`/`--count`: `scan` walks every match of a query or lemma
+through the filters, `count` answers its own `{count, note}` payload with
+restricted license classes held out unless `include_restricted`; a filtered
+page under neither flag is completed by the bounded walk the CLI uses, its
+note naming the walk).
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |

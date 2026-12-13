@@ -35,9 +35,10 @@ module MCP
     def test_the_search_and_show_schemas_carry_the_bumped_key_sets
       search = Nabu::MCP::Tools::SEARCH_SCHEMA.fetch(:properties).keys
       # source/axis: the scoping bump (2026-11-10), the CLI's --source/--axis.
+      # scan/count: the filtered-walk bump (2026-12-13), the CLI's --scan/--count.
       assert_equal %i[query similar_to lemma morph gloss near window lang license source axis from to century date_basis
                       place script kind facets meter meter_pattern words lect fuzzy translations annotations
-                      sense sense_gloss betacode limit include_restricted], search
+                      sense sense_gloss betacode scan count limit include_restricted], search
       show = Nabu::MCP::Tools::SHOW_SCHEMA.fetch(:properties).keys
       assert_equal %i[urn parallel parallel_lang max_passages segmented senses include_restricted], show
     end

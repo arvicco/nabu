@@ -38,6 +38,9 @@ module Nabu
         "--annotations); `sense` — the word-sense desk (a DCS WordSem id or sense name → the " \
         "passages whose tokens cite it, each with its citing tokens; the CLI's `nabu sense`). " \
         "`betacode: true` reads query/lemma/near as TLG Beta Code (mh=nin → μῆνιν). " \
+        "A filtered page is never a false empty: when filters thin the ranked draw, the page is " \
+        "completed by walking the matches through them (the note says if that walk was bounded; " \
+        "`scan: true` walks every match); `count: true` returns the exact total instead. " \
         "Use nabu_show with a hit's urn for " \
         "the full passage, nabu_status for what the corpus covers.".freeze
 
@@ -239,6 +242,18 @@ module Nabu
                                    "pass through). The decoded terms come back in a present-only " \
                                    "`betacode` object. A deliberate flag — never auto-detected; " \
                                    "not with sense/similar_to." },
+          scan: { type: "boolean", default: false,
+                  description: "Filter-first walk (the CLI's search --scan): EVERY match of query " \
+                               "(or lemma) is walked in corpus order through the filters — " \
+                               "deterministic, never sampled, no ceiling. Needs a filter. Without it " \
+                               "a filtered page is already completed by a bounded walk; use scan when " \
+                               "the note says that walk stopped. Not with near/words." },
+          count: { type: "boolean", default: false,
+                   description: "Return the exact total of matching passages under the filters " \
+                                "(the CLI's search --count) as `count` instead of a page — every " \
+                                "match counted, never sampled; restricted license classes stay out " \
+                                "of the total unless include_restricted. Query or lemma; not with " \
+                                "near/words/scan." },
           limit: { type: "integer", minimum: 1, maximum: SEARCH_MAX_LIMIT,
                    default: SEARCH_DEFAULT_LIMIT, description: "Maximum hits returned." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
@@ -265,6 +280,12 @@ module Nabu
       # pinned language) is the only filter it can honor; every other
       # search filter is refused, never silently dropped
       SIMILAR_ARGS = %w[similar_to limit include_restricted lang].freeze
+      # The filters a scan walk honors — lemma: lang/license/source/axis.
+      # const: argument vocabularies mirroring the CLI flags, not corpus claims
+      LEMMA_WALK_FILTERS = %i[lang license source].freeze
+      # const: the text walk's filter set (axis and facets checked beside it)
+      TEXT_WALK_FILTERS = %i[lang license source from to place kind meter meter_pattern lect script
+                             date_basis].freeze
 
       private
 
@@ -339,9 +360,20 @@ module Nabu
         words = search_words?(args, mode, near)
         lect, lects = search_lect(args, mode, near)
         script = search_script(args, mode, near)
+        walk = search_walk(args, near: near, words: words)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         source, sources = search_scope(args, catalog)
         fulltext = search_index(mode) or return note(mode == :lemma ? LEMMA_REBUILDING_NOTE : REBUILDING_NOTE)
+
+        filters = { lang: args["lang"], license: license, morph: morph, gloss: gloss, from: from, to: to,
+                    place: place, kind: kind, facets: facets, meter: meter, meter_pattern: meter_pattern,
+                    lect: lect, lects: lects, script: script, date_basis: date_basis, source: source,
+                    sources: sources }
+        if walk == :count
+          return count_search(mode, term, catalog: catalog, fulltext: fulltext,
+                                          include_restricted: include_restricted, filters: filters)
+        end
+        scan_filter_required!(filters, mode) if walk == :scan
 
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
         window = clamp(args["window"], default: SEARCH_DEFAULT_WINDOW, max: SEARCH_MAX_WINDOW, min: 0)
@@ -351,7 +383,7 @@ module Nabu
                                  limit: limit + 1, morph: morph, from: from, to: to, place: place,
                                  kind: kind, facets: facets, meter: meter, meter_pattern: meter_pattern, words: words,
                                  lect: lect, lects: lects, script: script, date_basis: date_basis, gloss: gloss,
-                                 source: source, sources: sources)
+                                 source: source, sources: sources, scan: walk == :scan)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
                                meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
@@ -572,6 +604,65 @@ module Nabu
 
       # -- search internals --------------------------------------------------------
 
+      # The scan/count flags (the CLI's --scan/--count): :scan, :count or
+      # nil. Neither composes with near/words (their own paths), nor with
+      # each other (a count already walks every match).
+      def search_walk(args, near:, words:)
+        scan = args["scan"] == true
+        count = args["count"] == true
+        return nil unless scan || count
+        raise InvalidArguments, "count totals every match already — give scan or count, not both" if scan && count
+        if near || words
+          raise InvalidArguments, "#{scan ? 'scan walks' : 'count totals'} plain query or lemma search — " \
+                                  "not near/words"
+        end
+
+        scan ? :scan : :count
+      end
+
+      # scan needs a filter (the CLI's --scan rule): an unfiltered term is
+      # plain search's job.
+      def scan_filter_required!(filters, mode)
+        keys = mode == :lemma ? LEMMA_WALK_FILTERS : TEXT_WALK_FILTERS
+        return if keys.any? { |key| filters[key] } || Array(filters[:sources]).any? ||
+                  (mode != :lemma && filters[:facets]&.any?)
+
+        raise InvalidArguments, "scan is the filter-first walk — give a filter (#{keys.join('/')}/axis" \
+                                "#{'/facets' unless mode == :lemma}); an unfiltered term is plain search's job"
+      end
+
+      # The count payload (count: true): the exact total under the filters.
+      # Restricted license classes are held out of the total unless
+      # include_restricted — subtracted class by class, so the number never
+      # reveals what the page would withhold.
+      def count_search(mode, term, catalog:, fulltext:, include_restricted:, filters:)
+        total = search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters)
+        if !include_restricted && filters[:license].nil?
+          total -= EXCLUDED_LICENSE_CLASSES.sum do |klass|
+            search_total(mode, term, catalog: catalog, fulltext: fulltext, filters: filters.merge(license: klass))
+          end
+        end
+        held_out = include_restricted ? "" : " (restricted license classes held out)"
+        json(count: total,
+             note: "#{total} matching #{total == 1 ? 'passage' : 'passages'} — every match counted under the " \
+                   "filters, never sampled#{held_out}")
+      rescue Nabu::Error => e
+        raise InvalidArguments, e.message
+      end
+
+      def search_total(mode, term, catalog:, fulltext:, filters:)
+        if mode == :lemma
+          return Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+                                   .count(term, **filters.slice(:lang, :license, :morph, :gloss, :source, :sources))
+        end
+
+        facets = (filters[:facets] || {}).merge(filters[:kind] ? { "kind" => filters[:kind] } : {})
+        Query::Search.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
+                     .count(term, **filters.slice(:lang, :license, :from, :to, :place, :meter, :meter_pattern,
+                                                  :lect, :script, :date_basis, :source, :sources),
+                                  facets: facets.empty? ? nil : facets)
+      end
+
       # [term, :text | :lemma], enforcing the XOR.
       # Split note: also read by nabu_concord (tools/concord.rb); kept with its primary user.
       def search_term(args)
@@ -717,7 +808,7 @@ module Nabu
       def run_search(mode, term, catalog:, fulltext:, lang:, license:, limit:, near: nil, window: nil, morph: nil,
                      from: nil, to: nil, place: nil, kind: nil, facets: nil, meter: nil, meter_pattern: nil,
                      words: false, lect: nil, lects: nil, script: nil, date_basis: nil, gloss: nil,
-                     source: nil, sources: nil)
+                     source: nil, sources: nil, scan: false)
         # kind is one more named facet (the CLI's facet_filters shape); an
         # explicit kind arg wins over a facets "kind" key.
         facets = (facets || {}).merge(kind ? { "kind" => kind } : {})
@@ -729,8 +820,16 @@ module Nabu
                           source: source, sources: sources), searcher]
           elsif mode == :lemma
             searcher = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+            walk = scan ? { walk_ceiling: nil } : {}
             [searcher.run(term, lang: lang, license: license, limit: limit, morph: morph, gloss: gloss,
-                                source: source, sources: sources), searcher]
+                                source: source, sources: sources, **walk), searcher]
+          elsif scan
+            searcher = Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
+            [searcher.run_scan(term, lang: lang, license: license, limit: limit,
+                                     from: from, to: to, place: place, script: script, date_basis: date_basis,
+                                     facets: facets.empty? ? nil : facets, meter: meter,
+                                     meter_pattern: meter_pattern, lect: lect, source: source,
+                                     sources: sources), searcher]
           else
             searcher = Query::Search.new(catalog: catalog, fulltext: fulltext,
                                          tibetan_words: words ? tibetan_words_seam : nil,
