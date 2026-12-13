@@ -72,6 +72,25 @@ class CLIWarningLinesTest < Minitest::Test
     assert_includes cli.send(:format_sync_outcome, outcome), "  index HELD (whole-index shadow — see below)"
   end
 
+  # The held cjk lane append (the shadow's hold rule over the lane's
+  # arrival append): its own stop line and counts-line words.
+  def test_a_held_cjk_append_prints_its_own_stop_line
+    price = Nabu::IndexPreflight::Stage.new(scope: "kr", stage: "cjk_append", seconds: 1_800.0,
+                                            basis: "ledger: last run 36m40s over 1,000,000 rows; scaled for 900,000")
+    held = Nabu::SyncRunner::IndexHeld.new(slug: "kr", written: 900_000, deleted: 0, rows: 900_000, price: price,
+                                           write_path: :cjk_append)
+    outcome = Nabu::SyncRunner::Outcome.new(slug: "kr", fetch_report: nil, load_report: report, breaker: nil,
+                                            indexed: held, warnings: [], discovery: nil)
+
+    assert_equal [["  kr: index step HELD — the cjk bigram lane append is past the 15m00s inline budget: ~900,000 " \
+                   "live passages to append to the cjk bigram lane (flagged, absent from its built scope), forecast " \
+                   "~30m00s (ledger: last run 36m40s over 1,000,000 rows; scaled for 900,000). Not started (no " \
+                   "terminal attached, no --allow-whole-index): the load is in and the slice is left pending (index " \
+                   "doctor lists it). Run the index step with: bin/nabu index refresh kr", :yellow]],
+                 cli.send(:sync_warning_lines, outcome)
+    assert_includes cli.send(:format_sync_outcome, outcome), "  index HELD (cjk lane append — see below)"
+  end
+
   def test_a_skipped_planner_stats_pass_is_stated_with_its_age
     skipped = Nabu::SyncRunner::AnalyzeSkipped.new(age: 754.0, scope: "catalog + index")
     out, = capture_io { cli.send(:print_analyzed, skipped) }

@@ -652,6 +652,45 @@ class SyncRunnerTest < Minitest::Test
     LiveEnabled.reset!
   end
 
+  # --- the held cjk lane append ----------------------------------------------
+
+  # A source flagged `cjk_index: true` after the lane was built, re-synced
+  # unattended with the lane append priced past the inline budget: the
+  # shadow's hold rule — the step held before any write, the slice pending,
+  # the one command named; that command appends it.
+  def test_an_unattended_sync_holds_an_over_budget_cjk_append_and_index_refresh_runs_it
+    LiveEnabled.reset!
+    make_runner(registry(entry("live-enabled", LiveEnabled, wired: true))).sync("live-enabled") # lane: no flags
+    Nabu::Store::StageTimings.record!(@ledger, kind: "sync", scope: "elsewhere", stage: "cjk_append",
+                                               seconds: 3_600.0, rows: 1)
+    flagged = Nabu::SourceRegistry::Entry.new(slug: "live-enabled", adapter_class_name: LiveEnabled.name,
+                                              wired: true, sync_policy: "auto", kind: "source", cjk_index: true)
+    runner = make_runner(registry(flagged))
+    LiveEnabled.text = "時乘六龍"
+
+    outcome = runner.sync("live-enabled")
+
+    held = outcome.indexed
+    assert_kind_of Nabu::SyncRunner::IndexHeld, held
+    assert_equal "cjk lane append", held.what
+    assert held.line.start_with?("live-enabled: index step HELD — the cjk bigram lane append is past the 15m00s " \
+                                 "inline budget: ~1 live passages to append"), held.line
+    assert held.line.end_with?("Run the index step with: bin/nabu index refresh live-enabled"), held.line
+    fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+    assert Nabu::Store::Indexer.slice_pending?(fulltext, "live-enabled"), "index doctor lists the held slice"
+    assert_empty fulltext[Nabu::Store::Indexer::CJK_SCOPE_TABLE].select_map(:slug)
+    fulltext.disconnect
+
+    runner.index_entry("live-enabled") # the named command: no gate, the append runs
+    fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+    refute Nabu::Store::Indexer.slice_pending?(fulltext, "live-enabled")
+    assert_equal %w[live-enabled], fulltext[Nabu::Store::Indexer::CJK_SCOPE_TABLE].select_map(:slug)
+    assert_equal 1, fulltext[:passages_cjk].where(Sequel.lit("passages_cjk MATCH ?", '"六龍"')).count
+  ensure
+    fulltext&.disconnect
+    LiveEnabled.reset!
+  end
+
   def load_report(added: 0, updated: 0, withdrawn: 0, skipped: 0, errored: 0)
     Nabu::Store::LoadReport.new(added: added, updated: updated, withdrawn: withdrawn,
                                 skipped: skipped, errored: errored)

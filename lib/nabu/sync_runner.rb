@@ -97,9 +97,24 @@ module Nabu
     # The load is in; the slice is pending. +price+ is the shadow priced
     # from its own ledger stage (IndexPreflight.price_shadow) — the rows
     # it would re-derive at the last shadow's pace, or the floor, said so.
-    IndexHeld = Data.define(:slug, :written, :deleted, :rows, :price) do
+    # +write_path+ :cjk_append is the same hold over the cjk lane's arrival
+    # append past the inline budget (Store::Indexer CjkAppend note): +rows+
+    # the source's live passages, +price+ the append's own estimate.
+    IndexHeld = Data.define(:slug, :written, :deleted, :rows, :price, :write_path) do
+      def initialize(slug:, written:, deleted:, rows:, price:, write_path: :shadow) = super
+
+      def cjk_append? = write_path == :cjk_append
+
+      # What the held step is, in a few words (the counts line).
+      def what = cjk_append? ? "cjk lane append" : "whole-index shadow"
+
       def price_words
         figure = Nabu::IndexPreflight.format_duration(price.seconds)
+        if cjk_append?
+          return "~#{Nabu::Eta.commas(rows)} live passages to append to the cjk bigram lane (flagged, absent " \
+                 "from its built scope), forecast ~#{figure} (#{price.basis})"
+        end
+
         "~#{Nabu::Eta.commas(rows)} rows to re-derive (this slice: #{Nabu::Eta.commas(written)} written, " \
           "#{Nabu::Eta.commas(deleted)} deleted), forecast ~#{figure} (#{price.basis})"
       end
@@ -108,7 +123,11 @@ module Nabu
       # the held step (a heal over the pending marker — never refused for
       # length, IndexPreflight's heal note).
       def line
-        "#{slug}: index step HELD — the write path is the whole-index passages_fts shadow: #{price_words}. " \
+        budget = Nabu::IndexPreflight.format_duration(Nabu::IndexPreflight::BUDGET_SECONDS)
+        step = if cjk_append? then "the cjk bigram lane append is past the #{budget} inline budget"
+               else "the write path is the whole-index passages_fts shadow"
+               end
+        "#{slug}: index step HELD — #{step}: #{price_words}. " \
           "Not started (no terminal attached, no --allow-whole-index): the load is in and the slice is left " \
           "pending (index doctor lists it). " \
           "Run the index step with: #{Nabu::IndexWatcher.heal_command(slug)}"
@@ -1076,7 +1095,7 @@ module Nabu
         return :hold unless allow
 
         held = held_price(slug, decision, rows)
-        progress&.stage("index slice: #{slug} — whole-index shadow ahead: #{held.price_words}; running")
+        progress&.stage("index slice: #{slug} — #{held.what} ahead: #{held.price_words}; running")
         :run
       end
     end
@@ -1084,8 +1103,16 @@ module Nabu
     def held_index(error) = held_price(error.slug, error.decision, error.rows)
 
     # The shadow priced from its own ledger stage — the latest fts_shadow
-    # row scaled by its rows, else the conservative floor.
+    # row scaled by its rows, else the conservative floor. A cjk append
+    # carries its own estimate (the gate only sees it priced past budget).
     def held_price(slug, decision, rows)
+      if decision.path == :cjk_append
+        price = IndexPreflight::Stage.new(scope: slug, stage: "cjk_append", seconds: decision.seconds,
+                                          basis: decision.basis)
+        return IndexHeld.new(slug: slug, written: decision.written, deleted: decision.deleted, rows: rows,
+                             price: price, write_path: :cjk_append)
+      end
+
       forecast = Store::Indexer::ShadowForecast.new(scope: slug, slugs: [slug], rows: rows)
       IndexHeld.new(slug: slug, written: decision.written, deleted: decision.deleted, rows: rows,
                     price: IndexPreflight.price_shadow(@ledger, forecast))

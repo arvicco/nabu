@@ -1427,7 +1427,9 @@ module Nabu
       # — the line says so loudly and names the command that pays it.
       def format_sync_indexed(outcome)
         return "  index DEFERRED — run bin/nabu index refresh #{outcome.slug}" if outcome.indexed == :deferred
-        return "  index HELD (whole-index shadow — see below)" if outcome.indexed.is_a?(Nabu::SyncRunner::IndexHeld)
+
+        held = outcome.indexed.is_a?(Nabu::SyncRunner::IndexHeld)
+        return "  index HELD (#{outcome.indexed.what} — see below)" if held
         return "" if outcome.indexed.nil? || outcome.indexed.zero?
 
         "  indexed #{outcome.indexed} passages (#{outcome.slug})"
