@@ -205,6 +205,9 @@ module Nabu
           "delpher-newspapers" => :structured, # P173: the issue's own dc:date (no class — the
           #                                      print IS the publication); place = the DIDL's
           #                                      place of publication (dcx:creation spatial)
+          "dfhg" => :structured, # each volume's stated span (the repo READMEs) as the historians'
+          #                        composition envelope (class composition, basis volume); volume
+          #                        5 falls back to the printed volume's year (EDITION_FALLBACK)
 
           "dharma-deccan" => :structured, # P118-2: Ollett's origDate + the Vengī metadata TSV;
           #                                 place = the origPlace placeName (findspot)
@@ -844,10 +847,13 @@ module Nabu
         # the edition spans) for the 361 of 368 works the catalog dates no
         # composition century for (census 2026-11-12). cllg-freed: the
         # biblStruct print year for the works the TLG canon dates "Varia" /
-        # "Incertum" (487 of 6,626).
+        # "Incertum" (487 of 6,626). dfhg: Müller's printed volume year for
+        # the 22 historians no volume span dates (volume 5; volume 2's whole
+        # histories; census 2026-12-13).
         EDITION_FALLBACK = {
           "cllg-freed" => %w[edition_year].freeze,
           "cllg-sc" => %w[edition_year].freeze,
+          "dfhg" => %w[edition_year].freeze,
           "formulae-open" => %w[source_date].freeze,
           "pta" => %w[edition_year source_date].freeze
         }.freeze

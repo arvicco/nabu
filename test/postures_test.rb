@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 300, lect.size,
+    assert_equal 301, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -647,7 +647,8 @@ class PosturesTest < Minitest::Test
                  "bartholomae ADDED — identity (ave and peo per entry; the Gathic/Young split per article): 291→292; " \
                  "mhdbdb ADDED — identity gmh (every text's own langUsage; no de:early stage claimed): 300→301; " \
                  "bokselskap RETIRED — its lat → lat/ecc override (the two Nidaros liturgical books) " \
-                 "machine-postures it (the shadowing rule); the nor editions stay bare no: 301→300"
+                 "machine-postures it (the shadowing rule); the nor editions stay bare no: 301→300; " \
+                 "dfhg ADDED — dates (the Greek historians staged by each volume's stated span): 300→301"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -848,6 +849,8 @@ class PosturesTest < Minitest::Test
     # mhdbdb joins identity (gmh, every text's own langUsage): identity 208→209.
     # bokselskap leaves the declarations — its lat → lat/ecc override (the
     # two Nidaros liturgical books) machine-postures it: pending 2→1.
-    assert_equal({ "dates" => 49, "codemap" => 41, "identity" => 209, "pending" => 1 }, by_posture)
+    # dfhg joins dates (grc staged by each volume's stated composition span;
+    # only volume 3 falls inside one band): 49→50.
+    assert_equal({ "dates" => 50, "codemap" => 41, "identity" => 209, "pending" => 1 }, by_posture)
   end
 end

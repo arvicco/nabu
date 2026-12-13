@@ -1,0 +1,35 @@
+dfhg:
+  adapter: Nabu::Adapters::Dfhg
+  adopted: "2026-12-13"
+  # classical: the lost Greek historians, Hecataeus to the Byzantines, in
+  # Müller's Fragmenta Historicorum Graecorum with his Latin translations.
+  axes: [classical]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual   # six static repositories (last upstream push 2019)
+  # The Digital Fragmenta Historicorum Graecorum (University of Leipzig, ed.
+  # Monica Berti): Karl Müller's FHG (Paris, Didot, 1841–1873) as six git
+  # repositories, github.com/dfhg-project/volume_1, volume_2, volume_3,
+  # volume_4, volume_5_1, volume_5_2 — one EpiDoc file per historian. FETCH:
+  # one sparse GitFetch per repo into canonical/dfhg/<repo>/ (cone
+  # /data/epidoc_xml/ + /README.md; the flat data/xml/ export and the LOFTS
+  # → CITE concordance stay out), one breaker over all six, per-repo ledger
+  # pins. Document = one historian (urn:nabu:dfhg:fhg.<vol>.<author>, the
+  # header's LOFTS author urn); passage = one record — a fragment witness
+  # (<cit>: witness + quotation + Müller's Latin translation + commentary) or
+  # an extant-text paragraph (<p>) — under its own LOFTS urn, the second and
+  # later witnesses of one fragment number taking ":w<k>". The translation is
+  # the annotation-held "translation" layer. cllg-freed's 285 FHG-edited works
+  # are the same printed edition as continuous TLG text: both sources kept.
+  # LICENCE: every EpiDoc header, verbatim (read 2026-12-13): "Available under
+  # a Creative Commons Attribution-ShareAlike 4.0 International License"
+  # (licence target http://creativecommons.org/licenses/by-sa/4.0/); each
+  # README: "Contents of the DFHG project are licensed under a Creative
+  # Commons Attribution-ShareAlike 4.0 International License" → attribution.
+  # EXPECT (dry parse of the six full master trees, 2026-12-13): 636 EpiDoc
+  # files = upstream's 636 historians → 552 documents / 10,185 passages,
+  # 0 errors, 84 skipped by rule (name-only historians: every record empty);
+  # the 8,213 fragment records = upstream's 8,213 fragments (8,049 minted +
+  # 81 empty records in parsed files + 83 in the skipped files), plus 2,139
+  # extant-text paragraphs (2,136 minted + 3 empty); the quotations hold
+  # 593,085 words = upstream's count. 8,274 passages carry a translation;
+  # 530 documents dated (volumes 1–4 by their stated spans).

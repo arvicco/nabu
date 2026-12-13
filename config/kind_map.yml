@@ -1998,6 +1998,14 @@ sources:
     # label and no per-file genre field exists, so none is split off by
     # guess. A whole-source declaration, the parse-time mapping call.
     source_kind: literary/poetry
+  dfhg:                # census 2026-12-13: the six master trees, 636 historian files
+    # The collection IS historiography: Müller's Fragmenta Historicorum
+    # Graecorum, the lost Greek historians (chroniclers, periegetes and
+    # antiquarians by Müller's own reckoning). No per-file genre field;
+    # "fragment" is the form of transmission, not a genre — the class list
+    # has no fragment sub, so the head alone is claimed. A whole-source
+    # declaration, the parse-time mapping call.
+    source_kind: historiography
   perseus-latin-treebank:  # census 2026-12-13: the 12 v2.1/Latin files, whole dry parse
     # No genre field upstream; each file is one known work, keyed by its CTS
     # work (metadata cts_work), so the fold is one line per work.
