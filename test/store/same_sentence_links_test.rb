@@ -338,6 +338,43 @@ module Store
       refute link(g_luke)[:counted]
     end
 
+    # The Latin Dependency Treebank's own copy of Tac. Hist. 1.2 against
+    # UD_Latin-Perseus (its automatic conversion, sent_id
+    # phi1351.phi005.perseus-lat1.tb.xml@2) and LASLA's independent tree of
+    # the same work (TacHist): one sentence, counted once — under the
+    # original treebank, with the shipped precedence.
+    def test_the_perseus_latin_treebank_outranks_its_ud_conversion
+      ldt = source("perseus-latin-treebank")
+      lasla = source("lasla")
+      text = "nam post conditam urbem octingentos et viginti prioris aevi annos multi auctores rettulerunt"
+      tb = "urn:cts:latinLit:phi1351.phi005.perseus-lat1.tb"
+      original = passage(document(ldt, tb, language: "lat"), 1, text, language: "lat", id: 2)
+      ud = passage(document(@ud, "urn:nabu:ud:latin-perseus:la_perseus-ud-train", language: "lat"), 1, "#{text},",
+                   language: "lat", id: "phi1351.phi005.perseus-lat1.tb.xml@2")
+      l = passage(document(lasla, "urn:nabu:lasla:TacHist1", language: "lat", metadata: { "lasla_code" => "TacHist1" }),
+                  1, text, language: "lat", id: 77)
+      index!
+      build!(precedence: LINKS.load_precedence)
+      assert(link(original).values_at(:linked, :counted) == [true, true], "the original treebank is the primary")
+      refute link(ud)[:counted], "the UD conversion counts once, under the original"
+      refute link(l)[:counted], "LASLA's tree of the same text is listed below the treebank"
+    end
+
+    # The Suetonius file sits under Perseus' own "abo" work number, which
+    # both the treebank's urn and UD's sent_id carry.
+    def test_an_abo_work_links_the_treebank_and_its_conversion
+      ldt = source("perseus-latin-treebank")
+      text = "Gentem Octauiam Velitris praecipuam olim fuisse multa declarant"
+      original = passage(document(ldt, "urn:cts:latinLit:phi1348.abo012.perseus-lat1.tb", language: "lat"), 1, text,
+                         language: "lat", id: 1)
+      ud = passage(document(@ud, "urn:nabu:ud:latin-perseus:la_perseus-ud-test", language: "lat"), 1, text,
+                   language: "lat", id: "phi1348.abo012.perseus-lat1.tb.xml@1")
+      index!
+      build!(precedence: LINKS.load_precedence)
+      assert link(original)[:counted]
+      refute link(ud)[:counted]
+    end
+
     # An ETCSL composite and ePSD2's composite of the same composition
     # (The exaltation of Inana, line 95) are one text; a single tablet is
     # its own witness.
@@ -404,6 +441,10 @@ module Store
       assert_equal "proiel", precedence.first
       assert_operator precedence.index("ud"), :<, precedence.index("glaux"),
                       "ud's copy of PROIEL ranks above the glaux collector"
+      assert_operator precedence.index("proiel"), :<, precedence.index("glaux"),
+                      "GLAUx's PROIEL trees count under PROIEL"
+      assert_operator precedence.index("perseus-latin-treebank"), :<, precedence.index("ud"),
+                      "the Latin Dependency Treebank ranks above its UD conversion"
     end
 
     # -- the measure -------------------------------------------------------------------

@@ -45,8 +45,10 @@ module Nabu
     # Where the data says it (by source):
     # - glaux: the document urn is the TLG work ("0012-001" →
     #   tlg0012.tlg001); ud's Perseus treebanks carry the same CTS work at
-    #   the head of every sentence id. tlg0031.* is the New Testament,
-    #   tlg0527.* the Septuagint.
+    #   the head of every sentence id, and the Perseus Latin treebank —
+    #   the original UD_Latin-Perseus converts — at the head of its
+    #   document urn's last segment (phi1351.phi005.perseus-lat1.tb).
+    #   tlg0031.* is the New Testament, tlg0527.* the Septuagint.
     # - ud PTNK: the sentence id names its text — "Masoretic-Numbers-…" is
     #   BHS, the Leningrad codex bhsa and oshb also edit; "Septuagint-…" is
     #   the Septuagint after the Codex Alexandrinus (its README), a
@@ -118,7 +120,10 @@ module Nabu
 
       PROIEL_TREEBANKS = %w[greek-proiel gothic-proiel].freeze
       PERSEUS_TREEBANKS = %w[ancient-greek-perseus latin-perseus].freeze
-      CTS = /\A((?:tlg|phi)\d{4})\.((?:tlg|phi)\d{3})\./
+      # A CTS work at the head of an id: textgroup.work. — Perseus numbers
+      # works outside the PHI canon "abo" (Suetonius' Divus Augustus,
+      # phi1348.abo012).
+      CTS = /\A((?:tlg|phi)\d{4})\.((?:tlg|phi|abo)\d{3})\./
       # CTS text groups that are one Bible each, whatever book.
       BIBLES = { "tlg0031" => "new-testament", "tlg0527" => "septuagint" }.freeze
       # PTNK sentence-id heads that name an edited text (the Septuagint
@@ -193,6 +198,7 @@ module Nabu
         when "proiel" then ["sentence:proiel:#{copy.tail}"]
         when "ud" then ud(copy)
         when "glaux" then glaux(copy)
+        when "perseus-latin-treebank" then cts(*CTS.match(copy.document.split(":").last.to_s)&.captures)
         when "lasla" then [lasla(copy, table)]
         when "torot" then [birchbark(copy.div_title)] if copy.document.end_with?(":birchbark")
         when "dcs" then [rigveda_chapter(copy.metadata["chapter"])]

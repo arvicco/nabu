@@ -52,6 +52,19 @@ module Store
                    tokens(source: "ud", document: perseus, passage: "#{perseus}:phi0448.phi001.perseus-lat1.tb.xml@32")
     end
 
+    def test_the_perseus_latin_treebank_names_its_work_in_its_urn
+      tb = "urn:cts:latinLit:phi1351.phi005.perseus-lat1.tb"
+      assert_equal %w[text:phi1351.phi005],
+                   tokens(source: "perseus-latin-treebank", document: tb, passage: "#{tb}:2")
+      vulgate = "urn:cts:greekLit:tlg0031.tlg027.perseus-lat1.tb"
+      assert_equal %w[text:tlg0031.tlg027 text:new-testament],
+                   tokens(source: "perseus-latin-treebank", document: vulgate, passage: "#{vulgate}:13")
+      suetonius = "urn:nabu:ud:latin-perseus:la_perseus-ud-test"
+      assert_equal %w[text:phi1348.abo012],
+                   tokens(source: "ud", document: suetonius,
+                          passage: "#{suetonius}:phi1348.abo012.perseus-lat1.tb.xml@1")
+    end
+
     def test_lasla_codes_map_to_their_cts_work
       assert_equal %w[text:phi0448.phi001],
                    tokens(source: "lasla", document: "urn:nabu:lasla:CaesBG3", passage: "urn:nabu:lasla:CaesBG3:x",

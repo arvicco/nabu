@@ -15,7 +15,11 @@ precedence:
   - proiel   # the PROIEL treebank (Greek, Latin, Gothic, Old Church Slavonic, Classical Armenian)
   - torot    # the Tromsø Old Russian and OCS Treebank (PROIEL's sister project)
   - llct1    # the Late Latin Charter Treebank, part 1
-  - ud       # Universal Dependencies — its Greek and Gothic PROIEL treebanks are conversions of proiel
+  - perseus-latin-treebank   # the Latin Dependency Treebank 2.1 (Perseus AGLDT)
+  - ud       # Universal Dependencies — its Greek and Gothic PROIEL treebanks are conversions of proiel,
+  #            UD_Latin-Perseus is "an automatic conversion of a selection of passages from the
+  #            Ancient Greek and Latin Dependency Treebank 2.1" (its README), UD_Ancient_Greek-Perseus
+  #            the Greek half's
   - glaux    # GLAUx — absorbed the AGDT, Gorman, Pedalion, PROIEL and Harrington trees
 
 # An identical text is necessary, never sufficient: two copies are the
@@ -68,7 +72,9 @@ identity:
       # scroll (dss) is another witness and is absent.
       holders: [bhsa, oshb]
 
-    # -- classical works PROIEL holds (LASLA, GLAUx and ud's Perseus by code) --
+    # -- classical works PROIEL holds (LASLA, GLAUx, ud's Perseus and the
+    # Perseus Latin treebank by code: the treebank's urn and UD's sent_ids
+    # both name the CTS work, phi1351.phi005.perseus-lat1.tb[.xml@2]) --
     tlg0016.tlg001:
       holders: [proiel urn:nabu:proiel:hdt]   # Herodotus, Histories
     phi0448.phi001:
@@ -112,8 +118,8 @@ identity:
       holders: [icepahc urn:nabu:icepahc:1250.sturlunga.nar-sag, saga-corpus urn:nabu:saga-corpus:f1f]
 
   # LASLA codes (less the trailing book number) → CTS work, for the works
-  # another gold source holds (proiel's Caesar and Cicero, ud's Perseus
-  # Latin treebank).
+  # another gold source holds (proiel's Caesar and Cicero, the Perseus
+  # Latin treebank and ud's conversion of it).
   lasla_works:
     CaesBG: phi0448.phi001
     CicOffic: phi0474.phi055
