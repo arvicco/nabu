@@ -529,11 +529,7 @@ module Nabu
         "cgpg" => { "residuum_class" => "the carve's own residue label (\"apparatus\", rescans, " \
                                         "uncarved rows) — the apparatus/paratext fold is the " \
                                         "queued taxonomy sitting's head question, declared " \
-                                        "there rather than ruled ad hoc" },
-        "manroto" => { "entry_date" => "the record's stated date (year, Manchu month and day) — " \
-                                       "it projects at the document grain, folded into the " \
-                                       "fascicle's year envelope; a passage-grain lane (the " \
-                                       "NikhEntryDates mold) is a recorded future look" }
+                                        "there rather than ruled ad hoc" }
       }.freeze
 
       private

@@ -749,6 +749,21 @@ class InvariantsTest < Minitest::Test
     assert(finding.nil? || !finding.message.include?(slug), "a declared passage key is exempt")
   end
 
+  # manroto's record dates project at passage grain (the PassageDates
+  # lane), so entry_date needs no exemption: the record's clause traces
+  # into its row. The live annotation shape (taizu.01, record 3).
+  def test_manroto_entry_date_is_mined_by_the_passage_date_lane
+    refute Nabu::Health::Invariants::PASSAGE_MINING_EXEMPT.key?("manroto"), "the lane projects it"
+    doc_id = seed_lane_doc("manroto", "urn:nabu:manroto:taizu.01",
+                           '{"date":{"not_before":1607,"not_after":1609,"raw":"records state 1608, 1609"}}')
+    seed_lane_passage(doc_id, 0, { "locator" => "101000110",
+                                   "entry_date" => { "raw" => "SUWAYAN BONIO ANIYA", "cycle" => "SUWAYAN BONIO",
+                                                     "year" => 1608 } })
+    Nabu::Store::TimelineBuilder::PassageDates.refresh_source!(catalog: @db, slug: "manroto")
+    finding = global_finding(:unmined_axis_metadata)
+    assert(finding.nil? || !finding.message.include?("manroto"), finding&.message)
+  end
+
   # The mining-law sweep's dates declarations: the modern digital
   # editions' publication years (kannada/prakrit, the Ollett TEI header's
   # publicationStmt date) are never text dates, and CDLI's
