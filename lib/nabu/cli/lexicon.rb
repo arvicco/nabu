@@ -146,6 +146,11 @@ module Nabu
       --lang grc|lat|ang|san|chu|sla-pro|ine-pro|gem-pro restricts to one
       shelf; --limit caps the entries.
 
+      --dictionary SLUG keeps one dictionary (the slug its urns print —
+      jastrow, lsj, bdb-full) or every dictionary of one source (the
+      source slug — lexica holds LSJ and Lewis & Short); a slug no
+      dictionary carries misses, and the miss line names it.
+
       --facet NAME=PATTERN (repeatable, each must hold) keeps only entries
       the dictionary-entry facet surface tags: JMdict's domain / usage /
       dialect / loan_source labels, WOLD's semantic_field / word_class /
@@ -168,6 +173,7 @@ module Nabu
         nabu define μῆνις              # LSJ: wrath — with Il. 1.1 resolved
         nabu define λόγος              # the long one, whole
         nabu define virtus --lang lat  # Lewis & Short only
+        nabu define אב --dictionary jastrow  # Jastrow's entries only
         nabu define aethele --lang ang # Bosworth-Toller: æðele, noble
         nabu define amsa --lang san    # Monier-Williams: aṃśa/aṃsa, RV. resolved into GRETIL
         nabu define богъ --lang chu    # Wiktionary-OCS: god, ex Proto-Slavic *bogъ
@@ -191,6 +197,9 @@ module Nabu
     option :facet, type: :string, repeatable: true, banner: "NAME=PATTERN",
                    desc: "Entry facet filter — domain=medicine, usage=archaic, semantic_field=Kinship, " \
                          "concept=WORLD: matches value or ref, LIKE patterns pass through; repeatable (AND)"
+    option :dictionary, type: :string, banner: "SLUG",
+                        desc: "Restrict to one dictionary (its slug, e.g. jastrow, lsj) or every " \
+                              "dictionary of one source (its source slug, e.g. lexica)"
     option :root, type: :string, banner: "ROOT",
                   desc: "Look up a consonantal root instead of a headword — Arabic script, Buckwalter (rHm) " \
                         "or DMG (rḥm): the entries Lane files under it"
@@ -229,6 +238,7 @@ module Nabu
       unless facets.empty?
         @shelf_summary += "; entry facets #{facets.map { |name, pattern| "#{name}=#{pattern}" }.join(', ')}"
       end
+      @shelf_summary += "; searched dictionary #{options[:dictionary]} only" if options[:dictionary]
       if options[:lang] && !Nabu::Query::DictionaryLanguage.held?(catalog, options[:lang], shelf_langs)
         raise Thor::Error, "define: --lang must name a language the shelf can answer " \
                            "(#{shelf_langs.join(', ')}; spelling variants and entry-level " \
@@ -244,7 +254,7 @@ module Nabu
       results = Nabu::Query::Define.new(catalog: catalog, fulltext: fulltext,
                                         scan_anchors: Nabu::Query::ScanAnchors.load_default(config: config))
                                    .run(lemma, lang: options[:lang], limit: nil, lect: options[:lect],
-                                               facets: facets)
+                                               facets: facets, dictionary: options[:dictionary])
       shown = options[:long] ? results : results.first(options[:limit].to_i)
       print_define_results(lemma, shown, catalog: catalog)
       if (hidden = results.size - shown.size).positive?

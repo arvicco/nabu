@@ -717,6 +717,18 @@ module Query
       )
     end
 
+    # --dictionary: one shelf by its dictionary slug, or every shelf of a
+    # source by the source slug; a slug no shelf carries matches nothing.
+    def test_dictionary_scopes_the_lookup_to_one_shelf
+      first = make_lat_entry("eclipsans", slug: "test-lat")
+      second = make_lat_entry("eclipsans", slug: "test-lat-two")
+      assert_equal [first.urn, second.urn], define("eclipsans").map(&:urn)
+      assert_equal [second.urn], define("eclipsans", dictionary: "test-lat-two").map(&:urn)
+      assert_equal [first.urn, second.urn], define("eclipsans", dictionary: "lexica").map(&:urn),
+                   "a source slug names every dictionary of that source"
+      assert_empty define("eclipsans", dictionary: "no-such-shelf")
+    end
+
     def define_lila(lemma, **)
       Nabu::Query::Define.new(catalog: @catalog, lila: lila_resolver).run(lemma, **)
     end

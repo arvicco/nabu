@@ -491,6 +491,19 @@ class CLITest < Minitest::Test
     end
   end
 
+  # --dictionary keeps one shelf: the Proto-Slavic entry answers from its
+  # own dictionary, and a shelf that does not hold the headword misses.
+  def test_define_dictionary_keeps_one_shelf
+    with_recon_shelf do |config|
+      out, _err, status = with_config(config) { run_cli(["define", "*bogъ", "--dictionary", "wiktionary-sla-pro"]) }
+      assert_nil status
+      assert_match(/urn:nabu:dict:wiktionary-sla-pro:/, out)
+      out, = with_config(config) { run_cli(["define", "*bogъ", "--dictionary", "wiktionary-ine-pro"]) }
+      refute_match(/urn:nabu:dict:wiktionary-sla-pro:/, out)
+      assert_match(/searched dictionary wiktionary-ine-pro only/, out, "the miss names the scope it searched")
+    end
+  end
+
   def test_etym_prints_the_etymon_ascent_under_each_entry
     with_recon_shelf do |config|
       out, _err, status = with_config(config) { run_cli(%w[etym *suka]) }
