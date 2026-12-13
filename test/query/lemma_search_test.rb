@@ -518,9 +518,49 @@ module Query
 
       query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
       results = query.run("λέγω", license: "nc", limit: 1)
-      assert_empty results, "the inner window holds only filter-rejected rows (the P34 gate repro)"
-      assert_equal Nabu::Query::CatalogJoin::INCOMPLETE_PAGE_HINT, query.incomplete_hint,
-                   "an empty page with matches beyond the window must announce itself"
+      assert_equal %w[urn:d:z:1], results.map(&:urn),
+                   "the inner window holds only filter-rejected rows (the P34 gate repro); the walk " \
+                   "of the lemma's attestations reaches the match beyond it"
+      assert_nil query.incomplete_hint, "every attestation was walked — the page is complete"
+    end
+
+    # The live failure: `search --lemma dico --source perseus-latin-treebank`
+    # printed "no matches" — the common lemma's first window of attestations
+    # (passage order) lay in other sources. A source filter now walks the
+    # lemma's attestations until the page fills or the list ends.
+    def test_source_filter_walks_past_the_window_of_a_common_lemma
+      seed_window_exhausting_lemmas(open_rows: 25)
+
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+      assert_equal %w[urn:d:z:1], query.run("λέγω", source: "nc", limit: 2).map(&:urn)
+      assert_nil query.incomplete_hint
+      assert_equal "εἶπας", query.run("λέγω", source: "nc", limit: 2).first.surface_forms,
+                   "the walked hit carries its index row (surface forms) like any other"
+      assert_empty query.run("λέγω", source: "nc", license: "open", limit: 2)
+      assert_nil query.incomplete_hint, "no nc row is open-licensed — after a whole walk, an honest empty"
+    end
+
+    def test_a_bounded_lemma_walk_says_so_and_names_the_flag_that_walks_everything
+      seed_window_exhausting_lemmas(open_rows: 25)
+
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+      assert_empty query.run("λέγω", source: "nc", limit: 1, walk_ceiling: 12)
+      assert_match(/first 12 attestations/, query.incomplete_hint)
+      assert_match(/--scan/, query.incomplete_hint)
+
+      assert_equal %w[urn:d:z:1], query.run("λέγω", source: "nc", limit: 1, walk_ceiling: nil).map(&:urn),
+                   "no ceiling (--scan): every attestation is walked"
+      assert_nil query.incomplete_hint
+    end
+
+    def test_count_totals_the_attestations_under_the_filters
+      seed_window_exhausting_lemmas(open_rows: 25)
+
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+      assert_equal 26, query.count("λέγω")
+      assert_equal 1, query.count("λέγω", source: "nc")
+      assert_equal 25, query.count("λέγω", license: "open")
+      assert_equal 0, query.count("τίθημι")
     end
 
     # P40-r2 (live gate-runbook catch): cross-language homographs must not

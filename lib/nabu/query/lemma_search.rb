@@ -71,6 +71,19 @@ module Nabu
       # re-affirmed at 24.4M and 68.4M — exhaustion stays ANNOUNCED, class note)
       INNER_LIMIT_FACTOR = 10
 
+      # The filtered walk (search must never answer a false "no matches"):
+      # when catalog-side filters (source, axis, license, loans) thin the
+      # window of a common lemma below the page, the lemma's attestations
+      # are walked in passage order through the same filters until the page
+      # fills or the list ends. The walk reads at most +walk_ceiling+
+      # attestation ids (one indexed read of the lemma's rows) — a cut walk
+      # says so and names --scan, which passes no ceiling.
+      # const: engine knob — the id read is one lemma_folded index range
+      # plus a sort; the catalog probes stop as soon as the page fills
+      WALK_CEILING = 200_000
+      # const: passage ids per catalog probe (well under SQLite's bound-variable limit)
+      WALK_SLICE = 5_000
+
       def initialize(catalog:, fulltext:)
         @catalog = catalog
         @fulltext = fulltext
@@ -94,8 +107,10 @@ module Nabu
       # present, keeps only attestations whose upstream token gloss contains
       # that word (TokenGlosses — whole-word, case-insensitive); it rides the
       # same lemma-anchored token pass as +morph+ and composes with it.
+      # +walk_ceiling+ bounds the filtered walk (WALK_CEILING note); nil
+      # walks every attestation (`search --lemma … --scan`).
       def run(lemma, lang: nil, license: nil, limit: 20, urn: nil, morph: nil, source: nil,
-              sources: nil, gold_only: false, loans: nil, gloss: nil)
+              sources: nil, gold_only: false, loans: nil, gloss: nil, walk_ceiling: WALK_CEILING)
         @incomplete_hint = nil
         @crosswalk = nil # per-run lexeme memo — never stale across a rebuild
         variants = Nabu::Normalize.query_forms(lemma.to_s)
@@ -116,23 +131,108 @@ module Nabu
                                     lang: lang)
         return [] if hits.empty?
 
+        filters = { lang: lang, license: license, source: source, sources: sources, loans: loans }
         ordered_ids = hits.map { |row| row.fetch(:passage_id) }
-        rows = catalog_rows(ordered_ids, lang: lang, license: license, source: source, sources: sources,
-                                         loans: loans)
-               .to_h { |row| [row.fetch(:passage_id), row] }
+        rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
         by_id = hits.to_h { |row| [row.fetch(:passage_id), row] }
 
         page = ordered_ids.filter_map { |id| rows[id] }.first(limit)
-        note_page_completeness(
-          window_exhausted: hits.size >= inner_limit,
-          filters_active: [lang, license, source, loans].compact.any? || Array(sources).any?,
-          page_size: page.size, limit: limit
-        )
+        window_exhausted = hits.size >= inner_limit
+        if urn.nil? && window_exhausted && page.size < limit && catalog_filters?(filters)
+          page, by_id = walked_page(variants, filters, limit: limit, gold_only: gold_only, ceiling: walk_ceiling)
+        else
+          note_page_completeness(
+            window_exhausted: window_exhausted,
+            filters_active: [lang, license, source, loans].compact.any? || Array(sources).any?,
+            page_size: page.size, limit: limit
+          )
+        end
         results = page.map { |row| build_result(row, by_id.fetch(row.fetch(:passage_id))) }
         attach_glosses(attach_token_glosses(results, page, variants.to_set))
       end
 
+      # The total of +lemma+'s attesting passages under the filters
+      # (`search --lemma … --count`): every distinct attesting passage id
+      # (one indexed read), counted through the catalog visibility and
+      # filters in slices; with --morph/--gloss, the token pass's hit count.
+      # Unbounded by design — the reader asked for the total.
+      def count(lemma, lang: nil, license: nil, source: nil, sources: nil, gold_only: false, loans: nil,
+                morph: nil, gloss: nil)
+        @incomplete_hint = nil
+        variants = Nabu::Normalize.query_forms(lemma.to_s)
+        return 0 if variants.first.strip.empty?
+
+        filters = { lang: lang, license: license, source: source, sources: sources, loans: loans }
+        facets = morph.to_s.strip.empty? ? nil : MorphFacets.parse(morph)
+        gloss_matcher = gloss.to_s.strip.empty? ? nil : TokenGlosses.matcher(gloss)
+        if facets || gloss_matcher
+          return morph_results(variants, TokenFilter.new(facets: facets, gloss: gloss_matcher),
+                               urn: nil, gold_only: gold_only, **filters).size
+        end
+
+        attesting_ids(variants, gold_only: gold_only, lang: lang, ceiling: nil).each_slice(WALK_SLICE).sum do |slice|
+          visible_passages(**filters).where(Sequel[:passages][:id] => slice).count
+        end
+      end
+
       private
+
+      # The catalog-side filters that can thin a lemma window (lang rides
+      # index-side in #lemma_hits and never does).
+      def catalog_filters?(filters)
+        [filters[:license], filters[:source], filters[:loans]].compact.any? || Array(filters[:sources]).any?
+      end
+
+      # The filtered walk (WALK_CEILING note): the lemma's distinct
+      # attesting passage ids in passage order, probed through the catalog
+      # filters a slice at a time until +limit+ survive, then the survivors'
+      # own index rows (surface forms, tier) read back. Returns
+      # [page rows, {passage_id => index row}]; a ceiling cut arms the hint.
+      def walked_page(variants, filters, limit:, gold_only:, ceiling:)
+        ids = attesting_ids(variants, gold_only: gold_only, lang: filters[:lang], ceiling: ceiling)
+        cut = ceiling && ids.size > ceiling
+        ids = ids.first(ceiling) if cut
+        page = []
+        ids.each_slice(WALK_SLICE) do |slice|
+          rows = catalog_rows(slice, **filters).to_h { |row| [row.fetch(:passage_id), row] }
+          page.concat(slice.filter_map { |id| rows[id] }.first(limit - page.size))
+          break if page.size >= limit
+        end
+        if cut && page.size < limit
+          @incomplete_hint = "the filtered walk read the first #{ceiling} attestations in passage order and " \
+                             "stopped — later attestations were not checked; --scan walks them all"
+        end
+        [page, page_hits(variants, page.map { |row| row.fetch(:passage_id) }, gold_only: gold_only)]
+      end
+
+      # Distinct attesting passage ids in passage order — one read over the
+      # lemma_folded index (plus the index-side lang/tier conjuncts), at most
+      # +ceiling+ + 1 of them (nil = all).
+      def attesting_ids(variants, gold_only:, lang:, ceiling:)
+        dataset = lemma_dataset(variants, gold_only: gold_only, lang: lang)
+                  .select(:passage_id).distinct.order(order_key)
+        dataset = dataset.limit(ceiling + 1) if ceiling
+        dataset.select_map(:passage_id)
+      end
+
+      # The index rows (one per passage) for the walked page's ids.
+      def page_hits(variants, ids, gold_only:)
+        return {} if ids.empty?
+
+        columns = %i[passage_id lemma_raw surface_forms]
+        columns << :tier if tier_column?
+        lemma_dataset(variants, gold_only: gold_only, lang: nil)
+          .where(passage_id: ids).order(order_key).select(*columns).all
+          .uniq { |row| row.fetch(:passage_id) }
+          .to_h { |row| [row.fetch(:passage_id), row] }
+      end
+
+      def lemma_dataset(variants, gold_only:, lang:)
+        dataset = @fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: variants)
+        dataset = dataset.where(language: Nabu::Languages.code_variants(lang)) if lang
+        dataset = dataset.where(tier: Store::Indexer::GOLD_TIER) if gold_only && tier_column?
+        dataset
+      end
 
       # The token-pass filter: morph facets and/or a gloss matcher (nil =
       # that dimension unfiltered).
@@ -161,6 +261,15 @@ module Nabu
       # the facets and/or the gloss matcher, and a token must satisfy both.
       def run_with_morph(variants, filter, lang:, license:, limit:, urn:, source: nil, sources: nil,
                          gold_only: false, loans: nil)
+        results = morph_results(variants, filter, lang: lang, license: license, urn: urn, source: source,
+                                                  sources: sources, gold_only: gold_only, loans: loans)
+        attach_glosses(results.first(limit))
+      end
+
+      # Every token-pass hit, in passage order, unglossed (#run_with_morph
+      # pages it; #count totals it).
+      def morph_results(variants, filter, lang:, license:, urn:, source: nil, sources: nil, gold_only: false,
+                        loans: nil)
         passage_ids, tiers = candidate_passages(variants, urn: urn, gold_only: gold_only)
         return [] if passage_ids.empty?
 
@@ -168,10 +277,9 @@ module Nabu
         rows = annotated_catalog_rows(passage_ids, lang: lang, license: license, source: source,
                                                    sources: sources, loans: loans)
                .to_h { |row| [row.fetch(:passage_id), row] }
-        results = passage_ids.filter_map do |id|
+        passage_ids.filter_map do |id|
           row = rows[id] and morph_hit(row, variant_set, filter, tier: tiers[id])
         end
-        attach_glosses(results.first(limit))
       end
 
       # The plain path's token glosses (TokenGlosses): one extra catalog read

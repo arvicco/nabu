@@ -608,11 +608,10 @@ module Query
       assert_nil searcher.incomplete_hint, "an in-MATCH filter cannot starve the window"
 
       downgrade_index!
-      starved = searcher_on_downgraded_index.run("aurora", sources: %w[nc], limit: 1)
-      assert_empty starved, "the pre-P81-3 catalog-side path starves exactly as it always did"
-      assert_equal Nabu::Query::CatalogJoin::INCOMPLETE_PAGE_HINT,
-                   searcher_on_downgraded_index.incomplete_hint,
-                   "…and arms the exhausted-window hint exactly as it always did"
+      walked = searcher_on_downgraded_index.run("aurora", sources: %w[nc], limit: 1)
+      assert_equal %w[urn:d:nc:1], walked.map(&:urn),
+                   "the pre-P81-3 catalog-side path starves its window, and the filtered walk completes it"
+      assert_nil searcher_on_downgraded_index.incomplete_hint, "the walk saw every match"
     end
 
     # A fresh searcher after downgrade_index! — the column feature-detect is
@@ -1240,14 +1239,14 @@ module Query
       assert_match(/corpus order/, searcher.incomplete_hint, "truncation is announced, never silent")
     end
 
-    def test_guard_starved_filtered_page_hints_the_scan_mode
+    def test_guard_starved_filtered_page_is_completed_by_the_filtered_walk
       dated("urn:a", "στρατηγος", -113, -113, place: "Oxyrhynchus")
       dated("urn:b", "στρατηγος", -30, 14, place: "Arsinoites")
       rebuild!
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
-      searcher.run("στρατηγος", place: "Arsinoites", ubiquity_threshold: 1)
-      assert_match(/--scan/, searcher.rank_note,
-                   "a guarded page thinned below limit by filters teaches the mode")
+      page = searcher.run("στρατηγος", place: "Arsinoites", ubiquity_threshold: 1)
+      assert_equal %w[urn:b:1], page.map(&:urn), "a guarded page thinned by filters is walked to completion"
+      assert_match(/corpus-order walk/, searcher.rank_note, "the note says the sample was completed")
     end
 
     # -- the --within geo-radius filter (P75 C-9, owner ruling) ----------------------
@@ -1577,9 +1576,20 @@ module Query
 
       query = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
       results = query.run("arma", license: "nc", limit: 1)
-      assert_empty results, "the inner window holds only filter-rejected rows (the P34 gate repro)"
-      assert_equal Nabu::Query::CatalogJoin::INCOMPLETE_PAGE_HINT, query.incomplete_hint,
-                   "an empty page with matches beyond the window must announce itself"
+      assert_equal %w[urn:d:grc:1], results.map(&:urn),
+                   "the inner window holds only filter-rejected rows (the P34 gate repro); the " \
+                   "filtered walk reaches the match beyond it"
+      assert_nil query.incomplete_hint, "the walk saw every match — no hint"
+      assert_match(/filters thinned the ranked window/, query.rank_note, "the page says how it was filled")
+    end
+
+    def test_exhausted_inner_window_with_a_cut_walk_reports_the_bound
+      seed_window_exhausting_corpus
+
+      query = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      assert_empty query.run("arma", license: "nc", limit: 1, walk_ceiling: 3)
+      assert_match(/--scan walks every match/, query.incomplete_hint,
+                   "an empty page over a cut walk must announce itself")
     end
 
     def test_unexhausted_window_under_filters_is_an_honest_empty
@@ -1846,9 +1856,9 @@ module Query
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
 
       results = searcher.run("arma", lang: "grc", limit: 1)
-      assert_empty results, "the pre-P42-3 window starves exactly as before (the historical P34 pin)"
-      assert_equal Nabu::Query::CatalogJoin::INCOMPLETE_PAGE_HINT, searcher.incomplete_hint,
-                   "…and announces itself exactly as before"
+      assert_equal %w[urn:d:grc:1], results.map(&:urn),
+                   "the pre-P42-3 window starves (the historical P34 pin) and the filtered walk completes it"
+      assert_nil searcher.incomplete_hint
       page = searcher.run("arma", lang: "lat", limit: 1)
       assert_equal %w[lat], page.map(&:language), "a filling lang filter serves the same page as today"
       assert_nil searcher.incomplete_hint
@@ -1945,9 +1955,9 @@ module Query
       searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
 
       results = searcher.run("arma", source: "nc", limit: 1)
-      assert_empty results, "the pre-P81-3 window starves exactly as before (the 2026-08-20 live defect)"
-      assert_equal Nabu::Query::CatalogJoin::INCOMPLETE_PAGE_HINT, searcher.incomplete_hint,
-                   "…and announces itself exactly as before"
+      assert_equal %w[urn:d:grc:1], results.map(&:urn),
+                   "the pre-P81-3 window starves (the 2026-08-20 live defect) and the filtered walk completes it"
+      assert_nil searcher.incomplete_hint
     end
 
     def test_guard_composes_with_the_source_filter
@@ -1995,6 +2005,16 @@ module Query
                    "the mid-run case: 六龍 sits mid-run and must match through the bigram lane"
       assert_equal %w[urn:d:han:1], search("乘六龍以").map(&:urn),
                    "longer substrings phrase across consecutive bigrams"
+    end
+
+    def test_cjk_substring_answers_the_walk_and_the_count_through_the_lane
+      cjk_seed!
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+
+      assert_equal %w[urn:d:han:1], searcher.run_scan("六龍", lang: "lzh").map(&:urn),
+                   "--scan walks the bigram lane too — a mid-run substring is no false empty"
+      assert_equal 1, searcher.count("六龍"), "the count sees the lane's substring match"
+      assert_equal 0, searcher.count("六龍", license: "nc"), "…through the catalog filters"
     end
 
     def test_cjk_snippet_brackets_the_substring_in_stored_text
@@ -2462,6 +2482,84 @@ module Query
       assert_empty search("qulo")
       assert_empty search("man", sources: %w[quranic-corpus open]),
                    "a source list (an axis) mixing in Arabic-script shelves is not a Buckwalter scope"
+    end
+
+    # -- filtered pages never answer a false "no matches" --------------------
+    # The live failure: `search Venus --place Pompeii --from 1 --to 79`
+    # printed "no matches" while --scan found the inscriptions at once —
+    # the catalog-side filters thinned a bounded window (ranked, or the
+    # guard's sample) of a common term to nothing. A short filtered page is
+    # now completed by walking the term's matches in corpus order through
+    # the same filters, so an empty page means the walk saw every match.
+
+    # +undated+ short Latin rows (they outrank and outnumber everything),
+    # then ONE long Pompeian row dated 50–60 CE — last in corpus order.
+    def seed_common_term_with_a_rare_filtered_hit(undated: 30)
+      lat = make_document(source: @open, urn: "urn:v:lat", language: "lat")
+      undated.times do |i|
+        make_passage(lat, urn: "urn:v:lat:#{i}", text: "venus #{i}", sequence: i, language: "lat")
+      end
+      pompeii = make_document(source: @open, urn: "urn:v:cil", language: "lat")
+      make_passage(pompeii, urn: "urn:v:cil:1", sequence: 0, language: "lat",
+                            text: "venus pompeiana sits far down the rank because this wall text is long")
+      @catalog[:document_axes].insert(document_id: pompeii.id, not_before: 50, not_after: 60,
+                                      precision: "x", place_name: "Pompeii", axis_source: "edr")
+      rebuild!
+    end
+
+    def test_ranked_window_thinned_by_filters_is_completed_by_the_filtered_walk
+      seed_common_term_with_a_rare_filtered_hit
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+
+      results = searcher.run("venus", place: "Pompeii", from: 1, to: 79, limit: 1)
+      assert_equal %w[urn:v:cil:1], results.map(&:urn),
+                   "the filtered match beyond the ranked window is found without --scan"
+      assert_nil searcher.incomplete_hint, "the walk saw every match — the page is complete"
+      assert_match(/walk/, searcher.rank_note.to_s, "the completed page says how it was filled")
+    end
+
+    def test_sampled_page_thinned_by_filters_is_completed_by_the_filtered_walk
+      seed_common_term_with_a_rare_filtered_hit
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext, rng: ::Random.new(7))
+
+      results = searcher.run("venus", place: "Pompeii", from: 1, to: 79, limit: 1, ubiquity_threshold: 2)
+      assert_equal %w[urn:v:cil:1], results.map(&:urn),
+                   "a term above the ubiquity threshold + a place filter returns the known hit"
+      assert_nil searcher.incomplete_hint
+      assert_match(/too common to rank/, searcher.rank_note)
+    end
+
+    def test_an_empty_filtered_page_after_a_whole_walk_is_the_truth
+      seed_common_term_with_a_rare_filtered_hit
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+
+      assert_empty searcher.run("venus", place: "Herculaneum", limit: 1)
+      assert_nil searcher.incomplete_hint, "every match was walked — this 'no matches' is honest"
+      assert_empty searcher.run("venus", place: "Herculaneum", limit: 1, ubiquity_threshold: 2)
+      assert_nil searcher.incomplete_hint, "the sampled path walks too before it says nothing"
+    end
+
+    def test_a_bounded_walk_says_it_was_bounded_and_names_the_flag_that_walks_everything
+      seed_common_term_with_a_rare_filtered_hit
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+
+      results = searcher.run("venus", place: "Pompeii", limit: 1, walk_ceiling: 5)
+      assert_empty results, "the ceiling fell before the Pompeian row"
+      assert_match(/first 5 matches/, searcher.incomplete_hint, "the bound is named")
+      assert_match(/--scan/, searcher.incomplete_hint, "and the flag that walks everything")
+    end
+
+    def test_count_totals_the_matches_under_the_filters
+      seed_common_term_with_a_rare_filtered_hit
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+
+      assert_equal 31, searcher.count("venus"), "no filter: the whole match set"
+      assert_equal 1, searcher.count("venus", place: "Pompeii", from: 1, to: 79)
+      assert_equal 0, searcher.count("venus", place: "Herculaneum")
+      assert_equal 31, searcher.count("venus", lang: "lat"), "an index-side filter counts in the MATCH"
+      assert_equal 0, searcher.count("venus", license: "nc")
+      assert_equal 1, searcher.count("venus", place: "Pompeii", scan_page: 4),
+                   "the counting walk pages through every match"
     end
   end
 end
