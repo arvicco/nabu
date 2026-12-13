@@ -1,0 +1,45 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Files are github.com/dfhg-project/volume_<n>, the master branch of each of
+# the six repositories (README.md): the EpiDoc files and the volume README
+# whole, the LOFTS → CITE concordance trimmed (a rejected-grain specimen).
+source: dfhg
+# adapter_test is null: the concordance is a documented TRIM (whole: false).
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: volume_1/README.md
+    url: https://raw.githubusercontent.com/dfhg-project/volume_1/master/README.md
+    whole: true
+    trim: none
+  - path: volume_1/data/epidoc_xml/ACUSILAUS.xml
+    url: https://raw.githubusercontent.com/dfhg-project/volume_1/master/data/epidoc_xml/ACUSILAUS.xml
+    whole: true
+    trim: none
+  - path: volume_1/lofts_cite_urns_dfhg1.csv
+    url: https://raw.githubusercontent.com/dfhg-project/volume_1/master/lofts_cite_urns_dfhg1.csv
+    whole: false
+    trim: the header line and the first five rows — the rejected concordance's specimen
+  - path: volume_2/data/epidoc_xml/ANAXIS_BOEOTUS.xml
+    url: https://raw.githubusercontent.com/dfhg-project/volume_2/master/data/epidoc_xml/ANAXIS_BOEOTUS.xml
+    whole: true
+    trim: none
+  - path: volume_2/data/epidoc_xml/ARISTAGORAS_MILESIUS.xml
+    url: https://raw.githubusercontent.com/dfhg-project/volume_2/master/data/epidoc_xml/ARISTAGORAS_MILESIUS.xml
+    whole: true
+    trim: none
+  - path: volume_2/data/epidoc_xml/DIONYSIUS_HALICARNASSENSIS.xml
+    url: https://raw.githubusercontent.com/dfhg-project/volume_2/master/data/epidoc_xml/DIONYSIUS_HALICARNASSENSIS.xml
+    whole: true
+    trim: none
+  - path: volume_2/data/xml/ANAXIS_BOEOTUS.xml
+    url: https://raw.githubusercontent.com/dfhg-project/volume_2/master/data/xml/ANAXIS_BOEOTUS.xml
+    whole: true
+    trim: none
+  - path: volume_3/data/epidoc_xml/C._ACILIUS_GLABRIO.xml
+    url: https://raw.githubusercontent.com/dfhg-project/volume_3/master/data/epidoc_xml/C._ACILIUS_GLABRIO.xml
+    whole: true
+    trim: none
+  - path: volume_5_2/data/epidoc_xml/GREGOIRE_MAGISTROS_DUC_DE_LA_MESOPOTAMIE.xml
+    url: https://raw.githubusercontent.com/dfhg-project/volume_5_2/master/data/epidoc_xml/GREGOIRE_MAGISTROS_DUC_DE_LA_MESOPOTAMIE.xml
+    whole: true
+    trim: none
