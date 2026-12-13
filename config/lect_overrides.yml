@@ -69,6 +69,19 @@ sources:
   digiliblt:
     # The corpus is defined as "testi latini tardoantichi" — certain.
     lat: { lect: "lat:late", tier: certain }
+  csel:
+    # The Corpus Scriptorum Ecclesiasticorum Latinorum is by its own title
+    # and scope the Latin of the Church writers from Tertullian (c. 200) to
+    # the end of antiquity — the registry's lat:late band [200, 600] holds
+    # the bulk (Cyprian, Lactantius, Hilary, Ambrose, Augustine, Jerome,
+    # Cassian, Salvian, Ennodius, Boethius, the Christian poets). Tier
+    # APPROXIMATION, not certain: the series also prints a few early-medieval
+    # authors past the band — Adamnan and Bede (De locis sanctis, 7th–8th
+    # c.), Remigius of Auxerre's commentary on Sedulius (9th c.) and Petrus
+    # Diaconus' De locis sanctis (12th c.). The church register (lat/ecc) is
+    # not claimed — Boethius' Consolatio and the Isagoge commentary are
+    # philosophy, Minucius and Arnobius address pagans.
+    lat: { lect: "lat:late", tier: approximation }
   digiliblt-tei:
     # The same library's texts that its lemmatized lane cannot carry —
     # "testi latini tardoantichi" by the corpus's definition (the digiliblt

@@ -2003,7 +2003,314 @@ sources:
       #                                              head: the taxonomy splits no biography sub)
       "phi1351.phi005": historiography             # Tacitus, Historiae
       "tlg0031.tlg027": scripture                  # the Vulgate Apocalypse (the vulgate source's fold)
-  adl:                # census 2026-12-07: the 161 FRI volumes with text, whole-tree dry parse
+  csel:                # census 2026-12-13: the 271 editions (264 works) of the pinned clone, whole dry parse
+    # No genre field upstream (no textClass, no dct:type; the __cts__ records
+    # carry title/label/description only); each work id is one known work,
+    # keyed by its CTS work (metadata cts_work) — the treebank shape. The
+    # house heads for patristic prose: theology/polemic = against a named
+    # opponent or sect (Manichees, Donatists, Pelagians, Arians, Marcion,
+    # Jews), theology/apologetics = the faith defended outward to pagans,
+    # theology/treatise = doctrine or Christian life argued, exegesis =
+    # writing on a biblical book or verse, sermon = composed for preaching.
+    # Biblical verse narrative folds to literary/narrative/epic.
+    metadata: [cts_work]
+    map:
+      # -- Ambrose, Ambrosiaster
+      "stoa0022.stoa014": exegesis                 # Apologia altera prophetae David — on Psalm 50
+      "stoa0022.stoa015": exegesis                 # Apologia prophetae David — on David's penance and Psalm 50
+      "stoa0022.stoa019": exegesis                 # De benedictionibus patriarcharum — on Genesis 49
+      "stoa0022.stoa021": exegesis                 # De Cain et Abel — on Genesis 4
+      "stoa0022.stoa025": sermon                   # De Helia et ieiunio — Lenten sermons on fasting
+      "stoa0022.stoa029": sermon                   # De fuga saeculi — a preached moral address
+      "stoa0022.stoa032": exegesis                 # De interpellatione Iob et David — on Job and the Psalms
+      "stoa0022.stoa034": exegesis                 # De Iacob et vita beata — on the Jacob cycle
+      "stoa0022.stoa035": exegesis                 # De Ioseph — on the Joseph story
+      "stoa0022.stoa038": sermon                   # De Nabuthae — a sermon on 1 Kings 21 against avarice
+      "stoa0022.stoa039": exegesis                 # De Noe — on the Flood narrative
+      "stoa0022.stoa042": exegesis                 # De paradiso — on Genesis 2–3
+      "stoa0022.stoa044": sermon                   # De Tobia — sermons against usury
+      "stoa0022.stoa048": exegesis                 # Explanatio psalmorum XII
+      "stoa0022.stoa051": exegesis                 # Expositio evangelii secundum Lucam
+      "stoa0022.stoa052": exegesis                 # Expositio psalmi CXVIII
+      "stoa0022.stoa054": exegesis                 # Exameron — homilies on the six days of creation, read
+      #                                              as the commentary they are
+      "stoa0022a.stoa001": exegesis                # Quaestiones Veteris et Novi Testamenti — questions on
+      #                                              scripture
+      # -- Arnobius, Augustine
+      "stoa0034.stoa001": theology/apologetics     # Arnobius, Adversus nationes — against the pagans
+      "stoa0040.stoa001": literary/diary/memoir   # Confessiones — the life told as confession to God
+      "stoa0040.stoa001a": exegesis                # Adnotationes in Iob
+      "stoa0040.stoa003": theology/apologetics     # De civitate dei — the answer to the pagans after 410
+      "stoa0040.stoa006": catechesis               # De fide et symbolo — an exposition of the creed
+      "stoa0040.stoa011": letter                   # Epistulae
+      "stoa0040.stoa014a": theology/polemic        # Breviculus collationis — the anti-Donatist summary of
+      #                                              the Carthage conference of 411
+      "stoa0040.stoa015b": theology/polemic        # Commonitorium — on receiving converted Manichees
+      "stoa0040.stoa016": philosophy/dialogue      # Contra Academicos — the Cassiciacum dialogue
+      "stoa0040.stoa017": theology/polemic         # Contra Adimantum — anti-Manichaean
+      "stoa0040.stoa019": theology/polemic         # Contra Cresconium — anti-Donatist
+      "stoa0040.stoa020": theology/polemic         # Epistula ad catholicos de secta Donatistarum
+      "stoa0040.stoa021": theology/polemic         # Contra duas epistulas Pelagianorum
+      "stoa0040.stoa021a": theology/polemic        # Contra epistulam fundamenti — anti-Manichaean
+      "stoa0040.stoa023": theology/polemic         # Contra epistulam Parmeniani — anti-Donatist
+      "stoa0040.stoa024": theology/polemic         # Contra Faustum — anti-Manichaean
+      "stoa0040.stoa024b": theology/polemic        # Contra Fortunatum — the record of the debate of 392
+      "stoa0040.stoa025": theology/polemic         # Contra Gaudentium — anti-Donatist
+      "stoa0040.stoa027": theology/polemic         # Contra litteras Petiliani — anti-Donatist
+      "stoa0040.stoa029": theology/treatise        # Contra mendacium — the ethics of lying
+      "stoa0040.stoa029a": theology/polemic        # Contra partem Donati post gesta
+      "stoa0040.stoa031": theology/polemic         # Contra Secundinum — anti-Manichaean
+      "stoa0040.stoa031a": theology/polemic        # Contra Felicem — anti-Manichaean
+      "stoa0040.stoa032": catechesis               # De agone christiano — faith and life for the simple
+      "stoa0040.stoa033": theology/treatise        # De natura et origine animae
+      "stoa0040.stoa033a": theology/polemic        # De baptismo — anti-Donatist
+      "stoa0040.stoa034": philosophy/dialogue      # De beata vita — the Cassiciacum dialogue
+      "stoa0040.stoa035": theology/treatise        # De bono coniugali
+      "stoa0040.stoa035a": theology/treatise       # De bono viduitatis
+      "stoa0040.stoa036": theology/treatise        # De coniugiis adulterinis
+      "stoa0040.stoa037": exegesis                 # De consensu evangelistarum — the harmony of the Gospels
+      "stoa0040.stoa037a": theology/treatise       # De continentia
+      "stoa0040.stoa037c": theology/treatise       # De cura pro mortuis gerenda
+      "stoa0040.stoa038a": theology/treatise       # De divinatione daemonum
+      "stoa0040.stoa040": theology/polemic         # De duabus animabus — anti-Manichaean
+      "stoa0040.stoa041": theology/treatise        # De fide et operibus
+      "stoa0040.stoa042": exegesis                 # De Genesi ad litteram imperfectus liber
+      "stoa0040.stoa042a": exegesis                # De Genesi ad litteram
+      "stoa0040.stoa044": theology/polemic         # De gestis Pelagii
+      "stoa0040.stoa046": theology/polemic         # De gratia Christi — anti-Pelagian
+      "stoa0040.stoa050": theology/treatise        # De mendacio
+      "stoa0040.stoa053": theology/polemic         # De natura boni — anti-Manichaean
+      "stoa0040.stoa054": theology/polemic         # De natura et gratia — against Pelagius' De natura
+      "stoa0040.stoa055": theology/treatise        # De opere monachorum
+      "stoa0040.stoa056": philosophy/dialogue      # De ordine — the Cassiciacum dialogue
+      "stoa0040.stoa056a": theology/polemic        # De nuptiis et concupiscentia — anti-Pelagian
+      "stoa0040.stoa056b": theology/treatise       # De patientia
+      "stoa0040.stoa056c": theology/polemic        # De peccato originali — anti-Pelagian
+      "stoa0040.stoa057": theology/polemic         # De peccatorum meritis — anti-Pelagian
+      "stoa0040.stoa057a": theology/polemic        # De perfectione iustitiae hominis — anti-Pelagian
+      "stoa0040.stoa060": theology/treatise        # De sancta virginitate
+      "stoa0040.stoa062": theology/treatise        # De spiritu et littera
+      "stoa0040.stoa063": theology/polemic         # De unico baptismo — anti-Donatist
+      "stoa0040.stoa064": theology/polemic         # De utilitate credendi — to a Manichee friend
+      "stoa0040.stoa066c": theology/polemic        # Gesta cum Emerito — the Caesarea encounter of 418
+      "stoa0040.stoa070": exegesis                 # Locutiones in Heptateuchum
+      "stoa0040.stoa070a": theology/polemic        # Libellus adversus Fulgentium Donatistam
+      "stoa0040.stoa072": [literary/poetry, theology/polemic]  # Psalmus contra partem Donati — an
+      #                                              abecedarian song against the Donatists
+      "stoa0040.stoa074": exegesis                 # Quaestiones in Heptateuchum
+      "stoa0040.stoa077": theology                 # Retractationes — the review of his own writings
+      #                                              (the bare head: no sub names a self-revision)
+      "stoa0040.stoa077c": sermon                  # Sermo ad Caesariensis ecclesiae plebem
+      "stoa0040.stoa077d": sermon                  # Sermo de Rusticiano subdiacono
+      "stoa0040.stoa080": catechesis               # Speculum — biblical precepts compiled for instruction
+      "stoa0040.stoa080a": catechesis              # Liber de divinis scripturis (ps.-Augustine) — the same
+      # -- letters and dossiers of the councils and the popes
+      "stoa0045a.stoa001": letter/official         # Collectio Avellana — letters of emperors and popes
+      "stoa0149b.stoa002": letter/official         # Collectanea antiariana Parisina — synodal letters and
+      #                                              documents of the Arian controversy
+      "stoa0149b.stoa005": letter/official         # Liber ad Constantium — an address to the emperor
+      "stoa0149b.stoa007": letter/official         # the Sardican synod's letter to Constantius
+      "stoa0215a.stoa002": legal/court             # Appendix decem monumentorum — the proceedings and
+      #                                              imperial letters of the Donatist inquiries
+      "stoa0104a.stoa013": legal                   # Sententiae episcoporum — the bishops' votes at the
+      #                                              Carthage council of 256, a conciliar record
+      # -- the Holy Land: pilgrims and descriptions
+      "stoa0007.stoa002": literary/diary/travelogue  # Adamnan, De locis sanctis — Arculf's pilgrimage
+      "stoa0028e.stoa001": literary/diary/travelogue  # the Piacenza pilgrim's Itinerarium (both recensions)
+      "stoa0054.stoa001a": literary/diary/travelogue  # Bede, De locis sanctis — the pilgrim's guide
+      "stoa0111.stoa001": literary/diary/travelogue  # Egeria's Peregrinatio
+      "stoa0117p.stoa001": literary/diary/travelogue  # De situ Hierusolimitanae urbis
+      "stoa0227b.stoa001": literary/diary/travelogue  # Petrus Diaconus, De locis sanctis
+      "stoa0278a.stoa001": literary/diary/travelogue  # Theodosius, De situ terrae sanctae
+      "stoa0329.stoa001": literary/diary/travelogue  # Itinerarium Burdigalense — the Bordeaux pilgrim
+      "stoa0329c.stoa001": literary/diary/travelogue  # Breviarius de Hierosolyma
+      # -- Boethius, Cassian, Claudianus Mamertus
+      "stoa0058.stoa001": philosophy               # De consolatione philosophiae
+      "stoa0058.stoa007": philosophy/commentary    # In Isagogen Porphyrii commenta (both editions)
+      "stoa0076c.stoa001": literary/wisdom/dialogue  # Conlationes — the conferences of the desert abbots
+      "stoa0076c.stoa002": catechesis              # Institutiones — the monastic rule of life
+      "stoa0076c.stoa003": theology/polemic        # De incarnatione contra Nestorium
+      "stoa0089a.stoa001": theology/treatise       # De statu animae
+      "stoa0089a.stoa002": letter                  # Epistolae
+      # -- Cyprian and Pseudo-Cyprian
+      "stoa0104a.stoa001": theology/treatise       # Ad Donatum — on the grace of baptism
+      "stoa0104a.stoa002": theology/apologetics    # Ad Demetrianum — answer to a pagan accuser
+      "stoa0104a.stoa003": theology/treatise       # De bono patientiae
+      "stoa0104a.stoa004": theology/treatise       # De habitu virginum
+      "stoa0104a.stoa005": theology/treatise       # Ad Fortunatum de exhortatione martyrii
+      "stoa0104a.stoa006": theology/apologetics    # Quod idola dii non sint
+      "stoa0104a.stoa007": theology/treatise       # De lapsis
+      "stoa0104a.stoa008": sermon                  # De mortalitate — an address in the plague
+      "stoa0104a.stoa009": theology/treatise       # De opere et eleemosynis
+      "stoa0104a.stoa010": theology/treatise       # De ecclesiae catholicae unitate
+      "stoa0104a.stoa011": theology/treatise       # De zelo et livore
+      "stoa0104a.stoa012": letter                  # Epistulae
+      "stoa0104a.stoa014": theology/polemic        # Testimonia ad Quirinum — proof-texts against the Jews
+      "stoa0104a.stoa015": exegesis                # De dominica oratione — on the Lord's Prayer
+      "stoa0104p.stoa001": theology/polemic        # Ad Novatianum
+      "stoa0104p.stoa002": theology/polemic        # Ad Vigilium de iudaica incredulitate
+      "stoa0104p.stoa003": literary/poetry         # Carmina
+      "stoa0104p.stoa005": theology/treatise       # De bono pudicitiae
+      "stoa0104p.stoa006": theology/treatise       # De duplici martyrio
+      "stoa0104p.stoa007": theology/treatise       # De laude martyrii
+      "stoa0104p.stoa008": theology/polemic        # De montibus Sina et Sion, adversus Iudaeos
+      "stoa0104p.stoa009": scholarly/astronomy     # De pascha computus — the Easter reckoning
+      "stoa0104p.stoa010": theology/polemic        # De rebaptismate
+      "stoa0104p.stoa011": theology/treatise       # De singularitate clericorum
+      "stoa0104p.stoa013": theology/treatise       # De spectaculis
+      "stoa0104p.stoa014": theology/treatise       # De XII abusivis saeculi
+      "stoa0104p.stoa015": hymn-prayer/prayer      # Oratio II
+      "stoa0104p.stoa016": letter                  # Epistulae
+      "stoa0104p.stoa018": sermon                  # De aleatoribus — a homily against dice-players
+      "stoa0104p.stoa019": hymn-prayer/prayer      # Oratio I
+      "stoa0104p.stoa020": theology/polemic        # Adversus Iudaeos
+      "stoa0104p.stoa021": literary/poetry         # Ad quendam senatorem — a verse invective
+      # -- the Christian poets (CSEL 16, 23, 24, 10 …)
+      "phi9500.phi035": funerary/epitaph           # Epitaphium Ennodii — his verse epitaph
+      "stoa0096.stoa003": literary/poetry          # Commodian, Instructiones — acrostic verse
+      "stoa0096.stoa004": literary/poetry          # Commodian, Carmen apologeticum
+      "stoa0104c.stoa001": literary/narrative/epic  # Cyprianus Gallus, Heptateuchos — the biblical epic
+      "stoa0149p.stoa002": literary/poetry         # De martyrio Maccabaeorum — a verse passion
+      "stoa0149p.stoa003": literary/narrative/epic  # In Genesin ad Leonem papam — hexameter Genesis
+      "stoa0169a.stoa002": literary/narrative/epic  # Juvencus, Evangeliorum libri IV — the Gospel epic
+      "stoa0171.stoa001": literary/poetry          # De ave phoenice
+      "stoa0171.stoa004": literary/poetry          # Carmen de passione Domini
+      "stoa0195a.stoa002": literary/poetry         # Mavortius, De ecclesia — hexameters on a church
+      "stoa0215b.stoa001": literary/poetry         # Orientius, Commonitorium — elegiac moral exhortation
+      "stoa0215b.stoa002": literary/poetry         # Orientius, Carmina
+      "stoa0215b.stoa003": hymn-prayer/prayer      # Orientius, Orationes
+      "stoa0222a.stoa001": literary/poetry         # Epigramma Paulini — a verse dialogue on morals
+      "stoa0223.stoa001": literary/poetry          # Paulinus of Nola, Carmina
+      "stoa0223a.stoa001": literary/diary/memoir   # Paulinus of Pella, Eucharisticus — verse autobiography
+      "stoa0224b.stoa001": hagiography/vita        # Paulinus of Périgueux, De vita s. Martini — in verse
+      "stoa0224b.stoa002": literary/poetry         # De visitatione nepotuli sui
+      "stoa0224b.stoa003": literary/poetry         # De orantibus — verses for a church's worshippers
+      "stoa0233h.stoa001": literary/poetry         # Pomponius, Versus ad gratiam Domini — a Vergilian cento
+      "stoa0234f.stoa001": literary/narrative/epic  # Proba, Cento — biblical history in Vergil's lines
+      "stoa0252.stoa001": hymn-prayer/hymn         # Sedulius, Hymnus II (A solis ortus cardine)
+      "stoa0252.stoa002": literary/narrative/epic  # Sedulius, Carmen paschale
+      "stoa0252.stoa003": literary/poetry          # De verbi incarnatione; the Carmina ad Sedulium
+      #                                              spectantia filed under the same id
+      "stoa0252.stoa006": letter                   # Sedulius, the letters to Macedonius (both editions)
+      "stoa0252.stoa007": hymn-prayer/hymn         # Sedulius, Hymnus I
+      "stoa0252.stoa008": literary/narrative       # Opus paschale — the prose rewriting of the Carmen
+      "stoa0276.stoa006": literary/poetry          # Carmen de Iona et Ninive
+      "stoa0276.stoa010": literary/poetry          # Carmen de Sodoma
+      "stoa0292a.stoa004": literary/poetry         # De Machabaeis — a verse passion
+      "stoa0292b.stoa001": literary/narrative/epic  # Claudius Marius Victor, Alethia — Genesis epic
+      # -- Ennodius
+      "stoa0114a.stoa001": ritual/liturgy          # Benedictio cerei I — the Easter candle blessing
+      "stoa0114a.stoa002": ritual/liturgy          # Benedictio cerei II
+      "stoa0114a.stoa003": literary/poetry         # Carmina
+      "stoa0114a.stoa004": oratory                 # Dictiones — declamations and school speeches
+      "stoa0114a.stoa005": hagiography/vita        # Vita Antonii monachi Lerinensis
+      "stoa0114a.stoa006": oratory                 # Panegyricus Theodorico regi dictus
+      "stoa0114a.stoa007": literary/wisdom         # Paraenesis didascalica — counsel on study, to
+      #                                              Ambrosius and Beatus
+      "stoa0114a.stoa008": letter                  # Epistulae
+      "stoa0114a.stoa011": literary/diary/memoir   # Eucharisticum de vita sua
+      "stoa0114a.stoa012": theology/polemic        # Libellus pro synodo — the Symmachan schism
+      "stoa0114a.stoa013": legal/petition          # Petitorium — the petition freeing the boy Gerontius
+      "stoa0114a.stoa014": legal/law               # Praeceptum — an episcopal ordinance on cellulani
+      "stoa0114a.stoa015": hagiography/vita        # Vita Epiphanii
+      # -- Eucherius, Eugippius, Evagrius, Evodius, Faustus, Filastrius, Firmicus
+      "stoa0117.stoa001": theology/treatise        # De laude eremi — the desert life praised
+      "stoa0117.stoa002": exegesis                 # Formulae spiritalis intellegentiae — the allegorical
+      #                                              senses of biblical words
+      "stoa0117.stoa003": exegesis                 # Instructiones — questions on hard passages
+      "stoa0117.stoa004": hagiography/martyrdom    # Passio Acaunensium martyrum
+      "stoa0119.stoa001": hagiography/vita         # Vita Severini
+      "stoa0119.stoa002": letter                   # Epistula ad Probam — the dedication of the Excerpta
+      "stoa0119.stoa003": theology                 # Excerpta ex operibus Augustini — an anthology of
+      #                                              Augustine (the bare head)
+      "stoa0120c.stoa001": theology/polemic        # Altercatio Simonis et Theophili — Christian against Jew
+      "stoa0120d.stoa001": theology/polemic        # De fide contra Manichaeos
+      "stoa0121g.stoa001": theology/treatise       # Faustus of Riez, De gratia
+      "stoa0121g.stoa002": theology/treatise       # De Spiritu Sancto
+      "stoa0121g.stoa003": letter                  # Epistulae
+      "stoa0121g.stoa004": sermon                  # Sermones
+      "stoa0121g.stoa005": theology/treatise       # De ratione fidei
+      "stoa0122a.stoa001": theology/polemic        # Filastrius, Diversarum hereseon liber — the catalogue
+      #                                              of heresies
+      "stoa0123a.stoa001": theology/apologetics    # Firmicus Maternus, De errore profanarum religionum
+      # -- Hilary of Poitiers, Hilary of Arles, Pseudo-Hilary
+      "stoa0149b.stoa001": exegesis                # Tractatus super psalmos
+      "stoa0149b.stoa003": theology                # Fragmenta minora (the bare head)
+      "stoa0149b.stoa004": hymn-prayer/hymn        # Hymni
+      "stoa0149b.stoa006": theology/polemic        # Adversum Valentem et Ursacium — anti-Arian
+      "stoa0149b.stoa009": exegesis                # Tractatus mysteriorum — Old Testament types
+      "stoa0149c.stoa001": letter                  # Hilary of Arles, Epistulae ad Eucherium
+      "stoa0149p.stoa001": exegesis                # De evangelio
+      # -- Jerome, Lactantius, Lucifer, Minucius, Optatus, Orosius
+      "stoa0162.stoa004": letter                   # Jerome, Epistulae
+      "stoa0162.stoa024": exegesis                 # In Hieremiam
+      "stoa0171.stoa002": historiography           # De mortibus persecutorum
+      "stoa0171.stoa006": theology/treatise        # De ira Dei
+      "stoa0171.stoa007": theology/treatise        # De opificio Dei
+      "stoa0171.stoa008": theology/apologetics     # Epitome divinarum institutionum
+      "stoa0171.stoa009": theology/apologetics     # Divinae institutiones
+      "stoa0180a.stoa001": theology/polemic        # Lucifer, De non conveniendo cum haereticis
+      "stoa0180a.stoa002": theology/polemic        # De non parcendo in Deum delinquentibus
+      "stoa0180a.stoa003": theology/polemic        # De regibus apostaticis
+      "stoa0180a.stoa004": theology/polemic        # De sancto Athanasio
+      "stoa0180a.stoa005": letter                  # Epistulae
+      "stoa0180a.stoa006": theology/polemic        # Moriendum esse pro Dei filio
+      "stoa0203.stoa001": theology/apologetics     # Minucius Felix, Octavius — the apologetic dialogue
+      "stoa0215a.stoa001": theology/polemic        # Optatus, against Parmenian the Donatist
+      "stoa0215c.stoa001": historiography          # Orosius, Historiae adversum paganos
+      "stoa0215c.stoa002": theology/polemic        # Liber apologeticus — against Pelagius
+      "stoa0215c.stoa003": theology/polemic        # Commonitorium — on the Priscillianists and Origenists
+      # -- Paulinus of Nola, Pontius, Priscillian, Remigius, Rufinus, Ruricius, Rusticus
+      "stoa0223.stoa002": letter                   # Paulinus of Nola, Epistulae
+      "stoa0233d.stoa001": hagiography/vita        # Pontius, Vita Cypriani
+      "stoa0233d.stoa002": hagiography/martyrdom   # Acta proconsularia Cypriani
+      "stoa0234e.stoa001": exegesis                # Priscillian, Canones in Pauli epistulas
+      "stoa0234e.stoa002": theology/treatise       # Tractatus undecim
+      "stoa0241d.stoa002": scholarly/commentary    # Remigius, on Sedulius' Carmen paschale — a school
+      #                                              commentary on a poem
+      "stoa0244d.stoa005": sermon                  # Rufinus' Latin of Gregory Nazianzen's orations
+      "stoa0245a.stoa001": letter                  # Ruricius, Epistulae
+      "stoa0245c.stoa001": letter                  # Rusticus, Epistula ad Eucherium
+      # -- Salvian, Secundinus, Sulpicius Severus, Tertullian, the Victors, Josephus
+      "stoa0249a.stoa002": theology/treatise       # Salvian, De gubernatione Dei
+      "stoa0249a.stoa003": letter                  # Epistulae (both editions)
+      "stoa0249a.stoa004": theology/treatise       # Ad ecclesiam
+      "stoa0251.stoa001": letter                   # Secundinus' letter to Augustine
+      "stoa0270.stoa001": historiography/chronicle  # Sulpicius Severus, Chronica
+      "stoa0270.stoa002": hagiography/vita         # Vita Martini
+      "stoa0270.stoa003": hagiography              # Dialogi — Martin's deeds in dialogue form
+      "stoa0270.stoa005": letter                   # Epistulae tres
+      "stoa0270p.stoa001": letter                  # Epistulae septem (ps.-Sulpicius)
+      "stoa0275.stoa002": theology/apologetics     # Tertullian, Ad nationes
+      "stoa0275.stoa004": theology/polemic         # Adversus Hermogenem
+      "stoa0275.stoa006": theology/polemic         # Adversus Marcionem
+      "stoa0275.stoa007": theology/polemic         # Adversus Praxean
+      "stoa0275.stoa008": theology/polemic         # Adversus Valentinianos
+      "stoa0275.stoa010": theology/treatise        # De anima
+      "stoa0275.stoa011": theology/treatise        # De baptismo
+      "stoa0275.stoa017": theology/treatise        # De idololatria
+      "stoa0275.stoa018": theology/polemic         # De ieiunio adversus psychicos
+      "stoa0275.stoa020": theology/treatise        # De oratione
+      "stoa0275.stoa023": theology/treatise        # De patientia
+      "stoa0275.stoa025": theology/polemic         # De pudicitia — against the bishop's edict
+      "stoa0275.stoa026": theology/polemic         # De resurrectione carnis
+      "stoa0275.stoa027": theology/treatise        # De spectaculis
+      "stoa0275.stoa028": theology/apologetics     # De testimonio animae
+      "stoa0275.stoa030": theology/polemic         # Scorpiace — against the Gnostics
+      "stoa0276.stoa003": theology/polemic         # Adversus omnes haereses (ps.-Tertullian)
+      "stoa0292d.stoa001": historiography          # Victor of Vita, Historia persecutionis
+      "stoa0292e.stoa001": exegesis                # Victorinus of Poetovio, Commentarii in Apocalypsin
+      "stoa0292e.stoa002": exegesis                # Tractatus de fabrica mundi — on the days of creation
+      "stoa0292p.stoa001": hagiography/martyrdom   # Passio septem monachorum
+      "stoa0292p.stoa002": administrative/list     # Notitia provinciarum et civitatum Africae — the 484
+      #                                              list of bishops by province
+      "tlg0526.tlg003": theology/apologetics       # Josephus, Contra Apionem in the Cassiodoran Latin (the
+      #                                              josephus-latin fold)
+    deliberate:
+      "stoa0149b.stoa008": "Hilary's Spuria: the dubious pieces of CSEL 65 in one file — letter, hymns
+        and fragments, no one genre"
+      "stoa0171.stoa010": "Lactantius' Fragmenta: scattered remains of lost works, no one genre"
+  adl:              # census 2026-12-07: the 161 FRI volumes with text, whole-tree dry parse
     # No genre field upstream (no keywords, no textClass): the encoding is
     # the label. "form" = the encoding holding the largest share of the
     # volume's l/p characters, "form_also" a second one holding ≥ 25 %

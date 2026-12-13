@@ -183,6 +183,8 @@ module Nabu
           "corpus-oudnederlands" => :bounds_keys,
           "croala" => :year_range,
           "cs-wikisource" => :edition_year_text,
+          "csel" => :edition_year_text, # the Perseus family: the CSEL volume's imprint year (class
+          #                               edition); the asset dates no work and no author
           "ctilc" => :structured,
           "cy-wikisource" => :edition_year_text, # P140: the scan Index Year= print year
           #                                         (1547–1800 prints + the censused later

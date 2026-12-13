@@ -1,0 +1,16 @@
+sources:
+  csel:
+    # kind is machine-postured by the kind_map rule (metadata cts_work: one fold per work —
+    # 262 of 264 works; Hilary's Spuria and Lactantius' Fragmenta declared deliberate). lect
+    # is machine-postured by the lect_overrides row (lat → lat:late, tier approximation).
+    dating: {posture: dated, note: "the dates are the CSEL volumes' IMPRINT years, not the
+        works' dates: the sourceDesc imprint year (metadata source_date → date_class edition;
+        dry parse 2026-12-13: 271 of 271 editions, 1866–1934). The asset dates no work and no
+        author — the __cts__ records carry title, label and the printed volume only, the
+        headers only the 2014 encoding date and the imprint. No composition date is claimed.
+        The house reads an edition-class lane as `dated` (the perseus-latin precedent); the
+        class label carries the caveat"}
+    places: {posture: unplaced, note: "the header names only the PRINTING place (imprint
+        pubPlace: Vienna, Prague, Leipzig), never an origin; the asset carries no place of
+        composition or find"}
+    script: {posture: implied}

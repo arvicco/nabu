@@ -1,0 +1,66 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Files are the csel-dev repository at
+# commit 2813e3a5 (README.md): the __cts__.xml catalog files and four
+# editions whole, two files trimmed (headers verbatim).
+source: csel
+# adapter_test is null: two files are documented TRIMS (whole: false), so a
+# count-based re-run against the full upstream files would false-fail.
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: Volumes/CSEL49/CSEL49a.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/Volumes/CSEL49/CSEL49a.xml
+    whole: false
+    trim: teiHeader verbatim; body cut to the first work div's head (the rejected-grain specimen, never parsed)
+  - path: data/stoa0119/__cts__.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/stoa0119/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/stoa0119/stoa002/__cts__.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/stoa0119/stoa002/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/stoa0119/stoa002/stoa0119.stoa002.opp-lat1.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/stoa0119/stoa002/stoa0119.stoa002.opp-lat1.xml
+    whole: true
+    trim: none
+  - path: data/stoa0224b/__cts__.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/stoa0224b/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/stoa0224b/stoa003/__cts__.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/stoa0224b/stoa003/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/stoa0224b/stoa003/stoa0224b.stoa003.opp-lat1.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/stoa0224b/stoa003/stoa0224b.stoa003.opp-lat1.xml
+    whole: true
+    trim: none
+  - path: data/stoa0252/__cts__.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/stoa0252/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/stoa0252/stoa006/__cts__.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/stoa0252/stoa006/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/stoa0252/stoa006/stoa0252.stoa006.opp-lat1.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/stoa0252/stoa006/stoa0252.stoa006.opp-lat1.xml
+    whole: true
+    trim: none
+  - path: data/stoa0252/stoa006/stoa0252.stoa006.opp-lat2.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/stoa0252/stoa006/stoa0252.stoa006.opp-lat2.xml
+    whole: true
+    trim: none
+  - path: data/tlg0526/__cts__.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/tlg0526/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/tlg0526/tlg003/__cts__.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/tlg0526/tlg003/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/tlg0526/tlg003/tlg0526.tlg003.opp-lat1.xml
+    url: https://raw.githubusercontent.com/OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4/data/tlg0526/tlg003/tlg0526.tlg003.opp-lat1.xml
+    whole: false
+    trim: teiHeader verbatim; book 1 cut to its first three sections (README trim rule)

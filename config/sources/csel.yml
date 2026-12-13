@@ -1,0 +1,30 @@
+csel:
+  adapter: Nabu::Adapters::Csel
+  adopted: "2026-12-13"
+  axes: [classical]
+  siblings: cts  # the dotted-version form — pairs each work with its perseus-latin / perseus-greek editions
+  wired: false   # EXPECT (dry parse of the whole data/ tree through the adapter, clone of
+                 # OpenGreekAndLatin/csel-dev at 2813e3a52b, 2026-02-19, HEAD on 2026-12-13):
+                 # 271 documents / 84,368 passages, 0 errored, 0 empty, 0 licence skips (all 271
+                 # headers carry CC BY-SA 4.0); the 81 Volumes/ volume-level files are rule skips
+                 # on a full clone, but the fetch is the sparse cone [data, README.md], so the live
+                 # sync reports 0 skipped. Upstream serves 271 data/ editions over 264 works and 67
+                 # textgroups — reconciled, residue 0. Cone ~110 MB (Volumes/ 292 MB stays
+                 # upstream); parse ~35 s. Probe: nabu search "Magnus es domine et laudabilis ualde" → Augustine,
+                 # Confessiones 1.1 (urn:cts:latinLit:stoa0040.stoa001.opp-lat1:1.1); then flip.
+  # The Corpus Scriptorum Ecclesiasticorum Latinorum (Vienna, 1866–), the
+  # public-domain volumes as Open Greek and Latin's machine-corrected
+  # EpiDoc (University of Leipzig): 271 editions of the Latin Church
+  # Fathers and Christian poets — Tertullian, Cyprian, Lactantius, Hilary,
+  # Ambrose, Augustine, Jerome, Cassian, Salvian, Ennodius, Boethius, the
+  # Holy Land itineraries. The Perseus CapiTainS layout (a Perseus
+  # subclass); every edition of a work is taken (the seven two-file works
+  # carry two different texts). LICENSE (each file's own teiHeader,
+  # verbatim): <licence target="https://creativecommons.org/licenses/by-sa/
+  # 4.0/">Available under a Creative Commons Attribution-ShareAlike 4.0
+  # International License</licence> — all 271 files read 2026-12-13 →
+  # attribution. Witness overlap, not duplication: 20 work ids also in
+  # canonical-latinLit (perseus-latin serves its own print of five), the
+  # Patrologia Latina prints in corpus-corporum, Boysen's Contra Apionem
+  # in josephus-latin. Upstream last committed 2026-02-19 → manual.
+  sync_policy: manual

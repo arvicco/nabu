@@ -201,6 +201,7 @@ module Nabu
       "perseus-latin" => [Spec.new(key: "notes", field: "text", fold: :generic)],
       "first1k-greek" => [Spec.new(key: "notes", field: "text", fold: :generic)],
       "pta" => [Spec.new(key: "notes", field: "text", fold: :generic)],
+      "csel" => [Spec.new(key: "notes", field: "text", fold: :generic)],
       "ja-wikisource" => [Spec.new(key: "kundoku", fold: "jpn"), Spec.new(key: "kana", fold: "jpn")],
       "aozora" => [Spec.new(key: "ruby", field: "reading")],
       "ko-wikisource-mk" => [Spec.new(key: "reading", fold: "kor")],
