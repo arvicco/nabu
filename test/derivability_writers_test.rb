@@ -621,11 +621,12 @@ class DerivabilityWritersTest < Minitest::Test
   # the trickle child open it — both to begin a run under an approval and
   # record what it consumed; cli/runs drives the owner's approve (through
   # the control surface), lists, and revokes; ops/run_roster only reads
-  # whether a crawl approval stands; ops/reconstruction/carry
+  # whether a crawl approval stands; ops/run_approval_check only reads
+  # (boards:check's idle-approval note); ops/reconstruction/carry
   # closes the open runs of a box-transfer COPY's approvals (carry_open_runs!)
   # and names one crawl source's approval files for a scoped copy.
   RUN_APPROVAL_OPENERS = %w[nabu/cli/runs.rb nabu/ops/long_runs.rb nabu/ops/reconstruction/carry.rb
-                            nabu/ops/run_roster.rb nabu/ops/trickle.rb].freeze
+                            nabu/ops/run_approval_check.rb nabu/ops/run_roster.rb nabu/ops/trickle.rb].freeze
 
   def test_run_approvals_write_only_through_their_gateway
     named = grep_files(%r{DIRNAME = "run_approvals"|"config", "run_approvals"|config/run_approvals"})

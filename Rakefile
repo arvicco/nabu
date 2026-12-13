@@ -891,6 +891,9 @@ end
 # INFORMATIONAL, never fails: the newest embed stamp in vectors.sqlite3
 # held against the newest source addition (first succeeded ledger run);
 # a gap past the threshold prints one NOTE line. No vectors/ledger skips.
+# And the idle-approval probe (Nabu::Ops::RunApprovalCheck) — also
+# INFORMATIONAL: a run approval in force with no run ever started under it,
+# for a scope not complete, prints one NOTE line. No approvals prints nothing.
 namespace :boards do
   desc "Gate check: register 'Next number' headers vs minted numbers + GH watch-list staleness " \
        "+ phase-register freshness vs merged phases + incident-row status tokens (stale = exit 1)"
@@ -977,6 +980,22 @@ namespace :boards do
       embed_slugs: Nabu::SourceRegistry.load(config.sources_path).embed_slugs
     ).run
     puts "NOTE  embed staleness: #{embed.finding}" unless embed.clean?
+
+    # Informational too: an approval in force with no run under it is owed
+    # work, never a gate failure. A crawl's scope is complete when the
+    # roster reads it so (asked only for such an approval).
+    require_relative "lib/nabu/ops/run_approval_check"
+    require_relative "lib/nabu/ops/run_roster"
+    roster = nil
+    crawl_complete = lambda do |kind, scope|
+      next false unless kind == "crawl"
+
+      roster ||= Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
+                                          canonical_dir: config.canonical_dir, local_dir: config.local_dir)
+      roster.row(scope)&.state == "complete"
+    end
+    idle = Nabu::Ops::RunApprovalCheck.new(local_dir: config.local_dir, complete: crawl_complete).run
+    idle.notes.each { |note| puts "NOTE  #{note}" }
 
     failures = []
     failures << "#{report.findings.size} stale register header(s)" unless report.clean?
