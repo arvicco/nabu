@@ -6,18 +6,18 @@ require "digest"
 require "sequel/extensions/migration"
 
 module Store
-  # Migration 058: every document_axes row carries a date class. The NULL
+  # Migration 059: every document_axes row carries a date class. The NULL
   # rows (an extractor's own artifact/typed date) become "artifact", the
   # labeled classes stay, and the column refuses to hold NULL again: a
   # writer that omits the class or passes nil gets "artifact" (SQLite's
   # NOT NULL ON CONFLICT REPLACE falls back to the column default), so
   # no extractor can mint a classless row.
   class DateClassRequiredMigrationTest < Minitest::Test
-    BEFORE = 57
-    AFTER = 58
+    BEFORE = 58
+    AFTER = 59
 
     def setup
-      @dir = Dir.mktmpdir("nabu-058")
+      @dir = Dir.mktmpdir("nabu-059")
       @db = Sequel.sqlite(File.join(@dir, "catalog.sqlite3"))
       migrate(BEFORE)
       seed!

@@ -1973,7 +1973,7 @@ and attributed composition-era dates as their own labeled class
 EDITION's print year, projected so it can never masquerade as
 composition or artifact dating; era attributions wear `precision`
 "era"; P122-1 added `"silver"` — a model/tool estimate from the
-local-dates shelf, §16, never an upstream claim). Since migration 058
+local-dates shelf, §16, never an upstream claim). Since migration 059
 every row carries a class: the column is `NOT NULL ON CONFLICT REPLACE
 DEFAULT 'artifact'`, so a writer that omits the class stores
 `"artifact"`. A document's PRIMARY dated row ranks by class first —
@@ -3259,7 +3259,7 @@ one `ExportCLI` command, against the contract stated in `lib/nabu/export.rb`
   silver — then earliest; the row `nabu show` renders), with its precision,
   minting lane, verbatim upstream string, and date class — `artifact`
   (the source's own date of the object; migration 034's NULL, stored
-  explicitly since migration 058),
+  explicitly since migration 059),
   `composition`, `edition`, or `silver` (a §16 estimate, the envelope only
   where no upstream row dates the document). `--source`, `--lang`, and
   `--from`/`--to` (CatalogJoin's
