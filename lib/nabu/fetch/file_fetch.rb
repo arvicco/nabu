@@ -88,13 +88,9 @@ module Nabu
       Result.new(sha: fetch.sha, atticked: fetch.atticked, not_modified: fetch.not_modified?)
     end
 
-    # headers: extra request headers sent with every GET — a host that
-    # refuses an unnamed library client is given the house client name
-    # (WikiFetch::USER_AGENT), never a browser's.
     def initialize(url:, dir:, filename:, attic_dir:, http: self.class.default_http, progress: nil,
-                   stream: false, headers: {})
+                   stream: false)
       @url = url
-      @extra_headers = headers
       @stream = stream
       @staging = nil
       @dir = dir
@@ -214,8 +210,7 @@ module Nabu
     def get_file(headers = conditional_headers, stream: nil)
       @progress&.call("Downloading #{@url}…\n")
       response, = RedirectFollow.get(@url, http: @http, error: Error,
-                                           headers: @extra_headers.merge(headers),
-                                           accept: [200, 304], stream: stream)
+                                           headers: headers, accept: [200, 304], stream: stream)
       response
     end
 

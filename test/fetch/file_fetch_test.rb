@@ -41,19 +41,6 @@ class FileFetchTest < Minitest::Test
     Nabu::FileFetch.sync!(url: URL, dir: @dir, filename: FILENAME, attic_dir: @attic, guard: guard)
   end
 
-  def test_extra_headers_ride_every_request
-    Dir.mktmpdir do |dir|
-      named = stub_request(:get, URL).with(headers: { "User-Agent" => "nabu-test-client" })
-                                     .to_return(status: 200, body: "text", headers: {})
-      fetch = Nabu::FileFetch.new(url: URL, dir: dir, filename: "f.txt", attic_dir: File.join(dir, ".attic"),
-                                  headers: { "User-Agent" => "nabu-test-client" })
-      fetch.prepare!
-      fetch.complete!
-      assert_requested named
-      assert_equal "text", File.read(File.join(dir, "f.txt"))
-    end
-  end
-
   def test_progress_messages_are_newline_terminated
     # Owner report 2026-07-19: multi-file sources printed "Downloading
     # X…Downloading Y…" as one unbroken line — the fetch_line contract is

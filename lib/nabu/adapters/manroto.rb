@@ -165,11 +165,8 @@ module Nabu
       end
 
       def fetch(workdir, progress: nil, force: false)
-        # The host answers an unnamed library client with 403 and the
-        # house client name with the file: the request names its client.
         fetch = Nabu::FileFetch.new(url: FILE_URL, dir: workdir, filename: FILE,
-                                    attic_dir: File.join(workdir, ATTIC_DIRNAME), progress: progress,
-                                    headers: { "User-Agent" => Nabu::WikiFetch::USER_AGENT })
+                                    attic_dir: File.join(workdir, ATTIC_DIRNAME), progress: progress)
         begin
           fetch.prepare!
           verify_pin!(fetch)
