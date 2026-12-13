@@ -103,7 +103,7 @@ module Nabu
 
       # The header of +path+, read with the Reader up to <body>.
       def self.header(path)
-        File.open(path, "r") { |io| HeaderRead.new(Nokogiri::XML::Reader(io, path)).call }
+        SourceRead.binary_file(path) { |io| HeaderRead.new(Nokogiri::XML::Reader(io, path)).call }
       rescue Nokogiri::XML::SyntaxError => e
         raise ParseError, "#{path}: malformed XML: #{e.message}"
       end
@@ -187,7 +187,7 @@ module Nabu
 
       def read_sentences(source, path)
         if source.is_a?(String)
-          File.open(source, "r") { |io| Sentences.new(Nokogiri::XML::Reader(io, path), path).call }
+          SourceRead.binary_file(source) { |io| Sentences.new(Nokogiri::XML::Reader(io, path), path).call }
         else
           Sentences.new(Nokogiri::XML::Reader(source, path), path).call
         end

@@ -16,7 +16,6 @@ class BenYehudaDictionaryTest < Minitest::Test
   def lexicon_entry_ids = %w[BY-00002 BY-00997 BY-10030 BY-18292]
   def lexicon_language = "heb"
   def lexicon_license_class = "open"
-  def lexicon_wired? = false
 
   # The entry's paragraphs are its body; heb is not NFC-exempt, so the
   # text is NFC even where upstream's pointing is not.

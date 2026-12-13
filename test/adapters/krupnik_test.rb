@@ -17,7 +17,6 @@ class KrupnikTest < Minitest::Test
   def lexicon_entry_ids = %w[KRU00001 KRU00027 KRU00033 KRU03036 KRU03478 KRU01819]
   def lexicon_language = "heb"
   def lexicon_license_class = "open"
-  def lexicon_wired? = false
 
   # The head line carries the grammar labels and the alternative headword;
   # the sense line the Hebrew definition, then the English | German

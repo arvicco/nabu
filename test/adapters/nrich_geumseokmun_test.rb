@@ -425,12 +425,12 @@ class NrichGeumseokmunTest < Minitest::Test
     assert_equal revisions, catalog[:documents].select_hash(:urn, :revision)
   end
 
-  def test_registry_resolves_the_source_unwired_with_translations
+  def test_registry_resolves_the_source_wired_with_translations
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "wired after the verified first sync and the CJK lane append"
     assert entry.translations, "the -ko siblings ride the registry's translations flag"
     assert entry.index_deferred?, "a paced crawl: the index runs once after the load"
   end

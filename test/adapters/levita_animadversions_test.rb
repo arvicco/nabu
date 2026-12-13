@@ -16,7 +16,6 @@ class LevitaAnimadversionsTest < Minitest::Test
   def lexicon_entry_ids = %w[A01 A02 A03]
   def lexicon_language = "hbo"
   def lexicon_license_class = "open"
-  def lexicon_wired? = false
 
   # Each gloss names the Radak root it annotates (the document's refs);
   # that pointer becomes a crossref onto the sefer-hashorashim shelf.
