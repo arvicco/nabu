@@ -264,6 +264,10 @@ module Store
       assert_equal 16, db[:schema_info].get(:version)
       assert db.table_exists?(:library_states)
       assert_includes db[:pins].columns, :fetched_at
+      # + 015 runs.lanes_at (the lanes-ran marker) + 016 backup_runs (a
+      # backup known to have run)
+      assert_equal 16, db[:schema_info].get(:version)
+      assert db.table_exists?(:backup_runs)
       assert_includes db[:runs].columns, :loaded_at
       assert db.table_exists?(:stage_timings)
       assert db.table_exists?(:quarantine_baselines)
