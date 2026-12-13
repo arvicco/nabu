@@ -15,7 +15,9 @@ module Nabu
     #
     #   :absent    — the lane table is missing while sources are flagged;
     #   :unbuilt   — a flagged source is not in the built scope (the lane
-    #                predates the flag, or a build lost it);
+    #                predates the flag, a build lost it, or an append died
+    #                — its one transaction leaves no partial rows); the
+    #                slice refresh appends that source alone (both lanes);
     #   :deflagged — a scope row whose flag is gone (the next lane build
     #                drops it — honest staleness, still worth a line);
     #   :empty     — flagged AND in scope, yet ZERO rows for the source.
@@ -35,7 +37,8 @@ module Nabu
         def message
           case problem
           when :absent then "#{slug} is flagged but the #{lane} lane is ABSENT — no lane search at all"
-          when :unbuilt then "#{slug} is flagged but absent from the built scope — rebuild the lane"
+          when :unbuilt
+            "#{slug} is flagged but absent from the built scope — append it with: bin/nabu index refresh #{slug}"
           when :deflagged then "#{slug} is in the built scope but no longer flagged — the next lane build drops it"
           when :empty then "#{slug} is flagged and in scope but has ZERO lane rows — lane search is silently empty"
           end

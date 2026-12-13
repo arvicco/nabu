@@ -64,7 +64,8 @@ module Nabu
                           bulk_threshold: BULK_SLICE_THRESHOLD, delta: nil,
                           row_budget: IN_PLACE_ROW_BUDGET, rewrite_ceiling: REWRITE_CEILING,
                           consolidation_limit: GOVERNOR_LEVEL_LIMIT, plan: nil, fts_prebuilt: false,
-                          diff: false, shadow_gate: nil)
+                          diff: false, shadow_gate: nil, cjk_append: true,
+                          cjk_budget: CJK_APPEND_BUDGET_SECONDS)
         unless incremental_ready?(fulltext)
           # The fallback is the WHOLE index (~4h on the live corpus) —
           # announced with the rebuild's measured corpus index stages,
@@ -162,6 +163,18 @@ module Nabu
             mark_slice_pending!(fulltext, slug, shape: "atomic") unless healing
             raise ShadowHeld.new(slug: slug, decision: fts_path, rows: rows)
           end
+        end
+        # The cjk arrival append (CjkAppend note): decided and priced here,
+        # before the first write, so a hold past the inline budget follows
+        # the shadow's rule exactly — the slice pending, ShadowHeld raised
+        # with the append as its decision. Without a gate (`index refresh`)
+        # it runs as decided. +cjk_append+ false: the incremental rebuild,
+        # whose own lane refresh rebuilds the lane after its replays.
+        cjk_plan = (cjk_append_plan(catalog, fulltext, slug, cjk_slugs, ledger) if cjk_append)
+        if cjk_plan && shadow_gate && cjk_plan.seconds && cjk_plan.seconds > cjk_budget &&
+           shadow_gate.call(slug: slug, decision: cjk_plan, rows: cjk_plan.rows) == :hold
+          mark_slice_pending!(fulltext, slug, shape: "atomic") unless healing
+          raise ShadowHeld.new(slug: slug, decision: cjk_plan, rows: cjk_plan.rows)
         end
         trigram_ids = use_delta ? delta.changed_ids : slice_ids
         trigram_shadow = trigram_ids.size > row_budget && trigram_touched?(fulltext, slug, Array(fuzzy_slugs))
@@ -294,9 +307,10 @@ module Nabu
                                                   reason: "#{slug}: heal over a pending marker of unrecorded shape")
                 end
                 # The cjk lane is REBUILD-CADENCE (2026-11-11 ruling): no
-                # slice or delta write here, ever — +cjk_slugs+ feeds only
-                # the full-rebuild fallback above; the lane catches up at
-                # the next rebuild (refresh_cjk_lane!).
+                # slice or delta write here for a source IN its built scope —
+                # the lane catches up at the next rebuild (refresh_cjk_lane!).
+                # A flagged source ABSENT from the scope gets the one-time
+                # arrival append after the finish stamp (CjkAppend note).
                 # An over-budget trigram write rebuilds the lane file whole
                 # below, outside this unit (Lanes.build! refuses a transaction).
                 if trigram_shadow
@@ -469,6 +483,16 @@ module Nabu
         # serves — health's freshness cross-check reads it back.
         live_rows, max_id = source_live_stats(catalog, slug)
         mark_slice_finished!(fulltext, slug, live_rows: live_rows, max_passage_id: max_id)
+        # After the finish stamp: the append is the lane's own unit (one
+        # transaction on the lane file), so a death inside it leaves the
+        # source's main slice finished and only the lane append undone —
+        # `index doctor` names it, `index refresh` redoes it.
+        if cjk_plan
+          timed_sync_stage(ledger, slug, "cjk_append", cjk_append_line(cjk_plan), progress,
+                           rows_of: :itself.to_proc, eta: cjk_plan.estimate) do
+            append_cjk_source!(catalog: catalog, fulltext: fulltext, slug: slug, progress: progress)
+          end
+        end
         # The bulk pass's final reclaim — AFTER the last write, so the WAL
         # file ends the refresh truncated, not holding the postings swaps.
         # Ledgered (unannounced, as before) with the frames it checkpointed.

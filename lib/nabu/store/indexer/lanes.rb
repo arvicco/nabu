@@ -42,7 +42,8 @@ module Nabu
       # the built scope drifted from the config flags, a flagged source
       # replayed, or the lane is missing; returns nil untouched otherwise.
       # The incremental rebuild calls this after its replays; syncs and
-      # refreshes never do.
+      # refreshes never do (their one lane write is the arrival append of
+      # a source flagged since the build — CjkAppend note below).
       def refresh_cjk_lane!(catalog:, fulltext:, cjk_slugs:, replayed_slugs:, progress: nil)
         flags = cjk_slugs.sort
         scope = fulltext.table_exists?(CJK_SCOPE_TABLE) &&
@@ -75,6 +76,97 @@ module Nabu
             count = insert_cjk_batches(fulltext, cjk_passages(catalog, cjk_slugs), progress: progress)
           end
           count
+        end
+      end
+
+      # == The cjk ARRIVAL append: a source flagged since the lane's build
+      #
+      # The rebuild cadence above leaves a source flagged `cjk_index: true`
+      # AFTER the lane was last built outside the lane's built scope — its
+      # Han text answers no substring search until the next whole-lane
+      # rebuild (the last whole build: 2,200 s). The slice refresh closes
+      # that gap for the ONE source: its live passages are appended to the
+      # standing lane (the same announced, batch-ticked linear insert the
+      # build uses — no delete, so no tombstones) and its scope row is
+      # written, both inside ONE transaction on the lane file. Bounded by
+      # that source's rows; it fires once per newly flagged source (once in
+      # scope, the rebuild cadence owns it again), so it is an ARRIVAL
+      # event, declared as such (Store::IndexCostClasses "cjk_append").
+      #
+      # Crash honesty: the scope row and the rows live in the same lane
+      # file, written by the same transaction, so a death anywhere before
+      # COMMIT rolls back both (a raise: Sequel's rollback; a kill: SQLite
+      # discards the uncommitted WAL frames at the next open). The source
+      # is then exactly as before — absent from the scope with no rows —
+      # and `index doctor` reads it as "flagged but absent from the built
+      # scope", naming `bin/nabu index refresh SLUG`, which redoes it.
+      #
+      # The price: the latest recorded append's own rate when one exists,
+      # else the whole lane build (the rebuild's corpus "cjk" stage) over
+      # the lane's OWN row count (its fts5 averages record — O(1)), so a
+      # corpus-denominated row never under-prices it. Past the inline
+      # budget an unattended sync HOLDS it under the shadow's rule
+      # (ShadowHeld note) — the decision rides the same gate.
+      CjkAppend = Data.define(:slug, :rows, :estimate) do
+        def path = :cjk_append
+        def written = rows
+        def deleted = 0
+        def seconds = estimate&.seconds
+
+        def basis
+          return "UNPRICED — no cjk lane timing in the ledger" if seconds.nil?
+
+          "ledger: last run #{Nabu::Eta.format_seconds(estimate.basis_seconds)} over " \
+            "#{Nabu::Eta.commas(estimate.basis_rows)} rows; scaled for #{Nabu::Eta.commas(rows)}"
+        end
+      end
+
+      # The inline budget an append is held past (IndexPreflight::BUDGET_SECONDS
+      # — the proportionality law's ~15-minute line; the suite pins the two equal).
+      CJK_APPEND_BUDGET_SECONDS = 15 * 60
+
+      # The append the refresh of +slug+ owes the lane (class note), or nil:
+      # not flagged, already in the built scope, or no lane at all (an
+      # absent lane is a build's job — `index doctor` says ABSENT).
+      def cjk_append_plan(catalog, fulltext, slug, cjk_slugs, ledger)
+        return nil unless Array(cjk_slugs).include?(slug)
+        return nil unless fulltext.table_exists?(CJK_TABLE) && fulltext.table_exists?(CJK_SCOPE_TABLE)
+        return nil unless fulltext[CJK_SCOPE_TABLE].where(slug: slug).empty?
+
+        rows, = source_live_stats(catalog, slug)
+        CjkAppend.new(slug: slug, rows: rows, estimate: cjk_append_estimate(ledger, fulltext, rows))
+      end
+
+      # The append's estimate (class note), nil without a ledger or a row.
+      def cjk_append_estimate(ledger, fulltext, rows)
+        return nil if ledger.nil?
+
+        basis = StageTimings.largest(ledger, kind: "sync", stage: "cjk_append") || cjk_build_basis(ledger, fulltext)
+        return nil if basis.nil?
+
+        Nabu::Eta::Estimate.new(seconds: basis[:seconds] * rows / basis[:rows].to_f, basis_seconds: basis[:seconds],
+                                basis_rows: basis[:rows], scaled_rows: rows)
+      end
+
+      def cjk_build_basis(ledger, fulltext)
+        last = StageTimings.last(ledger, kind: "rebuild", scope: "corpus", stage: "cjk") or return nil
+        lane_rows = FtsStructure.total_rows(fulltext, CJK_TABLE)
+        rows = lane_rows&.positive? ? lane_rows : last[:rows]
+        rows&.positive? ? { seconds: last[:seconds], rows: rows } : nil
+      end
+
+      # The announcement: the row count BEFORE the first insert.
+      def cjk_append_line(plan)
+        "cjk bigram lane: appending #{plan.slug} — #{Nabu::Eta.commas(plan.rows)} live passages (flagged, absent " \
+          "from the lane's built scope): this source's rows only, no lane rebuild"
+      end
+
+      # The append itself (class note): scope row + rows, one transaction.
+      # Returns the lane rows landed (runless passages index nothing).
+      def append_cjk_source!(catalog:, fulltext:, slug:, progress: nil)
+        fulltext.transaction do
+          fulltext[CJK_SCOPE_TABLE].insert(slug: slug)
+          insert_cjk_batches(fulltext, cjk_passages(catalog, [slug]), progress: progress)
         end
       end
 

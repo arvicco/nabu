@@ -675,7 +675,10 @@ module Nabu
         lemma_tiers: @registry.lemma_tiers,
         reflexes_changed: entry.adapter_class.content_kind == :dictionary,
         sign_list: Nabu::SignList.load_default(config: @config),
-        progress: progress
+        progress: progress,
+        # The cjk lane refresh after the replays rebuilds a flagged
+        # replayed source's lane whole — an append here would be paid twice.
+        cjk_append: false
       )
       # Migration 054: the finished slice's membership, fts_behind cleared.
       Store::SourceAggregates.index_refreshed!(db, slug: entry.slug, members: members)
