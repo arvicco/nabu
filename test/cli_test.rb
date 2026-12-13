@@ -6934,6 +6934,57 @@ class CLITest < Minitest::Test
     end
   end
 
+  # A missing precision prints nothing — never an empty "()" — and a
+  # composition date beside an edition year is the one the card shows,
+  # labeled with its class.
+  def test_show_timeline_without_precision_prints_no_empty_parentheses
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:b")
+      catalog[:document_axes].where(document_id: doc[:id]).update(precision: nil, place_name: nil)
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
+      assert_nil status
+      assert_match(/date: 591–602 CE$/, out)
+      refute_match(/\(\)/, out)
+    end
+  end
+
+  def test_show_prefers_and_labels_the_composition_date_over_the_edition_year
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:b")
+      catalog[:document_axes].where(document_id: doc[:id])
+                             .update(not_before: 1881, not_after: 1881, precision: nil, place_name: nil,
+                                     date_class: "edition", axis_source: "perseus-latin")
+      catalog[:document_axes].insert(document_id: doc[:id], not_before: -70, not_after: -19,
+                                     date_class: "composition", axis_source: "phi-concordance",
+                                     date_raw: "dated by the mqdq concordance (VERG): 70 - 19 a.")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
+      assert_nil status
+      assert_match(/date: 70–19 BCE \[composition — dated by the mqdq concordance \(VERG\): 70 - 19 a\.\]$/, out)
+      refute_match(/1881/, out)
+    end
+  end
+
+  def test_show_labels_an_edition_year_that_dates_alone
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:b")
+      catalog[:document_axes].where(document_id: doc[:id])
+                             .update(not_before: 1881, not_after: 1881, precision: nil, place_name: nil,
+                                     date_class: "edition", date_raw: "1881")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
+      assert_nil status
+      assert_match(/date: 1881 CE \[edition — the print, not the text\]$/, out)
+    end
+  end
+
   def test_vocab_by_century_buckets_the_dated_corpus
     with_dated_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[vocab --by-century]) }

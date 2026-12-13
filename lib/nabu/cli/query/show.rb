@@ -581,6 +581,14 @@ module Nabu
         if span && timeline.date_class == Nabu::Store::SilverDates::DATE_CLASS
           # P122-1: an estimate is never dressed as an upstream date.
           say "  date: #{span} [silver — #{timeline.date_raw}]#{place}"
+        elsif span && timeline.date_class == Nabu::Query::DateBasis::COMPOSITION
+          # The work's composition date, labeled with its basis (the
+          # concordance lanes name their witness in date_raw).
+          basis = timeline.date_raw.to_s.empty? ? "" : " — #{timeline.date_raw}"
+          say "  date: #{span}#{precision_note(timeline.precision)} [composition#{basis}]#{place}"
+        elsif span && timeline.date_class == Nabu::Query::DateBasis::EDITION
+          # A print edition's year, shown only when nothing dates the text.
+          say "  date: #{span} [edition — the print, not the text]#{place}"
         elsif span
           say "  date: #{span}#{precision_note(timeline.precision)}#{place}"
         elsif timeline.place_name
@@ -594,7 +602,7 @@ module Nabu
       # words beyond the always-silent exact/range/year keep their plain
       # informative note ("(period)") — width, not doubt.
       def precision_note(precision)
-        return "" if %w[exact range year].include?(precision)
+        return "" if precision.to_s.strip.empty? || %w[exact range year].include?(precision)
 
         gloss = Nabu::Certainty.gloss(:hgv_precision, precision)
         return " (#{gloss})" if gloss

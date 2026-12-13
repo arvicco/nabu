@@ -1012,10 +1012,52 @@ module Query
     end
 
     def test_date_basis_ties_break_on_row_id
-      classed("urn:tie", [[100, 200, "edition"], [100, 300, "composition"]])
+      classed("urn:tie", [[100, 200, "artifact"], [100, 300, "artifact", { axis_source: "u" }]])
+      classed("urn:edtie", [[100, 200, "edition"], [100, 300, "edition"]])
       rebuild!
-      assert_equal %w[urn:tie:1], search("στρατηγος", date_basis: %w[edition]).map(&:urn)
-      assert_empty search("στρατηγος", date_basis: %w[composition])
+      assert_equal %w[urn:tie:1], search("στρατηγος", date_basis: %w[artifact], to: 250).map(&:urn),
+                   "the lower id of two equal-start rows is primary — its window decides"
+      assert_empty search("στρατηγος", date_basis: %w[artifact], from: 250)
+    end
+
+    # The class outranks the date: a composition date is the document's
+    # primary date wherever it exists, then the source's own artifact date,
+    # then a print edition's year, then a silver estimate.
+    def test_date_basis_prefers_composition_then_artifact_then_edition
+      classed("urn:comp", [[-500, -400, "artifact"], [-300, -200, "composition"]])
+      classed("urn:ed", [[1500, 1500, "edition"], [1881, 1881, "artifact"]])
+      rebuild!
+      assert_equal %w[urn:comp:1], search("στρατηγος", date_basis: %w[composition]).map(&:urn),
+                   "a later composition date outranks an earlier artifact date"
+      assert_equal %w[urn:ed:1], search("στρατηγος", date_basis: %w[artifact]).map(&:urn),
+                   "an earlier edition year never outranks the artifact date"
+    end
+
+    # The Aeneid shape: a print edition's year beside the work's composition
+    # envelope. The window answers on the composition date; the edition
+    # year answers only for a document with no other upstream date.
+    def test_the_window_prefers_the_composition_date_over_the_edition_year
+      classed("urn:aen", [[1881, 1881, "edition"], [-70, -19, "composition", { axis_source: "phi-concordance" }]])
+      classed("urn:print", [[1881, 1881, "edition"]])
+      rebuild!
+      assert_equal %w[urn:aen:1], search("στρατηγος", to: 100).map(&:urn)
+      assert_equal %w[urn:print:1], search("στρατηγος", from: 1800).map(&:urn),
+                   "the edition year no longer dates a document its composition date places elsewhere"
+    end
+
+    def test_an_edition_year_still_answers_beside_a_silver_estimate
+      classed("urn:x", [[1881, 1881, "edition"],
+                        [100, 200, "silver", { axis_source: Nabu::Store::SilverDates::AXIS_SOURCE }]])
+      rebuild!
+      assert_equal %w[urn:x:1], search("στρατηγος", from: 1800).map(&:urn), "an estimate is no upstream date"
+    end
+
+    def test_a_dateless_place_row_reads_the_composition_date_not_the_edition_year
+      classed("urn:p", [[1881, 1881, "edition"], [-70, -19, "composition"],
+                        [nil, nil, "artifact", { place_name: "Mantua" }]])
+      rebuild!
+      assert_equal %w[urn:p:1], search("στρατηγος", to: 100, place: "Mantua").map(&:urn)
+      assert_empty search("στρατηγος", from: 1800, place: "Mantua")
     end
 
     def test_date_basis_composes_with_the_window_on_the_primary_row

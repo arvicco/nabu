@@ -5,6 +5,7 @@ require "json"
 require_relative "define"
 require_relative "range"
 require_relative "language_aliases"
+require_relative "date_basis"
 
 module Nabu
   module Query
@@ -37,9 +38,10 @@ module Nabu
       # `show` under the document/passage header. Signed historical years
       # (negative = BCE); either bound may be nil (open-ended). nil when the
       # document is undated (an absence, honestly blank).
-      # +date_class+ (P122-1) is the row's stored class — nil for the
-      # source's own artifact date, "silver" for a projected estimate (which
-      # every renderer must label).
+      # +date_class+ (P122-1) is the row's stored class — "artifact" for the
+      # source's own date (nil on a pre-058 catalog), "composition",
+      # "edition", or "silver" for a projected estimate (which every
+      # renderer must label).
       Timeline = Data.define(:not_before, :not_after, :precision, :date_raw,
                              :place_name, :place_ref, :axis_source, :date_class)
 
@@ -538,7 +540,9 @@ module Nabu
       # The document's timeline (P15-2), or nil when undated. A document
       # may carry several timeline rows (Part 2's chronicle annals); `show` renders
       # the primary (earliest not_before) one — document-grain rows are a single
-      # row today. P122-1: upstream rows outrank silver estimates (an
+      # row today. The class ranks first (DateBasis::RANK): a composition
+      # date outranks the source's artifact date, which outranks a print
+      # edition's year; P122-1: upstream rows outrank silver estimates (an
       # estimate renders only where no upstream row exists, labeled).
       # P123-4: dated rows lead, in that primary-date order; a NULL-bound
       # row (place-only, artifact-script) renders only when the document
@@ -552,7 +556,7 @@ module Nabu
         date_key = Sequel.function(:coalesce, :not_before, :not_after)
         undated = Sequel.case([[{ date_key => nil }, 1]], 0)
         row = @catalog[:document_axes].where(document_id: document_id)
-                                      .order(undated, Store::SilverDates.rank_expr, date_key, :id).first
+                                      .order(undated, DateBasis.rank_expr, date_key, :id).first
         return nil if row.nil?
 
         Timeline.new(

@@ -5,10 +5,12 @@ require_relative "../errors"
 module Nabu
   module Query
     # The date-basis vocabulary (P122-1): what a timeline row's envelope is
-    # a date OF, as document_axes.date_class stores it (migration 034).
-    # NULL — every row an extractor mints without a class — is the source's
-    # own artifact/typed date (a findspot dating, a manuscript origDate) and
-    # reads as "artifact"; "composition" is attributed author-era dating
+    # a date OF, as document_axes.date_class stores it (migration 034;
+    # required on every row since migration 058). "artifact" — what every
+    # row an extractor mints without a class stores — is the source's own
+    # artifact/typed date (a findspot dating, a manuscript origDate; a
+    # catalog that predates 058 still holds NULL for it, and every reader
+    # coalesces); "composition" is attributed author-era dating
     # (the aggressive-mining law's own labeled class); "edition" is a
     # print/edition year that must never masquerade as the text's dating
     # (P109-4); "silver" is a model/tool ESTIMATE projected from the
@@ -20,8 +22,11 @@ module Nabu
     #
     # `search --date-basis` filters on the class of a document's PRIMARY
     # dated row — the one `nabu show` renders and `export documents
-    # --with-axes` ships: document grain, at least one bound, upstream rows
-    # before silver estimates, then the earliest by coalesce(not_before,
+    # --with-axes` ships: document grain, at least one bound, ranked by
+    # class (RANK: composition, then artifact, then edition, then the
+    # silver estimate — a work's composition date is its date wherever one
+    # exists, and a print year or an estimate never outranks an upstream
+    # date of the text), then the earliest by coalesce(not_before,
     # not_after), then row id. The holdout discipline for dating research
     # as a flag, not a join: `--date-basis silver` is exactly the documents
     # only an estimate dates.
@@ -30,10 +35,33 @@ module Nabu
       COMPOSITION = "composition"
       EDITION = "edition"
       SILVER = "silver" # Store::SilverDates::DATE_CLASS (pinned by test)
+      SILVER_AXIS_SOURCE = "silver-dates" # Store::SilverDates::AXIS_SOURCE (pinned by test)
 
       KNOWN = [ARTIFACT, COMPOSITION, EDITION, SILVER].freeze
 
+      # The primary-row rank per class (lower wins). Silver is ranked by
+      # its LANE (Store::SilverDates::AXIS_SOURCE), as before the class
+      # rank existed, so an estimate can never outrank an upstream row
+      # whatever class it carries.
+      RANK = { COMPOSITION => 0, ARTIFACT => 1, EDITION => 2, SILVER => 3 }.freeze
+
       module_function
+
+      # The rank of one axis row Hash (:axis_source, :date_class); a NULL
+      # class (a pre-058 catalog) ranks as artifact.
+      def rank(row)
+        return RANK.fetch(SILVER) if row[:axis_source] == SILVER_AXIS_SOURCE
+
+        RANK.fetch(row[:date_class] || ARTIFACT, RANK.fetch(ARTIFACT))
+      end
+
+      # The same rank as a SQL expression over an axes table alias.
+      def rank_expr(axes = Sequel[:document_axes])
+        klass = Sequel.function(:coalesce, axes[:date_class], ARTIFACT)
+        Sequel.case([[{ axes[:axis_source] => SILVER_AXIS_SOURCE }, RANK.fetch(SILVER)],
+                     [{ klass => COMPOSITION }, RANK.fetch(COMPOSITION)],
+                     [{ klass => EDITION }, RANK.fetch(EDITION)]], RANK.fetch(ARTIFACT))
+      end
 
       # A --date-basis value (a comma list String, or an Array of names) →
       # the sorted, de-duplicated class list; nil when absent. An unknown
