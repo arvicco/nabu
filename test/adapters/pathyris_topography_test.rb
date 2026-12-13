@@ -189,12 +189,12 @@ class PathyrisTopographyTest < Minitest::Test
 
   # --- registry -----------------------------------------------------------------------
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["pathyris-topography"]
     refute_nil entry, "pathyris-topography must be registered in config/sources/"
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "unwired until the first real sync is verified"
+    assert entry.wired, "wired after the verified first sync of 2026-12-13"
     assert_includes entry.axes, "egyptian"
   end
 end

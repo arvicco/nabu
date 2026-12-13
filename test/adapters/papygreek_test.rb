@@ -185,9 +185,9 @@ class PapygreekTest < Minitest::Test
 
   # -- registration ----------------------------------------------------------------------------
 
-  def test_registry_carries_the_unwired_source
+  def test_registry_carries_the_wired_source
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))["papygreek"]
     refute_nil entry
-    refute entry.wired
+    assert entry.wired, "wired after the verified first sync of 2026-12-13"
   end
 end

@@ -204,12 +204,12 @@ class DgeTest < Minitest::Test
 
   # --- registry ---------------------------------------------------------------------------
 
-  def test_registry_row_exists_unwired_with_manual_sync_policy
+  def test_registry_row_exists_wired_with_manual_sync_policy
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     row = registry["dge"]
     refute_nil row
     assert_equal ADAPTER, row.adapter_class
-    refute row.wired, "wired: false until the first real sync is verified"
+    assert row.wired, "wired after the verified first sync of 2026-12-13"
     assert_equal "manual", row.sync_policy
   end
 

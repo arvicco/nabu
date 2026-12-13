@@ -11,11 +11,11 @@ module Adapters
   class LigreTest < Minitest::Test
     FIXTURES = Nabu::TestSupport.fixtures("ligre")
 
-    def test_registry_carries_the_module_row_unwired_and_manual
+    def test_registry_carries_the_module_row_wired_and_manual
       entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))["ligre"]
       refute_nil entry, "ligre must be registered in config/sources/"
       assert entry.feature_module?, "a lemma-spine instrument is a kind: module row"
-      refute entry.wired, "unwired until its first fetch lands"
+      assert entry.wired, "wired after the verified first fetch of 2026-12-13"
       assert_equal "manual", entry.sync_policy
       assert_includes entry.axes, "classical"
     end
