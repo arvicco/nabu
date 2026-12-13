@@ -1,0 +1,611 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix latinWordnet: <http://lila-erc.eu/data/lexicalResources/LatinWordNet/> .
+@prefix lila: <http://lila-erc.eu/ontologies/lila/> .
+@prefix lilaIpoLemma: <http://lila-erc.eu/data/id/hypolemma/> .
+@prefix lilaLemma: <http://lila-erc.eu/data/id/lemma/> .
+@prefix lime: <http://www.w3.org/ns/lemon/lime#> .
+@prefix ontolex: <http://www.w3.org/ns/lemon/ontolex#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix pwn30: <http://wordnet-rdf.princeton.edu/wn30/> .
+@prefix pwn31: <http://en-word.net/id/oewn-> .
+@prefix pwnid: <http://wordnet-rdf.princeton.edu/id/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vs: <http://www.w3.org/2003/06/sw-vocab-status/ns#> .
+@prefix wn: <https://globalwordnet.github.io/schemas/wn#> .
+@prefix wordnetLexicalEntry: <http://lila-erc.eu/data/lexicalResources/LatinWordNet/id/LexicalEntry/> .
+@prefix wordnetLexicalSense: <http://lila-erc.eu/data/lexicalResources/LatinWordNet/id/LexicalSense/> .
+@prefix wordnetSynset: <http://lila-erc.eu/data/lexicalResources/LatinWordNet/id/LexicalConcept/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+latinWordnet:Lexicon a crm:E31, lime:Lexicon;
+  dct:contributor "Francesco Mambrini, Giovanni Moretti, Paolo Ruffolo, Marinella Testori";
+  dct:creator "Eleonora Litta, Greta Franzini, Giulia Pedonese, Marco Passarotti";
+  dct:description "Ongoing quality revision of Minozzi's Latin WordNet, mapped to version 3.0 of the Princeton WordNet (as opposed to Minozzi's original mapping to version 1.6)";
+  dct:license <http://www.wikidata.org/entity/Q18199165>;
+  dct:publisher <http://www.wikidata.org/entity/Q89883181>;
+  dct:title "Latin Wordnet";
+  rdfs:label "Latin Wordnet";
+  lime:entry wordnetLexicalEntry:l_391 .
+
+wordnetLexicalEntry:l_391 a ontolex:LexicalEntry;
+  rdfs:label "babylon";
+  ontolex:canonicalForm lilaLemma:391;
+  ontolex:evokes wordnetSynset:08936605-n;
+  ontolex:sense wordnetLexicalSense:l_391_08936605-n .
+
+wordnetLexicalSense:l_391_08936605-n a ontolex:LexicalSense;
+  rdfs:label "Sense 08936605-n of babylon";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:08936605-n;
+  ontolex:isSenseOf wordnetLexicalEntry:l_391 .
+
+wordnetSynset:08936605-n a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 08936605-n";
+  rdfs:seeAlso <http://en-word.net/id/oewn-08936605-n>;
+  skos:definition "the chief city of ancient Mesopotamia and capital of the ancient kingdom of Babylonia";
+  ontolex:isEvokedBy wordnetLexicalEntry:l_391;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_391_08936605-n;
+  wn:domain_member_region wordnetSynset:06363853-n, wordnetSynset:08937276-n, wordnetSynset:09538162-n,
+    wordnetSynset:09538266-n, wordnetSynset:09538404-n, wordnetSynset:09538608-n, wordnetSynset:09538705-n,
+    wordnetSynset:09538847-n, wordnetSynset:09539633-n, wordnetSynset:09540016-n, wordnetSynset:09540477-n,
+    wordnetSynset:09541441-n, wordnetSynset:09541586-n, wordnetSynset:09542043-n, wordnetSynset:09542423-n,
+    wordnetSynset:09542731-n, wordnetSynset:09543502-n, wordnetSynset:09543752-n, wordnetSynset:09543887-n,
+    wordnetSynset:09544292-n, wordnetSynset:09544783-n, wordnetSynset:09544898-n, wordnetSynset:09545256-n;
+  wn:domain_region wordnetSynset:08936089-n;
+  wn:instance_hypernym wordnetSynset:08542298-n;
+  wn:part_holonym wordnetSynset:03496592-n, wordnetSynset:04467869-n;
+  wn:part_meronym wordnetSynset:08936089-n .
+
+wordnetSynset:08542298-n a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 08542298-n";
+  skos:definition "a large and densely populated urban area; may include several independent administrative districts" .
+
+wordnetSynset:08936089-n a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 08936089-n";
+  skos:definition "the land between the Tigris and Euphrates; site of several ancient civilizations; part of what is now known as Iraq" .
+
+wordnetSynset:01247284-a a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 01247284-a";
+  skos:definition "characterized by enmity or ill will" .
+
+wordnetSynset:01163575-a a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 01163575-a";
+  rdfs:seeAlso <http://en-word.net/id/oewn-01163575-a>;
+  skos:definition "causing or capable of causing harm";
+  ontolex:isEvokedBy wordnetLexicalEntry:l_88330;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_88330_01163575-a;
+  wn:also wordnetSynset:00065808-a, wordnetSynset:00228595-a, wordnetSynset:00588876-a,
+    wordnetSynset:01615595-a, wordnetSynset:01632363-a, wordnetSynset:01715524-a, wordnetSynset:02458503-a,
+    wordnetSynset:02569950-a;
+  wn:similar wordnetSynset:01164128-s, wordnetSynset:01164319-s, wordnetSynset:01164424-s,
+    wordnetSynset:01164603-s, wordnetSynset:01164777-s, wordnetSynset:01165179-s, wordnetSynset:01165421-s,
+    wordnetSynset:01165528-s, wordnetSynset:01165811-s, wordnetSynset:01165950-s, wordnetSynset:01166177-s,
+    wordnetSynset:01166361-s, wordnetSynset:01166445-s .
+
+wordnetSynset:01249262-s a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 01249262-s";
+  rdfs:seeAlso <http://en-word.net/id/oewn-01249262-s>;
+  skos:definition "not friendly";
+  ontolex:isEvokedBy wordnetLexicalEntry:l_88330;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_88330_01249262-s;
+  wn:similar wordnetSynset:01247284-a .
+
+wordnetLexicalEntry:h_1008 a ontolex:LexicalEntry;
+  rdfs:label "aduersus";
+  ontolex:canonicalForm lilaIpoLemma:1008;
+  ontolex:evokes wordnetSynset:00773673-a, wordnetSynset:00998815-a, wordnetSynset:01163575-a,
+    wordnetSynset:01247284-a;
+  ontolex:sense wordnetLexicalSense:h_1008_00773673-a, wordnetLexicalSense:h_1008_00998815-a,
+    wordnetLexicalSense:h_1008_01163575-a, wordnetLexicalSense:h_1008_01247284-a, wordnetLexicalSense:h_1008_01667221-a .
+
+latinWordnet:Lexicon lime:entry wordnetLexicalEntry:h_1008 .
+
+wordnetLexicalSense:h_1008_00773673-a a ontolex:LexicalSense;
+  rdfs:label "Sense 00773673-a of aduersus";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:00773673-a;
+  ontolex:isSenseOf wordnetLexicalEntry:h_1008 .
+
+wordnetSynset:00773673-a a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 00773673-a";
+  rdfs:seeAlso <http://en-word.net/id/oewn-00773673-a>;
+  skos:definition "moving from east to west on the celestial sphere; or--for planets--around the sun in a direction opposite to that of the Earth";
+  ontolex:isEvokedBy wordnetLexicalEntry:h_1008;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_1008_00773673-a;
+  wn:domain_category wordnetSynset:06104629-n .
+
+wordnetLexicalSense:h_1008_00998815-a a ontolex:LexicalSense;
+  rdfs:label "Sense 00998815-a of aduersus";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:00998815-a;
+  ontolex:isSenseOf wordnetLexicalEntry:h_1008 .
+
+wordnetSynset:00998815-a a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 00998815-a";
+  rdfs:seeAlso <http://en-word.net/id/oewn-00998815-a>;
+  skos:definition "(of winds or weather) tending to hinder or oppose";
+  ontolex:isEvokedBy wordnetLexicalEntry:h_1008;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_1008_00998815-a;
+  wn:also wordnetSynset:00179263-a;
+  wn:similar wordnetSynset:00999030-s .
+
+wordnetLexicalSense:h_1008_01163575-a a ontolex:LexicalSense;
+  rdfs:label "Sense 01163575-a of aduersus";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:01163575-a;
+  ontolex:isSenseOf wordnetLexicalEntry:h_1008 .
+
+wordnetSynset:01163575-a ontolex:isEvokedBy wordnetLexicalEntry:h_1008;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_1008_01163575-a .
+
+wordnetLexicalSense:h_1008_01247284-a a ontolex:LexicalSense;
+  rdfs:label "Sense 01247284-a of aduersus";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:01247284-a;
+  ontolex:isSenseOf wordnetLexicalEntry:h_1008 .
+
+wordnetSynset:01247284-a rdfs:seeAlso <http://en-word.net/id/oewn-01247284-a>;
+  ontolex:isEvokedBy wordnetLexicalEntry:h_1008;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_1008_01247284-a;
+  wn:also wordnetSynset:00082711-a, wordnetSynset:01080481-a, wordnetSynset:01463343-a,
+    wordnetSynset:01633007-a, wordnetSynset:01746545-a, wordnetSynset:02520937-a;
+  wn:similar wordnetSynset:01247720-s, wordnetSynset:01248012-s, wordnetSynset:01248315-s,
+    wordnetSynset:01248484-s, wordnetSynset:01248652-s, wordnetSynset:01248763-s, wordnetSynset:01248878-s,
+    wordnetSynset:01249022-s, wordnetSynset:01249262-s .
+
+wordnetLexicalSense:h_1008_01667221-a a ontolex:LexicalSense;
+  rdfs:label "Sense 01667221-a of aduersus";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:01667221-a;
+  ontolex:isSenseOf wordnetLexicalEntry:h_1008 .
+
+wordnetLexicalEntry:h_1008 ontolex:evokes wordnetSynset:01000455-s, wordnetSynset:01249262-s,
+    wordnetSynset:01667221-a, wordnetSynset:02078291-s, wordnetSynset:02494208-s, wordnetSynset:02504079-a;
+  ontolex:sense wordnetLexicalSense:h_1008_01000455-s, wordnetLexicalSense:h_1008_01249262-s,
+    wordnetLexicalSense:h_1008_02078291-s, wordnetLexicalSense:h_1008_02494208-s, wordnetLexicalSense:h_1008_02504079-a .
+
+wordnetSynset:01667221-a a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 01667221-a";
+  rdfs:seeAlso <http://en-word.net/id/oewn-01667221-a>;
+  skos:definition "being in opposition or having an opponent";
+  ontolex:isEvokedBy wordnetLexicalEntry:h_1008;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_1008_01667221-a;
+  wn:similar wordnetSynset:01667377-s .
+
+wordnetLexicalSense:h_1008_02504079-a a ontolex:LexicalSense;
+  rdfs:label "Sense 02504079-a of aduersus";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:02504079-a;
+  ontolex:isSenseOf wordnetLexicalEntry:h_1008 .
+
+wordnetSynset:02504079-a a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 02504079-a";
+  rdfs:seeAlso <http://en-word.net/id/oewn-02504079-a>;
+  skos:definition "in the direction against a stream's current";
+  ontolex:isEvokedBy wordnetLexicalEntry:h_1008;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_1008_02504079-a .
+
+wordnetLexicalSense:h_1008_01000455-s a ontolex:LexicalSense;
+  rdfs:label "Sense 01000455-s of aduersus";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:01000455-s;
+  ontolex:isSenseOf wordnetLexicalEntry:h_1008 .
+
+wordnetSynset:01000455-s a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 01000455-s";
+  rdfs:seeAlso <http://en-word.net/id/oewn-01000455-s>;
+  skos:definition "contrary to your interests or welfare";
+  ontolex:isEvokedBy wordnetLexicalEntry:h_1008;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_1008_01000455-s;
+  wn:similar wordnetSynset:00999867-a .
+
+wordnetLexicalSense:h_1008_01249262-s a ontolex:LexicalSense;
+  rdfs:label "Sense 01249262-s of aduersus";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:01249262-s;
+  ontolex:isSenseOf wordnetLexicalEntry:h_1008 .
+
+wordnetSynset:01249262-s ontolex:isEvokedBy wordnetLexicalEntry:h_1008;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_1008_01249262-s .
+
+wordnetLexicalSense:h_1008_02078291-s a ontolex:LexicalSense;
+  rdfs:label "Sense 02078291-s of aduersus";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:02078291-s;
+  ontolex:isSenseOf wordnetLexicalEntry:h_1008 .
+
+wordnetSynset:02078291-s a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 02078291-s";
+  rdfs:seeAlso <http://en-word.net/id/oewn-02078291-s>;
+  skos:definition "being directly across from each other; facing";
+  ontolex:isEvokedBy wordnetLexicalEntry:h_1008;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_1008_02078291-s;
+  wn:similar wordnetSynset:02076759-a .
+
+wordnetLexicalSense:h_1008_02494208-s a ontolex:LexicalSense;
+  rdfs:label "Sense 02494208-s of aduersus";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:02494208-s;
+  ontolex:isSenseOf wordnetLexicalEntry:h_1008 .
+
+wordnetSynset:02494208-s a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 02494208-s";
+  rdfs:seeAlso <http://en-word.net/id/oewn-02494208-s>;
+  skos:definition "sloping upward";
+  ontolex:isEvokedBy wordnetLexicalEntry:h_1008;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_1008_02494208-s;
+  wn:similar wordnetSynset:02493886-a .
+
+wordnetSynset:01163575-a ontolex:isEvokedBy wordnetLexicalEntry:l_96344;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_96344_01163575-a .
+
+wordnetSynset:01247284-a ontolex:isEvokedBy wordnetLexicalEntry:l_96344;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_96344_01247284-a .
+
+wordnetSynset:02078291-s ontolex:isEvokedBy wordnetLexicalEntry:l_96344;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_96344_02078291-s .
+
+wordnetSynset:01249262-s ontolex:isEvokedBy wordnetLexicalEntry:h_13031;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_13031_01249262-s .
+
+wordnetSynset:02078291-s ontolex:isEvokedBy wordnetLexicalEntry:h_13031;
+  ontolex:lexicalizedSense wordnetLexicalSense:h_13031_02078291-s .
+
+wordnetSynset:01247284-a ontolex:isEvokedBy wordnetLexicalEntry:l_87184;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_87184_01247284-a .
+
+wordnetSynset:01163575-a ontolex:isEvokedBy wordnetLexicalEntry:l_107661;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_107661_01163575-a .
+
+wordnetSynset:01247284-a ontolex:isEvokedBy wordnetLexicalEntry:l_107661;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_107661_01247284-a .
+
+wordnetSynset:02078291-s ontolex:isEvokedBy wordnetLexicalEntry:l_115903;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_115903_02078291-s .
+
+wordnetSynset:02494208-s ontolex:isEvokedBy wordnetLexicalEntry:l_87133, wordnetLexicalEntry:l_87134;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_87133_02494208-s, wordnetLexicalSense:l_87134_02494208-s .
+
+wordnetSynset:08243256-n a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 08243256-n";
+  rdfs:seeAlso <http://en-word.net/id/oewn-08243256-n>;
+  skos:definition "people living in a large densely populated municipality";
+  ontolex:isEvokedBy wordnetLexicalEntry:l_94400;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_94400_08243256-n;
+  wn:hypernym wordnetSynset:08242502-n .
+
+wordnetSynset:08542298-n rdfs:seeAlso <http://en-word.net/id/oewn-08542298-n>;
+  ontolex:isEvokedBy wordnetLexicalEntry:l_94400;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_94400_08542298-n;
+  wn:hypernym wordnetSynset:08643858-n;
+  wn:hyponym wordnetSynset:08709407-n, wordnetSynset:08713012-n, wordnetSynset:08713353-n;
+  wn:instance_hyponym wordnetSynset:08521172-n, wordnetSynset:08719369-n, wordnetSynset:08721786-n,
+    wordnetSynset:08722223-n, wordnetSynset:08722368-n, wordnetSynset:08723065-n, wordnetSynset:08724061-n,
+    wordnetSynset:08724316-n, wordnetSynset:08724477-n, wordnetSynset:08724637-n, wordnetSynset:08726314-n,
+    wordnetSynset:08726442-n, wordnetSynset:08728706-n, wordnetSynset:08730531-n, wordnetSynset:08730969-n,
+    wordnetSynset:08731118-n, wordnetSynset:08731238-n, wordnetSynset:08731372-n, wordnetSynset:08732457-n,
+    wordnetSynset:08732628-n, wordnetSynset:08732799-n, wordnetSynset:08733785-n, wordnetSynset:08733909-n;
+  wn:part_holonym wordnetSynset:08526272-n, wordnetSynset:08541617-n;
+  wn:instance_hyponym wordnetSynset:08735462-n;
+  wn:part_holonym wordnetSynset:08560644-n, wordnetSynset:08561059-n, wordnetSynset:08561188-n;
+  wn:instance_hyponym wordnetSynset:08737538-n;
+  wn:part_holonym wordnetSynset:08588686-n .
+
+wordnetSynset:08709407-n a ontolex:LexicalConcept;
+  rdfs:label "Wordnet Synset 08709407-n";
+  skos:definition "the capital city of a nation" .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:08738978-n, wordnetSynset:08739282-n,
+    wordnetSynset:08739629-n, wordnetSynset:08739794-n, wordnetSynset:08739917-n, wordnetSynset:08740103-n,
+    wordnetSynset:08742994-n, wordnetSynset:08743287-n, wordnetSynset:08744415-n, wordnetSynset:08744836-n,
+    wordnetSynset:08745063-n, wordnetSynset:08745229-n, wordnetSynset:08745439-n, wordnetSynset:08745639-n,
+    wordnetSynset:08745778-n, wordnetSynset:08745899-n, wordnetSynset:08746101-n, wordnetSynset:08746295-n,
+    wordnetSynset:08746428-n, wordnetSynset:08746582-n, wordnetSynset:08746715-n, wordnetSynset:08747116-n,
+    wordnetSynset:08747285-n, wordnetSynset:08748051-n, wordnetSynset:08748890-n, wordnetSynset:08748981-n,
+    wordnetSynset:08750640-n, wordnetSynset:08750996-n, wordnetSynset:08751124-n, wordnetSynset:08751248-n,
+    wordnetSynset:08751396-n, wordnetSynset:08752686-n, wordnetSynset:08752841-n, wordnetSynset:08753178-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:08754612-n, wordnetSynset:08755984-n,
+    wordnetSynset:08756548-n, wordnetSynset:08757502-n, wordnetSynset:08758200-n, wordnetSynset:08758450-n,
+    wordnetSynset:08758562-n, wordnetSynset:08760038-n, wordnetSynset:08760411-n, wordnetSynset:08760576-n,
+    wordnetSynset:08760725-n, wordnetSynset:08760958-n, wordnetSynset:08761062-n, wordnetSynset:08761203-n,
+    wordnetSynset:08761390-n, wordnetSynset:08761524-n, wordnetSynset:08761619-n, wordnetSynset:08761778-n,
+    wordnetSynset:08761938-n, wordnetSynset:08762342-n, wordnetSynset:08762583-n, wordnetSynset:08762704-n,
+    wordnetSynset:08762844-n, wordnetSynset:08763240-n, wordnetSynset:08763633-n, wordnetSynset:08763734-n,
+    wordnetSynset:08763856-n, wordnetSynset:08763980-n, wordnetSynset:08764196-n, wordnetSynset:08764308-n,
+    wordnetSynset:08764469-n, wordnetSynset:08768655-n, wordnetSynset:08768819-n, wordnetSynset:08770504-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:08771127-n, wordnetSynset:08772221-n,
+    wordnetSynset:08776167-n, wordnetSynset:08776320-n, wordnetSynset:08777685-n, wordnetSynset:08779937-n,
+    wordnetSynset:08780076-n, wordnetSynset:08783148-n, wordnetSynset:08783293-n, wordnetSynset:08783456-n,
+    wordnetSynset:08784288-n, wordnetSynset:08784404-n, wordnetSynset:08784500-n, wordnetSynset:08784679-n,
+    wordnetSynset:08787272-n, wordnetSynset:08787846-n, wordnetSynset:08788107-n, wordnetSynset:08788351-n,
+    wordnetSynset:08788551-n, wordnetSynset:08788765-n, wordnetSynset:08788949-n, wordnetSynset:08789110-n,
+    wordnetSynset:08789233-n, wordnetSynset:08789970-n, wordnetSynset:08790140-n, wordnetSynset:08790384-n,
+    wordnetSynset:08790500-n, wordnetSynset:08790627-n, wordnetSynset:08790755-n, wordnetSynset:08790931-n,
+    wordnetSynset:08791169-n, wordnetSynset:08791512-n, wordnetSynset:08791713-n, wordnetSynset:08791906-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:08792060-n, wordnetSynset:08792207-n,
+    wordnetSynset:08792379-n, wordnetSynset:08792537-n, wordnetSynset:08792745-n, wordnetSynset:08792886-n,
+    wordnetSynset:08793012-n, wordnetSynset:08794982-n, wordnetSynset:08798134-n, wordnetSynset:08798232-n,
+    wordnetSynset:08804284-n, wordnetSynset:08804512-n, wordnetSynset:08804707-n, wordnetSynset:08804901-n,
+    wordnetSynset:08805092-n, wordnetSynset:08806178-n, wordnetSynset:08806440-n, wordnetSynset:08806739-n,
+    wordnetSynset:08806928-n, wordnetSynset:08807457-n, wordnetSynset:08811598-n, wordnetSynset:08813506-n,
+    wordnetSynset:08813826-n, wordnetSynset:08815692-n, wordnetSynset:08815914-n, wordnetSynset:08816047-n,
+    wordnetSynset:08817314-n, wordnetSynset:08818951-n, wordnetSynset:08821735-n, wordnetSynset:08821901-n,
+    wordnetSynset:08822171-n, wordnetSynset:08822514-n, wordnetSynset:08822697-n, wordnetSynset:08823238-n,
+    wordnetSynset:08823417-n, wordnetSynset:08823653-n, wordnetSynset:08824310-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:08825746-n, wordnetSynset:08826304-n,
+    wordnetSynset:08826644-n, wordnetSynset:08826831-n, wordnetSynset:08827017-n, wordnetSynset:08827762-n,
+    wordnetSynset:08827903-n, wordnetSynset:08828072-n, wordnetSynset:08828357-n, wordnetSynset:08829325-n,
+    wordnetSynset:08830018-n, wordnetSynset:08830404-n, wordnetSynset:08831008-n, wordnetSynset:08831116-n,
+    wordnetSynset:08831551-n, wordnetSynset:08832185-n, wordnetSynset:08832516-n, wordnetSynset:08836099-n,
+    wordnetSynset:08836687-n, wordnetSynset:08836868-n, wordnetSynset:08841419-n, wordnetSynset:08841538-n,
+    wordnetSynset:08842472-n, wordnetSynset:08843763-n, wordnetSynset:08846681-n, wordnetSynset:08847143-n,
+    wordnetSynset:08847288-n, wordnetSynset:08847619-n, wordnetSynset:08848525-n, wordnetSynset:08849108-n,
+    wordnetSynset:08865618-n, wordnetSynset:08865731-n, wordnetSynset:08865877-n, wordnetSynset:08866016-n,
+    wordnetSynset:08868364-n, wordnetSynset:08869733-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:08870026-n, wordnetSynset:08870356-n,
+    wordnetSynset:08870492-n, wordnetSynset:08870679-n, wordnetSynset:08870822-n, wordnetSynset:08872502-n,
+    wordnetSynset:08872604-n, wordnetSynset:08873847-n, wordnetSynset:08874118-n, wordnetSynset:08874497-n,
+    wordnetSynset:08874601-n, wordnetSynset:08874755-n, wordnetSynset:08874901-n, wordnetSynset:08875029-n,
+    wordnetSynset:08875154-n, wordnetSynset:08875258-n, wordnetSynset:08875467-n, wordnetSynset:08875622-n,
+    wordnetSynset:08875785-n, wordnetSynset:08875937-n, wordnetSynset:08876091-n, wordnetSynset:08876252-n,
+    wordnetSynset:08876397-n, wordnetSynset:08876521-n, wordnetSynset:08893496-n, wordnetSynset:08897202-n,
+    wordnetSynset:08897435-n, wordnetSynset:08897609-n, wordnetSynset:08897840-n, wordnetSynset:08898034-n,
+    wordnetSynset:08898243-n, wordnetSynset:08898760-n, wordnetSynset:08898935-n, wordnetSynset:08899255-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:08899424-n, wordnetSynset:08899615-n,
+    wordnetSynset:08899907-n, wordnetSynset:08900094-n, wordnetSynset:08900310-n, wordnetSynset:08900450-n,
+    wordnetSynset:08900602-n, wordnetSynset:08901086-n, wordnetSynset:08901244-n, wordnetSynset:08906148-n,
+    wordnetSynset:08909627-n, wordnetSynset:08909748-n, wordnetSynset:08909884-n, wordnetSynset:08910171-n,
+    wordnetSynset:08912413-n, wordnetSynset:08913198-n, wordnetSynset:08915724-n, wordnetSynset:08915998-n,
+    wordnetSynset:08918414-n, wordnetSynset:08918684-n, wordnetSynset:08919376-n, wordnetSynset:08919578-n,
+    wordnetSynset:08919804-n, wordnetSynset:08920003-n, wordnetSynset:08920431-n, wordnetSynset:08923207-n,
+    wordnetSynset:08923320-n, wordnetSynset:08923455-n, wordnetSynset:08923604-n, wordnetSynset:08923840-n,
+    wordnetSynset:08924083-n, wordnetSynset:08924237-n, wordnetSynset:08924360-n, wordnetSynset:08924501-n,
+    wordnetSynset:08924699-n, wordnetSynset:08924826-n, wordnetSynset:08929706-n, wordnetSynset:08929879-n,
+    wordnetSynset:08930003-n, wordnetSynset:08931375-n, wordnetSynset:08931499-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:08931641-n, wordnetSynset:08931785-n,
+    wordnetSynset:08931926-n, wordnetSynset:08932052-n, wordnetSynset:08932200-n, wordnetSynset:08932332-n,
+    wordnetSynset:08932476-n, wordnetSynset:08932858-n, wordnetSynset:08934186-n, wordnetSynset:08934346-n,
+    wordnetSynset:08934623-n, wordnetSynset:08934790-n, wordnetSynset:08935433-n, wordnetSynset:08935884-n,
+    wordnetSynset:08936605-n, wordnetSynset:08938573-n, wordnetSynset:08939014-n, wordnetSynset:08939248-n,
+    wordnetSynset:08939980-n, wordnetSynset:08942950-n, wordnetSynset:08943359-n, wordnetSynset:08943528-n,
+    wordnetSynset:08943657-n, wordnetSynset:08943796-n, wordnetSynset:08944011-n, wordnetSynset:08944333-n,
+    wordnetSynset:08944686-n, wordnetSynset:08944866-n, wordnetSynset:08945060-n, wordnetSynset:08945325-n,
+    wordnetSynset:08945473-n, wordnetSynset:08945603-n, wordnetSynset:08945730-n, wordnetSynset:08946004-n,
+    wordnetSynset:08946154-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:08946316-n, wordnetSynset:08947451-n,
+    wordnetSynset:08947856-n, wordnetSynset:08948515-n, wordnetSynset:08948706-n, wordnetSynset:08948875-n,
+    wordnetSynset:08954305-n, wordnetSynset:08954467-n, wordnetSynset:08954985-n, wordnetSynset:08955621-n,
+    wordnetSynset:08955953-n, wordnetSynset:08956076-n, wordnetSynset:08956249-n, wordnetSynset:08956420-n,
+    wordnetSynset:08956606-n, wordnetSynset:08956769-n, wordnetSynset:08956882-n, wordnetSynset:08957024-n,
+    wordnetSynset:08957187-n, wordnetSynset:08957367-n, wordnetSynset:08957623-n, wordnetSynset:08957768-n,
+    wordnetSynset:08957936-n, wordnetSynset:08958124-n, wordnetSynset:08958392-n, wordnetSynset:08966488-n,
+    wordnetSynset:08966585-n, wordnetSynset:08969808-n, wordnetSynset:08970003-n, wordnetSynset:08970180-n,
+    wordnetSynset:08970422-n, wordnetSynset:08970560-n, wordnetSynset:08970680-n, wordnetSynset:08970850-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:08971051-n, wordnetSynset:08972802-n,
+    wordnetSynset:08975913-n, wordnetSynset:08976078-n, wordnetSynset:08976234-n, wordnetSynset:08976347-n,
+    wordnetSynset:08977766-n, wordnetSynset:08977985-n, wordnetSynset:08978107-n, wordnetSynset:08980136-n,
+    wordnetSynset:08982724-n, wordnetSynset:08983017-n, wordnetSynset:08983602-n, wordnetSynset:08988436-n,
+    wordnetSynset:08992149-n, wordnetSynset:08992415-n, wordnetSynset:08992540-n, wordnetSynset:08992669-n,
+    wordnetSynset:08992962-n, wordnetSynset:08993755-n, wordnetSynset:08995271-n, wordnetSynset:08995415-n,
+    wordnetSynset:08996700-n, wordnetSynset:08996838-n, wordnetSynset:08996974-n, wordnetSynset:08997188-n,
+    wordnetSynset:08997344-n, wordnetSynset:08999169-n, wordnetSynset:08999283-n, wordnetSynset:08999581-n,
+    wordnetSynset:08999798-n, wordnetSynset:08999897-n, wordnetSynset:09000035-n, wordnetSynset:09001960-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:09004292-n, wordnetSynset:09004407-n,
+    wordnetSynset:09004551-n, wordnetSynset:09005644-n, wordnetSynset:09005783-n, wordnetSynset:09005926-n,
+    wordnetSynset:09006112-n, wordnetSynset:09006380-n, wordnetSynset:09006492-n, wordnetSynset:09006593-n,
+    wordnetSynset:09006702-n, wordnetSynset:09006827-n, wordnetSynset:09008328-n, wordnetSynset:09008744-n,
+    wordnetSynset:09008896-n, wordnetSynset:09012573-n, wordnetSynset:09016709-n, wordnetSynset:09017204-n,
+    wordnetSynset:09017383-n, wordnetSynset:09017490-n, wordnetSynset:09021419-n, wordnetSynset:09022832-n,
+    wordnetSynset:09023035-n, wordnetSynset:09023224-n, wordnetSynset:09023377-n, wordnetSynset:09024695-n,
+    wordnetSynset:09024803-n, wordnetSynset:09026728-n, wordnetSynset:09026865-n, wordnetSynset:09027362-n,
+    wordnetSynset:09027523-n, wordnetSynset:09027827-n, wordnetSynset:09027981-n, wordnetSynset:09030500-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:09030703-n, wordnetSynset:09030824-n,
+    wordnetSynset:09031093-n, wordnetSynset:09031363-n, wordnetSynset:09031544-n, wordnetSynset:09031742-n,
+    wordnetSynset:09031860-n, wordnetSynset:09032063-n, wordnetSynset:09032186-n, wordnetSynset:09032348-n,
+    wordnetSynset:09032455-n, wordnetSynset:09032670-n, wordnetSynset:09032823-n, wordnetSynset:09032935-n,
+    wordnetSynset:09033040-n, wordnetSynset:09034049-n, wordnetSynset:09034190-n, wordnetSynset:09035105-n,
+    wordnetSynset:09035973-n, wordnetSynset:09036094-n, wordnetSynset:09036436-n, wordnetSynset:09036840-n,
+    wordnetSynset:09038469-n, wordnetSynset:09038735-n, wordnetSynset:09038909-n, wordnetSynset:09039068-n,
+    wordnetSynset:09039230-n, wordnetSynset:09039375-n, wordnetSynset:09039538-n, wordnetSynset:09039671-n,
+    wordnetSynset:09042669-n, wordnetSynset:09045037-n, wordnetSynset:09047559-n, wordnetSynset:09047821-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:09047954-n, wordnetSynset:09048098-n,
+    wordnetSynset:09048233-n, wordnetSynset:09048574-n, wordnetSynset:09048730-n, wordnetSynset:09048869-n,
+    wordnetSynset:09048984-n, wordnetSynset:09049150-n, wordnetSynset:09049281-n, wordnetSynset:09049459-n,
+    wordnetSynset:09049662-n, wordnetSynset:09050049-n, wordnetSynset:09050847-n, wordnetSynset:09052752-n,
+    wordnetSynset:09052837-n, wordnetSynset:09052966-n, wordnetSynset:09054958-n, wordnetSynset:09055079-n,
+    wordnetSynset:09055456-n, wordnetSynset:09055592-n, wordnetSynset:09056761-n, wordnetSynset:09056877-n,
+    wordnetSynset:09057628-n, wordnetSynset:09058107-n, wordnetSynset:09058210-n, wordnetSynset:09058327-n,
+    wordnetSynset:09058426-n, wordnetSynset:09060466-n, wordnetSynset:09060554-n, wordnetSynset:09060645-n,
+    wordnetSynset:09060747-n, wordnetSynset:09060914-n, wordnetSynset:09062950-n, wordnetSynset:09063314-n,
+    wordnetSynset:09064057-n, wordnetSynset:09064260-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:09064688-n, wordnetSynset:09064797-n,
+    wordnetSynset:09064926-n, wordnetSynset:09065150-n, wordnetSynset:09066277-n, wordnetSynset:09066569-n,
+    wordnetSynset:09067189-n, wordnetSynset:09076410-n, wordnetSynset:09076813-n, wordnetSynset:09076943-n,
+    wordnetSynset:09078369-n, wordnetSynset:09080534-n, wordnetSynset:09081304-n, wordnetSynset:09084485-n,
+    wordnetSynset:09084790-n, wordnetSynset:09085055-n, wordnetSynset:09085261-n, wordnetSynset:09085431-n,
+    wordnetSynset:09085729-n, wordnetSynset:09085947-n, wordnetSynset:09086143-n, wordnetSynset:09086741-n,
+    wordnetSynset:09087071-n, wordnetSynset:09087338-n, wordnetSynset:09087668-n, wordnetSynset:09087805-n,
+    wordnetSynset:09088034-n, wordnetSynset:09088494-n, wordnetSynset:09089011-n, wordnetSynset:09089276-n,
+    wordnetSynset:09090363-n, wordnetSynset:09090805-n, wordnetSynset:09091412-n, wordnetSynset:09091906-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:09092243-n, wordnetSynset:09092861-n,
+    wordnetSynset:09095315-n, wordnetSynset:09095763-n, wordnetSynset:09096202-n, wordnetSynset:09096443-n,
+    wordnetSynset:09096645-n, wordnetSynset:09097339-n, wordnetSynset:09097512-n, wordnetSynset:09097834-n,
+    wordnetSynset:09099622-n, wordnetSynset:09099921-n, wordnetSynset:09100067-n, wordnetSynset:09100332-n,
+    wordnetSynset:09105928-n, wordnetSynset:09106197-n, wordnetSynset:09106613-n, wordnetSynset:09106734-n,
+    wordnetSynset:09107754-n, wordnetSynset:09107879-n, wordnetSynset:09107986-n, wordnetSynset:09108615-n,
+    wordnetSynset:09109186-n, wordnetSynset:09109344-n, wordnetSynset:09110001-n, wordnetSynset:09110954-n,
+    wordnetSynset:09111547-n, wordnetSynset:09112347-n, wordnetSynset:09112488-n, wordnetSynset:09114481-n,
+    wordnetSynset:09114924-n, wordnetSynset:09116050-n, wordnetSynset:09116965-n, wordnetSynset:09119256-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:09120299-n, wordnetSynset:09120463-n,
+    wordnetSynset:09121856-n, wordnetSynset:09122823-n, wordnetSynset:09122994-n, wordnetSynset:09123290-n,
+    wordnetSynset:09123437-n, wordnetSynset:09125125-n, wordnetSynset:09125491-n, wordnetSynset:09129392-n,
+    wordnetSynset:09129720-n, wordnetSynset:09130248-n, wordnetSynset:09130677-n, wordnetSynset:09131358-n,
+    wordnetSynset:09132866-n, wordnetSynset:09133578-n, wordnetSynset:09133807-n, wordnetSynset:09134601-n,
+    wordnetSynset:09135510-n, wordnetSynset:09135860-n, wordnetSynset:09135986-n, wordnetSynset:09136132-n,
+    wordnetSynset:09136415-n, wordnetSynset:09136673-n, wordnetSynset:09137975-n, wordnetSynset:09141172-n,
+    wordnetSynset:09141944-n, wordnetSynset:09147255-n, wordnetSynset:09147682-n, wordnetSynset:09147869-n,
+    wordnetSynset:09148020-n, wordnetSynset:09148194-n, wordnetSynset:09148295-n, wordnetSynset:09151045-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:09151209-n, wordnetSynset:09151620-n,
+    wordnetSynset:09151735-n, wordnetSynset:09151997-n, wordnetSynset:09152606-n, wordnetSynset:09153132-n,
+    wordnetSynset:09153394-n, wordnetSynset:09153563-n, wordnetSynset:09153885-n, wordnetSynset:09154108-n,
+    wordnetSynset:09154233-n, wordnetSynset:09155466-n, wordnetSynset:09156195-n, wordnetSynset:09156590-n,
+    wordnetSynset:09157700-n, wordnetSynset:09158148-n, wordnetSynset:09158694-n, wordnetSynset:09158883-n,
+    wordnetSynset:09159283-n, wordnetSynset:09159630-n, wordnetSynset:09160390-n, wordnetSynset:09161253-n,
+    wordnetSynset:09162571-n, wordnetSynset:09163299-n, wordnetSynset:09163723-n, wordnetSynset:09163849-n,
+    wordnetSynset:09165411-n, wordnetSynset:09165508-n, wordnetSynset:09165624-n, wordnetSynset:09165942-n,
+    wordnetSynset:09166058-n, wordnetSynset:09166386-n, wordnetSynset:09166523-n, wordnetSynset:09166854-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:09167060-n, wordnetSynset:09167467-n,
+    wordnetSynset:09167588-n, wordnetSynset:09167820-n, wordnetSynset:09167954-n, wordnetSynset:09168392-n,
+    wordnetSynset:09168588-n, wordnetSynset:09168848-n, wordnetSynset:09169550-n, wordnetSynset:09169649-n,
+    wordnetSynset:09170361-n, wordnetSynset:09171411-n, wordnetSynset:09173417-n, wordnetSynset:09173618-n,
+    wordnetSynset:09173869-n, wordnetSynset:09173971-n, wordnetSynset:09174166-n, wordnetSynset:09174271-n,
+    wordnetSynset:09176941-n, wordnetSynset:09177371-n, wordnetSynset:09177495-n, wordnetSynset:09178463-n,
+    wordnetSynset:09178757-n, wordnetSynset:09179012-n, wordnetSynset:09179437-n, wordnetSynset:09179660-n,
+    wordnetSynset:09179792-n, wordnetSynset:09180552-n, wordnetSynset:09181054-n, wordnetSynset:09181287-n,
+    wordnetSynset:09182339-n, wordnetSynset:09184245-n, wordnetSynset:09185207-n, wordnetSynset:09185374-n .
+
+wordnetSynset:08542298-n wn:instance_hyponym wordnetSynset:09185596-n, wordnetSynset:09185748-n,
+    wordnetSynset:09185870-n, wordnetSynset:09187034-n, wordnetSynset:09187210-n, wordnetSynset:09187696-n,
+    wordnetSynset:09187939-n, wordnetSynset:09188087-n, wordnetSynset:09190445-n .
+
+wordnetSynset:08542298-n ontolex:isEvokedBy wordnetLexicalEntry:l_113035;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_113035_08542298-n .
+
+wordnetSynset:01000455-s ontolex:isEvokedBy wordnetLexicalEntry:l_89907;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_89907_01000455-s .
+
+wordnetLexicalEntry:l_130822 a ontolex:LexicalEntry;
+  rdfs:label "urbs";
+  ontolex:canonicalForm lilaLemma:130822;
+  ontolex:evokes wordnetSynset:08243256-n, wordnetSynset:08542298-n, wordnetSynset:08709407-n;
+  ontolex:sense wordnetLexicalSense:l_130822_08243256-n, wordnetLexicalSense:l_130822_08542298-n,
+    wordnetLexicalSense:l_130822_08709407-n .
+
+wordnetLexicalSense:l_130822_08243256-n a ontolex:LexicalSense;
+  rdfs:label "Sense 08243256-n of urbs";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:08243256-n;
+  ontolex:isSenseOf wordnetLexicalEntry:l_130822 .
+
+wordnetSynset:08243256-n ontolex:isEvokedBy wordnetLexicalEntry:l_130822;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_130822_08243256-n .
+
+wordnetLexicalSense:l_130822_08542298-n a ontolex:LexicalSense;
+  rdfs:label "Sense 08542298-n of urbs";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:08542298-n;
+  ontolex:isSenseOf wordnetLexicalEntry:l_130822 .
+
+wordnetSynset:08542298-n ontolex:isEvokedBy wordnetLexicalEntry:l_130822;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_130822_08542298-n .
+
+wordnetLexicalSense:l_130822_08709407-n a ontolex:LexicalSense;
+  rdfs:label "Sense 08709407-n of urbs";
+  vs:term_status "reviewed";
+  ontolex:isLexicalizedSenseOf wordnetSynset:08709407-n;
+  ontolex:isSenseOf wordnetLexicalEntry:l_130822 .
+
+wordnetSynset:08709407-n rdfs:seeAlso <http://en-word.net/id/oewn-08709407-n>;
+  ontolex:isEvokedBy wordnetLexicalEntry:l_130822;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_130822_08709407-n;
+  wn:hypernym wordnetSynset:08535783-n, wordnetSynset:08542298-n;
+  wn:instance_hyponym wordnetSynset:08717947-n, wordnetSynset:08722051-n, wordnetSynset:08722905-n,
+    wordnetSynset:08723872-n, wordnetSynset:08726137-n, wordnetSynset:08727426-n, wordnetSynset:08728158-n,
+    wordnetSynset:08730709-n, wordnetSynset:08732291-n, wordnetSynset:08733610-n, wordnetSynset:08734350-n,
+    wordnetSynset:08734892-n, wordnetSynset:08735343-n, wordnetSynset:08735927-n, wordnetSynset:08736634-n,
+    wordnetSynset:08737298-n, wordnetSynset:08738113-n, wordnetSynset:08739392-n, wordnetSynset:08742559-n,
+    wordnetSynset:08748728-n, wordnetSynset:08750812-n, wordnetSynset:08752083-n, wordnetSynset:08752997-n,
+    wordnetSynset:08754209-n, wordnetSynset:08754789-n, wordnetSynset:08755209-n, wordnetSynset:08755847-n,
+    wordnetSynset:08756364-n, wordnetSynset:08756880-n, wordnetSynset:08757345-n, wordnetSynset:08762069-n,
+    wordnetSynset:08768445-n, wordnetSynset:08769718-n, wordnetSynset:08770126-n, wordnetSynset:08772071-n,
+    wordnetSynset:08773497-n, wordnetSynset:08774344-n .
+
+wordnetSynset:08709407-n wn:instance_hyponym wordnetSynset:08774965-n, wordnetSynset:08775759-n,
+    wordnetSynset:08777096-n, wordnetSynset:08777517-n, wordnetSynset:08778061-n, wordnetSynset:08779701-n,
+    wordnetSynset:08780656-n, wordnetSynset:08781220-n, wordnetSynset:08781598-n, wordnetSynset:08782902-n,
+    wordnetSynset:08784069-n, wordnetSynset:08787478-n, wordnetSynset:08795085-n, wordnetSynset:08795667-n,
+    wordnetSynset:08796253-n, wordnetSynset:08797227-n, wordnetSynset:08797870-n, wordnetSynset:08803195-n,
+    wordnetSynset:08812650-n, wordnetSynset:08824749-n, wordnetSynset:08832326-n, wordnetSynset:08833198-n,
+    wordnetSynset:08835270-n, wordnetSynset:08836588-n, wordnetSynset:08836980-n, wordnetSynset:08846478-n,
+    wordnetSynset:08851261-n, wordnetSynset:08856449-n, wordnetSynset:08859649-n, wordnetSynset:08859956-n,
+    wordnetSynset:08864045-n, wordnetSynset:08865316-n, wordnetSynset:08866562-n, wordnetSynset:08867560-n,
+    wordnetSynset:08868218-n, wordnetSynset:08869442-n, wordnetSynset:08871677-n, wordnetSynset:08872300-n,
+    wordnetSynset:08874300-n .
+
+wordnetSynset:08709407-n wn:instance_hyponym wordnetSynset:08893849-n, wordnetSynset:08908706-n,
+    wordnetSynset:08909418-n, wordnetSynset:08912823-n, wordnetSynset:08915613-n, wordnetSynset:08918860-n,
+    wordnetSynset:08926582-n, wordnetSynset:08927150-n, wordnetSynset:08929492-n, wordnetSynset:08931194-n,
+    wordnetSynset:08933966-n, wordnetSynset:08943121-n, wordnetSynset:08947321-n, wordnetSynset:08948355-n,
+    wordnetSynset:08949328-n, wordnetSynset:08952341-n, wordnetSynset:08965478-n, wordnetSynset:08965815-n,
+    wordnetSynset:08966337-n, wordnetSynset:08966953-n, wordnetSynset:08967390-n, wordnetSynset:08967800-n,
+    wordnetSynset:08968477-n, wordnetSynset:08969510-n, wordnetSynset:08972196-n, wordnetSynset:08973369-n,
+    wordnetSynset:08975170-n, wordnetSynset:08975724-n, wordnetSynset:08976837-n, wordnetSynset:08977579-n,
+    wordnetSynset:08978878-n, wordnetSynset:08979268-n, wordnetSynset:08979872-n, wordnetSynset:08980616-n,
+    wordnetSynset:08981175-n, wordnetSynset:08981625-n, wordnetSynset:08982238-n, wordnetSynset:08982868-n,
+    wordnetSynset:08983758-n, wordnetSynset:08987826-n, wordnetSynset:08988309-n .
+
+wordnetSynset:08709407-n wn:instance_hyponym wordnetSynset:08988998-n, wordnetSynset:08989527-n,
+    wordnetSynset:08990039-n, wordnetSynset:08990476-n, wordnetSynset:08991474-n, wordnetSynset:08992796-n,
+    wordnetSynset:08993905-n, wordnetSynset:08995553-n, wordnetSynset:08995998-n, wordnetSynset:08996541-n,
+    wordnetSynset:08997805-n, wordnetSynset:08999405-n, wordnetSynset:09001037-n, wordnetSynset:09002248-n,
+    wordnetSynset:09004116-n, wordnetSynset:09005475-n, wordnetSynset:09008436-n, wordnetSynset:09009632-n,
+    wordnetSynset:09010438-n, wordnetSynset:09011231-n, wordnetSynset:09011926-n, wordnetSynset:09014122-n,
+    wordnetSynset:09014878-n, wordnetSynset:09015407-n, wordnetSynset:09016241-n, wordnetSynset:09018488-n,
+    wordnetSynset:09019084-n, wordnetSynset:09019502-n, wordnetSynset:09020171-n, wordnetSynset:09020821-n,
+    wordnetSynset:09021223-n, wordnetSynset:09022642-n, wordnetSynset:09026438-n, wordnetSynset:09033888-n,
+    wordnetSynset:09034900-n, wordnetSynset:09035723-n, wordnetSynset:09036643-n, wordnetSynset:09037220-n,
+    wordnetSynset:09038277-n, wordnetSynset:09040400-n, wordnetSynset:09040796-n, wordnetSynset:09041564-n,
+    wordnetSynset:09042489-n, wordnetSynset:09043162-n, wordnetSynset:09043683-n, wordnetSynset:09044182-n,
+    wordnetSynset:09044908-n, wordnetSynset:09046837-n .
+
+wordnetSynset:08709407-n wn:instance_hyponym wordnetSynset:09052580-n, wordnetSynset:09053431-n,
+    wordnetSynset:09053871-n, wordnetSynset:09054796-n, wordnetSynset:09056411-n, wordnetSynset:09057442-n,
+    wordnetSynset:09059355-n, wordnetSynset:09060313-n, wordnetSynset:09063076-n, wordnetSynset:09066401-n,
+    wordnetSynset:09067011-n, wordnetSynset:09093291-n, wordnetSynset:09183364-n, wordnetSynset:09183761-n,
+    wordnetSynset:09185069-n, wordnetSynset:09186888-n, wordnetSynset:09188257-n, wordnetSynset:09188789-n,
+    wordnetSynset:09190298-n .
+
+wordnetSynset:01000455-s ontolex:isEvokedBy wordnetLexicalEntry:l_100319;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_100319_01000455-s .
+
+wordnetSynset:01247284-a ontolex:isEvokedBy wordnetLexicalEntry:l_111418;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_111418_01247284-a .
+
+wordnetSynset:01000455-s ontolex:isEvokedBy wordnetLexicalEntry:l_111418;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_111418_01000455-s .
+
+wordnetSynset:01247284-a ontolex:isEvokedBy wordnetLexicalEntry:l_107882;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_107882_01247284-a .
+
+wordnetSynset:01249262-s ontolex:isEvokedBy wordnetLexicalEntry:l_107882;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_107882_01249262-s .
+
+wordnetSynset:01247284-a ontolex:isEvokedBy wordnetLexicalEntry:l_107896;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_107896_01247284-a .
+
+wordnetSynset:01249262-s ontolex:isEvokedBy wordnetLexicalEntry:l_107896;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_107896_01249262-s .
+
+wordnetSynset:01249262-s ontolex:isEvokedBy wordnetLexicalEntry:l_111364;
+  ontolex:lexicalizedSense wordnetLexicalSense:l_111364_01249262-s .
