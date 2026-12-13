@@ -652,6 +652,24 @@ class SyncRunnerTest < Minitest::Test
     LiveEnabled.reset!
   end
 
+  # The space preflight: an allowed shadow the disk cannot hold is held at
+  # its decision, the slice pending, the reason on the progress line.
+  def test_an_allowed_shadow_without_disk_room_is_held
+    runner = shadow_bound_runner
+    stages = []
+    reporter = Nabu::ProgressReporter.new(on_stage: ->(label, _eta) { stages << label })
+    original = Nabu::Ops::SpaceForecast.method(:free_bytes)
+    Nabu::Ops::SpaceForecast.define_singleton_method(:free_bytes) { |_path| 1 }
+    outcome = runner.sync("live-enabled", allow_whole_index: true, progress: reporter)
+
+    assert_kind_of Nabu::SyncRunner::IndexHeld, outcome.indexed
+    assert(stages.any? { |label| label.match?(/shadow needs ≈ .* short.*; holding the whole-index shadow/) },
+           stages.inspect)
+  ensure
+    Nabu::Ops::SpaceForecast.define_singleton_method(:free_bytes, original) if original
+    LiveEnabled.reset!
+  end
+
   # --- the held cjk lane append ----------------------------------------------
 
   # A source flagged `cjk_index: true` after the lane was built, re-synced

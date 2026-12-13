@@ -1102,6 +1102,7 @@ module Nabu
     def shadow_gate(allow, progress)
       lambda do |slug:, decision:, rows:|
         return :hold unless allow
+        return :hold unless shadow_space?(slug, decision, progress)
 
         held = held_price(slug, decision, rows)
         progress&.stage("index slice: #{slug} — #{held.what} ahead: #{held.price_words}; running")
@@ -1110,6 +1111,20 @@ module Nabu
     end
 
     def held_index(error) = held_price(error.slug, error.decision, error.rows)
+
+    # The shadow's space preflight (Ops::SpaceForecast): a whole-index
+    # shadow the disk cannot hold is held at its decision like an
+    # unallowed one — a full disk mid-build loses the whole pass. A cjk
+    # append writes no shadow.
+    def shadow_space?(slug, decision, progress)
+      return true if decision.path == :cjk_append
+
+      Ops::SpaceForecast.check_shadow!(fulltext_path: @config.fulltext_path)
+      true
+    rescue Ops::SpaceForecast::Short => e
+      progress&.stage("index slice: #{slug} — #{e.message}; holding the whole-index shadow")
+      false
+    end
 
     # The shadow priced from its own ledger stage — the latest fts_shadow
     # row scaled by its rows, else the conservative floor. A cjk append
