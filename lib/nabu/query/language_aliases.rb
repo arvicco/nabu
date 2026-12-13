@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "yaml"
-require_relative "../config"
 require_relative "../languages"
 require_relative "../lects"
 
@@ -119,7 +118,19 @@ module Nabu
           new(codemap: (YAML.safe_load_file(path) || {}).fetch("map", nil) || {})
         end
 
-        def load_default(config: Nabu::Config.load)
+        # Config is required HERE, not at the top of the file: the batch
+        # miners reach this table through query/catalog_join.rb and
+        # query/search.rb, so a top-level require would pull config.rb — and
+        # through it the whole library — into the mined-links stamp closure
+        # (LinkStamps.code_files follows require_relative lines), and any
+        # edit there would re-mine every persisted scope. Config only locates
+        # the canonical registry; the table itself is this file plus the
+        # languages/lects seams.
+        def load_default(config: nil)
+          config ||= begin
+            require File.expand_path("../config", __dir__)
+            Nabu::Config.load
+          end
           load(File.join(config.canonical_dir, Nabu::Lects::SLUG))
         end
 
