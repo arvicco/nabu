@@ -1,0 +1,56 @@
+{
+  "manifest_version": "0.3",
+  "name": "nabu-ancient-corpora",
+  "display_name": "Nabu",
+  "version": "1.9.0",
+  "description": "Ancient-text research library (demo slice): search, concordance, dictionaries, alignment. Requires Docker.",
+  "long_description": "Nabu is a read-only research library of ancient-world texts behind an MCP server. This bundle starts the public demo image, a small open-licensed slice of the library (Greek New Testament, Vulgate, World English Bible, Hebrew Bible, LSJ and Lewis & Short, Babylonian texts, the Oracc Sign List), so the tools answer real questions with no setup beyond Docker.\n\n**Docker is required.** The bundle carries no server code: it runs `docker run -i --rm ghcr.io/arvicco/nabu-ancient-corpora` with the released tag. Install Docker (Docker Desktop on macOS and Windows) and keep it running; the first start downloads the image, later starts are quick. Without Docker the extension cannot start.\n\nEvery passage the tools return carries its URN, language and licence class; quote them with their attribution. The full library is a local build: https://github.com/arvicco/nabu",
+  "author": {
+    "name": "Ar Vicco",
+    "url": "https://github.com/arvicco"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arvicco/nabu"
+  },
+  "homepage": "https://arvicco.github.io/nabu/mcp/",
+  "documentation": "https://github.com/arvicco/nabu/blob/main/docs/mcp.md",
+  "support": "https://github.com/arvicco/nabu/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/nabu-docker",
+    "mcp_config": {
+      "command": "${__dirname}/server/nabu-docker",
+      "args": ["ghcr.io/arvicco/nabu-ancient-corpora:1.9.0"],
+      "env": {},
+      "platform_overrides": {
+        "win32": {
+          "command": "docker",
+          "args": ["run", "-i", "--rm", "ghcr.io/arvicco/nabu-ancient-corpora:1.9.0"]
+        }
+      }
+    }
+  },
+  "tools": [
+    { "name": "nabu_search", "description": "Search the corpus" },
+    { "name": "nabu_show", "description": "Read passages by URN" },
+    { "name": "nabu_concord", "description": "Concordance (keyword in context)" },
+    { "name": "nabu_align", "description": "Cross-source alignment" },
+    { "name": "nabu_define", "description": "Dictionary lookup" },
+    { "name": "nabu_etym", "description": "Reconstruction walk" },
+    { "name": "nabu_parallels", "description": "Intertext parallels" },
+    { "name": "nabu_cognates", "description": "Cognates in parallel" },
+    { "name": "nabu_links", "description": "Mined links graph" },
+    { "name": "nabu_char", "description": "Character card" },
+    { "name": "nabu_place", "description": "Place desk" },
+    { "name": "nabu_signs", "description": "Cuneiform sign desk" },
+    { "name": "nabu_clarify", "description": "Reference normalizer" },
+    { "name": "nabu_status", "description": "Corpus coverage status" }
+  ],
+  "keywords": ["ancient texts", "philology", "corpus", "greek", "latin", "hebrew", "cuneiform", "dictionary", "docker"],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"]
+  }
+}

@@ -1514,8 +1514,13 @@ automatically; no per-release action.
    2026-11-07: the demo image's number IS the release number; the
    step-7 tag surfaces then follow via the pinned-tag guard, `rake
    demo:publish` refuses a drifted server.json, and the release
-   workflow fails a release whose server.json was not bumped).
-   Commit all three on the phase branch, so the bumps ride the gate PR
+   workflow fails a release whose server.json was not bumped); **bump
+   `mcpb/manifest.json` with it** (its `version` AND the image tag in
+   both `args` lists — the demo bundle the release workflow packs and
+   attaches; `test/ops/demo_bundle_test.rb` fails until it matches
+   `Nabu::VERSION`, and the workflow's bundle job fails a release it
+   does not match).
+   Commit all four on the phase branch, so the bumps ride the gate PR
    the owner merges (the loop never pushes to `main`).
 3. **Tag** — only after the owner has merged the PR carrying the bumps:
    the tag is minted by the GitHub release itself, pointed at the merge

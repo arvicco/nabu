@@ -768,6 +768,41 @@ user scope:
 Restart Claude Desktop after editing. The `nabu` tools then appear in the
 tools menu of any conversation.
 
+### The demo as a one-file bundle (`.mcpb`)
+
+For the public demo there is a shorter route than editing a config file:
+every GitHub release after 1.9.0 carries `nabu-ancient-corpora-<version>.mcpb`, an
+[MCP Bundle](https://github.com/modelcontextprotocol/mcpb) that a desktop
+app supporting the format (Claude Desktop on macOS and Windows) installs
+when it is opened.
+
+**Docker is required.** The bundle holds no server code, only a manifest,
+an icon and a small launcher: it starts the same published image as every
+other demo route, `docker run -i --rm ghcr.io/arvicco/nabu-ancient-corpora:1.9.0`.
+Install Docker (Docker Desktop on macOS and Windows) and keep it running.
+
+1. Download the `.mcpb` file from the release's assets on
+   <https://github.com/arvicco/nabu/releases>.
+2. Open it: double-click it, drag it onto the Claude Desktop window, or use
+   **Settings → Extensions → Advanced settings → Install Extension…**.
+3. Review the install dialog and confirm. The bundle is unsigned, so the
+   dialog may say so; there is nothing to configure.
+4. Start a conversation. The first call pulls the image, which takes a
+   while once; the `nabu_` tools then answer from the demo library. A
+   good first check: ask for `nabu_status`.
+
+If the extension reports that it cannot start, check that `docker info`
+works in a terminal. On macOS and Linux the launcher looks for `docker` in
+the usual install locations as well as the app's own `PATH`, and prints one
+plain line on the extension log when Docker is missing; on Windows the
+bundle calls `docker` directly, so it must be on the `PATH`.
+
+Maintainers: the bundle's source is `mcpb/` (manifest, icon, launcher).
+`.github/workflows/demo-release.yml` validates and packs it with the
+format's own CLI and attaches it to the release; its `version` and image
+tag follow the release version like `server.json`, which
+`test/ops/demo_bundle_test.rb` checks offline against the vendored schema.
+
 ### Agent frameworks — LangChain, LlamaIndex
 
 Any framework with an MCP stdio client can load the tools. The examples

@@ -1,0 +1,18 @@
+#!/bin/sh
+# Starts the Nabu demo MCP server for a desktop app that installed the
+# bundle: the published container image (passed as the arguments by the
+# bundle's manifest), spoken to over stdin/stdout.
+#
+# Desktop apps start servers with a short PATH that often misses where
+# Docker installs its command, so the usual locations are appended before
+# looking for it. Nothing is ever written to stdout here: stdout is the
+# MCP channel.
+PATH="${PATH:-/usr/bin:/bin}:/usr/local/bin:/opt/homebrew/bin:/Applications/Docker.app/Contents/Resources/bin:${HOME}/.docker/bin"
+export PATH
+
+if ! command -v docker >/dev/null 2>&1; then
+  echo "nabu: Docker is required (https://docs.docker.com/get-docker/); install it, start it, and restart the extension." >&2
+  exit 127
+fi
+
+exec docker run -i --rm "$@"
