@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require "sequel"
+require_relative "../store"
 require_relative "../store/backup_runs"
 
 module Nabu
@@ -29,7 +29,7 @@ module Nabu
       def run
         return skipped unless File.file?(@ledger_path)
 
-        ledger = Sequel.sqlite(@ledger_path, readonly: true)
+        ledger = Store.connect(@ledger_path, readonly: true)
         alarms = Store::BackupRuns.watched_alarms(ledger, target: @target, now: @now)
         return skipped if alarms.empty?
 

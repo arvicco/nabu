@@ -53,10 +53,14 @@ class DerivabilityManifestTest < Minitest::Test
     },
     ledger: {
       kind: :local_instance, stage: nil,
+      # library_states: the dated history of citable library-state ids —
+      # each row records the date a state was FIRST seen, which no rebuild
+      # can recover. backup_runs: the record of each backup run and whether
+      # its copy was verified — operational history like rebuild_runs.
       tables: %w[
         runs pins revisions language_notes quarantine_baselines
         source_probes grant_acknowledgments creep_acceptances
-        stage_timings rebuild_runs
+        stage_timings rebuild_runs library_states backup_runs
       ]
     }
   }.freeze
