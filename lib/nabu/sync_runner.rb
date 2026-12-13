@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "ops/library_state"
+
 module Nabu
   # `nabu sync` — the network-facing counterpart to Rebuild (architecture §3,
   # §8). One source at a time: reconcile its row from the manifest, fetch the
@@ -460,13 +462,15 @@ module Nabu
       # post-load stage below and closes only when the sync's LAST stage
       # returns — "succeeded" means the operation finished, index slice and
       # lane refreshes included; a death in any of them leaves the open row.
-      Store::RunRecorder.close([run]) do
+      outcome = Store::RunRecorder.close([run]) do
         post_load_outcome(entry: entry, source: source, adapter: adapter, workdir: workdir, run: run,
                           fetch_report: fetch_report, load_report: load_report, lane_report: lane_report,
                           progress: progress, module_before: module_before,
                           module_held_before: module_held_before,
                           gate: shadow_gate(allow_whole_index, progress), reanalyze: reanalyze)
       end
+      record_library_state(entry)
+      outcome
     ensure
       window&.release
     end
@@ -1303,15 +1307,30 @@ module Nabu
       return if repos.empty?
 
       slug = entry.slug
+      # The retrieval date (ledger migration 016): ISO 8601 UTC, read back
+      # as a date by citations; a pre-016 ledger has no column to write.
+      dated = Store::Pin.columns.include?(:fetched_at)
+      fetched = (fetch_report.fetched_at.is_a?(Time) ? fetch_report.fetched_at : Time.now).utc.iso8601
       repos.each do |repo_url, sha|
+        attrs = { last_sync_sha: sha }
+        attrs[:fetched_at] = fetched if dated
         row = Store::Pin.first(source_slug: slug, repo_url: repo_url)
         if row
-          row.update(last_sync_sha: sha)
+          row.update(attrs)
         else
-          Store::Pin.create(source_slug: slug, repo_url: repo_url, last_sync_sha: sha)
+          Store::Pin.create(source_slug: slug, repo_url: repo_url, **attrs)
         end
       end
       Store::Pin.where(source_slug: slug).exclude(repo_url: repos.keys).delete
+    end
+
+    # The citable library state (Ops::LibraryState), recorded once the
+    # sync's run row has closed — a ledger row only when the state moved.
+    # Cheap by construction (per-source rows, never a passage scan).
+    def record_library_state(entry)
+      return if @ledger.nil?
+
+      Ops::LibraryState.record!(catalog: @db, ledger: @ledger, trigger: "sync #{entry.slug}")
     end
 
     def single_repo_pin(entry, fetch_report)

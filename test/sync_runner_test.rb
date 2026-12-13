@@ -1065,6 +1065,39 @@ class SyncRunnerTest < Minitest::Test
                  "no fetch, no re-pin")
   end
 
+  # The retrieval date rides the pin: a fetching sync stamps it, a
+  # parse-only sync (nothing retrieved) leaves it.
+  def test_a_fetching_sync_dates_its_pin_and_parse_only_keeps_the_date
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker")
+    fetched = Nabu::Store::Pin.first(source_slug: "breaker").fetched_at
+    assert_match(/\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z\z/, fetched, "ISO 8601 UTC")
+
+    @ledger[:pins].where(source_slug: "breaker").update(fetched_at: "2026-01-02T00:00:00Z")
+    runner.sync("breaker", parse_only: true)
+    assert_equal "2026-01-02T00:00:00Z", Nabu::Store::Pin.first(source_slug: "breaker").fetched_at
+  end
+
+  # Every sync ends by recording the library state in the ledger (a row
+  # only when the state moved), so a citation can name it and its date.
+  def test_a_sync_records_the_library_state_when_it_moves
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker")
+    assert_equal 1, @ledger[:library_states].count
+    row = @ledger[:library_states].first
+    assert_equal Nabu::Ops::LibraryState.compute(catalog: @db, ledger: @ledger), row[:state_id]
+    assert_equal "sync breaker", row[:trigger]
+
+    runner.sync("breaker", parse_only: true) # nothing changed
+    assert_equal 1, @ledger[:library_states].count, "an unchanged state records nothing"
+
+    BreakerAdapter.urns = %w[urn:cts:test:w1 urn:cts:test:w2]
+    runner.sync("breaker", parse_only: true)
+    assert_equal 2, @ledger[:library_states].count, "an added document moves the state"
+  end
+
   # --- errors -------------------------------------------------------------
 
   def test_unknown_slug_raises_validation_error
