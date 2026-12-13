@@ -266,6 +266,21 @@ module Nabu
       def trigram_touched?(fulltext, slug, fuzzy_slugs)
         fuzzy_slugs.include?(slug) || !fulltext[TRIGRAM_SCOPE_TABLE].where(slug: slug).empty?
       end
+
+      # The rows this refresh writes into the trigram lane — what the
+      # in-place row budget measures. At the delta grain that is the
+      # changed rows, EXCEPT on config drift (flagged now but outside the
+      # lane's scope, or the reverse): refresh_trigram_delta then rewrites
+      # the source's whole slice, so a large newly flagged source counts
+      # its every live passage, never the handful the load changed.
+      def trigram_write_rows(catalog, fulltext, slug, fuzzy_slugs, ids, delta_grain:)
+        return ids.size unless delta_grain
+
+        in_scope = !fulltext[TRIGRAM_SCOPE_TABLE].where(slug: slug).empty?
+        return ids.size if fuzzy_slugs.include?(slug) == in_scope
+
+        source_live_count(catalog, slug)
+      end
     end
   end
 end
