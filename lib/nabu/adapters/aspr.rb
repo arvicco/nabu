@@ -5,8 +5,8 @@ module Nabu
     # The ASPR adapter (P12-2): the Anglo-Saxon Poetic Records — all six
     # Krapp & Dobbie volumes, the complete canonical Old English poetry
     # corpus (Beowulf, Junius MS, Vercelli Book, Exeter Book, Paris Psalter,
-    # Minor Poems) — as ONE 2.2 MB TEI-P5 file from the Oxford Text Archive
-    # (OTA 3009; machine-readable version Hidley 1993, deposited
+    # Minor Poems) — as ONE 2.2 MB TEI-P5 file from the Oxford Text Archive collection
+    # (OTA 3009, now in the LLDS repository; machine-readable version Hidley 1993, deposited
     # Macrae-Gibson, revised from OTA 1936). A thin composition of the
     # AsprParser family in the Vulgate single-file-many-documents shape: the
     # parser lists the poem inventory for discover and extracts one poem per
@@ -32,16 +32,38 @@ module Nabu
     # CC BY-SA 3.0 Unported, verbatim from the file's own teiHeader:
     # <licence target="http://creativecommons.org/licenses/by-sa/3.0/">
     # "Distributed by the University of Oxford under a Creative Commons
-    # Attribution-ShareAlike 3.0 Unported License" — the OTA record page
-    # agrees → license_class "attribution" (MCP-surface-safe). The only
-    # fully-open structured OE text source the P11-1 survey found.
+    # Attribution-ShareAlike 3.0 Unported License" — the record page on the
+    # Oxford LLDS repository agrees (read 2026-12-13: "This item is Publicly
+    # Available and licensed under: Attribution-ShareAlike 3.0 Unported
+    # (CC BY-SA 3.0)"; DC.rights carries the same sentence as the header)
+    # → license_class "attribution" (MCP-surface-safe). The only fully-open
+    # structured OE text source the P11-1 survey found.
+    #
+    # == Route: the LLDS deposit (re-pointed 2026-12-13)
+    #
+    # The record now lives in the Oxford LLDS repository, handle
+    # 20.500.14106/3009 (record page
+    # https://llds.ling-phil.ox.ac.uk/llds/xmlui/handle/20.500.14106/3009);
+    # the old OTA host (ota.bodleian.ox.ac.uk, handle 20.500.12024/3009)
+    # no longer answers. The deposit serves the same TEI file re-stamped
+    # (Last-Modified 2022-08-31, 2,214,030 bytes vs the held 2,214,065):
+    # compared 2026-12-13 against the copy fetched from the old host, the
+    # ONLY differences are two teiHeader lines (the OTA contact email
+    # dropped; idno type="ota" now the new handle URL) — every poem div is
+    # byte-identical, and a dry parse of both full files yields the same
+    # 349 poems / 30,550 lines with identical URNs and text. The first
+    # fetch over a workdir pinned to the old host re-downloads (the old
+    # Last-Modified is older than the deposit's) and re-pins to this URL.
+    # The record also lists .epub/.html/.mobi/.txt renderings of the same
+    # text; the TEI .xml stays the one file taken.
     #
     # == fetch / sync policy
     #
     # The first single-file HTTP source: Nabu::FileFetch (ZipFetch's argued
     # sibling — same Last-Modified conditional GET, sha256 pin, attic
     # contract) GETs the DSpace bitstream, auth-free. Upstream is
-    # effectively frozen (Last-Modified 2019-07-19, header normalised 2010)
+    # effectively frozen (deposit Last-Modified 2022-08-31; text unchanged
+    # since the 1993 deposit, header normalised 2010)
     # → sync_policy: manual (config/sources/), enabled: false until the
     # owner-fired first real sync. The remote-health probe rides the
     # :http_zip HEAD path (reachability + Last-Modified drift against the
@@ -52,9 +74,9 @@ module Nabu
       MANIFEST = Nabu::SourceManifest.new(
         id: "aspr",
         name: "ASPR — The Anglo-Saxon Poetic Records (Krapp & Dobbie; OTA 3009)",
-        license: "CC BY-SA 3.0 Unported (verbatim in the TEI header availability; OTA record page agrees)",
+        license: "CC BY-SA 3.0 Unported (verbatim in the TEI header availability; LLDS record page agrees)",
         license_class: "attribution",
-        upstream_url: "https://ota.bodleian.ox.ac.uk/repository/xmlui/bitstream/handle/20.500.12024/3009/3009.xml",
+        upstream_url: "https://llds.ling-phil.ox.ac.uk/llds/xmlui/bitstream/handle/20.500.14106/3009/3009.xml",
         parser_family: "aspr"
       )
 

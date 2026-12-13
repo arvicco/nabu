@@ -32,9 +32,8 @@
                   <addrLine>Oxford</addrLine>
                   <addrLine>OX2 6NN</addrLine>
                </address>
-               <email>ota@oucs.ox.ac.uk</email>
             </distributor>
-            <idno type="ota">http://ota.ox.ac.uk/id/3009</idno>
+            <idno type="ota">https://hdl.handle.net/20.500.14106/3009</idno>
             <idno type="isbn10">1106000080</idno>
             <idno type="isbn13">9781106000088</idno>
             <availability status="free">

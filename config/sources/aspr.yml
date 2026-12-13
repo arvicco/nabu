@@ -5,3 +5,11 @@ aspr:
   wired: true    # OWNER SIGN-OFF 2026-07-11: synced, 349 poems / 30,550 lines,
                    # Beowulf canonical ordinals eyeballed (A4.1:1-5).
   sync_policy: manual
+  # Fetched from the Oxford LLDS repository, record 20.500.14106/3009
+  # (https://llds.ling-phil.ox.ac.uk/llds/xmlui/handle/20.500.14106/3009);
+  # the old OTA host stopped answering. Compared 2026-12-13: the deposit's
+  # 3009.xml differs from the held copy in two teiHeader lines only, every
+  # poem div is byte-identical, same 349 poems / 30,550 lines and URNs.
+  # Licence, verbatim in the file and on the record page: "Distributed by
+  # the University of Oxford under a Creative Commons Attribution-ShareAlike
+  # 3.0 Unported License" (CC BY-SA 3.0) -> attribution.
