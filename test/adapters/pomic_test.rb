@@ -143,12 +143,12 @@ class PomicTest < Minitest::Test
 
   # --- registry ------------------------------------------------------------------
 
-  def test_registry_row_exists_unwired_and_frozen
+  def test_registry_row_exists_wired_and_frozen
     entry = Nabu::SourceRegistry.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "sources"))["pomic"]
     refute_nil entry
     assert_equal Klass, entry.adapter_class
     assert_equal "frozen", entry.sync_policy
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "wired after the verified first sync of 2026-12-13"
   end
 
   # --- fetch (WebMock only) ----------------------------------------------------------

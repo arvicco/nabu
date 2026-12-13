@@ -169,12 +169,12 @@ class LatinWordnetExeterTest < Minitest::Test
 
   # --- registry -----------------------------------------------------------------
 
-  def test_registry_row_is_unwired_with_manual_sync_policy
+  def test_registry_row_is_wired_with_manual_sync_policy
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     row = registry["latin-wordnet-exeter"]
     refute_nil row, "config/sources/ must register latin-wordnet-exeter"
     assert_equal Nabu::Adapters::LatinWordnetExeter, row.adapter_class
-    refute row.wired, "wired only after the first real sync is verified"
+    assert row.wired, "wired after the verified first sync of 2026-12-13"
     assert_equal "manual", row.sync_policy
   end
 

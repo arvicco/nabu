@@ -61,11 +61,11 @@ class CselTest < Minitest::Test
     assert_equal manifest, adapter.manifest
   end
 
-  def test_the_registry_row_is_unwired_and_names_the_adapter
+  def test_the_registry_row_is_wired_and_names_the_adapter
     row = YAML.safe_load_file(File.expand_path("../../config/sources/csel.yml", __dir__)).fetch("csel")
 
     assert_equal "Nabu::Adapters::Csel", row["adapter"]
-    refute row["wired"]
+    assert row["wired"], "wired after the verified first sync of 2026-12-13"
     assert_equal "cts", row["siblings"]
   end
 
