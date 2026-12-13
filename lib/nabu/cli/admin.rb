@@ -440,6 +440,7 @@ module Nabu
         log.line(outcome)
         print_result(result)
         print_profile(result.profile) if options[:profile]
+        record_library_state(config, trigger: "rebuild")
       ensure
         finish_rebuild_card(card, outcome)
         if log
@@ -624,6 +625,7 @@ module Nabu
         end
         finish_progress
         print_incremental_result(result)
+        record_library_state(config, trigger: "rebuild --incremental")
         outcome = "rebuild --incremental COMPLETED"
       rescue Nabu::Error => e
         raise Thor::Error, e.message

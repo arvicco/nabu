@@ -195,6 +195,8 @@ module Nabu
       result = show_query.run(urn)
       raise Thor::Error, "urn not found: #{urn}" if result.nil?
 
+      @show_upstream = show_upstream_line(config, catalog, result)
+
       # --segmented (P54-2): the word-broken Tibetan rendering. The
       # segmentation is Query::Show's (the one serializer MCP shares); here
       # we only swap texts on a copy of the result — or keep the plain
@@ -330,6 +332,29 @@ module Nabu
         say "  credit: #{credit}" unless credit.empty?
       end
 
+      # The upstream line: the source's pin(s) and retrieval date from the
+      # history ledger (Query::UpstreamPins — a pin fetched before the
+      # ledger dated its pins falls back to the last sync's date, labeled).
+      # Set only by `show URN`; absent pins print nothing.
+      def print_upstream
+        say "  upstream: #{@show_upstream}" if @show_upstream
+      end
+
+      def show_upstream_line(config, catalog, result)
+        return nil unless result.respond_to?(:source_slug) && result.source_slug
+
+        ledger = File.exist?(config.history_path) ? Nabu::Store.connect(config.history_path, readonly: true) : nil
+        source = catalog[:sources].where(slug: result.source_slug).select(:upstream_url, :last_sync_sha).first
+        pins = Nabu::Query::UpstreamPins.for_source(ledger, result.source_slug,
+                                                    upstream_url: source&.dig(:upstream_url),
+                                                    fallback_sha: source&.dig(:last_sync_sha))
+        return nil if pins.empty?
+
+        Nabu::Query::UpstreamPins.phrase(pins).delete_prefix("upstream ")
+      ensure
+        ledger&.disconnect
+      end
+
       # P44-7: the meter line — shown only when the passage carries a scansion
       # enrichment (pedecerto over held Perseus-Latin verse), byte-identical
       # absence otherwise. "meter: H DSDS (pedecerto)": metrical code, foot
@@ -391,6 +416,7 @@ module Nabu
         say "  source: #{passage.source_slug}   license: #{passage.license_class}   " \
             "sequence: #{passage.sequence}   revision: #{passage.revision}"
         print_credit(passage)
+        print_upstream
         print_lect(passage)
         print_timeline(passage.timeline)
         print_findspot(passage)
@@ -460,6 +486,7 @@ module Nabu
                                                  at: document.withdrawn_at)}#{retired_tag(document)}"
         say "  source: #{document.source_slug}   license: #{document.license_class}   revision: #{document.revision}"
         print_credit(document)
+        print_upstream
         print_timeline(document.timeline)
         print_findspot(document)
         print_artifact(document)
@@ -482,6 +509,7 @@ module Nabu
         say "#{range.urn}#{title}#{lang}#{withdrawn_tag(range.withdrawn)}#{retired_tag(range)}"
         say "  source: #{range.source_slug}   license: #{range.license_class}   revision: #{range.revision}"
         print_credit(range)
+        print_upstream
         print_timeline(range.timeline)
         say "  range: #{range.start_urn} … #{range.end_urn}  " \
             "[#{range.passages.size} of #{range.total} passages]"

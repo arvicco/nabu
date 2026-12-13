@@ -572,9 +572,12 @@ The HISTORY LEDGER (local/history.sqlite3 — append-only, never derived, never 
 ```
 runs(id, source_slug, kind[sync|rebuild], started_at, finished_at,
      added, updated, withdrawn_count, errored, status, notes)
-pins(id, source_slug, repo_url, last_sync_sha, license_baseline_sha256)
+pins(id, source_slug, repo_url, last_sync_sha, license_baseline_sha256, fetched_at)
    -- one row per upstream repo (single- and multi-repo sources alike);
-   -- written by sync (sha) and the remote probe (baseline)
+   -- written by sync (sha) and the remote probe (baseline). fetched_at
+   -- (ledger 016, ISO 8601 UTC) is the retrieval date, set by every sync
+   -- that fetched; a pin older than the column carries none, and readers
+   -- fall back to the source's last sync date, labeled as such
 revisions(id, urn, event[revised|withdrawn|restored|retired|unretired],
           old_sha, new_sha, at)
    -- the durable revision history: content transitions of existing rows only
@@ -609,6 +612,22 @@ rebuild_runs(id, mode[full|incremental], started_at, completed_at, git_sha,
    -- dead-row sweep those same reads run: a "running" row whose process
    -- is gone closes "abandoned"; a pre-pid row closes only when a newer
    -- run of its source started and finished after it
+library_states(id, state_id, recorded_at, trigger)
+   -- ledger 016: the citable library state. state_id is the first 16 hex
+   -- digits of a sha256 over one line per catalog source (slug, licence
+   -- class, last ingest identity, derivation stamp fingerprint, and every
+   -- content-changing sync since that stamp) — per-source rows only,
+   -- never a passage scan (Ops::LibraryState). Recomputed at the end of
+   -- every rebuild and after every sync; a row is written only when the
+   -- id changes, so recorded_at (ISO 8601 UTC) is the date the state was
+   -- first seen. `nabu cite` prints it with the urn, content hash, the
+   -- source's licence and credit, the upstream pin and retrieval date and
+   -- the Nabu version (text, BibTeX, CSL-JSON — dates only, never a time
+   -- of day); every MCP tool result carries it in _meta
+   -- ("nabu/library_state": id + recorded date). Builder output (facets,
+   -- axes, links, the fulltext index) is deliberately outside the id: it
+   -- names the text a urn resolves to. `nabu changelog SOURCE` lists the
+   -- runs rows of that source's successful syncs (added/revised/withdrawn)
 language_notes(id, lang_code, kind[name|family|context|…], body, source,
                created_at)
    -- P18-4, TRANSITIONAL since P19-1: the accumulated per-language layer's
