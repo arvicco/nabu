@@ -147,7 +147,7 @@ module Store
       assert_equal(-2027, row.fetch(:not_after))
       assert_equal "accounting-period", row.fetch(:precision)
       assert_equal "Ibbi-Suen.01.02.00 to Ibbi-Suen.02.02.00 (us2 year)  (Reichskalender)", row.fetch(:date_raw)
-      assert_nil row.fetch(:date_class), "the account's own date — the artifact class"
+      assert_equal "artifact", row.fetch(:date_class), "the account's own date — the artifact class"
       assert_equal "Nippur (mod. Nuffar)", row.fetch(:place_name)
       assert_equal 1, counts[:accounting]
     end

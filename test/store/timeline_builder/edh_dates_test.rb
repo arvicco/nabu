@@ -146,7 +146,7 @@ module Store
       assert_equal [217, 217], row.values_at(:not_before, :not_after)
       assert_equal "day", row.fetch(:precision)
       assert_equal "217-05-22", row.fetch(:date_raw)
-      assert_nil row.fetch(:date_class), "an upstream artifact date (the NULL class)"
+      assert_equal "artifact", row.fetch(:date_class), "an upstream artifact date (the NULL class)"
     end
 
     def test_month_without_a_day_is_month_precision

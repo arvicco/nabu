@@ -52,7 +52,7 @@ module Store
       first = runs.first
       assert_equal [1360, 1380, "range", "1360-1380", 0], first.values_at(:not_before, :not_after, :precision,
                                                                           :date_raw, :passage_seq_from)
-      assert(runs.all? { |row| row[:axis_source] == "ud-sentences" && row[:date_class].nil? })
+      assert(runs.all? { |row| row[:axis_source] == "ud-sentences" && row[:date_class] == "artifact" })
       assert_operator counts[:documents], :>=, 3
     end
 

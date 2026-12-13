@@ -188,7 +188,7 @@ module Adapters
                                     .to_hash(:urn, :date_class)
       assert_equal 6, rows.size
       assert_equal "composition", rows["#{URN}:_ges002gesc01_01"]
-      assert_nil rows["#{URN}:_rub001rubb01_01"]
+      assert_equal "artifact", rows["#{URN}:_rub001rubb01_01"]
     end
 
     # -- registry --------------------------------------------------------------------------

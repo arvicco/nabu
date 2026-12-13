@@ -45,7 +45,7 @@ module Store
       assert_equal ["878 März 25.", "Saint-Prex (885) August 13.", "Uabre villa 888 Juni 10."],
                    charters.map { |r| r[:date_raw] }, "the dating line rides verbatim"
       assert(charters.all? { |r| r[:axis_source] == "openmgh-charters" && r[:precision] == "year" })
-      assert(charters.all? { |r| r[:date_class].nil? },
+      assert(charters.all? { |r| r[:date_class] == "artifact" },
              "the charter's own issue date — the artifact class, never 'edition'")
     end
 

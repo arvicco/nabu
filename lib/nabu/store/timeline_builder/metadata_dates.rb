@@ -649,7 +649,12 @@ module Nabu
         # composition era (author-era), not an object — their rows carry
         # date_class "composition". croala's year ranges were the class's
         # precedent (its lect=dates posture rides exactly these bands).
-        COMPOSITION = %w[croala diorisis glaux disco vuk-danicic elektire kannada-texts].freeze
+        # corpus-corporum's three lanes (the catalog's work_composition
+        # year, the author's born/died band, the header's author_date
+        # ladder) all date the work or its author's life, never the Migne
+        # print, so its rows join the class too.
+        COMPOSITION = %w[croala diorisis glaux disco vuk-danicic elektire kannada-texts
+                         corpus-corporum].freeze
 
         # P104-1: sources whose place claim rides a differently-named
         # metadata field. An override key is a findspot vocabulary with

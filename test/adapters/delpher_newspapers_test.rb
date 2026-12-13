@@ -202,8 +202,8 @@ module Adapters
                                     .select(Sequel[:documents][:urn], :not_before, :place_name, :date_class)
                                     .to_hash(:urn, %i[not_before place_name date_class])
       assert_equal 5, rows.size
-      assert_equal [1618, "Amsterdam", nil], rows["#{URN}:ddd:010500649"]
-      assert_equal [1695, "Rotterdam", nil], rows["#{URN}:ddd:011005283"]
+      assert_equal [1618, "Amsterdam", "artifact"], rows["#{URN}:ddd:010500649"]
+      assert_equal [1695, "Rotterdam", "artifact"], rows["#{URN}:ddd:011005283"]
     end
 
     # -- the genre axis: the article subject (aggressive-mining law) ----------------

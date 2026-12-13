@@ -52,7 +52,7 @@ module Store
       assert_equal(["A.D. 709.", "About A.D. 732-3.", "Śaka 726 = A.D. 804."], rows.map { |r| r[:date_raw] })
       assert_equal ["Aihoḷe, Bijapur Dist. (Bombay Province)", "Aihoḷe, Bijapur Dist., Bombay Province", nil],
                    rows.map { |r| r[:place_name] }, "Gai's verbatim find-place; \"AT—?\" names none"
-      assert(rows.all? { |r| r[:axis_source] == "kannada-texts-inscriptions" && r[:date_class].nil? },
+      assert(rows.all? { |r| r[:axis_source] == "kannada-texts-inscriptions" && r[:date_class] == "artifact" },
              "the inscription's own date — the artifact class, beside the work's composition row")
     end
 
@@ -68,7 +68,7 @@ module Store
       assert_equal [[2, 1607, 1608, "range"], [3, 1608, 1608, "year"], [5, 1609, 1609, "year"]], bounds(rows)
       assert_equal ["BOLORI UYUN BIYAI ICE NINGGUN DE", "SUWAYAN BONIO ANIYA", "NENEME SOHON COKO ANIYA UYUN BIYADE"],
                    rows.map { |r| r[:date_raw] }, "the opening clause rides verbatim"
-      assert(rows.all? { |r| r[:axis_source] == "manroto-records" && r[:date_class].nil? && r[:place_name].nil? })
+      assert(rows.all? { |r| r[:axis_source] == "manroto-records" && r[:date_class] == "artifact" && r[:place_name].nil? })
     end
 
     # Records naming only a month or a day leave the year to the records

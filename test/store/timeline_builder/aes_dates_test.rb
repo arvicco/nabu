@@ -112,7 +112,7 @@ module Store
       assert_equal "Abusir", row[:place_name], "site grain, not the corpus's coarse region"
       assert_equal "ths:O5AYJCUXENDODEGUIMCH2YWXWM", row[:place_ref]
       assert_equal "aes", row[:axis_source]
-      assert_nil row[:date_class], "an object dating (artifact class), not a composition era"
+      assert_equal "artifact", row[:date_class], "an object dating (artifact class), not a composition era"
     end
 
     def test_dynasty_grain_and_joined_labels
