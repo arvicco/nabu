@@ -833,6 +833,18 @@ sources:
     # approximation: an entry may be any one of them.
     heb: { lect: "heb:rab", tier: certain }
     arc: { lect: "arc:mid", tier: approximation }
+  cuc:
+    # The Ugaritic corpus's tablets are the Late Bronze Age archives of
+    # Ugarit and Ras Ibn Hani (14th–12th c. BCE); upstream marks the
+    # language per word, and what it calls "Akkadian" (46 lines; the
+    # tablets KTU 1.67 and 1.69 whole) is Akkadian written there — the
+    # western-periphery scribal Akkadian the registry's akk/peri variety
+    # names Ugarit for, in the
+    # Middle Babylonian period (akk:mb, −1600 to −1000). Tier
+    # approximation: upstream says only "Akkadian"; period and variety are
+    # the archive's, not a per-tablet claim. uga, xhu and und stay bare —
+    # the registry carries no stages for them.
+    akk: { lect: "akk:mb/peri", tier: approximation }
   krupnik:
     # Krupnik & Silbermann's Dictionary of the Talmud (London, 1927) is by
     # its title and its quotations the lexicon of the rabbinic corpus — the

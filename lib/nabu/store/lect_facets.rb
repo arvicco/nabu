@@ -12,8 +12,8 @@ module Nabu
     #
     # Pure derived data: f(catalog documents, registry incl. overrides,
     # journal via the registry's overlay). Recomputed wholesale by `nabu
-    # rebuild` and `nabu lect materialize`, per-document by the journal CLI
-    # after a hand ruling. The registry handed in decides which tiers
+    # rebuild` and `nabu lect materialize`, per-source after every sync
+    # load, per-document by the journal CLI after a hand ruling. The registry handed in decides which tiers
     # apply — load_default's :auto overlay carries the journal.
     module LectFacets
       FACET = "lect"
@@ -94,6 +94,36 @@ module Nabu
                                     codes: [row[:language]].compact)
       end
 
+      # Recompute ONE source's slice (the sync's post-load hook: a source's
+      # new documents carry their override / codemap resolution the moment
+      # they land, never only at the next builders refresh). Every census
+      # key the slice touches — its old and new lect values, its bare
+      # codes — is re-counted exactly. nil +registry+ is a no-op (the
+      # feature-off posture leaves the materialization to the wholesale
+      # pass). Returns the slice's row count.
+      def refresh_source!(catalog:, registry:, slug:)
+        return 0 unless registry
+
+        source_id = catalog[:sources].where(slug: slug).get(:id)
+        return 0 unless source_id
+
+        catalog.transaction do
+          doc_ids = catalog[:documents].where(source_id: source_id).select(:id)
+          slice = catalog[:document_facets].where(facet: FACET, document_id: doc_ids)
+          old_values = slice.distinct.select_map(:value)
+          slice.delete
+          rows = []
+          each_language_document(catalog, source_id: source_id) do |row|
+            resolution = resolved(registry, row)
+            rows << { document_id: row[:id], facet: FACET, value: resolution.id, raw: resolution.basis } if resolution
+          end
+          rows.each_slice(INSERT_BATCH) { |batch| catalog[:document_facets].multi_insert(batch) }
+          codes = catalog[:documents].where(source_id: source_id).exclude(language: nil).distinct.select_map(:language)
+          refresh_stats_for!(catalog, values: (old_values + rows.map { |row| row[:value] }).uniq, codes: codes)
+          rows.size
+        end
+      end
+
       # The wholesale census: one aggregation pass at WRITE time (the whole
       # point — `nabu language` reads these as indexed lookups). Skips
       # silently on a pre-023 catalog.
@@ -166,14 +196,15 @@ module Nabu
         resolution.id == row[:language] ? nil : resolution
       end
 
-      def each_language_document(catalog, &)
-        catalog[:documents]
-          .join(:sources, id: :source_id)
-          .exclude(Sequel[:documents][:language] => nil)
-          .where(Sequel[:documents][:withdrawn] => false)
-          .select(Sequel[:documents][:id].as(:id), Sequel[:documents][:urn].as(:urn),
-                  Sequel[:documents][:language].as(:language), Sequel[:sources][:slug].as(:slug))
-          .each(&)
+      def each_language_document(catalog, source_id: nil, &)
+        dataset = catalog[:documents]
+                  .join(:sources, id: :source_id)
+                  .exclude(Sequel[:documents][:language] => nil)
+                  .where(Sequel[:documents][:withdrawn] => false)
+        dataset = dataset.where(Sequel[:documents][:source_id] => source_id) if source_id
+        dataset.select(Sequel[:documents][:id].as(:id), Sequel[:documents][:urn].as(:urn),
+                       Sequel[:documents][:language].as(:language), Sequel[:sources][:slug].as(:slug))
+               .each(&)
       end
       private_class_method :resolved, :each_language_document, :upsert_stat, :rewrite!
     end

@@ -629,6 +629,11 @@ module Nabu
 
       facet_map = Nabu::FacetMap.load_default(config: @config)
       Store::FacetBuilder.refresh_source!(catalog: @db, slug: entry.slug, facet_map: facet_map)
+      # The lect slice too (FacetBuilder keeps its rows, never refreshes
+      # them): new documents carry their override / codemap resolution at
+      # once, and the staging census below reads them staged.
+      Store::LectFacets.refresh_source!(catalog: @db, registry: Nabu::Lects.load_default(config: @config),
+                                        slug: entry.slug)
       # The passage-grain facet slice follows the same load (no lane lags a sync).
       Store::PassageFacetBuilder.refresh_source!(catalog: @db, slug: entry.slug, facet_map: facet_map)
       # So does the inline-entity slice (config/entity_index.yml's roster).

@@ -326,6 +326,9 @@ document_facets(document_id, facet, value, ...)
    -- labels, seal, rsti, coptic-scriptorium). The drop half never
    -- touches the `lect` facet (Store::LectFacets' own rows, with
    -- lect_stats derived beside them — FacetBuilder::FOREIGN_FACETS).
+   -- A sync's post-load lanes refresh the synced source's lect slice
+   -- right after (LectFacets.refresh_source!, its census keys re-counted
+   -- exactly), so the sync's staging line reads new documents staged.
 passage_facet_values(id, source_id, facet, value, ref)
 passage_facets(value_id, passage_id)          -- WITHOUT ROWID, PK (value_id, passage_id)
    -- Migration 045: the passage-grain facet surface — claims upstream
