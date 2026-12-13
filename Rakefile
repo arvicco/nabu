@@ -1426,7 +1426,13 @@ namespace :builders do
       # Pending migrations only (idempotent): 057 adds the link table and
       # the count-once columns — a table create and two O(1) ADD COLUMNs.
       Nabu::Store.migrate!(catalog)
-      summary = Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+      # Each stage is one long statement (the lemma rollup alone has taken
+      # 25 minutes): a forked ticker names it and ticks every minute.
+      require "nabu/statement_ticker"
+      summary = Nabu::StatementTicker.watch do |ticker|
+        Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path,
+                                          progress: ticker.method(:stage))
+      end
       links = summary.links
       abort "builders:same_sentence: the catalog carries no lemma rollups to re-derive" if links.nil?
       puts "same-sentence links: #{links.groups} groups · #{links.linked_sentences} linked sentences · " \

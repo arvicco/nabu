@@ -285,6 +285,16 @@ module Store
       end
     end
 
+    # Each stage is announced as it begins (a ticker can then say which
+    # long statement it is waiting on).
+    def test_a_wholesale_build_announces_each_stage_as_it_begins
+      seed
+      stages = []
+      Nabu::Store::LemmaRollup.rebuild!(catalog: @catalog, fulltext_path: @fulltext_path,
+                                        progress: ->(stage) { stages << stage })
+      assert_equal ["same-sentence links", "document dates", "language mix", "date curve", "lemma rollup"], stages
+    end
+
     def test_refresh_source_matches_the_wholesale_build
       seed
       build!
