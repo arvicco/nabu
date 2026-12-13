@@ -1,0 +1,20 @@
+sources:
+  pomic:
+    # kind machine-postured — the pomic fold in kind_map.yml over the corpus page's
+    # work titles (one per file).
+    lect: {posture: identity, note: "per text by the registry's bands over the annotation
+        manual's dates: sga (Old Irish, to 900) where the date ends by 900 — cam arm lc com mass
+        ps wms mt hom; mga (Middle Irish, 900–1200) where it starts at 900 or later — fr (early
+        10th c.), lh (end 11th/beginning 12th c.); lais and fg straddle 900 and tdh is undated, so
+        they stay on sga, the registry's parent of mga — declared coarse. A tree whose every word
+        sits in a LATIN constituent is lat (362 of 2,578 passages)"}
+    dating: {posture: partial, note: "13 of 14 texts: the annotation manual's DATE line (composition
+        class, raw verbatim; late/early/mid Nth century → the last/first/middle third, c. YEAR →
+        ±25): cam 667–700 … lh 1067–1133. The Three Drinking Horns of Cormac carries no DATE line
+        in the manual — undated, nothing invented"}
+    places: {posture: unplaced, note: "the manual names each text's manuscript (present holding
+        libraries — Cambrai, Dublin TCD/RIA, Oxford Bodleian, London Lambeth — metadata
+        'manuscript'), never a place of composition"}
+    script: {posture: implied, note: "Latin script for Irish and Latin alike (the editions'
+        macrons for length, ī ē ā ō ū, and acute accents verbatim; '7' is the Tironian note for
+        ocus as written); the few Greek letters in ps and mass ride verbatim"}

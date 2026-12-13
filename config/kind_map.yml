@@ -2854,6 +2854,31 @@ sources:
   early-irish-glossaries:
     source_kind: lexical/glossary   # Sanas Cormaic, O'Mulconry, Dúil Dromma Cetta, Loman,
     #                                 Irsan: medieval headword-and-explanation glossaries
+  pomic:                   # census 2026-12-13 (dry parse of the 14 files): one work per file; the
+    metadata: work         # corpus page's download titles are the only work labels upstream gives
+    map:
+      "Cambrai Homily": sermon/homily                 # the homily on taking up the cross
+      "The Old Irish Homily": sermon/homily           # Strachan's "An Old-Irish Homily"
+      "Lambeth Commentary on the Sermon on the Mount": exegesis   # a commentary on Matthew 5–7
+      "The Treatise on the Psalter": exegesis         # an introduction to the psalms and their
+      #   interpretation (Meyer's Hibernica Minora text)
+      "The Treatise on the Mass": ritual/liturgy      # the Stowe Missal tract expounding the
+      #   rite of the Mass part by part (the fraction's seven kinds)
+      "Old Irish Table of Penitential Commutations": legal/law   # a penitential: the church's
+      #   tariff of commutations for penance — church law, not instruction
+      "Additamenta from the Book of Armagh": legal/contract   # the notes recording grants and
+      #   purchases of land for Patrick's churches ("Cummen and Brethán purchased Ochter Achid")
+      "The Monastery of Tallaght": catechesis         # the customs and rulings of Máel Ruain's
+      #   community — a monastic church order
+      "The West Munster Synod": historiography        # from the Laud genealogies and tribal
+      #   histories (Meyer 1912): a tribal-history narrative of the Munster kings
+      "The Vision of Laisrén": literary/narrative/tale   # a vision tale (Laisrén's sight of hell)
+      "Fingal Rónáin": literary/narrative/tale        # the saga of Rónán's kin-slaying
+      "The Story of Finn and Gráinne": literary/narrative/tale   # a Fenian tale
+      "The Three Drinking Horns of Cormac úa Cuinn": literary/narrative/tale   # a tale of
+      #   Cormac's wonder-horns
+      "The Irish prefaces from the Liber Hymnorum": paratext/preface   # the Irish prefaces to the
+      #   hymns of the Liber Hymnorum, excerpted without the hymns (upstream's manual)
   archiv-slav-phil:
     source_kind: scholarly   # Jagić's Archiv für slavische Philologie volumes
   analecta-hymnica:

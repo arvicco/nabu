@@ -562,6 +562,8 @@ module Nabu
           "early-irish-glossaries" => :structured, # the glossaries' composition, upstream's
           #                                          "compiled from the seventh or eighth century
           #                                          onwards" (600–, class composition)
+          "pomic" => :structured, # each text's composition date, the annotation manual's DATE
+          #                         line (13 of 14; the Three Drinking Horns undated)
           "statutes-realm" => :structured, # P160-7: the act title's reign + session label
           #                                  (Old Style legal year → [Y, Y+1]) met with vol. 7's
           #                                  Rot. Parl. regnal citation (StatutesRealmDating)
