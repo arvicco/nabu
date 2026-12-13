@@ -199,6 +199,47 @@ class TrickleTest < Minitest::Test
     refute File.exist?(@paths.pid)
   end
 
+  # The detached child's crawl → load sequence (Trickle.crawl_then_load):
+  # +hold+ stands for the fetch lock (released before the load).
+  HOLD = ->(&block) { block.call }
+
+  def test_the_load_follows_the_crawl_once
+    followed = []
+    run = runner({ "books" => engine(universe: %w[a b]) })
+    summary = T.crawl_then_load(run, hold: HOLD, follow_up: ->(ended) { followed << ended })
+
+    assert_equal [summary], followed
+  end
+
+  # An exception that is not a Nabu::Error ends the run (its SUMMARY is
+  # written on the way out) but used to skip the load of what it fetched:
+  # the load still follows, then the exception propagates to the log.
+  def test_an_unexpected_exception_still_loads_what_the_crawl_fetched
+    followed = []
+    eng = engine(universe: %w[a b c], hook: ->(id) { raise TypeError, "bad answer for #{id}" if id == "b" })
+    run = runner({ "books" => eng })
+
+    error = assert_raises(TypeError) { T.crawl_then_load(run, hold: HOLD, follow_up: ->(ended) { followed << ended }) }
+    assert_equal "bad answer for b", error.message
+    assert_equal 1, followed.size
+    assert_match(/\Afatal \(unexpected\): TypeError: bad answer for b/, followed.first.stop_reason)
+    assert_equal 1, followed.first.added
+    assert_match(/SUMMARY alpha: .* fatal \(unexpected\): TypeError/, log_lines.last)
+  end
+
+  # Refused before the run began (the lock held elsewhere): nothing ran,
+  # nothing is loaded.
+  def test_a_run_that_never_began_loads_nothing
+    followed = []
+    run = runner({ "books" => engine(universe: %w[a]) })
+    held = ->(&_block) { raise Nabu::FetchLock::AlreadyHeld.new("alpha", 1) }
+
+    assert_raises(Nabu::FetchLock::AlreadyHeld) do
+      T.crawl_then_load(run, hold: held, follow_up: ->(ended) { followed << ended })
+    end
+    assert_empty followed
+  end
+
   # -- transient upstream failures (the retry rider) ------------------------
 
   # A hook raising +message+ at +id+ the first +times+ times it is asked.
