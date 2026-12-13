@@ -5,7 +5,7 @@ require "time"
 
 module Nabu
   module Store
-    # Backup runs as ledger rows (ledger migration 016), and the alarm that
+    # Backup runs as ledger rows (ledger migration 017), and the alarm that
     # reads them.
     #
     # Why: nothing on the box could tell whether the nightly backup had
@@ -29,7 +29,7 @@ module Nabu
     # read by `nabu status`, `nabu index doctor`, `nabu health` (loud =
     # ANOMALY) and `rake boards:check` (loud = STALE).
     #
-    # Reader convention (RebuildRuns'): a nil or pre-016 ledger has nothing
+    # Reader convention (RebuildRuns'): a nil or pre-017 ledger has nothing
     # to say, and the writers decline silently there.
     module BackupRuns
       TABLE = :backup_runs
