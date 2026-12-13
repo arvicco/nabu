@@ -3149,6 +3149,12 @@ Kaiserchronik to Parzival, Tristan, the Nibelungenlied and the
 late-medieval cookbooks: 1.5 million edition lines, every word lemmatized
 and linked into the project's concept system; non-commercial.
 
+**Latin trees by hand.** The Latin Dependency Treebank of the Perseus
+project (**`perseus-latin-treebank`**) adds hand-annotated trees for 4,936
+sentences of twelve Latin works, from Caesar and Cicero to Tacitus and the
+Vulgate Apocalypse, each word with its lemma, morphology and syntactic
+head.
+
 **Classical Armenian literature.** **`matenagirk`** — the thirteen
 fifth-century authors of *Matenagirk Hayots* (Koriun, the Epic Histories,
 Agathangelos, Eznik, Ełišē, Movsēs Xorenacʿi, Łazar Pʿarpecʿi and six
