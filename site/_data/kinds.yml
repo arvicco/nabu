@@ -3,57 +3,57 @@
 as_of: 13 December 2026
 classes:
 - head: literary
-  documents: 839694
-  documents_display: '839,694'
-  sources: 93
+  documents: 840260
+  documents_display: '840,260'
+  sources: 95
 - head: administrative
-  documents: 502304
-  documents_display: '502,304'
-  sources: 34
+  documents: 502365
+  documents_display: '502,365'
+  sources: 35
 - head: historiography
-  documents: 359395
-  documents_display: '359,395'
-  sources: 50
+  documents: 359423
+  documents_display: '359,423'
+  sources: 52
 - head: funerary
   documents: 348068
   documents_display: '348,068'
   sources: 24
 - head: ritual
-  documents: 194835
-  documents_display: '194,835'
+  documents: 195481
+  documents_display: '195,481'
   sources: 29
 - head: mark
   documents: 182039
   documents_display: '182,039'
   sources: 20
 - head: legal
-  documents: 69773
-  documents_display: '69,773'
-  sources: 61
+  documents: 69814
+  documents_display: '69,814'
+  sources: 63
 - head: dedicatory
-  documents: 59793
-  documents_display: '59,793'
+  documents: 59942
+  documents_display: '59,942'
   sources: 19
 - head: letter
-  documents: 50675
-  documents_display: '50,675'
-  sources: 45
-- head: scripture
-  documents: 32511
-  documents_display: '32,511'
-  sources: 66
-- head: royal
-  documents: 30777
-  documents_display: '30,777'
-  sources: 9
-- head: scholarly
-  documents: 28751
-  documents_display: '28,751'
+  documents: 50787
+  documents_display: '50,787'
   sources: 47
+- head: scripture
+  documents: 32513
+  documents_display: '32,513'
+  sources: 68
+- head: royal
+  documents: 30778
+  documents_display: '30,778'
+  sources: 10
+- head: scholarly
+  documents: 28780
+  documents_display: '28,780'
+  sources: 49
 - head: hymn-prayer
-  documents: 23027
-  documents_display: '23,027'
-  sources: 42
+  documents: 23049
+  documents_display: '23,049'
+  sources: 43
 - head: building
   documents: 22575
   documents_display: '22,575'
@@ -63,17 +63,17 @@ classes:
   documents_display: '22,211'
   sources: 12
 - head: divination
-  documents: 21216
-  documents_display: '21,216'
+  documents: 22036
+  documents_display: '22,036'
   sources: 22
 - head: lexical
-  documents: 19012
-  documents_display: '19,012'
-  sources: 37
+  documents: 19018
+  documents_display: '19,018'
+  sources: 38
 - head: paratext
-  documents: 18302
-  documents_display: '18,302'
-  sources: 6
+  documents: 18303
+  documents_display: '18,303'
+  sources: 7
 - head: periodical
   documents: 12467
   documents_display: '12,467'
@@ -83,45 +83,45 @@ classes:
   documents_display: '10,585'
   sources: 10
 - head: sermon
-  documents: 8199
-  documents_display: '8,199'
-  sources: 25
+  documents: 8205
+  documents_display: '8,205'
+  sources: 26
 - head: theology
-  documents: 6853
-  documents_display: '6,853'
-  sources: 21
+  documents: 6863
+  documents_display: '6,863'
+  sources: 22
 - head: magic
   documents: 5928
   documents_display: '5,928'
   sources: 18
 - head: school
-  documents: 5365
-  documents_display: '5,365'
-  sources: 14
+  documents: 5367
+  documents_display: '5,367'
+  sources: 15
 - head: exegesis
-  documents: 3372
-  documents_display: '3,372'
-  sources: 20
+  documents: 3374
+  documents_display: '3,374'
+  sources: 21
 - head: hagiography
-  documents: 2073
-  documents_display: '2,073'
-  sources: 13
+  documents: 2127
+  documents_display: '2,127'
+  sources: 14
 - head: oratory
-  documents: 1696
-  documents_display: '1,696'
-  sources: 11
+  documents: 1697
+  documents_display: '1,697'
+  sources: 12
 - head: philosophy
   documents: 990
   documents_display: '990'
   sources: 4
 - head: catechesis
-  documents: 817
-  documents_display: '817'
-  sources: 15
-unclassified_sources: 138
-unknown_documents: 48113
-unknown_documents_display: '48,113'
-unmapped_documents: 14400
-unmapped_documents_display: '14,400'
-unclassified_documents: 746138
-unclassified_documents_display: '746,138'
+  documents: 818
+  documents_display: '818'
+  sources: 16
+unclassified_sources: 137
+unknown_documents: 48217
+unknown_documents_display: '48,217'
+unmapped_documents: 14450
+unmapped_documents_display: '14,450'
+unclassified_documents: 746135
+unclassified_documents_display: '746,135'

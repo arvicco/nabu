@@ -20,7 +20,7 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 | `achemenet` | texts | attribution | wired · manual | 2,774 docs / 2,774 passages |
 | `cdli` | tablet catalog | attribution | wired · manual | 353,156 docs / 2,186,961 passages |
 | `cigs` | feature module | attribution | wired · manual | nothing held yet |
-| `cuc` | tablets | nc | wired · manual | 279 docs / 7,544 passages |
+| `cuc` | tablets | nc | wired · manual | 455 docs / 9,390 passages |
 | `ebl` | tablets | nc | wired · manual | 23,288 docs / 325,728 passages |
 | `edubba-overlay` | feature module | attribution | wired · manual | nothing held yet |
 | `etcsl` | texts | nc | wired · frozen | 775 docs / 42,577 passages |
@@ -29,13 +29,13 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 | `pna` | feature module | attribution | wired · manual | nothing held yet |
 | `rsti` | texts | nc | wired · manual | 5,147 docs / 3,305 passages |
 | `seal` | texts | research_private | wired · manual | 408 docs / 14,953 passages |
-| `tlhdig` | tablets | attribution | wired · manual | 23,486 docs / 402,195 passages |
+| `tlhdig` | tablets | attribution | wired · manual | 25,287 docs / 433,762 passages |
 | `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
 | `wiktionary-akk` | dictionary | attribution | wired · manual | 1,348 entries |
 | `wiktionary-hit` | dictionary | attribution | wired · manual | 481 entries |
 | `wiktionary-sux` | dictionary | attribution | wired · manual | 2,499 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `sux` 271,097 · `akk` 181,278 · `und` 75,039 · `qpn` 70,329 · `hit` 36,380 · `akk-x-stdbab` 24,517 · `akk-x-neoass` 18,750 · `eng` 15,798 · `qpc` 8,931 · `xeb` 6,844 … and 34 more (`nabu axis cuneiform` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `sux` 271,097 · `akk` 181,324 · `und` 75,105 · `qpn` 70,329 · `hit` 38,062 · `akk-x-stdbab` 24,517 · `akk-x-neoass` 18,750 · `eng` 15,798 · `qpc` 8,931 · `xeb` 6,844 … and 34 more (`nabu axis cuneiform` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `frm` 4 … and 24 more (`nabu axis cuneiform` lists all).
 

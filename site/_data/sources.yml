@@ -376,6 +376,18 @@ sources:
     entries_display: '0'
     holdings: 6,043 documents / 171,359 passages
     canonical_display: 64 MB
+  ben-yehuda-dictionary:
+    name: Ben-Yehuda, A Complete Dictionary of Ancient and Modern Hebrew (1908–1959)
+      — Project Ben-Yehuda edition, Sefaria
+    license_class: open
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 22248
+    entries_display: '22,248'
+    holdings: 22,248 entries
+    canonical_display: "<1 MB"
   betamasaheft-works:
     name: Beta maṣāḥǝft Works — Ethiopic literature (Hiob-Ludolf-Zentrum, Hamburg)
     license_class: attribution
@@ -925,16 +937,16 @@ sources:
     holdings: 967 documents / 256,685 passages
     canonical_display: 70 MB
   cuc:
-    name: CUC — Copenhagen Ugaritic Corpus (CACCHT/DT-UCPH, Text-Fabric tf/0.2.8)
+    name: CUC — Copenhagen Ugaritic Corpus (CACCHT/DT-UCPH, Text-Fabric tf/0.4.0)
     license_class: nc
-    documents: 279
-    documents_display: '279'
-    passages: 7544
-    passages_display: '7,544'
+    documents: 455
+    documents_display: '455'
+    passages: 9390
+    passages_display: '9,390'
     entries: 0
     entries_display: '0'
-    holdings: 279 documents / 7,544 passages
-    canonical_display: 4 MB
+    holdings: 455 documents / 9,390 passages
+    canonical_display: 10 MB
   cv-sardinian:
     name: Common Voice Sardinian sentence text (the sc sentence collector)
     license_class: open
@@ -1219,6 +1231,18 @@ sources:
     entries_display: '0'
     holdings: 372 documents / 459,451 passages
     canonical_display: 1.0 GB
+  digiliblt-tei:
+    name: digilibLT — Biblioteca digitale di testi latini tardoantichi (CapiTainS
+      TEI, texts not in the lemmatized lane)
+    license_class: nc
+    documents: 19
+    documents_display: '19'
+    passages: 2524
+    passages_display: '2,524'
+    entries: 0
+    entries_display: '0'
+    holdings: 19 documents / 2,524 passages
+    canonical_display: 93 MB
   dillmann:
     name: Dillmann, Lexicon linguae aethiopicae (TraCES/Beta maṣāḥǝft digitization)
     license_class: nc
@@ -2186,7 +2210,7 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 5 documents / 2,536 passages
-    canonical_display: 30 MB
+    canonical_display: 71 MB
   itant:
     name: Corpus ItAnt — Languages and Cultures of Ancient Italy (PRIN 2017, CNR-ILC/UniFI)
     license_class: nc
@@ -2416,6 +2440,17 @@ sources:
     entries_display: '6,355'
     holdings: 6,355 entries
     canonical_display: "<1 MB"
+  krupnik:
+    name: Krupnik & Silbermann, A Dictionary of the Talmud (London, 1927) — Sefaria
+    license_class: open
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 20177
+    entries_display: '20,177'
+    holdings: 20,177 entries
+    canonical_display: "<1 MB"
   kyprianos:
     name: Kyprianos — the Würzburg database of ancient ritual texts and objects (Coptic
       magical papyri)
@@ -2474,6 +2509,18 @@ sources:
     entries_display: '943,211'
     holdings: 943,211 entries
     canonical_display: 215 MB
+  levita-animadversions:
+    name: Elias Levita, Animadversions on Radak's Sefer HaShorashim (Berlin, 1847)
+      — Sefaria
+    license_class: open
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 501
+    entries_display: '501'
+    holdings: 501 entries
+    canonical_display: "<1 MB"
   lexica:
     name: Perseus Lexica — LSJ + Lewis & Short
     license_class: attribution
@@ -2807,6 +2854,18 @@ sources:
     entries_display: '0'
     holdings: 7 documents / 20,308 passages
     canonical_display: 58 MB
+  mhdbdb:
+    name: MHDBDB — Mittelhochdeutsche Begriffsdatenbank (Salzburg), TEI-XML repository
+      v1.1.0
+    license_class: nc
+    documents: 658
+    documents_display: '658'
+    passages: 1500502
+    passages_display: '1,500,502'
+    entries: 0
+    entries_display: '0'
+    holdings: 658 documents / 1,500,502 passages
+    canonical_display: 1.6 GB
   mk-wikisource:
     name: Macedonian Wikisource — the 19th-century cone (Миладиновци · Шапкарев ·
       Цепенков · Пејчиновиќ · Крчовски · Пулевски)
@@ -2958,6 +3017,17 @@ sources:
     entries_display: '0'
     holdings: 1,038 documents / 555,797 passages
     canonical_display: 762 MB
+  nrich-geumseokmun:
+    name: 한국금석문 — Korean inscriptions (National Research Institute of Cultural Heritage)
+    license_class: attribution
+    documents: 12479
+    documents_display: '12,479'
+    passages: 248490
+    passages_display: '248,490'
+    entries: 0
+    entries_display: '0'
+    holdings: 12,479 documents / 248,490 passages
+    canonical_display: 494 MB
   nysvenska:
     name: Early Modern Swedish — Språkbanken Text's historical corpora (Vasa letters,
       chronicles, Bellman, the 1734 law)
@@ -3329,6 +3399,17 @@ sources:
     entries_display: '0'
     holdings: 596 documents / 410,074 passages
     canonical_display: 300 MB
+  perseus-latin-treebank:
+    name: Latin Dependency Treebank 2.1 (Perseus AGLDT)
+    license_class: attribution
+    documents: 12
+    documents_display: '12'
+    passages: 4935
+    passages_display: '4,935'
+    entries: 0
+    entries_display: '0'
+    holdings: 12 documents / 4,935 passages
+    canonical_display: 10 MB
   peshitta:
     name: Peshitta OT incl. deuterocanon (ETCBC, Text-Fabric tf/0.2)
     license_class: nc
@@ -3447,12 +3528,12 @@ sources:
     license_class: nc
     documents: 12
     documents_display: '12'
-    passages: 51321
-    passages_display: '51,321'
+    passages: 51621
+    passages_display: '51,621'
     entries: 0
     entries_display: '0'
-    holdings: 12 documents / 51,321 passages
-    canonical_display: 173 MB
+    holdings: 12 documents / 51,621 passages
+    canonical_display: 217 MB
   pta:
     name: Patristic Text Archive (BBAW) — Greek editions
     license_class: attribution
@@ -4318,13 +4399,13 @@ sources:
   tlhdig:
     name: TLHdig — Thesaurus Linguarum Hethaeorum digitalis (Beta 0.4, Zenodo 24373727)
     license_class: attribution
-    documents: 23486
-    documents_display: '23,486'
-    passages: 402195
-    passages_display: '402,195'
+    documents: 25287
+    documents_display: '25,287'
+    passages: 433762
+    passages_display: '433,762'
     entries: 0
     entries_display: '0'
-    holdings: 23,486 documents / 402,195 passages
+    holdings: 25,287 documents / 433,762 passages
     canonical_display: 812 MB
   tlopo:
     name: The lexicon of Proto Oceanic (Ross, Pawley & Osmond; lexibank/tlopo CLDF
@@ -4352,14 +4433,14 @@ sources:
   torot:
     name: TOROT — Tromsø Old Russian and OCS Treebank
     license_class: nc
-    documents: 40
-    documents_display: '40'
-    passages: 33085
-    passages_display: '33,085'
+    documents: 53
+    documents_display: '53'
+    passages: 45175
+    passages_display: '45,175'
     entries: 0
     entries_display: '0'
-    holdings: 40 documents / 33,085 passages
-    canonical_display: 270 MB
+    holdings: 53 documents / 45,175 passages
+    canonical_display: 340 MB
   tr-wikisource:
     name: Turkish Wikisource — the Orkhon inscriptions (Kül Tigin, Bilge Kağan, Tonyukuk)
     license_class: attribution
@@ -5688,11 +5769,11 @@ shelves:
     - torot
     - ud
     - iswoc
-    documents: 161
-    documents_display: '161'
-    passages: 430025
-    passages_display: '430,025'
-    size_display: 161 / 430,025
+    documents: 174
+    documents_display: '174'
+    passages: 442415
+    passages_display: '442,415'
+    size_display: 174 / 442,415
   cuneiform:
     sources:
     - oracc
@@ -5719,11 +5800,11 @@ shelves:
     - syriac-htr-gt
     - hmml-reading-room
     - ociana
-    documents: 468245
-    documents_display: '468,245'
-    passages: 3318773
-    passages_display: '3,318,773'
-    size_display: 468,245 / 3,318,773
+    documents: 470222
+    documents_display: '470,222'
+    passages: 3352186
+    passages_display: '3,352,186'
+    size_display: 470,222 / 3,352,186
   ugarit:
     sources:
     - rsti
@@ -6092,6 +6173,6 @@ shelves:
     passages_display: '15,130'
     size_display: 1,490 / 15,130
 disk:
-  canonical_display: 201 GB
-  derived_display: 290 GB
-  starter_display: 693 MB
+  canonical_display: 203 GB
+  derived_display: 292 GB
+  starter_display: 779 MB

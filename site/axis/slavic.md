@@ -43,7 +43,7 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 | `ponomar` | texts | attribution | wired · manual | 246 docs / 246 passages |
 | `prague-bible-1488` | texts | attribution | wired · manual | 31 docs / 2,939 passages |
 | `prilit` | texts | attribution | wired · manual | 43 docs / 8,526 passages |
-| `proiel` | treebank | nc | wired · frozen | 12 docs / 51,321 passages |
+| `proiel` | treebank | nc | wired · manual | 12 docs / 51,621 passages |
 | `ru-wikisource` | texts | attribution | wired · manual | 12 docs / 429 passages |
 | `scat` | texts | attribution | wired · manual | 24 docs / 2,446 passages |
 | `scripta-bulgarica` | texts | nc | wired · manual | 124 docs / 4,491 passages |
@@ -53,7 +53,7 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 | `slavistics-pd` | texts | open | wired · manual | 21 docs / 5,833 passages |
 | `slouniki-nasovic` | dictionary | open | wired · manual | 35,159 entries |
 | `sr-wikisource` | texts | attribution | wired · manual | 4,607 docs / 581,423 passages |
-| `torot` | treebank | nc | wired · manual | 40 docs / 33,085 passages |
+| `torot` | treebank | nc | wired · manual | 53 docs / 45,175 passages |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
 | `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
 | `uk-wikisource` | texts | attribution | wired · manual | 7 docs / 541 passages |
@@ -68,7 +68,7 @@ A source wears every desk it serves — these 48 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `sl` 142,058 · `srp` 75,102 · `be` 35,159 · `pol` 6,942 · `chu` 5,083 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,177 · `hrv` 2,324 · `pl` 2,091 … and 22 more (`nabu axis slavic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `sl` 142,058 · `srp` 75,102 · `be` 35,159 · `pol` 6,942 · `chu` 5,085 · `zlw-ocs` 4,305 · `zlw-opl` 3,353 · `orv` 3,188 · `hrv` 2,324 · `pl` 2,091 … and 22 more (`nabu axis slavic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `pro` 6 · `ota` 5 · `frm` 4 · `fro` 4 · `lzh` 4 … and 23 more (`nabu axis slavic` lists all).
 

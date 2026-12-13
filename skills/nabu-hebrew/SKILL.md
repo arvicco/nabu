@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: hebrew
   origin: hand-tuned
-  sources: "bdb-aramaic bdb-full ben-yehuda bhsa bridging dicta-bavli dicta-library dss dtucph-sp elephantine etcbc-targum extrabiblical hebrew-lexicon hexapla iip jastrow klein oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim ud wiktionary-arc"
+  sources: "bdb-aramaic bdb-full ben-yehuda ben-yehuda-dictionary bhsa bridging dicta-bavli dicta-library dss dtucph-sp elephantine etcbc-targum extrabiblical hebrew-lexicon hexapla iip jastrow klein krupnik levita-animadversions oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim ud wiktionary-arc"
 ---
 
 # The Hebraist — the `hebrew` desk
@@ -26,6 +26,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `bdb-aramaic` | Brown–Driver–Briggs, the Biblical Aramaic lexicon (1906) — Sefaria | open |
 | `bdb-full` | Brown–Driver–Briggs Hebrew and English Lexicon (1906), full text — Sefaria | open |
 | `ben-yehuda` | Project Ben-Yehuda — the public-domain dump, pre-modern layer (piyyut, Andalusian and medieval-to-Renaissance Hebrew) | open |
+| `ben-yehuda-dictionary` | Ben-Yehuda, A Complete Dictionary of Ancient and Modern Hebrew (1908–1959) — Project Ben-Yehuda edition, Sefaria | open |
 | `bhsa` | BHSA — Biblia Hebraica Stuttgartensia Amstelodamensis (ETCBC, Text-Fabric tf/2021) | nc |
 | `bridging` | ETCBC bridging — OSHB↔BHSA word-level crosswalk (Text-Fabric tf/2021 module) | attribution |
 | `dicta-bavli` | Dicta — the vocalized Babylonian Talmud (Talmud Bavli with Nikud, ktiv male + haser) | attribution |
@@ -40,6 +41,8 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `iip` | Inscriptions of Israel/Palestine (Brown University) | nc |
 | `jastrow` | Jastrow, A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature (1903) — Sefaria | open |
 | `klein` | Klein, A Comprehensive Etymological Dictionary of the Hebrew Language (1987) — Sefaria | nc |
+| `krupnik` | Krupnik & Silbermann, A Dictionary of the Talmud (London, 1927) — Sefaria | open |
+| `levita-animadversions` | Elias Levita, Animadversions on Radak's Sefer HaShorashim (Berlin, 1847) — Sefaria | open |
 | `oshb` | Open Scriptures Hebrew Bible (Westminster Leningrad Codex + OSHM morphology) | open |
 | `pgp-geniza` | Princeton Geniza Project — documentary Geniza editions and translations (pgp-metadata) | nc |
 | `sdbh` | UBS Dictionary of Biblical Hebrew (Semantic Dictionary of Biblical Hebrew) | attribution |

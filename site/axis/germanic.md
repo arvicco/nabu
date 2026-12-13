@@ -26,7 +26,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 75 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 76 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
 |---|---|---|---|---|
@@ -59,7 +59,7 @@ A source wears every desk it serves — these 75 answer this desk. Holdings are 
 | `ibsen-skrifter` | texts | nc | wired · manual | 2,728 docs / 97,098 passages |
 | `icepahc` | treebank | attribution | wired · manual | 61 docs / 73,029 passages |
 | `ipchg` | treebank | attribution | wired · manual | 145 docs / 59,229 passages |
-| `iswoc` | texts | nc | wired · frozen | 5 docs / 2,536 passages |
+| `iswoc` | texts | nc | wired · manual | 5 docs / 2,536 passages |
 | `kalkar` | dictionary | attribution | wired · manual | 45,204 entries |
 | `leme` | dictionary | attribution | wired · manual | 943,211 entries |
 | `luebben-walther` | dictionary | open | wired · manual | 31,398 entries |
@@ -68,6 +68,7 @@ A source wears every desk it serves — these 75 answer this desk. Holdings are 
 | `memo` | texts | open | wired · manual | 858 docs / 269,728 passages |
 | `menota` | texts | attribution | wired · manual | 91 docs / 229,501 passages |
 | `menotec` | texts | nc | wired · manual | 7 docs / 20,308 passages |
+| `mhdbdb` | texts | nc | wired · manual | 658 docs / 1,500,502 passages |
 | `nb-no` | texts | open | wired · manual | 9 docs / 3,940 passages |
 | `nysvenska` | texts | attribution | wired · manual | 59 docs / 222,049 passages |
 | `oic-htr` | texts | attribution | wired · frozen | 373 docs / 25,792 passages |
@@ -75,7 +76,7 @@ A source wears every desk it serves — these 75 answer this desk. Holdings are 
 | `pcmep` | treebank | research_private | wired · manual | 57 docs / 21,693 passages |
 | `perseus-anglit` | texts | attribution | wired · manual | 2 docs / 86 passages |
 | `ppchy` | treebank | nc | wired · manual | 63 docs / 17,861 passages |
-| `proiel` | treebank | nc | wired · frozen | 12 docs / 51,321 passages |
+| `proiel` | treebank | nc | wired · manual | 12 docs / 51,621 passages |
 | `rea` | texts | nc | wired · frozen | 127 docs / 43,489 passages |
 | `ref` | texts | attribution | wired · manual | 190 docs / 447,115 passages |
 | `rem` | texts | attribution | wired · manual | 406 docs / 355,449 passages |

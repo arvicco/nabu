@@ -22,7 +22,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 50 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 51 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
 |---|---|---|---|---|
@@ -42,6 +42,7 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `cv-sardinian` | texts | open | wired · manual | 1 docs / 5,237 passages |
 | `derom` | dictionary | nc | wired · manual | 233 entries |
 | `digiliblt` | texts | attribution | wired · manual | 372 docs / 459,451 passages |
+| `digiliblt-tei` | texts | nc | wired · manual | 19 docs / 2,524 passages |
 | `disco` | texts | attribution | wired · manual | 1,215 docs / 4,527 passages |
 | `divinum-officium` | texts | open | wired · manual | 4,003 docs / 26,381 passages |
 | `ducange` | dictionary | nc | wired · manual | 114,611 entries |
@@ -77,7 +78,7 @@ A source wears every desk it serves — these 50 answer this desk. Holdings are 
 | `wiktionary-osp` | dictionary | attribution | wired · manual | 1,501 entries |
 | `wiktionary-pro` | dictionary | attribution | wired · manual | 695 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `lat` 324,098 · `cat` 199,652 · `fra` 94,383 · `fro` 33,749 · `eng` 9,848 · `oci` 7,530 · `frm` 5,007 · `sv` 3,593 · `osp` 2,657 · `deu` 2,016 … and 48 more (`nabu axis romance` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `lat` 324,117 · `cat` 199,652 · `fra` 94,383 · `fro` 33,749 · `eng` 9,848 · `oci` 7,530 · `frm` 5,007 · `sv` 3,593 · `osp` 2,657 · `deu` 2,016 … and 48 more (`nabu axis romance` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `orv` 9 · `ota` 5 · `lzh` 4 · `san` 4 · `cop` 3 … and 21 more (`nabu axis romance` lists all).
 

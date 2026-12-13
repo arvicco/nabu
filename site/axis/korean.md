@@ -29,7 +29,7 @@ A source wears every desk it serves — these thirteen answer this desk. Holding
 | `itkc` | texts | attribution | wired · manual | 758 docs / 27,371 passages |
 | `itkc-catalog` | feature module | nc | wired · manual | nothing held yet |
 | `ko-wikisource-mk` | texts | attribution | wired · manual | 1 docs / 159 passages |
-| `nrich-geumseokmun` | texts | attribution | not yet wired | 12,479 docs / 248,490 passages |
+| `nrich-geumseokmun` | texts | attribution | wired · manual | 12,479 docs / 248,490 passages |
 | `okhc` | texts | nc | wired · manual | 1,198,779 docs / 3,542,662 passages |
 | `robbeetstriangulation` | dictionary | attribution | wired · manual | 3,173 entries |
 | `sillok` | texts | attribution | wired · manual | 743 docs / 414,321 passages |

@@ -1125,7 +1125,12 @@ instrument (places.md).
 
 **Korean.** `okhc` — the Open Korean Historical Corpus historical slice,
 now the registry's largest by documents (1,198,779 / 3,542,662; nc;
-`lzh`, `ko`, `jpn` lanes).
+`lzh`, `ko`, `jpn` lanes). `nrich-geumseokmun` — 한국금석문, the inscriptions
+database of the National Research Institute of Cultural Heritage: 12,479
+documents / 248,490 passages from some 6,600 inscribed objects, the
+Gwanggaeto stele to the Joseon tomb steles, in Literary Chinese with
+several scholars' readings side by side and modern Korean translations
+(attribution).
 
 **Southeast Asia** (the `sea` desk, all attribution): the DHARMA
 corpora — `dharma-khmer` (1,219 / 50,165), `dharma-campa` (121 / 2,728),
