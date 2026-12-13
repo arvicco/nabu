@@ -33,7 +33,8 @@ module Nabu
     # oshb text; the Talmud, Mishnah, Tosefta, Targum and Midrash refs
     # (Sefaria refs, e.g. "Berakhot 10a:31") are kept as rows without a
     # work key — those texts are held per version on the sefaria shelves.
-    # 66,255 crossrefs (Jastrow → Jastrow). The gloss is Jastrow's first
+    # 66,255 crossrefs (Jastrow → Jastrow; 21 of them read whole from the
+    # refs list in place of a link the gershayim cut short). The gloss is Jastrow's first
     # italic run (his English meanings are italic).
     #
     # == Counts (dry parse of the 2026-12-12 dump)
@@ -64,7 +65,9 @@ module Nabu
       TITLE = "A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature " \
               "(Jastrow, 1903) — Rabbinic Hebrew and Jewish Aramaic–English"
       LANGUAGE = "heb"
-      PARSER_OPTIONS = { italic_gloss: true }.freeze
+      # listed_refs: 21 entries name a gershayim headword (בי"ת) whose link
+      # attribute the inner quote cuts short; the refs list holds it whole.
+      PARSER_OPTIONS = { italic_gloss: true, listed_refs: true }.freeze
 
       # Jastrow's "ch." label (first) marks an Aramaic entry.
       ARAMAIC_LABEL = /\A[\s(]*ch\./

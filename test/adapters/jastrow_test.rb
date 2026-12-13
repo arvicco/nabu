@@ -3,9 +3,10 @@
 require "test_helper"
 
 # Jastrow's Dictionary of the Targumim, Talmud and Midrash on the
-# SefariaLexicon base. The sefaria-lexicons module fixture holds its 5
+# SefariaLexicon base. The sefaria-lexicons module fixture holds its 6
 # entry documents (אֵב "b. h.", אַבָּא I "ch. = h.", אֲבַב "ch.", אֲלוּמָּא —
-# Aramaic with pointing NFC would reorder, אֲרוֹמִי "h."), verbatim bytes; its
+# Aramaic with pointing NFC would reorder, אֲרוֹמִי "h.", בִּית — a link its
+# gershayim truncates, whole in the refs list), verbatim bytes; its
 # Halachic Terminology specimen is skipped by rule.
 class JastrowTest < Minitest::Test
   include StoreTestDB
@@ -13,7 +14,7 @@ class JastrowTest < Minitest::Test
 
   def lexicon_adapter_class = Nabu::Adapters::Jastrow
   def lexicon_source = "jastrow"
-  def lexicon_entry_ids = %w[A00016 A00017 A00025 A01814 A03033]
+  def lexicon_entry_ids = %w[A00016 A00017 A00025 A01814 A03033 B00752]
   def lexicon_language = "heb"
   def lexicon_license_class = "open"
 
@@ -21,7 +22,8 @@ class JastrowTest < Minitest::Test
   # annotation; Hebrew-labelled and unlabelled entries stay heb.
   def test_the_ch_label_marks_an_aramaic_entry
     languages = lexicon_document.to_h { |entry| [entry.entry_id, entry.language] }
-    assert_equal({ "A00016" => "heb", "A00017" => "arc", "A00025" => "arc", "A01814" => "arc", "A03033" => "heb" },
+    assert_equal({ "A00016" => "heb", "A00017" => "arc", "A00025" => "arc", "A01814" => "arc", "A03033" => "heb",
+                   "B00752" => "heb" },
                  languages)
     assert_equal({ "language" => "arc", "labels" => ["ch. = h."] }, lexicon_entry("A00017").annotations)
     assert_equal({ "labels" => ["b. h."] }, lexicon_entry("A00016").annotations)
@@ -60,5 +62,16 @@ class JastrowTest < Minitest::Test
     refute_nil label_link
     assert_equal "אלומה", label_link.target_folded
     assert_nil label_link.to_dictionary
+  end
+
+  # A headword with gershayim (בי"ת) breaks the HTML attribute that names
+  # it: the link's data-ref ends at the inner quote ("Jastrow, בי"). The
+  # entry's refs list carries the whole ref, so the crossref comes from
+  # there, and the truncated link mints none.
+  def test_a_refs_list_crossref_replaces_the_link_its_gershayim_truncated
+    crossrefs = lexicon_entry("B00752").crossrefs.map { |row| [row.label, row.target, row.to_dictionary] }
+    assert_includes crossrefs, ["בי\"ת", "בי\"ת", nil]
+    refute(crossrefs.any? { |_label, target, _| target == "בי" }, crossrefs.inspect)
+    assert_includes crossrefs, ["בּוּת", "בּוּת", nil], "whole links keep their crossrefs"
   end
 end

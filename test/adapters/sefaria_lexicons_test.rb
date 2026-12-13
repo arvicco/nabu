@@ -70,13 +70,13 @@ class SefariaLexiconsTest < Minitest::Test
       assert_equal %w[.sefaria-lexicon.json lexicon.bson lexicon_entry.bson], Dir.children(dir).sort,
                    "no other member of the dump lands"
       held = pin(dir)
-      assert_equal [STAMP, report.sha, 36], held.values_at("last_modified", "sha256", "entries")
+      assert_equal [STAMP, report.sha, 38], held.values_at("last_modified", "sha256", "entries")
       assert_equal({ "Animadversions by Elias Levita on Sefer HaShorashim" => 3, "BDB Aramaic Dictionary" => 3,
                      "BDB Augmented Strong" => 1, "BDB Dictionary" => 5, "Ben Yehuda Dictionary" => 4,
-                     "Halachic Terminology" => 1, "Jastrow Dictionary" => 5, "Klein Dictionary" => 4,
+                     "Halachic Terminology" => 1, "Jastrow Dictionary" => 6, "Klein Dictionary" => 5,
                      "Kovetz Yesodot VaChakirot" => 1, "Krupnik Dictionary" => 6, "Sefer HaShorashim" => 3 },
                    held.fetch("lexicons"))
-      assert_match(/\A11 lexicons, 36 entries\z/, report.notes)
+      assert_match(/\A11 lexicons, 38 entries\z/, report.notes)
     end
   end
 
@@ -116,7 +116,7 @@ class SefariaLexiconsTest < Minitest::Test
       WebMock.reset!
       stub_request(:get, DUMP).to_return(status: 200, body: dump_bytes(shrunk))
       error = assert_raises(Nabu::SyncAborted) { Nabu::Adapters::SefariaLexicons.new.fetch(dir) }
-      assert_equal [5, 4], [error.existing_count, error.would_withdraw_count]
+      assert_equal [6, 5], [error.existing_count, error.would_withdraw_count]
       assert_equal before, File.binread(File.join(dir, "lexicon_entry.bson")), "the tree never moved"
       Nabu::Adapters::SefariaLexicons.new.fetch(dir, force: true)
       assert_equal 1, pin(dir).dig("lexicons", "Jastrow Dictionary")
@@ -147,7 +147,7 @@ class SefariaLexiconsTest < Minitest::Test
         assert_equal module_report.sha, adapter.fetch(workdir).sha
         [slug, adapter.parse(adapter.discover(workdir).first).size]
       end
-      assert_equal({ "bdb-full" => 5, "bdb-aramaic" => 3, "jastrow" => 5, "klein" => 4, "sefer-hashorashim" => 3,
+      assert_equal({ "bdb-full" => 5, "bdb-aramaic" => 3, "jastrow" => 6, "klein" => 5, "sefer-hashorashim" => 3,
                      "levita-animadversions" => 3, "krupnik" => 6, "ben-yehuda-dictionary" => 4 },
                    counts)
       assert_requested(:get, DUMP, times: 1)

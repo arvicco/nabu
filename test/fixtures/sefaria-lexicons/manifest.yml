@@ -17,8 +17,8 @@ files:
       2026-12-13) — a re-fetch returns the whole 2.7 GB dump, not the member
     whole: false
     trim: >-
-      36 of 130,495 BSON documents kept byte-verbatim in dump order — five BDB, three BDB
-      Aramaic, five Jastrow, four Klein, three Sefer HaShorashim, three Levita Animadversions,
+      38 of 130,495 BSON documents kept byte-verbatim in dump order — five BDB, three BDB
+      Aramaic, six Jastrow, five Klein, three Sefer HaShorashim, three Levita Animadversions,
       six Krupnik and four Ben Yehuda entries, plus one rejected-grain specimen each of BDB
       Augmented Strong, Halachic Terminology and Kovetz Yesodot VaChakirot (README.md names
       every document)
