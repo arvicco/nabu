@@ -1161,6 +1161,12 @@ module Nabu
           adapter.fetch(workdir, progress: progress&.method(:fetch_line), force: force)
         end
       end
+    rescue SystemCallError => e
+      # A file-system error inside the fetch (a held file it cannot
+      # replace, a full disk) is a failed fetch like any upstream refusal:
+      # the one "fetch failed" line, naming the path (Errno's message
+      # carries it), and the sync's non-zero exit — never a backtrace.
+      raise FetchError, "#{slug} fetch failed into #{workdir}: #{e.message}"
     end
 
     # Route by the adapter's declared content kind (P11-4, architecture §11):
