@@ -82,6 +82,52 @@ class AcquisitionCheckTest < Minitest::Test
     end
   end
 
+  # A crawl writes the run ledger only when it LOADS: a crawl running for
+  # days, fetching all along, has no ledger row until its first load. Its
+  # own activity (live, a run card, a slice) counts as the source running.
+  def test_a_crawl_running_or_crawled_since_the_merge_counts_though_it_never_loaded
+    plan = "# P173\nAcquisition segment: slices below.\n"
+    with_board(plan_name: "p173-plan.md", plan_text: plan) do |dir, adapters, ledger, _db|
+      quiet = check(dir, adapters, ledger)
+      assert_match(/rail source wellcome has never run/, quiet.findings.join("\n"))
+
+      fetched = ->(slug) { Date.new(2026, 11, 21) if slug == "wellcome" }
+      active = Nabu::Ops::AcquisitionCheck.new(boards_dir: dir, adapters_dir: adapters, ledger_path: ledger,
+                                               crawl_activity: fetched)
+      assert_predicate active.run, :clean?, active.run.findings.join("\n")
+
+      stale = Nabu::Ops::AcquisitionCheck.new(boards_dir: dir, adapters_dir: adapters, ledger_path: ledger,
+                                              crawl_activity: ->(_slug) { Date.new(2026, 11, 2) })
+      assert_match(/rail source wellcome last ran 2026-11-02 — before/, stale.run.findings.join("\n"))
+    end
+  end
+
+  RosterRow = Struct.new(:slug, :state, :last_event_at, keyword_init: true)
+  CrawlCard = Struct.new(:kind, :scope, :live, :started_at, :heartbeat_at, :finished_at, keyword_init: true) do
+    def live? = live
+  end
+
+  def test_crawl_activity_reads_live_crawls_as_today_and_otherwise_the_newest_crawl_event
+    today = Date.new(2026, 12, 13)
+    rows = [RosterRow.new(slug: "running", state: "running", last_event_at: Time.utc(2026, 12, 1)),
+            RosterRow.new(slug: "sliced", state: "stopped", last_event_at: Time.utc(2026, 12, 5, 10)),
+            RosterRow.new(slug: "carded", state: "stopped", last_event_at: Time.utc(2026, 11, 1)),
+            RosterRow.new(slug: "live-card", state: "stopped", last_event_at: nil),
+            RosterRow.new(slug: "quiet", state: "never-run", last_event_at: nil)]
+    cards = [CrawlCard.new(kind: "crawl", scope: "carded", live: false, started_at: Time.utc(2026, 12, 2),
+                           heartbeat_at: Time.utc(2026, 12, 3), finished_at: nil),
+             CrawlCard.new(kind: "load", scope: "quiet", live: true, started_at: Time.utc(2026, 12, 12)),
+             CrawlCard.new(kind: "crawl", scope: "live-card", live: true, started_at: Time.utc(2026, 11, 2))]
+    activity = Nabu::Ops::AcquisitionCheck.crawl_activity(rows: rows, cards: cards, today: today)
+
+    assert_equal today, activity.call("running")
+    assert_equal Date.new(2026, 12, 5), activity.call("sliced")
+    assert_equal Date.new(2026, 12, 3), activity.call("carded")
+    assert_equal today, activity.call("live-card")
+    assert_nil activity.call("quiet"), "a load card is no crawl"
+    assert_nil activity.call("unknown")
+  end
+
   # The register's recent row shapes, copied with the identifiers
   # neutralized (phase numbers, pull-request numbers, commit ids and
   # titles): an upper-case MERGED, a timestamp after the date, "by the

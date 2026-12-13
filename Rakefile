@@ -935,10 +935,20 @@ namespace :boards do
     decisions.findings.each { |finding| puts "STALE  decision register #{finding}" }
 
     require_relative "lib/nabu/ops/rail_plan"
+    require_relative "lib/nabu/ops/run_roster"
+    # A crawl ledgers a run only when it loads: its roster row and run
+    # cards say whether it ran since (state files, no scan).
+    rail_config = Nabu::Config.load
+    rail_registry = Nabu::SourceRegistry.load(rail_config.sources_path)
+    crawl_activity = Nabu::Ops::AcquisitionCheck.crawl_activity(
+      rows: Nabu::Ops::RunRoster.new(registry: rail_registry, canonical_dir: rail_config.canonical_dir,
+                                     local_dir: rail_config.local_dir).rows,
+      cards: Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(rail_config.local_dir)).all
+    )
     acquisition = Nabu::Ops::AcquisitionCheck.new(
       boards_dir: dir, adapters_dir: File.expand_path("lib/nabu/adapters", __dir__),
       ledger_path: File.expand_path("local/history.sqlite3", __dir__),
-      suspensions: Nabu::Ops::RailPlan.suspensions(Nabu::SourceRegistry.load(Nabu::Config.load.sources_path))
+      suspensions: Nabu::Ops::RailPlan.suspensions(rail_registry), crawl_activity: crawl_activity
     ).run
     acquisition.findings.each { |finding| puts "STALE  acquisition #{finding}" }
 
@@ -985,7 +995,6 @@ namespace :boards do
     # work, never a gate failure. A crawl's scope is complete when the
     # roster reads it so (asked only for such an approval).
     require_relative "lib/nabu/ops/run_approval_check"
-    require_relative "lib/nabu/ops/run_roster"
     roster = nil
     crawl_complete = lambda do |kind, scope|
       next false unless kind == "crawl"

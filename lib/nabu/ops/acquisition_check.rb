@@ -26,8 +26,11 @@ module Nabu
     #    remembered list) must have a sync run in the ledger NEWER than
     #    the previous phase's merge date (the second-newest phase row's
     #    merge stamp in the phase register): a source quiet across a whole
-    #    phase cycle owes slices and flags. A source whose Schedule is
-    #    declared suspended owes nothing (given +suspensions+).
+    #    phase cycle owes slices and flags. A crawl ledgers a run only when
+    #    it loads, so its own activity counts too (given +crawl_activity+:
+    #    running now, a crawl card, a logged event or slice). A source
+    #    whose Schedule is declared suspended owes nothing (given
+    #    +suspensions+).
     #
     # 3. ROSTER SUSPENSION — given +suspensions+ ({slug => reason or nil},
     #    the code's Schedule declarations: Ops::RailPlan.suspensions), the
@@ -53,11 +56,36 @@ module Nabu
         def clean? = findings.empty?
       end
 
-      def initialize(boards_dir:, adapters_dir:, ledger_path:, suspensions: nil)
+      # +crawl_activity+: slug → the Date the source's paced crawl last
+      # did anything, nil when never (AcquisitionCheck.crawl_activity). A
+      # crawl writes the run ledger only when it loads, so a crawl that has
+      # fetched for days without a load is seen through this alone; nil =
+      # the ledger only.
+      def initialize(boards_dir:, adapters_dir:, ledger_path:, suspensions: nil, crawl_activity: nil)
         @boards_dir = boards_dir
         @adapters_dir = adapters_dir
         @ledger_path = ledger_path
         @suspensions = suspensions
+        @crawl_activity = crawl_activity
+      end
+
+      # The crawl-activity reader over what the run roster and the run
+      # cards already hold (both read from state files, no scan): a crawl
+      # running now (its roster row, or a live crawl card) is active
+      # +today+; otherwise the newest of its roster row's last event (the
+      # log's last stamped line or the last ledgered slice) and its crawl
+      # cards' start, heartbeat and finish. +rows+: objects answering slug,
+      # state and last_event_at (RunRoster::Row); +cards+: RunCards::Card.
+      def self.crawl_activity(rows:, cards:, today: Date.today)
+        crawls = cards.select { |card| card.kind == "crawl" }
+        lambda do |slug|
+          row = rows.find { |each| each.slug == slug }
+          mine = crawls.select { |card| card.scope == slug }
+          next today if row&.state == "running" || mine.any?(&:live?)
+
+          times = [row&.last_event_at, *mine.flat_map { |card| [card.started_at, card.heartbeat_at, card.finished_at] }]
+          times.compact.max&.utc&.to_date
+        end
       end
 
       def run
@@ -167,7 +195,7 @@ module Nabu
 
           rail_slugs.filter_map do |slug|
             last = db[:runs].where(source_slug: slug).max(:started_at)
-            last_day = last && Date.parse(last.to_s)
+            last_day = [last && Date.parse(last.to_s), @crawl_activity&.call(slug)].compact.max
             next if last_day && last_day >= cutoff
 
             seen = last_day ? "last ran #{last_day}" : "has never run"
