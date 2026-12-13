@@ -241,6 +241,22 @@ class CllgTeiParserTest < Minitest::Test
     assert descendant.matches?(%w[TEI text body div p].map { |name| frame(name) } + [frame("pb", "ed" => "Boor")])
   end
 
+  # Dapytains' dap:self-closing(…) wrapper (the digilibLT CapiTainS
+  # editions): an empty marker whose unit runs to the next one — exactly
+  # this family's milestone-unit reading, so the wrapper compiles to its
+  # inner step. Only a marker element may be wrapped.
+  def test_dap_self_closing_compiles_to_its_inner_marker_step
+    page = Parser::CiteXPath.compile(".//dap:self-closing(milestone[@unit='page'])")
+    assert_equal "milestone", page.leaf_name
+    assert page.matches?([frame("p"), frame("milestone", "unit" => "page")])
+    refute page.matches?([frame("p"), frame("milestone", "unit" => "par")])
+    line = Parser::CiteXPath.compile("/TEI/text/body//dap:self-closing(lb)")
+    assert line.absolute?
+    assert line.matches?(%w[TEI text body p].map { |name| frame(name) } + [frame("lb")])
+    error = assert_raises(Nabu::ParseError) { Parser::CiteXPath.compile("./dap:self-closing(div)") }
+    assert_match(/self-closing.*marker/, error.message)
+  end
+
   def test_an_unsupported_xpath_is_a_parse_error_naming_it
     error = assert_raises(Nabu::ParseError) { Parser::CiteXPath.compile("./div[position() > 2]") }
     assert_match(/unsupported citeStructure match/, error.message)
