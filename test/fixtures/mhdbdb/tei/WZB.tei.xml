@@ -1,0 +1,226 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-model href="../schema/mhdbdb.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="WZB">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="de">Wenzelsbibel (Pentateuch: Gen–Dtn)</title>
+        <title xml:lang="en">Wenceslas Bible (Pentateuch: Gen–Deut)</title>
+        <author ref="#person_anonym">Anonym</author>
+        <respStmt>
+          <resp>Transformation und Annotation</resp>
+          <orgName ref="contributors.xml#mhdbdb-team">MHDBDB-Team (vollständige Liste in contributors.xml)</orgName>
+        </respStmt>
+        <respStmt>
+          <resp>Lemmatisierung, POS-Annotierung und Bedeutungsdisambiguierung (Phase 1b–3)</resp>
+          <name ref="contributors.xml#contrib_006">Julia Hintersteiner</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>
+          <orgName>Mittelhochdeutsche Begriffsdatenbank (MHDBDB)</orgName>
+          <orgName>Paris Lodron Universitaet Salzburg</orgName>
+          <address>
+            <street>Erzabt-Klotz-Strasse 1</street>
+            <postCode>5020</postCode>
+            <settlement>Salzburg</settlement>
+            <country>Oesterreich</country>
+          </address>
+        </publisher>
+        <availability>
+          <licence target="https://creativecommons.org/licenses/by-nc-sa/3.0/at/">CC BY-NC-SA 3.0 AT</licence>
+        </availability>
+        <date when="2026">2026</date>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier corresp="works.xml#work_WZB">
+            <idno type="sigle">WZB</idno>
+            <idno type="handschriftencensus">4577</idno>
+            <idno type="GND">4117632-7</idno>
+            <idno type="wikidata">Q476495</idno>
+            <msName xml:lang="de">Wenzelsbibel (Pentateuch: Gen–Dtn)</msName>
+          </msIdentifier>
+          <additional>
+            <listBibl>
+              <biblStruct type="digitalEdition" xml:id="WB-DEA">
+                <monogr>
+                  <title level="m" type="main-de">Die Wenzelsbibel – Digitale Edition und Analyse</title>
+                  <title level="m" type="main-en">The Wenceslas Bible – Digital Edition and Analysis</title>
+                  <editor>
+                    <forename>Linda</forename>
+                    <surname>Beutel-Thurow</surname>
+                  </editor>
+                  <editor>
+                    <forename>Julia</forename>
+                    <surname>Hintersteiner</surname>
+                  </editor>
+                  <editor>
+                    <forename>Viktoria</forename>
+                    <surname>Spadinger</surname>
+                  </editor>
+                  <edition>Version 7.0.0</edition>
+                  <imprint>
+                    <publisher>Fachbereich Germanistik, Paris Lodron Universität Salzburg</publisher>
+                    <publisher>Österreichische Nationalbibliothek</publisher>
+                    <pubPlace>Wien</pubPlace>
+                    <date when="2025-09-19">2025</date>
+                  </imprint>
+                </monogr>
+                <note>Projektleitung: Manfred Kern</note>
+                <note>Technische Umsetzung: Martina Bürgermeister, Christoph Steindl</note>
+                <note>Lizenz: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/</note>
+                <note>URL: https://edition.onb.ac.at/wenzelsbibel</note>
+                <note>Quelledition für die MHDBDB-Transformation. Verwendete Bücher: Prologus-Genesis, Exodus, Levitikus, Numeri, Deuteronomium (Wien, ÖNB, Cod. 2759–2764).</note>
+              </biblStruct>
+            </listBibl>
+          </additional>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p xml:lang="de">Transformation der Wenzelsbibel-Edition (WB-DEA) in MHDBDB-konformes TEI. Erfasst sind ausschließlich die fünf Bücher des Pentateuch (Genesis, Exodus, Levitikus, Numeri, Deuteronomium) gemäß den Handschriften Wien, ÖNB, Cod. 2759–2764. Die Annotationen umfassen Lemmatisierung (@lemmaRef, 95,4 %), Wortartenauszeichnung (@pos, 95,4 %, MHDBDB-Tagset mit 19 Tags), Bedeutungsdisambiguierung (@ana, 95,2 %) sowie Wortformverknüpfung (@corresp, 95,0 %). Bezugsgröße aller vier Quoten sind die 149.165 &lt;w&gt; innerhalb des &lt;body&gt;, gemessen am 02.10.2026; auf die lemmatisierten Tokens bezogen wären es 99,7 % (@ana) und 99,6 % (@corresp). Zäsurmarker (•) sind als &lt;pc join="right"&gt; kodiert. Altböhmische Interlinearglossen und lateinische Rubriken sind als fremdsprachliche Einschübe erhalten.</p>
+        <p xml:lang="en">Transformation of the Wenceslas Bible edition (WB-DEA) into MHDBDB-compliant TEI. Coverage is limited to the five books of the Pentateuch (Genesis, Exodus, Leviticus, Numbers, Deuteronomy) as transmitted in Vienna, ÖNB, Cod. 2759–2764. Annotations include lemmatisation (@lemmaRef, 95.4%), part-of-speech tagging (@pos, 95.4%, MHDBDB tagset with 19 tags), word sense disambiguation (@ana, 95.2%), and wordform linking (@corresp, 95.0%). All four rates are measured against the 149,165 &lt;w&gt; inside the &lt;body&gt; as of 2026-10-02; relative to the lemmatised tokens they would be 99.7% (@ana) and 99.6% (@corresp). Caesura markers (•) are encoded as &lt;pc join="right"&gt;. Old Bohemian interlinear glosses and Latin rubrics are preserved as foreign-language insertions.</p>
+      </projectDesc>
+      <editorialDecl>
+        <p>Basiert auf der Lesefassung mit expandierten Abbreviaturen. Textinhalt bevorzugt @norm Attribut. Lokale Dateireferenzen (z.B. lexicon.xml#lemma_879) verweisen auf kontrollierte Vokabulare im authority-files Verzeichnis dieses Repositorys.</p>
+      </editorialDecl>
+      <classDecl>
+        <taxonomy xml:id="genres">
+          <bibl>Genreklassifikation gemäß der Textreihentypologie <ptr target="https://www.mhdbdb.sbg.ac.at/textreihen"/></bibl>
+          <category xml:id="genre_0480b285" ana="parent" corresp="genres.xml#genre_0480b285">
+            <gloss xml:lang="de">Geistliche Literatur</gloss>
+            <gloss xml:lang="de">Religiöse Literatur</gloss>
+            <gloss xml:lang="en">Spiritual Literature</gloss>
+            <gloss xml:lang="en">Religious Literature</gloss>
+          </category>
+          <category xml:id="genre_93f5fac5" corresp="genres.xml#genre_93f5fac5">
+            <gloss xml:lang="de">Bibelübersetzung</gloss>
+            <gloss xml:lang="en">Bible Translation</gloss>
+            <gloss xml:lang="en">Translation of the Bible</gloss>
+          </category>
+        </taxonomy>
+      </classDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="gmh">Mittelhochdeutsch (Hauptsprache)</language>
+        <language ident="la">Latein (Rubriken, Kapitelüberschriften)</language>
+        <language ident="cs">Altböhmisch (Interlinearglossen)</language>
+      </langUsage>
+      <particDesc>
+        <listPerson>
+          <person xml:id="person_anonym" corresp="persons.xml#person_anonym">
+            <persName type="preferred">Anonym</persName>
+            <idno type="wikidata">Q4233718</idno>
+          </person>
+        </listPerson>
+      </particDesc>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-02-02" who="#llm_transformer">Initiale Transformation aus WB-DEA Edition (Phase 1, ohne POS)</change>
+      <change when="2026-04-17" who="#llm_transformer">Phase 2: Lemmatisierung (@lemmaRef) und POS-Annotierung (@pos) abgeschlossen; Zäsurmarker als &lt;pc join="right"&gt; kodiert; Header auf MHDBDB-Schema konformiert</change>
+        <change when="2026-05-06" who="contributors.xml#contrib_006">Phase 3: Bedeutungsdisambiguierung (@ana) und Variantenverknüpfung (@corresp); 92,5 % @ana-Abdeckung, 58,7 % @corresp-Abdeckung</change>
+        <change when="2026-06-10" who="contributors.xml#contrib_006">sourceDesc ergänzt: WB-DEA-Quelledition (Version 7.0.0, 2025-09-19) mit vollständiger Herausgeber-Attribution (Kern, Beutel-Thurow, Hintersteiner, Spadinger, Bürgermeister, Steindl) und Editionsangaben in biblStruct kodiert</change>
+        <change when="2026-08-31" who="#editor">#235 Punkt 3 (Breve-Backfill): 66 bisher unannotierte Tokens mit Breve auf o oder u nachannotiert (lemmaRef und pos; die normalisierte Schreibung trifft in variants.xml genau ein Lemma und dieses genau eine Wortart, kein LLM und keine Kontextentscheidung). 223 weitere Breve-Tokens blieben unannotiert und liegen als Review vor. Kein corresp: jede Schreibung bräuchte einen neu geprägten Variantentyp, siehe #370. Provenienz-Log: ingest/wzb/235-breve/.</change>
+        <change when="2026-08-31" who="#editor">#370 Punkt 1: 46.890 lemmatisierte Tokens ohne @corresp mit dem Variantentyp verknuepft, den das Korpus fuer dasselbe Paar aus Schreibung und Lemma bereits uebt. Rein mechanisch, kein LLM und keine Kontextentscheidung: uebernommen wurde nur, wo ausserhalb der WZB genau ein Typ belegt ist. 5.273 Tokens bleiben ohne @corresp, weil ihre Schreibung einen neu zu praegenden Typ braeuchte (#370 Punkt 2, kuratorisch). @lemmaRef, @pos und @ana sind unberuehrt, es kommt ausschliesslich @corresp hinzu.</change>
+        <change when="2026-09-02" who="#editor">#235 Punkt 3 (Rest): 89 der 98 zurueckgehaltenen Breve-Tokens mit mehrdeutiger Wortart am Ziel-Lemma nachannotiert (lemmaRef und pos). Anders als beim Lauf vom 2026-08-31 ist die Wortart hier am Vers entschieden, nach neun offengelegten Regeln, die mit dem Skript im Diff stehen; GRA wird nie vergeben (POS-TAGSET 3 und 6.3d). Annotiert wird nur bei hoher Konfidenz, Regel wie in #369. 9 Tokens bleiben unannotiert: 5 wegen mittlerer Konfidenz und 4, weil bei ihnen nicht die Wortart offen ist, sondern das Ziel-Lemma nicht passt. Kein corresp und kein ana, unveraendert die Begruendung des Vorlaufs. Provenienz-Log: ingest/pos-disambig/235-breve-wortart.</change>
+        <change when="2026-09-06" who="#editor">#395 Punkt 1 und 2: die vier Abdeckungsquoten im projectDesc neu gemessen und mit ihrer Bezugsgroesse versehen (149.165 &lt;w&gt; innerhalb des &lt;body&gt;). Sie waren ueberholt, bei @corresp um 33 Prozentpunkte: der Header fuehrte 58,7 %, gemessen sind 91,8 %. Der Sprung ist der #370-Lauf vom 2026-08-31, der 46.890 Tokens verknuepft hat; der Header war ihm nicht nachgezogen worden. Ausserdem fuehrt der msIdentifier jetzt die drei Identifier, die works.xml fuer work_WZB bereits kennt (handschriftencensus 4577, GND 4117632-7, wikidata Q476495); er trug ausser der Sigle nichts. Am Text und an den Annotationen ist nichts geaendert.</change>
+    <change when="2026-09-11" who="#editor">#198 Schritt 2: 24 Tokens der Form hab/habe unter lemma_2593 habe haben ihr in PR #205 entferntes @ana zurueckerhalten, alle auf lemma_2593_sense_4159 (Besitz). Keine Aenderung an @lemmaRef, @pos oder @corresp.</change>
+    <change when="2026-09-23" who="#editor">#387 vrouwe/vrô, Resttokens: 1 Token annotiert nach den Einzelentscheidungen von KZW vom 17.09.2026 (lemmaRef/pos/corresp; kein @ana, weil die Sense-Zuordnung kuratorisch ist). Im ganzen Lauf: zwei Doppeltags ADJ NOM mit erklärendem @reason, wo KZW die Lesart für unentscheidbar erklärt hat, und drei neu geprägte Variantentypen nach der Regel aus #367.</change>
+    <change when="2026-09-24" who="#editor">#235 Punkt 1, Nachtrag: 30 der 34 Tokens aus dem Split von f3dcf2a86 lemmatisiert (lemmaRef und pos), nach Belegverteilung der Form in der WZB und am Vers. 4 bleiben unannotiert und gehen an KZW. Kein @ana, kein @corresp. Tafel in scripts/ingest/wzb/wzb-split-token-lemmata.py.</change>
+    <change when="2026-10-01" who="#editor">#459 lenden: 7 Tokens meinen die Lende und stehen jetzt auf lemma_3701 lende (NOM, lemma_3701_sense_5861) statt auf dem Verb lemma_3702; neu gepraegter Variantentyp type_372392 nach der Regel aus #367.</change>
+    <change when="2026-10-02" who="#editor">#370 Punkt 2: 4.794 lemmatisierte Tokens ohne @corresp mit einem Variantentyp verknuepft, nach den Entscheidungen aus C1 (ingest/wzb/370-corresp/): 4.765 Tokens in 461 Paaren auf 461 neu gepraegten Typen type_372393 bis type_372853 (Regel aus #367), 29 Tokens in 25 Paaren auf bestehende Typen. Nicht eingespielt: PRUEFSEITE und NICHT_ANLEGEN.</change>
+  </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="section">
+        <div type="section">
+          <p>
+            <pb n="1r"/>
+            <cb n="a"/>
+            
+              <lb n="1"/>
+              <w xml:id="WZB_1ra_1_0">PROLOGUS</w>
+            
+            <lb n="2"/>
+            <hi rend="inkRed">
+              <w xml:id="WZB_1ra_2_0" lemmaRef="lexicon.xml#lemma_2825" pos="ADV" ana="lexicon.xml#lemma_2825_sense_4541" corresp="variants.xml#type_9561">Hie</w>
+              <w xml:id="WZB_1ra_2_1" lemmaRef="lexicon.xml#lemma_2688" pos="VRB" ana="lexicon.xml#lemma_2688_sense_4329" corresp="variants.xml#type_9058">hebt</w>
+              <w xml:id="WZB_1ra_2_2" lemmaRef="lexicon.xml#lemma_5445" pos="PRO" ana="lexicon.xml#lemma_5445_sense_8495" corresp="variants.xml#type_19017">sich</w>
+              <w xml:id="WZB_1ra_2_3" lemmaRef="lexicon.xml#lemma_199" pos="PRP" ana="lexicon.xml#lemma_199_sense_248" corresp="variants.xml#type_522">an</w>
+              <w xml:id="WZB_1ra_2_4" lemmaRef="lexicon.xml#lemma_1139" pos="DET" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
+              <w xml:id="WZB_1ra_2_5" lemmaRef="lexicon.xml#lemma_7194" pos="PRP" ana="lexicon.xml#lemma_7194_sense_11657" corresp="variants.xml#type_25545">vor</w>
+              <w xml:id="WZB_1ra_2_6" lemmaRef="lexicon.xml#lemma_4826" pos="NOM" ana="lexicon.xml#lemma_4826_sense_7470" corresp="variants.xml#type_16583">rede</w>
+              <w xml:id="WZB_1ra_2_7" lemmaRef="lexicon.xml#lemma_6467" pos="CCNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
+              <pc xml:id="WZB_1ra_2_8" join="right">•</pc>
+              <lb n="3"/>
+              <w xml:id="WZB_1ra_3_0" lemmaRef="lexicon.xml#lemma_1119" pos="DET" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
+              <w xml:id="WZB_1ra_3_1" lemmaRef="lexicon.xml#lemma_26634" pos="NOM" ana="lexicon.xml#lemma_26634_sense_42419" corresp="variants.xml#type_128932">prologus</w>
+              <w xml:id="WZB_1ra_3_2" lemmaRef="lexicon.xml#lemma_6359" pos="PRP" ana="lexicon.xml#lemma_6359_sense_10020" corresp="variants.xml#type_77476">vber</w>
+              <w xml:id="WZB_1ra_3_3" lemmaRef="lexicon.xml#lemma_1097" pos="DET" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3397">das</w>
+              <w xml:id="WZB_1ra_3_4" lemmaRef="lexicon.xml#lemma_936" pos="NOM" ana="lexicon.xml#lemma_936_sense_1564" corresp="variants.xml#type_60413">buch</w>
+              <pc xml:id="WZB_1ra_3_5" join="left">,</pc>
+              <w xml:id="WZB_1ra_3_6" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
+              <w xml:id="WZB_1ra_3_7" lemmaRef="lexicon.xml#lemma_1180" pos="ADV" ana="lexicon.xml#lemma_1180_sense_1864" corresp="variants.xml#type_3738">do</w>
+              <lb n="4"/>
+              <w xml:id="WZB_1ra_4_0" lemmaRef="lexicon.xml#lemma_2731" pos="VRB" ana="lexicon.xml#lemma_2731_sense_4403" corresp="variants.xml#type_64688">heisset</w>
+              <w xml:id="WZB_1ra_4_1" lemmaRef="lexicon.xml#lemma_6467" pos="CCNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_38749">vnd</w>
+              <w xml:id="WZB_1ra_4_2" lemmaRef="lexicon.xml#lemma_4331" pos="VRB" ana="lexicon.xml#lemma_4331_sense_6775" corresp="variants.xml#type_15098">genant</w>
+              <w xml:id="WZB_1ra_4_3" lemmaRef="lexicon.xml#lemma_5432" pos="VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
+              <w xml:id="WZB_1ra_4_4" lemmaRef="lexicon.xml#lemma_21800" pos="NAM" ana="lexicon.xml#lemma_21800_sense_35702" corresp="variants.xml#type_98037">Biblia</w>
+              <pc xml:id="WZB_1ra_4_5" join="right">•</pc>
+              <w xml:id="WZB_1ra_4_6" lemmaRef="lexicon.xml#lemma_24489" pos="ADV" ana="lexicon.xml#lemma_24489_sense_39448" corresp="variants.xml#type_199344">etcetera</w>
+            </hi>
+            <pb n="2r"/>
+            <cb n="a"/>
+            <cb n="b"/>
+        </p>
+      </div>
+      <div type="section">
+        <div type="chapter">
+          <p>
+            <l>
+              <pc xml:id="WZB_2rb_36_10" join="left">
+                           =
+                           
+                        </pc>
+              <lb n="37"/>
+              <pc xml:id="WZB_2rb_37_0" join="left">
+                           =
+                           
+                        </pc>
+              <lb n="38"/>
+              <pb n="2v"/>
+              <cb n="a"/>
+              
+                <lb n="1"/>
+                
+                  <w xml:id="WZB_2va_1_0">Primus</w>
+                  <pc xml:id="WZB_2va_1_1" join="right">•</pc>
+                  <w xml:id="WZB_2va_1_2">LIBER</w>
+                
+              
+              <lb n="2"/>
+              <hi rend="initial_historisiert">
+                <pc xml:id="WZB_2va_2_0" join="left">I</pc>
+              </hi>
+              <cb n="b"/>
+              
+                <lb n="1"/>
+                <w xml:id="WZB_2vb_1_0">GENESIS</w>
+              
+              <lb n="2"/>
+              <w xml:id="WZB_2vb_2_0" lemmaRef="lexicon.xml#lemma_2" pos="NOM" ana="lexicon.xml#lemma_2_sense_2" corresp="variants.xml#type_80754">N</w>
+              <w xml:id="WZB_2vb_2_1" lemmaRef="lexicon.xml#lemma_214" pos="NOM" ana="lexicon.xml#lemma_214_sense_271" corresp="variants.xml#type_574">anegenge</w>
+              <w xml:id="WZB_2vb_2_2" lemmaRef="lexicon.xml#lemma_5212" pos="VRB" ana="lexicon.xml#lemma_5212_sense_8112" corresp="variants.xml#type_372715">schepfte</w>
+              </l>
+            </p>
+          </div>
+        </div>
+      </div>
+    </body>
+  </text>
+</TEI>

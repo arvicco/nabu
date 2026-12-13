@@ -1,0 +1,410 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-model href="../schema/mhdbdb.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="ABG">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="de">Von der Abgeschiedenheit</title>
+        <author ref="#person_445">Meister Eckhart</author>
+        <respStmt>
+          <resp>digitale Zusammenführung, Annotation und semantische Klassifikation</resp>
+          <orgName ref="contributors.xml#mhdbdb-team">MHDBDB-Team (vollständige Liste in contributors.xml)</orgName>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>
+          <orgName>Mittelhochdeutsche Begriffsdatenbank (MHDBDB)</orgName>
+          <orgName>Paris Lodron Universität Salzburg</orgName>
+          <address>
+            <street>Erzabt-Klotz-Straße 1</street>
+            <postCode>5020</postCode>
+            <settlement>Salzburg</settlement>
+            <country>Österreich</country>
+          </address>
+          <email>mhdbdb@plus.ac.at</email>
+          <ptr target="https://mhdbdb.plus.ac.at"/>
+        </publisher>
+        <authority>
+          <persName role="coordinator" ref="contributors.xml#contrib_003">
+            <forename>Katharina</forename>
+            <surname>Zeppezauer-Wachauer</surname>
+          </persName>
+          <persName role="founder" ref="contributors.xml#contrib_001">
+            <forename>Klaus M.</forename>
+            <surname>Schmidt</surname>
+          </persName>
+          <persName role="founder" ref="contributors.xml#contrib_002">
+            <forename>Horst</forename>
+            <surname>Pütz</surname>
+          </persName>
+        </authority>
+        <availability>
+          <licence target="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</licence>
+          <p>Die semantischen Annotationen stehen unter der Lizenz CC BY-NC-SA 4.0. Die zugrunde liegenden E-Texte stammen aus unterschiedlichen Editionen und unterliegen je nach Quelle eigenen rechtlichen Bedingungen. Bitte beachten Sie die jeweiligen Angaben im Quellenverzeichnis.</p>
+        </availability>
+        <date when="2025">2025</date>
+        <ref type="history" target="https://doi.org/10.25619/BmE20223203">Zeppezauer-Wachauer, Katharina (2022): 50 Jahre Mittelhochdeutsche Begriffsdatenbank (MHDBDB)</ref>
+        <ref type="documentation" target="https://doi.org/10.14220/mdge.2022.69.2.135">Zeppezauer-Wachauer, Katharina (2022). Die Mittelhochdeutsche Begriffsdatenbank (MHDBDB): Rückschau auf 50 Jahre digitale Mediävistik</ref>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier corresp="works.xml#work_89">
+            <idno type="sigle">ABG</idno>
+            <idno type="handschriftencensus">2355</idno>
+            <msName xml:lang="de">Von der Abgeschiedenheit</msName>
+          </msIdentifier>
+          <additional>
+            <listBibl>
+              <biblStruct type="bookSection" xml:id="ABG_ABG" corresp="http://zotero.org/groups/5043625/items/FN3J3BKD" key="ABG">
+                <analytic>
+                  <title level="a">Von der Abgeschiedenheit</title>
+                  <author>
+                    <name>Meister Eckhart</name>
+                  </author>
+                </analytic>
+                <monogr>
+                  <title level="m">Meister Eckharts Traktate</title>
+                  <idno type="callNumber">ABG</idno>
+                  <editor>
+                    <forename>Josef</forename>
+                    <surname>Quint</surname>
+                  </editor>
+                  <editor>
+                    <forename>Georg</forename>
+                    <surname>Steer</surname>
+                  </editor>
+                  <imprint>
+                    <pubPlace>Stuttgart</pubPlace>
+                    <biblScope unit="page">377–468</biblScope>
+                    <publisher>Kohlhammer</publisher>
+                    <date>1963</date>
+                  </imprint>
+                </monogr>
+                <series>
+                  <title level="s">Meister Eckhart: Die Deutschen Werke</title>
+                </series>
+                <note>Meister Eckhart: Die deutschen und lateinischen Werke. Hrsg. v. d. DFG. Die deutschen Werke. Fünfter Band: Meister Eckarts Traktate. Hg. und übersetzt von Josef Quint. Stuttgart 1963, 377-468 (Text, Anmerkungen, Nachtrag) und 539-547 (Übersetzung). – Digitale Fassung: Thomas Gloning, 1/2002</note>
+              </biblStruct>
+              <bibl type="digitalIntermediary" xml:id="ABG_etext_gloning" corresp="#ABG_ABG">
+                <title>Elektronische Zwischenstufe (E-Text Gloning)</title>
+                <respStmt>
+                  <resp>Elektronische Bereitstellung</resp>
+                  <name>Thomas Gloning</name>
+                </respStmt>
+                <ref target="https://www.uni-giessen.de/de/fbz/fb05/germanistik/absprache/sprachverwendung/gloning/etexte.htm"/>
+                <note type="provenance">E-Text aus der E-Texte-Sammlung von Prof. Thomas Gloning (Universität Gießen). Von der MHDBDB als elektronische Vorlage übernommen.</note>
+                <note type="fidelity">Keine diplomatische Transkription der Druckedition. Abweichungen hinsichtlich Strukturierung, Zeilenumbrüchen und Layoutmerkmalen sind möglich.</note>
+              </bibl>
+            </listBibl>
+          </additional>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p xml:lang="de">Die Annotationen der MHDBDB basieren auf kontrollierten Vokabularen und domänenspezifischen Ontologien. Hierzu zählen das auf SKOS strukturierte Begriffssystem mit semantischen Polyhierarchien, ein eigenständiges Onomastikon zur systematischen Erfassung von Eigennamen sowie eine umfassende Textreihentypologie mit über 600 Gattungsbezeichnungen. Diese Komponenten gewährleisten eine konsistente semantische Auszeichnung und fördern die Interoperabilität im Sinne der FAIR-Prinzipien.</p>
+        <p xml:lang="en">The annotations of the MHDBDB are based on controlled vocabularies and domain-specific ontologies. These include a SKOS-structured conceptual system with semantic polyhierarchies, a dedicated onomasticon for the systematic encoding of proper names, and a comprehensive typology of text series encompassing more than 600 genre designations. These components ensure consistent semantic markup and promote interoperability in line with FAIR principles.</p>
+      </projectDesc>
+      <editorialDecl>
+        <p xml:lang="de">Lokale Dateireferenzen (z.B. persons.xml#person_445, lexicon.xml#lemma_879, genres.xml#genre_XXX) verweisen auf kontrollierte Vokabulare im authority-files Verzeichnis dieses Repositorys. Diese internen Querverweise ermöglichen die Verknüpfung mit Personen-, Werk-, Lemma-, Konzept-, Genre- und Namensautoritätsdateien.</p>
+        <p xml:lang="en">Local file references (e.g. persons.xml#person_445, lexicon.xml#lemma_879, genres.xml#genre_XXX) point to controlled vocabularies in the authority-files directory of this repository. These internal cross-references enable linking to person, work, lemma, concept, genre, and name authority files.</p>
+      <normalization><p>Der Text beginnt mit S. 400 und endet mit S. 434.</p><p>Teilweise semantisch disambiguiert.</p><p>Die Groß-/Kleinschreibung entspricht aus technischen Gründen nur teilweise der Edition.</p></normalization></editorialDecl>
+      <classDecl>
+        <taxonomy xml:id="genres">
+          <bibl>Genreklassifikation gemäß der Textreihentypologie <ptr target="https://www.mhdbdb.sbg.ac.at/textreihen"/></bibl>
+          <category xml:id="genre_0480b285" ana="parent" corresp="genres.xml#genre_0480b285">
+            <gloss xml:lang="de">Geistliche Literatur</gloss>
+            <gloss xml:lang="de">Geistliche Dichtung</gloss>
+            <gloss xml:lang="de">Religiöse Dichtung</gloss>
+            <gloss xml:lang="de">Religiöse Literatur</gloss>
+            <gloss xml:lang="en">Spiritual Literature</gloss>
+            <gloss xml:lang="en">Religious Literature</gloss>
+            <gloss xml:lang="en">Spiritual Poetry</gloss>
+            <gloss xml:lang="en">Religious Poetry</gloss>
+          </category>
+          <category xml:id="genre_9eee7c13" corresp="genres.xml#genre_9eee7c13">
+            <gloss xml:lang="de">Mystik</gloss>
+            <gloss xml:lang="de">Mystischer Text</gloss>
+            <gloss xml:lang="en">Mysticism</gloss>
+            <gloss xml:lang="en">Mystical Text</gloss>
+          </category>
+        </taxonomy>
+      </classDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage><language ident="gmh">Mittelhochdeutsch</language></langUsage><particDesc>
+        <listPerson>
+          <person xml:id="person_445" corresp="persons.xml#person_445">
+            <persName type="preferred">Meister Eckhart</persName>
+            <idno type="GND">118528823</idno>
+            <idno type="wikidata">Q76548</idno>
+            <note type="works">work_181,work_89</note>
+          </person>
+        </listPerson>
+      </particDesc>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
+      <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 15 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/).</change>
+      <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 26 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
+      <change when="2026-09-30" who="#editor">#493: Angabe zur semantischen Disambiguierung in encodingDesc/normalization an den Stand der Annotation angeglichen (2251 von 2996 lemmatisierten Tokens tragen einen Begriff in @ana). Vorher: &#34;Noch nicht disambiguiert.&#34;</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <p>
+        <pb n="400"/>
+      </p>
+      <div>
+        <head>
+          <lb n="h_1"/>
+          <hi rend="initial upper_case_first_letter">
+              <w xml:id="ABG_400001_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+            </hi>
+          <w xml:id="ABG_400001_1" lemmaRef="lexicon.xml#lemma_37696" pos="NOM" ana="lexicon.xml#lemma_37696_sense_58819" corresp="variants.xml#type_235248">abegescheidenheit</w>
+          <lb n="h_2"/>
+          <hi rend="initial upper_case_first_letter">
+              <w xml:id="ABG_400002_0" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
+            </hi>
+          <w xml:id="ABG_400002_1" lemmaRef="lexicon.xml#lemma_2598" pos="VEX" corresp="variants.xml#type_8717">hân</w>
+          <w xml:id="ABG_400002_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
+          <w xml:id="ABG_400002_3" lemmaRef="lexicon.xml#lemma_5315" pos="NOM" corresp="variants.xml#type_59642">geschrift</w>
+          <w xml:id="ABG_400002_4" pos="ADV">vil</w>
+          <w xml:id="ABG_400002_5" lemmaRef="lexicon.xml#lemma_3720" pos="VRB" corresp="variants.xml#type_12919">gelesen</w>
+          <pc xml:id="ABG_400002_6" join="left">,</pc>
+          <w xml:id="ABG_400002_7" lemmaRef="lexicon.xml#lemma_468" pos="ADJ" ana="lexicon.xml#lemma_468_sense_655" corresp="variants.xml#type_1340">beidiu</w>
+          <w xml:id="ABG_400002_8" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+          <w xml:id="ABG_400002_9" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
+          <w xml:id="ABG_400002_10" lemmaRef="lexicon.xml#lemma_2703" pos="ADJ" ana="lexicon.xml#lemma_2703_sense_4351" corresp="variants.xml#type_95381">heidenischen</w>
+          <w xml:id="ABG_400002_11" pos="NOM">meistern</w>
+          <lb n="h_3"/>
+          <w xml:id="ABG_400003_0" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_400003_1" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+          <w xml:id="ABG_400003_2" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
+          <w xml:id="ABG_400003_3" lemmaRef="lexicon.xml#lemma_7545" pos="VRB" ana="lexicon.xml#lemma_7545_sense_12323" corresp="variants.xml#type_27338">wîssagen</w>
+          <w xml:id="ABG_400003_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_400003_5" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+          <w xml:id="ABG_400003_6" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
+          <w xml:id="ABG_400003_7" lemmaRef="lexicon.xml#lemma_155" pos="ADJ" ana="lexicon.xml#lemma_155_sense_190" corresp="variants.xml#type_402">alten</w>
+          <w xml:id="ABG_400003_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_400003_9" pos="ADJ">niuwen</w>
+          <w xml:id="ABG_400003_10" pos="NOM">ê</w>
+          <pc xml:id="ABG_400003_11" join="left">,</pc>
+          <w xml:id="ABG_400003_12" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_400003_13" lemmaRef="lexicon.xml#lemma_2598" pos="VEX" corresp="variants.xml#type_8717">hân</w>
+          <w xml:id="ABG_400003_14" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
+          <lb n="h_4"/>
+          <w xml:id="ABG_400004_0" lemmaRef="lexicon.xml#lemma_1627" pos="NOM" corresp="variants.xml#type_5508">ernste</w>
+          <w xml:id="ABG_400004_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_400004_2" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
+          <w xml:id="ABG_400004_3" lemmaRef="lexicon.xml#lemma_1912" pos="ADJ" ana="lexicon.xml#lemma_1912_sense_2937" corresp="variants.xml#type_6466">ganzem</w>
+          <w xml:id="ABG_400004_4" pos="NOM">vlîze</w>
+          <w xml:id="ABG_400004_5" lemmaRef="lexicon.xml#lemma_5903" pos="VRB" corresp="variants.xml#type_20814">gesuochet</w>
+          <pc xml:id="ABG_400004_6" join="left">,</pc>
+          <w xml:id="ABG_400004_7" lemmaRef="lexicon.xml#lemma_7469" pos="IPA" ana="lexicon.xml#lemma_7469_sense_12152" corresp="variants.xml#type_26903">welhiu</w>
+          <w xml:id="ABG_400004_8" pos="DET">diu</w>
+          <w xml:id="ABG_400004_9" lemmaRef="lexicon.xml#lemma_2866" pos="ADJ" corresp="variants.xml#type_9690">hoehste</w>
+          <w xml:id="ABG_400004_10" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_400004_11" pos="DET">diu</w>
+          <w xml:id="ABG_400004_12" pos="ADJ">beste</w>
+          <lb n="h_5"/>
+          <w xml:id="ABG_400005_0" lemmaRef="lexicon.xml#lemma_6280" pos="NOM" corresp="variants.xml#type_22203">tugent</w>
+          <w xml:id="ABG_400005_1" pos="VRB">sî</w>
+          <pc xml:id="ABG_400005_2" join="left">,</pc>
+          <w xml:id="ABG_400005_3" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3256">dâ</w>
+          <w xml:id="ABG_400005_4" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14532">mite</w>
+          <w xml:id="ABG_400005_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
+          <w xml:id="ABG_400005_6" lemmaRef="lexicon.xml#lemma_4082" pos="NOM" corresp="variants.xml#type_14224">mensche</w>
+          <w xml:id="ABG_400005_7" pos="PRO">sich</w>
+          <w xml:id="ABG_400005_8" pos="PRP">ze</w>
+          <w xml:id="ABG_400005_9" lemmaRef="lexicon.xml#lemma_2465" pos="NOM" ana="lexicon.xml#lemma_2465_sense_3951" corresp="variants.xml#type_8254">gote</w>
+          <w xml:id="ABG_400005_10" lemmaRef="lexicon.xml#lemma_10046" pos="ADV" ana="lexicon.xml#lemma_10046_sense_16120" corresp="variants.xml#type_35419">allermeist</w>
+          <w xml:id="ABG_400005_11" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_400005_12" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_261">aller</w>
+          <w xml:id="ABG_400005_13" lemmaRef="lexicon.xml#lemma_4281" pos="ADV" corresp="variants.xml#type_114185">næhest</w>
+          <w xml:id="ABG_400005_14" pos="VRB">gevüegen</w>
+          <pb n="401"/>
+        </head>
+        <p>
+          <lb n="1"/>
+          <w xml:id="ABG_401010_0" pos="VEM">müge</w>
+          <w xml:id="ABG_401010_1" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_401010_2" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14531">mit</w>
+          <w xml:id="ABG_401010_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
+          <w xml:id="ABG_401010_4" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
+          <w xml:id="ABG_401010_5" lemmaRef="lexicon.xml#lemma_4082" pos="NOM" corresp="variants.xml#type_14224">mensche</w>
+          <w xml:id="ABG_401010_6" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+          <w xml:id="ABG_401010_7" pos="NOM">gnâden</w>
+          <w xml:id="ABG_401010_8" pos="VRB">werden</w>
+          <w xml:id="ABG_401010_9" pos="VEM">müge</w>
+          <pc xml:id="ABG_401010_10" join="left">,</pc>
+          <w xml:id="ABG_401010_11" lemmaRef="lexicon.xml#lemma_1097" pos="PRO" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
+          <w xml:id="ABG_401010_12" lemmaRef="lexicon.xml#lemma_2465" pos="NOM" ana="lexicon.xml#lemma_2465_sense_3951" corresp="variants.xml#type_8253">got</w>
+          <w xml:id="ABG_401010_13" lemmaRef="lexicon.xml#lemma_5432" pos="VRB" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
+          <lb n="2"/>
+          <w xml:id="ABG_401020_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+          <w xml:id="ABG_401020_1" lemmaRef="lexicon.xml#lemma_4318" pos="NOM" corresp="variants.xml#type_15024">natûre</w>
+          <pc xml:id="ABG_401020_2" join="left">,</pc>
+          <w xml:id="ABG_401020_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_401020_4" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3256">dâ</w>
+          <w xml:id="ABG_401020_5" lemmaRef="lexicon.xml#lemma_4172" pos="PRP" ana="lexicon.xml#lemma_4172_sense_6544" corresp="variants.xml#type_14532">mite</w>
+          <w xml:id="ABG_401020_6" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
+          <w xml:id="ABG_401020_7" lemmaRef="lexicon.xml#lemma_4082" pos="NOM" corresp="variants.xml#type_14224">mensche</w>
+          <w xml:id="ABG_401020_8" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_261">aller</w>
+          <w xml:id="ABG_401020_9" lemmaRef="lexicon.xml#lemma_2066" pos="VRB" corresp="variants.xml#type_93715">glîchest</w>
+          <w xml:id="ABG_401020_10" lemmaRef="lexicon.xml#lemma_5710" pos="VRB" corresp="variants.xml#type_57603">stande</w>
+          <w xml:id="ABG_401020_11" pos="DET">dem</w>
+          <w xml:id="ABG_401020_12" lemmaRef="lexicon.xml#lemma_704" pos="NOM" corresp="variants.xml#type_2162">bilde</w>
+          <pc xml:id="ABG_401020_13" join="left">,</pc>
+          <w xml:id="ABG_401020_14" pos="SCNJ">als</w>
+          <w xml:id="ABG_401020_15" pos="PRO">er</w>
+          <lb n="3"/>
+          <w xml:id="ABG_401030_0" pos="PRP">in</w>
+          <w xml:id="ABG_401030_1" lemmaRef="lexicon.xml#lemma_2465" pos="NOM" ana="lexicon.xml#lemma_2465_sense_3951" corresp="variants.xml#type_8254">gote</w>
+          <w xml:id="ABG_401030_2" pos="VRB">was</w>
+          <pc xml:id="ABG_401030_3" join="left">,</pc>
+          <w xml:id="ABG_401030_4" pos="PRP">in</w>
+          <w xml:id="ABG_401030_5" pos="PRO">dem</w>
+          <w xml:id="ABG_401030_6" lemmaRef="lexicon.xml#lemma_7948" pos="PRP" corresp="variants.xml#type_28873">zwischen</w>
+          <w xml:id="ABG_401030_7" pos="PRO">im</w>
+          <w xml:id="ABG_401030_8" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_401030_9" lemmaRef="lexicon.xml#lemma_2465" pos="NOM" ana="lexicon.xml#lemma_2465_sense_3951" corresp="variants.xml#type_8254">gote</w>
+          <w xml:id="ABG_401030_10" pos="DET">kein</w>
+          <w xml:id="ABG_401030_11" lemmaRef="lexicon.xml#lemma_6482" pos="NOM" corresp="variants.xml#type_22862">underscheit</w>
+          <w xml:id="ABG_401030_12" pos="VRB">was</w>
+          <pc xml:id="ABG_401030_13" join="left">,</pc>
+          <w xml:id="ABG_401030_14" pos="SCNJ">ê</w>
+          <w xml:id="ABG_401030_15" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
+          <w xml:id="ABG_401030_16" lemmaRef="lexicon.xml#lemma_2465" pos="NOM" ana="lexicon.xml#lemma_2465_sense_3951" corresp="variants.xml#type_8253">got</w>
+          <lb n="4"/>
+          <w xml:id="ABG_401040_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
+          <w xml:id="ABG_401040_1" lemmaRef="lexicon.xml#lemma_1033" pos="NOM" ana="lexicon.xml#lemma_1033_sense_1664" corresp="variants.xml#type_107804">crêatûre</w>
+          <w xml:id="ABG_401040_2" lemmaRef="lexicon.xml#lemma_5153" pos="VRB" corresp="variants.xml#type_17841">geschuof</w>
+          <pc xml:id="ABG_401040_3" join="left">.</pc>
+          <hi rend="upper_case_first_letter">
+            <w xml:id="ABG_401040_4" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          </hi>
+          <w xml:id="ABG_401040_5" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19597">sô</w>
+          <w xml:id="ABG_401040_6" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
+          <w xml:id="ABG_401040_7" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
+          <w xml:id="ABG_401040_8" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
+          <w xml:id="ABG_401040_9" lemmaRef="lexicon.xml#lemma_5315" pos="NOM" corresp="variants.xml#type_59642">geschrift</w>
+          <w xml:id="ABG_401040_10" lemmaRef="lexicon.xml#lemma_1261" pos="VRB" corresp="variants.xml#type_114186">durchgründe</w>
+          <pc xml:id="ABG_401040_11" join="left">,</pc>
+          <w xml:id="ABG_401040_12" pos="ADV">als</w>
+          <w xml:id="ABG_401040_13" lemmaRef="lexicon.xml#lemma_6913" pos="ADV" corresp="variants.xml#type_24376">verre</w>
+          <lb n="5"/>
+          <w xml:id="ABG_401050_0" lemmaRef="lexicon.xml#lemma_3001" pos="POS" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10218">mîn</w>
+          <w xml:id="ABG_401050_1" lemmaRef="lexicon.xml#lemma_6907" pos="NOM" corresp="variants.xml#type_62165">vernunft</w>
+          <w xml:id="ABG_401050_2" lemmaRef="lexicon.xml#lemma_1716" pos="VRB" corresp="variants.xml#type_5858">erziugen</w>
+          <w xml:id="ABG_401050_3" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_401050_4" lemmaRef="lexicon.xml#lemma_483" pos="VRB" corresp="variants.xml#type_1399">bekennen</w>
+          <w xml:id="ABG_401050_5" pos="VEM">mac</w>
+          <pc xml:id="ABG_401050_6" join="left">,</pc>
+          <w xml:id="ABG_401050_7" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19597">sô</w>
+          <w xml:id="ABG_401050_8" lemmaRef="lexicon.xml#lemma_8281" pos="VRB" corresp="variants.xml#type_29592">envinde</w>
+          <w xml:id="ABG_401050_9" lemmaRef="lexicon.xml#lemma_3001" pos="PRO" ana="lexicon.xml#lemma_3001_sense_4805" corresp="variants.xml#type_10212">ich</w>
+          <w xml:id="ABG_401050_10" lemmaRef="lexicon.xml#lemma_4377" pos="NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
+          <w xml:id="ABG_401050_11" pos="PRO">anders</w>
+          <pc xml:id="ABG_401050_12" join="left">,</pc>
+          <w xml:id="ABG_401050_13" pos="CNJ">wan</w>
+          <lb n="6"/>
+          <w xml:id="ABG_401060_0" lemmaRef="lexicon.xml#lemma_1097" pos="SCNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
+          <w xml:id="ABG_401060_1" lemmaRef="lexicon.xml#lemma_3870" pos="ADJ" corresp="variants.xml#type_114187">lûteriu</w>
+          <w xml:id="ABG_401060_2" lemmaRef="lexicon.xml#lemma_37696" pos="NOM" ana="lexicon.xml#lemma_37696_sense_58819" corresp="variants.xml#type_235248">abegescheidenheit</w>
+          <w xml:id="ABG_401060_3" pos="PRP">ob</w>
+          <w xml:id="ABG_401060_4" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_260">allen</w>
+          <w xml:id="ABG_401060_5" pos="NOM">dingen</w>
+          <w xml:id="ABG_401060_6" pos="VRB">sî</w>
+          <pc xml:id="ABG_401060_7" join="left">,</pc>
+          <w xml:id="ABG_401060_8" pos="SCNJ">wan</w>
+          <w xml:id="ABG_401060_9" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_258">alle</w>
+          <w xml:id="ABG_401060_10" lemmaRef="lexicon.xml#lemma_6280" pos="NOM" corresp="variants.xml#type_22201">tugende</w>
+          <w xml:id="ABG_401060_11" lemmaRef="lexicon.xml#lemma_2598" pos="VRB" corresp="variants.xml#type_8718">hânt</w>
+          <w xml:id="ABG_401060_12" lemmaRef="lexicon.xml#lemma_1744" pos="PRO" ana="lexicon.xml#lemma_1744_sense_2734" corresp="variants.xml#type_5982">etwaz</w>
+          <lb n="7"/>
+          <w xml:id="ABG_401070_0" lemmaRef="lexicon.xml#lemma_24458" pos="NOM" ana="lexicon.xml#lemma_24458_sense_39399" corresp="variants.xml#type_114190">ûfsehennes</w>
+          <w xml:id="ABG_401070_1" lemmaRef="lexicon.xml#lemma_6330" pos="PRP" ana="lexicon.xml#lemma_6330_sense_9973" corresp="variants.xml#type_22474">ûf</w>
+          <w xml:id="ABG_401070_2" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
+          <w xml:id="ABG_401070_3" lemmaRef="lexicon.xml#lemma_1033" pos="NOM" ana="lexicon.xml#lemma_1033_sense_1664" corresp="variants.xml#type_107804">crêatûre</w>
+          <pc xml:id="ABG_401070_4" join="left">,</pc>
+          <w xml:id="ABG_401070_5" lemmaRef="lexicon.xml#lemma_5601" pos="ADV" ana="lexicon.xml#lemma_5601_sense_8764" corresp="variants.xml#type_19597">sô</w>
+          <w xml:id="ABG_401070_6" lemmaRef="lexicon.xml#lemma_5710" pos="VRB" corresp="variants.xml#type_20048">stât</w>
+          <w xml:id="ABG_401070_7" lemmaRef="lexicon.xml#lemma_37696" pos="NOM" ana="lexicon.xml#lemma_37696_sense_58819" corresp="variants.xml#type_235248">abegescheidenheit</w>
+          <w xml:id="ABG_401070_8" lemmaRef="lexicon.xml#lemma_3668" pos="ADJ" corresp="variants.xml#type_12753">ledic</w>
+          <w xml:id="ABG_401070_9" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_261">aller</w>
+          <w xml:id="ABG_401070_10" lemmaRef="lexicon.xml#lemma_1033" pos="NOM" ana="lexicon.xml#lemma_1033_sense_1664" corresp="variants.xml#type_88321">crêatûren</w>
+          <pc xml:id="ABG_401070_11" join="left">.</pc>
+          <lb n="8"/>
+          <hi rend="initial upper_case_first_letter">
+              <w xml:id="ABG_401080_0" lemmaRef="lexicon.xml#lemma_1055" pos="ADV" ana="lexicon.xml#lemma_1055_sense_1689" corresp="variants.xml#type_3258">dar</w>
+            </hi>
+          <w xml:id="ABG_401080_1" lemmaRef="lexicon.xml#lemma_6422" pos="PRP" corresp="variants.xml#type_22720">umbe</w>
+          <w xml:id="ABG_401080_2" pos="VRB">sprach</w>
+          <w xml:id="ABG_401080_3" lemmaRef="lexicon.xml#lemma_7643" pos="POS" ana="lexicon.xml#lemma_7643_sense_12530" corresp="variants.xml#type_27634">unser</w>
+          <w xml:id="ABG_401080_4" pos="NOM">herre</w>
+          <w xml:id="ABG_401080_5" pos="PRP">ze</w>
+          <hi rend="upper_case_first_letter">
+            <w xml:id="ABG_401080_6" lemmaRef="lexicon.xml#lemma_21167" pos="NAM" ana="lexicon.xml#lemma_21167_sense_34748" corresp="variants.xml#type_94184">marthâ</w>
+          </hi>
+          <pc xml:id="ABG_401080_7" join="left">:</pc>
+          <pc xml:id="ABG_401080_8" join="right">&lt;</pc>
+          <w xml:id="ABG_401080_9" lemmaRef="lexicon.xml#lemma_24460" pos="NUM" ana="lexicon.xml#lemma_24460_sense_39405" corresp="variants.xml#type_114193">unum</w>
+          <w xml:id="ABG_401080_10" pos="VRB">est</w>
+          <w xml:id="ABG_401080_11" lemmaRef="lexicon.xml#lemma_24461" pos="ADJ" ana="lexicon.xml#lemma_24461_sense_39406" corresp="variants.xml#type_114195">necessarium</w>
+          <pc xml:id="ABG_401080_12" join="left">&gt;</pc>
+          <pc xml:id="ABG_401080_13" join="left">,</pc>
+          <w xml:id="ABG_401080_14" lemmaRef="lexicon.xml#lemma_1097" pos="PRO" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
+          <w xml:id="ABG_401080_15" lemmaRef="lexicon.xml#lemma_5432" pos="VRB" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
+          <w xml:id="ABG_401080_16" pos="ADV">als</w>
+          <lb n="9"/>
+          <w xml:id="ABG_401090_0" pos="ADV">vil</w>
+          <w xml:id="ABG_401090_1" lemmaRef="lexicon.xml#lemma_5693" pos="VRB" ana="lexicon.xml#lemma_5693_sense_8912" corresp="variants.xml#type_19950">gesprochen</w>
+          <pc xml:id="ABG_401090_2" join="left">:</pc>
+          <hi rend="upper_case_first_letter">
+            <w xml:id="ABG_401090_3" lemmaRef="lexicon.xml#lemma_21167" pos="NAM" ana="lexicon.xml#lemma_21167_sense_34748" corresp="variants.xml#type_94184">marthâ</w>
+          </hi>
+          <pc xml:id="ABG_401090_4" join="left">,</pc>
+          <w xml:id="ABG_401090_5" pos="PRO">wer</w>
+          <w xml:id="ABG_401090_6" lemmaRef="lexicon.xml#lemma_24462" pos="ADJ" corresp="variants.xml#type_114198">unbetrüebet</w>
+          <w xml:id="ABG_401090_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+          <w xml:id="ABG_401090_8" pos="ADJ">lûter</w>
+          <w xml:id="ABG_401090_9" pos="VEM">welle</w>
+          <w xml:id="ABG_401090_10" pos="VRB">sîn</w>
+          <pc xml:id="ABG_401090_11" join="left">,</pc>
+          <w xml:id="ABG_401090_12" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
+          <w xml:id="ABG_401090_13" lemmaRef="lexicon.xml#lemma_4238" pos="VEM" corresp="variants.xml#type_14740">muoz</w>
+          <w xml:id="ABG_401090_14" pos="VRB">haben</w>
+          <w xml:id="ABG_401090_15" lemmaRef="lexicon.xml#lemma_1331" pos="NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4325">einez</w>
+          <pc xml:id="ABG_401090_16" join="left">,</pc>
+          <lb n="10"/>
+          <w xml:id="ABG_401100_0" lemmaRef="lexicon.xml#lemma_1097" pos="PRO" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
+          <w xml:id="ABG_401100_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
+          <w xml:id="ABG_401100_2" lemmaRef="lexicon.xml#lemma_37696" pos="NOM" ana="lexicon.xml#lemma_37696_sense_58819" corresp="variants.xml#type_235248">abegescheidenheit</w>
+          <pc xml:id="ABG_401100_3" join="left">.</pc>
+          <pb n="402"/>
+          <lb n="1"/>
+          <hi rend="initial upper_case_first_letter">
+              <w xml:id="ABG_402010_0" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
+            </hi>
+          <w xml:id="ABG_402010_1" lemmaRef="lexicon.xml#lemma_12182" pos="NOM" ana="lexicon.xml#lemma_12182_sense_19271" corresp="variants.xml#type_114199">lêrære</w>
+          <w xml:id="ABG_402010_2" lemmaRef="lexicon.xml#lemma_3830" pos="VRB" corresp="variants.xml#type_13380">lobent</w>
+          <w xml:id="ABG_402010_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_3568">die</w>
+          <w xml:id="ABG_402010_4" lemmaRef="lexicon.xml#lemma_4130" pos="NOM" corresp="variants.xml#type_14385">minne</w>
+          <w xml:id="ABG_402010_5" lemmaRef="lexicon.xml#lemma_2536" pos="ADV" corresp="variants.xml#type_39556">groezlîche</w>
+          <pc xml:id="ABG_402010_6" join="left">,</pc>
+          <w xml:id="ABG_402010_7" pos="SCNJ">als</w>
+          <w xml:id="ABG_402010_8" pos="ADJ">sant</w>
+          <hi rend="upper_case_first_letter">
+            <w xml:id="ABG_402010_9" lemmaRef="lexicon.xml#lemma_4584" pos="NAM" ana="lexicon.xml#lemma_4584_sense_7139" corresp="variants.xml#type_15814">paulus</w>
+          </hi>
+          <w xml:id="ABG_402010_10" lemmaRef="lexicon.xml#lemma_6301" pos="VRB" ana="lexicon.xml#lemma_6301_sense_9929" corresp="variants.xml#type_22331">tuot</w>
+          <pc xml:id="ABG_402010_11" join="left">,</pc>
+          <w xml:id="ABG_402010_12" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3507">der</w>
+          <w xml:id="ABG_402010_13" lemmaRef="lexicon.xml#lemma_5693" pos="VRB" ana="lexicon.xml#lemma_5693_sense_8912" corresp="variants.xml#type_19978">sprichet</w>
+          <pc xml:id="ABG_402010_14" join="left">:</pc>
+        </p>
+      </div>
+    </body>
+  </text>
+</TEI>
