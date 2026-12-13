@@ -46,7 +46,8 @@ module Nabu
     #   same links), then div.footnote with two note series per book. Stored
     #   verbatim as book/index.html; it is the census and the crawl order.
     # - the CHAPTER PAGE — TAKEN; the BOOK is the document. A table of rows,
-    #   each an Armenian cell (td bgcolor #FFFFCC: "<b>1:1</b>" and the
+    #   each an Armenian cell (td bgcolor #FFFFCC, #EEEEFF in the
+    #   deuterocanonical books: "<b>1:1</b>" and the
     #   verse, every word an <a title="lemma: tag. Eng: gloss" wordid=…
     #   href=w<n>.htm>) beside a KJV cell (#DDFFDD). A split chapter has a
     #   page label with a suffix (Esther 13 and 13_1, Sirach 33 and 33_1 —
@@ -227,6 +228,12 @@ module Nabu
       # div.arm-blue (the nine deuterocanonical books), div.kjv (the second
       # listing of 3Kings and Neh, folded into the first).
       BOOK_BLOCKS = "div.arm, div.arm-blue, div.kjv"
+      # The Armenian cell of a chapter page: yellow in the Old and New
+      # Testament, blue in the nine deuterocanonical books (the index's
+      # arm-blue blocks). A page-shape test on the yellow alone ledgered
+      # all 145 deuterocanonical chapters as "no text".
+      ARMENIAN_COLOURS = %w[#FFFFCC #EEEEFF].freeze
+      ARMENIAN_CELLS = ARMENIAN_COLOURS.map { |colour| "//td[@bgcolor='#{colour}']" }.join(" | ").freeze
 
       # Upstream's book code → OSIS book id, in the index's order (OT,
       # deuterocanon, NT). The Kingdoms numbering of the Greek and Armenian
@@ -335,7 +342,7 @@ module Nabu
       # A chapter page → [Row], in page order; [] when it holds no verse row.
       def self.rows(html)
         doc = Nokogiri::HTML(html)
-        doc.xpath("//td[@bgcolor='#FFFFCC']").filter_map do |cell|
+        doc.xpath(ARMENIAN_CELLS).filter_map do |cell|
           label = clean(cell.at_xpath("./b")&.text) or next
           kjv = cell.next_element if cell.next_element&.[]("bgcolor") == "#DDFFDD"
           text, tokens, markers = read_cell(cell)
@@ -673,7 +680,7 @@ module Nabu
         if name.match?(NOTES_LINK)
           body.include?("Footnotes") && body.include?("<a name=")
         else
-          body.include?("bgcolor='#FFFFCC'")
+          ARMENIAN_COLOURS.any? { |colour| body.include?("bgcolor='#{colour}'") }
         end
       end
 

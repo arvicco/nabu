@@ -122,13 +122,12 @@ class Arak29BibleTest < Minitest::Test
 
   def test_discover_yields_the_complete_books_and_skips_the_rejected_grains_by_rule
     refs = adapter.discover(conformance_workdir).to_a
-    assert_equal %w[gen exod esth ps john phlm].map { |osis| "#{URN}#{osis}" }, refs.map(&:id)
+    assert_equal %w[gen exod esth ps tob john phlm].map { |osis| "#{URN}#{osis}" }, refs.map(&:id)
     skips = adapter.discovery_skips(conformance_workdir)
-    assert_equal 5, skips.skipped_by_rule
+    assert_equal 4, skips.skipped_by_rule
     assert_equal 0, skips.unrecognized
     notes = skips.notes.join("\n")
     assert_match(/3Kings: awaiting the crawl — 0 of 2 pages held/, notes)
-    assert_match(/Tob: awaiting the crawl — 0 of 2 pages held/, notes)
     assert_match(%r{book/fn_Gen_1\.htm: a one-note popup}, notes)
     assert_match(%r{book/tFootnotes_Gen\.\.htm: the unanchored variant-reading series}, notes)
     assert_match(%r{book/w19641\.htm: a word concordance page}, notes)
@@ -227,6 +226,16 @@ class Arak29BibleTest < Minitest::Test
     assert_equal "[10:1]", second.annotations["kjv_ref"], "the site maps the restart onto KJV Psalm 10"
     assert_equal(18, ps.count { |p| p.annotations["repeated_label"] })
     assert_equal ps.map(&:urn).uniq.size, ps.size
+  end
+
+  # The deuterocanonical chapter pages print the Armenian cell on blue,
+  # not yellow: the page-shape test and the cell reader take both.
+  def test_a_deuterocanonical_chapter_reads_from_its_blue_cells
+    tob = document("tob")
+    assert_equal 21, tob.size
+    assert_equal "1.1", tob.first.urn.split(":").last
+    assert tob.first.text.start_with?("Գիրք բանից Տովբիթայ որդւոյ Տովբեղ՛եայ")
+    assert adapter.send(:page_shaped?, "tTob_1.htm", File.read(File.join(FIXTURES, "book", "tTob_1.htm")))
   end
 
   def test_a_label_printed_twice_mid_chapter_keeps_its_neighbours_citations
@@ -358,10 +367,10 @@ class Arak29BibleTest < Minitest::Test
                                         license_class: "nc")
     first = Nabu::Store::Loader.new(db: catalog, source: source)
                                .load_from(adapter, workdir: conformance_workdir, full: true)
-    assert_equal 6, first.added
+    assert_equal 7, first.added
     assert_equal 0, first.errored
     counts = [catalog[:documents].count, catalog[:passages].count]
-    assert_equal [6, 31 + 43 + 19 + 39 + 6 + 51 + 25], counts
+    assert_equal [7, 31 + 43 + 19 + 39 + 6 + 51 + 25 + 21], counts
     revisions = catalog[:documents].select_hash(:urn, :revision)
     Nabu::Store::Loader.new(db: catalog, source: source).load_from(adapter, workdir: conformance_workdir, full: true)
     assert_equal counts, [catalog[:documents].count, catalog[:passages].count]
