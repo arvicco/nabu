@@ -1398,7 +1398,7 @@ namespace :builders do
   # Verbose (Ops::StageGuide — the intro + one green line per stage):
   # `rake builders:refresh[verbose]` or `rake --verbose builders:refresh`.
   desc "Re-project timeline + places + facets + kind axis + lect facets + " \
-       "dictionary stats + derge titles + lemma rollups over the live catalog ([verbose] explains each stage)"
+       "dictionary stats + derge titles + works + lemma rollups over the live catalog ([verbose] explains each stage)"
   task :refresh, [:verbose] do |_task, args|
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
@@ -1423,6 +1423,7 @@ namespace :builders do
          "lemma rollup #{summary.lemma_rollups.lemma_rows} rows · " \
          "language mix #{summary.lemma_rollups.mix_rows} docs"
     Nabu::Store::SameSentenceLinks.report_lines(catalog).each { |line| puts "  same-sentence #{line}" }
+    puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
   ensure
     catalog&.disconnect
   end
@@ -1457,6 +1458,22 @@ namespace :builders do
     end
     lines = Nabu::Store::SameSentenceLinks.report_lines(catalog)
     puts lines.empty? ? "no same-sentence links" : lines
+  ensure
+    catalog&.disconnect
+  end
+
+  # The work registry alone (Store::WorkRegistry): re-files every live
+  # document under the work its identifiers name, without the whole
+  # builder pass. Applies pending migrations first (058 creates the two
+  # tables). Prints one timing line.
+  desc "Re-derive the work registry (works + work_documents) from the live catalog and config/works.yml"
+  task :works do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    puts Nabu::Store::WorkRegistry.report_line(Nabu::Store::WorkRegistry.rebuild!(catalog: catalog))
   ensure
     catalog&.disconnect
   end

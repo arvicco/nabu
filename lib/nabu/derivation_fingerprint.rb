@@ -120,13 +120,16 @@ module Nabu
     # The same-sentence link joins on the lemma-rollup footing: a
     # whole-table projection rebuilt at the head of every wholesale
     # lemma-rollup run, never per-source rows — with the text-identity
-    # rules that decide which of its copies are one sentence.
+    # rules that decide which of its copies are one sentence. The work
+    # registry joins them too: a whole-table projection of the documents'
+    # own identifiers plus config/works.yml (and the LASLA code table in
+    # config/same_sentence.yml), rebuilt in every builder pass.
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
       store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb
       kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
-      store/sentence_identity.rb
+      store/sentence_identity.rb store/work_registry.rb
     ].freeze
 
     # P112-4: the fulltext-index core — files that shape ONLY
@@ -286,7 +289,8 @@ module Nabu
       "PeriodBands" => %w[config/period_bands.yml],
       "RegnalYears" => %w[config/regnal_years.yml],
       "SameSentenceLinks" => %w[config/same_sentence.yml],
-      "WorkEras" => %w[config/work_eras.yml config/period_bands.yml]
+      "WorkEras" => %w[config/work_eras.yml config/period_bands.yml],
+      "WorkRegistry" => %w[config/works.yml config/same_sentence.yml]
     }.freeze
 
     # Namespace wrappers every adapter file opens — as "definitions" they

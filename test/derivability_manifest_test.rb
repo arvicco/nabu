@@ -34,7 +34,7 @@ class DerivabilityManifestTest < Minitest::Test
         place_crosswalk place_index
         place_index_names provenance same_sentence_links sign_concordances source_aggregates source_records
         source_stats
-        source_stats_languages sources urn_notes
+        source_stats_languages sources urn_notes work_documents works
       ]
     },
     links: {

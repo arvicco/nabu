@@ -16,7 +16,7 @@ module Nabu
                             :lect_rows,
                             :dictionary_stats, :derge_titles,
                             :aes_titles,
-                            :lemma_rollups)
+                            :lemma_rollups, :works)
 
       module_function
 
@@ -78,6 +78,8 @@ module Nabu
         # The AES <- AED title join (same post-load mold, aed headers).
         progress&.stage("aes titles")
         aes_titles = AesAedTitles.new(catalog: catalog, canonical_dir: canonical_dir).run
+        progress&.stage("works")
+        works = Store::WorkRegistry.rebuild!(catalog: catalog)
         # P121-2: the lemma attestation rollups LAST — they read the
         # timeline just re-projected (and the live fulltext index), so the
         # `lemma` / `language --curve/--mixing` desks follow every refresh.
@@ -88,7 +90,7 @@ module Nabu
                     lect_rows: lect_rows,
                     dictionary_stats: dictionary_stats, derge_titles: derge_titles,
                     aes_titles: aes_titles,
-                    lemma_rollups: lemma_rollups)
+                    lemma_rollups: lemma_rollups, works: works)
       end
     end
   end

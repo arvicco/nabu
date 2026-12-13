@@ -156,8 +156,9 @@ module Nabu
       command :builders_refresh,
               "builders:refresh re-runs the corpus-wide projections over the live catalog without re-parsing " \
               "any source: timeline, places, facets, the kind axis, lect resolution, the dictionary census, " \
-              "crosswalked titles and the lemma rollups are dropped and re-projected from the current catalog " \
-              "and config — how a mapping or rule edit reaches every query surface between rebuilds."
+              "crosswalked titles, the work registry and the lemma rollups are dropped and re-projected from " \
+              "the current catalog and config — how a mapping or rule edit reaches every query surface " \
+              "between rebuilds."
       command :lect_materialize,
               "lect materialize recomputes every document's resolved language stage from the current journal " \
               "rulings, per-source overrides and the nabu-lects codemap, so --lect filters, the language cards " \
@@ -292,6 +293,10 @@ module Nabu
       stage :aes_titles, "aes titles",
             "Gives the AES corpus's title-less texts their names from the AED text headers, matched by TLA " \
             "text id."
+      stage :works, "works",
+            "Files every live document under the work its own identifiers name (CTS works, TLG and Tohoku " \
+            "numbers, Trismegistos and CDLI numbers, config/works.yml) with its role — the registry behind " \
+            "`align \"Iliad 1.1\"`, `search --by-work` and the show work line."
       stage :source_stats, "source stats",
             "Re-counts per-source holdings into the precompiled table `nabu status`, `nabu list` and the " \
             "language cards read."
