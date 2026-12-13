@@ -256,10 +256,11 @@ module Nabu
       config = Nabu::Config.load
       alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
       index = Nabu::Ops::RunRoster.index_reader(fulltext_path: config.fulltext_path, catalog_path: config.catalog_path)
+      documents = Nabu::Ops::RunRoster.documents_reader(catalog_path: config.catalog_path)
       roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
                                         canonical_dir: config.canonical_dir, local_dir: config.local_dir, alive: alive,
                                         ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path),
-                                        index_state: index)
+                                        index_state: index, documents: documents)
       return roster_all(roster) if slug.nil?
 
       row = roster.row(slug) or

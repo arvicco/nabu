@@ -1793,9 +1793,11 @@ namespace :trickle do
 
     config = Nabu::Config.load
     index = Nabu::Ops::RunRoster.index_reader(fulltext_path: config.fulltext_path, catalog_path: config.catalog_path)
+    documents = Nabu::Ops::RunRoster.documents_reader(catalog_path: config.catalog_path)
     roster = Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
                                       canonical_dir: config.canonical_dir, local_dir: config.local_dir,
-                                      ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path), index_state: index)
+                                      ledger: Nabu::Ops::LoadBacklog.ledger(config.history_path), index_state: index,
+                                      documents: documents)
     print Nabu::Ops::RunRoster.table(roster.rows, width: Nabu::Ops::RunRoster::Table.width)
   end
 end

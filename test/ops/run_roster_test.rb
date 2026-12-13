@@ -482,6 +482,38 @@ class RunRosterTest < Minitest::Test
     assert_match(/held 20, remaining 0 · unloaded ≤20/, R.render(roster.rows))
   end
 
+  # The ndl-kotenseki row read "unloaded ≤73,090" with every title loaded:
+  # no held count from before its last load. The catalog's document count
+  # for the source (the documents reader: one aggregate row, no scan)
+  # bounds it, so a fully loaded source reads all loaded and owes no load.
+  def test_without_a_mark_the_catalogs_document_count_bounds_the_backlog
+    last_slice("complete", "complete", at: "2026-12-03T10:00:00Z", classification: "cone_exhausted",
+                                       held: [20, 20], remaining: [0, 0])
+    reg = registry(["complete", CompleteAdapter])
+    roster = R.new(registry: reg, canonical_dir: @canonical, local_dir: @local, alive: @alive,
+                   ledger: ledger_reader("complete", Time.utc(2026, 12, 2)),
+                   documents: ->(slug) { { "complete" => 20 }[slug] })
+    complete = roster.row("complete")
+    assert_equal [0, false], complete.unloaded.to_h.values_at(:unloaded, :exact)
+    assert_nil complete.load_command
+    assert_match(/held 20, remaining 0 · all loaded/, R.render(roster.rows))
+  end
+
+  def test_the_documents_reader_reads_the_sources_aggregate_row
+    path = File.join(@root, "catalog.sqlite3")
+    catalog = Sequel.sqlite(path)
+    Nabu::Store.migrate!(catalog)
+    id = catalog[:sources].insert(slug: "complete", name: "Complete", adapter_class: "TestAdapter",
+                                  license_class: "open", enabled: true)
+    catalog[:source_aggregates].insert(source_id: id, documents_count: 20, passages_count: 40, updated_at: Time.now)
+    catalog.disconnect
+
+    reader = R.documents_reader(catalog_path: path)
+    assert_equal 20, reader.call("complete")
+    assert_nil reader.call("absent")
+    assert_nil R.documents_reader(catalog_path: File.join(@root, "none.sqlite3")).call("complete")
+  end
+
   def test_without_a_run_ledger_reader_the_backlog_is_unmeasured
     trickle("stopped", log: STOPPED_LOG)
     last_slice("stopped", "stopped", at: "2026-12-01T10:00:00Z", held: [10, 12])
