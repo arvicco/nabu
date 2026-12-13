@@ -2310,6 +2310,19 @@ sources:
       "stoa0149b.stoa008": "Hilary's Spuria: the dubious pieces of CSEL 65 in one file — letter, hymns
         and fragments, no one genre"
       "stoa0171.stoa010": "Lactantius' Fragmenta: scattered remains of lost works, no one genre"
+  ennius:  # census 2026-12-13: the 6 conllu files of QuintusEnniusOperaOmnia, whole dry parse
+    # No genre field upstream; each file is one subcorpus named by its header
+    # docId (metadata doc_id), so the fold is one line per subcorpus.
+    metadata: [doc_id]
+    map:
+      "annales": literary/narrative/epic           # the Annales — Rome's history in hexameter epic
+      "tragoediarumFragmenta": literary/drama      # the tragedies, cothurnatae and praetextae
+      "comoediarumFragmenta": literary/drama       # the comedies (Caupuncula, Pancratiastes)
+      "fabulisIncerti": literary/drama             # fragments of plays whose title is lost
+      "satura": literary/poetry                    # the Saturae — miscellany verse in mixed metres
+      "varia": literary                            # Scipio, Epigrammata, Sota, Protrepticus, Hedupagetica,
+      #                                              Epicharmus in verse and the prose Euhemerus — mixed,
+      #                                              the bare head
   adl:              # census 2026-12-07: the 161 FRI volumes with text, whole-tree dry parse
     # No genre field upstream (no keywords, no textClass): the encoding is
     # the label. "form" = the encoding holding the largest share of the

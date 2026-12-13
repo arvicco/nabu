@@ -1,0 +1,33 @@
+# docId=satura
+# docTitle=Satura
+# contributor=Federica Iurescia, Giovanni Moretti, Paolo Ruffolo, Marco Passarotti
+# corpusRef=http://lila-erc.eu/data/corpora/QuintusEnniusOperaOmnia/id/corpus
+# docAuthor=http://lila-erc.eu/data/authors/id/a174
+# description=Fragments from saturae
+
+1	Malo	malum	NOUN	_	Case=Abl|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Fr. 700, V. 01	http://lila-erc.eu/data/id/lemma/111419
+2	Hercle	Hercules	INTJ	_	_	_	_	_	CitationHierarchy=Fr. 700, V. 01	http://lila-erc.eu/data/id/lemma/105368
+3	magno	magnus	ADJ	_	Case=Abl|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Fr. 700, V. 01	http://lila-erc.eu/data/id/lemma/111319
+4	suo	suus	DET	_	Case=Abl|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Fr. 700, V. 01	http://lila-erc.eu/data/id/lemma/127165
+5	convivat	convivo	VERB	_	_	_	_	_	CitationHierarchy=Fr. 700, V. 01	http://lila-erc.eu/data/id/lemma/96482
+6	sine	sine	ADP	_	_	_	_	_	CitationHierarchy=Fr. 700, V. 01	http://lila-erc.eu/data/id/lemma/124883
+7	modo	modus	NOUN	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Fr. 700, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/112553
+8	!	!	PUNCT	_	_	_	_	_	CitationHierarchy=Fr. 700, V. 01	_
+
+1	Dum	dum	ADV	_	_	_	_	_	CitationHierarchy=Fr. 701, V. 01	http://lila-erc.eu/data/id/lemma/100236
+2	quidquid	quisquis	PRON	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Fr. 701, V. 01	http://lila-erc.eu/data/id/lemma/121322
+3	des	do	VERB	_	_	_	_	_	CitationHierarchy=Fr. 701, V. 01	http://lila-erc.eu/data/id/lemma/99970
+4	celere	celer	ADJ	_	_	_	_	_	CitationHierarchy=Fr. 701, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/93322
+5	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Fr. 701, V. 01	_
+
+1	contemplor	contemplor	VERB	_	_	_	_	_	CitationHierarchy=Fr. 702, V. 01	http://lila-erc.eu/data/id/lemma/96238
+2	inde	inde	ADV	_	_	_	_	_	CitationHierarchy=Fr. 702, V. 02	http://lila-erc.eu/data/id/lemma/107259
+3	loci	locus	NOUN	_	Case=Gen|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Fr. 702, V. 02	http://lila-erc.eu/data/id/lemma/110019
+4	liquidas	liquidus	ADJ	_	Case=Acc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Fr. 702, V. 02	http://lila-erc.eu/data/id/lemma/110628
+5-6	pilatasque	_	_	_	_	_	_	_	CitationHierarchy=Fr. 702, V. 02	_
+5	pilatas	pilatus	ADJ	_	Case=Acc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Fr. 702, V. 02|SpaceAfter=No	http://lila-erc.eu/data/id/hypolemma/33432
+6	que	que	CCONJ	_	_	_	_	_	CitationHierarchy=Fr. 702, V. 02	http://lila-erc.eu/data/id/lemma/131416
+7	aeteris	aether	NOUN	_	Case=Gen|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Fr. 702, V. 02	http://lila-erc.eu/data/id/lemma/87965
+8	oras	ora	NOUN	_	Case=Acc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Fr. 702, V. 02|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/115173
+9	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Fr. 702, V. 02	_
+

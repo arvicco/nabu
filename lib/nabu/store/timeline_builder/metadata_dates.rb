@@ -256,6 +256,8 @@ module Nabu
           #                                   (1757, class edition) — the rendering is undated
           "eltec-srp" => :structured, # P117-2: the firstEdition's typed years, place
           #                             = its pubPlace (publication place)
+          "ennius" => :structured, # every fragment's author, Ennius (239–169 BCE) — his life
+          #                          as the works' composition envelope (class composition)
           "emmo" => :structured, # the Folger catalogue's per-manuscript date (class
           #                        composition, one-year envelope from partial dates) with
           #                        the dateline writing place — the adapter minted both

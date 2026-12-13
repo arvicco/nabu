@@ -1,0 +1,14 @@
+sources:
+  ennius:
+    # kind is machine-postured by the kind_map rule (metadata doc_id: one fold per
+    # subcorpus — epic, drama, poetry, the mixed Varia at the bare literary head). lect is
+    # machine-postured by the lect_overrides row (lat → lat:arch, certain: one Old Latin
+    # author's complete fragments).
+    dating: {posture: dated, note: "no date in the asset; every work takes its author's
+        life, Quintus Ennius 239–169 BCE, as the composition envelope (class composition) —
+        the six subcorpora are all his, so the claim is exact about the author and coarse
+        about each work (the Annales are late, the plays span his career)"}
+    places: {posture: unplaced, note: "the files name no place: the header carries the
+        corpus, author and contributor ids only, and the citation is work / fragment / verse"}
+    script: {posture: implied, note: "Latin alphabet; the edition's angle and square brackets
+        (<facit iniuriam>, P[h]ilosop[h]ari) kept verbatim in the forms"}

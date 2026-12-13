@@ -1,0 +1,388 @@
+# docId=annales
+# docTitle=Annales
+# contributor=Federica Iurescia, Giovanni Moretti, Paolo Ruffolo, Marco Passarotti
+# corpusRef=http://lila-erc.eu/data/corpora/QuintusEnniusOperaOmnia/id/corpus
+# docAuthor=http://lila-erc.eu/data/authors/id/a174
+# description=Fragments from Annales
+
+1	Musae	Musa	PROPN	_	Case=Voc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 001, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/15076
+2	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 001, V. 01	_
+3	quae	qui	PRON	_	Case=Voc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 001, V. 01	http://lila-erc.eu/data/id/lemma/121354
+4	pedibus	pes	NOUN	_	Case=Abl|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 001, V. 01	http://lila-erc.eu/data/id/lemma/117499
+5	magnum	magnus	ADJ	_	Case=Acc|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 001, V. 01	http://lila-erc.eu/data/id/lemma/111319
+6	pulsatis	pulso	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 001, V. 01	http://lila-erc.eu/data/id/lemma/120475
+7	Olumpum	Olympus	PROPN	_	Case=Acc|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 001, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/16543
+8	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 001, V. 01	_
+
+1	somno	somnus	NOUN	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 002, V. 01	http://lila-erc.eu/data/id/lemma/125130
+2	levi	levis	ADJ	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 002, V. 01	http://lila-erc.eu/data/id/lemma/110343
+3-4	placidoque	_	_	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 002, V. 01	_
+3	placido	placidus	ADJ	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 002, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/118015
+4	que	que	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 002, V. 01	http://lila-erc.eu/data/id/lemma/131416
+5	revinctus	revincio	VERB	_	VerbForm=Part|Voice=Pass|Tense=Past|Aspect=Perf|Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 002, V. 01|TraditionalMood=Participius|TraditionalTense=Perfectum	http://lila-erc.eu/data/id/lemma/122815
+
+1	visus	video	VERB	_	VerbForm=Part|Voice=Pass|Tense=Past|Aspect=Perf|Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 003, V. 01|TraditionalMood=Participius|TraditionalTense=Perfectum	http://lila-erc.eu/data/id/lemma/130163
+2	Homerus	Homerus	PROPN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 003, V. 01	http://lila-erc.eu/data/id/lemma/9477
+3	adesse	assum	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 003, V. 01	http://lila-erc.eu/data/id/lemma/87642
+4	poeta	poeta	NOUN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 003, V. 01	http://lila-erc.eu/data/id/lemma/118267
+
+1	Ei	hei	INTJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 004, V. 01	http://lila-erc.eu/data/id/lemma/100723
+2	mihi	ego	PRON	_	Case=Dat|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 004, V. 01	http://lila-erc.eu/data/id/lemma/100712
+3	qualis	qualis	DET	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 004, V. 01	http://lila-erc.eu/data/id/lemma/121068
+4	erat	sum	AUX	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 004, V. 01	http://lila-erc.eu/data/id/lemma/126689
+
+1	O	oh	INTJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 006, V. 01	http://lila-erc.eu/data/id/lemma/114172
+2	pietas	pietas	NOUN	_	Case=Voc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 006, V. 01	http://lila-erc.eu/data/id/lemma/117794
+3	animi	animus	NOUN	_	Case=Gen|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 006, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/89094
+4	!	!	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 006, V. 01	_
+
+1	Ova	ovum	NOUN	_	Case=Acc|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 01	http://lila-erc.eu/data/id/lemma/115446
+2	parire	parere	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 01	http://lila-erc.eu/data/id/lemma/116052
+3	solet	soleo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 01	http://lila-erc.eu/data/id/lemma/125051
+4	genus	genus	NOUN	_	Case=Nom|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 01	http://lila-erc.eu/data/id/lemma/104504
+5	pennis	penna	NOUN	_	Case=Abl|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 01	http://lila-erc.eu/data/id/lemma/116494
+6	condecoratum	condecoratus	ADJ	_	Case=Nom|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 01	http://lila-erc.eu/data/id/hypolemma/8418
+7	non	non	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 02	http://lila-erc.eu/data/id/lemma/114108
+8	animam	anima	NOUN	_	Case=Acc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 02	http://lila-erc.eu/data/id/lemma/89075
+9	et	et	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 02	http://lila-erc.eu/data/id/lemma/101542
+10-11	postinde	_	_	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 02	_
+10	post	post	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 02|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/118573
+11	inde	inde	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 02	http://lila-erc.eu/data/id/lemma/107259
+12	venit	venio	VERB	_	Mood=Ind|Voice=Act|Tense=Pres|Person=3|Number=Sing	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 02|TraditionalMood=Indicativus|TraditionalTense=Praesens	http://lila-erc.eu/data/id/lemma/129790
+13	divinitus	divinus	ADJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 02	http://lila-erc.eu/data/id/lemma/99944
+14	pullis	pullus	NOUN	_	Case=Dat|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 02	http://lila-erc.eu/data/id/lemma/120452
+15	ipsa	ipse	DET	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 03	http://lila-erc.eu/data/id/lemma/108945
+16	anima	anima	NOUN	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 03|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/89075
+17	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 008, V. 03	_
+
+1-2	terraque	_	_	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 01	_
+1	terra	terra	NOUN	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/127912
+2	que	que	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 01	http://lila-erc.eu/data/id/lemma/131416
+3	corpus	corpus	NOUN	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 01	http://lila-erc.eu/data/id/lemma/96667
+4	quae	qui	PRON	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 02	http://lila-erc.eu/data/id/lemma/121354
+5	dedit	do	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 02	http://lila-erc.eu/data/id/lemma/99970
+6	ipsa	ipse	DET	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 02	http://lila-erc.eu/data/id/lemma/108945
+7	capit	capio	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 02	http://lila-erc.eu/data/id/lemma/92686
+8	neque	nec	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 02	http://lila-erc.eu/data/id/lemma/113512
+9	dispendi	dispendium	NOUN	_	Case=Gen|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 02	http://lila-erc.eu/data/id/lemma/99719
+10	facit	facio	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 02	http://lila-erc.eu/data/id/lemma/102758
+11	hilum	hilum	NOUN	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 02|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/105486
+12	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 009, V. 02	_
+
+1	Acherusia	Acherusius	ADJ	_	Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 010, V. 01	http://lila-erc.eu/data/id/lemma/765
+2	templa	templum	NOUN	_	Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 010, V. 01	http://lila-erc.eu/data/id/lemma/127783
+
+1	rotam	rota	NOUN	_	Case=Acc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 012, V. 01	http://lila-erc.eu/data/id/lemma/122185
+2	volvere	volvo	VERB	_	Mood=Ind|Voice=Act|Tense=Past|Aspect=Perf|Person=3|Number=Plur	_	_	_	CitationHierarchy=Liber 1, Fr. 012, V. 01|TraditionalMood=Indicativus|TraditionalTense=Perfectum	http://lila-erc.eu/data/id/lemma/130766
+
+1	memini	memini	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 013, V. 01	http://lila-erc.eu/data/id/lemma/111991
+2	me	ego	PRON	_	Case=Acc|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 013, V. 01	http://lila-erc.eu/data/id/lemma/100712
+3	fiere	facio	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 013, V. 01	http://lila-erc.eu/data/id/lemma/102758
+4	pavum	pavo	NOUN	_	Case=Acc|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 013, V. 01	http://lila-erc.eu/data/id/lemma/116297
+
+1	latos	latus	ADJ	_	Case=Acc|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 014, V. 01	http://lila-erc.eu/data/id/lemma/110053
+2	<per>	per	ADP	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 014, V. 01	http://lila-erc.eu/data/id/lemma/116569
+3	populos	populus	NOUN	_	Case=Acc|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 014, V. 01	http://lila-erc.eu/data/id/lemma/118463
+4	res	res	NOUN	_	Case=Nom|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 014, V. 01	http://lila-erc.eu/data/id/lemma/121868
+5	atque	atque	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 014, V. 01	http://lila-erc.eu/data/id/lemma/90490
+6	poemata	poema	NOUN	_	Case=Nom|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 014, V. 01	http://lila-erc.eu/data/id/lemma/118261
+7	nostra	noster	DET	_	Case=Nom|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 014, V. 01	http://lila-erc.eu/data/id/lemma/113882
+8	<clara>	clarus	ADJ	_	Case=Nom|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 014, V. 02	http://lila-erc.eu/data/id/lemma/94439
+9	cluebunt	clueo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 014, V. 02	http://lila-erc.eu/data/id/lemma/94551
+
+1	Musas	Musa	PROPN	_	Case=Acc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 015, V. 01	http://lila-erc.eu/data/id/lemma/15076
+2	quas	qui	PRON	_	Case=Acc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 015, V. 01	http://lila-erc.eu/data/id/lemma/121354
+3	memorant	memoro	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 015, V. 01	http://lila-erc.eu/data/id/lemma/112007
+4	nosce	nosco	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 015, V. 01	http://lila-erc.eu/data/id/lemma/113840
+5	nos	nos	PRON	_	Case=Acc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 015, V. 01	http://lila-erc.eu/data/id/hypolemma/110487
+6	esse	sum	AUX	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 015, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/126689
+7	;	;	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 015, V. 01	_
+8	<Camenas>	Camenae	PROPN	_	Case=Acc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 015, V. 01	http://lila-erc.eu/data/id/lemma/2207
+9	<Romani	Romanus	ADJ	_	Case=Nom|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 015, V. 02	http://lila-erc.eu/data/id/lemma/20302
+10	dicunt>	dico	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 015, V. 02	http://lila-erc.eu/data/id/lemma/99302
+
+1	quom	cum	SCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 016, V. 01	http://lila-erc.eu/data/id/lemma/97202
+2	veter	vetus	ADJ	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 016, V. 01	http://lila-erc.eu/data/id/lemma/130070
+3	occubuit	occumbo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 016, V. 01	http://lila-erc.eu/data/id/lemma/114614
+4	Priamus	Priamus	PROPN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 016, V. 01	http://lila-erc.eu/data/id/lemma/19341
+5	sub	sub	ADP	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 016, V. 01	http://lila-erc.eu/data/id/lemma/125956
+6	Marte	Mars	PROPN	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 016, V. 01	http://lila-erc.eu/data/id/lemma/13546
+7	Pelasgo	Pelasgia	PROPN	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 016, V. 01	http://lila-erc.eu/data/id/lemma/17892
+
+1-2	doctusque	_	_	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 01	_
+1	doctus	doctus	ADJ	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/hypolemma/13090
+2	que	que	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 01	http://lila-erc.eu/data/id/lemma/131416
+3	Ancisa	Anchises	PROPN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 01	http://lila-erc.eu/data/id/lemma/16829
+4	Venus	Venus	PROPN	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 01	http://lila-erc.eu/data/id/lemma/24845
+5	quem	qui	PRON	_	Case=Acc|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 01	http://lila-erc.eu/data/id/lemma/121354
+6	pulcerruma	pulcher	ADJ	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 01	http://lila-erc.eu/data/id/lemma/120421
+7	diu<m>	deus	NOUN	_	Case=Gen|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 01	http://lila-erc.eu/data/id/lemma/99132
+8	fari	fari	ADJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 02	http://lila-erc.eu/data/id/lemma/51455
+9	donavit	dono	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 02|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/100087
+10	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 02	_
+11	divinum	divinus	ADJ	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 02	http://lila-erc.eu/data/id/lemma/99944
+12	pectus	pectus	NOUN	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 02	http://lila-erc.eu/data/id/lemma/116348
+13	habere	habere	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 02|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/105044
+14	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 017, V. 02	_
+
+1	quom	cum	SCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 018, V. 01	http://lila-erc.eu/data/id/lemma/97202
+2	superum	superus	ADJ	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 018, V. 01	http://lila-erc.eu/data/id/lemma/126999
+3	lumen	lumen	NOUN	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 018, V. 01	http://lila-erc.eu/data/id/lemma/110960
+4	nox	nox	NOUN	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 018, V. 01	http://lila-erc.eu/data/id/lemma/113901
+5	intempesta	intempestus	ADJ	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 018, V. 01	http://lila-erc.eu/data/id/lemma/108378
+6	teneret	teneo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 018, V. 01	http://lila-erc.eu/data/id/lemma/127822
+
+1	transnavit	trano	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 019, V. 01	http://lila-erc.eu/data/id/lemma/128668
+2	cita	citus	ADJ	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 019, V. 01	http://lila-erc.eu/data/id/hypolemma/6520
+3	per	per	ADP	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 019, V. 01	http://lila-erc.eu/data/id/lemma/116569
+4	teneras	tener	ADJ	_	Case=Acc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 019, V. 01	http://lila-erc.eu/data/id/lemma/127823
+5	caliginis	caligo	NOUN	_	Case=Gen|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 019, V. 01	http://lila-erc.eu/data/id/lemma/92377
+6	auras	aura	NOUN	_	Case=Acc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 019, V. 01	http://lila-erc.eu/data/id/lemma/90740
+
+1	constitit	consisto	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 020, V. 01	http://lila-erc.eu/data/id/lemma/96065
+2	inde	inde	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 020, V. 01	http://lila-erc.eu/data/id/lemma/107259
+3	loci	locus	NOUN	_	Case=Gen|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 020, V. 01	http://lila-erc.eu/data/id/lemma/110019
+4	propter	propter	ADP	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 020, V. 01	http://lila-erc.eu/data/id/lemma/119992
+5	sos	is	DET	_	Case=Acc|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 020, V. 01	http://lila-erc.eu/data/id/lemma/109083
+6	dia	divus	ADJ	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 020, V. 01	http://lila-erc.eu/data/id/lemma/97990
+7	dearum	dea	NOUN	_	Case=Gen|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 020, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/97933
+8	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 020, V. 01	_
+
+1	face	facio	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 021, V. 01	http://lila-erc.eu/data/id/lemma/102758
+2	vero	verus	ADJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 021, V. 01	http://lila-erc.eu/data/id/lemma/129978
+3	quod	qui	PRON	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 021, V. 02	http://lila-erc.eu/data/id/lemma/121354
+4-5	tecum	_	_	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 021, V. 02	_
+4	te	tu	PRON	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 021, V. 02|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/129131
+5	cum	cum	SCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 021, V. 02	http://lila-erc.eu/data/id/lemma/97202
+6	precibus	prex	NOUN	_	Case=Abl|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 021, V. 02	http://lila-erc.eu/data/id/lemma/119456
+7	pater	pater	NOUN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 021, V. 02	http://lila-erc.eu/data/id/lemma/116203
+8	orat	oro	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 021, V. 02	http://lila-erc.eu/data/id/lemma/115286
+
+1	Est	sum	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 022, V. 01	http://lila-erc.eu/data/id/lemma/126689
+2	locus	locus	NOUN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 022, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/110019
+3	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 022, V. 01	_
+4	Hesperiam	Hesperia	PROPN	_	Case=Acc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 022, V. 01	http://lila-erc.eu/data/id/lemma/9192
+5	quam	qui	PRON	_	Case=Acc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 022, V. 01	http://lila-erc.eu/data/id/lemma/121354
+6	mortales	mortalis	ADJ	_	Case=Nom|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 022, V. 01	http://lila-erc.eu/data/id/lemma/112813
+7	perhibebant	perhibeo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 022, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/116903
+8	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 022, V. 01	_
+
+1	quam	qui	PRON	_	Case=Acc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 023, V. 01	http://lila-erc.eu/data/id/lemma/121354
+2	prisci	priscus	ADJ	_	Case=Nom|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 023, V. 01	http://lila-erc.eu/data/id/lemma/119513
+3	casci	cascus	ADJ	_	Case=Nom|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 023, V. 01	http://lila-erc.eu/data/id/lemma/92957
+4	populi	populus	NOUN	_	Case=Nom|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 023, V. 01	http://lila-erc.eu/data/id/lemma/118463
+5	tenuere	teneo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 023, V. 01	http://lila-erc.eu/data/id/lemma/127822
+6	Latini	Latinus	PROPN	_	Case=Nom|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 023, V. 01	http://lila-erc.eu/data/id/lemma/11461
+
+1	Saturnia	Saturnius	ADJ	_	Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 024, V. 01	http://lila-erc.eu/data/id/lemma/136105
+2	terra	terra	NOUN	_	Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 024, V. 01	http://lila-erc.eu/data/id/lemma/127912
+
+1	quem	qui	PRON	_	Case=Acc|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 025, V. 01	http://lila-erc.eu/data/id/lemma/121354
+2	Caelus	Caelum/us	PROPN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 025, V. 01	http://lila-erc.eu/data/id/lemma/1902
+3	genuit	gigno	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 025, V. 01	http://lila-erc.eu/data/id/lemma/104594
+4	Saturno	Saturnus	PROPN	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 025, V. 01	http://lila-erc.eu/data/id/lemma/20942
+
+1	quom	cum	SCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 026, V. 01	http://lila-erc.eu/data/id/lemma/97202
+2	saevo	saevus	ADJ	_	Case=Abl|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 026, V. 01	http://lila-erc.eu/data/id/lemma/123131
+3	obsidio	obsidium	NOUN	_	Case=Abl|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 026, V. 01	http://lila-erc.eu/data/id/lemma/115524
+4	magnus	magnus	ADJ	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 026, V. 01	http://lila-erc.eu/data/id/lemma/111319
+5	Titanus	Titan	PROPN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 026, V. 01	http://lila-erc.eu/data/id/lemma/23786
+6	premebat	premo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 026, V. 01	http://lila-erc.eu/data/id/lemma/119437
+
+1	qui	qui	PRON	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 027, V. 01	http://lila-erc.eu/data/id/lemma/121354
+2	caelum	caelum/us	NOUN	_	Case=Acc|Number=Sing	_	_	_	CitationHierarchy=Liber 1, Fr. 027, V. 01	http://lila-erc.eu/data/id/lemma/92231
+3	versat	verso	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 027, V. 01	http://lila-erc.eu/data/id/lemma/129942
+4	stellis	stella	NOUN	_	Case=Abl|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 027, V. 01	http://lila-erc.eu/data/id/lemma/125625
+5	fulgentibus	fulgens	ADJ	_	Case=Abl|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 027, V. 01	http://lila-erc.eu/data/id/hypolemma/17448
+6	aptum	apo	VERB	_	VerbForm=Part|Voice=Pass|Tense=Past|Aspect=Perf|Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 027, V. 01|TraditionalMood=Participius|TraditionalTense=Perfectum	http://lila-erc.eu/data/id/lemma/89450
+
+1	Assaraco	Assaracus	PROPN	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 01	http://lila-erc.eu/data/id/lemma/25571
+2	natus	natus	NOUN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 01	http://lila-erc.eu/data/id/lemma/113505
+3	Capus	Capys	PROPN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 01	http://lila-erc.eu/data/id/lemma/2360
+4	optimus	optimus	ADJ	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 01	http://lila-erc.eu/data/id/lemma/115156
+5-6	isque	_	_	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 01	_
+5	is	is	DET	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/109083
+6	que	que	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 01	http://lila-erc.eu/data/id/lemma/131416
+7	pium	pius	ADJ	_	Case=Acc|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 01	http://lila-erc.eu/data/id/lemma/117996
+8	ex	ex	ADP	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 01	http://lila-erc.eu/data/id/lemma/101716
+9	se	se	PRON	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 01	http://lila-erc.eu/data/id/lemma/123932
+10	Ancisam	Anchises	PROPN	_	Case=Acc|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 02	http://lila-erc.eu/data/id/lemma/16829
+11	generat	genero	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 028, V. 02	http://lila-erc.eu/data/id/lemma/104453
+
+1	Accipe	accipio	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01	http://lila-erc.eu/data/id/lemma/87119
+2-3	daque	_	_	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01	_
+2	da	do	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/99970
+3	que	que	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01	http://lila-erc.eu/data/id/lemma/131416
+4	fidem	fides	NOUN	_	Case=Acc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01	http://lila-erc.eu/data/id/lemma/103260
+5-6	foedusque	_	_	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01	_
+5	foedus	foedus	ADJ	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/103557
+6	que	que	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01	http://lila-erc.eu/data/id/lemma/131416
+7	feri	ferio	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01	http://lila-erc.eu/data/id/lemma/103114
+8	bene	bonus	ADJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01	http://lila-erc.eu/data/id/lemma/91782
+9	firmum	firmus	ADJ	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/103336
+10	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 029, V. 01	_
+
+1	Olli	ollus	ADJ	_	Case=Dat|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 030, V. 01	http://lila-erc.eu/data/id/lemma/68200
+2	respondit	respondeo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 030, V. 01	http://lila-erc.eu/data/id/lemma/122740
+3	rex	rex	NOUN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 030, V. 01	http://lila-erc.eu/data/id/lemma/122013
+4	Albai	Alba	PROPN	_	Case=Gen|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 030, V. 01	http://lila-erc.eu/data/id/lemma/9833
+5	Longai	Longa	PROPN	_	Case=Gen|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 030, V. 01	http://lila-erc.eu/data/id/lemma/12241
+
+1	quos	qui	PRON	_	Case=Acc|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 031, V. 01	http://lila-erc.eu/data/id/lemma/121354
+2	homines	homo	NOUN	_	Case=Acc|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 031, V. 01	http://lila-erc.eu/data/id/lemma/105624
+3	quondam	quondam	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 031, V. 01	http://lila-erc.eu/data/id/lemma/121288
+4	Laurentis	Laurentum	PROPN	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 031, V. 01	http://lila-erc.eu/data/id/lemma/11523
+5	terra	terra	NOUN	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 031, V. 01	http://lila-erc.eu/data/id/lemma/127912
+6	recepit	recipio	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 031, V. 01	http://lila-erc.eu/data/id/lemma/122390
+
+1	Et	et	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 01	http://lila-erc.eu/data/id/lemma/101542
+2	cita	citus	ADJ	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 01	http://lila-erc.eu/data/id/hypolemma/6520
+3	quom	cum	SCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 01	http://lila-erc.eu/data/id/lemma/97202
+4	tremulis	tremulus	ADJ	_	Case=Abl|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 01	http://lila-erc.eu/data/id/lemma/128756
+5	anus	anus	NOUN	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 01	http://lila-erc.eu/data/id/lemma/89366
+6	attulit	affero	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 01	http://lila-erc.eu/data/id/lemma/88001
+7	artubus	artus	NOUN	_	Case=Abl|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 01	http://lila-erc.eu/data/id/lemma/89002
+8	lumen	lumen	NOUN	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 01|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/110960
+9	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 01	_
+10	talia	talis	DET	_	Case=Acc|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 02	http://lila-erc.eu/data/id/lemma/127592
+11	tum	tum	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 02	http://lila-erc.eu/data/id/lemma/129198
+12	memorat	memoro	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 02	http://lila-erc.eu/data/id/lemma/112007
+13	lacrumans	lacrimo	VERB	_	VerbForm=Part|Voice=Act|Tense=Pres|Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 02|TraditionalMood=Participium|TraditionalTense=Praesens	http://lila-erc.eu/data/id/lemma/109675
+14	exterrita	exterritus	ADJ	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 02	http://lila-erc.eu/data/id/hypolemma/15836
+15	somno	somnus	NOUN	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 02|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/125130
+16	:	:	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 02	_
+17	"	"	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 03|SpaceAfter=No	_
+18	Eurudica	Eurydicus	PROPN	_	Case=Voc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 03	http://lila-erc.eu/data/id/lemma/6746
+19	prognata	prognatus	ADJ	_	Case=Voc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 03|SpaceAfter=No	http://lila-erc.eu/data/id/hypolemma/35664
+20	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 03	_
+21	pater	pater	NOUN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 03	http://lila-erc.eu/data/id/lemma/116203
+22	quam	qui	PRON	_	Case=Acc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 03	http://lila-erc.eu/data/id/lemma/121354
+23	noster	noster	DET	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 03	http://lila-erc.eu/data/id/lemma/113882
+24	amavit	amo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 03|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/88705
+25	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 03	_
+26	vires	vis	NOUN	_	Case=Nom|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 04	http://lila-erc.eu/data/id/lemma/130360
+27-28	vitaque	_	_	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 04	_
+27	vita	vita	NOUN	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 04|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/130393
+28	que	que	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 04	http://lila-erc.eu/data/id/lemma/131416
+29	corpus	corpus	NOUN	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 04	http://lila-erc.eu/data/id/lemma/96667
+30	meum	meus	DET	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 04	http://lila-erc.eu/data/id/lemma/112262
+31	nunc	nunc	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 04	http://lila-erc.eu/data/id/lemma/113990
+32	deserit	desero	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 04	http://lila-erc.eu/data/id/lemma/98882
+33	omne	omnis	DET	_	Case=Acc|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 04|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/114954
+34	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 04	_
+
+1	Nam	nam	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 05	http://lila-erc.eu/data/id/lemma/113344
+2	me	ego	PRON	_	Case=Acc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 05	http://lila-erc.eu/data/id/lemma/100712
+3	visus	video	VERB	_	VerbForm=Part|Voice=Pass|Tense=Past|Aspect=Perf|Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 05|TraditionalMood=Participius|TraditionalTense=Perfectum	http://lila-erc.eu/data/id/lemma/130163
+4	homo	homo	NOUN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 05	http://lila-erc.eu/data/id/lemma/105624
+5	pulcer	pulcher	ADJ	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 05	http://lila-erc.eu/data/id/lemma/120421
+6	per	per	ADP	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 05	http://lila-erc.eu/data/id/lemma/116569
+7	amoena	amoenus	ADJ	_	Case=Acc|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 05	http://lila-erc.eu/data/id/lemma/88710
+8	salicta	salictum	NOUN	_	Case=Acc|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 05	http://lila-erc.eu/data/id/lemma/123199
+9	et	et	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 06	http://lila-erc.eu/data/id/lemma/101542
+10	ripas	ripa	NOUN	_	Case=Acc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 06	http://lila-erc.eu/data/id/lemma/122104
+11	raptare	rapto	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 06	http://lila-erc.eu/data/id/lemma/122353
+12-13	locosque	_	_	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 06	_
+12	locos	locus	NOUN	_	Case=Acc|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 06|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/110019
+13	que	que	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 06	http://lila-erc.eu/data/id/lemma/131416
+14	novos	novus	ADJ	_	Case=Acc|Number=Plur|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 06|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/113900
+15	;	;	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 06	_
+16	ita	ita	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 06	http://lila-erc.eu/data/id/lemma/109126
+17	sola	solus	DET	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 06	http://lila-erc.eu/data/id/lemma/125109
+18	postilla	postilla	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 07|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/120705
+19	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 07	_
+20	germana	germanus	ADJ	_	Case=Voc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 07	http://lila-erc.eu/data/id/lemma/104526
+21	soror	soror	NOUN	_	Case=Voc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 07|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/125195
+22	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 07	_
+23	errare	erro	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 07	http://lila-erc.eu/data/id/lemma/101465
+24	videbar	video	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 07|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/130163
+25	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 07	_
+26-27	tardaque	_	_	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 08	_
+26	tarda	tardus	ADJ	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 08|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/127658
+27	que	que	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 08	http://lila-erc.eu/data/id/lemma/131416
+28	vestigare	vestigo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 08	http://lila-erc.eu/data/id/lemma/130027
+29	et	et	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 08	http://lila-erc.eu/data/id/lemma/101542
+30	quaerere	quaero	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 08	http://lila-erc.eu/data/id/lemma/121047
+31	te	tu	PRON	_	Case=Acc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 08|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/129131
+32	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 08	_
+33	neque	nec	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 08	http://lila-erc.eu/data/id/lemma/113512
+34	posse	possum	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 08	http://lila-erc.eu/data/id/lemma/118569
+35	corde	cor	NOUN	_	Case=Abl|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 09	http://lila-erc.eu/data/id/lemma/96553
+36	capessere	capessere	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 09|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/92667
+37	;	;	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 09	_
+38	semita	semita	NOUN	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 09	http://lila-erc.eu/data/id/lemma/124261
+39	nulla	nullus	DET	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 09	http://lila-erc.eu/data/id/lemma/114081
+40	pedem	pes	NOUN	_	Case=Acc|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 09	http://lila-erc.eu/data/id/lemma/117499
+41	stabilibat	stabilio	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 09|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/125539
+42	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 09	_
+
+1	Exim	exinde	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 10	http://lila-erc.eu/data/id/lemma/102052
+2	compellare	compellare	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 10	http://lila-erc.eu/data/id/lemma/95290
+3	pater	pater	NOUN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 10	http://lila-erc.eu/data/id/lemma/116203
+4	me	ego	PRON	_	Case=Acc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 10	http://lila-erc.eu/data/id/lemma/100712
+5	voce	vox	NOUN	_	Case=Abl|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 10	http://lila-erc.eu/data/id/lemma/130806
+6	videtur	video	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 10	http://lila-erc.eu/data/id/lemma/130163
+7	his	hic	DET	_	Case=Abl|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 11	http://lila-erc.eu/data/id/lemma/105455
+8	verbis	verbum	NOUN	_	Case=Abl|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 11|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/131057
+9	:	:	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 11	_
+10	"	"	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 11|SpaceAfter=No	_
+11	O	oh	INTJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 11	http://lila-erc.eu/data/id/lemma/114172
+12	gnata	gnatus	NOUN	_	Case=Voc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 11|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/113389
+13	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 11	_
+14	tibi	tu	PRON	_	Case=Dat|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 11	http://lila-erc.eu/data/id/lemma/129131
+15	sunt	sum	AUX	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 11	http://lila-erc.eu/data/id/lemma/126689
+16	ante	ante	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 11	http://lila-erc.eu/data/id/lemma/89165
+17	gerendae	gero	VERB	_	VerbForm=Gdv|Voice=Pass|Case=Nom|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 11|TraditionalMood=Gerundivum	http://lila-erc.eu/data/id/lemma/104536
+18	aerumnae	aerumna	NOUN	_	Case=Nom|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 12|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/87911
+19	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 12	_
+20	post	post	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 12	http://lila-erc.eu/data/id/lemma/118573
+21	ex	ex	ADP	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 12	http://lila-erc.eu/data/id/lemma/101716
+22	fluvio	fluvius	NOUN	_	Case=Abl|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 12	http://lila-erc.eu/data/id/lemma/104035
+23	fortuna	fortuna	NOUN	_	Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 12	http://lila-erc.eu/data/id/lemma/103696
+24	resistet	resisto	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 12|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/122727
+25	"	"	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 12|SpaceAfter=No	_
+26	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 12	_
+
+1	Haec	hic	DET	_	Case=Acc|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 13	http://lila-erc.eu/data/id/lemma/105455
+2	ecfatus	effor	VERB	_	VerbForm=Part|Voice=Pass|Tense=Past|Aspect=Perf|Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 13|TraditionalMood=Participius|TraditionalTense=Perfectum	http://lila-erc.eu/data/id/lemma/100658
+3	pater	pater	NOUN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 13|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/116203
+4	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 13	_
+5	germana	germanus	ADJ	_	Case=Voc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 13|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/104526
+6	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 13	_
+7	repente	repens	ADJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 13	http://lila-erc.eu/data/id/lemma/122960
+8	recessit	recedo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 13|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/122379
+9	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 13	_
+10	nec	nec	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 14	http://lila-erc.eu/data/id/lemma/113512
+11	sese	se	PRON	_	Case=Acc|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 14	http://lila-erc.eu/data/id/lemma/123932
+12	dedit	do	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 14	http://lila-erc.eu/data/id/lemma/99970
+13	in	in	ADP	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 14	http://lila-erc.eu/data/id/lemma/106748
+14	conspectum	conspectus	NOUN	_	Case=Acc|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 14	http://lila-erc.eu/data/id/lemma/97741
+15	corde	cor	NOUN	_	Case=Abl|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 14	http://lila-erc.eu/data/id/lemma/96553
+16	cupitus	cupio	VERB	_	VerbForm=Part|Voice=Pass|Tense=Past|Aspect=Perf|Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 14|SpaceAfter=No|TraditionalMood=Participius|TraditionalTense=Perfectum	http://lila-erc.eu/data/id/lemma/97287
+17	,	,	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 14	_
+18	quamquam	quamquam	SCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 15	http://lila-erc.eu/data/id/lemma/121083
+19	multa	multus	DET	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 15	http://lila-erc.eu/data/id/lemma/112998
+20	manus	manus	NOUN	_	Case=Acc|Number=Plur|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 15	http://lila-erc.eu/data/id/lemma/111585
+21	ad	ad	ADP	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 15	http://lila-erc.eu/data/id/lemma/87344
+22	caeli	caelum/us	NOUN	_	Case=Gen|Number=Sing	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 15	http://lila-erc.eu/data/id/lemma/92231
+23	caerula	caerulus	ADJ	_	Case=Nom|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 15	http://lila-erc.eu/data/id/lemma/92836
+24	templa	templum	NOUN	_	Case=Acc|Number=Plur|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 15	http://lila-erc.eu/data/id/lemma/127783
+25	tendebam	tendo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 16	http://lila-erc.eu/data/id/lemma/127805
+26	lacrumans	lacrimo	VERB	_	VerbForm=Part|Voice=Act|Tense=Pres|Case=Nom|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 16|TraditionalMood=Participium|TraditionalTense=Praesens	http://lila-erc.eu/data/id/lemma/109675
+27	et	et	CCONJ	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 16	http://lila-erc.eu/data/id/lemma/101542
+28	blanda	blandus	ADJ	_	Case=Abl|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 16	http://lila-erc.eu/data/id/lemma/91706
+29	voce	vox	NOUN	_	Case=Abl|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 16	http://lila-erc.eu/data/id/lemma/130806
+30	vocabam	voco	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 16|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/130729
+31	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 16	_
+
+1	Vix	vix	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 17	http://lila-erc.eu/data/id/lemma/130478
+2	aegro	aeger	ADJ	_	Case=Abl|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 17	http://lila-erc.eu/data/id/lemma/87761
+3	tum	tum	ADV	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 17	http://lila-erc.eu/data/id/lemma/129198
+4	corde	cor	NOUN	_	Case=Abl|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 17	http://lila-erc.eu/data/id/lemma/96553
+5	meo	meus	DET	_	Case=Abl|Number=Sing|Gender=Neut	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 17	http://lila-erc.eu/data/id/lemma/112262
+6	me	ego	PRON	_	Case=Acc|Number=Sing|Gender=Fem	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 17	http://lila-erc.eu/data/id/lemma/100712
+7	somnus	somnus	NOUN	_	Case=Nom|Number=Sing|Gender=Masc	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 17	http://lila-erc.eu/data/id/lemma/125130
+8	reliquit	relinquo	VERB	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 17|SpaceAfter=No	http://lila-erc.eu/data/id/lemma/122569
+9	"	"	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 17|SpaceAfter=No	_
+10	.	.	PUNCT	_	_	_	_	_	CitationHierarchy=Liber 1, Fr. 032, V. 17	_
+

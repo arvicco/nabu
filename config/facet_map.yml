@@ -489,7 +489,12 @@ sources:
       #                         Jerome · … — 12 authors, one work each)
       work: work              # the README's text column without its extent ("Historiae",
       #                         "Vulgata" — the perseus-latin-treebank-vulgate lect rule reads it)
-  bfm:                      # 219 docs, 69 authors incl. "anonyme" (a claim)
+  ennius:                     # 6 files (dry parse of the six subcorpora 2026-12-13)
+    fields:
+      author: author          # "Quintus Ennius" on all six (upstream's header names him by a
+      #                         LiLa author IRI, kept as author_uri)
+      work: work              # the header's docTitle ("Annales", "Tragoediarum Fragmenta" …)
+  bfm:                     # 219 docs, 69 authors incl. "anonyme" (a claim)
     fields:
       author: author
   elektire:                   # 205 docs, 84 authors ("Dinko Šimunović"); the "authors"

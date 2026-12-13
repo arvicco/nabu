@@ -713,6 +713,12 @@ sources:
     # one late text, the Vulgate Apocalypse, is staged lat:late/ecc per
     # document by the perseus-latin-treebank-vulgate facet rule.
     lat: { lect: "lat:cla", tier: approximation }
+  ennius:
+    # Quintus Ennius opera omnia is one author's complete fragments, Ennius
+    # (239–169 BCE) — inside the registry's lat:arch band (−700…−75), whose
+    # own note names Ennius among Old Latin's authors. The corpus's own
+    # definition is the stage: certain.
+    lat: { lect: "lat:arch", tier: certain }
   korpus16:
     # Korpus 16 IS the Early Modern Slovene print corpus by its own
     # definition — "Korpus besedil slovenskih protestantskih piscev 16.
