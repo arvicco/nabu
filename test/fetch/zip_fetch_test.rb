@@ -189,6 +189,18 @@ class ZipFetchTest < Minitest::Test
   # re-pin) dooms every old file: the attic move must take the emptied
   # directory skeleton with it, or the stale top directory reads as an
   # empty corpus beside the new one. Non-empty directories stay.
+  # A member extracted read-only must not make the next fetch of the same
+  # archive crash on overwrite.
+  def test_a_read_only_held_file_is_replaced_by_the_next_fetch
+    stub_zip({ "a.xml" => "one", "b.xml" => "two" }, last_modified: nil)
+    sync!
+    held = File.join(@dir, "a.xml")
+    File.chmod(0o444, held)
+    stub_zip({ "a.xml" => "ONE", "b.xml" => "two" }, last_modified: nil)
+    sync!
+    assert_equal "ONE", File.read(held)
+  end
+
   def test_directories_emptied_by_the_attic_move_are_removed
     stub_zip({ "Corpus_03/CTH 1/a.xml" => "one", "Corpus_03/CTH 2/b.xml" => "two",
                "shared/kept.json" => "kept", "shared/sub/gone.json" => "gone", "junk/x" => "x" })

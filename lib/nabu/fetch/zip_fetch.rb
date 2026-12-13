@@ -502,10 +502,14 @@ module Nabu
       nil
     end
 
+    # A zip can carry members without the owner-write bit (TLHdig 0.4 has
+    # two); the extracted copy keeps that mode, and the next fetch could not
+    # overwrite it in place. The held copy is replaced, never written into.
     def copy_tree!
       staged_relpaths.each do |rel|
         destination = File.join(@dir, rel)
         FileUtils.mkdir_p(File.dirname(destination))
+        FileUtils.rm_f(destination) if File.file?(destination) && !File.writable?(destination)
         FileUtils.cp(File.join(@tree, rel), destination)
       end
     end
