@@ -163,6 +163,9 @@ module Nabu
           #                         date, no class); the holding library rides metadata only — no place
           "comenius" => :structured, # P153: the title page's docDate @when (one year), its
           #                            printed wording raw ("LÉTA PÁNĚ MDCXIX")
+          "cometa" => :structured, # each manuscript's copying date as its holding library's
+          #                          catalogue words it (no class); orig_place where the
+          #                          catalogue states an origin (6 of 17)
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
           #                                  (config/work_eras.yml, keyed on metadata "work");
           #                                  the 1924 edition_year is edition-class, not rowed

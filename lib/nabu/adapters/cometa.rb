@@ -129,8 +129,21 @@ module Nabu
     # description groups the texts as "8 … en Provence et 9 en Languedoc"
     # without saying which, and its one year pair (the Aurillac sentences,
     # "1280 et 1298") dates two acts inside NAF 11151, not the manuscript;
-    # the holding library rides "repository", never a place. Both layers
-    # are postured pending on catalogue research. Kind: upstream's work
+    # the holding library rides "repository", never a place. So both come
+    # from the catalogues (CATALOGUE, read 2026-12-13): each manuscript's
+    # copying date as the holding library words it — the British Library
+    # catalogue for the four London books, the CGM on the CCFr for
+    # Carcassonne 34, the BnF's records for the eleven Paris books (BnF
+    # Archives et manuscrits and Gallica refuse automated reading, so their
+    # records were read as the Biblissima portal relays them, beside
+    # Jonas's dating), and for Toulouse 2884 the IRHT's ARCA record (no
+    # Toulouse record was reached). 17 of 17 dated: "date" =>
+    # not_before/not_after/raw, no class — a codex's copying date, never
+    # the works' composition. Where Jonas disagrees, the holding library's
+    # dating stands and Jonas rides catalogue_note. The origin rides
+    # "orig_place" only where the catalogue states one (6 of 17: Narbonne,
+    # Toulouse, and the BL's "Southern France"); the others carry none.
+    # The source page rides date_source. Kind: upstream's work
     # titles ride "works" ("; "-joined) and fold through
     # config/kind_map.yml.
     #
@@ -213,6 +226,107 @@ module Nabu
                     "traduction occitane de la légende du bois de la Croix", "traité de diététique en occitan",
                     "le repentir du pécheur", "doctrinal"], :prose)
       ].freeze
+
+      BIBLISSIMA = "https://portail.biblissima.fr/fr/ark:/43093/"
+      BNF_AEM = "https://archivesetmanuscrits.bnf.fr/ark:/12148/"
+      BL_RECORD = "https://searcharchives.bl.uk/catalog/"
+
+      # A copying date as the catalogue words it, with its year bounds.
+      def self.dated(not_before, not_after, raw)
+        { "not_before" => not_before, "not_after" => not_after, "raw" => raw }.freeze
+      end
+
+      # Each manuscript's copying date and origin, from the holding
+      # library's catalogue (read 2026-12-13). date: the wording and its
+      # bounds; place: the origin, only where the catalogue states one;
+      # source: the page read; record: the catalogue record it relays,
+      # when that differs; note: what another catalogue says, where it
+      # disagrees. Bounds: the BL's and the BnF's own start/end years where
+      # the record gives them; "fin du XIIIe siècle" = the last quarter.
+      CATALOGUE = {
+        "BmC-34" => {
+          date: dated(1275, 1300, "Fin du XIIIe siècle"), place: nil,
+          source: "https://ccfr.bnf.fr/portailccfr/ark:/16871/004D19190147",
+          note: "Catalogue général des manuscrits, t. XIII (Carcassonne), no 34"
+        },
+        "BmT-2884" => {
+          date: dated(1324, 1356, "14e s. (1324-1356)"), place: nil,
+          source: "#{BIBLISSIMA}mdatae5171165f1f8dcf94610bf63be59774b2952c4cc",
+          note: "the IRHT's ARCA record (ex-Académie des Jeux floraux 500007); no Toulouse " \
+                "library record was reached"
+        },
+        "Arsenal_6355" => {
+          date: dated(1300, 1399, "1300-1399 (14e s.)"), place: nil,
+          source: "#{BIBLISSIMA}mdatae95d97e00f8c5b363ea986b3dcd9a5ca07e1e9fe",
+          record: "https://jonas.irht.cnrs.fr/manuscrit/43078",
+          note: "Jonas (IRHT); the BnF record relayed carries no date"
+        },
+        "Français_1049" => {
+          date: dated(1301, 1400, "XIVe siècle"), place: nil,
+          source: "#{BIBLISSIMA}mdata8634c9453d50a0155d7a55d741cfc4f242b2b392", record: "#{BNF_AEM}cc42050v",
+          note: "Jonas: 1338-1348 (vers 1343)"
+        },
+        "Français_2232" => {
+          date: dated(1301, 1350, "XIVe siècle (1325)"), place: "Narbonne",
+          source: "#{BIBLISSIMA}mdata39745caf3dd622582ff99dede8b708ea06cbcce0", record: "#{BNF_AEM}cc48789p",
+          note: "lieu de fabrication Narbonne; the date read at f. 134v ([M CC]CXXV)"
+        },
+        "Français_13503" => {
+          date: dated(1301, 1400, "XIVe siècle"), place: nil,
+          source: "#{BIBLISSIMA}mdataed63bfca9aee653a0e2637584fc39c97dbaa6a7b", record: "#{BNF_AEM}cc44291j",
+          note: "Jonas: 1300-1325 (1er quart du 14e s.)"
+        },
+        "Français_13504" => {
+          date: dated(1301, 1400, "XIVe siècle"), place: nil,
+          source: "#{BIBLISSIMA}mdataf06051e788d074ecfeec4bd45216fa543a7d1514", record: "#{BNF_AEM}cc44292s",
+          note: "Jonas: 1375-1399 (fin 14e s.)"
+        },
+        "Français_13509" => {
+          date: dated(1301, 1400, "XIVe siècle"), place: nil,
+          source: "#{BIBLISSIMA}mdataa750d9f382c71a0aa52deec271952d7578cb2521", record: "#{BNF_AEM}cc442970"
+        },
+        "Français_25425" => {
+          date: dated(1250, 1300, "XIIIe siècle (1275)"), place: "Toulouse",
+          source: "#{BIBLISSIMA}mdata6d8e288256327c72ca89653ee07d7b2ebc37e971", record: "#{BNF_AEM}cc53858d",
+          note: "lieu de fabrication Toulouse; Jonas: 1265-1285 (vers 1275)"
+        },
+        "Latin_901" => {
+          date: dated(1301, 1400, "XIVe siècle"), place: nil,
+          source: "#{BIBLISSIMA}mdata64719cb4aa449f5ab59a9a775a4f4d2122f211fa", record: "#{BNF_AEM}cc624616",
+          note: "Evangeliarium Albiense: Albi is the book's use, not a stated origin"
+        },
+        "NAF_6195" => {
+          date: dated(1301, 1400, "XIVe siècle"), place: nil,
+          source: "#{BIBLISSIMA}mdata206f97c93c22b063f5c27b72d22b12457c0d9cdf", record: "#{BNF_AEM}cc40993p",
+          note: "Jonas: 1325-1375 (milieu 14e)"
+        },
+        "NAF_11151" => {
+          date: dated(1201, 1400, "XIIIe-XIVe siècle"), place: nil,
+          source: "#{BIBLISSIMA}mdataa0a276bc6b84af3f5e9ca4645d66897cb2829d45", record: "#{BNF_AEM}cc5267d",
+          note: "Jonas: 1300-1399 (14e s.); Aurillac is the acts' subject, not a stated origin"
+        },
+        "NAF_11180" => {
+          date: dated(1301, 1400, "XIVe siècle"), place: nil,
+          source: "#{BIBLISSIMA}mdata8e9a5a2f0aa4544da99be67aeae96d73aadc5fb6", record: "#{BNF_AEM}cc52294",
+          note: "the BnF title's dating; Jonas disagrees: 1266-1299 (fin du 13e s.)"
+        },
+        "Additional_10323" => {
+          date: dated(1325, 1374, "2nd or 3rd quarter of the 14th century"), place: "Southern France",
+          source: "#{BL_RECORD}032-002108119", note: "Origin: France, S."
+        },
+        "Additional_21218" => {
+          date: dated(1300, 1399, "14th century"), place: "Narbonne (?)",
+          source: "#{BL_RECORD}032-002091593", note: "Origin: France, S. (?Narbonne)"
+        },
+        "Harley_3041" => {
+          date: dated(1350, 1399, "2nd half of the 14th century"), place: "Southern France",
+          source: "#{BL_RECORD}040-002048872", note: "Origin: Southern France."
+        },
+        "Harley_7403" => {
+          date: dated(1300, 1349, "1st half of the 14th century"), place: "Southern France",
+          source: "#{BL_RECORD}040-002053258", note: "Origin: Southern France."
+        }
+      }.freeze
 
       MANIFEST = Nabu::SourceManifest.new(
         id: "cometa",
@@ -353,6 +467,7 @@ module Nabu
       end
 
       def metadata_for(manuscript, page_count)
+        catalogue = CATALOGUE[manuscript.folder] || {}
         {
           "upstream_folder" => manuscript.folder,
           "shelfmark" => manuscript.shelfmark,
@@ -362,6 +477,11 @@ module Nabu
           "layout" => manuscript.layout == :verse ? "verse-lines" : "prose-regions",
           "pages" => page_count,
           "transcription" => TRANSCRIPTION,
+          "date" => catalogue[:date]&.dup,
+          "orig_place" => catalogue[:place],
+          "date_source" => catalogue[:source],
+          "catalogue_record" => catalogue[:record],
+          "catalogue_note" => catalogue[:note],
           "zenodo_record" => RECORD,
           "doi" => DOI
         }.compact

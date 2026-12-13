@@ -6,13 +6,20 @@ sources:
         registry anchor, and the code the UD Old Occitan treebanks (CroNoC, CorAG) carry; the
         Provençal and Languedocien manuscripts are not told apart upstream, so no variety is
         claimed"}
-    dating: {posture: pending, note: "the deposit dates no manuscript; the candidates are the
-        holding libraries' catalogue datings (BnF Archives et manuscrits, the British Library
-        catalogue, the CCFr for Carcassonne 34 and Toulouse 2884), mostly 13th–14th c. — the
+    dating: {posture: dated, note: "17 of 17: each manuscript's COPYING date as its holding
+        library's catalogue words it (Cometa::CATALOGUE, read 2026-12-13; :structured lane, no
+        class) — the BL catalogue for the four London books, the CGM on the CCFr for Carcassonne
+        34 ('Fin du XIIIe siècle', 1275–1300), the BnF's records for the eleven Paris books (as
+        the Biblissima portal relays them), the IRHT's ARCA record for Toulouse 2884 (1324–1356)
+        and Jonas for Arsenal 6355, whose BnF record carries no date. Where Jonas disagrees
+        (NAF 11180: BnF XIVe s., Jonas fin du 13e s.) the holding library's dating stands. The
         record's one year pair (the Aurillac sentences, 1280 and 1298) dates two acts inside NAF
         11151, not the manuscript"}
-    places: {posture: pending, note: "the record groups the texts as 8 written in Provence and 9
-        in Languedoc without saying which is which; the candidates are the same catalogues'
-        origins per manuscript. The holding library rides metadata repository, never a place"}
+    places: {posture: named, note: "6 of 17 carry orig_place, the origin their catalogue states:
+        Français 2232 Narbonne and Français 25425 Toulouse (the BnF's lieu de fabrication), BL
+        Additional 21218 'Narbonne (?)' (the BL's 'France, S. (?Narbonne)'), Additional 10323,
+        Harley 3041 and Harley 7403 'Southern France'. The other 11 carry none: their catalogues
+        state no origin, and the record's '8 en Provence et 9 en Languedoc' does not say which is
+        which. The holding library rides metadata repository, never a place"}
     script: {posture: implied, note: "Latin script as transcribed by the editor: abbreviations
         resolved, words divided after the DOM, u/v regularized, no apostrophes added"}

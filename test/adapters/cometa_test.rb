@@ -114,8 +114,47 @@ module Adapters
       assert_equal 2, meta.fetch("pages")
       assert_equal "BmC-34", meta.fetch("upstream_folder")
       assert_match(/corrected by hand/, meta.fetch("transcription"))
-      refute meta.key?("date"), "upstream dates no manuscript"
       refute meta.key?("place"), "the holding library is never an origin claim"
+    end
+
+    # --- catalogue dates and origins ------------------------------------------
+
+    def test_each_manuscript_carries_its_catalogue_copying_date_as_worded
+      date = doc("bmc-34").metadata.fetch("date")
+      assert_equal({ "not_before" => 1275, "not_after" => 1300, "raw" => "Fin du XIIIe siècle" }, date)
+      refute date.key?("class"), "a codex's copying date is the artifact date, never composition"
+      assert_equal({ "not_before" => 1350, "not_after" => 1399, "raw" => "2nd half of the 14th century" },
+                   doc("harley-3041").metadata.fetch("date"))
+      assert_equal({ "not_before" => 1250, "not_after" => 1300, "raw" => "XIIIe siècle (1275)" },
+                   doc("francais-25425").metadata.fetch("date"))
+      assert_equal 1301, doc("latin-901").metadata.fetch("date").fetch("not_before")
+      assert_match %r{\Ahttps://ccfr\.bnf\.fr/}, doc("bmc-34").metadata.fetch("date_source")
+    end
+
+    def test_an_origin_stated_by_the_catalogue_rides_orig_place_and_only_then
+      assert_equal "Toulouse", doc("francais-25425").metadata.fetch("orig_place")
+      assert_equal "Southern France", doc("harley-3041").metadata.fetch("orig_place")
+      refute doc("bmc-34").metadata.key?("orig_place"), "the Carcassonne catalogue states no origin"
+      refute doc("latin-901").metadata.key?("orig_place"), "the BnF record states no origin"
+    end
+
+    def test_the_catalogue_table_dates_all_seventeen_manuscripts_from_a_cited_statement
+      table = ADAPTER::CATALOGUE
+      assert_equal ADAPTER::MANUSCRIPTS.map(&:folder).sort, table.keys.sort
+      table.each do |folder, entry|
+        date = entry.fetch(:date)
+        assert_operator date.fetch("not_before"), :<=, date.fetch("not_after"), folder
+        assert (1200..1400).cover?(date.fetch("not_before")), folder
+        refute_empty date.fetch("raw"), folder
+        assert_match %r{\Ahttps://}, entry.fetch(:source), folder
+      end
+      placed = table.select { |_, entry| entry[:place] }.keys.sort
+      assert_equal %w[Additional_10323 Additional_21218 Français_2232 Français_25425 Harley_3041 Harley_7403],
+                   placed
+    end
+
+    def test_cometa_registers_the_structured_dating_lane
+      assert_equal :structured, Nabu::Store::TimelineBuilder::MetadataDates::SHAPES.fetch("cometa")
     end
 
     def test_multi_work_manuscripts_list_upstreams_titles_for_the_kind_fold
