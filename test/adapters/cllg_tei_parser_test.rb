@@ -22,6 +22,8 @@ class CllgTeiParserTest < Minitest::Test
   DEMETRIANUM = File.join(SC, "stoa0104a", "ad_demetrianum.xml")
   PROVERBS = File.join(SC, "tlg4110", "commentaire_proverbes_numeriques.xml")
   HOMILY = File.join(SC, "cllg0010", "homilia_in_resurrectionem_salvatoris.xml")
+  SCAURUS = File.join(Nabu::TestSupport.fixtures("digiliblt-tei"), "data", "dlt000441", "dlt001",
+                      "dlt000441.dlt001.digilibLT-lat1.xml")
 
   Parser = Nabu::Adapters::CllgTeiParser
 
@@ -131,6 +133,20 @@ class CllgTeiParserTest < Minitest::Test
     assert_equal %w[proem.1 proem.2 1.1], sections.keys, "the volume div is structural, never a citation level"
     assert sections.fetch("proem.1").text.start_with?("Ὁ μὲν σωτὴρ καὶ κύριος ἡμῶν Ἰησοῦς Χριστὸς")
     assert sections.fetch("1.1").text.start_with?("Πρῶτον τῷ Κέλσῳ κεφάλαιόν ἐστι")
+  end
+
+  # digilibLT's <del> is the EDITOR's expunction, displayed in square
+  # brackets as part of the edited text (its editorialDecl: "espunzioni:
+  # <del>testo</del> si visualizza [testo]") — Ps.-Scaurus' whole text sits
+  # inside one. keep_deleted: true keeps it as passage text; the default
+  # (the Leiden reading: letters the witness struck) still drops it.
+  def test_keep_deleted_keeps_an_editorial_expunction_as_text
+    dropped = parse(SCAURUS, language: "lat").passages.first
+    assert_equal "de oratione eiusque partibus .", dropped.text
+    kept = Parser.new.parse(SCAURUS, urn: "urn:test:doc", language: "lat", keep_deleted: true).passages.first
+    assert_match(/de oratione eiusque partibus Terentius Scaurus de ordinatione partium orationis\. in contextu/,
+                 kept.text)
+    refute kept.annotations.key?("deleted")
   end
 
   def test_lb_break_no_joins_the_word_and_plain_lb_spaces

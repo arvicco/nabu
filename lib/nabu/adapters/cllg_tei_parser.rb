@@ -98,7 +98,9 @@ module Nabu
     #   <bibl type="fragment-source"> → "fragment_source" (the modern
     #   citing-source label of a fragment: "Schol. Pindar. Pyth. V, 33");
     #   <del> → "deleted" (Leiden ⟦x⟧ — letters the witness struck:
-    #   "ἄ⟦ι⟧νεται" reads ἄνεται). A dropped subtree contributes nothing
+    #   "ἄ⟦ι⟧νεται" reads ἄνεται; a corpus whose <del> is the editor's
+    #   bracketed expunction passes keep_deleted: true and keeps it as
+    #   text — digilibLT). A dropped subtree contributes nothing
     #   to the passage — not even a break space (it may sit mid-word, as
     #   the deletion does; the EpiDoc apparatus rule).
     # - KEPT: <supplied> (editorial restoration 〈x〉/[x] — the edited
@@ -249,12 +251,19 @@ module Nabu
 
       # Parse one edition file into a Nabu::Document. +header+ may be passed
       # when the caller already read it.
-      def parse(source, urn:, language:, title: nil, metadata: {}, header: nil, license_override: nil)
+      #
+      # +keep_deleted+: read <del> as kept text instead of a dropped
+      # "deleted" annotation — for corpora whose <del> marks the EDITOR's
+      # expunction, printed in brackets as part of the edited text
+      # (digilibLT), not letters the witness struck (the Leiden default).
+      def parse(source, urn:, language:, title: nil, metadata: {}, header: nil, license_override: nil,
+                keep_deleted: false)
         path = resolve_canonical_path(source, nil)
         header ||= self.class.header(path)
         raise NoCitationTree, "#{path}: the teiHeader declares no citeStructure" unless header.cited?
 
-        units = extract(source, path: path, levels: header.tree).select { |unit| searchable?(unit, language) }
+        units = extract(source, path: path, levels: header.tree, keep_deleted: keep_deleted)
+                .select { |unit| searchable?(unit, language) }
         units = disambiguate_collisions(units)
         build_document(units, urn: urn, language: language, title: title || header.title, path: path,
                               metadata: metadata, license_override: license_override)
@@ -291,9 +300,10 @@ module Nabu
         # The attributes the text policy reads; the tree's predicates add theirs.
         POLICY_ATTRIBUTES = %w[n rend type break].freeze
 
-        def initialize(reader:, path:, levels:)
+        def initialize(reader:, path:, levels:, keep_deleted: false)
           super(reader: reader, path: path)
           @levels = levels
+          @dropped = keep_deleted ? DROPPED.except("del") : DROPPED
           # Only the attributes something reads are copied off the Reader —
           # a full attribute hash per element is the hot cost on freed's GB.
           @attribute_names = (POLICY_ATTRIBUTES + levels.flat_map { |level| level.xpath.attribute_names }).uniq
@@ -383,7 +393,7 @@ module Nabu
         end
 
         def drop_kind(name, frame)
-          return DROPPED[name] if DROPPED.key?(name)
+          return @dropped[name] if @dropped.key?(name)
           return "marginalia" if name == "seg" && frame["rend"] == "Marginalia"
 
           "fragment_source" if name == "bibl" && frame["type"] == "fragment-source"
