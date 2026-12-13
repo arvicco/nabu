@@ -2088,6 +2088,24 @@ sources:
       "Schooltext": school                # 6 — scribal exercises, the schoolroom's own products
       "Legal": legal                      # 2
       "Treaty": legal/treaty              # 1 — the treaty is the house legal sub by name
+  cuc:              # census 2026-12-13 (the tf/0.4.0 dry parse, 455 tablets): the asset carries
+    #                    no genre feature, but every KTU number names its catalogue division —
+    #                    KTU's own classification of the corpus, the first digit of the number
+    #                    (metadata ktu_category). Counts = documents; the 15 tablets named by
+    #                    their RIH number carry no division and stay kind-less, never guessed.
+    facet: genre
+    map:
+      "KTU 2": letter                     # 107 — the letters (royal, official and private alike;
+      #                                     KTU does not split them, so the head only)
+      "KTU 4": administrative             # 59 — the economic texts: lists, accounts, receipts
+      "KTU 3": legal                      # 35 — the legal texts (contracts, conveyances, court
+      #                                     records); no sub is claimed for the division as a whole
+      "KTU 5": school                     # 2 — the scribal exercises
+    deliberate:
+      "KTU 1": "the literary AND religious division (161) — myth and epic beside ritual, incantation, omen and hippiatric texts; one value spans several house heads and the per-tablet split is not in the asset, so it folds to none rather than misclass most of it"
+      "KTU 9": "the division of texts added after KTU² (73 here, all Ras Ibn Hani) — a cataloguing date, not a genre"
+      "KTU 7": "the unclassified-texts division (1) — upstream's own no-claim"
+      "KTU 8": "the illegible-texts division (2 here, both Ras Ibn Hani fragments) — legibility, not a genre"
   dbbe:                # census 2026-11-27, whole archive through the adapter: upstream's closed
     #                    six-class genre list (each with its own gloss in the genre table), on
     #                    occurrences and types alike (an epigram may carry several). Every class

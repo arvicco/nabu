@@ -35,6 +35,15 @@ sources:
       #                         records carry none): Letter 115 · Administrative 44 · Ritual 8 ·
       #                         Myth 7 · Schooltext 6 · Legal 2 · Treaty 1 · Economic 1 — folded
       #                         onto the kind axis in config/kind_map.yml
+  cuc:                        # census: tf/0.4.0 dry parse 2026-12-13, 455 tablets
+    fields:
+      ktu_category: genre     # the KTU catalogue division the tablet's number names (440 docs):
+      #                         KTU 1 161 · KTU 2 107 · KTU 9 73 · KTU 4 59 · KTU 3 35 · KTU 5 2 ·
+      #                         KTU 8 2 · KTU 7 1 — folded onto the kind axis in config/kind_map.yml;
+      #                         the 15 tablets named by RIH number carry none
+      findspot: findspot      # "Ras Ibn Hani" on the 90 RIH II texts (their RIH numbers ARE the
+      #                         Ras Ibn Hani excavation registry); the KTU-only tablets claim none
+      languages: language     # array — every determined code the tablet's lines carry (uga/xhu/akk)
   ociana:                     # census: 36,794 text-bearing records (full deposit, 2026-10-18)
     fields:
       script: script          # Safaitic 30,795 · Hismaic 3,624 · Dadanitic 1,704 · Taymanitic

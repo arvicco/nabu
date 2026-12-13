@@ -41,6 +41,22 @@ sources:
     uga:
       script: ugar
       note: Ugaritic cuneiform tablets, held in transliteration
+    # From the tf/0.4.0 pin the corpus carries its Hurrian and Akkadian
+    # lines too (upstream's word-grain language feature, 2026-12-13
+    # census): the same alphabetic-cuneiform tablets, so the same
+    # artifact script — Hurrian and Akkadian written in the Ugaritic
+    # alphabet, every sign carrying its usign lane in the U+10380 block.
+    xhu:
+      script: ugar
+      note: Hurrian in the Ugaritic alphabet (the ritual and hymnic tablets), held in transliteration
+    akk:
+      script: ugar
+      note: Akkadian in the Ugaritic alphabet (KTU 1.67, 1.69, 1.73), held in transliteration
+    und:
+      script: ugar
+      note: "lines upstream leaves without a language (two-language tablets that never say which
+        word is which; KTU 5.24, 5.27 and 7.191, which carry no language at all), alphabetic
+        cuneiform all the same"
   derge-kangyur:
     xct:
       script: tibt
