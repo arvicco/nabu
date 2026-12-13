@@ -19,6 +19,7 @@ module Nabu
     class Works
       CITATION_PATHS = { "diorisis" => "$.location", "glaux" => "$.tokens[0].line" }.freeze
       # The order holdings render in.
+      # const: the registry's four roles in display order, not a corpus claim
       ROLE_ORDER = %w[edition translation excerpt witness].freeze
 
       # One other holding of a work, as the show line names it.
