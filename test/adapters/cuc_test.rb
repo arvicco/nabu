@@ -4,19 +4,21 @@ require "test_helper"
 require "tmpdir"
 
 module Adapters
-  # Nabu::Adapters::Cuc (P31-4) — the Copenhagen Ugaritic Corpus over the
-  # text-fabric family: THIRD registrant, document = tablet (KTU number),
-  # passage = column + line (the corpus's own tablet/column/line citation
-  # grain), tokens at word grain carrying the per-sign transliteration +
-  # cuneiform lanes with the text-critical flags (cert/emen/alt/cont)
-  # verbatim. Fixtures are byte-verbatim tf/0.2.8 slices of ten tablets at
-  # upstream commit 0408967b — see test/fixtures/cuc/README.md for the trim
-  # recipe and why each tablet was chosen.
+  # Nabu::Adapters::Cuc — the Copenhagen Ugaritic Corpus over the
+  # text-fabric family at the tf/0.4.0 pin: document = tablet (KTU or RIH
+  # number), passage = column + line, text = {sign}{after} with upstream's
+  # word dividers, language at line grain (uga / xhu / akk / und), tokens
+  # at word grain over the per-sign lanes. Fixtures are byte-verbatim
+  # tf/0.4.0 slices of twelve tablets — see test/fixtures/cuc/README.md for
+  # the trim recipe and why each tablet was chosen — plus the WHOLE
+  # tablet.tf of both releases (test/fixtures/cuc/census/), the urn
+  # stability census.
   class CucTest < Minitest::Test
     include AdapterConformance
     include StoreTestDB
 
     FIXTURES = Nabu::TestSupport.fixtures("cuc")
+    CENSUS = File.join(FIXTURES, "census")
 
     def conformance_adapter
       Nabu::Adapters::Cuc.new
@@ -32,183 +34,234 @@ module Adapters
 
     # -- registry / manifest --------------------------------------------------
 
-    def test_registry_resolves_cuc_disabled_until_first_real_sync
+    def test_registry_resolves_cuc
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["cuc"]
       refute_nil entry, "cuc must be registered in config/sources/"
-      assert entry.wired, "flipped 2026-07-19 (owner sign-off: rebuild verified, all P31 sources on)"
+      assert entry.wired, "a live source re-pinned in place stays wired"
       assert_equal "manual", entry.sync_policy
       assert_equal "cuc", entry.adapter_class.manifest.id
     end
 
     def test_manifest_is_nc_with_the_british_spelled_licence_header_verbatim
       manifest = Nabu::Adapters::Cuc.manifest
-      assert_equal "nc", manifest.license_class, "CC BY-NC 4.0 in every .tf header → nc, the bhsa/dss posture"
+      assert_equal "nc", manifest.license_class, "CC BY-NC 4.0 in every .tf header → nc"
       assert_includes manifest.license,
-                      "@licence=Creative Commons Attribution-NonCommercial 4.0 International License",
-                      "the machine-readable header grant verbatim — NB upstream's British spelling of the key"
+                      "@licence=Creative Commons Attribution-NonCommercial 4.0 International License"
       assert_includes manifest.license, "http://creativecommons.org/licenses/by-nc/4.0/"
       assert_equal "text-fabric", manifest.parser_family
     end
 
+    def test_the_pin_is_the_tf_040_directory
+      assert_equal ["tf/0.4.0", "README.md"], Nabu::Adapters::Cuc::SPARSE_PATHS
+      dataset = Nabu::Adapters::TextFabric::Dataset.new(File.join(FIXTURES, "tf", "0.4.0"))
+      header = dataset.feature("otext").meta
+      assert_equal "0.4.0", header["version"]
+      assert_equal "{sign}{after}", header["fmt:text-orig-full"], "the divider now rides after the sign"
+      assert_equal "tablet,column,line_label", header["sectionFeatures"]
+    end
+
     # -- census (otype.tf rides the fixture WHOLE — the census of record) -----
 
-    def test_the_whole_otype_census_matches_the_briefed_numbers_exactly
-      dataset = Nabu::Adapters::TextFabric::Dataset.new(File.join(FIXTURES, "tf", "0.2.8"))
+    def test_the_whole_otype_census
+      dataset = Nabu::Adapters::TextFabric::Dataset.new(File.join(FIXTURES, "tf", "0.4.0"))
       counts = dataset.type_ranges.keys.to_h { |type| [type, dataset.type_count(type)] }
-      assert_equal 146_017, counts["sign"]
-      assert_equal 27_770, counts["word"]
-      assert_equal 7_616, counts["line"]
-      assert_equal 334, counts["column"]
-      assert_equal 279, counts["tablet"], "otype's count; upstream's README says '278 tablets' — otype wins"
+      assert_equal({ "sign" => 177_132, "alias" => 3, "boundary" => 1_417, "column" => 534,
+                     "line" => 9_554, "tablet" => 456, "word" => 33_012 }, counts,
+                   "456 tablets = upstream README's '456 texts' (366 KTU + 90 RIH II)")
+    end
+
+    # -- urn scheme and its stability across the re-pin ------------------------
+
+    def test_every_tablet_held_at_the_previous_pin_keeps_its_urn
+      held = tablet_names("tablet-0.2.8.tf")
+      current = tablet_names("tablet-0.4.0.tf")
+      assert_equal 279, held.size
+      assert_empty held - current, "no held tablet was renamed or dropped upstream"
+      held.each do |name|
+        number = name[/\AKTU (\d+\.\d+)\z/, 1]
+        refute_nil number, "every held name is KTU-shaped"
+        assert_equal "ktu-#{number}", Nabu::Adapters::Cuc.urn_tail(name),
+                     "the tf/0.2.8 urn of #{name} is unchanged"
+      end
+    end
+
+    def test_every_name_at_the_pin_mints_a_unique_urn
+      names = tablet_names("tablet-0.4.0.tf")
+      assert_equal 456, names.size
+      tails = names.map { |name| Nabu::Adapters::Cuc.urn_tail(name) }
+      refute_includes tails, nil, "every name is KTU- or RIH-shaped"
+      assert_equal tails.size, tails.uniq.size
+      assert_equal(15, names.count { |name| name.start_with?("RIH ") })
+    end
+
+    def test_rih_names_mint_the_dotted_shape_without_the_editions_brackets
+      assert_equal "rih-83.20C", Nabu::Adapters::Cuc.urn_tail("RIH 83/20C")
+      assert_equal "rih-84.14A", Nabu::Adapters::Cuc.urn_tail("RIH 84/14[A]")
+      assert_equal "rih-84.30B", Nabu::Adapters::Cuc.urn_tail("RIH 84/[30B]")
+      assert_equal "rih-86.03", Nabu::Adapters::Cuc.urn_tail("RIH 86/[03]")
+      assert_equal "rih-2001.01", Nabu::Adapters::Cuc.urn_tail("RIH 2001/01")
+      assert_nil Nabu::Adapters::Cuc.urn_tail("RS 24.244"), "any other shape is drift, never guessed"
     end
 
     # -- discover -------------------------------------------------------------
 
-    def test_discover_yields_one_ref_per_tablet_with_ktu_numbers_in_the_urn
+    def test_discover_yields_one_ref_per_tablet_with_text
       refs = conformance_adapter.discover(FIXTURES).to_a
       assert_equal %w[
-        urn:nabu:cuc:ktu-1.105
-        urn:nabu:cuc:ktu-1.15
-        urn:nabu:cuc:ktu-1.172
-        urn:nabu:cuc:ktu-1.21
-        urn:nabu:cuc:ktu-1.24
-        urn:nabu:cuc:ktu-1.43
-        urn:nabu:cuc:ktu-1.50
-        urn:nabu:cuc:ktu-1.54
-        urn:nabu:cuc:ktu-1.7
-        urn:nabu:cuc:ktu-2.103
-      ], refs.map(&:id), "tablet.tf names ('KTU 1.24', censused uniformly of that shape) mint ktu-<n>"
-      assert_equal "KTU 1.24", refs.find { |r| r.id.end_with?("ktu-1.24") }.metadata["tablet"]
+        urn:nabu:cuc:ktu-1.111 urn:nabu:cuc:ktu-1.152 urn:nabu:cuc:ktu-1.21 urn:nabu:cuc:ktu-1.24
+        urn:nabu:cuc:ktu-1.54 urn:nabu:cuc:ktu-1.73 urn:nabu:cuc:ktu-2.54 urn:nabu:cuc:ktu-3.12
+        urn:nabu:cuc:ktu-9.452 urn:nabu:cuc:rih-83.20C urn:nabu:cuc:rih-84.14A
+      ], refs.map(&:id)
+      assert_equal "RIH 84/14[A]", refs.find { |r| r.id.end_with?("rih-84.14A") }.metadata["tablet"]
+    end
+
+    def test_a_tablet_without_lines_is_skipped_by_rule_and_counted
+      skips = conformance_adapter.discovery_skips(FIXTURES)
+      assert_equal 1, skips.skipped_by_rule, "KTU 1.150 is one synthetic slot and no line at this release"
+      assert_equal 0, skips.unrecognized
+      assert_includes skips.notes.join, "KTU 1.150"
     end
 
     def test_discover_yields_nothing_from_a_workdir_without_the_pinned_dataset
-      Dir.mktmpdir { |dir| assert_empty conformance_adapter.discover(dir).to_a }
-    end
-
-    # -- documents and passages ----------------------------------------------
-
-    def test_documents_carry_the_tablet_column_line_grain
-      assert_equal 136, parse_urn("urn:nabu:cuc:ktu-1.15").size, "Keret: 136 lines across columns I-VI"
-      assert_equal 50, parse_urn("urn:nabu:cuc:ktu-1.24").size, "Nikkal"
-      assert_equal 33, parse_urn("urn:nabu:cuc:ktu-2.103").size, "a letter — the KTU 2 epistolary lane"
-      assert_equal 53, parse_urn("urn:nabu:cuc:ktu-1.7").size, "56 lines minus the 3 whitespace-only renders"
-      assert_equal 13, parse_urn("urn:nabu:cuc:ktu-1.54").size, "14 lines minus 1 whitespace-only render"
-    end
-
-    def test_documents_are_uniformly_ugaritic
-      %w[urn:nabu:cuc:ktu-1.15 urn:nabu:cuc:ktu-2.103].each do |urn|
-        document = parse_urn(urn)
-        assert_equal "uga", document.language, "language.tf says Ugaritic for every word (censused)"
-        assert(document.all? { |passage| passage.language == "uga" })
+      Dir.mktmpdir do |dir|
+        assert_empty conformance_adapter.discover(dir).to_a
+        assert_equal 0, conformance_adapter.discovery_skips(dir).skipped_by_rule
       end
     end
 
-    def test_passage_urns_cite_column_and_line
-      keret = parse_urn("urn:nabu:cuc:ktu-1.15")
-      assert_equal "urn:nabu:cuc:ktu-1.15:I.1", keret.passages.first.urn
-      columns = keret.passages.map { |p| p.annotations["column"] }.uniq
-      assert_equal %w[I II III IV V VI], columns, "the corpus's own roman-numeral column labels"
-      danil = parse_urn("urn:nabu:cuc:ktu-1.21")
-      assert_includes danil.passages.map(&:urn), "urn:nabu:cuc:ktu-1.21:II.1"
-      assert_includes danil.passages.map(&:urn), "urn:nabu:cuc:ktu-1.21:V.1",
-                      "line 1 exists in BOTH columns — the column citation disambiguates"
-    end
+    # -- text: {sign}{after} --------------------------------------------------
 
-    def test_the_trailing_space_column_label_is_stripped_in_the_urn_but_verbatim_in_annotations
-      passage = passage_at("urn:nabu:cuc:ktu-1.50", "urn:nabu:cuc:ktu-1.50:I.1")
-      assert_equal "I ", passage.annotations["column"],
-                   "KTU 1.50's column label carries upstream's trailing space — kept verbatim"
-      assert_equal 1, passage.annotations["line"]
-    end
-
-    def test_line_text_is_the_corpus_own_sign_stream_rendering
+    def test_line_text_carries_upstreams_word_dividers
       passage = passage_at("urn:nabu:cuc:ktu-1.24", "urn:nabu:cuc:ktu-1.24:I.1")
-      assert_equal "ašr  nkl w ib", passage.text,
-                   "otext's text-orig-full = {sign} per slot, byte-verbatim, trailing whitespace stripped"
-      damaged = passage_at("urn:nabu:cuc:ktu-1.7", "urn:nabu:cuc:ktu-1.7:I.1")
-      assert_equal "                               xxx", damaged.text,
-                   "leading spaces are tablet position, x is the corpus's illegible-sign letter — kept"
-      dashes = passage_at("urn:nabu:cuc:ktu-2.103", "urn:nabu:cuc:ktu-2.103:I.27")
-      assert_equal "---", dashes.text, "upstream's dash signs render as shipped"
+      assert_equal "ašr . nkl w ib .", passage.text,
+                   "text-orig-full = {sign}{after}; the divider is the after-material of a space slot"
     end
 
-    def test_side_labels_ride_annotations_verbatim_including_upstream_whitespace_quirks
-      assert_equal "rev.\t", passage_at("urn:nabu:cuc:ktu-1.43", "urn:nabu:cuc:ktu-1.43:I.1")
-        .annotations["side"], "KTU 1.43's tab-suffixed side label, byte-verbatim"
-      assert_equal "rev.?", passage_at("urn:nabu:cuc:ktu-1.172", "urn:nabu:cuc:ktu-1.172:I.17")
-        .annotations["side"], "the uncertain-side label (lines 17-31 of the tablet), verbatim"
-      assert_equal "le.e.", passage_at("urn:nabu:cuc:ktu-1.21", "urn:nabu:cuc:ktu-1.21:II.1")
-        .annotations["side"]
+    def test_leading_gap_positions_and_breaks_render_as_shipped
+      assert_equal "   w kbdt . t", passage_at("urn:nabu:cuc:ktu-1.73", "urn:nabu:cuc:ktu-1.73:I.12").text
+      assert_equal "bn . x…", passage_at("urn:nabu:cuc:rih-83.20C", "urn:nabu:cuc:rih-83.20C:II.1").text
     end
 
-    # -- tokens: word grain over the sign-slot lanes --------------------------
+    def test_whitespace_only_lines_are_skipped_and_recorded
+      assert_equal ["I.7", "I.8"], parse_urn("urn:nabu:cuc:ktu-2.54").metadata["empty_lines"]
+      assert_equal ["I.5"], parse_urn("urn:nabu:cuc:ktu-1.54").metadata["empty_lines"]
+      refute parse_urn("urn:nabu:cuc:ktu-1.24").metadata.key?("empty_lines")
+    end
+
+    # -- language: word grain upstream, line grain here -----------------------
+
+    def test_a_hurrian_tablet_is_xhu_on_document_and_passages
+      document = parse_urn("urn:nabu:cuc:ktu-1.54")
+      assert_equal "xhu", document.language, "language.tf says Hurrian for every word of KTU 1.54"
+      assert(document.all? { |passage| passage.language == "xhu" })
+      assert_equal "Hurrian", document.metadata["tablet_language"]
+      assert_equal ["xhu"], document.metadata["languages"]
+    end
+
+    def test_a_mixed_tablet_carries_each_lines_own_language
+      document = parse_urn("urn:nabu:cuc:ktu-1.73")
+      languages = document.passages.map(&:language)
+      assert_equal (%w[akk] * 7) + (%w[uga] * 11), languages, "lines 1-7 Akkadian, 8-18 Ugaritic"
+      assert_equal "uga", document.language, "the majority of the assigned words (29 uga, 20 akk)"
+      assert_equal %w[akk uga], document.metadata["languages"]
+      assert_equal "Akkadian and Ugaritic", document.metadata["tablet_language"]
+    end
+
+    def test_lines_with_no_assigned_language_in_a_two_language_tablet_are_undetermined
+      document = parse_urn("urn:nabu:cuc:ktu-1.111")
+      assert_equal (%w[und] * 13) + (%w[uga] * 11), document.passages.map(&:language),
+                   "upstream leaves lines 1-13 unassigned: 'Hurrian and Ugaritic' never says which word"
+      assert_equal "uga", document.language
+      assert_equal ["uga"], document.metadata["languages"], "und is not a claim and stays out of the facet"
+    end
+
+    def test_an_ugaritic_tablet_stays_uga
+      document = parse_urn("urn:nabu:cuc:ktu-1.24")
+      assert_equal "uga", document.language
+      assert(document.all? { |passage| passage.language == "uga" })
+    end
+
+    # -- citation --------------------------------------------------------------
+
+    def test_passage_urns_cite_column_and_line_label
+      assert_equal "urn:nabu:cuc:ktu-1.24:I.1", parse_urn("urn:nabu:cuc:ktu-1.24").passages.first.urn
+      assert_equal "urn:nabu:cuc:rih-83.20C:II.1", parse_urn("urn:nabu:cuc:rih-83.20C").passages.first.urn
+    end
+
+    def test_a_fragment_column_strips_whitespace_in_the_urn_only
+      passage = passage_at("urn:nabu:cuc:ktu-1.152", "urn:nabu:cuc:ktu-1.152:fragm.b.4")
+      assert_equal "fragm. b", passage.annotations["column"]
+      assert_equal 4, passage.annotations["line"]
+      refute passage.annotations.key?("line_label"), "line_label equals the line number — not repeated"
+    end
+
+    # -- line features and boundaries -----------------------------------------
+
+    def test_line_features_ride_annotations_verbatim
+      passage = passage_at("urn:nabu:cuc:ktu-9.452", "urn:nabu:cuc:ktu-9.452:I.2")
+      assert_equal "obv.", passage.annotations["surface"]
+      assert_equal "True", passage.annotations["surface_cert"]
+      assert_equal "Recto", passage.annotations["surface_source"], "the RIH II edition's own label"
+      assert_equal "relative", passage.annotations["numbering"]
+    end
+
+    def test_boundaries_ride_the_line_they_follow_or_precede
+      ruling = passage_at("urn:nabu:cuc:ktu-1.24", "urn:nabu:cuc:ktu-1.24:I.39")
+      assert_equal [{ "kind" => "ruling", "source" => "---------------", "position" => "after" }],
+                   ruling.annotations["boundaries"]
+      opening = passage_at("urn:nabu:cuc:ktu-9.452", "urn:nabu:cuc:ktu-9.452:I.1")
+      assert_equal [{ "kind" => "break", "source" => "………………", "position" => "before" }],
+                   opening.annotations["boundaries"], "no preceding line: rides the line it precedes"
+    end
+
+    def test_boundaries_touching_no_line_ride_document_metadata
+      loose = parse_urn("urn:nabu:cuc:ktu-1.21").metadata["boundaries"]
+      refute_empty loose
+      assert(loose.all? { |b| b == { "kind" => "break", "source" => "…" } })
+    end
+
+    # -- tokens ----------------------------------------------------------------
 
     def test_tokens_carry_word_features_and_the_per_sign_lanes
-      passage = passage_at("urn:nabu:cuc:ktu-1.24", "urn:nabu:cuc:ktu-1.24:I.1")
-      token = passage.annotations["tokens"].find { |t| t["n"] == 166_592 }
-      assert_equal "ašr", token["form"], "g_cons — the consonantal word"
-      assert_equal ".", token["trailer"], "the transliterated word divider"
-      assert_equal "𐎟", token["utrailer"], "the cuneiform word divider"
+      token = passage_at("urn:nabu:cuc:ktu-1.24", "urn:nabu:cuc:ktu-1.24:I.1").annotations["tokens"].first
+      assert_equal "ašr", token["form"]
+      assert_equal "lexical", token["type"]
+      assert_equal ".", token["trailer"]
+      assert_equal "𐎟", token["utrailer"]
       signs = token["signs"]
-      assert_equal [%w[a 𐎀], %w[š 𐎌], %w[r 𐎗], [" ", " "], [" ", " "]],
-                   signs.map { |s| [s["sign"], s["usign"]] },
-                   "every slot of the word rides, transliteration beside cuneiform, spaces included"
-      assert_equal %w[False False True], signs.first(3).map { |s| s["cert"] },
-                   "KTU's italic-uncertainty per sign, upstream's own True/False strings verbatim"
-      refute signs.last.key?("cert"), "space slots carry no certainty — absent is absent"
+      assert_equal([%w[a 𐎀], %w[š 𐎌], %w[r 𐎗], [" ", " "], [" ", " "]], signs.map { |s| [s["sign"], s["usign"]] })
+      assert_equal(%w[False False True], signs.first(3).map { |s| s["cert"] })
+      assert_equal({ "sign" => " ", "usign" => " ", "after" => ".", "uafter" => "𐎟", "type" => "sep" }, signs[3],
+                   "the divider rides the slot it follows, in both scripts")
     end
 
-    def test_restored_signs_ride_the_emen_lane_verbatim
-      passage = passage_at("urn:nabu:cuc:ktu-1.50", "urn:nabu:cuc:ktu-1.50:I.1")
-      restored = passage.annotations["tokens"].flat_map { |t| t["signs"] }.filter_map { |s| s["emen"] }
-      assert_includes restored, "restored", "bracket-restored signs carry emen=restored"
+    # -- tablet metadata and mined axes ---------------------------------------
+
+    def test_ras_ibn_hani_texts_carry_their_citation_and_findspot
+      rih = parse_urn("urn:nabu:cuc:rih-83.20C")
+      assert_equal "RIH 83/20C", rih.title
+      assert_equal "RIH 83/20C", rih.metadata["rih"]
+      assert_equal "RIH II", rih.metadata["edition"]
+      assert_equal "Ras Ibn Hani", rih.metadata["findspot"]
+      refute rih.metadata.key?("ktu_category"), "a RIH-named tablet has no KTU division"
+
+      ktu_named = parse_urn("urn:nabu:cuc:ktu-9.452")
+      assert_equal "RIH 80/04", ktu_named.metadata["rih"], "a Ras Ibn Hani text named by its KTU number"
+      assert_equal "Ras Ibn Hani", ktu_named.metadata["findspot"]
+      assert_equal "KTU 9", ktu_named.metadata["ktu_category"]
     end
 
-    def test_the_rarer_emendation_degrees_ride_verbatim
-      missing = passage_at("urn:nabu:cuc:ktu-1.24", "urn:nabu:cuc:ktu-1.24:I.15")
-      assert_includes missing.annotations["tokens"].flat_map { |t| t["signs"] }.filter_map { |s| s["emen"] },
-                      "missing", "KTU 1.24 line 15 carries emen=missing signs"
-      remark = passage_at("urn:nabu:cuc:ktu-1.54", "urn:nabu:cuc:ktu-1.54:I.6")
-      assert_includes remark.annotations["tokens"].flat_map { |t| t["signs"] }.filter_map { |s| s["emen"] },
-                      "remark"
-      redundant = passage_at("urn:nabu:cuc:ktu-1.105", "urn:nabu:cuc:ktu-1.105:I.11")
-      assert_includes redundant.annotations["tokens"].flat_map { |t| t["signs"] }.filter_map { |s| s["emen"] },
-                      "redundant"
+    def test_ktu_tablets_carry_their_catalogue_division_and_no_findspot
+      metadata = parse_urn("urn:nabu:cuc:ktu-2.54").metadata
+      assert_equal "KTU 2", metadata["ktu_category"]
+      refute metadata.key?("findspot"), "KTU spans Ugarit, Ras Ibn Hani and other places — never guessed"
     end
 
-    def test_alternative_readings_and_line_continuations_ride_per_sign
-      alt_line = passage_at("urn:nabu:cuc:ktu-1.21", "urn:nabu:cuc:ktu-1.21:II.8")
-      alt_sign = alt_line.annotations["tokens"].flat_map { |t| t["signs"] }.find { |s| s["alt"] }
-      assert_equal "l", alt_sign["sign"]
-      assert_equal "b", alt_sign["alt"], "upstream's alternative reading for the sign, verbatim"
-      cont_line = passage_at("urn:nabu:cuc:ktu-1.43", "urn:nabu:cuc:ktu-1.43:I.2")
-      cont = cont_line.annotations["tokens"].flat_map { |t| t["signs"] }.filter_map { |s| s["cont"] }
-      assert_equal %w[continued continued continued], cont,
-                   "the ilm signs of line 2 are marked as a line continuation"
-    end
-
-    # -- whitespace-only lines (72 corpus-wide) -------------------------------
-
-    def test_whitespace_only_lines_are_skipped_and_recorded_in_document_metadata
-      damaged = parse_urn("urn:nabu:cuc:ktu-1.7")
-      assert_equal ["I.48", "I.50", "I.53"], damaged.metadata["empty_lines"],
-                   "fully illegible lines render whitespace-only via {sign}: skipped, never faked, listed"
-      refute_includes damaged.passages.map(&:urn), "urn:nabu:cuc:ktu-1.7:I.48"
-      assert_equal ["I.5"], parse_urn("urn:nabu:cuc:ktu-1.54").metadata["empty_lines"]
-      refute parse_urn("urn:nabu:cuc:ktu-1.24").metadata.key?("empty_lines"),
-             "a tablet with no such lines carries no key — absent is absent"
-    end
-
-    # -- tablet metadata ------------------------------------------------------
-
-    def test_tablet_info_rides_document_metadata_verbatim
-      damaged = parse_urn("urn:nabu:cuc:ktu-1.7")
-      assert_includes damaged.metadata["info"], "Tablet KTU 1.7 is very damaged",
-                      "upstream's tablet_info note (the Pardee citation) verbatim"
-      refute parse_urn("urn:nabu:cuc:ktu-1.24").metadata.key?("info")
-      assert_equal "KTU 1.7", damaged.metadata["tablet"]
-      assert_equal "KTU 1.7", damaged.title
+    def test_a_superseded_ktu_number_rides_the_tablet_holding_its_text
+      metadata = parse_urn("urn:nabu:cuc:ktu-3.12").metadata
+      assert_equal [{ "alias" => "KTU 2.19", "target" => "KTU 3.12", "source" => "2.19 [= now KTU³ 3.12]" }],
+                   metadata["catalogue_aliases"]
     end
 
     # -- idempotency ----------------------------------------------------------
@@ -218,7 +271,7 @@ module Adapters
       source = cuc_source
       first = Nabu::Store::Loader.new(db: catalog, source: source)
                                  .load_from(conformance_adapter, workdir: FIXTURES, full: true)
-      assert_equal 10, first.added
+      assert_equal 11, first.added
       assert_equal 0, first.errored
 
       counts = [catalog[:documents].count, catalog[:passages].count]
@@ -231,6 +284,12 @@ module Adapters
     end
 
     private
+
+    # The tablet names of a WHOLE tablet.tf census file, read through the
+    # family's own .tf reader.
+    def tablet_names(file)
+      Nabu::Adapters::TextFabric::Feature.load(File.join(CENSUS, file)).each_pair.map { |_node, name| name }
+    end
 
     def parse_urn(urn)
       adapter = conformance_adapter

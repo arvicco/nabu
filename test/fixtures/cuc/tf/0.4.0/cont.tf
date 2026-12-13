@@ -1,18 +1,11 @@
 @node
-@convertedToTextFabricBy=Martijn Naaijer and Christian Canu Højgaard
 @dataset=cuc
 @datasetName=Copenhagen Ugarit Corpus
 @description=line continuation
-@encodedBy=Christian Canu Højgaard and Martijn Naaijer
 @licence=Creative Commons Attribution-NonCommercial 4.0 International License
 @licenceUrl=http://creativecommons.org/licenses/by-nc/4.0/
-@manuscripts=
-@source=
 @valueType=str
-@version=0.2.8
+@version=0.4.0
 @writtenBy=Text-Fabric
-@dateWritten=2026-07-14T10:16:35+00:00Z
+@dateWritten=2026-11-24T15:56:50+00:00Z
 
-64886	continued
-continued
-continued

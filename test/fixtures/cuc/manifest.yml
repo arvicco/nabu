@@ -2,90 +2,207 @@
 # test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
 #
 # otype.tf and otext.tf are byte-verbatim WHOLES (drift there is real
-# drift); every other file is a documented TRIM of a larger upstream
-# feature file (whole: false — a fresh GET returns the full file and is
-# fetched for URL-liveness only, never byte-compared). adapter_test is null:
-# the CUC adapter test asserts slice-level counts, which untrimmed upstream
-# files would false-fail. Re-trim per the README table after any refresh.
-# Pinned upstream commit:
-# 0408967b1808c1f22c69e299d302b1e7b5e26354 (main, retrieved 2026-07-19).
+# drift), and so are the two census files (the whole tablet.tf of tf/0.2.8
+# and tf/0.4.0 — the urn-stability census); every other file is a
+# documented TRIM of a larger upstream feature file (whole: false — a fresh
+# GET returns the full file and is fetched for URL-liveness only, never
+# byte-compared). adapter_test is null: the CUC adapter test asserts
+# slice-level counts, which untrimmed upstream files would false-fail.
+# Re-trim per the README table after any refresh. Upstream commit at
+# retrieval: 039e5370eb297c06d34e0e9d67d0e954f8a36a69 (main, 2026-12-13).
 source: cuc
 adapter_test:
-retrieved: 2026-07-19
+retrieved: 2026-12-13
 files:
-  - path: tf/0.2.8/alt.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/alt.tf
+  - path: tf/0.4.0/after.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/after.tf
     whole: false
-    trim: slice sign entries (146587 B -> 517 B)
-  - path: tf/0.2.8/cert.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/cert.tf
+    trim: slice of the twelve fixture tablets (133163 B -> 1980 B)
+  - path: tf/0.4.0/alt.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/alt.tf
     whole: false
-    trim: slice sign entries (478896 B -> 29534 B)
-  - path: tf/0.2.8/column.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/column.tf
+    trim: slice of the twelve fixture tablets (184055 B -> 435 B)
+  - path: tf/0.4.0/boundary_kind.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/boundary_kind.tf
     whole: false
-    trim: slice column entries (1200 B -> 566 B)
-  - path: tf/0.2.8/cont.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/cont.tf
+    trim: slice of the twelve fixture tablets (9704 B -> 756 B)
+  - path: tf/0.4.0/boundary_next.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/boundary_next.tf
     whole: false
-    trim: slice sign entries (147403 B -> 504 B)
-  - path: tf/0.2.8/emen.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/emen.tf
+    trim: slice of the twelve fixture tablets (9618 B -> 665 B)
+  - path: tf/0.4.0/boundary_prev.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/boundary_prev.tf
     whole: false
-    trim: slice sign entries (563793 B -> 26052 B)
-  - path: tf/0.2.8/g_cons.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/g_cons.tf
+    trim: slice of the twelve fixture tablets (10010 B -> 679 B)
+  - path: tf/0.4.0/boundary_source.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/boundary_source.tf
     whole: false
-    trim: slice word entries (124223 B -> 7229 B)
-  - path: tf/0.2.8/language.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/language.tf
+    trim: slice of the twelve fixture tablets (25230 B -> 1289 B)
+  - path: tf/0.4.0/catalogue_alias.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/catalogue_alias.tf
     whole: false
-    trim: slice word entries (250396 B -> 13563 B)
-  - path: tf/0.2.8/line.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/line.tf
+    trim: slice of the twelve fixture tablets (370 B -> 353 B)
+  - path: tf/0.4.0/catalogue_alias_source.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/catalogue_alias_source.tf
     whole: false
-    trim: slice line entries (20566 B -> 1584 B)
-  - path: tf/0.2.8/oslots.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/oslots.tf
+    trim: slice of the twelve fixture tablets (428 B -> 374 B)
+  - path: tf/0.4.0/catalogue_target.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/catalogue_target.tf
     whole: false
-    trim: slice column/line/tablet/word nodes, gap-anchored entries (448752 B -> 23453 B)
-  - path: tf/0.2.8/otext.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/otext.tf
+    trim: slice of the twelve fixture tablets (388 B -> 363 B)
+  - path: tf/0.4.0/cert.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/cert.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (572090 B -> 10813 B)
+  - path: tf/0.4.0/column.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/column.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (1589 B -> 524 B)
+  - path: tf/0.4.0/cont.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/cont.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (183946 B -> 319 B)
+  - path: tf/0.4.0/emen.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/emen.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (700135 B -> 7847 B)
+  - path: tf/0.4.0/erratum.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/erratum.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (2357 B -> 481 B)
+  - path: tf/0.4.0/fragment.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/fragment.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (409 B -> 396 B)
+  - path: tf/0.4.0/g_cons.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/g_cons.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (146536 B -> 2870 B)
+  - path: tf/0.4.0/ktu.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/ktu.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (1166 B -> 372 B)
+  - path: tf/0.4.0/language.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/language.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (294739 B -> 5141 B)
+  - path: tf/0.4.0/line.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/line.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (25080 B -> 807 B)
+  - path: tf/0.4.0/line_label.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/line_label.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (25195 B -> 922 B)
+  - path: tf/0.4.0/line_mark.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/line_mark.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (478 B -> 337 B)
+  - path: tf/0.4.0/line_mark_cert.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/line_mark_cert.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (477 B -> 334 B)
+  - path: tf/0.4.0/number.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/number.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (432 B -> 351 B)
+  - path: tf/0.4.0/numbering.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/numbering.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (32235 B -> 873 B)
+  - path: tf/0.4.0/oslots.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/oslots.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (560299 B -> 10144 B)
+  - path: tf/0.4.0/otext.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/otext.tf
     whole: true
     trim:
-  - path: tf/0.2.8/otype.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/otype.tf
+  - path: tf/0.4.0/otype.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/otype.tf
     whole: true
     trim:
-  - path: tf/0.2.8/side.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/side.tf
+  - path: tf/0.4.0/rih.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/rih.tf
     whole: false
-    trim: slice line entries (41299 B -> 2664 B)
-  - path: tf/0.2.8/sign.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/sign.tf
+    trim: slice of the twelve fixture tablets (1473 B -> 414 B)
+  - path: tf/0.4.0/sign.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/sign.tf
     whole: false
-    trim: slice sign entries (316599 B -> 15800 B)
-  - path: tf/0.2.8/tablet.tf
+    trim: slice of the twelve fixture tablets (383232 B -> 6287 B)
+  - path: tf/0.4.0/sign_index.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/sign_index.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (370 B -> 346 B)
+  - path: tf/0.4.0/sign_source.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/sign_source.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (583 B -> 359 B)
+  - path: tf/0.4.0/source_edition.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/source_edition.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (953 B -> 358 B)
+  - path: tf/0.4.0/surface.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/surface.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (48666 B -> 1253 B)
+  - path: tf/0.4.0/surface_cert.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/surface_cert.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (48220 B -> 1260 B)
+  - path: tf/0.4.0/surface_source.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/surface_source.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (4812 B -> 424 B)
+  - path: tf/0.4.0/synthetic.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/synthetic.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (15210 B -> 880 B)
+  - path: tf/0.4.0/tablet.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/tablet.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (4583 B -> 515 B)
+  - path: tf/0.4.0/tablet@rih.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/tablet@rih.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (4989 B -> 728 B)
+  - path: tf/0.4.0/tablet_info.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/tablet_info.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (859 B -> 331 B)
+  - path: tf/0.4.0/tablet_language.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/tablet_language.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (4634 B -> 719 B)
+  - path: tf/0.4.0/trailer.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/trailer.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (49342 B -> 1664 B)
+  - path: tf/0.4.0/trailer_emen.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/trailer_emen.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (47208 B -> 400 B)
+  - path: tf/0.4.0/type.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/type.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (1119660 B -> 17811 B)
+  - path: tf/0.4.0/uafter.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/uafter.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (181129 B -> 2570 B)
+  - path: tf/0.4.0/usign.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/usign.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (611650 B -> 10058 B)
+  - path: tf/0.4.0/utrailer.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/utrailer.tf
+    whole: false
+    trim: slice of the twelve fixture tablets (97306 B -> 2252 B)
+  - path: census/tablet-0.2.8.tf
     url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/tablet.tf
-    whole: false
-    trim: slice tablet entries (3036 B -> 617 B)
-  - path: tf/0.2.8/tablet_info.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/tablet_info.tf
-    whole: false
-    trim: slice tablet entries (1008 B -> 902 B)
-  - path: tf/0.2.8/trailer.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/trailer.tf
-    whole: false
-    trim: slice word entries (42162 B -> 4094 B)
-  - path: tf/0.2.8/trailer_emen.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/trailer_emen.tf
-    whole: false
-    trim: slice word entries (51342 B -> 3170 B)
-  - path: tf/0.2.8/usign.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/usign.tf
-    whole: false
-    trim: slice sign entries (506695 B -> 25869 B)
-  - path: tf/0.2.8/utrailer.tf
-    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.2.8/utrailer.tf
-    whole: false
-    trim: slice word entries (83865 B -> 5783 B)
+    whole: true
+    trim:
+  - path: census/tablet-0.4.0.tf
+    url: https://raw.githubusercontent.com/DT-UCPH/cuc/main/tf/0.4.0/tablet.tf
+    whole: true
+    trim:
