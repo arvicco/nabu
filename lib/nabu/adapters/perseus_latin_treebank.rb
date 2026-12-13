@@ -193,7 +193,9 @@ module Nabu
       end
 
       def ref(path)
-        cts = File.open(path, "r") { |io| io.read(2048) }.to_s[CTS_ATTRIBUTE, 1]
+        cts = SourceRead.binary_file(path) do |io|
+          io.read(2048)
+        end.to_s.force_encoding(Encoding::UTF_8).scrub[CTS_ATTRIBUTE, 1]
         id = cts || "urn:nabu:perseus-latin-treebank:#{File.basename(path, '.xml')}"
         DocumentRef.new(source_id: manifest.id, id: id, path: File.expand_path(path))
       end

@@ -280,14 +280,17 @@ module Nabu
         cts = File.join(File.dirname(path, 2), "__cts__.xml")
         return nil unless File.file?(cts)
 
-        squash(Nokogiri::XML(File.read(cts, encoding: "UTF-8")).at_xpath("//ti:textgroup/ti:groupname", CTS_NS)&.text)
+        squash(Nokogiri::XML(SourceRead.utf8_file(cts, label: "digilibLT cts record")).at_xpath(
+          "//ti:textgroup/ti:groupname", CTS_NS
+        )&.text)
       end
 
       def work_title(path)
         cts = File.join(File.dirname(path), "__cts__.xml")
         return nil unless File.file?(cts)
 
-        squash(Nokogiri::XML(File.read(cts, encoding: "UTF-8")).at_xpath("//ti:work/ti:title", CTS_NS)&.text)
+        squash(Nokogiri::XML(SourceRead.utf8_file(cts, label: "digilibLT cts record")).at_xpath("//ti:work/ti:title",
+                                                                                                CTS_NS)&.text)
       end
 
       # The classDecl categories' English labels (digilibLT's subject
