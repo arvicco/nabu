@@ -887,6 +887,10 @@ end
 # And the incident-register status probe (Nabu::Ops::IncidentRegisterCheck):
 # every incident row's (`## <sigil>I-n ·`) bracketed suffix must carry OPEN, CLOSED,
 # FIX-STAGED or MITIGATED — a row without one fails, named; no register skips.
+# And the backup-age probe (Nabu::Ops::BackupAgeCheck): the nightly
+# backup's last verified generation older than 7 days, or the second copy
+# (the whole-library export) older than 30, fails, named; a box that keeps
+# no backups (no target, no run on record) skips.
 # And the embed-staleness probe (Nabu::Ops::EmbedStalenessCheck) —
 # INFORMATIONAL, never fails: the newest embed stamp in vectors.sqlite3
 # held against the newest source addition (first succeeded ledger run);
@@ -981,6 +985,16 @@ namespace :boards do
     cadence = Nabu::Ops::ProofCadence::Check.new(local_dir: File.expand_path("local", __dir__)).run
     cadence.findings.each { |finding| puts "STALE  proof cadence #{finding}" }
 
+    # The backup alarm: each copy's last VERIFIED backup against its
+    # threshold (the nightly volume generation; the whole-library export
+    # for the second box). Overdue = STALE; within = a NOTE line.
+    require_relative "lib/nabu/ops/backup_age_check"
+    backup_config = Nabu::Config.load
+    backups = Nabu::Ops::BackupAgeCheck.new(ledger_path: backup_config.history_path,
+                                            target: backup_config.backup_target).run
+    backups.findings.each { |finding| puts "STALE  #{finding}" }
+    backups.notes.each { |note| puts "NOTE  #{note}" }
+
     # Informational (never joins the failures): the vectors' catch-up is an
     # owner-fired run, so a lag is a fact to see, not a gate to fail.
     require_relative "lib/nabu/ops/embed_staleness_check"
@@ -1017,6 +1031,7 @@ namespace :boards do
     failures << "#{readiness.findings.size} never-synced source(s)" unless readiness.clean?
     failures << "#{liveness.findings.size} never-compiled lect rule(s)" unless liveness.clean?
     failures << "#{cadence.findings.size} overdue standing proof(s)" unless cadence.clean?
+    failures << "#{backups.findings.size} overdue backup copy(ies)" unless backups.clean?
     abort "boards:check — #{failures.join(', ')}" unless failures.empty?
 
     puts "boards:check — #{report.registers.size} register header(s) current: #{report.registers.join(', ')}"

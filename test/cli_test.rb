@@ -3566,11 +3566,38 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(["backup", "--to", target, "--allow-unmounted"]) }
 
       assert_nil status, "a clean backup exits 0"
-      assert_match(/Backup → #{Regexp.escape(target)}/, out)
-      assert_match(/canonical\s+ok/, out)
-      assert_match(/OK\b/, out)
-      assert File.exist?(File.join(target, "canonical", "corpus", "one.txt"))
-      assert File.exist?(File.join(target, "config", "sources.yml"))
+      assert_match(/Backup → #{Regexp.escape(target)}  generation \d{8}T\d{6}Z/, out)
+      assert_match(/canonical\s+ok .*✓ verified/, out)
+      assert_match(/instance homes carried: the history ledger/, out)
+      assert_match(/verified, OK\b/, out)
+      assert_match(/^backup: last verified \d{4}-\d{2}-\d{2} \(today\) → #{Regexp.escape(target)}/, out)
+      assert_equal 1, Dir.glob(File.join(target, "generations", "*", "canonical", "corpus", "one.txt")).size
+      assert_equal 1, Dir.glob(File.join(target, "generations", "*", "config", "sources.yml")).size
+    end
+  end
+
+  # The record a run leaves is what --status reads: the ledger rows, the
+  # generations on the target, and each copy's verdict — exit 1 while a
+  # copy is overdue (here the second copy: no whole-library export yet).
+  def test_backup_status_reads_the_record_and_fails_while_a_copy_is_overdue
+    with_backup_env do |config, target|
+      with_config(config) { run_cli(["backup", "--to", target, "--allow-unmounted"]) }
+      out, err, status = with_config(config) { run_cli(["backup", "--status", "--to", target]) }
+
+      assert_match(/backup runs \(newest first\):\n  \d{4}-\d{2}-\d{2}  volume\s+succeeded .*verified → /, out)
+      assert_match(/generations at .*generations:\n  \d{8}T\d{6}Z  verified/, out)
+      assert_match(/^backup: last verified .*\(today\)/, out)
+      assert_match(/^⚠ second copy: no verified second copy on record/, out)
+      assert_equal 1, status
+      assert_match(/second copy overdue/, err)
+    end
+  end
+
+  def test_backup_status_without_any_record_fails_loudly
+    with_backup_env do |config, target|
+      out, _err, status = with_config(config) { run_cli(["backup", "--status", "--to", target]) }
+      assert_match(/no backup on record/, out)
+      assert_equal 1, status
     end
   end
 
@@ -3580,7 +3607,8 @@ class CLITest < Minitest::Test
 
       assert_nil status
       assert_match(/dry run/i, out)
-      refute File.exist?(File.join(target, "canonical")), "dry-run writes nothing"
+      assert_match(/space: the new generation needs ≈ /, out)
+      refute File.exist?(target), "dry-run writes nothing"
     end
   end
 
@@ -3597,7 +3625,7 @@ class CLITest < Minitest::Test
 
       assert_equal 1, status
       assert_match(/volume not mounted/i, err)
-      refute File.exist?(File.join(target, "canonical"))
+      refute File.exist?(File.join(target, "generations"))
     end
   end
 
@@ -3608,6 +3636,9 @@ class CLITest < Minitest::Test
     refute_match(/skip-derived/, out,
                  "the derived convenience tier is gone (owner ruling 2026-08-16) — db/ is never backed up")
     assert_match(/NEVER backed up/i, out, "the help states the db/ exclusion plainly")
+    assert_match(%r{local/vectors\.sqlite3}, out, "the help names the vectors the copy carries")
+    assert_match(/GENERATION/, out)
+    assert_match(/--status/, out)
     assert_match(/Examples:/, out)
   end
 
@@ -6746,6 +6777,29 @@ class CLITest < Minitest::Test
 
       assert_nil status
       assert_match(/⚠ rebuild \(incremental\) started 2026-11-09 22:37:00 UTC, never completed/, out)
+    end
+  end
+
+  # The backup alarm rides the same surfaces: a box with a backup on
+  # record prints each copy's age, ⚠ past the threshold.
+  def test_status_and_doctor_print_the_backup_age_and_the_space_forecast
+    with_fuzzy_corpus do |config|
+      ledger = Nabu::Store::Ledger.open!(config.history_path)
+      at = Time.now - (9 * 86_400)
+      id = Nabu::Store::BackupRuns.start!(ledger, kind: "volume", target: "/Volumes/B/nabu", at: at)
+      Nabu::Store::BackupRuns.finish!(ledger, id, status: "succeeded", verified: true, at: at)
+      ledger.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[status]) }
+      assert_nil status
+      assert_match(%r{^⚠ backup: the last verified backup is 9 days old .* past the 7-day threshold; run: bin/nabu},
+                   out)
+      assert_match(/^⚠ second copy: no verified second copy on record/, out)
+
+      out, _err, status = with_config(config) { run_cli(%w[index doctor]) }
+      assert_nil status
+      assert_match(/^⚠ backup: the last verified backup is 9 days old/, out)
+      assert_match(/^disk: .* free; the largest pass, the whole-index shadow, needs ≈ /, out)
     end
   end
 

@@ -3,6 +3,8 @@
 require "test_helper"
 require "tmpdir"
 require "fileutils"
+require "json"
+require "yaml"
 
 # `nabu backup` (P7-2). Backups run rsync through Nabu::Shell against tmp
 # targets — never a real /Volumes mount, never hdiutil. The mount-point guard
@@ -12,10 +14,15 @@ require "fileutils"
 # never consulted by a guard test — a runner whose $TMPDIR sits on its own
 # device (a separate tmpfs/volume) would otherwise make the tmp target look
 # mounted and flip the refusal tests.
+#
+# Each run writes a GENERATION (target/generations/<UTC stamp>/), hard-linked
+# against the previous one; the clock is injected a day apart per run so
+# generation names are distinct and stable.
 class BackupTest < Minitest::Test
   def setup
     @root = Dir.mktmpdir("nabu-backup-src")
     @target = Dir.mktmpdir("nabu-backup-dst")
+    @clock = Time.utc(2026, 12, 13, 2, 30, 0)
     build_source_tree
   end
 
@@ -31,16 +38,17 @@ class BackupTest < Minitest::Test
 
     assert_predicate result, :ok?
     # canonical/, including the .attic file that exists nowhere else.
-    assert_path_exists File.join(@target, "canonical", "corpus", "one.txt")
-    assert_path_exists File.join(@target, "canonical", "corpus", ".attic", "gone.txt")
+    assert_path_exists gen(result, "canonical", "corpus", "one.txt")
+    assert_path_exists gen(result, "canonical", "corpus", ".attic", "gone.txt")
     # the ledger inside local/ (P71 home) + config/ (registry).
-    assert_path_exists File.join(@target, "local", "history.sqlite3")
-    assert_path_exists File.join(@target, "config", "sources.yml")
+    assert_path_exists gen(result, "local", "history.sqlite3")
+    assert_path_exists gen(result, "config", "sources.yml")
     # NOTHING under db/ ships, ever (owner ruling 2026-08-16, closing the
     # convenience tier): db/ re-derives via `nabu rebuild` on
     # restore. The tier hauled 118 GB of derived db into every drill
     # workspace — the 2026-08-15 boot-disk drain.
     refute_path_exists File.join(@target, "db")
+    refute_path_exists gen(result, "db")
 
     # P71: local/ + the .docs section (owner ruling 2026-08-11) complete the permanent tier
     # (both skip cleanly when absent). Four directory sections, no file
@@ -59,7 +67,7 @@ class BackupTest < Minitest::Test
 
     error = assert_raises(Nabu::Backup::Error) { backup(allow_unmounted: true).run }
     assert_match(/migrate-local/, error.message, "the refusal names the fix")
-    refute_path_exists File.join(@target, "canonical"), "the refusal is up front, before any rsync"
+    refute_path_exists File.join(@target, "generations"), "the refusal is up front, before any rsync"
   end
 
   # The semantic vectors are time-heavy instance data under local/ — the
@@ -72,8 +80,8 @@ class BackupTest < Minitest::Test
     result = backup(allow_unmounted: true).run
 
     assert_predicate result, :ok?
-    assert_equal "SQLite format 3\0vectors", File.read(File.join(@target, "local", "vectors.sqlite3"))
-    assert_path_exists File.join(@target, "local", "vectors.sqlite3-wal")
+    assert_equal "SQLite format 3\0vectors", File.read(gen(result, "local", "vectors.sqlite3"))
+    assert_path_exists gen(result, "local", "vectors.sqlite3-wal")
     assert_equal %w[canonical config local docs], result.sections.map(&:name)
   end
 
@@ -88,8 +96,8 @@ class BackupTest < Minitest::Test
 
     assert_predicate result, :ok?
     assert_match(/moved the semantic vectors store/, err)
-    assert_path_exists File.join(@target, "local", "vectors.sqlite3")
-    refute_path_exists File.join(@target, "db")
+    assert_path_exists gen(result, "local", "vectors.sqlite3")
+    refute_path_exists gen(result, "db")
   ensure
     Nabu::VectorsHome.holders = nil
   end
@@ -105,7 +113,7 @@ class BackupTest < Minitest::Test
 
     assert_match(/vectors/, error.message)
     assert_match(/pid 77|in use/, error.message)
-    refute_path_exists File.join(@target, "canonical"), "the refusal is up front, before any rsync"
+    refute_path_exists File.join(@target, "generations"), "the refusal is up front, before any rsync"
   ensure
     Nabu::VectorsHome.holders = nil
   end
@@ -121,7 +129,7 @@ class BackupTest < Minitest::Test
 
     result = backup(allow_unmounted: true).run
     assert_predicate result, :ok?
-    refute_path_exists File.join(@target, "db", "lects.sqlite3")
+    refute_path_exists gen(result, "db", "lects.sqlite3")
     refute_includes result.sections.map(&:name), "lects"
   end
 
@@ -134,58 +142,228 @@ class BackupTest < Minitest::Test
     result = backup(allow_unmounted: true).run
 
     assert_predicate result, :ok?
-    assert_path_exists File.join(@target, "local", "history.sqlite3-wal")
-    assert_path_exists File.join(@target, "local", "history.sqlite3-shm")
+    assert_path_exists gen(result, "local", "history.sqlite3-wal")
+    assert_path_exists gen(result, "local", "history.sqlite3-shm")
   end
 
-  def test_stale_sidecars_at_the_target_are_pruned_by_the_dir_copy
-    # First backup copies a live -wal; the source then checkpoints (sidecars
-    # vanish); the second backup's --delete must remove the target's stale
-    # copy — a restore would otherwise replay OLD wal frames over a NEWER
-    # main file.
+  # Each generation is written fresh: a sidecar the source has since
+  # checkpointed away is absent from the new generation (a restore would
+  # otherwise replay OLD wal frames over a NEWER main file), while the
+  # older generation keeps the state it was taken in.
+  def test_a_checkpointed_sidecar_is_absent_from_the_next_generation
     write_local_file("history.sqlite3-wal", "old frames")
-    backup(allow_unmounted: true).run
-    assert_path_exists File.join(@target, "local", "history.sqlite3-wal")
+    first = backup(allow_unmounted: true).run
+    assert_path_exists gen(first, "local", "history.sqlite3-wal")
 
     FileUtils.rm(File.join(@root, "local", "history.sqlite3-wal"))
-    result = backup(allow_unmounted: true).run
+    second = backup(allow_unmounted: true).run
 
-    assert_predicate result, :ok?
-    refute_path_exists File.join(@target, "local", "history.sqlite3-wal"),
-                       "a stale -wal at the target corrupts the restore"
-    assert_path_exists File.join(@target, "local", "history.sqlite3")
+    assert_predicate second, :ok?
+    refute_path_exists gen(second, "local", "history.sqlite3-wal"), "a stale -wal corrupts the restore"
+    assert_path_exists gen(second, "local", "history.sqlite3")
+    assert_path_exists gen(first, "local", "history.sqlite3-wal"), "the earlier generation is untouched"
   end
 
-  def test_dry_run_neither_copies_nor_prunes_sidecars
-    write_local_file("history.sqlite3-wal", "old frames")
-    backup(allow_unmounted: true).run
-    FileUtils.rm(File.join(@root, "local", "history.sqlite3-wal"))
+  # -- generations (hard-linked, restorable from the previous one) ----------
 
-    backup(allow_unmounted: true, dry_run: true).run
+  def test_each_run_writes_a_new_generation_hard_linking_unchanged_files
+    first = backup(allow_unmounted: true).run
+    second = backup(allow_unmounted: true).run
 
-    assert_path_exists File.join(@target, "local", "history.sqlite3-wal"),
-                       "dry-run must not prune the target"
+    assert_equal "20261213T023000Z", File.basename(first.generation)
+    assert_equal "20261214T023000Z", File.basename(second.generation)
+    assert_equal File.join(@target, "generations"), File.dirname(second.generation)
+    assert_equal File.stat(gen(first, "canonical", "corpus", "one.txt")).ino,
+                 File.stat(gen(second, "canonical", "corpus", "one.txt")).ino,
+                 "an unchanged file is a hard link to the previous generation, not a second copy"
+    assert_equal gen(first, "canonical"), second.sections.first.base
   end
 
-  # -- --delete scoping -----------------------------------------------------
-
-  def test_delete_propagates_within_the_subdir_and_touches_nothing_outside
-    # A sentinel BESIDE the nabu target (in the volume root) must survive — we
-    # never --delete at the volume root, only inside each section subdir.
+  # The generations promise: a file deleted before the latest run is
+  # restored from the previous generation.
+  def test_a_file_deleted_before_the_latest_run_restores_from_the_previous_generation
     sentinel = File.join(@target, "unrelated.keep")
     File.write(sentinel, "precious")
+    first = backup(allow_unmounted: true).run
 
-    backup(allow_unmounted: true).run
-    assert_path_exists File.join(@target, "canonical", "corpus", "two.txt")
-
-    # Remove a source file, back up again: it vanishes from the target subdir.
     FileUtils.rm(File.join(@root, "canonical", "corpus", "two.txt"))
-    backup(allow_unmounted: true).run
+    second = backup(allow_unmounted: true).run
 
-    refute_path_exists File.join(@target, "canonical", "corpus", "two.txt")
+    refute_path_exists gen(second, "canonical", "corpus", "two.txt")
+    restore = File.join(@root, "restored")
+    FileUtils.mkdir_p(restore)
+    Nabu::Shell.run("rsync", "-a", gen(first, "canonical", ""), restore)
+    assert_equal "Odyssey\nἄνδρα\n", File.read(File.join(restore, "corpus", "two.txt"))
+    assert_equal "precious", File.read(sentinel), "a file beside the target is never swept"
+  end
+
+  def test_a_changed_file_is_copied_fresh_and_the_old_generation_keeps_its_bytes
+    first = backup(allow_unmounted: true).run
+    path = File.join(@root, "canonical", "corpus", "one.txt")
+    File.write(path, "Iliad, revised\n")
+    File.utime(Time.now - 5, Time.now - 5, path)
+    second = backup(allow_unmounted: true).run
+
+    assert_equal "Iliad, revised\n", File.read(gen(second, "canonical", "corpus", "one.txt"))
+    assert_equal "Iliad\nμῆνιν\n", File.read(gen(first, "canonical", "corpus", "one.txt"))
+  end
+
+  # The retention rule: the newest KEEP verified generations stay; older
+  # verified ones and unfinished ones older than the newest verified go.
+  def test_retention_keeps_the_newest_verified_generations
+    runs = Array.new(4) { backup(allow_unmounted: true, keep: 2).run }
+    broken = File.join(@target, "generations", "20261213T120000Z")
+    FileUtils.mkdir_p(File.join(broken, "canonical"))
+    last = backup(allow_unmounted: true, keep: 2).run
+
+    kept = Dir.children(File.join(@target, "generations")).sort
+    assert_equal [File.basename(runs.last.generation), File.basename(last.generation)], kept
+    assert_includes last.pruned, File.basename(runs[2].generation)
+    refute_path_exists runs.first.generation, "pruned by an earlier run already"
+    assert_includes last.pruned, "20261213T120000Z", "an unfinished generation older than the newest verified goes"
+  end
+
+  def test_an_unverified_run_prunes_nothing
+    backup(allow_unmounted: true, keep: 1).run
+    shell = FailingShell.new(fail_when: ->(argv) { argv.any? { |a| a.include?("config") } })
+    result = backup(allow_unmounted: true, keep: 1, shell: shell).run
+
+    refute_predicate result, :ok?
+    assert_empty result.pruned
+    assert_equal 2, Dir.children(File.join(@target, "generations")).size
+  end
+
+  # A target holding the old single-copy layout (target/canonical, …):
+  # the first generation hard-links against it, so moving to generations
+  # costs no second copy; the old copy is left where it is.
+  def test_the_old_flat_layout_is_the_first_generations_base
+    Nabu::Shell.run("rsync", "-a", File.join(@root, "canonical", ""), File.join(@target, "canonical"))
+    result = backup(allow_unmounted: true).run
+
+    assert_equal File.join(@target, "canonical"), result.sections.first.base
+    assert_equal File.stat(File.join(@target, "canonical", "corpus", "one.txt")).ino,
+                 File.stat(gen(result, "canonical", "corpus", "one.txt")).ino
     assert_path_exists File.join(@target, "canonical", "corpus", "one.txt")
-    assert_path_exists sentinel, "a file beside the target must never be swept"
-    assert_equal "precious", File.read(sentinel)
+  end
+
+  # -- verification ---------------------------------------------------------
+
+  def test_the_copy_is_verified_against_the_live_tree
+    result = backup(allow_unmounted: true).run
+    assert_predicate result, :verified?
+    marker = YAML.safe_load_file(File.join(result.generation, Nabu::Backup::Generations::MARKER))
+    assert marker["verified"]
+    assert_equal 3, marker.dig("sections", "canonical", "files")
+  end
+
+  def test_a_copy_missing_a_file_fails_verification
+    result = backup(allow_unmounted: true, shell: DroppingShell.new(drop: "two.txt")).run
+
+    refute_predicate result, :verified?
+    refute_predicate result, :ok?
+    canonical = result.checks.fetch("canonical")
+    assert_equal 1, canonical.mismatch_count
+    assert_includes canonical.mismatches, "corpus/two.txt"
+  end
+
+  def test_a_file_changed_after_the_copy_began_is_counted_never_failed
+    shell = TouchingShell.new(path: File.join(@root, "canonical", "corpus", "one.txt"))
+    result = backup(allow_unmounted: true, shell: shell).run
+
+    assert_predicate result, :verified?
+    assert_equal 1, result.checks.fetch("canonical").changed
+  end
+
+  # -- the ledger record ----------------------------------------------------
+
+  def test_every_run_is_recorded_in_the_ledger
+    ledger = ledger_db
+    result = backup(allow_unmounted: true, ledger: ledger).run
+
+    row = ledger[:backup_runs].first
+    assert_equal "volume", row[:kind]
+    assert_equal @target, row[:target]
+    assert_equal File.basename(result.generation), row[:generation]
+    assert_equal "succeeded", row[:status]
+    assert row[:verified]
+    assert_equal result.bytes, row[:bytes]
+    assert_equal %w[canonical config local docs], JSON.parse(row[:sections]).keys
+    assert_includes JSON.parse(row[:homes]).map { |home| home["name"] }, "the history ledger"
+  end
+
+  def test_a_refused_run_is_recorded_with_its_reason
+    ledger = ledger_db
+    assert_raises(Nabu::Backup::Error) { backup(allow_unmounted: false, stat: boot_disk_stat, ledger: ledger).run }
+
+    row = ledger[:backup_runs].first
+    assert_equal "refused", row[:status]
+    assert_match(/volume not mounted/, row[:notes])
+  end
+
+  def test_a_dry_run_records_nothing
+    ledger = ledger_db
+    backup(allow_unmounted: true, dry_run: true, ledger: ledger).run
+    assert_equal 0, ledger[:backup_runs].count
+  end
+
+  # -- the space preflight ---------------------------------------------------
+
+  def test_a_target_without_room_for_the_new_bytes_is_refused_before_copying
+    ledger = ledger_db
+    error = assert_raises(Nabu::Backup::Error) do
+      backup(allow_unmounted: true, ledger: ledger, free_bytes: ->(_) { 10 }).run
+    end
+    assert_match(/needs ≈ .* free/, error.message)
+    refute_path_exists File.join(@target, "generations")
+    assert_equal "refused", ledger[:backup_runs].first[:status]
+  end
+
+  def test_a_second_generation_needs_only_what_changed
+    first = backup(allow_unmounted: true).run
+    second = backup(allow_unmounted: true, dry_run: true).run
+    assert_operator first.need, :positive?
+    assert_equal 0, second.need, "nothing changed: every file links to the previous generation"
+  end
+
+  # -- the instance homes (the non-derivable shelves under local/) ---------
+
+  def test_every_present_instance_home_rides_in_the_generation
+    write_local_file("vectors.sqlite3", "SQLite format 3\0vectors")
+    write_local_file("mined-links.sqlite3", "SQLite format 3\0mined")
+    %w[local-language local-library local-source local-notes local-lemmas local-place].each do |slug|
+      FileUtils.mkdir_p(File.join(@root, "local", "shelves", slug))
+      File.write(File.join(@root, "local", "shelves", slug, "record.yml"), "slug: #{slug}\n")
+    end
+    result = backup(allow_unmounted: true).run
+
+    names = result.homes.map(&:name)
+    ["the history ledger", "the semantic vectors", "the mined link layers", "the language shelf",
+     "the library shelf", "the source shelf", "the notes shelf", "the lemma shelf", "the place shelf",
+     "the instance config"].each { |name| assert_includes names, name }
+    present = result.homes.select(&:present)
+    assert_operator present.size, :>=, 9
+    present.each do |home|
+      relative = home.path.delete_prefix("#{File.join(@root, 'local')}/")
+      assert_path_exists gen(result, "local", relative), "#{home.name} rides in the copy"
+    end
+  end
+
+  # -- progress --------------------------------------------------------------
+
+  def test_the_measure_the_copy_and_the_check_report_progress
+    progress = RecordingProgress.new
+    backup(allow_unmounted: true, progress: progress).run
+    assert_equal %w[measure copy verify], progress.phases
+    assert_operator progress.bytes, :positive?
+  end
+
+  # -- the library root -----------------------------------------------------
+
+  def test_a_target_inside_the_library_is_refused
+    error = assert_raises(Nabu::Backup::Error) do
+      Nabu::Backup.new(config: config, target: File.join(@root, "local", "backup"), allow_unmounted: true).run
+    end
+    assert_match(/inside the library/, error.message)
   end
 
   # -- dry-run --------------------------------------------------------------
@@ -198,7 +376,8 @@ class BackupTest < Minitest::Test
     assert_predicate result, :ok?
     assert result.dry_run
     assert_equal before, target_snapshot, "dry-run must not write to the target"
-    refute_path_exists File.join(@target, "canonical", "corpus", "one.txt")
+    refute_path_exists File.join(@target, "generations")
+    assert_predicate result.need, :positive?, "the plan prices the new generation"
   end
 
   # -- the mount-point guard ------------------------------------------------
@@ -207,7 +386,7 @@ class BackupTest < Minitest::Test
     error = assert_raises(Nabu::Backup::Error) { backup(allow_unmounted: false, stat: boot_disk_stat).run }
     assert_match(/volume not mounted/i, error.message)
     # Nothing was written — the refusal is up front, before any rsync.
-    refute_path_exists File.join(@target, "canonical")
+    refute_path_exists File.join(@target, "generations")
   end
 
   def test_allow_unmounted_bypasses_the_guard
@@ -218,8 +397,7 @@ class BackupTest < Minitest::Test
     # Simulate the target's volume dir being a genuine mount point: its device
     # id differs from its parent's. No override needed — the guard sees a real
     # mount. (This is how a real /Volumes/NabuBackup looks vs its /Volumes parent.)
-    result = Nabu::Backup.new(config: config, target: @target, allow_unmounted: false,
-                              stat: stub_stat(@target => 4242)).run
+    result = backup(allow_unmounted: false, stat: stub_stat(@target => 4242)).run
     assert_predicate result, :ok?
   end
 
@@ -250,14 +428,14 @@ class BackupTest < Minitest::Test
     cfg = config(backup_target: @target)
     result = Nabu::Backup.new(config: cfg, allow_unmounted: true).run
     assert_equal @target, result.target
-    assert_path_exists File.join(@target, "canonical", "corpus", "one.txt")
+    assert_path_exists gen(result, "canonical", "corpus", "one.txt")
   end
 
   # -- a failing section ----------------------------------------------------
 
   def test_one_failing_section_makes_the_run_nonzero_but_reports_honestly
     shell = FailingShell.new(fail_when: ->(argv) { argv.any? { |a| a.include?("config") } })
-    result = Nabu::Backup.new(config: config, target: @target, allow_unmounted: true, shell: shell).run
+    result = backup(allow_unmounted: true, shell: shell).run
 
     refute_predicate result, :ok?
     assert_equal %w[config], result.failed.map(&:name)
@@ -280,15 +458,64 @@ class BackupTest < Minitest::Test
       @fail_when = fail_when
     end
 
-    def run(*argv)
+    def stream(*argv, &)
       raise Nabu::Shell::Error.new("boom", status: 23, stderr: "rsync: permission denied") if @fail_when.call(argv)
 
-      Nabu::Shell.run(*argv)
+      Nabu::Shell.stream(*argv, &)
     end
   end
 
+  # rsync that leaves one named file out of the copy (a short copy the
+  # verification must catch).
+  class DroppingShell
+    def initialize(drop:)
+      @drop = drop
+    end
+
+    def stream(*argv, &) = Nabu::Shell.stream(*argv[0..-3], "--exclude", @drop, *argv[-2..], &)
+  end
+
+  # rsync that touches a source file as the copy runs (a live writer).
+  class TouchingShell
+    def initialize(path:)
+      @path = path
+    end
+
+    def stream(*argv, &)
+      result = Nabu::Shell.stream(*argv, &)
+      File.utime(Time.now + 2, Time.now + 2, @path) if argv.last.include?("canonical")
+      result
+    end
+  end
+
+  # A ByteProgress stand-in that records the phases and the bytes reported.
+  class RecordingProgress < Nabu::ByteProgress::Null
+    attr_reader :phases, :bytes
+
+    def initialize
+      super
+      @phases = []
+      @bytes = 0
+    end
+
+    def phase(name, **) = @phases << name
+    def add(bytes) = @bytes += bytes
+  end
+
+  # Each run a day after the last (distinct generation names).
   def backup(**)
-    Nabu::Backup.new(config: config, target: @target, **)
+    clock = @clock
+    @clock += 86_400
+    Nabu::Backup.new(config: config, target: @target, now: -> { clock }, **)
+  end
+
+  # A path inside the run's generation.
+  def gen(result, *parts) = File.join(result.generation, *parts)
+
+  def ledger_db
+    db = Nabu::Store::Ledger.connect("sqlite::memory:")
+    Nabu::Store::Ledger.migrate!(db)
+    db
   end
 
   def config(backup_target: nil)
@@ -321,6 +548,9 @@ class BackupTest < Minitest::Test
     File.write(File.join(@root, "local", name), content)
   end
 
+  # Source files are dated a minute back: the verification checks every
+  # file older than the copy's start (a file touched since is counted as
+  # changed during the copy, never failed).
   def build_source_tree
     corpus = File.join(@root, "canonical", "corpus")
     FileUtils.mkdir_p(File.join(corpus, ".attic"))
