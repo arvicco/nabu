@@ -27,7 +27,8 @@ module Nabu
     #   state      running — the trickle pidfile's process is alive;
     #              suspended — a lane's Schedule declares +suspended:+;
     #              complete — every lane's persisted last slice (the crawl
-    #              ledger's last_slice) records the cone's end;
+    #              ledger's last_slice) records the cone's end, no release
+    #              reopened it and none declared is pending;
     #              died — a pidfile whose process is gone (the runner
     #              removes its pidfile when it ends);
     #              stopped — the runner ended, its reason the SUMMARY line's
@@ -75,9 +76,11 @@ module Nabu
       # One paced lane's last ledgered slice (all nil but the name when the
       # ledger holds none); +added+: what that slice landed.
       # +census+: the slice's universe size (nil when the ledger predates it).
-      Lane = Data.define(:name, :last_slice_at, :classification, :held, :added, :remaining, :census) do
+      # +done+: PacedCrawl.cone_done? of the slice, and no declared release
+      # pending (+remaining+ then counts the ids a pending release hands back).
+      Lane = Data.define(:name, :last_slice_at, :classification, :held, :added, :remaining, :census, :done) do
         def initialize(name:, last_slice_at: nil, classification: nil, held: nil, added: nil, remaining: nil,
-                       census: nil)
+                       census: nil, done: false)
           super
         end
 
@@ -340,19 +343,16 @@ module Nabu
         ["never-run", nil]
       end
 
-      # The rail plan's exhaustion rule (RailPlan): the last slice found
-      # the cone's end, or left nothing selectable — over a census that
-      # held something. A slice over an EMPTY census (the list a never-
-      # synced source fetches was never fetched: nothing held, nothing to
-      # select) found no cone at all, never its end.
-      def cone_done?(lane)
-        return false if lane.census&.zero?
-
-        lane.classification == "cone_exhausted" || lane.remaining&.zero?
-      end
+      # The rail plan's exhaustion rule (PacedCrawl.cone_done?, which
+      # RailPlan reads too): the last slice found the cone's end, or left
+      # nothing selectable, over a census that held something, and no
+      # release has reopened it since — nor is a declared one pending.
+      def cone_done?(lane) = lane.done
 
       # The lanes' last slices, read from the crawl ledgers alone; [] when
-      # the adapter cannot build its lanes offline.
+      # the adapter cannot build its lanes offline. A declared release not
+      # yet run (Engine#pending_releases — a ledger read, no universe)
+      # adds the ids it hands back to remaining and keeps the cone open.
       def lanes_of(entry)
         engines = entry.build_adapter.paced_crawls(File.join(@canonical_dir, entry.slug))
         engines.map do |name, engine|
@@ -361,9 +361,11 @@ module Nabu
 
           held = slice.dig("held", "after")
           before = slice.dig("held", "before")
+          pending = engine.pending_releases.values.sum(&:size)
+          remaining = slice.dig("remaining", "after")
           Lane.new(name: name.to_s, last_slice_at: time(slice["at"]), classification: slice["classification"],
-                   held: held, added: held && before && (held - before), remaining: slice.dig("remaining", "after"),
-                   census: slice["census"])
+                   held: held, added: held && before && (held - before), remaining: remaining && (remaining + pending),
+                   census: slice["census"], done: pending.zero? && PacedCrawl.cone_done?(slice))
         end
       rescue Nabu::Error, JSON::ParserError
         []

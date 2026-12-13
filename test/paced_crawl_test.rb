@@ -259,6 +259,174 @@ class PacedCrawlTest < Minitest::Test
     end
   end
 
+  # ── releases: ledgered ids handed back to the crawl ──
+
+  # A slice that ledgered 101–103 "empty" and held the rest: the cone's end.
+  def exhausted_lane(dir, spec: self.spec(slice: 20), **)
+    _, script = pc_upstream({ "101" => :empty, "102" => :empty, "103" => :empty })
+    engine = fake_engine(dir: dir, ids: PC_IDS, script: script, spec: spec, **)
+    engine.slice!
+    assert_equal "cone_exhausted", engine.slice!.classification.to_s
+    engine
+  end
+
+  def test_a_release_hands_ledgered_ids_back_to_the_crawl_in_cone_order
+    Dir.mktmpdir do |dir|
+      exhausted_lane(dir)
+      path = File.join(dir, ".items-crawl.json")
+      File.write(path, JSON.generate(JSON.parse(File.read(path)).merge("pages" => { "1" => [2] })))
+      asked, script = pc_upstream
+      engine = fake_engine(dir: dir, ids: PC_IDS, script: script, spec: spec(slice: 20))
+      offered = []
+      released = engine.release!("empty") do |id|
+        offered << id
+        id != "102"
+      end
+      assert_equal %w[101 103], released
+      assert_equal %w[101 102 103], offered, "the block sees the class's ids, sorted"
+      on_disk = JSON.parse(File.read(engine.ledger_path))
+      assert_equal ["102"], on_disk["empty"]
+      assert_equal({ "1" => [2] }, on_disk["pages"], "a foreign section passes through")
+      assert_equal "items", on_disk.dig("last_slice", "name"), "the last slice is kept"
+      refute File.exist?("#{engine.ledger_path}.tmp"), "written through a staging name and renamed"
+      assert_empty engine.release!("empty") { |_id| false }, "nothing selected, nothing released"
+
+      report = engine.slice!
+      assert_equal %w[101 103], asked, "the released ids are asked again, in cone order"
+      assert_equal 2, report.ok
+    end
+  end
+
+  def test_a_release_names_a_declared_class
+    Dir.mktmpdir do |dir|
+      engine = fake_engine(dir: dir, ids: PC_IDS, script: ->(_id) { :ok })
+      error = assert_raises(ArgumentError) { engine.release!("nope") { true } }
+      assert_match(/no ledger class "nope"/, error.message)
+    end
+  end
+
+  # The marker: a release that ran is recorded in the same ledger file, so a
+  # one-time rule never runs twice (an id truly empty upstream is ledgered
+  # again by the next slice and stays ledgered).
+  def test_a_marked_release_runs_once_and_its_marker_survives_every_write
+    Dir.mktmpdir do |dir|
+      exhausted_lane(dir)
+      engine = fake_engine(dir: dir, ids: PC_IDS, script: ->(_id) { :empty }, spec: spec(slice: 20),
+                           now: -> { Time.utc(2026, 12, 13) })
+      refute engine.released?("rule-1")
+      assert_equal %w[101 102 103], engine.release!("empty", marker: "rule-1") { true }
+      assert engine.released?("rule-1")
+      engine.slice! # the three answer empty again: ledgered again
+      assert_equal %w[101 102 103], engine.ledger.fetch("empty")
+      on_disk = JSON.parse(File.read(engine.ledger_path))
+      assert_equal({ "rule-1" => { "at" => "2026-12-13T00:00:00Z", "class" => "empty", "released" => 3 } },
+                   on_disk["released"])
+      assert_equal %w[denied empty timeout-stuck released last_slice], on_disk.keys
+
+      again = fake_engine(dir: dir, ids: PC_IDS, script: ->(_id) { :empty }, spec: spec(slice: 20))
+      called = false
+      assert_empty(again.release!("empty", marker: "rule-1") { called = true })
+      refute called, "a recorded release never selects again"
+      assert_equal %w[101 102 103], again.ledger.fetch("empty")
+    end
+  end
+
+  def test_the_marker_rides_beside_a_lane_codec
+    lane = spec(slice: 20).with(codec: NestedCodec.new)
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir, ".items-crawl.json"), JSON.generate({ "refused" => { "empty" => %w[101 102] } }))
+      engine = fake_engine(dir: dir, ids: PC_IDS, script: ->(_id) { :ok }, spec: lane)
+      assert_equal %w[101], engine.release!("empty", marker: "m") { |id| id == "101" }
+      on_disk = JSON.parse(File.read(engine.ledger_path))
+      assert_equal %w[102], on_disk.dig("refused", "empty")
+      assert on_disk.dig("released", "m"), "the engine owns the marker section, whatever the codec"
+      engine.slice!
+      assert fake_engine(dir: dir, ids: PC_IDS, script: ->(_id) { :ok }, spec: lane).released?("m")
+    end
+  end
+
+  # A release reopens a cone the last slice recorded as exhausted: the
+  # persisted report is outdated in place (the crawl's readers — the run
+  # roster, the rail plan — read it, never the universe).
+  def test_a_release_reopens_the_cone_the_last_slice_recorded_exhausted
+    Dir.mktmpdir do |dir|
+      engine = exhausted_lane(dir)
+      assert PC.cone_done?(engine.last_slice)
+      engine.release!("empty", marker: "m") { true }
+      slice = engine.last_slice
+      refute PC.cone_done?(slice), "a released id is selectable again"
+      assert_equal({ "release" => "m", "class" => "empty", "released" => 3 }, slice["reopened"].except("at"))
+      assert_equal 3, slice.dig("remaining", "after")
+      assert_equal 0, slice.dig("ledgered", "empty", "after")
+      assert_equal 9, slice.dig("held", "after")
+      assert_equal slice, JSON.parse(File.read(engine.ledger_path))["last_slice"]
+      engine.slice!
+      assert PC.cone_done?(engine.last_slice), "the next slice's report replaces the reopened one"
+      refute engine.last_slice.key?("reopened")
+    end
+  end
+
+  def test_cone_done_reads_the_cone_end_off_a_persisted_report
+    refute PC.cone_done?(nil)
+    assert PC.cone_done?({ "classification" => "cone_exhausted", "census" => 4 })
+    assert PC.cone_done?({ "classification" => "yield", "census" => 4, "remaining" => { "after" => 0 } })
+    refute PC.cone_done?({ "classification" => "cone_exhausted", "census" => 0 }), "an empty census is no cone"
+    refute PC.cone_done?({ "classification" => "yield", "census" => 4, "remaining" => { "after" => 2 } })
+    refute PC.cone_done?({ "classification" => "cone_exhausted", "census" => 4, "reopened" => {} })
+  end
+
+  # A lane DECLARES its one-time releases; every slice applies the pending
+  # ones first, so a sync and a running crawl behave the same — and
+  # building the engine (the status readers do) writes nothing.
+  def test_a_declared_release_applies_before_the_next_slice_once
+    rule = PC::Release.new(name: "rule-1", ledger_class: "empty", select: ->(id) { id != "102" },
+                           note: "re-asking %<count>d id(s) ledgered empty under the old rule")
+    Dir.mktmpdir do |dir|
+      exhausted_lane(dir)
+      before = File.read(File.join(dir, ".items-crawl.json"))
+      lines = []
+      asked, script = pc_upstream
+      engine = fake_engine(dir: dir, ids: PC_IDS, script: script, spec: spec(slice: 20), releases: [rule],
+                           progress: ->(line) { lines << line })
+      assert_equal({ "rule-1" => %w[101 103] }, engine.pending_releases)
+      engine.diagnose
+      assert_equal before, File.read(engine.ledger_path), "reading the lane writes nothing"
+
+      report = engine.slice!
+      assert_equal %w[101 103], asked
+      assert_equal 2, report.ok
+      assert_equal ["items: re-asking 2 id(s) ledgered empty under the old rule (release rule-1)\n"],
+                   lines.grep(/re-asking/)
+      assert_empty engine.pending_releases
+
+      lines.clear
+      engine.slice!
+      assert_empty lines.grep(/re-asking/), "a second run releases nothing and says nothing"
+      assert_equal %w[101 103], asked
+    end
+  end
+
+  def test_a_declared_release_that_selects_nothing_is_still_marked_and_silent
+    rule = PC::Release.new(name: "rule-1", ledger_class: "empty", select: ->(_id) { false }, note: "%<count>d")
+    Dir.mktmpdir do |dir|
+      lines = []
+      engine = fake_engine(dir: dir, ids: PC_IDS, script: ->(_id) { :ok }, releases: [rule],
+                           progress: ->(line) { lines << line })
+      engine.slice!
+      assert engine.released?("rule-1")
+      assert_empty lines.grep(/release/)
+    end
+  end
+
+  def test_a_release_rule_validates_its_shape
+    assert_raises(ArgumentError) { PC::Release.new(name: " ", ledger_class: "empty", select: ->(_id) {}, note: "x") }
+    assert_raises(ArgumentError) { PC::Release.new(name: "a", ledger_class: "empty", select: nil, note: "x") }
+    Dir.mktmpdir do |dir|
+      rule = PC::Release.new(name: "a", ledger_class: "nope", select: ->(_id) { true }, note: "x")
+      assert_raises(ArgumentError) { fake_engine(dir: dir, ids: PC_IDS, script: ->(_id) { :ok }, releases: [rule]) }
+    end
+  end
+
   # ── the clean stop ──
 
   def test_a_halt_ends_the_slice_cleanly_and_leaves_the_id_selectable

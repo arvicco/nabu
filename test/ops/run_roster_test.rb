@@ -33,7 +33,8 @@ class RunRosterTest < Minitest::Test
         [spec.name, PC::Engine.new(spec: spec, dir: workdir, progress: progress,
                                    universe: -> { raise "the roster must not scan the universe" },
                                    held: ->(_) { raise "the roster must not scan held payloads" },
-                                   fetch_one: ->(_) { raise "no network" })]
+                                   fetch_one: ->(_) { raise "no network" },
+                                   releases: self.class.const_defined?(:RELEASES, false) ? self.class::RELEASES : [])]
       end
     end
   end
@@ -78,6 +79,15 @@ class RunRosterTest < Minitest::Test
     include PacedLanes
 
     LANE = RunRosterTest.spec("idle")
+  end
+
+  # A lane declaring a one-time release of its "denied" ids 2 and 3.
+  class ReleasingAdapter
+    include PacedLanes
+
+    LANE = RunRosterTest.spec("releasing")
+    RELEASES = [PC::Release.new(name: "rule-1", ledger_class: "denied", select: ->(id) { %w[2 3].include?(id) },
+                                note: "re-asking %<count>d")].freeze
   end
 
   # Not a paced source: never on the roster.
@@ -254,6 +264,41 @@ class RunRosterTest < Minitest::Test
     refute_equal "complete", row.state, "nothing held and no census is no finished crawl"
     assert_equal "bin/nabu runs start crawl complete", row.start_command
     assert_nil row.no_start
+  end
+
+  # A declared release not yet run reopens a cone the last slice recorded
+  # exhausted: read off the ledger alone (the engine's universe and held?
+  # raise here), nothing written — the release itself runs with the next
+  # slice.
+  def test_a_pending_release_reopens_an_exhausted_cone_without_writing
+    last_slice("releasing", "releasing", at: "2026-12-13T00:02:45Z", classification: "cone_exhausted",
+                                         held: [20, 20], remaining: [0, 0], census: 23)
+    path = File.join(@canonical, "releasing", ".releasing.json")
+    File.write(path, JSON.generate(JSON.parse(File.read(path)).merge("denied" => %w[1 2 3])))
+    before = File.read(path)
+    row = row(registry(["releasing", ReleasingAdapter]), "releasing")
+    assert_equal "idle", row.state
+    assert_equal 2, row.remaining, "the ids the pending release hands back"
+    assert_equal "bin/nabu runs start crawl releasing", row.start_command
+    assert_equal before, File.read(path), "the roster writes nothing"
+
+    File.write(path, JSON.generate(JSON.parse(before).merge("released" => { "rule-1" => { "released" => 2 } })))
+    assert_equal "complete", row(registry(["releasing", ReleasingAdapter]), "releasing").state,
+                 "a recorded release is spent"
+  end
+
+  # A release that ran outdates the persisted report in place ("reopened"):
+  # the cone reads open until the next slice reports.
+  def test_a_reopened_last_slice_never_reads_complete
+    last_slice("complete", "complete", at: "2026-12-13T00:02:45Z", classification: "cone_exhausted",
+                                       held: [20, 20], remaining: [0, 3], census: 23)
+    path = File.join(@canonical, "complete", ".complete.json")
+    doc = JSON.parse(File.read(path))
+    doc["last_slice"]["reopened"] = { "release" => "rule-1", "class" => "denied", "released" => 3 }
+    File.write(path, JSON.generate(doc))
+    row = row(registry(["complete", CompleteAdapter]), "complete")
+    assert_equal "idle", row.state
+    assert_equal 3, row.remaining
   end
 
   def test_a_declared_suspension_reads_suspended_with_its_reason_and_no_start

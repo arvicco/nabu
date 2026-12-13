@@ -3208,6 +3208,23 @@ resumes where it died.
 project the crawl without crawling. A ledger from before a class existed
 reads that class empty.
 
+**Releases** hand ledgered ids back to the crawl when the rule that
+ledgered them was wrong (a page test that rejected real pages):
+`Engine#release!(class) { |id| … }` removes the ids the block selects and
+writes the ledger atomically; the next slice asks them in cone order. A
+lane declares a one-time rule as a `PacedCrawl::Release` (marker name,
+class, selector, progress note) on its Engine; every `slice!` runs the
+pending ones first, so a sync and a running crawl behave the same, and
+building the engine writes nothing. A rule that ran is recorded under the
+engine-owned `released` section of the same ledger file (beside
+`last_slice`, outside every codec) and never runs again — a page truly
+empty upstream is ledgered again by the slice that re-asks it and stays
+ledgered. A release outdates a persisted `last_slice` in place
+(`reopened`, its counts re-read), and `PacedCrawl.cone_done?` — the one
+exhaustion rule the run roster and the rail plan read — answers false for
+a reopened report or while a declared release is pending
+(`Engine#pending_releases`, a ledger read).
+
 **The slice report** (`PacedCrawl::Report`, returned structured and
 rendered by `#lines` into the fetch notes) prints on every path: the
 reconciliation triple `census = held + ledgered + remaining` (or a LOUD

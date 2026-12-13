@@ -213,16 +213,14 @@ module Nabu
         return false unless adapter.respond_to?(:paced_crawls)
 
         engines = adapter.paced_crawls(File.join(@canonical_dir, entry.slug)).values
-        !engines.empty? && engines.all? { |engine| cone_done?(engine.last_slice) }
+        !engines.empty? && engines.all? { |engine| cone_done?(engine) }
       end
 
-      # A slice over an empty census found no cone, never its end (the
-      # list a never-synced source fetches was never fetched).
-      def cone_done?(last_slice)
-        return false unless last_slice.is_a?(Hash)
-        return false if last_slice["census"] == 0 # rubocop:disable Style/NumericPredicate
-
-        last_slice["classification"] == "cone_exhausted" || last_slice.dig("remaining", "after") == 0 # rubocop:disable Style/NumericPredicate
+      # PacedCrawl.cone_done? of the lane's last slice (a slice over an
+      # empty census found no cone, never its end; a release reopens it),
+      # and no declared release pending.
+      def cone_done?(engine)
+        PacedCrawl.cone_done?(engine.last_slice) && engine.pending_releases.values.all?(&:empty?)
       end
 
       def adapter_class(entry)
