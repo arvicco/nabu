@@ -82,6 +82,58 @@ class AcquisitionCheckTest < Minitest::Test
     end
   end
 
+  # The register's recent row shapes, copied with the identifiers
+  # neutralized (phase numbers, pull-request numbers, commit ids and
+  # titles): an upper-case MERGED, a timestamp after the date, "by the
+  # owner" between the word and the date, a second (sister) merge on the
+  # newest row's own Time line, a later "merged" in a row's body, and an
+  # open pull request. Newest first, as the register is kept.
+  RECENT_ROWS = <<~REG
+    # Phase register — the cost-and-yield ledger
+
+    ---
+
+    ## P905 · A phase
+    **Time: 2h23m adoption→handover** ; PR #85 MERGED 2026-12-13 (https://github.com/example/repo/pull/85, merge commit 0000001) and sister PR #11 MERGED 2026-12-13 (merge commit 0000002); both branches deleted.. **Summary:** text.
+
+    ## P904 · A phase
+    **Time: 2h30m (adoption 2026-12-12T23:22:36Z → gate handover; lanes; suite runs); PR #84 MERGED 2026-12-12 (https://github.com/example/repo/pull/84, merge commit 0000003; branch deleted).**
+    - **Shipped:**
+      - a sister mint merged 2026-12-14 and synced
+
+    ## P903 · A phase
+    **Time: 3h50m (adoption → gate handover); PR #83 MERGED 2026-12-11T13:59:30Z (merge commit 0000004; sister #59 merged 13:59:18Z); branch deleted 2026-12-12.**
+
+    ## P902 · A phase
+    **Time: 1h46m (adoption → gate handover); PR #82 MERGED by the owner 2026-12-10 (merge 0000005); sister PR #58 merged the same day.**
+
+    ## P901 · A phase
+    **Time: 3h46m adoption→gate handover (wall time dominated by the first syncs + index); PR #81 open.** The even phase.
+
+    ## P900 · A phase
+    **Time: 4h41m adoption→gate handover; PR #80 merged 2026-11-13; the owner's full rebuild ran on the merged head (10h29m, clean).**
+  REG
+
+  def test_the_previous_merge_is_read_from_the_registers_recent_row_shapes
+    plan = "# P907\nAcquisition segment: slices below.\n"
+    with_board(plan_name: "p907-plan.md", plan_text: plan, register: RECENT_ROWS) do |dir, adapters, ledger, db|
+      db[:runs].insert(source_slug: "wellcome", started_at: Time.utc(2026, 12, 11), status: "succeeded")
+      report = check(dir, adapters, ledger)
+
+      assert_equal ["rail source wellcome last ran 2026-12-11 — before the previous phase's merge (2026-12-12); " \
+                    "it owes slices (the per-phase schedule it declares in code)"], report.findings
+    end
+  end
+
+  def test_one_merge_date_per_phase_row_so_two_merges_on_the_newest_row_never_shadow_the_previous_phase
+    register = RECENT_ROWS.sub("PR #84 MERGED 2026-12-12", "PR #84 MERGED 2026-12-13")
+    with_board(plan_name: "p907-plan.md", plan_text: "Acquisition segment.\n", register: register) do |dir, adapters,
+                                                                                                         ledger, db|
+      db[:runs].insert(source_slug: "wellcome", started_at: Time.utc(2026, 12, 12), status: "succeeded")
+      assert_match(/previous phase's merge \(2026-12-13\)/, check(dir, adapters, ledger).findings.join("\n"))
+    end
+  end
+
   ROSTER = <<~MD
     # Source Acquisition Plan
 

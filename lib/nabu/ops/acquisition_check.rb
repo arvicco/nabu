@@ -24,8 +24,8 @@ module Nabu
     #    schedule (found by its `cadence: :per_phase` declaration in
     #    lib/nabu/adapters — the declarations are the roster, never a
     #    remembered list) must have a sync run in the ledger NEWER than
-    #    the previous phase's merge date (the second-newest "merged
-    #    YYYY-MM-DD" in the phase register): a source quiet across a whole
+    #    the previous phase's merge date (the second-newest phase row's
+    #    merge stamp in the phase register): a source quiet across a whole
     #    phase cycle owes slices and flags. A source whose Schedule is
     #    declared suspended owes nothing (given +suspensions+).
     #
@@ -39,7 +39,9 @@ module Nabu
     #    roster section or no suspensions map skips the probe.
     class AcquisitionCheck
       PLAN = /\Ap(\d+)-plan\.md\z/
-      MERGED = /merged (\d{4}-\d{2}-\d{2})/
+      MERGED = /\bmerged\b[^\d\n]{0,40}?(\d{4}-\d{2}-\d{2})/i
+      PHASE_ROW = /^## P\d+\b/
+      TIME_LINE = "**Time"
       PER_PHASE = /cadence:\s*:per_phase/
       JUSTIFIED = { odd: /carries no acquisition/i, even: /carries no outreach/i }.freeze
       SEGMENT = { odd: /acquisition segment/i, even: /outreach segment/i }.freeze
@@ -87,16 +89,25 @@ module Nabu
         plans.max_by { |(_, number)| number }
       end
 
-      # The previous phase's merge date: the SECOND-newest merged stamp in
-      # the register (the newest may be the phase just closed). Fewer than
-      # two dated rows: too young a register to judge, skip.
+      # The previous phase's merge date: the SECOND-newest phase row's merge
+      # (the newest may be the phase just closed). ONE date per phase row —
+      # the first merge stamp on its Time line, whatever its case or what
+      # stands between the word and the date ("MERGED by the owner
+      # 2026-12-10", "MERGED 2026-12-11T13:59:30Z") — so a sister merge on
+      # the same line, or a merge named in a row's body, never counts as a
+      # phase of its own. A row whose pull request is still open has none.
+      # Fewer than two dated rows: too young a register to judge, skip.
       def previous_merge_date
         path = File.join(@boards_dir, "phase-register.md")
         return nil unless File.file?(path)
 
-        dates = File.read(path, encoding: Encoding::UTF_8).scan(MERGED).flatten
-                    .map { |d| Date.parse(d) }.sort.reverse
-        dates[1]
+        rows = File.read(path, encoding: Encoding::UTF_8).split(PHASE_ROW).drop(1)
+        dates = rows.filter_map do |row|
+          time_line = row.lines.find { |line| line.start_with?(TIME_LINE) }
+          stamp = time_line&.match(MERGED)
+          Date.parse(stamp[1]) if stamp
+        end
+        dates.sort.reverse[1]
       end
 
       def rail_slugs
