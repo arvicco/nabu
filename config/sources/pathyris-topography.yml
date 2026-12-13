@@ -1,0 +1,23 @@
+pathyris-topography:
+  adapter: Nabu::Adapters::PathyrisTopography
+  adopted: "2026-12-13"
+  # epigraphy: documentary papyri and tablets at the record grain, the
+  # papyri-ddbdp neighbourhood (joins by Trismegistos text number);
+  # egyptian: the Demotic half of a bilingual Ptolemaic town's records.
+  axes: [epigraphy, egyptian]
+  wired: false   # EXPECT at first sync (dry parse of the full pinned xlsx, 2026-12-13):
+                 # 82 documents / 374 passages (grc 206 · egy-Egyd 168), 0 errors —
+                 # upstream's own "82 documents" and "374 records" exactly; 0 skipped,
+                 # 0 unrecognized (the fetch lands the xlsx alone).
+  sync_policy: manual   # one sha256-pinned Zenodo file; a new version is a new record
+  # The Pathyris Topography Database (Aneta Skalec and Łukasz Mikołaj Suski,
+  # Ptolemaic Pathyris Project; Zenodo record 23000789, 2026-09-27): every
+  # reference to a quarter, street, house, plot, pigeon-house, palm grove,
+  # the temple precinct, the fortress or the walls of Ptolemaic Pathyris
+  # (Gebelein) in 82 Greek and Demotic documents — the excerpt with its
+  # line, an English translation, typed dates and Trismegistos links. One
+  # xlsx (207,609 B) read in-process (Nabu::Xlsx); the record's CSV (cp1250,
+  # the Demotic transliteration destroyed) is not taken. Document = TM text
+  # (urn:nabu:pathyris-topography:tm302), passage = record (…:tm302:1).
+  # LICENCE, read on the record 2026-12-13: license "cc-by-4.0" (Creative
+  # Commons Attribution 4.0 International) → attribution.

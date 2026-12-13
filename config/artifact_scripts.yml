@@ -26,6 +26,11 @@ sources:
   papyri-ddbdp:
     egy-Egyd:
       script: egyd
+  pathyris-topography:
+    egy-Egyd:
+      script: egyd
+      note: "the Demotic excerpts held in Egyptological transliteration (all 168
+        Demotic-led records, full-file census 2026-12-13) — the papyri-ddbdp shape"
   itant:
     osc-Ital-x-oscetr:
       script: ital

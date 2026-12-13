@@ -1082,6 +1082,20 @@ sources:
       "Singing": magic                              # 3 — spells for a fine singing voice
       "Memory": magic                               # 2 — spells for memory
       "Unclear": unknown                            # 66 — upstream's own cannot-determine
+  pathyris-topography:  # the transactions the records' categories name in brackets ("House
+    #                     (sale)", "Pigeon-house (testament)"), unioned per document at parse
+    #                     time; "neighbour" is a role, not a transaction, and mints nothing. The
+    #                     HGV folds of the same documentary papyri (Kauf, Testament, Eid,
+    #                     Bürgschaft, Pacht). Counts = documents, the dry parse of the pinned
+    #                     xlsx 2026-12-13 (63 of 82 name a transaction).
+    facet: genre
+    map:
+      "sale": legal/contract        # 53 — sales of houses, plots, pastophoria, palm groves
+      "testament": legal            # 3 — the HGV Testament fold
+      "division": legal/contract    # 3 — divisions of an inheritance between heirs
+      "guarantee": legal/contract   # 2 — the HGV Bürgschaft fold
+      "lease": legal/contract       # 1 — the HGV Pacht fold
+      "oath": legal                 # 1 — a temple oath, the HGV Eid fold
   corpus-oudfries:    # census 2026-10-27, all 177 witnesses: upstream's three-level
     facet: genre       # text_category ladder, one facet row per filled level (177 + 100 + 33)
     map:

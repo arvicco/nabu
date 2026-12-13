@@ -180,6 +180,15 @@ sources:
     # band note), a transcription of upstream's own Egyd onto the existing
     # stage node, not a judgment.
     egy-Egyd: { lect: "egy:dem~latn", tier: certain }
+  pathyris-topography:
+    # The Ptolemaic documents of Pathyris (dated 199–30 BCE by upstream's
+    # own typed dates): the Greek is documentary Koine — approximation, the
+    # papyri-ddbdp row. The Demotic excerpts are HELD as Egyptological
+    # transliteration (every one carries ȝ/ḥ/ỉ/ʿ…, measured on the full
+    # file 2026-12-13): surface ~latn, Demotic stage — the elephantine row;
+    # the artifact's Egyd rides config/artifact_scripts.yml.
+    grc: { lect: "grc:koi", tier: approximation }
+    egy-Egyd: { lect: "egy:dem~latn", tier: certain }
   openiti:
     # OpenITI is the premodern Classical Arabic written tradition —
     # approximation (the fas rows are untouched). Owner ruling, P58 D58-d.

@@ -472,6 +472,9 @@ module Nabu
           "paths-colophons" => :structured, # the colophon's own Era-of-the-Martyrs year read from
           #                                   its text (AM Y → 283+Y/284+Y, the copy date, no
           #                                   class); place = the toponym list of tagged placeNames
+          "pathyris-topography" => :structured, # upstream's typed date_from/date_to → signed
+          #                                       years (the Date label raw); place = Pathyris,
+          #                                       Trismegistos Geo 1628, the dataset's own scope
           "pceec2" => :structured, # each letter's METADATA date (a year, "?" conjectural, "1510S"
           #                          the decade), the corpus's own letter record
           "pcmep" => :structured, # the file-name period band (M1a 1150–1200 … M3 1350–1420)
