@@ -475,9 +475,14 @@ module Nabu
                       desc: "Beta Code input: the typed term (and any --lemma/--near) is " \
                             "transliterated to Greek before matching (mh=nin → μῆνιν; case-blind, " \
                             "FTS quotes and prefix* pass through) — a deliberate flag, never auto-detected"
+    option :by_work, type: :boolean, default: false,
+                     desc: "One hit per work and citation: the hits a work's other editions, translations and " \
+                           "excerpts give at the same citation fold under the first (the work registry; plain " \
+                           "text search only)"
     display_option
     def search(query = nil)
       query = query.to_s.strip
+      by_work_conflicts!(query) if options[:by_work]
       if options[:similar]
         similar_lane_conflicts!(query)
         display_mode
@@ -614,8 +619,10 @@ module Nabu
 
       searcher = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
                                          places: Nabu::Places.load_default(canonical_dir: config.canonical_dir))
+      limit = options[:limit].to_i
       results = searcher.run(query, lang: options[:lang], license: options[:license],
-                                    limit: options[:limit].to_i, from: from, to: to, place: place,
+                                    limit: options[:by_work] ? limit * BY_WORK_FETCH : limit,
+                                    from: from, to: to, place: place,
                                     date_basis: date_basis_filter,
                                     facets: facets, source: options[:source], sources: axis_slugs,
                                     loans: loans, meter: options[:meter],
@@ -623,11 +630,13 @@ module Nabu
                                     exact: options[:exact], word: options[:word], words: options[:words],
                                     lect: options[:lect], script: options[:script],
                                     within: within_filter)
+      groups = by_work_groups(catalog, results, limit) if options[:by_work]
+      results = groups.map(&:hit) if groups
       print_search_results(results, facets: facets, query: query, loans: loans, axis: axis_names,
                                     incomplete: searcher.incomplete_hint, exact: options[:exact],
                                     word: options[:word], rank_note: searcher.rank_note,
                                     meter_note: searcher.meter_note, words_note: searcher.words_note,
-                                    place_note: searcher.place_note)
+                                    place_note: searcher.place_note, groups: groups)
       print_display_footer
     rescue Nabu::Error => e
       # A malformed filter arg (--script shape) or a query-layer refusal —
@@ -641,6 +650,15 @@ module Nabu
     # The flags `search --count` refuses (#count_conflicts!).
     COUNT_CONFLICTS = %i[similar translations annotations gloss_lines fuzzy near exact word words sign
                          charset signset withdrawn scan radical strokes char_component].freeze
+    # `search --by-work` reads this many ranked hits per requested group
+    # before folding them one per work and citation (a fetch multiplier, not
+    # a corpus census: a work held five times folds five hits into one).
+    BY_WORK_FETCH = 5
+
+    # Folded holdings named on a `--by-work` hit's line before the
+    # "… and N more" tail.
+    # const: a render cap, not a corpus census
+    BY_WORK_SHOWN = 3
 
     # Reading values shown on the `search --sign` header line before the
     # "… and N more" tail (P75 C-4, the same house render-cap rule).
@@ -1177,7 +1195,7 @@ module Nabu
       def print_search_results(results, facets: nil, query: nil, loans: nil, axis: nil, incomplete: nil,
                                exact: false, word: false, proximity: false, rank_note: nil,
                                browse: false, from: nil, to: nil, place: nil, within: nil,
-                               meter_note: nil, words_note: nil, place_note: nil)
+                               meter_note: nil, words_note: nil, place_note: nil, groups: nil)
         if results.empty?
           say "no matches"
           # Empty-under-filter honesty (P35): --exact/--word suppressed the folded
@@ -1204,9 +1222,11 @@ module Nabu
           return print_script_miss_hints(query)
         end
 
+        folded = groups.to_a.to_h { |group| [group.hit.urn, group] }
         results.each do |result|
           say "#{result.urn}#{" [#{result.language}]" if result.language}"
           say "  #{display_snippet(result.snippet, result.language)}"
+          print_by_work_fold(folded[result.urn])
         end
         say "#{results.size} #{results.size == 1 ? 'hit' : 'hits'} " \
             "(#{search_snippet_label(exact: exact, word: word, proximity: proximity,
@@ -1217,7 +1237,50 @@ module Nabu
         say "note: #{words_note}" if words_note
         say "note: #{place_note}" if place_note
         say "note: #{incomplete}" if incomplete
+        print_by_work_note(groups) if groups
         print_search_credits(results)
+      end
+
+      # --by-work (the work registry): the plain text path's hits folded one
+      # per (work, citation) — the first ranked hit stands for its group.
+      def by_work_groups(catalog, results, limit)
+        unless Nabu::Query::Works.available?(catalog)
+          raise Thor::Error, "search: --by-work needs the work registry — run rake builders:works " \
+                             "(or nabu rebuild)"
+        end
+
+        Nabu::Query::Works.new(catalog: catalog).group(results).first(limit)
+      end
+
+      # "  = Iliad 1.1 — also 3: urn, urn, urn" under a hit that stands for
+      # other holdings at the same citation; nothing for a hit alone.
+      def print_by_work_fold(group)
+        return if group.nil? || group.others.empty?
+
+        others = group.others
+        tail = others.size > BY_WORK_SHOWN ? ", … and #{others.size - BY_WORK_SHOWN} more" : ""
+        say "  = #{group.title} #{group.citation} — also #{others.size}: " \
+            "#{others.first(BY_WORK_SHOWN).map(&:urn).join(', ')}#{tail}"
+      end
+
+      def print_by_work_note(groups)
+        folded = groups.sum { |group| group.others.size }
+        say "note: --by-work: one hit per work and citation (#{folded} more #{folded == 1 ? 'hit' : 'hits'} " \
+            "folded under them)"
+      end
+
+      # --by-work folds plain text search hits only: every other lane
+      # (lemma, proximity, fuzzy, the side lanes, the structure filters)
+      # has its own hit shape, and a term-less browse has no ranked hits.
+      def by_work_conflicts!(query)
+        clash = %i[similar fuzzy near lemma morph gloss translations annotations gloss_lines withdrawn scan
+                   sign charset signset radical strokes char_component]
+                .select { |name| options[name] }.map { |name| "--#{name.to_s.tr('_', '-')}" }
+        clash.unshift("an empty query") if query.empty?
+        return if clash.empty?
+
+        raise Thor::Error, "search: --by-work groups plain text search hits — it does not compose with " \
+                           "#{clash.join(', ')}"
       end
 
       # The credit duty on the search surface (P43-2): the DISTINCT source

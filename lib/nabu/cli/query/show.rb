@@ -214,6 +214,7 @@ module Nabu
       print_show_senses(result, catalog: catalog, config: config) if options[:senses]
       print_show_roots(result, catalog: catalog) if options[:roots]
       print_linked_footer(config, result.urn)
+      print_work_footer(catalog, result)
       print_notes_footer(catalog, result)
       print_display_footer
     rescue Nabu::Query::Range::Error, Nabu::Query::Random::Error,
@@ -230,6 +231,11 @@ module Nabu
     # Show marks the parse failure (ANNOTATIONS_UNREADABLE) and every
     # render that would have used the lane says so.
     ANNOTATIONS_UNREADABLE_NOTE = "stored annotations are unreadable (invalid JSON) — skipped"
+
+    # Other holdings listed per work on the show work line before the
+    # "… and N more" tail.
+    # const: a render cap, not a corpus census
+    WORK_HOLDINGS_SHOWN = 8
 
     no_commands do
       # `show --random` (P11-9): N random visible passages, each in the standard
@@ -801,6 +807,30 @@ module Nabu
       # The `show` footer (P16-1): one "linked:" line, ONLY when the links
       # journal holds edges touching this urn — zero-signal silence otherwise
       # (no journal, no edges, nothing printed). Read-only, absent-file-safe.
+      # The work line (the work registry, Store::WorkRegistry): the work
+      # the shown document holds, its role there, and the work's other
+      # holdings — every other edition, translation, excerpt and witness
+      # the library has of it. Silent for a document in no work and on a
+      # catalog without the registry.
+      def print_work_footer(catalog, result)
+        urn = case result
+              when Nabu::Query::Show::PassageResult then result.document_urn
+              when Nabu::Query::Show::DocumentResult, Nabu::Query::Show::RangeResult then result.urn
+              end
+        return if urn.nil?
+
+        Nabu::Query::Works.new(catalog: catalog).memberships(urn).each do |membership|
+          others = membership.others
+          noun = others.size == 1 ? "holding" : "holdings"
+          count = others.empty? ? "" : "; #{others.size} other #{noun}"
+          say "  work: #{membership.title} (#{membership.key}) — this document: #{membership.role}#{count}"
+          others.first(WORK_HOLDINGS_SHOWN).each do |other|
+            say "    #{other.urn} [#{other.language}] #{other.source_slug}, #{other.role}"
+          end
+          say "    … and #{others.size - WORK_HOLDINGS_SHOWN} more" if others.size > WORK_HOLDINGS_SHOWN
+        end
+      end
+
       def print_linked_footer(config, urn)
         journal = Nabu::Store::LinkLayers.open_readonly(config)
         return if journal.nil?
