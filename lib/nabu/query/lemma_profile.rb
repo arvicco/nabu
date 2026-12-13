@@ -4,6 +4,7 @@ require_relative "../normalize"
 require_relative "../languages"
 require_relative "dictionary_language"
 require_relative "../timeline"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -18,7 +19,7 @@ module Nabu
     #
     # Folding follows the lemma-search contract: the form folds through the
     # Normalize.query_forms union (plus the explicit language's own fold),
-    # and --language widens through Languages.code_variants so every stored
+    # and --language widens through Query::LanguageAliases so every stored
     # spelling of the code lands.
     class LemmaProfile
       # One century of the curve: signed index (nil = undated), label, and
@@ -77,13 +78,13 @@ module Nabu
 
       def folded_keys(form, language)
         keys = Nabu::Normalize.query_forms(form.to_s)
-        keys |= Nabu::Languages.code_variants(language).map { |code| Nabu::Normalize.search_form(form, language: code) }
+        keys |= Nabu::Query::LanguageAliases.variants(language).map { |code| Nabu::Normalize.search_form(form, language: code) }
         keys.map(&:strip).reject(&:empty?).uniq
       end
 
       def rollup_rows(keys, language)
         ds = @catalog[Store::LemmaRollup::LEMMA_TABLE].where(lemma: keys)
-        ds = ds.where(language: Nabu::Languages.code_variants(language)) if language
+        ds = ds.where(language: Nabu::Query::LanguageAliases.variants(language)) if language
         ds.all
       end
 

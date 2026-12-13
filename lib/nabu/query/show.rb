@@ -4,6 +4,7 @@ require "json"
 
 require_relative "define"
 require_relative "range"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -238,7 +239,7 @@ module Nabu
       private
 
       def segmented_language?(language)
-        !language.nil? && Nabu::Languages.code_variants(language.to_s).intersect?(SEGMENTED_LANGUAGES)
+        !language.nil? && Nabu::Query::LanguageAliases.variants(language.to_s).intersect?(SEGMENTED_LANGUAGES)
       end
 
       # Feature-detect + memoize the seam (:auto → canonical/nabu-data;

@@ -3,6 +3,7 @@
 require_relative "place_filter"
 require_relative "date_basis"
 require_relative "../store/silver_dates"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -119,7 +120,7 @@ module Nabu
                          Sequel[:documents][:withdrawn] => false)
         dataset = dataset.where(Sequel[:sources][:slug] => source) if source
         dataset = dataset.where(Sequel[:sources][:slug] => sources) if sources && !sources.empty?
-        dataset = dataset.where(Sequel[:passages][:language] => Nabu::Languages.code_variants(lang)) if lang
+        dataset = dataset.where(Sequel[:passages][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
         dataset = dataset.where(license_expr => license) if license
         if date_basis
           dataset = dataset.where(primary_date_exists(date_basis, from: from, to: to))

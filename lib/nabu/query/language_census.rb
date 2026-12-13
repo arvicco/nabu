@@ -2,6 +2,7 @@
 
 require_relative "../languages"
 require_relative "../timeline"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -45,7 +46,7 @@ module Nabu
                                  seconds: clock - started)
         end
 
-        rows = @catalog[Store::LemmaRollup::CURVE_TABLE].where(language: Nabu::Languages.code_variants(code)).all
+        rows = @catalog[Store::LemmaRollup::CURVE_TABLE].where(language: Nabu::Query::LanguageAliases.variants(code)).all
         points = rows.group_by { |row| row[:century] }
                      .sort_by { |century, _| century.nil? ? Float::INFINITY : century }
                      .map do |century, group|

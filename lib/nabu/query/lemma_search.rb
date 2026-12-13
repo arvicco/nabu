@@ -10,6 +10,7 @@ require_relative "define"
 require_relative "morph_facets"
 require_relative "token_glosses"
 require_relative "token_gloss_crosswalk"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -465,7 +466,7 @@ module Nabu
       # --limit). License/withdrawn stay catalog-side visibility checks.
       def lemma_hits(variants, inner_limit:, urn: nil, gold_only: false, lang: nil)
         dataset = passage_scoped(@fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: variants), urn)
-        dataset = dataset.where(language: Nabu::Languages.code_variants(lang)) if lang
+        dataset = dataset.where(language: Nabu::Query::LanguageAliases.variants(lang)) if lang
         dataset = dataset.where(tier: Store::Indexer::GOLD_TIER) if gold_only && tier_column?
         columns = %i[passage_id lemma_raw surface_forms]
         columns << :tier if tier_column?

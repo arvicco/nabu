@@ -10,6 +10,7 @@ require_relative "catalog_join"
 require_relative "lect_filter"
 require_relative "stored_snippet"
 require_relative "term_frequency"
+require_relative "language_aliases"
 
 module Nabu
   # Query surface over the derived store (architecture §2: lib/nabu/query/).
@@ -53,7 +54,7 @@ module Nabu
     # the P42-3 language column (feature-detected; the column appears at the
     # owner's next full rebuild), the plain path composes the filter into
     # the MATCH itself — `(<query>) AND language : ("0langgrc" OR …)`, the
-    # Indexer's sentinel tokens over the code_variants equivalence set — and
+    # Indexer's sentinel tokens over the LanguageAliases equivalence set — and
     # drops the catalog-side language WHERE; visibility and license stay
     # catalog-side. In-MATCH, lang can no longer starve the window, so it
     # also stops counting toward the P35-6 incomplete-page hint. Two edges,
@@ -792,13 +793,13 @@ module Nabu
       # The composed `language :` MATCH conjunct for +lang+ — nil when no
       # --lang is active or the index predates the P42-3 column (the caller
       # then leaves the filter catalog-side, exactly the old path). Tokens
-      # are the Indexer's sentinel mint over the code_variants equivalence
+      # are the Indexer's sentinel mint over the LanguageAliases equivalence
       # set (P40-r2: the typed code always a member), ORed inside one column
       # filter so any stored spelling of the language matches.
       def index_language_match(lang)
         return nil unless lang && index_language_column?
 
-        tokens = Nabu::Languages.code_variants(lang).map { |code| Store::Indexer.language_token(code) }
+        tokens = Nabu::Query::LanguageAliases.variants(lang).map { |code| Store::Indexer.language_token(code) }
         "language : (#{tokens.map { |token| %("#{token}") }.join(' OR ')})"
       end
 

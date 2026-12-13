@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "json"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -102,7 +103,7 @@ module Nabu
                          Sequel[:documents][:withdrawn] => false)
         dataset = dataset.where(Sequel[:sources][:slug] => source) if source
         dataset = dataset.where(Sequel[:sources][:slug] => sources) if sources && !sources.empty?
-        dataset = dataset.where(Sequel[:passages][:language] => Nabu::Languages.code_variants(lang)) if lang
+        dataset = dataset.where(Sequel[:passages][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
         dataset = dataset.where(license_expr => license) if license
         dataset.select(*columns).order(Sequel[:passages][:id])
       end

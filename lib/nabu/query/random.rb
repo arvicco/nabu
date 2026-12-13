@@ -2,6 +2,7 @@
 
 require_relative "show"
 require_relative "../languages"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -86,7 +87,7 @@ module Nabu
         # documents/sources join — so both the id-probe walk and the small-scope
         # fallback keep their index-backed cost. Passage-language grain, matching
         # search/export --lang.
-        scope = scope.where(Sequel[:passages][:language] => Nabu::Languages.code_variants(lang)) if lang
+        scope = scope.where(Sequel[:passages][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
         if source
           doc_ids = @catalog[:documents]
                     .where(source_id: @catalog[:sources].where(slug: source).select(:id))

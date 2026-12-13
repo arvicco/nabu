@@ -588,6 +588,18 @@ module Query
       assert_nil query.incomplete_hint
     end
 
+    # The registry alias fold reaches the lemma index too: Danish lemma
+    # rows stored under da answer --lang dan.
+    def test_lang_filter_reaches_every_stored_code_of_the_registry_language
+      doc = make_document(urn: "urn:d:da", language: "da")
+      make_passage(doc, urn: "urn:d:da:1", text: "kongen", sequence: 0, language: "da",
+                        lemmas: [%w[konge kongen]])
+      rebuild!
+
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+      assert_equal %w[urn:d:da:1], query.run("konge", lang: "dan", limit: 5).map(&:urn)
+    end
+
     def test_unexhausted_window_or_full_page_carries_no_hint
       seed_window_exhausting_lemmas(open_rows: 3)
 

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "stored_snippet"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -57,14 +58,16 @@ module Nabu
       # neighbors in ascending cosine distance, banded. Raises Nabu::Error
       # with the honest next step on every absent-machinery case.
       # +language+ (optional) is a passage-language filter honored against
-      # the pinned subpool: the anchor's own language passes, any other is
-      # refused naming it — cross-language retrieval is never served, so a
-      # foreign language can neither widen the pool nor be silently ignored.
+      # the pinned subpool: the anchor's own language passes (under any of
+      # its codes — Query::LanguageAliases: dan for a da anchor), any other
+      # is refused naming it — cross-language retrieval is never served, so
+      # a foreign language can neither widen the pool nor be silently
+      # ignored.
       def run(urn, limit: 10, language: nil)
         model = store_model!
         anchor = @vectors[Nabu::Embed::VECTORS_TABLE].where(model: model, urn: urn).first
         raise Nabu::Error, missing_anchor_message(urn) if anchor.nil?
-        if language && language != anchor[:language]
+        if language && !LanguageAliases.variants(anchor[:language]).include?(language.to_s)
           raise Nabu::Error, "similar is same-language only: the anchor #{urn} is #{anchor[:language]}, " \
                              "so a #{language} filter matches nothing (cross-language retrieval is not served)"
         end
@@ -117,12 +120,13 @@ module Nabu
       end
 
       # The brute-force scan: ascending vec_distance_cosine over the
-      # anchor's same-language subpool (the [model, language] index bounds
-      # the scan), anchor excluded.
+      # anchor's same-language subpool — every stored code of the anchor's
+      # language (the [model, language] index bounds the scan), anchor
+      # excluded.
       def neighbor_rows(model, anchor, limit)
         blob = Sequel.blob(anchor[:vec])
         @vectors[Nabu::Embed::VECTORS_TABLE]
-          .where(model: model, language: anchor[:language])
+          .where(model: model, language: LanguageAliases.variants(anchor[:language]))
           .exclude(urn: anchor[:urn])
           .select(:urn, Sequel.lit("vec_distance_cosine(vec_int8(vec), vec_int8(?))", blob)
                           .as(:distance))

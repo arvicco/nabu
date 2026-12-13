@@ -7,9 +7,10 @@ module Query
   # The define tests cover the filter end-to-end over real GPC and OSHB
   # lexicon fixtures; these pin the spelling closure itself.
   class DictionaryLanguageTest < Minitest::Test
-    # Languages.code_variants deliberately stays one-directional, but GPC
-    # STORES the two-letter "cy" while the held Welsh text keys "wel" and
-    # "cym": the lookup codes are the symmetric closure.
+    # GPC STORES the two-letter "cy" while the held Welsh text keys "wel"
+    # and "cym": the lookup codes are the symmetric registry alias group
+    # (Query::LanguageAliases); the legacy Languages.code_variants below
+    # stays one-directional and no read surface calls it any more.
     def test_codes_fold_both_sides_including_the_two_letter_tag
       %w[cy cym wel].each do |code|
         assert_equal %w[cy cym wel], Nabu::Query::DictionaryLanguage.codes(code).sort, "from #{code}"

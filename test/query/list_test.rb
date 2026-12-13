@@ -291,6 +291,14 @@ module Query
                    list.documents("ccmh", withdrawn_only: true).rows.map(&:urn)
     end
 
+    def test_documents_lang_filter_reaches_every_stored_code_of_the_language
+      make_document(source: @ccmh, urn: "urn:nabu:ccmh:da:1", language: "da")
+      make_document(source: @ccmh, urn: "urn:nabu:ccmh:dan:1", language: "dan")
+      both = %w[urn:nabu:ccmh:da:1 urn:nabu:ccmh:dan:1]
+      assert_equal both, list.documents("ccmh", lang: "dan").rows.map(&:urn).sort
+      assert_equal both, list.documents("ccmh", lang: "da").rows.map(&:urn).sort
+    end
+
     def test_documents_date_window_filters_on_the_timeline
       seed_document_pile
       dated = @catalog[:documents].where(urn: "urn:nabu:ccmh:mar:mt").first

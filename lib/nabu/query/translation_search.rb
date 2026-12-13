@@ -2,6 +2,7 @@
 
 require_relative "catalog_join"
 require_relative "stored_snippet"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -120,7 +121,7 @@ module Nabu
       def index_filters(lang, source, sources)
         conjuncts = []
         if lang
-          tokens = Nabu::Languages.code_variants(lang).map { |code| Store::Indexer.language_token(code) }
+          tokens = Nabu::Query::LanguageAliases.variants(lang).map { |code| Store::Indexer.language_token(code) }
           conjuncts << column_filter("language", tokens)
         end
         conjuncts << column_filter("source", [Store::Indexer.source_token(source)]) if source

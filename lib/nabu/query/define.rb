@@ -9,6 +9,7 @@ require_relative "etymon_ascent"
 require_relative "scan_anchors"
 require_relative "root_link"
 require_relative "../facet_map"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -517,7 +518,7 @@ module Nabu
       # LiLa is Latin-only: fall back when the query is unconstrained (a bare
       # `define <form>` carries no language) or --lang names Latin.
       def lat_eligible?(lang)
-        lang.nil? || Nabu::Languages.code_variants(lang.to_s).include?(LILA_LANGUAGE)
+        lang.nil? || Nabu::Query::LanguageAliases.variants(lang.to_s).include?(LILA_LANGUAGE)
       end
 
       # Feature-detect + memoize the resolver (class note). :auto loads it from
@@ -546,7 +547,7 @@ module Nabu
       # The table is Sanskrit-only: expand when the query is unconstrained
       # or --lang names Sanskrit (the lat_eligible? shape).
       def san_eligible?(lang)
-        lang.nil? || Nabu::Languages.code_variants(lang.to_s).include?(FORM_LEMMA_LANGUAGE)
+        lang.nil? || Nabu::Query::LanguageAliases.variants(lang.to_s).include?(FORM_LEMMA_LANGUAGE)
       end
 
       # Feature-detect + memoize the table (:auto → canonical/nabu-data;
@@ -579,7 +580,7 @@ module Nabu
       # or --lang names a Tibetan subtag (the san_eligible? shape, three
       # subtags wide).
       def tibetan_eligible?(lang)
-        lang.nil? || Nabu::Languages.code_variants(lang.to_s).intersect?(VERB_LEMMA_LANGUAGES)
+        lang.nil? || Nabu::Query::LanguageAliases.variants(lang.to_s).intersect?(VERB_LEMMA_LANGUAGES)
       end
 
       # Feature-detect + memoize the table (:auto → canonical/nabu-data;

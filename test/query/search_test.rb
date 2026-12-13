@@ -90,6 +90,21 @@ module Query
       assert_equal 1, search("mann", lang: "deu").size
     end
 
+    # The registry's code map folds dan onto the da anchor: a Danish text
+    # stored under either code answers --lang in either spelling, and one
+    # stored under each answers both.
+    def test_lang_filter_reaches_every_stored_code_of_the_registry_language
+      two = make_document(source: @open, urn: "urn:d:da", language: "da")
+      make_passage(two, urn: "urn:d:da:1", text: "kongen red ud", sequence: 0, language: "da")
+      three = make_document(source: @open, urn: "urn:d:dan", language: "dan")
+      make_passage(three, urn: "urn:d:dan:1", text: "kongen sov", sequence: 0, language: "dan")
+      rebuild!
+
+      both = %w[urn:d:da:1 urn:d:dan:1]
+      assert_equal both, search("kongen", lang: "dan").map(&:urn).sort
+      assert_equal both, search("kongen", lang: "da").map(&:urn).sort
+    end
+
     # -- query-side neutralization scoping (P81-2) ---------------------
 
     # OWNER REPRO (2026-08-20): `search houlá` (bdcamoes, Portuguese) served
