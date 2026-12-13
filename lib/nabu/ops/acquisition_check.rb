@@ -72,7 +72,8 @@ module Nabu
       # The crawl-activity reader over what the run roster and the run
       # cards already hold (both read from state files, no scan): a crawl
       # running now (its roster row, or a live crawl card) is active
-      # +today+; otherwise the newest of its roster row's last event (the
+      # +today+, and so is a complete one (every cone exhausted — it owes
+      # nothing); otherwise the newest of its roster row's last event (the
       # log's last stamped line or the last ledgered slice) and its crawl
       # cards' start, heartbeat and finish. +rows+: objects answering slug,
       # state and last_event_at (RunRoster::Row); +cards+: RunCards::Card.
@@ -82,6 +83,8 @@ module Nabu
           row = rows.find { |each| each.slug == slug }
           mine = crawls.select { |card| card.scope == slug }
           next today if row&.state == "running" || mine.any?(&:live?)
+          # A complete crawl has nothing left to fetch: no slice can be owed.
+          next today if row&.state == "complete"
 
           times = [row&.last_event_at, *mine.flat_map { |card| [card.started_at, card.heartbeat_at, card.finished_at] }]
           times.compact.max&.utc&.to_date

@@ -107,6 +107,16 @@ class AcquisitionCheckTest < Minitest::Test
     def live? = live
   end
 
+  def test_a_complete_crawl_owes_no_slice
+    today = Date.new(2026, 12, 13)
+    rows = [RosterRow.new(slug: "done", state: "complete", last_event_at: Time.utc(2026, 11, 24)),
+            RosterRow.new(slug: "parked", state: "stopped", last_event_at: Time.utc(2026, 11, 24))]
+    activity = Nabu::Ops::AcquisitionCheck.crawl_activity(rows: rows, cards: [], today: today)
+
+    assert_equal today, activity.call("done"), "nothing is left to fetch, so no slice can be owed"
+    assert_equal Date.new(2026, 11, 24), activity.call("parked")
+  end
+
   def test_crawl_activity_reads_live_crawls_as_today_and_otherwise_the_newest_crawl_event
     today = Date.new(2026, 12, 13)
     rows = [RosterRow.new(slug: "running", state: "running", last_event_at: Time.utc(2026, 12, 1)),
