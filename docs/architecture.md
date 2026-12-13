@@ -2143,8 +2143,26 @@ filter can thin to nothing — different every run, honestly noted.
 THESE documents carry the term?" — by streaming the term's postings in
 corpus order (keyset rowid seeks, the P42-r3 sampler's own trick) and
 intersecting each posting page with the catalog filters: deterministic,
-never sampled, ceiling-bounded with the truncation announced. A guarded
-page starved by filters teaches the mode in its note.
+never sampled, and unbounded (the reader asked for the whole walk).
+
+Plain search borrows that walk so a filtered page never answers a false
+"no matches": when the catalog-side filters (place, date, facet, license —
+lang/source/axis ride in the MATCH and cannot thin) leave a ranked window
+or a guard sample short, the page is completed by the same corpus-order
+posting walk, bounded at `Search::WALK_CEILING` postings. A walk that
+reaches the end of the match list makes the short page the truth; a walk
+the ceiling cuts says so and names `--scan`. The cost is linear in the
+postings read (one rowid-seek MATCH page plus one primary-key catalog probe
+per 10⁴ postings) and stops as soon as the page fills. Resolving the
+filtered document set first was rejected: the place/date/facet filters are
+correlated EXISTS with no driving index (place names are ILIKE, place refs
+a glob — no index by design), so the set costs a scan of the documents
+table on every query, where the walk costs only the term's own postings.
+`search --lemma` does the same over the lemma's attesting passage ids (one
+`lemma_folded` index read, probed through the catalog filters a slice at a
+time), and `--lemma … --scan` lifts its ceiling. `search --count` totals
+the matches under the filters exactly: one FTS count when nothing
+catalog-side is active, the full walk otherwise.
 
 ## 15. The links journal — batch-mined edges that outlive rebuilds (P16-1)
 

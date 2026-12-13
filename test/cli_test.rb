@@ -5489,6 +5489,32 @@ class CLITest < Minitest::Test
     end
   end
 
+  # --count: the exact total under the filters, one line instead of a page;
+  # refused (by name) with the modes it does not total.
+  def test_search_count_totals_the_matches_under_the_filters
+    with_dated_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[search στρατηγος --count]) }
+      assert_nil status
+      assert_match(/^3 passages match \(every match counted under the filters\)$/, out)
+      refute_match(/urn:nabu:ddbdp/, out, "a count prints no page")
+
+      out, _err, status = with_config(config) { run_cli(%w[search στρατηγος --place Oxyrhynchus --count]) }
+      assert_nil status
+      assert_match(/^2 passages match/, out)
+
+      out, = with_config(config) { run_cli(%w[search στρατηγος --place Arsinoites --from 1 --to 700 --count]) }
+      assert_match(/^1 passage matches/, out)
+
+      _out, err, status = with_config(config) { run_cli(%w[search στρατηγος --count --fuzzy]) }
+      assert_equal 1, status
+      assert_match(/--count .* does not compose with --fuzzy/, err)
+
+      _out, err, status = with_config(config) { run_cli(%w[search --place Arsinoites --count]) }
+      assert_equal 1, status
+      assert_match(/--count needs a query term or --lemma/, err)
+    end
+  end
+
   # P75 C-9 (owner ruling): --within LAT,LON,KM cuts by the coordinates lane and
   # legalizes a term-less browse; a malformed spec is refused with the shape.
   def test_search_within_filters_by_radius
@@ -6882,6 +6908,25 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[search --lemma λεγω]) }
       assert_nil status
       assert_match(/:64498 \[grc\]/, out)
+    end
+  end
+
+  # --scan composes with --lemma (every attestation walked through the
+  # filters, no ceiling) and needs a filter; --count totals the lemma.
+  def test_search_lemma_composes_with_scan_and_count
+    with_treebank_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[search --lemma λέγω --source ud --scan]) }
+      assert_nil status
+      assert_match(/:64498 \[grc\]  λέγω → εἶπας/, out, "the walked page renders like any lemma page")
+
+      _out, err, status = with_config(config) { run_cli(%w[search --lemma λέγω --scan]) }
+      assert_equal 1, status
+      assert_match(/--lemma --scan is the filter-first walk — give a filter/, err)
+
+      out, _err, status = with_config(config) { run_cli(%w[search --lemma λέγω --source ud --count]) }
+      assert_nil status
+      assert_match(/^\d+ passages? attests? λέγω \(every attestation counted under the filters\)$/, out)
+      refute_match(/64498/, out, "a count prints no page")
     end
   end
 
@@ -8904,18 +8949,20 @@ class CLITest < Minitest::Test
   # -- the exhausted-inner-window honesty hint (P35-6, dev-loop §6b) ---------
   # The P34 gate repro at the CLI: with_window_corpus (private helper below)
   # fills the limit×10 inner window with rows the catalog-side filter
-  # rejects, so every search surface serves a clean-looking empty page —
-  # which must now announce itself. (P42-3: plain-search --lang left this
+  # rejects, so every search surface served a clean-looking empty page —
+  # which had to announce itself. (P42-3: plain-search --lang left this
   # filter class — it rides in the MATCH now, pinned below — so these pins
-  # starve on the still-catalog-side --license.)
+  # starve on the still-catalog-side --license.) Plain search and --lemma
+  # now complete the starved page by walking every match through the
+  # filters, so their empty page is the truth, not a maybe.
 
-  def test_search_incomplete_page_under_filters_prints_the_hint
+  def test_search_filtered_page_is_walked_before_it_says_no_matches
     with_window_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search arma --license nc --limit 1]) }
-      assert_nil status, "an incomplete page is a note, never a failure"
-      assert_match(/no matches/i, out)
-      assert_match(/page may be incomplete under these filters — raise --limit/, out,
-                   "the P34 gate lie: an empty page with matches beyond the inner window must say so")
+      assert_nil status
+      assert_match(/no matches/i, out, "no nc passage carries arma — the walk proved it")
+      assert_match(/note: filters thinned the ranked window — completed by a corpus-order walk/, out)
+      refute_match(/page may be incomplete/, out, "a whole walk leaves nothing to doubt")
 
       full, _err2, = with_config(config) { run_cli(%w[search arma --lang lat --limit 1]) }
       refute_match(/page may be incomplete/, full, "a full page carries no hint")
@@ -8986,12 +9033,13 @@ class CLITest < Minitest::Test
     end
   end
 
-  def test_lemma_search_incomplete_page_under_filters_prints_the_hint
+  def test_lemma_search_filtered_page_walks_past_the_window
     with_window_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[search --lemma λέγω --license nc --limit 1]) }
       assert_nil status
-      assert_match(/no matches/i, out)
-      assert_match(/page may be incomplete under these filters — raise --limit/, out)
+      assert_match(/^urn:w:nc:1 \[grc\]  λέγω → εἶπας$/, out,
+                   "the nc attestation beyond the window is reached by the filtered walk")
+      refute_match(/page may be incomplete/, out)
     end
   end
 
