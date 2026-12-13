@@ -7,6 +7,7 @@ require "erb"
 
 require_relative "../query/kind_census"
 require_relative "../query/list"
+require_relative "../query/language_aliases"
 
 module Nabu
   module Ops
@@ -116,12 +117,17 @@ module Nabu
         catalog = Store.connect(@catalog_path, readonly: true)
         fulltext = Store.connect(@fulltext_path, readonly: true)
         live_docs = catalog[:documents].where(Sequel[:documents][:withdrawn] => false)
-        languages = live_docs.exclude(Sequel[:documents][:language] => nil).distinct.select(:language).count
-        top = live_docs.exclude(Sequel[:documents][:language] => nil)
-                       .join(:passages, document_id: :id).where(Sequel[:passages][:withdrawn] => false)
-                       .group(Sequel[:documents][:language])
-                       .select { [documents[:language].as(:language), count.function.*.as(:passages)] }
-                       .order(Sequel.desc(:passages)).limit(TOP_LANGUAGES).all
+        stored_codes = live_docs.exclude(Sequel[:documents][:language] => nil).distinct.select_map(:language)
+        languages = stored_codes.size
+        # Every stored code's passages (one grouped pass, the same scan the
+        # top-16 cut always paid), then the registry fold: a language held
+        # under two codes is ONE row of the census.
+        by_code = live_docs.exclude(Sequel[:documents][:language] => nil)
+                           .join(:passages, document_id: :id).where(Sequel[:passages][:withdrawn] => false)
+                           .group(Sequel[:documents][:language])
+                           .select { [documents[:language].as(:language), count.function.*.as(:passages)] }
+                           .all
+        top = self.class.fold_languages(by_code)
         tiers = fulltext[:passage_lemmas].group_and_count(:tier).as_hash(:tier, :count)
         gold, gold_copies = self.class.gold_counted_once(tiers["gold"].to_i, catalog)
         silver = tiers["silver"].to_i
@@ -141,6 +147,8 @@ module Nabu
           "documents" => documents, "documents_display" => self.class.commas(documents),
           "passages" => passages, "passages_display" => self.class.commas(passages),
           "language_codes" => languages,
+          # The same codes folded by the registry (en + eng count once).
+          "languages" => stored_codes.map { |code| Query::LanguageAliases.canonical(code) }.uniq.size,
           # The registry shape (config/sources/): rows split by kind, and
           # the wired-source count the "N sources live" prose cites.
           "registry_rows" => reg[:rows],
@@ -148,10 +156,7 @@ module Nabu
           "live_sources" => reg[:live_sources],
           "local_shelves" => reg[:shelves],
           "feature_modules" => reg[:modules],
-          "top_languages" => top.map do |row|
-            { "code" => row[:language], "passages" => row[:passages],
-              "millions" => self.class.millions(row[:passages]) }
-          end,
+          "top_languages" => top.first(TOP_LANGUAGES),
           "dictionary_entries" => entries, "dictionary_entries_display" => self.class.commas(entries),
           "dictionary_shelves" => catalog[:dictionaries].count,
           # P106-3 (the multi-shelf dictionary ruling, generalization 2): the dictionary-group census — shelves
@@ -318,6 +323,23 @@ module Nabu
 
       def self.millions(number)
         (number / 1_000_000.0).round(1).to_s
+      end
+
+      # The language census folded by the registry's code
+      # (Query::LanguageAliases#canonical): en and eng are one row, en,
+      # carrying the sum and its stored codes. +rows+ are
+      # {language:, passages:} per STORED code; returns the folded rows,
+      # largest first (ties by code), each {"code", "passages", "millions",
+      # "stored"} — "stored" lists every stored code the row sums, largest
+      # first, so a page can show the variants.
+      def self.fold_languages(rows, aliases: Query::LanguageAliases)
+        folded = rows.group_by { |row| aliases.canonical(row.fetch(:language)) }.map do |code, group|
+          stored = group.sort_by { |row| [-row.fetch(:passages), row.fetch(:language)] }
+          passages = stored.sum { |row| row.fetch(:passages) }
+          { "code" => code, "passages" => passages, "millions" => millions(passages),
+            "stored" => stored.map { |row| row.fetch(:language) } }
+        end
+        folded.sort_by { |row| [-row["passages"], row["code"]] }
       end
 
       # The MCP page's data, deterministic from code + config alone (the

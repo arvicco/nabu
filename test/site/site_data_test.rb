@@ -416,6 +416,21 @@ module Site
       assert_equal "<1 MB", Nabu::Ops::SiteData.disk_display(12)
     end
 
+    # The language census folds by the registry's code: a language stored
+    # under two codes (English as en and eng, Danish as da and dan) is one
+    # row carrying the sum and every stored code it sums.
+    def test_language_census_folds_stored_codes_by_the_registry_code
+      rows = [{ language: "en", passages: 29_099_544 }, { language: "eng", passages: 3_279_051 },
+              { language: "da", passages: 834_704 }, { language: "dan", passages: 5_484 },
+              { language: "lat", passages: 10_516_282 }, { language: "gkm", passages: 12 }]
+      folded = Nabu::Ops::SiteData.fold_languages(rows)
+      assert_equal(%w[en lat da gkm], folded.map { |row| row["code"] })
+      assert_equal({ "code" => "en", "passages" => 32_378_595, "millions" => "32.4", "stored" => %w[en eng] },
+                   folded.first)
+      assert_equal %w[da dan], folded[2]["stored"]
+      assert_equal %w[gkm], folded.last["stored"], "a stage claim is its own row"
+    end
+
     def test_sources_data_carries_every_key_the_pages_cite
       data = YAML.safe_load_file(File.join(DATA_DIR, "sources.yml"))
       %w[as_of sources shelves disk].each { |key| assert data.key?(key), "sources.yml lost #{key}" }
