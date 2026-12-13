@@ -230,14 +230,15 @@ module Store
     end
 
     # The same-sentence link rides at the head of the wholesale build: a
-    # gold sentence ud holds as a copy of proiel's (config precedence)
+    # gold sentence ud holds as a copy of proiel's (config precedence; the
+    # copy carries the PROIEL sentence id, as ud's PROIEL conversions do)
     # keeps its every-copy occurrences/documents — the per-source view —
     # and drops out of the *_once columns library-wide figures read.
     def test_the_once_columns_leave_out_copies_the_same_sentence_link_discounts
       ud = source("ud")
       sentence = %w[hostis urbem cepit et incendit]
-      passage(document(@gold, "urn:t:origin"), 1, lemmas: sentence)
-      passage(document(ud, "urn:u:copy"), 1, lemmas: sentence)
+      passage(document(@gold, "urn:nabu:proiel:caes-gal"), 1, lemmas: sentence)
+      passage(document(ud, "urn:nabu:ud:greek-proiel:grc_proiel-ud-train"), 1, lemmas: sentence)
       passage(document(ud, "urn:u:own"), 1, lemmas: %w[urbem])
       index!
       summary = build!

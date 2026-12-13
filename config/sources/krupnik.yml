@@ -1,0 +1,23 @@
+krupnik:
+  adapter: Nabu::Adapters::Krupnik
+  adopted: "2026-12-13"
+  requires: [sefaria-lexicons]   # reads its lexicon from the module's dump members
+  axes: [hebrew]
+  wired: true    # first sync verified 2026-12-13. flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 20,177 heb entries (Sefaria's
+                 # lexicon collection holds 20,177 "Krupnik Dictionary"
+                 # documents on the 2026-12-12 dump — no residue), 0 errored,
+                 # 20,013 citation rows (209 Tanakh refs onto oshb; the
+                 # Talmud, Mishnah, Midrash and Targum refs kept without a
+                 # work key), 3,548 crossrefs; no download of its own
+                 # (bin/nabu sync sefaria-lexicons first); eyeball
+                 # `nabu define אפר --lang heb` (Krupnik's אָפָר, "meadow").
+  # Baruch Krupnik and A. M. Silbermann, A Dictionary of the Talmud
+  # (London, 1927) as Sefaria serves it (lexicon "Krupnik Dictionary",
+  # index "A Dictionary of the Talmud"). Route: the sefaria-lexicons module
+  # (Sefaria's public MongoDB dump). Licence (Sefaria version record
+  # /api/texts/versions/A_Dictionary_of_the_Talmud, read 2026-12-13):
+  # versionTitle "A dictionary of the Talmud, London, 1927", license
+  # "Public Domain", digitizedBySefaria true → class open; credit Sefaria.
+  # Family sefaria-lexicon.
+  sync_policy: manual

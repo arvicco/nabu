@@ -1,0 +1,143 @@
+<treebank version="2.1" xml:lang="la" oldId="Perseus:text:1999.02.0060" format="glat" cts="urn:cts:greekLit:tlg0031.tlg027.perseus-lat1.tb">
+  <header>
+    <releaseDate>7 April 2015</releaseDate>
+    <annotationScheme>Guidelines for the Syntactic Annotation of Latin Treebanks (v. 1.3)</annotationScheme>
+    <fileDesc>
+      <editionStmt>
+        <respStmt>
+          <persName>Giuseppe G. A. Celano</persName>
+          <resp>release editor: post-annotation normalization and harmonization</resp>
+          <address>Leipzig University</address>
+        </respStmt>
+        <respStmt>
+          <persName>Gregory R. Crane</persName>
+          <resp>supervisor</resp>
+          <address>Leipzig University and Tufts University</address>
+        </respStmt>
+        <respStmt>
+          <persName>Bridget Almas</persName>
+          <resp>responsible for the annotation environment and cts:urn technology</resp>
+          <address>Tufts University</address>
+        </respStmt>
+        <respStmt>
+          <name>Tufts students</name>
+          <resp>annotators of the text</resp>
+        </respStmt>
+        <respStmt>
+          <name>Anastasia Mellano</name>
+          <resp>independent annotator of the text</resp>
+          <date>2016-01-06 09:40:38 +0000</date>
+        </respStmt>
+      </editionStmt>
+      <biblStruct>
+        <monogr>
+          <author>Jerome</author>
+          <title>Vulgate Bible</title>
+          <imprint>
+            <publisher>Bible Foundation and On-Line Book Initiative</publisher>
+          </imprint>
+          <biblScope>Apocalypsis</biblScope>
+        </monogr>
+      </biblStruct>
+    </fileDesc>
+    <encodingDesc xml:space="preserve">
+    </encodingDesc>
+    <profileDesc xml:space="preserve">
+    Consult the file README.xml for the details concerning normalization and harmonization of the text, 
+    and the file TAGSETS.xml for the meaning of the labels used in the annotation. The treebanked text before normalization 
+    and harmonization can be consulted on PerseusDL (https://github.com/PerseusDL/treebank_data/tree/master/v1.6).
+    </profileDesc>
+  </header>
+  <body>
+    <sentence id="1" document_id="urn:cts:greekLit:tlg0031.tlg027.perseus-lat1" subdoc="1">
+      <word id="1" form="Apocalypsis" lemma="apocalypsis1" postag="n-s---fn-" relation="ExD" head="0"/>
+      <word id="2" form="Iesu" lemma="Iesus1" postag="n-s---mg-" relation="ATR" head="1"/>
+      <word id="3" form="Christi" lemma="Christus1" postag="n-s---mg-" relation="ATR" head="2"/>
+      <word id="4" form="quam" lemma="qui1" postag="p-s---fa-" relation="OBJ" head="16"/>
+      <word id="5" form="dedit" lemma="dedo1" postag="v3spia---" relation="ATR_CO" head="16"/>
+      <word id="6" form="illi" lemma="ille1" postag="p-s---md-" relation="OBJ" head="5"/>
+      <word id="7" form="Deus" lemma="deus1" postag="n-s---mn-" relation="SBJ" head="5"/>
+      <word id="8" form="palam" lemma="palam1" postag="d--------" relation="OCOMP" head="9"/>
+      <word id="9" form="facere" lemma="facio1" postag="v--pna---" relation="ADV" head="5"/>
+      <word id="10" form="servis" lemma="servus2" postag="n-p---md-" relation="OBJ" head="9"/>
+      <word id="11" form="suis" lemma="suus1" postag="a-p---md-" relation="ATR" head="10"/>
+      <word id="12" form="quae" lemma="qui1" postag="p-p---na-" relation="SBJ" head="14"/>
+      <word id="13" form="oportet" lemma="oportet1" postag="v3spia---" relation="OBJ" head="9"/>
+      <word id="14" form="fieri" lemma="fio1" postag="v--pnp---" relation="SBJ" head="13"/>
+      <word id="15" form="cito" lemma="cito1" postag="d--------" relation="ADV" head="14"/>
+      <word id="16" form="et" lemma="et1" postag="c--------" relation="COORD" head="1"/>
+      <word id="17" form="significavit" lemma="significo1" postag="v3sria---" relation="ATR_CO" head="16"/>
+      <word id="18" form="mittens" lemma="mitto1" postag="v-sppamn-" relation="ADV" head="17"/>
+      <word id="19" form="per" lemma="per1" postag="r--------" relation="AuxP" head="18"/>
+      <word id="20" form="angelum" lemma="angelus1" postag="n-s---ma-" relation="ADV" head="19"/>
+      <word id="21" form="suum" lemma="suus1" postag="a-s---ma-" relation="ATR" head="20"/>
+      <word id="22" form="servo" lemma="servus2" postag="n-s---md-" relation="OBJ_AP" head="19"/>
+      <word id="23" form="suo" lemma="suus1" postag="a-s---md-" relation="ADV" head="22"/>
+      <word id="24" form="Iohanni" lemma="Iohannes1" postag="n-s---md-" relation="OBJ_AP" head="19"/>
+      <word id="25" form="." lemma="punc1" postag="u--------" relation="AuxK" head="0"/>
+    </sentence>
+    <sentence id="2" document_id="urn:cts:greekLit:tlg0031.tlg027.perseus-lat1" subdoc="1">
+      <word id="1" form="qui" lemma="qui1" postag="p-s---mn-" relation="SBJ" head="3"/>
+      <word id="2" form="testimonium" lemma="testimonium1" postag="n-s---na-" relation="OBJ_CO" head="6"/>
+      <word id="3" form="perhibuit" lemma="perhibeo1" postag="v3sria---" relation="ExD" head="0"/>
+      <word id="4" form="verbo" lemma="verbum1" postag="n-s---nd-" relation="ATR" head="2"/>
+      <word id="5" form="Dei" lemma="deus1" postag="n-s---mg-" relation="ATR" head="4"/>
+      <word id="6" form="et" lemma="et1" postag="c--------" relation="COORD_AP" head="3"/>
+      <word id="7" form="testimonium" lemma="testimonium1" postag="n-s---na-" relation="OBJ_CO" head="6"/>
+      <word id="8" form="Iesu" lemma="Iesus1" postag="n-s---mg-" relation="ATR" head="7"/>
+      <word id="9" form="Christi" lemma="Christus1" postag="n-s---mg-" relation="ATR" head="8"/>
+      <word id="10" form="quaecumque" lemma="quicumque1" postag="p-p---na-" relation="OBJ" head="11"/>
+      <word id="11" form="vidit" lemma="video1" postag="v3sria---" relation="OBJ_AP" head="3"/>
+      <word id="12" form="." lemma="punc1" postag="u--------" relation="AuxK" head="0"/>
+    </sentence>
+    <sentence id="3" document_id="urn:cts:greekLit:tlg0031.tlg027.perseus-lat1" subdoc="1">
+      <word id="1" form="beatus" lemma="beatus1" postag="a-s---mn-" relation="PNOM" head=""/>
+      <word id="2" form="qui" lemma="qui1" postag="p-s---mn-" relation="SBJ" head="3"/>
+      <word id="3" form="legit" lemma="lego2" postag="v3spia---" relation="SBJ_CO" head="4"/>
+      <word id="4" form="et" lemma="et1" postag="c--------" relation="COORD" head=""/>
+      <word id="5" form="qui" lemma="qui1" postag="p-s---mn-" relation="SBJ" head="6"/>
+      <word id="6" form="audiunt" lemma="audio1" postag="v3ppia---" relation="SBJ_CO" head="9"/>
+      <word id="7" form="verba" lemma="verbum1" postag="n-p---na-" relation="OBJ" head="6"/>
+      <word id="8" form="prophetiae" lemma="prophetia1" postag="n-s---fg-" relation="ATR" head="7"/>
+      <word id="9" form="et" lemma="et1" postag="c--------" relation="COORD" head="4"/>
+      <word id="10" form="servant" lemma="servo1" postag="v3ppia---" relation="SBJ_CO" head="9"/>
+      <word id="11" form="ea" lemma="is1" postag="p-p---na-" relation="OBJ" head="10"/>
+      <word id="12" form="quae" lemma="qui1" postag="p-p---nn-" relation="SBJ" head="15"/>
+      <word id="13" form="in" lemma="in1" postag="r--------" relation="AuxP" head="15"/>
+      <word id="14" form="ea" lemma="is1" postag="p-s---fb-" relation="ADV" head="13"/>
+      <word id="15" form="scripta" lemma="scribo1" postag="v-prppnn-" relation="ATR" head="11"/>
+      <word id="16" form="sunt" lemma="sum1" postag="v3ppia---" relation="AuxV" head="15"/>
+      <word id="17" form=";" lemma="punc1" postag="u--------" relation="AuxK" head="0"/>
+    </sentence>
+    <sentence id="4" document_id="urn:cts:greekLit:tlg0031.tlg027.perseus-lat1" subdoc="1">
+      <word id="1" form="tempus" lemma="tempus1" postag="n-s---nn-" relation="SBJ" head="4"/>
+      <word id="2" form="enim" lemma="enim1" postag="c--------" relation="AuxC" head="0"/>
+      <word id="3" form="prope" lemma="prope1" postag="d--------" relation="ADV" head="4"/>
+      <word id="4" form="est" lemma="sum1" postag="v3spia---" relation="ADV" head="2"/>
+      <word id="5" form="." lemma="punc1" postag="u--------" relation="AuxK" head="0"/>
+      <word id="6" insertion_id="004e" form="[0]" artificial="elliptic" relation="PRED" head="0"/>
+    </sentence>
+    <sentence id="13" document_id="urn:cts:greekLit:tlg0031.tlg027.perseus-lat1" subdoc="1">
+      <word id="1" form="'" lemma="QUOTE1" postag="" relation="AuxG" head="0"/>
+      <word id="2" form="quod" lemma="qui1" postag="p-s---na-" relation="OBJ" head="3"/>
+      <word id="3" form="vides" lemma="video1" postag="v2spia---" relation="OBJ" head="4"/>
+      <word id="4" form="scribe" lemma="scribo1" postag="v2spma---" relation="OBJ_CO" head="7"/>
+      <word id="5" form="in" lemma="in1" postag="r--------" relation="AuxP" head="4"/>
+      <word id="6" form="libro" lemma="liber4" postag="n-s---mb-" relation="ADV" head="5"/>
+      <word id="7" form="et" lemma="et1" postag="c--------" relation="COORD" head="0"/>
+      <word id="8" form="mitte" lemma="mitto1" postag="v2spma---" relation="OBJ_CO" head="7"/>
+      <word id="9" form="septem" lemma="septem1" postag="m--------" relation="ATR" head="10"/>
+      <word id="10" form="ecclesiis" lemma="ecclesia1" postag="n-p---fd-" relation="OBJ" head="8"/>
+      <word id="11" form=":" lemma="punc1" postag="u--------" relation="AuxK" head="0"/>
+    </sentence>
+    <sentence id="29" document_id="urn:cts:greekLit:tlg0031.tlg027.perseus-lat1" subdoc="2">
+      <word id="1" form="angelo" lemma="angelus1" postag="n-s---md-" relation="OBJ" head="6"/>
+      <word id="2" form="ecclesiae" lemma="ecclesia1" postag="n-s---fg-" relation="ATR" head="1"/>
+      <word id="3" form="quae" lemma="" postag="" relation="" head="2"/>
+      <word id="4" form="est" lemma="" postag="" relation="ATR" head="2"/>
+      <word id="5" form="Ephesi" lemma="Ephesus1" postag="n-s---fg-" relation="ATR" head="2"/>
+      <word id="6" form="scribe" lemma="scribo1" postag="v2spma---" relation="PRED" head="0"/>
+      <word id="7" form=":" lemma="punc1" postag="u--------" relation="AuxK" head="0"/>
+    </sentence>
+  </body>
+</treebank>

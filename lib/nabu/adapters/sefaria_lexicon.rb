@@ -65,7 +65,9 @@ module Nabu
         "BDB Aramaic" => "bdb-aramaic",
         "Jastrow" => "jastrow",
         "Klein Dictionary" => "klein",
-        "Sefer HaShorashim" => "sefer-hashorashim"
+        "Sefer HaShorashim" => "sefer-hashorashim",
+        "Ben Yehuda Dictionary" => "ben-yehuda-dictionary",
+        "A Dictionary of the Talmud" => "krupnik"
       }.freeze
 
       PIN_FILE = ".sefaria-lexicons.json"

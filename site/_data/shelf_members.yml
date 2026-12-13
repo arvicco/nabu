@@ -14,7 +14,7 @@
 classical-greek: [perseus-greek, cllg-freed]
 post-classical-greek: [first1k-greek, pta, cgpg, hexapla, suda-translations, cllg-sc, dbbe]
 greek-silver: [diorisis, glaux]
-classical-latin: [perseus-latin, lasla, mqdq]
+classical-latin: [perseus-latin, lasla, mqdq, perseus-latin-treebank]
 liturgy-chant:
   - divinum-officium
   - gregobase
@@ -24,6 +24,7 @@ liturgy-chant:
   - ponomar
 latin-romance:
   - digiliblt
+  - digiliblt-tei
   - biblia-medieval
   - cometa
   - josephus-latin
@@ -153,7 +154,7 @@ chinese:
   - obimd
   - tianyige
   - viet-wikisource
-korean: [sillok, sjw, goryeosa, goryeosa-jeoryo, bibyeonsa, itkc, okhc, ko-wikisource-mk]
+korean: [sillok, sjw, goryeosa, goryeosa-jeoryo, bibyeonsa, itkc, okhc, ko-wikisource-mk, nrich-geumseokmun]
 tibetan:
   - derge-kangyur
   - derge-tengyur
@@ -184,6 +185,7 @@ germanic:
   - fornsvenska
   - helipad
   - rem
+  - mhdbdb
   - ren
   - ref
   - dta

@@ -1,0 +1,216 @@
+<treebank version="2.1" xml:lang="grc" cts="urn:cts:greekLit:tlg0540.tlg015.perseus-grc1.tb">
+  <header>
+    <releaseDate>25 September 2015</releaseDate>
+    <annotationDate>Mon Aug 25 18:06:38 +0000 2014</annotationDate>
+    <annotationScheme>Guidelines for the syntactic annotation of the Ancient Greek dependency treebank 1.1</annotationScheme>
+    <fileDesc>
+      <editionStmt>
+        <respStmt>
+          <persName>Giuseppe G. A. Celano</persName>
+          <resp>release editor: post-annotation normalization and harmonization</resp>
+          <address>Leipzig University</address>
+        </respStmt>
+        <respStmt>
+          <persName>Gregory R. Crane</persName>
+          <resp>supervisor</resp>
+          <address>Leipzig University and Tufts University</address>
+        </respStmt>
+        <respStmt>
+          <persName>Bridget Almas</persName>
+          <resp>responsible for the annotation environment and cts:urn technology</resp>
+          <address>Tufts University</address>
+        </respStmt>
+        <respStmt>
+          <persName>
+            <short>Vanessa Gorman</short>
+            <name>Vanessa Gorman</name>
+            <address>vbgorman@gmail.com</address>
+            <uri>http://data.perseus.org/sosol/users/Vanessa%20Gorman</uri>
+          </persName>
+          <resp>annotator of the text</resp>
+        </respStmt>
+      </editionStmt>
+      <biblStruct>
+        <monogr>
+          <author>Lysias</author>
+          <title>Lysias with an English translation by W.R.M. Lamb, M.A.</title>
+          <imprint>
+            <publisher>Cambridge, MA, Harvard University Press; London, William Heinemann Ltd.</publisher>
+            <date>1930</date>
+          </imprint>
+          <biblScope>Against Alcibiades 2</biblScope>
+        </monogr>
+      </biblStruct>
+    </fileDesc>
+    <encodingDesc xml:space="preserve">
+    The unannotated text comes from the digital edition of the text specified in the element monogr. 
+    The digital edition can be consulted on PerseusDL (https://github.com/PerseusDL/canonical-greekLit),
+    looking up the cts:urn. The annotator(s) may have chosen different variants for the text. 
+    </encodingDesc>
+    <profileDesc xml:space="preserve">
+    Consult the file README.xml for the details concerning normalization and harmonization of the text, 
+    and the file TAGSETS.xml for the meaning of the labels used in the annotation. The treebanked text before normalization 
+    and harmonization can be consulted on PerseusDL (https://github.com/PerseusDL/treebank_data/tree/master/v1.6).
+    </profileDesc>
+  </header>
+  <body>
+    <sentence id="1" document_id="urn:cts:greekLit:tlg0540.tlg015.perseus-grc1" subdoc="1-12">
+      <word id="1" form="ἐγὼ" lemma="ἐγώ" postag="p1s---mn-" relation="SBJ" head="10"/>
+      <word id="2" form="μέν" lemma="μέν" postag="d--------" relation="AuxY" head="15"/>
+      <word id="3" form="," lemma="," postag="u--------" relation="AuxX" head="5"/>
+      <word id="4" form="ὦ" lemma="ὦ" postag="i--------" relation="AuxZ" head="5"/>
+      <word id="5" form="ἄνδρες" lemma="ἀνήρ" postag="n-p---mv-" relation="ExD" head="10"/>
+      <word id="6" form="δικασταί" lemma="δικαστής" postag="n-p---mv-" relation="ATR" head="5"/>
+      <word id="7" form="," lemma="," postag="u--------" relation="AuxX" head="5"/>
+      <word id="8" form="καὶ" lemma="καί" postag="d--------" relation="AuxY" head="15"/>
+      <word id="9" form="ὑμᾶς" lemma="σύ" postag="p2p---ma-" relation="OBJ" head="10"/>
+      <word id="10" form="αἰτοῦμαι" lemma="αἰτέω" postag="v1spie---" relation="PRED_CO" head="15"/>
+      <word id="11" form="τὰ" lemma="ὁ" postag="l-p---na-" relation="ATR" head="12"/>
+      <word id="12" form="δίκαια" lemma="δίκαιος" postag="a-p---na-" relation="OBJ" head="13"/>
+      <word id="13" form="ψηφίσασθαι" lemma="ψηφίζω" postag="v--anm---" relation="OBJ" head="10"/>
+      <word id="14" form="," lemma="," postag="u--------" relation="AuxX" head="10"/>
+      <word id="15" form="καὶ" lemma="καί" postag="c--------" relation="COORD" head="0"/>
+      <word id="16" form="τῶν" lemma="ὁ" postag="l-p---mg-" relation="ATR" head="17"/>
+      <word id="17" form="στρατηγῶν" lemma="στρατηγός" postag="n-p---mg-" relation="OBJ" head="18"/>
+      <word id="18" form="δέομαι" lemma="δέομαι" postag="v1spie---" relation="PRED_CO" head="15"/>
+      <word id="19" form="," lemma="," postag="u--------" relation="AuxX" head="20"/>
+      <word id="20" form="ἐπεὶ" lemma="ἐπεί" postag="c--------" relation="AuxC" head="18"/>
+      <word id="21" form="καὶ" lemma="καί" postag="d--------" relation="AuxZ" head="25"/>
+      <word id="22" form="ἐν" lemma="ἐν" postag="r--------" relation="AuxP" head="30"/>
+      <word id="23" form="τῇ" lemma="ὁ" postag="l-s---fd-" relation="ATR" head="25"/>
+      <word id="24" form="ἄλλῃ" lemma="ἄλλος" postag="p-s---fd-" relation="ATR" head="25"/>
+      <word id="25" form="ἀρχῇ" lemma="ἀρχή" postag="n-s---fd-" relation="ADV" head="22"/>
+      <word id="26" form="πολλοῦ" lemma="πολύς" postag="a-s---ng-" relation="ADV" head="27"/>
+      <word id="27" form="ἄξιοι" lemma="ἄξιος" postag="a-p---mn-" relation="PNOM" head="30"/>
+      <word id="28" form="τῇ" lemma="ὁ" postag="l-s---fd-" relation="ATR" head="29"/>
+      <word id="29" form="πόλει" lemma="πόλις" postag="n-s---fd-" relation="ADV" head="27"/>
+      <word id="30" form="γεγόνασι" lemma="γίγνομαι" postag="v3pria---" relation="ADV" head="20"/>
+      <word id="31" form="," lemma="," postag="u--------" relation="AuxX" head="20"/>
+      <word id="32" form="καὶ" lemma="καί" postag="d--------" relation="AuxY" head="46"/>
+      <word id="33" form="τῶν" lemma="ὁ" postag="l-p---fg-" relation="ATR" head="36"/>
+      <word id="34" form="τῆς" lemma="ὁ" postag="l-s---fg-" relation="ATR" head="35"/>
+      <word id="35" form="ἀστρατείας" lemma="ἀστρατεία" postag="n-s---fg-" relation="ATR" head="36"/>
+      <word id="36" form="γραφῶν" lemma="γραφή" postag="n-p---fg-" relation="OBJ" head="42"/>
+      <word id="37" form="κοινοὺς" lemma="κοινός" postag="a-p---ma-" relation="PNOM" head="38"/>
+      <word id="38" form="εἶναι" lemma="εἰμί" postag="v--pna---" relation="OBJ_CO" head="46"/>
+      <word id="39" form="τῷ" lemma="ὁ" postag="l-s---md-" relation="ATR" head="41"/>
+      <word id="40" form="τε" lemma="τε" postag="d--------" relation="AuxY" head="42"/>
+      <word id="41" form="διώκοντι" lemma="διώκω" postag="v-sppamd-" relation="ADV_CO" head="42"/>
+      <word id="42" form="καὶ" lemma="καί" postag="c--------" relation="COORD" head="37"/>
+      <word id="43" form="τῷ" lemma="ὁ" postag="l-s---md-" relation="ATR" head="44"/>
+      <word id="44" form="φεύγοντι" lemma="φεύγω" postag="v-sppamd-" relation="ADV_CO" head="42"/>
+      <word id="45" form="," lemma="," postag="u--------" relation="AuxX" head="38"/>
+      <word id="46" form="καὶ" lemma="καί" postag="c--------" relation="COORD" head="18"/>
+      <word id="47" form="μὴ" lemma="μή" postag="d--------" relation="AuxZ" head="54"/>
+      <word id="48" form="βοηθοῦντας" lemma="βοηθέω" postag="v-pppama-" relation="ADV" head="54"/>
+      <word id="49" form="ᾧ" lemma="ὅς" postag="p-s---md-" relation="OBJ" head="51"/>
+      <word id="50" form="ἂν" lemma="ἄν" postag="d--------" relation="AuxZ" head="51"/>
+      <word id="51" form="βούλωνται" lemma="βούλομαι" postag="v3ppse---" relation="OBJ" head="48"/>
+      <word id="52" form="πᾶσαν" lemma="πᾶς" postag="a-s---fa-" relation="ATR" head="53"/>
+      <word id="53" form="προθυμίαν" lemma="προθυμία" postag="n-s---fa-" relation="OBJ" head="54"/>
+      <word id="54" form="ἔχειν" lemma="ἔχω" postag="v--pna---" relation="OBJ_CO" head="46"/>
+      <word id="55" form="παρὰ" lemma="παρά" postag="r--------" relation="AuxP" head="59"/>
+      <word id="56" form="τὸ" lemma="ὁ" postag="l-s---na-" relation="ATR" head="57"/>
+      <word id="57" form="δίκαιον" lemma="δίκαιος" postag="a-s---na-" relation="ADV" head="55"/>
+      <word id="58" form="ὑμᾶς" lemma="σύ" postag="p2p---ma-" relation="SBJ" head="59"/>
+      <word id="59" form="ψηφίσασθαι" lemma="ψηφίζω" postag="v--anm---" relation="ADV" head="53"/>
+      <word id="60" form="," lemma="," postag="u--------" relation="AuxX" head="61"/>
+      <word id="61" form="ἐνθυμουμένους" lemma="ἐνθυμέομαι" postag="v-pppema-" relation="ADV" head="18"/>
+      <word id="62" form="ὅτι" lemma="ὅτι" postag="c--------" relation="AuxC" head="61"/>
+      <word id="63" form="σφόδῤ" lemma="σφοδρός" postag="a-p---na-" relation="ADV" head="65"/>
+      <word id="64" form="ἂν" lemma="ἄν" postag="d--------" relation="AuxZ" head="65"/>
+      <word id="65" form="ἠγανακτεῖτε" lemma="ἀγανακτέω" postag="v2piia---" relation="OBJ" head="62"/>
+      <word id="66" form="," lemma="," postag="u--------" relation="AuxX" head="67"/>
+      <word id="67" form="εἰ" lemma="εἰ" postag="c--------" relation="AuxC" head="65"/>
+      <word id="68" form="ἐν" lemma="ἐν" postag="r--------" relation="AuxP" head="74"/>
+      <word id="69" form="τῇ" lemma="ὁ" postag="l-s---fd-" relation="ATR" head="71"/>
+      <word id="70" form="ὑμετέρᾳ" lemma="ὑμέτερος" postag="a-s---fd-" relation="ATR" head="71"/>
+      <word id="71" form="δοκιμασίᾳ" lemma="δοκιμασία" postag="n-s---fd-" relation="OBJ" head="68"/>
+      <word id="72" form="οἱ" lemma="ὁ" postag="l-p---mn-" relation="ATR" head="73"/>
+      <word id="73" form="θεσμοθέται" lemma="θεσμοθέτης" postag="n-p---mn-" relation="SBJ" head="76"/>
+      <word id="74" form="ἀναβάντες" lemma="ἀναβαίνω" postag="v-papamn-" relation="ATR" head="73"/>
+      <word id="75" form="ὑμῶν" lemma="σύ" postag="p2p---mg-" relation="OBJ" head="76"/>
+      <word id="76" form="ἐδέοντο" lemma="δέομαι" postag="v3piie---" relation="ADV" head="67"/>
+      <word id="77" form="καταψηφίσασθαι" lemma="καταψηφίζομαι" postag="v--ane---" relation="OBJ" head="76"/>
+      <word id="78" form="," lemma="," postag="u--------" relation="AuxX" head="67"/>
+      <word id="79" form="ἡγούμενοι" lemma="ἡγέομαι" postag="v-pppemn-" relation="ADV" head="65"/>
+      <word id="80" form="δεινὸν" lemma="δεινός" postag="a-s---na-" relation="PNOM" head="81"/>
+      <word id="81" form="εἶναι" lemma="εἰμί" postag="v--pna---" relation="OBJ" head="79"/>
+      <word id="82" form="εἰ" lemma="εἰ" postag="c--------" relation="AuxC" head="81"/>
+      <word id="83" form="οἱ" lemma="ὁ" postag="l-p---mn-" relation="ATR" head="87"/>
+      <word id="84" form="τιθέντες" lemma="τίθημι" postag="v-pppamn-" relation="SBJ_CO" head="87"/>
+      <word id="85" form="τὸν" lemma="ὁ" postag="l-s---ma-" relation="ATR" head="86"/>
+      <word id="86" form="ἀγῶνα" lemma="ἀγών" postag="n-s---ma-" relation="OBJ" head="84"/>
+      <word id="87" form="καὶ" lemma="καί" postag="c--------" relation="COORD" head="91"/>
+      <word id="88" form="τὴν" lemma="ὁ" postag="l-s---fa-" relation="ATR" head="89"/>
+      <word id="89" form="ψῆφον" lemma="ψῆφος" postag="n-s---fa-" relation="OBJ" head="90"/>
+      <word id="90" form="διδόντες" lemma="δίδωμι" postag="v-pppamn-" relation="SBJ_CO" head="87"/>
+      <word id="91" form="παρακελεύσονται" lemma="παρακελεύομαι" postag="v3pfie---" relation="ADV" head="82"/>
+      <word id="92" form="τῶν" lemma="ὁ" postag="l-p---mg-" relation="OBJ" head="95"/>
+      <word id="93" form="μὲν" lemma="μέν" postag="d--------" relation="AuxY" head="97"/>
+      <word id="94" form="μὴ" lemma="μή" postag="d--------" relation="AuxZ" head="95"/>
+      <word id="95" form="καταψηφίζεσθαι" lemma="καταψηφίζομαι" postag="v--pne---" relation="OBJ_CO" head="97"/>
+      <word id="96" form="τῶν" lemma="ὁ" postag="l-p---mg-" relation="OBJ" head="98"/>
+      <word id="97" form="δὲ" lemma="δέ" postag="c--------" relation="COORD" head="91"/>
+      <word id="98" form="καταψηφίζεσθαι" lemma="καταψηφίζομαι" postag="v--pne---" relation="OBJ_CO" head="97"/>
+      <word id="99" form="." lemma="." postag="u--------" relation="AuxK" head="0"/>
+    </sentence>
+    <sentence id="2" document_id="urn:cts:greekLit:tlg0540.tlg015.perseus-grc1" subdoc="1-12">
+      <word id="1" form="τί" lemma="τις" postag="p-s---nn-" relation="SBJ" head="13"/>
+      <word id="2" form="δ̓" lemma="δέ" postag="d--------" relation="AuxY" head="13"/>
+      <word id="3" form="ἂν" lemma="ἄν" postag="d--------" relation="AuxZ" head="13"/>
+      <word id="4" form="αἴσχιον" lemma="αἰσχρός" postag="a-s---nnc" relation="ATR" head="5"/>
+      <word id="5" form="ἔθος" lemma="ἔθος" postag="n-s---nn-" relation="PNOM_CO" head="6"/>
+      <word id="6" form="ἢ" lemma="ἤ" postag="c--------" relation="COORD" head="13"/>
+      <word id="7" form="δεινότερον" lemma="δεινός" postag="a-s---nnc" relation="ATR" head="8"/>
+      <word id="8" form="πρᾶγμα" lemma="πρᾶγμα" postag="n-s---nn-" relation="PNOM_CO" head="6"/>
+      <word id="9" form="τούτου" lemma="οὗτος" postag="p-s---ng-" relation="ADV" head="7"/>
+      <word id="10" form="ἐν" lemma="ἐν" postag="r--------" relation="AuxP" head="13"/>
+      <word id="11" form="τῇ" lemma="ὁ" postag="l-s---fd-" relation="ATR" head="12"/>
+      <word id="12" form="πόλει" lemma="πόλις" postag="n-s---fd-" relation="ADV" head="10"/>
+      <word id="13" form="γένοιτο" lemma="γίγνομαι" postag="v3saom---" relation="PRED" head="0"/>
+      <word id="14" form="," lemma="," postag="u--------" relation="AuxX" head="15"/>
+      <word id="15" form="εἰ" lemma="εἰ" postag="c--------" relation="AuxC" head="13"/>
+      <word id="16" form="τολμήσει" lemma="τολμάω" postag="v3sfia---" relation="ADV_CO" head="37"/>
+      <word id="17" form="ὁ" lemma="ὁ" postag="l-s---mn-" relation="ATR" head="19"/>
+      <word id="18" form="μὲν" lemma="μέν" postag="d--------" relation="AuxY" head="37"/>
+      <word id="19" form="ἄρχων" lemma="ἄρχων" postag="n-s---mn-" relation="SBJ" head="16"/>
+      <word id="20" form="ἐν" lemma="ἐν" postag="r--------" relation="AuxP" head="25"/>
+      <word id="21" form="ταῖς" lemma="ὁ" postag="l-p---fd-" relation="ATR" head="24"/>
+      <word id="22" form="τῶν" lemma="ὁ" postag="l-p---fg-" relation="ATR" head="23"/>
+      <word id="23" form="ἐπικλήρων" lemma="ἐπίκληρος" postag="n-p---fg-" relation="ATR" head="24"/>
+      <word id="24" form="δίκαις" lemma="δίκη" postag="n-p---fd-" relation="OBJ" head="20"/>
+      <word id="25" form="ἀντιβολεῖν" lemma="ἀντιβολέω" postag="v--pna---" relation="OBJ_CO" head="26"/>
+      <word id="26" form="καὶ" lemma="καί" postag="c--------" relation="COORD" head="16"/>
+      <word id="27" form="ἱκετεύειν" lemma="ἱκετεύω" postag="v--pna---" relation="OBJ_CO" head="26"/>
+      <word id="28" form="τοὺς" lemma="ὁ" postag="l-p---ma-" relation="ATR" head="29"/>
+      <word id="29" form="δικαστὰς" lemma="δικαστής" postag="n-p---ma-" relation="OBJ" head="27"/>
+      <word id="30" form="ὅ" lemma="ὅς" postag="p-s---na-" relation="OBJ" head="33"/>
+      <word id="31" form="τι" lemma="τις" postag="p-s---na-" relation="ATR" head="30"/>
+      <word id="32" form="ἂν" lemma="ἄν" postag="d--------" relation="AuxZ" head="33"/>
+      <word id="33" form="βούληται" lemma="βούλομαι" postag="v3spse---" relation="OBJ" head="34"/>
+      <word id="34" form="πραχθῆναι" lemma="πράσσω" postag="v--anp---" relation="OBJ" head="27"/>
+      <word id="35" form="," lemma="," postag="u--------" relation="AuxX" head="16"/>
+      <word id="36" form="ὁ" lemma="ὁ" postag="l-s---mn-" relation="ATR" head="38"/>
+      <word id="37" form="δὲ" lemma="δέ" postag="c--------" relation="COORD" head="15"/>
+      <word id="38" form="πολέμαρχος" lemma="πολέμαρχος" postag="n-s---mn-" relation="SBJ_CO" head="39"/>
+      <word id="39" form="καὶ" lemma="καί" postag="c--------" relation="COORD" head="42"/>
+      <word id="40" form="οἱ" lemma="ὁ" postag="l-p---mn-" relation="ATR" head="41"/>
+      <word id="41" form="ἕνδεκα" lemma="ἕνδεκα" postag="a--------" relation="SBJ_CO" head="39"/>
+      <word id="42" form="δεήσονται" lemma="δέω" postag="v3pfim---" relation="ADV_CO" head="37"/>
+      <word id="43" form="ἐν" lemma="ἐν" postag="r--------" relation="AuxP" head="42"/>
+      <word id="44" form="ταῖς" lemma="ὁ" postag="l-p---fd-" relation="ATR" head="45"/>
+      <word id="45" form="δίκαις" lemma="δίκη" postag="n-p---fd-" relation="ADV" head="43"/>
+      <word id="46" form="ταῖς" lemma="ὁ" postag="l-p---fd-" relation="ATR" head="45"/>
+      <word id="47" form="ὑφ̓" lemma="ὑπό" postag="r--------" relation="AuxP" head="49"/>
+      <word id="48" form="ἑαυτῶν" lemma="ἑαυτοῦ" postag="p-p---mg-" relation="OBJ" head="47"/>
+      <word id="49" form="εἰσαγομέναις" lemma="εἰσάγω" postag="v-pppefd-" relation="ATR" head="45"/>
+      <word id="50" form="," lemma="," postag="u--------" relation="AuxX" head="51"/>
+      <word id="51" form="ὥσπερ" lemma="ὥσπερ" postag="c--------" relation="AuxC" head="37"/>
+      <word id="52" form="καὶ" lemma="καί" postag="d--------" relation="AuxZ" head="53"/>
+      <word id="53" form="νῦν" lemma="νῦν" postag="d--------" relation="ADV" head="55"/>
+      <word id="54" form=";" lemma=";" postag="u--------" relation="AuxK" head="0"/>
+      <word id="55" insertion_id="0054e" artificial="elliptic" relation="ADV" form="[0]" head="51"/>
+    </sentence>
+  </body>
+</treebank>

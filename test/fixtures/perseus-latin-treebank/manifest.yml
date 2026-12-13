@@ -1,0 +1,28 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Files are github.com/PerseusDL/treebank_data, branch master (last pushed
+# 2024-06-19), release v2.1 (README.md has the trim rule).
+source: perseus-latin-treebank
+# adapter_test is null: the text files are documented TRIMS (whole: false).
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: v2.1/Latin/README.md
+    url: https://raw.githubusercontent.com/PerseusDL/treebank_data/master/v2.1/Latin/README.md
+    whole: true
+    trim: none
+  - path: v2.1/Latin/texts/phi0448.phi001.perseus-lat1.tb.xml
+    url: https://raw.githubusercontent.com/PerseusDL/treebank_data/master/v2.1/Latin/texts/phi0448.phi001.perseus-lat1.tb.xml
+    whole: false
+    trim: root and header verbatim; 4 sentence elements kept verbatim in file order; closing tags restored
+  - path: v2.1/Latin/texts/phi1351.phi005.perseus-lat1.tb.xml
+    url: https://raw.githubusercontent.com/PerseusDL/treebank_data/master/v2.1/Latin/texts/phi1351.phi005.perseus-lat1.tb.xml
+    whole: false
+    trim: root and header verbatim; 3 sentence elements kept verbatim in file order; closing tags restored
+  - path: v2.1/Latin/texts/tlg0031.tlg027.perseus-lat1.tb.xml
+    url: https://raw.githubusercontent.com/PerseusDL/treebank_data/master/v2.1/Latin/texts/tlg0031.tlg027.perseus-lat1.tb.xml
+    whole: false
+    trim: root and header verbatim; 6 sentence elements kept verbatim in file order; closing tags restored
+  - path: v2.1/Greek/texts/tlg0540.tlg015.perseus-grc1.tb.xml
+    url: https://raw.githubusercontent.com/PerseusDL/treebank_data/master/v2.1/Greek/texts/tlg0540.tlg015.perseus-grc1.tb.xml
+    whole: false
+    trim: root and header verbatim; 2 sentence elements kept verbatim in file order; closing tags restored

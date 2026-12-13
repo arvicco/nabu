@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala damos dbbe digiliblt diorisis dprr ducange e-rara first1k-greek formulae-open georges glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla lexica lila matenagirk mqdq noscemus openmgh pdlrefwk pedecerto perseus-greek perseus-latin proiel pta sigla suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
+  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala damos dbbe digiliblt digiliblt-tei diorisis dprr ducange e-rara first1k-greek formulae-open georges glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla lexica lila matenagirk mqdq noscemus openmgh pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
 ---
 
 # The Classicist — the `classical` desk
@@ -37,6 +37,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `damos` | DĀMOS — Database of Mycenaean at Oslo (the Linear B corpus) | nc |
 | `dbbe` | Database of Byzantine Book Epigrams (DBBE, Ghent University) — archive | open |
 | `digiliblt` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CIRCSE CoNLL-U) | attribution |
+| `digiliblt-tei` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CapiTainS TEI, texts not in the lemmatized lane) | nc |
 | `diorisis` | Diorisis Ancient Greek Corpus (Vatri & McGillivray, figshare v1 2018) | attribution |
 | `dprr` | DPRR — Digital Prosopography of the Roman Republic (person authority) | nc |
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis (École nationale des chartes TEI) | nc |
@@ -62,6 +63,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `pedecerto` | Pedecerto — Digital Latin Metre (Udine/Ca' Foscari): hexameter + verse scansions | nc |
 | `perseus-greek` | Perseus Digital Library — canonical Greek literature | attribution |
 | `perseus-latin` | Perseus Digital Library — canonical Latin literature | attribution |
+| `perseus-latin-treebank` | Latin Dependency Treebank 2.1 (Perseus AGLDT) | attribution |
 | `proiel` | PROIEL Treebank | nc |
 | `pta` | Patristic Text Archive (BBAW) — Greek editions | attribution |
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | nc |

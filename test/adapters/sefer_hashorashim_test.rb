@@ -5,9 +5,9 @@ require "test_helper"
 # Radak's Sefer HaShorashim on the SefariaLexicon base. The sefaria-lexicons
 # module fixture holds its 3 entry documents (the roots אבב, אבח, אגד —
 # Radak's Hebrew prose with pointed verse quotations, a Talmud and a
-# Mishnah parallel), verbatim bytes; its "Animadversions by Elias Levita"
-# specimen (Levita's glosses, a separate lexicon under the same index) is
-# skipped by rule.
+# Mishnah parallel), verbatim bytes; the "Animadversions by Elias Levita"
+# documents (Levita's glosses, a separate lexicon under the same index,
+# shelved as levita-animadversions) are skipped by rule.
 class SeferHashorashimTest < Minitest::Test
   include StoreTestDB
   include SefariaLexiconChecks

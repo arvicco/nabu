@@ -22,6 +22,8 @@ class CllgTeiParserTest < Minitest::Test
   DEMETRIANUM = File.join(SC, "stoa0104a", "ad_demetrianum.xml")
   PROVERBS = File.join(SC, "tlg4110", "commentaire_proverbes_numeriques.xml")
   HOMILY = File.join(SC, "cllg0010", "homilia_in_resurrectionem_salvatoris.xml")
+  SCAURUS = File.join(Nabu::TestSupport.fixtures("digiliblt-tei"), "data", "dlt000441", "dlt001",
+                      "dlt000441.dlt001.digilibLT-lat1.xml")
 
   Parser = Nabu::Adapters::CllgTeiParser
 
@@ -133,6 +135,20 @@ class CllgTeiParserTest < Minitest::Test
     assert sections.fetch("1.1").text.start_with?("Πρῶτον τῷ Κέλσῳ κεφάλαιόν ἐστι")
   end
 
+  # digilibLT's <del> is the EDITOR's expunction, displayed in square
+  # brackets as part of the edited text (its editorialDecl: "espunzioni:
+  # <del>testo</del> si visualizza [testo]") — Ps.-Scaurus' whole text sits
+  # inside one. keep_deleted: true keeps it as passage text; the default
+  # (the Leiden reading: letters the witness struck) still drops it.
+  def test_keep_deleted_keeps_an_editorial_expunction_as_text
+    dropped = parse(SCAURUS, language: "lat").passages.first
+    assert_equal "de oratione eiusque partibus .", dropped.text
+    kept = Parser.new.parse(SCAURUS, urn: "urn:test:doc", language: "lat", keep_deleted: true).passages.first
+    assert_match(/de oratione eiusque partibus Terentius Scaurus de ordinatione partium orationis\. in contextu/,
+                 kept.text)
+    refute kept.annotations.key?("deleted")
+  end
+
   def test_lb_break_no_joins_the_word_and_plain_lb_spaces
     section = text(CELSUM, "proem.1")
     assert_includes section, "πολλῶν προσελθόντων ψευδομαρτύρων"
@@ -239,6 +255,22 @@ class CllgTeiParserTest < Minitest::Test
     refute child.matches?(%w[TEI text body div].map { |name| frame(name) } + [frame("div", "type" => "book")])
     descendant = Parser::CiteXPath.compile("/TEI/text/body//pb[@ed='Boor']")
     assert descendant.matches?(%w[TEI text body div p].map { |name| frame(name) } + [frame("pb", "ed" => "Boor")])
+  end
+
+  # Dapytains' dap:self-closing(…) wrapper (the digilibLT CapiTainS
+  # editions): an empty marker whose unit runs to the next one — exactly
+  # this family's milestone-unit reading, so the wrapper compiles to its
+  # inner step. Only a marker element may be wrapped.
+  def test_dap_self_closing_compiles_to_its_inner_marker_step
+    page = Parser::CiteXPath.compile(".//dap:self-closing(milestone[@unit='page'])")
+    assert_equal "milestone", page.leaf_name
+    assert page.matches?([frame("p"), frame("milestone", "unit" => "page")])
+    refute page.matches?([frame("p"), frame("milestone", "unit" => "par")])
+    line = Parser::CiteXPath.compile("/TEI/text/body//dap:self-closing(lb)")
+    assert line.absolute?
+    assert line.matches?(%w[TEI text body p].map { |name| frame(name) } + [frame("lb")])
+    error = assert_raises(Nabu::ParseError) { Parser::CiteXPath.compile("./dap:self-closing(div)") }
+    assert_match(/self-closing.*marker/, error.message)
   end
 
   def test_an_unsupported_xpath_is_a_parse_error_naming_it

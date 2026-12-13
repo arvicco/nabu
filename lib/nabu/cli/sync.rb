@@ -26,7 +26,9 @@ module Nabu
       members are SKIPPED — reported by name on one `skipped (unwired): …`
       line, never silently — whereas `sync <disabled-slug>` (explicit) still
       syncs. `--axis a,b` selects several axes and prints one group each, in
-      order. `--all` is a flat batch (enabled + live sources), never grouped.
+      order. `--all` is a flat batch (enabled + live sources), never grouped;
+      a member that fails (its fetch included) is reported on its line and
+      the batch exits non-zero once every member has run.
 
       PREREQUISITES ride first (P77 riders, owner rulings 2026-08-13):
       core is the minimum set a new install carries — on the box's first
@@ -854,6 +856,19 @@ module Nabu
           print_sync_warnings(result)
           print_analyzed(result.analyzed)
         end
+        # A failed or aborted member fails the batch's exit status, as it
+        # fails `sync <slug>` — after every member ran and was reported.
+        failed = results.select { |_slug, result| sync_all_failed?(result) }.keys
+        return if failed.empty?
+
+        raise Thor::Error, "sync --all: #{failed.size} of #{results.size} failed — #{failed.join(', ')}"
+      end
+
+      def sync_all_failed?(result)
+        return false if result.is_a?(Nabu::SyncRunner::GrantRequired)
+        return true unless result.is_a?(Nabu::SyncRunner::Outcome)
+
+        result.aborted?
       end
 
       def sync_all_line(slug, result)
@@ -1427,7 +1442,9 @@ module Nabu
       # — the line says so loudly and names the command that pays it.
       def format_sync_indexed(outcome)
         return "  index DEFERRED — run bin/nabu index refresh #{outcome.slug}" if outcome.indexed == :deferred
-        return "  index HELD (whole-index shadow — see below)" if outcome.indexed.is_a?(Nabu::SyncRunner::IndexHeld)
+
+        held = outcome.indexed.is_a?(Nabu::SyncRunner::IndexHeld)
+        return "  index HELD (#{outcome.indexed.what} — see below)" if held
         return "" if outcome.indexed.nil? || outcome.indexed.zero?
 
         "  indexed #{outcome.indexed} passages (#{outcome.slug})"

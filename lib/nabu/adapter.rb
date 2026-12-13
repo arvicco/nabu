@@ -357,14 +357,23 @@ module Nabu
     # by the mass-deletion breaker, wrapped into the usual FetchReport /
     # FetchError contract. Multi-repo adapters (UD) compose GitFetch phases
     # themselves. +ref+ pins the sync to a release tag (P17-1, Coptic
-    # Scriptorium's versioned upstream — see GitFetch.sync!).
-    def git_fetch!(repo_url:, workdir:, progress: nil, force: false, ref: nil, sparse: nil)
+    # Scriptorium's versioned upstream — see GitFetch.sync!). +subtree+ and
+    # +relocation+ are GitFetch's declared reshapes (its class note): while
+    # the relocation is pending, the breaker applies the declaration's
+    # allowance instead of the fraction, and the FetchReport notes say the
+    # move happened.
+    def git_fetch!(repo_url:, workdir:, progress: nil, force: false, ref: nil, sparse: nil, subtree: nil,
+                   relocation: nil)
+      guard = lambda do |doomed|
+        pending = GitFetch.relocation_pending?(dir: workdir, repo_url: repo_url, relocation: relocation)
+        guard_mass_deletion!(workdir, doomed, force: force, relocation: (relocation if pending))
+      end
       result = GitFetch.sync!(
         repo_url: repo_url, dir: workdir, attic_dir: File.join(workdir, ATTIC_DIRNAME),
-        progress: progress, ref: ref, sparse: sparse,
-        guard: ->(doomed) { guard_mass_deletion!(workdir, doomed, force: force) }
+        progress: progress, ref: ref, sparse: sparse, subtree: subtree, relocation: relocation, guard: guard
       )
-      FetchReport.new(sha: result.sha, fetched_at: Time.now, notes: attic_notes(result.atticked))
+      notes = [relocation_notes(result.relocation), attic_notes(result.atticked)].compact
+      FetchReport.new(sha: result.sha, fetched_at: Time.now, notes: notes.empty? ? nil : notes.join("; "))
     rescue Shell::Error => e
       raise FetchError, "#{manifest.id} fetch failed for #{repo_url} into #{workdir}: #{e.message}"
     end
@@ -376,15 +385,39 @@ module Nabu
     # for every current adapter (one ref per file); deletions of files
     # discover does not ingest (translations, metadata) never count. Raises
     # Nabu::SyncAborted — with the tree still byte-unchanged — unless +force+.
-    def guard_mass_deletion!(workdir, doomed_paths, force:)
+    #
+    # +relocation+ (a pending GitFetch::Relocation) replaces the fraction
+    # with the declaration's +accept_doomed+: a move passes the breaker only
+    # by declaring what it removes, however few or many.
+    def guard_mass_deletion!(workdir, doomed_paths, force:, relocation: nil)
       return if force || doomed_paths.empty?
 
       ingestible = discover(workdir).to_set(&:path)
       doomed = doomed_paths.count { |path| ingestible.include?(path) }
+      return guard_relocation!(relocation, ingestible.size, doomed) if relocation
       return if doomed <= MASS_DELETION_THRESHOLD * ingestible.size
 
       raise SyncAborted.new(existing_count: ingestible.size, would_withdraw_count: doomed,
                             threshold: MASS_DELETION_THRESHOLD)
+    end
+
+    def guard_relocation!(relocation, existing, doomed)
+      return if doomed <= relocation.accept_doomed
+
+      raise SyncAborted.new(
+        existing_count: existing, would_withdraw_count: doomed, threshold: MASS_DELETION_THRESHOLD,
+        message: "circuit breaker: the declared relocation from #{relocation.from} would withdraw #{doomed} " \
+                 "of #{existing} document(s), but declares #{relocation.accept_doomed}. Refusing to move " \
+                 "the corpus; correct the declaration, or re-run with --force if this is intended."
+      )
+    end
+
+    # FetchReport.notes fragment for a performed relocation; nil otherwise.
+    def relocation_notes(event)
+      return nil unless event
+
+      where = event.subtree ? " (#{event.subtree}/ at #{event.ref || 'HEAD'})" : ""
+      "relocated from #{event.from} to #{event.to}#{where}"
     end
 
     # FetchReport.notes fragment for what a fetch atticked; nil when nothing

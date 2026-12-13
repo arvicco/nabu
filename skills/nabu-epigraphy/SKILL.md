@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: epigraphy
   origin: hand-tuned
-  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc edb edcs edh edr elephantine extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos lexlep lexlep-words memis nabu-places obi-burmese ociana ogham open-etruscan papyri-ddbdp paramara pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep"
+  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc edb edcs edh edr elephantine extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos lexlep lexlep-words memis nabu-places nrich-geumseokmun obi-burmese ociana ogham open-etruscan papyri-ddbdp paramara pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep"
 ---
 
 # The Papyrologist-Epigraphist — the `epigraphy` desk
@@ -54,6 +54,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `lexlep-words` | Lexicon Leponticum — Dictionary of Attested Forms (Univ. Vienna) | nc |
 | `memis` | MEMIS — Epigraphic corpus of Medieval and Early Modern inscriptions in Slovenia 1.0 (Pobežin, ZRC SAZU) | attribution |
 | `nabu-places` | nabu-places — the place-matching decisions registry | attribution |
+| `nrich-geumseokmun` | 한국금석문 — Korean inscriptions (National Research Institute of Cultural Heritage) | attribution |
 | `obi-burmese` | OBI — Structured Corpus of Old Burmese Stone Inscriptions | attribution |
 | `ociana` | OCIANA — Online Corpus of the Inscriptions of Ancient North Arabia | research_private |
 | `ogham` | OG(H)AM — Ogham in 3D v2.0 (DIAS / Maynooth) | nc |

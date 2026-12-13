@@ -55,8 +55,7 @@ class HawramaniLexiconTest < Minitest::Test
     assert_in_delta 5.0, spec.delay, 0.001
     assert_equal 720, spec.slice, "a slice is one hour at that pace"
     assert_equal %w[denied no-entry timeout-stuck server-error], spec.class_names
-    assert_predicate spec.schedule, :suspended?, "parked until the whole crawl is approved"
-    assert_match(/90–106 hours/, spec.schedule.suspended)
+    refute_predicate spec.schedule, :suspended?
   end
 
   def test_the_components_table_admits_the_classical_and_public_domain_works_only

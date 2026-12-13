@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: romance
   origin: generated
-  sources: "analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus cometa comma corpus-corporum croala ctilc cv-sardinian derom digiliblt disco divinum-officium ducange e-rara formulae-open gregobase hab-edoc hrcak-marulana josephus-latin littre llct1 lo-congres mazarinades meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique typikon-bible ud wellcome wiktionary-ca wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
+  sources: "analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus cometa comma corpus-corporum croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-rara formulae-open gregobase hab-edoc hrcak-marulana josephus-latin littre llct1 lo-congres mazarinades meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique typikon-bible ud wellcome wiktionary-ca wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
 ---
 
 # The Romanist — the `romance` desk
@@ -39,6 +39,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `cv-sardinian` | Common Voice Sardinian sentence text (the sc sentence collector) | open |
 | `derom` | DÉRom — Dictionnaire Étymologique Roman (ATILF/Ortolang) | nc |
 | `digiliblt` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CIRCSE CoNLL-U) | attribution |
+| `digiliblt-tei` | digilibLT — Biblioteca digitale di testi latini tardoantichi (CapiTainS TEI, texts not in the lemmatized lane) | nc |
 | `disco` | DISCO — Diachronic Spanish Sonnet Corpus (Ruiz Fabo et al., v5.0) | attribution |
 | `divinum-officium` | Divinum Officium — the Tridentine Latin Office and Mass (Breviarium and Missale Romanum) | open |
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis (École nationale des chartes TEI) | nc |

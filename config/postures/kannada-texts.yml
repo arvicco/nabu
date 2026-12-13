@@ -13,7 +13,7 @@ sources:
         their file title (8th-10th centuries, 701-1000) — attributed COMPOSITION class on the
         :structured lane; each of Gai's 109 inscriptions also carries its own printed date on its
         passage (108 bounded: Gai's A.D. years, his Śaka conversions; \"Middle of 8th cent.\"
-        raw only) — passage grain, which the document-grain timeline does not read yet; the TEI
+        raw only) — projected at passage grain by the timeline's passage-date lane; the TEI
         headers carry only edition years; the other eight works stay undated, declared"}
     places: {posture: named, note: "Gai's inscriptions print a find-place in each one's head
         (\"At—Aihoḷe, Bijapur Dist. (Bombay Province).\"): 54 of the 109 carry one, mined onto

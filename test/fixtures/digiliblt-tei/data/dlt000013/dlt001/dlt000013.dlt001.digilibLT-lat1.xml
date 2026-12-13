@@ -1,0 +1,677 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?xml-model href="../TEI-P5/tei_all.rng" type="application/xml"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Ad Theodoricum regem Francorum epistula de obseruatione ciborum</title>
+            <respStmt>
+               <resp>Correzione linguistica</resp>
+               <name>Raffaella Tabacco</name>
+            </respStmt>
+            <respStmt>
+               <resp>Codifica XML</resp>
+               <name>Nadia Rosso</name>
+            </respStmt>
+            <respStmt xml:id="RES000007">
+               <resp xml:lang="it">ideazione e direzione del progetto (ambito linguistico-letterario); preparazione testi e codifica XML; realizzazione schede autori e opere</resp>
+               <resp xml:lang="en">project conception and management (language and literature); text editing; XML encoding; author of introductions to individual authors and works</resp>
+               <persName>
+                  <name>Raffaella Tabacco</name>
+                  <roleName xml:lang="en">Full Professor</roleName>
+                  <roleName xml:lang="it">Professore ordinario</roleName>
+                  <orgName type="email">raffaella.tabacco@uniupo.it</orgName>
+                  <orgName type="inst">Dip. Studi Umanistici - Univ. Piemonte Orientale A.Avogadro</orgName>
+                  <orgName type="web"> </orgName>
+               </persName>
+            </respStmt>
+            <author xml:id="AUT000011">
+               <persName type="usualname">Anthimus</persName>
+               <persName type="fullname"/>
+               <date from="0599" to="0599"/>
+               <note type="bio" xml:lang="it">
+                  <p>Di Antimo, autore del trattatello di dietetica <hi rend="italic">De observatione ciborum</hi>, si sa ben poco; per primo provò a ricostruirne l’identità Valentin Rose nell’introduzione all’<hi rend="italic">editio princeps</hi> dell’opera (1870), arrivando ad identificarlo con l’omonimo medico bizantino attivo a Ravenna presso la corte del re ostrogoto Teodorico il Grande, e si è generalmente concordi con questa identificazione (cf. <hi rend="italic">PLRE</hi>, s.v. <hi rend="italic">Anthimus</hi> 3, vol. II, p. 100; <hi rend="italic">Der Neue Pauly</hi>, s.v. <hi rend="italic">Anthimos</hi> [1], vol. 1, col. 733; più recentemente l’indagine sull’origine greco-bizantina di <hi rend="italic">Anthimus </hi>è stata estesa anche a fonti epigrafiche, cf. Paolucci 2002, p. 7 sgg.). [Paola Tempone]</p>
+               </note>
+               <note type="bio" xml:lang="en"/>
+               <ref type="geomap" source="#"/>
+               <ref type="resp" source="#RES000007"/>
+            </author>
+         </titleStmt>
+         <publicationStmt>
+            <publisher>digilibLT</publisher>
+            <pubPlace>Vercelli</pubPlace>
+            <date>2021</date>
+            <availability status="free">
+               <p>Available under licence from the publishers.</p>
+               <licence target="http://creativecommons.org/licenses/by-nc-sa/3.0/it/"/>
+            </availability>
+            <idno>DLT000013</idno>
+         </publicationStmt>
+         <notesStmt>
+            <note type="opera" xml:lang="it">
+               <p>Edizione di riferimento:</p>
+               <p>Anthimi <hi rend="italic">De obseruatione ciborum : ad Theodoricum regem Francorum epistula</hi>, iteratis curis edidit et in linguam germanicam transtulit E. Liechtenhan, Berolini 1963 (Corpus medicorum latinorum, 8. 1). </p>
+               <p>L’<hi rend="italic">Epistula Anthimi De observatione ciborum</hi> è un piccolo trattato medico-dietetico in forma epistolare (cf. Boscherini 2000), scritto agli albori del VI secolo, il cui destinatario è il re dei Franchi Teodorico, che regnò a Metz fra il 511 e il 534 (anni che costituiscono i termini <hi rend="italic">post quem</hi> e <hi rend="italic">ante quem</hi> per la datazione dell’opera; sono state anche avanzate proposte per una cronologia più precisa, cf. Paolucci 2002, p. 12 sgg.).</p>
+               <p>Il testo dell’epistola è trasmesso da nove manoscritti collocabili fra il IX e il XVII secolo, indicativi della notevole fortuna del testo nel corso del tempo (cf. Caparrini 2008, p. 333; sulla tradizione manoscritta dell’<hi rend="italic">Epistula Anthimi</hi>, cf. Liechtenhan 1963 pp. XI-XVIII; Grant 1996, p. 43-44).</p>
+               <p> L’opera, che si situa all'intersezione di tre generi letterari (il trattato medico-dietetico, l’epistola, il ricettario, cf. Paolucci 2002, p. 57), contiene indicazioni per una corretta alimentazione, secondo una terapeutica praticata mediante <hi rend="italic">remedia</hi>; le indicazioni di natura pragmatica, espresse con uno stile sintetico e un lessico pregnante, ed organizzate secondo una funzionale <hi rend="italic">dispositio materiae</hi>, hanno per lo più carattere preventivo.</p>
+               <p>Ne emerge un concetto di <hi rend="italic">diaeta</hi> essenzialmente coincidente con l’<hi rend="italic">observatio ciborum</hi>, col corretto comportamento alimentare, volta al mantenimento della<hi rend="italic"> sanitas</hi>, che si ottiene attraverso l’assunzione di cibi ben cucinati e facilmente digeribili, e poca importanza è dedicata alle δυνÃŽÂ¬μεις dei cibi; nel corso nell’opera sono disseminati sparuti cenni all’antica teoria umorale.</p>
+               <p>L’<hi rend="italic">Epistula Anthimi </hi>si configura anche come lettera aperta, funzionale alla divulgazione; accanto infatti all’utenza dichiarata, Teodorico, si affiancano anche altri destinatari (i sani e gli infermi, i Franchi, i Goti - come è evidente dalla presenza di lessemi eterogenei del testo - e chiunque voglia seguire i suoi precetti). I copisti hanno subito còlto questa potenzialità della destinazione testuale ed hanno inventato per le loro <hi rend="italic">inscriptiones</hi> anche destinatari anacronistici. Il trattatello di Antimo è anche un libro di cucina e mostra interessanti relazioni intertestuali con altri ricettari prodotti nei medesimi ambienti di circolazione (ad esempio il coevo ricettario di Vinidario, preservato nel celebre codice Salmasiano, <hi rend="italic">Par. Lat. 10318</hi>).</p>
+               <p>L’<hi rend="italic">Epistula Anthimi</hi> presenta un singolare <hi rend="italic">pastiche </hi>linguistico (cf. Jax 1953; Flobert 1999): l’opera è infatti scritta in un latino di VI secolo, che Antimo apprese alla corte dei Goti, arricchito di gallicismi, germanismi (cf. Klein 1953) e grecismi (utilizzati dall’autore a livello lessicale e sintattico, più o meno consapevolmente).</p>
+               <p>L’<hi rend="italic">Epistula</hi> è stata in passato accomunata ad altri prodotti di arti minori e ritenuta senza pregio letterario (si è parlato di <hi rend="italic">barbaries</hi> linguistica), ma recentemente sono stati evidenziati un significativo dominio della scrittura da parte dell’autore ed un notevole grado di elaborazione retorica nella prefazione (cf. Paolucci 2002, p. 97 sgg.). Quest’ultima, infatti, dominata da uno schema oppositivo, semantico e sintattico, è caratterizzata dalla ricerca della <hi rend="italic">perspicuitas</hi> del testo - attraverso l’uso di una ricca aggettivazione, di paragoni, similitudini, aneddoti, proverbi - nonché dall’impiego del <hi rend="italic">cursus</hi>
+                  <hi rend="italic">trispondaicus</hi> e del <hi rend="italic">planus</hi> nei luoghi salienti dell’opera, e si differenzia dal resto della trattazione, che ha volutamente un livello stilistico inferiore.</p>
+               <p>Per quanto riguarda le fonti da cui Antimo ricava i suoi <hi rend="italic">praecepta</hi>, va detto che egli cita genericamente degli <hi rend="italic">auctores</hi>, ma non ne svela l’identità: la loro identificazione, rimasta pressoché intentata fino agli inizi di questo secolo (cf.  Paolucci 2002, 23 sgg.), ha condotto all’individuazione di fonti greche (il <hi rend="italic">De alimentorum facultatibus</hi> e l’<hi rend="italic">Ad Glauconem de medendi methodo </hi>di Galeno, il Dioscoride greco) e latine (Gargilio Marziale, i <hi rend="italic">Dynamidia</hi>).  [Paola Tempone]</p>
+            </note>
+            <note type="opera" xml:lang="en">
+               <p>Reference edition:</p>
+               <p>Anthimi <hi rend="italic">De obseruatione ciborum : ad Theodoricum regem Francorum epistula</hi>, iteratis curis edidit et in linguam germanicam transtulit E. Liechtenhan, Berolini 1963 (Corpus medicorum latinorum, 8. 1). </p>
+               <p>Work in progress</p>
+            </note>
+         </notesStmt>
+         <sourceDesc>
+            <bibl type="edition">Anthimi De obseruatione ciborum : ad Theodoricum regem Francorum epistula, iteratis curis edidit et in linguam germanicam transtulit E. Liechtenhan, Berolini 1963 (Corpus medicorum latinorum, 8. 1).</bibl>
+            <biblStruct type="article" xml:id="BIB000523">
+               <monogr>
+                  <author>
+                     <persName>Paola Paolucci</persName>
+                  </author>
+                  <title level="a">Volgarizzamenti tardoantichi della teoria umorale in ambito dietetico. Esempi da Anthimus medicus</title>
+                  <biblScope unit="page">115–131</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">170.BStudLat</title>
+                  <biblScope unit="volume">41</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="monograph" xml:id="BIB000130">
+               <monogr>
+                  <author>
+                     <persName>Langslow, D.</persName>
+                  </author>
+                  <title level="m">Medical Latin in the Roman Empire</title>
+                  <imprint>
+                     <publisher>Oxford University Press</publisher>
+                     <pubPlace>Oxford</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">0–517</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB000022">
+               <monogr>
+                  <author>
+                     <persName>Deroux, Carl</persName>
+                  </author>
+                  <title level="a">Anthimus, De obs. cib. 32 (p. 15,l. 10-11 Liechtenhan): un texte correctement établi, mais en apparence seulement</title>
+                  <imprint>
+                     <date>2006</date>
+                  </imprint>
+                  <biblScope unit="page">1009–1011</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">Latomus.</title>
+                  <biblScope unit="volume">65</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB000024">
+               <monogr>
+                  <author>
+                     <persName>Fischer, Kl.-D.</persName>
+                  </author>
+                  <title level="a">Ein brennendes Problem: Anthimus, praef., p. 3, 6 Liechtenhan (Note de lecture. 351)</title>
+                  <imprint>
+                     <date>1989</date>
+                  </imprint>
+                  <biblScope unit="page">880–881</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">Latomus.</title>
+                  <biblScope unit="volume">48</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB000021">
+               <monogr>
+                  <author>
+                     <persName>Grant, Mark</persName>
+                  </author>
+                  <title level="a">A Problematical Word in Anthimus' De Observatione Ciborum Epistula 43</title>
+                  <imprint>
+                     <date>1993</date>
+                  </imprint>
+                  <biblScope unit="page">377–378</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">RhM.</title>
+                  <biblScope unit="volume">136</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB000023">
+               <monogr>
+                  <author>
+                     <persName>Messing, Gordon M.</persName>
+                  </author>
+                  <title level="a">Remarks on Anthimus De observatione ciborum</title>
+                  <imprint>
+                     <date>1942</date>
+                  </imprint>
+                  <biblScope unit="page">150–158</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">CPh.</title>
+                  <biblScope unit="volume">37</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003819">
+               <monogr>
+                  <author>
+                     <persName>Caparrini, M.</persName>
+                  </author>
+                  <title level="a">Per un approfondimento dei germanismi dell'Epistula Anthimi de observatione ciborum: bridum / spiss, sodinga / prue</title>
+                  <imprint>
+                     <date>2009</date>
+                  </imprint>
+                  <biblScope unit="page">179–196</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">L&amp;F</title>
+                  <biblScope unit="volume">29</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="edition" xml:id="BIB003820">
+               <monogr>
+                  <author>
+                     <persName>Caparrini, M.</persName>
+                  </author>
+                  <title level="m">Die deutsche Bearbeitung der Epistula Anthimi de observatione ciborum. Edition und Kommentar</title>
+                  <imprint>
+                     <publisher>Kümmerle Verlag</publisher>
+                     <pubPlace>Göppingen</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="monograph" xml:id="BIB003836">
+               <monogr>
+                  <author>
+                     <persName>Weber, S. H.</persName>
+                  </author>
+                  <title level="m">Anthimus de observatione ciborum. Text, Commentary with a Study of the Latinity</title>
+                  <imprint>
+                     <pubPlace>Leiden</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003834">
+               <monogr>
+                  <author>
+                     <persName>Niedermann, M.</persName>
+                  </author>
+                  <title level="a">Anthimi de observatione ciborum ad Theodoricum regem Francorum epistula recensuit Eduardus Liechtenhan. Leipzig, Teubner 1928. IXI 57 S. 6 M (Corpus Medicorum Latinorum editum consilio et auctoritate Instituti Puschmanniani Lipsiensis 8, 1)</title>
+                  <imprint>
+                     <date>1929</date>
+                  </imprint>
+                  <biblScope unit="page">569–575</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">Gnomon</title>
+                  <biblScope unit="volume">5</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="miscellany" xml:id="BIB003833">
+               <monogr>
+                  <author>
+                     <persName>AA.VV.</persName>
+                  </author>
+                  <title level="m">Atti del XVI Congresso Nazionale della Società Italiana di Storia della Medicina</title>
+                  <imprint>
+                     <pubPlace>Bologna-Ravenna</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="miscellany" xml:id="BIB003832">
+               <monogr>
+                  <author>
+                     <persName>Petersmann, H.</persName>
+                  </author>
+                  <author>
+                     <persName>Kettemann, R.</persName>
+                  </author>
+                  <title level="m">Latin vulgaire - latin tardif. V. Actes du V Colloque international sur le latin vulgaire et tardif. Heidelberg 5-8 septembre 1997</title>
+                  <imprint>
+                     <pubPlace>Heidelberg</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="edition" xml:id="BIB003831">
+               <monogr>
+                  <author>
+                     <persName>Liechtenhann, E.</persName>
+                  </author>
+                  <title level="m">Anthimi De observatione ciborum ad Theodoricum regem Francorum epistula</title>
+                  <imprint>
+                     <pubPlace>Berolini</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="monograph" xml:id="BIB003818">
+               <monogr>
+                  <author>
+                     <persName>Paolucci, P.</persName>
+                  </author>
+                  <title level="m">Profilo di una dietetica tardoantica. Saggio sull'Epistula Anthimi de observatione ciborum ad Tehodoricum regem Francorum</title>
+                  <imprint>
+                     <pubPlace>Napoli</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="miscellany" xml:id="BIB003825">
+               <monogr>
+                  <author>
+                     <persName>Dolcetti Corazza, V.</persName>
+                  </author>
+                  <author>
+                     <persName>Gendre, R.</persName>
+                  </author>
+                  <title level="m">Lettura di testi tedeschi medioevali</title>
+                  <imprint>
+                     <publisher>Edizioni dell'Orso</publisher>
+                     <pubPlace>Alessandria</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="edition" xml:id="BIB003824">
+               <monogr>
+                  <author>
+                     <persName>Rose, V.</persName>
+                  </author>
+                  <title level="m">Anthimi de observatione ciborum epistula ad Theudericum regem Francorum</title>
+                  <imprint>
+                     <pubPlace>Lipsiae</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003830">
+               <monogr>
+                  <author>
+                     <persName>Klein, K. K.</persName>
+                  </author>
+                  <title level="a">Die germanischen Wörter bei Anthimus</title>
+                  <imprint>
+                     <date>1953</date>
+                  </imprint>
+                  <biblScope unit="page">124–126</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">IBK</title>
+                  <biblScope unit="volume">1</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003829">
+               <monogr>
+                  <author>
+                     <persName>Jax, K.</persName>
+                  </author>
+                  <title level="a">Adnotationes, quae pertinent ad latinitatem, qua composita est Anthimi Medici de observatione ciborum epistula</title>
+                  <imprint>
+                     <date>1953</date>
+                  </imprint>
+                  <biblScope unit="page">115–123</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">IBK</title>
+                  <biblScope unit="volume">1</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="monograph" xml:id="BIB003828">
+               <monogr>
+                  <author>
+                     <persName>Groen, N.</persName>
+                  </author>
+                  <title level="m">Lexicon Anthimeum</title>
+                  <imprint>
+                     <pubPlace>Amstelodami</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003841">
+               <monogr>
+                  <author>
+                     <persName>Flobert, P.</persName>
+                  </author>
+                  <title level="a">Le latin à la cour de Clovis selon Anthime</title>
+                  <imprint>
+                     <pubPlace>Heidelberg</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">19–29</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003840">
+               <monogr>
+                  <author>
+                     <persName>Heidel, W. A.</persName>
+                  </author>
+                  <title level="a">Anthimi De observatione ciborum ad Theodoricum regem Francorum epistula. recensuit Eduardus Liechtenhan</title>
+                  <imprint>
+                     <date>1930</date>
+                  </imprint>
+                  <biblScope unit="page">198–199</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">AJPh</title>
+                  <biblScope unit="volume">51</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="miscellany" xml:id="BIB003823">
+               <monogr>
+                  <author>
+                     <persName>Rose, V.</persName>
+                  </author>
+                  <title level="m">Anecdota Graeca et Graecolatina II</title>
+                  <imprint>
+                     <pubPlace>Berlin</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="monograph" xml:id="BIB003839">
+               <monogr>
+                  <author>
+                     <persName>Herbst, C.</persName>
+                  </author>
+                  <title level="m">Anthimus. Eine Diätetik aus dem sechsten Jahrhundert. Einführung und sprachlicher Kommentar</title>
+                  <imprint>
+                     <pubPlace>Salzburg</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003838">
+               <monogr>
+                  <author>
+                     <persName>Gentili, G.</persName>
+                  </author>
+                  <title level="a">Il medico bizantino Antimo (VI secolo) e la sua epistola "De observatione ciborum"</title>
+                  <imprint>
+                     <pubPlace>Bologna-Ravenna</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">209–224</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003837">
+               <monogr>
+                  <author>
+                     <persName>Caparrini, M.</persName>
+                  </author>
+                  <title level="a">La rielaborazione in tedesco dell'Epistula Anthimi De observatione ciborum</title>
+                  <imprint>
+                     <publisher>Edizioni delll'Orso</publisher>
+                     <pubPlace>Alessandria</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">333–346</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="edition" xml:id="BIB003827">
+               <monogr>
+                  <author>
+                     <persName>Grant, M.</persName>
+                  </author>
+                  <title level="m">Anthimus. De observatione ciborum. On Observance of Foods</title>
+                  <imprint>
+                     <pubPlace>Totnes-Devon</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="miscellany" xml:id="BIB003826">
+               <monogr>
+                  <author>
+                     <persName>Jansen-Sieben, R.</persName>
+                  </author>
+                  <author>
+                     <persName>Daelemans, F.</persName>
+                  </author>
+                  <title level="m">Voeding en geneeskunde: Alimentation et médecine</title>
+                  <imprint>
+                     <pubPlace>Bruxelles</pubPlace>
+                  </imprint>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003822">
+               <monogr>
+                  <author>
+                     <persName>Deroux, C.</persName>
+                  </author>
+                  <title level="a">Anthime, un médecin gourmet du début des temps mérovingiens</title>
+                  <imprint>
+                     <date>2002</date>
+                  </imprint>
+                  <biblScope unit="page">1107–1124</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">RBPhH</title>
+                  <biblScope unit="volume">80/4</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003821">
+               <monogr>
+                  <author>
+                     <persName>Cecchini, P.</persName>
+                  </author>
+                  <title level="a">Alcune particolarità lessicali nel "De observatione ciborum" di Antimo</title>
+                  <imprint>
+                     <date>1993</date>
+                  </imprint>
+                  <biblScope unit="page">247–251</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">GIF</title>
+                  <biblScope unit="volume">45</biblScope>
+               </series>
+            </biblStruct>
+            <biblStruct type="miscellany" xml:id="BIB000194">
+               <monogr>
+                  <author>
+                     <persName>Pigeaud, A.</persName>
+                  </author>
+                  <author>
+                     <persName>Pigeaud, J.</persName>
+                  </author>
+                  <title level="m">Les textes médicaux latins comme littérature. Actes du VIe Colloque international sur textes médicaux latins (1-3 septembre 1998, Nantes)</title>
+                  <imprint>
+                     <publisher>Université de Nantes</publisher>
+                     <pubPlace>Presses Université de Nantes</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">389</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003842">
+               <monogr>
+                  <author>
+                     <persName>Boscherini S.</persName>
+                  </author>
+                  <title level="a">La dottrina medica comunicata per epistulam. Struttura e storia di un genere</title>
+                  <imprint>
+                     <publisher>Presses Université de Nantes</publisher>
+                     <pubPlace>Nantes</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">1–11</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003843">
+               <monogr>
+                  <author>
+                     <persName>Deroux C.</persName>
+                  </author>
+                  <title level="a">Alimentation et médecine dans la Diététique d'Anthime</title>
+                  <imprint>
+                     <pubPlace>Bruxelles</pubPlace>
+                  </imprint>
+                  <biblScope unit="page">57–67</biblScope>
+               </monogr>
+            </biblStruct>
+            <biblStruct type="article" xml:id="BIB003835">
+               <monogr>
+                  <author>
+                     <persName>Souter, A.</persName>
+                  </author>
+                  <title level="a">Anthimi de observatione ciborum ad Theodoricum regem Francorum epistula recensuit Eduardus Liechtenhan</title>
+                  <imprint>
+                     <date>1928</date>
+                  </imprint>
+                  <biblScope unit="page">244–245</biblScope>
+               </monogr>
+               <series>
+                  <title level="j" type="abbreviation">CR</title>
+                  <biblScope unit="volume">42</biblScope>
+               </series>
+            </biblStruct>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+      <refsDecl n="default" default="true">
+      <citeStructure match="/TEI/text/body/div" use="@n" unit="unknown"/>
+      </refsDecl>
+         <projectDesc>
+            <p>digilibLT. Biblioteca digitale di testi latini tardoantichi.</p>
+            <p>Progetto diretto da Raffaella Tabacco (responsabile della ricerca) e Maurizio Lana</p>
+         </projectDesc>
+         <editorialDecl>
+            <p>
+               <hi rend="bold">Note di trascrizione e codifica del progetto digilibLT </hi>
+            </p>
+            <p>Abbiamo riportato solo il testo stabilito dall'edizione di riferimento non seguendone l'impaginazione. Sono stati invece esclusi dalla digitalizzazione apparati, introduzioni, note e commenti e ogni altro contenuto redatto da editori moderni.</p>
+            <p>I testi sono stati sottoposti a doppia rilettura integrale per garantire la massima correttezza di trascrizione</p>
+            <p>Abbiamo normalizzato le U maiuscole in V seguendo invece l'edizione di riferimento per la distinzione u/v minuscole.</p>
+            <p>Non è stato normalizzato l'uso delle virgolette e dei trattini.</p>
+            <p>Non è stata normalizzata la formattazione nell'intero <hi rend="italic">corpus</hi>: grassetto, corsivo, spaziatura espansa.</p>
+            <p>Sono stati normalizzati e marcati nel modo seguente i diacritici.<lb/> espunzioni: &lt;del&gt;testo&lt;/del&gt; si visualizza [testo] <lb/> integrazioni: &lt;supplied&gt;testo&lt;/supplied&gt; si visualizza &lt;testo&gt;<lb/>
+               <hi rend="italic">loci desperati</hi>:  &lt;unclear&gt;testo&lt;/unclear&gt; o &lt;unclear/&gt; testo si visualizzano †testo† e †testo<lb/> lacuna materiale: &lt;gap/&gt; si visualizza [...]<lb/> lacuna integrata dagli editori: &lt;supplied&gt;&lt;gap/&gt;&lt;/supplied&gt; si visualizza &lt;...&gt;</p>
+            <p>Sono stati marcati i termini in lingua greca &lt;foreign xml:lang="grc"&gt;αβγ&lt;/foreign&gt;</p>
+            <p>Ulteriori informazioni sulle norme di trascrizione e codifica su <ref target="http://digiliblt.lett.unipmn.it/upload/docs/note_di_trascrizione_e_di_codifica.pdf">Note di trascrizione e codifica di testi latini tardoantichi [http://digiliblt.lett.unipmn.it/upload/docs/note_di_trascrizione_e_di_codifica.pdf]</ref>
+            </p>
+         </editorialDecl>
+         <classDecl>
+            <taxonomy>
+               <category xml:id="CAT000014">
+                  <catDesc xml:lang="it">Epistolografia</catDesc>
+                  <catDesc xml:lang="en">Epistolography</catDesc>
+               </category>
+               <category xml:id="CAT000024">
+                  <catDesc xml:lang="it">Medicina</catDesc>
+                  <catDesc xml:lang="en">Medicine</catDesc>
+               </category>
+            </taxonomy>
+         </classDecl>
+      </encodingDesc>
+      <profileDesc>
+         <langUsage>
+            <language ident="la">Latino</language>
+         </langUsage>
+         <creation>
+            <date from="0599" to="0599">511-533</date>
+            <rs type="city"/>
+         </creation>
+      </profileDesc>
+   </teiHeader>
+   <text>
+      <body xml:lang="lat" n="urn:cts:latinLit:dlt000013.dlt001.digilibLT-lat1">
+         <div type="pr" n="pr">
+            <p>uiri inlustris comitis et legatarii ad gloriosissimum Theudoricum regem Francorum <del>de obseruationem ciborum</del>
+               <lb/>
+               <lb/>
+               <del>Qualiter omnes cibos comedantur, ut bene digerantur, ut sanitatem praestare debeant, nam non infirmitatem stomachi nec anxietatem humani corporis,</del> ratio obseruationis uestrae pietatis secundum praecepta auctorum medicinalium ut potui uobis exponere profutura generaliter procuraui, quoniam prima sanitas hominum in cibis congruis constat, id est, si bene adhibiti fuerint, bonam digestionem corporis faciunt; si autem non bene fuerint cocti, grauitatem stomacho et uentri faciunt; etiam et crudus humoris generant et acidiuas, carbunculus et ructus grauissimus faciunt. Exinde etiam fumus in capite ascendit, unde escotomaticis et caligines graues fieri solent. Etiam et uentris corruptilla ex ipsa indierie fiet, aut certe desursum per ore uomitus fit, quando stomachus cibus crudus conficere non potuerit. Si autem bene praeparati fuerint cibi, digestio bona et dulcis fiet, et humoris boni nutriuntur. In hoc etiam prima sanitas constat ita, ut, qui se taliter uoluerint obseruare, aliis medicaminibus non indigebunt<lb/>Similiter et de potu tantum oportit adhibere, quantum cum cibis concordat. Ceterum si plus praesumptum fuerit et maxime frigido, stomachus ipse infrigedatus nihil praeualet, unde etiam corruptilla nascitur et illa, quae superius diximus. Vnum tamen exemplum suggerimus: quomodo in fabrica domus parietis si calcem et aquam quis tantum temperauerit, quantum ratio poscit, ut spissa sit ipsa mixtio, proficit in fabrica et tenit, si autem satis aqua missa fuerit, nihil proficit, sic et in cibis uel potu ratio debet cognosci. Ergo et, sicut supra diximus, prima sanitas ex cibis bene coctis et bene digestis constat<lb/>Nam si quis dicat: ‘homo in expeditione positus uel iter agens longum quomodo potest se taliter obseruare?’ et ego suggero: ubi focus est uel uacat, quae praedicta sunt, fieri debent; nam si necessitas exierit carnis uel alia crudiora manducare, non ad nimietatem, sed parcius. Sed quid plus quam quod ab antiquis dictum est: omnia nimia nocent. Nam et de potu si quis cabalicando et in labore festinando amplius potum praesumpserit, commouendo se in equo uexabitur et in uentre peiora nascuntur quam de cibis<lb/>Sed forte dicitur mihi: ‘quare gentes alias crudioris carnis manducant et sanguinolentas et sani sunt?’ et licet nec illi omnino sani sunt, quia ipsi sibi medicinas faciunt — cum male sibi senserint, ustulant se foco in stomacho et uentre et per alia loca, quomodo caballi furias ustulantur — tamen et inde reddo rationem: illi unum cibum manducant sicut lupi, nam non multus, quia non habent nisi carnis et lactis et ipsud, quod habuerint, manducant, et uidentur esse sani de paucitate ciborum. Nam de potu est, quando habent, est, quando longo tempore non habent, et paucitas ipsa uidetur ipsis sanitatem praestare. Nam nos, qui diuersis cibis et diuersis diliciis et diuersis poculis nos agimus, necesse habemus nos gubernare taliter, ut non pro nimietate adgrauemur, sed magis parcius agentes sanitatem obteneamus. Si quis uero delectatus fuerit cibum qualemcumque manducare, sed inprimo bene factum cibum praesumat, et de aliis rebus parcius ita, ut lucret hoc, quod primum accepit, et bene digerat<lb/>Propterea diligenter constat obseruare, quae a nobis suggesta sunt, auxilio diuinae maiestatis et domini nostri Iesu Christi, a cuius <supplied>gratia</supplied> longiorem uitam et praecipuam sanitatem habeamus; ratio ergo diuersorum ciborum, quemadmodum uti debeantur secundum praecepta diuersorum auctorum, ut potest intellectus noster habere, suggerimus.</p>
+         </div>
+         <div type="par" n="1">
+            <p>Inprimis <hi rend="expanded">panem</hi> nitidum bene fermentatum, non azimum, sed bene coctum comedendum, et ubi locus fuerit, cotidie calentem, quia talis panis melius digerentur; nam si non bene leuatum fuerit, satis grauat stomachum. <del>Tamen fortior est hordeo: melius nutrit, sed non sic egeritur neque ipse neque sucus eius. Panis uero masclaris melius nutrit quidem et melius egeritur.</del>
+            </p>
+         </div>
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+         
+      </body>
+   </text>
+</TEI>

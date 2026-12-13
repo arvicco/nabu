@@ -1,0 +1,97 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Files are github.com/lascivaroma/digiliblt at commit 8132d70 (README.md):
+# small files whole, the larger editions trimmed (headers verbatim, the first
+# citation units kept, closing tags restored).
+source: digiliblt-tei
+# adapter_test is null: several editions are documented TRIMS (whole: false).
+adapter_test: null
+retrieved: 2026-12-13
+files:
+  - path: LICENSE.md
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/LICENSE.md
+    whole: false
+    trim: the heading line only (the licence's name); the legal code follows upstream
+  - path: data/dlt000013/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/dlt000013/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/dlt000013/dlt001/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/dlt000013/dlt001/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/dlt000013/dlt001/dlt000013.dlt001.digilibLT-lat1.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/dlt000013/dlt001/dlt000013.dlt001.digilibLT-lat1.xml
+    whole: false
+    trim: teiHeader verbatim; divs pr and 1 kept
+  - path: data/dlt000441/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/dlt000441/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/dlt000441/dlt001/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/dlt000441/dlt001/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/dlt000441/dlt001/dlt000441.dlt001.digilibLT-lat1.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/dlt000441/dlt001/dlt000441.dlt001.digilibLT-lat1.xml
+    whole: true
+    trim: none
+  - path: data/dlt000571/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/dlt000571/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/dlt000571/dlt000571/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/dlt000571/dlt000571/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/dlt000571/dlt000571/dlt000571.dlt000571.digilibLT-lat1.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/dlt000571/dlt000571/dlt000571.dlt000571.digilibLT-lat1.xml
+    whole: false
+    trim: teiHeader verbatim; body chapters 1S, 1R, 2S, 2R kept
+  - path: data/phi1363/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/phi1363/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/phi1363/phi002/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/phi1363/phi002/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/phi1363/phi002/phi1363.phi002.digilibLT-lat1.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/phi1363/phi002/phi1363.phi002.digilibLT-lat1.xml
+    whole: true
+    trim: none
+  - path: data/stoa0077a/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/stoa0077a/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/stoa0077a/stoa001/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/stoa0077a/stoa001/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/stoa0077a/stoa001/stoa0077a.stoa001.digilibLT-lat1.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/stoa0077a/stoa001/stoa0077a.stoa001.digilibLT-lat1.xml
+    whole: false
+    trim: teiHeader verbatim; the index div and the first two p of the praefatio div kept
+  - path: data/stoa0217a/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/stoa0217a/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/stoa0217a/stoa001/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/stoa0217a/stoa001/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/stoa0217a/stoa001/stoa0217a.stoa001.digilibLT-lat1.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/stoa0217a/stoa001/stoa0217a.stoa001.digilibLT-lat1.xml
+    whole: false
+    trim: teiHeader verbatim; chapters 1-3 kept
+  - path: data/tlg4096/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/tlg4096/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/tlg4096/tlg004/__cts__.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/tlg4096/tlg004/__cts__.xml
+    whole: true
+    trim: none
+  - path: data/tlg4096/tlg004/tlg4096.tlg004.digilibLT-lat1.xml
+    url: https://raw.githubusercontent.com/lascivaroma/digiliblt/8132d7040531e18cd3135a23d964cff0be302e89/data/tlg4096/tlg004/tlg4096.tlg004.digilibLT-lat1.xml
+    whole: false
+    trim: teiHeader verbatim; section fragment cut before its third page milestone, section glossarium before its second

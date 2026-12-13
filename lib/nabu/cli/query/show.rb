@@ -28,7 +28,7 @@ module Nabu
         papyri (DDbDP) urn:nabu:ddbdp:aegyptus:89:240:b2:5
                        (:b2 = implicit restart block — an unlabeled column/
                         fragment where the edition's line numbers restart)
-        treebanks      urn:nabu:proiel:afnik:194690                     (sentence)
+        treebanks      urn:nabu:proiel:afnik:280440                     (sentence)
                        urn:nabu:ud:gothic-proiel:got_proiel-ud-dev:37589
 
       RANGES (URN:<start>-<end>): a document urn plus two citation suffixes

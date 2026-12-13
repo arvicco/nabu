@@ -1,0 +1,62 @@
+# Nabu fixture manifest (fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# The deposit is ONE versioned-immutable Zenodo zip
+# (DigitalHumanitiesCraft/mhdbdb-tei-only-v1.1.0.zip, sha-pinned in the
+# adapter); every file here is a member of it with the zip's single top
+# directory stripped, so every entry is refetchable: false. adapter_test is
+# null: most entries are documented trims.
+source: mhdbdb
+adapter_test:
+retrieved: 2026-12-13
+files:
+  - path: LICENSE-DATA
+    refetchable: false
+    reason: member LICENSE-DATA of the Zenodo 23153903 zip (retrieved 2026-12-13)
+    whole: true
+    trim: none
+  - path: tei/PZ.tei.xml
+    refetchable: false
+    reason: member tei/PZ.tei.xml of the Zenodo 23153903 zip (retrieved 2026-12-13) — trimmed
+    whole: false
+    trim: the first 201 lines byte-verbatim (the whole header, Dreißiger 1 lines 1-8), then the open elements closed
+  - path: tei/NLC.tei.xml
+    refetchable: false
+    reason: member tei/NLC.tei.xml of the Zenodo 23153903 zip (retrieved 2026-12-13) — trimmed
+    whole: false
+    trim: the first 259 lines byte-verbatim (the whole header, the heading line, stanzas 1-2), then the open elements closed
+  - path: tei/ABG.tei.xml
+    refetchable: false
+    reason: member tei/ABG.tei.xml of the Zenodo 23153903 zip (retrieved 2026-12-13) — trimmed
+    whole: false
+    trim: the first 405 lines byte-verbatim (the whole header, the heading lines on page 400, page 401 lines 1-10, page 402 line 1), then the open elements closed
+  - path: tei/WZB.tei.xml
+    refetchable: false
+    reason: member tei/WZB.tei.xml of the Zenodo 23153903 zip (retrieved 2026-12-13) — trimmed
+    whole: false
+    trim: lines 1-176 (the whole header, page 1r column a lines 1-4), lines 1248, 1249 and 1429 (the 2r page and column breaks), lines 1727-1765 (an unnumbered <l> wrapping lines 2rb 37-38, page 2v columns a and b), byte-verbatim, then the open elements closed
+  - path: tei/HUB1.tei.xml
+    refetchable: false
+    reason: member tei/HUB1.tei.xml of the Zenodo 23153903 zip (retrieved 2026-12-13) — restricted-text specimen
+    whole: false
+    trim: the header only (the first 149 lines byte-verbatim, through <body>), the body emptied — the edition text is restricted upstream and the skip rule reads only the header
+  - path: authority-files/lexicon.xml
+    refetchable: false
+    reason: member authority-files/lexicon.xml of the Zenodo 23153903 zip (retrieved 2026-12-13) — trimmed
+    whole: false
+    trim: the header and closing lines, plus the 137 <entry> blocks the fixture texts reference, byte-verbatim in upstream order
+  - path: docs/data/linecode-templates.csv
+    refetchable: false
+    reason: member docs/data/linecode-templates.csv of the Zenodo 23153903 zip (retrieved 2026-12-13) — trimmed
+    whole: false
+    trim: the header row and the rows of NLC, PZ and ABG, re-serialized by Ruby's CSV (field values unchanged)
+  - path: api/texts/ABG.json
+    refetchable: false
+    reason: member api/texts/ABG.json of the Zenodo 23153903 zip (retrieved 2026-12-13) — rejected-grain specimen
+    whole: true
+    trim: none
+  - path: data/horses-index.json.gz
+    refetchable: false
+    reason: member data/horses-index.json.gz of the Zenodo 23153903 zip (retrieved 2026-12-13) — rejected-grain specimen
+    whole: true
+    trim: none

@@ -154,8 +154,8 @@ texts that mostly exist as scanned books elsewhere.
 | **Category** | Gold-standard linguistically annotated corpora: lemma, morphology, dependency syntax per token |
 | **Language** | Latin (`lat`), Greek (`grc`), Gothic (`got`), Classical Armenian (`xcl`), Old Church Slavonic (`chu`), Old East Slavic (`orv`), Vedic Sanskrit (`san`), Old English (`ang` — ISWOC, §8d), Old Irish (`sga` — the P25-2 glosses pair, §8l) |
 | **Period** | 5th c. BCE (Herodotus) through 17th c. CE (Avvakum) |
-| **Size** | 75 docs / 175,742 passages across three sources: `proiel` (12 docs / 51,321), `torot` (40 / 33,085), `ud` (23 / 91,336) — plus `iswoc` (5 / 2,536, §8d) in the same family |
-| **Sources** | PROIEL (frozen release), TOROT (Tromsø OCS/OES), ISWOC (Old English — §8d), Universal Dependencies (nine treebanks incl. Old East Slavic birchbark letters, Middle Russian RNC, Ruthenian, and — since the 2026-07-17 sync — the two Old Irish glosses treebanks DipSGG/DipWBG; birchbark/RNC/Ruthenian/DipWBG CC BY-SA/`attribution` via per-document override); PROIEL/TOROT/ISWOC/legacy-UD license: `nc` |
+| **Size** | 88 docs / 188,132 passages across three sources: `proiel` (12 docs / 51,621), `torot` (53 / 45,175), `ud` (23 / 91,336) — plus `iswoc` (5 / 2,536, §8d) in the same family |
+| **Sources** | PROIEL and TOROT (both at the Syntacticus release of 2023-04-28), TOROT (Tromsø OCS/OES), ISWOC (Old English — §8d), Universal Dependencies (nine treebanks incl. Old East Slavic birchbark letters, Middle Russian RNC, Ruthenian, and — since the 2026-07-17 sync — the two Old Irish glosses treebanks DipSGG/DipWBG; birchbark/RNC/Ruthenian/DipWBG CC BY-SA/`attribution` via per-document override); PROIEL/TOROT/ISWOC/legacy-UD license: `nc` |
 | **Metadata** | The gold lemma layer: `passage_lemmas` totals **19,319,627 gold rows in 38 languages** (2026-08-19 census). The pools, by size: san 5.54M and sux 2.98M lead (DCS + ORACC/ETCSL), then gmh 2.10M (§8w, ReM), gml 1.23M (§8aa, ReN), lat 851k, egy 826k (§8o), akk 826k, is 812k (§8w, IcePaHC), grc 591k, orv 455k, lzh 427k, hbo 378k (§8q), non 258k, cop 256k (§8f), sl 214k (§8e), fro 131k, chu 130k, ojp 123k (§8s, ONCOJ), sga 113k (§8l, CorPH), got 99k, xcl 98k, gez 86k, osx 47k, bul 42k, ang 25k, with ro/it/frm/ota/xur/peo/arc/hit/xhu/elx/uga/qur/hlu the smaller gold tails. Searchable via `search --lemma` with per-language folding and suppletive-form support (affero → attulimus) |
 
 Three families: PROIEL's parallel New Testament (Greek original + Latin
@@ -578,7 +578,7 @@ campaign — the Targums are its first bridgehead.
 |---|---|
 | **Category** | The cuneiform world beyond ORACC, plus the Iranian flank and the Syriac millennium — Phase 31 |
 | **Language** | Hittite (`hit`) at corpus scale, Sumerian/Akkadian mass (`sux`/`akk`), Ugaritic (`uga`, new axis language), Classical Syriac (`syc`), Old Persian (`peo`) and Elamite (`elx`) via the Achaemenid trilinguals, Eblaite (`xeb`), proto-cuneiform (`qpc`) and proto-Elamite at CDLI |
-| **Size** | `tlhdig`: 23,486 Hittite manuscripts / 402,195 lines — >98% of published fragments, candidate morphology at silver (72.6% disambiguated mints lemmas). `cdli`: 353,156 artifacts / 2,186,961 passages — 135,201 C-ATF transliterations + the whole catalog as metadata-only documents with period/provenience/collection axes. `ebl`: 23,288 Fragmentarium fragments / 325,728 lines with inline English, 79.9% carrying CDLI cross-links (nc pending the license-discrepancy email). `oracc` grew 33→38 projects to 104,722 docs / 1,588,133 passages (ario + the four ePSD2 corpora incl. the Ur III administrative mass). `cuc`: 279 KTU tablets / 27,770 words with a per-sign cuneiform lane (nc). `peshitta`: 65 books / 31,341 verses (nc). `syriac-corpus`: 632 TEI documents / 134,726 passages (CC BY per file). `etcsl`: 775 documents / 42,577 passages — 394 hand-lemmatized composites + 381 English prose siblings (nc). `ud` grew to 12 treebanks (+HitTB gold Hittite, +the two Perseus conversions) |
+| **Size** | `tlhdig`: 23,486 Hittite manuscripts / 402,195 lines — >98% of published fragments, candidate morphology at silver (72.6% disambiguated mints lemmas). `cdli`: 353,156 artifacts / 2,186,961 passages — 135,201 C-ATF transliterations + the whole catalog as metadata-only documents with period/provenience/collection axes. `ebl`: 23,288 Fragmentarium fragments / 325,728 lines with inline English, 79.9% carrying CDLI cross-links (nc pending the license-discrepancy email). `oracc` grew 33→38 projects to 104,722 docs / 1,588,133 passages (ario + the four ePSD2 corpora incl. the Ur III administrative mass). `cuc`: 455 tablets (KTU and Ras Ibn Hani) / 9,390 lines with a per-sign cuneiform lane, Ugaritic plus its Hurrian and Akkadian lines (nc). `peshitta`: 65 books / 31,341 verses (nc). `syriac-corpus`: 632 TEI documents / 134,726 passages (CC BY per file). `etcsl`: 775 documents / 42,577 passages — 394 hand-lemmatized composites + 381 English prose siblings (nc). `ud` grew to 12 treebanks (+HitTB gold Hittite, +the two Perseus conversions) |
 | **Metadata** | The `ot` hub runs seven-legged (the Peshitta the Syriac leg, versification measured Masoretic); the CDLI timeline (329,948 period-parsed rows) stretches the library from Uruk IV to the Achaemenids; eBL→CDLI and ETCSL↔ePSD2 reference edges cross-link the shelf; the starling Anatolian reflex columns light against TLHdig (205/306 HITT keys join) |
 
 **Research uses:** Hittitology at fragment scale with honest silver
@@ -696,7 +696,7 @@ timeline are the instruments.
 |---|---|
 | **Category** | The `romance` axis minted — the Latin→Romance band: the Old French text mass, late-antique Latin prose, and medieval Latin at scale (MGH critical editions, Croatian Latinity) |
 | **Languages** | Old French (`fro`), Latin (`lat`) on the classical→medieval continuum |
-| **Size** | `bfm`: **219 docs / 333,819 passages** — Base de français médiéval, corpus BFM2022 (ENS de Lyon / UMR 5317 IHRIM): 219 complete TEI P5 texts / ~6.45M words of medieval French, the Serments de Strasbourg (842) through the end of the 15th c. — all 219 dated (842–1507); the NAKALA inventory downloads sha1-verified and resumable. `croala`: **570 docs / 309,180 passages** — Croatiae auctores Latini (Jovanović, ed.): Croatian Latinity across a near-millennium (454 dated docs, 999–1984), streamed parse over a sparse blobless clone. `digiliblt`: **372 docs / 459,451 passages** — digilibLT, Biblioteca digitale di testi latini tardoantichi (Vercelli / UniUPO, via the CIRCSE CoNLL-U lane): late-antique SECULAR Latin prose, 2nd–7th c. (Ammianus, the grammarians, the agrimensores, the jurists) — the classical→medieval transition band, dual-tagged classical + romance. `openmgh`: **57 docs / 9,594 passages** — openMGH (MGH / Bayerische Staatsbibliothek, digital MGH): the first wave = all 57 SS rer. Germ. volumes (Einhard, Widukind, Liudprand, Regino, Adam of Bremen, Otto of Freising…) of the 153 TEI volumes upstream provides successively |
+| **Size** | `bfm`: **219 docs / 333,819 passages** — Base de français médiéval, corpus BFM2022 (ENS de Lyon / UMR 5317 IHRIM): 219 complete TEI P5 texts / ~6.45M words of medieval French, the Serments de Strasbourg (842) through the end of the 15th c. — all 219 dated (842–1507); the NAKALA inventory downloads sha1-verified and resumable. `croala`: **570 docs / 309,180 passages** — Croatiae auctores Latini (Jovanović, ed.): Croatian Latinity across a near-millennium (454 dated docs, 999–1984), streamed parse over a sparse blobless clone. `digiliblt`: **372 docs / 459,451 passages** — digilibLT, Biblioteca digitale di testi latini tardoantichi (Vercelli / UniUPO, via the CIRCSE CoNLL-U lane): late-antique SECULAR Latin prose, 2nd–7th c. (Ammianus, the grammarians, the agrimensores, the jurists) — the classical→medieval transition band, dual-tagged classical + romance. `digiliblt-tei` adds the nineteen digilibLT texts the lemmatized lane cannot carry — the bilingual Hermeneumata, the Piacenza pilgrim's Itinerarium in both recensions, Gargilius Martialis, Julian's Latin Epitome of Justinian's Novels, Pacatus' panegyric to Theodosius — and a readable De medicina of Cassius Felix (19 docs / 2,524 passages, nc). `openmgh`: **57 docs / 9,594 passages** — openMGH (MGH / Bayerische Staatsbibliothek, digital MGH): the first wave = all 57 SS rer. Germ. volumes (Einhard, Widukind, Liudprand, Regino, Adam of Bremen, Otto of Freising…) of the 153 TEI volumes upstream provides successively |
 | **Licenses** | bfm `attribution` (texts public domain; the TEI markup, metadata and linguistic-annotation supplements under the upstream grant); croala CC BY 4.0 → `attribution`; digiliblt CC BY-SA 4.0 → `attribution`; openmgh CC BY 4.0 → `attribution` |
 
 **Research uses:** the Latin→Romance transition readable as one band —
@@ -1125,7 +1125,12 @@ instrument (places.md).
 
 **Korean.** `okhc` — the Open Korean Historical Corpus historical slice,
 now the registry's largest by documents (1,198,779 / 3,542,662; nc;
-`lzh`, `ko`, `jpn` lanes).
+`lzh`, `ko`, `jpn` lanes). `nrich-geumseokmun` — 한국금석문, the inscriptions
+database of the National Research Institute of Cultural Heritage: 12,479
+documents / 248,490 passages from some 6,600 inscribed objects, the
+Gwanggaeto stele to the Joseon tomb steles, in Literary Chinese with
+several scholars' readings side by side and modern Korean translations
+(attribution).
 
 **Southeast Asia** (the `sea` desk, all attribution): the DHARMA
 corpora — `dharma-khmer` (1,219 / 50,165), `dharma-campa` (121 / 2,728),
@@ -3125,19 +3130,35 @@ entries) beside Bosworth–Toller, and **`mayhew-skeat`** — Mayhew and
 Skeat's *Concise Dictionary of Middle English* (11,249 entries).
 
 **The Hebrew and Aramaic dictionaries of Sefaria.** One download
-(**`sefaria-lexicons`**) serves five shelves: **`bdb-full`**, the full
+(**`sefaria-lexicons`**) serves eight shelves: **`bdb-full`**, the full
 Brown–Driver–Briggs (11,015 entries, its 136,000 Bible references opening
 the held Masoretic text), with its Aramaic part **`bdb-aramaic`** (863);
 **`jastrow`**, Jastrow's dictionary of the Targumim, Talmud and Midrash
 (32,512 entries); **`klein`**, Klein's etymological dictionary of Hebrew
-(31,111 entries, CC BY-NC); and **`sefer-hashorashim`**, Radak's medieval
-Book of Roots (2,101 roots).
+(31,111 entries, CC BY-NC); **`sefer-hashorashim`**, Radak's medieval
+Book of Roots (2,101 roots); Levita's sixteenth-century glosses on it,
+**`levita-animadversions`** (501, each opening Radak's root);
+**`krupnik`**, Krupnik and Silbermann's Dictionary of the Talmud (20,177
+entries); and **`ben-yehuda-dictionary`**, Ben-Yehuda's Dictionary of
+Ancient and Modern Hebrew (22,248 entries).
 
 **The Classical Armenian Bible.** **`arak29-bible`** — the Bible in
 Classical Armenian in the Constantinople edition of 1895, as the Arak29
 Foundation serves it: 75 books, 35,347 verses, every word with its
 dictionary form, grammatical tag and English gloss, the edition's notes
 beside the verses. Non-commercial; credit Arak29.
+
+**Middle High German, annotated.** **`mhdbdb`** — the Mittelhochdeutsche
+Begriffsdatenbank's 658 open texts, from the Annolied and the
+Kaiserchronik to Parzival, Tristan, the Nibelungenlied and the
+late-medieval cookbooks: 1.5 million edition lines, every word lemmatized
+and linked into the project's concept system; non-commercial.
+
+**Latin trees by hand.** The Latin Dependency Treebank of the Perseus
+project (**`perseus-latin-treebank`**) adds hand-annotated trees for 4,936
+sentences of twelve Latin works, from Caesar and Cicero to Tacitus and the
+Vulgate Apocalypse, each word with its lemma, morphology and syntactic
+head.
 
 **Classical Armenian literature.** **`matenagirk`** — the thirteen
 fifth-century authors of *Matenagirk Hayots* (Koriun, the Epic Histories,

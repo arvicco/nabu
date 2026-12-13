@@ -306,6 +306,30 @@ sources:
     # -- unmapped by design (counted in `nabu kind census --unmapped cllg-freed`):
     #    Geogr. 13, Biogr. 11, Perieg. 9, Paradox. 9, Philol. 6, Polyhist. 3,
     #    Didac. 1, Scr. Rerum Nat. 1.
+  digiliblt-tei:      # digilibLT's own subject taxonomy (each header's classDecl categories, English
+    #                   catDesc, pipe-joined at parse time). Counts = the 19 parsed documents of the
+    #                   8132d70 clone (2026-12-13): 12 carry categories; Dositheus' Ars, the Leiden
+    #                   Hermeneumata, Gargilius (2), Pacatus, Julian's Epitome and Cassius Felix carry
+    #                   none and make no kind claim. The taxonomy names subjects; the folds read each
+    #                   as the learned discipline it is.
+    metadata: genre
+    map:
+      "Lexicography": lexical/glossary           # 5 — the Hermeneumata (Monacensia, Amploniana,
+      #                                            Bruxellensia, Vaticana, Fragmentum Parisinum):
+      #                                            Greek–Latin glossaries with their school colloquia
+      "Grammar": lexical/grammar                 # 1 — Ps.-Scaurus on the order of the parts of speech
+      "Geography": scholarly                     # 4 — the Holy Land descriptions (Itinerarium Eucherii,
+      #                                            Theodosius) and both Placentinus recensions; COARSE by
+      #                                            declaration (the house Geography fold): the Placentinus
+      #                                            is a first-person pilgrim's travelogue, which the
+      #                                            subject label cannot tell from description
+      "Land-surveying": scholarly                # 1 — Nipsus' Fluminis varatio, an agrimensor's procedure
+      "Mathematics": scholarly/mathematics       # 1 — the same text: the surveying geometry
+      "Veterinary": scholarly/medicine           # 1 — Palladius' veterinary book: medicine of animals
+      "Zoology": scholarly                       # 1 — the same text's second category
+    deliberate:
+      "Religion": "a subject domain, not a kind — it rides beside Geography on the two Placentinus
+        recensions (the pilgrimage's devotional matter), 2 texts"
   blbooks:            # the BL catalogue title's form noun, cut to ONE head at parse time
     #                   (Adapters::BlbooksTitleGenre — the cgpg precedent: upstream carries no
     #                   genre field, the title IS the label; the main title's earliest form word
@@ -1867,6 +1891,25 @@ sources:
     # label and no per-file genre field exists, so none is split off by
     # guess. A whole-source declaration, the parse-time mapping call.
     source_kind: literary/poetry
+  perseus-latin-treebank:  # census 2026-12-13: the 12 v2.1/Latin files, whole dry parse
+    # No genre field upstream; each file is one known work, keyed by its CTS
+    # work (metadata cts_work), so the fold is one line per work.
+    metadata: [cts_work]
+    map:
+      "phi0448.phi001": historiography             # Caesar, De bello Gallico — commentarii of his wars
+      "phi0474.phi013": oratory                    # Cicero, In Catilinam — speeches to senate and people
+      "phi0620.phi001": literary/poetry/love       # Propertius, Elegiae — love elegy
+      "phi0631.phi001": historiography             # Sallust, Bellum Catilinae — historical monograph
+      "phi0690.phi003": literary/narrative/epic    # Vergil, Aeneid
+      "phi0959.phi006": literary/narrative/epic    # Ovid, Metamorphoses — the hexameter epic of myth
+      "phi0972.phi001": literary/narrative/novel   # Petronius, Satyricon
+      "phi0975.phi001": literary/narrative/fable   # Phaedrus, Fabulae Aesopiae
+      "phi1221.phi007": royal                      # the Res Gestae Divi Augusti — the ruler's own
+      #                                              monumental account of his deeds
+      "phi1348.abo012": historiography             # Suetonius, Divus Augustus — imperial biography (the
+      #                                              head: the taxonomy splits no biography sub)
+      "phi1351.phi005": historiography             # Tacitus, Historiae
+      "tlg0031.tlg027": scripture                  # the Vulgate Apocalypse (the vulgate source's fold)
   adl:                # census 2026-12-07: the 161 FRI volumes with text, whole-tree dry parse
     # No genre field upstream (no keywords, no textClass): the encoding is
     # the label. "form" = the encoding holding the largest share of the
@@ -2064,6 +2107,24 @@ sources:
       "Schooltext": school                # 6 — scribal exercises, the schoolroom's own products
       "Legal": legal                      # 2
       "Treaty": legal/treaty              # 1 — the treaty is the house legal sub by name
+  cuc:              # census 2026-12-13 (the tf/0.4.0 dry parse, 455 tablets): the asset carries
+    #                    no genre feature, but every KTU number names its catalogue division —
+    #                    KTU's own classification of the corpus, the first digit of the number
+    #                    (metadata ktu_category). Counts = documents; the 15 tablets named by
+    #                    their RIH number carry no division and stay kind-less, never guessed.
+    facet: genre
+    map:
+      "KTU 2": letter                     # 107 — the letters (royal, official and private alike;
+      #                                     KTU does not split them, so the head only)
+      "KTU 4": administrative             # 59 — the economic texts: lists, accounts, receipts
+      "KTU 3": legal                      # 35 — the legal texts (contracts, conveyances, court
+      #                                     records); no sub is claimed for the division as a whole
+      "KTU 5": school                     # 2 — the scribal exercises
+    deliberate:
+      "KTU 1": "the literary AND religious division (161) — myth and epic beside ritual, incantation, omen and hippiatric texts; one value spans several house heads and the per-tablet split is not in the asset, so it folds to none rather than misclass most of it"
+      "KTU 9": "the division of texts added after KTU² (73 here, all Ras Ibn Hani) — a cataloguing date, not a genre"
+      "KTU 7": "the unclassified-texts division (1) — upstream's own no-claim"
+      "KTU 8": "the illegible-texts division (2 here, both Ras Ibn Hani fragments) — legibility, not a genre"
   dbbe:                # census 2026-11-27, whole archive through the adapter: upstream's closed
     #                    six-class genre list (each with its own gloss in the genre table), on
     #                    occurrences and types alike (an epigram may carry several). Every class
@@ -4974,3 +5035,116 @@ sources:
       #                                            reigns (the 滿洲實錄 "veritable records" fold of
       #                                            mnc-wikisource): the records themselves, letters
       #                                            and edicts entered under their days
+  mhdbdb:             # census 2026-12-13 (the dry parse of the full v1.1.0 zip, 658 texts taken): the
+    #                   header's classDecl genre categories, upstream's own Textreihentypologie
+    #                   (German glosses), leaf categories "; "-joined in metadata "genres"; a text
+    #                   with no leaf carries its parent category instead (3: Mediale Sonderform).
+    #                   90 values; the Rede families are verse discourses, never orations.
+    metadata: genres
+    map:
+      # -- verse narrative: epic, romance, tale
+      "Märe": literary/narrative/tale            # 94 — the short verse tale (Stricker, Herrand)
+      "Schwank": literary/narrative/tale         # 55 — the comic verse tale
+      "Exempel": literary/narrative/tale         # 7 — the exemplary tale told for its lesson
+      "Fazetie": literary/narrative/tale         # 1 — the jest
+      "Predigtmärlein": literary/narrative/tale  # 1 — the tale told inside a sermon
+      "Fromme Welterzählung": literary/narrative/tale  # 1 — the pious tale of worldly life
+      "Bîspel": literary/narrative/fable         # 124 — the short image-and-moral poem (Stricker's
+      #                                            form): a fable or exemplum with its application
+      "Fabel": literary/narrative/fable          # 46
+      "Parabel": literary/narrative/fable        # 12 — the parable, an image read for its meaning
+      "Gleichnis": literary/narrative/fable      # 2 — the simile-poem, the same image-and-meaning form
+      "Artusroman": literary/narrative/novel     # 28 — Arthurian verse romance (Iwein, Parzival): the
+      #                                            romance is the novel sub (the cometa Flamenca fold)
+      "Liebesroman und Abenteuerroman": literary/narrative/novel  # 21 — love and adventure romance
+      "Alexanderroman": literary/narrative/novel # 8
+      "Trojaroman": literary/narrative/novel     # 4
+      "Antikenroman": literary/narrative/novel   # 3 — romances of antiquity
+      "Schwankroman": literary/narrative/novel   # 5 — the comic romance (Pfaffe Amis)
+      "Kurzroman": literary/narrative/novel      # 1
+      "Prosaroman": literary/narrative/novel     # 1 — the prose romance
+      "Dietrichsepik": literary/narrative/epic   # 20 — the heroic epics of Dietrich von Bern
+      "Heldenepik": literary/narrative/epic      # 5 — the Nibelungenlied, the Klage, Kudrun
+      "Spielmannsepik, sogenannte (veraltet)": literary/narrative/epic  # 7 — König Rother, Oswald,
+      #                                            Orendel: the "minstrel epic", upstream marks the
+      #                                            label outdated but files the texts under it
+      "Wilhelmsepik": literary/narrative/epic    # 3 — the Guillaume cycle (Willehalm, Rennewart)
+      "Karlsepik": literary/narrative/epic       # 2 — the Charlemagne epic (Rolandslied, Karl)
+      "Allegorie": literary/narrative            # 8 — allegorical narrative poems
+      "Bibeldichtung": literary/narrative        # 2 — verse retellings of biblical books, not
+      #                                            scripture (the cometa Nicodemus fold)
+      "Heilsgeschichte": literary/narrative      # 1 — salvation history told in verse
+      "Visionsbericht": literary/narrative       # 2 — the vision told as a journey (Tundalus)
+      # -- lyric
+      "Minnesang": literary/poetry/love          # 105 — courtly love song
+      "Schweizer Minnesang": literary/poetry/love      # 24 — the same, by region (upstream's split)
+      "Rheinischer Minnesang": literary/poetry/love    # 6
+      "Donauländischer Minnesang": literary/poetry/love  # 4
+      "Tagelied": literary/poetry/love           # 1 — the dawn song
+      "Minnerede": literary/poetry/love          # 4 — the love discourse in couplets
+      "Minneallegorie": literary/poetry/love     # 1
+      "Spruchsang": literary/poetry/lyric        # 26 — sung gnomic and political strophes
+      "Leich": literary/poetry/lyric             # 5 — the through-composed lay
+      "Dörperliches Lied": literary/poetry/lyric # 3 — Neidhart's village songs
+      "Kreuzzugslyrik": literary/poetry/lyric    # 3 — crusade songs
+      "Meistersang": literary/poetry/lyric       # 1
+      "Preisrede": literary/poetry/praise        # 1 — the praise poem for a patron
+      "Wappenrede": literary/poetry/praise       # 1 — the heraldic praise poem
+      "Klagerede": literary/poetry               # 3 — the secular lament poem (not addressed to God)
+      "Zechrede": literary/poetry                # 1 — the drinking poem
+      "Patrizierdichtung, sogenannte (veraltet)": literary  # 1 — upstream's outdated social label,
+      #                                            no form claimed
+      "Geistliche Literatur": literary           # 1 — "religious literature", a parent category used
+      #                                            as the text's only label: no finer kind
+      "Diskursive Kurzform": literary            # 1 — the discursive short form, a parent category
+      # -- teaching in verse
+      "Kleindidaxe": literary/wisdom             # 30 — the short didactic poem
+      "Großdidaxe": literary/wisdom              # 8 — the long didactic poem (the Renner)
+      "Geistliche Rede": literary/wisdom         # 26 — the religious verse discourse: instruction
+      #                                            in faith and conduct, not a sermon
+      "Mahnrede": literary/wisdom                # 3 — the admonitory verse discourse
+      "Politische Rede": literary/wisdom         # 1
+      "Reimpaarspruch": literary/wisdom          # 1 — the gnomic couplet poem
+      "Minnelehre": literary/wisdom              # 3 — the doctrine of love taught
+      "Fürstenspiegel": literary/wisdom          # 4 — the mirror for princes
+      "Ritterspiegel": literary/wisdom           # 1 — the mirror for knights
+      "Größere Ständelehre": literary/wisdom     # 2 — the teaching of the estates
+      "Streitgedicht": literary/wisdom/dialogue  # 9 — the debate poem
+      # -- religion
+      "Marienleben": hagiography/vita            # 32 — the Life of the Virgin
+      "Heiligenlegende": hagiography/vita        # 15 — the saint's legend
+      "Schwesternbuch": hagiography/vita         # 1 — the Engelthal nuns' lives
+      "Mirakelerzählung": hagiography            # 10 — the miracle tale
+      "Marienmirakel": hagiography               # 2 — the Virgin's miracles
+      "Predigt": sermon                          # 6 — sermons (Berthold, Eckhart, Priester Konrad)
+      "Mystik": theology                         # 6 — the mystics' treatises and revelations
+      "Geistlicher Trakatat": theology/treatise  # 4 — upstream's spelling ("Traktat")
+      "Katechetische Literatur": catechesis      # 1
+      "Vaterunser": exegesis                     # 2 — expositions of the Lord's Prayer
+      "Gebet": hymn-prayer/prayer                # 10
+      "Marienlyrik": hymn-prayer/hymn            # 5 — songs to the Virgin
+      "Marienpreis": hymn-prayer/hymn            # 1 — the praise of the Virgin
+      "Geistliche Lyrik": hymn-prayer            # 1 — religious song, not further classified
+      "Hymnus und Hymnenübertragung": hymn-prayer/hymn  # 1 — hymns and their German renderings
+      "Bibelübersetzung": scripture              # 1 — the Wenzelsbibel: the Bible itself, translated
+      # -- history and law
+      "Weltchronik": historiography/chronicle    # 4
+      "Chronik": historiography/chronicle        # 3
+      "Lokalchronik, Territorialchronik und Herrschaftschronik": historiography/chronicle  # 5
+      "Stadtchronik": historiography/chronicle   # 1 — Hagen's Cologne rhyme chronicle
+      "Historiografie": historiography           # 2
+      "Geschichtsdichtung": historiography       # 2 — history told in verse
+      "Landrechtsbuch und Lehnsrechtsbuch": legal/law  # 3 — the Sachsenspiegel and its kin
+      "Brief": letter                            # 5
+      # -- knowledge and use
+      "Kochbuch": scholarly/recipe               # 16 — the cookbooks
+      "Gesundheitsregel": scholarly/medicine     # 1 — the regimen of health
+      "Pferdeheilkunde": scholarly/medicine      # 1 — horse medicine (Meister Albrant)
+      "Naturkunde": scholarly                    # 2 — natural history (the Buch der Natur)
+      "Alchemie": scholarly                      # 1
+      "Kampflehre": scholarly                    # 2 — the fencing books
+      "Inhaltsverzeichnis": paratext/index       # 1 — a table of contents filed as its own text
+    deliberate:
+      "Mediale Sonderform": "a medium class (\"special media forms\"), a parent category carried by 3
+        texts with no leaf genre — a form of transmission, not a kind"
+      "Flugblatt": "the broadsheet: a medium of transmission, not a kind (1 text)"

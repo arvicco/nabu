@@ -4,9 +4,18 @@ torot:
   embed_index: true   # P93-4: the semantic-vector literary core
   axes: [slavic]
   wired: true   # first real sync verified + owner sign-off 2026-07-04
-  # TOROT (Tromsø Old Russian + OCS) is the same PROIEL 2.1 XML as proiel, but
-  # unlike the frozen proiel-treebank it still gets occasional releases:
-  # re-syncable, just not on a live schedule.
+  # The torot/ subtree of syntacticus/syntacticus-treebank-data, pinned to
+  # release tag 20230428 (the held clone came from
+  # torottreebank/treebank-releases, its 2020 release; the first sync after
+  # the re-point is a declared relocation). A new release is a re-pin.
+  # EXPECT (dry parse of the tag, 2026-12-13): 53 documents / 45,175
+  # passages (held 40 / 33,085). Upstream renumbered every sentence id, so
+  # that sync withdraws all 33,085 held passage urns and mints 45,175 new
+  # ones; 9,660 sentences carry status "annotated" (kept as the passage's
+  # status annotation; the release loads as gold).
+  # Licence: release README "freely available under a Creative Commons
+  # Attribution-NonCommercial-ShareAlike 4.0 License"; every per-source
+  # header CC BY-NC-SA 4.0 → nc.
   sync_policy: manual
   # license_watch candidate (P16-5, owner decision — README-licensed repo):
-  # license_watch: https://raw.githubusercontent.com/torottreebank/treebank-releases/master/README.md
+  # license_watch: https://raw.githubusercontent.com/syntacticus/syntacticus-treebank-data/main/torot/README.md

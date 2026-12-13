@@ -10,7 +10,8 @@ sources:
     dating: {posture: dated, note: "every record's opening clause is read for its stated date
         (sexagenary or regnal year → the Gregorian year the Manchu year begins in, Manchu
         month, leap flag, day; 1,768 of 3,630 records state one) and rides the passage as
-        entry_date; each fascicle carries its year envelope on the :structured lane,
+        entry_date, projected at passage grain by the timeline's passage-date lane (a
+        day-only record between the year in force and the next stated year); each fascicle carries its year envelope on the :structured lane,
         bracketed between the years its records and their neighbours state in the reign's
         chronological order (Taizu 1607–1626, Tiancong 1627–1632, Chongde 1636). Months and
         days stay in the Manchu calendar — an 11th/12th-month record can fall in the next

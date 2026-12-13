@@ -49,16 +49,17 @@ module Nabu
   class SyncAborted < Error
     attr_reader :existing_count, :would_withdraw_count, :threshold
 
-    def initialize(existing_count:, would_withdraw_count:, threshold:)
+    # +message+ replaces the fraction wording when the breaker tripped on
+    # something else (a declared relocation's allowance).
+    def initialize(existing_count:, would_withdraw_count:, threshold:, message: nil)
       @existing_count = existing_count
       @would_withdraw_count = would_withdraw_count
       @threshold = threshold
       percent = (threshold * 100).round
-      super(
-        "circuit breaker: syncing would withdraw #{would_withdraw_count} of " \
-        "#{existing_count} document(s) — more than #{percent}% of the source. " \
-        "Refusing to gut the corpus; re-run with --force if this is intended."
-      )
+      message ||= "circuit breaker: syncing would withdraw #{would_withdraw_count} of " \
+                  "#{existing_count} document(s) — more than #{percent}% of the source. " \
+                  "Refusing to gut the corpus; re-run with --force if this is intended."
+      super(message)
     end
   end
 

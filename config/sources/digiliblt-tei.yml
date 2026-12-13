@@ -1,0 +1,27 @@
+digiliblt-tei:
+  adapter: Nabu::Adapters::DigilibltTei
+  adopted: "2026-12-13"
+  axes: [classical, romance]   # the digiliblt dual tag: late-antique Latin, the classical
+                               # desk's 2nd–7th c. band and the romance desk's ancestor shelf
+  siblings: cts
+  wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of the full upstream tree through the adapter, clone
+                 # 8132d70 of 2026-12-09, read 2026-12-13): 19 documents / 2,524 passages,
+                 # 0 errored; 376 editions skipped by rule (held in the lemmatized digiliblt
+                 # lane) — 19 + 376 = the 395 edition files upstream serves. Sparse clone
+                 # cone [data, LICENSE.md, README.md]: data/ is 73 MB checked out (the 66 MB
+                 # sources/ never transfers); parse ~1 s. Probe: nabu search "Placentina
+                 # egressus" → the Itinerarium Antonini Placentini recensio prior, :1S and :1R
+                 # (the Sangallensis and Rhenaugiensis texts side by side), then flip.
+  # digilibLT in CapiTainS TEI (github.com/lascivaroma/digiliblt): the Lasciva
+  # Roma conversion of the digilibLT texts, citation as citeStructure trees
+  # (the cllg-tei family), no lemmas. Takes ONLY the 18 texts the lemmatized
+  # digiliblt lane does not carry (the Hermeneumata, both Placentinus
+  # recensions, Gargilius' De hortis, Julian's Epitome of the Novels, Pacatus'
+  # panegyric of 389 …) plus the clean copy of dlt000079 (De medicina, damaged
+  # and quarantined in the lemmatized lane) — a declared list keyed on the
+  # digilibLT id (DigilibltTei::ACCEPTED). LICENSE (LICENSE.md, verbatim
+  # heading): "Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+  # International" → nc; the per-file headers point at the digilibLT site's
+  # CC BY-NC-SA 3.0 IT, the same terms in an older version. Upstream is
+  # touched rarely (latest 2026-12-09) → manual.
+  sync_policy: manual

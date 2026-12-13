@@ -45,14 +45,14 @@
 
 - query: "крьститъ"
   lang: chu
-  expect_urn: "urn:nabu:proiel:zogr:75108"
+  expect_urn: "urn:nabu:proiel:zogr:293507"
   note: >-
     TOROT (chu) — Codex Zographensis, Old Church Slavonic. Cyrillic + combining
     marks round-trip through parse → NFC → fold → FTS.
 
 - query: "Петрушъка"
   lang: orv
-  expect_urn: "urn:nabu:proiel:peter:219390"
+  expect_urn: "urn:nabu:proiel:peter:293318"
   note: >-
     TOROT (orv) — Peter the Great's letter, Old East Slavic. Proves the second
     TOROT language and that peter/zogr do not collide inside the shared namespace.

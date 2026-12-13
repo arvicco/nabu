@@ -1,0 +1,26 @@
+ben-yehuda-dictionary:
+  adapter: Nabu::Adapters::BenYehudaDictionary
+  adopted: "2026-12-13"
+  requires: [sefaria-lexicons]   # reads its lexicon from the module's dump members
+  axes: [hebrew]
+  wired: true    # first sync verified 2026-12-13. flip after the first real sync is verified
+                 # EXPECT 1 dictionary doc → 22,248 heb entries (Sefaria's
+                 # lexicon collection holds 22,248 "Ben Yehuda Dictionary"
+                 # documents on the 2026-12-12 dump — no residue), 0 errored,
+                 # 0 citation rows (the quotations' sources are plain-text
+                 # abbreviations), 25,426 crossrefs; no download of its own
+                 # (bin/nabu sync sefaria-lexicons first); eyeball
+                 # `nabu define אסיר --lang heb` (Ben-Yehuda's אַסִּיר, "כמו אָסִיר").
+  # Eliezer Ben-Yehuda, A Complete Dictionary of Ancient and Modern Hebrew
+  # (1908–1959) in Project Ben-Yehuda's digital edition, as Sefaria serves
+  # it (lexicon "Ben Yehuda Dictionary"). Not the ben-yehuda source (Project
+  # Ben-Yehuda's literature dump). Route: the sefaria-lexicons module
+  # (Sefaria's public MongoDB dump). Licence (read 2026-12-13): Sefaria's
+  # version record /api/texts/versions/Ben_Yehuda_Dictionary leaves the
+  # license field empty; its versionSource is https://www.benyehuda.org/
+  # and its versionNotes call the edition "the public-domain edition of
+  # Project Ben-Yehuda" ("נחלת הכלל"); Project Ben-Yehuda's own page for
+  # the dictionary (https://benyehuda.org/read/24412) marks it "נחלת הכלל"
+  # (public domain) → class open; credit Sefaria and Project Ben-Yehuda.
+  # Family sefaria-lexicon.
+  sync_policy: manual

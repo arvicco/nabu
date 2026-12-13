@@ -69,6 +69,17 @@ sources:
   digiliblt:
     # The corpus is defined as "testi latini tardoantichi" — certain.
     lat: { lect: "lat:late", tier: certain }
+  digiliblt-tei:
+    # The same library's texts that its lemmatized lane cannot carry —
+    # "testi latini tardoantichi" by the corpus's definition (the digiliblt
+    # row above; same corpus, same claim). Tier APPROXIMATION, not certain:
+    # upstream's own creation dates put two texts in the 2nd century, inside
+    # lat:cla's band (Ps.-Scaurus, "saec. II in. (floruit aetate Hadriani)";
+    # Nipsus, coded 0199), and the Itinerarium Antonini Placentini recensio
+    # altera is, by its header's own note, a Carolingian reworking of the
+    # 6th-century text with a normalized Latin. The other dated texts sit
+    # inside lat:late [200, 600] (saec. IV to 560–570).
+    lat: { lect: "lat:late", tier: approximation }
   josephus-latin:
     # The late-antique Latin Josephus: upstream's own datings place every
     # held version inside the registry's lat:late band [200, 600] — De
@@ -662,6 +673,13 @@ sources:
     # approximation: the corpus spans past the band's core, and the stage
     # is a reading, not the corpus's own definition.
     lat: { lect: "lat:cla", tier: approximation }
+  perseus-latin-treebank:
+    # The Latin Dependency Treebank's eleven classical works, Caesar to
+    # Suetonius (−63 to the early 2nd c.) — inside the classical band, the
+    # perseus-latin shape, tier approximation (a corpus-level reading). The
+    # one late text, the Vulgate Apocalypse, is staged lat:late/ecc per
+    # document by the perseus-latin-treebank-vulgate facet rule.
+    lat: { lect: "lat:cla", tier: approximation }
   korpus16:
     # Korpus 16 IS the Early Modern Slovene print corpus by its own
     # definition — "Korpus besedil slovenskih protestantskih piscev 16.
@@ -782,3 +800,14 @@ sources:
     # approximation: an entry may be any one of them.
     heb: { lect: "heb:rab", tier: certain }
     arc: { lect: "arc:mid", tier: approximation }
+  krupnik:
+    # Krupnik & Silbermann's Dictionary of the Talmud (London, 1927) is by
+    # its title and its quotations the lexicon of the rabbinic corpus — the
+    # Mishnah, both Talmuds, the Midrashim and the Targums; Sefaria tags it
+    # "heb.talmudic", the tag Jastrow carries. Its Hebrew is the registry's
+    # heb:rab (Rabbinic Hebrew). Unlike Jastrow it prints no per-entry
+    # language label (its pos_list is grammar only), so the Jewish Aramaic
+    # words of the Talmud and Targum stand unmarked in the same heb shelf.
+    # Tier approximation: most entries are Rabbinic Hebrew, some are Aramaic
+    # the asset cannot tell apart.
+    heb: { lect: "heb:rab", tier: approximation }

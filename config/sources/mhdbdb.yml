@@ -1,0 +1,45 @@
+mhdbdb:
+  adapter: Nabu::Adapters::Mhdbdb
+  adopted: "2026-12-13"
+  # germanic: the Middle High German shelf beside the Referenzkorpus (rem).
+  axes: [germanic]
+  wired: true    # first sync verified 2026-12-13. flip after the first real sync is verified
+  # EXPECT (dry parse of the full v1.1.0 zip through the adapter, 2026-12-13):
+  # 658 documents (667 texts less the 9 restricted, skipped by rule) /
+  # 1,500,502 passages (edition lines; 14,592 carry a ":b" suffix where an
+  # edition restarts its numbering unmarked) / 9,265,938 tokens, 7,413,179 of
+  # them lemmatized (80.0%; 5,876,456 with concept links), 66 lemmaRefs
+  # naming no lexicon entry, ~7.15M distinct lemma-per-line rows; 680 members
+  # skipped by rule (the 9 restricted texts, 4 data/ indexes, 667 api/texts
+  # records), 0 unrecognized, 0 errored; ~2-3 min parse. Dates: 28
+  # composition, 559 edition, 71 undated. Upstream: 667 texts / 9,431,311
+  # <w>, 7,545,736 lemmatized (the 9 restricted texts hold 165,373 and
+  # 132,557). Eyeball nabu show urn:nabu:mhdbdb:pz and 5 random lines; probe
+  # nabu search "uns ist in alten maeren wunders vil geseit" (→
+  # urn:nabu:mhdbdb:nlb:1.1, also nlc:1.1) and nabu search --lemma minne
+  # --source mhdbdb; then flip.
+  sync_policy: manual   # a versioned-immutable Zenodo record; a new version is a new pin
+  index_policy: inline   # inline because: a new source deletes nothing, so its 1.5M rows are a tail append
+  # MHDBDB — Mittelhochdeutsche Begriffsdatenbank (Universität Salzburg),
+  # TEI-XML repository v1.1.0 (Zenodo 23153903, DOI 10.5281/zenodo.23153903,
+  # 2026-10-05; Zeppezauer-Wachauer and Schmidt): 667 Middle High German
+  # texts, every word with lemma, part of speech and a sense linked into the
+  # project's concept system. One sha256-pinned download (219 MB zip, 1.3 GB
+  # of TEI unpacked). Document = text (tei/<SIGLE>.tei.xml); passage =
+  # edition line (verse <l n>, prose <lb n/> under <pb n/>), one citation
+  # scheme per text chosen from upstream's own numbering.
+  # Licence: LICENSE-DATA "Data License: Creative Commons Attribution-
+  # NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)" on tei/,
+  # authority-files/ and data/; record license field cc-by-nc-sa-4.0 → nc.
+  # Every file adds "Die zugrunde liegenden E-Texte stammen aus
+  # unterschiedlichen Editionen und unterliegen je nach Quelle eigenen
+  # rechtlichen Bedingungen"; the nine files marked <availability
+  # status="restricted"> (no-print, "Die zugrundeliegende Edition dieses
+  # Werks ist jedoch urheberrechtlich beschränkt") are skipped by rule.
+  # Overlap: about thirty works also stand in rem (the Nibelungenlied,
+  # Parzival, Iwein, Tristan, the Kaiserchronik, the Rolandslied …) — rem
+  # transcribes manuscripts, this source annotates editions; both kept.
+  # Upstream on its lemmatization (docs/DATA-MODEL.md): "1a auto-match → 1b
+  # LLM/human disambiguation"; the legacy annotation's method is not stated
+  # and the help page says "Lemmatisierung nicht vollständig" — not gold:
+  lemma_tier: silver

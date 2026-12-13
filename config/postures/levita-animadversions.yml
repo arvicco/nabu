@@ -1,0 +1,15 @@
+sources:
+  levita-animadversions:
+    # lect: identity hbo — the headwords are the Biblical Hebrew roots of
+    # Radak's dictionary, the glosses' own object; Levita's 16th-century
+    # Hebrew prose is the meta-language, not the object.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Animadversions are glosses on a Biblical Hebrew root
+        dictionary, written in Hebrew"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no dates; the
+        glosses' composition (Elias Levita, first half of the 16th century) and the Berlin 1847
+        print are work- and edition-class facts the asset does not field; its verse references
+        are minted as citations onto the held oshb text"}
+    places: {posture: unplaced, note: "the asset carries no place field; names ride entry bodies"}
+    script: {posture: implied, note: "Hebrew square script throughout, pointed in the quotations —
+        the script the language implies"}

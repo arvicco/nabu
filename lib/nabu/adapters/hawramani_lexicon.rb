@@ -164,13 +164,7 @@ module Nabu
         subclasses: { timeout: [SERVER_ERROR] },
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
         outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
-        # Parked by declaration: the whole crawl is about 90–106 hours at
-        # the declared pace, which is the owner's to approve before the
-        # first slice; the declaration is lifted with that approval.
-        schedule: Nabu::PacedCrawl::Schedule.new(
-          cadence: :per_phase, slices_per_phase: 8, stop_after_zero_slices: 1,
-          suspended: "awaits approval of the whole crawl (about 90–106 hours at one request per 5 s)"
-        )
+        schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 8, stop_after_zero_slices: 1)
       )
       LEDGER_CLASSES = ENTRY_CRAWL.class_names.freeze
       DENIED_STATUSES = [403, 404, 410].freeze

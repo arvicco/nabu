@@ -97,24 +97,122 @@ module Nabu
   # — at which point first-copy-wins keeps the pre-reset bytes, the same
   # ruled semantics as a delete → reappear → delete cycle.
   #
+  # == Subtree projection and the declared relocation
+  #
+  # Two declared reshapes, for an upstream that is not one corpus per
+  # repository:
+  #
+  #   subtree      the canonical working tree is ONE directory of the
+  #                upstream repository, held at the root (a release
+  #                repository carrying several treebanks side by side,
+  #                each the asset of a different source). After the
+  #                fetch, FETCH_HEAD:<subtree> is committed locally on top
+  #                of HEAD (`commit-tree -p HEAD`, author/committer and
+  #                dates fixed from the upstream commit, so the same
+  #                subtree always projects to the same commit); the
+  #                deletion diff, the guard, the attic and the ff-only
+  #                merge then run against that projection exactly as they
+  #                run against FETCH_HEAD on an ordinary pull. A subtree
+  #                identical to HEAD's tree commits nothing. Fresh clones
+  #                project the same way (clone, project, reset into the
+  #                staging dir before the atomic rename). The pin a
+  #                projected sync reports is the UPSTREAM commit, never the
+  #                local projection, so the remote probe compares like
+  #                with like.
+  #   relocation   a ONE-TIME move of an existing canonical tree from the
+  #                upstream it was cloned from (+Relocation#from+) to the
+  #                declared repo_url, whose history is unrelated. The
+  #                clone's origin decides: origin == repo_url → already
+  #                moved, an ordinary (projected) pull; origin == from →
+  #                the move is pending: the new upstream is fetched by URL
+  #                (objects only, origin untouched), projected on top of
+  #                the held HEAD, and the projection's deletion list goes
+  #                to the guard like any pull's — files the new tree no
+  #                longer has are atticked, byte-identical files are never
+  #                rewritten (the merge touches only changed paths), and
+  #                only after the merge is origin re-pointed and the event
+  #                appended to <attic_dir>/.attic-relocations.json. Any
+  #                other origin is refused (FetchError) — never a guess.
+  #                A tripped guard leaves the tree byte-unchanged and the
+  #                move still pending. Relocated trees always pull through
+  #                the projection (the new history never descends from the
+  #                held one). The breaker policy for a pending move lives
+  #                with the caller (Adapter#guard_mass_deletion!: the
+  #                declared allowance replaces the fraction, and the move
+  #                is announced, never silent).
+  #
   # All git invocations go through Nabu::Shell (argv semantics, Shell::Error
   # on nonzero exit); adapters wrap that in Nabu::FetchError as before.
   class GitFetch
     ATTIC_MANIFEST = ".attic.json"
     # The append-only reset event log beside the manifest (class note).
     RESET_LOG = ".attic-resets.json"
+    # The append-only relocation event log beside it (class note).
+    RELOCATION_LOG = ".attic-relocations.json"
 
-    # What one completed sync did: the new HEAD, the relative paths newly
-    # copied into the attic this time (empty on fresh clones, up-to-date
-    # pulls, zero-delta resets, and re-deletions of already-atticked
-    # paths), and the Reset event when the sync took the divergence path
-    # (nil otherwise).
-    Result = Data.define(:sha, :atticked, :reset)
+    # What one completed sync did: the pin (the new HEAD — or, for a
+    # projected sync, the upstream commit it was projected from), the
+    # relative paths newly copied into the attic this time (empty on fresh
+    # clones, up-to-date pulls, zero-delta resets, and re-deletions of
+    # already-atticked paths), the Reset event when the sync took the
+    # divergence path and the RelocationEvent when it performed a declared
+    # relocation (nil otherwise).
+    Result = Data.define(:sha, :atticked, :reset, :relocation) do
+      def initialize(sha:, atticked:, reset: nil, relocation: nil)
+        super
+      end
+    end
 
     # One attic-and-reset: the abandoned head, the upstream head reset to,
     # how many files were newly atticked, and whether the trees were
     # identical (the fast path).
     Reset = Data.define(:from, :to, :atticked, :zero_delta)
+
+    # A declared one-time move (class note): +from+ is the upstream URL the
+    # held clone was made from; +accept_doomed+ the number of ingestible
+    # documents the move is declared to remove — the caller's breaker
+    # allowance while the move is pending (default none).
+    Relocation = Data.define(:from, :accept_doomed) do
+      def initialize(from:, accept_doomed: 0)
+        super
+      end
+    end
+
+    # One performed relocation: the old and new upstream, the pinned ref
+    # and subtree, the abandoned and new local heads, the upstream commit
+    # and how many files were newly atticked.
+    RelocationEvent = Data.define(:from, :to, :ref, :subtree, :abandoned, :head, :upstream, :atticked)
+
+    # The fixed identity of a local projection commit (class note): no
+    # user or box config may leak into it, so it is reproducible.
+    PROJECTION_IDENTITY = { "GIT_AUTHOR_NAME" => "nabu", "GIT_AUTHOR_EMAIL" => "nabu@localhost",
+                            "GIT_COMMITTER_NAME" => "nabu", "GIT_COMMITTER_EMAIL" => "nabu@localhost" }.freeze
+    private_constant :PROJECTION_IDENTITY
+
+    # Whether +dir+ is a clone whose declared +relocation+ is still to be
+    # performed: its origin is the relocation's +from+, not +repo_url+.
+    # False with no clone (a fresh clone is no move) or no declaration.
+    # Read-only (one `git config` read) — callers decide breaker policy
+    # with it before the tree changes.
+    def self.relocation_pending?(dir:, repo_url:, relocation:)
+      return false unless relocation && Dir.exist?(File.join(dir, ".git"))
+
+      origin = origin_url(dir)
+      !same_url?(origin, repo_url) && same_url?(origin, relocation.from)
+    end
+
+    # The clone's origin URL ("" when it has none).
+    def self.origin_url(dir)
+      Shell.run("git", "-C", dir, "config", "--get", "remote.origin.url").strip
+    rescue Shell::Error
+      ""
+    end
+
+    # Two spellings of one repository (a trailing slash or .git aside).
+    def self.same_url?(left, right)
+      normalize = ->(url) { url.to_s.strip.delete_suffix("/").delete_suffix(".git") }
+      normalize.call(left) == normalize.call(right)
+    end
 
     # One-shot clone-or-pull for a single repo. +guard+, when given, is
     # called with the absolute working-tree paths upstream deleted — BEFORE
@@ -140,18 +238,23 @@ module Nabu
     # +reset_on_divergence+ (owner ruling 2026-11-12) opts into
     # attic-and-reset when upstream is not fast-forwardable (class note);
     # off, a diverged upstream stays the merge's hard stop.
+    #
+    # +subtree+ and +relocation+ are the declared reshapes (class note).
     def self.sync!(repo_url:, dir:, attic_dir:, progress: nil, guard: nil, ref: nil, sparse: nil,
-                   reset_on_divergence: false)
+                   reset_on_divergence: false, subtree: nil, relocation: nil)
       pull = new(repo_url: repo_url, dir: dir, attic_dir: attic_dir, progress: progress, ref: ref,
-                 sparse: sparse, reset_on_divergence: reset_on_divergence)
+                 sparse: sparse, reset_on_divergence: reset_on_divergence, subtree: subtree,
+                 relocation: relocation)
       pull.prepare!
       guard&.call(pull.doomed_paths)
       pull.complete!
-      Result.new(sha: pull.head_sha, atticked: pull.atticked, reset: pull.reset)
+      Result.new(sha: pull.pin_sha, atticked: pull.atticked, reset: pull.reset, relocation: pull.relocation)
     end
 
     def initialize(repo_url:, dir:, attic_dir:, progress: nil, ref: nil, sparse: nil,
-                   reset_on_divergence: false)
+                   reset_on_divergence: false, subtree: nil, relocation: nil)
+      raise ArgumentError, "a subtree projection and a sparse cone do not combine" if subtree && sparse
+
       @repo_url = repo_url
       @dir = dir
       @attic_dir = attic_dir
@@ -159,12 +262,18 @@ module Nabu
       @ref = ref
       @sparse = sparse&.then { |paths| Array(paths) }
       @reset_on_divergence = reset_on_divergence
+      @subtree = subtree
+      @relocation_declared = relocation
       @doomed_relpaths = []
       @changed_relpaths = []
       @atticked = []
       @cloned = false
       @diverged_from = nil
       @reset = nil
+      @relocating = false
+      @relocation = nil
+      @target = nil
+      @upstream_sha = nil
     end
 
     # Relative paths copied into the attic by complete! (first copies only).
@@ -172,6 +281,16 @@ module Nabu
 
     # The Reset event complete! performed (nil unless the sync diverged).
     attr_reader :reset
+
+    # The RelocationEvent complete! performed (nil unless a declared
+    # relocation was pending and is now done).
+    attr_reader :relocation
+
+    # The pin to report: the upstream commit for a projected sync (class
+    # note), else the new HEAD.
+    def pin_sha
+      projected? ? @upstream_sha : head_sha
+    end
 
     # Phase 1 — objects only, working tree untouched. A fresh dir is cloned
     # ATOMICALLY (P44-i1, owner ruling "sync should be atomic": clone +
@@ -184,8 +303,11 @@ module Nabu
     def prepare!
       sweep_stale_staging!
       if Dir.exist?(File.join(@dir, ".git"))
+        @relocating = relocation_pending!
         git_fetch
-        if @reset_on_divergence && diverged?
+        if projected?
+          plan_projection!
+        elsif @reset_on_divergence && diverged?
           plan_reset!
         else
           @doomed_relpaths = deleted_relpaths
@@ -209,7 +331,9 @@ module Nabu
     def complete!
       return if @cloned
 
-      if @diverged_from
+      if projected?
+        complete_projection!
+      elsif @diverged_from
         complete_reset!
       else
         attic_doomed!
@@ -247,6 +371,7 @@ module Nabu
       @dir = staging
       begin
         git_clone
+        project_fresh_clone! if projected?
         verify_materialized!
       rescue StandardError
         FileUtils.rm_rf(staging)
@@ -313,14 +438,22 @@ module Nabu
     # commit was never pushed failed a whole sync (tamilex, 2026-10-29,
     # "Could not access submodule 'lib'"). Clones need no flag — `git clone`
     # recurses only when asked.
+    #
+    # A projected sync (class note) fetches shallow — the upstream's own
+    # history is never needed, only the commit to project — and, unpinned,
+    # the remote's HEAD (a local projection's branch name says nothing
+    # about upstream's). A pending relocation fetches the new upstream BY
+    # URL, so origin keeps naming the old one until the move completes.
     def git_fetch
-      target = @ref || Shell.run("git", "-C", @dir, "rev-parse", "--abbrev-ref", "HEAD").strip
+      remote = @relocating ? @repo_url : "origin"
+      target = @ref || (projected? ? "HEAD" : Shell.run("git", "-C", @dir, "rev-parse", "--abbrev-ref", "HEAD").strip)
+      shallow = projected? ? ["--depth", "1"] : []
       unless @progress
-        Shell.run("git", "-C", @dir, "fetch", "--quiet", NO_SUBMODULES, "origin", target)
+        Shell.run("git", "-C", @dir, "fetch", "--quiet", *shallow, NO_SUBMODULES, remote, target)
         return
       end
       @progress.call("Pulling #{@repo_url}…\n")
-      Shell.stream("git", "-C", @dir, "fetch", "--progress", NO_SUBMODULES, "origin", target) do |line|
+      Shell.stream("git", "-C", @dir, "fetch", "--progress", *shallow, NO_SUBMODULES, remote, target) do |line|
         @progress.call(line)
       end
     end
@@ -334,9 +467,9 @@ module Nabu
     # paths (git would otherwise quote non-ASCII names, and corpora have them).
     # A sparse repo scopes the diff to its cone (class note): deletions
     # outside it are not this source's assets.
-    def deleted_relpaths
+    def deleted_relpaths(target = "FETCH_HEAD")
       Shell.run("git", "-C", @dir, "diff", "--name-only", "--diff-filter=D",
-                "--find-renames", "-z", "HEAD", "FETCH_HEAD", *cone_pathspec).split("\0")
+                "--find-renames", "-z", "HEAD", target, *cone_pathspec).split("\0")
     end
 
     # The cone as a diff pathspec. Sparse-checkout patterns admit a
@@ -375,6 +508,115 @@ module Nabu
       Shell.run("git", "-C", @dir, "sparse-checkout", "list").split("\n").map(&:strip).reject(&:empty?)
     rescue Shell::Error
       nil
+    end
+
+    # -- subtree projection and relocation (class note) -----------------------
+
+    # A subtree or a relocation makes every sync of this source projected.
+    def projected?
+      !@subtree.nil? || !@relocation_declared.nil?
+    end
+
+    # The clone's origin against the declaration: true when the move is
+    # pending, false when there is none to make (no declaration, or origin
+    # already the declared upstream); any other origin is refused.
+    def relocation_pending!
+      return false unless @relocation_declared
+
+      origin = self.class.origin_url(@dir)
+      return false if self.class.same_url?(origin, @repo_url)
+      return true if self.class.same_url?(origin, @relocation_declared.from)
+
+      raise Nabu::FetchError, "#{@dir}: origin is #{origin.inspect}, neither the declared upstream " \
+                              "#{@repo_url} nor the declared relocation source #{@relocation_declared.from}; " \
+                              "refusing to move it"
+    end
+
+    # Decide the projection BEFORE the guard: the upstream commit, the tree
+    # to hold, and — unless that tree is already HEAD's — the local commit
+    # and the deletion list the guard and the attic see.
+    def plan_projection!
+      @upstream_sha = rev_parse("FETCH_HEAD^{commit}")
+      @abandoned_head = rev_parse("HEAD")
+      tree = projected_tree("FETCH_HEAD")
+      return if tree == rev_parse("HEAD^{tree}")
+
+      @target = commit_projection(tree, parent: @abandoned_head)
+      @doomed_relpaths = deleted_relpaths(@target)
+    end
+
+    def complete_projection!
+      if @target
+        attic_doomed!
+        Shell.run("git", "-C", @dir, "merge", "--ff-only", "--quiet", @target)
+      end
+      finish_relocation! if @relocating
+    end
+
+    # A fresh clone (in staging) holds the whole upstream tree: project it
+    # and reset the clone onto the projection.
+    def project_fresh_clone!
+      @upstream_sha = rev_parse("HEAD^{commit}")
+      target = commit_projection(projected_tree("HEAD"), parent: @upstream_sha)
+      Shell.run("git", "-C", @dir, "reset", "--hard", "--quiet", target)
+    end
+
+    # The tree a projected sync holds: <rev>:<subtree>, or the whole tree of
+    # a relocated source without one. A missing subtree raises (Shell::Error).
+    def projected_tree(rev)
+      return rev_parse("#{rev}^{tree}") unless @subtree
+
+      object = rev_parse("#{rev}:#{@subtree}")
+      return object if Shell.run("git", "-C", @dir, "cat-file", "-t", object).strip == "tree"
+
+      raise Shell::Error.new("#{rev}:#{@subtree} is not a directory in #{@dir}", status: 1, stderr: "")
+    end
+
+    # Commit +tree+ on top of +parent+ with the fixed identity and the
+    # upstream commit's own date, so a re-projection reproduces the sha.
+    def commit_projection(tree, parent:)
+      seconds = Shell.run("git", "-C", @dir, "show", "-s", "--format=%ct", @upstream_sha).strip
+      date = "#{seconds} +0000"
+      env = PROJECTION_IDENTITY.merge("GIT_AUTHOR_DATE" => date, "GIT_COMMITTER_DATE" => date)
+      message = "Project #{@subtree || 'the tree'} of upstream #{@upstream_sha}"
+      argv = ["git", "-C", @dir, "commit-tree", "--no-gpg-sign", tree, "-p", parent, "-m", message]
+      capture = Shell.capture(*argv, env: env)
+      sha = capture.output.lines.last.to_s.strip
+      return sha if capture.success? && sha.match?(/\A\h{40,64}\z/)
+
+      raise Shell::Error.new("#{argv.join(' ')} failed: #{capture.output}",
+                             status: capture.status, stderr: capture.output)
+    end
+
+    # The move is done: origin names the new upstream, and the event is
+    # logged (UTC time, both URLs, ref, subtree, heads, upstream commit,
+    # atticked count — the abandoned head survives only here once git gc's
+    # the old line).
+    def finish_relocation!
+      Shell.run("git", "-C", @dir, "remote", "set-url", "origin", @repo_url)
+      @relocation = RelocationEvent.new(from: @relocation_declared.from, to: @repo_url, ref: @ref,
+                                        subtree: @subtree, abandoned: @abandoned_head, head: head_sha,
+                                        upstream: @upstream_sha, atticked: @atticked.size)
+      record_relocation!
+      @progress&.call("relocated #{@relocation.from} -> #{@repo_url}#{" (#{@subtree}/ at #{@ref})" if @subtree}, " \
+                      "atticked #{@atticked.size} file(s)\n")
+    end
+
+    def record_relocation!
+      path = File.join(@attic_dir, RELOCATION_LOG)
+      log = File.exist?(path) ? JSON.parse(File.read(path)) : []
+      event = @relocation
+      log << { "at" => Time.now.utc.iso8601, "from" => event.from, "to" => event.to, "ref" => event.ref,
+               "subtree" => event.subtree, "abandoned" => event.abandoned, "head" => event.head,
+               "upstream" => event.upstream, "atticked" => event.atticked }
+      FileUtils.mkdir_p(@attic_dir)
+      File.write(path, JSON.pretty_generate(log))
+    end
+
+    def rev_parse(rev)
+      Shell.run("git", "-C", @dir, "rev-parse", "--verify", "--quiet", rev).strip.tap do |sha|
+        raise Shell::Error.new("git rev-parse: #{rev} names nothing in #{@dir}", status: 1, stderr: "") if sha.empty?
+      end
     end
 
     # -- attic-and-reset (class note) -----------------------------------------

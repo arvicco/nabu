@@ -24,7 +24,8 @@ module Nabu
     # citation rows, 22,590 of them Tanakh verses cited onto the held oshb
     # text. REJECTED: the 501 "Animadversions by Elias Levita on Sefer
     # HaShorashim" documents — Levita's 16th-century glosses, a separate
-    # lexicon under the same index (a specimen rides the fixture); and the
+    # lexicon under the same index, taken by its own shelf
+    # (levita-animadversions, whose entries point back here); and the
     # index's text nodes (Introduction, the Biblical Aramaic part keyed by
     # book, Conclusion), which are not lexicon entries.
     #

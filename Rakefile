@@ -891,6 +891,9 @@ end
 # INFORMATIONAL, never fails: the newest embed stamp in vectors.sqlite3
 # held against the newest source addition (first succeeded ledger run);
 # a gap past the threshold prints one NOTE line. No vectors/ledger skips.
+# And the idle-approval probe (Nabu::Ops::RunApprovalCheck) — also
+# INFORMATIONAL: a run approval in force with no run ever started under it,
+# for a scope not complete, prints one NOTE line. No approvals prints nothing.
 namespace :boards do
   desc "Gate check: register 'Next number' headers vs minted numbers + GH watch-list staleness " \
        "+ phase-register freshness vs merged phases + incident-row status tokens (stale = exit 1)"
@@ -977,6 +980,22 @@ namespace :boards do
       embed_slugs: Nabu::SourceRegistry.load(config.sources_path).embed_slugs
     ).run
     puts "NOTE  embed staleness: #{embed.finding}" unless embed.clean?
+
+    # Informational too: an approval in force with no run under it is owed
+    # work, never a gate failure. A crawl's scope is complete when the
+    # roster reads it so (asked only for such an approval).
+    require_relative "lib/nabu/ops/run_approval_check"
+    require_relative "lib/nabu/ops/run_roster"
+    roster = nil
+    crawl_complete = lambda do |kind, scope|
+      next false unless kind == "crawl"
+
+      roster ||= Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
+                                          canonical_dir: config.canonical_dir, local_dir: config.local_dir)
+      roster.row(scope)&.state == "complete"
+    end
+    idle = Nabu::Ops::RunApprovalCheck.new(local_dir: config.local_dir, complete: crawl_complete).run
+    idle.notes.each { |note| puts "NOTE  #{note}" }
 
     failures = []
     failures << "#{report.findings.size} stale register header(s)" unless report.clean?
@@ -1402,7 +1421,8 @@ namespace :builders do
       links = summary.links
       abort "builders:same_sentence: the catalog carries no lemma rollups to re-derive" if links.nil?
       puts "same-sentence links: #{links.groups} groups · #{links.linked_sentences} linked sentences · " \
-           "#{links.discounted_sentences} copies counted once · #{links.short_groups} short groups " \
+           "#{links.discounted_sentences} copies counted once · #{links.short_groups} short groups · " \
+           "#{links.distinct_groups} not one text " \
            "(#{links.seconds.round(1)}s) · lemma rollup #{summary.lemma_rows} rows (#{summary.seconds.round(1)}s)"
     end
     lines = Nabu::Store::SameSentenceLinks.report_lines(catalog)
@@ -1426,6 +1446,25 @@ namespace :builders do
     rows = Nabu::Store::FacetBuilder.refresh_source!(catalog: catalog, slug: args[:slug],
                                                      facet_map: Nabu::FacetMap.load_default(config: config))
     puts "builders:facets #{args[:slug]} — #{rows.inspect}"
+  ensure
+    catalog&.disconnect
+  end
+
+  # The narrow sibling for passage dates: one registered source's
+  # passage-grain date rows (Store::TimelineBuilder::PassageDates
+  # .refresh_source! — the post-sync seam), for a lane change over
+  # annotations the catalog already holds: a re-parse of unchanged
+  # documents skips the catalog lanes. Seconds, where the whole refresh is
+  # minutes.
+  desc "Re-project ONE source's passage-grain dates from the loaded passages (TimelineBuilder::PassageDates)"
+  task :passage_dates, [:slug] do |_task, args|
+    abort "usage: rake builders:passage_dates[SLUG]" if args[:slug].to_s.strip.empty?
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    rows = Nabu::Store::TimelineBuilder::PassageDates.refresh_source!(catalog: catalog, slug: args[:slug])
+    puts "builders:passage_dates #{args[:slug]} — #{rows} passage date rows"
   ensure
     catalog&.disconnect
   end

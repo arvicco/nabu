@@ -798,6 +798,21 @@ rules:
       "Pirqe": "heb:rab"
       "Shirata": "heb:rab"
 
+  # ── The Latin Dependency Treebank's one late text: its Vulgate file is
+  # the Apocalypse in Jerome's version (the README's "Jerome | Vulgata",
+  # the header's biblScope "Apocalypsis"). The source-level row reads the
+  # other eleven works classical (lat:cla); this document takes the
+  # reading the vulgate source carries for the same text (lat:late/ecc,
+  # certain — config/lect_overrides.yml), transcribed onto the existing
+  # node. The work facet is the README's own name (config/facet_map.yml).
+  - id: perseus-latin-treebank-vulgate
+    tier: certain
+    sources: [perseus-latin-treebank]
+    code: lat
+    facet: work
+    map:
+      "Vulgata": "lat:late/ecc"
+
   # ── The GLAUx dialect grid (the treebank's per-text DIALECT field, the
   # registry's grc att/ion/dor/aeo varieties). Census 2026-10-27, 1,421
   # texts: Attic 322 · Attic/Koine 416 · Koine 214 · Ionic/Epic 111 ·

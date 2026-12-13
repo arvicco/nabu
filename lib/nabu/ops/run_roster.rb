@@ -90,6 +90,9 @@ module Nabu
         end
       end
 
+      # The time-left note approval_for writes ("1h28m left").
+      LEFT_NOTE = /\A(.+) left\z/
+
       Approval = Data.define(:id, :in_force, :note) do
         def to_json_h = to_h.transform_keys(&:to_s)
       end
@@ -188,7 +191,7 @@ module Nabu
         lines = [summary_line(rows)]
         rows.each do |row|
           lines << format("  %-#{width}s %-20s %-36s approval: %s", row.slug, state_text(row), counts_text(row),
-                          approval_text(row.approval)).rstrip
+                          approval_text(row.approval, row)).rstrip
           lines << "      #{[command_text(row), event_text(row)].compact.join(' · ')}"
         end
         "#{lines.join("\n")}\n"
@@ -199,7 +202,8 @@ module Nabu
         pairs = [["source", row.slug], ["state", state_text(row)], ["reason", row.reason || "—"],
                  ["held", counts_text(row)], *row.lanes.map { |lane| ["lane #{lane.name}", lane_text(lane)] },
                  ["last event", row.last_event ? "#{stamp(row.last_event_at)}: #{row.last_event}" : "—"],
-                 ["approval", approval_text(row.approval)], ["run card", row.run_card || "—"], ["log", row.log || "—"],
+                 ["approval", approval_text(row.approval, row)], ["run card", row.run_card || "—"],
+                 ["log", row.log || "—"],
                  ["start", row.start_command || "—"], ["stop", row.stop_command || "—"]]
         pairs << ["no start", row.no_start] if row.no_start
         pairs << ["unloaded", row.unloaded.describe] if row.unloaded
@@ -234,8 +238,15 @@ module Nabu
         end
       end
 
-      def self.approval_text(approval)
+      # On a complete crawl an approval in force is budget nothing will
+      # use: named as unused, never as time left.
+      def self.approval_text(approval, row = nil)
         return "none" if approval.nil?
+
+        if row&.state == "complete" && approval.in_force
+          unused = approval.note.to_s[LEFT_NOTE, 1]
+          return "#{approval.id}: #{unused ? "#{unused} unused" : 'unused'} (the crawl is complete)"
+        end
 
         "#{approval.id} #{approval.in_force ? 'in force' : 'spent'} (#{approval.note})"
       end

@@ -6,7 +6,7 @@ require "test_helper"
 # The sefaria-lexicons module fixture holds its 4 entry documents (the
 # root אבה with its Bible references, etymology and derivatives; the
 # foreign word אֶגִיפְּטוֹלוֹגְיָה; בָּלוּל; בָּלוּם with per-sense period labels),
-# verbatim bytes; its Krupnik Dictionary specimen is skipped by rule.
+# verbatim bytes; every other lexicon's document is skipped by rule.
 class KleinTest < Minitest::Test
   include StoreTestDB
   include SefariaLexiconChecks

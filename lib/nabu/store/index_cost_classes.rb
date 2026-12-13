@@ -66,6 +66,10 @@ module Nabu
         # (trigram): the append-only shadows.
         "fts_shadow" => ARRIVAL,
         "trigram_shadow" => ARRIVAL,
+        # The cjk lane's one-time append of a source flagged since the
+        # lane's build (Indexer CjkAppend note): that source's rows only,
+        # once — in scope afterwards, the rebuild cadence owns it.
+        "cjk_append" => ARRIVAL,
         # The merge governor's relief (Indexer::FtsGovernor): fires only
         # when a level (or the total) crosses the governor's line, once
         # per crossing, sized by that level's pages — recorded with them

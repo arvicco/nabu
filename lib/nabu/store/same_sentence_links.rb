@@ -1,24 +1,27 @@
 # frozen_string_literal: true
 
 require "digest"
+require "json"
 require "yaml"
 
 require_relative "indexer"
+require_relative "sentence_identity"
 
 module Nabu
   module Store
     # The same-sentence link (migration 057): groups of GOLD sentences held
     # in DIFFERENT sources of the SAME language whose normalized text is
-    # identical. A collector corpus takes over hand-annotated sentences from
-    # older treebanks the library also holds (GLAUx absorbed PROIEL, AGDT,
-    # Gorman, Pedalion and Harrington trees; ud's PROIEL treebanks are
-    # conversions of proiel), so the same sentence is held two or three
-    # times. Nothing is deduplicated across sources: every source keeps and
-    # shows its own copy, and search and per-source counts read every copy.
-    # What this table serves is LIBRARY-WIDE gold totals and the published
-    # gold-lemma frequency tables, which count a linked sentence ONCE — under
-    # its primary copy (lemma_rollup's *_once columns, the site census, the
-    # nabu-data frequency builders).
+    # identical AND which are the same text. A collector corpus takes over
+    # hand-annotated sentences from older treebanks the library also holds
+    # (GLAUx absorbed PROIEL, AGDT, Gorman, Pedalion and Harrington trees;
+    # ud's Greek and Gothic PROIEL treebanks are conversions of proiel), so
+    # the same sentence is held two or three times. Nothing is deduplicated
+    # across sources: every source keeps and shows its own copy, and search
+    # and per-source counts read every copy. What this table serves is
+    # LIBRARY-WIDE gold totals and the published gold-lemma frequency
+    # tables, which count a linked sentence ONCE — under its primary copy
+    # (lemma_rollup's *_once columns, the site census, the nabu-data
+    # frequency builders).
     #
     # == What a gold sentence is
     #
@@ -41,30 +44,48 @@ module Nabu
     # falling back to its document's — two codes for one language (lat vs
     # la) stay apart, exactly as their folds do.
     #
+    # == The same text: identity, not the string
+    #
+    # An identical key is necessary, never sufficient. Within one key
+    # group, copies link only when they are the same TEXT — one work in one
+    # witness — as Store::SentenceIdentity establishes from the held data
+    # (treebank sentence ids, CTS works, letter numbers, hymn and spell
+    # citations, composite titles) and config/same_sentence.yml declares
+    # where the data cannot (its class note has the rule and the
+    # evidence). Copies sharing an identity token form one component; a
+    # key group can split into several, and a copy whose identity nothing
+    # establishes stands alone. Two manuscripts of one work (Marianus and
+    # Zographensis, a Qumran scroll and the Leningrad codex) and one formula
+    # in two works (an Iliad line in the Odyssey, a notarial formula in two
+    # charters) are therefore never linked: each is its own attestation.
+    # Such a cross-source match is still RECORDED (linked = false, every
+    # copy counted), and the report gives it apart from the short ones.
+    #
     # == The length floor
     #
-    # A group links only when its key holds at least MIN_WORDS words. Short
-    # formulas recur independently across unrelated texts ("λέγει αὐτῷ ὁ
-    # Ἰησοῦς", "et dixit eis", "ταῦτα εἰπών"), so an identical one- to
-    # four-word sentence in two sources is weak evidence of a copied
-    # sentence; at five words and up an identical sentence in two treebanks
-    # is the same sentence. Short cross-source matches are still RECORDED
-    # (linked = false, every copy counted), so the report shows what the
-    # floor leaves double-counted. Words are whitespace tokens: a script
+    # A component links only when its key holds at least MIN_WORDS words.
+    # Short formulas recur independently inside one text too ("λέγει αὐτῷ
+    # ὁ Ἰησοῦς", "et dixit eis", "ταῦτα εἰπών"), so an identical one- to
+    # four-word sentence is weak evidence even within one work. Short
+    # cross-source matches are still RECORDED (linked = false, every copy
+    # counted), so the report shows what the floor leaves double-counted.
+    # Words are whitespace tokens after the punctuation drop: a script
     # written without spaces measures as one word and never links —
     # deliberate coarseness (no gold corpus in such a script is held twice
-    # today).
+    # today); a hyphenated transliteration (Sumerian, Egyptian) measures
+    # each hyphen-joined part as a word.
     #
     # == The primary copy: a declared precedence
     #
     # config/same_sentence.yml lists sources from origin treebank to
     # collector (proiel over ud's copy of PROIEL over glaux); unlisted
-    # sources rank below the listed ones in slug order. Within a group the
-    # copies of the top-ranked source all count. A lower-ranked source's
-    # copies are discounted up to the largest copy count already counted,
-    # its extra copies stay counted (lowest passage ids are matched first):
-    # the group counts max(copies per source) sentences, so a source that
-    # holds a sentence twice its rival holds once keeps one counted copy.
+    # sources rank below the listed ones in slug order. Within a component
+    # the copies of the top-ranked source all count. A lower-ranked
+    # source's copies are discounted up to the largest copy count already
+    # counted, its extra copies stay counted (lowest passage ids are matched
+    # first): the component counts max(copies per source) sentences, so a
+    # source that holds a sentence twice its rival holds once keeps one
+    # counted copy.
     #
     # == Cost
     #
@@ -72,7 +93,10 @@ module Nabu
     # index), one primary-key hop per gold passage for its text, one Ruby
     # fold + sha256 per passage into a connection-scoped temp table, then a
     # grouped query on that table: linear in the gold sentences, no pairwise
-    # compare. Rows are written only for the cross-source groups.
+    # compare. Only the members of cross-source groups are read for their
+    # identity (one batched join per page; the document metadata and the
+    # annotation fields only for the sources whose rules read them), and
+    # rows are written only for them.
     #
     # Derived by construction: f(catalog + fulltext + config) — rebuilt
     # wholesale at the head of every lemma-rollup rebuild (full and
@@ -89,9 +113,11 @@ module Nabu
       KEY_STRIP = /[\p{P}\p{S}ʼ]/
       COLUMNS = %i[passage_id source_id language group_key words gold_lemmas linked counted].freeze
 
-      Summary = Data.define(:groups, :linked_sentences, :discounted_sentences, :short_groups, :seconds)
+      Summary = Data.define(:groups, :linked_sentences, :discounted_sentences, :short_groups, :distinct_groups,
+                            :seconds)
       ReportRow = Data.define(:language, :groups, :linked_sentences, :discounted_sentences,
-                              :discounted_words, :discounted_gold_lemmas, :short_groups, :short_sentences)
+                              :discounted_words, :discounted_gold_lemmas, :short_groups, :short_sentences,
+                              :distinct_groups, :distinct_sentences)
 
       module_function
 
@@ -109,18 +135,20 @@ module Nabu
         folded.to_s.gsub(KEY_STRIP, " ").split.join(" ")
       end
 
-      # Wholesale drop-and-reproject. +precedence+ nil reads the config.
-      def rebuild!(catalog:, fulltext_path:, precedence: nil)
+      # Wholesale drop-and-reproject. +precedence+ and +identity+ (a
+      # SentenceIdentity::Table) nil read the config.
+      def rebuild!(catalog:, fulltext_path:, precedence: nil, identity: nil)
         started = clock
         return empty_summary(started) unless available?(catalog)
 
         ranks = rank_table(catalog, precedence || load_precedence)
+        identity ||= SentenceIdentity.load_table
         catalog.synchronize do
           catalog[TABLE].delete
           next empty_summary(started) unless attachable?(fulltext_path)
 
           with_keys(catalog, fulltext_path) do
-            write_links!(catalog, ranks)
+            write_links!(catalog, ranks, identity)
             summarize(catalog, started)
           end
         end
@@ -136,21 +164,22 @@ module Nabu
 
       # The measure, per language: linked groups and sentences, discounted
       # copies with their words and gold lemma rows (no longer
-      # double-counted), and the short cross-source matches the length
-      # floor leaves unlinked.
+      # double-counted), the short cross-source matches the length floor
+      # leaves unlinked, and the matches of floor length that are not one
+      # text (other works or other witnesses — every copy counted).
       def report(catalog)
         return [] unless available?(catalog)
 
         stats = Hash.new { |hash, key| hash[key] = Hash.new(0) }
-        catalog[TABLE].group(:language, :linked, :counted)
-                      .select(:language, :linked, :counted, Sequel.function(:count).*.as(:n),
+        catalog[TABLE].group(:language, bucket, :counted)
+                      .select(:language, Sequel.as(bucket, :bucket), :counted, Sequel.function(:count).*.as(:n),
                               Sequel.function(:sum, :words).as(:words),
                               Sequel.function(:sum, :gold_lemmas).as(:lemmas))
                       .each { |row| tally_report(stats[row[:language]], row) }
-        catalog[TABLE].group(:language, :linked)
-                      .select(:language, :linked,
+        catalog[TABLE].group(:language, bucket)
+                      .select(:language, Sequel.as(bucket, :bucket),
                               Sequel.function(:count, :group_key).distinct.as(:groups))
-                      .each { |row| stats[row[:language]][row[:linked] ? :groups : :short_groups] = row[:groups] }
+                      .each { |row| stats[row[:language]][:"#{row[:bucket]}_groups"] = row[:groups] }
         stats.keys.sort.map { |language| report_row(language, stats[language]) }
       end
 
@@ -160,7 +189,8 @@ module Nabu
             "#{row.discounted_sentences} copies counted once — #{row.discounted_words} words / " \
             "#{row.discounted_gold_lemmas} gold lemma rows no longer double-counted; " \
             "below the #{MIN_WORDS}-word floor (not linked): #{row.short_groups} short group(s), " \
-            "#{row.short_sentences} sentences"
+            "#{row.short_sentences} sentences; not one text (not linked): #{row.distinct_groups} group(s), " \
+            "#{row.distinct_sentences} sentences"
         end
       end
 
@@ -234,7 +264,7 @@ module Nabu
 
       # Every member of a cross-source group, group by group, decided and
       # written in one transaction.
-      def write_links!(catalog, ranks)
+      def write_links!(catalog, ranks, identity)
         groups = catalog[KEYS_TABLE].group(:language, :group_key)
                                     .having(Sequel.function(:count, :source_id).distinct > 1)
                                     .select(:language, :group_key)
@@ -243,16 +273,70 @@ module Nabu
                                      .order(Sequel[KEYS_TABLE][:language], Sequel[KEYS_TABLE][:group_key],
                                             Sequel[KEYS_TABLE][:passage_id])
                                      .all
+        tokens = identity_tokens(catalog, members.map { |row| row[:passage_id] }, identity)
         rows = members.chunk_while { |a, b| a.values_at(:language, :group_key) == b.values_at(:language, :group_key) }
-                      .flat_map { |group| decide(group, ranks) }
+                      .flat_map { |group| decide(group, ranks, tokens) }
         catalog.transaction { catalog[TABLE].import(COLUMNS, rows) }
       end
 
-      # One group's rows: linked when long enough; then copies counted per
-      # the precedence rule (class note).
-      def decide(group, ranks)
-        linked = group.first[:words] >= MIN_WORDS
-        by_source = group.group_by { |row| row[:source_id] }.sort_by { |source_id, _| ranks.fetch(source_id) }
+      # passage id => its identity tokens (SentenceIdentity), read a page at
+      # a time; one document's metadata is parsed once.
+      def identity_tokens(catalog, ids, identity)
+        metadata = {}
+        ids.each_slice(PAGE).with_object({}) do |slice, out|
+          identity_facts(catalog, slice).each do |row|
+            parsed = metadata[row[:document_id]] ||= parse_metadata(row[:metadata_json])
+            copy = SentenceIdentity::Copy.new(source: row[:source], document: row[:document], title: row[:title],
+                                              metadata: parsed, passage: row[:passage],
+                                              div_title: row[:div_title], newdoc_id: row[:newdoc_id])
+            out[row[:id]] = SentenceIdentity.tokens(copy, identity)
+          end
+        end
+      end
+
+      # What the identity rules read: the passage and document urns, the
+      # document title and source, and — only for the sources whose rules
+      # read them — the document metadata and two annotation fields.
+      def identity_facts(catalog, ids)
+        slug = Sequel[:sources][:slug]
+        annotation = lambda do |field|
+          Sequel.case([[{ slug => SentenceIdentity::ANNOTATION_SOURCES },
+                        Sequel.function(:json_extract, Sequel[:passages][:annotations_json], "$.#{field}")]], nil)
+        end
+        metadata = Sequel.case([[{ slug => SentenceIdentity::METADATA_SOURCES }, Sequel[:documents][:metadata_json]]],
+                               nil)
+        catalog[:passages].join(:documents, id: Sequel[:passages][:document_id])
+                          .join(:sources, id: Sequel[:documents][:source_id])
+                          .where(Sequel[:passages][:id] => ids)
+                          .select(Sequel[:passages][:id], Sequel[:passages][:urn].as(:passage),
+                                  Sequel[:documents][:id].as(:document_id), Sequel[:documents][:urn].as(:document),
+                                  Sequel[:documents][:title], slug.as(:source), metadata.as(:metadata_json),
+                                  annotation.call("div_title").as(:div_title),
+                                  annotation.call("newdoc_id").as(:newdoc_id))
+                          .all
+      end
+
+      def parse_metadata(json)
+        parsed = json.nil? ? {} : JSON.parse(json)
+        parsed.is_a?(Hash) ? parsed : {}
+      rescue JSON::ParserError
+        {}
+      end
+
+      # One key group's rows, component by component: the copies that are
+      # one text (SentenceIdentity) decide together, a lone copy stands
+      # apart.
+      def decide(group, ranks, tokens)
+        roots = SentenceIdentity.components(group.map { |row| tokens.fetch(row[:passage_id], []) })
+        group.each_index.group_by { |index| roots[index] }.values
+             .flat_map { |indexes| decide_component(indexes.map { |index| group[index] }, ranks) }
+      end
+
+      # One component's rows: linked when it spans sources and is long
+      # enough; then copies counted per the precedence rule (class note).
+      def decide_component(component, ranks)
+        by_source = component.group_by { |row| row[:source_id] }.sort_by { |source_id, _| ranks.fetch(source_id) }
+        linked = component.first[:words] >= MIN_WORDS && by_source.size > 1
         counted_so_far = 0
         by_source.flat_map do |_source_id, copies|
           discount = linked ? [copies.size, counted_so_far].min : 0
@@ -266,36 +350,43 @@ module Nabu
 
       def summarize(catalog, started)
         linked = catalog[TABLE].where(linked: true)
+        unlinked = catalog[TABLE].where(linked: false)
         Summary.new(groups: linked.distinct.select(:language, :group_key).count,
                     linked_sentences: linked.count,
                     discounted_sentences: linked.where(counted: false).count,
-                    short_groups: catalog[TABLE].where(linked: false).distinct.select(:language, :group_key).count,
+                    short_groups: unlinked.where(Sequel[:words] < MIN_WORDS).distinct
+                                          .select(:language, :group_key).count,
+                    distinct_groups: unlinked.where(Sequel[:words] >= MIN_WORDS).distinct
+                                             .select(:language, :group_key).count,
                     seconds: clock - started)
       end
 
-      def tally_report(stats, row)
-        if row[:linked]
-          stats[:linked_sentences] += row[:n]
-          return if row[:counted]
+      # A row's report bucket: linked, short (below the floor) or distinct
+      # (floor length, not one text).
+      def bucket
+        Sequel.case([[{ linked: true }, "linked"], [Sequel[:words] < MIN_WORDS, "short"]], "distinct")
+      end
 
-          stats[:discounted_sentences] += row[:n]
-          stats[:discounted_words] += row[:words].to_i
-          stats[:discounted_gold_lemmas] += row[:lemmas].to_i
-        else
-          stats[:short_sentences] += row[:n]
-        end
+      def tally_report(stats, row)
+        stats[:"#{row[:bucket]}_sentences"] += row[:n]
+        return unless row[:bucket] == "linked" && !row[:counted]
+
+        stats[:discounted_sentences] += row[:n]
+        stats[:discounted_words] += row[:words].to_i
+        stats[:discounted_gold_lemmas] += row[:lemmas].to_i
       end
 
       def report_row(language, stats)
-        ReportRow.new(language: language, groups: stats[:groups], linked_sentences: stats[:linked_sentences],
+        ReportRow.new(language: language, groups: stats[:linked_groups], linked_sentences: stats[:linked_sentences],
                       discounted_sentences: stats[:discounted_sentences],
                       discounted_words: stats[:discounted_words],
                       discounted_gold_lemmas: stats[:discounted_gold_lemmas],
-                      short_groups: stats[:short_groups], short_sentences: stats[:short_sentences])
+                      short_groups: stats[:short_groups], short_sentences: stats[:short_sentences],
+                      distinct_groups: stats[:distinct_groups], distinct_sentences: stats[:distinct_sentences])
       end
 
       def empty_summary(started)
-        Summary.new(groups: 0, linked_sentences: 0, discounted_sentences: 0, short_groups: 0,
+        Summary.new(groups: 0, linked_sentences: 0, discounted_sentences: 0, short_groups: 0, distinct_groups: 0,
                     seconds: clock - started)
       end
 
@@ -307,9 +398,10 @@ module Nabu
 
       def clock = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
-      private_class_method :rank_table, :with_keys, :fill_keys!, :gold_page, :key_rows, :write_links!, :decide,
-                           :summarize, :tally_report, :report_row, :empty_summary, :attachable?, :lemma_table?,
-                           :clock
+      private_class_method :rank_table, :with_keys, :fill_keys!, :gold_page, :key_rows, :write_links!,
+                           :identity_tokens, :identity_facts, :parse_metadata, :decide, :decide_component,
+                           :summarize, :bucket, :tally_report, :report_row, :empty_summary, :attachable?,
+                           :lemma_table?, :clock
     end
   end
 end

@@ -5,6 +5,16 @@ iswoc:
   axes: [germanic]
   wired: true    # OWNER SIGN-OFF 2026-07-11 ("merged, flip"): synced, 5 OE texts /
                    # 2,536 sentences, OE Mark live as hub witness #9 (9-of-9 eyeballed).
-  sync_policy: frozen
+  # The iswoc/ subtree of syntacticus/syntacticus-treebank-data, pinned to
+  # release tag 20230428 (the held clone came from the archived
+  # iswoc/iswoc-treebank; the first sync after the re-point is a declared
+  # relocation). A new release is a re-pin.
+  # EXPECT (dry parse of the tag, 2026-12-13): 15 files, 5 Old English
+  # documents / 2,536 passages — the held urns and texts exactly; 85
+  # passages carry corrected token annotation and are revised.
+  # Licence: release README "freely available under a Creative Commons
+  # Attribution-NonCommercial-ShareAlike 4.0 License"; every per-source
+  # header CC BY-NC-SA 4.0 → nc.
+  sync_policy: manual
   # license_watch candidate (P16-5, owner decision — README-licensed repo):
-  # license_watch: https://raw.githubusercontent.com/iswoc/iswoc-treebank/master/README.md
+  # license_watch: https://raw.githubusercontent.com/syntacticus/syntacticus-treebank-data/main/iswoc/README.md

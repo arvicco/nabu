@@ -11,7 +11,7 @@ module Nabu
         "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2:1.1 · document: " \
         "urn:cts:greekLit:tlg0012.tlg001.perseus-grc2 · range: <document-urn>:1.1-1.10 " \
         "(inclusive slice) · papyrus: urn:nabu:ddbdp:aegyptus:89:240:b2:5 · treebank " \
-        "sentence: urn:nabu:proiel:afnik:194690. A shortened CITATION PREFIX between document " \
+        "sentence: urn:nabu:proiel:afnik:280440. A shortened CITATION PREFIX between document " \
         "and passage grain (…:avest020:Y.19.1 over passages Y.19.1.a/b) lists everything below " \
         "it, boundary-exact — term-less browsing needs no search hit first. `parallel: true` " \
         "aligns the same work's " \

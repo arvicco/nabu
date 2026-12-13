@@ -1,0 +1,264 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?xml-model href="../schema/mhdbdb.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="NLC">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="de">Nibelungenlied</title>
+        <author ref="#person_anonym">Anonym</author>
+        <respStmt>
+          <resp>digitale Zusammenführung, Annotation und semantische Klassifikation</resp>
+          <orgName ref="contributors.xml#mhdbdb-team">MHDBDB-Team (vollständige Liste in contributors.xml)</orgName>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>
+          <orgName>Mittelhochdeutsche Begriffsdatenbank (MHDBDB)</orgName>
+          <orgName>Paris Lodron Universität Salzburg</orgName>
+          <address>
+            <street>Erzabt-Klotz-Straße 1</street>
+            <postCode>5020</postCode>
+            <settlement>Salzburg</settlement>
+            <country>Österreich</country>
+          </address>
+          <email>mhdbdb@plus.ac.at</email>
+          <ptr target="https://mhdbdb.plus.ac.at"/>
+        </publisher>
+        <authority>
+          <persName role="coordinator" ref="contributors.xml#contrib_003">
+            <forename>Katharina</forename>
+            <surname>Zeppezauer-Wachauer</surname>
+          </persName>
+          <persName role="founder" ref="contributors.xml#contrib_001">
+            <forename>Klaus M.</forename>
+            <surname>Schmidt</surname>
+          </persName>
+          <persName role="founder" ref="contributors.xml#contrib_002">
+            <forename>Horst</forename>
+            <surname>Pütz</surname>
+          </persName>
+        </authority>
+        <availability>
+          <licence target="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</licence>
+          <p>Die semantischen Annotationen stehen unter der Lizenz CC BY-NC-SA 4.0. Die zugrunde liegenden E-Texte stammen aus unterschiedlichen Editionen und unterliegen je nach Quelle eigenen rechtlichen Bedingungen. Bitte beachten Sie die jeweiligen Angaben im Quellenverzeichnis.</p>
+        </availability>
+        <date when="2025">2025</date>
+        <ref type="history" target="https://doi.org/10.25619/BmE20223203">Zeppezauer-Wachauer, Katharina (2022): 50 Jahre Mittelhochdeutsche Begriffsdatenbank (MHDBDB)</ref>
+        <ref type="documentation" target="https://doi.org/10.14220/mdge.2022.69.2.135">Zeppezauer-Wachauer, Katharina (2022). Die Mittelhochdeutsche Begriffsdatenbank (MHDBDB): Rückschau auf 50 Jahre digitale Mediävistik</ref>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier corresp="works.xml#work_18">
+            <idno type="sigle">NLC</idno>
+            <idno type="handschriftencensus">271</idno>
+            <idno type="GND">4042046-2</idno>
+            <idno type="wikidata">Q131554</idno>
+            <idno type="mwb-sigle">NibC</idno>
+            <msName xml:lang="de">Nibelungenlied</msName>
+          </msIdentifier>
+          <additional>
+            <listBibl>
+              <biblStruct type="book" xml:id="NLC_NLC" corresp="http://zotero.org/groups/5043625/items/M3XNVR57" key="NLC">
+                <monogr>
+                  <author>
+                    <name>Nibelungenlied</name>
+                  </author>
+                  <title>Das Nibelungenlied: Nach der Handschrift C</title>
+                  <editor>
+                    <forename>Ursula</forename>
+                    <surname>Hennig</surname>
+                  </editor>
+                  <idno type="ISBN">978-3-484-20095-1</idno>
+                  <idno type="callNumber">NLC</idno>
+                  <imprint>
+                    <pubPlace>Tübingen</pubPlace>
+                    <biblScope unit="volume">83</biblScope>
+                    <publisher>Niemeyer</publisher>
+                    <date>1977</date>
+                  </imprint>
+                </monogr>
+                <series>
+                  <title level="s">Altdeutsche Textbibliothek</title>
+                </series>
+                <note>Das Nibelungenlied nach der Handschrift C, hrsg.v. Ursula Hennig. Tübingen 1977</note>
+              </biblStruct>
+            </listBibl>
+          </additional>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p xml:lang="de">Die Annotationen der MHDBDB basieren auf kontrollierten Vokabularen und domänenspezifischen Ontologien. Hierzu zählen das auf SKOS strukturierte Begriffssystem mit semantischen Polyhierarchien, ein eigenständiges Onomastikon zur systematischen Erfassung von Eigennamen sowie eine umfassende Textreihentypologie mit über 600 Gattungsbezeichnungen. Diese Komponenten gewährleisten eine konsistente semantische Auszeichnung und fördern die Interoperabilität im Sinne der FAIR-Prinzipien.</p>
+        <p xml:lang="en">The annotations of the MHDBDB are based on controlled vocabularies and domain-specific ontologies. These include a SKOS-structured conceptual system with semantic polyhierarchies, a dedicated onomasticon for the systematic encoding of proper names, and a comprehensive typology of text series encompassing more than 600 genre designations. These components ensure consistent semantic markup and promote interoperability in line with FAIR principles.</p>
+      </projectDesc>
+      <editorialDecl>
+        <p xml:lang="de">Lokale Dateireferenzen (z.B. persons.xml#person_445, lexicon.xml#lemma_879, genres.xml#genre_XXX) verweisen auf kontrollierte Vokabulare im authority-files Verzeichnis dieses Repositorys. Diese internen Querverweise ermöglichen die Verknüpfung mit Personen-, Werk-, Lemma-, Konzept-, Genre- und Namensautoritätsdateien.</p>
+        <p xml:lang="en">Local file references (e.g. persons.xml#person_445, lexicon.xml#lemma_879, genres.xml#genre_XXX) point to controlled vocabularies in the authority-files directory of this repository. These internal cross-references enable linking to person, work, lemma, concept, genre, and name authority files.</p>
+      <normalization><p>Lemmatisiert und teilweise disambiguiert.</p><p>Der Text weist Überschriften auf.</p><p>Links zur Karlsruher Hs.</p><p>Die Groß-/Kleinschreibung entspricht aus technischen Gründen nur teilweise der Edition.</p></normalization></editorialDecl>
+      <classDecl>
+        <taxonomy xml:id="genres">
+          <bibl>Genreklassifikation gemäß der Textreihentypologie <ptr target="https://www.mhdbdb.sbg.ac.at/textreihen"/></bibl>
+          <category xml:id="genre_d2963bbe" ana="parent" corresp="genres.xml#genre_d2963bbe">
+            <gloss xml:lang="de">Großepik</gloss>
+            <gloss xml:lang="de">Große epische Formen</gloss>
+            <gloss xml:lang="de">Großdichtung</gloss>
+            <gloss xml:lang="en">Large Epic</gloss>
+            <gloss xml:lang="en">Large Epic Forms</gloss>
+            <gloss xml:lang="en">Large Poetry</gloss>
+          </category>
+          <category xml:id="genre_f6672d9f" corresp="genres.xml#genre_f6672d9f">
+            <gloss xml:lang="de">Heldenepik</gloss>
+            <gloss xml:lang="de">Heldenepische Dichtung</gloss>
+            <gloss xml:lang="en">Heroic Epic</gloss>
+            <gloss xml:lang="en">Heroic Poetry</gloss>
+          </category>
+        </taxonomy>
+      </classDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage><language ident="gmh">Mittelhochdeutsch</language></langUsage><particDesc>
+        <listPerson>
+          <person xml:id="person_anonym" corresp="persons.xml#person_anonym">
+            <persName type="preferred">Anonym</persName>
+            <persName type="alternative" xml:lang="de">Anonymus</persName>
+            <persName type="alternative" xml:lang="en">anonymous</persName>
+            <idno type="wikidata">Q4233718</idno>
+            <note type="works">work_100,work_104,work_109,work_113,work_120,work_121,work_128,work_130,work_134,work_137,work_138,work_139,work_141,work_143,work_144,work_148,work_151,work_153,work_156,work_159,work_170,work_178,work_179,work_18,work_187,work_189,work_19,work_192,work_195,work_196,work_197,work_198,work_199,work_20,work_205,work_207,work_209,work_214,work_215,work_23,work_24,work_26,work_29,work_300,work_303,work_306,work_307,work_31,work_325,work_327,work_328,work_352,work_364,work_37,work_370,work_371,work_372,work_374,work_377,work_378,work_381,work_383,work_396,work_397,work_398,work_404,work_406,work_408,work_409,work_410,work_46,work_462,work_466,work_476,work_478,work_483,work_484,work_485,work_487,work_498,work_499,work_5,work_500,work_501,work_502,work_503,work_504,work_505,work_506,work_509,work_510,work_511,work_512,work_513,work_514,work_515,work_516,work_517,work_518,work_519,work_520,work_521,work_522,work_523,work_524,work_525,work_527,work_529,work_530,work_531,work_532,work_533,work_54,work_542,work_543,work_544,work_545,work_546,work_547,work_548,work_549,work_55,work_551,work_553,work_554,work_556,work_559,work_56,work_561,work_567,work_569,work_572,work_574,work_575,work_577,work_578,work_579,work_584,work_585,work_588,work_589,work_59,work_590,work_591,work_593,work_594,work_597,work_598,work_599,work_60,work_603,work_604,work_606,work_608,work_62,work_626,work_629,work_632,work_634,work_638,work_640,work_642,work_644,work_645,work_651,work_666,work_667,work_71,work_75,work_81,work_82,work_86,work_90,work_91,work_98,work_b4cc20a0-321f-480b-95c8-75298f3c68ef,work_c7da236c-f557-49d7-b2c7-090637e59c03</note>
+          </person>
+        </listPerson>
+      </particDesc>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2025-07-11" who="#editor">Version 1.0 (11.07.2025): Ergänzt um Editionsangaben, Ontologieverweise, Rollenkennzeichnung der Editor:innen, Klassifikationen, URI sowie GND- und Wikidata-Verlinkung des Autors.</change>
+      <change when="2026-08-24" who="#editor">#216 Serie 1 (minne): 37 homographie-ambige Tokens der Form minne kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu minne NOM bzw. minnen VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/216-minne/).</change>
+      <change when="2026-08-24" who="#editor">#369 Serie 2 (stat): 15 homographie-ambige Tokens der Form stat kontext-disambiguiert und neu annotiert (lemmaRef/pos/corresp zu stat NOM bzw. stan/sten VRB; LLM-Batch nach POS-TAGSET §6.3; Provenienz-Log: ingest/pos-disambig/369-stat/).</change>
+      <change when="2026-09-21" who="#editor">#375 waeren als Adjektiv: 1 Tokens der Form wâren von lemma_7505 wesen VRB auf lemma_7338 wâr ADJ umannotiert (lemmaRef/pos/corresp auf den bestehenden type_287014; Lektuere KZW vom 14.09.2026; Provenienz-Log: ingest/pos-disambig/375-waeren-ausweitung/).</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div>
+        <head>
+          <l n="h_1">
+            <hi rend="initial">
+              <w xml:id="NLC_1_0">i</w>
+            </hi>
+            <w xml:id="NLC_1_2" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+            <w xml:id="NLC_1_3" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
+            <w xml:id="NLC_1_4" lemmaRef="lexicon.xml#lemma_4354" pos="NAM" ana="lexicon.xml#lemma_4354_sense_6806" corresp="variants.xml#type_15202">nibelungen</w>
+            <pc xml:id="NLC_1_5" join="left">.</pc>
+          </l>
+        </head>
+        <p>
+          <lg type="stanza" n="1">
+            <l n="1">
+              <hi rend="initial">
+                <w xml:id="NLC_110_0" lemmaRef="lexicon.xml#lemma_7643" pos="PRO" ana="lexicon.xml#lemma_7643_sense_12530" corresp="variants.xml#type_27633">uns</w>
+              </hi>
+              <w xml:id="NLC_110_1" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18956">ist</w>
+              <w xml:id="NLC_110_2" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
+              <w xml:id="NLC_110_3" lemmaRef="lexicon.xml#lemma_155" pos="NOM ADJ" ana="lexicon.xml#lemma_155_sense_190" corresp="variants.xml#type_402">alten</w>
+              <w xml:id="NLC_110_4" lemmaRef="lexicon.xml#lemma_3922" pos="NOM ADJ" ana="lexicon.xml#lemma_3922_sense_6188" corresp="variants.xml#type_13706">maeren</w>
+              <caesura/>
+              <w xml:id="NLC_110_5" lemmaRef="lexicon.xml#lemma_7722" pos="NOM" ana="lexicon.xml#lemma_7722_sense_12653" corresp="variants.xml#type_27977">wunders</w>
+              <w xml:id="NLC_110_6" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
+              <w xml:id="NLC_110_7" lemmaRef="lexicon.xml#lemma_5061" pos="VRB" ana="lexicon.xml#lemma_5061_sense_7886" corresp="variants.xml#type_17538">geseit</w>
+            </l>
+            <l n="2">
+              <w xml:id="NLC_120_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+              <w xml:id="NLC_120_1" lemmaRef="lexicon.xml#lemma_2755" pos="NOM" ana="lexicon.xml#lemma_2755_sense_4446" corresp="variants.xml#type_46572">heleden</w>
+              <w xml:id="NLC_120_2" lemmaRef="lexicon.xml#lemma_3826" pos="ADJ" ana="lexicon.xml#lemma_3826_sense_6050" corresp="variants.xml#type_13339">lobebaeren</w>
+              <pc xml:id="NLC_120_3" join="left">,</pc>
+              <caesura/>
+              <w xml:id="NLC_120_4" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+              <w xml:id="NLC_120_5" lemmaRef="lexicon.xml#lemma_2534" pos="ADJ" ana="lexicon.xml#lemma_2534_sense_4057" corresp="variants.xml#type_8472">grôzer</w>
+              <w xml:id="NLC_120_6" lemmaRef="lexicon.xml#lemma_269" pos="NOM" ana="lexicon.xml#lemma_269_sense_343" corresp="variants.xml#type_744">arebeit</w>
+              <pc xml:id="NLC_120_7" join="left">:</pc>
+            </l>
+            <l n="3">
+              <w xml:id="NLC_130_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+              <w xml:id="NLC_130_1" lemmaRef="lexicon.xml#lemma_7252" pos="NOM" ana="lexicon.xml#lemma_7252_sense_11755" corresp="variants.xml#type_25882">freude</w>
+              <w xml:id="NLC_130_2" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22825">und</w>
+              <w xml:id="NLC_130_3" lemmaRef="lexicon.xml#lemma_2875" pos="NOM" ana="lexicon.xml#lemma_2875_sense_4609" corresp="variants.xml#type_9748">hôchgezîten</w>
+              <pc xml:id="NLC_130_4" join="left">,</pc>
+              <caesura/>
+              <w xml:id="NLC_130_5" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+              <w xml:id="NLC_130_6" lemmaRef="lexicon.xml#lemma_7459" pos="VRB" ana="lexicon.xml#lemma_7459_sense_12140" corresp="variants.xml#type_26863">weinen</w>
+              <w xml:id="NLC_130_7" lemmaRef="lexicon.xml#lemma_6467" pos="CNJ" ana="lexicon.xml#lemma_6467_sense_10233" corresp="variants.xml#type_22826">unde</w>
+              <w xml:id="NLC_130_8" lemmaRef="lexicon.xml#lemma_3341" pos="NOM VRB" ana="lexicon.xml#lemma_3341_sense_5244" corresp="variants.xml#type_11465">klagen</w>
+              <pc xml:id="NLC_130_9" join="left">,</pc>
+            </l>
+            <l n="4">
+              <w xml:id="NLC_140_0" lemmaRef="lexicon.xml#lemma_7193" pos="PRP" ana="lexicon.xml#lemma_7193_sense_11656" corresp="variants.xml#type_25544">von</w>
+              <w xml:id="NLC_140_1" lemmaRef="lexicon.xml#lemma_3499" pos="ADJ GRA" ana="lexicon.xml#lemma_3499_sense_5546" corresp="variants.xml#type_12095">küener</w>
+              <w xml:id="NLC_140_2" lemmaRef="lexicon.xml#lemma_4824" pos="NOM" ana="lexicon.xml#lemma_4824_sense_7464" corresp="variants.xml#type_16577">recken</w>
+              <w xml:id="NLC_140_3" lemmaRef="lexicon.xml#lemma_5815" pos="NOM" ana="lexicon.xml#lemma_5815_sense_9190" corresp="variants.xml#type_20483">strîten</w>
+              <caesura/>
+              <w xml:id="NLC_140_4" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" corresp="variants.xml#type_14788">muget</w>
+              <w xml:id="NLC_140_5">ir</w>
+              <w xml:id="NLC_140_6" lemmaRef="lexicon.xml#lemma_4432" pos="ADV CNJ" ana="lexicon.xml#lemma_4432_sense_6912" corresp="variants.xml#type_15441">nu</w>
+              <w xml:id="NLC_140_7" lemmaRef="lexicon.xml#lemma_7722" pos="NOM ADV" ana="lexicon.xml#lemma_7722_sense_12651" corresp="variants.xml#type_27973">wunder</w>
+              <w xml:id="NLC_140_8" lemmaRef="lexicon.xml#lemma_2885" pos="VRB" ana="lexicon.xml#lemma_2885_sense_4625" corresp="variants.xml#type_9841">hoeren</w>
+              <w xml:id="NLC_140_9" lemmaRef="lexicon.xml#lemma_5061" pos="VRB" ana="lexicon.xml#lemma_5061_sense_7886" corresp="variants.xml#type_17542">sagen</w>
+              <pc xml:id="NLC_140_10" join="left">.</pc>
+            </l>
+          </lg>
+          <lg type="stanza" n="2">
+            <l n="1">
+              <hi rend="initial">
+                <w xml:id="NLC_210_0" lemmaRef="lexicon.xml#lemma_1762" pos="PRO" ana="lexicon.xml#lemma_1762_sense_2752" corresp="variants.xml#type_6021">ez</w>
+              </hi>
+              <w xml:id="NLC_210_1" lemmaRef="lexicon.xml#lemma_7360" pos="VRB" ana="lexicon.xml#lemma_7360_sense_11947" corresp="variants.xml#type_26575">wuohs</w>
+              <w xml:id="NLC_210_2" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
+              <w xml:id="NLC_210_3" lemmaRef="lexicon.xml#lemma_954" pos="NAM" ana="lexicon.xml#lemma_954_sense_1585" corresp="variants.xml#type_46573">buregonden</w>
+              <caesura/>
+              <w xml:id="NLC_210_4" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
+              <w xml:id="NLC_210_5" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
+              <w xml:id="NLC_210_6" lemmaRef="lexicon.xml#lemma_1308" pos="ADJ" ana="lexicon.xml#lemma_1308_sense_2042" corresp="variants.xml#type_4246">edel</w>
+              <w xml:id="NLC_210_7" lemmaRef="lexicon.xml#lemma_3926" pos="NOM" ana="lexicon.xml#lemma_3926_sense_17369" corresp="variants.xml#type_13725">magedîn</w>
+              <pc xml:id="NLC_210_8" join="left">,</pc>
+            </l>
+            <l n="2">
+              <w xml:id="NLC_220_0" lemmaRef="lexicon.xml#lemma_1097" pos="ART CNJ" ana="lexicon.xml#lemma_1097_sense_1741" corresp="variants.xml#type_3398">daz</w>
+              <w xml:id="NLC_220_1" lemmaRef="lexicon.xml#lemma_3028" pos="PRP" ana="lexicon.xml#lemma_3028_sense_4834" corresp="variants.xml#type_10369">in</w>
+              <w xml:id="NLC_220_2" lemmaRef="lexicon.xml#lemma_106" pos="ADJ" ana="lexicon.xml#lemma_106_sense_139" corresp="variants.xml#type_260">allen</w>
+              <w xml:id="NLC_220_3" lemmaRef="lexicon.xml#lemma_3604" pos="NOM" ana="lexicon.xml#lemma_3604_sense_5708" corresp="variants.xml#type_12559">landen</w>
+              <caesura/>
+              <w xml:id="NLC_220_4" lemmaRef="lexicon.xml#lemma_4377" pos="ADJ ADV NEG" ana="lexicon.xml#lemma_4377_sense_6838" corresp="variants.xml#type_15286">niht</w>
+              <w xml:id="NLC_220_5" lemmaRef="lexicon.xml#lemma_5280" pos="ADJ GRA" ana="lexicon.xml#lemma_5280_sense_8229" corresp="variants.xml#type_18379">schoeners</w>
+              <w xml:id="NLC_220_6" lemmaRef="lexicon.xml#lemma_4240" pos="VRB VEM" ana="lexicon.xml#lemma_4240_sense_6635" corresp="variants.xml#type_14771">mohte</w>
+              <w xml:id="NLC_220_7" lemmaRef="lexicon.xml#lemma_5432" pos="VRB VEX" ana="lexicon.xml#lemma_5432_sense_8479" corresp="variants.xml#type_18962">sîn</w>
+              <pc xml:id="NLC_220_8" join="left">,</pc>
+            </l>
+            <l n="3">
+              <hi rend="initial">
+                <w xml:id="NLC_230_0" lemmaRef="lexicon.xml#lemma_3466" pos="NAM" ana="lexicon.xml#lemma_3466_sense_5492" corresp="variants.xml#type_11975">kriemhilt</w>
+              </hi>
+              <w xml:id="NLC_230_1" lemmaRef="lexicon.xml#lemma_2026" pos="VRB" ana="lexicon.xml#lemma_2026_sense_3128" corresp="variants.xml#type_6852">geheizen</w>
+              <pc xml:id="NLC_230_2" join="left">:</pc>
+              <caesura/>
+              <w xml:id="NLC_230_3" lemmaRef="lexicon.xml#lemma_1139" pos="ART" ana="lexicon.xml#lemma_1139_sense_1797" corresp="variants.xml#type_45021">diu</w>
+              <w xml:id="NLC_230_4" lemmaRef="lexicon.xml#lemma_7489" pos="VRB VEX" ana="lexicon.xml#lemma_7489_sense_12207" corresp="variants.xml#type_49215">wart</w>
+              <w xml:id="NLC_230_5" lemmaRef="lexicon.xml#lemma_1331" pos="ART NUM" ana="lexicon.xml#lemma_1331_sense_2068" corresp="variants.xml#type_4319">ein</w>
+              <w xml:id="NLC_230_6" lemmaRef="lexicon.xml#lemma_5280" pos="NOM ADJ ADV" ana="lexicon.xml#lemma_5280_sense_8229" corresp="variants.xml#type_18373">schoene</w>
+              <w xml:id="NLC_230_7" lemmaRef="lexicon.xml#lemma_7534" pos="NOM" ana="lexicon.xml#lemma_7534_sense_12299" corresp="variants.xml#type_27269">wip</w>
+              <pc xml:id="NLC_230_8" join="left">.</pc>
+            </l>
+            <l n="4">
+              <w xml:id="NLC_240_0" lemmaRef="lexicon.xml#lemma_30703" pos="ADV" ana="lexicon.xml#lemma_30703_sense_48076" corresp="variants.xml#type_157718">darumbe</w>
+              <w xml:id="NLC_240_1" lemmaRef="lexicon.xml#lemma_4238" pos="VRB VEM" ana="lexicon.xml#lemma_4238_sense_6632" corresp="variants.xml#type_14730">muosen</w>
+              <w xml:id="NLC_240_2" lemmaRef="lexicon.xml#lemma_1106" pos="NOM" ana="lexicon.xml#lemma_1106_sense_1754" corresp="variants.xml#type_3428">degene</w>
+              <caesura/>
+              <w xml:id="NLC_240_3" lemmaRef="lexicon.xml#lemma_7075" pos="ADJ ADV" ana="lexicon.xml#lemma_7075_sense_11459" corresp="variants.xml#type_25008">vil</w>
+              <w xml:id="NLC_240_4" lemmaRef="lexicon.xml#lemma_6888" pos="NOM VRB" ana="lexicon.xml#lemma_6888_sense_11019" corresp="variants.xml#type_24233">verliesen</w>
+              <w xml:id="NLC_240_5" lemmaRef="lexicon.xml#lemma_1119" pos="ART" ana="lexicon.xml#lemma_1119_sense_1770" corresp="variants.xml#type_3506">den</w>
+              <w xml:id="NLC_240_6" lemmaRef="lexicon.xml#lemma_3738" pos="NOM" ana="lexicon.xml#lemma_3738_sense_5924" corresp="variants.xml#type_13015">lîp</w>
+              <pc xml:id="NLC_240_7" join="left">.</pc>
+            </l>
+          </lg>
+        </p>
+      </div>
+    </body>
+  </text>
+</TEI>

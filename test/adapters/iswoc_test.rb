@@ -40,8 +40,8 @@ class IswocTest < Minitest::Test
     assert_equal "iswoc", manifest.id
     assert_equal "ISWOC Treebank — Old English texts", manifest.name
     assert_equal "nc", manifest.license_class
-    assert_equal "CC BY-NC-SA 3.0 (per-source headers; repo README, no LICENSE file)", manifest.license
-    assert_equal "https://github.com/iswoc/iswoc-treebank", manifest.upstream_url
+    assert_equal "CC BY-NC-SA 4.0 (release README and every per-source header)", manifest.license
+    assert_equal "https://github.com/syntacticus/syntacticus-treebank-data", manifest.upstream_url
     assert_equal "proiel", manifest.parser_family
   end
 
@@ -134,23 +134,27 @@ class IswocTest < Minitest::Test
 
   # --- fetch identity (identity via #manifest, not the constant) ------------
 
-  # The inherited Proiel#fetch resolves its repo through #repo_url, which must
-  # follow the subclass manifest — otherwise an ISWOC sync would clone
-  # proiel-treebank. (No network exercised; this asserts the URL only.)
-  def test_repo_url_targets_the_iswoc_repo_not_the_inherited_proiel_repo
-    assert_equal "https://github.com/iswoc/iswoc-treebank",
-                 Nabu::Adapters::Iswoc.new.send(:repo_url)
+  # The inherited Proiel#fetch resolves its repo and declarations through the
+  # subclass: the release repository, but ISWOC's own subtree and ISWOC's own
+  # old repository — otherwise an ISWOC sync would hold PROIEL's texts. (No
+  # network exercised; this asserts the declarations only.)
+  def test_fetch_declarations_name_the_iswoc_subtree_and_the_old_iswoc_repository
+    adapter = Nabu::Adapters::Iswoc.new
+    assert_equal "https://github.com/syntacticus/syntacticus-treebank-data", adapter.send(:repo_url)
+    assert_equal "20230428", adapter.send(:upstream_ref)
+    assert_equal "iswoc", adapter.send(:upstream_subtree)
+    assert_equal "https://github.com/iswoc/iswoc-treebank", adapter.send(:relocated_from)
   end
 
   # --- registry round-trip ------------------------------------------------
 
-  def test_registry_resolves_iswoc_frozen_and_disabled_until_first_sync
+  def test_registry_resolves_iswoc_with_a_manual_sync_policy
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["iswoc"]
     refute_nil entry, "iswoc must be registered in config/sources/"
     assert_equal Nabu::Adapters::Iswoc, entry.adapter_class
     assert_equal "iswoc", entry.manifest.id
-    assert_equal "frozen", entry.sync_policy
+    assert_equal "manual", entry.sync_policy
     assert entry.wired, "iswoc is live (owner sign-off 2026-07-11 after first sync + eyeball)"
     assert_equal Nabu::Adapters::Iswoc.manifest, entry.manifest
   end

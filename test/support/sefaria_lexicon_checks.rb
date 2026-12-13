@@ -5,7 +5,8 @@ require "fileutils"
 require "json"
 
 # The shared checks for a Sefaria lexicon shelf on the SefariaLexicon base
-# (bdb-full, bdb-aramaic, jastrow, klein, sefer-hashorashim). A dictionary
+# (bdb-full, bdb-aramaic, jastrow, klein, sefer-hashorashim,
+# ben-yehuda-dictionary, krupnik, levita-animadversions). A dictionary
 # shelf serves entries, not passages, so — the CdslDictionaryChecks stance —
 # it mirrors AdapterConformance for the dictionary shape: manifest validity
 # and licence class, one discover ref under one stable id over the
@@ -17,8 +18,8 @@ require "json"
 # contract (idempotent load, stable urns) and the registry row.
 #
 # The fixture is the MODULE's: test/fixtures/sefaria-lexicons/ holds the
-# trimmed-real lexicon_entry.bson of all five lexicons plus specimens of
-# others; a shelf's workdir is its sibling test/fixtures/<slug> (absent on
+# trimmed-real lexicon_entry.bson of every taken lexicon plus specimens of
+# the others; a shelf's workdir is its sibling test/fixtures/<slug> (absent on
 # disk — a shelf holds nothing of its own until its sync pins).
 #
 # Include into a Minitest::Test (with StoreTestDB) and define the hooks:
@@ -28,11 +29,14 @@ require "json"
 #   lexicon_entry_ids     -> the fixture's entry ids (Sefaria rids), file order
 #   lexicon_language      -> the shelf language
 #   lexicon_license_class -> the licence class
+#   lexicon_wired?        -> whether the registry row is wired (default
+#                            true; a shelf awaiting its first sync overrides)
 module SefariaLexiconChecks
   DUMP = Nabu::SefariaLexiconFetch::DUMP_URL
   def module_fixtures = Nabu::TestSupport.fixtures("sefaria-lexicons")
 
   def lexicon_shelf = lexicon_source
+  def lexicon_wired? = true
   def lexicon_workdir = Nabu::TestSupport.fixtures(lexicon_source)
 
   def lexicon_document
@@ -212,12 +216,12 @@ module SefariaLexiconChecks
     assert_equal [1], db[:dictionary_entries].select_map(:revision).uniq
   end
 
-  def test_registry_row_requires_the_module_and_is_wired
+  def test_registry_row_requires_the_module_and_carries_its_wired_pin
     entry = Nabu::SourceRegistry.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "sources"))[lexicon_source]
     refute_nil entry, "config/sources/ registers #{lexicon_source}"
     assert_equal lexicon_adapter_class, entry.adapter_class
     assert_equal ["sefaria-lexicons"], entry.requires
     assert_equal "manual", entry.sync_policy
-    assert entry.wired, "wired after the verified first sync of 2026-12-13"
+    assert_equal lexicon_wired?, entry.wired, "wired only after the verified first sync"
   end
 end

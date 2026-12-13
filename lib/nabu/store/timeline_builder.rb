@@ -62,7 +62,9 @@ module Nabu
       # prefix — the MS* documentary shapes, out of scope but guarded),
       # and litopys_annals (the Ipatiev chronicle's passage-grain annal
       # rows — never a document count; its leading undated columns ride
-      # +unkeyed+).
+      # +unkeyed+), and passage_dates (the declared registry of sources
+      # whose passages carry typed dates — passage rows per slug, never a
+      # document count).
       # The later-phase fields default so every prior construction stays
       # valid.
       Summary = Data.define(:hgv, :goo300k, :imp, :oracc, :torot, :coptic, :edh, :damaskini,
@@ -79,7 +81,7 @@ module Nabu
                             :iip_undated, :iip_invalid, :cdli_undated, :cdli_invalid,
                             :rundata_undated, :openiti_undated, :nikh_entries,
                             :tlg_concordance, :openmgh_charters, :ud_sentences, :itkc_authors,
-                            :litopys_annals) do
+                            :litopys_annals, :passage_dates) do
         def initialize(coptic: 0, coptic_invalid: 0, edh: 0, edh_undated: 0, edh_invalid: 0,
                        damaskini: 0, corph: 0, corph_undated: 0,
                        riig: 0, riig_undated: 0, riig_invalid: 0,
@@ -96,7 +98,8 @@ module Nabu
                        metadata_dates: {}, nikh_entries: {}, tlg_concordance: {},
                        openmgh_charters: {},
                        ud_sentences: { documents: 0, runs: 0, undated: 0 }, itkc_authors: {},
-                       litopys_annals: { annals: 0, carried: 0, unkeyed: 0, invalid: 0 }, **)
+                       litopys_annals: { annals: 0, carried: 0, unkeyed: 0, invalid: 0 },
+                       passage_dates: {}, **)
           super
         end
 
@@ -166,12 +169,13 @@ module Nabu
         charters = OpenmghCharterDates.build(catalog: catalog)
         ud = UdSentenceDates.build(catalog: catalog)
         litopys = LitopysAnnalDates.build(catalog: catalog)
+        passage_dates = PassageDates.build(catalog: catalog)
         # LAST: the author-era join fills only documents every lane above
         # left undated.
         itkc = ItkcAuthorDates.build(catalog: catalog, canonical_dir: canonical_dir)
         Summary.new(hgv: hgv[:rows], goo300k: goo, imp: imp, ud_sentences: ud, litopys_annals: litopys,
                     metadata_dates: metadata, nikh_entries: nikh, tlg_concordance: tlg,
-                    openmgh_charters: charters, itkc_authors: itkc,
+                    openmgh_charters: charters, itkc_authors: itkc, passage_dates: passage_dates,
                     oracc: oracc[:documents], torot: torot[:documents],
                     coptic: coptic[:documents], edh: edh[:documents],
                     damaskini: damaskini[:documents], corph: corph[:documents],
@@ -379,6 +383,7 @@ require_relative "timeline_builder/metadata_dates"
 require_relative "timeline_builder/tlg_concordance_dates"
 require_relative "timeline_builder/nikh_entry_dates"
 require_relative "timeline_builder/openmgh_charter_dates"
+require_relative "timeline_builder/passage_dates"
 require_relative "timeline_builder/damaskini_dates"
 require_relative "timeline_builder/corph_dates"
 require_relative "timeline_builder/riig_dates"

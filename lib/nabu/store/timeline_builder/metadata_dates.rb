@@ -163,6 +163,9 @@ module Nabu
           #                         date, no class); the holding library rides metadata only — no place
           "comenius" => :structured, # P153: the title page's docDate @when (one year), its
           #                            printed wording raw ("LÉTA PÁNĚ MDCXIX")
+          "cometa" => :structured, # each manuscript's copying date as its holding library's
+          #                          catalogue words it (no class); orig_place where the
+          #                          catalogue states an origin (6 of 17)
           "corpus-coranicum" => :work_era, # the Qurʾān's attributed proclamation era, 610–632
           #                                  (config/work_eras.yml, keyed on metadata "work");
           #                                  the 1924 edition_year is edition-class, not rowed
@@ -216,6 +219,9 @@ module Nabu
           "digar-corpora" => :structured, # the ERB record's 008 date1 (u-digits widen to
           #                                 the decade), class edition; place = the 260 imprint
           #                                 place in the print's own form (Perno, Riia)
+          "digiliblt-tei" => :structured, # the header's creation date (a stated year range, else
+          #                                 digilibLT's century-coded @from/@to → the century), else
+          #                                 a year the title names; class composition
           "dio-epidoc" => :structured, # DI 7/77/102: origDate German prose (years, ranges,
           #                              A./M./E. and n.H./n.V./n.D. century fractions, vor/nach/
           #                              "o. früher" open ends); place = Epigraf's location string
@@ -375,6 +381,10 @@ module Nabu
           #                        admits no reprints), one-year envelope, no class; no place
           #                        column (the publisher rides raw)
           "menota" => :structured,
+          "mhdbdb" => :structured, # the project's own composition dates (the header's
+          #                          "Entstanden …" note, else its working table's "Datum
+          #                          von/bis"), else the edition's imprint year (class edition);
+          #                          no place
           "paramara" => :structured, # P153: the Period field's leading era-typed year
           #                            (config/eras.yml VS/Śaka); place = the Location findspot
           "mk-wikisource" => :structured,
@@ -444,6 +454,9 @@ module Nabu
           # composition eras come from the TLG concordance lane instead
           "perseus-greek" => :edition_year_text,
           "perseus-latin" => :edition_year_text,
+          "perseus-latin-treebank" => :structured, # the poets: mqdq's era class of the work (class
+          #                                          composition); the prose: the treebanked
+          #                                          edition's imprint year (class edition) — no place
           "pgp-geniza" => :structured, # the document's own dating (doc_date_standard, the CE
           #                              conversion of its AM/Seleucid/Hijri date), else the
           #                              scholar's inferred date (basis in raw); place = the

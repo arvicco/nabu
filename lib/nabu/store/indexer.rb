@@ -144,7 +144,9 @@ module Nabu
       # sync or source refresh NEVER touches it (its in-place slice
       # rewrites were the 2026-11 multi-hour stall class), so between
       # rebuilds it serves the last rebuild's rows, at most one
-      # rebuild-cadence stale. Each
+      # rebuild-cadence stale. The one exception is a source flagged
+      # since the lane's build: the slice refresh appends that source
+      # alone, once (indexer/lanes.rb, CjkAppend note). Each
       # Han/kana run of the folded text indexes as its overlapping
       # character pairs plus a trailing unigram (CjkBigrams — the mint
       # AND the query grammar), so a mid-run substring matches as a

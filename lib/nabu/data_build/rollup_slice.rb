@@ -64,9 +64,13 @@ module Nabu
         in Nabu, but this table counts such a sentence ONCE: sentences of
         the same language whose normalized text (the language's search
         fold, punctuation dropped, at least five words) is identical across
-        sources are linked, and only the copy of the highest-ranked source
-        in Nabu's declared precedence (origin treebank over republication
-        over collector) contributes. A copy whose primary is in a source
+        sources are linked when they are one text — the same work in the
+        same witness, shown by shared sentence ids, work identifiers or
+        citations, or by a declared pair of sources — and only the copy of
+        the highest-ranked source in Nabu's declared precedence (origin
+        treebank over republication over collector) contributes. Identical
+        sentences of two manuscripts, or a formula recurring in two
+        different texts, stay separate attestations. A copy whose primary is in a source
         this table screens out contributes nothing either. nabu.eval
         carries the attestations the rule took out, per language.
       NOTE

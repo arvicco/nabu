@@ -35,6 +35,15 @@ sources:
       #                         records carry none): Letter 115 · Administrative 44 · Ritual 8 ·
       #                         Myth 7 · Schooltext 6 · Legal 2 · Treaty 1 · Economic 1 — folded
       #                         onto the kind axis in config/kind_map.yml
+  cuc:                        # census: tf/0.4.0 dry parse 2026-12-13, 455 tablets
+    fields:
+      ktu_category: genre     # the KTU catalogue division the tablet's number names (440 docs):
+      #                         KTU 1 161 · KTU 2 107 · KTU 9 73 · KTU 4 59 · KTU 3 35 · KTU 5 2 ·
+      #                         KTU 8 2 · KTU 7 1 — folded onto the kind axis in config/kind_map.yml;
+      #                         the 15 tablets named by RIH number carry none
+      findspot: findspot      # "Ras Ibn Hani" on the 90 RIH II texts (their RIH numbers ARE the
+      #                         Ras Ibn Hani excavation registry); the KTU-only tablets claim none
+      languages: language     # array — every determined code the tablet's lines carry (uga/xhu/akk)
   ociana:                     # census: 36,794 text-bearing records (full deposit, 2026-10-18)
     fields:
       script: script          # Safaitic 30,795 · Hismaic 3,624 · Dadanitic 1,704 · Taymanitic
@@ -474,7 +483,13 @@ sources:
       #                         Tacitus 20 · Ovidius 20 · Vergilius 17 · … PseudoCaesar1–3)
       work: work              # the filename's work field, verbatim ("BellumGallicum" —
       #                         one value per work across its per-book files)
-  bfm:                        # 219 docs, 69 authors incl. "anonyme" (a claim)
+  perseus-latin-treebank:     # 12 files (dry parse of v2.1/Latin 2026-12-13)
+    fields:
+      author: author          # the Latin README's author column, verbatim (Caesar · Cicero ·
+      #                         Jerome · … — 12 authors, one work each)
+      work: work              # the README's text column without its extent ("Historiae",
+      #                         "Vulgata" — the perseus-latin-treebank-vulgate lect rule reads it)
+  bfm:                      # 219 docs, 69 authors incl. "anonyme" (a claim)
     fields:
       author: author
   elektire:                   # 205 docs, 84 authors ("Dinko Šimunović"); the "authors"
@@ -866,7 +881,13 @@ sources:
       script: script          # (br) Brāhmī 498 · (r) Runenschrift → runic 200 · (tib) tibetische
       #                         Schrift → Tibetan 41 · (p) ʾPhags pa (Schrift) → ʾPhags-pa 1 — the
       #                         attesting script (whole-book census 2026-10-28, 49,619 entries)
-  extrabiblical:             # census 2026-10-22: 13 books, one document each; the
+  klein:                      # census 2026-12-13 over the 2026-12-12 dump (31,111 entries, 23,274 labeled)
+    entry_fields:
+      labels: period          # Klein's printed period labels, entry and sense, verbatim: NH (new
+      #                         Hebrew) 12,361 · PBH (post-Biblical) 6,169 · MH (medieval) 3,636 ·
+      #                         FW (foreign word) 3,322 · BH 1 — and three print quirks kept as
+      #                         printed (PBH. · PN NH · PN FW, one each)
+  extrabiblical:            # census 2026-10-22: 13 books, one document each; the
     fields:                   # BOOKS-table name verbatim (Arad, Mesa, Pirqe, …) — the
       book: book              # same key work_eras.yml and kind_map.yml fold over
   corpus-coranicum-manuscripts:  # dry census of the pinned clone 2026-11-27 (193 transcribed records)

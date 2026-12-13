@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?oxygen RNGSchema="file:teilite.rnc" type="compact"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Panegyricus dictus Theodosio imperatori (Romae a. 389 p. Chr.)</title>
+                <author>Drepanius, Latinus Pacatus</author>
+                <respStmt>
+                    <resp>Correzione linguistica</resp>
+                    <name>Valeria Guiglia</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Codifica XML</resp>
+                    <name>Nadia Rosso</name>
+                </respStmt>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>digilibLT</publisher>
+                <pubPlace>Vercelli</pubPlace>
+                <date>2013</date>
+                <availability>
+                    <p>
+                  <ref target="http://creativecommons.org/licenses/by-nc-sa/3.0/it/"/>
+               </p>
+                </availability>
+                <idno>dlt000387</idno>
+            </publicationStmt>
+            <sourceDesc>
+                <p>XII Panegyrici Latini, recognouit D. Lassandro, Augustae Taurinorum 1992 (Corpus Scriptorum Latinorum Parauianum).</p>
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc>
+      <refsDecl n="default" default="true">
+      <citeStructure match="/TEI/text/body/div/div" use="@n" unit="unknown"/>
+      </refsDecl>
+            <projectDesc>
+                <p>digilibLT. Biblioteca digitale di testi latini tardoantichi.</p>
+                <p>Progetto diretto da Raffaella Tabacco (responsabile della ricerca) e Maurizio Lana</p>
+            </projectDesc>
+            <editorialDecl>
+                <p>
+               <hi rend="bold">Note di trascrizione e codifica specifiche del file </hi>
+            </p>
+                <p>Si è deciso di mantenere la duplice numerazione. Il numero fuori da parentesi indica l'ordine tradito, quello all'interno della parentesi tonda l'ordine cronologico.</p>
+                <p>
+               <hi rend="bold">Note di trascrizione e codifica del progetto digilibLT </hi>
+            </p>
+                <p>Abbiamo riportato solo il testo stabilito dall'edizione di riferimento non seguendone
+                    l'impaginazione. Sono stati invece esclusi dalla digitalizzazione apparati, introduzioni, note
+                    e commenti e ogni altro contenuto redatto da editori moderni. </p>
+                <p> I testi sono stati sottoposti a doppia rilettura integrale per garantire la massima
+                    correttezza di trascrizione</p>
+                <p>Abbiamo normalizzato le U maiuscole in V seguendo invece l'edizione di riferimento per la
+                    distinzione u/v minuscole.</p>
+                <p> Non è stato normalizzato l'uso delle virgolette e dei trattini.</p>
+                <p> Non è stata normalizzata la formattazione nell'intero <hi rend="italic">corpus</hi>:
+                    grassetto, corsivo, spaziatura espansa.</p>
+                <p>Sono stati normalizzati e marcati nel modo seguente i diacritici.<lb/> espunzioni:
+                    &lt;del&gt;testo&lt;/del&gt; si visualizza [testo] <lb/> integrazioni: &lt;supplied&gt;testo&lt;/supplied&gt; si visualizza &lt;testo&gt;<lb/>
+                    <hi rend="italic">loci desperati</hi>:  &lt;unclear&gt;testo&lt;/unclear&gt; o &lt;unclear/&gt; testo
+                    si visualizzano †testo† e †testo<lb/> lacuna materiale: &lt;gap/&gt; si visualizza
+                    [...]<lb/> lacuna integrata dagli editori:
+                    &lt;supplied&gt;&lt;gap/&gt;&lt;/supplied&gt; si visualizza &lt;...&gt;
+                </p>
+                <p>Sono stati marcati i termini in lingua greca
+                    &lt;foreign xml:lang="grc"&gt;αγβ&lt;/foreign&gt;
+                </p>
+                <p>Ulteriori informazioni sulle norme di trascrizione e codifica su <ref target="http://digiliblt.lett.unipmn.it/upload/docs/note_di_trascrizione_e_di_codifica.pdf">Note di trascrizione e codifica di testi latini tardoantichi
+                    [http://digiliblt.lett.unipmn.it/upload/docs/note_di_trascrizione_e_di_codifica.pdf]</ref>
+            </p>
+            </editorialDecl>
+        </encodingDesc>
+        <profileDesc>
+            <langUsage>
+                <language ident="la">Latino</language>
+            </langUsage>
+        </profileDesc>
+    </teiHeader>
+
+    <text>
+        <body xml:lang="lat" n="urn:cts:latinLit:stoa0217a.stoa001.digilibLT-lat1"> 
+         <div type="lib" n="II(XII)">
+            <head>II (XII). LATINI PACATI DREPANII PANEGYRICVS DICTVS THEODOSIO IMPERATORI</head>
+            <div type="cap" n="1">
+               <p>
+                  <milestone unit="par" n="1"/> Si quis umquam fuit, imperator Auguste, qui te praesente dicturus iure trepidaverit, eum profecto me esse et ipse sentio et his qui consilium tuum participant videri posse video. <milestone unit="par" n="2"/> Nam cum te semper ultra omnes retro principes laudari oportuerit, nunc porro ultra quam alias praedicatus es in ea urbe conveniat dicendo celebrari, cuius et libertatem armatus adseruisti et auxisti dignitatem togatus, quo tandem modo consequi maiestatem utriusque vestrum oratione mea potero hoc praecipue in tempore, quo ita mutuo ambo crevistis, ut nec tu fueris adhuc maior nec illa felicior? <milestone unit="par" n="3"/> Huc accedit auditor senatus, cui cum difficile sit pro amore quo in te praeditus est de te satis fieri, tum difficilius pro ingenita atque hereditaria orandi facultate non esse fastidio rudem hunc et incultum Transalpini sermonis horrorem, praesertim cum absurdae sinistraeque iactantiae possit videri his ostentare facundiam, quam de eorum fonte manantem in nostros usque usus derivatio sera traduxit. <milestone unit="par" n="4"/> Quibus equidem cogitatis adeo sollicitor ut non eos tantum hodie arbitrer interesse quos cerno, sed adsistere obversarique dicturo Catones ipsos et Tullios et Hortensios omnesque illos oratores putem qui me in posteris suis audiunt. <milestone unit="par" n="5"/> Ita multiplici circumventus metu, quasi parum habeam timere quod video, <supplied>video</supplied> quod timeam.</p>
+            </div>
+            <div type="cap" n="2">
+               <p>
+                  <milestone unit="par" n="1"/> Quid ergo? Novusne me pavor et inopina trepidatio in ipso dicendi tempore deprehendit? Mihi vero hi omnes quibus altrinsecus iactor aestus diu ante meditati longeque prospecti sunt; sed cum admiratione virtutum tuarum ab ultimo Galliarum recessu, qua litus Oceani cadentem excipit solem et deficientibus terris sociale miscetur elementum, ad contuendum te adorandumque properassem, ut bona quae auribus ceperam etiam visu usurparem, timui (fateor) pii laboris officium impia taciturnitate corrumpere. <milestone unit="par" n="2"/> Ita dum obsequio interpretor impudentiam, dum in eundem hominem non puto convenire gaudium et silentium, duas res diversissimas iunxi metum et temeritatem. Quin et illud me impulit ad dicendum quod ut dicerem nullus adigebat; non enim iam coacta laudatio et expressae metu voces periculum silentii redimunt. <milestone unit="par" n="3"/> Fuerit abieritque tristis illa facundiae ancillantis necessitas, cum trucem dominum auras omnes plausuum publicorum ventosa popularitate captantem mendax adsentatio titillabat, cum grates agebant dolentes et tyrannum non praedicasse tyrannidis accusatio vocabatur. <milestone unit="par" n="4"/> Nunc par dicendi tacendique libertas, et quam promptum laudare principem, tam tutum siluisse de principe. Libet igitur redditam postliminio securitatem loquendo experiri; libet, inquam, quia neminem magis laudari imperatorem decet quam quem minus necesse est.</p>
+            </div>
+            <div type="cap" n="3">
+               <p>
+                  <milestone unit="par" n="1"/> Det igitur mihi sermonis huius auspicium ille felicitatis publicae auspex dies qui te primus inauguravit imperio. <milestone unit="par" n="2"/> Nam ut divinis rebus operantes in eam caeli plagam ora convertimus a qua lucis exordium est , sic ego vota verborum quae olim nuncupaveram soluturus id oratione mea tempus adspiciam, quo Romana lux coepit. <milestone unit="par" n="3"/> Iacebat innumerabilibus malis aegra vel potius dixerim exanimata res publica, barbaris nationibus Romano nomini velut quodam diluvio superfusis. <milestone unit="par" n="4"/> Sed parcam replicare causas et placatum vulgus offendere. Nam cum per se vivax sit recordatio calamitatum, tum mihi metus hanc gaudiorum praesentium lucem tristium commemoratione fuscare. <milestone unit="par" n="5"/> Faciam ergo quod facere praestantes scientia medicos saepe vidi: altorum vulnerum cicatrices, postquam cutem sanitate duxerunt, manu pendente tractabo, per sententias isse et singulos universosque rogitasse contentus, an, cum inter omnes liqueret fessis rebus medendum tali aliquo viro publicis gubernaculis admovendo, qui imperatoris unius tueretur aetatem alterius iuvaret laborem, potuerimus huiusmodi principem vel optare. In integro itaque rem totam esse faciamus, et in quodam orbis terrarum comitio quaeri putemus, quisnam sit ille qui debeat tantam molem subire et nutantia Romanae rei fata suscipere. <milestone unit="par" n="6"/> Nonne is omnium suffragiis hominum tributim centuriatimque legeretur, cui felix patria cui domus clara cui forma divina cui aetas integra cui militarium civiliumque rerum usus contigisset?</p>
+            </div>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+         </div>
+            </body>
+    </text>
+
+</TEI>

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<?oxygen RNGSchema="file:teilite.rnc" type="compact"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>De medicina</title>
+                <author>Cassius Felix</author>
+                <respStmt>
+                    <resp>Correzione linguistica</resp>
+                    <name>Ferroni Manuela</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Codifica XML</resp>
+                    <name>Ferroni Manuela</name>
+                </respStmt>
+            </titleStmt>
+            <publicationStmt>
+                <publisher>digilibLT</publisher>
+                <pubPlace>Vercelli</pubPlace>
+                <date>2011</date>
+                <availability>
+                    <p>
+                  <ref target="http://creativecommons.org/licenses/by-nc-sa/3.0/it/"/>
+               </p>
+                </availability>
+                <idno>dlt000079</idno>
+            </publicationStmt>
+            <sourceDesc>
+                <p>Cassius Felix,<hi rend="italic"> De la médicine</hi>, texte établi, traduit et annoté par Anne Fraisse,
+                    Les Belles Lettres, Paris 2002</p>
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc>
+      <refsDecl n="default" default="true">
+      <citeStructure match="/TEI/text/body/div" use="@n" unit="chapter">
+        <citeStructure match="./p" use="@n" unit="paragraph" delim="."/>
+      </citeStructure>
+      </refsDecl>
+            <projectDesc>
+                <p>digilibLT. Biblioteca digitale di testi latini tardoantichi.</p>
+                <p>Progetto diretto da Raffaella Tabacco (responsabile della ricerca) e Maurizio Lana</p>
+            </projectDesc>
+            <editorialDecl>
+                
+                <p>
+               <hi rend="bold">Note di trascrizione e codifica del progetto digilibLT </hi>
+            </p>
+                <p>Abbiamo riportato solo il testo stabilito dall'edizione di riferimento non seguendone
+                    l'impaginazione. Sono stati invece esclusi dalla digitalizzazione apparati, introduzioni, note
+                    e commenti e ogni altro contenuto redatto da editori moderni. </p>
+                <p> I testi sono stati sottoposti a doppia rilettura integrale per garantire la massima
+                    correttezza di trascrizione</p>
+                <p>Abbiamo normalizzato le U maiuscole in V seguendo invece l'edizione di riferimento per la
+                    distinzione u/v minuscole.</p>
+                <p> Non è stato normalizzato l'uso delle virgolette e dei trattini.</p>
+                <p> Non è stata normalizzata la formattazione nell'intero <hi rend="italic">corpus</hi>:
+                    grassetto, corsivo, spaziatura espansa.</p>
+                <p>Sono stati normalizzati e marcati nel modo seguente i diacritici.<lb/> espunzioni:
+                    &lt;del&gt;testo&lt;/del&gt; si visualizza [testo] <lb/> integrazioni: &lt;supplied&gt;testo&lt;/supplied&gt; si visualizza &lt;testo&gt;<lb/>
+                    <hi rend="italic">loci desperati</hi>:  &lt;unclear&gt;testo&lt;/unclear&gt; o &lt;unclear/&gt; testo
+                    si visualizzano †testo† e †testo<lb/> lacuna materiale: &lt;gap/&gt; si visualizza
+                    [...]<lb/> lacuna integrata dagli editori:
+                    &lt;supplied&gt;&lt;gap/&gt;&lt;/supplied&gt; si visualizza &lt;...&gt;
+                </p>
+                <p>Sono stati marcati i termini in lingua greca
+                    &lt;foreign xml:lang="grc"&gt;αγβ&lt;/foreign&gt;
+                </p>
+                <p>Ulteriori informazioni sulle norme di trascrizione e codifica su <ref target="http://digiliblt.lett.unipmn.it/upload/docs/note_di_trascrizione_e_di_codifica.pdf">Note di trascrizione e codifica di testi latini tardoantichi
+                    [http://digiliblt.lett.unipmn.it/upload/docs/note_di_trascrizione_e_di_codifica.pdf]</ref>
+            </p>
+            </editorialDecl>
+            
+        </encodingDesc>
+        <profileDesc>
+            <langUsage>
+                <language ident="la">Latino</language>
+            </langUsage>
+        </profileDesc>
+    </teiHeader>
+
+    <text>
+        <body xml:lang="lat" n="urn:cts:latinLit:stoa0077a.stoa001.digilibLT-lat1">
+            <div type="index" n="index">
+                <head>
+               <hi rend="bold">DE MEDICINA CASSII FELICIS</hi>
+            </head>
+                <p>Praefatio<lb/> I. Ad capitis dolorem<lb/> II. Ad tineas capitis<lb/> III. Ad
+                    pediculos<lb/> IV. Ad capillorum defluxionem<lb/> V. Ad alopiciam<lb/> VI. Ad
+                    cantabriem capitis<lb/> VII. Ad papillas uultus<lb/> VIII. Ad maculas albas<lb/>
+                    IX. Ad maculas nigras<lb/> X. Ad perniones<lb/> XI. Ad impetigines id est
+                    zernas<lb/> XII. Ad uerrucas<lb/> XIII. Ad stigmata<lb/> XIV. Ad labia
+                    hiantia<lb/> XV. Ad scabiem<lb/> XVI. Ad pruriginem<lb/> XVII. Ad parotidas<lb/>
+                    XVIII. Ad collectiones<lb/> XIX. Ad pendigines<lb/> XX. Ad fistulas<lb/> XXI. Ad
+                    empyemata<lb/> XXII. Ad carbunculos<lb/> XXIII. Ad reuma<lb/> XXIV. Ad ignem
+                    sacrum<lb/> XXV. Ad araneas<lb/> XXVI. Ad scrofas<lb/> XXVII. Ad steatomata<lb/>
+                    XXVIII. Ad aurium dolorem<lb/> XXIX. Ad oculorum passiones<lb/> XXX. Ad fluxum
+                    sanguinis ex naribus<lb/> XXXI. Ad polypum et ozaenas<lb/> XXXII. Ad dentium
+                    dolorem<lb/> XXXIII. Ad tussim humidam<lb/> XXXIV. Ad tussim aridam<lb/> XXXV.
+                    Ad tumorem faucium<lb/> XXXVI. Ad ulcerationem faucium<lb/> XXXVII. Ad
+                    synanchicos<lb/> XXXVIII. Ad tetanicos<lb/> XXXIX. Ad emoptyicos<lb/> XL. Ad
+                    pthisicos<lb/> XLI. Ad asthmaticos<lb/> XLII. Ad stomachi passiones<lb/> XLIII.
+                    Ad splenis passionem<lb/> XLIV. Ad epaticam passionem<lb/> XLV. Ad renum
+                    dolorem<lb/> XLVI. Ad uesicae passiones<lb/> XLVII. Ad cholericam passionem et
+                    defluxionem<lb/> XLVIII. Ad dysenteriam<lb/> XLIX. Ad ictericos<lb/> L. Ad
+                    uentris et intestinorum reumatismum<lb/> LI. Ad colicam et iliacam<lb/> LII. Ad
+                    podagram et arthriticam<lb/> LIII. Ad ischiadicam et psiadicam<lb/> LIV. Ad
+                    paralysim<lb/> LV. Ad quartanam<lb/> LVI. Ad emitritaeum<lb/> LVII. Ad typum
+                    tertianum manifestum<lb/> LVIII. Ad typum tertianum non manifestum<lb/> LIX. Ad
+                    typum cotidianum<lb/> LX. Ad efemeras<lb/> LXI. Ad causon<lb/> LXII. Ad
+                    freneticos<lb/> LXIII. Ad lethargicos<lb/> LXIV. Ad cardiacos<lb/> LXV. Ad
+                    apoplexiam<lb/> LXVI. Ad pleureticos<lb/> LXVII. Ad canis rabidi morsum<lb/>
+                    LXVIII. Ad phalangionis morsum<lb/> LXIX. Ad scorpionis ictum<lb/> LXX. Ad
+                    fugandos serpentes<lb/> LXXI. Ad epilepsiam<lb/> LXXII. Ad lumbricos<lb/>
+                    LXXIII. Ad elefantiasim<lb/> LXXIV. Ad ragadas<lb/> LXXV. Ad idema<lb/> LXXVI.
+                    Ad hydropicos<lb/> LXXVII. Ad praefocationem matricis<lb/> LXXVIII. Ad
+                    procidentem matricem<lb/> LXXIX. Ad metromaniam<lb/> LXXX. Ad aperiendam
+                    matricem<lb/> LXXXI. Ad accelerandum partum<lb/> LXXXII. Ad emorragian
+                    matricis</p>
+            </div>
+            <div type="pr" n="pr">
+                <head>
+               <hi rend="bold">Praefatio</hi>
+            </head>
+                <milestone unit="par" n="1"/>
+                <p n="1">Cum diuturno tempore sedulus mecum uoluendo, carissime fili, de medicina
+                    tractassem, omnipotentis Dei nutu monitus placuit mihi ut ex Graecis logicae
+                    sectae auctoribus omnium causarum dogmata in breuiloquio latino sermone
+                    conscriberem. Quae cum perlegeris et usus fueris, ad curam omnium corporum
+                    humanorum cuncta experta reperies. Vnde admoneo, fili dulcissime, ne quid forte
+                    huic scripturae addendum uel minuendum existimes. Et ideo a principio passionis
+                    capitis inchoantes scripsimus, quoniam summa ciuitas corporis a ueteribus
+                    dicitur caput, et honorabile et necessarium sensus hominis domicilium.</p>
+            </div>
+            
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                    </body>
+    </text>
+</TEI>

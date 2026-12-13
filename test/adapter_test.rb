@@ -157,6 +157,31 @@ class AdapterTest < Minitest::Test
     end
   end
 
+  # A pending declared relocation (GitFetch class note) replaces the
+  # fraction with the declaration's own allowance, in both directions: a
+  # move may remove more than the fraction only when it says so, and it may
+  # not remove an undeclared document even below the fraction.
+  def test_guard_during_a_relocation_honours_only_the_declared_allowance
+    Dir.mktmpdir do |workdir|
+      %w[a b c d e f g h i j].each { |slug| write(workdir, "#{slug}.txt", "Doc #{slug}\nτι\n") }
+      adapter = TestAdapter.new
+      doomed = %w[a b c].map { |slug| File.expand_path(File.join(workdir, "#{slug}.txt")) }
+      undeclared = Nabu::GitFetch::Relocation.new(from: "https://example.org/old")
+      declared = Nabu::GitFetch::Relocation.new(from: "https://example.org/old", accept_doomed: 3)
+
+      error = assert_raises(Nabu::SyncAborted) do
+        adapter.send(:guard_mass_deletion!, workdir, doomed.first(1), force: false, relocation: undeclared)
+      end
+      assert_equal 1, error.would_withdraw_count
+      assert_includes error.message, "relocation"
+
+      adapter.send(:guard_mass_deletion!, workdir, doomed, force: false, relocation: declared)
+      adapter.send(:guard_mass_deletion!, workdir, doomed, force: true, relocation: undeclared)
+      stranger = [File.expand_path(File.join(workdir, "README.md"))]
+      adapter.send(:guard_mass_deletion!, workdir, stranger, force: false, relocation: undeclared)
+    end
+  end
+
   private
 
   def write(workdir, relpath, content)

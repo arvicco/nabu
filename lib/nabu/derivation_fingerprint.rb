@@ -119,12 +119,14 @@ module Nabu
     # the entry facet builder's derived root_key / root_loose_key rows.
     # The same-sentence link joins on the lemma-rollup footing: a
     # whole-table projection rebuilt at the head of every wholesale
-    # lemma-rollup run, never per-source rows.
+    # lemma-rollup run, never per-source rows — with the text-identity
+    # rules that decide which of its copies are one sentence.
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
       store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb
       kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
+      store/sentence_identity.rb
     ].freeze
 
     # P112-4: the fulltext-index core — files that shape ONLY
