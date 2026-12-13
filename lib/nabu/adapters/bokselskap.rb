@@ -166,11 +166,12 @@ module Nabu
     # registry's bands; all later — the Danish written norm of the union centuries, riksmål and
     # bokmål, landsmål and nynorsk alike — stays on the bare macrolanguage
     # until the registry holds nodes for them (the posture names the
-    # candidates). Known residue: the catalogue also holds the Nidaros
+    # candidates). The exception: the catalogue also holds the Nidaros
     # liturgical books (Missale Nidrosiense 1519, Breviarium
-    # Nidrosiense), Latin by their titles, which carry nor like the rest —
-    # the Missale's year would even stage it to no:mid; they need
-    # per-document rulings, never a guess here.
+    # Nidrosiense), Latin by their titles and text — those two editions
+    # carry lat (LATIN_EDITIONS), and the per-source override puts them on
+    # the Ecclesiastical register lat/ecc (no date-band stage: the
+    # Missale's 1519 would otherwise read as lat:ren).
     #
     # == Mined axes
     #
@@ -193,6 +194,12 @@ module Nabu
       EDITION_URL = "#{BASE_URL}/boker/%s".freeze
       URN_PREFIX = "urn:nabu:bokselskap:"
       LANGUAGE = "nor"
+      # The two editions that are not Norwegian at all: the Nidaros liturgical
+      # books, Missale Nidrosiense and Breviarium Nidrosiense (zips missale and
+      # breviarium; catalogue pages /boker/missale and /boker/breviarium),
+      # Latin by their titles and text. Their lect rides the per-source
+      # lat → lat/ecc override (config/lect_overrides.yml).
+      LATIN_EDITIONS = %w[missale breviarium].to_set.freeze
 
       CATALOG_DIRNAME = "catalog"
       CATALOGUE_FILE = "boker.html"
@@ -277,6 +284,9 @@ module Nabu
       APPARATUS_REF = /\A#to(?!n\d)[a-z]+\d+\z/
 
       def self.manifest = MANIFEST
+
+      # The edition's language code by its zip slug (see LATIN_EDITIONS).
+      def self.edition_language(slug) = LATIN_EDITIONS.include?(slug) ? "lat" : LANGUAGE
 
       def self.remote_probe_strategy = :http_zip
 
@@ -480,14 +490,15 @@ module Nabu
           edition.read!(html, member.name.b.dup.force_encoding(Encoding::UTF_8).scrub)
         end
         meta = document_metadata(document_ref.metadata, edition, zip)
+        language = self.class.edition_language(document_ref.id.delete_prefix(URN_PREFIX))
         document = Nabu::Document.new(
-          urn: document_ref.id, language: LANGUAGE, canonical_path: document_ref.path,
+          urn: document_ref.id, language: language, canonical_path: document_ref.path,
           title: meta.delete("display_title"), metadata: meta
         )
         edition.passages.each do |passage|
           document << Nabu::Passage.new(
-            urn: "#{document_ref.id}:#{passage[:division]}.#{passage[:k]}", language: LANGUAGE,
-            text: SourceRead.nfc(passage[:text], language: LANGUAGE, source: SLUG),
+            urn: "#{document_ref.id}:#{passage[:division]}.#{passage[:k]}", language: language,
+            text: SourceRead.nfc(passage[:text], language: language, source: SLUG),
             sequence: document.size + 1, annotations: passage[:annotations]
           )
         end

@@ -318,10 +318,10 @@ class LectsTest < Minitest::Test
   end
 
   # Liturgical Latin dated by a witness, not by the humanists: the Latin
-  # documents of otherwise vernacular sources take the stageless
+  # documents of two otherwise vernacular sources take the stageless
   # Ecclesiastical register instead of the date-band stage (lat:ren).
   def test_the_liturgical_latin_of_vernacular_sources_rides_the_ecclesiastical_register
-    %w[birchbark].each do |source|
+    %w[birchbark bokselskap].each do |source|
       assert_equal "lat/ecc", lects.resolve("lat", source: source), "#{source}'s Latin is liturgical"
       assert_equal "certain", lects.override_tier(source, "lat")
     end

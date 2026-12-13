@@ -304,6 +304,16 @@ sources:
     # label (the cantus/gregobase shape). The other three non-East-Slavic
     # letters (krl, grc, goh) and every orv letter are untouched.
     lat: { lect: "lat/ecc", tier: certain }
+  bokselskap:
+    # The only Latin editions of the catalogue are the two Nidaros
+    # liturgical books, Missale Nidrosiense (printed 1519) and Breviarium
+    # Nidrosiense — the adapter tags exactly these two lat (Latin by their
+    # titles and text; every other edition carries nor). They are the
+    # Nidaros rite's own books, Ecclesiastical Latin by definition: the
+    # stageless register claim the cantus/divinum-officium rows make, which
+    # also keeps date-band inference from staging the Missale's 1519 print
+    # year to lat:ren.
+    lat: { lect: "lat/ecc", tier: certain }
   mazarinades:
     # The mazarinades ARE the pamphlets of the Fronde, 1648–1653, by the
     # corpus's own definition (Moreau's Bibliographie des mazarinades and

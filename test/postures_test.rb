@@ -219,7 +219,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 301, lect.size,
+    assert_equal 300, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -627,7 +627,9 @@ class PosturesTest < Minitest::Test
                  "declaration): 259→263; the Sanskrit–Sanskrit pair skd/vcp ADDED — identity san: 259→260; " \
                  "wiktionary-la ADDED — identity lat (every period of Latin under one code): 290→291; " \
                  "bartholomae ADDED — identity (ave and peo per entry; the Gathic/Young split per article): 291→292; " \
-                 "mhdbdb ADDED — identity gmh (every text's own langUsage; no de:early stage claimed): 300→301"
+                 "mhdbdb ADDED — identity gmh (every text's own langUsage; no de:early stage claimed): 300→301; " \
+                 "bokselskap RETIRED — its lat → lat/ecc override (the two Nidaros liturgical books) " \
+                 "machine-postures it (the shadowing rule); the nor editions stay bare no: 301→300"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -826,6 +828,8 @@ class PosturesTest < Minitest::Test
     # to the shared code table, Classical Nahuatl to identity and
     # Edgerton's dictionary to a machine rule: pending 9 → 2.
     # mhdbdb joins identity (gmh, every text's own langUsage): identity 208→209.
-    assert_equal({ "dates" => 49, "codemap" => 41, "identity" => 209, "pending" => 2 }, by_posture)
+    # bokselskap leaves the declarations — its lat → lat/ecc override (the
+    # two Nidaros liturgical books) machine-postures it: pending 2→1.
+    assert_equal({ "dates" => 49, "codemap" => 41, "identity" => 209, "pending" => 1 }, by_posture)
   end
 end
