@@ -384,11 +384,11 @@ module Store
       title = "The exaltation of Inana (Inana B)"
       composite = document(etcsl, "urn:nabu:etcsl:4.07.2", language: "sux", metadata: { "kind" => "composite" },
                                                            title: "#{title} -- a composite transliteration")
-      e = passage(composite, 1, "{d}en-lil2-le nam ha-ba-da-an-kud-de3", language: "sux", id: 95)
+      e = passage(composite, 1, "{d}en-lil2-le nam ha-ba-da-an-kud-de3 u4 dalla e3-a", language: "sux", id: 95)
       q = document(oracc, "urn:nabu:oracc:epsd2-literary:Q000623", language: "sux", title: title)
-      o = passage(q, 1, "{d}en-lil₂-le nam ha-ba-da-an-kud-de₃", language: "sux", id: 95)
+      o = passage(q, 1, "{d}en-lil₂-le nam ha-ba-da-an-kud-de₃ u₄ dalla e₃-a", language: "sux", id: 95)
       p = document(oracc, "urn:nabu:oracc:epsd2-literary:P346203", language: "sux", title: "BM — = UET 6")
-      tablet = passage(p, 1, "{d}en-lil₂-le nam ha-ba-da-an-kud-de₃", language: "sux", id: "o.ii.14")
+      tablet = passage(p, 1, "{d}en-lil₂-le nam ha-ba-da-an-kud-de₃ u₄ dalla e₃-a", language: "sux", id: "o.ii.14")
       index!
       build!(precedence: %w[etcsl oracc])
       assert link(e)[:linked]
@@ -411,6 +411,34 @@ module Store
       assert_equal 0, summary.groups
       assert_equal 1, summary.short_groups
       assert_equal 0, summary.distinct_groups
+    end
+
+    # A transliteration joins a word's signs with hyphens (and brackets its
+    # determinatives): the floor counts the WORDS of the text as written,
+    # never the sign parts the search fold splits apart.
+    def test_the_floor_counts_a_transliterations_words_not_its_hyphen_joined_signs
+      etcsl = source("etcsl")
+      oracc = source("oracc")
+      title = "The exaltation of Inana (Inana B)"
+      composite = document(etcsl, "urn:nabu:etcsl:4.07.2", language: "sux", metadata: { "kind" => "composite" },
+                                                           title: "#{title} -- a composite transliteration")
+      e = passage(composite, 1, "{d}en-lil2-le nam ha-ba-da-an-kud-de3", language: "sux", id: 95)
+      q = document(oracc, "urn:nabu:oracc:epsd2-literary:Q000623", language: "sux", title: title)
+      o = passage(q, 1, "{d}en-lil₂-le nam ha-ba-da-an-kud-de₃", language: "sux", id: 95)
+      index!
+      build!(precedence: %w[etcsl oracc])
+      assert_equal 3, link(e)[:words], "three words, eleven sign parts"
+      refute link(e)[:linked], "below the #{LINKS::MIN_WORDS}-word floor"
+      assert link(o)[:counted]
+    end
+
+    def test_a_punctuation_token_is_no_word
+      p = passage(document(@proiel, GREEK_NT), 1, "λέγει αὐτῷ ὁ Ἰησοῦς ·")
+      g = passage(document(@glaux, GLAUX_JOHN), 1, "λέγει αὐτῷ ὁ Ἰησοῦς", tier: "gold")
+      index!
+      build!
+      assert_equal 4, link(p)[:words]
+      assert_equal 4, link(g)[:words]
     end
 
     # -- lifecycle -------------------------------------------------------------------
