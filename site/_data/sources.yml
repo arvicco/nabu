@@ -5583,11 +5583,12 @@ shelves:
     - perseus-latin
     - lasla
     - mqdq
-    documents: 1480
-    documents_display: '1,480'
-    passages: 852935
-    passages_display: '852,935'
-    size_display: 1,480 / 852,935
+    - perseus-latin-treebank
+    documents: 1492
+    documents_display: '1,492'
+    passages: 857870
+    passages_display: '857,870'
+    size_display: 1,492 / 857,870
   liturgy-chant:
     sources:
     - divinum-officium
@@ -5604,6 +5605,7 @@ shelves:
   latin-romance:
     sources:
     - digiliblt
+    - digiliblt-tei
     - biblia-medieval
     - cometa
     - josephus-latin
@@ -5631,11 +5633,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 77439
-    documents_display: '77,439'
-    passages: 16473557
-    passages_display: '16,473,557'
-    size_display: 77,439 / 16,473,557
+    documents: 77458
+    documents_display: '77,458'
+    passages: 16476081
+    passages_display: '16,476,081'
+    size_display: 77,458 / 16,476,081
   papyri:
     sources:
     - papyri-ddbdp
@@ -6045,11 +6047,12 @@ shelves:
     - itkc
     - okhc
     - ko-wikisource-mk
-    documents: 1201025
-    documents_display: '1,201,025'
-    passages: 6017332
-    passages_display: '6,017,332'
-    size_display: 1,201,025 / 6,017,332
+    - nrich-geumseokmun
+    documents: 1213504
+    documents_display: '1,213,504'
+    passages: 6265822
+    passages_display: '6,265,822'
+    size_display: 1,213,504 / 6,265,822
   tibetan:
     sources:
     - derge-kangyur
@@ -6107,6 +6110,7 @@ shelves:
     - fornsvenska
     - helipad
     - rem
+    - mhdbdb
     - ren
     - ref
     - dta
@@ -6139,11 +6143,11 @@ shelves:
     - sdhk
     - farpahc
     - oic-htr
-    documents: 77106
-    documents_display: '77,106'
-    passages: 5453797
-    passages_display: '5,453,797'
-    size_display: 77,106 / 5,453,797
+    documents: 77764
+    documents_display: '77,764'
+    passages: 6954299
+    passages_display: '6,954,299'
+    size_display: 77,764 / 6,954,299
   africa:
     sources:
     - africa-pd
