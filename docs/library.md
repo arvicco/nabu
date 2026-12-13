@@ -154,8 +154,8 @@ texts that mostly exist as scanned books elsewhere.
 | **Category** | Gold-standard linguistically annotated corpora: lemma, morphology, dependency syntax per token |
 | **Language** | Latin (`lat`), Greek (`grc`), Gothic (`got`), Classical Armenian (`xcl`), Old Church Slavonic (`chu`), Old East Slavic (`orv`), Vedic Sanskrit (`san`), Old English (`ang` — ISWOC, §8d), Old Irish (`sga` — the P25-2 glosses pair, §8l) |
 | **Period** | 5th c. BCE (Herodotus) through 17th c. CE (Avvakum) |
-| **Size** | 75 docs / 175,742 passages across three sources: `proiel` (12 docs / 51,321), `torot` (40 / 33,085), `ud` (23 / 91,336) — plus `iswoc` (5 / 2,536, §8d) in the same family |
-| **Sources** | PROIEL (frozen release), TOROT (Tromsø OCS/OES), ISWOC (Old English — §8d), Universal Dependencies (nine treebanks incl. Old East Slavic birchbark letters, Middle Russian RNC, Ruthenian, and — since the 2026-07-17 sync — the two Old Irish glosses treebanks DipSGG/DipWBG; birchbark/RNC/Ruthenian/DipWBG CC BY-SA/`attribution` via per-document override); PROIEL/TOROT/ISWOC/legacy-UD license: `nc` |
+| **Size** | 88 docs / 188,132 passages across three sources: `proiel` (12 docs / 51,621), `torot` (53 / 45,175), `ud` (23 / 91,336) — plus `iswoc` (5 / 2,536, §8d) in the same family |
+| **Sources** | PROIEL and TOROT (both at the Syntacticus release of 2023-04-28), TOROT (Tromsø OCS/OES), ISWOC (Old English — §8d), Universal Dependencies (nine treebanks incl. Old East Slavic birchbark letters, Middle Russian RNC, Ruthenian, and — since the 2026-07-17 sync — the two Old Irish glosses treebanks DipSGG/DipWBG; birchbark/RNC/Ruthenian/DipWBG CC BY-SA/`attribution` via per-document override); PROIEL/TOROT/ISWOC/legacy-UD license: `nc` |
 | **Metadata** | The gold lemma layer: `passage_lemmas` totals **19,319,627 gold rows in 38 languages** (2026-08-19 census). The pools, by size: san 5.54M and sux 2.98M lead (DCS + ORACC/ETCSL), then gmh 2.10M (§8w, ReM), gml 1.23M (§8aa, ReN), lat 851k, egy 826k (§8o), akk 826k, is 812k (§8w, IcePaHC), grc 591k, orv 455k, lzh 427k, hbo 378k (§8q), non 258k, cop 256k (§8f), sl 214k (§8e), fro 131k, chu 130k, ojp 123k (§8s, ONCOJ), sga 113k (§8l, CorPH), got 99k, xcl 98k, gez 86k, osx 47k, bul 42k, ang 25k, with ro/it/frm/ota/xur/peo/arc/hit/xhu/elx/uga/qur/hlu the smaller gold tails. Searchable via `search --lemma` with per-language folding and suppletive-form support (affero → attulimus) |
 
 Three families: PROIEL's parallel New Testament (Greek original + Latin
@@ -3125,13 +3125,17 @@ entries) beside Bosworth–Toller, and **`mayhew-skeat`** — Mayhew and
 Skeat's *Concise Dictionary of Middle English* (11,249 entries).
 
 **The Hebrew and Aramaic dictionaries of Sefaria.** One download
-(**`sefaria-lexicons`**) serves five shelves: **`bdb-full`**, the full
+(**`sefaria-lexicons`**) serves eight shelves: **`bdb-full`**, the full
 Brown–Driver–Briggs (11,015 entries, its 136,000 Bible references opening
 the held Masoretic text), with its Aramaic part **`bdb-aramaic`** (863);
 **`jastrow`**, Jastrow's dictionary of the Targumim, Talmud and Midrash
 (32,512 entries); **`klein`**, Klein's etymological dictionary of Hebrew
-(31,111 entries, CC BY-NC); and **`sefer-hashorashim`**, Radak's medieval
-Book of Roots (2,101 roots).
+(31,111 entries, CC BY-NC); **`sefer-hashorashim`**, Radak's medieval
+Book of Roots (2,101 roots); Levita's sixteenth-century glosses on it,
+**`levita-animadversions`** (501, each opening Radak's root);
+**`krupnik`**, Krupnik and Silbermann's Dictionary of the Talmud (20,177
+entries); and **`ben-yehuda-dictionary`**, Ben-Yehuda's Dictionary of
+Ancient and Modern Hebrew (22,248 entries).
 
 **The Classical Armenian Bible.** **`arak29-bible`** — the Bible in
 Classical Armenian in the Constantinople edition of 1895, as the Arak29
