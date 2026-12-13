@@ -1,0 +1,26 @@
+latin-wordnet-exeter:
+  adapter: Nabu::Adapters::LatinWordnetExeter
+  adopted: "2026-12-13"
+  axes: [classical]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 4 dictionary docs (one per part of speech, one
+                 # dictionary) → 74,787 entries: a 20,093 · n 38,785 ·
+                 # r 4,909 · v 11,000; 36,953 carry synsets (744,257
+                 # lemma–synset pairs), 37,834 are morphology-only rows (dry
+                 # parse 2026-12-13 of csv/ at commit a5620e46e8, about 30 s,
+                 # about 170 MB of entry text). Upstream's own count: 74,787
+                 # lemma rows across the four lemma tables — accepted 74,787,
+                 # skipped 0. No LiLa ids in the export: by spelling, 68,216
+                 # of the 74,787 rows (91.2%; 64,441 of 70,963 distinct
+                 # headwords) meet a form in the held lemma bank.
+  # Latin WordNet 2.0, the export of the Exeter database
+  # (latinwordnet.exeter.ac.uk) — the Latin WordNet as the Exeter project
+  # carried it on from Minozzi's original, with its own lemma table
+  # (morphology tag, principal parts, pronunciation). A second Latin sense
+  # shelf beside the CIRCSE revision, kept separate (another edition,
+  # another licence). Licence, README read 2026-12-13: "All data is made
+  # freely available under a Creative Commons Attribution-ShareAlike 4.0
+  # International (CC BY-SA 4.0) license." → attribution. The tables are
+  # named *.csv.bz2 but served as plain CSV. Frozen since the 2019-08-05
+  # export → manual.
+  sync_policy: manual
