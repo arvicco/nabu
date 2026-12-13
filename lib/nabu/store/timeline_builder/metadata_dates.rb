@@ -453,6 +453,9 @@ module Nabu
           "ottoman-ocr" => :structured, # each work's attributed composition era (class composition,
           #                               the adapter's COMPOSITION table) else its print year (class
           #                               edition; a Hijri-only label as its CE envelope); no place
+          "papygreek" => :structured, # document_meta's IDP/HGV writing-date envelope (one-sided
+          #                             where upstream gives one bound); place = the region
+          #                             label's country ("Egypt: U15" → Egypt)
           "papyri-ddbdp" => :structured, # the DCLP literary documents' header origDate
           #                                envelope + findspot (PapyriHeader); the DDbDP
           #                                texts carry no date/place keys — their rows are

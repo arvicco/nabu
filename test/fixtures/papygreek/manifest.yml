@@ -1,0 +1,23 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Files are github.com/papygreek/papygreek-treebanks at tag v3.0, whole and
+# byte-verbatim (README.md lists them and their roles).
+source: papygreek
+adapter_test: test/adapters/papygreek_test.rb
+retrieved: 2026-12-13
+files:
+  - path: documentary/upz/upz.1.29.xml
+    url: https://raw.githubusercontent.com/papygreek/papygreek-treebanks/v3.0/documentary/upz/upz.1.29.xml
+    whole: true
+    trim: none
+  - path: documentary/upz/upz.1.49.xml
+    url: https://raw.githubusercontent.com/papygreek/papygreek-treebanks/v3.0/documentary/upz/upz.1.49.xml
+    whole: true
+    trim: none
+  - path: documentary/o.claud/o.claud.2.236.xml
+    url: https://raw.githubusercontent.com/papygreek/papygreek-treebanks/v3.0/documentary/o.claud/o.claud.2.236.xml
+    whole: true
+    trim: none
+  - path: documentary/p.cair.zen/p.cair.zen.1.59085.xml
+    url: https://raw.githubusercontent.com/papygreek/papygreek-treebanks/v3.0/documentary/p.cair.zen/p.cair.zen.1.59085.xml
+    whole: true
+    trim: none

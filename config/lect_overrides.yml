@@ -159,6 +159,11 @@ sources:
     # P61-3 (D60-b): Demotic papyri held as Latin transliteration — the
     # surface claim; the artifact's Egyd rides config/artifact_scripts.yml.
     egy-Egyd: { lect: "egy~latn", tier: certain }
+  papygreek:
+    # The PapyGreek Treebanks: Greek documentary papyri and ostraca,
+    # ca. 300 BCE–700 CE — the papyri-ddbdp reading of the same documents
+    # (approximation: the late Roman and Byzantine tail is post-Koine).
+    grc: { lect: "grc:koi", tier: approximation }
   perseus-greek:
     # Classical canon — approximation; Homer refines to grc:hom per-doc.
     grc: { lect: "grc:cla", tier: approximation }

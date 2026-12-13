@@ -5600,3 +5600,43 @@ sources:
       "Mediale Sonderform": "a medium class (\"special media forms\"), a parent category carried by 3
         texts with no leaf genre — a form of transmission, not a kind"
       "Flugblatt": "the broadsheet: a medium of transmission, not a kind (1 text)"
+  papygreek:          # census 2026-12-13 (the dry parse of all 558 v3.0 files): each hand's text type,
+    #                   EVWRIT's three-level list (hypercategory, category, subcategory), cut at parse
+    #                   time to "<HYPERCATEGORY>: <category>" and the document's distinct labels
+    #                   " | "-joined in metadata "genre" (the hypercategory decides the letter subs).
+    #                   Counts = documents carrying the label.
+    metadata: genre
+    map:
+      "PRIVATE: Letter": letter/private          # 249
+      "BUSINESS: Letter": letter                 # 104 — business correspondence: neither private nor official
+      "ADMINISTRATION: Letter": letter/official  # 46 — official correspondence, recommendations
+      "ADMINISTRATION: Petition": legal/petition # 67 — hypomnemata, enteuxeis to the king and queen
+      "LAW: Contract": legal/contract            # 33 — loans, sales, marriage, apprenticeship
+      "BUSINESS: Offer": legal/contract          # 1 — an offer to lease, the contract's first half
+      "LAW: Acknowledgement": legal/contract     # 1 — the acknowledgement of a debt or receipt, a cheirographon
+      "LAW: Report": legal/court                 # 6 — reports of legal proceedings
+      "LAW: Declaration": legal                  # 2 — sworn declarations
+      "BUSINESS: Receipt": administrative/receipt        # 7 — payments
+      "ADMINISTRATION: Receipt": administrative/receipt  # 6 — tax receipts
+      "BUSINESS: Account": administrative/account        # 3
+      "BUSINESS: Register": administrative/register      # 2 — registers of contracts
+      "LAW: Registration": administrative/register       # 2
+      "LAW/ADMINISTRATION: Registration": administrative/register  # 2
+      "ADMINISTRATION: Declaration (apographè)": administrative/register  # 2 — census and property
+      #                                            returns, filed into the registers they feed
+      "PRIVATE: List": administrative/list       # 1
+      "ADMINISTRATION: List": administrative/list  # 1
+      "ADMINISTRATION: Order": administrative    # 5 — orders to pay or deliver
+      "BUSINESS: Order": administrative          # 3
+      "LAW/ADMINISTRATION: Order (law/administration)": administrative  # 1
+      "ADMINISTRATION: Response (official - ypographè)": administrative  # 4 — the official's subscribed
+      #                                            reply on a petition
+      "ADMINISTRATION: Report": administrative   # 3
+      "ADMINISTRATION: Notice": administrative   # 3
+      "ADMINISTRATION: Notification": administrative  # 1
+      "ADMINISTRATION: Memorandum (official)": administrative  # 2
+      "PRIVATE: Memorandum (private)": letter/private  # 3 — a hypomnema-form note to a person
+      "RELIGION: Dream": divination              # 3 — dreams written down at the Memphis Serapeum
+      #                                            for their meaning (UPZ), the omen record
+      "UNCERTAIN: Mixed": unknown                # 2 — upstream's own "cannot determine"
+      "UNCERTAIN: Uncertain": unknown            # 2
