@@ -20,7 +20,9 @@ module Nabu
       #   held, remaining  the crawl ledger's counts ("?" unknown)
       #   unloaded    the unloaded backlog ("≤N" an upper bound, "0" all
       #               loaded, "—" unmeasured)
-      #   approval    time left on an approval in force, "spent", or "none"
+      #   approval    time left on an approval in force, "spent", or "none";
+      #               "—" on a complete crawl (its approval's unused budget
+      #               is no clock — nothing is pending)
       #   last event  the event's date and one word (EVENT_WORDS)
       module Table
         FAILED_MARK = "!"
@@ -69,8 +71,8 @@ module Nabu
         def cells_of(row)
           state = RunRoster::LABELS.fetch(row.state, row.state)
           state = "#{state} #{FAILED_MARK}" if failed?(row)
-          [row.slug, state, number(row.held), number(row.remaining), unloaded(row), approval(row.approval),
-           event(row)]
+          [row.slug, state, number(row.held), number(row.remaining), unloaded(row),
+           row.state == "complete" ? "—" : approval(row.approval), event(row)]
         end
 
         def line(cells, widths)

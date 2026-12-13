@@ -105,7 +105,7 @@ class RunRosterTableTest < Minitest::Test
     assert_match(/  zenon +stopped +9 +3 +0 +spent +2026-12-10 stopped\z/, cell.call("zenon"))
     assert_match(/  bnf-gallica +stopped +300 +12 +— +none +2026-12-10 zero-yield\z/, cell.call("bnf-gallica"))
     assert_match(/  archive-org +suspended +\? +\? +— +none +—\z/, cell.call("archive-org"))
-    assert_match(/  hathi +complete +4,500 +0 +0 +none +2026-12-10 exhausted\z/, cell.call("hathi"))
+    assert_match(/  hathi +complete +4,500 +0 +0 +— +2026-12-10 exhausted\z/, cell.call("hathi"))
     assert_match(/ 2026-12-10 loaded\z/, cell.call("ecodices"))
     assert_match(/ 2026-12-10 zero-yield\z/, cell.call("polona"))
     assert_match(/ 2026-12-10 zero-yield\z/, cell.call("ndl-kotenseki"))
@@ -143,6 +143,25 @@ class RunRosterTableTest < Minitest::Test
     def tty.winsize = [50, 132]
     assert_equal 132, T.width(io: tty)
     assert_equal T.render(rows, width: 100), R.table(rows)
+  end
+
+  # A complete crawl has nothing pending: its approval's unused budget is
+  # not a clock, so the table shows a dash, and the detail forms name the
+  # budget as unused.
+  def test_a_complete_row_shows_no_approval_time_and_the_detail_says_unused
+    approval = R::Approval.new(id: "a9", in_force: true, note: "1h28m left")
+    done = row("arak", "complete", held: 7, remaining: 0, event: "slice books: cone_exhausted, +0 held, held 7",
+                                   approval: approval)
+    cells = T.render([done]).lines(chomp: true)[2]
+    assert_match(/\A  arak +complete +7 +0 +— +— +2026-12-10 exhausted\z/, cells)
+    refute_match(/left/, cells)
+
+    assert_match(/^approval: +a9: 1h28m unused \(the crawl is complete\)$/, R.detail(done))
+    assert_match(/approval: a9: 1h28m unused \(the crawl is complete\)/, R.render([done]))
+
+    open = row("open", "stopped", held: 7, remaining: 3, approval: approval)
+    assert_match(/ 1h28m left/, T.render([open]).lines(chomp: true)[2], "an unfinished crawl keeps its clock")
+    assert_match(/approval: +a9 in force \(1h28m left\)/, R.detail(open))
   end
 
   # --detail keeps the two-line form: the same summary, two lines per crawl
