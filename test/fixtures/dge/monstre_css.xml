@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="xdge_xml.css" type="text/css"?>
+<?xml-model href="xdge.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xml:id="monstre" xml:lang="spa" xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>DGE en línea (7)</title>
+        <author>Diccionario Griego-Español</author>
+        <principal>Sabine Thuillier</principal>
+        <respStmt>
+          <resp>2012-2014: specification, encoding</resp>
+          <name>Sabine Thuillier (DGE)</name>
+        </respStmt>
+        <respStmt>
+          <resp>2012: data conversion, encoding</resp>
+          <name>Juan Rodríguez Somolinos (DGE)</name>
+        </respStmt>
+        <respStmt>
+          <resp>2012-2013: XML validations/transformations</resp>
+          <name>Frédéric Glorieux</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>CSIC</publisher>
+        <address>
+          <addrLine>C/ Albasanz, 26-28</addrLine>
+          <addrLine>28037 Madrid</addrLine>
+          <addrLine>tel. : +34 91 602 23 00</addrLine>
+          <addrLine>http://dge.cchs.csic.es/</addrLine>
+          <addrLine>dge@cchs.csic.es</addrLine>
+        </address>
+        <availability status="restricted">
+          <licence target="http://creativecommons.org/licenses/by-nc-sa/3.0/es/"> The contents may be copied, distributed and publicly communicated under the following conditions: Non-Commercial: We want to encourage scholarly and scientific use of our electronic resources; Share Alike: We allow derivative works to be created as long as they are subject to the same license; Attribution: We ask that any reference, copy or derivative publication of these resources include: a link to the URL of the latest version of the resource on our website; the date of the file consulted. Indication of the license for use and distribution should be expressly stated in this way when necessary. </licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="equiv"><title>Diccionario Griego-Español, vol. VII</title> Madrid: Consejo Superior de Investigaciones Científicas 2009</bibl>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <entry ana="subst" xml:id="ἀγχιστεύς">
+        <!-- Pour caractères merdiques  e1b0 -->
+        <form>
+          <orth type="lemma">ἀγχιστεύς</orth>
+          <gramGrp>-έως, ὁ</gramGrp>
+          <form type="grafia">nom. plu. ἀγχιστς
+            <bibl><title>PDura</title> <biblScope>12.5</biblScope> <note>(<date>III d.C.</date>)</note></bibl>
+          </form>
+        </form>
+        <sense rend="num">
+          <num>1</num>
+          <def>pariente próximo por consanguinidad</def>
+          <bibl><author>Hdt.</author><biblScope>5.80</biblScope></bibl>,
+          <cit>
+            <quote xml:lang="grc">συγγενὴς ἀ.</quote>
+            <bibl><author>Luc.</author><title>Tim.</title><biblScope>51</biblScope></bibl>,
+          </cit>
+          <cit>
+            <quote xml:lang="grc">τοῖς συνγενεῦσι καὶ ἀνχιστεῦσι πᾶσι</quote>
+            <bibl><title>IKais.Lyk.</title><biblScope>61</biblScope></bibl>.
+          </cit>
+        </sense>
+        <sense rend="num">
+          <num>2</num>
+          <def>heredero legal</def>
+          <bibl><author>Hierocl.</author><title>in CA</title> <biblScope>5</biblScope></bibl>, cf.
+          <bibl><title>SB</title> <biblScope>7462.11</biblScope> <note>(<date>I d.C.</date>)</note></bibl>,
+          <bibl><title>PDura</title> <biblScope rend="lc">12.5</biblScope> <note rend="lc">(<date>III d.C.</date>)</note></bibl>,
+          <bibl><title>Exc.Cas.</title><biblScope>3</biblScope></bibl>.
+        </sense>
+        <sense rend="num">
+          <num>3</num>
+          <usg>en AT <hi>go’el</hi> pariente obligado por levirato a casarse con la cuñada o pariente próxima</usg>,
+          <bibl><author>LXX</author> <title>Ru.</title><biblScope>4.8</biblScope></bibl>.
+        </sense>
+      </entry>
+    </body>
+  </text>
+</TEI>

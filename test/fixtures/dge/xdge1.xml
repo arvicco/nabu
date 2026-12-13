@@ -1,0 +1,632 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet href="xdge_xml.css" type="text/css"?><?oxygen RNGSchema="xdge.rng" type="xml"?><TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="xdge1" xml:lang="spa">
+    <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>DGE en línea (1)</title>
+        <author>Diccionario Griego-Español</author>
+        <principal>Sabine Thuillier</principal>
+        <respStmt>
+          <resp>2012-2014: specification, encoding</resp>
+          <name>Sabine Thuillier (DGE)</name>
+        </respStmt>
+        <respStmt>
+          <resp>2012: data conversion, encoding</resp>
+          <name>Juan Rodríguez Somolinos (DGE)</name>
+        </respStmt>
+        <respStmt>
+          <resp>2012-2013: XML validations/transformations</resp>
+          <name>Frédéric Glorieux</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>CSIC</publisher>
+        <address>
+          <addrLine>C/ Albasanz, 26-28</addrLine>
+          <addrLine>28037 Madrid</addrLine>
+          <addrLine>tel. : +34 91 602 23 00</addrLine>
+          <addrLine>http://dge.cchs.csic.es/</addrLine>
+          <addrLine>dge@cchs.csic.es</addrLine>
+        </address>
+        <availability status="restricted">
+          <licence target="http://creativecommons.org/licenses/by-nc-sa/3.0/es/"> The contents may be copied, distributed and publicly communicated under the following conditions: Non-Commercial: We want to encourage scholarly and scientific use of our electronic resources; Share Alike: We allow derivative works to be created as long as they are subject to the same license; Attribution: We ask that any reference, copy or derivative publication of these resources include: a link to the URL of the latest version of the resource on our website; the date of the file consulted. Indication of the license for use and distribution should be expressly stated in this way when necessary. </licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl><title>Diccionario Griego-Español, vol. I</title> Madrid: Consejo Superior de Investigaciones Científicas 1991</bibl>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <entry ana="NP" xml:id="Α">
+        <form>
+          <orth type="lemma">Α</orth>
+          <orth type="lemma">α</orth>
+          <gramGrp>τό</gramGrp>
+        </form>
+        <dictScrap>
+          <usg>indecl.</usg>
+        </dictScrap>
+        <sense rend="num" xml:id="Α_I">
+          <num>I</num>
+          <usg>en el sistema graf. y fonológico</usg>
+          <def>alfa</def><milestone unit="label"/>
+          <cit>
+            <quote xml:lang="grc">διαφέρει γὰρ τὸ μὲν Α τοῦ Ν σχήματι</quote>
+            <bibl><author>Arist.</author><title>Metaph.</title><biblScope>985<hi rend="sup">b</hi>16</biblScope></bibl> (=<bibl type="equiv"><author>Leucipp.</author><biblScope>A 6</biblScope></bibl>).
+          </cit>
+        </sense>
+        <sense rend="num" xml:id="Α_II">
+          <num>II</num>
+          <usg>como numeral</usg><milestone unit="label"/>
+          <sense rend="num" xml:id="Α_II1">
+            <num>1</num>
+            <def>uno</def>,
+            <def>primero</def><milestone unit="label"/>,
+            <bibl><title>IG</title> <biblScope>9<hi rend="sup">2</hi>.718.11</biblScope> <note>(<placeName>Calio</placeName> <date>V a.C.</date>)</note></bibl> (se distingue de la letra por diferente posición y signos diacríticos: *, Ᾱ, ᾱ, Αʹ, αʹ).
+          </sense>
+          <sense rend="num" xml:id="Α_II2">
+            <num>2</num>
+            <usg>c. otros signos diacríticos (͵ᾱ, ʹΑ)</usg>
+            <def>mil</def><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">πλάτος καὶ μῆκος ὀργυιῶν, ᾱ ποιοῦσι λίτρας σ̅</quote>
+              <bibl><author>Hero</author> <title>Geom.</title><biblScope>4.15</biblScope></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="Α_II3">
+            <num>3</num>
+            <usg>fig.</usg>
+            <def>principio</def><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">ἐγώ εἰμι τὸ Α καὶ τὸ Ω</quote>
+              <bibl><title>Apoc.</title><biblScope>1.8</biblScope> <note>(var.)</note></bibl>,
+            </cit>
+            <cit>
+              <usg>cf. en símbolo</usg>
+              <bibl><title>PMasp.</title><biblScope>4.21</biblScope> <note>(<date>VI d.C.</date>)</note></bibl>.
+            </cit>
+          </sense>
+        </sense>
+        <sense rend="num" xml:id="Α_III">
+          <num>III</num><milestone unit="label"/>
+          <sense rend="num" xml:id="Α_III1">
+            <num>1</num>
+            <usg>para representar en notación, algebraica o no, cualquier número o magnitud</usg>
+            <def>x</def><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">τρεῖς ἀνάλογον ἔστωσαν ὅροι οἱ Α Β Γ</quote>
+              <quote xml:lang="spa">sean x y z tres términos en proporción geométrica</quote>
+              <bibl><author>Papp.</author><biblScope>p.88</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">ἔστω σύμμετρα μεγέθεα Α Β, ὧν κέντρα Α Β</quote>
+              <quote xml:lang="spa">sean xy magnitudes conmensurables, cuyos centros son xy</quote>
+              <bibl><author>Archim.</author><title>Aequil.</title><biblScope>6</biblScope></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="Α_III2">
+            <num>2</num>
+            <usg>para representar un punto geométrico</usg>
+            <def>A</def><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">ἴσαι αἱ (γραμμαί) ἐφ' ὧν ΑΑ ΒΒ ἀλλήλαις</quote>
+              <quote xml:lang="spa"><hi>(sean) </hi>las<hi> (líneas) </hi>AA, BB iguales entre sí</quote>
+              <bibl><author>Arist.</author><title>EN</title> <biblScope>1132<hi rend="sup">b</hi>6</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">ἔστω τρίγωνον ὀρθογώνιον τὸ Α Β Γ ὀρθὴν ἔχον τὴν ὑπὸ Β Α Γ γωνίαν</quote>
+              <quote xml:lang="spa">sean A B C un triángulo rectángulo que tiene el ángulo recto B A C</quote>
+              <bibl><author>Euc.</author><biblScope>1.47</biblScope></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="Α_III3">
+            <num>3</num>
+            <usg>fil. para simbolizar una proposición</usg><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">ἡ Α Β πρότασις</quote>
+              <bibl><author>Arist.</author><title>APr.</title><biblScope>25<hi rend="sup">a</hi>14</biblScope></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="Α_III4">
+            <num>4</num>
+            <usg>para sintetizar en una fórmula casos típicos de enfermedad</usg><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">τὸ μὲν α δηλοῖ ἀποφθοράν, ἀπώλειαν</quote>
+              <bibl><author>Gal.</author><biblScope>17(1).612</biblScope></bibl>,
+            </cit>
+            <cit>
+              <usg>cf.</usg>
+              <quote xml:lang="grc">ΠΙΘΔΨΑ</quote>
+              <bibl><author>Hp.</author><title>Epid.</title><biblScope>3.1.10</biblScope> <note>(ap. crít.)</note></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="Α_III5">
+            <num>5</num>
+            <usg>frec. en ostr. tebanos ᾱ como símbolo para la fórmula</usg><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">ὀνόματος κληρονόμων</quote>
+              <quote xml:lang="spa">en el nombre de los herederos</quote>,
+              <bibl><title>OBodl.</title><biblScope>1238.3</biblScope> <note rend="add">(<date>II d.C.</date>)</note> en <title>BL</title> <biblScope>7.298</biblScope></bibl>,
+              <bibl><title>Ostr.</title><biblScope>939.3</biblScope> <note rend="add">(<date>II d.C.</date>)</note> en <title>BL</title> <biblScope>7.302</biblScope></bibl>,
+              <bibl><title>SB</title> <biblScope>11546</biblScope> <note>(<del>todos </del><date>II d.C.</date>)</note></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="Α_III6">
+            <num>6</num>
+            <usg>prob. en guiones teatrales, para marcar el cambio de personaje, escrita al margen con o sin signos diacríticos (α¯, A) op. a β¯, γ¯, etc.</usg><milestone unit="label"/>
+            <bibl><title>PHib.</title><biblScope>180</biblScope> <note>(<date>III a.C.</date>)</note></bibl>,
+            <bibl><title>POxy.</title><biblScope>2458</biblScope></bibl> (=<bibl type="equiv"><author>E.</author><title>Fr.</title><biblScope>448a</biblScope></bibl>).
+          </sense>
+          <sense rend="num" xml:id="Α_III7">
+            <num>7</num>
+            <usg>en táctica, para designar a los soldados que componen la fila más larga en una formación en rombo</usg><milestone unit="label"/>,
+            <bibl><author>Ascl.</author><title>Tact.</title><biblScope>7.6</biblScope></bibl>.
+          </sense>
+        </sense>
+        <sense rend="num" xml:id="Α_IV">
+          <num>IV</num>
+          <usg>como sonido mágico (incluso, tal vez, en una especie de notación musical) en abracadabras</usg><milestone unit="label"/>
+          <bibl><title>PMag.</title><biblScope>1.13</biblScope></bibl>,
+          <cit>
+            <usg>y otras fórmulas mágicas, repetida</usg>
+            <quote xml:lang="grc">αααααα</quote>
+            <bibl><title>PMag.</title><biblScope>2.96</biblScope></bibl>,
+            <bibl><title rend="add">PMag.</title><biblScope>13.79</biblScope></bibl>,
+          </cit>
+          <cit>
+            <usg>frec. en series alfabéticas y vocálicas</usg>
+            <quote xml:lang="grc">αεηιουω</quote>,
+            <usg>etc.</usg>
+            <bibl><title>PMag.</title><biblScope>13.905</biblScope></bibl>.
+          </cit>
+        </sense>
+        <sense rend="num" xml:id="Α_V">
+          <num>V</num><milestone unit="label"/>
+          <sense rend="num" xml:id="Α_V1">
+            <num>1</num>
+            <usg>para representar una</usg>
+            <def>sílaba breve</def>
+            <usg>en un esquema métrico</usg><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">βαβα βααβ αββαα</quote>
+              <usg>(el epicoriambo o endecasílabo sáfico)</usg>,
+              <bibl><author>Heph.</author><biblScope>14.1</biblScope></bibl>, cf.
+              <bibl><author rend="add">Heph.</author><biblScope>14.3-7</biblScope></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="Α_V2">
+            <num>2</num>
+            <usg>como notación musical</usg><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">α καὶ βαρεῖα</quote>
+              <usg>la nota más aguda en el modo hipereolio según el género diatónico</usg>,
+              <bibl><author>Alyp.</author><biblScope>p.374</biblScope></bibl>. 
+            </cit><xr><lbl>Cf.</lbl> <ref>ἄλφα</ref></xr>.
+          </sense>
+        </sense>
+      </entry>
+      <entry ana="afix" xml:id="ἀ-2">
+        <form>
+          <orth type="lemma">2 ἀ-</orth>
+          <form type="prosodia">[ᾰ]</form>
+        </form>
+        <sense xml:id="ἀ-2_1">
+          <usg>prefijo intensivo</usg>
+          <def>muy</def>,
+          <def>mucho</def>
+          <cit>
+            <quote xml:lang="grc">ἀτενής</quote>
+            <bibl><author>S.</author><title>Ant.</title><biblScope>826</biblScope></bibl>,
+          </cit>
+          <cit>
+            <quote xml:lang="grc">ἄεδνον· πολύφερνον</quote>
+            <bibl><author>Hsch.</author></bibl>; 
+          </cit><xr><lbl>cf.</lbl> <ref>ἀλίγκιος</ref>, <ref>ἄμοτον</ref></xr>.
+        </sense>
+        <etym><xr><lbl>Cf.</lbl> <ref>ἁ-</ref></xr>.</etym>
+      </entry>
+      <entry type="gloss" xml:id="ἀαδεῖν">
+        <form>
+          <orth type="lemma">ἀαδεῖν·</orth>
+        </form>
+        <sense xml:id="ἀαδεῖν_1">
+          <cit>
+            <quote xml:lang="grc">ὀχλεῖν, ἀπορεῖν</quote>
+            <bibl><title>Et.Gud.</title></bibl>, cf.
+            <bibl><author>Hsch.</author></bibl>,
+            <bibl><author>Phot.</author><biblScope><foreign xml:lang="grc">α</foreign> 5</biblScope></bibl>.
+          </cit>
+        </sense>
+        <etym>Prob. ἀ- priv. + contaminación de la r. que se encuentra en ἅδην y de la de ἡδύς q.u.</etym>
+      </entry>
+      <entry type="dmic" xml:id="ἀϜαλαλκάνα">
+        <form>
+          <orth type="lemma">*ἀϜαλαλκάνα</orth>
+        </form>
+        <bibl type="dmic"><title>DMic.</title> <biblScope><hi>a-wa-ra-ka-na</hi></biblScope> (??).</bibl>
+      </entry>
+      <entry ana="subst" xml:id="ἀγκών">
+        <form>
+          <orth type="lemma">ἀγκών</orth>
+          <gramGrp>-ῶνος, ὁ</gramGrp>
+          <form type="morfologia">[dat. plu. ἀγκάσι
+            <bibl><author>Opp.</author><title>H.</title><biblScope>2.315</biblScope></bibl>,
+            <bibl><title>AP</title> <biblScope>12.200</biblScope> (<author>Strat.</author>)</bibl>]
+          </form>
+        </form>
+        <sense rend="num" xml:id="ἀγκών_I">
+          <num>I</num>
+          <usg>anat.</usg><milestone unit="label"/>
+          <sense rend="num" xml:id="ἀγκών_I1">
+            <num>1</num>
+            <def>codo</def><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">χερμαδίῳ ἀγκῶνα τυχὼν μέσον</quote>
+              <bibl><title>Il.</title><biblScope>5.582</biblScope></bibl>, cf.
+              <bibl><title rend="add">Il.</title><biblScope>20.479</biblScope></bibl>,
+              <bibl><author>E.</author><title>Cyc.</title><biblScope>563</biblScope></bibl>,
+              <bibl><author>Hp.</author><title>Fract.</title><biblScope>3</biblScope></bibl>,
+              <bibl><author rend="add">Hp.</author><title>Off.</title><biblScope>3</biblScope></bibl>,
+              <bibl><author>Herod.</author><biblScope>5.25</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">ἀγκῶνι νύττειν</quote>
+              <quote xml:lang="spa">dar un codazo</quote>,
+              <bibl><title>Od.</title><biblScope>14.485</biblScope></bibl>, cf.
+              <bibl><author>Pl.</author><title>Amat.</title><biblScope>132b</biblScope></bibl>,
+              <bibl><author>D.</author><biblScope>54.9</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">ὀρθωθεὶς δ' ἐπ' ἀγκῶνος</quote>
+              <quote xml:lang="spa">apoyándose<hi>, </hi>incorporándose sobre el codo<hi> (el que está echado)</hi></quote>
+              <bibl><title>Il.</title><biblScope>10.80</biblScope></bibl>, cf.
+              <bibl><author>Nonn.</author><title>D.</title><biblScope>10.365</biblScope></bibl>,
+            </cit>
+            <cit>
+              <usg>para comer o beber</usg>,
+              <bibl><author>Call.</author><title>Fr.</title><biblScope>191.43</biblScope></bibl>,
+              <bibl><author>Luc.</author><title>Lex.</title><biblScope>6</biblScope></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_I2">
+            <num>2</num>
+            <def>ángulo</def> o
+            <def>pliegue</def> interno entre brazo y antebrazo<milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">ἦ καὶ ἐπ' ἀγκῶνος κεφαλὴν σχέθεν</quote>
+              <quote xml:lang="spa">dijo y levantó la cabeza por encima del brazo doblado<hi> (sobre el que prob. se apoyaba para dormir en el suelo)</hi></quote>
+              <bibl><title>Od.</title><biblScope>14.494</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">τάμνειν χρὴ τὴν ἐν τῷ ἀγκῶνι φλέβα</quote>
+              <bibl><author>Hp.</author><title>Acut.</title><biblScope>22</biblScope></bibl>, cf.
+              <bibl><author rend="add">Hp.</author><title>Epid.</title><biblScope>3.17.8</biblScope></bibl>,
+            </cit>
+            <cit>
+              <usg>para limpiarse los mocos</usg>,
+              <bibl><author>Bio Bor.</author><biblScope>1A</biblScope></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_I3">
+            <num>3</num>
+            <def>brazo</def><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">μέσην περὶ παῖδα βαλὼν ἀγκῶνα</quote>
+              <quote xml:lang="spa">echando a la joven el brazo a la cintura</quote>
+              <bibl><author>Thgn.</author><biblScope>265</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">ἐς δ' ὑγρὸν ἀγκῶνα προσπτύσσεται</quote>
+              <bibl><author>S.</author><title>Ant.</title><biblScope>1237</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">πολλά μοι ὑπ' ἀγκῶνος ὠκέα βέλη</quote>
+              <quote xml:lang="spa"><hi>(llevo) </hi>muchas rápidas flechas bajo el brazo</quote>
+              <bibl><author>Pi.</author><title>O.</title><biblScope>2.83</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">ἦραν αὐτὴν τῶν ἀγκώνων</quote>
+              <quote xml:lang="spa">la cogieron por los brazos</quote>
+              <bibl><author>Herm.</author><title>Vis.</title><biblScope>1.4.3</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">ἐμὲ ... δήσαντες τῶν ἀγκώνων</quote>
+              <bibl><title>PCair.Zen.</title><biblScope>659.6</biblScope> <note>(<date>III d.C.</date>)</note></bibl>
+            </cit>
+            <sense xml:id="ἀγκών_I3-1">
+              <pc>;</pc>
+              <usg>fig.</usg>
+              <cit>
+                <quote xml:lang="grc">Νίκας ἐν ἀγκώνεσσι πίτνων</quote>
+                <bibl><author>Pi.</author><title>N.</title><biblScope>5.42</biblScope></bibl>
+              </cit>
+            </sense>
+            <sense xml:id="ἀγκών_I3-2">
+              <pc>;</pc>
+              <def>brazo</def> op. al antebrazo
+              <cit>
+                <quote xml:lang="grc">βραχίονος δὲ ὦμος, ἀγκών, ὠλέκρανον, πῆχυς, χείρ</quote>
+                <quote xml:lang="spa">el brazo consta de hombro, brazo, codo, antebrazo y mano</quote>
+                <bibl><author>Arist.</author><title>HA</title> <biblScope>493<hi rend="sup">b</hi>27</biblScope></bibl>,
+                <bibl><author rend="add">Arist.</author><title>PA</title> <biblScope>688<hi rend="sup">a</hi>3</biblScope></bibl>,
+              </cit>
+              <cit>
+                <quote xml:lang="grc">καὶ οἷς βραχεῖς οἱ ἀγκῶνες καὶ μηροὶ ὡς ἐπὶ τὸ πολύ</quote>
+                <quote xml:lang="spa">los que tienen los brazos cortos también por lo general tienen los muslos cortos</quote>
+                <bibl><author>Arist.</author><title>HA</title> <biblScope>493<hi rend="sup">b</hi>24</biblScope></bibl>.
+              </cit>
+            </sense>
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_I4">
+            <num>4</num>
+            <def>codillo</def><milestone unit="label"/>
+            <cit>
+              <usg>de los animales</usg>,
+              <bibl><author>X.</author><title>Cyn.</title><biblScope>4.1</biblScope></bibl>.
+            </cit>
+          </sense>
+        </sense>
+        <sense rend="num" xml:id="ἀγκών_II">
+          <num>II</num><milestone unit="label"/>
+          <sense rend="num" xml:id="ἀγκών_II1">
+            <num>1</num>
+            <def>esquina</def>,
+            <def>rincón</def><milestone unit="label"/>
+            <cit>
+              <usg>de la muralla</usg>
+              <quote xml:lang="grc">ἀγκὼν τείχεος</quote>
+              <bibl><title>Il.</title><biblScope>16.702</biblScope></bibl>, cf.
+              <bibl><author>Hdt.</author><biblScope>1.180</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">ἀγκῶνα μέσον μακρόν</quote>
+              <bibl><author>Apollod.</author><title>Poliorc.</title><biblScope>188.5</biblScope></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_II2">
+            <num>2</num>
+            <def>ángulo</def>,
+            <def>región</def>,
+            <def>zona</def><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">ἑσπέριοι ἀγκῶνες</quote>
+              <bibl><author>S.</author><title>Ai.</title><biblScope>805</biblScope></bibl>,
+            </cit>
+            <cit>
+              <quote xml:lang="grc">σπινθῆρι μεσημβρινὸς ἔζεεν ἀγκών</quote>
+              <bibl><author>Nonn.</author><title>D.</title><biblScope>6.223</biblScope></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_II3">
+            <num>3</num>
+            <usg>plu.</usg>
+            <def>puntas<hi> de tierra que forman una bahía</hi></def><milestone unit="label"/>,
+            <bibl><author>Str.</author><biblScope>12.8.19</biblScope></bibl>.
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_II4">
+            <num>4</num>
+            <def>recodo</def>,
+            <def>meandro<hi> de ríos y canales</hi></def><milestone unit="label"/>
+            <cit>
+              <quote xml:lang="grc">ἀγκῶνα προσχώσαντα τὸ μὲν ἀρχαῖον ῥέεθρον ἀποξηρῆναι</quote>
+              <bibl><author>Hdt.</author><biblScope>2.99</biblScope></bibl>, cf.
+              <bibl><title>PTeb.</title><biblScope>826.64</biblScope> <note>(<date>II a.C.</date>)</note></bibl>,
+              <bibl><author>Sch.</author><author>Pl.</author><title>Phdr.</title><biblScope>257d</biblScope></bibl>,
+              <bibl><author>Zen.</author><biblScope>2.92</biblScope></bibl> (para explicar γλυκὺς ἀγκών v. 
+            </cit><hi>infra</hi> <xr><ref><num>II 5</num></ref></xr>)
+            <sense xml:id="ἀγκών_II4-1">
+              <pc>;</pc>
+              <def>dársena</def>
+              <bibl><author>Sch.</author><author>Ar.</author><title>Ach.</title><biblScope>96a</biblScope></bibl>,
+              <bibl><title>PPetr.</title><biblScope>2.13(5).2</biblScope> <note>(<date>III a.C.</date>)</note></bibl>.
+            </sense>
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_II5">
+            <num>5</num>
+            <usg>γλυκὺς ἀγκών</usg>
+            <def>dulce rincón</def>
+            <usg>lugar donde fueron entregadas las mujeres lidias a los esclavos</usg><milestone unit="label"/>,
+            <bibl><author>Clearch.</author><biblScope>43a</biblScope></bibl>,
+            <bibl><author rend="add">Clearch.</author><biblScope><num rend="add">43</num>b</biblScope></bibl>
+            <sense xml:id="ἀγκών_II5-1">
+              <pc>;</pc>
+              <usg>fig. dicho por un viejo a una flautista</usg>
+              <cit>
+                <quote xml:lang="grc">ὦ γλυκὺς ἀγκών</quote>
+                <bibl><author>Pl.Com.</author><biblScope>195</biblScope></bibl>
+              </cit>
+            </sense>
+            <sense xml:id="ἀγκών_II5-2">
+              <pc>;</pc>
+              <cit>
+                <usg>como prov. c. el significado de decir lo contrario de lo que se piensa, expl. por el mismo Pl. como referencia a un peligroso recodo del Nilo llamado así por antífrasis</usg>,
+                <bibl><author>Pl.</author><title>Phdr.</title><biblScope>257d</biblScope></bibl>, cf.
+                <bibl><author>Sch.</author><author>Pl.</author><title>Phdr.</title><biblScope>257d</biblScope></bibl>,
+                <bibl><author>Zen.</author><title>Ath.</title><biblScope>2.102</biblScope></bibl>.
+              </cit>
+            </sense>
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_II6">
+            <num>6</num>
+            <def>cima<hi> de un monte</hi></def><milestone unit="label"/>
+            <bibl><title>Fr.Lex.III</title></bibl>.
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_II7">
+            <num>7</num>
+            <def>ángulo</def><milestone unit="label"/>
+            <cit>
+              <usg>del cartabón</usg>,
+              <bibl><author>Vitr.</author><biblScope>8.5.1</biblScope></bibl>.
+            </cit>
+          </sense>
+        </sense>
+        <sense rend="num" xml:id="ἀγκών_III">
+          <num>III</num>
+          <usg>de ciertos objetos</usg><milestone unit="label"/>
+          <sense rend="num" xml:id="ἀγκών_III1">
+            <num>1</num>
+            <def>brazo</def><milestone unit="label"/>
+            <cit>
+              <usg>de un trono</usg>,
+              <bibl><author>LXX</author> <title><hi>2</hi>Pa.</title><biblScope>9.18</biblScope></bibl>,
+              <bibl><author>Cael.Aur.</author><title>TP</title> <biblScope>2.1.46</biblScope></bibl>
+            </cit>
+            <sense xml:id="ἀγκών_III1-1">
+              <pc>;</pc>
+              <def>soporte</def>,
+              <def>abrazadera</def>
+              <cit>
+                <usg>de los cuernos de la cítara</usg>,
+                <bibl><author>Nic.</author><title>Al.</title><biblScope>562</biblScope></bibl>,
+                <bibl><author>Semus</author> <biblScope>1</biblScope></bibl>,
+                <bibl><author>Hsch.</author></bibl>
+              </cit>
+            </sense>
+            <sense xml:id="ἀγκών_III1-2">
+              <pc>;</pc>
+              <usg>de ciertas armas y máquinas de guerra</usg>,
+              <bibl><author>Ph.</author><title>Bel.</title><biblScope>53.40</biblScope></bibl>,
+              <bibl><author>Hero</author> <title>Bel.</title><biblScope>81.7</biblScope></bibl>
+            </sense>
+            <sense xml:id="ἀγκών_III1-3">
+              <pc>;</pc>
+              <usg>plu.</usg>
+              <def>listones</def> o
+              <def>codales</def>
+              <usg>en una máquina de ortopedia</usg>,
+              <bibl><author>Orib.</author><biblScope>49.4.9</biblScope></bibl>,
+              <bibl><author rend="add">Orib.</author><biblScope><num rend="add">49.4.</num>10</biblScope></bibl>.
+            </sense>
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_III2">
+            <num>2</num>
+            <def>vástago</def><milestone unit="label"/>
+            <cit>
+              <usg>del pistón (en el órgano de agua)</usg>,
+              <bibl><author>Vitr.</author><biblScope>10.8.1</biblScope></bibl>
+            </cit>
+            <sense xml:id="ἀγκών_III2-1">
+              <pc>;</pc>
+              <def>grapa</def> o
+              <def>abrazadera</def>
+              <cit>
+                <usg>para sujetar una pieza de madera de una máquina de guerra</usg>,
+                <bibl><author>Vitr.</author><biblScope>10.15.4</biblScope></bibl>,
+                <bibl><author>Bito</author> <biblScope>49.11</biblScope></bibl>.
+              </cit>
+            </sense>
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_III3">
+            <num>3</num>
+            <def>pértigo</def>,
+            <def>lanza</def><milestone unit="label"/>
+            <cit>
+              <usg>del carro</usg>
+              <bibl><title>PPetr.</title><biblScope>2.39h.4</biblScope> <note rend="add">(<date>III a.C.</date>)</note></bibl>,
+              <bibl><title rend="add">PPetr.</title><biblScope>3.49.8</biblScope> <note>(<del>ambos </del><date>III a.C.</date>)</note></bibl>.
+            </cit>
+          </sense>
+          <sense rend="num" xml:id="ἀγκών_III4">
+            <num>4</num>
+            <usg>arq.</usg>
+            <def>consola</def><milestone unit="label"/>
+            <bibl><author>Vitr.</author><biblScope>4.6.4</biblScope></bibl>.
+          </sense>
+        </sense>
+        <sense rend="num" xml:id="ἀγκών_IV">
+          <num>IV</num>
+          <usg>cierto</usg>
+          <def>vaso</def><milestone unit="label"/>
+          <bibl><author>Artem.</author><biblScope>1.74</biblScope></bibl>, cf. tal vez
+          <bibl><title>PBrooklyn</title> <biblScope>84.6</biblScope> <note>(<date>II/III d.C.</date>)</note></bibl>.
+        </sense>
+        <sense rend="num" xml:id="ἀγκών_V">
+          <num>V</num>
+          <usg>bot.</usg>
+          <def>abrótano macho</def>,
+          <def>Artemisia abrotanum<hi> L.</hi></def><milestone unit="label"/>,
+          <bibl><author>Dsc.</author><biblScope>3.24</biblScope></bibl>.
+        </sense>
+        <etym>De *<hi>ank</hi>- ‘curvo’ &lt; *<hi>H₂o/enk</hi>-, cf. het. <hi>ḫenk</hi>- ‘doblar’, que se encuentra en gr. ἄγκος (cf. ὄγκος), lat. <hi>uncus</hi> y <hi>ancus</hi>, ai. <hi>añcati</hi>, <hi>aṅkás</hi>, het. <hi>ḫink</hi>- ‘inclinarse’; con diversos alargamientos, en gr. ἀγκών, ἀγκύλος, ἀγκάλη, ἄγκυρα, etc.</etym>
+      </entry>
+      <entry ana="adj" xml:id="ἀγόμφιος">
+        <form>
+          <orth type="lemma">ἀγόμφιος</orth>
+          <gramGrp>-ον</gramGrp>
+        </form>
+        <sense xml:id="ἀγόμφιος_1">
+          <def>desdentado</def>
+          <cit>
+            <quote xml:lang="grc">ἀ. αἰών</quote>
+            <usg>de la vejez</usg>,
+            <bibl><author>Diocl.Com.</author><biblScope>14.4</biblScope></bibl>.
+          </cit>
+        </sense>
+      </entry>
+      <entry ana="adj" xml:id="ἄεδνος1">
+        <form>
+          <orth type="lemma">1 ἄεδνος</orth>
+          <gramGrp>-ον</gramGrp>
+        </form>
+        <sense rend="num" xml:id="ἄεδνος1_1">
+          <num>1</num>
+          <def>carente de dote</def>,
+          <def>privado de dote</def><milestone unit="label"/>
+          <bibl><author>Hsch.</author></bibl>,
+          <bibl><author>Eust.</author><biblScope>937.55</biblScope></bibl>.
+        </sense>
+        <sense rend="num" xml:id="ἄεδνος1_2">
+          <num>2</num><milestone unit="label"/>
+          <cit>
+            <quote xml:lang="grc">ἄ.· δεινός</quote>
+            <bibl><author>Hsch.</author></bibl>
+          </cit>
+        </sense>
+      </entry>
+      <entry ana="adj" xml:id="αἰακτός">
+        <form>
+          <orth type="lemma">αἰακτός</orth>
+          <gramGrp>-ή, -όν</gramGrp>
+        </form>
+        <sense rend="num" xml:id="αἰακτός_1">
+          <num>1</num>
+          <def>llorado</def>,
+          <def>lamentado</def><milestone unit="label"/>
+          <cit>
+            <quote xml:lang="grc">θυγάτηρ</quote>
+            <bibl><title>GVI</title> <biblScope>1079.5</biblScope> <note>(<placeName>Halicarnaso</placeName> <date>II a.C.</date>)</note></bibl>.
+          </cit>
+        </sense>
+        <sense rend="num" xml:id="αἰακτός_2">
+          <num>2</num>
+          <def>doloroso</def>,
+          <def>lamentable</def><milestone unit="label"/>
+          <cit>
+            <quote xml:lang="grc">πήματα</quote>
+            <bibl><author>A.</author><title>Th.</title><biblScope>846</biblScope></bibl>, cf.
+            <bibl><author rend="add">A.</author><title>Pers.</title><biblScope>931</biblScope></bibl>,
+            <bibl><lbl>paród. en </lbl><author>Ar.</author><title>Ach.</title><biblScope>1195</biblScope></bibl>,
+          </cit>
+          <cit>
+            <quote xml:lang="grc">γόος</quote>
+            <quote xml:lang="spa">lamento quejumbroso</quote>,
+            <bibl><title>GVI</title> <biblScope>1540.2</biblScope> <note>(<placeName>Esmirna</placeName> <date>II d.C.</date>)</note></bibl>.
+          </cit>
+        </sense>
+        <sense rend="num" xml:id="αἰακτός_3">
+          <num>3</num>
+          <def>entre lamentos</def>,
+          <def>lloroso</def>,
+          <def>llorado</def><milestone unit="label"/>
+          <cit>
+            <quote xml:lang="grc">αἰ. ἐς δόμους κίε</quote>
+            <bibl><author>A.</author><title>Pers.</title><biblScope>1069</biblScope></bibl>.
+          </cit>
+        </sense>
+        <etym><xr><lbl>Cf.</lbl> <ref>αἴ</ref></xr>.</etym>
+      </entry>
+    </body>
+  </text>
+</TEI>

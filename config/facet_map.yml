@@ -857,6 +857,13 @@ sources:
       first_attested: first_attested  # the HISTORIQUE's first century label, normalized: XVIe s. 8,603 ·
       #                         XIIIe 3,779 · XIVe 2,719 · XIIe 2,609 · XVe 2,279 · XIe 1,368 · Xe 123 ·
       #                         IXe 56 · XVIIe 2 · VIIIe 1 (21,539 articles) — Littré's own earliest quote
+  dge:                        # census 2026-12-13 over xdge1–8.xml (64,373 entries)
+    entry_fields:
+      pos: word_class         # the entry's @ana verbatim: adj 16,266 · subst 15,742 · v 13,039 ·
+      #                         NP 11,555 (proper names) · adv 1,406 · numer 83 · conj 42 · interj 39 ·
+      #                         prep 38 · pron 22 · partic 14 · afix 12 (6,115 entries carry none)
+      entry_type: entry_type  # the @type of the non-article entries: xref 4,560 (cross-reference
+      #                         stubs) · gloss 2,432 (lexicographers' glosses) · dmic 647 (Mycenaean)
   leme:                       # census 2026-11-05 over the 313 lexicon XMLs (943,525 word-entries)
     entry_fields:
       lexicon_year: lexicon_year      # the work's typed year (item dc.date.created, one erratum —

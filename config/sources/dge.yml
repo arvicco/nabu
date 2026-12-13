@@ -1,0 +1,29 @@
+dge:
+  adapter: Nabu::Adapters::Dge
+  adopted: "2026-12-13"
+  axes: [classical]
+  wired: false   # EXPECT 8 dictionary docs (xdge1.xml … xdge8.xml) → 64,373 grc
+                 # entries (= upstream's own tools/xdge_stats.xlsx, one row per
+                 # <entry>; 8,882 · 11,756 · 10,837 · 7,548 · 7,072 · 7,125 ·
+                 # 6,109 · 5,044), Α – ἐπισκήπτω; 0 errored; 2 skipped by rule
+                 # (monstre_css.xml, monstre_xsl.xml); 152,478 citation rows
+                 # (150,322 resolving against the catalog of 2026-12-13);
+                 # dry parse 2026-12-13 of commit 8118ff7d9b21. Eyeball `nabu
+                 # define ἀγκών --lang grc` (gloss "codo", citations Il. 5.582
+                 # → urn:cts:greekLit:tlg0012.tlg001…:5.582), then flip.
+  # Diccionario Griego-Español (CSIC), the project's own TEI ("DGE en
+  # línea") from github.com/dge-csic/xdge_xml, sparse to the volume files
+  # and pinned to the repository's last commit (2023-07-18). Licence, every
+  # volume's teiHeader <licence
+  # target="http://creativecommons.org/licenses/by-nc-sa/3.0/es/">: "The
+  # contents may be copied, distributed and publicly communicated under the
+  # following conditions: Non-Commercial: We want to encourage scholarly and
+  # scientific use of our electronic resources; Share Alike: We allow
+  # derivative works to be created as long as they are subject to the same
+  # license; Attribution: We ask that any reference, copy or derivative
+  # publication of these resources include: a link to the URL of the latest
+  # version of the resource on our website; the date of the file consulted."
+  # — CC BY-NC-SA 3.0 ES, class nc. Ancient Greek headwords, Spanish
+  # articles; language grc, the bare anchor (Mycenaean to the early
+  # Byzantines). Beside LSJ and Bailly, deliberately unmerged.
+  sync_policy: manual
