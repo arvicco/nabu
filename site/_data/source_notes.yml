@@ -912,3 +912,47 @@ zhongyuan:
   upstream: "[zhongyuan-data](https://github.com/nk2028/zhongyuan-data) (nk2028)"
   contents: 'The 中原音韻 Old Mandarin rhyme book of 1324 with four reconstruction lanes: 5,877 entries (synchronized 29 August 2026)'
   license: CC0 1.0
+latinnow:
+  upstream: "[LatinNow project data](https://github.com/LatinNow/LatinNowProjectData) (University of Nottingham)"
+  contents: 37,106 inscriptions of the north-western Roman provinces — the Roman Inscriptions of Britain, Hispania Epigraphica Online, PETRAE, Lupa and smaller sets — with findspots, dates and object types; a third-party aggregation, its Clauss–Slaby and Heidelberg rows left out as held directly (synchronized 13 December 2026)
+  license: CC BY 4.0
+csel:
+  upstream: "[Corpus Scriptorum Ecclesiasticorum Latinorum](https://github.com/OpenGreekAndLatin/csel-dev) (Open Greek and Latin, Leipzig)"
+  contents: The Latin Church Fathers in the Vienna editions of 1866–1934 — 271 editions of 264 works by 67 authors, 84,368 passages, with the editors' critical notes (synchronized 13 December 2026)
+  license: CC BY-SA 4.0
+pomic:
+  upstream: "[Parsed Old and Middle Irish Corpus](https://www.dias.ie/celt/celt-publications-2/celt-the-parsed-old-and-middle-irish-corpus-pomic/) (Elliott Lash, Dublin Institute for Advanced Studies)"
+  contents: Fourteen Irish prose texts of about 700–1100, 2,578 parsed sentences with English translations (synchronized 13 December 2026)
+  license: no licence stated; citation requested — held for private research
+pts-ped:
+  upstream: "[Pali Text Society's Pali–English Dictionary](https://github.com/vpnry/ptsped) (Rhys Davids and Stede; corrected reprint)"
+  contents: 15,654 Pali entries with English articles and etymologies (synchronized 13 December 2026)
+  license: CC BY-NC 3.0
+ennius:
+  upstream: "[Quintus Ennius, opera omnia](https://github.com/CIRCSE/QuintusEnniusOperaOmnia) (CIRCSE, Università Cattolica, Milan)"
+  contents: Every surviving fragment of Ennius — 750 fragments of the Annales, the plays and the minor works, each word lemmatized by hand (synchronized 13 December 2026)
+  license: CC BY-NC-SA 4.0
+latin-wordnet-circse:
+  upstream: "[Latin WordNet, CIRCSE revision](https://github.com/CIRCSE/latinWordnet-revision) (LiLa, Università Cattolica, Milan)"
+  contents: 15,295 Latin lemmas with 63,824 hand-checked senses on the Princeton WordNet's synonym sets, joined to the LiLa lemma bank (synchronized 13 December 2026)
+  license: CC BY-NC-SA 4.0
+latin-wordnet-exeter:
+  upstream: "[Latin WordNet 2.0](https://github.com/ThomasK81/latinwordnet2) (William Short, University of Exeter)"
+  contents: 74,787 Latin lemmas with principal parts and pronunciation, about half of them placed in synonym sets with semantic fields and relations (synchronized 13 December 2026)
+  license: CC BY-SA 4.0
+pathyris-topography:
+  upstream: "[Pathyris Topography Database](https://zenodo.org/records/23000789) (Aneta Skalec and Łukasz Mikołaj Suski)"
+  contents: 374 passages from 82 Greek and Demotic documents naming the quarters, streets and houses of Ptolemaic Pathyris, with English translations and Trismegistos links (synchronized 13 December 2026)
+  license: CC BY 4.0
+papygreek:
+  upstream: "[PapyGreek Treebanks](https://github.com/papygreek/papygreek-treebanks) (University of Helsinki)"
+  contents: 558 Greek documentary papyri and ostraca, 4,554 hand-annotated sentences in the scribe's spelling and in regularized form (synchronized 13 December 2026)
+  license: CC BY-SA 4.0
+dfhg:
+  upstream: "[Digital Fragmenta Historicorum Graecorum](https://github.com/dfhg-project) (Monica Berti, Leipzig)"
+  contents: Müller's fragments of the lost Greek historians — 552 authors, 10,185 passages, each with its transmitting witness, Müller's Latin translation and commentary (synchronized 13 December 2026)
+  license: CC BY-SA 4.0
+dge:
+  upstream: "[Diccionario Griego–Español](https://github.com/dge-csic/xdge_xml) (CSIC, Madrid)"
+  contents: 64,373 Greek entries from α to ἐπισκήπτω with Spanish articles; its references to Homer, the dramatists, the historians, Plato, Aristotle and the New Testament are linked to the held texts (synchronized 13 December 2026)
+  license: CC BY-NC-SA 3.0 ES
