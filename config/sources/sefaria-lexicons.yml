@@ -14,8 +14,10 @@ sefaria-lexicons:
   # world-readable by Sefaria's own upload job): the only bulk carrier of
   # Sefaria's lexicons (the API serves one entry per request; the
   # Sefaria-Export bucket has no lexicon entries). The bdb-full,
-  # bdb-aramaic, jastrow, klein and sefer-hashorashim rows require this
-  # module and read their own lexicon out of its lexicon_entry.bson.
-  # Licence per lexicon on Sefaria's version records (Public Domain;
-  # Klein CC-BY-NC) — the module's class is the strictest, nc.
+  # bdb-aramaic, jastrow, klein, sefer-hashorashim, levita-animadversions,
+  # krupnik and ben-yehuda-dictionary rows require this module and read
+  # their own lexicon out of its lexicon_entry.bson. Licence per lexicon
+  # on Sefaria's version records (Public Domain; Klein CC-BY-NC; Ben
+  # Yehuda public domain per Project Ben-Yehuda) — the module's class is
+  # the strictest, nc.
   sync_policy: manual

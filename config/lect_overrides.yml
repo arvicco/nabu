@@ -793,3 +793,14 @@ sources:
     # approximation: an entry may be any one of them.
     heb: { lect: "heb:rab", tier: certain }
     arc: { lect: "arc:mid", tier: approximation }
+  krupnik:
+    # Krupnik & Silbermann's Dictionary of the Talmud (London, 1927) is by
+    # its title and its quotations the lexicon of the rabbinic corpus — the
+    # Mishnah, both Talmuds, the Midrashim and the Targums; Sefaria tags it
+    # "heb.talmudic", the tag Jastrow carries. Its Hebrew is the registry's
+    # heb:rab (Rabbinic Hebrew). Unlike Jastrow it prints no per-entry
+    # language label (its pos_list is grammar only), so the Jewish Aramaic
+    # words of the Talmud and Targum stand unmarked in the same heb shelf.
+    # Tier approximation: most entries are Rabbinic Hebrew, some are Aramaic
+    # the asset cannot tell apart.
+    heb: { lect: "heb:rab", tier: approximation }

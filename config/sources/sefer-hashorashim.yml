@@ -7,7 +7,7 @@ sefer-hashorashim:
                  # EXPECT 1 dictionary doc → 2,101 hbo entries (Sefaria's
                  # lexicon collection holds 2,101 "Sefer HaShorashim"
                  # documents on the 2026-12-12 dump — no residue; Levita's 501
-                 # Animadversions are another lexicon, not taken), 0 errored,
+                 # Animadversions are another lexicon, levita-animadversions'), 0 errored,
                  # 23,146 citation rows (22,590 Tanakh verses onto oshb); no
                  # download of its own (bin/nabu sync sefaria-lexicons first);
                  # eyeball `nabu define אגד --lang hbo`.

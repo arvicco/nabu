@@ -10,15 +10,17 @@ module Nabu
     # canonical/sefaria-lexicons/ — the entries of ALL lexicons Sefaria
     # serves, in dump order (Nabu::SefariaLexiconFetch holds the route and
     # the mechanics). Every lexicon shelf (bdb-full, bdb-aramaic, jastrow,
-    # klein, sefer-hashorashim; SefariaLexicon) declares
+    # klein, sefer-hashorashim, levita-animadversions, krupnik,
+    # ben-yehuda-dictionary; SefariaLexicon) declares
     # `requires: [sefaria-lexicons]` and reads its own lexicon's documents
     # out of this tree; no shelf fetches anything itself.
     #
     # == Why one download
     #
     # The lexicons travel in bulk only inside the dump (2.72 GB); the API
-    # serves one entry per request (~77,600 requests for the five shelves,
-    # about 108 hours at one request per 5 s). One module fetch serves every
+    # serves one entry per request (~77,600 requests for the first five
+    # shelves, about 108 hours at one request per 5 s; ~120,500 for all
+    # eight). One module fetch serves every
     # shelf; the kept members are 196.7 MB on disk (2026-12-12).
     #
     # == The keep-half breaker
@@ -29,8 +31,9 @@ module Nabu
     #
     # == Licence
     #
-    # Per lexicon, on Sefaria's version records (each shelf's class note);
-    # the module itself serves no text. The class here is the strictest of
+    # Per lexicon, on Sefaria's version records (each shelf's class note;
+    # Ben Yehuda's record leaves the field empty and Project Ben-Yehuda,
+    # its source, marks it public domain); the module itself serves no text. The class here is the strictest of
     # the shelves that read it (Klein, CC BY-NC → nc).
     class SefariaLexicons < Nabu::Adapter
       SLUG = "sefaria-lexicons"
@@ -41,7 +44,8 @@ module Nabu
         name: "Sefaria lexicons — the lexicon members of Sefaria's public MongoDB dump (the shared download " \
               "of the Sefaria lexicon shelves)",
         license: "per lexicon on Sefaria's version records: BDB, BDB Aramaic, Jastrow, Sefer HaShorashim " \
-                 "\"Public Domain\"; Klein \"CC-BY-NC\" (credit Sefaria, sefaria.org)",
+                 "(with Levita's Animadversions), Krupnik \"Public Domain\"; Klein \"CC-BY-NC\"; Ben Yehuda " \
+                 "public domain per Project Ben-Yehuda (credit Sefaria, sefaria.org)",
         license_class: "nc",
         upstream_url: SefariaLexiconFetch::DUMP_URL,
         parser_family: "sefaria-lexicon"

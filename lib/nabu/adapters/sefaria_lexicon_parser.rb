@@ -11,8 +11,9 @@ module Nabu
     # The sefaria-lexicon parser family: Sefaria's lexicon entries — the
     # documents of the `lexicon_entry` collection of Sefaria's public MongoDB
     # dump, one BSON document per entry — into Nabu::DictionaryEntry values.
-    # Shared by the BDB, BDB Aramaic, Jastrow, Klein and Sefer HaShorashim
-    # shelves (one source each, Adapters::SefariaLexicon).
+    # Shared by the BDB, BDB Aramaic, Jastrow, Klein, Sefer HaShorashim, Ben
+    # Yehuda, Krupnik and Levita shelves (one source each,
+    # Adapters::SefariaLexicon).
     #
     # == The entry document (censused 2026-12-13 over the 2026-12-12 dump)
     #
@@ -28,6 +29,16 @@ module Nabu
     #   content.morphology, notes, derivatives, alt_headwords, plural_form,
     #   language_code, ordinal, strong_numbers, GK, TWOT — entry-level fields
     #   by lexicon (rendered when present)
+    #   content.definition  Ben Yehuda's shape: a list of HTML paragraphs
+    #                   (no sense tree), footnotes inline as
+    #                   <sup class="footnote-marker">n</sup><i class="footnote">
+    #   content.binyans Krupnik's verbs: a list of stems, each a list of
+    #                   one-key hashes (binyan-form, binyan-name, pos, senses)
+    #   content         a bare HTML string on some Krupnik entries (no tree)
+    #   pos_list, equals, emendation, used_in — Krupnik's grammar labels,
+    #                   equivalent headwords, emended reading, phrase of use
+    #   refs            the refs Sefaria lists for the entry — Levita's name
+    #                   the Radak root each gloss annotates
     #
     # == What the parser mints
     #
@@ -36,6 +47,9 @@ module Nabu
     # (labels prefixed), then the notes/derivatives lines and the
     # concordance numbers; HTML is reduced to its text. gloss: the first
     # sense's text, capped.
+    #
+    # Footnotes (Ben Yehuda) leave "[n]" in the paragraph and follow it as
+    # their own "[n] text" lines.
     #
     # Links: every <a data-ref> is a Sefaria ref. A ref into the dictionary
     # itself or a sibling lexicon ("Jastrow, אָב II 1", "BDB, אבה") is a
@@ -49,7 +63,11 @@ module Nabu
     # visible, an honest miss — those texts are held per VERSION on the
     # sefaria shelves, and choosing one version at parse time would freeze
     # a guess. BDB's Strong numbers become crossrefs onto the OSHB Strong's
-    # shelf (hebrew-lexicon), whose ids are the same numbers.
+    # shelf (hebrew-lexicon), whose ids are the same numbers. A dictionary
+    # ref in the entry's refs list that no link carries (Levita's pointer
+    # to the Radak root he glosses; opt-in, listed_refs) is a crossref too;
+    # Krupnik's "equals"
+    # headwords are equals crossrefs inside the shelf.
     #
     # Text law: an entry's display text is NFC unless its language is on
     # Normalize::NFC_EXEMPT_LANGUAGES (hbo/arc), where it is kept
@@ -67,7 +85,9 @@ module Nabu
       CHAPTER = /\A(\d+)(?:-\d+)?\z/
 
       # Sense label keys, rendered in this order before the definition.
-      SENSE_LABELS = %w[pre_num num number form grammar language_code morphology plural_form alternative].freeze
+      SENSE_LABELS = %w[pre_num num number form pos grammar language_code morphology plural_form alternative].freeze
+      # A Krupnik stem's label keys, in print order.
+      BINYAN_LABELS = %w[binyan-form binyan-name pos].freeze
       # Sense keys whose text follows the definition on the same line.
       SENSE_TAILS = %w[note notes].freeze
 
@@ -79,10 +99,15 @@ module Nabu
       # entries differ (Jastrow), nil for single-language shelves;
       # +italic_gloss+: take the gloss from the first italic run (Jastrow
       # prints its English meanings in italics after the references) rather
-      # than the first sense's whole text.
-      def initialize(lexicon:, language:, dictionaries:, own_slug:, entry_language: nil, italic_gloss: false)
+      # than the first sense's whole text; +listed_refs+: mint crossrefs from
+      # the dictionary refs of the entry's refs list too (Levita's pointer to
+      # the Radak root — the shelves whose links already carry their
+      # crossrefs leave it off).
+      def initialize(lexicon:, language:, dictionaries:, own_slug:, entry_language: nil, italic_gloss: false,
+                     listed_refs: false)
         @lexicon = lexicon
         @italic_gloss = italic_gloss
+        @listed_refs = listed_refs
         @language = language
         @dictionaries = dictionaries
         @own_slug = own_slug
@@ -125,7 +150,8 @@ module Nabu
           gloss: gloss(document, language),
           body: display(lines.join("\n"), language),
           citations: citations(links),
-          crossrefs: crossrefs(links, language) + strong_crossrefs(document),
+          crossrefs: crossrefs(links, language) + listed_crossrefs(document, links, language) +
+                     equals_crossrefs(document, language) + strong_crossrefs(document),
           annotations: annotations(document, language)
         )
       end
@@ -137,7 +163,10 @@ module Nabu
       def body_lines(document)
         content = document["content"].is_a?(Hash) ? document["content"] : {}
         lines = [head_line(document, content)]
+        lines << html_text(document["content"]) if document["content"].is_a?(String)
+        Array(content["definition"]).each { |paragraph| lines.concat(paragraph_lines(paragraph)) }
         sense_lines(content["senses"], lines)
+        binyan_lines(content["binyans"], lines)
         # Klein's etymology ("[Akka. …]") and derivatives ("Derivatives: …")
         # carry their own framing upstream — rendered as printed.
         lines << html_text(document["notes"])
@@ -155,14 +184,47 @@ module Nabu
         parts << html_text(content["morphology"])
         parts << html_text(document["language_code"])
         parts << html_text(document["language_reference"])
+        parts.concat(Array(document["pos_list"]).map { |label| html_text(label) })
+        parts << labeled("=", Array(document["equals"]).map { |word| html_text(word) }.reject(&:empty?).join(", "))
+        parts << labeled("emend.", html_text(document["emendation"]))
+        parts << labeled("used in:", html_text(document["used_in"]))
         collapse(parts.compact.map(&:to_s).reject(&:empty?).join(" "))
+      end
+
+      # One HTML paragraph: its text with "[n]" where a footnote stood, then
+      # one "[n] text" line per footnote. +markers+ false drops the "[n]"
+      # (the gloss line).
+      def paragraph_lines(html, markers: true)
+        return [html_text(html)] unless html.is_a?(String) && html.include?("footnote")
+
+        fragment = Nokogiri::HTML.fragment(html)
+        notes = fragment.css("i.footnote").map do |note|
+          marker = note.previous_element
+          number = marker&.matches?("sup.footnote-marker") ? marker.text.strip : nil
+          marker.content = markers ? "[#{number}]" : "" if number
+          text = collapse(note.text)
+          note.remove
+          number ? "[#{number}] #{text}" : text
+        end
+        [collapse(fragment.text), *notes]
+      end
+
+      # Krupnik's stems: a label line per stem (form, name, pos), then its
+      # senses.
+      def binyan_lines(binyans, lines)
+        Array(binyans).each do |binyan|
+          parts = Array(binyan).grep(Hash).reduce({}, :merge)
+          label = BINYAN_LABELS.map { |key| html_text(parts[key]) }.reject(&:empty?).join(" ")
+          lines << label unless label.empty?
+          sense_lines(parts["senses"], lines)
+        end
       end
 
       def sense_lines(senses, lines)
         Array(senses).each do |sense|
           next unless sense.is_a?(Hash)
 
-          labels = SENSE_LABELS.filter_map { |key| html_text(sense[key]).then { |text| text.empty? ? nil : text } }
+          labels = SENSE_LABELS.filter_map { |key| label_text(sense[key]).then { |text| text.empty? ? nil : text } }
           text = [*labels, html_text(sense["definition"]),
                   *SENSE_TAILS.map { |key| html_text(sense[key]) }].reject(&:empty?)
           lines << collapse(text.join(" ")) unless text.empty?
@@ -184,11 +246,15 @@ module Nabu
       end
 
       def gloss(document, language)
-        italic = @italic_gloss && first_italic(document.dig("content", "senses"))
-        first = italic || first_definition(document.dig("content", "senses"))
+        content = document["content"]
+        senses = content.is_a?(Hash) ? content["senses"] : nil
+        italic = @italic_gloss && first_italic(senses)
+        first = italic || first_definition(senses) || first_definition(binyan_senses(content)) ||
+                (content.is_a?(String) ? content : nil) ||
+                (content.is_a?(Hash) ? Array(content["definition"]).first : nil)
         return nil if first.nil?
 
-        text = html_text(first).sub(/\A[\s.,;:—-]+/, "")
+        text = paragraph_lines(first, markers: false).first.sub(/\A[\s.,;:—-]+/, "")
         return nil if text.empty?
 
         text = "#{text[0, GLOSS_MAX].sub(/\s+\S*\z/, '')}…" if text.length > GLOSS_MAX
@@ -208,6 +274,14 @@ module Nabu
           return nested if nested
         end
         nil
+      end
+
+      def binyan_senses(content)
+        return nil unless content.is_a?(Hash)
+
+        Array(content["binyans"]).flat_map do |binyan|
+          Array(binyan).grep(Hash).flat_map { |part| Array(part["senses"]) }
+        end
       end
 
       def first_definition(senses)
@@ -273,17 +347,42 @@ module Nabu
         seen = {}
         links.filter_map do |link|
           ref = Normalize.nfc(link["data-ref"].to_s.strip)
-          title, target = dictionary_ref(ref)
-          next if title.nil? || target.empty? || seen[ref]
+          crossref = dictionary_crossref(ref, collapse(link.text), language)
+          next if crossref.nil? || seen[ref]
 
           seen[ref] = true
-          slug = @dictionaries.fetch(title)
-          label = Normalize.nfc(collapse(link.text))
-          Nabu::DictionaryCrossref.new(
-            kind: "see", label: label.empty? ? target : label, target: target,
-            target_folded: fold_or_nil(target.sub(HOMOGRAPH, ""), language),
-            to_dictionary: slug == @own_slug ? nil : slug
-          )
+          crossref
+        end
+      end
+
+      # The dictionary refs of the entry's refs list that no link carries.
+      def listed_crossrefs(document, links, language)
+        return [] unless @listed_refs
+
+        linked = links.to_h { |link| [Normalize.nfc(link["data-ref"].to_s.strip), true] }
+        Array(document["refs"]).grep(String).map { |ref| Normalize.nfc(ref.strip) }.uniq.filter_map do |ref|
+          dictionary_crossref(ref, "", language) unless linked[ref]
+        end
+      end
+
+      def dictionary_crossref(ref, text, language)
+        title, target = dictionary_ref(ref)
+        return nil if title.nil? || target.empty?
+
+        slug = @dictionaries.fetch(title)
+        label = Normalize.nfc(text)
+        Nabu::DictionaryCrossref.new(
+          kind: "see", label: label.empty? ? target : label, target: target,
+          target_folded: fold_or_nil(target.sub(HOMOGRAPH, ""), language),
+          to_dictionary: slug == @own_slug ? nil : slug
+        )
+      end
+
+      # Krupnik's equivalent headwords, inside the shelf.
+      def equals_crossrefs(document, language)
+        Array(document["equals"]).map { |word| Normalize.nfc(html_text(word)) }.reject(&:empty?).uniq.map do |word|
+          Nabu::DictionaryCrossref.new(kind: "equals", label: word, target: word,
+                                       target_folded: fold_or_nil(word, language))
         end
       end
 
@@ -331,11 +430,17 @@ module Nabu
             walk.call(sense["senses"])
           end
         end
-        walk.call(document.dig("content", "senses"))
+        walk.call(document["content"]["senses"]) if document["content"].is_a?(Hash)
         found
       end
 
       # --- text -------------------------------------------------------------------
+
+      # A sense label: text, or a bare number (Krupnik numbers its senses
+      # with integers).
+      def label_text(value)
+        value.is_a?(Integer) ? value.to_s : html_text(value)
+      end
 
       def html_text(value)
         return "" unless value.is_a?(String)

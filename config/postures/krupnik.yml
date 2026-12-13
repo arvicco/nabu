@@ -1,0 +1,15 @@
+sources:
+  krupnik:
+    # lect: machine-postured — the heb → heb:rab row in
+    # config/lect_overrides.yml (tier approximation: the unmarked Aramaic).
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Krupnik's is a Talmudic Hebrew and Aramaic dictionary written
+        in Hebrew with English and German equivalents"}
+    dating: {posture: undatable, note: "a dictionary shelf — the entries carry no dates; the
+        print's own year (London, 1927) is edition-class; the references name Mishnah, Talmud,
+        Targum and Midrash passages, kept as citation rows, not dates; the 'biblical' flag (890
+        entries) marks a word as Biblical too — a stratum, not a date, left unrendered"}
+    places: {posture: unplaced, note: "the asset carries no place field; place names are entries
+        (pos_list 'שם מקום', 185) whose bodies name the place, not a provenance"}
+    script: {posture: implied, note: "Hebrew square script, pointed headwords, Hebrew prose with
+        English and German glosses — the script the languages imply"}

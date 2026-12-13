@@ -12,7 +12,7 @@ class SefariaLexiconsTest < Minitest::Test
   DUMP = Nabu::SefariaLexiconFetch::DUMP_URL
   FIXTURES = Nabu::TestSupport.fixtures("sefaria-lexicons")
   STAMP = "Sat, 12 Dec 2026 01:40:45 GMT"
-  SHELVES = %w[bdb-full bdb-aramaic jastrow klein sefer-hashorashim].freeze
+  SHELVES = %w[bdb-full bdb-aramaic jastrow klein sefer-hashorashim levita-animadversions krupnik].freeze
 
   def fixture_raws
     File.open(File.join(FIXTURES, "lexicon_entry.bson"), "rb") { |io| Nabu::BsonReader.each_raw(io).to_a }
@@ -69,12 +69,13 @@ class SefariaLexiconsTest < Minitest::Test
       assert_equal %w[.sefaria-lexicon.json lexicon.bson lexicon_entry.bson], Dir.children(dir).sort,
                    "no other member of the dump lands"
       held = pin(dir)
-      assert_equal [STAMP, report.sha, 24], held.values_at("last_modified", "sha256", "entries")
-      assert_equal({ "BDB Aramaic Dictionary" => 3, "BDB Dictionary" => 5, "Jastrow Dictionary" => 5,
-                     "Klein Dictionary" => 4, "Sefer HaShorashim" => 3 },
-                   held.fetch("lexicons").slice("BDB Aramaic Dictionary", "BDB Dictionary", "Jastrow Dictionary",
-                                                "Klein Dictionary", "Sefer HaShorashim"))
-      assert_match(/\A9 lexicons, 24 entries\z/, report.notes)
+      assert_equal [STAMP, report.sha, 36], held.values_at("last_modified", "sha256", "entries")
+      assert_equal({ "Animadversions by Elias Levita on Sefer HaShorashim" => 3, "BDB Aramaic Dictionary" => 3,
+                     "BDB Augmented Strong" => 1, "BDB Dictionary" => 5, "Ben Yehuda Dictionary" => 4,
+                     "Halachic Terminology" => 1, "Jastrow Dictionary" => 5, "Klein Dictionary" => 4,
+                     "Kovetz Yesodot VaChakirot" => 1, "Krupnik Dictionary" => 6, "Sefer HaShorashim" => 3 },
+                   held.fetch("lexicons"))
+      assert_match(/\A11 lexicons, 36 entries\z/, report.notes)
     end
   end
 
@@ -145,7 +146,8 @@ class SefariaLexiconsTest < Minitest::Test
         assert_equal module_report.sha, adapter.fetch(workdir).sha
         [slug, adapter.parse(adapter.discover(workdir).first).size]
       end
-      assert_equal({ "bdb-full" => 5, "bdb-aramaic" => 3, "jastrow" => 5, "klein" => 4, "sefer-hashorashim" => 3 },
+      assert_equal({ "bdb-full" => 5, "bdb-aramaic" => 3, "jastrow" => 5, "klein" => 4, "sefer-hashorashim" => 3,
+                     "levita-animadversions" => 3, "krupnik" => 6 },
                    counts)
       assert_requested(:get, DUMP, times: 1)
     end
