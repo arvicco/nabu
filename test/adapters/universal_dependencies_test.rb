@@ -36,6 +36,7 @@ class UniversalDependenciesTest < Minitest::Test
     "urn:nabu:ud:hittite-hittb:hit_hittb-ud-test-head50",
     "urn:nabu:ud:icelandic-icepahc:is_icepahc-ud-dev-head50",
     "urn:nabu:ud:italian-old:it_old-ud-test-head50",
+    "urn:nabu:ud:latin-circse:la_circse-ud-test-slices",
     "urn:nabu:ud:latin-ittb:la_ittb-ud-test-head50+mwt",
     "urn:nabu:ud:latin-llct:la_llct-ud-test-head50",
     "urn:nabu:ud:latin-perseus:la_perseus-ud-test-head50",
@@ -672,6 +673,31 @@ class UniversalDependenciesTest < Minitest::Test
                  "the postposed pre- (ablative + case marker) splits off as its own word"
   end
 
+  # UD_Latin-CIRCSE: Seneca's four tragedies and Tacitus' Germania, LASLA's
+  # tokens, lemmas and morphology with CIRCSE's hand-made trees. One split
+  # file mixes the five texts; the sent_id names each (the same-sentence
+  # identity and the dating lane read it). The dramatic `# speaker`
+  # comment is not whitelisted.
+  def test_latin_circse_registers_and_round_trips
+    treebank = Nabu::Adapters::UniversalDependencies::TREEBANKS.fetch("latin-circse")
+    assert_equal ["https://github.com/UniversalDependencies/UD_Latin-CIRCSE", "lat", "CC BY-SA 4.0", "attribution"],
+                 treebank.values_at(:repo, :language, :license, :license_class)
+    urn = "urn:nabu:ud:latin-circse:la_circse-ud-test-slices"
+    document = Nabu::Adapters::UniversalDependencies.new.parse(ud_ref(urn))
+    assert_equal 15, document.size, "three sentence blocks of each of the five texts"
+    assert_equal "lat", document.language
+    assert_equal "attribution", document.license_override
+    assert_equal %w[fiction poetry], document.metadata["genres"]
+    assert_equal %w[Latin_SenecaYounger_HercF_poetry Latin_SenecaYounger_Ag_poetry TacGerma-Q-01
+                    Latin_SenecaYounger_Oedip_poetry SenPhoen-P-17],
+                 document.passages.map { |passage| passage.urn.split(":").last.sub(/[-_]\d+\z/, "") }.uniq
+    first = document.passages.first
+    assert_equal "#{urn}:Latin_SenecaYounger_HercF_poetry-307", first.urn
+    assert first.text.start_with?("postquam est ad oras Taenari uentum"), first.text
+    assert_equal %w[postquam postquam SCONJ], first.annotations["tokens"].first.values_at("form", "lemma", "upos")
+    refute first.annotations.key?("speaker"), "the speaker attribution is not a whitelisted comment"
+  end
+
   # What rides from the four: the Ukrainian and Swedish newdoc ids (the
   # dating lane's year source), the Ashokan Leiden-bracketed `# orig`
   # reading and the Prakrit MWT compounds, and Manchu's translations (80
@@ -785,7 +811,7 @@ class UniversalDependenciesTest < Minitest::Test
                       old-occitan-cronoc avestan-old
                       prakrit-dipi manchu-gdud swedish-modern ukrainian-zhelekhivka
                       umbrian-ikuvina old-occitan-corag old-french-altm middle-french-altm
-                      sanskrit-ufal].freeze
+                      sanskrit-ufal latin-circse].freeze
   BARE_SLUGS = %w[ancient-greek-perseus gothic-proiel greek-proiel latin-ittb latin-perseus
                   sanskrit-vedic old-irish-dipsgg].freeze
 
@@ -943,6 +969,7 @@ class UniversalDependenciesTest < Minitest::Test
       "urn:nabu:ud:greek-proiel:grc_proiel-ud-test-head50" => "grc",
       "urn:nabu:ud:hittite-hittb:hit_hittb-ud-test-head50" => "hit",
       "urn:nabu:ud:icelandic-icepahc:is_icepahc-ud-dev-head50" => "is",
+      "urn:nabu:ud:latin-circse:la_circse-ud-test-slices" => "lat",
       "urn:nabu:ud:latin-ittb:la_ittb-ud-test-head50+mwt" => "lat",
       "urn:nabu:ud:latin-llct:la_llct-ud-test-head50" => "lat",
       "urn:nabu:ud:latin-perseus:la_perseus-ud-test-head50" => "lat",

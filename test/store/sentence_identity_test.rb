@@ -73,6 +73,29 @@ module Store
                           metadata: { "lasla_code" => "SenEpist" }), "a work no other source holds names none"
     end
 
+    # UD_Latin-CIRCSE takes its five texts from LASLA (its README); the
+    # sent_id names the work — LASLA's own sentence id for the Phoenissae
+    # and the Germania, CIRCSE's older ids for the other three tragedies —
+    # and both copies reach the same CTS work.
+    def test_circse_sentences_meet_their_lasla_work
+      circse = "urn:nabu:ud:latin-circse:la_circse-ud-test"
+      {
+        "Latin_SenecaYounger_HercF_poetry-307" => ["SenHerFu", "phi1017.phi001"],
+        "Latin_SenecaYounger_Ag_poetry-224" => ["SenAgamn", "phi1017.phi007"],
+        "Latin_SenecaYounger_Oedip_poetry-190" => ["SenOedip", "phi1017.phi006"],
+        "SenPhoen-P-17-182" => ["SenPhoen", "phi1017.phi003"],
+        "TacGerma-Q-01-178" => ["TacGerma", "phi1351.phi002"],
+        "TacGerma-Q-01-21-bis" => ["TacGerma", "phi1351.phi002"]
+      }.each do |sent_id, (code, work)|
+        assert_equal ["text:#{work}"], tokens(source: "ud", document: circse, passage: "#{circse}:#{sent_id}"), sent_id
+        assert_equal ["text:#{work}"], tokens(source: "lasla", document: "urn:nabu:lasla:#{code}",
+                                              passage: "urn:nabu:lasla:#{code}:x",
+                                              metadata: { "lasla_code" => code }), code
+      end
+      assert_empty tokens(source: "ud", document: circse, passage: "#{circse}:SenMedea-P-17-1"),
+                   "a work the table does not name stays apart"
+    end
+
     def test_ptnk_names_the_masoretic_text_and_leaves_the_alexandrinus_apart
       hebrew = "urn:nabu:ud:hebrew-ptnk:hbo_ptnk-ud-train"
       greek = "urn:nabu:ud:greek-ptnk:grc_ptnk-ud-dev"

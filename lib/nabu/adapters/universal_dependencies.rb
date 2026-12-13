@@ -751,6 +751,34 @@ module Nabu
         "sanskrit-ufal" => {
           repo: "https://github.com/UniversalDependencies/UD_Sanskrit-UFAL",
           language: "san", license: "CC BY-SA 4.0", license_class: "attribution"
+        },
+        # Latin — CIRCSE (Iurescia, Gamba, Cecchini, Mambrini, Moretti,
+        # Passarotti, Ruffolo; CIRCSE, Università Cattolica, Milan): Seneca's
+        # Hercules furens, Agamemnon, Oedipus and Phoenissae and Tacitus'
+        # Germania. Each text "was received with tokenisation, and annotation
+        # with respect to lemmatisation, POS tagging, and morphological
+        # features from the Opera Latina corpus built by the LASLA
+        # laboratory" (README) — lemmas "converted with corrections", the
+        # trees made by hand at CIRCSE. stats.xml at r2.19 (master = the tag
+        # + eval.log, read 2026-12-13): 1,972 sentences / 29,055 words over
+        # train/dev/test, every split mixing the five texts; the sent_id
+        # names each (LASLA's own ids SenPhoen-P-17-n and TacGerma-Q-01-n,
+        # CIRCSE's Latin_SenecaYounger_<work>_poetry-n for the other three).
+        # The same sentences are held in lasla: 1,962 of the 1,972 have an
+        # identical copy in LASLA's file of the same work (2026-12-13), so
+        # the same-sentence identity reads the work from the sent_id
+        # (Store::SentenceIdentity, config/same_sentence.yml lasla_works).
+        # The dating lane dates each text by its author's life
+        # (UdSentenceDates::DERIVED, class composition). `# speaker` (the
+        # tragedies' dramatic speaker, 1,673 sentences) is not whitelisted —
+        # no library axis, and a newdoc-scoped carry would spill into the
+        # Germania. Language: UD's `la` carried as `lat`. LICENSE.txt
+        # verbatim BY-SA 4.0 ("The treebank is licensed under the Creative
+        # Commons License Attribution-ShareAlike 4.0 International") +
+        # README metadata agrees → attribution.
+        "latin-circse" => {
+          repo: "https://github.com/UniversalDependencies/UD_Latin-CIRCSE",
+          language: "lat", license: "CC BY-SA 4.0", license_class: "attribution"
         }
       }.freeze
 

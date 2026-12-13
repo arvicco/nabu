@@ -334,3 +334,11 @@ files:
     url: https://raw.githubusercontent.com/UniversalDependencies/UD_Sanskrit-UFAL/r2.19/README.md
     whole: false
     trim: the machine-readable metadata block only (15 lines; Genre fiction)
+  - path: latin-circse/la_circse-ud-test-slices.conllu
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Latin-CIRCSE/r2.19/la_circse-ud-test.conllu
+    whole: false
+    trim: first 3 complete sentence blocks of each of the five text runs of la_circse-ud-test.conllu (893 blocks upstream in runs of 249/186/119/212/127, 1,443,758 B -> 53,029 B)
+  - path: latin-circse/README.md
+    url: https://raw.githubusercontent.com/UniversalDependencies/UD_Latin-CIRCSE/r2.19/README.md
+    whole: false
+    trim: the machine-readable metadata block only (15 lines; Genre fiction poetry)

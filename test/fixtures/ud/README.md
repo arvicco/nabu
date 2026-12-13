@@ -817,3 +817,41 @@ LICENSE.txt files are the identical BY-SA grant — "The treebank is
 licensed under the Creative Commons License Attribution-ShareAlike 4.0
 International." — and all five README metadata blocks say "License: CC
 BY-SA 4.0" → attribution override.
+
+## UD_Latin-CIRCSE (retrieved 2026-12-13)
+
+Cut from master, which is the **r2.19 tag** (5fff3a77) plus `eval.log`
+commits only — same data. `latin-circse/README.md` is the
+machine-readable metadata block only. Counts are stats.xml at the tag,
+re-censused on the files (`# sent_id` lines).
+
+| Dir / file | Repo (tag commit) | Upstream | Fixture |
+|---|---|---|---|
+| `latin-circse/la_circse-ud-test-slices.conllu` | `UD_Latin-CIRCSE` (5fff3a77) | test 893 blocks / 11,503 words / 316 MWT (train 918, dev 161; 1,972 sentences / 29,055 words in all); test 1,443,758 B, sha256 `f492948f…0f6a1cb` | first 3 blocks of each of the 5 text runs (HercF 249, Ag 186, TacGerma 119, Oedip 212, SenPhoen 127), 15 blocks, 53,029 B |
+
+- **CIRCSE** (Iurescia, Gamba, Cecchini, Mambrini, Moretti, Passarotti,
+  Ruffolo; CIRCSE, Università Cattolica, Milan): Seneca's Hercules
+  furens, Agamemnon, Oedipus and Phoenissae and Tacitus' Germania. Each
+  text "was received with tokenisation, and annotation with respect to
+  lemmatisation, POS tagging, and morphological features from the Opera
+  Latina corpus built by the LASLA laboratory" (README); the trees are
+  CIRCSE's, by hand (the Phoenissae first parsed by a Stanza model, then
+  revised by hand). Every split mixes all five texts; the sent_id names
+  the text — `Latin_SenecaYounger_HercF_poetry-`, `…_Ag_poetry-`,
+  `…_Oedip_poetry-` (CIRCSE's ids), `SenPhoen-P-17-`, `TacGerma-Q-01-`
+  (LASLA's own sentence ids; three Germania ids carry `-bis`). The
+  tragedies' sentences carry `# speaker` (1,673 blocks; token ranges
+  where the speaker changes mid-sentence) and some `# interrupted TCU`;
+  neither is whitelisted (no library axis; a newdoc-scoped carry would
+  spill a speaker into the Germania). No date, place or newdoc comment.
+  Genre `fiction poetry` (the Germania, prose ethnography, is not tagged
+  apart). Language `la` → `lat`. Upstream's delivery grains: the three
+  split conllu files (taken) beside stats.xml, README.md, LICENSE.txt and
+  eval.log; CIRCSE's own working repository (github.com/CIRCSE/
+  UD_Latin-CIRCSE) also serves per-text notes of deviations from LASLA
+  under documentation/ — not fetched.
+
+License (read verbatim at master = r2.19, 2026-12-13): LICENSE.txt "The
+treebank is licensed under the Creative Commons License
+Attribution-ShareAlike 4.0 International." and the README metadata says
+"License: CC BY-SA 4.0" → attribution override.

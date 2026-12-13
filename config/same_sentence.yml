@@ -119,7 +119,20 @@ identity:
 
   # LASLA codes (less the trailing book number) → CTS work, for the works
   # another gold source holds (proiel's Caesar and Cicero, the Perseus
-  # Latin treebank and ud's conversion of it).
+  # Latin treebank and ud's conversion of it, ud's UD_Latin-CIRCSE).
+  #
+  # UD_Latin-CIRCSE's five texts are LASLA's: its README says of each that
+  # "the source text was received with tokenisation, and annotation with
+  # respect to lemmatisation, POS tagging, and morphological features from
+  # the Opera Latina corpus built by the LASLA laboratory", the trees added
+  # by hand at CIRCSE. Its sent_ids name the work (SenPhoen-P-17-… and
+  # TacGerma-Q-01-… are LASLA's own sentence ids; Latin_SenecaYounger_
+  # HercF/Ag/Oedip_poetry-… CIRCSE's — Store::SentenceIdentity reads them).
+  # Measured 2026-12-13 against canonical/lasla: 1,962 of its 1,972
+  # sentences have an identical folded copy in LASLA's file of the same
+  # work (1,689 of the 1,698 of five words or more); none of five words or
+  # more matches a LASLA sentence of another work. The CTS numbers are
+  # perseus-latin's (phi1017 Seneca's tragedies, phi1351.phi002 Germania).
   lasla_works:
     CaesBG: phi0448.phi001
     CicOffic: phi0474.phi055
@@ -129,3 +142,8 @@ identity:
     Propert: phi0620.phi001
     TacHist: phi1351.phi005    # the Perseus treebank files the Historiae here (Hist. 1.7 "Fonteium Capitonem occisum…")
     VerAen: phi0690.phi003
+    SenHerFu: phi1017.phi001   # Seneca, Hercules furens
+    SenPhoen: phi1017.phi003   # Seneca, Phoenissae
+    SenOedip: phi1017.phi006   # Seneca, Oedipus
+    SenAgamn: phi1017.phi007   # Seneca, Agamemnon
+    TacGerma: phi1351.phi002   # Tacitus, Germania
