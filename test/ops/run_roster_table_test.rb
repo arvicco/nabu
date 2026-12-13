@@ -164,6 +164,22 @@ class RunRosterTableTest < Minitest::Test
     assert_match(/approval: +a9 in force \(1h28m left\)/, R.detail(open))
   end
 
+  # A crawl's own load that held its whole-index pass: the load is in
+  # (exit 0), so the row reads "held", marked, and the note names the
+  # command that runs the step.
+  def test_a_load_that_held_its_index_step_reads_held_with_the_mark
+    loaded = "LOADED arak (run card c4): exit 0 — load arak done: sync --parse-only — last: alpha: index step " \
+             "HELD — … the slice is left pending (index doctor lists it). Run the index step with: bin/nabu index " \
+             "refresh arak; index step HELD: the whole-index pass was not started, the slice waits for it — run " \
+             "it with: bin/nabu index refresh arak (2m)"
+    held = row("arak", "complete", held: 7, remaining: 0, event: loaded, index: "pending")
+    text = T.render([held]).lines(chomp: true)
+    assert_match(/\A  arak +complete ! +7 +0 +— +— +2026-12-10 held\z/, text[2])
+    assert_includes text, "! held: the load is in, its whole-index pass was not started — " \
+                          "bin/nabu index refresh SLUG runs it"
+    refute_includes text, "! the last load or slice failed", "a held load did not fail"
+  end
+
   # --detail keeps the two-line form: the same summary, two lines per crawl
   # with the commands and reasons.
   def test_detail_reproduces_the_two_line_form

@@ -23,7 +23,9 @@ module Nabu
       #   approval    time left on an approval in force, "spent", or "none";
       #               "—" on a complete crawl (its approval's unused budget
       #               is no clock — nothing is pending)
-      #   last event  the event's date and one word (EVENT_WORDS)
+      #   last event  the event's date and one word (event_word); "held",
+      #               with FAILED_MARK, for a load whose sync held its
+      #               whole-index pass (the command that runs it in the note)
       module Table
         FAILED_MARK = "!"
         GAP = "  "
@@ -40,6 +42,9 @@ module Nabu
         FAILED_RE = Regexp.union(/load finished, exit [1-9]/, /load reads died/, /crash trace follows/, /left pending/,
                                  /fatal/, /\bfailed\b/, /outage[-_]abort/)
         SLICE_RE = /\A(?:SLICE \S+ #\d+ \[([\w-]+)\]|slice [^:]+: (\w+))/
+        # A load that held its whole-index pass (LongRuns::LoadRun's result
+        # note): the load is in, the slice pending until the named command.
+        INDEX_HELD_RE = /index step HELD/
 
         module_function
 
@@ -51,7 +56,11 @@ module Nabu
           lines = [RunRoster.summary_line(rows), line(HEADERS, widths)] + cells.map { |each| line(each, widths) }
           lines = lines.map { |text| cut(text, width) }
           notes = []
-          notes << "#{FAILED_MARK} the last load or slice failed" if rows.any? { |row| failed?(row) }
+          notes << "#{FAILED_MARK} the last load or slice failed" if rows.any? { |row| failed?(row) && !held?(row) }
+          if rows.any? { |row| held?(row) }
+            notes << "#{FAILED_MARK} held: the load is in, its whole-index pass was not started — " \
+                     "bin/nabu index refresh SLUG runs it"
+          end
           notes << "detail: bin/nabu runs roster --detail (commands and reasons) · bin/nabu runs roster SLUG"
           "#{(lines + notes.map { |text| cut(text, width) }).join("\n")}\n"
         end
@@ -118,6 +127,9 @@ module Nabu
         # loading), why a run ended (stopped, exhausted, zero-yield), or
         # the event's own keyword.
         def event_word(text)
+          # held first: its note names the pending slice, which FAILED_RE
+          # would read as a failure — and a held load exited 0.
+          return "held" if text.match?(INDEX_HELD_RE)
           return "failed" if text.match?(FAILED_RE)
 
           slice = text.match(SLICE_RE)
@@ -143,7 +155,9 @@ module Nabu
           end
         end
 
-        def failed?(row) = row.index_state == "pending" || row.last_event.to_s.match?(FAILED_RE)
+        def failed?(row) = row.index_state == "pending" || row.last_event.to_s.match?(FAILED_RE) || held?(row)
+
+        def held?(row) = row.last_event.to_s.match?(INDEX_HELD_RE)
       end
     end
   end

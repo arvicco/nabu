@@ -3451,8 +3451,11 @@ scan — and, when it is positive and no crawl runs, the load to start
 `last_load_at`, `load_command`). The roster prints as a table at a
 glance by default (`RunRoster::Table`, from the same Row values, no
 query of its own): one fixed-column row per source — state (marked `!`
-when the last load or slice failed), held, remaining, unloaded,
-approval, the last event's date and one word — sorted running, stopped,
+when the last load or slice failed, or when the last load held its
+whole-index pass), held, remaining, unloaded, approval (a dash on a
+complete crawl: an approval's unused budget is no clock there; the
+detail forms call it unused), the last event's date and one word
+("held" for that held load) — sorted running, stopped,
 never run, suspended, complete, and cut to the terminal width (100
 columns off a terminal); the two-line form with the commands and
 reasons is `runs roster --detail`, and `runs roster SLUG` one source in
@@ -3708,7 +3711,12 @@ trickle log), startable by id as before. A crawl that was not approved
 only queues (no start path admits one now: the rake alias asks the same
 starter rule as `runs start`). The load
 needs no approval of its own and is not charged to the crawl's: the ruling
-grants it.
+grants it. Such a load was never priced for a whole-index pass, so its
+sync runs without `--allow-whole-index` and may HOLD that pass (exit 0,
+the load in, the slice waiting): `LoadRun` reads the sync's held line and
+ends its result — the `END` line, the card, and so the trickle log's
+`LOADED` line — with "index step HELD: … run it with: bin/nabu index
+refresh SLUG"; the crawl table reads that event as "held", marked `!`.
 
 **The watcher** (`Nabu::Ops::RunWatch`, `nabu runs watch [--interval N]
 [--once]`): an outside process that polls the cards and prints one line

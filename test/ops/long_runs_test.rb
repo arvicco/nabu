@@ -621,6 +621,34 @@ class LongRunsTest < Minitest::Test
     def finish!(**fields) = @ended = fields
   end
 
+  # The sync's own stop line for a held whole-index pass (SyncRunner::IndexHeld#line).
+  HELD_LINE = "  alpha: index step HELD — the write path is the whole-index passages_fts shadow: ~9 rows to " \
+              "re-derive. Not started (no terminal attached, no --allow-whole-index): the load is in and the " \
+              "slice is left pending (index doctor lists it). Run the index step with: bin/nabu index refresh alpha\n"
+
+  # A load a crawl starts for itself runs its sync without
+  # --allow-whole-index, so the sync may hold the index step and exit 0:
+  # the run is done, and its result line says the step was held and
+  # names the one command that runs it.
+  def test_a_load_whose_sync_held_the_index_step_says_so_and_names_the_command
+    streamer = lambda do |*_argv, &block|
+      block.call("parse+load: alpha\n")
+      block.call(HELD_LINE)
+      block.call("  analyzed: 2 tables\n")
+    end
+    run, _calls, card = load_run(deferred: false, streamer: streamer)
+    assert_equal 0, run.run!
+    assert_equal ["finished", 0], card.finished.values_at(:state, :exit_status)
+    assert_match(/\Aload alpha done: sync --parse-only — last: analyzed: 2 tables; index step HELD: the whole-index /,
+                 card.finished[:result])
+    assert_match(%r{run it with: bin/nabu index refresh alpha \(0\.0s\)\z}, card.finished[:result])
+    assert_match(%r{^\S+ END load alpha done: .*index step HELD: .*bin/nabu index refresh alpha}, @out.string)
+
+    plain, = load_run(deferred: false)
+    plain.run!
+    refute_match(/HELD/, @out.string.lines.last, "a load that held nothing says nothing of it")
+  end
+
   def test_a_load_over_really_streamed_non_ascii_output_ends_with_its_result_line
     run, _calls, card = load_run(streamer: stand_in_streamer)
     assert_equal 0, run.run!
@@ -1188,6 +1216,23 @@ class LongRunsTest < Minitest::Test
     assert_equal ["finished", 2], [card.state, card.exit_status]
     assert_match(/\Aload alpha failed at index refresh \(exit 2\): index refresh: alpha — indexed 3 passages/,
                  card.result)
+  ensure
+    ENV[L::PARENT_ENV] = parent
+  end
+
+  # The crawl's log carries the held index step and its command on the
+  # LOADED line, the line the crawl table reads as the row's last event.
+  def test_a_crawl_s_own_load_that_held_the_index_step_says_so_in_the_crawl_log
+    parent = ENV.fetch(L::PARENT_ENV, nil)
+    id = queued_load
+    streamer = ->(*_argv, &block) { block.call(HELD_LINE) }
+    follow = L::CrawlFollowUp.new(cards: cards, slug: "alpha", deferred: false, started_by: "owner",
+                                  approval_id: nil, out: @out, signals: [], streamer: streamer)
+    assert_equal :loaded, follow.run!(id)
+    loaded = @out.string.lines.grep(/ LOADED alpha /).first
+    assert_match(%r{LOADED alpha \(run card #{id}\): exit 0 — load alpha done: .*index step HELD: .*run it with: \
+bin/nabu index refresh alpha}, loaded)
+    assert_equal "held", Nabu::Ops::RunRoster::Table.event_word(loaded.sub(/\A\S+ /, ""))
   ensure
     ENV[L::PARENT_ENV] = parent
   end

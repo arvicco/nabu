@@ -543,7 +543,29 @@ module Nabu
         # The heal step's argv: the deferred step's own refresh.
         def self.heal_argv(slug) = steps_for(slug, true).last.last
 
+        # The sync's stop line for an index step it held before the
+        # whole-index shadow (SyncRunner::IndexHeld#line).
+        INDEX_HELD_LINE = /index step HELD/
+        # The words a load's result carries when its index step was held:
+        # the roster and the crawl's log read them (RunRoster::Table).
+        INDEX_HELD_WORDS = "index step HELD"
+
+        # The result note of a load whose sync held its index step: the
+        # sync exits 0 (the load is in), so the run is done — but the
+        # slice is left pending, and nothing runs that step by itself.
+        def self.index_held_note(slug)
+          "#{INDEX_HELD_WORDS}: the whole-index pass was not started, the slice waits for it — " \
+            "run it with: #{Nabu::IndexWatcher.heal_command(slug)}"
+        end
+
         private
+
+        def drive
+          state, exit_status, detail = super
+          return [state, exit_status, detail] unless @index_held && state == "finished" && exit_status.zero?
+
+          [state, exit_status, "#{detail}; #{LoadRun.index_held_note(@scope)}"]
+        end
 
         def step(label, argv)
           @slice_left_pending = false
@@ -564,6 +586,7 @@ module Nabu
         def take(text)
           super
           @slice_left_pending = true if utf8(text).match?(PENDING_LINE)
+          @index_held = true if utf8(text).match?(INDEX_HELD_LINE)
         end
       end
 
