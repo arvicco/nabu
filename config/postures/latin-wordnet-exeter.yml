@@ -1,0 +1,12 @@
+sources:
+  latin-wordnet-exeter:
+    kind: {posture: unclassified, note: "a dictionary shelf — Latin lemmas with their WordNet
+        senses and morphology; no document kind"}
+    lect: {posture: identity, note: "lat, the registry anchor; the export carries no period
+        field for its lemmas, so no stage is claimed"}
+    dating: {posture: undatable, note: "a dictionary shelf — the tables carry no attestation
+        dates"}
+    places: {posture: unplaced, note: "a dictionary shelf — no document place; place names
+        ride as entries"}
+    script: {posture: implied, note: "Latin alphabet headwords as the Exeter lemma table spells
+        them (u for v, proper names capitalized)"}

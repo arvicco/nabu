@@ -1,0 +1,13 @@
+sources:
+  latin-wordnet-circse:
+    kind: {posture: unclassified, note: "a dictionary shelf — Latin lemmas with their WordNet
+        senses; no document kind"}
+    lect: {posture: identity, note: "lat, the registry anchor; the revision covers Classical and
+        Late Latin lemmas (its README) under one code with no per-entry period field, so no stage
+        is claimed"}
+    dating: {posture: undatable, note: "a dictionary shelf — the file carries no attestation
+        dates"}
+    places: {posture: unplaced, note: "a dictionary shelf — no document place; place names
+        (babylon, urbs) ride as entries"}
+    script: {posture: implied, note: "Latin alphabet headwords in the LiLa lemma-bank spelling
+        (lower case, u for v)"}
