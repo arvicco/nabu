@@ -38,19 +38,33 @@ module Nabu
       picked automatically (nt for "MARK 2.3", ot for "GEN 1.1"); a ref
       several works attest asks you to pick among the attesters.
 
+      ANY HELD WORK (the work registry, `rake builders:works`): when the
+      alignment registry cannot answer, REF is read as "<work> <citation>"
+      — the work by any title or identifier its holdings carry ("Iliad",
+      "Ilias", "tlg0012.tlg001", "toh1-1"), or by --work KEY — and the
+      citation renders in every edition, translation and excerpt the
+      library holds of it, each labeled with its source and role. A
+      holding cited at another grain answers from the passage that runs
+      over the citation (an English prose card, a treebank sentence),
+      labeled "1.1 ff."; witnesses (papyri, tablets) cite their own lines
+      and are not aligned. One citation at a time.
+
       Examples:
         nabu align MARK 2.3                 # the paralytic, five ways
         nabu align "mark 2:3"               # same — refs normalize
         nabu align urn:nabu:proiel:marianus:36421
                                             # pivot: this OCS sentence, aligned
         nabu align MATT 5.25 --work nt      # explicit work id
+        nabu align Iliad 1.1                # every holding of the Iliad at 1.1
+        nabu align 1.1 --work tlg0012.tlg001
 
       Use cases: read the Vorlage beside the translation (THE working method
       of comparative philology); check how each witness renders a
       construction; learn OCS/Gothic against the Greek you can already read.
     HELP
     option :work, type: :string, banner: "ID",
-                  desc: "Alignment work id from config/alignments.yml (optional when only one is registered)"
+                  desc: "Alignment work id from config/alignments.yml (optional when only one is registered), " \
+                        "or a held work's key, title or identifier (the work registry)"
     option :collate, type: :boolean, default: false,
                      desc: "Diff the witnesses instead of listing them: a raw-token apparatus per " \
                            "(language, script) group — base reading, then per-witness divergences only " \

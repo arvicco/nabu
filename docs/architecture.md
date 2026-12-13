@@ -30,7 +30,7 @@ Ruby CLI application, modular adapter core, file-based canonical layer, SQLite d
 
 **The cost law (owner ruling 2026-10-20) — derived data classifies by regeneration cost.** *Cheap-derived* (seconds to minutes full-corpus) lives in `db/`, dropped and regenerated (or carried on a provable stamp) by every rebuild. *Heavy-derived* — time-heavy derivation products, the rarely-updated heavy pieces (projected beyond ~15 min full-corpus) — is treated as an ENRICHMENT: it sits outside the rebuild's drop zone as local instance data, is produced only by its own separate command (never by `nabu rebuild`, in any flavor), carries its provenance stamped (input identities at mine time, date, code version), and keeps its staleness visible (`nabu health` and the rebuild summary name each layer's age and whether its inputs moved since). Its regeneration is free in money but not in time, so it is re-run when the owner chooses, and every reader shows its date beside it. The first application is the links instrument (§15): the heavy mined layers (`config/mined_layers.yml` — today the parallels scopes) live in `local/mined-links.sqlite3`, written only through `Nabu::Store::MinedLinks` by `nabu links mine SCOPE` / `parallels --batch`; the cheap lanes stay in `db/links.sqlite3`. The semantic vectors are the second: `local/vectors.sqlite3`, maintained only by `nabu embed` (half a day to regenerate). They lived in `db/` before the law reached them — its one exception there, which the backup (shipping nothing under `db/`) therefore missed; a box with the old layout has the file and its `-wal`/`-shm` renamed home on the store's first use (`Nabu::VectorsHome`; `nabu migrate-local` does the same on demand). A future hour-class producer is born heavy — the rebuild pipeline never inherits a new hour-class stage. No exception remains: nothing a rebuild preserves lives under `db/` (guarded by `test/db_derived_only_test.rb`).
 
-`nabu rebuild --incremental` (P36-1) is an optimization OVER this invariant, never a relaxation of it: the full rebuild remains the reference semantics, and an incremental run must land content-equivalent to a fresh full rebuild of the same canonical tree (test-pinned: counts + content shas). Each replay stamps the source with its derivation fingerprint (`derivation_stamps`, in the catalog — dropped and re-stamped by every full rebuild, correct by construction); `--incremental` keeps the catalog, skips fingerprint-clean sources (a non-git tree's canonical identity answered from a census-keyed memo in `db/canonical_identities.json` when no file in it has drifted, and each embedded git repo's tokens from `db/git_identities.json` when neither its working tree nor its HEAD/index/refs metadata has — §5), and re-derives dirty ones through the same replay seam + per-source index refresh. A dirty incremental also re-derives the two P70 sibling dbs (the lect journal and the links instrument) exactly as the full rebuild does; a clean sweep skips them — the write-through CLIs keep both live, so only a hand-edited `lect_rulings.yml`/`link_scopes.yml` waits for the next full rebuild or dirty incremental (or `--full-links`, which runs the links stage regardless; its clean scopes carry on their per-scope stamps, §15). See §5 (derivation stamps bullet) for the fingerprint inputs and refusal rules. **Stage stamps (P87-3):** the per-source fingerprint is blind to *indexer-side* derivation changes, so each heavy fulltext-side stage additionally stamps its own derivation-version token (`stage_stamps`, minted by every full rebuild); `--incremental` compares and surgically re-derives exactly the stage a version bump dirtied against the kept catalog (a stale stage with no standalone corpus re-run — the composite fts/lemma pass — refuses loudly instead), `--trust-stages` mints stamps without re-deriving for an index known built by current code, and carrying stages through a TRUE full rebuild stays deliberately unsupported: a dropped catalog re-mints the row ids the carried tables would dangle on. **Trust-derivations (P89-1):** the derivation-stamp counterpart — `--trust-derivations` re-stamps a source whose ONLY drift is the parser digest without replaying it, but only when a git-backed `Nabu::CodeVoucher` confirms the source's own parser closure predates the run's ELDEST stamp (never each stamp's own time: a long run stamps late from disk bytes while its rows come from code loaded at start, so a mid-run commit can beat a per-stamp horizon — the 2026-08-29 lying-stamp specimen); anything unvouchable replays honestly, never a run refusal. The same hazard is closed at the root for future stamps: both rebuild flavors WARM every source's code tokens before any replay (`DerivationFingerprint#warm`), so stamps describe the code the run loaded. **Builder carve-out (P89-1):** the corpus-wide timeline/facet builders live OUTSIDE the shared-core digest (the P39-1 carve-out pattern), covered by their own `builders_digest` stamped as the `__corpus-builders__` sentinel row; a builder-only edit re-runs the builders on the next incremental (even with zero dirty sources) instead of dirtying every per-source stamp. The digest also hashes the config DATA the builder pass reads (`DerivationFingerprint::BUILDER_CONFIG_READERS`: kind_classes/kind_map, facet_map, period_bands, regnal_years, archive_axes, work_eras, entity_index, artifact_scripts), so a ruled-table edit alone re-projects its axis on the next incremental too. The silver-lemma projection is NOT a rebuild stage at all since the owner's 2026-08-29 ruling: it applies only on the owner's word (`nabu lemma-enrich --index-only`, cache-backed, bare-table window when unarmed), and routine syncs maintain only an already-armed index. **Index carve-out (P112-4):** the fulltext-index core — files that shape only fulltext.sqlite3 rows (`DerivationFingerprint::INDEX_FILES`: indexer, alignment/silver/reflex indexers, lemma frequencies, cjk bigrams, the index delta) — also lives outside the shared-core digest, covered by its own `index_core_digest` stamped as the `__fulltext-index__` sentinel; an index-only edit re-derives the fulltext index WHOLE on the next incremental (the honest reference: changed index code may shape any index row — announced, and with per-source slice refreshes skipped as subsumed) instead of dirtying every per-source parse stamp and pricing a full catalog replay (the P111 lesson: three index-side commits made the next incremental a full replay). Membership is conservative — a file that also writes catalog rows stays in the shared core; read-only gauge code (fts_structure.rb) is plainly excluded with no covering digest owed.
+`nabu rebuild --incremental` (P36-1) is an optimization OVER this invariant, never a relaxation of it: the full rebuild remains the reference semantics, and an incremental run must land content-equivalent to a fresh full rebuild of the same canonical tree (test-pinned: counts + content shas). Each replay stamps the source with its derivation fingerprint (`derivation_stamps`, in the catalog — dropped and re-stamped by every full rebuild, correct by construction); `--incremental` keeps the catalog, skips fingerprint-clean sources (a non-git tree's canonical identity answered from a census-keyed memo in `db/canonical_identities.json` when no file in it has drifted, and each embedded git repo's tokens from `db/git_identities.json` when neither its working tree nor its HEAD/index/refs metadata has — §5), and re-derives dirty ones through the same replay seam + per-source index refresh. A dirty incremental also re-derives the two P70 sibling dbs (the lect journal and the links instrument) exactly as the full rebuild does; a clean sweep skips them — the write-through CLIs keep both live, so only a hand-edited `lect_rulings.yml`/`link_scopes.yml` waits for the next full rebuild or dirty incremental (or `--full-links`, which runs the links stage regardless; its clean scopes carry on their per-scope stamps, §15). See §5 (derivation stamps bullet) for the fingerprint inputs and refusal rules. **Stage stamps (P87-3):** the per-source fingerprint is blind to *indexer-side* derivation changes, so each heavy fulltext-side stage additionally stamps its own derivation-version token (`stage_stamps`, minted by every full rebuild); `--incremental` compares and surgically re-derives exactly the stage a version bump dirtied against the kept catalog (a stale stage with no standalone corpus re-run — the composite fts/lemma pass — refuses loudly instead), `--trust-stages` mints stamps without re-deriving for an index known built by current code, and carrying stages through a TRUE full rebuild stays deliberately unsupported: a dropped catalog re-mints the row ids the carried tables would dangle on. **Trust-derivations (P89-1):** the derivation-stamp counterpart — `--trust-derivations` re-stamps a source whose ONLY drift is the parser digest without replaying it, but only when a git-backed `Nabu::CodeVoucher` confirms the source's own parser closure predates the run's ELDEST stamp (never each stamp's own time: a long run stamps late from disk bytes while its rows come from code loaded at start, so a mid-run commit can beat a per-stamp horizon — the 2026-08-29 lying-stamp specimen); anything unvouchable replays honestly, never a run refusal. The same hazard is closed at the root for future stamps: both rebuild flavors WARM every source's code tokens before any replay (`DerivationFingerprint#warm`), so stamps describe the code the run loaded. **Builder carve-out (P89-1):** the corpus-wide timeline/facet builders live OUTSIDE the shared-core digest (the P39-1 carve-out pattern), covered by their own `builders_digest` stamped as the `__corpus-builders__` sentinel row; a builder-only edit re-runs the builders on the next incremental (even with zero dirty sources) instead of dirtying every per-source stamp. The digest also hashes the config DATA the builder pass reads (`DerivationFingerprint::BUILDER_CONFIG_READERS`: kind_classes/kind_map, facet_map, period_bands, regnal_years, archive_axes, work_eras, entity_index, artifact_scripts, works + same_sentence), so a ruled-table edit alone re-projects its axis on the next incremental too. The silver-lemma projection is NOT a rebuild stage at all since the owner's 2026-08-29 ruling: it applies only on the owner's word (`nabu lemma-enrich --index-only`, cache-backed, bare-table window when unarmed), and routine syncs maintain only an already-armed index. **Index carve-out (P112-4):** the fulltext-index core — files that shape only fulltext.sqlite3 rows (`DerivationFingerprint::INDEX_FILES`: indexer, alignment/silver/reflex indexers, lemma frequencies, cjk bigrams, the index delta) — also lives outside the shared-core digest, covered by its own `index_core_digest` stamped as the `__fulltext-index__` sentinel; an index-only edit re-derives the fulltext index WHOLE on the next incremental (the honest reference: changed index code may shape any index row — announced, and with per-source slice refreshes skipped as subsumed) instead of dirtying every per-source parse stamp and pricing a full catalog replay (the P111 lesson: three index-side commits made the next incremental a full replay). Membership is conservative — a file that also writes catalog rows stays in the shared core; read-only gauge code (fts_structure.rb) is plainly excluded with no covering digest owed.
 
 ## 2. Directory layout
 
@@ -551,6 +551,17 @@ sign_concordances(oid, scheme, key, value, asset, via)   -- index (oid)
    -- summary. Read by the cuneiform sign card (`nabu char`, MCP
    -- nabu_char) as one indexed lookup per card — the additive
    -- `concordances` key of the frozen sign-card contract.
+works(id, key, title, language, identifiers, names, documents)  -- unique key
+work_documents(work_id, document_id, role, basis)  -- pk (work_id, document_id), index (document_id)
+   -- Migration 058: the work registry (§10, "The work registry") — one
+   -- row per work two or more live documents hold, one row per holding
+   -- with its role (edition / witness / translation / excerpt) and the
+   -- identifier that put it there ("declared" for config/works.yml).
+   -- Written by Store::WorkRegistry, wholesale (both rebuild flavors,
+   -- builders:refresh, `rake builders:works`; a builder file, its config
+   -- readers works.yml + same_sentence.yml in the builders digest). Read
+   -- by `nabu align` (Query::WorkAlign), `search --by-work` and the
+   -- `nabu show` work line (Query::Works).
 ```
 
 **The write-time doctrine (P42-0):** anything O(corpus) runs at write time;
@@ -1011,6 +1022,74 @@ drops as chapter-0 apparatus) BEFORE the chapter-0 check. Non-numeric
 segments and `:b2` suffixes pass untouched. The fold is index-side only:
 passage urns keep upstream's spelling, and query refs arrive unpadded. The
 same fold carries the Bohairic OT column of the `ot` work.
+
+**The work registry — any held work, not only the curated ones.** The
+alignment registry above is curated: three works, every witness declared.
+The library itself holds far more works several times over — the Iliad in
+Perseus' Greek, the CLLG Thesaurus edition, GLAUx and Diorisis, beside
+Perseus' English — with nothing in a document row connecting the copies.
+`Store::WorkRegistry` (migration 058: `works`, `work_documents`) is the
+DERIVED answer: f(catalog documents, config/works.yml), rebuilt wholesale
+in every builder pass (both rebuild flavors, `builders:refresh`) and alone
+by `rake builders:works`, which prints one line — works, holdings, works
+per identifier family, declared holders, seconds.
+
+Identity comes only from identifiers the held data carries, never from a
+title match: CTS works (`urn:cts:…:<group>.<work>.<edition>` →
+"cts:<group>.<work>"), the TLG numbers GLAUx's urn, Diorisis'
+tlg_author/tlg_id and PTA's `tlg` state, LASLA's code through the
+same-sentence table (config/same_sentence.yml `lasla_works`), the CPG and
+Pinakes numbers PTA and the Sources Chrétiennes volumes carry, Tohoku
+numbers (the Degé text and 84000's translation), Trismegistos numbers
+(EDH, EDR, the papyri, I.Sicily, the other EpiDoc corpora), the record
+cross-references a source states as the SAME text in another database
+(I.Sicily → EDCS/EDR/EDH, IRT → EDH, eBL/Achemenet/Oracc → CDLI — an
+explicit per-source list; ETCSL's cross-references to other compositions
+are references and join nothing), and CDLI P-numbers (an Oracc edition of
+a tablet and CDLI's record are one tablet). Documents sharing an identifier
+are one work, transitively; a work one document holds is not registered.
+A CDLI tablet naming a Q-number composite is that composite's WITNESS: it
+joins the composite's work without being unioned with it, so a school
+tablet carrying two compositions never merges them. config/works.yml is the
+small ruled-exception file: holders the data cannot place, each under a
+work key with a role and the evidence read from the held record (the DCLP
+papyri of the Iliad, the Arabic and Polish Iliads); a declared urn the
+catalog lacks is reported, never an error.
+
+Roles: declared > witness (a composite's tablet) > excerpt (GLAUx's split
+documents, LASLA's one-book documents) > translation (a holding whose
+language is not the work's — the CTS text group's, tlg/pta → grc,
+phi/stoa → lat, else the commonest language outside the translation-only
+sources) > edition. Census on the live catalog (read-only dry run,
+2026-12-13): 141,511 works over 309,066 documents (316,097 holdings: 273,252
+editions, 31,360 witnesses, 11,462 translations, 23 excerpts) — 2,266 CTS
+works (2,033 held in more than one source; the Iliad 11 holdings with the
+declared six), 387 Tohoku pairs, 18,854 Trismegistos-keyed texts, 4,677
+CDLI composites, 115,313 record-keyed tablets and inscriptions; one work
+carries two canonical CTS works (Athanasius' Contra gentes and De
+incarnatione, joined through PTA's identifiers) and is counted in the
+build line. CBETA's Taishō numbers have no second holder, so no CBETA work
+registers — declared coarseness. Cost: one temp table of identifier rows
+(SQL json_extract and GLOB over the declared sources, one pass over their
+related lists), a grouped query for the identifiers two documents share, a
+union, a keyed read of the linked documents and a wholesale rewrite; no
+passage is read — 24 s and ~0.8 GB peak on the live catalog.
+
+Three readers (`Query::Works`). `nabu align` falls back to the registry
+when the curated hub cannot answer (`Query::WorkAlign`): REF "<work>
+<citation>" names the work by any folded title or identifier its holdings
+carry (or `--work KEY`), and every edition, translation and excerpt answers
+— its passage cited exactly there (CTS line urns; GLAUx's first-token line,
+Diorisis' "location": `Works::CITATION_PATHS`), else the passage whose
+citation starts before it in the same parent with a later one after it
+(an English prose card, a treebank sentence, labeled "1.1 ff."), else "not
+attested". Witnesses cite their own lines and are not aligned; ranges are
+refused for now. The MCP `nabu_align` shares the path. `search --by-work`
+(plain text search) fetches five ranked hits per requested one and folds
+them one per (work, citation), the first ranked hit standing for its group
+with the others named under it; default output is unchanged. `nabu show`
+prints a work line under a document or passage: the work, this document's
+role, and the other holdings (capped, "… and N more").
 
 ## 11. The dictionary shelf — lexica as data (P11-4)
 
