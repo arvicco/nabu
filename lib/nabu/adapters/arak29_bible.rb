@@ -82,8 +82,12 @@ module Nabu
     # note pages were never asked for. With div.arm-blue read, the held
     # tree parses to 66 books / 31,270 verses, 0 errored, and discover
     # counts the nine deuterocanonical books as skipped by rule ("awaiting
-    # the crawl"); one more slice (154 pages) completes the census at
-    # 1,410 and the document count at upstream's 75.
+    # the crawl"). The next slice (2026-12-13) held the 9 note pages but
+    # ledgered all 145 chapter pages "no-text": the page test then knew
+    # only the yellow Armenian cell, and the deuterocanon prints it on
+    # blue. YELLOW_CELL_RELEASE hands those 145 back once; one more slice
+    # completes the census at 1,410 and the document count at upstream's
+    # 75.
     #
     # The first load quarantined four books (Exodus, Psalms, Proverbs,
     # Song of Songs) on repeated verse labels — the repeat rule below
@@ -257,6 +261,19 @@ module Nabu
         "Rev" => "Rev"
       }.freeze
       DEUTEROCANON = %w[Tob Judith Wis Sir Bar 1Mac 2Mac 3Mac 1Esdras].freeze
+      # The one-time release (PacedCrawl::Release) of the pages the
+      # yellow-cell page test ledgered: every "no-text" chapter page of a
+      # deuterocanonical book — the chapter links of the held index's
+      # div.arm-blue blocks, which the page id itself names (t<code>_<n>.htm,
+      # <code> in DEUTEROCANON; 145 pages on the live index). Read off the
+      # id, never the index, so a status read of the ledger can count it.
+      # Run once under its marker: a page truly empty upstream is ledgered
+      # again by the slice that re-asks it, and stays ledgered.
+      YELLOW_CELL_RELEASE = Nabu::PacedCrawl::Release.new(
+        name: "blue-cells-2026-12", ledger_class: NO_TEXT,
+        select: ->(id) { DEUTEROCANON.include?(id.to_s.match(CHAPTER_LINK)&.[](1)) },
+        note: "re-asking %<count>d pages ledgered no-text under the yellow-cell rule"
+      )
       NEW_TESTAMENT = BOOKS.keys.drop_while { |code| code != "Mt" }.freeze
 
       CREDIT = "Arak29 Charitable Foundation (arak29.org) — Classical Armenian Bible [1895 Constantinople]"
@@ -482,11 +499,14 @@ module Nabu
       end
 
       # The page lane over +workdir+: the held index's pages in order
-      # (narrowed by +only+), held = book/<page>.
+      # (narrowed by +only+), held = book/<page>. Its one-time release runs
+      # with the lane's next slice, whichever path takes it (#fetch, or the
+      # crawl runner through #paced_crawls); building the lane writes
+      # nothing.
       def page_crawl(workdir, progress: nil)
         Nabu::PacedCrawl::Engine.new(
           spec: PAGE_CRAWL.with(delay: @delay, slice: @slice, timeout_backoff: @timeout_backoff),
-          dir: workdir, progress: progress, sleeper: @sleeper,
+          dir: workdir, progress: progress, sleeper: @sleeper, releases: [YELLOW_CELL_RELEASE],
           universe: -> { universe(workdir) },
           held: ->(name) { File.file?(page_path(workdir, name)) },
           fetch_one: ->(name) { fetch_page!(workdir, name) }

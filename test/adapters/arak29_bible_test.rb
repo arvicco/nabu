@@ -311,6 +311,65 @@ class Arak29BibleTest < Minitest::Test
     end
   end
 
+  # The page test once accepted only the yellow Armenian cell, so every
+  # deuterocanonical chapter page (blue cells) was ledgered "no-text" and
+  # never asked again. One named release hands those pages back, once.
+  def test_the_yellow_cell_release_selects_the_deuterocanons_chapter_pages_only
+    rule = ADAPTER::YELLOW_CELL_RELEASE
+    assert_equal "blue-cells-2026-12", rule.name
+    assert_equal "no-text", rule.ledger_class
+    picks = %w[tTob_1.htm t1Mac_16.htm t1Esdras_9.htm tSir_51.htm tGen_1.htm tFootnotes_Tob.htm tEsther_13_1.htm
+               tFootnotes_3Kings.htm].select { |id| rule.select.call(id) }
+    assert_equal %w[tTob_1.htm t1Mac_16.htm t1Esdras_9.htm tSir_51.htm], picks,
+                 "chapter pages of the nine div.arm-blue books; never a note page, never another book"
+    assert_equal [rule], ADAPTER.new.paced_crawls(Dir.tmpdir).values.first.releases
+  end
+
+  def test_a_sync_re_asks_the_pages_ledgered_under_the_yellow_cell_rule_once
+    yellow_cell_ledgered do |dir|
+      stub_index
+      stub_page("tTob_1.htm")
+      lines = []
+      adapter.fetch(dir, progress: ->(line) { lines << line })
+      assert_equal ["pages: re-asking 1 pages ledgered no-text under the yellow-cell rule " \
+                    "(release blue-cells-2026-12)\n"], lines.grep(/re-asking/)
+      assert_requested :get, "#{PAGES}/tTob_1.htm", times: 1
+      assert File.file?(File.join(dir, "book", "tTob_1.htm"))
+      ledger = JSON.parse(File.read(File.join(dir, ".arak29-bible-crawl.json")))
+      assert_equal ["tFootnotes_3Kings.htm"], ledger["no-text"], "a note page is never released"
+      assert_equal %w[t3Kings_1.htm], ledger["denied"]
+      assert_equal 1, ledger.dig("released", "blue-cells-2026-12", "released")
+      assert_includes adapter.discover(dir).map(&:id), "#{URN}tob", "the book completes"
+
+      lines.clear
+      adapter.fetch(dir, progress: ->(line) { lines << line })
+      assert_empty lines.grep(/re-asking/), "a second sync releases nothing and says nothing"
+      assert_requested :get, "#{PAGES}/tTob_1.htm", times: 1
+    end
+  end
+
+  # The crawl seam (bin/nabu runs start crawl) builds the same lane: the
+  # release is pending on the ledger (building writes nothing) and runs
+  # with the lane's first slice, exactly as a sync's.
+  def test_the_crawl_seam_runs_the_same_release_with_its_first_slice
+    yellow_cell_ledgered do |dir|
+      ledger_path = File.join(dir, ".arak29-bible-crawl.json")
+      before = File.read(ledger_path)
+      engine = adapter.paced_crawls(dir).fetch("pages")
+      assert_equal({ "blue-cells-2026-12" => %w[tTob_1.htm] }, engine.pending_releases)
+      refute Nabu::PacedCrawl.cone_done?(engine.last_slice) && engine.pending_releases.values.all?(&:empty?)
+      assert_equal before, File.read(ledger_path), "building the lane writes nothing"
+
+      stub_page("tTob_1.htm")
+      lines = []
+      report = adapter.paced_crawls(dir, progress: ->(line) { lines << line }).fetch("pages").slice!
+      assert_equal 1, lines.grep(/re-asking 1 pages ledgered no-text/).size
+      assert_equal 1, report.ok
+      assert_equal 0, report.remaining[:after]
+      assert_requested :get, "#{PAGES}/tTob_1.htm", times: 1
+    end
+  end
+
   # The crawl-list hook the trickle runner calls before its first slice:
   # a never-synced tree gets its index (one GET); a held one is left alone.
   def test_the_crawl_list_hook_fetches_the_index_only_when_none_is_held
@@ -403,6 +462,22 @@ class Arak29BibleTest < Minitest::Test
     require_fixtures!
     Dir.mktmpdir("arak29-bible-test") do |dir|
       FileUtils.cp_r(File.join(FIXTURES, "."), dir)
+      yield dir
+    end
+  end
+
+  # The fixture tree as the yellow-cell crawl left it: Tob 1 answered and
+  # ledgered "no-text", 3Kings refused, every other page held — the cone
+  # recorded exhausted.
+  def yellow_cell_ledgered
+    staged do |dir|
+      FileUtils.rm(File.join(dir, "book", "tTob_1.htm"))
+      slice = { "name" => "pages", "at" => "2026-12-13T00:02:45Z", "classification" => "cone_exhausted",
+                "census" => 17, "held" => { "before" => 14, "after" => 14 },
+                "remaining" => { "before" => 0, "after" => 0 } }
+      File.write(File.join(dir, ".arak29-bible-crawl.json"),
+                 JSON.generate("denied" => %w[t3Kings_1.htm], "no-text" => %w[tFootnotes_3Kings.htm tTob_1.htm],
+                               "timeout-stuck" => [], "server-error" => [], "last_slice" => slice))
       yield dir
     end
   end
