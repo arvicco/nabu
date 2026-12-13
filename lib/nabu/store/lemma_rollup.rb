@@ -92,6 +92,7 @@ module Nabu
       # The date class a NULL document_axes.date_class stands for (migration
       # 034: the artifact/typed date the source asserts about the object).
       ARTIFACT_BASIS = "artifact"
+      EDITION_BASIS = "edition"
 
       # The schema alias the fulltext file is attached under, and the
       # connection-scoped temp table holding one dated row per document.
@@ -179,9 +180,15 @@ module Nabu
         dated_basis = Sequel.case([[dated, Sequel.function(:coalesce, :date_class, ARTIFACT_BASIS)]], nil)
         document_grain = catalog[:document_axes].where(passage_seq_from: nil)
         upstream_dated = SilverDates.upstream(document_grain).where(dated).select(:document_id)
+        # A print edition's year joins the envelope only when no other
+        # upstream row dates the text (the search window's rule).
+        klass = Sequel.function(:coalesce, :date_class, ARTIFACT_BASIS)
+        text_dated = SilverDates.upstream(document_grain).where(dated).exclude(klass => EDITION_BASIS)
+                                .select(:document_id)
         envelope = document_grain
                    .where(Sequel.|(Sequel.~(axis_source: SilverDates::AXIS_SOURCE),
                                    Sequel.~(document_id: upstream_dated)))
+                   .where(Sequel.|(Sequel.~(klass => EDITION_BASIS), Sequel.~(document_id: text_dated)))
                    .group(:document_id)
                    .select(:document_id,
                            Sequel.function(:min, :not_before).as(:nb),

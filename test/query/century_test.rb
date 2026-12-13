@@ -54,6 +54,22 @@ module Query
       assert_equal 2, result.multi_century # b (591–602) and c (-30–14) each span two centuries
     end
 
+    # A print edition's year buckets only a document nothing else dates: the
+    # Aeneid counts once, in the 1st century BCE, never again in 1881.
+    def test_an_edition_year_buckets_only_a_document_nothing_else_dates
+      seed("urn:aen", "arma", -70, -19)
+      aeneid = @catalog[:documents].where(urn: "urn:aen").get(:id)
+      @catalog[:document_axes].where(document_id: aeneid).update(date_class: "composition")
+      @catalog[:document_axes].insert(document_id: aeneid, not_before: 1881, not_after: 1881,
+                                      axis_source: "perseus-latin", date_class: "edition")
+      seed("urn:print", "arma", 1881, 1881)
+      print = @catalog[:documents].where(urn: "urn:print").get(:id)
+      @catalog[:document_axes].where(document_id: print).update(date_class: "edition")
+      result = run_century
+      assert_equal([["1st c. BCE", 1], ["19th c. CE", 1]], result.buckets.map { |b| [b.label, b.documents] })
+      assert_equal 2, result.total_documents
+    end
+
     # P122-1: the diachrony is upstream dates only — a silver estimate
     # never adds a bucket or a document.
     def test_silver_estimates_never_enter_the_histogram
