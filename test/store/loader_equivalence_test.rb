@@ -64,7 +64,10 @@ module Store
     # Re-taken again when the ud fixture tree gained five more historical
     # UD v2.19 treebanks (Umbrian, Gascon, two Norman French, the
     # Pañcatantra: seven new documents; no loader change).
-    FIXTURE_DIGEST = "445eb9b66edd1e1fb12b3ce76209da927c930d3a01a8ccb0c5b8093dc63951d8"
+    # Re-taken again when the torot fixtures moved to the 20230428 release
+    # (peter whole at 83 sentences, zogr trimmed to 64; every sentence and
+    # token id renumbered upstream; no loader change).
+    FIXTURE_DIGEST = "ae915617d4402e14441cc507372ace5e50275c6e88c993f6847cef1b83aa9f52"
     WALK_DIGEST = "cf74dd259cfabc229a7828f6e8dc1c662aaf6eba4bb06dd3221af04eefe0fbcb"
 
     def test_fixture_corpora_load_byte_identically_on_both_grains

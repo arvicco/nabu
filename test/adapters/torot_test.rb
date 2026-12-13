@@ -6,11 +6,13 @@ require "test_helper"
 # the *identical* PROIEL 2.1 XML shape as the proiel-treebank, so the adapter is
 # the thinnest subclass of the phase: it overrides only the manifest and inherits
 # discover/peek/parse/fetch wholesale (the First1kGreek<Perseus pattern). These
-# tests run the full AdapterConformance battery over BOTH real fixtures (peter,
-# 11 sentences, orv; zogr, 62 sentences, chu) plus TOROT-specific assertions:
+# tests run the full AdapterConformance battery over BOTH real fixtures of the
+# 20230428 release (peter, 83 sentences, orv; zogr, 64 sentences, chu) plus
+# TOROT-specific assertions:
 # the shared urn:nabu:proiel: namespace, per-source languages, a real Old East
 # Slavic snippet (peter) and a real OCS snippet (zogr), empty-token retention,
-# and registry round-trip. No network (conformance/registry against fixtures).
+# the sentence status kept as an annotation, and registry round-trip. No
+# network (conformance/registry against fixtures).
 class TorotTest < Minitest::Test
   include AdapterConformance
 
@@ -37,8 +39,8 @@ class TorotTest < Minitest::Test
     assert_equal "torot", manifest.id
     assert_equal "TOROT — Tromsø Old Russian and OCS Treebank", manifest.name
     assert_equal "nc", manifest.license_class
-    assert_equal "CC BY-NC-SA 3.0 (per-source headers; repo README, no LICENSE file)", manifest.license
-    assert_equal "https://github.com/torottreebank/treebank-releases", manifest.upstream_url
+    assert_equal "CC BY-NC-SA 4.0 (release README and every per-source header)", manifest.license
+    assert_equal "https://github.com/syntacticus/syntacticus-treebank-data", manifest.upstream_url
     assert_equal "proiel", manifest.parser_family
   end
 
@@ -86,8 +88,9 @@ class TorotTest < Minitest::Test
     assert_equal ref.id, document.urn
     assert_equal "orv", document.language
     assert_equal "Correspondence of Peter the Great", document.title
-    assert_equal 11, document.size
-    # First sentence (upstream id 219339) opens the letter to Peter's mother.
+    assert_equal 83, document.size
+    # First sentence (upstream id 293317) opens the letter to Peter's mother.
+    assert_equal "urn:nabu:proiel:peter:293317", document.first.urn
     assert document.first.text.start_with?("Вселюбезенейшей"),
            "unexpected peter first-sentence prefix: #{document.first.text[0, 40].inspect}"
   end
@@ -98,8 +101,9 @@ class TorotTest < Minitest::Test
     document = adapter.parse(ref)
     assert_equal ref.id, document.urn
     assert_equal "chu", document.language
-    assert_equal 62, document.size
-    # Codex Zographensis, first kept sentence (id 75108): "тъ васъ крьститъ …".
+    assert_equal 64, document.size
+    # Codex Zographensis, first kept sentence (id 293507): "тъ васъ крьститъ …".
+    assert_equal "urn:nabu:proiel:zogr:293507", document.first.urn
     assert_includes document.first.text, "тъ васъ крьститъ"
   end
 
@@ -108,25 +112,42 @@ class TorotTest < Minitest::Test
   def test_empty_tokens_are_retained_in_annotations_but_absent_from_text
     adapter = Nabu::Adapters::Torot.new
     ref = adapter.discover(FIXTURES).find { |r| r.id == "urn:nabu:proiel:peter" }
-    # peter's first sentence (219339) closes with the empty verb token 2340186
+    # peter's first sentence (293317) closes with the empty verb token 3520073
     # (empty-token-sort="V", no form) — a null node of the dependency tree.
     first = adapter.parse(ref).first
     tokens = first.annotations.fetch("tokens")
-    empty = tokens.find { |token| token["id"] == "2340186" }
-    refute_nil empty, "empty token 2340186 must be retained in annotations"
+    empty = tokens.find { |token| token["id"] == "3520073" }
+    refute_nil empty, "empty token 3520073 must be retained in annotations"
     assert_equal "V", empty["empty_token_sort"]
     refute empty.key?("form"), "empty tokens carry no form"
-    refute_includes first.text, "2340186", "empty-token ids never leak into surface text"
+    refute_includes first.text, "3520073", "empty-token ids never leak into surface text"
   end
 
   # --- fetch identity (base fix: identity via #manifest, not the constant) --
 
-  # The inherited Proiel#fetch resolves its repo through #repo_url, which must
-  # follow the subclass manifest — otherwise a TOROT sync would clone
-  # proiel-treebank. (No network exercised; this asserts the URL only.)
-  def test_repo_url_targets_the_torot_repo_not_the_inherited_proiel_repo
-    assert_equal "https://github.com/torottreebank/treebank-releases",
-                 Nabu::Adapters::Torot.new.send(:repo_url)
+  # The inherited Proiel#fetch resolves its repo and declarations through the
+  # subclass: the release repository, but TOROT's own subtree and TOROT's own
+  # old repository — otherwise a TOROT sync would hold PROIEL's texts. (No
+  # network exercised; this asserts the declarations only.)
+  def test_fetch_declarations_name_the_torot_subtree_and_the_old_torot_repository
+    adapter = Nabu::Adapters::Torot.new
+    assert_equal "https://github.com/syntacticus/syntacticus-treebank-data", adapter.send(:repo_url)
+    assert_equal "20230428", adapter.send(:upstream_ref)
+    assert_equal "torot", adapter.send(:upstream_subtree)
+    assert_equal "https://github.com/torottreebank/treebank-releases", adapter.send(:relocated_from)
+  end
+
+  # --- sentence status (the release loads as gold) -------------------------
+
+  # Each passage keeps its sentence's status, so the hand-annotated but not
+  # yet reviewed sentences stay visible and filterable (adapter header).
+  def test_each_passage_keeps_its_sentence_status
+    adapter = Nabu::Adapters::Torot.new
+    ref = adapter.discover(FIXTURES).find { |r| r.id == "urn:nabu:proiel:peter" }
+    statuses = adapter.parse(ref).to_a.to_h { |passage| [passage.urn, passage.annotations.fetch("status")] }
+    assert_equal({ "reviewed" => 40, "annotated" => 43 }, statuses.values.tally)
+    assert_equal "annotated", statuses.fetch("urn:nabu:proiel:peter:293338")
+    assert_equal "reviewed", statuses.fetch("urn:nabu:proiel:peter:293317")
   end
 
   # --- registry round-trip ------------------------------------------------

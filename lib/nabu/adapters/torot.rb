@@ -10,8 +10,9 @@ module Nabu
     # <source> → <div> → <sentence> → <token> tree — so this is the thinnest
     # subclass of the phase (the First1KGreek<Perseus pattern, but for PROIEL). It
     # inherits discover, the <source>-header peek, parse (delegating to
-    # ProielParser), and the single-repo git fetch WHOLESALE, overriding exactly
-    # one thing: the manifest.
+    # ProielParser), and the release-subtree git fetch WHOLESALE, overriding
+    # only the manifest and the fetch declarations (its subtree, the
+    # repository it was first cloned from).
     #
     # == Shared urn:nabu:proiel: namespace (a deliberate decision)
     #
@@ -30,35 +31,70 @@ module Nabu
     #
     # == License
     #
-    # CC BY-NC-SA 3.0 (US) — both per-source <source>/<license> headers (peter,
-    # zogr) agree, matching the repo's NonCommercial-ShareAlike README; there is
-    # no LICENSE file in the repo. license_class "nc" so query/export filters
-    # never over-share.
+    # CC BY-NC-SA 4.0 — the release README ("freely available under a
+    # Creative Commons Attribution-NonCommercial-ShareAlike 4.0 License")
+    # and all 53 per-source <source>/<license> headers agree. license_class
+    # "nc" so query/export filters never over-share. (The earlier
+    # per-project releases carried 3.0 US.)
     #
     # == fetch / sync policy
     #
-    # Single upstream repo, so the inherited clone/ff-only-pull fetch applies
-    # verbatim. Registered sync_policy: manual (config/sources/) — unlike the
-    # frozen proiel-treebank, TOROT still gets occasional releases, so it is
-    # re-syncable but not on a live schedule. NOTE: the held repo stopped at
-    # its 2020 release; the current release is syntacticus/
-    # syntacticus-treebank-data tag 20230428, subtree torot/ (read
-    # 2026-12-12): 53 texts against the 40 held, licence CC BY-NC-SA 4.0,
-    # EVERY sentence id renumbered (no held passage urn survives; ~98% of
-    # the held sentence texts recur under new ids), and 9,660 of its 45,175
-    # sentences carry status "annotated" (not reviewed) — the held files
-    # carry only "reviewed". Adopting it is a relocation of canonical/torot
-    # plus those two consequences, not a pull.
+    # The torot/ subtree of the Syntacticus release tag, inherited from
+    # Proiel (see its fetch note); registered sync_policy: manual — a new
+    # release is a re-pin. The held clone came from the per-project
+    # torottreebank/treebank-releases repository (its 2020 release), so the
+    # first sync after the re-point relocates canonical/torot: the release
+    # keeps every one of the 40 held texts, so no document is removed and
+    # none is declared; what goes to the attic is the per-project
+    # repository's syntagrus_conversion/ directory (619 files of a modern
+    # Russian conversion this adapter never ingested).
+    #
+    # == The 20230428 release against the held 2020 release
+    #
+    # Dry parse of both trees (2026-12-13): 40 → 53 texts (the release
+    # README's contents table lists the same 53), 33,085 → 45,175
+    # sentences. Thirteen texts are new (bur-alph, chrabr, euch, gol-gol,
+    # golitsyn, klem, kur, mikh, nevsky-treaty, paz, shch, stefan, turch);
+    # several held ones grew many times over (psal-sin 38 → 5,000, zogr
+    # 135 → 1,322, vit-const 72 → 905, vit-meth 31 → 226, peter 11 → 83,
+    # nov-sin 1,966 → 2,988, supr 8,051 → 9,918).
+    #
+    # EVERY sentence id was renumbered (and every token id), so a sync
+    # withdraws all 33,085 held passage urns and mints 45,175 new ones;
+    # 32,416 of the held sentence texts (98%) recur in the same text under
+    # a new id. No stable key rides beside the new numbering: <sentence>
+    # carries only id, status and presentation-after; the token attributes
+    # are annotation (citation-part is a verse/section label shared by many
+    # sentences, foreign-ids a manuscript folio/line locator), the old id
+    # appears nowhere in the release, and the new ids are not a constant
+    # offset of the old ones (hundreds of distinct offsets per text). The
+    # renumbering is upstream's change and is taken as it is: the held
+    # passages are withdrawn and journaled, never deleted.
+    #
+    # == Sentence status (annotated vs reviewed)
+    #
+    # 9,660 of the release's 45,175 sentences carry status "annotated", the
+    # rest "reviewed" (psal-sin 4,927, stefan 931, zogr 1,043, nov-sin 885,
+    # vit-const 829 lead). The whole release loads as gold, as upstream
+    # publishes it (ruled 2026-12-13): "annotated" sentences are annotated
+    # by hand — the PROIEL workflow's first human pass — and "reviewed"
+    # records a second human check on top of it, so neither is machine
+    # output. Each passage keeps its sentence's status in the "status"
+    # annotation (ProielParser), so the distinction stays visible and
+    # filterable.
     class Torot < Proiel
-      # CC BY-NC-SA 3.0 (US) → license_class "nc".
+      # CC BY-NC-SA 4.0 → license_class "nc".
       MANIFEST = Nabu::SourceManifest.new(
         id: "torot",
         name: "TOROT — Tromsø Old Russian and OCS Treebank",
-        license: "CC BY-NC-SA 3.0 (per-source headers; repo README, no LICENSE file)",
+        license: "CC BY-NC-SA 4.0 (release README and every per-source header)",
         license_class: "nc",
-        upstream_url: "https://github.com/torottreebank/treebank-releases",
+        upstream_url: "https://github.com/syntacticus/syntacticus-treebank-data",
         parser_family: "proiel"
       )
+
+      SUBTREE = "torot"
+      RELOCATED_FROM = "https://github.com/torottreebank/treebank-releases"
 
       def self.manifest
         MANIFEST

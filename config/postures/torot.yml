@@ -4,7 +4,11 @@ sources:
     lect: {posture: identity, note: "owner-ruled 2026-08-09: all six chu mss
         (Kiev Missal, Psalterium Sinaiticum, Suprasliensis, both Vitae,
         Zographensis) ARE the canonical corpus the registry's bare anchor
-        names — identity, no journal rows needed"}
+        names — identity, no journal rows needed. The 20230428 release adds
+        two chu texts: the Euchologium Sinaiticum (canonical OCS, inside the
+        same claim) and Chrabr's treatise on the letters, digitised from the
+        Lavrentiev sbornik of 1348 — a Middle Bulgarian copy whose honest
+        lect is chu:csl/bul, held bare until a per-document assignment"}
     dating: {posture: partial}
     places: {posture: unplaced}
     script: {posture: implied}

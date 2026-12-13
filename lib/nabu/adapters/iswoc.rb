@@ -32,43 +32,50 @@ module Nabu
     #
     # == License
     #
-    # CC BY-NC-SA 3.0 (US) — the repo README ("freely available under a
-    # Creative Commons Attribution-NonCommercial-ShareAlike 3.0 License") and
-    # every per-source <source>/<license> header agree; no LICENSE file.
-    # license_class "nc", exactly like its proiel/torot siblings. Cite as:
-    # Bech, Kristin and Kristine Eide. 2014. The ISWOC corpus. Department of
-    # Literature, Area Studies and European Languages, University of Oslo.
+    # CC BY-NC-SA 4.0 — the release README ("freely available under a
+    # Creative Commons Attribution-NonCommercial-ShareAlike 4.0 License")
+    # and every per-source <source>/<license> header agree. license_class
+    # "nc", exactly like its proiel/torot siblings. (The per-project
+    # repository carried 3.0 US.) Cite as: Bech, Kristin and Kristine
+    # Eide. 2014. The ISWOC corpus. Department of Literature, Area Studies
+    # and European Languages, University of Oslo.
     #
     # == fetch / sync policy
     #
-    # Single upstream repo, so the inherited clone/ff-only-pull fetch applies
-    # verbatim — pinned to the ORIGINAL iswoc/iswoc-treebank, which is
-    # GitHub-archived (read-only) at its final commit 574c81c (2023-05-02):
-    # genuinely frozen, hence sync_policy: frozen (config/sources/), the
-    # proiel-treebank precedent. NOTE FOR THE FUTURE: releases moved to
-    # syntacticus/syntacticus-treebank-data, tagged 20230428 (commit
-    # 525cee4f of 2023-04-26 — earlier than the original's final commit),
-    # which bundles proiel/ + torot/ + iswoc/ + menotec/ subtrees. Read
-    # whole on 2026-12-12: its iswoc/ carries the same fifteen files, and
-    # the five Old English ones parse to exactly the held sentences, tokens
-    # and texts — the only differences are the per-source <license> (now
-    # CC BY-NC-SA 4.0, as its README) and div ids. The SIBLING subtrees
-    # are NOT the data the Proiel and Torot adapters hold: proiel/ is a
-    # later export (+303 sentences, mostly in cic-att and cic-off), and
-    # torot/ is a newer TOROT release (53 texts against the 40 held, every
-    # sentence id renumbered). If it is ever adopted as upstream, discovery
-    # MUST scope to its iswoc/ subdirectory, and each sibling subtree
-    # belongs to its own adapter only (double-load hazard).
+    # The iswoc/ subtree of the Syntacticus release tag 20230428 (commit
+    # 525cee4f), inherited from Proiel (see its fetch note: the sibling
+    # subtrees are never materialized, so nothing double-loads);
+    # sync_policy: manual — a new release is a re-pin. The held clone came
+    # from the per-project iswoc/iswoc-treebank (GitHub-archived at its
+    # final commit 574c81c of 2023-05-02 — a week AFTER the release
+    # commit), so the first sync after the re-point relocates
+    # canonical/iswoc; the release keeps all fifteen held files, so no
+    # document is removed and none is declared.
+    #
+    # == The release against the held clone
+    #
+    # Dry parse of both trees (2026-12-13): the same fifteen files, the same
+    # five Old English texts (the release README lists the same fifteen),
+    # and exactly the held 2,536 sentences — every urn and every sentence
+    # text identical. Not byte-identical data, though: 85 sentences carry
+    # corrected token annotation (113 antecedent links, 2 lemmas), so a
+    # sync revises those 85 passages in place and withdraws or adds none.
+    # The rest of the byte difference is the export timestamp, the
+    # per-source <license> (now CC BY-NC-SA 4.0) and div ids, which the
+    # parser does not read.
     class Iswoc < Proiel
-      # CC BY-NC-SA 3.0 (US) → license_class "nc".
+      # CC BY-NC-SA 4.0 → license_class "nc".
       MANIFEST = Nabu::SourceManifest.new(
         id: "iswoc",
         name: "ISWOC Treebank — Old English texts",
-        license: "CC BY-NC-SA 3.0 (per-source headers; repo README, no LICENSE file)",
+        license: "CC BY-NC-SA 4.0 (release README and every per-source header)",
         license_class: "nc",
-        upstream_url: "https://github.com/iswoc/iswoc-treebank",
+        upstream_url: "https://github.com/syntacticus/syntacticus-treebank-data",
         parser_family: "proiel"
       )
+
+      SUBTREE = "iswoc"
+      RELOCATED_FROM = "https://github.com/iswoc/iswoc-treebank"
 
       # The corpus-scope filter: keep only Old English sources.
       LANGUAGE = "ang"
