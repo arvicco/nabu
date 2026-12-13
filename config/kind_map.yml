@@ -1891,6 +1891,25 @@ sources:
     # label and no per-file genre field exists, so none is split off by
     # guess. A whole-source declaration, the parse-time mapping call.
     source_kind: literary/poetry
+  perseus-latin-treebank:  # census 2026-12-13: the 12 v2.1/Latin files, whole dry parse
+    # No genre field upstream; each file is one known work, keyed by its CTS
+    # work (metadata cts_work), so the fold is one line per work.
+    metadata: [cts_work]
+    map:
+      "phi0448.phi001": historiography             # Caesar, De bello Gallico — commentarii of his wars
+      "phi0474.phi013": oratory                    # Cicero, In Catilinam — speeches to senate and people
+      "phi0620.phi001": literary/poetry/love       # Propertius, Elegiae — love elegy
+      "phi0631.phi001": historiography             # Sallust, Bellum Catilinae — historical monograph
+      "phi0690.phi003": literary/narrative/epic    # Vergil, Aeneid
+      "phi0959.phi006": literary/narrative/epic    # Ovid, Metamorphoses — the hexameter epic of myth
+      "phi0972.phi001": literary/narrative/novel   # Petronius, Satyricon
+      "phi0975.phi001": literary/narrative/fable   # Phaedrus, Fabulae Aesopiae
+      "phi1221.phi007": royal                      # the Res Gestae Divi Augusti — the ruler's own
+      #                                              monumental account of his deeds
+      "phi1348.abo012": historiography             # Suetonius, Divus Augustus — imperial biography (the
+      #                                              head: the taxonomy splits no biography sub)
+      "phi1351.phi005": historiography             # Tacitus, Historiae
+      "tlg0031.tlg027": scripture                  # the Vulgate Apocalypse (the vulgate source's fold)
   adl:                # census 2026-12-07: the 161 FRI volumes with text, whole-tree dry parse
     # No genre field upstream (no keywords, no textClass): the encoding is
     # the label. "form" = the encoding holding the largest share of the

@@ -1,0 +1,194 @@
+<treebank version="2.1" xml:lang="la" oldId="Perseus:text:1999.02.0002" format="aldt" cts="urn:cts:latinLit:phi0448.phi001.perseus-lat1.tb">
+  <header>
+    <releaseDate>7 April 2015</releaseDate>
+    <annotationScheme>Guidelines for the Syntactic Annotation of Latin Treebanks (v. 1.3)</annotationScheme>
+    <fileDesc>
+      <editionStmt>
+        <respStmt>
+          <persName>Giuseppe G. A. Celano</persName>
+          <resp>release editor: post-annotation normalization and harmonization</resp>
+          <address>Leipzig University</address>
+        </respStmt>
+        <respStmt>
+          <persName>Gregory R. Crane</persName>
+          <resp>supervisor</resp>
+          <address>Leipzig University and Tufts University</address>
+        </respStmt>
+        <respStmt>
+          <persName>Bridget Almas</persName>
+          <resp>responsible for the annotation environment and cts:urn technology</resp>
+          <address>Tufts University</address>
+        </respStmt>
+        <respStmt>
+          <name>Tufts students</name>
+          <resp>annotators of the text</resp>
+        </respStmt>
+        <respStmt>
+          <name>Anastasia Mellano</name>
+          <resp>independent annotator of the text</resp>
+          <date>2016-01-20 08:57:28 +0000</date>
+        </respStmt>
+      </editionStmt>
+      <biblStruct>
+        <monogr>
+          <author>Gaius Iulius Caesar</author>
+          <title>C. Iuli Commentarii Rerum in Gallia Gestarum VII A. Hirti Commentarius VII</title>
+          <editor role="editor">T. Rice Holmes</editor>
+          <imprint>
+            <publisher>Clarendon Press</publisher>
+            <pubPlace>Oxford</pubPlace>
+            <date>1914</date>
+          </imprint>
+          <biblScope>De bello Gallico, 2.1-2.3; 2.5; 2.7; 2.9; 2.14-2.18; 2.32-2.33</biblScope>
+        </monogr>
+      </biblStruct>
+    </fileDesc>
+    <encodingDesc xml:space="preserve">
+    The unannotated text comes from the digital edition of the text specified in the element monogr. 
+    The digital edition can be consulted on PerseusDL (https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi0448/phi001/phi0448.phi001.perseus-lat2.xml),
+    looking up the cts:urn. The annotator(s) may have chosen different variants for the text. 
+    </encodingDesc>
+    <profileDesc xml:space="preserve">
+    Consult the file README.xml for the details concerning normalization and harmonization of the text, 
+    and the file TAGSETS.xml for the meaning of the labels used in the annotation. The treebanked text before normalization 
+    and harmonization can be consulted on PerseusDL (https://github.com/PerseusDL/treebank_data/tree/master/v1.6).
+    </profileDesc>
+  </header>
+  <body>
+    <sentence id="1" subdoc="2.1" document_id="urn:cts:latinLit:phi0448.phi001.perseus-lat1">
+      <word id="1" form="Cum" lemma="cum" postag="c--------" relation="AuxC" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="21"/>
+      <word id="2" form="esset" lemma="sum1" postag="v3sisa---" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="1"/>
+      <word id="3" form="Caesar" lemma="Caesar" postag="n-s---mn-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="2"/>
+      <word id="4" form="in" lemma="in" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="2"/>
+      <word id="5" form="citeriore" lemma="citer" postag="a-s---fbc" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="6"/>
+      <word id="6" form="Gallia" lemma="Gallia" postag="n-s---fb-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="4"/>
+      <word id="7" form="in" lemma="in1" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="2"/>
+      <word id="8" form="hibernis" lemma="hibernus" postag="a-p---nb-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="7"/>
+      <word id="9" form="," lemma="," postag="u--------" relation="AuxX" cite="" head="13"/>
+      <word id="10" form="ita" lemma="ita" postag="d--------" relation="AuxZ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="2"/>
+      <word id="11" form="uti" lemma="ut" postag="c--------" relation="AuxC" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="10"/>
+      <word id="12" form="supra" lemma="supra" postag="d--------" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="13"/>
+      <word id="13" form="demonstravimus" lemma="demonstro" postag="v1pria---" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="11"/>
+      <word id="14" form="," lemma="," postag="u--------" relation="AuxX" cite="" head="13"/>
+      <word id="15" form="crebri" lemma="creber" postag="a-p---mn-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="18"/>
+      <word id="16" form="ad" lemma="ad1" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="19"/>
+      <word id="17" form="eum" lemma="is" postag="p-s---ma-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="16"/>
+      <word id="18" form="rumores" lemma="rumor" postag="n-p---mn-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="19"/>
+      <word id="19" form="adferebantur" lemma="affero" postag="v3piip---" relation="PRED_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="21"/>
+      <word id="20" form="litteris" lemma="littera" postag="n-p---fb-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="25"/>
+      <word id="21" form="-que" lemma="-que" postag="c--------" relation="COORD" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="0"/>
+      <word id="22" form="item" lemma="item" postag="d--------" relation="AuxZ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="25"/>
+      <word id="23" form="Labieni" lemma="Labienus" postag="n-s---mg-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="20"/>
+      <word id="24" form="certior" lemma="certus" postag="a-s---mnc" relation="PNOM" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="25"/>
+      <word id="25" form="fiebat" lemma="fio" postag="v3siia---" relation="PRED_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="21"/>
+      <word id="26" form="omnes" lemma="omnis" postag="a-p---ma-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="27"/>
+      <word id="27" form="Belgas" lemma="Belgae" postag="n-p---ma-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="41"/>
+      <word id="28" form="," lemma="," postag="u--------" relation="AuxX" cite="" head="34"/>
+      <word id="29" form="quam" lemma="qui1" postag="p-s---fa-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="31"/>
+      <word id="30" form="tertiam" lemma="tertius" postag="m-s---fa-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="33"/>
+      <word id="31" form="esse" lemma="sum1" postag="v--pna---" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="34"/>
+      <word id="32" form="Galliae" lemma="Gallia" postag="n-s---fg-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="33"/>
+      <word id="33" form="partem" lemma="pars" postag="n-s---fa-" relation="PNOM" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="31"/>
+      <word id="34" form="dixeramus" lemma="dico2" postag="v1plia---" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="27"/>
+      <word id="35" form="," lemma="," postag="u--------" relation="AuxX" cite="" head="34"/>
+      <word id="36" form="contra" lemma="contra" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="39"/>
+      <word id="37" form="populum" lemma="populus1" postag="n-s---ma-" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="36"/>
+      <word id="38" form="Romanum" lemma="Romanus" postag="a-s---ma_" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="37"/>
+      <word id="39" form="coniurare" lemma="conjuro" postag="v--pna---" relation="OBJ_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="41"/>
+      <word id="40" form="obsides" lemma="obses" postag="n-p---ma-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="44"/>
+      <word id="41" form="-que" lemma="-que" postag="c--------" relation="COORD" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="24"/>
+      <word id="42" form="inter" lemma="inter" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="44"/>
+      <word id="43" form="se" lemma="sui" postag="p-p---ma-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="42"/>
+      <word id="44" form="dare" lemma="do" postag="v--pna---" relation="OBJ_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="41"/>
+      <word id="45" form="." lemma="punc1" postag="u--------" relation="AuxK" head="0"/>
+    </sentence>
+    <sentence id="2" subdoc="2.1" document_id="urn:cts:latinLit:phi0448.phi001.perseus-lat1">
+      <word id="1" form="Coniurandi" lemma="conjuro" postag="v___d_-g-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="4"/>
+      <word id="2" form="has" lemma="hic1" postag="p-p---fa-" relation="PNOM" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="3"/>
+      <word id="3" form="esse" lemma="sum1" postag="v--pna---" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="0"/>
+      <word id="4" form="causas" lemma="causa1" postag="n-p---fa-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="3"/>
+      <word id="5" form="primum" lemma="primus" postag="d-------_" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="7"/>
+      <word id="6" form="quod" lemma="quod1" postag="c--------" relation="AuxC" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="2"/>
+      <word id="7" form="vererentur" lemma="vereor" postag="v3pisd---" relation="APOS" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="6"/>
+      <word id="8" form="ne" lemma="ne1" postag="c--------" relation="AuxC" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="7"/>
+      <word id="9" form="," lemma="comma1" postag="u--------" relation="AuxX" cite="" head="11"/>
+      <word id="10" form="omni" lemma="omnis1" postag="a-s---fb-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="12"/>
+      <word id="11" form="pacata" lemma="paco2" postag="v-srppfb-" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="18"/>
+      <word id="12" form="Gallia" lemma="Gallia1" postag="n-s---fb-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="11"/>
+      <word id="13" form="," lemma="comma1" postag="u--------" relation="AuxX" cite="" head="11"/>
+      <word id="14" form="ad" lemma="ad1" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="18"/>
+      <word id="15" form="eos" lemma="is1" postag="p-p---ma-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="14"/>
+      <word id="16" form="exercitus" lemma="exercitus2" postag="n-s---mn-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="18"/>
+      <word id="17" form="noster" lemma="noster" postag="p-s---mn-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="16"/>
+      <word id="18" form="adduceretur" lemma="adduco1" postag="v3sisp---" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="8"/>
+      <word id="19" form=";" lemma="punc1" postag="u--------" relation="AuxK" head="0"/>
+    </sentence>
+    <sentence id="3" subdoc="2.1" document_id="urn:cts:latinLit:phi0448.phi001.perseus-lat1">
+      <word id="1" form="deinde" lemma="deinde1" postag="d--------" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="7"/>
+      <word id="2" form="quod" lemma="quod1" postag="c--------" relation="AuxC" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="0"/>
+      <word id="3" form="ab" lemma="ab1" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="7"/>
+      <word id="4" form="non" lemma="non1" postag="d--------" relation="AuxZ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="5"/>
+      <word id="5" form="nullis" lemma="nullus1" postag="a-p---mb-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="6"/>
+      <word id="6" form="Gallis" lemma="Galli1" postag="n-p---mb-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="3"/>
+      <word id="7" form="sollicitarentur" lemma="sollicito1" postag="v3pisp---" relation="APOS" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="2"/>
+      <word id="8" form="," lemma="comma1" postag="u--------" relation="AuxX" cite="" head="30"/>
+      <word id="9" form="partim" lemma="pars" postag="d--------" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="30"/>
+      <word id="10" form="qui" lemma="qui1" postag="p-p---mn-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="30"/>
+      <word id="11" form="," lemma="comma1" postag="u--------" relation="AuxX" cite="" head="12"/>
+      <word id="12" form="ut" lemma="ut" postag="c--------" relation="AuxC" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="20"/>
+      <word id="13" form="Germanos" lemma="Germani1" postag="n-p---ma-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="17"/>
+      <word id="14" form="diutius" lemma="diu" postag="d-------c" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="17"/>
+      <word id="15" form="in" lemma="in1" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="17"/>
+      <word id="16" form="Gallia" lemma="Gallia1" postag="n-s---fb-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="15"/>
+      <word id="17" form="versari" lemma="verso1" postag="v--pnp---" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="18"/>
+      <word id="18" form="noluerant" lemma="nolo1" postag="v3plia---" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="12"/>
+      <word id="19" form="," lemma="comma1" postag="u--------" relation="AuxX" cite="" head="12"/>
+      <word id="20" form="ita" lemma="ita1" postag="d--------" relation="AuxZ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="30"/>
+      <word id="21" form="populi" lemma="populus1" postag="n-s---mg-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="23"/>
+      <word id="22" form="Romani" lemma="Romanus1" postag="a-s---mg-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="21"/>
+      <word id="23" form="exercitum" lemma="exercitus2" postag="n-s---ma-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="25"/>
+      <word id="24" form="hiemare" lemma="hiemo1" postag="v--pna---" relation="OBJ_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="25"/>
+      <word id="25" form="atque" lemma="atque1" postag="c--------" relation="COORD" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="30"/>
+      <word id="26" form="inveterascere" lemma="inveterasco1" postag="v--pna---" relation="OBJ_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="25"/>
+      <word id="27" form="in" lemma="in1" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="25"/>
+      <word id="28" form="Gallia" lemma="Gallia1" postag="n-s---fb-" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="27"/>
+      <word id="29" form="moleste" lemma="molestus1" postag="d--------" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="30"/>
+      <word id="30" form="ferebant" lemma="fero1" postag="v3piia---" relation="ATR_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="31"/>
+      <word id="31" form="," lemma="comma1" postag="u--------" relation="COORD" cite="" head="6"/>
+      <word id="32" form="partim" lemma="pars1" postag="d--------" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="40"/>
+      <word id="33" form="qui" lemma="qui1" postag="p-p---mn-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="40"/>
+      <word id="34" form="mobilitate" lemma="mobilitas1" postag="n-s---fb-" relation="ADV_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="35"/>
+      <word id="35" form="et" lemma="et1" postag="c--------" relation="COORD" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="40"/>
+      <word id="36" form="levitate" lemma="levitas1" postag="n-s---fb-" relation="ADV_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="35"/>
+      <word id="37" form="animi" lemma="animus1" postag="n-s---mg-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="35"/>
+      <word id="38" form="novis" lemma="novus1" postag="a-p---nd-" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="39"/>
+      <word id="39" form="imperiis" lemma="imperium1" postag="n-p---nd-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="40"/>
+      <word id="40" form="studebant" lemma="studeo1" postag="v3piia---" relation="ATR_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="31"/>
+      <word id="41" form=";" lemma="punc1" postag="u--------" relation="AuxK" head="0"/>
+    </sentence>
+    <sentence id="4" subdoc="2.1" document_id="urn:cts:latinLit:phi0448.phi001.perseus-lat1">
+      <word id="1" form="ab" lemma="ab1" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="21"/>
+      <word id="2" form="non" lemma="non1" postag="d--------" relation="AuxZ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="3"/>
+      <word id="3" form="nullis" lemma="nullus1" postag="a-p---mb-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="1"/>
+      <word id="4" form="etiam" lemma="etiam1" postag="d--------" relation="AuxZ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="21"/>
+      <word id="5" form="quod" lemma="quod1" postag="c--------" relation="AuxC" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="21"/>
+      <word id="6" form="in" lemma="in1" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="20"/>
+      <word id="7" form="Gallia" lemma="Gallia1" postag="n-s---fb-" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="6"/>
+      <word id="8" form="a" lemma="ab1" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="20"/>
+      <word id="9" form="potentioribus" lemma="possum" postag="v-pppambc" relation="OBJ_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="10"/>
+      <word id="10" form="atque" lemma="atque1" postag="c--------" relation="COORD" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="8"/>
+      <word id="11" form="iis" lemma="is1" postag="p-p---mb-" relation="OBJ_CO" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="10"/>
+      <word id="12" form="qui" lemma="qui1" postag="p-p---mn-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="17"/>
+      <word id="13" form="ad" lemma="ad1" postag="r--------" relation="AuxP" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="16"/>
+      <word id="14" form="conducendos" lemma="conduco" postag="v-p-g-ma-" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="13"/>
+      <word id="15" form="homines" lemma="homo1" postag="n-p---ma-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="14"/>
+      <word id="16" form="facultates" lemma="facultas1" postag="n-p---fa-" relation="OBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="17"/>
+      <word id="17" form="habebant" lemma="habeo1" postag="v3piia---" relation="ATR" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="11"/>
+      <word id="18" form="vulgo" lemma="vulgus" postag="d-------_" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="20"/>
+      <word id="19" form="regna" lemma="regnum1" postag="n-p---nn-" relation="SBJ" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="20"/>
+      <word id="20" form="occupabantur" lemma="occupo1" postag="v3piip---" relation="ADV" cite="urn:cts:latinLit:phi0448.phi001:2.1" head="5"/>
+      <word id="21" form=";" lemma="punc1" postag="u--------" relation="AuxK" head="0"/>
+      <word id="22" insertion_id="0004e" artificial="elliptic" relation="APOS" lemma="sollicito" postag="v3pisp---" form="sollicitarentur" head="0"/>
+    </sentence>
+  </body>
+</treebank>

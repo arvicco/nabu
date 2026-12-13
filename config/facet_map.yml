@@ -483,7 +483,13 @@ sources:
       #                         Tacitus 20 · Ovidius 20 · Vergilius 17 · … PseudoCaesar1–3)
       work: work              # the filename's work field, verbatim ("BellumGallicum" —
       #                         one value per work across its per-book files)
-  bfm:                        # 219 docs, 69 authors incl. "anonyme" (a claim)
+  perseus-latin-treebank:     # 12 files (dry parse of v2.1/Latin 2026-12-13)
+    fields:
+      author: author          # the Latin README's author column, verbatim (Caesar · Cicero ·
+      #                         Jerome · … — 12 authors, one work each)
+      work: work              # the README's text column without its extent ("Historiae",
+      #                         "Vulgata" — the perseus-latin-treebank-vulgate lect rule reads it)
+  bfm:                      # 219 docs, 69 authors incl. "anonyme" (a claim)
     fields:
       author: author
   elektire:                   # 205 docs, 84 authors ("Dinko Šimunović"); the "authors"

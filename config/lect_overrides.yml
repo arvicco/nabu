@@ -673,6 +673,13 @@ sources:
     # approximation: the corpus spans past the band's core, and the stage
     # is a reading, not the corpus's own definition.
     lat: { lect: "lat:cla", tier: approximation }
+  perseus-latin-treebank:
+    # The Latin Dependency Treebank's eleven classical works, Caesar to
+    # Suetonius (−63 to the early 2nd c.) — inside the classical band, the
+    # perseus-latin shape, tier approximation (a corpus-level reading). The
+    # one late text, the Vulgate Apocalypse, is staged lat:late/ecc per
+    # document by the perseus-latin-treebank-vulgate facet rule.
+    lat: { lect: "lat:cla", tier: approximation }
   korpus16:
     # Korpus 16 IS the Early Modern Slovene print corpus by its own
     # definition — "Korpus besedil slovenskih protestantskih piscev 16.

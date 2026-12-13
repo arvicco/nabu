@@ -454,6 +454,9 @@ module Nabu
           # composition eras come from the TLG concordance lane instead
           "perseus-greek" => :edition_year_text,
           "perseus-latin" => :edition_year_text,
+          "perseus-latin-treebank" => :structured, # the poets: mqdq's era class of the work (class
+          #                                          composition); the prose: the treebanked
+          #                                          edition's imprint year (class edition) — no place
           "pgp-geniza" => :structured, # the document's own dating (doc_date_standard, the CE
           #                              conversion of its AM/Seleucid/Hijri date), else the
           #                              scholar's inferred date (basis in raw); place = the

@@ -1,0 +1,115 @@
+<treebank version="2.1" xml:lang="la" format="gclat" cts="urn:cts:latinLit:phi1351.phi005.perseus-lat1.tb">
+  <header>
+    <releaseDate>7 April 2015</releaseDate>
+    <annotationScheme>Guidelines for the Syntactic Annotation of Latin Treebanks (v. 1.3)</annotationScheme>
+    <fileDesc>
+      <editionStmt>
+        <respStmt>
+          <persName>Giuseppe G. A. Celano</persName>
+          <resp>release editor: post-annotation normalization and harmonization</resp>
+          <address>Leipzig University</address>
+        </respStmt>
+        <respStmt>
+          <persName>Gregory R. Crane</persName>
+          <resp>supervisor</resp>
+          <address>Leipzig University and Tufts University</address>
+        </respStmt>
+        <respStmt>
+          <persName>Bridget Almas</persName>
+          <resp>responsible for the annotation environment and cts:urn technology</resp>
+          <address>Tufts University</address>
+        </respStmt>
+        <respStmt>
+          <name>Anastasia Mellano</name>
+          <resp>independent annotator of the text</resp>
+          <date>2016-01-04 13:24:56 +0000</date>
+        </respStmt>
+      </editionStmt>
+      <biblStruct>
+        <monogr>
+          <author>Cornelius Tacitus</author>
+          <title>Annales</title>
+          <editor role="editor">Charles Dennis Fisher</editor>
+          <imprint>
+            <publisher>Clarendon Press</publisher>
+            <pubPlace>Oxford</pubPlace>
+            <date>1906</date>
+          </imprint>
+          <biblScope/>
+        </monogr>
+      </biblStruct>
+    </fileDesc>
+    <encodingDesc xml:space="preserve">
+    The unannotated text comes from the digital edition of the text specified in the element monogr. 
+    The digital edition can be consulted on PerseusDL (https://github.com/PerseusDL/canonical-latinLit/blob/master/data/phi1351/phi005/phi1351.phi005.perseus-lat1.xml),
+    looking up the cts:urn. The annotator(s) may have chosen different variants for the text. 
+    </encodingDesc>
+    <profileDesc xml:space="preserve">
+    Consult the file README.xml for the details concerning normalization and harmonization of the text, 
+    and the file TAGSETS.xml for the meaning of the labels used in the annotation. The treebanked text before normalization 
+    and harmonization can be consulted on PerseusDL (https://github.com/PerseusDL/treebank_data/tree/master/v1.6).
+    </profileDesc>
+  </header>
+  <body>
+    <sentence id="1" document_id="urn:cts:latinLit:phi1351.phi005.perseus-lat1" subdoc="">
+      <word id="1" form="Initium" lemma="initium" postag="n-s---nn-" relation="PNOM" head="10"/>
+      <word id="2" form="mihi" lemma="ego" postag="p-s---md-" relation="OBJ" head="10"/>
+      <word id="3" form="operis" lemma="opus1" postag="n-s---ng-" relation="ATR" head="1"/>
+      <word id="4" form="Servius" lemma="Servius" postag="n-s---mn-" relation="ATR" head="5"/>
+      <word id="5" form="Galba" lemma="Galba" postag="n-s---mn-" relation="ATR_CO" head="12"/>
+      <word id="6" form="iterum" lemma="iterum" postag="d--------" relation="ATR" head="5"/>
+      <word id="7" form="Titus" lemma="Titus" postag="n-s---mn-" relation="ATR" head="8"/>
+      <word id="8" form="Vinius" lemma="Vinius" postag="n-s---mn-" relation="ATR_CO" head="12"/>
+      <word id="9" form="consules" lemma="consul" postag="n-p---mn-" relation="SBJ" head="10"/>
+      <word id="10" form="erunt" lemma="sum1" postag="v3pfia---" relation="PRED" head="0"/>
+      <word id="11" form="." lemma="." postag="u--------" relation="AuxK" head="0"/>
+      <word id="12" insertion_id="0006e" artificial="elliptic" relation="COORD" form="," lemma="," postag="u--------" head="9"/>
+    </sentence>
+    <sentence id="2" document_id="urn:cts:latinLit:phi1351.phi005.perseus-lat1" subdoc="">
+      <word id="1" form="nam" lemma="nam" postag="c--------" relation="AuxY" head="13"/>
+      <word id="2" form="post" lemma="post" postag="r--------" relation="AuxP" head="10"/>
+      <word id="3" form="conditam" lemma="condo" postag="v-srppfa-" relation="ATR" head="4"/>
+      <word id="4" form="urbem" lemma="urbs" postag="n-s---fa-" relation="ATR" head="2"/>
+      <word id="5" form="octingentos" lemma="octingenti" postag="m-p---ma-" relation="ATR_CO" head="6"/>
+      <word id="6" form="et" lemma="et" postag="c--------" relation="COORD" head="10"/>
+      <word id="7" form="viginti" lemma="viginti" postag="m--------" relation="ATR_CO" head="6"/>
+      <word id="8" form="prioris" lemma="prior" postag="a-s---ngc" relation="ATR" head="9"/>
+      <word id="9" form="aevi" lemma="aevum" postag="n-s---ng-" relation="ATR" head="10"/>
+      <word id="10" form="annos" lemma="annus" postag="n-p---ma-" relation="OBJ" head="13"/>
+      <word id="11" form="multi" lemma="multus" postag="a-p---mn-" relation="ATR" head="12"/>
+      <word id="12" form="auctores" lemma="auctor" postag="n-p---mn-" relation="SBJ" head="13"/>
+      <word id="13" form="rettulerunt" lemma="refero" postag="v3pria---" relation="PRED" head="0"/>
+      <word id="14" form="," lemma="," postag="u--------" relation="AuxX" head="15"/>
+      <word id="15" form="dum" lemma="dum" postag="c--------" relation="AuxC" head="13"/>
+      <word id="16" form="res" lemma="res" postag="n-p---fn-" relation="SBJ" head="19"/>
+      <word id="17" form="populi" lemma="populus1" postag="n-s---mg-" relation="ATR" head="16"/>
+      <word id="18" form="Romani" lemma="Romanus" postag="a-s---mg_" relation="ATR" head="17"/>
+      <word id="19" form="memorabantur" lemma="memoro" postag="v3piip---" relation="ADV" head="15"/>
+      <word id="20" form="pari" lemma="par" postag="a-s---fb_" relation="ATR" head="22"/>
+      <word id="21" form="eloquentia" lemma="eloquentia" postag="n-s---fb-" relation="ADV_CO" head="22"/>
+      <word id="22" form="ac" lemma="atque" postag="c--------" relation="COORD" head="19"/>
+      <word id="23" form="libertate" lemma="libertas" postag="n-s---fb-" relation="ADV_CO" head="22"/>
+      <word id="24" form=":" lemma=":" postag="u--------" relation="AuxK" head="0"/>
+    </sentence>
+    <sentence id="3" document_id="urn:cts:latinLit:phi1351.phi005.perseus-lat1" subdoc="">
+      <word id="1" form="postquam" lemma="postquam" postag="c--------" relation="AuxC" head="17"/>
+      <word id="2" form="bellatum" lemma="bello" postag="v-srppnn-" relation="ADV_CO" head="5"/>
+      <word id="3" form="apud" lemma="apud" postag="r--------" relation="AuxP" head="2"/>
+      <word id="4" form="Actium" lemma="Actium" postag="n-s---na-" relation="ADV" head="3"/>
+      <word id="5" form="atque" lemma="atque" postag="c--------" relation="COORD" head="1"/>
+      <word id="6" form="omnem" lemma="omnis" postag="a-s---fa-" relation="ATR" head="7"/>
+      <word id="7" form="potentiam" lemma="potentia1" postag="n-s---fa-" relation="SBJ" head="10"/>
+      <word id="8" form="ad" lemma="ad" postag="r--------" relation="AuxP" head="10"/>
+      <word id="9" form="unum" lemma="unus" postag="m-s---ma-" relation="OBJ" head="8"/>
+      <word id="10" form="conferri" lemma="confero" postag="v--pnp---" relation="SBJ" head="12"/>
+      <word id="11" form="pacis" lemma="pax" postag="n-s---fg-" relation="OBJ" head="12"/>
+      <word id="12" form="interfuit" lemma="intersum" postag="v3sria---" relation="ADV_CO" head="5"/>
+      <word id="13" form="," lemma="," postag="u--------" relation="AuxX" head="1"/>
+      <word id="14" form="magna" lemma="magnus1" postag="a-p---nn-" relation="ATR" head="16"/>
+      <word id="15" form="illa" lemma="ille" postag="p-p---nn-" relation="ATR" head="16"/>
+      <word id="16" form="ingenia" lemma="ingenium" postag="n-p---nn-" relation="SBJ" head="17"/>
+      <word id="17" form="cessere" lemma="cedo1" postag="v3pria---" relation="PRED" head="0"/>
+      <word id="18" form=";" lemma=";" postag="u--------" relation="AuxK" head="0"/>
+    </sentence>
+  </body>
+</treebank>

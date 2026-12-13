@@ -1,0 +1,30 @@
+perseus-latin-treebank:
+  adapter: Nabu::Adapters::PerseusLatinTreebank
+  adopted: "2026-12-13"
+  axes: [classical]
+  wired: false   # EXPECT (dry parse of all 12 v2.1/Latin/texts files through the adapter,
+                 # PerseusDL/treebank_data master of 2024-06-19, read 2026-12-13): 12 documents /
+                 # 4,935 passages, 0 errored, 0 skipped (the Greek half lies outside the sparse
+                 # cone) — upstream serves 12 Latin files, 4,936 sentences / 79,670 words; the one
+                 # sentence short is Vulgate sentence 253, a lone elliptic node with no surface.
+                 # 67,032 lemma-bearing tokens (gold). Sparse cone [v2.1/Latin, README.md]: the
+                 # Latin texts are 8.1 MB, plus the Latin README, TAGSET and the two Harrington
+                 # tagset PDFs (~0.3 MB); parse ~2 s. Probe: nabu search "litterisque item Labieni"
+                 # → Caesar, Gal. 2.1 (…phi0448.phi001.perseus-lat1.tb:1); nabu search --lemma
+                 # sum --source perseus-latin-treebank → gold hits across the 12 works; then flip.
+  # The Latin Dependency Treebank 2.1 — the Latin half of the Perseus
+  # Ancient Greek and Latin Dependency Treebank (github.com/PerseusDL/
+  # treebank_data, v2.1/Latin): Caesar, Cicero's Catilinarians, Propertius,
+  # Sallust, Vergil, Ovid, Petronius, Phaedrus, the Res Gestae, Suetonius'
+  # Augustus, Tacitus' Historiae and the Vulgate Apocalypse, every word
+  # hand-annotated for lemma, morphology and dependency — gold. NEW family
+  # agdt-xml. The Greek files of the release are skipped by rule (held
+  # through ud's Perseus conversion and GLAUx's hand-annotated copy).
+  # UD_Latin-Perseus (ud) converts a selection of exactly these trees: the
+  # same-sentence link counts those copies once, under this source
+  # (config/same_sentence.yml). LICENSE (repository README, verbatim):
+  # "Contents of this repository are licensed under a Creative Commons
+  # Attribution-ShareAlike 3.0 United States License" — CC BY-SA 3.0 US,
+  # "Copyright 2014 The Perseus Digital Library, Tufts University" →
+  # attribution. Upstream dormant since 2024 → manual.
+  sync_policy: manual

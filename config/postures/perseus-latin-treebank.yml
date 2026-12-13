@@ -1,0 +1,16 @@
+sources:
+  perseus-latin-treebank:
+    # kind is machine-postured by the kind_map rule (metadata cts_work: one fold per work —
+    # historiography, oratory, poetry, epic, novel, fable, royal, scripture). lect is
+    # machine-postured by the lect_overrides row (lat → lat:cla, tier approximation — the
+    # perseus-latin shape) and the perseus-latin-treebank-vulgate facet rule (the Vulgate
+    # Apocalypse → lat:late/ecc, the vulgate source's reading).
+    dating: {posture: partial, note: "no composition date in the asset. The four poets
+        (Propertius, Vergil, Ovid, Phaedrus) take the era class the held mqdq source assigns
+        their works ('aetas Augusti et Tiberii', -44..37, class composition); the prose works
+        take the biblStruct imprint year of the edition treebanked (Caesar 1914, Cicero 1908,
+        Sallust 1919, Petronius 1913, Tacitus 1906; class edition, the perseus-latin precedent);
+        the Res Gestae, Suetonius and the Vulgate name no edition year and stay undated"}
+    places: {posture: unplaced, note: "the biblStruct names only the printing place of the
+        edition (pubPlace); the asset names no place of composition"}
+    script: {posture: implied}
