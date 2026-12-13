@@ -26,6 +26,7 @@ module Nabu
     #   SourceRead.utf8_lines(path, label: "hmml-reading-room") { |line| … }
     #   SourceRead.utf8_gzip(path, label: "vakk page")
     #   SourceRead.utf8_member(SourceRead.zip_file(path), entry, label: path)
+    #   SourceRead.member_name(entry.name, legacy: Encoding::IBM850)
     #   SourceRead.nfc(text, language: lang)
     #   SourceRead.slice(heap, offset: ptr, length: len, what: "#{path}: var pointer")
     #
@@ -141,6 +142,21 @@ module Nabu
       def utf8_member(zip, entry, label:, repair: nil)
         name = entry.name.b.dup.force_encoding(Encoding::UTF_8).scrub
         utf8(zip.extract(entry), label: "#{label}: #{name}", repair: repair)
+      end
+
+      # A zip member NAME's bytes (Entry#name, binary) decoded to UTF-8 for
+      # use as data: the bytes as they are when they validate as UTF-8, else
+      # transcoded from +legacy+ — the code page a DOS-era archive without
+      # the Unicode path field wrote its names in (the caller names it from
+      # its upstream: CP850 for the cometa deposit). A byte the code page
+      # does not map is Nabu::ParseError naming the name.
+      def member_name(bytes, legacy:)
+        utf8 = bytes.b.force_encoding(Encoding::UTF_8)
+        return utf8 if utf8.valid_encoding?
+
+        bytes.b.force_encoding(legacy).encode(Encoding::UTF_8)
+      rescue EncodingError => e
+        raise Nabu::ParseError, "zip member name #{bytes.b.inspect} is not #{legacy}: #{e.message}"
       end
 
       # The severed-sequence rejoin (see SEVERED_SEQUENCE), tagged UTF-8 —

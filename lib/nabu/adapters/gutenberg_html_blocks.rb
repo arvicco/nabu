@@ -34,7 +34,7 @@ module Nabu
 
         opened = false
         buffer = +""
-        File.foreach(@path, encoding: "UTF-8") do |line|
+        SourceRead.utf8_lines(@path, label: "gutenberg-html") do |line|
           if opened
             break if line.match?(@to)
           else

@@ -71,7 +71,7 @@ module Nabu
       end
 
       def entries(path)
-        raw, declared = NamedEntities.strip_declarations(File.read(path, encoding: Encoding::UTF_8))
+        raw, declared = NamedEntities.strip_declarations(SourceRead.utf8_file(path, label: "refwork-tei"))
         xml = NamedEntities.resolve(raw, declared: declared)
         collected = []
         skip = 0

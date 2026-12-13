@@ -102,7 +102,7 @@ module Nabu
 
       def entries(path)
         collected = []
-        File.open(path, "rb") do |io|
+        SourceRead.binary_file(path) do |io|
           Nokogiri::XML::Reader(io, path, "UTF-8", READER_OPTIONS).each do |node|
             next unless node.node_type == Nokogiri::XML::Reader::TYPE_ELEMENT && node.local_name == "entry"
 

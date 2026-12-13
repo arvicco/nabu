@@ -128,7 +128,7 @@ module Nabu
           slug: self.class::DICTIONARY_SLUG, language: self.class::LANGUAGE,
           title: self.class::TITLE, canonical_path: document_ref.path
         )
-        entries, = File.open(document_ref.path, "rb") { |io| parser.entries(io) }
+        entries, = SourceRead.binary_file(document_ref.path) { |io| parser.entries(io) }
         entries.each { |entry| document << entry }
         document
       rescue Nabu::ValidationError => e
@@ -170,7 +170,7 @@ module Nabu
         return pinned if pinned.is_a?(Hash) && !pinned.empty?
 
         counts = Hash.new(0)
-        File.open(path, "rb") do |io|
+        SourceRead.binary_file(path) do |io|
           BsonReader.each_document(io) { |document| counts[document["parent_lexicon"].to_s] += 1 }
         end
         counts
@@ -192,8 +192,8 @@ module Nabu
       end
 
       def read_pin(path)
-        File.file?(path) ? JSON.parse(File.read(path)) : {}
-      rescue JSON::ParserError
+        File.file?(path) ? JSON.parse(SourceRead.utf8_file(path, label: "sefaria-lexicon pin")) : {}
+      rescue JSON::ParserError, Nabu::ParseError
         {}
       end
     end

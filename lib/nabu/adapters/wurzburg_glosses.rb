@@ -215,7 +215,7 @@ module Nabu
       def load_corpus(path)
         columns = {}
         previous = nil
-        JSON.parse(File.read(path, encoding: "UTF-8")).each do |epistle|
+        JSON.parse(SourceRead.utf8_file(path, label: "wurzburg-glosses")).each do |epistle|
           epistle.fetch("folios").each do |folio|
             label = folio.fetch("folio")
             column = column_of(label)

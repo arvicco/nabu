@@ -207,7 +207,7 @@ module Nabu
 
       def parse(document_ref)
         siglum = document_ref.metadata.fetch("siglum")
-        tei = Nokogiri::XML(File.read(document_ref.path, encoding: "UTF-8"), &:noent)
+        tei = Nokogiri::XML(SourceRead.utf8_file(document_ref.path, label: "early-irish-glossaries"), &:noent)
         tei.remove_namespaces!
         div = tei.at_xpath("//text/body/div") or raise Nabu::ParseError, "#{document_ref.path}: no body div"
         unless div["id"] == siglum

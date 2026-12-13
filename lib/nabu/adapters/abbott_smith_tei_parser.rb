@@ -78,7 +78,7 @@ module Nabu
         @appendix_entries = 0
         collected = []
         in_body = false
-        File.open(path) do |io|
+        SourceRead.binary_file(path) do |io|
           Nokogiri::XML::Reader(io, path).each do |node|
             in_body = body_state(node, in_body)
             next unless node.node_type == Nokogiri::XML::Reader::TYPE_ELEMENT && node.local_name == "entry"

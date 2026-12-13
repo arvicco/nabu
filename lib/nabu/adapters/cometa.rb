@@ -243,9 +243,7 @@ module Nabu
       # Decoded folder name of a zip member: UTF-8 when valid, else CP850
       # (the deposit's "Fran\x87ais" folders), NFC.
       def self.folder_name(bytes)
-        utf8 = bytes.dup.force_encoding(Encoding::UTF_8)
-        name = utf8.valid_encoding? ? utf8 : bytes.dup.force_encoding(Encoding::IBM850).encode(Encoding::UTF_8)
-        Normalize.nfc(name)
+        Normalize.nfc(SourceRead.member_name(bytes, legacy: Encoding::IBM850))
       end
 
       # +pin+ overrides the zip's md5 (tests; a re-pin on a new record version).
@@ -285,7 +283,7 @@ module Nabu
           metadata: metadata_for(manuscript, pages.size)
         )
         pages.each do |sequence, entry|
-          page = PageXmlParser.new.parse_xml(reader.extract(entry).force_encoding(Encoding::UTF_8),
+          page = PageXmlParser.new.parse_xml(SourceRead.utf8_member(reader, entry, label: document_ref.path),
                                              label: "#{manuscript.folder} page #{sequence}")
           append_page(document, manuscript, sequence, page)
         end
@@ -321,7 +319,7 @@ module Nabu
 
       def reader_for(path)
         @readers ||= {}
-        @readers[[path, File.mtime(path)]] ||= Nabu::ZipReader.new(File.binread(path))
+        @readers[[path, File.mtime(path)]] ||= SourceRead.zip_file(path)
       end
 
       # {pages: {folder => [[sequence, entry], …] in page order},

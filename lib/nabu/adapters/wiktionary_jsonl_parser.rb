@@ -161,7 +161,7 @@ module Nabu
       # #entries would otherwise mint). Only lines naming form-of are
       # parsed.
       def self.count_form_of_only(path)
-        File.foreach(path, encoding: Encoding::UTF_8).count do |line|
+        SourceRead.utf8_lines(path, label: "wiktionary-jsonl").count do |line|
           next false unless line.include?("form_of") || line.include?("form-of")
 
           record = JSON.parse(line)
