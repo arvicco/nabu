@@ -3,21 +3,19 @@
 require "test_helper"
 
 # The Biblical Aramaic part of Brown–Driver–Briggs on the SefariaLexicon
-# base. Trimmed-real fixture: 3 entry documents of the dump's
-# lexicon_entry collection (אֶ֫בֶן, אֱדַ֫יִן, אוה — accented headwords, Daniel
-# and Ezra references, links into the Hebrew BDB) + a "BDB Dictionary"
-# specimen (the Hebrew part is its own shelf), verbatim bytes.
+# base. The sefaria-lexicons module fixture holds its 3 entry documents
+# (אֶ֫בֶן, אֱדַ֫יִן, אוה — accented headwords, Daniel and Ezra references, links
+# into the Hebrew BDB), verbatim bytes; the fixture's "BDB Dictionary"
+# documents (the Hebrew part, its own shelf) are skipped by rule.
 class BdbAramaicTest < Minitest::Test
   include StoreTestDB
   include SefariaLexiconChecks
 
   def lexicon_adapter_class = Nabu::Adapters::BdbAramaic
   def lexicon_source = "bdb-aramaic"
-  def lexicon_shelf = "bdb-aramaic"
   def lexicon_entry_ids = %w[BDBA0006 BDBA0008 BDBA0014]
   def lexicon_language = "arc"
   def lexicon_license_class = "open"
-  def lexicon_foreign = "BDB Dictionary"
 
   # The accented headword displays verbatim (arc is NFC-exempt); the fold
   # drops the points and the accent.

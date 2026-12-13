@@ -6,7 +6,7 @@ require "test_helper"
 # lexicon fixtures) — no hand-made BSON except the malformation cases,
 # which are truncations of a real document.
 class BsonReaderTest < Minitest::Test
-  ENTRIES = File.join(Nabu::TestSupport.fixtures("bdb"), "lexicon_entry.bson")
+  ENTRIES = File.join(Nabu::TestSupport.fixtures("sefaria-lexicons"), "lexicon_entry.bson")
 
   def raw_documents
     File.open(ENTRIES, "rb") { |io| Nabu::BsonReader.each_raw(io).to_a }
@@ -14,7 +14,7 @@ class BsonReaderTest < Minitest::Test
 
   def test_raw_documents_split_on_their_length_prefixes_and_cover_the_file
     raws = raw_documents
-    assert_equal 6, raws.size
+    assert_equal 24, raws.size
     assert_equal File.size(ENTRIES), raws.sum(&:bytesize)
     raws.each { |raw| assert_equal raw.bytesize, raw.unpack1("l<") }
   end

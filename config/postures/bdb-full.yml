@@ -1,5 +1,5 @@
 sources:
-  bdb:
+  bdb-full:
     # lect: identity hbo — the shelf language is the claim (the Hebrew of
     # the Old Testament, the book's own scope); no stage is asserted.
     kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind

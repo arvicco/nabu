@@ -1,0 +1,21 @@
+sefaria-lexicons:
+  adapter: Nabu::Adapters::SefariaLexicons
+  adopted: "2026-12-13"
+  kind: module   # machinery-only — the Sefaria lexicon shelves' shared download, zero catalog rows
+  axes: [hebrew]
+  wired: false   # flip after the first real fetch is verified
+                 # EXPECT one GET of the 2.72 GB public dump
+                 # (dump_small.tar.gz), of which the two lexicon members are
+                 # kept: lexicon_entry.bson (196,698,901 bytes, 130,495
+                 # documents of eleven lexicons on the 2026-12-12 dump) and
+                 # lexicon.bson (3.6 KB) — 196.7 MB on disk.
+  # Sefaria's public MongoDB dump (storage.googleapis.com/
+  # sefaria-mongo-backup/dump_small.tar.gz, refreshed daily, made
+  # world-readable by Sefaria's own upload job): the only bulk carrier of
+  # Sefaria's lexicons (the API serves one entry per request; the
+  # Sefaria-Export bucket has no lexicon entries). The bdb-full,
+  # bdb-aramaic, jastrow, klein and sefer-hashorashim rows require this
+  # module and read their own lexicon out of its lexicon_entry.bson.
+  # Licence per lexicon on Sefaria's version records (Public Domain;
+  # Klein CC-BY-NC) — the module's class is the strictest, nc.
+  sync_policy: manual

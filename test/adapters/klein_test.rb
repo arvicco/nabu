@@ -3,21 +3,19 @@
 require "test_helper"
 
 # Klein's Comprehensive Etymological Dictionary on the SefariaLexicon base.
-# Trimmed-real fixture: 4 entry documents of the dump's lexicon_entry
-# collection (the root אבה with its Bible references, etymology and
-# derivatives; the foreign word אֶגִיפְּטוֹלוֹגְיָה; בָּלוּל; בָּלוּם with per-sense
-# period labels) + a Krupnik Dictionary specimen, verbatim bytes.
+# The sefaria-lexicons module fixture holds its 4 entry documents (the
+# root אבה with its Bible references, etymology and derivatives; the
+# foreign word אֶגִיפְּטוֹלוֹגְיָה; בָּלוּל; בָּלוּם with per-sense period labels),
+# verbatim bytes; its Krupnik Dictionary specimen is skipped by rule.
 class KleinTest < Minitest::Test
   include StoreTestDB
   include SefariaLexiconChecks
 
   def lexicon_adapter_class = Nabu::Adapters::Klein
   def lexicon_source = "klein"
-  def lexicon_shelf = "klein"
   def lexicon_entry_ids = %w[A00027 A00206 B00612 B00613]
   def lexicon_language = "heb"
   def lexicon_license_class = "nc"
-  def lexicon_foreign = "Krupnik Dictionary"
 
   def test_the_etymology_and_derivatives_render_as_printed
     want = lexicon_entry("A00027")

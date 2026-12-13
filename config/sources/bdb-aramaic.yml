@@ -1,18 +1,19 @@
 bdb-aramaic:
   adapter: Nabu::Adapters::BdbAramaic
   adopted: "2026-12-13"
+  requires: [sefaria-lexicons]   # reads its lexicon from the module's dump members
   axes: [biblical, hebrew]
   wired: false   # flip after the first real sync is verified
                  # EXPECT 1 dictionary doc → 863 arc entries (Sefaria's
                  # lexicon collection holds 863 "BDB Aramaic Dictionary"
                  # documents on the 2026-12-12 dump — no residue), 0 errored,
-                 # 3,651 citation rows (3,649 onto oshb), 1,300 crossrefs;
-                 # the fetch downloads the 2.72 GB public dump once; eyeball
-                 # `nabu define אבן --lang arc`.
+                 # 3,651 citation rows (3,649 onto oshb), 1,300 crossrefs; no
+                 # download of its own (bin/nabu sync sefaria-lexicons first);
+                 # eyeball `nabu define אבן --lang arc`.
   # The Biblical Aramaic part of Brown–Driver–Briggs (Oxford, 1906) as
   # Sefaria serves it (lexicon "BDB Aramaic Dictionary"); shelf slug
-  # bdb-aramaic. Same route as bdb (the public dump). Licence (Sefaria
-  # version record /api/texts/versions/BDB_Aramaic, read 2026-12-13):
-  # license "Public Domain" → class open; credit Sefaria. Family
-  # sefaria-lexicon.
+  # bdb-aramaic. Route: the sefaria-lexicons module (Sefaria's public
+  # MongoDB dump). Licence (Sefaria version record /api/texts/versions/
+  # BDB_Aramaic, read 2026-12-13): license "Public Domain" → class open;
+  # credit Sefaria. Family sefaria-lexicon.
   sync_policy: manual

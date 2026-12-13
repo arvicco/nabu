@@ -3,21 +3,19 @@
 require "test_helper"
 
 # Jastrow's Dictionary of the Targumim, Talmud and Midrash on the
-# SefariaLexicon base. Trimmed-real fixture: 5 entry documents of the
-# dump's lexicon_entry collection (אֵב "b. h.", אַבָּא I "ch. = h.", אֲבַב "ch.",
-# אֲלוּמָּא — Aramaic with pointing NFC would reorder, אֲרוֹמִי "h.") + a
-# Halachic Terminology specimen, verbatim bytes.
+# SefariaLexicon base. The sefaria-lexicons module fixture holds its 5
+# entry documents (אֵב "b. h.", אַבָּא I "ch. = h.", אֲבַב "ch.", אֲלוּמָּא —
+# Aramaic with pointing NFC would reorder, אֲרוֹמִי "h."), verbatim bytes; its
+# Halachic Terminology specimen is skipped by rule.
 class JastrowTest < Minitest::Test
   include StoreTestDB
   include SefariaLexiconChecks
 
   def lexicon_adapter_class = Nabu::Adapters::Jastrow
   def lexicon_source = "jastrow"
-  def lexicon_shelf = "jastrow"
   def lexicon_entry_ids = %w[A00016 A00017 A00025 A01814 A03033]
   def lexicon_language = "heb"
   def lexicon_license_class = "open"
-  def lexicon_foreign = "Halachic Terminology"
 
   # "ch." opens an Aramaic entry: arc, recorded as the language
   # annotation; Hebrew-labelled and unlabelled entries stay heb.
@@ -44,10 +42,7 @@ class JastrowTest < Minitest::Test
   def test_aramaic_entry_text_that_is_not_nfc_stable_stays_verbatim
     sheaf = lexicon_entry("A01814")
     refute sheaf.body.unicode_normalized?(:nfc), "the specimen carries non-NFC pointing"
-    raw = File.open(File.join(lexicon_fixtures, "lexicon_entry.bson"), "rb") do |io|
-      Nabu::BsonReader.each_document(io).find { |document| document["rid"] == "A01814" }
-    end
-    plural = raw.fetch("plural_form").first
+    plural = fixture_raw("A01814").fetch("plural_form").first
     refute plural.unicode_normalized?(:nfc)
     assert_includes sheaf.body, plural, "kept byte-verbatim"
     assert sheaf.headword_folded.unicode_normalized?(:nfc)

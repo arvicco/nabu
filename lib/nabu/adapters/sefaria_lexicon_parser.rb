@@ -91,8 +91,8 @@ module Nabu
       end
 
       # Entries for this lexicon from a lexicon_entry.bson stream, file
-      # order; documents of any other lexicon are skipped (the fetch keeps
-      # only this lexicon's; the rule holds for any tree). Returns
+      # order; documents of any other lexicon are skipped (the module's file
+      # holds every lexicon of the dump). Returns
       # [entries, skipped_count].
       def entries(io)
         skipped = 0

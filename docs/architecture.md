@@ -1247,6 +1247,38 @@ positional collision suffixes — and with them every entry URN — survive
 the switch; only the post-processing's regrouped relation lists differ,
 which surface as ordinary revisions.
 
+**The Sefaria lexicons: one dump, five shelves (the `sefaria-lexicon`
+family).** Sefaria serves its lexicons in bulk only inside its public
+MongoDB dump (`dump_small.tar.gz`, ~2.7 GB, re-cut daily; the API gives
+one entry per request, the Sefaria-Export bucket none). The
+`sefaria-lexicons` row (`kind: module`, zero catalog rows;
+`Nabu::SefariaLexiconFetch`) downloads it once, extracts the two lexicon
+members — `lexicon_entry.bson`, every entry of every lexicon (~197 MB),
+and `lexicon.bson`, the lexicon records — and keeps them verbatim in
+`canonical/sefaria-lexicons/` with a pin (Last-Modified, content sha256,
+entry count per lexicon); an unchanged content sha leaves the tree alone,
+and a lexicon falling under half its held count aborts the fetch
+(`--force` accepts). The BSON is read by a small stdlib decoder
+(`Nabu::BsonReader`). Each shelf — `bdb-full`, `bdb-aramaic`, `jastrow`,
+`klein`, `sefer-hashorashim`, one Sefaria lexicon each, source slug =
+dictionary slug — `requires: [sefaria-lexicons]`; its fetch is offline
+(it refuses, naming `bin/nabu sync sefaria-lexicons`, until the module
+holds its lexicon, and otherwise writes a pin of the module's content sha
+into its own dir so its canonical identity follows the module), and its
+discover/parse stream the module's file, keeping its own lexicon's
+documents (Sefaria's `rid` is the entry id). `SefariaLexiconParser`
+renders the sense tree as body lines; every `<a data-ref>` is a Sefaria
+ref: a ref into a sibling lexicon is a crossref (headword-keyed,
+`to_dictionary` naming the sibling shelf), a Tanakh ref a citation onto
+the held Masoretic text (`urn:nabu:oshb:<book>` + chapter.verse, the
+`SefariaLinks` book map), and every other ref (Talmud, Mishnah, Targum,
+Midrash) a citation row with no work key — those texts are held per
+version on the sefaria shelves, so a version is never guessed at parse
+time. BDB's Strong numbers point id-keyed at the OSHB Strong's shelf
+(`hebrew-lexicon`). Display text follows the hbo/arc law (verbatim for
+those languages, NFC otherwise); Jastrow's "ch." entries are arc on a
+heb shelf, recorded as the entry's `language` annotation.
+
 **Entry↔entry cross-references (P123-1, migration 039).** Citations point
 OUT of the shelf at corpus passages; `dictionary_crossrefs` holds the
 pointers an entry makes to ANOTHER headword of the SAME dictionary — only

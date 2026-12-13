@@ -17,12 +17,12 @@ module Nabu
     # entries, mean text ~77 characters, print-page anchors only). This
     # shelf is the full article text, a different digitization (Sefaria's,
     # from the NLI copy of the 1906 print) with different ids (Sefaria's
-    # rid BDB00001…), so it is slugged "bdb-full" — two shelves, never the
-    # same entries twice. Each entry's Strong numbers become crossrefs onto
-    # hebrew-lexicon's Strong's shelf (the same number space), so the two
+    # rid BDB00001…), so source and shelf are both slugged "bdb-full" —
+    # two shelves, never the same entries twice. Each entry's Strong
+    # numbers become crossrefs onto hebrew-lexicon's Strong's shelf (the same number space), so the two
     # meet at the OSHB lemma. Sefaria's "BDB Augmented Strong" lexicon
     # (8,674 entries) IS the openscriptures Strong's file hebrew-lexicon
-    # holds — a rejected grain here (the fixture pins a specimen).
+    # holds — a rejected grain here (the module fixture pins a specimen).
     #
     # == Counts (dry parse of the 2026-12-12 dump)
     #
@@ -39,9 +39,9 @@ module Nabu
     # of the Old Testament, by Francis Brown. With the co-operation of S. R.
     # Driver and Charles A. Briggs. Oxford, 1906", license "Public Domain",
     # versionSource the NLI record → class open; credit Sefaria.
-    class Bdb < SefariaLexicon
+    class BdbFull < SefariaLexicon
       MANIFEST = Nabu::SourceManifest.new(
-        id: "bdb",
+        id: "bdb-full",
         name: "Brown–Driver–Briggs Hebrew and English Lexicon (1906), full text — Sefaria",
         license: "Public Domain (Sefaria version record: \"A Hebrew and English lexicon of the Old Testament, " \
                  "by Francis Brown. With the co-operation of S. R. Driver and Charles A. Briggs. Oxford, 1906\", " \
