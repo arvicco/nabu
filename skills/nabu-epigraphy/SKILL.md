@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: epigraphy
   origin: hand-tuned
-  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc edb edcs edh edr elephantine extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos lexlep lexlep-words memis nabu-places nrich-geumseokmun obi-burmese ociana ogham open-etruscan papyri-ddbdp paramara pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep"
+  sources: "aio armepic ashli calfa-inscriptions ceipom ceipp-rongorongo damos dharma-campa dharma-deccan dharma-khmer dharma-nusantara dharma-pyu dharma-tamil dio-epidoc edb edcs edh edr elephantine extrabiblical ig-cyprus iip ircyr irt isicily itant kyprianos latinnow lexlep lexlep-words memis nabu-places nrich-geumseokmun obi-burmese ociana ogham open-etruscan papygreek papyri-ddbdp paramara pathyris-topography pgp-geniza pleiades riig rundata runesdb siddham sigla sii-clean tir tlhdig trismegistos trismegistos-geo ucd usep"
 ---
 
 # The Papyrologist-Epigraphist — the `epigraphy` desk
@@ -50,6 +50,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `isicily` | I.Sicily — the inscriptions of ancient Sicily (Prag, Oxford / ERC Crossreads) | attribution |
 | `itant` | Corpus ItAnt — Languages and Cultures of Ancient Italy (PRIN 2017, CNR-ILC/UniFI) | nc |
 | `kyprianos` | Kyprianos — the Würzburg database of ancient ritual texts and objects (Coptic magical papyri) | attribution |
+| `latinnow` | LatinNow — inscribed objects of the north-western Roman provinces (LatinNowProjectData) | attribution |
 | `lexlep` | Lexicon Leponticum (LexLep) — Cisalpine Celtic inscriptions (Univ. Vienna) | nc |
 | `lexlep-words` | Lexicon Leponticum — Dictionary of Attested Forms (Univ. Vienna) | nc |
 | `memis` | MEMIS — Epigraphic corpus of Medieval and Early Modern inscriptions in Slovenia 1.0 (Pobežin, ZRC SAZU) | attribution |
@@ -59,8 +60,10 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ociana` | OCIANA — Online Corpus of the Inscriptions of Ancient North Arabia | research_private |
 | `ogham` | OG(H)AM — Ogham in 3D v2.0 (DIAS / Maynooth) | nc |
 | `open-etruscan` | OpenEtruscan — Etruscan Machine Learning Corpus (Zenodo 20075836) | attribution |
+| `papygreek` | PapyGreek Treebanks — Greek documentary papyri (orig and reg layers) | attribution |
 | `papyri-ddbdp` | Papyri.info — Duke Databank of Documentary Papyri + Digital Corpus of Literary Papyri | attribution |
 | `paramara` | Paramāra epigraphy — the Siddham network's Zenodo community (PennGlobal PMR texts) | attribution |
+| `pathyris-topography` | Pathyris Topography Database — quarters, streets and houses of Ptolemaic Pathyris in Greek and Demotic documents | attribution |
 | `pgp-geniza` | Princeton Geniza Project — documentary Geniza editions and translations (pgp-metadata) | nc |
 | `pleiades` | Pleiades — ancient-world gazetteer (place resolver instrument) | attribution |
 | `riig` | RIIG — Recueil informatisé des inscriptions gauloises (Ausonius/ANR) | attribution |

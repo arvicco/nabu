@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these fifteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
 |---|---|---|---|---|
@@ -27,12 +27,13 @@ A source wears every desk it serves — these fourteen answer this desk. Holding
 | `jsesh-signs` | feature module | attribution | wired · manual | nothing held yet |
 | `kyprianos` | texts | attribution | wired · manual | 1,766 docs / 13,428 passages |
 | `paths-colophons` | texts | nc | wired · manual | 263 docs / 271 passages |
+| `pathyris-topography` | texts | attribution | wired · manual | 82 docs / 374 passages |
 | `pnm` | texts | attribution | wired · manual | 18,666 docs / 60,478 passages |
 | `tla-hf` | texts | attribution | wired · manual | 6 docs / 59,524 passages |
-| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
+| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `unikemet` | feature module | open | wired · manual | nothing held yet |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `egy` 69,945 · `cop` 13,439 · `ger` 12,985 · `eng` 5,214 · `grc` 4,071 · `egy-Egyd` 1,435 · `arc` 1,216 · `ara` 967 · `und` 168 · `phn` 94 … and 6 more (`nabu axis egyptian` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `egy` 69,945 · `cop` 13,439 · `ger` 12,985 · `eng` 5,214 · `grc` 4,105 · `egy-Egyd` 1,483 · `arc` 1,216 · `ara` 967 · `und` 168 · `phn` 94 … and 6 more (`nabu axis egyptian` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `frm` 4 … and 25 more (`nabu axis egyptian` lists all).
 

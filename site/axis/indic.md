@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 46 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 47 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
 |---|---|---|---|---|
@@ -39,6 +39,7 @@ A source wears every desk it serves — these 46 answer this desk. Holdings are 
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
 | `paramara` | texts | attribution | wired · manual | 114 docs / 2,373 passages |
 | `prakrit-texts` | texts | attribution | wired · auto | 31 docs / 36,391 passages |
+| `pts-ped` | dictionary | nc | wired · frozen | 15,654 entries |
 | `pw` | dictionary | nc | wired · manual | 170,556 entries |
 | `pwg` | dictionary | nc | wired · manual | 123,366 entries |
 | `sarit` | texts | attribution | wired · manual | 83 docs / 346,313 passages |
@@ -50,7 +51,7 @@ A source wears every desk it serves — these 46 answer this desk. Holdings are 
 | `tamilex` | texts | nc | wired · auto | 7,913 docs / 15,309 passages |
 | `te-wikisource` | texts | attribution | wired · manual | 453 docs / 208,794 passages |
 | `tipitaka-lk` | texts | research_private | wired · auto | 563 docs / 456,965 passages |
-| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
+| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `vcp` | dictionary | nc | wired · manual | 50,135 entries |
 | `vedaweb` | texts | attribution | wired · manual | 1,028 docs / 10,552 passages |
 | `wiktionary-dv` | dictionary | attribution | wired · manual | 2,047 entries |
@@ -64,9 +65,9 @@ A source wears every desk it serves — these 46 answer this desk. Holdings are 
 | `wiktionary-ta` | dictionary | attribution | wired · manual | 13,855 entries |
 | `wiktionary-te` | dictionary | attribution | wired · manual | 23,325 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `san` 978,910 · `pli` 108,161 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `tel-Latn` 5,104 · `eng` 4,796 · `kan-Latn` 3,854 … and 33 more (`nabu axis indic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `san` 978,910 · `pli` 123,815 · `pan` 75,061 · `tel` 23,875 · `tam-Latn` 18,619 · `tam` 14,610 · `mal` 11,505 · `tel-Latn` 5,104 · `eng` 4,796 · `kan-Latn` 3,854 … and 33 more (`nabu axis indic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `lat` 11 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 25 more (`nabu axis indic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 25 more (`nabu axis indic` lists all).
 
 ## The desk's instruments
 

@@ -11,10 +11,10 @@
 # on an unplaced or unknown slug. Dictionary-only sources (no documents)
 # ride the reference shelf, whose row reads the census entry total instead.
 ---
-classical-greek: [perseus-greek, cllg-freed]
+classical-greek: [perseus-greek, cllg-freed, dfhg]
 post-classical-greek: [first1k-greek, pta, cgpg, hexapla, suda-translations, cllg-sc, dbbe]
 greek-silver: [diorisis, glaux]
-classical-latin: [perseus-latin, lasla, mqdq, perseus-latin-treebank]
+classical-latin: [perseus-latin, lasla, mqdq, perseus-latin-treebank, ennius]
 liturgy-chant:
   - divinum-officium
   - gregobase
@@ -24,6 +24,7 @@ liturgy-chant:
   - ponomar
 latin-romance:
   - digiliblt
+  - csel
   - digiliblt-tei
   - biblia-medieval
   - cometa
@@ -52,13 +53,13 @@ latin-romance:
   - wellcome
   - e-rara
   - comma
-papyri: [papyri-ddbdp]
-latin-inscriptions: [edh, edcs, edb, irt, usep, ashli]
+papyri: [papyri-ddbdp, papygreek, pathyris-topography]
+latin-inscriptions: [edh, edcs, edb, irt, usep, ashli, latinnow]
 greek-inscriptions: [aio, ircyr]
 armenian-inscriptions: [armepic, calfa-inscriptions]
 classical-armenian: [arak29-bible, matenagirk]
 inscriptions-of-italy: [edr]
-celtic: [corph, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries]
+celtic: [corph, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries]
 coptic: [coptic-scriptorium, kyprianos, paths-colophons]
 sanskrit: [gretil, vedaweb, ambuda]
 indic-expansion: [sarit, suttacentral, dcs, dacon, gretil-legacy, osbct, tipitaka-lk, dsbc]

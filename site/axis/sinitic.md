@@ -44,7 +44,7 @@ A source wears every desk it serves — these 32 answer this desk. Holdings are 
 | `tianyige` | texts | open | wired · frozen | 312 docs / 38,711 passages |
 | `tls` | dictionary | attribution | wired · manual | 23,179 entries |
 | `tshet-uinh` | dictionary | open | wired · manual | 42,563 entries |
-| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
+| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `unihan` | dictionary | open | wired · manual | 102,998 entries |
 | `viet-wikisource` | texts | attribution | wired · manual | 32 docs / 7,674 passages |
 | `wenhai` | dictionary | attribution | wired · manual | 3,085 entries |

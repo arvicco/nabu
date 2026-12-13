@@ -30,7 +30,7 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 | `rsti` | texts | nc | wired · manual | 5,147 docs / 3,305 passages |
 | `seal` | texts | research_private | wired · manual | 408 docs / 14,953 passages |
 | `tlhdig` | tablets | attribution | wired · manual | 25,287 docs / 433,762 passages |
-| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
+| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `wiktionary-akk` | dictionary | attribution | wired · manual | 1,348 entries |
 | `wiktionary-hit` | dictionary | attribution | wired · manual | 481 entries |
 | `wiktionary-sux` | dictionary | attribution | wired · manual | 2,499 entries |

@@ -20,13 +20,13 @@ A source wears every desk it serves — these six answer this desk. Holdings are
 | `guaman-poma` | texts | open | wired · manual | 1,189 docs / 5,911 passages |
 | `kaufman-pmed` | dictionary | attribution | wired · manual | 3,034 entries |
 | `ticha` | texts | attribution | wired · manual | 93 docs / 1,103 passages |
-| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
+| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `wiktionary-nci` | dictionary | attribution | wired · manual | 4,697 entries |
 | `wiktionary-tpw` | dictionary | attribution | wired · manual | 1,563 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `nci` 4,697 · `myn` 3,034 · `tpw` 1,563 · `spa` 1,280 · `zap` 2.
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `lat` 11 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 29 more (`nabu axis americas` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `lat` 14 · `grc` 9 · `orv` 9 · `pro` 6 · `oge` 5 … and 29 more (`nabu axis americas` lists all).
 
 ## The desk's instruments
 

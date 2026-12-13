@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these twenty answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty-one answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
 |---|---|---|---|---|
@@ -26,9 +26,10 @@ A source wears every desk it serves — these twenty answer this desk. Holdings 
 | `lexlep-words` | dictionary | nc | wired · manual | 627 entries |
 | `manx-texts` | texts | attribution | wired · manual | 452 docs / 29,337 passages |
 | `ogham` | inscriptions | nc | wired · manual | 873 docs / 1,053 passages |
+| `pomic` | texts | research_private | wired · frozen | 14 docs / 2,578 passages |
 | `riig` | inscriptions | attribution | wired · manual | 495 docs / 1,357 passages |
 | `stgall-priscian` | texts | attribution | wired · manual | 239 docs / 13,395 passages |
-| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
+| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `wiktionary-br` | dictionary | attribution | wired · manual | 2,336 entries |
 | `wiktionary-cel-bry-pro` | dictionary | attribution | wired · manual | 741 entries |
 | `wiktionary-cel-pro` | dictionary | attribution | wired · manual | 1,613 entries |
@@ -38,7 +39,7 @@ A source wears every desk it serves — these twenty answer this desk. Holdings 
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
 | `wurzburg-glosses` | texts | attribution | wired · manual | 133 docs / 3,648 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `cy` 89,386 · `gla` 18,271 · `cor` 8,121 · `sga` 6,989 · `bre` 5,491 · `glv` 3,627 · `cel-pro` 1,613 · `mga` 796 · `cel-bry-pro` 741 · `xlp` 633 … and 26 more (`nabu axis celtic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `cy` 89,386 · `gla` 18,271 · `cor` 8,121 · `sga` 7,001 · `bre` 5,491 · `glv` 3,627 · `cel-pro` 1,613 · `mga` 798 · `cel-bry-pro` 741 · `xlp` 633 … and 26 more (`nabu axis celtic` lists all).
 
 **Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 13 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 43 more (`nabu axis celtic` lists all).
 

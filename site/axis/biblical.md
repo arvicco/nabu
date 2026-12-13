@@ -53,11 +53,11 @@ A source wears every desk it serves — these 39 answer this desk. Holdings are 
 | `syriac-htr-gt` | texts | attribution | wired · manual | 273 docs / 20,706 passages |
 | `theot` | texts | research_private | wired · manual | 170 docs / 31,558 passages |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
-| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
+| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `vulgate` | texts | open | wired · manual | 73 docs / 35,809 passages |
 | `wulfila` | texts | nc | wired · manual | 21 docs / 4,340 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `hbo` 44,391 · `grc` 6,217 · `gez` 3,973 · `arc` 1,274 · `eng` 1,142 · `syc` 1,028 · `cop` 505 · `osp` 456 · `chu` 153 · `lat` 85 … and 13 more (`nabu axis biblical` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `hbo` 44,391 · `grc` 6,217 · `gez` 3,973 · `arc` 1,274 · `eng` 1,142 · `syc` 1,028 · `cop` 505 · `osp` 456 · `chu` 153 · `lat` 88 … and 13 more (`nabu axis biblical` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `orv` 9 · `pro` 6 · `ota` 5 · `frm` 4 · `fro` 4 … and 22 more (`nabu axis biblical` lists all).
 

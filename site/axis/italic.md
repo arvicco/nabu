@@ -29,12 +29,12 @@ A source wears every desk it serves — these fourteen answer this desk. Holding
 | `open-etruscan` | inscriptions | attribution | wired · frozen | 8,047 docs / 8,047 passages |
 | `sabellic-loans` | dictionary | attribution | wired · frozen | 85 entries |
 | `tir` | inscriptions | nc | wired · manual | 389 docs / 434 passages |
-| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
+| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `ett` 8,087 · `eng` 3,329 · `grc` 3,228 · `lat` 2,673 · `osc` 1,373 · `ita` 709 · `xum` 687 · `xlp` 633 · `cms` 591 · `osc-Ital-x-oscetr` 501 … and 21 more (`nabu axis italic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `ett` 8,087 · `eng` 3,329 · `grc` 3,228 · `lat` 2,676 · `osc` 1,373 · `ita` 709 · `xum` 687 · `xlp` 633 · `cms` 591 · `osc-Ital-x-oscetr` 501 … and 21 more (`nabu axis italic` lists all).
 
 **Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 13 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 43 more (`nabu axis italic` lists all).
 

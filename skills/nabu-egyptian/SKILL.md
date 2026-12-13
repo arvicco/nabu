@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: egyptian
   origin: hand-tuned
-  sources: "aed aes ccl coptic-scriptorium drat edubba-overlay elephantine jsesh-signs kyprianos paths-colophons pnm tla-hf ud unikemet"
+  sources: "aed aes ccl coptic-scriptorium drat edubba-overlay elephantine jsesh-signs kyprianos paths-colophons pathyris-topography pnm tla-hf ud unikemet"
 ---
 
 # The Egyptologist — the `egyptian` desk
@@ -33,6 +33,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `jsesh-signs` | JSesh sign descriptions — variants, parts, values and tags of 6,800 hieroglyphs | attribution |
 | `kyprianos` | Kyprianos — the Würzburg database of ancient ritual texts and objects (Coptic magical papyri) | attribution |
 | `paths-colophons` | PAThs colophons — Coptic manuscript colophons with persons, places and roles tagged | nc |
+| `pathyris-topography` | Pathyris Topography Database — quarters, streets and houses of Ptolemaic Pathyris in Greek and Demotic documents | attribution |
 | `pnm` | Persons and Names of the Middle Kingdom and early New Kingdom (PNM, version 6) | attribution |
 | `tla-hf` | Thesaurus Linguae Aegyptiae — official Hugging Face datasets (Demotic v18 + Late Egyptian v19, premium) | attribution |
 | `ud` | Universal Dependencies — ancient treebanks | nc |

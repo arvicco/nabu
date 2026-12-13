@@ -88,7 +88,7 @@ A source wears every desk it serves — these 76 answer this desk. Holdings are 
 | `sks` | texts | open | wired · manual | 211 docs / 44,242 passages |
 | `stationers-register` | texts | attribution | wired · manual | 10,453 docs / 26,047 passages |
 | `statutes-realm` | texts | open | wired · manual | 661 docs / 8,053 passages |
-| `ud` | treebank | nc | wired · manual | 104 docs / 343,083 passages |
+| `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
 | `wiktionary-ang` | dictionary | attribution | wired · manual | 68,904 entries |
 | `wiktionary-dum` | dictionary | attribution | wired · manual | 2,342 entries |
@@ -109,7 +109,7 @@ A source wears every desk it serves — these 76 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `en` 605,203 · `ang` 176,861 · `ita` 168,454 · `lat` 155,968 · `non` 139,411 · `enm` 129,931 · `fra` 65,816 · `sv` 57,059 · `da` 46,435 · `gml` 31,912 … and 57 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `en` 605,203 · `ang` 176,861 · `ita` 168,454 · `lat` 155,971 · `non` 139,411 · `enm` 129,931 · `fra` 65,816 · `sv` 57,059 · `da` 46,435 · `gml` 31,912 … and 57 more (`nabu axis germanic` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `lzh` 4 … and 20 more (`nabu axis germanic` lists all).
 

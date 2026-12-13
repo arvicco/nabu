@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 52 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 55 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
 |---|---|---|---|---|
@@ -44,6 +44,7 @@ A source wears every desk it serves — these 52 answer this desk. Holdings are 
 | `isicily` | inscriptions | attribution | wired · manual | 6,784 docs / 18,056 passages |
 | `itant` | inscriptions | nc | wired · manual | 1,160 docs / 1,283 passages |
 | `kyprianos` | texts | attribution | wired · manual | 1,766 docs / 13,428 passages |
+| `latinnow` | texts | attribution | wired · manual | 37,106 docs / 37,106 passages |
 | `lexlep` | inscriptions | nc | wired · manual | 494 docs / 570 passages |
 | `lexlep-words` | dictionary | nc | wired · manual | 627 entries |
 | `memis` | inscriptions | attribution | wired · manual | 51 docs / 473 passages |
@@ -53,8 +54,10 @@ A source wears every desk it serves — these 52 answer this desk. Holdings are 
 | `ociana` | inscriptions | research_private | wired · frozen | 36,794 docs / 36,794 passages |
 | `ogham` | inscriptions | nc | wired · manual | 873 docs / 1,053 passages |
 | `open-etruscan` | inscriptions | attribution | wired · frozen | 8,047 docs / 8,047 passages |
+| `papygreek` | texts | attribution | wired · manual | 558 docs / 4,554 passages |
 | `papyri-ddbdp` | papyri | attribution | wired · auto | 72,414 docs / 1,129,775 passages |
 | `paramara` | texts | attribution | wired · manual | 114 docs / 2,373 passages |
+| `pathyris-topography` | texts | attribution | wired · manual | 82 docs / 374 passages |
 | `pgp-geniza` | texts | nc | wired · manual | 9,848 docs / 303,860 passages |
 | `pleiades` | feature module | attribution | wired · manual | nothing held yet |
 | `riig` | inscriptions | attribution | wired · manual | 495 docs / 1,357 passages |
@@ -70,7 +73,7 @@ A source wears every desk it serves — these 52 answer this desk. Holdings are 
 | `ucd` | feature module | open | wired · manual | nothing held yet |
 | `usep` | texts | nc | wired · manual | 3,993 docs / 11,205 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `lat` 731,862 · `grc` 102,812 · `xna` 36,758 · `eng` 32,506 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,706 · `xcl` 7,152 · `ett` 6,288 · `lzh` 6,284 … and 110 more (`nabu axis epigraphy` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `lat` 768,154 · `grc` 103,865 · `xna` 36,758 · `eng` 32,506 · `hit` 22,891 · `non` 20,442 · `tam-Latn` 10,706 · `xcl` 7,152 · `ett` 6,313 · `lzh` 6,284 … and 115 more (`nabu axis epigraphy` lists all).
 
 ## The desk's instruments
 
