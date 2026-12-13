@@ -3,7 +3,7 @@ csel:
   adopted: "2026-12-13"
   axes: [classical]
   siblings: cts  # the dotted-version form — pairs each work with its perseus-latin / perseus-greek editions
-  wired: false   # EXPECT (dry parse of the whole data/ tree through the adapter, clone of
+  wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of the whole data/ tree through the adapter, clone of
                  # OpenGreekAndLatin/csel-dev at 2813e3a52b, 2026-02-19, HEAD on 2026-12-13):
                  # 271 documents / 84,368 passages, 0 errored, 0 empty, 0 licence skips (all 271
                  # headers carry CC BY-SA 4.0); the 81 Volumes/ volume-level files are rule skips

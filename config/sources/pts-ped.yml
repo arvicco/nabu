@@ -2,7 +2,7 @@ pts-ped:
   adapter: Nabu::Adapters::PtsPed
   adopted: "2026-12-13"
   axes: [indic, buddhist]
-  wired: false   # EXPECT 1 dictionary doc (PTSPED-2021) → 15,654 pli entries, 0 errored, 51 rows
+  wired: true    # first sync verified 2026-12-13. EXPECT 1 dictionary doc (PTSPED-2021) → 15,654 pli entries, 0 errored, 51 rows
                  # skipped by rule (3 front matter + 48 hyphenless converter twins) = the file's
                  # 15,705 rows; 15,261 entries yield a gloss. Dry parse 2026-12-13 of the tab file
                  # at commit a88ef815. Eyeball `nabu define mettā --lang pli` (gloss "love, amity,

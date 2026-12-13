@@ -7,7 +7,7 @@ latinnow:
   # only where Lewis-Short attests them.
   fuzzy_index: true
   lemma_dictionary_filter: true
-  wired: false   # EXPECTED FIRST SYNC (whole-table dry parse through the adapter, 2026-12-13,
+  wired: true    # first sync verified 2026-12-13. EXPECTED FIRST SYNC (whole-table dry parse through the adapter, 2026-12-13,
                  # upstream commit d89def076efda0ccb8ef4dcbbc2309ff1649cc16):
                  # bin/nabu sync latinnow — one sparse git clone (the three tables + readme,
                  # ~42 MB of tables; the GIS layers and the zipped EAGLE table stay

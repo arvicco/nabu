@@ -2,7 +2,7 @@ pomic:
   adapter: Nabu::Adapters::Pomic
   adopted: "2026-12-13"
   axes: [celtic]
-  wired: false   # EXPECT at first sync (dry parse of the 14 files, 2026-12-13): 14 documents /
+  wired: true    # first sync verified 2026-12-13. EXPECT at first sync (dry parse of the 14 files, 2026-12-13): 14 documents /
                  # 2,578 passages (sga 1,598 · mga 618 · lat 362; 2,512 with a translation),
                  # 0 errored, 0 skipped; 40 CODE-only trees (omitted poems/hymns) mint nothing.
                  # Probe `nabu show urn:nabu:pomic:cam:4` and `nabu search "tinōla"`

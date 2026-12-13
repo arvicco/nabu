@@ -2,7 +2,7 @@ latin-wordnet-circse:
   adapter: Nabu::Adapters::LatinWordnetCircse
   adopted: "2026-12-13"
   axes: [classical]
-  wired: false   # until the first sync is verified.
+  wired: true    # first sync verified 2026-12-13. until the first sync is verified.
                  # EXPECT 1 dictionary doc → 15,295 entries (14,913 on a LiLa
                  # lemma, 382 on a LiLa hypolemma), 63,824 senses over 68,394
                  # synsets (dry parse 2026-12-13 of lwn31.ttl at release

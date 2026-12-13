@@ -2,7 +2,7 @@ latin-wordnet-exeter:
   adapter: Nabu::Adapters::LatinWordnetExeter
   adopted: "2026-12-13"
   axes: [classical]
-  wired: false   # until the first sync is verified.
+  wired: true    # first sync verified 2026-12-13. until the first sync is verified.
                  # EXPECT 4 dictionary docs (one per part of speech, one
                  # dictionary) → 74,787 entries: a 20,093 · n 38,785 ·
                  # r 4,909 · v 11,000; 36,953 carry synsets (744,257

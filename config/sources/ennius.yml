@@ -2,7 +2,7 @@ ennius:
   adapter: Nabu::Adapters::Ennius
   adopted: "2026-12-13"
   axes: [classical]
-  wired: false   # EXPECT (dry parse of all six conllu_documents files through the adapter,
+  wired: true    # first sync verified 2026-12-13. EXPECT (dry parse of all six conllu_documents files through the adapter,
                  # CIRCSE/QuintusEnniusOperaOmnia master 1ad7f23b of 2026-07-02, read
                  # 2026-12-13): 6 documents / 750 passages (one per fragment: Annales 434,
                  # Tragoediarum Fragmenta 202, Comoediarum Fragmenta 4, E fabulis incerti
