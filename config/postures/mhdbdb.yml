@@ -1,0 +1,19 @@
+sources:
+  mhdbdb:
+    # kind: machine-postured — kind_map.yml folds the header's genre categories (metadata "genres").
+    lect: {posture: identity, note: "gmh IS Middle High German — every file's own langUsage says
+        <language ident=\"gmh\">Mittelhochdeutsch</language> (WZB adds la and cs for its rubrics
+        and glosses); the late texts (the 1476 Augsburg print, the fifteenth-century cookbooks)
+        are not marked Early New High German upstream, so no de:early stage is claimed"}
+    dating: {posture: dated, note: "the project's own composition dates where it states one — the
+        header's editorial note \"Entstanden ca./um <year>\" (7 texts), else the working table
+        docs/data/linecode-templates.csv \"Datum von/bis\" (21) — class composition; otherwise
+        the edition's imprint year (biblStruct monogr/imprint/date), class edition; 71 texts
+        whose imprint date is not a clean year stay undated"}
+    places: {posture: unplaced, note: "the deposit names no place of composition — the authority
+        files carry the imprint places of modern editions only, and the working table's ORIGIN
+        column is free prose"}
+    script: {posture: implied, note: "Latin script in the editions' normalized Middle High German
+        spelling (circumflexed long vowels, ä/ö/ü); the capitalization only partly follows the
+        edition (\"Die Groß-/Kleinschreibung entspricht aus technischen Gründen nur teilweise der
+        Edition\", 655 headers)"}

@@ -381,6 +381,10 @@ module Nabu
           #                        admits no reprints), one-year envelope, no class; no place
           #                        column (the publisher rides raw)
           "menota" => :structured,
+          "mhdbdb" => :structured, # the project's own composition dates (the header's
+          #                          "Entstanden …" note, else its working table's "Datum
+          #                          von/bis"), else the edition's imprint year (class edition);
+          #                          no place
           "paramara" => :structured, # P153: the Period field's leading era-typed year
           #                            (config/eras.yml VS/Śaka); place = the Location findspot
           "mk-wikisource" => :structured,

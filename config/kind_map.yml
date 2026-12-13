@@ -5016,3 +5016,116 @@ sources:
       #                                            reigns (the 滿洲實錄 "veritable records" fold of
       #                                            mnc-wikisource): the records themselves, letters
       #                                            and edicts entered under their days
+  mhdbdb:             # census 2026-12-13 (the dry parse of the full v1.1.0 zip, 658 texts taken): the
+    #                   header's classDecl genre categories, upstream's own Textreihentypologie
+    #                   (German glosses), leaf categories "; "-joined in metadata "genres"; a text
+    #                   with no leaf carries its parent category instead (3: Mediale Sonderform).
+    #                   90 values; the Rede families are verse discourses, never orations.
+    metadata: genres
+    map:
+      # -- verse narrative: epic, romance, tale
+      "Märe": literary/narrative/tale            # 94 — the short verse tale (Stricker, Herrand)
+      "Schwank": literary/narrative/tale         # 55 — the comic verse tale
+      "Exempel": literary/narrative/tale         # 7 — the exemplary tale told for its lesson
+      "Fazetie": literary/narrative/tale         # 1 — the jest
+      "Predigtmärlein": literary/narrative/tale  # 1 — the tale told inside a sermon
+      "Fromme Welterzählung": literary/narrative/tale  # 1 — the pious tale of worldly life
+      "Bîspel": literary/narrative/fable         # 124 — the short image-and-moral poem (Stricker's
+      #                                            form): a fable or exemplum with its application
+      "Fabel": literary/narrative/fable          # 46
+      "Parabel": literary/narrative/fable        # 12 — the parable, an image read for its meaning
+      "Gleichnis": literary/narrative/fable      # 2 — the simile-poem, the same image-and-meaning form
+      "Artusroman": literary/narrative/novel     # 28 — Arthurian verse romance (Iwein, Parzival): the
+      #                                            romance is the novel sub (the cometa Flamenca fold)
+      "Liebesroman und Abenteuerroman": literary/narrative/novel  # 21 — love and adventure romance
+      "Alexanderroman": literary/narrative/novel # 8
+      "Trojaroman": literary/narrative/novel     # 4
+      "Antikenroman": literary/narrative/novel   # 3 — romances of antiquity
+      "Schwankroman": literary/narrative/novel   # 5 — the comic romance (Pfaffe Amis)
+      "Kurzroman": literary/narrative/novel      # 1
+      "Prosaroman": literary/narrative/novel     # 1 — the prose romance
+      "Dietrichsepik": literary/narrative/epic   # 20 — the heroic epics of Dietrich von Bern
+      "Heldenepik": literary/narrative/epic      # 5 — the Nibelungenlied, the Klage, Kudrun
+      "Spielmannsepik, sogenannte (veraltet)": literary/narrative/epic  # 7 — König Rother, Oswald,
+      #                                            Orendel: the "minstrel epic", upstream marks the
+      #                                            label outdated but files the texts under it
+      "Wilhelmsepik": literary/narrative/epic    # 3 — the Guillaume cycle (Willehalm, Rennewart)
+      "Karlsepik": literary/narrative/epic       # 2 — the Charlemagne epic (Rolandslied, Karl)
+      "Allegorie": literary/narrative            # 8 — allegorical narrative poems
+      "Bibeldichtung": literary/narrative        # 2 — verse retellings of biblical books, not
+      #                                            scripture (the cometa Nicodemus fold)
+      "Heilsgeschichte": literary/narrative      # 1 — salvation history told in verse
+      "Visionsbericht": literary/narrative       # 2 — the vision told as a journey (Tundalus)
+      # -- lyric
+      "Minnesang": literary/poetry/love          # 105 — courtly love song
+      "Schweizer Minnesang": literary/poetry/love      # 24 — the same, by region (upstream's split)
+      "Rheinischer Minnesang": literary/poetry/love    # 6
+      "Donauländischer Minnesang": literary/poetry/love  # 4
+      "Tagelied": literary/poetry/love           # 1 — the dawn song
+      "Minnerede": literary/poetry/love          # 4 — the love discourse in couplets
+      "Minneallegorie": literary/poetry/love     # 1
+      "Spruchsang": literary/poetry/lyric        # 26 — sung gnomic and political strophes
+      "Leich": literary/poetry/lyric             # 5 — the through-composed lay
+      "Dörperliches Lied": literary/poetry/lyric # 3 — Neidhart's village songs
+      "Kreuzzugslyrik": literary/poetry/lyric    # 3 — crusade songs
+      "Meistersang": literary/poetry/lyric       # 1
+      "Preisrede": literary/poetry/praise        # 1 — the praise poem for a patron
+      "Wappenrede": literary/poetry/praise       # 1 — the heraldic praise poem
+      "Klagerede": literary/poetry               # 3 — the secular lament poem (not addressed to God)
+      "Zechrede": literary/poetry                # 1 — the drinking poem
+      "Patrizierdichtung, sogenannte (veraltet)": literary  # 1 — upstream's outdated social label,
+      #                                            no form claimed
+      "Geistliche Literatur": literary           # 1 — "religious literature", a parent category used
+      #                                            as the text's only label: no finer kind
+      "Diskursive Kurzform": literary            # 1 — the discursive short form, a parent category
+      # -- teaching in verse
+      "Kleindidaxe": literary/wisdom             # 30 — the short didactic poem
+      "Großdidaxe": literary/wisdom              # 8 — the long didactic poem (the Renner)
+      "Geistliche Rede": literary/wisdom         # 26 — the religious verse discourse: instruction
+      #                                            in faith and conduct, not a sermon
+      "Mahnrede": literary/wisdom                # 3 — the admonitory verse discourse
+      "Politische Rede": literary/wisdom         # 1
+      "Reimpaarspruch": literary/wisdom          # 1 — the gnomic couplet poem
+      "Minnelehre": literary/wisdom              # 3 — the doctrine of love taught
+      "Fürstenspiegel": literary/wisdom          # 4 — the mirror for princes
+      "Ritterspiegel": literary/wisdom           # 1 — the mirror for knights
+      "Größere Ständelehre": literary/wisdom     # 2 — the teaching of the estates
+      "Streitgedicht": literary/wisdom/dialogue  # 9 — the debate poem
+      # -- religion
+      "Marienleben": hagiography/vita            # 32 — the Life of the Virgin
+      "Heiligenlegende": hagiography/vita        # 15 — the saint's legend
+      "Schwesternbuch": hagiography/vita         # 1 — the Engelthal nuns' lives
+      "Mirakelerzählung": hagiography            # 10 — the miracle tale
+      "Marienmirakel": hagiography               # 2 — the Virgin's miracles
+      "Predigt": sermon                          # 6 — sermons (Berthold, Eckhart, Priester Konrad)
+      "Mystik": theology                         # 6 — the mystics' treatises and revelations
+      "Geistlicher Trakatat": theology/treatise  # 4 — upstream's spelling ("Traktat")
+      "Katechetische Literatur": catechesis      # 1
+      "Vaterunser": exegesis                     # 2 — expositions of the Lord's Prayer
+      "Gebet": hymn-prayer/prayer                # 10
+      "Marienlyrik": hymn-prayer/hymn            # 5 — songs to the Virgin
+      "Marienpreis": hymn-prayer/hymn            # 1 — the praise of the Virgin
+      "Geistliche Lyrik": hymn-prayer            # 1 — religious song, not further classified
+      "Hymnus und Hymnenübertragung": hymn-prayer/hymn  # 1 — hymns and their German renderings
+      "Bibelübersetzung": scripture              # 1 — the Wenzelsbibel: the Bible itself, translated
+      # -- history and law
+      "Weltchronik": historiography/chronicle    # 4
+      "Chronik": historiography/chronicle        # 3
+      "Lokalchronik, Territorialchronik und Herrschaftschronik": historiography/chronicle  # 5
+      "Stadtchronik": historiography/chronicle   # 1 — Hagen's Cologne rhyme chronicle
+      "Historiografie": historiography           # 2
+      "Geschichtsdichtung": historiography       # 2 — history told in verse
+      "Landrechtsbuch und Lehnsrechtsbuch": legal/law  # 3 — the Sachsenspiegel and its kin
+      "Brief": letter                            # 5
+      # -- knowledge and use
+      "Kochbuch": scholarly/recipe               # 16 — the cookbooks
+      "Gesundheitsregel": scholarly/medicine     # 1 — the regimen of health
+      "Pferdeheilkunde": scholarly/medicine      # 1 — horse medicine (Meister Albrant)
+      "Naturkunde": scholarly                    # 2 — natural history (the Buch der Natur)
+      "Alchemie": scholarly                      # 1
+      "Kampflehre": scholarly                    # 2 — the fencing books
+      "Inhaltsverzeichnis": paratext/index       # 1 — a table of contents filed as its own text
+    deliberate:
+      "Mediale Sonderform": "a medium class (\"special media forms\"), a parent category carried by 3
+        texts with no leaf genre — a form of transmission, not a kind"
+      "Flugblatt": "the broadsheet: a medium of transmission, not a kind (1 text)"
