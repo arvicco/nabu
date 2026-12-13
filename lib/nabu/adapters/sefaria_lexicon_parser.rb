@@ -104,12 +104,15 @@ module Nabu
       # than the first sense's whole text; +listed_refs+: mint crossrefs from
       # the dictionary refs of the entry's refs list too (Levita's pointer to
       # the Radak root — the shelves whose links already carry their
-      # crossrefs leave it off).
+      # crossrefs leave it off); +flags+: the entry document's boolean
+      # fields recorded by name in the "flags" annotation when true
+      # (Krupnik's "biblical").
       def initialize(lexicon:, language:, dictionaries:, own_slug:, entry_language: nil, italic_gloss: false,
-                     listed_refs: false)
+                     listed_refs: false, flags: [])
         @lexicon = lexicon
         @italic_gloss = italic_gloss
         @listed_refs = listed_refs
+        @flags = flags
         @language = language
         @dictionaries = dictionaries
         @own_slug = own_slug
@@ -425,6 +428,8 @@ module Nabu
         notes["language"] = language unless language == @language
         labels = language_labels(document)
         notes["labels"] = labels unless labels.empty?
+        flags = @flags.select { |flag| document[flag] == true }
+        notes["flags"] = flags unless flags.empty?
         notes
       end
 

@@ -15,9 +15,9 @@ only the document SET of `lexicon_entry.bson` was trimmed, dump order kept.
   `b362d70b…551761`, 130,495 documents across eleven lexicons) and
   `./dump/sefaria/lexicon.bson` (3,649 bytes, sha256 `1429acb9…ffe4dc4`, the
   eleven lexicon records).
-- **Kept** in `lexicon_entry.bson` (38 documents; the twelve added on
-  2026-12-13 for the last three shelves, and the Jastrow B00752 and Klein
-  A01840 refs-list specimens added the same day, were cut from the same
+- **Kept** in `lexicon_entry.bson` (39 documents; the twelve added on
+  2026-12-13 for the last three shelves, and the Jastrow B00752, Klein
+  A01840 and Krupnik KRU05571 specimens added the same day, were cut from the same
   held member, the earlier ones byte-identical to it):
   - "BDB Dictionary" BDB00001 א, BDB00002 אָב (a cross-reference only),
     BDB00201 אָוָה (Piel and Hithpael stems, verse references), BDB00567
@@ -43,7 +43,8 @@ only the document SET of `lexicon_entry.bson` was trimmed, dump order kept.
     אֶבְגִינוֹס (an alternative headword), KRU00033 אבדוקים (content a bare
     HTML string, a Jerusalem Talmud ref), KRU03036 בְּסַם (two verb stems,
     Targum and Talmud refs, integer sense numbers), KRU03478 בָּתַר (an
-    "equals" headword), KRU01819 אָפָר (a Mishnah ref) — dump order;
+    "equals" headword), KRU01819 אָפָר (a Mishnah ref), KRU05571 דָּת (the
+    "biblical" flag) — dump order;
   - "Ben Yehuda Dictionary" BY-00002 א"א, BY-00997 אַסִּיר (a footnote, a
     link to אָסִיר), BY-10030 מוֹרֶה I (footnotes carrying links),
     BY-18292 ק"ש (pointing that is not NFC-stable);

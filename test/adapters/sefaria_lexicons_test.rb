@@ -70,13 +70,13 @@ class SefariaLexiconsTest < Minitest::Test
       assert_equal %w[.sefaria-lexicon.json lexicon.bson lexicon_entry.bson], Dir.children(dir).sort,
                    "no other member of the dump lands"
       held = pin(dir)
-      assert_equal [STAMP, report.sha, 38], held.values_at("last_modified", "sha256", "entries")
+      assert_equal [STAMP, report.sha, 39], held.values_at("last_modified", "sha256", "entries")
       assert_equal({ "Animadversions by Elias Levita on Sefer HaShorashim" => 3, "BDB Aramaic Dictionary" => 3,
                      "BDB Augmented Strong" => 1, "BDB Dictionary" => 5, "Ben Yehuda Dictionary" => 4,
                      "Halachic Terminology" => 1, "Jastrow Dictionary" => 6, "Klein Dictionary" => 5,
-                     "Kovetz Yesodot VaChakirot" => 1, "Krupnik Dictionary" => 6, "Sefer HaShorashim" => 3 },
+                     "Kovetz Yesodot VaChakirot" => 1, "Krupnik Dictionary" => 7, "Sefer HaShorashim" => 3 },
                    held.fetch("lexicons"))
-      assert_match(/\A11 lexicons, 38 entries\z/, report.notes)
+      assert_match(/\A11 lexicons, 39 entries\z/, report.notes)
     end
   end
 
@@ -148,7 +148,7 @@ class SefariaLexiconsTest < Minitest::Test
         [slug, adapter.parse(adapter.discover(workdir).first).size]
       end
       assert_equal({ "bdb-full" => 5, "bdb-aramaic" => 3, "jastrow" => 6, "klein" => 5, "sefer-hashorashim" => 3,
-                     "levita-animadversions" => 3, "krupnik" => 6, "ben-yehuda-dictionary" => 4 },
+                     "levita-animadversions" => 3, "krupnik" => 7, "ben-yehuda-dictionary" => 4 },
                    counts)
       assert_requested(:get, DUMP, times: 1)
     end

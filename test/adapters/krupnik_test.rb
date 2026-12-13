@@ -3,10 +3,11 @@
 require "test_helper"
 
 # Krupnik & Silbermann's Dictionary of the Talmud on the SefariaLexicon
-# base. The sefaria-lexicons module fixture holds 6 of its entry documents
+# base. The sefaria-lexicons module fixture holds 7 of its entry documents
 # in dump order (the abbreviation אא״א; אֶבְגִינוֹס with an alternative
 # headword; the name אבדוקים whose content is bare HTML; the verb בְּסַם
-# with two stems; בָּתַר with its equivalent; אָפָר with a Mishnah ref),
+# with two stems; בָּתַר with its equivalent; אָפָר with a Mishnah ref; דָּת,
+# flagged biblical),
 # verbatim bytes.
 class KrupnikTest < Minitest::Test
   include StoreTestDB
@@ -14,7 +15,7 @@ class KrupnikTest < Minitest::Test
 
   def lexicon_adapter_class = Nabu::Adapters::Krupnik
   def lexicon_source = "krupnik"
-  def lexicon_entry_ids = %w[KRU00001 KRU00027 KRU00033 KRU03036 KRU03478 KRU01819]
+  def lexicon_entry_ids = %w[KRU00001 KRU00027 KRU00033 KRU03036 KRU03478 KRU01819 KRU05571]
   def lexicon_language = "heb"
   def lexicon_license_class = "open"
 
@@ -65,5 +66,14 @@ class KrupnikTest < Minitest::Test
     assert_equal "בָּתַר תה״פ = בַּאֲתַר", after.body.lines(chomp: true).first
     assert_equal([["equals", "בַּאֲתַר", "באתר", nil]],
                  after.crossrefs.map { |row| [row.kind, row.target, row.target_folded, row.to_dictionary] })
+  end
+
+  # Krupnik flags the words the Bible also uses ("biblical": true on 890
+  # entries); the flag rides the "flags" annotation by its name, which
+  # config/facet_map.yml projects under the period facet. Unflagged
+  # entries carry no flag.
+  def test_the_biblical_flag_rides_the_flags_annotation
+    assert_equal({ "flags" => ["biblical"] }, lexicon_entry("KRU05571").annotations)
+    refute lexicon_entry("KRU01819").annotations.key?("flags")
   end
 end

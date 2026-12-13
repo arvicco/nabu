@@ -889,6 +889,10 @@ sources:
       script: script          # (br) Brāhmī 498 · (r) Runenschrift → runic 200 · (tib) tibetische
       #                         Schrift → Tibetan 41 · (p) ʾPhags pa (Schrift) → ʾPhags-pa 1 — the
       #                         attesting script (whole-book census 2026-10-28, 49,619 entries)
+  krupnik:                    # census 2026-12-13 over the 2026-12-12 dump (20,177 entries)
+    entry_fields:
+      flags: period           # upstream's "biblical": true on 890 entries (the words the Bible also
+      #                         uses) → period "biblical"; the other 19,287 carry no flag and no value
   klein:                      # census 2026-12-13 over the 2026-12-12 dump (31,111 entries, 23,274 labeled)
     entry_fields:
       labels: period          # Klein's printed period labels, entry and sense, verbatim: NH (new
