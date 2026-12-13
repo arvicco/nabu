@@ -32,9 +32,33 @@ module Nabu
     # atmo-licensing.xhtml: "Everything produced by the project
     # Annotated Turki Manuscripts from the Jarring Collection Online is
     # licensed under a Creative Commons Attribution-ShareAlike 4.0
-    # International License."
+    # International License." Re-read 2026-12-13 in the capture
+    # (2015/atmo-licensing.xhtml): unchanged.
+    #
+    # == Route: frozen at the Archive-It capture (re-pointed 2026-12-13)
+    #
+    # The project host was retired: every path on
+    # uyghur.linguistics.indiana.edu now answers 301 to the institution's
+    # Archive-It capture of 2026-09-16. The fetch reads that capture
+    # (BASE_URL), never the old host. Compared 2026-12-13: the capture's
+    # index.xhtml and all 15 published transcripts are byte-identical to
+    # the copy fetched from the live host on 2026-09-28 (the index lists
+    # 18 transcript links, 3 inside HTML comments = unpublished), so the
+    # URNs and passages are unchanged. The capture is a fixed snapshot:
+    # the source is frozen at it, and a re-fetch can only reproduce it.
+    # Archive-It rate-limits bursts (429 after ~5 quick requests), hence
+    # the pause before each transcript request.
     class Atmo < Nabu::Adapter
-      BASE_URL = "https://uyghur.linguistics.indiana.edu/manuscripts"
+      # The Archive-It capture of the retired host (collection 219, crawl of
+      # 2026-09-16). "id_" asks for the archived bytes verbatim (no
+      # replay rewriting); the capture 302s each file to its own nearest
+      # timestamp, which RedirectFollow follows.
+      ORIGINAL_BASE = "https://uyghur.linguistics.indiana.edu/manuscripts"
+      BASE_URL = "https://wayback.archive-it.org/219/20260916124811id_/#{ORIGINAL_BASE}".freeze
+      # const: seconds between capture requests — Archive-It answered 429
+      # ("Rate limit reached", no Retry-After) after five requests ~3 s
+      # apart on 2026-12-13, and served eleven in a row at a 20 s pace.
+      PAUSE_SECONDS = 20
       INDEX_FILE = "index.xhtml"
       URN_PREFIX = "urn:nabu:atmo:"
       LANGUAGE = "chg"
@@ -51,14 +75,20 @@ module Nabu
                  "4.0 International License.\" Credit ATMO (uyghur.linguistics.indiana.edu) and " \
                  "Lund University Library's Jarring collection",
         license_class: "attribution",
-        upstream_url: "https://uyghur.linguistics.indiana.edu/manuscripts/index.xhtml",
+        upstream_url: "#{BASE_URL}/index.xhtml",
         parser_family: "atmo-tei"
       )
 
       def self.manifest = MANIFEST
 
-      # UrlDownload keeps no state file — the probe HEADs the stable
-      # upstream URL for liveness only; drift honestly reads unknown.
+      def initialize(sleeper: ->(seconds) { sleep(seconds) })
+        super()
+        @sleeper = sleeper
+      end
+
+      # UrlDownload keeps no state file — the probe HEADs the capture's
+      # index for liveness only; drift honestly reads unknown (and a fixed
+      # capture cannot drift).
       def self.remote_probe_strategy = :http_zip
 
       def self.http_probe_targets
@@ -112,6 +142,7 @@ module Nabu
         raise Nabu::FetchError, "atmo: the index lists no transcript files — reshaped page?" if names.empty?
 
         names.each_with_index do |name, i|
+          @sleeper.call(PAUSE_SECONDS)
           progress&.call("ATMO transcript #{i + 1}/#{names.size} (#{name})…\n")
           downloaded = Nabu::UrlDownload.new.fetch("#{BASE_URL}/#{name}", dir: workdir)
           wanted = File.join(workdir, name)
@@ -123,6 +154,8 @@ module Nabu
         notes = ["#{names.size} transcripts + index"]
         notes << "#{hidden.size} commented-out (unpublished) index entries skipped" unless hidden.empty?
         Nabu::FetchReport.new(sha: sha, fetched_at: Time.now, notes: notes)
+      rescue Nabu::UrlDownload::Error => e
+        raise Nabu::FetchError, "atmo fetch failed into #{workdir}: #{e.message}"
       end
 
       private
