@@ -1591,8 +1591,15 @@ namespace :builders do
       on_load_tick: ->(count, _errored) { puts "  … #{count}" if (count % 100_000).zero? },
       on_explain: narrator
     )
+    # Each builder's wall time lands in the ledger (stage_timings, kind
+    # "builders") so the next refresh is priced from this one.
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE,
+                                                  stage: Nabu::Ops::BuilderRefresh::TOTAL)
+    puts "  the last refresh took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
     summary = Nabu::Ops::BuilderRefresh.run(catalog: catalog, config: config,
-                                            progress: progress)
+                                            progress: progress, ledger: ledger)
     puts "builders:refresh done — facets #{summary.facets.rows} rows · " \
          "passage facets #{summary.passage_facets.rows} rows · " \
          "entities #{summary.entities&.rows || 'n/a (catalog predates migration 049)'} rows · " \
@@ -1605,6 +1612,7 @@ namespace :builders do
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
   ensure
     catalog&.disconnect
+    ledger&.disconnect
   end
 
   # The same-sentence link alone (Store::SameSentenceLinks) with the lemma

@@ -11,7 +11,7 @@ module Nabu
     # predict it) so the next run can say "~6m (last run 5m48s over N rows)".
     #
     # Keyed (kind, scope, stage): kind names the operation family
-    # ("rebuild", "sync", "drill"), scope the source slug or "corpus",
+    # ("rebuild", "sync", "drill", "builders"), scope the source slug or "corpus",
     # stage the profiler's stage name. Append-only history — the LATEST row
     # governs the estimate — and +rows+ carries the run's work size so the
     # ETA renderer (P78-r2) can scale by row-count drift instead of
