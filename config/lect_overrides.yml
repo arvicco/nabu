@@ -535,6 +535,14 @@ sources:
     # LSJ carries); this row transcribes the book's own definition onto
     # the existing node.
     grc: { lect: "grc:koi", tier: certain }
+  stepbible-lexicons:
+    # TBESG is by its own header the lexicon "for the tagged texts used by
+    # STEPBible … for NT" plus the LXX and its variants (its extended
+    # numbers add "LXX words not found in NT"), its meanings Abbott-Smith's
+    # NT lexicon — the Koine of the Greek Bible, grc:koi, the abbott-smith
+    # claim. The TBESH half keeps its bare hbo/arc codes (the oshb stance:
+    # hbo carries no stages; arc is Biblical Aramaic).
+    grc: { lect: "grc:koi", tier: certain }
   lane-lexicon:
     # Lane's Arabic-English Lexicon is by title page and scope a lexicon
     # of the CLASSICAL language: compiled from the classical Arabic

@@ -1,0 +1,24 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: stepbible-lexicons
+# adapter_test is null: every fixture is a documented TRIM (whole: false) —
+# a count-based adapter test re-run against the untrimmed upstream files
+# would false-fail.
+adapter_test: null
+retrieved: 2026-12-20
+files:
+  - path: TBESH/TBESH - Translators Brief lexicon of Extended Strongs for Hebrew - STEPBible.org CC BY.txt
+    url: https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Lexicons/TBESH%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Hebrew%20-%20STEPBible.org%20CC%20BY.txt
+    whole: false
+    trim: >-
+      byte-identical excerpt in upstream line order — the header (lines
+      1-54), the first 10 entry rows, the H0430 and H0776 rows, and the
+      last two entry rows through the end of file. Commit
+      5de0a47f35f0fc13dfe1430d104e5db8a4285f9c.
+  - path: TBESG/TBESG - Translators Brief lexicon of Extended Strongs for Greek - STEPBible.org CC BY.txt
+    url: https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Lexicons/TBESG%20-%20Translators%20Brief%20lexicon%20of%20Extended%20Strongs%20for%20Greek%20-%20STEPBible.org%20CC%20BY.txt
+    whole: false
+    trim: >-
+      byte-identical excerpt in upstream line order — the header (lines
+      1-90), the first 12 entry rows, the G0025 and G0026 rows, and the
+      last two entry rows through the end of file. Same commit.

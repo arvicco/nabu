@@ -69,6 +69,7 @@ A source wears every desk it serves — these 59 answer this desk. Holdings are 
 | `proiel` | treebank | nc | wired · manual | 12 docs / 51,621 passages |
 | `pta` | texts | attribution | wired · manual | 113 docs / 8,778 passages |
 | `sigla` | inscriptions | nc | wired · manual | 787 docs / 3,097 passages |
+| `stepbible-lexicons` | dictionary | attribution | not yet wired | not synced yet |
 | `suda-translations` | texts | nc | wired · manual | 27 docs / 31,341 passages |
 | `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `usep` | texts | nc | wired · manual | 3,993 docs / 11,205 passages |
