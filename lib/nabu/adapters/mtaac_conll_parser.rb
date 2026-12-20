@@ -2,6 +2,7 @@
 
 require_relative "../atf_tokenizer"
 require_relative "../normalize"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -78,7 +79,7 @@ module Nabu
         id = nil
         note = nil
         lines = {}
-        File.foreach(path, encoding: "UTF-8") do |raw|
+        SourceRead.utf8_lines(path, label: "mtaac conll") do |raw|
           line = raw.delete("\r").chomp
           stripped = line.strip
           next if stripped.empty?

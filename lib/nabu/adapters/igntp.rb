@@ -275,8 +275,8 @@ module Nabu
         FileUtils.mkdir_p(dir)
         members.sort.filter_map do |member|
           target = File.join(dir, File.basename(member))
-          bytes = File.binread(member)
-          next if File.file?(target) && File.binread(target) == bytes
+          bytes = SourceRead.binary_file(member, &:read)
+          next if File.file?(target) && SourceRead.binary_file(target, &:read) == bytes
 
           atticked = attic!(workdir, target) if File.file?(target)
           write_atomic!(target, bytes)
@@ -289,7 +289,7 @@ module Nabu
         copy = File.join(workdir, ATTIC_DIRNAME, rel)
         return rel if File.file?(copy) # first copy wins
 
-        write_atomic!(copy, File.binread(target))
+        write_atomic!(copy, SourceRead.binary_file(target, &:read))
         rel
       end
 
@@ -302,7 +302,7 @@ module Nabu
 
       def read_state(workdir)
         path = File.join(workdir, STATE_FILE)
-        File.file?(path) ? JSON.parse(File.read(path)) : nil
+        File.file?(path) ? JSON.parse(SourceRead.utf8_file(path, label: "igntp state")) : nil
       rescue JSON::ParserError
         nil
       end
