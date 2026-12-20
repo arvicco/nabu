@@ -930,6 +930,48 @@ ot:
         ZEP: urn:nabu:bhsa:zeph
         HAG: urn:nabu:bhsa:hag
         ZEC: urn:nabu:bhsa:zech
+    # Miqra according to the Masorah (urn:nabu:mam:<book>) — the Aleppo-
+    # based Masoretic edition, a third MT leg and a different witness from
+    # the two Leningrad legs above, never merged with them. The held form
+    # (MAM-morphhb) is in BHS numbering, the WLC grid (MAM's own numbering
+    # differs at eight places, each flagged by an upstream note on the
+    # passage), and MAM lacks Joshua 21:36–37; so the book map is OSHB's
+    # conservative map VERBATIM with mam urns — every holdout above (JER,
+    # DAN, 1KI, PRO, JOL, MAL; no EZR/NEH/ECC token; PSA in the psalms
+    # work) for the same measured reasons. "Not synced" until the first
+    # `nabu sync mam`.
+    - label: MAM (Miqra according to the Masorah)
+      extractor: cts-verse
+      documents:
+        GEN: urn:nabu:mam:gen
+        EXO: urn:nabu:mam:exod
+        LEV: urn:nabu:mam:lev
+        NUM: urn:nabu:mam:num
+        DEU: urn:nabu:mam:deut
+        JOS: urn:nabu:mam:josh
+        JDG: urn:nabu:mam:judg
+        RUT: urn:nabu:mam:ruth
+        1SA: urn:nabu:mam:1sam
+        2SA: urn:nabu:mam:2sam
+        2KI: urn:nabu:mam:2kgs   # 1KI (1Kgs) held out — LXX 3 Kingdoms reorderings
+        1CH: urn:nabu:mam:1chr
+        2CH: urn:nabu:mam:2chr
+        EST: urn:nabu:mam:esth
+        JOB: urn:nabu:mam:job
+        SNG: urn:nabu:mam:song
+        ISA: urn:nabu:mam:isa
+        LAM: urn:nabu:mam:lam
+        EZK: urn:nabu:mam:ezek
+        HOS: urn:nabu:mam:hos
+        AMO: urn:nabu:mam:amos
+        OBA: urn:nabu:mam:obad
+        JON: urn:nabu:mam:jonah
+        MIC: urn:nabu:mam:mic
+        NAM: urn:nabu:mam:nah
+        HAB: urn:nabu:mam:hab
+        ZEP: urn:nabu:mam:zeph
+        HAG: urn:nabu:mam:hag
+        ZEC: urn:nabu:mam:zech
     # P11-8: the World English Bible's OT books — the readable English witness
     # beside the Septuagint and Vulgate. Versification honesty (the §10
     # "whoever registers a witness owns the shared-citation claim" contract):
@@ -1690,6 +1732,21 @@ psalms:
           - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
       documents:
         PSA: urn:nabu:bhsa:ps  # Hebrew numbering (remapped)
+    # The MAM psalter (Miqra according to the Masorah) — the third MT leg,
+    # Masoretic-numbered (BHS chapter and verse numbers), riding the SAME
+    # P13-5 Hebrew→Greek concordance as the OSHB and BHSA psalters above.
+    # "Not synced" until the first `nabu sync mam`.
+    - label: MAM (Miqra according to the Masorah)
+      extractor: cts-verse
+      numbering:
+        system: "Hebrew (Masoretic)"
+        ranges:
+          - { from: 1, to: 8, shift: 0 }       # Hebrew 1–8 = Greek 1–8
+          - { from: 11, to: 113, shift: -1 }   # Hebrew 11–113 = Greek 10–112
+          - { from: 117, to: 146, shift: -1 }  # Hebrew 117–146 = Greek 116–145
+          - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
+      documents:
+        PSA: urn:nabu:mam:ps  # Hebrew numbering (remapped)
     # P30-3: the Psalms TARGUM (Mikraot Gedolot, Public Domain — the Aramaic
     # column of the psalms work). Masoretic-numbered BY DEFINITION (it
     # translates the MT psalter), so it rides the SAME P13-5 remap table as

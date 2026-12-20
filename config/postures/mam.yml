@@ -1,0 +1,11 @@
+sources:
+  mam:
+    # kind: machine-postured — kind_map.yml source_kind scripture.
+    lect: {posture: identity, note: "hbo carries no stages; the arc verses are Biblical Aramaic
+        within Tanakh, coded by verse range (oshb's own ranges) — the oshb/bhsa stance"}
+    dating: {posture: undatable, note: "the asset carries no date feature; the Aleppo Codex's
+        date is not in the data and the text's composition era is not the edition's claim —
+        the oshb/bhsa stance"}
+    places: {posture: unplaced, note: "no place field; the manuscripts MAM follows are not
+        recorded per verse — the oshb/bhsa stance"}
+    script: {posture: implied}

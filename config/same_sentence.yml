@@ -69,8 +69,10 @@ identity:
     hebrew-bible:
       # The Leningrad codex as BHS/BHSA (bhsa) and the WLC (oshb) edit it;
       # ud's PTNK "Masoretic-" sentences are BHS too (its README). A Qumran
-      # scroll (dss) is another witness and is absent.
-      holders: [bhsa, oshb]
+      # scroll (dss) is another witness and is absent. Miqra according to
+      # the Masorah (mam) is a critical edition of the same work on the
+      # Aleppo Codex — one text under the rule above, its own copy kept.
+      holders: [bhsa, oshb, mam]
 
     # -- classical works PROIEL holds (LASLA, GLAUx, ud's Perseus and the
     # Perseus Latin treebank by code: the treebank's urn and UD's sent_ids

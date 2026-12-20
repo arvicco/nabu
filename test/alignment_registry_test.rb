@@ -317,7 +317,7 @@ class AlignmentRegistryTest < Minitest::Test
     assert_equal 23, castilian.size
     assert_equal castilian, work.witnesses.map(&:label)[-24..-2]
     assert_equal ["LXX (Swete, First1K)", "vulgate (Clementine)", "OSHB (WLC, Masoretic)",
-                  "BHSA (ETCBC, Masoretic)", "WEB (English)",
+                  "BHSA (ETCBC, Masoretic)", "MAM (Miqra according to the Masorah)", "WEB (English)",
                   "Targum (Onkelos/Jonathan/Writings)", "Peshitta (Syriac, ETCBC)",
                   "Bohairic OT (Coptic Scriptorium)", "Elizabeth Bible (Church Slavonic)"], labels,
                  "P26-3 adds the Masoretic witness, P30-4 the second MT leg (BHSA), P30-3 " \
@@ -330,7 +330,11 @@ class AlignmentRegistryTest < Minitest::Test
     vulgate = work.witnesses[1]
     assert_equal "GEN", vulgate.book_for("urn:nabu:vulgate:gen")
     assert_equal "JER", lxx.book_for("urn:cts:greekLit:tlg0527.tlg049.1st1K-grc1"), "the Swete JER stays"
-    web = work.witnesses[4] # BHSA (P30-4) now sits between OSHB and WEB
+    web = work.witnesses[5] # BHSA and MAM sit between OSHB and WEB
+    mam = work.witnesses[4]
+    assert_equal "GEN", mam.book_for("urn:nabu:mam:gen"), "the MAM leg carries oshb's book map"
+    assert_equal work.witnesses[2].documents.values.sort, mam.documents.values.sort,
+                 "same conservative holdouts as OSHB"
     assert_equal "JON", web.book_for("urn:nabu:eng-web:jon"), "P11-8 adds the WEB English OT witness"
   end
 
@@ -424,17 +428,18 @@ class AlignmentRegistryTest < Minitest::Test
     work = Nabu::AlignmentRegistry.load(path).work("psalms")
     refute_nil work, "config/alignments.yml must register the psalms work (P13-5)"
     assert_equal ["LXX (Swete, First1K)", "vulgate (Clementine)", "WEB (English)",
-                  "OSHB (WLC, Masoretic)", "BHSA (ETCBC, Masoretic)", "Targum (Psalms)",
+                  "OSHB (WLC, Masoretic)", "BHSA (ETCBC, Masoretic)",
+                  "MAM (Miqra according to the Masorah)", "Targum (Psalms)",
                   "Peshitta (Syriac, ETCBC)", "Sahidic psalter (CoptOT, Coptic Scriptorium)",
                   "Elizabeth Bible (Church Slavonic)"],
-                 work.witnesses.map(&:label).take(9),
+                 work.witnesses.map(&:label).take(10),
                  "P26-3 adds the MT psalter, P30-4 the BHSA psalter (same remap), P30-3 the " \
                  "Psalms Targum, P31-4 the Peshitta psalter (same remap again); the OE Paris " \
                  "Psalter stays deferred (line grain)"
-    castilian = work.witnesses.drop(9)
+    castilian = work.witnesses.drop(10)
     assert_equal 8, castilian.size, "then the eight medieval Castilian psalters"
     assert(castilian.all? { |w| w.label.start_with?("Biblia Medieval ") && w.numbering.system == "Hebrew (Masoretic)" })
-    lxx, vulgate, web, oshb, bhsa, targum, peshitta = work.witnesses
+    lxx, vulgate, web, oshb, bhsa, mam, targum, peshitta = work.witnesses
     assert_equal "PSA", lxx.book_for("urn:cts:greekLit:tlg0527.tlg027.1st1K-grc1")
     assert_nil lxx.numbering, "the LXX Greek numbering IS the work vocabulary"
     assert_equal "PSA", vulgate.book_for("urn:nabu:vulgate:psa")
@@ -453,6 +458,9 @@ class AlignmentRegistryTest < Minitest::Test
     # same P13-5 concordance verbatim.
     assert_equal "PSA", bhsa.book_for("urn:nabu:bhsa:ps")
     assert_equal oshb.numbering, bhsa.numbering, "the P13-5 table is reused VERBATIM for BHSA too"
+    # The MAM psalter (BHS numbering) — the same concordance once more.
+    assert_equal "PSA", mam.book_for("urn:nabu:mam:ps")
+    assert_equal oshb.numbering, mam.numbering, "the table is reused VERBATIM for MAM"
     # P30-3: the Psalms Targum translates the MT psalter — the same table again.
     assert_equal "PSA", targum.book_for("urn:nabu:sefaria:aramaic-targum-to-psalms:mikraot-gedolot")
     assert_equal web.numbering, targum.numbering, "the P13-5 table is reused VERBATIM again"
