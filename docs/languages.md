@@ -22,12 +22,13 @@ books, both now held whole) fourth, Japanese (`jpn` 7.20M — Aozora
 joined by the NDL classical-book OCR and the Honkoku citizen
 transcriptions) fifth,
 Ancient Greek (`grc` 4.85M — the CLLG wave freed the TLG E canon)
-sixth, and Sumerian (`sux` 3.04M) seventh.
+sixth, French (`fr` 4.10M — every French spelling folded onto the one
+code) seventh, and Sumerian (`sux` 3.04M) eighth.
 Below them the seven-figure floor has widened: Korean-tradition
 holdings (`ko` 1.48M via OKHC), Classical Tibetan (`xct` 2.72M — the
-Derge, Lhasa and Lithang canons), Middle English (`enm` 1.36M), Persian (`fas` 2.80M),
-modern Mandarin (`cmn` 1.30M — the modern side of the classical–modern
-parallel corpus, now past the million line), Tamil (`tam` 1.21M),
+Derge, Lhasa and Lithang canons), Middle English (`enm` 1.36M), Persian (`fa` 2.80M),
+Chinese (`zho` 1.30M — modern Mandarin, the modern side of the classical–modern
+parallel corpus, now past the million line), Tamil (`ta` 1.39M),
 German (`de` 1.9M — the DTA print era whole, with the German of the mixed print libraries), and Akkadian (`akk`
 1.11M); just under it sit IAST Sanskrit (0.87M) and historical
 Slovenian (0.86M, doubled by the Slovene Wikisource shelf), both as

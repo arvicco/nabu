@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 306, lect.size,
+    assert_equal 310, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -652,7 +652,11 @@ class PosturesTest < Minitest::Test
                  "cuc RETIRED — its override row stages akk on akk:mb/peri and machine-postures it " \
                  "(the shadowing rule): 301→300; dge, pomic, pts-ped and the two Latin WordNets ADDED — " \
                  "identity (grc; sga/mga by the registry bands; pli; lat): 300→305; latinnow ADDED — " \
-                 "pending on the Palaeohispanic anchors (xib/xce/txr/xls, xaq): 305→306"
+                 "pending on the Palaeohispanic anchors (xib/xce/txr/xls, xaq): 305→306; doec ADDED — " \
+                 "identity (bare ang, the York corpora's posture): 306→307; mam, stepbible-tahot (hbo, the arc " \
+                 "verses by range — the oshb/bhsa stance) and betamasaheft-manuscripts (gez/amh per " \
+                 "quotation) ADDED — identity: 307→310; latinnow leaves " \
+                 "pending for dates — the registry gained the Palaeohispanic anchors: 310"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -860,6 +864,11 @@ class PosturesTest < Minitest::Test
     # the registry bands), pts-ped (pli) and the CIRCSE and Exeter Latin
     # WordNets (lat) join identity: 208→213. latinnow joins as pending on the
     # Palaeohispanic anchors its release names: pending 1→2.
-    assert_equal({ "dates" => 50, "codemap" => 41, "identity" => 213, "pending" => 2 }, by_posture)
+    # doec joins identity (bare ang, the ycoe/ycoep posture): 213→214.
+    # mam, stepbible-tahot and betamasaheft-manuscripts join identity: 214→217.
+    # latinnow leaves pending for dates — the registry gained xib, xce, txr,
+    # xls and xaq (2026-12-18); its lat and grc stage by the date-band
+    # inference: pending 2→1, dates 50→51.
+    assert_equal({ "dates" => 51, "codemap" => 41, "identity" => 217, "pending" => 1 }, by_posture)
   end
 end

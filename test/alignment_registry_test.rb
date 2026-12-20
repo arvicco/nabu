@@ -297,13 +297,31 @@ class AlignmentRegistryTest < Minitest::Test
     assert_equal "SyrNT (Syriac, SEDRA)", witnesses[17].label
     assert_equal "Wulfila (Gothic, Streitberg)", witnesses[18].label, "the last edition witness before the CNTR layer"
     cntr = witnesses.drop(19).first(189)
-    assert(witnesses.drop(19 + 189).all? { |w| w.label.start_with?("Biblia Medieval ") },
-           "only the medieval Castilian manuscripts follow the CNTR layer")
+    assert_equal(["Biblia Medieval "] * 2, witnesses.drop(19 + 189).first(2).map { |w| w.label[0, 16] },
+                 "the medieval Castilian manuscripts follow the CNTR layer")
+    assert(witnesses.drop(19 + 189 + 2).all? { |w| w.label.start_with?("IGNTP Eph ") },
+           "the IGNTP Ephesians layer closes the work")
     assert(cntr.all? { |w| w.document_urn.start_with?("urn:nabu:cntr:") && w.extractor == "proiel-citation" })
     assert_equal ["CNTR P1", "urn:nabu:cntr:p1"], [cntr.first.label, cntr.first.document_urn]
     assert_equal "urn:nabu:cntr:p52", cntr.find { |w| w.label == "CNTR P52" }.document_urn
     assert_equal "urn:nabu:cntr:61709", cntr.find { |w| w.label == "CNTR TM 61709" }.document_urn
     assert_equal "urn:nabu:cntr:orig", cntr.find { |w| w.label == "CNTR Orig" }.document_urn
+  end
+
+  # The IGNTP Ephesians layer: one single-document witness per manuscript
+  # of the deposit's 163 (six of them class nc per document), Liste order,
+  # on the default proiel-citation extractor.
+  def test_shipped_nt_work_carries_the_igntp_ephesians_witnesses
+    path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
+    igntp = Nabu::AlignmentRegistry.load(path).work("nt").witnesses.select { |w| w.label.start_with?("IGNTP Eph ") }
+    assert_equal 163, igntp.size
+    assert(igntp.all? { |w| w.document_urn.start_with?("urn:nabu:igntp:eph:") && w.extractor == "proiel-citation" })
+    assert_equal ["IGNTP Eph P46", "urn:nabu:igntp:eph:p46"], [igntp.first.label, igntp.first.document_urn]
+    assert_equal "urn:nabu:igntp:eph:075s", igntp.find { |w| w.label == "IGNTP Eph 075S" }.document_urn
+    assert_equal "urn:nabu:igntp:eph:l2058", igntp.last.document_urn
+    assert_equal %w[0320 1 33 665 1240 1837],
+                 igntp.map { |w| w.label.delete_prefix("IGNTP Eph ") } & %w[1 33 665 0320 1240 1837],
+                 "the six CC BY-NC-SA manuscripts are witnesses too, in Liste order"
   end
 
   def test_shipped_registry_loads_the_ot_work
@@ -317,7 +335,8 @@ class AlignmentRegistryTest < Minitest::Test
     assert_equal 23, castilian.size
     assert_equal castilian, work.witnesses.map(&:label)[-24..-2]
     assert_equal ["LXX (Swete, First1K)", "vulgate (Clementine)", "OSHB (WLC, Masoretic)",
-                  "BHSA (ETCBC, Masoretic)", "WEB (English)",
+                  "BHSA (ETCBC, Masoretic)", "MAM (Miqra according to the Masorah)",
+                  "TAHOT (STEPBible, Masoretic)", "WEB (English)",
                   "Targum (Onkelos/Jonathan/Writings)", "Peshitta (Syriac, ETCBC)",
                   "Bohairic OT (Coptic Scriptorium)", "Elizabeth Bible (Church Slavonic)"], labels,
                  "P26-3 adds the Masoretic witness, P30-4 the second MT leg (BHSA), P30-3 " \
@@ -330,7 +349,12 @@ class AlignmentRegistryTest < Minitest::Test
     vulgate = work.witnesses[1]
     assert_equal "GEN", vulgate.book_for("urn:nabu:vulgate:gen")
     assert_equal "JER", lxx.book_for("urn:cts:greekLit:tlg0527.tlg049.1st1K-grc1"), "the Swete JER stays"
-    web = work.witnesses[4] # BHSA (P30-4) now sits between OSHB and WEB
+    web = work.witnesses[6] # BHSA, MAM and TAHOT sit between OSHB and WEB
+    mam = work.witnesses[4]
+    assert_equal "GEN", mam.book_for("urn:nabu:mam:gen"), "the MAM leg carries oshb's book map"
+    assert_equal work.witnesses[2].documents.values.sort, mam.documents.values.sort,
+                 "same conservative holdouts as OSHB"
+    assert_equal "TAHOT (STEPBible, Masoretic)", work.witnesses[5].label
     assert_equal "JON", web.book_for("urn:nabu:eng-web:jon"), "P11-8 adds the WEB English OT witness"
   end
 
@@ -417,6 +441,9 @@ class AlignmentRegistryTest < Minitest::Test
                  "chapter census over all 39 protocanonical books, Joel 4ch/Malachi 3ch/Jonah " \
                  "1:16+2:11), so the token map mirrors the OSHB conservative holdouts EXACTLY"
     assert_nil peshitta.numbering, "no remap — the map only holds MT-stable books"
+    tahot = work.witnesses.find { |witness| witness.label == "TAHOT (STEPBible, Masoretic)" }
+    assert_equal(oshb.documents.transform_keys { |urn| urn.sub(":oshb:", ":stepbible-tahot:") },
+                 tahot.documents, "TAHOT is keyed on the Hebrew refs, so it takes OSHB's map verbatim")
   end
 
   def test_shipped_registry_loads_the_psalms_work_with_the_web_numbering_remap
@@ -424,17 +451,19 @@ class AlignmentRegistryTest < Minitest::Test
     work = Nabu::AlignmentRegistry.load(path).work("psalms")
     refute_nil work, "config/alignments.yml must register the psalms work (P13-5)"
     assert_equal ["LXX (Swete, First1K)", "vulgate (Clementine)", "WEB (English)",
-                  "OSHB (WLC, Masoretic)", "BHSA (ETCBC, Masoretic)", "Targum (Psalms)",
+                  "OSHB (WLC, Masoretic)", "BHSA (ETCBC, Masoretic)",
+                  "MAM (Miqra according to the Masorah)", "TAHOT (STEPBible, Masoretic)",
+                  "Targum (Psalms)",
                   "Peshitta (Syriac, ETCBC)", "Sahidic psalter (CoptOT, Coptic Scriptorium)",
                   "Elizabeth Bible (Church Slavonic)"],
-                 work.witnesses.map(&:label).take(9),
+                 work.witnesses.map(&:label).take(11),
                  "P26-3 adds the MT psalter, P30-4 the BHSA psalter (same remap), P30-3 the " \
                  "Psalms Targum, P31-4 the Peshitta psalter (same remap again); the OE Paris " \
                  "Psalter stays deferred (line grain)"
-    castilian = work.witnesses.drop(9)
+    castilian = work.witnesses.drop(11)
     assert_equal 8, castilian.size, "then the eight medieval Castilian psalters"
     assert(castilian.all? { |w| w.label.start_with?("Biblia Medieval ") && w.numbering.system == "Hebrew (Masoretic)" })
-    lxx, vulgate, web, oshb, bhsa, targum, peshitta = work.witnesses
+    lxx, vulgate, web, oshb, bhsa, mam, tahot, targum, peshitta = work.witnesses
     assert_equal "PSA", lxx.book_for("urn:cts:greekLit:tlg0527.tlg027.1st1K-grc1")
     assert_nil lxx.numbering, "the LXX Greek numbering IS the work vocabulary"
     assert_equal "PSA", vulgate.book_for("urn:nabu:vulgate:psa")
@@ -453,6 +482,11 @@ class AlignmentRegistryTest < Minitest::Test
     # same P13-5 concordance verbatim.
     assert_equal "PSA", bhsa.book_for("urn:nabu:bhsa:ps")
     assert_equal oshb.numbering, bhsa.numbering, "the P13-5 table is reused VERBATIM for BHSA too"
+    # The MAM psalter (BHS numbering) — the same concordance once more.
+    assert_equal "PSA", mam.book_for("urn:nabu:mam:ps")
+    assert_equal oshb.numbering, mam.numbering, "the table is reused VERBATIM for MAM"
+    assert_equal "PSA", tahot.book_for("urn:nabu:stepbible-tahot:ps")
+    assert_equal oshb.numbering, tahot.numbering, "TAHOT's psalter is Hebrew-keyed: the same remap"
     # P30-3: the Psalms Targum translates the MT psalter — the same table again.
     assert_equal "PSA", targum.book_for("urn:nabu:sefaria:aramaic-targum-to-psalms:mikraot-gedolot")
     assert_equal web.numbering, targum.numbering, "the P13-5 table is reused VERBATIM again"

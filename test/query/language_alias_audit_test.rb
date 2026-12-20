@@ -13,22 +13,40 @@ class LanguageAliasAuditTest < Minitest::Test
     )
   end
 
+  def audit_without_swh
+    dir = Nabu::TestSupport.fixtures("nabu-lects")
+    codemap = YAML.safe_load_file(File.join(dir, "codemap.yml")).fetch("map").except("swh")
+    Nabu::Query::LanguageAliasAudit.new(
+      aliases: Nabu::Query::LanguageAliases.new(codemap: codemap),
+      anchors: YAML.safe_load_file(File.join(dir, "lects.yml")).fetch("anchors"),
+      languoids: Nabu::CldfSpine.read_glottolog(
+        File.join(Nabu::TestSupport.fixtures("cldf-spine"), Nabu::CldfSpine::GLOTTOLOG_FILE)
+      )
+    )
+  end
+
   def test_connected_codes_raise_nothing
     assert_empty audit.findings(%w[da dan en eng de deu ger lat sv swe])
   end
 
   # The registry anchors Swahili as sw (glottocode swah1253); Glottolog
-  # gives that languoid the ISO 639-3 code swh, and the code map carries
-  # only the macrolanguage swa — a shelf stored as swh is unreachable
-  # from sw.
+  # gives that languoid the ISO 639-3 code swh. Without a code-map row
+  # joining them, a shelf stored as swh is unreachable from sw — the
+  # registry carried only the macrolanguage swa until the 2026-12-18
+  # alias wave added swh → sw, so the check runs on the code map with
+  # that row taken out.
   def test_a_stored_iso_twin_the_code_map_does_not_join_is_named
-    findings = audit.findings(%w[sw swh])
+    findings = audit_without_swh.findings(%w[sw swh])
     assert_equal([%i[twin swh sw]], findings.map { |f| [f.check, f.code.to_sym, f.anchor.to_sym] })
     assert_match(/swh: stored, the ISO 639-3 code of the registry's sw \(swah1253\)/, findings.first.to_s)
   end
 
   def test_a_twin_is_named_even_when_the_anchor_itself_is_not_stored
-    assert_equal %w[swh], audit.findings(%w[swh]).map(&:code)
+    assert_equal %w[swh], audit_without_swh.findings(%w[swh]).map(&:code)
+  end
+
+  def test_the_code_map_row_connects_the_twin
+    assert_empty audit.findings(%w[sw swh]), "the code map's swh → sw row joins them"
   end
 
   # The registry's en carries no glottocode: its name finds the one

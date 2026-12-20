@@ -145,6 +145,14 @@ class RunRosterTableTest < Minitest::Test
     assert_equal T.render(rows, width: 100), R.table(rows)
   end
 
+  # A slice that met a whole-site block reads "blocked", whatever it
+  # yielded before the block began.
+  def test_an_upstream_refusing_slice_reads_blocked
+    blocked = row("hawr", "stopped", held: 7, remaining: 3,
+                                     event: "slice entries: upstream_refusing, +5 held, held 7")
+    assert_match(/ 2026-12-10 blocked\z/, T.render([blocked]).lines(chomp: true)[2])
+  end
+
   # A complete crawl has nothing pending: its approval's unused budget is
   # not a clock, so the table shows a dash, and the detail forms name the
   # budget as unused.

@@ -332,6 +332,31 @@ class RunCardsTest < Minitest::Test
     assert_equal "held: a rebuild is running", card.to_h["note"]
   end
 
+  # A live run says what it is waiting on (a crawl's recovery wait); the
+  # note clears when it no longer holds, and an ended card takes none.
+  def test_a_running_card_carries_a_note_until_it_is_cleared_and_an_ended_one_takes_none
+    @alive[77] = true
+    id = cards.start!(kind: "crawl", scope: "a", pid: 77, started_by: "loop")
+    cards.note!(id, note: "recovery wait 1/5: waiting 30m00s")
+    assert_equal "recovery wait 1/5: waiting 30m00s", cards.find(id).note
+    cards.note!(id, note: nil)
+    assert_nil cards.find(id).note
+
+    cards.finish!(id, state: "finished", exit_status: 0, result: "done")
+    assert_raises(Nabu::Ops::RunCards::Error) { cards.note!(id, note: "too late") }
+  end
+
+  def test_the_recorder_notes_its_own_run
+    @alive[77] = true
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(line) { flunk line })
+    recorder.note!("ignored: no card yet")
+    id = recorder.start!(kind: "crawl", scope: "a", pid: 77, started_by: "loop")
+    recorder.note!("retry 1/10: waiting 1m00s")
+    assert_equal "retry 1/10: waiting 1m00s", cards.find(id).note
+    recorder.note!(nil)
+    assert_nil cards.find(id).note
+  end
+
   # -- the read marker (`nabu runs changed --mark`) -----------------------------
 
   def test_the_read_marker_round_trips_and_is_never_read_as_a_card

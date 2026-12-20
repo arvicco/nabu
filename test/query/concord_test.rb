@@ -124,6 +124,35 @@ module Query
       assert_equal %w[μῆνιν μῆνις], rows.map(&:keyword)
     end
 
+    # -- unquoted words: the keyword is a whole word, not a substring --------
+    #
+    # Three unquoted words are an implicit AND; the index matches whole
+    # tokens, so the keyword must too. Real lines (2026-12-20): the ITTB
+    # John 1:1 and a Latin passage whose "sint" and "intellectum" carry
+    # "in" inside them but hold the word itself only later.
+    def test_unquoted_words_locate_a_whole_word_not_a_substring
+      doc = make_document(language: "lat")
+      make_passage(doc, urn: "urn:d:1:1", language: "lat", sequence: 0,
+                        text: "digesta sint, per consequentiae magis intellectum quam in principio erat")
+      make_passage(doc, urn: "urn:d:1:2", language: "lat", sequence: 1,
+                        text: "in principio erat uerbum, et uerbum erat apud deum")
+      rebuild!
+
+      rows = concord("in principio erat", width: 20)
+      assert_equal 2, rows.size
+      assert_equal %w[in in], rows.map(&:keyword), "the word in, never the in of sint or intellectum"
+      assert rows.first.left.end_with?("intellectum quam "), rows.first.left
+    end
+
+    def test_a_prefix_term_still_matches_inside_its_word_from_the_start
+      doc = make_document(language: "lat")
+      make_passage(doc, urn: "urn:d:1:1", language: "lat", sequence: 0,
+                        text: "sint principia rerum")
+      rebuild!
+
+      assert_equal "principia", concord("princip*", width: 10).first.keyword
+    end
+
     # -- East-Asian display width (P35-7) ------------------------------------
     #
     # Real Han (kanripo KR1h0004 Lunyu vocabulary): under char-count math a

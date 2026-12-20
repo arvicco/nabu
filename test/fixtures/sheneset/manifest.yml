@@ -1,0 +1,60 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Members of Nag-Hammadi-Library-v0.1.0.zip (Zenodo record 24454947, sha256
+# c9a9ba235c9567f2b857f6b07d21baca897bcef452cdfd51bc29b41d6e8087d1), extracted
+# 2026-12-20. A raw GET of the url returns the whole zip, not the member, so
+# every entry is whole: false — fetched for URL-liveness only, never
+# byte-compared (the AshLI precedent).
+source: sheneset
+adapter_test:
+retrieved: '2026-12-20'
+files:
+- path: source/nhc_fulltext_split/tei/06-7_prayer-of-thanksgiving.xml
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: the zip member with the header's projectDesc cut (VI,7, Sahidic, unannotated, colophon)
+- path: source/nhc_fulltext_split/tei/11-2a_on-the-anointing.xml
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: the zip member with the header's projectDesc cut (XI,2a, Lycopolitan, automatic draft, a line lacuna)
+- path: source/nhc_fulltext_split/tei/02-2_gospel-of-thomas.xml
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: header (projectDesc cut) + segment 16 + the subscript segment 18; segments 1-15 and 17 cut, standOff cut to one gloss
+- path: data/eugnostos_tei.xml
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: header + standOff + the V,1 frame; the III,3 witness cut (rejected grain specimen)
+- path: data/republic_greek.xml
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: header + the first three Greek sentences (rejected grain specimen)
+- path: data/lexicon.xml
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: header + the first ten entries (rejected grain specimen)
+- path: data/parallels.xml
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: header + the first three links (rejected grain specimen)
+- path: data/catalog.xml
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: header + the two curated entries + the I,2 entry (rejected grain specimen)
+- path: source/nhc_fulltext_split/catalog.tsv
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: whole zip member (the 56-unit list), kept byte-for-byte uncut (rejected grain specimen)
+- path: source/nhc_fulltext_split/tsv/06-7_prayer-of-thanksgiving.tsv
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: whole zip member, kept byte-for-byte uncut (rejected grain specimen)
+- path: source/nhc_fulltext_split/txt/06-7_prayer-of-thanksgiving.txt
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: whole zip member, kept byte-for-byte uncut (rejected grain specimen)
+- path: source/nhc_fulltext_split/nhc_all.tsv
+  url: https://zenodo.org/api/records/24454947/files/icecocoasince2003-create/Nag-Hammadi-Library-v0.1.0.zip/content
+  whole: false
+  trim: the header row + the VI,7 rows (rejected grain specimen)

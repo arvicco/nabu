@@ -70,6 +70,26 @@ class BuilderRefreshTest < Minitest::Test
     refute_nil summary.entities, "the inline-entity index rides the refresh"
   end
 
+  # Every builder's wall time lands in the ledger's stage_timings (kind
+  # "builders", scope "corpus"), with the pass's total, so the next
+  # refresh can be priced from the last one.
+  def test_refresh_records_each_builders_duration_in_the_ledger
+    ledger = ledger_test_db
+    ticks = (0..100).map { |i| i * 2.0 }.each
+    Dir.mktmpdir do |dir|
+      Nabu::Ops::BuilderRefresh.run(catalog: @catalog, config: hybrid_config(dir), ledger: ledger,
+                                    clock: -> { ticks.next })
+    end
+    rows = ledger[:stage_timings].where(kind: "builders", scope: "corpus").order(:id).all
+    stages = rows.map { |row| row[:stage] }
+    assert_equal Nabu::Ops::BuilderRefresh::STAGES + ["total"], stages
+    rows.reject { |row| row[:stage] == "total" }.each { |row| assert_in_delta 2.0, row[:seconds] }
+    total = Nabu::Store::StageTimings.last(ledger, kind: "builders", scope: "corpus", stage: "total")
+    assert_in_delta 2.0 * Nabu::Ops::BuilderRefresh::STAGES.size, total[:seconds]
+    lemma = Nabu::Store::StageTimings.last(ledger, kind: "builders", scope: "corpus", stage: "lemma rollups")
+    refute_nil lemma, "the longest builder is priced on its own"
+  end
+
   # The inline-entity index re-projects over the shipped roster
   # (config/entity_index.yml lists perseus-greek).
   def test_refresh_projects_the_entity_index

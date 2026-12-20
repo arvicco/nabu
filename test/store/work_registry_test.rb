@@ -167,7 +167,52 @@ module Store
                    holdings("cts:phi0448.phi001"))
     end
 
+    # -- the pseudepigrapha ---------------------------------------------------
+
+    def test_ocp_files_a_works_versions_together_and_a_greek_version_joins_its_tlg_work
+      document("ocp", "urn:nabu:ocp:1en.ethiopic", language: "gez", title: "1 Enoch — Ethiopic",
+                                                   metadata: { "work" => "1En" })
+      document("ocp", "urn:nabu:ocp:1en.greek", language: "grc", title: "1 Enoch — Greek",
+                                                metadata: { "work" => "1En", "tlg" => "tlg1463.tlg001" })
+      document("cllg-freed", "urn:cts:greekLit:tlg1463.tlg001.cllg-grc1", language: "grc", title: "Enoch",
+                                                                          metadata: { "tlg" => "tlg1463.tlg001" })
+      document("ocp", "urn:nabu:ocp:jub.greek", language: "grc", metadata: { "work" => "Jub" })
+      document("ocp", "urn:nabu:ocp:jub.latin", language: "lat", metadata: { "work" => "Jub" })
+      document("ocp", "urn:nabu:ocp:jub.qumran-hebrew", language: "hbo", metadata: { "work" => "Jub" })
+      build
+
+      assert_equal({ "urn:nabu:ocp:1en.ethiopic" => "translation", "urn:nabu:ocp:1en.greek" => "edition",
+                     "urn:cts:greekLit:tlg1463.tlg001.cllg-grc1" => "edition" }, holdings("cts:tlg1463.tlg001"))
+      assert_equal %w[cts:tlg1463.tlg001 ocp:1En], JSON.parse(work("cts:tlg1463.tlg001").fetch(:identifiers))
+      assert_equal 3, holdings("ocp:Jub").size, "the three versions of Jubilees are one work"
+    end
+
     # -- the Kangyur and its translations ------------------------------------
+
+    # SBLGNT, Nestle 1904 (macula-greek), OpenGNT and the TAGNT mint one
+    # document per New Testament book under one shared book code
+    # (catalogue 2026-12-20); the TLG numbers the 27 books in that order
+    # (tlg0031.tlg001 Matthew … tlg027 Revelation, the CLLG titles).
+    def test_a_new_testament_book_code_joins_the_tlg_editions_of_the_book
+      document("cllg-freed", "urn:cts:greekLit:tlg0031.tlg001.cllg-grc1", language: "grc",
+                                                                          title: "Evangelium secundum Matthaeum")
+      document("sblgnt", "urn:nabu:sblgnt:matt", language: "grc", title: "ΚΑΤΑ ΜΑΘΘΑΙΟΝ")
+      document("macula-greek", "urn:nabu:macula-greek:matt", language: "grc")
+      document("opengnt", "urn:nabu:opengnt:matt", language: "grc")
+      document("stepbible-tagnt", "urn:nabu:stepbible-tagnt:matt", language: "grc")
+      document("sblgnt", "urn:nabu:sblgnt:rev", language: "grc")
+      document("cllg-freed", "urn:cts:greekLit:tlg0031.tlg027.cllg-grc1", language: "grc",
+                                                                          title: "Apocalypsis Joannis")
+      document("sblgnt", "urn:nabu:sblgnt:intro", language: "grc")
+      build
+
+      assert_equal(%w[urn:cts:greekLit:tlg0031.tlg001.cllg-grc1 urn:nabu:macula-greek:matt urn:nabu:opengnt:matt
+                      urn:nabu:sblgnt:matt urn:nabu:stepbible-tagnt:matt],
+                   holdings("cts:tlg0031.tlg001").keys.sort)
+      assert_equal(%w[urn:cts:greekLit:tlg0031.tlg027.cllg-grc1 urn:nabu:sblgnt:rev],
+                   holdings("cts:tlg0031.tlg027").keys.sort)
+      assert_equal(["edition"], holdings("cts:tlg0031.tlg001").values.uniq)
+    end
 
     def test_a_tohoku_number_joins_the_derge_text_and_its_84000_translation
       document("derge-kangyur", "urn:nabu:derge-kangyur:toh1-1", language: "xct")
@@ -179,6 +224,56 @@ module Store
       assert_equal "The Chapter on Going Forth", toh.fetch(:title)
       assert_equal({ "urn:nabu:derge-kangyur:toh1-1" => "edition", "urn:nabu:e84000:toh1-1" => "translation" },
                    holdings("toh:1-1"))
+    end
+
+    # -- the Mishnah and its witnesses -----------------------------------------
+
+    SEFARIA_BERAKHOT = "urn:nabu:sefaria:mishnah-berakhot"
+
+    def seed_mishnah_berakhot
+      %w[he:mishnah-ed-romm-vilna-1913 he:torat-emet-357].each do |version|
+        document("sefaria", "#{SEFARIA_BERAKHOT}:#{version}", language: "hbo", title: "Mishnah Berakhot")
+      end
+      %w[mishnah-yomit-by-dr-joshua-kulp open-mishnah sefaria-community-translation].each do |version|
+        document("sefaria", "#{SEFARIA_BERAKHOT}:en:#{version}", language: "eng", title: "Mishnah Berakhot")
+      end
+    end
+
+    def witness(urn, title, work)
+      document("digital-mishnah", urn, language: "hbo", title: title, metadata: { "mishnah_work" => work })
+    end
+
+    def test_the_sefaria_mishnah_versions_of_a_tractate_are_one_hebrew_work
+      seed_mishnah_berakhot
+      document("sefaria", "urn:nabu:sefaria:bartenura-on-mishnah-berakhot:he:vilna",
+               language: "hbo", title: "Bartenura on Mishnah")
+      build
+
+      berakhot = work("mishnah:mishnah-berakhot")
+      assert_equal "hbo", berakhot.fetch(:language), "three English versions never outvote the Hebrew work"
+      assert_equal "Mishnah Berakhot", berakhot.fetch(:title)
+      roles = holdings("mishnah:mishnah-berakhot")
+      assert_equal 5, roles.size, "a commentary on the tractate is not the tractate"
+      assert_equal "edition", roles.fetch("urn:nabu:sefaria:mishnah-berakhot:he:torat-emet-357")
+      assert_equal "translation", roles.fetch("urn:nabu:sefaria:mishnah-berakhot:en:open-mishnah")
+    end
+
+    def test_a_digital_mishnah_witness_joins_its_tractate_by_the_sefaria_work
+      seed_mishnah_berakhot
+      witness("urn:nabu:digital-mishnah:S07326:berakhot",
+              "Mishnah Berakhot — An electronic transcription of Kaufmann MS A50 of the Mishnah", "mishnah-berakhot")
+      witness("urn:nabu:digital-mishnah:S00483:berakhot",
+              "Mishnah Berakhot — An Electronic Edition of Mishnah MS. Biblioteca Palatina 3173", "mishnah-berakhot")
+      document("sefaria", "urn:nabu:sefaria:pirkei-avot:he:torat-emet-357", language: "hbo", title: "Pirkei Avot")
+      witness("urn:nabu:digital-mishnah:S07326:avot", "Mishnah Avot — Kaufmann", "pirkei-avot")
+      build
+
+      berakhot = holdings("mishnah:mishnah-berakhot")
+      assert_equal 7, berakhot.size
+      assert_equal "edition", berakhot.fetch("urn:nabu:digital-mishnah:S07326:berakhot")
+      assert_equal "edition", berakhot.fetch("urn:nabu:digital-mishnah:S00483:berakhot")
+      assert_equal({ "urn:nabu:sefaria:pirkei-avot:he:torat-emet-357" => "edition",
+                     "urn:nabu:digital-mishnah:S07326:avot" => "edition" }, holdings("mishnah:pirkei-avot"))
     end
 
     # -- inscriptions and papyri ---------------------------------------------
@@ -245,6 +340,55 @@ module Store
                    holdings("urn:nabu:cdli:p500443").keys.sort
     end
 
+    # -- Old English: the Cameron number -------------------------------------
+
+    def test_a_cameron_number_joins_the_doe_corpus_aspr_and_a_single_text_ycoe_file
+      document("doec", "urn:nabu:doec:A3.6", language: "ang", title: "The Wanderer",
+                                             metadata: { "cameron_number" => "A3.6" })
+      document("aspr", "urn:nabu:aspr:A3.6", language: "ang", title: "The Wanderer")
+      document("doec", "urn:nabu:doec:B14.32", language: "ang", title: "Norðhymbra preosta lagu",
+                                               metadata: { "cameron_number" => "B14.32" })
+      document("ycoe", "urn:nabu:ycoe:conorthu.o3", language: "ang", title: "Northumbra Preosta Lagu",
+                                                    metadata: { "cameron_number" => "B14.32" })
+      build
+
+      assert_equal({ "urn:nabu:aspr:A3.6" => "edition", "urn:nabu:doec:A3.6" => "edition" },
+                   holdings("cameron:A3.6"))
+      assert_equal %w[urn:nabu:doec:B14.32 urn:nabu:ycoe:conorthu.o3], holdings("cameron:B14.32").keys.sort
+    end
+
+    def test_a_ycoe_file_bundling_several_texts_joins_nothing
+      document("doec", "urn:nabu:doec:B1.1.2", language: "ang", metadata: { "cameron_number" => "B1.1.2" })
+      document("ycoe", "urn:nabu:ycoe:cocathom1.o3", language: "ang",
+                                                     metadata: { "cameron_number" => "B1.1.2 - B1.1.42" })
+      build
+
+      assert_nil work("cameron:B1.1.2")
+    end
+
+    def test_asprs_waldere_numbers_map_onto_the_doe_numbering
+      document("doec", "urn:nabu:doec:A8", language: "ang", title: "Waldere", metadata: { "cameron_number" => "A8" })
+      document("doec", "urn:nabu:doec:A8.1", language: "ang", title: "Waldere",
+                                             metadata: { "cameron_number" => "A8.1" })
+      document("aspr", "urn:nabu:aspr:A8.1", language: "ang", title: "Waldere, Fragment II")
+      document("aspr", "urn:nabu:aspr:A8.2", language: "ang", title: "Waldere B")
+      build
+
+      assert_equal %w[urn:nabu:aspr:A8.1 urn:nabu:doec:A8], holdings("cameron:A8").keys.sort
+      assert_equal %w[urn:nabu:aspr:A8.2 urn:nabu:doec:A8.1], holdings("cameron:A8.1").keys.sort
+    end
+
+    def test_an_mtaac_annotation_of_a_tablet_joins_cdlis_record_and_the_oracc_edition
+      document("cdli", "urn:nabu:cdli:p100065", language: "sux", title: "AAS 078")
+      document("oracc", "urn:nabu:oracc:epsd2-admin-ur3:P100065", language: "sux", title: "AAS 078 = CFC 008")
+      document("mtaac", "urn:nabu:mtaac:P100065", language: "sux", title: "P100065",
+                                                  metadata: { "related" => ["urn:nabu:cdli:p100065"] })
+      build
+
+      assert_equal %w[urn:nabu:cdli:p100065 urn:nabu:mtaac:P100065 urn:nabu:oracc:epsd2-admin-ur3:P100065],
+                   holdings("urn:nabu:cdli:p100065").keys.sort
+    end
+
     # -- the declared exceptions ---------------------------------------------
 
     def test_a_declared_holder_joins_the_work_with_its_declared_role
@@ -296,6 +440,55 @@ module Store
     end
 
     # -- derivation ----------------------------------------------------------
+
+    # -- Syriaca.org works (the Digital Syriac Corpus's own refs) -------------
+
+    def syriac(number, work:, parents: [], parent_titles: [], title: "Demonstration #{number}")
+      metadata = { "work" => "http://syriaca.org/work/#{work}" }
+      metadata["parent_work_refs"] = parents.map { |p| "http://syriaca.org/work/#{p}" } unless parents.empty?
+      metadata["parent_works"] = parent_titles unless parent_titles.empty?
+      document("syriac-corpus", "urn:nabu:syriac-corpus:#{number}", language: "syc", title: title,
+                                                                    metadata: metadata)
+    end
+
+    def test_syriac_corpus_parts_line_up_as_excerpts_of_their_parent_work
+      syriac(1, work: 8503, parents: %w[8501], parent_titles: ["The Demonstrations"])
+      syriac(2, work: 8504, parents: %w[8501], parent_titles: ["The Demonstrations"])
+      build
+
+      demonstrations = work("syriaca:8501")
+      assert_equal "The Demonstrations", demonstrations.fetch(:title), "the parent title the documents carry"
+      assert_equal "syc", demonstrations.fetch(:language)
+      assert_equal({ "urn:nabu:syriac-corpus:1" => "excerpt", "urn:nabu:syriac-corpus:2" => "excerpt" },
+                   holdings("syriaca:8501"))
+      assert_nil work("syriaca:8503"), "a work one document holds is not registered"
+      assert_equal ["syriaca:8501"],
+                   Nabu::Query::Works.new(catalog: @catalog).find("The Demonstrations").map(&:key)
+    end
+
+    def test_the_nearest_parent_is_the_work_never_the_whole_ladder
+      syriac(30, work: 72, parents: %w[71 70], parent_titles: ["The Four Gospels", "The Peshitta New Testament"])
+      syriac(31, work: 73, parents: %w[71 70], parent_titles: ["The Four Gospels", "The Peshitta New Testament"])
+      build
+
+      assert_equal "The Four Gospels", work("syriaca:71").fetch(:title)
+      assert_nil work("syriaca:70"), "the outer ladder rung files nothing"
+    end
+
+    def test_two_documents_of_one_syriaca_work_are_its_editions
+      syriac(40, work: 8612, title: "A")
+      syriac(41, work: 8612, title: "A")
+      # upstream's empty ref (nine held documents carry ".../work/") never keys
+      %w[42 43].each do |number|
+        empty = { "work" => "http://syriaca.org/work/" }
+        document("syriac-corpus", "urn:nabu:syriac-corpus:#{number}", language: "syc", title: "B", metadata: empty)
+      end
+      build
+
+      assert_equal({ "urn:nabu:syriac-corpus:40" => "edition", "urn:nabu:syriac-corpus:41" => "edition" },
+                   holdings("syriaca:8612"))
+      assert_equal 1, @catalog[:works].count
+    end
 
     def test_a_rebuild_is_idempotent
       seed_iliad

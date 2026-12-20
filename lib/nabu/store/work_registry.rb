@@ -25,6 +25,11 @@ module Nabu
     #   tlg_author/tlg_id, PTA in tlg (beside its own pta urn), LASLA's code
     #   maps through the same table the same-sentence identity reads
     #   (config/same_sentence.yml lasla_works).
+    # - New Testament book codes: SBLGNT, Nestle 1904 (macula-greek),
+    #   OpenGNT and the STEPBible TAGNT mint one document per book under
+    #   one shared code ("urn:nabu:sblgnt:matt"); the TLG numbers the 27
+    #   books in canonical order (tlg0031.tlg001 Matthew … tlg027
+    #   Revelation), so the code names the CTS work (NT_BOOKS).
     # - Patristic clavis numbers: PTA's cpg and Pinakes oeuvre id, the
     #   Sources Chrétiennes volumes' CPG and pinakes identifiers.
     # - Tohoku numbers: the Degé Kangyur/Tengyur text and 84000's English
@@ -35,15 +40,46 @@ module Nabu
     #   the rest.
     # - Record cross-references a source states as the SAME text in another
     #   database (RELATED_SOURCES: I.Sicily's EDCS/EDR/EDH numbers, IRT's
-    #   EDH number, eBL/Achemenet/Oracc pointing at the CDLI tablet record)
-    #   join that record. Other sources' related lists (ETCSL's
+    #   EDH number, eBL/Achemenet/Oracc/MTAAC pointing at the CDLI tablet
+    #   record) join that record. Other sources' related lists (ETCSL's
     #   cross-references to other compositions) are references, not
     #   identity, and join nothing.
+    # - Mishnah tractates: Sefaria files each tractate per version under the
+    #   work segment of its urn (urn:nabu:sefaria:mishnah-berakhot:he:…,
+    #   pirkei-avot for Avot), and every Digital Mishnah witness document
+    #   names the same segment in its "mishnah_work" — so the printed
+    #   versions, the translations and the manuscript witnesses of one
+    #   tractate are one work, "mishnah:<segment>". The work's language is
+    #   hbo by rule (three English versions of a tractate never outvote it).
     # - CDLI P-numbers: an Oracc edition of tablet P500443 and CDLI's own
     #   record are one tablet. A tablet that names a Q-number composite
     #   (CDLI "Lexical 000002, ex. 065") is that composite's WITNESS — it
     #   joins the composite's work without merging it with the other
     #   compositions the same tablet may carry.
+    # - Cameron numbers (Old English): the DOE corpus's header idno, ASPR's
+    #   poem id (its Waldere pair mapped onto the DOE numbering,
+    #   ASPR_CAMERON) and a YCOE Text Information record naming ONE number
+    #   ("cameron:A3.6"). A YCOE file bundling several texts (a list or a
+    #   range) and ASPR's per-piece Paris Psalter, Meters and psalm
+    #   fragments (A5.x, A6.x, A24.x, where DOE holds one text each) join
+    #   nothing — part and whole, declared coarse.
+    # - Syriaca.org work numbers: a Digital Syriac Corpus document names
+    #   its own work (title/@ref) and the series ladder above it
+    #   (parent_work_refs, nearest first). Its own work files under
+    #   "syriaca:<n>" like any shared identifier; its NEAREST parent makes
+    #   it an EXCERPT of that work, joined without being unioned with the
+    #   parent's other parts (the composite-witness mechanism), the work
+    #   titled by the parent title the documents carry. The outer rungs
+    #   of the ladder file nothing. Measured on the live catalogue
+    #   (read-only dry run, 2026-12-20): 27 works, 590 of the 632 held
+    #   documents filed (588 excerpts of 25 series — the Ascetic
+    #   Discourses 93, Narsai's homilies 81, the Hymns on Nisibis 73 … —
+    #   and two works held twice).
+    # - The Online Critical Pseudepigrapha files every version of a work
+    #   (1 Enoch in Ge'ez, Aramaic, Greek and Latin) under the work its own
+    #   file is ("ocp:1En"); a Greek version the TLG canon numbers carries
+    #   that number too (metadata tlg, verified against the held CLLG and
+    #   First1K editions), joining their editions.
     # Where the data cannot say it, config/works.yml declares a holder
     # under a work key with its role and the evidence (the DCLP papyri of
     # the Iliad, the Arabic and Polish Iliads).
@@ -95,7 +131,7 @@ module Nabu
 
       # Sources whose related list names the SAME text in another database.
       RELATED_SOURCES = %w[papyri-ddbdp ceipom isicily usep itant tir ashli irt ircyr
-                           coptic-scriptorium achemenet ebl oracc cdli].freeze
+                           coptic-scriptorium achemenet ebl oracc cdli mtaac].freeze
       # The related-urn targets that are a text record (CDLI seal S-numbers
       # are other objects and join nothing).
       RECORD_URN = /\Aurn:nabu:(?:edh:hd\d+|edcs:\d+|edr:edr\d+|cdli:[pq]\d+|oracc:[^:]+:[PQ]\d+)\z/
@@ -104,13 +140,42 @@ module Nabu
       # Sources read row by row in Ruby (small; their identity lives in the
       # urn or a metadata field a rule decodes).
       RUBY_SOURCES = %w[glaux diorisis lasla pta cllg-sc derge-kangyur derge-tengyur e84000
-                        coptic-scriptorium oracc].freeze
+                        coptic-scriptorium oracc doec aspr ycoe
+                        sblgnt macula-greek opengnt stepbible-tagnt ocp digital-mishnah].freeze
+      # Cameron's number for one Old English text ("A3.6", "B14.32",
+      # "B2.4.2.A"): a YCOE record naming a list or a range bundles several
+      # texts in one file and joins nothing.
+      CAMERON = /\A[A-F]\d+(?:\.\d+)*(?:\.[A-Z])?\z/
+      # ASPR numbers the two Waldere fragments A8.1 / A8.2 where the DOE
+      # corpus numbers them A8 / A8.1 (the first lines agree: "Hyrde hyne
+      # georne" is ASPR A8.1 and DOE A8) — mapped, never joined by the
+      # colliding A8.1.
+      ASPR_CAMERON = { "A8.1" => "A8", "A8.2" => "A8.1" }.freeze
+      # The per-book New Testament editions and the book codes their urns
+      # share, in the TLG's canonical order: the code at index i is
+      # tlg0031.tlg(i+1) (the CLLG editions' titles: tlg001 Evangelium
+      # secundum Matthaeum … tlg027 Apocalypsis Joannis).
+      NT_BOOK_SOURCES = %w[sblgnt macula-greek opengnt stepbible-tagnt].freeze
+      NT_BOOKS = %w[matt mark luke john acts rom 1cor 2cor gal eph phil col 1thess 2thess 1tim 2tim titus phlm
+                    heb jas 1pet 2pet 1john 2john 3john jude rev].freeze
+      # The Sefaria urns of the Mishnah's tractates (the work segment is the
+      # urn's fourth field); a commentary ("bartenura-on-mishnah-…") is not
+      # matched.
+      SEFARIA_MISHNAH_GLOBS = ["urn:nabu:sefaria:mishnah-*", "urn:nabu:sefaria:pirkei-avot:*"].freeze
+      MISHNAH_WORK = /\A(?:mishnah-[a-z-]+|pirkei-avot)\z/
+      # Work families whose language is fixed by rule, not by the tally.
+      FAMILY_LANGUAGE = { "mishnah" => "hbo" }.freeze
       CTS_URN = /\Aurn:cts:[^:]+:([^.:]+)\.([^.:]+)\./
       CANONICAL_GROUP = /\A(?:tlg|phi|stoa)\d/
       GROUP_LANGUAGE = { "tlg" => "grc", "pta" => "grc", "phi" => "lat", "stoa" => "lat" }.freeze
       # Key preference: the family a work is filed under when its holdings
       # carry several identifiers.
-      FAMILY_RANK = %w[declared cts toh cpg pinakes composite tm record phi].freeze
+      FAMILY_RANK = %w[declared cts toh cpg pinakes syriaca composite tm record phi].freeze
+
+      # The Digital Syriac Corpus's Syriaca.org work refs (an empty
+      # ".../work/" ref, on nine held documents, names nothing).
+      SYRIACA_SOURCE = "syriac-corpus"
+      SYRIACA_WORK = %r{\Ahttps?://syriaca\.org/work/(\d+)\z}
 
       Holder = Data.define(:key, :urn, :role, :evidence)
       Declared = Data.define(:holders)
@@ -196,10 +261,16 @@ module Nabu
         # the witness tokens it answers to.
         Component = Struct.new(:documents, :witnesses, :tokens)
 
+        # Token kinds that join a work without unioning it: a composite's
+        # witness and a Syriaca parent work's part.
+        JOINING_KINDS = %w[witness part].freeze
+
         def initialize(catalog, declared)
           @catalog = catalog
           @declared = declared
           @excerpts = Set.new
+          @parts = Set.new
+          @part_titles = {}
           @declared_roles = {}
           @declared_missing = []
           @source_ids = catalog[:sources].select_hash(:slug, :id)
@@ -232,9 +303,11 @@ module Nabu
             [id, "cts:#{group}.#{work}", "same"] if group
           end)
           ruby_rules
+          sefaria_mishnah
           tm_fields
           pointer_fields
           related_lists
+          syriaca_works
           declared_holders
           self_urns
         end
@@ -258,8 +331,23 @@ module Nabu
           when "derge-kangyur", "derge-tengyur", "e84000" then [urn[/:toh([\w-]+)\z/, 1]&.then { "toh:#{_1}" }]
           when "coptic-scriptorium" then [trismegistos(parse(json)["Trismegistos"])]
           when "oracc" then [urn[/:([PQ]\d{6})\z/, 1]&.then { "urn:nabu:cdli:#{_1.downcase}" }]
+          when "doec", "ycoe" then [cameron(parse(json)["cameron_number"])]
+          when "aspr" then [cameron(urn.delete_prefix("urn:nabu:aspr:"))&.then { aspr_cameron(_1) }]
+          when *NT_BOOK_SOURCES then [nt_book(urn)]
+          when "ocp" then ocp(parse(json))
+          when "digital-mishnah" then [mishnah(parse(json)["mishnah_work"])]
           else []
           end
+        end
+
+        def mishnah(work)
+          work.to_s.match?(MISHNAH_WORK) ? "mishnah:#{work}" : nil
+        end
+
+        def sefaria_mishnah
+          globs = SEFARIA_MISHNAH_GLOBS.map { |glob| Sequel.lit("documents.urn GLOB ?", glob) }
+          rows = live(%w[sefaria]).where(Sequel.|(*globs)).select_map(%i[id urn])
+          insert(rows.filter_map { |id, urn| mishnah(urn.split(":")[3])&.then { [id, _1, "same"] } })
         end
 
         def parse(json)
@@ -274,6 +362,19 @@ module Nabu
 
           @excerpts << id unless part.empty?
           ["cts:tlg#{author}.tlg#{work}"]
+        end
+
+        def nt_book(urn)
+          index = NT_BOOKS.index(urn[/:([^:]+)\z/, 1])
+          index && format("cts:tlg0031.tlg%03d", index + 1)
+        end
+
+        # The work the version's own file is, and the TLG work a Greek
+        # version carries (class note).
+        def ocp(meta)
+          work = meta["work"].to_s
+          tlg = meta["tlg"].to_s
+          [work.empty? ? nil : "ocp:#{work}", tlg.match?(/\Atlg\d{4}\.tlg\d{3}\z/) ? "cts:#{tlg}" : nil]
         end
 
         def diorisis(meta)
@@ -304,6 +405,16 @@ module Nabu
           [meta["identifiers"], *editions].grep(Hash).flat_map do |set|
             [clavis("cpg", set["CPG"]), clavis("pinakes", set["pinakes"])]
           end + [clavis("pinakes", urn[/\Apinakes:(\d+):/, 1])]
+        end
+
+        def cameron(value)
+          number = value.to_s.strip
+          number.match?(CAMERON) ? "cameron:#{number}" : nil
+        end
+
+        def aspr_cameron(token)
+          number = token.delete_prefix("cameron:")
+          "cameron:#{ASPR_CAMERON.fetch(number, number)}"
         end
 
         def clavis(family, value)
@@ -361,6 +472,26 @@ module Nabu
           end
         end
 
+        # Own work → "same"; nearest parent → "part" (an excerpt joining
+        # the parent's work, the witness mechanism), with the parent title
+        # the document carries when its titles and refs line up.
+        def syriaca_works
+          rows = live([SYRIACA_SOURCE]).select_map(%i[id metadata_json]).flat_map do |id, json|
+            syriaca_tokens(id, parse(json))
+          end
+          rows.each { |id, token, kind| @parts << [id, token] if kind == "part" }
+          insert(rows)
+        end
+
+        def syriaca_tokens(id, meta)
+          own = meta["work"].to_s[SYRIACA_WORK, 1]
+          refs = Array(meta["parent_work_refs"])
+          parent = refs.first.to_s[SYRIACA_WORK, 1]
+          titles = Array(meta["parent_works"])
+          @part_titles["syriaca:#{parent}"] ||= titles.first.to_s.strip if parent && titles.size == refs.size
+          [own && [id, "syriaca:#{own}", "same"], parent && [id, "syriaca:#{parent}", "part"]].compact
+        end
+
         def declared_holders
           ids = live.where(Sequel[:documents][:urn] => @declared.holders.map(&:urn)).select_hash(:urn, :id)
           rows = []
@@ -387,7 +518,7 @@ module Nabu
         def union
           shared = tokens.where(kind: "same").select(:token).group(:token)
                          .having(Sequel.function(:count, :document_id).distinct > 1)
-          witnessed = tokens.where(kind: "witness").select(:token)
+          witnessed = tokens.where(kind: JOINING_KINDS).select(:token)
           pairs = tokens.where(kind: "same").where(Sequel.|({ token: shared }, { token: witnessed }))
                         .distinct.select_map(%i[document_id token])
           parent = {}
@@ -404,7 +535,7 @@ module Nabu
           end
           components = Hash.new { |hash, key| hash[key] = Component.new(Set.new, {}, Set.new) }
           pairs.map(&:first).each { |doc| components[root.call(doc)].documents << doc }
-          tokens.where(kind: "witness").distinct.select_map(%i[document_id token]).each do |doc, token|
+          tokens.where(kind: JOINING_KINDS).distinct.select_map(%i[document_id token]).each do |doc, token|
             holder = first[token]
             component = components[holder ? root.call(holder) : "witness:#{token}"]
             component.tokens << token
@@ -472,7 +603,7 @@ module Nabu
           roles = holdings.to_h { |id, role, _basis| [id, role] }
           { key: key, holdings: holdings.sort,
             canonical: identifiers.count { |token| token.match?(/\Acts:(?:tlg|phi|stoa)\d/) },
-            row: { key: key, title: title(docs, roles, language), language: language,
+            row: { key: key, title: work_title(key, docs, roles, language), language: language,
                    identifiers: JSON.generate(identifiers), names: names(docs, identifiers),
                    documents: holdings.size } }
         end
@@ -493,7 +624,9 @@ module Nabu
 
         def role(id, doc, component, language)
           return @declared_roles[id] if @declared_roles.key?(id)
-          return "witness" if component.witnesses.key?(id)
+          if component.witnesses.key?(id)
+            return @parts.include?([id, component.witnesses[id]]) ? "excerpt" : "witness"
+          end
           return "excerpt" if @excerpts.include?(id)
           return "translation" if language && doc.fetch(:language) != language
 
@@ -503,6 +636,7 @@ module Nabu
         def work_language(key, docs)
           group = key.to_s[/\Acts:([a-z]+)\d/, 1]
           return GROUP_LANGUAGE[group] if GROUP_LANGUAGE.key?(group)
+          return FAMILY_LANGUAGE[token_family(key)] if FAMILY_LANGUAGE.key?(token_family(key))
 
           originals = docs.reject do |doc|
             TRANSLATION_SOURCES.include?(doc.fetch(:slug)) || @declared_roles.key?(doc.fetch(:id))
@@ -521,6 +655,15 @@ module Nabu
           titles.tally.min_by { |text, count| [-count, text.length, text] }&.first
         end
 
+        # A Syriaca parent work none of whose holdings is an edition takes
+        # the parent title its parts carry.
+        def work_title(key, docs, roles, language)
+          part_title = @part_titles[key]
+          return part_title if part_title && !part_title.empty? && !roles.value?("edition")
+
+          title(docs, roles, language)
+        end
+
         def short_title(title)
           text = title.to_s.split(" — ").last.to_s.sub(/, ex\. \d+\z/, "").strip
           text.empty? ? nil : text
@@ -530,6 +673,7 @@ module Nabu
           forms = docs.flat_map { |doc| [doc.fetch(:title), short_title(doc.fetch(:title))] }
           forms += identifiers.flat_map { |token| [token, token.sub(/\A(?:cts|tm|cpg|pinakes|phi):/, "")] }
           forms += identifiers.grep(/\Atoh:/).map { |token| token.delete(":") }
+          forms += identifiers.filter_map { |token| @part_titles[token] }
           folded = forms.compact.map { |form| WorkRegistry.fold(form) }.reject(&:empty?).uniq.sort
           "\n#{folded.join("\n")}\n"
         end

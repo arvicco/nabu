@@ -264,7 +264,12 @@ flagships; a full example opens the [Home]({{ '/' | relative_url }}) page.
 
 **Collation** (`align REF --collate`) turns the aligned witnesses into a
 compact apparatus: a base reading with per-witness divergences, computed
-per language-and-script group. Witnesses in a different script family are
+per language-and-script group. Words are compared the way the search
+matches them — case, accents, breathings and final sigma folded — so an
+unaccented majuscule transcription shows only its real variants (a
+transposed word, a numeral for a number word, a rewritten clause), each
+quoted as the witness writes it; `--orthography` adds the spelling-only
+differences. Witnesses in a different script family are
 rendered undiffed and labelled as such — the tool does not pretend that a
 Cyrillic and a Latin-transliteration witness can be mechanically collated.
 
@@ -387,7 +392,7 @@ Wiktionary's sense glosses (𒊬: "orchard", "to write (on), inscribe" —
 the kaikki Sumerian shelf), variant forms, and how often each spelled
 value actually occurs across the held tablet corpora. An **Egyptian
 hieroglyph** (`nabu char 𓅃`, or
-by Gardiner-style code `nabu char G5`) gets the Unicode 17 Unikemet
+by Gardiner-style code `nabu char G5`) gets the Unicode 18 Unikemet
 card: catalog code, description, function, phonetic value, the
 JSesh/Hieroglyphica/IFAO concordances, and the sign's attestation across
 the held AES corpus's sign annotations. An ambiguous value lists every

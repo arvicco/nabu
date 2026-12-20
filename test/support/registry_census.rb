@@ -33,12 +33,16 @@ module Nabu
     # 48 → 49 varieties, 271 → 276 codemap; the same day's seventeenth cut
     # carried the Wiktionary-dictionary wave — azc, azc-nah, nci, cel-bry,
     # sk, their pro/old stages and the san/bhs register: 365 → 370 anchors,
-    # 196 → 200 stages, 49 → 50 varieties, 276 → 296 codemap).
+    # 196 → 200 stages, 49 → 50 varieties, 276 → 296 codemap; the
+    # 2026-12-20 eighteenth cut carried the Palaeohispanic, Vasconic and
+    # Burmese nodes and the alias wave — xib, txr, xce, xls, euq, xaq,
+    # tbq-lob, tbq-brm, my, the euq:pro and tbq-lob:pro stages: 370 → 379
+    # anchors, 200 → 202 stages, 296 → 312 codemap).
     module RegistryCensus
-      ANCHORS = 370
-      STAGES = 200
+      ANCHORS = 379
+      STAGES = 202
       VARIETIES = 50
-      CODEMAP_ROWS = 296
+      CODEMAP_ROWS = 312
 
       # The one-line census rendering shared by status/list surfaces.
       LINE = [

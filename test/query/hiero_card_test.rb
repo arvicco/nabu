@@ -238,6 +238,72 @@ module Query
       db&.disconnect
     end
 
+    # A multi-coded sign (U+130C8 "D66 D245", space-delimited per UAX #57):
+    # either code reaches the one sign, and the corpus panel counts every
+    # code the sign carries — each is a spelling of this sign, never a
+    # second sign, so no annotation is counted twice.
+    def test_a_multi_coded_sign_answers_either_code_and_counts_them_all
+      assert_equal "U+130C8", card_for("D66").card.codepoint
+      assert_equal "U+130C8", card_for("D245").card.codepoint
+      assert_equal "U+130C8", card_for("𓃈").card.codepoint
+
+      db = store_test_db
+      insert_aes_passage(db, "D66;N35;D245;D66")
+      assert_equal({ "passages" => 1, "signs" => 3 }, card_for("D245", catalog: db).card.corpus)
+      db[:hiero_postings].insert(code: "D245", texts: 2, signs: 5, words: 4, unclear: 0)
+      assert_equal 2, card_for("D66", catalog: db).card.corpus["aed_texts"],
+                   "the code-keyed AED row is found under any of the sign's codes"
+    ensure
+      db&.disconnect
+    end
+
+    # Unicode 18 moved nine JSesh codes to another codepoint and dropped
+    # seven: corpora annotated under the 17.0 pairing still count F10 as
+    # U+13108's code while the glyph-keyed AED row counts the glyph. The
+    # card of every sign concerned says so in one line, from a declared
+    # table — the old holder, the new holder, and a dropped code's card.
+    def test_a_moved_or_dropped_code_is_noted_on_the_card
+      moved = "code F10 pointed at U+13108 before Unicode 18 (now U+13B83)"
+      assert_equal [moved], card_for("F10").card.code_history
+      assert_equal "U+13B83", card_for("F10").card.codepoint
+      assert_equal [moved], card_for("𓄈").card.code_history, "U+13108, the 17.0 holder of F10"
+      assert_nil card_for("𓄈").card.jsesh, "U+13108 carries no JSesh code at 18.0"
+      assert_equal ["code B7 pointed at U+13057 before Unicode 18 (no codepoint carries it now)"],
+                   card_for("𓁗").card.code_history
+      assert_nil card_for("G5").card.code_history, "an unchanged sign carries no note"
+
+      payload = Nabu::Query::HieroCard.json_payload(card_for("F10"))
+      assert_equal [moved], payload.dig("card", "code_history"), "an additive key on the JSON contract"
+      out, = capture_io { Nabu::CLI.new.send(:print_hiero_card, card_for("F10")) }
+      assert_includes out, "note: #{moved}"
+    end
+
+    # A dropped code JSesh still describes answers a code-only card; the
+    # note rides it too (a JSesh stand-in holding just the code).
+    def test_a_dropped_code_on_the_code_lane_carries_the_note
+      b7 = Nabu::JseshSigns::Sign.new(code: "B7", always_display: false, variant_of: [], variants: [],
+                                      contains: [], part_of: [], values: [], tags: [], descriptions: {})
+      jsesh = Struct.new(:sign) do
+        def sign_for_code(code) = code == sign.code ? sign : nil
+        def code?(code) = code == sign.code
+      end.new(b7)
+      card = Nabu::Query::HieroCard.new(hieroglyphs: SIGNS, jsesh: jsesh).run("B7").card
+      assert_nil card.codepoint
+      assert_equal ["code B7 pointed at U+13057 before Unicode 18 (no codepoint carries it now)"],
+                   card.code_history
+    end
+
+    # The table is the diff of the two releases' kEH_JSesh tokens: every
+    # 18.0 target it names carries the code in the held fixture.
+    def test_the_code_history_table_agrees_with_the_held_file
+      table = Nabu::Query::HieroCard::CODE_HISTORY
+      assert_equal 16, table.size, "9 moved + 7 dropped"
+      assert_equal 9, table.count(&:now)
+      %w[F10 B7].each { |code| assert(table.any? { |row| row.code == code }, code) }
+      assert_nil SIGNS.sign_for_code("B7"), "B7 names no codepoint at 18.0"
+      assert_equal "U+13B83", SIGNS.sign_for_code("F10").codepoint
+    end
+
     def test_the_json_payload_carries_the_card_and_absent_fields_as_null
       payload = Nabu::Query::HieroCard.json_payload(card_for("𓅃"))
       card = payload["card"]
@@ -252,6 +318,18 @@ module Query
     end
 
     private
+
+    # One aes-shaped passage whose hiero_inventar carries +inventar+ (the
+    # semicolon-joined code string the aes adapter writes).
+    def insert_aes_passage(catalog, inventar)
+      source = catalog[:sources].insert(slug: "aes", name: "AES", adapter_class: "Nabu::Adapters::Aes",
+                                        license_class: "attribution")
+      doc = catalog[:documents].insert(source_id: source, urn: "urn:nabu:aes:t", title: "t", language: "egy",
+                                       content_sha256: "0", revision: 1, withdrawn: false)
+      catalog[:passages].insert(document_id: doc, urn: "urn:nabu:aes:t:1", sequence: 0, language: "egy",
+                                text: "x", text_normalized: "x", content_sha_raw: "0", revision: 1,
+                                withdrawn: false, annotations_json: JSON.generate("hiero_inventar" => inventar))
+    end
 
     def load_tla_hf_fixture(catalog)
       source = Nabu::Store::Source.create(

@@ -9,11 +9,14 @@ unikemet:
                    # (owner semantics ruling 2026-08-18, reaffirming 2026-07-24:
                    # wired = the sync link is tested and declared working).
   # P65-2: Unikemet — Unicode's normative Egyptian Hieroglyph data file
-  # (UCD; 5,067 signs at 17.0: kEH_Cat Gardiner-plus catalog codes,
-  # kEH_Desc descriptions 4,380, kEH_Func functions 4,378, kEH_FVal
-  # phonetic values 4,212, kEH_JSesh/kEH_HG/kEH_IFAO concordances,
-  # kEH_Core core-vs-legacy). Fetch = ONE flat file on the VERSIONED
-  # release URL (unicode.org/Public/17.0.0/ucd/Unikemet.txt — immutable,
+  # (UCD; 5,067 signs at 18.0: kEH_Cat Gardiner-plus catalog codes,
+  # kEH_Desc descriptions 4,395, kEH_Func functions 4,384, kEH_FVal
+  # phonetic values 4,218, kEH_JSesh/kEH_HG/kEH_IFAO concordances,
+  # kEH_Core core-vs-legacy). 17.0 → 18.0: no codepoint added or removed;
+  # kEH_UniK dropped its "HJ " prefix (2,785 signs); kEH_JSesh gained 28,
+  # lost 11, changed 7, and 9 codes moved to another codepoint (the
+  # adapter's class comment lists them). Fetch = ONE flat file on the VERSIONED
+  # release URL (unicode.org/Public/18.0.0/ucd/Unikemet.txt — immutable,
   # the cigs pin posture, deliberately NOT /latest/); a new Unicode release
   # is a new pin, owner call. LICENSE: UNICODE LICENSE V3
   # (unicode.org/license.txt, MIT-style, quoted in the adapter manifest)

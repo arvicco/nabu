@@ -100,6 +100,50 @@ module Query
       assert_equal %w[urn:d:pap:1], fuzzy_run("γός").map(&:urn), "ς folds to σ on the query side too"
     end
 
+    # -- suffix / prefix anchors (Query::Pattern) --------------------------------
+
+    # `*λογια` used to search the literal trigrams "*λο…" and answer "No
+    # matches" without a word; it now means the fragment at a word END.
+    def test_leading_star_anchors_the_fragment_at_a_word_end
+      doc = make_document
+      make_passage(doc, urn: "urn:d:pap:1", text: "περὶ θεολογία", sequence: 0)
+      make_passage(doc, urn: "urn:d:pap:2", text: "θεολογίας ἕνεκα", sequence: 1)
+      make_passage(doc, urn: "urn:d:pap:3", text: "τὰ λόγια", sequence: 2)
+      rebuild!
+
+      searcher = fuzzy
+      assert_equal %w[urn:d:pap:1 urn:d:pap:3], searcher.run("*λογία").map(&:urn).sort,
+                   "words ENDING in λογια only — θεολογιας continues past the fragment"
+      assert_equal %(pattern "*λογία": the fragment "λογία" at the end of a word), searcher.pattern_note
+    end
+
+    def test_trailing_star_anchors_the_fragment_at_a_word_start
+      doc = make_document
+      make_passage(doc, urn: "urn:d:pap:1", text: "περὶ θεολογίας", sequence: 0)
+      make_passage(doc, urn: "urn:d:pap:2", text: "τὰ λόγια", sequence: 1)
+      rebuild!
+
+      assert_equal %w[urn:d:pap:2], fuzzy_run("λογ*").map(&:urn), "word-initial λογ only"
+    end
+
+    def test_both_stars_and_no_star_match_anywhere
+      doc = make_document
+      make_passage(doc, urn: "urn:d:pap:1", text: "περὶ θεολογίας", sequence: 0)
+      rebuild!
+
+      searcher = fuzzy
+      assert_equal %w[urn:d:pap:1], searcher.run("*ολογ*").map(&:urn)
+      assert_match(/anywhere in a word/, searcher.pattern_note)
+      assert_equal %w[urn:d:pap:1], searcher.run("ολογ").map(&:urn)
+      assert_nil searcher.pattern_note, "a plain fragment carries no pattern line"
+    end
+
+    def test_unanswerable_fragment_pattern_is_refused
+      rebuild!
+      error = assert_raises(Nabu::Query::Pattern::Unsupported) { fuzzy_run("λ?γος") }
+      assert_includes error.message, "single-character wildcard"
+    end
+
     # -- candidate-then-verify -----------------------------------------------
 
     # Trigram co-occurrence is not contiguity: this passage carries every

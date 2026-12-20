@@ -7,7 +7,8 @@ module Nabu
     # The read side of the work registry (Store::WorkRegistry): which work a
     # document holds and what else holds it, a work found by any title or
     # identifier its holdings carry, and the citation a passage sits at —
-    # shared by `nabu align` (Query::WorkAlign), `search --by-work` and the
+    # shared by `nabu align` (Query::WorkAlign), the passage copies
+    # (Query::PassageCopies — `search --by-work`, `parallels`) and the
     # `nabu show` work line.
     #
     # == The citation of a passage
@@ -27,8 +28,10 @@ module Nabu
       # A document's place in a work: the work, this document's role and
       # the work's other holdings.
       Membership = Data.define(:key, :title, :role, :others)
-      # One search hit standing for its work and citation, with the hits it
-      # stands for (+others+); title/citation nil for a hit in no work.
+      # One hit standing for its passage, with the copies it stands for
+      # (+others+, Query::PassageCopies#group); key/title/citation name the
+      # work and citation (or the aligned work and verse, title nil), all
+      # nil for a passage nothing places.
       Group = Data.define(:hit, :key, :title, :citation, :others)
       # A registered work.
       Work = Data.define(:id, :key, :title, :language)
@@ -65,6 +68,19 @@ module Nabu
                                                      .where(document_id: document_id).exclude(role: "witness")
                                                      .order(Sequel[:works][:key]).first
         row && work(row)
+      end
+
+      # #work_of for many documents at once: document id => Work (absent
+      # for a document in no work).
+      def works_of(document_ids)
+        return {} if document_ids.empty? || !available?
+
+        @catalog[Store::WorkRegistry::HOLDINGS].join(Store::WorkRegistry::WORKS, id: :work_id)
+                                               .where(document_id: document_ids.uniq).exclude(role: "witness")
+                                               .order(Sequel[:works][:key]).all
+                                               .each_with_object({}) do |row, out|
+          out[row.fetch(:document_id)] ||= work(row)
+        end
       end
 
       # Every live holding of +work_id+, in role order.
@@ -112,29 +128,6 @@ module Nabu
         rows.to_h do |row|
           [row.fetch(:urn), [row.fetch(:document_id), citation(row)]]
         end
-      end
-
-      # Hits grouped one per (work, citation), in hit order: the first hit
-      # of a group stands for it; a hit in no work stands alone.
-      def group(hits)
-        cited = available? ? citations(hits.map(&:urn)) : {}
-        works = {}
-        groups = {}
-        hits.each do |hit|
-          document_id, cite = cited[hit.urn]
-          held = document_id && (if works.key?(document_id)
-                                   works[document_id]
-                                 else
-                                   works[document_id] =
-                                     work_of(document_id)
-                                 end)
-          key = held && cite ? [held.id, cite] : [:hit, hit.urn]
-          if (group = groups[key]) then group.others << hit
-          else groups[key] = Group.new(hit: hit, key: held&.key, title: held&.title,
-                                       citation: held && cite, others: [])
-          end
-        end
-        groups.values
       end
 
       private

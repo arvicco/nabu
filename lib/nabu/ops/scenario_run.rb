@@ -1,0 +1,382 @@
+# frozen_string_literal: true
+
+require "date"
+require "fileutils"
+require "rbconfig"
+require "shellwords"
+require "yaml"
+require_relative "../errors"
+require_relative "../shell"
+
+module Nabu
+  module Ops
+    # The task-scenario set as a gate instrument (`rake scenarios:run`).
+    # A scenario file holds the tasks a reader brings to the library, each
+    # with the command(s) that should answer it, the verdict last recorded
+    # (`result:`) and — optionally — a machine-checkable `expect:` list
+    # written from OUTSIDE the tool (an edition, a standard dictionary, a
+    # known citation). This class runs every scenario's commands one at a
+    # time through an injected runner, holds the output against the
+    # expectations, applies the latency budgets and tallies the verdicts.
+    # It never writes the scenario file: an expectation changes only by a
+    # person citing an outside source.
+    #
+    # The `expect:` list — each entry checks one command's output:
+    #
+    #   command:            1-based index into `commands` (default 1)
+    #   must_include:       a string or list; each must appear in the scope
+    #   must_not_include:   a string or list; none may appear anywhere
+    #   matches:            a regex or list; each must match in the scope
+    #   first_line_matches: a regex the first non-blank line must match
+    #   first_hits: N       scope = the first N hits (an address line —
+    #                       one starting "urn:" — with the lines under it)
+    #   first_lines: N      scope = the first N non-blank lines
+    #   exit: N             the exit status the command must end with
+    #   max_seconds: S      this command's own time budget (over = slow)
+    #   fails_as:           wrong (default) | missing — what a failure of
+    #                       this check means (a capability absent, not a
+    #                       wrong answer)
+    #
+    # Texts compare in NFC. The verdicts follow the scenario file's own
+    # legend: pass | wrong | missing | slow | unverified.
+    #
+    #   * no command at all                       → missing
+    #   * no `expect:`, an unknown expect key, or a
+    #     check on a command that was not run      → unverified (never pass)
+    #   * a command killed at the timeout          → slow
+    #   * a failed check                           → wrong (or missing, by
+    #                                                 its fails_as)
+    #   * right, but a command over the ceiling or
+    #     its max_seconds                          → slow
+    #   * otherwise                                → pass
+    #
+    # Only read commands run (READ_VERBS; `index doctor`, `runs list`,
+    # `runs roster`); a command with another verb or a writing flag
+    # (WRITING_FLAG) is never run. The budgets (every reader command under
+    # READER_BUDGET_S, cards under CARD_BUDGET_S, nothing over CEILING_S)
+    # list each breach by name; only the ceiling decides a verdict.
+    class ScenarioRun
+      DEFAULT_FILE = File.join(".docs", "surveys", "tooling-scenarios-2026-12.yml")
+      VERDICTS = %w[pass wrong missing slow unverified].freeze
+      CARD_BUDGET_S = 2.0
+      READER_BUDGET_S = 3.0
+      CEILING_S = 10.0
+      # The per-command kill (the review's own ceiling was two minutes).
+      TIMEOUT_S = 120
+      CARD_VERBS = %w[show cite signs lemma char place entity etym define sense].freeze
+      READER_VERBS = %w[search concord parallels align formulas vocab cognates].freeze
+      OPERATOR_READS = { "status" => nil, "list" => nil, "index" => %w[doctor], "runs" => %w[list roster] }.freeze
+      READ_VERBS = (CARD_VERBS + READER_VERBS).to_h { |verb| [verb, nil] }.merge(OPERATOR_READS).freeze
+      WRITING_FLAG = /\A--(?:export|save|out|write)/
+      EXPECT_KEYS = %w[command must_include must_not_include matches first_line_matches first_hits first_lines
+                       exit max_seconds fails_as].freeze
+      HIT_LINE = /\Aurn:/
+
+      # What one command did: the runner's answer.
+      Outcome = Data.define(:output, :status, :seconds, :timed_out)
+      # One command of a scenario as run (or not: ran false, with a note).
+      Command = Data.define(:index, :text, :ran, :seconds, :chars, :timed_out, :note)
+      # One scenario's verdict. +checked+ is false when the verdict is
+      # unverified for want of an expectation — such a verdict is never
+      # compared with the recorded one.
+      Verdict = Data.define(:id, :persona, :task, :recorded, :verdict, :reasons, :commands, :checked)
+
+      Report = Data.define(:skipped, :path, :date, :verdicts, :breaches) do
+        def tally = VERDICTS.to_h { |name| [name, verdicts.count { |each| each.verdict == name }] }
+        def failing = verdicts.reject { |each| each.verdict == "pass" }
+        def unexpected = verdicts.reject(&:checked)
+
+        def changed
+          verdicts.select { |each| each.checked && each.recorded && each.recorded != each.verdict }
+        end
+
+        def regressed = changed.select { |each| each.recorded == "pass" }
+      end
+
+      # The live runner: bin/nabu under the current Ruby, from +root+, with
+      # the ceiling enforced by Shell.capture_within; seconds are wall-clock.
+      def self.cli_runner(root:)
+        bin = File.join(root, "bin", "nabu")
+        lambda do |argv, timeout:|
+          started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+          result = Nabu::Shell.capture_within(RbConfig.ruby, bin, *argv, seconds: timeout, chdir: root)
+          Outcome.new(output: result.output, status: result.status, timed_out: result.timed_out,
+                      seconds: (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(2))
+        end
+      end
+
+      # +runner+: (argv, timeout:) → Outcome. +ids+: the scenario ids to
+      # run (strings; nil = all). +progress+: called with one line per
+      # scenario as it finishes (a gate run takes minutes).
+      def initialize(path:, runner:, ids: nil, today: Date.today, timeout: TIMEOUT_S, progress: nil)
+        @path = path
+        @runner = runner
+        @ids = ids&.map(&:to_s)
+        @today = today
+        @timeout = timeout
+        @progress = progress
+      end
+
+      def run
+        return Report.new(skipped: true, path: @path, date: @today, verdicts: [], breaches: []) unless File.file?(@path)
+
+        breaches = []
+        verdicts = scenarios.map do |scenario|
+          verdict = judge(scenario, breaches)
+          @progress&.call(progress_line(verdict))
+          verdict
+        end
+        Report.new(skipped: false, path: @path, date: @today, verdicts: verdicts, breaches: breaches)
+      end
+
+      # The printed tally: counts, then every non-passing scenario named,
+      # the budget breaches, and the verdicts that moved from the recorded.
+      def self.render(report)
+        return ["scenarios:run — no scenario file at #{report.path}; skipped"] if report.skipped
+
+        counts = report.tally.map { |name, count| "#{name} #{count}" }.join(" · ")
+        lines = ["scenarios:run — #{report.verdicts.size} scenario(s) from #{report.path} on #{report.date.iso8601}",
+                 "  #{counts}"]
+        report.failing.each do |each|
+          lines << format("%<verdict>-11s %<id>-4s %<persona>s — %<task>s", verdict: each.verdict.upcase, id: each.id,
+                                                                            persona: each.persona || "-",
+                                                                            task: each.task || "-")
+          each.reasons.each { |reason| lines << "              #{reason}" }
+        end
+        report.breaches.each { |breach| lines << "BUDGET      #{breach}" }
+        report.changed.each do |each|
+          lines << format("CHANGED     %<id>-4s %<from>s → %<to>s", id: each.id, from: each.recorded, to: each.verdict)
+        end
+        unless report.unexpected.empty?
+          lines << "  #{report.unexpected.size} scenario(s) carry no machine expectation " \
+                   "(unverified, not compared): #{report.unexpected.map(&:id).join(', ')}"
+        end
+        lines
+      end
+
+      # The dated result: +out+ a directory → scenario-tally-<date>.yml in
+      # it; otherwise the exact path. Returns the path written.
+      def self.write_tally(report, out:, gate: nil)
+        path = File.directory?(out) ? File.join(out, "scenario-tally-#{report.date.iso8601}.yml") : out
+        FileUtils.mkdir_p(File.dirname(path))
+        File.write(path, tally_document(report, gate: gate).to_yaml)
+        path
+      end
+
+      def self.tally_document(report, gate: nil)
+        {
+          "date" => report.date.iso8601, "gate" => gate, "file" => report.path, "tally" => report.tally,
+          "board_row" => board_row(report, gate: gate), "breaches" => report.breaches,
+          "changed" => report.changed.map { |each| { "id" => each.id, "from" => each.recorded, "to" => each.verdict } },
+          "scenarios" => report.verdicts.map do |each|
+            { "id" => each.id, "verdict" => each.verdict, "recorded" => each.recorded, "reasons" => each.reasons,
+              "commands" => each.commands.map do |command|
+                { "command" => command.text, "ran" => command.ran, "seconds" => command.seconds,
+                  "chars" => command.chars, "timed_out" => command.timed_out, "note" => command.note }
+              end }
+          end
+        }
+      end
+
+      # One row for the tooling board's tally table (Date | Gate | Pass |
+      # Wrong | Cannot be asked | Slow | Unverified | Named failures).
+      def self.board_row(report, gate: nil)
+        counts = report.tally
+        named = %w[wrong missing slow].filter_map do |name|
+          ids = report.verdicts.select { |each| each.verdict == name }.map(&:id)
+          "#{name}: #{ids.join(', ')}" unless ids.empty?
+        end
+        cells = [report.date.iso8601, gate || "-", counts["pass"], counts["wrong"], counts["missing"], counts["slow"],
+                 counts["unverified"], named.empty? ? "-" : named.join("; ")]
+        "| #{cells.join(' | ')} |"
+      end
+
+      private
+
+      def scenarios
+        data = YAML.safe_load_file(@path) || {}
+        list = data.is_a?(Hash) ? Array(data["scenarios"]) : []
+        list = list.select { |scenario| @ids.include?(scenario["id"].to_s) } if @ids
+        list
+      end
+
+      def judge(scenario, breaches)
+        id = scenario["id"].to_s
+        texts = Array(scenario["commands"])
+        base = { id: id, persona: scenario["persona"], task: scenario["task"], recorded: scenario["result"] }
+        if texts.empty?
+          return Verdict.new(**base, verdict: "missing", reasons: ["no command can ask this"], commands: [],
+                                     checked: true)
+        end
+
+        commands, outcomes = run_commands(texts)
+        commands.each { |command| breach(id, command)&.then { |line| breaches << line } }
+        verdict, reasons, checked = decide(Array(scenario["expect"]), commands, outcomes)
+        Verdict.new(**base, verdict: verdict, reasons: reasons, commands: commands, checked: checked)
+      end
+
+      def run_commands(texts)
+        outcomes = {}
+        commands = texts.each_with_index.map do |text, index|
+          argv = Shellwords.split(text.to_s)
+          refusal = refusal(argv)
+          if refusal
+            Command.new(index: index + 1, text: text, ran: false, seconds: nil, chars: nil, timed_out: false,
+                        note: refusal)
+          else
+            outcome = @runner.call(argv, timeout: @timeout)
+            outcomes[index + 1] = outcome
+            Command.new(index: index + 1, text: text, ran: true, seconds: outcome.seconds,
+                        chars: outcome.output.to_s.size, timed_out: outcome.timed_out, note: nil)
+          end
+        end
+        [commands, outcomes]
+      end
+
+      def refusal(argv)
+        verb, sub = argv
+        return "not run: no command" unless verb
+        return "not run: #{verb} is not a read command" unless READ_VERBS.key?(verb)
+
+        allowed = READ_VERBS[verb]
+        return "not run: #{verb} #{sub} is not a read command" if allowed && !allowed.include?(sub)
+        return "not run: #{argv.grep(WRITING_FLAG).first} writes" if argv.any? { |arg| arg.match?(WRITING_FLAG) }
+
+        nil
+      end
+
+      def decide(checks, commands, outcomes)
+        return ["unverified", ["no machine-checkable expectation"], false] if checks.empty?
+
+        unknown = checks.flat_map { |check| check.is_a?(Hash) ? check.keys - EXPECT_KEYS : ["(not a mapping)"] }
+        return ["unverified", ["unknown expect key #{unknown.uniq.join(', ')}"], true] unless unknown.empty?
+
+        unrun = checks.map { |check| Integer(check.fetch("command", 1)) }.uniq.reject { |n| outcomes.key?(n) }
+        unless unrun.empty?
+          notes = unrun.map { |n| "command #{n}: #{commands[n - 1]&.note || 'no such command'}" }
+          return ["unverified", notes, true]
+        end
+
+        killed = commands.select(&:timed_out)
+        unless killed.empty?
+          return ["slow", killed.map { |command| "command #{command.index} killed at the #{@timeout} s ceiling" }, true]
+        end
+
+        failures = checks.flat_map do |check|
+          index = Integer(check.fetch("command", 1))
+          failed(check, outcomes.fetch(index)).map do |message|
+            [check.fetch("fails_as", "wrong"), "command #{index}: #{message}"]
+          end
+        end
+        unless failures.empty?
+          verdict = failures.any? { |kind, _| kind != "missing" } ? "wrong" : "missing"
+          return [verdict, failures.map(&:last), true]
+        end
+
+        slow = slow_reasons(checks, commands, outcomes)
+        return ["slow", slow, true] unless slow.empty?
+
+        ["pass", [], true]
+      end
+
+      def slow_reasons(checks, commands, outcomes)
+        own = checks.select { |check| check["max_seconds"] }.filter_map do |check|
+          index = Integer(check.fetch("command", 1))
+          seconds = outcomes.fetch(index).seconds
+          limit = Float(check["max_seconds"])
+          "command #{index} took #{seconds} s, over its #{limit} s budget" if seconds > limit
+        end
+        over = commands.select { |command| command.ran && command.seconds > CEILING_S }.map do |command|
+          "command #{command.index} took #{command.seconds} s, over the #{CEILING_S} s ceiling"
+        end
+        (own + over).uniq
+      end
+
+      def failed(check, outcome)
+        output = nfc(outcome.output)
+        scope = scope_of(output, check)
+        messages = []
+        list(check["must_include"]).each do |text|
+          messages << "#{text.inspect} not found#{scope_label(check)}" unless scope.include?(nfc(text))
+        end
+        list(check["must_not_include"]).each do |text|
+          messages << "#{text.inspect} present" if output.include?(nfc(text))
+        end
+        list(check["matches"]).each do |pattern|
+          messages << "#{scope_label(check, lead: 'output')} does not match /#{pattern}/" unless
+            Regexp.new(nfc(pattern)).match?(scope)
+        end
+        if (pattern = check["first_line_matches"])
+          first = output.lines.map(&:chomp).find { |line| !line.strip.empty? }.to_s
+          messages << "first line #{first[0, 80].inspect} does not match /#{pattern}/" unless
+            Regexp.new(nfc(pattern)).match?(first)
+        end
+        if check.key?("exit") && outcome.status != Integer(check["exit"])
+          messages << "exit #{outcome.status}, expected #{check['exit']}"
+        end
+        messages
+      end
+
+      def scope_of(output, check)
+        lines = output.lines.map(&:chomp)
+        if (hits = check["first_hits"])
+          scoped_hits(lines, Integer(hits))
+        elsif (count = check["first_lines"])
+          lines.reject { |line| line.strip.empty? }.first(Integer(count)).join("\n")
+        else
+          output
+        end
+      end
+
+      def scoped_hits(lines, limit)
+        kept = []
+        seen = 0
+        lines.each do |line|
+          if line.match?(HIT_LINE)
+            seen += 1
+            break if seen > limit
+          end
+          kept << line if seen.positive?
+        end
+        kept.join("\n")
+      end
+
+      def scope_label(check, lead: nil)
+        label = if check["first_hits"] then "the first #{check['first_hits']} hit(s)"
+                elsif check["first_lines"] then "the first #{check['first_lines']} line(s)"
+                end
+        return lead ? "#{lead} (#{label})" : " in #{label}" if label
+
+        lead || ""
+      end
+
+      def breach(id, command)
+        return nil unless command.ran
+
+        verb = Shellwords.split(command.text.to_s).first
+        budget, kind = if CARD_VERBS.include?(verb) then [CARD_BUDGET_S, "card budget"]
+                       elsif READER_VERBS.include?(verb) then [READER_BUDGET_S, "reader budget"]
+                       else [CEILING_S, "ceiling"]
+                       end
+        if command.seconds > CEILING_S
+          budget = CEILING_S
+          kind = "ceiling"
+        end
+        return nil unless command.seconds > budget
+
+        limit = kind == "ceiling" ? "the #{budget} s ceiling" : "the #{kind} #{budget} s"
+        "#{id} command #{command.index} (#{command.text}) took #{command.seconds} s, over #{limit}"
+      end
+
+      def progress_line(verdict)
+        seconds = verdict.commands.filter_map(&:seconds).sum.round(1)
+        format("  %<id>-4s %<verdict>-10s %<seconds>6.1f s  %<task>s",
+               id: verdict.id, verdict: verdict.verdict, seconds: seconds, task: verdict.task.to_s[0, 60])
+      end
+
+      def list(value) = Array(value).map(&:to_s)
+
+      def nfc(text) = text.to_s.dup.force_encoding(Encoding::UTF_8).scrub("�").unicode_normalize(:nfc)
+    end
+  end
+end

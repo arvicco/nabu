@@ -10,7 +10,8 @@ module Nabu
     # (Query::Collation, intertext-design §2) as rows — per anchor ref,
     # every attesting witness's reading, one row each, in the apparatus's
     # own order: each (language, script) cell's base then its variants,
-    # then the uncollated witnesses. Collation is RAW-token and cell-bound
+    # then the uncollated witnesses. Collation compares words after the
+    # search fold but quotes them as written, and is cell-bound
     # (Collation's class note): a witness alone in its language
     # (collation "sole") or alone in its script among same-language
     # witnesses ("cross_script") is a row with role "uncollated" and no
@@ -20,7 +21,8 @@ module Nabu
     # dropped, every marker kept verbatim) for a collated row, the stored
     # text for an uncollated one. A variant's apparatus renders its edits
     # against the cell base exactly as `align --collate` prints them
-    # ("base → variant", "om. base", "add. variant"; "; "-joined), so it
+    # ("base → variant", "om. base", "add. variant", "transp. variant
+    # (after word)"; "; "-joined; spelling-only differences omitted), so it
     # QUOTES the base: a variant row draws on its own source AND the
     # base's, and under --license-class survives only when both are
     # allowed. Witnesses absent from a ref (not attested / not synced) have
@@ -47,10 +49,12 @@ module Nabu
         Column.new(name: "base_witness", description: "the cell's base witness; NULL on an uncollated row"),
         Column.new(name: "reading", description: "raw tokens space-joined (collated rows; punctuation-only " \
                                                  "tokens dropped) or the stored text (uncollated rows)"),
-        Column.new(name: "agrees", description: "variant rows: true when identical to the base; NULL otherwise"),
+        Column.new(name: "agrees", description: "variant rows: true when no word differs from the base after " \
+                                                "the search fold; NULL otherwise"),
         Column.new(name: "apparatus", description: "variant rows: the edits against the base " \
-                                                   "(\"base → variant\", \"om. base\", \"add. variant\"), " \
-                                                   "\"; \"-joined; empty when it agrees; NULL otherwise"),
+                                                   "(\"base → variant\", \"om. base\", \"add. variant\", " \
+                                                   "\"transp. variant (after word)\"), \"; \"-joined; empty " \
+                                                   "when it agrees; NULL otherwise"),
         Column.new(name: "collation", description: "collated, cross_script (a same-language witness in " \
                                                    "another script exists) or sole (alone in its language)"),
         Column.new(name: "source", description: "the witness's source slug"),
@@ -118,6 +122,7 @@ module Nabu
           case edit.op
           when :sub then "#{edit.base.join(' ')} → #{edit.witness.join(' ')}"
           when :del then "om. #{edit.base.join(' ')}"
+          when :move then "transp. #{edit.witness.join(' ')} (#{edit.after ? "after #{edit.after}" : 'at the start'})"
           else "add. #{edit.witness.join(' ')}"
           end
         end.join("; ")

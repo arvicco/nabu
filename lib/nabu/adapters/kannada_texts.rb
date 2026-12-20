@@ -40,14 +40,20 @@ module Nabu
     #
     # == Language
     #
-    # kan-Latn (ISO-15919 romanized Kannada; 15 files) and san-Latn (the
+    # kan-Latn (ISO-15919 romanized Kannada; 19 of the 20 files, two of them
+    # by DEFAULT_LANGUAGE — the Ādipurāṇaṁ and the Rāmadhānyacaritre carry
+    # no <text xml:lang>; tree census 2026-12-20) and san-Latn (the
     # Karṇāṭakabhāṣābhūṣaṇaṁ is a Sanskrit sūtra grammar with Kannada
     # example lists — README: "this text is in *Sanskrit* with Kannada
-    # examples"; Sanskrit stanzas elsewhere). Upstream defect, repaired by
-    # declaration: Honnamma's Hadibadeya Dharma declares
-    # <text xml:lang="san-Latn"> though the sāṅgatya is Kannada → kan-Latn
-    # (keyed by its siglum HaDha, noted in metadata language_repair); its
-    # explicitly tagged Sanskrit stanzas stay san-Latn.
+    # examples"; Sanskrit stanzas elsewhere). Repaired by declaration:
+    # Honnamma's Hadibadeya Dharma declared <text xml:lang="san-Latn"> though
+    # the sāṅgatya is Kannada → kan-Latn (keyed by its siglum HaDha; the
+    # fixture pins the 2026-10-11 copy). Upstream has since corrected the
+    # attribute to kan-Latn (live tree, 2026-12-20), so the repair now
+    # changes nothing on the live copy — but refine_metadata still stamps
+    # language_repair ("upstream <text xml:lang> reads san-Latn") on every
+    # parse, which the live copy no longer bears out. Its explicitly tagged
+    # Sanskrit stanzas stay san-Latn.
     #
     # == Machine-read text (declared)
     #

@@ -21,6 +21,16 @@ precedence:
   #            Ancient Greek and Latin Dependency Treebank 2.1" (its README), UD_Ancient_Greek-Perseus
   #            the Greek half's
   - glaux    # GLAUx — absorbed the AGDT, Gorman, Pedalion, PROIEL and Harrington trees
+  # -- Sumerian: listed so their order is declared, not left to slugs --
+  - etcsl    # the ETCSL composites rank above Oracc's composites of the same composition
+  #            (the order slug sorting gave them before they were listed)
+  - oracc    # an Oracc single-tablet edition of an Ur III tablet …
+  - mtaac    # … above the MTAAC annotation of the same tablet: 365 of MTAAC's 371
+  #            hand-annotated tablets and 396 of its 609 ETCSRI-derived ones are held as
+  #            Oracc editions (epsd2/admin/ur3), and the external half is ETCSRI's own
+  #            annotation projected onto CDLI's transcription — Oracc's copy stays the
+  #            counted one, so the published Sumerian gold counts keep their lemma keys
+  #            (MTAAC writes gig, iti where Oracc writes giŋ, itud)
 
 # An identical text is necessary, never sufficient: two copies are the
 # same sentence only when they are the same TEXT — one work in one
@@ -69,8 +79,14 @@ identity:
     hebrew-bible:
       # The Leningrad codex as BHS/BHSA (bhsa) and the WLC (oshb) edit it;
       # ud's PTNK "Masoretic-" sentences are BHS too (its README). A Qumran
-      # scroll (dss) is another witness and is absent.
-      holders: [bhsa, oshb]
+      # scroll (dss) is another witness and is absent. Miqra according to
+      # the Masorah (mam) is a critical edition of the same work on the
+      # Aleppo Codex — one text under the rule above, its own copy kept.
+      # STEPBible's TAHOT is the Leningrad codex again (WLC 4.20 via
+      # OpenScriptures, corrected towards Leningrad — its header); it reads
+      # the Qere and adds marked restored and LXX-preserved words, so some
+      # of its verses differ.
+      holders: [bhsa, oshb, mam, stepbible-tahot]
 
     # -- classical works PROIEL holds (LASLA, GLAUx, ud's Perseus and the
     # Perseus Latin treebank by code: the treebank's urn and UD's sent_ids

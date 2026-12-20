@@ -220,4 +220,30 @@ class ShellTest < Minitest::Test
   def test_capture_of_a_missing_program_raises
     assert_raises(Nabu::Shell::Error) { Nabu::Shell.capture("/nonexistent/nabu-not-here") }
   end
+
+  # capture_within: capture with a ceiling — a command still running at
+  # the ceiling is killed with its whole process group (a child it
+  # spawned too) and the outcome says so, keeping what it printed.
+  def test_capture_within_returns_output_and_status_under_the_ceiling
+    result = Nabu::Shell.capture_within("/bin/sh", "-c", "echo out; echo err >&2; exit 2", seconds: 5)
+
+    assert_equal 2, result.status
+    refute result.timed_out
+    assert_equal %w[out err], result.output.lines.map(&:chomp)
+  end
+
+  def test_capture_within_kills_the_process_group_at_the_ceiling
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    result = Nabu::Shell.capture_within("/bin/sh", "-c", "echo early; sleep 30 & sleep 30", seconds: 0.5)
+    elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+
+    assert result.timed_out
+    refute_predicate result, :success?
+    assert_equal "early\n", result.output
+    assert_operator elapsed, :<, 10
+  end
+
+  def test_capture_within_of_a_missing_program_raises
+    assert_raises(Nabu::Shell::Error) { Nabu::Shell.capture_within("/nonexistent/nabu-not-here", seconds: 1) }
+  end
 end

@@ -208,11 +208,13 @@ module Nabu
         end
       end
 
-      # Why a queued card waits (one line): a crawl's own load the overlap
-      # table held back, say. The card stays queued.
+      # Why a card waits (one line): a queued card — a crawl's own load the
+      # overlap table held back, say — or a live run — a crawl waiting out
+      # a lost network (Ops::Trickle). nil clears it. An ended card takes
+      # none: its result says how it ended.
       def note!(id, note:)
         update(id) do |data|
-          expect!(id, data, "queued")
+          expect!(id, data, "queued", "running", "stopping")
           data["note"] = one_line(note)
         end
       end
@@ -481,6 +483,14 @@ module Nabu
           return if @id.nil?
 
           guard { @cards.finish!(@id, state: state, exit_status: exit_status, result: result) }
+        end
+
+        # What the run is waiting on, on its card (nil clears it); nothing
+        # before the card exists.
+        def note!(text)
+          return if @id.nil?
+
+          guard { @cards.note!(@id, note: text) }
         end
 
         # Take a queued card (written and primed by the control surface)

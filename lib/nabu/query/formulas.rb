@@ -3,6 +3,7 @@
 require_relative "catalog_join"
 require_relative "grams"
 require_relative "scope"
+require_relative "works"
 
 module Nabu
   module Query
@@ -98,8 +99,12 @@ module Nabu
       # The mining result. +recurring_count+ is how many distinct grams cleared
       # +min_count+ (the page shows the top +formulas+ of these); passage/token
       # counts describe the slice actually streamed.
+      # +copies_left_out+: the document urns the one-edition-per-work fold
+      # dropped from the slice ([] without the fold).
       Result = Data.define(:scope, :lang, :gram_size, :min_count,
-                           :passage_count, :token_count, :recurring_count, :formulas)
+                           :passage_count, :token_count, :recurring_count, :formulas, :copies_left_out) do
+        def initialize(copies_left_out: [], **) = super
+      end
 
       def initialize(catalog:)
         @catalog = catalog
@@ -109,14 +114,19 @@ module Nabu
       # source slug or urn prefix), keeping those recurring ≥ +min_count+, ranked
       # by count × length, top +limit+. +lang+ scopes the slice by passage
       # language (design §5). +long+ gathers every locus of each reported gram.
+      # +one_per_work+ counts a work once where the slice holds several of its
+      # editions (#work_copies) — the interactive count; the batch sweep keeps
+      # every edition's loci.
       def run(scope, gram_size: DEFAULT_GRAM_SIZE, min_count: DEFAULT_MIN_COUNT,
-              lang: nil, limit: DEFAULT_LIMIT, long: false)
+              lang: nil, limit: DEFAULT_LIMIT, long: false, one_per_work: false)
         gram_size = gram_size.to_i
         unless GRAM_SIZE_RANGE.cover?(gram_size)
           raise ArgumentError, "gram size must be #{GRAM_SIZE_RANGE.first}–#{GRAM_SIZE_RANGE.last}"
         end
 
         dataset = slice(scope, lang: lang)
+        copies = one_per_work ? work_copies(scope, lang: lang) : {}
+        dataset = dataset.exclude(Sequel[:documents][:id] => copies.keys) unless copies.empty?
         counts, examples, passage_count, token_count = tally(dataset, gram_size)
         recurring = counts.select { |_gram, count| count >= min_count }
         top = ranked(recurring, gram_size).first([limit, 0].max)
@@ -124,10 +134,28 @@ module Nabu
         formulas = top.map { |gram, count| build(gram, count, gram_size, loci) }
         Result.new(scope: scope, lang: lang, gram_size: gram_size, min_count: min_count,
                    passage_count: passage_count, token_count: token_count,
-                   recurring_count: recurring.size, formulas: formulas)
+                   recurring_count: recurring.size, formulas: formulas, copies_left_out: copies.values.sort)
       end
 
       private
+
+      # The slice's second and later editions of one work (the work
+      # registry, Query::Works): { document id => urn } for every document
+      # after the first, by urn, of each work and language — so a prefix
+      # holding the Iliad twice counts it once, while a translation (another
+      # language) and a document in no work stay. One distinct read of the
+      # slice's documents plus one registry lookup.
+      def work_copies(scope, lang:)
+        documents = scoped_passages(scope, lang: lang)
+                    .select(Sequel[:documents][:id].as(:id), Sequel[:documents][:urn].as(:urn),
+                            Sequel[:documents][:language].as(:language))
+                    .distinct.all
+        works = Works.new(catalog: @catalog).works_of(documents.map { |doc| doc.fetch(:id) })
+        groups = documents.select { |doc| works[doc.fetch(:id)] }
+                          .group_by { |doc| [works.fetch(doc.fetch(:id)).id, doc.fetch(:language)] }
+        later = groups.values.flat_map { |group| group.sort_by { |doc| doc.fetch(:urn) }.drop(1) }
+        later.to_h { |doc| [doc.fetch(:id), doc.fetch(:urn)] }
+      end
 
       # The passages in scope, selecting just what the pass needs (urn +
       # text_normalized), through the shared scope grammar (Query::Scope — a

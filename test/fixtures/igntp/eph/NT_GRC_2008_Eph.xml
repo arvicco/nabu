@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE TEI>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title n="2008" type="document" key="32008">A transcription of Ephesians in 2008</title>
+        <title type="collection" xml:lang="en">The New Testament</title>
+        <title type="collection" xml:lang="de">Das Neue Testament</title>
+        <title type="work" xml:lang="en">The Epistle to the Ephesians</title>
+        <title type="short" xml:lang="en">Ephesians</title>
+        <respStmt>
+          <resp>Created by</resp>
+          <name type="org">The International Greek New Testament Project</name>
+        </respStmt>
+        <respStmt>
+          <resp when-iso="2020-08-28">Transcribed by</resp>
+          <name type="person">Amy Myshrall</name>
+        </respStmt>
+        <respStmt>
+          <resp when-iso="2018-05-31">Transcribed by</resp>
+          <name type="person">Joey McCollum</name>
+        </respStmt>
+        <respStmt>
+          <resp when-iso="2020-09-01">Reconciled by</resp>
+          <name type="person">Amy Myshrall</name>
+        </respStmt>
+        <funder>This transcription was made as part of the CATENA project, which has received funding from the European Research Council (ERC) under the European Union Horizon 2020 research and innovation programme (grant agreement no. 770816).</funder>
+        <sponsor>
+          <name type="org">The Institute for Textual Scholarship and Electronic Editing</name>
+        </sponsor>
+      </titleStmt>
+      <editionStmt>
+        <edition n="1.1">Version 1.1, created on <date when-iso="2020-09-01">01.09.2020</date>, archived on the University of Birmingham eData repository on <date>13.5.2024</date>.</edition>
+      </editionStmt>
+      <publicationStmt>
+        <publisher>
+          <name type="org">The International Greek New Testament Project (IGNTP)</name>
+        </publisher>
+        <date>13.5.2024</date>
+        <availability>
+          <p>Attribution 4.0 International (CC BY 4.0) Available for re-use under a creative commons license provided attribution is made to the original creators.</p>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <country>Vatican City</country>
+            <settlement>Città del Vaticano</settlement>
+            <repository>Biblioteca Apostolica Vaticana</repository>
+            <idno>Vat. gr. 636</idno>
+            <altIdentifier type="GA">
+              <idno>2008</idno>
+            </altIdentifier>
+            <altIdentifier type="Liste">
+              <idno>32008</idno>
+            </altIdentifier>
+          </msIdentifier>
+        </msDesc>
+        <listWit>
+          <witness xml:id="firsthand"/>
+          <witness xml:id="corrector"/>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc n="1.6">
+      <projectDesc>
+        <p>This transcription was made by the International Greek New Testament Project in its work towards the Editio Critica Maior.</p>
+      </projectDesc>
+      <editorialDecl>
+        <p>This transcription was produced using the online transcription editor developed by the Center for Digital Humanities at the University of Trier as part of the Workspace for Collaborative Editing Project between 2010 and 2013 and made available for use by the Institute for Textual Scholarship and Electronic Editing and the University of Birmingham.</p>
+        <p>The XML specifications used are version 1.6 of the IGNTP Guidelines available at <ptr target="http://epapers.bham.ac.uk/4301/"/></p>
+      </editorialDecl>
+      <variantEncoding method="parallel-segmentation" location="internal"/>
+    </encodingDesc>
+  </teiHeader>
+  <text xml:lang="grc">
+    <body>
+
+
+<div type="book" n="Eph"><div type="chapter" n="Eph.4"><pb n="125r" type="folio" xml:id="P125r-2008"/><cb n="P125rC1-2008"/><ab n="Eph.4.15"><w>αληθευοντες</w><w>δε</w><w>εν</w><w>αγαπη</w><w>αυξησωμεν</w><w>εις</w><w>αυτον</w><w>τα</w><w>παντα</w><note type="commentary">Untranscribed commentary text within the line</note>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb n="P125rC1L-2008"/><note type="commentary">Untranscribed commentary text within the line</note><w>ος</w><w>εστιν</w><w>η</w><w>κεφαλη</w><w>ο</w><w><abbr type="nomSac"><hi rend="overline">χς</hi></abbr></w><note type="commentary">Untranscribed commentary text within the line</note>
+<lb n="P125rC1L-2008"/><note type="commentary">Untranscribed commentary text within the line</note></ab><ab n="Eph.4.16"><w>εξ</w><w>ου</w><w>παν</w><w>το</w><w>σωμα</w><w>συναρμολογουμενον</w><w>και</w><w>συμβιβαζομενον</w><w>δια</w><w>πασης</w><w>αφης</w><w>της</w>
+<lb n="P125rC1L-2008"/><w>επιχορηγιας</w><w>κατ</w><w>ενεργειαν</w><w>εν</w><w>μετρω</w><w>ενος</w><w>εκαστου</w><w>μερους</w><w>την</w><w>αυξησιν</w><w>του</w><w>σωματος</w><w>ποιειται</w><note type="commentary">Untranscribed commentary text within the line</note>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb n="P125rC1L-2008"/></ab><ab n="Eph.4.16"><note type="editorial">This verse is repeated here.</note><w>εξ</w><w>ου</w><w>παν</w><w>το</w><w>σωμα</w><w>συναρμολογουμενον</w><note type="commentary">Untranscribed commentary text within the line</note>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb n="P125rC1L-2008"/><note type="commentary">Untranscribed commentary text within the line</note><w>και</w><w>συμβιβαζομενον</w><note type="commentary">Untranscribed commentary text within the line</note><w>δια</w><w>πασης</w><w>αφης</w><w>της</w><w>επιχορηγιας</w>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb n="P125rC1L-2008"/><note type="commentary">Untranscribed commentary text within the line</note><w>κατ</w><w>ενεργειαν</w>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<pb n="125v" type="folio" xml:id="P125v-2008"/>
+<cb n="P125vC1-2008"/>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb n="P125vC1L-2008"/><note type="commentary">Untranscribed commentary text within the line</note><w>εν</w><w>μετρω</w><w>ενος</w><w>εκαστου</w><w>μερους</w><note type="commentary">Untranscribed commentary text within the line</note>
+<lb n="P125vC1L-2008"/><note type="commentary">Untranscribed commentary text within the line</note><w>την</w><w>αυξησιν</w><w>του</w><w>σωματος</w><w>ποιειται</w><note type="commentary">Untranscribed commentary text within the line</note>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb n="P125vC1L-2008"/><note type="commentary">Untranscribed commentary text within the line</note><w>εις</w>
+<lb n="P125vC1L-2008"/><w>οικοδομην</w><w>εαυτου</w><note type="commentary">Untranscribed commentary text within the line</note>
+<lb n="P125vC1L-2008"/><note type="commentary">Untranscribed commentary text within the line</note><w>εν</w><w>αγαπη</w><note type="commentary">Untranscribed commentary text within the line</note>
+<lb n="P125vC1L-2008"/><note type="commentary">Untranscribed commentary text within the line</note></ab><ab n="Eph.4.17"><w>τουτο</w><w>ουν</w><w>λεγω</w><w>και</w><w>μαρτυρομαι</w><w>εν</w><w><abbr type="nomSac"><hi rend="overline">κω</hi></abbr></w><w>μηκετι</w><w>υμας</w><w>περιπατειν</w><w>καθως</w><w>και</w><w>τα</w><w>λοιπα</w>
+<lb n="P125vC1L-2008"/><w>εθνη</w><w>περιπατει</w><note type="commentary">Untranscribed commentary text within the line</note>
+<lb n="P125vC1L-2008"/><note type="commentary">Untranscribed commentary text within the line</note><w>εν</w><w>ματαιοτητι</w><w>του</w><w>νοος</w><w>αυτων</w><note type="commentary">Untranscribed commentary text within the line</note>
+<lb/><note type="commentary">One line of untranscribed commentary text</note>
+<lb n="P125vC1L-2008"/><note type="commentary">Untranscribed commentary text within the line</note></ab></div></div></body>
+  </text>
+</TEI>

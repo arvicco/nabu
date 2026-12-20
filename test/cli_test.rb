@@ -600,14 +600,78 @@ class CLITest < Minitest::Test
 
       out, _err, status = with_config(config) { run_cli(%w[define 棄]) }
       assert_nil status
-      refute_match(/tls-words/, out, "slug order truncates tls-words out at the default cap")
+      refute_match(/urn:nabu:dict:tls-words:/, out, "the entry cap truncates tls-words' body out")
+      assert_match(/^ {2}tls-words /, out, "the overview still names every dictionary holding the headword")
       assert_match(/… 1 more entry matches \(--long shows all; --limit raises the cap\)/, out,
                    "silent truncation is the defect under test")
 
       long_out, _err2, long_status = with_config(config) { run_cli(%w[define 棄 --long]) }
       assert_nil long_status
-      assert_match(/tls-words/, long_out, "--long lifts the shelf cap")
+      assert_match(/urn:nabu:dict:tls-words:/, long_out, "--long lifts the shelf cap")
       refute_match(/more entry matches|more entries match/, long_out)
+    end
+  end
+
+  # The declared ranking on the card (scenario 42's shape): an overview
+  # line per dictionary before the bodies, the standard dictionary first,
+  # Du Cange's homographs capped and counted, a supplement under its main.
+  def with_ranked_shelf
+    Dir.mktmpdir("nabu-cli-rank") do |root|
+      config = Nabu::Config.new(
+        canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
+        sources_path: File.join(root, "sources.yml"), config_path: File.join(root, "config", "nabu.yml")
+      )
+      FileUtils.mkdir_p(config.db_dir)
+      db = Nabu::Store.connect(config.catalog_path)
+      Nabu::Store.migrate!(db)
+      Nabu::Store.setup!(db)
+      source = Nabu::Store::Source.create(slug: "shelf", name: "Shelf", adapter_class: "X",
+                                          license_class: "attribution")
+      rows = [["ducange", "lat", "AQUA", "AQUA%d", "sense %d", 1..5], ["lewis-short", "lat", "ăqua", "n3259", nil, [1]],
+              ["bosworth-toller", "ang", "cyning", "7147", "a king, ruler, emperor", [1]],
+              ["bosworth-toller", "ang", "cyning", "42433", "Add: , cynig (-eg)", [1]]]
+      rows.each do |slug, language, headword, id_pattern, gloss_pattern, range|
+        dict = db[:dictionaries].where(slug: slug).get(:id) ||
+               db[:dictionaries].insert(source_id: source.id, slug: slug, title: slug, language: language)
+        range.each do |n|
+          entry_id = format(id_pattern, n)
+          db[:dictionary_entries].insert(
+            dictionary_id: dict, entry_id: entry_id, urn: "urn:nabu:dict:#{slug}:#{entry_id}", key_raw: headword,
+            headword: headword, headword_folded: Nabu::Normalize.search_form(headword, language: language),
+            gloss: gloss_pattern && format(gloss_pattern, n), body: "body of #{entry_id}",
+            content_sha256: "x", withdrawn: false
+          )
+        end
+      end
+      db.disconnect
+      yield config
+    end
+  end
+
+  def test_define_prints_an_overview_ranks_and_caps_homographs
+    with_ranked_shelf do |config|
+      out, _err, status = with_config(config) { run_cli(%w[define aqua --lang lat --limit 8]) }
+      assert_nil status
+      overview = "6 entries in 2 dictionaries:\n  lewis-short  ăqua  —\n  ducange      AQUA  sense 1  (5 entries)\n"
+      assert out.start_with?(overview), "the overview leads, standard dictionary first:\n#{out}"
+      urns = out.scan(/urn:nabu:dict:[\w-]+:\w+/)
+      assert_equal(%w[lewis-short:n3259 ducange:AQUA1 ducange:AQUA2 ducange:AQUA3],
+                   urns.map { |urn| urn.delete_prefix("urn:nabu:dict:") })
+      assert_match(/… 2 more entries match/, out)
+      assert_match(/homographs capped at 3 per dictionary: ducange \+2/, out)
+
+      whole, = with_config(config) { run_cli(%w[define aqua --lang lat --dictionary ducange]) }
+      assert_match(/urn:nabu:dict:ducange:AQUA5/, whole, "--dictionary lifts the homograph cap")
+    end
+  end
+
+  def test_define_prints_a_supplement_under_its_main_entry
+    with_ranked_shelf do |config|
+      out, _err, status = with_config(config) { run_cli(%w[define cyning --lang ang]) }
+      assert_nil status
+      assert_match(/\Acyning \[ang\] — bosworth-toller \[attribution\]  urn:nabu:dict:bosworth-toller:7147\n/, out,
+                   "one main entry: no overview, the supplement is not a homograph")
+      assert_match(/body of 7147\n\nsupplement — urn:nabu:dict:bosworth-toller:42433\nbody of 42433/, out)
     end
   end
 
@@ -1015,6 +1079,20 @@ class CLITest < Minitest::Test
         assert_match(/etymology tail: ~800 more codes.*nabu language CODE/, out)
       end
     end
+  end
+
+  # One language, one code: a folded row names the stored codes it sums.
+  def test_language_list_names_the_stored_codes_a_row_folds
+    held = [Nabu::Query::LanguageInfo::Held.new(code: "en", documents: 158_877, lemma_rows: 0, shelves: [],
+                                                stored: %w[en eng]),
+            Nabu::Query::LanguageInfo::Held.new(code: "grc", documents: 5, lemma_rows: 0, shelves: [])]
+    info = Struct.new(:held).new(held)
+    languages = Struct.new(:names) { def name(code) = names[code] }
+                      .new({ "en" => "English (legacy tag)", "eng" => "English", "grc" => "Ancient Greek" })
+    out, = capture_io { Nabu::CLI.new.send(:print_language_list, languages, info) }
+
+    assert_match(/^ {2}en\s+English \(legacy tag\) \(stored as en, eng\) — 158,877 docs$/, out)
+    assert_match(/^ {2}grc\s+Ancient Greek — 5 docs$/, out, "a row of one stored code names none")
   end
 
   # -- P90-5: the registry extension on --list + the info front door --
@@ -1815,12 +1893,23 @@ class CLITest < Minitest::Test
     end
   end
 
+  # The help promised a "census (bare)" that `list --loans` alone refused:
+  # the census is one SOURCE's, and the help and the refusal now say so.
+  def test_list_loans_help_names_the_source_it_needs
+    out, = capture_io { Nabu::CLI.command_help(Thor::Base.shell.new, "list") }
+    flat = out.gsub(/\s+/, " ")
+
+    assert_match(/--loans=\[CODE\]\] # With a SOURCE: the loan-origin census/, flat)
+    refute_match(/The loan-origin census \(bare\)/, flat)
+  end
+
   def test_list_loans_flag_guards
     with_loans_corpus do |config|
       with_config(config) do
         _out, err, status = run_cli(%w[list --loans])
         assert_equal 1, status
         assert_match(/give a SOURCE/, err)
+        assert_match(/reads one source's loan annotations.*nabu list coptic-scriptorium --loans/, err)
 
         _out, err, status = run_cli(%w[list cs --loans grc --documents])
         assert_equal 1, status
@@ -6162,6 +6251,37 @@ class CLITest < Minitest::Test
     end
   end
 
+  # Suffix/infix patterns (Query::Pattern): word search refuses them in
+  # plain words naming what works — no DB work, so no corpus needed — and
+  # never rewrites *λογια into the whole word λογια.
+  def test_search_suffix_pattern_is_refused_in_plain_words
+    [%w[search *λογία --lang grc], %w[search *λογ* --count], %w[search λ?γος --scan],
+     %w[search θεός --near *λογία]].each do |argv|
+      _out, err, status = run_cli(argv)
+      assert_equal 1, status, "#{argv.join(' ')} must refuse"
+      assert_match(/search: ".+" is a/, err)
+      assert_match(/trailing \*/, err, "the refusal names what word search supports")
+    end
+  end
+
+  def test_search_fuzzy_suffix_pattern_anchors_and_says_so
+    with_fuzzy_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[search --fuzzy *ηληιαδεω]) }
+      assert_nil status
+      assert_match(/urn:nabu:pap:a:1/, out, "Πηληϊάδεω ends in ηληιαδεω")
+      assert_match(/^pattern "\*ηληιαδεω": the fragment "ηληιαδεω" at the end of a word$/, out)
+
+      out2, _err2, status2 = with_config(config) { run_cli(%w[search --fuzzy *ηληιαδ]) }
+      assert_nil status2
+      assert_match(/no matches/, out2, "ηληιαδ is inside the word, not at its end")
+      assert_match(/at the end of a word/, out2, "an empty page still says how the pattern was read")
+
+      _out3, err3, status3 = with_config(config) { run_cli(%w[search --fuzzy λ?γος]) }
+      assert_equal 1, status3
+      assert_match(/single-character wildcard/, err3)
+    end
+  end
+
   def test_search_fuzzy_short_fragment_gets_the_trigram_floor_message
     with_fuzzy_corpus do |config|
       _out, err, status = with_config(config) { run_cli(%w[search --fuzzy αε]) }
@@ -7380,6 +7500,19 @@ class CLITest < Minitest::Test
       out, = with_config(config) { run_cli(%w[formulas aspr --gram-size 3 --min-count 4]) }
       assert_match(/4×  hwaet ic hatte/, out, "the 3-gram refrain at the raised floor")
     end
+  end
+
+  # The interactive miner counts a work once and names the editions it
+  # left out of the count.
+  def test_formulas_names_the_editions_it_left_out
+    result = Nabu::Query::Formulas::Result.new(
+      scope: "urn:cts:greekLit:tlg0012", lang: "grc", gram_size: 4, min_count: 3, passage_count: 3,
+      token_count: 15, recurring_count: 0, formulas: [],
+      copies_left_out: ["urn:cts:greekLit:tlg0012.tlg001.perseus-grc2"]
+    )
+    out, = capture_io { Nabu::CLI.new.send(:print_formulas, result, long: false) }
+
+    assert_match(/^  one edition per work: left out urn:cts:greekLit:tlg0012\.tlg001\.perseus-grc2 /, out)
   end
 
   def test_formulas_unknown_scope_reports_empty
@@ -8651,18 +8784,36 @@ class CLITest < Minitest::Test
           label: ccmh-marianus
   YAML
 
-  def with_collation_corpus
+  COLLATE_CHU_WITNESSES = [["urn:nabu:proiel:marianus", "chu", "Ꙇ придѫ къ немоу носѧште ослабленъ жилами."],
+                           ["urn:nabu:ccmh:assemanianus", "chu", "*/i pridO k$ nemu nosEqe /oslablena ZIlamI ."],
+                           ["urn:nabu:ccmh:marianus", "chu", "*J pridO k& nemu nosESte oslablen& Zilami ."]].freeze
+
+  # The Greek pair for the folded comparison: the accented PROIEL base and
+  # the unaccented, lower-case CNTR transcription of Codex Alexandrinus
+  # (real MARK 2.3 texts), which moves φέροντες.
+  COLLATE_GREEK_REGISTRY = <<~YAML
+    nt:
+      title: "New Testament (parallel witnesses)"
+      witnesses:
+        - document: urn:nabu:proiel:greek-nt
+          label: greek-nt
+        - document: urn:nabu:cntr:02
+          label: CNTR 02
+  YAML
+  COLLATE_GREEK_WITNESSES =
+    [["urn:nabu:proiel:greek-nt", "grc", "καὶ ἔρχονται φέροντες πρὸς αὐτὸν παραλυτικὸν αἰρόμενον ὑπὸ τεσσάρων."],
+     ["urn:nabu:cntr:02", "grc", "και ερχονται προσ αυτον παραλυτικον φεροντεσ αιρομενον υπο τεσσαρων"]].freeze
+
+  def with_collation_corpus(registry: COLLATE_REGISTRY, witnesses: COLLATE_CHU_WITNESSES)
     Dir.mktmpdir("nabu-cli-collate") do |root|
-      config = aligned_corpus_config(root, COLLATE_REGISTRY, nil)
+      config = aligned_corpus_config(root, registry, nil)
       FileUtils.mkdir_p(config.db_dir)
       catalog = Nabu::Store.connect(config.catalog_path)
       Nabu::Store.migrate!(catalog)
       Nabu::Store.setup!(catalog)
       source_id = catalog[:sources].insert(slug: "proiel", name: "PROIEL",
                                            adapter_class: "TestAdapter", license_class: "nc", enabled: true)
-      [["urn:nabu:proiel:marianus", "chu", "Ꙇ придѫ къ немоу носѧште ослабленъ жилами."],
-       ["urn:nabu:ccmh:assemanianus", "chu", "*/i pridO k$ nemu nosEqe /oslablena ZIlamI ."],
-       ["urn:nabu:ccmh:marianus", "chu", "*J pridO k& nemu nosESte oslablen& Zilami ."]].each do |urn, lang, text|
+      witnesses.each do |urn, lang, text|
         doc_id = catalog[:documents].insert(source_id: source_id, urn: urn, title: urn.split(":").last,
                                             language: lang, content_sha256: "x", revision: 1, withdrawn: false)
         catalog[:passages].insert(
@@ -8690,6 +8841,43 @@ class CLITest < Minitest::Test
       # The Cyrillic witness is set aside, honestly.
       assert_match(%r{\[chu/Cyrillic\] marianus.*different transcription system}, out)
       assert_match(/придѫ/, out, "the aside still shows its text")
+    end
+  end
+
+  def test_align_collate_compares_after_the_fold_and_counts_the_variants
+    with_collation_corpus(registry: COLLATE_GREEK_REGISTRY, witnesses: COLLATE_GREEK_WITNESSES) do |config|
+      out, _err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--collate"]) }
+      assert_nil status
+      assert_match(%r{\[grc/Greek\] 2 witnesses, base greek-nt · compared after the search fold}, out)
+      # The only real difference — the word order — printed in the witness's own spelling.
+      assert_match(/CNTR 02  transp\. φεροντεσ \(after παραλυτικον\)  \[1 variant\]$/, out)
+      refute_match(/ερχονται →|orth\./, out, "spelling-only differences stay hidden by default")
+      assert_match(/spelling-only differences .* are hidden — --orthography lists them/, out)
+    end
+  end
+
+  def test_align_collate_orthography_lists_the_spelling_only_differences
+    with_collation_corpus(registry: COLLATE_GREEK_REGISTRY, witnesses: COLLATE_GREEK_WITNESSES) do |config|
+      out, _err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--collate", "--orthography"]) }
+      assert_nil status
+      assert_match(/orth\. καὶ ἔρχονται ≈ και ερχονται/, out)
+      assert_match(/\[1 variant\]/, out, "spelling differences are not counted as variants")
+    end
+  end
+
+  def test_align_orthography_without_collate_exits_one
+    with_collation_corpus do |config|
+      _out, err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--orthography"]) }
+      assert_equal 1, status
+      assert_match(/--orthography only applies with --collate/, err)
+    end
+  end
+
+  def test_align_collate_states_a_verbatim_comparison
+    with_collation_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--collate"]) }
+      assert_nil status
+      assert_match(%r{\[chu/Latin\] 2 witnesses, base ccmh-assemanianus · compared verbatim}, out)
     end
   end
 

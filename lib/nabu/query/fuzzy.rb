@@ -36,6 +36,16 @@ module Nabu
     # the QUERY mark damage, not searchable characters. (Braces are NOT
     # stripped: {d} is a cuneiform determinative the akk/sux fold handles.)
     #
+    # == Star anchors (Query::Pattern)
+    #
+    # A * at either end of the fragment anchors it in the verify phase:
+    # `*λογια` keeps only an occurrence that ENDS a word, `λογ*` one that
+    # STARTS a word, `*λογ*` (like a plain fragment) any occurrence. The
+    # trigram candidates are built from the bare fragment, so the anchor
+    # only narrows; #pattern_note says how a starred fragment was read. A
+    # * inside the fragment, a ? or a dot pattern is refused
+    # (Pattern::Unsupported) — this index cannot answer it.
+    #
     # == The trigram floor
     #
     # A trigram index cannot see fragments shorter than 3 characters; a
@@ -89,6 +99,11 @@ module Nabu
         @fulltext = fulltext
       end
 
+      # The one line saying how a starred fragment was read (`*λογια` =
+      # the fragment at a word end — Query::Pattern), or nil for a plain
+      # fragment. Reset on every run.
+      attr_reader :pattern_note
+
       # The slugs the CURRENT trigram index was built over (the Indexer's
       # scope table) — what the CLI reports as honest coverage. Empty array
       # for an empty scope; nil when the fulltext db predates the trigram
@@ -111,12 +126,15 @@ module Nabu
       def run(fragment, lang: nil, license: nil, limit: 20, from: nil, to: nil, place: nil, facets: nil,
               source: nil, sources: nil, loans: nil, date_basis: nil)
         @incomplete_hint = nil
+        @pattern_note = nil
+        pattern = Pattern.fragment(fragment)
+        @pattern_note = pattern.note
         date_basis = Nabu::Query::DateBasis.parse(date_basis)
-        variants = query_variants(fragment)
+        variants = query_variants(pattern.core)
         inner_limit = limit * INNER_LIMIT_FACTOR
         hits = candidates(variants, inner_limit: inner_limit)
         verified = hits.filter_map do |row|
-          match = locate(row.fetch(:text_normalized), variants)
+          match = locate(row.fetch(:text_normalized), variants, anchor: pattern.anchor)
           [row.fetch(:passage_id), row.fetch(:text_normalized), match] if match
         end
 
@@ -183,13 +201,33 @@ module Nabu
 
       # Phase 2 (class note): the first variant actually contained in the
       # folded text, with its position — [start, length] — or nil for a
-      # trigram-collision false candidate.
-      def locate(folded, variants)
+      # trigram-collision false candidate. +anchor+ (Query::Pattern: :end
+      # for `*x`, :start for `x*`) keeps only an occurrence that ends or
+      # starts a word — every occurrence is tried, so θεολογιας … λογια
+      # still finds the word-final one.
+      def locate(folded, variants, anchor: nil)
         variants.each do |variant|
           index = folded.index(variant)
-          return [index, variant.length] if index
+          while index
+            return [index, variant.length] if anchored?(folded, index, variant.length, anchor)
+
+            index = folded.index(variant, index + 1)
+          end
         end
         nil
+      end
+
+      # A word edge: the text's end, or a neighbour that is not a letter,
+      # combining mark or digit.
+      WORD_CHAR = /[\p{L}\p{M}\p{N}]/
+      private_constant :WORD_CHAR
+
+      def anchored?(folded, start, length, anchor)
+        case anchor
+        when :end then !folded[start + length]&.match?(WORD_CHAR)
+        when :start then start.zero? || !folded[start - 1].match?(WORD_CHAR)
+        else true
+        end
       end
 
       def build_result(row, folded, (start, length))

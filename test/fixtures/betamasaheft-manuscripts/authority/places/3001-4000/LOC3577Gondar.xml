@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-model href="https://raw.githubusercontent.com/BetaMasaheft/Schema/master/tei-betamesaheft.rng" 
+schematypens="http://relaxng.org/ns/structure/1.0"?><?xml-model href="https://raw.githubusercontent.com/BetaMasaheft/Schema/master/tei-betamesaheft.rng" 
+type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?><TEI xmlns="http://www.tei-c.org/ns/1.0" type="place" xml:lang="en" xml:id="LOC3577Gondar">
+   <teiHeader xml:base="https://betamasaheft.eu/">
+      <fileDesc>
+         <titleStmt>
+            <title>Gondar</title>
+            <editor key="FP"/>
+            <funder>Akademie der Wissenschaften in Hamburg</funder>
+         </titleStmt>
+         <publicationStmt>
+            <authority>Gazetteer of Places related to Ethiopian Written tradition, Hiob Ludolf
+               Zentrum für Äthiopistik</authority>
+            <pubPlace>Hamburg</pubPlace>
+            <publisher>Die Schriftkultur des christlichen Äthiopiens und Eritreas: Eine multimediale Forschungsumgebung / Beta maṣāḥǝft</publisher>
+            <availability>
+               <licence target="http://creativecommons.org/licenses/by-sa/4.0/">
+                  <p> This file is licensed under the Creative Commons Attribution-ShareAlike 4.0.
+                  </p>
+               </licence>
+            </availability>
+
+            <date>2016-03-21</date>
+         </publicationStmt>
+         <sourceDesc>
+            <p>A TEI file converted from the ETHIO-authority google spreadsheet</p>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="https://raw.githubusercontent.com/BetaMasaheft/Documentation/master/prefixDef.xml">
+            <xi:fallback>
+               <p>Definitions of prefixes used.</p>
+            </xi:fallback>
+         </xi:include>
+      </encodingDesc>
+      <profileDesc>
+         <langUsage><language ident="en">English</language><language ident="am">Amharic</language></langUsage>
+      </profileDesc>
+      <revisionDesc>
+         <change when="2016-11-18" who="FP">added link to GeoNames entity</change>
+         <change when="2016-09-26" who="FP">added info to record regarding history and
+            relations</change>
+         <change when="2016-09-23" who="FP">corrected xml:lang, some transcription and added info to
+            record</change>
+         <change when="2016-08-24" who="FP">further info and mark-up</change>
+         <change when="2016-08-18" who="FP">corrections</change>
+         <change when="2016-08-09" who="FP">inserted info and relations</change>
+         <change who="PL" when="2016-04-27">harmonized typology based on Eugenia indication in Issue
+            48.</change>
+         <change who="PL" when="2016-03-21"> Created file from google spreadsheet </change>
+         <change who="ES" when="2016-02-09">CREATED: place</change>
+      </revisionDesc>
+   </teiHeader>
+   <text xml:base="https://betamasaheft.eu/">
+      <body>
+         <listPlace>
+            <place type="town" sameAs="wd:Q218861">
+               <placeName xml:id="n1" xml:lang="am">ጎንደር፡</placeName>
+               <placeName corresp="#n1" xml:lang="am" type="normalized">Gondar</placeName>
+               <placeName xml:id="n2" xml:lang="am" type="alt">ጐንደር፡</placeName>
+               <placeName corresp="#n2" xml:lang="am" type="normalized">Gʷandar</placeName>
+               <country ref="LOC3010Ethiop"/>
+               <region notBefore="1991" type="RegionalState" ref="LOC1426Amhara"/>
+               <region notAfter="1974" type="province" ref="LOC1713Bagemd"/>
+               <settlement type="zone" ref="LOC6544NorthGondar"/>
+               <location>
+                  <geo>12.6000 37.4666</geo>
+               </location>
+               <listBibl type="secondary">
+                  <bibl>
+                     <ptr target="bm:BerryEtAl2005EnAeGondar"/>
+                  </bibl>
+               </listBibl>
+               <note>
+                  <date type="foundation" cert="low">17th century</date>
+                  <desc type="foundation">Although the name "Gondar" is first mentioned in the
+                        <date>14th century</date> to designate a regiment of soldiers and it was
+                     subsequently used to designate a small market town inhabited by Muslim traders
+                     and <persName ref="ETH1274Betaes">Beta ʾƎsrāʾel</persName> craftsmen, it
+                     developed as a major centre only after 
+                     <persName ref="PRS4015Fasilada">
+                        <roleName type="title">ʾaṣe</roleName> Fāsiladas</persName> chose it as his camp in
+                        <date>1636-1637</date>.</desc>
+                  <ab type="history">The town of Gondar is located in today's <placeName ref="LOC6544NorthGondar">North Gondar</placeName> Zone (historically
+                        <placeName ref="LOC1713Bagemd">Bagemdǝr</placeName> province) in the
+                        <placeName ref="LOC1426Amhara">ʾAmhārā</placeName> Regional State. Gondar
+                     started to flourish after 
+                     <persName ref="PRS4015Fasilada">
+                        <roleName type="title">ʾaṣe</roleName> Fāsiladas</persName> chose it as his camp in
+                        <date>1636-'37</date> to control the collection of customs on the <placeName ref="wd:Q23406">Red Sea</placeName> - <placeName ref="LOC5888Tana">
+                        Ṭānā</placeName> - <placeName ref="LOC2966Ennary">ʾƎnnāryā</placeName> trade
+                     routes. Following its foundation and for approx. 130 years (from
+                        <date>1630s</date> to <date>1760s</date>), Gondar was the political,
+                     religious, cultural and intellectual capital of the <placeName ref="LOC6554GondarineK">Gondarine Kingdom</placeName>. Its founder <persName ref="PRS4015Fasilada">Fāsiladas</persName> built the first nucleus of the
+                     town including his castle, some churches and his pleasure pool. After him, his
+                     son 
+                     <persName ref="PRS10375Yohanne">
+                        <roleName type="title">ʾaṣe</roleName> Yoḥānnǝs I</persName> and grandson 
+                     <persName ref="PRS5616IyasuI">
+                        <roleName type="title">ʾaṣe</roleName> ʾIyāsu I</persName> chose to remain in Gondar and
+                     built their own castles and churches. So by the late <date>17th century</date>,
+                     Gondar had become a permanent and sizeable settlement where Ethiopian rulers
+                     resided when not campaigning and where the highest commercial, political and
+                     religious classes gathered around the throne. In the <date>17th century</date>
+                     Gondar also became the major commercial centre of northern <placeName ref="LOC3010Ethiop">Ethiopia</placeName>. During the <date>18th
+                        century</date>, the royal compound was completed with the construction of
+                     castles by <persName ref="PRS3430DawitII">Dāwit III</persName>, <persName ref="PRS2377Bakaffa">Bakāffā</persName> and <persName ref="PRS5617IyasuII">ʾIyāsu II</persName>, the church of <placeName ref="LOC1582ASSaSa">ʾAṭṭāṭāmi
+                        Mikāʾel</placeName> by <persName ref="PRS3430DawitII">Dāwit III</persName>
+                     and various subsidiary buildings (the whole surrounded by a double wall with
+                     twelve gates and reinforcing towers). However, by the late <date>18th
+                        century</date>, no more castles were built and, from the <date>19th
+                        century</date>, Gondar gradually lost its political power and shrank in size
+                     while the centre of the power moved to <placeName ref="LOC5597Sawa">Šawā</placeName>. <persName ref="PRS9430Tewodros">Tewodros II</persName>
+                     set his capital in <placeName ref="LOC2385DabraT">Dabra Tābor</placeName> and,
+                     in <date>1866</date> attacked, burnt and looted Gondar. Finally, in
+                        <date>1888</date> and <date>1889</date>, the Mahdists attacked and burnt
+                     down what was left of the city which saw some redevelopment only in the
+                        <date>1920s</date> . During the Italian occupation, Gondar became the
+                     capital of the <placeName ref="LOC6552Amhara">Governo dell'Amhara</placeName>
+                     (one of six governorates forming the <placeName ref="LOC6553Africa">Africa
+                        Orientale Italiana</placeName>), it was restructured and rebuilt along
+                     modernist lines and its population increased significantly. After the defeat of
+                     the Italians in <date>1941</date>, Gondar became the capital of the Province of
+                        <placeName ref="LOC1713Bagemd">Bagemdǝr</placeName> and <placeName ref="LOC5671Semen">Sǝmen</placeName>, flourished and grew in population
+                     becoming a major commercial and cultural centre.</ab>
+                  <ab type="description">Gondar has enjoyed a strategic position: it is 35 km north
+                     of the lake <placeName ref="LOC5888Tana"> Ṭānā</placeName> close to the point
+                     where two strategic caravan routes joined. It also benefited from being
+                     surrounded by a semicircle of mountains and close to fertile lands and water
+                     supply. Historically, Gondar population was divided into two main groups that
+                     lived in clearly separated quarters and neighbourhoods: the royal court and
+                     nobility on the one hand; the merchants, craftsmen and commoners on the other.
+                     Until the Italian occupation, Muslims and <persName ref="ETH1274Betaes">Beta
+                        ʾƎsrāʾel</persName> had to live separated from the Christians and were
+                     assigned precise quarters. Gondar is today one of the largest cities in
+                        <placeName ref="LOC3010Ethiop">Ethiopia</placeName>.</ab>
+               </note>
+            </place>
+            <listRelation>
+               <relation name="gn:nearBy" active="LOC3577Gondar" passive="LOC5888Tana">
+                  <desc>Gondar is in a strategic location 35 km north of the Lake Ṭānā.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC3577Gondar" passive="LOC4051Kemant">
+                  <desc>Gondar is located in Kǝmānt territory.</desc>
+               </relation>
+               <relation name="gn:nearBy" active="LOC3577Gondar" passive="LOC5148Qaha">
+                  <desc>The river Qāhā marked the border of the initial nucleus of the town of
+                     Gondar.</desc>
+               </relation>
+               <relation name="gn:nearBy" active="LOC3577Gondar" passive="LOC1452Angara">
+                  <desc>The Small ʾAngarab river marked the border of the initial nucleus of the
+                     town of Gondar.</desc>
+               </relation>
+               <relation name="dc:relation" active="LOC3577Gondar" passive="LOC4775Menzer">
+                  <desc>Area 30 km south of Gondar that marked the souther border of Gondar at its
+                     greatest extent in the 17th-18th century.</desc>
+               </relation>
+               <relation name="dcterms:hasPart" active="LOC3577Gondar" passive="LOC1058AbunBe">
+                  <desc>This is a quarter of Gondar.</desc>
+               </relation>
+               <relation name="dcterms:hasPart" active="LOC3577Gondar" passive="LOC6535EccBet">
+                  <desc>This is a quarter of Gondar.</desc>
+               </relation>
+               <relation name="dcterms:hasPart" active="LOC3577Gondar" passive="LOC6534Addaba">
+                  <desc>This is a quarter of Gondar.</desc>
+               </relation>
+               <relation name="dcterms:hasPart" active="LOC3577Gondar" passive="LOC2999EslamB">
+                  <desc>This is a quarter of Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC4506Manbar" passive="LOC3577Gondar">
+                  <desc>This is a church in Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC3407GemjaB" passive="LOC3577Gondar">
+                  <desc>This is a church in Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC3091FitAbb" passive="LOC3577Gondar">
+                  <desc>This is a church in Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC1009Abarra" passive="LOC3577Gondar">
+                  <desc>This is a quarter of Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC4038KaylaM" passive="LOC3577Gondar">
+                  <desc>This is a quarter of Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC1526Arbaet" passive="LOC3577Gondar">
+                  <desc>This is a church in Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC2825ElfenG" passive="LOC3577Gondar">
+                  <desc>This is a church in Gondar.</desc>
+               </relation>
+               <relation name="gn:nearBy" active="LOC3288Gannat" passive="LOC3577Gondar">
+                  <desc>This is a hill in Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC6541DabraSahaySell" passive="LOC3577Gondar">
+                  <desc>This is a church in Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="INS0330DDQ" passive="LOC3577Gondar">
+                  <desc>This is a church in Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC6540Entone" passive="LOC3577Gondar">
+                  <desc>This is a church in Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC6539Gabreel" passive="LOC3577Gondar">
+                  <desc>This is a church in Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC1059AbunMa" passive="LOC3577Gondar">
+                  <desc>This is an area in Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC2651Dengay" passive="LOC3577Gondar">
+                  <desc>This is a quarter of Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC6542QannBet" passive="LOC3577Gondar">
+                  <desc>This is a quarter of Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC1582ASSaSa" passive="LOC3577Gondar">
+                  <desc>This is a church located in Gondar</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC1676Baata" passive="LOC3577Gondar">
+                  <desc>This is a church located in Gondar</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC6551RasB" passive="LOC3577Gondar">
+                  <desc>This is a castle serving as headquarters of noblemen located in
+                     Gondar.</desc>
+               </relation>
+               <relation name="gn:locatedIn" active="LOC2806Egziab" passive="LOC3577Gondar">
+                  <desc>This is a church built by Yoḥānnǝs IV in Gondar</desc>
+               </relation>
+               <relation name="dc:relation" active="LOC3577Gondar" passive="LOC2385DabraT">
+                  <desc>In the second half of the 18th century, Dabra Tābor replaced Gondar as the
+                     capital of the Ethiopian empire.</desc>
+               </relation>
+               <relation name="dc:relation" active="LOC3577Gondar" passive="LOC6552Amhara">
+                  <desc>During the Italian occupation, Gondar became the capital of the Governo dell'Amhara.</desc>
+               </relation>
+            </listRelation>
+         </listPlace>
+      </body>
+   </text>
+</TEI>

@@ -18,6 +18,15 @@ module Nabu
       subscripts and still hit the polytonic editions. The fold also matches
       modern Japanese reading habits: 学 finds 學, 弁 finds 辨/瓣/辯.
 
+      THE WORK BEFORE ITS QUOTATIONS: a query of two or more plain words is
+      a phrase other texts may quote. Among the hits that hold it as one
+      phrase, the earliest-composed text leads — "μῆνιν ἄειδε" opens with
+      Iliad 1.1, the later authors quoting it follow in rank order (a note
+      says when the rule moved the head of the page). Dates are composition
+      dates, never an edition's print year; undated hits keep their rank. Not
+      applied to --exact/--word or a page too common to rank. --by-work then
+      folds copies of one passage held in several sources onto one line.
+
       EXACT (--exact): glyph-literal match — the query must appear in the
       passage's stored text exactly as typed (NFC-normalized, but nothing
       else: no diacritic strip, no case fold, no reform fold). Use it to tell a
@@ -169,8 +178,18 @@ module Nabu
       --limit, --license, and --from/--to/--century/--place; --long prints
       the full folded passage instead of the windowed snippet. --fuzzy
       replaces the FTS query syntax: the fragment is matched literally
-      (no AND/phrase/prefix operators) and does not combine with
-      --lemma/--near/--morph.
+      (no AND/phrase operators) and does not combine with
+      --lemma/--near/--morph. A * anchors it: `*λογια` = the fragment at the
+      END of a word, `λογ*` = at the START of a word, `*λογ*` = anywhere
+      (the default); the output says how a starred fragment was read.
+
+      PATTERNS: plain search matches whole words and, with a trailing *,
+      word beginnings (θεολογ*). It cannot match a word's end or middle — a
+      leading or inner * (*λογια, λ*γος), a ? wildcard (λ?γος) or a dot
+      between letters (λ.γος) is REFUSED with a message naming what works,
+      never quietly searched as something else. Suffix and infix fragments
+      work with --fuzzy over the documentary sources only. Regular
+      expressions are not supported. Abbreviation dots (D.M.) stay text.
 
       DATE BASIS (--date-basis CLASS[,CLASS...]): keep only documents whose
       PRIMARY date — the one `nabu show` renders — is of the named class:
@@ -476,9 +495,10 @@ module Nabu
                             "transliterated to Greek before matching (mh=nin → μῆνιν; case-blind, " \
                             "FTS quotes and prefix* pass through) — a deliberate flag, never auto-detected"
     option :by_work, type: :boolean, default: false,
-                     desc: "One hit per work and citation: the hits a work's other editions, translations and " \
-                           "excerpts give at the same citation fold under the first (the work registry; plain " \
-                           "text search only)"
+                     desc: "One hit per passage held: the hits a work's other editions, translations and " \
+                           "excerpts give at the same citation, the same aligned verse in another witness and " \
+                           "the same gold sentence in another treebank fold under the first (plain text " \
+                           "search only)"
     display_option
     def search(query = nil)
       query = query.to_s.strip
@@ -590,6 +610,7 @@ module Nabu
         end
         return withdrawn_search(query)
       end
+      refuse_word_patterns!(query)
       return count_search(query) if options[:count]
       return sign_search(query) if options[:sign]
       return scan_search(query) if options[:scan]
@@ -620,8 +641,11 @@ module Nabu
       searcher = Nabu::Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto,
                                          places: Nabu::Places.load_default(canonical_dir: config.canonical_dir))
       limit = options[:limit].to_i
+      precedence = Nabu::Query::Precedence.phrase(query, options[:lang]) && !options[:exact] && !options[:word]
+      fetch = limit * [options[:by_work] ? BY_WORK_FETCH : 1,
+                       precedence ? Nabu::Query::Precedence::SEARCH_FETCH : 1].max
       results = searcher.run(query, lang: options[:lang], license: options[:license],
-                                    limit: options[:by_work] ? limit * BY_WORK_FETCH : limit,
+                                    limit: fetch,
                                     from: from, to: to, place: place,
                                     date_basis: date_basis_filter,
                                     facets: facets, source: options[:source], sources: axis_slugs,
@@ -630,13 +654,20 @@ module Nabu
                                     exact: options[:exact], word: options[:word], words: options[:words],
                                     lect: options[:lect], script: options[:script],
                                     within: within_filter)
-      groups = by_work_groups(catalog, results, limit) if options[:by_work]
-      results = groups.map(&:hit) if groups
+      copies = Nabu::Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
+      ranked = results
+      if precedence && searcher.rank_note.nil?
+        results = Nabu::Query::Precedence.search_order(results, query: query, lang: options[:lang], catalog: catalog,
+                                                                copies: copies)
+      end
+      groups = by_work_groups(catalog, copies, results, limit) if options[:by_work]
+      results = groups ? groups.map(&:hit) : results.first(limit)
       print_search_results(results, facets: facets, query: query, loans: loans, axis: axis_names,
                                     incomplete: searcher.incomplete_hint, exact: options[:exact],
                                     word: options[:word], rank_note: searcher.rank_note,
                                     meter_note: searcher.meter_note, words_note: searcher.words_note,
-                                    place_note: searcher.place_note, groups: groups)
+                                    place_note: searcher.place_note, groups: groups,
+                                    precedence: results.first&.urn != ranked.first&.urn)
       print_display_footer
     rescue Nabu::Error => e
       # A malformed filter arg (--script shape) or a query-layer refusal —
@@ -1195,7 +1226,7 @@ module Nabu
       def print_search_results(results, facets: nil, query: nil, loans: nil, axis: nil, incomplete: nil,
                                exact: false, word: false, proximity: false, rank_note: nil,
                                browse: false, from: nil, to: nil, place: nil, within: nil,
-                               meter_note: nil, words_note: nil, place_note: nil, groups: nil)
+                               meter_note: nil, words_note: nil, place_note: nil, groups: nil, precedence: false)
         if results.empty?
           say "no matches"
           # Empty-under-filter honesty (P35): --exact/--word suppressed the folded
@@ -1237,35 +1268,40 @@ module Nabu
         say "note: #{words_note}" if words_note
         say "note: #{place_note}" if place_note
         say "note: #{incomplete}" if incomplete
+        say "note: #{Nabu::Query::Precedence::SEARCH_NOTE}" if precedence
         print_by_work_note(groups) if groups
         print_search_credits(results)
       end
 
-      # --by-work (the work registry): the plain text path's hits folded one
-      # per (work, citation) — the first ranked hit stands for its group.
-      def by_work_groups(catalog, results, limit)
+      # --by-work: the plain text path's hits folded one per passage held
+      # (Query::PassageCopies — the work registry's work and citation, the
+      # alignment hub's verse, the same-sentence link) — the first ranked
+      # hit stands for its group.
+      def by_work_groups(catalog, copies, results, limit)
         unless Nabu::Query::Works.available?(catalog)
           raise Thor::Error, "search: --by-work needs the work registry — run rake builders:works " \
                              "(or nabu rebuild)"
         end
 
-        Nabu::Query::Works.new(catalog: catalog).group(results).first(limit)
+        copies.group(results).first(limit)
       end
 
       # "  = Iliad 1.1 — also 3: urn, urn, urn" under a hit that stands for
-      # other holdings at the same citation; nothing for a hit alone.
+      # other copies of its passage (the aligned verse, "MATT 4.4", when no
+      # registry work names it); nothing for a hit alone.
       def print_by_work_fold(group)
         return if group.nil? || group.others.empty?
 
         others = group.others
         tail = others.size > BY_WORK_SHOWN ? ", … and #{others.size - BY_WORK_SHOWN} more" : ""
-        say "  = #{group.title} #{group.citation} — also #{others.size}: " \
+        label = [group.title, group.citation].compact.join(" ")
+        say "  =#{" #{label} —" unless label.empty?} also #{others.size}: " \
             "#{others.first(BY_WORK_SHOWN).map(&:urn).join(', ')}#{tail}"
       end
 
       def print_by_work_note(groups)
         folded = groups.sum { |group| group.others.size }
-        say "note: --by-work: one hit per work and citation (#{folded} more #{folded == 1 ? 'hit' : 'hits'} " \
+        say "note: --by-work: one hit per passage held (#{folded} more #{folded == 1 ? 'hit' : 'hits'} " \
             "folded under them)"
       end
 
@@ -1355,7 +1391,8 @@ module Nabu
       # the snippet window, house rule), plus ONE scope line — the fuzzy
       # index is documentary-only, so every render names what it covers (the
       # honest answer when --lang grc "finds nothing" in the literary corpus).
-      def print_fuzzy_results(results, scope:, long: false, facets: nil, loans: nil, axis: nil, incomplete: nil)
+      def print_fuzzy_results(results, scope:, long: false, facets: nil, loans: nil, axis: nil, incomplete: nil,
+                              pattern_note: nil)
         if results.empty?
           say "no matches"
         else
@@ -1367,6 +1404,7 @@ module Nabu
               "(fuzzy substring; highlights are diacritic-folded)#{facet_footer(facets, loans: loans, axis: axis)}"
         end
         say "note: #{incomplete}" if incomplete
+        say pattern_note if pattern_note
         covered = scope&.any? ? scope.join(", ") : "no sources (flag fuzzy_index: true in config/sources/)"
         say "fuzzy index covers: #{covered}"
       end
@@ -1380,6 +1418,20 @@ module Nabu
       # Same open/close discipline as the sibling search paths; the trigram
       # table missing means the fulltext index predates P16-4, an honest
       # reindex hint, exactly the lemma-index precedent.
+      # Suffix/infix/single-character patterns the word index cannot answer
+      # (Query::Pattern) are refused before any DB work, in plain words
+      # naming what IS supported — the text query and the --near term
+      # alike. --fuzzy reads its own pattern grammar; --lemma and --sign
+      # take a lemma / sign values, not word-search text.
+      def refuse_word_patterns!(query)
+        terms = [options[:near]]
+        terms << query unless options[:fuzzy] || options[:lemma] || options[:sign]
+        terms.compact.each do |term|
+          message = Nabu::Query::Pattern.word_refusal(term)
+          raise Thor::Error, "search: #{message}" if message
+        end
+      end
+
       def char_filter_options?
         options[:radical] || options[:strokes] || options[:char_component]
       end
@@ -1901,8 +1953,11 @@ module Nabu
                                    facets: facets, source: options[:source], sources: axis_slugs,
                                    loans: loans_filter)
         print_fuzzy_results(results, scope: fuzzy.scope, long: options[:long], facets: facets,
-                                     loans: loans_filter, axis: axis_names, incomplete: fuzzy.incomplete_hint)
+                                     loans: loans_filter, axis: axis_names, incomplete: fuzzy.incomplete_hint,
+                                     pattern_note: fuzzy.pattern_note)
         print_display_footer
+      rescue Nabu::Query::Pattern::Unsupported => e
+        raise Thor::Error, "search: #{e.message}"
       rescue Nabu::Query::Fuzzy::QueryTooShort => e
         raise Thor::Error, "search: --fuzzy needs at least 3 characters after folding " \
                            "(#{query.inspect} folds to #{e.folded.inspect}) — the trigram floor"

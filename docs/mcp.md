@@ -212,7 +212,12 @@ composition sets; any other arg is refused naming the clash):
   match bracketed; the payload's `coverage` lists the sources the index
   covers (those flagged `fuzzy_index`). Composes with lang/license/from/to/
   century/date_basis/place/kind/facets/limit. An index-less fulltext is a
-  note, never an error.
+  note, never an error. A `*` anchors the fragment (`*λογια` = at a word
+  end, `λογ*` = at a word start, `*λογ*` = anywhere) and a present-only
+  `pattern` key says how it was read; a `?` or an inner `*` is a usage
+  error. Plain text search (and `near`) refuses a leading/inner `*`, a `?`
+  wildcard or a dot between letters as a usage error naming what works —
+  it never silently searches a different word.
 - `translations: true` — `search --translations` (`Query::TranslationSearch`):
   `query` (words AND, "phrase", prefix*) over the translations held in
   passage annotations (coptic, cdli/ebl `#tr`, the glossed `trans_de`,
@@ -380,12 +385,18 @@ listing (`type: "collation"`). Witnesses are grouped into `cells` by
 `(language, script)` — the collatable unit, because language alone lumps the
 Cyrillic Marianus with the Helsinki-ASCII CCMH codices (same `chu`, two
 transcription systems the conventions-§9 fold cannot bridge) while script alone
-lumps Latin, Gothic and English. A cell of ≥2 witnesses diffs RAW tokens
-(punctuation-only tokens dropped, every diacritic marker kept — folding would
-destroy the very distinctions a critic wants) against a base (the first witness
-in registry order, or `base: "LABEL"`), emitting per witness only its `edits`
-(`op` ∈ `sub`/`del`/`ins`, with the `base` and `witness` token runs;
-agreements elided, `agrees: true` when identical) plus its full `tokens`. A
+lumps Latin, Gothic and English. A cell of ≥2 witnesses diffs its witnesses
+against a base (the first witness in registry order, or `base: "LABEL"`),
+comparing words by their search form — case, accents, breathings, final sigma,
+the Greek nu overline ¯, punctuation — but quoting them as written (`comparison:
+"folded"`); a case-significant transcription (Helsinki ASCII, where a capital
+is a different letter) is compared raw (`comparison: "verbatim"`). Per witness
+it emits only its `edits` (`op` ∈ `sub`/`del`/`ins`/`move`, with the `base` and
+`witness` token runs; a `move` — the same words in another place — also names
+the witness word it now follows as `after`; agreements elided, `agrees: true`
+when no word differs after the fold), their count as `variants`, and its full
+`tokens`; `orthography: true` adds the spelling-only differences as
+`orthography` (`op: "orth"`). A
 witness alone in its cell becomes an `aside`, rendered undiffed with a `reason`:
 `cross_script` (a same-language witness exists in another script — the honest
 "not collated" case) or `sole` (the only witness of its language here). The
@@ -473,7 +484,13 @@ counts how many of its passages matched) with its best passage urn, `score`,
 `shared_grams`, and the shared **phrase** spans (the grams merged back to
 contiguous text; diacritic-folded — *what* matched, `nabu_show` gives pristine
 text). Only the anchor's own document is excluded — translations self-exclude
-(no shared folded tokens). When the anchor carries gold treebank lemmas,
+(no shared folded tokens). Copies of one passage held in several sources
+(`Query::PassageCopies`: the work registry's work and citation, the alignment
+hub's verse, the same-sentence link) stand once: the anchor's own copies under a
+present-only `anchor.also_held_in`, a hit's copies under its present-only
+`also_held_in`. Hits composed before the anchor — its possible sources — come
+first, flagged present-only `composed_earlier: true` (`Query::Precedence`, the
+one ordering rule; composition dates, never print years). When the anchor carries gold treebank lemmas,
 `lemma_echoes` adds passages sharing ≥2 of its **rare** lemmas
 (re-inflected/reordered allusion verbatim grams miss). Bounded (default 10, max
 50) with an honest note; every hit carries urn, language, license_class, and
@@ -676,6 +693,11 @@ state, and what is excluded by default. Each source also carries its
 architecture §16) — a 1–3 sentence account of what the shelf holds, served
 by default because the library's own metadata is useful context for
 deciding where to search. Takes no arguments.
+
+The `languages` counts are one row per language: the stored spellings of a
+language (`en`/`eng`, `fr`/`fra`, a script-qualified `ara-Syrc`) fold under
+the registry's code — the same table every `lang` filter expands through —
+and `languages_stored` names, for each folded row, the stored codes it sums.
 
 The `sources` array defaults to this box's **enabled set** — the sources
 active in `local/config/profile.yml` (the instance enablement config, P44-r3b/P71) — plus
@@ -946,7 +968,13 @@ CLI's `--scan`/`--count`: `scan` walks every match of a query or lemma
 through the filters, `count` answers its own `{count, note}` payload with
 restricted license classes held out unless `include_restricted`; a filtered
 page under neither flag is completed by the bounded walk the CLI uses, its
-note naming the walk).
+note naming the walk); the 2026-12-20 bump added nabu_search's `by_work` key
+(additive — the CLI's `--by-work`, plain text search only, refused elsewhere;
+each folded match gains a present-only `also_held_in`); a second
+2026-12-20 bump folded nabu_status's `languages` keys under the registry's
+code (one language, one code — `eng` counts under `en`; same shape, the
+keys now registry codes) and added its `languages_stored` key naming the
+stored codes each folded row sums.
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |
@@ -967,7 +995,8 @@ Live MCP servers serve the old schema until restarted.
 | Annotation-held translations search | `search --translations` | `nabu_search` `translations: true` — `Query::TranslationSearch`, lang/license/source/axis/limit | **added 2026-10-22** (pinned) |
 | Declared annotation-layer search | `search --annotations` (`Query::AnnotationSearch` — the `Nabu::AnnotationKeys` layers: standardized/regularized spellings, margin notes, footnotes, editors' notes) | `nabu_search` `annotations: true` — `Query::AnnotationSearch`, lang/license/source/axis/limit | **added 2026-11-07** (pinned) |
 | Held-work alignment | `nabu align "Iliad 1.1"` (the work registry fallback, `Query::WorkAlign`) | `nabu_align` — the same `Query::Align#run`, so a ref the curated registry cannot answer resolves through the work registry with no schema change | parity (shared query path) |
-| One hit per work and citation | `search --by-work` (`Query::Works#group`) | — | **documented gap** — MCP exposure pending (a `by_work` key on `nabu_search` would be a schema bump) |
+| One hit per passage held | `search --by-work` (`Query::PassageCopies#group`) | `nabu_search` `by_work: true` — present-only `also_held_in` per match (bump 2026-12-20) | parity (shared query path) |
+| The work before its quotations | `search` (two or more plain words) and `parallels` order (`Query::Precedence`) | `nabu_search` (plain text) and `nabu_parallels` — the same rule, a note clause when it moved the head | parity (shared query path) |
 | The work line on a shown document | `nabu show` work line (`Query::Works#memberships`) | — | **documented gap** — MCP exposure pending (an additive `work` key on `nabu_show`) |
 | Token gloss-line search | `search --gloss-lines` (`Query::GlossLineSearch` — passages whose token glosses match, bhsa/achemenet/aes/tlhdig) | — | **documented gap** — MCP exposure pending (the `translations: true` shape is the template) |
 | Beta Code input | `search --betacode` (query, `--lemma`, `--near` decoded; each decode echoed) | `nabu_search` `betacode: true` — the same `Betacode.decode_query`, decode echoed in a present-only `betacode` key | **added 2026-10-22** (pinned both sides) |

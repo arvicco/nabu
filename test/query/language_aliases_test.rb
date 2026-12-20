@@ -23,7 +23,7 @@ class LanguageAliasesTest < Minitest::Test
 
   def test_bibliographic_and_terminological_spellings_fold_onto_the_anchor
     assert_equal %w[de deu ger], aliases.variants("ger").sort
-    assert_equal %w[fr fra fre], aliases.variants("fra").sort
+    assert_equal %w[fr fra fra-Latn fre], aliases.variants("fra").sort
     assert_equal %w[cy cym wel], aliases.variants("wel").sort
   end
 
@@ -94,15 +94,27 @@ class LanguageAliasesTest < Minitest::Test
   # The bridge: the hand-listed ISO pairs the code map does not carry yet
   # still answer, joined onto the registry's own group; each is named, so
   # the registry rows they await stay visible. When the registry gains a
-  # row (and the fixture is re-cut), its bridge leaves this list.
+  # row (and the fixture is re-cut), its bridge leaves this list. The
+  # 2026-12-18 alias wave gave the registry the last seven (bo, tib, chi,
+  # per, mao, may, bur), so the bridge is empty and every one of them
+  # folds through the code map itself.
   def test_the_bridge_names_exactly_the_legacy_pairs_the_code_map_lacks
-    bridged = aliases.bridged.to_h { |bridge| [bridge.code, bridge.anchor] }
-    assert_equal({ "bo" => "bod", "tib" => "bod", "chi" => "zho", "per" => "fa",
-                   "mao" => "mi", "may" => "ms", "bur" => "mya" }, bridged)
+    assert_empty aliases.bridged
+  end
+
+  def test_the_formerly_bridged_spellings_fold_through_the_registry
     assert_equal %w[bo bod tib], aliases.variants("bod").sort
+    assert_equal %w[bo bod tib], aliases.variants("tib").sort
     assert_equal %w[chi cmn zh zho], aliases.variants("chi").sort
     assert_includes aliases.variants("fa"), "per"
-    assert_equal "bod", aliases.canonical("tib")
+    assert_includes aliases.variants("per"), "fas"
+    assert_equal %w[mao mi mri], aliases.variants("mao").sort
+    assert_includes aliases.variants("may"), "msa"
+    assert_equal %w[bur my mya], aliases.variants("bur").sort
+    { "tib" => "bod", "bo" => "bod", "chi" => "zho", "per" => "fa", "mao" => "mi",
+      "may" => "ms", "bur" => "my", "mya" => "my" }.each do |code, anchor|
+      assert_equal anchor, aliases.canonical(code), "#{code} folds onto #{anchor}"
+    end
   end
 
   def test_the_code_map_wins_over_a_conflicting_legacy_pair

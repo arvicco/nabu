@@ -151,14 +151,16 @@ module Nabu
       author/translator index (1,335 persons), the kokubunken waka-poet
       personographies (266), DPRR's Roman Republican elite (~4.9k,
       from Broughton/Rüpke/Zmeskal) and PNA's Neo-Assyrian persons (~17.4k,
-      each with its texts — the held ones resolved to their documents).
+      each with its texts — the held ones resolved to their documents) and
+      Syriaca.org's Syriac authors and saints (~3k, each author with the
+      works the authority attributes to them — held ones resolved).
       Input is an authority ref (cbdb:1762, edh:HD000001/3, aozora:001257,
-      kokubunken:紀貫之, dprr:1, pna:Bēl-ibni_18) or a name — hanzi,
+      kokubunken:紀貫之, dprr:1, pna:Bēl-ibni_18, syriaca:10) or a name — hanzi,
       pinyin, courtesy/studio names, kana readings, romaji, a Roman name
       as inscribed or in the nominative all key through the shared fold;
       matching is exact under the fold, never fuzzy; homonyms print
       several cards (cbdb first, then edh, elephantine, aozora, kokubunken,
-      dprr, pna, the NIKH authorities).
+      dprr, pna, the NIKH authorities, syriaca).
 
       A name also lists its CATALOGUE MENTIONS: the person-shaped document
       facets (oracc/cdli ruler, ancient_author, recipient, eponym; the
@@ -233,7 +235,10 @@ module Nabu
       tm/cigs resolve through their own derived index slices), or an EXACT
       place title, matched case-insensitively against the dump — "Segesta"
       works, "Seges" does not (exact only, by design). Homonym titles
-      print one card each.
+      print one card each. A name also searches the Syriac Gazetteer
+      slice (`nabu sync syriaca` — Syriac, Arabic and English toponyms),
+      its cards after the Pleiades ones; a syriaca.org place URI is its
+      ref.
 
       The card: title, Pleiades id, place types, the attested time-period
       span, and the representative point (lat, lon — display only; no maps,
@@ -262,6 +267,7 @@ module Nabu
         nabu place https://pleiades.stoa.org/places/462281   # same
         nabu place tm:2788          # Pompeii through the TM gazetteer slice
         nabu place cigs:GIR         # Girsu through the CIGS slice
+        nabu place ܐܘܪܗܝ            # Edessa by its Syriac name (the syriaca slice)
         nabu place mine kanripo --dry-run   # Q9: census Han place-name hits (writes nothing)
         nabu place mine kanripo             # mine place-candidate edges into the links journal
         nabu place mine report kanripo      # review the mined candidates, ranked by document spread
@@ -1500,7 +1506,7 @@ module Nabu
         say "held languages (#{held.size} with corpus documents, gold lemmas, or a shelf):"
         width = held.map { |entry| entry.code.length }.max || 0
         held.each do |entry|
-          say "  #{entry.code.ljust(width)}  #{languages.name(entry.code) || '(unnamed)'} — " \
+          say "  #{entry.code.ljust(width)}  #{held_name(entry, languages, lects)}#{held_stored(entry)} — " \
               "#{held_line(entry)}"
         end
         print_registry_extension(lects)
@@ -1525,6 +1531,19 @@ module Nabu
           bits << "varieties: #{ladder.varieties.join(' ')}" unless ladder.varieties.empty?
           say "  #{ladder.anchor.ljust(width)}  #{ladder.name} — #{bits.join(' · ')}"
         end
+      end
+
+      # A folded row's name: the registry's name for its code, else the
+      # language records' name of the code or of a stored code it sums.
+      def held_name(entry, languages, lects)
+        lects&.lect(entry.code)&.name ||
+          ([entry.code] + entry.stored).lazy.filter_map { |code| languages.name(code) }.first ||
+          "(unnamed)"
+      end
+
+      # " (stored as eng, en)" when the row sums codes other than its own.
+      def held_stored(entry)
+        entry.stored == [entry.code] ? "" : " (stored as #{entry.stored.join(', ')})"
       end
 
       def held_line(entry)

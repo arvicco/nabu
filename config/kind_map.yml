@@ -1695,6 +1695,18 @@ sources:
       "Decree": legal/law                        # 27
       "Votive Donation": dedicatory/votive       # 26
       "Seal inscription": mark/ownership         # 38 — seal legends name their owner
+      # The 2026-12 CC0 wave (counts = catalogue members of the new projects, 2026-12-20):
+      "Astronomical Diary": scholarly/astronomy  # 417 (adsd catalogue; 245 texts in adart1+3) — the
+      #   nightly observation records of the Babylon astronomers: astronomy is the record's
+      #   purpose, the market prices and events it also logs ride along (the "Astronomical" fold)
+      "Metrological": [lexical, scholarly/mathematics]  # 14 (btto) — lists of measures and their
+      #   units: a school list (lexical) whose content is metrology (the cdli "Lexical;
+      #   Mathematical" pair, which the semicolon split already folds this way)
+      "Lexical & Mathematical": [lexical, scholarly/mathematics]  # 5 (edlex) — the same pair
+      #   joined by "&", which the split does not cut
+      "Emesal Liturgy": [hymn-prayer/lament, ritual/liturgy]  # 704 (obel, the adapter's declared
+      #   project genre — Oracc::PROJECT_GENRES) — balag and eršemma laments sung by the gala
+      #   priests in Emesal: laments by form, set pieces of the temple liturgy by use
     deliberate:
       "Clay tablet inscription": "an object description, not a genre"  # 46 (P105-6)
   # -- metadata graduations (P100-1): fields read from metadata_json ------
@@ -1728,6 +1740,11 @@ sources:
     map:
       "Talmud Bavli": exegesis                   # 37 — the sefaria "Talmud" fold: the Gemara is
       #   the discussion OF the Mishnah, the house class for commentary on a canonical text
+  digital-mishnah:    # every document is one witness's text of one Mishnah tractate (the
+    metadata: genre   # adapter's constant genre)
+    map:
+      "Mishnah": scripture                       # the sefaria "Mishnah" fold — the held printed
+      #   Mishnah and its manuscript witnesses file under one head, one work
   dicta-library:      # genre = "categoryEnglish -- subcategoryEnglish" from the manifest
     metadata: genre   # (census 2026-11-16, 1,205 books; counts are books per head). First-hit
     #                   prefix rules, so the deeper exceptions precede their head; the folds
@@ -2006,6 +2023,91 @@ sources:
     # has no fragment sub, so the head alone is claimed. A whole-source
     # declaration, the parse-time mapping call.
     source_kind: historiography
+  ocp:                 # census 2026-12-20: the master tree's 61 books (143 documents), whole dry parse
+    # No genre field upstream; each file is one work, keyed by its file stem
+    # (metadata work), so the fold is one line per work. The house head for
+    # the pseudepigrapha as such — apocalypses, testaments, rewritten-Bible
+    # books — is scripture (the ruled sefaria "Second Temple" →
+    # deuterocanon/pseudepigrapha fold, the Ben Sira "Apocrypha" precedent);
+    # a work whose FORM is another class (a history, a tragedy, a hymn, an
+    # oracle collection, a zodiologion) takes that class instead.
+    metadata: [work]
+    map:
+      "1En": scripture                    # 1 Enoch — apocalypse collection (Watchers, Parables …)
+      "2Bar": scripture                   # 2 Baruch — Jewish apocalypse
+      "3Bar": scripture                   # 3 Baruch — heavenly-journey apocalypse
+      "3Macc": scripture                  # 3 Maccabees — a Septuagint book
+      "4Bar": scripture                   # Paraleipomena Ieremiou — rewritten-Bible narrative
+      "4Ezra": scripture                  # 4 Ezra — Jewish apocalypse (2 Esdras of the Vulgate appendix)
+      "4Macc": scripture                  # 4 Maccabees — philosophical discourse transmitted in the Septuagint
+      "4Q548": scripture                  # Qumran Aramaic dualistic text, genre uncertain upstream — the head
+      #                                     for the corpus as such, no finer claim
+      "5Ezra": scripture                  # 5 Ezra — Christian prophetic prologue to 4 Ezra
+      "6Ezra": scripture                  # 6 Ezra — apocalyptic prophecy, appendix to 4 Ezra
+      "AdamEve": scripture                # Life of Adam and Eve / Apocalypse of Moses — rewritten Genesis
+      "Amram": scripture                  # Visions of Amram — Qumran testament/vision
+      "AndronAsaph": divination/astrology  # zodiac signs assigned to the twelve tribes — astrological treatise
+      "ApDan": scripture                  # Byzantine Apocalypse of Daniel — historicized apocalypse
+      "ApEzra": scripture                 # Greek Apocalypse of Ezra — tour of heaven and Tartarus
+      "ApocrEzek": scripture              # Apocryphon of Ezekiel — prophetic apocryphon (quoted fragments)
+      "ArisEx": historiography            # Aristeas the Exegete — fragment of a history (Job as Jobab)
+      "Aristob": exegesis                 # Aristobulus — allegorical explanation of the Torah to a Ptolemy
+      "Artap": historiography             # Artapanus — romance-like history of the Jews in Egypt
+      "CithDavid": magic/incantation      # David's exorcistic hymn against Saul's demon — an exorcism
+      "ClMal": historiography             # Cleodemus Malchus — fragment of a history (Abraham's sons, Africa)
+      "ConfEsdr": hymn-prayer/prayer      # Confessio Esdrae — Ezra's penitential prayer, transmitted alone
+      "DeAdam": scripture                 # De Adami compositione et nomine — Latin Adam apocryphon
+      "Demetr": historiography            # Demetrius the Chronographer — On the Kings in Judaea
+      "ElMod": scripture                  # Eldad and Modad — lost prophetic book (one quotation)
+      "Esdl": scripture                   # Vision of Ezra — tour-of-hell apocalypse
+      "Eup": historiography               # Eupolemus — On the Kings in Judaea
+      "EzekTrag": literary/drama          # Ezekiel the Tragedian — the Exagoge, a Greek tragedy in iambics
+      "HistRech": scripture               # History of the Rechabites — narrative apocryphon (Zosimus)
+      "JosAsen": scripture                # Joseph and Aseneth — rewritten Genesis 41:45
+      "Jub": scripture                    # Jubilees — rewritten Genesis–Exodus
+      "Justus": historiography            # Justus of Tiberias — Chronicle of the Kings of the Jews
+      "LetAris": literary/narrative       # Letter of Aristeas — narrative of the Septuagint's making
+      "LivPro": hagiography/vita          # Lives of the Prophets — notices of each prophet's life, death, burial
+      "Mois": scripture                   # Assumption (Testament) of Moses — testament/apocalypse
+      "NarrMois": hagiography/vita        # Narratio de Moyse et Josue — BHG 2277, a Byzantine life of Moses
+      "OrJos": scripture                  # Prayer of Joseph — apocryphon (Jacob as archangel Israel)
+      "OrMan": hymn-prayer/prayer         # Prayer of Manasseh — penitential prayer (Ode 12)
+      "OrMois": hymn-prayer/prayer        # Oratio Moysi — Moses' prayer on the day of his death
+      "PhEPoet": literary/poetry          # Philo the Epic Poet — hexameter poem On Jerusalem
+      "Ps-Eup": historiography            # Pseudo-Eupolemus — two historical fragments
+      "Ps151": hymn-prayer/hymn           # Psalm 151 — a psalm (the PsS precedent)
+      "PsHecat": historiography           # Pseudo-Hecataeus — historical work On the Jews
+      "PsOrph": literary/poetry           # Testament of Orpheus — hexameter poem
+      "PsPhoc": literary/wisdom           # Sentences of Pseudo-Phocylides — gnomic wisdom poem
+      "PssSol": hymn-prayer/hymn          # Psalms of Solomon — eighteen psalms (the PsS precedent)
+      "RevEsdr": divination/hemerology    # Revelatio Esdrae — forecasts by the weekday of the Kalends
+      "Sedrach": scripture                # Apocalypse of Sedrach — eschatological dialogue
+      "SibOr": divination/oracle          # Sibylline Oracles — hexameter oracles
+      "T12P": scripture                   # Testaments of the Twelve Patriarchs — testaments
+      "TAbr": scripture                   # Testament of Abraham — testament/apocalypse
+      "TAdam": scripture                  # Testament of Adam — testament (Horarium, Prophecy)
+      "TJob": scripture                   # Testament of Job — testament
+      "TSol": scripture                   # Testament of Solomon — testament (the demons questioned)
+      "Thallus": historiography           # Thallus — fragments of a universal history
+      "Theod": literary/poetry            # Theodotus — epic poem on Shechem
+      "Theoph": historiography            # Theophilus — fragment of a Hellenistic Jewish historian
+      "ThrenSeila": hymn-prayer/lament    # Threnus Seilae — Seila's funeral lament
+      "TracSem": divination/astrology     # Treatise of Shem — zodiacal year-forecasts
+      "VisEl": scripture                  # Vision of Elijah — vision of the punishments of hell
+      "VisKenaz": scripture               # Visio Kenaz — apocalyptic vision fragment
+  perseus-anglit:      # census 2026-12-20: 2 documents — Klaeber's Beowulf and its English translation
+    # No genre field upstream (no textClass, no keywords; the perseus-latin
+    # precedent). The source is one known work: the heroic poem is epic
+    # narrative verse, and the translation takes the work's kind. A
+    # whole-source declaration, the parse-time mapping call.
+    source_kind: literary/narrative/epic
+  perseus-farsilit:    # census 2026-12-20: 2 documents — the Divan of Hafez and its English translation
+    # No genre field upstream. The source is one known work: the Divan is
+    # chiefly ghazals, and the held Persian poetry source folds its ghazals
+    # to the lyric head (ganjoor "غزلیات" below), so the Divan takes the same
+    # head; the translation takes the work's kind. A whole-source
+    # declaration, the parse-time mapping call.
+    source_kind: literary/poetry/lyric
   perseus-latin-treebank:  # census 2026-12-13: the 12 v2.1/Latin files, whole dry parse
     # No genre field upstream; each file is one known work, keyed by its CTS
     # work (metadata cts_work), so the fold is one line per work.
@@ -2948,10 +3050,16 @@ sources:
     source_kind: scripture   # NT witnesses — every passage a verse of the Greek NT (class 2/3 carry only the quoted verses)
   ntvmr:
     source_kind: scripture   # Greek NT manuscripts — every passage a verse (or a page) of a NT witness
+  igntp:
+    source_kind: scripture   # Greek manuscripts of Ephesians — every passage a verse (or the title/colophon) of a NT witness
   oshb:
     source_kind: scripture
   bhsa:
     source_kind: scripture
+  mam:
+    source_kind: scripture   # Miqra according to the Masorah — every document a book of the Hebrew Bible
+  stepbible-tahot:
+    source_kind: scripture   # the tagged Hebrew Bible — every document an OT book
   peshitta:
     source_kind: scripture
   etcbc-targum:
@@ -3305,9 +3413,142 @@ sources:
       "Philosophy": philosophy                     # 2 — the Old English Boethius, the Distichs of Cato
       "Fiction": literary/narrative                # 1 — Apollonius of Tyre
       "Travelogue": literary/diary/travelogue      # 1 — Alexander's Letter to Aristotle
+  helsinki:                # census 2026-12-20 (whole-file dry parse of the pinned deposit): 432 texts;
+    #                        the header's text type T (397 typed, 35 "X" — omitted), the second
+    #                        type a repeated header gives (text_type_also, 1: Melibee), and
+    #                        verse/prose V on all. Labels are the corpus's own codes (the Manual's
+    #                        "Texts and File Names" groups spell them out: Handbooks, medicine …)
+    metadata: [text_type, text_type_also, form]
+    map:
+      "DOCUM": legal                         # 48 — charters, wills, writs, petitions, depositions
+      #   collections, declared COARSE: each file mixes instrument types (the ycoe "Charters and
+      #   Wills" fold)
+      "LAW": legal/law                       # 10 — the OE laws, the Statutes of the Realm
+      "RULE": legal/law                      # 6 — the Benedictine Rule (OE and ME), Wulfstan's Institutes
+      #   of Polity, Aelred's rule for anchoresses: the community's own law (the ycoe fold);
+      #   declared COARSE — the code also holds the Durham Ritual, a liturgical book
+      "PROC DEPOS": legal/court              # 1 — Chancery depositions, testimony taken in court
+      "PROC TRIAL": legal/court              # 5 — trial records (Throckmorton, Raleigh, Oates, Lisle)
+      "HOMILY": sermon/homily                # 41
+      "SERMON": sermon                       # 23 — the Wycliffite sermons, Mirk, Capgrave, Fisher,
+      #   Latimer, Hooker, Tillotson
+      "REL TREAT": theology/treatise         # 26 — the Pastoral Care, Ælfric's letters, Ancrene Wisse,
+      #   Hali Meiðhad, the Ayenbite, Rolle
+      "BIBLE": scripture                     # 14 — the psalters and glossed gospels, the OE Heptateuch
+      #   and Gospels, Wycliffite, Tyndale and Authorized Version samples
+      "BIOGR LIFE SAINT": hagiography        # 14
+      "BIOGR AUTO": literary/diary/memoir    # 3 — Mowntayne, Forman, Fox
+      "BIOGR OTHER": historiography          # 3 — lives of More, Perrott, Rochester: writing the
+      #   past (the house "biography" fold)
+      "HISTORY": historiography              # 25 — the Chronicle manuscripts, Bede, Orosius, Ohthere,
+      #   Laȝamon, Robert of Gloucester, the historical poems, Burnet, Milton
+      "PHILOSOPHY": philosophy               # 7 — the Boethius translations (Alfred, Chaucer,
+      #   Colville, Elizabeth I, Preston), the Distichs of Cato, a Vespasian homily; and
+      #   Melibee's second type
+      "PREFACE/EPIL": paratext               # 8 — Ælfric's and Alfred's prefaces, Caxton's
+      #   prologues and epilogues: the head, since the code joins both
+      "HANDB MEDICINE": scholarly/medicine   # 6 — the Leechbook, Lacnunga, the ME medical books
+      "SCIENCE MEDICINE": scholarly/medicine # 4 — Chauliac's Cyrurgie, the EModE medical science
+      "HANDB ASTRONOMY": scholarly/astronomy # 6 — Chaucer's Astrolabe, the planets; declared COARSE:
+      #   the code also holds the OE Prognostics and Metham's Days of the Moon (lunaries)
+      "SCIENCE ASTRONOMY": scholarly/astronomy  # 2 — Ælfric's De temporibus anni, Byrhtferth
+      "HANDB OTHER": scholarly               # 8 — declared COARSE: books of practice (Fitzherbert's
+      #   husbandry, Turner on wines, Markham, Walton's Angler, Langford on fruit trees) with a
+      #   commonplace book, Metham's physiognomy and Gifford on witches; no house sub fits
+      "SCIENCE OTHER": scholarly             # 4 — Recorde's geometry, Blundeville's tables, Hooke's
+      #   Micrographia, Boyle on electricity
+      "GEOGRAPHY": scholarly                 # 1 — the Marvels of the East (the ycoe fold), COARSE
+      "EDUC TREAT": scholarly                # 6 — Elyot, Ascham, Brinsley, Bacon's Advancement, Locke,
+      #   Hoole: declared COARSE — learned prose about schooling, not the schoolroom's own
+      #   products ("school")
+      "TRAVELOGUE": literary/diary/travelogue  # 8 — Alexander's Letter, Mandeville, Leland, Torkington,
+      #   Taylor, Coverte, Fiennes, Fryer
+      "DIARY PRIV": literary/diary           # 6 — Machyn, Edward VI, Madox, Hoby, Pepys, Evelyn
+      "FICTION": literary/narrative          # 19 — Apollonius, the ME comic and debate verse (Dame
+      #   Sirith, the Fox and the Wolf), Chaucer's tales, Gower, Caxton's Reynard, Deloney, Behn
+      "ROMANCE": literary/narrative          # 6 — Bevis, Kyng Alisaunder, Havelok, Horn, the Siege of
+      #   Jerusalem, Malory
+      "DRAMA MYST": literary/drama           # 5 — the York, Towneley, N-Town and Digby plays, Mankind
+      "DRAMA COMEDY": literary/drama         # 6 — Udall, Gammer Gurton, Shakespeare, Middleton, Vanbrugh,
+      #   Farquhar
+      "LET PRIV": letter/private             # 50
+      "LET NON-PRIV": letter/official        # 26 — royal and official letters
+      "VERSE": literary/poetry               # 68 — the verse claim rides beside the text type (the
+      #   edb "Metrical" fold)
+    deliberate:
+      "PROSE": "a form claim of absence (no verse), not a genre — the text type carries the kind (364)"
   ycoep:                   # the corpus's own scope (the York page: "a selection of poetic
     source_kind: literary/poetry  # texts from the Old English Section of the Helsinki Corpus")
     #   — all 14 files are verse; the zip carries no per-text genre (the pcmep whole-source shape)
+  doec:                    # census 2026-12-20 (the pinned zip, 3,037 texts). Two fields: text_type, the
+    metadata: [text_type, title_stem]  # Cameron letter's text type in the corpus manual's table (on ALL),
+    #                        and title_stem, the head of the DOE short title (on ALL). The stems are an
+    #                        open vocabulary of title abbreviations, most of them one work each: the
+    #                        families below carry a genre the stem states; any other stem folds to
+    #                        nothing and is censused (`nabu kind census --uncovered doec`).
+    vocabulary: open
+    map:
+      # -- text_type (the manual's six)
+      "Poetry": literary/poetry                    # 202 — Cameron A: every poem of the record
+      "Glossaries": lexical/glossary               # 147 — Cameron D: the Latin–Old English glossaries
+      #   (Épinal-Erfurt, Corpus, Cleopatra, Antwerp, Ælfric's)
+      # -- title_stem families (counts = texts)
+      "Ch": legal                                  # 1,059 — charters: grants, leases, wills, writs and
+      #   boundaries; the head, since the stem does not separate the instruments (the ycoe "Charters
+      #   and Wills" fold)
+      "Lit": ritual/liturgy                        # 177 — liturgical texts and rubrics (Ker's list)
+      "LitBen": ritual/liturgy                     # 8 — benedictions
+      "HomS": sermon/homily                        # 53 — anonymous homilies for specified occasions
+      "HomU": sermon/homily                        # 70 — anonymous homilies for unspecified occasions
+      "HomM": sermon/homily                        # 15 — anonymous homiletic pieces
+      "ÆCHom": sermon/homily                       # 97 — Ælfric's Catholic Homilies I and II
+      "ÆHom": sermon/homily                        # 33 — Ælfric's supplementary homilies
+      "ÆHomM": sermon/homily                       # 11 — Ælfric's homiletic pieces
+      "WHom": sermon/homily                        # 27 — Wulfstan's homilies
+      "LS": hagiography                            # 41 — anonymous saints' lives
+      "ÆLS": hagiography                           # 35 — Ælfric's Lives of Saints (its preface rides
+      #   along, declared COARSE)
+      "Mart": hagiography                          # 8 — the Old English Martyrology (the ycoe fold)
+      "Bede": historiography                       # 6 — the Old English Bede
+      "Or": historiography                         # 6 — the Old English Orosius
+      "Charm": magic/incantation                   # 33 — the metrical and prose charms
+      "MCharm": magic/incantation                  # 12 — the metrical charms (ASPR VI)
+      "Rid": literary/wisdom/riddle                # 95 — the Exeter Book riddles
+      "Med": scholarly/medicine                    # 15 — medical recipes and treatises
+      "Lch": scholarly/medicine                    # 11 — Bald's Leechbook and the Herbarium
+      "Comp": scholarly/astronomy                  # 39 — computus: the reckoning of time and the
+      #   calendar (the ycoe "Science, astronomy" fold for De temporibus anni)
+      "Prog": divination                           # 31 — prognostics (dreams, thunder, the moon)
+      "Days": divination/hemerology                # 13 — lucky and unlucky days
+      "Prov": literary/wisdom                      # 4 — proverb collections
+      "Let": letter                                # 3 — anonymous letters
+      "ÆLet": letter                               # 8 — Ælfric's pastoral letters
+      "Rec": administrative                        # 86 — records: manumissions, lists, inventories,
+      #   memoranda; declared COARSE (the head)
+      "Gen": scripture                             # 2 — Genesis (the Old English Heptateuch)
+      "Exod": scripture                            # 2
+      "Lev": scripture                             # 1
+      "Num": scripture                             # 1
+      "Deut": scripture                            # 1
+      "Josh": scripture                            # 1
+      "Judg": scripture                            # 1
+      "Mt": scripture                              # 2 — the West Saxon Gospels
+      "Mk": scripture                              # 2
+      "Lk": scripture                              # 1
+      "Jn": scripture                              # 3
+    prefix_map:
+      "Law": legal/law                             # 73 — the law codes, Æthelberht to William
+      #   (LawAbt, LawAf, LawIne, LawICn …); the ordeal formulas (LawIudDei) ride along, declared COARSE
+      "Chron": historiography/chronicle            # 6 — the Anglo-Saxon Chronicle manuscripts
+      #   (ChronA, ChronC, ChronD, ChronE, ChronH, Chron)
+    deliberate:
+      "Prose": a form, not a genre — Cameron B is every prose text; the stem fold carries the genre
+      "Interlinear Glosses": a mode of writing (Old English word by word over a Latin text), not a
+        genre — the glossed text's own genre is the claim, and the stem does not state it
+      "Runic Inscriptions": a medium, not a function — memorial stones, rings, coins and caskets alike;
+        the header does not state what the object is for
+      "Inscriptions in the Latin Alphabet": a medium, not a function — sun-dials, crosses, rings and
+        brooches alike
   ipchg:                   # census 2026-11-29 (whole-repo dry parse, main @41db43ac): 145 texts, the
     metadata: genre        # genre segment of the trees' ID on ALL (the corpus site: "Religious
     #                        genres are prefixed with 'Rel-' and literary genres with 'Lit-'") — a
@@ -3847,6 +4088,55 @@ sources:
       "Commonplace books": "a compilation format, co-tagged with its contents' genres (1 · AAT 300027093)"
       "Maps": "a non-textual object type (1 · AAT 300028094)"
       "Drawings": "a non-textual object type (1 · AAT 300033973)"
+  betamasaheft-manuscripts:  # census 2026-12-20 over the 20,553 BY-SA records: the project's own
+    # textClass keywords (scheme #ethioauthlist, 74 distinct keys, several per record; counts =
+    # records). The period keys (Aks, PreAks, Paks1, Paks2, ZaMa, Gon, MoPe) never reach this
+    # facet — the parser moves them to metadata periods. The tail is uncovered by design
+    # (`vocabulary: open`): rare keys are read at the next census.
+    facet: genre
+    vocabulary: open
+    map:
+      "Liturgy": ritual/liturgy                  # 898
+      "Missal": ritual/liturgy                   # 123 — the Ethiopian Qǝddase book
+      "Lectionary": ritual/liturgy               # 29
+      "RitualsAndRites": ritual                  # 120 — how the rites run, form unspecified
+      "Rituals": ritual                          # 89
+      "Chants": ritual/chant                     # 183 — the Dǝggʷa/zemā chant books
+      "Hagiography": hagiography                 # 756 — lives, acts and miracles of saints
+      "Miracle": hagiography                     # 253 — the miracle collections (Taʾammǝra Māryām)
+      "Prayers": hymn-prayer/prayer              # 581
+      "Poetry": literary/poetry                  # 547 — mostly the hymnic malkǝʾ / salām poetry
+      "Qene": literary/poetry                    # 14 — the qǝne poetic genre
+      "Magic": magic                             # 416 — the protective (magic) scrolls and texts
+      "Asmat": magic                             # 136 — the "names" prayers of the magic literature
+      "Bible": scripture                         # 494
+      "OldTestament": scripture                  # 390
+      "NewTestament": scripture                  # 336
+      "Apocrypha": scripture                     # 466 — Enoch, Jubilees …: the canon of the Ethiopian
+      #                                            church holds them; the hmml "Apocrypha" precedent
+      "Homily": sermon/homily                    # 304
+      "Commentary": exegesis                     # 90 — the andǝmta commentaries on scripture
+      "Theology": theology                       # 173
+      "HistoryAndHistoriography": historiography   # 113
+      "Chronicles": historiography/chronicle     # 29 — the royal chronicles
+      "Chronography": scholarly/astronomy        # 98 — computus (Bāḥra ḥassab): the calendar reckoning
+      "Letter": letter                           # 134
+      "CanonLaw": legal/law                      # 69 — the Fǝtḥa nagaśt and the synodal canons
+      "LegalDocument": legal                     # 23 — land grants and other instruments
+      "Vocabulary": lexical/word-list            # 44 — the sawāsǝw glossaries
+      "Medicine": scholarly/medicine             # 23
+      "Divination": divination                   # 13
+    deliberate:
+      "ChristianLiterature": "a tradition label on 3,459 records, not a genre — co-tagged with the genre"
+      "AmharicLiterature": "a language-of-composition label (227), not a genre"
+      "Translation": "a provenance label (190: translated from Arabic/Greek), not a genre"
+      "MonasticLiterature": "a milieu label (79), not a genre"
+      "BetaEsraelLiterature": "a community label (46), not a genre"
+      "IslamicLiterature": "a tradition label (13), not a genre"
+      "TigrinyaLiterature": "a language-of-composition label (7), not a genre"
+      "ChristianContent": "a content label (40), not a genre"
+      "Religion": "a subject label (34), not a genre"
+      "Other": "upstream's own residual (50), no claim"
   bu-ajami:          # census: 80 docs, 2026-10-14 — upstream's own form labels;
     facet: genre      # the identity-grade fold (poetry means poetry)
     map:
@@ -6322,3 +6612,59 @@ sources:
       '(?i)\b(rhythm|poema)': literary/poetry
       '\bde S\. [A-Z]': hagiography               # "Fragmentum de S. Lullo" — about a saint
       '(?i)\btranslatione\b': hagiography
+  sheneset:           # census 2026-12-20: the 56 tractate files of the pinned deposit, 52 works
+    # No genre field upstream on the 56 tractate files (the site catalogue carries a genre
+    # note only on its two curated encodings: Eugnostos "Doctrinal epistle", the Republic
+    # excerpt "Philosophical excerpt (translated from Greek)"); each file is one known work,
+    # keyed by the work slug of its file name (metadata work — the csel shape, one fold per
+    # work, parallel witnesses sharing it). The heads follow what each work IS as prose:
+    # letter for works that are letters, wisdom for sayings and instruction collections,
+    # theology for doctrinal treatises, sermon for homilies, the hymn-prayer and liturgy
+    # heads for prayers, hymns and rite pieces. The revelation literature — apocalypses,
+    # revelation dialogues of the risen Christ, the Sethian and Hermetic ascent and
+    # revelation discourses (21 works: apocryphon-of-james, apocryphon-of-john,
+    # book-of-thomas-the-contender, gospel-of-the-egyptians, sophia-of-jesus-christ,
+    # dialogue-of-the-savior, the five apocalypses, concept-of-our-great-power,
+    # discourse-on-the-eighth-and-ninth, asclepius, paraphrase-of-shem,
+    # second-treatise-of-the-great-seth, zostrianos, melchizedek, marsanes, allogenes,
+    # hypsiphrone, trimorphic-protennoia) — has no head in the ruled list, so it stays in
+    # the unmapped bucket rather than forced onto theology or literary/narrative.
+    metadata: work
+    map:
+      "eugnostos": letter                        # III,3 + V,1 — a doctrinal letter ("Eugnostos … to his
+      #                                            own"); the site catalogue's own note: "Doctrinal epistle"
+      "treatise-on-the-resurrection": letter     # I,4 — the Letter to Rheginos, a didactic letter
+      "letter-of-peter-to-philip": letter        # VIII,2 — its own title: ⲧⲉⲡⲓⲥⲧⲟⲗⲏ, a letter opening the work
+      "gospel-of-thomas": literary/wisdom        # II,2 — a collection of sayings of Jesus, no narrative
+      "sentences-of-sextus": literary/wisdom     # XII,1 — a gnomic collection of maxims
+      "teachings-of-silvanus": literary/wisdom   # VII,4 — wisdom instruction, father to son
+      "tripartite-tractate": theology/treatise   # I,5 — a systematic Valentinian treatise
+      "gospel-of-philip": theology               # II,3 — an anthology of doctrinal and sacramental excerpts
+      "hypostasis-of-the-archons": theology/treatise  # II,4 — a doctrinal treatise on the rulers, worked
+      #                                            through Genesis 1–6
+      "on-the-origin-of-the-world": theology/treatise  # II,5 — a cosmogonic treatise
+      "on-the-origin-of-the-world-fragment": theology/treatise  # XIII,2 — the same work's opening lines
+      "exegesis-on-the-soul": theology/treatise  # II,6 — a treatise on the soul's fall and return
+      "authoritative-teaching": theology/treatise  # VI,3 — a treatise on the soul
+      "valentinian-exposition": theology/treatise  # XI,2 — a doctrinal exposition
+      "testimony-of-truth": theology/polemic     # IX,3 — a polemic against named opponents (the "orthodox"
+      #                                            and rival gnostic teachers)
+      "gospel-of-truth": sermon                  # I,3 — a homiletic meditation, read as a sermon since its
+      #                                            discovery
+      "gospel-of-truth-fragments": sermon        # XII,2 — fragments of the same work
+      "interpretation-of-knowledge": sermon      # XI,1 — a homily to a divided congregation
+      "prayer-of-thanksgiving": hymn-prayer/prayer  # VI,7 — a Hermetic prayer (its own first line: "this
+      #                                            is the prayer that they spoke")
+      "three-steles-of-seth": hymn-prayer/hymn   # VII,5 — three hymns of praise for the ascent
+      "thought-of-norea": hymn-prayer/hymn       # IX,2 — an ode on Norea
+      "thunder-perfect-mind": literary/poetry    # VI,2 — a first-person poem of antitheses
+      "plato-republic": philosophy               # VI,5 — Plato, Republic 588b–589b in Coptic; the site
+      #                                            catalogue's own note: "Philosophical excerpt"
+      "acts-of-peter-and-the-twelve-apostles": literary/narrative  # VI,1 — apocryphal acts, a told story
+      "on-the-anointing": ritual/liturgy         # XI,2a — a liturgical piece of the anointing rite
+      "on-baptism-a": ritual/liturgy             # XI,2b — on baptism, a piece of the rite
+      "on-baptism-b": ritual/liturgy             # XI,2c — a baptismal prayer
+      "on-the-eucharist-a": ritual/liturgy       # XI,2d — a eucharistic prayer
+      "on-the-eucharist-b": ritual/liturgy       # XI,2e — a eucharistic prayer
+    deliberate:
+      "fragments": "XII,3 — unidentified fragments: no work, so no kind to claim"

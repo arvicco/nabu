@@ -1,0 +1,39 @@
+{
+ "type": "catalogue",
+ "project": "adsd/adart1",
+ "source": "http://oracc.org/adsd/adart1",
+ "license": "This data is released under the CC0 license",
+ "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "more-info": "http://oracc.org/doc/opendata/",
+ "UTC-timestamp": "2022-09-06T12:09:42",
+ "members": {
+  "X102862": {
+   "langs": "0x08000000",
+   "project": "adsd/adart1",
+   "id_text": "X102862",
+   "designation": "AD -286B",
+   "copy": "LBAT *227",
+   "photo": "ADART I plate 49",
+   "museum_no": "BM 37840",
+   "accession_no": "80-6-17,1597",
+   "ancient_year": "SE 25",
+   "date_bce": "287/6",
+   "genre": "Astronomical Diary",
+   "language": "Akkadian",
+   "material": "clay",
+   "months_recorded": "I [ ] VI",
+   "object_type": "tablet",
+   "period": "Hellenistic",
+   "provenience": "Babylon",
+   "pleiades_id": "893951",
+   "pleiades_coord": "[44.422236,32.543395]",
+   "supergenre": "unknown",
+   "trans": [
+    "en"
+   ]
+  }
+ },
+ "summaries": {
+  "X102862": "<p id=\"X102862\">adsd/adart1:X102862 = AD -286B. Hellenistic Babylon (Astronomical Diary)</p>"
+ }
+}

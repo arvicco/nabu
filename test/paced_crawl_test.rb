@@ -189,7 +189,7 @@ class PacedCrawlTest < Minitest::Test
   def test_progress_reports_every_fifty_asks
     Dir.mktmpdir do |dir|
       lines = []
-      _, script = pc_upstream({}, default: :denied)
+      _, script = pc_upstream({ "1119" => :ok }, default: :denied) # the held id's re-probe answers
       ids = (1000..1120).map(&:to_s)
       stores[dir] << "1119"
       fake_engine(dir: dir, ids: ids, script: script, spec: spec(slice: 100), progress: ->(line) { lines << line })
@@ -297,6 +297,22 @@ class PacedCrawlTest < Minitest::Test
     end
   end
 
+  # The span a past slice's frontier crossed, read off the universe and the
+  # ledger alone (the block review's measure — no held?, no request).
+  def test_the_ledgered_span_reads_a_frontier_range_in_cone_order
+    Dir.mktmpdir do |dir|
+      ledger = { "denied" => %w[106 103], "empty" => %w[104], "timeout-stuck" => %w[110] }
+      File.write(File.join(dir, ".items-crawl.json"), JSON.generate(ledger))
+      engine = PC::Engine.new(spec: spec, dir: dir, universe: -> { PC_IDS },
+                              held: ->(_) { raise "the span never asks held?" },
+                              fetch_one: ->(_) { raise "the span never asks upstream" })
+      assert_equal({ "denied" => %w[103 106], "empty" => %w[104] }, engine.ledgered_span("103", "107"))
+      assert_equal({ "timeout-stuck" => %w[110] }, engine.ledgered_span("107", nil), "nil: to the cone's end")
+      assert_nil engine.ledgered_span("999", nil), "a frontier id outside the census resolves no span"
+      assert_nil engine.ledgered_span("103", "999")
+    end
+  end
+
   def test_a_release_names_a_declared_class
     Dir.mktmpdir do |dir|
       engine = fake_engine(dir: dir, ids: PC_IDS, script: ->(_id) { :ok })
@@ -311,7 +327,10 @@ class PacedCrawlTest < Minitest::Test
   def test_a_marked_release_runs_once_and_its_marker_survives_every_write
     Dir.mktmpdir do |dir|
       exhausted_lane(dir)
-      engine = fake_engine(dir: dir, ids: PC_IDS, script: ->(_id) { :empty }, spec: spec(slice: 20),
+      # the released three answer empty again; the held ids still serve
+      # (the re-probe answers — not a block)
+      script = ->(id) { %w[101 102 103].include?(id) ? :empty : :ok }
+      engine = fake_engine(dir: dir, ids: PC_IDS, script: script, spec: spec(slice: 20),
                            now: -> { Time.utc(2026, 12, 13) })
       refute engine.released?("rule-1")
       assert_equal %w[101 102 103], engine.release!("empty", marker: "rule-1") { true }

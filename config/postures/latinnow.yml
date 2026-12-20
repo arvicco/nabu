@@ -2,12 +2,13 @@ sources:
   latinnow:
     # kind: machine-postured — the latinnow fold in kind_map.yml over the genre
     # facet (LatinNow's text_type labels).
-    lect: {posture: pending, note: "each record's own language claim (class note): lat 36,292 and
-        grc 461 stage by the date-band inference like edcs; ett 25, xtg 63, cop 1 and the cel
-        family 4 resolve on registry nodes. Candidate: registry anchors for the Palaeohispanic
-        languages the release names — xib Iberian (137), xce Celtiberian (101), txr Tartessian
-        (7), xls Lusitanian (4) — and xaq Aquitanian (named beside Latin only); until they mint
-        those codes travel bare. und 11 (no claim, '(unknown)', 'Palaeo-Hispanic')"}
+    lect: {posture: dates, note: "each record's own language claim (class note): lat 36,292 and
+        grc 461 stage by the date-band inference like edcs; the rest resolve on registry anchors —
+        the Palaeohispanic languages the release names, xib Iberian (137), xce Celtiberian (101),
+        txr Tartessian (7) and xls Lusitanian (4), minted 2026-12-18 beside xaq Aquitanian (named
+        beside Latin only, never a document's language), and ett 25, xtg 63, cop 1 and the cel
+        family 4. Bare anchors, no stage claimed: the registry carries none for them. und 11 (no
+        claim, '(unknown)', 'Palaeo-Hispanic')"}
     dating: {posture: partial, note: "6,457 of 37,106 docs: date_range_start/end (signed years;
         0/0 is upstream's no-date), cert uncertain where upstream's certainty is negative —
         :structured; the rest carry no date upstream"}

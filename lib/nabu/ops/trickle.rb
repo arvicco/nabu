@@ -7,6 +7,7 @@ require "time"
 require_relative "../errors"
 require_relative "../duration_format"
 require_relative "../fetch_lock"
+require_relative "../index_watcher"
 require_relative "../paced_crawl"
 require_relative "../process_probe"
 require_relative "run_cards"
@@ -24,7 +25,8 @@ module Nabu
     # phase's capped slice allotment, a trickle loops the source's
     # PacedCrawl slices BACK TO BACK, at the engine's own declared pace,
     # until the cone ends, the engine's declared zero-yield budget or an
-    # upstream clean stop / outage ends it, a stop is requested, or a fatal
+    # upstream clean stop / outage / whole-site block (an upstream-refusing
+    # slice, PacedCrawl.refusing_reason) ends it, a stop is requested, or a fatal
     # error. It is resumable by construction — the engine's ledger and the
     # held payloads are the state; a re-start picks up at the frontier.
     #
@@ -38,7 +40,10 @@ module Nabu
     # slice re-selects from the frontier. MAX_TRANSIENT consecutive failures
     # stop it with the fatal SUMMARY as before; a 429 (the adapters'
     # RateLimited) and every other error stay fatal at once. A stop
-    # request interrupts a backoff wait at once.
+    # request interrupts a backoff wait at once. A crawl under an approval
+    # in force, with pages remaining, whose failure is a lost network
+    # (Trickle.network_lost?) waits the longer RECOVERY_WAITS ladder past
+    # MAX_TRANSIENT instead of ending (Runner#recover!).
     #
     # The runner only CRAWLS: it fetches into canonical/<slug>/ through the
     # engine's fetch_one (the adapter's sanctioned fetch arm) and never
@@ -113,6 +118,23 @@ module Nabu
         "transport error for .*(?:#{['timeout', 'timed out', 'execution expired', 'reset', 'refused', 'broken pipe',
                                      'end of file', 'EOFError', 'Failed to open TCP connection'].join('|')})", Regexp::IGNORECASE
       )
+
+      # const: the RECOVERY LADDER (seconds) — the longer waits an APPROVED
+      # crawl takes past MAX_TRANSIENT when the failure is a lost network
+      # (Trickle.network_lost?): 30 min doubling to 8 h, 15h30m in all,
+      # before it gives up
+      RECOVERY_WAITS = [1800, 3600, 7200, 14_400, 28_800].freeze
+      NETWORK_LOST = Regexp.new(
+        "transport error for .*(?:#{['getaddrinfo', 'nodename nor servname', 'Name or service not known',
+                                     'Temporary failure in name resolution', 'No address associated with hostname',
+                                     'Connection refused', 'Network is unreachable', 'No route to host',
+                                     'Host is down'].join('|')})", Regexp::IGNORECASE
+      )
+
+      # Is +error+ a lost network — a failed name lookup or a connection
+      # that could not be opened (the box offline or asleep)? Never an
+      # answer from upstream: an HTTP status, a reset or a timeout mid-way.
+      def self.network_lost?(error) = error.is_a?(Nabu::FetchError) && error.message.match?(NETWORK_LOST)
 
       # Is +error+ a transient upstream failure the runner waits out?
       def self.transient?(error)
@@ -398,6 +420,7 @@ module Nabu
         def ask(lane, id, original)
           outcome = original.call(id)
           @failures = 0
+          note!(nil) if @noted # upstream answers again: the card waits on nothing
           beat(lane, outcome)
           @card&.beat!
           outcome
@@ -576,18 +599,76 @@ module Nabu
           raise unless Trickle.transient?(e)
 
           @failures = @failures.to_i + 1
-          if @failures >= MAX_TRANSIENT
-            raise e.class, "#{e.message} (#{@failures} consecutive transient failures — giving up)"
-          end
+          return recover!(lane, e) if @failures >= MAX_TRANSIENT
 
           wait = [BACKOFF_START * (2**(@failures - 1)), BACKOFF_CAP].min
           line("RETRY #{@slug}/#{lane}: transient failure #{@failures}/#{MAX_TRANSIENT} (#{e.message}) — " \
                "waiting #{format_duration(wait)}, then resuming the lane")
+          note!("retry #{@failures}/#{MAX_TRANSIENT}: waiting #{format_duration(wait)} — #{e.message}")
           pause(wait)
           nil
         end
 
+        # Past MAX_TRANSIENT consecutive failures: a crawl under an approval
+        # in force, with pages remaining, whose failure is a lost network
+        # (Trickle.network_lost? — the box offline or asleep) climbs the
+        # RECOVERY_WAITS ladder one rung per further failure and resumes the
+        # lane after each wait; nil after a wait. Anything else — no
+        # approval, upstream's own answers (a 5xx), nothing remaining — and
+        # the ladder's end, or a next wait longer than the approval's hours
+        # leave, re-raises: fatal, as before. A spent or revoked approval
+        # ends a wait at once through the stop check (pause), never retried.
+        def recover!(lane, error)
+          unless recoverable?(lane, error)
+            raise error.class, "#{error.message} (#{@failures} consecutive transient failures — giving up)"
+          end
+
+          rung = @failures - MAX_TRANSIENT
+          wait = RECOVERY_WAITS[rung]
+          left = @guard.seconds_left
+          if wait && left && left < wait
+            short = "the next wait (#{format_duration(wait)}) is longer than the #{format_duration(left)} its " \
+                    "approval's hours leave"
+          end
+          give_up!(lane, error, rung, short) if wait.nil? || short
+
+          line("RECOVER #{@slug}/#{lane}: name lookup or connection failure #{@failures} times running " \
+               "(#{error.message}) — waiting #{format_duration(wait)} (recovery wait #{rung + 1}/" \
+               "#{RECOVERY_WAITS.size} under approval #{@approval_id}), then resuming the lane")
+          note!("recovery wait #{rung + 1}/#{RECOVERY_WAITS.size}: waiting #{format_duration(wait)} after " \
+                "#{@failures} failed name lookups or connections (approval #{@approval_id})")
+          pause(wait)
+          nil
+        end
+
+        def recoverable?(lane, error)
+          Trickle.network_lost?(error) && !@approval_id.nil? && !@guard.nil? && @guard.check.nil? &&
+            @state.fetch(lane, [0, 0]).last.positive?
+        end
+
+        # The final stop of a lost network: a GIVE-UP line and the card's
+        # note, then the fatal raise (its SUMMARY and the card's result).
+        def give_up!(lane, error, waits, reason)
+          waited = format_duration(RECOVERY_WAITS.first(waits).sum)
+          what = "#{waits} recovery wait#{'s' unless waits == 1}"
+          line("GIVE-UP #{@slug}/#{lane}: name lookup or connection failure persists after #{what} (#{waited})" \
+               "#{" — #{reason}" if reason} — the crawl stops")
+          note!("gave up: name lookup or connection failure persists after #{what} (#{waited})" \
+                "#{" — #{reason}" if reason}")
+          tail = waits.zero? ? "" : ", then #{what} over #{waited}"
+          raise error.class, "#{error.message} (#{MAX_TRANSIENT} consecutive transient failures#{tail} — giving up" \
+                             "#{": #{reason}" if reason})"
+        end
+
+        # The run card's note: what the crawl waits on (nil clears it).
+        def note!(text)
+          @noted = !text.nil?
+          @card&.note!(text)
+        end
+
         def stop_reason(report)
+          return PacedCrawl.refusing_reason(report) if report.classification == :upstream_refusing
+
           if report.classification == :clean_stop
             return stop_note if report.halt[:reason] == STOP_REASON
 
@@ -647,10 +728,10 @@ module Nabu
           remaining = @state.values.sum(&:last)
           added = @state.sum { |lane, (lane_held, _)| lane_held - @start_held.to_h.fetch(lane, lane_held) }
           elapsed = @clock.call - started
-          summary = "SUMMARY #{@slug}: #{@slices} slice(s), #{format('%+d', added)} held, held #{held}, remaining " \
-                    "#{remaining}, #{format_duration(elapsed)} — #{reason}"
           measure = measure_backlog!
           load_card = queue_load!(added, measure)
+          summary = "SUMMARY #{@slug}: #{@slices} slice(s), #{format('%+d', added)} held, held #{held}, remaining " \
+                    "#{remaining}, #{format_duration(elapsed)} — #{reason}#{heal_note(load_card)}"
           line("STOP #{@slug}: #{reason}")
           line(summary)
           state = ["stop requested", @guard&.reason].include?(reason) ? "stopped" : "finished"
@@ -676,6 +757,16 @@ module Nabu
         end
 
         def backlog_line(measure) = "BACKLOG #{@slug}: held #{measure.held} — #{measure.describe}"
+
+        # The SUMMARY's tail when the crawl queued a load: a load a crawl
+        # starts for itself never takes the whole-index pass (it was not
+        # priced for one), so its slice can be left held — and nothing
+        # heals that by itself. The one command that does, named.
+        def heal_note(load_card)
+          return "" if load_card.nil?
+
+          " · #{Control::HEAL_NOTE}#{Nabu::IndexWatcher.heal_command(@slug)}"
+        end
 
         # The crawl → load follow-up's card: a carded crawl whose source
         # owes a load — its unloaded backlog positive, whatever this run
@@ -855,9 +946,16 @@ module Nabu
           "#{paths.slug}: #{head}; last: #{tail(paths, alive)}"
         end
 
+        # The words before the heal command a SUMMARY names when its crawl
+        # queued a load (Runner#heal_note).
+        HEAL_NOTE = "its load never starts a whole-index pass; a slice it leaves held heals with: "
+
         # Runner#finish!'s SUMMARY: the reason is everything after the
-        # duration's " — " (a reason may itself hold " — ").
-        SUMMARY_REASON_RE = /SUMMARY \S+: \d+ slice\(s\), [+-]?\d+ held, held \d+, remaining \d+, \S+ — (.+)\z/
+        # duration's " — " (a reason may itself hold " — "), up to the
+        # heal note when one follows.
+        SUMMARY_HEAD = /SUMMARY \S+: \d+ slice\(s\), [+-]?\d+ held, held \d+, remaining \d+, \S+ — /
+        HEAL_TAIL = / · #{Regexp.escape(HEAL_NOTE)}.*/
+        SUMMARY_REASON_RE = /#{SUMMARY_HEAD}(.+?)(?:#{HEAL_TAIL})?\z/
 
         # A runner's event lines open with an ISO-8601 UTC stamp (Runner#line).
         STAMP_RE = /\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z /

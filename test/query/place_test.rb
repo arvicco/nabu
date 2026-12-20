@@ -286,6 +286,54 @@ module Query
       assert_empty card.equivalences
     end
 
+    # -- the Syriac Gazetteer's names (the syriaca slice) -----------------------
+
+    def derive_syriaca
+      Nabu::SyriacaPlaces::Producer.new(catalog: @catalog)
+                                   .run("syriaca", workdir: Nabu::TestSupport.fixtures("syriaca"))
+    end
+
+    def test_a_syriac_toponym_resolves_through_the_syriaca_slice
+      derive_syriaca
+      result = place_query.run("ܐܘܪܗܝ")
+      assert_equal ["syriaca:78"], result.cards.map(&:ref)
+      card = result.cards.first
+      assert_nil card.pleiades_id
+      assert_equal "Edessa", card.place.title
+      assert_equal [%w[pleiades 658457]], card.equivalences, "the record's own Pleiades URI"
+    end
+
+    def test_a_title_both_gazetteers_hold_prints_both_cards_pleiades_first
+      derive_syriaca
+      Nabu::Store::PlaceIndex.derive!(
+        @catalog, gazetteer: "syriaca",
+                  places: [Nabu::Pleiades::Place.new(id: "999", title: "Sparta", lat: nil, lon: nil,
+                                                     place_types: [], time_periods: [])]
+      )
+      assert_equal %w[pleiades:570685 syriaca:999], place_query.run("Sparta").cards.map(&:ref)
+    end
+
+    def test_without_the_pleiades_dump_a_syriaca_name_still_answers
+      derive_syriaca
+      result = place_query(pleiades: nil).run("Urfa")
+      assert_equal ["syriaca:78"], result.cards.map(&:ref)
+      refute result.dump_loaded
+    end
+
+    def test_a_syriaca_place_uri_routes_to_its_ref_card
+      derive_syriaca
+      card = place_query.run("http://syriaca.org/place/78").cards.first
+      assert_equal "syriaca:78", card.ref
+      assert_equal "Edessa", card.place.title
+      assert_equal "syriaca:78", place_query.run("syriaca:78").cards.first.ref
+    end
+
+    def test_a_name_no_gazetteer_holds_is_still_the_exact_match_error
+      derive_syriaca
+      error = assert_raises(Nabu::Query::Place::Error) { place_query.run("Edess") }
+      assert_match(/no place titled/, error.message)
+    end
+
     # -- input edges -----------------------------------------------------------
 
     def test_blank_input_is_an_error

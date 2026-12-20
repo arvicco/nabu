@@ -62,6 +62,17 @@ class LanguagesPageTest < Minitest::Test
     assert_operator checked, :>=, 8, "the headline paragraph must name its top languages by `code` with figures"
   end
 
+  # One language, one code: the census folds every spelling of a language
+  # onto the registry's code (fas onto fa, tam onto ta, cmn onto zho), so
+  # a headline mention under a stored spelling names a figure the census
+  # does not carry — and escapes the check above.
+  def test_headline_paragraph_names_the_folded_codes
+    headline_paragraph.scan(/`([^`]+)`\s+\d/).flatten.uniq.each do |code|
+      assert_equal Nabu::Query::LanguageAliases.canonical(code), code,
+                   "docs/languages.md headline names `#{code}` — use the registry's folded code"
+    end
+  end
+
   def test_table_row_totals_match_the_census
     checked = 0
     page.scan(/^\| `([^`]+)` \|(.*)\|\s*$/).each do |code, rest|

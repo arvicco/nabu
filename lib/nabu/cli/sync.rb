@@ -1408,13 +1408,17 @@ module Nabu
 
       # P99-5 (the P59-4 front-door bullet): the synced source's
       # unstaged share — visible at exactly the moment new documents
-      # arrive. Silent when nil (no registry / nothing stageable) or
-      # fully staged (the compact-zero rule).
+      # arrive. It counts documents whose code HAS stages in the registry
+      # but which no rule, override or ruling assigns one (of all the
+      # source's documents on such codes), naming the codes that hold
+      # them; a code the registry carries no stages for never counts.
+      # Silent when nil (no registry / nothing stageable) or fully staged
+      # (the compact-zero rule).
       def format_sync_lect_staging(census)
         return "" if census.nil? || census.unstaged.zero?
 
-        "  lect: #{commafy(census.unstaged)}/#{commafy(census.stageable)} " \
-          "unstaged (#{census.codes.join(', ')})"
+        "  lect: #{commafy(census.unstaged)}/#{commafy(census.stageable)} documents on stage-bearing " \
+          "codes carry no stage (#{census.codes.join(', ')})"
       end
 
       # P104-4: the secondary dictionary lane's tail — silent for every
@@ -1476,8 +1480,34 @@ module Nabu
         return "" if enr.nil?
 
         works = enr.mapped_works + enr.unmapped_works
-        "  meter #{enr.matched} lines matched, #{enr.unmatched} unmatched " \
-          "(#{plural(enr.mapped_works, 'work')} of #{works})#{format_malformed_files(enr.malformed_files)}"
+        "  meter #{enr.matched} lines matched#{format_meter_realigned(enr)}, #{enr.unmatched} unmatched " \
+          "(#{plural(enr.mapped_works, 'work')} of #{works})#{format_meter_misfits(enr)}" \
+          "#{format_malformed_files(enr.malformed_files)}"
+      end
+
+      # The pedecerto text-checked join's census (a producer without it — the
+      # hypotactic text join — prints nothing here): lines moved off their
+      # citation to the line whose words they carry, and lines dropped
+      # because their words fit no nearby line, each with the top files.
+      def format_meter_realigned(enr)
+        return "" unless enr.respond_to?(:realigned)
+
+        " (#{enr.realigned} realigned by text#{format_meter_files(enr.realigned_by_file)})"
+      end
+
+      def format_meter_misfits(enr)
+        return "" unless enr.respond_to?(:misfits)
+
+        "; #{enr.misfits} misfits dropped#{format_meter_files(enr.misfits_by_file)}"
+      end
+
+      def format_meter_files(by_file)
+        return "" if by_file.empty?
+
+        top = by_file.sort_by { |name, count| [-count, name] }
+        shown = top.first(3).map { |name, count| "#{name} #{count}" }.join(", ")
+        more = top.size > 3 ? " +#{top.size - 3} more files" : ""
+        ": #{shown}#{more}"
       end
 
       # P45-6: the place-index tail for a pleiades sync — silent for every

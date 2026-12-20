@@ -69,6 +69,14 @@ module Nabu
     # four-word sentence is weak evidence even within one work. Short
     # cross-source matches are still RECORDED (linked = false, every copy
     # counted), so the report shows what the floor leaves double-counted.
+    # One exemption: copies that share a cuneiform TABLET (SentenceIdentity
+    # "tablet:<P-number>" — an Oracc single-tablet edition and the MTAAC
+    # annotation of that tablet) link at any length. The match is then
+    # made inside one witness read twice, where an identical short line is
+    # the same line ("iti min-eš₃-ta"); an Ur III account is mostly lines
+    # of one to four words, so the floor would leave nearly every such
+    # line counted twice. The rare line repeated within one tablet counts
+    # max(copies per source), the rule below.
     # Words are the whitespace tokens of the text as written that carry a
     # letter or a digit (word_count): a script written without spaces
     # measures as one word and never links — deliberate coarseness (no gold
@@ -340,16 +348,20 @@ module Nabu
       # one text (SentenceIdentity) decide together, a lone copy stands
       # apart.
       def decide(group, ranks, tokens)
-        roots = SentenceIdentity.components(group.map { |row| tokens.fetch(row[:passage_id], []) })
-        group.each_index.group_by { |index| roots[index] }.values
-             .flat_map { |indexes| decide_component(indexes.map { |index| group[index] }, ranks) }
+        lists = group.map { |row| tokens.fetch(row[:passage_id], []) }
+        roots = SentenceIdentity.components(lists)
+        group.each_index.group_by { |index| roots[index] }.values.flat_map do |indexes|
+          exemplar = SentenceIdentity.exemplar?(indexes.map { |index| lists[index] })
+          decide_component(indexes.map { |index| group[index] }, ranks, exemplar: exemplar)
+        end
       end
 
       # One component's rows: linked when it spans sources and is long
-      # enough; then copies counted per the precedence rule (class note).
-      def decide_component(component, ranks)
+      # enough — or is one tablet's line (+exemplar+, the floor waived:
+      # class note); then copies counted per the precedence rule.
+      def decide_component(component, ranks, exemplar: false)
         by_source = component.group_by { |row| row[:source_id] }.sort_by { |source_id, _| ranks.fetch(source_id) }
-        linked = component.first[:words] >= MIN_WORDS && by_source.size > 1
+        linked = by_source.size > 1 && (exemplar || component.first[:words] >= MIN_WORDS)
         counted_so_far = 0
         by_source.flat_map do |_source_id, copies|
           discount = linked ? [copies.size, counted_so_far].min : 0

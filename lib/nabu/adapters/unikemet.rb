@@ -5,7 +5,7 @@ require_relative "../hieroglyphs"
 module Nabu
   module Adapters
     # Unikemet — Unicode's normative Egyptian Hieroglyph data file
-    # (Unikemet.txt, a UCD member since 15.0; 5,067 signs at 17.0 with
+    # (Unikemet.txt, a UCD member since 15.0; 5,067 signs at 18.0 with
     # Gardiner-plus catalog codes, descriptions, functions, phonetic values
     # and the JSesh/Hieroglyphica/IFAO concordances), registered as a
     # FEATURE MODULE (the osl shape): discover mints NO documents, no
@@ -15,10 +15,25 @@ module Nabu
     #
     # == fetch: one flat file on the VERSIONED release URL
     #
-    # The cigs posture, not Unihan's /latest/: /Public/17.0.0/ is immutable,
+    # The cigs posture, not Unihan's /latest/: /Public/18.0.0/ is immutable,
     # so the pin never drifts under us. A new Unicode release (annual
-    # cadence, next 18.0) is a NEW pin the owner re-points — sync_policy
+    # cadence, next 19.0) is a NEW pin the owner re-points — sync_policy
     # manual.
+    #
+    # == 17.0 → 18.0 (Unikemet-18.0.0.txt, dated 2026-05-19; diffed against
+    # the held 17.0 file 2026-12-20)
+    #
+    # Same 5,067 codepoints (0 added, 0 removed), same twelve kEH_* fields,
+    # same line format. What moved: kEH_UniK lost its "HJ " prefix on 2,785
+    # signs ("HJ N046" → "N046"; 13 further UniK values renumbered).
+    # kEH_JSesh (UAX #57 now cites JSesh 7.9): 3,843 → 3,860 values — 28
+    # codepoints gained a code, 11 lost theirs, 7 changed theirs. Nine codes
+    # now name a different codepoint (F10 U+13108 → U+13B83, N37A, B1K/B1J
+    # swapped, B28, M3E, N36D, O190, T60) and seven codes that met a JSesh
+    # record name no codepoint at all (B7 on U+13057, E34B, U23A,
+    # US1V33AEXTU, H44, I70A, U13A); F10 and B7 are the frequent ones in the
+    # held corpora. Census at 18.0: kEH_Desc 4,395 · kEH_Func 4,384 ·
+    # kEH_FVal 4,218 · kEH_JSesh 3,860 · kEH_HG 3,752 · kEH_IFAO 2,726.
     #
     # == License (https://www.unicode.org/license.txt, verbatim opening)
     #
@@ -27,7 +42,7 @@ module Nabu
     # documentation…" (MIT-style) → class open. The same license class as
     # the held Unihan source.
     class Unikemet < Nabu::Adapter
-      DUMP_URL = "https://www.unicode.org/Public/17.0.0/ucd/Unikemet.txt"
+      DUMP_URL = "https://www.unicode.org/Public/18.0.0/ucd/Unikemet.txt"
       FILENAME = Nabu::Hieroglyphs::FILE
 
       MANIFEST = Nabu::SourceManifest.new(

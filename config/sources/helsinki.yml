@@ -1,0 +1,25 @@
+helsinki:   # 02-sources row 590
+  adapter: Nabu::Adapters::Helsinki
+  adopted: "2026-12-20"
+  axes: [germanic]
+  wired: true   # bin/nabu sync helsinki — ONE LLDS GET, 9,771,565 B (sha256 pinned in
+                 # the adapter). EXPECT (whole-file dry parse through the adapter,
+                 # 2026-12-20) 432 documents (ang 150 · enm 144 · en 138) / 24,065
+                 # passages, 0 errored, 0 skipped. Eyeball nabu show
+                 # urn:nabu:helsinki:CODOCU1.HARM3 and urn:nabu:helsinki:CEOFFIC1.HENRY
+                 # (the I,239~2 citation), probe nabu search with a decoded string
+                 # (Berchtwulf cyning sile Forðrede), then flip.
+  # The Helsinki Corpus of English Texts, diachronic part (University of
+  # Helsinki, 1991): about 1.57M words of English, c. 730–1710, in coded
+  # samples — Old English (O1–O4), Middle English (M1–M4), Early Modern
+  # English (E1–E3) — every text with the compilers' header (period,
+  # dialect, verse/prose, text type, author, audience). The original
+  # COCOA-coded plain-text edition from the Oxford Text Archive deposit
+  # (LLDS 20.500.14106/1477; no TEI edition is offered there): one document
+  # per text identifier, one passage per page/line reference of the source
+  # edition. LICENSE: the record's "Academic Use" (OTA User Agreement:
+  # personal copies for non-commercial research or teaching; the rights
+  # statement: non-commercial use only with prior permission of the
+  # depositor) → research_private, as the York corpora from the same host.
+  # Frozen deposit (1991 release, Last-Modified 2022-08-31).
+  sync_policy: frozen

@@ -7,6 +7,8 @@ module Nabu
   # identity — no lect facet row, the LectFacets "no row means identity"
   # invariant. The sync report prints it as one line, so lect-staging
   # progress is visible at exactly the moment new documents arrive.
+  # +codes+ names the stage-bearing codes that still hold such documents
+  # (a code whose every document is staged is not part of the gap).
   #
   # Honesty gates (silence over noise): languages with
   # no minted stages never count (0-unstaged there is the healthy steady
@@ -32,8 +34,8 @@ module Nabu
 
       scope = docs.where(language: codes)
       stageable = scope.count
-      staged = scope.where(staged_exists(catalog)).count
-      Census.new(unstaged: stageable - staged, stageable: stageable, codes: codes)
+      bare = scope.exclude(staged_exists(catalog))
+      Census.new(unstaged: bare.count, stageable: stageable, codes: bare.distinct.select_map(:language).sort)
     end
 
     # A document counts as staged when ANY lect facet row exists for it —

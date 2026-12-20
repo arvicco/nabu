@@ -18,10 +18,13 @@ module Nabu
   # asset is canonical/jsesh-signs/signs_description.xml.
   #
   # The join to Unicode is the code itself: the file carries no
-  # codepoints, and Unikemet's kEH_JSesh field spells the same code — 3,769
-  # of the 6,800 JSesh codes meet a Unikemet codepoint at the pinned file
-  # (measured 2026-11-29); the other 3,031 are JSesh-only signs, served on
-  # the code lane of the Egyptian card.
+  # codepoints, and Unikemet's kEH_JSesh field spells the same code (each
+  # space-delimited token is one code). Against Unicode 18.0 (measured
+  # 2026-12-20, per token, with this pinned file): 3,786 of the 6,800
+  # JSesh codes meet a Unikemet codepoint; the other 3,014 are JSesh-only
+  # signs, served on the code lane of the Egyptian card; 76 Unikemet codes
+  # (47 of them the NL/NU nome series) have no JSesh record. At 17.0 the
+  # same count gave 3,773 / 3,027 / 72.
   #
   # Element census at the pin (2026-11-29): 6,800 <sign>, 2,954
   # <variantOf>, 5,017 <contains>, 2,630 <hasTransliteration>, 14,702

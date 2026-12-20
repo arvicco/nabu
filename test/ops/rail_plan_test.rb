@@ -81,6 +81,15 @@ class RailPlanTest < Minitest::Test
                                                    suspended: "await upstream OCR serving"))
   end
 
+  # A lane parked on the operator's word.
+  class EtaAdapter
+    include PacedLanes
+
+    LANE = PC::Spec.new(name: "eta", ledger_file: ".eta.json", classes: { denied: "denied" }, delay: 0, slice: 1,
+                        schedule: PC::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 3,
+                                                   parked: "the operator's word"))
+  end
+
   # Not on the rail at all.
   class PlainAdapter
     NAME = "plain"
@@ -236,6 +245,27 @@ class RailPlanTest < Minitest::Test
     out = Nabu::Ops::RailPlan.render(result)
     assert_match(/^suspended \(declared in code — skipped\): zeta \(await upstream OCR serving\)$/, out)
     refute_match(/rail:step\[zeta\]/, out)
+  end
+
+  def test_a_parked_source_is_skipped_with_its_reason
+    registry = Nabu::SourceRegistry.new([entry("alpha", AlphaAdapter), entry("eta", EtaAdapter)])
+    measure_all
+    result = plan(registry: registry)
+    assert_equal [["eta", "the operator's word"]], result.parked
+    assert_empty result.suspended
+    refute_includes result.all_sources.map(&:slug), "eta", "a parked source plans no step"
+    out = Nabu::Ops::RailPlan.render(result)
+    assert_match(/^parked \(declared in code on the operator's word — skipped\): eta \(the operator's word\)$/, out)
+    refute_match(/rail:step\[eta\]/, out)
+    assert_equal({ "alpha" => nil, "eta" => "the operator's word" }, Nabu::Ops::RailPlan.parkings(registry))
+    assert_equal({ "alpha" => nil, "eta" => nil }, Nabu::Ops::RailPlan.suspensions(registry))
+  end
+
+  def test_a_parking_must_name_its_reason
+    assert_raises(ArgumentError) do
+      PC::Schedule.new(cadence: :per_phase, slices_per_phase: 1, stop_after_zero_slices: 1, parked: "")
+    end
+    refute_predicate PC::Schedule.new(cadence: :per_phase, slices_per_phase: 1, stop_after_zero_slices: 1), :parked?
   end
 
   def test_the_suspension_map_names_every_schedule_declaring_source

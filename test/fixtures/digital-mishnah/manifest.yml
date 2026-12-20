@@ -1,0 +1,92 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Element-level trims of the umd-mith/mishnah-data witness files (header
+# whole, the listed <ab> elements kept) plus whole rejected-grain
+# specimens. adapter_test stays null (trimmed files).
+source: digital-mishnah
+adapter_test:
+retrieved: '2026-12-20'
+files:
+- path: build.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/build.xml
+  whole: true
+  trim: none
+- path: mishnah/P00002/P00002-0410.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/P00002/P00002-0410.xml
+  whole: true
+  trim: none
+- path: mishnah/P1143297-eSc.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/P1143297-eSc.xml
+  whole: false
+  trim: ab P1143297-eSc.1.1.1.1-2; header whole
+- path: mishnah/P179204.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/P179204.xml
+  whole: false
+  trim: ab P179204.1.1.1.1-3; header whole
+- path: mishnah/S00483.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/S00483.xml
+  whole: false
+  trim: ab S00483.1.1.1.1-3 and S00483.6.8.5.2; header whole
+- path: mishnah/S01719.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/S01719.xml
+  whole: true
+  trim: none
+- path: mishnah/S07326.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/S07326.xml
+  whole: false
+  trim: ab S07326.1.1.1.1-3, S07326.3.01.12.01, S07326.3.1.12.2, S07326.3.8.1.1; header
+    whole
+- path: mishnah/S07406.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/S07406.xml
+  whole: false
+  trim: ab S07406.1.1.1.1-2, S07406.3.5.1.1, S07406.3.5.1.1d (both text elements);
+    header whole
+- path: mishnah/collations/3.1.11.1.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/collations/3.1.11.1.xml
+  whole: true
+  trim: none
+- path: mishnah/index-m.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/index-m.xml
+  whole: false
+  trim: ab index-m.1.1.1.1; header whole
+- path: mishnah/index.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/index.xml
+  whole: false
+  trim: the first order's first tractate
+- path: mishnah/ref-t/ref-t-0110.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/ref-t/ref-t-0110.xml
+  whole: true
+  trim: none
+- path: mishnah/ref.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/ref.xml
+  whole: false
+  trim: ab ref.1.1.1.1; header whole
+- path: mishnah/ref/ref-0211.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/ref/ref-0211.xml
+  whole: true
+  trim: none
+- path: mishnah/w-sep/S05134-w-sep.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/w-sep/S05134-w-sep.xml
+  whole: true
+  trim: none
+- path: ography/places.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/ography/places.xml
+  whole: false
+  trim: the first 3 children of each listPlace
+- path: standoff/mtalignment/mtalignment-6.1.21.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/standoff/mtalignment/mtalignment-6.1.21.xml
+  whole: true
+  trim: none
+- path: tei-facs/facs-jpg_0033.jpg.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/tei-facs/facs-jpg_0033.jpg.xml
+  whole: false
+  trim: the first 6 children of each surface
+- path: tosefta/S00040/S00040-0110.xml
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/tosefta/S00040/S00040-0110.xml
+  whole: true
+  trim: none
+- path: txt/vilna-plain-2.11.txt
+  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/txt/vilna-plain-2.11.txt
+  whole: true
+  trim: none

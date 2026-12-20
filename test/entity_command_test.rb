@@ -38,6 +38,31 @@ class EntityCommandTest < Minitest::Test
     end
   end
 
+  # A name no edition marks is not a name absent from the library: most
+  # Greek and Latin editions mark no names at all (the Perseus Greek
+  # Herodotus among them), so the empty answer says so and hands over the
+  # plain-text search that does find the word.
+  def test_no_match_says_most_editions_mark_no_names_and_points_to_search
+    with_entity_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[entity Ἀλυάττης]) }
+      assert_nil status
+      assert_match(/entity "Ἀλυάττης": no names match/, out)
+      assert_match(/most Greek and Latin editions mark no names/, out)
+      assert_match(/nabu search Ἀλυάττης/, out, "the plain-text search, ready to paste")
+    end
+  end
+
+  # The help must not promise what the held editions cannot deliver: its
+  # examples and its description state which editions mark names.
+  def test_help_states_which_editions_mark_names
+    out, = run_cli(%w[help entity])
+    assert_match(/most Greek and Latin editions mark no names/, out)
+    assert_match(/Herodotus/, out, "the commonest disappointment is named")
+    assert_match(/nabu search/, out, "the help points to what does find the word")
+    refute_match(/nabu entity Κροῖσος\s+# every passage naming Croesus/, out,
+                 "the old first example promised Croesus in the Greek Herodotus, which marks no names")
+  end
+
   def test_entity_identity_shows_beside_the_surface
     with_entity_corpus do |config|
       out, _err, status = with_config(config) { run_cli(["entity", "macarius of egypt"]) }

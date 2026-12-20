@@ -20,6 +20,14 @@ files:
     copied: 2026-07-29
     whole: false
     trim: header lines 1-17, 63-64, 147-151 + the |A.BARA₂| |A×AN| |A×GAN₂@t| AK |AN.SAG@g| |IGI.DIB| MIN |MIN.MIN| |NU×U@c| ŠEŠ |ŠEŠ.AB| |ŠEŠ.KI| |UD.ŠEŠ.KI| sign blocks + @compoundonly |MIN×IGI| + the @pcun 1(N01@f) block, at upstream commit 7749a4bd8589491b987ab3da31660ef4abca5012
+  - path: f10-excerpt.asl
+    refetchable: false
+    provenance: local-trim
+    reason: a second, separate excerpt of the held canonical/osl/00lib/osl.asl (CC0 with the repo), whole lines byte-verbatim — the header and the codepoint-less F₁₀ sign block, whose name is also a Gardiner/JSesh hieroglyph code (README.md); re-acquiring = re-sync osl and re-cut the same lines
+    upstream: https://raw.githubusercontent.com/oracc/osl/master/00lib/osl.asl
+    copied: 2026-12-20
+    whole: false
+    trim: "lines 1-5 + a blank separator + the F₁₀ sign block (lines 11359-11363), at upstream commit 7749a4bd8589491b987ab3da31660ef4abca5012"
   - path: 00etc/cdli_sign_readings.tsv
     refetchable: false
     provenance: local-trim

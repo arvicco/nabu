@@ -13,19 +13,33 @@ module Nabu
     # aligned rows — not a new lookup model, so the P11-8 range grammar and the
     # P15-8 --long rule compose for free.
     #
-    # == Why RAW tokens, within one (language, script) cell only
+    # == Compared after the search fold, printed verbatim
     #
-    # The conventions-§9 search fold does NOT bridge scripts: Cyrillic stays
-    # Cyrillic while a Helsinki-ASCII transliteration merely downcases — and
-    # downcasing DESTROYS information (Helsinki S=š vs s, E=ę vs e collapse).
-    # A folded-token diff across the Cyrillic-vs-Helsinki boundary would be 100%
-    # noise; a folded diff even between two Helsinki witnesses conflates real
-    # variants. So collation diffs RAW tokens (punctuation-only tokens dropped,
-    # every diacritic marker kept verbatim), and only between witnesses that
-    # share BOTH language AND Unicode script — the measured collatable cell.
-    # A same-work witness in a DIFFERENT script (the PROIEL Cyrillic Marianus
-    # beside the Helsinki CCMH codices) renders undiffed, aligned but honestly
-    # labelled "not collated — different transcription system".
+    # Tokens are COMPARED by the key the search would match them by: the
+    # conventions-§9 search form of the token for the cell's language
+    # (Normalize.search_form — case, accents and breathings, final sigma,
+    # the per-language rules), with punctuation removed (the search
+    # tokenizer never sees it: SBLGNT's ⸂ ⸃, a trailing full stop) and, for
+    # Greek, the CNTR suspension overline ¯ read as the ν it stands for
+    # (COMPARE_EXTRAS). Without this the unaccented lower-case majuscule
+    # transcriptions differ from an accented edition in every word, and the
+    # real variants drown. The PRINTED readings are always the witness's own
+    # tokens; differences that vanish under the fold (spelling only) are kept
+    # apart on Reading#orthography, shown only on request.
+    #
+    # The exception is a CASE-SIGNIFICANT transcription: Helsinki ASCII
+    # writes letters with capitals and symbols (S = š, E = ę, O = ǫ, I = ь),
+    # so downcasing would conflate real variants. A cell where any witness
+    # shows a capital after a lower-case letter inside a word (pridO, ZIlamI)
+    # is compared VERBATIM (raw tokens, as before), stated on Cell#comparison.
+    #
+    # The fold still does NOT bridge scripts (Cyrillic stays Cyrillic while
+    # Helsinki merely downcases), so comparison happens only between
+    # witnesses that share BOTH language AND Unicode script — the measured
+    # collatable cell. A same-work witness in a DIFFERENT script (the PROIEL
+    # Cyrillic Marianus beside the Helsinki CCMH codices) renders undiffed,
+    # aligned but honestly labelled "not collated — different transcription
+    # system".
     #
     # == Grouping: (language, script), argued
     #
@@ -89,21 +103,49 @@ module Nabu
       PUNCT_ONLY = /\A[\p{P}\p{S}\p{Z}]+\z/
       private_constant :PUNCT_ONLY
 
+      # Comparison-only folds on top of the search form, keyed by primary
+      # language subtag. grc: CNTR writes ¯ (U+00AF) for a suspended nu
+      # (φερο¯τεσ, παραλυτικο¯ — the MES grammar's "terminating-nu
+      # overline"); the stored search form keeps it, so a comparison must
+      # read it as ν or every such word is a false variant. Collation-only by
+      # design: moving it into the search fold changes the stored search
+      # column and needs a rebuild.
+      COMPARE_EXTRAS = { "grc" => ->(key) { key.tr("¯", "ν") } }.freeze
+      private_constant :COMPARE_EXTRAS
+
+      # A capital after a lower-case letter inside a word: the mark of a
+      # case-significant transcription (Helsinki pridO, ZIlamI, nosEqe).
+      CASE_SIGNIFICANT = /\p{Ll}\p{Lu}/
+      private_constant :CASE_SIGNIFICANT
+
       # One word-level edit of a witness against its cell's base, in base order:
-      #   :sub  base tokens the witness REPLACES (with `witness` tokens)
-      #   :del  base tokens the witness OMITS (nothing in their place)
-      #   :ins  tokens the witness INSERTS (absent from the base)
-      Edit = Data.define(:op, :base, :witness)
+      #   :sub   base tokens the witness REPLACES (with `witness` tokens)
+      #   :del   base tokens the witness OMITS (nothing in their place)
+      #   :ins   tokens the witness INSERTS (absent from the base)
+      #   :move  base tokens the witness has in ANOTHER place (a word-order
+      #          variant: an omission and an addition of the same folded
+      #          tokens); `after` is the witness token they now follow (nil
+      #          when they open the witness)
+      #   :orth  (Reading#orthography only) tokens equal after the fold but
+      #          spelled differently
+      # Tokens are always the readings' own, never their folded keys.
+      Edit = Data.define(:op, :base, :witness, :after) do
+        def initialize(after: nil, **fields) = super
+      end
 
       # A witness collated against the base: its label + effective license +
-      # source, its divergences (empty ⇒ identical to base), its full raw tokens
-      # (rendered only under --long), whether it IS the base row, and the
-      # passage urns its text comes from (the exporter's row identity).
-      Reading = Data.define(:label, :license_class, :source_slug, :is_base, :edits, :tokens, :urns)
+      # source, its divergences (empty ⇒ agrees with the base after the fold),
+      # its spelling-only differences (:orth edits; empty in a verbatim cell),
+      # its full raw tokens (rendered only under --long), whether it IS the
+      # base row, and the passage urns its text comes from (the exporter's row
+      # identity).
+      Reading = Data.define(:label, :license_class, :source_slug, :is_base, :edits, :orthography, :tokens, :urns)
 
       # A same-(language, script) cell of ≥2 witnesses collated against a base.
       # `readings` lead with the base row, then the rest in registry order.
-      Cell = Data.define(:language, :script, :base_label, :readings)
+      # `comparison` is :folded (tokens compared by their search form) or
+      # :verbatim (a case-significant transcription — raw tokens).
+      Cell = Data.define(:language, :script, :base_label, :comparison, :readings)
 
       # A witness that could NOT be collated, rendered undiffed and honestly:
       #   :cross_script — a same-language witness in a DIFFERENT script exists,
@@ -197,16 +239,24 @@ module Nabu
 
       def build_cell(language, script, members, base)
         base_witness = members.find { |witness| base_match?(witness, base) } || members.first
+        comparison = members.any? { |witness| witness_text(witness).match?(CASE_SIGNIFICANT) } ? :verbatim : :folded
         base_tokens = tokens_of(base_witness)
+        base_keys = keys_of(base_tokens, language, comparison)
         readings = members.map do |witness|
           is_base = witness.equal?(base_witness)
+          tokens = tokens_of(witness)
+          edits, orthography = if is_base
+                                 [[], []]
+                               else
+                                 diff(base_tokens, base_keys, tokens, keys_of(tokens, language, comparison))
+                               end
           Reading.new(label: witness.label, license_class: witness.license_class,
-                      source_slug: witness.source_slug, is_base: is_base,
-                      edits: is_base ? [] : diff(base_tokens, tokens_of(witness)),
-                      tokens: tokens_of(witness), urns: urns_of(witness))
+                      source_slug: witness.source_slug, is_base: is_base, edits: edits,
+                      orthography: orthography, tokens: tokens, urns: urns_of(witness))
         end
         ordered = readings.select(&:is_base) + readings.reject(&:is_base)
-        Cell.new(language: language, script: script, base_label: base_witness.label, readings: ordered)
+        Cell.new(language: language, script: script, base_label: base_witness.label, comparison: comparison,
+                 readings: ordered)
       end
 
       # -- tokens & scripts --------------------------------------------------------
@@ -223,6 +273,21 @@ module Nabu
         witness_text(witness).split(/\s+/).reject { |token| token.empty? || token.match?(PUNCT_ONLY) }
       end
 
+      # The comparison keys of +tokens+: the tokens themselves in a verbatim
+      # cell, else each token's search form for +language+ with punctuation
+      # removed and the language's COMPARE_EXTRAS applied. A token that folds
+      # to nothing keeps itself as its key (never silently equal to another).
+      def keys_of(tokens, language, comparison)
+        return tokens if comparison == :verbatim
+
+        extra = COMPARE_EXTRAS[Normalize.primary_subtag(language)]
+        tokens.map do |token|
+          key = Normalize.search_form(token, language: language).gsub(/\p{P}/, "")
+          key = extra.call(key) if extra
+          key.empty? ? token : key
+        end
+      end
+
       # The majority Unicode script of +text+ (counting characters), or "Other"
       # when none of the named scripts appear — the honest fallback rather than a
       # wrong guess.
@@ -233,15 +298,54 @@ module Nabu
 
       # -- word-level LCS diff -----------------------------------------------------
 
-      # The apparatus of +other+ against +base+: a list of Edits (agreements
-      # elided). A classic LCS backtrack yields per-token equal/delete/insert
-      # ops; adjacent non-equal ops coalesce into one Edit (a run of deletes +
-      # inserts is a substitution; deletes alone an omission; inserts alone an
-      # insertion).
-      def diff(base, other)
-        coalesce(lcs_ops(base, other))
+      # The apparatus of +other+ against +base+, as [edits, orthography]. A
+      # classic LCS backtrack over the comparison KEYS yields per-token
+      # equal/delete/insert ops (by index); adjacent non-equal ops coalesce
+      # into one Edit (a run of deletes + inserts is a substitution; deletes
+      # alone an omission; inserts alone an insertion), an omission and an
+      # insertion of the same keys pair into one :move, and adjacent equal
+      # ops whose raw tokens differ coalesce into :orth edits. Every Edit
+      # carries the raw tokens.
+      def diff(base, base_keys, other, other_keys)
+        ops = lcs_ops(base_keys, other_keys)
+        # chunk's nil key drops the op and closes the run.
+        edit_runs = ops.chunk { |kind, _, _| kind == :eq ? nil : true }.map(&:last)
+        spelling_runs = ops.chunk { |kind, i, j| true if kind == :eq && base[i] != other[j] }.map(&:last)
+        edits = pair_moves(edit_runs, base_keys, other_keys).map { |run| edit_of(run, base, other) }
+        orthography = spelling_runs.map do |run|
+          Edit.new(op: :orth, base: run.map { |_, i, _| base[i] }, witness: run.map { |_, _, j| other[j] })
+        end
+        [edits, orthography]
       end
 
+      # Pair each pure-omission run with the first unpaired pure-insertion run
+      # carrying the same keys: the word moved. The pair becomes one
+      # [:move, del_run, ins_run] entry at the omission's place; the
+      # insertion run leaves the list.
+      def pair_moves(runs, base_keys, other_keys)
+        taken = {}
+        moves = {}
+        runs.each_with_index do |run, at|
+          next unless run.all? { |kind, _, _| kind == :del }
+
+          keys = run.map { |_, i, _| base_keys[i] }
+          partner = runs.each_index.find do |other_at|
+            !taken[other_at] && runs[other_at].all? { |kind, _, _| kind == :ins } &&
+              runs[other_at].map { |_, _, j| other_keys[j] } == keys
+          end
+          next unless partner
+
+          taken[partner] = true
+          moves[at] = partner
+        end
+        runs.each_with_index.filter_map do |run, at|
+          next if taken[at]
+
+          moves.key?(at) ? [:move, run, runs[moves[at]]] : run
+        end
+      end
+
+      # Each op is [:eq | :del | :ins, base index or nil, other index or nil].
       def lcs_ops(base, other)
         table = lcs_table(base, other)
         ops = []
@@ -249,19 +353,19 @@ module Nabu
         j = other.length
         while i.positive? && j.positive?
           if base[i - 1] == other[j - 1]
-            ops << [:eq, base[i - 1], other[j - 1]]
+            ops << [:eq, i - 1, j - 1]
             i -= 1
             j -= 1
           elsif table[i - 1][j] >= table[i][j - 1]
-            ops << [:del, base[i - 1], nil]
+            ops << [:del, i - 1, nil]
             i -= 1
           else
-            ops << [:ins, nil, other[j - 1]]
+            ops << [:ins, nil, j - 1]
             j -= 1
           end
         end
-        (ops << [:del, base[i - 1], nil]) && (i -= 1) while i.positive?
-        (ops << [:ins, nil, other[j - 1]]) && (j -= 1) while j.positive?
+        (ops << [:del, i - 1, nil]) && (i -= 1) while i.positive?
+        (ops << [:ins, nil, j - 1]) && (j -= 1) while j.positive?
         ops.reverse
       end
 
@@ -279,29 +383,23 @@ module Nabu
         table
       end
 
-      def coalesce(ops)
-        edits = []
-        run = []
-        ops.each do |op|
-          if op.first == :eq
-            edits << edit_of(run) unless run.empty?
-            run = []
-          else
-            run << op
-          end
+      # An Edit from one run of ops (or a [:move, del_run, ins_run] pairing),
+      # with the readings' raw tokens.
+      def edit_of(run, base, other)
+        if run.first == :move
+          _, removed, added = run
+          first = added.first[2]
+          return Edit.new(op: :move, base: removed.map { |_, i, _| base[i] },
+                          witness: added.map { |_, _, j| other[j] }, after: first.positive? ? other[first - 1] : nil)
         end
-        edits << edit_of(run) unless run.empty?
-        edits
-      end
 
-      def edit_of(run)
-        base = run.filter_map { |op| op[1] if op.first == :del }
-        witness = run.filter_map { |op| op[2] if op.first == :ins }
-        op = if base.any? && witness.any? then :sub
-             elsif base.any? then :del
+        base_tokens = run.filter_map { |kind, i, _| base[i] if kind == :del }
+        witness_tokens = run.filter_map { |kind, _, j| other[j] if kind == :ins }
+        op = if base_tokens.any? && witness_tokens.any? then :sub
+             elsif base_tokens.any? then :del
              else :ins
              end
-        Edit.new(op: op, base: base, witness: witness)
+        Edit.new(op: op, base: base_tokens, witness: witness_tokens)
       end
 
       # -- --base resolution -------------------------------------------------------

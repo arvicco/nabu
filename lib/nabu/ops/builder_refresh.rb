@@ -18,73 +18,144 @@ module Nabu
                             :aes_titles,
                             :lemma_rollups, :works)
 
+      # The builders in run order — each one's wall time is a stage_timings
+      # row (kind KIND, scope SCOPE), with the whole pass as TOTAL.
+      STAGES = [
+        "honkoku ndl catalog",
+        "timeline",
+        "silver dates",
+        "silver meter",
+        "artifact scripts",
+        "place apply",
+        "facets",
+        "kind axis",
+        "passage facets",
+        "entity index",
+        "entry facets",
+        "lect facets",
+        "dictionary stats",
+        "derge titles",
+        "aes titles",
+        "works",
+        "lemma rollups"
+      ].freeze
+      KIND = "builders"
+      SCOPE = "corpus"
+      TOTAL = "total"
+
+      # Opens each stage on the progress reporter and times it, recording
+      # it as it ends (so a killed refresh keeps the stages it finished),
+      # and the whole pass at #finish!. A nil +ledger+ only times (the
+      # ledger convention: no ledger, no record).
+      class StageClock
+        def initialize(ledger:, clock:, progress:)
+          @ledger = ledger
+          @clock = clock
+          @progress = progress
+          @current = nil
+        end
+
+        def stage(label)
+          @progress&.stage(label)
+          now = @clock.call
+          close(now)
+          @first ||= now
+          @current = label
+          @started = now
+        end
+
+        def finish!
+          now = @clock.call
+          close(now)
+          record(TOTAL, now - @first) if @first
+        end
+
+        private
+
+        def close(now)
+          record(@current, now - @started) if @current
+          @current = nil
+        end
+
+        def record(stage, seconds)
+          Store::StageTimings.record!(@ledger, kind: KIND, scope: SCOPE, stage: stage, seconds: seconds)
+        end
+      end
+
+      MONOTONIC = -> { Process.clock_gettime(Process::CLOCK_MONOTONIC) }
+
       module_function
 
-      def run(catalog:, config:, progress: nil)
+      # +ledger+: the history ledger the builders' wall times land in
+      # (Store::StageTimings), nil = not recorded; +clock+ the seconds
+      # source (monotonic; injectable for tests).
+      def run(catalog:, config:, progress: nil, ledger: nil, clock: MONOTONIC)
         canonical_dir = config.canonical_dir
+        timer = StageClock.new(ledger: ledger, clock: clock, progress: progress)
         # The honkoku <- NDL catalog join FIRST: the facet map and the
         # timeline below project the record it writes.
-        progress&.stage("honkoku ndl catalog")
+        timer.stage("honkoku ndl catalog")
         honkoku_ndl = HonkokuNdlCatalog.new(catalog: catalog, canonical_dir: canonical_dir).run
-        progress&.stage("timeline")
+        timer.stage("timeline")
         timeline = Store::TimelineBuilder.rebuild!(catalog: catalog, canonical_dir: canonical_dir)
         # P122-1: the armed silver-date lane re-projects behind the timeline.
-        progress&.stage("silver dates")
+        timer.stage("silver dates")
         Store::SilverDates.replay!(catalog: catalog, shelf: DateShelf.present(config))
         # P152: the armed silver-meter lane re-projects (never over gold).
-        progress&.stage("silver meter")
+        timer.stage("silver meter")
         Store::SilverMeter.replay!(catalog: catalog, shelf: MeterShelf.present(config))
         # The timeline rebuild drops EVERY axis row, this lane included —
         # before 2026-10-13 only a full rebuild restored it (the refresh
         # served script-axis queries without the artifact-script rows).
-        progress&.stage("artifact scripts")
+        timer.stage("artifact scripts")
         Store::ArtifactScripts.derive!(catalog, config_path: config.artifact_scripts_path,
                                                 registry: Lects.load_default(config: config))
-        progress&.stage("place apply")
+        timer.stage("place apply")
         PlaceApply.run(catalog: catalog, canonical_dir: canonical_dir)
-        progress&.stage("facets")
+        timer.stage("facets")
         facets = Store::FacetBuilder.rebuild!(catalog: catalog,
                                               facet_map: FacetMap.load_default(config: config))
-        progress&.stage("kind axis")
+        timer.stage("kind axis")
         kinds = Store::KindBuilder.rebuild!(catalog: catalog,
                                             kinds: Kinds.load_default(config: config),
                                             progress: progress, canonical_dir: canonical_dir)
         # The passage-grain facet lane (facet_map.yml passage_fields).
-        progress&.stage("passage facets")
+        timer.stage("passage facets")
         passage_facets = Store::PassageFacetBuilder.rebuild!(catalog: catalog,
                                                              facet_map: FacetMap.load_default(config: config))
         # The inline-entity index (config/entity_index.yml's roster).
-        progress&.stage("entity index")
+        timer.stage("entity index")
         entities = Store::EntityIndex.rebuild!(catalog: catalog,
                                                sources: Store::EntityIndex.load_default(config: config))
         # The dictionary-entry facet lane (facet_map.yml entry_fields).
-        progress&.stage("entry facets")
+        timer.stage("entry facets")
         entry_facets = Store::EntryFacetBuilder.rebuild!(catalog: catalog,
                                                          facet_map: FacetMap.load_default(config: config))
         # P106-7: the lect facet joins the sanctioned in-phase
         # pass — the one rebuild-only derivation a killed rebuild could
         # strand dark corpus-wide (the 2026-09-26 incident); with it ride
         # the two cheap censuses derived in the same breath (P106-1/-5).
-        progress&.stage("lect facets")
+        timer.stage("lect facets")
         lect_rows = Store::LectFacets.rebuild!(catalog: catalog,
                                                registry: Lects.load_default(config: config),
                                                progress: progress)
-        progress&.stage("dictionary stats")
+        timer.stage("dictionary stats")
         dictionary_stats = Store::DictionaryStats.rebuild!(catalog: catalog,
                                                            lects: Lects.load_default(config: config),
                                                            shelf_dates: LectShelfDates.load_default(config: config))
-        progress&.stage("derge titles")
+        timer.stage("derge titles")
         derge_titles = E84000DergeTitles.new(catalog: catalog, canonical_dir: canonical_dir).run
         # The AES <- AED title join (same post-load mold, aed headers).
-        progress&.stage("aes titles")
+        timer.stage("aes titles")
         aes_titles = AesAedTitles.new(catalog: catalog, canonical_dir: canonical_dir).run
-        progress&.stage("works")
+        timer.stage("works")
         works = Store::WorkRegistry.rebuild!(catalog: catalog)
         # P121-2: the lemma attestation rollups LAST — they read the
         # timeline just re-projected (and the live fulltext index), so the
         # `lemma` / `language --curve/--mixing` desks follow every refresh.
-        progress&.stage("lemma rollups")
+        timer.stage("lemma rollups")
         lemma_rollups = Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path)
+        timer.finish!
         Summary.new(honkoku_ndl: honkoku_ndl, timeline: timeline, facets: facets, kinds: kinds,
                     passage_facets: passage_facets, entities: entities, entry_facets: entry_facets,
                     lect_rows: lect_rows,

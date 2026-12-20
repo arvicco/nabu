@@ -1,0 +1,43 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Files are github.com/cdli-gh/mtaac_gold_corpus at commit 66e0643e (branch
+# workflow), whole and byte-verbatim (README.md lists them and their roles).
+source: mtaac
+adapter_test: test/adapters/mtaac_test.rb
+retrieved: 2026-12-20
+files:
+  - path: morph/to_dict/P100065.conll
+    url: https://raw.githubusercontent.com/cdli-gh/mtaac_gold_corpus/66e0643efd230401210e27db353ebb6d7228b1bb/morph/to_dict/P100065.conll
+    whole: true
+    trim: none
+  - path: morph/to_dict/P100188.conll
+    url: https://raw.githubusercontent.com/cdli-gh/mtaac_gold_corpus/66e0643efd230401210e27db353ebb6d7228b1bb/morph/to_dict/P100188.conll
+    whole: true
+    trim: none
+  - path: morph/to_dict/P100723.conll
+    url: https://raw.githubusercontent.com/cdli-gh/mtaac_gold_corpus/66e0643efd230401210e27db353ebb6d7228b1bb/morph/to_dict/P100723.conll
+    whole: true
+    trim: none
+  - path: morph/to_dict/P101791.conll
+    url: https://raw.githubusercontent.com/cdli-gh/mtaac_gold_corpus/66e0643efd230401210e27db353ebb6d7228b1bb/morph/to_dict/P101791.conll
+    whole: true
+    trim: none
+  - path: morph/to_dict/P102295.conll
+    url: https://raw.githubusercontent.com/cdli-gh/mtaac_gold_corpus/66e0643efd230401210e27db353ebb6d7228b1bb/morph/to_dict/P102295.conll
+    whole: true
+    trim: none
+  - path: morph/to_dict/reduce-to-first.sh
+    url: https://raw.githubusercontent.com/cdli-gh/mtaac_gold_corpus/66e0643efd230401210e27db353ebb6d7228b1bb/morph/to_dict/reduce-to-first.sh
+    whole: true
+    trim: none
+  - path: morph/external/P216736.conll
+    url: https://raw.githubusercontent.com/cdli-gh/mtaac_gold_corpus/66e0643efd230401210e27db353ebb6d7228b1bb/morph/external/P216736.conll
+    whole: true
+    trim: none
+  - path: morph/external/P432299.conll
+    url: https://raw.githubusercontent.com/cdli-gh/mtaac_gold_corpus/66e0643efd230401210e27db353ebb6d7228b1bb/morph/external/P432299.conll
+    whole: true
+    trim: none
+  - path: morph/to_annotate/P456808.conll
+    url: https://raw.githubusercontent.com/cdli-gh/mtaac_gold_corpus/66e0643efd230401210e27db353ebb6d7228b1bb/morph/to_annotate/P456808.conll
+    whole: true
+    trim: none

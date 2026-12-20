@@ -760,6 +760,20 @@ class KindsTest < Minitest::Test
                  "an object description is a reviewed non-claim"
   end
 
+  # The 2026-12 Oracc CC0 wave: the genre labels its catalogues (and its
+  # declared project genres) bring that the map did not cover.
+  def test_shipped_oracc_folds_the_2026_12_wave_genres
+    shipped = shipped_kinds
+    { ["oracc", "Astronomical Diary"] => ["scholarly/astronomy"],
+      %w[oracc Metrological] => %w[lexical scholarly/mathematics],
+      ["oracc", "Lexical & Mathematical"] => %w[lexical scholarly/mathematics],
+      ["oracc", "Emesal Liturgy"] => %w[hymn-prayer/lament ritual/liturgy],
+      %w[oracc Medical] => ["scholarly/medicine"],
+      ["oracc", "royal inscription"] => ["royal"] }.each do |(slug, value), want|
+      assert_equal want, shipped.normalize(slug, value).sort, "#{slug} #{value.inspect}"
+    end
+  end
+
   # P116 R4 (owner-ruled 2026-10-10): the Bactrian corpus's own
   # six-genre CONTENTS list folds onto the ruled heads through the genre
   # facet (census 2026-10-10, 123 docs: 70 letters / 32 dated / 8
@@ -1131,6 +1145,15 @@ class KindsTest < Minitest::Test
     assert_equal "hagiography/vita", shipped.source_kind("scat")
     assert_equal ["theology/polemic"], shipped.normalize("etcbc-syriac", "Eprx")
     assert_equal ["oratory"], shipped.normalize("noscemus", "Oration")
+  end
+
+  # The two single-work Perseus sources: no genre field upstream (no
+  # textClass), each the edition and translation of one known work — a
+  # whole-source declaration replaces the old pending posture.
+  def test_shipped_single_work_perseus_sources_declare_their_kind
+    shipped = shipped_kinds
+    assert_equal "literary/narrative/epic", shipped.source_kind("perseus-anglit")
+    assert_equal "literary/poetry/lyric", shipped.source_kind("perseus-farsilit")
   end
 
   def shipped_kinds

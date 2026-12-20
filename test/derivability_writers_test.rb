@@ -211,12 +211,6 @@ class DerivabilityWritersTest < Minitest::Test
   # issue page XML under issues/<oid>.xml (tmp+rename); its
   # .niupepa-crawl.json ledger is written by the paced-crawl engine — the
   # same crawl law kind.
-  # The bokselskap adapter writes canonical/bokselskap/ inside
-  # Adapter#fetch: the two census pages under catalog/ (the catalogue and
-  # the download page, written only after the download page's truncation
-  # defense) and the edition zips under editions/<slug>.zip (tmp+rename);
-  # its .bokselskap-crawl.json ledger is written by the paced-crawl engine
-  # — the same crawl law kind.
   # The comma adapter writes canonical/comma/ inside Adapter#fetch: the
   # dataset card (dataset-card.md), the vendored selection
   # (selection.json, written last), the sample scope's verbatim upstream
@@ -250,6 +244,10 @@ class DerivabilityWritersTest < Minitest::Test
   # its dated .ntvmr-census.json manifest, and the transcript TEI under
   # transcripts/<docID>.xml (tmp+rename); its .ntvmr-crawl.json ledger is
   # written by the paced-crawl engine — the same crawl law kind.
+  # The igntp adapter writes canonical/igntp/ inside Adapter#fetch: the
+  # deposit zip's NT_GRC_*_Eph.xml members under eph/ (tmp+rename; a held
+  # file with other bytes is copied into the attic first) and its
+  # .igntp-fetch.json pin record — the zip-fetch law kind.
   # credentials (Nabu::Credentials) writes ONE instance file,
   # local/config/credentials.yml (tmp born mode 600 + chmod + rename),
   # driven only by the `nabu creds set` gateway — the local/config
@@ -451,10 +449,17 @@ class DerivabilityWritersTest < Minitest::Test
   # generation's marker file and prunes old generations on the BACKUP
   # VOLUME — a copy of the library kept outside the tree, never the
   # library's own state (the box-transfer kind, like reconstruction/).
+  # ops/coverage_yardstick writes its dated coverage table into the
+  # caller-named output directory (`rake coverage:yardstick`), and
+  # ops/scenario_run writes its dated scenario tally into the
+  # caller-named output path (`rake scenarios:run`) — both the
+  # runner/caller-named-output law kind, generated reports, never a
+  # permanent folder's state.
   WRITER_ALLOWLIST = %w[
     nabu/backup/generations.rb
     nabu/store/text_normalized_diet.rb
     nabu/ops/rebuild_census.rb nabu/ops/db_snapshot.rb
+    nabu/ops/coverage_yardstick.rb nabu/ops/scenario_run.rb
     nabu/index_watcher.rb
     nabu/ops/reconstruction/manifest.rb
     nabu/demo_build.rb
@@ -507,9 +512,9 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/mnc_wikisource.rb nabu/adapters/shiratori_shm.rb nabu/adapters/nb_no.rb
     nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
-    nabu/adapters/arak29_bible.rb nabu/adapters/bokselskap.rb nabu/adapters/comma.rb
+    nabu/adapters/arak29_bible.rb nabu/adapters/comma.rb
     nabu/adapters/nrich_geumseokmun.rb nabu/adapters/hawramani_lexicon.rb
-    nabu/adapters/e_rara.rb nabu/adapters/rea.rb
+    nabu/adapters/e_rara.rb nabu/adapters/rea.rb nabu/adapters/igntp.rb
     nabu/language_shelf.rb nabu/lemma_shelf.rb nabu/date_shelf.rb nabu/meter_shelf.rb
     nabu/library_shelf.rb nabu/note_shelf.rb
     nabu/source_shelf.rb nabu/ingest.rb
@@ -631,9 +636,12 @@ class DerivabilityWritersTest < Minitest::Test
   # whether a crawl approval stands; ops/run_approval_check only reads
   # (boards:check's idle-approval note); ops/reconstruction/carry
   # closes the open runs of a box-transfer COPY's approvals (carry_open_runs!)
-  # and names one crawl source's approval files for a scoped copy.
-  RUN_APPROVAL_OPENERS = %w[nabu/cli/runs.rb nabu/ops/long_runs.rb nabu/ops/reconstruction/carry.rb
-                            nabu/ops/run_approval_check.rb nabu/ops/run_roster.rb nabu/ops/trickle.rb].freeze
+  # and names one crawl source's approval files for a scoped copy;
+  # ops/desk_report only reads (the desk report's idle/stopped approvals
+  # section).
+  RUN_APPROVAL_OPENERS = %w[nabu/cli/runs.rb nabu/ops/desk_report.rb nabu/ops/long_runs.rb
+                            nabu/ops/reconstruction/carry.rb nabu/ops/run_approval_check.rb
+                            nabu/ops/run_roster.rb nabu/ops/trickle.rb].freeze
 
   def test_run_approvals_write_only_through_their_gateway
     named = grep_files(%r{DIRNAME = "run_approvals"|"config", "run_approvals"|config/run_approvals"})

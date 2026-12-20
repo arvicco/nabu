@@ -843,5 +843,84 @@ module Query
       assert_nil define("λόγος").first.facets
       assert_empty define("μῆνις").first.facets
     end
+
+    # -- the declared ranking (config/define_ranking.yml) ------------------------
+    # Rows below copy the live shelf's headwords, entry ids and glosses for
+    # the lookups the rule was written against.
+
+    def shelf_entry(slug, headword, entry_id:, gloss: nil, language: "grc", title: slug)
+      dict = @catalog[:dictionaries].where(slug: slug).get(:id) ||
+             @catalog[:dictionaries].insert(source_id: @source.id, slug: slug, title: title, language: language)
+      @catalog[:dictionary_entries].insert(
+        dictionary_id: dict, urn: "urn:nabu:dict:#{slug}:#{entry_id}", entry_id: entry_id, key_raw: headword,
+        headword: headword, headword_folded: Nabu::Normalize.search_form(headword, language: language),
+        gloss: gloss, body: "#{headword} #{gloss}", content_sha256: "x", revision: 1, withdrawn: false
+      )
+    end
+
+    def seed_menis_rivals
+      shelf_entry("bailly", "μῆνις", entry_id: "μῆνις ²", gloss: "Mènis")
+      shelf_entry("bailly", "μῆνις", entry_id: "μῆνις:1", gloss: "Mènis")
+      shelf_entry("bailly", "μῆνις", entry_id: "μῆνις:2", gloss: "colère durable, ressentiment")
+    end
+
+    # Scenario 43: `define μῆνις --lang grc --limit 2` answered with
+    # Bailly's two kings; LSJ leads now, Bailly's common noun before them.
+    def test_lsj_leads_menis_and_baillys_names_follow_its_common_noun
+      seed_menis_rivals
+      results = define("μῆνις", lang: "grc", limit: 2)
+      assert_equal "urn:nabu:dict:lsj:n67485", results.first.urn
+      all = define("μῆνις", lang: "grc", limit: nil)
+      assert_equal ["urn:nabu:dict:lsj:n67485", "urn:nabu:dict:bailly:μῆνις:2", "urn:nabu:dict:bailly:μῆνις ²",
+                    "urn:nabu:dict:bailly:μῆνις:1"], all.map(&:urn)
+      assert_equal [false, false, true, true], all.map(&:name)
+    end
+
+    # Scenario 42: `define aqua --lang lat --limit 8` printed seven Du Cange
+    # senses; the overview names every dictionary and the cap holds Du
+    # Cange's homographs to three.
+    def test_aqua_overview_and_the_per_dictionary_homograph_cap
+      (1..7).each { |n| shelf_entry("ducange", "AQUA", entry_id: "AQUA#{n}", gloss: "sense #{n}", language: "lat") }
+      shelf_entry("georges", "aqua", entry_id: "georges_003952", language: "lat")
+      shelf_entry("lewis-short", "ăqua", entry_id: "n3259", language: "lat")
+      lookup = Nabu::Query::Define.new(catalog: @catalog, lects: nil)
+                                  .lookup("aqua", lang: "lat", limit: 8, per_dictionary: 3)
+      assert_equal %w[lewis-short georges ducange], lookup.overview.map(&:dictionary_slug)
+      assert_equal [1, 1, 7], lookup.overview.map(&:entries)
+      assert_equal %w[ăqua aqua AQUA], lookup.overview.map(&:headword)
+      assert_equal "sense 1", lookup.overview.last.gloss
+      assert_equal %w[lewis-short georges ducange ducange ducange], lookup.entries.map(&:dictionary_slug)
+      assert_equal 9, lookup.total
+      assert_equal({ "ducange" => 4 }, lookup.capped)
+    end
+
+    # Scenario 48: `define '*bogъ' --limit 1` led with the river Bug.
+    def test_the_reconstructed_god_leads_on_its_descendants_and_the_river_comes_last
+      ids = { "bogъ:noun:1" => 13, "bogъ:noun:2" => 39, "bogъ:adj:3" => 13, "Bogъ:name" => 31 }.to_h do |entry_id, n|
+        id = shelf_entry("wiktionary-sla-pro", entry_id.split(":").first, entry_id: entry_id, language: "sla-pro")
+        n.times do |i|
+          @catalog[:dictionary_reflexes].insert(dictionary_entry_id: id, seq: i, lang_code: "cu", word: "x")
+        end
+        [entry_id, id]
+      end
+      results = define("*bogъ", limit: nil)
+      assert_equal(%w[bogъ:noun:2 bogъ:noun:1 bogъ:adj:3 Bogъ:name], results.map { |r| r.urn.split(":", 5).last })
+      assert_equal 4, ids.size
+    end
+
+    # Scenario 36: the lemma-search gloss of cyning was Toller's supplement
+    # opening; the supplement now joins the main entry and never glosses.
+    def test_a_supplement_joins_its_main_entry_and_never_glosses
+      main = { language: "ang", title: "An Anglo-Saxon Dictionary (Bosworth & Toller)" }
+      shelf_entry("bosworth-toller", "cyning", entry_id: "42433", gloss: "Add: , cynig (-eg)", **main)
+      shelf_entry("bosworth-toller", "cyning", entry_id: "7147", gloss: "a king, ruler, emperor", **main)
+      shelf_entry("wiktionary-ang", "cyning", entry_id: "cyning:noun", gloss: "king", language: "ang")
+      out = Nabu::Query::Define.new(catalog: @catalog).glosses([%w[cyning ang]])
+      assert_equal "a king, ruler, emperor", out[%w[cyning ang]]
+      results = define("cyning", lang: "ang", limit: nil)
+      assert_equal ["urn:nabu:dict:bosworth-toller:7147", "urn:nabu:dict:wiktionary-ang:cyning:noun"],
+                   results.map(&:urn)
+      assert_equal ["urn:nabu:dict:bosworth-toller:42433"], results.first.supplements.map(&:urn)
+    end
   end
 end

@@ -13,9 +13,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these seventeen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 20 December 2026)</span> |
 |---|---|---|---|---|
 | `achemenet` | texts | attribution | wired · manual | 2,774 docs / 2,774 passages |
 | `cdli` | tablet catalog | attribution | wired · manual | 353,156 docs / 2,186,961 passages |
@@ -24,7 +24,8 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 | `ebl` | tablets | nc | wired · manual | 23,288 docs / 325,728 passages |
 | `edubba-overlay` | feature module | attribution | wired · manual | nothing held yet |
 | `etcsl` | texts | nc | wired · frozen | 775 docs / 42,577 passages |
-| `oracc` | tablets | open | wired · manual | 118,367 docs / 1,800,218 passages / 211,040 entries |
+| `mtaac` | texts | open | wired · manual | 977 docs / 10,461 passages |
+| `oracc` | tablets | open | wired · manual | 122,113 docs / 1,886,954 passages / 229,208 entries |
 | `osl` | feature module | open | wired · manual | nothing held yet |
 | `pna` | feature module | attribution | wired · manual | nothing held yet |
 | `rsti` | texts | nc | wired · manual | 5,147 docs / 3,305 passages |
@@ -35,9 +36,9 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 | `wiktionary-hit` | dictionary | attribution | wired · manual | 481 entries |
 | `wiktionary-sux` | dictionary | attribution | wired · manual | 2,499 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `sux` 271,097 · `akk` 181,324 · `und` 75,105 · `qpn` 70,329 · `hit` 38,062 · `akk-x-stdbab` 24,517 · `akk-x-neoass` 18,750 · `eng` 15,798 · `qpc` 8,931 · `xeb` 6,844 … and 34 more (`nabu axis cuneiform` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 20 December 2026)</span>: `sux` 276,292 · `akk` 189,913 · `qpn` 75,275 · `und` 75,105 · `hit` 38,062 · `akk-x-stdbab` 26,018 · `akk-x-neoass` 18,750 · `eng` 17,461 · `qpc` 9,035 · `xeb` 6,844 … and 34 more (`nabu axis cuneiform` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `frm` 4 … and 24 more (`nabu axis cuneiform` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 20 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `frm` 4 … and 24 more (`nabu axis cuneiform` lists all).
 
 ## The desk's instruments
 

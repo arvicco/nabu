@@ -180,6 +180,45 @@ module Nabu
       #   (broken build, HTTP 500).
       # ≈185 MB of new zips; ~7,712 new tablet docs + 6,339 tr-en
       # fragments expected at the owner-fired first sync.
+      #
+      # The 2026-12 CC0 wave, +10 → 112 projects. Sixteen projects read CC0
+      # in their zips' metadata.json on 2026-12-10; each was re-read on
+      # 2026-12-20 from its own zip (the central directory, metadata.json,
+      # catalogue.json and corpus.json by HTTP range reads; edlex, adsd/adart1,
+      # asbp/ninmed and amgg downloaded whole), all sixteen verbatim "This
+      # data is released under the CC0 license". The three checks:
+      # * HOST. On 2026-12-10 only build-oracc.museum.upenn.edu answered
+      #   (this adapter's host and the LMU mirror timed out). On 2026-12-20
+      #   all three answered a HEAD for rinap-rinap2.zip with 200 and the
+      #   same Last-Modified and length, and every zip of the wave was read
+      #   from ZIP_BASE_URL. A timeout is no refusal, so the host order
+      #   stands unchanged (primary, then the mirror); the build host is a
+      #   third copy, not wired.
+      # * COUNTS (non-empty corpusjson per zip, 0-byte skeletons after the
+      #   plus; tr-en from metadata formats): rinap/rinap2 151 (tr-en 151),
+      #   rinap/rinap5 346 (344), adsd/adart1 89 (89), adsd/adart3 156 (156),
+      #   asbp/ninmed 158+2 (103), obel 704 (667), edlex 966+10 (13), btto
+      #   132 (45), urap 147 (129), cams/ludlul 58+1 (0) — 2,907 texts, of
+      #   which 846 edlex texts defer (below): 2,061 new tablet documents.
+      # * OVERLAP with held texts, by text id against every held project's
+      #   non-empty corpusjson: edlex 846 (dcclt 846, dcclt/ebla 8 — some in
+      #   both), rinap/rinap5 19 (epsd2/royal), btto 15 (dcclt/nineveh 12,
+      #   dcclt 2, blms 1, saao/saa20 1), cams/ludlul 9, obel 7, asbp/ninmed
+      #   1, the other four 0; no id in two wave projects. The small
+      #   overlaps are distinct editions (their transliterations differ —
+      #   sampled), the cams/gkab ruling: distinct urns. edlex is not: it is
+      #   the older build of the very edition dcclt carries (838 of the 846
+      #   share the identical transliteration), so it DEFERS (DEFERS_TO).
+      # EXCLUDED, named: saao/knpp (2,033 proxies), saao/aebp (1,769),
+      # atae/nineveh (4,726), atae/kalhu (873) and tsae (9,227) are proxy
+      # portals owning NO corpusjson — their texts belong to held saao, atae
+      # and rinap projects, or to subprojects not registered here (tsae
+      # points at riao/ria1–ria5 904 texts and rinap/rinap3–rinap4 444;
+      # atae/kalhu at atae/edubba10 54); the riao hindsight registers owners,
+      # not portals. amgg is a portal of modern articles on the gods
+      # (amgg-portal.json, an empty corpusjson/), no texts. oimea stays
+      # parked by ruling. Every licence in the wave is CC0; none left out
+      # for its licence.
       PROJECTS = %w[
         rimanum etcsri saao/saa01 rinap/rinap1 dcclt
         saao/saa02 saao/saa03 saao/saa04 saao/saa05 saao/saa06 saao/saa07
@@ -204,7 +243,37 @@ module Nabu
         hbtin cams/gkab dccmt
         cmawro/cmawr1 cmawro/cmawr2 cmawro/cmawr3 cmawro/maqlu
         ccpo obmc obta akklove suhu
+        rinap/rinap2 rinap/rinap5 adsd/adart1 adsd/adart3 asbp/ninmed
+        obel edlex btto urap cams/ludlul
       ].freeze
+
+      # project → the in-scope projects it DEFERS to: a text id one of them
+      # carries as a NON-EMPTY corpusjson is not discovered under the
+      # deferring project (skipped by rule and counted, as is its English
+      # fragment). Only for a project that repeats an incumbent's edition
+      # wholesale: edlex's 846 shared texts are the 2024 build of the same
+      # transliterations dcclt carries in its 2026 build (838 identical
+      # form for form), and the incumbent's urns are frozen. A text the
+      # incumbent only catalogues (a 0-byte file there) stays the
+      # deferring project's — that is the 120 edlex gives. Distinct
+      # editions of one tablet stay distinct urns (the cams/gkab ruling).
+      DEFERS_TO = { "edlex" => %w[dcclt dcclt/ebla] }.freeze
+
+      # project → the genre its texts take when their catalogue entry names
+      # none (the catalogue's own genre always wins). Declared from the
+      # project's own name and scope, for projects whose catalogue carries
+      # no genre field at all; folded by config/kind_map.yml like any genre.
+      PROJECT_GENRES = {
+        # the Nineveh Medical Encyclopaedia: 158 texts, all chapters of the
+        # one medical compendium
+        "asbp/ninmed" => "Medical",
+        # Old Babylonian Emesal Liturgies: 704 texts, the balag/eršemma
+        # laments of the gala priests
+        "obel" => "Emesal Liturgy",
+        # Ludlul bēl nēmeqi: 54 genre-less manuscripts of the one poem; its
+        # four composites carry upstream's "Literary"
+        "cams/ludlul" => "Literary"
+      }.freeze
 
       # Translation-crawl scope. Stage 1 (P13-4, owner 2026-07-11 "Two-stage
       # SAA-first crawl") was the saao projects; stage 2 (P14-4,
@@ -360,6 +429,7 @@ module Nabu
             next
           end
           skipped += files.count { |path| File.empty?(path) }
+          skipped += deferred_count(files, deferred_ids(workdir, project))
           skipped += orphan_fragment_count(workdir, project) if @translations
         end
         Nabu::Adapter::DiscoverySkips.new(skipped_by_rule: skipped, unrecognized: notes.size, notes: notes)
@@ -487,7 +557,7 @@ module Nabu
       # will skip. Attic activity and the per-project crawl record ride along.
       def fetch_notes(workdir, fetches, shas, crawl_notes)
         notes = shas.map do |project, sha|
-          "#{slug(project)}=#{sha[0, 12]} (#{project_counts(project_dir(workdir, project))})"
+          "#{slug(project)}=#{sha[0, 12]} (#{project_counts(workdir, project)})"
         end.join(" ")
         atticked = fetches.values.sum { |fetch| fetch.atticked.size }
         notes = "#{notes} · atticked #{atticked} upstream-deleted file(s)" if atticked.positive?
@@ -591,11 +661,13 @@ module Nabu
         body.strip == "404"
       end
 
-      def project_counts(dir)
-        files = Dir.glob(File.join(dir, "corpusjson", "*.json"))
+      def project_counts(workdir, project)
+        files = Dir.glob(File.join(project_dir(workdir, project), "corpusjson", "*.json"))
         empty = files.count { |file| File.empty?(file) }
         counts = "#{files.size - empty} texts"
-        empty.positive? ? "#{counts}, #{empty} catalog-only (empty)" : counts
+        counts = "#{counts}, #{empty} catalog-only (empty)" if empty.positive?
+        deferred = deferred_count(files, deferred_ids(workdir, project))
+        deferred.positive? ? "#{counts}, #{deferred} deferred to #{DEFERS_TO[project].join('+')}" : counts
       end
 
       def document_refs(workdir)
@@ -608,10 +680,13 @@ module Nabu
 
         check_license!(dir, project)
         members = catalogue_members(dir)
-        tablets = Dir.glob(File.join(dir, "corpusjson", "*.json")).reject { |path| File.empty?(path) }.map do |path|
+        deferred = deferred_ids(workdir, project)
+        tablets = Dir.glob(File.join(dir, "corpusjson", "*.json")).filter_map do |path|
           id = File.basename(path, ".json")
+          next if File.empty?(path) || deferred.include?(id)
+
           metadata = { "project" => slug(project), "title" => members.dig(id, :title) || id }
-          facets = member_facets(members[id])
+          facets = member_facets(members[id], project)
           metadata["facets"] = facets if facets
           catalogue = members.dig(id, :catalogue)
           metadata["catalogue"] = catalogue if catalogue
@@ -622,25 +697,43 @@ module Nabu
             metadata: metadata
           )
         end
-        tablets + translation_refs(workdir, project, dir, members)
+        tablets + translation_refs(workdir, project, dir, members, deferred)
+      end
+
+      # The text ids +project+ defers to its DEFERS_TO incumbents: every id an
+      # incumbent tree in +workdir+ carries as a non-empty corpusjson. Empty
+      # for a project that defers to none, or when no incumbent tree is
+      # there (deferral needs an incumbent that actually holds the text).
+      def deferred_ids(workdir, project)
+        Array(DEFERS_TO[project]).each_with_object(Set.new) do |incumbent, ids|
+          Dir.glob(File.join(project_dir(workdir, incumbent), "corpusjson", "*.json")).each do |path|
+            ids << File.basename(path, ".json") unless File.empty?(path)
+          end
+        end
+      end
+
+      def deferred_count(files, deferred)
+        return 0 if deferred.empty?
+
+        files.count { |path| !File.empty?(path) && deferred.include?(File.basename(path, ".json")) }
       end
 
       # One -en ref per crawled fragment whose tablet corpusjson is live
       # (file-driven — see the class Translations note); nothing when the
       # adapter was built without translations. The ref carries the sibling
       # corpusjson path (ref→label alignment) and the catalogue-derived title.
-      def translation_refs(workdir, project, dir, members)
+      def translation_refs(workdir, project, dir, members, deferred)
         return [] unless @translations
 
         Dir.glob(File.join(workdir, TRANSLATIONS_DIRNAME, slug(project), "*.html")).filter_map do |path|
           id = File.basename(path, ".html")
           corpusjson = File.join(dir, "corpusjson", "#{id}.json")
-          next nil if !File.file?(corpusjson) || File.empty?(corpusjson)
+          next nil if !File.file?(corpusjson) || File.empty?(corpusjson) || deferred.include?(id)
 
           metadata = { "project" => slug(project), "kind" => "translation",
                        "corpusjson" => File.expand_path(corpusjson),
                        "title" => "#{members.dig(id, :title) || id} (English translation)" }
-          facets = member_facets(members[id])
+          facets = member_facets(members[id], project)
           metadata["facets"] = facets if facets
           catalogue = members.dig(id, :catalogue)&.except("related")
           metadata["catalogue"] = catalogue unless catalogue.nil? || catalogue.empty?
@@ -653,14 +746,16 @@ module Nabu
         end
       end
 
-      # Crawled fragments whose tablet corpusjson is not live: translation_refs
-      # skips them (a translation without its tablet is unrenderable), so the
-      # census counts them by rule.
+      # Crawled fragments whose tablet corpusjson is not live, or whose tablet
+      # is deferred (DEFERS_TO): translation_refs skips them (a translation
+      # without its tablet is unrenderable), so the census counts them by rule.
       def orphan_fragment_count(workdir, project)
         dir = project_dir(workdir, project)
+        deferred = deferred_ids(workdir, project)
         Dir.glob(File.join(workdir, TRANSLATIONS_DIRNAME, slug(project), "*.html")).count do |path|
-          corpusjson = File.join(dir, "corpusjson", "#{File.basename(path, '.html')}.json")
-          !File.file?(corpusjson) || File.empty?(corpusjson)
+          id = File.basename(path, ".html")
+          corpusjson = File.join(dir, "corpusjson", "#{id}.json")
+          !File.file?(corpusjson) || File.empty?(corpusjson) || deferred.include?(id)
         end
       end
 
@@ -740,11 +835,12 @@ module Nabu
       # emission): the catalogue's own text-type label — 115,263
       # genre-bearing entries censused 2026-09-14 — rides beside the
       # P62-2 period through the same seam.
-      def member_facets(member)
+      def member_facets(member, project)
         facets = {}
         period = member&.dig(:period).to_s.strip
         facets["period"] = { "value" => period } unless period.empty?
         genre = member&.dig(:genre).to_s.strip
+        genre = PROJECT_GENRES[project].to_s if genre.empty?
         facets["genre"] = { "value" => genre } unless genre.empty?
         facets.empty? ? nil : facets
       end

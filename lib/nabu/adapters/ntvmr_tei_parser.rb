@@ -52,14 +52,34 @@ module Nabu
     # supplied word|partial, abbreviation nomen-sacrum|numeral, unclear
     # letters, corrected), extant (the reading with every supplied stretch
     # collapsed to "[…]", only when it differs), leiden {supplied_chars,
-    # unclear_chars, gaps} (zero counts omitted), corrections, pages (the pb
-    # n values the verse sits on) and parts (the ab count, only when > 1).
+    # unclear_chars, gaps} (zero counts omitted), corrections, margins (see
+    # below), occurrence (only when > 1), pages (the pb n values the verse
+    # sits on) and parts (the ab count, only when > 1).
     #
-    # Verses are keyed by (book, chapter, verse); every ab sharing a key
-    # merges into ONE passage in first-occurrence order. An ab whose n reads
-    # no known verse key (or carries none) falls back to the PAGE grain: its
-    # words join the page passage of the pb it opens on (key p<page n>).
-    # Letterless verses mint no passage; they are counted.
+    # Verses are keyed by (book, chapter, verse); the book's title and
+    # colophon (ab n="Eph.inscriptio" / "Eph.subscriptio") are keyed
+    # passages too (eph.inscriptio), citing no hub verse. The abs of one
+    # page-split verse (part="I" … "M" … "F", interleaved or not) merge into
+    # ONE passage; a key met again after its verse closed is a further
+    # occurrence (a lectionary's second lection, a dittography, a catena's
+    # repeated lemma) and becomes its own passage, eph.1.16.b / "EPH
+    # 1.16.B" (occurrence 2), so the first occurrence alone answers the hub
+    # and no reading is doubled. An ab whose n reads no known key (or
+    # carries none) falls back to the PAGE grain: its words join the page
+    # passage of the pb it opens on (key p<page n>). Letterless verses mint
+    # no passage; they are counted.
+    #
+    # == The IGNTP deposit files (the igntp source, census 2026-12-20)
+    #
+    # The same encoding as archived by the IGNTP: the header's licence is
+    # words only ("Attribution 4.0 International (CC BY 4.0) …" — no link;
+    # a NonCommercial statement is flagged, never read as CC BY), the
+    # title's key is the INTF Liste docID, hands sit in a sourceDesc
+    # listWit (xml:id), respStmt credits the transcribers, msFrag lists a
+    # manuscript's scattered parts. A seg outside any rdg is the margin or
+    # the space between lines (glosses, source notes, lection marks): it
+    # rides "margins" ({place, reading}), never the text; its num (chapter
+    # numbers, stichometry) and fw (page furniture) read as nothing.
     class NtvmrTeiParser
       # INTF book number (the B-prefix of ab n) → [OSIS name, sblgnt's urn
       # stem, the nt hub's work token]. NA order: B18 is Philemon, confirmed
@@ -76,14 +96,26 @@ module Nabu
       OSIS = BOOKS.to_h { |number, (osis, _, _)| [osis, number] }.freeze
       INTF_KEY = /\AB(\d{2})K(\d+)V(\d+)\z/
       OSIS_KEY = /\A([1-3]?[A-Z][a-z]+)\.(\d+)\.(\d+)\z/
+      # The book's title and colophon (the IGNTP Ephesians files: ab
+      # n="Eph.inscriptio" / "Eph.subscriptio") — keyed passages of their
+      # own that no hub verse answers.
+      PARATEXT_KEY = /\A([1-3]?[A-Z][a-z]+)\.(inscriptio|subscriptio)\z/
       GAP = "[…]"
       CC_BY = %r{creativecommons\.org/licenses/by/(\d\.\d)}
+      # The CC BY statement as words only (the IGNTP deposit headers carry no
+      # link): "Creative Commons Attribution 4.0 …" or "(CC BY 4.0)".
+      CC_BY_TEXT = /Creative Commons Attribution (\d\.\d)|\(CC BY (\d\.\d)\)/
+      # A NonCommercial statement anywhere in the availability ("Creative
+      # Commons by-nc-sa", "noncommercial re-use"): flagged, and that
+      # paragraph is the statement (never read as CC BY).
+      NONCOMMERCIAL = /by-nc|non-?commercial/i
 
-      # Elements whose content never enters the text.
-      SKIPPED = %w[note fw ex space milestone lb cb pb comment].freeze
+      # Elements whose content never enters the text. num is the margins'
+      # chapter numbers and stichometric counts (the IGNTP seg furniture).
+      SKIPPED = %w[note fw ex space milestone lb cb pb comment num].freeze
 
-      Header = Data.define(:ga, :country, :settlement, :repository, :idno, :hands, :copyright,
-                           :license_statement, :license_url, :language)
+      Header = Data.define(:ga, :key, :country, :settlement, :repository, :idno, :fragments, :hands, :credits,
+                           :edition, :copyright, :license_statement, :license_url, :noncommercial, :language)
       Verse = Data.define(:key, :urn_tail, :citation, :text, :annotations)
       Result = Data.define(:header, :verses, :letterless, :page_passages)
 
@@ -121,6 +153,8 @@ module Nabu
 
         header = nil
         @groups = {}
+        @latest = {}
+        @in_reading = false
         @page = nil
         skip_depth = nil
         reader = Nokogiri::XML::Reader(@xml)
@@ -153,18 +187,38 @@ module Nabu
       def read_header(xml)
         doc = fragment(xml)
         ident = doc.at_xpath("//msIdentifier")
+        title = doc.at_xpath("//titleStmt/title[@type='document']")
         paragraphs = doc.xpath("//publicationStmt/availability/p").map(&:text)
-        statement = paragraphs.find { |p| p.match?(CC_BY) }
+        noncommercial = paragraphs.any? { |p| p.match?(NONCOMMERCIAL) }
+        statement = paragraphs.find { |p| p.match?(CC_BY) } ||
+                    paragraphs.find { |p| p.match?(noncommercial ? NONCOMMERCIAL : CC_BY_TEXT) }
         Header.new(
-          ga: clean(doc.at_xpath("//titleStmt/title[@type='document']")&.[]("n")),
+          ga: clean(title&.[]("n")), key: clean(title&.[]("key")),
           country: clean(ident&.at_xpath("country")&.text), settlement: clean(ident&.at_xpath("settlement")&.text),
           repository: clean(ident&.at_xpath("repository")&.text), idno: clean(ident&.at_xpath("idno")&.text),
-          hands: doc.xpath("//handNotes//witness").filter_map { |w| clean(w["n"]) },
+          fragments: doc.xpath("//msFrag/msIdentifier").map { |frag| holding(frag) },
+          hands: doc.xpath("//listWit/witness").filter_map { |w| clean(w["n"] || w["id"]) }, # xml:id, unprefixed
+          credits: doc.xpath("//titleStmt/respStmt").filter_map { |resp| credit(resp) },
+          edition: clean(doc.at_xpath("//editionStmt/edition")&.text),
           copyright: clean(paragraphs.map { |p| strip_html(p) }.find { |p| p.start_with?("(C)") }),
           license_statement: statement && clean(strip_html(statement)),
           license_url: statement && statement[%r{https?://creativecommons\.org/licenses/by/\d\.\d/?}],
+          noncommercial: noncommercial,
           language: clean(doc.at_xpath("//langUsage/language")&.[]("ident"))
         )
+      end
+
+      # One msFrag holding as "settlement, repository, idno".
+      def holding(ident)
+        clean(%w[settlement repository idno].filter_map { |field| clean(ident.at_xpath(field)&.text) }.join(", "))
+      end
+
+      # One respStmt → {"resp", "name"} (the transcribers, reconcilers and
+      # projects the header credits).
+      def credit(resp)
+        role = clean(resp.at_xpath("resp")&.text)
+        name = clean(resp.xpath("name").map(&:text).join(", "))
+        role && name ? { "resp" => role, "name" => name } : nil
       end
 
       def strip_html(text) = Nokogiri::HTML.fragment(text).text.gsub(/[[:space:]]+/, " ").strip
@@ -182,26 +236,48 @@ module Nabu
 
       # -- body ----------------------------------------------------------------
 
-      # One ab → its words appended to its verse (or page) group.
+      # One ab → its words appended to its verse (or page) group. An ab
+      # continues its key's latest group while that group is open (its last
+      # ab was part="I"/"M" — a page-split verse); a key met again after its
+      # group closed is a further OCCURRENCE (a lectionary reading the verse
+      # in a second lection, a scribe's dittography, a catena's repeated
+      # lemma) and opens a group of its own.
       def read_ab(xml)
         ab = fragment(xml).root
         key = verse_key(ab["n"])
-        group_key = key || [:page, @page.to_s]
-        group = (@groups[group_key] ||= { key: key, page: @page, words: [], corrections: [], pages: [], parts: 0,
-                                          gaps: 0, n: ab["n"] })
+        group = key ? verse_group(key, ab) : page_group(ab)
+        group[:open] = %w[I M].include?(ab["part"])
         group[:parts] += 1
         group[:pages] << @page unless @page.nil? || group[:pages].last == @page
         @group = group
         walk(ab, corrected: false, supplied: false)
       end
 
+      def verse_group(key, element)
+        latest = @latest[key]
+        return latest if latest&.fetch(:open)
+
+        occurrence = latest ? latest[:occurrence] + 1 : 1
+        @latest[key] = @groups[[key, occurrence]] = new_group(key, element, occurrence)
+      end
+
+      def page_group(element) = (@groups[[:page, @page.to_s]] ||= new_group(nil, element, 1))
+
+      def new_group(key, element, occurrence)
+        { key: key, occurrence: occurrence, page: @page, words: [], corrections: [], margins: [], pages: [],
+          parts: 0, gaps: 0, n: element["n"] }
+      end
+
+      # A verse key: [book, chapter, verse], or [book, "inscriptio"|
+      # "subscriptio"] for the book's title and colophon.
       def verse_key(label)
         if (match = INTF_KEY.match(label.to_s))
           book = Integer(match[1], 10)
-        elsif (match = OSIS_KEY.match(label.to_s))
+        elsif (match = OSIS_KEY.match(label.to_s) || PARATEXT_KEY.match(label.to_s))
           book = OSIS[match[1]]
         end
         return nil unless match && BOOKS.key?(book)
+        return [book, match[2]] if match.regexp == PARATEXT_KEY
 
         [book, Integer(match[2], 10), Integer(match[3], 10)]
       end
@@ -220,6 +296,7 @@ module Nabu
           when "pc" then punctuate(child.text)
           when "app" then read_app(child, supplied: supplied)
           when "gap" then add_gap
+          when "seg" then @in_reading ? walk(child, corrected: corrected, supplied: supplied) : add_margin(child)
           when "pb"
             @page = child["n"]
             @group[:pages] << @page unless @page.nil? || @group[:pages].last == @page
@@ -342,17 +419,39 @@ module Nabu
         @group[:corrections] << { "readings" => readings.map do |rdg|
           { "hand" => rdg["hand"], "type" => rdg["type"], "reading" => reading_text(rdg) }.compact
         end }
-        walk(chosen, corrected: true, supplied: supplied) if chosen
+        reading { walk(chosen, corrected: true, supplied: supplied) } if chosen
       end
 
       # A rdg's reading as plain text (words space-joined; empty = omission).
+      # Inside a reading a seg is where that hand wrote (margin, above the
+      # line) — its words are the reading.
       def reading_text(rdg)
         saved = @group
-        @group = { words: [], corrections: [], pages: [], gaps: 0, parts: 0 }
-        walk(rdg, corrected: true, supplied: false)
+        @group = { words: [], corrections: [], margins: [], pages: [], gaps: 0, parts: 0 }
+        reading { walk(rdg, corrected: true, supplied: false) }
         text = @group[:words].map(&:display).join(" ")
         @group = saved
         Normalize.nfc(text)
+      end
+
+      def reading
+        outer = @in_reading
+        @in_reading = true
+        yield
+      ensure
+        @in_reading = outer
+      end
+
+      # A seg outside any reading: what stands in the margin or between the
+      # lines beside the first hand's text (IGNTP's seg type="margin" /
+      # "line" — glosses, source notes, lection marks, diplai; chapter
+      # numbers and page furniture are num/fw and read as nothing). Never the
+      # verse text: it rides the "margins" annotation with its place.
+      def add_margin(seg)
+        text = reading_text(seg)
+        return if text.empty?
+
+        @group[:margins] << { "place" => [seg["type"], seg["subtype"]].compact.join("/"), "reading" => text }
       end
 
       # -- assembly ------------------------------------------------------------
@@ -371,17 +470,30 @@ module Nabu
         Result.new(header: header, verses: verses, letterless: letterless, page_passages: pages)
       end
 
+      # A further occurrence of a key takes a letter (b, c …) on its urn tail
+      # and citation — the wulfila sibling-reading convention ("EPH 4.16.B"
+      # never false-aligns): the hub reads the first occurrence. The title
+      # and colophon cite nothing.
       def verse_for(group, text)
         if group[:key]
           book, chapter, verse = group[:key]
           _, stem, token = BOOKS.fetch(book)
-          tail = "#{stem}.#{chapter}.#{verse}"
-          citation = "#{token} #{chapter}.#{verse}"
+          ref = verse ? "#{chapter}.#{verse}" : chapter
+          suffix = occurrence_suffix(group[:occurrence])
+          tail = [stem, ref, suffix].compact.join(".")
+          citation = verse ? ["#{token} #{ref}", suffix&.upcase].compact.join(".") : nil
         else
           tail = "p#{page_slug(group[:page])}"
         end
         Verse.new(key: group[:key], urn_tail: tail, citation: citation, text: text,
                   annotations: annotations(group, text, citation))
+      end
+
+      # 1 → nil, 2 → "b" … 26 → "z", then "o27" (no witness is near).
+      def occurrence_suffix(occurrence)
+        return nil if occurrence == 1
+
+        occurrence <= 26 ? (96 + occurrence).chr : "o#{occurrence}"
       end
 
       def page_slug(page)
@@ -400,6 +512,8 @@ module Nabu
           "extant" => extant == text ? nil : extant,
           "leiden" => leiden.empty? ? nil : leiden,
           "corrections" => group[:corrections].empty? ? nil : group[:corrections],
+          "margins" => group[:margins].empty? ? nil : group[:margins],
+          "occurrence" => group[:occurrence] > 1 ? group[:occurrence] : nil,
           "pages" => group[:pages].empty? ? nil : group[:pages],
           "parts" => group[:parts] > 1 ? group[:parts] : nil,
           "page" => group[:key] ? nil : group[:page],

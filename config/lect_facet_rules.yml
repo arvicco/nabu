@@ -296,6 +296,23 @@ rules:
       "Bohairic Coptic": "cop/boh"
       "Lycopolitan Coptic": "cop/lyc"
 
+  # ── Sheneset (the Nag Hammadi codices, TEI): every tractate header's
+  # textLang names its dialect in a parenthesis — "Coptic (Sahidic)" on 44
+  # files, "Coptic (Lycopolitan / Subachmimic)" on 12 (codex I, X and
+  # XI,1–2, the deposit's own division). The adapter lifts the parenthesis
+  # into the `dialect` facet value (the matcher strips parentheticals, so
+  # the verbatim label rides as the facet's raw). Subachmimic is the older
+  # name of Lycopolitan (Kasser's L), not a second dialect, so the joint
+  # label is one claim. Tier certain: upstream's own per-file dialect.
+  - id: sheneset-dialect
+    tier: certain
+    sources: [sheneset]
+    code: cop
+    facet: dialect
+    map:
+      "Sahidic": "cop/sah"
+      "Lycopolitan / Subachmimic": "cop/lyc"
+
   # ── Kyprianos (the Würzburg ritual-texts database): every text and
   # catalogue manuscript carries upstream's own Coptic dialect label (help
   # page: Bohairic, Fayumic, Mesokemic, Sahidic, Hermopolitan, Lycopolitan,
@@ -666,6 +683,109 @@ rules:
       "E1": "en:early"
       "E2": "en:early"
       "E3": "en:early"
+
+  # The Helsinki Corpus of English Texts: every text's header carries its
+  # sub-period (the C item, the facet "period", verbatim) — the very grid
+  # the ang and enm stages transcribe (their notes cite this corpus). The
+  # adapter sets the language by the period's letter (O ang, M enm, E en),
+  # so the rules split by anchor. A paired code is composition / manuscript
+  # (the Manual; the registry's notes: "the stage claim is the composition"),
+  # so the first period decides: O2/3 and O2/4 are Old English II, M3/4 is
+  # Middle English III. Composition unknown (OX/2, OX/3, OX/4, MX/1, MX/2,
+  # MX/4 — 57 texts) matches nothing and stays bare. E1–E3 run to 1710,
+  # past en:early's 1700 close: the corpus's own label is the claim, the
+  # pceec2 precedent. Census 2026-12-20 (432 texts): O 150 (119 staged),
+  # M 144 (118), E 138 (all).
+  - id: helsinki-period-ang
+    tier: certain
+    sources: [helsinki]
+    code: ang
+    facet: period
+    map:
+      "O1": "ang:o1"
+      "O1/2": "ang:o1"
+      "O2": "ang:o2"
+      "O2/3": "ang:o2"
+      "O2/4": "ang:o2"
+      "O3": "ang:o3"
+      "O3/4": "ang:o3"
+      "O4": "ang:o4"
+  - id: helsinki-period-enm
+    tier: certain
+    sources: [helsinki]
+    code: enm
+    facet: period
+    map:
+      "M1": "enm:m1"
+      "M2": "enm:m2"
+      "M2/3": "enm:m2"
+      "M2/4": "enm:m2"
+      "M3": "enm:m3"
+      "M3/4": "enm:m3"
+      "M4": "enm:m4"
+  - id: helsinki-period-en
+    tier: certain
+    sources: [helsinki]
+    code: en
+    facet: period
+    map:
+      "E1": "en:early"
+      "E2": "en:early"
+      "E3": "en:early"
+  # The Old English dialect code (the D item, the facet "dialect") composes
+  # onto a staged text, by the registry's own reading of the Helsinki codes
+  # (the ang note and its varieties): in a compound the first element is
+  # the base and names the variety, the second an admixture (X unknown)
+  # that stays metadata — WS, WS/X, WS/A, WS/AM, WS/K are West Saxon; K
+  # and K/X Kentish; AM and AM/X Mercian; AN Northumbrian; A/X Anglian. A
+  # text of unknown composition stays bare (no stage to compose onto). The
+  # Middle English codes (EML, SO, WMO …) have no registry variety and stay
+  # metadata. Census 2026-12-20: 150 Old English texts, all with a code.
+  - id: helsinki-ang-wsax
+    tier: certain
+    kind: compose
+    sources: [helsinki]
+    code: ang
+    facet: dialect
+    match_values: ["WS", "WS/X", "WS/A", "WS/AM", "WS/K"]
+    variety: wsax
+    onto: ["ang:o1", "ang:o2", "ang:o3", "ang:o4"]
+  - id: helsinki-ang-kent
+    tier: certain
+    kind: compose
+    sources: [helsinki]
+    code: ang
+    facet: dialect
+    match_values: ["K", "K/X"]
+    variety: kent
+    onto: ["ang:o1", "ang:o2", "ang:o3", "ang:o4"]
+  - id: helsinki-ang-merc
+    tier: certain
+    kind: compose
+    sources: [helsinki]
+    code: ang
+    facet: dialect
+    match_values: ["AM", "AM/X"]
+    variety: merc
+    onto: ["ang:o1", "ang:o2", "ang:o3", "ang:o4"]
+  - id: helsinki-ang-nhum
+    tier: certain
+    kind: compose
+    sources: [helsinki]
+    code: ang
+    facet: dialect
+    match_values: ["AN"]
+    variety: nhum
+    onto: ["ang:o1", "ang:o2", "ang:o3", "ang:o4"]
+  - id: helsinki-ang-angl
+    tier: certain
+    kind: compose
+    sources: [helsinki]
+    code: ang
+    facet: dialect
+    match_values: ["A/X"]
+    variety: angl
+    onto: ["ang:o1", "ang:o2", "ang:o3", "ang:o4"]
 
   # ── D59-b (2026-08-06): the eBL Standard Babylonian register — the
   # registry's own note ("the literary register of first-millennium

@@ -14,13 +14,19 @@ module Nabu
     URL_PATTERNS = {
       "pleiades" => %r{pleiades\.stoa\.org/places/(\d+)},
       "tm" => %r{trismegistos\.org/(?:place|geo/detail)/(\d+)},
-      "geonames" => %r{geonames\.org/(\d+)}
+      "geonames" => %r{geonames\.org/(\d+)},
+      # The Syriac Gazetteer (Syriaca.org): http(s)://syriaca.org/place/<n>,
+      # also with its /tei (or /html) tail. Only /place/ — person and work
+      # URIs share the host and are never places.
+      "syriaca" => %r{syriaca\.org/place/(\d+)}
     }.freeze
 
     # The namespaced mint spelling: `namespace:id` as its OWN whole token.
     MINT_PATTERN = /\A([a-z][a-z0-9-]*):([A-Za-z0-9_.-]+)\z/
 
-    # Namespaces a mint may cite — the URL-bearing three plus cigs (site
+    # Namespaces a mint may cite — the URL-bearing ones (pleiades, tm,
+    # geonames, and syriaca — the Syriac Gazetteer's numeric place ids;
+    # its nabu-places namespaces.yml entry rides a sister PR) plus cigs (site
     # mnemonics, no per-place URL), np (nabu-places' OWN minted records,
     # places.yml — the P63 native lane: not only glue), and chgis (TGAZ
     # sys_ids, URL-less; entered the registry's namespaces.yml 2026-09-11
@@ -69,7 +75,8 @@ module Nabu
       "pleiades" => ["*pleiades.stoa.org/places/%s[^0-9]*"],
       "tm" => ["*trismegistos.org/place/%s[^0-9]*",
                "*trismegistos.org/geo/detail/%s[^0-9]*"],
-      "geonames" => ["*geonames.org/%s[^0-9]*"]
+      "geonames" => ["*geonames.org/%s[^0-9]*"],
+      "syriaca" => ["*syriaca.org/place/%s[^0-9]*"]
     }.freeze
 
     def ref_globs(namespace, id)

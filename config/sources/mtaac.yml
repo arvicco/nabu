@@ -1,0 +1,27 @@
+mtaac:
+  adapter: Nabu::Adapters::Mtaac
+  adopted: "2026-12-20"
+  axes: [cuneiform]
+  wired: true    # first sync verified 2026-12-20. EXPECT (dry parse of the whole tree at
+                 # commit 66e0643e, 2026-12-20): 977 documents (371 hand-annotated + 606
+                 # ETCSRI-derived) / 10,461 passages (tablet lines) carrying 25,110 words, 22,471
+                 # lemma-bearing; 0 errors; skipped by rule: 3,075 morph/to_annotate files and 3
+                 # header-only external files. Whole clone ~16 MB; parse ~2 s. Probe:
+                 # nabu search "iti min-eš₃-ta" --source mtaac → urn:nabu:mtaac:P100065:o.2;
+                 # nabu search --lemma kugbabbar --source mtaac → gold hits; then flip.
+  # The MTAAC gold corpus (cdli-gh/mtaac_gold_corpus): Sumerian morphology of
+  # Ur III texts over the CDLI transliterations — lemma + guide word, the
+  # morphological segmentation and the MTAAC tag per word. to_dict is
+  # annotated by hand; external carries ETCSRI's hand annotation projected
+  # onto the CDLI transcription of each royal-inscription exemplar. Gold
+  # (the default tier). Family mtaac-conll (MtaacConllParser). Each text
+  # links to its CDLI record by P-number (metadata "related"); 761 of the
+  # 977 tablets are also held as Oracc editions (gold) — the same line is
+  # counted once through the same-sentence link (config/same_sentence.yml,
+  # oracc ranked above mtaac).
+  # LICENSE (README, verbatim): "To the extent possible under law, the
+  # person who associated CC0 with MTAAC Gold Corpus has waived all
+  # copyright and related or neighboring rights to MTAAC Gold Corpus";
+  # LICENSE: CC0 1.0 Universal → open. Pinned to the default branch
+  # workflow (static since 2021-12-15) → manual.
+  sync_policy: manual

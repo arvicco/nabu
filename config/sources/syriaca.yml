@@ -1,0 +1,19 @@
+syriaca:   # 02-sources row 590
+  adapter: Nabu::Adapters::Syriaca
+  adopted: "2026-12-20"
+  kind: module   # authority data — zero document rows, the cigs/dprr shape
+  axes: [syriac]
+  wired: true   # until the first real sync is verified
+  sync_policy: manual
+  # Syriaca.org — the Syriac Reference Portal's authority records
+  # (srophe/syriaca-data): the Syriac Gazetteer (3,485 places), persons
+  # (3,030 authors and saints) and works (2,824: the hagiography catalogue
+  # + the New Handbook of Syriac Literature). Sparse GitFetch cone over
+  # data/{places,persons,works}/tei (~140 MB of TEI). LICENSE: per record,
+  # "Distributed under a Creative Commons Attribution 3.0 Unported
+  # License" (some records 4.0) → attribution. EXPECTED FIRST SYNC: 3,485
+  # places in the "syriaca" place-index slice + the syriaca→pleiades/
+  # tm crosswalk rows the records assert (589); 3,030 persons in the
+  # "syriaca" person-index slice, 498 of their 1,958 work texts resolved
+  # to held syriac-corpus documents. The nabu-places syriaca:
+  # namespace mint rides as a sister PR.

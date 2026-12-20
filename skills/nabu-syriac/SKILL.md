@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: syriac
   origin: generated
-  sources: "etcbc-syriac etcbc-syrnt hmml-reading-room peshitta sedra syriac-corpus syriac-htr-gt wiktionary-syc"
+  sources: "etcbc-syriac etcbc-syrnt hmml-reading-room peshitta sedra syriac-corpus syriac-htr-gt syriaca wiktionary-syc"
 ---
 
 # The Syriacist — the `syriac` desk
@@ -30,6 +30,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sedra` | Sedra — the Syriac lexical database of Beth Mardutho (data release 5.0) | nc |
 | `syriac-corpus` | Digital Syriac Corpus (srophe, 632 TEI documents) | attribution |
 | `syriac-htr-gt` | Syriac HTR ground truth — ÖNB Cod. Syr. 1 and St Mark's Monastery MS 36 (HTR Winter School, Vienna) | attribution |
+| `syriaca` | Syriaca.org — the Syriac Gazetteer, persons and works (authority module) | attribution |
 | `wiktionary-syc` | Wiktionary Classical Syriac — kaikki.org machine-readable extract | attribution |
 <!-- nabu:skill-sources:end -->
 

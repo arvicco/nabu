@@ -207,14 +207,14 @@ module Nabu
         result = segmented_show_result(show_query, result) if seg_note.nil?
       end
 
-      print_show(result)
+      print_show(result, catalog: catalog)
       say seg_note if seg_note
       print_show_tokens(result) if options[:tokens]
       print_show_entities(result) if options[:entities]
       print_show_senses(result, catalog: catalog, config: config) if options[:senses]
       print_show_roots(result, catalog: catalog) if options[:roots]
       print_linked_footer(config, result.urn)
-      print_work_footer(catalog, result)
+      print_work_footer(catalog, result) if result.is_a?(Nabu::Query::Show::PassageResult)
       print_notes_footer(catalog, result)
       print_display_footer
     rescue Nabu::Query::Range::Error, Nabu::Query::Random::Error,
@@ -305,11 +305,14 @@ module Nabu
 
       # Render `show`: a passage in the context of its document, or a document
       # header plus its passages in sequence. Withdrawn items ARE shown, tagged.
-      def print_show(result)
+      # +catalog+: given, a document or range card prints its work line in
+      # the header, before the passage list (a passage card keeps it as the
+      # footer #show prints).
+      def print_show(result, catalog: nil)
         case result
         when Nabu::Query::Show::PassageResult then print_show_passage(result)
-        when Nabu::Query::Show::DocumentResult then print_show_document(result)
-        when Nabu::Query::Show::RangeResult then print_show_range(result)
+        when Nabu::Query::Show::DocumentResult then print_show_document(result, catalog: catalog)
+        when Nabu::Query::Show::RangeResult then print_show_range(result, catalog: catalog)
         when Nabu::Query::Define::Result then print_define_entry(result)
         end
       end
@@ -419,6 +422,7 @@ module Nabu
         say "  #{display_text(painted_passage_text(passage), passage.language,
                               source: passage.source_slug, annotations: passage.annotations)}"
         say "  document: #{passage.document_urn}#{" — #{passage.document_title}" if passage.document_title}"
+        say "  author: #{passage.author}" if passage.author
         say "  source: #{passage.source_slug}   license: #{passage.license_class}   " \
             "sequence: #{passage.sequence}   revision: #{passage.revision}"
         print_credit(passage)
@@ -484,12 +488,13 @@ module Nabu
             "unreadable stored annotations (invalid JSON) — skipped"
       end
 
-      def print_show_document(document)
+      def print_show_document(document, catalog: nil)
         title = document.title ? " — #{document.title}" : ""
         lang = document.language ? " [#{document.language}]" : ""
         say "#{document.urn}#{title}#{lang}" \
             "#{withdrawn_tag(document.withdrawn, reason: document.withdrawn_reason,
                                                  at: document.withdrawn_at)}#{retired_tag(document)}"
+        print_author(document.facets)
         say "  source: #{document.source_slug}   license: #{document.license_class}   revision: #{document.revision}"
         print_credit(document)
         print_upstream
@@ -497,6 +502,7 @@ module Nabu
         print_findspot(document)
         print_artifact(document)
         print_facets(document.facets, language: document.language)
+        print_work_footer(catalog, document) if catalog
         say "  passages (#{document.passages.size}):"
         document.passages.each do |line|
           say "    #{passage_label(document, line)}#{withdrawn_tag(line.withdrawn)}  " \
@@ -509,7 +515,7 @@ module Nabu
       # Render a range (P7-6): the document header like a document listing, an
       # honest "[N of M passages]" note plus the two endpoint urns, then the
       # inclusive slice as :suffixes (--full-urn restores absolute urns).
-      def print_show_range(range)
+      def print_show_range(range, catalog: nil)
         title = range.title ? " — #{range.title}" : ""
         lang = range.language ? " [#{range.language}]" : ""
         say "#{range.urn}#{title}#{lang}#{withdrawn_tag(range.withdrawn)}#{retired_tag(range)}"
@@ -517,6 +523,7 @@ module Nabu
         print_credit(range)
         print_upstream
         print_timeline(range.timeline)
+        print_work_footer(catalog, range) if catalog
         say "  range: #{range.start_urn} … #{range.end_urn}  " \
             "[#{range.passages.size} of #{range.total} passages]"
         range.passages.each do |line|
@@ -525,6 +532,13 @@ module Nabu
                               source: range.source_slug, annotations: line.annotations)}"
         end
         print_unreadable_annotations_count(range.passages)
+      end
+
+      # The author line: the document's author facet value(s), right under
+      # the title; nothing when the document names no author.
+      def print_author(facets)
+        names = Array(facets).select { |facet| facet.facet == "author" }.map(&:value).uniq
+        say "  author: #{names.join(' · ')}" unless names.empty?
       end
 
       # P81 U-5: the lect line — only when the document carries a
@@ -819,7 +833,8 @@ module Nabu
       # the shown document holds, its role there, and the work's other
       # holdings — every other edition, translation, excerpt and witness
       # the library has of it. Silent for a document in no work and on a
-      # catalog without the registry.
+      # catalog without the registry. A document or range card prints it in
+      # its header (print_show); only a passage card carries it at the foot.
       def print_work_footer(catalog, result)
         urn = case result
               when Nabu::Query::Show::PassageResult then result.document_urn

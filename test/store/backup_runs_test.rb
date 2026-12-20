@@ -99,6 +99,29 @@ module Store
       assert_match(/past the 30-day threshold/, alarm.line)
     end
 
+    # The command an alarm prints must run as printed: never a
+    # placeholder path. The transport drive's folder comes from the
+    # settings (backup.transfer) when set, else from the last recorded
+    # export; with neither, the line says what is missing instead.
+    def test_the_second_copy_command_names_the_drive_from_the_settings
+      line = BackupRuns.alarms(@ledger, now: NOW, transfer_target: "/Volumes/Carry/nabu").last.line
+      assert_includes line, "run: bin/nabu reconstruct backupset --whole --export /Volumes/Carry/nabu"
+      refute_includes line, "<"
+    end
+
+    def test_the_second_copy_command_falls_back_to_the_last_recorded_export
+      run!(kind: "transfer", at: NOW - (40 * 86_400), target: "/Volumes/Drive/nabu")
+      line = BackupRuns.alarms(@ledger, now: NOW).last.line
+      assert_includes line, "run: bin/nabu reconstruct backupset --whole --export /Volumes/Drive/nabu"
+    end
+
+    def test_the_second_copy_command_says_what_is_missing_with_no_drive_known
+      line = BackupRuns.alarms(@ledger, now: NOW).last.line
+      refute_includes line, "<drive>"
+      refute_match(%r{/Volumes/}, line)
+      assert_match(/--export with a folder on the transport drive .*backup\.transfer.*settings\.yml/, line)
+    end
+
     def test_a_nil_or_pre_migration_ledger_says_nothing_and_writes_nothing
       assert_empty BackupRuns.alarms(nil, now: NOW)
       assert_nil BackupRuns.start!(nil, kind: "volume", target: "/x")
@@ -113,6 +136,8 @@ module Store
       assert_equal 2, BackupRuns.watched_alarms(@ledger, target: "/Volumes/B/nabu", now: NOW).size
       run!
       assert_equal 2, BackupRuns.watched_alarms(@ledger, target: nil, now: NOW).size
+      line = BackupRuns.watched_alarms(@ledger, target: nil, transfer_target: "/Volumes/Carry/nabu", now: NOW).last.line
+      assert_includes line, "--export /Volumes/Carry/nabu"
     end
 
     def test_recent_lists_the_latest_rows_newest_first

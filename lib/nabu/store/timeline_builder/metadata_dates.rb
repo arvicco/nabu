@@ -117,6 +117,13 @@ module Nabu
           "ben-yehuda" => :structured, # upstream's period band of the person whose Hebrew it is
           #                               (900–1700; the ancient band open below, to 900), class
           #                               composition — the dump carries no finer date
+          "betamasaheft-manuscripts" => :structured, # each record's origDate envelope (when /
+          #                                          notBefore / notAfter over every msPart,
+          #                                          ISO astronomical years → historical; evidence
+          #                                          + cert ride the date hash and the raw); place =
+          #                                          the origPlace's Places/Institutions record —
+          #                                          its name + its OWN WGS84 point; the
+          #                                          repository is never the origin
           "bfm" => :iso_keys,
           "bg-wikisource" => :structured,
           "biblia-medieval" => :structured, # each manuscript's copying date as the project's
@@ -224,6 +231,11 @@ module Nabu
           "digar-corpora" => :structured, # the ERB record's 008 date1 (u-digits widen to
           #                                 the decade), class edition; place = the 260 imprint
           #                                 place in the print's own form (Perno, Riia)
+          "digital-mishnah" => :structured, # the witness's own date: the first scribe's handNote
+          #                                   (bounds, else a century phrase), an msDesc date, the
+          #                                   print's imprint, else the declared row (no class — the
+          #                                   artifact's date); place = the first hand's region or the
+          #                                   imprint town (the holding library rides metadata only)
           "digiliblt-tei" => :structured, # the header's creation date (a stated year range, else
           #                                 digilibLT's century-coded @from/@to → the century), else
           #                                 a year the title names; class composition
@@ -313,6 +325,9 @@ module Nabu
           "hab-edoc" => :structured, # the print's imprint year (class edition), else a manuscript's
           #                            origDate or a letter's correspDesc date (class-less); place =
           #                            the imprint pubPlace / origPlace / sending place verbatim
+          "helsinki" => :structured, # the header's Helsinki sub-period of composition (class
+          #                            composition), else of the manuscript (no class); O1 open
+          #                            below 850
           "hr-wikisource" => :era_band_key,
           "hrcak-marulana" => :structured, # the record's datacite Issued year (class edition)
           "icepahc" => :structured, # the file-name year, the corpus's own dating of each text (one-
@@ -442,6 +457,9 @@ module Nabu
           #                           ANA period_bands rows (precision era); site + region/
           #                           country + the WGS84 pair place it; its findDate is the
           #                           DISCOVERY date (survey year), never a dating claim
+          "ocp" => :structured, # each work's composition span from its introduction (class
+          #                       composition, basis introduction) on the version in the
+          #                       work's original language; 4Q548's manuscript hand (artifact)
           "ogham" => :century_prose,
           "oic-htr" => :structured, # the manuscript's ONP dating: the envelope of every year
           #                           its joined ONP rows name (later hands included), raw =
@@ -535,6 +553,9 @@ module Nabu
           "seal" => :period_label,
           "senie" => :structured, # the TEI header <date>: the print's or manuscript's year,
           #                         a "1681_90" span as its envelope — the artifact date
+          "sheneset" => :structured, # the Nag Hammadi codices' manufacture, the header's
+          #                            origDate (300–400, the artifact date — no composition
+          #                            date is claimed); place = Nag Hammadi, the find place
           "shiratori-shm" => :structured, # the 1943 Tōyō Bunko edition year (class edition)
           "sigla" => :period_label, # P142: the Linear A inscription's Minoan ceramic phase
           #                           ("LM IB", "MM IIB") through the ruled Aegean rows;

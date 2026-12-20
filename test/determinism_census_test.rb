@@ -37,7 +37,9 @@ class DeterminismCensusTest < Minitest::Test
                                     "read-only check, never minted content",
     "nabu/ops/parallels_bench.rb" => "the recall@K harness's query sample — Random.new(SEED) over sorted " \
                                      "gold urns (deterministic per seed); a measurement, never minted " \
-                                     "content (and report.sample is an attribute)"
+                                     "content (and report.sample is an attribute)",
+    "nabu/adapters/helsinki.rb" => "segment.sample is a Data ATTRIBUTE (the corpus's own <S SAMPLE n> " \
+                                   "number, carried as a passage annotation) — not Array#sample"
   }.freeze
 
   UNSORTED_LISTING_ALLOWLIST = {}.freeze

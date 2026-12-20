@@ -625,15 +625,20 @@ module Nabu
         Store::SignConcordances.rebuild!(catalog: @db, canonical_dir: @config.canonical_dir)
       end
       return if load_report.nil?
+
+      # The lect slice on EVERY load, a no-op one included (FacetBuilder
+      # keeps its rows, never refreshes them): new documents carry their
+      # override / codemap resolution at once, and an override or registry
+      # node added since the source's last load takes at its next sync —
+      # the staging census below never counts as stageless documents a
+      # rule already stages. Independent of the facet rows (it reads the
+      # documents' codes and the registry only).
+      Store::LectFacets.refresh_source!(catalog: @db, registry: Nabu::Lects.load_default(config: @config),
+                                        slug: entry.slug)
       return if load_report.added.zero? && load_report.updated.zero? && !catalog_lanes_dark?(entry.slug, run)
 
       facet_map = Nabu::FacetMap.load_default(config: @config)
       Store::FacetBuilder.refresh_source!(catalog: @db, slug: entry.slug, facet_map: facet_map)
-      # The lect slice too (FacetBuilder keeps its rows, never refreshes
-      # them): new documents carry their override / codemap resolution at
-      # once, and the staging census below reads them staged.
-      Store::LectFacets.refresh_source!(catalog: @db, registry: Nabu::Lects.load_default(config: @config),
-                                        slug: entry.slug)
       # The passage-grain facet slice follows the same load (no lane lags a sync).
       Store::PassageFacetBuilder.refresh_source!(catalog: @db, slug: entry.slug, facet_map: facet_map)
       # So does the inline-entity slice (config/entity_index.yml's roster).

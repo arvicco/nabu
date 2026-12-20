@@ -1,0 +1,25 @@
+stepbible-tahot:
+  adapter: Nabu::Adapters::StepbibleTahot
+  adopted: "2026-12-20"
+  axes: [biblical, hebrew]
+  wired: true   # flips after the first real sync is verified: expect 39 docs /
+                 # about 23,213 passages on the Hebrew verse grid (OSHB's count)
+                 # / about 306,000 word tokens; eyeball gen:1.1, ps:3.1 (the
+                 # Psalm title as verse 1), gen:32.1 (English 31:55), dan:2.4
+                 # (arc), and search בְּרֵאשִׁ֖ית.
+  sync_policy: manual   # pinned to one commit (stepbible-tagnt's); a re-pin is deliberate
+  # TAHOT — the Translators Amalgamated Hebrew Old Testament (STEPBible.org,
+  # based on work at Tyndale House Cambridge; github.com/STEPBible/
+  # STEPBible-Data, "Translators Amalgamated OT+NT", the commit
+  # 5de0a47f35f0fc13dfe1430d104e5db8a4285f9c that stepbible-tagnt pins):
+  # the Leningrad codex word per row, every prefix, root and suffix tagged
+  # with disambiguated extended Strong numbers, ETCBC morphology, Tyndale's
+  # English glosses, the unique individual id of every proper name, and the
+  # Qere/Ketiv and manuscript variants as columns. Gold morphology and
+  # lemma (lemma_tier absent = gold: the tagging is Tyndale House's curated
+  # work, not automatic lemmatization). Document = book (urn tails mirror
+  # oshb's); passage = Hebrew verse; text = upstream's translators' text
+  # (Qere read, restored and LXX-preserved words included and marked by
+  # their type on the token). One text with oshb and bhsa — declared in
+  # config/same_sentence.yml, witnessed beside them in config/alignments.yml.
+  # License: CC BY 4.0 (repo README + every file header) → attribution.

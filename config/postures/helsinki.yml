@@ -1,0 +1,18 @@
+sources:
+  helsinki:
+    # kind machine-postured — the helsinki fold in kind_map.yml over the header's text type
+    # (T) and verse/prose (V) on every text.
+    # lect machine-postured — the helsinki-period-* rules in lect_facet_rules.yml stage the
+    # period code (ang:o1–o4, enm:m1–m4, en:early; composition unknown stays bare) and the
+    # helsinki-ang-* rules compose the Old English dialect code onto the stage.
+    dating: {posture: dated, note: "all 432 texts (:structured): the header's Helsinki
+        sub-period of composition (O1 –850 … E3 1640–1710), class composition, on 375; the
+        57 of unknown composition (OX/n, MX/n) take the manuscript period, the witness's date
+        (no class). The corpus dates by sub-period only — no text carries a year — declared
+        coarse; composition_period and manuscript_period ride beside it"}
+    places: {posture: unplaced, note: "the header names a dialect (a language claim, staged
+        as a variety for Old English) and no place of writing; the source comments name
+        editions and their publishers, never the text's origin"}
+    script: {posture: implied, note: "Latin script; the corpus's ASCII letter codes (+a æ, +d
+        ð, +t þ, +g ȝ, +e ę, +L £, the standalone +tt crossed thorn ꝥ, and the capitals)
+        decoded at parse"}

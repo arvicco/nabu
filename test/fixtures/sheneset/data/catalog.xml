@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- コーパスカタログ（data/catalog.xml）。文書レベルのメタデータと関連リソースを一元管理します。
+     - 各文書は <bibl type="document" xml:id="doc-…"> で記述
+     - 文書間の関連は <relatedItem type="corpus" target="#doc-…"/>（コーパス内。説明を付けるときは
+       <relatedItem type="corpus"><bibl><ref target="#doc-…"/><note xml:lang="…">説明</note></bibl></relatedItem>。
+       TEI では @target を持つ relatedItem は空でなければならないため）
+     - 外部リソースは <relatedItem type="external"> 内の <bibl>（<ref target="URL"/> 必須）
+     - 公開前の文書は <bibl subtype="planned">（ビュワーには「準備中」として表示されます）
+     - 未注釈の本文は <bibl subtype="unannotated">（検索ページの〈未注釈の本文〉に並び、選んだときだけ読み込まれます）。
+       末尾の BEGIN / END nhc_fulltext_split の範囲は scripts/sync_nhc_catalog.py が書き出すので、手では編集しません
+     - URL を追加する際は必ず実在を確認してから記入してください
+     ビュワー（republic.html 等）はこのファイルを読み込み、ヘッダの〈関連〉パネルを生成します。 -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="ja">ナグ・ハマディ写本コーパス — 文書カタログ</title>
+        <title xml:lang="en">Nag Hammadi Library Corpus — Document Catalogue</title>
+      </titleStmt>
+      <publicationStmt>
+        <p xml:lang="ja">本プロジェクトによる公開データ。文書メタデータと関連リソースの一覧。</p>
+        <p xml:lang="en">Published by this project: document metadata and related resources.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <p xml:lang="ja">本文・辞書・並行箇所の各XMLファイルを参照。</p>
+        <p xml:lang="en">See the individual text, lexicon and parallel-passage XML files.</p>
+      </sourceDesc>
+    </fileDesc>
+  </teiHeader>
+  <standOff>
+    <listBibl type="catalog" xml:id="catalog">
+
+      <!-- ═══════════ プラトン『国家』588b–589b ═══════════ -->
+      <bibl type="document" xml:id="doc-republic">
+        <title xml:lang="cop">ⲡⲟⲗⲓⲧⲉⲓⲁ</title>
+        <title xml:lang="ja">プラトン『国家』588b–589b</title>
+        <title xml:lang="en">Plato, Republic 588b–589b</title>
+        <idno type="siglum">NHC VI,5</idno>
+        <idno type="pages">pp. 48–51</idno>
+        <note type="genre" xml:lang="ja">哲学的抜粋（ギリシア語からの翻訳）</note>
+        <note type="genre" xml:lang="en">Philosophical excerpt (translated from Greek)</note>
+        <note type="lang">cop (Sahidic) ← grc</note>
+        <note type="desc" xml:lang="ja">『国家』第9巻「魂の像」の比喩のコプト語訳。ギリシア語原文（OCT/Burnet）との文対応つき。</note>
+        <note type="desc" xml:lang="en">A Coptic rendering of the “image of the soul” passage from Republic IX, aligned sentence by sentence with the Greek (OCT/Burnet).</note>
+        <ref type="reader" target="republic.html"/>
+        <ref type="search" target="search.html?doc=republic"/>
+        <ref type="stats" target="search.html?doc=republic&amp;view=stats"/>
+        <ref type="xml" target="data/republic_tei.xml"/>
+        <relatedItem type="corpus">
+          <bibl>
+            <ref target="#doc-eugnostos"/>
+            <note xml:lang="ja">同じビュワー・エンジンと共通辞書で公開中の姉妹文書</note>
+            <note xml:lang="en">Companion document, published with the same viewer engine and shared lexicon</note>
+          </bibl>
+        </relatedItem>
+        <relatedItem type="corpus">
+          <bibl>
+            <ref target="#doc-II-2"/>
+            <note xml:lang="ja">次の比較対象（同一パイプラインでの計測を予定）</note>
+            <note xml:lang="en">Next comparandum (same measurement pipeline planned)</note>
+          </bibl>
+        </relatedItem>
+        <relatedItem type="external">
+          <bibl>
+            <title>Coptic Dictionary Online</title>
+            <ref target="https://coptic-dictionary.org/"/>
+            <note xml:lang="ja">語ポップオーバーの辞書リンク先</note>
+            <note xml:lang="en">Target of the per-word dictionary links</note>
+          </bibl>
+        </relatedItem>
+        <relatedItem type="external">
+          <bibl>
+            <title>Coptic Scriptorium</title>
+            <ref target="https://copticscriptorium.org/"/>
+            <note xml:lang="ja">句グループ化の際に参照した標準</note>
+            <note xml:lang="en">Standard consulted for phrase grouping</note>
+          </bibl>
+        </relatedItem>
+        <relatedItem type="edition">
+          <bibl>
+            <title>Plato, Respublica — J. Burnet (ed.), Platonis Opera, OCT</title>
+            <note xml:lang="ja">ギリシア語本文の底本（パブリックドメイン）。対訳の右列に表示。</note>
+            <note xml:lang="en">Base text of the Greek column (public domain).</note>
+            <!-- 信頼できるデジタル版のURLを確認後にここへ <ref target="…"/> を追加 -->
+          </bibl>
+        </relatedItem>
+      </bibl>
+
+      <!-- ═══════════ エウグノストス（III,3『祝福されたエウグノストス』/ V,1『エウグノストス』） ═══════════
+           文書全体の題は「エウグノストス」。写本ごとの標題は @type="witness" の <title> に記述
+           （III,3 は末尾標題 ⲉⲩⲅⲛⲱⲥⲧⲟⲥ ⲡⲙⲁⲕⲁⲣⲓⲟⲥ、V,1 は ⲉⲩⲅⲛⲱⲥⲧⲟⲥ）。 -->
+      <bibl type="document" xml:id="doc-eugnostos">
+        <title xml:lang="cop">ⲉⲩⲅⲛⲱⲥⲧⲟⲥ</title>
+        <title xml:lang="ja">エウグノストス</title>
+        <title xml:lang="en">Eugnostos</title>
+        <title type="witness" n="NHC III,3" xml:lang="cop">ⲉⲩⲅⲛⲱⲥⲧⲟⲥ ⲡⲙⲁⲕⲁⲣⲓⲟⲥ</title>
+        <title type="witness" n="NHC III,3" xml:lang="ja">祝福されたエウグノストス</title>
+        <title type="witness" n="NHC III,3" xml:lang="en">Eugnostos the Blessed</title>
+        <title type="witness" n="NHC V,1" xml:lang="ja">エウグノストス</title>
+        <title type="witness" n="NHC V,1" xml:lang="en">Eugnostos</title>
+        <idno type="siglum">NHC III,3 / V,1</idno>
+        <note type="genre" xml:lang="ja">書簡体の教理文書（二証本）</note>
+        <note type="genre" xml:lang="en">Doctrinal epistle (two witnesses)</note>
+        <note type="lang">cop (Sahidic)</note>
+        <ref type="reader" target="eugnostos.html"/>
+        <ref type="search" target="search.html?doc=eugnostos"/>
+        <ref type="stats" target="search.html?doc=eugnostos&amp;view=stats"/>
+        <ref type="xml" target="data/eugnostos_tei.xml"/>
+        <ref type="parallels" target="data/parallels.xml"/>
+        <relatedItem type="corpus">
+          <bibl>
+            <ref target="#doc-V-1"/>
+            <note xml:lang="ja">V,1 の本文（未注釈）。III,3 と同じ文言の箇所を並行箇所として結んである（data/parallels.xml）</note>
+            <note xml:lang="en">The text of V,1 (unannotated). Passages with the same wording as III,3 are linked as parallels (data/parallels.xml)</note>
+          </bibl>
+        </relatedItem>
+        <relatedItem type="corpus">
+          <bibl>
+            <ref target="#doc-III-4"/>
+            <note xml:lang="ja">エウグノストスと同じ文言が、救い主と弟子たちの問答の形で長く続く。その箇所を並行箇所として結んである（data/parallels.xml）</note>
+            <note xml:lang="en">Long stretches of the wording of Eugnostos, set as a dialogue between the Saviour and his disciples; those passages are linked as parallels (data/parallels.xml)</note>
+          </bibl>
+        </relatedItem>
+        <relatedItem type="corpus">
+          <bibl>
+            <ref target="#doc-II-5"/>
+            <note xml:lang="ja">両書の文学的な接点を論じた研究がある: L. Painchaud, JBL 114 (1995) 81–101。文言が長く一致する箇所は無いので、箇所どうしは結んでいない</note>
+            <note xml:lang="en">The literary contacts between the two texts are discussed by L. Painchaud, JBL 114 (1995) 81–101. They share no long stretch of wording, so no passages are linked</note>
+          </bibl>
+        </relatedItem>
+        <relatedItem type="corpus">
+          <bibl>
+            <ref target="#doc-republic"/>
+            <note xml:lang="ja">同じビュワー・エンジンと共通辞書で公開中の姉妹文書</note>
+            <note xml:lang="en">Companion document, published with the same viewer engine and shared lexicon</note>
+          </bibl>
+        </relatedItem>
+        <relatedItem type="external">
+          <bibl>
+            <title>Coptic Dictionary Online</title>
+            <ref target="https://coptic-dictionary.org/"/>
+          </bibl>
+        </relatedItem>
+      </bibl>
+
+      <!-- BEGIN nhc_fulltext_split — 自動生成: scripts/sync_nhc_catalog.py が書き出す範囲（END までは手で編集しない）
+           ナグ・ハマディ写本 全文テキスト: 56 文書・13,301 セグメント・237,344 語。
+           校訂本との照合が済んでいない作業用の本文（source/nhc_fulltext_split/README_ja.md）。
+           subtype="draft" の 39 文書は、語群・品詞・レンマ・語釈を自動で付けた暫定版で、人の目で確かめていない（同 README_ja.md の §11）。
+           subtype="unannotated" の 17 文書は、品詞・レンマ・訳が付いていない。
+           どちらも、本文は <ref type="reader"> の reader.html で読め、検索ページでは既定で選択されず、選んだときだけ読み込まれる。 -->
+      <bibl type="document" subtype="draft" xml:id="doc-I-2">
+        <title xml:lang="ja">ヤコブのアポクリュフォン(秘密の書)</title>
+        <title xml:lang="en">The Apocryphon of James</title>
+        <title xml:lang="fr">Épître apocryphe de Jacques</title>
+        <idno type="siglum">NHC I,2</idno>
+        <extent><measure unit="segment" quantity="381"/><measure unit="token" quantity="4221"/><measure unit="gap" quantity="0"/></extent>
+        <ref type="xml" target="source/nhc_fulltext_split/tei/01-2_apocryphon-of-james.xml"/>
+        <ref type="reader" target="reader.html?doc=I-2"/>
+      </bibl>
+      <!-- END nhc_fulltext_split -->
+
+    </listBibl>
+  </standOff>
+</TEI>

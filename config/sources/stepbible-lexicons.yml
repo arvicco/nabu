@@ -1,0 +1,19 @@
+stepbible-lexicons:
+  adapter: Nabu::Adapters::StepbibleLexicons
+  adopted: "2026-12-20"
+  axes: [biblical, hebrew, classical]
+  wired: true   # flips after the first real sync is verified: expect 2 dictionaries
+                 # (tbesh, tbesg), one entry per H/G row — the dry parse gives the
+                 # exact counts. Eyeball nabu show urn:nabu:dict:tbesh:H0430G (God,
+                 # "a Name of H3068G"), define ἀγάπη (tbesg G0026, love), and that a
+                 # stepbible-tahot token's "strong" resolves on tbesh.
+  sync_policy: manual   # pinned to stepbible-tagnt's commit; a re-pin is deliberate
+  # TBESH and TBESG — STEPBible's Translators Brief lexicons of Extended
+  # Strongs for Hebrew and Greek (Tyndale House Cambridge / STEPBible.org;
+  # github.com/STEPBible/STEPBible-Data, Lexicons/, commit
+  # 5de0a47f35f0fc13dfe1430d104e5db8a4285f9c). One source, two
+  # dictionaries; entry ids are the disambiguated Strong ids the
+  # stepbible-tahot and stepbible-tagnt tokens carry. TBESH's meaning
+  # column (Online Bible's abridged BDB, permission-only per its header) is
+  # not taken; TBESG's (Abbott-Smith) is the body. TFLSJ (the formatted
+  # LSJ) is not taken: LSJ is held. License: CC BY 4.0 → attribution.

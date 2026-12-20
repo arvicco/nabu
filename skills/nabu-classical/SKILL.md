@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala csel damos dbbe dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius first1k-greek formulae-open georges glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila matenagirk mqdq noscemus openmgh papygreek pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
+  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala csel damos dbbe dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius first1k-greek formulae-open georges glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila matenagirk mqdq noscemus openmgh papygreek pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
 ---
 
 # The Classicist — the `classical` desk
@@ -75,6 +75,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `proiel` | PROIEL Treebank | nc |
 | `pta` | Patristic Text Archive (BBAW) — Greek editions | attribution |
 | `sigla` | SigLA — The Signs of Linear A: a paleographical database (Salgarella & Castellan) | nc |
+| `stepbible-lexicons` | TBESH + TBESG — STEPBible brief lexicons of extended Strong numbers (Tyndale House) | attribution |
 | `suda-translations` | Suda On Line — English translations of the Suda | nc |
 | `ud` | Universal Dependencies — ancient treebanks | nc |
 | `usep` | USEP — the U.S. Epigraphy Project (Brown University Library) | nc |

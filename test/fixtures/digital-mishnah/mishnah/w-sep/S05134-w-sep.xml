@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>An electronic transcription of Cairo Genizah Fragment TS AS 85.270
+                    (Cambridge)</title>
+            <editor>
+               <persName>Hayim Lapin</persName>
+            </editor>
+            <respStmt>
+               <resp>transcriber</resp>
+               <persName>Nurit Ezer</persName>
+            </respStmt>
+            <sponsor n="primary">Joseph and Rebecca Meyerhoff Center for Jewish
+                    Studies</sponsor>
+            <sponsor n="secondary">Lieberman Institute; Primary Witnesses to Tannaitic
+                    Literature</sponsor>
+         </titleStmt>
+         <publicationStmt>
+            <publisher>Digital Mishnah Project</publisher>
+            <pubPlace>The Maryland Institute for Technology in the Humanities</pubPlace>
+            <address>
+               <addrLine>0301 Hornbake Library</addrLine>
+               <addrLine>University of Maryland</addrLine>
+               <addrLine>College Park, MD</addrLine>
+            </address>
+            <idno type="local">S05134</idno>
+            <availability status="restricted">
+               <p>This work is copyright Hayim Lapin and the Joseph and Rebecca Meyerhoff
+                        Center for Jewish Studies and licensed under a <ref target="http://creativecommons.org/licensesby/4.0//">Creative
+                            Commons Attribution-NonCommercial 3.0  License</ref>.</p>
+            </availability>
+            <date>2012-06-15</date>
+         </publicationStmt>
+         <notesStmt>
+            <note>
+               <p>Fragment in the Cambridge University Libraries, Taylor-Schechter Collection.
+                        Covers BM 1:5, 2:1-2</p>
+               <p>Transcription from online images of the manuscript, available at
+                        http://jnul.huji.ac.il/dl/talmud/mishna/selmimnu.asp and at
+                        https://fgp.genizah.org. FGP nos. C113258-C113259. Recto and verso are
+                        registered in reverse order</p>
+               <p>Dimensions: 15.6 x 5.6 cm. Approximately 2.7 characters per cm. Based on the
+                        expected length of the missing text between lines, written column on verso
+                        appears to have been narrower than on recto.</p>
+               <p>EDITED BY: Hayim Lapin</p>
+            </note>
+         </notesStmt>
+         <sourceDesc>
+            <msDesc>
+               <msIdentifier>
+                  <settlement>Cambridge</settlement>
+                  <repository>University Library</repository>
+                  <idno type="genizah-CUL">TS AS 85.270</idno>
+               </msIdentifier>
+               <msContents>
+                  <msItem>
+                     <locusGrp>
+                        <locus n="1v" facs="ww.genizah.org">C113259</locus>
+                        <locus n="1r" facs="ww.genizah.org">C113258</locus>
+                     </locusGrp>
+                     <title>Mishnah</title>
+                  </msItem>
+               </msContents>
+               <physDesc>
+                  <objectDesc form="folio">
+                     <supportDesc>
+                        <support/>
+                        <extent>1 leaf</extent>
+                     </supportDesc>
+                     <layoutDesc>
+                        <layout columns="1">
+                           <dimensions scope="frag-sheet">
+                              <width unit="cm">15.6</width>
+                              <height unit="cm">5.6</height>
+                           </dimensions>
+                           <dimensions scope="frag-col">
+                              <width unit="cm"/>
+                              <height unit="cm"/>
+                           </dimensions>
+                           <dimensions scope="frag-writ">
+                              <width unit="chars"/>
+                              <height unit="lines"/>
+                              <dim type="char-p-cm">2.7</dim>
+                           </dimensions>
+                           <note>Judging by expected text in the gaps between lines, column
+                                        in 1v appears narrower than in 1r.</note>
+                        </layout>
+                     </layoutDesc>
+                  </objectDesc>
+                  <handDesc>
+                     <handNote script="Oriental Square">
+                        <date notBefore="1000" notAfter="1300">11th-13th c.</date>
+                        <region/>
+                        <desc>pointed-Babylonian sporadic</desc>
+                     </handNote>
+                  </handDesc>
+               </physDesc>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <profileDesc>
+         <listTranspose/>
+      </profileDesc>
+      <encodingDesc>
+         <tagsDecl/>
+      </encodingDesc>
+      <revisionDesc>
+         <change when="2011-12-01" who="Nurit Ezer">Transcription</change>
+         <change when="2012-03-09" who="Hayim Lapin">Markup</change>
+      </revisionDesc>
+   </teiHeader>
+   <text>
+      <body>
+         <div1 xml:id="S05134.4">
+            <div2 xml:id="S05134.4.2">
+               <div3 xml:id="S05134.4.2.1">
+                  <pb xml:id="S05134.001v"/>
+                  <ab xml:id="S05134.4.2.1.5">
+                     <damageSpan spanTo="#.d276132e93" type="damage"/>
+                     <damageSpan spanTo="#.d276132e94" type="unclear" extent="3" unit="chars"/>
+                     <w xml:id="S05134.4.2.1.5.00010">ושי<anchor xml:id=".d276132e94" type="unclear"/>פחתו</w>
+                     <damageSpan spanTo="#.d276132e97" type="unclear" extent="2" unit="chars"/>
+                     <w xml:id="S05134.4.2.1.5.00020">הע<anchor xml:id=".d276132e97" type="unclear"/>
+                        <anchor xml:id=".d276132e93" type="damage"/>ברים</w>
+                     <damageSpan spanTo="#.d276132e100" type="damage"/>
+                     <damageSpan spanTo="#.d276132e101" type="unclear" extent="3" unit="chars"/>
+                     <w xml:id="S05134.4.2.1.5.00030">מ??<anchor xml:id=".d276132e101" type="unclear"/>
+                        <anchor xml:id=".d276132e100" type="damage"/>את</w>
+                     <w xml:id="S05134.4.2.1.5.00040">אשתו</w>
+                     <damageSpan spanTo="#.d276132e104" type="damage"/>
+                     <damageSpan spanTo="#.d276132e105" type="unclear" extent="4" unit="chars"/>
+                     <w xml:id="S05134.4.2.1.5.00050">ש</w>
+                     <w xml:id="S05134.4.2.1.5.00060">
+                        <choice>
+                           <orig>גִ</orig>
+                           <reg>ג</reg>
+                        </choice>
+                     </w>
+                     <w xml:id="S05134.4.2.1.5.00070">ר?</w>
+                     <anchor xml:id=".d276132e105" type="unclear"/>
+                     <anchor xml:id=".d276132e104" type="damage"/>
+                     <w xml:id="S05134.4.2.1.5.00080">
+                        <choice>
+                           <orig>שָ</orig>
+                           <reg>ש</reg>
+                        </choice>
+                     </w>
+                     <w xml:id="S05134.4.2.1.5.00090">ה</w>
+                     <w xml:id="S05134.4.2.1.5.00100">אף</w>
+                     <damageSpan spanTo="#.d276132e115" type="damage"/>
+                     <damageSpan spanTo="#.d276132e116" type="unclear" extent="2" unit="chars"/>
+                     <w xml:id="S05134.4.2.1.5.00110">ע?</w>
+                     <anchor xml:id=".d276132e116" type="unclear"/>
+                     <gap extent="5" unit="chars"/>
+                     <anchor xml:id=".d276132e115" type="damage"/>
+                     <lb xml:id="S05134.001v.1" n="1"/>
+                     <damageSpan spanTo="#S05134.001v.1.d276132e120" type="damage"/>
+                     <w xml:id="S05134.4.2.1.5.00120">
+                        <choice>
+                           <orig>נָ</orig>
+                           <reg>נ</reg>
+                        </choice>
+                     </w>
+                     <w xml:id="S05134.4.2.1.5.00130">תן</w>
+                     <w xml:id="S05134.4.2.1.5.00140">לה</w>
+                     <w xml:id="S05134.4.2.1.5.00150">כתו<damageSpan spanTo="#S05134.001v.1.d276132e125"
+                                    type="unclear"
+                                    extent="1"
+                                    unit="chars"/>ב</w>
+                     <anchor xml:id="S05134.001v.1.d276132e125" type="unclear"/>
+                     <gap extent="13" unit="chars"/>
+                     <anchor xml:id="S05134.001v.1.d276132e120" type="damage"/>
+                  </ab>
+                  <ab xml:id="S05134.4.2.1.6">
+                     <damageSpan spanTo="#S05134.001v.1.d276132e129" type="damage"/>
+                     <label xml:id="S05134.4.2.1.6_1_is_6">ו<am rend="overdot">׳</am>
+                     </label>
+                     <w xml:id="S05134.4.2.1.6.00010">מצָא<note>In the extended gap stray traces of the tops of
+                                    letters may be visible</note>
+                     </w>
+                     <w xml:id="S05134.4.2.1.6.00020">ש</w>
+                     <gap extent="8" unit="chars"/>
+                     <anchor xml:id="S05134.001v.1.d276132e129" type="damage"/>
+                     <lb xml:id="S05134.001v.2" n="2"/>
+                     <damageSpan spanTo="#S05134.001v.2.d276132e139" type="damage"/>
+                     <damageSpan spanTo="#S05134.001v.2.d276132e140"
+                                 type="unclear"
+                                 extent="3"
+                                 unit="chars"/>
+                     <w xml:id="S05134.4.2.1.6.00030">??ם</w>
+                     <anchor xml:id="S05134.001v.2.d276132e140" type="unclear"/>
+                     <w xml:id="S05134.4.2.1.6.00040">אחר<gap extent="14" unit="chars"/>ן</w>
+                     <w xml:id="S05134.4.2.1.6.00050">ב<anchor xml:id="S05134.001v.2.d276132e139" type="damage"/>ה</w>
+                     <damageSpan spanTo="#S05134.001v.2.d276132e146" type="damage"/>
+                     <gap extent="13" unit="chars"/>
+                     <anchor xml:id="S05134.001v.2.d276132e146" type="damage"/>
+                     <lb xml:id="S05134.001v.3" n="3"/>
+                     <w xml:id="S05134.4.2.1.6.00060">
+                        <note>Slight traces of one or two letters visible of the
+                                following line.</note>
+                     </w>
+                     <milestone unit="page" xml:id="S05134.1v.pageEnd" next="#S05134.1r"/>
+                  </ab>
+               </div3>
+               <div3 xml:id="S05134.4.2.2">
+                  <pb xml:id="S05134.001r"/>
+                  <ab xml:id="S05134.4.2.2.1">
+                     <gap extent="9" unit="chars"/>
+                     <w xml:id="S05134.4.2.2.1.00010">יר</w>
+                     <w xml:id="S05134.4.2.2.1.00020">
+                        <choice>
+                           <orig>יָ</orig>
+                           <reg>י</reg>
+                        </choice>
+                     </w>
+                     <damageSpan spanTo="#S05134.001v.3.d276132e159" type="damage"/>
+                     <damageSpan spanTo="#S05134.001v.3.d276132e160"
+                                 type="unclear"
+                                 extent="1"
+                                 unit="chars"/>
+                     <w xml:id="S05134.4.2.2.1.00030">א<anchor xml:id="S05134.001v.3.d276132e160" type="unclear"/>
+                        <anchor xml:id="S05134.001v.3.d276132e159" type="damage"/>
+                        <note>Possible hiriq under preceding ר.</note>
+                     </w>
+                     <w xml:id="S05134.4.2.2.1.00040">אינו</w>
+                     <w xml:id="S05134.4.2.2.1.00050">חייב</w>
+                     <w xml:id="S05134.4.2.2.1.00060">להכריז</w>
+                  </ab>
+                  <ab xml:id="S05134.4.2.2.2">
+                     <damageSpan spanTo="#S05134.001v.3.d276132e165" type="damage"/>
+                     <damageSpan spanTo="#S05134.001v.3.d276132e166"
+                                 type="unclear"
+                                 extent="2"
+                                 unit="chars"/>
+                     <milestone unit="MSMishnah"/>
+                     <label xml:id="S05134.4.2.2.2_1_is_3">ג<am rend="overdot">׳</am>
+                     </label>
+                     <anchor xml:id="S05134.001v.3.d276132e166" type="unclear"/>
+                     <anchor xml:id="S05134.001v.3.d276132e165" type="damage"/>
+                     <w xml:id="S05134.4.2.2.2.00010">ואלו</w>
+                     <w xml:id="S05134.4.2.2.2.00020">חיי<damageSpan spanTo="#S05134.001v.3.d276132e173" type="damage"/>
+                        <damageSpan spanTo="#S05134.001v.3.d276132e174"
+                                    type="unclear"
+                                    extent="1"
+                                    unit="chars"/>ב</w>
+                     <anchor xml:id="S05134.001v.3.d276132e174" type="unclear"/>
+                     <w xml:id="S05134.4.2.2.2.00030">
+                        <choice>
+                           <orig>לְ</orig>
+                           <reg>ל</reg>
+                        </choice>
+                     </w>
+                     <w xml:id="S05134.4.2.2.2.00040">הכריז</w>
+                     <w xml:id="S05134.4.2.2.2.00050">
+                        <choice>
+                           <orig>מָצָ</orig>
+                           <reg>מצ</reg>
+                        </choice>
+                     </w>
+                     <anchor xml:id="S05134.001v.3.d276132e173" type="damage"/>
+                     <w xml:id="S05134.4.2.2.2.00060">א</w>
+                     <lb xml:id="S05134.001r.1" n="1"/>
+                     <damageSpan spanTo="#S05134.001r.1.d276132e185" type="damage"/>
+                     <gap extent="12" unit="chars"/>
+                     <damageSpan spanTo="#S05134.001r.1.d276132e187"
+                                 type="unclear"
+                                 extent="1"
+                                 unit="chars"/>
+                     <w xml:id="S05134.4.2.2.2.00070">כ</w>
+                     <anchor xml:id="S05134.001r.1.d276132e187" type="unclear"/>
+                     <anchor xml:id="S05134.001r.1.d276132e185" type="damage"/>
+                     <w xml:id="S05134.4.2.2.2.00080">
+                        <choice>
+                           <orig>לִ</orig>
+                           <reg>ל</reg>
+                        </choice>
+                     </w>
+                     <damageSpan spanTo="#S05134.001r.1.d276132e192" type="damage"/>
+                     <damageSpan spanTo="#S05134.001r.1.d276132e193"
+                                 type="unclear"
+                                 extent="5"
+                                 unit="chars"/>
+                     <w xml:id="S05134.4.2.2.2.00090">י</w>
+                     <w xml:id="S05134.4.2.2.2.00100">כמות</w>
+                     <anchor xml:id="S05134.001r.1.d276132e193" type="unclear"/>
+                     <anchor xml:id="S05134.001r.1.d276132e192" type="damage"/>
+                     <w xml:id="S05134.4.2.2.2.00110">שהו<damageSpan spanTo="#S05134.001r.1.d276132e196" type="damage"/>
+                        <damageSpan spanTo="#S05134.001r.1.d276132e197"
+                                    type="unclear"
+                                    extent="6"
+                                    unit="chars"/>א</w>
+                     <anchor xml:id="S05134.001r.1.d276132e197" type="unclear"/>
+                     <gap extent="3" unit="chars"/>
+                     <damageSpan spanTo="#S05134.001r.1.d276132e200"
+                                 type="unclear"
+                                 extent="2"
+                                 unit="chars"/>
+                     <anchor xml:id="S05134.001r.1.d276132e200" type="unclear"/>
+                     <gap extent="2" unit="chars"/>
+                     <damageSpan spanTo="#S05134.001r.1.d276132e202"
+                                 type="unclear"
+                                 extent="1"
+                                 unit="chars"/>
+                     <anchor xml:id="S05134.001r.1.d276132e202" type="unclear"/>
+                     <anchor xml:id="S05134.001r.1.d276132e196" type="damage"/>
+                     <w xml:id="S05134.4.2.2.2.00120">כמ<damageSpan spanTo="#S05134.001r.1.d276132e205" type="damage"/>ות</w>
+                     <w xml:id="S05134.4.2.2.2.00130">שהו<damageSpan spanTo="#S05134.001r.1.d276132e207"
+                                    type="unclear"
+                                    extent="1"
+                                    unit="chars"/>א</w>
+                     <anchor xml:id="S05134.001r.1.d276132e207" type="unclear"/>
+                     <anchor xml:id="S05134.001r.1.d276132e205" type="damage"/>
+                     <lb xml:id="S05134.001r.2" n="2"/>
+                     <damageSpan spanTo="#S05134.001r.2.d276132e210" type="damage"/>
+                     <gap extent="18" unit="chars"/>
+                     <damageSpan spanTo="#S05134.001r.2.d276132e212"
+                                 type="unclear"
+                                 extent="1"
+                                 unit="chars"/>
+                     <w xml:id="S05134.4.2.2.2.00140">ת<anchor xml:id="S05134.001r.2.d276132e212" type="unclear"/>
+                        <anchor xml:id="S05134.001r.2.d276132e210" type="damage"/>
+                        <note>Possible traces of ink visible at top of
+                                gap.</note>
+                     </w>
+                     <w xml:id="S05134.4.2.2.2.00150">ש<damageSpan spanTo="#S05134.001r.2.d276132e216" type="damage"/>ל</w>
+                     <gap extent="13" unit="chars"/>
+                     <w xml:id="S05134.4.2.2.2.00160">ג<anchor xml:id="S05134.001r.2.d276132e216" type="damage"/>בי</w>
+                     <w xml:id="S05134.4.2.2.2.00170">זה</w>
+                     <damageSpan spanTo="#S05134.001r.2.d276132e221" type="damage"/>
+                     <w xml:id="S05134.4.2.2.2.00180">כריכ<damageSpan spanTo="#S05134.001r.2.d276132e223"
+                                    type="unclear"
+                                    extent="2"
+                                    unit="chars"/>ו?</w>
+                     <anchor xml:id="S05134.001r.2.d276132e223" type="unclear"/>
+                     <anchor xml:id="S05134.001r.2.d276132e221" type="damage"/>
+                     <lb xml:id="S05134.001r.3" n="3"/>
+                     <w xml:id="S05134.4.2.2.2.00190">
+                        <note>Slight traces of one or two letters visible of the
+                                following line.</note>
+                     </w>
+                     <milestone unit="page" xml:id="S05134.1r.pageEnd"/>
+                  </ab>
+               </div3>
+            </div2>
+         </div1>
+      </body>
+   </text>
+</TEI>

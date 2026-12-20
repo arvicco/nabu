@@ -26,14 +26,14 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 76 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 78 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 20 December 2026)</span> |
 |---|---|---|---|---|
 | `adl` | texts | open | wired · manual | 161 docs / 520,701 passages |
 | `aspr` | texts | attribution | wired · manual | 349 docs / 30,550 passages |
 | `blbooks` | texts | open | wired · manual | 2,497 docs / 230,206 passages |
-| `bokselskap` | texts | research_private | not yet wired | 47 docs / 50,687 passages |
+| `bokselskap` | texts | research_private | wired · manual | 449 docs / 613,000 passages |
 | `bosworth-toller` | dictionary | attribution | wired · manual | 62,815 entries |
 | `clark-hall` | dictionary | open | wired · manual | 36,700 entries |
 | `cleasby-vigfusson` | dictionary | attribution | wired · manual | 35,207 entries |
@@ -44,6 +44,7 @@ A source wears every desk it serves — these 76 answer this desk. Holdings are 
 | `dbnl` | texts | attribution | wired · manual | 3,653 docs / 950,870 passages |
 | `delpher-newspapers` | texts | attribution | wired · manual | 8,559 docs / 68,690 passages |
 | `dio-epidoc` | inscriptions | attribution | wired · manual | 978 docs / 2,699 passages |
+| `doec` | texts | research_private | wired · frozen | 3,037 docs / 202,251 passages |
 | `dta` | texts | attribution | wired · manual | 5,478 docs / 729,090 passages |
 | `ecco-tcp` | texts | open | wired · manual | 3,101 docs / 2,697,714 passages |
 | `eebo-tcp` | texts | open | wired · manual | 60,325 docs / 25,065,921 passages |
@@ -56,6 +57,7 @@ A source wears every desk it serves — these 76 answer this desk. Holdings are 
 | `grand-tour` | texts | attribution | wired · frozen | 4 docs / 515 passages |
 | `hab-edoc` | texts | attribution | wired · manual | 1,050 docs / 37,229 passages |
 | `helipad` | treebank | attribution | wired · manual | 1 docs / 3,549 passages |
+| `helsinki` | texts | research_private | wired · frozen | 432 docs / 24,065 passages |
 | `ibsen-skrifter` | texts | nc | wired · manual | 2,728 docs / 97,098 passages |
 | `icepahc` | treebank | attribution | wired · manual | 61 docs / 73,029 passages |
 | `ipchg` | treebank | attribution | wired · manual | 145 docs / 59,229 passages |
@@ -109,9 +111,9 @@ A source wears every desk it serves — these 76 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `en` 605,203 · `ang` 176,861 · `ita` 168,454 · `lat` 155,971 · `non` 139,411 · `enm` 129,931 · `fra` 65,816 · `sv` 57,059 · `da` 46,435 · `gml` 31,912 … and 57 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 20 December 2026)</span>: `en` 605,341 · `ang` 180,048 · `ita` 168,454 · `lat` 155,971 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `sv` 57,059 · `da` 46,435 · `gml` 31,912 … and 57 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `lzh` 4 … and 20 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 20 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `lzh` 4 … and 20 more (`nabu axis germanic` lists all).
 
 ## The desk's instruments
 

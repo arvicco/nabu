@@ -66,9 +66,15 @@ module Nabu
                   desc: "Alignment work id from config/alignments.yml (optional when only one is registered), " \
                         "or a held work's key, title or identifier (the work registry)"
     option :collate, type: :boolean, default: false,
-                     desc: "Diff the witnesses instead of listing them: a raw-token apparatus per " \
-                           "(language, script) group — base reading, then per-witness divergences only " \
-                           "(cross-script witnesses rendered undiffed, honestly)"
+                     desc: "Diff the witnesses instead of listing them: an apparatus per (language, script) " \
+                           "group — base reading, then per witness only its real differences (substitution, " \
+                           "omission, addition, transposition), counted; words are compared after the search " \
+                           "fold (case, accents, breathings, final sigma, the nu overline, punctuation) but " \
+                           "printed as written; a case-significant transcription (Helsinki) is compared " \
+                           "verbatim; cross-script witnesses rendered undiffed, honestly"
+    option :orthography, type: :boolean, default: false,
+                         desc: "With --collate: also list the spelling-only differences the fold hides " \
+                               "(orth. base ≈ witness)"
     option :base, type: :string, banner: "LABEL",
                   desc: "With --collate: the base witness (label or document urn) each group diffs " \
                         "against (default: the first witness in registry order)"
@@ -92,9 +98,10 @@ module Nabu
       if options[:collate]
         result = Nabu::Query::Collation.new(catalog: catalog, fulltext: fulltext, registry: registry)
                                        .run(ref, work: options[:work], base: options[:base], long: options[:long])
-        print_collation(result, long: options[:long])
+        print_collation(result, long: options[:long], orthography: options[:orthography])
       else
         raise Thor::Error, "align: --base only applies with --collate" if options[:base]
+        raise Thor::Error, "align: --orthography only applies with --collate" if options[:orthography]
 
         result = Nabu::Query::Align.new(catalog: catalog, fulltext: fulltext, registry: registry)
                                    .run(ref, work: options[:work], long: options[:long])
@@ -159,6 +166,17 @@ module Nabu
 
       --lang grc|lat|ang|san|chu|sla-pro|ine-pro|gem-pro restricts to one
       shelf; --limit caps the entries.
+
+      Order (config/define_ranking.yml, each line reasoned): every match
+      is ranked before any is cut — the standard dictionary of a language
+      first (LSJ for Greek, Lewis & Short for Latin, Bosworth-Toller for
+      Old English), common nouns before proper names, exact case and
+      accent before folded spellings. When more than one entry matches,
+      an overview leads: one line per dictionary holding the headword,
+      with its short gloss and entry count. A dictionary's homographs
+      print three at a time (the rest counted; --long or --dictionary
+      lifts the cap), and a supplement entry (Toller's additions) prints
+      under the main entry it amends.
 
       --dictionary SLUG keeps one dictionary (the slug its urns print —
       jastrow, lsj, bdb-full) or every dictionary of one source (the
@@ -265,16 +283,20 @@ module Nabu
       # shelves live a Han headword matches 6+ dictionaries, and the old
       # fetch-time cap hid the tail silently (the gate found `define 棄`
       # missing tls-words). --long lifts the cap; compact announces it.
-      results = Nabu::Query::Define.new(catalog: catalog, fulltext: fulltext,
-                                        scan_anchors: Nabu::Query::ScanAnchors.load_default(config: config))
-                                   .run(lemma, lang: options[:lang], limit: nil, lect: options[:lect],
-                                               facets: facets, dictionary: options[:dictionary])
-      shown = options[:long] ? results : results.first(options[:limit].to_i)
-      print_define_results(lemma, shown, catalog: catalog)
-      if (hidden = results.size - shown.size).positive?
-        say format("… %<n>d more %<verb>s (--long shows all; --limit raises the cap)",
-                   n: hidden, verb: hidden == 1 ? "entry matches" : "entries match")
-      end
+      # Every match is ranked before any is cut (config/define_ranking.yml):
+      # the overview names each dictionary holding the headword, then the
+      # entries print, a dictionary's homographs capped (--long, or
+      # --dictionary naming one, lifts the cap) and the rest counted.
+      ranking = Nabu::Query::DefineRanking.default
+      per_dictionary = options[:long] || options[:dictionary] ? nil : ranking.homograph_cap
+      lookup = Nabu::Query::Define.new(catalog: catalog, fulltext: fulltext, ranking: ranking,
+                                       scan_anchors: Nabu::Query::ScanAnchors.load_default(config: config))
+                                  .lookup(lemma, lang: options[:lang], lect: options[:lect], facets: facets,
+                                                 dictionary: options[:dictionary], per_dictionary: per_dictionary,
+                                                 limit: options[:long] ? nil : options[:limit].to_i)
+      print_define_overview(lookup)
+      print_define_results(lemma, lookup.entries, catalog: catalog)
+      print_define_hidden(lookup, cap: per_dictionary)
     ensure
       catalog&.disconnect
       fulltext&.disconnect
@@ -659,7 +681,7 @@ module Nabu
       # then one block per ref — each (language, script) cell as a base reading
       # plus the per-witness divergences, uncollated cross-script/sole witnesses
       # rendered undiffed and honestly, and any missing witnesses named once.
-      def print_collation(result, long:)
+      def print_collation(result, long:, orthography: false)
         say "#{result.query} — #{result.title} · collation"
         if result.truncated
           say "  showing first #{result.refs.size} of #{result.total} refs " \
@@ -668,44 +690,74 @@ module Nabu
         result.refs.each do |ref_collation|
           say ""
           say ref_collation.ref if result.refs.size > 1
-          print_collation_ref(ref_collation, long: long)
+          print_collation_ref(ref_collation, long: long, orthography: orthography)
+        end
+        return if orthography || long || !collation_hides_spellings?(result)
+
+        say ""
+        say "  spelling-only differences (accents, case, final sigma, punctuation…) are hidden — " \
+            "--orthography lists them"
+      end
+
+      def collation_hides_spellings?(result)
+        result.refs.any? do |ref_collation|
+          ref_collation.cells.any? { |cell| cell.readings.any? { |reading| reading.orthography.any? } }
         end
       end
 
-      def print_collation_ref(ref_collation, long:)
+      def print_collation_ref(ref_collation, long:, orthography:)
         say "  no witness attests this ref" if ref_collation.cells.empty? && ref_collation.asides.empty?
-        ref_collation.cells.each { |cell| print_collation_cell(cell, long: long) }
+        ref_collation.cells.each { |cell| print_collation_cell(cell, long: long, orthography: orthography) }
         ref_collation.asides.each { |aside| print_collation_aside(aside) }
         print_collation_missing(ref_collation.missing)
       end
 
-      # One collated cell: the base line in full, then each other witness — its
-      # full tokens under --long, "(agrees with base)" when identical, else its
-      # apparatus of divergences (agreements elided).
-      def print_collation_cell(cell, long:)
+      # One collated cell: the header (with how its words were compared), the
+      # base line in full, then each other witness — its full tokens under
+      # --long, "(agrees with base)" when it has no real difference, else its
+      # apparatus of differences (agreements elided) and their count; under
+      # --orthography the spelling-only differences follow, uncounted.
+      def print_collation_cell(cell, long:, orthography:)
         base = cell.readings.find(&:is_base)
-        say "  [#{cell.language}/#{cell.script}] #{cell.readings.size} witnesses, base #{cell.base_label}"
+        comparison = if cell.comparison == :verbatim
+                       "compared verbatim (case-significant transcription)"
+                     else
+                       "compared after the search fold"
+                     end
+        say "  [#{cell.language}/#{cell.script}] #{cell.readings.size} witnesses, base #{cell.base_label} " \
+            "· #{comparison}"
         say "    = #{base.label}  #{display_text(base.tokens.join(' '), cell.language)}"
         cell.readings.reject(&:is_base).each do |reading|
-          say "      #{reading.label}  #{collation_reading_body(reading, long: long, language: cell.language)}"
+          body = collation_reading_body(reading, long: long, language: cell.language, orthography: orthography)
+          say "      #{reading.label}  #{body}"
         end
       end
 
-      def collation_reading_body(reading, long:, language:)
+      def collation_reading_body(reading, long:, language:, orthography:)
         return display_text(reading.tokens.join(" "), language) if long
-        return "(agrees with base)" if reading.edits.empty?
 
-        reading.edits.map { |edit| format_collation_edit(edit, language) }.join("; ")
+        marks = reading.edits.map { |edit| format_collation_edit(edit, language) }
+        marks = ["(agrees with base)"] if marks.empty?
+        marks += reading.orthography.map { |edit| format_collation_edit(edit, language) } if orthography
+        body = marks.join("; ")
+        count = reading.edits.size
+        count.zero? ? body : "#{body}  [#{count} variant#{'s' unless count == 1}]"
       end
 
       # Apparatus marks: a substitution as "base → variant", an omission as
-      # "om. base" (the witness lacks it), an insertion as "add. variant".
+      # "om. base" (the witness lacks it), an insertion as "add. variant", a
+      # transposition as "transp. variant (after word)", a spelling-only
+      # difference as "orth. base ≈ variant". Every token is as written.
       def format_collation_edit(edit, language)
+        base = display_text(edit.base.join(" "), language)
+        witness = display_text(edit.witness.join(" "), language)
         case edit.op
-        when :sub
-          "#{display_text(edit.base.join(' '), language)} → #{display_text(edit.witness.join(' '), language)}"
-        when :del then "om. #{display_text(edit.base.join(' '), language)}"
-        when :ins then "add. #{display_text(edit.witness.join(' '), language)}"
+        when :sub then "#{base} → #{witness}"
+        when :del then "om. #{base}"
+        when :ins then "add. #{witness}"
+        when :move
+          "transp. #{witness} (#{edit.after ? "after #{display_text(edit.after, language)}" : 'at the start'})"
+        when :orth then "orth. #{base} ≈ #{witness}"
         end
       end
 
@@ -729,6 +781,47 @@ module Nabu
         say "  not attested here: #{no_match.join(', ')}" unless no_match.empty?
         say "  not synced: #{not_synced.join(', ')}" unless not_synced.empty?
         say "  license-withheld: #{withheld.join(', ')}" unless withheld.empty?
+      end
+
+      # The overview before the bodies: one line per dictionary holding the
+      # headword, in rank order — its spelling there, the short gloss of
+      # its leading main entry, and the entry count when more than one
+      # (names counted). Printed when the lookup matched more than one
+      # entry; a single entry needs no overview.
+      def print_define_overview(lookup)
+        return if lookup.total < 2
+
+        dictionaries = lookup.overview.size
+        say "#{lookup.total} entries in #{dictionaries} #{dictionaries == 1 ? 'dictionary' : 'dictionaries'}:"
+        width = lookup.overview.map { |line| line.dictionary_slug.length }.max
+        lookup.overview.each do |line|
+          gloss = line.gloss.to_s.strip.empty? ? "—" : truncate_gloss(line.gloss)
+          names = line.names == 1 ? "1 name" : "#{line.names} names"
+          count = line.entries > 1 ? "  (#{line.entries} entries#{", #{names}" if line.names.positive?})" : ""
+          count = "  (name)" if line.entries == 1 && line.names == 1
+          say "  #{line.dictionary_slug.ljust(width)}  #{line.headword}  #{gloss}#{count}"
+        end
+        say ""
+      end
+
+      # One overview gloss on one line, at most +width+ characters.
+      def truncate_gloss(gloss, width: 72)
+        flat = gloss.to_s.gsub(/\s+/, " ").strip
+        flat.length > width ? "#{flat[0, width - 1]}…" : flat
+      end
+
+      # What the caps held back: the per-dictionary homograph cap (named
+      # per dictionary, with the flag that shows them) and --limit.
+      def print_define_hidden(lookup, cap:)
+        hidden = lookup.total - lookup.entries.size
+        return unless hidden.positive?
+
+        say format("… %<n>d more %<verb>s (--long shows all; --limit raises the cap)",
+                   n: hidden, verb: hidden == 1 ? "entry matches" : "entries match")
+        return if lookup.capped.empty?
+
+        held = lookup.capped.map { |slug, n| "#{slug} +#{n}" }.join(", ")
+        say "  homographs capped at #{cap} per dictionary: #{held} (--dictionary SLUG prints one whole)"
       end
 
       # Render dictionary entries whole (the CLI is the unbounded surface):
@@ -816,11 +909,24 @@ module Nabu
         print_etymon_line(result.etymons)
         say ""
         say result.body
+        print_define_supplements(result)
         print_reflexes(result.reflexes)
         print_etymon_ascent(result.etymons) if options[:long]
         print_resolved_citations(result)
         print_scan_anchors(result)
         print_crossrefs(result)
+      end
+
+      # The supplement entries the ranking rule joins to this main entry
+      # (Toller's additions to a Bosworth entry), each under its own urn,
+      # printed whole after the main body.
+      def print_define_supplements(result)
+        Array(result.supplements).each do |supplement|
+          say ""
+          say "supplement — #{supplement.urn}"
+          say supplement.body
+          print_resolved_citations(supplement)
+        end
       end
 
       # The entry's own facets (the dictionary-entry facet surface — JMdict

@@ -1,0 +1,21 @@
+sheneset:
+  adapter: Nabu::Adapters::Sheneset
+  adopted: "2026-12-20"
+  axes: [egyptian, biblical]
+  wired: true   # EXPECT (dry parse of the pinned deposit, sha256 c9a9ba23…87d1, 2026-12-20):
+                 # bin/nabu sync sheneset — one 10.7 MB Zenodo download. 56 documents (the
+                 # tractate files) / 13,300 passages (13,301 segments, one lacuna-only segment
+                 # not citable), 0 errored, 120 skipped by rule (2 curated second encodings,
+                 # the Greek Republic, 4 apparatus files, 113 tsv/txt/nhc_all.tsv
+                 # serializations), 0 unrecognized. Eyeball nabu show urn:nabu:sheneset:nhc.vi.7
+                 # and urn:nabu:sheneset:nhc.ii.2:18, probe nabu search "ⲡⲁⲓ ⲡⲉ ⲡ ϣⲗⲏⲗ"
+                 # (the Prayer of Thanksgiving's first line), then flip.
+  # Sheneset — the Coptic text of the Nag Hammadi Codices (NHC I–XIII) as
+  # TEI, one file per tractate, from the project's Zenodo deposit
+  # 10.5281/zenodo.24454947 (v0.1.0, 2026-11-23). Coptic text public domain,
+  # TEI and text preparation CC BY 4.0 → attribution. Tractate documents,
+  # segment passages; the codices' 4th-century manufacture date; the find
+  # place Nag Hammadi; dialect → cop/sah, cop/lyc. Overlap: NHC II,2 (the
+  # Gospel of Thomas) is also held in coptic-scriptorium — a reference edge
+  # links the two. Zenodo records are immutable → pinned, manual.
+  sync_policy: manual

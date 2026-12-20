@@ -394,7 +394,7 @@ module Adapters
       ].each do |project|
         assert_includes Nabu::Adapters::Oracc::PROJECTS, project
       end
-      assert_equal 102, Nabu::Adapters::Oracc::PROJECTS.size,
+      assert_equal 102, (Nabu::Adapters::Oracc::PROJECTS - WAVE_2026_12_PROJECTS).size,
                    "P46-3 extends the 38 P31-0 projects by the 64-row CC0 pack"
       # Pinned EXCLUSIONS (evidence 2026-07-26, LMU mirror): tcma/bderi is a
       # broken upstream build (HTTP 500, its 1 text unfetchable — the ctij
@@ -498,6 +498,128 @@ module Adapters
         assert_equal Nabu::Adapters::Oracc::PROJECTS.map { |project|
           "#{Nabu::Adapters::Oracc::ZIP_BASE_URL}/#{project.tr('/', '-')}.zip"
         }, report.repos.keys, "pins stay keyed to the PRIMARY urls — the mirror is a stand-in"
+      end
+    end
+
+    # -- the 2026-12 CC0 wave (diaries, medicine, the ED lexical texts, …) ----
+    #
+    # Ten text-owning projects ride the existing machinery against their own
+    # fixture tree (the own-tree precedent). What the tree pins:
+    #   * adsd/adart1 — the Astronomical Diaries: X-numbered texts, Late
+    #     Babylonian Akkadian, catalogue genre "Astronomical Diary".
+    #   * asbp/ninmed — the Nineveh Medical Encyclopaedia: its catalogue
+    #     carries NO genre field, so the project's declared genre stands in;
+    #     a 0-byte catalog-only skeleton skips by rule.
+    #   * edlex + dcclt — the Early Dynastic lexical texts: edlex repeats
+    #     846 texts dcclt already carries (838 with the identical
+    #     transliteration), so edlex DEFERS to dcclt for a text dcclt holds;
+    #     a text dcclt only catalogues (0 bytes there) stays edlex's.
+    WAVE_2026_12 = Nabu::TestSupport.fixtures("oracc_cc0_2026_12")
+    WAVE_2026_12_PROJECTS = %w[
+      rinap/rinap2 rinap/rinap5 adsd/adart1 adsd/adart3 asbp/ninmed
+      obel edlex btto urap cams/ludlul
+    ].freeze
+
+    def test_projects_includes_the_2026_12_cc0_wave_rows
+      WAVE_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
+      assert_equal 112, Nabu::Adapters::Oracc::PROJECTS.size,
+                   "the 102 projects grow by the ten text-owning projects of the wave"
+      # Pinned EXCLUSIONS (evidence 2026-12-20, each zip read): five proxy
+      # portals owning no corpusjson — their texts are held saao/atae/rinap
+      # texts or live in unregistered subprojects — and amgg, a portal of
+      # modern articles with no texts at all.
+      %w[saao/knpp saao/aebp atae/nineveh atae/kalhu tsae amgg oimea].each do |excluded|
+        refute_includes Nabu::Adapters::Oracc::PROJECTS, excluded
+      end
+    end
+
+    def test_deferrals_and_declared_genres_name_registered_projects
+      oracc = Nabu::Adapters::Oracc
+      (oracc::DEFERS_TO.keys + oracc::DEFERS_TO.values.flatten + oracc::PROJECT_GENRES.keys).each do |project|
+        assert_includes oracc::PROJECTS, project, "an unregistered project would defer or declare silently"
+      end
+    end
+
+    def test_discover_finds_the_wave_texts_under_their_real_roots
+      ids = Nabu::Adapters::Oracc.new.discover(WAVE_2026_12).map(&:id)
+      assert_equal %w[
+        urn:nabu:oracc:adsd-adart1:X102862
+        urn:nabu:oracc:asbp-ninmed:P403381
+        urn:nabu:oracc:dcclt:P003756
+        urn:nabu:oracc:edlex:P225908
+      ], ids
+    end
+
+    def test_edlex_defers_a_text_dcclt_already_carries
+      adapter = Nabu::Adapters::Oracc.new
+      ids = adapter.discover(WAVE_2026_12).map(&:id)
+      refute_includes ids, "urn:nabu:oracc:edlex:P003756",
+                      "the same transliteration dcclt carries is not a second document"
+      assert_includes ids, "urn:nabu:oracc:dcclt:P003756", "the incumbent keeps its frozen urn"
+      assert_includes ids, "urn:nabu:oracc:edlex:P225908",
+                      "a text dcclt only catalogues (0 bytes there) is edlex's to give"
+      # 2 catalog-only skeletons (ninmed P395407, dcclt P225908) + 1 deferral.
+      assert_equal 3, adapter.discovery_skips(WAVE_2026_12).skipped_by_rule,
+                   "a deferred text is counted by rule, never dropped silently"
+    end
+
+    def test_edlex_keeps_its_text_when_the_incumbent_tree_is_absent
+      Dir.mktmpdir do |root|
+        FileUtils.cp_r(File.join(WAVE_2026_12, "edlex"), File.join(root, "edlex"))
+        ids = Nabu::Adapters::Oracc.new.discover(root).map(&:id)
+        assert_includes ids, "urn:nabu:oracc:edlex:P003756",
+                        "deferral needs an incumbent that actually carries the text"
+      end
+    end
+
+    def test_a_deferred_texts_translation_is_skipped_by_rule
+      Dir.mktmpdir do |root|
+        %w[edlex dcclt].each { |slug| FileUtils.cp_r(File.join(WAVE_2026_12, slug), File.join(root, slug)) }
+        fragments = File.join(root, "html-en", "edlex")
+        FileUtils.mkdir_p(fragments)
+        FileUtils.cp(File.join(FIXTURES, "html-en", "rimanum", "P405432.html"),
+                     File.join(fragments, "P003756.html"))
+        adapter = conformance_adapter
+        refute_includes adapter.discover(root).map(&:id), "urn:nabu:oracc:edlex:P003756-en"
+        # dcclt P225908 skeleton + the deferred tablet + its deferred fragment.
+        assert_equal 3, adapter.discovery_skips(root).skipped_by_rule
+      end
+    end
+
+    def test_parse_reads_an_astronomical_diary
+      adapter = Nabu::Adapters::Oracc.new
+      ref = adapter.discover(WAVE_2026_12).find { |r| r.id == "urn:nabu:oracc:adsd-adart1:X102862" }
+      assert_equal "AD -286B", ref.metadata["title"]
+      assert_equal({ "period" => { "value" => "Hellenistic" }, "genre" => { "value" => "Astronomical Diary" } },
+                   ref.metadata["facets"])
+      document = adapter.parse(ref)
+      assert_equal "akk", document.language
+      assert_equal 8, document.size
+      assert_equal "ina a-mat {d}EN u {d}GAŠAN-ia₂ liš-lim", document.to_a[1].text
+      lemmas = document.flat_map { |p| p.annotations["tokens"].filter_map { |t| t["lemma"] } }
+      assert_includes lemmas, "Bēl"
+    end
+
+    def test_ninmed_takes_the_projects_declared_genre
+      adapter = Nabu::Adapters::Oracc.new
+      ref = adapter.discover(WAVE_2026_12).find { |r| r.id == "urn:nabu:oracc:asbp-ninmed:P403381" }
+      assert_equal "Medical", ref.metadata.dig("facets", "genre", "value"),
+                   "the catalogue carries no genre; the encyclopaedia's own subject stands in"
+      assert_equal "Neo-Assyrian", ref.metadata.dig("facets", "period", "value")
+      document = adapter.parse(ref)
+      assert_equal "akk", document.language, "akk-x-stdbab folds to its base subtag"
+      assert_equal "x te-ṭer₅-ri LAL", document.first.text
+    end
+
+    def test_a_catalogue_genre_wins_over_the_declared_project_genre
+      Dir.mktmpdir do |root|
+        FileUtils.cp_r(File.join(WAVE_2026_12, "asbp-ninmed"), File.join(root, "asbp-ninmed"))
+        path = File.join(root, "asbp-ninmed", "ninmed", "catalogue.json")
+        catalogue = JSON.parse(File.read(path))
+        catalogue["members"]["P403381"]["genre"] = "Prayer/Incantation"
+        File.write(path, JSON.generate(catalogue))
+        ref = Nabu::Adapters::Oracc.new.discover(root).first
+        assert_equal "Prayer/Incantation", ref.metadata.dig("facets", "genre", "value")
       end
     end
 

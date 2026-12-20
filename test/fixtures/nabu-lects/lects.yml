@@ -2768,8 +2768,11 @@ anchors:
                     found at Novgorod, Staraya Russa and Torzhok (about
                     1,200 of the 1,254 letters of the gramoty.ru edition;
                     also held as the UD Birchbark treebank and in PROIEL).
-                    No rule assigns it yet: the standard-register letters
-                    among them need a per-letter reading"}
+                    A consumer rule assigns it by findspot — every
+                    Old East Slavic letter found in those three towns —
+                    as an approximation: the letters written there in
+                    the standard register rather than the dialect
+                    still need a per-letter reading"}
 
   ru:
     name: Russian
@@ -3808,6 +3811,38 @@ anchors:
   xcg:
     name: Cisalpine Gaulish
     parent: cel
+
+  xce:
+    name: Celtiberian
+    parent: cel
+    glottocode: celt1247
+    note: "ISO 639-3 xce; Wiktionary xce. The Celtic language of the
+           eastern Meseta and the middle Ebro valley (ancient
+           Celtiberia: today's Soria, Guadalajara, Zaragoza, Teruel,
+           Cuenca, La Rioja, Burgos), attested in the 2nd and 1st c.
+           BCE and fading under the early Empire. The only Celtic
+           language of the peninsula with a real corpus, and an
+           archaic one: it keeps Indo-European *kʷ (the enclitic
+           -kue) where Gaulish and Brythonic have p. Written first in
+           the Celtiberian script — the north-eastern Iberian
+           semi-syllabary adapted in an eastern and a western variant
+           — and later in the Latin alphabet (the rock inscriptions of
+           Peñalba de Villastar). Some two hundred inscriptions: the
+           bronzes of Botorrita (Contrebia Belaisca; the first, found
+           in 1970, is the longest connected text, the third a long
+           list of names), the Luzaga bronze, hospitality tokens
+           (tesserae), coin legends, graffiti. 'Continental Celtic' is
+           a geographical cover term for Celtiberian, Gaulish and
+           Lepontic, not a clade, and Wiktionary's Hispano-Celtic
+           (cel-his, with the barely attested Gallaecian) has one
+           member with text, so the edge is cel, the xtg/xcg shape.
+           Standard edition: Untermann, Monumenta Linguarum
+           Hispanicarum IV (1997), continued by the Hesperia databank
+           (Banco de Datos de Lenguas Paleohispánicas); Jordán Cólera,
+           Celtibérico (2004). Consumers: 101 inscriptions of the
+           LatinNow release (100 from Hispania Epigraphica Online), in
+           Latin-letter transliteration, and 98 Wiktionary etymology
+           lines (censused 2026-12-18)"
 
   osc:
     name: Oscan
@@ -5283,6 +5318,44 @@ anchors:
            validity as a clade is debated, the code is the standard
            filing place"
 
+  tbq-lob:
+    name: Lolo-Burmese
+    kind: family
+    parent: tbq
+    glottocode: lolo1265
+    note: "Wiktionary's family code tbq-lob; no ISO 639-5 code. One of
+           the best-established subgroups of Tibeto-Burman: Burmish
+           (Burmese and its smaller relatives) and Loloish (Ngwi, Yi —
+           Nuosu, Lisu, Lahu, Hani, Akha and many more), across Myanmar,
+           Yunnan, Sichuan and the northern mainland of Southeast Asia;
+           the place of Naxi beside or inside it is disputed. Shared
+           innovations in the tone system and the initials were worked
+           out by Burling (Proto Lolo-Burmese, 1967), Matisoff (The
+           Loloish Tonal Split Revisited, 1972) and Bradley
+           (Proto-Loloish, 1979). Wiktionary and Glottolog hang it on
+           Burmo-Qiangic (tbq-buq, burm1265), a grouping with Qiangic
+           and Naish proposed by Jacques and Michaud (2011) and not
+           generally accepted, so the edge is tbq and Burmo-Qiangic
+           stays prose; Loloish (tbq-lol) is unminted until a consumer
+           holds it. Consumers: one Wiktionary etymology line naming
+           Proto-Lolo-Burmese (censused 2026-12-18)"
+    stages:
+      pro: {name: Proto-Lolo-Burmese, mode: reconstructed, ord: 5,
+            wikt: tbq-lob-pro}
+
+  tbq-brm:
+    name: Burmish
+    kind: family
+    parent: tbq-lob
+    glottocode: burm1266
+    note: "Wiktionary's family code tbq-brm; no ISO 639-5 code. The
+           Burmese branch of Lolo-Burmese: Burmese with its ancestor
+           Old Burmese and its divergent dialects (Arakanese, Tavoyan,
+           Intha), and the small languages of the Yunnan–Kachin border
+           — Achang, Zaiwa (Atsi), Lashi, Maru (Lhaovo), Bola, Hpon.
+           Old Burmese, with its written medials and finals, is the
+           branch's main witness for reconstruction"
+
   pyx:
     name: Pyu
     parent: sit
@@ -5295,11 +5368,35 @@ anchors:
 
   obr:
     name: Old Burmese
-    parent: tbq
-    note: "Lolo-Burmese, Burmish (no ISO code below tbq); the ancestor of
-           Burmese (mya). Attested from the Myazedi inscription (1112/1113
-           CE) through the Bagan period. The Bagan stone inscriptions are
-           the corpus, held in Myanmar-script Unicode with transliteration"
+    parent: tbq-brm
+    glottocode: oldb1235
+    note: "Lolo-Burmese, Burmish; the ancestor of Burmese (my). Attested
+           from the Myazedi inscription (1112/1113 CE) through the Bagan
+           period. The Bagan stone inscriptions are the corpus, held in
+           Myanmar-script Unicode with transliteration"
+
+  my:
+    name: Burmese
+    parent: obr
+    glottocode: nucl1310
+    note: "ISO 639-1 my (639-2/T and 639-3 mya, 639-2/B bur alias
+           here). Lolo-Burmese, Burmish; the continuation of Old
+           Burmese and the national language of Myanmar, written in
+           the Myanmar script, a Brahmi-derived script taken over in
+           the Bagan period. The written record is continuous from the
+           12th-c. inscriptions: after Old Burmese the handbooks
+           distinguish Middle Burmese (about the 16th to the 18th c.)
+           and Modern Burmese, without agreed boundary years, so no
+           stages are minted. The spelling is conservative — it keeps
+           the medials and final stops that the speech has merged or
+           reduced to a glottal stop — and a literary register stands
+           beside the colloquial one, differing mainly in its
+           particles. Arakanese, Tavoyan and Intha keep distinctions
+           the standard has lost. Consumers: etymology and cognate
+           lines only, no Burmese text — 989 Wiktionary lines under my
+           (loans from Pali and Sanskrit above all) and 371 under mya
+           in two Sino-Tibetan comparative datasets (censused
+           2026-12-18)"
 
   txg:
     name: Tangut
@@ -6220,17 +6317,65 @@ anchors:
            orthography. Consumers: nb-no 4 items (20th-c.), censused
            2026-11-08"
 
-  # ── Basque: the European isolate. Parentless by the ecy/xht discipline;
-  # the Aquitanian inscriptions of Roman Gaul are its acknowledged
-  # ancestor-or-sister, recorded in prose until a consumer holds them ────
+  # ── Basque and Aquitanian: the Vasconic family of two — the European
+  # isolate and the Roman-era names that are its ancestor or its
+  # ancestor's sister. The family node carries that either-or; no edge
+  # runs from one to the other ───────────────────────────────────────────
+
+  euq:
+    name: Vasconic
+    kind: family
+    note: "ISO 639-5 euq ('Basque (family)'); Wiktionary's Vasconic.
+           Basque and its ancient relative Aquitanian, with no
+           demonstrated kin beyond the pair — an isolate family, so
+           the node is a root. Proto-Basque is an internal
+           reconstruction, not a comparative one: Michelena (Fonética
+           histórica vasca, 1961/1977) recovered the sound system of
+           about the turn of the era from Basque dialect comparison
+           and the early Latin loans, and the Aquitanian names agree
+           with it closely; Lakarra's later work on root structure
+           reaches further back. South of the Pyrenees the ancient
+           Vascones left almost nothing written: the Lerga stele's
+           names (Navarre) and the bronze hand of Irulegi (Navarre,
+           early 1st c. BCE, found 2021), a short text in a
+           Palaeohispanic script whose reading and Vasconic character
+           are still under discussion. Glottolog lists Basque
+           (basq1248) as an isolate and has no family languoid.
+           Consumers: 10 Wiktionary etymology lines naming Proto-Basque
+           (censused 2026-12-18)"
+    stages:
+      pro: {name: Proto-Basque, mode: reconstructed, ord: 5, wikt: euq-pro}
+
+  xaq:
+    name: Aquitanian
+    parent: euq
+    note: "ISO 639-3 xaq; on Wiktionary an etymology-only variety of
+           Proto-Basque; no Glottolog languoid. The pre-Roman language
+           of Caesar's Aquitania, between the Garonne and the
+           Pyrenees, known only from names: about four hundred
+           personal names and seventy names of gods in Latin
+           inscriptions of the 1st to 3rd c. CE, densest in the upper
+           Garonne valley (Comminges). No connected text. The names
+           read through Basque — Andere (andere 'lady'), Cison (gizon
+           'man'), Nescato (neskato 'girl'), Sembe- (seme 'son'),
+           -belex (beltz 'black') — as Luchaire saw in 1877 and
+           Michelena (De onomástica aquitana, 1954) and Gorrochategui
+           (Estudio sobre la onomástica indígena de Aquitania, 1984,
+           the standard collection) established: an early form of
+           Basque or a close sister of its ancestor, which is why the
+           edge runs to the family and not from Basque. Consumers:
+           none holds text under xaq — two Latin inscriptions of the
+           LatinNow release name Aquitanian beside Latin and file
+           under lat (censused 2026-12-18)"
 
   eu:
     name: Basque
+    parent: euq:pro
     glottocode: basq1248
     note: "Language isolate of the western Pyrenees (Gipuzkoa, Bizkaia,
            Araba, Navarre; Lapurdi, Lower Navarre, Zuberoa). The Aquitanian
-           personal and divine names of Roman-era inscriptions are its
-           earliest trace (prose — xaq unminted). Written from the 15th-c.
+           personal and divine names of Roman-era inscriptions (xaq) are
+           its earliest trace. Written from the 15th-c.
            fragments and Bernard Etxepare's Linguae Vasconum Primitiae
            (Bordeaux 1545) in strongly dialectal literary traditions
            (Labourdin, Souletin, Biscayan, Gipuzkoan, Navarrese) until the
@@ -6270,6 +6415,99 @@ anchors:
                     translations (Chourio's 1760 edition, Maister 1757),
                     the 1782 Avignon Rodríguez. Corpus: BIM/SAHCOBA — 3
                     dated works inside the band"}
+
+  # ── The Palaeohispanic languages without a family: Iberian and
+  # Tartessian are unclassified and ride parentless (the ecy/xht
+  # discipline); Lusitanian is Indo-European of no agreed branch.
+  # Celtiberian sits with the Gaulish anchors under cel, Aquitanian
+  # with Basque above ─────────────────────────────────────────────────
+
+  xib:
+    name: Iberian
+    glottocode: iber1250
+    note: "ISO 639-3 xib; Wiktionary xib. The non-Indo-European
+           language of the Mediterranean side of the Iberian peninsula,
+           from Languedoc (Ensérune, Pech Maho) down the Catalan and
+           Valencian coast to the upper Guadalquivir, and inland up
+           the Ebro; inscriptions run from the late 5th c. BCE to the
+           early Empire. Unclassified: no relative is demonstrated.
+           The old equation with Basque (vascoiberismo) does not let
+           Basque translate the texts and is not accepted, though the
+           resemblances — name elements shared with Aquitanian, the
+           words read as numerals — keep a contact or distant-kinship
+           case open. The texts can be read aloud but not translated:
+           Gómez-Moreno deciphered the script in the 1920s; the
+           language remains opaque apart from personal names (the
+           Ascoli bronze of 89 BCE gives Iberian names in Latin
+           letters) and some formulae. Three writing systems: the
+           north-eastern (Levantine) semi-syllabary, by far the
+           commonest; the south-eastern (Meridional) semi-syllabary;
+           and the Greco-Iberian alphabet, an Ionic adaptation used
+           around Alicante and Murcia in the 4th c. BCE (the lead
+           plaque of La Serreta, Alcoi); a few late texts are in the
+           Latin alphabet. Some two thousand inscriptions: lead
+           sheets, painted pottery (Llíria), stone stelae, coin
+           legends, graffiti. Standard edition: Untermann, Monumenta
+           Linguarum Hispanicarum I (coin legends, 1975), II (southern
+           France, 1980) and III (Spain, 1990), continued by the
+           Hesperia databank. Consumers: 137 inscriptions of the
+           LatinNow release (136 from Hispania Epigraphica Online), in
+           Latin-letter transliteration, and 10 Wiktionary etymology
+           lines (censused 2026-12-18)"
+
+  txr:
+    name: Tartessian
+    glottocode: tart1237
+    note: "ISO 639-3 txr; Wiktionary txr. The language of the
+           south-western inscriptions: about a hundred, most of them
+           funerary stelae, from the Algarve and the Baixo Alentejo
+           with a scatter in south-western Spain, dated broadly to the
+           7th–5th c. BCE. Written in the south-western script, held
+           to be the oldest of the Palaeohispanic scripts — a
+           semi-syllabary that writes the vowel again after each
+           syllabic sign, mostly right to left and without word
+           division; several sign values are unsettled. The longest
+           text is the stele of Mesas do Castelinho (Almodôvar, found
+           2008); the Espanca slab carries a signary. Unclassified
+           (Glottolog: unclassifiable): the texts are not understood
+           beyond a recurring funerary formula. Koch's reading of the
+           language as Celtic (Tartessian, 2009) has a few adherents
+           and is rejected by most specialists. The name is a
+           convention: the stelae lie mostly west of the Tartessos of
+           the Greek sources on the lower Guadalquivir, whence the
+           neutral label 'south-western'. Standard edition:
+           Untermann, Monumenta Linguarum Hispanicarum IV (1997),
+           continued by the Hesperia databank. Consumers: 7
+           inscriptions of the LatinNow release (Hispania Epigraphica
+           Online), in Latin-letter transliteration (censused
+           2026-12-18)"
+
+  xls:
+    name: Lusitanian
+    parent: ine
+    glottocode: lusi1235
+    note: "ISO 639-3 xls; Wiktionary xls. The Indo-European language
+           of the west of the peninsula (central Portugal and Spanish
+           Extremadura), known from a handful of inscriptions in the
+           Latin alphabet, of Roman imperial date — Cabeço das Fráguas
+           (Guarda), Lamas de Moledo (Viseu), Arroyo de la Luz
+           (Cáceres) and Arronches (Portalegre) — and from the names
+           of gods and places in the Latin epigraphy of the region.
+           The best-read texts are offerings: Cabeço das Fráguas lists
+           a sheep (oilam), a pig (porcom) and a bull for named
+           deities, the animals of the Roman suovetaurilia.
+           Indo-European beyond doubt, of disputed branch: it keeps
+           Indo-European *p (porcom), which Celtic lost, so most
+           scholars set it outside Celtic — as a branch of its own or
+           near Italic (Villar, Prósper; Glottolog files it as
+           unclassified Italic) — while Untermann held it to be
+           Celtic. The edge is therefore ine. Standard edition:
+           Untermann, Monumenta Linguarum Hispanicarum IV (1997),
+           continued by the Hesperia databank; Prósper, Lenguas y
+           religiones prerromanas del occidente de la Península
+           Ibérica (2002). Consumers: 4 inscriptions of the LatinNow
+           release (Hispania Epigraphica Online) and 6 Wiktionary
+           etymology lines (censused 2026-12-18)"
 
   qfa-cka:
     name: Chukotko-Kamchatkan

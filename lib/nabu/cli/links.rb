@@ -28,8 +28,8 @@ module Nabu
       its witnesses): parallels DISCOVERS reception across the whole corpus, from
       surface text alone.
 
-      Each hit is one DOCUMENT (duplicate witnesses and multi-edition works
-      otherwise flood the ranks): its best-matching passage urn, the score, the
+      Each hit is one DOCUMENT (a document's repeated loci otherwise flood the
+      ranks): its best-matching passage urn, the score, the
       number of shared grams, and — when the document matches in several places —
       a "loci" count. Under each hit the shared PHRASE spans are shown (the grams
       merged back into contiguous text). Evidence is the folded search form, so
@@ -41,10 +41,22 @@ module Nabu
       stripped so a gram matches across editions — the fix that lets Matthew 4:4
       find LXX Deuteronomy 8:3.
 
-      Only the anchor's OWN document is excluded. Translations and other-language
+      COPIES: the library holds many texts more than once (Matthew 4:4 in
+      SBLGNT, Nestle 1904, OpenGNT, the TAGNT, PROIEL, GLAUx, the CTS editions
+      and five manuscript transcriptions). Copies of the ANCHOR's own passage
+      stand on one "also held in" line under the header, never as hits; copies
+      of a hit stand on a "= also" line under it — so each line is one passage
+      held. Copies are what the held data says is one passage (the work
+      registry's work and citation, the alignment hub's verse, the same-sentence
+      link), never a guess from matching words. Translations and other-language
       witnesses self-exclude (they share no folded tokens with the anchor's
-      language); a second same-language edition of the anchor's own work is kept
-      — it is exactly the corroborating parallel you want.
+      language).
+
+      ORDER: a text cannot quote what was written after it, so hits composed
+      BEFORE the anchor — its possible sources — come first (marked "composed
+      earlier"), then its reception; each tier in score order. Dates are
+      composition dates (never an edition's print year); an undated anchor
+      reorders nothing.
 
       LEMMA ECHOES: when the anchor carries gold treebank lemmas (UD/PROIEL/
       TOROT), a second section lists passages sharing ≥2 of its RARE lemmas —
@@ -107,7 +119,7 @@ module Nabu
         nabu parallels urn:nabu:sblgnt:john:1.1          # John 1:1 across the Fathers
         nabu parallels urn:cts:greekLit:tlg0012.tlg002.perseus-grc2:1.1
                                                          # the Odyssey proem — who quotes it
-        nabu parallels urn:nabu:sblgnt:matt:4.4 --long   # Matt 4:4 → Luke, Origen, LXX Deut 8:3
+        nabu parallels urn:nabu:sblgnt:matt:4.4 --long   # Matt 4:4 → LXX Deut 8:3 first, then Origen, Luke
         nabu parallels <urn> --lang grc --limit 30       # Greek parallels only, wider page
         nabu parallels urn:nabu:sblgnt:matt:4.4 --explain
                                                          # why each hit scores what it does
@@ -189,11 +201,13 @@ module Nabu
       raise Thor::Error, "no index — run nabu sync or nabu rebuild" unless catalog && fulltext
 
       engine = options[:explain] ? Nabu::Query::ParallelsExplain : Nabu::Query::Parallels
+      limit = options[:limit].to_i
       result = engine.new(catalog: catalog, fulltext: fulltext)
-                     .run(urn, limit: options[:limit].to_i,
+                     .run(urn, limit: limit * Nabu::Query::PassageCopies::FOLD_FETCH,
                                lang: options[:lang], license: options[:license],
                                lect: options[:lect])
-      print_parallels(result, urn: urn, long: options[:long])
+      folded = result && Nabu::Query::PassageCopies.new(catalog: catalog, fulltext: fulltext).fold_parallels(result)
+      print_parallels(result, urn: urn, long: options[:long], folded: folded, limit: limit)
       print_display_footer
     ensure
       catalog&.disconnect
@@ -214,6 +228,9 @@ module Nabu
       SCOPE is a source slug (`aspr`) when one exists, else a urn prefix — a whole
       work (urn:cts:greekLit:tlg0012.tlg001.perseus-grc2) or a super-prefix over
       several (urn:cts:greekLit:tlg0012 = Iliad + Odyssey, the Homeric corpus).
+      A work the slice holds in several editions (the work registry) is counted
+      once — the first edition by urn per work and language — and the header
+      names the editions left out (the --batch sweep keeps every edition).
 
       LANGUAGE: a translation-bearing source rides the same urn prefix as its base
       text (perseus-greek holds Greek AND aligned English), so an unfiltered run
@@ -289,7 +306,7 @@ module Nabu
 
       result = Nabu::Query::Formulas.new(catalog: catalog).run(
         scope, gram_size: options[:gram_size].to_i, min_count: options[:min_count].to_i,
-               lang: options[:lang], limit: options[:limit].to_i, long: options[:long]
+               lang: options[:lang], limit: options[:limit].to_i, long: options[:long], one_per_work: true
       )
       print_formulas(result, long: options[:long])
     rescue ArgumentError => e
@@ -517,7 +534,10 @@ module Nabu
       # urn [lang], score, shared-gram count and loci, and the shared PHRASE
       # spans indented beneath. A lemma-echoes section follows when the anchor is
       # gold-lemmatized. `--long` expands every truncated list.
-      def print_parallels(result, urn:, long:)
+      # +folded+ (Query::PassageCopies#fold_parallels): the anchor's copies
+      # on one "also held in" line, each hit's copies under it, the hits
+      # composed before the anchor first (Query::Precedence), +limit+ hits.
+      def print_parallels(result, urn:, long:, folded:, limit:)
         raise Thor::Error, "parallels: no live passage at #{urn} (check `nabu show #{urn}`)" if result.nil?
 
         title = result.anchor_title ? " — #{result.anchor_title}" : ""
@@ -527,18 +547,42 @@ module Nabu
           return
         end
 
-        say "  no surface-gram parallels" if result.hits.empty?
-        result.hits.each { |hit| print_parallel_hit(hit, long: long) }
-        say "#{result.hits.size} #{result.hits.size == 1 ? 'parallel' : 'parallels'} " \
+        print_held_also("also held in", folded.anchor_copies, long: long)
+        groups = folded.groups.first(limit)
+        say "  no surface-gram parallels" if groups.empty?
+        groups.each do |group|
+          print_parallel_hit(group.hit, long: long, earlier: folded.earlier.include?(group.hit.urn))
+          print_held_also("  = also", group.others, long: long)
+        end
+        say "#{groups.size} #{groups.size == 1 ? 'parallel' : 'parallels'} " \
             "from #{result.gram_count} grams (evidence is diacritic-folded)"
-        print_lemma_echoes(result.lemma_echoes, long: long) unless result.lemma_echoes.empty?
+        print_parallels_fold_note(folded, groups)
+        echoes = folded.lemma_echoes.first(limit)
+        print_lemma_echoes(echoes, long: long) unless echoes.empty?
       end
 
-      def print_parallel_hit(hit, long:)
+      # "  also held in 4: urn, urn, urn, … and 1 more" — the copies of one
+      # passage on one line (--long lists them all).
+      def print_held_also(label, hits, long:)
+        return if hits.empty?
+
+        say "  #{label} #{hits.size}: #{compact_list(hits.map(&:urn), long: long).join(', ')}"
+      end
+
+      def print_parallels_fold_note(folded, groups)
+        copies = folded.anchor_copies.size + groups.sum { |group| group.others.size }
+        earlier = groups.count { |group| folded.earlier.include?(group.hit.urn) }
+        return if copies.zero? && earlier.zero?
+
+        say "note: copies of one passage held in several sources stand on one line; " \
+            "texts composed before the anchor — its possible sources — come first"
+      end
+
+      def print_parallel_hit(hit, long:, earlier: false)
         loci = hit.loci > 1 ? " · #{hit.loci} loci" : ""
         grams = "#{hit.shared_gram_count} #{hit.shared_gram_count == 1 ? 'gram' : 'grams'}"
         say "#{hit.urn}#{" [#{hit.language}]" if hit.language}  " \
-            "score #{format('%.2f', hit.score)} · #{grams}#{loci}"
+            "score #{format('%.2f', hit.score)} · #{grams}#{loci}#{' · composed earlier' if earlier}"
         lines = compact_list(hit.evidence, long: long) do |span|
           display_text(long ? span : truncate_line(span, PARALLELS_SPAN_CHARS), hit.language)
         end
@@ -580,6 +624,10 @@ module Nabu
         lang = result.lang ? " [#{result.lang}]" : ""
         say "formulas in #{result.scope}#{lang} — " \
             "#{plural(result.passage_count, 'passage')} / #{plural(result.token_count, 'token')}"
+        unless result.copies_left_out.empty?
+          say "  one edition per work: left out #{result.copies_left_out.join(', ')} " \
+              "(another edition of the same work is counted)"
+        end
         return say("  no passages in scope (unknown source slug or urn prefix?)") if result.passage_count.zero?
         return say("  no #{result.gram_size}-grams recur ≥#{result.min_count}× in this slice") if result.formulas.empty?
 

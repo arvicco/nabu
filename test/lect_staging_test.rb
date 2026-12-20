@@ -54,6 +54,22 @@ class LectStagingTest < Minitest::Test
     assert_equal ["la"], result.codes
   end
 
+  # The codes named are the ones still carrying unstaged documents: a
+  # code whose every document is staged is not part of the gap.
+  def test_codes_name_only_the_codes_with_unstaged_documents
+    @lects = FakeLects.new([
+                             Ladder.new(anchor: "la", name: "Latin", stages: %w[old late], varieties: []),
+                             Ladder.new(anchor: "grc", name: "Greek", stages: %w[koi], varieties: [])
+                           ])
+    stage(doc("urn:e:1", "la"), "la:late")
+    doc("urn:e:2", "grc")
+
+    result = census
+    assert_equal 2, result.stageable
+    assert_equal 1, result.unstaged
+    assert_equal ["grc"], result.codes
+  end
+
   def test_nil_when_nothing_stageable_is_held
     doc("urn:e:1", "xcl")
     assert_nil census, "no stageable language in the source — honest silence, not a zero line"

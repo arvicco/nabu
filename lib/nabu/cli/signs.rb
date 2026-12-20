@@ -22,9 +22,11 @@ module Nabu
       subscript: idx → idₓ), then a sign-list concordance number — MZL535
       qualified, or bare 535/852 matched across every held list (MZL, LAK,
       ABZL, HZL, ŠL, …), each hit naming the token that matched — then a
-      Gardiner-style code (G5, N35). The sign cards need their modules
-      synced: nabu sync osl / nabu sync unikemet. A Han READING also
-      resolves: pinyin (wen · wén — toneless input folds tones) via Unihan
+      Gardiner-style code (G5, N35). A name that is both (F10: the OSL sign
+      F₁₀ and the hieroglyph F10) gets the cuneiform card, whose last line
+      names the hieroglyph's glyph — char that glyph for its card. The sign
+      cards need their modules synced: nabu sync osl / nabu sync unikemet.
+      A Han READING also resolves: pinyin (wen · wén — toneless input folds tones) via Unihan
       kMandarin, and Japanese via KANJIDIC2 on/kun — as kana (ひと · タイ,
       hiragana/katakana fold together, okurigana dots are notation) or as
       ROMAJI on the dictionary-caps convention, no kana keyboard needed:
@@ -663,7 +665,10 @@ module Nabu
         if name_shaped
           if Nabu::SignList.load_default(config: config)
             result = run_sign_card(config, input)
-            return emit_sign_card(result) if result.card || result.candidates.any?
+            if result.card || result.candidates.any?
+              emit_sign_card(result)
+              return print_hieroglyph_namesake(config, input)
+            end
           end
           if (hieroglyphs = Nabu::Hieroglyphs.load_default(config: config)) &&
              Nabu::Query::HieroCard.code?(input, hieroglyphs: hieroglyphs,
@@ -682,6 +687,23 @@ module Nabu
               "Gardiner-style code, nor a held Han reading — said plainly (input shapes: " \
               "SAR · szesz · idx · MZL535 · 852 · G5 · wen · ひと)"
         end
+      end
+
+      # A sign name that is also an Egyptian sign code (F10: the OSL sign
+      # F₁₀ and the Gardiner/JSesh F10). The name lane tries the OSL first,
+      # so the cuneiform card keeps the name; one line after it names the
+      # hieroglyph reading and the glyph that reaches its card. Text card
+      # only — the JSON contract is unchanged — and only for an input of the
+      # Gardiner code shape, so an ordinary sign name (SAR) loads no
+      # Egyptian module; a Unikemet sign, the one kind with a glyph to name.
+      def print_hieroglyph_namesake(config, input)
+        return if options[:json] || !input.match?(Nabu::Query::HieroCard::CODE)
+
+        sign = Nabu::Hieroglyphs.load_default(config: config)&.sign_for_code(input)
+        return unless sign&.glyph
+
+        say "also an Egyptian hieroglyph code: #{input} (Gardiner/JSesh) is #{sign.glyph} #{sign.codepoint} " \
+            "— nabu char #{sign.glyph} for its card"
       end
 
       # The reading→character lane (P65 gate feedback): pinyin against
@@ -950,6 +972,7 @@ module Nabu
         concordances << "IFAO #{card.ifao}" if card.ifao
         say "concordances: #{concordances.join('  ·  ')}" if concordances.any?
         say "alternate sequence: #{card.alt_seq}" if card.alt_seq
+        card.code_history&.each { |line| say "note: #{line}" }
         print_hiero_jsesh(card.jsesh_sign)
         print_hiero_didactic(card.didactic)
         return if card.corpus.empty?

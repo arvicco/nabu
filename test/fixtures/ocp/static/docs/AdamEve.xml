@@ -1,0 +1,701 @@
+<?xml version="1.0" encoding="utf-8"?>
+<book filename="AdamEve" title="Life of Adam and Eve">
+  <version title="Greek" author="Anonymous" language="Greek">
+    <divisions>
+      <division label="Chapter" delimiter="."/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="Tischendorf" language="Greek" show="yes">
+        <name>Tischendorf</name>
+        <bibliography> C. von Tischendorf, Apocalypses Apocryphae (Leipzig: Mendelssohn, 1866; repr. Hildesheim: Olms, 1966) 1-23</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="Title">
+        <div number="0">
+          <unit id="1" group="0" parallel="" linebreak="following">
+            <reading option="0" mss="Tischendorf ">APOCALYPSIS MOSIS</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="Prologus">
+        <div number="0">
+          <unit id="1" group="0" parallel="" linebreak="following">
+            <reading option="0" mss="Tischendorf ">Διήγησις καὶ πολιτεία Ἀδὰμ καὶ Εὔας τῶν πρωτοπλάστων, ἀποκαλυφθεῖσα παρὰ θεοῦ Μωϋσῇ τῷ θεράποντι αὐτοῦ, ὅτε τὰς πλάκας τοῦ νόμου τῆς διαθήκης ἐκ χειρὸς κυρίου ἐδέξατο, διδαχθεὶς ὑπὸ τοῦ ἀρχαγγέλου Μιχαήλ.</reading>
+          </unit>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Latin (Meyer)" author="" language="Latin">
+    <divisions>
+      <division label="Chapter" delimiter="."/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="Meyer" language="Latin" show="yes">
+        <name>Meyer Concordance</name>
+        <bibliography>W. Meyer, "Vita Adae et Evae," Abhandlungen der königlich bayerischen Akademie der Wissenschaften, Philosophische-philologische Klasse 14.3 (1878):185-220.</bibliography>
+        <bibliography>Albert-Marie Denis, ed., Concordance latine des pseudépigraphes d'Ancien Testament.  Concordance, corpus des textes, indices (Corpus christianorum. Thesaurus patrum latinorum. Supplementum; Turnhout: Brepols, 1993), 545-8.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="0">
+          <unit id="1" group="0" parallel="">
+            <reading option="0" mss="Meyer ">Quando expulsi sunt de paradiso, fecerunt sibi tabernaculum et fuerunt VII dies lugentes et lamentantes in magna tristitia. Post VII autem dies coeperunt esurire et quaerebant escam, ut manducarent et non inveniebant.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="2">
+        <div number="0">
+          <unit id="2" group="0" parallel="">
+            <reading option="0" mss="Meyer ">Tunc dixit Eva ad Adam: domine mi, esurio. Vade, quaere nobis, quod manducemus. Forsitan respiciet et miserebitur nobis dominus deus et revocabit nos in locum, quo prius eramus. Et surrexit Adam et ambulavit VII dies omnem terram illam et non invenit escam, qualem habebant in paradiso.</reading>
+          </unit>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Latin (Mozley)" author="" language="Latin">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="Mozley" language="Latin" show="yes">
+        <name>Mozley Concordance</name>
+        <bibliography>J.H. Mozley, "The 'Vita Adae'," Journal of Theological Studies 30 (1928-1929): 128-148.</bibliography>
+        <bibliography>Albert-Marie Denis, ed., Concordance latine des pseudépigraphes d'Ancien Testament.  Concordance, corpus des textes, indices (Corpus christianorum. Thesaurus patrum latinorum. Supplementum; Turnhout: Brepols, 1993), 548-552.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="title">
+        <div number="0">
+          <unit id="1" group="0" parallel="">
+            <reading option="0" mss="Mozley ">De expulsione Ade et Eue de paradiso.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="1">
+        <div number="0">
+          <unit id="2" group="0" parallel="">
+            <reading option="0" mss="Mozley ">Factum est cum expulsi essent Adam et uxor eius Eua de paradiso, exeuntes abierunt ad occidentem et fecerunt sibi tabernaculum et ibi fuerunt sex dies lugentes et clamantes in maxima tribulacione. Et post sex dies ceperunt esurire, querebant manducare et non inueniebant quid manducarent;</reading>
+          </unit>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Greek (English)" author="OCP" language="English">
+    <divisions>
+      <division label="Chapter" delimiter="."/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="English" show="yes">
+        <name>OCP Translation</name>
+        <bibliography>English translation of Greek (English) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="Title">
+        <div number="0">
+          <unit id="en_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Apocalypse of Moses. Narrative and way of life of Adam and Eve, the first-formed, revealed by God to Moses his servant, when he received the tablets of the law of the covenant from the hand of the Lord, having been instructed by the archangel Michael.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="Prologus">
+        <div number="0">
+          <unit id="en_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Apocalypse of Moses. Narrative and way of life of Adam and Eve, the first-formed, revealed by God to Moses his servant, when he received the tablets of the law of the covenant from the hand of the Lord, having been instructed by the archangel Michael.</reading>
+          </unit>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Latin (Meyer) (English)" author="OCP" language="English">
+    <divisions>
+      <division label="Chapter" delimiter="."/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="English" show="yes">
+        <name>OCP Translation</name>
+        <bibliography>English translation of Latin (Meyer) (English) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="0">
+          <unit id="en_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">When they were driven out from paradise, they made a hut for themselves and spent seven days weeping and mourning in great sorrow. But after seven days they began to hunger and sought food to eat, but they found none.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="2">
+        <div number="0">
+          <unit id="en_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Then Eve said to Adam: "My lord, I am hungry. Go, search for something for us to eat. Perhaps the Lord God will look upon us and have mercy on us and call us back to the place where we were before." And Adam arose and walked seven days throughout all that land, but did not find food such as they had in paradise.</reading>
+          </unit>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Latin (Mozley) (English)" author="OCP" language="English">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="English" show="yes">
+        <name>OCP Translation</name>
+        <bibliography>English translation of Latin (Mozley) (English) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="title">
+        <div number="0">
+          <unit id="en_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Concerning the expulsion of Adam and Eve from paradise.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="1">
+        <div number="0">
+          <unit id="en_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">It came to pass, when Adam and his wife Eve were expelled from paradise, departing they went to the west and made for themselves a tent, and they were there six days mourning and crying out in great tribulation. And after six days they began to hunger; they sought to eat and found nothing to eat;</reading>
+          </unit>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Greek (French)" author="OCP" language="French">
+    <divisions>
+      <division label="Chapter" delimiter="."/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="French" show="yes">
+        <name>OCP French Translation</name>
+        <bibliography>French translation of Greek (French) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="Title">
+        <div number="0">
+          <unit id="fr_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Apocalypse de Moïse. Récit et conduite d'Adam et d'Ève, les premiers créés, révélés par Dieu à Moïse, son serviteur, lorsqu'il reçut de la main du Seigneur les tables de la loi de l'alliance, après avoir été instruit par l'archange Michel.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="Prologus">
+        <div number="0">
+          <unit id="fr_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Apocalypse de Moïse. Récit et conduite d'Adam et d'Ève, les premiers créés, révélés par Dieu à Moïse, son serviteur, lorsqu'il reçut de la main du Seigneur les tables de la loi de l'alliance, après avoir été instruit par l'archange Michel.</reading>
+          </unit>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Latin (Meyer) (French)" author="OCP" language="French">
+    <divisions>
+      <division label="Chapter" delimiter="."/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="French" show="yes">
+        <name>OCP French Translation</name>
+        <bibliography>French translation of Latin (Meyer) (French) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="0">
+          <unit id="fr_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Lorsqu'ils furent chassés du paradis, ils se firent une cabane et passèrent sept jours à pleurer et à se lamenter dans une grande tristesse. Mais après sept jours, ils commencèrent à avoir faim et cherchèrent de la nourriture pour manger, et ils n'en trouvèrent point.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="2">
+        <div number="0">
+          <unit id="fr_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Alors Ève dit à Adam : « Mon seigneur, j'ai faim. Va, cherche pour nous de quoi manger. Peut-être le Seigneur Dieu nous regardera-t-il, aura-t-il pitié de nous et nous rappellera-t-il dans le lieu où nous étions auparavant. » Et Adam se leva et parcourut toute cette terre pendant sept jours, et il ne trouva point de nourriture telle qu'ils en avaient dans le paradis.</reading>
+          </unit>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Latin (Mozley) (French)" author="OCP" language="French">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="French" show="yes">
+        <name>OCP French Translation</name>
+        <bibliography>French translation of Latin (Mozley) (French) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="title">
+        <div number="0">
+          <unit id="fr_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">De l'expulsion d'Adam et d'Ève du paradis.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="1">
+        <div number="0">
+          <unit id="fr_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Il arriva, lorsqu'Adam et son épouse Ève eurent été expulsés du paradis, qu'en sortant ils s'en allèrent vers l'occident et se firent une hutte, et ils y restèrent six jours, pleurant et poussant des cris dans une très grande détresse. Et après six jours, ils commencèrent à avoir faim ; ils cherchaient à manger et ne trouvaient rien à manger ;</reading>
+          </unit>
+        </div>
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+</book>

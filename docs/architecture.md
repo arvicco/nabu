@@ -281,6 +281,11 @@ place_index_names(gazetteer, place_id, name_key)
    -- `pleiades:912855`, `tm:2788`, `cigs:…` — and each gazetteer's
    -- derive supersedes ONLY its own rows. accuracy (028, P76 U-4) is the
    -- CIGS 0–3 coordinate-accuracy grade, nullable, cigs-slice only.
+   -- An exact-NAME lookup on the place card searches Pleiades and the
+   -- slices in Query::Place::NAME_GAZETTEERS (the `syriaca` slice — the
+   -- Syriac Gazetteer's Syriac/Arabic/English toponyms), each only where
+   -- derived; every other slice answers by ref (`tm:2788`) or by its
+   -- place URI (http://syriaca.org/place/78) only.
    -- name_key rows are the exact-match keys (whole title + "/"-variant
    -- segments, Unicode-case-folded IN RUBY at derive time — SQLite
    -- lower() is ASCII-only; Nabu::Pleiades.title_keys is the one shared
@@ -333,8 +338,11 @@ document_facets(document_id, facet, value, ...)
    -- touches the `lect` facet (Store::LectFacets' own rows, with
    -- lect_stats derived beside them — FacetBuilder::FOREIGN_FACETS).
    -- A sync's post-load lanes refresh the synced source's lect slice
-   -- right after (LectFacets.refresh_source!, its census keys re-counted
-   -- exactly), so the sync's staging line reads new documents staged.
+   -- right after, on every load, a no-op one included
+   -- (LectFacets.refresh_source!, its census keys re-counted exactly), so
+   -- the sync's staging line reads new documents — and documents an
+   -- override added since the last load stages — staged. That line counts
+   -- documents on stage-bearing codes that carry no stage.
 passage_facet_values(id, source_id, facet, value, ref)
 passage_facets(value_id, passage_id)          -- WITHOUT ROWID, PK (value_id, passage_id)
    -- Migration 045: the passage-grain facet surface — claims upstream
@@ -502,7 +510,9 @@ same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemm
    -- the held data (the PROIEL sentence id proiel and ud's Greek/Gothic
    -- PROIEL conversions share; the CTS work of glaux urns, ud's Perseus
    -- sentence ids and LASLA codes; birch-bark letter numbers; Rigveda
-   -- hymns; Pyramid Text spell + pyramid; Sumerian composite titles) or
+   -- hymns; Pyramid Text spell + pyramid; Sumerian composite titles;
+   -- the CDLI P-number of one cuneiform tablet, which an Oracc
+   -- single-tablet edition and the MTAAC annotation of it share) or
    -- declared in config/same_sentence.yml `identity: texts:` where the
    -- data cannot say it (aes/tla-hf as one TLA export, dcs/ud Vedic,
    -- rem/ipchg, the Bibles' editions, the St Gall Priscian glosses, the
@@ -517,11 +527,15 @@ same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemm
    -- independently; shorter matches are recorded linked = false, every
    -- copy counted, so the floor's residue is measurable; unspaced
    -- scripts measure one word and never link — declared coarseness).
-   -- counted = false marks a
+   -- One exemption: a component whose copies share a TABLET token links
+   -- at any length (SentenceIdentity.exemplar?) — the match is made
+   -- inside one witness read twice, where an identical short line is the
+   -- same line, and an Ur III account is mostly lines of one to four
+   -- words. counted = false marks a
    -- discounted copy: config/same_sentence.yml declares the source
    -- precedence (origin treebank > republication > collector: proiel,
-   -- torot, llct1, then ud, then glaux; unlisted sources below, slug
-   -- order); the top source's copies count, a lower source's copies are
+   -- torot, llct1, then ud, then glaux; then etcsl, oracc, mtaac; unlisted
+   -- sources below, slug order); the top source's copies count, a lower source's copies are
    -- discounted up to the largest copy count already counted (lowest
    -- passage ids first), so a component counts max(copies per source).
    -- words / gold_lemmas are the copy's key length and gold
@@ -566,8 +580,9 @@ work_documents(work_id, document_id, role, basis)  -- pk (work_id, document_id),
    -- Written by Store::WorkRegistry, wholesale (both rebuild flavors,
    -- builders:refresh, `rake builders:works`; a builder file, its config
    -- readers works.yml + same_sentence.yml in the builders digest). Read
-   -- by `nabu align` (Query::WorkAlign), `search --by-work` and the
-   -- `nabu show` work line (Query::Works).
+   -- by `nabu align` (Query::WorkAlign), the passage copies
+   -- (Query::PassageCopies: `search --by-work`, `parallels`), the
+   -- precedence dates (Query::Precedence) and the `nabu show` work line.
 ```
 
 **The write-time doctrine (P42-0):** anything O(corpus) runs at write time;
@@ -683,7 +698,7 @@ language_notes(id, lang_code, kind[name|family|context|…], body, source,
 - The feature-MODULE lane (P34-1): a Text-Fabric sibling repo that ships extra node features over a registrant's frozen slot space (ETCBC/bridging over BHSA tf/2021) gets its own registry row for the sanctioned GitFetch path into `canonical/<module>` — but mints NO documents (discover empty by design, `wired: false` permanently, conformance suite inapplicable) and surfaces exclusively as extra token keys on the core adapter's passages: the bhsa Corpus reads `canonical/bridging/tf/2021` when present and rides `"osm"`/`"osm_sf"` (OSHB's OSM morph tag of each word's first/second aligned morpheme, verbatim incl. upstream's `*` problem marker) beside lex/gloss/qere; absent module = lane off, byte-identical output. A module whose nodes exceed the core dataset's slot space is a ParseError (version misalignment — module data off its own slot numbering is noise). NOT a links-journal producer: word slots have no urns, and verse-grain OSHB↔BHSA edges would only duplicate the ot alignment hub (§10) — the hub joins the verses, the lane joins the words.
 - **Research axes (P35-0, D35 rulings 2026-07-20)**: the grown source list grouped by the owner's research desks — 24 owner-ratified axes as of P78 (korean minted P78-1), each an explicit definition in `config/axes.yml` (`Nabu::AxisRegistry`: name, persona one-liner, desc; file order = render order; the persona is FIRST-CLASS RENDER DATA — the hat in the house voice, printed verbatim by the axis surfaces) plus a REQUIRED list-valued `axes:` key on every source row in sources.yml. Axes are TAGS, not a partition — multi-membership deliberate (tlhdig = cuneiform+hittite by ruling D35-d; the hebrew/syriac language desks coexist with the cross-language biblical hat by design) and membership is whole-source (no per-document axes in v1 — where only part of a shelf fits, the honest note rides the axis desc, never a fake partition). Three load-time invariants in `SourceRegistry`: every source declares ≥ 1 axis once definitions exist; every declared axis is defined; an axis name never equals a source slug — the RESOLUTION GUARANTEE that lets the `nabu sync <axis>` / `list --axis` surfaces (P35-1/2, shipped) resolve one bare token unambiguously. Placement decision: definitions live BESIDE, not inside, sources.yml — the sources file keeps its pure slug ⇒ entry mapping contract (a reserved top-level block would need a magic-key carve-out in the loader and would make a source slug named "axes" silently impossible instead of loudly colliding), while membership stays on the source row like `enabled`/`translations`/`siblings` (the P34-0 owner-posture precedent; a missing axes.yml is bootstrap/test mode — no axes required, a redirected registry brings its own axes file or none). Consumption seam: `SourceRegistry#axes` (the definitions) + `#axis_members(name)` (slugs in registration order). NB "axis" unqualified always means research axis; the §14 date/place mechanism renames to "timeline" (P35-4).
 - **Source dependencies — `requires:` (P77-r3/r4)**: a source row may declare `requires: [slug, …]`, the registry rows it FUNCTIONALLY depends on — the package-manager rule. Declared for HARD dependencies only: the dependent is blind, broken, or (bhsa → bridging, the first parse-time cross-source canonical read) silently lane-dark without the requirement; corpus-coranicum-manuscripts and corpus-coranicum-variants → corpus-coranicum (the second parse-time cross-source canonical read, and the shared-clone shape: one repository cloned ONCE by its primary source, the siblings reading their own directories of that tree through `Adapters::CorpusCoranicumClone` — their own canonical dir holds only the pin record a network-free fetch writes after verifying the clone's HEAD, a declared `materialized_paths` file); nabu-places → its gazetteer slices, pedecerto → perseus-latin, hypotactic → both Greek holders (the list is CONJUNCTIVE), edubba-overlay → unikemet. Soft render-compose edges (a card that merely enriches when a sibling shelf is present) stay undeclared, recorded as a comment on the consumer's sources.yml row (`# soft edge, not requires:` — kanripo, clics, wold, iecor, mw, edh, iip) so the considered-and-skipped decision stays greppable; a `recommends:` key does not yet earn its machinery, and the signs group already is the capability-set concept (groups are undirected peer sets; `requires:` is directional need — kept separate). Two LOAD-TIME invariants in `SourceRegistry` (`validate_requires!`): every requirement names a REGISTERED slug, and the graph is acyclic (a cycle is refused with its path spelled out); a self-reference is refused too. Because a dangling requirement fails the registry load — every command — retiring a source starts with `required_by` (`nabu status <slug>` shows requires / needed-by): drop the dependents' `requires:` entries, then the row. Consumption: `Focus.resolve` CLOSES the enabled set over `requires_closure` (enabling a dependent enables its chain; `nabu enable` prints the delta it pulled in with each requirement's nature — module, manual drop, grant-gated; disabling a still-required source says it stays enabled and names who requires it); `nabu sync <slug>`, group and axis sweeps sync never-synced requirements first ("synced" = a completed sync, `last_sync_at`, so a failed or awaiting-drop attempt retries), while a grant-gated or blocked requirement never rides the implicit pre-request sweep — acknowledging terms is an explicit act. Rebuild replays in registration order and deliberately ignores `requires:`: no loader reads another source's rows at load time (every cross-source read is a post-replay stage), and bhsa's and the Corpus Coranicum siblings' parse-time reads hit canonical bytes, which a rebuild never reorders.
-- `passages_trigram` + `passages_trigram_scope` (P16-4, intertext design §4, same file and lifecycle): the fragment-search index behind `search --fuzzy` — a second FTS5 table over the SAME folded `text_normalized`, tokenized into character trigrams for infix/mid-word matching (`]μηνιν αει[` on a damaged papyrus). DOCUMENTARY SCOPE ONLY: sources flagged `fuzzy_index: true` in config/sources/ (papyri-ddbdp + oracc; an owner posture like `enabled`/`translations` — the whole corpus would cost 3.6–4.1 GB, the documentary shelves 257 MB measured at 6.43 B/char, 8.6 s build). The scope table records the slugs each build actually indexed, so the query surface reports real coverage instead of trusting config. Query semantics are two-phase: trigram candidates (implicit-AND MATCH of the fragment's trigrams — co-occurrence, not contiguity), then substring verification against the stored folded text (Query::Fuzzy). Sub-ms to ~10 ms measured live.
+- `passages_trigram` + `passages_trigram_scope` (P16-4, intertext design §4, same file and lifecycle): the fragment-search index behind `search --fuzzy` — a second FTS5 table over the SAME folded `text_normalized`, tokenized into character trigrams for infix/mid-word matching (`]μηνιν αει[` on a damaged papyrus). DOCUMENTARY SCOPE ONLY: sources flagged `fuzzy_index: true` in config/sources/ (papyri-ddbdp + oracc; an owner posture like `enabled`/`translations` — the whole corpus would cost 3.6–4.1 GB, the documentary shelves 257 MB measured at 6.43 B/char, 8.6 s build). The scope table records the slugs each build actually indexed, so the query surface reports real coverage instead of trusting config. Query semantics are two-phase: trigram candidates (implicit-AND MATCH of the fragment's trigrams — co-occurrence, not contiguity), then substring verification against the stored folded text (Query::Fuzzy). Sub-ms to ~10 ms measured live. Wildcard patterns (`Query::Pattern`): a `*` anchors the fragment in the verify phase (`*λογια` = at a word END, `λογ*` = at a word START, `*λογ*` = anywhere) and the surface prints how a starred fragment was read. This is the ONLY suffix/infix lane: the word index (`passages_fts`) answers whole words and trailing-`*` prefixes, and no index of distinct word forms exists that could expand a suffix library-wide without reading the whole term dictionary — so plain search REFUSES a leading/inner `*`, a `?` wildcard or a dot between letters in plain words naming what works, instead of letting the literal-quoting retry turn `*λογια` into the whole word λογια. A library-wide suffix lane would need a new derived index (e.g. a reversed-form vocabulary) — not built.
 - `passages_translations` + `passages_translations_scope` (same file; the clarify-lane lifecycle): the annotation-held translations lane behind `search --translations`. Translation SIBLING documents are passages and need nothing here; this lane covers the other shape — a source that keeps its rendering INSIDE the original passage's `annotations_json` under its own upstream key. `Nabu::TranslationKeys` is the per-source key registry (the `LemmaKeys` pattern; 17 sources since 2026-12-13, ~317k layer-bearing live passages censused 2026-10-22 across the first 14: coptic-scriptorium translation/_ar/_de/_horner, cdli + ebl ATF `tr.<code>` minus the `tr.ts` normalized transcription, hittite-glossed `trans_de`, corph, ud/old-nubian-ud sentence-comment `translations.*`, tamilex, corpus-oudnederlands, stgall-priscian, aclt `gloss`, diccas `gloss_en`, guaman-poma, ko-wikisource-mk `modern`, and tr-wikisource `translation` (the Orkhon lines' modern Turkish, 212 passages, joined 2026-11-27), wurzburg-glosses `translation` (the Thesaurus Palaeohibernicus English of the Würzburg glosses, joined 2026-12-13) and dfhg `translation` (Müller's Latin of the Greek historians' fragments, 8,274 passages by the dry parse, joined 2026-12-13); letterless values and declared to-do placeholders mint nothing), pinned against each adapter's real fixture output. The table is CONTENTLESS FTS5 with rowid = the ORIGINAL passage id (a hit names the passage to open — `nabu show <urn>`), one row per passage with every layer folded into one `translation` column by the generic fold (`Normalize.search_form` with no language — the query folds the same one way), plus the main table's `language`/`source` sentinel columns so --lang (the original's language) and --source/--axis filter inside the MATCH; the scope table records each source's indexed passage count — the render's coverage line. The query side (`Query::TranslationSearch`) re-extracts the matched layer from the catalog for the displayed hits only (the text lives once). Lifecycle: the reference rebuild derives it and stamps the `translations` stage; a sync refreshes the synced source's slice (delta grain when the refresh has one; never bootstraps a missing lane); `reconcile_stages!` and `rake index:translations` re-derive it standalone over a live catalog; an absent lane answers with that build hint, never a scan. `store/translation_index.rb` and `translation_keys.rb` sit in the index-core carve-out (they shape only fulltext rows).
 - `passages_annotations` + `passages_annotations_scope` (same file; the translations-lane lifecycle): the declared annotation-layers lane behind `search --annotations` — the second search surface for passage-grain TEXT a source keeps in its own `annotations_json` that is neither a translation nor a token layer. `Nabu::AnnotationKeys` is the per-source declaration registry (the `TranslationKeys` pattern — declared, never sniffed): cantus `standardized` (Cantus' normalized spelling beside the manuscript's) and korpus16 `notes` (the print's marginal notes) first, then a second tranche — the spelling layers (ticha/grand-tour/emmo `regularized`, ninjal-textdb `normalized`, memis `diplomatic`) and the notes (cbeta `notes`, sefaria `footnotes`, suda-translations `notes`, statutes-realm `marginal_notes` + `heading`, senie `marginalia`, suttacentral `comments` + `variants`, socinian-letters `notes`, corph `textual_notes`, litopys `variants` + `notes`, comenius `notes` + `marginalia`, coptic-scriptorium/oshb/osta `notes`) — and a third: the reading aids (ninjal-textdb `kanji_kana`, ja-wikisource `kundoku` + `kana`, aozora `ruby` readings, ko-wikisource-mk `reading`, corph `latin_text`, stgall-priscian `priscian`, lotsawa-house `phonetics`) and the object-shaped notes (perseus-greek/perseus-latin/first1k-greek/pta `notes` apparatus, evans-tcp/ecco-tcp prints' marginalia, grand-tour `marginalia` + `editorial_notes`; eebo-tcp's held for its own sizing) — and tr-wikisource `transcription` (the Orkhon lines' vocalized reading, 212 passages, joined 2026-11-27) and belgu `transcription` (the editions' Latin transcription of each runic line, 3,247 passages, joined 2026-12-12), wurzburg-glosses `latin_text` (the glossed Latin of the Pauline epistles, `lat` fold) and dfhg `witness` + `commentary` (each fragment's source-author citation and Müller's Latin commentary, generic fold, 8,032 passages by the dry parse; both joined 2026-12-13): 35 sources; 2,336,455 layer-bearing live passages, 228.5 MB folded layer text, a 194.7 MB lane, censused 2026-11-07 across the first 31 (the per-source table lives on the registry). A value is a string, an array of strings (one layer per item), or — declared with `field:` — an array of OBJECTS each holding its text under that key (one layer per object; sibling keys never index); `markup: :html` strips inline tags first (suttacentral's comments); letterless values and declared placeholders (Cantus' `LACUNA`) mint nothing. Each key declares its FOLD: `:passage` — the passage's OWN language's `search_form` (Latin j/v, Slovene ſ), never the generic fold the translations lane uses for metalanguage renderings — or, for a layer plainly in a metalanguage, that DECLARED language (`eng` for the editors' English notes, `deu` for the Socinian letters' German commentary, `orv` for litopys' pre-reform Russian notes — a findability choice, its Cyrillic neutralization meeting both ѣ and modern spellings; `:generic` where the metalanguage varies) — and the query side folds the main search's way, the `Normalize.query_forms` union ORed (so `jam` reaches the Latin-folded `iam`). Same table shape as the translations lane (contentless FTS5, rowid = the passage id, one `annotation` column plus the `language`/`source` sentinels; scope table = the render's coverage line), same read side (`Query::AnnotationSearch` re-extracts the matched layer — the matching korpus16 note, not the page's first — for the displayed hits only), same lifecycle (stage `annotations`; sync slice refresh at delta grain; `reconcile_stages!`; `rake index:annotations`), plus a targeted builder: `rake "index:annotations[slug,…]"` (`AnnotationIndex.build_source!`) derives the named declared sources' slices alone, creating the lane if absent and leaving the stage stamp to a whole-lane pass. `store/annotation_index.rb` and `annotation_keys.rb` sit in the index-core carve-out. MCP: `nabu_search` `annotations: true`, the translations lane's shape (docs/mcp.md).
 - `token_glosses` + `token_glosses_scope` (same file; the translations-lane lifecycle): the token-gloss lane behind `search --gloss WORD` with no query (MCP: `gloss` without `lemma`) — every WORD some source glosses WORD, across lemmas. The sources are `Query::TokenGlosses`' registry (bhsa/achemenet/ceipom English, aes/tlhdig German upstream lexical glosses; ceipom is the equivalence tier — the lemma-anchored filter reads its Latin-equivalent key, while the word rows here key its tokens by surface form, `LemmaKeys` carrying no equivalence key). Grain: one CONTENTFUL FTS5 row per distinct (source, passage language, lemma, gloss) among the live tokens — the lemma read through `LemmaKeys` exactly as the lemma index reads it, a lemma-less token keyed by its surface form — so a hit is a word ("מלך ‘king’, N tokens in M passages"), never a page of identical verses; contentful because the aggregate has no single catalog home to re-extract from. The folded `gloss` column (generic fold, both sides) plus the `language`/`source` sentinel columns are indexed; `lemma`/`display`/`form`/`passage_id`/`token`/`tokens`/`passages` are UNINDEXED payload, `passage_id` + `token` (the index into the passage's `tokens` array) pointing at the word's FIRST attestation (lowest passage id). The scope table records each source's word and glossed-token counts. Every attestation is one hop away through the lemma-anchored filter (`search --lemma X --gloss Y`). Lifecycle: the reference rebuild derives it and stamps the `glosses` stage; a sync re-derives the synced source's whole slice (a word row aggregates across passages — no delta grain; never bootstraps a missing lane); `reconcile_stages!` and `rake index:glosses` re-derive it standalone. `store/gloss_index.rb` and `query/token_glosses.rb` (the registry it reads) sit in the index-core carve-out.
@@ -747,7 +762,7 @@ language_notes(id, lang_code, kind[name|family|context|…], body, source,
 - **Postcondition invariants (P18-7).** Beside the trend rules, `nabu health` holds STATE against PROMISES (`Health::Invariants`, findings-only — a green library prints nothing new): a source whose most recent ledger run FAILED is loud with the error detail (and, when provenance shows rows written during that run, a named "partial load"); a source whose latest run succeeded yet which holds zero rows in its grain (docs/entries/language records) is the half-loaded-catalog / synced-to-nothing signature — `enabled` deliberately not consulted (P23-3); flag-vs-artifact pairs (`fuzzy_index` vs the trigram index + scope table, timeline extractor families vs `document_axes` rows, `Adapter.reflex_bearing?` vs `dictionary_reflexes` rows, reflexes vs the `language_names` census); pending catalog/ledger migrations (soft). The sync/rebuild quarantine WARNING is DELTA-aware against the ledger's `quarantine_baselines` (ledger migration 005): `baseline` auto-advances at every ok run, so each change announces exactly once and a standing audited count is silent; `anchor` is the low-water mark (advances downward only), so health's creep check catches the slow bleed the advancing baseline absorbs — the withdrawal-creep precedent. The optional `sync SLUG --review CMD` hook pipes a JSON brief to a subprocess and reports its exit honestly without ever failing the sync (ops.md §11) — no cloud dependency enters the core.
 - `nabu verify` re-hashes canonical files (attic included) against the catalog — bitrot/tamper check, cronnable. Verify's reparse map is **first-wins per urn, mirroring the loader's collision seam** — and a urn claimed by more than one canonical parse is reported as its own issue kind (`:duplicate_urn`), never as opaque sha noise (P77-r10).
 - **The determinism contract (P77-r11 — the drill_pure lesson made law).** `db/` is a pure function of the three permanent folders ONLY if two adapter properties hold: **discover mints unique, stable ids** (no two canonical inputs may claim one urn — collisions make stored content an artifact of encounter order) and **parse is pure** (same ref, same content hash, every run). Enforcement is layered, because no single layer sees everything: (1) the **conformance suite** asserts uniqueness AND urn+content stability across two independent passes — every adapter, every `rake test`, but fixture-bound; (2) the **loader** counts within-pass collisions first-class (`LoadReport#collided`, journaled as provenance `collision` events, rendered in every sync/rebuild line) — live data, but only per run; (3) **verify** reports `:duplicate_urn` on its full reparse — cronnable over the whole library; (4) the **drill** gates on `rebuild_collided.zero?` and fails NOT RESTORABLE on any verify issue — the end-to-end proof, with evidence retained in its workspace; (5) the **determinism census** (`test/determinism_census_test.rb`) denies the code the constructs that make order or chance an input at all: `Dir.children`/`Dir.entries` must sort within their own statement, `Dir.glob sort: false` is banned, and randomness in lib/ is allowlisted-with-reason or absent. New allowlist entries are deliberate decisions, never drive-bys.
-- Backups: the three permanent folders — canonical/ + config/ + local/ (P71; `nabu backup`, P7-2, makes it operational) — and NOTHING derived (owner ruling 2026-08-16, closing the earlier convenience tier of derived-db backups: the tier hauled ~120 GB of disposable db into every backup and drill workspace). The ledger (local/history.sqlite3) rides inside local/: the only copy of run history, pins, baselines, and durable revisions. The derived dbs (catalog/fulltext/lects/links) are disposable — `nabu rebuild` re-mints them all, and rebuild IS the restore path for db/. `nabu backup` also ships a FOURTH default section, `.docs/` (owner-ruled 2026-08-11): the steering record — decision register, plan docs, surveys — owner input with no other home; non-contract (an absent dir is a clean skip). Each run writes a dated GENERATION on the target (`TARGET/generations/<UTC stamp>/`) whose unchanged files are hard links into the previous one (`rsync --link-dest`), so one bad night never overwrites the last good copy; the run measures first and refuses when the volume lacks room for the new bytes, verifies the copy against the live tree (every file present when the copy began, by size and modification time), prunes to the newest seven verified generations, and records itself in the ledger (`backup_runs`: when, target, generation, sections and instance homes with sizes, verified or not; refusals included — `Store::BackupRuns`). The second copy is the whole-library export of the two-box plan (`reconstruct backupset --whole --export DIR`, received on the other box): it records itself in the same table as a `transfer` run, checked the same way. Each copy has an age threshold — 7 days for the backup, 30 for the second copy — and `nabu status`, `nabu index doctor`, `nabu health` (ANOMALY) and `rake boards:check` (STALE) all read it; `nabu backup --status` prints the record and exits 1 while a copy is overdue. Beside it sits the space forecast (`Ops::SpaceForecast`): free disk against the largest whole-library pass — the whole-index shadow (priced at the fulltext file's size) and the drop-first full rebuild (its headroom share) — read by `nabu health` and the doctor, and enforced as a preflight on every whole-index shadow (`index refresh` refuses; an allowed sync holds the step); the rebuild's own preflight already blocks on disk. The restore drill is single-mode since P77-r12: `rake ops:drill` proves db/ fully derives from the permanent folders (`ops:drill_pure` remains as an alias). Its cadence is recorded, not remembered: a successful drill — like a clean full-library `rake fixtures:check` — stamps `local/proofs/<proof>.yml` (last-success time, UTC; loop-written instance state on the `local/trickle/` pattern, `Nabu::Ops::ProofCadence`), and `rake boards:check` flags either proof unstamped or older than 60 days (no `local/proofs/` = an announced skip).
+- Backups: the three permanent folders — canonical/ + config/ + local/ (P71; `nabu backup`, P7-2, makes it operational) — and NOTHING derived (owner ruling 2026-08-16, closing the earlier convenience tier of derived-db backups: the tier hauled ~120 GB of disposable db into every backup and drill workspace). The ledger (local/history.sqlite3) rides inside local/: the only copy of run history, pins, baselines, and durable revisions. The derived dbs (catalog/fulltext/lects/links) are disposable — `nabu rebuild` re-mints them all, and rebuild IS the restore path for db/. `nabu backup` also ships a FOURTH default section, `.docs/` (owner-ruled 2026-08-11): the steering record — decision register, plan docs, surveys — owner input with no other home; non-contract (an absent dir is a clean skip). Each run writes a dated GENERATION on the target (`TARGET/generations/<UTC stamp>/`) whose unchanged files are hard links into the previous one (`rsync --link-dest`), so one bad night never overwrites the last good copy; the run measures first and refuses when the volume lacks room for the new bytes, verifies the copy against the live tree (every file present when the copy began, by size and modification time), prunes to the newest seven verified generations, and records itself in the ledger (`backup_runs`: when, target, generation, sections and instance homes with sizes, verified or not; refusals included — `Store::BackupRuns`). The second copy is the whole-library export of the two-box plan (`reconstruct backupset --whole --export DIR`, received on the other box): it records itself in the same table as a `transfer` run, checked the same way; the command its alarm prints runs as printed — the transport drive's folder from `backup.transfer` in the settings overlay, else the last recorded export's folder, else a line saying the drive is not recorded (never a placeholder path). Each copy has an age threshold — 7 days for the backup, 30 for the second copy — and `nabu status`, `nabu index doctor`, `nabu health` (ANOMALY) and `rake boards:check` (STALE) all read it; `nabu backup --status` prints the record and exits 1 while a copy is overdue. Beside it sits the space forecast (`Ops::SpaceForecast`): free disk against the largest whole-library pass — the whole-index shadow (priced at the fulltext file's size) and the drop-first full rebuild (its headroom share) — read by `nabu health` and the doctor, and enforced as a preflight on every whole-index shadow (`index refresh` refuses; an allowed sync holds the step); the rebuild's own preflight already blocks on disk. The restore drill is single-mode since P77-r12: `rake ops:drill` proves db/ fully derives from the permanent folders (`ops:drill_pure` remains as an alias); its rebuild is built through the rebuild command's own entry (`Ops::RebuildEntry`) and closes the same way, recording the restored library's citable state in the restored ledger (trigger `rebuild (drill)`), named in the drill report. Its cadence is recorded, not remembered: a successful drill — like a clean full-library `rake fixtures:check` — stamps `local/proofs/<proof>.yml` (last-success time, UTC; loop-written instance state on the `local/trickle/` pattern, `Nabu::Ops::ProofCadence`), and `rake boards:check` flags either proof unstamped or older than 60 days (no `local/proofs/` = an announced skip).
 - **The full rebuild is priced, watched and proven (ops §9a).** BEFORE: the full `nabu rebuild` and its `--dry-run` announce `Ops::RebuildPreflight` before anything is dropped — the per-stage price from the ledger's latest `stage_timings` rows (every replayable load + every profiled corpus stage; a source never rebuilt is priced from its heaviest sync load row, labelled as that estimate; unpriced stages listed, never guessed) beside the last completed full run's wall time (`rebuild_runs`); the drop-first disk arithmetic (the rebuild deletes the catalog and fulltext family, then writes fresh files: need ≈ what it replaces — on a box with no database, the fresh-box estimate of §21 — × a declared 1.25 margin vs free space + the freed bytes, minus files a live process holds open — probed only when the run depends on them); and the writers (the catalog write window's holder, any held fetch lock — a sync or trickle runner — and sync/rebuild/index writer processes). A writer, or a shortfall before the margin, refuses before the drop. DURING: the real run writes its own flushed log (`Ops::RunLog`, the drill's log home) — the full preflight, every stage open with its estimate and close with its elapsed, the watcher's stall/overrun lines, and a last line saying COMPLETED or that the run did NOT complete (no resume: drop-first, so the re-run starts clean). AFTER: `rake rebuild:census` (taken before the run) writes the per-source counts, file sizes and quarantine baselines to `local/rebuild/` (`Ops::RebuildCensus`, its one writer, never overwriting); `rake rebuild:verify` (`Ops::RebuildVerify`) is the one read-only proof against the newest census captured before the run — run, counts, aggregates, fulltext coverage, stamps, fold storage, sizes, deleted-file readers, integrity, inspect-shaped text — exit 1 on any FAIL. The snapshot's restore is one command too (`rake "db:restore[DIR]"`, `DbSnapshot.restore!`).
 
 ## 9. The MCP read-only surface
@@ -1051,8 +1066,23 @@ numbers (the Degé text and 84000's translation), Trismegistos numbers
 cross-references a source states as the SAME text in another database
 (I.Sicily → EDCS/EDR/EDH, IRT → EDH, eBL/Achemenet/Oracc → CDLI — an
 explicit per-source list; ETCSL's cross-references to other compositions
-are references and join nothing), and CDLI P-numbers (an Oracc edition of
-a tablet and CDLI's record are one tablet). Documents sharing an identifier
+are references and join nothing), CDLI P-numbers (an Oracc edition of
+a tablet and CDLI's record are one tablet), Cameron numbers for Old
+English (the DOE corpus's idno, ASPR's poem id with its Waldere pair mapped
+onto the DOE numbering, a YCOE record naming one number; a YCOE file
+bundling several texts and ASPR's per-piece Paris Psalter, Meters and psalm
+fragments join nothing — part and whole, declared coarse), the Syriaca.org work
+numbers the Digital Syriac Corpus carries ("syriaca:<n>": a document's
+own work joins like any identifier; its nearest parent work — the series
+it belongs to — takes it as an EXCERPT, joined without union through the
+witness mechanism and titled by the parent title the documents carry;
+the outer ladder rungs file nothing), and the Mishnah's tractates
+(Sefaria's per-version tractate documents by their urn's work segment,
+`urn:nabu:sefaria:mishnah-berakhot:…` / `pirkei-avot`, and every Digital
+Mishnah witness document by the same segment in its `mishnah_work` — key
+`mishnah:<segment>`, language hbo by rule so the English versions file as
+translations; the witnesses are editions cited `<chapter>.<mishnah>` like
+Sefaria's, so `nabu align` lines them up). Documents sharing an identifier
 are one work, transitively; a work one document holds is not registered.
 A CDLI tablet naming a Q-number composite is that composite's WITNESS: it
 joins the composite's work without being unioned with it, so a school
@@ -1092,10 +1122,28 @@ citation starts before it in the same parent with a later one after it
 attested". Witnesses cite their own lines and are not aligned; ranges are
 refused for now. The MCP `nabu_align` shares the path. `search --by-work`
 (plain text search) fetches five ranked hits per requested one and folds
-them one per (work, citation), the first ranked hit standing for its group
-with the others named under it; default output is unchanged. `nabu show`
+them one per passage held, the first ranked hit standing for its group
+with the others named under it. `nabu show`
 prints a work line under a document or passage: the work, this document's
-role, and the other holdings (capped, "… and N more").
+role, and the other holdings (capped, "… and N more"). The per-book New
+Testament editions (SBLGNT, Nestle 1904, OpenGNT, the TAGNT) file under
+tlg0031.tlgNNN by their shared book code (`WorkRegistry::NT_BOOKS`).
+
+**Copies of one passage and the source before its quotations.**
+`Query::PassageCopies` joins, transitively, three derived identities — the
+registry's work and citation, the alignment hub's verse (`alignment_refs`),
+and the same-sentence link (group key AND a shared `SentenceIdentity`
+token) — into "the same passage held elsewhere". `parallels` (CLI and MCP)
+folds the anchor's copies onto one "also held in" line and each hit's copies
+under it; `search --by-work` / `nabu_search by_work` fold the same way.
+`Query::Precedence` holds the one ordering rule, with its reasoning: a text
+cannot quote what was written after it, so in `parallels` the hits composed
+before the anchor lead, and in a search of two or more plain words the
+earliest-composed holder of the phrase leads (composition date — else
+artifact, else silver — never an edition year; an undated document takes
+its registry work's composition date). Both are read-time, query-layer only:
+the batch parallels miner's code closure (`query/parallels.rb`, `search.rb`)
+is untouched, so mined stamps stay valid.
 
 ## 11. The dictionary shelf — lexica as data (P11-4)
 
@@ -1306,6 +1354,26 @@ bounded body (6 000 chars, honest truncation note pointing at the CLI),
 bounded citations (resolved first), research_private/restricted shelves
 withheld unless `include_restricted`, and graceful states (no catalog / no
 shelf yet → "run nabu sync lexica").
+
+**The presentation order is declared data (`config/define_ranking.yml`,
+`Query::DefineRanking`).** Both surfaces rank EVERY matching entry before
+any cap cuts: dictionaries by the per-language declared order (the
+standard dictionary first — LSJ, Lewis & Short, Bosworth-Toller, MW…),
+a dictionary holding only proper names after the rest, then best
+spelling match; within one dictionary, common nouns before names
+(markers per dictionary: Wiktionary's `:name` entry ids, Bailly's
+capitalised gloss, LSJ/L&S capitalised headwords), exact case and
+accent before folded matches, on reconstruction shelves the homograph
+with more recorded descendants first, then load order. Every line of
+the file carries its reason; an unimplemented key is a load error.
+Supplement entries (Toller's "Add:" / "Dele" articles) join the main
+entry of the same headword and never supply the short gloss — which
+also fixes the lemma-search gloss (`Query::Define#glosses` picks the
+ranked main entry). The CLI prints an overview first (one line per
+dictionary: headword, short gloss, entry count) and caps each
+dictionary's homographs (`homograph_cap`, lifted by `--long` or
+`--dictionary`); `nabu_define` serves the same `overview`, `total`, the
+`name` flag and `supplements`, and takes `dictionary`.
 
 **How a third dictionary plugs in — done (P12-3, Bosworth-Toller).** The
 schema is deliberately language-agnostic (dictionaries.language is a
@@ -2691,10 +2759,15 @@ citation) — and `person_index.attributes_json`, the authority's own
 per-person fields verbatim. Both are derived wholesale with the slice.
 Because PNA's crosswalk reads the catalog's held oracc/cdli documents, its
 producer declares `reads_sources`, and an incremental rebuild re-derives
-the slice whenever one of those sources is dirty (a full rebuild replays
-the person index after every source has loaded). A plain sync of oracc or
-cdli does not re-resolve the links — they wait for the next pna sync or
-rebuild.
+the slice whenever one of those sources is dirty. The Syriaca.org slice
+(`Nabu::SyriacaPersons`) uses the same lane for an author's WORKS: each
+work the authority attributes to the person, resolved to the held
+syriac-corpus document that holds it (its own work, else its parent
+series) — the card's "texts: N (k held)" shows which works the library
+holds — and declares `reads_sources` syriac-corpus (a full rebuild replays
+the person index after every source has loaded). A plain sync of oracc,
+cdli or syriac-corpus does not re-resolve the links — they wait for the
+next pna/syriaca sync or rebuild.
 
 **Read surface.** Every reader opens the links UNION (`Store::LinkLayers`):
 the journal with the mined store ATTACHed read-only and two temp views
@@ -3357,7 +3430,12 @@ and listed; so are sources whose Schedule declares `suspended: "<reason>"`
 (a parked lane — the ratified posture of a crawl waiting on upstream,
 listed with its reason; `rake boards:check` cross-checks the acquisition
 board's rail-roster SUSPENDED rows against these declarations, both ways,
-and a suspended source owes no rail slices). An adapter supplies
+and a suspended source owes no rail slices). A Schedule declaring
+`parked: "<reason>"` parks the lane on the operator's word instead of
+upstream's state (a cone decision pending, a crawl stopped by ruling):
+skipped and listed the same way, owing no rail slices in
+`rake boards:check`, refused a start and shown "parked" in the run
+roster until the declaration is lifted. An adapter supplies
 three lambdas: `universe` (the ordered census ids — order IS crawl order),
 `held` (id → payload already on disk) and `fetch_one` (id → an `Outcome`
 of `:ok` / `:denied` / `:empty` / `:timeout` with its evidence,
@@ -3418,6 +3496,36 @@ leads its report with `ZERO-YIELD SLICE [<class>]`:
   answers a uniform 403 too.)
 - `cone-exhausted` — nothing left to select: the honest end.
 
+**The block rule — a whole-site block never costs pages.** A refusal is
+ledgered at once (a killed slice resumes with what it learned), and a
+ledgered id is never asked again: right when the refusal is about the page,
+wrong when the whole site was refusing everything. So the re-probe also runs
+when a slice that yielded ENDS on a run of refusals (a block that began
+part-way through the slice; one extra request, outside the budget), and
+whenever the re-probe is refused the slice is classed `upstream-refusing`
+whatever it yielded first, and the engine hands back the refusals the block
+made it write — the slice's trailing run of refusals (every refusal when
+nothing answered) — taken out of the ledger in one write, so the next slice
+asks those pages again. The report names the count (`handed_back`, also in
+the persisted `last_slice`; a yielding slice's report leads with
+`UPSTREAM-REFUSING SLICE`). Refusals while the re-probe answers — per-page
+refusals, an `all-refused` stripe — stay ledgered, as before. The rule is
+the engine's, for every lane, with no per-lane switch (the outage breaker
+stays the opt-in for answers a lane knows to mean "down"); a page handed
+back wrongly costs one repeated request and is ledgered again if upstream
+truly refuses it. Because a handed-back slice does not move the frontier,
+every multi-slice runner (the chain, the trickle runner) STOPS at once on an
+`upstream-refusing` slice (`PacedCrawl.refusing_reason`) instead of
+re-asking the same pages into the block until the zero-yield budget runs
+out. `nabu runs blocks` (`Ops::BlockReview`) lists the slices written
+before this rule that the evidence on this box proves were blocks — the
+trickle logs' `SLICE … [upstream-refusing]` blocks and each lane's persisted
+`last_slice` (a sync's earlier slice reports went to its terminal only) —
+with the ids still ledgered in the span each one's frontier crossed
+(`Engine#ledgered_span`; UNPROVEN when the span holds more than the slice
+refused). It only reads: handing those refusals back is a separate,
+deliberate release (`PacedCrawl::Release` on the lane).
+
 Two states are bookkeeping bugs and RAISE instead of reporting:
 `SelectionEmptyError` (selection offered nothing while ids remain) and
 `FrozenFrontierError` (an asked id is still selectable after the slice — a
@@ -3432,8 +3540,11 @@ no request.
 through an engine factory driving its REAL wiring (its census file, its
 held rule, its transport stubbed): held never re-fetched, the one budget,
 ledgered never retried, resume from a kill, the idempotent re-slice, every
-zero-yield class, both raising bugs, the report shape and the persisted
-`last_slice`, the offline diagnose and the declared schedule. The engine's
+zero-yield class, the block rule (a slice refused whole leaves the ledger as
+it stood; a block begun mid-slice hands back its trailing run; per-page
+refusals while the re-probe answers stay ledgered), both raising bugs, the
+report shape and the persisted `last_slice`, the offline diagnose and the
+declared schedule. The engine's
 own test drives the same suite with an in-memory fake.
 
 **Citizens.** ndl-kotenseki's book crawl is the first (the `BOOK_CRAWL`
@@ -3545,7 +3656,9 @@ allotment; a source whose cone is days of requests at its committed pace
 STANDING crawl that runs outside phase work. `trickle:start[SLUG]` refuses a
 source its adapter declares suspended (a `Schedule`'s `suspended:` — the
 declaration the roster reads, through the same `PacedCrawl.suspension`,
-refused in the roster's own words with the declared reason; no override), a
+refused in the roster's own words with the declared reason; no override),
+a source declared parked (a `Schedule`'s `parked:`, read through
+`PacedCrawl.parking`, refused the same way), a
 source without paced lanes or with a lane declaring no positive delay, a
 second trickle of the same source (a live pidfile), a source whose
 `FetchLock` a sync or rail step holds, and a source holding no crawl list
@@ -3568,12 +3681,26 @@ empty census ends `no crawl list held …`, never as a cone end (the roster
 and the rail plan likewise never read a slice over an empty census as the
 cone's end). Slices run back to back until the cone ends (every lane
 `cone-exhausted`), the lane's declared `stop_after_zero_slices` budget, an
-upstream clean stop or outage abort, a stop request, or a fatal error. A
+upstream clean stop, outage abort or whole-site block (an
+`upstream-refusing` slice — the block rule above), a stop request, or a
+fatal error. A
 TRANSIENT upstream failure (a FetchError carrying a non-429 HTTP 5xx or a
 timeout/reset/refused transport error — `Trickle.transient?`) is not
 fatal: the runner waits a backoff (60 s doubling to a 15-min cap, reset by
 any answered request) and resumes the same lane, ten consecutive failures
-ending the run fatally; a 429 stays fatal at once. The
+ending the run fatally; a 429 stays fatal at once. A crawl under an
+approval in force, with pages remaining, also outlasts a LOST NETWORK (a
+failed name lookup or a connection that could not be opened —
+`Trickle.network_lost?`, the box asleep or offline): past the tenth failure
+it climbs the recovery ladder (`RECOVERY_WAITS`: 30 min doubling to 8 h,
+15h30m in all, one rung per further failure) and resumes the lane after
+each wait, a `RECOVER` log line and the run card's note per wait (the note
+cleared once upstream answers); the ladder's end, or a next wait longer than
+the approval's hours leave, writes a `GIVE-UP` line and note and ends the
+run fatally. Never on upstream's own answers (a 5xx, a 429, a refusal), a
+whole-site block, a spent or revoked approval (the limit ends a wait at
+once through the stop check), or an owner-started crawl without an
+approval. The
 stop request (`trickle:stop`: the flag file `local/trickle/<slug>.stop`, or
 TERM/INT) is checked before EVERY request and answered through the engine's
 own clean stop (`Outcome.halt`), so the request in flight finishes and the
@@ -3589,7 +3716,8 @@ whose adapter declares paced crawls (`#paced_crawls`), whether or not it
 ever ran on this box — never only the ones with files in `local/trickle/`.
 A row's state is read, in order: running (the pidfile's process alive);
 suspended (a lane's `Schedule` declares `suspended:`, with its reason);
-complete (every lane's ledgered last slice records the cone's end — the
+parked (a lane's `Schedule` declares `parked:`, the operator's word, with
+its reason); complete (every lane's ledgered last slice records the cone's end — the
 rail plan's exhaustion rule); died (a pidfile whose process is gone — a
 clean exit removes it); stopped, with the SUMMARY's own reason; idle (no
 trickle state, but the crawl ledger holds slices from sync / rail steps);

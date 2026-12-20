@@ -35,7 +35,7 @@ module Nabu
     LECTS_DB_FILENAME = "lects.sqlite3"
 
     attr_reader :canonical_dir, :db_dir, :local_dir, :sources_path, :alignments_path,
-                :display_path, :config_path, :backup_target, :parse_workers
+                :display_path, :config_path, :backup_target, :transfer_target, :parse_workers
 
     # Build a Config from a YAML file. Relative paths in the file resolve
     # against +root+; absolute paths are used verbatim.
@@ -67,6 +67,7 @@ module Nabu
         profile_path: resolve_optional(paths["profile"], root: root),
         config_path: path,
         backup_target: resolve_optional(backup["target"], root: root),
+        transfer_target: resolve_optional(backup["transfer"], root: root),
         parse_workers: parse_workers(rebuild["parse_workers"])
       )
     end
@@ -146,6 +147,7 @@ module Nabu
                    display_path: File.join(File.dirname(sources_path), "display.yml"),
                    profile_path: nil,
                    backup_target: nil,
+                   transfer_target: nil,
                    parse_workers: nil)
       @canonical_dir = canonical_dir
       @db_dir = db_dir
@@ -159,6 +161,10 @@ module Nabu
       @profile_path = profile_path
       @config_path = config_path
       @backup_target = backup_target
+      # backup.transfer: the second copy's folder on the transport drive
+      # (`reconstruct backupset --whole --export`), named in the backup
+      # alarm's command; nil until the operator records it.
+      @transfer_target = transfer_target
       @parse_workers = parse_workers
       @fallback_warned = {}
     end

@@ -1,0 +1,14 @@
+sources:
+  mtaac:
+    # lect is machine-postured by the lect_overrides row (sux → sux:ur3,
+    # approximation).
+    kind: {posture: unclassified, note: "the files carry no genre; the README's 'genre: royal
+        inscriptions' for the external half does not hold for 396 of its 609 tablets, which the
+        CDLI catalogue files as Administrative, so it is not used; the tablet's genre lives on its
+        CDLI record, reached through the related urn:nabu:cdli: link"}
+    dating: {posture: undatable, note: "the MTAAC files carry a P-number and the words only — no
+        date, period or reign; the tablet's date lives on its CDLI record (and the Oracc edition
+        where held), reached through the related urn:nabu:cdli: link"}
+    places: {posture: unplaced, note: "no provenience in the files; the tablet's place lives on its
+        CDLI record, reached through the related urn:nabu:cdli: link"}
+    script: {posture: implied}

@@ -2076,7 +2076,10 @@ module MCP
       assert_equal 2, perseus.fetch("documents")
       assert_equal 4, perseus.fetch("passages")
       assert_match(/2026-07-01/, perseus.fetch("last_sync_at").to_s)
-      assert_equal({ "grc" => 3, "eng" => 1 }, body.fetch("languages"))
+      # One language, one code: the stored eng folds under the registry's
+      # en, and languages_stored names the code the row sums.
+      assert_equal({ "grc" => 3, "en" => 1 }, body.fetch("languages"))
+      assert_equal({ "en" => ["eng"] }, body.fetch("languages_stored"))
       assert_equal({ "open" => 4 }, body.fetch("license_classes"))
     end
 
@@ -2140,7 +2143,7 @@ module MCP
       # The visible NULL-language passage rides as the "" key (a nil hash key
       # serialized by JSON.generate) — the excluded source's NULL passage must
       # NOT leak into it.
-      assert_equal({ "grc" => 3, "eng" => 1, "lat" => 1, "non" => 1, "" => 1 }, from_stats.fetch("languages"))
+      assert_equal({ "grc" => 3, "en" => 1, "lat" => 1, "non" => 1, "" => 1 }, from_stats.fetch("languages"))
       assert_equal 3, from_stats.fetch("totals").fetch("documents")
       assert_equal 7, from_stats.fetch("totals").fetch("passages")
       assert_operator from_stats.fetch("totals").fetch("dictionary_entries"), :>, 0,
@@ -2159,7 +2162,7 @@ module MCP
       body = payload(call("nabu_status"))
       assert_equal({ "open" => 5, "odbl" => 2 }, body.fetch("license_classes"))
       assert_equal({ "restricted" => 2, "research_private" => 2 }, body.fetch("excluded_by_default"))
-      assert_equal({ "grc" => 3, "eng" => 1, "lat" => 1, "non" => 1, "" => 1 }, body.fetch("languages"))
+      assert_equal({ "grc" => 3, "en" => 1, "lat" => 1, "non" => 1, "" => 1 }, body.fetch("languages"))
       assert_equal 3, body.fetch("totals").fetch("documents")
       assert_equal 7, body.fetch("totals").fetch("passages")
     end
@@ -2620,6 +2623,60 @@ module MCP
       assert_equal 1, revealed.fetch("entries").size
     end
 
+    # -- the declared ranking (config/define_ranking.yml) ----------------------
+
+    def shelf_row(slug, headword, entry_id:, gloss:, language:)
+      dict = @catalog[:dictionaries].where(slug: slug).get(:id) ||
+             @catalog[:dictionaries].insert(source_id: @open.id, slug: slug, title: slug, language: language)
+      @catalog[:dictionary_entries].insert(
+        dictionary_id: dict, urn: "urn:nabu:dict:#{slug}:#{entry_id}", entry_id: entry_id, key_raw: headword,
+        headword: headword, headword_folded: Nabu::Normalize.search_form(headword, language: language),
+        gloss: gloss, body: "#{headword}: #{gloss}", content_sha256: "x", revision: 1, withdrawn: false
+      )
+    end
+
+    # Scenario 43's shape on the MCP surface: LSJ leads, the overview names
+    # every dictionary, Bailly's kings are marked names after its noun.
+    def test_define_ranks_serves_an_overview_and_marks_names
+      seed_shelf
+      shelf_row("bailly", "μῆνις", entry_id: "μῆνις ²", gloss: "Mènis", language: "grc")
+      shelf_row("bailly", "μῆνις", entry_id: "μῆνις:2", gloss: "colère durable, ressentiment", language: "grc")
+      out = payload(call("nabu_define", { "lemma" => "μῆνις", "limit" => 1 }))
+      assert_equal(["lsj"], out.fetch("entries").map { |e| e.fetch("dictionary") })
+      assert_equal([%w[lsj wrath], ["bailly", "colère durable, ressentiment"]],
+                   out.fetch("overview").map { |l| [l.fetch("dictionary"), l.fetch("gloss")] })
+      assert_equal([1, 2], out.fetch("overview").map { |l| l.fetch("entries") })
+      assert_equal 3, out.fetch("total")
+      bailly = payload(call("nabu_define", { "lemma" => "μῆνις", "dictionary" => "bailly" })).fetch("entries")
+      assert_equal([nil, true], bailly.map { |e| e["name"] })
+    end
+
+    # Scenario 42's shape: Du Cange's seven homographs capped at three, the
+    # note naming the cap; `dictionary` reads one whole.
+    def test_define_caps_a_dictionarys_homographs_and_dictionary_lifts_it
+      (1..7).each { |n| shelf_row("ducange", "AQUA", entry_id: "AQUA#{n}", gloss: "sense #{n}", language: "lat") }
+      shelf_row("lewis-short", "ăqua", entry_id: "n3259", gloss: nil, language: "lat")
+      out = payload(call("nabu_define", { "lemma" => "aqua", "lang" => "lat", "limit" => 10 }))
+      assert_equal(%w[lewis-short ducange ducange ducange], out.fetch("entries").map do |e|
+        e.fetch("dictionary")
+      end)
+      assert_match(/ducange \+4/, out.fetch("note"))
+      whole = payload(call("nabu_define", { "lemma" => "aqua", "lang" => "lat", "limit" => 10,
+                                            "dictionary" => "ducange" }))
+      assert_equal 7, whole.fetch("entries").size
+    end
+
+    # Scenario 36's shape: Toller's supplement rides its main entry.
+    def test_define_joins_a_supplement_to_its_main_entry
+      shelf_row("bosworth-toller", "cyning", entry_id: "42433", gloss: "Add: , cynig (-eg)", language: "ang")
+      shelf_row("bosworth-toller", "cyning", entry_id: "7147", gloss: "a king, ruler, emperor", language: "ang")
+      entries = payload(call("nabu_define", { "lemma" => "cyning" })).fetch("entries")
+      assert_equal(["a king, ruler, emperor"], entries.map { |e| e.fetch("gloss") })
+      assert_equal(["urn:nabu:dict:bosworth-toller:42433"], entries.first.fetch("supplements").map do |s|
+        s.fetch("urn")
+      end)
+    end
+
     def test_define_without_the_shelf_migration_degrades_gracefully
       bare = Nabu::Store.connect("sqlite::memory:")
       result = tools(catalog: bare, fulltext: @fulltext).call("nabu_define", { "lemma" => "μῆνις" })
@@ -2692,6 +2749,63 @@ module MCP
     def test_parallels_missing_urn_is_an_invalid_argument
       seed_parallels
       assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_parallels", {}) }
+    end
+
+    # Copies of one passage (Query::PassageCopies) and the precedence rule
+    # (Query::Precedence): the anchor's other edition stands under
+    # anchor.also_held_in, never as a hit; a hit composed before the anchor
+    # leads, flagged composed_earlier.
+    def seed_copied_parallels
+      perseus = make_document(urn: "urn:cts:greekLit:tlg0012.tlg002.perseus-grc2", title: "Odyssey")
+      make_passage(perseus, urn: "#{perseus.urn}:1.1", text: PROEM, sequence: 0)
+      cllg = make_document(urn: "urn:cts:greekLit:tlg0012.tlg002.cllg-grc1", title: "Odyssea")
+      make_passage(cllg, urn: "#{cllg.urn}:1.1", text: PROEM, sequence: 0)
+      later = make_document(urn: "urn:d:pol", title: "Histories")
+      make_passage(later, urn: "urn:d:pol:1", text: "φησιν #{PROEM}", sequence: 0)
+      earlier = make_document(urn: "urn:d:older", title: "Older")
+      make_passage(earlier, urn: "urn:d:older:1", text: "ὡς #{PROEM} ἐκ", sequence: 0)
+      { perseus => -800, later => -150, earlier => -900 }.each do |doc, year|
+        @catalog[:document_axes].insert(document_id: doc.id, not_before: year, not_after: year, axis_source: "test",
+                                        date_class: "composition")
+      end
+      Nabu::Store::WorkRegistry.rebuild!(catalog: @catalog,
+                                         declared: Nabu::Store::WorkRegistry::Declared.new(holders: []))
+      rebuild!
+    end
+
+    def test_parallels_fold_the_anchors_copies_and_lead_with_the_earlier_text
+      seed_copied_parallels
+      body = payload(call("nabu_parallels", { "urn" => "urn:cts:greekLit:tlg0012.tlg002.perseus-grc2:1.1" }))
+
+      assert_equal ["urn:cts:greekLit:tlg0012.tlg002.cllg-grc1:1.1"], body.dig("anchor", "also_held_in")
+      assert_equal(["urn:d:older:1", "urn:d:pol:1"], body["hits"].map { |hit| hit["urn"] })
+      assert_equal([true, nil], body["hits"].map { |hit| hit["composed_earlier"] })
+      assert_match(/composed before the anchor/, body["note"])
+    end
+
+    def test_search_leads_with_the_earliest_holder_of_the_phrase_and_folds_by_work
+      seed_copied_parallels
+      quote = make_document(urn: "urn:d:quote", title: "Quote")
+      make_passage(quote, urn: "urn:d:quote:1", text: "ἄνδρα μοι", sequence: 0)
+      @catalog[:document_axes].insert(document_id: quote.id, not_before: 200, not_after: 200, axis_source: "test",
+                                      date_class: "composition")
+      rebuild!
+      body = payload(call("nabu_search", { "query" => "ἄνδρα μοι", "by_work" => true }))
+      urns = body["matches"].map { |match| match["urn"] }
+
+      assert_equal "urn:d:older:1", urns.first, "the earliest-composed holder of the phrase leads"
+      assert_includes urns, "urn:d:quote:1"
+      odyssey = body["matches"].find { |match| match["urn"].include?("tlg0012.tlg002") }
+      assert_equal 1, odyssey.fetch("also_held_in").size, "the other Odyssey edition folds under the first"
+      assert_match(/earliest-composed text holding these words/, body["note"])
+      assert_match(/by_work: one hit per passage held/, body["note"])
+    end
+
+    def test_search_refuses_by_work_outside_plain_text
+      seed_corpus
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_search", { "lemma" => "μῆνις", "by_work" => true })
+      end
     end
 
     def test_parallels_unknown_urn_is_a_graceful_note
@@ -3508,6 +3622,49 @@ module MCP
       assert_equal "Cyrillic", aside.fetch("script")
       assert_equal "cross_script", aside.fetch("reason")
       assert_match(/придѫ/, aside.fetch("text"))
+    end
+
+    GREEK_COLLATE_YAML = <<~YAML
+      nt:
+        title: "New Testament (parallel witnesses)"
+        witnesses:
+          - { document: urn:nabu:proiel:greek-nt, label: greek-nt }
+          - { document: urn:nabu:cntr:02, label: CNTR 02 }
+    YAML
+
+    # Real MARK 2.3: the accented PROIEL base and the unaccented CNTR
+    # transcription of Codex Alexandrinus, which moves φέροντες.
+    def seed_greek_collation
+      source = Nabu::Store::Source.create(
+        slug: "proiel", name: "PROIEL", adapter_class: "TestAdapter", license_class: "nc", enabled: true
+      )
+      [["urn:nabu:proiel:greek-nt", "καὶ ἔρχονται φέροντες πρὸς αὐτὸν παραλυτικὸν αἰρόμενον ὑπὸ τεσσάρων."],
+       ["urn:nabu:cntr:02", "και ερχονται προσ αυτον παραλυτικον φεροντεσ αιρομενον υπο τεσσαρων"]].each do |urn, text|
+        doc = make_document(source: urn.include?("cntr") ? @open : source, urn: urn, title: urn, language: "grc")
+        make_passage(doc, urn: "#{doc.urn}:1", text: text, sequence: 0, language: "grc",
+                          tokens: [{ "citation_part" => "MARK 2.3", "form" => "x" }])
+      end
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext,
+                                    alignments: align_registry(GREEK_COLLATE_YAML))
+    end
+
+    def test_collate_compares_after_the_fold_and_reports_a_move
+      seed_greek_collation
+      tools = align_tools(align_registry(GREEK_COLLATE_YAML))
+      body = payload(tools.call("nabu_align", { "ref" => "MARK 2.3", "collate" => true,
+                                                "include_restricted" => true }))
+      cell = body.fetch("refs").first.fetch("cells").first
+      assert_equal "folded", cell.fetch("comparison")
+      witness = cell.fetch("witnesses").first
+      assert_equal 1, witness.fetch("variants")
+      assert_equal [{ "op" => "move", "base" => ["φέροντες"], "witness" => ["φεροντεσ"], "after" => "παραλυτικον" }],
+                   witness.fetch("edits")
+      refute witness.key?("orthography"), "spelling-only differences only on request"
+
+      asked = payload(tools.call("nabu_align", { "ref" => "MARK 2.3", "collate" => true, "orthography" => true,
+                                                 "include_restricted" => true }))
+      orth = asked.fetch("refs").first.fetch("cells").first.fetch("witnesses").first.fetch("orthography")
+      assert_equal({ "op" => "orth", "base" => %w[καὶ ἔρχονται], "witness" => %w[και ερχονται] }, orth.first)
     end
 
     def test_collate_withholds_restricted_witnesses_from_the_diff

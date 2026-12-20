@@ -35,7 +35,7 @@ module Nabu
         # Display order: live first, then ended, then never run, then the
         # ones no start applies to (suspended before complete); by name.
         ORDER = { "running" => 0, "stopped" => 1, "died" => 1, "idle" => 2, "never-run" => 2, "suspended" => 3,
-                  "complete" => 4 }.freeze
+                  "parked" => 3, "complete" => 4 }.freeze
         HEADERS = ["source", "state", "held", "remaining", "unloaded", "approval", "last event"].freeze
         RIGHT = [false, false, true, true, true, false, false].freeze
         APPROVAL_MAX = 16
@@ -151,6 +151,7 @@ module Nabu
           when "yield" then "yield"
           when "cone-exhausted" then "exhausted"
           when "clean-stop" then "stopped"
+          when "upstream-refusing" then "blocked"
           else "zero-yield"
           end
         end

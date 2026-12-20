@@ -10,6 +10,7 @@ require_relative "scan_anchors"
 require_relative "root_link"
 require_relative "../facet_map"
 require_relative "language_aliases"
+require_relative "define_ranking"
 
 module Nabu
   module Query
@@ -62,12 +63,32 @@ module Nabu
       # surface, facet then value order); nil — honestly unknown — when the
       # entry carries annotations but the catalog lacks the entry_id index
       # (migration 049) that answers the probe without a scan.
+      # +name+ is true when the ranking rule (config/define_ranking.yml)
+      # marks the entry a proper name; +supplements+ are the supplement
+      # entries the rule joins to this main entry (Toller's additions to
+      # a Bosworth entry), Results themselves, [] when none.
       Result = Data.define(:urn, :dictionary_slug, :dictionary_title, :language,
                            :headword, :key_raw, :gloss, :body,
                            :license, :license_class, :source_slug, :citations, :reflexes,
-                           :withdrawn, :via_lila, :crossrefs, :etymons, :facets) do
-        def initialize(withdrawn: false, via_lila: nil, crossrefs: [], etymons: [], facets: [], **) = super
+                           :withdrawn, :via_lila, :crossrefs, :etymons, :facets, :name, :supplements) do
+        def initialize(withdrawn: false, via_lila: nil, crossrefs: [], etymons: [], facets: [], name: false,
+                       supplements: [], **)
+          super
+        end
       end
+
+      # The overview of a lookup: one line per dictionary holding the
+      # headword — its headword as that dictionary spells it, the short
+      # gloss of its leading main entry, how many main entries (homographs)
+      # it holds and how many of those are proper names.
+      OverviewLine = Data.define(:dictionary_slug, :dictionary_title, :language, :headword, :gloss,
+                                 :entries, :names)
+
+      # A ranked lookup (#lookup): +entries+ the Results shown, +overview+
+      # every dictionary holding the headword in rank order, +total+ the
+      # main entries matched, +capped+ {dictionary slug => entries held
+      # back by the per-dictionary homograph cap}.
+      Lookup = Data.define(:entries, :overview, :total, :capped)
 
       # One facet pair of an entry: the facet name, its value, and the
       # optional authority ref (the TLS concept uuid), nil for plain labels.
@@ -154,9 +175,12 @@ module Nabu
       # +scan_anchors+ is the loaded ScanAnchors table (config/scan_anchors.yml,
       # the callers load it from their config); nil — the default — leaves
       # every citation's scan nil, byte-identical to before.
+      # +ranking+ is the Query::DefineRanking rule (the project's
+      # config/define_ranking.yml by default).
       def initialize(catalog:, fulltext: nil, lila: :auto, form_lemma: :auto, verb_lemma: :auto,
-                     lects: :auto, scan_anchors: nil)
+                     lects: :auto, scan_anchors: nil, ranking: DefineRanking.default)
         @catalog = catalog
+        @ranking = ranking
         @scan_resolver = scan_anchors&.resolver(catalog)
         @reflex_views = ReflexViews.new(catalog: catalog, fulltext: fulltext)
         @etymons = EtymonAscent.new(catalog: catalog)
@@ -168,7 +192,20 @@ module Nabu
 
       # Look up +lemma+; +lang+ filters by dictionary language (grc/lat/…);
       # a leading "*" scopes to the reconstruction shelves. Returns up to
-      # +limit+ Results ordered (dictionary, entry_id).
+      # +limit+ Results in the declared rank order (#lookup).
+      def run(lemma, lang: nil, limit: DEFAULT_LIMIT, lect: nil, facets: nil, dictionary: nil)
+        lookup(lemma, lang: lang, limit: limit, lect: lect, facets: facets, dictionary: dictionary).entries
+      end
+
+      # The ranked lookup behind #run, returning a Lookup: the entries in
+      # the order config/define_ranking.yml declares (the standard
+      # dictionary of a language first, common nouns before names, exact
+      # spellings before folded ones, supplements joined to their main
+      # entry), the per-dictionary overview, the total and what the caps
+      # held back. Every matching row is ranked before any is cut, so the
+      # cap never decides which dictionary is seen. +per_dictionary+ caps
+      # each dictionary's homographs (nil = no cap); +limit+ (nil = all)
+      # caps the entries after that.
       #
       # P44-8: a Latin-eligible MISS (no direct entry) retries through the LiLa
       # Lemma Bank — if the queried form is a known orthographic VARIANT of a
@@ -184,14 +221,20 @@ module Nabu
       # +dictionary+ (a slug) keeps one shelf: a dictionary slug names that
       # dictionary, a source slug every dictionary of that source (lexica →
       # LSJ and Lewis & Short); a slug neither carries matches nothing.
-      def run(lemma, lang: nil, limit: DEFAULT_LIMIT, lect: nil, facets: nil, dictionary: nil)
-        return [] unless shelf?
+      #
+      # +exclude_license+ (license classes) drops those shelves' entries
+      # before ranking, so the overview never names what the caller may not
+      # serve (the MCP surface's restricted classes).
+      def lookup(lemma, lang: nil, limit: DEFAULT_LIMIT, per_dictionary: nil, lect: nil, facets: nil,
+                 dictionary: nil, exclude_license: [])
+        empty = Lookup.new(entries: [], overview: [], total: 0, capped: {})
+        return empty unless shelf?
 
         term = lemma.to_s.strip
         recon_only = term.start_with?("*")
         bare = term.delete_prefix("*")
         variants = Nabu::Normalize.query_forms(bare)
-        return [] if variants.first.strip.empty?
+        return empty if variants.first.strip.empty?
 
         # P48-r1 (D48-a, owner-ruled 2026-07-28): Sanskrit citation practice
         # splits the shelves — MW/DCS cite STEMS (bodhisattva, manas), the
@@ -219,12 +262,19 @@ module Nabu
           variants = (variants + verb_lemma_variants(bare, lang: lang)).uniq
         end
 
-        rows = entry_rows(variants, lang: lang, limit: limit, recon_only: recon_only, lect: lect, facets: facets,
+        rows = entry_rows(variants, lang: lang, limit: nil, recon_only: recon_only, lect: lect, facets: facets,
                                     dictionary: dictionary)
-        return rows.map { |row| build_result(row) } unless rows.empty?
-        return [] if recon_only # the reconstruction shelves are not LiLa's domain
+        via = {}
+        if rows.empty?
+          return empty if recon_only # the reconstruction shelves are not LiLa's domain
 
-        lila_fallback(term, lang: lang, limit: limit, lect: lect, facets: facets, dictionary: dictionary)
+          rows, via, bare = lila_rows(term, lang: lang, lect: lect, facets: facets, dictionary: dictionary)
+          return empty if rows.empty?
+        end
+        rows = rows.reject { |row| exclude_license.include?(row.fetch(:license_class)) } unless exclude_license.empty?
+        return empty if rows.empty?
+
+        ranked(rows, term: bare, via: via, limit: limit, per_dictionary: per_dictionary)
       end
 
       # Batch short-gloss lookup for lemma-search integration (P11-4):
@@ -272,11 +322,15 @@ module Nabu
       def glosses(pairs)
         return {} unless shelf?
 
+        # The gloss is the ranked choice (config/define_ranking.yml): the
+        # standard dictionary's main entry, never a supplement's editorial
+        # opening (Toller's "Add: , cynig (-eg)" for cyning).
         pairs.uniq.group_by(&:last).each_with_object({}) do |(language, group), out|
           folded = group.to_h { |lemma, _| [Nabu::Normalize.search_form(lemma, language: language), lemma] }
-          gloss_rows(folded.keys, language).each do |row|
-            lemma = folded[row.fetch(:headword_folded)]
-            out[[lemma, language]] ||= row.fetch(:gloss)
+          gloss_rows(folded.keys, language).group_by { |row| row.fetch(:headword_folded) }.each do |key, rows|
+            lemma = folded[key]
+            best = @ranking.gloss_row(rows, term: lemma)
+            out[[lemma, language]] = best.fetch(:gloss) if best
           end
         end
       end
@@ -405,8 +459,10 @@ module Nabu
                  Sequel[:dictionary_entries][:withdrawn] => false)
           .where(DictionaryLanguage.filter(@catalog, language))
           .exclude(Sequel[:dictionary_entries][:gloss] => nil)
-          .order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id])
-          .select(Sequel[:dictionary_entries][:headword_folded], Sequel[:dictionary_entries][:gloss])
+          .select(Sequel[:dictionary_entries][:id].as(:entry_row_id), Sequel[:dictionary_entries][:headword_folded],
+                  Sequel[:dictionary_entries][:headword], Sequel[:dictionary_entries][:entry_id],
+                  Sequel[:dictionary_entries][:key_raw], Sequel[:dictionary_entries][:gloss],
+                  Sequel[:dictionaries][:slug].as(:dictionary_slug), Sequel[:dictionaries][:language])
           .all
       end
 
@@ -497,12 +553,14 @@ module Nabu
       # queried form via LiLa's variant→canonical mapping, then look the
       # CANONICAL form up (Latin shelves), annotating each hit "<term> →
       # <canonical>". No LiLa tree, a non-Latin --lang, an unmapped form, or a
-      # canonical form still absent from the shelf all yield [] — an honest
-      # miss, byte-identical to before when LiLa is absent.
-      def lila_fallback(term, lang:, limit:, lect: nil, facets: nil, dictionary: nil)
-        return [] unless lat_eligible?(lang)
+      # canonical form still absent from the shelf all yield no rows — an
+      # honest miss, byte-identical to before when LiLa is absent. Returns
+      # [rows, {entry_row_id => via note}, the first canonical form] — the
+      # canonical form is what the ranking grades spellings against.
+      def lila_rows(term, lang:, lect: nil, facets: nil, dictionary: nil)
+        return [[], {}, term] unless lat_eligible?(lang)
 
-        resolver = lila or return []
+        resolver = lila or return [[], {}, term]
         canonicals = resolver.lookup(term).map(&:form).reject { |f| f.nil? || f.strip.empty? }
         # Dedupe by folded canonical, keeping the display spelling; skip a
         # canonical that folds back onto the term (LiLa knows the word but the
@@ -516,13 +574,58 @@ module Nabu
           seen[key] = canonical
         end
 
-        results = seen.values.flat_map do |canonical|
-          rows = entry_rows(Nabu::Normalize.query_forms(canonical),
-                            lang: LILA_LANGUAGE, limit: limit, recon_only: false, lect: lect, facets: facets,
-                            dictionary: dictionary)
-          rows.map { |row| build_result(row, via_lila: "#{term} → #{canonical}") }
+        via = {}
+        rows = seen.values.flat_map do |canonical|
+          found = entry_rows(Nabu::Normalize.query_forms(canonical),
+                             lang: LILA_LANGUAGE, limit: nil, recon_only: false, lect: lect, facets: facets,
+                             dictionary: dictionary)
+          found.reject { |row| via.key?(row.fetch(:entry_row_id)) }.each do |row|
+            via[row.fetch(:entry_row_id)] = "#{term} → #{canonical}"
+          end
         end
-        limit ? results.first(limit) : results
+        [rows.uniq { |row| row.fetch(:entry_row_id) }, via, seen.values.first || term]
+      end
+
+      # -- ranking (config/define_ranking.yml) ---------------------------------------
+
+      def ranked(rows, term:, via:, limit:, per_dictionary:)
+        groups = @ranking.rank(rows, term: term, descendants: descendant_counts(rows))
+        capped = {}
+        picked = groups.flat_map do |group|
+          keep = per_dictionary ? group.rows.first(per_dictionary) : group.rows
+          capped[group.dictionary_slug] = group.rows.size - keep.size if keep.size < group.rows.size
+          keep.map { |row| [row, group] }
+        end
+        picked = picked.first(limit) if limit
+        entries = picked.map do |row, group|
+          supplements = group.supplements.fetch(row.fetch(:entry_row_id), []).map { |extra| build_result(extra) }
+          build_result(row, via_lila: via[row.fetch(:entry_row_id)])
+            .with(name: @ranking.name?(row), supplements: supplements)
+        end
+        Lookup.new(entries: entries, overview: groups.map { |group| overview_line(group) },
+                   total: groups.sum { |group| group.rows.size }, capped: capped)
+      end
+
+      def overview_line(group)
+        lead = group.rows.first
+        glossed = group.rows.find { |row| !row[:gloss].to_s.strip.empty? }
+        recon = lead.fetch(:language).end_with?("-pro")
+        OverviewLine.new(dictionary_slug: group.dictionary_slug, dictionary_title: lead.fetch(:dictionary_title),
+                         language: group.language,
+                         headword: recon ? "*#{lead.fetch(:headword)}" : lead.fetch(:headword),
+                         gloss: glossed&.fetch(:gloss), entries: group.rows.size,
+                         names: group.rows.count { |row| @ranking.name?(row) })
+      end
+
+      # Recorded descendants per matched entry (the most_descendants_first_on_reconstructions
+      # key), one grouped read on the indexed entry id; {} off the shelf.
+      def descendant_counts(rows)
+        return {} if rows.size < 2 || !@catalog.table_exists?(:dictionary_reflexes)
+
+        @catalog[:dictionary_reflexes]
+          .where(dictionary_entry_id: rows.map { |row| row.fetch(:entry_row_id) })
+          .group_and_count(:dictionary_entry_id)
+          .as_hash(:dictionary_entry_id, :count)
       end
 
       # LiLa is Latin-only: fall back when the query is unconstrained (a bare

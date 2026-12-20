@@ -1,16 +1,12 @@
 # frozen_string_literal: true
 
-require "digest"
-require "fileutils"
-require "json"
 require "nokogiri"
 
-require_relative "../fetch/zip_fetch"
-require_relative "../fetch/wiki_fetch"
-require_relative "../redirect_follow"
+require_relative "../manual_drop"
 require_relative "../normalize"
-require_relative "../paced_crawl"
 require_relative "../zip_reader"
+require_relative "bokselskap_files"
+require_relative "bokselskap_tei_parser"
 require_relative "source_read"
 
 module Nabu
@@ -19,230 +15,176 @@ module Nabu
     # norske språk- og litteraturselskap (NSL, the Norwegian Language and
     # Literature Society), run with the National Library of Norway: about
     # 480 free editions of Norwegian literature from the Middle Ages to the
-    # 20th century. Magnus Lagabøte's town law (1276) and the medieval
-    # ballads; Absalon Pederssøn Beyer's diary and the 16th-century
-    # chronicles; Johan Nordahl Brun and Wessel; Wergeland, Welhaven,
-    # Collett, Asbjørnsen and Moe; Bjørnson, Ibsen, Lie, Kielland, Garborg,
-    # Skram; Aasen and Vinje in landsmål; Hamsun, Undset, Aukrust and the
-    # 20th century — novels, plays, poems, letters, diaries, travel books,
-    # folk tales and source texts. The editions come from several partners
-    # (the catalogue's publisher field): bokselskap.no's own transcriptions
-    # (proofread, no apparatus), NSL's and the National Library's critical
-    # editions (introductions, commentary, variant apparatus), Henrik
-    # Ibsens skrifter, Ludvig Holbergs skrifter, Bergen Public Library,
-    # OsloMet and others. Every edition is encoded in TEI P5; the site
-    # serves it as XHTML generated from that TEI.
+    # 20th century. Absalon Pederssøn Beyer's diary and the 16th-century
+    # chronicles; the medieval ballads; Johan Nordahl Brun and Wessel;
+    # Wergeland, Welhaven, Collett, Asbjørnsen and Moe; Bjørnson, Ibsen,
+    # Lie, Kielland, Garborg, Skram; Aasen and Vinje in landsmål; Hamsun,
+    # Undset, Aukrust, Grieg and the 20th century — novels, plays, poems,
+    # letters, diaries, travel books, folk tales and source texts. The
+    # editions come from several partners (the catalogue's publisher
+    # field): bokselskap.no's own transcriptions (proofread, no apparatus),
+    # NSL's and the National Library's critical editions (introductions,
+    # commentary, variant apparatus), Henrik Ibsens skrifter, Ludvig
+    # Holbergs skrifter, Bergen Public Library, OsloMet and others. Every
+    # edition is encoded in TEI P5 — the files the site's pages are made
+    # from.
     #
     # == License (the restricted research class)
     #
-    # The site states no public licence (help pages, FAQ and edition pages
-    # read 2026-12-10: none names terms of reuse). Use is granted on these
-    # terms: the files in a private research library, the editions
-    # credited beside every passage, nothing republished →
-    # research_private (fixtures in local/ only, never a public surface).
-    # bokselskap.no and NSL are credited on every serving surface
-    # (MANIFEST credit); each edition's own publisher rides as metadata.
+    # The site states no public licence. Use is granted on these terms:
+    # the files in a private research library, the editions credited beside
+    # every passage, nothing republished → research_private (fixtures in
+    # local/ only, never a public surface). The publisher's XML files are
+    # given for that use by email, 2026-12-15 (MANIFEST). bokselskap.no and
+    # NSL are credited on every serving surface (MANIFEST credit); each
+    # edition's own publisher rides as metadata.
     #
-    # == Upstream's delivery grains (census 2026-12-10)
+    # == Acquisition (ManualDrop — docs/manual/bokselskap.md)
     #
-    # - the catalogue, /boker — one page listing every edition as an
-    #   li.bok (484 editions) with the catalogue's own fields: author,
-    #   title, "Utgitt <year>" (data-utg-ar, the work's publication or —
-    #   for the medieval texts — composition year; 0 when unknown, 17
-    #   editions), genre (data-sjanger, comma/semicolon lists), literary
-    #   period (data-periode, a code into the page's own Periode filter),
-    #   publisher (book_publisher), series (data-serie). Kept under
-    #   catalog/ as the metadata census.
-    # - the LETTER rows of the same page (li.bok.brev, 913): single letters
-    #   inside letter editions (/boker/<edition>/brevN) — REJECTED as a
-    #   grain: each row links into its edition, whose zip is the document
-    #   (no letter edition was among the census samples). Counted off the
-    #   catalogue.
-    # - the download page, /hjelp_om/nedlastingsside — every edition in four
-    #   formats: epub (484), mobi (488), pdf (484) and html (484 zips at
-    #   tekster/html/<slug>.zip). The universe is the html list, in the
-    #   page's order; kept under catalog/ verbatim.
-    # - the HTML ZIP — TAKEN as the document: one XHTML file (the TEI's
-    #   own XSLT rendering: div.part / div.chapter / div.uchapter
-    #   divisions, div.para paragraphs, div.stanza > div.verseLine verse,
-    #   div.sp speeches with span.speaker, div.stage directions,
-    #   span.pageRef printed-page marks, the apparatus as sup-linked
-    #   endnotes) plus the edition's illustrations (jpg/png members, never
-    #   read). Stored verbatim as editions/<slug>.zip.
-    # - the EPUB / MOBI / PDF twins — REJECTED: the same text repackaged
-    #   for readers (the EPUB sampled is a Sigil/calibre re-cut, one file
-    #   per chapter, p.para paragraphs instead of the division classes).
-    #   Never fetched; a specimen on disk
-    #   (editions/<slug>.epub|.mobi|.pdf) is skipped by rule.
-    # - the online reader, /boker/<slug>/<section> — one page per chapter
-    #   with site chrome — REJECTED (the zip carries the same text whole).
-    #   A specimen on disk (editions/<name>.html) is skipped by rule.
-    # - the OPDS catalogue (tekster/opds/root.xml) — a 2012 feed of 80 EPUB
-    #   entries, stale; never read.
+    # The publisher's own archive of TEI files IS the canonical asset:
+    # `nabu sync bokselskap` takes it from incoming/bokselskap/ARCHIVE,
+    # validates it (zip magic + at least one member the file table names),
+    # moves it into canonical/bokselskap/ with the sha-stamped
+    # `.manual-fetch.json`, and every parse reads the zip in place
+    # (Nabu::ZipReader — nothing extracted). Nothing is fetched from the
+    # site: the earlier page crawl (one html zip per edition) stopped after
+    # 47 editions when the host blocked the crawling address, and is
+    # retired. Two held pages under catalog/ (the catalogue /boker and the
+    # download page, taken 2026-12-10) stay the metadata census; the 47
+    # page zips under editions/ stay as held.
     #
-    # == Reconciliation (census 2026-12-10)
+    # == Grains of the archive (census of the archive as received, 457 files)
     #
-    # The download page lists 484 html zips; the catalogue lists 484
-    # editions (+ 913 letter rows). 483 slugs agree exactly; the zip
-    # "koren1810" is the catalogue's "koren1810hele" — matched by the
-    # unique-prefix rule (.catalogue_entry_for). Expected after the full fetch:
-    # held + ledgered = 484.
+    # - 457 TEI P5 files, flat, no directories: 440 with no namespace, six
+    #   in the TEI namespace, all UTF-8, all well-formed; the stems name
+    #   partner, author and work (BS_ bokselskap.no 258, NSL_ 84, NBkilder_
+    #   43, BOB_ Bergen Public Library 20, HIS_ Ibsen 16, OM_ 13, NB_ 10,
+    #   HIOA_ 10, LHS_ Holberg 3). Two names end ".xml.xml"
+    #   (BOB_Grieg_Skibet_tekst, BS_Wergeland_Skabelsen_tekst) and two hold a
+    #   space ("BS_Kjaer SmaaEpistler_tekst.xml", "BS_Ring_Peik_ tekst.xml")
+    #   — taken as named.
+    # - The file table (config/bokselskap_files.yml, BokselskapFiles) links
+    #   453 files to 448 of the site's edition slugs — TAKEN, one document
+    #   per slug: urn:nabu:bokselskap:<slug>. An edition in volumes is
+    #   several files read in name order (Bjørnson's Danish correspondence,
+    #   three files; Kielland's letters, four).
+    # - 4 files the table names no edition of its own — SKIPPED by rule:
+    #   the editors' commentary volume to Fasting's poems, and three earlier
+    #   transcriptions the newer edition of the same work supersedes
+    #   (Garborg's Bondestudentar, Wessel's Kierlighed uden Strømper,
+    #   Tullin's poems).
+    # - A member the table does not name (a later archive's new file) is
+    #   UNRECOGNIZED, counted loudly — the table grows with the census,
+    #   never by a guess.
+    # - The held page zips (editions/<slug>.zip, the crawl's 47): an edition
+    #   the archive carries is read from the archive, its page zip SKIPPED by
+    #   rule (superseded); an edition the archive lacks (luftskipdagbok —
+    #   Amundsen's airship diary of 1926) is still read from its page zip
+    #   (the PAGE ROUTE, the XHTML walk of #Edition). The EPUB/MOBI/PDF
+    #   twins and online-reader pages on disk are skipped by rule as before.
     #
-    # == The fetch (the paced-crawl rail, architecture §19)
+    # == Reconciliation (2026-12-15 archive against the held census)
     #
-    # Every sync re-reads the two census pages (paced like the crawl; a
-    # download page listing no zip, or fewer than CENSUS_FLOOR of the held
-    # page's, aborts before anything lands). EDITION_CRAWL is one paced GET
-    # per zip in the download page's order, SLICE zips a sync (three
-    # slices take the 484-zip cone), held = editions/<slug>.zip. robots.txt
-    # (re-read 2026-12-10) disallows only /wp-admin/ and names no crawl
-    # delay; the lane paces at DELAY = 5 s — at one request a second the
-    # host stopped accepting connections after 47 zips (2026-12-10). Ledgered in .bokselskap-crawl.json and
-    # never re-asked: 403/404 or a body that is not a zip ("denied"), a zip
-    # with no HTML member ("no-html"), a timeout or 5xx after the retries
-    # ("timeout-stuck" / "server-error"). A held zip is never re-fetched:
-    # to take a revised edition, delete its zip.
+    # The download page and the catalogue list 484 editions (+ 913 letter
+    # rows inside letter editions, a rejected grain). The archive carries
+    # 448 of them (457 files = 453 edition files + 4 skipped); one more,
+    # luftskipdagbok, is held from the pages: 449 documents. Not in the
+    # archive — the National Library's thematic series and a few others
+    # (35 without a page zip): the medieval laws (bylov, hirdskraa,
+    # kirkeliglovgivning), the Nidaros liturgical books (missale,
+    # breviarium), the fifth ballad volume (riddarballadar2) and 30ballader,
+    # the archive catalogues and music bibliographies of the Fagressurser
+    # shelf, Collett's letters 1864–68, Ibsen's To dikt, Anna Munch's
+    # Kvinder and Skyggernes dal, Obstfelder's manuscript poems, Skåden's
+    # Skuovvadeddjiid gonagas and Turi's Muitalus sámiid birra.
     #
     # == Documents and passages
     #
     #   urn:nabu:bokselskap:<slug>                  e.g. …:arne
     #   urn:nabu:bokselskap:<slug>:<division>.<k>   e.g. …:arne:2.3
     #
-    # <division> is the 1-based position of a top-level division of the
-    # body (each div.part / div.chapter / div.uchapter, and each run of
-    # loose blocks between them — a poem cycle's opening stanzas), counted
-    # whether its text is kept or not, so a change to the editorial rule
-    # never renumbers the text; <k> is the passage's ordinal inside it.
-    # Passage = one leaf block: a paragraph (div.para and its kin), a verse
-    # line (div.verseLine), a heading (h1–h6, div.head*), a stage
-    # direction, a cast-list item, a list item, a table row (cells joined
-    # " | "). In a speech (div.sp) every line or paragraph carries
-    # "speaker" (span.speaker verbatim), and the loose stage direction
-    # beside the speaker (span.stageSpeaker) is its own passage, type
-    # stage. Text = the block's text with whitespace collapsed, otherwise
-    # VERBATIM: the edition's spelling, the diplomatic transcription's own
-    # marks (the "/" line ends, brackets, folio marks of the medieval
-    # law), italic expansions joined into their words.
-    #
-    # Annotations: "division" (the division's heading), "page" (the
-    # printed page the passage starts on, from span.pageRef — the critical
-    # editions carry it), "speaker", "type" (head / verse / stage / cast /
-    # item / row; plain paragraphs carry none).
-    #
-    # == Dropped layers (declared)
-    #
-    # - Book furniture: the download header (div.titleOfView — its
-    #   edition statement rides as metadata), the title page
-    #   (div.titlePageMain — title, author and date ride as metadata), the
-    #   contents lists (ol.contents), the closing credit line and every
-    #   classless top-level div (the endnotes).
-    # - The apparatus: the sup-linked markers (k = commentary, v =
-    #   variants, n = editor's notes) are deleted from the text, and their
-    #   endnote targets are not read — the edition's editorial layer, not
-    #   the work.
-    # - The EDITORIAL DIVISIONS of a critical edition: in an edition whose
-    #   text carries a commentary or variant apparatus (any sup link to a
-    #   #to<x> target other than the editor's notes #ton), a top-level
-    #   division with no such link is the editors' own matter —
-    #   introductions, textual accounts, word explanations, bibliographies
-    #   (Kransen 2020: the foreword, twelve essays, the work history and
-    #   the textual account before the novel, the glossary and the
-    #   bibliography after it). It mints nothing; its heading is listed in
-    #   metadata "editorial_divisions". An edition WITHOUT that apparatus
-    #   keeps every division (the rule cannot tell an unannotated
-    #   introduction from the work, and does not guess).
-    # - Illustrations: a block holding an image (the covers, the
-    #   manuscript pages) with its caption; the zip's image members are
-    #   counted ("images") and never read.
-    # - Typography: italics, small caps, strike-through flatten to text.
-    #
-    # == Language (deliberately coarse)
-    #
-    # nor (codemap → no) on every edition. Nothing upstream names a
-    # language form: the catalogue has no such field, the XHTML carries no
-    # lang attribute, and the one EPUB twin read (Arne) says dc:language
-    # "no". So no finer claim is made: the medieval texts dated before
-    # 1525 (seven, the laws among them) stage onto no:old / no:mid by the
-    # registry's bands; all later — the Danish written norm of the union centuries, riksmål and
-    # bokmål, landsmål and nynorsk alike — stays on the bare macrolanguage
-    # until the registry holds nodes for them (the posture names the
-    # candidates). The exception: the catalogue also holds the Nidaros
-    # liturgical books (Missale Nidrosiense 1519, Breviarium
-    # Nidrosiense), Latin by their titles and text — those two editions
-    # carry lat (LATIN_EDITIONS), and the per-source override puts them on
-    # the Ecclesiastical register lat/ecc (no date-band stage: the
-    # Missale's 1519 would otherwise read as lat:ren).
+    # The document URN is the site's slug, the same one the page route
+    # minted: the 46 editions first held from pages keep their document
+    # URNs. Passages follow BokselskapTeiParser's class note: <division> is
+    # the 1-based top-level division of the edition's text (front, body,
+    # back; each file continuing), <k> the passage's ordinal inside it —
+    # the page route's scheme, so a passage keeps its URN wherever the
+    # publisher's TEI and the site's older XHTML agree in structure (the
+    # newer TEI adds or regroups divisions in some editions; there the
+    # passage URNs move, and the load journals the change).
     #
     # == Mined axes
     #
-    # - date — the catalogue's "Utgitt" year (the first publication; the
-    #   composition year for the medieval texts) → a one-year envelope, no
-    #   class; when the catalogue says 0, the title page's own docDate if it
-    #   is a year. Undated otherwise (the ballad volumes).
-    # - kind — the catalogue genre labels, normalized to the page's own
-    #   filter labels, as the "genre" facet (config/kind_map.yml folds it).
-    # - author, publisher, period (the page's filter label), series → raw
-    #   and facets; the edition statement, ISBNs and source edition ride
-    #   raw in "edition_statement".
-    # - places — no catalogue field names a place: unplaced (declared).
+    # - date — for a letter edition (catalogue genre Brev, or the text's
+    #   own type letter/letters): the span of the letters' typed dateline
+    #   dates, class "composition" (the letters' own dates of writing);
+    #   else the catalogue's "Utgitt" year (the first publication; the
+    #   composition year for the medieval texts), no class; else the title
+    #   page's own year(s) when it prints the work's date; else the year(s)
+    #   of the printed edition the text follows (sourceDesc/bibl/date),
+    #   class "edition". Every reading rides raw.
+    # - kind — the catalogue genre labels as the "genre" facet
+    #   (config/kind_map.yml folds it); the text's own @type rides raw as
+    #   "tei_text_type".
+    # - author, publisher, period (the catalogue filter label), series →
+    #   raw and facets; the edition statement and the source edition
+    #   followed ride raw.
+    # - places — no catalogue or header field names one: unplaced.
+    #
+    # == Language (deliberately coarse)
+    #
+    # nor (codemap → no) on every edition. The TEI files carry no language
+    # form either: four headers have a langUsage, and they name the modern
+    # editors' language (norsk bokmål) beside the source's — never the
+    # written norm of the text — so no finer edition claim is made (the
+    # registry's nb, nb:dano and nn wait for a reviewed per-edition table).
+    # Where a division's xml:lang names another language the passages take
+    # it (BokselskapTeiParser::LANGUAGES: the Sámi tales of Qvigstad's
+    # Lappiske eventyr og sagn → sme, Dardel's French journal → fr). The
+    # Nidaros liturgical books (LATIN_EDITIONS) carry lat should they be
+    # held; the per-source override puts them on lat/ecc.
+    #
+    # == The page route (#Edition, the held page zips the archive lacks)
+    #
+    # The site's html zip is one XHTML file generated from the TEI
+    # (div.part / div.chapter / div.uchapter divisions, div.para
+    # paragraphs, div.stanza > div.verseLine verse, div.sp speeches with
+    # span.speaker, div.stage directions, span.pageRef page marks, the
+    # apparatus as sup-linked endnotes) plus its illustrations. The walk
+    # mints the same passages by the same numbering: book furniture (the
+    # download header, the title page, contents lists, the closing credit,
+    # every classless top-level div — the endnotes) and the apparatus
+    # markers are dropped; in an edition whose text carries a commentary or
+    # variant apparatus (a sup link to a #to<x> target other than the
+    # editor's notes #ton) a top-level division with no such link is the
+    # editors' matter, listed in "editorial_divisions"; typography
+    # flattens; the text is otherwise verbatim.
     class Bokselskap < Nabu::Adapter
       SLUG = "bokselskap"
       BASE_URL = "https://www.bokselskap.no"
-      CATALOGUE_URL = "#{BASE_URL}/boker".freeze
       DOWNLOADS_URL = "#{BASE_URL}/hjelp_om/nedlastingsside".freeze
-      ZIP_URL = "#{BASE_URL}/wp-content/themes/bokselskap2/tekster/html/%s.zip".freeze
       EDITION_URL = "#{BASE_URL}/boker/%s".freeze
       URN_PREFIX = "urn:nabu:bokselskap:"
       LANGUAGE = "nor"
       # The two editions that are not Norwegian at all: the Nidaros liturgical
-      # books, Missale Nidrosiense and Breviarium Nidrosiense (zips missale and
-      # breviarium; catalogue pages /boker/missale and /boker/breviarium),
-      # Latin by their titles and text. Their lect rides the per-source
-      # lat → lat/ecc override (config/lect_overrides.yml).
+      # books, Missale Nidrosiense and Breviarium Nidrosiense (slugs missale
+      # and breviarium), Latin by their titles and text. Neither is in the
+      # 2026-12-15 archive; should either be held, its lect rides the
+      # per-source lat → lat/ecc override (config/lect_overrides.yml).
       LATIN_EDITIONS = %w[missale breviarium].to_set.freeze
 
+      # The publisher's archive, dropped under a neutral name (the file as
+      # sent, renamed — docs/manual/bokselskap.md).
+      ARCHIVE = "bokselskap-xml.zip"
       CATALOG_DIRNAME = "catalog"
       CATALOGUE_FILE = "boker.html"
       DOWNLOADS_FILE = "nedlastingsside.html"
       EDITIONS_DIRNAME = "editions"
-      LEDGER_FILE = ".bokselskap-crawl.json"
-
-      # const: crawl politeness pause, not a corpus claim — robots.txt names
-      # no crawl delay, but the first real fetch at one request a second was
-      # cut off by the host after 47 zips (connections refused for minutes,
-      # 2026-12-10): one request every five seconds.
-      DELAY = 5.0
-      # 200 zips a slice, about 20 minutes paced: the 484-zip census takes
-      # three syncs, each resuming where the last stopped.
-      SLICE = 200
-      TIMEOUT_ATTEMPTS = 3
-      TIMEOUT_BACKOFF = 5.0
-      OUTAGE_RUN = 3
-      STUCK = "timeout-stuck"
-      SERVER_ERROR = "server-error"
-      NO_HTML = "no-html"
-      # A re-read download page listing fewer zips than this share of the
-      # held page's is a broken page, never a catalogue that shrank.
-      CENSUS_FLOOR = 0.9
-      # The edition lane's declared schedule: a one-shot cone in three
-      # slices; later syncs ask only for new zips. SUSPENDED: the first
-      # real fetch (2026-12-10) took 47 zips, then the host refused every
-      # IPv4 connection from the crawling address and still did a quarter
-      # of an hour later — a block, respected as one. The 47 held zips
-      # parse; the rest waits for a route the publisher chooses.
-      EDITION_CRAWL = Nabu::PacedCrawl::Spec.new(
-        name: "editions", ledger_file: LEDGER_FILE,
-        classes: { denied: "denied", empty: NO_HTML, timeout: STUCK },
-        subclasses: { timeout: [SERVER_ERROR] },
-        delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
-        outage_statuses: [:timeout], outage_run: OUTAGE_RUN,
-        schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 1,
-                                                 suspended: "the host blocked the crawling address after 47 archives")
-      )
-      LEDGER_CLASSES = EDITION_CRAWL.class_names.freeze
-      DENIED_STATUSES = [403, 404, 410].freeze
-      SERVER_ERRORS = (500..599).to_a.freeze
-      TIMEOUT_PATTERN = /transport error for .*(timeout|timed out|execution expired)/i
+      ARCHIVE_ROUTE = "publisher-xml"
+      PAGE_ROUTE = "page"
+      # The genre label of a letter edition (the composition-date rule).
+      LETTER_GENRE = "Brev"
+      LETTER_TEXT_TYPES = %w[letter letters].freeze
 
       ZIP_LINK = %r{tekster/html/([A-Za-z0-9._-]+)\.zip\z}
       EDITION_LINK = %r{\Ahttps?://www\.bokselskap\.no/boker/([^/?#]+)/?\z}
@@ -250,7 +192,8 @@ module Nabu
       READER_FILE = /\.html?\z/i
       HTML_MEMBER = /\.x?html?\z/in
       IMAGE_MEMBER = /\.(?:jpe?g|png|gif|svg)\z/in
-      ZIP_MAGIC = "PK\x03\x04".b
+      XML_MEMBER = /\.xml\z/i
+      JUNK_MEMBER = %r{\A__MACOSX/|(?:\A|/)\.DS_Store\z}
 
       CREDIT = "Bokselskap (bokselskap.no) — Det norske språk- og litteraturselskap and its partners " \
                "(#{BASE_URL})".freeze
@@ -259,11 +202,12 @@ module Nabu
         id: SLUG,
         name: "Bokselskap — digital editions of Norwegian literature (Det norske språk- og litteraturselskap)",
         license: "Research use on granted terms (no public licence stated): the edition files in a private " \
-                 "research library, the editions credited beside every passage, nothing republished. " \
+                 "research library, the editions credited beside every passage, nothing republished; the " \
+                 "publisher's XML files given for that use by email, 2026-12-15. " \
                  "Credit bokselskap.no, Det norske språk- og litteraturselskap and each edition's publisher",
         license_class: "research_private",
         upstream_url: BASE_URL,
-        parser_family: "bokselskap-xhtml",
+        parser_family: "bokselskap-tei",
         credit: CREDIT
       )
 
@@ -271,10 +215,10 @@ module Nabu
       Entry = Data.define(:slug, :title, :author, :year, :genres, :period, :publisher, :series)
       # One html zip on the download page.
       Download = Data.define(:slug, :author, :title)
-      # The two census pages, parsed.
+      # The two held census pages, parsed.
       Census = Data.define(:downloads, :entries, :letters, :twins)
 
-      # Block elements: a block with no block child is a passage (leaf).
+      # Block elements of the page route: a block with no block child is a passage (leaf).
       BLOCKS = %w[div p blockquote ul ol li table tbody thead tfoot tr dl dt dd center pre
                   h1 h2 h3 h4 h5 h6].to_set.freeze
       HEADINGS = %w[h1 h2 h3 h4 h5 h6].to_set.freeze
@@ -283,11 +227,15 @@ module Nabu
       STAGE_CLASSES = %w[stage stageSp set].to_set.freeze
       APPARATUS_REF = /\A#to(?!n\d)[a-z]+\d+\z/
 
+      T = BokselskapTeiParser
+
       def self.manifest = MANIFEST
 
-      # The edition's language code by its zip slug (see LATIN_EDITIONS).
+      # The edition's language code by its slug (see LATIN_EDITIONS).
       def self.edition_language(slug) = LATIN_EDITIONS.include?(slug) ? "lat" : LANGUAGE
 
+      # A ManualDrop source has no fetch URL to drift against; the probe
+      # HEADs the site's download page for liveness only.
       def self.remote_probe_strategy = :http_zip
 
       def self.http_probe_targets
@@ -296,6 +244,45 @@ module Nabu
           state_subdir: "", liveness_only: true
         )]
       end
+
+      def self.drop_dir(workdir)
+        File.expand_path(File.join("..", "..", "incoming", SLUG), workdir)
+      end
+
+      def self.manual_acquisition
+        @manual_acquisition ||= ManualDrop::Spec.new(
+          slug: SLUG,
+          upstream_url: "the publisher's own archive of the editions' TEI files (bokselskap.no, Det norske " \
+                        "språk- og litteraturselskap), given by email for private research use — the site " \
+                        "itself (#{BASE_URL}) serves no XML",
+          steps: [
+            "Take the archive of TEI files the publisher sent (one zip, the files flat inside: " \
+            "BS_Bjornson_Arne_tekst.xml …)",
+            "Copy it, unopened, under the name #{ARCHIVE}"
+          ],
+          files: [
+            ManualDrop::FileSpec.new(
+              name: ARCHIVE,
+              description: "the publisher's archive of TEI files (<partner>_<author>_<work>….xml)",
+              required: true, sniff: ->(path) { zip_complaint(path) }
+            )
+          ],
+          refresh_hint: "A fuller archive drops the same way (new files join config/bokselskap_files.yml); " \
+                        "the sha pin makes an identical re-drop a no-op."
+        )
+      end
+
+      def self.zip_complaint(path)
+        reader = SourceRead.zip_file(path)
+        table = BokselskapFiles.table
+        return nil if reader.entries.any? { |entry| table.slug_for(member_name(entry)) }
+
+        "no member the file table (config/bokselskap_files.yml) names"
+      rescue Nabu::ZipReader::Error => e
+        "not a readable zip (#{e.message})"
+      end
+
+      def self.member_name(entry) = entry.name.b.dup.force_encoding(Encoding::UTF_8).scrub
 
       # -- the census pages (class methods: pure functions of the HTML) ------
 
@@ -390,60 +377,21 @@ module Nabu
         candidates.size == 1 ? entries[candidates.first] : nil
       end
 
-      def initialize(delay: DELAY, slice: SLICE, only: nil, http: Nabu::ZipFetch.default_http,
-                     timeout_backoff: TIMEOUT_BACKOFF, sleeper: ->(seconds) { sleep(seconds) },
-                     user_agent: Nabu::WikiFetch::USER_AGENT)
+      def initialize(files: BokselskapFiles.table)
         super()
-        @delay = delay
-        @slice = slice
-        @only = only&.map(&:to_s)
-        @http = http
-        @timeout_backoff = timeout_backoff
-        @sleeper = sleeper
-        @user_agent = user_agent
+        @files = files
       end
 
       # -- fetch -------------------------------------------------------------
 
       # +force+ is part of the fetch interface; nothing here ever deletes.
       def fetch(workdir, progress: nil, force: false) # rubocop:disable Lint/UnusedMethodArgument
-        FileUtils.mkdir_p(workdir)
-        census_note = refresh_census!(workdir, progress)
-        crawl = edition_crawl(workdir, progress: progress)
-        report = crawl.slice!
-        lines = report.lines
-        lines.each { |line| progress&.call("#{line}\n") }
-        abort_outage!(report) if report.outage_aborted?
-        Nabu::FetchReport.new(sha: crawl_sha(workdir, crawl.ledger), fetched_at: Time.now,
-                              notes: ([census_note] + lines).join("; "))
-      end
-
-      # The chain runner's seam (rake crawl:chain): the one paced lane.
-      def paced_crawls(workdir, progress: nil)
-        { EDITION_CRAWL.name => edition_crawl(workdir, progress: progress) }
-      end
-
-      # The crawl-list hook (PacedCrawl.seeds_census?): a crawl started on a
-      # never-synced tree fetches the two census pages first (paced and
-      # defended as #fetch does); a held census is left to the syncs. The
-      # census note, or nil when it was held.
-      def ensure_crawl_census!(workdir, progress: nil)
-        return nil if census(workdir)
-
-        FileUtils.mkdir_p(workdir)
-        refresh_census!(workdir, progress)
-      end
-
-      # The edition lane over +workdir+: the held download page's zips in
-      # order (narrowed by +only+), held = editions/<slug>.zip.
-      def edition_crawl(workdir, progress: nil)
-        Nabu::PacedCrawl::Engine.new(
-          spec: EDITION_CRAWL.with(delay: @delay, slice: @slice, timeout_backoff: @timeout_backoff),
-          dir: workdir, progress: progress, sleeper: @sleeper,
-          universe: -> { universe(workdir) },
-          held: ->(slug) { File.file?(zip_path(workdir, slug)) },
-          fetch_one: ->(slug) { fetch_edition!(workdir, slug) }
+        result = Nabu::ManualDrop.sync!(
+          spec: self.class.manual_acquisition, drop_dir: self.class.drop_dir(workdir),
+          dir: workdir, attic_dir: File.join(workdir, ATTIC_DIRNAME), progress: progress
         )
+        FetchReport.new(sha: result.sha, fetched_at: Time.now,
+                        notes: result.not_modified ? "already up to date (held manual ingest)" : nil)
       end
 
       # The held census, read offline; nil when catalog/ lacks the download page.
@@ -480,34 +428,14 @@ module Nabu
       # -- parse -------------------------------------------------------------
 
       def parse(document_ref)
-        zip = read_zip(document_ref.path)
-        members = zip.entries.select { |entry| entry.name.match?(HTML_MEMBER) }.sort_by(&:name)
-        raise ParseError, "#{document_ref.path}: the zip holds no HTML member" if members.empty?
-
-        edition = Edition.new
-        members.each do |member|
-          html = SourceRead.utf8_member(zip, member, label: document_ref.path)
-          edition.read!(html, member.name.b.dup.force_encoding(Encoding::UTF_8).scrub)
+        if document_ref.metadata["route"] == ARCHIVE_ROUTE
+          parse_archive(document_ref)
+        else
+          parse_page(document_ref)
         end
-        meta = document_metadata(document_ref.metadata, edition, zip)
-        language = self.class.edition_language(document_ref.id.delete_prefix(URN_PREFIX))
-        document = Nabu::Document.new(
-          urn: document_ref.id, language: language, canonical_path: document_ref.path,
-          title: meta.delete("display_title"), metadata: meta
-        )
-        edition.passages.each do |passage|
-          document << Nabu::Passage.new(
-            urn: "#{document_ref.id}:#{passage[:division]}.#{passage[:k]}", language: language,
-            text: SourceRead.nfc(passage[:text], language: language, source: SLUG),
-            sequence: document.size + 1, annotations: passage[:annotations]
-          )
-        end
-        raise ParseError, "#{document_ref.path}: no passage carries text" if document.empty?
-
-        document
       end
 
-      # One edition's XHTML read into passages (the walk the class comment
+      # The page route: one edition's XHTML read into passages (the walk the class comment
       # describes). Each member file continues the division count.
       class Edition
         attr_reader :passages, :editorial, :illustrations, :xml_errors, :statement, :title_page
@@ -727,130 +655,64 @@ module Nabu
 
       private
 
-      # -- census ------------------------------------------------------------
-
-      # GET both census pages (paced), defend the download page, land both.
-      def refresh_census!(workdir, progress)
-        downloads_html = census_get!(DOWNLOADS_URL, progress, first: true)
-        listed = self.class.downloads(downloads_html)
-        raise FetchError, "#{SLUG}: the download page lists no html zip — a reshaped or maintenance page" if
-          listed.empty?
-
-        held = census(workdir)&.downloads&.size
-        if held && listed.size < (held * CENSUS_FLOOR).floor
-          raise FetchError, "#{SLUG}: the download page lists #{listed.size} html zips against #{held} held — " \
-                            "a truncated page, nothing written"
-        end
-        catalogue_html = census_get!(CATALOGUE_URL, progress, first: false)
-        entries, letters = self.class.catalogue(catalogue_html)
-        raise FetchError, "#{SLUG}: the catalogue lists no edition — a reshaped or maintenance page" if entries.empty?
-
-        write_atomic!(catalog_path(workdir, DOWNLOADS_FILE), downloads_html)
-        write_atomic!(catalog_path(workdir, CATALOGUE_FILE), catalogue_html)
-        twins = self.class.twin_counts(downloads_html)
-        unmatched = listed.count { |d| self.class.catalogue_entry_for(d.slug, entries).nil? }
-        "census #{listed.size} html zips (+ #{twins.sort.map { |f, n| "#{n} #{f}" }.join(', ')} twins, never " \
-          "fetched); catalogue #{entries.size} editions + #{letters} letter rows (rejected grain); " \
-          "#{unmatched} zip(s) without a catalogue row"
-      end
-
-      def census_get!(url, progress, first:)
-        @sleeper.call(@delay) if !first && @delay.positive?
-        progress&.call("#{SLUG} census: #{url}\n")
-        response, = Nabu::RedirectFollow.get(url, http: @http, error: Nabu::FetchError,
-                                                  headers: { "User-Agent" => @user_agent })
-        response.body.to_s.dup.force_encoding(Encoding::UTF_8)
-      end
-
-      def universe(workdir)
-        slugs = census(workdir)&.downloads&.map(&:slug) || []
-        @only ? slugs & @only : slugs
-      end
-
-      # -- the crawl ---------------------------------------------------------
-
-      def abort_outage!(report)
-        ids = report.outage[:ids]
-        raise FetchError, "#{SLUG} crawl aborted — upstream outage: #{ids.size} consecutive edition(s) failed " \
-                          "(#{ids.join(', ')}); nothing ledgered for the run, the next sync resumes here"
-      end
-
-      # One GET → a PacedCrawl::Outcome: :ok (the zip held), :denied (a
-      # refusal, or a body that is not a zip), :empty (a zip with no HTML
-      # member), :timeout (transport timeout, or a 5xx — server-error).
-      def fetch_edition!(workdir, slug)
-        response, = Nabu::RedirectFollow.get(
-          format(ZIP_URL, slug), http: @http, error: Nabu::FetchError,
-                                 accept: [200, *DENIED_STATUSES, *SERVER_ERRORS],
-                                 headers: { "User-Agent" => @user_agent }
-        )
-        return outcome(:denied, response) if DENIED_STATUSES.include?(response.status)
-        return outcome(:timeout, response, ledger_class: SERVER_ERROR) if SERVER_ERRORS.include?(response.status)
-
-        body = response.body.to_s.b
-        verdict = zip_verdict(body)
-        store!(zip_path(workdir, slug), body) if verdict == :ok
-        outcome(verdict, response)
-      rescue Nabu::FetchError => e
-        raise unless e.message.match?(TIMEOUT_PATTERN)
-
-        Nabu::PacedCrawl::Outcome.new(status: :timeout, evidence: { body_head: Nabu::PacedCrawl.body_head(e.message) })
-      end
-
-      def zip_verdict(body)
-        return :denied unless body.start_with?(ZIP_MAGIC)
-
-        Nabu::ZipReader.new(body).entries.any? { |entry| entry.name.match?(HTML_MEMBER) } ? :ok : :empty
-      rescue Nabu::ZipReader::Error
-        :denied
-      end
-
-      def outcome(status, response, ledger_class: nil)
-        Nabu::PacedCrawl::Outcome.from_body(status, http_status: response.status, body: response.body,
-                                                    ledger_class: ledger_class)
-      end
-
-      def store!(target, body)
-        return if File.file?(target)
-
-        write_atomic!(target, body)
-      end
-
-      def write_atomic!(target, body)
-        FileUtils.mkdir_p(File.dirname(target))
-        File.binwrite("#{target}.tmp", body)
-        File.rename("#{target}.tmp", target)
-      end
-
       def catalog_path(workdir, name) = File.join(workdir, CATALOG_DIRNAME, name)
-
-      def zip_path(workdir, slug) = File.join(workdir, EDITIONS_DIRNAME, "#{slug}.zip")
-
-      # The crawl identity: the held zips' bytes and the ledgered classes
-      # (the census pages carry dates and counters — metadata, not text).
-      def crawl_sha(workdir, ledger)
-        zips = Dir.glob(File.join(workdir, EDITIONS_DIRNAME, "*.zip")).map do |path|
-          [File.basename(path), Digest::SHA256.file(path).hexdigest]
-        end
-        classes = LEDGER_CLASSES.map { |key| ledger.fetch(key, []).sort }
-        Digest::SHA256.hexdigest(JSON.generate([zips.sort, *classes]))
-      end
 
       # -- discovery ---------------------------------------------------------
 
+      # The archive's editions (one ref per slug, its files in name order),
+      # then the held page zips the archive lacks; every other file is
+      # skipped by rule or unrecognized.
       def scan(workdir)
         refs = []
         skipped = []
         unrecognized = []
         held = census(workdir)
+        archive = File.join(workdir, ARCHIVE)
+        covered = File.file?(archive) ? scan_archive(archive, held, refs, skipped, unrecognized) : Set.new
+        scan_pages(workdir, held, covered, refs, skipped, unrecognized)
+        unrecognized << "#{CATALOG_DIRNAME}/#{DOWNLOADS_FILE} absent — the census is not held" if
+          held.nil? && refs.any?
+        { refs: refs, skipped: skipped, unrecognized: unrecognized + stray_files(workdir) }
+      end
+
+      # The archive's members → refs; the slugs it carries.
+      def scan_archive(archive, held, refs, skipped, unrecognized)
+        by_slug = Hash.new { |hash, slug| hash[slug] = [] }
+        reader_for(archive).entries.each do |entry|
+          name = self.class.member_name(entry)
+          next if name.end_with?("/")
+
+          if name.match?(JUNK_MEMBER)
+            skipped << "#{ARCHIVE}: #{name}: macOS archive furniture — skipped by rule"
+          elsif (slug = @files.slug_for(name))
+            by_slug[slug] << name
+          elsif (why = @files.skip_reason(name))
+            skipped << "#{ARCHIVE}: #{name}: #{why} — skipped by rule"
+          else
+            unrecognized << "#{ARCHIVE}: #{name}: a member config/bokselskap_files.yml does not name"
+          end
+        end
+        by_slug.sort_by { |_, members| members.min }.each do |slug, members|
+          refs << Nabu::DocumentRef.new(
+            source_id: SLUG, id: "#{URN_PREFIX}#{slug}", path: File.expand_path(archive),
+            metadata: ref_metadata(slug, held).merge("route" => ARCHIVE_ROUTE, "files" => members.sort)
+          )
+        end
+        by_slug.keys.to_set
+      end
+
+      def scan_pages(workdir, held, covered, refs, skipped, unrecognized)
         Dir.glob(File.join(workdir, EDITIONS_DIRNAME, "*")).each do |path|
           next unless File.file?(path)
 
           name = File.basename(path)
-          if name.end_with?(".zip")
-            slug = name.delete_suffix(".zip")
+          slug = name.delete_suffix(".zip")
+          if name.end_with?(".zip") && covered.include?(slug)
+            skipped << "#{EDITIONS_DIRNAME}/#{name}: a page zip the publisher's archive supersedes " \
+                       "(read from #{ARCHIVE}) — skipped by rule"
+          elsif name.end_with?(".zip")
             refs << Nabu::DocumentRef.new(source_id: SLUG, id: "#{URN_PREFIX}#{slug}", path: File.expand_path(path),
-                                          metadata: ref_metadata(slug, held))
+                                          metadata: ref_metadata(slug, held).merge("route" => PAGE_ROUTE))
           elsif name.match?(TWIN_FILE)
             skipped << "#{EDITIONS_DIRNAME}/#{name}: an EPUB/MOBI/PDF twin of an html edition — rejected grain, " \
                        "skipped by rule"
@@ -861,20 +723,19 @@ module Nabu
             unrecognized << "#{EDITIONS_DIRNAME}/#{name}: not an edition zip"
           end
         end
-        unrecognized << "#{CATALOG_DIRNAME}/#{DOWNLOADS_FILE} absent — the census was never fetched" if
-          held.nil? && refs.any?
-        { refs: refs, skipped: skipped, unrecognized: unrecognized + stray_files(workdir) }
       end
 
-      # Files outside editions/ and the two census pages (dotfiles — the
-      # ledger — the attic and a README excepted).
+      # Files outside the archive, editions/ and the two census pages
+      # (dotfiles — the drop stamp, the retired crawl's ledger — the attic
+      # and a README excepted).
       def stray_files(workdir)
-        census_pages = [CATALOGUE_FILE, DOWNLOADS_FILE].map { |name| catalog_path(workdir, name) }
+        known = [CATALOGUE_FILE, DOWNLOADS_FILE].map { |name| catalog_path(workdir, name) } +
+                [File.join(workdir, ARCHIVE)]
         Dir.glob(File.join(workdir, "**", "*"))
            .select { |path| File.file?(path) }
            .reject { |path| path.include?("/#{ATTIC_DIRNAME}/") || File.basename(path).start_with?(".") }
            .reject { |path| path.start_with?(File.join(workdir, EDITIONS_DIRNAME, "")) }
-           .reject { |path| census_pages.include?(path) || File.basename(path).casecmp?("readme.md") }
+           .reject { |path| known.include?(path) || File.basename(path).casecmp?("readme.md") }
            .map { |path| "#{path.delete_prefix("#{workdir}/")}: non-corpus file" }
       end
 
@@ -890,7 +751,151 @@ module Nabu
         }.compact
       end
 
-      # -- parse internals ---------------------------------------------------
+      # -- the archive route ---------------------------------------------------
+
+      def reader_for(archive)
+        @readers ||= {}
+        @readers[archive] ||= SourceRead.zip_file(archive)
+      rescue Nabu::ZipReader::Error, SystemCallError => e
+        raise ParseError, "#{archive}: unreadable archive: #{e.message}"
+      end
+
+      def parse_archive(ref)
+        zip = reader_for(ref.path)
+        edition = T::Edition.new
+        dateline_years = []
+        ref.metadata.fetch("files").each do |member|
+          entry = zip.entries.find { |e| self.class.member_name(e) == member } or
+            raise ParseError, "#{ref.id}: #{member} vanished from #{ARCHIVE} between discover and parse"
+          doc = T.load(SourceRead.utf8_member(zip, entry, label: ref.path), label: member)
+          edition.read!(doc)
+          dateline_years.concat(T.dateline_years(doc))
+        end
+        slug = ref.metadata.fetch("slug")
+        language = self.class.edition_language(slug)
+        meta = archive_metadata(ref.metadata, edition, dateline_years)
+        document = Nabu::Document.new(urn: ref.id, language: language, canonical_path: ref.path,
+                                      title: meta.delete("display_title"), metadata: meta)
+        edition.passages.each do |passage|
+          code = passage[:language] || language
+          document << Nabu::Passage.new(
+            urn: "#{ref.id}:#{passage[:division]}.#{passage[:k]}", language: code,
+            text: SourceRead.nfc(passage[:text], language: code, source: SLUG),
+            sequence: document.size + 1, annotations: passage[:annotations]
+          )
+        end
+        raise ParseError, "#{ref.id}: no passage carries text" if document.empty?
+
+        document
+      end
+
+      def archive_metadata(ref_meta, edition, dateline_years)
+        slug = ref_meta.fetch("slug")
+        header = edition.headers.first || {}
+        title = ref_meta["title"] || header["title"] || slug
+        author = ref_meta["author"] || header["author"]
+        source = %w[source_author source_title source_editor source_place source_publisher source_date]
+                 .filter_map { |key| header[key] }
+        {
+          "slug" => slug, "catalogue_slug" => ref_meta["catalogue_slug"], "route" => ARCHIVE_ROUTE,
+          "files" => ref_meta["files"], "author" => author,
+          "authors" => author&.split(/\s*,\s*/)&.reject(&:empty?),
+          "date" => archive_date(ref_meta, header, dateline_years),
+          "year" => ref_meta["year"], "title_page_date" => header["date"], "subtitle" => header["subtitle"],
+          "genres" => ref_meta["genres"], "period" => ref_meta["period"], "publisher" => ref_meta["publisher"],
+          "series" => ref_meta["series"], "tei_text_type" => header["text_type"],
+          "edition_statement" => header["statement"],
+          "source_edition" => source.empty? ? nil : source.join(", "),
+          "source_edition_note" => header["source_note"],
+          "apparatus" => edition.apparatus? || nil,
+          "editorial_divisions" => edition.editorial.empty? ? nil : edition.editorial,
+          "illustrations" => edition.illustrations.zero? ? nil : edition.illustrations,
+          "catalogued" => ref_meta["catalogued"],
+          "source_url" => format(EDITION_URL, ref_meta["catalogue_slug"] || slug),
+          "display_title" => Normalize.nfc(title),
+          "facets" => facets(ref_meta, author)
+        }.compact
+      end
+
+      # The class note's ladder: a letter edition's dateline span
+      # (composition), the catalogue year, the title page's year(s), the
+      # source edition's year(s) (edition).
+      def archive_date(ref_meta, header, dateline_years)
+        if letter_edition?(ref_meta, header) && !dateline_years.empty?
+          span = dateline_years.minmax
+          return { "not_before" => span[0], "not_after" => span[1], "class" => "composition",
+                   "raw" => "#{dateline_years.size} dated letter(s), #{span.uniq.join('–')}" }
+        end
+        year = ref_meta["year"]
+        return { "not_before" => year, "not_after" => year, "raw" => year.to_s } if year
+
+        page_years = leading_years(header["date"])
+        unless page_years.empty?
+          return { "not_before" => page_years.min, "not_after" => page_years.max, "raw" => header["date"] }
+        end
+
+        source_years = years_in(header["source_date"])
+        return nil if source_years.empty?
+
+        { "not_before" => source_years.min, "not_after" => source_years.max, "class" => "edition",
+          "raw" => header["source_date"] }
+      end
+
+      def letter_edition?(ref_meta, header)
+        Array(ref_meta["genres"]).include?(LETTER_GENRE) || LETTER_TEXT_TYPES.include?(header["text_type"])
+      end
+
+      # The title page prints the work's date when its docDate OPENS with a
+      # year ("1859", "1841–44", "[1880]", "1877/1913"); a docDate that is
+      # the digital edition's imprint ("bokselskap.no Oslo 2019") opens
+      # with a name and is no work date.
+      def leading_years(date)
+        lead = date.to_s[%r{\A[\s\[(]*\d{4}[\d\s/–\-\])]*}]
+        years_in(lead)
+      end
+
+      # Four-digit years in +text+, a "YYYY–YY" / "YYYY/YY" second year
+      # expanded in the first's century.
+      def years_in(text)
+        text.to_s.scan(%r{(?<!\d)(\d{4})(?:\s*[/–-]\s*(\d{2,4}))?(?!\d)}).flat_map do |first, second|
+          years = [first.to_i]
+          if second
+            later = second.size == 2 ? (first.to_i / 100 * 100) + second.to_i : second.to_i
+            years << later if later > first.to_i && later - first.to_i < 100
+          end
+          years
+        end
+      end
+
+      # -- the page route ------------------------------------------------------
+
+      def parse_page(ref)
+        zip = read_zip(ref.path)
+        members = zip.entries.select { |entry| entry.name.match?(HTML_MEMBER) }.sort_by(&:name)
+        raise ParseError, "#{ref.path}: the zip holds no HTML member" if members.empty?
+
+        edition = Edition.new
+        members.each do |member|
+          html = SourceRead.utf8_member(zip, member, label: ref.path)
+          edition.read!(html, member.name.b.dup.force_encoding(Encoding::UTF_8).scrub)
+        end
+        meta = page_metadata(ref.metadata, edition, zip)
+        language = self.class.edition_language(ref.id.delete_prefix(URN_PREFIX))
+        document = Nabu::Document.new(
+          urn: ref.id, language: language, canonical_path: ref.path,
+          title: meta.delete("display_title"), metadata: meta
+        )
+        edition.passages.each do |passage|
+          document << Nabu::Passage.new(
+            urn: "#{ref.id}:#{passage[:division]}.#{passage[:k]}", language: language,
+            text: SourceRead.nfc(passage[:text], language: language, source: SLUG),
+            sequence: document.size + 1, annotations: passage[:annotations]
+          )
+        end
+        raise ParseError, "#{ref.path}: no passage carries text" if document.empty?
+
+        document
+      end
 
       def read_zip(path)
         SourceRead.zip_file(path)
@@ -898,16 +903,16 @@ module Nabu
         raise ParseError, "#{path}: unreadable edition zip: #{e.message}"
       end
 
-      def document_metadata(ref_meta, edition, zip)
+      def page_metadata(ref_meta, edition, zip)
         slug = ref_meta.fetch("slug")
         title_page = edition.title_page
         title = ref_meta["title"] || title_page["title"] || slug
         author = ref_meta["author"] || title_page["author"]
         images = zip.entries.count { |entry| entry.name.match?(IMAGE_MEMBER) }
         {
-          "slug" => slug, "catalogue_slug" => ref_meta["catalogue_slug"], "author" => author,
-          "authors" => author&.split(/\s*,\s*/)&.reject(&:empty?),
-          "date" => date_for(ref_meta["year"], title_page["date"]),
+          "slug" => slug, "catalogue_slug" => ref_meta["catalogue_slug"], "route" => PAGE_ROUTE,
+          "author" => author, "authors" => author&.split(/\s*,\s*/)&.reject(&:empty?),
+          "date" => page_date(ref_meta["year"], title_page["date"]),
           "year" => ref_meta["year"], "title_page_date" => title_page["date"],
           "subtitle" => title_page["subtitle"], "genres" => ref_meta["genres"], "period" => ref_meta["period"],
           "publisher" => ref_meta["publisher"], "series" => ref_meta["series"],
@@ -925,7 +930,7 @@ module Nabu
       end
 
       # The catalogue year, else a year-shaped title-page date.
-      def date_for(year, title_page_date)
+      def page_date(year, title_page_date)
         year ||= title_page_date.to_s[/\A(\d{4})\z/, 1]&.to_i
         return nil unless year
 

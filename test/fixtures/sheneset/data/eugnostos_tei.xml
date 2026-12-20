@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="cop">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title ref="urn:cts:copticLit:nag.eugnostos" xml:lang="en">Eugnostos</title>
+        <title xml:lang="ja">エウグノストス</title>
+        <title type="sub" xml:lang="en">A two-witness TEI edition with a stand-off lexicon (NHC III,3 and V,1)</title>
+        <author>Anonymous (Gnostic; Greek original, 1st–2nd c. CE)</author>
+        <respStmt>
+          <resp>TEI encoding, lexicon and translation</resp>
+          <name>Eugnostos Digital Corpus project</name>
+        </respStmt>
+        <respStmt>
+          <resp>source text (tokenised Sahidic Coptic, Codex III,3)</resp>
+          <name>supplied corpus (Marcion segment ids)</name>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+        <edition n="0.1">Seed edition — lexicon and translations are a curated first pass for scholarly review.</edition>
+      </editionStmt>
+      <publicationStmt>
+        <authority>Eugnostos Digital Corpus</authority>
+        <availability>
+          <licence target="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</licence>
+        </availability>
+        <date when="2026-06-16">2026-06-16</date>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Cairo</settlement>
+            <repository>Coptic Museum</repository>
+            <idno>NHC III</idno>
+            <msName>Nag Hammadi Codex III</msName>
+          </msIdentifier>
+          <msContents>
+            <msItem n="3">
+              <locus from="70" to="90">pp. 70,1–90,11</locus>
+              <textLang mainLang="cop" otherLangs="grc">Sahidic Coptic (with Greek loanwords)</textLang>
+              <title>Eugnostos</title>
+            </msItem>
+          </msContents>
+          <history>
+            <origin>
+              <origDate notBefore="0300" notAfter="0400">4th c. CE</origDate>
+              <origPlace>Egypt</origPlace>
+            </origin>
+          </history>
+        </msDesc>
+        <msDesc>
+          <msIdentifier>
+            <repository>Nag Hammadi Codex V</repository>
+            <idno>NHC V</idno>
+            <msName>Nag Hammadi Codex V</msName>
+          </msIdentifier>
+          <msContents>
+            <msItem n="1">
+              <locus from="1" to="17">pp. 1,1–17,17 (largely lacunose)</locus>
+              <textLang mainLang="cop" otherLangs="grc">Sahidic Coptic</textLang>
+              <title>Eugnostos</title>
+            </msItem>
+          </msContents>
+        </msDesc>
+        <listBibl>
+          <bibl>Douglas M. Parrott (ed.),
+            <title>Nag Hammadi Codices III,3–4 and V,1 … Eugnostos and the Sophia of Jesus Christ</title> (Nag Hammadi Studies 27), Brill 1991.
+          </bibl>
+          <bibl>M. Scopello &amp; M. Meyer, "Eugnostos the Blessed," in
+            <title>The Nag Hammadi Scriptures</title>, HarperOne 2007.
+          </bibl>
+          <bibl>Anne Pasquier,
+            <title>Eugnoste (NH III,3 et V,1)</title> (Bibliothèque copte de Nag Hammadi, section « Textes » 26 ; et le volume de commentaire), Québec/Louvain : Presses de l'Université Laval / Peeters.
+          </bibl>
+          <bibl>小林稔訳「エウグノストス」(『ナグ・ハマディ文書』所収の邦訳, §1–§43).</bibl>
+          <bibl>Louis Painchaud, "The Literary Contacts between the Writing without Title On the Origin of the World (CG II,5 and XIII,2) and Eugnostos the Blessed (CG III,3 and V,1),"
+            <title>JBL</title> 114/1 (1995) 81–101.
+          </bibl>
+        </listBibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p xml:lang="ja">ナグ・ハマディ写本『エウグノストス』を、形態素ごとに意味を参照でき、写本III,3とV,1を対照でき、他の文書の並行箇所を参照できる形で公開するためのTEI符号化。本文・辞書・並行箇所の一覧は別のファイルに分けています。</p>
+      </projectDesc>
+      <editorialDecl>
+        <p xml:lang="ja">本ファイルは本文です。各 <gi>w</gi> は <att>type</att>（品詞）と <att>lemma</att>（レンマ）を持ち、語義は別ファイルのコプト語辞書（<ref target="lexicon.xml">lexicon.xml</ref>）をレンマと品詞で参照します。ギリシア語からの借用語は <att>xml:lang</att>="grc"。他の文書の並行箇所は別ファイル（<ref target="parallels.xml">parallels.xml</ref>）にあり、<gi>link</gi> の <att>target</att> で本文の <gi>s</gi> を指します。</p>
+        <p xml:lang="en">This is the text file. Each <gi>w</gi> carries <att>type</att> (part of speech) and <att>lemma</att>; its senses are in the companion dictionary <ref target="lexicon.xml">lexicon.xml</ref>, joined by lemma and part of speech. Greek loanwords have <att>xml:lang</att>="grc". Parallel passages in other texts are listed in <ref target="parallels.xml">parallels.xml</ref>, whose <gi>link</gi> elements point to an <gi>s</gi> of this text with <att>target</att>.</p>
+        <segmentation>
+          <p xml:lang="ja">本文は <gi>s</gi>（セグメント）に分け、その中の形態素を <gi>w</gi> とします。続けて書かれる語群（bound group。正書法上の 1 語）は <gi>phr</gi> でまとめます。Coptic SCRIPTORIUM の TEI と同じ書き方です。<gi>phr</gi> に入っていない <gi>w</gi> は、語群の区切りをまだ付けていない箇所です。</p>
+          <p xml:lang="en">The text is divided into <gi>s</gi> (segments), and each morpheme is a <gi>w</gi>. A bound group, the orthographic word of Coptic, is a <gi>phr</gi>, as in the TEI of Coptic SCRIPTORIUM. A <gi>w</gi> outside a <gi>phr</gi> belongs to a passage where bound groups have not been marked yet.</p>
+        </segmentation>
+        <interpretation>
+          <p xml:lang="ja">対訳は、各証本の <gi>body</gi> の末尾にある <gi>div</gi>（<att>type</att>="translation"、言語は <att>xml:lang</att>）に置き、<gi>seg</gi> の <att>corresp</att> で本文の <gi>s</gi> と対応づけます。個々の語形の文脈上の語釈は <gi>standOff</gi> の <gi>interpGrp</gi>（<att>type</att>="gloss"）にあり、<gi>w</gi> が <att>ana</att> で指します。</p>
+          <p xml:lang="en">Translations are in a <gi>div</gi> (<att>type</att>="translation", language in <att>xml:lang</att>) at the end of each witness's <gi>body</gi>; each <gi>seg</gi> is aligned with an <gi>s</gi> of the text by <att>corresp</att>. Contextual glosses of individual tokens are in the <gi>interpGrp</gi> (<att>type</att>="gloss") of <gi>standOff</gi>; a <gi>w</gi> points to one with <att>ana</att>.</p>
+        </interpretation>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="cop">Sahidic Coptic</language>
+        <language ident="grc">Greek (loanwords)</language>
+        <language ident="ja">Japanese (translations)</language>
+        <language ident="en">English (translations)</language>
+        <language ident="fr">French (translations)</language>
+      </langUsage>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-11-18">Theological interpretation removed: the theme pointers (<att>ana</att>) on <gi>s</gi>, the taxonomy of theological themes and the keywords that used it are gone, and so is the companion file of theological notes. Parallel passages in other texts are listed in parallels.xml instead.</change>
+      <change when="2026-11-18">Project-specific markup replaced by TEI elements and attributes: bound groups are <gi>phr</gi>; translations moved from attributes of <gi>s</gi> to <gi>div</gi> type="translation", aligned by <att>corresp</att>; contextual glosses moved from an attribute of <gi>w</gi> to <gi>interp</gi>, pointed to by <att>ana</att>; <att>type</att> instead of <att>subtype</att> on the incipit and colophon segments. On the same day the <gi>s</gi> elements were wrapped in an <gi>ab</gi> and <gi>msContents</gi> was moved before <gi>history</gi>. The text, the translations and the glosses themselves are unchanged.</change>
+      <change when="2026-06-16" n="0.1">Initial seed build from tokenised Codex III,3 source; lexicon and annotations split into companion files.</change>
+    </revisionDesc>
+  </teiHeader>
+  <standOff>
+    <interpGrp type="gloss" xml:lang="en">
+      <desc xml:lang="ja">個々の語形の、その文脈での語釈（英語）。本文の <gi>w</gi> が <att>ana</att> で指します。辞書（lexicon.xml）の語義とは別に、その箇所での意味を記したものです。</desc>
+      <desc xml:lang="en">Contextual English glosses of individual tokens. A <gi>w</gi> in the text points here with <att>ana</att>. They record the meaning in that passage and are independent of the senses in the lexicon (lexicon.xml).</desc>
+      <interp xml:id="gl-those-of">those of</interp>
+      <interp xml:id="gl-true">true</interp>
+      <interp xml:id="gl-folly">folly</interp>
+      <interp xml:id="gl-fate">fate</interp>
+      <interp xml:id="gl-other">other</interp>
+      <interp xml:id="gl-to-agree">to agree</interp>
+      <interp xml:id="gl-middle">middle</interp>
+      <interp xml:id="gl-without">without</interp>
+    </interpGrp>
+  </standOff>
+  <text>
+    <group>
+      <text type="witness" xml:id="wit-V" n="NHC V,1" xml:lang="cop">
+        <body>
+          <div type="tractate" n="Eugnostos" subtype="codexV">
+            <head xml:lang="en">Eugnostos the Blessed — Nag Hammadi Codex V,1 (pp. 1–17, parallel witness)</head>
+            <note type="editorial" xml:lang="ja">この証本(V,1)は III,3 と対応づけた並行証本の枠で、語ごとの注釈(コプト語形態素・グロス)はまだ入っていません。各 &lt;s&gt; は III,3 の対応セグメントへ @corresp で結びます。V,1 の本文は、未注釈の全文テキスト source/nhc_fulltext_split/tei/05-1_eugnostos.xml にあります(本文ビュワー reader.html?doc=V-1)。III,3 と同じ文言の箇所は data/parallels.xml で結んであり、ビュワーの〈対照〉と〈並行箇所〉に出ます。ここに V,1 の注釈を入れるときは、校訂版(Parrott, NHS 27, Brill 1991)と照合してください。</note>
+            <ab>
+            <s xml:id="V-INCIPIT" n="1" corresp="#III-INCIPIT" type="incipit">
+              <gap reason="lacuna" unit="line" extent="unknown"/>
+            </s>
+            </ab>
+          </div>
+          <div type="translation" xml:lang="ja">
+            <ab>
+              <seg corresp="#V-INCIPIT">（V,1 冒頭は大きく欠損。標題のみ「エウグノストス」と末尾に残る）</seg>
+            </ab>
+          </div>
+          <div type="translation" xml:lang="en">
+            <ab>
+              <seg corresp="#V-INCIPIT">(The opening of V,1 is largely lacunose; only the title 'Eugnostos' survives at the end.)</seg>
+            </ab>
+          </div>
+        </body>
+      </text>
+    </group>
+  </text>
+</TEI>

@@ -168,15 +168,34 @@ Helsinki→Cyrillic normalization layer is possible future work (the CCMH
 README documents the system) but is a per-source enrichment decision, not
 this packet.
 
-**Edit grain.** Word-level LCS over raw tokens (punctuation dropped), base
-witness = first in registry order or `--base URN`; variants render as
-CollateX-simplified apparatus (base text with per-witness readings marked;
-transpositions honestly as delete+insert). Sub-word (character) grain
-rejected for v1: orthographic noise swamps it in these traditions.
+**Compared after the fold, printed verbatim (revised 2026-12-20).** The
+raw-token v1 drowned every majuscule witness: the CNTR transcriptions
+(lower-case, unaccented, one sigma, ¯ for a suspended nu) differed from
+the accented base in every word, so `align MARK 2.3 --collate` printed
+each as a whole-line replacement. Within a cell, tokens are now COMPARED
+by their search form for the cell's language (`Normalize.search_form`:
+case, accents, breathings, final sigma, the per-language rules), with
+punctuation removed and, for Greek, ¯ read as ν (a collation-only rule:
+in the search fold it would change the stored search column) — while
+every printed token is the witness's own. Spelling-only differences
+(equal after the fold) are kept apart and shown on request
+(`--orthography`). The Helsinki argument above still holds, so a cell
+whose text shows a capital after a lower-case letter inside a word
+(pridO, ZIlamI — a case-significant transcription) is compared
+verbatim, and says so in its header.
 
-**Surface.** `align REF --collate [--base URN]` (a renderer flag, not a new
-lookup model — the P11-8 range grammar composes for free). MCP: a
-`collate: true` arg on `nabu_align`.
+**Edit grain.** Word-level LCS over the comparison keys (punctuation-only
+tokens dropped), base witness = first in registry order or `--base URN`;
+variants render as CollateX-simplified apparatus (base text with
+per-witness readings marked, each witness's variant count beside it). An
+omission and an addition of the same folded words pair into one
+transposition ("transp. φεροντεσ (after παραλυτικον)"). Sub-word
+(character) grain rejected for v1: orthographic noise swamps it in these
+traditions.
+
+**Surface.** `align REF --collate [--base URN] [--orthography]` (a
+renderer flag, not a new lookup model — the P11-8 range grammar composes
+for free). MCP: `collate: true` (and `orthography: true`) on `nabu_align`.
 
 **Cost.** Zero schema; ≤13 witnesses × ~20 tokens per verse — query-time
 LCS is trivial. Effort: **1 opus packet.**

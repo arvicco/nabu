@@ -128,6 +128,35 @@ class PacedCrawlChainTest < Minitest::Test
     end
   end
 
+  # A block hands its refusals back (the frontier does not move), so the
+  # chain must stop on the slice that found it — never re-ask the same
+  # pages into the block until the zero budget runs out.
+  def test_an_upstream_refusing_slice_stops_the_chain_at_once
+    Dir.mktmpdir do |dir|
+      held = {}
+      blocked = [false]
+      eng = P::Engine.new(
+        spec: spec(stop_after: 5), dir: dir, universe: -> { %w[a b c d e f] }, held: ->(id) { held.key?(id) },
+        fetch_one: lambda do |id|
+          next P::Outcome.new(status: :denied, evidence: { http_status: 403, body_head: "blocked" }) if blocked[0]
+
+          held[id] = true
+          blocked[0] = true if id == "b"
+          P::Outcome.new(status: :ok, evidence: { http_status: 200 })
+        end,
+        sleeper: ->(_) {}
+      )
+      log = StringIO.new
+      summary = run_chain(eng, slices: 5, log: log)
+      assert_equal 2, summary.reports.size, "slice 1 yields a, b; slice 2 meets the block and the chain stops"
+      assert_equal :upstream_refusing, summary.reports.last.classification
+      assert_equal 2, summary.reports.last.handed_back
+      assert_match(/upstream refusing wholesale — the held-id re-probe of b was refused/, summary.stop_reason)
+      assert_match(/CHAIN STOPPED: upstream refusing/, log.string)
+      assert_empty eng.ledger.values.flatten, "the block's refusals were handed back"
+    end
+  end
+
   def test_the_chain_logs_every_report_line
     Dir.mktmpdir do |dir|
       log = StringIO.new

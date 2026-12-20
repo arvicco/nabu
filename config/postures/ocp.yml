@@ -1,0 +1,17 @@
+sources:
+  ocp:
+    # kind: machine-postured (config/kind_map.yml, one line per work).
+    # lect: machine-postured (config/lect_overrides.yml stages the Qumran
+    # Aramaic arc:bib; the other codes are the registry anchors themselves).
+    dating: {posture: partial, note: "each work's composition span transcribed from its own introduction
+        (intros.json, the editors' prose, quoted verbatim as raw) as class composition on the version in
+        the work's original language — stated, or the one ancient language upstream holds; every other
+        version (a translation: the Ge'ez or Latin of a Greek or Hebrew work) carries it as work_date,
+        never as its own date; 4Q548 is dated by its manuscript's hand (artifact). 83 of 143 documents
+        dated; undated where the introduction gives no closed span"}
+    places: {posture: unplaced, note: "the editions carry no place field; the introductions' provenance
+        prose (Alexandria, Judea, Egypt — scholarly opinion, often hedged) is deliberately not mined into
+        places: coarse by declaration"}
+    script: {posture: implied, note: "each language in its own script as upstream prints it — polytonic
+        Greek, Latin, Syriac, square Hebrew and Aramaic, Ge'ez fidel with its word divider and the
+        zero-width spaces upstream writes after it"}

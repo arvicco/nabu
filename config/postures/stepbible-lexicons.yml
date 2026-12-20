@@ -1,0 +1,11 @@
+sources:
+  stepbible-lexicons:
+    # lect: machine-postured — the grc → grc:koi row in config/lect_overrides.yml.
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only, so a kind_map row would be inert; two brief Bible lexicons
+        keyed by extended Strong numbers"}
+    dating: {posture: undatable, note: "a dictionary shelf — the files carry no dates"}
+    places: {posture: unplaced, note: "a dictionary shelf — place names are entries, never a
+        document place"}
+    script: {posture: implied, note: "pointed Hebrew and polytonic Greek headwords, each language's
+        written norm"}

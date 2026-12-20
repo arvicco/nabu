@@ -884,6 +884,10 @@ end
 # And the standing-proof cadence probe (Nabu::Ops::ProofCadence): ops:drill
 # and a full fixtures:check each stamp local/proofs/<proof>.yml on success;
 # either unstamped or older than 60 days fails, named; no local/proofs/ skips.
+# And the tooling duty probe (Nabu::Ops::ToolingCheck): a current phase
+# whose number divides by three must name a tooling packet or a stated
+# carries-no-tooling reason, and the newest closed gate must have stamped
+# its scenario tally on .docs/tooling/plan.md; no tooling/ dir skips.
 # And the incident-register status probe (Nabu::Ops::IncidentRegisterCheck):
 # every incident row's (`## <sigil>I-n ·`) bracketed suffix must carry OPEN, CLOSED,
 # FIX-STAGED or MITIGATED — a row without one fails, named; no register skips.
@@ -895,6 +899,11 @@ end
 # INFORMATIONAL, never fails: the newest embed stamp in vectors.sqlite3
 # held against the newest source addition (first succeeded ledger run);
 # a gap past the threshold prints one NOTE line. No vectors/ledger skips.
+# And the acquisition-board shape probe (Nabu::Ops::AcquisitionShapeCheck):
+# a segment section dated from the 2026-12-20 rulings on lacking its opening
+# tables or its closing basket, or a ladder candidate without its share
+# before 1500 and its text quality, fails, named; an older ladder prints
+# one NOTE line. No board skips.
 # And the idle-approval probe (Nabu::Ops::RunApprovalCheck) — also
 # INFORMATIONAL: a run approval in force with no run ever started under it,
 # for a scope not complete, prints one NOTE line. No approvals prints nothing.
@@ -906,7 +915,9 @@ namespace :boards do
     require_relative "lib/nabu/ops/watch_list_check"
     require_relative "lib/nabu/ops/phase_register_check"
     require_relative "lib/nabu/ops/acquisition_check"
+    require_relative "lib/nabu/ops/acquisition_shape_check"
     require_relative "lib/nabu/ops/queue_groom_check"
+    require_relative "lib/nabu/ops/tooling_check"
     require_relative "lib/nabu/ops/source_readiness_check"
     require_relative "lib/nabu/ops/rule_liveness_check"
     require_relative "lib/nabu/ops/incident_register_check"
@@ -952,12 +963,20 @@ namespace :boards do
     acquisition = Nabu::Ops::AcquisitionCheck.new(
       boards_dir: dir, adapters_dir: File.expand_path("lib/nabu/adapters", __dir__),
       ledger_path: File.expand_path("local/history.sqlite3", __dir__),
-      suspensions: Nabu::Ops::RailPlan.suspensions(rail_registry), crawl_activity: crawl_activity
+      suspensions: Nabu::Ops::RailPlan.suspensions(rail_registry),
+      parkings: Nabu::Ops::RailPlan.parkings(rail_registry), crawl_activity: crawl_activity
     ).run
     acquisition.findings.each { |finding| puts "STALE  acquisition #{finding}" }
 
+    shape = Nabu::Ops::AcquisitionShapeCheck.new(boards_dir: dir).run
+    shape.findings.each { |finding| puts "STALE  acquisition shape #{finding}" }
+    shape.notes.each { |note| puts "NOTE  acquisition shape: #{note}" }
+
     groom = Nabu::Ops::QueueGroomCheck.new(boards_dir: dir).run
     groom.findings.each { |finding| puts "STALE  #{finding}" }
+
+    tooling = Nabu::Ops::ToolingCheck.new(boards_dir: dir).run
+    tooling.findings.each { |finding| puts "STALE  tooling #{finding}" }
 
     # A crawl suspended by its adapter's own declaration cannot sync: the
     # probe names it in a note with the declared reason instead of failing.
@@ -991,7 +1010,8 @@ namespace :boards do
     require_relative "lib/nabu/ops/backup_age_check"
     backup_config = Nabu::Config.load
     backups = Nabu::Ops::BackupAgeCheck.new(ledger_path: backup_config.history_path,
-                                            target: backup_config.backup_target).run
+                                            target: backup_config.backup_target,
+                                            transfer_target: backup_config.transfer_target).run
     backups.findings.each { |finding| puts "STALE  #{finding}" }
     backups.notes.each { |note| puts "NOTE  #{note}" }
 
@@ -1027,7 +1047,9 @@ namespace :boards do
     failures << "#{incidents.findings.size} status-less incident row(s)" unless incidents.clean?
     failures << "#{decisions.findings.size} parked ruled decision row(s)" unless decisions.clean?
     failures << "#{acquisition.findings.size} acquisition-duty finding(s)" unless acquisition.clean?
+    failures << "#{shape.findings.size} acquisition-board shape finding(s)" unless shape.clean?
     failures << "#{groom.findings.size} ungroomed queue row(s)" unless groom.clean?
+    failures << "#{tooling.findings.size} tooling-duty finding(s)" unless tooling.clean?
     failures << "#{readiness.findings.size} never-synced source(s)" unless readiness.clean?
     failures << "#{liveness.findings.size} never-compiled lect rule(s)" unless liveness.clean?
     failures << "#{cadence.findings.size} overdue standing proof(s)" unless cadence.clean?
@@ -1054,7 +1076,13 @@ namespace :boards do
     end
     puts "boards:check — acquisition duties current (segment named, rail fresh, roster suspensions match)" if
       acquisition.clean?
+    puts "boards:check — acquisition board in its ruled shape (segment parts, ladder columns)" unless shape.skipped
     puts "boards:check — #{groom.summary} (phase-register cross-check clean)" unless groom.skipped
+    if tooling.skipped
+      puts "boards:check — no tooling board on this box; tooling probe skipped"
+    else
+      puts "boards:check — tooling duties current (segment named on a third phase, gate tally stamped)"
+    end
     puts "boards:check — every registered source has ledger runs (readiness probe clean)" unless readiness.skipped
     if liveness.skipped
       puts "boards:check — no catalog/lect journal/rules on this box; rule-liveness probe skipped"
@@ -1073,6 +1101,157 @@ namespace :boards do
       puts "boards:check — vectors current: newest embed stamp #{embed.stamp.utc.to_date.iso8601} within " \
            "#{Nabu::Ops::EmbedStalenessCheck::THRESHOLD_DAYS} days of the newest source addition"
     end
+  end
+
+  # The owner's open actions from LIVE reads only (Nabu::Ops::DeskReport):
+  # the mailbox's drafts (JMAP, read-only, the email.download_token of the
+  # settings overlay — never printed), open pull requests on this
+  # repository and its sisters (`gh pr list`; a head branch that is a local
+  # branch of the sibling checkout is marked), run approvals idle or
+  # stopped, the open decision items, each backup copy's age. Every line
+  # carries its read time and source; an unreadable surface prints "not
+  # readable" with the reason. No cache. Always exit 0 (a report, never a
+  # gate). No boards (a public clone or a worktree) = an announced skip;
+  # BOARDS_DIR overrides the location.
+  desc "The owner's open actions read live: drafts, open PRs on the repo family, idle or stopped run " \
+       "approvals, open decision items, backup age (a report; exit 0)"
+  task :desk do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/desk_report"
+    require "nabu/ops/mail_drafts"
+    require "nabu/ops/run_roster"
+    require "nabu/ops/run_cards"
+    dir = ENV.fetch("BOARDS_DIR", File.expand_path(".docs", __dir__))
+    config = Nabu::Config.load
+    drafts = lambda do
+      token = Nabu::Ops::MailFetch.token!(local_dir: config.local_dir)
+      Nabu::Ops::MailDrafts.new(token: token).read
+    end
+    repos = Nabu::Ops::DeskReport::FAMILY.map do |name|
+      Nabu::Ops::DeskReport::Repo.new(name: "arvicco/#{name}",
+                                      checkout: name == "nabu" ? __dir__ : File.expand_path("../#{name}", __dir__))
+    end
+    roster = nil
+    complete = lambda do |kind, scope|
+      next false unless kind == "crawl"
+
+      roster ||= Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
+                                          canonical_dir: config.canonical_dir, local_dir: config.local_dir)
+      roster.row(scope)&.state == "complete"
+    end
+    report = Nabu::Ops::DeskReport.new(
+      boards_dir: dir, local_dir: config.local_dir, ledger_path: config.history_path,
+      backup_target: config.backup_target, repos: repos, drafts: drafts, complete: complete
+    ).run
+    if report.skipped
+      puts "boards:desk — no boards at #{dir} (a public clone or a worktree); skipped"
+      next
+    end
+    report.lines.each { |line| puts line }
+    puts "boards:desk — #{report.lines.size} line(s), each read live at the time shown"
+  end
+end
+
+# The task-scenario set as a gate instrument (Nabu::Ops::ScenarioRun):
+# every scenario's read commands run one at a time against the live
+# library, held against the scenario's machine-checkable expect: list and
+# the latency budgets; the tally names every scenario that does not pass,
+# the budget breaches and the verdicts that moved from the recorded ones.
+# The scenario file is untracked working material: SCENARIOS_FILE
+# overrides the default path, and an absent file skips. SCENARIOS_OUT (a
+# directory, or a file path) writes the dated tally; SCENARIOS_GATE names
+# the gate in its board row; SCENARIOS_TIMEOUT sets the per-command kill.
+# Exit 1 when a scenario recorded as passing no longer passes.
+namespace :scenarios do
+  desc "Gate instrument: run the task scenarios against the live library and print the tally " \
+       "([ids] = space-separated scenario ids; SCENARIOS_FILE / SCENARIOS_OUT / SCENARIOS_GATE)"
+  task :run, [:ids] do |_task, args|
+    require_relative "lib/nabu/ops/scenario_run"
+    $stdout.sync = true
+    path = ENV.fetch("SCENARIOS_FILE", File.expand_path(Nabu::Ops::ScenarioRun::DEFAULT_FILE, __dir__))
+    ids = (args[:ids] || ENV.fetch("SCENARIOS_IDS", nil))&.split(/[\s;+]+/)&.reject(&:empty?)
+    timeout = Float(ENV.fetch("SCENARIOS_TIMEOUT", Nabu::Ops::ScenarioRun::TIMEOUT_S))
+    report = Nabu::Ops::ScenarioRun.new(
+      path: path, ids: ids, timeout: timeout, progress: ->(line) { puts line },
+      runner: Nabu::Ops::ScenarioRun.cli_runner(root: __dir__)
+    ).run
+    Nabu::Ops::ScenarioRun.render(report).each { |line| puts line }
+    next if report.skipped
+
+    gate = ENV.fetch("SCENARIOS_GATE", nil)
+    puts "board row: #{Nabu::Ops::ScenarioRun.board_row(report, gate: gate)}"
+    if (out = ENV.fetch("SCENARIOS_OUT", nil))
+      puts "scenarios:run — tally written to #{Nabu::Ops::ScenarioRun.write_tally(report, out: out, gate: gate)}"
+    end
+    regressed = report.regressed.map(&:id)
+    unless regressed.empty?
+      abort "scenarios:run — #{regressed.size} scenario(s) recorded as passing no longer pass: #{regressed.join(', ')}"
+    end
+  end
+end
+
+# The coverage table against an outside list (Nabu::Ops::CoverageYardstick):
+# the catalog's derived language tables read against ISO 639-3's historical
+# languages, read-only. Writes a dated Markdown file (a second run the same
+# day overwrites; a previous dated file yields deltas) and prints a summary.
+# The ISO table is the pinned copy under local/reference/iso-639-3/ (its
+# terms forbid redistributing it from a public repository); ISO_TABLE,
+# CATALOG override the paths. No .docs/ and no path given: summary only.
+namespace :coverage do
+  desc "Coverage table against ISO 639-3's historical languages (read-only; dated file + deltas)"
+  task :yardstick, [:out] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/coverage_yardstick"
+
+    config = Nabu::Config.load
+    catalog_path = ENV.fetch("CATALOG", config.catalog_path)
+    abort "coverage:yardstick — no catalog at #{catalog_path}" unless File.file?(catalog_path)
+
+    catalog = Nabu::Store.connect(catalog_path, readonly: true)
+    iso_path = ENV.fetch("ISO_TABLE", File.join(config.local_dir, "reference", "iso-639-3", "iso-639-3.tab"))
+    yardstick = Nabu::Ops::CoverageYardstick.new(
+      catalog: catalog, iso_path: iso_path,
+      lects: Nabu::Lects.load_default(config: config, overlay: {}),
+      stage_isos: Nabu::Ops::CoverageYardstick.stage_isos(
+        File.join(config.canonical_dir, Nabu::Lects::SLUG, Nabu::Lects::LECTS_FILE)
+      )
+    )
+    boards = File.expand_path(".docs", __dir__)
+    out = args[:out] || (File.join(boards, "acquisition") if File.directory?(boards))
+    if out
+      puts yardstick.write(out).summary
+    else
+      puts yardstick.summary_only
+      puts "coverage:yardstick — no .docs/ on this box and no path given; no file written"
+    end
+  rescue Nabu::Ops::CoverageYardstick::MissingTable => e
+    abort "coverage:yardstick — #{e.message}"
+  ensure
+    catalog&.disconnect
+  end
+
+  # The yield record per segment, its printing half (Nabu::Ops::SegmentYield):
+  # the acquisition board's yield table read against the catalog's per-source
+  # counts — passages and entries per segment and per method. Read-only.
+  desc "Passages and entries per acquisition segment and per method, from the board's yield table (read-only)"
+  task :yield do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/segment_yield"
+
+    config = Nabu::Config.load
+    catalog_path = ENV.fetch("CATALOG", config.catalog_path)
+    abort "coverage:yield — no catalog at #{catalog_path}" unless File.file?(catalog_path)
+
+    catalog = Nabu::Store.connect(catalog_path, readonly: true)
+    dir = ENV.fetch("BOARDS_DIR", File.expand_path(".docs", __dir__))
+    report = Nabu::Ops::SegmentYield.new(boards_dir: dir, catalog: catalog).run
+    skipped = "coverage:yield — no yield-record table on the acquisition board at #{dir}; skipped"
+    puts report.skipped ? skipped : report.render
+  ensure
+    catalog&.disconnect
   end
 end
 
@@ -1412,8 +1591,15 @@ namespace :builders do
       on_load_tick: ->(count, _errored) { puts "  … #{count}" if (count % 100_000).zero? },
       on_explain: narrator
     )
+    # Each builder's wall time lands in the ledger (stage_timings, kind
+    # "builders") so the next refresh is priced from this one.
+    ledger = Nabu::Store::Ledger.open!(config.history_path)
+    last = Nabu::Store::StageTimings.last(ledger, kind: Nabu::Ops::BuilderRefresh::KIND,
+                                                  scope: Nabu::Ops::BuilderRefresh::SCOPE,
+                                                  stage: Nabu::Ops::BuilderRefresh::TOTAL)
+    puts "  the last refresh took #{Nabu::Eta.format_seconds(last[:seconds])}" if last
     summary = Nabu::Ops::BuilderRefresh.run(catalog: catalog, config: config,
-                                            progress: progress)
+                                            progress: progress, ledger: ledger)
     puts "builders:refresh done — facets #{summary.facets.rows} rows · " \
          "passage facets #{summary.passage_facets.rows} rows · " \
          "entities #{summary.entities&.rows || 'n/a (catalog predates migration 049)'} rows · " \
@@ -1426,6 +1612,7 @@ namespace :builders do
     puts "  #{Nabu::Store::WorkRegistry.report_line(summary.works)}"
   ensure
     catalog&.disconnect
+    ledger&.disconnect
   end
 
   # The same-sentence link alone (Store::SameSentenceLinks) with the lemma

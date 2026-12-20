@@ -29,7 +29,7 @@ module Nabu
     #
     # Each copy carries zero or more identity tokens; within one key-text
     # group, copies sharing a token are the same sentence (transitively —
-    # ud's PROIEL copy reaches glaux through proiel). Two kinds:
+    # ud's PROIEL copy reaches glaux through proiel). Three kinds:
     # - "sentence:proiel:<id>" — the PROIEL sentence id, which proiel and
     #   ud's PROIEL conversions (UD_Ancient_Greek-PROIEL, UD_Gothic-PROIEL)
     #   both carry as the passage urn tail: the same treebank sentence.
@@ -39,8 +39,15 @@ module Nabu
     #   and the SBL Greek New Testament are all "new-testament"; LASLA's and
     #   PROIEL's Caesar both "phi0448.phi001"). A manuscript-bound text
     #   (Marianus, Zographensis, Suprasliensis, a Qumran scroll, a Menota
-    #   transcription, an Oracc single-tablet edition) is its own witness:
-    #   it gets no shared id, so it links to nothing in another source.
+    #   transcription) is its own witness: it gets no shared id, so it
+    #   links to nothing in another source.
+    # - "tablet:<P-number>" — one cuneiform tablet by its CDLI number: an
+    #   Oracc single-tablet edition and the MTAAC annotation of the same
+    #   tablet (over CDLI's transliteration) are one witness read twice.
+    #   The only token that waives the same-sentence length floor
+    #   (#exemplar?): a tablet's lines are matched within that one tablet,
+    #   where an identical short line is the same line, not a formula
+    #   recurring across a work.
     #
     # Where the data says it (by source):
     # - glaux: the document urn is the TLG work ("0012-001" →
@@ -74,7 +81,11 @@ module Nabu
     #   / "The exaltation of Inana (Inana B)"), compared case-, mark- and
     #   punctuation-folded. ePSD2's literary composites are ETCSL's own
     #   (its catalogue cites "ETCSL 4.07.2"); an Oracc P-number tablet is a
-    #   single exemplar and stays apart.
+    #   single exemplar and stays apart from them.
+    # - Cuneiform tablets: the P-number that ends an Oracc single-tablet
+    #   document urn (urn:nabu:oracc:epsd2-admin-ur3:P100065) and an MTAAC
+    #   document urn (urn:nabu:mtaac:P100065). CDLI's own record is silver
+    #   and never links.
     # Where the data cannot say it, config/same_sentence.yml declares the
     # holders of one text (identity: texts:) with the evidence: whole-source
     # republications of one treebank (aes and tla-hf are both exports of the
@@ -145,6 +156,10 @@ module Nabu
       KINGS = { "unas" => "unas", "teti" => "teti", "pepi i" => "pepi-i", "pepi" => "pepi-i",
                 "pepi ii" => "pepi-ii", "neferkare" => "pepi-ii", "merenre" => "merenre" }.freeze
       ETCSL_SUFFIX = / -- a composite transliteration\z/
+      # One cuneiform tablet by its CDLI P-number (an Oracc single-tablet
+      # edition, the MTAAC annotation of the tablet).
+      TABLET = "tablet:"
+      TABLET_URN = /:(P\d{6})\z/
       ORACC_ETCSL_NOTE = / \(etcsl [\d.]+\)\z/i
 
       module_function
@@ -216,8 +231,33 @@ module Nabu
         when "vedaweb" then [rigveda_urn(copy.document)]
         when "aes" then [pyramid_aes(copy)]
         when "etcsl" then [composite(copy.title.to_s.sub(ETCSL_SUFFIX, ""))] if copy.metadata["kind"] == "composite"
-        when "oracc" then [composite(copy.title.to_s.sub(ORACC_ETCSL_NOTE, ""))] if copy.document.match?(/:Q\d+\z/)
+        when "oracc" then oracc(copy)
+        when "mtaac" then [tablet(copy.document)]
         end.to_a
+      end
+
+      # An Oracc Q-number document is a composite (its title meets ETCSL's);
+      # a P-number document is one tablet.
+      def oracc(copy)
+        return [composite(copy.title.to_s.sub(ORACC_ETCSL_NOTE, ""))] if copy.document.match?(/:Q\d+\z/)
+
+        [tablet(copy.document)]
+      end
+
+      # A tablet's token from its CDLI P-number, the last urn segment.
+      def tablet(document)
+        number = document.to_s[TABLET_URN, 1]
+        number && "#{TABLET}#{number}"
+      end
+
+      # Do the copies of a component share one tablet? A tablet's lines are
+      # one witness read line by line, so the length floor — there against
+      # a formula recurring inside a work — does not apply to them.
+      def exemplar?(token_lists)
+        return false if token_lists.empty?
+
+        shared = token_lists.map { |tokens| tokens.select { |token| token.start_with?(TABLET) } }.reduce(:&)
+        !shared.empty?
       end
 
       def ud(copy, table)

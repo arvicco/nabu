@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE book [
+<!ELEMENT book (version)+>
+<!ATTLIST book filename CDATA #REQUIRED>
+<!ATTLIST book title CDATA #REQUIRED>
+<!ATTLIST book textStructure CDATA #IMPLIED>
+<!ELEMENT version (divisions , resources* , manuscripts+ , text)>
+<!ATTLIST version language CDATA #REQUIRED>
+<!ATTLIST version title CDATA #REQUIRED>
+<!ATTLIST version author CDATA #REQUIRED>
+<!ATTLIST version fragment CDATA #IMPLIED>
+<!ELEMENT divisions (division)+>
+<!ELEMENT division (#PCDATA)>
+<!ATTLIST division label CDATA #REQUIRED>
+<!ATTLIST division delimiter CDATA #IMPLIED>
+<!ELEMENT resources (resource)+>
+<!ELEMENT resource (info+ , URL?)>
+<!ATTLIST resource name CDATA #REQUIRED>
+<!ELEMENT info (#PCDATA)>
+<!ELEMENT URL (#PCDATA)>
+<!ELEMENT manuscripts (ms)+>
+<!ELEMENT ms (name , bibliography*)>
+<!ATTLIST ms abbrev CDATA #REQUIRED>
+<!ATTLIST ms language CDATA #REQUIRED>
+<!ATTLIST ms show CDATA #REQUIRED>
+<!ELEMENT name (#PCDATA | sup)*>
+<!ELEMENT sup (#PCDATA)>
+<!ELEMENT bibliography (#PCDATA | booktitle)*>
+<!ELEMENT booktitle (#PCDATA)>
+<!ELEMENT text (div)+>
+<!ELEMENT div (div | unit)*>
+<!ATTLIST div number CDATA #REQUIRED>
+<!ATTLIST div fragment CDATA #IMPLIED>
+<!ELEMENT unit (reading)+>
+<!ATTLIST unit id CDATA #REQUIRED>
+<!ATTLIST unit group CDATA "0">
+<!ATTLIST unit parallel CDATA #REQUIRED>
+<!ELEMENT reading (#PCDATA | w)*>
+<!ATTLIST reading option CDATA #REQUIRED>
+<!ATTLIST reading mss CDATA #REQUIRED>
+<!ATTLIST reading linebreak CDATA #IMPLIED>
+<!ATTLIST reading indent CDATA #IMPLIED>
+<!ELEMENT w (#PCDATA)>
+<!ATTLIST w morph CDATA #IMPLIED>
+<!ATTLIST w lex CDATA #IMPLIED>
+<!ATTLIST w style CDATA #IMPLIED>
+<!ATTLIST w lang CDATA #IMPLIED>
+]>
+<book filename="4Q548" title="4Q548" textStructure="criticalApparatus">
+  <version title="Aramaic" author="Anonymous" language="Aramaic">
+    <divisions>
+      <division label="Fragment" delimiter="."/>
+      <division label="Line"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="PH" language="Aramaic" show="yes">
+        <name>Perrin-Hama</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="P" language="Aramaic" show="no">
+        <name>Puech</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="M" language="Aramaic" show="no">
+        <name>Milik</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="MT" language="Aramaic" show="no">
+        <name>Martínez-Tigchelaar</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="D" language="Aramaic" show="no">
+        <name>Duke</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="B" language="Aramaic" show="no">
+        <name>Beyer</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="K" language="Aramaic" show="no">
+        <name>Kobelski</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="FH" language="Aramaic" show="no">
+        <name>Fitzmyer-Harrington</name>
+        <bibliography/>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="1" group="0" parallel="">
+            <reading option="0" mss="PH MT D" linebreak="following">]ש̇בטין[</reading>
+            <reading option="1" mss="B " linebreak="following">] ושבטין [</reading>
+            <reading option="2" mss="P " linebreak="following">]ו̇שבטי̇ן[</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="2" group="0" parallel="">
+            <reading option="0" mss="PH P MT D B">]ותא להון וכל</reading>
+          </unit>
+          <unit id="3" group="0" parallel="">
+            <reading option="0" mss="PH MT D" linebreak="following">ארח[ת</reading>
+            <reading option="1" mss="B " linebreak="following">ארח◦[</reading>
+            <reading option="2" mss="P " linebreak="following">ארחת̊[</reading>
+          </unit>
+        </div>
+        <div number="3">
+          <unit id="4" group="0" parallel="">
+            <reading option="0" mss="PH P MT D B " linebreak="following">]אנון מן אסיאנהון [</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      </div>
+      
+      
+    </text>
+  </version>
+  <version title="English" author="Andrew M. Perrin" language="English">
+    <divisions>
+      <division label="Fragment" delimiter="."/>
+      <division label="Line"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="Perrin" language="English" show="yes">
+        <name>Perrin</name>
+        <bibliography/>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="64" group="0" parallel="">
+            <reading option="0" mss="Perrin " linebreak="following">[…]staffs/tribes[…]</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="65" group="0" parallel="">
+            <reading option="0" mss="Perrin " linebreak="following">[…]…to them and all the way[s…]</reading>
+          </unit>
+        </div>
+        <div number="3">
+          <unit id="66" group="0" parallel="">
+            <reading option="0" mss="Perrin " linebreak="following">[…]them from their healer […]</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      </div>
+      
+      
+    </text>
+  </version>
+  <version title="Aramaic (French)" author="OCP" language="French">
+    <divisions>
+      <division label="Fragment" delimiter="."/>
+      <division label="Line"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="French" show="yes">
+        <name>OCP French Translation</name>
+        <bibliography>French translation of Aramaic (French) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="fr_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">tribus</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="fr_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">à eux, et toutes</reading>
+          </unit>
+          <unit id="fr_3" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">les voies</reading>
+          </unit>
+        </div>
+        <div number="3">
+          <unit id="fr_4" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">les de leur guérison</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      </div>
+      
+      
+    </text>
+  </version>
+</book>

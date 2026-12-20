@@ -105,6 +105,53 @@ module Nabu
       raise Error.new("command not found: #{argv.first} (#{e.message})", status: nil, stderr: "")
     end
 
+    # The outcome of #capture_within: merged output, exit status, and
+    # whether the ceiling was reached (the command was killed).
+    Timed = Data.define(:output, :status, :timed_out) do
+      def success? = !timed_out && status.zero?
+    end
+
+    # Grace between the TERM and the KILL of a timed-out process group.
+    KILL_GRACE_S = 2
+
+    # Like capture, but with a ceiling of +seconds+: the command runs in
+    # its own process group, and a command still running at the ceiling
+    # is sent TERM and then KILL as a group, so a child it spawned dies
+    # with it (a reader command left running past the ceiling once held
+    # its process for minutes). Returns a Timed with whatever was printed.
+    def self.capture_within(*argv, seconds:, env: {}, chdir: nil)
+      raise ArgumentError, "Shell.capture_within requires a command" if argv.empty?
+
+      opts = { pgroup: true }
+      opts[:chdir] = chdir if chdir
+      Open3.popen2e(forced_env(argv).merge(env), *argv, **opts) do |stdin, out, waiter|
+        stdin.close
+        captured = +""
+        reader = Thread.new do
+          forward_lines(out, captured)
+        rescue IOError
+          nil # closed under us after the grace: what arrived is kept
+        end
+        timed_out = waiter.join(seconds).nil?
+        kill_group(waiter) if timed_out
+        reader.join(KILL_GRACE_S) || out.close
+        Timed.new(output: captured.dup.force_encoding(Encoding::UTF_8).scrub("�"), status: waiter.value.exitstatus || 1,
+                  timed_out: timed_out)
+      end
+    rescue Errno::ENOENT => e
+      raise Error.new("command not found: #{argv.first} (#{e.message})", status: nil, stderr: "")
+    end
+
+    def self.kill_group(waiter)
+      %w[TERM KILL].each do |signal|
+        Process.kill(signal, -waiter.pid)
+        break if waiter.join(KILL_GRACE_S)
+      rescue Errno::ESRCH
+        break
+      end
+    end
+    private_class_method :kill_group
+
     # A line-oriented REQUEST/RESPONSE session with one long-lived
     # subprocess (P84-1: the stanza lemma worker — model load costs ~10s,
     # so the enricher keeps ONE worker alive and feeds it batches). The

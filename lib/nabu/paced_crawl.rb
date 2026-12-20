@@ -47,8 +47,14 @@ module Nabu
   # was refused too — a wholesale block), cone-exhausted (an honest end) —
   # while selection-empty (nothing offered with ids remaining) and a frozen
   # frontier (an asked id still selectable afterwards) are bookkeeping bugs
-  # and RAISE. A 100%-refused slice spends up to LOOKAHEAD_PROBES
-  # exponentially spaced probes past the frontier to estimate the breakout.
+  # and RAISE. THE BLOCK RULE: the re-probe also runs when a yielding slice
+  # ends on a run of refusals, and a refused re-probe classes the slice
+  # upstream-refusing whatever it yielded — its trailing run of refusals
+  # (the whole slice when nothing answered) is handed back, unledgered, so
+  # a whole-site block never costs the pages asked during it; refusals
+  # while the re-probe answers stay ledgered. A 100%-refused slice spends
+  # up to LOOKAHEAD_PROBES exponentially spaced probes past the frontier to
+  # estimate the breakout.
   # Probes and the re-probe go through fetch_one and count in the request
   # tally, never against the slice budget; a probe's refusal is not ledgered
   # (the frontier reaches it in order).
@@ -159,21 +165,30 @@ module Nabu
     # ratified posture of a source whose crawl waits on upstream (e.g.
     # "await upstream OCR serving") — `rail:plan` skips it, printing the
     # reason, and the boards' rail roster must mark it SUSPENDED.
+    # +parked+ (a reason string, nil = live) parks the lane on the
+    # operator's word rather than upstream's state (a cone decision
+    # pending, a crawl stopped by ruling): the run roster shows it
+    # "parked", no start applies, `rail:plan` skips it and the board
+    # check counts no slices owed — until the declaration is lifted.
     #
     # +periodic_load+ (a LoadRule; nil = load at the crawl's end only): when
     # a RUNNING trickle (Ops::Trickle) pauses between slices to load what
     # it has fetched.
-    Schedule = Data.define(:cadence, :slices_per_phase, :stop_after_zero_slices, :suspended, :periodic_load) do
-      def initialize(cadence:, slices_per_phase:, stop_after_zero_slices:, suspended: nil,
+    Schedule = Data.define(:cadence, :slices_per_phase, :stop_after_zero_slices, :suspended, :parked,
+                           :periodic_load) do
+      def initialize(cadence:, slices_per_phase:, stop_after_zero_slices:, suspended: nil, parked: nil,
                      periodic_load: DEFAULT_PERIODIC_LOAD)
-        unless suspended.nil? || (suspended.is_a?(String) && !suspended.strip.empty?)
-          raise ArgumentError, "suspended names its reason (a non-empty String) or is nil"
+        { "suspended" => suspended, "parked" => parked }.each do |key, reason|
+          next if reason.nil? || (reason.is_a?(String) && !reason.strip.empty?)
+
+          raise ArgumentError, "#{key} names its reason (a non-empty String) or is nil"
         end
 
         super
       end
 
       def suspended? = !suspended.nil?
+      def parked? = !parked.nil?
     end
 
     # Every Schedule +klass+ declares — a bare Schedule constant or a
@@ -200,6 +215,11 @@ module Nabu
     # roster's "suspended" state and the crawl start's refusal share, so
     # what the roster says and what a start does cannot drift apart.
     def self.suspension(klass) = schedules_of(klass).find(&:suspended?)&.suspended
+
+    # The parking +klass+ declares on the operator's word — the reason of
+    # its first parked Schedule, nil when none (the roster's "parked" state
+    # and the crawl start's refusal share it, as they share #suspension).
+    def self.parking(klass) = schedules_of(klass).find(&:parked?)&.parked
 
     # The optional crawl-list hook: an adapter whose list of ids (a book
     # index, an API census) only its fetch reads declares
@@ -232,6 +252,16 @@ module Nabu
       last_slice["classification"] == "cone_exhausted" || last_slice.dig("remaining", "after") == 0 # rubocop:disable Style/NumericPredicate
     end
 
+    # The stop reason an upstream-refusing slice (a Report) gives every
+    # multi-slice runner — the chain and the trickle say the same words.
+    def self.refusing_reason(report)
+      probe = report.reprobe
+      evidence = [probe[:status], probe[:http_status] && "HTTP #{probe[:http_status]}"].compact.join(" ")
+      "upstream refusing wholesale — the held-id re-probe of #{probe[:id]} was refused (#{evidence}); " \
+        "#{report.handed_back} refusal(s) of the slice handed back, re-asked when the crawl resumes — restart " \
+        "once upstream serves again"
+    end
+
     # A lane's one-time RELEASE, declared on its Engine (releases:): the
     # ledgered ids of +ledger_class+ that +select+ (id -> truthy) picks are
     # handed back to the crawl — unledgered, so the next slice asks them in
@@ -253,6 +283,12 @@ module Nabu
     # The words both say about a declared suspension.
     def self.suspension_note(reason)
       "suspended by declaration: #{reason} — no start applies until the declaration is lifted"
+    end
+
+    # The words both say about a declared parking.
+    def self.parked_note(reason)
+      "parked by declaration (the operator's word): #{reason} — no slice is owed and no start applies " \
+        "until the declaration is lifted"
     end
 
     # One crawl lane's knobs. +classes+ maps each terminal Outcome status
@@ -390,8 +426,12 @@ module Nabu
     # (#to_json_h) into the ledger's last_slice section.
     Report = Data.define(:name, :at, :classification, :slice, :census, :held, :ledgered, :remaining,
                          :strays, :attempted, :ok, :refused, :stuck, :frontier, :statuses, :samples,
-                         :reprobe, :lookahead, :requests, :elapsed, :halt, :outage) do
+                         :reprobe, :lookahead, :requests, :elapsed, :halt, :outage, :handed_back) do
       include Render
+
+      # +handed_back+: the refusals a whole-site block made this slice
+      # write, taken back out of the ledger (Engine#slice!) — 0 when none.
+      def initialize(handed_back: 0, **rest) = super
 
       def zero_yield? = ok.zero?
       # The slice ended on a clean stop (Outcome.halt): halt is {id:,
@@ -414,7 +454,7 @@ module Nabu
         out = []
         out << halt_text if halted?
         out << outage_text if outage
-        out << verdict_text if zero_yield? && !halted? && !outage_aborted?
+        out << verdict_text if (zero_yield? || classification == :upstream_refusing) && !halted? && !outage_aborted?
         out << tally_text
         out << census_text(held_delta: held[:after] - held[:before],
                            ledgered_delta: ledgered.values.sum { |pair| pair[:after] - pair[:before] })
@@ -436,13 +476,25 @@ module Nabu
         case classification
         when :cone_exhausted
           "ZERO-YIELD SLICE [cone-exhausted]: nothing left to select — the crawl reached the end of its cone"
-        when :upstream_refusing
-          "ZERO-YIELD SLICE [upstream-refusing]: #{attempted}/#{attempted} asked refused (#{statuses_text}) " \
-          "AND the held-id re-probe was refused — upstream is refusing wholesale, not per id; stop the chain"
+        when :upstream_refusing then refusing_text
         else
           "ZERO-YIELD SLICE [#{label}]: #{attempted}/#{attempted} asked refused (#{statuses_text}) — the " \
           "frontier advanced #{frontier[:moved]} position(s) through a refusal stripe; the ledger is this " \
           "slice's yield"
+        end
+      end
+
+      # A held id refused too: the refusals were the block's, not the
+      # pages' — the slice handed them back (Engine#hand_back!).
+      def refusing_text
+        back = "#{handed_back} refusal(s) handed back (unledgered — the next slice asks those pages again)"
+        if zero_yield?
+          "ZERO-YIELD SLICE [upstream-refusing]: #{attempted}/#{attempted} asked refused (#{statuses_text}) " \
+            "AND the held-id re-probe was refused — upstream is refusing wholesale, not per id; #{back}; " \
+            "stop the chain"
+        else
+          "UPSTREAM-REFUSING SLICE: +#{ok} ok, then the slice ended on a run of refusals AND the held-id " \
+            "re-probe was refused — a block began part-way through the slice; #{back}; stop the chain"
         end
       end
 
@@ -670,6 +722,25 @@ module Nabu
         end
       end
 
+      # The ledgered ids at census positions from +from+ (inclusive) up to
+      # +to+ (exclusive; nil = the cone's end), {class name => ids in cone
+      # order}, empty classes left out — read off the universe and the
+      # ledger alone (no held?, no request), nothing written. nil when a
+      # frontier id is not in the census. The span a past slice's frontier
+      # crossed (Ops::BlockReview).
+      def ledgered_span(from, to)
+        load_ledger!
+        universe = Array(@universe.call).map(&:to_s).uniq
+        first = universe.index(from.to_s)
+        last = to.nil? ? universe.size : universe.index(to.to_s)
+        return nil if first.nil? || last.nil?
+
+        universe[first...last].each_with_object({}) do |id, span|
+          klass = spec.class_names.find { |name| @ledger[name].include?(id) } or next
+          (span[klass] ||= []) << id
+        end
+      end
+
       # Run one slice; returns its Report (also persisted into the ledger).
       # The declared releases still pending run first.
       def slice!
@@ -681,14 +752,15 @@ module Nabu
         tally = run_slice(before)
         after = scan
         guard_frontier!(tally[:asked] - tally.dig(:outage, :ids).to_a, after)
-        stopped = tally[:halt] || tally.dig(:outage, :aborted)
-        reprobe = tally[:ok].zero? && !tally[:asked].empty? && !stopped ? reprobe!(before, tally) : nil
+        reprobe = reprobe?(tally) ? reprobe!(before, tally) : nil
         classification = classify(tally, reprobe)
+        handed_back = classification == :upstream_refusing ? hand_back!(tally) : 0
+        after = scan if handed_back.positive?
         lookahead = classification == :all_refused ? lookahead!(after, tally) : []
         classification = :clean_stop if tally[:halt]
         after = scan if lookahead.any? { |probe| probe[:status] == :ok }
         report = build_report(before: before, after: after, tally: tally, reprobe: reprobe,
-                              lookahead: lookahead, classification: classification,
+                              lookahead: lookahead, classification: classification, handed_back: handed_back,
                               requests: @requests - requests_before, elapsed: @clock.call - started)
         @last_slice = report.to_json_h
         write_ledger!
@@ -744,7 +816,7 @@ module Nabu
 
       def run_slice(census)
         tally = { asked: [], ok: 0, refused: spec.class_names.to_h { |klass| [klass, 0] },
-                  stuck: [], refusals: [], halt: nil, staged: [], outage: nil }
+                  stuck: [], refusals: [], halt: nil, staged: [], outage: nil, trail: [] }
         census.selectable.each do |id|
           break if tally[:asked].size >= spec.slice
           next if @held.call(id) # held since the scan: never re-fetched
@@ -781,6 +853,7 @@ module Nabu
         tally[:asked] << id
         if outcome.ok?
           tally[:ok] += 1
+          tally[:trail].clear # the slice's trailing run of refusals restarts after every answer
           return
         end
 
@@ -802,6 +875,7 @@ module Nabu
       def ledger!(tally, id, outcome)
         klass = ledger_class!(id, outcome)
         @ledger[klass] << id
+        tally[:trail] << [id, klass]
         tally[:refused][klass] += 1
         tally[:stuck] << id if outcome.status == :timeout
         tally[:refusals] << [id, outcome]
@@ -892,14 +966,41 @@ module Nabu
               "(first: #{frozen.first}); held?/the ledger are not recording outcomes"
       end
 
+      # A refused re-probe is a block whatever the slice yielded before it
+      # began (the re-probe only runs when the slice ENDED on refusals).
       def classify(tally, reprobe)
         return :clean_stop if tally[:halt]
         return :outage_abort if tally.dig(:outage, :aborted)
+        return :upstream_refusing if reprobe && reprobe[:status] != :ok
         return :yield if tally[:ok].positive?
         return :cone_exhausted if tally[:asked].empty?
-        return :upstream_refusing if reprobe && reprobe[:status] != :ok
 
         :all_refused
+      end
+
+      # The held-id re-probe runs when the slice asked something, ended on
+      # its own (no clean stop, no outage abort) and nothing answered at
+      # all — or it ended on a run of refusals after answers: a block that
+      # began part-way through.
+      def reprobe?(tally)
+        return false if tally[:asked].empty? || tally[:halt] || tally.dig(:outage, :aborted)
+
+        tally[:ok].zero? || !tally[:trail].empty?
+      end
+
+      # THE BLOCK RULE: the refusals a whole-site block made the slice
+      # write — its trailing run of refusals, the whole slice when nothing
+      # answered — are taken back out of the ledger in one write, so the
+      # next slice asks those pages again. Returns how many.
+      def hand_back!(tally)
+        trail = tally[:trail]
+        return 0 if trail.empty?
+
+        trail.each { |id, klass| @ledger[klass].delete(id) }
+        write_ledger!
+        say("#{spec.name}: upstream refuses a held id — #{trail.size} refusal(s) of this slice handed back " \
+            "(#{trail.first.first}…#{trail.last.first}), re-asked next slice")
+        trail.size
       end
 
       # ONE request on a held id — the nearest before the slice's frontier —
@@ -941,7 +1042,8 @@ module Nabu
         { id: id, status: outcome.status, http_status: outcome.http_status, body_head: outcome.body_head }
       end
 
-      def build_report(before:, after:, tally:, reprobe:, lookahead:, classification:, requests:, elapsed:)
+      def build_report(before:, after:, tally:, reprobe:, lookahead:, classification:, handed_back:, requests:,
+                       elapsed:)
         refusals = tally[:refusals]
         statuses = refusals.map { |_id, outcome| outcome.http_status }.tally
         ledgered = spec.class_names.to_h do |klass|
@@ -957,7 +1059,7 @@ module Nabu
           stuck: tally[:stuck], frontier: frontier(before, after), statuses: statuses,
           samples: refusals.first(REFUSAL_SAMPLES).map { |id, outcome| evidence(id, outcome) },
           reprobe: reprobe, lookahead: lookahead, requests: requests, elapsed: elapsed.to_f, halt: tally[:halt],
-          outage: tally[:outage]
+          outage: tally[:outage], handed_back: handed_back
         )
       end
 

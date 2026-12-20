@@ -36,9 +36,11 @@ module Nabu
     # == Ranking
     #
     # There is none: an exact-lemma hit has no bm25-style relevance. Hits come
-    # back in PASSAGE order (catalog passage id — load order, which keeps a
-    # loaded document's passages together) — deterministic, and answerable from
-    # the lemma table alone, which stores no urn (Store::Indexer class note).
+    # back by TIER — verified (gold) annotation, then automatic (silver), then
+    # cross-language equivalence — and in PASSAGE order within a tier (catalog
+    # passage id — load order, which keeps a loaded document's passages
+    # together) — deterministic, and answerable from the lemma table alone,
+    # which stores no urn (Store::Indexer class note).
     # A retired v1 table (which still stores the urn) refuses with the
     # rebuild hint (Store::Indexer.require_v2_lemmas!).
     class LemmaSearch
@@ -84,6 +86,10 @@ module Nabu
       WALK_CEILING = 200_000
       # const: passage ids per catalog probe (well under SQLite's bound-variable limit)
       WALK_SLICE = 5_000
+
+      # The hit page's tier order (#hit_order): verified, automatic,
+      # cross-language equivalence; an unknown tier after all three.
+      TIER_RANK = { Store::Indexer::GOLD_TIER => 0, "silver" => 1, Store::Indexer::EQUIVALENCE_TIER => 2 }.freeze
 
       def initialize(catalog:, fulltext:)
         @catalog = catalog
@@ -206,14 +212,17 @@ module Nabu
         [page, page_hits(variants, page.map { |row| row.fetch(:passage_id) }, gold_only: gold_only)]
       end
 
-      # Distinct attesting passage ids in passage order — one read over the
-      # lemma_folded index (plus the index-side lang/tier conjuncts), at most
-      # +ceiling+ + 1 of them (nil = all).
+      # Distinct attesting passage ids in hit order (#hit_order) — one read
+      # over the lemma_folded index (plus the index-side lang/tier
+      # conjuncts), at most +ceiling+ + 1 of them (nil = all). A passage's
+      # rows share one tier (the tier is its source's), so the distinct
+      # (id, tier) pairs are the distinct ids.
       def attesting_ids(variants, gold_only:, lang:, ceiling:)
+        columns = tier_column? ? %i[passage_id tier] : %i[passage_id]
         dataset = lemma_dataset(variants, gold_only: gold_only, lang: lang)
-                  .select(:passage_id).distinct.order(order_key)
+                  .select(*columns).distinct.order(*hit_order)
         dataset = dataset.limit(ceiling + 1) if ceiling
-        dataset.select_map(:passage_id)
+        dataset.map(:passage_id).uniq
       end
 
       # The index rows (one per passage) for the walked page's ids.
@@ -326,7 +335,7 @@ module Nabu
       end
 
       # [passage ids, { passage_id => tier }] for every distinct passage
-      # attesting the folded lemma, in passage order. Unlike #lemma_hits this
+      # attesting the folded lemma, in hit order (#hit_order). Unlike #lemma_hits this
       # pulls the WHOLE candidate set (morph filtering happens after) — the
       # lemma anchor bounds it to that lemma's attestations.
       def candidate_passages(variants, urn:, gold_only:)
@@ -334,7 +343,7 @@ module Nabu
         dataset = dataset.where(tier: Store::Indexer::GOLD_TIER) if gold_only && tier_column?
         columns = tier_column? ? %i[passage_id tier] : %i[passage_id]
         tiers = {}
-        ids = dataset.order(order_key).select(*columns).all.map do |row|
+        ids = dataset.order(*hit_order).select(*columns).all.map do |row|
           id = row.fetch(:passage_id)
           tiers[id] ||= row[:tier] || Store::Indexer::GOLD_TIER
           id
@@ -360,6 +369,18 @@ module Nabu
           Store::Indexer.require_v2_lemmas!(@fulltext)
           :passage_id
         end
+      end
+
+      # The hit page's order (class note): the tier first — verified (gold)
+      # annotation, then automatic (silver), then cross-language equivalence
+      # — passage order within each. A pre-tier index is all gold: passage
+      # order alone. The same sort the passage-id order already paid for
+      # (the lemma_folded index range is sorted either way).
+      def hit_order
+        key = order_key
+        return [key] unless tier_column?
+
+        [Sequel.case(TIER_RANK, TIER_RANK.size, :tier), key]
       end
 
       # Pre-tier fulltext tolerance (P26-0): an index built before the tier
@@ -470,7 +491,7 @@ module Nabu
         dataset = dataset.where(tier: Store::Indexer::GOLD_TIER) if gold_only && tier_column?
         columns = %i[passage_id lemma_raw surface_forms]
         columns << :tier if tier_column?
-        dataset.order(order_key)
+        dataset.order(*hit_order)
                .limit(inner_limit)
                .select(*columns)
                .all

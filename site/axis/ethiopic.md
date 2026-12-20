@@ -21,17 +21,18 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these five answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these six answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 20 December 2026)</span> |
 |---|---|---|---|---|
+| `betamasaheft-manuscripts` | texts | attribution | wired · manual | 20,553 docs / 23,380 passages |
 | `betamasaheft-works` | texts | attribution | wired · auto | 3,825 docs / 66,940 passages |
 | `dillmann` | dictionary | nc | wired · manual | 13,727 entries |
 | `hmml-reading-room` | texts | attribution | wired · manual | 18,892 docs / 11,196 passages |
 | `theot` | texts | research_private | wired · manual | 170 docs / 31,558 passages |
 | `traces` | texts | nc | wired · manual | 15 docs / 75,436 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `gez` 24,660 · `syc` 8,212 · `ara-Syrc` 2,595 · `ara` 797 · `amh` 365.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 20 December 2026)</span>: `gez` 44,845 · `syc` 8,212 · `ara-Syrc` 2,595 · `ara` 797 · `amh` 733.
 
 ## The desk's instruments
 

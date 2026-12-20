@@ -7,6 +7,23 @@ already small (340 + 40 lines) and the module's read seam
 full codemap to be exercised honestly (a trimmed slice would hide
 referential-integrity gaps the drift guard exists to catch).
 
+- **Retrieved 2026-12-20 (eighteenth cut)** — the 2026-12-18 entry:
+  the Palaeohispanic languages (xib Iberian, txr Tartessian, xce
+  Celtiberian, xls Lusitanian), xaq Aquitanian under the new family euq
+  Vasconic with euq:pro, Burmese (my) under the new Lolo-Burmese nodes
+  tbq-lob (with tbq-lob:pro) and tbq-brm, and a wave of code aliases —
+  the 639-2/B spellings per, mao, may, tib, chi, bur, the 639-1 bo,
+  mya → my, swh → sw — plus five script rows (jav-Java, lat-Grek,
+  mal-Latn, sin-Latn, fra-Latn). With these aliases the code map now
+  carries every hand-listed ISO pair the reader-side alias table used to
+  bridge, so that bridge is empty. The latinnow postures target the
+  Palaeohispanic anchors. 370 → 379 anchors, 200 → 202 stages,
+  50 varieties, 296 → 312 codemap rows. Copied verbatim from
+  canonical/nabu-lects (commit `d0ed64cd96f7`, `main`). `lects.yml`
+  382,425 B, sha256
+  `ffb8b54e77cb1674fbcde0313465b1fef7132d34bce528597518bf89b4061c3d`;
+  `codemap.yml` 20,421 B, sha256
+  `66f0b07594c0cb2ca89c3808e9c66fbac4d1ce27ae1217b5eaac1c51d2eba958`.
 - **Retrieved 2026-12-13 (seventeenth cut)** — the 2026-12-12 entry
   for a wave of Wiktionary-derived dictionaries: Uto-Aztecan (the family
   azc with azc:pro, the Nahuan family azc-nah with azc-nah:pro, nci

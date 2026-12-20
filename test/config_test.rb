@@ -206,6 +206,22 @@ class ConfigTest < Minitest::Test
     end
   end
 
+  # The second copy's folder on the transport drive (backup.transfer):
+  # optional, from the settings overlay; the backup alarm names it in the
+  # command it prints.
+  def test_transfer_target_from_the_settings_overlay
+    Dir.mktmpdir do |root|
+      path = write_config(root, "backup:\n  target: /Volumes/NabuBackup/nabu\n")
+      assert_nil Nabu::Config.load(path: path, root: root).transfer_target
+      FileUtils.mkdir_p(File.join(root, "local", "config"))
+      File.write(File.join(root, "local", "config", "settings.yml"),
+                 "backup:\n  transfer: /Volumes/Carry/nabu\n")
+      config = Nabu::Config.load(path: path, root: root)
+      assert_equal "/Volumes/Carry/nabu", config.transfer_target
+      assert_equal "/Volumes/NabuBackup/nabu", config.backup_target
+    end
+  end
+
   # P7-2: config/ is the backup set's config section; config_dir follows the
   # config file's own location (so a restored/relocated tree is honest).
   def test_config_dir_is_the_config_files_directory

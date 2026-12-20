@@ -1,0 +1,175 @@
+# The order `nabu define` (and the MCP define tool) presents dictionary
+# entries in — the ranking rule as declared data (architecture §11).
+# Query::DefineRanking reads this file; every line carries its reason,
+# and a key the ranker does not implement is a load error, never a
+# silent no-op.
+#
+# Before this file the shelf answered in (dictionary slug, entry id)
+# order: Bailly's proper names ahead of LSJ for μῆνις, Du Cange's seven
+# medieval senses ahead of Lewis & Short for aqua, the river Bug ahead
+# of the god for *bogъ, and Toller's supplement standing in as the
+# gloss of cyning.
+
+# How the dictionaries holding a headword are ordered, first key
+# deciding. Implemented keys: common_nouns_first, declared_order,
+# best_match_first, language, slug.
+dictionary_order:
+  - key: common_nouns_first
+    reason: a dictionary whose only entries under the headword are proper names answers a different question
+  - key: declared_order
+    reason: the standard dictionary of a language leads (the per-language lists below)
+  - key: best_match_first
+    reason: among the rest, a dictionary spelling the headword exactly as typed beats one reached only by folding
+  - key: language
+    reason: keeps one language's dictionaries together when no --lang is given
+  - key: slug
+    reason: a stable last resort
+
+# How one dictionary's own entries (its homographs) are ordered, first
+# key deciding. Implemented keys: common_nouns_first, best_match_first,
+# most_descendants_first_on_reconstructions, upstream_order.
+entry_order:
+  - key: common_nouns_first
+    reason: a proper name (Bailly's Mènis, Wiktionary's river *Bogъ) is rarely the word looked for
+  - key: best_match_first
+    reason: exact case and accent beat a folded match (bogъ before Bogъ, aqua before AQUA)
+  - key: most_descendants_first_on_reconstructions
+    reason: of reconstructed homographs (the -pro shelves), the one with more recorded descendants is the one comparativists mean (*bogъ god, 39 reflexes, over *bogъ share, 13); elsewhere reflex rows are comparanda, not descendants, and do not rank
+
+  - key: upstream_order
+    reason: otherwise the dictionary's own order (load order of the entries)
+
+# How many of one dictionary's homographs print before the rest are
+# counted instead (--long, or --dictionary naming that dictionary, lifts
+# the cap). Du Cange alone holds seven AQUA entries.
+homograph_cap: 3
+
+# The order of dictionaries per language: the standard dictionary first.
+# Dictionaries a language holds but this list does not name follow the
+# named ones (best match first, then slug).
+languages:
+  grc:
+    - slug: lsj
+      reason: Liddell-Scott-Jones is the standard Greek-English lexicon
+    - slug: middle-liddell
+      reason: the Intermediate Liddell abridges LSJ, with the same senses in brief
+    - slug: dge
+      reason: the Diccionario Griego-Español, the modern scholarly lexicon (alpha to part of epsilon)
+    - slug: bailly
+      reason: Bailly, the standard Greek-French dictionary
+    - slug: abbott-smith
+      reason: Abbott-Smith covers the New Testament vocabulary only
+    - slug: wiktionary-grc
+      reason: Wiktionary is a collaborative secondary source
+  lat:
+    - slug: lewis-short
+      reason: Lewis & Short is the standard Latin-English dictionary of classical Latin
+    - slug: georges
+      reason: Georges, the standard Latin-German dictionary
+    - slug: ducange
+      reason: Du Cange records medieval Latin, special senses after the classical dictionaries
+    - slug: wiktionary-la
+      reason: Wiktionary is a collaborative secondary source
+    - slug: latin-wordnet-circse
+      reason: the Latin WordNets are sense inventories, not dictionaries
+    - slug: latin-wordnet-exeter
+      reason: the Latin WordNets are sense inventories, not dictionaries
+  ang:
+    - slug: bosworth-toller
+      reason: Bosworth-Toller (with Toller's supplement) is the standard Old English dictionary
+    - slug: clark-hall
+      reason: Clark Hall's concise dictionary abridges the same vocabulary
+    - slug: wiktionary-ang
+      reason: Wiktionary is a collaborative secondary source
+  san:
+    - slug: mw
+      reason: Monier-Williams is the standard Sanskrit-English dictionary
+    - slug: pwg
+      reason: the Petersburg dictionary (Böhtlingk and Roth), the scholarly reference
+    - slug: pw
+      reason: the shorter Petersburg dictionary revises the larger one
+    - slug: ap90
+      reason: Apte's practical dictionary, classical Sanskrit usage
+    - slug: gra
+      reason: Grassmann covers the Rig-Veda only
+    - slug: bhsd
+      reason: Edgerton covers Buddhist Hybrid Sanskrit only
+  hbo:
+    - slug: bdb-full
+      reason: the full Brown-Driver-Briggs is the standard Biblical Hebrew lexicon
+    - slug: bdb
+      reason: the OSHB outline of the same Brown-Driver-Briggs
+    - slug: sdbh
+      reason: the UBS semantic dictionary of Biblical Hebrew
+    - slug: hebrew-lexicon
+      reason: the Strong's-keyed index, a finding aid
+  arc:
+    - slug: bdb-aramaic
+      reason: the Aramaic part of Brown-Driver-Briggs is the standard Biblical Aramaic lexicon
+  ara:
+    - slug: lane
+      reason: Lane's Arabic-English Lexicon is the standard bilingual reference
+  non:
+    - slug: cleasby-vigfusson
+      reason: Cleasby-Vigfusson is the standard Old Icelandic-English dictionary
+    - slug: zoega
+      reason: Zoëga's concise dictionary abridges Cleasby-Vigfusson
+    - slug: fritzner
+      reason: Fritzner, the Old Norse-Danish dictionary
+  pli:
+    - slug: pts-ped
+      reason: the Pali Text Society dictionary is the standard Pali-English reference
+    - slug: dpd
+      reason: the Digital Pāḷi Dictionary, a modern compilation
+  cop:
+    - slug: ccl
+      reason: the Comprehensive Coptic Lexicon is the standard reference held
+  egy:
+    - slug: aed
+      reason: the TLA word list is the standard Egyptian lexicon held
+  sla-pro:
+    - slug: wiktionary-sla-pro
+      reason: the only Proto-Slavic shelf with reflex edges
+  ine-pro:
+    - slug: wiktionary-ine-pro
+      reason: Wiktionary's PIE entries carry the reflex edges the corpus is walked by
+    - slug: starling-pokorny
+      reason: Pokorny, the classic etymological dictionary
+    - slug: liv
+      reason: LIV covers verbal roots only
+  gem-pro:
+    - slug: wiktionary-gem-pro
+      reason: Wiktionary's Proto-Germanic entries carry the reflex edges
+
+# Markers that an entry is a proper name. Fields: entry_id, headword,
+# key_raw, gloss. dictionary "*" applies to every dictionary.
+names:
+  - dictionary: "*"
+    field: entry_id
+    pattern: ':name(?::\d+)?\z'
+    reason: the Wiktionary extracts mint <word>:<part of speech>[:<n>], and kaikki's part of speech for proper names is "name"
+  - dictionary: bailly
+    field: gloss
+    pattern: '\A\p{Lu}'
+    reason: Bailly prints every headword in lower case and glosses a proper name by its capitalised French form (Mènis, roi d'Égypte)
+  - dictionary: lsj
+    field: headword
+    pattern: '\A\p{Lu}'
+    reason: LSJ capitalises proper names only
+  - dictionary: middle-liddell
+    field: headword
+    pattern: '\A\p{Lu}'
+    reason: the Intermediate Liddell capitalises proper names only
+  - dictionary: lewis-short
+    field: headword
+    pattern: '\A\p{Lu}'
+    reason: Lewis & Short capitalises proper names and their adjectives only (Narnia, Homeriacus)
+
+# Markers that an entry is a supplement to a main entry of the same
+# dictionary and headword: it joins that entry (printed after it, never
+# counted as a homograph) and never gives the headword its short gloss.
+supplements:
+  - dictionary: bosworth-toller
+    field: gloss
+    pattern: '\A(?:Add:|[Dd]ele\b|[Ss]ubstitute\b|Take here\b|Take instances\b)'
+    reason: Toller's Supplement entries open with the editor's instruction to the main dictionary (Add, Dele, Substitute, Take here)

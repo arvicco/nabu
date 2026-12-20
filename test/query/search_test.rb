@@ -175,6 +175,25 @@ module Query
       assert_equal 2, prefix.size, "the prefix star must stay a prefix query"
     end
 
+    # A suffix pattern used to reach the literal-quoting retry and come back
+    # as a whole-word search for the bare stem (*λογια → λογια). The word
+    # index cannot answer it, so every word-search entry point refuses it
+    # in plain words — never a silent rewrite.
+    def test_suffix_pattern_is_refused_never_rewritten
+      doc = make_document(source: @open, urn: "urn:d:1")
+      make_passage(doc, urn: "urn:d:1:1", text: "τὰ λόγια Κυρίου", sequence: 0)
+      make_passage(doc, urn: "urn:d:1:2", text: "περὶ θεολογίας", sequence: 1)
+      rebuild!
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+
+      error = assert_raises(Nabu::Query::Pattern::Unsupported) { searcher.run("*λογία") }
+      assert_includes error.message, "suffix pattern"
+      assert_raises(Nabu::Query::Pattern::Unsupported) { searcher.count("*λογία") }
+      assert_raises(Nabu::Query::Pattern::Unsupported) { searcher.run_scan("*λογ*", lang: "grc") }
+      assert_raises(Nabu::Query::Pattern::Unsupported) { searcher.run("λ?για", exact: true) }
+      assert_equal ["urn:d:1:2"], search("θεολογ*").map(&:urn), "the trailing-* prefix still searches"
+    end
+
     def test_accented_query_matches_the_accented_passage
       doc = make_document(source: @open, urn: "urn:d:1")
       make_passage(doc, urn: "urn:d:1:1", text: "μῆνιν ἄειδε θεά", sequence: 0)

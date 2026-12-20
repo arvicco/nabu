@@ -153,6 +153,11 @@ sources:
     # its own manuscripts, certain (the cntr claim — the copy's date is the
     # artifact's, the text's lect is the NT's).
     grc: { lect: "grc:koi", tier: certain }
+  igntp:
+    # The Greek manuscripts of Ephesians transcribed by the IGNTP (papyri,
+    # majuscules, minuscules, lectionaries): the Koine NT text in its own
+    # manuscripts, certain (the ntvmr claim — same witnesses, same encoding).
+    grc: { lect: "grc:koi", tier: certain }
   papyri-ddbdp:
     # Documentary papyri, Ptolemaic through Roman — approximation.
     grc: { lect: "grc:koi", tier: approximation }
@@ -164,6 +169,13 @@ sources:
     # ca. 300 BCE–700 CE — the papyri-ddbdp reading of the same documents
     # (approximation: the late Roman and Byzantine tail is post-Koine).
     grc: { lect: "grc:koi", tier: approximation }
+  mtaac:
+    # The MTAAC gold corpus: Sumerian texts "from the Ur III corpus" (its
+    # README, both halves). Approximation, not certain: by the CDLI
+    # catalogue of the held tablets, 978 of the 980 files are Ur III, two
+    # ETCSRI-derived royal inscriptions Early Old Babylonian (one of them
+    # "Ur III; Early Old Babylonian").
+    sux: { lect: "sux:ur3", tier: approximation }
   perseus-greek:
     # Classical canon — approximation; Homer refines to grc:hom per-doc.
     grc: { lect: "grc:cla", tier: approximation }
@@ -535,6 +547,14 @@ sources:
     # LSJ carries); this row transcribes the book's own definition onto
     # the existing node.
     grc: { lect: "grc:koi", tier: certain }
+  stepbible-lexicons:
+    # TBESG is by its own header the lexicon "for the tagged texts used by
+    # STEPBible … for NT" plus the LXX and its variants (its extended
+    # numbers add "LXX words not found in NT"), its meanings Abbott-Smith's
+    # NT lexicon — the Koine of the Greek Bible, grc:koi, the abbott-smith
+    # claim. The TBESH half keeps its bare hbo/arc codes (the oshb stance:
+    # hbo carries no stages; arc is Biblical Aramaic).
+    grc: { lect: "grc:koi", tier: certain }
   lane-lexicon:
     # Lane's Arabic-English Lexicon is by title page and scope a lexicon
     # of the CLASSICAL language: compiled from the classical Arabic
@@ -642,6 +662,18 @@ sources:
     # would split the same text across two nodes — a classification change
     # for both sources together, not this row.
     arc: { lect: "arc:mid", tier: approximation }
+  digital-mishnah:
+    # The Digital Mishnah witnesses are the Mishnah — the defining text of
+    # Mishnaic (tannaitic) Hebrew, the registry's heb:rab (Rabbinic Hebrew):
+    # every passage is one mishnah of a manuscript, a Genizah fragment, a
+    # print, or the Mishnah text a Talmud witness carries (the Talmud itself
+    # is left out by the transcribers, marked as an omission). Coded hbo —
+    # the house Mishnah code (the sefaria Mishnah is hbo) and NFC-exempt, so
+    # the pointed witnesses are stored as written; heb's parent being hbo
+    # keeps the refinement on the ladder (the extrabiblical Pirqe precedent).
+    # Transcription of the corpus's identity onto an existing node — tier
+    # certain.
+    hbo: { lect: "heb:rab", tier: certain }
   ppchy:
     # The Penn Parsed Corpus of Historical Yiddish holds its texts
     # ROMANIZED ("more or less according to the YIVO system" — upstream's
@@ -876,3 +908,13 @@ sources:
     # Tier approximation: most entries are Rabbinic Hebrew, some are Aramaic
     # the asset cannot tell apart.
     heb: { lect: "heb:rab", tier: approximation }
+  ocp:
+    # The Online Critical Pseudepigrapha's Aramaic is Qumran Aramaic in all
+    # three texts that carry it: the Qumran fragments of 1 Enoch (version
+    # title "Qumran Aramaic", the 4QEn manuscripts), 4Q548, and the Visions
+    # of Amram (4Q543–547). That is the registry's arc:bib stage ("Biblical
+    # (Qumran) Aramaic") — the dss precedent above, certain. The source's
+    # Greek, Latin, Syriac, Hebrew and Ge'ez stay bare anchors (Greek staged
+    # by the date-band inference where a version carries its work's
+    # composition date).
+    arc: { lect: "arc:bib", tier: certain }

@@ -79,7 +79,8 @@ module Nabu
       # their local/shelves/ home. Defaults to the plain canonical join.
       def initialize(registry:, catalog:, fulltext:, ledger:, canonical_dir: nil, now: Time.now,
                      creep_acceptances_path: nil, workdir_resolver: nil, place_ref_errata_path: nil,
-                     lects: nil, links_journal_path: nil, mined_links_path: nil, backup_target: nil, space: nil)
+                     lects: nil, links_journal_path: nil, mined_links_path: nil, backup_target: nil,
+                     transfer_target: nil, space: nil)
         @registry = registry
         @catalog = catalog
         @fulltext = fulltext
@@ -106,6 +107,7 @@ module Nabu
         # The backup alarm (Store::BackupRuns): the configured target makes
         # the box a watched one; nil with no run on record stays silent.
         @backup_target = backup_target
+        @transfer_target = transfer_target
         # The space forecast: a callable answering an
         # Ops::SpaceForecast::Verdict; nil skips the check.
         @space = space
@@ -1677,7 +1679,9 @@ module Nabu
       # that has none on record (Store::BackupRuns) — on a box that keeps
       # backups. A copy within its threshold says nothing here.
       def backup_age
-        Store::BackupRuns.watched_alarms(@ledger, target: @backup_target, now: @now).select(&:loud?).map do |alarm|
+        alarms = Store::BackupRuns.watched_alarms(@ledger, target: @backup_target,
+                                                           transfer_target: @transfer_target, now: @now)
+        alarms.select(&:loud?).map do |alarm|
           Finding.new(kind: :backup_age, severity: :loud, message: alarm.line.delete_prefix("⚠ "))
         end
       end

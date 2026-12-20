@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: biblical
   origin: hand-tuned
-  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla levita-animadversions macula-greek opengnt oshb peshitta sblgnt sdbh sefaria sefer-hashorashim stepbible-tagnt syriac-corpus syriac-htr-gt theot typikon-bible ud vulgate wulfila"
+  sources: "abbott-smith arak29-bible bdb-aramaic bdb-full betamasaheft-works bhsa biblia-medieval bridging cntr coptic-scriptorium dss dtucph-sp ebible-pacific elizabeth-bible eng-web etcbc-syriac etcbc-syrnt etcbc-targum extrabiblical hebrew-lexicon hexapla igntp levita-animadversions macula-greek mam ocp opengnt oshb peshitta sblgnt sdbh sefaria sefer-hashorashim sheneset stepbible-lexicons stepbible-tagnt stepbible-tahot syriac-corpus syriac-htr-gt theot typikon-bible ud vulgate wulfila"
 ---
 
 # The Biblical scholar — the `biblical` desk
@@ -44,8 +44,11 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `extrabiblical` | ETCBC extrabiblical — Non-Masoretic texts related to the Hebrew Bible (Text-Fabric tf/0.2) | nc |
 | `hebrew-lexicon` | OSHB Hebrew Lexicon — augmented Strong's + BDB outline (openscriptures) | attribution |
 | `hexapla` | Göttingen Hexapla Database (NAWG) — 2 Samuel and the Psalms (Text-Fabric tf/0.1) | nc |
+| `igntp` | IGNTP — transcriptions of the Greek manuscripts of Ephesians (Editio Critica Maior) | attribution |
 | `levita-animadversions` | Elias Levita, Animadversions on Radak's Sefer HaShorashim (Berlin, 1847) — Sefaria | open |
 | `macula-greek` | MACULA Greek Linguistic Datasets — SBLGNT word-level TSV (Clear Bible / Biblica) | attribution |
+| `mam` | Miqra according to the Masorah (MAM) | attribution |
+| `ocp` | Online Critical Pseudepigrapha — critical editions with witness-tagged readings | attribution |
 | `opengnt` | Open Greek New Testament (OpenGNT, OGNT v3) | attribution |
 | `oshb` | Open Scriptures Hebrew Bible (Westminster Leningrad Codex + OSHM morphology) | open |
 | `peshitta` | Peshitta OT incl. deuterocanon (ETCBC, Text-Fabric tf/0.2) | nc |
@@ -53,7 +56,10 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `sdbh` | UBS Dictionary of Biblical Hebrew (Semantic Dictionary of Biblical Hebrew) | attribution |
 | `sefaria` | Sefaria — Targum shelf + Rabbinic core (Mishnah, Bavli, Minor Tractates, Yerushalmi, Tosefta) + Midrash (Rabbah, halakhic midrashim, Aggadah) + medieval Bible commentaries, Mishneh Torah, Shulchan Arukh, Tur, Zohar and liturgy + Ben Sira and Megillat Ta'anit | open |
 | `sefer-hashorashim` | Radak (David Kimhi), Sefer HaShorashim (Berlin, 1847) — Sefaria | open |
+| `sheneset` | Sheneset — a TEI edition of the Nag Hammadi Codices | attribution |
+| `stepbible-lexicons` | TBESH + TBESG — STEPBible brief lexicons of extended Strong numbers (Tyndale House) | attribution |
 | `stepbible-tagnt` | TAGNT — Translators Amalgamated Greek New Testament (STEPBible / Tyndale House) | attribution |
+| `stepbible-tahot` | TAHOT — Translators Amalgamated Hebrew Old Testament (STEPBible / Tyndale House) | attribution |
 | `syriac-corpus` | Digital Syriac Corpus (srophe, 632 TEI documents) | attribution |
 | `syriac-htr-gt` | Syriac HTR ground truth — ÖNB Cod. Syr. 1 and St Mark's Monastery MS 36 (HTR Winter School, Vienna) | attribution |
 | `theot` | THEOT — Ethiopic Old Testament manuscript transcriptions (Textual History of the Ethiopic Old Testament) | research_private |

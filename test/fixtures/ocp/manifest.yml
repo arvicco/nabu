@@ -1,0 +1,72 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Files are the master branch of OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha
+# (commit bb8b0565, README.md): whole files byte-identical, the rest documented trims.
+source: ocp
+# adapter_test is null: most files are documented TRIMS (whole: false).
+adapter_test: null
+retrieved: 2026-12-20
+files:
+  - path: static/docs/1En.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/1En.xml
+    whole: false
+    trim: the first 5 refs of each version; the Qumran Aramaic version and its translations removed
+  - path: static/docs/4Q548.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/4Q548.xml
+    whole: false
+    trim: the first 3 refs of each version
+  - path: static/docs/AdamEve.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/AdamEve.xml
+    whole: false
+    trim: the first 2 refs of each version
+  - path: static/docs/ApDan_TEI.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/ApDan_TEI.xml
+    whole: false
+    trim: the header and the first two verses (rejected-grain specimen)
+  - path: static/docs/CithDavid.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/CithDavid.xml
+    whole: true
+    trim: none
+  - path: static/docs/DeathJos.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/DeathJos.xml
+    whole: false
+    trim: the header and the first body element (rejected-grain specimen)
+  - path: static/docs/Ps151.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/Ps151.xml
+    whole: true
+    trim: none
+  - path: static/docs/PssSol.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/PssSol.xml
+    whole: false
+    trim: the first 3 refs of each version
+  - path: static/docs/TAbA.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/TAbA.xml
+    whole: false
+    trim: the first 2 refs (the twin specimen)
+  - path: static/docs/TAbr.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/TAbr.xml
+    whole: false
+    trim: the first 2 refs of each version
+  - path: static/docs/Theoph.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/Theoph.xml
+    whole: true
+    trim: none
+  - path: static/docs/backups/TAdam.xml.bak
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/backups/TAdam.xml.bak
+    whole: false
+    trim: the first ref of each version (rejected-grain specimen)
+  - path: static/docs/drafts/4Q548.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/drafts/4Q548.xml
+    whole: false
+    trim: the first ref of each version (rejected-grain specimen)
+  - path: static/docs/grammateus.dtd
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/grammateus.dtd
+    whole: true
+    trim: none
+  - path: static/docs/intros.json
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/intros.json
+    whole: false
+    trim: the fixture works' entries only
+  - path: static/docs/tei/Theoph.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/tei/Theoph.xml
+    whole: true
+    trim: none

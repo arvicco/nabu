@@ -775,6 +775,27 @@ class SyncRunnerTest < Minitest::Test
     assert_equal 2, report.lect_staging.stageable
   end
 
+  # An override added after a source's last load takes at its next sync
+  # even when the load changes nothing: the lect slice is recomputed on
+  # every load, so the staging line never reports documents the override
+  # already stages as carrying no stage.
+  def test_an_unchanged_load_still_refreshes_the_lect_facet_slice
+    FileUtils.cp_r(Nabu::TestSupport.fixtures("nabu-lects"), File.join(@canonical, "nabu-lects"))
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2])
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    assert_equal 2, runner.sync("breaker", parse_only: true).lect_staging.unstaged
+
+    FileUtils.mkdir_p(File.join(@root, "config"))
+    File.write(File.join(@root, "config", "lect_overrides.yml"),
+               "sources:\n  breaker:\n    grc: { lect: \"grc:koi\", tier: approximation }\n")
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2])
+    report = make_runner(registry(entry("breaker", BreakerAdapter, wired: true))).sync("breaker", parse_only: true)
+
+    assert_equal 0, report.load_report.added + report.load_report.updated, "the second load changes nothing"
+    assert_equal %w[grc:koi grc:koi], @db[:document_facets].where(facet: "lect").select_map(:value)
+    assert_equal 0, report.lect_staging.unstaged
+  end
+
   # The inline-entity slice follows a changed load the same way: a source
   # off the shipped config/entity_index.yml roster drops any stale slice.
   def test_sync_refreshes_the_entity_index_slice

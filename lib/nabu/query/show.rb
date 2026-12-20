@@ -54,13 +54,15 @@ module Nabu
       # ordinary source), rendered on the card only when present.
       # +findspot+ (P44-2): the document's captured Pleiades id resolved
       # through the gazetteer dump, nil whenever anything is missing.
+      # +author+: the document's author facet value(s), " · "-joined — nil
+      # when the document names none (the card then prints no line).
       PassageResult = Data.define(
         :urn, :language, :sequence, :revision, :withdrawn, :text,
         :document_urn, :document_title, :source_slug, :license_class, :provenance, :timeline,
-        :annotations, :credit, :meter, :findspot, :lect, :lect_basis
+        :annotations, :credit, :meter, :findspot, :lect, :lect_basis, :author
       ) do
         def initialize(timeline: nil, annotations: {}, credit: nil, meter: nil, findspot: nil,
-                       lect: nil, lect_basis: nil, **)
+                       lect: nil, lect_basis: nil, author: nil, **)
           super
         end
       end
@@ -383,6 +385,7 @@ module Nabu
           credit: row.fetch(:credit),
           meter: meter_for(row.fetch(:passage_id)),
           findspot: findspot_for(row),
+          author: author_for(row.fetch(:document_id)),
           **lect_fields(row.fetch(:document_id))
         )
       end
@@ -520,6 +523,17 @@ module Nabu
           .order(:facet, :id)
           .select(:facet, :value, :raw)
           .map { |r| Facet.new(facet: r.fetch(:facet), value: r.fetch(:value), raw: r[:raw]) }
+      end
+
+      # The document's author facet value(s), " · "-joined in facet-row
+      # order, or nil when it names none (or the catalog predates the
+      # facets table) — one indexed read on document_facets.
+      def author_for(document_id)
+        return nil unless @catalog.table_exists?(:document_facets)
+
+        names = @catalog[:document_facets].where(document_id: document_id, facet: "author")
+                                          .order(:id).select_map(:value).uniq
+        names.empty? ? nil : names.join(" · ")
       end
 
       # The document's materialized lect (P59-3): the facet='lect' row's

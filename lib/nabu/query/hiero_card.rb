@@ -14,13 +14,35 @@ module Nabu
     # catalog handle → no panel, never "—".
     class HieroCard
       # The card is the seam's Sign record plus the corpus panel
-      # ({"passages" => n, "signs" => m}, {} when unprobed/empty).
+      # ({"passages" => n, "signs" => m}, {} when unprobed/empty) and
+      # +code_history+ (the CODE_HISTORY notes for this sign, nil if none).
       Card = Data.define(:glyph, :codepoint, :cat, :unik, :core, :desc, :func,
-                         :fval, :jsesh, :hg, :ifao, :alt_seq, :corpus, :didactic, :jsesh_sign)
+                         :fval, :jsesh, :hg, :ifao, :alt_seq, :corpus, :didactic, :jsesh_sign,
+                         :code_history)
 
       # The JSesh panel's credit line (the file's CC BY 4.0 grant).
       JSESH_ATTRIBUTION = "Sign data: JSesh signs_description.xml (Serge Rosmorduc) · CC BY 4.0"
       Result = Data.define(:input, :card)
+
+      # JSesh codes whose codepoint changed between Unicode 17.0 and 18.0:
+      # +was+ the 17.0 holder, +now+ the 18.0 holder (nil = 18.0 gives the
+      # code to no codepoint). Source: the kEH_JSesh tokens of
+      # Unikemet-17.0.0.txt (dated 2025-07-21) diffed against
+      # Unikemet-18.0.0.txt (dated 2026-05-19), 2026-12-20 — 9 moved, 7
+      # dropped that JSesh still describes (the case fixes M8i → M8I and
+      # Aa18a → Aa18A stay out: neither old spelling is a JSesh code).
+      # Corpora annotated under the 17.0 pairing count the code, the AED
+      # postings count the glyph, so on these signs the card's two kinds
+      # of counts may describe different signs: the note says so.
+      CodeMove = Data.define(:code, :was, :now)
+      CODE_HISTORY = [
+        %w[F10 U+13108 U+13B83], %w[N37A U+1321A U+13F3C], %w[B1K U+136E8 U+136E9],
+        %w[B1J U+136E9 U+136E8], %w[B28 U+13713 U+13712], %w[M3E U+13E12 U+13E11],
+        %w[N36D U+13F34 U+13F3D], %w[O190 U+13FDC U+13277], %w[T60 U+14212 U+13316],
+        ["B7", "U+13057", nil], ["E34B", "U+13246", nil], ["U23A", "U+1334C", nil],
+        ["US1V33AEXTU", "U+133A5", nil], ["H44", "U+13D1F", nil], ["I70A", "U+13D99", nil],
+        ["U13A", "U+1429C", nil]
+      ].map { |code, was, now| CodeMove.new(code: code, was: was, now: now) }.freeze
 
       # Gardiner-style code shape (kEH_JSesh: A1, G43, Aa27D, P8h, O29v…).
       CODE = /\A[A-Z][A-Za-z]?\d{1,3}[A-Za-z]{0,2}\z/
@@ -75,12 +97,13 @@ module Nabu
 
       def run(input)
         input = Nabu::Normalize.nfc(input.to_s.strip)
-        sign = if self.class.code?(input, hieroglyphs: @signs, jsesh: @jsesh)
+        code_lane = self.class.code?(input, hieroglyphs: @signs, jsesh: @jsesh)
+        sign = if code_lane
                  @signs.sign_for_code(input) || jsesh_only_sign(input)
                else
                  @signs.sign_for_glyph(input)
                end
-        Result.new(input: input, card: sign && card(sign))
+        Result.new(input: input, card: sign && card(sign, code_lane ? input : nil))
       end
 
       # The frozen JSON contract (the SignCard shape): input + card (null
@@ -95,30 +118,52 @@ module Nabu
 
       private
 
-      def card(sign)
+      # +asked+ is the code the reader typed (nil on the glyph lane): on a
+      # multi-coded sign (U+130C8 "D66 D245") it leads the sign's codes,
+      # so `nabu char D245` shows D245's JSesh record.
+      def card(sign, asked)
+        codes = sign.jsesh_codes
+        codes = [asked] | codes if codes.include?(asked)
         Card.new(
           glyph: sign.glyph, codepoint: sign.codepoint, cat: sign.cat,
           unik: sign.unik, core: sign.core, desc: sign.desc, func: sign.func,
           fval: sign.fval, jsesh: sign.jsesh, hg: sign.hg, ifao: sign.ifao,
-          alt_seq: sign.alt_seq, corpus: corpus_panel(sign),
-          didactic: didactic_panel(sign), jsesh_sign: jsesh_panel(sign)
+          alt_seq: sign.alt_seq, corpus: corpus_panel(sign, codes),
+          didactic: didactic_panel(sign, codes), jsesh_sign: jsesh_panel(codes),
+          code_history: code_history(sign, codes)
         )
       end
 
-      # A code Unicode never encoded but JSesh describes (A1A — 3,031 of
-      # JSesh's 6,800 at the 2026-11-29 pin): a sign record carrying only
-      # the code, so the card's Unikemet fields are null and the JSesh
-      # panel (and the code-keyed corpus counts) carry it.
+      # One line per CODE_HISTORY row touching this sign — as the code's
+      # 17.0 holder, its 18.0 holder, or by the code itself (a dropped
+      # code's code-only card); nil when none.
+      def code_history(sign, codes)
+        notes = CODE_HISTORY.filter_map do |move|
+          next unless (sign.codepoint && [move.was, move.now].include?(sign.codepoint)) ||
+                      codes.include?(move.code)
+
+          "code #{move.code} pointed at #{move.was} before Unicode 18 " \
+            "(#{move.now ? "now #{move.now}" : 'no codepoint carries it now'})"
+        end
+        notes.empty? ? nil : notes
+      end
+
+      # A code Unicode never encoded but JSesh describes (A1A — 3,014 of
+      # JSesh's 6,800 against Unicode 18.0, measured 2026-12-20): a sign
+      # record carrying only the code, so the card's Unikemet fields are
+      # null and the JSesh panel (and the code-keyed corpus counts) carry
+      # it.
       def jsesh_only_sign(code)
         return nil unless @jsesh&.sign_for_code(code)
 
         Nabu::Hieroglyphs::Sign.new(**Nabu::Hieroglyphs::Sign.members.to_h { |member| [member, nil] }, jsesh: code)
       end
 
-      # The JSesh sign-description panel for the card's code, a plain hash
-      # riding the JSON contract additively; nil = no module or no record.
-      def jsesh_panel(sign)
-        record = sign.jsesh && @jsesh&.sign_for_code(sign.jsesh)
+      # The JSesh sign-description panel for the card's first code JSesh
+      # describes, a plain hash riding the JSON contract additively; nil =
+      # no module or no record.
+      def jsesh_panel(codes)
+        record = @jsesh && codes.lazy.filter_map { |code| @jsesh.sign_for_code(code) }.first
         return nil unless record
 
         {
@@ -140,10 +185,10 @@ module Nabu
       # the Gardiner-PLUS kEH_Cat shape (G-12-002). hg is the fallback.
       # nil = no overlay module or no entry — an absent section, never a
       # placeholder.
-      def didactic_panel(sign)
+      def didactic_panel(sign, codes)
         return nil unless @overlay
 
-        entry = (sign.jsesh && @overlay[sign.jsesh]) || (sign.hg && @overlay[sign.hg])
+        entry = codes.lazy.filter_map { |code| @overlay[code] }.first || (sign.hg && @overlay[sign.hg])
         entry && Nabu::Query::Char.serialize(entry).merge("attribution" => Nabu::EdubbaOverlay::ATTRIBUTION)
       end
 
@@ -151,22 +196,22 @@ module Nabu
       # shelf, each counted by its own shape (HIERO_SOURCES): aes's
       # semicolon-bounded Gardiner codes (N35 must never count N35A) and
       # tla-hf's glyph runs (the rendered codepoint plus the <g>CODE</g>
-      # no-codepoint escape). SQL LIKE prefilters each scoped scan.
+      # no-codepoint escape). Every code of a multi-coded sign counts — each
+      # spells this one sign. SQL LIKE prefilters each scoped scan.
       # No catalog / no passages table / no code → {}.
-      def corpus_panel(sign)
-        code = sign.jsesh
-        return {} unless code && @catalog&.table_exists?(:passages)
+      def corpus_panel(sign, codes)
+        return {} unless codes.any? && @catalog&.table_exists?(:passages)
 
         passages = 0
         tokens = 0
         HIERO_SOURCES.each do |slug, shape|
-          count_source(slug, shape, sign) do |passage_tokens|
+          count_source(slug, shape, sign, codes) do |passage_tokens|
             passages += 1
             tokens += passage_tokens
           end
         end
         panel = passages.zero? ? {} : { "passages" => passages, "signs" => tokens }
-        panel.merge(aed_panel(sign))
+        panel.merge(aed_panel(sign, codes))
       end
 
       # The precompiled AED postings row (P103-2) — additive keys on the
@@ -174,12 +219,12 @@ module Nabu
       # writes as a codepoint falls back to its code-keyed row (the
       # Gardiner-coded "Keine Entsprechung" notes, migration 043). No row
       # (unfetched cone, unattested sign) → no keys, never zero-filled.
-      def aed_panel(sign)
+      def aed_panel(sign, codes)
         return {} unless @catalog&.table_exists?(:hiero_postings)
 
         postings = @catalog[:hiero_postings]
         row = (sign.glyph && postings.first(glyph: sign.glyph)) ||
-              (sign.jsesh && postings.first(code: sign.jsesh))
+              codes.lazy.filter_map { |code| postings.first(code: code) }.first
         return {} unless row
 
         # The finer grain (migration 042): word-token attestations and
@@ -188,13 +233,12 @@ module Nabu
           "aed_words" => row[:words], "aed_unclear" => row[:unclear] }
       end
 
-      def count_source(slug, shape, sign)
-        code = sign.jsesh
+      def count_source(slug, shape, sign, codes)
         key = shape == :inventar ? "hiero_inventar" : "hieroglyphs"
         # The tla-hf prefilter must OR both spellings: a sign upstream
         # lacked a codepoint for is written ONLY as its <g>CODE</g>
         # escape, never as the glyph Unikemet later assigned.
-        needles = shape == :inventar ? [code] : [sign.glyph, "<g>#{code}</g>"].compact
+        needles = shape == :inventar ? codes : [sign.glyph, *codes.map { |code| "<g>#{code}</g>" }].compact
         spellings = needles.map do |needle|
           escaped = needle.gsub(/[%_\\]/) { |c| "\\#{c}" }
           Sequel.like(:annotations_json, "%#{escaped}%", escape: "\\")
@@ -206,22 +250,21 @@ module Nabu
           .where(Sequel.like(:annotations_json, "%#{key}%", escape: "\\"))
           .where(Sequel.|(*spellings))
           .select_map(:annotations_json).each do |json|
-          count = count_in(json.to_s, shape, sign)
+          count = count_in(json.to_s, shape, sign, codes)
           yield count unless count.zero?
         end
       end
 
       # One passage's token count under the source's shape.
-      def count_in(json, shape, sign)
-        code = sign.jsesh
+      def count_in(json, shape, sign, codes)
         if shape == :inventar
           json.scan(/"hiero_inventar":\s*"([^"]*)"/)
-              .sum { |(value)| value.split(";").count(code) }
+              .sum { |(value)| value.split(";").count { |token| codes.include?(token) } }
         else
           json.scan(/"hieroglyphs":\s*"((?:[^"\\]|\\.)*)"/).sum do |(value)|
             run = value.gsub(/\\u([0-9a-fA-F]{4})/) { [Regexp.last_match(1).hex].pack("U") }
             glyphs = sign.glyph ? run.scan(sign.glyph).size : 0
-            glyphs + run.scan("<g>#{code}</g>").size
+            glyphs + codes.sum { |code| run.scan("<g>#{code}</g>").size }
           end
         end
       end

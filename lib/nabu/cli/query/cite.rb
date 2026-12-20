@@ -2,6 +2,7 @@
 
 require_relative "../../query/cite"
 require_relative "../../ops/library_state"
+require_relative "../../ops/rebuild_entry"
 
 # Nabu::CLI — `nabu cite` (a passage or document as a citation) and
 # `nabu changelog` (a source's recorded syncs). A partial of
@@ -109,13 +110,8 @@ module Nabu
       # flavor): one ledger row when the state moved, and one line saying
       # which state the library is now in.
       def record_library_state(config, trigger:)
-        catalog = Nabu::Store.connect(config.catalog_path)
-        ledger = Nabu::Store::Ledger.migrate!(Nabu::Store::Ledger.connect(config.history_path))
-        state = Nabu::Ops::LibraryState.record!(catalog: catalog, ledger: ledger, trigger: trigger)
+        state = Nabu::Ops::RebuildEntry.record_state!(config: config, trigger: trigger)
         say "library state #{state.label}" if state
-      ensure
-        catalog&.disconnect
-        ledger&.disconnect
       end
     end
   end

@@ -5,26 +5,25 @@ bokselskap:   # 02-sources row 488
   # 20th century — the Germanic desk's Norwegian line beside menota's Old
   # Norwegian and memo's Dano-Norwegian novels.
   axes: [germanic]
-  wired: false   # flip after the first real sync is verified
-  sync_policy: manual   # a growing catalogue; a re-sync asks only for zips not yet held
-  index_policy: deferred   # paced-crawl citizen: ~1.3M passages expected (5 samples: 13,448), far past the in-place row budget — the index runs once after the load
+  wired: true    # first sync of the publisher files verified 2026-12-20
+  sync_policy: manual   # a manual drop of the publisher's archive of TEI files (bokselskap-xml.zip)
+  index_policy: deferred   # ~615k passages from the first drop — past the in-place row budget, the index runs once after the load
   # Bokselskap (bokselskap.no) — Det norske språk- og litteraturselskap's
   # digital library with the National Library of Norway: 484 editions at
   # the 2026-12-10 census (catalogue and download page agree), medieval to
   # 20th century, from bokselskap.no's own transcriptions and NSL's, the
   # National Library's, Henrik Ibsens skrifter's and other partners'
-  # critical editions, all TEI P5 served as XHTML. Document = edition, one
-  # html zip from the download page (tekster/html/<slug>.zip, stored
-  # verbatim under editions/), passage = paragraph / verse line / heading /
-  # stage direction (urn:nabu:bokselskap:<slug>:<division>.<k>). The
-  # epub/mobi/pdf twins, the online-reader pages and the catalogue's 913
-  # letter rows are rejected grains. Paced at one request in five seconds (robots.txt
-  # names no delay; the host cut a faster fetch off), 200 zips a sync, resumable via
-  # .bokselskap-crawl.json. Language nor (codemap → no), deliberately
-  # coarse: nothing upstream names a language form.
-  # FIRST SYNC 2026-12-10: 47 of 484 editions (50,687 passages), then the
-  # host blocked the crawling address; the crawl is suspended by
-  # declaration and the source stays unwired until the rest is held.
+  # critical editions, all TEI P5. The asset is the publisher's own archive
+  # of those TEI files (ManualDrop, docs/manual/bokselskap.md; 457 files,
+  # 448 editions through config/bokselskap_files.yml). Document = edition
+  # (urn:nabu:bokselskap:<slug>, the site's slug), passage = paragraph /
+  # verse line / heading / stage direction / letter block
+  # (urn:nabu:bokselskap:<slug>:<division>.<k>). The 47 html zips taken
+  # from the site's pages before the host blocked the crawl stay held;
+  # the one edition the archive lacks (luftskipdagbok) is read from its
+  # page zip, the rest are superseded. No crawl: nothing is fetched from
+  # the site. Language nor (codemap → no), deliberately coarse: neither
+  # the catalogue nor the TEI headers name an edition's written norm.
   # The fetch right is not conveyed by a public licence, so a public clone
   # does not carry it — the grant gate demands a recorded acknowledgment
   # before the first fetch.

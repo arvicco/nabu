@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: cuneiform
   origin: hand-tuned
-  sources: "achemenet cdli cigs cuc ebl edubba-overlay etcsl oracc osl pna rsti seal tlhdig ud wiktionary-akk wiktionary-hit wiktionary-sux"
+  sources: "achemenet cdli cigs cuc ebl edubba-overlay etcsl mtaac oracc osl pna rsti seal tlhdig ud wiktionary-akk wiktionary-hit wiktionary-sux"
 ---
 
 # The Assyriologist — the `cuneiform` desk
@@ -30,6 +30,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ebl` | eBL Fragmentarium — Electronic Babylonian Library transliterated fragments (Zenodo 10018951 snapshot, 2023-10-18) | nc |
 | `edubba-overlay` | Edubba didactic overlay — hiero sign pedagogy (module) | attribution |
 | `etcsl` | ETCSL — Electronic Text Corpus of Sumerian Literature (Oxford, revised edition 2006) | nc |
+| `mtaac` | MTAAC gold corpus — Sumerian morphology of Ur III texts | open |
 | `oracc` | ORACC — Open Richly Annotated Cuneiform Corpus | open |
 | `osl` | OSL — the Oracc Sign List (cuneiform sign/value/codepoint instrument) | open |
 | `pna` | PNA — A Social Network of the Prosopography of the Neo-Assyrian Empire (person authority) | attribution |

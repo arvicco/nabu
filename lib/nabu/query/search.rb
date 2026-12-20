@@ -362,6 +362,8 @@ module Nabu
         reset_notes
         raise Nabu::Error, WORD_REFUSAL if word && self.class.word_refusal_for(query)
 
+        refuse_pattern!(query)
+
         variants = query_variants(query, lang: lang, source: source, sources: sources)
         return [] if variants.first.strip.empty? # generic form first; extras never add characters
 
@@ -395,6 +397,7 @@ module Nabu
                 sources: nil, loans: nil, meter: nil, meter_pattern: nil, lect: nil, script: nil, within: nil,
                 date_basis: nil, scan_page: SCAN_MODE_PAGE)
         reset_notes
+        refuse_pattern!(query)
         variants = query_variants(query, lang: lang, source: source, sources: sources)
         return 0 if variants.first.strip.empty?
 
@@ -503,6 +506,7 @@ module Nabu
                    lect: nil, script: nil, within: nil, date_basis: nil,
                    scan_page: SCAN_MODE_PAGE, scan_ceiling: nil)
         reset_notes
+        refuse_pattern!(query)
         @rank_note = SCAN_MODE_NOTE
         variants = query_variants(query, lang: lang, source: source, sources: sources)
         return [] if variants.first.strip.empty?
@@ -643,6 +647,15 @@ module Nabu
         @words_note = nil
         @word_grain = nil
         @place_note = nil
+      end
+
+      # A suffix/infix/single-character pattern the word index cannot answer
+      # (Query::Pattern): refused in plain words, before any MATCH — the
+      # literal-quoting retry would otherwise rewrite it into a different
+      # query (*λογια → the whole word λογια) without a word.
+      def refuse_pattern!(query)
+        message = Pattern.word_refusal(query)
+        raise Pattern::Unsupported, message if message
       end
 
       # The one filter hash #run, #run_scan and #count share — the raw

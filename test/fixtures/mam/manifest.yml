@@ -1,0 +1,23 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: mam
+# adapter_test is null: MAPM.xml is a documented TRIM (whole: false) —
+# a count-based adapter test re-run against the untrimmed upstream file
+# would false-fail.
+adapter_test: null
+retrieved: 2026-12-20
+files:
+  - path: MAM-morphhb/MAPM.xml
+    url: https://raw.githubusercontent.com/bdenckla/MAM-basics/66e86d9862d502fc835884df1272d8223dd412a1/MAM-morphhb/MAPM.xml
+    whole: false
+    trim: >-
+      Byte-verbatim upstream lines: the header, the whole chapters Gen 1,
+      Exod 20, Ps 23, Ruth 1, Ruth 3, Isa 66, Jer 10 and Dan 2, and the
+      div/p/lg container and title lines enclosing them; containers of
+      dropped chapters left out; closing </div> lines for the still-open
+      groups written at the end. Pinned at bdenckla/MAM-basics HEAD
+      66e86d9862d502fc835884df1272d8223dd412a1.
+  - path: MAM-morphhb/LICENSE.md
+    url: https://raw.githubusercontent.com/bdenckla/MAM-basics/66e86d9862d502fc835884df1272d8223dd412a1/MAM-morphhb/LICENSE.md
+    whole: true
+    trim: none
