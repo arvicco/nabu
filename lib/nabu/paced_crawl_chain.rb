@@ -12,7 +12,8 @@ module Nabu
     # declared stop_after_zero_slices (a refusal desert wider than the
     # budget stops the chain loudly for a human read, instead of burning
     # hours ledgering refusals); the cone's honest end stops it cleanly; a
-    # clean-stop slice (upstream's own "no more for now") stops it at once.
+    # clean-stop slice (upstream's own "no more for now") and an
+    # upstream-refusing one (a whole-site block) stop it at once.
     class Chain
       # reports: every slice's Report, in order. stop_reason: nil on a
       # completed chain, the loud sentence otherwise.
@@ -58,8 +59,12 @@ module Nabu
       private
 
       # A slice that ended on upstream's word stops the run at once: a quota
-      # floor or a 429 does not recover within a run, nor does an outage.
+      # floor or a 429 does not recover within a run, nor does an outage —
+      # nor a whole-site block, whose refusals the slice handed back (a
+      # further slice would only re-ask the same pages into the block).
       def stop_reason(report)
+        return PacedCrawl.refusing_reason(report) if report.classification == :upstream_refusing
+
         if report.classification == :outage_abort
           return "upstream outage — #{report.outage[:count]} consecutive outage answer(s) at " \
                  "#{report.outage[:ids].first}…#{report.outage[:ids].last}; the run was dropped unledgered — " \

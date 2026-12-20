@@ -28,7 +28,10 @@ require "tmpdir"
 # (and timeouts retried timeout_attempts times, then ledgered); resume from
 # a kill mid-slice; an idempotent re-slice at the end of the cone; every
 # zero-yield class (all-refused with its re-probe and look-ahead,
-# upstream-refusing, cone-exhausted, selection-empty raises); the frozen
+# upstream-refusing, cone-exhausted, selection-empty raises); the BLOCK LAW
+# (a slice refused whole leaves the ledger as it stood, a block begun
+# mid-slice hands back its trailing run, per-page refusals while the
+# held-id re-probe answers stay ledgered); the frozen
 # frontier raises; the report shape incl. the reconciliation triple, its
 # loud mismatch, and the persisted last_slice; the offline diagnose; the
 # declared schedule. The CODEC LAW (every lane — the flat default satisfies
@@ -191,6 +194,73 @@ module PacedCrawlConformance
       assert_empty report.lookahead, "no look-ahead into a wholesale block"
       assert_equal 3 + 1, report.requests
       assert(report.lines.any? { |line| line.include?("ZERO-YIELD SLICE [upstream-refusing]") }, report.lines.inspect)
+    end
+  end
+
+  # -- the block law: a whole-site block never costs pages -----------------
+  # A refusal is ledgered at once (a killed slice resumes with what it
+  # learned), but when the slice's held-id re-probe is refused too the
+  # refusals were the block's, not the pages': the slice hands its trailing
+  # run of refusals back (the whole slice when nothing answered), so the
+  # next slice asks those pages again.
+
+  def test_paced_crawl_block_law_a_slice_refused_whole_leaves_the_ledger_as_it_stood
+    Dir.mktmpdir do |dir|
+      first, = pc_engine(dir, slice: 2, answers: { "101" => :denied })
+      first.slice!
+      before = first.ledger
+      assert_equal ["101"], pc_ledgered_on_disk(first, :denied), "a per-page refusal while upstream answers"
+
+      blocked, asked = pc_engine(dir, slice: 3, default: :denied)
+      report = blocked.slice!
+      assert_equal :upstream_refusing, report.classification
+      assert_equal %w[103 104 105 102], asked, "the slice's three asks, then the re-probe of held 102"
+      assert_equal before, blocked.ledger, "the ledger stands as it did before the slice"
+      assert_equal 3, report.handed_back
+      assert_predicate report, :reconciles?
+      assert_equal report.remaining[:before], report.remaining[:after], "the handed-back pages are selectable again"
+      assert(report.lines.any? { |line| line.include?("3 refusal(s) handed back") }, report.lines.inspect)
+      assert_equal 3, pc_ledger_on_disk(blocked).dig(Nabu::PacedCrawl::LAST_SLICE, "handed_back")
+
+      resumed, asked_again = pc_engine(dir, slice: 2)
+      resumed.slice!
+      assert_equal %w[103 104], asked_again, "the next slice asks the handed-back pages again, in cone order"
+    end
+  end
+
+  def test_paced_crawl_block_law_a_block_begun_mid_slice_hands_back_its_trailing_run
+    Dir.mktmpdir do |dir|
+      paced_crawl_hold!(dir, "101")
+      engine, asked = pc_engine(dir, slice: 5, answers: { "102" => :ok, "103" => :ok }, default: :denied)
+      report = engine.slice!
+      assert_equal %w[102 103 104 105 106 101], asked, "the slice ended on refusals: the held id is re-probed"
+      assert_equal :upstream_refusing, report.classification, "a block, though the slice yielded first"
+      assert_equal 2, report.ok
+      assert_equal 3, report.handed_back
+      assert(engine.ledger.values.flatten.none? { |id| %w[104 105 106].include?(id) },
+             "the trailing run is handed back")
+      assert_equal "104", report.frontier[:after]
+      assert(report.lines.any? { |line| line.include?("UPSTREAM-REFUSING SLICE") }, report.lines.inspect)
+    end
+  end
+
+  def test_paced_crawl_block_law_per_page_refusals_while_upstream_answers_stay_ledgered
+    Dir.mktmpdir do |dir|
+      paced_crawl_hold!(dir, "101")
+      answers = { "102" => :denied, "104" => :denied, "105" => :denied }
+      engine, asked = pc_engine(dir, slice: 4, answers: answers)
+      report = engine.slice!
+      assert_equal %w[102 103 104 105 101], asked, "a slice ending on refusals re-probes once"
+      assert_equal :yield, report.classification
+      assert_equal 0, report.handed_back
+      assert_equal %w[102 104 105], pc_ledgered_on_disk(engine, :denied), "the re-probe answered: refusals stand"
+
+      refused_whole, = pc_engine(dir, slice: 2, default: :denied, answers: { "103" => :ok })
+      whole = refused_whole.slice!
+      assert_equal :all_refused, whole.classification
+      assert_equal 0, whole.handed_back
+      assert_equal %w[102 104 105 106 107], pc_ledgered_on_disk(refused_whole, :denied),
+                   "an all-refused slice whose re-probe answers keeps its refusals"
     end
   end
 

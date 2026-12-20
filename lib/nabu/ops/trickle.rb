@@ -24,7 +24,8 @@ module Nabu
     # phase's capped slice allotment, a trickle loops the source's
     # PacedCrawl slices BACK TO BACK, at the engine's own declared pace,
     # until the cone ends, the engine's declared zero-yield budget or an
-    # upstream clean stop / outage ends it, a stop is requested, or a fatal
+    # upstream clean stop / outage / whole-site block (an upstream-refusing
+    # slice, PacedCrawl.refusing_reason) ends it, a stop is requested, or a fatal
     # error. It is resumable by construction — the engine's ledger and the
     # held payloads are the state; a re-start picks up at the frontier.
     #
@@ -588,6 +589,8 @@ module Nabu
         end
 
         def stop_reason(report)
+          return PacedCrawl.refusing_reason(report) if report.classification == :upstream_refusing
+
           if report.classification == :clean_stop
             return stop_note if report.halt[:reason] == STOP_REASON
 

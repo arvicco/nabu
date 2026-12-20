@@ -529,6 +529,54 @@ class RunsCommandTest < Minitest::Test
     end
   end
 
+  # -- the block review: `nabu runs blocks [SLUG]` ---------------------------
+
+  # A paced lane over p1..p6 (the review reads the census, never held? or
+  # upstream).
+  class BlocksAdapter
+    LANE = RosterAdapter::LANE
+
+    def paced_crawls(workdir, progress: nil)
+      { "pages" => Nabu::PacedCrawl::Engine.new(spec: LANE, dir: workdir, progress: progress,
+                                                universe: -> { %w[p1 p2 p3 p4 p5 p6] },
+                                                held: ->(_) { raise "no scan" },
+                                                fetch_one: ->(_) { raise "no network" }) }
+    end
+  end
+
+  def test_runs_blocks_lists_a_proven_past_block_and_writes_nothing
+    Dir.mktmpdir("nabu-runs-blocks") do |root|
+      config = runs_config(root)
+      FileUtils.mkdir_p(File.dirname(config.sources_path))
+      File.write(config.sources_path, "walled:\n  adapter: #{BlocksAdapter.name}\n" \
+                                      "plain:\n  adapter: TestAdapter\n")
+      out, err, status = with_config(config) { run_cli(%w[runs blocks]) }
+      assert_nil status, err
+      assert_match(/\Ano past slice on this box is proven a whole-site block — nothing to hand back$/, out)
+
+      ledger = File.join(config.canonical_dir, "walled", ".pages.json")
+      FileUtils.mkdir_p(File.dirname(ledger))
+      slice = { "at" => "2026-12-07T21:05:00Z", "classification" => "upstream_refusing", "ok" => 0,
+                "attempted" => 2, "refused" => { "denied" => 2 }, "frontier" => { "before" => "p2", "after" => "p4" },
+                "reprobe" => { "id" => "p1", "status" => "denied", "http_status" => 403 } }
+      File.write(ledger, JSON.generate("denied" => %w[p2 p3], "last_slice" => slice))
+      before = File.read(ledger)
+
+      out, = with_config(config) { run_cli(%w[runs blocks]) }
+      assert_match(/\A1 past slice\(s\) proven a whole-site block, 0 unproven/, out)
+      assert_match(%r{^walled/pages 2026-12-07T21:05:00Z \(crawl ledger's last slice\): 2 asked}, out)
+      assert_match(/still ledgered in p2 → p4: 2 — denied 2 \(p2…p3\)$/, out)
+      assert_equal before, File.read(ledger), "the review only reads"
+
+      out, = with_config(config) { run_cli(%w[runs blocks walled --json]) }
+      assert_equal([{ "denied" => %w[p2 p3] }], JSON.parse(out).map { |row| row["ledgered"] })
+
+      _out, err, status = with_config(config) { run_cli(%w[runs blocks plain]) }
+      refute_nil status
+      assert_match(/plain is no paced-crawl source/, err)
+    end
+  end
+
   private
 
   # A pid no process holds (a reaped child's).

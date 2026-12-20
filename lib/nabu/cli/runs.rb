@@ -268,6 +268,39 @@ module Nabu
       say(options[:json] ? JSON.pretty_generate(row.to_json_h) : Nabu::Ops::RunRoster.detail(row))
     end
 
+    desc "blocks [SLUG]", "Past crawl slices proven to have met a whole-site block, and the refusals they left ledgered"
+    long_desc <<~HELP, wrap: false
+      A crawl never asks a ledgered refusal again. Since the block rule
+      (architecture §19), a slice whose held-id re-probe is refused hands
+      its refusals back; a slice written before the rule left them in the
+      ledger. This lists those slices, from this box's own evidence: every
+      `SLICE … [upstream-refusing]` block in local/trickle/<slug>.log and
+      each lane's persisted last slice (a sync's earlier slice reports went
+      to its terminal only). A slice is listed when its re-probe was
+      refused and its report does not say the refusals were handed back;
+      under it, the ids still ledgered in the span its frontier crossed —
+      UNPROVEN when the span holds more than the slice refused.
+
+      It only reads: nothing is written, nothing is asked upstream. Handing
+      a proven block's refusals back is a separate, deliberate release
+      (PacedCrawl::Release declared on the lane).
+
+      Examples:
+        nabu runs blocks
+        nabu runs blocks ndl-kotenseki --json
+    HELP
+    option :json, type: :boolean, default: false, desc: "Machine-readable output (one object per slice)"
+    def blocks(slug = nil)
+      require_relative "../ops/block_review"
+      config = Nabu::Config.load
+      review = Nabu::Ops::BlockReview.new(registry: Nabu::SourceRegistry.load(config.sources_path),
+                                          canonical_dir: config.canonical_dir, local_dir: config.local_dir)
+      findings = review.findings(slug)
+      say(options[:json] ? JSON.pretty_generate(findings.map(&:to_json_h)) : Nabu::Ops::BlockReview.render(findings))
+    rescue Nabu::Ops::BlockReview::Unknown => e
+      raise Thor::Error, "runs blocks: #{e.message}"
+    end
+
     desc "show ID", "One run card in full (ID or a unique prefix of it)"
     option :json, type: :boolean, default: false, desc: "Machine-readable output"
     def show(ref)

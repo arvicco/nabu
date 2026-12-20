@@ -151,6 +151,7 @@ module Nabu
           when "yield" then "yield"
           when "cone-exhausted" then "exhausted"
           when "clean-stop" then "stopped"
+          when "upstream-refusing" then "blocked"
           else "zero-yield"
           end
         end

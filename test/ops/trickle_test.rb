@@ -132,6 +132,21 @@ class TrickleTest < Minitest::Test
     assert_equal 4, summary.remaining
   end
 
+  # A whole-site block hands the slice's refusals back, so the runner stops
+  # on the slice that found it instead of re-asking the same pages into
+  # the block until the zero-yield budget runs out.
+  def test_an_upstream_refusing_slice_stops_the_runner_at_once
+    refused = []
+    eng = engine(universe: %w[a b c d e f g h], refused: refused, stop_after: 5,
+                 hook: ->(id) { refused.replace(%w[a b c d e f g h]) if id == "c" })
+    summary = runner({ "books" => eng }).run!
+
+    assert_match(/\Aupstream refusing wholesale — the held-id re-probe of b was refused/, summary.stop_reason)
+    assert_equal 2, log_lines.grep(/\A\S+ SLICE /).size
+    assert_match(/\[upstream-refusing\]/, log_lines.grep(/\A\S+ SLICE /).last)
+    assert_equal 6, summary.remaining, "the block's refusals were handed back: nothing was lost to it"
+  end
+
   # -- the crawl list (a never-synced source) --------------------------------
   # A source whose list (book index, API census) is fetched by its sync
   # holds none before its first sync: the runner's +seed+ (the adapter's

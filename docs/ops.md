@@ -659,6 +659,7 @@ bundle exec rake fixtures:check                               # monthly (optiona
 bundle exec rake ops:drill                                    # restore drill (§9)
 bundle exec bin/nabu runs                                     # what runs on this box (§8c)
 bundle exec bin/nabu runs roster                              # every paced crawl at a glance: one table row each (§8c)
+bundle exec bin/nabu runs blocks                              # past crawl slices proven blocked, refusals still ledgered (read-only)
 
 # Rebuild the derived db/ (§9a) — price first:
 bundle exec bin/nabu rebuild --dry-run                        # full: the plan + the priced preflight

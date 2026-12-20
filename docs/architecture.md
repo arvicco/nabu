@@ -3418,6 +3418,36 @@ leads its report with `ZERO-YIELD SLICE [<class>]`:
   answers a uniform 403 too.)
 - `cone-exhausted` — nothing left to select: the honest end.
 
+**The block rule — a whole-site block never costs pages.** A refusal is
+ledgered at once (a killed slice resumes with what it learned), and a
+ledgered id is never asked again: right when the refusal is about the page,
+wrong when the whole site was refusing everything. So the re-probe also runs
+when a slice that yielded ENDS on a run of refusals (a block that began
+part-way through the slice; one extra request, outside the budget), and
+whenever the re-probe is refused the slice is classed `upstream-refusing`
+whatever it yielded first, and the engine hands back the refusals the block
+made it write — the slice's trailing run of refusals (every refusal when
+nothing answered) — taken out of the ledger in one write, so the next slice
+asks those pages again. The report names the count (`handed_back`, also in
+the persisted `last_slice`; a yielding slice's report leads with
+`UPSTREAM-REFUSING SLICE`). Refusals while the re-probe answers — per-page
+refusals, an `all-refused` stripe — stay ledgered, as before. The rule is
+the engine's, for every lane, with no per-lane switch (the outage breaker
+stays the opt-in for answers a lane knows to mean "down"); a page handed
+back wrongly costs one repeated request and is ledgered again if upstream
+truly refuses it. Because a handed-back slice does not move the frontier,
+every multi-slice runner (the chain, the trickle runner) STOPS at once on an
+`upstream-refusing` slice (`PacedCrawl.refusing_reason`) instead of
+re-asking the same pages into the block until the zero-yield budget runs
+out. `nabu runs blocks` (`Ops::BlockReview`) lists the slices written
+before this rule that the evidence on this box proves were blocks — the
+trickle logs' `SLICE … [upstream-refusing]` blocks and each lane's persisted
+`last_slice` (a sync's earlier slice reports went to its terminal only) —
+with the ids still ledgered in the span each one's frontier crossed
+(`Engine#ledgered_span`; UNPROVEN when the span holds more than the slice
+refused). It only reads: handing those refusals back is a separate,
+deliberate release (`PacedCrawl::Release` on the lane).
+
 Two states are bookkeeping bugs and RAISE instead of reporting:
 `SelectionEmptyError` (selection offered nothing while ids remain) and
 `FrozenFrontierError` (an asked id is still selectable after the slice — a
@@ -3432,8 +3462,11 @@ no request.
 through an engine factory driving its REAL wiring (its census file, its
 held rule, its transport stubbed): held never re-fetched, the one budget,
 ledgered never retried, resume from a kill, the idempotent re-slice, every
-zero-yield class, both raising bugs, the report shape and the persisted
-`last_slice`, the offline diagnose and the declared schedule. The engine's
+zero-yield class, the block rule (a slice refused whole leaves the ledger as
+it stood; a block begun mid-slice hands back its trailing run; per-page
+refusals while the re-probe answers stay ledgered), both raising bugs, the
+report shape and the persisted `last_slice`, the offline diagnose and the
+declared schedule. The engine's
 own test drives the same suite with an in-memory fake.
 
 **Citizens.** ndl-kotenseki's book crawl is the first (the `BOOK_CRAWL`
@@ -3568,7 +3601,9 @@ empty census ends `no crawl list held …`, never as a cone end (the roster
 and the rail plan likewise never read a slice over an empty census as the
 cone's end). Slices run back to back until the cone ends (every lane
 `cone-exhausted`), the lane's declared `stop_after_zero_slices` budget, an
-upstream clean stop or outage abort, a stop request, or a fatal error. A
+upstream clean stop, outage abort or whole-site block (an
+`upstream-refusing` slice — the block rule above), a stop request, or a
+fatal error. A
 TRANSIENT upstream failure (a FetchError carrying a non-429 HTTP 5xx or a
 timeout/reset/refused transport error — `Trickle.transient?`) is not
 fatal: the runner waits a backoff (60 s doubling to a 15-min cap, reset by

@@ -226,6 +226,10 @@ The SUMMARY line names the reason:
 - `N consecutive zero-yield slice(s) — the declared budget …` — the
   source's own declared stop (a refusal desert or a block); read the
   last slice reports in the log before restarting.
+- `upstream refusing wholesale — …` — a slice's re-probe of a page the
+  crawl already holds was refused too: the whole site is refusing, not
+  page by page. The refusals of that slice were handed back (the next
+  run asks those pages again); restart once upstream serves again.
 - `clean stop at …` — upstream asked the crawl to stop (a quota floor).
 - `upstream outage — …` — the source's outage breaker tripped; restart
   once upstream answers again.
