@@ -203,7 +203,7 @@ close reading; teaching materials.
 | **Category** | Tablets and inscriptions: administrative/economic records, royal inscriptions, state letters, lexical lists — plus their aligned English translations |
 | **Language** | Akkadian (`akk`, 6,261 docs), Sumerian (`sux`, 5,905), proto-cuneiform (`qpc`, 601), English translations (`eng`, 8,911), plus a scatter of Hittite, Hurrian, Ugaritic, Aramaic from the lexical lists |
 | **Period** | Proto-cuneiform archaic tablets (late 4th millennium BCE!) through the Neo-Assyrian empire (7th c. BCE) |
-| **Size** | 21,692 docs / 385,243 passages across 33 configured projects (30 carry documents — riao/ribo/dcclt-jena are catalog hubs with no corpus): the **complete State Archives of Assyria** (saao saa01–saa21 + saas2), rinap1 (Tiglath-pileser III), etcsri (Ur III royal inscriptions), rimanum (Old Babylonian archive), blms, and the dcclt lexical-list family (main + ebla/nineveh/signlists) |
+| **Size** | Now 122,113 docs / 1,886,954 passages across 112 projects (the growth is told below and in §8r). At the founding sync: 21,692 docs / 385,243 passages across 33 configured projects (30 carry documents — riao/ribo/dcclt-jena are catalog hubs with no corpus): the **complete State Archives of Assyria** (saao saa01–saa21 + saas2), rinap1 (Tiglath-pileser III), etcsri (Ur III royal inscriptions), rimanum (Old Babylonian archive), blms, and the dcclt lexical-list family (main + ebla/nineveh/signlists) |
 | **Source** | `oracc` (Open Richly Annotated Cuneiform Corpus), license: **CC0/public domain** (read per-project from upstream metadata, never hardcoded); crawled translation prose CC BY-SA → per-document `attribution` override |
 | **Metadata** | One passage per tablet line (`o.1`, `r.5` — the citable unit of Assyriology); transliteration as text; upstream **gold lemmatization** (citation form, normalization, English guide word, POS, per-grapheme logogram language) in annotations and `passage_lemmas` — 532k Akkadian/Sumerian lemma rows (akk 361k, sux 171k) searchable today; translit folding strips determinatives/sign-joins for search |
 
@@ -214,6 +214,23 @@ layer** (P13-4/P14-4 two-stage crawl of the official per-text HTML
 fragments) ships 8,911 `-en` sibling documents, so `show <tablet>
 --parallel` renders SAA letters like the Homers — transliteration beside
 the running English, line-aligned.
+
+**Ten more projects, all CC0.** The latest wave brings the shelf to 112
+projects: the royal inscriptions of Sargon II (`rinap/rinap2`) and of
+Ashurbanipal and his successors Aššur-etel-ilāni and Sîn-šarra-iškun
+(`rinap/rinap5`); the Babylonian Astronomical Diaries of Sachs and
+Hunger's volumes 1 (652–262 BCE) and 3 (164–61 BCE) (`adsd/adart1`,
+`adsd/adart3`); the Nineveh Medical Encyclopaedia from Ashurbanipal's
+library (`asbp/ninmed`); the Old Babylonian Emesal liturgies — the
+balaĝ, eršemma and eršahuĝa laments of the gala priests (`obel`); the
+Early Dynastic lexical texts (`edlex`, its texts that `dcclt` already
+carries left to `dcclt`); the Babylonian topographical texts — Tintir
+= Babylon, the Götteradressbuch and the Canonical Temple List
+(`btto`); Eleanor Robson's edition of the Sealand-period tablets
+excavated at Tell Khaiber by the Ur Regional Archaeology Project
+(`urap`); and the score and manuscripts of Ludlul bēl nēmeqi, the
+Babylonian poem of the righteous sufferer (`cams/ludlul`) — each with
+its English where the project gives one.
 
 **Research uses:** Assyriology proper (ration lists, year-names, royal
 titulary, the full SAA state correspondence readable in facing English);
@@ -876,7 +893,7 @@ on the same sinitic desk as the canon it cites.
 
 ## 8ah. Instruments and registries — the module rack
 
-Twenty registry rows are `kind: module`: machinery, not documents —
+Thirty-three registry rows are `kind: module`: machinery, not documents —
 each syncs its own canonical asset and derives an index, a crosswalk, or
 a display layer, minting zero catalog rows. The character-desk trio
 (`babelstone-ids`, `kradfile`, `kr-gaiji`) is §8u's; the rest of the
@@ -1023,13 +1040,25 @@ and placed by the register's own fields.
 1823, Acts and John from the 1937 New Testament) as parsed trees.
 
 `bokselskap` carries Norwegian on past the Middle Ages: the digital
-editions of Det norske språk- og litteraturselskap (bokselskap.no) —
-Magnus Lagabøte's laws and the medieval ballads, the Reformation
-chroniclers, Petter Dass, Holberg and Wessel, Wergeland, Bjørnson,
-Ibsen, Garborg, Hamsun and Undset — one document per edition, in the
-editions' own spelling, the editors' introductions and apparatus left
-out. Used on granted terms, credited beside every passage. Read from
-the publisher's own TEI files: 449 of the 484 editions.
+editions of Det norske språk- og litteraturselskap (bokselskap.no),
+**449 editions / 613,000 passages** read from the publisher's own TEI
+files — the medieval ballads (heroic and troll, legend, nature-myth,
+historical, knightly and jesting ballads), Snorri's kings' sagas and
+Njála in Norwegian, the Reformation chroniclers and Absalon Pederssøn
+Beyer's diary, Petter Dass, Holberg and Wessel, Wergeland, Collett,
+Asbjørnsen and Moe's folk tales and legends, Bjørnson, Ibsen, Lie,
+Kielland, Skram, Garborg, Hamsun and Undset — novels, plays, poems
+and stories beside the historical sources: diaries (Koren's, Kjerulf's,
+Amundsen's polar journals), memoirs of 1800–1815 and the letters of
+Collett, Ibsen, Kielland, Garborg and Undset, each letter edition
+dated by its letters' own datelines. Qvigstad's Sami tales and legends
+from Varanger stand in their Northern Sami text beside the Norwegian
+translation, and French passages carry their own language. One
+document per edition, in the editions' own spelling, the editors'
+introductions and apparatus left out: 449 of the site's 484 editions.
+Used with the written permission of Bokselskap (9 December 2026),
+credited beside every passage to Bokselskap and each edition's
+editors; not republished.
 
 ## 8ak. The P83 wave — the EEBO door (`eebo-tcp`; P83 — first sync owner-fired 2026-08-27, wired 2026-08-27)
 
@@ -2815,6 +2844,28 @@ fragments of the Hellenistic Jewish historians and poets. Each
 edition gives the editors' base text with every variant kept under
 its manuscript siglum. CC BY 4.0, credit the Online Critical
 Pseudepigrapha and each edition's editor.
+
+**`digital-mishnah`** — **614 tractate texts / 37,744 mishnayot**: the
+Digital Mishnah Project's diplomatic transcriptions of the Mishnah's
+witnesses, the second-century code of Jewish law read from its
+manuscripts and early prints rather than from a printed vulgate — the
+Kaufmann codex (Budapest A50), Parma 3173, Cambridge Add. 470.1, Paris
+BnF hébreu 328–329, Maimonides' autograph of his Mishnah commentary
+(Bodleian Pococke 295), seventeen Cairo Genizah fragments, the Naples
+editio princeps of 1492 and the Vilna edition, and the Mishnah as the
+Talmud manuscripts carry it: Leiden Or. 4720 of the Palestinian
+Talmud, the Munich codex of the Babylonian Talmud (Cod. Hebr. 95,
+1342), the Hamburg codex and the Vatican manuscripts. One text per
+witness per tractate, across all six orders, each cited mishnah by
+mishnah so every witness lines up with the printed Mishnah and with
+the other witnesses of its tractate; the scribes' deletions,
+insertions and overwritings, damaged letters, the manuscripts' own
+numbering and their pointing are kept, the Hebrew exactly as written.
+A witness shelf beside `sefaria`'s Mishnah and the `mam` Bible, never
+merged with them. CC BY or CC BY-NC as each file states; the ten
+witness files that state no licence are held for private research
+only. Credit the Digital Mishnah Project (Hayim Lapin, the Meyerhoff
+Center for Jewish Studies, University of Maryland).
 
 **`ceipp-rongorongo`** — **25 objects / 314 lines / 15,273 coded
 glyphs**: the rongorongo inscriptions of Easter Island — every
