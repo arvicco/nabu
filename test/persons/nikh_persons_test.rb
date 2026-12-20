@@ -87,6 +87,8 @@ class NikhPersonsTest < Minitest::Test
     end
     refute Nabu::Adapters::Sjw.person_index_producer?, "sjw tags carry no person ids"
     refute Nabu::Adapters::Bibyeonsa.person_index_producer?
-    assert_equal %w[sillok goryeosa goryeosa-jeoryo], Nabu::Store::PersonIndex::AUTHORITIES.last(3)
+    nikh = %w[sillok goryeosa goryeosa-jeoryo]
+    assert_equal nikh, Nabu::Store::PersonIndex::AUTHORITIES & nikh,
+                 "the three NIKH authorities are registered, in this order (later authorities follow them)"
   end
 end
