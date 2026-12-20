@@ -1,0 +1,74 @@
+{
+ "type": "metadata",
+ "project": "dcclt",
+ "source": "http://oracc.org/dcclt",
+ "license": "This data is released under the CC0 license",
+ "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "more-info": "http://oracc.org/doc/opendata/",
+ "UTC-timestamp": "2026-06-26T20:52:24",
+ "config": {
+  "pathname": "dcclt",
+  "name": "Digital Corpus of Cuneiform Lexical Texts",
+  "abbrev": "DCCLT",
+  "project-type": "corpus",
+  "blurb": "Editions and translations of lexical texts (word lists and sign lists) from all periods of cuneiform writing Project directed by Niek Veldhuis at UC Berkeley and supported by the <a href=\"http://www.neh.gov\">National Endowment for the Humanities</a>.",
+  "public": "yes",
+  "options": {
+   "g2": "yes",
+   "v2": "yes",
+   "%sux": ". epsd2:sux epsd2/names:sux",
+   "%sux-x-emegir": ". epsd2:sux epsd2/names:sux",
+   "%sux-x-emesal": ". epsd2/emesal:sux-x-emesal epsd2/names:sux-x-emesal",
+   "%akk": ". dcclt/nineveh:akk-x-stdbab cams/gkab:akk-x-stdbab",
+   "%akk-x-oldbab": ". dcclt:akk cams/gkab:akk-x-stdbab epsd2/names",
+   "%akk-x-mbperi": ". .:akk",
+   "%akk-x-stdbab": ". .:akk .:akk-x-mbperi .:akk-x-oldbab dcclt/nineveh:akk-x-stdbab cams/gkab:akk-x-stdbab",
+   "atf-lem-extended": "yes",
+   "build-approved-policy": "catalog",
+   "build-outlined-policy": "Q",
+   "build-lex-data": "yes",
+   "catalog-build-policy": "local",
+   "cbd-mode": "mixed",
+   "cbd-lex-data": "yes",
+   "cbd-no-harvest": "epsd2 epsd2/emesal epsd2/names",
+   "cbd-oid": "yes",
+   "cbd-unify": "yes",
+   "cbd-with-all": "no",
+   "cbd-word-base": ".",
+   "cbd-word-phra": ".",
+   "outline-default-select": "true",
+   "outline-default-sort-fields": "period,subgenre,provenience",
+   "outline-default-sort-labels": "Time,Genre,Place",
+   "outline-default-catalog-fields": "designation,primary_publication,museum_no|excavation_no|accession_no,subgenre,subgenre_remarks,text_remarks",
+   "outline-default-catalog-widths": "10,15,20,20,7,25",
+   "outline-special-select": "true",
+   "outline-special-list-name": "outlined.lst",
+   "outline-special-sort-fields": "period,subgenre",
+   "outline-special-heading-template": "1 2",
+   "outline-special-catalog-fields": "designation,subgenre,keywords",
+   "outline-special-catalog-widths": "30,25,41",
+   "pager-back-button": "DCCLT Portal",
+   "pager-back-url": "http://oracc.museum.upenn.edu/dcclt",
+   "catalog-pleiades": "yes"
+  }
+ },
+ "formats": {
+  "atf": [
+   "P003756",
+   "P225908"
+  ],
+  "lem": [],
+  "tr-en": [],
+  "xtf": [
+   "P003756",
+   "P225908"
+  ]
+ },
+ "witnesses": {
+  "P225908": {
+   "is-witness-of": [
+    "dcclt:Q000024"
+   ]
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "type": "catalogue",
+ "project": "asbp/ninmed",
+ "source": "http://oracc.org/asbp/ninmed",
+ "license": "This data is released under the CC0 license",
+ "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "more-info": "http://oracc.org/doc/opendata/",
+ "UTC-timestamp": "2026-06-11T22:45:42",
+ "members": {
+  "P395407": {
+   "project": "asbp/ninmed",
+   "id_text": "P395407",
+   "unique_ID": "AMT 14/7+",
+   "museum_number": "-",
+   "accession_number": "K 04114 + K 17800",
+   "designation": "AMT 14/7+",
+   "sort_order": "08 Stomach",
+   "nme_chapter": "Stomach 4",
+   "bibliography": "Cadelli, Sualu, pp. 240-251",
+   "object": "tablet",
+   "findspot": "Nineveh",
+   "date": "7th century BC",
+   "museum": "British Museum",
+   "period": "Neo-Assyrian",
+   "textname": "Stomach 4, AMT 14/7+",
+   "trans": [
+    "en"
+   ]
+  },
+  "P403381": {
+   "project": "asbp/ninmed",
+   "id_text": "P403381",
+   "unique_ID": "W_K-18128",
+   "museum_number": "-",
+   "accession_number": "K 18128",
+   "designation": "K 18128",
+   "sort_order": "08 Stomach",
+   "nme_chapter": "Stomach unidentified",
+   "object": "tablet",
+   "findspot": "Nineveh",
+   "date": "7th century BC",
+   "museum": "British Museum",
+   "credits": "Created by Krisztián Simkó for the project \"Introducing Assyrian Medicine: Healthcare Fit for a King\" (NinMed), funded by the Wellcome Research Resources Grant, 2020-2023. Please cite this page as http://oracc.org/asbp/ninmed/P403381.",
+   "period": "Neo-Assyrian",
+   "textname": "Stomach unidentified, K 18128",
+   "public": "no",
+   "images": [],
+   "trans": [
+    "en"
+   ]
+  }
+ },
+ "summaries": {
+  "P395407": "<p id=\"P395407\">asbp/ninmed:P395407 = AMT 14/7+. Neo-Assyrian </p>",
+  "P403381": "<p id=\"P403381\">asbp/ninmed:P403381 = K 18128. Neo-Assyrian </p>"
+ }
+}

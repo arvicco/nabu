@@ -1,0 +1,315 @@
+{
+  "type": "cdl",
+  "project": "edlex",
+  "source": "http://oracc.org/edlex",
+  "license": "This data is released under the CC0 license",
+  "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "more-info": "http://oracc.org/doc/opendata/",
+  "UTC-timestamp": "2024-07-01T13:24:12",
+  "textid": "P225908",
+  "cdl": [
+    {
+      "node": "c",
+      "type": "text",
+      "id": "P225908.U0",
+      "cdl": [
+        {
+          "node": "d",
+          "subtype": "tablet",
+          "type": "object",
+          "ref": "P225908.x148.1",
+          "label": "x148"
+        },
+        {
+          "node": "d",
+          "subtype": "obverse",
+          "type": "surface",
+          "ref": "P225908.o.2",
+          "label": "o"
+        },
+        {
+          "node": "d",
+          "subtype": "column 1o '",
+          "type": "column",
+          "ref": "P225908.o.i_.3",
+          "n": "1",
+          "label": "o i'"
+        },
+        {
+          "node": "c",
+          "type": "discourse",
+          "subtype": "body",
+          "id": "P225908.U1",
+          "cdl": [
+            {
+              "node": "c",
+              "type": "sentence",
+              "implicit": "yes",
+              "id": "P225908.U2",
+              "label": "o i' 1'",
+              "cdl": [
+                {
+                  "node": "d",
+                  "type": "line-start",
+                  "ref": "P225908.4",
+                  "n": "1'",
+                  "label": "o i' 1'"
+                },
+                {
+                  "node": "l",
+                  "frag": "[x]",
+                  "id": "P225908.l08cda",
+                  "ref": "P225908.4.1",
+                  "inst": "%sux:x=",
+                  "f": {
+                    "lang": "sux",
+                    "form": "x",
+                    "delim": "",
+                    "gdl": [
+                      {
+                        "v": "x",
+                        "oid": "o0000601",
+                        "gdl_sign": "X",
+                        "id": "P225908.4.1.0",
+                        "breakStart": "1",
+                        "o": "]",
+                        "break": "missing",
+                        "breakEnd": "P225908.4.1.0"
+                      }
+                    ]
+                  },
+                  "props": [
+                    {
+                      "name": "field",
+                      "group": "env",
+                      "ngram": "-1",
+                      "ref": "P225908.4.1"
+                    },
+                    {
+                      "name": "discourse",
+                      "group": "env",
+                      "value": "body",
+                      "ngram": "-1",
+                      "ref": "P225908.4.1"
+                    }
+                  ]
+                },
+                {
+                  "node": "l",
+                  "frag": "⸢GAN⸣",
+                  "id": "P225908.l08cdb",
+                  "ref": "P225908.4.2",
+                  "inst": "%sux:GAN=",
+                  "f": {
+                    "lang": "sux",
+                    "form": "GAN",
+                    "gdl": [
+                      {
+                        "s": "GAN",
+                        "oid": "o0000197",
+                        "gdl_sign": "GAN",
+                        "id": "P225908.4.2.0",
+                        "break": "damaged",
+                        "queried": "1",
+                        "ho": "1",
+                        "hc": "1"
+                      }
+                    ]
+                  },
+                  "props": [
+                    {
+                      "name": "field",
+                      "group": "env",
+                      "ngram": "-1",
+                      "ref": "P225908.4.2"
+                    },
+                    {
+                      "name": "discourse",
+                      "group": "env",
+                      "value": "body",
+                      "ngram": "-1",
+                      "ref": "P225908.4.2"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "node": "c",
+              "type": "sentence",
+              "implicit": "yes",
+              "tag": "#auto",
+              "id": "P225908.U4",
+              "label": "o i' 2'",
+              "cdl": [
+                {
+                  "node": "d",
+                  "type": "line-start",
+                  "ref": "P225908.5",
+                  "n": "2'",
+                  "label": "o i' 2'"
+                },
+                {
+                  "node": "l",
+                  "frag": "šagan(LAK407b)",
+                  "id": "P225908.l08cdc",
+                  "ref": "P225908.5.1",
+                  "inst": "%sux:šagan(LAK407b)=",
+                  "f": {
+                    "lang": "sux",
+                    "form": "šagan(LAK407b)",
+                    "gdl": [
+                      {
+                        "q": "šagan(LAK407b)",
+                        "oid": "o0002456",
+                        "gdl_sign": "|U.GAN|",
+                        "id": "P225908.5.1.0",
+                        "break": "damaged",
+                        "gdl_remarked": "1",
+                        "ho": "1",
+                        "hc": "1",
+                        "qualified": [
+                          {
+                            "v": "šagan",
+                            "oid": "o0002456",
+                            "gdl_sign": "|U.GAN|"
+                          },
+                          {
+                            "s": "LAK407b",
+                            "oid": "o0002456",
+                            "gdl_sign": "|U.GAN|"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "props": [
+                    {
+                      "name": "field",
+                      "group": "env",
+                      "ngram": "-1",
+                      "ref": "P225908.5.1"
+                    },
+                    {
+                      "name": "discourse",
+                      "group": "env",
+                      "value": "body",
+                      "ngram": "-1",
+                      "ref": "P225908.5.1"
+                    }
+                  ]
+                },
+                {
+                  "node": "d",
+                  "type": "nonx",
+                  "ref": "P225908.6",
+                  "strict": "1",
+                  "extent": "rest",
+                  "scope": "column",
+                  "state": "missing"
+                },
+                {
+                  "node": "d",
+                  "subtype": "column 2o '",
+                  "type": "column",
+                  "ref": "P225908.o.ii_.7",
+                  "n": "2",
+                  "label": "o ii'"
+                }
+              ]
+            },
+            {
+              "node": "c",
+              "type": "sentence",
+              "implicit": "yes",
+              "tag": "#auto",
+              "id": "P225908.U6",
+              "label": "o ii' 1'",
+              "cdl": [
+                {
+                  "node": "d",
+                  "type": "line-start",
+                  "ref": "P225908.8",
+                  "n": "1'",
+                  "label": "o ii' 1'"
+                },
+                {
+                  "node": "l",
+                  "frag": "SIG₄",
+                  "id": "P225908.l08cdd",
+                  "ref": "P225908.8.1",
+                  "inst": "%sux:SIG₄=",
+                  "f": {
+                    "lang": "sux",
+                    "form": "SIG₄",
+                    "delim": "",
+                    "gdl": [
+                      {
+                        "s": "SIG₄",
+                        "oid": "o0000528",
+                        "gdl_sign": "SIG₄",
+                        "id": "P225908.8.1.0"
+                      }
+                    ]
+                  },
+                  "props": [
+                    {
+                      "name": "field",
+                      "group": "env",
+                      "ngram": "-1",
+                      "ref": "P225908.8.1"
+                    },
+                    {
+                      "name": "discourse",
+                      "group": "env",
+                      "value": "body",
+                      "ngram": "-1",
+                      "ref": "P225908.8.1"
+                    }
+                  ]
+                },
+                {
+                  "node": "l",
+                  "frag": "⸢LAK490⸣",
+                  "id": "P225908.l08cde",
+                  "ref": "P225908.8.2",
+                  "inst": "%sux:LAK490=",
+                  "f": {
+                    "lang": "sux",
+                    "form": "LAK490",
+                    "gdl": [
+                      {
+                        "s": "LAK490",
+                        "oid": "o0000384",
+                        "gdl_sign": "LAK490",
+                        "id": "P225908.8.2.0",
+                        "break": "damaged",
+                        "ho": "1",
+                        "hc": "1"
+                      }
+                    ]
+                  },
+                  "props": [
+                    {
+                      "name": "field",
+                      "group": "env",
+                      "ngram": "-1",
+                      "ref": "P225908.8.2"
+                    },
+                    {
+                      "name": "discourse",
+                      "group": "env",
+                      "value": "body",
+                      "ngram": "-1",
+                      "ref": "P225908.8.2"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

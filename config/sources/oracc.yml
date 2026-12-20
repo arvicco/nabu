@@ -51,6 +51,23 @@ oracc:
                    # audit vs held rinap/riao/ribo). EXPECTED SYNC DELTAS
                    # (owner-fired, no wired flip): ≈185 MB of new zips,
                    # ~7,712 new tablet docs + ~6,339 crawled -en siblings.
+                   # 2026-12 CC0 wave extended to 112: rinap/rinap2,
+                   # rinap/rinap5, adsd/adart1, adsd/adart3 (the Astronomical
+                   # Diaries), asbp/ninmed (the Nineveh Medical
+                   # Encyclopaedia), obel, edlex, btto, urap, cams/ludlul —
+                   # all CC0 verbatim in each zip's metadata.json
+                   # (2026-12-20). edlex DEFERS to dcclt for the 846 texts
+                   # dcclt already carries (Oracc::DEFERS_TO). Proxy portals
+                   # owning no texts (saao/knpp, saao/aebp, atae/nineveh,
+                   # atae/kalhu, tsae) and amgg (modern articles) are not
+                   # registered. EXPECTED SYNC DELTAS (owner-fired, no wired
+                   # flip): ≈110 MB of new zips; 2,061 new tablet docs
+                   # (rinap2 151, rinap5 346, adart1 89, adart3 156, ninmed
+                   # 158, obel 704, edlex 120, btto 132, urap 147, ludlul
+                   # 58) + up to 1,684 crawled -en siblings (tr-en: 151 +
+                   # 344 + 89 + 156 + 103 + 667 + 45 + 129, less missing
+                   # pages; edlex lists 13, all deferred or text-less, so
+                   # its fragments are fetched and skipped by rule).
   # Per-project HTTP zips (the first non-git fetch path); re-syncing is an
   # owner decision, not a scheduled one.
   sync_policy: manual

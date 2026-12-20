@@ -1695,6 +1695,18 @@ sources:
       "Decree": legal/law                        # 27
       "Votive Donation": dedicatory/votive       # 26
       "Seal inscription": mark/ownership         # 38 — seal legends name their owner
+      # The 2026-12 CC0 wave (counts = catalogue members of the new projects, 2026-12-20):
+      "Astronomical Diary": scholarly/astronomy  # 417 (adsd catalogue; 245 texts in adart1+3) — the
+      #   nightly observation records of the Babylon astronomers: astronomy is the record's
+      #   purpose, the market prices and events it also logs ride along (the "Astronomical" fold)
+      "Metrological": [lexical, scholarly/mathematics]  # 14 (btto) — lists of measures and their
+      #   units: a school list (lexical) whose content is metrology (the cdli "Lexical;
+      #   Mathematical" pair, which the semicolon split already folds this way)
+      "Lexical & Mathematical": [lexical, scholarly/mathematics]  # 5 (edlex) — the same pair
+      #   joined by "&", which the split does not cut
+      "Emesal Liturgy": [hymn-prayer/lament, ritual/liturgy]  # 704 (obel, the adapter's declared
+      #   project genre — Oracc::PROJECT_GENRES) — balag and eršemma laments sung by the gala
+      #   priests in Emesal: laments by form, set pieces of the temple liturgy by use
     deliberate:
       "Clay tablet inscription": "an object description, not a genre"  # 46 (P105-6)
   # -- metadata graduations (P100-1): fields read from metadata_json ------
