@@ -281,6 +281,11 @@ place_index_names(gazetteer, place_id, name_key)
    -- `pleiades:912855`, `tm:2788`, `cigs:…` — and each gazetteer's
    -- derive supersedes ONLY its own rows. accuracy (028, P76 U-4) is the
    -- CIGS 0–3 coordinate-accuracy grade, nullable, cigs-slice only.
+   -- An exact-NAME lookup on the place card searches Pleiades and the
+   -- slices in Query::Place::NAME_GAZETTEERS (the `syriaca` slice — the
+   -- Syriac Gazetteer's Syriac/Arabic/English toponyms), each only where
+   -- derived; every other slice answers by ref (`tm:2788`) or by its
+   -- place URI (http://syriaca.org/place/78) only.
    -- name_key rows are the exact-match keys (whole title + "/"-variant
    -- segments, Unicode-case-folded IN RUBY at derive time — SQLite
    -- lower() is ASCII-only; Nabu::Pleiades.title_keys is the one shared

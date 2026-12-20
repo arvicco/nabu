@@ -67,6 +67,13 @@ module Nabu
       # agreed key) and the captured findspot-text paths the unlinked tail
       # scans.
       ID_PATH = "$.place.pleiades"
+
+      # The gazetteer slices an exact-name lookup searches beside Pleiades,
+      # each only where derived, its cards after the Pleiades ones: the
+      # Syriac Gazetteer, whose Syriac and Arabic toponyms Pleiades lacks.
+      # The other slices (tm, cigs, chgis, thurayya, …) answer by ref only.
+      # const: the roster of name-searched slices, not a corpus claim
+      NAME_GAZETTEERS = %w[syriaca].freeze
       TEXT_PATHS = ["$.place.ancient", "$.place.modern", "$.place.settlement", "$.findspot"].freeze
 
       def initialize(catalog:, pleiades: nil, place_shelf_dir: nil)
@@ -90,7 +97,14 @@ module Nabu
         end
 
         id = Nabu::Pleiades.ref_id(term)
-        id ? by_id(id) : by_title(term)
+        return by_id(id) if id
+
+        # Another gazetteer's place URI (http://syriaca.org/place/78) is
+        # that gazetteer's ref, read through the one place-ref reader.
+        url_refs = term.match?(%r{\Ahttps?://}) ? Nabu::PlaceRefs.ids(term) : []
+        return by_ref(*url_refs.first) if url_refs.size == 1
+
+        by_title(term)
       end
 
       private
@@ -119,10 +133,7 @@ module Nabu
         place = gazetteer_resolver(namespace)&.place(id)
         tail_term = place&.title
         Result.new(
-          cards: [Card.new(pleiades_id: nil, place: place, holdings: [],
-                           dossiers: dossiers_for(namespace, id), ref: "#{namespace}:#{id}",
-                           axis_holdings: axis_holdings(namespace, id),
-                           equivalences: equivalences_for(namespace, id))],
+          cards: [ref_card(namespace, id, place)],
           dump_loaded: !place.nil?,
           unlinked_term: tail_term, unlinked: tail_term ? unlinked(tail_term) : []
         )
@@ -163,12 +174,17 @@ module Nabu
       end
 
       def by_title(name)
-        if @pleiades.nil?
+        named = NAME_GAZETTEERS.flat_map do |namespace|
+          populated_resolver(namespace)&.titled(name).to_a.map { |place| [namespace, place] }
+        end
+        if @pleiades.nil? && named.empty?
           raise Error, "place: name lookup needs the gazetteer dump on disk — " \
                        "run `nabu sync pleiades` (a numeric Pleiades id still counts holdings)"
         end
-        matches = @pleiades.titled(name)
-        raise Error, "no place titled #{name.inspect} in the gazetteer (exact title match)" if matches.empty?
+        matches = @pleiades ? @pleiades.titled(name) : []
+        if matches.empty? && named.empty?
+          raise Error, "no place titled #{name.inspect} in the gazetteer (exact title match)"
+        end
 
         Result.new(
           cards: matches.map do |place|
@@ -176,9 +192,22 @@ module Nabu
                      dossiers: dossiers_for("pleiades", place.id), ref: "pleiades:#{place.id}",
                      axis_holdings: axis_holdings("pleiades", place.id),
                      equivalences: equivalences_for("pleiades", place.id))
-          end,
-          dump_loaded: true, unlinked_term: name, unlinked: unlinked(name)
+          end + named.map { |namespace, place| ref_card(namespace, place.id, place) },
+          dump_loaded: !@pleiades.nil?, unlinked_term: name, unlinked: unlinked(name)
         )
+      end
+
+      # A card for a non-pleiades place: its axis lane, dossiers and
+      # crosswalk equivalences (the metadata lane is pleiades-keyed).
+      def ref_card(namespace, id, place)
+        Card.new(pleiades_id: nil, place: place, holdings: [],
+                 dossiers: dossiers_for(namespace, id), ref: "#{namespace}:#{id}",
+                 axis_holdings: axis_holdings(namespace, id),
+                 equivalences: equivalences_for(namespace, id))
+      end
+
+      def populated_resolver(namespace)
+        Nabu::Store::PlaceIndex.resolver(@catalog, gazetteer: namespace)
       end
 
       # The crosswalk's asserted equivalences for (+namespace+, +id+) —

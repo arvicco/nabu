@@ -99,4 +99,23 @@ class PlaceRefsTest < Minitest::Test
     refute glob_match?("tm:28100", "tm", "2810"), "a mint is its own whole token"
     refute glob_match?("cigs:GIRSU", "cigs", "GIR")
   end
+
+  # -- syriaca: the Syriac Gazetteer's place URIs and mints --------------------
+
+  def test_syriaca_place_uris_parse_in_every_spelling
+    %w[http://syriaca.org/place/78 https://syriaca.org/place/78 http://syriaca.org/place/78/tei
+       syriaca:78].each do |ref|
+      assert_equal [%w[syriaca 78]], Nabu::PlaceRefs.ids(ref), ref
+    end
+  end
+
+  def test_syriaca_person_and_work_uris_are_not_places
+    assert_empty Nabu::PlaceRefs.ids("http://syriaca.org/person/10 http://syriaca.org/work/8503")
+  end
+
+  def test_ref_globs_match_syriaca_urls_and_never_a_longer_id
+    assert glob_match?("http://syriaca.org/place/78", "syriaca", "78")
+    assert glob_match?("syriaca:78", "syriaca", "78")
+    refute glob_match?("http://syriaca.org/place/781", "syriaca", "78")
+  end
 end

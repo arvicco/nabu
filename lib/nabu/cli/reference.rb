@@ -233,7 +233,10 @@ module Nabu
       tm/cigs resolve through their own derived index slices), or an EXACT
       place title, matched case-insensitively against the dump — "Segesta"
       works, "Seges" does not (exact only, by design). Homonym titles
-      print one card each.
+      print one card each. A name also searches the Syriac Gazetteer
+      slice (`nabu sync syriaca` — Syriac, Arabic and English toponyms),
+      its cards after the Pleiades ones; a syriaca.org place URI is its
+      ref.
 
       The card: title, Pleiades id, place types, the attested time-period
       span, and the representative point (lat, lon — display only; no maps,
@@ -262,6 +265,7 @@ module Nabu
         nabu place https://pleiades.stoa.org/places/462281   # same
         nabu place tm:2788          # Pompeii through the TM gazetteer slice
         nabu place cigs:GIR         # Girsu through the CIGS slice
+        nabu place ܐܘܪܗܝ            # Edessa by its Syriac name (the syriaca slice)
         nabu place mine kanripo --dry-run   # Q9: census Han place-name hits (writes nothing)
         nabu place mine kanripo             # mine place-candidate edges into the links journal
         nabu place mine report kanripo      # review the mined candidates, ranked by document spread
