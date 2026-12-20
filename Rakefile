@@ -899,6 +899,11 @@ end
 # INFORMATIONAL, never fails: the newest embed stamp in vectors.sqlite3
 # held against the newest source addition (first succeeded ledger run);
 # a gap past the threshold prints one NOTE line. No vectors/ledger skips.
+# And the acquisition-board shape probe (Nabu::Ops::AcquisitionShapeCheck):
+# a segment section dated from the 2026-12-20 rulings on lacking its opening
+# tables or its closing basket, or a ladder candidate without its share
+# before 1500 and its text quality, fails, named; an older ladder prints
+# one NOTE line. No board skips.
 # And the idle-approval probe (Nabu::Ops::RunApprovalCheck) — also
 # INFORMATIONAL: a run approval in force with no run ever started under it,
 # for a scope not complete, prints one NOTE line. No approvals prints nothing.
@@ -910,6 +915,7 @@ namespace :boards do
     require_relative "lib/nabu/ops/watch_list_check"
     require_relative "lib/nabu/ops/phase_register_check"
     require_relative "lib/nabu/ops/acquisition_check"
+    require_relative "lib/nabu/ops/acquisition_shape_check"
     require_relative "lib/nabu/ops/queue_groom_check"
     require_relative "lib/nabu/ops/tooling_check"
     require_relative "lib/nabu/ops/source_readiness_check"
@@ -960,6 +966,10 @@ namespace :boards do
       suspensions: Nabu::Ops::RailPlan.suspensions(rail_registry), crawl_activity: crawl_activity
     ).run
     acquisition.findings.each { |finding| puts "STALE  acquisition #{finding}" }
+
+    shape = Nabu::Ops::AcquisitionShapeCheck.new(boards_dir: dir).run
+    shape.findings.each { |finding| puts "STALE  acquisition shape #{finding}" }
+    shape.notes.each { |note| puts "NOTE  acquisition shape: #{note}" }
 
     groom = Nabu::Ops::QueueGroomCheck.new(boards_dir: dir).run
     groom.findings.each { |finding| puts "STALE  #{finding}" }
@@ -1035,6 +1045,7 @@ namespace :boards do
     failures << "#{incidents.findings.size} status-less incident row(s)" unless incidents.clean?
     failures << "#{decisions.findings.size} parked ruled decision row(s)" unless decisions.clean?
     failures << "#{acquisition.findings.size} acquisition-duty finding(s)" unless acquisition.clean?
+    failures << "#{shape.findings.size} acquisition-board shape finding(s)" unless shape.clean?
     failures << "#{groom.findings.size} ungroomed queue row(s)" unless groom.clean?
     failures << "#{tooling.findings.size} tooling-duty finding(s)" unless tooling.clean?
     failures << "#{readiness.findings.size} never-synced source(s)" unless readiness.clean?
@@ -1063,6 +1074,7 @@ namespace :boards do
     end
     puts "boards:check — acquisition duties current (segment named, rail fresh, roster suspensions match)" if
       acquisition.clean?
+    puts "boards:check — acquisition board in its ruled shape (segment parts, ladder columns)" unless shape.skipped
     puts "boards:check — #{groom.summary} (phase-register cross-check clean)" unless groom.skipped
     if tooling.skipped
       puts "boards:check — no tooling board on this box; tooling probe skipped"
