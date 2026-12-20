@@ -4,7 +4,7 @@ require_relative "normalize"
 
 module Nabu
   # A pure READ seam over Unicode's Unikemet.txt (P65-2): the normative
-  # Egyptian Hieroglyph data file of the UCD — 5,067 signs at 17.0 with
+  # Egyptian Hieroglyph data file of the UCD — 5,067 signs at 18.0 with
   # Gardiner-plus catalog codes, descriptions, functions, phonetic values,
   # and the JSesh/Hieroglyphica/IFAO concordances — the Egyptian analogue
   # of Unihan, and the sign spine of the P65-2 `nabu char` Egyptian card.
@@ -13,7 +13,7 @@ module Nabu
   # canonical/unikemet/Unikemet.txt, landed by `nabu sync unikemet`.
   #
   # Line grammar (the Unihan tag format): `U+xxxxx<TAB>kEH_Field<TAB>value`,
-  # `#` comments. Census at 17.0 (fixture README): every (codepoint, field)
+  # `#` comments. Census at 18.0 (fixture README): every (codepoint, field)
   # pair is unique — fields are scalar — and kEH_JSesh codes are globally
   # unique, so the Gardiner-style code lane is a deterministic single hit.
   # An absent field is nil on the record (kEH_Core absent = the upstream

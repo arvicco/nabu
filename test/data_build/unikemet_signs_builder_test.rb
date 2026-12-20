@@ -39,6 +39,16 @@ class UnikemetSignsBuilderTest < Minitest::Test
     end
   end
 
+  # The dataset cites the release it was built from — the adapter's
+  # versioned pin, never /UCD/latest/ (which moves at every release).
+  def test_the_citation_names_the_pinned_release
+    Dir.mktmpdir do |root|
+      result, = build!(root)
+      assert_equal Nabu::Adapters::Unikemet::DUMP_URL,
+                   result.citations.first.fields["howpublished"]
+    end
+  end
+
   def test_a_missing_cone_refuses_with_a_sync_hint
     Dir.mktmpdir do |root|
       error = assert_raises(Nabu::DataBuild::Error) do

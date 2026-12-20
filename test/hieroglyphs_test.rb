@@ -4,7 +4,7 @@ require "test_helper"
 require "tmpdir"
 
 # Nabu::Hieroglyphs + Adapters::Unikemet (P65-2): the Egyptian sign spine as
-# a feature module — Unicode 17's Unikemet.txt (5,067 signs, the normative
+# a feature module — Unicode 18's Unikemet.txt (5,067 signs, the normative
 # UCD data file, the Egyptian analogue of Unihan) read into a pure seam:
 # glyph/codepoint → sign record, Gardiner-style (kEH_JSesh) code → sign.
 # Trimmed-real fixture (test/fixtures/unikemet/README.md).
@@ -23,6 +23,20 @@ class HieroglyphsTest < Minitest::Test
     refute_nil entry, "unikemet must be registered in config/sources/"
     assert entry.feature_module?
     assert_equal "manual", entry.sync_policy
+  end
+
+  # The pin is a VERSIONED release URL (immutable), never /latest/: a new
+  # Unicode release is a new pin.
+  def test_the_pin_is_the_versioned_unicode_18_release
+    assert_equal "https://www.unicode.org/Public/18.0.0/ucd/Unikemet.txt",
+                 Nabu::Adapters::Unikemet::DUMP_URL
+    assert_equal Nabu::Adapters::Unikemet::DUMP_URL, Nabu::Adapters::Unikemet.manifest.upstream_url
+  end
+
+  def test_the_fixture_is_cut_from_the_pinned_release
+    assert_equal "# Unikemet-18.0.0.txt", File.foreach(FIXTURE).first.chomp
+    assert_equal "N046", signs.sign_for_codepoint("U+13EC7").unik,
+                 "18.0 dropped the \"HJ \" prefix from kEH_UniK"
   end
 
   def test_manifest_records_the_unicode_license_verbatim

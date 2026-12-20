@@ -7,13 +7,13 @@
 # HieroCard query (test/query/hiero_card_test.rb).
 source: unikemet
 adapter_test:
-retrieved: 2026-08-09
+retrieved: 2026-12-20
 files:
   - path: Unikemet.txt
     refetchable: false
     provenance: local-trim
-    reason: header comment block (lines 1-32) + the complete U+13000/U+1305D/U+13143/U+13171/U+13216/U+13460 sign blocks, byte-verbatim from the 1,482,071-byte Unikemet-17.0.0.txt — covers core/legacy/default kEH_Core, a description-less legacy sign, kEH_AltSeq, kEH_FVal phonemogram + logogram, an Extended-A codepoint, and N35 (attested in the aes fixture); re-acquiring = fetch the versioned URL and re-grep the same codepoints
-    upstream: https://www.unicode.org/Public/17.0.0/ucd/Unikemet.txt
-    copied: 2026-08-09
+    reason: header comment block (lines 1-32) + the complete U+13000/U+1305D/U+13143/U+13171/U+13216/U+13460/U+13EC7 sign blocks, byte-verbatim from the 1,474,905-byte Unikemet-18.0.0.txt — covers core/legacy/default kEH_Core, a description-less legacy sign, kEH_AltSeq, kEH_FVal phonemogram + logogram, Extended-A codepoints, N35 (attested in the aes fixture) and N46 (the tla-hf <g> escape); re-acquiring = fetch the versioned URL and re-grep the same codepoints
+    upstream: https://www.unicode.org/Public/18.0.0/ucd/Unikemet.txt
+    copied: 2026-12-20
     whole: false
-    trim: 6 of 5,067 codepoints (P65-2, the Nabu::Hieroglyphs seam)
+    trim: 7 of 5,067 codepoints (P65-2, the Nabu::Hieroglyphs seam)

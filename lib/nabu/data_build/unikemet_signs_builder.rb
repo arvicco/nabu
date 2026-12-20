@@ -22,6 +22,10 @@ module Nabu
       CONE = "unikemet"
       DATA_FILE = "Unikemet.txt"
       BIB_KEY = "unikemet"
+      # The release the table is built from — the unikemet adapter's
+      # versioned pin (Adapters::Unikemet::DUMP_URL, kept equal by the
+      # builder test), never /UCD/latest/, which moves at every release.
+      SOURCE_URL = "https://www.unicode.org/Public/18.0.0/ucd/Unikemet.txt"
 
       # Unikemet tag → output column; multi-occurrence tags join with ";".
       TAG_COLUMNS = {
@@ -103,7 +107,7 @@ module Nabu
           key: BIB_KEY, type: "misc",
           fields: {
             "title" => "Unikemet — Unicode data references for Egyptian Hieroglyphs",
-            "howpublished" => "https://www.unicode.org/Public/UCD/latest/ucd/Unikemet.txt",
+            "howpublished" => SOURCE_URL,
             "note" => "Unicode License V3 (permissive); every column is a verbatim tag value"
           }
         )

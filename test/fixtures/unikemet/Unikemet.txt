@@ -1,6 +1,6 @@
-# Unikemet-17.0.0.txt
-# Date: 2025-07-21
-# © 2025 Unicode®, Inc.
+# Unikemet-18.0.0.txt
+# Date: 2026-05-19
+# © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
 #
@@ -79,7 +79,7 @@ U+13EC7	kEH_Core	C
 U+13EC7	kEH_Desc	The sky with a star below it, connected with a vertical line.
 U+13EC7	kEH_Func	Classifier dark/darkness
 U+13EC7	kEH_FVal	snk
-U+13EC7	kEH_UniK	HJ N046
+U+13EC7	kEH_UniK	N046
 U+13EC7	kEH_JSesh	N46
 U+13EC7	kEH_HG	N46
 U+13EC7	kEH_IFAO	261,6

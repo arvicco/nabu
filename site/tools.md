@@ -387,7 +387,7 @@ Wiktionary's sense glosses (𒊬: "orchard", "to write (on), inscribe" —
 the kaikki Sumerian shelf), variant forms, and how often each spelled
 value actually occurs across the held tablet corpora. An **Egyptian
 hieroglyph** (`nabu char 𓅃`, or
-by Gardiner-style code `nabu char G5`) gets the Unicode 17 Unikemet
+by Gardiner-style code `nabu char G5`) gets the Unicode 18 Unikemet
 card: catalog code, description, function, phonetic value, the
 JSesh/Hieroglyphica/IFAO concordances, and the sign's attestation across
 the held AES corpus's sign annotations. An ambiguous value lists every
