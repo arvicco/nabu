@@ -83,6 +83,16 @@ module Nabu
                                                        urn: urn, path: path)
       end
 
+      # The reading units of one <div type="edition"> element, by the
+      # citation scheme and text discipline above, collisions already
+      # disambiguated: [citation, text, annotations] triples in document
+      # order (empty when the edition carries no Ethiopic reading text).
+      # The seam the manuscript records reuse for their transcriptions
+      # (Adapters::BetamasaheftMsParser), so both shelves cite alike.
+      def edition_units(edition)
+        disambiguate_collisions(collect_units(edition)).map { |u| [u.citation, u.text, u.annotations] }
+      end
+
       private
 
       def read_xml(path)

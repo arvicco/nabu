@@ -1,0 +1,68 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file is a WHOLE byte-identical upstream copy. The records come from
+# BetaMasaheft/Manuscripts; authority/places/ from BetaMasaheft/Places;
+# authority/institutions/ from BetaMasaheft/Institutions (the canonical
+# layout the adapter fetches). adapter_test is null — the source-specific
+# test pins ids/counts/snippets a full refetch would not false-fail.
+source: betamasaheft-manuscripts
+adapter_test:
+retrieved: 2026-12-20
+files:
+  - path: LondonBritishLibrary/orient/BLorient666.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Manuscripts/master/LondonBritishLibrary/orient/BLorient666.xml
+    whole: true
+    trim: none
+  - path: LondonBritishLibrary/orient/BLorient557.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Manuscripts/master/LondonBritishLibrary/orient/BLorient557.xml
+    whole: true
+    trim: none
+  - path: Abennat/MSL008.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Manuscripts/master/Abennat/MSL008.xml
+    whole: true
+    trim: none
+  - path: RomeALincei/ANLcr50.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Manuscripts/master/RomeALincei/ANLcr50.xml
+    whole: true
+    trim: none
+  - path: DabraSahl/ADSfragm16.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Manuscripts/master/DabraSahl/ADSfragm16.xml
+    whole: true
+    trim: none
+  - path: RIE/newinscriptions/RIE68.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Manuscripts/master/RIE/newinscriptions/RIE68.xml
+    whole: true
+    trim: none
+  - path: RIE/RIE276.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Manuscripts/master/RIE/RIE276.xml
+    whole: true
+    trim: none
+  - path: Manchester/JRyl15.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Manuscripts/master/Manchester/JRyl15.xml
+    whole: true
+    trim: none
+  - path: repo.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Manuscripts/master/repo.xml
+    whole: true
+    trim: none
+  - path: authority/places/4001-5000/LOC4639Matara.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Places/master/4001-5000/LOC4639Matara.xml
+    whole: true
+    trim: none
+  - path: authority/places/3001-4000/LOC3577Gondar.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Places/master/3001-4000/LOC3577Gondar.xml
+    whole: true
+    trim: none
+  - path: authority/institutions/INS0001-INS0100/INS00001BL.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Institutions/master/INS0001-INS0100/INS00001BL.xml
+    whole: true
+    trim: none
+  - path: authority/institutions/INS0301-INS0400/INS0330DDQ.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Institutions/master/INS0301-INS0400/INS0330DDQ.xml
+    whole: true
+    trim: none
+  - path: authority/institutions/new/INS0972MahdaraSebhat.xml
+    url: https://raw.githubusercontent.com/BetaMasaheft/Institutions/master/new/INS0972MahdaraSebhat.xml
+    whole: true
+    trim: none

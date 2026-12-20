@@ -3994,6 +3994,55 @@ sources:
       "Commonplace books": "a compilation format, co-tagged with its contents' genres (1 · AAT 300027093)"
       "Maps": "a non-textual object type (1 · AAT 300028094)"
       "Drawings": "a non-textual object type (1 · AAT 300033973)"
+  betamasaheft-manuscripts:  # census 2026-12-20 over the 20,553 BY-SA records: the project's own
+    # textClass keywords (scheme #ethioauthlist, 74 distinct keys, several per record; counts =
+    # records). The period keys (Aks, PreAks, Paks1, Paks2, ZaMa, Gon, MoPe) never reach this
+    # facet — the parser moves them to metadata periods. The tail is uncovered by design
+    # (`vocabulary: open`): rare keys are read at the next census.
+    facet: genre
+    vocabulary: open
+    map:
+      "Liturgy": ritual/liturgy                  # 898
+      "Missal": ritual/liturgy                   # 123 — the Ethiopian Qǝddase book
+      "Lectionary": ritual/liturgy               # 29
+      "RitualsAndRites": ritual                  # 120 — how the rites run, form unspecified
+      "Rituals": ritual                          # 89
+      "Chants": ritual/chant                     # 183 — the Dǝggʷa/zemā chant books
+      "Hagiography": hagiography                 # 756 — lives, acts and miracles of saints
+      "Miracle": hagiography                     # 253 — the miracle collections (Taʾammǝra Māryām)
+      "Prayers": hymn-prayer/prayer              # 581
+      "Poetry": literary/poetry                  # 547 — mostly the hymnic malkǝʾ / salām poetry
+      "Qene": literary/poetry                    # 14 — the qǝne poetic genre
+      "Magic": magic                             # 416 — the protective (magic) scrolls and texts
+      "Asmat": magic                             # 136 — the "names" prayers of the magic literature
+      "Bible": scripture                         # 494
+      "OldTestament": scripture                  # 390
+      "NewTestament": scripture                  # 336
+      "Apocrypha": scripture                     # 466 — Enoch, Jubilees …: the canon of the Ethiopian
+      #                                            church holds them; the hmml "Apocrypha" precedent
+      "Homily": sermon/homily                    # 304
+      "Commentary": exegesis                     # 90 — the andǝmta commentaries on scripture
+      "Theology": theology                       # 173
+      "HistoryAndHistoriography": historiography   # 113
+      "Chronicles": historiography/chronicle     # 29 — the royal chronicles
+      "Chronography": scholarly/astronomy        # 98 — computus (Bāḥra ḥassab): the calendar reckoning
+      "Letter": letter                           # 134
+      "CanonLaw": legal/law                      # 69 — the Fǝtḥa nagaśt and the synodal canons
+      "LegalDocument": legal                     # 23 — land grants and other instruments
+      "Vocabulary": lexical/word-list            # 44 — the sawāsǝw glossaries
+      "Medicine": scholarly/medicine             # 23
+      "Divination": divination                   # 13
+    deliberate:
+      "ChristianLiterature": "a tradition label on 3,459 records, not a genre — co-tagged with the genre"
+      "AmharicLiterature": "a language-of-composition label (227), not a genre"
+      "Translation": "a provenance label (190: translated from Arabic/Greek), not a genre"
+      "MonasticLiterature": "a milieu label (79), not a genre"
+      "BetaEsraelLiterature": "a community label (46), not a genre"
+      "IslamicLiterature": "a tradition label (13), not a genre"
+      "TigrinyaLiterature": "a language-of-composition label (7), not a genre"
+      "ChristianContent": "a content label (40), not a genre"
+      "Religion": "a subject label (34), not a genre"
+      "Other": "upstream's own residual (50), no claim"
   bu-ajami:          # census: 80 docs, 2026-10-14 — upstream's own form labels;
     facet: genre      # the identity-grade fold (poetry means poetry)
     map:

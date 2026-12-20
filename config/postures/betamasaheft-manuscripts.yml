@@ -1,0 +1,20 @@
+sources:
+  betamasaheft-manuscripts:
+    # kind: machine-postured — the betamasaheft-manuscripts keyword fold in kind_map.yml (open vocabulary).
+    lect: {posture: identity, note: "per-unit gez/amh from the quotation's xml:lang, else the
+        msItem's textLang, else gez; annotation languages (en, de, it …) on Ethiopic-script
+        text fall back to gez. Tigrinya (ti) and Tigre (tig) quotations (116 units in the
+        2026-12-20 tree) skip by rule, named per document, until the registry holds tir and
+        tig. Declared coarse: no stages"}
+    dating: {posture: dated, note: "registered betamasaheft-manuscripts => :structured in
+        Store::TimelineBuilder::MetadataDates::SHAPES — each record's origDate envelope
+        (when / notBefore / notAfter over every msPart; ISO astronomical years converted to
+        historical, no year 0), artifact class, evidence and cert in the date hash and the raw;
+        12,401 of 20,553 records. The period keywords (Aks … MoPe) ride metadata periods and
+        band nothing; hand dates are not read"}
+    places: {posture: named, note: "the same :structured registration reads the metadata
+        place — the first origPlace whose ref the Places (LOC) or Institutions (INS) records
+        resolve: the record's name, its own WGS84 point when it has one (with its cert), the
+        BM id; a wd: ref mints wikidata:. The repository (where the manuscript is now) rides
+        metadata and the repository facet, never the origin"}
+    script: {posture: implied, note: "Ethiopic (Fidäl): only Ethiopic-script units are taken"}

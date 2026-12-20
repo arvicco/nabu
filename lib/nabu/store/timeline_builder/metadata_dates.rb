@@ -117,6 +117,13 @@ module Nabu
           "ben-yehuda" => :structured, # upstream's period band of the person whose Hebrew it is
           #                               (900–1700; the ancient band open below, to 900), class
           #                               composition — the dump carries no finer date
+          "betamasaheft-manuscripts" => :structured, # each record's origDate envelope (when /
+          #                                          notBefore / notAfter over every msPart,
+          #                                          ISO astronomical years → historical; evidence
+          #                                          + cert ride the date hash and the raw); place =
+          #                                          the origPlace's Places/Institutions record —
+          #                                          its name + its OWN WGS84 point; the
+          #                                          repository is never the origin
           "bfm" => :iso_keys,
           "bg-wikisource" => :structured,
           "biblia-medieval" => :structured, # each manuscript's copying date as the project's

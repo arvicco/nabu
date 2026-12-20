@@ -1,0 +1,17 @@
+betamasaheft-manuscripts:   # 02-sources row 590
+  adapter: Nabu::Adapters::BetamasaheftManuscripts
+  adopted: "2026-12-20"
+  axes: [ethiopic]
+  wired: false   # until the first real sync is verified
+  # Beta maṣāḥǝft Manuscripts (Hiob-Ludolf-Zentrum, Univ. Hamburg): one TEI
+  # catalogue record per manuscript, inscription or scroll, plus the Places
+  # and Institutions authority records the records point into (fetched
+  # under authority/). Document = record (20,553 with the in-file CC BY-SA
+  # grant; 17,871 catalogue-only, text_layer none); passage = an Ethiopic
+  # quotation (incipit, explicit, colophon, addition) or a unit of a
+  # transcription in the body (23,380 in the dry parse of 2026-12-20).
+  # Dated from origDate (12,401 records), placed from origPlace through the
+  # authority records. 194 non-record files and 10 CC BY-NC records skip by
+  # rule. LICENSE: the per-document in-file BY-SA grant -> attribution.
+  # A living catalogue (weekly pushes) -> re-syncs are owner-fired.
+  sync_policy: manual
