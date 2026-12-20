@@ -50,14 +50,23 @@ module Nabu
       # announced "… and N more" — never a silent cut.
       RENDER_CAP = 10
 
+      # The trigger the restored library's state is recorded under.
+      STATE_TRIGGER = "rebuild (drill)"
+
       Report = Data.define(
         :target, :machine_root, :backup, :rebuild_quarantined,
         :quarantine_by_source, :rebuild_collided,
         :verify_clean, :golden_found, :golden_lost, :golden_skipped,
         :source_counts, :restored_counts,
         :lects_match, :links_match, :grants_quiet, :creep_quiet,
-        :verify_issues, :source_deltas
+        :verify_issues, :source_deltas, :library_state
       ) do
+        # +library_state+: the restored library's citable state, recorded
+        # by the rebuild's own close (Ops::RebuildEntry); nil when none.
+        def initialize(library_state: nil, **fields)
+          super
+        end
+
         # Verify must be clean, no golden query may be lost, and — when the
         # live catalog was available to compare — the restored counts must
         # match it. Quarantines are NOT a failure when the counts oracle is
@@ -95,6 +104,7 @@ module Nabu
           lines << "  rebuild    quarantined #{rebuild_quarantined} document(s)" \
                    "#{" · #{rebuild_collided} URN COLLISION(S) — minting defect" if rebuild_collided.positive?}"
           lines.concat(quarantine_lines(capped))
+          lines << "  state      library state #{library_state.label}" if library_state
           lines << "  verify     #{verify_clean ? 'clean' : 'FAILED'}"
           lines.concat(verify_issue_lines(capped))
           lines << "  golden     #{golden_found} found, #{golden_lost} lost, #{golden_skipped} skipped"
@@ -231,6 +241,7 @@ module Nabu
         restored = restored_config(machine)
 
         rebuild = rebuild_restored(restored)
+        state = RebuildEntry.record_state!(config: restored, trigger: STATE_TRIGGER)
         verify = verify_restored(restored)
         golden = replay_golden(restored)
         restored_counts = read_counts(restored.catalog_path)
@@ -256,7 +267,8 @@ module Nabu
           creep_quiet: creep_quiet?(restored),
           # P74 — the evidence a failing drill hands over:
           verify_issues: verify.issues,
-          source_deltas: source_deltas(source_counts, restored_counts, restored)
+          source_deltas: source_deltas(source_counts, restored_counts, restored),
+          library_state: state
         )
         persist_evidence!(report)
         report
@@ -428,8 +440,10 @@ module Nabu
         db&.disconnect
       end
 
+      # Through the rebuild command's own entry (Ops::RebuildEntry), so the
+      # drill rehearses the rebuild `nabu rebuild` runs.
       def rebuild_restored(restored)
-        Rebuild.new(config: restored, registry: SourceRegistry.load(restored.sources_path)).run
+        RebuildEntry.rebuilder(config: restored, registry: SourceRegistry.load(restored.sources_path)).run
       end
 
       def verify_restored(restored)

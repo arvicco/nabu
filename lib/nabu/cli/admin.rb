@@ -90,8 +90,8 @@ module Nabu
         return rebuild_incremental(config, registry, parse_workers)
       end
 
-      rebuilder = Nabu::Rebuild.new(config: config, registry: registry, full_links: options[:full_links],
-                                    parse_workers: parse_workers)
+      rebuilder = Nabu::Ops::RebuildEntry.rebuilder(config: config, registry: registry,
+                                                    full_links: options[:full_links], parse_workers: parse_workers)
       plan = rebuilder.plan
       # The full rebuild's preflight (Ops::RebuildPreflight): the priced
       # stage plan, the drop-first disk arithmetic and the writers — read

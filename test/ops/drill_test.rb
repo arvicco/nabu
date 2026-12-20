@@ -59,6 +59,23 @@ class DrillTest < Minitest::Test
     end
   end
 
+  # The drill's rebuild goes through the rebuild command's own entry, and
+  # closes the same way: the restored library's citable state is recorded
+  # in the restored ledger and named in the report.
+  def test_drill_records_the_restored_library_state
+    Dir.mktmpdir("nabu-drill-work") do |workspace|
+      report = Nabu::Ops::Drill.new(config: live_config, workspace: workspace).run
+
+      refute_nil report.library_state, "the restored rebuild records its library state"
+      assert_match(/^  state      library state #{report.library_state.id} /, report.render)
+      ledger = Nabu::Store.connect(File.join(report.machine_root, "local", "history.sqlite3"), readonly: true)
+      assert_equal [report.library_state.id], ledger[:library_states].where(trigger: "rebuild (drill)")
+                                                                     .select_map(:state_id)
+    ensure
+      ledger&.disconnect
+    end
+  end
+
   # Found on the first LIVE drill (2026-07-07): the real corpus carries 9,316
   # honest quarantines (text-less papyri stubs etc.), and a faithful restore
   # REPRODUCES them — the drill must not read that as "not restorable". The
