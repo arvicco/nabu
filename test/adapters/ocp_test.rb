@@ -30,7 +30,7 @@ class OcpTest < Minitest::Test
   ENOCH_GRC = "urn:nabu:ocp:1en.greek"
   ENOCH_LAT = "urn:nabu:ocp:1en.latin-fragments"
   PSSSOL = "urn:nabu:ocp:psssol.greek"
-  Q548 = "urn:nabu:ocp:4q548.aramaic"
+  QUMRAN_4Q548 = "urn:nabu:ocp:4q548.aramaic"
   PS151 = "urn:nabu:ocp:ps151.polyglot-hebrew-greek-latin"
   THEOPH = "urn:nabu:ocp:theoph.greek-and-english.grc"
   CITH = "urn:nabu:ocp:cithdavid.citharismus-regis-david-contra-daemonium-saulis-latin"
@@ -64,7 +64,7 @@ class OcpTest < Minitest::Test
   # -- discovery: one document per version ------------------------------------
 
   def test_discover_yields_one_document_per_source_version_and_language
-    assert_equal [ENOCH_GEZ, ENOCH_LAT, ENOCH_GRC, Q548,
+    assert_equal [ENOCH_GEZ, ENOCH_LAT, ENOCH_GRC, QUMRAN_4Q548,
                   "urn:nabu:ocp:adameve.greek", "urn:nabu:ocp:adameve.latin-meyer",
                   "urn:nabu:ocp:adameve.latin-mozley", CITH,
                   "#{PS151}.hbo", "#{PS151}.grc", "#{PS151}.lat", PSSSOL,
@@ -199,8 +199,8 @@ class OcpTest < Minitest::Test
   # -- languages, editions, metadata ------------------------------------------
 
   def test_languages_map_onto_registry_anchors
-    assert_equal({ ENOCH_GEZ => "gez", ENOCH_LAT => "lat", ENOCH_GRC => "grc", Q548 => "arc" },
-                 [ENOCH_GEZ, ENOCH_LAT, ENOCH_GRC, Q548].to_h { |urn| [urn, parsed(urn).language] })
+    assert_equal({ ENOCH_GEZ => "gez", ENOCH_LAT => "lat", ENOCH_GRC => "grc", QUMRAN_4Q548 => "arc" },
+                 [ENOCH_GEZ, ENOCH_LAT, ENOCH_GRC, QUMRAN_4Q548].to_h { |urn| [urn, parsed(urn).language] })
     assert_equal "syc", KLASS.language_code("Syriac")
     assert_equal "hbo", KLASS.language_code("Hebrew")
   end
@@ -244,7 +244,7 @@ class OcpTest < Minitest::Test
   end
 
   def test_a_manuscript_dated_edition_is_dated_as_artifact
-    assert_equal "artifact", parsed(Q548).metadata.dig("date", "class")
+    assert_equal "artifact", parsed(QUMRAN_4Q548).metadata.dig("date", "class")
   end
 
   def test_every_dated_raw_is_the_introductions_own_wording
