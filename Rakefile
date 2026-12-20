@@ -1100,6 +1100,55 @@ namespace :boards do
            "#{Nabu::Ops::EmbedStalenessCheck::THRESHOLD_DAYS} days of the newest source addition"
     end
   end
+
+  # The owner's open actions from LIVE reads only (Nabu::Ops::DeskReport):
+  # the mailbox's drafts (JMAP, read-only, the email.download_token of the
+  # settings overlay — never printed), open pull requests on this
+  # repository and its sisters (`gh pr list`; a head branch that is a local
+  # branch of the sibling checkout is marked), run approvals idle or
+  # stopped, the open decision items, each backup copy's age. Every line
+  # carries its read time and source; an unreadable surface prints "not
+  # readable" with the reason. No cache. Always exit 0 (a report, never a
+  # gate). No boards (a public clone or a worktree) = an announced skip;
+  # BOARDS_DIR overrides the location.
+  desc "The owner's open actions read live: drafts, open PRs on the repo family, idle or stopped run " \
+       "approvals, open decision items, backup age (a report; exit 0)"
+  task :desk do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/desk_report"
+    require "nabu/ops/mail_drafts"
+    require "nabu/ops/run_roster"
+    require "nabu/ops/run_cards"
+    dir = ENV.fetch("BOARDS_DIR", File.expand_path(".docs", __dir__))
+    config = Nabu::Config.load
+    drafts = lambda do
+      token = Nabu::Ops::MailFetch.token!(local_dir: config.local_dir)
+      Nabu::Ops::MailDrafts.new(token: token).read
+    end
+    repos = Nabu::Ops::DeskReport::FAMILY.map do |name|
+      Nabu::Ops::DeskReport::Repo.new(name: "arvicco/#{name}",
+                                      checkout: name == "nabu" ? __dir__ : File.expand_path("../#{name}", __dir__))
+    end
+    roster = nil
+    complete = lambda do |kind, scope|
+      next false unless kind == "crawl"
+
+      roster ||= Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
+                                          canonical_dir: config.canonical_dir, local_dir: config.local_dir)
+      roster.row(scope)&.state == "complete"
+    end
+    report = Nabu::Ops::DeskReport.new(
+      boards_dir: dir, local_dir: config.local_dir, ledger_path: config.history_path,
+      backup_target: config.backup_target, repos: repos, drafts: drafts, complete: complete
+    ).run
+    if report.skipped
+      puts "boards:desk — no boards at #{dir} (a public clone or a worktree); skipped"
+      next
+    end
+    report.lines.each { |line| puts line }
+    puts "boards:desk — #{report.lines.size} line(s), each read live at the time shown"
+  end
 end
 
 # The task-scenario set as a gate instrument (Nabu::Ops::ScenarioRun):
