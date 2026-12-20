@@ -338,8 +338,11 @@ document_facets(document_id, facet, value, ...)
    -- touches the `lect` facet (Store::LectFacets' own rows, with
    -- lect_stats derived beside them — FacetBuilder::FOREIGN_FACETS).
    -- A sync's post-load lanes refresh the synced source's lect slice
-   -- right after (LectFacets.refresh_source!, its census keys re-counted
-   -- exactly), so the sync's staging line reads new documents staged.
+   -- right after, on every load, a no-op one included
+   -- (LectFacets.refresh_source!, its census keys re-counted exactly), so
+   -- the sync's staging line reads new documents — and documents an
+   -- override added since the last load stages — staged. That line counts
+   -- documents on stage-bearing codes that carry no stage.
 passage_facet_values(id, source_id, facet, value, ref)
 passage_facets(value_id, passage_id)          -- WITHOUT ROWID, PK (value_id, passage_id)
    -- Migration 045: the passage-grain facet surface — claims upstream

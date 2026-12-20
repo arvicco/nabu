@@ -1408,13 +1408,17 @@ module Nabu
 
       # P99-5 (the P59-4 front-door bullet): the synced source's
       # unstaged share — visible at exactly the moment new documents
-      # arrive. Silent when nil (no registry / nothing stageable) or
-      # fully staged (the compact-zero rule).
+      # arrive. It counts documents whose code HAS stages in the registry
+      # but which no rule, override or ruling assigns one (of all the
+      # source's documents on such codes), naming the codes that hold
+      # them; a code the registry carries no stages for never counts.
+      # Silent when nil (no registry / nothing stageable) or fully staged
+      # (the compact-zero rule).
       def format_sync_lect_staging(census)
         return "" if census.nil? || census.unstaged.zero?
 
-        "  lect: #{commafy(census.unstaged)}/#{commafy(census.stageable)} " \
-          "unstaged (#{census.codes.join(', ')})"
+        "  lect: #{commafy(census.unstaged)}/#{commafy(census.stageable)} documents on stage-bearing " \
+          "codes carry no stage (#{census.codes.join(', ')})"
       end
 
       # P104-4: the secondary dictionary lane's tail — silent for every

@@ -2,7 +2,9 @@
 
 require "test_helper"
 
-# The post-sync unstaged-share line, pinned at the RENDERING grain:
+# The post-sync unstaged-share line, pinned at the RENDERING grain. It
+# counts the documents whose code HAS stages in the registry but which no
+# rule, override or ruling assigns one — and says so in those words:
 # test/lect_staging_test.rb covers the census, this file covers the line
 # every sync report path prints. All of them — single `sync <slug>`, the
 # multi-slug list, `sync --all` (sync_all_line), quickstart's core and
@@ -28,18 +30,18 @@ class SyncLectStagingLineTest < Minitest::Test
 
   def test_sync_line_carries_the_unstaged_share
     line = cli.send(:format_sync_outcome, outcome(lect_staging: census(unstaged: 2091, stageable: 2091, codes: %w[pl])))
-    assert_match(%r{  lect: 2,091/2,091 unstaged \(pl\)\z}, line)
+    assert_match(%r{  lect: 2,091/2,091 documents on stage-bearing codes carry no stage \(pl\)\z}, line)
   end
 
   def test_multiple_codes_are_listed
     line = cli.send(:format_sync_outcome,
                     outcome(lect_staging: census(unstaged: 12, stageable: 40, codes: %w[grc la])))
-    assert_match(%r{lect: 12/40 unstaged \(grc, la\)}, line)
+    assert_match(%r{lect: 12/40 documents on stage-bearing codes carry no stage \(grc, la\)}, line)
   end
 
   def test_sync_all_path_renders_the_same_fragment
     line = cli.send(:sync_all_line, "edh", outcome(lect_staging: census(unstaged: 5, stageable: 9, codes: %w[la])))
-    assert_match(%r{lect: 5/9 unstaged \(la\)}, line)
+    assert_match(%r{lect: 5/9 documents on stage-bearing codes carry no stage \(la\)}, line)
   end
 
   def test_silent_when_fully_staged_or_nothing_stageable
