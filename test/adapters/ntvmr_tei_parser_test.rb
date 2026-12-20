@@ -127,6 +127,13 @@ class NtvmrTeiParserTest < Minitest::Test
                  igntp("P92").header.license_statement, "the INTF-made files: the Unported statement, no link"
   end
 
+  def test_a_noncommercial_header_is_flagged_and_its_statement_kept_never_read_as_cc_by
+    header = igntp("1837").header
+    assert header.noncommercial
+    assert_match(/\(Creative Commons by-nc-sa\)\z/, header.license_statement)
+    assert_nil header.license_url
+  end
+
   def test_the_title_and_colophon_are_passages_citing_no_hub_verse
     result = igntp("012")
     assert_equal %w[eph.inscriptio eph.1.1 eph.1.2 eph.1.3 eph.4.26 eph.subscriptio], result.verses.map(&:urn_tail)

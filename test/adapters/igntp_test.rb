@@ -8,12 +8,13 @@ require "digest"
 
 # IGNTP — transcriptions of the Greek manuscripts of Ephesians (eData record
 # 1109). Fixture ground truth (retrieved 2026-12-20, test/fixtures/igntp/
-# README.md): six real CC BY transcriptions under eph/ — P92 whole; 012,
-# 1838, 075S, 2008 and L156 trimmed to the verses that carry the title and
+# README.md): seven real transcriptions under eph/ — P92 whole; 012, 1838,
+# 075S, 2008 and L156 trimmed to the verses that carry the title and
 # colophon, margins, interleaved page-split parts, a supplement, a
-# dittography and a lectionary's repeated readings. The two rejected
-# grains (a CC BY-NC-SA header, the ECM base text) are restricted specimens
-# under local/fixtures/igntp/eph/.
+# dittography and a lectionary's repeated readings; 1837 trimmed, one of the
+# six whose header reads CC BY-NC-SA (class nc per document). The rejected
+# grain, the ECM base text, is a restricted specimen under
+# local/fixtures/igntp/eph/.
 class IgntpTest < Minitest::Test
   include StoreTestDB
   include AdapterConformance
@@ -43,7 +44,8 @@ class IgntpTest < Minitest::Test
     assert_equal SLUG, manifest.id
     assert_equal "attribution", manifest.license_class
     assert_match(%r{Creative Commons Attribution 4\.0.*creativecommons\.org/licenses/by/4\.0}, manifest.license)
-    assert_match(/NC-SA and the ECM base text are not used/, manifest.license)
+    assert_match(/157 files are CC BY 4\.0; six .* by-nc-sa.* \(class nc\)\. The ECM base text is not used/,
+                 manifest.license)
     assert_includes manifest.credit, "International Greek New Testament Project"
     assert_includes manifest.credit, "10.25500/edata.bham.00001109"
     assert_equal "ntvmr-tei", manifest.parser_family, "the ntvmr family — the same IGNTP encoding"
@@ -60,7 +62,7 @@ class IgntpTest < Minitest::Test
 
   def test_discover_mints_one_document_per_manuscript_by_its_ga_number
     ids = adapter.discover(FIXTURES).map(&:id).sort
-    assert_equal %w[012 075s 1838 2008 l156 p92].map { |slug| "#{URN}#{slug}" }, ids
+    assert_equal %w[012 075s 1837 1838 2008 l156 p92].map { |slug| "#{URN}#{slug}" }, ids
     skips = adapter.discovery_skips(FIXTURES)
     assert_equal [0, 0], [skips.skipped_by_rule, skips.unrecognized], skips.notes.inspect
   end
@@ -129,31 +131,28 @@ class IgntpTest < Minitest::Test
     end
   end
 
-  # --- the rejected grains (restricted specimens) --------------------------------
+  def test_a_noncommercial_header_carries_class_nc_on_its_document
+    doc = document("1837")
+    assert_equal "nc", doc.license_override, "the header's CC BY-NC-SA, the stricter statement, per document"
+    assert_equal "Available for noncommercial re-use provided attribution is made to the original creators and " \
+                 "the subsequent derivative is licensed as ShareAlike (Creative Commons by-nc-sa)",
+                 doc.metadata["license_statement"]
+    assert_equal(%w[eph.1.1 eph.1.2], doc.passages.map { |p| p.urn.delete_prefix("#{URN}1837:") })
+    assert_nil document("012").license_override, "a CC BY header keeps the source class"
+  end
 
-  def test_the_base_text_and_a_noncommercial_header_are_skipped_by_rule
+  # --- the rejected grain (restricted specimen) ----------------------------------
+
+  def test_the_base_text_is_skipped_by_rule
     require_local!
     Dir.mktmpdir do |dir|
       FileUtils.cp_r(File.join(FIXTURES, "eph"), dir)
       FileUtils.cp(Dir.glob(File.join(LOCAL, "eph", "*.xml")), File.join(dir, "eph"))
-      assert_equal 6, adapter.discover(dir).count
+      assert_equal 7, adapter.discover(dir).count
       skips = adapter.discovery_skips(dir)
-      assert_equal [2, 0], [skips.skipped_by_rule, skips.unrecognized]
+      assert_equal [1, 0], [skips.skipped_by_rule, skips.unrecognized]
       assert(skips.notes.any? { |note| note.start_with?("eph/NT_GRC_basetext_Eph.xml: the ECM base text") })
-      assert(skips.notes.any? { |note| note.start_with?("eph/NT_GRC_1837_Eph.xml: GA 1837's header licenses it CC") })
-      assert(skips.notes.any? { |note| note.include?("CC BY-NC-SA (the record says CC BY") })
     end
-  end
-
-  def test_parse_refuses_a_noncommercial_header_even_when_asked
-    require_local!
-    path = File.join(LOCAL, "eph", "NT_GRC_1837_Eph.xml")
-    header = Nabu::Adapters::NtvmrTeiParser.parse(File.read(path), label: "1837").header
-    assert header.noncommercial
-    assert_nil header.license_statement
-    ref = Nabu::DocumentRef.new(source_id: SLUG, id: "#{URN}1837", path: path, metadata: { "ga" => "1837" })
-    error = assert_raises(Nabu::ParseError) { adapter.parse(ref) }
-    assert_match(/not admitted/, error.message)
   end
 
   # --- fetch -------------------------------------------------------------------
@@ -162,13 +161,13 @@ class IgntpTest < Minitest::Test
     body, sha = zip
     stub_request(:get, ADAPTER::ZIP_URL).to_return(status: 200, body: body)
     Dir.mktmpdir do |workdir|
-      report = adapter(pin: sha, members: 6).fetch(workdir)
+      report = adapter(pin: sha, members: 7).fetch(workdir)
       assert_equal sha, report.sha
-      assert_match(%r{6 transcriptions unpacked into eph/}, report.notes)
-      assert_equal 6, Dir.glob(File.join(workdir, "eph", "NT_GRC_*_Eph.xml")).size
+      assert_match(%r{7 transcriptions unpacked into eph/}, report.notes)
+      assert_equal 7, Dir.glob(File.join(workdir, "eph", "NT_GRC_*_Eph.xml")).size
       assert_equal %w[.igntp-fetch.json eph], Dir.children(workdir).sort, "no .git/, .DS_Store or __MACOSX/"
       state = JSON.parse(File.read(File.join(workdir, ".igntp-fetch.json")))
-      assert_equal [sha, ADAPTER::DOI, 6], state.values_at("sha256", "doi", "members")
+      assert_equal [sha, ADAPTER::DOI, 7], state.values_at("sha256", "doi", "members")
       assert_equal File.binread(File.join(FIXTURES, "eph", "NT_GRC_P92_Eph.xml")),
                    File.binread(File.join(workdir, "eph", "NT_GRC_P92_Eph.xml"))
     end
@@ -178,10 +177,10 @@ class IgntpTest < Minitest::Test
     body, sha = zip
     stub_request(:get, ADAPTER::ZIP_URL).to_return(status: 200, body: body)
     Dir.mktmpdir do |workdir|
-      adapter(pin: sha, members: 6).fetch(workdir)
+      adapter(pin: sha, members: 7).fetch(workdir)
       WebMock.reset!
-      report = adapter(pin: sha, members: 6).fetch(workdir)
-      assert_match(/held deposit reused \(6 transcriptions/, report.notes)
+      report = adapter(pin: sha, members: 7).fetch(workdir)
+      assert_match(/held deposit reused \(7 transcriptions/, report.notes)
       assert_not_requested :get, ADAPTER::ZIP_URL
     end
   end
@@ -190,7 +189,7 @@ class IgntpTest < Minitest::Test
     body, = zip
     stub_request(:get, ADAPTER::ZIP_URL).to_return(status: 200, body: body)
     Dir.mktmpdir do |workdir|
-      error = assert_raises(Nabu::FetchError) { adapter(members: 6).fetch(workdir) }
+      error = assert_raises(Nabu::FetchError) { adapter(members: 7).fetch(workdir) }
       assert_match(/misses the sha256 pin/, error.message)
       assert_empty Dir.children(workdir)
     end
@@ -201,7 +200,7 @@ class IgntpTest < Minitest::Test
     stub_request(:get, ADAPTER::ZIP_URL).to_return(status: 200, body: body)
     Dir.mktmpdir do |workdir|
       error = assert_raises(Nabu::FetchError) { adapter(pin: sha).fetch(workdir) }
-      assert_match(/holds 6 NT_GRC_\*_Eph\.xml member\(s\), the deposit 164/, error.message)
+      assert_match(/holds 7 NT_GRC_\*_Eph\.xml member\(s\), the deposit 164/, error.message)
       assert_empty Dir.children(workdir)
     end
   end
@@ -213,7 +212,7 @@ class IgntpTest < Minitest::Test
       held = File.join(workdir, "eph", "NT_GRC_P92_Eph.xml")
       FileUtils.mkdir_p(File.dirname(held))
       File.write(held, "an older copy")
-      report = adapter(pin: sha, members: 6).fetch(workdir)
+      report = adapter(pin: sha, members: 7).fetch(workdir)
       assert_match(/atticked 1/, report.notes)
       assert_equal "an older copy", File.read(File.join(workdir, ".attic", "eph", "NT_GRC_P92_Eph.xml"))
       assert_equal File.binread(File.join(FIXTURES, "eph", "NT_GRC_P92_Eph.xml")), File.binread(held)
@@ -232,11 +231,11 @@ class IgntpTest < Minitest::Test
   def require_local!
     return if Nabu::TestSupport.local_fixtures?(SLUG)
 
-    skip "#{SLUG} restricted specimens absent (the base text's header reserves its text; a CC BY-NC-SA " \
-         "header) — bytes live in local/fixtures/, never in git"
+    skip "#{SLUG} restricted specimen absent (the base text's header reserves its text to the German " \
+         "Bible Society) — bytes live in local/fixtures/, never in git"
   end
 
-  # The deposit's shape in miniature: the six fixture transcriptions under
+  # The deposit's shape in miniature: the seven fixture transcriptions under
   # ecm_ephesians/ beside the non-text members the real zip carries (a .git
   # repository, a .DS_Store, __MACOSX AppleDouble forks) → [body, sha256].
   def zip

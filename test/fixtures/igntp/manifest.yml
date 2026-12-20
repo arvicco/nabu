@@ -32,3 +32,7 @@ files:
     url: https://edata.bham.ac.uk/1109/162/NT_GRC_L156_Eph.xml
     whole: false
     trim: the abs 1.15–1.18 in lections S3W6D5, S3W6D6, S3W11D7 kept; their opening pb/cb restored
+  - path: eph/NT_GRC_1837_Eph.xml
+    url: https://edata.bham.ac.uk/1109/112/NT_GRC_1837_Eph.xml
+    whole: false
+    trim: the abs 1.1, 1.2 kept; their opening pb/cb restored (header CC BY-NC-SA, kept under its terms)

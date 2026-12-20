@@ -38,14 +38,16 @@ module Nabu
     # Commons Attribution 4.0 Unported License" (INTF transcriptions,
     # "(C) … Institut für Neutestamentliche Textforschung"). Credit the IGNTP
     # and the transcribers each header names (metadata "credits").
-    # Two classes are REJECTED by rule, specimens kept under local/fixtures:
-    # - 6 headers (GA 1, 33, 665, 0320, 1240, 1837) still read "Available
-    #   for noncommercial re-use … ShareAlike (Creative Commons by-nc-sa)".
-    #   The record licenses the same files CC BY; where the two statements
-    #   disagree the stricter one is taken (declared conservative).
-    # - NT_GRC_basetext_Eph.xml, the ECM's base text: an edition, not a
-    #   manuscript, and its header reserves the Novum Testamentum Graece
-    #   text to the German Bible Society.
+    # 6 headers (GA 1, 33, 665, 0320, 1240, 1837) still read "Available for
+    # noncommercial re-use provided attribution is made to the original
+    # creators and the subsequent derivative is licensed as ShareAlike
+    # (Creative Commons by-nc-sa)". The record licenses the same files CC
+    # BY; the stricter statement is carried honestly: those six documents
+    # take license_override "nc" (the hrcak-marulana per-record precedent),
+    # the other 157 the source class (attribution).
+    # REJECTED by rule (specimen under local/fixtures): NT_GRC_basetext_Eph.xml,
+    # the ECM's base text — an edition, not a manuscript, and its header
+    # reserves the Novum Testamentum Graece text to the German Bible Society.
     #
     # == Delivery grains (enumerated 2026-12-20)
     #
@@ -68,11 +70,11 @@ module Nabu
     #
     # The record's description: "XML transcriptions of 163 manuscripts of
     # Ephesians"; it lists 163 manuscript files, and the zip's 164 members
-    # are exactly those 163 + the base text. Accepted 157 + skipped by rule
-    # 7 (6 non-commercial headers + the base text) = 164. Dry parse of the
-    # 157: 22,022 passages (0 errors) — 21,519 verse passages, the books'
-    # titles and colophons, and the further occurrences (a verse read in a
-    # second lection, a dittography, a catena's repeated lemma); 78
+    # are exactly those 163 + the base text. Accepted 163 (157 attribution
+    # + 6 nc) + skipped by rule 1 (the base text) = 164. Dry parse of the
+    # 163: 22,820 passages, 356,729 tokens (0 errors) — the verse passages,
+    # the books' titles and colophons, and the further occurrences (a verse
+    # read in a second lection, a dittography, a catena's repeated lemma);
     # letterless verses mint nothing.
     #
     # == Documents and passages
@@ -119,7 +121,8 @@ module Nabu
       CATEGORIES = { "1" => "papyrus", "2" => "majuscule", "3" => "minuscule", "4" => "lectionary" }.freeze
       LISTE_KEY = /\A[1-4]\d{4}\z/
       SUPPLEMENT = /\A(.+)S\z/
-      HEADER_BYTES = 16_384
+      # The class a NonCommercial header carries per document (see License).
+      NONCOMMERCIAL_CLASS = "nc"
 
       CREDIT = "The International Greek New Testament Project (IGNTP) and the transcribers each file names; " \
                "deposited by H. A. G. Houghton, A. Myshrall and C. J. Smith, University of Birmingham eData " \
@@ -132,8 +135,9 @@ module Nabu
                  "Commons Attribution 4.0\", https://creativecommons.org/licenses/by/4.0; the headers: " \
                  "\"Attribution 4.0 International (CC BY 4.0) Available for re-use under a creative commons " \
                  "license provided attribution is made to the original creators\"). Credit the IGNTP and the " \
-                 "named transcribers. Six files whose headers read CC BY-NC-SA and the ECM base text are " \
-                 "not used",
+                 "named transcribers. 157 files are CC BY 4.0; six (GA 1, 33, 665, 0320, 1240, 1837) whose " \
+                 "headers read \"Creative Commons by-nc-sa\" carry that stricter licence per document " \
+                 "(class nc). The ECM base text is not used",
         license_class: "attribution",
         upstream_url: RECORD_URL,
         parser_family: "ntvmr-tei",
@@ -212,7 +216,8 @@ module Nabu
         header = result.header
         admit!(document_ref, header)
         document = Nabu::Document.new(urn: document_ref.id, language: LANGUAGE, canonical_path: document_ref.path,
-                                      title: title_for(header), metadata: metadata_for(header, result))
+                                      title: title_for(header), metadata: metadata_for(header, result),
+                                      license_override: header.noncommercial ? NONCOMMERCIAL_CLASS : nil)
         result.verses.each do |verse|
           document << Nabu::Passage.new(urn: "#{document_ref.id}:#{verse.urn_tail}", language: LANGUAGE,
                                         text: verse.text, sequence: document.size + 1,
@@ -333,20 +338,10 @@ module Nabu
         elsif token == BASE_TEXT
           skipped << "#{rel}: the ECM base text — an edition, not a manuscript (its header reserves the " \
                      "Novum Testamentum Graece text to the German Bible Society) — skipped by rule"
-        elsif noncommercial?(path)
-          skipped << "#{rel}: GA #{token}'s header licenses it CC BY-NC-SA (the record says CC BY; the " \
-                     "stricter statement is taken) — skipped by rule"
         else
           refs << Nabu::DocumentRef.new(source_id: SLUG, id: "#{URN_PREFIX}#{self.class.ga_slug(token)}",
                                         path: File.expand_path(path), metadata: { "ga" => token })
         end
-      end
-
-      # The availability statement sits in the first kilobytes of the header.
-      def noncommercial?(path)
-        head = File.open(path, "rb") { |file| file.read(HEADER_BYTES) }.to_s.force_encoding(Encoding::UTF_8).scrub
-        availability = head[%r{<availability>.*?</availability>}m].to_s
-        availability.match?(NtvmrTeiParser::NONCOMMERCIAL)
       end
 
       # Files outside eph/ (dotfiles — the state file — and the attic
@@ -369,17 +364,16 @@ module Nabu
         raise ParseError, "#{path}: unreadable transcription: #{e.message}"
       end
 
-      # The defenses: the header names the file's own manuscript, states CC
-      # BY, and states nothing NonCommercial.
+      # The defenses: the header names the file's own manuscript and states
+      # its licence (CC BY, or the NonCommercial statement → class nc).
       def admit!(document_ref, header)
         ga = document_ref.metadata.fetch("ga")
         unless header.ga == ga
           raise ParseError, "#{document_ref.path}: the header names GA #{header.ga.inspect}, the file name #{ga}"
         end
-        return if header.license_statement && !header.noncommercial
+        return if header.license_statement
 
-        raise ParseError, "#{document_ref.path}: no Creative Commons Attribution statement in the TEI header " \
-                          "(or a NonCommercial one) — not admitted"
+        raise ParseError, "#{document_ref.path}: no licence statement in the TEI header — not admitted"
       end
 
       def title_for(header)

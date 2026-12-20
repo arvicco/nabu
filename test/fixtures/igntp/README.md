@@ -13,11 +13,16 @@ fetch leaves in `canonical/igntp/`: the transcriptions under `eph/`.
 
 **License:** the record states "Licence: Creative Commons Attribution 4.0"
 (https://creativecommons.org/licenses/by/4.0) on the zip and on each
-manuscript file. Every fixture here carries a CC BY 4.0 header statement
+manuscript file. Six fixtures carry a CC BY 4.0 header statement
 ("Attribution 4.0 International (CC BY 4.0) Available for re-use under a
 creative commons license provided attribution is made to the original
 creators." — or, in the INTF-made P92, "This work is licensed under a
-Creative Commons Attribution 4.0 Unported License"). Credit: the
+Creative Commons Attribution 4.0 Unported License"); `NT_GRC_1837_Eph.xml`
+carries the header "Available for noncommercial re-use provided attribution
+is made to the original creators and the subsequent derivative is licensed
+as ShareAlike (Creative Commons by-nc-sa)" — kept here under that licence
+(non-commercial, attributed, same terms), the adapter giving its document
+class `nc`. Credit: the
 International Greek New Testament Project and the transcribers each
 header names.
 
@@ -27,7 +32,7 @@ header names.
 |---|---|---|
 | The deposit zip: `ecm_ephesians/NT_GRC_<GA>_Eph.xml`, one TEI file per manuscript (163) | record file 7 | **yes — the document grain** (one document per manuscript) |
 | The ECM base text, `ecm_ephesians/NT_GRC_basetext_Eph.xml` | inside the zip | **no — skipped by rule**: an edition, not a manuscript; its header reserves the Novum Testamentum Graece text to the German Bible Society. Specimen in `local/fixtures/igntp/` (not redistributable) |
-| Manuscript files whose header still reads "Creative Commons by-nc-sa" (GA 1, 33, 665, 0320, 1240, 1837) | inside the zip | **no — skipped by rule** (the record says CC BY; the stricter statement is taken). Specimen (1837, trimmed) in `local/fixtures/igntp/` |
+| Manuscript files whose header still reads "Creative Commons by-nc-sa" (GA 1, 33, 665, 0320, 1240, 1837) | inside the zip | **yes** — the record says CC BY; the stricter header statement is carried as the document's licence class `nc`. Specimen: `eph/NT_GRC_1837_Eph.xml` |
 | The depositor's `.git/` repository (22 MB), `.DS_Store`, `__MACOSX/` AppleDouble forks | inside the zip | no — never unpacked (not text; a `.git/` under canonical/ would make the tree an embedded repository) |
 | The 163 manuscript files one by one | record files 10–172 | no — the same transcriptions; the zip subsumes them |
 | The verse-by-verse synopsis (`Ephesians-synopsis.xml` / `.html`) | record files 5, 6 | no — derived from these files |
@@ -35,7 +40,8 @@ header names.
 
 Reconciliation: the record describes "XML transcriptions of 163 manuscripts"
 and lists 163 manuscript files; the zip's 164 `NT_GRC_*_Eph.xml` members are
-exactly those + the base text. Accepted 157 + skipped by rule 7 = 164.
+exactly those + the base text. Accepted 163 (157 attribution + 6 nc) +
+skipped by rule 1 = 164.
 
 ## Files (`eph/`)
 
@@ -68,10 +74,11 @@ divs left empty removed. Kept content is byte-faithful but re-serialized
   lections (S3W6D5, S3W6D6, S3W11D7): 1:16–17 read three times, 1:18 twice,
   the lection incipit αδελφοι.
 
-## Restricted specimens (`local/fixtures/igntp/eph/`, gitignored)
+- `NT_GRC_1837_Eph.xml` — TRIMMED to 1:1–2: 1837 (Grottaferrata, A. β. 3),
+  the CC BY-NC-SA header.
 
-- `NT_GRC_1837_Eph.xml` — TRIMMED to 1:1–2: a header reading "Available for
-  noncommercial re-use … (Creative Commons by-nc-sa)".
+## Restricted specimen (`local/fixtures/igntp/eph/`, gitignored)
+
 - `NT_GRC_basetext_Eph.xml` — TRIMMED to 1:1–2: the ECM base text.
 
 ## Re-cut

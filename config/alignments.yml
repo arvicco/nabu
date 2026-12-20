@@ -681,9 +681,9 @@ nt:
         TIT: urn:nabu:biblia-medieval:luc:tit
         PHILEM: urn:nabu:biblia-medieval:luc:phm
         HEB: urn:nabu:biblia-medieval:luc:heb
-    # The IGNTP transcriptions of Ephesians (igntp, CC BY 4.0 → attribution):
-    # one single-document witness per manuscript the source admits — 157 of
-    # the deposit's 163 (six headers read CC BY-NC-SA and are skipped), in
+    # The IGNTP transcriptions of Ephesians (igntp, CC BY 4.0 → attribution; six nc):
+    # one single-document witness per manuscript of the deposit's 163 (six,
+    # whose headers read CC BY-NC-SA, are class nc per document), in
     # Liste order (papyri, majuscules, minuscules, lectionaries; a later
     # hand's supplement, 075S / 203S / 2865S, after its manuscript). Every
     # verse passage carries per-word tokens with the work-vocabulary
@@ -722,8 +722,11 @@ nt:
     - { label: "IGNTP Eph 0278", document: "urn:nabu:igntp:eph:0278" }
     - { label: "IGNTP Eph 0285", document: "urn:nabu:igntp:eph:0285" }
     - { label: "IGNTP Eph 0319", document: "urn:nabu:igntp:eph:0319" }
+    - { label: "IGNTP Eph 0320", document: "urn:nabu:igntp:eph:0320" }
+    - { label: "IGNTP Eph 1", document: "urn:nabu:igntp:eph:1" }
     - { label: "IGNTP Eph 6", document: "urn:nabu:igntp:eph:6" }
     - { label: "IGNTP Eph 18", document: "urn:nabu:igntp:eph:18" }
+    - { label: "IGNTP Eph 33", document: "urn:nabu:igntp:eph:33" }
     - { label: "IGNTP Eph 35", document: "urn:nabu:igntp:eph:35" }
     - { label: "IGNTP Eph 38", document: "urn:nabu:igntp:eph:38" }
     - { label: "IGNTP Eph 61", document: "urn:nabu:igntp:eph:61" }
@@ -762,12 +765,14 @@ nt:
     - { label: "IGNTP Eph 629", document: "urn:nabu:igntp:eph:629" }
     - { label: "IGNTP Eph 636", document: "urn:nabu:igntp:eph:636" }
     - { label: "IGNTP Eph 664", document: "urn:nabu:igntp:eph:664" }
+    - { label: "IGNTP Eph 665", document: "urn:nabu:igntp:eph:665" }
     - { label: "IGNTP Eph 915", document: "urn:nabu:igntp:eph:915" }
     - { label: "IGNTP Eph 1069", document: "urn:nabu:igntp:eph:1069" }
     - { label: "IGNTP Eph 1108", document: "urn:nabu:igntp:eph:1108" }
     - { label: "IGNTP Eph 1115", document: "urn:nabu:igntp:eph:1115" }
     - { label: "IGNTP Eph 1127", document: "urn:nabu:igntp:eph:1127" }
     - { label: "IGNTP Eph 1175", document: "urn:nabu:igntp:eph:1175" }
+    - { label: "IGNTP Eph 1240", document: "urn:nabu:igntp:eph:1240" }
     - { label: "IGNTP Eph 1241", document: "urn:nabu:igntp:eph:1241" }
     - { label: "IGNTP Eph 1245", document: "urn:nabu:igntp:eph:1245" }
     - { label: "IGNTP Eph 1311", document: "urn:nabu:igntp:eph:1311" }
@@ -788,6 +793,7 @@ nt:
     - { label: "IGNTP Eph 1831", document: "urn:nabu:igntp:eph:1831" }
     - { label: "IGNTP Eph 1834", document: "urn:nabu:igntp:eph:1834" }
     - { label: "IGNTP Eph 1836", document: "urn:nabu:igntp:eph:1836" }
+    - { label: "IGNTP Eph 1837", document: "urn:nabu:igntp:eph:1837" }
     - { label: "IGNTP Eph 1838", document: "urn:nabu:igntp:eph:1838" }
     - { label: "IGNTP Eph 1840", document: "urn:nabu:igntp:eph:1840" }
     - { label: "IGNTP Eph 1851", document: "urn:nabu:igntp:eph:1851" }

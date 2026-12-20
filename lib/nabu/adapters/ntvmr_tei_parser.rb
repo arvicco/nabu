@@ -106,7 +106,8 @@ module Nabu
       # link): "Creative Commons Attribution 4.0 …" or "(CC BY 4.0)".
       CC_BY_TEXT = /Creative Commons Attribution (\d\.\d)|\(CC BY (\d\.\d)\)/
       # A NonCommercial statement anywhere in the availability ("Creative
-      # Commons by-nc-sa", "noncommercial re-use").
+      # Commons by-nc-sa", "noncommercial re-use"): flagged, and that
+      # paragraph is the statement (never read as CC BY).
       NONCOMMERCIAL = /by-nc|non-?commercial/i
 
       # Elements whose content never enters the text. num is the margins'
@@ -190,7 +191,7 @@ module Nabu
         paragraphs = doc.xpath("//publicationStmt/availability/p").map(&:text)
         noncommercial = paragraphs.any? { |p| p.match?(NONCOMMERCIAL) }
         statement = paragraphs.find { |p| p.match?(CC_BY) } ||
-                    (paragraphs.find { |p| p.match?(CC_BY_TEXT) } unless noncommercial)
+                    paragraphs.find { |p| p.match?(noncommercial ? NONCOMMERCIAL : CC_BY_TEXT) }
         Header.new(
           ga: clean(title&.[]("n")), key: clean(title&.[]("key")),
           country: clean(ident&.at_xpath("country")&.text), settlement: clean(ident&.at_xpath("settlement")&.text),

@@ -308,19 +308,20 @@ class AlignmentRegistryTest < Minitest::Test
     assert_equal "urn:nabu:cntr:orig", cntr.find { |w| w.label == "CNTR Orig" }.document_urn
   end
 
-  # The IGNTP Ephesians layer: one single-document witness per admitted
-  # manuscript (157 of the deposit's 163 — six CC BY-NC-SA headers are
-  # skipped), Liste order, on the default proiel-citation extractor.
+  # The IGNTP Ephesians layer: one single-document witness per manuscript
+  # of the deposit's 163 (six of them class nc per document), Liste order,
+  # on the default proiel-citation extractor.
   def test_shipped_nt_work_carries_the_igntp_ephesians_witnesses
     path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
     igntp = Nabu::AlignmentRegistry.load(path).work("nt").witnesses.select { |w| w.label.start_with?("IGNTP Eph ") }
-    assert_equal 157, igntp.size
+    assert_equal 163, igntp.size
     assert(igntp.all? { |w| w.document_urn.start_with?("urn:nabu:igntp:eph:") && w.extractor == "proiel-citation" })
     assert_equal ["IGNTP Eph P46", "urn:nabu:igntp:eph:p46"], [igntp.first.label, igntp.first.document_urn]
     assert_equal "urn:nabu:igntp:eph:075s", igntp.find { |w| w.label == "IGNTP Eph 075S" }.document_urn
     assert_equal "urn:nabu:igntp:eph:l2058", igntp.last.document_urn
-    refute(igntp.any? { |w| %w[1 33 665 0320 1240 1837].include?(w.label.delete_prefix("IGNTP Eph ")) },
-           "the non-commercial headers are not admitted, so not registered")
+    assert_equal %w[0320 1 33 665 1240 1837],
+                 igntp.map { |w| w.label.delete_prefix("IGNTP Eph ") } & %w[1 33 665 0320 1240 1837],
+                 "the six CC BY-NC-SA manuscripts are witnesses too, in Liste order"
   end
 
   def test_shipped_registry_loads_the_ot_work

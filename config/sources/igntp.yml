@@ -2,9 +2,9 @@ igntp:   # 02-sources row 590
   adapter: Nabu::Adapters::Igntp
   adopted: "2026-12-20"
   axes: [biblical]
-  wired: false   # until the first real sync is verified: expect +157 documents / 22,022
-                 # passages / 7 skipped by rule (6 CC BY-NC-SA headers + the ECM base
-                 # text) / 0 unrecognized / 0 errored (344,187 tokens); show
+  wired: false   # until the first real sync is verified: expect +163 documents / 22,820
+                 # passages / 1 skipped by rule (the ECM base text) / 0 unrecognized /
+                 # 0 errored (356,729 tokens; 6 documents license_override nc); show
                  # urn:nabu:igntp:eph:03:eph.1.1 ("παυλος αποστολος χυ ιυ δια θεληματος
                  # θυ· τοις αγιοις τοις ουσιν και πιστοις εν χω ιυ·" — no εν εφεσω, as the
                  # first hand wrote), probe nabu search "θεληματος θυ" --source igntp; flip
@@ -19,5 +19,6 @@ igntp:   # 02-sources row 590
   # = verse (…:eph.1.1); text = the first hand, restorations read through;
   # corrections, margins, extant reading and hub tokens ride annotations.
   # License CC BY 4.0 (the record, every file) → attribution; six headers that
-  # still read CC BY-NC-SA and the ECM base text are skipped by rule. Every
-  # witness joins the nt alignment hub.
+  # still read CC BY-NC-SA (GA 1, 33, 665, 0320, 1240, 1837) carry class nc per
+  # document; the ECM base text is skipped by rule. Every witness joins the nt
+  # alignment hub.
