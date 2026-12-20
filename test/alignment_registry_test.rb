@@ -297,13 +297,30 @@ class AlignmentRegistryTest < Minitest::Test
     assert_equal "SyrNT (Syriac, SEDRA)", witnesses[17].label
     assert_equal "Wulfila (Gothic, Streitberg)", witnesses[18].label, "the last edition witness before the CNTR layer"
     cntr = witnesses.drop(19).first(189)
-    assert(witnesses.drop(19 + 189).all? { |w| w.label.start_with?("Biblia Medieval ") },
-           "only the medieval Castilian manuscripts follow the CNTR layer")
+    assert_equal(["Biblia Medieval "] * 2, witnesses.drop(19 + 189).first(2).map { |w| w.label[0, 16] },
+                 "the medieval Castilian manuscripts follow the CNTR layer")
+    assert(witnesses.drop(19 + 189 + 2).all? { |w| w.label.start_with?("IGNTP Eph ") },
+           "the IGNTP Ephesians layer closes the work")
     assert(cntr.all? { |w| w.document_urn.start_with?("urn:nabu:cntr:") && w.extractor == "proiel-citation" })
     assert_equal ["CNTR P1", "urn:nabu:cntr:p1"], [cntr.first.label, cntr.first.document_urn]
     assert_equal "urn:nabu:cntr:p52", cntr.find { |w| w.label == "CNTR P52" }.document_urn
     assert_equal "urn:nabu:cntr:61709", cntr.find { |w| w.label == "CNTR TM 61709" }.document_urn
     assert_equal "urn:nabu:cntr:orig", cntr.find { |w| w.label == "CNTR Orig" }.document_urn
+  end
+
+  # The IGNTP Ephesians layer: one single-document witness per admitted
+  # manuscript (157 of the deposit's 163 — six CC BY-NC-SA headers are
+  # skipped), Liste order, on the default proiel-citation extractor.
+  def test_shipped_nt_work_carries_the_igntp_ephesians_witnesses
+    path = File.join(Nabu::Config::PROJECT_ROOT, "config", "alignments.yml")
+    igntp = Nabu::AlignmentRegistry.load(path).work("nt").witnesses.select { |w| w.label.start_with?("IGNTP Eph ") }
+    assert_equal 157, igntp.size
+    assert(igntp.all? { |w| w.document_urn.start_with?("urn:nabu:igntp:eph:") && w.extractor == "proiel-citation" })
+    assert_equal ["IGNTP Eph P46", "urn:nabu:igntp:eph:p46"], [igntp.first.label, igntp.first.document_urn]
+    assert_equal "urn:nabu:igntp:eph:075s", igntp.find { |w| w.label == "IGNTP Eph 075S" }.document_urn
+    assert_equal "urn:nabu:igntp:eph:l2058", igntp.last.document_urn
+    refute(igntp.any? { |w| %w[1 33 665 0320 1240 1837].include?(w.label.delete_prefix("IGNTP Eph ")) },
+           "the non-commercial headers are not admitted, so not registered")
   end
 
   def test_shipped_registry_loads_the_ot_work

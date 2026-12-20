@@ -1,0 +1,23 @@
+igntp:   # 02-sources row 590
+  adapter: Nabu::Adapters::Igntp
+  adopted: "2026-12-20"
+  axes: [biblical]
+  wired: false   # until the first real sync is verified: expect +157 documents / 22,022
+                 # passages / 7 skipped by rule (6 CC BY-NC-SA headers + the ECM base
+                 # text) / 0 unrecognized / 0 errored (344,187 tokens); show
+                 # urn:nabu:igntp:eph:03:eph.1.1 ("παυλος αποστολος χυ ιυ δια θεληματος
+                 # θυ· τοις αγιοις τοις ουσιν και πιστοις εν χω ιυ·" — no εν εφεσω, as the
+                 # first hand wrote), probe nabu search "θεληματος θυ" --source igntp; flip
+  sync_policy: manual   # a fixed DOI'd deposit, sha256-pinned; a held tree is reused
+  # IGNTP — the International Greek New Testament Project's transcriptions of
+  # the Greek manuscripts of Ephesians for the Editio Critica Maior (IGNTP
+  # volunteers and the ERC CATENA project, 2017–2022), deposited by H. A. G.
+  # Houghton, A. Myshrall and C. J. Smith at University of Birmingham eData
+  # (record 1109, doi:10.25500/edata.bham.00001109, 2024-05-16): one TEI file
+  # per manuscript — papyri, majuscules, minuscules, lectionaries — in the
+  # ntvmr-tei family. Document = manuscript (urn:nabu:igntp:eph:p46), passage
+  # = verse (…:eph.1.1); text = the first hand, restorations read through;
+  # corrections, margins, extant reading and hub tokens ride annotations.
+  # License CC BY 4.0 (the record, every file) → attribution; six headers that
+  # still read CC BY-NC-SA and the ECM base text are skipped by rule. Every
+  # witness joins the nt alignment hub.

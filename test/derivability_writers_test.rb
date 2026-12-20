@@ -244,6 +244,10 @@ class DerivabilityWritersTest < Minitest::Test
   # its dated .ntvmr-census.json manifest, and the transcript TEI under
   # transcripts/<docID>.xml (tmp+rename); its .ntvmr-crawl.json ledger is
   # written by the paced-crawl engine — the same crawl law kind.
+  # The igntp adapter writes canonical/igntp/ inside Adapter#fetch: the
+  # deposit zip's NT_GRC_*_Eph.xml members under eph/ (tmp+rename; a held
+  # file with other bytes is copied into the attic first) and its
+  # .igntp-fetch.json pin record — the zip-fetch law kind.
   # credentials (Nabu::Credentials) writes ONE instance file,
   # local/config/credentials.yml (tmp born mode 600 + chmod + rename),
   # driven only by the `nabu creds set` gateway — the local/config
@@ -510,7 +514,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
     nabu/adapters/arak29_bible.rb nabu/adapters/comma.rb
     nabu/adapters/nrich_geumseokmun.rb nabu/adapters/hawramani_lexicon.rb
-    nabu/adapters/e_rara.rb nabu/adapters/rea.rb
+    nabu/adapters/e_rara.rb nabu/adapters/rea.rb nabu/adapters/igntp.rb
     nabu/language_shelf.rb nabu/lemma_shelf.rb nabu/date_shelf.rb nabu/meter_shelf.rb
     nabu/library_shelf.rb nabu/note_shelf.rb
     nabu/source_shelf.rb nabu/ingest.rb

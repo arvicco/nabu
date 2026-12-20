@@ -153,6 +153,11 @@ sources:
     # its own manuscripts, certain (the cntr claim — the copy's date is the
     # artifact's, the text's lect is the NT's).
     grc: { lect: "grc:koi", tier: certain }
+  igntp:
+    # The Greek manuscripts of Ephesians transcribed by the IGNTP (papyri,
+    # majuscules, minuscules, lectionaries): the Koine NT text in its own
+    # manuscripts, certain (the ntvmr claim — same witnesses, same encoding).
+    grc: { lect: "grc:koi", tier: certain }
   papyri-ddbdp:
     # Documentary papyri, Ptolemaic through Roman — approximation.
     grc: { lect: "grc:koi", tier: approximation }
