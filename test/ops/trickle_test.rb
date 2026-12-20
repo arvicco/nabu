@@ -678,6 +678,21 @@ class TrickleTest < Minitest::Test
     carded_runner({ "books" => engine(universe: %w[a b], refused: %w[a b], stop_after: 1) }, cards: cards).run!
     assert_equal %w[crawl], cards.all.map(&:kind)
     assert_empty log_lines.grep(/ QUEUED /)
+    refute_match(/index refresh/, log_lines.last, "no load, nothing to heal")
+  end
+
+  # A load a crawl starts for itself never takes the whole-index pass (it
+  # was not priced for one): the slice is left held, and nothing heals it
+  # by itself. The SUMMARY of a crawl that queued a load names the one
+  # command that does — and its reason still reads back alone.
+  def test_the_summary_of_a_crawl_that_queued_a_load_names_the_heal_command
+    cards = run_cards
+    carded_runner({ "books" => engine(universe: %w[a b c]) }, cards: cards).run!
+
+    summary = log_lines.last
+    assert_match(/SUMMARY alpha: .* — cone end — every lane exhausted · .*whole-index pass/, summary)
+    assert_match(%r{: bin/nabu index refresh alpha\z}, summary)
+    assert_equal "cone end — every lane exhausted", summary[T::Control::SUMMARY_REASON_RE, 1]
   end
 
   # -- the unloaded backlog at every crawl end ------------------------------------
@@ -940,7 +955,11 @@ class TrickleTest < Minitest::Test
     assert_equal %w[a b], @held.keys, "the request in flight finished; the limit stopped the next one"
     crawl = cards.all.find { |card| card.kind == "crawl" }
     assert_equal ["stopped", 0, id], [crawl.state, crawl.exit_status, crawl.approval]
-    assert_match(/— #{Regexp.escape(reason)}\z/, crawl.result)
+    # The crawl queued a load of what it fetched: the reason, then the
+    # heal note naming the command for a slice that load leaves held.
+    assert_match(%r{— #{Regexp.escape(reason)} · #{Regexp.escape(T::Control::HEAL_NOTE)}bin/nabu index refresh alpha\z},
+                 crawl.result)
+    assert_equal reason, crawl.result[T::Control::SUMMARY_REASON_RE, 1]
     entry = approvals.find(id).runs.first
     assert_equal [crawl.id, "stopped", 3600.0], [entry.id, entry.ending, entry.spent_seconds]
   end

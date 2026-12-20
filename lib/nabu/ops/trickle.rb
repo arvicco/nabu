@@ -7,6 +7,7 @@ require "time"
 require_relative "../errors"
 require_relative "../duration_format"
 require_relative "../fetch_lock"
+require_relative "../index_watcher"
 require_relative "../paced_crawl"
 require_relative "../process_probe"
 require_relative "run_cards"
@@ -727,10 +728,10 @@ module Nabu
           remaining = @state.values.sum(&:last)
           added = @state.sum { |lane, (lane_held, _)| lane_held - @start_held.to_h.fetch(lane, lane_held) }
           elapsed = @clock.call - started
-          summary = "SUMMARY #{@slug}: #{@slices} slice(s), #{format('%+d', added)} held, held #{held}, remaining " \
-                    "#{remaining}, #{format_duration(elapsed)} — #{reason}"
           measure = measure_backlog!
           load_card = queue_load!(added, measure)
+          summary = "SUMMARY #{@slug}: #{@slices} slice(s), #{format('%+d', added)} held, held #{held}, remaining " \
+                    "#{remaining}, #{format_duration(elapsed)} — #{reason}#{heal_note(load_card)}"
           line("STOP #{@slug}: #{reason}")
           line(summary)
           state = ["stop requested", @guard&.reason].include?(reason) ? "stopped" : "finished"
@@ -756,6 +757,16 @@ module Nabu
         end
 
         def backlog_line(measure) = "BACKLOG #{@slug}: held #{measure.held} — #{measure.describe}"
+
+        # The SUMMARY's tail when the crawl queued a load: a load a crawl
+        # starts for itself never takes the whole-index pass (it was not
+        # priced for one), so its slice can be left held — and nothing
+        # heals that by itself. The one command that does, named.
+        def heal_note(load_card)
+          return "" if load_card.nil?
+
+          " · #{Control::HEAL_NOTE}#{Nabu::IndexWatcher.heal_command(@slug)}"
+        end
 
         # The crawl → load follow-up's card: a carded crawl whose source
         # owes a load — its unloaded backlog positive, whatever this run
@@ -935,9 +946,16 @@ module Nabu
           "#{paths.slug}: #{head}; last: #{tail(paths, alive)}"
         end
 
+        # The words before the heal command a SUMMARY names when its crawl
+        # queued a load (Runner#heal_note).
+        HEAL_NOTE = "its load never starts a whole-index pass; a slice it leaves held heals with: "
+
         # Runner#finish!'s SUMMARY: the reason is everything after the
-        # duration's " — " (a reason may itself hold " — ").
-        SUMMARY_REASON_RE = /SUMMARY \S+: \d+ slice\(s\), [+-]?\d+ held, held \d+, remaining \d+, \S+ — (.+)\z/
+        # duration's " — " (a reason may itself hold " — "), up to the
+        # heal note when one follows.
+        SUMMARY_HEAD = /SUMMARY \S+: \d+ slice\(s\), [+-]?\d+ held, held \d+, remaining \d+, \S+ — /
+        HEAL_TAIL = / · #{Regexp.escape(HEAL_NOTE)}.*/
+        SUMMARY_REASON_RE = /#{SUMMARY_HEAD}(.+?)(?:#{HEAL_TAIL})?\z/
 
         # A runner's event lines open with an ISO-8601 UTC stamp (Runner#line).
         STAMP_RE = /\A\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z /

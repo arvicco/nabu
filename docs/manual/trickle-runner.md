@@ -189,7 +189,12 @@ a slice at wellcome's pace is half an hour of requests), one `SLICE`
 line per slice with that slice's full report indented under it, a
 `RETRY` line per transient-failure wait (a `RECOVER` line per recovery
 wait, a `GIVE-UP` line when those run out — below), and at the end a
-`STOP` line with the reason and a `SUMMARY` line.
+`STOP` line with the reason and a `SUMMARY` line. When the crawl queued
+a load of what it fetched, the SUMMARY ends with `· its load never
+starts a whole-index pass; a slice it leaves held heals with: bin/nabu
+index refresh <slug>` — a load a crawl starts for itself is never priced
+for the whole-index pass, so a slice it holds stays pending until that
+one command runs.
 
 ## Stop
 
