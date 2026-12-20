@@ -134,6 +134,20 @@ map:
   hun:     hu
   fry:     fy
   ell:     el   # the 639-2/T twin of Modern Greek (gre, the /B spelling, is above)
+  # The 2026-12-18 alias wave: spellings of anchored languages that
+  # etymology lines and vocabulary shelves emit and the suite above did
+  # not yet carry — the 639-2/B bibliographic codes, the 639-1 and
+  # 639-2/B spellings of the three-letter anchors bod and zho, and
+  # Swahili's individual-language code beside its macrolanguage.
+  swh:     sw   # ISO 639-3 Swahili proper (swa, the macrolanguage, is above; the WOLD vocabulary emits swh)
+  per:     fa   # the 639-2/B bibliographic spelling (fas is the /T twin)
+  mao:     mi   # the 639-2/B bibliographic spelling (mri is the /T twin)
+  may:     ms   # the 639-2/B bibliographic spelling (msa is the /T twin)
+  bo:      bod  # the 639-1 spelling of Tibetan
+  tib:     bod  # the 639-2/B bibliographic spelling (bod is the /T twin)
+  chi:     zho  # the 639-2/B bibliographic spelling (zho is the /T twin; zh is above)
+  mya:     my   # 639-2/T and 639-3 Burmese onto the two-letter anchor
+  bur:     my   # the 639-2/B bibliographic spelling (mya is the /T twin)
   # Old Hungarian: an ISO 639-3 period code of an anchored language
   # (the oty/omr shape)
   ohu:     hu:old
@@ -371,6 +385,8 @@ map:
   azc-nah-pro: azc-nah:pro
   myn-pro:     myn:pro    # minted 2026-12-11 without its row
   sqj-pro:     sqj:pro    # minted earlier without its row
+  tbq-lob-pro: tbq-lob:pro
+  euq-pro:     euq:pro
 
   # The script-suffix suite (P61): BCP-47-style tags whose script subtag
   # is used per the standard's own semantics -- it describes the CONTENT.
@@ -453,3 +469,15 @@ map:
   fas-Latn: "fa~latn"   # romanized Persian (sii-clean)
   ara-Latn: "ara~latn"  # romanized Arabic (sii-clean)
   hbo-Grek: "hbo~grek"  # the Secunda shape — Hebrew in Greek transcription (hexapla)
+  # The 2026-12-18 script-suffix additions, same standard semantics;
+  # each row byte-checked that day against the text its consuming
+  # collection holds. Left out by the same check: grc-Cprt (the held
+  # text is the Latin-letter syllabic transliteration and its Greek
+  # alphabetic reading, not Cypriot-syllabary characters — an artifact
+  # claim, the egy-Egyd shape) and the und- tags (no language to fold
+  # to).
+  jav-Java: "jv~java"   # Javanese in aksara Jawa (jv-wikisource, 33 docs)
+  lat-Grek: "lat~grek"  # Latin written in Greek letters (one epitaph in usep)
+  mal-Latn: "ml~latn"   # romanized Malayalam (gretil-legacy, one Manipravalam text)
+  sin-Latn: "si~latn"   # romanized Sinhala (sii-clean, one inscription)
+  fra-Latn: "fr~latn"   # explicit-script French (dharma-tamil, one bilingual inscription)
