@@ -395,7 +395,7 @@ module Nabu
       def previous_data(dir)
         return [nil, nil] unless File.directory?(dir)
 
-        dated = Dir.children(dir).filter_map do |entry|
+        dated = Dir.children(dir).sort.filter_map do |entry|
           stamp = entry[FILE_PATTERN, 1] or next
           date = Date.iso8601(stamp)
           [date, File.join(dir, entry)] if date < @today

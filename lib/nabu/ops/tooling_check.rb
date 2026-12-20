@@ -64,7 +64,7 @@ module Nabu
       def current_plan
         return nil unless File.directory?(@boards_dir)
 
-        plans = Dir.children(@boards_dir).filter_map do |entry|
+        plans = Dir.children(@boards_dir).sort.filter_map do |entry|
           match = entry.match(PLAN)
           [entry, match[1].to_i] if match
         end
