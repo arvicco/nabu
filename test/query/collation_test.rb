@@ -159,7 +159,7 @@ module Query
 
     def test_lcs_marks_a_substitution
       edits = controlled_pair("alpha beta gamma", "alpha delta gamma")
-      assert_equal [Nabu::Query::Collation::Edit.new(op: :sub, base: ["beta"], witness: ["delta"])], edits
+      assert_equal [edit(:sub, ["beta"], ["delta"])], edits
     end
 
     def test_lcs_marks_an_omission
@@ -177,19 +177,20 @@ module Query
       assert_empty edits, "identical witnesses produce no apparatus entries"
     end
 
-    def test_a_transposition_renders_honestly_as_delete_plus_insert
+    def test_a_transposition_is_one_move_edit_after_the_fold
       # PROIEL "ferentes ad eum" vs Vulgate "ad eum ferentes" — a word-order
-      # variant, honestly a deletion here and an insertion there (no transpose op).
+      # variant: the omission at the old slot and the addition at the new one
+      # pair into ONE move (same folded token), anchored on the witness's
+      # preceding word. "Et"/"et" (case) and "paralyticum,"/"paralyticum"
+      # (punctuation) agree under the fold; quattuor/quatuor is a real
+      # spelling the search fold keeps apart, so it stays a substitution.
       seed("urn:nabu:proiel:latin-nt", language: "lat", text: LATIN_PROIEL)
       seed("urn:nabu:vulgate:mrk", language: "lat", text: LATIN_VULGATE)
       registry = registry_for([["urn:nabu:proiel:latin-nt", "latin-nt"], ["urn:nabu:vulgate:mrk", "vulgate"]])
       cell = cell_for(collate("MARK 2.3", registry), "lat", "Latin")
       vulgate = cell.readings.find { |reading| reading.label == "vulgate" }
-      ops = vulgate.edits.map(&:op)
-      refute_empty ops, "a word-order variant produces apparatus entries"
-      assert(ops.all? { |op| %i[sub del ins].include?(op) },
-             "a transposition surfaces as ordinary sub/del/ins edits — there is no transpose op")
-      assert_includes ops, :del, "the moved word is dropped from its old slot"
+      assert_equal [edit(:move, ["ferentes"], ["ferentes"], after: "eum"),
+                    edit(:sub, ["quattuor"], ["quatuor"])], vulgate.edits
     end
 
     # -- script grouping ----------------------------------------------------------
@@ -202,10 +203,89 @@ module Query
 
       refute_nil cell
       assert_equal 2, cell.readings.size
-      # Raw tokens keep the SBLGNT editorial brackets ⸂ ⸃ verbatim — the diff
-      # surfaces them rather than folding them away.
+      # The SBLGNT editorial brackets ⸂ ⸃ are punctuation, which the search
+      # ignores: the witness AGREES with the base, and the brackets surface
+      # only among the spelling-only differences (printed verbatim).
       sblgnt = cell.readings.find { |reading| reading.label == "sblgnt" }
-      assert(sblgnt.edits.any? { |edit| edit.witness.any? { |token| token.include?("⸂") } })
+      assert_empty sblgnt.edits
+      assert(sblgnt.orthography.any? { |edit| edit.witness.any? { |token| token.include?("⸂") } })
+      assert_equal :folded, cell.comparison
+    end
+
+    # -- the folded comparison: the CNTR majuscules of MARK 2.3 (live texts) -----
+
+    # Real MARK 2.3 readings from the live catalog: the CNTR transcriptions
+    # are lower-case, unaccented, one-sigma, with ¯ for a suspended nu; TAGNT
+    # opens with a capital.
+    TAGNT = "Καὶ ἔρχονται φέροντες πρὸς αὐτὸν παραλυτικὸν αἰρόμενον ὑπὸ τεσσάρων."
+    CNTR = {
+      "P88" => "και ερχονται φερο¯τεσ προσ αυτον παραλυτικον αιρομενον υπο τεσσαρων",
+      "01" => "και ερχονται φερο¯τεσ προσ αυτον παραλυτικον αιρομενον υπο δ",
+      "02" => "και ερχονται προσ αυτον παραλυτικον φεροντεσ αιρομενον υπο τεσσαρων",
+      "03" => "και ερχονται φεροντεσ προσ αυτον παραλυτικον αιρομενον υπο τεσσαρων",
+      "04" => "και ερχονται προσ αυτον φεροντεσ παραλυτικον αιρομενον υπο τεσσαρων",
+      "05" => "και ερχονται προσ αυτον φεροντεσ παραλυτικο¯ αιρομενον υπο τεσσαρων",
+      "032" => "και ιδου ανδρεσ ερχονται προσ αυτον βασταζοντεσ εν κρεβαττω παραλυτικον"
+    }.freeze
+
+    def edit(kind, base, witness, after: nil)
+      Nabu::Query::Collation::Edit.new(op: kind, base: base, witness: witness, after: after)
+    end
+
+    def greek_cell
+      seed("urn:nabu:proiel:greek-nt", language: "grc", text: GREEK_PROIEL)
+      seed("urn:nabu:tagnt:mark", language: "grc", text: TAGNT)
+      entries = [["urn:nabu:proiel:greek-nt", "greek-nt"], ["urn:nabu:tagnt:mark", "tagnt"]]
+      CNTR.each do |siglum, text|
+        seed("urn:nabu:cntr:#{siglum.downcase}", language: "grc", text: text)
+        entries << ["urn:nabu:cntr:#{siglum.downcase}", "CNTR #{siglum}"]
+      end
+      cell_for(collate("MARK 2.3", registry_for(entries)), "grc", "Greek")
+    end
+
+    def reading(cell, label) = cell.readings.find { |candidate| candidate.label == label }
+
+    def test_case_accents_final_sigma_and_the_nu_overline_fold_away
+      cell = greek_cell
+      assert_equal :folded, cell.comparison
+      assert_empty reading(cell, "tagnt").edits, "Καὶ/καὶ is case only"
+      assert_empty reading(cell, "CNTR P88").edits,
+                   "unaccented one-sigma majuscule text with φερο¯τεσ agrees with the accented base"
+      assert_empty reading(cell, "CNTR 03").edits
+      refute_empty reading(cell, "CNTR P88").orthography, "the spelling differences are kept for --orthography"
+    end
+
+    def test_sinaiticus_shows_the_numeral_for_tessaron_alone
+      assert_equal [edit(:sub, ["τεσσάρων."], ["δ"])], reading(greek_cell, "CNTR 01").edits,
+                   "the base reading is printed verbatim (accents, its full stop) against the witness's own δ"
+    end
+
+    def test_alexandrinus_shows_the_transposition_of_pherontes_alone
+      assert_equal [edit(:move, ["φέροντες"], ["φεροντεσ"], after: "παραλυτικον")],
+                   reading(greek_cell, "CNTR 02").edits
+    end
+
+    def test_ephraemi_and_bezae_move_pherontes_and_the_suspended_nu_agrees
+      cell = greek_cell
+      assert_equal [edit(:move, ["φέροντες"], ["φεροντεσ"], after: "αυτον")], reading(cell, "CNTR 04").edits
+      assert_equal [edit(:move, ["φέροντες"], ["φεροντεσ"], after: "αυτον")], reading(cell, "CNTR 05").edits,
+                   "παραλυτικο¯ reads παραλυτικον"
+    end
+
+    def test_washingtonianus_shows_its_rewritten_clause_word_by_word
+      assert_equal [edit(:ins, [], %w[ιδου ανδρεσ]),
+                    edit(:del, ["φέροντες"], []),
+                    edit(:ins, [], %w[βασταζοντεσ εν κρεβαττω]),
+                    edit(:del, %w[αἰρόμενον ὑπὸ τεσσάρων.], [])],
+                   reading(greek_cell, "CNTR 032").edits
+    end
+
+    def test_a_case_significant_transcription_is_compared_verbatim
+      # Helsinki ASCII writes letters with capitals (O = ǫ, I = ь, S = š): a
+      # mid-word capital marks the cell, and nothing is folded there.
+      cell = cell_for(collate("MARK 2.3", seed_chu_witnesses), "chu", "Latin")
+      assert_equal :verbatim, cell.comparison
+      assert(cell.readings.all? { |candidate| candidate.orthography.empty? })
     end
 
     def test_same_script_different_language_do_not_share_a_cell

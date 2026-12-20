@@ -309,8 +309,8 @@ bridged to Bosworth-Toller definitions.
 | **Metadata** | CCMH: folio-line citations, hyphen-split words searchable whole; freising: per-layer parallel citation; goo300k/imp: CE year in the urn (`…:sigil-1584`) feeding the timeline (§9) — all 747 Slovene docs dated; damaskini: gold lemma + MULTEXT-East MSD, Norm/Origin document facets, TSV-header dates and places on the timeline |
 
 The four CCMH codices join the alignment hub (witnesses 10–13 of the NT)
-and are the substrate of `align REF --collate` — a raw-token apparatus per
-(language, script) group, the Helsinki-ASCII codices collated against each
+and are the substrate of `align REF --collate` — an apparatus per
+(language, script) group, the Helsinki-ASCII codices collated verbatim against each
 other, the Cyrillic Marianus beside them honestly uncollated (the fold
 cannot bridge the two transcription systems). Wiktionary-OCS and the
 reconstruction shelves (§8c) complete the axis: богъ → \*bogъ → PIE.

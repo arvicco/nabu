@@ -37,9 +37,14 @@ module Export
       assert_equal GREEK_PROIEL, base["reading"], "the reading is the raw token stream"
       assert_equal "variant", variant["role"]
       assert_equal "greek-nt", variant["base_witness"]
-      assert_equal false, variant["agrees"]
-      assert_match(/φέροντες → ⸂φέροντες/, variant["apparatus"])
+      # SBLGNT differs only by its editorial brackets ⸂ ⸃ — punctuation the
+      # comparison folds away — so it agrees; the reading keeps them.
+      assert_equal [true, ""], variant.values_at("agrees", "apparatus")
+      assert_includes variant["reading"], "⸂φέροντες"
       assert_equal %w[sblgnt attribution], variant.values_at("source", "license_class")
+      vulgate = rows.map(&:first).find { |row| row["witness"] == "vulgate" }
+      assert_equal "transp. ferentes (after eum); quattuor → quatuor", vulgate["apparatus"],
+                   "a word-order variant is one transposition, printed as the witness writes it"
       draws = rows.find { |row, _| row["witness"] == "sblgnt" }.last
       assert_equal [%w[sblgnt attribution], %w[proiel nc]], draws,
                    "a variant row quotes the base's tokens — it draws on both"

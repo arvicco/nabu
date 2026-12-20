@@ -3567,6 +3567,49 @@ module MCP
       assert_match(/придѫ/, aside.fetch("text"))
     end
 
+    GREEK_COLLATE_YAML = <<~YAML
+      nt:
+        title: "New Testament (parallel witnesses)"
+        witnesses:
+          - { document: urn:nabu:proiel:greek-nt, label: greek-nt }
+          - { document: urn:nabu:cntr:02, label: CNTR 02 }
+    YAML
+
+    # Real MARK 2.3: the accented PROIEL base and the unaccented CNTR
+    # transcription of Codex Alexandrinus, which moves φέροντες.
+    def seed_greek_collation
+      source = Nabu::Store::Source.create(
+        slug: "proiel", name: "PROIEL", adapter_class: "TestAdapter", license_class: "nc", enabled: true
+      )
+      [["urn:nabu:proiel:greek-nt", "καὶ ἔρχονται φέροντες πρὸς αὐτὸν παραλυτικὸν αἰρόμενον ὑπὸ τεσσάρων."],
+       ["urn:nabu:cntr:02", "και ερχονται προσ αυτον παραλυτικον φεροντεσ αιρομενον υπο τεσσαρων"]].each do |urn, text|
+        doc = make_document(source: urn.include?("cntr") ? @open : source, urn: urn, title: urn, language: "grc")
+        make_passage(doc, urn: "#{doc.urn}:1", text: text, sequence: 0, language: "grc",
+                          tokens: [{ "citation_part" => "MARK 2.3", "form" => "x" }])
+      end
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext,
+                                    alignments: align_registry(GREEK_COLLATE_YAML))
+    end
+
+    def test_collate_compares_after_the_fold_and_reports_a_move
+      seed_greek_collation
+      tools = align_tools(align_registry(GREEK_COLLATE_YAML))
+      body = payload(tools.call("nabu_align", { "ref" => "MARK 2.3", "collate" => true,
+                                                "include_restricted" => true }))
+      cell = body.fetch("refs").first.fetch("cells").first
+      assert_equal "folded", cell.fetch("comparison")
+      witness = cell.fetch("witnesses").first
+      assert_equal 1, witness.fetch("variants")
+      assert_equal [{ "op" => "move", "base" => ["φέροντες"], "witness" => ["φεροντεσ"], "after" => "παραλυτικον" }],
+                   witness.fetch("edits")
+      refute witness.key?("orthography"), "spelling-only differences only on request"
+
+      asked = payload(tools.call("nabu_align", { "ref" => "MARK 2.3", "collate" => true, "orthography" => true,
+                                                 "include_restricted" => true }))
+      orth = asked.fetch("refs").first.fetch("cells").first.fetch("witnesses").first.fetch("orthography")
+      assert_equal({ "op" => "orth", "base" => %w[καὶ ἔρχονται], "witness" => %w[και ερχονται] }, orth.first)
+    end
+
     def test_collate_withholds_restricted_witnesses_from_the_diff
       restricted = Nabu::Store::Source.create(
         slug: "closed", name: "Closed", adapter_class: "TestAdapter", license_class: "restricted", enabled: true

@@ -264,7 +264,12 @@ flagships; a full example opens the [Home]({{ '/' | relative_url }}) page.
 
 **Collation** (`align REF --collate`) turns the aligned witnesses into a
 compact apparatus: a base reading with per-witness divergences, computed
-per language-and-script group. Witnesses in a different script family are
+per language-and-script group. Words are compared the way the search
+matches them — case, accents, breathings and final sigma folded — so an
+unaccented majuscule transcription shows only its real variants (a
+transposed word, a numeral for a number word, a rewritten clause), each
+quoted as the witness writes it; `--orthography` adds the spelling-only
+differences. Witnesses in a different script family are
 rendered undiffed and labelled as such — the tool does not pretend that a
 Cyrillic and a Latin-transliteration witness can be mechanically collated.
 

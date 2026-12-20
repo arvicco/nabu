@@ -369,9 +369,11 @@ module Nabu
         work, ref, language, script, witness, urns, role, base_witness,
         reading, agrees, apparatus, collation, source, license_class
 
-      Collation diffs RAW tokens inside one (language, script) cell: role is
-      base or variant there, with the variant's apparatus against the base
-      ("base → variant", "om. base", "add. variant"); a witness alone in its
+      Collation compares words after the search fold (quoting them as
+      written; a case-significant transcription verbatim) inside one
+      (language, script) cell: role is base or variant there, with the
+      variant's apparatus against the base ("base → variant", "om. base",
+      "add. variant", "transp. variant (after word)"); a witness alone in its
       cell is role uncollated, collation sole or cross_script, no apparatus.
       A variant row quotes its base, so it draws on both licenses. --base
       heads every cell with that witness wherever it attests.

@@ -380,12 +380,18 @@ listing (`type: "collation"`). Witnesses are grouped into `cells` by
 `(language, script)` — the collatable unit, because language alone lumps the
 Cyrillic Marianus with the Helsinki-ASCII CCMH codices (same `chu`, two
 transcription systems the conventions-§9 fold cannot bridge) while script alone
-lumps Latin, Gothic and English. A cell of ≥2 witnesses diffs RAW tokens
-(punctuation-only tokens dropped, every diacritic marker kept — folding would
-destroy the very distinctions a critic wants) against a base (the first witness
-in registry order, or `base: "LABEL"`), emitting per witness only its `edits`
-(`op` ∈ `sub`/`del`/`ins`, with the `base` and `witness` token runs;
-agreements elided, `agrees: true` when identical) plus its full `tokens`. A
+lumps Latin, Gothic and English. A cell of ≥2 witnesses diffs its witnesses
+against a base (the first witness in registry order, or `base: "LABEL"`),
+comparing words by their search form — case, accents, breathings, final sigma,
+the Greek nu overline ¯, punctuation — but quoting them as written (`comparison:
+"folded"`); a case-significant transcription (Helsinki ASCII, where a capital
+is a different letter) is compared raw (`comparison: "verbatim"`). Per witness
+it emits only its `edits` (`op` ∈ `sub`/`del`/`ins`/`move`, with the `base` and
+`witness` token runs; a `move` — the same words in another place — also names
+the witness word it now follows as `after`; agreements elided, `agrees: true`
+when no word differs after the fold), their count as `variants`, and its full
+`tokens`; `orthography: true` adds the spelling-only differences as
+`orthography` (`op: "orth"`). A
 witness alone in its cell becomes an `aside`, rendered undiffed with a `reason`:
 `cross_script` (a same-language witness exists in another script — the honest
 "not collated" case) or `sole` (the only witness of its language here). The

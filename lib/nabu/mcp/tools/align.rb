@@ -25,8 +25,9 @@ module Nabu
         "readable. A SINGLE ref folds the same way by default: witnesses with nothing at the ref " \
         "(no_match / not_synced) collapse into `absent_witnesses` (label + reason) with " \
         "`absent_counts`, and only attesting/withheld witnesses keep full blocks; `long: true` " \
-        "restores every witness column. `collate: true` returns a witness DIFF instead: a raw-token apparatus per " \
-        "(language, script) cell (base reading + each witness's divergences), with cross-script " \
+        "restores every witness column. `collate: true` returns a witness DIFF instead: an apparatus per " \
+        "(language, script) cell (base reading + each witness's real differences — sub/del/ins/move, " \
+        "counted — with words compared after the search fold but quoted as written), with cross-script " \
         "witnesses rendered undiffed and labelled honestly — the fold cannot bridge e.g. the " \
         "Cyrillic Marianus and the Helsinki-ASCII CCMH codices.".freeze
 
@@ -41,14 +42,21 @@ module Nabu
                   description: "Alignment work id from the registry (optional when exactly " \
                                "one work is registered)." },
           collate: { type: "boolean",
-                     description: "Diff the witnesses instead of listing them: a raw-token " \
-                                  "apparatus per (language, script) cell — base reading plus each " \
-                                  "witness's divergences only; cross-script witnesses rendered " \
-                                  "undiffed and labelled honestly (the fold cannot bridge e.g. the " \
-                                  "Cyrillic Marianus and the Helsinki-ASCII CCMH codices)." },
+                     description: "Diff the witnesses instead of listing them: an apparatus per " \
+                                  "(language, script) cell — base reading plus each witness's real " \
+                                  "differences only (words compared after the search fold: case, " \
+                                  "accents, breathings, final sigma, the nu overline, punctuation; a " \
+                                  "case-significant transcription such as Helsinki is compared " \
+                                  "verbatim); cross-script witnesses rendered undiffed and labelled " \
+                                  "honestly (the fold cannot bridge e.g. the Cyrillic Marianus and " \
+                                  "the Helsinki-ASCII CCMH codices)." },
           base: { type: "string",
                   description: "With collate: the base witness (label or document urn) each cell " \
                                "diffs against (default: the first witness in registry order)." },
+          orthography: { type: "boolean", default: false,
+                         description: "With collate: also return each witness's spelling-only " \
+                                      "differences (equal after the fold, written differently) " \
+                                      "as `orthography` (op orth)." },
           long: { type: "boolean", default: false,
                   description: "Single ref: list EVERY registered witness in full (no_match / " \
                                "not_synced columns included) instead of folding the absent ones " \
@@ -98,7 +106,7 @@ module Nabu
         collation = Query::Collation.new(catalog: catalog, fulltext: fulltext, registry: registry)
         result = collation.run(string_arg(args, "ref"), work: string_arg(args, "work"),
                                                         base: string_arg(args, "base"), exclude_licenses: exclude)
-        json(collation_payload(result))
+        json(collation_payload(result, orthography: args["orthography"] == true))
       end
 
       # -- align internals ---------------------------------------------------------
@@ -214,23 +222,28 @@ module Nabu
 
       # -- align --collate internals (P15-4) ---------------------------------------
 
-      def collation_payload(result)
+      def collation_payload(result, orthography: false)
         {
           type: "collation", work: result.work, title: result.title, query: result.query,
           total_refs: result.total, shown_refs: result.refs.size, truncated: result.truncated,
-          refs: result.refs.map { |ref_collation| collation_ref_payload(ref_collation) },
-          note: "raw-token apparatus per (language, script) cell: each cell diffs its witnesses " \
-                "against a base (agreements elided; substitutions/omissions/insertions marked). " \
+          refs: result.refs.map { |ref_collation| collation_ref_payload(ref_collation, orthography) },
+          note: "apparatus per (language, script) cell: each cell diffs its witnesses against a base " \
+                "(agreements elided; op sub/del/ins/move — move = the same words in another place, " \
+                "`after` the witness word they now follow; `variants` counts them). comparison " \
+                "\"folded\" = words compared by their search form (case, accents, breathings, final " \
+                "sigma, the nu overline ¯, punctuation) yet quoted as written; \"verbatim\" = a " \
+                "case-significant transcription compared raw. orthography (on request) lists the " \
+                "spelling-only differences. " \
                 "asides are witnesses rendered UNDIFFED — reason cross_script (a same-language " \
                 "witness exists in another script the fold cannot bridge) or sole (the only witness " \
                 "of its language here). missing lists no_match/not_synced/withheld witnesses."
         }
       end
 
-      def collation_ref_payload(ref_collation)
+      def collation_ref_payload(ref_collation, orthography)
         {
           ref: ref_collation.ref,
-          cells: ref_collation.cells.map { |cell| collation_cell_payload(cell) },
+          cells: ref_collation.cells.map { |cell| collation_cell_payload(cell, orthography) },
           asides: ref_collation.asides.map do |aside|
             { label: aside.label, language: aside.language, script: aside.script,
               license_class: aside.license_class, source: aside.source_slug,
@@ -240,17 +253,25 @@ module Nabu
         }
       end
 
-      def collation_cell_payload(cell)
+      def collation_cell_payload(cell, orthography)
         base = cell.readings.find(&:is_base)
         {
           language: cell.language, script: cell.script, base: cell.base_label,
-          base_tokens: base.tokens,
+          comparison: cell.comparison.to_s, base_tokens: base.tokens,
           witnesses: cell.readings.reject(&:is_base).map do |reading|
-            { label: reading.label, license_class: reading.license_class, source: reading.source_slug,
-              agrees: reading.edits.empty?, tokens: reading.tokens,
-              edits: reading.edits.map { |edit| { op: edit.op.to_s, base: edit.base, witness: edit.witness } } }
+            row = { label: reading.label, license_class: reading.license_class, source: reading.source_slug,
+                    agrees: reading.edits.empty?, variants: reading.edits.size, tokens: reading.tokens,
+                    edits: reading.edits.map { |edit| collation_edit_payload(edit) } }
+            row[:orthography] = reading.orthography.map { |edit| collation_edit_payload(edit) } if orthography
+            row
           end
         }
+      end
+
+      def collation_edit_payload(edit)
+        row = { op: edit.op.to_s, base: edit.base, witness: edit.witness }
+        row[:after] = edit.after if edit.op == :move
+        row
       end
     end
   end

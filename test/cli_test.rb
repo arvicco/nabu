@@ -8651,18 +8651,36 @@ class CLITest < Minitest::Test
           label: ccmh-marianus
   YAML
 
-  def with_collation_corpus
+  COLLATE_CHU_WITNESSES = [["urn:nabu:proiel:marianus", "chu", "Ꙇ придѫ къ немоу носѧште ослабленъ жилами."],
+                           ["urn:nabu:ccmh:assemanianus", "chu", "*/i pridO k$ nemu nosEqe /oslablena ZIlamI ."],
+                           ["urn:nabu:ccmh:marianus", "chu", "*J pridO k& nemu nosESte oslablen& Zilami ."]].freeze
+
+  # The Greek pair for the folded comparison: the accented PROIEL base and
+  # the unaccented, lower-case CNTR transcription of Codex Alexandrinus
+  # (real MARK 2.3 texts), which moves φέροντες.
+  COLLATE_GREEK_REGISTRY = <<~YAML
+    nt:
+      title: "New Testament (parallel witnesses)"
+      witnesses:
+        - document: urn:nabu:proiel:greek-nt
+          label: greek-nt
+        - document: urn:nabu:cntr:02
+          label: CNTR 02
+  YAML
+  COLLATE_GREEK_WITNESSES =
+    [["urn:nabu:proiel:greek-nt", "grc", "καὶ ἔρχονται φέροντες πρὸς αὐτὸν παραλυτικὸν αἰρόμενον ὑπὸ τεσσάρων."],
+     ["urn:nabu:cntr:02", "grc", "και ερχονται προσ αυτον παραλυτικον φεροντεσ αιρομενον υπο τεσσαρων"]].freeze
+
+  def with_collation_corpus(registry: COLLATE_REGISTRY, witnesses: COLLATE_CHU_WITNESSES)
     Dir.mktmpdir("nabu-cli-collate") do |root|
-      config = aligned_corpus_config(root, COLLATE_REGISTRY, nil)
+      config = aligned_corpus_config(root, registry, nil)
       FileUtils.mkdir_p(config.db_dir)
       catalog = Nabu::Store.connect(config.catalog_path)
       Nabu::Store.migrate!(catalog)
       Nabu::Store.setup!(catalog)
       source_id = catalog[:sources].insert(slug: "proiel", name: "PROIEL",
                                            adapter_class: "TestAdapter", license_class: "nc", enabled: true)
-      [["urn:nabu:proiel:marianus", "chu", "Ꙇ придѫ къ немоу носѧште ослабленъ жилами."],
-       ["urn:nabu:ccmh:assemanianus", "chu", "*/i pridO k$ nemu nosEqe /oslablena ZIlamI ."],
-       ["urn:nabu:ccmh:marianus", "chu", "*J pridO k& nemu nosESte oslablen& Zilami ."]].each do |urn, lang, text|
+      witnesses.each do |urn, lang, text|
         doc_id = catalog[:documents].insert(source_id: source_id, urn: urn, title: urn.split(":").last,
                                             language: lang, content_sha256: "x", revision: 1, withdrawn: false)
         catalog[:passages].insert(
@@ -8690,6 +8708,43 @@ class CLITest < Minitest::Test
       # The Cyrillic witness is set aside, honestly.
       assert_match(%r{\[chu/Cyrillic\] marianus.*different transcription system}, out)
       assert_match(/придѫ/, out, "the aside still shows its text")
+    end
+  end
+
+  def test_align_collate_compares_after_the_fold_and_counts_the_variants
+    with_collation_corpus(registry: COLLATE_GREEK_REGISTRY, witnesses: COLLATE_GREEK_WITNESSES) do |config|
+      out, _err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--collate"]) }
+      assert_nil status
+      assert_match(%r{\[grc/Greek\] 2 witnesses, base greek-nt · compared after the search fold}, out)
+      # The only real difference — the word order — printed in the witness's own spelling.
+      assert_match(/CNTR 02  transp\. φεροντεσ \(after παραλυτικον\)  \[1 variant\]$/, out)
+      refute_match(/ερχονται →|orth\./, out, "spelling-only differences stay hidden by default")
+      assert_match(/spelling-only differences .* are hidden — --orthography lists them/, out)
+    end
+  end
+
+  def test_align_collate_orthography_lists_the_spelling_only_differences
+    with_collation_corpus(registry: COLLATE_GREEK_REGISTRY, witnesses: COLLATE_GREEK_WITNESSES) do |config|
+      out, _err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--collate", "--orthography"]) }
+      assert_nil status
+      assert_match(/orth\. καὶ ἔρχονται ≈ και ερχονται/, out)
+      assert_match(/\[1 variant\]/, out, "spelling differences are not counted as variants")
+    end
+  end
+
+  def test_align_orthography_without_collate_exits_one
+    with_collation_corpus do |config|
+      _out, err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--orthography"]) }
+      assert_equal 1, status
+      assert_match(/--orthography only applies with --collate/, err)
+    end
+  end
+
+  def test_align_collate_states_a_verbatim_comparison
+    with_collation_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(["align", "MARK 2.3", "--collate"]) }
+      assert_nil status
+      assert_match(%r{\[chu/Latin\] 2 witnesses, base ccmh-assemanianus · compared verbatim}, out)
     end
   end
 

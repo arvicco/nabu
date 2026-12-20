@@ -66,9 +66,15 @@ module Nabu
                   desc: "Alignment work id from config/alignments.yml (optional when only one is registered), " \
                         "or a held work's key, title or identifier (the work registry)"
     option :collate, type: :boolean, default: false,
-                     desc: "Diff the witnesses instead of listing them: a raw-token apparatus per " \
-                           "(language, script) group — base reading, then per-witness divergences only " \
-                           "(cross-script witnesses rendered undiffed, honestly)"
+                     desc: "Diff the witnesses instead of listing them: an apparatus per (language, script) " \
+                           "group — base reading, then per witness only its real differences (substitution, " \
+                           "omission, addition, transposition), counted; words are compared after the search " \
+                           "fold (case, accents, breathings, final sigma, the nu overline, punctuation) but " \
+                           "printed as written; a case-significant transcription (Helsinki) is compared " \
+                           "verbatim; cross-script witnesses rendered undiffed, honestly"
+    option :orthography, type: :boolean, default: false,
+                         desc: "With --collate: also list the spelling-only differences the fold hides " \
+                               "(orth. base ≈ witness)"
     option :base, type: :string, banner: "LABEL",
                   desc: "With --collate: the base witness (label or document urn) each group diffs " \
                         "against (default: the first witness in registry order)"
@@ -92,9 +98,10 @@ module Nabu
       if options[:collate]
         result = Nabu::Query::Collation.new(catalog: catalog, fulltext: fulltext, registry: registry)
                                        .run(ref, work: options[:work], base: options[:base], long: options[:long])
-        print_collation(result, long: options[:long])
+        print_collation(result, long: options[:long], orthography: options[:orthography])
       else
         raise Thor::Error, "align: --base only applies with --collate" if options[:base]
+        raise Thor::Error, "align: --orthography only applies with --collate" if options[:orthography]
 
         result = Nabu::Query::Align.new(catalog: catalog, fulltext: fulltext, registry: registry)
                                    .run(ref, work: options[:work], long: options[:long])
@@ -659,7 +666,7 @@ module Nabu
       # then one block per ref — each (language, script) cell as a base reading
       # plus the per-witness divergences, uncollated cross-script/sole witnesses
       # rendered undiffed and honestly, and any missing witnesses named once.
-      def print_collation(result, long:)
+      def print_collation(result, long:, orthography: false)
         say "#{result.query} — #{result.title} · collation"
         if result.truncated
           say "  showing first #{result.refs.size} of #{result.total} refs " \
@@ -668,44 +675,74 @@ module Nabu
         result.refs.each do |ref_collation|
           say ""
           say ref_collation.ref if result.refs.size > 1
-          print_collation_ref(ref_collation, long: long)
+          print_collation_ref(ref_collation, long: long, orthography: orthography)
+        end
+        return if orthography || long || !collation_hides_spellings?(result)
+
+        say ""
+        say "  spelling-only differences (accents, case, final sigma, punctuation…) are hidden — " \
+            "--orthography lists them"
+      end
+
+      def collation_hides_spellings?(result)
+        result.refs.any? do |ref_collation|
+          ref_collation.cells.any? { |cell| cell.readings.any? { |reading| reading.orthography.any? } }
         end
       end
 
-      def print_collation_ref(ref_collation, long:)
+      def print_collation_ref(ref_collation, long:, orthography:)
         say "  no witness attests this ref" if ref_collation.cells.empty? && ref_collation.asides.empty?
-        ref_collation.cells.each { |cell| print_collation_cell(cell, long: long) }
+        ref_collation.cells.each { |cell| print_collation_cell(cell, long: long, orthography: orthography) }
         ref_collation.asides.each { |aside| print_collation_aside(aside) }
         print_collation_missing(ref_collation.missing)
       end
 
-      # One collated cell: the base line in full, then each other witness — its
-      # full tokens under --long, "(agrees with base)" when identical, else its
-      # apparatus of divergences (agreements elided).
-      def print_collation_cell(cell, long:)
+      # One collated cell: the header (with how its words were compared), the
+      # base line in full, then each other witness — its full tokens under
+      # --long, "(agrees with base)" when it has no real difference, else its
+      # apparatus of differences (agreements elided) and their count; under
+      # --orthography the spelling-only differences follow, uncounted.
+      def print_collation_cell(cell, long:, orthography:)
         base = cell.readings.find(&:is_base)
-        say "  [#{cell.language}/#{cell.script}] #{cell.readings.size} witnesses, base #{cell.base_label}"
+        comparison = if cell.comparison == :verbatim
+                       "compared verbatim (case-significant transcription)"
+                     else
+                       "compared after the search fold"
+                     end
+        say "  [#{cell.language}/#{cell.script}] #{cell.readings.size} witnesses, base #{cell.base_label} " \
+            "· #{comparison}"
         say "    = #{base.label}  #{display_text(base.tokens.join(' '), cell.language)}"
         cell.readings.reject(&:is_base).each do |reading|
-          say "      #{reading.label}  #{collation_reading_body(reading, long: long, language: cell.language)}"
+          body = collation_reading_body(reading, long: long, language: cell.language, orthography: orthography)
+          say "      #{reading.label}  #{body}"
         end
       end
 
-      def collation_reading_body(reading, long:, language:)
+      def collation_reading_body(reading, long:, language:, orthography:)
         return display_text(reading.tokens.join(" "), language) if long
-        return "(agrees with base)" if reading.edits.empty?
 
-        reading.edits.map { |edit| format_collation_edit(edit, language) }.join("; ")
+        marks = reading.edits.map { |edit| format_collation_edit(edit, language) }
+        marks = ["(agrees with base)"] if marks.empty?
+        marks += reading.orthography.map { |edit| format_collation_edit(edit, language) } if orthography
+        body = marks.join("; ")
+        count = reading.edits.size
+        count.zero? ? body : "#{body}  [#{count} variant#{'s' unless count == 1}]"
       end
 
       # Apparatus marks: a substitution as "base → variant", an omission as
-      # "om. base" (the witness lacks it), an insertion as "add. variant".
+      # "om. base" (the witness lacks it), an insertion as "add. variant", a
+      # transposition as "transp. variant (after word)", a spelling-only
+      # difference as "orth. base ≈ variant". Every token is as written.
       def format_collation_edit(edit, language)
+        base = display_text(edit.base.join(" "), language)
+        witness = display_text(edit.witness.join(" "), language)
         case edit.op
-        when :sub
-          "#{display_text(edit.base.join(' '), language)} → #{display_text(edit.witness.join(' '), language)}"
-        when :del then "om. #{display_text(edit.base.join(' '), language)}"
-        when :ins then "add. #{display_text(edit.witness.join(' '), language)}"
+        when :sub then "#{base} → #{witness}"
+        when :del then "om. #{base}"
+        when :ins then "add. #{witness}"
+        when :move
+          "transp. #{witness} (#{edit.after ? "after #{display_text(edit.after, language)}" : 'at the start'})"
+        when :orth then "orth. #{base} ≈ #{witness}"
         end
       end
 
