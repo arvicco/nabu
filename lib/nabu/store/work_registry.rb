@@ -44,6 +44,13 @@ module Nabu
     #   record) join that record. Other sources' related lists (ETCSL's
     #   cross-references to other compositions) are references, not
     #   identity, and join nothing.
+    # - Mishnah tractates: Sefaria files each tractate per version under the
+    #   work segment of its urn (urn:nabu:sefaria:mishnah-berakhot:he:…,
+    #   pirkei-avot for Avot), and every Digital Mishnah witness document
+    #   names the same segment in its "mishnah_work" — so the printed
+    #   versions, the translations and the manuscript witnesses of one
+    #   tractate are one work, "mishnah:<segment>". The work's language is
+    #   hbo by rule (three English versions of a tractate never outvote it).
     # - CDLI P-numbers: an Oracc edition of tablet P500443 and CDLI's own
     #   record are one tablet. A tablet that names a Q-number composite
     #   (CDLI "Lexical 000002, ex. 065") is that composite's WITNESS — it
@@ -134,7 +141,7 @@ module Nabu
       # urn or a metadata field a rule decodes).
       RUBY_SOURCES = %w[glaux diorisis lasla pta cllg-sc derge-kangyur derge-tengyur e84000
                         coptic-scriptorium oracc doec aspr ycoe
-                        sblgnt macula-greek opengnt stepbible-tagnt ocp].freeze
+                        sblgnt macula-greek opengnt stepbible-tagnt ocp digital-mishnah].freeze
       # Cameron's number for one Old English text ("A3.6", "B14.32",
       # "B2.4.2.A"): a YCOE record naming a list or a range bundles several
       # texts in one file and joins nothing.
@@ -151,6 +158,13 @@ module Nabu
       NT_BOOK_SOURCES = %w[sblgnt macula-greek opengnt stepbible-tagnt].freeze
       NT_BOOKS = %w[matt mark luke john acts rom 1cor 2cor gal eph phil col 1thess 2thess 1tim 2tim titus phlm
                     heb jas 1pet 2pet 1john 2john 3john jude rev].freeze
+      # The Sefaria urns of the Mishnah's tractates (the work segment is the
+      # urn's fourth field); a commentary ("bartenura-on-mishnah-…") is not
+      # matched.
+      SEFARIA_MISHNAH_GLOBS = ["urn:nabu:sefaria:mishnah-*", "urn:nabu:sefaria:pirkei-avot:*"].freeze
+      MISHNAH_WORK = /\A(?:mishnah-[a-z-]+|pirkei-avot)\z/
+      # Work families whose language is fixed by rule, not by the tally.
+      FAMILY_LANGUAGE = { "mishnah" => "hbo" }.freeze
       CTS_URN = /\Aurn:cts:[^:]+:([^.:]+)\.([^.:]+)\./
       CANONICAL_GROUP = /\A(?:tlg|phi|stoa)\d/
       GROUP_LANGUAGE = { "tlg" => "grc", "pta" => "grc", "phi" => "lat", "stoa" => "lat" }.freeze
@@ -289,6 +303,7 @@ module Nabu
             [id, "cts:#{group}.#{work}", "same"] if group
           end)
           ruby_rules
+          sefaria_mishnah
           tm_fields
           pointer_fields
           related_lists
@@ -320,8 +335,19 @@ module Nabu
           when "aspr" then [cameron(urn.delete_prefix("urn:nabu:aspr:"))&.then { aspr_cameron(_1) }]
           when *NT_BOOK_SOURCES then [nt_book(urn)]
           when "ocp" then ocp(parse(json))
+          when "digital-mishnah" then [mishnah(parse(json)["mishnah_work"])]
           else []
           end
+        end
+
+        def mishnah(work)
+          work.to_s.match?(MISHNAH_WORK) ? "mishnah:#{work}" : nil
+        end
+
+        def sefaria_mishnah
+          globs = SEFARIA_MISHNAH_GLOBS.map { |glob| Sequel.lit("documents.urn GLOB ?", glob) }
+          rows = live(%w[sefaria]).where(Sequel.|(*globs)).select_map(%i[id urn])
+          insert(rows.filter_map { |id, urn| mishnah(urn.split(":")[3])&.then { [id, _1, "same"] } })
         end
 
         def parse(json)
@@ -610,6 +636,7 @@ module Nabu
         def work_language(key, docs)
           group = key.to_s[/\Acts:([a-z]+)\d/, 1]
           return GROUP_LANGUAGE[group] if GROUP_LANGUAGE.key?(group)
+          return FAMILY_LANGUAGE[token_family(key)] if FAMILY_LANGUAGE.key?(token_family(key))
 
           originals = docs.reject do |doc|
             TRANSLATION_SOURCES.include?(doc.fetch(:slug)) || @declared_roles.key?(doc.fetch(:id))

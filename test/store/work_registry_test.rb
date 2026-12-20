@@ -226,6 +226,56 @@ module Store
                    holdings("toh:1-1"))
     end
 
+    # -- the Mishnah and its witnesses -----------------------------------------
+
+    SEFARIA_BERAKHOT = "urn:nabu:sefaria:mishnah-berakhot"
+
+    def seed_mishnah_berakhot
+      %w[he:mishnah-ed-romm-vilna-1913 he:torat-emet-357].each do |version|
+        document("sefaria", "#{SEFARIA_BERAKHOT}:#{version}", language: "hbo", title: "Mishnah Berakhot")
+      end
+      %w[mishnah-yomit-by-dr-joshua-kulp open-mishnah sefaria-community-translation].each do |version|
+        document("sefaria", "#{SEFARIA_BERAKHOT}:en:#{version}", language: "eng", title: "Mishnah Berakhot")
+      end
+    end
+
+    def witness(urn, title, work)
+      document("digital-mishnah", urn, language: "hbo", title: title, metadata: { "mishnah_work" => work })
+    end
+
+    def test_the_sefaria_mishnah_versions_of_a_tractate_are_one_hebrew_work
+      seed_mishnah_berakhot
+      document("sefaria", "urn:nabu:sefaria:bartenura-on-mishnah-berakhot:he:vilna",
+               language: "hbo", title: "Bartenura on Mishnah")
+      build
+
+      berakhot = work("mishnah:mishnah-berakhot")
+      assert_equal "hbo", berakhot.fetch(:language), "three English versions never outvote the Hebrew work"
+      assert_equal "Mishnah Berakhot", berakhot.fetch(:title)
+      roles = holdings("mishnah:mishnah-berakhot")
+      assert_equal 5, roles.size, "a commentary on the tractate is not the tractate"
+      assert_equal "edition", roles.fetch("urn:nabu:sefaria:mishnah-berakhot:he:torat-emet-357")
+      assert_equal "translation", roles.fetch("urn:nabu:sefaria:mishnah-berakhot:en:open-mishnah")
+    end
+
+    def test_a_digital_mishnah_witness_joins_its_tractate_by_the_sefaria_work
+      seed_mishnah_berakhot
+      witness("urn:nabu:digital-mishnah:S07326:berakhot",
+              "Mishnah Berakhot — An electronic transcription of Kaufmann MS A50 of the Mishnah", "mishnah-berakhot")
+      witness("urn:nabu:digital-mishnah:S00483:berakhot",
+              "Mishnah Berakhot — An Electronic Edition of Mishnah MS. Biblioteca Palatina 3173", "mishnah-berakhot")
+      document("sefaria", "urn:nabu:sefaria:pirkei-avot:he:torat-emet-357", language: "hbo", title: "Pirkei Avot")
+      witness("urn:nabu:digital-mishnah:S07326:avot", "Mishnah Avot — Kaufmann", "pirkei-avot")
+      build
+
+      berakhot = holdings("mishnah:mishnah-berakhot")
+      assert_equal 7, berakhot.size
+      assert_equal "edition", berakhot.fetch("urn:nabu:digital-mishnah:S07326:berakhot")
+      assert_equal "edition", berakhot.fetch("urn:nabu:digital-mishnah:S00483:berakhot")
+      assert_equal({ "urn:nabu:sefaria:pirkei-avot:he:torat-emet-357" => "edition",
+                     "urn:nabu:digital-mishnah:S07326:avot" => "edition" }, holdings("mishnah:pirkei-avot"))
+    end
+
     # -- inscriptions and papyri ---------------------------------------------
 
     def test_edh_and_edr_editions_of_one_inscription_share_its_trismegistos_number
