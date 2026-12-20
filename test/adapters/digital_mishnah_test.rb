@@ -64,13 +64,10 @@ class DigitalMishnahTest < Minitest::Test
                     #{URN}S07326:yevamot #{URN}S07406:berakhot #{URN}S07406:sotah], ids
   end
 
-  def test_unlicensed_files_project_files_and_the_other_grains_skip_by_rule
+  def test_project_files_and_the_other_grains_skip_by_rule
     skips = adapter.discovery_skips(FIXTURES)
     assert_equal 0, skips.unrecognized
     notes = skips.notes
-    %w[S04624 S07393].each do |siglum|
-      assert(notes.any? { |n| n.start_with?("mishnah/#{siglum}.xml: no usable licence") }, "#{siglum} untaken")
-    end
     %w[index.xml index-m.xml ref.xml].each do |name|
       assert(notes.any? { |n| n.start_with?("mishnah/#{name}: ") }, "#{name} is a project file")
     end
@@ -79,9 +76,9 @@ class DigitalMishnahTest < Minitest::Test
        tei-facs/ ography/ (root)].each do |group|
       assert(notes.any? { |n| n.start_with?("#{group}: ") }, "#{group} counted by rule")
     end
-    # 2 unlicensed + 3 project files + 1 tractate group + 10 grain specimens
-    # + the root's build.xml, README.md and manifest.yml.
-    assert_equal 19, skips.skipped_by_rule
+    # 3 project files + 1 tractate group + 10 grain specimens + the root's
+    # build.xml, README.md and manifest.yml.
+    assert_equal 17, skips.skipped_by_rule
   end
 
   def test_a_directory_no_rule_names_is_unrecognized_loudly
@@ -114,9 +111,34 @@ class DigitalMishnahTest < Minitest::Test
     end
   end
 
-  def test_a_file_without_a_licence_statement_has_none
-    assert_nil ADAPTER.licence(header("S07393")), "no availability element"
-    assert_nil ADAPTER.licence(header("S04624")), "an empty <licence/>"
+  def test_a_header_without_a_licence_statement_has_none
+    absent = Nokogiri::XML("<teiHeader><fileDesc><publicationStmt><idno>S07393</idno></publicationStmt>" \
+                           "</fileDesc></teiHeader>").root
+    empty = Nokogiri::XML("<teiHeader><fileDesc><publicationStmt><availability><licence/></availability>" \
+                          "</publicationStmt></fileDesc></teiHeader>").root
+    assert_nil ADAPTER.licence(absent), "no availability element (the S07393 shape)"
+    assert_nil ADAPTER.licence(empty), "an empty <licence/> (the S04624 shape)"
+  end
+
+  # The restricted tree (local/fixtures/digital-mishnah/): the witness files
+  # that state no licence are TAKEN, held research_private with the note.
+  def test_a_witness_without_a_licence_statement_is_held_research_private
+    local = Nabu::TestSupport.local_fixtures("digital-mishnah")
+    unless Nabu::TestSupport.local_fixtures?("digital-mishnah")
+      skip "digital-mishnah local fixtures absent (the unlicensed witness files are never redistributed — " \
+           "bytes live in local/fixtures/, never in git)"
+    end
+
+    refs = adapter.discover(local).to_a
+    assert_equal %W[#{URN}S04624:bava-metsia #{URN}S07393:bava-metsia], refs.map(&:id)
+    refs.each do |ref|
+      document = adapter.parse(ref)
+      assert_equal "research_private", document.license_override, ref.id
+      assert_equal "no licence statement in the file", document.metadata["licence_note"]
+      assert_nil document.metadata["licence"]
+      refute_empty document.to_a
+    end
+    assert_equal 0, adapter.discovery_skips(local).unrecognized
   end
 
   def test_link_and_wording_classes

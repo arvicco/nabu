@@ -19,10 +19,15 @@ The wording and the link disagree in a dozen files; the stricter governs
 both ways → attribution), P179204 (wording "Attribution", link by-sa/4.0 →
 attribution), S00483 (wording "Attribution International 4.0", link
 by-nc/3.0 → nc), S01719 (wording "Attribution-NonCommercial 3.0", link
-by/4.0 → nc), P1143297-eSc (BY-NC-SA 4.0 → nc), S07406 (BY-NC 3.0 → nc),
-S07393 (no availability element) and S04624 (an empty `<licence/>`) — the
-last two not taken. Both licence classes allow redistribution with credit,
-so the trims live in the public tree.
+by/4.0 → nc), P1143297-eSc (BY-NC-SA 4.0 → nc), S07406 (BY-NC 3.0 → nc).
+Both licence classes allow redistribution with credit, so the trims live in
+the public tree. The ten witness files that state NO licence (S00912,
+S04624, S04944, S07204, S07393–S07397, S08665) are taken as
+`research_private` (private research only, never served or
+redistributed); their specimens (S07393: no availability element; S04624:
+an empty `<licence/>`) live in the restricted tree,
+`local/fixtures/digital-mishnah/mishnah/`, never here — the tests that read
+them skip when it is absent.
 
 ## Upstream's delivery grains (the whole tree, censused 2026-12-20)
 
@@ -47,16 +52,14 @@ so the trims live in the public tree.
    (README.MD, build.xml, build.properties, collection.xconf,
    plain_text_out.txt).
 
-Upstream's count: 54 top-level files in `mishnah/` = 41 witness files taken
-+ 10 without a licence statement + 3 project files.
+Upstream's count: 54 top-level files in `mishnah/` = 51 witness files taken
+(41 licensed + 10 research_private) + 3 project files.
 
 Every rejected grain is pinned here and skipped by rule
 (`discovery_skips`, one note per group with its file count):
 
 | path | grain | rule |
 |---|---|---|
-| `mishnah/S07393.xml` | witness, no availability element | not taken (no licence) |
-| `mishnah/S04624.xml` | witness, empty `<licence/>` | not taken (no licence) |
 | `mishnah/index.xml`, `mishnah/index-m.xml`, `mishnah/ref.xml` | project files | `PROJECT_FILES` |
 | `mishnah/S07326.xml` ab `S07326.3.8.1.1` | Kaufmann's "3.8" (עריות, after Qiddushin) | no tractate of the reference numbering |
 | `mishnah/P00002/P00002-0410.xml` | per-tractate split | `mishnah/<siglum>/` |
@@ -88,5 +91,4 @@ upstream's bytes; text content is untouched).
 - `mishnah/index-m.xml`, `mishnah/ref.xml` — the first ab; `mishnah/index.xml`
   — the first order's first tractate.
 - `tei-facs/…`, `ography/places.xml` — the first children of each list.
-- Whole files: `mishnah/S01719.xml`, `mishnah/S07393.xml`,
-  `mishnah/S04624.xml`, and every other specimen.
+- Whole files: `mishnah/S01719.xml` and every other specimen.

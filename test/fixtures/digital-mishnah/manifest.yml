@@ -32,19 +32,11 @@ files:
   url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/S01719.xml
   whole: true
   trim: none
-- path: mishnah/S04624.xml
-  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/S04624.xml
-  whole: true
-  trim: none
 - path: mishnah/S07326.xml
   url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/S07326.xml
   whole: false
   trim: ab S07326.1.1.1.1-3, S07326.3.01.12.01, S07326.3.1.12.2, S07326.3.8.1.1; header
     whole
-- path: mishnah/S07393.xml
-  url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/S07393.xml
-  whole: true
-  trim: none
 - path: mishnah/S07406.xml
   url: https://raw.githubusercontent.com/umd-mith/mishnah-data/master/mishnah/S07406.xml
   whole: false

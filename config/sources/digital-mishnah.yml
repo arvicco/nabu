@@ -4,9 +4,10 @@ digital-mishnah:   # 02-sources row 590
   axes: [hebrew]
   wired: false   # until the first real sync is verified
                  # bin/nabu sync digital-mishnah (one ~130 MB git clone of umd-mith/mishnah-data) —
-                 # expect 541 documents (41 witness files × their tractates) / 33,280 passages,
-                 # 0 errored; skipped by rule: 10 unlicensed witness files + 3 project files + the
-                 # Kaufmann "3.8" group + the other grains (1,081 files); eyeball
+                 # expect 614 documents (51 witness files × their tractates) / 37,744 passages,
+                 # 0 errored (73 documents / 4,464 passages research_private); skipped by rule:
+                 # 3 project files + the Kaufmann "3.8" group + 4 uncitable Munich abs + the
+                 # other grains (1,081 files) = 1,089; eyeball
                  # nabu show urn:nabu:digital-mishnah:S07326:berakhot:1.1 (מאמתי קורין את שמע בערבים)
   sync_policy: manual   # a finished data repository (last push 2022-04-06)
   # The Digital Mishnah Project's TEI transcriptions of the Mishnah's
@@ -18,5 +19,7 @@ digital-mishnah:   # 02-sources row 590
   # witnesses line up with the held Sefaria Mishnah in the work registry.
   # Licence per file (teiHeader availability; no LICENSE in the repo): the
   # stricter of the wording and the link governs; 17 files attribution
-  # (license_override), 24 nc (the source class); 10 files with no licence
-  # statement are not taken. Hebrew stored byte-verbatim (hbo, NFC-exempt).
+  # (license_override), 24 nc (the source class); the 10 files with no
+  # licence statement are held research_private (license_override, note "no
+  # licence statement in the file"). Hebrew stored byte-verbatim (hbo,
+  # NFC-exempt).

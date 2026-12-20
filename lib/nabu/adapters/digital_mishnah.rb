@@ -65,16 +65,21 @@ module Nabu
     # attribution); share-alike is recorded in the licence line. Census of
     # the 51 witness files: 17 attribution, 24 nc, 10 with no licence
     # statement at all (S00912, S04624 and S04944 with an empty <licence/>,
-    # S07204 Munich, S07393–S07397 Vatican, S08665) — NOT taken, skipped by
-    # rule. No file carries an image-holder restriction (the "transcription
-    # from online images at …" notes are provenance). The source's class is
-    # nc (the strictest taken); the attribution files carry license_override
-    # "attribution".
+    # S07204 Munich, S07393–S07397 Vatican, S08665). Those ten are taken
+    # too — transcriptions of medieval manuscripts are acquired and
+    # credited; a missing statement is not a refusal — but carried honestly
+    # as research_private (held for private research: never served through
+    # the assistant interface, never redistributed), with the metadata note
+    # "no licence statement in the file"; their fixture specimens live in
+    # the restricted tree (local/fixtures/digital-mishnah/). No file carries
+    # an image-holder restriction (the "transcription from online images at
+    # …" notes are provenance). The source's class is nc; the attribution
+    # and research_private files carry their class as license_override.
     #
     # == Reconciliation (upstream's own count: 54 top-level files)
     #
-    # 41 witness files taken + 10 skipped for no licence + 3 project files
-    # skipped = 54. Upstream's witness list (ref.xml listWit) names 47
+    # 51 witness files taken (41 licensed + 10 research_private) + 3 project
+    # files skipped = 54. Upstream's witness list (ref.xml listWit) names 47
     # witnesses, one without a file (ParmB), one pointing at another file
     # (S06241 → S04561.xml), and omits Vilna.xml, S04561, S00912 and S08665 —
     # the files, not the list, are the census. One tractate group inside a
@@ -112,7 +117,8 @@ module Nabu
                  "copyright Hayim Lapin and the Joseph and Rebecca Meyerhoff Center for Jewish Studies " \
                  "and licensed under a Creative Commons …\" — CC BY 4.0 / BY 3.0 / BY-SA 4.0 " \
                  "(attribution) or CC BY-NC 3.0 / BY-NC-SA 4.0 (nc); where a file's wording and link " \
-                 "disagree the stricter governs; files without a licence statement are not taken",
+                 "disagree the stricter governs; files without a licence statement are held " \
+                 "research_private (private research only, never served or redistributed)",
         license_class: "nc",
         upstream_url: REPO_URL,
         parser_family: "digital-mishnah-tei",
@@ -217,6 +223,7 @@ module Nabu
         "S01062" => [1558, 1558, "British Library Or. 2822-2844, ca. 1558 (listWit)", nil],
         "S08221" => [1558, 1558, "BNF, Ms. Paris Heb. 1389, ca 1558 (listWit)", nil],
         "S08493" => [1558, 1558, "Ms. Guenzburg 1135, ca. 1558 (listWit)", nil],
+        "S07204" => [1342, 1342, "Bayerische Staatsbibliothek Handschrift Cod.Hebr.95 (1342) (listWit)", nil],
         # The automatic transcription of the Paris manuscript S08174 (listWit:
         # "MS Hébreu 328-329, prepared with kraken and eScriptorium") — the
         # manuscript's date and region as S08174's own msDesc states them.
@@ -230,8 +237,13 @@ module Nabu
       YEARS = /\A\s*(\d{4})(?:\s*[-–]\s*(\d{4}))?\s*\z/
       NO_REGION = /\A(?:NeedsTyping|TBD|)\z/
 
-      # A file's licence: class (attribution | nc), the statement, the link.
+      # A file's licence: class (attribution | nc | research_private), the
+      # statement, the link.
       Licence = Data.define(:klass, :statement, :link)
+
+      # The class and note of a witness file with no licence statement.
+      UNLICENSED_CLASS = "research_private"
+      UNLICENSED_NOTE = "no licence statement in the file"
 
       # One discovery walk: refs, rule-skip notes (+ their file count),
       # unrecognized notes.
@@ -351,8 +363,8 @@ module Nabu
         meta = document_ref.metadata
         tractate = TRACTATES.fetch([meta.fetch("order"), meta.fetch("tractate")])
         witness = witness(document_ref.path)
-        licence = self.class.licence(witness.header)
-        raise ParseError, "#{document_ref.path}: no usable licence statement" unless licence
+        licence = self.class.licence(witness.header) ||
+                  Licence.new(klass: UNLICENSED_CLASS, statement: nil, link: nil)
 
         units = witness.units.select { |unit| [unit.order, unit.tractate] == [tractate.order, tractate.number] }
         citable, textless = units.partition { |unit| citable?(unit) }
@@ -420,14 +432,12 @@ module Nabu
         header = DigitalMishnahTeiParser.header_of(text)
         return state[:unrecognized] << "#{WITNESS_DIR}/#{name}: no teiHeader" unless header
 
-        unless self.class.licence(header)
-          return skip(state, "#{WITNESS_DIR}/#{name}: no usable licence statement in its availability " \
-                             "(the repository has no LICENSE) — not taken")
-        end
-
         groups, unreferenced = tractate_groups(text)
+        # Munich S07204: three tractate-title abs ("מסכת שביעית") and one
+        # truncated id ("S07204.1.3.3.") — no mishnah to cite them under.
         unless unreferenced.zero?
-          state[:unrecognized] << "#{WITNESS_DIR}/#{name}: #{unreferenced} body <ab> without a reference id"
+          skip(state, "#{WITNESS_DIR}/#{name}: #{unreferenced} body <ab> without a mishnah reference " \
+                      "(tractate-title lines, a truncated id) — not citable", count: unreferenced)
         end
         groups.each do |(order, number), count|
           tractate = TRACTATES[[order, number]]
@@ -495,6 +505,7 @@ module Nabu
           "dm_ref" => "#{tractate.order}.#{tractate.number}",
           "mishnah_work" => tractate.work,
           "licence" => licence.statement,
+          "licence_note" => licence.statement ? nil : UNLICENSED_NOTE,
           "licence_link" => licence.link,
           "facets" => { "seder" => { "value" => tractate.seder, "raw" => tractate.order_name } }
         ).compact
