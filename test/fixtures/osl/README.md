@@ -56,6 +56,17 @@ taxonomy:
   pins that sign-shaped directives inside non-sign blocks must NOT leak
   into sign records (they are censused as ignored)
 
+## f10-excerpt.asl
+
+A second, separate excerpt (so the 13-sign fixture above and every count
+pinned on it stay as they are): the file's first five lines (header + the
+CC0 line) and the whole `F₁₀` block, byte-verbatim, copied 2026-12-20 from
+the held canonical/osl (`00lib/osl.asl` lines 1–5 and 11359–11363 at that
+date). `F₁₀` is a codepoint-less sign whose NAME is also a Gardiner/JSesh
+hieroglyph code (F10, held in the unikemet fixture): it pins that
+`nabu char F10` keeps the cuneiform card and says the hieroglyph reading
+exists.
+
 ## Refresh
 
 Re-fetch the raw URL above and re-cut the same blocks (grep the sign names);
