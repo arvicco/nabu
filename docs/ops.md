@@ -840,8 +840,13 @@ on record:
 
 ```
 backup: last verified 2026-12-13 (today) → /Volumes/NabuBackup/nabu, generation 20261213T023000Z
-⚠ second copy: no verified second copy on record (a whole-library export for the second box); run: bin/nabu reconstruct backupset --whole --export /Volumes/<drive>/nabu
+⚠ second copy: no verified second copy on record (a whole-library export for the second box); run: bin/nabu reconstruct backupset --whole --export with a folder on the transport drive (no drive recorded: set backup.transfer in local/config/settings.yml)
 ```
+
+The second copy's command runs as printed: it names the transport drive's
+folder from `backup.transfer` in `local/config/settings.yml` when that is set
+(`backup: {transfer: /Volumes/<the drive>/nabu}`), else the folder of the last
+recorded export; with neither, it says the drive is not recorded, as above.
 
 `nabu backup --status` prints the ledger's latest runs, the generations on the
 target (verified / NOT verified / unfinished, with sizes) and the same lines,
