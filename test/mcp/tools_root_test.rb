@@ -52,7 +52,7 @@ module MCP
 
     def test_the_schema_documents_root_and_scheme
       keys = Nabu::MCP::Tools::DEFINE_SCHEMA.fetch(:properties).keys
-      assert_equal %i[lemma lang limit lect facets root scheme include_restricted], keys
+      assert_equal %i[lemma lang limit lect dictionary facets root scheme include_restricted], keys
     end
   end
 end

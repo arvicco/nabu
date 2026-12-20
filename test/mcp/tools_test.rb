@@ -2620,6 +2620,60 @@ module MCP
       assert_equal 1, revealed.fetch("entries").size
     end
 
+    # -- the declared ranking (config/define_ranking.yml) ----------------------
+
+    def shelf_row(slug, headword, entry_id:, gloss:, language:)
+      dict = @catalog[:dictionaries].where(slug: slug).get(:id) ||
+             @catalog[:dictionaries].insert(source_id: @open.id, slug: slug, title: slug, language: language)
+      @catalog[:dictionary_entries].insert(
+        dictionary_id: dict, urn: "urn:nabu:dict:#{slug}:#{entry_id}", entry_id: entry_id, key_raw: headword,
+        headword: headword, headword_folded: Nabu::Normalize.search_form(headword, language: language),
+        gloss: gloss, body: "#{headword}: #{gloss}", content_sha256: "x", revision: 1, withdrawn: false
+      )
+    end
+
+    # Scenario 43's shape on the MCP surface: LSJ leads, the overview names
+    # every dictionary, Bailly's kings are marked names after its noun.
+    def test_define_ranks_serves_an_overview_and_marks_names
+      seed_shelf
+      shelf_row("bailly", "μῆνις", entry_id: "μῆνις ²", gloss: "Mènis", language: "grc")
+      shelf_row("bailly", "μῆνις", entry_id: "μῆνις:2", gloss: "colère durable, ressentiment", language: "grc")
+      out = payload(call("nabu_define", { "lemma" => "μῆνις", "limit" => 1 }))
+      assert_equal(["lsj"], out.fetch("entries").map { |e| e.fetch("dictionary") })
+      assert_equal([%w[lsj wrath], ["bailly", "colère durable, ressentiment"]],
+                   out.fetch("overview").map { |l| [l.fetch("dictionary"), l.fetch("gloss")] })
+      assert_equal([1, 2], out.fetch("overview").map { |l| l.fetch("entries") })
+      assert_equal 3, out.fetch("total")
+      bailly = payload(call("nabu_define", { "lemma" => "μῆνις", "dictionary" => "bailly" })).fetch("entries")
+      assert_equal([nil, true], bailly.map { |e| e["name"] })
+    end
+
+    # Scenario 42's shape: Du Cange's seven homographs capped at three, the
+    # note naming the cap; `dictionary` reads one whole.
+    def test_define_caps_a_dictionarys_homographs_and_dictionary_lifts_it
+      (1..7).each { |n| shelf_row("ducange", "AQUA", entry_id: "AQUA#{n}", gloss: "sense #{n}", language: "lat") }
+      shelf_row("lewis-short", "ăqua", entry_id: "n3259", gloss: nil, language: "lat")
+      out = payload(call("nabu_define", { "lemma" => "aqua", "lang" => "lat", "limit" => 10 }))
+      assert_equal(%w[lewis-short ducange ducange ducange], out.fetch("entries").map do |e|
+        e.fetch("dictionary")
+      end)
+      assert_match(/ducange \+4/, out.fetch("note"))
+      whole = payload(call("nabu_define", { "lemma" => "aqua", "lang" => "lat", "limit" => 10,
+                                            "dictionary" => "ducange" }))
+      assert_equal 7, whole.fetch("entries").size
+    end
+
+    # Scenario 36's shape: Toller's supplement rides its main entry.
+    def test_define_joins_a_supplement_to_its_main_entry
+      shelf_row("bosworth-toller", "cyning", entry_id: "42433", gloss: "Add: , cynig (-eg)", language: "ang")
+      shelf_row("bosworth-toller", "cyning", entry_id: "7147", gloss: "a king, ruler, emperor", language: "ang")
+      entries = payload(call("nabu_define", { "lemma" => "cyning" })).fetch("entries")
+      assert_equal(["a king, ruler, emperor"], entries.map { |e| e.fetch("gloss") })
+      assert_equal(["urn:nabu:dict:bosworth-toller:42433"], entries.first.fetch("supplements").map do |s|
+        s.fetch("urn")
+      end)
+    end
+
     def test_define_without_the_shelf_migration_degrades_gracefully
       bare = Nabu::Store.connect("sqlite::memory:")
       result = tools(catalog: bare, fulltext: @fulltext).call("nabu_define", { "lemma" => "μῆνις" })

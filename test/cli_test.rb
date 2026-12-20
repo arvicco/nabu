@@ -600,14 +600,78 @@ class CLITest < Minitest::Test
 
       out, _err, status = with_config(config) { run_cli(%w[define 棄]) }
       assert_nil status
-      refute_match(/tls-words/, out, "slug order truncates tls-words out at the default cap")
+      refute_match(/urn:nabu:dict:tls-words:/, out, "the entry cap truncates tls-words' body out")
+      assert_match(/^ {2}tls-words /, out, "the overview still names every dictionary holding the headword")
       assert_match(/… 1 more entry matches \(--long shows all; --limit raises the cap\)/, out,
                    "silent truncation is the defect under test")
 
       long_out, _err2, long_status = with_config(config) { run_cli(%w[define 棄 --long]) }
       assert_nil long_status
-      assert_match(/tls-words/, long_out, "--long lifts the shelf cap")
+      assert_match(/urn:nabu:dict:tls-words:/, long_out, "--long lifts the shelf cap")
       refute_match(/more entry matches|more entries match/, long_out)
+    end
+  end
+
+  # The declared ranking on the card (scenario 42's shape): an overview
+  # line per dictionary before the bodies, the standard dictionary first,
+  # Du Cange's homographs capped and counted, a supplement under its main.
+  def with_ranked_shelf
+    Dir.mktmpdir("nabu-cli-rank") do |root|
+      config = Nabu::Config.new(
+        canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
+        sources_path: File.join(root, "sources.yml"), config_path: File.join(root, "config", "nabu.yml")
+      )
+      FileUtils.mkdir_p(config.db_dir)
+      db = Nabu::Store.connect(config.catalog_path)
+      Nabu::Store.migrate!(db)
+      Nabu::Store.setup!(db)
+      source = Nabu::Store::Source.create(slug: "shelf", name: "Shelf", adapter_class: "X",
+                                          license_class: "attribution")
+      rows = [["ducange", "lat", "AQUA", "AQUA%d", "sense %d", 1..5], ["lewis-short", "lat", "ăqua", "n3259", nil, [1]],
+              ["bosworth-toller", "ang", "cyning", "7147", "a king, ruler, emperor", [1]],
+              ["bosworth-toller", "ang", "cyning", "42433", "Add: , cynig (-eg)", [1]]]
+      rows.each do |slug, language, headword, id_pattern, gloss_pattern, range|
+        dict = db[:dictionaries].where(slug: slug).get(:id) ||
+               db[:dictionaries].insert(source_id: source.id, slug: slug, title: slug, language: language)
+        range.each do |n|
+          entry_id = format(id_pattern, n)
+          db[:dictionary_entries].insert(
+            dictionary_id: dict, entry_id: entry_id, urn: "urn:nabu:dict:#{slug}:#{entry_id}", key_raw: headword,
+            headword: headword, headword_folded: Nabu::Normalize.search_form(headword, language: language),
+            gloss: gloss_pattern && format(gloss_pattern, n), body: "body of #{entry_id}",
+            content_sha256: "x", withdrawn: false
+          )
+        end
+      end
+      db.disconnect
+      yield config
+    end
+  end
+
+  def test_define_prints_an_overview_ranks_and_caps_homographs
+    with_ranked_shelf do |config|
+      out, _err, status = with_config(config) { run_cli(%w[define aqua --lang lat --limit 8]) }
+      assert_nil status
+      overview = "6 entries in 2 dictionaries:\n  lewis-short  ăqua  —\n  ducange      AQUA  sense 1  (5 entries)\n"
+      assert out.start_with?(overview), "the overview leads, standard dictionary first:\n#{out}"
+      urns = out.scan(/urn:nabu:dict:[\w-]+:\w+/)
+      assert_equal(%w[lewis-short:n3259 ducange:AQUA1 ducange:AQUA2 ducange:AQUA3],
+                   urns.map { |urn| urn.delete_prefix("urn:nabu:dict:") })
+      assert_match(/… 2 more entries match/, out)
+      assert_match(/homographs capped at 3 per dictionary: ducange \+2/, out)
+
+      whole, = with_config(config) { run_cli(%w[define aqua --lang lat --dictionary ducange]) }
+      assert_match(/urn:nabu:dict:ducange:AQUA5/, whole, "--dictionary lifts the homograph cap")
+    end
+  end
+
+  def test_define_prints_a_supplement_under_its_main_entry
+    with_ranked_shelf do |config|
+      out, _err, status = with_config(config) { run_cli(%w[define cyning --lang ang]) }
+      assert_nil status
+      assert_match(/\Acyning \[ang\] — bosworth-toller \[attribution\]  urn:nabu:dict:bosworth-toller:7147\n/, out,
+                   "one main entry: no overview, the supplement is not a homograph")
+      assert_match(/body of 7147\n\nsupplement — urn:nabu:dict:bosworth-toller:42433\nbody of 42433/, out)
     end
   end
 

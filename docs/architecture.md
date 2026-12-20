@@ -1330,6 +1330,26 @@ bounded citations (resolved first), research_private/restricted shelves
 withheld unless `include_restricted`, and graceful states (no catalog / no
 shelf yet → "run nabu sync lexica").
 
+**The presentation order is declared data (`config/define_ranking.yml`,
+`Query::DefineRanking`).** Both surfaces rank EVERY matching entry before
+any cap cuts: dictionaries by the per-language declared order (the
+standard dictionary first — LSJ, Lewis & Short, Bosworth-Toller, MW…),
+a dictionary holding only proper names after the rest, then best
+spelling match; within one dictionary, common nouns before names
+(markers per dictionary: Wiktionary's `:name` entry ids, Bailly's
+capitalised gloss, LSJ/L&S capitalised headwords), exact case and
+accent before folded matches, on reconstruction shelves the homograph
+with more recorded descendants first, then load order. Every line of
+the file carries its reason; an unimplemented key is a load error.
+Supplement entries (Toller's "Add:" / "Dele" articles) join the main
+entry of the same headword and never supply the short gloss — which
+also fixes the lemma-search gloss (`Query::Define#glosses` picks the
+ranked main entry). The CLI prints an overview first (one line per
+dictionary: headword, short gloss, entry count) and caps each
+dictionary's homographs (`homograph_cap`, lifted by `--long` or
+`--dictionary`); `nabu_define` serves the same `overview`, `total`, the
+`name` flag and `supplements`, and takes `dictionary`.
+
 **How a third dictionary plugs in — done (P12-3, Bosworth-Toller).** The
 schema is deliberately language-agnostic (dictionaries.language is a
 column, entries fold by it), and the plug-in went exactly as designed:

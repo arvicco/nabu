@@ -29,7 +29,13 @@ module Nabu
         "sometimes of another (the Strong shelf's BDB ids) (kind, label verbatim, resolved_urn " \
         "of the target entry or null — open it with nabu_show). Bounded " \
         "(default #{DEFINE_DEFAULT_LIMIT} entries, max #{DEFINE_MAX_LIMIT}; homographs are " \
-        "separate entries). The owner's own notes on an entry ride along in `notes` — " \
+        "separate entries). Entries come in a declared rank order (config/define_ranking.yml): the " \
+        "standard dictionary of the language first (LSJ, Lewis & Short, Bosworth-Toller…), common " \
+        "nouns before proper names (`name: true` marks one), exact spellings before folded ones; " \
+        "each dictionary's homographs are capped (pass `dictionary` to read one whole), and a " \
+        "supplement entry rides in its main entry's `supplements`. `overview` lists EVERY dictionary " \
+        "holding the headword with its short gloss and entry count — read it before the bodies. " \
+        "The owner's own notes on an entry ride along in `notes` — " \
         "useful curatorial context.".freeze
 
       ROOT_SCHEMES = %w[buckwalter dmg arabic].freeze
@@ -56,6 +62,10 @@ module Nabu
                                "module; dictionary grain — per-source overrides included, so " \
                                "derom's la-vul scopes under roa, never lat). Errors if the " \
                                "module is not synced on this box." },
+          dictionary: { type: "string",
+                        description: "Restrict to one dictionary (its slug, as in the entry urns: lsj, " \
+                                     "lewis-short, jastrow) or every dictionary of one source (its source " \
+                                     "slug, e.g. lexica); lifts the per-dictionary homograph cap." },
           facets: { type: "object", additionalProperties: { type: "string" },
                     description: "Entry facet filters, an object of facet name → pattern, all " \
                                  "required (AND) — the categorical labels dictionaries attach " \
@@ -108,11 +118,15 @@ module Nabu
           lects = lects_seam
           raise InvalidArguments, "lect needs the nabu-lects module — nabu-lects module not synced" unless lects
         end
-        results = Query::Define.new(catalog: catalog, fulltext: resolve(@fulltext), lects: lects || :auto,
-                                    scan_anchors: @scan_anchors)
-                               .run(lemma, lang: lang, limit: limit + 1, lect: lect, facets: facets_arg(args))
-        results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
-        render_define(results, lemma: lemma, limit: limit, catalog: catalog)
+        dictionary = string_arg(args, "dictionary")
+        ranking = Query::DefineRanking.default
+        lookup = Query::Define.new(catalog: catalog, fulltext: resolve(@fulltext), lects: lects || :auto,
+                                   scan_anchors: @scan_anchors, ranking: ranking)
+                              .lookup(lemma, lang: lang, limit: limit, lect: lect, facets: facets_arg(args),
+                                             dictionary: dictionary,
+                                             per_dictionary: dictionary ? nil : ranking.homograph_cap,
+                                             exclude_license: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
+        render_define_lookup(lookup, lemma: lemma, limit: limit, catalog: catalog)
       end
 
       # The root lookup (Query::Define#by_root): the link's facts, then the
@@ -177,26 +191,35 @@ module Nabu
           "(nabu_search with lemma: finds attestations)"
       end
 
-      # +catalog+ (P24-1): when given, each served entry carries its owner
-      # notes — the note lane on the dictionary surface, served by default.
-      def render_define(results, lemma:, limit:, catalog: nil)
-        if results.empty?
-          return json(entries: [],
-                      note: define_miss_note(lemma))
-        end
+      # A ranked lookup (Query::Define#lookup): the overview of every
+      # dictionary holding the headword, the entries in rank order, and a
+      # note naming what the caps held back. Each served entry carries its
+      # owner notes (P24-1) — the note lane on the dictionary surface.
+      def render_define_lookup(lookup, lemma:, limit:, catalog:)
+        return json(entries: [], note: define_miss_note(lemma)) if lookup.entries.empty?
 
-        shown = results.first(limit)
         json(
-          entries: shown.map do |result|
-            payload = define_payload(result)
-            catalog ? attach_notes(catalog, result, payload) : payload
+          overview: lookup.overview.map do |line|
+            { dictionary: line.dictionary_slug, dictionary_title: line.dictionary_title, language: line.language,
+              headword: line.headword, gloss: line.gloss, entries: line.entries, names: line.names }
           end,
-          note: if results.size > limit
-                  "more than #{limit} entries, showing #{limit} — raise limit (max #{DEFINE_MAX_LIMIT})"
-                else
-                  "#{shown.size} #{shown.size == 1 ? 'entry' : 'entries'}"
-                end
+          entries: lookup.entries.map { |result| attach_notes(catalog, result, define_payload(result)) },
+          total: lookup.total,
+          note: define_lookup_note(lookup, limit)
         )
+      end
+
+      def define_lookup_note(lookup, limit)
+        shown = lookup.entries.size
+        return "#{shown} #{shown == 1 ? 'entry' : 'entries'}" if shown >= lookup.total
+
+        capped = lookup.capped.map { |slug, n| "#{slug} +#{n}" }
+        note = "#{shown} of #{lookup.total} entries"
+        unless capped.empty?
+          note += " — homographs capped per dictionary (#{capped.join(', ')}; pass dictionary to read one whole)"
+        end
+        note += " — raise limit (max #{DEFINE_MAX_LIMIT})" if shown >= limit && limit < DEFINE_MAX_LIMIT
+        note
       end
 
       # Split note: also read by nabu_show and nabu_etym's fallback; kept with its primary user.
@@ -213,11 +236,22 @@ module Nabu
           citations: define_citations(result)
         }
         base = base.merge(crossrefs: define_crossrefs(result)) unless result.crossrefs.empty?
+        base = base.merge(name: true) if result.name
+        base = base.merge(supplements: result.supplements.map { |extra| supplement_payload(extra) }) \
+          unless result.supplements.empty?
         base = base.merge(reflex_fields(result.reflexes, cap: DEFINE_MAX_REFLEXES)) unless result.reflexes.empty?
         return base unless truncated
 
         base.merge(note: "entry body truncated at #{DEFINE_BODY_CAP} chars — " \
                          "`nabu define #{result.headword}` (CLI) renders it whole")
+      end
+
+      # A supplement joined to its main entry (Toller's additions): urn,
+      # gloss and the body under the same cap as any entry body.
+      def supplement_payload(extra)
+        truncated = extra.body.length > DEFINE_BODY_CAP
+        { urn: extra.urn, gloss: extra.gloss,
+          body: truncated ? "#{extra.body[0, DEFINE_BODY_CAP]}…" : extra.body, body_truncated: truncated }
       end
 
       # P123-1: cross-references, resolved first (actionable), capped.
