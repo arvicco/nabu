@@ -76,6 +76,30 @@ class HieroglyphsTest < Minitest::Test
     assert_nil signs.sign_for_code("Z99")
   end
 
+  # kEH_JSesh is space-delimited and multi-valued (UAX #57): U+130C8
+  # carries "D66 D245" and U+131AF "M1E M48" at 18.0 (and at 17.0). Every
+  # token is a code of the sign; the field itself stays verbatim.
+  def test_every_token_of_a_multi_valued_jsesh_field_resolves
+    { "D66" => "U+130C8", "D245" => "U+130C8", "M1E" => "U+131AF", "M48" => "U+131AF" }.each do |code, cp|
+      assert_equal cp, signs.sign_for_code(code)&.codepoint, code
+      assert signs.code?(code), code
+    end
+    stylus = signs.sign_for_codepoint("U+130C8")
+    assert_equal "D66 D245", stylus.jsesh, "the field value stays verbatim"
+    assert_equal %w[D66 D245], stylus.jsesh_codes
+    assert_equal %w[G5], signs.sign_for_code("G5").jsesh_codes
+    assert_empty signs.sign_for_codepoint("U+1305D").jsesh_codes
+    assert_nil signs.sign_for_code("D66 D245"), "the joined value is no code"
+  end
+
+  # Upstream pads some values with a space (230 values at 18.0: 189
+  # trailing, 42 leading — mostly kEH_Desc, also kEH_FVal "sꜣ "): the
+  # padding is no part of the value.
+  def test_values_are_stripped_of_outer_whitespace
+    assert_equal "sꜣ", signs.sign_for_codepoint("U+1316D").fval
+    assert_equal "A sandy hill slope.", signs.sign_for_codepoint("U+1320E").desc
+  end
+
   def test_absent_fields_are_nil_never_placeholders
     legacy = signs.sign_for_codepoint("U+1305D")
     assert_equal "L", legacy.core
@@ -91,7 +115,8 @@ class HieroglyphsTest < Minitest::Test
   end
 
   def test_sign_count_and_glyph_rendering
-    assert_equal 7, signs.sign_count, "six original signs + N46 (added for the <g>-escape lane)"
+    assert_equal 11, signs.sign_count,
+                 "six original signs + N46 (the <g>-escape lane) + two multi-coded and two padded-value signs"
     assert_equal "𓈖", signs.sign_for_code("N35").glyph
   end
 

@@ -13,16 +13,22 @@ a7b46c19e24355257030b73be046c71b172595ec4a106867d3f988e3a4007208); the
 kEH_UniK (`HJ N046` → `N046`).
 
 Cut: the complete header comment block (lines 1–32, license pointer and
-field documentation verbatim) + every line of seven complete sign
+field documentation verbatim) + every line of eleven complete sign
 blocks, byte-verbatim in upstream order:
 
 - U+13000 — A1 seated man: core, Classifier, full concordance row
   (kEH_JSesh/kEH_HG "A1", kEH_IFAO "1,1")
 - U+1305D — legacy (kEH_Core L), kEH_AltSeq carrier, NO description —
   the sparse-field honesty case
+- U+130C8 — kEH_JSesh `D66 D245`: a multi-valued (space-delimited)
+  JSesh field — every token is a code of the sign
 - U+13143 — G5 falcon: Logogram (Horus), kEH_FVal ḥr — the aes
   hiero_inventar join exemplar
+- U+1316D — G39 pintail duck: kEH_FVal `sꜣ ` with a trailing space
+  (upstream pads 230 values at 18.0; the seam strips them)
 - U+13171 — G43 quail chick: Phonemogram, kEH_FVal w
+- U+131AF — kEH_JSesh `M1E M48`, the other multi-valued JSesh field
+- U+1320E — N29: kEH_Desc with a LEADING space (` A sandy hill slope.`)
 - U+13216 — N35 water ripple: Phonemogram n — attested in the aes
   fixture's hiero_inventar (incl. beside N35A, the bounded-match trap)
 - U+13460 — Extended-A block, kEH_Core absent (default N), UniK A001F

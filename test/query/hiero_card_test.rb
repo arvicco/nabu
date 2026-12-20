@@ -238,6 +238,25 @@ module Query
       db&.disconnect
     end
 
+    # A multi-coded sign (U+130C8 "D66 D245", space-delimited per UAX #57):
+    # either code reaches the one sign, and the corpus panel counts every
+    # code the sign carries — each is a spelling of this sign, never a
+    # second sign, so no annotation is counted twice.
+    def test_a_multi_coded_sign_answers_either_code_and_counts_them_all
+      assert_equal "U+130C8", card_for("D66").card.codepoint
+      assert_equal "U+130C8", card_for("D245").card.codepoint
+      assert_equal "U+130C8", card_for("𓃈").card.codepoint
+
+      db = store_test_db
+      insert_aes_passage(db, "D66;N35;D245;D66")
+      assert_equal({ "passages" => 1, "signs" => 3 }, card_for("D245", catalog: db).card.corpus)
+      db[:hiero_postings].insert(code: "D245", texts: 2, signs: 5, words: 4, unclear: 0)
+      assert_equal 2, card_for("D66", catalog: db).card.corpus["aed_texts"],
+                   "the code-keyed AED row is found under any of the sign's codes"
+    ensure
+      db&.disconnect
+    end
+
     def test_the_json_payload_carries_the_card_and_absent_fields_as_null
       payload = Nabu::Query::HieroCard.json_payload(card_for("𓅃"))
       card = payload["card"]
@@ -252,6 +271,18 @@ module Query
     end
 
     private
+
+    # One aes-shaped passage whose hiero_inventar carries +inventar+ (the
+    # semicolon-joined code string the aes adapter writes).
+    def insert_aes_passage(catalog, inventar)
+      source = catalog[:sources].insert(slug: "aes", name: "AES", adapter_class: "Nabu::Adapters::Aes",
+                                        license_class: "attribution")
+      doc = catalog[:documents].insert(source_id: source, urn: "urn:nabu:aes:t", title: "t", language: "egy",
+                                       content_sha256: "0", revision: 1, withdrawn: false)
+      catalog[:passages].insert(document_id: doc, urn: "urn:nabu:aes:t:1", sequence: 0, language: "egy",
+                                text: "x", text_normalized: "x", content_sha_raw: "0", revision: 1,
+                                withdrawn: false, annotations_json: JSON.generate("hiero_inventar" => inventar))
+    end
 
     def load_tla_hf_fixture(catalog)
       source = Nabu::Store::Source.create(

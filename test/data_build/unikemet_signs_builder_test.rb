@@ -28,14 +28,14 @@ class UnikemetSignsBuilderTest < Minitest::Test
       assert_equal %w[ID Codepoint Glyph Gardiner UniK Core Description Functions Values
                       JSesh Hieroglyphica IFAO Source].join(","),
                    table.headers.join(",")
-      assert_equal 7, table.size, "one row per fixture codepoint (incl. the N46 addition)"
+      assert_equal 11, table.size, "one row per fixture codepoint"
 
       horus = table.find { |row| row["Codepoint"] == "U+13143" }
       assert_equal %w[U13143 𓅃 G-12-002 G005 C G5 ḥr],
                    horus.values_at("ID", "Glyph", "Gardiner", "UniK", "Core", "JSesh", "Values"),
                    "the falcon carries its catalog code and concordances verbatim"
       assert_equal "Logogram (Horus)", horus["Functions"]
-      assert_equal 7, result.resources.first.rows
+      assert_equal 11, result.resources.first.rows
     end
   end
 

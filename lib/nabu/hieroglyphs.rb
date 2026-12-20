@@ -14,10 +14,13 @@ module Nabu
   #
   # Line grammar (the Unihan tag format): `U+xxxxx<TAB>kEH_Field<TAB>value`,
   # `#` comments. Census at 18.0 (fixture README): every (codepoint, field)
-  # pair is unique — fields are scalar — and kEH_JSesh codes are globally
-  # unique, so the Gardiner-style code lane is a deterministic single hit.
-  # An absent field is nil on the record (kEH_Core absent = the upstream
-  # default N), never a placeholder.
+  # pair is unique. kEH_JSesh is space-delimited and multi-valued (UAX #57):
+  # two signs carry two codes (U+130C8 "D66 D245", U+131AF "M1E M48"), and
+  # every token is indexed; code tokens are globally unique, so the
+  # Gardiner-style code lane is a deterministic single hit. Values are
+  # stripped of the outer spaces upstream pads some with (230 at 18.0,
+  # mostly kEH_Desc). An absent field is nil on the record (kEH_Core
+  # absent = the upstream default N), never a placeholder.
   class Hieroglyphs
     FILE = "Unikemet.txt"
     SLUG = "unikemet"
@@ -33,8 +36,11 @@ module Nabu
     # One Unikemet sign. +glyph+ is the rendered codepoint; +jsesh+ is the
     # Gardiner-style code the field (and the aes hiero_inventar annotations)
     # spell (A1, G5, N35); +core+ is "C"/"L" or nil (= upstream default N).
+    # +jsesh+ stays the verbatim field; +jsesh_codes+ its tokens.
     Sign = Data.define(:codepoint, :glyph, :cat, :unik, :core, :desc, :func,
-                       :fval, :jsesh, :hg, :ifao, :alt_seq, :no_mirror, :no_rotate)
+                       :fval, :jsesh, :hg, :ifao, :alt_seq, :no_mirror, :no_rotate) do
+      def jsesh_codes = jsesh.to_s.split
+    end
 
     def self.load(path)
       new(path)
@@ -60,7 +66,7 @@ module Nabu
 
         code, field, value = line.chomp.split("\t", 3)
         key = FIELDS[field]
-        fields[code][key] = value if key && value
+        fields[code][key] = value.strip if key && value
       end
       index(fields)
     end
@@ -73,8 +79,9 @@ module Nabu
       @by_codepoint[codepoint.to_s]
     end
 
-    # Gardiner-style code (kEH_JSesh: A1, G5, N35) → the sign, nil when the
-    # code is not in the held file. A deterministic single hit (see census).
+    # Gardiner-style code (a kEH_JSesh token: A1, G5, N35, D245) → the
+    # sign, nil when the code is not in the held file. A deterministic
+    # single hit (see census).
     def sign_for_code(code)
       @by_code[code.to_s]
     end
@@ -96,7 +103,7 @@ module Nabu
                         **Sign.members.drop(2).to_h { |member| [member, values[member]] })
         @by_codepoint[code] = sign
         @by_glyph[glyph] = sign if glyph
-        @by_code[sign.jsesh] ||= sign if sign.jsesh
+        sign.jsesh_codes.each { |token| @by_code[token] ||= sign }
       end
     end
   end
