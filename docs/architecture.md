@@ -510,7 +510,9 @@ same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemm
    -- the held data (the PROIEL sentence id proiel and ud's Greek/Gothic
    -- PROIEL conversions share; the CTS work of glaux urns, ud's Perseus
    -- sentence ids and LASLA codes; birch-bark letter numbers; Rigveda
-   -- hymns; Pyramid Text spell + pyramid; Sumerian composite titles) or
+   -- hymns; Pyramid Text spell + pyramid; Sumerian composite titles;
+   -- the CDLI P-number of one cuneiform tablet, which an Oracc
+   -- single-tablet edition and the MTAAC annotation of it share) or
    -- declared in config/same_sentence.yml `identity: texts:` where the
    -- data cannot say it (aes/tla-hf as one TLA export, dcs/ud Vedic,
    -- rem/ipchg, the Bibles' editions, the St Gall Priscian glosses, the
@@ -525,11 +527,15 @@ same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemm
    -- independently; shorter matches are recorded linked = false, every
    -- copy counted, so the floor's residue is measurable; unspaced
    -- scripts measure one word and never link — declared coarseness).
-   -- counted = false marks a
+   -- One exemption: a component whose copies share a TABLET token links
+   -- at any length (SentenceIdentity.exemplar?) — the match is made
+   -- inside one witness read twice, where an identical short line is the
+   -- same line, and an Ur III account is mostly lines of one to four
+   -- words. counted = false marks a
    -- discounted copy: config/same_sentence.yml declares the source
    -- precedence (origin treebank > republication > collector: proiel,
-   -- torot, llct1, then ud, then glaux; unlisted sources below, slug
-   -- order); the top source's copies count, a lower source's copies are
+   -- torot, llct1, then ud, then glaux; then etcsl, oracc, mtaac; unlisted
+   -- sources below, slug order); the top source's copies count, a lower source's copies are
    -- discounted up to the largest copy count already counted (lowest
    -- passage ids first), so a component counts max(copies per source).
    -- words / gold_lemmas are the copy's key length and gold

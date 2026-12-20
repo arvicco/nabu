@@ -170,8 +170,33 @@ module Store
       assert_equal tokens(source: "etcsl", document: "urn:nabu:etcsl:1.4.1.1", passage: "urn:nabu:etcsl:1.4.1.1:61",
                           title: "Dumuzid and G̃eštin-ana -- a composite transliteration",
                           metadata: { "kind" => "composite" }), noted
-      assert_empty tokens(source: "oracc", document: "urn:nabu:oracc:epsd2-literary:P346203",
-                          passage: "urn:nabu:oracc:epsd2-literary:P346203:o.ii.14", title: "BM — = UET 6")
+      assert_equal ["tablet:P346203"],
+                   tokens(source: "oracc", document: "urn:nabu:oracc:epsd2-literary:P346203",
+                          passage: "urn:nabu:oracc:epsd2-literary:P346203:o.ii.14", title: "BM — = UET 6"),
+                   "a single exemplar is its own tablet, never the composite"
+    end
+
+    # One tablet edited in Oracc and annotated in MTAAC (over CDLI's
+    # transliteration) is one witness; another tablet, and CDLI's own
+    # (silver, never gold) record, carry nothing in common with it.
+    def test_an_oracc_tablet_and_its_mtaac_annotation_are_one_tablet
+      oracc = tokens(source: "oracc", document: "urn:nabu:oracc:epsd2-admin-ur3:P100065",
+                     passage: "urn:nabu:oracc:epsd2-admin-ur3:P100065:o.2", title: "AAS 078 = CFC 008")
+      mtaac = tokens(source: "mtaac", document: "urn:nabu:mtaac:P100065", passage: "urn:nabu:mtaac:P100065:o.2",
+                     title: "P100065")
+      assert_equal ["tablet:P100065"], oracc
+      assert_equal oracc, mtaac
+      refute_equal mtaac, tokens(source: "mtaac", document: "urn:nabu:mtaac:P101791",
+                                 passage: "urn:nabu:mtaac:P101791:o.4", title: "P101791")
+      assert_empty tokens(source: "cdli", document: "urn:nabu:cdli:p100065", passage: "urn:nabu:cdli:p100065:obverse:2",
+                          title: "AAS 078")
+    end
+
+    def test_only_the_tablet_token_waives_the_length_floor
+      assert ID.exemplar?([%w[tablet:P100065], %w[tablet:P100065]])
+      refute ID.exemplar?([%w[tablet:P100065], %w[text:composite-x]]), "joined by another token, not one tablet"
+      refute ID.exemplar?([%w[text:new-testament], %w[text:new-testament]])
+      refute ID.exemplar?([])
     end
 
     def test_components_join_copies_sharing_a_token_transitively

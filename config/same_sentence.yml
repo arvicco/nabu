@@ -21,6 +21,16 @@ precedence:
   #            Ancient Greek and Latin Dependency Treebank 2.1" (its README), UD_Ancient_Greek-Perseus
   #            the Greek half's
   - glaux    # GLAUx — absorbed the AGDT, Gorman, Pedalion, PROIEL and Harrington trees
+  # -- Sumerian: listed so their order is declared, not left to slugs --
+  - etcsl    # the ETCSL composites rank above Oracc's composites of the same composition
+  #            (the order slug sorting gave them before they were listed)
+  - oracc    # an Oracc single-tablet edition of an Ur III tablet …
+  - mtaac    # … above the MTAAC annotation of the same tablet: 365 of MTAAC's 371
+  #            hand-annotated tablets and 396 of its 609 ETCSRI-derived ones are held as
+  #            Oracc editions (epsd2/admin/ur3), and the external half is ETCSRI's own
+  #            annotation projected onto CDLI's transcription — Oracc's copy stays the
+  #            counted one, so the published Sumerian gold counts keep their lemma keys
+  #            (MTAAC writes gig, iti where Oracc writes giŋ, itud)
 
 # An identical text is necessary, never sufficient: two copies are the
 # same sentence only when they are the same TEXT — one work in one

@@ -432,6 +432,39 @@ module Store
       assert link(o)[:counted]
     end
 
+    # One Ur III tablet edited in Oracc and annotated in MTAAC: an identical
+    # line is the same line of the one witness, however short — the floor
+    # guards against formulas recurring across a work, not within a tablet
+    # matched to itself. The Oracc copy is primary (oracc above mtaac).
+    def test_a_short_line_of_one_tablet_in_oracc_and_mtaac_is_linked
+      oracc = source("oracc")
+      mtaac = source("mtaac")
+      edition = document(oracc, "urn:nabu:oracc:epsd2-admin-ur3:P100065", language: "sux", title: "AAS 078 = CFC 008")
+      o = passage(edition, 2, "iti min-eš₃-ta", language: "sux", id: "o.2")
+      annotated = document(mtaac, "urn:nabu:mtaac:P100065", language: "sux", title: "P100065")
+      m = passage(annotated, 2, "iti min-eš₃-ta", language: "sux", id: "o.2")
+      other = document(mtaac, "urn:nabu:mtaac:P101791", language: "sux", title: "P101791")
+      elsewhere = passage(other, 4, "iti min-eš₃-ta", language: "sux", id: "o.4")
+      index!
+      summary = build!(precedence: %w[oracc mtaac])
+      assert_equal 2, link(m)[:words]
+      assert link(m)[:linked], "one tablet: linked below the #{LINKS::MIN_WORDS}-word floor"
+      refute link(m)[:counted], "the Oracc copy counts"
+      assert link(o)[:counted]
+      refute link(elsewhere)[:linked], "the same words on another tablet are another line"
+      assert link(elsewhere)[:counted]
+      assert_equal 1, summary.groups
+      assert_equal 1, summary.discounted_sentences
+    end
+
+    def test_the_project_precedence_keeps_etcsl_over_oracc_over_mtaac
+      precedence = LINKS.load_precedence
+      assert_operator precedence.index("etcsl"), :<, precedence.index("oracc"),
+                      "the ETCSL composite stays primary over Oracc's, as before"
+      assert_operator precedence.index("oracc"), :<, precedence.index("mtaac"),
+                      "an Oracc tablet line stays the counted copy over its MTAAC annotation"
+    end
+
     def test_a_punctuation_token_is_no_word
       p = passage(document(@proiel, GREEK_NT), 1, "λέγει αὐτῷ ὁ Ἰησοῦς ·")
       g = passage(document(@glaux, GLAUX_JOHN), 1, "λέγει αὐτῷ ὁ Ἰησοῦς", tier: "gold")
