@@ -392,6 +392,33 @@ module Query
                    "every hit says which tier attests it — silver is never mistakable for gold"
     end
 
+    # Verified annotation leads, automatic follows, cross-language
+    # equivalence closes — whatever order the sources loaded in (`search
+    # --lemma dico --lang lat` opened with three CEIPoM equivalence hits
+    # from Italic inscriptions, 2026-12-13). The CEIPoM token is real
+    # (Lex Osca Tabulae Bantinae, deicum → dico).
+    def test_hits_lead_with_gold_then_silver_then_equivalence
+      ceipom = Nabu::Store::Source.create(slug: "ceipom", name: "CEIPoM", adapter_class: "TestAdapter",
+                                          license_class: "open")
+      osc = make_document(urn: "urn:d:osc", source: ceipom, language: "osc")
+      make_passage(osc, urn: "urn:d:osc:1", text: "deicum", sequence: 0, language: "osc",
+                        tokens: [{ "form" => "deicum", "latin_equivalent" => "dico" }])
+      auto = Nabu::Store::Source.create(slug: "auto", name: "Auto", adapter_class: "TestAdapter",
+                                        license_class: "open")
+      silver = make_document(urn: "urn:d:silver", source: auto, language: "lat")
+      make_passage(silver, urn: "urn:d:silver:1", text: "dicit", sequence: 0, language: "lat",
+                           lemmas: [%w[dico dicit]])
+      gold = make_document(urn: "urn:d:gold", language: "lat")
+      make_passage(gold, urn: "urn:d:gold:1", text: "dixit", sequence: 0, language: "lat",
+                         lemmas: [%w[dico dixit]])
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext,
+                                    lemma_tiers: { "auto" => "silver", "ceipom" => "equivalence" })
+
+      results = search("dico")
+      assert_equal %w[gold silver equivalence], results.map(&:tier)
+      assert_equal %w[urn:d:gold:1 urn:d:silver:1 urn:d:osc:1], results.map(&:urn)
+    end
+
     def test_gold_only_excludes_silver_hits
       seed_tiered_corpus
 
