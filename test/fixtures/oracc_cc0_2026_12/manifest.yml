@@ -1,0 +1,105 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# ZIP-EXTRACT PROVENANCE (the 2026-12 CC0 wave projects). ORACC serves NO
+# raw per-file URLs — the delivery unit is the per-project zip; every entry
+# was extracted 2026-12-20 from its project zip on the primary host
+# https://oracc.museum.upenn.edu/json/ (sha256 + Last-Modified recorded in
+# the README); dcclt/ is cut from the held dcclt build of the same host. A
+# raw GET of any listed path is impossible, so every entry is
+# refetchable: false. Re-acquiring means re-fetching the project zip and
+# re-applying the README extract/trim procedure. corpusjson members are
+# byte-verbatim whole; catalogue.json trimmed to the fixtured ids;
+# metadata.json whole for adart1/ninmed, formats(/witnesses)-trimmed for
+# edlex and dcclt (see README).
+source: oracc_cc0_2026_12
+adapter_test:
+retrieved: 2026-12-20
+files:
+  - path: adsd-adart1/adart1/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    reason: extracted whole from adsd-adart1.zip (nested root adsd/adart1/) — no raw per-file URL exists
+    upstream: https://oracc.museum.upenn.edu/json/adsd-adart1.zip
+  - path: adsd-adart1/adart1/catalogue.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "members/summaries trimmed to the fixtured id, re-serialized (README recipe)"
+    reason: extracted from adsd-adart1.zip (the shared adsd catalogue), members/summaries trimmed to the fixtured X-number (README recipe)
+    upstream: https://oracc.museum.upenn.edu/json/adsd-adart1.zip
+  - path: adsd-adart1/adart1/corpusjson/X102862.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of adsd-adart1.zip (AD -286B, BM 37840 — the smallest adart1 diary, lemmatized, X-number id)
+    upstream: https://oracc.museum.upenn.edu/json/adsd-adart1.zip
+  - path: asbp-ninmed/ninmed/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    reason: extracted whole from asbp-ninmed.zip (nested root asbp/ninmed/) — no raw per-file URL exists
+    upstream: https://oracc.museum.upenn.edu/json/asbp-ninmed.zip
+  - path: asbp-ninmed/ninmed/catalogue.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "members/summaries trimmed to the fixtured ids, re-serialized (README recipe)"
+    reason: extracted from asbp-ninmed.zip, members/summaries trimmed to the 2 fixtured P-numbers (README recipe)
+    upstream: https://oracc.museum.upenn.edu/json/asbp-ninmed.zip
+  - path: asbp-ninmed/ninmed/corpusjson/P395407.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of asbp-ninmed.zip (0 B — a catalog-only skeleton, the skipped-by-rule case)
+    upstream: https://oracc.museum.upenn.edu/json/asbp-ninmed.zip
+  - path: asbp-ninmed/ninmed/corpusjson/P403381.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of asbp-ninmed.zip (K 18128, Stomach chapter fragment, akk-x-stdbab, lemmatized, no catalogue genre)
+    upstream: https://oracc.museum.upenn.edu/json/asbp-ninmed.zip
+  - path: dcclt/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "formats lists and witnesses map trimmed to the fixtured ids (README recipe)"
+    reason: cut from the held dcclt build (dcclt.zip), formats lists and witnesses map trimmed to the fixtured ids, other keys verbatim (README recipe)
+    upstream: https://oracc.museum.upenn.edu/json/dcclt.zip
+  - path: dcclt/catalogue.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "members/summaries trimmed to the fixtured ids, re-serialized (README recipe)"
+    reason: cut from the held dcclt build (dcclt.zip), members/summaries trimmed to the 2 fixtured P-numbers (README recipe)
+    upstream: https://oracc.museum.upenn.edu/json/dcclt.zip
+  - path: dcclt/corpusjson/P003756.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of the held dcclt build (W 20493,52 — the incumbent's copy edlex defers to)
+    upstream: https://oracc.museum.upenn.edu/json/dcclt.zip
+  - path: dcclt/corpusjson/P225908.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of the held dcclt build (0 B — the incumbent's catalog-only skeleton of OIP 099, 008)
+    upstream: https://oracc.museum.upenn.edu/json/dcclt.zip
+  - path: edlex/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "formats lists and witnesses map trimmed to the fixtured ids (README recipe)"
+    reason: extracted from edlex.zip, formats lists and witnesses map trimmed to the fixtured ids, other keys verbatim (README recipe)
+    upstream: https://oracc.museum.upenn.edu/json/edlex.zip
+  - path: edlex/catalogue.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "members/summaries trimmed to the fixtured ids, re-serialized (README recipe)"
+    reason: extracted from edlex.zip, members/summaries trimmed to the 2 fixtured P-numbers (README recipe)
+    upstream: https://oracc.museum.upenn.edu/json/edlex.zip
+  - path: edlex/corpusjson/P003756.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of edlex.zip (W 20493,52 — a text dcclt also carries, deferred to the incumbent)
+    upstream: https://oracc.museum.upenn.edu/json/edlex.zip
+  - path: edlex/corpusjson/P225908.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of edlex.zip (OIP 099, 008 — ED IIIa lexical, a text dcclt only catalogues)
+    upstream: https://oracc.museum.upenn.edu/json/edlex.zip
