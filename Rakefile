@@ -1140,6 +1140,48 @@ namespace :scenarios do
   end
 end
 
+# The coverage table against an outside list (Nabu::Ops::CoverageYardstick):
+# the catalog's derived language tables read against ISO 639-3's historical
+# languages, read-only. Writes a dated Markdown file (a second run the same
+# day overwrites; a previous dated file yields deltas) and prints a summary.
+# The ISO table is the pinned copy under local/reference/iso-639-3/ (its
+# terms forbid redistributing it from a public repository); ISO_TABLE,
+# CATALOG override the paths. No .docs/ and no path given: summary only.
+namespace :coverage do
+  desc "Coverage table against ISO 639-3's historical languages (read-only; dated file + deltas)"
+  task :yardstick, [:out] do |_task, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/coverage_yardstick"
+
+    config = Nabu::Config.load
+    catalog_path = ENV.fetch("CATALOG", config.catalog_path)
+    abort "coverage:yardstick — no catalog at #{catalog_path}" unless File.file?(catalog_path)
+
+    catalog = Nabu::Store.connect(catalog_path, readonly: true)
+    iso_path = ENV.fetch("ISO_TABLE", File.join(config.local_dir, "reference", "iso-639-3", "iso-639-3.tab"))
+    yardstick = Nabu::Ops::CoverageYardstick.new(
+      catalog: catalog, iso_path: iso_path,
+      lects: Nabu::Lects.load_default(config: config, overlay: {}),
+      stage_isos: Nabu::Ops::CoverageYardstick.stage_isos(
+        File.join(config.canonical_dir, Nabu::Lects::SLUG, Nabu::Lects::LECTS_FILE)
+      )
+    )
+    boards = File.expand_path(".docs", __dir__)
+    out = args[:out] || (File.join(boards, "acquisition") if File.directory?(boards))
+    if out
+      puts yardstick.write(out).summary
+    else
+      puts yardstick.summary_only
+      puts "coverage:yardstick — no .docs/ on this box and no path given; no file written"
+    end
+  rescue Nabu::Ops::CoverageYardstick::MissingTable => e
+    abort "coverage:yardstick — #{e.message}"
+  ensure
+    catalog&.disconnect
+  end
+end
+
 namespace :bench do
   desc "Time the lect: filter's catalog-join path over a catalog (read-only)"
   task :lect_filter do
