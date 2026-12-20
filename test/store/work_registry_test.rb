@@ -328,6 +328,17 @@ module Store
       assert_equal %w[urn:nabu:aspr:A8.2 urn:nabu:doec:A8.1], holdings("cameron:A8.1").keys.sort
     end
 
+    def test_an_mtaac_annotation_of_a_tablet_joins_cdlis_record_and_the_oracc_edition
+      document("cdli", "urn:nabu:cdli:p100065", language: "sux", title: "AAS 078")
+      document("oracc", "urn:nabu:oracc:epsd2-admin-ur3:P100065", language: "sux", title: "AAS 078 = CFC 008")
+      document("mtaac", "urn:nabu:mtaac:P100065", language: "sux", title: "P100065",
+                                                  metadata: { "related" => ["urn:nabu:cdli:p100065"] })
+      build
+
+      assert_equal %w[urn:nabu:cdli:p100065 urn:nabu:mtaac:P100065 urn:nabu:oracc:epsd2-admin-ur3:P100065],
+                   holdings("urn:nabu:cdli:p100065").keys.sort
+    end
+
     # -- the declared exceptions ---------------------------------------------
 
     def test_a_declared_holder_joins_the_work_with_its_declared_role

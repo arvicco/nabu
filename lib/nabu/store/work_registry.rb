@@ -40,8 +40,8 @@ module Nabu
     #   the rest.
     # - Record cross-references a source states as the SAME text in another
     #   database (RELATED_SOURCES: I.Sicily's EDCS/EDR/EDH numbers, IRT's
-    #   EDH number, eBL/Achemenet/Oracc pointing at the CDLI tablet record)
-    #   join that record. Other sources' related lists (ETCSL's
+    #   EDH number, eBL/Achemenet/Oracc/MTAAC pointing at the CDLI tablet
+    #   record) join that record. Other sources' related lists (ETCSL's
     #   cross-references to other compositions) are references, not
     #   identity, and join nothing.
     # - CDLI P-numbers: an Oracc edition of tablet P500443 and CDLI's own
@@ -124,7 +124,7 @@ module Nabu
 
       # Sources whose related list names the SAME text in another database.
       RELATED_SOURCES = %w[papyri-ddbdp ceipom isicily usep itant tir ashli irt ircyr
-                           coptic-scriptorium achemenet ebl oracc cdli].freeze
+                           coptic-scriptorium achemenet ebl oracc cdli mtaac].freeze
       # The related-urn targets that are a text record (CDLI seal S-numbers
       # are other objects and join nothing).
       RECORD_URN = /\Aurn:nabu:(?:edh:hd\d+|edcs:\d+|edr:edr\d+|cdli:[pq]\d+|oracc:[^:]+:[PQ]\d+)\z/

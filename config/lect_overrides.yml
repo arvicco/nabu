@@ -164,6 +164,13 @@ sources:
     # ca. 300 BCE–700 CE — the papyri-ddbdp reading of the same documents
     # (approximation: the late Roman and Byzantine tail is post-Koine).
     grc: { lect: "grc:koi", tier: approximation }
+  mtaac:
+    # The MTAAC gold corpus: Sumerian texts "from the Ur III corpus" (its
+    # README, both halves). Approximation, not certain: by the CDLI
+    # catalogue of the held tablets, 978 of the 980 files are Ur III, two
+    # ETCSRI-derived royal inscriptions Early Old Babylonian (one of them
+    # "Ur III; Early Old Babylonian").
+    sux: { lect: "sux:ur3", tier: approximation }
   perseus-greek:
     # Classical canon — approximation; Homer refines to grc:hom per-doc.
     grc: { lect: "grc:cla", tier: approximation }
