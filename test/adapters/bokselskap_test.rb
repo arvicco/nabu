@@ -363,11 +363,11 @@ class BokselskapTest < Minitest::Test
     assert_equal revisions, catalog[:documents].select_hash(:urn, :revision)
   end
 
-  def test_registry_resolves_bokselskap_unwired_grant_gated_and_manual
+  def test_registry_resolves_bokselskap_wired_grant_gated_and_manual
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "wired after the verified first sync of 2026-12-20"
     assert entry.grant_required?
     assert entry.index_deferred?, "~620k passages: the index runs once after the load"
   end

@@ -5,7 +5,7 @@ bokselskap:   # 02-sources row 488
   # 20th century — the Germanic desk's Norwegian line beside menota's Old
   # Norwegian and memo's Dano-Norwegian novels.
   axes: [germanic]
-  wired: false   # flip after the first real sync is verified
+  wired: true    # first sync of the publisher files verified 2026-12-20
   sync_policy: manual   # a manual drop of the publisher's archive of TEI files (bokselskap-xml.zip)
   index_policy: deferred   # ~615k passages from the first drop — past the in-place row budget, the index runs once after the load
   # Bokselskap (bokselskap.no) — Det norske språk- og litteraturselskap's

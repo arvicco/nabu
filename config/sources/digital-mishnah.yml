@@ -2,7 +2,7 @@ digital-mishnah:   # 02-sources row 590
   adapter: Nabu::Adapters::DigitalMishnah
   adopted: "2026-12-20"
   axes: [hebrew]
-  wired: false   # until the first real sync is verified
+  wired: true    # first sync verified 2026-12-20
                  # bin/nabu sync digital-mishnah (one ~130 MB git clone of umd-mith/mishnah-data) —
                  # expect 614 documents (51 witness files × their tractates) / 37,744 passages,
                  # 0 errored (73 documents / 4,464 passages research_private); skipped by rule:
