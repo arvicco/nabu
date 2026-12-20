@@ -45,6 +45,8 @@ class BokselskapTeiParserTest < Minitest::Test
   end
 
   def test_the_header_names_the_source_edition_and_the_dateless_imprint
+    skip "bokselskap local fixtures absent (never in git)" unless Nabu::TestSupport.local_fixtures?("bokselskap")
+
     doc = P.load(File.read(File.join(DIR, "OM_Anker_DetSvakeKjon_tekst.xml")), label: "x")
     header = P.header(doc)
     assert_equal ["Det svake kjøn", "Nini Roll Anker", "Kristiania", "1924"],
