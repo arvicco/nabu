@@ -169,6 +169,11 @@ module Nabu
                               Sequel[:dictionary_reflexes][:roman].as(:reflex_roman),
                               *borrowed_select, *uncertain_select)
                       .all
+        # A loan edge (a later language borrowing the word — JMdict's
+        # パーテル under Latin pater) is not the word's ancestry: entries
+        # reached over one follow the inherited ones, stored order kept
+        # within each group.
+        rows = rows.each_with_index.sort_by { |row, index| [row[:reflex_borrowed] ? 1 : 0, index] }.map(&:first)
         rows.uniq { |row| row.fetch(:entry_row_id) }.first(limit).map do |row|
           # No source is known for a reflex row's OWN language (reflexes
           # carry no source column — the per-source override seam cannot

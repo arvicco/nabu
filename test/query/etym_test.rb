@@ -145,6 +145,23 @@ module Query
       assert_equal 1, got.attested_count, "counted via the roman fold"
     end
 
+    # A modern borrowing that names the queried word (JMdict's パーテル
+    # under Latin pater, 2026-12-13) is not its ancestry: the loan entry
+    # follows every inherited one, whatever its dictionary's slug.
+    def test_a_loan_entry_follows_the_inherited_entries
+      make_gold_passages(language: "got", lemma: "guþ", form: "guþ")
+      rebuild!
+      loan_id = make_dictionary_entry(source_slug: "aaa-loans", language: "ja", headword: "グト")
+      @catalog[:dictionary_reflexes].insert(
+        dictionary_entry_id: loan_id, seq: 0, lang_code: "got", language: "got",
+        word: "guþ", word_folded: "guþ", borrowed: true, uncertain: false
+      )
+
+      urns = etym("guþ", lang: "got").map(&:urn)
+      assert_includes urns, "urn:nabu:dict:wiktionary-gem-pro:gudą:noun"
+      assert_equal "urn:nabu:dict:aaa-loans:グト", urns.last, "the loan entry comes after the cognates"
+    end
+
     # Migration 046's direction rule: an ETYMON row (the owning entry's
     # own ancestor/donor — an UP edge) must never read as a descendant.
     # The same row with no relation is an ordinary reflex edge.
