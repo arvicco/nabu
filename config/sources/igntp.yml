@@ -2,7 +2,7 @@ igntp:   # 02-sources row 590
   adapter: Nabu::Adapters::Igntp
   adopted: "2026-12-20"
   axes: [biblical]
-  wired: false   # until the first real sync is verified: expect +163 documents / 22,820
+  wired: true    # first sync verified 2026-12-20: expect +163 documents / 22,820
                  # passages / 1 skipped by rule (the ECM base text) / 0 unrecognized /
                  # 0 errored (356,729 tokens; 6 documents license_override nc); show
                  # urn:nabu:igntp:eph:03:eph.1.1 ("παυλος αποστολος χυ ιυ δια θεληματος

@@ -2,7 +2,7 @@ mtaac:
   adapter: Nabu::Adapters::Mtaac
   adopted: "2026-12-20"
   axes: [cuneiform]
-  wired: false   # until the first real sync is verified. EXPECT (dry parse of the whole tree at
+  wired: true    # first sync verified 2026-12-20. EXPECT (dry parse of the whole tree at
                  # commit 66e0643e, 2026-12-20): 977 documents (371 hand-annotated + 606
                  # ETCSRI-derived) / 10,461 passages (tablet lines) carrying 25,110 words, 22,471
                  # lemma-bearing; 0 errors; skipped by rule: 3,075 morph/to_annotate files and 3

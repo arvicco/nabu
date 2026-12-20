@@ -51,11 +51,11 @@ class IgntpTest < Minitest::Test
     assert_equal "ntvmr-tei", manifest.parser_family, "the ntvmr family — the same IGNTP encoding"
   end
 
-  def test_registered_unwired_until_the_first_sync
+  def test_registered_and_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry.each_source.find { |source| source.slug == SLUG }
     refute_nil entry
-    refute entry.wired
+    assert entry.wired, "wired after the verified first sync of 2026-12-20"
   end
 
   # --- discover ----------------------------------------------------------------
