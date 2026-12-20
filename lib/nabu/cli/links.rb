@@ -228,6 +228,9 @@ module Nabu
       SCOPE is a source slug (`aspr`) when one exists, else a urn prefix — a whole
       work (urn:cts:greekLit:tlg0012.tlg001.perseus-grc2) or a super-prefix over
       several (urn:cts:greekLit:tlg0012 = Iliad + Odyssey, the Homeric corpus).
+      A work the slice holds in several editions (the work registry) is counted
+      once — the first edition by urn per work and language — and the header
+      names the editions left out (the --batch sweep keeps every edition).
 
       LANGUAGE: a translation-bearing source rides the same urn prefix as its base
       text (perseus-greek holds Greek AND aligned English), so an unfiltered run
@@ -303,7 +306,7 @@ module Nabu
 
       result = Nabu::Query::Formulas.new(catalog: catalog).run(
         scope, gram_size: options[:gram_size].to_i, min_count: options[:min_count].to_i,
-               lang: options[:lang], limit: options[:limit].to_i, long: options[:long]
+               lang: options[:lang], limit: options[:limit].to_i, long: options[:long], one_per_work: true
       )
       print_formulas(result, long: options[:long])
     rescue ArgumentError => e
@@ -621,6 +624,10 @@ module Nabu
         lang = result.lang ? " [#{result.lang}]" : ""
         say "formulas in #{result.scope}#{lang} — " \
             "#{plural(result.passage_count, 'passage')} / #{plural(result.token_count, 'token')}"
+        unless result.copies_left_out.empty?
+          say "  one edition per work: left out #{result.copies_left_out.join(', ')} " \
+              "(another edition of the same work is counted)"
+        end
         return say("  no passages in scope (unknown source slug or urn prefix?)") if result.passage_count.zero?
         return say("  no #{result.gram_size}-grams recur ≥#{result.min_count}× in this slice") if result.formulas.empty?
 

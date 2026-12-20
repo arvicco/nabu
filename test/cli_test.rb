@@ -7488,6 +7488,19 @@ class CLITest < Minitest::Test
     end
   end
 
+  # The interactive miner counts a work once and names the editions it
+  # left out of the count.
+  def test_formulas_names_the_editions_it_left_out
+    result = Nabu::Query::Formulas::Result.new(
+      scope: "urn:cts:greekLit:tlg0012", lang: "grc", gram_size: 4, min_count: 3, passage_count: 3,
+      token_count: 15, recurring_count: 0, formulas: [],
+      copies_left_out: ["urn:cts:greekLit:tlg0012.tlg001.perseus-grc2"]
+    )
+    out, = capture_io { Nabu::CLI.new.send(:print_formulas, result, long: false) }
+
+    assert_match(/^  one edition per work: left out urn:cts:greekLit:tlg0012\.tlg001\.perseus-grc2 /, out)
+  end
+
   def test_formulas_unknown_scope_reports_empty
     with_formulas_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[formulas urn:nabu:nope:x]) }

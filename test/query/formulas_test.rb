@@ -164,6 +164,35 @@ module Query
       refute result.formulas.any? { |f| f.gram == "hwaet we gardena in" }, "the prefix excludes urn:nabu:aspr:beowulf"
     end
 
+    # Two editions of one work under a prefix (the Iliad in CLLG and in
+    # Perseus under urn:cts:greekLit:tlg0012) doubled every count. With
+    # one_per_work the slice keeps the first edition per work and
+    # language and names the copies it left out; a document in no work
+    # and the translation stay.
+    def test_one_per_work_counts_a_work_held_in_two_editions_once
+      cllg = Nabu::Store::Source.create(slug: "cllg-freed", name: "CLLG", adapter_class: "TestAdapter",
+                                        license_class: "open")
+      editions = [["urn:cts:greekLit:tlg0012.tlg001.cllg-grc1", cllg],
+                  ["urn:cts:greekLit:tlg0012.tlg001.perseus-grc2", @greek]]
+      editions.each do |urn, source|
+        doc = make_document(urn: urn, source: source, language: "grc", title: "Iliad")
+        3.times do |i|
+          make_passage(doc, urn: "#{urn}:1.#{i}", sequence: i, language: "grc",
+                            text: "τὸν δ' ἀπαμειβόμενος προσέφη πόδας#{i}")
+        end
+      end
+      Nabu::Store::WorkRegistry.rebuild!(catalog: @catalog,
+                                         declared: Nabu::Store::WorkRegistry::Declared.new(holders: []))
+
+      doubled = formulas("urn:cts:greekLit:tlg0012", lang: "grc")
+      assert_equal 6, doubled.formulas.first.count, "without the fold both editions count"
+
+      once = formulas("urn:cts:greekLit:tlg0012", lang: "grc", one_per_work: true)
+      assert_equal 3, once.formulas.first.count
+      assert_equal 3, once.passage_count
+      assert_equal ["urn:cts:greekLit:tlg0012.tlg001.perseus-grc2"], once.copies_left_out
+    end
+
     def test_unknown_scope_yields_an_empty_slice
       seed_riddles
       result = formulas("urn:nabu:nope:nothing")
