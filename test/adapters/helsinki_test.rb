@@ -235,12 +235,12 @@ class HelsinkiTest < Minitest::Test
 
   # --- registry round-trip (runs without bytes) ----------------------------------
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry, "#{SLUG} must be registered in config/sources/"
     assert_equal Nabu::Adapters::Helsinki, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "wired after the verified first sync of 2026-12-20"
   end
 
   private

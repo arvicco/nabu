@@ -176,11 +176,11 @@ class DoecTest < Minitest::Test
     assert_equal [1], catalog[:passages].distinct.select_map(:revision)
   end
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))[SLUG]
     refute_nil entry
     assert_equal Nabu::Adapters::Doec, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "wired after the verified first sync of 2026-12-20"
   end
 
   private
