@@ -1,0 +1,1195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<book filename="1En" title="1 Enoch">
+  <version title="Ethiopic" author="Anonymous" language="Ethiopic">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="p" language="Ethiopic" show="yes">
+        <name>John Rylands Library Ethiopic 23</name>
+        <bibliography>M. Knibb, The Ethiopic book of Enoch : A New Edition in the Light of the Aramaic Dead Sea Fragments. Oxford: Clarendon, 1978.</bibliography>
+      </ms>
+      <ms abbrev="Bertalotto" language="Ethiopic" show="yes">
+        <name>Bertalotto's correction of orthographic tendencies in ms p</name>
+        <bibliography>M. Knibb, The Ethiopic book of Enoch : A New Edition in the Light of the Aramaic Dead Sea Fragments. Oxford: Clarendon, 1978.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="1">
+            <reading option="0" mss="Bertalotto p  "> ቃለ፡​በረከት፡​ዘሄኖከ፡​ዘከመ፡​ባረከ፡​ኅሩያነ፡​ወጻድቃነ፡​እለ፡​ሀለዉ፡​ይኩኑ፡​በዕለተ፡​ምንዳቤ፡​ለአሰስሎ፡​ኵሎ፡​እኩያን፡​ወረሲዓን፡​</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="2" parallel="">
+            <reading option="0" mss="Bertalotto p ">ወአውሥአ፡​ሄኖክ፡​ወይቤ፡​ብእሲ፡​ጻድቅ፡​ዘእምኀበ፡​እግዚአብሔር፡​እንዘ፡​አዕይንቲሁ፡​ክሡታት፡​ወይሬኢ፡​</reading>
+          </unit>
+          <unit id="3" parallel="">
+            <reading option="0" mss="p ">ራዕየ፡​</reading>
+            <reading option="1" mss="Bertalotto ">ራእየ፡​</reading>
+          </unit>
+          <unit id="4" parallel="">
+            <reading option="0" mss="Bertalotto p ">ቅዱሰ፡​ዘበሰማያት፡​ዘአርአዩኒ፡​መላእክት፡​ወሰማዕኩ፡​እምኀቤሆሙ፡​ኵሎ፡​ወአእመርኩ፡​አነ፡​ዘእሬኢ፡​ወአኮ፡​ለዝ፡​ትውልድ፡​አላ፡​ለዘ፡​ይመጽኡ፡​ትውልድ፡​ርሑቃን፡​</reading>
+          </unit>
+        </div>
+        <div number="3">
+          <unit id="5" parallel="">
+            <reading option="0" mss="Bertalotto p ">በእንተ፡​ኅሩያን፡​እቤ፡​ወአውሣእኩ፡​በእንቲአሆሙ፡​ምስለ፡​ዘይወጽእ፡​ቅዱስ፡​</reading>
+          </unit>
+          <unit id="6" parallel="">
+            <reading option="0" mss="p ">ወዓቢይ፡​</reading>
+            <reading option="1" mss="Bertalotto ">ወዐቢይ፡​</reading>
+          </unit>
+          <unit id="7" parallel="">
+            <reading option="0" mss="Bertalotto p ">እማኅደሩ</reading>
+          </unit>
+        </div>
+        <div number="4">
+          <unit id="8" parallel="">
+            <reading option="0" mss="Bertalotto p ">ወአምላከ፡​ዓለም፡​ወእምህየ፡​ይከይድ፡​ዲበ፡​ሲና፡​ደብር፡​ወያስተርኢ፡​በትዕይንቱ፡​ወያስተርኢ፡​</reading>
+          </unit>
+          <unit id="9" parallel="">
+            <reading option="0" mss="p ">በጽንዓ፡​</reading>
+            <reading option="1" mss="Bertalotto ">በጽንዐ፡​</reading>
+          </unit>
+          <unit id="10" parallel="">
+            <reading option="0" mss="p ">ኃይሉ፡​</reading>
+            <reading option="1" mss="Bertalotto ">ኀይሉ፡​</reading>
+          </unit>
+          <unit id="11" parallel="">
+            <reading option="0" mss="Bertalotto p ">እምሰማይ፡​</reading>
+          </unit>
+        </div>
+        <div number="5">
+          <unit id="12" parallel="">
+            <reading option="0" mss="Bertalotto ">ወይፈርሁ፡​</reading>
+            <reading option="1" mss="p ">ወይፈርህ፡​</reading>
+          </unit>
+          <unit id="13" parallel="">
+            <reading option="0" mss="Bertalotto p ">ኵሉ፡​ወያድለቀልቁ፡​ትጉሃን፡​ወይነሥአሙ፡​ፍርሃት፡​ወረዓድ፡​</reading>
+          </unit>
+          <unit id="14" parallel="">
+            <reading option="0" mss="Bertalotto ">ዐቢይ፡​</reading>
+            <reading option="1" mss="p ">ዓቢይ፡​</reading>
+          </unit>
+          <unit id="15" parallel="">
+            <reading option="0" mss="Bertalotto p ">እስከ፡​አጽናፈ፡​ምድር</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  
+  <version title="Latin Fragments" author="Anonymous" language="Latin">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="BL" language="Latin" show="yes">
+        <name>Brit. Libr., Ref. 5 E XII, fol. 79v–80r</name>
+        <bibliography>M. R. James, Apocrypha Ancedota. (Cambridge, 1893), 146–150, 186.</bibliography>
+        <bibliography>Charles, 1893, 1906.</bibliography>
+        <bibliography>Denis, 1993.</bibliography>
+      </ms>
+      <ms abbrev="Cyprian" language="Latin" show="yes">
+        <name>1En 1:9 apud Cyprianum, Ad novatianum 16.5.</name>
+        <bibliography>CSEL, Cyprianu opera omnia III.3 Appendix, 67.</bibliography>
+      </ms>
+      <ms abbrev="Vigilius" language="Latin" show="yes">
+        <name>1En 1:9 apud Pseudo-Vigilius</name>
+        <bibliography>Migne 62, col. 363.</bibliography>
+      </ms>
+      <ms abbrev="Tertullian" language="Latin" show="yes">
+        <name>1En 99 apud Tertullian, De idolatria 4,3.22–38.</name>
+        <bibliography>A. Reifferscheid and G. Wissowa, Corpus Scriptorum Ecclesiasticorum Latinorum 20 (Vienna, 1890), 33. Reprinted by J. T. Milik, with the collaboration of M. Black, The Books of Enoch: Aramaic Fragments of Qumran Cave 4 (Oxford: Clarendon, 1976), 79.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="9">
+          <unit id="1706" group="0" parallel="">
+            <reading option="0" mss="Cyprian ">Ecce venit </reading>
+            <reading option="1" mss="Vigilius ">Ecce veniet </reading>
+          </unit>
+          <unit id="1707" group="0" parallel="">
+            <reading option="0" mss="Cyprian ">cum multis milibus nuntiorum suorum </reading>
+            <reading option="1" mss="Vigilius ">in millibus </reading>
+          </unit>
+          <unit id="1708" group="0" parallel="">
+            <reading option="0" mss="Cyprian ">facere iudicium de omnibus et </reading>
+            <reading option="1" mss="Vigilius ">facere iudicium et </reading>
+          </unit>
+          <unit id="1709" group="0" parallel="">
+            <reading option="0" mss="Cyprian Vigilius ">perdere </reading>
+          </unit>
+          <unit id="1710" group="0" parallel="">
+            <reading option="0" mss="Cyprian Vigilius ">omnes impios </reading>
+          </unit>
+          <unit id="1711" group="0" parallel="">
+            <reading option="0" mss="Cyprian Vigilius ">et arguere omnem carnem de omnibus </reading>
+          </unit>
+          <unit id="1712" group="0" parallel="">
+            <reading option="0" mss="Cyprian ">factis </reading>
+            <reading option="1" mss="Vigilius ">operibus </reading>
+          </unit>
+          <unit id="1713" group="0" parallel="">
+            <reading option="0" mss="Cyprian Vigilius "/>
+          </unit>
+          <unit id="1714" group="0" parallel="">
+            <reading option="0" mss="Cyprian ">impiorum quae fecerunt impie et </reading>
+            <reading option="1" mss="Vigilius ">impietatis operibus eorum </reading>
+          </unit>
+          <unit id="1715" group="0" parallel="">
+            <reading option="0" mss="Cyprian ">de omnibus </reading>
+          </unit>
+          <unit id="1716" group="0" parallel="">
+            <reading option="0" mss="Cyprian ">verbis impiis quae de deo locuti sunt </reading>
+          </unit>
+        </div>
+      </div>
+      <div number="99">
+        <div number="6">
+          <unit id="1717" group="0" parallel="">
+            <reading option="0" mss="Tertullian ">Et rursus iuro vobis peccatores, quod in diem sanguinis perditionis </reading>
+            <reading option="1" mss="CB185 ">. . . </reading>
+          </unit>
+          <unit id="1718" group="0" parallel="">
+            <reading option="0" mss="Tertullian ">tristitia </reading>
+            <reading option="1" mss="TertullianB ">paenitentia </reading>
+            <reading option="2" mss="CB185 ">. . . </reading>
+          </unit>
+          <unit id="1719" group="0" parallel="">
+            <reading option="0" mss="Tertullian ">parata est. </reading>
+            <reading option="1" mss="CB185 ">. . . </reading>
+          </unit>
+        </div>
+        <div number="7">
+          <unit id="1720" group="0" parallel="">
+            <reading option="0" mss="Tertullian ">Qui servitis lapidibus et qui imagines facitis aureas et argenteas et ligneas et lapideas et fictiles et servitis phantasmatibus et daemoniis et spiritibus et infamiis et omnibus erroribus non secundum scientiam, nullam ab iis invenietis auxilium. </reading>
+          </unit>
+        </div>
+      </div>
+      <div number="106">
+        <div number="1">
+          <unit id="1721" group="0" parallel="">
+            <reading option="0" mss="BL ">Factum est autem cum esset lamech annorum tricentorum quinquagenta natus est ei filiu{s} </reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="1722" group="0" parallel="">
+            <reading option="0" mss="BL ">cui oculi sunt sicut radi solis, capilli autem eius candi{di}ores in septies niue, corpori autem e ius nemo hominum potest intueri: </reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      </div>
+    </text>
+  </version>
+  <version title="Greek" author="Anonymous" language="Greek">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="7QEnoch" language="Greek" show="yes">
+        <name>7QpapEn gr</name>
+        <bibliography>M. Baillet, in M. Baillet,  J. T. Milik, and R. de Vaux, Les "petites grottes" de Qumrân (DJD III; Oxford: Clarendon Press, 1965), 144-145, pl. XXX.</bibliography>
+        <bibliography>É Puech, “Notes sur les fragments grecs du manuscrit 7Q4 = 1 Hénoch 103 et 105.” Revue Biblique 103 (1996): 592–600.</bibliography>
+        <bibliography>Muro, RQ 1997</bibliography>
+        <bibliography>Puech, RQ 1997</bibliography>
+        <bibliography>PAM 42.358</bibliography>
+        <bibliography>PAM 42.961</bibliography>
+        <bibliography>ROC 789</bibliography>
+      </ms>
+      <ms abbrev="POxy2069" language="Greek" show="yes">
+        <name>Oxyrhynchus Papyrus 2069</name>
+        <bibliography>A. S. Hunt, The Oxyrhynchus Papyri (OP 17; London: Egypt Exploration Society, 1927) 6-8. Repr. in A.-M. Denis, Fragmenta Pseudepigraphorum quae supersunt graeca (PVTG 3; Leiden: Brill, 1970) 233-34. = 1En 77:7–78.1; 78.8; 85.10–86.2; 87.1–3</bibliography>
+        <bibliography>M. Black, Apocalypsis Henochi Graece, 1970.</bibliography>
+        <bibliography>J. T. Milik, “Fragments grecs du livre d’Hénoch.” Chronique d’Egypte 46 (1971): 321–343.</bibliography>
+      </ms>
+      <ms abbrev="CB185" language="Greek" show="yes">
+        <name>Chester Beatty 185</name>
+        <bibliography>C. Bonner, 1937.</bibliography>
+        <bibliography>J. T. Milik, with the collaboration of M. Black. The Books of Enoch: Aramaic Fragments of Qumran Cave 4. Oxford: Clarendon, 1976.</bibliography>
+      </ms>
+      <ms abbrev="V1809" language="Greek" show="yes">
+        <name>Città del Vaticano, Bibl. Apost. Vatic., vatic. gr. 1809, f. 216v</name>
+        <bibliography>Mai, A. Novae patrum bibliothecae II. Roma, 1844.</bibliography>
+        <bibliography>J. Gildemeister, 1855.</bibliography>
+        <bibliography>M. Gitlbauer, 1878.</bibliography>
+      </ms>
+      <ms abbrev="Gizeh" language="Greek" show="yes">
+        <name>Cairo Papyrus 10759 | Codex Panopolitanus | Codex Gizeh | Akhmim fragements</name>
+        <bibliography>U. Bouriant. 1892</bibliography>
+        <bibliography>M. Black (ed.), Apocalypsis Henochi Graece (PVTG 3; Leiden: Brill, 1970) 19-44.</bibliography>
+        <bibliography>H. B. Swete, The Psalms of Solomon with the Greek Fragments of the Book of Enoch (Cambridge: Cambridge University Press, 1899) 25-44.</bibliography>
+        <bibliography>Charles, R. H., The Book of Enoch or 1 Enoch (Oxford: Clarendon, 1912), 273-304.</bibliography>
+      </ms>
+      <ms abbrev="Gizeh2" language="Greek" show="yes">
+        <name>duplicate section of Cairo Papyrus 10759 | Codex Panopolitanus | Codex Gizeh | Akhmim fragments </name>
+        <bibliography>U. Bouriant. 1892</bibliography>
+        <bibliography>M. Black (ed.), Apocalypsis Henochi Graece (PVTG 3; Leiden: Brill, 1970) 19-44.</bibliography>
+        <bibliography>H. B. Swete, The Psalms of Solomon with the Greek Fragments of the Book of Enoch (Cambridge: Cambridge University Press, 1899) 25-44. </bibliography>
+      </ms>
+      <ms abbrev="Syncellus" language="Greek" show="yes">
+        <name>apud Georgius Syncellus, Chronographia</name>
+        <bibliography>G. Dindorf, Georgius Syncellus et Nicephorus Constantinopolitanus. (Corpus scriptorum historiae Byzantinae 20-21; Bonn, 1829). Reprinted in M. Black (ed.), Apocalypsis Henochi Graece (PVTG 3; Leiden: Brill, 1970) </bibliography>
+        <bibliography>A. A. Mosshammer, 1984.</bibliography>
+      </ms>
+      <ms abbrev="Jude" language="Greek" show="yes">
+        <name>Jude 14-15</name>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="1739" group="0" parallel="">
+            <reading option="0" mss="Gizeh "> Λόγος εὐλογίας Ἑνώχ, καθὼς εὐλόγησεν ἐκλεκτοὺς δικαίους οἵτινες ἔσονται εἰς ἡμέραν ἀνάγκης ἐξᾶραι πάντας τοὺς ἐχθρούς, καὶ σωθήσονται δίκαιοι. </reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="1740" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">Καὶ ἀναλαβὼν </reading>
+          </unit>
+          <unit id="1741" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">τὴν παραβολὴν αὐτοῦ εἶπεν </reading>
+          </unit>
+          <unit id="1742" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">Ἑνώχ· Ἄνθρωπος δίκαιός ἐστιν, </reading>
+          </unit>
+          <unit id="1743" group="0" parallel="">
+            <reading option="0" mss="Gizeh "/>
+            <reading option="1" mss="Black ">[ᾧ] </reading>
+          </unit>
+          <unit id="1744" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">ὅρασις ἐκ τοῦ θεοῦ αὐτῷ ἀνεῳγμένη ἦν· ἔχων τὴν ὅρασιν τοῦ ἁγίου καὶ τοῦ οὐρανοῦ. ἔδειξέν μοι,</reading>
+          </unit>
+          <unit id="1745" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">καὶ ἁγιολόγων ἁγίων ἤκουσα ἐγώ, καὶ ὡς ἤκουσα παρ᾽ αὐτῶν πάντα </reading>
+          </unit>
+          <unit id="1746" group="0" parallel="">
+            <reading option="0" mss="Gizeh "> καὶ ἔγνων ἐγὼ θεωρῶν· καὶ οὐκ</reading>
+          </unit>
+          <unit id="1747" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">εἰς τὴν νῦν γενεὰν διενοούμην, ἀλλὰ ἐπὶ πόρρω οὖσαν ἐγὼ λαλῶ. </reading>
+          </unit>
+        </div>
+        <div number="3">
+          <unit id="1748" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">Καὶ περὶ τῶν ἐκλεκτῶν νῦν λέγω καὶ περὶ αὐτῶν ἀνέλαβον τὴν παραβολήν μου.</reading>
+          </unit>
+          <unit id="1749" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">καὶ ἐξελεύσεται ὁ ἅγιός μου ὁ μέγας ἐκ τῆς κατοικήσεως αὐτοῦ, </reading>
+          </unit>
+        </div>
+        <div number="4">
+          <unit id="1750" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">καὶ ὁ θεὸς τοῦ αἰῶνος ἐπὶ γῆν πατῆσει ἐπὶ τὸ Σεινὰ ὄρος καὶ φανήσεται ἐκ</reading>
+          </unit>
+          <unit id="1751" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">τῆς παρεμβολῆς αὐτοῦ, καὶ φανήσεται ἐν τῇ δυνάμει τῆς ἰσχύος αὐτοῦ </reading>
+          </unit>
+          <unit id="1752" group="0" parallel="">
+            <reading option="0" mss="Gizeh "> ἀπὸ τοῦ οὐρανοῦ τῶν οὐρανῶν. </reading>
+          </unit>
+        </div>
+        <div number="5">
+          <unit id="1753" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">καὶ φοβηθήσονται πάντες καὶ πιστεύσουσιν οἱ ἐγρήγοροι, καὶ ᾄσουσιν ἀπόκρυφα ἐν πᾶσιν τοῖς ἄκροις τῆς </reading>
+          </unit>
+          <unit id="1754" group="0" parallel="">
+            <reading option="0" mss="Gizeh "/>
+            <reading option="1" mss="Black ">[γῆς]</reading>
+          </unit>
+          <unit id="1755" group="0" parallel="">
+            <reading option="0" mss="Gizeh ">· καὶ σεισθήσονται πάντα τὰ ἄκρα τῆς γῆς, καὶ λήμψεται αὐτοὺς τρόμος καὶ φόβος μέγας μέχρι τῶν περάτων τῆς γῆς. </reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Ethiopic (English)" author="OCP" language="English">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="English" show="yes">
+        <name>OCP Translation</name>
+        <bibliography>English translation of Ethiopic (English) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="en_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">The word of the blessing of Enoch, with which he blessed the chosen and the righteous who will be present on the day of tribulation, to remove all the wicked and ungodly.</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="en_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">And Enoch answered and said: A righteous man from God, whose eyes were open and who sees</reading>
+          </unit>
+          <unit id="en_3" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">a vision</reading>
+          </unit>
+          <unit id="en_4" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">of the Holy One in heaven, which the angels showed me. And I heard everything from them, and I understood what I saw, though not for this generation, but for remote generations that are to come.</reading>
+          </unit>
+        </div>
+        <div number="3">
+          <unit id="en_5" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Concerning the chosen I spoke, and I uttered a parable concerning them: The Holy One will come forth,</reading>
+          </unit>
+          <unit id="en_6" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">and the Great One,</reading>
+          </unit>
+          <unit id="en_7" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">from his dwelling,</reading>
+          </unit>
+        </div>
+        <div number="4">
+          <unit id="en_8" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">and the eternal God; and from there he will tread upon Mount Sinai, and appear with his host, and appear</reading>
+          </unit>
+          <unit id="en_9" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">in the strength of</reading>
+          </unit>
+          <unit id="en_10" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">his power</reading>
+          </unit>
+          <unit id="en_11" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">from heaven.</reading>
+          </unit>
+        </div>
+        <div number="5">
+          <unit id="en_12" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">And all will fear,</reading>
+          </unit>
+          <unit id="en_13" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">and the Watchers will tremble, and fear and great trembling will seize them</reading>
+          </unit>
+          <unit id="en_14" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">great</reading>
+          </unit>
+          <unit id="en_15" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">unto the ends of the earth.</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  
+  <version title="Latin Fragments (English)" author="OCP" language="English">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="English" show="yes">
+        <name>OCP Translation</name>
+        <bibliography>English translation of Latin Fragments (English) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="9">
+          <unit id="en_1706" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Behold, he comes</reading>
+          </unit>
+          <unit id="en_1707" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">with many thousands of his messengers</reading>
+          </unit>
+          <unit id="en_1708" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">to execute judgment upon all, and</reading>
+          </unit>
+          <unit id="en_1709" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">to destroy</reading>
+          </unit>
+          <unit id="en_1710" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">all the ungodly,</reading>
+          </unit>
+          <unit id="en_1711" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">and to convict all flesh concerning all</reading>
+          </unit>
+          <unit id="en_1712" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">the deeds</reading>
+          </unit>
+          <unit id="en_1713" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">[...]</reading>
+          </unit>
+          <unit id="en_1714" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">of the ungodly which they have committed ungodly, and</reading>
+          </unit>
+          <unit id="en_1715" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">concerning all</reading>
+          </unit>
+          <unit id="en_1716" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">the ungodly words that they have spoken against God.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="99">
+        <div number="6">
+          <unit id="en_1717" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">And again I swear to you, sinners, that for the day of the blood of destruction</reading>
+          </unit>
+          <unit id="en_1718" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">grief</reading>
+          </unit>
+          <unit id="en_1719" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">is prepared.</reading>
+          </unit>
+        </div>
+        <div number="7">
+          <unit id="en_1720" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">You who serve stones, and who make images of gold and silver and wood and stone and clay, and serve phantoms and demons and spirits and abominations and all errors not according to knowledge, you will find no help from them.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="106">
+        <div number="1">
+          <unit id="en_1721" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Now it came to pass, when Lamech was three hundred and fifty years old, there was born to him a son,</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="en_1722" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">whose eyes are like the rays of the sun, and his hair whiter seven times over than snow, and at his body no human being is able to look;</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      </div>
+    </text>
+  </version>
+  <version title="Greek (English)" author="OCP" language="English">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="English" show="yes">
+        <name>OCP Translation</name>
+        <bibliography>English translation of Greek (English) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="en_1739" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">The word of the blessing of Enoch, according as he blessed the chosen and righteous, who will be present on the day of tribulation to remove all the enemies, and the righteous will be saved.</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="en_1740" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">And taking up</reading>
+          </unit>
+          <unit id="en_1741" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">his parable, he said:</reading>
+          </unit>
+          <unit id="en_1742" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Enoch, a righteous man,</reading>
+          </unit>
+          <unit id="en_1743" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">[...]</reading>
+          </unit>
+          <unit id="en_1744" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">whose vision from God was opened, having the vision of the Holy One and of heaven. He showed me,</reading>
+          </unit>
+          <unit id="en_1745" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">and I heard holy words from holy ones, and as I heard everything from them,</reading>
+          </unit>
+          <unit id="en_1746" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">I also understood as I watched; and not</reading>
+          </unit>
+          <unit id="en_1747" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">for the present generation was I thinking, but concerning one far off I speak.</reading>
+          </unit>
+        </div>
+        <div number="3">
+          <unit id="en_1748" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">And concerning the chosen I speak now, and concerning them I took up my parable.</reading>
+          </unit>
+          <unit id="en_1749" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">And my Great Holy One will come forth from his dwelling,</reading>
+          </unit>
+        </div>
+        <div number="4">
+          <unit id="en_1750" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">and the God of the age will tread upon the earth, upon Mount Sinai, and will appear from</reading>
+          </unit>
+          <unit id="en_1751" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">his camp, and will appear in the power of his might</reading>
+          </unit>
+          <unit id="en_1752" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">from the heaven of heavens.</reading>
+          </unit>
+        </div>
+        <div number="5">
+          <unit id="en_1753" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">And all will be afraid, and the Watchers will believe, and they will sing hidden things in all the ends of the</reading>
+          </unit>
+          <unit id="en_1754" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">[...]</reading>
+          </unit>
+          <unit id="en_1755" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">and all the ends of the earth will be shaken, and trembling and great fear will seize them unto the ends of the earth.</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Ethiopic (French)" author="OCP" language="French">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="French" show="yes">
+        <name>OCP French Translation</name>
+        <bibliography>French translation of Ethiopic (French) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="fr_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Parole de bénédiction d'Hénoch, par laquelle il bénit les élus et les justes qui vivront au jour de la détresse, pour l'élimination de tous les méchants et impies.</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="fr_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Et Hénoch prit la parole et dit, lui, un homme juste venu de Dieu, ayant les yeux ouverts et voyant</reading>
+          </unit>
+          <unit id="fr_3" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">une vision</reading>
+          </unit>
+          <unit id="fr_4" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">du Saint dans les cieux, que les anges m'ont montrée ; et j'ai tout entendu d'eux, et j'ai compris ce que je voyais, non point pour cette génération-ci, mais pour des générations lointaines qui viendront.</reading>
+          </unit>
+        </div>
+        <div number="3">
+          <unit id="fr_5" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Au sujet des élus, j'ai parlé, et j'ai tenu ce discours à leur sujet avec le Saint qui sortira</reading>
+          </unit>
+          <unit id="fr_6" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">et le Grand,</reading>
+          </unit>
+          <unit id="fr_7" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">de sa demeure,</reading>
+          </unit>
+        </div>
+        <div number="4">
+          <unit id="fr_8" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">et le Dieu du monde foulera depuis là le mont Sinaï, et il apparaîtra avec son armée, et il apparaîtra</reading>
+          </unit>
+          <unit id="fr_9" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">dans la force</reading>
+          </unit>
+          <unit id="fr_10" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">de sa puissance</reading>
+          </unit>
+          <unit id="fr_11" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">depuis le ciel.</reading>
+          </unit>
+        </div>
+        <div number="5">
+          <unit id="fr_12" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Et ils auront peur,</reading>
+          </unit>
+          <unit id="fr_13" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">tous, et les Veilleurs trembleront, et la peur et le tremblement les saisiront,</reading>
+          </unit>
+          <unit id="fr_14" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">grands,</reading>
+          </unit>
+          <unit id="fr_15" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">jusqu'aux extrémités de la terre.</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  
+  <version title="Latin Fragments (French)" author="OCP" language="French">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="French" show="yes">
+        <name>OCP French Translation</name>
+        <bibliography>French translation of Latin Fragments (French) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="9">
+          <unit id="fr_1706" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Voici qu'il vient</reading>
+          </unit>
+          <unit id="fr_1707" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">avec de nombreux milliers de ses messagers</reading>
+          </unit>
+          <unit id="fr_1708" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">pour exercer le jugement sur tous et</reading>
+          </unit>
+          <unit id="fr_1709" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">détruire</reading>
+          </unit>
+          <unit id="fr_1710" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">tous les impies,</reading>
+          </unit>
+          <unit id="fr_1711" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">et convaincre toute chair de toutes</reading>
+          </unit>
+          <unit id="fr_1712" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">les œuvres</reading>
+          </unit>
+          <unit id="fr_1713" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans "/>
+          </unit>
+          <unit id="fr_1714" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">des impies qu'ils ont commises impieusement, et</reading>
+          </unit>
+          <unit id="fr_1715" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">de toutes</reading>
+          </unit>
+          <unit id="fr_1716" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">les paroles impies qu'ils ont proférées contre Dieu.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="99">
+        <div number="6">
+          <unit id="fr_1717" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Et de nouveau je vous le jure, pécheurs, qu'au jour du sang et de la perdition,</reading>
+          </unit>
+          <unit id="fr_1718" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">la tristesse</reading>
+          </unit>
+          <unit id="fr_1719" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">est préparée.</reading>
+          </unit>
+        </div>
+        <div number="7">
+          <unit id="fr_1720" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Vous qui servez des pierres, et qui faites des images d'or, d'argent, de bois, de pierre et d'argile, et qui servez des fantômes, des démons, des esprits, des infamies et toutes sortes d'erreurs sans connaissance, vous ne trouverez auprès d'eux aucun secours.</reading>
+          </unit>
+        </div>
+      </div>
+      <div number="106">
+        <div number="1">
+          <unit id="fr_1721" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Or il arriva, lorsque Lamech eut trois cent cinquante ans, qu'il lui naquit un fils</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="fr_1722" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">dont les yeux sont comme les rayons du soleil, les cheveux sept fois plus blancs que la neige, et dont nul homme ne peut regarder le corps ;</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      </div>
+    </text>
+  </version>
+  <version title="Greek (French)" author="OCP" language="French">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="French" show="yes">
+        <name>OCP French Translation</name>
+        <bibliography>French translation of Greek (French) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="fr_1739" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Parole de bénédiction d'Hénoch, par laquelle il bénit les élus et les justes qui vivront au jour de la détresse pour faire disparaître tous les ennemis, et les justes seront sauvés.</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="fr_1740" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Et prenant</reading>
+          </unit>
+          <unit id="fr_1741" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">sa parabole, il dit :</reading>
+          </unit>
+          <unit id="fr_1742" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">« Hénoch, homme juste qu'il est,</reading>
+          </unit>
+          <unit id="fr_1743" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans "/>
+          </unit>
+          <unit id="fr_1744" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">une vision venant de Dieu lui était ouverte ; ayant la vision du Saint et du ciel, il me montra,</reading>
+          </unit>
+          <unit id="fr_1745" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">et j'entendis les saintes paroles des saints, et comme j'ai tout entendu d'eux,</reading>
+          </unit>
+          <unit id="fr_1746" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">et je compris en contemplant ; et ce n'est pas</reading>
+          </unit>
+          <unit id="fr_1747" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">pour la génération présente que je méditais, mais c'est pour une génération lointaine que je parle.</reading>
+          </unit>
+        </div>
+        <div number="3">
+          <unit id="fr_1748" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Et au sujet des élus je parle maintenant, et à leur sujet j'ai pris ma parabole :</reading>
+          </unit>
+          <unit id="fr_1749" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Le Grand Saint sortira de sa demeure,</reading>
+          </unit>
+        </div>
+        <div number="4">
+          <unit id="fr_1750" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">et le Dieu de l'éternité foulera la terre sur le mont Sinaï, et il apparaîtra depuis</reading>
+          </unit>
+          <unit id="fr_1751" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">son camp, et il apparaîtra dans la puissance de sa force</reading>
+          </unit>
+          <unit id="fr_1752" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">depuis le ciel des cieux.</reading>
+          </unit>
+        </div>
+        <div number="5">
+          <unit id="fr_1753" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Et tous seront saisis de crainte, et les Veilleurs croiront, et ils chanteront des choses cachées à toutes les extrémités de la</reading>
+          </unit>
+          <unit id="fr_1754" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans "/>
+          </unit>
+          <unit id="fr_1755" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans "> ; et toutes les extrémités de la terre trembleront, et un tremblement et une grande frayeur les saisiront jusqu'aux confins de la terre.</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+</book>

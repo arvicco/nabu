@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<book filename="TAbr" title="Testament of Abraham">
+  <version title="Recension A" author="Anonymous" language="Greek">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="James" language="Greek" show="yes">
+        <name>M. R. James</name>
+        <bibliography> M. R. James, The Testament of Abraham (Texts and Studies 2.1; Cambridge: Cambridge University Press, 1892); repr. in M. E. Stone (ed.), The Testament of Abraham: The Greek Recensions (SBLTT 2: Pseudepigrapha Series 2; Missoula: Scholars Press, 1972) 2-84.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="1" group="0" parallel="">
+            <reading option="0" mss="James ">Ἔζησεν Ἁβραὰμ τὸ μέτρον τῆς ζωῆς αὐτοῦ, ἔτη ἐννακόσια ἐνενήκοντα πέντε, πάντα δὲ τὰ ἔτη τῆς ζωῆς αὐτοῦ ζήσας ἐν ἡσυχίᾳ καὶ πραότητι καὶ δικαιοσύνῃ, πάνυ ὑπῆρχε φιλόξενος ὁ δίκαιος·</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="2" group="0" parallel="">
+            <reading option="0" mss="James ">πήξας γὰρ τὴν σκηνὴν αὐτοῦ ἐν τετραοδίῳ τῆς δρυὸς τῆς Μαμβρῆ, τοὺς πάντας ὑπεδέχετο, πλουσίους καὶ πένητας, βασιλεῖς τε καὶ ἄρχοντας, ἀναπήρους καὶ ἀδυνάτους, φίλους καὶ ξένους, γείτονας καὶ παροδίτας, ἴσον ὑπεδέχετο ὁ ὅσιος καὶ πανίερος καὶ δίκαιος καὶ φιλόξενος Ἁβραάμ.</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Recension B" author="Anonymous" language="Greek">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="James" language="Greek" show="yes">
+        <name>M. R. James</name>
+        <bibliography> M. R. James, The Testament of Abraham (Texts and Studies 2.1; Cambridge: Cambridge University Press, 1892); repr. in M. E. Stone (ed.), The Testament of Abraham: The Greek Recensions (SBLTT 2: Pseudepigrapha Series 2; Missoula: Scholars Press, 1972) 2-84.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="1" group="0" parallel="">
+            <reading option="0" mss="James ">Ἐγένετο ἡνίκα ἤγγισαν αἱ ἡμέραι τοῦ θανάτου τοῦ Ἁβραάμ, εἶπεν κύριος πρὸς Μιχαήλ·</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="2" group="0" parallel="">
+            <reading option="0" mss="James ">Ἀνάστηθι καὶ πορεύθητι πρὸς Ἁβραὰμ τὸν δοῦλόν μου, καὶ εἰπὲ αὐτῷ ὅπως ἐξελεύσῃ τοῦ βίου,</reading>
+          </unit>
+        </div>
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Recension A (English)" author="OCP" language="English">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="English" show="yes">
+        <name>OCP Translation</name>
+        <bibliography>English translation of Recension A (English) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="en_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Abraham lived the measure of his life, nine hundred ninety-five years. And having lived all the years of his life in quietness and meekness and righteousness, the righteous man was very hospitable.</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="en_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">For he pitched his tent at the crossroads of the Oak of Mamre, and he received everyone, rich and poor, kings and rulers, crippled and infirm, friends and strangers, neighbors and passers-by. The devout, most holy, righteous, and hospitable Abraham received them equally.</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Recension B (English)" author="OCP" language="English">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="English" show="yes">
+        <name>OCP Translation</name>
+        <bibliography>English translation of Recension B (English) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="en_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">It came to pass that when the days of Abraham’s death drew near, the Lord said to Michael:</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="en_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">“Arise and go to Abraham my servant, and tell him that he is to depart from life,”</reading>
+          </unit>
+        </div>
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Recension A (French)" author="OCP" language="French">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="French" show="yes">
+        <name>OCP French Translation</name>
+        <bibliography>French translation of Recension A (French) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="fr_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Abraham vécut la mesure de sa vie, neuf cent quatre-vingt-quinze ans ; ayant passé toutes les années de sa vie dans la quiétude, la douceur et la justice, le juste était extrêmement hospitalier.</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="fr_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Car, ayant dressé sa tente au carrefour du chêne de Mambré, il accueillait tout le monde : riches et pauvres, rois et dirigeants, infirmes et faibles, amis et étrangers, voisins et passants, le saint, très vénérable, juste et hospitalier Abraham les accueillait tous également.</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="Recension B (French)" author="OCP" language="French">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="French" show="yes">
+        <name>OCP French Translation</name>
+        <bibliography>French translation of Recension B (French) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="1">
+          <unit id="fr_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Il arriva, lorsque approchèrent les jours de la mort d'Abraham, que le Seigneur dit à Michel :</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="fr_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">« Lève-toi et va vers Abraham, mon serviteur, et dis-lui : Tu vas quitter cette vie,</reading>
+          </unit>
+        </div>
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+</book>

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="ApDan">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Apocalypse of Daniel</title>
+        <author>Pseudo-Daniel</author>
+        <editor role="editor">Michael S. Heiser</editor>
+        <editor role="editor">Ken M. Penner</editor>
+        <respStmt>
+          <resp>TEI P5 encoding with word-level lemmatization and morphosyntactic analysis</resp>
+          <name>Ken M. Penner</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <authority>Online Critical Pseudepigrapha</authority>
+        <pubPlace>Antigonish, NS</pubPlace>
+        <date>2026</date>
+        <availability status="restricted">
+          <licence target="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)</licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title>Old Testament Greek Pseudepigrapha with Morphology</title>
+          <author>Michael S. Heiser</author>
+          <author>Ken M. Penner</author>
+          <publisher>Lexham Press</publisher>
+          <pubPlace>Bellingham, WA</pubPlace>
+          <date>2022</date>
+          <idno type="Logos">LLS:8.20.7</idno>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p>Digitally encoded for the Online Critical Pseudepigrapha (OCP) project from Logos Bible Software resource LLS:8.20.7.</p>
+      </projectDesc>
+      <editorialDecl>
+        <p>Word-level grammatical analysis follows the Heiser-Penner morphological tagging of the Greek Old Testament Pseudepigrapha, encoded using the TEI P5 att.linguistic attribute class (@lemma, @pos, @msd).</p>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="grc">Ancient Greek</language>
+      </langUsage>
+    </profileDesc>
+  </teiHeader>
+  <text xml:lang="grc">
+    <body>
+      <div type="pseudepigraphon" n="ApDan" xml:id="ApDan.work">
+        <head>Apocalypse of Daniel</head>
+        <div type="chapter" n="2" xml:id="ApDan.2">
+          <head>Chapter 2</head>
+          <ab type="verse" n="2.1" xml:id="ApDan.2.1">
+            <w lemma="καί" pos="conj" msd="C">Καὶ</w>
+            <w lemma="κατασφάζω" pos="verb" msd="VFAI3P">κατασφάξουσιν</w>
+            <w lemma="οὗτος" pos="pron" msd="RD-NPM">οὗτοι</w>
+            <w lemma="πᾶς" pos="adj" msd="JNPM">πάντες</w>
+            <w lemma="πλῆθος" pos="noun" msd="NASN">πλῆθος</w>
+            <w lemma="ὁ" pos="det" msd="DGPM">τῶν</w>
+            <w lemma="Ῥωμαῖος" pos="adj" msd="JGPM">Ῥωμαίων</w>
+            <pc>.</pc>
+          </ab>
+          <ab type="verse" n="2.2" xml:id="ApDan.2.2">
+            <w lemma="καί" pos="conj" msd="C">καὶ</w>
+            <w lemma="ἀποσυνάγω" pos="verb" msd="VFPI3P">ἀποσυναχθήσονται</w>
+            <w lemma="πρός" pos="prep" msd="P">πρὸς</w>
+            <w lemma="ὁ" pos="det" msd="DASF">τὴν</w>
+            <w lemma="θάλασσα" pos="noun" msd="NASF">θάλασσαν</w>
+            <pc>.</pc>
+          </ab>
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+          
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      </div>
+    </body>
+  </text>
+</TEI>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<book filename="PssSol" title="The Psalms of Solomon" textStructure="criticalApparatus">
+  <version title="" author="">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="Evans" language="Greek" show="yes">
+        <name>Craig A. Evans</name>
+        <bibliography>Rahlfs</bibliography>
+      </ms>
+      <ms abbrev="Wright" language="Greek" show="yes">
+        <name>Wright</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+      <ms abbrev="149" language="Greek" show="yes">
+        <name>149</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+      <ms abbrev="253" language="Greek" show="yes">
+        <name>253</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+      <ms abbrev="260" language="Greek" show="yes">
+        <name>260</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+      <ms abbrev="336" language="Greek" show="yes">
+        <name>336</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+      <ms abbrev="471" language="Greek" show="yes">
+        <name>471</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+      <ms abbrev="606" language="Greek" show="yes">
+        <name>606</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+      <ms abbrev="629" language="Greek" show="yes">
+        <name>629</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+      <ms abbrev="655" language="Greek" show="yes">
+        <name>655</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+      <ms abbrev="659" language="Greek" show="yes">
+        <name>659</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+      <ms abbrev="769" language="Greek" show="yes">
+        <name>769</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+      <ms abbrev="3004" language="Greek" show="yes">
+        <name>3004</name>
+        <bibliography>Wright, Robert. The Psalms of Solomon: Color Images of Greek and Syriac Manuscripts, CD ROM (Philadelphia: Temple University, Department of Religion, 2003)</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="0">
+          <unit id="1" group="0" parallel="">
+            <reading option="0" mss="253 471 655 659 ">Σοφἰα</reading>
+            <reading option="1" mss="149 260 606 769 ">Ψαλμὸι</reading>
+            <reading option="2" mss="336 ">Ψαλμὸς</reading>
+          </unit>
+          <unit id="2" group="0" parallel="">
+            <reading option="0" mss="149 253 260 606 655 659 769 "/>
+            <reading option="1" mss="336 ">τῶ</reading>
+            <reading option="2" mss="471 "/>
+          </unit>
+          <unit id="3" group="0" parallel="">
+            <reading option="0" mss="149 253 260 606 655 659 769 ">Σολομῶντος</reading>
+            <reading option="1" mss="336 ">Σαλομῶν</reading>
+            <reading option="2" mss="471 "/>
+          </unit>
+          <unit id="4" group="0" parallel="">
+            <reading option="0" mss="149 253 260 471 606 655 659 769 "/>
+            <reading option="1" mss="336 ">πρῶτος </reading>
+          </unit>
+        </div>
+        <div number="1">
+          <unit id="5" group="0" parallel="">
+            <reading option="0" mss="149 253 260 336 471 606 655 659 769 ">Ἐβόησα πρὸς κύριον ἐν τῷ θλίβεσθαί με εἰς τέλος</reading>
+          </unit>
+          <unit id="6" group="0" parallel="">
+            <reading option="0" mss="Wright ">•</reading>
+          </unit>
+          <unit id="7" group="0" parallel="">
+            <reading option="0" mss="149 253 260 336 471 606 655 659 769 ">πρὸς</reading>
+          </unit>
+          <unit id="8" group="0" parallel="">
+            <reading option="0" mss="149 253 260 336 471 606 655 659 769 ">τὸν</reading>
+            <reading option="1" mss="253 655 659 "/>
+          </unit>
+          <unit id="9" group="0" parallel="">
+            <reading option="0" mss="149 253 260 336 471 606 655 659 769 ">θεὸν ἐν τῷ ἐπιθέσθαι ἁμαρτωλούς</reading>
+          </unit>
+          <unit id="10" group="0" parallel="">
+            <reading option="0" mss="Wright ">•</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="11" group="0" parallel="">
+            <reading option="0" mss="149 253 260 336 471 606 655 659 769 ">ἐξάπινα ἠκούσθη κραυγὴ πολέμου ἐνώπιόν μου</reading>
+          </unit>
+          <unit id="12" group="0" parallel="">
+            <reading option="0" mss="Wright ">•</reading>
+          </unit>
+          <unit id="13" group="0" parallel="">
+            <reading option="0" mss="149 253 260 336 471 606 655 659 769 ">ἐπακούσεταί μου ὅτι</reading>
+          </unit>
+          <unit id="14" group="0" parallel="">
+            <reading option="0" mss="149 253 260 336 471 606 769 ">ἐπλήσθην</reading>
+            <reading option="1" mss="655 659 ">ἐπλήσθη</reading>
+          </unit>
+          <unit id="15" group="0" parallel="">
+            <reading option="0" mss="149 253 260 336 471 606 655 659 769 ">δικαιοσύνης</reading>
+          </unit>
+          <unit id="16" group="0" parallel="">
+            <reading option="0" mss="Wright ">•</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="English" author="OCP" language="English">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="English" show="yes">
+        <name>OCP Translation</name>
+        <bibliography>English translation of English based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="0">
+          <unit id="en_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Wisdom</reading>
+          </unit>
+          <unit id="en_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">[...]</reading>
+          </unit>
+          <unit id="en_3" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">of Solomon.</reading>
+          </unit>
+          <unit id="en_4" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">[...]</reading>
+          </unit>
+        </div>
+        <div number="1">
+          <unit id="en_5" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">I cried out to the Lord when I was utterly distressed,</reading>
+          </unit>
+          <unit id="en_6" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">[...]</reading>
+          </unit>
+          <unit id="en_7" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">to</reading>
+          </unit>
+          <unit id="en_8" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">the</reading>
+          </unit>
+          <unit id="en_9" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">God when sinners attacked.</reading>
+          </unit>
+          <unit id="en_10" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">[...]</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="en_11" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Suddenly the sound of war was heard before me.</reading>
+          </unit>
+          <unit id="en_12" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">[...]</reading>
+          </unit>
+          <unit id="en_13" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">He will hear me, for</reading>
+          </unit>
+          <unit id="en_14" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">I was full</reading>
+          </unit>
+          <unit id="en_15" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">of righteousness.</reading>
+          </unit>
+          <unit id="en_16" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">[...]</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+  <version title="The Psalms of Solomon (French)" author="OCP" language="French">
+    <divisions>
+      <division label="Chapter" delimiter=":"/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="OCP-Trans" language="French" show="yes">
+        <name>OCP French Translation</name>
+        <bibliography>French translation of The Psalms of Solomon (French) based on the OCP critical edition.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1">
+        <div number="0">
+          <unit id="fr_1" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Sagesse</reading>
+          </unit>
+          <unit id="fr_2" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans "/>
+          </unit>
+          <unit id="fr_3" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">de Salomon</reading>
+          </unit>
+          <unit id="fr_4" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans "/>
+          </unit>
+        </div>
+        <div number="1">
+          <unit id="fr_5" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">J'ai crié vers le Seigneur dans mon extrême détresse,</reading>
+          </unit>
+          <unit id="fr_6" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">•</reading>
+          </unit>
+          <unit id="fr_7" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">vers</reading>
+          </unit>
+          <unit id="fr_8" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">le</reading>
+          </unit>
+          <unit id="fr_9" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Dieu lorsque des pécheurs m'ont attaqué.</reading>
+          </unit>
+          <unit id="fr_10" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">•</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="fr_11" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">Soudain s'est fait entendre un cri de guerre devant moi :</reading>
+          </unit>
+          <unit id="fr_12" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">•</reading>
+          </unit>
+          <unit id="fr_13" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">« Il m'exaucera, car</reading>
+          </unit>
+          <unit id="fr_14" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">j'ai été comblé</reading>
+          </unit>
+          <unit id="fr_15" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">de justice. »</reading>
+          </unit>
+          <unit id="fr_16" group="0" parallel="">
+            <reading option="0" mss="OCP-Trans ">•</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+        
+      </div>
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+    </text>
+  </version>
+</book>

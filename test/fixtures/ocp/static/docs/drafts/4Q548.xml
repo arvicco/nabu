@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!DOCTYPE book>
+<book filename="4Q548" title="4Q548" textStructure="criticalApparatus">
+  <version title="4Q548" author="Anonymous" language="Aramaic">
+    <divisions>
+      <division label="Fragment" delimiter="."/>
+      <division label="Line"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="PH" language="Aramaic" show="yes">
+        <name>Perrin-Hama</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="P" language="Aramaic" show="no">
+        <name>Puech</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="M" language="Aramaic" show="no">
+        <name>Milik</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="MT" language="Aramaic" show="no">
+        <name>Martínez-Tigchelaar</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="D" language="Aramaic" show="no">
+        <name>Duke</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="B" language="Aramaic" show="no">
+        <name>Beyer</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="K" language="Aramaic" show="no">
+        <name>Kobelski</name>
+        <bibliography/>
+      </ms>
+      <ms abbrev="FH" language="Aramaic" show="no">
+        <name>Fitzmyer-Harrington</name>
+        <bibliography/>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="1i">
+        <div number="0">
+          <unit id="1" group="0" parallel="">
+              <reading option="0" mss="PH ">]ש̇בטין[</reading>
+              <reading option="1" mss="B ">] ושבטין [</reading>
+              <reading option="2" mss="P ">]ו̇שבטי̇ן[</reading>
+          </unit>
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+      </div>
+      
+      
+    </text>
+  </version>
+</book>
