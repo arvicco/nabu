@@ -21,9 +21,12 @@ module Nabu
     class DefineRanking
       DEFAULT_PATH = File.expand_path("../../../config/define_ranking.yml", __dir__)
 
+      # const: the rule file's key vocabulary — the named keys this class
+      # implements, not a corpus claim.
       DICTIONARY_KEYS = %w[common_nouns_first declared_order best_match_first language slug].freeze
       ENTRY_KEYS = %w[common_nouns_first best_match_first most_descendants_first_on_reconstructions
                       upstream_order].freeze
+      # const: the row fields a marker may test — the define row's shape.
       MARKER_FIELDS = %w[entry_id headword key_raw gloss].freeze
 
       # One dictionary's share of a lookup: +rows+ are its main entries in

@@ -49,7 +49,7 @@ module Nabu
       # were composed before the anchor.
       FoldedParallels = Data.define(:anchor_copies, :groups, :lemma_echoes, :earlier)
 
-      # `parallels` (command line and MCP) reads this many document-grain
+      # const: `parallels` (command line and MCP) reads this many document-grain
       # hits per shown hit before folding: a fetch multiplier, not a corpus
       # census — the anchor's own copies can fill the first page (Matthew
       # 4:4 is held in thirteen other documents).

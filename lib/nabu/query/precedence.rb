@@ -48,15 +48,15 @@ module Nabu
       # syntax — quotes, prefix stars, operators in parentheses — is the
       # reader's own ranking request and is left alone).
       PLAIN_QUERY = /\A[\p{L}\p{M}\p{N}\s]+\z/
-      # A `search` reads this many ranked hits per shown hit before the
+      # const: a `search` reads this many ranked hits per shown hit before the
       # rule picks the source: the work itself may rank below its
       # quotations (a fetch multiplier, not a corpus census).
       SEARCH_FETCH = 5
       # The note a search page carries when the rule moved its head.
       SEARCH_NOTE = "the earliest-composed text holding these words as one phrase leads " \
                     "(the work itself before the later texts that quote it); the rest keep their rank"
-      # Roles whose composition date is the work's (a translation's or a
-      # witness's own date is not).
+      # const: the roles whose composition date is the work's (a
+      # translation's or a witness's own date is not) — a fixed vocabulary.
       WORK_ROLES = %w[edition excerpt].freeze
 
       module_function
