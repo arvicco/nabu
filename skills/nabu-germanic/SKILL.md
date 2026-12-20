@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: germanic
   origin: generated
-  sources: "adl aspr blbooks bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad ibsen-skrifter icepahc ipchg iswoc kalkar leme luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb nb-no nysvenska oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
+  sources: "adl aspr blbooks bokselskap bosworth-toller clark-hall cleasby-vigfusson cme corpus-gysseling corpus-oudfries corpus-oudnederlands dbnl delpher-newspapers dio-epidoc doec dta ecco-tcp eebo-tcp emmo evans-tcp farpahc fornsvenska fritzner fsv-lexica grand-tour hab-edoc helipad helsinki ibsen-skrifter icepahc ipchg iswoc kalkar leme luebben-walther mayhew-skeat med-headwords memo menota menotec mhdbdb nb-no nysvenska oic-htr pceec2 pcmep perseus-anglit ppchy proiel rea ref rem ren rundata runesdb saga-corpus sdhk sks stationers-register statutes-realm ud wellcome wiktionary-ang wiktionary-dum wiktionary-enm wiktionary-gmh wiktionary-gmq-osw wiktionary-goh wiktionary-got wiktionary-non wiktionary-odt wiktionary-ofs wiktionary-osx wiktionary-sco wulfila ycoe ycoep zoega"
 ---
 
 # The Germanicist — the `germanic` desk
@@ -26,6 +26,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `adl` | Arkiv for Dansk Litteratur — the Archive of Danish Literature (the volumes free of copyright) | open |
 | `aspr` | ASPR — The Anglo-Saxon Poetic Records (Krapp & Dobbie; OTA 3009) | attribution |
 | `blbooks` | British Library Digitised Books c.1510–c.1900 — OCR text (pre-1800 cone) | open |
+| `bokselskap` | Bokselskap — digital editions of Norwegian literature (Det norske språk- og litteraturselskap) | research_private |
 | `bosworth-toller` | Bosworth-Toller — An Anglo-Saxon Dictionary (LINDAT dump) | attribution |
 | `clark-hall` | Clark Hall — A Concise Anglo-Saxon Dictionary (2nd ed., 1916), Project Gutenberg | open |
 | `cleasby-vigfusson` | Cleasby-Vigfusson, An Icelandic-English Dictionary (1874) — stscoundrel JSON edition | attribution |
@@ -36,6 +37,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `dbnl` | DBNL — Digitale Bibliotheek voor de Nederlandse Letteren, public-domain collection (KB) | attribution |
 | `delpher-newspapers` | Delpher open newspaper archive 1618–1879 (KB, Nationale Bibliotheek van Nederland) | attribution |
 | `dio-epidoc` | DIO EpiDoc — Die Deutschen Inschriften, Epigraf volume dumps (DI 7, 77, 102) | attribution |
+| `doec` | DOEC — Dictionary of Old English Corpus in Electronic Form (2000) | research_private |
 | `dta` | Deutsches Textarchiv (BBAW) | attribution |
 | `ecco-tcp` | ECCO-TCP — Eighteenth Century Collections Online, Text Creation Partnership | open |
 | `eebo-tcp` | EEBO-TCP — Early English Books Online, Text Creation Partnership (Phases I–II) | open |
@@ -48,6 +50,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `grand-tour` | Grand Tour digital — early-modern travel journals (Herzog August Bibliothek Wolfenbüttel) | attribution |
 | `hab-edoc` | Herzog August Bibliothek Wolfenbüttel — digital editions (Editiones Electronicae Guelferbytanae, Wolfenbütteler Digitale Editionen) | attribution |
 | `helipad` | HeliPaD — the Heliand Parsed Database (Walkden; Zenodo 4395040, v0.9) | attribution |
+| `helsinki` | Helsinki Corpus of English Texts (diachronic part) | research_private |
 | `ibsen-skrifter` | Henrik Ibsens skrifter — Ibsen's plays, poems and letters | nc |
 | `icepahc` | IcePaHC — Icelandic Parsed Historical Corpus (release 2024.03) | attribution |
 | `ipchg` | IPCHG — Indiana Parsed Corpus of Historical (High) German | attribution |

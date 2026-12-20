@@ -35,7 +35,7 @@ The sister repositories are `kind: module` sources like any other: `bin/nabu syn
 
 Every registered source falls in exactly one class: the route by which its canonical asset would come back.
 
-### Re-fetched from stable public URLs — `public_stable`, 494 sources
+### Re-fetched from stable public URLs — `public_stable`, 504 sources
 
 The adapter fetches each of these unattended from stable public URLs, and the enable/sync commands expand axis and group names — so pick the grain you actually want, from one source to the whole library; no per-source inventory is needed here.
 
@@ -51,14 +51,14 @@ bin/nabu enable SLUG && bin/nabu sync SLUG
 bin/nabu enable korean && bin/nabu sync korean
 ```
 
-[`classical`](axes.md#classical) (59), [`romance`](axes.md#romance) (51),
+[`classical`](axes.md#classical) (60), [`romance`](axes.md#romance) (51),
 [`epigraphy`](axes.md#epigraphy) (55), [`slavic`](axes.md#slavic) (48),
-[`germanic`](axes.md#germanic) (76), [`celtic`](axes.md#celtic) (21),
+[`germanic`](axes.md#germanic) (78), [`celtic`](axes.md#celtic) (21),
 [`italic`](axes.md#italic) (14), [`etym`](axes.md#etym) (38),
-[`biblical`](axes.md#biblical) (39), [`hebrew`](axes.md#hebrew) (28),
-[`syriac`](axes.md#syriac) (8), [`ethiopic`](axes.md#ethiopic) (5),
+[`biblical`](axes.md#biblical) (45), [`hebrew`](axes.md#hebrew) (32),
+[`syriac`](axes.md#syriac) (9), [`ethiopic`](axes.md#ethiopic) (6),
 [`arabic`](axes.md#arabic) (17), [`hittite`](axes.md#hittite) (5),
-[`cuneiform`](axes.md#cuneiform) (17), [`egyptian`](axes.md#egyptian) (15),
+[`cuneiform`](axes.md#cuneiform) (18), [`egyptian`](axes.md#egyptian) (16),
 [`iranian`](axes.md#iranian) (11), [`indic`](axes.md#indic) (47),
 [`buddhist`](axes.md#buddhist) (18), [`tibetan`](axes.md#tibetan) (16),
 [`korean`](axes.md#korean) (13), [`sea`](axes.md#sea) (12), [`sinitic`](axes.md#sinitic) (32),
@@ -119,13 +119,14 @@ Access rides a license grant from the source, recorded in the instance config; w
 `aclt`, `bokselskap`, `ceipp-rongorongo`, `niupepa`,
 `starling`, plus 13 not listed (grant-gated holdings that are not public).
 
-### Re-obtained under the source's terms — `restricted`, 9 sources
+### Re-obtained under the source's terms — `restricted`, 11 sources
 
 The license class forbids redistribution, so there is no public mirror to fall back on: the asset must be re-obtained from the source under its terms.
 
-`freising` (research_private), `ociana` (research_private), `pomic` (research_private),
-`quranic-corpus` (research_private), `seal` (research_private), `theot` (research_private),
-`tipitaka-lk` (research_private), `ycoe` (research_private), `ycoep` (research_private).
+`doec` (research_private), `freising` (research_private), `helsinki` (research_private),
+`ociana` (research_private), `pomic` (research_private), `quranic-corpus` (research_private),
+`seal` (research_private), `theot` (research_private), `tipitaka-lk` (research_private),
+`ycoe` (research_private), `ycoep` (research_private).
 
 ### The local shelves — 5 shelves
 

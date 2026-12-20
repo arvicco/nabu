@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these twenty-one answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 20 December 2026)</span> |
 |---|---|---|---|---|
 | `br-wikisource` | texts | attribution | wired · manual | 3,155 docs / 137,115 passages |
 | `corph` | texts | attribution | wired · manual | 76 docs / 17,942 passages |
@@ -39,9 +39,9 @@ A source wears every desk it serves — these twenty-one answer this desk. Holdi
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
 | `wurzburg-glosses` | texts | attribution | wired · manual | 133 docs / 3,648 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `cy` 89,386 · `gla` 18,271 · `cor` 8,121 · `sga` 7,001 · `bre` 5,491 · `glv` 3,627 · `cel-pro` 1,613 · `mga` 798 · `cel-bry-pro` 741 · `xlp` 633 … and 26 more (`nabu axis celtic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 20 December 2026)</span>: `cy` 89,386 · `gla` 18,271 · `cor` 8,121 · `sga` 7,001 · `bre` 5,491 · `glv` 3,627 · `cel-pro` 1,613 · `mga` 798 · `cel-bry-pro` 741 · `xlp` 633 … and 26 more (`nabu axis celtic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 13 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 43 more (`nabu axis celtic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 20 December 2026): `zho` 327,296 · `xcl` 8,544 · `gem-pro` 5,749 · `gmw-pro` 5,578 · `sla-pro` 5,461 … and 43 more (`nabu axis celtic` lists all).
 
 ## The desk's instruments
 

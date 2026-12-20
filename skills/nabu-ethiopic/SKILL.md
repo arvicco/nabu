@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: ethiopic
   origin: generated
-  sources: "betamasaheft-works dillmann hmml-reading-room theot traces"
+  sources: "betamasaheft-manuscripts betamasaheft-works dillmann hmml-reading-room theot traces"
 ---
 
 # The Ethiopicist — the `ethiopic` desk
@@ -23,6 +23,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 <!-- nabu:skill-sources:begin — generated from config/sources/ by `rake skills:scaffold`; edit outside this block -->
 | Source | Upstream | License class |
 | --- | --- | --- |
+| `betamasaheft-manuscripts` | Beta maṣāḥǝft Manuscripts — the catalogue of Ethiopian manuscripts (Hiob-Ludolf-Zentrum, Hamburg) | attribution |
 | `betamasaheft-works` | Beta maṣāḥǝft Works — Ethiopic literature (Hiob-Ludolf-Zentrum, Hamburg) | attribution |
 | `dillmann` | Dillmann, Lexicon linguae aethiopicae (TraCES/Beta maṣāḥǝft digitization) | nc |
 | `hmml-reading-room` | vHMML Reading Room — the Syriac and Ethiopic manuscript catalogue | attribution |

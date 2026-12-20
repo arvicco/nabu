@@ -60,7 +60,7 @@ armenian-inscriptions: [armepic, calfa-inscriptions]
 classical-armenian: [arak29-bible, matenagirk]
 inscriptions-of-italy: [edr]
 celtic: [corph, pomic, riig, ogham, stgall-priscian, br-wikisource, cy-wikisource, manx-texts, wurzburg-glosses, early-irish-glossaries]
-coptic: [coptic-scriptorium, kyprianos, paths-colophons]
+coptic: [coptic-scriptorium, kyprianos, paths-colophons, sheneset]
 sanskrit: [gretil, vedaweb, ambuda]
 indic-expansion: [sarit, suttacentral, dcs, dacon, gretil-legacy, osbct, tipitaka-lk, dsbc]
 south-asia:
@@ -84,6 +84,7 @@ ancient-near-east:
   - hittite-glossed
   - aclt
   - cdli
+  - mtaac
   - ebl
   - achemenet
   - seal
@@ -97,18 +98,18 @@ ancient-near-east:
   - hmml-reading-room
   - ociana
 ugarit: [rsti]
-hebrew-aramaic: [oshb, bhsa, dss, extrabiblical, etcbc-targum, sefaria, iip, dtucph-sp, dicta-bavli, dicta-library, pgp-geniza, ben-yehuda]
+hebrew-aramaic: [oshb, bhsa, dss, extrabiblical, etcbc-targum, sefaria, iip, dtucph-sp, dicta-bavli, dicta-library, pgp-geniza, ben-yehuda, mam, stepbible-tahot, digital-mishnah]
 elephantine: [elephantine]
 arabic-persian: [openiti, ganjoor, diccas, corpus-coranicum, quranic-corpus, corpus-coranicum-manuscripts, corpus-coranicum-variants, tanzil]
 iranian-silk-road: [iedc, skjaervo-khotanese, shkz, perseus-farsilit]
 turkic-mongolic: [atmo, altaica-shm, mnc-wikisource, shiratori-shm, mongolic-pd, tr-wikisource, turkic-pd, makhzan, ottoman-ocr, belgu]
 egyptian: [aes, tla-hf, pnm, drat]
-ethiopic: [betamasaheft-works, traces, theot]
+ethiopic: [betamasaheft-works, traces, theot, betamasaheft-manuscripts]
 pre-roman-italy: [ceipom, itant, open-etruscan, tir, lexlep, isicily]
 aegean: [damos, sigla, ig-cyprus]
-biblical-editions: [vulgate, sblgnt, stepbible-tagnt, opengnt, macula-greek, cntr, eng-web, ebible-pacific]
-old-english: [aspr, perseus-anglit]
-middle-early-modern-english: [cme, eebo-tcp, evans-tcp, ecco-tcp, emmo, stationers-register, statutes-realm, blbooks]
+biblical-editions: [vulgate, sblgnt, stepbible-tagnt, opengnt, macula-greek, cntr, eng-web, ebible-pacific, igntp, ocp]
+old-english: [aspr, perseus-anglit, doec]
+middle-early-modern-english: [cme, eebo-tcp, evans-tcp, ecco-tcp, emmo, stationers-register, statutes-realm, blbooks, helsinki]
 slavic:
   - ccmh
   - freising
@@ -212,6 +213,7 @@ germanic:
   - delpher-newspapers
   - nb-no
   - adl
+  - bokselskap
   - sks
   - ibsen-skrifter
   - memo

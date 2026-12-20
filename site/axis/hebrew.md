@@ -13,9 +13,9 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 29 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 32 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 13 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 20 December 2026)</span> |
 |---|---|---|---|---|
 | `bdb-aramaic` | dictionary | open | wired · manual | 863 entries |
 | `bdb-full` | dictionary | open | wired · manual | 11,015 entries |
@@ -25,6 +25,7 @@ A source wears every desk it serves — these 29 answer this desk. Holdings are 
 | `bridging` | crosswalk module | attribution | wired · manual | nothing held yet |
 | `dicta-bavli` | texts | attribution | wired · manual | 37 docs / 78,267 passages |
 | `dicta-library` | texts | attribution | wired · manual | 1,204 docs / 193,335 passages |
+| `digital-mishnah` | texts | nc | wired · manual | 614 docs / 37,744 passages |
 | `dss` | texts | nc | wired · auto | 1,001 docs / 52,895 passages |
 | `dtucph-sp` | texts | nc | wired · manual | 5 docs / 5,841 passages |
 | `elephantine` | papyri & ostraca | attribution | wired · manual | 15,539 docs / 69,350 passages |
@@ -37,21 +38,21 @@ A source wears every desk it serves — these 29 answer this desk. Holdings are 
 | `klein` | dictionary | nc | wired · manual | 31,111 entries |
 | `krupnik` | dictionary | open | wired · manual | 20,177 entries |
 | `levita-animadversions` | dictionary | open | wired · manual | 501 entries |
-| `mam` | texts | attribution | not yet wired | not synced yet |
+| `mam` | texts | attribution | wired · manual | 39 docs / 23,211 passages |
 | `oshb` | texts | open | wired · manual | 39 docs / 23,213 passages |
 | `pgp-geniza` | texts | nc | wired · manual | 9,848 docs / 303,860 passages |
 | `sdbh` | dictionary | attribution | wired · manual | 7,932 entries |
 | `sefaria` | texts | open | wired · manual | 2,033 docs / 1,111,873 passages |
 | `sefaria-lexicons` | feature module | nc | wired · manual | nothing held yet |
 | `sefer-hashorashim` | dictionary | open | wired · manual | 2,101 entries |
-| `stepbible-lexicons` | dictionary | attribution | not yet wired | not synced yet |
-| `stepbible-tahot` | texts | attribution | not yet wired | not synced yet |
+| `stepbible-lexicons` | dictionary | attribution | wired · manual | 22,717 entries |
+| `stepbible-tahot` | texts | attribution | wired · manual | 39 docs / 23,213 passages |
 | `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `wiktionary-arc` | dictionary | attribution | wired · manual | 2,396 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 13 December 2026)</span>: `heb` 109,838 · `hbo` 50,434 · `arc` 6,956 · `grc` 6,313 · `eng` 5,919 · `jrb` 4,068 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 20 more (`nabu axis hebrew` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 20 December 2026)</span>: `heb` 109,838 · `hbo` 62,806 · `grc` 17,348 · `arc` 6,958 · `eng` 5,919 · `jrb` 4,068 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 20 more (`nabu axis hebrew` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 13 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `frm` 4 · `fro` 4 … and 22 more (`nabu axis hebrew` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 20 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `frm` 4 · `fro` 4 … and 22 more (`nabu axis hebrew` lists all).
 
 ## The desk's instruments
 
