@@ -3418,7 +3418,12 @@ and listed; so are sources whose Schedule declares `suspended: "<reason>"`
 (a parked lane — the ratified posture of a crawl waiting on upstream,
 listed with its reason; `rake boards:check` cross-checks the acquisition
 board's rail-roster SUSPENDED rows against these declarations, both ways,
-and a suspended source owes no rail slices). An adapter supplies
+and a suspended source owes no rail slices). A Schedule declaring
+`parked: "<reason>"` parks the lane on the operator's word instead of
+upstream's state (a cone decision pending, a crawl stopped by ruling):
+skipped and listed the same way, owing no rail slices in
+`rake boards:check`, refused a start and shown "parked" in the run
+roster until the declaration is lifted. An adapter supplies
 three lambdas: `universe` (the ordered census ids — order IS crawl order),
 `held` (id → payload already on disk) and `fetch_one` (id → an `Outcome`
 of `:ok` / `:denied` / `:empty` / `:timeout` with its evidence,
@@ -3639,7 +3644,9 @@ allotment; a source whose cone is days of requests at its committed pace
 STANDING crawl that runs outside phase work. `trickle:start[SLUG]` refuses a
 source its adapter declares suspended (a `Schedule`'s `suspended:` — the
 declaration the roster reads, through the same `PacedCrawl.suspension`,
-refused in the roster's own words with the declared reason; no override), a
+refused in the roster's own words with the declared reason; no override),
+a source declared parked (a `Schedule`'s `parked:`, read through
+`PacedCrawl.parking`, refused the same way), a
 source without paced lanes or with a lane declaring no positive delay, a
 second trickle of the same source (a live pidfile), a source whose
 `FetchLock` a sync or rail step holds, and a source holding no crawl list
@@ -3697,7 +3704,8 @@ whose adapter declares paced crawls (`#paced_crawls`), whether or not it
 ever ran on this box — never only the ones with files in `local/trickle/`.
 A row's state is read, in order: running (the pidfile's process alive);
 suspended (a lane's `Schedule` declares `suspended:`, with its reason);
-complete (every lane's ledgered last slice records the cone's end — the
+parked (a lane's `Schedule` declares `parked:`, the operator's word, with
+its reason); complete (every lane's ledgered last slice records the cone's end — the
 rail plan's exhaustion rule); died (a pidfile whose process is gone — a
 clean exit removes it); stopped, with the SUMMARY's own reason; idle (no
 trickle state, but the crawl ledger holds slices from sync / rail steps);

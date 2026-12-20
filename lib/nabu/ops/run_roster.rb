@@ -26,6 +26,8 @@ module Nabu
     #
     #   state      running — the trickle pidfile's process is alive;
     #              suspended — a lane's Schedule declares +suspended:+;
+    #              parked — a lane's Schedule declares +parked:+ (the
+    #              operator's word, not upstream's state);
     #              complete — every lane's persisted last slice (the crawl
     #              ledger's last_slice) records the cone's end, no release
     #              reopened it and none declared is pending;
@@ -67,9 +69,10 @@ module Nabu
       # Display order: live, then ended, then never run, then the ones no
       # start applies to.
       ORDER = { "running" => 0, "stopped" => 1, "died" => 1, "never-run" => 2, "idle" => 2, "complete" => 3,
-                "suspended" => 3 }.freeze
+                "suspended" => 3, "parked" => 3 }.freeze
       LABELS = { "running" => "running", "stopped" => "stopped", "died" => "died", "idle" => "idle",
-                 "never-run" => "never run", "complete" => "complete", "suspended" => "suspended" }.freeze
+                 "never-run" => "never run", "complete" => "complete", "suspended" => "suspended",
+                 "parked" => "parked" }.freeze
       LOGGED_RE = /held (\d+), remaining (\d+)/
       HEAL = "bin/nabu index refresh %<slug>s"
 
@@ -367,6 +370,9 @@ module Nabu
 
         suspension = PacedCrawl.suspension(entry.adapter_class)
         return ["suspended", suspension] if suspension
+
+        parking = PacedCrawl.parking(entry.adapter_class)
+        return ["parked", parking] if parking
         return ["complete", nil] if !lanes.empty? && lanes.all? { |lane| cone_done?(lane) }
         return ["died", "pid #{pid} gone without its SUMMARY line"] if pid
 
@@ -462,6 +468,8 @@ module Nabu
           { start_command: nil, stop_command: stop, no_start: "already running" }
         when "suspended"
           { start_command: nil, stop_command: nil, no_start: PacedCrawl.suspension_note(reason) }
+        when "parked"
+          { start_command: nil, stop_command: nil, no_start: PacedCrawl.parked_note(reason) }
         when "complete"
           at = lanes.filter_map(&:last_slice_at).max
           { start_command: nil, stop_command: nil,

@@ -68,6 +68,10 @@ module Nabu
     # the source) is skipped whole and listed with its reason, before any
     # sizing: the suspension is a ratified posture written in code, never
     # a board note the plan might miss.
+    #
+    # PARKED — a source any of whose Schedules declares +parked:+ (the
+    # operator's word, not upstream's state) is skipped and listed the
+    # same way; a suspension, when both are declared, is the one named.
     class RailPlan
       STEP_LINE = /\Alane (?<slug>[a-z0-9][a-z0-9-]*) step (?<step>[1-9]\d*): (?<command>\S.*)\z/
       CHAIN_LINE = /\Achain (?<slug>[a-z0-9][a-z0-9-]*): (?<chain>\S.*)\z/
@@ -81,10 +85,11 @@ module Nabu
 
       # lanes: the measured sources; unmeasured: the rest; exhausted: the
       # sources the crawl ledger marks done (skipped); suspended: [slug,
-      # reason] pairs declared suspended (skipped). budget_seconds nil =
-      # the caps-only view.
-      Plan = Data.define(:budget_seconds, :lanes, :unmeasured, :exhausted, :suspended) do
-        def initialize(budget_seconds:, lanes:, unmeasured:, exhausted: [], suspended: [])
+      # reason] pairs declared suspended (skipped); parked: [slug, reason]
+      # pairs declared parked (skipped). budget_seconds nil = the
+      # caps-only view.
+      Plan = Data.define(:budget_seconds, :lanes, :unmeasured, :exhausted, :suspended, :parked) do
+        def initialize(budget_seconds:, lanes:, unmeasured:, exhausted: [], suspended: [], parked: [])
           super
         end
 
@@ -104,13 +109,15 @@ module Nabu
       end
 
       def plan
-        parked, active = roster.partition { |_entry, _cap, reason| reason }
+        halted, active = roster.partition { |_entry, _cap, reason, parking| reason || parking }
+        suspended, parked = halted.partition { |_entry, _cap, reason, _parking| reason }
         sources = active.map { |entry, cap, _| size(entry.slug, cap, slice_seconds(entry.slug)) }
         done = active.filter_map { |entry, _, _| entry.slug if exhausted?(entry) }
         exhausted, live = sources.partition { |source| done.include?(source.slug) }
         Plan.new(budget_seconds: @budget_seconds, lanes: live.select(&:measured?),
                  unmeasured: live.reject(&:measured?), exhausted: exhausted,
-                 suspended: parked.map { |entry, _, reason| [entry.slug, reason] })
+                 suspended: suspended.map { |entry, _, reason, _| [entry.slug, reason] },
+                 parked: parked.map { |entry, _, _, parking| [entry.slug, parking] })
       end
 
       # {slug => suspension reason (nil = live)} for every registered
@@ -119,6 +126,12 @@ module Nabu
       def self.suspensions(registry) = new(registry: registry, ledger: nil).suspensions
 
       def suspensions = roster.to_h { |entry, _cap, reason| [entry.slug, reason] }
+
+      # {slug => parking reason (nil = not parked)} for the same sources —
+      # what the boards' rail-freshness probe (AcquisitionCheck) skips.
+      def self.parkings(registry) = new(registry: registry, ledger: nil).parkings
+
+      def parkings = roster.to_h { |entry, _cap, _reason, parking| [entry.slug, parking] }
 
       def self.render(plan)
         out = [header(plan), table(plan)]
@@ -132,6 +145,10 @@ module Nabu
         unless plan.suspended.empty?
           parked = plan.suspended.map { |slug, reason| "#{slug} (#{reason})" }.join(", ")
           out << "suspended (declared in code — skipped): #{parked}"
+        end
+        unless plan.parked.empty?
+          parked = plan.parked.map { |slug, reason| "#{slug} (#{reason})" }.join(", ")
+          out << "parked (declared in code on the operator's word — skipped): #{parked}"
         end
         out << "plan wall time (parallel lanes): #{Eta.format_seconds(plan.wall_seconds)}"
         out << steps(plan)
@@ -189,8 +206,8 @@ module Nabu
         Source.new(slug: slug, cap: cap, slice_seconds: seconds, slices: slices)
       end
 
-      # [[entry, cap, suspension reason or nil]] for every
-      # schedule-declaring adapter, registration order.
+      # [[entry, cap, suspension reason or nil, parking reason or nil]] for
+      # every schedule-declaring adapter, registration order.
       def roster
         @roster ||= @registry.each_source.filter_map do |entry|
           klass = adapter_class(entry)
@@ -199,7 +216,8 @@ module Nabu
           schedules = PacedCrawl.schedules_of(klass)
           next if schedules.empty?
 
-          [entry, schedules.map(&:slices_per_phase).min, schedules.find(&:suspended?)&.suspended]
+          [entry, schedules.map(&:slices_per_phase).min, schedules.find(&:suspended?)&.suspended,
+           schedules.find(&:parked?)&.parked]
         end
       end
 

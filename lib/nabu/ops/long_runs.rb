@@ -792,6 +792,9 @@ module Nabu
           reason = PacedCrawl.suspension(adapter.class)
           raise Refused, "#{entry.slug} is #{PacedCrawl.suspension_note(reason)}" if reason
 
+          parked = PacedCrawl.parking(adapter.class)
+          raise Refused, "#{entry.slug} is #{PacedCrawl.parked_note(parked)}" if parked
+
           unpriced = Price.new(seconds: nil, note: "unpriced")
           fit!(approval, price: unpriced, kind: "crawl", scope: entry.slug) if approval
           canonical = File.join(@config.canonical_dir, entry.slug)

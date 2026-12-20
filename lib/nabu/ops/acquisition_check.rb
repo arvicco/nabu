@@ -30,7 +30,8 @@ module Nabu
     #    it loads, so its own activity counts too (given +crawl_activity+:
     #    running now, a crawl card, a logged event or slice). A source
     #    whose Schedule is declared suspended owes nothing (given
-    #    +suspensions+).
+    #    +suspensions+), nor one declared parked on the operator's word
+    #    (given +parkings+, the same map shape: Ops::RailPlan.parkings).
     #
     # 3. ROSTER SUSPENSION — given +suspensions+ ({slug => reason or nil},
     #    the code's Schedule declarations: Ops::RailPlan.suspensions), the
@@ -61,11 +62,12 @@ module Nabu
       # crawl writes the run ledger only when it loads, so a crawl that has
       # fetched for days without a load is seen through this alone; nil =
       # the ledger only.
-      def initialize(boards_dir:, adapters_dir:, ledger_path:, suspensions: nil, crawl_activity: nil)
+      def initialize(boards_dir:, adapters_dir:, ledger_path:, suspensions: nil, parkings: nil, crawl_activity: nil)
         @boards_dir = boards_dir
         @adapters_dir = adapters_dir
         @ledger_path = ledger_path
         @suspensions = suspensions
+        @parkings = parkings
         @crawl_activity = crawl_activity
       end
 
@@ -144,7 +146,7 @@ module Nabu
       def rail_slugs
         Dir.glob(File.join(@adapters_dir, "*.rb")).filter_map do |path|
           slug = File.basename(path, ".rb").tr("_", "-")
-          next if @suspensions&.fetch(slug, nil)
+          next if @suspensions&.fetch(slug, nil) || @parkings&.fetch(slug, nil)
 
           slug if File.read(path, encoding: Encoding::UTF_8).match?(PER_PHASE)
         end.sort

@@ -82,6 +82,18 @@ class AcquisitionCheckTest < Minitest::Test
     end
   end
 
+  # A crawl parked on the operator's word (its Schedule's `parked:`
+  # declaration) owes no slice, however long it has been quiet.
+  def test_a_parked_rail_source_owes_no_slices
+    plan = "# P173\nAcquisition segment: slices below.\n"
+    with_board(plan_name: "p173-plan.md", plan_text: plan) do |dir, adapters, ledger, db|
+      db[:runs].insert(source_slug: "wellcome", started_at: Time.utc(2026, 11, 1), status: "succeeded")
+      report = Nabu::Ops::AcquisitionCheck.new(boards_dir: dir, adapters_dir: adapters, ledger_path: ledger,
+                                               parkings: { "wellcome" => "the operator's word" }).run
+      assert_predicate report, :clean?, report.findings.join("\n")
+    end
+  end
+
   # A crawl writes the run ledger only when it LOADS: a crawl running for
   # days, fetching all along, has no ledger row until its first load. Its
   # own activity (live, a run card, a slice) counts as the source running.

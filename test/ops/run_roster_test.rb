@@ -18,10 +18,10 @@ class RunRosterTest < Minitest::Test
   PC = Nabu::PacedCrawl
   R = Nabu::Ops::RunRoster
 
-  def self.spec(name, suspended: nil)
+  def self.spec(name, suspended: nil, parked: nil)
     PC::Spec.new(name: name, ledger_file: ".#{name}.json", classes: { denied: "denied" }, delay: 1, slice: 5,
                  schedule: PC::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 3,
-                                            suspended: suspended))
+                                            suspended: suspended, parked: parked))
   end
 
   # The adapter's paced-lane seam over every declared Spec: real engines
@@ -67,6 +67,12 @@ class RunRosterTest < Minitest::Test
     include PacedLanes
 
     LANE = RunRosterTest.spec("suspended", suspended: "await upstream OCR serving")
+  end
+
+  class ParkedAdapter
+    include PacedLanes
+
+    LANE = RunRosterTest.spec("parked", parked: "on the operator's word until the cone is decided")
   end
 
   class NeverAdapter
@@ -307,6 +313,18 @@ class RunRosterTest < Minitest::Test
     assert_equal "await upstream OCR serving", suspended.reason
     assert_nil suspended.start_command
     assert_match(/suspended by declaration: await upstream OCR serving/, suspended.no_start)
+  end
+
+  # A crawl parked on the operator's word is its own declared state: the
+  # roster shows it with its reason and offers no start.
+  def test_a_declared_parking_reads_parked_with_its_reason_and_no_start
+    parked = row(registry(["parked", ParkedAdapter]), "parked")
+    assert_equal "parked", parked.state
+    assert_equal "on the operator's word until the cone is decided", parked.reason
+    assert_nil parked.start_command
+    assert_match(/parked by declaration \(the operator's word\): on the operator's word until the cone is decided/,
+                 parked.no_start)
+    assert_match(/1 parked\z/, R.summary_line([parked]))
   end
 
   def test_held_and_remaining_are_unknown_without_a_ledger_and_never_scanned

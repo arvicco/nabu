@@ -413,6 +413,30 @@ class LongRunsTest < Minitest::Test
     assert_empty cards.all, "no card is written for a refused start"
   end
 
+  # A crawl parked on the operator's word is refused the same way.
+  class ParkedLanes
+    LANE = Nabu::PacedCrawl::Spec.new(
+      name: "pages", ledger_file: ".pages.json", classes: { denied: "denied" }, delay: 1, slice: 5,
+      schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 1, stop_after_zero_slices: 3,
+                                               parked: "the operator's word")
+    )
+
+    def paced_crawls(_dir) = raise("a parked crawl must be refused before its lanes are built")
+  end
+
+  def test_a_parked_crawl_is_refused_with_its_declared_reason_and_never_spawned
+    @registry["alpha"] = Entry.new("alpha", true, ParkedLanes.new)
+    spawned = []
+    trickle = lambda do |slug|
+      Nabu::Ops::Trickle::Control.new(paths: trickle_paths(slug), canonical_dir: @config.canonical_dir,
+                                      alive: ->(_) { false }, spawner: ->(**args) { (spawned << args) && 888 },
+                                      out: @out, sleeper: ->(_) {}, cards: cards)
+    end
+    error = assert_raises(L::Refused) { control(trickle: trickle).start!(kind: "crawl", scope: "alpha") }
+    assert_equal "alpha is #{Nabu::PacedCrawl.parked_note("the operator's word")}", error.message
+    assert_empty spawned
+  end
+
   # `rake trickle:start[SLUG]` IS `nabu runs start crawl SLUG`: the same
   # Control#start! — scope check, starter rule, the crawl's checks — so no
   # crawl starts off the carded path. Shown over the real registry with a

@@ -165,21 +165,30 @@ module Nabu
     # ratified posture of a source whose crawl waits on upstream (e.g.
     # "await upstream OCR serving") — `rail:plan` skips it, printing the
     # reason, and the boards' rail roster must mark it SUSPENDED.
+    # +parked+ (a reason string, nil = live) parks the lane on the
+    # operator's word rather than upstream's state (a cone decision
+    # pending, a crawl stopped by ruling): the run roster shows it
+    # "parked", no start applies, `rail:plan` skips it and the board
+    # check counts no slices owed — until the declaration is lifted.
     #
     # +periodic_load+ (a LoadRule; nil = load at the crawl's end only): when
     # a RUNNING trickle (Ops::Trickle) pauses between slices to load what
     # it has fetched.
-    Schedule = Data.define(:cadence, :slices_per_phase, :stop_after_zero_slices, :suspended, :periodic_load) do
-      def initialize(cadence:, slices_per_phase:, stop_after_zero_slices:, suspended: nil,
+    Schedule = Data.define(:cadence, :slices_per_phase, :stop_after_zero_slices, :suspended, :parked,
+                           :periodic_load) do
+      def initialize(cadence:, slices_per_phase:, stop_after_zero_slices:, suspended: nil, parked: nil,
                      periodic_load: DEFAULT_PERIODIC_LOAD)
-        unless suspended.nil? || (suspended.is_a?(String) && !suspended.strip.empty?)
-          raise ArgumentError, "suspended names its reason (a non-empty String) or is nil"
+        { "suspended" => suspended, "parked" => parked }.each do |key, reason|
+          next if reason.nil? || (reason.is_a?(String) && !reason.strip.empty?)
+
+          raise ArgumentError, "#{key} names its reason (a non-empty String) or is nil"
         end
 
         super
       end
 
       def suspended? = !suspended.nil?
+      def parked? = !parked.nil?
     end
 
     # Every Schedule +klass+ declares — a bare Schedule constant or a
@@ -206,6 +215,11 @@ module Nabu
     # roster's "suspended" state and the crawl start's refusal share, so
     # what the roster says and what a start does cannot drift apart.
     def self.suspension(klass) = schedules_of(klass).find(&:suspended?)&.suspended
+
+    # The parking +klass+ declares on the operator's word — the reason of
+    # its first parked Schedule, nil when none (the roster's "parked" state
+    # and the crawl start's refusal share it, as they share #suspension).
+    def self.parking(klass) = schedules_of(klass).find(&:parked?)&.parked
 
     # The optional crawl-list hook: an adapter whose list of ids (a book
     # index, an API census) only its fetch reads declares
@@ -269,6 +283,12 @@ module Nabu
     # The words both say about a declared suspension.
     def self.suspension_note(reason)
       "suspended by declaration: #{reason} — no start applies until the declaration is lifted"
+    end
+
+    # The words both say about a declared parking.
+    def self.parked_note(reason)
+      "parked by declaration (the operator's word): #{reason} — no slice is owed and no start applies " \
+        "until the declaration is lifted"
     end
 
     # One crawl lane's knobs. +classes+ maps each terminal Outcome status

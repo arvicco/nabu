@@ -963,7 +963,8 @@ namespace :boards do
     acquisition = Nabu::Ops::AcquisitionCheck.new(
       boards_dir: dir, adapters_dir: File.expand_path("lib/nabu/adapters", __dir__),
       ledger_path: File.expand_path("local/history.sqlite3", __dir__),
-      suspensions: Nabu::Ops::RailPlan.suspensions(rail_registry), crawl_activity: crawl_activity
+      suspensions: Nabu::Ops::RailPlan.suspensions(rail_registry),
+      parkings: Nabu::Ops::RailPlan.parkings(rail_registry), crawl_activity: crawl_activity
     ).run
     acquisition.findings.each { |finding| puts "STALE  acquisition #{finding}" }
 
