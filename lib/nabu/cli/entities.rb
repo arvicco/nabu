@@ -16,6 +16,15 @@ module Nabu
       surface as inscribed or inflected, and any identity, authority key
       (TGN ids, perseus gazetteer names, pers:/pl: keys) or ref.
 
+      ONLY WHAT THE EDITION MARKS:
+      most Greek and Latin editions mark no names at all. Among the
+      Perseus texts, names are marked in many English translations but
+      in only a handful of Greek editions (Athenaeus, the Greek
+      Anthology, Plato's Phaedrus …) and Latin ones (chiefly Livy).
+      The Greek Herodotus marks none, so `entity Κροῖσος` cannot find
+      his Croesus: `entity croesus` finds the English translation, and
+      `nabu search Κροῖσος --source perseus-greek` the Greek word itself.
+
       TOKEN-GRAIN NAMES: the cuneiform corpora mark names on the token
       itself, and those tokens index here too — ORACC and Achemenet by
       the qpn proper-noun POS (PN personal, DN divine, GN geographic, SN
@@ -26,8 +35,8 @@ module Nabu
 
       NAME matches as a SUBSTRING of a record's surface, identity, key or
       ref, with case and diacritics folded on both sides (Κροισ finds
-      Κροῖσος and Κροίσου; macarius finds ⲁⲡⲁ ⲙⲁⲕⲁⲣⲓⲟⲥ through its
-      identity). The fold is language-neutral: no Latin v/u or i/j merge.
+      the Κροίσου Athenaeus marks; macarius finds ⲁⲡⲁ ⲙⲁⲕⲁⲣⲓⲟⲥ through
+      its identity). The fold is language-neutral: no Latin v/u or i/j merge.
       The desk prints the matched names (most-attested first) and the
       passages, in catalog order, each with the names it matched.
 
@@ -40,7 +49,8 @@ module Nabu
       document's) marked names, use `nabu show URN --entities`.
 
       Examples:
-        nabu entity Κροῖσος                  # every passage naming Croesus
+        nabu entity croesus                   # Croesus where an edition marks him
+        nabu entity Κροισ                     # the Greek name, in the Greek editions that mark names
         nabu entity athens --type place       # places only
         nabu entity tgn,7002681               # by TGN key (Attica)
         nabu entity "macarius of egypt"       # a Coptic Wikification identity
@@ -84,10 +94,7 @@ module Nabu
     no_commands do
       def print_entity_result(result)
         scope = options[:type] ? " [#{options[:type]}]" : ""
-        if result.name_total.zero?
-          return say "entity #{result.query.inspect}#{scope}: no names match (folded substring of surface, " \
-                     "identity, key or ref)"
-        end
+        return print_entity_no_match(result, scope) if result.name_total.zero?
 
         say "entity #{result.query.inspect}#{scope}: #{entity_tally(result.name_total, 'name')} · " \
             "#{entity_tally(result.passage_total, 'passage')}"
@@ -100,6 +107,16 @@ module Nabu
         return unless result.hits.size < result.passage_total
 
         say "  (showing #{result.hits.size} of #{result.passage_total} passages — raise --limit)"
+      end
+
+      # No marked name matched — which is not the word being absent: most
+      # Greek and Latin editions mark no names (the help's ONLY WHAT THE
+      # EDITION MARKS), so the answer hands over the plain-text search.
+      def print_entity_no_match(result, scope)
+        say "entity #{result.query.inspect}#{scope}: no names match (folded substring of surface, " \
+            "identity, key or ref)"
+        say "  only names an edition marks are indexed, and most Greek and Latin editions mark no names " \
+            "(the Greek Herodotus among them) — for the word itself: nabu search #{result.query}"
       end
 
       def print_entity_names(result)
