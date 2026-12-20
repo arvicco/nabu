@@ -2,7 +2,7 @@ betamasaheft-manuscripts:   # 02-sources row 590
   adapter: Nabu::Adapters::BetamasaheftManuscripts
   adopted: "2026-12-20"
   axes: [ethiopic]
-  wired: false   # until the first real sync is verified
+  wired: true   # until the first real sync is verified
   # Beta maṣāḥǝft Manuscripts (Hiob-Ludolf-Zentrum, Univ. Hamburg): one TEI
   # catalogue record per manuscript, inscription or scroll, plus the Places
   # and Institutions authority records the records point into (fetched

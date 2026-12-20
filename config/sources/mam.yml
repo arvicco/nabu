@@ -2,7 +2,7 @@ mam:   # 02-sources row 590
   adapter: Nabu::Adapters::Mam
   adopted: "2026-12-20"
   axes: [biblical, hebrew]
-  wired: false   # first sync pending. EXPECT 39 docs / 23,211 passages, 0 errored,
+  wired: true   # first sync pending. EXPECT 39 docs / 23,211 passages, 0 errored,
                  # 0 skipped (upstream MAPM.xml's own 39 books / 929 chapters /
                  # 23,211 verses; the WLC's 23,213 less Joshua 21:36–37, which
                  # MAM's text lacks); 268 arc passages (Jer 10:11, Dan

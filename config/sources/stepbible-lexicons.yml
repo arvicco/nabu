@@ -2,7 +2,7 @@ stepbible-lexicons:
   adapter: Nabu::Adapters::StepbibleLexicons
   adopted: "2026-12-20"
   axes: [biblical, hebrew, classical]
-  wired: false   # flips after the first real sync is verified: expect 2 dictionaries
+  wired: true   # flips after the first real sync is verified: expect 2 dictionaries
                  # (tbesh, tbesg), one entry per H/G row — the dry parse gives the
                  # exact counts. Eyeball nabu show urn:nabu:dict:tbesh:H0430G (God,
                  # "a Name of H3068G"), define ἀγάπη (tbesg G0026, love), and that a

@@ -24,13 +24,13 @@ class SyriacaTest < Minitest::Test
 
   def key(name) = Nabu::Pleiades.name_key(name)
 
-  def test_registry_carries_the_module_row_manual_and_unwired
+  def test_registry_carries_the_module_row_manual_and_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../config/sources", __dir__))
     entry = registry["syriaca"]
     refute_nil entry
     assert_equal "module", entry.kind
     assert_equal "manual", entry.sync_policy
-    refute entry.wired, "wired: false until the first real sync is verified"
+    assert entry.wired, "wired after the verified first sync of 2026-12-20"
   end
 
   def test_manifest_records_the_per_record_cc_by_licence

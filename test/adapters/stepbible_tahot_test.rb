@@ -158,12 +158,12 @@ class StepbibleTahotTest < Minitest::Test
 
   # --- registry round-trip -------------------------------------------------------
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["stepbible-tahot"]
     refute_nil entry, "stepbible-tahot must be registered in config/sources/"
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "unwired until the first real sync is verified"
+    assert entry.wired, "wired after the verified first sync of 2026-12-20"
     assert_equal ADAPTER.manifest, entry.manifest
   end
 

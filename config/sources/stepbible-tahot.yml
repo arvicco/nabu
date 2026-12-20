@@ -2,7 +2,7 @@ stepbible-tahot:
   adapter: Nabu::Adapters::StepbibleTahot
   adopted: "2026-12-20"
   axes: [biblical, hebrew]
-  wired: false   # flips after the first real sync is verified: expect 39 docs /
+  wired: true   # flips after the first real sync is verified: expect 39 docs /
                  # about 23,213 passages on the Hebrew verse grid (OSHB's count)
                  # / about 306,000 word tokens; eyeball gen:1.1, ps:3.1 (the
                  # Psalm title as verse 1), gen:32.1 (English 31:55), dan:2.4

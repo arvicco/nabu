@@ -31,11 +31,11 @@ module Adapters
 
     # -- registry -------------------------------------------------------------
 
-    def test_registry_resolves_mam_unwired_and_manual
+    def test_registry_resolves_mam_wired_and_manual
       registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
       entry = registry["mam"]
       refute_nil entry, "mam must be registered in config/sources/"
-      refute entry.wired, "wired: false until the first real sync is verified"
+      assert entry.wired, "wired after the verified first sync of 2026-12-20"
       assert_equal "manual", entry.sync_policy
       assert_equal "mam", entry.adapter_class.manifest.id
     end

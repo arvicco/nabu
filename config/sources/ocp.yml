@@ -4,7 +4,7 @@ ocp:
   # biblical: the Old Testament pseudepigrapha; the Ge'ez 1 Enoch and the
   # Syriac versions serve the ethiopic and syriac desks through it.
   axes: [biblical]
-  wired: false   # flip after the first real sync is verified
+  wired: true   # flip after the first real sync is verified
   sync_policy: manual   # one repository, pushed irregularly (last 2026-11-28)
   # The Online Critical Pseudepigrapha (pseudepigrapha.org; general editors
   # Ian W. Scott and Ken M. Penner): critical editions of the "Old Testament"
