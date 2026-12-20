@@ -71,7 +71,10 @@ module Nabu
       end
 
       say "runs (#{cards.dir}): #{live.size} live, #{queued.size} queued, #{ended.size} ended"
-      live.each { |card| say card_line(card) }
+      live.each do |card|
+        say card_line(card)
+        say "      #{card.note}" if card.note # what a live run waits on (a crawl's recovery wait)
+      end
       cardless.each { |slug, pid| say cardless_line(slug, pid) }
       if queued.any?
         say "  queued (start: nabu runs start ID; cancel: nabu runs stop ID):"

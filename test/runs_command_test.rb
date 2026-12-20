@@ -104,6 +104,19 @@ class RunsCommandTest < Minitest::Test
     end
   end
 
+  # A live crawl waiting out a lost network says so under its line.
+  def test_a_live_runs_note_is_listed_under_it
+    with_cards_env do |config, cards|
+      live = cards.start!(kind: "crawl", scope: "wellcome", pid: Process.pid, started_by: "loop")
+      cards.note!(live, note: "recovery wait 1/5: waiting 30m00s after 10 failed name lookups or connections")
+      out, err, status = with_config(config) { run_cli(%w[runs]) }
+      assert_nil status, err
+      body = out.lines(chomp: true).drop(1)
+      assert_match(/\A  running\s+crawl\s+wellcome/, body[0])
+      assert_equal "      recovery wait 1/5: waiting 30m00s after 10 failed name lookups or connections", body[1]
+    end
+  end
+
   def test_runs_with_no_cards_says_so_and_creates_nothing
     with_cards_env do |config, cards|
       out, _err, status = with_config(config) { run_cli(%w[runs]) }

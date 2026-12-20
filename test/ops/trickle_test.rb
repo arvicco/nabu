@@ -972,6 +972,135 @@ class TrickleTest < Minitest::Test
     assert_equal "20261129-crawl-alpha", spawned.first[:approval]
   end
 
+  # -- an approved crawl outlasts a lost network (the recovery ladder) ----------
+  # A crawl under an approval in force, with pages remaining, does not stop
+  # on a run of failed name lookups or connection failures (the box asleep
+  # or offline): past the ten short retries it waits a ladder of longer
+  # waits and resumes by itself; every wait and the final give-up reach
+  # the log and the run card. Never on upstream's own answers (a 5xx, a
+  # 429, a refusal), never past a spent approval.
+
+  LOOKUP = "transport error for https://up.example/b: Failed to open TCP connection to up.example:443 " \
+           "(getaddrinfo(3): nodename nor servname provided, or not known)"
+
+  # A runner under a fresh approval of +hours+; its guard reads +clock+,
+  # which the sleeper advances, so waits spend the approval's hours (its
+  # progress write is not ticked: hours of fake waiting in 1 s steps).
+  def approved_runner(eng, hours:, clock:, cards: run_cards)
+    id = approved_crawl(hours: hours)
+    recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(_) {})
+    factory = lambda do |run_id|
+      Nabu::Ops::RunApprovals::Guard.begin!(approvals: approvals, approval_id: id, run_id: run_id, pid: 4242,
+                                            clock: -> { clock[0] }, tick: Float::INFINITY)
+    end
+    sleeper = ->(seconds) { clock[0] += seconds }
+    T::Runner.new(slug: "alpha", engines: { "books" => eng }, paths: @paths, pid: 4242, card: recorder,
+                  approval_id: id, guard_factory: factory, sleeper: sleeper)
+  end
+
+  def crawl_card(cards) = cards.all.find { |card| card.kind == "crawl" }
+
+  def test_an_approved_crawl_waits_out_a_lost_network_on_the_recovery_ladder_and_resumes
+    clock = [0.0]
+    cards = run_cards
+    notes = []
+    hook = flaky("b", 12, LOOKUP)
+    eng = engine(universe: %w[a b c d], hook: lambda { |id|
+      notes << crawl_card(cards)&.note if id == "b"
+      hook.call(id)
+    })
+    summary = approved_runner(eng, hours: 100, clock: clock, cards: cards).run!
+
+    assert_equal "cone end — every lane exhausted", summary.stop_reason
+    assert_equal %w[a b c d], @held.keys.sort, "the lane resumed by itself once the network came back"
+    assert_equal 9, log_lines.grep(/ RETRY /).size, "the ten short tries first, as before"
+    recovers = log_lines.grep(/ RECOVER /)
+    assert_equal 3, recovers.size
+    assert_match(%r{RECOVER alpha/books: name lookup or connection failure 10 times running \(.*getaddrinfo.*\) — },
+                 recovers[0])
+    assert_match(%r{ — waiting 30m00s \(recovery wait 1/5 under approval \S+\), then resuming the lane\z}, recovers[0])
+    assert_match(%r{waiting 60m00s \(recovery wait 2/5 }, recovers[1])
+    assert_match(%r{waiting 120m00s \(recovery wait 3/5 }, recovers[2])
+    assert_match(%r{\Arecovery wait 3/5: waiting 120m00s}, notes.last, "the card says the crawl is waiting, and why")
+    assert_nil crawl_card(cards).note, "an answered request clears the waiting note"
+    assert_equal ["finished", 0], [crawl_card(cards).state, crawl_card(cards).exit_status]
+  end
+
+  def test_an_approved_crawl_gives_up_after_the_last_recovery_wait_and_says_so
+    clock = [0.0]
+    cards = run_cards
+    eng = engine(universe: %w[a b c], hook: flaky("b", 99, LOOKUP))
+    summary = approved_runner(eng, hours: 100, clock: clock, cards: cards).run!
+
+    assert_match(/\Afatal: Nabu::FetchError: .*getaddrinfo.* \(10 consecutive transient failures, then 5 recovery /,
+                 summary.stop_reason)
+    assert_match(/, then 5 recovery waits over 930m00s — giving up\)\z/, summary.stop_reason)
+    waits = log_lines.grep(/ RECOVER /).map { |text| text[/waiting (\S+) /, 1] }
+    assert_equal %w[30m00s 60m00s 120m00s 240m00s 480m00s], waits
+    assert_match(%r{GIVE-UP alpha/books: name lookup or connection failure persists after 5 recovery waits},
+                 log_lines.grep(/ GIVE-UP /).first)
+    card = crawl_card(cards)
+    assert_equal ["finished", 1], [card.state, card.exit_status]
+    assert_match(/\Agave up: name lookup or connection failure persists after 5 recovery waits/, card.note)
+  end
+
+  def test_the_recovery_ladder_never_runs_on_upstreams_answers_without_an_approval_or_past_its_hours
+    # an upstream 5xx under an approval: upstream answering is no lost network
+    summary = approved_runner(engine(universe: %w[a b c], hook: flaky("b", 99)), hours: 100, clock: [0.0]).run!
+    assert_match(/\(10 consecutive transient failures — giving up\)\z/, summary.stop_reason)
+    assert_empty log_lines.grep(/ RECOVER /)
+
+    # a refusal (403) or a rate limit under an approval: fatal at once, as before
+    FileUtils.rm_f(@paths.log)
+    @held.clear
+    summary = approved_runner(engine(universe: %w[a b], hook: flaky("b", 1, "HTTP 403 for https://up.example/b")),
+                              hours: 100, clock: [0.0]).run!
+    assert_match(/\Afatal: Nabu::FetchError: HTTP 403/, summary.stop_reason)
+    assert_empty log_lines.grep(/ RETRY | RECOVER /)
+
+    # a lost network without an approval: the owner's own run stops at ten, as before
+    FileUtils.rm_f(@paths.log)
+    @held.clear
+    summary = runner({ "books" => engine(universe: %w[a b c], hook: flaky("b", 99, LOOKUP)) }).run!
+    assert_match(/\(10 consecutive transient failures — giving up\)\z/, summary.stop_reason)
+    assert_empty log_lines.grep(/ RECOVER /)
+  end
+
+  def test_an_approval_whose_hours_cannot_cover_the_next_wait_ends_the_crawl_instead
+    clock = [0.0]
+    summary = approved_runner(engine(universe: %w[a b c], hook: flaky("b", 99, LOOKUP)), hours: 2.5,
+                                                                                         clock: clock).run!
+
+    assert_match(/\(10 consecutive transient failures, then 1 recovery wait over 30m00s — giving up: /,
+                 summary.stop_reason)
+    assert_match(/: the next wait \(60m00s\) is longer than the \S+ its approval's hours leave\)\z/,
+                 summary.stop_reason)
+    assert_equal 1, log_lines.grep(/ RECOVER /).size
+  end
+
+  def test_a_spent_approval_ends_the_waiting_as_its_limit
+    clock = [0.0]
+    summary = approved_runner(engine(universe: %w[a b c], hook: flaky("b", 99, LOOKUP)), hours: 0.5,
+                                                                                         clock: clock).run!
+    assert_match(/\Alimit reached — hours: this run's .* under approval \S+ is spent\z/, summary.stop_reason)
+    assert_empty log_lines.grep(/ RECOVER /), "the limit ended the waiting; nothing retried past it"
+  end
+
+  def test_the_lost_network_classifier
+    lost = [LOOKUP,
+            "transport error for https://x/1: Failed to open TCP connection to x:443 (Connection refused - " \
+            "connect(2) for \"x\" port 443)",
+            "transport error for https://x/1: getaddrinfo: Name or service not known",
+            "transport error for https://x/1: Failed to open TCP connection to x:443 (Network is unreachable)",
+            "transport error for https://x/1: No route to host"]
+    upstream = ["HTTP 503 for https://x/1", "HTTP 429 for https://x/1", "HTTP 403 for https://x/1",
+                "transport error for https://x/1: Connection reset by peer - SSL_connect",
+                "transport error for https://x/1: execution expired"]
+    lost.each { |message| assert T.network_lost?(Nabu::FetchError.new(message)), message }
+    upstream.each { |message| refute T.network_lost?(Nabu::FetchError.new(message)), message }
+    refute T.network_lost?(Nabu::ParseError.new(LOOKUP)), "only fetch errors"
+  end
+
   # -- crawl positions across boxes ---------------------------------------------
 
   def positions = Nabu::Ops::CrawlPositions.new(dir: @paths.dir)

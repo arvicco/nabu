@@ -3608,7 +3608,19 @@ TRANSIENT upstream failure (a FetchError carrying a non-429 HTTP 5xx or a
 timeout/reset/refused transport error — `Trickle.transient?`) is not
 fatal: the runner waits a backoff (60 s doubling to a 15-min cap, reset by
 any answered request) and resumes the same lane, ten consecutive failures
-ending the run fatally; a 429 stays fatal at once. The
+ending the run fatally; a 429 stays fatal at once. A crawl under an
+approval in force, with pages remaining, also outlasts a LOST NETWORK (a
+failed name lookup or a connection that could not be opened —
+`Trickle.network_lost?`, the box asleep or offline): past the tenth failure
+it climbs the recovery ladder (`RECOVERY_WAITS`: 30 min doubling to 8 h,
+15h30m in all, one rung per further failure) and resumes the lane after
+each wait, a `RECOVER` log line and the run card's note per wait (the note
+cleared once upstream answers); the ladder's end, or a next wait longer than
+the approval's hours leave, writes a `GIVE-UP` line and note and ends the
+run fatally. Never on upstream's own answers (a 5xx, a 429, a refusal), a
+whole-site block, a spent or revoked approval (the limit ends a wait at
+once through the stop check), or an owner-started crawl without an
+approval. The
 stop request (`trickle:stop`: the flag file `local/trickle/<slug>.stop`, or
 TERM/INT) is checked before EVERY request and answered through the engine's
 own clean stop (`Outcome.halt`), so the request in flight finishes and the

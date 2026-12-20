@@ -187,8 +187,9 @@ remaining, the pace and slice size), a `BEAT` line every 10 requests
 inside a slice (requests so far, `+N held this slice`, held, remaining —
 a slice at wellcome's pace is half an hour of requests), one `SLICE`
 line per slice with that slice's full report indented under it, a
-`RETRY` line per transient-failure wait, and at the end a `STOP` line
-with the reason and a `SUMMARY` line.
+`RETRY` line per transient-failure wait (a `RECOVER` line per recovery
+wait, a `GIVE-UP` line when those run out — below), and at the end a
+`STOP` line with the reason and a `SUMMARY` line.
 
 ## Stop
 
@@ -235,14 +236,30 @@ The SUMMARY line names the reason:
   once upstream answers again.
 - `fatal: …` — an error the runner does not wait out: an HTTP 429, any
   other non-transient error, or the 10th consecutive transient failure
-  (`… (10 consecutive transient failures — giving up)`). Nothing learned
-  is lost; start again later.
+  (`… (10 consecutive transient failures — giving up)`) — or, for a crawl
+  under an approval, the end of the recovery waits below (`… then 5
+  recovery waits over 930m00s — giving up`). Nothing learned is lost;
+  start again later.
 
 A transient upstream failure — an HTTP 5xx other than 429, a timeout, a
 reset or refused connection — does NOT end the run: the runner logs a
 `RETRY` line, waits (1 minute, doubling to a 15-minute cap; back to 1
 minute after any request upstream answers) and resumes the same lane.
 A stop request ends a wait at once.
+
+A crawl started under an approval in force, with pages remaining, also
+outlasts a LOST NETWORK — a failed name lookup or a connection that
+could not be opened (the machine asleep or offline): past the 10th
+failure it does not stop but waits the recovery ladder — 30 minutes, 1,
+2, 4, then 8 hours, one wait per further failure, 15h30m in all — and
+resumes the lane by itself after each. Every wait is a `RECOVER` line in
+the log and the note on its run card (`nabu runs`, `nabu runs show ID`);
+the note clears once upstream answers. When the ladder runs out, or the
+approval's hours left are shorter than the next wait, a `GIVE-UP` line
+and the card's note say so and the run ends `fatal: …`. It never waits
+out upstream's own answers (a 5xx, a 429, a refusal), a spent or
+revoked approval (the limit ends a wait at once), or a crawl the owner
+started without an approval: those stop as before.
 
 ## The pace
 
