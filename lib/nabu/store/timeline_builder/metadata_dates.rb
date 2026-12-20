@@ -313,6 +313,9 @@ module Nabu
           "hab-edoc" => :structured, # the print's imprint year (class edition), else a manuscript's
           #                            origDate or a letter's correspDesc date (class-less); place =
           #                            the imprint pubPlace / origPlace / sending place verbatim
+          "helsinki" => :structured, # the header's Helsinki sub-period of composition (class
+          #                            composition), else of the manuscript (no class); O1 open
+          #                            below 850
           "hr-wikisource" => :era_band_key,
           "hrcak-marulana" => :structured, # the record's datacite Issued year (class edition)
           "icepahc" => :structured, # the file-name year, the corpus's own dating of each text (one-

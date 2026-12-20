@@ -974,6 +974,18 @@ sources:
       helsinki_period: period # the file-name extension, verbatim, on 60 files (o3 24 · o2 9 ·
       #                         o23 9 · o34 9 · o24 3 · o4 3 · o1 · o12 · ox2)
       latin_translation: latin_translation  # all 100: No 42 · Yes 33 · ? 24 · one per-part value
+  helsinki:                   # census 2026-12-20 (whole-file dry parse of the pinned deposit): 432 texts
+    fields:
+      period: period          # all 432, the header's C code verbatim: O3 49 · E2 48 · E3 46 · E1 44 ·
+      #                         M3 42 · M4 33 · OX/3 25 · O2 18 · O2/3 17 · M2 17 · MX/1 17 · M1 14 ·
+      #                         O3/4 14 · O1 10 · M3/4 6 · O4 6 · MX/2 5 · O2/4 4 · OX/4 4 · MX/4 4 ·
+      #                         M2/3 3 · M2/4 3 · OX/2 2 · O1/2 1 — the seam the helsinki lect rules read
+      dialect: dialect        # 430 (X omitted): OE WS/X 64 · WS 45 · WS/A 11 · K 8 · AN 6 · AM 5 ·
+      #                         AM/X 3 · WS/AM 3 · A/X 2 · WS/K 2 · K/X 1; ME EML 39 · EMO 37 · WMO 16 ·
+      #                         SL 13 · SO 9 · WML 9 · NL 7 · KO 5 · NO 3 · KL 2 · EML/NL · NO/EMO;
+      #                         EModE "ENGLISH" 138
+      text_type: genre        # 397 (X omitted; kind_map.yml folds)
+      form: form              # all 432: PROSE 364 · VERSE 68
   ipchg:                      # census 2026-11-29 (whole-repo dry parse, main @41db43ac): 145 texts
     fields:
       genre: genre            # all 145, the trees' ID segment (kind_map.yml folds)

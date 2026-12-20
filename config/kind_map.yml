@@ -3317,6 +3317,70 @@ sources:
       "Philosophy": philosophy                     # 2 — the Old English Boethius, the Distichs of Cato
       "Fiction": literary/narrative                # 1 — Apollonius of Tyre
       "Travelogue": literary/diary/travelogue      # 1 — Alexander's Letter to Aristotle
+  helsinki:                # census 2026-12-20 (whole-file dry parse of the pinned deposit): 432 texts;
+    #                        the header's text type T (397 typed, 35 "X" — omitted), the second
+    #                        type a repeated header gives (text_type_also, 1: Melibee), and
+    #                        verse/prose V on all. Labels are the corpus's own codes (the Manual's
+    #                        "Texts and File Names" groups spell them out: Handbooks, medicine …)
+    metadata: [text_type, text_type_also, form]
+    map:
+      "DOCUM": legal                         # 48 — charters, wills, writs, petitions, depositions
+      #   collections, declared COARSE: each file mixes instrument types (the ycoe "Charters and
+      #   Wills" fold)
+      "LAW": legal/law                       # 10 — the OE laws, the Statutes of the Realm
+      "RULE": legal/law                      # 6 — the Benedictine Rule (OE and ME), Wulfstan's Institutes
+      #   of Polity, Aelred's rule for anchoresses: the community's own law (the ycoe fold);
+      #   declared COARSE — the code also holds the Durham Ritual, a liturgical book
+      "PROC DEPOS": legal/court              # 1 — Chancery depositions, testimony taken in court
+      "PROC TRIAL": legal/court              # 5 — trial records (Throckmorton, Raleigh, Oates, Lisle)
+      "HOMILY": sermon/homily                # 41
+      "SERMON": sermon                       # 23 — the Wycliffite sermons, Mirk, Capgrave, Fisher,
+      #   Latimer, Hooker, Tillotson
+      "REL TREAT": theology/treatise         # 26 — the Pastoral Care, Ælfric's letters, Ancrene Wisse,
+      #   Hali Meiðhad, the Ayenbite, Rolle
+      "BIBLE": scripture                     # 14 — the psalters and glossed gospels, the OE Heptateuch
+      #   and Gospels, Wycliffite, Tyndale and Authorized Version samples
+      "BIOGR LIFE SAINT": hagiography        # 14
+      "BIOGR AUTO": literary/diary/memoir    # 3 — Mowntayne, Forman, Fox
+      "BIOGR OTHER": historiography          # 3 — lives of More, Perrott, Rochester: writing the
+      #   past (the house "biography" fold)
+      "HISTORY": historiography              # 25 — the Chronicle manuscripts, Bede, Orosius, Ohthere,
+      #   Laȝamon, Robert of Gloucester, the historical poems, Burnet, Milton
+      "PHILOSOPHY": philosophy               # 7 — the Boethius translations (Alfred, Chaucer,
+      #   Colville, Elizabeth I, Preston), the Distichs of Cato, a Vespasian homily; and
+      #   Melibee's second type
+      "PREFACE/EPIL": paratext               # 8 — Ælfric's and Alfred's prefaces, Caxton's
+      #   prologues and epilogues: the head, since the code joins both
+      "HANDB MEDICINE": scholarly/medicine   # 6 — the Leechbook, Lacnunga, the ME medical books
+      "SCIENCE MEDICINE": scholarly/medicine # 4 — Chauliac's Cyrurgie, the EModE medical science
+      "HANDB ASTRONOMY": scholarly/astronomy # 6 — Chaucer's Astrolabe, the planets; declared COARSE:
+      #   the code also holds the OE Prognostics and Metham's Days of the Moon (lunaries)
+      "SCIENCE ASTRONOMY": scholarly/astronomy  # 2 — Ælfric's De temporibus anni, Byrhtferth
+      "HANDB OTHER": scholarly               # 8 — declared COARSE: books of practice (Fitzherbert's
+      #   husbandry, Turner on wines, Markham, Walton's Angler, Langford on fruit trees) with a
+      #   commonplace book, Metham's physiognomy and Gifford on witches; no house sub fits
+      "SCIENCE OTHER": scholarly             # 4 — Recorde's geometry, Blundeville's tables, Hooke's
+      #   Micrographia, Boyle on electricity
+      "GEOGRAPHY": scholarly                 # 1 — the Marvels of the East (the ycoe fold), COARSE
+      "EDUC TREAT": scholarly                # 6 — Elyot, Ascham, Brinsley, Bacon's Advancement, Locke,
+      #   Hoole: declared COARSE — learned prose about schooling, not the schoolroom's own
+      #   products ("school")
+      "TRAVELOGUE": literary/diary/travelogue  # 8 — Alexander's Letter, Mandeville, Leland, Torkington,
+      #   Taylor, Coverte, Fiennes, Fryer
+      "DIARY PRIV": literary/diary           # 6 — Machyn, Edward VI, Madox, Hoby, Pepys, Evelyn
+      "FICTION": literary/narrative          # 19 — Apollonius, the ME comic and debate verse (Dame
+      #   Sirith, the Fox and the Wolf), Chaucer's tales, Gower, Caxton's Reynard, Deloney, Behn
+      "ROMANCE": literary/narrative          # 6 — Bevis, Kyng Alisaunder, Havelok, Horn, the Siege of
+      #   Jerusalem, Malory
+      "DRAMA MYST": literary/drama           # 5 — the York, Towneley, N-Town and Digby plays, Mankind
+      "DRAMA COMEDY": literary/drama         # 6 — Udall, Gammer Gurton, Shakespeare, Middleton, Vanbrugh,
+      #   Farquhar
+      "LET PRIV": letter/private             # 50
+      "LET NON-PRIV": letter/official        # 26 — royal and official letters
+      "VERSE": literary/poetry               # 68 — the verse claim rides beside the text type (the
+      #   edb "Metrical" fold)
+    deliberate:
+      "PROSE": "a form claim of absence (no verse), not a genre — the text type carries the kind (364)"
   ycoep:                   # the corpus's own scope (the York page: "a selection of poetic
     source_kind: literary/poetry  # texts from the Old English Section of the Helsinki Corpus")
     #   — all 14 files are verse; the zip carries no per-text genre (the pcmep whole-source shape)
