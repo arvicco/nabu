@@ -1,0 +1,21 @@
+sources:
+  doec:
+    # kind machine-postured — the doec fold in kind_map.yml over the Cameron
+    # letter's text type and the short title's head (all 3,037 texts).
+    lect: {posture: identity, note: "ang IS Old English; the registry carries no Old English
+        stage or dialect node and the headers state no dialect. Segments whose every letter sits
+        inside <foreign> (11,772: unglossed Latin lemmata in the gloss texts, Latin rubrics) are
+        passage language lat — the corpus does not separate its few Greek words from Latin
+        (declared coarse)"}
+    dating: {posture: undatable, note: "the 2000 release removed the date categories from its
+        classification (corpus.sgml revisionDesc: 'Removed date and location categories from
+        classification'); no text header carries a date. The editors' years in the bibl date the
+        printed editions, not the texts, and ride only in the editions list. Candidate for a later
+        crosswalk: YCOE's Ker manuscript dates by Cameron number (78 shared texts)"}
+    places: {posture: unplaced, note: "the same release removed the location categories; the bibl
+        names manuscripts by their present shelfmark (the witness's home, not a place of writing),
+        and an inscription's title names its object ('Winchester Stone') — a name, not a stated
+        place claim; not mined"}
+    script: {posture: implied, note: "Latin script; text originally in runic script is given
+        transliterated (the rune layer, <hi rend=\"rune\">); the corpus's SDATA entities (&t; þ,
+        &d; ð, &ae; æ, &e; ę …) decoded at parse"}

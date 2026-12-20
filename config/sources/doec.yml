@@ -1,0 +1,24 @@
+doec:   # 02-sources row 38
+  adapter: Nabu::Adapters::Doec
+  adopted: "2026-12-20"
+  axes: [germanic]
+  wired: false   # bin/nabu sync doec — ONE LLDS GET, 27,797,075 B (sha256 pinned in
+                 # the adapter), ~80 MB unpacked. EXPECT (whole-zip dry parse of the
+                 # reader, 2026-12-20) 3,037 docs / 202,251 passages (the corpus
+                 # header's "3037 texts, 202251 citations"), 0 errored; skipped by
+                 # rule 3,102 (the HTML rendering, the SGML control files, the
+                 # manual, the glyph images, the CD-ROM root files), 0 unrecognized.
+                 # Eyeball nabu show urn:nabu:doec:A3.6 (The Wanderer) and
+                 # urn:nabu:doec:B15.6.27 (a charter), probe nabu search with a
+                 # decoded string (Oft him anhaga), then flip.
+  # DOEC — the Dictionary of Old English Corpus in Electronic Form, 2000
+  # release (Dictionary of Old English project, University of Toronto, ed.
+  # Antonette diPaolo Healey): the whole surviving Old English record, 3,037
+  # texts — poetry, prose, interlinear glosses, glossaries, runic and Latin-
+  # alphabet inscriptions — in TEI P3 SGML, one file per text under its
+  # Cameron number. New family doec-sgml (DoecSgmlParser). LICENSE: every
+  # text header asks that the corpus not be copied or redistributed without
+  # the DOE's written consent; the LLDS record's "Academic Use" (OTA User
+  # Agreement, non-commercial research) → research_private. Frozen 2000
+  # release.
+  sync_policy: frozen

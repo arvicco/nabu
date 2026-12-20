@@ -3320,6 +3320,75 @@ sources:
   ycoep:                   # the corpus's own scope (the York page: "a selection of poetic
     source_kind: literary/poetry  # texts from the Old English Section of the Helsinki Corpus")
     #   — all 14 files are verse; the zip carries no per-text genre (the pcmep whole-source shape)
+  doec:                    # census 2026-12-20 (the pinned zip, 3,037 texts). Two fields: text_type, the
+    metadata: [text_type, title_stem]  # Cameron letter's text type in the corpus manual's table (on ALL),
+    #                        and title_stem, the head of the DOE short title (on ALL). The stems are an
+    #                        open vocabulary of title abbreviations, most of them one work each: the
+    #                        families below carry a genre the stem states; any other stem folds to
+    #                        nothing and is censused (`nabu kind census --uncovered doec`).
+    vocabulary: open
+    map:
+      # -- text_type (the manual's six)
+      "Poetry": literary/poetry                    # 202 — Cameron A: every poem of the record
+      "Glossaries": lexical/glossary               # 147 — Cameron D: the Latin–Old English glossaries
+      #   (Épinal-Erfurt, Corpus, Cleopatra, Antwerp, Ælfric's)
+      # -- title_stem families (counts = texts)
+      "Ch": legal                                  # 1,059 — charters: grants, leases, wills, writs and
+      #   boundaries; the head, since the stem does not separate the instruments (the ycoe "Charters
+      #   and Wills" fold)
+      "Lit": ritual/liturgy                        # 177 — liturgical texts and rubrics (Ker's list)
+      "LitBen": ritual/liturgy                     # 8 — benedictions
+      "HomS": sermon/homily                        # 53 — anonymous homilies for specified occasions
+      "HomU": sermon/homily                        # 70 — anonymous homilies for unspecified occasions
+      "HomM": sermon/homily                        # 15 — anonymous homiletic pieces
+      "ÆCHom": sermon/homily                       # 97 — Ælfric's Catholic Homilies I and II
+      "ÆHom": sermon/homily                        # 33 — Ælfric's supplementary homilies
+      "ÆHomM": sermon/homily                       # 11 — Ælfric's homiletic pieces
+      "WHom": sermon/homily                        # 27 — Wulfstan's homilies
+      "LS": hagiography                            # 41 — anonymous saints' lives
+      "ÆLS": hagiography                           # 35 — Ælfric's Lives of Saints (its preface rides
+      #   along, declared COARSE)
+      "Mart": hagiography                          # 8 — the Old English Martyrology (the ycoe fold)
+      "Bede": historiography                       # 6 — the Old English Bede
+      "Or": historiography                         # 6 — the Old English Orosius
+      "Charm": magic/incantation                   # 33 — the metrical and prose charms
+      "MCharm": magic/incantation                  # 12 — the metrical charms (ASPR VI)
+      "Rid": literary/wisdom/riddle                # 95 — the Exeter Book riddles
+      "Med": scholarly/medicine                    # 15 — medical recipes and treatises
+      "Lch": scholarly/medicine                    # 11 — Bald's Leechbook and the Herbarium
+      "Comp": scholarly/astronomy                  # 39 — computus: the reckoning of time and the
+      #   calendar (the ycoe "Science, astronomy" fold for De temporibus anni)
+      "Prog": divination                           # 31 — prognostics (dreams, thunder, the moon)
+      "Days": divination/hemerology                # 13 — lucky and unlucky days
+      "Prov": literary/wisdom                      # 4 — proverb collections
+      "Let": letter                                # 3 — anonymous letters
+      "ÆLet": letter                               # 8 — Ælfric's pastoral letters
+      "Rec": administrative                        # 86 — records: manumissions, lists, inventories,
+      #   memoranda; declared COARSE (the head)
+      "Gen": scripture                             # 2 — Genesis (the Old English Heptateuch)
+      "Exod": scripture                            # 2
+      "Lev": scripture                             # 1
+      "Num": scripture                             # 1
+      "Deut": scripture                            # 1
+      "Josh": scripture                            # 1
+      "Judg": scripture                            # 1
+      "Mt": scripture                              # 2 — the West Saxon Gospels
+      "Mk": scripture                              # 2
+      "Lk": scripture                              # 1
+      "Jn": scripture                              # 3
+    prefix_map:
+      "Law": legal/law                             # 73 — the law codes, Æthelberht to William
+      #   (LawAbt, LawAf, LawIne, LawICn …); the ordeal formulas (LawIudDei) ride along, declared COARSE
+      "Chron": historiography/chronicle            # 6 — the Anglo-Saxon Chronicle manuscripts
+      #   (ChronA, ChronC, ChronD, ChronE, ChronH, Chron)
+    deliberate:
+      "Prose": a form, not a genre — Cameron B is every prose text; the stem fold carries the genre
+      "Interlinear Glosses": a mode of writing (Old English word by word over a Latin text), not a
+        genre — the glossed text's own genre is the claim, and the stem does not state it
+      "Runic Inscriptions": a medium, not a function — memorial stones, rings, coins and caskets alike;
+        the header does not state what the object is for
+      "Inscriptions in the Latin Alphabet": a medium, not a function — sun-dials, crosses, rings and
+        brooches alike
   ipchg:                   # census 2026-11-29 (whole-repo dry parse, main @41db43ac): 145 texts, the
     metadata: genre        # genre segment of the trees' ID on ALL (the corpus site: "Religious
     #                        genres are prefixed with 'Rel-' and literary genres with 'Lit-'") — a
