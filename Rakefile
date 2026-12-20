@@ -884,6 +884,10 @@ end
 # And the standing-proof cadence probe (Nabu::Ops::ProofCadence): ops:drill
 # and a full fixtures:check each stamp local/proofs/<proof>.yml on success;
 # either unstamped or older than 60 days fails, named; no local/proofs/ skips.
+# And the tooling duty probe (Nabu::Ops::ToolingCheck): a current phase
+# whose number divides by three must name a tooling packet or a stated
+# carries-no-tooling reason, and the newest closed gate must have stamped
+# its scenario tally on .docs/tooling/plan.md; no tooling/ dir skips.
 # And the incident-register status probe (Nabu::Ops::IncidentRegisterCheck):
 # every incident row's (`## <sigil>I-n ·`) bracketed suffix must carry OPEN, CLOSED,
 # FIX-STAGED or MITIGATED — a row without one fails, named; no register skips.
@@ -907,6 +911,7 @@ namespace :boards do
     require_relative "lib/nabu/ops/phase_register_check"
     require_relative "lib/nabu/ops/acquisition_check"
     require_relative "lib/nabu/ops/queue_groom_check"
+    require_relative "lib/nabu/ops/tooling_check"
     require_relative "lib/nabu/ops/source_readiness_check"
     require_relative "lib/nabu/ops/rule_liveness_check"
     require_relative "lib/nabu/ops/incident_register_check"
@@ -958,6 +963,9 @@ namespace :boards do
 
     groom = Nabu::Ops::QueueGroomCheck.new(boards_dir: dir).run
     groom.findings.each { |finding| puts "STALE  #{finding}" }
+
+    tooling = Nabu::Ops::ToolingCheck.new(boards_dir: dir).run
+    tooling.findings.each { |finding| puts "STALE  tooling #{finding}" }
 
     # A crawl suspended by its adapter's own declaration cannot sync: the
     # probe names it in a note with the declared reason instead of failing.
@@ -1028,6 +1036,7 @@ namespace :boards do
     failures << "#{decisions.findings.size} parked ruled decision row(s)" unless decisions.clean?
     failures << "#{acquisition.findings.size} acquisition-duty finding(s)" unless acquisition.clean?
     failures << "#{groom.findings.size} ungroomed queue row(s)" unless groom.clean?
+    failures << "#{tooling.findings.size} tooling-duty finding(s)" unless tooling.clean?
     failures << "#{readiness.findings.size} never-synced source(s)" unless readiness.clean?
     failures << "#{liveness.findings.size} never-compiled lect rule(s)" unless liveness.clean?
     failures << "#{cadence.findings.size} overdue standing proof(s)" unless cadence.clean?
@@ -1055,6 +1064,11 @@ namespace :boards do
     puts "boards:check — acquisition duties current (segment named, rail fresh, roster suspensions match)" if
       acquisition.clean?
     puts "boards:check — #{groom.summary} (phase-register cross-check clean)" unless groom.skipped
+    if tooling.skipped
+      puts "boards:check — no tooling board on this box; tooling probe skipped"
+    else
+      puts "boards:check — tooling duties current (segment named on a third phase, gate tally stamped)"
+    end
     puts "boards:check — every registered source has ledger runs (readiness probe clean)" unless readiness.skipped
     if liveness.skipped
       puts "boards:check — no catalog/lect journal/rules on this box; rule-liveness probe skipped"
@@ -1072,6 +1086,44 @@ namespace :boards do
     elsif embed.clean?
       puts "boards:check — vectors current: newest embed stamp #{embed.stamp.utc.to_date.iso8601} within " \
            "#{Nabu::Ops::EmbedStalenessCheck::THRESHOLD_DAYS} days of the newest source addition"
+    end
+  end
+end
+
+# The task-scenario set as a gate instrument (Nabu::Ops::ScenarioRun):
+# every scenario's read commands run one at a time against the live
+# library, held against the scenario's machine-checkable expect: list and
+# the latency budgets; the tally names every scenario that does not pass,
+# the budget breaches and the verdicts that moved from the recorded ones.
+# The scenario file is untracked working material: SCENARIOS_FILE
+# overrides the default path, and an absent file skips. SCENARIOS_OUT (a
+# directory, or a file path) writes the dated tally; SCENARIOS_GATE names
+# the gate in its board row; SCENARIOS_TIMEOUT sets the per-command kill.
+# Exit 1 when a scenario recorded as passing no longer passes.
+namespace :scenarios do
+  desc "Gate instrument: run the task scenarios against the live library and print the tally " \
+       "([ids] = space-separated scenario ids; SCENARIOS_FILE / SCENARIOS_OUT / SCENARIOS_GATE)"
+  task :run, [:ids] do |_task, args|
+    require_relative "lib/nabu/ops/scenario_run"
+    $stdout.sync = true
+    path = ENV.fetch("SCENARIOS_FILE", File.expand_path(Nabu::Ops::ScenarioRun::DEFAULT_FILE, __dir__))
+    ids = (args[:ids] || ENV.fetch("SCENARIOS_IDS", nil))&.split(/[\s;+]+/)&.reject(&:empty?)
+    timeout = Float(ENV.fetch("SCENARIOS_TIMEOUT", Nabu::Ops::ScenarioRun::TIMEOUT_S))
+    report = Nabu::Ops::ScenarioRun.new(
+      path: path, ids: ids, timeout: timeout, progress: ->(line) { puts line },
+      runner: Nabu::Ops::ScenarioRun.cli_runner(root: __dir__)
+    ).run
+    Nabu::Ops::ScenarioRun.render(report).each { |line| puts line }
+    next if report.skipped
+
+    gate = ENV.fetch("SCENARIOS_GATE", nil)
+    puts "board row: #{Nabu::Ops::ScenarioRun.board_row(report, gate: gate)}"
+    if (out = ENV.fetch("SCENARIOS_OUT", nil))
+      puts "scenarios:run — tally written to #{Nabu::Ops::ScenarioRun.write_tally(report, out: out, gate: gate)}"
+    end
+    regressed = report.regressed.map(&:id)
+    unless regressed.empty?
+      abort "scenarios:run — #{regressed.size} scenario(s) recorded as passing no longer pass: #{regressed.join(', ')}"
     end
   end
 end
