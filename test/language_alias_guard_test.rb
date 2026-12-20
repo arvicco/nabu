@@ -16,12 +16,7 @@ require_relative "../lib/nabu/query/language_alias_audit"
 # each is tolerated until the row reaches canonical/nabu-lects, and the
 # guard fails the moment one closes, so the list is kept exact.
 class LanguageAliasGuardTest < Minitest::Test
-  AWAITING = {
-    # wold-swahili stores swh (Swahili, the individual language; Glottolog
-    # swah1253's ISO code); the registry anchors sw and maps only the
-    # macrolanguage swa.
-    "swh" => "sw"
-  }.freeze
+  AWAITING = {}.freeze
 
   def test_every_stored_code_of_a_registry_language_is_connected
     config = Nabu::Config.load
