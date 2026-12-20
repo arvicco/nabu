@@ -1051,8 +1051,12 @@ numbers (the Degé text and 84000's translation), Trismegistos numbers
 cross-references a source states as the SAME text in another database
 (I.Sicily → EDCS/EDR/EDH, IRT → EDH, eBL/Achemenet/Oracc → CDLI — an
 explicit per-source list; ETCSL's cross-references to other compositions
-are references and join nothing), and CDLI P-numbers (an Oracc edition of
-a tablet and CDLI's record are one tablet). Documents sharing an identifier
+are references and join nothing), CDLI P-numbers (an Oracc edition of
+a tablet and CDLI's record are one tablet), and Cameron numbers for Old
+English (the DOE corpus's idno, ASPR's poem id with its Waldere pair mapped
+onto the DOE numbering, a YCOE record naming one number; a YCOE file
+bundling several texts and ASPR's per-piece Paris Psalter, Meters and psalm
+fragments join nothing — part and whole, declared coarse). Documents sharing an identifier
 are one work, transitively; a work one document holds is not registered.
 A CDLI tablet naming a Q-number composite is that composite's WITNESS: it
 joins the composite's work without being unioned with it, so a school

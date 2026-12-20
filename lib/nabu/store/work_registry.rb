@@ -44,6 +44,13 @@ module Nabu
     #   (CDLI "Lexical 000002, ex. 065") is that composite's WITNESS — it
     #   joins the composite's work without merging it with the other
     #   compositions the same tablet may carry.
+    # - Cameron numbers (Old English): the DOE corpus's header idno, ASPR's
+    #   poem id (its Waldere pair mapped onto the DOE numbering,
+    #   ASPR_CAMERON) and a YCOE Text Information record naming ONE number
+    #   ("cameron:A3.6"). A YCOE file bundling several texts (a list or a
+    #   range) and ASPR's per-piece Paris Psalter, Meters and psalm
+    #   fragments (A5.x, A6.x, A24.x, where DOE holds one text each) join
+    #   nothing — part and whole, declared coarse.
     # Where the data cannot say it, config/works.yml declares a holder
     # under a work key with its role and the evidence (the DCLP papyri of
     # the Iliad, the Arabic and Polish Iliads).
@@ -104,7 +111,16 @@ module Nabu
       # Sources read row by row in Ruby (small; their identity lives in the
       # urn or a metadata field a rule decodes).
       RUBY_SOURCES = %w[glaux diorisis lasla pta cllg-sc derge-kangyur derge-tengyur e84000
-                        coptic-scriptorium oracc].freeze
+                        coptic-scriptorium oracc doec aspr ycoe].freeze
+      # Cameron's number for one Old English text ("A3.6", "B14.32",
+      # "B2.4.2.A"): a YCOE record naming a list or a range bundles several
+      # texts in one file and joins nothing.
+      CAMERON = /\A[A-F]\d+(?:\.\d+)*(?:\.[A-Z])?\z/
+      # ASPR numbers the two Waldere fragments A8.1 / A8.2 where the DOE
+      # corpus numbers them A8 / A8.1 (the first lines agree: "Hyrde hyne
+      # georne" is ASPR A8.1 and DOE A8) — mapped, never joined by the
+      # colliding A8.1.
+      ASPR_CAMERON = { "A8.1" => "A8", "A8.2" => "A8.1" }.freeze
       CTS_URN = /\Aurn:cts:[^:]+:([^.:]+)\.([^.:]+)\./
       CANONICAL_GROUP = /\A(?:tlg|phi|stoa)\d/
       GROUP_LANGUAGE = { "tlg" => "grc", "pta" => "grc", "phi" => "lat", "stoa" => "lat" }.freeze
@@ -258,6 +274,8 @@ module Nabu
           when "derge-kangyur", "derge-tengyur", "e84000" then [urn[/:toh([\w-]+)\z/, 1]&.then { "toh:#{_1}" }]
           when "coptic-scriptorium" then [trismegistos(parse(json)["Trismegistos"])]
           when "oracc" then [urn[/:([PQ]\d{6})\z/, 1]&.then { "urn:nabu:cdli:#{_1.downcase}" }]
+          when "doec", "ycoe" then [cameron(parse(json)["cameron_number"])]
+          when "aspr" then [cameron(urn.delete_prefix("urn:nabu:aspr:"))&.then { aspr_cameron(_1) }]
           else []
           end
         end
@@ -304,6 +322,16 @@ module Nabu
           [meta["identifiers"], *editions].grep(Hash).flat_map do |set|
             [clavis("cpg", set["CPG"]), clavis("pinakes", set["pinakes"])]
           end + [clavis("pinakes", urn[/\Apinakes:(\d+):/, 1])]
+        end
+
+        def cameron(value)
+          number = value.to_s.strip
+          number.match?(CAMERON) ? "cameron:#{number}" : nil
+        end
+
+        def aspr_cameron(token)
+          number = token.delete_prefix("cameron:")
+          "cameron:#{ASPR_CAMERON.fetch(number, number)}"
         end
 
         def clavis(family, value)

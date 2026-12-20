@@ -245,6 +245,44 @@ module Store
                    holdings("urn:nabu:cdli:p500443").keys.sort
     end
 
+    # -- Old English: the Cameron number -------------------------------------
+
+    def test_a_cameron_number_joins_the_doe_corpus_aspr_and_a_single_text_ycoe_file
+      document("doec", "urn:nabu:doec:A3.6", language: "ang", title: "The Wanderer",
+                                             metadata: { "cameron_number" => "A3.6" })
+      document("aspr", "urn:nabu:aspr:A3.6", language: "ang", title: "The Wanderer")
+      document("doec", "urn:nabu:doec:B14.32", language: "ang", title: "Norðhymbra preosta lagu",
+                                               metadata: { "cameron_number" => "B14.32" })
+      document("ycoe", "urn:nabu:ycoe:conorthu.o3", language: "ang", title: "Northumbra Preosta Lagu",
+                                                    metadata: { "cameron_number" => "B14.32" })
+      build
+
+      assert_equal({ "urn:nabu:aspr:A3.6" => "edition", "urn:nabu:doec:A3.6" => "edition" },
+                   holdings("cameron:A3.6"))
+      assert_equal %w[urn:nabu:doec:B14.32 urn:nabu:ycoe:conorthu.o3], holdings("cameron:B14.32").keys.sort
+    end
+
+    def test_a_ycoe_file_bundling_several_texts_joins_nothing
+      document("doec", "urn:nabu:doec:B1.1.2", language: "ang", metadata: { "cameron_number" => "B1.1.2" })
+      document("ycoe", "urn:nabu:ycoe:cocathom1.o3", language: "ang",
+                                                     metadata: { "cameron_number" => "B1.1.2 - B1.1.42" })
+      build
+
+      assert_nil work("cameron:B1.1.2")
+    end
+
+    def test_asprs_waldere_numbers_map_onto_the_doe_numbering
+      document("doec", "urn:nabu:doec:A8", language: "ang", title: "Waldere", metadata: { "cameron_number" => "A8" })
+      document("doec", "urn:nabu:doec:A8.1", language: "ang", title: "Waldere",
+                                             metadata: { "cameron_number" => "A8.1" })
+      document("aspr", "urn:nabu:aspr:A8.1", language: "ang", title: "Waldere, Fragment II")
+      document("aspr", "urn:nabu:aspr:A8.2", language: "ang", title: "Waldere B")
+      build
+
+      assert_equal %w[urn:nabu:aspr:A8.1 urn:nabu:doec:A8], holdings("cameron:A8").keys.sort
+      assert_equal %w[urn:nabu:aspr:A8.2 urn:nabu:doec:A8.1], holdings("cameron:A8.1").keys.sort
+    end
+
     # -- the declared exceptions ---------------------------------------------
 
     def test_a_declared_holder_joins_the_work_with_its_declared_role
