@@ -111,10 +111,11 @@ module Nabu
         )
       end
 
-      # A code Unicode never encoded but JSesh describes (A1A — 3,031 of
-      # JSesh's 6,800 at the 2026-11-29 pin): a sign record carrying only
-      # the code, so the card's Unikemet fields are null and the JSesh
-      # panel (and the code-keyed corpus counts) carry it.
+      # A code Unicode never encoded but JSesh describes (A1A — 3,014 of
+      # JSesh's 6,800 against Unicode 18.0, measured 2026-12-20): a sign
+      # record carrying only the code, so the card's Unikemet fields are
+      # null and the JSesh panel (and the code-keyed corpus counts) carry
+      # it.
       def jsesh_only_sign(code)
         return nil unless @jsesh&.sign_for_code(code)
 

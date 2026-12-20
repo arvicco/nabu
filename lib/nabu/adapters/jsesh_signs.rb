@@ -16,9 +16,9 @@ module Nabu
     # mints NO documents, no migration, no catalog table. The data is the
     # Nabu::JseshSigns read seam over canonical/jsesh-signs/
     # signs_description.xml, joined onto the Egyptian `nabu char` card by
-    # the code (Unikemet's kEH_JSesh spells the same codes: 3,769 of the
-    # 6,800 meet a codepoint; the other 3,031 serve the card's code lane
-    # alone).
+    # the code (Unikemet's kEH_JSesh spells the same codes: at Unicode 18.0
+    # 3,786 of the 6,800 meet a codepoint; the other 3,014 serve the card's
+    # code lane alone; measured 2026-12-20, per space-delimited token).
     #
     # == fetch: ONE file at a pinned commit, sha256-verified
     #
