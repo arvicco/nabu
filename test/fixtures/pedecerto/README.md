@@ -59,6 +59,19 @@ so the manifest records them `refetchable: false` with the zip as `upstream`.
   P44-i3b fixture: the producer must census this file by name and carry on,
   never abort the batch.
 
+## The offset elegy (a second workdir)
+
+- `offset/allpedecertoscans/PROP-ele4.xml` — Propertius, *elegiae 4*,
+  trimmed 2026-12-20 from the held copy of the same zip: head verbatim +
+  division (poem) 2 lines 9–14 and 51–54. The held Perseus edition
+  (`perseus-lat3`) keeps the traditional numbering across the line its
+  editor deletes after 4.2.10 (it has no 4.2.11), while pedecerto numbers
+  consecutively — so from line 11 on, pedecerto line N is Perseus 4.2.N+1,
+  and a citation-only join put the hexameter "Vidi ego labentis…" on the
+  pentameter "atque Sabina feri contudit arma Tati" (4.2.53). The fixture
+  for the producer's text-checked join. It lives in its own workdir
+  (`offset/`) so the four files above keep their own census.
+
 License (per-file, verbatim in each `<rights>`): CC BY-NC-ND 4.0 — matches the
 site license read for the packet → class `nc`, attribution + no-substantial-
 alteration (satisfied by canonical-means-canonical).

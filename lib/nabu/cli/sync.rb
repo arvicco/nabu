@@ -1476,8 +1476,34 @@ module Nabu
         return "" if enr.nil?
 
         works = enr.mapped_works + enr.unmapped_works
-        "  meter #{enr.matched} lines matched, #{enr.unmatched} unmatched " \
-          "(#{plural(enr.mapped_works, 'work')} of #{works})#{format_malformed_files(enr.malformed_files)}"
+        "  meter #{enr.matched} lines matched#{format_meter_realigned(enr)}, #{enr.unmatched} unmatched " \
+          "(#{plural(enr.mapped_works, 'work')} of #{works})#{format_meter_misfits(enr)}" \
+          "#{format_malformed_files(enr.malformed_files)}"
+      end
+
+      # The pedecerto text-checked join's census (a producer without it — the
+      # hypotactic text join — prints nothing here): lines moved off their
+      # citation to the line whose words they carry, and lines dropped
+      # because their words fit no nearby line, each with the top files.
+      def format_meter_realigned(enr)
+        return "" unless enr.respond_to?(:realigned)
+
+        " (#{enr.realigned} realigned by text#{format_meter_files(enr.realigned_by_file)})"
+      end
+
+      def format_meter_misfits(enr)
+        return "" unless enr.respond_to?(:misfits)
+
+        "; #{enr.misfits} misfits dropped#{format_meter_files(enr.misfits_by_file)}"
+      end
+
+      def format_meter_files(by_file)
+        return "" if by_file.empty?
+
+        top = by_file.sort_by { |name, count| [-count, name] }
+        shown = top.first(3).map { |name, count| "#{name} #{count}" }.join(", ")
+        more = top.size > 3 ? " +#{top.size - 3} more files" : ""
+        ": #{shown}#{more}"
       end
 
       # P45-6: the place-index tail for a pleiades sync — silent for every

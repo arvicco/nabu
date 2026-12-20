@@ -66,7 +66,7 @@ module Nabu
     PRODUCER = "pedecerto"
     KIND = "meter"
     MODEL = "pedecerto"
-    CODE_VERSION = "pedecerto-scansions/1 nabu/#{VERSION}".freeze
+    CODE_VERSION = "pedecerto-scansions/2 nabu/#{VERSION}".freeze
 
     # Where Adapters::Pedecerto's ZipFetch unpacks the corpus (the zip's single
     # top directory), under the source's canonical workdir.
@@ -247,18 +247,78 @@ module Nabu
     #     AVSON-appe/-biss/-eclo/-ephe/-epig/-epis/-frag/-ilia/-odys/-prae/
     #     -prec and SEN-epig — raw <emph> markup inside title attributes.
 
+    # == The text check (why a citation alone is not trusted)
+    #
+    # Two editions can share a citation scheme and still number a poem
+    # differently: the held Propertius (perseus-lat3) keeps the traditional
+    # numbering across the line its editor deletes after 4.2.10 (it has no
+    # 4.2.11), while pedecerto numbers consecutively — so from 4.2.11 on, a
+    # citation-only join put every scansion one line early (a hexameter's
+    # scansion on the pentameter "atque Sabina feri contudit arma Tati",
+    # 4.2.53). The census on the held data (2026-12-20, 133,324 rows): 3,481
+    # rows sat on a passage whose words they did not carry — whole-poem
+    # offsets (Propertius 4.2, Heroides 5), transposed lines (Lucretius
+    # 1.14-15), a prefatory poem numbered into a book (In Eutropium 2),
+    # lacunae.
+    #
+    # So every join is checked against the passage's words. A line keeps its
+    # citation when its words FIT the passage there; otherwise it is joined
+    # BY TEXT to the best-fitting still-unclaimed passage within WINDOW lines
+    # of the same poem ("realigned"); a line that fits nowhere is DROPPED and
+    # counted ("misfit") — never attached to a line it does not scan. Lines
+    # that fit their own citation are placed first, so a refrain repeated on
+    # a neighbouring line never pulls a scansion off its own line.
+    #
+    # The fit is a Dice overlap of the two lines' folded words (accents
+    # stripped, u/v and i/j merged, xs → x; two words of 4+ letters that
+    # share their first four letters count as one, which absorbs inflectional
+    # variant readings). Calibrated on the held data: right lines score ≥ 0.5
+    # in all but ~40 heavily variant cases; a correctly placed line scored
+    # against its NEXT passage reaches 0.5 in 111 of 128,401 cases (refrains).
+    FIT = 0.5
+    WINDOW = 3
+    STEM = 4
+
     # One refresh's census (the producer Result shape — a sync/rebuild tail
     # renders it like the links producers' Result). +matched+/+unmatched+ are
     # LINE counts (the honest coverage number the packet demands); +mapped_works+
     # are crosswalked files that resolved ≥1 line, +unmapped_works+ crosswalked
     # files present on disk with no held witness (or no crosswalk entry).
+    # +realigned+ (a subset of matched) are lines joined by text away from
+    # their citation; +misfits+ (a subset of unmatched) are lines whose
+    # citation resolved but whose words fit no passage nearby — both also
+    # censused per file.
     Result = Data.define(:scope, :files, :lines_read, :matched, :unmatched,
-                         :mapped_works, :unmapped_works, :superseded, :malformed_files) do
+                         :mapped_works, :unmapped_works, :superseded, :malformed_files,
+                         :realigned, :misfits, :realigned_by_file, :misfits_by_file) do
       def initialize(files: 0, lines_read: 0, matched: 0, unmatched: 0,
                      mapped_works: 0, unmapped_works: 0, superseded: 0,
-                     malformed_files: [], **rest)
+                     malformed_files: [], realigned: 0, misfits: 0,
+                     realigned_by_file: {}, misfits_by_file: {}, **rest)
         super
       end
+    end
+
+    # Folded words of one verse line (the fit's comparison form).
+    def self.fold_words(text)
+      Normalize.nfc(text.to_s).unicode_normalize(:nfkd).gsub(/\p{M}/, "").downcase
+               .tr("vj", "ui").gsub("xs", "x").gsub(/[^\p{L}\s]/, " ").split
+    end
+
+    # Dice overlap of two folded word lists, in [0, 1].
+    def self.fit(words, other)
+      return 0.0 if words.empty? || other.empty?
+
+      pool = other.dup
+      shared = words.count do |word|
+        index = pool.index { |candidate| same_word?(word, candidate) }
+        index && pool.delete_at(index)
+      end
+      2.0 * shared / (words.size + other.size)
+    end
+
+    def self.same_word?(one, two)
+      one == two || (one.size >= STEM && two.size >= STEM && one[0, STEM] == two[0, STEM])
     end
 
     def initialize(catalog:)
@@ -280,6 +340,8 @@ module Nabu
 
       counts = Hash.new(0)
       malformed = []
+      @realigned_by_file = {}
+      @misfits_by_file = {}
       @doc_cache = {}
       @catalog.transaction do
         counts[:superseded] = Store::Enrichment.supersede!(@catalog, kind: KIND, model: MODEL)
@@ -297,7 +359,9 @@ module Nabu
       Result.new(scope: scope, files: files.size,
                  lines_read: counts[:lines], matched: counts[:matched], unmatched: counts[:unmatched],
                  mapped_works: counts[:mapped_works], unmapped_works: counts[:unmapped_works],
-                 superseded: counts[:superseded], malformed_files: malformed)
+                 superseded: counts[:superseded], malformed_files: malformed,
+                 realigned: counts[:realigned], misfits: counts[:misfits],
+                 realigned_by_file: @realigned_by_file, misfits_by_file: @misfits_by_file)
     end
 
     private
@@ -320,17 +384,90 @@ module Nabu
       doc_urns = tg_work ? held_documents(tg_work) : []
       before = counts[:matched]
 
+      lines = []
       each_line(path) do |citation, payload|
-        counts[:lines] += 1
         citation = "#{book}.#{citation}" if book && citation
-        passage_id = citation && resolve_passage(doc_urns, citation)
-        if passage_id
+        lines << [citation, payload, self.class.fold_words(payload["words"].map { |w| w["text"] }.join(" "))]
+      end
+      counts[:lines] += lines.size
+      placement, realigned, misfits = place_lines(lines, doc_urns)
+
+      # Rows are written in file order, so a rerun is byte-identical.
+      lines.each_with_index do |(_citation, payload, _words), index|
+        if (passage_id = placement[index])
           write_meter(passage_id, payload, counts)
         else
           counts[:unmatched] += 1
         end
       end
+      census_file(File.basename(path), realigned, misfits, counts)
       counts[counts[:matched] > before ? :mapped_works : :unmapped_works] += 1
+    end
+
+    def census_file(name, realigned, misfits, counts)
+      counts[:realigned] += realigned
+      counts[:misfits] += misfits
+      @realigned_by_file[name] = realigned if realigned.positive?
+      @misfits_by_file[name] = misfits if misfits.positive?
+    end
+
+    # The text-checked join (the class note). Returns [placement (line index
+    # → passage_id), realigned count, misfit count]. Pass 1 keeps every line
+    # whose words fit the passage at its own citation; pass 2 joins the rest
+    # by text to the best-fitting unclaimed passage within WINDOW lines of
+    # the same poem, best fit first, nearer line on a tie.
+    def place_lines(lines, doc_urns)
+      placement = {}
+      claimed = {}
+      pending = []
+      resolved = {}
+      lines.each_with_index do |(citation, _payload, words), index|
+        next if citation.nil? || doc_urns.empty?
+
+        own = passage_at(doc_urns, citation)
+        resolved[index] = true if own
+        if own && !claimed[own[0]] && self.class.fit(words, self.class.fold_words(own[1])) >= FIT
+          placement[index] = own[0]
+          claimed[own[0]] = true
+        else
+          pending << index
+        end
+      end
+
+      nearby_fits(lines, pending, doc_urns, claimed).sort.each do |_score, _distance, index, passage_id|
+        next if placement.key?(index) || claimed[passage_id]
+
+        placement[index] = passage_id
+        claimed[passage_id] = true
+      end
+      realigned = pending.count { |index| placement.key?(index) }
+      misfits = pending.count { |index| resolved[index] && !placement.key?(index) }
+      [placement, realigned, misfits]
+    end
+
+    # [-fit, distance, line index, passage_id] for every unclaimed passage
+    # within WINDOW lines of a pending line's citation that its words fit.
+    def nearby_fits(lines, pending, doc_urns, claimed)
+      pending.flat_map do |index|
+        citation, _payload, words = lines[index]
+        neighbours(citation).filter_map do |distance, nearby|
+          found = passage_at(doc_urns, nearby)
+          next if found.nil? || claimed[found[0]]
+
+          score = self.class.fit(words, self.class.fold_words(found[1]))
+          [-score, distance, index, found[0]] if score >= FIT
+        end
+      end
+    end
+
+    # The citations within WINDOW lines of +citation+ in the same poem/book,
+    # each with its distance: "4.2.52" → [1, "4.2.51"], [1, "4.2.53"], ….
+    def neighbours(citation)
+      parent, _dot, line = citation.rpartition(".")
+      number = line.to_i
+      (1..WINDOW).flat_map { |distance| [number - distance, number + distance].map { |n| [distance, n] } }
+                 .select { |_distance, n| n.positive? }
+                 .map { |distance, n| [distance, parent.empty? ? n.to_s : "#{parent}.#{n}"] }
     end
 
     # Yield [citation, payload] for every <line> in one file. citation is
@@ -388,12 +525,12 @@ module Nabu
       end
     end
 
-    # The held passage_id for a citation across a work's editions, or nil when
-    # no held edition carries that line (the citation-mismatch / unheld case).
-    def resolve_passage(doc_urns, citation)
+    # The held [passage_id, text] for a citation across a work's editions, or
+    # nil when no held edition carries that line (the unheld case).
+    def passage_at(doc_urns, citation)
       doc_urns.each do |doc_urn|
-        id = @catalog[:passages].where(urn: "#{doc_urn}:#{citation}").get(:id)
-        return id if id
+        row = @catalog[:passages].where(urn: "#{doc_urn}:#{citation}").get(%i[id text])
+        return row if row
       end
       nil
     end

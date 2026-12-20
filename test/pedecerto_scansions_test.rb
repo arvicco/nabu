@@ -30,17 +30,37 @@ class PedecertoScansionsTest < Minitest::Test
 
   def producer = Nabu::PedecertoScansions.new(catalog: @catalog)
 
+  # The fixture lines' own words, keyed by the Perseus citation each meets
+  # (file basename → book prefix). A held passage is seeded with the text of
+  # the line it carries, because the producer checks that a scansion's words
+  # fit the passage it lands on (the text-checked join).
+  FIXTURE_PREFIX = { "VERG-geor" => nil, "OV-ibis" => nil, "PROP-ele1" => "1" }.freeze
+
+  def self.fixture_line_texts
+    FIXTURE_PREFIX.each_with_object({}) do |(file, prefix), texts|
+      path = File.join(FIXTURES, "allpedecertoscans", "#{file}.xml")
+      Nokogiri::XML(File.read(path)).xpath("//body//line").each do |line|
+        division = line.at_xpath("ancestor::division")&.[]("title")
+        texts[[prefix, division, line["name"]].compact.join(".")] = line.xpath("./word").map(&:text).join(" ")
+      end
+    end
+  end
+
   # Seed a held Perseus-Latin work: one document urn:cts:latinLit:<tg.work>.<ed>
   # (default language lat) with a passage per citation, urn "<doc>:<citation>".
-  def hold_work(tg_work, citations:, edition: "perseus-lat2", language: "lat")
+  # +texts+ maps citation → passage text; by default the fixture line's own
+  # words (a placeholder for a citation the fixtures do not carry).
+  def hold_work(tg_work, citations:, edition: "perseus-lat2", language: "lat", texts: nil)
+    texts ||= self.class.fixture_line_texts
     doc_urn = "urn:cts:latinLit:#{tg_work}.#{edition}"
     document = Nabu::Store::Document.create(source_id: @source.id, urn: doc_urn,
                                             title: tg_work, language: language,
                                             content_sha256: "x", revision: 1, withdrawn: false)
     citations.each_with_index do |citation, index|
+      text = texts.fetch(citation, "verse #{citation}")
       Nabu::Store::Passage.create(document_id: document.id, urn: "#{doc_urn}:#{citation}",
-                                  sequence: index, language: language, text: "verse #{citation}",
-                                  text_normalized: "verse #{citation}", content_sha_raw: "x",
+                                  sequence: index, language: language, text: text,
+                                  text_normalized: text.downcase, content_sha_raw: "x",
                                   revision: 1, withdrawn: false)
     end
   end
@@ -188,6 +208,97 @@ class PedecertoScansionsTest < Minitest::Test
     assert_empty meter_rows
   end
 
+  # --- the text-checked join: an elegy whose two editions number differently -
+
+  # offset/allpedecertoscans/PROP-ele4.xml is REAL upstream (Propertius 4.2,
+  # lines 9-14 and 51-54). The held Perseus edition (perseus-lat3) keeps the
+  # traditional numbering across the line its editor deletes after 4.2.10 —
+  # it has no 4.2.11 — while pedecerto numbers consecutively, so from line 11
+  # on every pedecerto line N is Perseus line N+1. A citation-only join put
+  # the hexameter "Vidi ego labentis…" (pedecerto 53) on the pentameter
+  # "atque Sabina feri contudit arma Tati." (Perseus 4.2.53). The passage
+  # texts below are the held Perseus lines verbatim.
+  OFFSET = File.join(FIXTURES, "offset")
+  PROP4_TEXTS = {
+    "4.2.9" => "at postquam ille suis tantum concessit alumnis,",
+    "4.2.10" => "Vertumnus uerso dicor ab amne deus.",
+    "4.2.12" => "seu, quia uertentis fructum praecepimus anni,",
+    "4.2.13" => "Vertumni rursus credidit esse sacrum.",
+    "4.2.14" => "prima mihi uariat liuentibus uua racemis,",
+    "4.2.15" => "et coma lactenti spicea fruge tumet;",
+    "4.2.50" => "et tu, Roma, meis tribuisti praemia Tuscis,",
+    "4.2.51" => "(unde hodie Vicus nomina Tuscus habet),",
+    "4.2.52" => "tempore quo sociis uenit Lycomedius armis",
+    "4.2.53" => "atque Sabina feri contudit arma Tati.",
+    "4.2.54" => "uidi ego labentis acies et tela caduca,",
+    "4.2.55" => "atque hostis turpi terga dedisse fugae."
+  }.freeze
+
+  def hold_propertius_elegy
+    hold_work(PROP, citations: PROP4_TEXTS.keys, edition: "perseus-lat3", texts: PROP4_TEXTS)
+  end
+
+  def meter_at(citation, edition: "perseus-lat3")
+    passage = @catalog[:passages].first(urn: "urn:cts:latinLit:#{PROP}.#{edition}:#{citation}")
+    row = @catalog[:enrichments].first(passage_id: passage[:id], kind: "meter")
+    row && JSON.parse(row[:payload_json])
+  end
+
+  def test_an_offset_elegy_puts_each_scansion_on_the_line_whose_words_it_carries
+    hold_propertius_elegy
+    result = producer.run("pedecerto", workdir: OFFSET)
+
+    sabina = meter_at("4.2.53")
+    assert_equal "P", sabina["meter"], "atque Sabina feri contudit arma Tati is a pentameter"
+    assert_equal "DD-|DD-", sabina["pattern"]
+    assert_equal "Atque", sabina["words"].first["text"], "the scansion is of the line it sits on"
+    assert_equal "H", meter_at("4.2.54")["meter"], "uidi ego labentis… carries the hexameter"
+    assert_equal "Seu,", meter_at("4.2.12")["words"].first["text"], "pedecerto 11 is Perseus 4.2.12"
+    assert_equal "At", meter_at("4.2.9")["words"].first["text"], "lines before the gap stay on their citation"
+    assert_nil meter_at("4.2.50"), "a held line the trimmed file does not scan carries nothing"
+
+    assert_equal 10, result.lines_read
+    assert_equal 10, result.matched, "every fixture line lands on a held passage"
+    assert_equal 8, result.realigned, "pedecerto 11-14 and 51-54 joined by text, one line on"
+    assert_equal 0, result.misfits
+    assert_equal 0, result.unmatched
+    assert_equal({ "PROP-ele4.xml" => 8 }, result.realigned_by_file)
+  end
+
+  # A scansion whose words fit neither its own citation nor a nearby line is
+  # dropped and counted by file — never attached to a line it does not scan.
+  def test_a_scansion_that_fits_no_nearby_line_is_dropped_and_censused
+    hold_work(GEOR, citations: GEOR_CITATIONS, texts: GEOR_CITATIONS.to_h { [_1, "verse #{_1}"] })
+    result = producer.run("pedecerto", workdir: FIXTURES)
+
+    assert_empty meter_rows, "no scansion is attached to a passage whose words it does not carry"
+    assert_equal 0, result.matched
+    assert_equal 5, result.misfits, "all five Georgics lines resolved by citation but did not fit"
+    assert_equal({ "VERG-geor.xml" => 5 }, result.misfits_by_file)
+    assert_equal 13, result.unmatched, "misfits count among the unmatched lines (8 unheld + 5 misfits)"
+  end
+
+  # The same words on two neighbouring lines (a refrain) never move a
+  # scansion off a citation it already fits.
+  def test_a_scansion_that_fits_its_own_citation_stays_there
+    texts = PROP4_TEXTS.merge("4.2.10" => PROP4_TEXTS["4.2.9"])
+    hold_work(PROP, citations: PROP4_TEXTS.keys, edition: "perseus-lat3", texts: texts)
+    producer.run("pedecerto", workdir: OFFSET)
+
+    assert_equal "At", meter_at("4.2.9")["words"].first["text"]
+    assert_nil meter_at("4.2.10"), "pedecerto 10 (Vertumnus…) fits no held line now; 9's scansion is not duplicated"
+  end
+
+  # The sync tail prints the census: realigned and dropped lines, by file.
+  def test_the_sync_tail_prints_the_mismatch_census
+    hold_propertius_elegy
+    result = producer.run("pedecerto", workdir: OFFSET)
+    tail = Nabu::CLI.new.send(:format_sync_enrichments, result)
+
+    assert_includes tail, "meter 10 lines matched (8 realigned by text: PROP-ele4.xml 8)"
+    assert_includes tail, "0 misfits dropped"
+  end
+
   # --- idempotency / rebuild-equivalence -----------------------------------
 
   def test_rerun_supersedes_and_yields_byte_identical_rows
@@ -215,9 +326,11 @@ class PedecertoScansionsTest < Minitest::Test
     doc_urn = "urn:cts:latinLit:#{GEOR}.perseus-lat2"
     doc = fresh[:documents].insert(source_id: src.id, urn: doc_urn, title: "g", language: "lat",
                                    content_sha256: "x", revision: 1, withdrawn: false)
+    texts = self.class.fixture_line_texts
     GEOR_CITATIONS.each_with_index do |c, i|
       fresh[:passages].insert(document_id: doc, urn: "#{doc_urn}:#{c}", sequence: i, language: "lat",
-                              text: "v", text_normalized: "v", content_sha_raw: "x", revision: 1, withdrawn: false)
+                              text: texts.fetch(c), text_normalized: "v", content_sha_raw: "x",
+                              revision: 1, withdrawn: false)
     end
     Nabu::PedecertoScansions.new(catalog: fresh).run("pedecerto", workdir: FIXTURES)
     rebuilt = fresh[:enrichments].where(kind: "meter").order(:id).map { |r| JSON.parse(r[:payload_json]) }
