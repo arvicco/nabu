@@ -32,6 +32,7 @@ periods:
   "Middle Babylonian":     {band: [-1400, -1100], basis: cdli}
   "Middle Assyrian":       {band: [-1400, -1000], basis: cdli}
   "Neo-Babylonian":        {band: [-626, -539],   basis: cdli}
+  "Neo Babylonian":        {band: [-626, -539],   basis: cdli, note: upstream spelling variant}
   "Late Babylonian":       {band: [-539, 75],     basis: assyriological,
                             note: Achaemenid conquest through the latest dated cuneiform text (an
                               astronomical almanac of 75 CE) — the P16-3 ruling, kept}

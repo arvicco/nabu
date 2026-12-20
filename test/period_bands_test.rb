@@ -24,6 +24,8 @@ class PeriodBandsTest < Minitest::Test
 
   def test_the_ruled_conventions_hold
     assert_equal [-911, -612], table.lookup("Neo-Assyrian")
+    assert_equal [-626, -539], table.lookup("Neo Babylonian"),
+                 "the unhyphenated spelling (an obel catalogue entry) shares the Neo-Babylonian row"
     assert_equal [-312, -63], table.lookup("Seleucid")
     assert_equal [-2340, -2200], table.lookup("Sargonic"), "ebl's label for Old Akkadian"
     assert_equal [-547, -331], table.lookup("Persian"), "ebl's label for Achaemenid"
