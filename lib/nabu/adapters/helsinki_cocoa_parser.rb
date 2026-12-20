@@ -2,6 +2,7 @@
 
 require_relative "../errors"
 require_relative "../normalize"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -82,8 +83,8 @@ module Nabu
       def texts(path)
         state = { file: nil, text: nil, header: nil, page: nil, line: nil, sample: nil, segment: nil }
         texts = {}
-        File.foreach(path, chomp: true).with_index(1) do |raw, number|
-          line = raw.encode("UTF-8", "UTF-8").scrub
+        SourceRead.utf8_lines(path, label: "helsinki").with_index(1) do |raw, number|
+          line = raw.chomp
           if (marker = line.match(MARKER))
             code(marker[1], marker[2].sub(/>+\z/, "").strip, state, texts, number)
           else

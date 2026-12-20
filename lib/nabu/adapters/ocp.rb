@@ -436,7 +436,7 @@ module Nabu
       end
 
       def root_name(path)
-        File.open(path, "rb") do |io|
+        SourceRead.binary_file(path) do |io|
           head = io.read(4096).to_s.force_encoding(Encoding::UTF_8).scrub
           head.sub(/<\?xml[^>]*\?>/, "").sub(/<!DOCTYPE[^>]*>/, "").gsub(/<!--.*?-->/m, "")[/<([A-Za-z][\w:-]*)/, 1]
         end
@@ -504,7 +504,7 @@ module Nabu
         @intros ||= {}
         @intros[dir] ||= begin
           path = File.join(dir, INTROS)
-          File.file?(path) ? JSON.parse(File.read(path)).fetch("documents", {}) : {}
+          File.file?(path) ? JSON.parse(SourceRead.utf8_file(path, label: "ocp intros")).fetch("documents", {}) : {}
         rescue JSON::ParserError
           {}
         end

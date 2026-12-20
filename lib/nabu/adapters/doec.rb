@@ -279,7 +279,9 @@ module Nabu
       end
 
       def cameron_number(path)
-        header = File.foreach(path, "</idno>", encoding: "UTF-8").first.to_s
+        header = SourceRead.binary_file(path) do |io|
+          SourceRead.utf8(io.gets("</idno>").to_s, label: "doec header: #{path}")
+        end
         number = header[%r{<idno>([^<]+)</idno>\z}, 1] or
           raise Nabu::ParseError, "#{path}: no <idno> (Cameron number) in the header"
         number.strip

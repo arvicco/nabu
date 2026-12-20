@@ -114,7 +114,7 @@ module Nabu
         path = File.join(workdir, BOOK_FILE)
         return [] unless File.file?(path)
 
-        books = File.foreach(path, encoding: "UTF-8").filter_map { |line| line[BOOK_DIV, 1] }
+        books = SourceRead.utf8_lines(path, label: "mam").filter_map { |line| line[BOOK_DIV, 1] }
         books.map do |book|
           Nabu::DocumentRef.new(source_id: manifest.id, id: "urn:nabu:mam:#{book.downcase}",
                                 path: File.expand_path(path), metadata: { "book" => book })
