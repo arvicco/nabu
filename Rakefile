@@ -1180,6 +1180,28 @@ namespace :coverage do
   ensure
     catalog&.disconnect
   end
+
+  # The yield record per segment, its printing half (Nabu::Ops::SegmentYield):
+  # the acquisition board's yield table read against the catalog's per-source
+  # counts — passages and entries per segment and per method. Read-only.
+  desc "Passages and entries per acquisition segment and per method, from the board's yield table (read-only)"
+  task :yield do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    require "nabu/ops/segment_yield"
+
+    config = Nabu::Config.load
+    catalog_path = ENV.fetch("CATALOG", config.catalog_path)
+    abort "coverage:yield — no catalog at #{catalog_path}" unless File.file?(catalog_path)
+
+    catalog = Nabu::Store.connect(catalog_path, readonly: true)
+    dir = ENV.fetch("BOARDS_DIR", File.expand_path(".docs", __dir__))
+    report = Nabu::Ops::SegmentYield.new(boards_dir: dir, catalog: catalog).run
+    skipped = "coverage:yield — no yield-record table on the acquisition board at #{dir}; skipped"
+    puts report.skipped ? skipped : report.render
+  ensure
+    catalog&.disconnect
+  end
 end
 
 namespace :bench do
