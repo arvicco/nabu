@@ -2,7 +2,7 @@ doec:   # 02-sources row 38
   adapter: Nabu::Adapters::Doec
   adopted: "2026-12-20"
   axes: [germanic]
-  wired: false   # bin/nabu sync doec — ONE LLDS GET, 27,797,075 B (sha256 pinned in
+  wired: true   # bin/nabu sync doec — ONE LLDS GET, 27,797,075 B (sha256 pinned in
                  # the adapter), ~80 MB unpacked. EXPECT (whole-zip dry parse of the
                  # reader, 2026-12-20) 3,037 docs / 202,251 passages (the corpus
                  # header's "3037 texts, 202251 citations"), 0 errored; skipped by

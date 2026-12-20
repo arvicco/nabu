@@ -2,7 +2,7 @@ helsinki:   # 02-sources row 590
   adapter: Nabu::Adapters::Helsinki
   adopted: "2026-12-20"
   axes: [germanic]
-  wired: false   # bin/nabu sync helsinki — ONE LLDS GET, 9,771,565 B (sha256 pinned in
+  wired: true   # bin/nabu sync helsinki — ONE LLDS GET, 9,771,565 B (sha256 pinned in
                  # the adapter). EXPECT (whole-file dry parse through the adapter,
                  # 2026-12-20) 432 documents (ang 150 · enm 144 · en 138) / 24,065
                  # passages, 0 errored, 0 skipped. Eyeball nabu show

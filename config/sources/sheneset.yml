@@ -2,7 +2,7 @@ sheneset:
   adapter: Nabu::Adapters::Sheneset
   adopted: "2026-12-20"
   axes: [egyptian, biblical]
-  wired: false   # EXPECT (dry parse of the pinned deposit, sha256 c9a9ba23…87d1, 2026-12-20):
+  wired: true   # EXPECT (dry parse of the pinned deposit, sha256 c9a9ba23…87d1, 2026-12-20):
                  # bin/nabu sync sheneset — one 10.7 MB Zenodo download. 56 documents (the
                  # tractate files) / 13,300 passages (13,301 segments, one lacuna-only segment
                  # not citable), 0 errored, 120 skipped by rule (2 curated second encodings,
