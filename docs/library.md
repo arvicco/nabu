@@ -590,6 +590,20 @@ other OT witnesses; a millennium of Syriac prose. The two silver-tier
 corpora never contaminate gold lemma search — `--gold-only` excludes
 them, and every hit carries its tier label.
 
+**`mtaac`** — the MTAAC gold corpus (Machine Translation and Automated
+Analysis of Cuneiform Languages: Christian Chiarcos, Ilya Khait, Émilie
+Pagé-Perron, Niko Schenk and colleagues): Sumerian texts of the Third
+Dynasty of Ur (about 2100–2000 BCE) on CDLI's transliterations,
+annotated word by word — dictionary form with English guide word,
+segmentation into stem and grammatical morphemes, and a tag for case,
+person, number and the verbal prefixes. 371 administrative records
+(receipts, loans, accounts of grain, flour, animals and labour) are
+annotated by hand; about 600 royal and seal inscriptions carry the hand
+annotation of the Electronic Text Corpus of Sumerian Royal Inscriptions
+(Gábor Zólyomi and colleagues), carried onto the CDLI text (977 texts /
+10,461 passages; most of the tablets are also held in `cdli` and
+`oracc`). CC0; credit the MTAAC contributors and ETCSRI.
+
 ## 8s. The Sino axis (`oncoj`, `oncoj-lexicon`, `baxter-sagart`, `tshet-uinh`, `unihan`, `edrdg`, `hdic` + the `ud`/`wiktionary-recon`/`suttacentral` expansions; flipped live in the full rebuild 2026-07-20 — `hdic` alone still held disabled pending the LICENSE-file ruling)
 
 | | |
@@ -875,7 +889,17 @@ rack, grouped:
   Egyptian grain: nomes, villages, topoi; browser-acquired dump with
   full provenance, CC BY-SA). `cigs` — the Cuneiform Inscriptions
   Geographical Site Index (Uppsala): 597 cuneiform-world sites with
-  coordinates and Pleiades/GeoNames/OSM/CDLI ids (CC BY). `nabu-places`
+  coordinates and Pleiades/GeoNames/OSM/CDLI ids (CC BY). `syriaca` —
+  Syriaca.org, the Syriac Reference Portal (Vanderbilt and partners):
+  the Syriac Gazetteer's 3,485 places from Mesopotamia and Syria to
+  Persia, India and the Mediterranean, named in English, Syriac and
+  Arabic (926 with coordinates, 580 with Pleiades ids), with 3,030
+  persons — Syriac authors and the saints of the hagiography — and
+  2,824 works from the Bibliotheca Hagiographica Syriaca and the New
+  Handbook of Syriac Literature. Not texts: the reference layer behind
+  `syriac-corpus`, resolving Syriac and Arabic toponyms on the place
+  card and listing an author's works with the held ones marked (CC BY
+  3.0, some records CC BY 4.0; credit Syriaca.org). `nabu-places`
   — the library's own place-matching decisions registry (sister repo):
   which gazetteer identity each source's verbatim place-name denotes,
   with unlocatable/region/ghost as first-class answers; matched
@@ -2671,9 +2695,10 @@ terms, file by file: PDM + CC BY 4.0, CC BY 4.0 and CC BY-SA 4.0
 
 ## 8bo. The Greek NT apparatus belt, and the piyyut canon
 
-Three word-level editions that put the apparatus AROUND the Greek
-New Testament the library already reads, and the pre-modern layer of
-Hebrew's largest volunteer digitization.
+Word-level editions that put the apparatus AROUND the Greek New
+Testament and the Hebrew Bible the library already reads, the
+lexicons their tags point into, and the pre-modern layer of Hebrew's
+largest volunteer digitization.
 
 **`stepbible-tagnt`** — **27 books / 7,958 verses / 142,095 tagged
 words**: Tyndale House's Translators Amalgamated Greek NT, the only
@@ -2701,6 +2726,40 @@ numbers and a lexical English gloss on every word. CC BY 4.0; the
 UBS MARBLE word-sense columns are permission-only upstream and are
 not taken.
 
+**`stepbible-tahot`** — **39 books / 23,213 verses**: Tyndale House's
+Translators Amalgamated Hebrew Old Testament, the Hebrew-Bible twin of
+`stepbible-tagnt` — the Leningrad Codex as the Westminster Leningrad
+Codex transcribes it, corrected towards the manuscript, every word
+split into prefix, root and suffix and each part tagged with a
+disambiguated extended Strong's number keyed to Brown–Driver–Briggs,
+morphology, an English gloss and, for proper names, the individual
+meant. The Qere is read with the Ketiv beside it; Joshua 21:36–37 and
+part of Nehemiah 7:67 are restored from their parallels, and words the
+Septuagint preserves are put back, each marked. Hebrew and Biblical
+Aramaic. CC BY 4.0, credit Tyndale House and STEPBible.
+
+**`mam`** — **39 books / 23,211 verses**: *Miqra according to the
+Masorah*, Seth (Avi) Kadish's edition of the Hebrew Bible at Hebrew
+Wikisource, which follows the Aleppo Codex and its related manuscripts
+rather than the Leningrad Codex — vowel points, accents, letters and
+the open and closed paragraph breaks are the Aleppo tradition's. Ketiv
+and qere are both given where they differ; notes record the Sephardi,
+Ashkenazi and Yemenite scroll traditions and the large, small and
+suspended letters; the Torah is divided into its 54 weekly portions.
+A second Masoretic text kept beside `oshb` and `bhsa`, never merged
+with them. CC BY-SA 4.0, credit Hebrew Wikisource.
+
+**`stepbible-lexicons`** — **22,717 entries in two shelves**: STEPBible's
+brief lexicons of the extended Strong's numbers the tagged Bibles
+carry — TBESH for Hebrew and Aramaic (11,682) and TBESG for Greek
+(11,035), each entry with its headword, a transliteration, a
+grammatical class, a short English gloss and the links that join
+spellings, Hebrew and Aramaic forms and the several names of one
+person. The Greek definitions are Abbott-Smith's (1922); the Hebrew
+definitions of the abridged Brown–Driver–Briggs are not included,
+their owner asking for permission. CC BY 4.0, credit Tyndale House
+and STEPBible.
+
 **`ben-yehuda`** — **6,043 works / 171,359 passages** by the 206
 pre-modern authors the dump carries (to 1700): Project
 Ben-Yehuda's public-domain dump, pre-modern layer only — Yannai and
@@ -2724,6 +2783,38 @@ quoted texts, verse by verse as the scribes wrote them: unaccented,
 nomina sacra contracted, lacunae marked, every hand of correction
 kept. All 189 join the NT alignment hub beside the held editions.
 CC BY-SA 4.0; credit Alan Bunning and the CNTR.
+
+**`igntp`** — **163 manuscripts / 22,820 verse passages**: the
+International Greek New Testament Project's transcriptions of every
+Greek manuscript of the Epistle to the Ephesians, made for the
+*Editio Critica Maior* (2017–2022) and deposited at the University of
+Birmingham — the papyri P46, P49, P92 and P132; Sinaiticus,
+Alexandrinus, Vaticanus, Ephraemi, Claromontanus and Boernerianus;
+minuscules from the ninth century to the early modern period, the
+commentary manuscripts and the much-cited 33 and 1739 among them; and
+the lectionaries. Each was transcribed twice independently and the
+two reconciled against the images; every verse stands as the scribe
+wrote it, in unaccented Greek with the sacred names contracted, the
+correctors' changes, damaged letters and marginal notes beside it.
+CC BY 4.0, credit the IGNTP and the transcribers each file names; six
+transcriptions (GA 1, 33, 665, 0320, 1240, 1837) carry CC BY-NC-SA in
+their own headers and are held on those terms.
+
+**`ocp`** — **143 editions / 15,175 passages**: the Online Critical
+Pseudepigrapha (Ian W. Scott, with Ken M. Penner) — the Jewish and
+early Christian writings outside the canon that are set in biblical
+times or carry a biblical name: 1 Enoch in Gǝʿǝz with the Qumran
+Aramaic fragments and the Greek and Latin witnesses; 2 Baruch and
+4 Ezra in Syriac and Latin; Jubilees in Hebrew, Greek and Latin; the
+Psalms of Solomon with thirteen Greek manuscripts collated; the
+Testaments of the Twelve Patriarchs, of Abraham, Job, Solomon and
+Adam; the Sibylline Oracles, Joseph and Aseneth, the Letter of
+Aristeas, 3 and 4 Maccabees, the Greek apocalypses of Baruch, Ezra,
+Sedrach and Daniel, the Lives of the Prophets, Psalm 151, and the
+fragments of the Hellenistic Jewish historians and poets. Each
+edition gives the editors' base text with every variant kept under
+its manuscript siglum. CC BY 4.0, credit the Online Critical
+Pseudepigrapha and each edition's editor.
 
 **`ceipp-rongorongo`** — **25 objects / 314 lines / 15,273 coded
 glyphs**: the rongorongo inscriptions of Easter Island — every
@@ -2895,6 +2986,34 @@ Exodus, Cynewulf, the Exeter Book and the Battle of Brunanburh
 codes are decoded to þ, ð and æ. Held for private research under the
 Oxford Text Archive's Academic Use terms (no redistribution).
 
+**`doec`** — the Dictionary of Old English Corpus (Toronto, 2000, ed.
+Antonette diPaolo Healey): the electronic record of everything that
+survives in Old English, 3,037 texts in the editions the Healey–Venezky
+List of Texts names, divided into sentences under Cameron's numbers —
+all of the poetry (Beowulf, the Junius, Vercelli and Exeter books with
+the riddles, the charms and the minor poems) and the prose: Ælfric's
+and Wulfstan's homilies, the anonymous homilies and saints' lives, the
+Old English Bede, Orosius, Boethius and the Pastoral Care, the Gospels
+and the Heptateuch, the Anglo-Saxon Chronicle, the laws from
+Æthelberht to William, more than a thousand charters and wills,
+liturgy, medicine and computus; with the interlinear glosses, the
+Latin–Old English glossaries and the inscriptions (3,037 / 202,251).
+Held for private research only: the Dictionary of Old English asks
+that the corpus not be copied or redistributed without its consent.
+
+**`helsinki`** — the Helsinki Corpus of English Texts, diachronic part
+(Helsinki, 1991; Matti Rissanen with Merja Kytö): about 1.57 million
+words of English from the eighth century to 1710 in 432 text samples —
+Old English charters, laws, Alfred, Ælfric, Wulfstan, the Chronicle
+and the poems; Middle English from the Ormulum and Ancrene Wisse
+through Chaucer and Wyclif to the Paston letters, Malory and Caxton;
+Early Modern English from More and Tyndale through the Authorized
+Version, Shakespeare and the state trials to Pepys, Locke and Behn
+(432 / 24,065). Each sample carries the compilers' header: sub-period,
+dialect, verse or prose, text type, author and audience. Held for
+private research under the Oxford Text Archive's Academic Use terms (no
+redistribution).
+
 **`wulfila`** — Project Wulfila's Gothic Bible after Streitberg's
 edition: the Gospels and the Pauline epistles of Wulfila's
 fourth-century translation, with the Nehemiah fragment, the Skeireins,
@@ -2947,6 +3066,21 @@ village, often the year by the Era of the Martyrs. Sahidic and Bohairic,
 a few wholly Greek, ninth to fourteenth centuries; persons, places and
 roles ride as annotations (263 colophons / 271 passages; 43 dated by
 their own era year). CC BY-NC-SA 4.0 (nc).
+
+**`sheneset`** — the Nag Hammadi Codices in Coptic, as the Sheneset
+project (University of Tsukuba) encodes them: the thirteen papyrus
+books buried in the fourth century and found near Nag Hammadi in
+1945, the largest surviving library of Gnostic and related early
+Christian writings — the Gospels of Thomas, Truth and Philip, the
+Apocryphon of John in three copies, the Sethian revelations
+(Zostrianos, Allogenes, Marsanes), Hermetic treatises and prayers, the
+Sentences of Sextus, the Teachings of Silvanus, and a Coptic version
+of a passage of Plato's Republic (56 tractates / 13,300 passages,
+every tractate but the Prayer of the Apostle Paul). Mostly Sahidic;
+codex I, codex X and the start of codex XI are Lycopolitan. A working
+transcription, not collated with the printed editions and without
+page or line numbers; losses are marked as gaps. The Coptic text is
+public domain, the encoding CC BY 4.0.
 
 **`drat`** — the Database of Ritual and Alchemical Texts (Olivier
 Dufault): a catalogue of Egyptian ritual and alchemical recipes from
@@ -3046,6 +3180,20 @@ it stands in single manuscripts of the 14th to 20th centuries, verse
 by verse where the project has versified it, otherwise column by
 column (170 manuscript transcriptions / 32,630 passages). Drafts; held
 for private research, credited.
+
+**`betamasaheft-manuscripts`** — the manuscript catalogue of Beta
+maṣāḥǝft (Hiob-Ludolf-Zentrum, Hamburg), companion to the works shelf
+`betamasaheft-works` (§8aa): descriptions of Ethiopian and Eritrean
+manuscripts, scrolls, leaves and inscriptions in the churches and
+monasteries of Ethiopia and Eritrea and in libraries from Addis Ababa
+to London, Paris, Rome, Berlin and St Petersburg, with the microfilmed
+EMML and EMIP collections. Each record gives shelf mark and holder,
+the works the manuscript contains, its support, size, layout and
+hands, its additions (ownership notes, land grants, guest texts, magic
+prayers), and its date and place where known; the cataloguers'
+quotations in Gǝʿǝz and Amharic — incipits, explicits, colophons, the
+additions' text — are held as text (20,553 records / 23,380 passages;
+12,625 dated). CC BY-SA 4.0, cite Beta maṣāḥǝft.
 
 **`dsbc`** — the Digital Sanskrit Buddhist Canon (University of the
 West; keyed by the Nagarjuna Institute, Kathmandu), in the TEI
