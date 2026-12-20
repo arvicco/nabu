@@ -44,6 +44,11 @@ module Nabu
   #                                          of each Greek or Demotic excerpt;
   #                                          adapter dry parse 2026-12-13,
   #                                          pre-sync — one blank cell)
+  #   ocp                 12,548 / 15,175   translation (the project's English,
+  #                                          paired by ref from its translation
+  #                                          versions) + translation_fr 12,221
+  #                                          (adapter dry parse 2026-12-20,
+  #                                          pre-sync)
   #   dfhg                 8,274 / 10,185   translation (Müller's Latin of the
   #                                          Greek fragments; a French rendering
   #                                          of the Rosetta Stone — adapter
@@ -87,6 +92,7 @@ module Nabu
       "diccas" => [Spec.new(key: "gloss_en")],
       "ebl" => [ATF_TR],
       "guaman-poma" => [Spec.new(key: "translation")],
+      "ocp" => [Spec.new(key: "translation"), Spec.new(key: "translation_fr")],
       "hittite-glossed" => [Spec.new(key: "trans_de")],
       "ko-wikisource-mk" => [Spec.new(key: "modern")],
       "old-nubian-ud" => [CONLLU_TRANSLATIONS],

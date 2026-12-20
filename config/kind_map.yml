@@ -2018,6 +2018,78 @@ sources:
     # has no fragment sub, so the head alone is claimed. A whole-source
     # declaration, the parse-time mapping call.
     source_kind: historiography
+  ocp:                 # census 2026-12-20: the master tree's 61 books (143 documents), whole dry parse
+    # No genre field upstream; each file is one work, keyed by its file stem
+    # (metadata work), so the fold is one line per work. The house head for
+    # the pseudepigrapha as such — apocalypses, testaments, rewritten-Bible
+    # books — is scripture (the ruled sefaria "Second Temple" →
+    # deuterocanon/pseudepigrapha fold, the Ben Sira "Apocrypha" precedent);
+    # a work whose FORM is another class (a history, a tragedy, a hymn, an
+    # oracle collection, a zodiologion) takes that class instead.
+    metadata: [work]
+    map:
+      "1En": scripture                    # 1 Enoch — apocalypse collection (Watchers, Parables …)
+      "2Bar": scripture                   # 2 Baruch — Jewish apocalypse
+      "3Bar": scripture                   # 3 Baruch — heavenly-journey apocalypse
+      "3Macc": scripture                  # 3 Maccabees — a Septuagint book
+      "4Bar": scripture                   # Paraleipomena Ieremiou — rewritten-Bible narrative
+      "4Ezra": scripture                  # 4 Ezra — Jewish apocalypse (2 Esdras of the Vulgate appendix)
+      "4Macc": scripture                  # 4 Maccabees — philosophical discourse transmitted in the Septuagint
+      "4Q548": scripture                  # Qumran Aramaic dualistic text, genre uncertain upstream — the head
+      #                                     for the corpus as such, no finer claim
+      "5Ezra": scripture                  # 5 Ezra — Christian prophetic prologue to 4 Ezra
+      "6Ezra": scripture                  # 6 Ezra — apocalyptic prophecy, appendix to 4 Ezra
+      "AdamEve": scripture                # Life of Adam and Eve / Apocalypse of Moses — rewritten Genesis
+      "Amram": scripture                  # Visions of Amram — Qumran testament/vision
+      "AndronAsaph": divination/astrology  # zodiac signs assigned to the twelve tribes — astrological treatise
+      "ApDan": scripture                  # Byzantine Apocalypse of Daniel — historicized apocalypse
+      "ApEzra": scripture                 # Greek Apocalypse of Ezra — tour of heaven and Tartarus
+      "ApocrEzek": scripture              # Apocryphon of Ezekiel — prophetic apocryphon (quoted fragments)
+      "ArisEx": historiography            # Aristeas the Exegete — fragment of a history (Job as Jobab)
+      "Aristob": exegesis                 # Aristobulus — allegorical explanation of the Torah to a Ptolemy
+      "Artap": historiography             # Artapanus — romance-like history of the Jews in Egypt
+      "CithDavid": magic/incantation      # David's exorcistic hymn against Saul's demon — an exorcism
+      "ClMal": historiography             # Cleodemus Malchus — fragment of a history (Abraham's sons, Africa)
+      "ConfEsdr": hymn-prayer/prayer      # Confessio Esdrae — Ezra's penitential prayer, transmitted alone
+      "DeAdam": scripture                 # De Adami compositione et nomine — Latin Adam apocryphon
+      "Demetr": historiography            # Demetrius the Chronographer — On the Kings in Judaea
+      "ElMod": scripture                  # Eldad and Modad — lost prophetic book (one quotation)
+      "Esdl": scripture                   # Vision of Ezra — tour-of-hell apocalypse
+      "Eup": historiography               # Eupolemus — On the Kings in Judaea
+      "EzekTrag": literary/drama          # Ezekiel the Tragedian — the Exagoge, a Greek tragedy in iambics
+      "HistRech": scripture               # History of the Rechabites — narrative apocryphon (Zosimus)
+      "JosAsen": scripture                # Joseph and Aseneth — rewritten Genesis 41:45
+      "Jub": scripture                    # Jubilees — rewritten Genesis–Exodus
+      "Justus": historiography            # Justus of Tiberias — Chronicle of the Kings of the Jews
+      "LetAris": literary/narrative       # Letter of Aristeas — narrative of the Septuagint's making
+      "LivPro": hagiography/vita          # Lives of the Prophets — notices of each prophet's life, death, burial
+      "Mois": scripture                   # Assumption (Testament) of Moses — testament/apocalypse
+      "NarrMois": hagiography/vita        # Narratio de Moyse et Josue — BHG 2277, a Byzantine life of Moses
+      "OrJos": scripture                  # Prayer of Joseph — apocryphon (Jacob as archangel Israel)
+      "OrMan": hymn-prayer/prayer         # Prayer of Manasseh — penitential prayer (Ode 12)
+      "OrMois": hymn-prayer/prayer        # Oratio Moysi — Moses' prayer on the day of his death
+      "PhEPoet": literary/poetry          # Philo the Epic Poet — hexameter poem On Jerusalem
+      "Ps-Eup": historiography            # Pseudo-Eupolemus — two historical fragments
+      "Ps151": hymn-prayer/hymn           # Psalm 151 — a psalm (the PsS precedent)
+      "PsHecat": historiography           # Pseudo-Hecataeus — historical work On the Jews
+      "PsOrph": literary/poetry           # Testament of Orpheus — hexameter poem
+      "PsPhoc": literary/wisdom           # Sentences of Pseudo-Phocylides — gnomic wisdom poem
+      "PssSol": hymn-prayer/hymn          # Psalms of Solomon — eighteen psalms (the PsS precedent)
+      "RevEsdr": divination/hemerology    # Revelatio Esdrae — forecasts by the weekday of the Kalends
+      "Sedrach": scripture                # Apocalypse of Sedrach — eschatological dialogue
+      "SibOr": divination/oracle          # Sibylline Oracles — hexameter oracles
+      "T12P": scripture                   # Testaments of the Twelve Patriarchs — testaments
+      "TAbr": scripture                   # Testament of Abraham — testament/apocalypse
+      "TAdam": scripture                  # Testament of Adam — testament (Horarium, Prophecy)
+      "TJob": scripture                   # Testament of Job — testament
+      "TSol": scripture                   # Testament of Solomon — testament (the demons questioned)
+      "Thallus": historiography           # Thallus — fragments of a universal history
+      "Theod": literary/poetry            # Theodotus — epic poem on Shechem
+      "Theoph": historiography            # Theophilus — fragment of a Hellenistic Jewish historian
+      "ThrenSeila": hymn-prayer/lament    # Threnus Seilae — Seila's funeral lament
+      "TracSem": divination/astrology     # Treatise of Shem — zodiacal year-forecasts
+      "VisEl": scripture                  # Vision of Elijah — vision of the punishments of hell
+      "VisKenaz": scripture               # Visio Kenaz — apocalyptic vision fragment
   perseus-latin-treebank:  # census 2026-12-13: the 12 v2.1/Latin files, whole dry parse
     # No genre field upstream; each file is one known work, keyed by its CTS
     # work (metadata cts_work), so the fold is one line per work.

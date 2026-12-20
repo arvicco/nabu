@@ -876,3 +876,13 @@ sources:
     # Tier approximation: most entries are Rabbinic Hebrew, some are Aramaic
     # the asset cannot tell apart.
     heb: { lect: "heb:rab", tier: approximation }
+  ocp:
+    # The Online Critical Pseudepigrapha's Aramaic is Qumran Aramaic in all
+    # three texts that carry it: the Qumran fragments of 1 Enoch (version
+    # title "Qumran Aramaic", the 4QEn manuscripts), 4Q548, and the Visions
+    # of Amram (4Q543–547). That is the registry's arc:bib stage ("Biblical
+    # (Qumran) Aramaic") — the dss precedent above, certain. The source's
+    # Greek, Latin, Syriac, Hebrew and Ge'ez stay bare anchors (Greek staged
+    # by the date-band inference where a version carries its work's
+    # composition date).
+    arc: { lect: "arc:bib", tier: certain }

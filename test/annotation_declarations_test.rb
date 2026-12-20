@@ -57,7 +57,8 @@ class AnnotationDeclarationsTest < Minitest::Test
     "tr-wikisource" => { "transcription" => [:passage, nil, "TeŊRİ: TeG: TeŊRİDE: BOLMuŞ: TÜRK: BİLGE: KaGaN"] },
     "belgu" => { "transcription" => [:passage, nil, "är atïm ...[1] bän"] },
     "dfhg" => { "witness" => [:generic, nil, "Scholiastes Theocriti iin argumento Idyllii XIII:"],
-                "commentary" => [:generic, nil, "Vide fragm. 7 Hecataei Abderitae."] }
+                "commentary" => [:generic, nil, "Vide fragm. 7 Hecataei Abderitae."] },
+    "ocp" => { "variants" => [:passage, "text", "ἐπλήσθη"] }
   }.freeze
 
   # slug => [the adapter as sources.yml configures it, the fixture workdir]
@@ -99,7 +100,8 @@ class AnnotationDeclarationsTest < Minitest::Test
     # The editions' terms keep Belgü's fixture in local/fixtures/belgu/.
     "belgu" => [-> { Nabu::Adapters::Belgu.new },
                 -> { File.join(Nabu::TestSupport.local_fixtures("belgu"), "canonical") }],
-    "dfhg" => rig(Nabu::Adapters::Dfhg, "dfhg")
+    "dfhg" => rig(Nabu::Adapters::Dfhg, "dfhg"),
+    "ocp" => rig(Nabu::Adapters::Ocp, "ocp")
   }.freeze
 
   # Rigs whose fixture bytes live in the gitignored local/fixtures/ — the

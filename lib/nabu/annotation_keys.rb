@@ -74,6 +74,10 @@ module Nabu
   #     (each fragment's witness — the source author and passage, Müller's
   #     Latin lemma — and his commentary; the adapter's dry parse
   #     2026-12-13, pre-sync, not in the totals below)
+  #   ocp                   1,669 / 15,175       variants
+  #     ({unit, lemma, lemma_mss, mss, text} objects — 6,367 witness-tagged
+  #     readings of the critical editions, the passage's own language; the
+  #     adapter's dry parse 2026-12-20, pre-sync, not in the totals below)
   #
   # 31 sources, 2,336,455 layer-bearing passages, 228.5 MB folded layer
   # text (a 194.7 MB lane, trial-built).
@@ -214,7 +218,8 @@ module Nabu
       "lotsawa-house" => [Spec.new(key: "phonetics", fold: :generic)],
       "tr-wikisource" => [Spec.new(key: "transcription")],
       "belgu" => [Spec.new(key: "transcription")],
-      "dfhg" => [Spec.new(key: "witness", fold: :generic), Spec.new(key: "commentary", fold: :generic)]
+      "dfhg" => [Spec.new(key: "witness", fold: :generic), Spec.new(key: "commentary", fold: :generic)],
+      "ocp" => [Spec.new(key: "variants", field: "text")]
     }.freeze
 
     # A layer must carry at least one letter: "*" anchors, bare verse

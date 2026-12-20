@@ -1,0 +1,29 @@
+ocp:
+  adapter: Nabu::Adapters::Ocp
+  adopted: "2026-12-20"
+  # biblical: the Old Testament pseudepigrapha; the Ge'ez 1 Enoch and the
+  # Syriac versions serve the ethiopic and syriac desks through it.
+  axes: [biblical]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual   # one repository, pushed irregularly (last 2026-11-28)
+  # The Online Critical Pseudepigrapha (pseudepigrapha.org; general editors
+  # Ian W. Scott and Ken M. Penner): critical editions of the "Old Testament"
+  # pseudepigrapha with every reading tagged by its witnesses —
+  # github.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha.
+  # FETCH: one sparse GitFetch, cone /static/docs/ + /README.md +
+  # /LICENSE.CC-BY-4.0. Document = one version of a work in one ancient
+  # language (urn:nabu:ocp:<work>.<version>[.<lang>]); passage = one ref
+  # (chapter:verse, fragment.line) with the base text (option 0 of every
+  # unit); the other readings ride "variants", the project's English and
+  # French translations "translation" / "translation_fr".
+  # LICENCE: the repository README (read 2026-12-20): "Text editions and TEI
+  # XML files in static/docs/ — Creative Commons Attribution 4.0
+  # International (CC BY 4.0) … with attribution to the Online Critical
+  # Pseudepigrapha and the individual editor named in each document's
+  # header metadata" → attribution.
+  # EXPECT (dry parse of the master tree, commit bb8b0565, 2026-12-20):
+  # 68 top-level XML files = upstream's reader index of 67 + ApDan_TEI.xml;
+  # 61 books → 143 documents / 15,175 passages, 0 errors (grc 110, lat 22,
+  # syc 5, arc 3, hbo 2, gez 1); 135 skipped by rule (5 twin files, 2
+  # TEI-rooted files, 1 empty version, 127 under tei/ drafts/ backups/);
+  # 6,367 variant readings on 1,669 passages; 83 documents dated.

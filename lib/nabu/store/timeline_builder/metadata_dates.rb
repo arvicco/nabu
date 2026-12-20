@@ -452,6 +452,9 @@ module Nabu
           #                           ANA period_bands rows (precision era); site + region/
           #                           country + the WGS84 pair place it; its findDate is the
           #                           DISCOVERY date (survey year), never a dating claim
+          "ocp" => :structured, # each work's composition span from its introduction (class
+          #                       composition, basis introduction) on the version in the
+          #                       work's original language; 4Q548's manuscript hand (artifact)
           "ogham" => :century_prose,
           "oic-htr" => :structured, # the manuscript's ONP dating: the envelope of every year
           #                           its joined ONP rows name (later hands included), raw =

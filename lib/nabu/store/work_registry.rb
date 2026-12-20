@@ -68,6 +68,11 @@ module Nabu
     #   documents filed (588 excerpts of 25 series — the Ascetic
     #   Discourses 93, Narsai's homilies 81, the Hymns on Nisibis 73 … —
     #   and two works held twice).
+    # - The Online Critical Pseudepigrapha files every version of a work
+    #   (1 Enoch in Ge'ez, Aramaic, Greek and Latin) under the work its own
+    #   file is ("ocp:1En"); a Greek version the TLG canon numbers carries
+    #   that number too (metadata tlg, verified against the held CLLG and
+    #   First1K editions), joining their editions.
     # Where the data cannot say it, config/works.yml declares a holder
     # under a work key with its role and the evidence (the DCLP papyri of
     # the Iliad, the Arabic and Polish Iliads).
@@ -129,7 +134,7 @@ module Nabu
       # urn or a metadata field a rule decodes).
       RUBY_SOURCES = %w[glaux diorisis lasla pta cllg-sc derge-kangyur derge-tengyur e84000
                         coptic-scriptorium oracc doec aspr ycoe
-                        sblgnt macula-greek opengnt stepbible-tagnt].freeze
+                        sblgnt macula-greek opengnt stepbible-tagnt ocp].freeze
       # Cameron's number for one Old English text ("A3.6", "B14.32",
       # "B2.4.2.A"): a YCOE record naming a list or a range bundles several
       # texts in one file and joins nothing.
@@ -314,6 +319,7 @@ module Nabu
           when "doec", "ycoe" then [cameron(parse(json)["cameron_number"])]
           when "aspr" then [cameron(urn.delete_prefix("urn:nabu:aspr:"))&.then { aspr_cameron(_1) }]
           when *NT_BOOK_SOURCES then [nt_book(urn)]
+          when "ocp" then ocp(parse(json))
           else []
           end
         end
@@ -335,6 +341,14 @@ module Nabu
         def nt_book(urn)
           index = NT_BOOKS.index(urn[/:([^:]+)\z/, 1])
           index && format("cts:tlg0031.tlg%03d", index + 1)
+        end
+
+        # The work the version's own file is, and the TLG work a Greek
+        # version carries (class note).
+        def ocp(meta)
+          work = meta["work"].to_s
+          tlg = meta["tlg"].to_s
+          [work.empty? ? nil : "ocp:#{work}", tlg.match?(/\Atlg\d{4}\.tlg\d{3}\z/) ? "cts:#{tlg}" : nil]
         end
 
         def diorisis(meta)

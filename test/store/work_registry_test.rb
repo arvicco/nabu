@@ -167,6 +167,26 @@ module Store
                    holdings("cts:phi0448.phi001"))
     end
 
+    # -- the pseudepigrapha ---------------------------------------------------
+
+    def test_ocp_files_a_works_versions_together_and_a_greek_version_joins_its_tlg_work
+      document("ocp", "urn:nabu:ocp:1en.ethiopic", language: "gez", title: "1 Enoch — Ethiopic",
+                                                   metadata: { "work" => "1En" })
+      document("ocp", "urn:nabu:ocp:1en.greek", language: "grc", title: "1 Enoch — Greek",
+                                                metadata: { "work" => "1En", "tlg" => "tlg1463.tlg001" })
+      document("cllg-freed", "urn:cts:greekLit:tlg1463.tlg001.cllg-grc1", language: "grc", title: "Enoch",
+                                                                          metadata: { "tlg" => "tlg1463.tlg001" })
+      document("ocp", "urn:nabu:ocp:jub.greek", language: "grc", metadata: { "work" => "Jub" })
+      document("ocp", "urn:nabu:ocp:jub.latin", language: "lat", metadata: { "work" => "Jub" })
+      document("ocp", "urn:nabu:ocp:jub.qumran-hebrew", language: "hbo", metadata: { "work" => "Jub" })
+      build
+
+      assert_equal({ "urn:nabu:ocp:1en.ethiopic" => "translation", "urn:nabu:ocp:1en.greek" => "edition",
+                     "urn:cts:greekLit:tlg1463.tlg001.cllg-grc1" => "edition" }, holdings("cts:tlg1463.tlg001"))
+      assert_equal %w[cts:tlg1463.tlg001 ocp:1En], JSON.parse(work("cts:tlg1463.tlg001").fetch(:identifiers))
+      assert_equal 3, holdings("ocp:Jub").size, "the three versions of Jubilees are one work"
+    end
+
     # -- the Kangyur and its translations ------------------------------------
 
     # SBLGNT, Nestle 1904 (macula-greek), OpenGNT and the TAGNT mint one
