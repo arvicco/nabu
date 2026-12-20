@@ -165,7 +165,7 @@ module Query
     def test_search_hits_group_one_per_work_and_citation
       hits = [hit("#{PERSEUS}:1.1"), hit("#{CLLG}:1.1"), hit("#{DIORISIS}:1"), hit("#{PERSEUS}:1.2"),
               hit("urn:nabu:other:1")]
-      groups = Nabu::Query::Works.new(catalog: @catalog).group(hits)
+      groups = Nabu::Query::PassageCopies.new(catalog: @catalog).group(hits)
 
       assert_equal(["#{PERSEUS}:1.1", "#{PERSEUS}:1.2", "urn:nabu:other:1"], groups.map { |group| group.hit.urn })
       first = groups.first

@@ -169,6 +169,31 @@ module Store
 
     # -- the Kangyur and its translations ------------------------------------
 
+    # SBLGNT, Nestle 1904 (macula-greek), OpenGNT and the TAGNT mint one
+    # document per New Testament book under one shared book code
+    # (catalogue 2026-12-20); the TLG numbers the 27 books in that order
+    # (tlg0031.tlg001 Matthew … tlg027 Revelation, the CLLG titles).
+    def test_a_new_testament_book_code_joins_the_tlg_editions_of_the_book
+      document("cllg-freed", "urn:cts:greekLit:tlg0031.tlg001.cllg-grc1", language: "grc",
+                                                                          title: "Evangelium secundum Matthaeum")
+      document("sblgnt", "urn:nabu:sblgnt:matt", language: "grc", title: "ΚΑΤΑ ΜΑΘΘΑΙΟΝ")
+      document("macula-greek", "urn:nabu:macula-greek:matt", language: "grc")
+      document("opengnt", "urn:nabu:opengnt:matt", language: "grc")
+      document("stepbible-tagnt", "urn:nabu:stepbible-tagnt:matt", language: "grc")
+      document("sblgnt", "urn:nabu:sblgnt:rev", language: "grc")
+      document("cllg-freed", "urn:cts:greekLit:tlg0031.tlg027.cllg-grc1", language: "grc",
+                                                                          title: "Apocalypsis Joannis")
+      document("sblgnt", "urn:nabu:sblgnt:intro", language: "grc")
+      build
+
+      assert_equal(%w[urn:cts:greekLit:tlg0031.tlg001.cllg-grc1 urn:nabu:macula-greek:matt urn:nabu:opengnt:matt
+                      urn:nabu:sblgnt:matt urn:nabu:stepbible-tagnt:matt],
+                   holdings("cts:tlg0031.tlg001").keys.sort)
+      assert_equal(%w[urn:cts:greekLit:tlg0031.tlg027.cllg-grc1 urn:nabu:sblgnt:rev],
+                   holdings("cts:tlg0031.tlg027").keys.sort)
+      assert_equal(["edition"], holdings("cts:tlg0031.tlg001").values.uniq)
+    end
+
     def test_a_tohoku_number_joins_the_derge_text_and_its_84000_translation
       document("derge-kangyur", "urn:nabu:derge-kangyur:toh1-1", language: "xct")
       document("e84000", "urn:nabu:e84000:toh1-1", language: "en", title: "The Chapter on Going Forth")

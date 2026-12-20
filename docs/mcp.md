@@ -473,7 +473,13 @@ counts how many of its passages matched) with its best passage urn, `score`,
 `shared_grams`, and the shared **phrase** spans (the grams merged back to
 contiguous text; diacritic-folded — *what* matched, `nabu_show` gives pristine
 text). Only the anchor's own document is excluded — translations self-exclude
-(no shared folded tokens). When the anchor carries gold treebank lemmas,
+(no shared folded tokens). Copies of one passage held in several sources
+(`Query::PassageCopies`: the work registry's work and citation, the alignment
+hub's verse, the same-sentence link) stand once: the anchor's own copies under a
+present-only `anchor.also_held_in`, a hit's copies under its present-only
+`also_held_in`. Hits composed before the anchor — its possible sources — come
+first, flagged present-only `composed_earlier: true` (`Query::Precedence`, the
+one ordering rule; composition dates, never print years). When the anchor carries gold treebank lemmas,
 `lemma_echoes` adds passages sharing ≥2 of its **rare** lemmas
 (re-inflected/reordered allusion verbatim grams miss). Bounded (default 10, max
 50) with an honest note; every hit carries urn, language, license_class, and
@@ -946,7 +952,9 @@ CLI's `--scan`/`--count`: `scan` walks every match of a query or lemma
 through the filters, `count` answers its own `{count, note}` payload with
 restricted license classes held out unless `include_restricted`; a filtered
 page under neither flag is completed by the bounded walk the CLI uses, its
-note naming the walk).
+note naming the walk); the 2026-12-20 bump added nabu_search's `by_work` key
+(additive — the CLI's `--by-work`, plain text search only, refused elsewhere;
+each folded match gains a present-only `also_held_in`).
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |
@@ -967,7 +975,8 @@ Live MCP servers serve the old schema until restarted.
 | Annotation-held translations search | `search --translations` | `nabu_search` `translations: true` — `Query::TranslationSearch`, lang/license/source/axis/limit | **added 2026-10-22** (pinned) |
 | Declared annotation-layer search | `search --annotations` (`Query::AnnotationSearch` — the `Nabu::AnnotationKeys` layers: standardized/regularized spellings, margin notes, footnotes, editors' notes) | `nabu_search` `annotations: true` — `Query::AnnotationSearch`, lang/license/source/axis/limit | **added 2026-11-07** (pinned) |
 | Held-work alignment | `nabu align "Iliad 1.1"` (the work registry fallback, `Query::WorkAlign`) | `nabu_align` — the same `Query::Align#run`, so a ref the curated registry cannot answer resolves through the work registry with no schema change | parity (shared query path) |
-| One hit per work and citation | `search --by-work` (`Query::Works#group`) | — | **documented gap** — MCP exposure pending (a `by_work` key on `nabu_search` would be a schema bump) |
+| One hit per passage held | `search --by-work` (`Query::PassageCopies#group`) | `nabu_search` `by_work: true` — present-only `also_held_in` per match (bump 2026-12-20) | parity (shared query path) |
+| The work before its quotations | `search` (two or more plain words) and `parallels` order (`Query::Precedence`) | `nabu_search` (plain text) and `nabu_parallels` — the same rule, a note clause when it moved the head | parity (shared query path) |
 | The work line on a shown document | `nabu show` work line (`Query::Works#memberships`) | — | **documented gap** — MCP exposure pending (an additive `work` key on `nabu_show`) |
 | Token gloss-line search | `search --gloss-lines` (`Query::GlossLineSearch` — passages whose token glosses match, bhsa/achemenet/aes/tlhdig) | — | **documented gap** — MCP exposure pending (the `translations: true` shape is the template) |
 | Beta Code input | `search --betacode` (query, `--lemma`, `--near` decoded; each decode echoed) | `nabu_search` `betacode: true` — the same `Betacode.decode_query`, decode echoed in a present-only `betacode` key | **added 2026-10-22** (pinned both sides) |

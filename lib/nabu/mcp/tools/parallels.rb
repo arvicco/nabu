@@ -87,32 +87,55 @@ module Nabu
         # hit additionally decomposed; the plain engine otherwise.
         engine = args["explain"] == true ? Query::ParallelsExplain : Query::Parallels
         result = engine.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
-                       .run(urn, limit: limit + 1, lang: args["lang"], license: license, lect: lect)
+                       .run(urn, limit: (limit + 1) * Query::PassageCopies::FOLD_FETCH, lang: args["lang"],
+                                 license: license, lect: lect)
         return urn_not_found(urn) if result.nil?
 
-        render_parallels(result, limit: limit, catalog: catalog, include_restricted: include_restricted)
+        render_parallels(restricted_out(result, include_restricted), limit: limit, catalog: catalog,
+                                                                     fulltext: fulltext)
       end
 
       # -- parallels internals -----------------------------------------------------
 
-      def render_parallels(result, limit:, catalog:, include_restricted:)
-        hits = result.hits
-        echoes = result.lemma_echoes
-        unless include_restricted
-          hits = hits.reject { |hit| EXCLUDED_LICENSE_CLASSES.include?(hit.license_class) }
-          echoes = echoes.reject { |echo| EXCLUDED_LICENSE_CLASSES.include?(echo.license_class) }
-        end
-        shown_hits = hits.first(limit)
+      # The default exclusion BEFORE the fold, so a restricted copy is never
+      # named on an "also held in" list.
+      def restricted_out(result, include_restricted)
+        return result if include_restricted
+
+        result.with(hits: result.hits.reject { |hit| EXCLUDED_LICENSE_CLASSES.include?(hit.license_class) },
+                    lemma_echoes: result.lemma_echoes.reject do |echo|
+                      EXCLUDED_LICENSE_CLASSES.include?(echo.license_class)
+                    end)
+      end
+
+      # Copies of one passage folded (Query::PassageCopies): the anchor's
+      # under anchor.also_held_in, each hit's under its also_held_in; hits
+      # composed before the anchor first (Query::Precedence), flagged
+      # composed_earlier.
+      def render_parallels(result, limit:, catalog:, fulltext:)
+        folded = Query::PassageCopies.new(catalog: catalog, fulltext: fulltext).fold_parallels(result)
+        groups = folded.groups
+        echoes = folded.lemma_echoes
+        shown = groups.first(limit)
         shown_echoes = echoes.first(limit)
-        sources = sources_by_urn(catalog, (shown_hits + shown_echoes).map(&:urn))
+        sources = sources_by_urn(catalog, (shown.map(&:hit) + shown_echoes).map(&:urn))
+        anchor = { urn: result.anchor_urn, document: result.anchor_title }
+        anchor[:also_held_in] = folded.anchor_copies.map(&:urn) unless folded.anchor_copies.empty?
         json(
           type: "parallels",
-          anchor: { urn: result.anchor_urn, document: result.anchor_title },
+          anchor: anchor,
           gram_count: result.gram_count,
-          hits: shown_hits.map { |hit| parallels_hit_payload(hit, sources) },
+          hits: shown.map { |group| parallels_group_payload(group, sources, folded.earlier) },
           lemma_echoes: shown_echoes.map { |echo| lemma_echo_payload(echo, sources) },
-          note: parallels_note(result, hits: hits, echoes: echoes, limit: limit)
+          note: parallels_note(result, hits: groups, echoes: echoes, limit: limit)
         )
+      end
+
+      def parallels_group_payload(group, sources, earlier)
+        payload = parallels_hit_payload(group.hit, sources)
+        payload[:also_held_in] = group.others.map(&:urn) unless group.others.empty?
+        payload[:composed_earlier] = true if earlier.include?(group.hit.urn)
+        payload
       end
 
       def parallels_hit_payload(hit, sources)
@@ -145,7 +168,9 @@ module Nabu
             "#{hits.size} #{hits.size == 1 ? 'parallel' : 'parallels'} from #{result.gram_count} grams"
           end,
           "evidence spans are the diacritic-folded shared phrases (WHAT matched); nabu_show gives pristine text",
-          "each hit is one document (duplicate witnesses grouped; loci = matching passages); " \
+          "each hit is one passage held (copies in other sources listed under also_held_in, the " \
+          "anchor's own copies under anchor.also_held_in; loci = matching passages of its document); " \
+          "hits composed before the anchor — its possible sources — come first, flagged composed_earlier; " \
           "PRESERVE the license fields when quoting"
         ]
         unless echoes.empty?

@@ -62,13 +62,53 @@ class WorksCommandTest < Minitest::Test
       Nabu::Query::Search::Result.new(urn: "#{urn}:1.1", language: "grc", text: "", snippet: "μῆνιν ἄειδε",
                                       document_title: nil, license_class: "open")
     end
-    groups = Nabu::Query::Works.new(catalog: @catalog).group(hits)
+    groups = Nabu::Query::PassageCopies.new(catalog: @catalog).group(hits)
     out = render(:print_search_results, groups.map(&:hit), groups: groups)
 
     assert_match(/^#{Regexp.escape(PERSEUS)}:1\.1 \[grc\]$/, out)
     refute_match(/^#{Regexp.escape(CLLG)}:1\.1 \[grc\]$/, out)
     assert_match(/^  = Iliad 1\.1 — also 1: #{Regexp.escape(CLLG)}:1\.1$/, out)
-    assert_match(/^note: --by-work: one hit per work and citation \(1 more hit folded under them\)$/, out)
+    assert_match(/^note: --by-work: one hit per passage held \(1 more hit folded under them\)$/, out)
+  end
+
+  def parallel_hit(urn, score)
+    Nabu::Query::Parallels::Hit.new(urn: urn, language: "grc", document_title: nil, license_class: "open",
+                                    score: score, shared_gram_count: 9, loci: 1, evidence: ["μηνιν αειδε θεα"])
+  end
+
+  # `parallels`: the anchor's copies on one "also held in" line, a hit's
+  # copies under it, the hit composed before the anchor marked and first.
+  def test_parallels_print_the_copies_on_one_line_and_mark_the_earlier_text
+    result = Nabu::Query::Parallels::Result.new(anchor_urn: "#{PERSEUS}:1.1", anchor_title: "Iliad", gram_count: 3,
+                                                hits: [], lemma_echoes: [])
+    source = Nabu::Query::Works::Group.new(hit: parallel_hit("urn:d:older:1", 0.2), key: nil, title: nil,
+                                           citation: nil, others: [parallel_hit("urn:d:older-copy:1", 0.2)])
+    later = Nabu::Query::Works::Group.new(hit: parallel_hit("urn:d:later:1", 0.4), key: nil, title: nil,
+                                          citation: nil, others: [])
+    folded = Nabu::Query::PassageCopies::FoldedParallels.new(
+      anchor_copies: [parallel_hit("#{CLLG}:1.1", 0.5)], groups: [source, later], lemma_echoes: [],
+      earlier: ["urn:d:older:1"]
+    )
+    out = render(:print_parallels, result, urn: "#{PERSEUS}:1.1", long: false, folded: folded, limit: 15)
+
+    assert_match(/^  also held in 1: #{Regexp.escape(CLLG)}:1\.1$/, out)
+    assert_match(/^urn:d:older:1 \[grc\]  score 0\.20 · 9 grams · composed earlier$/, out)
+    assert_match(/^    = also 1: urn:d:older-copy:1$/, out)
+    assert_match(/^urn:d:later:1 \[grc\]  score 0\.40 · 9 grams$/, out)
+    assert_operator out.index("urn:d:older:1"), :<, out.index("urn:d:later:1")
+    assert_match(/^2 parallels from 3 grams/, out)
+    assert_match(/^note: copies of one passage .* texts composed before the anchor .* come first$/, out)
+  end
+
+  def test_search_names_the_rule_when_it_moved_the_head_of_the_page
+    hits = [CLLG].map do |urn|
+      Nabu::Query::Search::Result.new(urn: "#{urn}:1.1", language: "grc", text: "", snippet: "μῆνιν ἄειδε",
+                                      document_title: nil, license_class: "open")
+    end
+    out = render(:print_search_results, hits, precedence: true)
+
+    assert_match(/^note: the earliest-composed text holding these words as one phrase leads/, out)
+    refute_match(/earliest-composed/, render(:print_search_results, hits))
   end
 
   def test_by_work_refuses_the_lanes_it_does_not_group

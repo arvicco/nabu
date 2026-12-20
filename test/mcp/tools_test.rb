@@ -2694,6 +2694,63 @@ module MCP
       assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_parallels", {}) }
     end
 
+    # Copies of one passage (Query::PassageCopies) and the precedence rule
+    # (Query::Precedence): the anchor's other edition stands under
+    # anchor.also_held_in, never as a hit; a hit composed before the anchor
+    # leads, flagged composed_earlier.
+    def seed_copied_parallels
+      perseus = make_document(urn: "urn:cts:greekLit:tlg0012.tlg002.perseus-grc2", title: "Odyssey")
+      make_passage(perseus, urn: "#{perseus.urn}:1.1", text: PROEM, sequence: 0)
+      cllg = make_document(urn: "urn:cts:greekLit:tlg0012.tlg002.cllg-grc1", title: "Odyssea")
+      make_passage(cllg, urn: "#{cllg.urn}:1.1", text: PROEM, sequence: 0)
+      later = make_document(urn: "urn:d:pol", title: "Histories")
+      make_passage(later, urn: "urn:d:pol:1", text: "φησιν #{PROEM}", sequence: 0)
+      earlier = make_document(urn: "urn:d:older", title: "Older")
+      make_passage(earlier, urn: "urn:d:older:1", text: "ὡς #{PROEM} ἐκ", sequence: 0)
+      { perseus => -800, later => -150, earlier => -900 }.each do |doc, year|
+        @catalog[:document_axes].insert(document_id: doc.id, not_before: year, not_after: year, axis_source: "test",
+                                        date_class: "composition")
+      end
+      Nabu::Store::WorkRegistry.rebuild!(catalog: @catalog,
+                                         declared: Nabu::Store::WorkRegistry::Declared.new(holders: []))
+      rebuild!
+    end
+
+    def test_parallels_fold_the_anchors_copies_and_lead_with_the_earlier_text
+      seed_copied_parallels
+      body = payload(call("nabu_parallels", { "urn" => "urn:cts:greekLit:tlg0012.tlg002.perseus-grc2:1.1" }))
+
+      assert_equal ["urn:cts:greekLit:tlg0012.tlg002.cllg-grc1:1.1"], body.dig("anchor", "also_held_in")
+      assert_equal(["urn:d:older:1", "urn:d:pol:1"], body["hits"].map { |hit| hit["urn"] })
+      assert_equal([true, nil], body["hits"].map { |hit| hit["composed_earlier"] })
+      assert_match(/composed before the anchor/, body["note"])
+    end
+
+    def test_search_leads_with_the_earliest_holder_of_the_phrase_and_folds_by_work
+      seed_copied_parallels
+      quote = make_document(urn: "urn:d:quote", title: "Quote")
+      make_passage(quote, urn: "urn:d:quote:1", text: "ἄνδρα μοι", sequence: 0)
+      @catalog[:document_axes].insert(document_id: quote.id, not_before: 200, not_after: 200, axis_source: "test",
+                                      date_class: "composition")
+      rebuild!
+      body = payload(call("nabu_search", { "query" => "ἄνδρα μοι", "by_work" => true }))
+      urns = body["matches"].map { |match| match["urn"] }
+
+      assert_equal "urn:d:older:1", urns.first, "the earliest-composed holder of the phrase leads"
+      assert_includes urns, "urn:d:quote:1"
+      odyssey = body["matches"].find { |match| match["urn"].include?("tlg0012.tlg002") }
+      assert_equal 1, odyssey.fetch("also_held_in").size, "the other Odyssey edition folds under the first"
+      assert_match(/earliest-composed text holding these words/, body["note"])
+      assert_match(/by_work: one hit per passage held/, body["note"])
+    end
+
+    def test_search_refuses_by_work_outside_plain_text
+      seed_corpus
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_search", { "lemma" => "μῆνις", "by_work" => true })
+      end
+    end
+
     def test_parallels_unknown_urn_is_a_graceful_note
       seed_parallels
       result = call("nabu_parallels", { "urn" => "urn:d:nope:1" })

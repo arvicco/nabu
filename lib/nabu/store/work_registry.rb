@@ -25,6 +25,11 @@ module Nabu
     #   tlg_author/tlg_id, PTA in tlg (beside its own pta urn), LASLA's code
     #   maps through the same table the same-sentence identity reads
     #   (config/same_sentence.yml lasla_works).
+    # - New Testament book codes: SBLGNT, Nestle 1904 (macula-greek),
+    #   OpenGNT and the STEPBible TAGNT mint one document per book under
+    #   one shared code ("urn:nabu:sblgnt:matt"); the TLG numbers the 27
+    #   books in canonical order (tlg0031.tlg001 Matthew … tlg027
+    #   Revelation), so the code names the CTS work (NT_BOOKS).
     # - Patristic clavis numbers: PTA's cpg and Pinakes oeuvre id, the
     #   Sources Chrétiennes volumes' CPG and pinakes identifiers.
     # - Tohoku numbers: the Degé Kangyur/Tengyur text and 84000's English
@@ -111,7 +116,8 @@ module Nabu
       # Sources read row by row in Ruby (small; their identity lives in the
       # urn or a metadata field a rule decodes).
       RUBY_SOURCES = %w[glaux diorisis lasla pta cllg-sc derge-kangyur derge-tengyur e84000
-                        coptic-scriptorium oracc doec aspr ycoe].freeze
+                        coptic-scriptorium oracc doec aspr ycoe
+                        sblgnt macula-greek opengnt stepbible-tagnt].freeze
       # Cameron's number for one Old English text ("A3.6", "B14.32",
       # "B2.4.2.A"): a YCOE record naming a list or a range bundles several
       # texts in one file and joins nothing.
@@ -121,6 +127,13 @@ module Nabu
       # georne" is ASPR A8.1 and DOE A8) — mapped, never joined by the
       # colliding A8.1.
       ASPR_CAMERON = { "A8.1" => "A8", "A8.2" => "A8.1" }.freeze
+      # The per-book New Testament editions and the book codes their urns
+      # share, in the TLG's canonical order: the code at index i is
+      # tlg0031.tlg(i+1) (the CLLG editions' titles: tlg001 Evangelium
+      # secundum Matthaeum … tlg027 Apocalypsis Joannis).
+      NT_BOOK_SOURCES = %w[sblgnt macula-greek opengnt stepbible-tagnt].freeze
+      NT_BOOKS = %w[matt mark luke john acts rom 1cor 2cor gal eph phil col 1thess 2thess 1tim 2tim titus phlm
+                    heb jas 1pet 2pet 1john 2john 3john jude rev].freeze
       CTS_URN = /\Aurn:cts:[^:]+:([^.:]+)\.([^.:]+)\./
       CANONICAL_GROUP = /\A(?:tlg|phi|stoa)\d/
       GROUP_LANGUAGE = { "tlg" => "grc", "pta" => "grc", "phi" => "lat", "stoa" => "lat" }.freeze
@@ -276,6 +289,7 @@ module Nabu
           when "oracc" then [urn[/:([PQ]\d{6})\z/, 1]&.then { "urn:nabu:cdli:#{_1.downcase}" }]
           when "doec", "ycoe" then [cameron(parse(json)["cameron_number"])]
           when "aspr" then [cameron(urn.delete_prefix("urn:nabu:aspr:"))&.then { aspr_cameron(_1) }]
+          when *NT_BOOK_SOURCES then [nt_book(urn)]
           else []
           end
         end
@@ -292,6 +306,11 @@ module Nabu
 
           @excerpts << id unless part.empty?
           ["cts:tlg#{author}.tlg#{work}"]
+        end
+
+        def nt_book(urn)
+          index = NT_BOOKS.index(urn[/:([^:]+)\z/, 1])
+          index && format("cts:tlg0031.tlg%03d", index + 1)
         end
 
         def diorisis(meta)

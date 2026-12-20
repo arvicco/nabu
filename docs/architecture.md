@@ -566,8 +566,9 @@ work_documents(work_id, document_id, role, basis)  -- pk (work_id, document_id),
    -- Written by Store::WorkRegistry, wholesale (both rebuild flavors,
    -- builders:refresh, `rake builders:works`; a builder file, its config
    -- readers works.yml + same_sentence.yml in the builders digest). Read
-   -- by `nabu align` (Query::WorkAlign), `search --by-work` and the
-   -- `nabu show` work line (Query::Works).
+   -- by `nabu align` (Query::WorkAlign), the passage copies
+   -- (Query::PassageCopies: `search --by-work`, `parallels`), the
+   -- precedence dates (Query::Precedence) and the `nabu show` work line.
 ```
 
 **The write-time doctrine (P42-0):** anything O(corpus) runs at write time;
@@ -1096,10 +1097,28 @@ citation starts before it in the same parent with a later one after it
 attested". Witnesses cite their own lines and are not aligned; ranges are
 refused for now. The MCP `nabu_align` shares the path. `search --by-work`
 (plain text search) fetches five ranked hits per requested one and folds
-them one per (work, citation), the first ranked hit standing for its group
-with the others named under it; default output is unchanged. `nabu show`
+them one per passage held, the first ranked hit standing for its group
+with the others named under it. `nabu show`
 prints a work line under a document or passage: the work, this document's
-role, and the other holdings (capped, "… and N more").
+role, and the other holdings (capped, "… and N more"). The per-book New
+Testament editions (SBLGNT, Nestle 1904, OpenGNT, the TAGNT) file under
+tlg0031.tlgNNN by their shared book code (`WorkRegistry::NT_BOOKS`).
+
+**Copies of one passage and the source before its quotations.**
+`Query::PassageCopies` joins, transitively, three derived identities — the
+registry's work and citation, the alignment hub's verse (`alignment_refs`),
+and the same-sentence link (group key AND a shared `SentenceIdentity`
+token) — into "the same passage held elsewhere". `parallels` (CLI and MCP)
+folds the anchor's copies onto one "also held in" line and each hit's copies
+under it; `search --by-work` / `nabu_search by_work` fold the same way.
+`Query::Precedence` holds the one ordering rule, with its reasoning: a text
+cannot quote what was written after it, so in `parallels` the hits composed
+before the anchor lead, and in a search of two or more plain words the
+earliest-composed holder of the phrase leads (composition date — else
+artifact, else silver — never an edition year; an undated document takes
+its registry work's composition date). Both are read-time, query-layer only:
+the batch parallels miner's code closure (`query/parallels.rb`, `search.rb`)
+is untouched, so mined stamps stay valid.
 
 ## 11. The dictionary shelf — lexica as data (P11-4)
 

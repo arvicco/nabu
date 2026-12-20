@@ -254,12 +254,28 @@ module Nabu
                                 "match counted, never sampled; restricted license classes stay out " \
                                 "of the total unless include_restricted. Query or lemma; not with " \
                                 "near/words/scan." },
+          by_work: { type: "boolean", default: false,
+                     description: "One hit per passage held (the CLI's search --by-work): the hits a " \
+                                  "work's other editions, translations and excerpts give at the same " \
+                                  "citation, the same aligned verse in another witness and the same gold " \
+                                  "sentence in another treebank fold under the first, listed in its " \
+                                  "present-only `also_held_in`. Plain text search only (query, not lemma/" \
+                                  "near/scan/count/words or a lane)." },
           limit: { type: "integer", minimum: 1, maximum: SEARCH_MAX_LIMIT,
                    default: SEARCH_DEFAULT_LIMIT, description: "Maximum hits returned." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
         },
         additionalProperties: false
       }.freeze
+
+      # nabu_search reads this many ranked hits per shown hit under
+      # by_work before folding them one per passage held (the CLI's
+      # BY_WORK_FETCH): a fetch multiplier, not a corpus census.
+      SEARCH_BY_WORK_FETCH = 5
+
+      # The by_work note clause: what folded and how.
+      BY_WORK_NOTE = "by_work: one hit per passage held — the copies other sources hold (the same work at the " \
+                     "same citation, the same aligned verse, the same gold sentence) are listed under also_held_in"
 
       # The search lanes (fuzzy / translations / sense): each composes with
       # exactly the args its CLI flag composes with (the MCP-available
@@ -377,17 +393,24 @@ module Nabu
 
         limit = clamp(args["limit"], default: SEARCH_DEFAULT_LIMIT, max: SEARCH_MAX_LIMIT)
         window = clamp(args["window"], default: SEARCH_DEFAULT_WINDOW, max: SEARCH_MAX_WINDOW, min: 0)
+        plain = mode == :text && near.nil? && walk.nil? && !words
+        by_work = search_by_work?(args, plain)
+        precedence = plain && Query::Precedence.phrase(term, args["lang"])
+        fetch = (limit + 1) * [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
         results, incomplete, rank_note, meter_note, words_note, word_grain, place_note =
           run_search(mode, term, catalog: catalog, fulltext: fulltext, near: near,
                                  window: window, lang: args["lang"], license: license,
-                                 limit: limit + 1, morph: morph, from: from, to: to, place: place,
+                                 limit: fetch, morph: morph, from: from, to: to, place: place,
                                  kind: kind, facets: facets, meter: meter, meter_pattern: meter_pattern, words: words,
                                  lect: lect, lects: lects, script: script, date_basis: date_basis, gloss: gloss,
                                  source: source, sources: sources, scan: walk == :scan)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
+        results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
+                                                         fulltext: fulltext, limit: limit,
+                                                         precedence: precedence && rank_note.nil?, by_work: by_work)
         render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
                                meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
-                               place_note: place_note)
+                               place_note: place_note, groups: groups, precedence: moved)
       rescue Query::MorphFacets::Error, Query::TokenGlosses::Error => e
         raise InvalidArguments, e.message
       end
@@ -900,8 +923,37 @@ module Nabu
         [lect, lects]
       end
 
+      # by_work (the CLI's --by-work): plain text search only — refused,
+      # never ignored, on a lemma/near/scan/words call.
+      def search_by_work?(args, plain)
+        return false unless args["by_work"] == true
+        raise InvalidArguments, "by_work groups plain text search hits — not lemma/near/scan/words" unless plain
+
+        true
+      end
+
+      # The ranked page under the precedence rule (Query::Precedence: the
+      # earliest-composed holder of a quoted phrase first) and, with
+      # by_work, folded one per passage held (Query::PassageCopies).
+      # Returns [results cut to limit + 1, groups or nil, whether the rule
+      # moved the head of the page].
+      def order_and_fold(results, term:, lang:, catalog:, fulltext:, limit:, precedence:, by_work:)
+        return [results.first(limit + 1), nil, false] unless precedence || by_work
+
+        copies = Query::PassageCopies.new(catalog: catalog, fulltext: fulltext)
+        ordered = if precedence
+                    Query::Precedence.search_order(results, query: term, lang: lang, catalog: catalog,
+                                                            copies: copies)
+                  else
+                    results
+                  end
+        groups = by_work ? copies.group(ordered).first(limit + 1) : nil
+        shown = groups ? groups.map(&:hit) : ordered.first(limit + 1)
+        [shown, groups, shown.first&.urn != results.first&.urn]
+      end
+
       def render_search(results, limit:, catalog:, incomplete: nil, rank_note: nil, meter_note: nil,
-                        word_grain: nil, word_grain_note: nil, place_note: nil)
+                        word_grain: nil, word_grain_note: nil, place_note: nil, groups: nil, precedence: false)
         # P54-4, present-only keys (additive to the frozen shape): word_grain
         # marks a page the Tibetan word-grain filter actually thinned
         # (filtered-out hits are simply absent); word_grain_note mirrors the
@@ -931,7 +983,15 @@ module Nabu
         note = "#{note} — #{meter_note}" if meter_note
         note = "#{note} — #{place_note}" if place_note
         note = "#{note} — #{incomplete}" if incomplete
-        json({ matches: shown.map { |result| match_payload(result, sources) }, note: note }.merge(extra))
+        note = "#{note} — #{Query::Precedence::SEARCH_NOTE}" if precedence
+        note = "#{note} — #{BY_WORK_NOTE}" if groups
+        folded = groups.to_a.to_h { |group| [group.hit.urn, group.others.map(&:urn)] }
+        matches = shown.map do |result|
+          payload = match_payload(result, sources)
+          also = folded[result.urn]
+          also.nil? || also.empty? ? payload : payload.merge(also_held_in: also)
+        end
+        json({ matches: matches, note: note }.merge(extra))
       end
 
       def match_payload(result, sources)
