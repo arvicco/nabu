@@ -2090,6 +2090,19 @@ sources:
       "TracSem": divination/astrology     # Treatise of Shem — zodiacal year-forecasts
       "VisEl": scripture                  # Vision of Elijah — vision of the punishments of hell
       "VisKenaz": scripture               # Visio Kenaz — apocalyptic vision fragment
+  perseus-anglit:      # census 2026-12-20: 2 documents — Klaeber's Beowulf and its English translation
+    # No genre field upstream (no textClass, no keywords; the perseus-latin
+    # precedent). The source is one known work: the heroic poem is epic
+    # narrative verse, and the translation takes the work's kind. A
+    # whole-source declaration, the parse-time mapping call.
+    source_kind: literary/narrative/epic
+  perseus-farsilit:    # census 2026-12-20: 2 documents — the Divan of Hafez and its English translation
+    # No genre field upstream. The source is one known work: the Divan is
+    # chiefly ghazals, and the held Persian poetry source folds its ghazals
+    # to the lyric head (ganjoor "غزلیات" below), so the Divan takes the same
+    # head; the translation takes the work's kind. A whole-source
+    # declaration, the parse-time mapping call.
+    source_kind: literary/poetry/lyric
   perseus-latin-treebank:  # census 2026-12-13: the 12 v2.1/Latin files, whole dry parse
     # No genre field upstream; each file is one known work, keyed by its CTS
     # work (metadata cts_work), so the fold is one line per work.

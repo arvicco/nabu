@@ -1,6 +1,6 @@
 sources:
   perseus-farsilit:   # P95-4
-    kind: {posture: pending, note: "candidate: TEI textClass ingestion (unruled)"}
+    # kind: machine-postured (kind_map source_kind literary/poetry/lyric).
     lect: {posture: identity, note: "fas IS Persian (codemap → the bare fa
         anchor) — Hafez; fa:cls [1200, 1906] exists (PR #45), and Hafez
         sits squarely inside it — the stage claim is a one-rule candidate

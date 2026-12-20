@@ -1,6 +1,6 @@
 sources:
   perseus-anglit:   # P95-4
-    kind: {posture: pending, note: "candidate: TEI textClass ingestion (unruled)"}
+    # kind: machine-postured (kind_map source_kind literary/narrative/epic).
     lect: {posture: identity, note: "ang IS Old English (the aspr mold);
         Klaeber's Beowulf beside the held ASPR witness — second edition,
         never merged; the eng lane is the aligned translation"}

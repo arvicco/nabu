@@ -1147,6 +1147,15 @@ class KindsTest < Minitest::Test
     assert_equal ["oratory"], shipped.normalize("noscemus", "Oration")
   end
 
+  # The two single-work Perseus sources: no genre field upstream (no
+  # textClass), each the edition and translation of one known work — a
+  # whole-source declaration replaces the old pending posture.
+  def test_shipped_single_work_perseus_sources_declare_their_kind
+    shipped = shipped_kinds
+    assert_equal "literary/narrative/epic", shipped.source_kind("perseus-anglit")
+    assert_equal "literary/poetry/lyric", shipped.source_kind("perseus-farsilit")
+  end
+
   def shipped_kinds
     Nabu::Kinds.load(
       classes_path: File.expand_path("../config/kind_classes.yml", __dir__),
