@@ -180,12 +180,12 @@ module Nabu
                        carry a manifest collection segment (local-library);
                        an honest miss elsewhere, exit 0.
         --loans [CODE] the language-contact lens (P34-2, the stored P17-1
-                       per-passage loan-token counts — no reparse). Bare:
-                       the census, one row per loan-origin code (tokens/
-                       passages/docs, token order). With CODE: the documents
-                       carrying such loan tokens, most-saturated first,
-                       honoring --limit. An honest miss on shelves without
-                       the layer, exit 0.
+                       per-passage loan-token counts — no reparse), always
+                       of one SOURCE. No CODE: the source's census, one row
+                       per loan-origin code (tokens/passages/docs, token
+                       order). With CODE: the documents carrying such loan
+                       tokens, most-saturated first, honoring --limit. An
+                       honest miss on shelves without the layer, exit 0.
 
       Examples:
         nabu list                                # the census, every shelf
@@ -213,8 +213,8 @@ module Nabu
     option :collections, type: :boolean, default: false,
                          desc: "Collection → document count for manifest-collection shelves"
     option :loans, type: :string, banner: "[CODE]", lazy_default: "",
-                   desc: "The loan-origin census (bare), or the documents carrying CODE loan tokens, " \
-                         "most-saturated first (P17-1 annotations — Coptic Scriptorium)"
+                   desc: "With a SOURCE: the loan-origin census (no CODE), or the documents carrying " \
+                         "CODE loan tokens, most-saturated first (P17-1 annotations — Coptic Scriptorium)"
     option :sources, type: :boolean, default: false,
                      desc: "The one-page grouped map: every source's description under family headers"
     option :limit, type: :numeric, default: Nabu::Query::List::DEFAULT_LIMIT,
@@ -388,6 +388,12 @@ module Nabu
         end
         if modes.size > 1
           raise Thor::Error, "list: give one of --documents, --entries, --collections, --loans per invocation"
+        end
+        if slug.empty? && modes == [:loans]
+          # A library-wide loans census would read every passage's
+          # annotations — not a desk command; the census is per source.
+          raise Thor::Error, "list: give a SOURCE with --loans — the census reads one source's loan " \
+                             "annotations (nabu list coptic-scriptorium --loans)"
         end
         raise Thor::Error, "list: give a SOURCE with --#{modes.first}" if slug.empty? && modes.any?
         if options[:"export-source-dossiers"] && (!slug.empty? || modes.any?)

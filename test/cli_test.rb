@@ -1879,12 +1879,23 @@ class CLITest < Minitest::Test
     end
   end
 
+  # The help promised a "census (bare)" that `list --loans` alone refused:
+  # the census is one SOURCE's, and the help and the refusal now say so.
+  def test_list_loans_help_names_the_source_it_needs
+    out, = capture_io { Nabu::CLI.command_help(Thor::Base.shell.new, "list") }
+    flat = out.gsub(/\s+/, " ")
+
+    assert_match(/--loans=\[CODE\]\] # With a SOURCE: the loan-origin census/, flat)
+    refute_match(/The loan-origin census \(bare\)/, flat)
+  end
+
   def test_list_loans_flag_guards
     with_loans_corpus do |config|
       with_config(config) do
         _out, err, status = run_cli(%w[list --loans])
         assert_equal 1, status
         assert_match(/give a SOURCE/, err)
+        assert_match(/reads one source's loan annotations.*nabu list coptic-scriptorium --loans/, err)
 
         _out, err, status = run_cli(%w[list cs --loans grc --documents])
         assert_equal 1, status
