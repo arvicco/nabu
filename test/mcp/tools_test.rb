@@ -2076,7 +2076,10 @@ module MCP
       assert_equal 2, perseus.fetch("documents")
       assert_equal 4, perseus.fetch("passages")
       assert_match(/2026-07-01/, perseus.fetch("last_sync_at").to_s)
-      assert_equal({ "grc" => 3, "eng" => 1 }, body.fetch("languages"))
+      # One language, one code: the stored eng folds under the registry's
+      # en, and languages_stored names the code the row sums.
+      assert_equal({ "grc" => 3, "en" => 1 }, body.fetch("languages"))
+      assert_equal({ "en" => ["eng"] }, body.fetch("languages_stored"))
       assert_equal({ "open" => 4 }, body.fetch("license_classes"))
     end
 
@@ -2140,7 +2143,7 @@ module MCP
       # The visible NULL-language passage rides as the "" key (a nil hash key
       # serialized by JSON.generate) — the excluded source's NULL passage must
       # NOT leak into it.
-      assert_equal({ "grc" => 3, "eng" => 1, "lat" => 1, "non" => 1, "" => 1 }, from_stats.fetch("languages"))
+      assert_equal({ "grc" => 3, "en" => 1, "lat" => 1, "non" => 1, "" => 1 }, from_stats.fetch("languages"))
       assert_equal 3, from_stats.fetch("totals").fetch("documents")
       assert_equal 7, from_stats.fetch("totals").fetch("passages")
       assert_operator from_stats.fetch("totals").fetch("dictionary_entries"), :>, 0,
@@ -2159,7 +2162,7 @@ module MCP
       body = payload(call("nabu_status"))
       assert_equal({ "open" => 5, "odbl" => 2 }, body.fetch("license_classes"))
       assert_equal({ "restricted" => 2, "research_private" => 2 }, body.fetch("excluded_by_default"))
-      assert_equal({ "grc" => 3, "eng" => 1, "lat" => 1, "non" => 1, "" => 1 }, body.fetch("languages"))
+      assert_equal({ "grc" => 3, "en" => 1, "lat" => 1, "non" => 1, "" => 1 }, body.fetch("languages"))
       assert_equal 3, body.fetch("totals").fetch("documents")
       assert_equal 7, body.fetch("totals").fetch("passages")
     end

@@ -152,6 +152,27 @@ module Query
       assert_equal 1, chu.lemma_rows
     end
 
+    # One language, one code: --list folds the stored spellings of one
+    # language under the registry's code (Query::LanguageAliases#canonical
+    # — the fold the search filter expands through), summing them and
+    # naming the codes it summed. Real stored pairs: en/eng, fr/fra.
+    def test_held_folds_the_stored_codes_of_one_language
+      make_document(source: @texts, language: "en", urn: "urn:nabu:test:en:1", passages: 2)
+      make_document(source: @more, language: "eng", urn: "urn:nabu:test:eng:1")
+      make_document(source: @more, language: "eng", urn: "urn:nabu:test:eng:2")
+      make_document(source: @texts, language: "fra", urn: "urn:nabu:test:fra:1")
+
+      held = info.held
+      codes = held.map(&:code)
+      refute_includes codes, "eng", "eng folds under the registry's en"
+      refute_includes codes, "fra", "fra folds under fr"
+      en = held.find { |h| h.code == "en" } || flunk("en missing")
+      assert_equal 3, en.documents
+      assert_equal %w[eng en], en.stored, "the stored codes summed, largest first"
+      fr = held.find { |h| h.code == "fr" } || flunk("fr missing")
+      assert_equal %w[fra], fr.stored
+    end
+
     def test_degrades_without_a_fulltext_handle
       rel = Nabu::Query::LanguageInfo.new(catalog: @catalog).relevance("chu")
       assert_equal 0, rel.lemma_rows

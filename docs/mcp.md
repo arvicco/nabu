@@ -694,6 +694,11 @@ architecture §16) — a 1–3 sentence account of what the shelf holds, served
 by default because the library's own metadata is useful context for
 deciding where to search. Takes no arguments.
 
+The `languages` counts are one row per language: the stored spellings of a
+language (`en`/`eng`, `fr`/`fra`, a script-qualified `ara-Syrc`) fold under
+the registry's code — the same table every `lang` filter expands through —
+and `languages_stored` names, for each folded row, the stored codes it sums.
+
 The `sources` array defaults to this box's **enabled set** — the sources
 active in `local/config/profile.yml` (the instance enablement config, P44-r3b/P71) — plus
 the owner's own shelves, matching what `nabu list` / `nabu status` show on the
@@ -965,7 +970,11 @@ restricted license classes held out unless `include_restricted`; a filtered
 page under neither flag is completed by the bounded walk the CLI uses, its
 note naming the walk); the 2026-12-20 bump added nabu_search's `by_work` key
 (additive — the CLI's `--by-work`, plain text search only, refused elsewhere;
-each folded match gains a present-only `also_held_in`).
+each folded match gains a present-only `also_held_in`); a second
+2026-12-20 bump folded nabu_status's `languages` keys under the registry's
+code (one language, one code — `eng` counts under `en`; same shape, the
+keys now registry codes) and added its `languages_stored` key naming the
+stored codes each folded row sums.
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |

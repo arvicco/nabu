@@ -20,9 +20,11 @@ module Nabu
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
 
         census = corpus_census(catalog)
+        languages, stored = fold_language_counts(census.fetch(:languages))
         json(
           sources: source_rows(catalog),
-          languages: census.fetch(:languages),
+          languages: languages,
+          languages_stored: stored,
           license_classes: census.fetch(:license_classes),
           excluded_by_default: census.fetch(:excluded_by_default),
           # Dictionary entries stay LIVE deliberately (P42-r2): the entry
@@ -41,6 +43,22 @@ module Nabu
       end
 
       # -- status internals -----------------------------------------------------------
+
+      # One language, one code: the passage counts per STORED code folded
+      # under the registry's code (Query::LanguageAliases#canonical — the
+      # table every --lang filter expands through), so en and eng are one
+      # en row. Returns [{code => passages}, {code => stored codes}] — the
+      # second only for a row that sums codes other than its own, largest
+      # first. The NULL-language bucket stays its own key.
+      def fold_language_counts(counts)
+        groups = counts.group_by { |code, _count| code && Query::LanguageAliases.canonical(code) }
+        folded = groups.transform_values { |rows| rows.sum { |_code, count| count } }
+        stored = groups.filter_map do |code, rows|
+          codes = rows.sort_by { |stored_code, count| [-count, stored_code] }.map(&:first)
+          [code, codes] unless codes == [code]
+        end
+        [folded, stored.to_h]
+      end
 
       def source_rows(catalog)
         entries = dictionary_entry_counts(catalog)

@@ -1081,6 +1081,20 @@ class CLITest < Minitest::Test
     end
   end
 
+  # One language, one code: a folded row names the stored codes it sums.
+  def test_language_list_names_the_stored_codes_a_row_folds
+    held = [Nabu::Query::LanguageInfo::Held.new(code: "en", documents: 158_877, lemma_rows: 0, shelves: [],
+                                                stored: %w[en eng]),
+            Nabu::Query::LanguageInfo::Held.new(code: "grc", documents: 5, lemma_rows: 0, shelves: [])]
+    info = Struct.new(:held).new(held)
+    languages = Struct.new(:names) { def name(code) = names[code] }
+                      .new({ "en" => "English (legacy tag)", "eng" => "English", "grc" => "Ancient Greek" })
+    out, = capture_io { Nabu::CLI.new.send(:print_language_list, languages, info) }
+
+    assert_match(/^ {2}en\s+English \(legacy tag\) \(stored as en, eng\) — 158,877 docs$/, out)
+    assert_match(/^ {2}grc\s+Ancient Greek — 5 docs$/, out, "a row of one stored code names none")
+  end
+
   # -- P90-5: the registry extension on --list + the info front door --
 
   def test_language_list_carries_the_registry_extension

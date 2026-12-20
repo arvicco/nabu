@@ -2,6 +2,7 @@
 
 require_relative "../store/indexer"
 require_relative "lect_filter"
+require_relative "language_aliases"
 
 module Nabu
   module Query
@@ -39,7 +40,13 @@ module Nabu
           documents.zero? && lemma_rows.zero? && shelves.empty? && reflex_edges.zero?
         end
       end
-      Held = Data.define(:code, :documents, :lemma_rows, :shelves)
+      # +stored+: the stored codes the row sums (#held folds them), largest
+      # first.
+      Held = Data.define(:code, :documents, :lemma_rows, :shelves, :stored) do
+        def initialize(stored: nil, **rest)
+          super(**rest, stored: stored || [rest.fetch(:code)])
+        end
+      end
 
       def initialize(catalog:, fulltext: nil)
         @catalog = catalog
@@ -58,8 +65,20 @@ module Nabu
 
       # The --list scope: every code with live corpus documents, gold lemma
       # rows, or a dictionary shelf — the held languages, NOT the 800-code
-      # etymology tail (that is what `language CODE` is for).
+      # etymology tail (that is what `language CODE` is for). One language,
+      # one code: the stored spellings of a language (en/eng, fr/fra) fold
+      # under the registry's code (LanguageAliases#canonical — the table
+      # every --lang filter expands through), summed, +stored+ naming them.
       def held
+        stored_held.group_by { |entry| LanguageAliases.canonical(entry.code) }.sort.map do |code, group|
+          group = group.sort_by { |entry| [-entry.documents, -entry.lemma_rows, entry.code] }
+          Held.new(code: code, documents: group.sum(&:documents), lemma_rows: group.sum(&:lemma_rows),
+                   shelves: group.flat_map(&:shelves), stored: group.map(&:code))
+        end
+      end
+
+      # #held per STORED code, unfolded.
+      def stored_held
         codes = Hash.new { |hash, key| hash[key] = { documents: 0, lemma_rows: 0, shelves: [] } }
         held_document_counts.each do |language, count|
           codes[language][:documents] = count

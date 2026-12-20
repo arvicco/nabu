@@ -1506,7 +1506,7 @@ module Nabu
         say "held languages (#{held.size} with corpus documents, gold lemmas, or a shelf):"
         width = held.map { |entry| entry.code.length }.max || 0
         held.each do |entry|
-          say "  #{entry.code.ljust(width)}  #{languages.name(entry.code) || '(unnamed)'} — " \
+          say "  #{entry.code.ljust(width)}  #{held_name(entry, languages, lects)}#{held_stored(entry)} — " \
               "#{held_line(entry)}"
         end
         print_registry_extension(lects)
@@ -1531,6 +1531,19 @@ module Nabu
           bits << "varieties: #{ladder.varieties.join(' ')}" unless ladder.varieties.empty?
           say "  #{ladder.anchor.ljust(width)}  #{ladder.name} — #{bits.join(' · ')}"
         end
+      end
+
+      # A folded row's name: the registry's name for its code, else the
+      # language records' name of the code or of a stored code it sums.
+      def held_name(entry, languages, lects)
+        lects&.lect(entry.code)&.name ||
+          ([entry.code] + entry.stored).lazy.filter_map { |code| languages.name(code) }.first ||
+          "(unnamed)"
+      end
+
+      # " (stored as eng, en)" when the row sums codes other than its own.
+      def held_stored(entry)
+        entry.stored == [entry.code] ? "" : " (stored as #{entry.stored.join(', ')})"
       end
 
       def held_line(entry)
