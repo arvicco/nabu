@@ -16,7 +16,8 @@ referential-integrity gaps the drift guard exists to catch).
   mya → my, swh → sw — plus five script rows (jav-Java, lat-Grek,
   mal-Latn, sin-Latn, fra-Latn). With these aliases the code map now
   carries every hand-listed ISO pair the reader-side alias table used to
-  bridge, so that bridge is empty. 370 → 379 anchors, 200 → 202 stages,
+  bridge, so that bridge is empty. The latinnow postures target the
+  Palaeohispanic anchors. 370 → 379 anchors, 200 → 202 stages,
   50 varieties, 296 → 312 codemap rows. Copied verbatim from
   canonical/nabu-lects (commit `d0ed64cd96f7`, `main`). `lects.yml`
   382,425 B, sha256

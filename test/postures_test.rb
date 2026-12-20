@@ -655,7 +655,8 @@ class PosturesTest < Minitest::Test
                  "pending on the Palaeohispanic anchors (xib/xce/txr/xls, xaq): 305→306; doec ADDED — " \
                  "identity (bare ang, the York corpora's posture): 306→307; mam, stepbible-tahot (hbo, the arc " \
                  "verses by range — the oshb/bhsa stance) and betamasaheft-manuscripts (gez/amh per " \
-                 "quotation) ADDED — identity: 307→310"
+                 "quotation) ADDED — identity: 307→310; latinnow leaves " \
+                 "pending for dates — the registry gained the Palaeohispanic anchors: 310"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -865,6 +866,9 @@ class PosturesTest < Minitest::Test
     # Palaeohispanic anchors its release names: pending 1→2.
     # doec joins identity (bare ang, the ycoe/ycoep posture): 213→214.
     # mam, stepbible-tahot and betamasaheft-manuscripts join identity: 214→217.
-    assert_equal({ "dates" => 50, "codemap" => 41, "identity" => 217, "pending" => 2 }, by_posture)
+    # latinnow leaves pending for dates — the registry gained xib, xce, txr,
+    # xls and xaq (2026-12-18); its lat and grc stage by the date-band
+    # inference: pending 2→1, dates 50→51.
+    assert_equal({ "dates" => 51, "codemap" => 41, "identity" => 217, "pending" => 1 }, by_posture)
   end
 end
