@@ -21,8 +21,9 @@ module Ops
       FileUtils.remove_entry(@dir)
     end
 
-    def check(target: "/Volumes/B/nabu")
-      Nabu::Ops::BackupAgeCheck.new(ledger_path: @path, target: target, now: NOW).run
+    def check(target: "/Volumes/B/nabu", transfer_target: nil)
+      Nabu::Ops::BackupAgeCheck.new(ledger_path: @path, target: target, transfer_target: transfer_target,
+                                    now: NOW).run
     end
 
     def seed(kind, days_ago)
@@ -57,6 +58,14 @@ module Ops
       Nabu::Store::Ledger.open!(@path).disconnect
       assert_predicate check(target: nil), :skipped
       refute_predicate check, :clean?, "a configured target with no run on record fails"
+    end
+
+    # The finding's command runs as printed: the settings' transport drive.
+    def test_the_second_copy_finding_names_the_settings_drive
+      seed("volume", 1)
+      Nabu::Store::Ledger.open!(@path).disconnect
+      finding = check(transfer_target: "/Volumes/Carry/nabu").findings.first
+      assert_includes finding, "--export /Volumes/Carry/nabu"
     end
   end
 end

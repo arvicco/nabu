@@ -415,7 +415,7 @@ module Nabu
         ).run
       end
       print_backup(result)
-      Nabu::Store::BackupRuns.lines(ledger).each { |line| say line } if ledger
+      Nabu::Store::BackupRuns.lines(ledger, transfer_target: config.transfer_target).each { |line| say line } if ledger
       raise Thor::Error, backup_failure_summary(result) unless result.ok?
     rescue Nabu::Backup::Error => e
       # No target, a guard, or no room: a clean stderr message + exit 1
@@ -661,7 +661,7 @@ module Nabu
         rows.each { |row| say "  #{format_backup_row(row)}" }
         print_generations(target)
         say "⚠ backup: no ledger on this box — no backup on record" if ledger.nil?
-        alarms = ledger ? Nabu::Store::BackupRuns.alarms(ledger) : []
+        alarms = ledger ? Nabu::Store::BackupRuns.alarms(ledger, transfer_target: config.transfer_target) : []
         alarms.each { |alarm| say alarm.line }
         loud = alarms.select(&:loud?)
         raise Thor::Error, "backup --status: no backup on record" if ledger.nil?
@@ -1080,6 +1080,7 @@ module Nabu
           links_journal_path: config.links_path,
           mined_links_path: config.mined_links_path,
           backup_target: config.backup_target,
+          transfer_target: config.transfer_target,
           space: -> { Nabu::Ops::SpaceForecast.verdict(config: config, ledger: ledger) }
         ).run
         seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started

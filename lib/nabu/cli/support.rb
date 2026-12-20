@@ -110,7 +110,9 @@ module Nabu
       # past its threshold. Only on a box that keeps backups (a target
       # configured, or a run on record).
       def announce_backup_health(ledger, config)
-        Nabu::Store::BackupRuns.watched_alarms(ledger, target: config.backup_target).each { |alarm| say alarm.line }
+        alarms = Nabu::Store::BackupRuns.watched_alarms(ledger, target: config.backup_target,
+                                                                transfer_target: config.transfer_target)
+        alarms.each { |alarm| say alarm.line }
       end
 
       # Open the history ledger for writing: create + migrate it, and lift a

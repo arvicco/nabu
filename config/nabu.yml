@@ -36,3 +36,8 @@ paths:
 # defaults; nothing box-specific belongs in the repo. Example overlay:
 #   backup:
 #     target: /Volumes/NabuBackup/nabu
+#
+# backup.transfer (optional, also in the settings overlay): the second copy's
+# folder on the transport drive — `reconstruct backupset --whole --export` —
+# named in the backup alarm's command. Unset, the alarm takes the last recorded
+# export's folder, or says the drive is not recorded.

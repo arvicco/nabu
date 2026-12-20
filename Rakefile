@@ -1009,7 +1009,8 @@ namespace :boards do
     require_relative "lib/nabu/ops/backup_age_check"
     backup_config = Nabu::Config.load
     backups = Nabu::Ops::BackupAgeCheck.new(ledger_path: backup_config.history_path,
-                                            target: backup_config.backup_target).run
+                                            target: backup_config.backup_target,
+                                            transfer_target: backup_config.transfer_target).run
     backups.findings.each { |finding| puts "STALE  #{finding}" }
     backups.notes.each { |note| puts "NOTE  #{note}" }
 

@@ -20,9 +20,10 @@ module Nabu
         def clean? = findings.empty?
       end
 
-      def initialize(ledger_path:, target:, now: Time.now)
+      def initialize(ledger_path:, target:, transfer_target: nil, now: Time.now)
         @ledger_path = ledger_path
         @target = target
+        @transfer_target = transfer_target
         @now = now
       end
 
@@ -30,7 +31,7 @@ module Nabu
         return skipped unless File.file?(@ledger_path)
 
         ledger = Store.connect(@ledger_path, readonly: true)
-        alarms = Store::BackupRuns.watched_alarms(ledger, target: @target, now: @now)
+        alarms = Store::BackupRuns.watched_alarms(ledger, target: @target, transfer_target: @transfer_target, now: @now)
         return skipped if alarms.empty?
 
         Report.new(skipped: false, findings: alarms.select(&:loud?).map { |alarm| alarm.line.delete_prefix("⚠ ") },

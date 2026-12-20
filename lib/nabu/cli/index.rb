@@ -449,7 +449,9 @@ module Nabu
 
         ledger = Nabu::Store::Ledger.open!(config.history_path)
         Nabu::Store::RebuildRuns.health_lines(ledger).each { |line| say line }
-        Nabu::Store::BackupRuns.watched_alarms(ledger, target: config.backup_target).each { |alarm| say alarm.line }
+        alarms = Nabu::Store::BackupRuns.watched_alarms(ledger, target: config.backup_target,
+                                                                transfer_target: config.transfer_target)
+        alarms.each { |alarm| say alarm.line }
         # The space forecast: free disk against the largest whole-library
         # pass (the whole-index shadow, a full rebuild).
         space = Nabu::Ops::SpaceForecast.verdict(config: config, ledger: ledger).line

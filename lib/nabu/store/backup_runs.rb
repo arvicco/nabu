@@ -45,11 +45,18 @@ module Nabu
 
       MAX_AGE_DAYS = { "volume" => VOLUME_MAX_AGE_DAYS, "transfer" => TRANSFER_MAX_AGE_DAYS }.freeze
 
-      # The command that makes each copy (named in every loud line).
+      # The command that makes each copy (named in every loud line). The
+      # second copy's command takes the transport drive's folder (#command):
+      # a line shown to the operator runs as printed, never with a
+      # placeholder path.
       COMMANDS = {
         "volume" => "bin/nabu backup",
-        "transfer" => "bin/nabu reconstruct backupset --whole --export /Volumes/<drive>/nabu"
+        "transfer" => "bin/nabu reconstruct backupset --whole --export"
       }.freeze
+
+      # Where the transport drive's folder is declared when no export is on
+      # record yet (the settings overlay, Config#transfer_target).
+      TRANSFER_SETTING = "backup.transfer in local/config/settings.yml"
 
       LABELS = { "volume" => "backup", "transfer" => "second copy" }.freeze
 
@@ -116,14 +123,18 @@ module Nabu
 
       # One Alarm per watched copy, in KINDS order; empty for a nil or
       # pre-016 ledger.
-      def alarms(ledger, now: Time.now)
+      # +transfer_target+: the transport drive's folder from the settings
+      # (Config#transfer_target), named in the second copy's command.
+      def alarms(ledger, now: Time.now, transfer_target: nil)
         return [] unless table?(ledger)
 
-        KINDS.map { |kind| alarm(ledger, kind, now) }
+        KINDS.map { |kind| alarm(ledger, kind, now, transfer_target) }
       end
 
       # The lines a status surface prints: every alarm's line.
-      def lines(ledger, now: Time.now) = alarms(ledger, now: now).map(&:line)
+      def lines(ledger, now: Time.now, transfer_target: nil)
+        alarms(ledger, now: now, transfer_target: transfer_target).map(&:line)
+      end
 
       # Whether this box keeps backups at all: a configured target, or any
       # backup run on record. A box with neither (a public clone, a drill
@@ -136,22 +147,38 @@ module Nabu
       end
 
       # The alarms of a watched box, none otherwise (#watched?).
-      def watched_alarms(ledger, target:, now: Time.now)
-        watched?(ledger, target: target) ? alarms(ledger, now: now) : []
+      def watched_alarms(ledger, target:, now: Time.now, transfer_target: nil)
+        watched?(ledger, target: target) ? alarms(ledger, now: now, transfer_target: transfer_target) : []
       end
 
-      def alarm(ledger, kind, now)
+      # The runnable command that makes +kind+'s copy. The second copy's
+      # folder: the settings' transport drive, else the last recorded
+      # export's folder; with neither, the line says what is missing
+      # instead of printing a made-up path.
+      def command(ledger, kind, transfer_target: nil)
+        base = COMMANDS.fetch(kind)
+        return base unless kind == "transfer"
+
+        dest = transfer_target.to_s.strip
+        dest = latest(ledger, kind: kind)&.fetch(:target, nil).to_s if dest.empty? && table?(ledger)
+        return "#{base} #{dest}" unless dest.empty?
+
+        "#{base} with a folder on the transport drive (no drive recorded: set #{TRANSFER_SETTING})"
+      end
+
+      def alarm(ledger, kind, now, transfer_target)
         good = latest_verified(ledger, kind: kind)
         last = latest(ledger, kind: kind)
         limit = MAX_AGE_DAYS.fetch(kind)
-        return missing(kind, last) if good.nil?
+        run = command(ledger, kind, transfer_target: transfer_target)
+        return missing(kind, last, run) if good.nil?
 
         started = Time.iso8601(good[:started_at])
         days = ((now - started) / 86_400).floor
         if days > limit
           line = "⚠ #{LABELS.fetch(kind)}: the last verified #{noun(kind)} is #{days} days old " \
                  "(#{started.utc.strftime('%Y-%m-%d')}, #{good[:target]}) — past the #{limit}-day threshold" \
-                 "#{latest_note(last, good)}; run: #{COMMANDS.fetch(kind)}"
+                 "#{latest_note(last, good)}; run: #{run}"
           return Alarm.new(kind: kind, loud: true, line: line, age_days: days)
         end
 
@@ -162,12 +189,12 @@ module Nabu
       end
       private_class_method :alarm
 
-      def missing(kind, last)
+      def missing(kind, last, run)
         what = if kind == "volume" then "backup on record"
                else "second copy on record (a whole-library export for the second box)"
                end
         line = "⚠ #{LABELS.fetch(kind)}: no verified #{what}#{latest_note(last, nil)}; " \
-               "run: #{COMMANDS.fetch(kind)}"
+               "run: #{run}"
         Alarm.new(kind: kind, loud: true, line: line, age_days: nil)
       end
       private_class_method :missing
