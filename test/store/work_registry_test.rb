@@ -360,6 +360,55 @@ module Store
 
     # -- derivation ----------------------------------------------------------
 
+    # -- Syriaca.org works (the Digital Syriac Corpus's own refs) -------------
+
+    def syriac(number, work:, parents: [], parent_titles: [], title: "Demonstration #{number}")
+      metadata = { "work" => "http://syriaca.org/work/#{work}" }
+      metadata["parent_work_refs"] = parents.map { |p| "http://syriaca.org/work/#{p}" } unless parents.empty?
+      metadata["parent_works"] = parent_titles unless parent_titles.empty?
+      document("syriac-corpus", "urn:nabu:syriac-corpus:#{number}", language: "syc", title: title,
+                                                                    metadata: metadata)
+    end
+
+    def test_syriac_corpus_parts_line_up_as_excerpts_of_their_parent_work
+      syriac(1, work: 8503, parents: %w[8501], parent_titles: ["The Demonstrations"])
+      syriac(2, work: 8504, parents: %w[8501], parent_titles: ["The Demonstrations"])
+      build
+
+      demonstrations = work("syriaca:8501")
+      assert_equal "The Demonstrations", demonstrations.fetch(:title), "the parent title the documents carry"
+      assert_equal "syc", demonstrations.fetch(:language)
+      assert_equal({ "urn:nabu:syriac-corpus:1" => "excerpt", "urn:nabu:syriac-corpus:2" => "excerpt" },
+                   holdings("syriaca:8501"))
+      assert_nil work("syriaca:8503"), "a work one document holds is not registered"
+      assert_equal ["syriaca:8501"],
+                   Nabu::Query::Works.new(catalog: @catalog).find("The Demonstrations").map(&:key)
+    end
+
+    def test_the_nearest_parent_is_the_work_never_the_whole_ladder
+      syriac(30, work: 72, parents: %w[71 70], parent_titles: ["The Four Gospels", "The Peshitta New Testament"])
+      syriac(31, work: 73, parents: %w[71 70], parent_titles: ["The Four Gospels", "The Peshitta New Testament"])
+      build
+
+      assert_equal "The Four Gospels", work("syriaca:71").fetch(:title)
+      assert_nil work("syriaca:70"), "the outer ladder rung files nothing"
+    end
+
+    def test_two_documents_of_one_syriaca_work_are_its_editions
+      syriac(40, work: 8612, title: "A")
+      syriac(41, work: 8612, title: "A")
+      # upstream's empty ref (nine held documents carry ".../work/") never keys
+      %w[42 43].each do |number|
+        empty = { "work" => "http://syriaca.org/work/" }
+        document("syriac-corpus", "urn:nabu:syriac-corpus:#{number}", language: "syc", title: "B", metadata: empty)
+      end
+      build
+
+      assert_equal({ "urn:nabu:syriac-corpus:40" => "edition", "urn:nabu:syriac-corpus:41" => "edition" },
+                   holdings("syriaca:8612"))
+      assert_equal 1, @catalog[:works].count
+    end
+
     def test_a_rebuild_is_idempotent
       seed_iliad
       build

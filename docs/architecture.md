@@ -1062,7 +1062,12 @@ a tablet and CDLI's record are one tablet), and Cameron numbers for Old
 English (the DOE corpus's idno, ASPR's poem id with its Waldere pair mapped
 onto the DOE numbering, a YCOE record naming one number; a YCOE file
 bundling several texts and ASPR's per-piece Paris Psalter, Meters and psalm
-fragments join nothing — part and whole, declared coarse). Documents sharing an identifier
+fragments join nothing — part and whole, declared coarse), and the Syriaca.org work
+numbers the Digital Syriac Corpus carries ("syriaca:<n>": a document's
+own work joins like any identifier; its nearest parent work — the series
+it belongs to — takes it as an EXCERPT, joined without union through the
+witness mechanism and titled by the parent title the documents carry;
+the outer ladder rungs file nothing). Documents sharing an identifier
 are one work, transitively; a work one document holds is not registered.
 A CDLI tablet naming a Q-number composite is that composite's WITNESS: it
 joins the composite's work without being unioned with it, so a school

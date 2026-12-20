@@ -56,6 +56,18 @@ module Nabu
     #   range) and ASPR's per-piece Paris Psalter, Meters and psalm
     #   fragments (A5.x, A6.x, A24.x, where DOE holds one text each) join
     #   nothing — part and whole, declared coarse.
+    # - Syriaca.org work numbers: a Digital Syriac Corpus document names
+    #   its own work (title/@ref) and the series ladder above it
+    #   (parent_work_refs, nearest first). Its own work files under
+    #   "syriaca:<n>" like any shared identifier; its NEAREST parent makes
+    #   it an EXCERPT of that work, joined without being unioned with the
+    #   parent's other parts (the composite-witness mechanism), the work
+    #   titled by the parent title the documents carry. The outer rungs
+    #   of the ladder file nothing. Measured on the live catalogue
+    #   (read-only dry run, 2026-12-20): 27 works, 590 of the 632 held
+    #   documents filed (588 excerpts of 25 series — the Ascetic
+    #   Discourses 93, Narsai's homilies 81, the Hymns on Nisibis 73 … —
+    #   and two works held twice).
     # Where the data cannot say it, config/works.yml declares a holder
     # under a work key with its role and the evidence (the DCLP papyri of
     # the Iliad, the Arabic and Polish Iliads).
@@ -139,7 +151,12 @@ module Nabu
       GROUP_LANGUAGE = { "tlg" => "grc", "pta" => "grc", "phi" => "lat", "stoa" => "lat" }.freeze
       # Key preference: the family a work is filed under when its holdings
       # carry several identifiers.
-      FAMILY_RANK = %w[declared cts toh cpg pinakes composite tm record phi].freeze
+      FAMILY_RANK = %w[declared cts toh cpg pinakes syriaca composite tm record phi].freeze
+
+      # The Digital Syriac Corpus's Syriaca.org work refs (an empty
+      # ".../work/" ref, on nine held documents, names nothing).
+      SYRIACA_SOURCE = "syriac-corpus"
+      SYRIACA_WORK = %r{\Ahttps?://syriaca\.org/work/(\d+)\z}
 
       Holder = Data.define(:key, :urn, :role, :evidence)
       Declared = Data.define(:holders)
@@ -225,10 +242,16 @@ module Nabu
         # the witness tokens it answers to.
         Component = Struct.new(:documents, :witnesses, :tokens)
 
+        # Token kinds that join a work without unioning it: a composite's
+        # witness and a Syriaca parent work's part.
+        JOINING_KINDS = %w[witness part].freeze
+
         def initialize(catalog, declared)
           @catalog = catalog
           @declared = declared
           @excerpts = Set.new
+          @parts = Set.new
+          @part_titles = {}
           @declared_roles = {}
           @declared_missing = []
           @source_ids = catalog[:sources].select_hash(:slug, :id)
@@ -264,6 +287,7 @@ module Nabu
           tm_fields
           pointer_fields
           related_lists
+          syriaca_works
           declared_holders
           self_urns
         end
@@ -408,6 +432,26 @@ module Nabu
           end
         end
 
+        # Own work → "same"; nearest parent → "part" (an excerpt joining
+        # the parent's work, the witness mechanism), with the parent title
+        # the document carries when its titles and refs line up.
+        def syriaca_works
+          rows = live([SYRIACA_SOURCE]).select_map(%i[id metadata_json]).flat_map do |id, json|
+            syriaca_tokens(id, parse(json))
+          end
+          rows.each { |id, token, kind| @parts << [id, token] if kind == "part" }
+          insert(rows)
+        end
+
+        def syriaca_tokens(id, meta)
+          own = meta["work"].to_s[SYRIACA_WORK, 1]
+          refs = Array(meta["parent_work_refs"])
+          parent = refs.first.to_s[SYRIACA_WORK, 1]
+          titles = Array(meta["parent_works"])
+          @part_titles["syriaca:#{parent}"] ||= titles.first.to_s.strip if parent && titles.size == refs.size
+          [own && [id, "syriaca:#{own}", "same"], parent && [id, "syriaca:#{parent}", "part"]].compact
+        end
+
         def declared_holders
           ids = live.where(Sequel[:documents][:urn] => @declared.holders.map(&:urn)).select_hash(:urn, :id)
           rows = []
@@ -434,7 +478,7 @@ module Nabu
         def union
           shared = tokens.where(kind: "same").select(:token).group(:token)
                          .having(Sequel.function(:count, :document_id).distinct > 1)
-          witnessed = tokens.where(kind: "witness").select(:token)
+          witnessed = tokens.where(kind: JOINING_KINDS).select(:token)
           pairs = tokens.where(kind: "same").where(Sequel.|({ token: shared }, { token: witnessed }))
                         .distinct.select_map(%i[document_id token])
           parent = {}
@@ -451,7 +495,7 @@ module Nabu
           end
           components = Hash.new { |hash, key| hash[key] = Component.new(Set.new, {}, Set.new) }
           pairs.map(&:first).each { |doc| components[root.call(doc)].documents << doc }
-          tokens.where(kind: "witness").distinct.select_map(%i[document_id token]).each do |doc, token|
+          tokens.where(kind: JOINING_KINDS).distinct.select_map(%i[document_id token]).each do |doc, token|
             holder = first[token]
             component = components[holder ? root.call(holder) : "witness:#{token}"]
             component.tokens << token
@@ -519,7 +563,7 @@ module Nabu
           roles = holdings.to_h { |id, role, _basis| [id, role] }
           { key: key, holdings: holdings.sort,
             canonical: identifiers.count { |token| token.match?(/\Acts:(?:tlg|phi|stoa)\d/) },
-            row: { key: key, title: title(docs, roles, language), language: language,
+            row: { key: key, title: work_title(key, docs, roles, language), language: language,
                    identifiers: JSON.generate(identifiers), names: names(docs, identifiers),
                    documents: holdings.size } }
         end
@@ -540,7 +584,9 @@ module Nabu
 
         def role(id, doc, component, language)
           return @declared_roles[id] if @declared_roles.key?(id)
-          return "witness" if component.witnesses.key?(id)
+          if component.witnesses.key?(id)
+            return @parts.include?([id, component.witnesses[id]]) ? "excerpt" : "witness"
+          end
           return "excerpt" if @excerpts.include?(id)
           return "translation" if language && doc.fetch(:language) != language
 
@@ -568,6 +614,15 @@ module Nabu
           titles.tally.min_by { |text, count| [-count, text.length, text] }&.first
         end
 
+        # A Syriaca parent work none of whose holdings is an edition takes
+        # the parent title its parts carry.
+        def work_title(key, docs, roles, language)
+          part_title = @part_titles[key]
+          return part_title if part_title && !part_title.empty? && !roles.value?("edition")
+
+          title(docs, roles, language)
+        end
+
         def short_title(title)
           text = title.to_s.split(" — ").last.to_s.sub(/, ex\. \d+\z/, "").strip
           text.empty? ? nil : text
@@ -577,6 +632,7 @@ module Nabu
           forms = docs.flat_map { |doc| [doc.fetch(:title), short_title(doc.fetch(:title))] }
           forms += identifiers.flat_map { |token| [token, token.sub(/\A(?:cts|tm|cpg|pinakes|phi):/, "")] }
           forms += identifiers.grep(/\Atoh:/).map { |token| token.delete(":") }
+          forms += identifiers.filter_map { |token| @part_titles[token] }
           folded = forms.compact.map { |form| WorkRegistry.fold(form) }.reject(&:empty?).uniq.sort
           "\n#{folded.join("\n")}\n"
         end
