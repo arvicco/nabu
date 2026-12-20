@@ -174,7 +174,12 @@ module Nabu
         classes: { denied: "denied", empty: "empty", timeout: STUCK },
         subclasses: { denied: ["missing"], empty: ["malformed"] },
         delay: DELAY, slice: SLICE, timeout_attempts: TIMEOUT_ATTEMPTS, timeout_backoff: TIMEOUT_BACKOFF,
-        schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 3)
+        # Parked 2026-12-07 on the operator's word after three zero-yield
+        # slices: 22,200 titles held, 7,559 ids unasked; it resumes only on
+        # the operator's word (a sample over the unasked ids decides
+        # whether the crawl is complete).
+        schedule: Nabu::PacedCrawl::Schedule.new(cadence: :per_phase, slices_per_phase: 3, stop_after_zero_slices: 3,
+                                                 parked: "parked on the operator's word, 2026-12-07")
       )
       # The refusals a zip GET answers itself, accepted so their bodies ride
       # as evidence: 404 "No text resource found" (missing), 401/403/410
