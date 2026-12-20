@@ -101,13 +101,11 @@ module Nabu
         end
       end
 
-      # Query → locatable terms: drop FTS phrase quotes, split on whitespace,
-      # strip a trailing prefix-* from each token. These are folded per-hit.
+      # Query → locatable terms: drop FTS phrase quotes, split on whitespace.
+      # A trailing prefix-* stays on the token so #span_from knows the term
+      # may end mid-word. These are folded per-hit.
       def query_terms(query)
-        query.to_s.tr('"', " ").split(/\s+/).filter_map do |token|
-          stem = token.sub(/\*\z/, "")
-          stem.empty? ? nil : stem
-        end
+        query.to_s.tr('"', " ").split(/\s+/).reject { |token| token.sub(/\*\z/, "").empty? }
       end
 
       # LemmaSearch's ", "-joined pristine surface forms → the terms to locate.
@@ -192,21 +190,48 @@ module Nabu
         nil
       end
 
+      # The earliest term occurrence that is a WHOLE word in the folded text
+      # (a prefix* term need only start one) — the index matches tokens, so
+      # "in" of an unquoted "in principio erat" is the word, never the "in"
+      # inside "sint". Only when no term occurs as a word (unsegmented Han
+      # text, a fold the boundary test cannot see) does the earliest bare
+      # substring stand in.
       def span_from(folded, map, terms, language, display)
-        best = nil
-        terms.each do |term|
-          needle = Nabu::Normalize.search_form(term, language: language)
-          next if needle.empty?
-
-          index = folded.index(needle)
-          best = [index, needle.length] if index && (best.nil? || index < best.first)
+        needles = terms.filter_map do |term|
+          needle = Nabu::Normalize.search_form(term.delete_suffix("*"), language: language)
+          [needle, term.end_with?("*")] unless needle.empty?
         end
+        best = earliest(needles) { |needle, prefix| word_index(folded, needle, prefix: prefix) } ||
+               earliest(needles) { |needle, _prefix| folded.index(needle) }
         return [0, 0] if best.nil?
 
         index, length = best
         start = map[index]
         finish = extend_to_word_end(display, map[index + length - 1] + 1)
         [start, finish]
+      end
+
+      # [index, length] of the needle the block places earliest, or nil.
+      def earliest(needles)
+        needles.filter_map do |needle, prefix|
+          index = yield(needle, prefix)
+          [index, needle.length] if index
+        end.min_by(&:first)
+      end
+
+      # The first index where +needle+ starts a word and (unless +prefix+)
+      # ends one, or nil.
+      def word_index(folded, needle, prefix:)
+        offset = 0
+        while (index = folded.index(needle, offset))
+          after = index + needle.length
+          starts = index.zero? || !folded[index - 1].match?(WORD_CHAR)
+          ends = prefix || after >= folded.length || !folded[after].match?(WORD_CHAR)
+          return index if starts && ends
+
+          offset = index + 1
+        end
+        nil
       end
 
       # A folded term begins at a word boundary (FTS tokenizes on words) but a
