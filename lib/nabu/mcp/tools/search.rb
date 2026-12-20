@@ -202,7 +202,11 @@ module Nabu
                    description: "Fragment lane (the CLI's search --fuzzy): `query` is a literal " \
                                 "substring/fragment matched over the documentary trigram index " \
                                 "(editorial [ ] stripped, diacritics folded, at least 3 characters " \
-                                "after folding) — not FTS syntax. Hits carry a folded `snippet` " \
+                                "after folding) — not FTS syntax. A * anchors it: \"*λογια\" = at the " \
+                                "end of a word, \"λογ*\" = at the start, \"*λογ*\" = anywhere; the " \
+                                "present-only `pattern` key says how a starred fragment was read. " \
+                                "Plain (non-fuzzy) text search refuses a leading/inner * or a ? " \
+                                "wildcard as a usage error. Hits carry a folded `snippet` " \
                                 "with the match bracketed; `coverage` lists the sources the index " \
                                 "covers. Composes with lang/license/from/to/century/date_basis/" \
                                 "place/kind/facets/limit only." },
@@ -360,6 +364,7 @@ module Nabu
         morph = search_morph(args, mode)
         gloss = search_gloss(args, mode)
         near = search_near(args, morph || gloss)
+        refuse_word_patterns!([(term if mode == :text), near])
         license = license_arg(args)
         include_restricted = args["include_restricted"] == true
         if license && EXCLUDED_LICENSE_CLASSES.include?(license) && !include_restricted
@@ -486,15 +491,20 @@ module Nabu
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         shown = results.first(limit)
         sources = sources_by_urn(catalog, shown.map(&:urn))
-        json(matches: shown.map do |result|
-          { urn: result.urn, language: result.language, license_class: result.license_class,
-            source: sources[result.urn], document: result.document_title, text: truncate(result.text),
-            snippet: result.snippet }
-        end,
-             note: lane_note(results, limit, "fuzzy substring; snippets are diacritic-folded",
-                             searcher.incomplete_hint),
-             coverage: searcher.scope || [])
-      rescue Query::Fuzzy::QueryTooShort => e
+        payload = {
+          matches: shown.map do |result|
+            { urn: result.urn, language: result.language, license_class: result.license_class,
+              source: sources[result.urn], document: result.document_title, text: truncate(result.text),
+              snippet: result.snippet }
+          end,
+          note: lane_note(results, limit, "fuzzy substring; snippets are diacritic-folded",
+                          searcher.incomplete_hint),
+          coverage: searcher.scope || []
+        }
+        # Present-only: how a starred fragment was read (Query::Pattern).
+        payload[:pattern] = searcher.pattern_note if searcher.pattern_note
+        json(payload)
+      rescue Query::Fuzzy::QueryTooShort, Query::Pattern::Unsupported => e
         raise InvalidArguments, e.message
       end
 
@@ -688,6 +698,16 @@ module Nabu
 
       # [term, :text | :lemma], enforcing the XOR.
       # Split note: also read by nabu_concord (tools/concord.rb); kept with its primary user.
+      # Suffix/infix/single-character patterns the word index cannot answer
+      # (Query::Pattern) are a usage error naming what works — the CLI's
+      # refusal, never a silent rewrite into a different query.
+      def refuse_word_patterns!(terms)
+        terms.compact.each do |term|
+          message = Query::Pattern.word_refusal(term, surface: :mcp)
+          raise InvalidArguments, message if message
+        end
+      end
+
       def search_term(args)
         query = string_arg(args, "query")
         lemma = string_arg(args, "lemma")

@@ -113,6 +113,33 @@ module MCP
       assert_match(/under 3 characters/, error.message, "the trigram floor is a usage error, named")
     end
 
+    # Query::Pattern on the MCP surface, the CLI's behaviour exactly: the
+    # fragment lane anchors a starred fragment and says so in a
+    # present-only `pattern` key; text search refuses a suffix pattern as
+    # a usage error naming what works.
+    def test_fuzzy_suffix_pattern_anchors_and_says_how_it_was_read
+      seed_papyri
+      body = payload(call("nabu_search", { "query" => "*ηγωι", "fuzzy" => true }))
+      assert_equal(["urn:d:pap:1"], body.fetch("matches").map { |hit| hit.fetch("urn") })
+      assert_equal %(pattern "*ηγωι": the fragment "ηγωι" at the end of a word), body.fetch("pattern")
+
+      inside = payload(call("nabu_search", { "query" => "*ρατηγ", "fuzzy" => true }))
+      assert_empty inside.fetch("matches"), "ρατηγ never ends a word here"
+
+      plain = payload(call("nabu_search", { "query" => "ρατηγ", "fuzzy" => true }))
+      refute plain.key?("pattern"), "a plain fragment: the payload keeps its frozen shape"
+    end
+
+    def test_text_search_refuses_suffix_and_wildcard_patterns
+      seed_papyri
+      [{ "query" => "*ηγωι" }, { "query" => "*ηγ*", "count" => true }, { "query" => "χαίρειν", "near" => "λ?γος" },
+       { "query" => "λ?γος", "fuzzy" => true }].each do |args|
+        error = assert_raises(Nabu::MCP::Tools::InvalidArguments, args.inspect) { call("nabu_search", args) }
+        assert_match(/is an? .*pattern/, error.message)
+        refute_match(/search --fuzzy/, error.message, "the MCP refusal speaks the MCP's own arguments")
+      end
+    end
+
     # -- betacode (contract bump 2026-10-22, the CLI's search --betacode) ------
 
     def test_betacode_decodes_the_query_and_echoes_the_decode

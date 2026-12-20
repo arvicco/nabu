@@ -178,8 +178,18 @@ module Nabu
       --limit, --license, and --from/--to/--century/--place; --long prints
       the full folded passage instead of the windowed snippet. --fuzzy
       replaces the FTS query syntax: the fragment is matched literally
-      (no AND/phrase/prefix operators) and does not combine with
-      --lemma/--near/--morph.
+      (no AND/phrase operators) and does not combine with
+      --lemma/--near/--morph. A * anchors it: `*λογια` = the fragment at the
+      END of a word, `λογ*` = at the START of a word, `*λογ*` = anywhere
+      (the default); the output says how a starred fragment was read.
+
+      PATTERNS: plain search matches whole words and, with a trailing *,
+      word beginnings (θεολογ*). It cannot match a word's end or middle — a
+      leading or inner * (*λογια, λ*γος), a ? wildcard (λ?γος) or a dot
+      between letters (λ.γος) is REFUSED with a message naming what works,
+      never quietly searched as something else. Suffix and infix fragments
+      work with --fuzzy over the documentary sources only. Regular
+      expressions are not supported. Abbreviation dots (D.M.) stay text.
 
       DATE BASIS (--date-basis CLASS[,CLASS...]): keep only documents whose
       PRIMARY date — the one `nabu show` renders — is of the named class:
@@ -600,6 +610,7 @@ module Nabu
         end
         return withdrawn_search(query)
       end
+      refuse_word_patterns!(query)
       return count_search(query) if options[:count]
       return sign_search(query) if options[:sign]
       return scan_search(query) if options[:scan]
@@ -1380,7 +1391,8 @@ module Nabu
       # the snippet window, house rule), plus ONE scope line — the fuzzy
       # index is documentary-only, so every render names what it covers (the
       # honest answer when --lang grc "finds nothing" in the literary corpus).
-      def print_fuzzy_results(results, scope:, long: false, facets: nil, loans: nil, axis: nil, incomplete: nil)
+      def print_fuzzy_results(results, scope:, long: false, facets: nil, loans: nil, axis: nil, incomplete: nil,
+                              pattern_note: nil)
         if results.empty?
           say "no matches"
         else
@@ -1392,6 +1404,7 @@ module Nabu
               "(fuzzy substring; highlights are diacritic-folded)#{facet_footer(facets, loans: loans, axis: axis)}"
         end
         say "note: #{incomplete}" if incomplete
+        say pattern_note if pattern_note
         covered = scope&.any? ? scope.join(", ") : "no sources (flag fuzzy_index: true in config/sources/)"
         say "fuzzy index covers: #{covered}"
       end
@@ -1405,6 +1418,20 @@ module Nabu
       # Same open/close discipline as the sibling search paths; the trigram
       # table missing means the fulltext index predates P16-4, an honest
       # reindex hint, exactly the lemma-index precedent.
+      # Suffix/infix/single-character patterns the word index cannot answer
+      # (Query::Pattern) are refused before any DB work, in plain words
+      # naming what IS supported — the text query and the --near term
+      # alike. --fuzzy reads its own pattern grammar; --lemma and --sign
+      # take a lemma / sign values, not word-search text.
+      def refuse_word_patterns!(query)
+        terms = [options[:near]]
+        terms << query unless options[:fuzzy] || options[:lemma] || options[:sign]
+        terms.compact.each do |term|
+          message = Nabu::Query::Pattern.word_refusal(term)
+          raise Thor::Error, "search: #{message}" if message
+        end
+      end
+
       def char_filter_options?
         options[:radical] || options[:strokes] || options[:char_component]
       end
@@ -1926,8 +1953,11 @@ module Nabu
                                    facets: facets, source: options[:source], sources: axis_slugs,
                                    loans: loans_filter)
         print_fuzzy_results(results, scope: fuzzy.scope, long: options[:long], facets: facets,
-                                     loans: loans_filter, axis: axis_names, incomplete: fuzzy.incomplete_hint)
+                                     loans: loans_filter, axis: axis_names, incomplete: fuzzy.incomplete_hint,
+                                     pattern_note: fuzzy.pattern_note)
         print_display_footer
+      rescue Nabu::Query::Pattern::Unsupported => e
+        raise Thor::Error, "search: #{e.message}"
       rescue Nabu::Query::Fuzzy::QueryTooShort => e
         raise Thor::Error, "search: --fuzzy needs at least 3 characters after folding " \
                            "(#{query.inspect} folds to #{e.folded.inspect}) — the trigram floor"

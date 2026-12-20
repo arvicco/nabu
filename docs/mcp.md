@@ -212,7 +212,12 @@ composition sets; any other arg is refused naming the clash):
   match bracketed; the payload's `coverage` lists the sources the index
   covers (those flagged `fuzzy_index`). Composes with lang/license/from/to/
   century/date_basis/place/kind/facets/limit. An index-less fulltext is a
-  note, never an error.
+  note, never an error. A `*` anchors the fragment (`*λογια` = at a word
+  end, `λογ*` = at a word start, `*λογ*` = anywhere) and a present-only
+  `pattern` key says how it was read; a `?` or an inner `*` is a usage
+  error. Plain text search (and `near`) refuses a leading/inner `*`, a `?`
+  wildcard or a dot between letters as a usage error naming what works —
+  it never silently searches a different word.
 - `translations: true` — `search --translations` (`Query::TranslationSearch`):
   `query` (words AND, "phrase", prefix*) over the translations held in
   passage annotations (coptic, cdli/ebl `#tr`, the glossed `trans_de`,

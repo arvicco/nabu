@@ -6162,6 +6162,37 @@ class CLITest < Minitest::Test
     end
   end
 
+  # Suffix/infix patterns (Query::Pattern): word search refuses them in
+  # plain words naming what works — no DB work, so no corpus needed — and
+  # never rewrites *λογια into the whole word λογια.
+  def test_search_suffix_pattern_is_refused_in_plain_words
+    [%w[search *λογία --lang grc], %w[search *λογ* --count], %w[search λ?γος --scan],
+     %w[search θεός --near *λογία]].each do |argv|
+      _out, err, status = run_cli(argv)
+      assert_equal 1, status, "#{argv.join(' ')} must refuse"
+      assert_match(/search: ".+" is a/, err)
+      assert_match(/trailing \*/, err, "the refusal names what word search supports")
+    end
+  end
+
+  def test_search_fuzzy_suffix_pattern_anchors_and_says_so
+    with_fuzzy_corpus do |config|
+      out, _err, status = with_config(config) { run_cli(%w[search --fuzzy *ηληιαδεω]) }
+      assert_nil status
+      assert_match(/urn:nabu:pap:a:1/, out, "Πηληϊάδεω ends in ηληιαδεω")
+      assert_match(/^pattern "\*ηληιαδεω": the fragment "ηληιαδεω" at the end of a word$/, out)
+
+      out2, _err2, status2 = with_config(config) { run_cli(%w[search --fuzzy *ηληιαδ]) }
+      assert_nil status2
+      assert_match(/no matches/, out2, "ηληιαδ is inside the word, not at its end")
+      assert_match(/at the end of a word/, out2, "an empty page still says how the pattern was read")
+
+      _out3, err3, status3 = with_config(config) { run_cli(%w[search --fuzzy λ?γος]) }
+      assert_equal 1, status3
+      assert_match(/single-character wildcard/, err3)
+    end
+  end
+
   def test_search_fuzzy_short_fragment_gets_the_trigram_floor_message
     with_fuzzy_corpus do |config|
       _out, err, status = with_config(config) { run_cli(%w[search --fuzzy αε]) }
