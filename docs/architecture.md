@@ -2744,10 +2744,15 @@ citation) — and `person_index.attributes_json`, the authority's own
 per-person fields verbatim. Both are derived wholesale with the slice.
 Because PNA's crosswalk reads the catalog's held oracc/cdli documents, its
 producer declares `reads_sources`, and an incremental rebuild re-derives
-the slice whenever one of those sources is dirty (a full rebuild replays
-the person index after every source has loaded). A plain sync of oracc or
-cdli does not re-resolve the links — they wait for the next pna sync or
-rebuild.
+the slice whenever one of those sources is dirty. The Syriaca.org slice
+(`Nabu::SyriacaPersons`) uses the same lane for an author's WORKS: each
+work the authority attributes to the person, resolved to the held
+syriac-corpus document that holds it (its own work, else its parent
+series) — the card's "texts: N (k held)" shows which works the library
+holds — and declares `reads_sources` syriac-corpus (a full rebuild replays
+the person index after every source has loaded). A plain sync of oracc,
+cdli or syriac-corpus does not re-resolve the links — they wait for the
+next pna/syriaca sync or rebuild.
 
 **Read surface.** Every reader opens the links UNION (`Store::LinkLayers`):
 the journal with the mined store ATTACHed read-only and two temp views

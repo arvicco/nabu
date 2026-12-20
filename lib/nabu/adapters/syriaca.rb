@@ -2,6 +2,7 @@
 
 require_relative "../syriaca_tei"
 require_relative "../syriaca_places"
+require_relative "../persons/syriaca_persons"
 
 module Nabu
   module Adapters
@@ -11,7 +12,11 @@ module Nabu
     # New Handbook of Syriac Literature), registered as an AUTHORITY MODULE
     # (the cigs/dprr shape): discover mints NO documents. Each sync derives
     # what a held seam reads — the "syriaca" place-index slice and its
-    # Pleiades/GeoNames crosswalk (Nabu::SyriacaPlaces).
+    # Pleiades/GeoNames crosswalk (Nabu::SyriacaPlaces), and the "syriaca"
+    # person-index slice whose texts lane lists each author's works,
+    # resolved to the held documents (Nabu::SyriacaPersons). The work
+    # registry reads the held corpus's own work numbers directly
+    # (Store::WorkRegistry, family "syriaca").
     #
     # == fetch: the sparse GitFetch cone
     #
@@ -63,6 +68,12 @@ module Nabu
 
       def self.place_index_producer(catalog:)
         Nabu::SyriacaPlaces::Producer.new(catalog: catalog)
+      end
+
+      def self.person_index_producer? = true
+
+      def self.person_index_producer(catalog:)
+        Nabu::SyriacaPersons::Producer.new(catalog: catalog)
       end
 
       # An authority module mints no documents (the cigs/dprr shape).

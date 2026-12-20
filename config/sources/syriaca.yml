@@ -13,5 +13,7 @@ syriaca:   # 02-sources row 590
   # "Distributed under a Creative Commons Attribution 3.0 Unported
   # License" (some records 4.0) → attribution. EXPECTED FIRST SYNC: 3,485
   # places in the "syriaca" place-index slice + the syriaca→pleiades/
-  # geonames crosswalk rows the records assert. The nabu-places syriaca:
+  # tm crosswalk rows the records assert (589); 3,030 persons in the
+  # "syriaca" person-index slice, 498 of their 1,958 work texts resolved
+  # to held syriac-corpus documents. The nabu-places syriaca:
   # namespace mint rides as a sister PR.

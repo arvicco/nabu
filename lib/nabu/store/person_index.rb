@@ -21,7 +21,9 @@ module Nabu
     # (Nabu::KokubunkenPersons), and the NIKH index-markup authorities
     # "sillok", "goryeosa", "goryeosa-jeoryo" (Nabu::NikhPersons), and
     # "dprr" (Nabu::DprrPersons — the Roman Republic's elite, refs = the
-    # DPRR entity URI).
+    # DPRR entity URI), and "syriaca" (Nabu::SyriacaPersons — Syriaca.org's
+    # authors and saints, texts = the works the authority attributes to
+    # them, resolved to held syriac-corpus documents).
     # The column names are
     # CBDB-born; name_han is the NATIVE-form lane every authority fills
     # with its original-script/original-language name (CBDB: the Han name;
@@ -48,7 +50,7 @@ module Nabu
       # Every authority a producer derives (each keyed by its source slug),
       # the default first — the order name lookups search in.
       AUTHORITIES = [DEFAULT_AUTHORITY, "edh", "elephantine", "aozora", "kokubunken", "dprr", "pna",
-                     "sillok", "goryeosa", "goryeosa-jeoryo"].freeze
+                     "sillok", "goryeosa", "goryeosa-jeoryo", "syriaca"].freeze
 
       # One attestation: the publication as the authority cites it, and the
       # held document's urn (nil = a bare citation).
