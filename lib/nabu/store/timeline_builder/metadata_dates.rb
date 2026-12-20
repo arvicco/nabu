@@ -231,6 +231,11 @@ module Nabu
           "digar-corpora" => :structured, # the ERB record's 008 date1 (u-digits widen to
           #                                 the decade), class edition; place = the 260 imprint
           #                                 place in the print's own form (Perno, Riia)
+          "digital-mishnah" => :structured, # the witness's own date: the first scribe's handNote
+          #                                   (bounds, else a century phrase), an msDesc date, the
+          #                                   print's imprint, else the declared row (no class — the
+          #                                   artifact's date); place = the first hand's region or the
+          #                                   imprint town (the holding library rides metadata only)
           "digiliblt-tei" => :structured, # the header's creation date (a stated year range, else
           #                                 digilibLT's century-coded @from/@to → the century), else
           #                                 a year the title names; class composition

@@ -1,0 +1,1011 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="ref">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Mishnah Project Reference File</title>
+            <respStmt>
+               <resp xml:id="eds">Editor</resp>
+               
+               <name xml:id="HL">Hayim Lapin</name>
+            </respStmt>
+            <respStmt>
+               <resp>Transcription and Markup</resp>
+               <name xml:id="KC">Kinneret Colon</name>
+               <name xml:id="RE">Rutie Eckdish</name>
+               <name xml:id="AbE">Abigail Ellis</name>
+               <name xml:id="AE">Anja Engel</name>
+               <name xml:id="AF">Avital Fink</name>
+               <name xml:id="NE">Nurit Ezer</name>
+               <name xml:id="DG">Daniel Goldberg</name>
+               <name xml:id="IH">Ilil Hoz</name>
+               <name xml:id="BH">Brian Horowitz</name>
+               <name xml:id="KI">Kerstin Ipta</name>
+               <name xml:id="II">Igor Itkin</name>
+               <name xml:id="KJ">Katrin Jansen</name>
+               <name xml:id="RK">Robyn Kalwerisky</name>
+               <name xml:id="JK">Judah Kerbel</name>
+               <name xml:id="UL">Uta Lohmann</name>
+               <name xml:id="AL">Alexandra Lupu</name>
+               <name xml:id="DM">David Malamud</name>
+               <name xml:id="JM">Jonathan Margulis</name>
+               <name xml:id="ML">Lehmann Matthias</name>
+               <name xml:id="GN">Gerold Necker</name>
+               <name xml:id="NN">Noah Niederhoffer</name>
+               <name xml:id="JDO">Justin Orr</name>
+               <name xml:id="MP">Michael Pollack</name>
+               <name xml:id="BR">Bruce Roth</name>
+               <name xml:id="AS">Atara Siegel</name>
+               <name xml:id="SS">Shlomo Strauss</name>
+               <name xml:id="YT">Yogev Terry</name>
+               <name xml:id="MU">Martina Urban</name>
+               <name xml:id="GW">Gerd Wildensee</name>
+               <orgName xml:id="sefaria">Sefaria.org</orgName>
+               <name xml:id="MK"> Michael Krupp</name>
+               <name xml:id="GB">Gregor Buß</name>
+               <name xml:id="TF">Tobias Funke</name>
+               <name xml:id="FH">Friederike Hecker</name>
+               <name xml:id="FF">Felix Facklam</name>
+               <name xml:id="JS">Jana Schmalfuß</name>
+               <name xml:id="FB">Friederike Burmeister</name>
+               <name xml:id="DSBE">Daniel Stökl ben Ezra</name>
+               <name xml:id="GBr">Gabriel Brand</name>
+               <name xml:id="LC">Lydia Cyriax</name>
+               <name xml:id="BE">Barbara Eberhardt</name>
+               <name xml:id="JP">Jürgen Pithan</name>
+               <name xml:id="RKu">Ralf Kübler</name>
+               <name xml:id="FU">Frank Ueberschaer</name>
+               <name xml:id="GP">Gabriele Penka</name>
+               <name xml:id="DS">Daniel Schumann</name>
+               <name xml:id="REn">Rolf Enzmann</name>
+               <name xml:id="SP">Susanne Plietzsch</name>
+               <name xml:id="MH">Matthias Hopf</name>
+               <name xml:id="MM">Melanie Mordhorst</name>
+               <name xml:id="DH">Dorothea Helling</name>
+               <name xml:id="MTZ">Maria Theresia Zeidler</name>
+               <name xml:id="LM">Leif Mennrich</name>
+               <name xml:id="MMu">Matthias Müller</name>
+               <name xml:id="MV">Martin Vahrenhorst</name>
+               <name xml:id="LN">Luke Neubert</name>
+               <name xml:id="JL">Jonas Leipzinger</name>
+               <name xml:id="JW">Johannes Wachowski</name>
+               <name xml:id="HR">Hanna Rucks</name>
+               <name xml:id="BS">Bernd Schröder</name>
+               <name xml:id="MHo">Matthias Hopf</name>
+               <name xml:id="MMa">Martin Majer</name>
+               <name xml:id="OG">Oliver Gußmann</name>
+               <name xml:id="MMM">Melani Mordhorst-Majer</name>
+               <name xml:id="HM">Haim Majer</name>
+               <name xml:id="HS">Harald Samuel</name>
+            </respStmt>
+            <respStmt>
+               <resp>Advisory</resp>
+               <name xml:id="DSbE">Daniel Stoekl ben Ezra</name>
+               <name xml:id="MLS">Michael Satlow</name>
+               <name xml:id="SYF">Shamma Friedman</name>
+               <name xml:id="SC">Shaye Cohen</name>
+            </respStmt>
+            <respStmt>
+               <resp>Other Assistance</resp>
+               <name xml:id="MA">Martin Abegg</name>
+               <name xml:id="LJ">Leor Jacobi</name>
+               <name xml:id="GR">Gottfried Reeg</name>
+               <name xml:id="PS">Peter Schäfer</name>
+               <name xml:id="Acc">Accordance: OakTree Software</name>
+               <name xml:id="LI">Lieberman Institute for Talmudic Research</name>
+               
+               <name xml:id="HB">Hans-Jürgen Becker</name>
+
+            </respStmt>
+         </titleStmt>
+         <publicationStmt>
+            <publisher>eRabbinica.org</publisher>
+            <idno type="local">ref</idno>
+         </publicationStmt>
+         <notesStmt>
+            <note>This document contains an index text of the Vilna edition of the Mishnah, slightly
+               normalized and all punctuation removed (with base text provided by the Bar Ilan Responsa Project, as the basis for the alignment of the
+               witnesses to the text of the Mishnah. Changes are introduced as necessary to account for varying textual
+               traditions to allow for proper pointing from the witness files to
+               ref.xml
+            </note>
+
+         </notesStmt>
+         <sourceDesc>
+            <listWit>
+               
+               <listWit n="Mishnah Texts">
+                  <witness xml:id="S07326" n="M" corresp="S07326.xml">Library of the Hungarian
+                     Academy of Sciences, Kaufmann A50</witness>
+                  <witness xml:id="S00483" n="M" corresp="S00483.xml">De Rossi 138-139</witness>
+                  <witness xml:id="S01520" n="M" corresp="S01520.xml">Cambridge Add. 470.1</witness>
+                  <witness xml:id="S00651" n="M" corresp="S00651.xml">Maimonides Autograph
+                     MS</witness>
+                  <witness xml:id="ParmB" n="M"> </witness>
+                  <witness xml:id="S08174" n="M" corresp="S08174.xml">Bibliothèque nationale de
+                     France. MS Hébreu 328-329</witness>
+                  <witness xml:id="S08174-eSc" n="M" corresp="S08174-eSc.xml">Bibliothèque nationale de
+                     France. MS Hébreu 328-329, prepared with kraken and eScriptorium</witness>
+                  <witness xml:id="P00001" n="M" corresp="P00001.xml">Mishnah, Editio Princeps,
+                     Naples 1492</witness>
+                  <witness xml:id="P1143297-eSc" n="M" corresp="P1143297-eSc.xml">Mishnah, Editio Princeps,
+                     Naples 1492, prepared with kraken and eScriptorium</witness>
+                  <witness xml:id="P179204" n="M" corresp="P179204.xml">Mishnah, Yakhin u-vo'az,
+                     Vilna</witness>
+               </listWit>
+               
+               <listWit n="Palestinian Talmud Texts">
+                  <witness xml:id="S07319" n="Y" corresp="S07319.xml">Leiden, Scaliger Or. 4720,
+                     1289 CE<desc>Manuscript of the Palestinian Talmud, Leiden</desc>
+                  </witness>
+                  <witness xml:id="S07406" n="Y" corresp="S07406.xml">Ms. Vatican Ebr. 133, 
+                     Biblioteca Apostolia Vaticana, late 13th-early 14th<desc>Manuscript of the Palestinian Talmud, Vatican</desc>
+                        </witness>
+                  <witness xml:id="S08010" n="Y" corresp="S08010.xml">Seo de Urgel, San Lorenzo de
+                     el Escorial GI.3, 15th Century.<desc>Babylonian Talmud, Bava Qama, Bava
+                        Metsi'a, Bava Batra, with Palestinian Talmud and Code of
+                     Alfasi</desc>
+                        </witness>
+                  <witness xml:id="S08221" corresp="S08221.xml">BNF, Ms. Paris Heb. 1389, ca 1558<desc>Talmud Yerushalmi with Commentary of Solomon b. Joseph Sirillo</desc>
+                        </witness>
+                  <witness xml:id="P000308265" n="Y" corresp="P000308265.xml">Venice Editio Princeps,
+                        1532<desc>Printed edition of the Palestinian Talmud</desc>
+               `         </witness>
+                  <witness xml:id="S01062" n="Y" corresp="S01062.xml">Talmud Yerushalmi with Commentary of 
+                     Solomon b. Joseph Sirillo, British Library Or. 2822-2844, ca. 1558
+                     <desc>Talmud Yerushalmi with Commentary of Solomon Sirillo (Brit. Lib.)</desc>                  
+                  </witness>
+                  <witness xml:id="S08493" n="Y" corresp="S08493.xml">Talmud Yerushalmi with Commentary of 
+                     Solomon b. Joseph Sirillo, The Russian State Library, Moscow, Russia Ms. Guenzburg 1135, ca. 1558
+                     <desc>Talmud Yerushalmi with Commentary of Solomon Sirillo (Moscow)</desc>                  
+                  </witness>                  
+                  <witness xml:id="S00631" n="Y" corresp="S00631.xml">
+                     The Bodleian Libraries, University of Oxford, Oxford, England Ms. Opp. 726 
+                     <desc>Talmud Yerushalmi, Sheqalim</desc>
+                        </witness>
+                  <witness xml:id="P000308214" n="Y" corresp="P000308214.xml">Talmud Yerushalmi with Commentary of 
+                     Sede Yehoshua, Constantinople 1662
+                     <desc>Talmud Yerushalmi, Constantinople 1662</desc>                  
+                  </witness>
+                  <witness xml:id="P000308260" n="Y" corresp="P000308260.xml">Talmud Yerushalmi with the 
+                     Commentary of R. Eliezer Fulda, Amsterdam, 1710
+                     <desc>Talmud Yerushalmi, Amsterdam 1710</desc>                  
+                  </witness>
+               </listWit>
+               <listWit n="Babylonian Talmud Texts">
+                  <witness xml:id="S07204" n="B" corresp="S07204.xml">Bayerische Staatsbibliothek
+                     Handschrift Cod.Hebr.95 (1342) <desc>Munich Manuscript of the Babylonian
+                        Talmud</desc>
+                  </witness>
+                  <witness xml:id="S07106" n="B" corresp="S07106.xml">Staats und
+                     Universitätsbibliothek Carl von Ossietsky, Hamburg, Germany 165
+                        (19)<desc>Hamburg Codex of the Babylonian Talmud, Neziqin</desc>
+                        </witness>
+                  <witness xml:id="S07393" n="B" corresp="S07393.xml">Vat. ebr. 114.3<desc>Manuscript
+                        of the Babylonian Talmud, Bava Metsi'a 2a-22b</desc>
+                        </witness>
+                  <witness xml:id="S07394" n="B" corresp="S07394.xml">Vat. ebr. 115.1<desc>Manuscript
+                        of the Babylonian Talmud, Bava Qamma 118b-119b and Bava
+                     Metsi'a</desc>
+                        </witness>
+                  <witness xml:id="S07395" n="B" corresp="S07395.xml">Vat. ebr. 115.2<desc>Manuscript
+                     of the Babylonian Talmud, Bava Batra</desc>
+                        </witness>
+                  <witness xml:id="S07396" n="B" corresp="S07396.xml">Vat. ebr. 116<desc>Manuscript
+                     of the Babylonian Talmud, Bava Qamma</desc>
+                        </witness>
+                  <witness xml:id="S07397" n="B" corresp="S07397.xml">Vat. ebr. 117<desc>Manuscript
+                        of the Babylonian Talmud, Bava Metsi'a</desc>
+                        </witness>
+                  <witness xml:id="P000333345" n="B" corresp="P000333345.xml">Babylonian Talmud, Venice 1526-1531, Printed by Daniel Bomberg<desc>Text of Mishnah Tractates Sheqalim and Horayot</desc>
+                        </witness>
+               </listWit>
+               <listWit n="Collections">
+                  <witness xml:id="S000127856" n="C" corresp="S000127856.xml">BSB Cod.hebr. 205<desc>Text of Mishnah Sheqalim from Sefer We-Hizhir, Munich, 12th C.</desc>
+                        </witness>
+                  <witness xml:id="P000119941" n="C" corresp="P000119941.xml">En Ya'aqov, Constantinople, 1517-1521<desc>Text of Mishnah Sheqalim extracted from En Ya'aqov</desc>
+                        </witness>
+                  <witness xml:id="P000176194" n="C" corresp="P000176194.xml">Yalqut Shim'oni, Saloniki, 1501-1506<desc>Mishnah in citations of the Yerushalmi from Yalqut Shim'oni</desc>
+                        </witness>
+               </listWit>
+               <listWit n="Genizah Texts">
+                  <listWit xml:id="J.G.M.155">
+                     <witness xml:id="S01724" n="G" corresp="S01724.xml">Cairo Genizah Fragment TS
+                        E1.108 f. 1r - 1v (Cambridge) <desc>Sanhedrin 10.3 - 11.6; Makkot 1.1</desc>
+                     </witness>
+                     <witness xml:id="S01832" n="G" corresp="S01832.xml">Cairo Genizah Fragment TS
+                        E2.71 f. 1v - 1r (Cambridge)<desc>Bava Qamma 10:6 - 8</desc>
+                     </witness>
+                     <witness xml:id="S01835" n="G" corresp="S01835.xml">Cairo Genizah Fragment TS
+                        E2.74 f. 1v - 1r (Cambridge)<desc>Sanhedrin 5:2 - 7.1</desc>
+                     </witness>
+                     <witness xml:id="S03524" n="G" corresp="S03524.xml">Cairo Genizah Fragment TS
+                        NS 329.286 f. 1r - 1v (Cambridge)<desc>Bava Qamma 10:8 - 10; Bava Metsi'a
+                           1:1 - 2:10</desc>
+                     </witness>
+                     <witness xml:id="S04533" n="G" corresp="S04533.xml">Cairo Genizah Fragment TS
+                        AS78.69 f. 1r-1v (Cambridge)<desc>Bava Qamma 10:8 - 10; Bava Metsi'a 1:1;
+                           2:1 - 2</desc>
+                     </witness>
+                     <witness xml:id="S04589" n="G" corresp="S04589.xml">Cairo Genizah Fragment TS
+                        AS78.162 f. 1r-1v (Cambridge)<desc>Bava Metsi'a BM 1:1 - 5; 2:3 - 7</desc>
+                     </witness>
+                     <witness xml:id="S04624" n="G" corresp="S04624.xml">Genizah Fragment TS AS
+                        78.235 f. 1r-1v (Cambridge)<desc>Bava Metsi'a BM 1:5 - 8; 2:1, 7 - 9</desc>
+                     </witness>
+                     <witness xml:id="S06241" n="G" corresp="S04561.xml">Genizah Fragment TS AS
+                        78.118 f. 1r-1v (Cambridge)<desc>Sanhedrin 7:1 - 10.</desc>
+                            </witness>
+                  </listWit>
+                  <listWit xml:id="J.G.M.156">
+                     <witness xml:id="S01715" n="G" corresp="S01715.xml">Cairo Genizah Fragment TS
+                        E1.99 f. 1r - 2v (Cambridge)<desc>Bava Qamma 2:1 - 3:5; 10:9 - 10; Bava
+                           Metsi'a 1:1 - 2:5</desc>
+                     </witness>
+                     <witness xml:id="S02491" n="G" corresp="S02491.xml">Cairo Genizah Fragment TS
+                        F6.3 <desc>Bava Qamma 3:5 - 11; 9:5 - 10:8</desc>
+                            </witness>
+                     <witness xml:id="S00792" n="G" corresp="S00792.xml">Cairo Genizah Bodl. ms.
+                        heb. c.21 8a-11b (Oxford)<desc>Bava Qamma 4:1 - 9:5</desc>
+                     </witness>
+                  </listWit>
+                  <listWit xml:id="J.G.M.160">
+                     <witness xml:id="S05134" n="G" corresp="S05134.xml">Cairo Genizah Fragment TS
+                        AS 85.270 f. 1v - 1r (Cambridge)<desc>Bava Metsi'a 1:5, 2:1-2</desc>
+                     </witness>
+                     <witness xml:id="S01721" n="G" corresp="S01721.xml">Cairo Genizah Fragment TS
+                        AS 85.270 f. 1v - 1r (Cambridge)<desc>Bava Metsi'a 1:5, 2:1-2</desc>
+                     </witness>
+                  </listWit>
+                  <listWit n="Other Genizah Fragments">
+                     <witness xml:id="S01719" corresp="S01719.xml">Cairo Genizah Fragment T-S E1.103
+                        f. 1r - 1v (Cambridge)<desc>Bava Metsi'a 8:8 9:8</desc>
+                            </witness>
+                     <witness xml:id="S04944" n="G" corresp="S04944.xml">Cairo Genizah Fragment TS
+                           E1.105(Cambridge)<desc>Bava Batra 6:8 - 8:4</desc>
+                     </witness>
+                     <witness xml:id="S04636" n="G" corresp="S04636.xml">Cairo Genizah Fragment TS
+                        AS 78.261 (Cambridge)<desc>Bava Qamma BQ 10:2 - 3, 7-9; Bava Metsi'a 2:10 -
+                           11; 3:3 - 4</desc>
+                     </witness>
+                  </listWit>
+               </listWit>
+
+            </listWit>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <editorialDecl>
+            <segmentation>
+               <ab> </ab>
+            </segmentation>
+         </editorialDecl>
+         <tagsDecl>
+            <rendition xml:id="displacing" scheme="free">Text padding extends into lines below
+               displacing text. Use CSS to render</rendition>
+            <rendition xml:id="ornamented" scheme="free">Text is ornamented in some way</rendition>
+         </tagsDecl>
+         <refsDecl>
+            <p> </p>
+            <p>The following describes the structure of the Mishnah, to be referenced by xml:id. The
+               Mishnah is divided into six orders, each divided into tractates, each of which is
+               further divided into chapters and mishnayot (mishnahs). Full references to an
+               individual section uses the following system: ref.order.tractate.chapter.mishnah.
+               Order and tractate refs are numerical and follow the outline below. By convention,
+               references to chapter and mishnah are numerical. When looking up a specific witness,
+               "ref." is replaced by the relevant
+               /TEI/teiHeader/fileDesc/sourceDesc/listWit/witness@xml:id</p>
+            <p/>
+         </refsDecl>
+      </encodingDesc>
+      <revisionDesc>
+         <list>
+            <item>
+               <date/>
+            </item>
+            <item>
+               <date/>
+            </item>
+            <item>
+               <date/>
+            </item>
+         </list>
+      </revisionDesc>
+   </teiHeader>
+   <text>
+      <body>
+         
+         <div1 xml:id="ref.1" n="Zeraim" type="Order">
+            
+            <div2 xmlns:tei="http://www.tei-c.org/ns/1.0" xml:id="ref.1.1" n="Berakhot" type="tractate">
+    <head xml:id="ref.1.1.H">
+        <w xml:id="ref.1.1.H.1">מסכת</w>
+        <w xml:id="ref.1.1.H.2">ברכות</w>
+    </head>
+
+    <div3 xml:id="ref.1.1.1">
+        <head xml:id="ref.1.1.1.H">
+            <w xml:id="ref.1.1.1.H.1">פרק</w>
+            <w xml:id="ref.1.1.1.H.2">א</w>
+        </head>
+        <ab xml:id="ref.1.1.1.1">
+            <label xml:id="ref.1.1.1.1.L">א</label>
+            <w xml:id="ref.1.1.1.1.1">מאימתי</w>
+            <w xml:id="ref.1.1.1.1.2">קורין</w>
+            <w xml:id="ref.1.1.1.1.3">את</w>
+            <w xml:id="ref.1.1.1.1.4">שמע</w>
+            <w xml:id="ref.1.1.1.1.5">בערבית</w>
+            <w xml:id="ref.1.1.1.1.6">משעה</w>
+            <w xml:id="ref.1.1.1.1.7">שהכהנים</w>
+            <w xml:id="ref.1.1.1.1.8">נכנסים</w>
+            <w xml:id="ref.1.1.1.1.9">לאכול</w>
+            <w xml:id="ref.1.1.1.1.10">בתרומתן</w>
+            <w xml:id="ref.1.1.1.1.11">עד</w>
+            <w xml:id="ref.1.1.1.1.12">סוף</w>
+            <w xml:id="ref.1.1.1.1.13">האשמורה</w>
+            <w xml:id="ref.1.1.1.1.14">הראשונה</w>
+            <w xml:id="ref.1.1.1.1.15">דברי</w>
+            <w xml:id="ref.1.1.1.1.16">רבי</w>
+            <w xml:id="ref.1.1.1.1.17">אליעזר</w>
+            <w xml:id="ref.1.1.1.1.18">וחכמים</w>
+            <w xml:id="ref.1.1.1.1.19">אומרים</w>
+            <w xml:id="ref.1.1.1.1.20">עד</w>
+            <w xml:id="ref.1.1.1.1.21">חצות</w>
+            <w xml:id="ref.1.1.1.1.22">רבן</w>
+            <w xml:id="ref.1.1.1.1.23">גמליאל</w>
+            <w xml:id="ref.1.1.1.1.24">אומר</w>
+            <w xml:id="ref.1.1.1.1.25">עד</w>
+            <w xml:id="ref.1.1.1.1.26">שיעלה</w>
+            <w xml:id="ref.1.1.1.1.27">עמוד</w>
+            <w xml:id="ref.1.1.1.1.28">השחר</w>
+            <w xml:id="ref.1.1.1.1.29">מעשה</w>
+            <w xml:id="ref.1.1.1.1.30">שבאו</w>
+            <w xml:id="ref.1.1.1.1.31">בניו</w>
+            <w xml:id="ref.1.1.1.1.32">מבית</w>
+            <w xml:id="ref.1.1.1.1.33">המשתה</w>
+            <w xml:id="ref.1.1.1.1.34">אמרו</w>
+            <w xml:id="ref.1.1.1.1.35">לו</w>
+            <w xml:id="ref.1.1.1.1.36">לא</w>
+            <w xml:id="ref.1.1.1.1.37">קרינו</w>
+            <w xml:id="ref.1.1.1.1.38">את</w>
+            <w xml:id="ref.1.1.1.1.39">שמע</w>
+            <w xml:id="ref.1.1.1.1.40">אמר</w>
+            <w xml:id="ref.1.1.1.1.41">להם</w>
+            <w xml:id="ref.1.1.1.1.42">אם</w>
+            <w xml:id="ref.1.1.1.1.43">לא</w>
+            <w xml:id="ref.1.1.1.1.44">עלה</w>
+            <w xml:id="ref.1.1.1.1.45">עמוד</w>
+            <w xml:id="ref.1.1.1.1.46">השחר</w>
+            <w xml:id="ref.1.1.1.1.47">חייבין</w>
+            <w xml:id="ref.1.1.1.1.48">אתם</w>
+            <w xml:id="ref.1.1.1.1.49">לקרות</w>
+            <w xml:id="ref.1.1.1.1.50">ולא</w>
+            <w xml:id="ref.1.1.1.1.51">זו</w>
+            <w xml:id="ref.1.1.1.1.52">בלבד</w>
+            <w xml:id="ref.1.1.1.1.53">אלא</w>
+            <w xml:id="ref.1.1.1.1.54">כל</w>
+            <w xml:id="ref.1.1.1.1.55">מה</w>
+            <w xml:id="ref.1.1.1.1.56">שאמרו</w>
+            <w xml:id="ref.1.1.1.1.57">חכמים</w>
+            <w xml:id="ref.1.1.1.1.58">עד</w>
+            <w xml:id="ref.1.1.1.1.59">חצות</w>
+            <w xml:id="ref.1.1.1.1.60">מצותן</w>
+            <w xml:id="ref.1.1.1.1.61">עד</w>
+            <w xml:id="ref.1.1.1.1.62">שיעלה</w>
+            <w xml:id="ref.1.1.1.1.63">עמוד</w>
+            <w xml:id="ref.1.1.1.1.64">השחר</w>
+            <w xml:id="ref.1.1.1.1.65">הקטר</w>
+            <w xml:id="ref.1.1.1.1.66">חלבים</w>
+            <w xml:id="ref.1.1.1.1.67">ואברים</w>
+            <w xml:id="ref.1.1.1.1.68">מצותן</w>
+            <w xml:id="ref.1.1.1.1.69">עד</w>
+            <w xml:id="ref.1.1.1.1.70">שיעלה</w>
+            <w xml:id="ref.1.1.1.1.71">עמוד</w>
+            <w xml:id="ref.1.1.1.1.72">השחר</w>
+            <w xml:id="ref.1.1.1.1.73">וכל</w>
+            <w xml:id="ref.1.1.1.1.74">הנאכלין</w>
+            <w xml:id="ref.1.1.1.1.75">ליום</w>
+            <w xml:id="ref.1.1.1.1.76">אחד</w>
+            <w xml:id="ref.1.1.1.1.77">מצותן</w>
+            <w xml:id="ref.1.1.1.1.78">עד</w>
+            <w xml:id="ref.1.1.1.1.79">שיעלה</w>
+            <w xml:id="ref.1.1.1.1.80">עמוד</w>
+            <w xml:id="ref.1.1.1.1.81">השחר</w>
+            <w xml:id="ref.1.1.1.1.82">אם</w>
+            <w xml:id="ref.1.1.1.1.83">כן</w>
+            <w xml:id="ref.1.1.1.1.84">למה</w>
+            <w xml:id="ref.1.1.1.1.85">אמרו</w>
+            <w xml:id="ref.1.1.1.1.86">חכמים</w>
+            <w xml:id="ref.1.1.1.1.87">עד</w>
+            <w xml:id="ref.1.1.1.1.88">חצות</w>
+            <w xml:id="ref.1.1.1.1.89">כדי</w>
+            <w xml:id="ref.1.1.1.1.90">להרחיק</w>
+            <w xml:id="ref.1.1.1.1.91">אדם</w>
+            <w xml:id="ref.1.1.1.1.92">מן</w>
+            <w xml:id="ref.1.1.1.1.93">העבירה</w>
+        </ab>
+
+        
+
+        
+
+        
+
+        
+
+    </div3>
+    
+    
+    
+    
+    
+    
+    
+    
+    <trailer xml:id="ref.1.1.T">
+        <w xml:id="ref.1.1.T.1">סליק</w>
+        <w xml:id="ref.1.1.T.2">מסכת</w>
+        <w xml:id="ref.1.1.T.3">ברכות</w>
+    </trailer>
+</div2>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+
+         </div1>
+         
+         
+         
+         
+         
+      </body>
+      <back>
+         <div type="editorial">
+            <div type="periodization">
+               <note>Periodization is approximate. The coarsest subdivisions are into "Early,"
+                  "Yavnean," "Ushan," and "Late" periods. Within these, both <ref target="#alb-mav">Albeck</ref> and <ref target="#stem-str">Stemberger-Strack</ref> subdivide the
+                  generations further (Stemberger-Strack largely corresponding to Albeck). However,
+                  since Stemberger-Strack's index cites the generations according to the coarser
+                  periodization as T, T1, T2, etc., it is this periodization that is given in
+                  references to Stemberger-Strack. </note>
+               <list n="early">
+                  <head xml:id="E">Early<date notBefore="-0200" notAfter="0070"/>
+                        </head>
+                  <item xml:id="T" corresp="#alb-A">The Earliest Period<date notBefore="-0200" notAfter="-0001"/>
+                            <ref target="#stem-str">63 - 65</ref>
+                        </item>
+                  <item xml:id="T1" corresp="#alb-B">First Generation of Tannaites<date notBefore="0001" notAfter="0070"/>
+                            <ref target="#stem-str">65 -
+                     68</ref>
+                        </item>
+                  <item xml:id="alb-A" corresp="#T">Simeon the Righteous to Houses<date notBefore="-0200" notAfter="-0001"/>
+                            <ref target="#alb-mav">216 -
+                     218</ref>
+                        </item>
+                  <item xml:id="alb-B" corresp="#T1">Houses to Revolt<date notBefore="0001" notAfter="0070"/>
+                            <ref target="#alb-mav">218 - 222</ref>
+                        </item>
+               </list>
+               <list n="yavnean">
+                  <head xml:id="Y" corresp="T2">Yavnean<date notBefore="0070" notAfter="0135"/>
+                        </head>
+                  <item xml:id="T2" corresp="#Y">Second Generation, 90-130<date notBefore="0090" notAfter="0130"/>
+                            <ref target="#stem-str">69 - 75</ref>
+                        </item>
+                  <item xml:id="alb-C1">Revolt to Bar Kokhba, first group<date notBefore="0070" notAfter="0100"/>
+                            <ref target="#alb-mav">222 - 225</ref>
+                        </item>
+                  <item xml:id="alb-C2">Revolt to Bar Kokhba, second group<date notBefore="0100" notAfter="0135"/>
+                            <ref target="#alb-mav">225 - 228</ref>
+                        </item>
+               </list>
+               <list n="ushan">
+                  <head xml:id="U" corresp="#abl-D">Ushan<date notBefore="0135" notAfter="0170"/>
+                        </head>
+                  <item xml:id="T3" corresp="#U">Third Generation of Tannaites, 130 - 160<date notBefore="0130" notAfter="0160"/>
+                            <ref target="#stem-str">75 -
+                     78</ref>
+                        </item>
+                  <item xml:id="alb-D" corresp="#U">Bar Kokhba to Judah the Patriarch<ref target="#alb-mav">228 - 231</ref>
+                            <date notBefore="0135" notAfter="0170"/>
+                        </item>
+               </list>
+               <list n="late">
+                  <head xml:id="L" corresp="#abl-E">Late<date notBefore="0170" notAfter="0220"/>
+                        </head>
+                  <item xml:id="alb-E" corresp="#L">Generation of Judah the Patriarch<ref target="#alb-mav">231 - 233</ref>
+                            <date notBefore="0170" notAfter="0220"/>
+                        </item>
+                  <item xml:id="T4">Fourth Generation of Tannaites<date notBefore="0160" notAfter="0200"/>
+                            <ref target="#stem-str"/>
+                        </item>
+                  <item xml:id="T5">Fifth Generation of Tannaites<date notBefore="0200" notAfter="0240"/>
+                            <ref target="#stem-str"/>
+                        </item>
+               </list>
+               <list n="other">
+                  <head>Other</head>
+                  <item xml:id="Bib">Biblical</item>
+               </list>
+            </div>
+            <div type="persons">
+               <listPerson>
+                  <personGrp>
+                     <persName xml:id="Elijah">
+                        <forename>Elijah</forename>
+                        <addName xml:lang="he">אליהו</addName>
+                        <date ana="#Bib"/>
+                     </persName>
+                     <persName xml:id="Aqiva">
+                        <roleName type="honorific">Rabbi</roleName>
+                        <forename>Aqiva</forename>
+                        <nameLink>ben</nameLink>
+                        <addName>עקיבא</addName>
+                        <addName>עקיבא בן יוסף</addName>
+                        <date ana="#Y #T1 #alb-B2">Yavnean</date>
+                     </persName>
+                     <persName xml:id="Tarfon">
+                        <roleName type="honorific">Rabbi</roleName>
+                        <forename>Tarfon</forename>
+                        <addName>טרפון</addName>
+                        <date ana="#Y">Yavnean</date>
+                     </persName>
+                     <persName xml:id="Yose_Hagelili">
+                        <roleName type="honorific">Rabbi</roleName>
+                        <forename>Yose</forename>
+                        <nameLink>of</nameLink>
+                        <addName type="Toponym">Galilee</addName>
+                        <addName>יוסי הגלילי</addName>
+                        <date ana="#Y">Yavnean</date>
+                     </persName>
+                     <persName xml:id="Eleazar">
+                        <roleName type="honorific">Rabbi</roleName>
+                        <forename>Eleazar</forename>
+                        <nameLink>ben</nameLink>
+                        <addName type="Patronym">Shamu'a</addName>
+                        <addName>אלעזר</addName>
+                        <date ana="#U">Ushan</date>
+                     </persName>
+                     <persName xml:id="Judah">
+                        <roleName type="honorific">Rabbi</roleName>
+                        <forename>Judah</forename>
+                        <nameLink>bar</nameLink>
+                        <addName type="Patronym">Ilai</addName>
+                        <addName>יהודה</addName>
+                        <addName>יהודה בר אילעי</addName>
+                        <date ana="#U">Ushan</date>
+                     </persName>
+                     <persName xml:id="Meir">
+                        <roleName type="honorific">Rabbi</roleName>
+                        <forename>Meir</forename>
+                        <addName>מאיר</addName>
+                        <date ana="#U">Ushan</date>
+                     </persName>
+                     <persName xml:id="Simeon_b_Yohai">
+                        <roleName type="honorific">Rabbi</roleName>
+                        <forename>Simeon</forename>
+                        <nameLink>ben</nameLink>
+                        <addName type="Patronym">Yohai</addName>
+                        <date ana="#U">Ushan</date>
+                     </persName>
+                     <persName xml:id="Yose">
+                        <roleName type="honorific">Rabbi</roleName>
+                        <forename>Yose</forename>
+                        <nameLink>bar</nameLink>
+                        <addName type="Patronym">Halafta</addName>
+                        <date ana="#U">Ushan</date>
+                     </persName>
+                     <persName xml:id="Simeon_b._Eleazar">
+                        <roleName type="honorific">Rabbi</roleName>
+                        <forename>Simeon</forename>
+                        <nameLink>ben</nameLink>
+                        <addName type="Patronym" ref="#Eleazar">Eleazar</addName>
+                        <date ana="#L">Late</date>
+                     </persName>
+                  </personGrp>
+               </listPerson>
+            </div>
+            <div type="places">
+               <listPlace>
+                  <place xml:id="ID" type="SEE_BELLOW_COMMENT">
+                     
+                     
+                     
+                     <placeName/>
+                     <placeName xml:lang="en"/>
+                     <placeName xml:lang="he" type="alt"/>
+                     <placeName type="Grk"/>
+                     
+                     <placeName type="Grk" subtype="alt" n="USE NUMBERS TO IDENTIFY"/>
+                     <placeName type="Heb" subtype="alt" xml:lang="he" n="USE NUMBERS TO                         IDENTIFY"/>
+                     <placeName type="Heb" subtype="alt" xml:lang="en" n="USE NUMBERS TO                         IDENTIFY"/>
+                     <placeName type="Arab"/>
+                     <location>
+                        <geo/>
+                     </location>
+                     <bibl>
+                        <ref corresp="#segal"/>
+                        <ref corresp="#TIR"/>
+                        <ref corresp="#reeg"/>
+                     </bibl>
+                  </place>
+                  <place xml:id="Abel_I">
+                     <placeName type="Heb" xml:lang="he">אבל, אבל של צפורין</placeName>
+                     <placeName type="Heb" xml:lang="en">Abel, Abel of Sepphoris</placeName>
+                     <placeName type="Arab">'Ein el Qana </placeName>
+                     <location>
+                        <geo>180235</geo>
+                     </location>
+                     <bibl>
+                        <ref corresp="#segal">http://www.shechem.org/torah/geomishna/1a.html</ref>
+                        <ref corresp="#TIR">1</ref>
+                        <ref corresp="#reeg">19-20</ref>
+                     </bibl>
+                  </place>
+                  <place xml:id="Beth_Shean">
+                     <placeName type="Heb" xml:lang="he">בית שאן, בישן, בית שן</placeName>
+                     <placeName type="Heb" xml:lang="en">Beth Shean, Beshan</placeName>
+                     <placeName type="Grk">Scythopolis</placeName>
+                     
+                     <placeName type="Grk" subtype="alt" n="1">Nysa</placeName>
+                     
+                     <placeName type="Arab">Beisan</placeName>
+                     <location>
+                        <geo>197211</geo>
+                     </location>
+                     <bibl>
+                        <ref corresp="#segal">http://www.shechem.org/torah/geomishna/43b.html</ref>
+                        <ref corresp="#TIR">169-271</ref>
+                        <ref corresp="#reeg">81-84</ref>
+                     </bibl>
+                  </place>
+               </listPlace>
+            </div>
+            <div type="lang"/>
+            <div type="bibl">
+               <biblStruct type="book" xml:id="Paris">
+                  <monogr>
+                     <title level="m" type="en">Mishnah-Codex Paris, Paris 328-329</title>
+                     <title level="m" type="he">משנה כתב יד פאריס, פאריס 328 - 329</title>
+                     <title level="m" type="rom">Mishnah Ketav Yad Paris, Paris 328 - 329</title>
+                     <title level="m" type="short-en">Mishnah-Codex Paris</title>
+                     <title level="m" type="short-he">כ"י פאריס</title>
+                     <imprint>
+                        <date>1973</date>
+                        <publisher>Makor</publisher>
+                        <pubPlace>Jerusalem</pubPlace>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct type="book" xml:id="elitzur">
+                  <monogr>
+                     <author>Elitzur, Yoel</author>
+                     <title level="m">Ancient Place Names in the Holy Land: Preservation and
+                        History</title>
+                     <title type="short">Place Names</title>
+                     <imprint>
+                        <pubPlace>Jerusalem</pubPlace>
+                        <publisher>Magnes</publisher>
+                        <date>2004</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct type="book" xml:id="alb-mav">
+                  <monogr>
+                     <author>Albeck, Hanoch</author>
+                     <title type="he" level="m">מבוא למשנה</title>
+                     <title type="en" level="m">Introduction to the Mishnah</title>
+                     <title type="rom" level="m">Mavo la-mishnah</title>
+                     <title type="short-en" level="m">Introduction</title>
+                     <title type="short-he" level="m">מבוא</title>
+                     <title type="short-rom" level="m">Mavo</title>
+                     <textLang>Hebrew</textLang>
+                     <imprint>
+                        <pubPlace>Tel Aviv</pubPlace>
+                        <publisher>Mosad Bialik</publisher>
+                        <date>1959</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct type="book" xml:id="gergely">
+                  <monogr>
+                     <editor>Gergely, Rudolph</editor>
+                     <title>Microcard Catalog of the Rare Hebrew Codices, Manuscripts, and Ancient
+                        Prints in the Kaufmann Collection, Reproduced on Microcards</title>
+                     <imprint>
+                        <pubPlace>Budapest</pubPlace>
+                        <publisher>Hungarian Academy of Sciences</publisher>
+                        <date>1959</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct type="article" xml:id="henschke">
+                  <analytic>
+                     <author>Henschke, Yehudit</author>
+                     <title level="a">Gutturals in MS Cambridge of the Mishnah: A
+                        Historical-Linguistic Study of Rabbinic Hebrew Traditions</title>
+                     <title type="short" level="a">Gutturals</title>
+                  </analytic>
+                  <monogr>
+                     <title level="j">Hebrew Studies</title>
+                     <imprint>
+                        <biblScope unit="vol">52</biblScope>
+                        <biblScope unit="pp">171-200</biblScope>
+                        <date>2011</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct type="book" xml:id="ilan">
+                  <monogr>
+                     <author>Ilan, Tal</author>
+                     <title level="m">Lexicon of Jewish Names in Late Antiquity, Part II: Palestine
+                        330 BCE - 200 CE</title>
+                     <title level="m" type="short">Lexicon</title>
+                     <textLang>English</textLang>
+                     <imprint>
+                        <pubPlace>Tübingen</pubPlace>
+                        <publisher>Mohr Siebeck</publisher>
+                        <date>1992</date>
+                     </imprint>
+                  </monogr>
+                  <series>
+                     <title>Texts and Studies in Ancient Judaism</title>
+                     <title type="short">TSAJ</title>
+                     <biblScope unit="vol">91</biblScope>
+                  </series>
+               </biblStruct>
+               <biblStruct xml:id="klost">
+                  <monogr>
+                     <author>Klostermann, Erich</author>
+                     <title level="m">Die Onomastikon des biblischen Ortsnammen</title>
+                     <title type="short">Onomastikon</title>
+                     <imprint>
+                        <pubPlace>Leipzig</pubPlace>
+                        <publisher>Hinrichs</publisher>
+                        <date>2004</date>
+                     </imprint>
+                  </monogr>
+                  <series>
+                     <title>Griechische christliche Schriftsteller</title>
+                     <title type="short">GCS</title>
+                     <biblScope unit="vol">11</biblScope>
+                  </series>
+               </biblStruct>
+               <biblStruct>
+                  <monogr>
+                     <author>Lowe, William H.</author>
+                     <title level="m">The Mishnah on which the Palestinian Talmud Rests</title>
+                     <title level="m" type="short">Mishnah</title>
+                     <imprint>
+                        <pubPlace>Cambridge</pubPlace>
+                        <publisher>University Press</publisher>
+                        <date>1883</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct xml:id="NT">
+                  <monogr>
+                     <author>Nestle, Eberhardt</author>
+                     <author>Nestle, Erwin</author>
+                     <author>Aland, Barbara</author>
+                     <author>Aland, Kurt</author>
+                     <author>Newman, Barclay Moon</author>
+                     <title level="m">Novum Testamentum Graece (Nestle Aland 27)</title>
+                     <title level="m" type="short">NA27</title>
+                     <imprint>
+                        <pubPlace/>
+                        <publisher>Deutsche Bibelgesellschaft</publisher>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct type="book" xml:id="niese">
+                  <monogr>
+                     <author>Niese, Benedictus</author>
+                     <title level="m">Flavii Iosephi Opera</title>
+                     <title level="m" type="short">Ios.</title>
+
+                     <imprint>
+                        <pubPlace>Berlin</pubPlace>
+                        <publisher>Weidmann</publisher>
+                        <date>1887</date>
+                        <biblScope unit="vol">VII</biblScope>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct type="book" xml:id="reeg">
+                  <monogr>
+                     <author>Reeg, Gottfried</author>
+                     <title level="m">Die Ortsnamen Israels nach der rabbinischen Literatur</title>
+                     <title level="m" type="short">Ortsnamen</title>
+                     <textLang>German</textLang>
+                     <imprint>
+                        <pubPlace>Wiesbaden</pubPlace>
+                        <publisher>Ludwig Reichert</publisher>
+                        <date>1989</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct type="book" xml:id="reif">
+                  <monogr>
+                     <author>Reif, Stephan C.</author>
+                     <title level="m">Hebrew Manuscripts at Cambridge University Library: A
+                        Description and Introduction</title>
+                     <title level="m" type="short">Hebrew MSS</title>
+                     <textLang>English</textLang>
+                     <imprint>
+                        <pubPlace>Cambridge</pubPlace>
+                        <publisher>University Press</publisher>
+                        <date>1997</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct type="book" xml:id="richler-parm">
+                  <monogr>
+                     <editor>Richler, Benjamin</editor>
+                     <title level="m">Hebrew Manuscripts in the Biblioteca Palatina in Parma:
+                        Catalogue</title>
+                     <title level="m" type="short">Manuscripts, Parma</title>
+                     <imprint>
+                        <pubPlace>Jerusalem</pubPlace>
+                        <publisher>Hebrew University of Jerusalem; Jewish National and University
+                           Library</publisher>
+                        <date>2001</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct xml:id="sassoon">
+                  <monogr>
+                     <editor>Sassoon, Solomon D.</editor>
+                     <editor>Edelmann, Rafael</editor>
+                     <title level="m">Maimonidis Commentarius in Mischnam e codicibus Hunt, 117 et
+                        Pococke 295 in Bibliotheca Bodleiana Oxoniensi servatis et 72-73
+                        Bibliothecae Sassooniensis Letchworth</title>
+                     <imprint>
+                        <publisher>Ejnar Munksgaard</publisher>
+                        <pubPlace>Copenhagen</pubPlace>
+                        <date>1956-1961</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct xml:id="synopse">
+                  <monogr>
+                     <editor corresp="#PS">Peter Schäfer</editor>
+                     <editor corresp="#HB">Hans-Jürgen Becker</editor>
+                     <respStmt>
+                        <resp>Associate Editor</resp>
+                        <persName corresp="#GR">Reeg, Gottfried</persName>
+                     </respStmt>
+                     <respStmt>
+                        <resp>Contributor</resp>
+                        <persName corresp="#AE">Engel, Anja</persName>
+                        <persName corresp="#GW">Wildensee, Gerd</persName>
+                        <persName corresp="#KJ">Jansen, Katrin</persName>
+                        <persName corresp="#ML">Lehmann, Matthias</persName>
+                        <persName corresp="#GN">Necker, Gerold</persName>
+                        <persName corresp="#MU">Urban, Martina</persName>
+                        <persName corresp="#KI">Ipta, Kerstin</persName>
+                        <persName corresp="#UL">Lohmann, Uta</persName>
+                     </respStmt>
+                     <title level="m" type="de">Synopse zum Talmud Yerushalmi</title>
+                     <title type="de-short" level="m">Synopse</title>
+                     <title level="m" type="he">סינופסיס לתלמוד הירושלמי</title>
+                     <title type="he-short" level="m">סינופסיס</title>
+                     <imprint>
+                        <pubPlace>Tübingen</pubPlace>
+                        <publisher>Mohr Siebeck</publisher>
+                        <date>1991-1998</date>
+                     </imprint>
+                  </monogr>
+                  <series>
+                     <title>Texts and Studies in Ancient Judaism</title>
+                     <title type="short">TSAJ</title>
+                     <biblScope unit="vol">31, 33, 35, 47, 67, 82-83</biblScope>
+                  </series>
+               </biblStruct>
+               <biblStruct type="website" xml:id="segal">
+                  <monogr>
+                     <author>Segal, Ben Zion<addName xml:lang="he">סגל, בן ציון</addName>
+                            </author>
+                     <title type="he">הגיאוגרפיה במשנה: המקומות טיבם וערכם</title>
+                     <title type="rom">Ha-geografya ba-mishnah: Ha-meqomot, tivam, ve-erkham</title>
+                     <title type="en">Geography in the Mishnah: The Places, Their Nature and their
+                        Significance</title>
+                     <title type="short-rom">Ha-geografya</title>
+                     <title type="short-he">הגיאוגרפיה</title>
+                     <title type="short-en">Geography</title>
+                     <textLang>Hebrew</textLang>
+                     <imprint>
+                        <pubPlace>Shechem</pubPlace>
+                        <publisher>Sha'are Shechem</publisher>
+                        <date>n.d.</date>
+                        <link target="http://www.shechem.org/torah/geomishna/index.html"/>
+                     </imprint>
+                  </monogr>
+                  <note>Previously published in print, Jerusalem: Ha-makhon le-heqer ha-mishnah,
+                     1979.</note>
+               </biblStruct>
+               <biblStruct type="book" xml:id="sheri">
+                  <monogr>
+                     <editor>Sheri, A. F.</editor>
+                     <title level="m" type="en">The Babylonian Talmud Seder Nezikin, Codex Hambourg
+                        165 (19)</title>
+                     <title level="m" type="he">תלמוד בבלי סדר נזיקין, כתב יד המבורג 165
+                        )19(</title>
+                     <title level="m" type="rom">Talmud Bavli Seder Neziqin, Ketav Yad Hamburg 165
+                        (19)</title>
+                     <title level="m" type="short-en">Hamb</title>
+                     <title level="m" type="short-he">כ״י המבורג</title>
+                     <imprint>
+                        <pubPlace>Jerusalem</pubPlace>
+                        <publisher>Makor</publisher>
+                        <date>1972</date>
+                     </imprint>
+                  </monogr>
+                  <note>Incorporates the graphic facsimile, Lazarus Goldschmidt, <hi>Der Traktat
+                        Neziqin, d.h. die zivilrechtswissenschaftliche Sektion, aus dem
+                        babylonischen Talmud</hi> (Berlin: Rokotnitz, 1914).</note>
+               </biblStruct>
+               <biblStruct type="book" xml:id="stem-str">
+                  <monogr>
+                     <author>Strack, Hermann</author>
+                     <author>Stemberger, Günter</author>
+                     <title>Introduction to the Talmud and Midrash</title>
+                     <textLang>English</textLang>
+                     <editor>Brockmuehl, Markus</editor>
+                     <edition>2</edition>
+                     <imprint>
+                        <pubPlace>Minneapolis</pubPlace>
+                        <publisher>Fortress Press</publisher>
+                        <date>1996</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct type="book" xml:id="TIR">
+                  <monogr>
+                     <editor>Tsafrir, Yoram</editor>
+                     <editor>Di Segni, Leah</editor>
+                     <editor>Green, Judith</editor>
+                     <title level="m">Tabula Imperii Romani: Iudaea-Palaestina</title>
+                     <title level="m" type="short">TIR</title>
+                     <textLang>English</textLang>
+                     <imprint>
+                        <pubPlace>Jerusalem</pubPlace>
+                        <publisher>Israel Academy of Sciences and Humanities</publisher>
+                        <date>1998</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+               <biblStruct type="book" xml:id="weisz">
+                  <monogr>
+                     <editor>Weisz, Max</editor>
+                     <title>Katalog der hebräischen Handschriften und Bucher in der Bibliothek des
+                        Professors Dr. David Kaufmann</title>
+                     <imprint>
+                        <pubPlace>Frankfurt a.M.</pubPlace>
+                        <publisher>J. Kauffmann</publisher>
+                        <date>1906</date>
+                     </imprint>
+                  </monogr>
+               </biblStruct>
+            </div>
+         </div>
+      </back>
+   </text>
+</TEI>

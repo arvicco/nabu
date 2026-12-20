@@ -1,0 +1,21 @@
+sources:
+  digital-mishnah:   # 02-sources row 590
+    # kind machine-postured — kind_map.yml metadata genre "Mishnah" → scripture (the sefaria fold).
+    # lect machine-postured — lect_overrides.yml hbo → heb:rab (certain): the Mishnah is the
+    # defining text of Rabbinic Hebrew.
+    dating: {posture: partial, note: "the witness's own date, typed — the first scribe's handNote
+        bounds in msDesc (Kaufmann 1000–1300, Parma '11th Century' → 1001–1100, Leiden 1289,
+        Hamburg 1184, Paris 1399–1401), an msDesc/bibl date, the print's imprint (Vilna
+        1913–1923), else a declared row transcribing the file's own note or the project's
+        witness list (Naples 1492, the Synopsis prints and manuscripts). Census at the pin: 36 of
+        41 witness files dated (496 of 541 documents); undated: P000308265 (its title, note and
+        the witness list contradict each other), S00631, and three Genizah fragments (S04533,
+        S04589, S04636) whose date element is empty. A later hand's date (P00001's 1535–1536
+        marginalia) never dates the witness"}
+    places: {posture: named, note: "the first hand's region (Italy, Spain, North Africa) or the
+        print's town (Vilna, Naples, Saloniki, Constantinople, Amsterdam, Venice), verbatim —
+        no gazetteer ids upstream. The holding library (settlement/repository/shelfmark) rides
+        metadata only — a present location, never the origin"}
+    script: {posture: implied, note: "Hebrew square script (Italian, Sephardic, Oriental and
+        Byzantine hands; the prints' type), partly pointed (Parma, Maimonides' autograph,
+        Cambridge Add. 470.1), stored byte-verbatim on the NFC-exempt hbo code"}

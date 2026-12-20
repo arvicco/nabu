@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/css" href="http://www.jewishstudies.umd.edu/faculty/Lapin/MishnahProject/TestMishnahStyleSheet.css" title="Mishnah Style Sheet" alternate="no"?>
+<?oxygen RNGSchema="?xml-model href="../derivative/digital_mishnah_reference.rnc" type="xml"?>
+<?xml-model href="../derivative/digital_mishnah_reference.rnc" type="application/relax-ng-compact-syntax"?>
+<?xml-model href="../derivative/digital_mishnah_reference.rnc" type="application/relax-ng-compact-syntax"?>
+<!-- Designed to be part of the backmatter of ref.xml, but not implemented yet. -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:xi="http://www.w3.org/2001/XInclude">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>Mishnah Project Reference File</title>
+                <respStmt>
+                    <resp>Editor</resp>
+                    <name xml:id="HL">Hayim Lapin</name>
+                </respStmt>
+                <respStmt>
+                    <resp>Transcription and Markup</resp>
+                    <name corresp="ref.xml#AS">Atara Siegel</name>
+                    <name corresp="ref.xml#AL">Alexandra Lupu</name>
+                </respStmt>
+            </titleStmt>
+            <publicationStmt>
+                <p>This document contains the text of the Vilna edition of the Mishnah, slightly
+                    normalized and all punctuation removed, as the basis for the alignment of the
+                    witnesses to the text of the Mishnah. The text below uses the unvocalized text
+                    at <ptr target="http://he.wikisource.org/wiki"/>, corrected to reflect the text
+                    of Yakhin u-Boaz. Changes are introduced as necessary to account for varying
+                    textual traditions to allow for proper pointing from the witness files to
+                    ref.xml<!-- Bibliography -->
+                </p>
+            </publicationStmt>
+            <sourceDesc>
+                <ab><!-- Place holder --></ab>
+            </sourceDesc>
+        </fileDesc>
+        <encodingDesc>
+            <editorialDecl>
+                <segmentation>
+                    <ab> </ab>
+                </segmentation>
+            </editorialDecl>
+            <tagsDecl>
+                <rendition xml:id="displacing" scheme="free">Text padding extends into lines below
+                    displacing text. Use CSS to render</rendition>
+                <rendition xml:id="ornamented" scheme="free">Text is ornamented in some
+                    way</rendition>
+            </tagsDecl>
+            <refsDecl>
+                <p> </p>
+                <p>The following describes the structure of the Mishnah, to be referenced by xml:id.
+                    The Mishnah is divided into six orders, each divided into tractates, each of
+                    which is further divided into chapters and mishnayot (mishnahs). Full references
+                    to an individual section uses the following system:
+                    ref.order.tractate.chapter.mishnah. Order and tractate refs are numerical and
+                    follow the outline below. By convention, references to chapter and mishnah are
+                    numerical. When looking up a specific witness, "ref." is replaced by the
+                    relevant /TEI/teiHeader/fileDesc/sourceDesc/listWit/witness@xml:id</p>
+                <p/>
+            </refsDecl>
+        </encodingDesc>
+        <revisionDesc>
+            <list>
+                <item>
+                    <date/>
+                </item>
+                <item>
+                    <date/>
+                </item>
+                <item>
+                    <date/>
+                </item>
+            </list>
+        </revisionDesc>
+    </teiHeader>
+    <text>
+        <body>
+            <div1/>
+        </body>
+        <back>
+            <div type="editorial">
+                <div type="places">
+                    <listPlace>
+                        <place xml:id="Abel_I" type="village">
+                            <placeName type="Heb" xml:lang="he">אבל, אבל של צפורין</placeName>
+                            <placeName type="Heb" xml:lang="en">Abel, Abel of Sepphoris</placeName>
+                            <placeName type="Arab">'Ein el Qana </placeName>
+                            <location>
+                                <geo>180235</geo>
+                            </location>
+                            <bibl>
+                                <ref corresp="#segal">http://www.shechem.org/torah/geomishna/1a.html</ref>
+                                <ref corresp="#TIR">1</ref>
+                                <ref corresp="#reeg">19-20</ref>
+                            </bibl>
+                        </place>
+                        <place xml:id="Ono" type="village">
+                            <placeName type="Heb" xml:lang="he">אונו ,אונה ,אונייא ,אוניא ,אונייה ,
+                                אונן</placeName>
+                            <placeName type="Heb" xml:lang="en">Ono</placeName>
+                            <placeName type="Arab">Kafr 'Ana</placeName>
+                            <placeName type="Grk"/>
+                            <location>
+                                <geo>137159</geo>
+                            </location>
+                            <bibl>
+                                <ref corresp="#segal">http://www.shechem.org/torah/geomishna/5.html</ref>
+                                <ref corresp="#TIR">144</ref>
+                                <ref corresp="#reeg">33</ref>
+                            </bibl>
+                        </place>
+                        <!--Is this Segal's Arbel?-->
+                        <place xml:id="Arbela_II" type="village">
+                            <placeName type="Heb" xml:lang="he">ארבל ,ארבאל ,ארכליס , בקעת
+                                ארבל</placeName>
+                            <placeName type="Heb" xml:lang="en">Arbela</placeName>
+                            <placeName type="Heb" subtype="alt" xml:lang="he" n="1">אפולה</placeName>
+                            <placeName type="Heb" subtype="alt" xml:lang="en" n="1">Afula</placeName>
+                            <placeName type="Grk"/>
+                            <placeName type="Arab">Arbil</placeName>
+                            <location>
+                                <geo>177223</geo>
+                            </location>
+                            <bibl>
+                                <ref corresp="#segal">http://www.shechem.org/torah/geomishna/17b.html</ref>
+                                <ref corresp="#TIR">13</ref>
+                                <ref corresp="#reeg">56-57</ref>
+                            </bibl>
+                        </place>
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                        
+                    </listPlace>
+                </div>
+                <div type="lang"/>
+                <div type="bibl">
+                    <biblStruct type="book" xml:id="alb-mav">
+                        <monogr>
+                            <author>Albeck, Hanoch</author>
+                            <title type="he" level="m">מבוא למשנה</title>
+                            <title type="en">Introduction to the Mishnah</title>
+                            <title type="rom">Mavo la-mishnah</title>
+                            <title type="short-en">Introduction</title>
+                            <title type="short-he">מבוא</title>
+                            <title type="short-rom">Mavo</title>
+                            <textLang>Hebrew</textLang>
+                            <imprint>
+                                <pubPlace>Tel Aviv</pubPlace>
+                                <publisher>Mosad Bialik</publisher>
+                                <date>1959</date>
+                            </imprint>
+                        </monogr>
+                    </biblStruct>
+                    <biblStruct type="book" xml:id="elitzur">
+                        <monogr>
+                            <author>Elitzur, Yoel</author>
+                            <title level="m">Ancient Place Names in the Holy Land: Preservation and
+                                History</title>
+                            <title level="m" type="short">Place Names</title>
+                            <textLang>English</textLang>
+                            <imprint>
+                                <pubPlace>Jerusalem and Winona Lake, IN</pubPlace>
+                                <publisher>The Hebrew University Magnes Press and
+                                    Eisenbrauns</publisher>
+                                <date>2004</date>
+                            </imprint>
+                        </monogr>
+                    </biblStruct>
+                    <biblStruct type="article" xml:id="henschke">
+                        <analytic>
+                            <author>Henschke, Yehudit</author>
+                            <title level="a">Gutturals in MS Cambridge of the Mishnah: A
+                                Historical-Linguistic Study of Rabbinic Hebrew Traditions</title>
+                        </analytic>
+                        <monogr>
+                            <title level="j">Hebrew Studies</title>
+                            <imprint>
+                                <biblScope type="vol">52</biblScope>
+                                <biblScope type="pp">171-200</biblScope>
+                                <date>1952</date>
+                            </imprint>
+                        </monogr>
+                    </biblStruct>
+                    <biblStruct type="book" xml:id="ilan">
+                        <monogr>
+                            <author>Ilan, Tal</author>
+                            <title level="m">Lexicon of Jewish Names in Late Antiquity, Part II:
+                                Palestine 330 BCE - 200 CE</title>
+                            <title level="m" type="short">Lexicon</title>
+                            <textLang>English</textLang>
+                            <imprint>
+                                <pubPlace>Tübingen</pubPlace>
+                                <publisher>Mohr Siebeck</publisher>
+                                <date>1992</date>
+                            </imprint>
+                        </monogr>
+                        <series>
+                            <title>Texts and Studies in Ancient Judaism</title>
+                            <title type="short">TSAJ</title>
+                            <biblScope type="vol">91</biblScope>
+                        </series>
+                    </biblStruct>
+                    <biblStruct type="book" xml:id="reeg">
+                        <monogr>
+                            <author>Reeg, Gottfried</author>
+                            <title>Die Ortsnamen Israels nach der rabbinischen Literatur</title>
+                            <textLang>German</textLang>
+                            <imprint>
+                                <pubPlace>Wiesbaden</pubPlace>
+                                <publisher>Ludwig Reichert</publisher>
+                                <date>1989</date>
+                            </imprint>
+                        </monogr>
+                    </biblStruct>
+                    <biblStruct type="book" xml:id="richler-parm">
+                        <monogr>
+                            <editor>Richler, Benjamin</editor>
+                            <title level="m">Hebrew Manuscripts in the Biblioteca Palatina in Parma:
+                                Catalogue</title>
+                            <title level="m" type="short">Manuscripts, Parma</title>
+                            <imprint>
+                                <pubPlace>Jerusalem</pubPlace>
+                                <publisher>Hebrew University of Jerusalem; Jewish National and
+                                    University Library</publisher>
+                                <date>2010</date>
+                            </imprint>
+                        </monogr>
+                    </biblStruct>
+                    <biblStruct type="website" xml:id="segal">
+                        <monogr>
+                            <author>Segal, Ben Zion<addName xml:lang="he">סגל, בן
+                                ציון</addName></author>
+                            <title type="he">הגיאוגרפיה במשנה: המקומות טיבם וערכם</title>
+                            <title type="rom">Ha-geografya ba-mishnah: Ha-meqomot, tivam,
+                                ve-erkham</title>
+                            <title type="en">Geography in the Mishnah: The Places, Their Nature and
+                                their Significance</title>
+                            <title type="short-rom">Ha-geografya</title>
+                            <title type="short-he">הגיאוגרפיה</title>
+                            <title type="short-en">Geography</title>
+                            <textLang>Hebrew</textLang>
+                            <imprint>
+                                <pubPlace>Shechem</pubPlace>
+                                <publisher>Sha'are Shechem</publisher>
+                                <date>n.d.</date>
+                                <link target="http://www.shechem.org/torah/geomishna/index.html"/>
+                            </imprint>
+                        </monogr>
+                        <note>Previously published in print, Jerusalem: Ha-makhon le-heqer
+                            ha-mishnah, 1979.</note>
+                    </biblStruct>
+                    <biblStruct type="book" xml:id="stem-str">
+                        <monogr>
+                            <author>Strack, Hermann</author>
+                            <author>Stemberger, Günter</author>
+                            <title>Introduction to the Talmud and Midrash</title>
+                            <textLang>English</textLang>
+                            <editor>Brockmuehl, Markus</editor>
+                            <edition>2</edition>
+                            <imprint>
+                                <pubPlace>Minneapolis</pubPlace>
+                                <publisher>Fortress Press</publisher>
+                                <date>1996</date>
+                            </imprint>
+                        </monogr>
+                    </biblStruct>
+                    <biblStruct type="book" xml:id="TIR">
+                        <monogr>
+                            <editor>Tsafrir, Yoram</editor>
+                            <editor>Di Segni, Leah</editor>
+                            <editor>Green, Judith</editor>
+                            <title>Tabula Imperii Romani: Iudaea-Palaestina</title>
+                            <textLang>English</textLang>
+                            <imprint>
+                                <pubPlace>Jerusalem</pubPlace>
+                                <publisher>Israel Academy of Sciences and Humanities</publisher>
+                                <date>1998</date>
+                            </imprint>
+                        </monogr>
+                    </biblStruct>
+                </div>
+            </div>
+        </back>
+    </text>
+</TEI>

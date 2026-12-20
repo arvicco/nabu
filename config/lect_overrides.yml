@@ -662,6 +662,18 @@ sources:
     # would split the same text across two nodes — a classification change
     # for both sources together, not this row.
     arc: { lect: "arc:mid", tier: approximation }
+  digital-mishnah:
+    # The Digital Mishnah witnesses are the Mishnah — the defining text of
+    # Mishnaic (tannaitic) Hebrew, the registry's heb:rab (Rabbinic Hebrew):
+    # every passage is one mishnah of a manuscript, a Genizah fragment, a
+    # print, or the Mishnah text a Talmud witness carries (the Talmud itself
+    # is left out by the transcribers, marked as an omission). Coded hbo —
+    # the house Mishnah code (the sefaria Mishnah is hbo) and NFC-exempt, so
+    # the pointed witnesses are stored as written; heb's parent being hbo
+    # keeps the refinement on the ladder (the extrabiblical Pirqe precedent).
+    # Transcription of the corpus's identity onto an existing node — tier
+    # certain.
+    hbo: { lect: "heb:rab", tier: certain }
   ppchy:
     # The Penn Parsed Corpus of Historical Yiddish holds its texts
     # ROMANIZED ("more or less according to the YIVO system" — upstream's

@@ -1,0 +1,742 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>An electronic transcription of Kaufmann MS A50 of the Mishnah</title>
+            <editor>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+               <persName corresp="ref.xml#DSBE">Daniel Stoekl Ben Ezra</persName>
+            </editor>
+            <respStmt>
+               <resp>transcription</resp>
+               <persName corresp="ref.xml#DSBE">Daniel Stoekl Ben Ezra</persName>
+            </respStmt>
+            <respStmt>
+               <resp>additional transcription</resp>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+               <persName corresp="ref.xml#AS">Atara Siegel</persName>
+            </respStmt>
+            <respStmt>
+               <resp>markup--microsoft word</resp>
+               <persName corresp="ref.xml#DSBE">Daniel Stoekl Ben Ezra</persName>
+               <persName corresp="ref.xml#AS">Atara Siegel</persName>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+            </respStmt>
+            <respStmt>
+               <resp>markup--TEI, Bavot</resp>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+               <persName corresp="ref.xml#AS">Atara Siegel</persName>
+            </respStmt>
+            <respStmt>
+               <resp>format conversion</resp>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+            </respStmt>
+            <respStmt>
+               <resp>editing</resp>
+               <persName corresp="ref.xml#NE">Nurit Ezer</persName>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+            </respStmt>
+            <respStmt>
+               <resp>additional contributions</resp>
+               <persName corresp="ref.xml#MA">Martin Abegg</persName>
+               <orgName corresp="ref.xml#Acc">Accordance: OakTree Software</orgName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Berakhot, Demai, Kilayim, Terumot, Ma’ aser Sheni, Shabbat,
+                  Shekalim, Yoma, Rosh Hashanah, Ta’anit, Megillah, Hagigah, Ketubot, Gittin, Sota,
+                  Qiddushin, Baba Qamma, Baba Batra, Sanhedrin, Makkot, Abodah Zarah, Horayot,
+                  Bekhorot, Arakhin, Temurah, Me’ilah, Tamid, Qinnim, Kelim, Ohalot, Zavim,
+                  Uqtsin</resp>
+               <persName corresp="ref.xml#MK"> Michael Krupp</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Peah, Shabbat</resp>
+               <persName corresp="ref.xml#GB">Gregor Buß</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Shevi’it</resp>
+               <persName corresp="ref.xml#TF">Tobias Funke</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Ma’aserot</resp>
+               <persName corresp="ref.xml#FH">Friederike Hecker</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Ma’aserot</resp>
+               <persName corresp="ref.xml#FF">Felix Facklam</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Ma’aserot</resp>
+               <persName corresp="ref.xml#JS">Jana Schmalfuß</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Hallah, Orla, Tevul Yom</resp>
+               <persName corresp="ref.xml#FB">Friederike Burmeister</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Bikkurim</resp>
+               <persName corresp="ref.xml#DSBE">Daniel Stökl ben Ezra</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Shabbat</resp>
+               <persName corresp="ref.xml#GBr">Gabriel Brand</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Shabbat</resp>
+               <persName corresp="ref.xml#LC">Lydia Cyriax</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Eruvin</resp>
+               <persName corresp="ref.xml#BE">Barbara Eberhardt</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Pesahim</resp>
+               <persName corresp="ref.xml#JP">Jürgen Pithan</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Sukkah, Mo’ed Qatan, </resp>
+               <persName corresp="ref.xml#RKu">Ralf Kübler</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Betsah, Abot, Hullin</resp>
+               <persName corresp="ref.xml#FU">Frank Ueberschaer</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Yevamot, Para</resp>
+               <persName corresp="ref.xml#GP">Gabriele Penka</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Nedarim</resp>
+               <persName corresp="ref.xml#DS">Daniel Schumann</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Nazir</resp>
+               <persName corresp="ref.xml#REn">Rolf Enzmann</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Baba Metsi’a</resp>
+               <persName corresp="ref.xml#SP">Susanne Plietzsch</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Sanhedrin</resp>
+               <persName corresp="ref.xml#MH">Matthias Hopf</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Sanhedrin</resp>
+               <persName corresp="ref.xml#MM">Melanie Mordhorst</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Sanhedrin</resp>
+               <persName corresp="ref.xml#DH">Dorothea Helling</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Sanhedrin</resp>
+               <persName corresp="ref.xml#MTZ">Maria Theresia Zeidler</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Shevu’ot</resp>
+               <persName corresp="ref.xml#LM">Leif Mennrich</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Eduyot</resp>
+               <persName corresp="ref.xml#MMu">Matthias Müller</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Zevahim</resp>
+               <persName corresp="ref.xml#MV">Martin Vahrenhorst</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Menahot, Negaim</resp>
+               <persName corresp="ref.xml#LNeu">Luke Neubert</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Temurah</resp>
+               <persName corresp="ref.xml#JL">Jonas Leipzinger</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Temurah</resp>
+               <persName corresp="ref.xml#JW">Johannes Wachowski</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Keritot</resp>
+               <persName corresp="ref.xml#HR">Hanna Rucks</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Middot</resp>
+               <persName corresp="ref.xml#BS">Bernd Schröder</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Toharot, Makhshirin</resp>
+               <persName corresp="ref.xml#MHo">Matthias Hopf</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Miqva’ot</resp>
+               <persName corresp="ref.xml#MMa">Martin Majer</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Miqva’ot</resp>
+               <persName corresp="ref.xml#OG">Oliver Gußmann</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Niddah</resp>
+               <persName corresp="ref.xml#MMM">Melani Mordhorst-Majer</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Niddah</resp>
+               <persName corresp="ref.xml#HM">Haim Majer</persName>
+            </respStmt>
+            <respStmt>
+               <resp>Krupp edition, Yadayim</resp>
+               <persName corresp="ref.xml#HS">Harald Samuel</persName>
+            </respStmt>
+            <sponsor n="primary">Joseph and Rebecca Meyerhoff Center for Jewish Studies</sponsor>
+         </titleStmt>
+         <editionStmt>
+            <edition n="0.9">Preliminary Edition</edition>
+         </editionStmt>
+         <publicationStmt>
+            <publisher>Digital Mishnah Project</publisher>
+            <pubPlace>The Maryland Institute for Technology in the Humanities</pubPlace>
+            <address>
+               <addrLine>0301 Hornbake Library</addrLine>
+               <addrLine>University of Maryland</addrLine>
+               <addrLine>College Park, MD</addrLine>
+            </address>
+            <idno type="local">S07326</idno>
+            <availability status="restricted">
+               <p>This work is copyright Hayim Lapin and the Joseph and Rebecca Meyerhoff Center for
+                  Jewish Studies and licensed under a <ref target="http://creativecommons.org/licenses/by/4.0//">Creative Commons
+                     Attribution International 4.0 License</ref>.</p>
+            </availability>
+            <pubPlace>College Park, MD USA</pubPlace>
+            <date>2013-08-25</date>
+         </publicationStmt>
+         <notesStmt>
+            <note>
+               <p>The Kaufmann Manuscript of the Mishnah(MS A 50, Oriental Collection of the Library
+                  of the Hungarian Academy of Sciences)</p>
+               <p>Transcriptions based on images available at
+                  http://kaufmann.mtak.hu/en/ms50/ms50-coll1.htm</p>
+               <p>This is the first, preliminary release (version 0.9) of the whole text of the
+                  Mishnah according to Kaufmann. Abbreviations have not been expanded; not all
+                  project tagging reflecting damage or scribal intervention has been
+                  implemented.</p>
+               <p>Transcriptions and markup into Microsoft Word by <persName corresp="ref.xml#DSBE">Daniel Stoekl Ben Ezra</persName>, based in part on transcriptions provided by
+                     <ref target="ref.xml#MK">Michael Krupp</ref>. Krupp and other contributors to
+                  Krupp's edition are noted in the respStmt in this header</p>
+               <p>Incorporates transcription and TEI markup of <ref target="#S07326.4.1">Bava
+                     Qamma</ref>, <ref target="#S07326.4.2">Bava Metsi'a</ref>, and <ref target="#S07326.4.3">Bava Batra</ref> by <persName corresp="ref.xml#AS">Atara
+                     Siegel</persName> and <persName corresp="ref.xml#HL">Hayim
+                  Lapin</persName>.</p>
+               <p>Additional transcriptions by <orgName corresp="ref.xml#Acc">Accordance: OakTree
+                     Software</orgName> were provided by <persName corresp="ref.xml#MA">Martin
+                     Abegg</persName>. This version supercedes <ref target="kauf.xml">Kauf.xml</ref>, transcribed by <persName corresp="ref.xml#JDO">Justin
+                     Orr</persName> and with markup by <ref target="#HL">Hayim Lapin</ref>
+               </p>
+            </note>
+         </notesStmt>
+         <sourceDesc>
+            <msDesc>
+               <msIdentifier>
+                  <settlement>Budapest</settlement>
+                  <repository>Library of the Hungarian Academy of Sciences</repository>
+                  <idno>A50</idno>
+               </msIdentifier>
+               <msContents>
+                  <msItem>
+                     <title>Mishnah</title>
+                     <note type="nli-ref">http://primo.nli.org.il/primo_library/libweb/action/dlDisplay.do?vid=NLI&amp;docId=NNL_ALEPH000191047</note>
+                  </msItem>
+               </msContents>
+               <physDesc>
+                  <objectDesc form="codex">
+                     <supportDesc material="parchment">
+                        <extent>286</extent>
+                     </supportDesc>
+                     <layoutDesc>
+                        <layout columns="2">
+                           <dimensions scope="sheet">
+                              <height unit="cm">33</height>
+                              <width unit="cm">28</width>
+                           </dimensions>
+                           <dimensions scope="col-cm">
+                              <height unit="cm">25</height>
+                              <width unit="cm">9.5</width>
+                           </dimensions>
+                           <dimensions scope="col-writ">
+                              <height unit="lines">30</height>
+                              <width unit="chars">24</width>
+                              <dim type="char-p-cm">2.63</dim>
+                           </dimensions>
+                           <note>Dimensions based on Gergely catalog and personal communication by
+                              Balazs Tamasi, of the Library of the Hungarian Academy of
+                              Sciences</note>
+                        </layout>
+                     </layoutDesc>
+                  </objectDesc>
+                  <handDesc>
+                     <handNote scribe="first" script="Italian Square">
+                        <date notBefore="1000" notAfter="1300">11th-13th Century</date>
+                        <region/>
+                     </handNote>
+                     <handNote scribe="second">
+                        <desc>pointed<desc>Tiberian</desc>
+                        </desc>
+                        <note>Pointing added by a second hand.</note>
+                     </handNote>
+                  </handDesc>
+               </physDesc>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <tagsDecl/>
+      </encodingDesc>
+      <revisionDesc>
+         <change/>
+         <change/>
+         <change/>
+         <change/>
+      </revisionDesc>
+   </teiHeader>
+   <text>
+      <fw type="ownersMark" place="center">
+         <pb xml:id="S07326.1r" n="1r"/>
+         <lb n="1"/>
+         <seg xml:id="S07326.front.1.1" rend="FIXME" hand="FIXME">משניות שתא סדרי</seg>
+         <lb n="2"/>
+         <seg type="FIXME">Alessandro del Vecchio</seg>
+      </fw>
+      <body>
+         <pb xml:id="S07326.1v" n="1v"/>
+         <cb xml:id="S07326.1vA" n="1vA"/>
+         <div1 xml:id="S07326.1">
+            <lb n="1"/>
+            <head rend="size() pad(rl) ornamented() color() other()" xml:id="S07326.1.H">סדר
+               זרעים</head>
+            <note resp="ref.xml#dsbe">Buchstabenreste ganz oben.</note>
+            <div2 xml:id="S07326.1.1">
+               <head rend="size() pad(rl) ornamented() color() other()" xml:id="S07326.1.1.H">ב<gap reason="damage" extent="6" unit="chars"/>
+               </head>
+               <div3 xml:id="S07326.1.1.1">
+                  <lb n="2"/>
+                  <fw type="ownersMark" rend="FIXME">קנין כספי אברהם ה<gap reason="damage" extent="999" unit="chars"/>
+                  </fw>
+                  <lb n="3"/>
+                  <ab xml:id="S07326.1.1.1.1"> מאמתי קורין את שמע בערבים
+                     <lb n="4"/>משעה שהכהנים נכנסים לאכל
+                     <lb n="5"/>בתרומתן עד סוף האשמורת
+                     <lb n="6"/>הראשונה דבר
+                     <add type="add" place="implied" rend="pointing">י</add> אליעזר
+                     וחכ' אומ'
+                     <lb n="7"/>עד חצות רבן גמליאל אומ' עד
+                     <lb n="8"/>שיעלה עמוד השחר <milestone unit="MSMishnah" n="2"/>
+                     <label rend="size() pad(rl) ornamented() color() other()">ב<am rend="overdot">׳</am>
+                     </label>
+                     <lb n="9"/>מעשה שבאו בניו מבית המשתה
+                     <lb n="10"/>אמרו לו לא קרינו את שמע אמר
+                     <lb n="11"/>להם אם לא עלה עמוד השחר
+                     <lb n="12"/>מותרין אתם ליקרות <milestone unit="MSMishnah" n="3"/>
+                     <label rend="size() pad(rl) ornamented() color() other()">ג<am rend="overdot">׳</am>
+                     </label>
+                     <lb n="13"/>ולא זו בלבד אלא כל שאמרו חכמ'
+                     <lb n="14"/>עד חצות מצותן עד שיעלה
+                     <lb n="15"/>עמוד השחר <milestone unit="MSMishnah" n="4"/>
+                     <label rend="size() pad(rl) ornamented() color() other()">ד<am rend="overdot">׳</am>
+                     </label> הקטר
+                     <lb n="16"/>חלבים ואברים <del hand="#h2" rend="strikeThrough">ואכילת
+                        פסחים</del>
+                     <lb n="17"/>מצוותן עד שיעלה עמוד השחר
+                     <lb n="18"/>
+                     <milestone unit="MSMishnah" n="5"/>
+                     <label rend="size() pad(rl) ornamented() color() other()">ה<am rend="overdot">׳</am>
+                     </label> כל הנאכלים ליום אחד
+                     <lb n="19"/>מצוותן עד שיעלה עמוד השחר
+                     <lb n="20"/>
+                     <milestone unit="MSMishnah" n="6"/>
+                     <label rend="size() pad(rl) ornamented() color() other()">ו<am rend="overdot">׳</am>
+                     </label> אם כן למה אמרו חכמ' עד
+                     <lb n="21"/>חצות אלא להרחיק את האדם
+                     <lb n="22"/>מן העבירה </ab>
+                  <ab xml:id="S07326.1.1.1.2">
+                     <milestone unit="MSMishnah" n="7"/>
+                     <label rend="size() pad(rl) ornamented() color() other()">ז<am rend="overdot">׳</am>
+                     </label> מאמתי קורין
+                     <lb n="23"/>את שמע בשחרים משיכירו בין
+                     <lb n="24"/>תכלת ללבן ר' אליע
+                     <add type="add" place="implied" rend="pointing">ז</add>' אומ' בין
+                     תכלת
+                     <lb n="25"/>לכרתן עד הנץ החמה ר' יהושע
+                     <cb xml:id="S07326.1vB" n="1vB"/>
+                     <lb n="1"/>אומ' עד שלש שעות שכן דרך בני
+                     <lb n="2"/>מלכין לעמוד בשלוש שעות הקורא
+                     <lb n="3"/>מכן <del hand="#h2" rend="overwritten" unit="chars" extent="3"/>
+                     <add type="add" place="overwritten" rend="notSpecified">ואי</add>לך לא הפסיד
+                     כאדם שהוא
+                     <lb n="4"/>קורא בתורה </ab>
+                  <ab xml:id="S07326.1.1.1.3">
+                     <milestone unit="MSMishnah" n="8"/>
+                     <label rend="size() pad(rl) ornamented() color() other()">ח<am rend="overdot">׳</am>
+                     </label> בית שמי אומ'
+                     <lb n="5"/>בערב
+                     <add type="add" place="above" rend="notSpecified">כל אדם</add> ייטו ויקרו ובבקר
+                     יעמדו שנ'
+                     <lb n="6"/>בשכבך ובקומך בית הלל אומ' כל אד<del hand="#h2" rend="notSpecified">ן</del>
+                     <del hand="#h2" rend="overwritten" unit="chars" extent="1"/>
+                     <add type="add" place="overwritten" rend="notSpecified">ם</add>
+                     <lb n="7"/>קורין כדרכן שנ' ובלכתך בדרך אם
+                     <lb n="8"/>כן למה נאמר בשכבך ובקומך אלא
+                     <lb n="9"/>בשעה שדרך <del hand="#h2" rend="strikeThrough">ש</del>בני אדם שוכבים
+                     <lb n="10"/>ובשעה שדרך <del hand="#h2" rend="strikeThrough">ש</del>בני אדם
+                     עומדין
+                     <lb n="11"/>
+                     <milestone unit="MSMishnah" n="9"/>
+                     <label rend="size() pad(rl) ornamented() color() other()">ט<am rend="overdot">׳</am>
+                     </label> אמ' ר' טרפון אני הייתי בא בדרך
+                     <lb n="12"/>והטיתי לקרות כדברי בית שמי <surplus reason="fill">וס</surplus>
+                     <lb n="13"/>וס
+                     <add type="add" place="implied" rend="pointing">י</add>כנתי בעצמי
+                     מפני הלסטים אמרו
+                     <lb n="14"/>לו כדיי הייתה לחוב בעצמך שעברתה
+                     <lb n="15"/>על דברי בית הילל </ab>
+                  
+                  
+               </div3>
+               
+               
+               
+               
+               
+               
+               
+               
+               <trailer xml:id="S07326.1.1.T">חסלת מסכת ברכות
+                  <lb n="19"/>פרקין ט'</trailer>
+               <lb n="20"/>
+               <lb n="21"/>
+            </div2>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <lb n="1"/>
+            <trailer xml:id="S07326.1.T" rend="size() pad(rl) ornamented(y) color() other()">חסלת
+               סדרא דזרעים מסכתא
+               <lb n="2"/>
+               <lb n="3"/>יא
+               <lb n="4"/>ברכות<space unit="tab" extent="1"/>פרקין<space unit="tab" extent="1"/>תשעה
+               <lb n="5"/>פיאה<space unit="tab" extent="1"/>פרקין<space unit="tab" extent="1"/>תמנייא
+               <lb n="6"/>דמיי<space unit="tab" extent="1"/>פרקין<space unit="tab" extent="1"/>שבעה
+               <lb n="7"/>כלאים<space unit="tab" extent="1"/>פרקין<space unit="tab" extent="1"/>תשעה
+               <lb n="8"/>שביעית<space unit="tab" extent="1"/>פרקין<space unit="tab" extent="1"/>עשרה
+               <lb n="9"/>תרומות<space unit="tab" extent="1"/>פרקין<space unit="tab" extent="1"/>אחד
+               עשר
+               <lb n="10"/>מעשר שני<space unit="tab" extent="1"/>פרקין<space unit="tab" extent="1"/>חמשה
+               <lb n="11"/>מעשרות<space unit="tab" extent="1"/>פרקין<space unit="tab" extent="1"/>חמשה
+               <lb n="12"/>חלה<space unit="tab" extent="1"/>פרקין<space unit="tab" extent="1"/>ארבעה
+               <lb n="13"/>עורלה<space unit="tab" extent="1"/>פרקין<space unit="tab" extent="1"/>תליתא
+               <lb n="14"/>ביכורים<space unit="tab" extent="1"/>פרקין<space unit="tab" extent="1"/>ארבעה
+               <lb n="15"/>סכום פרק' עולין מיניין
+               <lb n="16"/>שבעים וחמשה</trailer>
+            <lb n="17"/>
+         </div1>
+         
+         <lb n="10"/>
+         <div1 xml:id="S07326.3">
+            <head rend="size() pad(rl) ornamented() color() other()" xml:id="S07326.3.H"> סדר
+               נשים</head>
+            <div2 xml:id="S07326.3.1">
+               <head rend="size() pad(rl) ornamented() color() other()" xml:id="S07326.3.1.H">יבמות</head>
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               <div3 xml:id="S07326.3.1.12">
+                  <head xml:id="S07326.3.1.12.H" rend="size() pad(rl)                      ornamented()                   color() other()">פר' יב'<seg type="misplaced_trailer">
+                        <lb n="16"/>הל' ט' </seg>
+                  </head>
+                  <ab xml:id="S07326.3.01.12.01"> מצות חליצה בשלושה
+                     <lb n="17"/>דיינים אפילו שלשתן הדיוטות חלצה
+                     <lb n="18"/>במנעל חליצתה כשירה ובאנפיליא
+                     <lb n="19"/>חליצתה פסולה בסנדל שיש לו עקב
+                     <lb n="20"/>כשר ושאין לו עקב פסול מן הארכובה
+                     <lb n="21"/>ולמטן חליצתה כשירה מן הארכובה
+                     <lb n="22"/>ולמעלן חליצתה פסולה </ab>
+                  <ab xml:id="S07326.3.1.12.2">
+                     <label rend="size() pad(rl) ornamented() color() other()">ב<am rend="overdot">׳</am>
+                     </label> חלצה
+                     <lb n="23"/>בסנדל שא
+                     <add type="add" place="above" rend="notSpecified">י</add>נו שלו בסנדל שלעץ או
+                     <lb n="24"/>בשלשמאל בימין חליצתה כשירה
+                     <lb n="25"/>חלצה בגדול שהוא י<del hand="#h2" rend="overwritten" unit="chars" extent="2"/>
+                     <add type="add" place="overwritten" rend="notSpecified">כו</add>ל להלך בו
+                     <lb n="26"/>כשר או בקטון שהוא חופה את רוב<del hand="#h2" rend="strikeThrough">ו</del>
+                     <lb n="27"/>רגלו חליצתה כשרה חלצה בלילה
+                     <lb n="28"/>חליצתה
+                     <add type="add" rend="notSpecified" place="margin-left">כשרה ר' אלזער
+                        <lb/>פוסל ובשמאל
+                        <lb/>חליצתה <del hand="#h2" rend="notSpecified">פסולה</del>
+                     </add>
+                     <lb n="29"/>
+                     <del hand="#h2" rend="overwritten" unit="chars" extent="5"/>
+                     <add type="add" place="overwritten" rend="notSpecified">פסולה</add> ר' אליעזר
+                     מכשיר </ab>
+                  
+                  
+                  
+                  
+               </div3>
+               
+               
+               
+               
+               <trailer xml:id="S07326.3.1.T">חסל' מסכ' יבמ'</trailer>
+               <lb n="13"/>
+            </div2>
+            
+            
+            
+            
+            
+            
+            <lb n="5"/>
+            <div2 xml:id="S07326.3.8">
+               <head rend="size() pad(rl) ornamented() color() other()" xml:id="S07326.3.8.H">עריות
+                  פר' א'</head>
+               <div3 xml:id="S07326.3.8.1.H">
+                  <ab xml:id="S07326.3.8.1.1">
+                     <lb n="6"/>המקדש את האשה הרי זה א
+                     <add type="add" place="implied" rend="pointing">ו</add>ס<del hand="#h2" rend="notSpecified">ו</del>ר שבע
+                     <lb n="7"/>עריות אמה ואם אמה ואם אביה
+                     <lb n="8"/>בתה ובת בתה ובת בנה ואחותה בזמן
+                     <lb n="9"/>שהיא קיימת <milestone unit="MSMishnah" n="2"/>
+                     <label rend="size() pad(rl) ornamented()       color() other()">ב<am rend="overdot">׳</am>
+                     </label> וכולם שנאסרו עליו
+                     <lb n="10"/>שעה אחת אין להן התר אחר א
+                     <add type="add" place="implied" rend="pointing">י</add>סור<del hand="#h2" rend="strikeThrough">י</del>ן
+                     <lb n="11"/>חוץ מאחות אשתו שלא נאסרה
+                     <lb n="12"/>עליו אלא בחייה <milestone unit="MSMishnah" n="3"/>
+                     <label rend="size() pad(rl)       ornamented() color() other()">ג<am rend="overdot">׳</am>
+                     </label> לעולם אינו <surplus reason="fill">פ</surplus>
+                     <lb n="13"/>פוסל את אשתו אפילו בא על אימה
+                     <lb n="14"/>ועל בתה ועל אחותה נבעלת באונס
+                     <lb n="15"/>מותרת לחזור לו ברצון אסורה לחזור
+                     <lb n="16"/>לו <milestone unit="MSMishnah" n="4"/>
+                     <label rend="size() pad(rl) ornamented()       color() other()">ד<am rend="overdot">׳</am>
+                     </label> נתארסה נתגרשה ניבעלה בין
+                     <lb n="17"/>באונס ובין ברצון מותרת לחזור לו
+                     <lb n="18"/>נישאת לאחר ונתגרשה ניבעלה בין
+                     <lb n="19"/>באונס ובין ברצון דבר' ר' ישמעאל
+                     <lb n="20"/>שהיה ר' ישמעאל אומ' הרה זה אסור
+                     <lb n="21"/>
+                     <milestone unit="MSMishnah" n="5"/>
+                     <label rend="size() pad(rl) ornamented() color() other()">ה<am rend="overdot">׳</am>
+                     </label> לא יוכל בעלה הראשון <c type="lig">אש</c>ר שלחה
+                     <lb n="22"/>לשוב לקחתה להיות לו לאשה אחרי
+                     <lb n="23"/>
+                     <c type="lig">אש</c>ר הטמאה ר' ישמעא' אומ' וכי במה
+                     <lb n="24"/>ניטמאת
+                     <add type="add" place="notSpecified" rend="notSpecified">זו</add> אמרו חכמ' עד
+                     שלא נישאת
+                     <lb n="25"/>לאחר מותרת לחזור לו נישאת לאחר
+                     <lb n="26"/>אסורה לחזור לו זו מדרש שדרש ר' יוסה
+                     <lb n="27"/>בן כפר לפני חכמ' משם ר' אל<del hand="#h2" rend="strikeThrough">י</del>עזר בן
+                     <lb n="28"/>שמוע כל האסורות אסור ערוה ובא
+                     <pb xml:id="S07326.127r" n="127r"/>
+                     <cb xml:id="S07326.127rA" n="127rA"/>
+                     <lb n="1"/>עליהם אינן צריכות המנו גט חוץ <surplus reason="fill">מא</surplus>
+                     <lb n="2"/>מאחות אשתו ואשת אחיו ואשת <del hand="#h2" rend="notSpecified">ש</del>
+                     <del hand="#h2" rend="overwritten" unit="chars" extent="3"/>
+                     <add type="add" place="overwritten" rend="notSpecified">איש</add>
+                     <lb n="3"/>שיש להם התר <milestone unit="MSMishnah" n="6"/>
+                     <label rend="size() pad(rl)       ornamented() color() other()">ו<am rend="overdot">׳</am>
+                     </label> זו מדרש דרש ר'
+                     <lb n="4"/>חנינה בן דוסה לפני חכמ' משם ר' נתן
+                     <lb n="5"/>כל האסורות לו אסור ערוה ובא עליהן
+                     <lb n="6"/>באונס מותר בקרובותיהן הוא בא על
+                     <lb n="7"/>האשה מותר בבתה זה שאלה שאל
+                     <lb n="8"/>ר' יוסה בן <del hand="#h2" rend="overwritten" unit="chars" extent="6"/>
+                     <add type="add" place="overwritten" rend="notSpecified">תרדיון</add> איש
+                     טבירייה לפני
+                     <lb n="9"/>רבן גמליא' אמרו לו ומה אם אשתו
+                     <lb n="10"/>שאינו אסור בה אינו אסור בבתה
+                     <lb n="11"/>אינו אשת איש שהוא אסור בה אינו
+                     <lb n="12"/>דין שה<del hand="#h2" rend="notSpecified">י</del>
+                     <del hand="#h2" rend="overwritten" unit="chars" extent="1"/>
+                     <add type="add" place="overwritten" rend="notSpecified">ו</add>א אסור בבתה אמ'
+                     לו צא והתר
+                     <lb n="13"/>לי כהן גדול שכתוב בו כי אם בתולה
+                     <lb n="14"/>מעמיו יקח אשה ואני אפרנס <surplus reason="fill">''</surplus> לך
+                     <lb n="15"/>את ישרא' דאמרין אין דיין כיול לעקור
+                     <lb n="16"/>אות אחת מן התורה ונידהו רבן גמליא'
+                     <lb n="17"/>
+                     <milestone unit="MSMishnah" n="7"/>
+                     <label rend="size() pad(rl) ornamented() color() other()">ז<am rend="overdot">׳</am>
+                     </label> כל שהוא בלא יבוא הוא פסול ופוסל
+                     <lb n="18"/>בביאה ואלו הן עמוני ומואבי מצרי
+                     <lb n="19"/>ואדומי עבד וממזר כותי<del hand="#h2" rend="rubbing">ה</del> ונתינה
+                     וחלל
+                     <lb n="20"/>ביאת חלל כשירה שאפעלפי שהוא
+                     <lb n="21"/>בלא יבוא אין אביו בלא יבוא <milestone unit="MSMishnah" n="8"/>
+                     <label rend="size()       pad(rl) ornamented() color() other()">ח<am rend="overdot">׳</am>
+                     </label> כל
+                     <lb n="22"/>האסורות לו אסור ערוה ובא עליהן לא
+                     <lb n="23"/>פסלן מן הכהונה <milestone unit="MSMishnah" n="9"/>
+                     <label rend="size() pad(rl)       ornamented() color() other()">ט<am rend="overdot">׳</am>
+                     </label> נידה שאף על
+                     <lb n="24"/>פי שהוא חייב על ביאתה כרת הוולד
+                     <lb n="25"/>כשר להיות עומד ומקריב על גבי המזבח
+                     <lb n="26"/>הניבעלת ממי שאינו איש אפעלפי
+                     <lb n="27"/>שהן בסקילה לא פסלה מן הכהונה <milestone unit="MSMishnah" n="10"/>
+                     <label rend="size()       pad(rl) ornamented() color() other()">י<am rend="overdot">׳</am>
+                     </label>
+                     <lb n="28"/>מעשה בר<del hand="#h2" rend="notSpecified">ו</del>בה אחת בעייתה לו
+                     שהייתה
+                     <lb n="29"/>מכבדת את הבית ובא הקוף ובעלה
+                     <cb xml:id="S07326.127rB" n="127rB"/>
+                     <lb n="1"/>מאחריה ובא מעשה לפני ר' עקיבה
+                     <lb n="2"/>ולא פסלה מן הכהונה <milestone unit="MSMishnah" n="11"/>
+                     <label rend="size() pad(rl)       ornamented() color() other()">יא<am rend="overdot">׳</am>
+                     </label> אלו הן
+                     <lb n="3"/>השניות אם אביו ואם אמו אשת אבי
+                     <lb n="4"/>אביו
+                     <add type="add" place="above" rend="notSpecified">ו</add>אשת אבי אמו ואשת בן
+                     בנו
+                     <lb n="5"/>ואשת בן בתו אשת אחי אמו ואשת
+                     <lb n="6"/>אחי אביו מאמו בן קפרורא מוסיף
+                     <lb n="7"/>אם אביו ואם אבי אמו <milestone unit="MSMishnah" n="12"/>
+                     <label rend="size() pad(rl)       ornamented() color() other()">יב<am rend="overdot">׳</am>
+                     </label> אשת חמיו
+                     <lb n="8"/>ואשת חתנו מותר
+                     <add type="add" place="implied" rend="pointing">ו</add>ת לו אבל
+                     אמרו חכמ'
+                     <lb n="9"/>אשת חמיו אסורה לו מפני מראית
+                     <lb n="10"/>העין בת חורגו אסורה לו ואשתו מותרת
+                     <lb n="11"/>לו וחורגו מותר באשתו ובבתו : אשת
+                     <lb n="12"/>אחי אביו אסורה לו ובתו מותרת לו
+                     <lb n="13"/>ואחי אביו מותר באשתו ובבתו אשת
+                     <lb n="14"/>אחי אמו אסורה לו ובתו מותרת לו
+                     <lb n="15"/>ואחי אמו אסורה מותר באשתו ובבתו
+                     <lb n="16"/>
+                     <milestone unit="MSMishnah" n="14"/>
+                     <label rend="size() pad(rl) ornamented() color() other()">יד<am rend="overdot">׳</am>
+                     </label> נושא אדם אשת בן אחיו ואשת
+                     <lb n="17"/>בן אחותו ואשת חמיו אסורה <surplus reason="fill">''</surplus> לו
+                     <lb n="18"/>מפני מראית העין המחזיר גרושתו
+                     <lb n="19"/>משנישאת נישאת לבעל ומותרת
+                     <lb n="20"/>ליבם הוא שבא על אחות חליצתו
+                     <lb n="21"/>אסורה לבעל ומותרת ליבם אשת
+                     <lb n="22"/>פצוע דכא ויש לו אח כשר לבעל
+                     <lb n="23"/>ומותרת ליבם <milestone unit="MSMishnah" n="15"/>
+                     <label rend="size() pad(rl)       ornamented() color() other()">טו<am rend="overdot">׳</am>
+                     </label> צרת סוטה מותרת
+                     <lb n="24"/>לבעל ואסורה ליבם אחיו שבא על
+                     <lb n="25"/>אחות גרושתו מותרת לבעל ואסורה
+                     <lb n="26"/>ליבם <milestone unit="MSMishnah" n="17"/>
+                     <label rend="size() pad(rl) ornamented()       color() other()">יז<am rend="overdot">׳</am>
+                     </label> אשת כשר ויש לו אח פצוע
+                     <lb n="27"/>דכא מותרת לבעל ואסורה ליבם <milestone unit="MSMishnah" n="17"/>
+                     <label rend="size()       pad(rl) ornamented() color() other()">יז<am rend="overdot">׳</am>
+                     </label>
+                     <lb n="28"/>סוטה אסורה לזה ולזה חלוצה אסורה
+                     <lb n="29"/>לזה ולזה אשת פצוע דכא ויש לו אח
+                     <pb xml:id="S07326.127v" n="127v"/>
+                     <cb xml:id="S07326.127vA" n="127vA"/>
+                     <lb n="1"/>פצוע דכא אסורה לזה ולזה <milestone unit="MSMishnah" n="18"/>
+                     <label rend="size()       pad(rl) ornamented() color() other()">יח<am rend="overdot">׳</am>
+                     </label>
+                     <lb n="2"/>הגיורת והמשוחררות והמעושה
+                     <lb n="3"/>והסוטה והחלוצה חללה הרי אילו
+                     <lb n="4"/>פסולות הכהונה נושאו לישראל
+                     <lb n="5"/>בנותיהן כשירות לכהונה <milestone unit="MSMishnah" n="19"/>
+                     <label rend="size() pad(rl)       ornamented() color() other()">יט<am rend="overdot">׳</am>
+                     </label> הבא
+                     <lb n="6"/>על הגויה חייב עליה ארבעה עשר
+                     <lb n="7"/>לוים משם לא תזרע כרמך לא תחרוש
+                     <lb n="8"/>בשור ובחמור יחדו : לא תלבש שעטנז
+                     <lb n="9"/>לא תירצח לא תניאף לא תגנוב לא
+                     <lb n="10"/>תענה לא תחמוד משם שפחה משם
+                     <lb n="11"/>גויה משם נידה משם אשת איש משם
+                     <lb n="12"/>אשת אב משם אשת אח אם היה ישר'
+                     <lb n="13"/>שחילל את עצמו ואת זרעו בגויה
+                     <lb n="14"/>אל יהא לו ער בחכמ' ולא ענה בתלמידים
+                     <lb n="15"/>אם היה כהן אל יהא לובן מגיש מנחה
+                     <lb n="16"/>ל<c type="lig">ייי</c> צבאות <milestone unit="MSMishnah" n="20"/>
+                     <label rend="size()       pad(rl) ornamented() color() other()">כ<am rend="overdot">׳</am>
+                     </label> הנושא אשה שהיא
+                     <lb n="17"/>הוגנת לו אליהו אוהבו והקב"ה נושקו
+                     <lb n="18"/>ויש אמ' <c type="lig">אליה</c>ו נושקו והקב"ה אוהבו
+                     <lb n="19"/>הנושא אשה שאינה הוגנת לו אליהו
+                     <lb n="20"/>כופתו והקב"ה רוצעו ויש או' אלייהו
+                     <lb n="21"/>רוצעו והקב"ה כופתו אוי לו לפוסל את
+                     <lb n="22"/>זרעו ולפוגם את משפחתו ולנושא
+                     <lb n="23"/>אשה שאינה הוגנת לו וכל הפוסל פסול
+                     <lb n="24"/>ואינו מדבר בשבח לעולם <milestone unit="MSMishnah" n="21"/>
+                     <label rend="size() pad(rl)       ornamented() color() other()">כא<am rend="overdot">׳</am>
+                     </label> אבא
+                     <lb n="25"/>חליפא אמ' משם אבא גרא אביו אל תהי
+                     <lb n="26"/>פורץ בנדרים שמא תמעול בשבועות
+                     <lb n="27"/>ואל תתארח אצל כהן עם הארץ שמא
+                     <lb n="28"/>יאכילך מקדשי שמים ואל תרבה שיחה
+                     <lb n="29"/>עם האשה שמא תינאף שכל שיחתן
+                     <cb xml:id="S07326.127vB" n="127vB"/>
+                     <lb n="1"/>שלנשים אינן אלא דברי נאופים <milestone unit="MSMishnah" n="22"/>
+                     <label rend="size()       pad(rl) ornamented() color() other()">כב<am rend="overdot">׳</am>
+                     </label> ר'
+                     <lb n="2"/>אחי בר' יאשיה אמ' אל תסתכל בנשים שלא
+                     <lb n="3"/>תבוא לדבר ערוה וחכמ' אמ' כל מי שיש לו
+                     <lb n="4"/>בושת פנים לא במהרה הוא חוטא שנ' <surplus reason="fill">ב</surplus>
+                     <lb n="5"/>בעבור תהיה יראתו על פניכם לבלתי תחטאו
+                     <lb n="6"/>וכל שאין לו בשת פנים במהרה הוא חוטא שנ'
+                     <lb n="7"/>הכרת פניהם ענתה בם וחטאתם כסדום
+                     <lb n="8"/>הגידו וגו' והמסתכל בעקיבה שלאשה
+                     <lb n="9"/>גורם שיהיו לו בנים בעלי מומים ר' מיישא
+                     <lb n="10"/>בן בנו שלר' יהושע בן לוי אומ' כל הראה
+                     <lb n="11"/>דבר ערוה ואינו <del hand="#h2" rend="overwritten" unit="chars" extent="3"/>
+                     <add type="add" place="overwritten" rend="notSpecified">
+                        <add type="add" place="notSpecified" rend="notSpecified">ו</add>
+                     </add>זז את עיניו המנו זוכה
+                     <lb n="12"/>מזיו שכינה שנ' הולך צדקות ודובר
+                     <lb n="13"/>מישרים מואס בבצע מעשקות נוער
+                     <lb n="14"/>כפיו מתמוך בשוחד אוטם אזנו משמוע
+                     <lb n="15"/>דמים ועצם עיניו מראות ברע : הוא מרומים
+                     <lb n="16"/>ישכון מצדות סלעים משגבו לחמוניתן
+                     <lb n="17"/>מימיו נאמנים : מה כתוב בתריה מלך
+                     <lb n="18"/>ביופיו תחזינה עיניך תראינה ארץ <surplus reason="fill">מ</surplus>
+                     <lb n="19"/>מרחקים
+                     <lb n="20"/>
+                  </ab>
+               </div3>
+            </div2>
+            <trailer xml:id="S07326.3.T">חסל סדר נשים
+               <lb n="21"/>ויש בו מסכתין ז'
+               <lb n="22"/>פרקי יבמות יו' פרקי כתובות יד'
+               <lb n="23"/>פרקי נדרים יא' פרקי גיטים ט'
+               <lb n="24"/>פרקי נזיר ט' פרקי סוטה ט'
+               <lb n="25"/>פרקי קידושים ד'
+               <lb n="26"/>סכום פרקין דנשים
+               <lb n="27"/>שיבען ותרין</trailer>
+            <pb xml:id="S07326.128r" n="128r"/>
+            <cb xml:id="S07326.128rA" n="128rA"/>
+            <lb n="1"/>
+         </div1>
+         
+         
+         
+      </body>
+   </text>
+</TEI>

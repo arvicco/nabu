@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Index File for Digital Mishnah Project</title>
+         </titleStmt>
+         <publicationStmt>
+            <p>Copies listWits and witness elements from ref.xml, and, following the structure
+                     of the Mishnah lists the witnesses that have text at that head, trailer or
+                     ab</p>
+         </publicationStmt>
+         <sourceDesc>
+            <listWit>
+               <listWit n="Mishnah Texts">
+                  <witness xml:id="S07326" n="M" corresp="S07326.xml">Library of the Hungarian Academy of Sciences, Kaufmann A50</witness>
+                  <witness xml:id="S00483" n="M" corresp="S00483.xml">De Rossi 138-139</witness>
+                  <witness xml:id="S01520" n="M" corresp="S01520.xml">Cambridge Add. 470.1</witness>
+                  <witness xml:id="S00651" n="M" corresp="S00651.xml">Maimonides Autograph MS</witness>
+                  <witness xml:id="ParmB" n="M"/>
+                  <witness xml:id="S08174" n="M" corresp="S08174.xml">Bibliothèque nationale de France. MS Hébreu 328-329</witness>
+                  <witness xml:id="S08174-eSc" n="M" corresp="S08174-eSc.xml">Bibliothèque nationale de France. MS Hébreu 328-329, prepared with kraken and eScriptorium</witness>
+                  <witness xml:id="P00001" n="M" corresp="P00001.xml">Mishnah, Editio Princeps, Naples 1492</witness>
+                  <witness xml:id="P1143297-eSc" n="M" corresp="P1143297-eSc.xml">Mishnah, Editio Princeps, Naples 1492, prepared with kraken and eScriptorium</witness>
+                  <witness xml:id="P179204" n="M" corresp="P179204.xml">Mishnah, Yakhin u-vo'az, Vilna</witness>
+               </listWit>
+               <listWit n="Palestinian Talmud Texts">
+                  <witness xml:id="S07319" n="Y" corresp="S07319.xml">Leiden, Scaliger Or. 4720, 1289 CE</witness>
+                  <witness xml:id="S07406" n="Y" corresp="S07406.xml">Ms. Vatican Ebr. 133, Biblioteca Apostolia Vaticana, late 13th-early 14th</witness>
+                  <witness xml:id="S08010" n="Y" corresp="S08010.xml">Seo de Urgel, San Lorenzo de el Escorial GI.3, 15th Century.</witness>
+                  <witness xml:id="S08221" corresp="S08221.xml">BNF, Ms. Paris Heb. 1389, ca 1558</witness>
+                  <witness xml:id="P000308265" n="Y" corresp="P000308265.xml">Venice Editio Princeps, 1532`</witness>
+                  <witness xml:id="S01062" n="Y" corresp="S01062.xml">Talmud Yerushalmi with Commentary of Solomon b. Joseph Sirillo, British Library Or. 2822-2844, ca. 1558</witness>
+                  <witness xml:id="S08493" n="Y" corresp="S08493.xml">Talmud Yerushalmi with Commentary of Solomon b. Joseph Sirillo, The Russian State Library, Moscow, Russia Ms. Guenzburg 1135, ca. 1558</witness>
+                  <witness xml:id="S00631" n="Y" corresp="S00631.xml">The Bodleian Libraries, University of Oxford, Oxford, England Ms. Opp. 726</witness>
+                  <witness xml:id="P000308214" n="Y" corresp="P000308214.xml">Talmud Yerushalmi with Commentary of Sede Yehoshua, Constantinople 1662</witness>
+                  <witness xml:id="P000308260" n="Y" corresp="P000308260.xml">Talmud Yerushalmi with the Commentary of R. Eliezer Fulda, Amsterdam, 1710</witness>
+               </listWit>
+               <listWit n="Babylonian Talmud Texts">
+                  <witness xml:id="S07204" n="B" corresp="S07204.xml">Bayerische Staatsbibliothek Handschrift Cod.Hebr.95 (1342)</witness>
+                  <witness xml:id="S07106" n="B" corresp="S07106.xml">Staats und Universitätsbibliothek Carl von Ossietsky, Hamburg, Germany 165 (19)</witness>
+                  <witness xml:id="S07393" n="B" corresp="S07393.xml">Vat. ebr. 114.3</witness>
+                  <witness xml:id="S07394" n="B" corresp="S07394.xml">Vat. ebr. 115.1</witness>
+                  <witness xml:id="S07395" n="B" corresp="S07395.xml">Vat. ebr. 115.2</witness>
+                  <witness xml:id="S07396" n="B" corresp="S07396.xml">Vat. ebr. 116</witness>
+                  <witness xml:id="S07397" n="B" corresp="S07397.xml">Vat. ebr. 117</witness>
+                  <witness xml:id="P000333345" n="B" corresp="P000333345.xml">Babylonian Talmud, Venice 1526-1531, Printed by Daniel Bomberg</witness>
+               </listWit>
+               <listWit n="Collections">
+                  <witness xml:id="S000127856" n="C" corresp="S000127856.xml">BSB Cod.hebr. 205</witness>
+                  <witness xml:id="P000119941" n="C" corresp="P000119941.xml">En Ya'aqov, Constantinople, 1517-1521</witness>
+                  <witness xml:id="P000176194" n="C" corresp="P000176194.xml">Yalqut Shim'oni, Saloniki, 1501-1506</witness>
+               </listWit>
+               <listWit n="Genizah Texts">
+                  <listWit xml:id="J.G.M.155">
+                     <witness xml:id="S01724" n="G" corresp="S01724.xml">Cairo Genizah Fragment TS E1.108 f. 1r - 1v (Cambridge)</witness>
+                     <witness xml:id="S01832" n="G" corresp="S01832.xml">Cairo Genizah Fragment TS E2.71 f. 1v - 1r (Cambridge)</witness>
+                     <witness xml:id="S01835" n="G" corresp="S01835.xml">Cairo Genizah Fragment TS E2.74 f. 1v - 1r (Cambridge)</witness>
+                     <witness xml:id="S03524" n="G" corresp="S03524.xml">Cairo Genizah Fragment TS NS 329.286 f. 1r - 1v (Cambridge)</witness>
+                     <witness xml:id="S04533" n="G" corresp="S04533.xml">Cairo Genizah Fragment TS AS78.69 f. 1r-1v (Cambridge)</witness>
+                     <witness xml:id="S04589" n="G" corresp="S04589.xml">Cairo Genizah Fragment TS AS78.162 f. 1r-1v (Cambridge)</witness>
+                     <witness xml:id="S04624" n="G" corresp="S04624.xml">Genizah Fragment TS AS 78.235 f. 1r-1v (Cambridge)</witness>
+                     <witness xml:id="S06241" n="G" corresp="S04561.xml">Genizah Fragment TS AS 78.118 f. 1r-1v (Cambridge)</witness>
+                  </listWit>
+                  <listWit xml:id="J.G.M.156">
+                     <witness xml:id="S01715" n="G" corresp="S01715.xml">Cairo Genizah Fragment TS E1.99 f. 1r - 2v (Cambridge)</witness>
+                     <witness xml:id="S02491" n="G" corresp="S02491.xml">Cairo Genizah Fragment TS F6.3</witness>
+                     <witness xml:id="S00792" n="G" corresp="S00792.xml">Cairo Genizah Bodl. ms. heb. c.21 8a-11b (Oxford)</witness>
+                  </listWit>
+                  <listWit xml:id="J.G.M.160">
+                     <witness xml:id="S05134" n="G" corresp="S05134.xml">Cairo Genizah Fragment TS AS 85.270 f. 1v - 1r (Cambridge)</witness>
+                     <witness xml:id="S01721" n="G" corresp="S01721.xml">Cairo Genizah Fragment TS AS 85.270 f. 1v - 1r (Cambridge)</witness>
+                  </listWit>
+                  <listWit n="Other Genizah Fragments">
+                     <witness xml:id="S01719" corresp="S01719.xml">Cairo Genizah Fragment T-S E1.103 f. 1r - 1v (Cambridge)</witness>
+                     <witness xml:id="S04944" n="G" corresp="S04944.xml">Cairo Genizah Fragment TS E1.105(Cambridge)</witness>
+                     <witness xml:id="S04636" n="G" corresp="S04636.xml">Cairo Genizah Fragment TS AS 78.261 (Cambridge)</witness>
+                  </listWit>
+               </listWit>
+            </listWit>
+         </sourceDesc>
+      </fileDesc>
+   </teiHeader>
+   <text>
+      <body>
+         <div1 n="Zeraim" type="Order" xml:id="index-m.1">
+            <head xml:id="index-m.1.H">
+               <ptr n="S07326" target="S07326.xml#S07326.1.H S07326-w-sep.xml#S07326.1.H"/>
+            </head>
+            <div2 n="Berakhot" type="tractate" xml:id="index-m.1.1">
+               <head xml:id="index-m.1.1.H">
+                  <ptr n="S07326" target="S07326.xml#S07326.1.1.H S07326-w-sep.xml#S07326.1.1.H"/>
+               </head>
+               <div3 xml:id="index-m.1.1.1">
+                  <head xml:id="index-m.1.1.1.H"/>
+                  <ab xml:id="index-m.1.1.1.1">
+                     <ptr n="S07326" target="S07326.xml#S07326.1.1.1.1 S07326-w-sep.xml#S07326.1.1.1.1"/>
+                     <ptr n="S00483" target="S00483.xml#S00483.1.1.1.1 S00483-w-sep.xml#S00483.1.1.1.1"/>
+                     <ptr n="S01520" target="S01520.xml#S01520.1.1.1.1 S01520-w-sep.xml#S01520.1.1.1.1"/>
+                     <ptr n="S08174-eSc" target="S08174-eSc.xml#S08174-eSc.1.1.1.1 S08174-eSc-w-sep.xml#S08174-eSc.1.1.1.1"/>
+                     <ptr n="P1143297-eSc" target="P1143297-eSc.xml#P1143297-eSc.1.1.1.1 P1143297-eSc-w-sep.xml#P1143297-eSc.1.1.1.1"/>
+                     <ptr n="P179204" target="P179204.xml#P179204.1.1.1.1 P179204-w-sep.xml#P179204.1.1.1.1"/>
+                     <ptr n="S07319" target="S07319.xml#S07319.1.1.1.1 S07319-w-sep.xml#S07319.1.1.1.1"/>
+                     <ptr n="S07406" target="S07406.xml#S07406.1.1.1.1 S07406-w-sep.xml#S07406.1.1.1.1"/>
+                     <ptr n="S08221" target="S08221.xml#S08221.1.1.1.1 S08221-w-sep.xml#S08221.1.1.1.1"/>
+                     <ptr n="P000308265" target="P000308265.xml#P000308265.1.1.1.1 P000308265-w-sep.xml#P000308265.1.1.1.1"/>
+                     <ptr n="S01062" target="S01062.xml#S01062.1.1.1.1 S01062-w-sep.xml#S01062.1.1.1.1"/>
+                     <ptr n="P000308214" target="P000308214.xml#P000308214.1.1.1.1 P000308214-w-sep.xml#P000308214.1.1.1.1"/>
+                     <ptr n="P000308260" target="P000308260.xml#P000308260.1.1.1.1 P000308260-w-sep.xml#P000308260.1.1.1.1"/>
+                     <ptr n="S07204" target="S07204.xml#S07204.1.1.1.1 S07204-w-sep.xml#S07204.1.1.1.1"/>
+                  </ab>
+                  
+                  
+                  
+                  
+                  <trailer xml:id="index-m.1.1.1.T">
+                     <ptr n="S00483" target="S00483.xml#S00483.1.1.1.T S00483-w-sep.xml#S00483.1.1.1.T"/>
+                     <ptr n="S01520" target="S01520.xml#S01520.1.1.1.T S01520-w-sep.xml#S01520.1.1.1.T"/>
+                     <ptr n="S07319" target="S07319.xml#S07319.1.1.1.T S07319-w-sep.xml#S07319.1.1.1.T"/>
+                     <ptr n="P000308265" target="P000308265.xml#P000308265.1.1.1.T P000308265-w-sep.xml#P000308265.1.1.1.T"/>
+                     <ptr n="S07204" target="S07204.xml#S07204.1.1.1.T S07204-w-sep.xml#S07204.1.1.1.T"/>
+                  </trailer>
+               </div3>
+               
+               
+               
+               
+               
+               
+               
+               
+               <trailer xml:id="index-m.1.1.T">
+                  <ptr n="S07326" target="S07326.xml#S07326.1.1.T S07326-w-sep.xml#S07326.1.1.T"/>
+                  <ptr n="S00483" target="S00483.xml#S00483.1.1.T S00483-w-sep.xml#S00483.1.1.T"/>
+                  <ptr n="P1143297-eSc" target="P1143297-eSc.xml#P1143297-eSc.1.1.T P1143297-eSc-w-sep.xml#P1143297-eSc.1.1.T"/>
+               </trailer>
+            </div2>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <trailer xml:id="index-m.1.T">
+               <ptr n="S07326" target="S07326.xml#S07326.1.T S07326-w-sep.xml#S07326.1.T"/>
+               <ptr n="S00483" target="S00483.xml#S00483.1.T S00483-w-sep.xml#S00483.1.T"/>
+               <ptr n="S01520" target="S01520.xml#S01520.1.T S01520-w-sep.xml#S01520.1.T"/>
+               <ptr n="S07204" target="S07204.xml#S07204.1.T S07204-w-sep.xml#S07204.1.T"/>
+            </trailer>
+         </div1>
+         
+         
+         
+         
+         
+      </body>
+   </text>
+</TEI>

@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="S00483">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>An Electronic Edition of Mishnah MS. Biblioteca Palatina 3173 (de Rossi
+                    138)</title>
+            <editor>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+               <persName corresp="ref.xml#DSBE">Daniel Stoekl ben Ezra</persName>
+            </editor>
+            <respStmt>
+               <resp>transcriber-partial</resp>
+               <persName corresp="ref.xml#JM">Jonathan Margulies</persName>
+            </respStmt>
+            <respStmt>
+               <resp>transcriber-major</resp>
+               <persName corresp="ref.xml#NE">Nurit Ezer</persName>
+            </respStmt>
+            <respStmt>
+               <resp>markup</resp>
+               <persName corresp="ref.xml#JM">Jonathan Margulies</persName>
+               <persName corresp="ref.xml#NE">Nurit Ezer</persName>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+            </respStmt>
+            <respStmt>
+               <resp>markup-review and correction</resp>
+               <persName corresp="ref.xml#DM">David Malamud</persName>
+            </respStmt>
+            <sponsor n="primary">Joseph and Rebecca Meyerhoff Center for Jewish
+                    Studies</sponsor>
+            <sponsor n="primary">Department of History</sponsor>
+         </titleStmt>
+         <publicationStmt>
+            <publisher>Digital Mishnah Project</publisher>
+            <pubPlace>Department of History and Joseph and Rebecca Meyerhoff Center for Jewish
+                    Studies</pubPlace>
+            <address>
+               <addrLine>2115 Francis Scott Key Hall</addrLine>
+               <addrLine>University of Maryland</addrLine>
+               <addrLine>College Park, MD</addrLine>
+            </address>
+            <idno type="local">S00483</idno>
+            <availability status="restricted">
+               <p>This work is copyright Hayim Lapin and the Joseph and Rebecca Meyerhof Center
+                        for Jewish Studies and licensed under a <ref target="http://creativecommons.org/licenses/by-nc/3.0//">Creative
+                            Commons Attribution International 4.0 License</ref>.</p>
+            </availability>
+            <date>2018-03-13</date>
+         </publicationStmt>
+         <notesStmt>
+            <note>
+               <p>Tractate Neziqin (Bavot) from the Biblioteca Palatina 3173 (De Rossi
+                        138).</p>
+               <p>Transcription based on images at <ref target="http://jnul.huji.ac.il/dl/talmud/mishna">http://jnul.huji.ac.il/dl/talmud/mishna</ref>
+               </p>
+               <p>Transcription by <persName corresp="ref.xml#JM">Jonthan Margulies</persName>
+                        and <persName corresp="ref.xml#NE">Nurit Ezer</persName>
+               </p>
+               <p>This transcription supercedes Parma.xml, transcribed and marked up by
+                            <persName corresp="ref.xml#JDO">Justin Orr</persName>
+               </p>
+            </note>
+         </notesStmt>
+         <sourceDesc corresp="ref.xml#richler-parma">
+            <msDesc>
+               <msIdentifier>
+                  <settlement>Parma</settlement>
+                  <repository>Biblioteca Palatina</repository>
+                  <idno>3173</idno>
+               </msIdentifier>
+               <msContents>
+                  <msItem>
+                     <title>Mishnah</title>
+                     <note type="nli-ref">http://primo.nli.org.il/primo_library/libweb/action/dlDisplay.do?vid=NLI&amp;docId=NNL_ALEPH000070680</note>
+                  </msItem>
+               </msContents>
+               <physDesc>
+                  <objectDesc form="codex">
+                     <supportDesc material="parchment">
+                        <extent>196</extent>
+                     </supportDesc>
+                     <layoutDesc>
+                        <layout columns="2">
+                           <dimensions scope="sheet">
+                              <width unit="cm">27</width>
+                              <height unit="cm">32.8</height>
+                           </dimensions>
+                           <dimensions scope="col-cm">
+                              <width unit="cm">10</width>
+                              <height unit="cm">24</height>
+                           </dimensions>
+                           <dimensions scope="col-writ">
+                              <width unit="chars">28</width>
+                              <height unit="lines">34</height>
+                              <dim type="char-p-cm">2.8</dim>
+                           </dimensions>
+                           <note/>
+                        </layout>
+                     </layoutDesc>
+                  </objectDesc>
+                  <handDesc>
+                     <summary>
+                        <p>The manuscript has the contribution of at least three hands for
+                                    the text and more than one hand responsible for marginal
+                                    interventions. Since the actual scribal situtation seems more
+                                    complicated than the treatment below, this edition does not mark
+                                    handshifts between then various hands.</p>
+                        <p>Notes indicate places where the transcriber discerned a hand
+                                    shift.</p>
+                        <p>Additions and deletions are all designated "h2."</p>
+                     </summary>
+                     <handNote xml:id="h1.0" scribe="first" script="Italian                         Square" scope="major">
+                        <date>11th Century</date>
+                        <region>Italy</region>
+                        <desc>pointed<desc>Babylonian</desc>
+                        </desc>
+                        <note>"About half of the tractates are supplied with vowel points
+                                    reflecting the vocalization accrding to the Babylonian
+                                    tradition." <ref target="ref.xml#richler-parm">Richler, no.
+                                        710</ref>
+                        </note>
+                     </handNote>
+                     <handNote xml:id="h1.1" scribe="second" script="Italian                         Square" scope="minor">
+                        <date>11th Century</date>
+                        <region>Italy</region>
+                        <note>Sporadic: "f. 142v, col. 2; f. 154r, col. 1; f. 166v, col. 2
+                                    from line 4; f. 185v, col. 2." Scribe thought to be identical
+                                    with scribe of MS Vat., Biblioteca Apostolica ebr. 31 (Sifra),
+                                    dated 1072-1073. <ref target="ref.xml#richler-parm">Richler, no.
+                                        710</ref>
+                        </note>
+                     </handNote>
+                     <handNote xml:id="h1.2" scribe="third" script="Italian                         Square" scope="minor">
+                        <date>11th Century</date>
+                        <region>Italy</region>
+                        <note>Folios 172-195.</note>
+                     </handNote>
+                     <handNote xml:id="h2" scribe="corrector" script="tiberian">
+                        <note>By default, all additions and deletions are labelled "h2." No
+                                    attempt has been made at this stage to classify the
+                                    interventions</note>
+                     </handNote>
+                  </handDesc>
+               </physDesc>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <revisionDesc>
+         <change when="2017-06-06" who="#NE">Transcribing</change>
+         <change when="2018-06-20" who="#DM">Markup and editing</change>
+      </revisionDesc>
+   </teiHeader>
+   <text>
+      <body>
+         <pb xml:id="S00483.1v" type="2-col"/>
+         <cb xml:id="S00483.1vA"/>
+         <lb n="1"/>
+         <div1 xml:id="S00483.1">
+            <div2 xml:id="S00483.1.1">
+               <div3 xml:id="S00483.1.1.1">
+                  <ab xml:id="S00483.1.1.1.1"> מאמתי קורין את שמע בערבים משעה שהכהנים <lb n="2"/> נכנסין לאכל בתרומתן עד סוף <surplus reason="fill" unit="chars" extent="2" rend="geresh"/> האשמורת <lb n="3"/> הראשנה
+                            דברי <choice>
+                        <abbr>ר<am rend="null">׳</am>
+                        </abbr>
+                        <expan>רבי</expan>
+                     </choice> אליעזר וחכמין אומרין עד <lb n="4"/> חצות רבן גמליאל אומר עד
+                            שיעלה עמוד <lb n="5"/> השחר<pc type="unitEnd" rend="null"/>
+                     <milestone unit="MSMishnah" n="2"/>
+                     <label>ב<am rend="null">׳</am>
+                     </label> מעשה שבאו בניו מבית המשתה <lb n="6"/> אמרו לו לא קרינו את שמע
+                            אמר להם אם לא <lb n="7"/> עלה עמוד השחר מותרין אתם לקרות<pc type="unitEnd" rend="null"/>
+                     <milestone unit="MSMishnah" n="3"/>
+                     <label>ג<am rend="null">׳</am>
+                     </label> ולא <lb n="8"/> זו בלבד אלא כל שאמרו חכמים עד חצות <surplus reason="fill">מצ<am rend="null">׳</am>
+                     </surplus>
+                     <lb n="9"/> מצותן עד שיעלה עמוד השחר<pc type="unitEnd" rend="null"/>
+                     <milestone unit="MSMishnah" n="4"/>
+                     <label>ד<am rend="null">׳</am>
+                     </label> הקטר <lb n="10"/> חלבים ואיברין <del hand="#h2" rend="deletion-mark">ואכילת פסחים</del> מצותן עד <lb n="11"/> שיעלה
+                            עמוד השחר<pc type="unitEnd" rend="null"/>
+                     <milestone unit="MSMishnah" n="5"/>
+                     <label>ה<am rend="null">׳</am>
+                     </label> וכל הנאכלין ליום <lb n="12"/> אחד מצותן עד שיעלה עמוד השחר אם
+                            כן <lb n="13"/> למה אמרו חכמים עד חצות אלא להרחיק את <lb n="14"/> האדם
+                            מן העבירה<pc type="unitEnd" rend="null"/>
+                  </ab>
+                  <ab xml:id="S00483.1.1.1.2">
+                     <milestone unit="MSMishnah" n="6"/>
+                     <label>ו<am rend="null">׳</am>
+                     </label> מאמתי קורין את <lb n="15"/> שמע בשחרים משיכירו בין תכלת ללבן
+                            רבי <lb n="16"/> אליעזר אומר בין תכלת לכרתן <add type="add" hand="#h2" place="margin-right" rend="margin-mark">
+                        <lb/>וגומרה</add> עד הנץ החמה <lb n="17"/>
+                     <choice>
+                        <abbr>ור<am rend="null">׳</am>
+                        </abbr>
+                        <expan>ורבי</expan>
+                     </choice> יהושע <choice>
+                        <abbr>או<am rend="null">׳</am>
+                        </abbr>
+                        <expan>אומר</expan>
+                     </choice> עד שלש שעות שכן דרך <space unit="chars" extent="2"/> בני <lb n="18"/> מלכים לעמוד בשלש שעות הקורא <space unit="chars" extent="2"/> מיכן <lb n="19"/> והלך לא הפסיד כאדם שהוא קורא בתורה<pc type="unitEnd" rend="null"/>
+                     <lb n="20"/>
+                  </ab>
+                  <ab xml:id="S00483.1.1.1.3">
+                     <milestone unit="MSMishnah" n="7"/>
+                     <label>ז<am rend="null">׳</am>
+                     </label> בית שמי אומרין בערב כל אדם <space unit="chars" extent="2"/> יטו
+                                <lb n="21"/> ויקרו ובבקר יעמודו <choice>
+                        <abbr>שנ<am rend="null">׳</am>
+                        </abbr>
+                        <expan>שנאמר</expan>
+                     </choice> ובשכבך ובקומך <surplus reason="fill">ו</surplus>
+                     <lb n="22"/> ובית הלל <choice>
+                        <abbr>אומ<am rend="null">׳</am>
+                        </abbr>
+                        <expan>אומרים</expan>
+                     </choice> כל אדם קורין כדרכן <choice>
+                        <abbr>שנ<am rend="null">׳</am>
+                        </abbr>
+                        <expan>שנאמר</expan>
+                     </choice> ובלכתך <lb n="23"/> בדרך אם כן למה נאמר בשכבך ובקומך <surplus reason="fill">א<am rend="null">׳</am>
+                     </surplus>
+                     <lb n="24"/> אלא בשעה שדרך בני אדם שוכבין ובשעה <lb n="25"/> שדרך בני
+                            אדם עומדין<pc type="unitEnd" rend="null"/>
+                     <milestone unit="MSMishnah" n="8"/>
+                     <label>ח<am rend="null">׳</am>
+                     </label> אמר <choice>
+                        <abbr>ר<am rend="null">׳</am>
+                        </abbr>
+                        <expan>רבי </expan>
+                     </choice> טרפון <lb n="26"/> אני הייתי בא בדרך והטיתי לקרות כדברי <lb n="27"/> בית שמי וסיכנתי בעצמי מפני הלסטים <lb n="28"/> אמרו לו כדיי
+                            הייתה לחוב בעצמך שעברתה <lb n="29"/> על דברי בית הלל<pc type="unitEnd" rend="null"/>
+                  </ab>
+                  
+                  
+                  <trailer xml:id="S00483.1.1.1.T"> פרק א<am rend="null">׳</am>
+                     <lb n="6"/> הלכתא י<am rend="null">׳</am>
+                  </trailer>
+               </div3>
+               
+               
+               
+               
+               
+               
+               
+               
+               <trailer xml:id="S00483.1.1.T"> חסלת מסכת ברכות<choice>
+                     <abbr>פרקי<am rend="null">׳</am>
+                     </abbr>
+                     <expan>פרקין</expan>
+                  </choice> ט<am rend="null">׳</am>
+               </trailer>
+            </div2>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <trailer xml:id="S00483.1.T"> חסלת סדרא דזרעים מסכת י<am rend="null">׳</am> א<am rend="null">׳</am>
+               <pc type="unitEnd" rend="null"/>
+               <lb n="27"/> ברכות <choice>
+                  <abbr>פרק<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice> ט<am rend="null">׳</am>
+               <space unit="chars" extent="2"/> פאה <choice>
+                  <abbr>פר<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice> ח<am rend="null">׳</am>
+               <space unit="chars" extent="2"/> דמיי <choice>
+                  <abbr>פר<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice> ז<am rend="null">׳</am>
+               <space unit="chars" extent="2"/> כלאים <choice>
+                  <abbr>פר<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice> ט<am rend="null">׳</am>
+               <space unit="chars" extent="2"/>
+               <lb n="28"/> שביעית <choice>
+                  <abbr>פ<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין </expan>
+               </choice> י<am rend="null">׳</am>
+               <space unit="chars" extent="2"/> תרומות <choice>
+                  <abbr>פ<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין </expan>
+               </choice> י<am rend="null">׳</am> א<am rend="null">׳</am>
+               <space unit="chars" extent="2"/> מעשרות <choice>
+                  <abbr>פ<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין </expan>
+               </choice> ה<am rend="null">׳</am>
+               <space unit="chars" extent="2"/> מעשר שני <lb n="29"/>
+               <choice>
+                  <abbr>פ<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין </expan>
+               </choice> ה<am rend="null">׳</am>
+               <space unit="chars" extent="2"/> חלה <choice>
+                  <abbr>פ<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין </expan>
+               </choice> ד<am rend="null">׳</am>
+               <space unit="chars" extent="2"/> ערלה <choice>
+                  <abbr>פר<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין </expan>
+               </choice> ג<am rend="null">׳</am>
+               <space unit="chars" extent="2"/> ביכורים <choice>
+                  <abbr>פרק<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין </expan>
+               </choice> ד<am rend="null">׳</am>
+               <space unit="chars" extent="2"/>
+               <lb n="30"/> סכום <choice>
+                  <abbr>פרק<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice> ע<am rend="null">׳</am> ה<am rend="null">׳</am>
+               <pc type="unitEnd" rend="null"/>
+            </trailer>
+         </div1>
+         <lb n="31"/>
+         
+         
+         
+         <lb n="31"/>
+         
+         <lb n="2"/>
+         <div1 xml:id="S00483.6">
+            <head xml:id="S00483.6.H"> סדרה <choice>
+                  <orig>שתיתַיַה</orig>
+                  <reg>שתיתיה</reg>
+               </choice> טהרות </head>
+            <lb n="3"/>
+            
+            
+            
+            
+            
+            
+            
+            <div2 xml:id="S00483.6.8">
+               <head xml:id="S00483.6.8.H"> מסכת משקין <surplus reason="fill">?</surplus>
+               </head>
+               <lb n="20"/>
+               
+               
+               
+               
+               <div3 xml:id="S00483.6.8.5">
+                  <head xml:id="S00483.6.8.5.H"> פרק ה<am rend="null">׳</am>
+                     <lb n="8"/>
+                  </head>
+                  
+                  <ab xml:id="S00483.6.8.5.2">
+                     <milestone unit="MSMishnah" n="2"/>
+                     <label>ב<am rend="null">׳</am>
+                     </label> השט על פני המים <choice>
+                        <orig>הַנִיתַּזִין</orig>
+                        <reg>הניתזין</reg>
+                     </choice> אינן בכי <lb n="13"/> יתן אם נתכוון להתיז על חבירו הרי זה בכי
+                            יתן <lb n="14"/> העושה צפור במים ונותזין את שבה אינן בכי <lb n="15"/>
+                            יתן <pc type="unitEnd" rend="null"/>
+                  </ab>
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  <trailer xml:id="S00483.6.8.5.T"> פרק ה<am rend="null">׳</am>
+                     <choice>
+                        <abbr>הל<am rend="null">׳</am>
+                        </abbr>
+                        <expan>הלכות</expan>
+                     </choice> י<am rend="null">׳</am> א<am rend="null">׳</am>
+                  </trailer>
+               </div3>
+               
+               <trailer xml:id="S00483.6.8.T">חסלת מסכת משקין</trailer>
+            </div2>
+            
+            
+            
+            
+            <trailer xml:id="S00483.6.T"> חסלת סדר טהרות <pc type="unitEnd" rend="null"/>
+               <surplus reason="fill">?</surplus>
+               <lb n="17"/> כלים <space unit="chars" extent="6"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> תלתין <pc type="unitEnd" rend="null"/>
+               <lb n="18"/> אהילות <space unit="chars" extent="3"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> תמנת עשר <pc type="unitEnd" rend="null"/>
+               <lb n="19"/> נגעין <space unit="chars" extent="5"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> ארביסר <pc type="unitEnd" rend="null"/>
+               <lb n="20"/> פרה <space unit="chars" extent="6"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> תריעשר <pc type="unitEnd" rend="null"/>
+               <lb n="21"/> טהרות <space unit="chars" extent="3"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> עשרה <pc type="unitEnd" rend="null"/>
+               <lb n="22"/> מקוות <space unit="chars" extent="3"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> עשרה <pc type="unitEnd" rend="null"/>
+               <lb n="23"/> נדה <space unit="chars" extent="6"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> עשרה <pc type="unitEnd" rend="null"/>
+               <lb n="24"/> מכשירין <space unit="chars" extent="2"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> ששה <pc type="unitEnd" rend="null"/>
+               <lb n="25"/> זבין <space unit="chars" extent="5"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> חמשה <pc type="unitEnd" rend="null"/>
+               <lb n="26"/> טבול יום <space unit="chars" extent="2"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> ארבעה <pc type="unitEnd" rend="null"/>
+               <lb n="27"/> ידים <space unit="chars" extent="6"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> ארבעה <pc type="unitEnd" rend="null"/> עקצים
+                        <space unit="chars" extent="4"/>
+               <choice>
+                  <abbr>פרקי<am rend="null">׳</am>
+                  </abbr>
+                  <expan>פרקין</expan>
+               </choice>
+               <space unit="chars" extent="5"/> תלתה <pc type="unitEnd" rend="null"/>
+               <lb n="28"/> סכום פרקי דטהרות <lb n="29"/> מאה ועשרים ושיתא </trailer>
+         </div1>
+      </body>
+   </text>
+</TEI>

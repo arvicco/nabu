@@ -1740,6 +1740,11 @@ sources:
     map:
       "Talmud Bavli": exegesis                   # 37 — the sefaria "Talmud" fold: the Gemara is
       #   the discussion OF the Mishnah, the house class for commentary on a canonical text
+  digital-mishnah:    # every document is one witness's text of one Mishnah tractate (the
+    metadata: genre   # adapter's constant genre)
+    map:
+      "Mishnah": scripture                       # the sefaria "Mishnah" fold — the held printed
+      #   Mishnah and its manuscript witnesses file under one head, one work
   dicta-library:      # genre = "categoryEnglish -- subcategoryEnglish" from the manifest
     metadata: genre   # (census 2026-11-16, 1,205 books; counts are books per head). First-hit
     #                   prefix rules, so the deeper exceptions precede their head; the folds

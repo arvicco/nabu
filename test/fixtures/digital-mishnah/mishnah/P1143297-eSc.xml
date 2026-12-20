@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="P1143297-esc">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>Automatic transcription of Naples Editio Princeps of the Mishnah, 1492 using
+               escriptorium</title>
+            <editor>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+            </editor>
+            <respStmt>
+               <resp>model training data and correction</resp>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+               <persName corresp="ref.xml#AF">Avital Fink</persName>
+            </respStmt>
+            <respStmt>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+               <resp>format conversion -- pagexml/TEI-facsimile/TEI-project</resp>
+            </respStmt>
+            <respStmt>
+               <name/>
+               <resp/>
+            </respStmt>
+         </titleStmt>
+         <editionStmt>
+            <edition n="0.1">Trial Edition Using kraken and eScriptorium</edition>
+         </editionStmt>
+         <publicationStmt>
+            <publisher ref="http://erabbinica.org">eRabbinica Digital Mishnah Project</publisher>
+            <publisher ref="'give-me-a-url">Sofer Mahir</publisher>
+            <pubPlace>Meyerhoff Center for Jewish Studies</pubPlace>
+            <address>
+               <addrLine>4141 Susqehanna Hall</addrLine>
+               <addrLine>University of Maryland</addrLine>
+               <addrLine>College Park, MD</addrLine>
+            </address>
+            <idno type="local">P1143297-eSc</idno>
+            <availability status="restricted">
+               <p>This work is copyright Hayim Lapin and the Joseph and Rebecca Meyerhoff Center for
+                  Jewish Studies and licensed under a <ref type="license" target="http://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons
+                     Attribution-NonCommercial-ShareAlike 4.0 International License</ref>.</p>
+            </availability>
+            <pubPlace>College Park, MD USA</pubPlace>
+            <availability status="restricted">
+               <p>This work is copyright Hayim lapin and Daniel Stoekl ben Ezra and
+                  licensed under a <ref target="http://creativecommons.org/licensesby/4.0//">Creative
+                     Commons Attribution International 4.0 License</ref>.</p>
+            </availability>
+            <date>2021-09-1</date>
+         </publicationStmt>
+         <notesStmt>
+            <note>
+               <p>A digital transcription of the Naples 1492 edition of Mishnah with Maimonides' commentary in medieval Hebrew translation</p>
+               <p>Images accessed through the National Library of Israel at 
+                  <ref target="https://www.nli.org.il/en/books/NNL_ALEPH001143297/NLI?volumeItem=3">https://www.nli.org.il/en/books/NNL_ALEPH001143297/NLI?volumeItem=3</ref>
+               </p>
+               <p>Automated page segmentation and text recognition utilizes 
+                  <ref target="https://github.com/mittagessen/kraken">kraken</ref>, 
+                  as implemented by the <ref target="https://gitlab.com/scripta/escriptorium">eScriptorium</ref>
+                  platform as hosted by the <ref target="https://www.ephe.psl.eu/">EPHE, Paris, France</ref>
+               </p>
+               <p>This is a trial release (version 0.1) of the whole text of the
+                  Mishnah according to Kaufmann, excepting Bava Qamma, Bava Metsi'a, 
+                  and Bava Batra, for which hand transcription exists under the id number
+                  1143297. Abbreviations have not been expanded. 
+                  Only minimal incorporation of marginalia and corrections was possible.</p>
+            </note>
+         </notesStmt>
+         <sourceDesc>
+            <msDesc>
+               <msIdentifier>
+                  <settlement>Jerusalem</settlement>
+                  <repository>NLI, 1143297</repository>
+                  <idno type="nli" corresp="https://www.nli.org.il/en/books/NNL_ALEPH001143297/NLI?volumeItem=3">https://www.nli.org.il/en/books/NNL_ALEPH001143297/NLI?volumeItem=3</idno>
+                  <altIdentifier>
+                     <collection>Bibliography of the Hebrew Book</collection>
+                     <idno type="bhb" corresp="http://uli.nli.org.il:80/F/?func=direct&amp;doc_number=000150614&amp;local_base=MBI01">150614local_base=MBI01</idno>
+                  </altIdentifier>
+               </msIdentifier>
+               <ab>Copy 3 of the Naples printing of the Mishnah in the collection of the National Library  of Israel.
+               Formerly part of the Valmadonna Trust, London, UK.</ab>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <listPrefixDef>
+            <prefixDef ident="pxml" matchPattern="(.+)" replacementPattern="http://www.placeholder.uri#$1">
+               <p>Placeholder for path to source pagexml from which TEI derives.
+              </p>
+            </prefixDef>
+            <prefixDef ident="tei-facs" matchPattern="(.+)" replacementPattern="http://www.placeholder.uri#$1">
+               <p>Placeholder for path to tei-facsimile xml which serves as an intermediate transformation step.
+              </p>
+            </prefixDef>
+         </listPrefixDef>
+      </encodingDesc>
+   </teiHeader>
+   <text>
+      <body>
+         <div1 xml:id="P1143297-eSc.1">
+            <div2 xml:id="P1143297-eSc.1.1">
+               <div3 xml:id="P1143297-eSc.1.1.1">
+                  <pb corresp="tei-facs:P1143297-facs.xml#c_jpg_0020" xml:id="P1143297-eSc.0007v" n="7v"/>
+                  <cb corresp="tei-facs:P1143297-facs.xml#c_jpg_0020-A" xml:id="P1143297-eSc.0007vA" n="7vA"/>
+                  <lb n="13" corresp="pxml:jpg_0020.xml#eSc_line_c01beb06"/>
+                  <ab xml:id="P1143297-eSc.1.1.1.1">קורין את שמע בערבין משעה שהכהנים נכנסין לאכל <lb n="14" corresp="pxml:jpg_0020.xml#eSc_line_99bc4c60"/>בתרומתן עד סוף האשמורת הראשונה דברי ר<am>׳</am> אליעזר <lb n="15" corresp="pxml:jpg_0020.xml#eSc_line_6f7dc09d"/>וחכמים אומרין עד חצות רבן גמליאל אומר עד שיעלה <lb n="16" corresp="pxml:jpg_0020.xml#eSc_line_86ee5ffa"/>עמוד השחר <gap reason="Maimonides" extent="23" unit="lines" corresp="pxml:jpg_0020.xml#eSc_textblock_02d5b164"/><lb n="40" corresp="pxml:jpg_0020.xml#eSc_line_ff05d22d"/>ב <cb corresp="tei-facs:P1143297-facs.xml#c_jpg_0020-B" xml:id="P1143297-eSc.0007vB" n="7vB"/><gap reason="Maimonides" extent="11" unit="lines" corresp="pxml:jpg_0020.xml#eSc_textblock_d691862f"/><lb n="12" corresp="pxml:jpg_0020.xml#eSc_line_e2721698"/>מעשה שבאו בניו מבית המשתה אמרו לו לא קרינו את <lb n="13" corresp="pxml:jpg_0020.xml#eSc_line_59af4d43"/>שמע אמר להם אם לא עלה עמוד השחר חייבים אתם <lb n="14" corresp="pxml:jpg_0020.xml#eSc_line_22f5a705"/>לקרות <gap reason="Maimonides" extent="2" unit="lines" corresp="pxml:jpg_0020.xml#eSc_textblock_19fc710f"/><lb n="17" corresp="pxml:jpg_0020.xml#eSc_line_3b128597"/>ג לא זו בלבד ﭏא כל שאמרו <lb n="18" corresp="pxml:jpg_0020.xml#eSc_line_44cf94e8"/>חכמים עד חצות מצותן עד שיעלה עמוד השחר הקטר <lb n="19" corresp="pxml:jpg_0020.xml#eSc_line_df1d114f"/>חלבים ואברים מצותם עד שיעלה עמוד השחר וכל ה <lb n="20" corresp="pxml:jpg_0020.xml#eSc_line_09ee4979"/>הנאכליןל יום אחד מצותן עד שיעלה עמוד השחר אם <lb n="21" corresp="pxml:jpg_0020.xml#eSc_line_5676e131"/>כן למה אמרו חכמים עד חצות כדי להרחיק אדם מן ה <lb n="22" corresp="pxml:jpg_0020.xml#eSc_line_a2e2e69e"/>העבירה<gap reason="Maimonides" extent="12" unit="lines" corresp="pxml:jpg_0020.xml#eSc_textblock_73745c31"/></ab>
+                  <ab xml:id="P1143297-eSc.1.1.1.2"><label xml:id="P1143297-eSc.1.1.1.2_lbl_1">
+                        <lb n="35" corresp="pxml:jpg_0020.xml#eSc_line_8972e57e"/>
+                        ד
+                     </label>מאימתי קורין את שמע בשחריז <lb n="36" corresp="pxml:jpg_0020.xml#eSc_line_2eee667f"/>משיכיר בין תכלת ללבן רבי אליעזר אומר בין תכלת ל <lb n="37" corresp="pxml:jpg_0020.xml#eSc_line_dc338e00"/>לכרתי וגומרה עד הנץ החמה ר<am>׳</am> יהושע אומר עד שלש <lb n="38" corresp="pxml:jpg_0020.xml#eSc_line_13a2804a"/>שעות שכן דרך בני מלכים לעמד בשלש שעות הקורא <lb n="39" corresp="pxml:jpg_0020.xml#eSc_line_5a211cdf"/>מכאן ואילך לא הפסיד באדם שקורא בתורה<pb corresp="tei-facs:P1143297-facs.xml#p_jpg_0021" xml:id="P1143297-eSc.0008r" n="8r"/><cb corresp="tei-facs:P1143297-facs.xml#c_jpg_0021-A" xml:id="P1143297-eSc.0008rA" n="8rA"/><fw xml:id="P1143297-eSc.p_jpg_0021_fw_1" type="paratext" corresp="pxml:jpg_0021.xml#eSc_textblock_b48845fa">
+                        <lb n="1" corresp="pxml:jpg_0021.xml#eSc_line_998c3597"/>
+                        ברבת
+                     </fw><gap reason="Maimonides" extent="16" unit="lines" corresp="pxml:jpg_0021.xml#eSc_textblock_ff51a4f4"/></ab>
+                  
+                  
+                  
+               </div3>
+               
+               
+               
+               
+               
+               
+               
+               
+               <trailer xml:id="P1143297-eSc.1.1.T">
+                  <cb corresp="tei-facs:P1143297-facs.xml#c_jpg_0028-B" xml:id="P1143297-eSc.0011vB" n="11vB"/>
+                  <lb n="1" corresp="pxml:jpg_0028.xml#eSc_line_db71ebd8"/>
+                  סליק 
+                  פרקא 
+                  וסליק 
+                  מסבת 
+                  ברכות
+                  <lb n="2" corresp="pxml:jpg_0028.xml#eSc_line_025bc033"/>
+               </trailer>
+            </div2>
+              
+            
+            
+            
+            
+            
+            
+            
+               
+            
+            
+                     
+         </div1>
+               
+         
+         
+         
+         
+      </body>
+   </text>
+</TEI>

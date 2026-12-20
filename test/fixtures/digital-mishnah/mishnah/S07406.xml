@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title>An Electronic Edition Mishnah Berakhot, S07406
+                </title>
+            <editor>
+               <persName corresp="ref.xml#HL">Hayim Lapin</persName>
+            </editor>
+            <respStmt>
+               <resp>transcriber</resp>
+               <persName corresp="ref.xml#AE">Anja Engel</persName>
+               <persName corresp="ref.xml#KI">Kerstin Ipta</persName>
+               <persName corresp="ref.xml#UL">Uta Lohmann</persName>
+               <persName corresp="ref.xml#MU">Martina Urban</persName>
+               <persName corresp="ref.xml#GW">Gert Wildensee</persName>
+            </respStmt>
+            <respStmt>
+               <resp>markup</resp>
+               <persName corresp="ref.xml#GR">Gottfried Reeg</persName>
+            </respStmt>
+            <sponsor n="primary">Joseph and Rebecca Meyerhoff Center for Jewish Studies</sponsor>
+            <sponsor n="secondary">Lieberman Institute; Primary Witnesses to Tannaitic
+                    Literature</sponsor>
+         </titleStmt>
+         <publicationStmt>
+            <publisher>Digital Mishnah Project</publisher>
+            <pubPlace>The Maryland Institute for Technology in the Humanities</pubPlace>
+            <address>
+               <addrLine>B0131 McKeldin Library</addrLine>
+               <addrLine>University of Maryland</addrLine>
+               <addrLine>College Park, MD</addrLine>
+            </address>
+            <idno type="local">S07406</idno>
+            <availability status="restricted">
+               <p>This work is copyright Hayim lapin and the Joseph and Rebecca Meyerhoff
+                        Center for Jewish Studies and licensed under a <ref target=" http://creativecommons.org/licenses/by-nc/3.0//">Creative
+                            Commons Attribution-NonCommercial 3.0 License</ref>.</p>
+            </availability>
+            <pubPlace>College Park, MD USA</pubPlace>
+            <date>2012-06-15</date>
+         </publicationStmt>
+         <notesStmt>
+            <note>
+               <p>Mishnah text, extracted from the Ms. Vatican Ebr. 133, Biblioteca Apostolia Vaticana
+                as published in <ref corresp="ref.xml#synopse">Schäfer,
+                et al., <hi>Synopsis</hi>, Vol I/1-2</ref>.</p>
+               <p>Based on a transcription by Anja Engel, Kerstin Ipta, Uta Lohmann, Martina Urban
+                und Gert Wildensee, last revision by Hans-Jürgen Becker. Responsibility by
+                Peter Schäfer, Hans-Jürgen Becker. Converted to TEI by Gottfried Reeg using
+                TUSCRIPT</p>
+            </note>
+         </notesStmt>
+         <sourceDesc>
+            <msDesc>
+               <msIdentifier/>
+               <msContents>
+                  <msItem/>
+               </msContents>
+               <physDesc>
+                  <objectDesc/>
+                  <handDesc/>
+               </physDesc>
+            </msDesc>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <tagsDecl/>
+      </encodingDesc>
+      <revisionDesc>
+         <change who="ref.xml#YT" when="2012-01-05">Sample transcription and markup of Bava Metsia Ch. 2</change>
+         <change who="ref.xml#AE ref.xml#KI ref.xml#UL ref.xml#MU ref.xml#GW" notAfter="1991">Original Transcription for Yerushalmi Synopsis</change>
+         <change who="ref.xml#GR" when="2014-06-26">Converted to TEI</change>
+      </revisionDesc>
+   </teiHeader>
+   <text xml:lang="heb" type="edition">
+      <body>
+         <div1 xml:id="S07406.1" type="textpart" subtype="order">
+            <div2 xml:id="S07406.1.1" type="textpart" subtype="tractate">
+               <div3 xml:id="S07406.1.1.1" n="Chapter1" type="textpart" subtype="chapter">
+                  <pb n="22r" xml:id="S07406.22r"/>
+                  <cb n="22rA" xml:id="S07406.22rA"/>
+                  <lb n="1"/>
+                  <ab xml:id="S07406.1.1.1.1" type="textpart" subtype="mishnah">מאימתי קורין את <lb n="2"/>
+שמע בערבין משעה שהכהנים נכנסין לאכול <lb n="3"/>
+בתרומתן עד סוף האשמורת הראשונה דברי <lb n="4"/>
+                     <choice>
+                        <abbr>ר<am>׳</am>
+                        </abbr>
+                        <expan>רבי</expan>
+                     </choice>
+                     <choice>
+                        <abbr>אליעז<am>׳</am>
+                        </abbr>
+                        <expan>אליעזר</expan>
+                     </choice>
+                     <choice>
+                        <abbr>וחכמ<am>׳</am>
+                        </abbr>
+                        <expan>וחכמים</expan>
+                     </choice>
+                     <choice>
+                        <abbr>אומ<am>׳</am>
+                        </abbr>
+                        <expan>אומרים</expan>
+                     </choice>
+                     <seg>
+                        <del>נג</del>
+                        <add>ע</add>ד</seg> חצות רבן <choice>
+                        <abbr>גמליא<am>׳</am>
+                        </abbr>
+                        <expan>גמליאל</expan>
+                     </choice>
+                     <choice>
+                        <abbr>אומ<am>׳</am>
+                        </abbr>
+                        <expan>אומר</expan>
+                     </choice>
+                     <lb n="5"/>
+עד שיעלה עמוד השחר <gap reason="talmud" extent="999"/>
+                     <pb n="23v" xml:id="S07406.23v"/>
+                     <cb n="23vA" xml:id="S07406.23vA"/>
+                     <lb n="18"/>
+                     <label>
+                        <choice>
+                           <abbr>מתני<am>׳</am>
+                           </abbr>
+                           <expan>מתניתא</expan>
+                        </choice>
+                        <pc unit="unitEnd">.</pc>
+                     </label>
+                     <lb n="19"/>
+מעשה שבאו בניו מבית <choice>
+                        <abbr>המשת<am>׳</am>
+                        </abbr>
+                        <expan>המשתה</expan>
+                     </choice>
+                     <choice>
+                        <abbr>אמ<am>׳</am>
+                        </abbr>
+                        <expan>אמרו</expan>
+                     </choice>
+                     <lb n="20"/>
+לו לא קרינן את שמע <choice>
+                        <abbr>אמ<am>׳</am>
+                        </abbr>
+                        <expan>אמר</expan>
+                     </choice> להן לא אם עלה <lb n="21"/>
+עמוד השחר מותר אתם לקרות <gap reason="talmud" extent="999"/>
+                     <cb n="23vB" xml:id="S07406.23vB"/>
+                     <lb n="16"/>
+                     <label>
+                        <choice>
+                           <abbr>מתני<am>׳</am>
+                           </abbr>
+                           <expan>מתניתא</expan>
+                        </choice>
+                        <pc unit="unitEnd">.</pc>
+                     </label>
+                     <lb n="17"/>
+לא זו בלבד אלא כל <choice>
+                        <abbr>שאמ<am>׳</am>
+                        </abbr>
+                        <expan>שאמרו</expan>
+                     </choice>
+                     <choice>
+                        <abbr>חכמ<am>׳</am>
+                        </abbr>
+                        <expan>חכמים</expan>
+                     </choice> עד <lb n="18"/>
+חצות מצות עד שיעלה עמוד השחר <surplus>ה<damage>
+                           <unclear reason="damage">ק</unclear>
+                        </damage>
+                     </surplus>
+                     <lb n="19"/>
+הקטרת חלבי ואיברים מצות עד שיעלה <choice>
+                        <abbr>עמו<am>׳</am>
+                        </abbr>
+                        <expan>עמוד</expan>
+                     </choice>
+                     <lb n="20"/>
+השחר<pc unit="unitEnd">.</pc>
+                     <lb n="26"/>
+                     <gap reason="talmud" extent="999"/>
+                     <label>
+                        <choice>
+                           <abbr>מתני<am>׳</am>
+                           </abbr>
+                           <expan>מתניתא</expan>
+                        </choice>
+                        <pc unit="unitEnd">.</pc>
+                     </label>
+                     <lb n="27"/>
+כל<add/>הנאכלין ליום אחד מצותו עד <choice>
+                        <abbr>שיעל<am>׳</am>
+                        </abbr>
+                        <expan>שיעלה</expan>
+                     </choice>
+                     <lb n="28"/>
+עמוד השחר אם כן למה <choice>
+                        <abbr>אמ<am>׳</am>
+                        </abbr>
+                        <expan>אמרו</expan>
+                     </choice>
+                     <choice>
+                        <abbr>חכמ<am>׳</am>
+                        </abbr>
+                        <expan>חכמים</expan>
+                     </choice> עד חצות <lb n="29"/>
+כדי להרחיק אדם מן העבירה <lb n="33"/>
+                  </ab>
+                  <gap reason="talmud" extent="999"/>
+                  <ab xml:id="S07406.1.1.1.2" type="textpart" subtype="mishnah">מאימתי קורין את שמע בשחרית <lb n="34"/>
+משיכיר בין תכלת ללבן <choice>
+                        <abbr>ר<am>׳</am>
+                        </abbr>
+                        <expan>רבי</expan>
+                     </choice>
+                     <choice>
+                        <abbr>אליע<am>׳</am>
+                        </abbr>
+                        <expan>אליעזר</expan>
+                     </choice>
+                     <choice>
+                        <abbr>אומ<am>׳</am>
+                        </abbr>
+                        <expan>אומר</expan>
+                     </choice> בן תנות <lb n="35"/>
+לכרתן עד הפנן החמה <choice>
+                        <abbr>ר<am>׳</am>
+                        </abbr>
+                        <expan>רבי</expan>
+                     </choice> יהושע <choice>
+                        <abbr>אומ<am>׳</am>
+                        </abbr>
+                        <expan>אומר</expan>
+                     </choice> עד <lb n="36"/>
+שלש שעות שכן דרך בני מלכים לעמול <lb n="37"/>
+בשלש שעותי הקודא מיכן ואילך לא <lb n="38"/>
+הפסיד כאדם שקורא בתורה </ab>
+                  <gap reason="talmud" extent="999"/>
+                  <pb n="24r" xml:id="S07406.24r"/>
+                  <cb n="24rB" xml:id="S07406.24rB"/>
+                  <lb n="29"/>
+                  
+                  <gap reason="talmud" extent="999"/>
+                  
+                  <gap reason="talmud" extent="999"/>
+                  <pb n="25v" xml:id="S07406.25v"/>
+                  <cb n="25vA" xml:id="S07406.25vA"/>
+                  <lb n="45"/>
+                  
+               </div3>
+               <gap reason="talmud" extent="999"/>
+               
+            </div2>
+         </div1>
+      </body>
+   </text>
+   <text xml:lang="heb" type="edition">
+      <body>
+         <div1 xml:id="S07406.3" type="textpart" subtype="order">
+            <div2 xml:id="S07406.3.5" type="textpart" subtype="tractate">
+               <div3 xml:id="S07406.3.5.1" n="Chapter1" type="textpart" subtype="chapter">
+                  <pb n="1r" xml:id="S07406.1r"/>
+                  <cb n="1rA" xml:id="S07406.1rA"/>
+                  <lb n="1"/>
+                  <ab xml:id="S07406.3.5.1.1" type="textpart" subtype="mishnah">המקנא לאשתו <choice>
+                        <abbr>ר<am>׳</am>
+                        </abbr>
+                        <expan>רבי</expan>
+                     </choice>
+                     <lb n="2"/>
+                     <choice>
+                        <abbr>אליע<am>׳</am>
+                        </abbr>
+                        <expan>אליעזר</expan>
+                     </choice> או<damage>
+                        <unclear reason="damage">מ</unclear>
+                     </damage> מקנא <abbr>על<am>׳</am>
+                     </abbr>
+                     <expan/> לה על פי שנים ומשקה <lb n="3"/>
+על פי עד אחד או על פי עצמו <choice>
+                        <abbr>ר<am>׳</am>
+                        </abbr>
+                        <expan>רבי</expan>
+                     </choice>
+                     <choice>
+                        <abbr>יהוש<am>׳</am>
+                        </abbr>
+                        <expan>יהושע</expan>
+                     </choice> או<damage>
+                        <unclear reason="damage">מ</unclear>
+                     </damage>
+                     <surplus>?</surplus>
+                     <lb n="4"/>
+מקנא לה על פי שנים ומשקה על פי שנים <lb n="5"/>
+                  </ab>
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  
+                  <trailer xml:id="S07406.3.5.1.T">סליק פירקא</trailer>
+                  <lb n="20"/>
+                  <gap reason="talmud" extent="999"/>
+                  <ab xml:id="S07406.3.5.1.1d" type="textpart" subtype="mishnah">המקנא <surplus>
+                        <choice>
+                           <abbr>לא<am>׳</am>
+                           </abbr>
+                           <expan>לאשתו</expan>
+                        </choice>
+                     </surplus>
+                     <lb n="21"/>
+לאשתו ר <choice>
+                        <abbr>אליע<am>׳</am>
+                        </abbr>
+                        <expan>אליעזר</expan>
+                     </choice> או מקנא על<damage>
+                        <unclear reason="damage">ה</unclear>
+                        <unclear reason="damage" extent="3" unit="chars"/>
+                     </damage>
+                     <damage>
+                        <unclear reason="damage" extent="3" unit="chars"/>
+                     </damage>יקה <lb n="22"/>
+לה על פי ע<damage>
+                        <unclear reason="damage">ד</unclear>
+                     </damage>
+                     <damage>
+                        <unclear reason="damage">אחד</unclear>
+                     </damage> א<damage>
+                        <unclear reason="damage">ו</unclear>
+                     </damage>
+                     <damage>
+                        <unclear reason="damage">ע</unclear>
+                     </damage>ל פי ע<damage>
+                        <unclear reason="damage" extent="3" unit="chars"/>
+                     </damage>
+                     <choice>
+                        <abbr>ר<am>׳</am>
+                        </abbr>
+                        <expan>רבי</expan>
+                     </choice>
+                     <choice>
+                        <abbr>יהוש<am>׳</am>
+                        </abbr>
+                        <expan>יהושע</expan>
+                     </choice>
+                     <choice>
+                        <abbr>אומ<am>׳</am>
+                        </abbr>
+                        <expan>אומר</expan>
+                     </choice>
+                     <lb n="23"/>
+                     <damage>
+                        <unclear reason="damage">מ</unclear>
+                     </damage>קנא על פ<damage>
+                        <unclear reason="damage">י</unclear>
+                     </damage> ש<damage>
+                        <unclear reason="damage">נים</unclear>
+                     </damage> ומש<damage>
+                        <unclear reason="damage">קה</unclear>
+                     </damage> על פי שנים<pc unit="unitEnd">.</pc>
+                  </ab>
+                  <gap reason="talmud" extent="999"/>
+                  <pb n="1v" xml:id="S07406.1v"/>
+                  <cb n="1vB" xml:id="S07406.1vB"/>
+                  <lb n="31"/>
+                  
+                  <gap reason="talmud" extent="999"/>
+                  <pb n="2v" xml:id="S07406.2v"/>
+                  <cb n="2vA" xml:id="S07406.2vA"/>
+                  <lb n="27"/>
+                  
+                  <gap reason="talmud" extent="999"/>
+                  <pb n="3r" xml:id="S07406.3r"/>
+                  <cb n="3rA" xml:id="S07406.3rA"/>
+                  <lb n="1"/>
+                  
+                  <gap reason="talmud" extent="999"/>
+                  
+                  <gap reason="talmud" extent="999"/>
+                  
+                  <gap reason="talmud" extent="999"/>
+                  <pb n="3v" xml:id="S07406.3v"/>
+                  <cb n="3vA" xml:id="S07406.3vA"/>
+                  <lb n="15"/>
+                  
+                  <gap reason="talmud" extent="999"/>
+                  <pb n="4r" xml:id="S07406.4r"/>
+                  <cb n="4rA" xml:id="S07406.4rA"/>
+                  <lb n="29"/>
+                  
+               </div3>
+               <gap reason="talmud" extent="999"/>
+               
+               <gap reason="talmud" extent="999"/>
+               
+               <gap reason="talmud" extent="999"/>
+               
+               <gap reason="talmud" extent="999"/>
+               
+               <gap reason="talmud" extent="999"/>
+               
+               <gap reason="talmud" extent="999"/>
+               
+               <gap reason="talmud" extent="999"/>
+               
+               <trailer xml:id="S07406.3.5.8.T">סליק פירקא<pc unit="unitEnd">.</pc>
+               </trailer>
+            </div2>
+         </div1>
+      </body>
+   </text>
+</TEI>
