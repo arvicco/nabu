@@ -445,10 +445,17 @@ class DerivabilityWritersTest < Minitest::Test
   # generation's marker file and prunes old generations on the BACKUP
   # VOLUME — a copy of the library kept outside the tree, never the
   # library's own state (the box-transfer kind, like reconstruction/).
+  # ops/coverage_yardstick writes its dated coverage table into the
+  # caller-named output directory (`rake coverage:yardstick`), and
+  # ops/scenario_run writes its dated scenario tally into the
+  # caller-named output path (`rake scenarios:run`) — both the
+  # runner/caller-named-output law kind, generated reports, never a
+  # permanent folder's state.
   WRITER_ALLOWLIST = %w[
     nabu/backup/generations.rb
     nabu/store/text_normalized_diet.rb
     nabu/ops/rebuild_census.rb nabu/ops/db_snapshot.rb
+    nabu/ops/coverage_yardstick.rb nabu/ops/scenario_run.rb
     nabu/index_watcher.rb
     nabu/ops/reconstruction/manifest.rb
     nabu/demo_build.rb
@@ -625,9 +632,12 @@ class DerivabilityWritersTest < Minitest::Test
   # whether a crawl approval stands; ops/run_approval_check only reads
   # (boards:check's idle-approval note); ops/reconstruction/carry
   # closes the open runs of a box-transfer COPY's approvals (carry_open_runs!)
-  # and names one crawl source's approval files for a scoped copy.
-  RUN_APPROVAL_OPENERS = %w[nabu/cli/runs.rb nabu/ops/long_runs.rb nabu/ops/reconstruction/carry.rb
-                            nabu/ops/run_approval_check.rb nabu/ops/run_roster.rb nabu/ops/trickle.rb].freeze
+  # and names one crawl source's approval files for a scoped copy;
+  # ops/desk_report only reads (the desk report's idle/stopped approvals
+  # section).
+  RUN_APPROVAL_OPENERS = %w[nabu/cli/runs.rb nabu/ops/desk_report.rb nabu/ops/long_runs.rb
+                            nabu/ops/reconstruction/carry.rb nabu/ops/run_approval_check.rb
+                            nabu/ops/run_roster.rb nabu/ops/trickle.rb].freeze
 
   def test_run_approvals_write_only_through_their_gateway
     named = grep_files(%r{DIRNAME = "run_approvals"|"config", "run_approvals"|config/run_approvals"})
