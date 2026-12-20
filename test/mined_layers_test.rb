@@ -142,9 +142,45 @@ class MinedLayersTest < Minitest::Test
     config = Struct.new(:canonical_dir).new(File.join(@dir, "canonical"))
     prov = Nabu::MinedLayers.provenance(latin_scope, catalog: catalog, config: config, registry: nil)
     assert_equal({ "pl" => "i-pl", "pleiades" => "i-pleiades" }, prov.catalog, "global membership, as before")
-    assert_equal({ "lang" => "lat", "members" => { "pl" => [2, 2] } }, prov.slice,
-                 "the lat lane (the engine's code variants, live rows only) per member holding any; " \
-                 "an empty lane is absent")
+    assert_equal({ "lang" => "lat", "codes" => Nabu::Query::LanguageAliases.variants("lat").sort,
+                   "members" => { "pl" => [2, 2] } }, prov.slice,
+                 "the lat lane (every code the alias table folds into it, live rows only) per member " \
+                 "holding any; an empty lane is absent")
+  end
+
+  # The slice is the lane the miner reads: every code the alias table folds
+  # into the scope's language (the --lang expansion the producers use), so
+  # text held under another spelling of the language (da for dan) counts.
+  def test_the_slice_counts_every_folded_code_of_the_language
+    catalog = slice_catalog
+    pl = catalog[:sources].where(slug: "pl").get(:id)
+    doc = catalog[:documents].insert(source_id: pl, urn: "urn:pl:da", language: "da", content_sha256: "x",
+                                     revision: 1, withdrawn: false)
+    catalog[:passages].insert(document_id: doc, urn: "urn:pl:da:1", sequence: 1, language: "da", text: "t",
+                              text_normalized: "t", content_sha_raw: "x", revision: 4, withdrawn: false)
+    config = Struct.new(:canonical_dir).new(File.join(@dir, "canonical"))
+    danish = { "producer" => "parallels", "scope" => "pl", "params" => { "lang" => "dan" } }
+    prov = Nabu::MinedLayers.provenance(danish, catalog: catalog, config: config, registry: nil)
+    assert_equal({ "lang" => "dan", "codes" => %w[da dan], "members" => { "pl" => [1, 4] } }, prov.slice)
+  end
+
+  # A layer recorded before the slice named its codes was mined against the
+  # old hand-listed set: its staleness is judged on that same set, so the
+  # wider folded lane never reads as movement it did not make.
+  def test_a_slice_recorded_without_codes_is_judged_on_the_old_set
+    catalog = slice_catalog
+    pl = catalog[:sources].where(slug: "pl").get(:id)
+    doc = catalog[:documents].insert(source_id: pl, urn: "urn:pl:la", language: "la", content_sha256: "x",
+                                     revision: 1, withdrawn: false)
+    catalog[:passages].insert(document_id: doc, urn: "urn:pl:la:1", sequence: 1, language: "la", text: "t",
+                              text_normalized: "t", content_sha_raw: "x", revision: 9, withdrawn: false)
+    old = layer(catalog: { "pl" => "i-pl", "pleiades" => "i-pleiades" },
+                inputs: { "producer_code" => Nabu::LinkStamps.code_digests["parallels"] })
+          .with(slice: { "lang" => "lat", "members" => { "pl" => [2, 2] } })
+    catalog[:sources].where(slug: "pl").update(last_ingest_identity: "i-pl-2")
+    staleness = Nabu::MinedLayers.staleness(old, catalog: catalog)
+    assert_equal [[], :slice], [staleness.changed, staleness.grain],
+                 "the la passage is outside the lane the old layer recorded"
   end
 
   def test_the_slice_lane_follows_the_profile_and_spans_every_language_without_one

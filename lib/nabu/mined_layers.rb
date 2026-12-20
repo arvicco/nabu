@@ -2,6 +2,7 @@
 
 require "yaml"
 require_relative "store/mined_links"
+require_relative "query/language_aliases"
 
 module Nabu
   # The cost law for the links instrument (owner ruling 2026-10-20;
@@ -92,12 +93,16 @@ module Nabu
     # self-check's basis) plus the members' sources.last_ingest_identity
     # (the cheap identity health compares) plus the language-slice
     # identity (#slice_lang's lane over those members — the grain health
-    # judges staleness at).
+    # judges staleness at). The lane is every code the alias table folds
+    # into the language (#slice_codes — the --lang expansion the miners
+    # read), recorded beside it so a later reading probes the same codes.
     def provenance(scope, catalog:, config:, registry:)
       unit = LinkStamps.new(catalog: catalog, config: config, registry: registry).unit(scope)
       members = unit.inputs ? unit.inputs.fetch("members", {}).keys : []
       lang = slice_lang(scope)
-      slice = { "lang" => lang, "members" => Store::SourceContentIdentity.slices(catalog, lang: lang, slugs: members) }
+      codes = slice_codes(lang)
+      slice = { "lang" => lang, "codes" => codes,
+                "members" => lane_slices(catalog, lang: lang, codes: codes, slugs: members) }
       Provenance.new(stamp: unit.stamp, inputs: unit.inputs, catalog: ingest_identities(catalog, members),
                      slice: slice)
     end
@@ -110,6 +115,32 @@ module Nabu
       return params["lang"] if params["lang"]
 
       ReuseProfiles.default.fetch(params["profile"]).lang if scope["producer"] == "parallels" && params["profile"]
+    end
+
+    # The stored codes a +lang+ lane spans: every code the reader-side
+    # alias table (Query::LanguageAliases) folds into the language, sorted;
+    # nil = every language.
+    def slice_codes(lang) = lang && Query::LanguageAliases.variants(lang).sort
+
+    # { slug => [count, max revision] } over the live passages of +slugs+
+    # whose stored code is one of +codes+ — Store::SourceContentIdentity's
+    # slice shape, over an explicit code list. Without +codes+ (a slice
+    # recorded before it named them, or the every-language lane) it is
+    # that method itself, over its hand-listed variants of +lang+. Kept
+    # here, not there: that file is in the parallels miner's code closure
+    # (LinkStamps), and an edit to it would re-mine every parallels layer.
+    def lane_slices(catalog, lang:, codes:, slugs:)
+      return Store::SourceContentIdentity.slices(catalog, lang: lang, slugs: slugs) if codes.nil?
+
+      catalog[:passages].join(:documents, id: Sequel[:passages][:document_id])
+                        .join(:sources, id: Sequel[:documents][:source_id])
+                        .where(Sequel[:passages][:withdrawn] => false, Sequel[:documents][:withdrawn] => false)
+                        .where(Sequel[:sources][:slug] => slugs, Sequel[:passages][:language] => codes)
+                        .group(Sequel[:sources][:slug])
+                        .select(Sequel[:sources][:slug], Sequel.function(:count).*.as(:count),
+                                Sequel.function(:max, Sequel[:passages][:revision]).as(:revision))
+                        .order(Sequel[:sources][:slug])
+                        .to_h { |row| [row[:slug], [row[:count], row[:revision]]] }
     end
 
     def ingest_identities(catalog, slugs)
@@ -197,12 +228,15 @@ module Nabu
     end
 
     # The +touched+ members whose live language slice differs from the
-    # recorded one (an absent member reads [0, nil] on both sides).
+    # recorded one (an absent member reads [0, nil] on both sides). The
+    # live lane spans the codes the slice recorded; a slice recorded before
+    # it named them spans the hand-listed set it was mined against
+    # (Languages.code_variants), so a wider lane never reads as movement.
     def slice_moved(slice, catalog, touched)
       return [] if touched.empty?
 
       recorded = slice.fetch("members", {})
-      live = Store::SourceContentIdentity.slices(catalog, lang: slice["lang"], slugs: touched)
+      live = lane_slices(catalog, lang: slice["lang"], codes: slice["codes"], slugs: touched)
       touched.reject { |slug| (live[slug] || [0, nil]) == (recorded[slug] || [0, nil]) }
     end
 
