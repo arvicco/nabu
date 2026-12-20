@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE TEI>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="GA1838">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>A transcription of Ephesians in 1838</title>
+        <title type="document" n="1838" key="31838">GA 1838</title>
+        <title type="collection" level="s" xml:lang="en">The New Testament</title>
+        <title type="collection" level="s" xml:lang="de">Das Neue Testament</title>
+        <title type="work" level="m" n="Eph" xml:lang="en">The Epistle to the Ephesians</title>
+        <title type="short" level="m" n="Eph" xml:lang="en">Ephesians</title>
+        <respStmt>
+          <resp>Created by</resp>
+          <name type="org">The International Greek New Testament Project</name>
+        </respStmt>
+        <respStmt>
+          <resp>Transcribed by</resp>
+          <name type="person">Clark Bates</name>
+        </respStmt>
+        <respStmt>
+          <resp>Transcribed by</resp>
+          <name type="person">Joey McCollum</name>
+        </respStmt>
+        <respStmt>
+          <resp>Reconciled by</resp>
+          <name type="person">Amy Myshrall</name>
+        </respStmt>
+        <sponsor>
+          <name type="org">The Institute for Textual Scholarship and Electronic Editing</name>
+        </sponsor>
+      </titleStmt>
+      <editionStmt>
+        <edition n="1.1">Version 1.1, created on <date>3.10.2018</date>, archived on the University of Birmingham eData repository on <date>13.5.2024</date>.</edition>
+      </editionStmt>
+      <publicationStmt>
+        <publisher>
+          <name type="org">The Institute for Textual Scholarship and Electronic Editing</name>
+          <name type="org">University of Birmingham</name>
+        </publisher>
+        <date>13.5.2024</date>
+        <availability>
+          <p>Licensed under a Creative Commons Attribution 4.0 International License (CC BY 4.0): available for re-use provided attribution is made to the original creators (the IGNTP and any named participants) and an indication is given of any changes made. See further <ptr target="https://creativecommons.org/licenses/by/4.0/"/>.</p>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <country>Italy</country>
+            <settlement>Grottaferrata</settlement>
+            <repository>Biblioteca Statale del Monumento Nazionale</repository>
+            <idno>A. β. 6</idno>
+            <altIdentifier type="GA">
+              <idno>1838</idno>
+            </altIdentifier>
+            <altIdentifier type="Liste">
+              <idno>31838</idno>
+            </altIdentifier>
+          </msIdentifier>
+        </msDesc>
+        <listWit>
+          <witness xml:id="firsthand"/>
+          <witness xml:id="corrector"/>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc n="1.6">
+      <projectDesc>
+        <p>This transcription was made by the International Greek New Testament Project in its work towards the Editio Critica Maior.</p>
+      </projectDesc>
+      <editorialDecl>
+        <p>This transcription was produced using the online transcription editor developed by the Center for Digital Humanities at the University of Trier as part of the Workspace for Collaborative Editing Project between 2010 and 2013 and made available for use by the Institute for Textual Scholarship and Electronic Editing and the University of Birmingham.</p>
+        <p>The XML specifications used are version 1.6 of the IGNTP Guidelines available at <ptr target="http://epapers.bham.ac.uk/4301/"/></p>
+      </editorialDecl>
+      <variantEncoding method="parallel-segmentation" location="internal"/>
+    </encodingDesc>
+  </teiHeader>
+  <text xml:lang="grc">
+    <body>
+
+
+<lb n="P154rC1L-1838"/><div type="book" n="Eph"><div type="inscriptio"><pb n="154r" type="folio" xml:id="P154r-1838"/><cb n="P154rC1-1838"/><ab n="Eph.inscriptio"><w>προς</w><w>εφεσιους</w><w>επιστολη</w><w>παυλου</w>
+<lb n="P154rC1L-1838"/></ab></div><div type="chapter" n="Eph.1"><ab n="Eph.1.1"><w>παυλος</w><w>αποστολος</w><w><abbr type="nomSac"><hi rend="overline">ιυ</hi></abbr></w><w><abbr type="nomSac"><hi rend="overline">χυ</hi></abbr></w><w>δια</w><w>θεληματος</w><w><abbr type="nomSac"><hi rend="overline">θυ</hi></abbr></w><w>τοις</w>
+<lb n="P154rC1L-1838"/><w>αγιοις</w><w>τοις</w><w>ουσι</w><w>εν</w><w>εφεσω</w><w>και</w><w>πιστοις</w><w>εν</w><w><abbr type="nomSac"><hi rend="overline">χω</hi></abbr></w>
+<lb n="P154rC1L-1838"/><w><abbr type="nomSac"><hi rend="overline">ιυ</hi></abbr></w></ab></div><div type="chapter" n="Eph.3"><pb n="156v" type="folio" xml:id="P156v-1838"/><cb n="P156vC1-1838"/><ab n="Eph.3.11" part="I"><w>κατα</w><w>προθεσιν</w><w>τω
+<lb n="P156vC1L-1838" break="no"/>ν</w><w>αιωνων</w></ab><ab n="Eph.3.12" part="I"><w>εν</w><w>ω</w><w>εχωμεν</w><w>την</w><w>παρρησιαν</w><w>και</w>
+<lb n="P156vC1L-1838"/><w>την</w><w>προσαγωγην</w></ab><ab n="Eph.3.11" part="F"><w>ην</w><w>εποιησεν</w><w>εν</w><w><abbr type="nomSac"><hi rend="overline">χω</hi></abbr></w><w><abbr type="nomSac"><hi rend="overline">ιυ</hi></abbr></w><w>τω</w><w><abbr type="nomSac"><hi rend="overline">κω</hi></abbr></w>
+<lb n="P156vC1L-1838"/><w>ημων</w></ab><ab n="Eph.3.12" part="F"><w>εν</w><w>πεποιθησει</w><w>δια</w><w>της</w><w>πιστεως</w><w>αυτου</w></ab></div></div></body>
+  </text>
+</TEI>

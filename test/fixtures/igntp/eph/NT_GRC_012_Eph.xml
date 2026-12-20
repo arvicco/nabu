@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE TEI>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title n="012" type="document" key="20012">A transcription of Ephesians in 012</title>
+        <title type="collection" xml:lang="en">The New Testament</title>
+        <title type="collection" xml:lang="de">Das Neue Testament</title>
+        <title type="work" xml:lang="en">The Epistle to the Ephesians</title>
+        <title type="short" xml:lang="en">Ephesians</title>
+        <respStmt>
+          <resp>Created by</resp>
+          <name type="org">The International Greek New Testament Project</name>
+        </respStmt>
+        <respStmt>
+          <resp when-iso="2019-10-29">Transcribed by</resp>
+          <name type="person">Maria Ester Portokali</name>
+        </respStmt>
+        <respStmt>
+          <resp when-iso="2018-02-16">Transcribed by</resp>
+          <name type="person">Joey McCollum</name>
+        </respStmt>
+        <respStmt>
+          <resp when-iso="2020-09-16">Reconciled by</resp>
+          <name type="person">Amy Myshrall</name>
+        </respStmt>
+        <respStmt>
+          <resp when-iso="2020-09-17">Proofread by</resp>
+          <name type="person">Amy Myshrall</name>
+        </respStmt>
+        <funder>This transcription was made as part of the CATENA project, which has received funding from the European Research Council (ERC) under the European Union Horizon 2020 research and innovation programme (grant agreement no. 770816).</funder>
+        <sponsor>
+          <name type="org">The Institute for Textual Scholarship and Electronic Editing</name>
+        </sponsor>
+      </titleStmt>
+      <editionStmt>
+        <edition n="1.1">Version 1.1, created on <date when-iso="2020-09-17">17.09.2020</date>, archived on the University of Birmingham eData repository on <date>13.5.2024</date>.</edition>
+      </editionStmt>
+      <publicationStmt>
+        <publisher>
+          <name type="org">The International Greek New Testament Project (IGNTP)</name>
+        </publisher>
+        <date>13.5.2024</date>
+        <availability>
+          <p>Attribution 4.0 International (CC BY 4.0) Available for re-use under a creative commons license provided attribution is made to the original creators.</p>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <country>Germany</country>
+            <settlement>Dresden</settlement>
+            <repository>Sächsische Landesbibliothek</repository>
+            <idno>A 145b</idno>
+            <altIdentifier type="GA">
+              <idno>012</idno>
+            </altIdentifier>
+            <altIdentifier type="Liste">
+              <idno>20012</idno>
+            </altIdentifier>
+          </msIdentifier>
+        </msDesc>
+        <listWit>
+          <witness xml:id="firsthand"/>
+          <witness xml:id="corrector"/>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc n="1.6">
+      <projectDesc>
+        <p>This transcription was made by the International Greek New Testament Project in its work towards the Editio Critica Maior.</p>
+      </projectDesc>
+      <editorialDecl>
+        <p>This transcription was produced using the online transcription editor developed by the Center for Digital Humanities at the University of Trier as part of the Workspace for Collaborative Editing Project between 2010 and 2013 and made available for use by the Institute for Textual Scholarship and Electronic Editing and the University of Birmingham.</p>
+        <p>The XML specifications used are version 1.6 of the IGNTP Guidelines available at <ptr target="http://epapers.bham.ac.uk/4301/"/></p>
+      </editorialDecl>
+      <variantEncoding method="parallel-segmentation" location="internal"/>
+    </encodingDesc>
+  </teiHeader>
+  <text xml:lang="grc">
+    <body>
+
+
+<lb n="P60vC1L-012"/><div type="book" n="Eph"><div type="inscriptio"><pb n="60v" type="folio" xml:id="P60v-012"/><cb n="P60vC1-012"/><ab n="Eph.inscriptio"><w><hi rend="cap" height="4">α</hi><hi rend="cap" height="2">ρχεται</hi></w><w><hi rend="cap" height="2">προς</hi></w><w><hi rend="cap" height="2">εφε
+<lb n="P60vC1L-012" break="no"/>σιους</hi></w><pc>·</pc>
+<pb n="61r" type="folio" xml:id="P61r-012"/>
+<cb n="P61rC1-012"/>
+<lb n="P61rC1L-012"/><seg type="margin" subtype="pagetop" n="@P61r-012"><num type="chapNum" rend="center">EPH<pc>·</pc>I<pc>·</pc></num></seg><seg type="margin" subtype="pagetop" n="@P61r-012"><fw type="pageNum" rend="right"><w>61</w></fw></seg><seg type="margin" subtype="pagetop" n="@P61r-012"><fw type="runTitle" rend="center"><w>προς</w><w>εφεσιους</w></fw></seg></ab></div><div type="chapter" n="Eph.1"><ab n="Eph.1.1"><w><hi rend="cap" height="4">π</hi>αυλος</w><w>αποστολος</w><w><abbr type="nomSac"><hi rend="overline">ιηυ</hi></abbr></w><w><abbr type="nomSac"><hi rend="overline">χρυ</hi></abbr></w><w>δια</w><w>θεληματος</w>
+<lb n="P61rC1L-012"/><w><abbr type="nomSac"><hi rend="overline">θυ</hi></abbr></w><w>τοις</w><w>αγιοις</w><w>τοις</w><w>ουσιν</w><seg type="margin" subtype="lineleft"><w>ουσια</w></seg><w>εν</w><pc>·</pc><w>εφεσω</w><w>και</w>
+<lb n="P61rC1L-012"/><w>πιστοις</w><w>εν</w><pc>·</pc><w><abbr type="nomSac"><hi rend="overline">χρω</hi></abbr></w><w><abbr type="nomSac"><hi rend="overline">ιηυ</hi></abbr></w></ab><ab n="Eph.1.2"><w><hi rend="cap" height="3">χ</hi>αρις</w><w>υμιν</w><pc>·</pc><w>και</w><w>ιρηνη</w><w>απο</w>
+<lb n="P61rC1L-012"/><w><abbr type="nomSac"><hi rend="overline">θυ</hi></abbr></w><w>πατρος</w><w>ημων</w><w>και</w><w><abbr type="nomSac"><hi rend="overline">κυ</hi></abbr></w><w><abbr type="nomSac"><hi rend="overline">ιυ</hi></abbr></w><w><abbr type="nomSac"><hi rend="overline">χρυ</hi></abbr></w></ab><ab n="Eph.1.3"><w><hi rend="cap" height="3">ε</hi>υλογητος</w><pc>·</pc><w>ο</w><pc>·</pc>
+<lb n="P61rC1L-012"/><w><abbr type="nomSac"><hi rend="overline">θς</hi></abbr></w><w>και</w><w>πατηρ</w><w>του</w><w><abbr type="nomSac"><hi rend="overline">κυ</hi></abbr></w><w>ημων</w><w><abbr type="nomSac"><hi rend="overline">ιυ</hi></abbr></w><w><abbr type="nomSac"><hi rend="overline">χρυ</hi></abbr></w><pc>·</pc><w><hi rend="cap" height="2">ο</hi></w><w>ευλογησας</w>
+<lb n="P61rC1L-012"/><w>ημας</w><pc>·</pc><w>εν</w><pc>·</pc><w>παση</w><pc>·</pc><w>ευλογια</w><w>πνευματικη</w><pc>·</pc><w>εν</w><pc>·</pc><w>τοις</w>
+<lb n="P61rC1L-012"/><w>επουρανιοις</w><w>εν</w><pc>·</pc><w><abbr type="nomSac"><hi rend="overline">χρω</hi></abbr></w></ab></div><div type="chapter" n="Eph.4"><pb n="65v" type="folio" xml:id="P65v-012"/><cb n="P65vC1-012"/><ab n="Eph.4.26"><app><rdg type="orig" hand="firsthand"><w><hi rend="cap" height="2">ο</hi>ργισζεσθαι</w></rdg><rdg type="corr" hand="corrector" rend="underdot"><w><hi rend="cap" height="2">ο</hi>ργιζεσθαι</w></rdg></app><w>δε</w>
+<lb n="P65vC1L-012"/><seg type="margin" subtype="lineleft"><w>αγανο</w></seg><w>και</w><w>μη</w><pc>·</pc><w>αμαρτανεται</w><pc>·</pc><w><hi rend="cap" height="2">ο</hi></w><w>ηλιος</w><pc>·</pc><w>μη</w><pc>·</pc><w>επιδυετω</w>
+<lb n="P65vC1L-012"/><w>επι</w><w>τω</w><w>παροργισμω</w><w>υμων</w></ab></div><div type="subscriptio"><pb n="68v" type="folio" xml:id="P68v-012"/><cb n="P68vC1-012"/><ab n="Eph.subscriptio"><w><hi rend="cap" height="3">ε</hi><hi rend="cap" height="2">τελεσθη</hi></w><w><hi rend="cap" height="2">επιστολη</hi></w>
+<lb n="P68vC1L-012"/><w><hi rend="cap" height="2">προς</hi></w><w><hi rend="cap" height="2">εφεσιους</hi></w></ab></div></div></body>
+  </text>
+</TEI>

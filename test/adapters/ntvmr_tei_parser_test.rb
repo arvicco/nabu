@@ -104,6 +104,89 @@ class NtvmrTeiParserTest < Minitest::Test
     assert_match(/no teiHeader/, error.message)
   end
 
+  # --- the IGNTP deposit files (test/fixtures/igntp/eph/, README there) ------
+
+  IGNTP = File.expand_path("../fixtures/igntp/eph", __dir__)
+
+  def igntp(number) = PARSER.parse(File.read(File.join(IGNTP, "NT_GRC_#{number}_Eph.xml")), label: number)
+
+  def igntp_verse(file, tail) = igntp(file).verses.find { |v| v.urn_tail == tail } || flunk("no #{tail} in #{file}")
+
+  def test_an_igntp_header_states_cc_by_in_words_and_credits_its_transcribers
+    header = igntp("012").header
+    assert_equal %w[012 20012], [header.ga, header.key], "title n = the GA number, key = the Liste docID"
+    assert_equal "Attribution 4.0 International (CC BY 4.0) Available for re-use under a creative commons " \
+                 "license provided attribution is made to the original creators.", header.license_statement
+    assert_nil header.license_url, "the deposit headers carry no link"
+    refute header.noncommercial
+    assert_equal %w[firsthand corrector], header.hands, "the sourceDesc listWit, by xml:id"
+    assert_includes header.credits, { "resp" => "Transcribed by", "name" => "Joey McCollum" }
+    assert_includes header.credits, { "resp" => "Reconciled by", "name" => "Amy Myshrall" }
+    assert_match(/\AVersion 1\.1, created on 17\.09\.2020/, header.edition)
+    assert_equal "This work is licensed under a Creative Commons Attribution 4.0 Unported License",
+                 igntp("P92").header.license_statement, "the INTF-made files: the Unported statement, no link"
+  end
+
+  def test_the_title_and_colophon_are_passages_citing_no_hub_verse
+    result = igntp("012")
+    assert_equal %w[eph.inscriptio eph.1.1 eph.1.2 eph.1.3 eph.4.26 eph.subscriptio], result.verses.map(&:urn_tail)
+    title = result.verses.first
+    assert_equal "αρχεται προς εφεσιους·", title.text
+    assert_nil title.citation
+    refute(title.annotations["tokens"].any? { |t| t.key?("citation_part") })
+    assert_equal "ετελεσθη επιστολη προς εφεσιους", result.verses.last.text
+    assert_equal ["68v"], result.verses.last.annotations["pages"]
+  end
+
+  def test_a_margin_seg_rides_margins_and_its_chapter_numbers_and_furniture_read_as_nothing
+    v1 = igntp_verse("012", "eph.1.1")
+    refute_includes v1.text, "ουσια", "a marginal gloss is not the first hand's text"
+    assert_includes v1.text, "τοις αγιοις τοις ουσιν εν· εφεσω"
+    assert_equal [{ "place" => "margin/lineleft", "reading" => "ουσια" }], v1.annotations["margins"]
+    title = igntp_verse("012", "eph.inscriptio")
+    assert_nil title.annotations["margins"], "the page-top chapter number (num) and running title (fw) read nothing"
+    refute_match(/EPH|61/, title.text)
+  end
+
+  def test_a_seg_inside_a_correction_is_that_hands_reading
+    v11 = igntp_verse("P92", "eph.1.11")
+    assert_equal [{ "readings" => [{ "hand" => "firsthand", "type" => "orig", "reading" => "" },
+                                   { "hand" => "corrector", "type" => "corr", "reading" => "και" }] }],
+                 v11.annotations["corrections"]
+    assert_nil v11.annotations["margins"]
+    assert v11.text.start_with?("[…] εν ω εκληρωθημεν"), "the corrector's above-line και is not the text"
+  end
+
+  def test_a_verse_written_twice_is_a_second_occurrence_never_doubled
+    result = igntp("2008")
+    assert_equal %w[eph.4.15 eph.4.16 eph.4.16.b eph.4.17], result.verses.map(&:urn_tail)
+    first, again = result.verses[1, 2]
+    assert first.text.end_with?("την αυξησιν του σωματος ποιειται")
+    assert_nil first.annotations["occurrence"]
+    assert again.text.end_with?("ποιειται εις οικοδομην εαυτου εν αγαπη")
+    assert_equal 2, again.annotations["occurrence"]
+    assert_equal "EPH 4.16.B", again.citation
+    assert_equal ["EPH 4.16.B"], again.annotations["tokens"].map { |t| t["citation_part"] }.uniq
+  end
+
+  def test_a_lectionary_reading_a_verse_in_three_lections_keeps_each_occurrence
+    tails = igntp("L156").verses.map(&:urn_tail)
+    assert_equal %w[eph.1.15 eph.1.16 eph.1.17 eph.1.16.b eph.1.17.b eph.1.18 eph.1.16.c eph.1.17.c eph.1.18.b],
+                 tails
+    second = igntp_verse("L156", "eph.1.16.b")
+    assert second.text.start_with?("αδελφοι ου παυομαι"), "the lection's incipit as written"
+    assert_equal %w[135v 136r], second.annotations["pages"]
+  end
+
+  def test_interleaved_page_split_parts_merge_per_verse
+    result = igntp("1838")
+    assert_equal %w[eph.inscriptio eph.1.1 eph.3.11 eph.3.12], result.verses.map(&:urn_tail)
+    v11, v12 = result.verses.last(2)
+    assert_equal [2, 2], [v11.annotations["parts"], v12.annotations["parts"]]
+    assert_equal "κατα προθεσιν των αιωνων ην εποιησεν εν χω ιυ τω κω ημων", v11.text
+    assert_equal "εν ω εχωμεν την παρρησιαν και την προσαγωγην εν πεποιθησει δια της πιστεως αυτου", v12.text
+  end
+
   def test_the_book_table_is_the_na_order_with_the_hub_tokens
     assert_equal 27, PARSER::BOOKS.size
     assert_equal %w[Phlm phlm PHILEM], PARSER::BOOKS.fetch(18)
