@@ -115,8 +115,9 @@ class HieroglyphsTest < Minitest::Test
   end
 
   def test_sign_count_and_glyph_rendering
-    assert_equal 11, signs.sign_count,
-                 "six original signs + N46 (the <g>-escape lane) + two multi-coded and two padded-value signs"
+    assert_equal 14, signs.sign_count,
+                 "six original signs + N46 (the <g>-escape lane) + two multi-coded and two padded-value " \
+                 "signs + the three code-history signs (U+13057, U+13108, U+13B83)"
     assert_equal "𓈖", signs.sign_for_code("N35").glyph
   end
 

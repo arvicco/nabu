@@ -38,6 +38,11 @@ U+13000	kEH_UniK	A001
 U+13000	kEH_JSesh	A1
 U+13000	kEH_HG	A1
 U+13000	kEH_IFAO	1,1
+U+13057	kEH_Cat	B-01-023
+U+13057	kEH_Core	C
+U+13057	kEH_Desc	Woman or queen, seated, both knees up, with covered legs and arms, with long hair, wearing a diadem, holding a flower which curves forward, with the flower orientated downwards.
+U+13057	kEH_Func	Classifier female royalty
+U+13057	kEH_UniK	B007
 U+1305D	kEH_Cat	C-09-018
 U+1305D	kEH_Core	L
 U+1305D	kEH_UniK	C002B
@@ -51,6 +56,12 @@ U+130C8	kEH_FVal	wdꞽ
 U+130C8	kEH_UniK	D066
 U+130C8	kEH_JSesh	D66 D245
 U+130C8	kEH_IFAO	113,15
+U+13108	kEH_Cat	F-05-006
+U+13108	kEH_Core	C
+U+13108	kEH_Desc	The head and neck of a long-necked horned animal, with a horizontal line written over the neck, near the bottom.
+U+13108	kEH_Func	Logogram (throat)
+U+13108	kEH_FVal	ḥt.yt
+U+13108	kEH_UniK	F010
 U+13143	kEH_Cat	G-12-002
 U+13143	kEH_Core	C
 U+13143	kEH_Desc	A falcon.
@@ -110,6 +121,15 @@ U+13460	kEH_Cat	A-01-002
 U+13460	kEH_Desc	Man, seated, right knee raised, right arm raised, left arm behind body.
 U+13460	kEH_Func	Classifier human being
 U+13460	kEH_UniK	A001F
+U+13B83	kEH_Cat	F-05-004
+U+13B83	kEH_Core	C
+U+13B83	kEH_Desc	The head and neck of a long-necked horned animal, with a forked end to the neck with a horizontal line over the forked end.
+U+13B83	kEH_Func	Classifier throat associated action
+U+13B83	kEH_FVal	sꜥm
+U+13B83	kEH_UniK	F011B
+U+13B83	kEH_JSesh	F10
+U+13B83	kEH_HG	F10
+U+13B83	kEH_IFAO	150,9
 U+13EC7	kEH_Cat	N-01-011
 U+13EC7	kEH_Core	C
 U+13EC7	kEH_Desc	The sky with a star below it, connected with a vertical line.

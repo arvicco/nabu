@@ -257,6 +257,53 @@ module Query
       db&.disconnect
     end
 
+    # Unicode 18 moved nine JSesh codes to another codepoint and dropped
+    # seven: corpora annotated under the 17.0 pairing still count F10 as
+    # U+13108's code while the glyph-keyed AED row counts the glyph. The
+    # card of every sign concerned says so in one line, from a declared
+    # table — the old holder, the new holder, and a dropped code's card.
+    def test_a_moved_or_dropped_code_is_noted_on_the_card
+      moved = "code F10 pointed at U+13108 before Unicode 18 (now U+13B83)"
+      assert_equal [moved], card_for("F10").card.code_history
+      assert_equal "U+13B83", card_for("F10").card.codepoint
+      assert_equal [moved], card_for("𓄈").card.code_history, "U+13108, the 17.0 holder of F10"
+      assert_nil card_for("𓄈").card.jsesh, "U+13108 carries no JSesh code at 18.0"
+      assert_equal ["code B7 pointed at U+13057 before Unicode 18 (no codepoint carries it now)"],
+                   card_for("𓁗").card.code_history
+      assert_nil card_for("G5").card.code_history, "an unchanged sign carries no note"
+
+      payload = Nabu::Query::HieroCard.json_payload(card_for("F10"))
+      assert_equal [moved], payload.dig("card", "code_history"), "an additive key on the JSON contract"
+      out, = capture_io { Nabu::CLI.new.send(:print_hiero_card, card_for("F10")) }
+      assert_includes out, "note: #{moved}"
+    end
+
+    # A dropped code JSesh still describes answers a code-only card; the
+    # note rides it too (a JSesh stand-in holding just the code).
+    def test_a_dropped_code_on_the_code_lane_carries_the_note
+      b7 = Nabu::JseshSigns::Sign.new(code: "B7", always_display: false, variant_of: [], variants: [],
+                                      contains: [], part_of: [], values: [], tags: [], descriptions: {})
+      jsesh = Struct.new(:sign) do
+        def sign_for_code(code) = code == sign.code ? sign : nil
+        def code?(code) = code == sign.code
+      end.new(b7)
+      card = Nabu::Query::HieroCard.new(hieroglyphs: SIGNS, jsesh: jsesh).run("B7").card
+      assert_nil card.codepoint
+      assert_equal ["code B7 pointed at U+13057 before Unicode 18 (no codepoint carries it now)"],
+                   card.code_history
+    end
+
+    # The table is the diff of the two releases' kEH_JSesh tokens: every
+    # 18.0 target it names carries the code in the held fixture.
+    def test_the_code_history_table_agrees_with_the_held_file
+      table = Nabu::Query::HieroCard::CODE_HISTORY
+      assert_equal 16, table.size, "9 moved + 7 dropped"
+      assert_equal 9, table.count(&:now)
+      %w[F10 B7].each { |code| assert(table.any? { |row| row.code == code }, code) }
+      assert_nil SIGNS.sign_for_code("B7"), "B7 names no codepoint at 18.0"
+      assert_equal "U+13B83", SIGNS.sign_for_code("F10").codepoint
+    end
+
     def test_the_json_payload_carries_the_card_and_absent_fields_as_null
       payload = Nabu::Query::HieroCard.json_payload(card_for("𓅃"))
       card = payload["card"]

@@ -950,6 +950,7 @@ module Nabu
         concordances << "IFAO #{card.ifao}" if card.ifao
         say "concordances: #{concordances.join('  ·  ')}" if concordances.any?
         say "alternate sequence: #{card.alt_seq}" if card.alt_seq
+        card.code_history&.each { |line| say "note: #{line}" }
         print_hiero_jsesh(card.jsesh_sign)
         print_hiero_didactic(card.didactic)
         return if card.corpus.empty?

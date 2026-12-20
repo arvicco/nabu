@@ -12,8 +12,8 @@ files:
   - path: Unikemet.txt
     refetchable: false
     provenance: local-trim
-    reason: header comment block (lines 1-32) + the complete U+13000/U+1305D/U+130C8/U+13143/U+1316D/U+13171/U+131AF/U+1320E/U+13216/U+13460/U+13EC7 sign blocks, byte-verbatim from the 1,474,905-byte Unikemet-18.0.0.txt — covers core/legacy/default kEH_Core, a description-less legacy sign, kEH_AltSeq, kEH_FVal phonemogram + logogram, Extended-A codepoints, N35 (attested in the aes fixture), N46 (the tla-hf <g> escape), the two multi-valued kEH_JSesh fields (D66 D245, M1E M48) and a trailing- and a leading-space value; re-acquiring = fetch the versioned URL and re-grep the same codepoints
+    reason: header comment block (lines 1-32) + the complete U+13000/U+13057/U+1305D/U+130C8/U+13108/U+13143/U+1316D/U+13171/U+131AF/U+1320E/U+13216/U+13460/U+13B83/U+13EC7 sign blocks, byte-verbatim from the 1,474,905-byte Unikemet-18.0.0.txt — covers core/legacy/default kEH_Core, a description-less legacy sign, kEH_AltSeq, kEH_FVal phonemogram + logogram, Extended-A codepoints, N35 (attested in the aes fixture), N46 (the tla-hf <g> escape), the two multi-valued kEH_JSesh fields (D66 D245, M1E M48) a trailing- and a leading-space value, and the code-history signs (B7 dropped from U+13057; F10 moved from U+13108 to U+13B83); re-acquiring = fetch the versioned URL and re-grep the same codepoints
     upstream: https://www.unicode.org/Public/18.0.0/ucd/Unikemet.txt
     copied: 2026-12-20
     whole: false
-    trim: 11 of 5,067 codepoints (P65-2, the Nabu::Hieroglyphs seam)
+    trim: 14 of 5,067 codepoints (P65-2, the Nabu::Hieroglyphs seam)

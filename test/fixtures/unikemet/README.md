@@ -13,15 +13,18 @@ a7b46c19e24355257030b73be046c71b172595ec4a106867d3f988e3a4007208); the
 kEH_UniK (`HJ N046` → `N046`).
 
 Cut: the complete header comment block (lines 1–32, license pointer and
-field documentation verbatim) + every line of eleven complete sign
+field documentation verbatim) + every line of fourteen complete sign
 blocks, byte-verbatim in upstream order:
 
 - U+13000 — A1 seated man: core, Classifier, full concordance row
   (kEH_JSesh/kEH_HG "A1", kEH_IFAO "1,1")
+- U+13057 — B7 at 17.0; 18.0 gives it no JSesh code (B7 names no
+  codepoint at 18.0 — the card's code-history note)
 - U+1305D — legacy (kEH_Core L), kEH_AltSeq carrier, NO description —
   the sparse-field honesty case
 - U+130C8 — kEH_JSesh `D66 D245`: a multi-valued (space-delimited)
   JSesh field — every token is a code of the sign
+- U+13108 — F10 at 17.0; no JSesh code at 18.0 (F10 moved)
 - U+13143 — G5 falcon: Logogram (Horus), kEH_FVal ḥr — the aes
   hiero_inventar join exemplar
 - U+1316D — G39 pintail duck: kEH_FVal `sꜣ ` with a trailing space
@@ -32,6 +35,7 @@ blocks, byte-verbatim in upstream order:
 - U+13216 — N35 water ripple: Phonemogram n — attested in the aes
   fixture's hiero_inventar (incl. beside N35A, the bounded-match trap)
 - U+13460 — Extended-A block, kEH_Core absent (default N), UniK A001F
+- U+13B83 — F10 at 18.0 (it pointed at U+13108 before)
 - U+13EC7 — N46 (Extended-A): the tla-hf `<g>N46</g>` escape lane; its
   kEH_UniK lost the "HJ " prefix at 18.0
 

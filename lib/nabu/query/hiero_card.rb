@@ -14,13 +14,35 @@ module Nabu
     # catalog handle → no panel, never "—".
     class HieroCard
       # The card is the seam's Sign record plus the corpus panel
-      # ({"passages" => n, "signs" => m}, {} when unprobed/empty).
+      # ({"passages" => n, "signs" => m}, {} when unprobed/empty) and
+      # +code_history+ (the CODE_HISTORY notes for this sign, nil if none).
       Card = Data.define(:glyph, :codepoint, :cat, :unik, :core, :desc, :func,
-                         :fval, :jsesh, :hg, :ifao, :alt_seq, :corpus, :didactic, :jsesh_sign)
+                         :fval, :jsesh, :hg, :ifao, :alt_seq, :corpus, :didactic, :jsesh_sign,
+                         :code_history)
 
       # The JSesh panel's credit line (the file's CC BY 4.0 grant).
       JSESH_ATTRIBUTION = "Sign data: JSesh signs_description.xml (Serge Rosmorduc) · CC BY 4.0"
       Result = Data.define(:input, :card)
+
+      # JSesh codes whose codepoint changed between Unicode 17.0 and 18.0:
+      # +was+ the 17.0 holder, +now+ the 18.0 holder (nil = 18.0 gives the
+      # code to no codepoint). Source: the kEH_JSesh tokens of
+      # Unikemet-17.0.0.txt (dated 2025-07-21) diffed against
+      # Unikemet-18.0.0.txt (dated 2026-05-19), 2026-12-20 — 9 moved, 7
+      # dropped that JSesh still describes (the case fixes M8i → M8I and
+      # Aa18a → Aa18A stay out: neither old spelling is a JSesh code).
+      # Corpora annotated under the 17.0 pairing count the code, the AED
+      # postings count the glyph, so on these signs the card's two kinds
+      # of counts may describe different signs: the note says so.
+      CodeMove = Data.define(:code, :was, :now)
+      CODE_HISTORY = [
+        %w[F10 U+13108 U+13B83], %w[N37A U+1321A U+13F3C], %w[B1K U+136E8 U+136E9],
+        %w[B1J U+136E9 U+136E8], %w[B28 U+13713 U+13712], %w[M3E U+13E12 U+13E11],
+        %w[N36D U+13F34 U+13F3D], %w[O190 U+13FDC U+13277], %w[T60 U+14212 U+13316],
+        ["B7", "U+13057", nil], ["E34B", "U+13246", nil], ["U23A", "U+1334C", nil],
+        ["US1V33AEXTU", "U+133A5", nil], ["H44", "U+13D1F", nil], ["I70A", "U+13D99", nil],
+        ["U13A", "U+1429C", nil]
+      ].map { |code, was, now| CodeMove.new(code: code, was: was, now: now) }.freeze
 
       # Gardiner-style code shape (kEH_JSesh: A1, G43, Aa27D, P8h, O29v…).
       CODE = /\A[A-Z][A-Za-z]?\d{1,3}[A-Za-z]{0,2}\z/
@@ -107,8 +129,23 @@ module Nabu
           unik: sign.unik, core: sign.core, desc: sign.desc, func: sign.func,
           fval: sign.fval, jsesh: sign.jsesh, hg: sign.hg, ifao: sign.ifao,
           alt_seq: sign.alt_seq, corpus: corpus_panel(sign, codes),
-          didactic: didactic_panel(sign, codes), jsesh_sign: jsesh_panel(codes)
+          didactic: didactic_panel(sign, codes), jsesh_sign: jsesh_panel(codes),
+          code_history: code_history(sign, codes)
         )
+      end
+
+      # One line per CODE_HISTORY row touching this sign — as the code's
+      # 17.0 holder, its 18.0 holder, or by the code itself (a dropped
+      # code's code-only card); nil when none.
+      def code_history(sign, codes)
+        notes = CODE_HISTORY.filter_map do |move|
+          next unless (sign.codepoint && [move.was, move.now].include?(sign.codepoint)) ||
+                      codes.include?(move.code)
+
+          "code #{move.code} pointed at #{move.was} before Unicode 18 " \
+            "(#{move.now ? "now #{move.now}" : 'no codepoint carries it now'})"
+        end
+        notes.empty? ? nil : notes
       end
 
       # A code Unicode never encoded but JSesh describes (A1A — 3,014 of
