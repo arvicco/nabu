@@ -62,6 +62,9 @@ Live sources whose acquisition is manual today:
 - [aclt.md](aclt.md) — the ACLT Luwian corpus: personal research
   grant, delivered by email as one 7z of Tsakorpus JSON
   (research_private).
+- [bokselskap.md](bokselskap.md) — Bokselskap: the publisher's archive
+  of the editions' TEI files, given by email for private research use
+  (research_private); the site serves no XML.
 - [gpc.md](gpc.md) — the GPC open subset: supplied by the GPC editors
   by email (gpc@geiriadur.ac.uk); a site publication of the subset is
   upstream's announced future channel.

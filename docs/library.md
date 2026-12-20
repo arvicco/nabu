@@ -1004,8 +1004,8 @@ Magnus Lagabøte's laws and the medieval ballads, the Reformation
 chroniclers, Petter Dass, Holberg and Wessel, Wergeland, Bjørnson,
 Ibsen, Garborg, Hamsun and Undset — one document per edition, in the
 editions' own spelling, the editors' introductions and apparatus left
-out. Used on granted terms, credited beside every passage. Held so far:
-47 of the 484 editions; the fetch of the rest is suspended.
+out. Used on granted terms, credited beside every passage. Read from
+the publisher's own TEI files: 449 of the 484 editions.
 
 ## 8ak. The P83 wave — the EEBO door (`eebo-tcp`; P83 — first sync owner-fired 2026-08-27, wired 2026-08-27)
 

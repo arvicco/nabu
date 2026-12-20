@@ -256,6 +256,7 @@ module Nabu
     # per-source rows, and is out of this per-source map — it is covered
     # by the builders digest instead (BUILDER_CONFIG_READERS below).
     CONFIG_DATA_READERS = {
+      "BokselskapFiles" => %w[config/bokselskap_files.yml],
       "Eras" => %w[config/eras.yml],
       "Jis0213" => %w[config/jis0213/jisx0213-2004-std.txt],
       "MwSigla" => %w[config/mw_sigla.yml],

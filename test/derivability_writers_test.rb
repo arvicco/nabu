@@ -211,12 +211,6 @@ class DerivabilityWritersTest < Minitest::Test
   # issue page XML under issues/<oid>.xml (tmp+rename); its
   # .niupepa-crawl.json ledger is written by the paced-crawl engine — the
   # same crawl law kind.
-  # The bokselskap adapter writes canonical/bokselskap/ inside
-  # Adapter#fetch: the two census pages under catalog/ (the catalogue and
-  # the download page, written only after the download page's truncation
-  # defense) and the edition zips under editions/<slug>.zip (tmp+rename);
-  # its .bokselskap-crawl.json ledger is written by the paced-crawl engine
-  # — the same crawl law kind.
   # The comma adapter writes canonical/comma/ inside Adapter#fetch: the
   # dataset card (dataset-card.md), the vendored selection
   # (selection.json, written last), the sample scope's verbatim upstream
@@ -507,7 +501,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/mnc_wikisource.rb nabu/adapters/shiratori_shm.rb nabu/adapters/nb_no.rb
     nabu/adapters/tr_wikisource.rb nabu/fetch/makhzan_fetch.rb
     nabu/adapters/wellcome.rb nabu/paced_crawl.rb nabu/adapters/niupepa.rb nabu/adapters/ntvmr.rb
-    nabu/adapters/arak29_bible.rb nabu/adapters/bokselskap.rb nabu/adapters/comma.rb
+    nabu/adapters/arak29_bible.rb nabu/adapters/comma.rb
     nabu/adapters/nrich_geumseokmun.rb nabu/adapters/hawramani_lexicon.rb
     nabu/adapters/e_rara.rb nabu/adapters/rea.rb
     nabu/language_shelf.rb nabu/lemma_shelf.rb nabu/date_shelf.rb nabu/meter_shelf.rb
