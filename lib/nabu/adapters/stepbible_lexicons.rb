@@ -99,6 +99,20 @@ module Nabu
       # The routing declaration (architecture §11): entries, not passages.
       def self.content_kind = :dictionary
 
+      # One HEAD per pinned raw URL (reachability; a commit-pinned body
+      # never drifts — drift means the PIN changed locally), as the sibling
+      # stepbible-tahot/-tagnt declare: the fetch is FileFetch, not git.
+      def self.remote_probe_strategy = :http_zip
+
+      def self.http_probe_targets
+        PARTS.map do |part|
+          Nabu::Adapter::HttpProbeTarget.new(
+            label: part.filename, zip_url: part.url, metadata_url: nil,
+            state_subdir: part.dir, state_file: Nabu::FileFetch::STATE_FILE
+          )
+        end
+      end
+
       # +pins+ (filename => git blob id) exists for the WebMock'd fetch
       # tests — real syncs keep the frozen pins.
       def initialize(pins: PARTS.to_h { |p| [p.filename, p.blob] })

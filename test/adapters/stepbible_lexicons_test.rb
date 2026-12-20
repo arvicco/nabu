@@ -182,6 +182,13 @@ class StepbibleLexiconsTest < Minitest::Test
     end
   end
 
+  def test_the_remote_probe_heads_each_pinned_raw_url
+    assert_equal :http_zip, ADAPTER.remote_probe_strategy
+    targets = ADAPTER.http_probe_targets
+    assert_equal ADAPTER::PARTS.map(&:url), targets.map(&:zip_url)
+    assert_equal %w[TBESH TBESG], targets.map(&:state_subdir)
+  end
+
   def test_registry_row_exists_unwired_with_manual_sync_policy
     row = Nabu::SourceRegistry.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "sources"))["stepbible-lexicons"]
     refute_nil row
