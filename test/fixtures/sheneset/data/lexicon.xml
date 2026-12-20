@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="cop">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="en">Eugnostos - Coptic lexicon (lemma glossary)</title>
+        <title xml:lang="ja">エウグノストス コプト語辞書</title>
+        <respStmt><resp>compiled by</resp><name>Eugnostos Digital Corpus project</name></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <authority>Eugnostos Digital Corpus</authority>
+        <availability><licence target="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</licence></availability>
+        <date when="2026-07-04">2026-07-04</date>
+      </publicationStmt>
+      <sourceDesc><p xml:lang="ja">コプト語辞書データ(lexicon.csv 由来)。同形異義語は &lt;superEntry&gt; にまとめ、各 &lt;entry&gt;(固有 xml:id)が品詞・用法(usg)・語義を個別に持ちます。</p>
+        <p xml:lang="ja">本文ファイル <ref target="eugnostos_tei.xml">eugnostos_tei.xml</ref> の補助ファイルです。</p></sourceDesc>
+    </fileDesc>
+    <revisionDesc><change when="2026-07-04" n="0.1">Initial seed build.</change><change when="2026-07-04" n="0.2">IDs renumbered sequentially (lex-0001…); removed placeholder pos='X' and empty translation quotes for manual completion.</change>
+  </revisionDesc>
+  </teiHeader>
+  <text><body>
+    <div type="lexicon">
+      <head xml:lang="ja">コプト語辞書</head>
+        <entry xml:id="lex-0001"><form type="lemma"><orth>.....ⲡⲣ......ⲥ</orth></form></entry>
+        <entry xml:id="lex-0002"><form type="lemma"><orth>..ⲟⲗ</orth></form></entry>
+        <entry xml:id="lex-0003"><form type="lemma"><orth>[....]ϫⲉ</orth></form></entry>
+        <entry xml:id="lex-0004"><form type="lemma"><orth>[....]ⲥⲧⲁ</orth></form></entry>
+        <entry xml:id="lex-0005"><form type="lemma"><orth>[...]ⲛ</orth></form></entry>
+        <entry xml:id="lex-0006"><form type="lemma"><orth>[...]ⲟⲧⲡ</orth></form></entry>
+        <entry xml:id="lex-0007"><form type="lemma"><orth>[..]ⲁⲩ</orth></form></entry>
+        <entry xml:id="lex-0008"><form type="lemma"><orth>[..]ⲥⲃⲱ</orth></form></entry>
+        <entry xml:id="lex-0009"><form type="lemma"><orth>ϣ</orth></form><gramGrp><pos>V</pos></gramGrp><sense><cit type="translation" xml:lang="en"><quote>be able, can</quote></cit><cit type="translation" xml:lang="ja"><quote>できる</quote></cit><cit type="translation" xml:lang="fr"><quote>pouvoir, être capable</quote></cit></sense></entry>
+        <entry xml:id="lex-0010"><form type="lemma"><orth>ϣoⲙⲛⲧ</orth></form><gramGrp><pos>NUM</pos></gramGrp></entry>
+    </div>
+  </body></text>
+</TEI>

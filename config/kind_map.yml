@@ -6467,3 +6467,59 @@ sources:
       '(?i)\b(rhythm|poema)': literary/poetry
       '\bde S\. [A-Z]': hagiography               # "Fragmentum de S. Lullo" — about a saint
       '(?i)\btranslatione\b': hagiography
+  sheneset:           # census 2026-12-20: the 56 tractate files of the pinned deposit, 52 works
+    # No genre field upstream on the 56 tractate files (the site catalogue carries a genre
+    # note only on its two curated encodings: Eugnostos "Doctrinal epistle", the Republic
+    # excerpt "Philosophical excerpt (translated from Greek)"); each file is one known work,
+    # keyed by the work slug of its file name (metadata work — the csel shape, one fold per
+    # work, parallel witnesses sharing it). The heads follow what each work IS as prose:
+    # letter for works that are letters, wisdom for sayings and instruction collections,
+    # theology for doctrinal treatises, sermon for homilies, the hymn-prayer and liturgy
+    # heads for prayers, hymns and rite pieces. The revelation literature — apocalypses,
+    # revelation dialogues of the risen Christ, the Sethian and Hermetic ascent and
+    # revelation discourses (21 works: apocryphon-of-james, apocryphon-of-john,
+    # book-of-thomas-the-contender, gospel-of-the-egyptians, sophia-of-jesus-christ,
+    # dialogue-of-the-savior, the five apocalypses, concept-of-our-great-power,
+    # discourse-on-the-eighth-and-ninth, asclepius, paraphrase-of-shem,
+    # second-treatise-of-the-great-seth, zostrianos, melchizedek, marsanes, allogenes,
+    # hypsiphrone, trimorphic-protennoia) — has no head in the ruled list, so it stays in
+    # the unmapped bucket rather than forced onto theology or literary/narrative.
+    metadata: work
+    map:
+      "eugnostos": letter                        # III,3 + V,1 — a doctrinal letter ("Eugnostos … to his
+      #                                            own"); the site catalogue's own note: "Doctrinal epistle"
+      "treatise-on-the-resurrection": letter     # I,4 — the Letter to Rheginos, a didactic letter
+      "letter-of-peter-to-philip": letter        # VIII,2 — its own title: ⲧⲉⲡⲓⲥⲧⲟⲗⲏ, a letter opening the work
+      "gospel-of-thomas": literary/wisdom        # II,2 — a collection of sayings of Jesus, no narrative
+      "sentences-of-sextus": literary/wisdom     # XII,1 — a gnomic collection of maxims
+      "teachings-of-silvanus": literary/wisdom   # VII,4 — wisdom instruction, father to son
+      "tripartite-tractate": theology/treatise   # I,5 — a systematic Valentinian treatise
+      "gospel-of-philip": theology               # II,3 — an anthology of doctrinal and sacramental excerpts
+      "hypostasis-of-the-archons": theology/treatise  # II,4 — a doctrinal treatise on the rulers, worked
+      #                                            through Genesis 1–6
+      "on-the-origin-of-the-world": theology/treatise  # II,5 — a cosmogonic treatise
+      "on-the-origin-of-the-world-fragment": theology/treatise  # XIII,2 — the same work's opening lines
+      "exegesis-on-the-soul": theology/treatise  # II,6 — a treatise on the soul's fall and return
+      "authoritative-teaching": theology/treatise  # VI,3 — a treatise on the soul
+      "valentinian-exposition": theology/treatise  # XI,2 — a doctrinal exposition
+      "testimony-of-truth": theology/polemic     # IX,3 — a polemic against named opponents (the "orthodox"
+      #                                            and rival gnostic teachers)
+      "gospel-of-truth": sermon                  # I,3 — a homiletic meditation, read as a sermon since its
+      #                                            discovery
+      "gospel-of-truth-fragments": sermon        # XII,2 — fragments of the same work
+      "interpretation-of-knowledge": sermon      # XI,1 — a homily to a divided congregation
+      "prayer-of-thanksgiving": hymn-prayer/prayer  # VI,7 — a Hermetic prayer (its own first line: "this
+      #                                            is the prayer that they spoke")
+      "three-steles-of-seth": hymn-prayer/hymn   # VII,5 — three hymns of praise for the ascent
+      "thought-of-norea": hymn-prayer/hymn       # IX,2 — an ode on Norea
+      "thunder-perfect-mind": literary/poetry    # VI,2 — a first-person poem of antitheses
+      "plato-republic": philosophy               # VI,5 — Plato, Republic 588b–589b in Coptic; the site
+      #                                            catalogue's own note: "Philosophical excerpt"
+      "acts-of-peter-and-the-twelve-apostles": literary/narrative  # VI,1 — apocryphal acts, a told story
+      "on-the-anointing": ritual/liturgy         # XI,2a — a liturgical piece of the anointing rite
+      "on-baptism-a": ritual/liturgy             # XI,2b — on baptism, a piece of the rite
+      "on-baptism-b": ritual/liturgy             # XI,2c — a baptismal prayer
+      "on-the-eucharist-a": ritual/liturgy       # XI,2d — a eucharistic prayer
+      "on-the-eucharist-b": ritual/liturgy       # XI,2e — a eucharistic prayer
+    deliberate:
+      "fragments": "XII,3 — unidentified fragments: no work, so no kind to claim"

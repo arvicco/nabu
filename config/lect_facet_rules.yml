@@ -296,6 +296,23 @@ rules:
       "Bohairic Coptic": "cop/boh"
       "Lycopolitan Coptic": "cop/lyc"
 
+  # ── Sheneset (the Nag Hammadi codices, TEI): every tractate header's
+  # textLang names its dialect in a parenthesis — "Coptic (Sahidic)" on 44
+  # files, "Coptic (Lycopolitan / Subachmimic)" on 12 (codex I, X and
+  # XI,1–2, the deposit's own division). The adapter lifts the parenthesis
+  # into the `dialect` facet value (the matcher strips parentheticals, so
+  # the verbatim label rides as the facet's raw). Subachmimic is the older
+  # name of Lycopolitan (Kasser's L), not a second dialect, so the joint
+  # label is one claim. Tier certain: upstream's own per-file dialect.
+  - id: sheneset-dialect
+    tier: certain
+    sources: [sheneset]
+    code: cop
+    facet: dialect
+    map:
+      "Sahidic": "cop/sah"
+      "Lycopolitan / Subachmimic": "cop/lyc"
+
   # ── Kyprianos (the Würzburg ritual-texts database): every text and
   # catalogue manuscript carries upstream's own Coptic dialect label (help
   # page: Bohairic, Fayumic, Mesokemic, Sahidic, Hermopolitan, Lycopolitan,

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 並行箇所の一覧。scripts/build_parallels.py が書き出す（方法は下の encodingDesc）。
+     resp="#align" の <link> は自動の照合の結果で、スクリプトを実行し直すと作り直される。
+     手で確かめた対応を足すときは resp を付けずに書く（そのときスクリプトは上書きせずに止まる）。 -->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="ja">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="ja">並行箇所 — エウグノストスと同じ文言を持つ箇所</title>
+        <title xml:lang="en">Parallel passages — places that share the wording of Eugnostos</title>
+        <respStmt xml:id="align">
+          <resp>automatic alignment (scripts/build_parallels.py)</resp>
+          <name>Sheneset project</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <authority>Sheneset — TEI corpus of the Nag Hammadi Codices</authority>
+        <availability status="free">
+          <licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence>
+        </availability>
+        <date when="2026-11-18">2026-11-18</date>
+      </publicationStmt>
+      <sourceDesc>
+        <p xml:lang="ja">エウグノストス III,3 の本文は <ref target="eugnostos_tei.xml">eugnostos_tei.xml</ref>（証本 wit-III）。対応先の本文は、ナグ・ハマディ写本 全文テキスト（未注釈・校訂本と未照合の作業用テキスト。<ref target="../source/nhc_fulltext_split/README_ja.md">source/nhc_fulltext_split/README_ja.md</ref>）。文書の題名と略号は <ref target="catalog.xml">catalog.xml</ref>。</p>
+        <p xml:lang="en">The text of Eugnostos III,3 is eugnostos_tei.xml (witness wit-III). The other texts come from the unannotated full text of the Nag Hammadi Codices (a working text not yet collated with the critical editions; source/nhc_fulltext_split/README_ja.md). Titles and sigla are in catalog.xml.</p>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p xml:lang="ja">各 &lt;link&gt; は、エウグノストス III,3 のセグメント（&lt;s&gt;）と、同じ文言を持つ他の文書のセグメントを結ぶ。自動の照合による: 両方の本文から語の区切り・合成記号（上線など）・記号を除いて 1 本の文字列にし、順序を保ったまま一致する 4 文字以上の部分を探した（Python の difflib.SequenceMatcher）。セグメントの組で 8 文字以上（短いセグメントでは 5 文字以上で、どちらかの半分以上）一致すれば結ぶ。1 つのセグメントの対応先が離れた何か所にもあるときは、一致のいちばん多いまとまりを残し、まとまりの中の一致の無いセグメントも含める。@cert は一致の強さ: high は、そのセグメントの文字の半分以上が一致するか、20 文字以上続けて一致するもの。medium は 4 分の 1 以上か 10 文字以上。low はそれ以外。言い換えられた箇所は結ばれていない。ほかの文書（『世界の起源について』を含む）とは、定型句より長い一致が無いので結んでいない。頁・行番号は対応先の本文に無いので、セグメントの番号（@n）で示す。</p>
+        <p xml:lang="en">Each &lt;link&gt; joins a segment (&lt;s&gt;) of Eugnostos III,3 to a segment of another text with the same wording. The links come from an automatic comparison: both texts were reduced to a single string without word division, combining marks (supralinear strokes etc.) or punctuation, and shared runs of four or more letters were found in order (Python difflib.SequenceMatcher). A pair of segments is linked when at least 8 letters match (for short segments, at least 5 letters making up half of either segment). When a segment matches several separate places, the place with the most matching letters is kept, and segments without a match inside that place are included. @cert gives the strength of the match: high when half the letters of the segment match or a run of 20 letters matches; medium for a quarter or a run of 10; low otherwise. Passages that were reworded are not linked. No other text (On the Origin of the World included) shares more than stock phrases with Eugnostos, so none is linked. The other texts have no page and line numbers, so segments are cited by number (@n).</p>
+      </editorialDecl>
+    </encodingDesc>
+  </teiHeader>
+  <standOff>
+    <linkGrp type="parallel" subtype="witness" xml:id="par-eug-V1" corresp="catalog.xml#doc-eugnostos catalog.xml#doc-V-1">
+      <desc xml:lang="ja">エウグノストスのもう一つの写本（NHC V,1）。同じ文書だが、III,3 と文言の一致しない箇所が多い。</desc>
+      <desc xml:lang="en">The other manuscript of Eugnostos (NHC V,1): the same text, but often worded differently from III,3.</desc>
+      <link target="eugnostos_tei.xml#III-INCIPIT ../source/nhc_fulltext_split/tei/05-1_eugnostos.xml#V-7506196_27" cert="low" resp="#align"/>
+      <link target="eugnostos_tei.xml#III-7505191 ../source/nhc_fulltext_split/tei/05-1_eugnostos.xml#V-7506198" cert="high" resp="#align"/>
+      <link target="eugnostos_tei.xml#III-7505191 ../source/nhc_fulltext_split/tei/05-1_eugnostos.xml#V-7506199" cert="high" resp="#align"/>
+    </linkGrp>
+  </standOff>
+</TEI>

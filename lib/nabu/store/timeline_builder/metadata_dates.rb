@@ -538,6 +538,9 @@ module Nabu
           "seal" => :period_label,
           "senie" => :structured, # the TEI header <date>: the print's or manuscript's year,
           #                         a "1681_90" span as its envelope — the artifact date
+          "sheneset" => :structured, # the Nag Hammadi codices' manufacture, the header's
+          #                            origDate (300–400, the artifact date — no composition
+          #                            date is claimed); place = Nag Hammadi, the find place
           "shiratori-shm" => :structured, # the 1943 Tōyō Bunko edition year (class edition)
           "sigla" => :period_label, # P142: the Linear A inscription's Minoan ceramic phase
           #                           ("LM IB", "MM IIB") through the ruled Aegean rows;

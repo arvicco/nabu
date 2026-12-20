@@ -1,0 +1,12 @@
+sources:
+  sheneset:
+    # kind is machine-postured by the kind_map rule (metadata work: one fold per work; the
+    # revelation literature stays unmapped — no ruled head). lect is machine-postured by the
+    # sheneset-dialect rule (textLang's dialect → cop/sah, cop/lyc).
+    dating: {posture: dated, note: "every tractate header's origDate (notBefore 300, notAfter 400,
+        '4th c. CE') — the manufacture of the codices, an artifact date; the works' composition
+        is not dated anywhere in the deposit and none is claimed"}
+    places: {posture: named, note: "Nag Hammadi, the find place every codex is named after (the
+        header's msName); the header's origPlace says only Egypt and rides beside as orig_place"}
+    script: {posture: implied, note: "the Coptic alphabet throughout — Greek loanwords and the
+        Coptic Republic excerpt are written in it too"}

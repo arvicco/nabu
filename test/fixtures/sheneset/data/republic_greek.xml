@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  republic_greek.xml — ギリシア語パラレル本文
+  Plato, Republic (Politeia) IX 588b-589b / OCT (ed. J. Burnet), public domain.
+
+  ▸ 構成（TEI 標準の書き方。2026-11-18 に移行）
+     1. <div type="greek-parallel">             ギリシア語本文  <s xml:id="grc-N" corresp="republic_tei.xml#rep-N">…</s>
+     2. <div type="translation" xml:lang="ja">   その和訳        <seg corresp="#grc-N">…</seg>
+     3. <div type="translation" xml:lang="en">   その英訳        <seg corresp="#grc-N">…</seg>
+
+  ▸ 編集方法
+     各 <s> の @corresp は、コプト語本文 republic_tei.xml の <s xml:id="rep-N"> を指します。
+     xml:id は、対応する rep-番号に合わせて grc-N とします。
+     ・ギリシア語を直す … 1 の <s xml:id="grc-N"> の中身を書き換える。
+     ・訳を直す … 2・3 の <seg corresp="#grc-N"> の中身を書き換える。
+     ・新しく対応づける … 1 に <s xml:id="grc-N" corresp="republic_tei.xml#rep-N">…</s> を番号順の位置に足し、
+       2・3 にも同じ位置に <seg corresp="#grc-N">…</seg> を足す。
+     コプト語が独自に展開・逸脱していてギリシア語が無い箇所には、<s> を置きません。
+
+  ▸ @cert（確度）
+     cert="low" = 暫定整列（要 Burnet/OCT 校訂）。確定したら cert="high" に変えるか、属性を削除。
+     （以前は独自の値 "prov" でした。TEI の @cert が取れる値は high / medium / low / unknown です。）
+
+  ▸ 翻訳の権利: ギリシア語=public domain / 和訳・英訳=本プロジェクト(CC BY 4.0)
+
+  ▸ 点検: python3 scripts/check_tei.py （ポインタの切れや書き方の誤りを報告します）
+-->
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="grc">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Plato, Republic 588B-589B — Greek parallel, aligned to NHC VI,5</title>
+      </titleStmt>
+      <publicationStmt>
+        <p>Greek = Plato, Republic (OCT/Burnet, public domain). Japanese/English of the Greek = this project (CC BY 4.0). First-pass alignment to the Coptic; segments marked cert="low" require verification.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl xml:id="src_grc">
+          <author>Plato</author>
+          <title level="m">Republic (Politeia) IX, 588b-589b</title>
+          <editor role="general">J. Burnet (OCT)</editor>
+          <note>public domain</note>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p xml:lang="ja">ギリシア語本文は <gi>s</gi> に分け、それぞれが <att>corresp</att> でコプト語本文（<ref target="republic_tei.xml">republic_tei.xml</ref>）の <gi>s</gi> を指します。ギリシア語の和訳・英訳は <gi>div</gi>（<att>type</att>="translation"）に置き、<gi>seg</gi> の <att>corresp</att> でギリシア語の <gi>s</gi> と対応づけます。<att>cert</att>="low" は暫定の整列（Burnet の校訂本文での確認が必要）を表します。コプト語が独自に展開していてギリシア語が無い箇所には <gi>s</gi> を置きません。</p>
+        <p xml:lang="en">The Greek text is divided into <gi>s</gi> elements, each pointing with <att>corresp</att> to an <gi>s</gi> of the Coptic text (<ref target="republic_tei.xml">republic_tei.xml</ref>). The Japanese and English translations of the Greek are in <gi>div</gi> elements (<att>type</att>="translation"); each <gi>seg</gi> is aligned with a Greek <gi>s</gi> by <att>corresp</att>. <att>cert</att>="low" marks a provisional alignment, to be verified against Burnet's text. Where the Coptic goes its own way and has no Greek counterpart, there is no <gi>s</gi>.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="grc">Ancient Greek</language>
+        <language ident="ja">Japanese</language>
+        <language ident="en">English</language>
+      </langUsage>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-11-18">Project-specific markup replaced by TEI elements and attributes: the Greek is now the content of each <gi>s</gi> (it was in a child element); its translations are in <gi>div</gi> type="translation", aligned by <att>corresp</att>; <att>corresp</att> names the file as well as the segment; cert="low" replaces the project value "prov"; the 25 empty placeholders for segments without a Greek counterpart were removed. The Greek text and its translations are unchanged.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text type="parallel" xml:lang="grc">
+    <body>
+      <div type="greek-parallel" subtype="republic">
+        <ab>
+          <s xml:id="grc-1" corresp="republic_tei.xml#rep-1">ἐπειδὴ ἐνταῦθα λόγου γεγόναμεν,</s>
+          <s xml:id="grc-2" corresp="republic_tei.xml#rep-2">πάλιν ἀναλάβωμεν τὰ πρῶτα λεχθέντα.</s>
+          <s xml:id="grc-3" corresp="republic_tei.xml#rep-3" cert="low">ἦν δέ πού τι λεγόμενον,</s>
+        </ab>
+      </div>
+    </body>
+  </text>
+</TEI>
