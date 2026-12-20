@@ -50,6 +50,7 @@ A source wears every desk it serves — these 40 answer this desk. Holdings are 
 | `sefaria` | texts | open | wired · manual | 2,033 docs / 1,111,873 passages |
 | `sefer-hashorashim` | dictionary | open | wired · manual | 2,101 entries |
 | `stepbible-tagnt` | texts | attribution | wired · manual | 27 docs / 7,958 passages |
+| `stepbible-tahot` | texts | attribution | not yet wired | not synced yet |
 | `syriac-corpus` | texts | attribution | wired · manual | 632 docs / 134,726 passages |
 | `syriac-htr-gt` | texts | attribution | wired · manual | 273 docs / 20,706 passages |
 | `theot` | texts | research_private | wired · manual | 170 docs / 31,558 passages |

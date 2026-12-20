@@ -44,6 +44,7 @@ A source wears every desk it serves — these 29 answer this desk. Holdings are 
 | `sefaria` | texts | open | wired · manual | 2,033 docs / 1,111,873 passages |
 | `sefaria-lexicons` | feature module | nc | wired · manual | nothing held yet |
 | `sefer-hashorashim` | dictionary | open | wired · manual | 2,101 entries |
+| `stepbible-tahot` | texts | attribution | not yet wired | not synced yet |
 | `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `wiktionary-arc` | dictionary | attribution | wired · manual | 2,396 entries |
 

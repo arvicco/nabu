@@ -972,6 +972,48 @@ ot:
         ZEP: urn:nabu:mam:zeph
         HAG: urn:nabu:mam:hag
         ZEC: urn:nabu:mam:zech
+    # The TAHOT Masoretic witness (STEPBible / Tyndale House,
+    # urn:nabu:stepbible-tahot:<book>) — the THIRD MT leg, the tagged one
+    # (extended Strongs per morpheme, Qere read, Ketiv in the tokens), as
+    # the TAGNT amalgam sits in the nt hub. Its passages are keyed on the
+    # bracketed HEBREW refs upstream prints beside the English ones, so it
+    # speaks the Masoretic versification of OSHB/BHSA and takes their
+    # conservative map VERBATIM — every holdout above (JER, DAN, 1KI, PRO,
+    # JOL, MAL; no EZR/NEH/ECC token; PSA in the psalms work) for the same
+    # measured reasons. "Not synced" until the first
+    # `nabu sync stepbible-tahot`.
+    - label: TAHOT (STEPBible, Masoretic)
+      extractor: cts-verse
+      documents:
+        GEN: urn:nabu:stepbible-tahot:gen
+        EXO: urn:nabu:stepbible-tahot:exod
+        LEV: urn:nabu:stepbible-tahot:lev
+        NUM: urn:nabu:stepbible-tahot:num
+        DEU: urn:nabu:stepbible-tahot:deut
+        JOS: urn:nabu:stepbible-tahot:josh
+        JDG: urn:nabu:stepbible-tahot:judg
+        RUT: urn:nabu:stepbible-tahot:ruth
+        1SA: urn:nabu:stepbible-tahot:1sam
+        2SA: urn:nabu:stepbible-tahot:2sam
+        2KI: urn:nabu:stepbible-tahot:2kgs   # 1KI (1Kgs) held out — LXX 3 Kingdoms reorderings
+        1CH: urn:nabu:stepbible-tahot:1chr
+        2CH: urn:nabu:stepbible-tahot:2chr
+        EST: urn:nabu:stepbible-tahot:esth
+        JOB: urn:nabu:stepbible-tahot:job
+        SNG: urn:nabu:stepbible-tahot:song
+        ISA: urn:nabu:stepbible-tahot:isa
+        LAM: urn:nabu:stepbible-tahot:lam
+        EZK: urn:nabu:stepbible-tahot:ezek
+        HOS: urn:nabu:stepbible-tahot:hos
+        AMO: urn:nabu:stepbible-tahot:amos
+        OBA: urn:nabu:stepbible-tahot:obad
+        JON: urn:nabu:stepbible-tahot:jonah
+        MIC: urn:nabu:stepbible-tahot:mic
+        NAM: urn:nabu:stepbible-tahot:nah
+        HAB: urn:nabu:stepbible-tahot:hab
+        ZEP: urn:nabu:stepbible-tahot:zeph
+        HAG: urn:nabu:stepbible-tahot:hag
+        ZEC: urn:nabu:stepbible-tahot:zech
     # P11-8: the World English Bible's OT books — the readable English witness
     # beside the Septuagint and Vulgate. Versification honesty (the §10
     # "whoever registers a witness owns the shared-citation claim" contract):
@@ -1747,6 +1789,22 @@ psalms:
           - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
       documents:
         PSA: urn:nabu:mam:ps  # Hebrew numbering (remapped)
+    # The TAHOT psalter (STEPBible) — keyed on upstream's bracketed Hebrew
+    # refs (the title is verse 1: English Ps 3:0 = Hebrew 3:1), so it is
+    # Masoretic-numbered like OSHB/BHSA and rides the SAME Hebrew→Greek
+    # concordance. "Not synced" until the first
+    # `nabu sync stepbible-tahot`.
+    - label: TAHOT (STEPBible, Masoretic)
+      extractor: cts-verse
+      numbering:
+        system: "Hebrew (Masoretic)"
+        ranges:
+          - { from: 1, to: 8, shift: 0 }       # Hebrew 1–8 = Greek 1–8
+          - { from: 11, to: 113, shift: -1 }   # Hebrew 11–113 = Greek 10–112
+          - { from: 117, to: 146, shift: -1 }  # Hebrew 117–146 = Greek 116–145
+          - { from: 148, to: 150, shift: 0 }   # Hebrew 148–150 = Greek 148–150
+      documents:
+        PSA: urn:nabu:stepbible-tahot:ps  # Hebrew numbering (remapped)
     # P30-3: the Psalms TARGUM (Mikraot Gedolot, Public Domain — the Aramaic
     # column of the psalms work). Masoretic-numbered BY DEFINITION (it
     # translates the MT psalter), so it rides the SAME P13-5 remap table as

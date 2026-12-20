@@ -1,0 +1,9 @@
+sources:
+  stepbible-tahot:
+    # The oshb pattern: the same Leningrad codex, tagged per word as Hebrew
+    # or Aramaic (the ETCBC grammar's own language letter) — the bare codes
+    # are the claim; the files carry no dating or place fields.
+    lect: {posture: identity, note: hbo carries no stages; the arc slice is Biblical Aramaic within Tanakh}
+    dating: {posture: undatable}
+    places: {posture: unplaced}
+    script: {posture: implied}

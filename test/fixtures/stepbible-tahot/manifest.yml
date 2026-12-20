@@ -1,0 +1,36 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: stepbible-tahot
+# adapter_test is null: every fixture is a documented TRIM (whole: false) —
+# a count-based adapter test re-run against the untrimmed upstream files
+# would false-fail.
+adapter_test: null
+retrieved: 2026-12-20
+files:
+  - path: Gen-Deu/TAHOT Gen-Deu - Translators Amalgamated Hebrew OT - STEPBible.org CC BY.txt
+    url: https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Translators%20Amalgamated%20OT%2BNT/TAHOT%20Gen-Deu%20-%20Translators%20Amalgamated%20Hebrew%20OT%20-%20STEPBible.org%20CC%20BY.txt
+    whole: false
+    trim: >-
+      byte-identical excerpt in upstream line order — the header (lines
+      1-76) + the verse blocks of Gen 1:1-2, 4:8, 31:55, 32:1 and 35:21.
+      Commit 5de0a47f35f0fc13dfe1430d104e5db8a4285f9c.
+  - path: Jos-Est/TAHOT Jos-Est - Translators Amalgamated Hebrew OT - STEPBible.org CC BY.txt
+    url: https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Translators%20Amalgamated%20OT%2BNT/TAHOT%20Jos-Est%20-%20Translators%20Amalgamated%20Hebrew%20OT%20-%20STEPBible.org%20CC%20BY.txt
+    whole: false
+    trim: >-
+      byte-identical excerpt in upstream line order — the header (lines
+      1-77) + the verse blocks of Jos 21:36-37 and Neh 7:67-68. Same commit.
+  - path: Job-Sng/TAHOT Job-Sng - Translators Amalgamated Hebrew OT - STEPBible.org CC BY.txt
+    url: https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Translators%20Amalgamated%20OT%2BNT/TAHOT%20Job-Sng%20-%20Translators%20Amalgamated%20Hebrew%20OT%20-%20STEPBible.org%20CC%20BY.txt
+    whole: false
+    trim: >-
+      byte-identical excerpt in upstream line order — the header (lines
+      1-77) + the verse blocks of Job 42:17, Ps 1:1 and Ps 3:0-3:1. Same
+      commit.
+  - path: Isa-Mal/TAHOT Isa-Mal - Translators Amalgamated Hebrew OT - STEPBible.org CC BY.txt
+    url: https://raw.githubusercontent.com/STEPBible/STEPBible-Data/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Translators%20Amalgamated%20OT%2BNT/TAHOT%20Isa-Mal%20-%20Translators%20Amalgamated%20Hebrew%20OT%20-%20STEPBible.org%20CC%20BY.txt
+    whole: false
+    trim: >-
+      byte-identical excerpt in upstream line order — the header (lines
+      1-77) + the verse blocks of Dan 2:4-5 and Mal 4:1-6 through the end
+      of the file. Same commit.

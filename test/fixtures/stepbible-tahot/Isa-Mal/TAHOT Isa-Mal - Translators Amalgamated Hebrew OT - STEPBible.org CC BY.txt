@@ -1,0 +1,292 @@
+TAHOT Gen-Deu - Translators Amalgamated Hebrew OT - STEPBible.org CC BY.txt
+TAHOT Jos-Est - Translators Amalgamated Hebrew OT - STEPBible.org CC BY.txt
+TAHOT Job-Sng - Translators Amalgamated Hebrew OT - STEPBible.org CC BY.txt
+TAHOT Isa-Mal - Translators Amalgamated Hebrew OT - STEPBible.org CC BY.txt
+(This is saved as 4  files because a single file too large for Github)																
+=================================================																
+																
+	==============================================================															
+	Data created by www.STEPBible.org based on work at Tyndale House Cambridge (CC BY 4.0)															
+	==============================================================												
+	This licence allows you to:												
+	* Include any part of this data in software or publications and send it to AI servers  without requesting permission 												
+	* Download the data and reformat it for your application												
+	* Send any proposed corrections to STEPBible@Gmail.com to be verified 												
+	  (You MAY make changes yourself, but you should include a note of changes that can be viewed by those who use your new data)												
+	* Attribute the data to Tyndale House and STEPBible.org, and include a link to STEPBible.github.io/STEPBible-Data as the source of this data. 												
+	 Please do not post copies of this data file elsewhere, so that this remains the single up-to-date source"												
+	* We'd love to hear about your project and add it to our Partners Page when you make it available. Email us at STEPBible@Gmail.com.												
+	==============================================================												
+																
+Translators Amalgamated Hebrew OT tagged with disambiguated Strongs extended for BDB including tags for prefixes & suffixes, with ETCBC morphology																
+This data is based on the exact Leningrad codex. Divergences from other important Hebrew manuscripts are recorded as variants. (see the list of abbreviaitons below). Each verse is displayed as word-per-line and also in  interlinear format. 
+This data aims to represents the text actually used by Bible translators, which is occasionally is different to that found in the Leningrad codex. Therefore this text deviates from Leningrad when it 1) follows the Qere, 2) Restores missing text and 3) Adds words preserved in the LXX if they are used by translators.  																
+1) The Qere ('spoken') is the scribal marginal corrections which are generally followed by the KJV and all subsequent translators. The Ketiv (ie the text that  the Qere replaces) is recorded as a variant.  These are recorded as "Q" & "K", with "L" recording the actual text of Leningrad which consists of the letters of K with the pointing of Q																
+The Qere recorded here are all those in the Leningrad condex plus some from others manuscripts that are listed in the BHS apparatus (ie Gen.9.21#07; Gen.12.8#08; Gen.33.4#07; Gen.35.21#04; Exo.32.17#06; Exo.35.11#12; Lev.23.13#11; Num.3.51#05; Deu.27.10#07; Jdg.19.13#03; Jdg.19.21#03; 1Sa.18.14#04; 1Sa.18.22#04; 2Sa.13.33#15; 1Ki.17.15; 2Ki.19.23#21; 2Ki.20.13#08; 2Ch.35.4#01; 2Ch.36.14#07; Ezr.4.11#10; Est.4.4#01; Psa.21.2#07; Psa.123.4#08; Pro.6.13#02; Pro.6.13#04; Pro.23.3#02; Isa.58.14#07; Jer.2.3#05; Jer.15.8#03; Jer.22.18#24; Jer.27.20; Lam.3.25#03; Ezk.3.20#18; Ezk.31.18#25; Ezk.32.32#15; Ezk.39.11#24; Ezk.40.31#01; Ezk.43.11#12; Ezk.43.15#04; Ezk.44.3#07; Dan.2.29#01; Dan.2.31#01; Dan.2.37#01; Dan.2.38#14; Dan.4.22#21; Dan.4.22#27; Dan.4.29#22; Dan.6.1#02; Hab.3.4#09; Zec.2.8#02)
+2) Restoration of text is necessary at Jos.21.36-37 & Neh.7.67b because these are missing in the Leningrad codex. They are restored from the text of 1Ch.6.63-64 and Ezr.2.66. They are marked as "R". 
+3) Additional words or phrases preserved in the LXX are converted back to Hebrew as in the apparatus of BHS & BHK. These are marked as "X". They occur at Gen.4.8; Num.26.40; Deu.30.16; Jdg.16.13,14; 1Sa.10.1; 13.1; 13.15; 1Sa.14.41; 2Sa.12.16; 13.34; 2Sa.15.8; 23.33; 2Sa.24.17; 2Ki.25.3; 1Ch.4.13; 6.27; 1Ch.6.28,59; 1Ch.6.60,77; 1Ch.7.25; 8.29; 1Ch.8.30; 9.41; 1Ch.21.17; 25.9; 2Ch.15.8; Ezr.8.5,10; Est.3.7; Psa.25.21; 56.7; Psa.145.13; Ecc.9.2;    																
+									
+																
+FIELD DESCRIPTIONS:																
+==============																
+Ref: Eng (+Heb)#Heb.words	Bible reference in English Bibles, as defined by the NRSV (with Heb refs in brackets when they are different). Word numbers of the Hebrew Ketiv text, dividing words by spaces and metheg. [Exception: at Gen.014.017#09 the name Kedorlaomer is uncharacteristically divided as Kedorlaomer ( כְּדָרְ\־לָעֹ֔מֶר ) except in Aleppo, so this is counted as one word despite the metheg.]
+	English verses occasionally start a verse on a different word - i.e. Num.26.1; 1Sa.21.1; 1Ki.18.33; 20.3; 22.22; 22.43; 1Ch.12.4; Isa.64.1; and Psalm Titles (v.0).															
+Text type: 	L=Leningrad text; Q=Qere scribal corrections; K=original text; R=Restored text (ie Jos.21.36-37; Neh.7.67b); X=extra text from LXX as reconstructed in BHS or BHK. Other letters are used for variants - see the list below. Brackets indicate a variant  which is in lower case if it might not affect the translation.  
+	Translators normally follow L, and when this presents a choice between Q and K they follow Q, so K is presented as a variant. If there is more than one variant they are separated by "+" - eg:Neh.2.13#17=Q(K+B) indicates that this Hebrew word follows the Qere and has two variants: the Ketiv (which in this case is upper case "K" to indicate it is different enough to affect the translation), and the BHS which records the Leningrad text differently than Tyndale scholars, and this affects the translation.  If two sources record the same variant they simply follow each other - eg "=LA(HC+b) indicates the text follows Leningrad which is identical to Aleppo while there is a significant variant that is found in both Ben Haim and Cairensis and a different variant in BHS that is non-significant - ie it isn't sufficiently different to change the meaning so it is recorded in lower case. 
+Hebrew	Full Hebrew including pointing, cantillation and punctuation  with forward slash ( / ) separating prefixes and suffixes from the root word and backward slash ( \ ) separating punctuation. 															
+	This Hebrew was derived from Westminster Leningrad text WLC 4.20 via OpenScriptures, checked against the Stugartensia electronic text, then occasionally corrections towards the Leningrad Codex by BHS or by Tyndale scholars. It is, essentially, a corrected version of BHS. 															
+English translation:  	Forward slash ( / ) separates the translation to mirror the prefixes, root and suffixes in Hebrew. This means the order of English words follows the order within the Hebrew word.  															
+	Words in <angle brackets> are in the Hebrew but are best not  included in a translation. Words in [square brackets] aren't in the Hebrew but are implied and are best included in a translation. 															
+dStrongs	Lexical tags for each element of the Hebrew words, including prefixes and suffixes, with the Root in {curly brackets}. A "+" indicates the same tag also covers the next Hebrew word. These disambiguated Strong numbers (dStrong)  are defined at TinyURL.com/STEP-Disambiguated. 
+Grammar	Morphology is from ETCBC, with Ketiv forms parsed by Tyndale scholars - see e.g. Deu.33.2-15.   For the source of ETCBC and conversion method by Tyndale House, see https://goo.gl/yKaXQq#HebMorph2															
+	Morphology codes follow the form defined by OpenScriptures at http://openscriptures.github.io/morphhb/parsing/HebrewMorphologyCodes.html#vt with some adaptations - see TinyURL.com/HebMorph															
+Meaning variant	These are significant variants that are adopted by standard Bible translations which can result in a different translation.  															
+	The difference may not be reflected in translations. For example, Ruth 3.14 has Ketiv "his foot" replaced by Qere "his feet" (because single 'foot' is a euphamism for penis). This verse also has "before" spelled as בִּ/טְרוֹם in Ketiv and בְּ/טֶ֛רֶם in Qere. Both are recorded in detail even though they make little or no difference in most translations.  															
+Spelling variants	These spelling differences have no effect on the meaning, and are not recorded in the Interlinear layout. 															
+sStrong+Instance	Simple Strongs (sStrongs) are the original Strong numbers in 4-digits, without the appended "A", "B" etc for by which OpenScripture.org mirrored the BDB lexicon, and without the "A", "B" etc of disambiguation.  
+	They are appended with Instance markerss (eg  "_A" etc) to allow these to be upgraded to disambiguated tags with full morphology - see the methodology at www.TinyURL.com/UpgradingTags															
+Alt Strongs	Alternate ways to tag the same word using Strongs tags. Differences are usually due to different interpretations of the Hebrew root. The purpose of this and the sStrong+Instance is to help line up this data with other tagged Bibles.  														
+Conjoin word	Not yet implemented															
+Expanded Strong tags 	A copy of the dStrong tags with additional tags for punctuation elements. Each tag is accompanied by the lexical form in Heberew, an English gloss, and its sub-meaning after " » " where appropriate. 															
+	People and place names have unique IDs such as "Abram»Abraham@Gen.11.26-1Pe" which means: in this location the name given is Abram but the most common name is Abraham. This individual occurs first at Gen.11.26 and last in 1Peter. The ID and the accompanying dStrong number belongs to only one individual who is distinct from anyone else who shares any of their names. 															
+
+Abbreviations for sources of each word: 																
+=========================																
+L= Leningrad manuscript																
+R= restored text based on Leningrad parallels - ie Jos.21.36-37 from 1Ch.6.63-64 and Neh.7.67b from Ezr.2.66																
+X= "based on Greek sources" - ie extra words based on LXX, expressed in Hebrew as in the apparatus of BHS pr BHK - eg 1Sa.13.1 Saul was שְׁלֹשִׁים שָׁנָ֖ה ('a thirty year-old') not שָׁנָ֖ה ('a year-old') 																
+Q= "a Scribal corrections" ie the Qere ('spoken') corrections by scribes. This is made up of the letters in the margin and the pointing in the text.																
+    K= "the uncorrected text" - ie the Ketiv  ('written') is noted as a variant. This is made up of the letters in the text, pointed by Tyndale scholars. 																
+    L - the letters of K with pointing of Q, as found in Leningrad is recorded as a spelling variant. 																
+ - eg Gen.27.3 L= צָיִדה, K= צֵידָה ('food'), Q= צָיִד ('wild game')																
+																
+Abbreviations for other variants - in brackets after the source. If the variant doesn't change the meaning, it is noted in lower case, eg L(a) means this is the form found in Leningrad, where Aleppo is different but still has the same meaning. 																
+====================																
+A= "in the Aleppo manuscript" - eg Isa.27.2 חֶ֖מֶר ('wine') for חֶ֖מֶד ('delight')																
+B= "in the Biblia Hebraica Stuttgartensia" - ie BHS edition when it deviates from MT - eg Num.7.59 פְּדָה־צֽוּר (Pedah-zur') for פְּדָהצֽוּר ('Pedahzur')																
+C= "in the Cairensis manuscript" - eg 2Sa.11.1 הַמְּלָכִ֗ים ('kings') for הַמַּלְאֿכִ֗ים ('messengers')																
+D= "in a Dead Sea or Judean Desert manuscript"  - eg Psa.22.16(17) כָּ֝אֲרוּ ('they dug') for כָּ֝אֲרִ֗י ('like a lion')																
+E=  "an emendation of ancient sources" - ie a scholarly guess at the original when the Hebrew looks garbled  - eg Gen.37.36 וְהַמִדְיָנִים (and the Midianites) for וְהַמְּדָנִים ('and the Medanites)																
+F= "formatting the text differently" - ie changing  pointing or word divisions without changing any letters - eg 1Ch.24.26,27 בְנוֹ ('his son') for בְנוֹ ('Beno')																
+H= "in the Ben Chaim edtion" - ie the Second Rabbinic Bible - eg Gen.25.15 חֲדַ֣ר ('Hadar') for חֲדַ֣ד ('Hadad')																
+P= "with alternate punctuation" - as marked in major manuscripts  - eg in Gen.35.22  "Israel heard of it; and Jacob had 12 son" for "the concubine of his father; and Israel heard of it. And Jacob had 12 sons. 																
+S= "in Scribal traditions" - ie  in Itture Sopherim, Tiqqune Sopherim, Masora etc based on On the correction of the text of the Hebrew Scriptures by Heimann Jolowicz at https://www.google.co.uk/books/edition/On_the_Correction_of_the_Text_of_the_Heb/fmfE-R0b2UgC - eg Gen.18.22 "Yahweh.. before Abraham" for "Abraham... before Yahweh". 																
+V = "a variant in some manuscripts" - ie variants in Hebrew manuscripts other than those above - eg Zep.3.15 תִרְאִי ('you will see') for תִירְאִי ('you will fear')																
+(Most of these variants are yet to be added. )																
+																
+																
+# Dan.2.4	vay.da.be.Ru (וַֽיְדַבְּר֧וּ)	ha.kas.Dim (הַכַּשְׂדִּ֛ים)	la.Me.lekh (לַמֶּ֖לֶךְ)	'a.ra.Mit (אֲרָמִ֑ית)	mal.Ka' (מַלְכָּא֙)	le.'al.Min (לְעָלְמִ֣ין)	che.Yi (חֱיִ֔י)	'e.Mar (אֱמַ֥ר)	chel.Ma' (חֶלְמָ֛א)	le.'av.da.yikh (לְעַבְדָ֖ךְ)						
+#_Translation	and/ they spoke	the/ Chaldeans	to the/ king	Aramaic	king/ O	for/ ever	live!	tell!	dream/ the	to/ servant/ your						
+#_Word+Grammar	H9001/H1696G=Hc/Vpw3mp	H9009/H3778=HTd/Ngmpa	H9005/H4428G=HRd/Ncmsa	H0762=HAafsc	H4430/H9010=ANcbsd/Ta	H9005/H5957=AR/Ncmpa	H2418=AVqv2ms	H0560=AVqv2ms	H2493/H9010=ANcbsd/Ta	Q=H9005/H5649/H9021=AR/Ncbsc/Sp2ms						
+#_Significant variant										K= le./'av.da.yi/kh (לְ/עַבְדַּיִ/ךְ) "to/ servants/ your" (H9005/H5649/H9021=AR/Ncmpc/Sp2ms)						
+#_Dan.2.4	u.fish.Ra' (וּפִשְׁרָ֥א)	ne.cha.Ve' (נְחַוֵּֽא׃)														
+#_Translation	and/ interpretation/ the	we will declare														
+#_Word+Grammar	H9002/H6591/H9010=AC/Ncbsd/Ta	H2324=AVpi1cp														
+#_Significant variant																
+																
+Eng (Heb) Ref & Type	Hebrew	Transliteration	Translation	dStrongs	Grammar	Meaning Variants	Spelling Variants	Root dStrong+Instance	Alternative Strongs+Instance	Conjoin word	Expanded Strong tags					
+Dan.2.4#01=L	וַֽ/יְדַבְּר֧וּ	va/y.da.be.Ru	and/ they spoke	H9001/{H1696G}	Hc/Vpw3mp			H1696G			H9001=ו=&/{H1696G=דָבַר=: speak»to speak:1_speak;_tell;_command}					
+Dan.2.4#02=L	הַ/כַּשְׂדִּ֛ים	ha./kas.Dim	the/ Chaldeans	H9009/{H3778}	HTd/Ngmpa			H3778			H9009=ה=the/{H3778=כַּשְׂדִּים=Chaldea»Chaldea@Gen.11.28-Act}					
+Dan.2.4#03=L	לַ/מֶּ֖לֶךְ	la./Me.lekh	to the/ king	H9005/{H4428G}	HRd/Ncmsa			H4428G			H9005=ל=to/{H4428G=מֶ֫לֶךְ=king}					
+Dan.2.4#04=L	אֲרָמִ֑ית	'a.ra.Mit	Aramaic	{H0762}	HAafsc			H0762			{H0762=אֲרָמִית=Aramaic»Aramaic@2Ki.18.26-Rev}					
+Dan.2.4#05=L	מַלְכָּ/א֙	mal.Ka/'	king/ O	{H4430}/H9010	ANcbsd/Ta			H4430			{H4430=מֶ֫לֶךְ=king}/H9010=a=the					
+Dan.2.4#06=L	לְ/עָלְמִ֣ין	le./'al.Min	for/ ever	H9005/{H5957}	AR/Ncmpa			H5957			H9005=ל=to/{H5957=עָלַם=perpetuity}					
+Dan.2.4#07=L	חֱיִ֔י	che.Yi	live!	{H2418}	AVqv2ms			H2418			{H2418=חֲיָא=to live}					
+Dan.2.4#08=L	אֱמַ֥ר	'e.Mar	tell!	{H0560}	AVqv2ms			H0560			{H0560=אֲמַר=to say}					
+Dan.2.4#09=L	חֶלְמָ֛/א	chel.Ma/'	dream/ the	{H2493}/H9010	ANcbsd/Ta			H2493			{H2493=חֵ֫לֶם=dream}/H9010=a=the					
+Dan.2.4#10=Q(K)	לְ/עַבְדָ֖/ךְ	le./'av.da.yi/kh	to/ servant/ your	H9005/{H5649}/H9021	AR/Ncbsc/Sp2ms	K= le./'av.da.yi/kh (לְ/עַבְדַּיִ/ךְ) "to/ servants/ your" (H9005/H5649/H9021=AR/Ncmpc/Sp2ms)	L= לְ/עַבְדָ֖י/ךְ ¦ ;	H5649			H9005=ל=to/{H5649=עֲבַד=servant;_slave}/H9021=Ps2m=your					
+Dan.2.4#11=L	וּ/פִשְׁרָ֥/א	u./fish.Ra/'	and/ interpretation/ the	H9002/{H6591}/H9010	AC/Ncbsd/Ta			H6591			H9002=ו=and/{H6591=פְּשַׁר=interpretation}/H9010=a=the					
+Dan.2.4#12=L	נְחַוֵּֽא\׃	ne.cha.Ve'	we will declare	{H2324}\H9016	AVpi1cp			H2324			{H2324=חֲוָה=to show}\H9016=׃=verseEnd					
+																
+# Dan.2.5	'a.Neh (עָנֵ֤ה)	mal.Ka' (מַלְכָּא֙)	ve.'a.Mar (וְאָמַ֣ר)	le.khas.da.'ei (לְכַשְׂדָּאֵ֔י)	mi.le.Ta' (מִלְּתָ֖א)	mi.Ni (מִנִּ֣י)	'az.Da' (אַזְדָּ֑א)	hen (הֵ֣ן)	la' (לָ֤א)	te.hod.'u.Na.ni (תְהֽוֹדְעוּנַּ֙נִי֙)						
+#_Translation	[was] replying	king/ the	and/ [was] saying	to/ Chaldeans/ the	word/ the	from/ me	[is] assured	if	not	you will make known to/ me						
+#_Word+Grammar	H6032=AVqrmsa	H4430/H9010=ANcbsd/Ta	H9002/H0560=AC/Vqrmsa	Q=H9005/H3779/H9020=AR/Ngmpd/Ta	H4406/H9010=ANcfsd/Ta	H4481/H9030=AR/Sp1bs	H0230=AD	H2006A=AC	H3809=ATn	H3046/H9030=AVhi2mp/Sp1bs						
+#_Significant variant				K= le./khas.da.ye/' (לְ/כַשְׂדָּיֵ/א) "to/ Chaldeans/ the" (H9005/H3779/H9010=AR/Ngmpd/Ta)												
+#_Dan.2.5	chel.Ma' (חֶלְמָ֣א)	u.fish.Reh (וּפִשְׁרֵ֔הּ)	ha.da.Min (הַדָּמִין֙)	tit.'av.Dun (תִּתְעַבְד֔וּן)	u.va.tei.Khon (וּבָתֵּיכ֖וֹן)	ne.va.Li (נְוָלִ֥י)	yi.te.sa.Mun (יִתְּשָׂמֽוּן׃)									
+#_Translation	dream/ the	and/ interpretation/ its	members	you will be made	and/ houses/ your	a refuse-heap	they will be made									
+#_Word+Grammar	H2493/H9010=ANcbsd/Ta	H9002/H6591/H9023=AC/Ncbsc/Sp3ms	H1917=ANcmpa	H5648=AVui2mp	H9002/H1005/H9026=AC/Ncmpc/Sp2mp	H5122=ANcbsa	H7761H=AVui3mp									
+#_Significant variant																
+																
+Eng (Heb) Ref & Type	Hebrew	Transliteration	Translation	dStrongs	Grammar	Meaning Variants	Spelling Variants	Root dStrong+Instance	Alternative Strongs+Instance	Conjoin word	Expanded Strong tags					
+Dan.2.5#01=L	עָנֵ֤ה	'a.Neh	[was] replying	{H6032}	AVqrmsa			H6032			{H6032=עֲנָה=to answer}					
+Dan.2.5#02=L	מַלְכָּ/א֙	mal.Ka/'	king/ the	{H4430}/H9010	ANcbsd/Ta			H4430			{H4430=מֶ֫לֶךְ=king}/H9010=a=the					
+Dan.2.5#03=L	וְ/אָמַ֣ר	ve./'a.Mar	and/ [was] saying	H9002/{H0560}	AC/Vqrmsa			H0560			H9002=ו=and/{H0560=אֲמַר=to say}					
+Dan.2.5#04=Q(K)	לְ/כַשְׂדָּ/אֵ֔י	le./khas.da.'e/i	to/ Chaldeans/ the	H9005/{H3779}/H9020	AR/Ngmpd/Ta	K= le./khas.da.ye/' (לְ/כַשְׂדָּיֵ/א) "to/ Chaldeans/ the" (H9005/H3779/H9010=AR/Ngmpd/Ta)	L= לְ/כַשְׂדָּי/אֵ֔ ¦ ;	H3779			H9005=ל=to/{H3779=כַּשְׂדַּי=Chaldean»Chaldean@Gen.11.28}/H9020=Ps1c=my					
+Dan.2.5#05=L	מִלְּתָ֖/א	mi.le.Ta/'	word/ the	{H4406}/H9010	ANcfsd/Ta			H4406			{H4406=מִלָּה=word}/H9010=a=the					
+Dan.2.5#06=L	מִנִּ֣/י	mi./Ni	from/ me	{H4481}/H9030	AR/Sp1bs			H4481			{H4481=מִן־=from}/H9030=Os1c=me					
+Dan.2.5#07=L	אַזְדָּ֑א	'az.Da'	[is] assured	{H0230}	AD			H0230			{H0230=אַזְדָּא=gone}					
+Dan.2.5#08=L	הֵ֣ן	hen	if	{H2006A}	AC			H2006A			{H2006A=הֵן=look!}					
+Dan.2.5#09=L	לָ֤א	la'	not	{H3809}	ATn			H3809			{H3809=לָא=not}					
+Dan.2.5#10=L	תְהֽוֹדְעוּנַּ֙/נִי֙	te.hod.'u.Na./ni	you will make known to/ me	{H3046}/H9030	AVhi2mp/Sp1bs			H3046			{H3046=יְדַע=to know}/H9030=Os1c=me					
+Dan.2.5#11=L	חֶלְמָ֣/א	chel.Ma/'	dream/ the	{H2493}/H9010	ANcbsd/Ta			H2493			{H2493=חֵ֫לֶם=dream}/H9010=a=the					
+Dan.2.5#12=L	וּ/פִשְׁרֵ֔/הּ	u./fish.Re/h	and/ interpretation/ its	H9002/{H6591}/H9023	AC/Ncbsc/Sp3ms			H6591			H9002=ו=and/{H6591=פְּשַׁר=interpretation}/H9023=Ps3m=his					
+Dan.2.5#13=L	הַדָּמִין֙	ha.da.Min	members	{H1917}	ANcmpa			H1917			{H1917=הַדָּם=piece}					
+Dan.2.5#14=L	תִּתְעַבְד֔וּן	tit.'av.Dun	you will be made	{H5648}	AVui2mp			H5648			{H5648=עֲבַד=to make}					
+Dan.2.5#15=L	וּ/בָתֵּי/כ֖וֹן	u./va.tei./Khon	and/ houses/ your	H9002/{H1005}/H9026	AC/Ncmpc/Sp2mp			H1005			H9002=ו=and/{H1005=בַּ֫יִת=house}/H9026=Pp2m=your					
+Dan.2.5#16=L	נְוָלִ֥י	ne.va.Li	a refuse-heap	{H5122}	ANcbsa			H5122			{H5122=נְוָלוּ=dunghill}					
+Dan.2.5#17=L	יִתְּשָׂמֽוּן\׃	yi.te.sa.Mun	they will be made	{H7761H}\H9016	AVui3mp			H7761H			{H7761H=שׂוּם=: put»to set:2_: put;_give}\H9016=׃=verseEnd					
+																
+# Mal.4.1 (Heb: 3.19)	ki- (כִּֽי־)	hi.Neh (הִנֵּ֤ה)	hai.yOm (הַיּוֹם֙)	Ba' (בָּ֔א)	bo.'Er (בֹּעֵ֖ר)	ka.ta.Nur (כַּתַּנּ֑וּר)	ve.ha.Yu (וְהָי֨וּ)	khol- (כָל־)	ze.Dim (זֵדִ֜ים)	ve.khol (וְכָל־)						
+#_Translation	for	here!	the/ day	[is] coming	burning	like <the>/ furnace	and/ they will be	all	arrogant [people]	and/ every						
+#_Word+Grammar	H3588A=HTc	H2009=HTj	H9009/H3117G=HTd/Ncmsa	H0935G=HVqrmsa	H1197A=HVqrmsa	H9004/H8574H=HRd/Ncmsa	H9001/H1961=Hc/Vqq3cp	H3605=HNcmsc	H2086=HAampa	H9002/H3605=HC/Ncmsc						
+#_Significant variant																
+#_Mal.4.1 (Heb: 3.19)	'o.Seh (עֹשֵׂ֤ה)	rish.'Ah (רִשְׁעָה֙)	Kash (קַ֔שׁ)	ve.li.Hat (וְלִהַ֨ט)	'o.Tam (אֹתָ֜ם)	hai.Yom (הַיּ֣וֹם)	ha.Ba' (הַבָּ֗א)	'a.Mar (אָמַר֙)	Yah.weh (יְהוָ֣ה)	tze.va.'ot (צְבָא֔וֹת)						
+#_Translation	[one who] does	<of> wickedness	stubble	and/ it will set ablaze	<obj.>/ them	the/ day	<the>/ coming	he says	Yahweh	of hosts						
+#_Word+Grammar	H6213J=HVqrmsc	H7564=HNcfsa	H7179=HNcmsa	H9001/H3857=Hc/Vpq3ms	H0853/H9038=HTo/Sp3mp	H9009/H3117G=HTd/Ncmsa	H9009/H0935G=HTd/Vqrmsa	H0559=HVqp3ms	H3068G=HNpt	H6635B=HNcfpa						
+#_Significant variant																
+#_Mal.4.1 (Heb: 3.19)	'a.Sher (אֲשֶׁ֛ר)	lo'- (לֹא־)	ya.'a.Zo (יַעֲזֹ֥ב)	la.Hem (לָהֶ֖ם)	Sho.resh (שֹׁ֥רֶשׁ)	ve.'a.Naf (וְעָנָֽף׃)										
+#_Translation	that	not	it will leave	for/ them	root	and/ branch										
+#_Word+Grammar	H0834A=HTr	H3808=HTn	H5800A=HVqi3ms	H9005/H9038=HR/Sp3mp	H8328=HNcmsa	H9002/H6057=HC/Ncmsa										
+#_Significant variant																
+																
+Eng (Heb) Ref & Type	Hebrew	Transliteration	Translation	dStrongs	Grammar	Meaning Variants	Spelling Variants	Root dStrong+Instance	Alternative Strongs+Instance	Conjoin word	Expanded Strong tags					
+Mal.4.1(3.19)#01=L	כִּֽי\־	ki-	for	{H3588A}\H9014	HTc			H3588A			{H3588A=כִּי=for}\H9014=־=link					
+Mal.4.1(3.19)#02=L	הִנֵּ֤ה	hi.Neh	here!	{H2009}	HTj			H2009			{H2009=הִנֵּה=behold}					
+Mal.4.1(3.19)#03=L	הַ/יּוֹם֙	hai./yOm	the/ day	H9009/{H3117G}	HTd/Ncmsa			H3117G_A			H9009=ה=the/{H3117G=יוֹם=: day»day;_when:1_day;_when;_period}					
+Mal.4.1(3.19)#04=L	בָּ֔א	Ba'	[is] coming	{H0935G}	HVqrmsa			H0935G_A			{H0935G=בּוֹא=: come»to come (in):1_come;_go_in}					
+Mal.4.1(3.19)#05=L	בֹּעֵ֖ר	bo.'Er	burning	{H1197A}	HVqrmsa			H1197A			{H1197A=בָּעַר=: burn»to burn:1_burn;_ignite}					
+Mal.4.1(3.19)#06=L	כַּ/תַּנּ֑וּר	ka./ta.Nur	like <the>/ furnace	H9004/{H8574H}	HRd/Ncmsa			H8574H			H9004=כ=like/{H8574H=תַּנּוּר=oven}					
+Mal.4.1(3.19)#07=L	וְ/הָי֨וּ	ve./ha.Yu	and/ they will be	H9001/{H1961}	Hc/Vqq3cp			H1961			H9001=ו=&/{H1961=הָיָה=to be}					
+Mal.4.1(3.19)#08=L	כָל\־	khol-	all	{H3605}\H9014	HNcmsc			H3605_A			{H3605=כֹּל=all}\H9014=־=link					
+Mal.4.1(3.19)#09=L	זֵדִ֜ים	ze.Dim	arrogant [people]	{H2086}	HAampa			H2086			{H2086=זֵד=arrogant}					
+Mal.4.1(3.19)#10=L	וְ/כָל\־	ve./khol	and/ every	H9002/{H3605}\H9014	HC/Ncmsc			H3605_B			H9002=ו=and/{H3605=כֹּל=all}\H9014=־=link					
+Mal.4.1(3.19)#11=L	עֹשֵׂ֤ה	'o.Seh	[one who] does	{H6213J}	HVqrmsc			H6213J			{H6213J=עָשָׂה=: [do](ACTION)»to make:4_[do](ACTION)}					
+Mal.4.1(3.19)#12=L	רִשְׁעָה֙	rish.'Ah	<of> wickedness	{H7564}	HNcfsa			H7564			{H7564=רִשְׁעָה=wickedness}					
+Mal.4.1(3.19)#13=L	קַ֔שׁ	Kash	stubble	{H7179}	HNcmsa			H7179			{H7179=קַשׁ=stubble}					
+Mal.4.1(3.19)#14=L	וְ/לִהַ֨ט	ve./li.Hat	and/ it will set ablaze	H9001/{H3857}	Hc/Vpq3ms			H3857			H9001=ו=&/{H3857=לָהַט=to kindle}					
+Mal.4.1(3.19)#15=L	אֹתָ֜/ם	'o.Ta/m	<obj.>/ them	{H0853}/H9038	HTo/Sp3mp			H0853			{H0853=אֵת=[Obj.]}/H9038=Op3m=them					
+Mal.4.1(3.19)#16=L	הַ/יּ֣וֹם	hai./Yom	the/ day	H9009/{H3117G}	HTd/Ncmsa			H3117G_B			H9009=ה=the/{H3117G=יוֹם=: day»day;_when:1_day;_when;_period}					
+Mal.4.1(3.19)#17=L	הַ/בָּ֗א	ha./Ba'	<the>/ coming	H9009/{H0935G}	HTd/Vqrmsa			H0935G_B			H9009=ה=the/{H0935G=בּוֹא=: come»to come (in):1_come;_go_in}					
+Mal.4.1(3.19)#18=L	אָמַר֙	'a.Mar	he says	{H0559}	HVqp3ms			H0559			{H0559=אָמַר=to say}					
+Mal.4.1(3.19)#19=L	יְהוָ֣ה	Yah.weh	Yahweh	{H3068G}	HNpt			H3068G			{H3068G=יהוה=LORD»LORD@Gen.1.1-Heb}					
+Mal.4.1(3.19)#20=L	צְבָא֔וֹת	tze.va.'ot	of hosts	{H6635B}	HNcfpa			H6635B			{H6635B=צָבָא=Hosts»LORD@Gen.1.1-Heb}					
+Mal.4.1(3.19)#21=L	אֲשֶׁ֛ר	'a.Sher	that	{H0834A}	HTr			H0834A			{H0834A=אֲשֶׁר=which}					
+Mal.4.1(3.19)#22=L	לֹא\־	lo'-	not	{H3808}\H9014	HTn			H3808			{H3808=לֹא=not}\H9014=־=link					
+Mal.4.1(3.19)#23=L	יַעֲזֹ֥ב	ya.'a.Zo	it will leave	{H5800A}	HVqi3ms			H5800A			{H5800A=עָזַב=: forsake»to leave:1_forsake}					
+Mal.4.1(3.19)#24=L	לָ/הֶ֖ם	la./Hem	for/ them	H9005/{H9038}	HR/Sp3mp			H9038			H9005=ל=to/{H9038=Op3m=them}					
+Mal.4.1(3.19)#25=L	שֹׁ֥רֶשׁ	Sho.resh	root	{H8328}	HNcmsa			H8328			{H8328=שֹׁ֫רֶשׁ=root}					
+Mal.4.1(3.19)#26=L	וְ/עָנָֽף\׃	ve./'a.Naf	and/ branch	H9002/{H6057}\H9016	HC/Ncmsa			H6057			H9002=ו=and/{H6057=עָנָף=branch}\H9016=׃=verseEnd					
+																
+# Mal.4.2 (Heb: 3.20)	ve.za.re.Chah (וְזָרְחָ֨ה)	la.Khem (לָכֶ֜ם)	yir.'Ei (יִרְאֵ֤י)	she.Mi (שְׁמִי֙)	She.mesh (שֶׁ֣מֶשׁ)	tze.da.Kah (צְדָקָ֔ה)	u.mar.Pe' (וּמַרְפֵּ֖א)	bikh.na.Fei.ha (בִּכְנָפֶ֑יהָ)	vi.tza.Tem (וִֽיצָאתֶ֥ם)	u.fish.Tem (וּפִשְׁתֶּ֖ם)						
+#_Translation	and/ it will rise	for/ you	[those] fearing	<of> name/ my	a sun of	righteousness	and/ healing	[will be] in/ wings/ its	and/ you will go out	and/ you will skip						
+#_Word+Grammar	H9001/H2224=Hc/Vqq3fs	H9005/H9036=HR/Sp2mp	H3373=HAampc	H8034/H9020=HNcmsc/Sp1bs	H8121=HNcbsc	H6666=HNcfsa	H9002/H4832=HC/Ncmsa	H9003/H3671/H9024=HR/Ncfdc/Sp3fs	H9001/H3318G=Hc/Vqq2mp	H9001/H6335A=Hc/Vqq2mp						
+#_Significant variant																
+#_Mal.4.2 (Heb: 3.20)	ke.'eg.Lei (כְּעֶגְלֵ֥י)	mar.Bek (מַרְבֵּֽק׃)														
+#_Translation	like/ calves of	[the] stall														
+#_Word+Grammar	H9004/H5695=HR/Ncmpc	H4770=HNcmsa														
+#_Significant variant																
+																
+Eng (Heb) Ref & Type	Hebrew	Transliteration	Translation	dStrongs	Grammar	Meaning Variants	Spelling Variants	Root dStrong+Instance	Alternative Strongs+Instance	Conjoin word	Expanded Strong tags					
+Mal.4.2(3.20)#01=L	וְ/זָרְחָ֨ה	ve./za.re.Chah	and/ it will rise	H9001/{H2224}	Hc/Vqq3fs			H2224			H9001=ו=&/{H2224=זָרַח=to rise}					
+Mal.4.2(3.20)#02=L	לָ/כֶ֜ם	la./Khem	for/ you	H9005/{H9036}	HR/Sp2mp			H9036			H9005=ל=to/{H9036=Op2m=you}					
+Mal.4.2(3.20)#03=L	יִרְאֵ֤י	yir.'Ei	[those] fearing	{H3373}	HAampc			H3373			{H3373=יָרֵא=afraid}					
+Mal.4.2(3.20)#04=L	שְׁמִ/י֙	she.M/i	<of> name/ my	{H8034}/H9020	HNcmsc/Sp1bs			H8034			{H8034=שֵׁם=name}/H9020=Ps1c=my					
+Mal.4.2(3.20)#05=L	שֶׁ֣מֶשׁ	She.mesh	a sun of	{H8121}	HNcbsc			H8121			{H8121=שֶׁ֫מֶשׁ=sun}					
+Mal.4.2(3.20)#06=L	צְדָקָ֔ה	tze.da.Kah	righteousness	{H6666}	HNcfsa			H6666			{H6666=צְדָקָה=righteousness}					
+Mal.4.2(3.20)#07=L	וּ/מַרְפֵּ֖א	u./mar.Pe'	and/ healing	H9002/{H4832}	HC/Ncmsa			H4832			H9002=ו=and/{H4832=מַרְפֵּא=healing}					
+Mal.4.2(3.20)#08=L	בִּ/כְנָפֶ֑י/הָ	bi/kh.na.Fei./ha	[will be] in/ wings/ its	H9003/{H3671}/H9024	HR/Ncfdc/Sp3fs			H3671			H9003=ב=in/{H3671=כָּנָף=wing}/H9024=Ps3f=her					
+Mal.4.2(3.20)#09=L	וִֽ/יצָאתֶ֥ם	vi./tza.Tem	and/ you will go out	H9001/{H3318G}	Hc/Vqq2mp			H3318G			H9001=ו=&/{H3318G=יָצָא=: come»to come out:1_come;_go_out;_escape}					
+Mal.4.2(3.20)#10=L	וּ/פִשְׁתֶּ֖ם	u./fish.Tem	and/ you will skip	H9001/{H6335A}	Hc/Vqq2mp			H6335A			H9001=ו=&/{H6335A=פּוּשׁ=to leap}					
+Mal.4.2(3.20)#11=L	כְּ/עֶגְלֵ֥י	ke./'eg.Lei	like/ calves of	H9004/{H5695}	HR/Ncmpc			H5695			H9004=כ=like/{H5695=עֵ֫גֶל=calf}					
+Mal.4.2(3.20)#12=L	מַרְבֵּֽק\׃	mar.Bek	[the] stall	{H4770}\H9016	HNcmsa			H4770			{H4770=מַרְבֵּק=stall}\H9016=׃=verseEnd					
+																
+# Mal.4.3 (Heb: 3.21)	ve.'a.so.Tem (וְעַסּוֹתֶ֣ם)	re.sha.'Im (רְשָׁעִ֔ים)	ki- (כִּֽי־)	yih.Yu (יִהְי֣וּ)	'E.fer (אֵ֔פֶר)	Ta.chat (תַּ֖חַת)	ka.Pot (כַּפּ֣וֹת)	rag.lei.Khem (רַגְלֵיכֶ֑ם)	bai.yOm (בַּיּוֹם֙)	'a.Sher (אֲשֶׁ֣ר)						
+#_Translation	and/ you will tread down	wicked [people]	for	they will be	ash[es]	under	[the] soles of	feet/ your	on the/ day	when						
+#_Word+Grammar	H9001/H6072=Hc/Vqq2mp	H7563=HNcmpa	H3588A=HTc	H1961=HVqi3mp	H0665=HNcmsa	H8478G=HNcmsc	H3709H=HNcfpc	H7272/H9026=HNcfdc/Sp2mp	H9003/H3117G=HRd/Ncmsa	H0834A=HTr						
+#_Significant variant																
+#_Mal.4.3 (Heb: 3.21)	'a.Ni (אֲנִ֣י)	'o.Seh (עֹשֶׂ֔ה)	'a.Mar (אָמַ֖ר)	Yah.weh (יְהוָ֥ה)	tze.va.'ot (צְבָאֽוֹת׃ פ)											
+#_Translation	I	[will be] acting	he says	Yahweh	of hosts											
+#_Word+Grammar	H0589=HPp1bs	H6213A=HVqrmsa	H0559=HVqp3ms	H3068G=HNpt	H6635B\ =HNcfpa											
+#_Significant variant																
+																
+Eng (Heb) Ref & Type	Hebrew	Transliteration	Translation	dStrongs	Grammar	Meaning Variants	Spelling Variants	Root dStrong+Instance	Alternative Strongs+Instance	Conjoin word	Expanded Strong tags					
+Mal.4.3(3.21)#01=L	וְ/עַסּוֹתֶ֣ם	ve./'a.so.Tem	and/ you will tread down	H9001/{H6072}	Hc/Vqq2mp			H6072			H9001=ו=&/{H6072=עָסַס=to press}					
+Mal.4.3(3.21)#02=L	רְשָׁעִ֔ים	re.sha.'Im	wicked [people]	{H7563}	HNcmpa			H7563			{H7563=רָשָׁע=wicked}					
+Mal.4.3(3.21)#03=L	כִּֽי\־	ki-	for	{H3588A}\H9014	HTc			H3588A			{H3588A=כִּי=for}\H9014=־=link					
+Mal.4.3(3.21)#04=L	יִהְי֣וּ	yih.Yu	they will be	{H1961}	HVqi3mp			H1961			{H1961=הָיָה=to be}					
+Mal.4.3(3.21)#05=L	אֵ֔פֶר	'E.fer	ash[es]	{H0665}	HNcmsa			H0665			{H0665=אֵ֫פֶר=ashes}					
+Mal.4.3(3.21)#06=L	תַּ֖חַת	Ta.chat	under	{H8478G}	HNcmsc			H8478G			{H8478G=תַּחַת=: under»underneath:1_under;_below}					
+Mal.4.3(3.21)#07=L	כַּפּ֣וֹת	ka.Pot	[the] soles of	{H3709H}	HNcfpc			H3709H			{H3709H=כַּף=: sole»palm:2_sole;_paw}					
+Mal.4.3(3.21)#08=L	רַגְלֵי/כֶ֑ם	rag.lei./Khem	feet/ your	{H7272}/H9026	HNcfdc/Sp2mp			H7272			{H7272=רֶ֫גֶל=foot}/H9026=Pp2m=your					
+Mal.4.3(3.21)#09=L	בַּ/יּוֹם֙	ba/i.yOm	on the/ day	H9003/{H3117G}	HRd/Ncmsa			H3117G			H9003=ב=in/{H3117G=יוֹם=: day»day;_when:1_day;_when;_period}					
+Mal.4.3(3.21)#10=L	אֲשֶׁ֣ר	'a.Sher	when	{H0834A}	HTr			H0834A			{H0834A=אֲשֶׁר=which}					
+Mal.4.3(3.21)#11=L	אֲנִ֣י	'a.Ni	I	{H0589}	HPp1bs			H0589			{H0589=אֲנִי, אָֽנֹכִ֫י=I}					
+Mal.4.3(3.21)#12=L	עֹשֶׂ֔ה	'o.Seh	[will be] acting	{H6213A}	HVqrmsa			H6213A			{H6213A=עָשָׂה=: do»to make:2_do;_perform}					
+Mal.4.3(3.21)#13=L	אָמַ֖ר	'a.Mar	he says	{H0559}	HVqp3ms			H0559			{H0559=אָמַר=to say}					
+Mal.4.3(3.21)#14=L	יְהוָ֥ה	Yah.weh	Yahweh	{H3068G}	HNpt			H3068G			{H3068G=יהוה=LORD»LORD@Gen.1.1-Heb}					
+Mal.4.3(3.21)#15=L	צְבָאֽוֹת\׃\ \פ	tze.va.'ot	of hosts	{H6635B}\H9016\ \H9017	HNcfpa			H6635B			{H6635B=צָבָא=Hosts»LORD@Gen.1.1-Heb}\H9016=׃=verseEnd\ \H9017=פ=para					
+																
+# Mal.4.4 (Heb: 3.22)	zikh.Ru (זִכְר֕וּ)	to.Rat (תּוֹרַ֖ת)	mo.Sheh (מֹשֶׁ֣ה)	'av.Di (עַבְדִּ֑י)	'a.Sher (אֲשֶׁר֩)	tzi.Vi.ti (צִוִּ֨יתִי)	'o.To (אוֹת֤וֹ)	ve.cho.Rev (בְחֹרֵב֙)	'al- (עַל־)	kol- (כָּל־)						
+#_Translation	remember	[the] instruction of	Moses	servant/ my	which	I commanded	<obj.>/ him	at/ Horeb	on	all						
+#_Word+Grammar	H2142=HVqv2mp	H8451=HNcfsc	H4872=HNpm	H5650/H9020=HNcmsc/Sp1bs	H0834A=HTr	H6680=HVpp1cs	H0853/H9033=HTo/Sp3ms	H9003/H2722=HR/Npl	H5921A=HR	H3605=HNcmsc						
+#_Significant variant																
+#_Mal.4.4 (Heb: 3.22)	Yis.ra.'El (יִשְׂרָאֵ֔ל)	chu.Kim (חֻקִּ֖ים)	u.mish.pa.Tim (וּמִשְׁפָּטִֽים׃)													
+#_Translation	Israel	statutes	and/ judgments													
+#_Word+Grammar	H3478=HNpl	H2706G=HNcmpa	H9002/H4941G=HC/Ncmpa													
+#_Significant variant																
+																
+Eng (Heb) Ref & Type	Hebrew	Transliteration	Translation	dStrongs	Grammar	Meaning Variants	Spelling Variants	Root dStrong+Instance	Alternative Strongs+Instance	Conjoin word	Expanded Strong tags					
+Mal.4.4(3.22)#01=L	זִכְר֕וּ	zikh.Ru	remember	{H2142}	HVqv2mp			H2142			{H2142=זָכַר=to remember}					
+Mal.4.4(3.22)#02=L	תּוֹרַ֖ת	to.Rat	[the] instruction of	{H8451}	HNcfsc			H8451			{H8451=תּוֹרָה=instruction}					
+Mal.4.4(3.22)#03=L	מֹשֶׁ֣ה	mo.Sheh	Moses	{H4872}	HNpm			H4872			{H4872=מֹשֶׁה=Moses»Moses@Exo.2.10-Rev}					
+Mal.4.4(3.22)#04=L	עַבְדִּ֑/י	'av.D/i	servant/ my	{H5650}/H9020	HNcmsc/Sp1bs			H5650			{H5650=עֶ֫בֶד=servant;_slave}/H9020=Ps1c=my					
+Mal.4.4(3.22)#05=L	אֲשֶׁר֩	'a.Sher	which	{H0834A}	HTr			H0834A			{H0834A=אֲשֶׁר=which}					
+Mal.4.4(3.22)#06=L	צִוִּ֨יתִי	tzi.Vi.ti	I commanded	{H6680}	HVpp1cs			H6680			{H6680=צָוָה=to command}					
+Mal.4.4(3.22)#07=L	אוֹת֤/וֹ	'o.T/o	<obj.>/ him	{H0853}/H9033	HTo/Sp3ms			H0853			{H0853=אֵת=[Obj.]}/H9033=Os3m=him					
+Mal.4.4(3.22)#08=L	בְ/חֹרֵב֙	ve./cho.Rev	at/ Horeb	H9003/{H2722}	HR/Npl			H2722			H9003=ב=in/{H2722=חֹרֵב=Horeb»Sinai@Exo.16.1-Gal}					
+Mal.4.4(3.22)#09=L	עַל\־	'al-	on	{H5921A}\H9014	HR			H5921A			{H5921A=עַל=upon}\H9014=־=link					
+Mal.4.4(3.22)#10=L	כָּל\־	kol-	all	{H3605}\H9014	HNcmsc			H3605			{H3605=כֹּל=all}\H9014=־=link					
+Mal.4.4(3.22)#11=L	יִשְׂרָאֵ֔ל	Yis.ra.'El	Israel	{H3478}	HNpl			H3478			{H3478=יִשְׂרָאֵל=Israel»Israel@Gen.25.26-Rev}					
+Mal.4.4(3.22)#12=L	חֻקִּ֖ים	chu.Kim	statutes	{H2706G}	HNcmpa			H2706G			{H2706G=חֹק=: decree»statute:1_decree}					
+Mal.4.4(3.22)#13=L	וּ/מִשְׁפָּטִֽים\׃	u./mish.pa.Tim	and/ judgments	H9002/{H4941G}\H9016	HC/Ncmpa			H4941G			H9002=ו=and/{H4941G=מִשְׁפָּט=: judgement»justice:1_judgement;_punishment}\H9016=׃=verseEnd					
+																
+# Mal.4.5 (Heb: 3.23)	hi.Neh (הִנֵּ֤ה)	'a.no.Khi (אָֽנֹכִי֙)	sho.Le.ach (שֹׁלֵ֣חַ)	la.Khem (לָכֶ֔ם)	'et (אֵ֖ת)	'e.li.Yah (אֵלִיָּ֣ה)	ha.na.Vi' (הַנָּבִ֑יא)	lif.Nei (לִפְנֵ֗י)	Bo' (בּ֚וֹא)	Yom (י֣וֹם)						
+#_Translation	here!	I	[am] about to send	to/ you	<obj.>	Elijah	the/ prophet	<to>/ before	comes	[the] day of						
+#_Word+Grammar	H2009=HTj	H0595=HPp1bs	H7971G=HVqrmsa	H9005/H9036=HR/Sp2mp	H0853=HTo	H0452G=HNpm	H9009/H5030=HTd/Ncmsa	H9005/H6440G=HR/Ncmpc	H0935G=HVqcc	H3117G=HNcmsc						
+#_Significant variant																
+#_Mal.4.5 (Heb: 3.23)	Yah.weh (יְהוָ֔ה)	ha.ga.Dol (הַגָּד֖וֹל)	ve.ha.no.Ra' (וְהַנּוֹרָֽא׃)													
+#_Translation	Yahweh	<the>/ great	and/ <the>/ awesome													
+#_Word+Grammar	H3068G=HNpt	H9009/H1419A=HTd/Aamsa	H9002/H9009/H3372G=HC/Td/VNrmsa													
+#_Significant variant																
+																
+Eng (Heb) Ref & Type	Hebrew	Transliteration	Translation	dStrongs	Grammar	Meaning Variants	Spelling Variants	Root dStrong+Instance	Alternative Strongs+Instance	Conjoin word	Expanded Strong tags					
+Mal.4.5(3.23)#01=L	הִנֵּ֤ה	hi.Neh	here!	{H2009}	HTj			H2009			{H2009=הִנֵּה=behold}					
+Mal.4.5(3.23)#02=L	אָֽנֹכִי֙	'a.no.Khi	I	{H0595}	HPp1bs			H0595			{H0595=אָֽנֹכִ֫י=I}					
+Mal.4.5(3.23)#03=L	שֹׁלֵ֣חַ	sho.Le.ach	[am] about to send	{H7971G}	HVqrmsa			H7971G			{H7971G=שָׁלַח=: depart»to send:1_depart;_send}					
+Mal.4.5(3.23)#04=L	לָ/כֶ֔ם	la./Khem	to/ you	H9005/{H9036}	HR/Sp2mp			H9036			H9005=ל=to/{H9036=Op2m=you}					
+Mal.4.5(3.23)#05=L	אֵ֖ת	'et	<obj.>	{H0853}	HTo			H0853			{H0853=אֵת=[Obj.]}					
+Mal.4.5(3.23)#06=L	אֵלִיָּ֣ה	'e.li.Yah	Elijah	{H0452G}	HNpm			H0452G			{H0452G=אֵלִיָּה=Elijah»Elijah@1Ki.17.1-Jas}					
+Mal.4.5(3.23)#07=L	הַ/נָּבִ֑יא	ha./na.Vi'	the/ prophet	H9009/{H5030}	HTd/Ncmsa			H5030			H9009=ה=the/{H5030=נָבִיא=prophet}					
+Mal.4.5(3.23)#08=L	לִ/פְנֵ֗י	li/f.Nei	<to>/ before	H9005/{H6440G}	HR/Ncmpc			H6440G			H9005=ל=to/{H6440G=פָּנֶה=: before»face:2_before;_to;_front}					
+Mal.4.5(3.23)#09=L	בּ֚וֹא	Bo'	comes	{H0935G}	HVqcc			H0935G			{H0935G=בּוֹא=: come»to come (in):1_come;_go_in}					
+Mal.4.5(3.23)#10=L	י֣וֹם	Yom	[the] day of	{H3117G}	HNcmsc			H3117G			{H3117G=יוֹם=: day»day;_when:1_day;_when;_period}					
+Mal.4.5(3.23)#11=L	יְהוָ֔ה	Yah.weh	Yahweh	{H3068G}	HNpt			H3068G			{H3068G=יהוה=LORD»LORD@Gen.1.1-Heb}					
+Mal.4.5(3.23)#12=L	הַ/גָּד֖וֹל	ha./ga.Dol	<the>/ great	H9009/{H1419A}	HTd/Aamsa			H1419A			H9009=ה=the/{H1419A=גַּל=: large»great:1_large}					
+Mal.4.5(3.23)#13=L	וְ/הַ/נּוֹרָֽא\׃	ve./ha./no.Ra'	and/ <the>/ awesome	H9002/H9009/{H3372G}\H9016	HC/Td/VNrmsa			H3372G			H9002=ו=and/H9009=ה=the/{H3372G=יָרֵא=: frightening(DANGER)»to fear:1_fear}\H9016=׃=verseEnd					
+																
+# Mal.4.6 (Heb: 3.24)	ve.he.Shiv (וְהֵשִׁ֤יב)	lev- (לֵב־)	'a.Vot (אָבוֹת֙)	'al- (עַל־)	ba.Nim (בָּנִ֔ים)	ve.Lev (וְלֵ֥ב)	ba.Nim (בָּנִ֖ים)	'al- (עַל־)	'a.vo.Tam (אֲבוֹתָ֑ם)	pen- (פֶּן־)						
+#_Translation	and/ he will turn back	[the] heart of	fathers	to	sons	and/ [the] heart of	sons	to	fathers/ their	lest						
+#_Word+Grammar	H9001/H7725I=Hc/Vhq3ms	H3820A=HNcmsc	H0001G=HNcfpa	H5921A=HR	H1121A=HNcmpa	H9002/H3820A=HC/Ncmsc	H1121A=HNcmpa	H5921A=HR	H0001G/H9028=HNcfpc/Sp3mp	H6435=HTc						
+#_Significant variant																
+#_Mal.4.6 (Heb: 3.24)	'a.Vo' (אָב֕וֹא)	ve.hi.kei.Ti (וְהִכֵּיתִ֥י)	'et- (אֶת־)	ha.'A.retz (הָאָ֖רֶץ)	Che.rem (חֵֽרֶם׃)											
+#_Translation	I should come	and/ I will strike	<obj.>	the/ land	total destruction											
+#_Word+Grammar	H0935G=HVqi1cs	H9001/H5221=Hc/Vhq1cs	H0853=HTo	H9009/H0776G=HTd/Ncfsa	H2764A=HNcmsa											
+#_Significant variant																
+																
+Eng (Heb) Ref & Type	Hebrew	Transliteration	Translation	dStrongs	Grammar	Meaning Variants	Spelling Variants	Root dStrong+Instance	Alternative Strongs+Instance	Conjoin word	Expanded Strong tags					
+Mal.4.6(3.24)#01=L	וְ/הֵשִׁ֤יב	ve./he.Shiv	and/ he will turn back	H9001/{H7725I}	Hc/Vhq3ms			H7725I			H9001=ו=&/{H7725I=שׁוּב=: turn_back»to return:3_turn_back;_backslide}					
+Mal.4.6(3.24)#02=L	לֵב\־	lev-	[the] heart of	{H3820A}\H9014	HNcmsc			H3820A_A			{H3820A=לֵב=heart}\H9014=־=link					
+Mal.4.6(3.24)#03=L	אָבוֹת֙	'a.Vot	fathers	{H0001G}	HNcfpa			H0001G_A			{H0001G=אָב=father}					
+Mal.4.6(3.24)#04=L	עַל\־	'al-	to	{H5921A}\H9014	HR			H5921A_A			{H5921A=עַל=upon}\H9014=־=link					
+Mal.4.6(3.24)#05=L	בָּנִ֔ים	ba.Nim	sons	{H1121A}	HNcmpa			H1121A_A			{H1121A=בֵּן=: child»son:1_child;_son}					
+Mal.4.6(3.24)#06=L	וְ/לֵ֥ב	ve./Lev	and/ [the] heart of	H9002/{H3820A}	HC/Ncmsc			H3820A_B			H9002=ו=and/{H3820A=לֵב=heart}					
+Mal.4.6(3.24)#07=L	בָּנִ֖ים	ba.Nim	sons	{H1121A}	HNcmpa			H1121A_B			{H1121A=בֵּן=: child»son:1_child;_son}					
+Mal.4.6(3.24)#08=L	עַל\־	'al-	to	{H5921A}\H9014	HR			H5921A_B			{H5921A=עַל=upon}\H9014=־=link					
+Mal.4.6(3.24)#09=L	אֲבוֹתָ֑/ם	'a.vo.Ta/m	fathers/ their	{H0001G}/H9028	HNcfpc/Sp3mp			H0001G_B			{H0001G=אָב=father}/H9028=Pp3m=their					
+Mal.4.6(3.24)#10=L	פֶּן\־	pen-	lest	{H6435}\H9014	HTc			H6435			{H6435=פֶּן־=lest}\H9014=־=link					
+Mal.4.6(3.24)#11=L	אָב֕וֹא	'a.Vo'	I should come	{H0935G}	HVqi1cs			H0935G			{H0935G=בּוֹא=: come»to come (in):1_come;_go_in}					
+Mal.4.6(3.24)#12=L	וְ/הִכֵּיתִ֥י	ve./hi.kei.Ti	and/ I will strike	H9001/{H5221}	Hc/Vhq1cs			H5221			H9001=ו=&/{H5221=נָכָה=to smite}					
+Mal.4.6(3.24)#13=L	אֶת\־	'et-	<obj.>	{H0853}\H9014	HTo			H0853			{H0853=אֵת=[Obj.]}\H9014=־=link					
+Mal.4.6(3.24)#14=L	הָ/אָ֖רֶץ	ha./'A.retz	the/ land	H9009/{H0776G}	HTd/Ncfsa			H0776G			H9009=ה=the/{H0776G=אֶ֫רֶץ=: country;_planet»land:2_country;_planet}					
+Mal.4.6(3.24)#15=L	חֵֽרֶם\׃	Che.rem	total destruction	{H2764A}\H9016	HNcmsa			H2764A			{H2764A=חֵ֫רֶם=devoted thing}\H9016=׃=verseEnd					
+																

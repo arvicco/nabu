@@ -72,7 +72,11 @@ identity:
       # scroll (dss) is another witness and is absent. Miqra according to
       # the Masorah (mam) is a critical edition of the same work on the
       # Aleppo Codex — one text under the rule above, its own copy kept.
-      holders: [bhsa, oshb, mam]
+      # STEPBible's TAHOT is the Leningrad codex again (WLC 4.20 via
+      # OpenScriptures, corrected towards Leningrad — its header); it reads
+      # the Qere and adds marked restored and LXX-preserved words, so some
+      # of its verses differ.
+      holders: [bhsa, oshb, mam, stepbible-tahot]
 
     # -- classical works PROIEL holds (LASLA, GLAUx, ud's Perseus and the
     # Perseus Latin treebank by code: the treebank's urn and UD's sent_ids

@@ -3038,6 +3038,8 @@ sources:
     source_kind: scripture
   mam:
     source_kind: scripture   # Miqra according to the Masorah — every document a book of the Hebrew Bible
+  stepbible-tahot:
+    source_kind: scripture   # the tagged Hebrew Bible — every document an OT book
   peshitta:
     source_kind: scripture
   etcbc-targum:
