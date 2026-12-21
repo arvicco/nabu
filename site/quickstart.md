@@ -104,6 +104,14 @@ in all (sizes read {{ win.as_of }}), of which the first sync's place gazetteer i
    Trismegistos place file that has to be downloaded by hand — nothing
    fails without it. Later syncs never fetch the core set again.
 
+**Known limits on Windows.** A few upstreams publish file or folder names
+Windows cannot create (a name ending in a space or a dot, a colon, or a
+reserved device name such as `PRN` or `LPT2`). Their sync fails at the
+fetch on Windows:
+`stationers-register`, `corph` and `shabados` (git itself refuses their
+trees there), and `menotec`, `lexlep-words` and `vakk` (a handful of
+files each). Every other source is unaffected.
+
 From there the steps below apply unchanged (with `ruby bin/nabu`):
 `ruby bin/nabu quickstart` adds the starter shelf
 ({{ sizes.disk.starter_display }}), or enable and sync one source at a
