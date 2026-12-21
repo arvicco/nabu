@@ -142,6 +142,10 @@ class ProgressLineTest < Minitest::Test
   # writes "still running" lines to stderr while one statement holds the
   # process, without repeating the stage line stage_tick already printed;
   # the block's value passes through.
+  # sqlite3's SQLite3::ForkSafety warning, printed by a forked child that
+  # inherited a writable connection (lib/sqlite3/fork_safety.rb).
+  SQLITE_FORK_WARNING = /fork_safety\.rb:\d+: warning: Writable sqlite database connection\(s\) were inherited/
+
   def test_the_statement_seam_ticks_on_stderr_while_the_block_runs
     file = Tempfile.new("statement")
     file.sync = true
@@ -154,7 +158,11 @@ class ProgressLineTest < Minitest::Test
       42
     end
     $stderr = original
-    lines = File.read(file.path).lines(chomp: true)
+    # The forked child may also print sqlite3's own fork-safety warning
+    # (the gem's _fork hook, when the worker process holds a writable test
+    # connection). That line is the gem's, not the seam's: every OTHER line
+    # must be a tick.
+    lines = File.read(file.path).lines(chomp: true).grep_v(SQLITE_FORK_WARNING)
 
     assert_equal 42, value
     refute_empty lines
