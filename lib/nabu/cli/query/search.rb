@@ -131,7 +131,10 @@ module Nabu
       token count and first attestation. Words AND, "phrase", word* prefix;
       case- and diacritic-insensitive (konig finds König). Composes with
       --lang/--source/--axis/--license/--limit only; built by the reference
-      rebuild (or `bundle exec rake index:glosses`).
+      rebuild (or `bundle exec rake index:glosses`). With --lang, a closing
+      line adds the DICTIONARY headwords defined with WORD (the ORACC
+      glossaries' guide words and senses among them: malku for "king");
+      `nabu define --meaning WORD --lang L` lists them in full.
 
       GLOSS LINES (--gloss-lines QUERY): the CONTENT search of those same
       token glosses, one hit per PASSAGE. Each passage's glosses are read
@@ -1894,6 +1897,7 @@ module Nabu
                                       sources: axis_slugs, limit: options[:limit].to_i)
         print_gloss_results(results, gloss: gloss.strip, scope: searcher.scope, axis: axis_names,
                                      incomplete: searcher.incomplete_hint)
+        print_gloss_dictionary_block(gloss.strip)
         print_display_footer
       rescue Nabu::Query::GlossSearch::IndexMissing => e
         raise Thor::Error, "search: #{e.message}"

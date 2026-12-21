@@ -201,6 +201,24 @@ module Nabu
       and the header says that looser key answered. `nabu show URN --roots`
       lists a Quranic passage's tokens with the root each steps to.
 
+      --meaning WORD --lang L looks up BY MEANING: the headwords of L
+      whose definition carries WORD — "which Akkadian words mean king"
+      (šarru, malku), "which Greek headwords are defined as anger" (χόλος,
+      μῆνις, ὀργή). What is read is each entry's short gloss and the first
+      lines of its body (its leading senses), never the citation run deep
+      in an article; WORD matches whole words, case and diacritics folded
+      ("king" never finds "kingship"). Headwords print one line each, with
+      every dictionary that carries the word, in three tiers: DEFINED AS
+      (the gloss's first sense or the first numbered sense IS the word —
+      ORACC's malku ‘prince’ whose sense 1 is king), AMONG THE SENSES
+      (‘wrath, anger’; a verb's ‘to anger’), and MENTIONS (‘vehement
+      anger’, ‘N. of a king’). The closing line names the dictionaries
+      searched and how many matched: dictionaries define in their own
+      language (Bailly French, PW German), so an English word is honestly
+      a miss there. --lang is required (one language's shelf, its stage
+      glossaries included — akk reaches ORACC's akk-x-neoass); --limit caps
+      the headwords, --long lists them all.
+
       Examples:
         nabu define μῆνις              # LSJ: wrath — with Il. 1.1 resolved
         nabu define λόγος              # the long one, whole
@@ -213,6 +231,8 @@ module Nabu
         nabu define 経 --facet domain=Buddhism  # JMdict's Buddhist-domain senses only
         nabu define --root rHm         # Lane's رحم article (QAC Buckwalter root)
         nabu define --root ʿlm         # the same lookup from a DMG root
+        nabu define --meaning king --lang akk    # šarru, malku … — words that MEAN king
+        nabu define --meaning anger --lang grc   # χόλος, μῆνις, ὀργή …
     HELP
     option :lang, type: :string,
                   desc: "Restrict to one dictionary language (any language on the live " \
@@ -237,8 +257,14 @@ module Nabu
                         "or DMG (rḥm): the entries Lane files under it"
     option :scheme, type: :string, enum: %w[buckwalter dmg arabic],
                     desc: "With --root: the root's notation (default: detected from its characters)"
+    option :meaning, type: :string, banner: "WORD",
+                     desc: "Look up by MEANING instead of a headword: the --lang headwords whose short gloss or " \
+                           "leading senses carry WORD (whole word) — defined as WORD first, then among the " \
+                           "senses, then mentions; needs --lang"
     def define(*lemma_parts)
       lemma = lemma_parts.join(" ").strip
+      return define_by_meaning(options[:meaning], lemma: lemma) if options[:meaning]
+
       root = options[:root].to_s.strip
       raise Thor::Error, "define: give a lemma or --root, not both" if !root.empty? && !lemma.empty?
       raise Thor::Error, "define: --scheme needs --root" if options[:scheme] && root.empty?

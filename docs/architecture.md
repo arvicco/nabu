@@ -1566,6 +1566,31 @@ root-bearing tokens; Corpus Coranicum 1,636 of 1,697 (1,580 + 56), 99.03%
 of 46,079 — its residue is mostly upstream non-root analyses (pronoun
 "roots", vowel-bearing forms) and roots the digitized Lane lacks.
 
+**Lookup by meaning.** `nabu define --meaning WORD --lang L` runs the shelf
+in reverse: the headwords of L whose definition carries WORD ("which
+Akkadian words mean king" → šarru, malku). `Query::MeaningLookup` reads
+two catalog columns per entry — the stored short `gloss` and the HEAD of
+the `body` (its first six lines, each cut at 240 characters: the leading
+senses, never an article's citation run) — and ranks each entry into one
+of three tiers: DEFINED (the gloss's first sense, or the body's first
+numbered sense line, IS the word, articles dropped), SENSE (one whole
+sense of either; a verb's "to anger" lands here) and MENTION (the word
+inside a sense). Matching is whole-word over the generic fold
+(`Normalize.search_form` with no language — the defining language is a
+metalanguage); entries group by folded headword across dictionaries. It is
+a QUERY-TIME scan with no derived lane: scoped to one language's
+dictionaries (its alias codes and its `-x-` stage tags — akk reaches the
+ORACC stage glossaries), pre-filtered by an SQL LIKE on gloss and body
+head, so the cost is bounded by that shelf (measured 2026-12-21: under
+0.2 s for akk's 207 glossaries, ~1.3 s in-process for san's 970k entries
+and the commonest word); `--lang` is therefore required. The coverage
+line names every dictionary searched and how many matched — a dictionary
+defining in French or German honestly misses an English word. `search
+--gloss WORD --lang L` closes with the same lookup's leading headwords.
+A full-text lane over glosses and body heads (one FTS5 row per entry,
+fulltext.sqlite3, derived like the other lanes) is the upgrade if a
+whole-shelf, language-free meaning search is ever wanted.
+
 ## 12. The reconstruction shelf — the comparativist's crosswalk (P14-1)
 
 `nabu etym богъ --lang chu` walks from an attested lemma to its
