@@ -81,8 +81,10 @@ module Nabu
     # is a config error, not a silent no-op. hgv-keywords and kr-subclass
     # read canonical sidecars; tlg-concordance reads the genre a TLG
     # author.work id carries in a witness corpus (folded by the WITNESS's
-    # own rule); document-title folds the document title itself.
-    WALKERS = %w[hgv-keywords kr-subclass tlg-concordance document-title].freeze
+    # own rule); document-title folds the document title itself;
+    # cdli-related reads the genre of the CDLI record a document links to
+    # (metadata "related"), folded by CDLI's own rule.
+    WALKERS = %w[hgv-keywords kr-subclass tlg-concordance document-title cdli-related].freeze
 
     attr_reader :classes, :split, :strip
 

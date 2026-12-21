@@ -327,12 +327,15 @@ document_facets(document_id, facet, value, ...)
    -- ruled source's genre-shaped facet (or applies its whole-source
    -- declaration) onto the ruled cross-corpus class list
    -- (config/kind_classes.yml + kind_map.yml), multi-label, raw
-   -- upstream value preserved per row. Two catalog-only walkers serve
+   -- upstream value preserved per row. Three catalog-only walkers serve
    -- sources with no genre field: `tlg-concordance` (a Greek CTS
    -- edition takes the genre glaux, diorisis or cllg-freed records for
    -- its TLG author.work id, folded by the witness's own rule; a
-   -- witness sync re-projects its targets) and `document-title` (the
-   -- title is the label — Corpus Corporum); behind `search --kind` (family
+   -- witness sync re-projects its targets), `document-title` (the
+   -- title is the label — Corpus Corporum) and `cdli-related` (a tablet
+   -- takes the genre of the CDLI record its metadata "related" links,
+   -- folded by CDLI's rule; a CDLI sync re-projects it — the MTAAC
+   -- gold corpus); behind `search --kind` (family
    -- prefix matching) and the show card's kind line. Rows arrive by
    -- TWO lanes (both Store::FacetBuilder, both drop-and-reproject):
    -- the adapter-emitted metadata_json "facets" key, and — P104-1,

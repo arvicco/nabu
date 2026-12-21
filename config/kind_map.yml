@@ -6689,3 +6689,14 @@ sources:
       "on-the-eucharist-b": ritual/liturgy       # XI,2e — a eucharistic prayer
     deliberate:
       "fragments": "XII,3 — unidentified fragments: no work, so no kind to claim"
+  mtaac:              # census 2026-12-21: the files carry no genre, and the README's "royal
+    # inscriptions" for its ETCSRI half does not hold (396 of its 609 tablets are administrative
+    # records on CDLI). Every document links its tablet's CDLI record (metadata "related"), so
+    # the kind is the genre that record carries, folded by CDLI's own rule above. Read from the
+    # held CDLI catalogue: the hand-annotated 371 — Administrative 362, Royal/Monumental 5,
+    # Letter 2, Legal 1, School 1; the ETCSRI half's 609 files — Royal/Monumental 213,
+    # Administrative 396 (its three header-only files, skipped at parse, are royal). The walk
+    # over the live catalog (read-only, 2026-12-21): 976 of the 977 documents — administrative
+    # 758, royal 214, letter 2, legal 1, school 1; P432318 (royal) has a catalogue row but no
+    # CDLI document held, so it takes no kind.
+    walk: cdli-related
