@@ -389,6 +389,37 @@ module Store
                    holdings("urn:nabu:cdli:p100065").keys.sort
     end
 
+    # -- Old French: the Jonas number -----------------------------------------
+
+    def test_a_jonas_number_joins_the_editions_and_transcriptions_of_one_chanson_de_geste
+      berne = "Garin le Lorrain — Extraits du ms. de Berne 113: numérisation de l'édition Bertoni"
+      vatican = "Garin le Lorrain — Transcription allographétique du fragment de la bibliothèque vaticane " \
+                "(Vat. lat. 273)"
+      floovant = "Floovant — Numérisation de l'édition de Guessard de 1858"
+      document("geste", "urn:nabu:geste:ed_GarLorrBe2", language: "fro", title: berne,
+                                                        metadata: { "jonas" => "5643" })
+      document("geste", "urn:nabu:geste:transcr_GarLorr_X", language: "fro", title: vatican,
+                                                            metadata: { "jonas" => "5643" })
+      document("geste", "urn:nabu:geste:ed_FloovG", language: "fro", title: floovant,
+                                                    metadata: { "jonas" => "8361" })
+      build
+
+      garin = work("jonas:5643")
+      assert_equal "Garin le Lorrain", garin.fetch(:title), "the poem, never one witness's subtitle"
+      assert_equal "fro", garin.fetch(:language)
+      assert_equal({ "urn:nabu:geste:ed_GarLorrBe2" => "edition", "urn:nabu:geste:transcr_GarLorr_X" => "edition" },
+                   holdings("jonas:5643"))
+      assert_nil work("jonas:8361"), "a poem held once is not registered"
+    end
+
+    def test_a_jonas_number_names_only_digits
+      document("geste", "urn:nabu:geste:a", language: "fro", metadata: { "jonas" => "5643a" })
+      document("geste", "urn:nabu:geste:b", language: "fro", metadata: { "jonas" => "5643a" })
+      build
+
+      assert_nil work("jonas:5643a")
+    end
+
     # -- the declared exceptions ---------------------------------------------
 
     def test_a_declared_holder_joins_the_work_with_its_declared_role

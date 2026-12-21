@@ -1097,7 +1097,11 @@ numbers the Digital Syriac Corpus carries ("syriaca:<n>": a document's
 own work joins like any identifier; its nearest parent work — the series
 it belongs to — takes it as an EXCERPT, joined without union through the
 witness mechanism and titled by the parent title the documents carry;
-the outer ladder rungs file nothing), and the Mishnah's tractates
+the outer ladder rungs file nothing), the Jonas numbers of the Old
+French Geste corpus (each TEI file's @corresp "jns<n>", key
+`jonas:<n>`: the editions and manuscript transcriptions of one chanson de
+geste are one work, titled by the poem name before the " — " of their
+"<poem> — <witness>" titles), and the Mishnah's tractates
 (Sefaria's per-version tractate documents by their urn's work segment,
 `urn:nabu:sefaria:mishnah-berakhot:…` / `pirkei-avot`, and every Digital
 Mishnah witness document by the same segment in its `mishnah_work` — key

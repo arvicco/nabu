@@ -75,6 +75,13 @@ module Nabu
     #   documents filed (588 excerpts of 25 series — the Ascetic
     #   Discourses 93, Narsai's homilies 81, the Hymns on Nisibis 73 … —
     #   and two works held twice).
+    # - Jonas numbers (Old French): the Geste corpus's TEI files carry the
+    #   IRHT Jonas repertory's work number (TEI/@corresp "jns5643", metadata
+    #   "jonas"), so the digitized editions and fresh manuscript
+    #   transcriptions of one chanson de geste — eleven witnesses of Garin
+    #   le Lorrain, four of Otinel — are one work, "jonas:<n>". Their titles
+    #   are "<poem> — <witness>", so the work takes the poem's name (the
+    #   commonest part before the dash), never one witness's subtitle.
     # - The Online Critical Pseudepigrapha files every version of a work
     #   (1 Enoch in Ge'ez, Aramaic, Greek and Latin) under the work its own
     #   file is ("ocp:1En"); a Greek version the TLG canon numbers carries
@@ -141,7 +148,7 @@ module Nabu
       # urn or a metadata field a rule decodes).
       RUBY_SOURCES = %w[glaux diorisis lasla pta cllg-sc derge-kangyur derge-tengyur e84000
                         coptic-scriptorium oracc doec aspr ycoe
-                        sblgnt macula-greek opengnt stepbible-tagnt ocp digital-mishnah].freeze
+                        sblgnt macula-greek opengnt stepbible-tagnt ocp digital-mishnah geste].freeze
       # Cameron's number for one Old English text ("A3.6", "B14.32",
       # "B2.4.2.A"): a YCOE record naming a list or a range bundles several
       # texts in one file and joins nothing.
@@ -336,8 +343,13 @@ module Nabu
           when *NT_BOOK_SOURCES then [nt_book(urn)]
           when "ocp" then ocp(parse(json))
           when "digital-mishnah" then [mishnah(parse(json)["mishnah_work"])]
+          when "geste" then [jonas(parse(json)["jonas"])]
           else []
           end
+        end
+
+        def jonas(number)
+          number.to_s.match?(/\A\d+\z/) ? "jonas:#{number}" : nil
         end
 
         def mishnah(work)
@@ -658,10 +670,19 @@ module Nabu
         # A Syriaca parent work none of whose holdings is an edition takes
         # the parent title its parts carry.
         def work_title(key, docs, roles, language)
+          return head_title(docs) if token_family(key) == "jonas"
+
           part_title = @part_titles[key]
           return part_title if part_title && !part_title.empty? && !roles.value?("edition")
 
           title(docs, roles, language)
+        end
+
+        # "<poem> — <witness>" titles (the Jonas family): the commonest
+        # poem name, the shortest on a tie.
+        def head_title(docs)
+          heads = docs.filter_map { |doc| doc.fetch(:title).to_s.split(" — ").first&.strip }.reject(&:empty?)
+          heads.tally.min_by { |text, count| [-count, text.length, text] }&.first
         end
 
         def short_title(title)
