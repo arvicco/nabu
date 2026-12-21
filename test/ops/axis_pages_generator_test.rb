@@ -124,6 +124,9 @@ module Ops
                                          language: "got", lemma_raw: "w#{i}", lemma_folded: "w#{i}",
                                          surface_forms: "w#{i}", tier: i.zero? ? "gold" : "silver")
       end
+      # Seeded directly, so the write-time frequency rollup is re-derived
+      # (the shelf cell reads it, as every silver-writing path keeps it).
+      Nabu::Store::LemmaFrequencies.rebuild!(fulltext)
       fulltext.disconnect
     end
 
