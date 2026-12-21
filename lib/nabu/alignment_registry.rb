@@ -33,8 +33,15 @@ module Nabu
     # proiel-citation (P11-3): the distinct per-token citation_part values of
     # a PROIEL/TOROT sentence's stored annotations. cts-verse (P11-5): the
     # registry book token + the passage urn's citation tail ("1.2" →
-    # "GEN 1.2") — verse-grain CTS-style editions.
-    EXTRACTORS = %w[proiel-citation cts-verse].freeze
+    # "GEN 1.2") — verse-grain CTS-style editions. geldner-stanza: the
+    # passage's Geldner stanza read from its own annotations — a "geldner"
+    # list ("Y 28.1", CAB's @corresp), else its book/chapter/paragraph keys
+    # (the TITUS Avesta's line anchors) — the Avesta's editions on one
+    # numbering; it takes either witness form (a documents: map only
+    # labels the documents).
+    EXTRACTORS = %w[proiel-citation cts-verse geldner-stanza].freeze
+    # The extractors a documents: map may carry.
+    MULTI_DOCUMENT_EXTRACTORS = %w[cts-verse geldner-stanza].freeze
     DEFAULT_EXTRACTOR = "proiel-citation"
 
     # A per-witness VERSIFICATION remap (P13-5, architecture §10): the witness
@@ -222,10 +229,10 @@ module Nabu
       end
 
       extractor = extractor!(work_id, label, config)
-      unless extractor == "cts-verse"
+      unless MULTI_DOCUMENT_EXTRACTORS.include?(extractor)
         raise ValidationError,
               "alignment work #{work_id.inspect}, witness #{label}: extractor #{extractor.inspect} takes a " \
-              "single document: — only cts-verse reads a documents: book map"
+              "single document: — only #{MULTI_DOCUMENT_EXTRACTORS.join(' and ')} read a documents: map"
       end
 
       Witness.new(

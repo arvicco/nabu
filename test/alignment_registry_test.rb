@@ -179,10 +179,33 @@ class AlignmentRegistryTest < Minitest::Test
     assert_match(/label/, error.message)
   end
 
-  def test_documents_form_requires_the_cts_verse_extractor
+  def test_documents_form_refuses_the_proiel_citation_extractor
     yaml = MULTI.sub("extractor: cts-verse", "extractor: proiel-citation")
     error = assert_raises(Nabu::ValidationError) { load_registry(yaml) }
     assert_match(/proiel-citation/, error.message)
+  end
+
+  # The geldner-stanza extractor reads the passage's own annotations, so it
+  # takes either form: a documents: map (its keys only label the books)
+  # or a single document:.
+  def test_geldner_stanza_takes_the_documents_form_and_the_single_form
+    yaml = <<~YAML
+      avesta:
+        witnesses:
+          - label: TITUS
+            extractor: geldner-stanza
+            documents:
+              avest001: urn:nabu:titus-avestan:avest001
+          - document: urn:nabu:cab-corpus:Y
+            extractor: geldner-stanza
+            books:
+              V: VD
+    YAML
+    titus, cab = load_registry(yaml).work("avesta").witnesses
+    assert_equal ["urn:nabu:titus-avestan:avest001"], titus.document_urns
+    assert_equal "geldner-stanza", titus.extractor
+    assert_equal "geldner-stanza", cab.extractor
+    assert_equal "VD 1.1", cab.normalize_ref("V 1.1")
   end
 
   def test_cts_verse_requires_the_documents_form

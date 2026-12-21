@@ -347,6 +347,58 @@ module Store
                    refs.order(:passage_urn).select_map(%i[ref passage_urn])
     end
 
+    # -- geldner-stanza: the Avesta's two editions on Geldner's stanzas --------
+
+    AVESTA_REGISTRY = <<~YAML
+      avesta:
+        witnesses:
+          - label: TITUS
+            extractor: geldner-stanza
+            documents:
+              avest030: urn:nabu:titus-avestan:avest030
+          - label: CAB
+            extractor: geldner-stanza
+            books:
+              V: VD
+            documents:
+              Y: urn:nabu:cab-corpus:Y
+    YAML
+
+    def make_annotated(document, urn:, sequence:, annotations:)
+      Nabu::Store::Passage.create(
+        document_id: document.id, urn: urn, sequence: sequence, language: "ave",
+        text: "t", text_normalized: "t", content_sha_raw: "x", revision: 1,
+        annotations_json: JSON.generate(annotations)
+      )
+    end
+
+    # TITUS keys a line by book/chapter/paragraph/verse (the stanza is
+    # book chapter.paragraph); CAB's stanza names its Geldner stanzas in a
+    # "geldner" list, aliased into the work's book tokens (V → VD). A
+    # chapter rubric (no paragraph) and a stanza naming none align nothing.
+    def test_geldner_stanza_reads_titus_section_keys_and_cab_geldner_lists
+      titus = make_document(urn: "urn:nabu:titus-avestan:avest030")
+      make_annotated(titus, urn: "urn:nabu:titus-avestan:avest030:Y.29", sequence: 0,
+                            annotations: { "book" => "Y", "chapter" => "29" })
+      make_annotated(titus, urn: "urn:nabu:titus-avestan:avest030:Y.29.1.a", sequence: 1,
+                            annotations: { "book" => "Y", "chapter" => "29", "paragraph" => "1", "verse" => "a" })
+      make_annotated(titus, urn: "urn:nabu:titus-avestan:avest030:Y.29.1.b", sequence: 2,
+                            annotations: { "book" => "Y", "chapter" => "29", "paragraph" => "1", "verse" => "b" })
+      cab = make_document(urn: "urn:nabu:cab-corpus:Y")
+      make_annotated(cab, urn: "urn:nabu:cab-corpus:Y:Y29.1a", sequence: 0,
+                          annotations: { "stanza" => "Y29.1", "geldner" => ["Y 29.1"] })
+      make_annotated(cab, urn: "urn:nabu:cab-corpus:Y:VS1.2a", sequence: 1,
+                          annotations: { "stanza" => "VS1.2", "geldner" => ["V 1.1", "V 1.2"] })
+      make_annotated(cab, urn: "urn:nabu:cab-corpus:Y:Blocks1", sequence: 2, annotations: { "stanza" => "Blocks" })
+
+      assert_equal 5, rebuild!(registry(AVESTA_REGISTRY))
+      assert_equal [["VD 1.1", "urn:nabu:cab-corpus:Y:VS1.2a"], ["VD 1.2", "urn:nabu:cab-corpus:Y:VS1.2a"],
+                    ["Y 29.1", "urn:nabu:cab-corpus:Y:Y29.1a"],
+                    ["Y 29.1", "urn:nabu:titus-avestan:avest030:Y.29.1.a"],
+                    ["Y 29.1", "urn:nabu:titus-avestan:avest030:Y.29.1.b"]],
+                   refs.order(:ref, :passage_urn).select_map(%i[ref passage_urn])
+    end
+
     def test_empty_registry_still_creates_the_table
       rebuild!(registry(""))
       assert @fulltext.table_exists?(Nabu::Store::AlignmentIndexer::TABLE),

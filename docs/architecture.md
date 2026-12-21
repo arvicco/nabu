@@ -926,7 +926,7 @@ whitespace-collapsed, uppercased, `:` → `.` — so a query spelled
 "Mark 2:3" finds rows indexed "MARK 2.3". A witness whose book tokens
 differ maps them in its registry `books:` alias table at index time;
 non-verse refs (Incipit.0) fold and index like any other and stay
-addressable. Extractors are a CLOSED, registry-validated set of two:
+addressable. Extractors are a CLOSED, registry-validated set of three:
 `proiel-citation` (P11-3: the distinct per-token citation_part values of a
 sentence; multi-verse sentences index one row per verse covered) and
 `cts-verse` (P11-5: the witness's registry book token + the passage urn's
@@ -935,7 +935,15 @@ citation tail — `…tlg0527.tlg001.1st1K-grc1:1.2` under `GEN:` indexes
 urn; no annotations read). cts-verse requires the `documents:` witness form
 (the book token comes from the registry, since a per-book document's urn
 tails are bookless); a single-chapter book's flat tail folds to "LJE 5" and
-stays addressable, the Incipit stance again.
+stays addressable, the Incipit stance again. The third, `geldner-stanza`,
+puts the Avesta's two editions on Geldner's stanza numbering (the `avesta`
+work): a passage's "geldner" annotation list when it has one (the CAB
+Linguistic Corpus names its Geldner stanzas in `@corresp` — "#GY28.1" →
+"Y 28.1", sometimes several per stanza), else "<book> <chapter>.<paragraph>"
+from its section keys (titus-avestan's line anchors: Y.29.1.a → "Y 29.1");
+a rubric with no paragraph aligns nothing. It reads only annotations, so
+it takes either witness form — a `documents:` map's keys then merely label
+the documents (TITUS's 248 pages, CAB's books).
 
 **Rebuild-safety.** The registry is config — canonical-adjacent, in git, in
 the backup set, untouched by rebuild. The index is a pure function of
