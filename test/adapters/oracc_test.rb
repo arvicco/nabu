@@ -889,6 +889,8 @@ module Adapters
         english = refs.fetch("urn:nabu:oracc:rimanum:P405432-en")
         assert_equal File.expand_path(kept), english.metadata["corpusjson"],
                      "the live English page aligns against the kept tablet"
+        assert english.metadata["retained"], "…and is labelled retired with it"
+        refute refs.fetch("urn:nabu:oracc:rimanum:P405134-en").metadata["retained"]
         refute_empty adapter.parse(english).passages
       end
     end

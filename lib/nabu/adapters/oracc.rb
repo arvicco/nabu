@@ -750,6 +750,8 @@ module Nabu
           metadata["facets"] = facets if facets
           catalogue = members.dig(id, :catalogue)&.except("related")
           metadata["catalogue"] = catalogue unless catalogue.nil? || catalogue.empty?
+          # Aligned against a kept tablet: the pair is retired upstream.
+          metadata[RETAINED_KEY] = true unless corpusjson.start_with?(dir)
           Nabu::DocumentRef.new(
             source_id: MANIFEST.id,
             id: "urn:nabu:oracc:#{slug(project)}:#{id}-en",
