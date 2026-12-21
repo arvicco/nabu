@@ -6094,6 +6094,28 @@ class CLITest < Minitest::Test
       _out, err, status = with_config(config) { run_cli(%w[search --loans grc --century 3]) }
       assert_equal 1, status, "another content filter does not bound the walk either"
       assert_match(/no precompiled loans index/, err)
+      assert_match(/the next `nabu rebuild` builds it/, err, "the refusal says what lifts it")
+    end
+  end
+
+  # Once the loans posting is built (Store::LoanIndex — a rebuild stage),
+  # the library-wide browse reads it: the scenario's `search --loans grc
+  # --limit 3` answers instead of refusing.
+  def test_browse_by_loans_without_a_source_reads_the_built_posting
+    with_loans_corpus do |config|
+      post_loans(config)
+      out, err, status = with_config(config) { run_cli(%w[search --loans grc --limit 3]) }
+      assert_nil status, err
+      assert_match("urn:nabu:cs:a:1", out)
+      assert_match("urn:nabu:cs:a:2", out)
+      refute_match("urn:nabu:cs:b:1", out) # hbo/Akkadian only
+      refute_match(/needs --source/, out + err)
+      assert_match(/loans: grc/, out)
+      assert_match(/filtered browse/, out)
+
+      out, _err, status = with_config(config) { run_cli(%w[search --loans akkadian]) }
+      assert_nil status
+      assert_match("urn:nabu:cs:b:1", out, "verbatim codes match case-folded off the posting too")
     end
   end
 
@@ -10899,6 +10921,15 @@ class CLITest < Minitest::Test
       catalog.disconnect
       yield config
     end
+  end
+
+  # Build the loans posting over the loans corpus's "cs" shelf (the
+  # rebuild stage's projection, roster named for the test slug).
+  def post_loans(config)
+    catalog = Nabu::Store.connect(config.catalog_path)
+    Nabu::Store::LoanIndex.rebuild!(catalog: catalog, sources: %w[cs])
+  ensure
+    catalog&.disconnect
   end
 
   def seed_loan_document(catalog, source_id, doc_urn, title, passages)

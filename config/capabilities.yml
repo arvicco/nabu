@@ -43,7 +43,7 @@ capabilities:
     desc: full-text, lemma, fragment, translation, gloss and semantic search with KWIC concordance
     surfaces: {cli: [search, concord], mcp: [nabu_search, nabu_concord]}
     layers: [catalog, facets_timeline, passages_fts, passage_lemmas, trigram_lane, cjk_lane,
-             translations_lane, annotation_lanes, char_postings, entity_index, lects_journal,
+             translations_lane, annotation_lanes, char_postings, entity_index, loan_index, lects_journal,
              lemma_shelf, dates_shelf, meter_shelf, vectors]
   read:
     desc: read a passage, range or document by urn (withdrawn items flagged, notes shown)
@@ -101,7 +101,7 @@ capabilities:
   holdings_census:
     desc: what the library holds and its sync state — shelves, sources, axes, kinds
     surfaces: {cli: [status, list, kind, axis, changelog], mcp: [nabu_status]}
-    layers: [catalog, facets_timeline, shelf_indexes, source_dossiers, ledger, project_config,
+    layers: [catalog, facets_timeline, shelf_indexes, loan_index, source_dossiers, ledger, project_config,
              instance_config]
   notes:
     desc: the owner's annotations on any urn or language code
@@ -232,6 +232,11 @@ layers:
     home: db/catalog.sqlite3 (passage_entity_names, passage_entities)
     producer: rebuild
     cost: derived
+  loan_index:
+    home: db/catalog.sqlite3 (passage_loans)
+    producer: rebuild
+    cost: derived
+    desc: the loans posting — loanword counts by language of origin, one row per code and passage
   sign_data:
     home: db/catalog.sqlite3 (sign_concordances, hiero_postings)
     producer: rebuild

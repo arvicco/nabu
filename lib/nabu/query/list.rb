@@ -4,6 +4,7 @@ require "json"
 
 require_relative "../normalize"
 require_relative "../timeline"
+require_relative "../store/loan_index"
 require_relative "catalog_join"
 require_relative "dictionary_language"
 require_relative "language_aliases"
@@ -77,6 +78,9 @@ module Nabu
       # code, and one enumeration row per loan-bearing document.
       LoanRow = Data.define(:code, :docs, :passages, :tokens)
       LoanDocRow = Data.define(:urn, :title, :language, :tokens, :passages)
+      # The loan rows a census reads, with their column expressions — the
+      # posting's or the in-place join's (#loan_rows).
+      LoanRows = Data.define(:dataset, :code, :key, :document, :passage, :tokens)
 
       # One enumeration page: the rows shown plus the HONEST total, so the
       # renderer can say "… N more — raise --limit".
@@ -294,21 +298,23 @@ module Nabu
       # Coptic Scriptorium parser tallies per passage; verbatim upstream
       # names census as stored). Token-count order, code as the tiebreak;
       # empty for a shelf whose parses carry no language-of-origin layer
-      # (the CLI words the honest miss). Query-time like the search facet:
-      # no projection table, nothing extra for `nabu rebuild` to maintain.
+      # (the CLI words the honest miss). Read off the loans posting
+      # (Store::LoanIndex, loan_rows) once it holds the source's rows; read
+      # in place from the annotations before that — the same census.
       def loans_census(slug)
         source = source_row!(slug)
-        loan_join(source.fetch(:id))
-          .group(Sequel[:loan][:key])
-          .select(
-            Sequel[:loan][:key].as(:code),
-            Sequel.function(:count, Sequel[:passages][:document_id]).distinct.as(:docs),
-            Sequel.function(:count, Sequel[:passages][:id]).distinct.as(:passages),
-            Sequel.function(:sum, Sequel[:loan][:value]).as(:tokens)
-          )
-          .order(Sequel.desc(:tokens), Sequel[:loan][:key])
-          .all
-          .map { |row| LoanRow.new(**row.slice(:code, :docs, :passages, :tokens)) }
+        loans = loan_rows(source.fetch(:id))
+        loans.dataset
+             .group(loans.code)
+             .select(
+               loans.code.as(:code),
+               Sequel.function(:count, loans.document).distinct.as(:docs),
+               Sequel.function(:count, loans.passage).distinct.as(:passages),
+               Sequel.function(:sum, loans.tokens).as(:tokens)
+             )
+             .order(Sequel.desc(:tokens), loans.code)
+             .all
+             .map { |row| LoanRow.new(**row.slice(:code, :docs, :passages, :tokens)) }
       end
 
       # `--loans CODE`: the saturation enumeration — live documents carrying
@@ -318,16 +324,17 @@ module Nabu
       # empty page, never an error.
       def loan_documents(slug, code:, limit: DEFAULT_LIMIT)
         source = source_row!(slug)
-        dataset = loan_join(source.fetch(:id))
-                  .where(Sequel.function(:lower, Sequel[:loan][:key]) => code.to_s.downcase)
-                  .group(Sequel[:documents][:id])
-                  .select(
-                    Sequel[:documents][:urn], Sequel[:documents][:title],
-                    Sequel[:documents][:language],
-                    Sequel.function(:sum, Sequel[:loan][:value]).as(:tokens),
-                    Sequel.function(:count, Sequel[:passages][:id]).distinct.as(:passages)
-                  )
-                  .order(Sequel.desc(:tokens), Sequel[:documents][:urn])
+        loans = loan_rows(source.fetch(:id))
+        dataset = loans.dataset
+                       .where(loans.key => code.to_s.downcase)
+                       .group(Sequel[:documents][:id])
+                       .select(
+                         Sequel[:documents][:urn], Sequel[:documents][:title],
+                         Sequel[:documents][:language],
+                         Sequel.function(:sum, loans.tokens).as(:tokens),
+                         Sequel.function(:count, loans.passage).distinct.as(:passages)
+                       )
+                       .order(Sequel.desc(:tokens), Sequel[:documents][:urn])
         page(dataset, limit) { |row| LoanDocRow.new(**row.slice(:urn, :title, :language, :tokens, :passages)) }
       end
 
@@ -870,6 +877,28 @@ module Nabu
         total = dataset.count
         rows = (limit.to_i.positive? ? dataset.limit(limit.to_i) : dataset).all
         Page.new(rows: rows.map(&), total: total)
+      end
+
+      # The source's loan rows with the column expressions each read uses
+      # (LoanRows): the loans posting (Store::LoanIndex — one row per code
+      # and passage, joined to its document) once it holds the source's
+      # rows, else the in-place annotation join below. Both yield the same
+      # census.
+      def loan_rows(source_id)
+        unless Store::LoanIndex.covers_source?(@catalog, source_id)
+          loan = Sequel[:loan]
+          return LoanRows.new(dataset: loan_join(source_id), code: loan[:key],
+                              key: Sequel.function(:lower, loan[:key]),
+                              document: Sequel[:passages][:document_id], passage: Sequel[:passages][:id],
+                              tokens: loan[:value])
+        end
+
+        posting = Sequel[Store::LoanIndex::TABLE]
+        LoanRows.new(dataset: @catalog[Store::LoanIndex::TABLE]
+                              .join(:documents, id: posting[:document_id])
+                              .where(posting[:source_id] => source_id, Sequel[:documents][:withdrawn] => false),
+                     code: posting[:code], key: posting[:code_key], document: posting[:document_id],
+                     passage: posting[:passage_id], tokens: posting[:tokens])
       end
 
       # The loans base join (P34-2): the source's live passages cross-applied

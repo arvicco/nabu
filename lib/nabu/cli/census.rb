@@ -198,6 +198,8 @@ module Nabu
                        order). With CODE: the documents carrying such loan
                        tokens, most-saturated first, honoring --limit. An
                        honest miss on shelves without the layer, exit 0.
+                       Read off the precompiled loans posting once a
+                       rebuild has built it, in place before that.
 
       Examples:
         nabu list                                # the census, every shelf
