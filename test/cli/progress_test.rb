@@ -173,6 +173,30 @@ class ProgressLineTest < Minitest::Test
     file&.close!
   end
 
+  # Off a terminal (a detached run's log, a pipe) the fetch lines used to
+  # be dropped whole, so a long crawl (the Oracc English pages) showed
+  # nothing in the run's log. Complete lines now reach it; the \r ticks,
+  # which only make sense on a terminal, still do not.
+  def test_off_a_terminal_complete_fetch_lines_reach_stderr_and_ticks_do_not
+    file = Tempfile.new("fetch-lines")
+    original = $stderr
+    $stderr = file
+    reporter = Nabu::CLI.new.send(:progress_reporter)
+    reporter.fetch_line("Crawling saao/saa01 translations (264 texts)…\n")
+    reporter.fetch_line("\r\e[K  saao-saa01 html-en: 3/264 texts (5,600 left in the crawl)")
+    reporter.fetch_line("\r\e[K  saao-saa01 html-en: 264 fetched, 0 cached, 0 missing — " \
+                        "5,336 texts left in the crawl\n")
+    $stderr = original
+    file.flush
+
+    assert_equal ["Crawling saao/saa01 translations (264 texts)…",
+                  "  saao-saa01 html-en: 264 fetched, 0 cached, 0 missing — 5,336 texts left in the crawl"],
+                 File.read(file.path).lines(chomp: true)
+  ensure
+    $stderr = original
+    file&.close!
+  end
+
   def test_remote_health_ticker_is_clamped
     cli = Nabu::CLI.new
     out = with_width(40) do
