@@ -850,6 +850,22 @@ class SyncRunnerTest < Minitest::Test
     assert_equal 0, @db[:passage_entities].count
   end
 
+  # So does the loans posting: a source off Store::LoanIndex's roster
+  # drops any stale slice at a changed load.
+  def test_sync_refreshes_the_loan_index_slice
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker", parse_only: true)
+    passage = @db[:passages].first
+    @db[:passage_loans].insert(code_key: "grc", code: "grc", passage_id: passage[:id],
+                               document_id: passage[:document_id],
+                               source_id: @db[:sources].where(slug: "breaker").get(:id), tokens: 1)
+
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2])
+    runner.sync("breaker", parse_only: true)
+    assert_equal 0, @db[:passage_loans].count
+  end
+
   # The catalog-lane twin of the never-started slice (live 2026-11-12,
   # cllg-freed): a first sync whose load LANDED all 6,290 documents but
   # whose process died before the post-load lanes ran left the timeline,

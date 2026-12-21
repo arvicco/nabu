@@ -90,6 +90,20 @@ module Store
       assert_match(/WITHOUT ROWID/i, ddl)
     end
 
+    # The loans posting (migration 062): one row per (code, passage),
+    # WITHOUT ROWID keyed on the folded code so a code's passages are one
+    # sorted range; source_id indexed for the per-source slice and census.
+    def test_passage_loans_is_a_code_keyed_posting
+      columns = @db.schema(:passage_loans).to_h
+      assert_equal %i[code code_key document_id passage_id source_id tokens], columns.keys.sort
+      columns.each_value { |column| assert_equal false, column[:allow_null] }
+      assert_equal %i[code code_key passage_id], columns.select { |_, c| c[:primary_key] }.keys.sort
+      assert(@db.indexes(:passage_loans).values.any? { |i| i[:columns] == %i[source_id] })
+      ddl = @db["SELECT sql FROM sqlite_master WHERE name = 'passage_loans'"].get(:sql)
+      assert_match(/WITHOUT ROWID/i, ddl)
+      assert_match(/PRIMARY KEY \(`?code_key`?, `?passage_id`?, `?code`?\)/i, ddl, "the code's range leads the key")
+    end
+
     # The dictionary-entry grain of the same mold (migration 046): entries
     # carry their annotations (nullable — NULL is "none", the common case
     # on million-entry shelves), and the facet surface is a per-source

@@ -645,6 +645,8 @@ module Nabu
       # So does the inline-entity slice (config/entity_index.yml's roster).
       Store::EntityIndex.refresh_source!(catalog: @db, slug: entry.slug,
                                          sources: Store::EntityIndex.load_default(config: @config))
+      # And the loans posting (Store::LoanIndex's roster).
+      Store::LoanIndex.refresh_source!(catalog: @db, slug: entry.slug)
       # Kind rows project from the facet rows just refreshed (P99-2) —
       # same lesson (P47-r3): no lane may lag a sync.
       Store::KindBuilder.refresh_source!(catalog: @db, slug: entry.slug,

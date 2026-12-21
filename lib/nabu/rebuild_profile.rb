@@ -67,6 +67,7 @@ module Nabu
       kind_axis: "kind axis",             # P99: the kind projection + stats
       passage_facets: "passage facets",   # the passage-grain facet projection
       entity_index: "entity index",       # the inline-entity name index
+      loan_index: "loan index",           # the loans posting (loan-origin codes per passage)
       entry_facets: "entry facets",       # the dictionary-entry facet projection
       hiero_postings: "hiero postings",   # P103: the AED per-text glyph census
       sign_concordances: "sign concordances", # the OSL 00etc concordances on the sign ids

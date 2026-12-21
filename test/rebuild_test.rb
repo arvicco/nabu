@@ -263,7 +263,8 @@ class RebuildTest < Minitest::Test
     rebuilder.run(progress: reporter)
 
     assert_equal ["corpus", "honkoku ndl catalog", "timeline", "silver dates", "silver meter", "place apply",
-                  "facets", "kind axis", "passage facets", "entity index", "entry facets", "hiero postings",
+                  "facets", "kind axis", "passage facets", "entity index", "loan index", "entry facets",
+                  "hiero postings",
                   "sign concordances", "lect journal",
                   "lect facets", "dictionary stats", "derge titles", "aes titles", "works", "artifact scripts",
                   "source stats", "fulltext index", "lemma rollups", "links", "analyze",
@@ -307,6 +308,7 @@ class RebuildTest < Minitest::Test
     assert_includes corpus_stages, :passage_facets
     assert_includes corpus_stages, :entry_facets
     assert_includes corpus_stages, :entity_index
+    assert_includes corpus_stages, :loan_index
     assert_includes corpus_stages, :stats
     assert_includes corpus_stages, :fts_lemma
     assert_includes corpus_stages, :trigram

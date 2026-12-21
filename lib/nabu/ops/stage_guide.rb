@@ -263,6 +263,10 @@ module Nabu
       stage :entity_index, "entity index",
             "Indexes the names marked inside passage text (persons, places and other typed entities the " \
             "EpiDoc, Coptic and DHARMA parsers mine) under a folded search key — the index behind `nabu entity`."
+      stage :loan_index, "loan index",
+            "Posts each passage's loanword counts by language of origin (the Coptic Scriptorium loan " \
+            "annotations) as one row per code and passage — the index behind a library-wide `search --loans` " \
+            "and `list SOURCE --loans`."
       stage :entry_facets, "entry facets",
             "Projects the dictionary-entry annotations facet_map.yml names into the entry-grain facet tables " \
             "the dictionary filters read."

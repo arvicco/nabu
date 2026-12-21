@@ -278,6 +278,12 @@ module Nabu
       profile.measure(scope: RebuildProfile::CORPUS, stage: :entity_index) do
         Store::EntityIndex.rebuild!(catalog: db, sources: Store::EntityIndex.load_default(config: @config))
       end
+      # The loans posting projects the same replayed annotations (the
+      # "loans" layer) over Store::LoanIndex's roster.
+      progress&.stage("loan index")
+      profile.measure(scope: RebuildProfile::CORPUS, stage: :loan_index) do
+        Store::LoanIndex.rebuild!(catalog: db)
+      end
       # The dictionary-entry grain of the same config (entry_fields),
       # projected from the replayed entries' annotations.
       progress&.stage("entry facets")

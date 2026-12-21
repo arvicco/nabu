@@ -123,11 +123,13 @@ module Nabu
     # rules that decide which of its copies are one sentence. The work
     # registry joins them too: a whole-table projection of the documents'
     # own identifiers plus config/works.yml (and the LASLA code table in
-    # config/same_sentence.yml), rebuilt in every builder pass.
+    # config/same_sentence.yml), rebuilt in every builder pass. The loans
+    # posting joins on the entity-index footing (a wholesale catalog
+    # projection in every builder pass plus the post-sync slice refresh).
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
-      store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb
+      store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb store/loan_index.rb
       kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
       store/sentence_identity.rb store/work_registry.rb
       store/sentence_identity.rb phi_concordance.rb
