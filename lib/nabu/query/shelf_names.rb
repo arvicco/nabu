@@ -29,7 +29,8 @@ module Nabu
     # the exact names miss).
     class ShelfNames
       DEFAULT_ALIASES_PATH = File.expand_path("../../../config/dictionary_aliases.yml", __dir__)
-      # How many near names an unknown name is answered with.
+      # const: how many near names an unknown name is answered with — enough
+      # to catch a slip, few enough that the error stays one line
       NEAREST = 3
 
       # +source+ the source slug; +dictionary+ the dictionary slug when the
