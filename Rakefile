@@ -851,6 +851,34 @@ namespace :mail do
   rescue Nabu::Ops::MailFetch::Error => e
     abort "mail:fetch — #{e.message}"
   end
+
+  # Attach one local file to a saved draft (Nabu::Ops::MailDraftAttach,
+  # JMAP): upload the file, then ONE Email/set creates the draft's copy
+  # with the file and destroys the original; the copy is read back and
+  # printed. Never sends. The token is the settings overlay's
+  # email.drafts_token, else email.download_token (it needs write access
+  # to mail; a missing scope is named plainly). Exit 1 on any refusal.
+  desc "Attach a local file to a saved draft over JMAP, never sending — " \
+       "mail:draft_attach[DRAFT_ID,PATH] (PATH under .docs/artifacts/, at most 20 MB) or " \
+       "mail:draft_attach[DRAFT_ID,PATH,anywhere] for a path elsewhere; prints the new draft id, " \
+       "recipients, subject and attachments read back from the server"
+  task :draft_attach, %i[draft_id path flag] do |_t, args|
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu/config"
+    require "nabu/ops/mail_draft_attach"
+    attach = Nabu::Ops::MailDraftAttach
+    usage = 'usage: rake "mail:draft_attach[DRAFT_ID,PATH]" or rake "mail:draft_attach[DRAFT_ID,PATH,anywhere]"'
+    draft_id = args[:draft_id].to_s.strip
+    path = args[:path].to_s.strip
+    flag = args[:flag].to_s.strip
+    abort usage if draft_id.empty? || path.empty? || !["", "anywhere"].include?(flag)
+
+    key, token = attach.token!(local_dir: Nabu::Config.load.local_dir)
+    attach.new(token: token, token_key: key, artifacts_dir: File.expand_path(".docs/artifacts", __dir__))
+          .run(draft_id, path, allow_outside: flag == "anywhere")
+  rescue Nabu::Ops::MailDraftAttach::Error => e
+    abort "mail:draft_attach — #{e.message}"
+  end
 end
 
 # The documented command flows EXECUTED, not proofread

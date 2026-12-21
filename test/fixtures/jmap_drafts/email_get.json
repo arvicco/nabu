@@ -1,0 +1,76 @@
+{
+  "methodResponses": [
+    ["Mailbox/query", {
+      "accountId": "u1234abcd",
+      "queryState": "q1",
+      "canCalculateChanges": true,
+      "position": 0,
+      "ids": ["Mdrafts01"],
+      "total": 1
+    }, "0"],
+    ["Email/get", {
+      "accountId": "u1234abcd",
+      "state": "e41",
+      "list": [{
+        "id": "Mold0001",
+        "blobId": "Graw0001",
+        "threadId": "Tthr0001",
+        "mailboxIds": { "Mdrafts01": true },
+        "keywords": { "$draft": true, "$seen": true },
+        "receivedAt": "2026-12-20T00:00:00Z",
+        "messageId": ["draft.0001@example.com"],
+        "inReplyTo": ["orig.42@example.org"],
+        "references": ["orig.41@example.org", "orig.42@example.org"],
+        "sender": null,
+        "from": [{ "name": "Some One", "email": "someone@example.com" }],
+        "to": [{ "name": "A Reader", "email": "reader@example.org" }],
+        "cc": [{ "name": null, "email": "list@example.org" }],
+        "bcc": null,
+        "replyTo": null,
+        "subject": "Re: sign lists",
+        "sentAt": "2026-12-20T00:00:00Z",
+        "bodyStructure": {
+          "partId": null,
+          "blobId": null,
+          "size": 0,
+          "name": null,
+          "type": "multipart/alternative",
+          "charset": null,
+          "disposition": null,
+          "cid": null,
+          "language": null,
+          "location": null,
+          "subParts": [
+            {
+              "partId": "1",
+              "blobId": "Gtext0001",
+              "size": 212,
+              "name": null,
+              "type": "text/plain",
+              "charset": "utf-8",
+              "disposition": null,
+              "cid": null,
+              "language": null,
+              "location": null
+            },
+            {
+              "partId": "2",
+              "blobId": "Ghtml0001",
+              "size": 498,
+              "name": null,
+              "type": "text/html",
+              "charset": "utf-8",
+              "disposition": null,
+              "cid": null,
+              "language": null,
+              "location": null
+            }
+          ]
+        },
+        "attachments": []
+      }],
+      "notFound": []
+    }, "1"]
+  ],
+  "sessionState": "cyrus-0;p-5"
+}

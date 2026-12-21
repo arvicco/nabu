@@ -1,0 +1,32 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. SHAPE fixtures for the mailbox
+# attach task (Nabu::Ops::MailDraftAttach): written from the response
+# shapes of RFC 8620 (JMAP core) and RFC 8621 (JMAP mail), not recorded
+# from a live server — see README.md. Nothing here is refetchable.
+source: jmap_drafts
+adapter_test:
+files:
+  - path: session.json
+    refetchable: false
+    provenance: spec-derived
+    reason: written from the Session object of RFC 8620 section 2 (its example), with the provider's endpoint URLs; no live response recorded
+    whole: true
+    trim: none
+  - path: upload.json
+    refetchable: false
+    provenance: spec-derived
+    reason: written from the upload response of RFC 8620 section 6.1; no live response recorded
+    whole: true
+    trim: none
+  - path: email_get.json
+    refetchable: false
+    provenance: spec-derived
+    reason: written from the Mailbox/query (RFC 8621 section 2.3, RFC 8620 section 5.5) and Email/get (RFC 8621 section 4.2) response shapes; no live response recorded
+    whole: true
+    trim: none
+  - path: email_set.json
+    refetchable: false
+    provenance: spec-derived
+    reason: written from the Email/set (RFC 8621 section 4.6, RFC 8620 section 5.3) and Email/get response shapes; no live response recorded
+    whole: true
+    trim: none
