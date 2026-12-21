@@ -7,6 +7,7 @@ require_relative "../lects"
 require_relative "../query/catalog_join"
 require_relative "../store/lect_facets"
 require_relative "../query/language_aliases"
+require_relative "../query/shelf_names"
 
 module Nabu
   module Export
@@ -143,7 +144,8 @@ module Nabu
         unknown = @sources - known
         return if unknown.empty?
 
-        raise Error, "unknown source #{unknown.first.inspect} — the catalog holds: #{known.join(', ')}"
+        # The nearest held names, never the whole library (ShelfNames).
+        raise Error, Query::ShelfNames.new(catalog: @catalog).unknown_message(unknown.first, kinds: %i[source])
       end
 
       def scoped(license_classes)

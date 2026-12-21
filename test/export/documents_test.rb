@@ -197,10 +197,20 @@ module Export
       assert_equal(%w[urn:late urn:open-end], rows(from: 450).map { |row| row["urn"] })
     end
 
+    # An unknown slug is answered with its nearest held names, never the
+    # whole library (the answer list, define and search already give).
+    def test_an_unknown_source_names_the_nearest_not_the_whole_library
+      %w[gamma delta epsilon zeta].each { |slug| source(slug, "open") }
+      error = assert_raises(Nabu::Export::Error) { Nabu::Export::Documents.new(catalog: @catalog, sources: %w[alpah]) }
+      assert_match(/unknown source "alpah" — nearest: alpha\b/, error.message)
+      refute_includes error.message, "epsilon"
+      assert_includes error.message, "nabu list names all 6 sources"
+    end
+
     def test_filters_are_validated_and_echoed_for_the_manifest
       error = assert_raises(Nabu::Export::Error) { Nabu::Export::Documents.new(catalog: @catalog, sources: %w[nope]) }
       assert_match(/unknown source "nope"/, error.message)
-      assert_match(/alpha, beta/, error.message)
+      assert_match(/nabu list names all 2 sources/, error.message)
       assert_raises(Nabu::Export::Error) { Nabu::Export::Documents.new(catalog: @catalog, from: 0) }
       error = assert_raises(Nabu::Export::Error) { Nabu::Export::Documents.new(catalog: @catalog, from: 10, to: -10) }
       assert_match(/after/, error.message)

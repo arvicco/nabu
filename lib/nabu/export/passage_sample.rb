@@ -9,6 +9,7 @@ require_relative "../script_check"
 require_relative "../timeline"
 require_relative "../query/catalog_join"
 require_relative "../query/language_aliases"
+require_relative "../query/shelf_names"
 
 module Nabu
   module Export
@@ -205,8 +206,10 @@ module Nabu
 
         known = @catalog[:sources].order(:slug).select_map(:slug)
         unknown = wanted - known
-        raise Error, "unknown source #{unknown.first.inspect} — the catalog holds: #{known.join(', ')}" \
-          unless unknown.empty?
+        return if unknown.empty?
+
+        # The nearest held names, never the whole library (ShelfNames).
+        raise Error, Query::ShelfNames.new(catalog: @catalog).unknown_message(unknown.first, kinds: %i[source])
       end
 
       # The one keyset pass: cell populations and a bottom-k reservoir per
