@@ -178,6 +178,28 @@ class WikiFetchTest < Minitest::Test
 
   # --- failure honesty ------------------------------------------------------
 
+  # A title the platform cannot name a file after (Windows refuses PRN,
+  # LPT2 …; here a name past the 255-byte limit): no stray .tmp or
+  # half-written page is left, and the failure is this class's Error,
+  # naming the title, so the adapter reports a fetch failure. Pages written
+  # before it stay — the crawl's resumable cache, each one whole.
+  def test_a_page_the_platform_cannot_name_leaves_no_partial_file
+    Dir.mktmpdir do |dir|
+      long = "W#{'x' * 300}"
+      stub_members([member(1, "AO·1.1", 11), member(2, long, 22)].to_h)
+      stub_content([content_page(1, "AO·1.1", 11, "{{inscription\n|reading=ap\n}}"),
+                    content_page(2, long, 22, "{{inscription\n|reading=x\n}}")].to_h)
+
+      error = assert_raises(Nabu::WikiFetch::Error) do
+        Nabu::WikiFetch.sync!(api_url: API, categories: ["Inscription"], dir: dir,
+                              attic_dir: File.join(dir, ".attic"), http: http, delay: 0)
+      end
+      assert_includes error.message, long
+      assert_empty Dir.glob("**/*.tmp", base: dir)
+      Dir.glob("pages/**/*.json", base: dir).each { |rel| JSON.parse(File.read(File.join(dir, rel))) }
+    end
+  end
+
   def test_api_error_payloads_raise
     Dir.mktmpdir do |dir|
       stub_request(:get, API)

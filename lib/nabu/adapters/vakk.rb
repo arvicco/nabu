@@ -372,6 +372,12 @@ module Nabu
           gz.write(body)
         end
         File.rename("#{path}.tmp", path)
+      rescue SystemCallError => e
+        # A name the platform cannot create (Windows refuses a colon, a
+        # trailing dot, PRN …): no stray .tmp stays, and the sync reads it
+        # as a fetch failure naming the file.
+        FileUtils.rm_f("#{path}.tmp")
+        raise FetchError, "vakk: #{File.basename(path)} cannot be created here (#{e.class.name.split('::').last})"
       end
 
       def read_ledger(workdir)
