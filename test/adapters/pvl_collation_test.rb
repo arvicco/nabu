@@ -166,11 +166,11 @@ class PvlCollationTest < Minitest::Test
     assert_equal [1], catalog[:passages].distinct.select_map(:revision)
   end
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))["pvl-collation"]
     refute_nil entry
     assert_equal Nabu::Adapters::PvlCollation, entry.adapter_class
-    refute entry.wired, "wired: false until the first real sync is verified"
+    assert entry.wired, "wired since the first real sync was verified"
     assert_equal Nabu::Adapters::PvlCollation.manifest, entry.manifest
   end
 

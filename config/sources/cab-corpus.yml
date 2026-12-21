@@ -2,7 +2,7 @@ cab-corpus:
   adapter: Nabu::Adapters::CabCorpus
   adopted: "2026-12-21"
   axes: [iranian]
-  wired: false   # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-21: 58 documents / 17,175 passages
   sync_policy: manual   # one generated file; upstream re-cuts it with the edition
   # The CAB Linguistic Corpus: the Avestan texts in the edition of the
   # Corpus Avesticum Berolinense (Alberto Cantera, Freie Universität

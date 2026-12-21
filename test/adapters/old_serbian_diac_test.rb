@@ -150,11 +150,11 @@ class OldSerbianDiacTest < Minitest::Test
     assert_equal [1], catalog[:passages].distinct.select_map(:revision)
   end
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     entry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))["old-serbian-diac"]
     refute_nil entry
     assert_equal Nabu::Adapters::OldSerbianDiac, entry.adapter_class
-    refute entry.wired, "wired: false until the first real sync is verified"
+    assert entry.wired, "wired since the first real sync was verified"
     assert_equal Nabu::Adapters::OldSerbianDiac.manifest, entry.manifest
   end
 

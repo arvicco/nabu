@@ -178,12 +178,12 @@ class GesteTest < Minitest::Test
     assert_equal revisions, catalog[:documents].select_hash(:urn, :revision)
   end
 
-  def test_registry_resolves_geste_unwired
+  def test_registry_resolves_geste_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["geste"]
     refute_nil entry
     assert_equal Nabu::Adapters::Geste, entry.adapter_class
-    refute entry.wired, "registered unwired until the first sync is verified"
+    assert entry.wired, "wired since the first sync was verified"
     assert_equal Nabu::Adapters::Geste.manifest, entry.manifest
   end
 

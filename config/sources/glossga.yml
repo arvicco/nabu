@@ -6,17 +6,7 @@ glossga:
   # Ptolemy, Plotinus and Proclus beside the held Greek texts and Arabic
   # lexica.
   axes: [arabic, classical]
-  wired: false   # flip after the first real sync is verified
-                 # EXPECT 65 dictionary docs (the 64 Greek works whose
-                 # words_count is non-zero, plus records/unsourced.jsonl) →
-                 # 108,459 grc entries
-                 # (upstream's meta.total 2026-12-21; the works' own
-                 # words_count sum to 108,456, three records name no work),
-                 # 0 errored, minus any record carrying no Greek at all
-                 # (skipped by rule, none in the sample). Fetch: 219 GETs
-                 # (217 words pages of 500 + sources + authors) at 1 s,
-                 # about 6–10 minutes. Eyeball `nabu define δεξιός --lang grc`
-                 # (record 100001: δεξιός → يمين, Aelian. Tact. 384b21).
+  wired: true   # first sync verified 2026-12-21: 65 work files / 108,459 entries
   sync_policy: manual   # upstream states no revision: every sync re-reads all pages
   # Glossarium Græco-Arabicum (glossga.bbaw.de; the Bochum lexical project of
   # Gerhard Endreß, Rüdiger Arnzen and Yury Arzhanov, served by the BBAW's

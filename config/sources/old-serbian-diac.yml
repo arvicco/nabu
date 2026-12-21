@@ -2,11 +2,7 @@ old-serbian-diac:   # 02-sources row 601
   adapter: Nabu::Adapters::OldSerbianDiac
   adopted: "2026-12-21"
   axes: [slavic]
-  wired: false   # first sync pending:
-                 # bin/nabu sync old-serbian-diac (one 278 kB Zenodo file) — expect 8 documents
-                 # (the record's "a total of 8" charters) / 142 passages / 3,531 tokens, 0 errored,
-                 # 0 skipped; eyeball nabu show urn:nabu:old-serbian-diac:2:2 (ѣ бань : босьньски
-                 # кꙋлинь : присезаю …) and search "присезаю"
+  wired: true   # first sync verified 2026-12-21: 8 documents / 142 passages
   sync_policy: manual   # a published Zenodo record (2026-03-29); a new version is a new file URL
   # UD_Old_Serbian-DiaC (Vladimir Polomac, University of Kragujevac; Zenodo
   # 19317842): the eight oldest Old Serbian charters, late 12th to early

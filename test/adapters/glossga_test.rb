@@ -229,12 +229,12 @@ class GlossgaTest < Minitest::Test
     assert_equal({ "greek" => 25, "arabic" => 13 }, authors.map { |a| a["background"] }.tally)
   end
 
-  def test_registry_row_is_unwired_with_manual_sync_policy
+  def test_registry_row_is_wired_with_manual_sync_policy
     entry = Nabu::SourceRegistry.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "sources"))["glossga"]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
     assert_equal "manual", entry.sync_policy
-    refute entry.wired, "wired flips after the first real sync"
+    assert entry.wired, "wired since the first real sync was verified"
   end
 
   def test_the_probe_is_liveness_only_on_the_api_index

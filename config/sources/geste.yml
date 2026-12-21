@@ -2,15 +2,7 @@ geste:
   adapter: Nabu::Adapters::Geste
   adopted: "2026-12-21"
   axes: [romance]
-  wired: false   # first sync pending: bin/nabu enable geste, then bin/nabu sync geste
-                 # (a depth-1 git clone of github.com/Jean-Baptiste-Camps/Geste).
-                 # EXPECT 33 documents (26 xml_gold + 8 xml_silver files, less the
-                 # superseded ed_OtinG.xml), 0 errored, 0 unrecognized, 84 skipped by
-                 # rule (6 xml_src working files, 26 tsv exports, 51 txt exports, 1
-                 # superseded copy); passages = the verse lines, not dry-parsed (the
-                 # lane fetched samples only). Eyeball nabu show
-                 # urn:nabu:geste:ed_GarLorrBe2 and 5 random lines, probe nabu search
-                 # "Cil li respont deu merci belement", then flip.
+  wired: true   # first sync verified 2026-12-21: 33 documents / 40,993 passages
   sync_policy: manual
   # Geste — un corpus de chansons de geste, dir. Jean-Baptiste Camps
   # (École nationale des chartes; with Elena Albarran, Alice Cochet and

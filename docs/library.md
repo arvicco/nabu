@@ -203,7 +203,7 @@ close reading; teaching materials.
 | **Category** | Tablets and inscriptions: administrative/economic records, royal inscriptions, state letters, lexical lists — plus their aligned English translations |
 | **Language** | Akkadian (`akk`, 6,261 docs), Sumerian (`sux`, 5,905), proto-cuneiform (`qpc`, 601), English translations (`eng`, 8,911), plus a scatter of Hittite, Hurrian, Ugaritic, Aramaic from the lexical lists |
 | **Period** | Proto-cuneiform archaic tablets (late 4th millennium BCE!) through the Neo-Assyrian empire (7th c. BCE) |
-| **Size** | Now 122,113 docs / 1,886,954 passages across 112 projects (the growth is told below and in §8r). At the founding sync: 21,692 docs / 385,243 passages across 33 configured projects (30 carry documents — riao/ribo/dcclt-jena are catalog hubs with no corpus): the **complete State Archives of Assyria** (saao saa01–saa21 + saas2), rinap1 (Tiglath-pileser III), etcsri (Ur III royal inscriptions), rimanum (Old Babylonian archive), blms, and the dcclt lexical-list family (main + ebla/nineveh/signlists) |
+| **Size** | Now 122,113 docs / 1,886,954 passages across 112 projects loaded (the growth is told below and in §8r); eight more projects are configured and fetched — the Royal Inscriptions of Assyria online 1–5, Sennacherib and Esarhaddon, and Edubba 10 (about 1,187 texts) — and load at the next rebuild. At the founding sync: 21,692 docs / 385,243 passages across 33 configured projects (30 carry documents — riao/ribo/dcclt-jena are catalog hubs with no corpus): the **complete State Archives of Assyria** (saao saa01–saa21 + saas2), rinap1 (Tiglath-pileser III), etcsri (Ur III royal inscriptions), rimanum (Old Babylonian archive), blms, and the dcclt lexical-list family (main + ebla/nineveh/signlists) |
 | **Source** | `oracc` (Open Richly Annotated Cuneiform Corpus), license: **CC0/public domain** (read per-project from upstream metadata, never hardcoded); crawled translation prose CC BY-SA → per-document `attribution` override |
 | **Metadata** | One passage per tablet line (`o.1`, `r.5` — the citable unit of Assyriology); transliteration as text; upstream **gold lemmatization** (citation form, normalization, English guide word, POS, per-grapheme logogram language) in annotations and `passage_lemmas` — 532k Akkadian/Sumerian lemma rows (akk 361k, sux 171k) searchable today; translit folding strips determinatives/sign-joins for search |
 
@@ -2897,6 +2897,61 @@ Lieberman prints the same codex with his bracketed supplements. The files
 state no licence: held for private research only. Credit the Digital
 Mishnah Project (Hayim Lapin, the Meyerhoff Center for Jewish Studies,
 University of Maryland).
+
+**`pvl-collation`** — **13 witnesses / 76,923 lines**: the Rus' Primary
+Chronicle (Povest' vremennykh let) laid out line by line in thirteen
+witnesses — the Laurentian, Trinity, Radziwiłł, Academy, Hypatian and
+Khlebnikov manuscripts; the Commission, Academy and Tolstoy copies of the
+Novgorod First Chronicle where it runs parallel; the editions of Bychkov
+(1872), Shakhmatov (1916) and Likhachev (1950); and Donald Ostrowski's
+critical text. David J. Birnbaum's interlinear collation of Ostrowski's
+edition, 8,239 aligned lines; every witness is filed under one work, so
+`nabu align pvl 0.1` shows the thirteen side by side. Old East Slavic.
+CC BY-NC-SA 3.0 (non-commercial class).
+
+**`old-serbian-diac`** — **8 charters / 142 sentences**: the eight oldest
+Old Serbian charters (1186–1235) — Stefan Nemanja's and Prince Miroslav's
+subscriptions for Dubrovnik, Ban Kulin's charter, the Hilandar charters,
+those of Stefan the First-Crowned, King Radoslav and Prince Andrej of Hum
+— edited diplomatically and lemmatized by hand by Vladimir Polomac
+(UD_Old_Serbian-DiaC, 2026). CC BY 4.0.
+
+**`geste`** — **33 texts / 40,993 verse lines**: Old French chansons de
+geste (dir. Jean-Baptiste Camps, École nationale des chartes): digitized
+editions of Floovant, Gui de Bourgogne, Otinel, Huon de Bordeaux, Aymeri
+de Narbonne, Doon de la Roche and the Lorraine cycle, and fresh
+transcriptions from the manuscripts (the four witnesses of Otinel,
+Aspremont, the Vatican Fierabras). Garin le Lorrain stands in eleven
+witnesses, filed under one work. Most files carry lemma, part of speech
+and morphology reviewed by hand. The medieval texts are public domain;
+encoding and annotation CC BY-SA 4.0.
+
+**`cab-corpus`** — **58 books / 17,175 passages**: the Avesta in the
+critical edition of the Corpus Avesticum Berolinense (Alberto Cantera,
+Freie Universität Berlin), edited from the manuscripts in their ritual
+context — Yasna with the Gāthās, Visperad, Videvdad, the Yašts and the
+minor texts, with the Nērangestān and Hērbedestān and the Frahang ī Ōīm.
+A second edition beside `titus-avestan`: each stanza names its number in
+Geldner's edition, and `nabu align "Y 28.1"` lines the two up. Avestan
+(16,062 passages) and Middle Persian (1,113). CC BY-NC-SA 4.0.
+
+**`openampd`** — **149 documents / 1,303 lines**: the Open Archive of
+Middle Persian Documents (UC Berkeley): Pahlavi receipts, bonds, letters
+and accounts of the 3rd to 8th centuries from the Berkeley and Berlin
+collections, the Tabarestān letters, a papyrus and ostraca — each with
+transliteration, transcription and a translation, line by line, dated by
+the editors. Upstream lists 152: one is served empty and two carry no
+text line. CC BY-NC-SA 4.0.
+
+**`glossga`** — **108,459 entries**: the Glossarium Græco-Arabicum
+(Gerhard Endreß, Rüdiger Arnzen, Yury Arzhanov; Berlin-Brandenburg
+Academy), a dictionary shelf of how the translators of the eighth to
+tenth centuries rendered Greek into Arabic, word by word, from 80 Greek
+works (Aristotle, Galen, Hippocrates, Dioscorides, Euclid, Ptolemy,
+Plotinus, Proclus and others). Each entry: the Greek word and its phrase
+with its place in the Greek text, the Arabic word in Arabic script with
+its root, its phrase and place in the Arabic edition, the translator.
+`nabu define δεξιός --dictionary glossga`. CC BY 4.0.
 
 **`ceipp-rongorongo`** — **25 objects / 314 lines / 15,273 coded
 glyphs**: the rongorongo inscriptions of Easter Island — every

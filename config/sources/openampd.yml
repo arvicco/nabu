@@ -2,7 +2,7 @@ openampd:
   adapter: Nabu::Adapters::Openampd
   adopted: "2026-12-21"
   axes: [iranian]
-  wired: false   # flip after the first real sync is verified
+  wired: true   # first sync verified 2026-12-21: 149 documents / 1,303 passages (152 listed: one served empty, two without a text line)
   sync_policy: manual   # an edition project, grown by hand; re-crawl on a phase's word
   index_policy: inline   # inline because: a complete, slice-sized corpus (152 documents, one slice) far under the in-place row budget
   # OpenAMPD — the Open Archive of Middle Persian Documents (UC Berkeley,
