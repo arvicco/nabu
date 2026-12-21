@@ -4950,6 +4950,8 @@ class CLITest < Minitest::Test
       # fused humanized holdings 2/3; MM-DD HH:MM stamp + zero-suppressed +2.
       assert_match(%r{corpus\s+a\s+UNPROBED\s+2/3}, out)
       assert_match(/\d{2}-\d{2} \d{2}:\d{2} \+2\b/, out)
+      # The holdings in words under the table, from the precompiled sums.
+      assert_match(/^library: 2 documents · 3 passages · 0 dictionary entries · \d+ sources?$/, out)
     end
   end
 

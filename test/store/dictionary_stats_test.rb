@@ -182,5 +182,29 @@ module Store
       # identity resolution to a KNOWN anchor is a real node, not NULL
       assert_equal "lat", row[:lect]
     end
+
+    # -- the per-source entry readers (status / list cells) ------------------
+
+    # Summed per source from the precompiled rows: the live counts, exactly,
+    # without touching the entries table.
+    def test_entries_by_source_sums_the_rows_per_source
+      Nabu::Store::DictionaryStats.rebuild!(catalog: @catalog, lects: registry)
+      assert_equal({ @lexica => 4, @derom => 2 }, Nabu::Store::DictionaryStats.entries_by_source(@catalog))
+      assert_equal 4, Nabu::Store::DictionaryStats.source_entries(@catalog, @lexica)
+      @catalog[:dictionary_stats].where(source_id: @lexica).update(entries: 41)
+      assert_equal 82, Nabu::Store::DictionaryStats.source_entries(@catalog, @lexica),
+                   "the reader sums the stats rows — it never re-counts the entries"
+    end
+
+    # A source whose dictionaries carry no stats row yet (never derived)
+    # reads nil — the caller counts live; a catalog without the table reads
+    # nothing at all.
+    def test_source_without_rows_reads_nil_and_no_table_reads_empty
+      assert_nil Nabu::Store::DictionaryStats.source_entries(@catalog, @lexica)
+      assert_empty Nabu::Store::DictionaryStats.entries_by_source(@catalog)
+      @catalog.drop_table(:dictionary_stats)
+      assert_nil Nabu::Store::DictionaryStats.source_entries(@catalog, @lexica)
+      assert_empty Nabu::Store::DictionaryStats.entries_by_source(@catalog)
+    end
   end
 end

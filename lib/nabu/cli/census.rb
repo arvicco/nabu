@@ -86,6 +86,10 @@ module Nabu
         if options[:axis]
           print_axis_enable_hint(view, registry, selected_axes(registry.axes, registry))
         else
+          # The library's holdings in words (precompiled sums; the table is
+          # scoped to the focus, this line is the whole library).
+          totals = Nabu::StatusReport.totals_line(db) unless view.disabled
+          say totals if totals
           print_focus_note(view, view.registry_hidden_slugs)
         end
       else
@@ -315,7 +319,8 @@ module Nabu
         registry = Nabu::SourceRegistry.load(config.sources_path)
         view = focus_view(config, registry, catalog: catalog)
         warn_focus_drift(view)
-        rows = scoped_census(query.census, view)
+        census = query.census # once: the footer below reads the same rows
+        rows = scoped_census(census, view)
         if options[:"by-adopted"]
           # Adoption recency (the field the alphabetic reorder made
           # explicit) — newest first, the date leading each row.
@@ -327,7 +332,7 @@ module Nabu
         end
         # The hidden side here is CENSUS rows the view dropped (catalog-backed,
         # so orphan slugs the registry no longer carries still count).
-        print_focus_note(view, query.census.map(&:slug) - rows.map(&:slug))
+        print_focus_note(view, census.map(&:slug) - rows.map(&:slug))
       elsif options[:documents] || implied == :documents
         say implied_mode_header(:documents, slug, options[:lang]) if implied
         print_list_documents(query.documents(slug, lang: options[:lang], license: options[:license],

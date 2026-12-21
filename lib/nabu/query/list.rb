@@ -563,7 +563,13 @@ module Nabu
         return 0 unless source.fetch(:adapter_class) == LEMMAS_ADAPTER
         return 0 if @fulltext.nil? || !@fulltext.table_exists?(:passage_lemmas)
 
-        @fulltext[:passage_lemmas].where(tier: "silver").count
+        # The write-time rollup's silver total (== the tier's row count,
+        # exactly); a fulltext predating it counts the rows live.
+        @lemma_shelf_count ||= if Store::LemmaFrequencies.available?(@fulltext)
+                                 Store::LemmaFrequencies.tier_total(@fulltext, "silver")
+                               else
+                                 @fulltext[:passage_lemmas].where(tier: "silver").count
+                               end
       end
 
       def source_dossier_count
@@ -716,13 +722,23 @@ module Nabu
       def entry_counts
         return @entry_counts ||= {} unless dictionary_shelf?
 
-        @entry_counts ||= @catalog[:dictionary_entries]
-                          .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
-                          .where(Sequel[:dictionary_entries][:withdrawn] => false)
-                          .group(Sequel[:dictionaries][:source_id])
-                          .select(Sequel[:dictionaries][:source_id].as(:source_id),
-                                  Sequel.function(:count).*.as(:count))
-                          .all.to_h { |row| [row.fetch(:source_id), row.fetch(:count)] }
+        @entry_counts ||= begin
+          # The precompiled dictionary_stats sums (refreshed by every
+          # dictionary-bearing sync and both rebuilds); only a source whose
+          # dictionaries carry no rows yet is counted live.
+          precompiled = Store::DictionaryStats.entries_by_source(@catalog)
+          underived = @catalog[:dictionaries].distinct.select_map(:source_id) - precompiled.keys
+          underived.empty? ? precompiled : precompiled.merge(live_entry_counts(underived))
+        end
+      end
+
+      def live_entry_counts(source_ids)
+        @catalog[:dictionary_entries]
+          .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
+          .where(Sequel[:dictionary_entries][:withdrawn] => false, Sequel[:dictionaries][:source_id] => source_ids)
+          .group(Sequel[:dictionaries][:source_id])
+          .select(Sequel[:dictionaries][:source_id].as(:source_id), Sequel.function(:count).*.as(:count))
+          .all.to_h { |row| [row.fetch(:source_id), row.fetch(:count)] }
       end
 
       # {source_id => dictionary count} — the dicts half of the dicts/entries pair.

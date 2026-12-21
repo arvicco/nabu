@@ -252,6 +252,59 @@ class StatusReportTest < Minitest::Test
     refute_match(/fake-dict.*docs=/, out)
   end
 
+  # The entry cell reads the precompiled dictionary_stats rows when the
+  # source carries them (the desk-commands law: the live count walked
+  # every entry row of the library, ~11 s on the live catalog). The stats
+  # row is planted with a figure the entries table does not hold, so only
+  # a stats read can print it.
+  def test_dictionary_entry_cell_reads_the_precompiled_stats_row
+    db = store_test_db
+    registry = load_registry(<<~YAML)
+      fake-dict:
+        adapter: StatusReportTest::FakeDictAdapter
+        wired: true
+        sync_policy: auto
+    YAML
+    source = registry["fake-dict"].sync_source!(db)
+    dictionary = Nabu::Store::Dictionary.create(source_id: source.id, slug: "lsj", title: "LSJ", language: "grc")
+    db[:dictionary_stats].insert(dictionary_id: dictionary.id, slug: "lsj", source_id: source.id,
+                                 language: "grc", entries: 4321)
+
+    out = Nabu::StatusReport.render(registry: registry, db: db, ledger: ledger_test_db)
+    assert_match(/fake-dict\s+a\s+UNPROBED\s+4\.3K\s+never/, out)
+    detail = Nabu::StatusReport.render_source(registry: registry, db: db, ledger: ledger_test_db, slug: "fake-dict")
+    assert_match(/entries:\s+4,321/, detail)
+  end
+
+  # The totals line states what the library holds in words, from the
+  # precompiled aggregates (source_stats + dictionary_stats): documents,
+  # passages, dictionary entries, sources.
+  def test_totals_line_states_the_library_in_words
+    db = store_test_db
+    one = db[:sources].insert(slug: "a", name: "A", adapter_class: "X", license_class: "open")
+    two = db[:sources].insert(slug: "b", name: "B", adapter_class: "X", license_class: "open")
+    db[:source_stats].insert(source_id: one, live_documents: 1200, live_passages: 1_500_000,
+                             updated_at: Time.now, note: "test")
+    db[:source_stats].insert(source_id: two, live_documents: 3, live_passages: 40,
+                             updated_at: Time.now, note: "test")
+    dictionary = db[:dictionaries].insert(source_id: two, slug: "d", title: "D", language: "grc")
+    db[:dictionary_stats].insert(dictionary_id: dictionary, slug: "d", source_id: two,
+                                 language: "grc", entries: 7_191_137)
+
+    assert_equal "library: 1,203 documents · 1,500,040 passages · 7,191,137 dictionary entries · 2 sources",
+                 Nabu::StatusReport.totals_line(db)
+  end
+
+  # Without the precompiled tables (a pre-019 catalog) the line is absent
+  # rather than a scan; without a catalog it is absent too.
+  def test_totals_line_is_nil_without_the_precompiled_tables
+    assert_nil Nabu::StatusReport.totals_line(nil)
+    db = store_test_db
+    db.drop_table(:source_stats_languages)
+    db.drop_table(:source_stats)
+    assert_nil Nabu::StatusReport.totals_line(db)
+  end
+
   # P12-3: the REAL Bosworth-Toller adapter inherits the dictionary status
   # shape purely through its content_kind declaration.
   def test_bosworth_toller_inherits_the_dictionary_status_shape

@@ -608,14 +608,41 @@ module Nabu
       Store::SourceRecord.count
     end
 
-    # Deliberately LIVE, not source_stats (P42-0 measured decision): the
-    # entry tables total ~1.3M rows against 62.8M passages, and this indexed
-    # count is milliseconds — stats cover the corpus-mass grain only.
+    # The precompiled dictionary_stats rows (refreshed by every
+    # dictionary-bearing sync and both rebuild flavors). The P42-0 decision
+    # to count live dated from ~1.3M entries; at 7.2M the live counts walked
+    # every entry row (withdrawn is not in the index) and cost the bare
+    # table ~11 s. A source whose rows were never derived still counts live.
     def dictionary_entry_count(source)
       return 0 if source.nil?
 
+      stats = Store::DictionaryStats.source_entries(Store::Dictionary.db, source.id)
+      return stats if stats
+
       dictionaries = Store::Dictionary.where(source_id: source.id).select(:id)
       Store::DictionaryEntry.where(dictionary_id: dictionaries, withdrawn: false).count
+    end
+
+    # The library's holdings in words, under the bare table: documents,
+    # passages, dictionary entries, sources — summed from the precompiled
+    # aggregates only (source_stats, dictionary_stats; never a scan). nil
+    # without a catalog or on one predating source_stats.
+    def totals_line(db)
+      return nil unless Store::SourceStats.available?(db)
+
+      totals = Store::SourceStats.rollup(db)
+      parts = [counted(totals.fetch(:live_documents), "document"),
+               counted(totals.fetch(:live_passages), "passage")]
+      if db.table_exists?(:dictionary_stats)
+        parts << counted(Store::DictionaryStats.entries_by_source(db).values.sum, "dictionary entry",
+                         "dictionary entries")
+      end
+      parts << counted(db[:sources].count, "source")
+      "library: #{parts.join(' · ')}"
+    end
+
+    def counted(count, singular, plural = "#{singular}s")
+      "#{group_thousands(count)} #{count == 1 ? singular : plural}"
     end
 
     def dictionary_count(source)

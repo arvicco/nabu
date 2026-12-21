@@ -1212,7 +1212,9 @@ dictionary-bearing sync. `define`'s header, the language card's
 dictionary-group block (`Query::LanguageInfo#dictionary_group` — every
 shelf at or under the code's node, prefix semantics), and the site
 census fields (`dictionary_lects`, `dictionary_unresolved_codes`) all
-read it instead of scanning entries (the desk-commands law). Recorded
+read it instead of scanning entries (the desk-commands law), as do the
+entry cells of `nabu status` and `nabu list` and the status totals line
+(a source whose dictionaries carry no row yet is counted live). Recorded
 v1 limit: one language code per dictionary; mixed dictionaries group
 under their primary.
 

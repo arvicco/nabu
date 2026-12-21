@@ -169,6 +169,13 @@ module Nabu
         fulltext[TABLE].where(tier: Indexer::GOLD_TIER).sum(:passage_count) || 0
       end
 
+      # One tier's total passage-lemma rows (== the tier's row count on
+      # passage_lemmas, exactly) — the list census's silver-shelf cell,
+      # a sum over this small table instead of a count over the big one.
+      def tier_total(fulltext, tier)
+        fulltext[TABLE].where(tier: tier).sum(:passage_count).to_i
+      end
+
       # Per-language gold totals for the language/axis cards (P45-r3 — the
       # owner's 30 s `axis romance`): the read-time probe replacing per-code
       # live COUNTs over passage_lemmas. Same identity as gold_total: a

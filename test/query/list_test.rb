@@ -131,11 +131,25 @@ module Query
                                          language: "got", lemma_raw: lemma, lemma_folded: lemma,
                                          surface_forms: surface, tier: tier)
       end
+      # Seeded directly, so the write-time frequency rollup is re-derived
+      # (the census reads it, as it reads source_stats).
+      Nabu::Store::LemmaFrequencies.rebuild!(fulltext)
       with = Nabu::Query::List.new(catalog: @catalog, fulltext: fulltext)
                               .census.find { |r| r.slug == "local-lemmas" }
       assert_equal 2, with.lemma_rows, "tier-silver rows ARE the shelf's holdings — gold is not"
       without = list.census.find { |r| r.slug == "local-lemmas" }
       assert_equal 0, without.lemma_rows, "no fulltext handle degrades to zero, honestly"
+      # The cell is the precompiled silver total (42.6M rows on the live
+      # library: the count over passage_lemmas cost ~17 s); a fulltext
+      # predating the rollup counts the rows live.
+      fulltext[:lemma_frequencies].where(tier: "silver").update(passage_count: 50)
+      planted = Nabu::Query::List.new(catalog: @catalog, fulltext: fulltext)
+                                 .census.find { |r| r.slug == "local-lemmas" }
+      assert_equal 100, planted.lemma_rows, "read from the rollup, never re-counted"
+      fulltext.drop_table(:lemma_frequencies)
+      live = Nabu::Query::List.new(catalog: @catalog, fulltext: fulltext)
+                              .census.find { |r| r.slug == "local-lemmas" }
+      assert_equal 2, live.lemma_rows
     ensure
       fulltext&.disconnect
     end
@@ -147,6 +161,24 @@ module Query
       row = list.census.find { |r| r.slug == "ccmh" }
       assert_equal 1, row.entries, "withdrawn entries are not live"
       assert_includes row.languages, "grc"
+    end
+
+    # The entry cell reads the precompiled dictionary_stats rows where a
+    # source carries them (the live grouped count walked all 7.2M entry
+    # rows, ~15 s); a source with dictionaries but no rows yet counts live.
+    def test_census_entries_read_dictionary_stats_and_count_live_where_underived
+      lsj = make_dictionary(source: @ccmh, slug: "lsj", language: "grc")
+      make_entry(lsj, entry_id: "n1", headword: "μῆνις", folded: "μηνισ")
+      @catalog[:dictionary_stats].insert(dictionary_id: lsj, slug: "lsj", source_id: @ccmh.id,
+                                         language: "grc", entries: 900)
+      other = make_source(slug: "lexica", name: "Lexica", license_class: "open")
+      ls = make_dictionary(source: other, slug: "ls", language: "lat")
+      make_entry(ls, entry_id: "a", headword: "amo", folded: "amo")
+      make_entry(ls, entry_id: "b", headword: "bos", folded: "bos")
+      census = list.census
+      assert_equal 900, census.find { |r| r.slug == "ccmh" }.entries, "the stats row, not a re-count"
+      assert_equal 2, census.find { |r| r.slug == "lexica" }.entries, "no stats row: counted live"
+      assert_equal 900, list.card("ccmh").entries
     end
 
     def test_census_license_mix_includes_document_overrides
