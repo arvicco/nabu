@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these nine answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 20 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 21 December 2026)</span> |
 |---|---|---|---|---|
 | `etcbc-syriac` | texts | nc | wired · manual | 31 docs / 18,132 passages |
 | `etcbc-syrnt` | texts | nc | wired · manual | 27 docs / 7,957 passages |
@@ -27,7 +27,7 @@ A source wears every desk it serves — these nine answer this desk. Holdings ar
 | `syriaca` | feature module | attribution | wired · manual | nothing held yet |
 | `wiktionary-syc` | dictionary | attribution | wired · manual | 3,911 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 20 December 2026)</span>: `syc` 49,042 · `gez` 6,945 · `ara-Syrc` 2,595 · `ara` 797 · `amh` 343.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 21 December 2026)</span>: `syc` 49,042 · `gez` 6,945 · `ara-Syrc` 2,595 · `ara` 797 · `amh` 343.
 
 ## The desk's instruments
 

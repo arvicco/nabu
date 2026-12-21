@@ -28,7 +28,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these 78 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 20 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 21 December 2026)</span> |
 |---|---|---|---|---|
 | `adl` | texts | open | wired · manual | 161 docs / 520,701 passages |
 | `aspr` | texts | attribution | wired · manual | 349 docs / 30,550 passages |
@@ -111,9 +111,9 @@ A source wears every desk it serves — these 78 answer this desk. Holdings are 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 20 December 2026)</span>: `en` 605,341 · `ang` 180,048 · `ita` 168,454 · `lat` 155,971 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `sv` 57,059 · `da` 46,435 · `gml` 31,912 … and 57 more (`nabu axis germanic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 21 December 2026)</span>: `en` 605,341 · `ang` 180,048 · `ita` 168,454 · `lat` 155,971 · `non` 139,411 · `enm` 130,075 · `fra` 65,816 · `sv` 57,059 · `da` 46,435 · `gml` 31,912 … and 57 more (`nabu axis germanic` lists all).
 
-**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 20 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `lzh` 4 … and 20 more (`nabu axis germanic` lists all).
+**Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 21 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `ota` 5 · `lzh` 4 … and 20 more (`nabu axis germanic` lists all).
 
 ## The desk's instruments
 

@@ -45,9 +45,8 @@ in place. A machine check, the
 [Windows install workflow](https://github.com/arvicco/nabu/actions/workflows/windows-install.yml),
 runs exactly the steps below on a fresh Windows machine for every proposed
 change to the code: Ruby with its devkit, the code as a zip, `bundle
-install`, then the first sync and search shown in step 5. **Until that
-check has run green, these steps are written from what it does, not yet
-proved by it.**
+install`, then the first sync and search shown in step 5. It first ran
+green on 21 December 2026, with Ruby 3.3 and 4.0.
 
 The smallest download path for a slow connection, in order — {{ win.total }}
 in all (sizes read {{ win.as_of }}), of which the first sync's place gazetteer is a third:
