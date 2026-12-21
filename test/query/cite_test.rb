@@ -148,6 +148,47 @@ module Nabu
                               "https://example.invalid/demo-two@fedcba987654, retrieved 2026-12-05"
       end
 
+      # -- the author (the document's author facet, as the show card reads it)
+
+      def add_authors(*names)
+        doc_id = @catalog[:documents].where(urn: DOC).get(:id)
+        names.each { |name| @catalog[:document_facets].insert(document_id: doc_id, facet: "author", value: name) }
+      end
+
+      def test_no_author_facet_means_no_author
+        citation = cite(PASSAGE)
+        assert_empty citation.authors
+        assert CiteFormat.text(citation).start_with?("Iliad. #{PASSAGE}")
+        refute_includes CiteFormat.bibtex(citation), "author ="
+        refute JSON.parse(CiteFormat.csl_json(citation)).fetch(0).key?("author")
+      end
+
+      def test_the_author_precedes_the_title_in_every_format
+        add_authors("Homer")
+        [PASSAGE, DOC].each do |urn|
+          citation = cite(urn)
+          assert_equal ["Homer"], citation.authors
+          assert CiteFormat.text(citation).start_with?("Homer. Iliad. #{urn} ("), urn
+        end
+        citation = cite(PASSAGE)
+        bib = CiteFormat.bibtex(citation)
+        assert_includes bib, "  author = {Homer},\n  title = {Iliad, #{PASSAGE}},"
+        item = JSON.parse(CiteFormat.csl_json(citation)).fetch(0)
+        assert_equal [{ "literal" => "Homer" }], item["author"]
+      end
+
+      # Several authors: facet order, duplicates once; the text joins them
+      # as the show card does (" · "), BibTeX with its own "and".
+      def test_several_authors_join_as_the_show_card_joins_them
+        add_authors("Aeschylus", "Pseudo-Aeschylus", "Aeschylus")
+        citation = cite(PASSAGE)
+        assert_equal %w[Aeschylus Pseudo-Aeschylus], citation.authors
+        assert CiteFormat.text(citation).start_with?("Aeschylus · Pseudo-Aeschylus. Iliad. ")
+        assert_includes CiteFormat.bibtex(citation), "  author = {Aeschylus and Pseudo-Aeschylus},"
+        item = JSON.parse(CiteFormat.csl_json(citation)).fetch(0)
+        assert_equal [{ "literal" => "Aeschylus" }, { "literal" => "Pseudo-Aeschylus" }], item["author"]
+      end
+
       def test_without_a_ledger_the_citation_still_renders
         citation = Cite.new(catalog: @catalog, ledger: nil).run(PASSAGE)
         assert_empty citation.pins
