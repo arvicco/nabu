@@ -1657,15 +1657,22 @@ namespace :builders do
       # Pending migrations only (idempotent): 057 adds the link table and
       # the count-once columns — a table create and two O(1) ADD COLUMNs.
       Nabu::Store.migrate!(catalog)
+      # The price first (Ops::SameSentenceRefresh — the ledger's last run
+      # of this pass), and the run recorded so the next one is priced.
+      ledger = Nabu::Store::Ledger.open!(config.history_path)
+      puts "builders:same_sentence #{Nabu::Ops::SameSentenceRefresh.estimate_line(ledger)}"
       # Each stage is one long statement (the lemma rollup alone has taken
       # 25 minutes): a forked ticker names it and ticks every minute.
       require "nabu/statement_ticker"
-      summary = Nabu::StatementTicker.watch do |ticker|
-        Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path,
-                                          progress: ticker.method(:stage))
+      summary = Nabu::Ops::SameSentenceRefresh.timed(ledger: ledger) do
+        built = Nabu::StatementTicker.watch do |ticker|
+          Nabu::Store::LemmaRollup.rebuild!(catalog: catalog, fulltext_path: config.fulltext_path,
+                                            progress: ticker.method(:stage))
+        end
+        built if built.links
       end
+      abort "builders:same_sentence: the catalog carries no lemma rollups to re-derive" if summary.nil?
       links = summary.links
-      abort "builders:same_sentence: the catalog carries no lemma rollups to re-derive" if links.nil?
       puts "same-sentence links: #{links.groups} groups · #{links.linked_sentences} linked sentences · " \
            "#{links.discounted_sentences} copies counted once · #{links.short_groups} short groups · " \
            "#{links.distinct_groups} not one text " \
@@ -1675,6 +1682,7 @@ namespace :builders do
     puts lines.empty? ? "no same-sentence links" : lines
   ensure
     catalog&.disconnect
+    ledger&.disconnect
   end
 
   # The work registry alone (Store::WorkRegistry): re-files every live
