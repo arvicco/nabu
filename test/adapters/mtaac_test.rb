@@ -78,6 +78,16 @@ class MtaacTest < Minitest::Test
                    "segm" => "Minesz[1]-ta", "xpos" => "MN.ABL" }, token)
   end
 
+  def test_a_lemma_takes_the_oracc_spelling_of_the_same_word_and_keeps_its_own
+    # epsd2/admin/ur3 P100065 lemmatizes the same "iti" itud[moon].
+    month = document(LOAN).passages[1].annotations["tokens"].first
+    assert_equal({ "form" => "iti", "atf" => "iti", "lemma" => "itud", "gw" => "month", "segm" => "iti[month]",
+                   "xpos" => "N", "lemma_mtaac" => "iti" }, month)
+    tukum = document(LOAN).passages.find { _1.urn.end_with?(":o.7") }.annotations["tokens"]
+    assert_equal %w[tukum la], tukum.map { _1["lemma"] }, "la 'weigh' is not ePSD2's lal 'hang': left alone"
+    assert_equal "ŋuruš", document("urn:nabu:mtaac:P102295").passages.first.annotations["tokens"][1]["lemma"]
+  end
+
   def test_the_tablet_links_to_its_cdli_record
     meta = document(LOAN).metadata
     assert_equal "P100065", meta["cdli_p"]

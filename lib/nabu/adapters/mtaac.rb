@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "mtaac_conll_parser"
+require_relative "mtaac_lemma_crosswalk"
 require_relative "cdli"
 
 module Nabu
@@ -59,9 +60,17 @@ module Nabu
     # so the Oracc copy stays the counted one. A line the two editions read
     # differently (a restoration, a correction, a broken sign spelled
     # "..." against "x") does not link and counts in both — declared
-    # coarseness. The lemma conventions differ in places (MTAAC gig, iti
-    # against Oracc giŋ, itud): the two sources' lemma keys meet where the
-    # citation forms agree and never by a mapping.
+    # coarseness.
+    #
+    # == Lemma spellings matched to Oracc's
+    #
+    # The lemma conventions differ in places (MTAAC gig, iti against Oracc
+    # giŋ, itud; the ETCSRI half cites transliterated stems, arad₂,
+    # dub-sar). MtaacLemmaCrosswalk holds the mapping, rule by rule, with
+    # its census: a token whose (lemma, sense) it lists takes the Oracc
+    # citation form as its "lemma" and keeps MTAAC's own as "lemma_mtaac",
+    # so the two layers' lemma keys meet in the lemma index. Personal names
+    # and words the two sides analyse differently stay as MTAAC has them.
     #
     # == Upstream count reconciliation (branch workflow, commit 66e0643e,
     # 2021-12-15, the repository's last change)
@@ -185,8 +194,9 @@ module Nabu
           line_text = MtaacConllParser.text(line.tokens)
           next if line_text.empty? # a line of formless placeholders only: nothing to read
 
+          tokens = line.tokens.map { MtaacLemmaCrosswalk.apply(_1) }
           document << Nabu::Passage.new(urn: "#{document_ref.id}:#{line.id}", language: LANGUAGE,
-                                        text: line_text, annotations: { "tokens" => line.tokens },
+                                        text: line_text, annotations: { "tokens" => tokens },
                                         sequence: document.passages.size)
         end
         if document.passages.empty?
