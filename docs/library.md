@@ -2935,6 +2935,15 @@ A second edition beside `titus-avestan`: each stanza names its number in
 Geldner's edition, and `nabu align "Y 28.1"` lines the two up. Avestan
 (16,062 passages) and Middle Persian (1,113). CC BY-NC-SA 4.0.
 
+**`cab-manuscripts`** — **76 manuscripts / 231,012 passages**: full
+transliterations, by the Corpus Avesticum Berolinense, of the Avestan
+liturgical manuscripts gathered by the Avestan Digital Archive — 21 of
+the Yasna, 5 of the Yasna Rapithwin, 17 of the Visperad, 20 of the
+Videvdad, 13 of the Vištāsp Yašt — each as its scribe wrote it, with the
+editors' corrections beside it, lacunae marked and folios noted, the
+Pahlavi ritual instructions included. The witness layer under
+`cab-corpus`. Avestan and Middle Persian. CC BY-NC-SA 4.0.
+
 **`openampd`** — **149 documents / 1,303 lines**: the Open Archive of
 Middle Persian Documents (UC Berkeley): Pahlavi receipts, bonds, letters
 and accounts of the 3rd to 8th centuries from the Berkeley and Berlin
