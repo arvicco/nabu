@@ -61,9 +61,13 @@ module Nabu
     # - Units in Tigrinya (ti → tir, 33) and Tigre (tig, 64) are taken
     #   since the lect registry holds the two languages (dry parse of
     #   2026-12-21: 23,477 passages on 2,685 documents, up 97 from 23,380
-    #   on 2,682). 19 units still skip by rule, named per document: tags
-    #   read as no language claim (ar 8, get 4, grc 3; cop, he, sv and a
-    #   capitalized "Gez" one each).
+    #   on 2,682). Of the 19 units then on stray tags, 17 are taken since
+    #   2026-12-21, each tag read from its records (the parser's LANGUAGES):
+    #   "Gez" and "get" (a slip) are Gǝʿǝz, and ar 8 / grc 3 / he 1 tag
+    #   Arabic, Greek and Hebrew written in Ethiopic script (→ ara, grc,
+    #   heb) — expected 23,494 passages on 2,687 documents. Two still skip
+    #   by rule, named per document: "cop" on a text that is not Coptic,
+    #   "sv" on a Swedish sentence.
     # - The project's period keywords (Aks, PreAks, Paks1, Paks2, ZaMa, Gon,
     #   MoPe) ride metadata `periods`; they band no date (no ruled table).
     # - Hand dates (`handNote/date`) and the dates inside additions ride

@@ -48,12 +48,15 @@ module Nabu
     #
     # The unit's xml:lang (an addition: its first <q>'s), else the msItem's
     # textLang (@mainLang, @xml:lang), else gez. gez → gez, am/amh → amh,
-    # Tigrinya ti → tir, Tigre tig → tig; a record's annotation languages
-    # (en, de, fr, it, la, und) mislabelling Ethiopic-script text fall back
-    # to gez (the works parser's stance — only Ethiopic-script units exist
-    # to be labelled). Any other tag (ar, grc, cop, he, the stray "Gez",
-    # "get", "sv" …) is not read as a language claim: the unit skips by
-    # rule, named in metadata skipped_units.
+    # Tigrinya ti → tir, Tigre tig → tig, and the stray tags read from the
+    # records (the stray "Gez" and "get" → gez; ar → ara, grc, he → heb for
+    # Arabic, Greek and Hebrew written in Ethiopic script); a record's
+    # annotation languages (en, de, fr, it, la, und) mislabelling
+    # Ethiopic-script text fall back to gez (the works parser's stance —
+    # only Ethiopic-script units exist to be labelled). Any other tag
+    # ("cop" on a text that is not Coptic, "sv" …) is not read as a
+    # language claim: the unit skips by rule, named in metadata
+    # skipped_units.
     #
     # == Dates (origDate, typed, with its certainty)
     #
@@ -82,8 +85,30 @@ module Nabu
 
       # Tigrinya is tagged with its 639-1 spelling `ti`; the registry's code
       # is `tir` (codemap ti → tir). Tigre has no 639-1 code: `tig` as is.
+      #
+      # The stray tags, each read from its records in the held clone
+      # (2026-12-21) — taken only where the tag names the text's language:
       LANGUAGES = {
-        "gez" => "gez", "am" => "amh", "amh" => "amh", "ti" => "tir", "tir" => "tir", "tig" => "tig"
+        "gez" => "gez", "am" => "amh", "amh" => "amh", "ti" => "tir", "tir" => "tir", "tig" => "tig",
+        # capitalized once (EMIP00031): a Gǝʿǝz incipit of the Miracles of Mary.
+        "Gez" => "gez",
+        # a slip for gez (BMLacq810, four explicits of Gǝʿǝz prayers); the ISO
+        # code get (a language of New Guinea) cannot be meant.
+        "get" => "gez",
+        # Arabic written in Ethiopic script (BAVet29 psalter headings, BAVet65
+        # creeds, "ኢላህ እልሐቅ"), or Arabic script beside it (DSEthiop4,
+        # IHA0398, BAVet13): the text is Arabic; ar → ara by the codemap.
+        "ar" => "ara",
+        # Greek in Ethiopic script (SinaiEt001: the Paschal troparion
+        # "Christos anesti ek nekron") and in Greek script beside Gǝʿǝz
+        # (BAVet118, a charm with a Greek rubric).
+        "grc" => "grc",
+        # Psalm 1 in Hebrew transliterated into Ethiopic script, headed by
+        # the pointed Hebrew word (BLadd19342); he → heb by the codemap.
+        "he" => "heb"
+        # Left skipped: "cop" (BNFabb95, a text that is not Coptic — an
+        # unidentified language in Ethiopic script) and "sv" (UppQ1524o, a
+        # Swedish sentence quoting one Ethiopic word).
       }.freeze
       # Languages a record uses for its own description: an Ethiopic-script
       # unit carrying one is mislabelled, and is read as the default gez.

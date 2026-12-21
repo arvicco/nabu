@@ -125,6 +125,26 @@ class BetamasaheftManuscriptsTest < Minitest::Test
     assert_equal "tir", explicit.language
   end
 
+  # The stray tags of the held catalogue, read record by record
+  # (2026-12-21): "Gez" and "get" tag Gǝʿǝz text; ar, grc and he tag
+  # Arabic, Greek and Hebrew written in Ethiopic script (a Greek Paschal
+  # troparion, Psalm 1, an Arabic creed) — the text's own language.
+  def test_stray_tags_that_name_the_texts_language_are_taken
+    { "Gez" => "gez", "get" => "gez", "ar" => "ara", "grc" => "grc", "he" => "heb" }.each do |tag, code|
+      document = parse_relabelled(LINCEI, from: 'xml:lang="tig"', to: "xml:lang=\"#{tag}\"")
+      explicit = document.find { |p| p.urn.end_with?(":ms_i1.2.explicit") } || flunk("no explicit for #{tag}")
+      assert_equal code, explicit.language, tag
+      assert_nil document.metadata["skipped_units"], tag
+    end
+  end
+
+  # "sv" tags a Swedish sentence quoting one Ethiopic word: a description,
+  # not Ethiopic-script text — it stays skipped, named.
+  def test_a_swedish_description_tag_still_skips_by_rule
+    document = parse_relabelled(LINCEI, from: 'xml:lang="tig"', to: 'xml:lang="sv"')
+    assert(document.metadata["skipped_units"].any? { |s| s["language"] == "sv" })
+  end
+
   def test_a_language_without_a_registry_node_skips_by_rule_and_is_named
     document = parse_relabelled(LINCEI, from: 'xml:lang="tig"', to: 'xml:lang="cop"')
     assert(document.all? { |p| %w[gez amh].include?(p.language) })

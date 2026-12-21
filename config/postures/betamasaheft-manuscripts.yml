@@ -5,8 +5,10 @@ sources:
         else the msItem's textLang, else gez; Tigrinya tagged ti is stored as the registry's
         tir (codemap ti -> tir), Tigre tig as is (97 units in the 2026-12-21 dry parse: tir 33,
         tig 64); annotation languages (en, de, it …) on Ethiopic-script text fall back to gez.
-        Other tags (ar, grc, cop, he, get, sv, a capitalized Gez: 19 units) skip by rule, named
-        per document. Declared coarse: no stages"}
+        The stray tags, read record by record 2026-12-21: a capitalized Gez and the slip get
+        are gez; ar, grc and he tag Arabic, Greek and Hebrew written in Ethiopic script
+        (ara 8, grc 3, heb 1 by the codemap). cop (a text that is not Coptic) and sv (a
+        Swedish sentence) skip by rule, named per document. Declared coarse: no stages"}
     dating: {posture: dated, note: "registered betamasaheft-manuscripts => :structured in
         Store::TimelineBuilder::MetadataDates::SHAPES — each record's origDate envelope
         (when / notBefore / notAfter over every msPart; ISO astronomical years converted to
