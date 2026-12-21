@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 312, lect.size,
+    assert_equal 315, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -657,7 +657,9 @@ class PosturesTest < Minitest::Test
                  "verses by range — the oshb/bhsa stance) and betamasaheft-manuscripts (gez/amh per " \
                  "quotation) ADDED — identity: 307→310; latinnow leaves " \
                  "pending for dates — the registry gained the Palaeohispanic anchors: 310; glossga ADDED — " \
-                 "identity (grc, the Graeco-Arabic glossary's headword language): 310→311"
+                 "identity (grc, the Graeco-Arabic glossary's headword language): 310→311; " \
+                 "old-serbian-diac (pending), pvl-collation, cab-corpus and openampd " \
+                 "(identity) ADDED: 311→315"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -872,6 +874,9 @@ class PosturesTest < Minitest::Test
     # inference: pending 2→1, dates 50→51.
     # glossga joins identity (grc, the Graeco-Arabic glossary's headword
     # language; no one Greek stage fits its works): 217→218.
-    assert_equal({ "dates" => 51, "codemap" => 41, "identity" => 218, "pending" => 1 }, by_posture)
+    # old-serbian-diac joins as pending on an Old Serbian stage under sr
+    # (pending 1→2); pvl-collation (orv), cab-corpus and openampd join
+    # identity: 218→221.
+    assert_equal({ "dates" => 51, "codemap" => 41, "identity" => 221, "pending" => 2 }, by_posture)
   end
 end
