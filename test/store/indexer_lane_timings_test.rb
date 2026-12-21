@@ -114,11 +114,11 @@ module Store
       assert_equal runs.first, runs.last
     end
 
-    def test_the_reference_rebuild_profiles_the_five_tail_lanes
+    def test_the_reference_rebuild_profiles_the_six_tail_lanes
       profile = Nabu::RebuildProfile.new
       Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext, profile: profile)
 
-      assert_empty %i[clarify translations glosses annotations gloss_lines] - profile.corpus_stages,
+      assert_empty %i[clarify translations glosses annotations gloss_lines meaning] - profile.corpus_stages,
                    "each tail lane is its own measured corpus stage"
     end
 

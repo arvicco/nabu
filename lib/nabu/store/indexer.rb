@@ -820,6 +820,10 @@ module Nabu
         # content search of the token glosses): a scoped pass over the
         # declared gloss sources.
         timed(profile, :gloss_lines) { GlossLineIndex.rebuild!(catalog: catalog, fulltext: fulltext) }
+        # The meaning lane (Store::MeaningIndex — one row per dictionary
+        # entry over its gloss and leading senses): a pass over the
+        # dictionary-bearing sources.
+        timed(profile, :meaning) { MeaningIndex.rebuild!(catalog: catalog, fulltext: fulltext) }
         # P87-3: the reference path stamps every stage at its current
         # derivation version — the incremental path's comparison baseline.
         stamp_stages!(fulltext)

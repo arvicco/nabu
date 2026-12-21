@@ -6396,6 +6396,28 @@ class CLITest < Minitest::Test
       assert_match(/passages_fts: \d+ segments/, out)
       assert_match(/hard cap 2000/, out)
       assert_match(/pap: 1 rows @ .* · fresh/, out)
+      assert_match(/^  meaning: 0 sources · 0 dictionaries · 0 entries in the built scope$/, out)
+    end
+  end
+
+  def test_index_doctor_reports_the_meaning_lane_absent_and_a_dictionary_source_outside_it
+    with_fuzzy_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+      source = catalog[:sources].insert(slug: "lexicon", name: "L", adapter_class: "X", license_class: "open")
+      catalog[:dictionaries].insert(source_id: source, slug: "lexicon", title: "L", language: "grc")
+      fulltext.disconnect
+
+      out, = with_config(config) { run_cli(%w[index doctor]) }
+      assert_match(/^  meaning: 0 sources .*\n  ⚠ meaning: 1 dictionary source\(s\) not in the built scope \(lexicon\)/,
+                   out)
+
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+      fulltext.drop_table(Nabu::Store::MeaningIndex::TABLE)
+      fulltext.disconnect
+      catalog.disconnect
+      out, = with_config(config) { run_cli(%w[index doctor]) }
+      assert_match(/^  meaning: absent — define --meaning needs --lang until it is built/, out)
     end
   end
 

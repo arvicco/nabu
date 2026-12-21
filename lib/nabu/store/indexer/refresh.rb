@@ -501,6 +501,11 @@ module Nabu
           GlossLineIndex.refresh_source!(catalog: catalog, fulltext: fulltext, slug: slug,
                                          delta: (delta if use_delta))
         end
+        # The meaning lane's slice (dictionary-bearing sources only, whole-
+        # slice grain; hands-off on a fulltext predating the lane).
+        timed_sync_stage(ledger, slug, "meaning_slice", nil, progress, rows_of: :itself.to_proc, skip_nil: true) do
+          MeaningIndex.refresh_source!(catalog: catalog, fulltext: fulltext, slug: slug)
+        end
         # P112-3: the finish stamp records the catalog state this slice now
         # serves — health's freshness cross-check reads it back.
         live_rows, max_id = source_live_stats(catalog, slug)

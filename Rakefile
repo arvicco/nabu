@@ -605,6 +605,31 @@ namespace :index do
     fulltext&.disconnect
   end
 
+  # The meaning lane (`define --meaning WORD`, with or without --lang):
+  # every live dictionary entry's gloss and leading senses re-derived
+  # standalone over the live catalog — reads only the dictionary tables,
+  # writes only the fulltext dictionary_meanings tables, advances the
+  # stage stamp. Each source commits on its own, so an interrupted run
+  # leaves whole sources; re-run it to finish.
+  desc "Re-derive the meaning index (define --meaning WORD) over the live catalog"
+  task :meaning do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+
+    config = Nabu::Config.load
+    catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+    fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    summary = Nabu::Store::MeaningIndex.rebuild!(catalog: catalog, fulltext: fulltext, stamp: true)
+    elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+    puts "index:meaning done — #{summary.fetch(:entries)} entries of #{summary.fetch(:dictionaries)} " \
+         "dictionaries from #{summary.fetch(:sources)} sources in " \
+         "#{Object.new.extend(Nabu::DurationFormat).format_duration(elapsed)}"
+  ensure
+    catalog&.disconnect
+    fulltext&.disconnect
+  end
+
   # The gloss-lines lane (`search --gloss-lines`): each passage's token
   # glosses as one line (the Query::TokenGlosses sources). With no
   # argument, the index:annotations shape — the whole lane re-derived

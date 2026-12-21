@@ -90,7 +90,9 @@ module Nabu
         "glosses_slice" => SOURCE,
         "translations_slice" => DELTA,
         "annotations_slice" => DELTA,
-        "gloss_lines_slice" => DELTA
+        "gloss_lines_slice" => DELTA,
+        # The meaning lane rewrites a dictionary source's entries whole.
+        "meaning_slice" => SOURCE
       }.freeze
 
       # Every stage the maintenance rail times is rail-owned by definition.

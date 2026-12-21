@@ -178,6 +178,7 @@ module Nabu
       store/gloss_index.rb query/token_glosses.rb
       store/annotation_index.rb annotation_keys.rb
       store/gloss_line_index.rb gloss_lines.rb
+      store/meaning_index.rb
     ].freeze
 
     # The shared derivation core is EVERYTHING under lib/nabu/ except

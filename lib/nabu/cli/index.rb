@@ -484,9 +484,30 @@ module Nabu
                                                         fuzzy_slugs: registry.fuzzy_slugs)
           findings.each { |finding| say "  ⚠ #{finding.lane}: #{finding.message}" }
           say "  every flagged source is built and has rows" if findings.empty?
+          say "  #{meaning_lane_line(fulltext, catalog)}"
         ensure
           catalog.disconnect
         end
+      end
+
+      # The meaning lane (Store::MeaningIndex, `define --meaning`): its built
+      # scope against the catalog's dictionary-bearing sources — two small
+      # reads (the scope table, the sources holding a dictionary).
+      def meaning_lane_line(fulltext, catalog)
+        index = Nabu::Store::MeaningIndex
+        unless index.built?(fulltext)
+          return "meaning: absent — define --meaning needs --lang until it is built " \
+                 "(the next nabu rebuild, or bundle exec rake index:meaning)"
+        end
+
+        scope = fulltext[index::SCOPE_TABLE]
+        line = "meaning: #{scope.count} sources · #{scope.sum(:dictionaries).to_i} dictionaries · " \
+               "#{scope.sum(:entries).to_i} entries in the built scope"
+        missing = index.dictionary_sources(catalog).map(&:first) - index.scope_slugs(fulltext)
+        return line if missing.empty?
+
+        "#{line}\n  ⚠ meaning: #{missing.size} dictionary source(s) not in the built scope " \
+          "(#{missing.first(5).join(', ')}#{', …' if missing.size > 5}) — bin/nabu index refresh SLUG adds one"
       end
 
       def segment_flag(segments)
