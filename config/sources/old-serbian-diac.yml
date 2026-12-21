@@ -1,0 +1,23 @@
+old-serbian-diac:   # 02-sources row 601
+  adapter: Nabu::Adapters::OldSerbianDiac
+  adopted: "2026-12-21"
+  axes: [slavic]
+  wired: false   # first sync pending:
+                 # bin/nabu sync old-serbian-diac (one 278 kB Zenodo file) — expect 8 documents
+                 # (the record's "a total of 8" charters) / 142 passages / 3,531 tokens, 0 errored,
+                 # 0 skipped; eyeball nabu show urn:nabu:old-serbian-diac:2:2 (ѣ бань : босьньски
+                 # кꙋлинь : присезаю …) and search "присезаю"
+  sync_policy: manual   # a published Zenodo record (2026-03-29); a new version is a new file URL
+  # UD_Old_Serbian-DiaC (Vladimir Polomac, University of Kragujevac; Zenodo
+  # 19317842): the eight oldest Old Serbian charters, late 12th to early
+  # 13th c. — Stefan Nemanja's and Prince Miroslav's subscriptions to the
+  # Latin charters for Dubrovnik (1186, 1190), Ban Kulin's charter (1189),
+  # the Hilandar charters of Stefan Nemanja (1198–1199) and Stefan the
+  # First-Crowned (1207–1208), the Dubrovnik charters of Stefan (1214–1217)
+  # and King Radoslav (1234) and Prince Andrej of Hum's (1214–1235) — edited
+  # diplomatically, every token lemmatized and tagged (UPOS, UD features) by
+  # hand: the gold lemma tier (the default). One CoNLL-U file; document =
+  # charter (urn …:<n>), passage = sentence (…:<n>:<k>). Dates mined from
+  # each heading; the headings name the recipient, never the place of issue.
+  # LICENSE: Zenodo record metadata cc-by-4.0, "Creative Commons Attribution
+  # 4.0 International" → attribution.

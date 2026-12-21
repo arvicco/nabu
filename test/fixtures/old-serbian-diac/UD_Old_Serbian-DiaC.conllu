@@ -1,0 +1,248 @@
+# newdoc id = №1. Потпис великог жупана Стефана Немање и кнеза Мирослава на латински писаној повељи Дубровнику (27. IX 1186)
+# sent_id = №1/1
+# text = † ѣзь вели жꙋпань кльнь се и подьписахь
+1	†	†	SYM	_	_	_	_	_	_
+2	ѣзь	јаз	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+3	вели	велии	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+4	жꙋпань	жупан	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+5	кльнь	клети	VERB	_	Case=Nom|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Act	_	_	_	_
+6	се	себе	PRON	_	Case=Acc|PronType=Prs|Reflex=Yes	_	_	_	_
+7	и	и	CCONJ	_	_	_	_	_	_
+8	подьписахь	потписати	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+
+# sent_id = №1/2
+# text = † ѣзь кнезь мирославь кльнь се и подьписахь
+1	†	†	SYM	_	_	0	root	_	_
+2	ѣзь	јаз	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	0	root	_	_
+3	кнезь	кнез	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	0	root	_	_
+4	мирославь	Мирослав	PROPN	_	Case=Nom|Gender=Masc|NameType=Giv|Number=Sing	_	_	_	_
+5	кльнь	клети	VERB	_	Case=Nom|Gender=Masc|Number=Sing|Tense=Past|Variant=Short|VerbForm=Part|Voice=Act	_	_	_	_
+6	се	себе	PRON	_	Case=Acc|PronType=Prs|Reflex=Yes	_	_	_	_
+7	и	и	CCONJ	_	_	_	_	_	_
+8	подьписахь	потписати	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+
+# newdoc id = №2. Повеља бана Кулина Дубровнику (29. VIII 1189)
+# sent_id = №2/1
+# text = † ꙋ име ѡца и сн҃а : и ст҃ога дх҃а
+1	†	†	SYM	_	_	_	_	_	_
+2	ꙋ	у	ADP	_	_	_	_	_	_
+3	име	име	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+4	ѡца	отьц	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+5	и	и	CCONJ	_	_	_	_	_	_
+6	сн҃а	сын	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+7	:	:	PUNCT	_	_	_	_	_	_
+8	и	и	CCONJ	_	_	_	_	_	_
+9	ст҃ога	свет	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+10	дх҃а	дух	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+
+# newdoc
+# newpar
+# sent_id = №2/2
+# text = ѣ бань : босьньски кꙋлинь : присезаю бⷮѣⷷ кнеже крьвашꙋ : и вьсѣмь граꙉамь дꙋбровьчамь : правы : приѣтель : быти вамь ѡⷣь селѣ : и до вѣка : и правь гои дрьжати сь вами : и правꙋ : вѣрꙋ : до кола сьмь живь :
+1	ѣ	ја	PRON	_	Case=Nom|Number=Sing|Person=1|PronType=Prs	0	root	_	_
+2	бань	бан	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	0	root	_	_
+3	:	:	PUNCT	_	_	0	root	_	_
+4	босьньски	босьнскыи	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing|Poss=Yes|Variant=Short	0	root	_	_
+5	кꙋлинь	Кулин	PROPN	_	Case=Nom|Gender=Masc|NameType=Giv|Number=Sing	0	root	_	_
+6	:	:	PUNCT	_	_	0	root	_	_
+7	присезаю	присезати	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
+8	бⷮѣⷷ	ты	PRON	_	Case=Dat|Number=Sing|Person=2|PronType=Prs	0	root	_	_
+9	кнеже	кнез	NOUN	_	Case=Voc|Gender=Masc|Number=Sing	0	root	_	_
+10	крьвашꙋ	Крваш	PROPN	_	Case=Voc|Gender=Masc|NameType=Giv|Number=Sing	0	root	_	_
+11	:	:	PUNCT	_	_	_	_	_	_
+12	и	и	CCONJ	_	_	_	_	_	_
+13	вьсѣмь	вьс	DET	_	Case=Dat|Gender=Masc|Number=Plur|PronType=Tot	_	_	_	_
+14	граꙉамь	грађанин	NOUN	_	Case=Dat|Gender=Masc|Number=Plur	_	_	_	_
+15	дꙋбровьчамь	Дубровчанин	PROPN	_	Case=Dat|Gender=Masc|NameType=Nat|Number=Plur	_	_	_	_
+16	:	:	PUNCT	_	_	_	_	_	_
+17	правы	прав	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+18	:	:	PUNCT	_	_	_	_	_	_
+19	приѣтель	пријатељ	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+20	:	:	PUNCT	_	_	_	_	_	_
+21	быти	быти	VERB	_	VerbForm=Inf	_	_	_	_
+22	вамь	вы	PRON	_	Case=Dat|Number=Plur|Person=2|PronType=Prs	_	_	_	_
+23	ѡⷣь	од	ADP	_	_	_	_	_	_
+24	селѣ	селе	PART	_	_	_	_	_	_
+25	:	:	PUNCT	_	_	_	_	_	_
+26	и	и	PART	_	_	_	_	_	_
+27	до	до	ADP	_	_	_	_	_	_
+28	вѣка	вѣк	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+29	:	:	PUNCT	_	_	_	_	_	_
+30	и	и	CCONJ	_	_	0	root	_	_
+31	правь	прав	ADJ	_	Case=Acc|Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	0	root	_	_
+32	гои	гоj	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	0	root	_	_
+33	дрьжати	држати	VERB	_	VerbForm=Inf	0	root	_	_
+34	сь	сь	ADP	_	_	0	root	_	_
+35	вами	вы	PRON	_	Case=Ins|Number=Plur|Person=2|PronType=Prs	0	root	_	_
+36	:	:	PUNCT	_	_	0	root	_	_
+37	и	и	CCONJ	_	_	0	root	_	_
+38	правꙋ	прав	ADJ	_	Case=Acc|Degree=Pos|Gender=Fem|Number=Sing|Variant=Short	0	root	_	_
+39	:	:	PUNCT	_	_	0	root	_	_
+40	вѣрꙋ	вѣра	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	0	root	_	_
+41	:	:	PUNCT	_	_	0	root	_	_
+42	до	до	ADP	_	_	0	root	_	_
+43	кола	колѣ	PART	_	_	0	root	_	_
+44	сьмь	јесьм	AUX	_	Mood=Ind|Number=Sing|Person=1|Tense=Pres|VerbForm=Fin	0	root	_	_
+45	живь	жив	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	0	root	_	_
+46	:	:	PUNCT	_	_	0	root	_	_
+
+# newdoc
+# newpar
+# sent_id = №2/3
+# text = вьси дꙋбровьчане : кире ходе : по моемꙋ владанию : трьгꙋюке : годѣ си кто : хоке : крѣвати : годѣ си кто мине : правовь вѣровь и правымь : ср҃ьдьцемь : дрьжати е : безь вьсакое зледи : развѣ що ми кто : да вⷭоевь воловь покⷧонь :
+1	вьси	вьс	DET	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Tot	0	root	_	_
+2	дꙋбровьчане	Дубровчанин	PROPN	_	Case=Nom|Gender=Masc|NameType=Nat|Number=Plur	0	root	_	_
+3	:	:	PUNCT	_	_	0	root	_	_
+4	кире	кыи	DET	_	Case=Nom|Gender=Masc|Number=Plur|PronType=Int,Rel	_	_	_	_
+5	ходе	ходити	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+6	:	:	PUNCT	_	_	_	_	_	_
+7	по	по	ADP	_	_	_	_	_	_
+8	моемꙋ	мој	DET	_	Case=Dat,Loc|Gender=Neut|Number=Sing|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+9	владанию	владаније	NOUN	_	Case=Dat,Loc|Gender=Neut|Number=Sing	_	_	_	_
+10	:	:	PUNCT	_	_	_	_	_	_
+11	трьгꙋюке	трговати	VERB	_	Case=Nom|Gender=Masc|Number=Plur|Tense=Pres|VerbForm=Part|Voice=Act	_	_	_	_
+12	:	:	PUNCT	_	_	_	_	_	_
+13	годѣ	годѣ	PART	_	_	_	_	_	_
+14	си	себе	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	_
+15	кто	кто	PRON	_	Case=Nom|Number=Sing|PronType=Int,Rel	_	_	_	_
+16	:	:	PUNCT	_	_	_	_	_	_
+17	хоке	хтѣти	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+18	:	:	PUNCT	_	_	_	_	_	_
+19	крѣвати	крѣвати	VERB	_	VerbForm=Inf	_	_	_	_
+20	:	:	PUNCT	_	_	_	_	_	_
+21	годѣ	годѣ	PART	_	_	_	_	_	_
+22	си	себе	PRON	_	Case=Dat|PronType=Prs|Reflex=Yes	_	_	_	_
+23	кто	кто	PRON	_	Case=Nom|Number=Sing|PronType=Int,Rel	_	_	_	_
+24	мине	минути	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+25	:	:	PUNCT	_	_	_	_	_	_
+26	правовь	прав	ADJ	_	Case=Ins|Degree=Pos|Gender=Fem|Number=Sing	_	_	_	_
+27	вѣровь	вѣра	NOUN	_	Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+28	и	и	CCONJ	_	_	_	_	_	_
+29	правымь	прав	ADJ	_	Case=Ins|Degree=Pos|Gender=Neut|Number=Sing|Variant=Short	_	_	_	_
+30	:	:	PUNCT	_	_	_	_	_	_
+31	ср҃ьдьцемь	срдце	NOUN	_	Case=Ins|Gender=Neut|Number=Sing	_	_	_	_
+32	:	:	PUNCT	_	_	_	_	_	_
+33	дрьжати	држати	VERB	_	VerbForm=Inf	_	_	_	_
+34	е	они	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=3|PronType=Prs	_	_	_	_
+35	:	:	PUNCT	_	_	_	_	_	_
+36	безь	без	ADP	_	_	_	_	_	_
+37	вьсакое	вьсак	DET	_	Case=Gen|Gender=Fem|Number=Sing|PronType=Tot	_	_	_	_
+38	зледи	злед	NOUN	_	Case=Gen|Gender=Fem|Number=Sing	_	_	_	_
+39	:	:	PUNCT	_	_	_	_	_	_
+40	развѣ	развѣ	SCONJ	_	_	_	_	_	_
+41	що	што	SCONJ	_	_	_	_	_	_
+42	ми	ја	PRON	_	Case=Dat|Number=Sing|Person=1|PronType=Prs	_	_	_	_
+43	кто	кто	PRON	_	Case=Nom|Number=Sing|PronType=Int,Rel	_	_	_	_
+44	:	:	PUNCT	_	_	_	_	_	_
+45	да	дати	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Pres|VerbForm=Fin	_	_	_	_
+46	вⷭоевь	свој	DET	_	Case=Ins|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	_	_	_	_
+47	воловь	воља	NOUN	_	Case=Ins|Gender=Fem|Number=Sing	_	_	_	_
+48	покⷧонь	поклон	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+49	:	:	PUNCT	_	_	_	_	_	_
+
+# newdoc id = №3. Потпис кнеза Мирослава на латински писаној повељи Дубровнику (17. VI 1190)
+# sent_id = №3/1
+# text = крьст кнеза миросьлава ·:·
+1	крьст	крст	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+2	кнеза	кнез	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+3	миросьлава	Мирослав	PROPN	_	Case=Gen|Gender=Masc|NameType=Giv|Number=Sing	_	_	_	_
+4	·:·	·:·	PUNCT	_	_	_	_	_	_
+
+# newdoc id = №4. Повеља великог жупана Стефана Немање (монаха Симеoна) манастиру Хиландару (1198-1199)
+# sent_id = №4/1
+# text = Искони сьтвори бг҃ь нб҃о и земⷧю · и чл҃вкы на неи · бл҃гослови ѥ и даⷭ имь власть на всѣи твари своеи ·
+1	Искони	искони	ADV	_	_	0	root	_	_
+2	сьтвори	сьтворити	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+3	бг҃ь	бог	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	0	root	_	_
+4	нб҃о	небо	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	0	root	_	_
+5	и	и	CCONJ	_	_	0	root	_	_
+6	земⷧю	земља	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	0	root	_	_
+7	·	·	PUNCT	_	_	0	root	_	_
+8	и	и	CCONJ	_	_	0	root	_	_
+9	чл҃вкы	чловѣк	NOUN	_	Case=Acc|Gender=Masc|Number=Plur	0	root	_	_
+10	на	на	ADP	_	_	0	root	_	_
+11	неи	он	PRON	_	Case=Loc|Gender=Fem|Number=Sing|Person=3|PronType=Prs	0	root	_	_
+12	·	·	PUNCT	_	_	0	root	_	_
+13	бл҃гослови	благословити	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+14	ѥ	они	PRON	_	Case=Acc|Gender=Masc|Number=Plur|Person=3|PronType=Prs	0	root	_	_
+15	и	и	CCONJ	_	_	0	root	_	_
+16	даⷭ	дати	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+17	имь	они	PRON	_	Case=Dat|Gender=Masc|Number=Plur|Person=3|PronType=Prs	0	root	_	_
+18	власть	власт	NOUN	_	Case=Acc|Gender=Fem|Number=Sing	0	root	_	_
+19	на	на	ADP	_	_	0	root	_	_
+20	всѣи	вьс	DET	_	Case=Loc|Gender=Fem|Number=Sing|PronType=Tot	0	root	_	_
+21	твари	твар	NOUN	_	Case=Loc|Gender=Fem|Number=Sing	0	root	_	_
+22	своеи	свои	DET	_	Case=Loc|Gender=Fem|Number=Sing|Poss=Yes|PronType=Prs|Reflex=Yes	0	root	_	_
+23	·	·	PUNCT	_	_	_	_	_	_
+
+# newdoc
+# newpar
+# sent_id = №4/2
+# text = и постави ѡви царе дрѹгие кнезе · ини владикы
+1	и	и	PART	_	_	0	root	_	_
+2	постави	поставити	VERB	_	Mood=Ind|Number=Sing|Person=3|Tense=Past|VerbForm=Fin	0	root	_	_
+3	ѡви	овь	DET	_	Case=Acc|Gender=Masc|Number=Plur|PronType=Dem	0	root	_	_
+4	царе	цар	NOUN	_	Case=Acc |Gender=Masc|Number=Plur	0	root	_	_
+5	дрѹгие	друг	ADJ	_	Case=Acc|Degree=Pos|Gender=Masc|Number=Plur	0	root	_	_
+6	кнезе	кнез	NOUN	_	Case=Acc |Gender=Masc|Number=Plur	0	root	_	_
+7	·	·	PUNCT	_	_	_	_	_	_
+8	ини	ин	DET	_	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+9	владикы	владыка	NOUN	_	Case=Acc|Gender=Fem|Number=Plur	_	_	_	_
+
+# newdoc id = №7. Повеља краља Стефана Радослава Дубровнику (4. II 1234)
+# sent_id = №7/1
+# text = † Стефань вь хаⷭ ба҃ вѣрны краль всѣхь рашькихь земⷧь и тревоуниискиихь · оуноукь ст҃аго симеѡна немане и сн҃ь прьвовѣньчаньнаго крала бл҃аженопочивьшега стѣфана монаха раⷣславь ·
+1	†	†	SYM	_	_	_	_	_	_
+2	Стефань	Стефан	PROPN	_	Case=Nom|Gender=Masc|NameType=Giv|Number=Sing	_	_	_	_
+3	вь	вь	ADP	_	_	_	_	_	_
+4	хаⷭ	Христ	PROPN	_	Case=Acc|Gender=Masc|NameType=Giv|Number=Sing	_	_	_	_
+5	ба҃	бог	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+6	вѣрны	вѣрьн	ADJ	_	Case=Nom|Degree=Pos|Gender=Masc|Number=Sing|Variant=Short	_	_	_	_
+7	краль	краљ	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+8	всѣхь	вьс	DET	_	Case=Gen|Gender=Fem|Number=Plur|PronType=Tot	_	_	_	_
+9	рашькихь	рашкыи	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur|Poss=Yes	_	_	_	_
+10	земⷧь	земља	NOUN	_	Case=Gen|Gender=Fem|Number=Plur	_	_	_	_
+11	и	и	CCONJ	_	_	_	_	_	_
+12	тревоуниискиихь	тревунискыи	ADJ	_	Case=Gen|Degree=Pos|Gender=Fem|Number=Plur|Poss=Yes	_	_	_	_
+13	·	·	PUNCT	_	_	_	_	_	_
+14	оуноукь	унук	NOUN	_	Case=Nom|Gender=Masc|Number=Plur	_	_	_	_
+15	ст҃аго	свет	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing	_	_	_	_
+16	симеѡна	Симеон	PROPN	_	Case=Gen|Gender=Masc|NameType=Giv|Number=Sing	_	_	_	_
+17	немане	Немања	PROPN	_	Case=Gen|Gender=Fem|NameType=Giv|Number=Sing	_	_	_	_
+18	и	и	CCONJ	_	_	_	_	_	_
+19	сн҃ь	сын	NOUN	_	Case=Nom|Gender=Masc|Number=Sing	_	_	_	_
+20	прьвовѣньчаньнаго	првовѣнчан	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing|VervForm=Part	_	_	_	_
+21	крала	краљ	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+22	бл҃аженопочивьшега	блаженопочивши	ADJ	_	Case=Gen|Degree=Pos|Gender=Masc|Number=Sing|VerbForm=Part	_	_	_	_
+23	стѣфана	Стефан	NOUN	_	Case=Gen|Gender=Masc|NameType=Giv|Number=Sing	_	_	_	_
+24	монаха	монах	NOUN	_	Case=Gen|Gender=Masc|Number=Sing	_	_	_	_
+25	раⷣславь	Радослав	PROPN	_	Case=Nom|Gender=Masc|NameType=Giv|Number=Sing	_	_	_	_
+26	·	·	PUNCT	_	_	_	_	_	_
+
+# sent_id = №7/2
+# text = вь лѣт ·҂ѕ҃·щ҃·м҃·в҃ излѣзохь прѣⷣ братомь ми влаⷣславомь · за правовѣриꙗ моего за ѥгова раⷣ великаго прѣклетьвьства · придохь оу си граⷣ доубровникь ·
+1	вь	вь	ADP	_	_	_	_	_	_
+2	лѣт	лѣто	NOUN	_	Case=Acc|Gender=Neut|Number=Sing	_	_	_	_
+3	·҂ѕ҃·щ҃·м҃·в҃	·҂ѕ҃·щ҃·м҃·в҃	NUM	_	NumForm=Cyrill	_	_	_	_
+4	излѣзохь	излѣћи	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+5	прѣⷣ	прѣд	ADP	_	_	_	_	_	_
+6	братомь	брат	NOUN	_	Case=Ins|Gender=Masc|Number=Sing	_	_	_	_
+7	ми	ја	PRON	_	Case=Dat|Gender=Masc|Number=Sing|Poss=Yes|PronType=Prs	_	_	_	_
+8	влаⷣславомь	Владислав	PROPN	_	Case=Ins|Gender=Masc|NameType=Giv|Number=Sing	_	_	_	_
+9	·	·	PUNCT	_	_	_	_	_	_
+10	за	за	ADP	_	_	_	_	_	_
+11	правовѣриꙗ	правовѣрије	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+12	моего	мој	DET	_	Case=Gen|Gender=Neut|Number=Sing|Person=1|Poss=Yes|PronType=Prs	_	_	_	_
+13	за	за	ADP	_	_	_	_	_	_
+14	ѥгова	ѥгов	DET	_	Case=Gen|Gender=Neut|Number=Sing|Person=3|Poss=Yes|PronType=Prs	_	_	_	_
+15	раⷣ	ради	ADP	_	_	_	_	_	_
+16	великаго	велик	ADJ	_	Case=Gen|Degree=Pos|Gender=Neut|Number=Sing	_	_	_	_
+17	прѣклетьвьства	прѣклетвство	NOUN	_	Case=Gen|Gender=Neut|Number=Sing	_	_	_	_
+18	·	·	PUNCT	_	_	_	_	_	_
+19	придохь	приити	VERB	_	Mood=Ind|Number=Sing|Person=1|Tense=Past|VerbForm=Fin	_	_	_	_
+20	оу	у	ADP	_	_	_	_	_	_
+21	си	сь	DET	_	Case=Acc|Gender=Masc|Number=Sing|PronType=Dem	_	_	_	_
+22	граⷣ	град	NOUN	_	Case=Acc|Gender=Masc|Number=Sing	_	_	_	_
+23	доубровникь	Дубровник	PROPN	_	Case=Acc|Gender=Masc|NameType=Geo|Number=Sing	_	_	_	_
+24	·	·	PUNCT	_	_	_	_	_	_
+

@@ -473,6 +473,9 @@ module Nabu
           #                           own 1150–1449 window (date_basis corpus_scope); no place
           #                           of writing in the asset (repository = present location)
           "okhc" => :year_key,
+          "old-serbian-diac" => :structured, # each charter's date from its heading (a day → the
+          #                                    year, or a year span), no class; the headings name the
+          #                                    recipient (Dubrovnik, Hilandar), never a place of issue
           "openmgh" => :printed_year_text,
           "otdo" => :date_text_prose, # the header's free-prose Date ("ca. 797, end of the reign of
           #                             Khri srong lde brtsan", "780-800?", "post 763") read into

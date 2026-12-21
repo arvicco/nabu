@@ -3156,6 +3156,10 @@ sources:
     source_kind: scripture   # the Lhasa and Lithang Kanjur — the canon itself
   litopys:
     source_kind: historiography/chronicle   # P117: the passage shelf IS the Ipatiev chronicle
+  old-serbian-diac:
+    source_kind: legal   # every document is a ruler's charter — grants to Hilandar, treaties and
+    #                      privileges for Dubrovnik, two subscriptions to Latin charters; the bare
+    #                      head (the llct1 charter precedent), the instruments mixed
   scat:                      # 2026-10-20: the whole corpus IS hagiography — 24 saints' lives
     source_kind: hagiography/vita
     #   (žitija with their miracle cycles and praises). CORRECTED 2026-11-07: folded to

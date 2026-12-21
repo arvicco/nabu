@@ -1,0 +1,19 @@
+sources:
+  old-serbian-diac:   # 02-sources row 601
+    # kind machine-postured — kind_map.yml source_kind legal: every document is a charter.
+    lect: {posture: pending, note: "candidate: an Old Serbian stage under the sr anchor (sr:old —
+        the vernacular Serbian of the Nemanjić-era charters, late 12th to 15th c., written beside
+        Serbian-recension Church Slavonic, chu:csl/srp) — the registry holds sr with no stage, so
+        the bare srp would file these 1186–1235 charters as modern Serbian. Until the node exists
+        the documents carry srp, declared coarse. Ban Kulin's and Prince Andrej of Hum's charters
+        stand in the same dataset as the editor's Old Serbian corpus; no finer claim is made"}
+    dating: {posture: dated, note: "each heading closes with the charter's date as the edition
+        states it — a day (27. IX 1186, 29. VIII 1189, 17. VI 1190, 4. II 1234 → the year) or a
+        year span (1198-1199, 1207-1208, 1214-1217, 1214-1235) → metadata date, no class: all 8
+        dated"}
+    places: {posture: unplaced, note: "the headings name the recipient (Дубровнику — Dubrovnik;
+        манастиру Хиландару — the Hilandar monastery), never the place of issue; the recipient
+        rides metadata recipient, and no origin is claimed"}
+    script: {posture: implied, note: "early Cyrillic, diplomatic: titla, superscript letters
+        (ⷣ ⷭ ⷧ), ѣ ꙋ ѡ ꙗ, the scribes' punctuation (· : ⁘), and a Private Use Area code point of
+        the edition's font (U+E003) kept verbatim"}
