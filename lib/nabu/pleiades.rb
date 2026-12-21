@@ -136,10 +136,26 @@ module Nabu
 
     def self.read_entries(dump_path)
       raw = File.binread(dump_path)
-      raw = Zlib::GzipReader.new(StringIO.new(raw)).read if gzip?(raw)
+      raw = gunzip(raw) if gzip?(raw)
       unwrap(JSON.parse(raw))
     end
     private_class_method :read_entries
+
+    # Inflate in slices into a buffer sized from the gzip trailer (ISIZE,
+    # the uncompressed length mod 2^32). One unbounded GzipReader#read
+    # grows its buffer by doubling, and on a platform whose C long is 32
+    # bits (Windows) that passes the string limit for the 1.9 GB dump:
+    # "string size too big" stopped the first Windows sync.
+    GUNZIP_SLICE = 16 * 1024 * 1024 # const: bytes inflated per read — a buffer size, not a census
+    def self.gunzip(bytes)
+      out = String.new(capacity: bytes.byteslice(-4, 4).unpack1("V"), encoding: Encoding::BINARY)
+      reader = Zlib::GzipReader.new(StringIO.new(bytes))
+      while (slice = reader.read(GUNZIP_SLICE))
+        out << slice
+      end
+      out.force_encoding(Encoding::UTF_8)
+    end
+    private_class_method :gunzip
 
     # gzip magic bytes (1f 8b) — the real dump ships .json.gz.
     def self.gzip?(bytes)

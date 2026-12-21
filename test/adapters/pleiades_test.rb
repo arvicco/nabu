@@ -263,5 +263,24 @@ module Adapters
         assert_equal 1, Nabu::Pleiades.load(path).size
       end
     end
+
+    # A gzipped dump is inflated in slices (a single unbounded read passes the
+    # string limit on Windows for the real 1.9 GB dump); the result must be
+    # the same entries as the plain dump, across a slice boundary too.
+    def test_a_gzipped_dump_reads_the_same_as_the_plain_one_in_slices
+      plain = File.join(Nabu::TestSupport.fixtures("pleiades"), "dump.json")
+      Dir.mktmpdir do |dir|
+        gz = File.join(dir, "pleiades-places.json.gz")
+        Zlib::GzipWriter.open(gz) { |io| io.write(File.read(plain)) }
+        original = Nabu::Pleiades.send(:remove_const, :GUNZIP_SLICE)
+        Nabu::Pleiades.const_set(:GUNZIP_SLICE, 7)
+        begin
+          assert_equal Nabu::Pleiades.dump_entries(plain), Nabu::Pleiades.dump_entries(gz)
+        ensure
+          Nabu::Pleiades.send(:remove_const, :GUNZIP_SLICE)
+          Nabu::Pleiades.const_set(:GUNZIP_SLICE, original)
+        end
+      end
+    end
   end
 end
