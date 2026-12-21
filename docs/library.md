@@ -895,9 +895,10 @@ on the same sinitic desk as the canon it cites.
 
 Thirty-three registry rows are `kind: module`: machinery, not documents —
 each syncs its own canonical asset and derives an index, a crosswalk, or
-a display layer, minting zero catalog rows. The character-desk trio
-(`babelstone-ids`, `kradfile`, `kr-gaiji`) is §8u's; the rest of the
-rack, grouped:
+a display layer, minting zero catalog rows. The character desk's
+`kr-gaiji` is §8u's (its siblings `babelstone-ids` and `kradfile` are
+not in the rack: they load their entries as dictionary documents); the
+rest of the rack, grouped:
 
 - **Place instruments.** `pleiades` — the community gazetteer of the
   ancient world (~42,000 places, CC BY): the place index behind `nabu
