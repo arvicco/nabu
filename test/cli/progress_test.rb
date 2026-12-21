@@ -2,6 +2,7 @@
 
 require "test_helper"
 require "stringio"
+require "tempfile"
 
 # The one-physical-line contract for \r-rendered progress lines
 # (Nabu::CLI::ProgressLine): a line wider than the terminal soft-wraps, and
@@ -135,6 +136,33 @@ class ProgressLineTest < Minitest::Test
       assert_operator visible(row).length, :<=, 79, row.inspect
     end
     assert_includes out, " 82000 docs "
+  end
+
+  # The statement seam (ProgressReporter#statement): the forked ticker
+  # writes "still running" lines to stderr while one statement holds the
+  # process, without repeating the stage line stage_tick already printed;
+  # the block's value passes through.
+  def test_the_statement_seam_ticks_on_stderr_while_the_block_runs
+    file = Tempfile.new("statement")
+    file.sync = true
+    original = $stderr
+    $stderr = file
+    seam = Nabu::CLI.new.send(:statement_ticker, false, every: 0.05)
+    value = seam.call("analyze: x — planner statistics (catalog)") do
+      deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + 0.3
+      nil until Process.clock_gettime(Process::CLOCK_MONOTONIC) >= deadline
+      42
+    end
+    $stderr = original
+    lines = File.read(file.path).lines(chomp: true)
+
+    assert_equal 42, value
+    refute_empty lines
+    assert(lines.all? { |line| line.start_with?("  … analyze: x — planner statistics (catalog): still running") },
+           lines.inspect)
+  ensure
+    $stderr = original
+    file&.close!
   end
 
   def test_remote_health_ticker_is_clamped

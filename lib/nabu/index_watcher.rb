@@ -272,7 +272,8 @@ module Nabu
           heartbeat.beat!("note #{line}")
           progress.on_note&.call(line)
         },
-        on_explain: progress.on_explain
+        on_explain: progress.on_explain,
+        on_statement: progress.on_statement
       )
     end
 

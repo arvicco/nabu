@@ -518,6 +518,43 @@ class SyncRunnerTest < Minitest::Test
     ft&.disconnect
   end
 
+  # The planner-statistics pass is minutes of ONE statement on the live
+  # library (499 s after a dictionary sync, 2026-12-20, with no line at
+  # all): it opens a stage of its own, priced from the latest pass of any
+  # source, and runs inside the reporter's statement seam — the ticker
+  # that prints "still running" once a minute while the statement holds
+  # the process.
+  def test_the_planner_stats_pass_opens_a_priced_stage_and_runs_under_the_statement_ticker
+    plant_analyze(ago: 2 * 60 * 60)
+    stages = []
+    statements = []
+    progress = Nabu::ProgressReporter.new(
+      on_stage: ->(label, eta) { stages << [label, eta] },
+      on_statement: lambda { |label, &work|
+        statements << label
+        work.call
+      }
+    )
+    BreakerAdapter.reset!(urns: (1..5).map { |i| "urn:cts:test:w#{i}" })
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    force_bulk!(runner)
+    outcome = runner.sync("breaker", progress: progress)
+
+    assert_kind_of Nabu::Store::AnalyzeReport, outcome.analyzed
+    label, eta = stages.find { |each_label, _| each_label.start_with?("analyze: breaker") }
+    refute_nil label, "the pass opens its own stage: #{stages.map(&:first).inspect}"
+    assert_match(/planner statistics \(catalog \+ index\)/, label)
+    assert_in_delta 335.0, eta.seconds, 1e-6, "priced from the latest pass of ANY source (a corpus-wide pass)"
+    assert_equal [label], statements, "the statement seam wraps the pass under the same label"
+  end
+
+  # Without a statement seam (a reporter from before it, or none) the
+  # pass simply runs.
+  def test_the_planner_stats_pass_runs_without_a_statement_seam
+    outcome = bulk_breaker_sync(progress: Nabu::ProgressReporter.new)
+    assert_kind_of Nabu::Store::AnalyzeReport, outcome.analyzed
+  end
+
   # The post-index lemma rollups (they read the fulltext index) time
   # themselves into the stage ledger like every other index-adjacent pass.
   def test_lemma_rollups_land_a_stage_row

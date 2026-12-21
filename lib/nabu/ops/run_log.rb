@@ -70,7 +70,8 @@ module Nabu
             line("note #{text}")
             progress.on_note&.call(text)
           },
-          on_explain: progress.on_explain
+          on_explain: progress.on_explain,
+          on_statement: progress.on_statement
         )
       end
 

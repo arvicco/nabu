@@ -131,6 +131,19 @@ class IndexWatcherTest < Minitest::Test
     assert_match(/load_tick 2000/, File.read(@heartbeat))
   end
 
+  # The statement seam (the CLI's once-a-minute ticker) survives the tee.
+  def test_the_tee_keeps_the_statement_seam
+    seen = []
+    inner = Nabu::ProgressReporter.new(on_statement: lambda { |label, &work|
+      seen << label
+      work.call
+    })
+    teed = Watcher.tee(inner, Watcher::Heartbeat.new(@heartbeat, min_interval: 0))
+
+    assert_equal 7, teed.statement("analyze: pap") { 7 }
+    assert_equal ["analyze: pap"], seen
+  end
+
   # The heartbeat keeps the last STAGE marker beside the last event, so a
   # stall inside a ticking stage still names the stage it is in.
   def test_the_heartbeat_keeps_the_last_stage_marker_under_later_ticks

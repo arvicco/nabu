@@ -28,11 +28,20 @@ module Nabu
   #   Nabu::Ops::StageGuide and prints the stage's one-line explanation;
   #   nil (every non-verbose run) makes it a no-op, so verbosity costs
   #   nothing when off.
+  # - +on_statement+: called with (label) and a block for work that sits
+  #   inside ONE long SQLite statement (the post-load planner-statistics
+  #   pass): the statement holds Ruby's lock, so nothing in this process
+  #   can print until it returns. The CLI runs the block under a forked
+  #   Nabu::StatementTicker that prints a "still running" line once a
+  #   minute; nil runs the block bare. Returns the block's value. The
+  #   caller opens the stage itself (#stage) before #statement.
   #
   # All fields are nil-safe: a reporter with nil callables is a no-op, so
   # callers can hand one down unconditionally.
-  ProgressReporter = Data.define(:on_fetch_line, :on_load_tick, :on_stage, :on_note, :on_explain) do
-    def initialize(on_fetch_line: nil, on_load_tick: nil, on_stage: nil, on_note: nil, on_explain: nil)
+  ProgressReporter = Data.define(:on_fetch_line, :on_load_tick, :on_stage, :on_note, :on_explain,
+                                 :on_statement) do
+    def initialize(on_fetch_line: nil, on_load_tick: nil, on_stage: nil, on_note: nil, on_explain: nil,
+                   on_statement: nil)
       super
     end
 
@@ -48,5 +57,11 @@ module Nabu
     def note(line) = on_note&.call(line)
 
     def explain(label) = on_explain&.call(label)
+
+    def statement(label, &)
+      return yield if on_statement.nil?
+
+      on_statement.call(label, &)
+    end
   end
 end
