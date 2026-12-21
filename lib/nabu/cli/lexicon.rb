@@ -215,9 +215,14 @@ module Nabu
       anger’, ‘N. of a king’). The closing line names the dictionaries
       searched and how many matched: dictionaries define in their own
       language (Bailly French, PW German), so an English word is honestly
-      a miss there. --lang is required (one language's shelf, its stage
-      glossaries included — akk reaches ORACC's akk-x-neoass); --limit caps
-      the headwords, --long lists them all.
+      a miss there. --lang narrows to one language's shelf, its stage
+      glossaries included (akk reaches ORACC's akk-x-neoass); without it
+      every dictionary is searched and each headword names its language —
+      that needs the meaning index, built by the reference rebuild (or
+      `bundle exec rake index:meaning`); until it is built, --lang is
+      required. A word in more than 35,000 entries' leading senses ("of")
+      is refused as too common. --limit caps the headwords, --long lists
+      them all.
 
       Examples:
         nabu define μῆνις              # LSJ: wrath — with Il. 1.1 resolved
@@ -233,6 +238,7 @@ module Nabu
         nabu define --root ʿlm         # the same lookup from a DMG root
         nabu define --meaning king --lang akk    # šarru, malku … — words that MEAN king
         nabu define --meaning anger --lang grc   # χόλος, μῆνις, ὀργή …
+        nabu define --meaning king               # every language's words for king
     HELP
     option :lang, type: :string,
                   desc: "Restrict to one dictionary language (any language on the live " \
@@ -261,7 +267,7 @@ module Nabu
     option :meaning, type: :string, banner: "WORD",
                      desc: "Look up by MEANING instead of a headword: the --lang headwords whose short gloss or " \
                            "leading senses carry WORD (whole word) — defined as WORD first, then among the " \
-                           "senses, then mentions; needs --lang"
+                           "senses, then mentions; every language without --lang once the meaning index is built"
     def define(*lemma_parts)
       lemma = lemma_parts.join(" ").strip
       return define_by_meaning(options[:meaning], lemma: lemma) if options[:meaning]

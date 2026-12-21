@@ -3,6 +3,7 @@
 require "sequel"
 require_relative "../normalize"
 require_relative "dictionary_language"
+require_relative "../store/meaning_index"
 
 module Nabu
   module Query
@@ -42,33 +43,58 @@ module Nabu
     # dictionaries reach that tier, then by how many carry the word at
     # all, then by headword.
     #
+    # == Where the candidates come from: the meaning index, else the shelf
+    #
+    # With the meaning lane built (Store::MeaningIndex — one fulltext row
+    # per entry over the same gloss and leading lines), the candidates are
+    # an index read: the entries carrying the word whole, narrowed inside
+    # the MATCH to --lang's languages when given, then fetched back from
+    # the catalog by id and judged here. --lang is then optional: without
+    # it every dictionary in the lane is searched. A word in more than
+    # CANDIDATE_CAP entries is refused as too common to rank inside the
+    # budget ("of" sits in 245,000 Sanskrit entries alone) — never
+    # half-answered.
+    #
+    # Without the lane (a library not rebuilt since the lane arrived), the
+    # scan is scoped to the dictionaries of --lang and pre-filtered in SQL
+    # by a LIKE on the gloss and the body head — bounded by the language's
+    # shelf; without --lang the lookup refuses and names the index build,
+    # never scanning every shelf.
+    #
     # == Coverage, stated
     #
-    # The scan is scoped to the dictionaries of --lang (its spelling
-    # variants through DictionaryLanguage.codes, and its private-use stage
-    # tags: akk reaches ORACC's akk-x-neoass glossaries) and pre-filtered in
-    # SQL by a LIKE on the gloss and the body head — bounded by the
-    # language's shelf, measured under 2 s for the largest (san, 13
-    # dictionaries, ~970k entries). The result names every dictionary
-    # searched and how many matched: a dictionary that defines in another
-    # language (Bailly in French, PW in German) is searched and honestly
-    # matches nothing for an English word. Entries carrying a second
-    # language only as an entry annotation (the hbo shelf's Aramaic rows)
-    # are not reached — the shelf language is the scope.
+    # The scope is --lang's dictionaries (its spelling variants through
+    # DictionaryLanguage.codes, and its private-use stage tags: akk reaches
+    # ORACC's akk-x-neoass glossaries), or every dictionary. The result
+    # names every dictionary searched and how many matched: a dictionary
+    # that defines in another language (Bailly in French, PW in German) is
+    # searched and honestly matches nothing for an English word; on an
+    # index read, a dictionary whose source the lane does not hold is
+    # named as not searched. Entries carrying a second language only as an
+    # entry annotation (the hbo shelf's Aramaic rows) are not reached —
+    # the shelf language is the scope.
     class MeaningLookup
       # A blank word or no language: caller-fixable.
       class Error < Nabu::Error; end
 
       TIERS = %i[defined sense mention].freeze
 
-      # const: how much of a body is its "leading sense" — measured on the
-      # held shapes: ORACC sense lines, Abbott-Smith's numbered senses and
-      # Middle Liddell's roman ones all sit in the first six lines; a
-      # line past LINE_CHARS is a citation run, not a definition.
-      LEADING_LINES = 6
-      LINE_CHARS = 240
-      # const: the body prefix fetched (LEADING_LINES × LINE_CHARS bound).
-      HEAD_CHARS = LEADING_LINES * LINE_CHARS
+      # The leading-sense bounds are the meaning lane's
+      # (Store::MeaningIndex): the scan reads the same lines the index holds.
+      LEADING_LINES = Store::MeaningIndex::LEADING_LINES
+      LINE_CHARS = Store::MeaningIndex::LINE_CHARS
+      HEAD_CHARS = Store::MeaningIndex::HEAD_CHARS
+
+      # const: the most index candidates one lookup judges — sized to the
+      # 3-second reader budget (see architecture §11 for the measurement);
+      # a word past it is refused as too common.
+      CANDIDATE_CAP = 35_000
+      # const: ids per catalog fetch (statement bound)
+      FETCH_BATCH = 5_000
+
+      NO_INDEX = "--meaning needs --lang until the meaning index is built (the next nabu rebuild builds it, " \
+                 "or bundle exec rake index:meaning) — add --lang L (e.g. --lang grc) to search one " \
+                 "language's dictionaries"
 
       # const: default headwords printed — a page, not a census.
       DEFAULT_LIMIT = 20
@@ -96,32 +122,50 @@ module Nabu
       Probe = Data.define(:raw, :folded, :matcher)
 
       # One headword's answer: +entries+ are [dictionary_slug, urn, gloss]
-      # in rank order, +dictionaries+ the distinct slugs reaching +tier+.
-      Headword = Data.define(:headword, :folded, :tier, :gloss, :urn, :dictionaries, :entries)
+      # in rank order, +dictionaries+ the distinct slugs reaching +tier+,
+      # +language+ the best entry's dictionary language.
+      Headword = Data.define(:headword, :folded, :language, :tier, :gloss, :urn, :dictionaries, :entries)
 
       # The whole answer: +searched+ is [[slug, language, matched_entries]]
-      # for every dictionary scanned, +read+ the candidate entries the SQL
-      # prefilter returned.
-      Result = Data.define(:word, :language, :headwords, :searched, :read) do
+      # for every dictionary searched, +read+ the candidate entries judged,
+      # +via+ :index or :scan, +unindexed+ the in-scope dictionary slugs
+      # whose source the meaning lane does not hold (index reads only).
+      # +language+ is nil for a lookup across every language.
+      Result = Data.define(:word, :language, :headwords, :searched, :read, :via, :unindexed) do
         def matched_dictionaries = searched.count { |_, _, matched| matched.positive? }
         def by_tier(tier) = headwords.select { |headword| headword.tier == tier }
       end
 
-      def self.fold(text) = Normalize.search_form(text.to_s, language: nil)
+      def self.fold(text) = Store::MeaningIndex.fold(text)
 
-      def initialize(catalog:)
+      def initialize(catalog:, fulltext: nil)
         @catalog = catalog
+        @fulltext = fulltext
       end
 
-      # Every headword of +lang+ whose definition carries +word+, ranked.
-      def run(word, lang:)
+      # Whether the meaning lane is built in the fulltext handed in.
+      def indexed? = !@fulltext.nil? && Store::MeaningIndex.built?(@fulltext)
+
+      # Every headword whose definition carries +word+, ranked — of +lang+,
+      # or of every language when +lang+ is nil (index reads only).
+      # +exclude_license+ drops the dictionaries of sources in those
+      # license classes from the scope (the MCP's never-leak stance).
+      def run(word, lang:, exclude_license: [])
         word = Normalize.nfc(word.to_s).strip.gsub(/\s+/, " ")
         raise Error, "give a meaning to look up, e.g. --meaning king" if word.empty?
-        raise Error, "--meaning needs --lang (the headwords' language, e.g. --lang grc)" if lang.to_s.strip.empty?
+
+        lang = lang.to_s.strip
+        lang = nil if lang.empty?
+        indexed = indexed?
+        raise Error, NO_INDEX if lang.nil? && !indexed
 
         folded = self.class.fold(word)
-        dictionaries = dictionaries_for(lang)
-        rows = candidates(word, dictionaries.keys)
+        dictionaries = dictionaries_for(lang, exclude_license)
+        rows, unindexed = if indexed
+                            index_candidates(word, folded, lang, dictionaries)
+                          else
+                            [candidates(word, dictionaries.keys), []]
+                          end
         probe = Probe.new(raw: whole_word(word.downcase), folded: folded, matcher: whole_word(folded))
         matched = Hash.new(0)
         scored = rows.filter_map do |row|
@@ -131,22 +175,62 @@ module Nabu
           matched[row[:dictionary_id]] += 1
           [row, tier]
         end
-        searched = dictionaries.map { |id, (slug, language)| [slug, language, matched[id]] }
-        Result.new(word: word, language: lang, headwords: group(scored, dictionaries), searched: searched,
-                   read: rows.size)
+        searched = dictionaries.reject { |_, (slug, _, _)| unindexed.include?(slug) }
+                               .map { |id, (slug, language, _)| [slug, language, matched[id]] }
+        Result.new(word: word, language: lang, headwords: group(scored, dictionaries, by_language: lang.nil?),
+                   searched: searched,
+                   read: rows.size, via: indexed ? :index : :scan, unindexed: unindexed)
       end
 
       private
 
-      # {id => [slug, language]} of the dictionaries --lang names: its
-      # spelling variants and their private-use stage tags (akk-x-neoass).
-      def dictionaries_for(lang)
-        codes = DictionaryLanguage.codes(lang)
-        stages = codes.map { |code| Sequel.like(:language, "#{@catalog[:dictionaries].escape_like(code)}-x-%") }
-        @catalog[:dictionaries].where(Sequel.|({ language: codes }, *stages))
-                               .order(:language, :slug)
-                               .select_map(%i[id slug language])
-                               .to_h { |id, slug, language| [id, [slug, language]] }
+      # {id => [slug, language, source_slug]} of the dictionaries --lang
+      # names (its spelling variants and their private-use stage tags:
+      # akk-x-neoass), or of every dictionary when +lang+ is nil; the
+      # sources of +exclude_license+ classes left out.
+      def dictionaries_for(lang, exclude_license)
+        dictionary = Sequel[:dictionaries]
+        scope = @catalog[:dictionaries].join(:sources, id: dictionary[:source_id])
+        if lang
+          codes = DictionaryLanguage.codes(lang)
+          stages = codes.map do |code|
+            Sequel.like(dictionary[:language], "#{@catalog[:dictionaries].escape_like(code)}-x-%")
+          end
+          scope = scope.where(Sequel.|({ dictionary[:language] => codes }, *stages))
+        end
+        scope = scope.exclude(Sequel[:sources][:license_class] => exclude_license) unless exclude_license.empty?
+        scope.order(dictionary[:language], dictionary[:slug])
+             .select(dictionary[:id], dictionary[:slug], dictionary[:language], Sequel[:sources][:slug].as(:source))
+             .to_h { |row| [row[:id], [row[:slug], row[:language], row[:source]]] }
+      end
+
+      # The index read: the live entries of the scoped dictionaries whose
+      # indexed senses carry the word, fetched back by id in the scan's row
+      # shape. Returns [rows, unindexed_slugs]; refuses past CANDIDATE_CAP.
+      def index_candidates(word, folded, lang, dictionaries)
+        in_lane = Store::MeaningIndex.scope_slugs(@fulltext)
+        unindexed = dictionaries.values.reject { |_, _, source| in_lane.include?(source) }.map(&:first)
+        return [[], unindexed] if dictionaries.empty?
+
+        languages = lang ? dictionaries.values.map { |_, language, _| language }.uniq : nil
+        ids = Store::MeaningIndex.candidate_ids(@fulltext, folded, languages: languages, limit: CANDIDATE_CAP + 1)
+        if ids.size > CANDIDATE_CAP
+          narrow = lang ? "" : ", or --lang L to search one language"
+          raise Error, "‘#{word}’ is in more than #{CANDIDATE_CAP} entries' leading senses — too common to " \
+                       "rank; give a rarer word#{narrow}"
+        end
+
+        [fetch_entries(ids, dictionaries.keys), unindexed]
+      end
+
+      def fetch_entries(ids, dictionary_ids)
+        head = Sequel.function(:substr, :body, 1, HEAD_CHARS)
+        ids.each_slice(FETCH_BATCH).flat_map do |batch|
+          @catalog[:dictionary_entries]
+            .where(id: batch, dictionary_id: dictionary_ids, withdrawn: false)
+            .select(:id, :dictionary_id, :urn, :headword, :headword_folded, :gloss, head.as(:head))
+            .order(:id).all
+        end
       end
 
       # The live entries whose gloss or body head carries the word as a
@@ -207,11 +291,8 @@ module Nabu
 
       def whole_word(text) = /(?<![[:alnum:]])#{Regexp.escape(text)}(?![[:alnum:]])/
 
-      # The body head's first non-blank lines, cut at LINE_CHARS (raw).
-      def leading_lines(head)
-        head.to_s.split("\n").reject { |line| line.strip.empty? }.first(LEADING_LINES)
-            .map { |line| line[0, LINE_CHARS] }
-      end
+      # The body head's leading lines — the lane's own extraction.
+      def leading_lines(head) = Store::MeaningIndex.leading_lines(head)
 
       # A definition's senses: split at commas/semicolons/brackets/dashes,
       # each trimmed of trailing stops and a leading article.
@@ -220,16 +301,24 @@ module Nabu
                                  .reject(&:empty?)
       end
 
-      def group(scored, dictionaries)
-        groups = scored.group_by { |row, _| row[:headword_folded] }
-        headwords = groups.map do |folded, members|
+      # One group per folded headword; across languages (+by_language+, the
+      # lookup without --lang) per base language and folded headword too, so
+      # two languages' homographs never share a line (a stage tag joins its
+      # language: akk-x-neoass groups under akk).
+      def group(scored, dictionaries, by_language: false)
+        groups = scored.group_by do |row, _|
+          folded = row[:headword_folded]
+          by_language ? [dictionaries.fetch(row[:dictionary_id])[1].split("-x-").first, folded] : folded
+        end
+        headwords = groups.map do |key, members|
           ordered = members.sort_by { |row, tier| [TIERS.index(tier), dictionaries.fetch(row[:dictionary_id]).first] }
           best_row, best_tier = ordered.first
           reaching = ordered.select { |_, tier| tier == best_tier }
                             .map { |row, _| dictionaries.fetch(row[:dictionary_id]).first }.uniq
           entries = ordered.map { |row, _| [dictionaries.fetch(row[:dictionary_id]).first, row[:urn], row[:gloss]] }
-          Headword.new(headword: best_row[:headword], folded: folded, tier: best_tier, gloss: best_row[:gloss].to_s,
-                       urn: best_row[:urn], dictionaries: reaching, entries: entries)
+          Headword.new(headword: best_row[:headword], folded: by_language ? key.last : key,
+                       language: dictionaries.fetch(best_row[:dictionary_id])[1], tier: best_tier,
+                       gloss: best_row[:gloss].to_s, urn: best_row[:urn], dictionaries: reaching, entries: entries)
         end
         headwords.sort_by do |hw|
           [TIERS.index(hw.tier), -hw.dictionaries.size, -hw.entries.map(&:first).uniq.size, hw.folded]

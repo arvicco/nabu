@@ -437,8 +437,24 @@ weak-radical/reduplication fallback key, which may over-merge — or null on
 a miss), `headings` (Lane's root headings hit), `total`, `entries` (the
 ordinary define entry payloads, bounded by `limit`) and a `note`. Read
 through the derived root-key entry facets (architecture §11, the root
-link); an unbuilt catalog answers a note. Giving both `lemma` and `root`,
-or neither, is an argument error.
+link); an unbuilt catalog answers a note. Giving more than one of `lemma`,
+`root` and `meaning`, or none, is an argument error.
+
+`meaning` (contract bump 2026-12-21, the CLI's `define --meaning`) replaces
+`lemma` with a word of the dictionaries' defining language (king, anger)
+and answers the HEADWORDS whose short gloss or leading senses carry it as a
+whole word — not entry bodies. Its shape: `meaning`, `lang` (null across
+every language), `headwords` (each `headword`, `language`, `tier` —
+`defined` / `sense` / `mention` — `gloss`, `urn`, and the `dictionaries`
+reaching that tier; at most `limit`, default and maximum 10), `total`, `searched` (dictionaries searched),
+`matched` (`dictionary`, `language`, `entries` for each that matched),
+`not_indexed` (in-scope dictionaries whose source the meaning index does
+not hold yet) and a `note`. `lang` narrows to one language's shelf; without
+it the lookup needs the meaning index (architecture §11) — before that is
+built, a `lang`-less call answers a note and a call with `lang` still
+answers from the shelf. Restricted sources' dictionaries are out of scope
+unless `include_restricted`. A word too common to rank (in more than
+35,000 entries’ leading senses) answers a note.
 
 ### `nabu_etym`
 
@@ -974,7 +990,10 @@ each folded match gains a present-only `also_held_in`); a second
 2026-12-20 bump folded nabu_status's `languages` keys under the registry's
 code (one language, one code — `eng` counts under `en`; same shape, the
 keys now registry codes) and added its `languages_stored` key naming the
-stored codes each folded row sums.
+stored codes each folded row sums; the 2026-12-21 bump added nabu_define's
+`meaning` key (additive — the CLI's `define --meaning`, one of
+`lemma`/`root`/`meaning` required at call time; the meaning answer is its
+own payload shape; pinned in `test/mcp/tools_meaning_test.rb`).
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |
@@ -1003,6 +1022,7 @@ Live MCP servers serve the old schema until restarted.
 | The sense desk | `nabu sense TERM [--gloss]` | `nabu_search` `sense` (+ `sense_gloss`) — `Query::Senses`, the desk's senses + citing passages with their tokens | **added 2026-10-22** (pinned; `source` since 2026-11-10; the no-term census stays CLI-only) |
 | Token senses on a shown passage | `nabu show URN --senses` | `nabu_show` `senses: true` — present-only `senses` per passage record + `sense_entries` | **added 2026-10-22** (pinned, incl. the flag-off byte-identical case) |
 | Arabic root lookup | `nabu define --root ROOT [--scheme]` | `nabu_define` `root` (+ `scheme`) — `Query::Define#by_root` over `Query::RootLink` | **added 2026-11-27** (pinned) |
+| Lookup by meaning | `nabu define --meaning WORD [--lang L]` | `nabu_define` `meaning` (+ `lang`) — the same `Query::MeaningLookup`, headwords only, restricted shelves held out unless `include_restricted` | **added 2026-12-21** (pinned) |
 | Token roots on a shown Quranic passage | `nabu show URN --roots` | — (a `nabu_show` flag would be a further schema bump; the stored tokens already carry `root`, and `nabu_define` `root` answers each) | **documented gap** — MCP exposure pending |
 | Meter line | `nabu show` meter (P44-6/7 enrichments) | `nabu_show` — additive `meter` key on scanned passages | **added P44-3** (pinned) |
 | Sign-coverage graded search (`search --signset "ŠEŠ, AK" --max-foreign N`, P77-r16) | CLI only | no `nabu_search` parameter yet | **documented gap** — MCP exposure pending |
