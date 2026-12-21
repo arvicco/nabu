@@ -34,6 +34,10 @@ sources:
   #                       MN 54,818 · RN 31,233 · GN 10,948 …; 48,771 distinct class+citation forms
   - tlhdig              # 25,188 · 20,820 — resolved morph class: DN 13,772 · GN 9,036 ·
   #                       PNm 2,094 · PNf 286; key = the gloss (Muršili, Nerik); mixed analyses out
+  - stepbible-tahot     # 39,751 · 14,803 (live catalog, 2026-12-21) — upstream's unique individual id
+  #                       on the token ("Cain@Gen.4.1-Jud", 3,798 distinct) as the identity; type =
+  #                       the morph's noun segment: Npm 15,022 · Npl 10,683 · Npt 7,135 · Ncmpc 1,323 ·
+  #                       Ncmpa 1,120 · Ngmsa 948 · Ngmpa 783 · Npf 715 …; key = the root's lexical form
   # Same InlineLayer, no persName/placeName in the held deposits today
   # (0 records each) — listed so a re-parse that surfaces them is indexed:
   - first1k-greek

@@ -39,6 +39,24 @@ class GitFetchTest < Minitest::Test
     refute Dir.exist?(@attic), "a fresh clone has no local state to protect"
   end
 
+  # Canonical means canonical: a box whose git rewrites line endings on
+  # checkout (core.autocrlf=true — Git for Windows' default install, and
+  # the Windows CI runners) must still get upstream's bytes. The clone pins
+  # core.autocrlf=false in its own config, so later merges keep it too.
+  def test_a_clone_keeps_upstream_line_endings_whatever_the_boxs_autocrlf
+    make_repo("lines.txt" => "alpha\nbeta\n")
+    global = File.join(@root, "gitconfig-autocrlf")
+    File.write(global, "[core]\n\tautocrlf = true\n")
+    with_env("GIT_CONFIG_GLOBAL" => global) do
+      sync!
+      commit_upstream("lines.txt" => "alpha\nbeta\ngamma\n")
+      sync!
+    end
+
+    assert_equal "alpha\nbeta\ngamma\n", File.binread(File.join(@dir, "lines.txt"))
+    assert_equal "false", git(@dir, "config", "--local", "core.autocrlf")
+  end
+
   # --- pull + attic -----------------------------------------------------------
 
   def test_pull_attics_upstream_deleted_files_before_merging
@@ -686,6 +704,15 @@ class GitFetchTest < Minitest::Test
   end
 
   def head(dir) = git(dir, "rev-parse", "HEAD")
+
+  # Set +vars+ for the block, restoring each previous value after.
+  def with_env(vars)
+    saved = vars.keys.to_h { |key| [key, ENV.fetch(key, nil)] }
+    vars.each { |key, value| ENV[key] = value }
+    yield
+  ensure
+    saved.each { |key, value| ENV[key] = value }
+  end
 
   # Every path + file byte under +dir+, .git excluded (fetch legitimately
   # writes objects there; "canonical tree" means the working files).

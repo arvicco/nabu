@@ -54,6 +54,21 @@ class RunLogTest < Minitest::Test
     LOG
   end
 
+  # The statement seam (the CLI's once-a-minute ticker) survives the tee.
+  def test_the_tee_keeps_the_statement_seam
+    log = open_log
+    seen = []
+    reporter = log.tee(Nabu::ProgressReporter.new(on_statement: lambda { |label, &work|
+      seen << label
+      work.call
+    }))
+
+    assert_equal 7, reporter.statement("analyze: pap") { 7 }
+    assert_equal ["analyze: pap"], seen
+  ensure
+    log&.close
+  end
+
   def test_lines_are_readable_before_close
     log = open_log
     log.line("started")

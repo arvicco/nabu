@@ -115,6 +115,24 @@ module Store
       assert_equal 4, Nabu::Store::LemmaFrequencies.gold_total(@fulltext)
     end
 
+    # The per-tier total is the passage_lemmas row count of that tier,
+    # exactly (the list census's silver-shelf cell reads it, never a count
+    # over the big table).
+    def test_tier_total_equals_the_tier_row_count
+      make_passage(make_document(urn: "urn:g", language: "chu"),
+                   urn: "urn:g:1", sequence: 0, language: "chu", lemmas: %w[bog bog]) # one folded lemma
+      make_passage(make_document(urn: "urn:s", source: @silver, language: "chu"),
+                   urn: "urn:s:1", sequence: 0, language: "chu", lemmas: %w[bog rab])
+      rebuild!
+
+      %w[gold silver].each do |tier|
+        assert_equal @fulltext[:passage_lemmas].where(tier: tier).count,
+                     Nabu::Store::LemmaFrequencies.tier_total(@fulltext, tier), tier
+      end
+      assert_equal 2, Nabu::Store::LemmaFrequencies.tier_total(@fulltext, "silver")
+      assert_equal 0, Nabu::Store::LemmaFrequencies.tier_total(@fulltext, "equivalence")
+    end
+
     def test_gold_frequencies_sum_across_languages
       d1 = make_document(urn: "urn:d1", language: "lat")
       make_passage(d1, urn: "urn:d1:1", sequence: 0, language: "lat", lemmas: %w[a])

@@ -359,6 +359,95 @@ module Query
                    search("λόγος", morph: "case=dat", lang: "grc").map(&:urn), "lang filter composes"
     end
 
+    # The token pass is proportional to the PAGE, not to the lemma's
+    # attestation count: candidates are decoded a slice at a time in hit
+    # order and the pass stops once the page is full (`search --lemma λέγω
+    # --morph tense=aor,mood=opt --limit 4` decoded all 175k attesting
+    # passages' annotations live, 2026-12-21). --count still reads them all.
+    def seed_dative_run(count)
+      doc = make_document(urn: "urn:d:grc")
+      count.times do |i|
+        make_passage(doc, urn: "urn:d:grc:#{i}", text: "λόγοις", sequence: i, tokens: [
+                       { "lemma" => "λόγος", "form" => "λόγοις", "feats" => "Case=Dat|Number=Plur" }
+                     ])
+      end
+      rebuild!
+    end
+
+    # How many passages' stored annotations the block read from the catalog
+    # (the passage ids of every annotations-carrying passages probe).
+    def annotations_read
+      ids = 0
+      logger = Object.new
+      logger.define_singleton_method(:info) do |message|
+        next unless message.include?("`passages`.`annotations_json`")
+
+        ids += message[/`passages`\.`id` IN \(([^)]*)\)/, 1].to_s.split(",").size
+      end
+      %i[debug warn error].each { |level| logger.define_singleton_method(level) { |*| nil } }
+      @catalog.loggers << logger
+      yield
+      ids
+    ensure
+      @catalog.loggers.delete(logger)
+    end
+
+    def test_morph_pass_stops_once_the_page_is_full
+      seed_dative_run(6)
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext, token_slice: 2)
+
+      hits = nil
+      read = annotations_read { hits = query.run("λόγος", morph: "case=dat", limit: 1) }
+      assert_equal %w[urn:d:grc:0], hits.map(&:urn), "the first hit in hit order"
+      assert_equal 2, read, "one slice of two candidates fills a one-hit page — the other four stay unread"
+
+      read = annotations_read { hits = query.run("λόγος", morph: "case=dat", limit: 3) }
+      assert_equal %w[urn:d:grc:0 urn:d:grc:1 urn:d:grc:2], hits.map(&:urn), "slices keep the hit order"
+      assert_equal 4, read, "three hits need two slices of two"
+
+      total = nil
+      read = annotations_read { total = query.count("λόγος", morph: "case=dat") }
+      assert_equal 6, total, "the count still reads every candidate"
+      assert_equal 6, read
+    end
+
+    # A slice with no surviving token does not end the pass: the walk goes on
+    # until the page fills or the candidates run out.
+    def test_morph_pass_walks_past_slices_without_a_match
+      doc = make_document(urn: "urn:d:grc")
+      4.times do |i|
+        make_passage(doc, urn: "urn:d:grc:#{i}", text: "λόγος", sequence: i, tokens: [
+                       { "lemma" => "λόγος", "form" => "λόγος", "feats" => "Case=Nom|Number=Sing" }
+                     ])
+      end
+      make_passage(doc, urn: "urn:d:grc:4", text: "λόγοις", sequence: 4, tokens: [
+                     { "lemma" => "λόγος", "form" => "λόγοις", "feats" => "Case=Dat|Number=Plur" }
+                   ])
+      rebuild!
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext, token_slice: 2)
+
+      assert_equal %w[urn:d:grc:4], query.run("λόγος", morph: "case=dat", limit: 4).map(&:urn)
+    end
+
+    # The tier order survives the slicing: a verified hit in a later-loaded
+    # passage still leads an automatic one loaded first.
+    def test_morph_slices_keep_gold_before_silver
+      silver_source = Nabu::Store::Source.create(
+        slug: "auto", name: "Auto", adapter_class: "TestAdapter", license_class: "open"
+      )
+      silver_doc = make_document(urn: "urn:d:silver", source: silver_source)
+      make_passage(silver_doc, urn: "urn:d:silver:1", text: "λόγοις", sequence: 0,
+                               tokens: [{ "lemma" => "λόγος", "form" => "λόγοις", "feats" => "Case=Dat|Number=Plur" }])
+      gold_doc = make_document(urn: "urn:d:gold")
+      make_passage(gold_doc, urn: "urn:d:gold:1", text: "τοῖς λόγοις", sequence: 0,
+                             tokens: [{ "lemma" => "λόγος", "form" => "λόγοις", "feats" => "Case=Dat|Number=Plur" }])
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext, lemma_tiers: { "auto" => "silver" })
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext, token_slice: 1)
+
+      assert_equal %w[urn:d:gold:1], query.run("λόγος", morph: "case=dat", limit: 1).map(&:urn)
+      assert_equal %w[gold silver], query.run("λόγος", morph: "case=dat", limit: 2).map(&:tier)
+    end
+
     def test_malformed_morph_raises
       seed_lego_corpus
       assert_raises(Nabu::Query::MorphFacets::Error) { search("λέγω", morph: "case") }

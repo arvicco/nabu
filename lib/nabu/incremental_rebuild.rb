@@ -25,7 +25,9 @@ module Nabu
   # - the catalog's applied migration level differs from the code's (a
   #   migration landed: derived shapes may have changed corpus-wide);
   # - rows/stamps exist for a source with no replayable canonical tree (a
-  #   full rebuild would drop them; skipping would strand them).
+  #   full rebuild would drop them; skipping would strand them). A source
+  #   row that holds no document or dictionary row (enabled, never fetched)
+  #   has nothing to drop and does not refuse: it sweeps as a skip.
   #
   # Corpus-wide (non-source-scoped) builders re-run whole whenever ANY source
   # was dirty: the timeline (document_axes) and facet projections join across
@@ -644,11 +646,26 @@ module Nabu
 
     # Catalog slugs (source rows or stamps) with no replayable canonical
     # tree behind them: a full rebuild would drop their rows; incremental
-    # must refuse rather than strand them (class doc).
+    # must refuse rather than strand them (class doc). Only a slug that HOLDS
+    # something counts: a source enabled and attempted but never fetched
+    # (its host refused) leaves a bare sources row and no document or
+    # dictionary row — a full rebuild has nothing of it to drop, so the
+    # sweep sizes the rest and names it "skip (no canonical data)".
     def orphan_slugs(db)
       replayable = @registry.each_source.select { |entry| replayable?(entry) }.map(&:slug)
       known = db.table_exists?(:sources) ? db[:sources].select_map(:slug) : []
-      (known | Store::DerivationStamp.slugs(db)).sort - replayable
+      ((known | Store::DerivationStamp.slugs(db)).sort - replayable).select { |slug| holds_rows?(db, slug) }
+    end
+
+    # Does +slug+ hold any document or dictionary row (withdrawn ones
+    # included — a tombstone is a row a full rebuild would drop too)?
+    def holds_rows?(db, slug)
+      source_id = db[:sources].where(slug: slug).get(:id) if db.table_exists?(:sources)
+      return false if source_id.nil?
+
+      %i[documents dictionaries].any? do |table|
+        db.table_exists?(table) && !db[table].where(source_id: source_id).empty?
+      end
     end
 
     # Notes/language/source grains mint neither passages nor dictionary

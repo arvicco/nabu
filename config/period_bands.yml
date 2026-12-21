@@ -60,6 +60,12 @@ periods:
   "Ebla":                  {band: [-2350, -2250], basis: cdli}
   "Lagash II":             {band: [-2200, -2100], basis: cdli}
   "Lagaš II":              {band: [-2200, -2100], basis: cdli, note: diacritic variant}
+  "Sealand Dynasty":       {band: [-1732, -1460], basis: assyriological,
+                            note: the First Sealand Dynasty (the bare label; the Second is
+                              Isin II-era and labeled otherwise) from its break with
+                              Samsu-iluna's Babylon to the Kassite conquest, middle
+                              chronology — the conventional span (cf. O. Boivin, The First
+                              Dynasty of the Sealand in Mesopotamia, 2018); one obel text}
   "Mitanni":               {band: [-1500, -1300], basis: assyriological}
   "Middle Elamite":        {band: [-1300, -1000], basis: cdli}
   "Urartian":              {band: [-860, -590],   basis: assyriological,

@@ -175,6 +175,17 @@ module Store
              "passages.language index missing (migration 013)")
     end
 
+    # Migration 060: the place card's three holdings lanes each read an
+    # index (partial, so only the documents and axis rows that carry place
+    # data are indexed) — the captured Pleiades id, the id-less findspot
+    # texts, and the axis place_ref.
+    def test_place_card_indexes_present
+      names = @db[:sqlite_master].where(type: "index").select_map(:name)
+      %w[documents_place_pleiades_index documents_findspot_text_index document_axes_place_ref_index].each do |name|
+        assert_includes names, name, "#{name} missing (migration 060)"
+      end
+    end
+
     def test_passages_composite_unique_index_present
       assert(@db.indexes(:passages).values.any? { |i| i[:columns] == %i[document_id sequence] && i[:unique] })
     end

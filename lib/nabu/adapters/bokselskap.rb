@@ -162,7 +162,6 @@ module Nabu
     class Bokselskap < Nabu::Adapter
       SLUG = "bokselskap"
       BASE_URL = "https://www.bokselskap.no"
-      DOWNLOADS_URL = "#{BASE_URL}/hjelp_om/nedlastingsside".freeze
       EDITION_URL = "#{BASE_URL}/boker/%s".freeze
       URN_PREFIX = "urn:nabu:bokselskap:"
       LANGUAGE = "nor"
@@ -234,16 +233,10 @@ module Nabu
       # The edition's language code by its slug (see LATIN_EDITIONS).
       def self.edition_language(slug) = LATIN_EDITIONS.include?(slug) ? "lat" : LANGUAGE
 
-      # A ManualDrop source has no fetch URL to drift against; the probe
-      # HEADs the site's download page for liveness only.
-      def self.remote_probe_strategy = :http_zip
-
-      def self.http_probe_targets
-        [Nabu::Adapter::HttpProbeTarget.new(
-          label: "bokselskap download page", zip_url: DOWNLOADS_URL, metadata_url: nil,
-          state_subdir: "", liveness_only: true
-        )]
-      end
+      # A ManualDrop source has no unattended upstream: the health probe
+      # sends nothing to the publisher's site (which blocked this machine
+      # once) — the corpus-oudfries stance.
+      def self.upstream_repo_urls = []
 
       def self.drop_dir(workdir)
         File.expand_path(File.join("..", "..", "incoming", SLUG), workdir)

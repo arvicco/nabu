@@ -47,12 +47,13 @@ module Nabu
     # == Language
     #
     # The unit's xml:lang (an addition: its first <q>'s), else the msItem's
-    # textLang (@mainLang, @xml:lang), else gez. gez → gez, am/amh → amh;
-    # a record's annotation languages (en, de, fr, it, la, und) mislabelling
-    # Ethiopic-script text fall back to gez (the works parser's stance —
-    # only Ethiopic-script units exist to be labelled). Any other language
-    # (Tigrinya ti, Tigre tig, Arabic ar …) has no registry node: the unit
-    # skips by rule, named in metadata skipped_units.
+    # textLang (@mainLang, @xml:lang), else gez. gez → gez, am/amh → amh,
+    # Tigrinya ti → tir, Tigre tig → tig; a record's annotation languages
+    # (en, de, fr, it, la, und) mislabelling Ethiopic-script text fall back
+    # to gez (the works parser's stance — only Ethiopic-script units exist
+    # to be labelled). Any other tag (ar, grc, cop, he, the stray "Gez",
+    # "get", "sv" …) is not read as a language claim: the unit skips by
+    # rule, named in metadata skipped_units.
     #
     # == Dates (origDate, typed, with its certainty)
     #
@@ -79,7 +80,11 @@ module Nabu
       ETHIOPIC = /\p{Ethiopic}/
       LATIN = /[A-Za-z]/
 
-      LANGUAGES = { "gez" => "gez", "am" => "amh", "amh" => "amh" }.freeze
+      # Tigrinya is tagged with its 639-1 spelling `ti`; the registry's code
+      # is `tir` (codemap ti → tir). Tigre has no 639-1 code: `tig` as is.
+      LANGUAGES = {
+        "gez" => "gez", "am" => "amh", "amh" => "amh", "ti" => "tir", "tir" => "tir", "tig" => "tig"
+      }.freeze
       # Languages a record uses for its own description: an Ethiopic-script
       # unit carrying one is mislabelled, and is read as the default gez.
       DESCRIPTION_LANGUAGES = %w[en de fr it la und].freeze

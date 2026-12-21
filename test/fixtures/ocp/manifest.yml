@@ -29,7 +29,7 @@ files:
   - path: static/docs/DeathJos.xml
     url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/DeathJos.xml
     whole: false
-    trim: the header and the first body element (rejected-grain specimen)
+    trim: whole lines — the header, the diplomatic columns of fol. 162r and 168r, the normalized and translation columns of fol. 162r, the normalization table; the layout div left out
   - path: static/docs/Ps151.xml
     url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/Ps151.xml
     whole: true

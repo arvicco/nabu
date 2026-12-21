@@ -559,7 +559,7 @@ module Nabu
         Nabu::Store.assert_writable!(config.catalog_path) unless dry
         catalog = Nabu::Store.connect(config.catalog_path)
         journal = unless dry
-                    Nabu::Store::LinksJournal.migrate!(Nabu::Store::LinksJournal.connect("sqlite://#{config.links_path}"))
+                    Nabu::Store::LinksJournal.migrate!(Nabu::Store::LinksJournal.connect(Nabu::Store.sqlite_url(config.links_path)))
                   end
         miner = Nabu::PersonCandidates.new(catalog: catalog, journal: journal, progress: progress_reporter)
         if dry
@@ -624,7 +624,7 @@ module Nabu
                     nil
                   else
                     Nabu::Store::LinksJournal.migrate!(
-                      Nabu::Store::LinksJournal.connect("sqlite://#{config.links_path}")
+                      Nabu::Store::LinksJournal.connect(Nabu::Store.sqlite_url(config.links_path))
                     )
                   end
         places = Nabu::Places.load_default(canonical_dir: config.canonical_dir)
@@ -791,7 +791,7 @@ module Nabu
 
         catalog = Nabu::Store.connect(config.catalog_path)
         journal = Nabu::Store::LinksJournal.migrate!(
-          Nabu::Store::LinksJournal.connect("sqlite://#{config.links_path}")
+          Nabu::Store::LinksJournal.connect(Nabu::Store.sqlite_url(config.links_path))
         )
         result = Nabu::PlaceLink.new(catalog: catalog, journal: journal, registry: registry,
                                      gazetteer: gazetteer, progress: progress_reporter)

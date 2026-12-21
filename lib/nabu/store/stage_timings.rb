@@ -59,6 +59,17 @@ module Nabu
                      .first
       end
 
+      # The latest +stage+ row under +kind+ of ANY scope — {seconds:, rows:,
+      # finished_at:} or nil. The price of a corpus-wide pass recorded under
+      # whichever source's run paid it (the post-load planner-statistics
+      # pass: its cost is the library's size, not the source's).
+      def latest_any_scope(ledger, kind:, stage:)
+        return nil unless table?(ledger)
+
+        ledger[TABLE].where(kind: kind, stage: stage).order(Sequel.desc(:id))
+                     .select(:seconds, :rows, :finished_at).first
+      end
+
       # The governing row of EVERY (scope, stage) recorded under +kind+ —
       # [{scope:, stage:, seconds:, rows:, finished_at:}] — the whole-run
       # view a summed estimate reads (the reconstruction plan's rebuild

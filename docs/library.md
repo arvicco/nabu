@@ -895,9 +895,10 @@ on the same sinitic desk as the canon it cites.
 
 Thirty-three registry rows are `kind: module`: machinery, not documents —
 each syncs its own canonical asset and derives an index, a crosswalk, or
-a display layer, minting zero catalog rows. The character-desk trio
-(`babelstone-ids`, `kradfile`, `kr-gaiji`) is §8u's; the rest of the
-rack, grouped:
+a display layer, minting zero catalog rows. The character desk's
+`kr-gaiji` is §8u's (its siblings `babelstone-ids` and `kradfile` are
+not in the rack: they load their entries as dictionary documents); the
+rest of the rack, grouped:
 
 - **Place instruments.** `pleiades` — the community gazetteer of the
   ancient world (~42,000 places, CC BY): the place index behind `nabu
@@ -2829,7 +2830,7 @@ CC BY 4.0, credit the IGNTP and the transcribers each file names; six
 transcriptions (GA 1, 33, 665, 0320, 1240, 1837) carry CC BY-NC-SA in
 their own headers and are held on those terms.
 
-**`ocp`** — **143 editions / 15,175 passages**: the Online Critical
+**`ocp`** — **144 editions / 15,202 passages**: the Online Critical
 Pseudepigrapha (Ian W. Scott, with Ken M. Penner) — the Jewish and
 early Christian writings outside the canon that are set in biblical
 times or carry a biblical name: 1 Enoch in Gǝʿǝz with the Qumran
@@ -2842,8 +2843,12 @@ Aristeas, 3 and 4 Maccabees, the Greek apocalypses of Baruch, Ezra,
 Sedrach and Daniel, the Lives of the Prophets, Psalm 151, and the
 fragments of the Hellenistic Jewish historians and poets. Each
 edition gives the editors' base text with every variant kept under
-its manuscript siglum. CC BY 4.0, credit the Online Critical
-Pseudepigrapha and each edition's editor.
+its manuscript siglum. Beside the editions, Ken Penner's diplomatic
+transcription of the Gǝʿǝz Death of Joseph from one manuscript (EMML
+1939, late 14th or early 15th century), column by column with an
+English translation of its first columns — a draft upstream has not yet
+reviewed, and the only edition of the Gǝʿǝz text. CC BY 4.0, credit the
+Online Critical Pseudepigrapha and each edition's editor.
 
 **`digital-mishnah`** — **614 tractate texts / 37,744 mishnayot**: the
 Digital Mishnah Project's diplomatic transcriptions of the Mishnah's

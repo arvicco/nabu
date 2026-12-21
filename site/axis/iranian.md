@@ -24,7 +24,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these eleven answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 20 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 21 December 2026)</span> |
 |---|---|---|---|---|
 | `bartholomae` | dictionary | nc | wired · manual | 7,959 entries |
 | `cdli` | tablet catalog | attribution | wired · manual | 353,156 docs / 2,186,961 passages |
@@ -40,7 +40,7 @@ A source wears every desk it serves — these eleven answer this desk. Holdings 
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 20 December 2026)</span>: `sux` 268,724 · `akk` 162,534 · `fas` 146,364 · `qpn` 75,275 · `und` 74,258 · `akk-x-stdbab` 26,018 · `akk-x-neoass` 18,750 · `eng` 17,081 · `hit` 14,678 · `qpc` 9,035 … and 45 more (`nabu axis iranian` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 21 December 2026)</span>: `sux` 268,724 · `akk` 162,534 · `fas` 146,364 · `qpn` 75,275 · `und` 74,258 · `akk-x-stdbab` 26,018 · `akk-x-neoass` 18,750 · `eng` 17,081 · `hit` 14,678 · `qpc` 9,035 … and 45 more (`nabu axis iranian` lists all).
 
 ## The desk's instruments
 

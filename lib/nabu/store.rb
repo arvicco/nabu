@@ -531,7 +531,13 @@ module Nabu
     # A bare filesystem path (no "scheme:" prefix) is taken as a SQLite file so
     # callers can hand us config.catalog_path directly; real connection strings
     # ("sqlite::memory:", "postgres://…") pass through untouched.
+    # A Windows drive path ("D:/a/x.sqlite3") starts like a one-letter URL
+    # scheme; it is a file. It goes in the opaque form ("sqlite:D:/a/…"),
+    # which the SQLite adapter reads whole as the database path — the
+    # "sqlite://" form would take the drive letter for a host.
     def sqlite_url(url)
+      return "sqlite:#{url.tr('\\', '/')}" if url.match?(%r{\A[a-z]:[\\/]}i)
+
       url.match?(/\A[a-z][a-z0-9+.-]*:/i) ? url : "sqlite://#{url}"
     end
 

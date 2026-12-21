@@ -75,6 +75,14 @@ class BokselskapTest < Minitest::Test
     refute ADAPTER.method_defined?(:ensure_crawl_census!)
   end
 
+  # A manual drop has no unattended upstream: the health probe sends
+  # nothing to the publisher's site (the corpus-oudfries stance).
+  def test_the_health_probe_sends_no_request
+    assert_empty ADAPTER.upstream_repo_urls
+    assert_equal :git, ADAPTER.remote_probe_strategy
+    assert_empty ADAPTER.http_probe_targets
+  end
+
   def test_the_manual_acquisition_card_names_the_archive_and_its_drop_path
     card = ADAPTER.manual_acquisition.instruction_card(drop_dir: "/x/incoming/bokselskap")
     assert_includes card, "/x/incoming/bokselskap/bokselskap-xml.zip"

@@ -64,8 +64,9 @@ module Nabu
                                "module is not synced on this box." },
           dictionary: { type: "string",
                         description: "Restrict to one dictionary (its slug, as in the entry urns: lsj, " \
-                                     "lewis-short, jastrow) or every dictionary of one source (its source " \
-                                     "slug, e.g. lexica); lifts the per-dictionary homograph cap." },
+                                     "lewis-short, jastrow — case, punctuation and common names like " \
+                                     "L&S or Monier-Williams resolve) or every dictionary of one source " \
+                                     "(its source slug, e.g. lexica); lifts the per-dictionary homograph cap." },
           facets: { type: "object", additionalProperties: { type: "string" },
                     description: "Entry facet filters, an object of facet name → pattern, all " \
                                  "required (AND) — the categorical labels dictionaries attach " \
@@ -118,7 +119,7 @@ module Nabu
           lects = lects_seam
           raise InvalidArguments, "lect needs the nabu-lects module — nabu-lects module not synced" unless lects
         end
-        dictionary = string_arg(args, "dictionary")
+        dictionary = define_dictionary_scope(catalog, string_arg(args, "dictionary"))
         ranking = Query::DefineRanking.default
         lookup = Query::Define.new(catalog: catalog, fulltext: resolve(@fulltext), lects: lects || :auto,
                                    scan_anchors: @scan_anchors, ranking: ranking)
@@ -127,6 +128,17 @@ module Nabu
                                              per_dictionary: dictionary ? nil : ranking.homograph_cap,
                                              exclude_license: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES)
         render_define_lookup(lookup, lemma: lemma, limit: limit, catalog: catalog)
+      end
+
+      # The `dictionary` argument as the slug the shelf files it under —
+      # the names readers use (LSJ, L&S, Monier-Williams) resolve; an
+      # unknown one is refused naming its three nearest.
+      def define_dictionary_scope(catalog, name)
+        return nil unless name
+
+        Query::ShelfNames.new(catalog: catalog).scope_slug!(name)
+      rescue ValidationError => e
+        raise InvalidArguments, "nabu_define: #{e.message}"
       end
 
       # The root lookup (Query::Define#by_root): the link's facts, then the

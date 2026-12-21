@@ -190,8 +190,24 @@ module Nabu
     # sum — conservatively, worded as the last run's. The whole-index
     # shadow itself is held at its decision, after the parse
     # (SyncRunner::IndexHeld).
+    #
+    # == The whole-index path, said before the fetch
+    #
+    # +whole_slices+ ({ slug => Indexer::LoadForecast or nil } —
+    # whole_slice_forecasts, the sync preflight): MEASURED 2026-12-20 — the
+    # Oracc sync's plan printed ~32 minutes of index work, then after the
+    # parse the index step took the whole-index shadow (~91 minutes) and
+    # held it. A source that loads a dictionary lane rewrites its WHOLE
+    # slice on every sync (SyncRunner#reindex_delta: no delta grain, no
+    # sidecar diff), so its write path does not wait for the parse: the
+    # classifier the index step runs (Indexer.fts_write_path) decides it
+    # from the slice the index holds now. When that is the shadow, one
+    # line says so with the shadow's price — information, never a
+    # refusal: the step itself holds the shadow at its decision when
+    # unattended without --allow-whole-index.
     def gate!(history_path:, slugs:, accept_long:, out: $stderr, shadows: [], deadline_minutes: nil,
-              fallback: false, writes: {}, heal: false, attended: false, until_parsed: false, space: nil)
+              fallback: false, writes: {}, heal: false, attended: false, until_parsed: false, space: nil,
+              whole_slices: {})
       return [] if slugs.empty?
 
       ledger = Store.connect(history_path, readonly: true) if File.exist?(history_path)
@@ -201,6 +217,8 @@ module Nabu
       # Every plan prints before the first refusal: the owner sees the
       # whole batch's cost, not just the stage that tripped.
       out.puts(plans.flat_map { |each_plan| lines(each_plan) }) if plans.any?(&:total)
+      likely = whole_slices.filter_map { |slug, forecast| whole_slice_line(ledger, slug, forecast) }
+      out.puts(likely) unless likely.empty?
       out.puts(shadows.zip(priced).map { |forecast, stage| shadow_line(forecast, stage) }) unless priced.empty?
       out.puts(fallback_line(rebuild)) if rebuild
       # The space preflight (Ops::SpaceForecast): a whole-index pass — the
@@ -226,6 +244,47 @@ module Nabu
       priced + units + [rebuild].compact
     ensure
       ledger&.disconnect
+    end
+
+    # The forecasts behind gate!'s +whole_slices+ (the whole-index note):
+    # for each of +slugs+ (the dictionary-lane sources about to sync), the
+    # index step's decision over its WHOLE slice as the index holds it now
+    # — Indexer.fts_load_forecast on the whole-slice grain, nothing added
+    # (the parse's own additions are unknown here, so the forecast is the
+    # floor of what the step will write). The quick read: no shadow
+    # readiness walk (65 s on the live library), the shadow's rows from
+    # the index's own row total — a preflight must not cost a minute.
+    # Read-only handles; a slug whose index takes no incremental step maps
+    # to nil.
+    def whole_slice_forecasts(catalog:, fulltext:, slugs:, ledger: nil,
+                              rewrite_ceiling: Store::Indexer::REWRITE_CEILING)
+      slugs.to_h do |slug|
+        [slug, Store::Indexer.fts_load_forecast(catalog: catalog, fulltext: fulltext, slug: slug, added_rows: 0,
+                                                rewrite_ceiling: rewrite_ceiling, ledger: ledger, diff: false,
+                                                quick: true)]
+      end
+    end
+
+    # One whole_slices line, or nil unless the forecast is the shadow.
+    def whole_slice_line(ledger, slug, forecast)
+      write = forecast&.write
+      return nil unless write&.path == :shadow
+
+      shadow = Store::Indexer::ShadowForecast.new(scope: slug, slugs: [slug], rows: forecast.shadow_rows)
+      stage = price_shadow(ledger, shadow)
+      why =
+        if write.forecast&.flips?
+          "the ledger prices the in-place rewrite (~#{format_duration(write.forecast.rewrite)}) above the shadow " \
+            "(~#{format_duration(write.forecast.shadow)})"
+        else
+          "past the #{Eta.commas(Store::Indexer::REWRITE_CEILING)}-row rewrite ceiling"
+        end
+      "index preflight: #{slug} — the whole-index shadow is LIKELY: this source loads a dictionary lane, so its " \
+        "sync rewrites its whole slice (#{Eta.commas(write.written)} rows written, #{Eta.commas(write.deleted)} " \
+        "deleted before this sync's own additions), #{why} — the rule the index step applies after the parse; " \
+        "the passages_fts shadow over ~#{Eta.commas(forecast.shadow_rows)} rows: " \
+        "~#{format_duration(stage.seconds)} (#{stage.basis}). Off a terminal without --allow-whole-index the " \
+        "step holds at that decision"
     end
 
     # == The write unit, priced by its rows

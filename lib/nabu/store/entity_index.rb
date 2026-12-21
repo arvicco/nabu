@@ -63,6 +63,16 @@ module Nabu
       #              (the name as the glossary writes it: Muršili, Nerik).
       #              Mixed analyses (GN beside a common-noun reading) stay
       #              out — never guessed.
+      #   :step_name (stepbible-tahot) — a token carrying upstream's
+      #              unique individual id ("name": "Cain@Gen.4.1-Jud", the
+      #              key of STEPBible's proper-name index) — the id is the
+      #              record's identity; type = the morph code's noun
+      #              segment, verbatim ("Npm" person, "Npl" place, "Npt"
+      #              title, "Ngmpa" a gentilic — the first "/"-segment
+      #              opening with N past the language letter, else the last
+      #              segment); key = the root's lexical form ("lemma").
+      #              Live census 2026-12-21: 39,751 tokens over 14,803
+      #              verses, 3,798 distinct ids.
       #
       # Census (live catalog, 2026-10-22; tokens · distinct keys):
       # achemenet PN 40,845 · 3,728, all classes 60,944 tokens over 2,761
@@ -70,7 +80,8 @@ module Nabu
       # 651,585 passages (48,771 distinct class+citation forms); tlhdig DN
       # 13,772 · GN 9,036 · PNm 2,094 · PNf 286 over 20,820 passages (1,207
       # mixed analyses left out).
-      TOKEN_SHAPES = { "achemenet" => :qpn_pos, "oracc" => :qpn_pos, "tlhdig" => :tlh_morph }.freeze
+      TOKEN_SHAPES = { "achemenet" => :qpn_pos, "oracc" => :qpn_pos, "tlhdig" => :tlh_morph,
+                       "stepbible-tahot" => :step_name }.freeze
       TOKENS = "tokens"
 
       # ORACC's proper-noun POS classes (the qpn glossary's own tags:
@@ -219,12 +230,19 @@ module Nabu
         tokens.filter_map do |token|
           next unless token.is_a?(Hash)
 
-          type, key = send(shape, token)
+          type, key, identity = send(shape, token)
           text = present(token["form"])
           next if type.nil? || (text.nil? && present(key).nil?)
 
-          [type, text, nil, present(key), nil, nil]
+          [type, text, present(identity), present(key), nil, nil]
         end
+      end
+
+      def step_name(token)
+        id = present(token["name"]) or return nil
+        segments = token["morph"].to_s.sub(/\A[HA]/, "").split("/")
+        type = segments.find { |segment| segment.start_with?("N") } || segments.last
+        [present(type) || "name", token["lemma"], id]
       end
 
       def qpn_pos(token)

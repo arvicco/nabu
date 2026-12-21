@@ -140,7 +140,7 @@ class PublicHygieneTest < Minitest::Test
   # page did, 2026-11). A new root file is a deliberate act: add its name
   # here in the same change.
   ROOT_FILES = %w[
-    .dockerignore .gitignore .mcp.json .rubocop.yml AGENTS.md CITATION.cff
+    .dockerignore .gitattributes .gitignore .mcp.json .rubocop.yml AGENTS.md CITATION.cff
     CLAUDE.md CONTRIBUTING.md Dockerfile Gemfile Gemfile.lock LICENSE
     README.md Rakefile SECURITY.md glama.json llms-install.md render.yaml
     server.json

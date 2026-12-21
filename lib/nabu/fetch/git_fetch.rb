@@ -399,22 +399,33 @@ module Nabu
       raise Nabu::FetchError, "sparse clone materialized nothing for cone #{@sparse.join(', ')} in #{@dir}"
     end
 
+    # Canonical means canonical: git on a box with core.autocrlf=true (Git
+    # for Windows' default install, the Windows CI runners) rewrites LF to
+    # CRLF on checkout, so the "canonical" tree would no longer be
+    # upstream's bytes. --config sets the key in the new clone's own config
+    # before the first checkout, so every later merge/reset keeps it too.
+    # Upstream's own .gitattributes still govern (their declared intent).
+    BYTE_EXACT = ["--config", "core.autocrlf=false"].freeze
+    private_constant :BYTE_EXACT
+
     def git_clone
       pin = @ref ? ["--branch", @ref] : []
       return sparse_clone(pin) if @sparse
 
       unless @progress
-        Shell.run("git", "clone", "--depth", "1", *pin, @repo_url, @dir)
+        Shell.run("git", "clone", *BYTE_EXACT, "--depth", "1", *pin, @repo_url, @dir)
         return
       end
       @progress.call("Cloning #{@repo_url}…\n")
-      Shell.stream("git", "clone", "--progress", "--depth", "1", *pin, @repo_url, @dir) { |line| @progress.call(line) }
+      Shell.stream("git", "clone", "--progress", *BYTE_EXACT, "--depth", "1", *pin, @repo_url, @dir) do |line|
+        @progress.call(line)
+      end
     end
 
     # The sparse recipe (class note): blobless no-checkout clone, declare the
     # cone, materialize it — only the cone's blobs ever transfer.
     def sparse_clone(pin)
-      args = ["clone", "--depth", "1", "--filter=blob:none", "--no-checkout", *pin, @repo_url, @dir]
+      args = ["clone", *BYTE_EXACT, "--depth", "1", "--filter=blob:none", "--no-checkout", *pin, @repo_url, @dir]
       if @progress
         @progress.call("Cloning #{@repo_url} (sparse: #{@sparse.join(', ')})…\n")
         Shell.stream("git", *args.insert(1, "--progress")) { |line| @progress.call(line) }

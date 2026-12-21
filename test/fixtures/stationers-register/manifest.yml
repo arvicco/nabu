@@ -4,31 +4,35 @@
 # Every URL is the raw.githubusercontent path at the pinned master sha
 # 562db00188362aa37db5f3ca202c81138c4908fb; the register files are trims
 # (whole: false), so adapter_test stays null.
+#
+# Upstream's directory is `Register ` (trailing space), a name Windows cannot
+# hold; the fixture keeps it as `Register/` and the adapter test re-creates
+# upstream's name in a temporary copy. The urls keep upstream's real path.
 source: stationers-register
 adapter_test:
 retrieved: '2026-11-05'
 files:
-- path: Register /CURRENT Register/reg_A-updated.xml
+- path: Register/CURRENT Register/reg_A-updated.xml
   url: https://raw.githubusercontent.com/gbergel/SRO_data/562db00188362aa37db5f3ca202c81138c4908fb/Register%20/CURRENT%20Register/reg_A-updated.xml
   whole: false
   trim: prolog + teiHeader whole, entries SRO1 SRO4 SRO8 SRO218 whole, the closing tail from </body>
-- path: Register /CURRENT Register/reg_B-updated.xml
+- path: Register/CURRENT Register/reg_B-updated.xml
   url: https://raw.githubusercontent.com/gbergel/SRO_data/562db00188362aa37db5f3ca202c81138c4908fb/Register%20/CURRENT%20Register/reg_B-updated.xml
   whole: false
   trim: prolog + teiHeader whole, entries SRO1679 SRO1688 SRO2203 whole, the closing tail from </body>
-- path: Register /CURRENT Register/reg_C-updated.xml
+- path: Register/CURRENT Register/reg_C-updated.xml
   url: https://raw.githubusercontent.com/gbergel/SRO_data/562db00188362aa37db5f3ca202c81138c4908fb/Register%20/CURRENT%20Register/reg_C-updated.xml
   whole: false
   trim: prolog + teiHeader whole, entries SRO4539 SRO5992 whole, the closing tail from </body>
-- path: Register /CURRENT Register/reg_D-updated.xml
+- path: Register/CURRENT Register/reg_D-updated.xml
   url: https://raw.githubusercontent.com/gbergel/SRO_data/562db00188362aa37db5f3ca202c81138c4908fb/Register%20/CURRENT%20Register/reg_D-updated.xml
   whole: false
   trim: prolog + teiHeader whole, entries SRO8024 SRO9195 SRO10453 whole, the closing tail from </body>
-- path: Register /CURRENT Register/sro-proofing-view.xsl
+- path: Register/CURRENT Register/sro-proofing-view.xsl
   url: https://raw.githubusercontent.com/gbergel/SRO_data/562db00188362aa37db5f3ca202c81138c4908fb/Register%20/CURRENT%20Register/sro-proofing-view.xsl
   whole: true
   trim: none
-- path: Register /OLD Register/reg_A-JC-updates-2017-10-30.xml
+- path: Register/OLD Register/reg_A-JC-updates-2017-10-30.xml
   url: https://raw.githubusercontent.com/gbergel/SRO_data/562db00188362aa37db5f3ca202c81138c4908fb/Register%20/OLD%20Register/reg_A-JC-updates-2017-10-30.xml
   whole: false
   trim: prolog + teiHeader whole, entry SRO1 whole, the closing tail from </body>

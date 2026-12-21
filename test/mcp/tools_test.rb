@@ -2651,6 +2651,18 @@ module MCP
       assert_equal([nil, true], bailly.map { |e| e["name"] })
     end
 
+    # The dictionary argument takes the names readers use; an unknown one is
+    # refused with its nearest names, not answered with an empty page.
+    def test_define_dictionary_takes_reader_names_and_refuses_unknown_ones
+      shelf_row("bailly", "μῆνις", entry_id: "μῆνις:2", gloss: "colère durable", language: "grc")
+      out = payload(call("nabu_define", { "lemma" => "μῆνις", "dictionary" => "Bailly" }))
+      assert_equal(["bailly"], out.fetch("entries").map { |e| e.fetch("dictionary") })
+      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_define", { "lemma" => "μῆνις", "dictionary" => "baily" })
+      end
+      assert_match(/\Anabu_define: unknown dictionary "baily" — nearest: bailly/, error.message)
+    end
+
     # Scenario 42's shape: Du Cange's seven homographs capped at three, the
     # note naming the cap; `dictionary` reads one whole.
     def test_define_caps_a_dictionarys_homographs_and_dictionary_lifts_it

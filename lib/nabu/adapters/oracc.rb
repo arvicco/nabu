@@ -104,7 +104,8 @@ module Nabu
     #   upstream). A soft-404 body (ORACC answers missing pages with a 200
     #   "404\n") is counted missing and never written.
     # - DISCOVER is file-driven: one -en ref per crawled fragment whose
-    #   tablet corpusjson is live (an orphan fragment is skipped by rule and
+    #   tablet corpusjson is live, or kept in the attic after upstream
+    #   deleted or emptied it (an orphan fragment is skipped by rule and
     #   counted); so stage-2 fragments ingest the sync after they land.
     # - LICENSE: the prose is SAAo/ORACC project *content* ("Content released
     #   under a CC BY-SA 3.0 license" — project footer), NOT the JSON build's
@@ -561,7 +562,19 @@ module Nabu
         end.join(" ")
         atticked = fetches.values.sum { |fetch| fetch.atticked.size }
         notes = "#{notes} · atticked #{atticked} upstream-deleted file(s)" if atticked.positive?
+        notes = "#{notes} · #{emptied_note(fetches)}" if fetches.values.any? { |fetch| fetch.emptied.any? }
         crawl_notes.empty? ? notes : "#{notes} · #{crawl_notes.join(' ')}"
+      end
+
+      # "N file(s) emptied upstream, last good copy kept: dcclt 716 …" — held
+      # non-empty files a new build shipped as 0-byte (ZipFetch#emptied), per
+      # project; the kept copies sit in the attic and rediscover as retained.
+      def emptied_note(fetches)
+        per_project = fetches.filter_map do |project, fetch|
+          "#{slug(project)} #{fetch.emptied.size}" if fetch.emptied.any?
+        end
+        total = fetches.values.sum { |fetch| fetch.emptied.size }
+        "#{total} file(s) emptied upstream, last good copy kept: #{per_project.join(', ')}"
       end
 
       # -- the stage-scoped translation crawl (P13-4; see class note) --------
@@ -571,18 +584,40 @@ module Nabu
       # human note fragments ("saao-saa01 html-en: 264 fetched, 0 cached,
       # 1 missing"). Silent (empty) when translations are off or nothing is
       # listed.
+      #
+      # Progress (+progress+, the sync's fetch-line sink): a \r tick per
+      # text visited — each call is also the index watcher's heartbeat, so
+      # a long crawl (5,600 pages, 71 minutes on 2026-12-20) never reads as
+      # "no progress" — and one closing line per project with its counts
+      # and the texts left in the whole crawl.
       def crawl_translations!(workdir, fetches, progress: nil, failover: nil)
         return [] unless @translations
 
-        TRANSLATION_PROJECTS.filter_map do |project|
-          ids = translated_ids(project_dir(workdir, project))
+        listed = TRANSLATION_PROJECTS.to_h { |project| [project, translated_ids(project_dir(workdir, project))] }
+        left = listed.values.sum(&:size)
+        listed.filter_map do |project, ids|
           next nil if ids.empty?
 
           progress&.call("Crawling #{project} translations (#{ids.size} texts)…\n")
-          counts = crawl_project!(workdir, project, ids,
-                                  zip_changed: !fetches.fetch(project).not_modified?, failover: failover)
-          "#{slug(project)} html-en: #{counts[:fetched]} fetched, " \
-            "#{counts[:cached]} cached, #{counts[:missing]} missing"
+          tick = crawl_tick(progress, project, ids, left)
+          counts = crawl_project!(workdir, project, ids, zip_changed: !fetches.fetch(project).not_modified?,
+                                                         failover: failover, tick: tick)
+          left -= ids.size
+          note = "#{slug(project)} html-en: #{counts[:fetched]} fetched, " \
+                 "#{counts[:cached]} cached, #{counts[:missing]} missing"
+          progress&.call("\r\e[K  #{note} — #{left} texts left in the crawl\n")
+          note
+        end
+      end
+
+      # The per-text tick (crawl_translations! note); nil without a sink.
+      # +left+ is the whole crawl's texts left as the project starts.
+      def crawl_tick(progress, project, ids, left)
+        return nil if progress.nil?
+
+        lambda do |done|
+          progress.call("\r\e[K  #{slug(project)} html-en: #{done}/#{ids.size} texts " \
+                        "(#{left - done} left in the crawl)")
         end
       end
 
@@ -603,11 +638,13 @@ module Nabu
       # per-fragment Last-Modified upstream — the zip's is the build's).
       # Soft-404 bodies are counted missing, never written; a write is
       # tmp+rename so an interrupted crawl never leaves a torn fragment.
-      def crawl_project!(workdir, project, ids, zip_changed:, failover: nil)
+      # +tick+ hears the count of texts visited as each one is reached.
+      def crawl_project!(workdir, project, ids, zip_changed:, failover: nil, tick: nil)
         dir = File.join(workdir, TRANSLATIONS_DIRNAME, slug(project))
         FileUtils.mkdir_p(dir)
         counts = { fetched: 0, cached: 0, missing: 0 }
-        ids.each do |id|
+        ids.each_with_index do |id, index|
+          tick&.call(index + 1)
           target = File.join(dir, "#{id}.html")
           next counts[:cached] += 1 if File.file?(target) && !zip_changed
 
@@ -727,8 +764,8 @@ module Nabu
 
         Dir.glob(File.join(workdir, TRANSLATIONS_DIRNAME, slug(project), "*.html")).filter_map do |path|
           id = File.basename(path, ".html")
-          corpusjson = File.join(dir, "corpusjson", "#{id}.json")
-          next nil if !File.file?(corpusjson) || File.empty?(corpusjson) || deferred.include?(id)
+          corpusjson = tablet_corpusjson(workdir, dir, id)
+          next nil if corpusjson.nil? || deferred.include?(id)
 
           metadata = { "project" => slug(project), "kind" => "translation",
                        "corpusjson" => File.expand_path(corpusjson),
@@ -737,6 +774,8 @@ module Nabu
           metadata["facets"] = facets if facets
           catalogue = members.dig(id, :catalogue)&.except("related")
           metadata["catalogue"] = catalogue unless catalogue.nil? || catalogue.empty?
+          # Aligned against a kept tablet: the pair is retired upstream.
+          metadata[RETAINED_KEY] = true unless corpusjson.start_with?(dir)
           Nabu::DocumentRef.new(
             source_id: MANIFEST.id,
             id: "urn:nabu:oracc:#{slug(project)}:#{id}-en",
@@ -754,9 +793,21 @@ module Nabu
         deferred = deferred_ids(workdir, project)
         Dir.glob(File.join(workdir, TRANSLATIONS_DIRNAME, slug(project), "*.html")).count do |path|
           id = File.basename(path, ".html")
-          corpusjson = File.join(dir, "corpusjson", "#{id}.json")
-          !File.file?(corpusjson) || File.empty?(corpusjson) || deferred.include?(id)
+          tablet_corpusjson(workdir, dir, id).nil? || deferred.include?(id)
         end
+      end
+
+      # The tablet a crawled English page aligns against: the live corpusjson
+      # when it holds the text, else the last good copy the fetch kept in the
+      # attic (a tablet deleted or emptied upstream rediscovers as retained,
+      # and its still-served page stays its sibling); nil when neither does.
+      def tablet_corpusjson(workdir, dir, id)
+        live = File.join(dir, "corpusjson", "#{id}.json")
+        return live if File.file?(live) && !File.empty?(live)
+
+        relative = File.expand_path(dir).delete_prefix("#{File.expand_path(workdir)}/")
+        kept = File.join(workdir, ATTIC_DIRNAME, relative, "corpusjson", "#{id}.json")
+        kept if File.file?(kept) && !File.empty?(kept)
       end
 
       # The per-project license gate (see class note): metadata.json's

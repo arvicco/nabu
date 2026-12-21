@@ -1006,6 +1006,41 @@ class RebuildIncrementalTest < Minitest::Test
     assert_match(/full rebuild/, error.message)
   end
 
+  # A source enabled and attempted but never fetched leaves a sources row and
+  # holds nothing: a full rebuild has nothing of it to drop, so it must not
+  # block the incremental — the sweep sizes the rest and names it skipped.
+  def test_a_source_row_holding_nothing_does_not_refuse_incremental
+    write_sources(<<~YAML)
+      alpha:
+        adapter: TestAdapter
+      beta:
+        adapter: TestAdapter
+      lexica:
+        adapter: Nabu::Adapters::Lexica
+      ghost:
+        adapter: TestAdapter
+    YAML
+    full_rebuilder.run
+    with_db(write: true) do |db|
+      db[:sources].insert(slug: "ghost", name: "Ghost", adapter_class: "TestAdapter", license_class: "open")
+    end
+
+    plan = incremental_rebuilder.plan
+
+    assert_nil plan.refusal
+    verdicts = plan.verdicts.to_h { |v| [v.slug, [v.state, v.reason]] }
+    assert_equal %i[skip no_canonical], verdicts.fetch("ghost")
+    assert_equal [:clean, nil], verdicts.fetch("alpha")
+  end
+
+  def test_a_source_row_holding_withdrawn_documents_still_refuses_incremental
+    full_rebuilder.run
+    with_db(write: true) { |db| db[:documents].update(withdrawn: true) }
+    FileUtils.remove_entry(File.join(@canonical, "beta"))
+
+    assert_match(/beta/, incremental_rebuilder.plan.refusal)
+  end
+
   # -- dry run -------------------------------------------------------------
 
   def test_incremental_plan_reports_verdicts_and_touches_nothing

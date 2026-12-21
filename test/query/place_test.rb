@@ -334,6 +334,60 @@ module Query
       assert_match(/no place titled/, error.message)
     end
 
+    # -- precompiled reads (a desk card never scans) ----------------------------
+    #
+    # Each holdings lane reads its own index: the captured Pleiades id by
+    # its expression index, the unlinked tail by the partial index over
+    # id-less findspot texts, the axis lane by the partial index over
+    # place_ref. Under the live catalog's planner statistics a join to
+    # sources let the planner walk every document source by source (6 s
+    # warm, 14 s cold for Segesta), so the lanes read documents alone and
+    # resolve slugs after. The statistics are seeded and the plans read.
+
+    def test_each_holdings_lane_reads_its_index_under_the_live_planner_statistics
+      load_document(source: "isicily", slug: "a", place: { "pleiades" => "570685", "ancient" => "Sparta" })
+      load_document(source: "edh", slug: "b", place: { "ancient" => "Sparta?" })
+      load_document(source: "cdli", slug: "c")
+      axis_row(source: "cdli", slug: "c", place_ref: "pleiades:570685")
+      seed_live_planner_stats
+
+      query = place_query
+      plans = { holdings: query.send(:holding_rows, "570685"), unlinked: query.send(:unlinked_rows, "Sparta"),
+                axis: query.send(:axis_rows, "%570685%") }.transform_values { |dataset| plan_of(dataset) }
+      assert_match(/SEARCH documents USING INDEX documents_place_pleiades_index/, plans[:holdings])
+      assert_match(/SCAN documents USING INDEX documents_findspot_text_index/, plans[:unlinked])
+      assert_match(/document_axes USING COVERING INDEX document_axes_place_ref_index/, plans[:axis])
+      plans.each { |lane, plan| refute_match(/SCAN sources/, plan, "#{lane}: no walk by source") }
+
+      result = query.run("570685")
+      card = result.cards.first
+      assert_equal [["isicily", 1]], card.holdings
+      assert_equal [["cdli", 1]], card.axis_holdings
+      assert_equal [["edh", 1]], result.unlinked
+    end
+
+    def plan_of(dataset)
+      @catalog.fetch("EXPLAIN QUERY PLAN #{dataset.sql}").map { |row| row[:detail] }.join("\n")
+    end
+
+    # The live catalog's planner statistics for the tables the card reads
+    # (read 2026-12-20), written into this rig's sqlite_stat1 and reloaded.
+    def seed_live_planner_stats
+      @catalog.run("ANALYZE")
+      stats = @catalog[:sqlite_stat1]
+      stats.where(tbl: %w[documents sources document_axes]).delete
+      [["documents", "documents_language_index", "3704360 334"],
+       ["documents", "documents_urn_index", "3704360 1"],
+       ["documents", "documents_source_id_index", "3704360 667"],
+       ["sources", "sources_slug_index", "563 1"],
+       ["document_axes", "document_axes_place_name_index", "3405869 25"],
+       ["document_axes", "document_axes_not_before_not_after_index", "3405869 401 334"],
+       ["document_axes", "document_axes_document_id_index", "3405869 2"]].each do |tbl, idx, stat|
+        stats.insert(tbl: tbl, idx: idx, stat: stat)
+      end
+      @catalog.run("ANALYZE sqlite_schema")
+    end
+
     # -- input edges -----------------------------------------------------------
 
     def test_blank_input_is_an_error

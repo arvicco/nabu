@@ -1,0 +1,49 @@
+# The names readers type for a dictionary, mapped to the slug the
+# catalog files it under (Query::ShelfNames; `nabu list NAME`,
+# `nabu define --dictionary NAME`, the MCP nabu_define `dictionary`).
+#
+# Most names need no line here: a name is first tried as a source slug,
+# then as a dictionary slug, then both again up to case, accents and
+# punctuation (so LSJ, MW, DGE, BDB, "Lewis & Short", "Du Cange",
+# "Bosworth–Toller" and "Littré" already resolve). A line is only for a
+# name that differs from the slug in its letters: a citation
+# abbreviation, a compiler's name, a full title. An alias never shadows
+# a real slug — the real names are tried first.
+#
+# Each line: alias: target slug  # why readers use this name for it.
+# A target that the catalog does not hold is skipped at lookup (the
+# alias answers "unknown" with its nearest names, like any other).
+aliases:
+  "L&S": lewis-short                     # the standard citation abbreviation of Lewis & Short (folds to "ls")
+  "Lewis and Short": lewis-short         # the title spelled out with "and" instead of the ampersand
+  "Lewis": lewis-short                   # classicists' shorthand for the Latin dictionary ("look it up in Lewis")
+  "Liddell-Scott-Jones": lsj             # the full name behind the LSJ abbreviation
+  "Liddell-Scott": lsj                   # the usual short name of the Greek-English Lexicon, whose current edition is LSJ
+  "Liddell and Scott": lsj               # the same, spelled with "and"
+  "Liddell": lsj                         # the compiler's name alone, as in "check Liddell"
+  "Intermediate Liddell": middle-liddell # the Intermediate Greek-English Lexicon's common name (the slug says "middle")
+  "Monier-Williams": mw                  # the compiler's name; MW is its abbreviation
+  "Monier": mw                           # the compiler's first name alone, common in Sanskrit studies
+  "Diccionario Griego-Español": dge      # the full title behind the DGE abbreviation
+  "Brown-Driver-Briggs": bdb-full        # the full lexicon (the bare slug bdb is the OSHB outline of it)
+  "Gesenius": bdb-full                   # BDB is the English edition of Gesenius's lexicon and is cited under his name
+  "Lane's Lexicon": lane                 # the name Arabists use for Lane's Arabic-English Lexicon
+  "Lanes": lane                          # "Lane's" with the apostrophe folded away
+  "Glossarium": ducange                  # Du Cange's Glossarium mediae et infimae latinitatis, cited by its first word
+  "Bosworth": bosworth-toller            # the first compiler's name alone
+  "BT": bosworth-toller                  # the standard abbreviation of Bosworth-Toller in Old English scholarship
+  "Cleasby": cleasby-vigfusson           # the first compiler's name alone
+  "CV": cleasby-vigfusson                # the standard abbreviation of Cleasby-Vigfusson in Old Norse scholarship
+  "Söderwall": soederwall                # the compiler's name in its own spelling (the slug writes ö as oe)
+  "Grassmann": gra                       # Grassmann's Wörterbuch zum Rig-Veda, cited by its compiler
+  "Böhtlingk-Roth": pwg                  # the large St Petersburg dictionary, cited by its two compilers
+  "Apte": ap90                           # Apte's Practical Sanskrit-English Dictionary, cited by its compiler
+  "Edgerton": bhsd                       # Edgerton's Buddhist Hybrid Sanskrit Dictionary, cited by its compiler
+  "PED": pts-ped                         # the Pali Text Society's Pali-English Dictionary, cited as PED
+  "Rhys Davids": pts-ped                 # the PED cited by its first compiler
+  "MED": med-headwords                   # the Middle English Dictionary's standard abbreviation
+  "TLA": aed                             # the Thesaurus Linguae Aegyptiae, whose word list the aed shelf holds
+  "Shuowen Jiezi": shuowen               # the title in full pinyin
+  "說文解字": shuowen                    # the title in characters
+  "說文": shuowen                        # the short title in characters
+  "廣韻": guangyun                       # the title in characters

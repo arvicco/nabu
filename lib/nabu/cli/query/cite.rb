@@ -11,8 +11,9 @@ module Nabu
   class CLI < Thor
     desc "cite URN", "Cite a passage or document: credit, licence, upstream pin, Nabu version, library state"
     long_desc <<~HELP, wrap: false
-      Print a citation of one passage or one whole document: its urn and
-      title, the content hash of the text it resolves to and its revision;
+      Print a citation of one passage or one whole document: its author
+      (the document's author facet, when it names one), urn and title,
+      the content hash of the text it resolves to and its revision;
       the source's name, its own licence wording and class, and its credit
       line; the upstream address, the pinned upstream revision and the date
       it was retrieved; the Nabu version and the LIBRARY STATE — a short

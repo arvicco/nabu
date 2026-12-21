@@ -185,6 +185,41 @@ class ZipFetchTest < Minitest::Test
                  "the manifest records the zip sha the file vanished at"
   end
 
+  # An upstream build that ships a held, non-empty file as an EMPTY one (the
+  # Oracc lexical build of 2026-10-28: 716 zero-byte tablet files): the live
+  # tree mirrors upstream, but the last good copy is kept in the attic
+  # exactly as a deleted file is — manifest sha included, first copy wins.
+  def test_a_file_emptied_upstream_keeps_its_last_good_copy_in_the_attic
+    stub_zip({ "a.json" => "alpha", "t.json" => "tablet", "skel.json" => "", "b.json" => "beta" })
+    sync!
+
+    stub_zip({ "a.json" => "alpha", "t.json" => "", "skel.json" => "", "b.json" => "beta", "new.json" => "" })
+    result = sync!
+
+    assert_equal ["t.json"], result.emptied, "only a non-empty held file turned empty counts"
+    assert_empty result.atticked, "an emptied file is not an upstream deletion"
+    assert File.empty?(File.join(@dir, "t.json")), "the live tree mirrors upstream"
+    assert_equal "tablet", File.read(File.join(@attic, "t.json")), "…the last good copy is kept"
+    refute File.exist?(File.join(@attic, "skel.json")), "an already-empty skeleton has nothing to keep"
+    manifest = JSON.parse(File.read(File.join(@attic, Nabu::GitFetch::ATTIC_MANIFEST)))
+    assert_equal result.sha, manifest.fetch("t.json"), "the manifest records the build that emptied it"
+
+    stub_zip({ "a.json" => "alpha", "t.json" => "tablet v2", "skel.json" => "", "b.json" => "beta" })
+    sync!
+    stub_zip({ "a.json" => "alpha", "t.json" => "", "skel.json" => "", "b.json" => "beta" })
+    assert_equal ["t.json"], sync!.emptied
+    assert_equal "tablet", File.read(File.join(@attic, "t.json")), "first kept copy wins"
+  end
+
+  def test_an_unchanged_empty_file_and_a_304_report_nothing_emptied
+    stub_zip({ "a.json" => "alpha", "t.json" => "" })
+    assert_empty sync!.emptied
+    stub_zip({ "a.json" => "alpha", "t.json" => "" })
+    assert_empty sync!.emptied
+    stub_request(:get, URL).to_return(status: 304)
+    assert_empty sync!.emptied
+  end
+
   # A new zip that renames its top directory (the TLHdig Beta 0.3 → 0.4
   # re-pin) dooms every old file: the attic move must take the emptied
   # directory skeleton with it, or the stale top directory reads as an

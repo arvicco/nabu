@@ -93,13 +93,19 @@ module Nabu
     # whose it is (the source's name, its own licence wording and class,
     # its credit line), where and when it came from (upstream url, pins,
     # retrieval date) and which library quoted it (Nabu version, library
-    # state with its first-seen date). Formatting is CiteFormat's.
+    # state with its first-seen date). +authors+: the document's author
+    # facet values in facet order, each once (the show card's author line);
+    # empty when the document names none. Formatting is CiteFormat's.
     class Cite
       Citation = Data.define(
         :urn, :grain, :title, :document_urn, :language, :content_sha256, :revision, :withdrawn,
         :source_slug, :source_name, :license, :license_class, :credit, :upstream_url,
-        :pins, :nabu_version, :state
+        :pins, :nabu_version, :state, :authors
       ) do
+        def initialize(authors: [], **)
+          super
+        end
+
         def retrieved = UpstreamPins.retrieved(pins)
       end
 
@@ -122,11 +128,21 @@ module Nabu
           withdrawn: flag?(row[:withdrawn]) || flag?(row[:document_withdrawn]), source_slug: row[:source_slug],
           source_name: row[:source_name], license: row[:license], license_class: row[:license_class],
           credit: blank_to_nil(row[:credit]), upstream_url: row[:upstream_url], pins: pins,
-          nabu_version: Nabu::VERSION, state: Ops::LibraryState.current(catalog: @catalog, ledger: @ledger)
+          nabu_version: Nabu::VERSION, state: Ops::LibraryState.current(catalog: @catalog, ledger: @ledger),
+          authors: authors_for(row[:document_id])
         )
       end
 
       private
+
+      # The document's author facet values, facet order, each once — the
+      # same read as the show card's author line.
+      def authors_for(document_id)
+        return [] unless @catalog.table_exists?(:document_facets)
+
+        @catalog[:document_facets].where(document_id: document_id, facet: "author")
+                                  .order(:id).select_map(:value).uniq
+      end
 
       def passage_row(urn)
         row = joined(@catalog[:passages].join(:documents, id: Sequel[:passages][:document_id]))
@@ -152,6 +168,7 @@ module Nabu
 
       def joined(dataset)
         dataset.join(:sources, id: Sequel[:documents][:source_id]).select(
+          Sequel[:documents][:id].as(:document_id),
           Sequel[:documents][:urn].as(:document_urn), Sequel[:documents][:title].as(:title),
           Sequel[:sources][:slug].as(:source_slug), Sequel[:sources][:name].as(:source_name),
           Sequel[:sources][:license].as(:license), Sequel[:sources][:credit].as(:credit),
@@ -188,7 +205,7 @@ module Nabu
 
       def text(citation)
         lines = []
-        lines << "#{title(citation)}. #{citation.urn} (#{grain_phrase(citation)})."
+        lines << "#{author_prefix(citation)}#{title(citation)}. #{citation.urn} (#{grain_phrase(citation)})."
         where = citation.upstream_url ? ", #{citation.upstream_url}" : ""
         lines << "#{citation.source_name} (#{citation.source_slug})#{where} — #{UpstreamPins.phrase(citation.pins)}."
         lines << "Credit: #{citation.credit}" if citation.credit
@@ -200,6 +217,7 @@ module Nabu
 
       def bibtex(citation)
         fields = []
+        fields << ["author", escape(citation.authors.join(" and "))] unless citation.authors.empty?
         fields << ["title", escape("#{title(citation)}, #{citation.urn}")]
         fields << ["publisher", escape(citation.source_name)]
         fields << ["howpublished", "\\url{#{citation.upstream_url}}"] if citation.upstream_url
@@ -216,6 +234,7 @@ module Nabu
       def csl_json(citation)
         item = { "id" => citation.urn, "type" => "dataset", "title" => title(citation),
                  "publisher" => citation.source_name }
+        item["author"] = citation.authors.map { |name| { "literal" => name } } unless citation.authors.empty?
         item["URL"] = citation.upstream_url if citation.upstream_url
         item["version"] = citation.pins.map(&:sha).join(", ") unless citation.pins.empty?
         if (date = citation.retrieved)
@@ -254,6 +273,15 @@ module Nabu
       end
 
       def title(citation) = citation.title.to_s.strip.empty? ? citation.document_urn : citation.title
+
+      # "Homer. " before the title (several joined as the show card joins
+      # them); nothing when the document names no author.
+      def author_prefix(citation)
+        return "" if citation.authors.empty?
+
+        names = citation.authors.join(" · ")
+        names.end_with?(".") ? "#{names} " : "#{names}. "
+      end
 
       def grain_phrase(citation)
         phrase = "#{citation.grain}, revision #{citation.revision}"

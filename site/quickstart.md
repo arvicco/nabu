@@ -9,6 +9,7 @@ description: >-
 {% assign census = site.data.census -%}
 {% assign sizes = site.data.sources -%}
 {% assign src = site.data.sources.sources -%}
+{% assign win = site.data.windows_install -%}
 Nabu is operated from the command line and lives entirely under its own
 directory — plain files plus SQLite, no services. Initializing your own
 library takes five steps. The few house terms the output uses (shelf,
@@ -19,10 +20,12 @@ beside the first output that prints them.
 
 - **Tested platform: macOS on Apple Silicon only.** It is the one platform
   Nabu is developed and exercised on. Nothing in the core is known to be
-  Mac-specific, so Linux may well work, but it is untested — as is Windows.
+  Mac-specific, so Linux may well work, but it is untested. Windows has its
+  own section below, [On Windows](#on-windows), checked by machine.
 - **You need Ruby 3.3 or newer and git.** Check with `ruby -v`; if Ruby is
   missing or older, follow the official
-  [Ruby installation guide](https://www.ruby-lang.org/en/documentation/installation/).
+  [Ruby installation guide](https://www.ruby-lang.org/en/documentation/installation/)
+  (on Windows, follow [On Windows](#on-windows) instead).
 - **Budget ten to fifteen minutes** for the whole quickstart path below
   (measured: ~12 on the reference machine). The
   four starter sources measure **{{ sizes.disk.starter_display }} on disk**
@@ -34,6 +37,84 @@ beside the first output that prints them.
   machine (measured {{ sizes.as_of }}; OpenITI, ORACC and the NDL classical stacks dominate the
   canonical side) — growth is entirely at your discretion, shelf by
   shelf.
+
+## On Windows
+
+Nothing in Nabu needs a Mac; on Windows the work is putting Ruby and git
+in place. A machine check, the
+[Windows install workflow](https://github.com/arvicco/nabu/actions/workflows/windows-install.yml),
+runs exactly the steps below on a fresh Windows machine for every proposed
+change to the code: Ruby with its devkit, the code as a zip, `bundle
+install`, then the first sync and search shown in step 5. It first ran
+green on 21 December 2026, with Ruby 3.3 and 4.0.
+
+The smallest download path for a slow connection, in order — {{ win.total }}
+in all (sizes read {{ win.as_of }}), of which the first sync's place gazetteer is a third:
+
+| Step | What to download | Size |
+|---|---|---|
+| 1. Ruby | **Ruby+Devkit 4.0 (x64)** from [rubyinstaller.org/downloads](https://rubyinstaller.org/downloads/) — the build that page recommends | {{ win.ruby_devkit }} |
+| 2. git | **Git for Windows**, 64-bit installer, from [git-scm.com](https://git-scm.com/downloads/win) | {{ win.git }} |
+| 3. The code | the zip of the repository, [main.zip](https://github.com/arvicco/nabu/archive/refs/heads/main.zip) — no clone needed | {{ win.code_zip }} |
+| 4. Libraries | fetched by `bundle install` | {{ win.gems }} |
+| 5. First sync | one small source plus the core set, fetched by Nabu | {{ win.first_sync }} |
+
+1. **Ruby.** Take the **Ruby+Devkit** installer, not the plain one: four
+   of Nabu's libraries compile a small C extension while they install, and
+   only the Devkit build carries the compiler. Keep the installer's
+   defaults (its MSYS2 component ticked). Its last screen offers to run
+   `ridk install`; the compiler already came inside the installer, and
+   that step only updates it, so on a slow connection it can wait. Open a
+   new PowerShell window and check with `ruby -v`.
+2. **git.** Install with the defaults. Nabu needs git even when the code
+   comes as a zip: the first sync clones two small registries (languages
+   and places). Nabu keeps every fetched text byte-for-byte as published,
+   whatever line-ending setting git was installed with.
+3. **The code.** Unpack `main.zip` wherever you want the library to live
+   (it grows there, folder by folder); it unpacks as `nabu-main`. In
+   PowerShell, `cd` into that folder. (A `git clone --depth 1
+   https://github.com/arvicco/nabu` works too, at about the same size.)
+4. **Libraries.**
+
+   ```
+   bundle install
+   ```
+
+   A minute or two: two libraries (nokogiri, sqlite3) arrive ready-built
+   for Windows, and four small ones compile with the devkit.
+5. **First use.** Wherever this page writes `bin/nabu`, type
+   `ruby bin/nabu` on Windows:
+
+   ```
+   ruby bin/nabu --help
+   ruby bin/nabu enable cv-sardinian
+   ruby bin/nabu sync cv-sardinian
+   ruby bin/nabu search Sardigna
+   ruby bin/nabu status
+   ```
+
+   `cv-sardinian` is one of the smallest open shelves in the library — the Common
+   Voice Sardinian sentences, public domain (CC0), {{ src["cv-sardinian"].canonical_display }} — and the search finds
+   *Sardigna* in it. The first sync on any new install also fetches the
+   **core set** once: the language and place registries (a few MB), the
+   cuneiform site list ({{ win.cigs }}) and the Pleiades gazetteer dump
+   ({{ win.pleiades }}, the largest single download of a first install; on a slow
+   connection most of the waiting is there). It also prints a card for a
+   Trismegistos place file that has to be downloaded by hand — nothing
+   fails without it. Later syncs never fetch the core set again.
+
+**Known limits on Windows.** A few upstreams publish file or folder names
+Windows cannot create (a name ending in a space or a dot, a colon, or a
+reserved device name such as `PRN` or `LPT2`). Their sync fails at the
+fetch on Windows:
+`stationers-register`, `corph` and `shabados` (git itself refuses their
+trees there), and `menotec`, `lexlep-words` and `vakk` (a handful of
+files each). Every other source is unaffected.
+
+From there the steps below apply unchanged (with `ruby bin/nabu`):
+`ruby bin/nabu quickstart` adds the starter shelf
+({{ sizes.disk.starter_display }}), or enable and sync one source at a
+time as in [Grow the library](#grow-the-library).
 
 ## 1. Clone
 

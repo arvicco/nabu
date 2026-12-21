@@ -35,13 +35,23 @@ module Nabu
 
       # The scoped visible passages: slug (exact) else document-urn prefix,
       # over the shared visibility+filter join (CatalogJoin).
+      #
+      # The scope is stated as `passages.document_id IN (the scope's
+      # documents)`, never as a filter on the joined documents/sources row:
+      # sqlite_stat1 averages the passages language index (the live catalog,
+      # 2026-12-20: 334 rows a value over 151.7M passages), so with --lang
+      # the planner took the language filter for the selective one and
+      # walked every passage of the language (9–14 s for Homer grc). The
+      # subquery hands it the scope's document ids first, and the passages
+      # follow by their (document_id, sequence) index.
       def scoped_passages(scope, lang:)
-        base = visible_passages(lang: lang, license: nil)
-        if source_slug?(scope)
-          base.where(Sequel[:sources][:slug] => scope)
-        else
-          base.where(prefix_match(scope))
-        end
+        documents = if source_slug?(scope)
+                      @catalog[:documents].where(source_id: @catalog[:sources].where(slug: scope).select(:id))
+                    else
+                      @catalog[:documents].where(prefix_match(scope))
+                    end
+        visible_passages(lang: lang, license: nil)
+          .where(Sequel[:passages][:document_id] => documents.select(:id))
       end
     end
   end

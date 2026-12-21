@@ -55,18 +55,149 @@
   </teiHeader>
   <text>
     <body>
-      <div type="layout"><pb n="162r" facs="R1/EMML_1939-177.jpg"/><p>This page is the right-hand page of the spread in R1/EMML_1939-177.jpg, foliated 162 at the foot. The left-hand page of that spread is fol. 161v and is not part of the section: it is excluded and given no pb in this page-only draft. The section runs through fol. 162r in reading order and continues beyond this page; text runs on from the preceding excluded page and into the following page, so no start or end of the work is anchored on this page. The writing on fol. 162r is Ethiopic script, Ge'ez per the identification, in two columns, read column 1 then column 2, in black ink with red ink for rubrics and initials visible in R1. No title or running header legible at this resolution was verified on fol. 162r in R1; the only paratext verified is the handwritten foliation numeral at the foot of the right-hand page. Dark staining and edge darkening affect the margins and lower part of the page in R1. Verbal separator dots in the Ethiopic writing are part of the writing system and must not be recorded as damage or punctuation. No systematic marginal or interlinear addition in a second hand was verified in either column at this resolution. The page has 2 columns: column 1 has 26 written lines and column 2 has 26 written lines, counted top to bottom on R1/EMML_1939-177.jpg.</p><list><item><label>Fol. 162r, column 1</label>Left column of the right-hand page, 26 written lines counted top to bottom on R1/EMML_1939-177.jpg, black ink with red-ink elements.</item><item><label>Fol. 162r, column 2</label>Right column of the right-hand page, 26 written lines counted top to bottom on R1/EMML_1939-177.jpg, black ink with red-ink elements, read after column 1, ending above the foliation numeral.</item><item><label>Fol. 162r, foot of page</label>Handwritten foliation numeral 162 at the foot of the right-hand page in R1/EMML_1939-177.jpg, below the text block, not counted as a written text line.</item></list>
-
-
-
-
-
-
+      <div type="edition" subtype="diplomatic" xml:lang="gez"><pb n="162r" facs="R1/EMML_1939-177.jpg"/><ab type="diplomatic" n="162r.a"><cb n="a"/>
+<lb n="1"/>ፈ፡ምድረ፡ግብጽ፡ወስ
+<lb n="2"/>ብሐት፡ለእግዚእብሔ
+<lb n="3"/>ር፡ለዓለም፡አሜን።
+<lb n="4"/><hi rend="red">በስመ፡እግዚእብሔ</hi>
+<lb n="5"/>ር፡መሐሪ፡ወመስተሣ
+<lb n="6"/><hi rend="red">ህል።ኮነ፡በውእቱ፡ዘ</hi>
+<lb n="7"/>መን፡ሶበ፡በጽሐ፡መዋ
+<lb n="8"/><hi rend="red">ዕሊሁ፡ለዮሴፍ፡ከመ፡</hi>
+<lb n="9"/>ይሑር፡እምዝንቱ፡ዓ
+<lb n="10"/>ለም፡ኀበ፡አበዊሁ፡
+<lb n="11"/>ከመ፡ኵሉ፡ሰብእ።ር
+<lb n="12"/>እየ፡ራእየ፡በሌሊት፡እ
+<lb n="13"/>ንዘ፡ስኩብ፡ውስተ፡ው
+<lb n="14"/>ስጠ፡ቀጸሩ፡በሀገረ፡
+<lb n="15"/>ግብጽ፡<gap reason="illegible"/>፡ብእ
+<lb n="16"/>ሲ፡ብርሃናዊ፡እንዘ፡
+<lb n="17"/>ይቀውም፡ቅድሚሁ።
+<lb n="18"/>ወይቤሎ፡ናዋ፡ተፈ
+<lb n="19"/>ጸመ፡መዋዕሊከ፡
+<lb n="20"/>ወንብረትከ፡ምስለ፡
+<lb n="21"/>ፈርዖን፡ወእምይእ
+<lb n="22"/>ዚ፡ይከውን፡ማኅደር
+<lb n="23"/>ከ፡ምስለ፡መላእክት፡
+<lb n="24"/>በከመ፡አበዊከ፡አብ
+<lb n="25"/>ርሃም፡ወይስሐቅ፡ወ
+<lb n="26"/>ያዕቆብ።ወበውእቱ፡</ab>
+<ab type="diplomatic" n="162r.b"><cb n="b"/>
+<lb n="1"/>ጊዜ፡ነቅሃ፡እምነዋ
+<lb n="2"/>ሙ፡ወጸንዖ፡ጸና፡ዕ
+<lb n="3"/>ፍረት፡አውደ፡ምስ
+<lb n="4"/>ከቡ፡ወተከዘ፡በል
+<lb n="5"/>ቡ፡በእንተዝ፡እከ
+<lb n="6"/>መረ፡ከመ፡በጽሐ፡ዕ
+<lb n="7"/>ለተ፡ሞቱ።ጠብሃ፡ደከ
+<lb n="8"/>መ፡ሥጋሁ፡ወሐመ፡
+<lb n="9"/>ንስተተ፡ወበጊዜሃ፡ጸ
+<lb n="10"/>ውዓ፡ብእሲተ፡አስ
+<lb n="11"/>ኔት፡እምቀጸረ፡ወዚ
+<lb n="12"/>ናዋ፡ዘርእየ፡በነዋሙ፡
+<lb n="13"/>ወገበረ፡አማዕምቀ፡
+<lb n="14"/>ልቡ።ወተሀውከት፡
+<lb n="15"/>ብእሲቱ፡በዝንቱ፡ወ
+<lb n="16"/>ደንገጸት፡ፈድፋደ፡ወአ
+<lb n="17"/>ንብዓት፡በአዕይንቲሃ።
+<lb n="18"/>ወካዕበ፡ይቤላ፡አ
+<lb n="19"/>ምጽኢ፡ሊተ፡ንስቲ
+<lb n="20"/>ተ፡ማየ፡ከመ፡እትን
+<lb n="21"/>ጠብ።ወአዘዘት፡አ
+<lb n="22"/>መታ፡ከመ፡ታምጽእ፡
+<lb n="23"/>ማየ፡ከማ፡ይጠመ
+<lb n="24"/>ቅ፡እግዚኣ፡ወሶበ፡
+<lb n="25"/>ተጠምቀ፡ዮሴፍ፡ወ
+<lb n="26"/>ነጽሐ፡ኵለንታሁ፡</ab>
+<pb n="168r" facs="R1/EMML_1939-183.jpg"/>
+<ab type="diplomatic" n="168r.a"><cb n="a"/>
+<lb n="1"/>ብሔር፡ለደቂቀ፡እስ
+<lb n="2"/>ራኤል፡ውስተ፡ደብረ፡
+<lb n="3"/>ሲና፡ወከነ፡ይሴብሕ
+<lb n="4"/>ዎ፡ለእግዚአብሔር፡
+<lb n="5"/>ሎቱ፡ስብሐት፡እስከ፡
+<lb n="6"/>ለዓለም፡አሜን።
+<lb n="7"/>ተዘከሮ፡እግዚእ፡በ
+<lb n="8"/>ምሕረትከ፡ለእጽሐ
+<lb n="9"/>ፊሁ፡ገብረከ፡ቴዎዶ
+<lb n="10"/>ሮስ፡ኅጡእ፡በጸሎ
+<lb n="11"/>ቱ፡ለዝንቱ፡ዮሴፍ፡ብ
+<lb n="12"/>ፁዕ፡በገርማ፡መንግ
+<lb n="13"/>ሥትከ፡አመ፡ትመጽ
+<lb n="14"/>እ፡አሜን።
+</ab>
+<ab type="diplomatic" n="168r.a-lower">
+<lb n="15"/>እምሐመቱ፡ለግንቦት፡ዘአ
+<lb n="16"/>ዕረፈ፡እምላክ፡መዋዒ፡ስቀ
+<lb n="17"/>ቢ፡ስያት፡እምጻ፡በጽዮን፡ዘ
+<lb n="18"/>አዕረፈ፡አመ፡፲፬ቱ፡ለግንቦ
+<lb n="19"/>ት፡ሕርቀ፡ብርሃን፡ስቀቢ፡ስዓ
+<lb n="20"/>ት፡ዘአዕረፈ፡አመ፡ለሰኔ፡ዘአ
+<lb n="21"/>ዕረፈት፡ዓርያተ፡ማርያም
+<lb n="22"/>አመ፡፲፬፡ለየካቲት፡
+</ab>
+<ab type="diplomatic" n="168r.b"><cb n="b"/>
+<lb n="1"/>ወእግዚአብ<gap reason="faded"/>
+<lb n="2"/>፲፫፡<gap reason="faded"/><gap reason="hole"/>
+<lb n="3"/><gap reason="faded"/><gap reason="hole"/>
+<lb n="4"/>እምሐመቱ፡ለግንቦት፡
+<lb n="5"/>ዘአዕረፈ፡እምላክ፡መዋዒ፡
+<lb n="6"/>፲፫፡ለግንቦት፡ዘአዕረፈ፡
+<lb n="7"/>እምጻ፡በጽዮን፡፬፡
+</ab>
 </div>
-      
-      
-
-      
+      <div type="edition" subtype="normalized" xml:lang="gez">
+<pb n="162r" facs="R1/EMML_1939-177.jpg"/>
+<ab n="162r.a">
+ፈ፡ምድረ፡ግብጽ፡ወስብሐት፡ለ<choice><orig>እግዚእብሔር</orig><reg>እግዚአብሔር</reg></choice>፡ለዓለም፡<choice><orig>አሚን</orig><reg>አሜን</reg></choice>።
+<hi rend="red">በስመ፡<choice><orig>እግዚእብሔር</orig><reg>እግዚአብሔር</reg></choice>፡መሐሪ፡ወመስተ<choice><orig>ሣህል</orig><reg>ሳህል</reg></choice>።</hi>
+<hi rend="red">ኮነ፡በውእቱ፡ዘመን፡ሶበ፡በጽሐ፡መዋዕሊሁ፡ለዮሴፍ፡ከመ፡</hi>ይሑር፡እምዝንቱ፡ዓለም፡ኀበ፡አበዊሁ፡ከመ፡ኵሉ፡ሰብእ።
+ርእየ፡ራእየ፡በሌሊት፡እንዘ፡ስኩብ፡ውስተ፡ውስጠ፡ቀጸሩ፡በሀገረ፡ግብጽ፡<gap reason="illegible"/>፡ብእሲ፡ብርሃናዊ፡እንዘ፡ይቀውም፡ቅድሚሁ።
+ወይቤሎ፡ናዋ፡ተፈጸመ፡መዋዕሊከ፡ወንብረትከ፡ምስለ፡ፈርዖን፡ወእምይእዚ፡ይከውን፡ማኅደርከ፡ምስለ፡መላእክት፡በከመ፡አበዊከ፡አብርሃም፡ወይስሐቅ፡ወያዕቆብ።
+ወበውእቱ፡ጊዜ፡ነቅሃ፡እም<choice><orig>ነዋሙ</orig><reg>ንዋሙ</reg></choice>፡ወጸንዖ፡ጸና፡ዕፍረት፡አውደ፡ምስከቡ፡ወተከዘ፡በልቡ፡በእንተዝ፡እከመረ፡ከመ፡በጽሐ፡ዕለተ፡ሞቱ።
+ጠብሃ፡ደከመ፡ሥጋሁ፡ወሐመ፡ንስተተ፡ወበጊዜሃ፡ጸውዓ፡ብእሲተ፡<choice><orig>አስኔት</orig><reg>አስነት</reg></choice>፡እምቀጸረ፡ወዚናዋ፡ዘርእየ፡በነዋሙ፡ወገበረ፡አማዕምቀ፡ልቡ።
+ወተሀውከት፡ብእሲቱ፡በዝንቱ፡ወደንገጸት፡ፈድፋደ፡ወአንብዓት፡በአዕይንቲሃ።
+ወካዕበ፡ይቤላ፡አምጽኢ፡ሊተ፡ንስቲተ፡ማየ፡ከመ፡እትንጠብ።
+ወአዘዘት፡አመታ፡ከመ፡ታምጽእ፡ማየ፡ከማ፡ይጠመቅ፡እግዚኣ፡ወሶበ፡ተጠምቀ፡ዮሴፍ፡ወነጽሐ፡ኵለንታሁ፡
+</ab>
+<ab n="162r.b">
+ወተንሥአ፡እንዘ፡ደኩም፡ሥጋሁ፡ወተዓጸፈ፡በልብሰ፡ገርዚን፡ወቀነተ፡ሐቆሁ፡ወተንሥአ፡ይጸሊ፡ቅድመ፡እግዚአብሔር።
+ወብእሲቱ፡ወፃአት፡ወጸደወት፡እንቅጸ፡ወነበረት፡አፍአ፡እምእንቅጸ፡ወተስምዕ፡ጸሎቶ፡እንዘ፡ይጸሊ።
+ወአልዓለ፡ዮሴፍ፡አይዳሁ፡ኀበ፡እግዚአብሔር፡ወከሠተ፡አፉሁ፡ወይቤ፡እግዚአብሔር፡አምላከ፡አበውየ፡አብርሃም፡ወይስሐቅ፡ወያዕቆብ፡ስምዓኒ፡አነ፡ገብረከ፡ምስኪን፡ወአጽምዕኒ፡ቃለ፡ስእለትየ፡ወግማርየ፡እስመ፡አንተ፡አድኃንከኒ፡እምኵሉ፡ምንዳቤ፡በመዋዕለ፡ንግደትየ፡ወመሪር፡ግብርናትየ፡ወእከይ፡ጽንዓ፡ቤተ፡ምቅሐ፡ወባላሕከኒ፡ወአውፃእከኒ፡ወተሣህልከኒ፡ወረሰይከኒ፡ንጉሠ፡ላዕለ፡ኵሎ፡አህጉረ፡ግብጽ፡ወአፍያሚሃ፡ወሤሰይኩ፡አህጉረ፡ብዙኃ፡ወአውፃእክዎሙ፡እምረኃብ።
+ወአንተ፡ካዕበ፡እግዚእየ፡ወአምላኪየ፡አስተጋባእከኒ፡ምስለ፡አቡየ፡ወአኃውየ፡ወገበርከ፡ሊተ፡ምሕረተከ፡ውስተ፡ልበ፡ፈርዖን፡እስከ፡ወሀበሙ፡ምድረ፡ሠናየ፡ወጸናየ፡ወረከቡ፡በውስቴታ፡ሢሳዮሙ፡ዘያእክሎሙ፡ወይቄቅሙ፡ወአንስቲያሆሙ፡ወአንስሳሆሙ፡ወሤሰይከሙ፡እግዚኦ፡በመዋዕለ፡ረኃብ፡ዐቢይ፡ዘእንበለ፡ድካም፡ወአጽዕር፡በከመ፡አለበውከኒ፡በረድኤትከ።
+</ab>
+</div>
+<div type="edition" subtype="normalization-table">
+<table>
+<row><cell>Diplomatic</cell><cell>Normalised</cell></row>
+<row><cell>እግዚእብሔር</cell><cell>እግዚአብሔር</cell></row>
+<row><cell>መስተሣህል</cell><cell>መስተሳህል</cell></row>
+<row><cell>አሚን</cell><cell>አሜን</cell></row>
+<row><cell>ነዋሙ</cell><cell>ንዋሙ</cell></row>
+<row><cell>አስኔት</cell><cell>አስነት</cell></row>
+<row><cell>፺ለ፩</cell><cell>ዘጠና፡ወአሐዱ</cell></row>
+<row><cell>፻ወ፭</cell><cell>ምእት፡ወአምስቱ</cell></row>
+</table>
+</div>
+      <div type="translation" xml:lang="en">
+<ab n="162r.a">
+...the land of Egypt, and glory to God forever, Amen.
+<hi rend="red">In the name of God, the Merciful and Compassionate.</hi>
+<hi rend="red">It came to pass in that time, when the days of Joseph drew near that</hi> he should depart from this world to his fathers like all men, he saw a vision in the night while lying in his inner chamber in the city of Egypt, <gap reason="illegible"/> a man of light standing before him.
+And he said to him: "Behold, your days are fulfilled, and your dwelling with Pharaoh; and from now on your habitation will be with the angels, like your fathers Abraham, Isaac, and Jacob."
+And at that time he awoke from his sleep, and the scent of ointment was strong around his bed, and he was grieved in his heart; because of this he knew that the day of his death had come.
+Then his body grew weak and he fell slightly ill, and immediately he called his wife Aseneth from her chamber and told her what he had seen in his sleep, and he sighed from the depth of his heart.
+And his wife was troubled at this and was exceedingly afraid, and she wept with her eyes.
+And again he said to her: "Bring me a little water that I may wash myself."
+And she ordered her maidservant to bring water so that her lord might wash; and when Joseph had washed and was cleansed all over,
+</ab>
+<ab n="162r.b">
+he arose while his body was weak, and wrapped himself in a garment of linen [?], and girded his loins, and stood up to pray before God.
+And his wife went out and crossed the threshold, and sat outside the door, and listened to his prayer while he prayed.
+And Joseph lifted up his hands to God and opened his mouth and said: "O God, God of my fathers Abraham, Isaac, and Jacob, hear me, your poor servant, and hearken to the voice of my supplication and my cry; for you delivered me from all tribulation in the days of my sojourning, and my bitter servitude, and the harshness of the prison house; and you rescued me and brought me out, and had compassion on me, and made me ruler over all the cities of Egypt and its regions, and I nourished many cities and brought them out of famine.
+And you also, my Lord and my God, gathered me with my father and my brothers, and wrought your mercy for me in the heart of Pharaoh, until he gave them a good and fertile [?] land, and they found in it their sustenance which sufficed them and their children and their wives and their cattle; and you nourished them, O Lord, in the days of great famine without toil or distress, as you instructed me by your help.
+</ab>
+</div>
     </body>
   </text>
 </TEI>

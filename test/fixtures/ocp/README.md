@@ -19,7 +19,8 @@ editor named in each document's header metadata."
 | witness (manuscript) | `<ms>` / `<manuscript>` + `reading@mss` | not documents: the base reading (option 0) is the text, every other reading a `variants` object |
 | versions without units (TJob's Coptic) | inside a book | skipped by rule |
 | twin files repeating a combined book's version | `2Bar-Syr.xml`, `Esdr.xml`, `Jubi.xml`, `TAbA.xml`, `TAbB.xml` | skipped by rule while the combined file is present |
-| TEI-rooted files | `ApDan_TEI.xml` (lemmatized twin of ApDan, CC BY-NC header), `DeathJos.xml` (unreviewed draft transcription) | skipped by rule |
+| TEI diplomatic transcription of one manuscript | `DeathJos.xml` (the Ge'ez Death of Joseph, EMML 1939; its header: an unreviewed draft, the only edition of the Ge'ez text) | parsed (re-read 2026-12-21): one document, one passage per manuscript column, the translation column of the same id as its `translation` |
+| TEI-rooted file with no diplomatic transcription | `ApDan_TEI.xml` (lemmatized twin of ApDan, CC BY-NC header) | skipped by rule |
 | TEI export of every book | `tei/<Work>.xml` (67) | skipped by rule |
 | drafts and backups | `drafts/`, `backups/` | skipped by rule |
 | introductions and rights statements | `intros.json` | read for the rights note and the dates' raw wording |
@@ -46,8 +47,13 @@ N refs and drops emptied divs (everything kept is verbatim):
   first 2 refs (the twin specimen).
 - `drafts/4Q548.xml`, `backups/TAdam.xml.bak` — first ref (rejected-grain
   specimens).
-- `DeathJos.xml` — header and the first body element; `ApDan_TEI.xml` —
-  header and the first two verses (TEI-rooted specimens).
+- `DeathJos.xml` — cut by whole lines from the file at the same commit,
+  re-cut 2026-12-21: the header, the diplomatic columns of fol. 162r
+  (a, b) and of fol. 168r (a, the smaller-script lower block of a, b),
+  the normalized columns of fol. 162r, the normalization table and the
+  translation columns of fol. 162r; the layout div (the transcriber's
+  page notes) is left out. `ApDan_TEI.xml` — header and the first two
+  verses (the rejected TEI-rooted specimen).
 - `intros.json` — the entries of the fixture works only.
 
 Whole: `Ps151.xml` (the polyglot), `Theoph.xml` (Greek and English in one

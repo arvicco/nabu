@@ -86,6 +86,10 @@ module Nabu
         if options[:axis]
           print_axis_enable_hint(view, registry, selected_axes(registry.axes, registry))
         else
+          # The library's holdings in words (precompiled sums; the table is
+          # scoped to the focus, this line is the whole library).
+          totals = Nabu::StatusReport.totals_line(db) unless view.disabled
+          say totals if totals
           print_focus_note(view, view.registry_hidden_slugs)
         end
       else
@@ -158,6 +162,13 @@ module Nabu
       the starter shelf). An unknown name names the known axes and sets.
       The bare (ungrouped) census is unchanged.
 
+      SOURCE may also name one dictionary — by the slug in its urns (lsj,
+      lewis-short, mw), in any case and punctuation (LSJ, Lewis & Short), or
+      by a common name declared in config/dictionary_aliases.yml (L&S,
+      Monier-Williams): the shelf holding it answers, narrowed to that
+      dictionary, under a header naming where the catalog files it. An
+      unknown name is answered with its three nearest real names.
+
       A bare `nabu list SOURCE --lang CODE` (no enumeration flag) IMPLIES the
       natural mode by the shelf's content kind — a dictionary shelf lists its
       entries in that language, a text shelf its documents — and a header
@@ -174,8 +185,9 @@ module Nabu
                        timeline, as in search).
         --entries      a dictionary shelf's entries: headword [dict] — gloss.
                        Filters: --lang (dictionary language), --prefix STR
-                       (folded headword prefix — bh finds *bʰer-, the define
-                       contract). A passage shelf misses honestly, exit 0.
+                       (folded headword prefix — bh finds *bʰer-, ΜΗΝ finds
+                       μῆνις, the define contract; a prefix browse reads in
+                       headword order). A passage shelf misses honestly, exit 0.
         --collections  collection → document count for shelves whose urns
                        carry a manifest collection segment (local-library);
                        an honest miss elsewhere, exit 0.
@@ -196,6 +208,7 @@ module Nabu
         nabu list local-library --documents      # what did I ingest?
         nabu list local-library --collections    # …and how is it filed?
         nabu list lexica --entries --prefix log  # λόγος and its neighbors
+        nabu list lsj --entries --prefix μην     # LSJ alone: μήν, μῆνις, μηνύω…
         nabu list iecor --lang xcl               # entries implied (a dictionary shelf)
         nabu list papyri-ddbdp --documents --century 6 --limit 5
         nabu list shelf --documents --withdrawn  # the stewardship lens
@@ -275,6 +288,10 @@ module Nabu
       # optional (its cell degrades to zero without one).
       fulltext = Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true) if File.exist?(config.fulltext_path)
       query = Nabu::Query::List.new(catalog: catalog, fulltext: fulltext)
+      # A dictionary's own name (lsj), or a name up to case/punctuation or
+      # a declared alias (LSJ, L&S), reaches its shelf: the source it sits
+      # on, narrowed to that dictionary where one was named.
+      slug, dictionary = resolve_list_name(catalog, slug)
       # Bare `list SOURCE --lang X` (P44-r1): with no explicit enumeration
       # flag, --lang IMPLIES the natural mode by the shelf's content kind —
       # a dictionary shelf lists entries, a text shelf documents — and the
@@ -302,7 +319,8 @@ module Nabu
         registry = Nabu::SourceRegistry.load(config.sources_path)
         view = focus_view(config, registry, catalog: catalog)
         warn_focus_drift(view)
-        rows = scoped_census(query.census, view)
+        census = query.census # once: the footer below reads the same rows
+        rows = scoped_census(census, view)
         if options[:"by-adopted"]
           # Adoption recency (the field the alphabetic reorder made
           # explicit) — newest first, the date leading each row.
@@ -314,7 +332,7 @@ module Nabu
         end
         # The hidden side here is CENSUS rows the view dropped (catalog-backed,
         # so orphan slugs the registry no longer carries still count).
-        print_focus_note(view, query.census.map(&:slug) - rows.map(&:slug))
+        print_focus_note(view, census.map(&:slug) - rows.map(&:slug))
       elsif options[:documents] || implied == :documents
         say implied_mode_header(:documents, slug, options[:lang]) if implied
         print_list_documents(query.documents(slug, lang: options[:lang], license: options[:license],
@@ -323,7 +341,7 @@ module Nabu
       elsif options[:entries] || implied == :entries
         say implied_mode_header(:entries, slug, options[:lang]) if implied
         print_list_entries(slug, query.entries(slug, prefix: options[:prefix], lang: options[:lang],
-                                                     limit: options[:limit].to_i))
+                                                     limit: options[:limit].to_i, dictionary: dictionary))
       elsif options[:collections] then print_list_collections(slug, query.collections(slug))
       elsif options[:loans]
         code = options[:loans].strip
@@ -447,6 +465,26 @@ module Nabu
                       options[:collections] || options[:loans]
 
         query.natural_mode(slug)
+      end
+
+      # [source slug, dictionary slug or nil] for the typed +name+, with a
+      # one-line header whenever the name was not the source slug itself
+      # (so the reader learns the name the catalog files it under). An
+      # unresolved name passes through untouched — the query's unknown-
+      # source answer (nearest names) or the registered-not-held on-ramp
+      # words it.
+      def resolve_list_name(catalog, name)
+        return [name, nil] if name.empty?
+
+        found = Nabu::Query::ShelfNames.new(catalog: catalog).resolve(name)
+        return [name, nil] unless found
+
+        if found.dictionary?
+          say "#{found.dictionary} — #{found.title}, a dictionary of the #{found.source} shelf"
+        elsif found.source != name
+          say "#{name} → #{found.source}"
+        end
+        [found.source, found.dictionary]
       end
 
       # The legible header for an implied enumeration: names the mode, the

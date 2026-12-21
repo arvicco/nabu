@@ -57,6 +57,16 @@ module Nabu
       )
     end
 
+    # The estimate for a corpus-wide pass recorded per run under the
+    # scope that paid it: the latest +stage+ row of ANY scope, unscaled,
+    # or NONE.
+    def for_any_scope(ledger, kind:, stage:)
+      last = Store::StageTimings.latest_any_scope(ledger, kind: kind, stage: stage)
+      return NONE if last.nil?
+
+      Estimate.new(seconds: last[:seconds], basis_seconds: last[:seconds])
+    end
+
     # The summed estimate for an umbrella stage that spans several recorded
     # sub-stages (rebuild's "fulltext index" covers fts_lemma…reflex).
     # Recorded sub-stages sum; absent ones add nothing; none recorded = NONE.

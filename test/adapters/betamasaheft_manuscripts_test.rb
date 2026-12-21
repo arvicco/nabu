@@ -111,12 +111,25 @@ class BetamasaheftManuscriptsTest < Minitest::Test
     assert_nil(document.find { |p| p.urn == "#{SENKESSAR}:e2" }, "an addition described only in English yields nothing")
   end
 
-  def test_a_language_without_a_registry_node_skips_by_rule_and_is_named
+  def test_the_tigre_explicit_is_taken_as_tig
     document = parse(LINCEI)
-    assert(document.all? { |p| %w[gez amh].include?(p.language) })
     assert(document.any? { |p| p.language == "amh" }, "the Amharic incipit is taken as amh")
+    explicit = document.find { |p| p.urn == "#{LINCEI}:ms_i1.2.explicit" } || flunk("no Tigre explicit")
+    assert_equal "tig", explicit.language
+    assert_nil document.metadata["skipped_units"], "nothing in the record lacks a registry node"
+  end
+
+  def test_tigrinya_tagged_ti_is_stored_under_its_registry_code_tir
+    document = parse_relabelled(LINCEI, from: 'xml:lang="tig"', to: 'xml:lang="ti"')
+    explicit = document.find { |p| p.urn.end_with?(":ms_i1.2.explicit") } || flunk("no explicit")
+    assert_equal "tir", explicit.language
+  end
+
+  def test_a_language_without_a_registry_node_skips_by_rule_and_is_named
+    document = parse_relabelled(LINCEI, from: 'xml:lang="tig"', to: 'xml:lang="cop"')
+    assert(document.all? { |p| %w[gez amh].include?(p.language) })
     skipped = document.metadata["skipped_units"]
-    assert(skipped.any? { |s| s["language"] == "tig" }, "the Tigre explicit is named, not dropped silently")
+    assert(skipped.any? { |s| s["language"] == "cop" }, "the relabelled explicit is named, not dropped silently")
   end
 
   def test_a_transcription_in_the_body_reads_through_the_works_citation_scheme
@@ -256,6 +269,19 @@ class BetamasaheftManuscriptsTest < Minitest::Test
   def parse(urn)
     ref = adapter.discover(workdir).find { |r| r.id == urn } || flunk("no ref #{urn}")
     adapter.parse(ref)
+  end
+
+  # The real record with one attribute value swapped, parsed from a copy.
+  def parse_relabelled(urn, from:, to:)
+    ref = adapter.discover(workdir).find { |r| r.id == urn } || flunk("no ref #{urn}")
+    Dir.mktmpdir("nabu-bm-ms-lang") do |dir|
+      body = File.read(ref.path)
+      assert_includes body, from
+      path = File.join(dir, File.basename(ref.path))
+      File.write(path, body.sub(from, to))
+      fresh = Nabu::Adapters::BetamasaheftManuscripts.new
+      fresh.parse(fresh.discover(dir).first)
+    end
   end
 
   # A local upstream repo holding the named fixture files flat at their

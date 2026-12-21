@@ -15,7 +15,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these fourteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 20 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 21 December 2026)</span> |
 |---|---|---|---|---|
 | `burman-concordance` | feature module | open | wired · manual | nothing held yet |
 | `ceipom` | inscriptions | attribution | wired · frozen | 3,871 docs / 5,303 passages |
@@ -34,9 +34,9 @@ A source wears every desk it serves — these fourteen answer this desk. Holding
 
 Private research materials are not listed.
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 20 December 2026)</span>: `ett` 8,087 · `eng` 3,329 · `grc` 3,228 · `lat` 2,676 · `osc` 1,373 · `ita` 709 · `xum` 687 · `xlp` 633 · `cms` 591 · `osc-Ital-x-oscetr` 501 … and 21 more (`nabu axis italic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 21 December 2026)</span>: `ett` 8,087 · `eng` 3,329 · `grc` 3,228 · `lat` 2,676 · `osc` 1,373 · `ita` 709 · `xum` 687 · `xlp` 633 · `cms` 591 · `osc-Ital-x-oscetr` 501 … and 21 more (`nabu axis italic` lists all).
 
-**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 20 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 43 more (`nabu axis italic` lists all).
+**Carried in by multilingual packs** (`ud`, `wiktionary-recon` — whole-source members whose other languages ride along, as of 21 December 2026): `zho` 327,296 · `xcl` 8,544 · `sga` 6,691 · `gem-pro` 5,749 · `gmw-pro` 5,578 … and 43 more (`nabu axis italic` lists all).
 
 ## The desk's instruments
 

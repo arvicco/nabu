@@ -24,12 +24,15 @@ module Nabu
 
     # Run the block with a ticker; yields it (#stage). Returns the
     # block's value; the block's exception passes through after the
-    # child is reaped.
-    def self.watch(io: $stdout, every: DEFAULT_EVERY)
+    # child is reaped. +announce+ false prints the ticks alone (a caller
+    # whose own progress line already named the stage — the sync's
+    # reporter); +lead+ prefixes each tick (the terminal's line erase, so
+    # a tick replaces an open \r stage line instead of running into it).
+    def self.watch(io: $stdout, every: DEFAULT_EVERY, announce: true, lead: "")
       reader, writer = IO.pipe
       pid = fork do
         writer.close
-        new(writer: nil).tick(reader, io, every)
+        new(writer: nil).tick(reader, io, every, announce: announce, lead: lead)
         exit!(0)
       end
       reader.close
@@ -52,7 +55,7 @@ module Nabu
 
     # The child's side: a stage line at each new label, a tick at each
     # quiet interval, until the pipe closes.
-    def tick(reader, io, every)
+    def tick(reader, io, every, announce: true, lead: "")
       io.sync = true
       started = clock
       stage = nil
@@ -62,9 +65,9 @@ module Nabu
           line = reader.gets or break
           stage = line.chomp
           stage_at = clock
-          io.puts("  #{stage} …")
+          io.puts("  #{stage} …") if announce
         elsif stage
-          io.puts("  … #{stage}: still running, #{format_duration(clock - stage_at)} in this stage, " \
+          io.puts("#{lead}  … #{stage}: still running, #{format_duration(clock - stage_at)} in this stage, " \
                   "#{format_duration(clock - started)} in all")
         end
       end

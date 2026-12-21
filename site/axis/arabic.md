@@ -21,14 +21,14 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 A source wears every desk it serves — these seventeen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
-| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 20 December 2026)</span> |
+| Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 21 December 2026)</span> |
 |---|---|---|---|---|
 | `althurayya` | feature module | attribution | wired · manual | nothing held yet |
 | `corpus-coranicum` | texts | attribution | wired · manual | 114 docs / 6,236 passages |
 | `corpus-coranicum-manuscripts` | texts | attribution | wired · manual | 193 docs / 32,182 passages |
 | `corpus-coranicum-variants` | texts | attribution | wired · manual | 753 docs / 22,658 passages |
 | `diccas` | texts | nc | wired · manual | 10 docs / 879 passages |
-| `hawramani-lexicon` | dictionary | open | not yet wired | 119,047 entries |
+| `hawramani-lexicon` | dictionary | open | not yet wired | 121,723 entries |
 | `kitab` | feature module | nc | wired · manual | nothing held yet |
 | `kitab-reuse` | feature module | nc | wired · manual | nothing held yet |
 | `lane-lexicon` | dictionary | attribution | wired · manual | 48,795 entries |
@@ -41,7 +41,7 @@ A source wears every desk it serves — these seventeen answer this desk. Holdin
 | `tanzil` | texts | attribution | wired · manual | 114 docs / 6,236 passages |
 | `wiktionary-ar` | dictionary | attribution | wired · manual | 36,974 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 20 December 2026)</span>: `ara` 214,967 · `xna` 36,758 · `jrb` 4,068 · `heb` 2,178 · `en` 1,396 · `und` 898 · `ara-Latn` 867 · `fas` 351 · `arc` 283 · `ota` 102 … and 10 more (`nabu axis arabic` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 21 December 2026)</span>: `ara` 217,643 · `xna` 36,758 · `jrb` 4,068 · `heb` 2,178 · `en` 1,396 · `und` 898 · `ara-Latn` 867 · `fas` 351 · `arc` 283 · `ota` 102 … and 10 more (`nabu axis arabic` lists all).
 
 ## The desk's instruments
 

@@ -40,6 +40,23 @@ class StatementTickerTest < Minitest::Test
     assert_includes lines, "  date curve …"
   end
 
+  # A caller that already printed the stage line (the sync's progress
+  # reporter) asks for the ticks alone; +lead+ prefixes each tick (the
+  # terminal's line erase, so a tick replaces an open \r stage line).
+  def test_ticks_alone_without_the_stage_line_and_with_a_lead
+    text = output do |io|
+      Nabu::StatementTicker.watch(io: io, every: 0.05, announce: false, lead: ">") do |ticker|
+        ticker.stage("analyze: x")
+        busy(0.3)
+      end
+    end
+    lines = text.lines(chomp: true)
+
+    refute_includes lines, "  analyze: x …"
+    refute_empty lines
+    assert lines.all? { |line| line.match?(/\A>  … analyze: x: still running, \S+ in this stage, \S+ in all\z/) }, text
+  end
+
   def test_no_tick_before_the_first_stage_and_nothing_after_the_block
     text = output do |io|
       Nabu::StatementTicker.watch(io: io, every: 0.05) { busy(0.2) }

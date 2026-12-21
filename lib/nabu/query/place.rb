@@ -156,21 +156,22 @@ module Nabu
         # prefilter carries the namespace, so a short id (GIR) never drags
         # half the table into the Ruby verify (measured 4 s → sub-second).
         prefilter = Nabu::PlaceRefs::URL_PATTERNS.key?(namespace) ? "%#{escaped}%" : "%#{namespace}:#{escaped}%"
-        counts = Hash.new(0)
-        seen = Set.new
-        @catalog[:document_axes]
-          .join(:documents, id: Sequel[:document_axes][:document_id])
-          .join(:sources, id: Sequel[:documents][:source_id])
-          .where(Sequel[:documents][:withdrawn] => false)
-          .where(Sequel.like(Sequel[:document_axes][:place_ref], prefilter, { escape: "\\" }))
-          .select_map([Sequel[:document_axes][:place_ref], Sequel[:sources][:slug],
-                       Sequel[:document_axes][:document_id]])
-          .each do |ref, slug, doc_id|
-            next unless Nabu::PlaceRefs.ids_in(ref, namespace).include?(id.to_s)
+        cited = axis_rows(prefilter).select_map(%i[place_ref document_id]).filter_map do |ref, doc_id|
+          doc_id if Nabu::PlaceRefs.ids_in(ref, namespace).include?(id.to_s)
+        end.uniq
+        live = @catalog[:documents].where(id: cited, withdrawn: false).select_map(:source_id)
+        counts_by_slug(live)
+      end
 
-            counts[slug] += 1 if seen.add?([slug, doc_id])
-          end
-        counts.sort_by { |slug, count| [-count, slug] }
+      # The axis rows whose place_ref the prefilter matches, read from
+      # document_axes alone (its place_ref index, migration 060); the
+      # documents follow by id. A join here let the planner walk every
+      # document source by source (11 s on the live catalog).
+      def axis_rows(prefilter)
+        @catalog[:document_axes]
+          .exclude(place_ref: nil)
+          .where(Sequel.like(:place_ref, prefilter, { escape: "\\" }))
+          .select(:place_ref, :document_id)
       end
 
       def by_title(name)
@@ -229,31 +230,51 @@ module Nabu
       # Per-source counts of live documents whose captured id equals +id+,
       # descending, slug as tiebreak.
       def holdings(id)
-        grouped_counts(documents.where(id_field => id))
+        counts_by_slug(holding_rows(id).select_map(:source_id))
+      end
+
+      # The live documents carrying +id+ as their captured Pleiades id —
+      # one search of documents_place_pleiades_index (migration 060).
+      def holding_rows(id)
+        live_documents.where(id_field => id).select(:source_id)
       end
 
       # Per-source counts of live, ID-LESS documents whose captured findspot
       # text contains +term+ (exact substring, ASCII-case-insensitive).
       # Never merged into holdings — the caller renders it labelled.
       def unlinked(term)
+        counts_by_slug(unlinked_rows(term).select_map(:source_id))
+      end
+
+      # The id-less documents whose findspot text contains +term+, read from
+      # documents_findspot_text_index (migration 060): the index holds only
+      # id-less documents carrying some findspot text, and the query repeats
+      # both of its WHERE terms so the planner may take it (a lower(NULL)
+      # never matches a LIKE, so the not-null term changes no answer).
+      def unlinked_rows(term)
         escaped = term.downcase.gsub(/[\\%_]/) { |ch| "\\#{ch}" }
         text_match = Sequel.|(*TEXT_PATHS.map do |path|
           Sequel.like(Sequel.function(:lower, json_field(path)), "%#{escaped}%", { escape: "\\" })
         end)
-        grouped_counts(documents.where(id_field => nil).where(text_match))
+        some_text = Sequel.|(*TEXT_PATHS.map { |path| Sequel.~(json_field(path) => nil) })
+        live_documents.where(id_field => nil).where(some_text).where(text_match).select(:source_id)
       end
 
-      def documents
-        @catalog[:documents]
-          .join(:sources, id: Sequel[:documents][:source_id])
-          .where(Sequel[:documents][:withdrawn] => false)
+      # Live documents, read alone: the lanes select source ids and resolve
+      # slugs after (#counts_by_slug) — joined to sources, the planner walked
+      # every document by source to serve the GROUP BY slug.
+      def live_documents
+        @catalog[:documents].where(Sequel[:documents][:withdrawn] => false)
       end
 
-      def grouped_counts(dataset)
-        dataset
-          .group_and_count(Sequel[:sources][:slug].as(:slug))
-          .order(Sequel.desc(:count), :slug)
-          .map { |row| [row[:slug], row[:count]] }
+      # [[slug, count], …] over one source id per counted document,
+      # descending by count, slug as tiebreak.
+      def counts_by_slug(source_ids)
+        return [] if source_ids.empty?
+
+        slugs = @catalog[:sources].where(id: source_ids.uniq).select_hash(:id, :slug)
+        counts = source_ids.tally.map { |source_id, count| [slugs.fetch(source_id), count] }
+        counts.sort_by { |slug, count| [-count, slug] }
       end
 
       def id_field

@@ -47,6 +47,27 @@ module Nabu
         insert_rows(catalog, lects, catalog[:dictionaries].where(source_id: source_id), shelf_dates)
       end
 
+      # -- readers ------------------------------------------------------------
+
+      # { source_id => live entry count } summed over the precompiled rows —
+      # only sources that carry rows ({} on a catalog without the table).
+      def entries_by_source(catalog)
+        return {} unless catalog.table_exists?(:dictionary_stats)
+
+        catalog[:dictionary_stats].group(:source_id)
+                                  .select(:source_id, Sequel.function(:sum, :entries).as(:entries))
+                                  .to_hash(:source_id, :entries).transform_values(&:to_i)
+      end
+
+      # One source's live entry count, or nil when it carries no rows (never
+      # derived, or no table) — the caller then counts live.
+      def source_entries(catalog, source_id)
+        return nil unless catalog.table_exists?(:dictionary_stats)
+
+        rows = catalog[:dictionary_stats].where(source_id: source_id)
+        rows.empty? ? nil : rows.sum(:entries).to_i
+      end
+
       def insert_rows(catalog, lects, dictionaries, shelf_dates)
         counts = catalog[:dictionary_entries]
                  .where(withdrawn: false)

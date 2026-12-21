@@ -8,6 +8,7 @@ require_relative "../shell"
 require_relative "board_check"
 require_relative "backup_age_check"
 require_relative "run_approvals"
+require_relative "run_cards"
 
 module Nabu
   module Ops
@@ -171,12 +172,26 @@ module Nabu
           Dir.exist?(store.dir)
 
         all = store.all
+        live = live_scopes(store, all)
         read_at = @clock.call
-        owed = all.reject(&:revoked?).filter_map { |approval| approval_text(store, approval) }
+        idle = all.reject { |approval| approval.revoked? || live.include?([approval.kind, approval.scope]) }
+        owed = idle.filter_map { |approval| approval_text(store, approval) }
         owed = ["#{all.size} approval(s) on record; none idle or stopped"] if owed.empty?
         owed.map { |text| Line.new(section: "approvals", source: "run approvals", read_at: read_at, text: text) }
       rescue Nabu::Error, SystemCallError => e
         unreadable("approvals", "run approvals", e.message)
+      end
+
+      # The [kind, scope] pairs with a run live NOW: a live run under any
+      # approval, and every live card on the run roster (a run started
+      # with no approval, or under a newer one). An approval whose scope
+      # has one is not idle, whichever approval the run was started under
+      # (2026-12-20: a crawl restarted under a new approval while the desk
+      # read the older one's stopped run and said none was live).
+      def live_scopes(store, approvals)
+        under = approvals.select { |approval| store.live_entry(approval) }.map { |a| [a.kind, a.scope] }
+        cards = RunCards.new(dir: RunCards.dir(@local_dir), alive: @alive).live.map { |card| [card.kind, card.scope] }
+        (under + cards).to_set
       end
 
       def approval_text(store, approval)

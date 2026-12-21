@@ -7,6 +7,13 @@ Online; last push 2019-08-27; the SRO_Arber_data repo name redirects to
 the same repository, same head sha). Paths below are upstream's own,
 including the trailing space in the directory name `Register `.
 
+**One rename in this fixture tree:** Windows cannot hold a directory
+name ending in a space, so the checked-in tree stores upstream's
+`Register ` as `Register/` (every file below it byte-unchanged). The
+adapter reads upstream's real name in `canonical/`, so its test copies
+this tree to a temporary directory under upstream's name before every
+discovery and parse (`StationersRegisterTest.upstream_tree`).
+
 ## Delivery grains (every grain upstream serves)
 
 | grain | where | taken? |

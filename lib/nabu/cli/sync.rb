@@ -455,8 +455,27 @@ module Nabu
         return if options[:fetch_only] || options[:all] || options[:axis]
 
         gated = slugs.select { |slug| (entry = registry[slug]) && !entry.index_deferred? }
+        lanes = gated.select { |slug| registry[slug].adapter_class.dictionary_lane }
         Nabu::IndexPreflight.gate!(history_path: config.history_path, slugs: gated, until_parsed: true,
-                                   accept_long: options[:accept_long], attended: Nabu::IndexPreflight.attended?)
+                                   accept_long: options[:accept_long], attended: Nabu::IndexPreflight.attended?,
+                                   whole_slices: whole_slice_forecasts(config, lanes))
+      end
+
+      # The dictionary-lane sources' whole-slice forecasts (IndexPreflight
+      # whole-index note), read through short read-only handles; empty on a
+      # box without a catalog, an index or a ledger.
+      def whole_slice_forecasts(config, slugs)
+        return {} if slugs.empty?
+        return {} unless [config.catalog_path, config.fulltext_path].all? { |path| File.exist?(path) }
+
+        catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+        fulltext = Nabu::Store.connect_fulltext(config.fulltext_path, readonly: true)
+        ledger = open_ledger(config)
+        Nabu::IndexPreflight.whole_slice_forecasts(catalog: catalog, fulltext: fulltext, slugs: slugs, ledger: ledger)
+      ensure
+        ledger&.disconnect
+        fulltext&.disconnect
+        catalog&.disconnect
       end
 
       # A sync writes the index (its slice refresh), so it runs under the

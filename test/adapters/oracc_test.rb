@@ -788,6 +788,32 @@ module Adapters
       end
     end
 
+    # The English-page crawl ran 71 minutes (5,600 pages) with one line per
+    # project at its start and nothing after, so the run's watcher read
+    # "no progress" through it. Every text visited now feeds the progress
+    # sink (a \r tick — the watcher's heartbeat rides each call), and each
+    # project closes with one line: its counts and the pages left in the
+    # whole crawl.
+    def test_the_crawl_ticks_per_page_and_closes_each_project_with_the_pages_left
+      Dir.mktmpdir do |root|
+        stub_project_zips(root)
+        lines = []
+        conformance_adapter.fetch(File.join(root, "work"), progress: ->(line) { lines << line })
+
+        ticks = lines.select { |line| line.start_with?("\r") && !line.end_with?("\n") }
+        assert_equal 4, ticks.size, "one tick per text visited (two saa01, two rimanum): #{lines.inspect}"
+        assert(ticks.all? { |tick| tick.match?(%r{\A\r\e\[K  \S+ html-en: \d+/\d+ texts \(\d+ left in the crawl\)\z}) },
+               ticks.inspect)
+        closes = lines.grep(/html-en: \d+ fetched/)
+        assert_equal 2, closes.size, closes.inspect
+        # PROJECTS order: rimanum is crawled before saao/saa01.
+        assert_match(/\A\r\e\[K  rimanum html-en: 2 fetched, 0 cached, 0 missing — 2 texts left in the crawl\n\z/,
+                     closes.find { |line| line.include?("rimanum") })
+        assert_match(/saao-saa01 html-en: 1 fetched, 0 cached, 1 missing — 0 texts left in the crawl\n\z/,
+                     closes.find { |line| line.include?("saao-saa01") })
+      end
+    end
+
     def test_fetch_is_a_no_op_on_304_not_modified
       Dir.mktmpdir do |root|
         stub_project_zips(root)
@@ -864,6 +890,37 @@ module Adapters
       end
     end
 
+    # The 2026-10-28 dcclt build shipped held tablets as 0-byte files: the
+    # fetch keeps each last good copy in the attic, the notes name the count
+    # per project, and discovery reads the kept copy as a retained document
+    # — its English sibling with it (the crawled page is still live).
+    def test_fetch_keeps_the_last_good_copy_of_a_tablet_emptied_upstream
+      Dir.mktmpdir do |root|
+        stub_project_zips(root)
+        workdir = File.join(root, "work")
+        adapter = conformance_adapter
+        adapter.fetch(workdir)
+
+        stub_project_zips(root, empty: "rimanum/corpusjson/P405432.json")
+        report = adapter.fetch(workdir)
+
+        assert_match(/emptied upstream, last good copy kept: rimanum 1\b/, report.notes)
+        assert File.empty?(File.join(workdir, "rimanum", "corpusjson", "P405432.json"))
+        kept = File.join(workdir, ".attic", "rimanum", "corpusjson", "P405432.json")
+        assert_equal File.binread(File.join(FIXTURES, "rimanum", "corpusjson", "P405432.json")), File.binread(kept)
+        refs = adapter.discover_with_attic(workdir).to_h { |ref| [ref.id, ref] }
+        tablet = refs.fetch("urn:nabu:oracc:rimanum:P405432")
+        assert tablet.metadata["retained"], "the kept copy is rediscovered as a retained document"
+        assert_equal File.expand_path(kept), tablet.path
+        english = refs.fetch("urn:nabu:oracc:rimanum:P405432-en")
+        assert_equal File.expand_path(kept), english.metadata["corpusjson"],
+                     "the live English page aligns against the kept tablet"
+        assert english.metadata["retained"], "…and is labelled retired with it"
+        refute refs.fetch("urn:nabu:oracc:rimanum:P405134-en").metadata["retained"]
+        refute_empty adapter.parse(english).passages
+      end
+    end
+
     def test_fetch_trips_the_mass_deletion_breaker_before_any_tree_change
       Dir.mktmpdir do |root|
         stub_project_zips(root)
@@ -908,17 +965,23 @@ module Adapters
     # <root>/zips and stub every project URL with the recorded response shape
     # (200, application/zip, Last-Modified), plus the two stage-1 crawl
     # endpoints. +drop+ omits entries (path(s) relative to the zips root),
-    # simulating upstream deletions in the next build. +zip_base+ /
+    # simulating upstream deletions in the next build; +empty+ ships entries
+    # as 0-byte files (a build that empties held tablets). +zip_base+ /
     # +fragment_base+ repoint the stubs at the mirror host (the P46-3
     # failover test); the default is the primary.
-    def stub_project_zips(root, drop: [], zip_base: Nabu::Adapters::Oracc::ZIP_BASE_URL,
+    def stub_project_zips(root, drop: [], empty: [], zip_base: Nabu::Adapters::Oracc::ZIP_BASE_URL,
                           fragment_base: "https://oracc.museum.upenn.edu")
       drops = Array(drop)
-      zips = File.join(root, "zips-#{drops.empty? ? 'full' : 'dropped'}")
+      empties = Array(empty)
+      variant = if drops.any? then "dropped"
+                elsif empties.any? then "emptied"
+                else "full"
+                end
+      zips = File.join(root, "zips-#{variant}")
       Nabu::Adapters::Oracc::PROJECTS.each do |project|
         slug = project.tr("/", "-")
         body = if FIXTURED_PROJECTS.include?(project)
-                 fixtured_zip_body(zips, slug, drops)
+                 fixtured_zip_body(zips, slug, drops, empties)
                else
                  envelope_zip_body(slug)
                end
@@ -930,12 +993,13 @@ module Adapters
       stub_fragments(fragment_base)
     end
 
-    def fixtured_zip_body(zips, slug, drops)
+    def fixtured_zip_body(zips, slug, drops, empties = [])
       staging = File.join(zips, slug)
       FileUtils.mkdir_p(File.dirname(staging))
       FileUtils.cp_r(File.join(FIXTURES, slug), staging)
       trim_tr_en!(staging, slug)
       drops.each { |dropped| FileUtils.rm_f(File.join(zips, dropped)) if dropped.start_with?("#{slug}/") }
+      empties.each { |emptied| File.truncate(File.join(zips, emptied), 0) if emptied.start_with?("#{slug}/") }
       zip_path = File.join(zips, "#{slug}.zip")
       Nabu::Shell.run("zip", "-q", "-r", zip_path, slug, chdir: zips)
       File.binread(zip_path)

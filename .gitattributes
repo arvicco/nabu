@@ -1,0 +1,8 @@
+# Check every file out byte-for-byte as committed, on every platform.
+# Git for Windows installs with core.autocrlf=true by default, which would
+# rewrite LF to CRLF on checkout. Many files here are byte-exact on
+# purpose: the test fixtures are trimmed real upstream files (some with
+# CRLF or mixed endings that the parsers must meet as they are), and the
+# encoding regression tests pin the offending bytes. Unsetting `text`
+# turns all end-of-line conversion off; diffs and merges are unaffected.
+* -text

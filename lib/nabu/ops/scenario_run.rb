@@ -5,6 +5,7 @@ require "fileutils"
 require "rbconfig"
 require "shellwords"
 require "yaml"
+require_relative "../display"
 require_relative "../errors"
 require_relative "../shell"
 
@@ -30,7 +31,25 @@ module Nabu
     #   first_line_matches: a regex the first non-blank line must match
     #   first_hits: N       scope = the first N hits (an address line —
     #                       one starting "urn:" — with the lines under it)
+    #   first_entries: N    scope = the first N entries with the lines under
+    #                       them; header and overview lines are skipped. An
+    #                       entry opens on a line its command's own output
+    #                       grammar marks (ENTRY_HEADS): a hit opening with
+    #                       its address (search, parallels), a KWIC line
+    #                       closed by its address and [language] (concord),
+    #                       or a dictionary entry's header (define, show)
     #   first_lines: N      scope = the first N non-blank lines
+    #   address:            an address or list; each must open an entry in
+    #                       the scope. Matched component by component on the
+    #                       ":" splits: the named address's components must
+    #                       begin the entry's, each equal or extended by a
+    #                       "." part — so urn:cts:greekLit:tlg0527.tlg005:8.3
+    #                       names Deuteronomy 8.3 in every edition, and
+    #                       urn:nabu:dict:lewis-short any entry of that shelf
+    #   column_matches:     a regex that must match at one display column
+    #                       shared by every entry line in the scope (the
+    #                       keyword column of a concordance); cells counted
+    #                       as the terminal draws them (a Han character is 2)
     #   exit: N             the exit status the command must end with
     #   max_seconds: S      this command's own time budget (over = slow)
     #   fails_as:           wrong (default) | missing — what a failure of
@@ -68,9 +87,18 @@ module Nabu
       OPERATOR_READS = { "status" => nil, "list" => nil, "index" => %w[doctor], "runs" => %w[list roster] }.freeze
       READ_VERBS = (CARD_VERBS + READER_VERBS).to_h { |verb| [verb, nil] }.merge(OPERATOR_READS).freeze
       WRITING_FLAG = /\A--(?:export|save|out|write)/
-      EXPECT_KEYS = %w[command must_include must_not_include matches first_line_matches first_hits first_lines
-                       exit max_seconds fails_as].freeze
+      EXPECT_KEYS = %w[command must_include must_not_include matches first_line_matches first_hits first_entries
+                       first_lines address column_matches exit max_seconds fails_as].freeze
       HIT_LINE = /\Aurn:/
+      # The lines that open an entry, by the commands' own output grammar;
+      # the capture is the entry's address. A copy listed under a hit
+      # ("    = also 1: urn:…"), a resolved citation ("  Il. 5.34 → urn:…")
+      # and an overview line open none.
+      ENTRY_HEADS = [
+        /\A(urn:\S+)/,                                          # search, parallels: the address opens the hit
+        /\s(urn:\S+) \[[^\]\s]+\]\s*\z/,                        # concord: the KWIC line ends "urn [lang]"
+        /\A\S.* — .*\](?: \(withdrawn\))? {2}(urn:\S+)\s*\z/ # define, show: "head [lang] — title [licence]  urn"
+      ].freeze
 
       # What one command did: the runner's answer.
       Outcome = Data.define(:output, :status, :seconds, :timed_out)
@@ -314,13 +342,74 @@ module Nabu
         if check.key?("exit") && outcome.status != Integer(check["exit"])
           messages << "exit #{outcome.status}, expected #{check['exit']}"
         end
+        messages + entry_failures(check, scope)
+      end
+
+      # The checks that read entries: the addresses opening them, and the
+      # shared column of their lines.
+      def entry_failures(check, scope)
+        messages = []
+        addresses = scope.lines.filter_map { |line| entry_address(line.chomp) }
+        list(check["address"]).each do |wanted|
+          next if addresses.any? { |address| address_match?(nfc(wanted), address) }
+
+          messages << "#{wanted} heads none of #{scope_name(check) || 'the entries'}"
+        end
+        if (pattern = check["column_matches"])
+          heads = scope.lines.map(&:chomp).select { |line| entry_address(line) }
+          unless shared_column?(heads, Regexp.new(nfc(pattern)))
+            entries = heads.size == 1 ? "1 entry" : "#{heads.size} entries"
+            messages << "no column holds /#{pattern}/ on every one of #{entries}"
+          end
+        end
         messages
+      end
+
+      def entry_address(line)
+        ENTRY_HEADS.each do |head|
+          match = head.match(line)
+          return match[1] if match
+        end
+        nil
+      end
+
+      # +wanted+'s ":" components begin +address+'s, each equal or extended
+      # by a "." part (tlg0527.tlg005 → tlg0527.tlg005.1st1K-grc1; 8.3 →
+      # 8.3 or 8.3.1, never 8.30).
+      def address_match?(wanted, address)
+        want = wanted.split(":")
+        have = address.split(":")
+        return false if want.size > have.size
+
+        want.zip(have).all? { |part, held| held == part || held.start_with?("#{part}.") }
+      end
+
+      # True when one display column starts a match of +regex+ on every
+      # line (and there is at least one line).
+      def shared_column?(lines, regex)
+        return false if lines.empty?
+
+        columns = lines.map { |line| match_columns(line, regex) }
+        !columns.reduce(:&).empty?
+      end
+
+      def match_columns(line, regex)
+        columns = []
+        position = 0
+        while (match = regex.match(line, position))
+          start = match.begin(0)
+          columns << Nabu::Display.width(line[0, start])
+          position = start + 1
+        end
+        columns
       end
 
       def scope_of(output, check)
         lines = output.lines.map(&:chomp)
         if (hits = check["first_hits"])
-          scoped_hits(lines, Integer(hits))
+          scoped_hits(lines, Integer(hits)) { |line| line.match?(HIT_LINE) }
+        elsif (entries = check["first_entries"])
+          scoped_hits(lines, Integer(entries)) { |line| entry_address(line) }
         elsif (count = check["first_lines"])
           lines.reject { |line| line.strip.empty? }.first(Integer(count)).join("\n")
         else
@@ -328,11 +417,13 @@ module Nabu
         end
       end
 
+      # The first +limit+ entries, each opened by a line the block names,
+      # with the lines under it; nothing before the first.
       def scoped_hits(lines, limit)
         kept = []
         seen = 0
         lines.each do |line|
-          if line.match?(HIT_LINE)
+          if yield(line)
             seen += 1
             break if seen > limit
           end
@@ -341,10 +432,15 @@ module Nabu
         kept.join("\n")
       end
 
+      def scope_name(check)
+        if check["first_hits"] then "the first #{check['first_hits']} hit(s)"
+        elsif check["first_entries"] then "the first #{check['first_entries']} entr(y/ies)"
+        elsif check["first_lines"] then "the first #{check['first_lines']} line(s)"
+        end
+      end
+
       def scope_label(check, lead: nil)
-        label = if check["first_hits"] then "the first #{check['first_hits']} hit(s)"
-                elsif check["first_lines"] then "the first #{check['first_lines']} line(s)"
-                end
+        label = scope_name(check)
         return lead ? "#{lead} (#{label})" : " in #{label}" if label
 
         lead || ""

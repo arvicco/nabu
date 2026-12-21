@@ -105,6 +105,27 @@ class CharCommandTest < Minitest::Test
     end
   end
 
+  # The card's default is compact: the TLS column names its concepts on
+  # one line and counts the senses and notes it leaves out, so the card
+  # stays inside the default-card budget; --long prints every sense.
+  def test_the_card_is_compact_by_default_and_long_prints_every_tls_sense
+    with_char_catalog do |config|
+      out, _err, status = with_config(config) { run_cli(%w[char 棄]) }
+      assert_nil status
+      assert_match(/^ {4}concepts \(\d+\): DISCARD · DIVORCE · LOSE · LEAVE · ABANDON/, out)
+      assert_match(/^ {4}pinyin: qì \| oc: khils \| mc: khi$/, out)
+      refute_match(/sense uuid-/, out, "senses wait behind --long")
+      assert_match(/^ {4}\d+ senses, \d+ notes? not shown — nabu char 棄 --long$/, out)
+      assert_operator out.length, :<=, Nabu::CLI::CHAR_CARD_BUDGET, "the default card fits its budget"
+
+      long, _err, status = with_config(config) { run_cli(%w[char 棄 --long]) }
+      assert_nil status
+      assert_match(/sense uuid-fa11bf1f-e345-480c-8a59-7b294a4a3297: N n \[object\]/, long)
+      assert_match(/entry 2 — concept: DIVORCE → urn:nabu:dict:tls-concepts:/, long)
+      refute_match(/not shown/, long)
+    end
+  end
+
   def test_absent_fields_are_omitted_not_dashed
     with_char_catalog do |config|
       out, = with_config(config) { run_cli(%w[char 棄]) }

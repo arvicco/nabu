@@ -587,7 +587,8 @@ module Nabu
                   enrichments: refresh_enrichments(entry),
                   place_index: refresh_place_index(entry),
                   person_index: refresh_person_index(entry),
-                  analyzed: analyze_after_load(combined_report, adapter, entry.slug, force: reanalyze),
+                  analyzed: analyze_after_load(combined_report, adapter, entry.slug, force: reanalyze,
+                                                                                     progress: progress),
                   lect_staging: lect_staging_census(entry),
                   dictionary_lane: lane_report,
                   module_delta: module_delta(entry, adapter, workdir, module_before, fetch_report,
@@ -798,7 +799,15 @@ module Nabu
     # or nil when the load was sub-threshold so the report line stays silent.
     # A pass younger than ANALYZE_FRESH_SECONDS covering this scope skips
     # it (AnalyzeSkipped, stated with its age) unless +force+.
-    def analyze_after_load(load_report, adapter, slug, force: false, fresh_seconds: ANALYZE_FRESH_SECONDS)
+    #
+    # The pass is minutes of ONE statement per store on the live library
+    # (499 s after a dictionary sync, 2026-12-20, with no line printed): it
+    # opens a stage of its own, priced from the latest pass of ANY source
+    # (its cost is the library's size, not the source's), and runs inside
+    # the reporter's statement seam (ProgressReporter#statement — the
+    # CLI's once-a-minute "still running" ticker).
+    def analyze_after_load(load_report, adapter, slug, force: false, fresh_seconds: ANALYZE_FRESH_SECONDS,
+                           progress: nil)
       return nil unless bulk_load?(load_report)
 
       inert = index_inert?(adapter)
@@ -808,13 +817,18 @@ module Nabu
         return AnalyzeSkipped.new(age: age, scope: scope) if age && age < fresh_seconds
       end
 
-      seconds = Store.analyze!(@db)
-      seconds += analyze_fulltext! unless inert
+      stage = inert ? ANALYZE_CATALOG_STAGE : ANALYZE_STAGE
+      label = "analyze: #{slug} — planner statistics (#{scope})"
+      progress&.stage(label, eta: Nabu::Eta.for_any_scope(@ledger, kind: "sync", stage: stage))
+      pass = lambda do
+        seconds = Store.analyze!(@db)
+        seconds + (inert ? 0 : analyze_fulltext!)
+      end
+      seconds = progress ? progress.statement(label, &pass) : pass.call
       # The ANALYZE pass grows with the catalog/index, so its wall time
       # lands in the stage ledger (the sync's estimate must not omit it);
       # its completion stamp is what the freshness window reads.
-      Store::StageTimings.record!(@ledger, kind: "sync", scope: slug,
-                                           stage: inert ? ANALYZE_CATALOG_STAGE : ANALYZE_STAGE, seconds: seconds)
+      Store::StageTimings.record!(@ledger, kind: "sync", scope: slug, stage: stage, seconds: seconds)
       Store::AnalyzeReport.new(seconds: seconds, scope: scope)
     end
 

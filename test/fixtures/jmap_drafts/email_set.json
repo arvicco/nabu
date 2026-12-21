@@ -1,0 +1,38 @@
+{
+  "methodResponses": [
+    ["Email/set", {
+      "accountId": "u1234abcd",
+      "oldState": "e41",
+      "newState": "e43",
+      "created": {
+        "draft": { "id": "Mnew0002", "blobId": "Graw0002", "threadId": "Tthr0001", "size": 3172 }
+      },
+      "updated": null,
+      "destroyed": ["Mold0001"],
+      "notCreated": null,
+      "notUpdated": null,
+      "notDestroyed": null
+    }, "0"],
+    ["Email/get", {
+      "accountId": "u1234abcd",
+      "state": "e43",
+      "list": [{
+        "id": "Mnew0002",
+        "mailboxIds": { "Mdrafts01": true },
+        "keywords": { "$draft": true, "$seen": true },
+        "to": [{ "name": "A Reader", "email": "reader@example.org" }],
+        "cc": [{ "name": null, "email": "list@example.org" }],
+        "bcc": null,
+        "subject": "Re: sign lists",
+        "attachments": [{
+          "blobId": "Gup7f3c2a91",
+          "size": 1024,
+          "name": "sign-lists.pdf",
+          "type": "application/pdf"
+        }]
+      }],
+      "notFound": []
+    }, "1"]
+  ],
+  "sessionState": "cyrus-0;p-5"
+}

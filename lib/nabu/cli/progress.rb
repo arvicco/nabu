@@ -2,6 +2,8 @@
 
 # Nabu::CLI — shared progress-narration helpers for long-running commands.
 # Carved out of lib/nabu/cli.rb, the registry that loads it.
+require_relative "../statement_ticker"
+
 module Nabu
   class CLI < Thor
     # The one-physical-line contract for every \r-rendered progress line: a
@@ -72,9 +74,26 @@ module Nabu
           on_load_tick: load_tick(tty, state),
           on_stage: stage_tick(tty, state),
           on_note: progress_note(state),
-          on_explain: verbose_narrator
+          on_explain: verbose_narrator,
+          on_statement: statement_ticker(tty)
         )
         @watch_tee ? @watch_tee.call(reporter) : reporter
+      end
+
+      # Work inside ONE long statement (ProgressReporter#statement — the
+      # post-load planner-statistics pass) runs under a forked
+      # StatementTicker: a "still running" line on stderr once a minute,
+      # the stage line itself already printed by stage_tick. On a tty each
+      # tick first erases the open \r stage line (the stage's close line
+      # still prints its elapsed when the next stage opens).
+      def statement_ticker(tty, every: Nabu::StatementTicker::DEFAULT_EVERY)
+        lambda do |label, &work|
+          Nabu::StatementTicker.watch(io: $stderr, every: every, announce: false,
+                                      lead: tty ? "\r\e[K" : "") do |ticker|
+            ticker.stage(label)
+            work.call
+          end
+        end
       end
 
       # Run an index-writing command under the forked index watcher

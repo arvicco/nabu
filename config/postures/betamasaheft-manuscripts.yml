@@ -1,11 +1,12 @@
 sources:
   betamasaheft-manuscripts:
     # kind: machine-postured — the betamasaheft-manuscripts keyword fold in kind_map.yml (open vocabulary).
-    lect: {posture: identity, note: "per-unit gez/amh from the quotation's xml:lang, else the
-        msItem's textLang, else gez; annotation languages (en, de, it …) on Ethiopic-script
-        text fall back to gez. Tigrinya (ti) and Tigre (tig) quotations (116 units in the
-        2026-12-20 tree) skip by rule, named per document, until the registry holds tir and
-        tig. Declared coarse: no stages"}
+    lect: {posture: identity, note: "per-unit gez/amh/tir/tig from the quotation's xml:lang,
+        else the msItem's textLang, else gez; Tigrinya tagged ti is stored as the registry's
+        tir (codemap ti -> tir), Tigre tig as is (97 units in the 2026-12-21 dry parse: tir 33,
+        tig 64); annotation languages (en, de, it …) on Ethiopic-script text fall back to gez.
+        Other tags (ar, grc, cop, he, get, sv, a capitalized Gez: 19 units) skip by rule, named
+        per document. Declared coarse: no stages"}
     dating: {posture: dated, note: "registered betamasaheft-manuscripts => :structured in
         Store::TimelineBuilder::MetadataDates::SHAPES — each record's origDate envelope
         (when / notBefore / notAfter over every msPart; ISO astronomical years converted to
