@@ -365,10 +365,13 @@ rules:
   # chapter set Y 28-41, 43-51, 53 = the Gathas + Yasna Haptaŋhāiti — the
   # standard scholarly division; every other book is Young Avestan; a page
   # mixing both emits no facet and stays a bare ave anchor). Tier certain:
-  # the chapter set IS the corpus division.
+  # the chapter set IS the corpus division. cab-corpus (the CAB edition)
+  # emits the young facet per book on the same division: every book but the
+  # Yasna books, the two treatises, the glossary, the formula blocks and the
+  # Paragnā, which carry or quote Gathic text and emit none.
   - id: ave-stage
     tier: certain
-    sources: [titus-avestan]
+    sources: [titus-avestan, cab-corpus]
     code: ave
     facet: avestan-stage
     map:

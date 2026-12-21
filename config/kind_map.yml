@@ -3146,6 +3146,13 @@ sources:
         ApBar"
   titus-avestan:
     source_kind: scripture   # the Avesta
+  cab-corpus:          # the adapter's genre facet, one value per book (dry parse 2026-12-21: 58 books)
+    facet: genre
+    map:
+      "Avestan liturgy": scripture         # 53 — the Avesta, as titus-avestan folds it
+      "ritual treatise": ritual            # 2 — the Nērangestān and Hērbedestān: how the rite is done
+      "glossary": lexical/glossary         # 1 — the Frahang ī Ōīm, Avestan words glossed in Pahlavi
+      "liturgical formula": ritual/liturgy # 1 — the formula blocks the ceremonies insert
   e84000:
     source_kind: scripture   # Tibetan canon in translation
   derge-kangyur:

@@ -1,0 +1,10 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: cab-corpus
+adapter_test: null
+retrieved: 2026-12-21
+files:
+  - path: cab_linguistic_corpus.xml
+    url: https://cab.geschkult.fu-berlin.de/exist/apps/cab/modules/get_corpus_xml.xql
+    whole: false
+    trim: the TEI header verbatim, texts 3-5 dropped, 24 stanza divs of the other seven kept byte-verbatim (the Blocks div cut to three blocks); recipe in README.md
