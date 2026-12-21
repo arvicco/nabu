@@ -50,7 +50,7 @@ module Nabu
       BROWSE (term-less): run search with NO query to LIST the corpus, but only
       when at least one CONTENT-NARROWING filter is present — a date window
       (--from/--to/--century), --date-basis, --place, a genre facet (--type/--province/
-      --material), or --loans. The page is served in corpus order (no ranking),
+      --material), or --loans (with --source). The page is served in corpus order (no ranking),
       the standard hit rendering with a stored-text window per passage, --limit
       honored. --lang/--license/--source/--axis select whole shelves and are NOT
       sufficient on their own — a term-less listing of a whole language is a
@@ -245,6 +245,9 @@ module Nabu
       --source/date/place/facet filters — the loans corpus is
       gold-lemmatized, so `--lemma ⲛⲟⲩⲧⲉ --loans grc` is the designed
       move (attestations of a Coptic lemma in Greek-loan-bearing verses).
+      A TERM-LESS --loans browse needs --source: no precompiled index holds
+      the loans layer, so a library-wide browse would read every passage's
+      annotations first — it is refused with the forms that answer.
       `nabu list coptic-scriptorium --loans` is the census view.
 
       Sources ingesting parallel translations (registry `translations: true`,
@@ -890,10 +893,27 @@ module Nabu
       def browse_refusal_message
         "search: give a query — or a content-narrowing filter to browse the corpus " \
           "term-less: a date window (--from/--to/--century), --date-basis, --place, a facet " \
-          "(--type/--province/--material/--facet), --loans, --meter/--meter-pattern, --lect, --script, " \
+          "(--type/--province/--material/--facet), --loans (with --source), --meter/--meter-pattern, " \
+          "--lect, --script, " \
           "or --within. " \
           "--lang/--license/--source/--axis " \
           "select whole shelves and cannot stand alone (that would dump the shelf, not browse it)."
+      end
+
+      # A term-less --loans browse without --source: the facet is read off
+      # each passage's stored annotations (CatalogJoin#loans_exists) and no
+      # precompiled table indexes it, so the browse would walk — and sort —
+      # every live passage in the library before its first line (killed at
+      # 120 s live, 2026-12-21; ~3.5 s on the one shelf that carries the
+      # layer). Refused at once, naming the forms that answer.
+      def loans_browse_refusal_message
+        code = loans_filter
+        "search: a term-less --loans browse needs --source — there is no precompiled loans index, so " \
+          "across the whole library it would read every passage's stored annotations before printing " \
+          "anything. Browse one shelf: `nabu search --loans #{code} --source SOURCE` (the Coptic " \
+          "Scriptorium shelf, coptic-scriptorium, carries the layer), or take the per-source census: " \
+          "`nabu list SOURCE --loans #{code}`. A query term composes with --loans without --source " \
+          "(`nabu search ⲡⲛⲟⲩⲧⲉ --loans #{code}`, `--lemma … --loans #{code}`)."
       end
 
       # Term-less filtered browse (P42-6): a legal empty-query `search` — one
@@ -909,6 +929,7 @@ module Nabu
                              "they cannot run a term-less browse (drop them, or add a query)"
         end
         raise Thor::Error, browse_refusal_message unless content_narrowing_filters?
+        raise Thor::Error, loans_browse_refusal_message if loans_filter && !options[:source]
 
         validate_license!(options[:license])
         from, to = date_window

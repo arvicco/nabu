@@ -6064,14 +6064,34 @@ class CLITest < Minitest::Test
     end
   end
 
-  def test_browse_by_loans_alone_is_legal
+  # A term-less --loans browse reads every passage's stored annotations: no
+  # precompiled loans index serves it, and across the whole library that
+  # walk ran past two minutes without a line (2026-12-21). It is served on
+  # one shelf (--source), and refused — fast, with the reason and the forms
+  # that answer — without one.
+  def test_browse_by_loans_with_a_source_lists_the_shelf
     with_loans_corpus do |config|
-      out, _err, status = with_config(config) { run_cli(%w[search --loans grc]) }
+      out, _err, status = with_config(config) { run_cli(%w[search --loans grc --source cs]) }
       assert_nil status
       assert_match("urn:nabu:cs:a:1", out)
       refute_match("urn:nabu:cs:b:1", out) # hbo/Akkadian only
       assert_match(/loans: grc/, out)
       assert_match(/filtered browse/, out)
+    end
+  end
+
+  def test_browse_by_loans_without_a_source_is_refused_with_the_forms_that_answer
+    with_loans_corpus do |config|
+      _out, err, status = with_config(config) { run_cli(%w[search --loans grc --limit 3]) }
+      assert_equal 1, status
+      assert_match(/no precompiled loans index/, err, "the reason")
+      assert_match(/search --loans grc --source SOURCE/, err, "the scoped browse that answers")
+      assert_match(/nabu list SOURCE --loans grc/, err, "the per-source census that answers")
+      assert_match(/a query term composes with --loans/i, err, "an anchored search still composes")
+
+      _out, err, status = with_config(config) { run_cli(%w[search --loans grc --century 3]) }
+      assert_equal 1, status, "another content filter does not bound the walk either"
+      assert_match(/no precompiled loans index/, err)
     end
   end
 
