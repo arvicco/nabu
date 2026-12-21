@@ -71,6 +71,61 @@ class IndexPreflightTest < Minitest::Test
     assert(lines.any? { |line| line.include?("fts_merge (pap): 6.0s — last run, not scaled") }, lines.inspect)
   end
 
+  # -- the whole-index path, said before the fetch ---------------------------
+  # MEASURED 2026-12-20: the Oracc sync's preflight printed ~32m of index
+  # work (the last run's stages); after the parse the index step took the
+  # whole-index shadow (~91m) and held it. A dictionary-lane source's sync
+  # always rewrites its whole slice, so the write path is known before
+  # the fetch: the preflight says the shadow is likely, with its price.
+
+  def lane_forecast(path:, written:, deleted:, shadow_rows:, flips: nil)
+    forecast = if flips.nil?
+                 nil
+               else
+                 Nabu::Store::Indexer::FtsPathForecast.new(rewrite: flips ? 9_000.0 : 10.0,
+                                                           shadow: 5_400.0)
+               end
+    write = Nabu::Store::Indexer::FtsWritePath.new(path: path, written: written, deleted: deleted, forecast: forecast)
+    Nabu::Store::Indexer::LoadForecast.new(write: write, shadow_rows: shadow_rows)
+  end
+
+  def gate_lanes(whole_slices)
+    out = StringIO.new
+    Preflight.gate!(history_path: history_path, slugs: %w[oracc], accept_long: true, out: out,
+                    until_parsed: true, whole_slices: whole_slices)
+    out.string
+  end
+
+  def test_a_lane_bearing_sync_past_the_ceiling_says_the_whole_index_shadow_is_likely_with_its_price
+    record("oracc", "index_slice", 32 * 60)
+    record_rows("corpus", "fts_shadow", 3_600, 100_000_000)
+    out = gate_lanes("oracc" => lane_forecast(path: :shadow, written: 1_400_000, deleted: 1_400_000,
+                                              shadow_rows: 150_000_000))
+
+    line = out.lines.find { |each| each.include?("whole-index") }
+    refute_nil line, out
+    assert_match(/\Aindex preflight: oracc — the whole-index shadow is LIKELY/, line)
+    assert_match(/dictionary lane/, line)
+    assert_match(/1,400,000 rows written, 1,400,000 deleted/, line)
+    assert_match(/past the 1,000,000-row rewrite ceiling/, line)
+    assert_match(/~150,000,000 rows: ~90m00s \(ledger: last run 60m00s over 100,000,000 rows/, line)
+    assert_match(/--allow-whole-index/, line)
+  end
+
+  def test_the_ledger_flip_is_named_when_it_is_the_reason
+    out = gate_lanes("oracc" => lane_forecast(path: :shadow, written: 600_000, deleted: 600_000,
+                                              shadow_rows: 150_000_000, flips: true))
+
+    assert_match(/the ledger prices the in-place rewrite \(~150m00s\) above the shadow \(~90m00s\)/, out)
+  end
+
+  def test_an_in_place_forecast_prints_nothing_more
+    out = gate_lanes("oracc" => lane_forecast(path: :rewrite, written: 600_000, deleted: 600_000, shadow_rows: nil),
+                     "pap" => nil)
+
+    refute_match(/whole-index/, out)
+  end
+
   def test_a_sync_plan_past_the_budget_refuses_on_the_last_runs_figure_said_so
     record("pap", "index_slice", 16 * 60)
     plan = Preflight.plan(@ledger, slug: "pap", until_parsed: true)
