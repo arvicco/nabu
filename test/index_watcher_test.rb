@@ -279,6 +279,15 @@ class IndexWatcherTest < Minitest::Test
 
   def watcher_running?(pid) = Process.wait(pid, Process::WNOHANG).nil?
 
+  # Play a platform without fork (the singleton-swap house pattern).
+  def without_fork
+    original = Watcher.method(:fork_available?)
+    Watcher.define_singleton_method(:fork_available?) { false }
+    yield
+  ensure
+    Watcher.define_singleton_method(:fork_available?, original)
+  end
+
   # The fulltext a killed bulk write leaves: a journaled intent under the
   # writer's pid, deletemerge=0 applied, the slice marked finished by an
   # earlier run (the hygiene must re-open it as pending).
@@ -487,6 +496,34 @@ class IndexWatcherTest < Minitest::Test
     assert_match(/stage index slice: pap/, beat, "the tee fed the heartbeat while the block ran")
     refute File.exist?(@heartbeat), "a clean finish removes the heartbeat file"
     refute File.exist?(@log), "a clean stop says nothing"
+  end
+
+  # -- platforms without fork (Windows Ruby) -----------------------------------
+
+  # Windows Ruby has no fork: every sync runs under the watcher, so a fork
+  # there would end the first sync a Windows user ever runs with
+  # NotImplementedError. Without fork the writer runs unsupervised — the
+  # block still runs and the heartbeat is still cleaned up — and the arming
+  # line says so instead of promising a kill nobody can deliver.
+  def test_without_fork_the_block_runs_unsupervised_and_says_so
+    without_fork do
+      result = Watcher.supervise(label: "sync cv-sardinian", fulltext_path: @fulltext_path,
+                                 heartbeat_path: @heartbeat, deadline: 60) do |hook|
+        hook.call(Nabu::ProgressReporter.new).stage("index slice: cv-sardinian")
+        :done
+      end
+
+      assert_equal :done, result
+      refute File.exist?(@heartbeat), "the heartbeat file is cleaned up as on a supervised run"
+      assert_nil watcher(writer_pid: Process.pid, deadline: 30).start!, "no fork, no watcher pid"
+      line = Watcher.arming_line(deadline: 60, estimate: nil, stall_kill: 900)
+      assert_match(/no fork/, line)
+      refute_match(/armed/, line, "no kill can be promised without a watcher process")
+    end
+  end
+
+  def test_fork_availability_reads_the_platform
+    assert_equal Process.respond_to?(:fork), Watcher.fork_available?
   end
 
   def test_a_writer_that_dies_on_its_own_still_gets_the_hygiene

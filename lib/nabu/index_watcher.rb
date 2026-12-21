@@ -163,6 +163,15 @@ module Nabu
 
     def self.alive?(pid) = ProcessProbe.alive?(pid)
 
+    # Windows Ruby has no fork (Process.respond_to?(:fork) is false there).
+    # The watcher is a forked child by design, so on such a platform the
+    # writer runs unsupervised — the supervised block still runs, and the
+    # arming line says plainly that nothing watches it.
+    def self.fork_available? = Process.respond_to?(:fork)
+
+    NO_FORK_LINE = "index watcher: off — this platform has no fork, so the writer runs unsupervised " \
+                   "(no stall kill, no heartbeat or overrun lines)"
+
     # The one command that heals a pending slice: no flags — a heal over
     # a pending marker is never refused for length (IndexPreflight).
     def self.heal_command(slugs) = "bin/nabu index refresh #{Array(slugs).join(' ')}"
@@ -184,6 +193,8 @@ module Nabu
     # names the flag as its basis — the ledger estimate is named only as
     # what the OVERRUN line measures against.
     def self.arming_line(deadline:, estimate:, stall_kill: nil, kill_default: true)
+      return NO_FORK_LINE unless fork_available?
+
       fmt = Object.new.extend(DurationFormat)
       overrun = ""
       overrun = "; ledger estimate ~#{fmt.format_duration(estimate)}, an OVERRUN line past #{OVERRUN_FACTOR}x it" if
@@ -327,8 +338,11 @@ module Nabu
       @overrun_every = overrun_every
     end
 
-    # Fork the watcher; returns its pid.
+    # Fork the watcher; returns its pid — nil where the platform has no
+    # fork (fork_available?), and #stop! is then a no-op.
     def start!
+      return nil unless self.class.fork_available?
+
       reader, @stop_writer = IO.pipe
       @pid = quiet_sqlite_fork_warning do
         fork do
