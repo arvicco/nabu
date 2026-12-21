@@ -71,4 +71,21 @@ class StatementTickerTest < Minitest::Test
       assert_raises(ArgumentError) { Nabu::StatementTicker.watch(io: io, every: 1) { raise ArgumentError, "x" } }
     end
   end
+
+  # The ticker forks while the caller holds a writable connection (the
+  # analyze stage of every sync); the sqlite3 gem warns about it in the
+  # child. The child only reads a pipe and prints, so the warning is noise.
+  def test_the_fork_stays_silent_about_an_inherited_writable_connection
+    skip "sqlite3 gem without fork safety" unless defined?(SQLite3::ForkSafety)
+
+    dir = Dir.mktmpdir
+    held = SQLite3::Database.new(File.join(dir, "held-writable.sqlite3"))
+    _out, err = capture_subprocess_io do
+      output { |io| Nabu::StatementTicker.watch(io: io, every: 1) { 42 } }
+    end
+    refute_match(/inherited from a forked process/, err)
+  ensure
+    held&.close
+    FileUtils.rm_rf(dir) if dir
+  end
 end

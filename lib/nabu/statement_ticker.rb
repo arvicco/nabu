@@ -30,10 +30,12 @@ module Nabu
     # a tick replaces an open \r stage line instead of running into it).
     def self.watch(io: $stdout, every: DEFAULT_EVERY, announce: true, lead: "")
       reader, writer = IO.pipe
-      pid = fork do
-        writer.close
-        new(writer: nil).tick(reader, io, every, announce: announce, lead: lead)
-        exit!(0)
+      pid = quiet_sqlite_fork_warning do
+        fork do
+          writer.close
+          new(writer: nil).tick(reader, io, every, announce: announce, lead: lead)
+          exit!(0)
+        end
       end
       reader.close
       yield new(writer: writer)
@@ -41,6 +43,24 @@ module Nabu
       writer&.close unless writer&.closed?
       reader&.close unless reader&.closed?
       Process.wait(pid) if pid
+    end
+
+    # The sqlite3 gem (2.10.x) warns in the child about every writable
+    # handle the fork inherited (a sync's analyze stage holds one), then
+    # discards it. The child only reads the pipe and prints — it touches
+    # no inherited connection — so the warning is silenced for this fork
+    # alone; any other fork in the process still warns. The index-watcher
+    # and parse-pool precedent.
+    def self.quiet_sqlite_fork_warning
+      return yield unless defined?(SQLite3::ForkSafety)
+
+      previous = SQLite3::ForkSafety.instance_variable_get(:@suppress)
+      SQLite3::ForkSafety.suppress_warnings!
+      begin
+        yield
+      ensure
+        SQLite3::ForkSafety.instance_variable_set(:@suppress, previous)
+      end
     end
 
     def initialize(writer:)
