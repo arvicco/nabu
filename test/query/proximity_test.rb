@@ -141,6 +141,28 @@ module Query
                    "both the present λέγει and the suppletive aorist εἶπε count as λέγω near κύριος"
     end
 
+    # A lemma anchor is an exact-lemma retrieval like `search --lemma`, which
+    # has no relevance rank: its hits come in corpus order (passage id), the
+    # FTS walk stops at the page, and no bm25 is computed over the expanded
+    # OR of NEAR clauses (λόγος near θεός: 177 forms, 15 s of ranking live,
+    # 2026-12-21). The long passage loaded first leads although bm25 would
+    # rank the short one above it. A text anchor keeps its bm25 order.
+    def test_lemma_anchor_hits_come_in_corpus_order
+      doc = make_document(urn: "urn:d:grc")
+      make_passage(doc, urn: "urn:d:grc:1",
+                        text: "καὶ ἐγένετο μετὰ ταῦτα πολλὰ καὶ ἄλλα ἐν τῇ πόλει καὶ λέγει κύριος ὁ θεὸς πάλιν",
+                        sequence: 0, lemmas: [%w[λέγω λέγει], %w[κύριος κύριος]])
+      make_passage(doc, urn: "urn:d:grc:2", text: "εἶπε κύριος ὁ θεός", sequence: 1,
+                        lemmas: [%w[λέγω εἶπε], %w[κύριος κύριος]])
+      rebuild!
+
+      assert_equal %w[urn:d:grc:1 urn:d:grc:2], prox(lemma: "λέγω", near: "κύριος", window: 3).map(&:urn)
+      assert_equal %w[urn:d:grc:1], prox(lemma: "λέγω", near: "κύριος", window: 3, limit: 1).map(&:urn),
+                   "the page is the first hit in corpus order"
+      assert_equal %w[urn:d:grc:2 urn:d:grc:1], prox(query: "κύριος", near: "θεός", window: 2).map(&:urn),
+                   "a text anchor stays bm25-ranked: the short passage leads"
+    end
+
     def test_lemma_anchor_with_no_attestations_is_empty
       doc = make_document(urn: "urn:d:grc")
       make_passage(doc, urn: "urn:d:grc:1", text: "θεὸς ὁ λόγος", sequence: 0,

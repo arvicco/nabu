@@ -106,7 +106,8 @@ module Nabu
 
       # Proximity search. The anchor is EITHER +query+ (text) XOR +lemma+
       # (expanded to attested surface forms); +near+ is the second term. Returns
-      # up to +limit+ Search::Result values in bm25 rank order — the snippet
+      # up to +limit+ Search::Result values — in bm25 rank order for a text
+      # anchor, in corpus order for a lemma anchor (#fts_hits) — the snippet
       # brackets BOTH matched terms because both are NEAR phrases. +window+ is
       # the max folded tokens between the two terms (see class note). +lang+ /
       # +license+ / +source+ filter catalog-side exactly as in Search.
@@ -124,7 +125,7 @@ module Nabu
 
         match = near_match(anchor, near_variants, window.to_i)
         inner_limit = limit * Search::INNER_LIMIT_FACTOR
-        hits = fts_hits(match, inner_limit: inner_limit)
+        hits = fts_hits(match, inner_limit: inner_limit, ranked: lemma.nil?)
         # The two locator sides for the STORED two-term snippet (P40-w): the near
         # term, and the anchor as the reader spelled it — its pristine query for a
         # text anchor, its attested folded surface forms for a lemma anchor.
@@ -207,11 +208,20 @@ module Nabu
       # raw-SQL fragment, carrying no user text except folded variants). Only
       # passage_ids are pulled; the snippet is rebuilt from STORED text
       # (StoredSnippet, P40-w), never from the folded index column.
-      def fts_hits(match, inner_limit:)
+      #
+      # +ranked+ false (the lemma anchor) serves the matches in corpus order
+      # instead — the FTS rowid, which IS the passage id on the contentless
+      # index (load order on a legacy one): the order FTS5 yields matches in,
+      # so the read stops at the window. A lemma anchor is an exact-lemma
+      # retrieval like `search --lemma`, which has no relevance rank either;
+      # and bm25 over its expansion (an OR of one NEAR clause per attested
+      # form, each scored over its whole doclist) cost 15 s of the 19 s of
+      # `--lemma λόγος --near θεός` live (177 forms; 2026-12-21).
+      def fts_hits(match, inner_limit:, ranked: true)
         @fulltext[Store::Indexer::TABLE]
           .where(Sequel.lit("passages_fts MATCH ?", match))
           .select(Store::Indexer.fts_passage_id_expression(@fulltext))
-          .order(Sequel.lit(Search::RANK_SQL))
+          .order(Sequel.lit(ranked ? Search::RANK_SQL : "rowid"))
           .limit(inner_limit)
           .all
       end

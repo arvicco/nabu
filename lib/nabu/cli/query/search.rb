@@ -158,7 +158,8 @@ module Nabu
       determinatives fold to spaces, one transliterated word spans several
       tokens and the window reads tighter. --near composes with --lemma (the
       anchor then expands to the lemma's attested surface forms before the
-      NEAR: --lemma λέγω --near κύριος finds εἶπε near κύριος too), and with
+      NEAR: --lemma λέγω --near κύριος finds εἶπε near κύριος too; such hits
+      come in corpus order, unranked like every --lemma hit), and with
       --lang/--license/--limit. Cross-passage adjacency is OUT — the passage
       is the unit. --morph does not compose with --near (out of scope). Both
       matched terms are bracketed in the snippet, shown in the stored text
