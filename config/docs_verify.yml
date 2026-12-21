@@ -389,6 +389,16 @@ ignore:
     reason: sweeps whichever auto-policy sources the box enabled; no fixed fresh-box outcome to check
   - command: bin/nabu align "JON 2.1"
     reason: needs the first1k-greek, vulgate and eng-web growth shelves; the transcript is the reference box's seven-witness view
+  - command: ruby bin/nabu --help
+    reason: the Windows first-use form; proved on a Windows runner by .github/workflows/windows-install.yml, not by this macOS/Linux sandbox
+  - command: ruby bin/nabu enable cv-sardinian
+    reason: the Windows first-use form; proved on a Windows runner by .github/workflows/windows-install.yml, not by this macOS/Linux sandbox
+  - command: ruby bin/nabu sync cv-sardinian
+    reason: the Windows first-use form; proved on a Windows runner by .github/workflows/windows-install.yml, not by this macOS/Linux sandbox
+  - command: ruby bin/nabu search Sardigna
+    reason: the Windows first-use form; proved on a Windows runner by .github/workflows/windows-install.yml (the search must find a cv-sardinian passage)
+  - command: ruby bin/nabu status
+    reason: the Windows first-use form; proved on a Windows runner by .github/workflows/windows-install.yml, not by this macOS/Linux sandbox
   - block:
       page: docs/mcp.md
       contains: langchain_mcp_adapters
