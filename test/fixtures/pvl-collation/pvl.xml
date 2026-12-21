@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="pvl.rnc" type="application/relax-ng-compact-syntax"?>
+<!--
+    sja is a separate word (even when superscripted)
+    corrigenda from http://hudce7.harvard.edu/%7Eostrowski/pvl/pvlchanges.pdf as of 2017-12-09
+        still need to add NovgI readings from corrigenda page
+    že is a separate word, except for iže, jakože, etc. (even when superscripted)
+    white space is editorial, including word division, and including Bych, Shakh, and Likh,
+        to prioritize columnar alignment
+-->
+<pvl>
+    <block column="0" line="1">
+        <manuscripts>
+            <Lav>Се повѣсти времѧньны<sup>х</sup> лѣ<sup>т</sup>. <pageRef>1v</pageRef></Lav>
+            <Tro>се повѣсти временьныхъ лѣтъ <pageRef>51</pageRef></Tro>
+            <Rad>повесть временны<sup>х</sup> лѣтъ черноризца феѡдось<lb/>ева
+                <pageRef>1v</pageRef></Rad>
+            <Aka>Повѣсть временны<sup>х</sup> лѣтъ. черноризца феѡдосьев<problem>а</problem>.
+                    <pageRef>1r</pageRef></Aka>
+            <Ipa>повѣсть временныхъ лѣ<sup>т</sup>. че<lb/>рноризца федосьева
+                <pageRef>3a</pageRef></Ipa>
+            <Xle>Пѡвѣсти врѣменны<sup>х</sup> лѣ<sup>т</sup>. нестера черноризца.<lb/>
+                    фе<sup>д</sup>ѡ<sup>о</sup>сїева <pageRef>2r</pageRef></Xle>
+        </manuscripts>
+        <Bych>СЕ ПОВѢСТИ ВРЕМЯНЬНЫХЪ ЛѢТЪ,</Bych>
+        <Shakh>Се повѣсти временьныхъ лѣтъ,</Shakh>
+        <Likh>СЕ ПОВѢСТИ ВРЕМЯНЬНЫХ ЛѢТЪ,</Likh>
+        <paradosis>
+            <Ost>Повѣсть временьныхъ лѣтъ чьрноризьца Феодосиева</Ost>
+        </paradosis>
+    </block>
+    <block column="0" line="2">
+        <manuscripts>
+            <Lav>ѿкуду есть пошла</Lav>
+            <Tro>отъкуду есть пошла</Tro>
+            <Rad>монастырѧ печерьскаго, ѿкоуда е<sup>с</sup> пошла <lb/></Rad>
+            <Aka>манастырѧ печерьскаго. ѿкꙋда е<sup>с</sup> пошла</Aka>
+            <Ipa>мана<lb/>стырѧ печерьскаго. ѿку<lb/>ду есть пошла</Ipa>
+            <Xle>манастырѧ пе<sup>ч</sup>рскаго. ѿкоудоу е<sup>с</sup> по<lb/>шла</Xle>
+        </manuscripts>
+        <Bych>ОТКУДУ ЕСТЬ ПОШЛА</Bych>
+        <Shakh>отъкуду есть пошьла</Shakh>
+        <Likh>ОТКУДУ ЕСТЬ ПОШЛА</Likh>
+        <paradosis>
+            <Ost>манастыря печерьскаго, отъкуду есть пошьла</Ost>
+        </paradosis>
+    </block>
+    <block column="0" line="3">
+        <manuscripts>
+            <Lav>рускаꙗ земѧ. кто въ киевѣ нача первѣе кнѧ<problem>жи<sup>т</sup></problem></Lav>
+            <Tro>руская земля кто въ неи поча первое княжити</Tro>
+            <Rad>роус<sup>с</sup>каꙗ землѧ и кто в неи поча<sup>л</sup> первое кн҃жити. <lb/></Rad>
+            <Aka>рꙋ<sup>с</sup><problem>каꙗ</problem><lb/> землѧ кто в неи поча<sup>л</sup> первое
+                кнѧжити.</Aka>
+            <Ipa>рускаꙗ землѧ <lb/>
+                <marginalia>и хто в неи почалъ пѣрвѣе кнѧжи<sup>т</sup></marginalia>⁘</Ipa>
+            <Xle>роу<sup>с</sup>каа зе<sup>м</sup>лѧ и кто в неи поча<sup>л</sup> первое
+                    кнѧжѣ<sup>т</sup>.</Xle>
+        </manuscripts>
+        <Bych>РУСКАЯ ЗЕМЯ КТО ВЪ КИЕВѢ НАЧА ПЕРВѢЕ КНЯЖИТИ,</Bych>
+        <Shakh>Русьская земля, къто въ Кыевѣ нача пьрвѣе къняжити,</Shakh>
+        <Likh>РУСКАЯ ЗЕМЛЯ КТО ВЪ КИЕВѢ НАЧА ПЕРВѢЕ КНЯЖИТИ,</Likh>
+        <paradosis>
+            <Ost>русьская земля и къто въ неи почалъ пьрвѣе къняжити,</Ost>
+        </paradosis>
+    </block>
+    <block column="0" line="4">
+        <manuscripts>
+            <Lav>и ѿкуду рускаꙗ землѧ стала есть⁘</Lav>
+            <Tro>и отъкуду руская земля стала есть</Tro>
+            <Rad>
+                <omitted/>
+            </Rad>
+            <Aka>
+                <omitted/>
+            </Aka>
+            <Ipa>стала есть</Ipa>
+            <Xle>и ѿкоудоу роу<sup>с</sup>каа землѧ стала е<sup>с</sup>:</Xle>
+        </manuscripts>
+        <Bych>И ОТКУДУ РУСКАЯ ЗЕМЛЯ СТАЛА ЕСТЬ.</Bych>
+        <Shakh>и отъкуду русьская земля стала есть.</Shakh>
+        <Likh>И ОТКУДУ РУСКАЯ ЗЕМЛЯ СТАЛА ЕСТЬ</Likh>
+        <paradosis>
+            <Ost>и отъкуду Русьская земля стала есть.</Ost>
+        </paradosis>
+    </block>
+    <block column="1" line="1">
+        <manuscripts>
+            <Lav>се начнемъ повѣсть сию.</Lav>
+            <Tro>се начнемъ повѣсть сию</Tro>
+            <Rad>се начн<sup>м</sup>е повѣсть сию.</Rad>
+            <Aka>се на<lb/>чнемъ повѣсть сию.</Aka>
+            <Ipa>се начнемь по<lb/>вѣсть сию.</Ipa>
+            <Xle>Се начнемъ <lb/> повѣсть сїю.</Xle>
+        </manuscripts>
+        <Bych>Се начнемъ повѣсть сию.</Bych>
+        <Shakh>Се начьнѣмъ повѣсть сию.</Shakh>
+        <Likh>Се начнемъ повѣсть сию.</Likh>
+        <paradosis>
+            <Ost>Се начьнемъ повѣсть сию.</Ost>
+        </paradosis>
+    </block>
+    <block column="8" line="22">
+        <manuscripts>
+            <Lav>квасомъ оусниꙗны<sup>м</sup><sup>ь</sup>. <lb/> и возмуть на сѧ прутье</Lav>
+            <Tro>квасомъ уснияномъ и возмуть на ся прутье</Tro>
+            <Rad>мытелью и возмꙋть вѣтвие</Rad>
+            <Aka>мытелью. и во<lb/>змꙋтъ вѣтви</Aka>
+            <Ipa>мытелью. <lb/> и возмуть вѣникы.</Ipa>
+            <Xle>мытелїю. и възмоу<sup>т</sup> вѣникы</Xle>
+        </manuscripts>
+        <Bych>квасомъ уснияномь, и возмуть на ся прутье</Bych>
+        <Shakh>квасъмь усниянъмь, и възьмуть на ся прутие</Shakh>
+        <Likh>квасомъ усниянымь, и возмуть на ся прутье</Likh>
+        <paradosis>
+            <Ost>мытелью, и възьмуть <choice>
+                    <option>вѣтви</option>
+                    <option>вѣникы</option>
+                </choice></Ost>
+        </paradosis>
+    </block>
+    <block column="11" line="13/14">
+        <manuscripts>
+            <Lav>афетова. иже ж<sup>и</sup><lb/>оуть въ странахъ полунощныхъ.</Lav>
+            <Tro>афетова иже живуть на странахъ полунощныхъ</Tro>
+            <Rad>афетова. иже живоу<sup>т</sup> на страна<sup>х</sup>
+                <lb/> полунощны<sup>х</sup>.</Rad>
+            <Aka>афетова. иже живꙋть на строна<sup>х</sup> полꙋнощны<sup>х</sup>.</Aka>
+            <Ipa>афе<lb/>това. иже живуть на стра<lb/>нахъ полунощныхъ⁘<lb/></Ipa>
+            <Xle>
+                <omitted/>
+            </Xle>
+        </manuscripts>
+        <Bych>Афетова, иже живуть въ странахъ полунощныхъ.</Bych>
+        <Shakh>Афетова, иже живуть на странахъ полунощьныхъ.</Shakh>
+        <Likh>Афетова, иже живуть въ странахъ полунощныхъ.</Likh>
+        <paradosis>
+            <Ost>Афетова, иже живуть на странахъ полунощьныхъ.</Ost>
+        </paradosis>
+    </block>
+    <block column="20" line="12a">
+        <manuscripts>
+            <Lav>
+                <omitted/>
+            </Lav>
+            <Tro>
+                <omitted/>
+            </Tro>
+            <Rad>и прише<sup>д</sup> ко илмерю. и сроуби горо<sup>д</sup>къ на<sup>д</sup>
+                    волхово<sup>м</sup>. и</Rad>
+            <Aka>и прише<sup>д</sup> ко илмерю. и срꙋби городо<lb/>къ на<sup>д</sup> волховомъ.
+                и</Aka>
+            <Ipa>и <lb/> прише<sup>д</sup> къ ильмерю. и <lb/> сруби горо<sup>д</sup> надъ
+                    волхо<lb/>во<sup>м</sup>. и</Ipa>
+            <Xle>и прише<sup>д</sup> къ илмерю. и сроуби <lb/> горѡ<sup>д</sup> над
+                    волховѡ<sup>м</sup>. и</Xle>
+        </manuscripts>
+        <Bych/>
+        <Shakh/>
+        <Likh/>
+        <paradosis>
+            <Ost>и пришьдъ къ Ильмерю и съруби градъ надъ Волховомь и</Ost>
+        </paradosis>
+    </block>
+    <block column="31" line="22">
+        <manuscripts>
+            <Lav>
+                <omitted/>
+            </Lav>
+            <Tro>странѣ нашеи <textEnd/></Tro>
+            <Rad>странѣ нашеи. приходѧще роу<sup>с</sup> да витаю<sup>т</sup><lb/> оу</Rad>
+            <Aka>странѣ нашеи. прихо<lb/>дѧще рꙋ<sup>с</sup> да витаютъ оу</Aka>
+            <Ipa>странѣ нашеи. пр<sup>и</sup><lb/>ходѧщии русь да витаю<sup>т</sup><lb/> оу</Ipa>
+            <Xle>странѣ нашеи. приходѧщеи <lb/> роу<sup>с</sup> да витаю<sup>т</sup> оу</Xle>
+        </manuscripts>
+        <Bych>странѣ нашей; приходяще Русь да витають у</Bych>
+        <Shakh>странѣ нашеи; приходяще Русь да витають у</Shakh>
+        <Likh>странѣ нашей. Приходяще Русь да витают у</Likh>
+        <paradosis>
+            <Ost>странѣ нашеи; приходяще Русь да витають у</Ost>
+        </paradosis>
+    </block>
+    <block column="54" line="16">
+        <manuscripts>
+            <Lav>В лѣ<sup>т</sup>. ҂ѕ҃.у҃.н҃г. <lb/> В се же лѣто рекоша дружина</Lav>
+            <Rad>В лѣ<sup>т</sup> ҂ѕ҃.у҃.н҃г. в се же лѣ<sup>т</sup> рекоша дроужина
+                    <pageRef>27r</pageRef></Rad>
+            <Aka>В лѣ<sup>т</sup>. ҂ѕ҃.у҃.н҃г. в се же лѣто рекоша дрꙋжина</Aka>
+            <Ipa>В лѣто. ҂ѕ҃.у҃.н҃г⁘ <lb/> Ркоша дружина</Ipa>
+            <Xle>В лѣ<sup>т</sup> ҂ѕ҃.у҃.н҃г. рекоша <lb/> дроужина</Xle>
+            <Kom>в лѣто 6453 в то же лѣто ркоша дружина ко</Kom>
+            <Tol>в лѣто 6453 в то же лѣто рекоша дружина ко</Tol>
+        </manuscripts>
+        <Bych>В лѣто 6453. В се же лѣто рекоша дружина</Bych>
+        <Shakh>Въ лѣто 6453. Въ се же лѣто рекоша дружина</Shakh>
+        <Likh>В лѣто 6453. В се же лѣто рекоша дружина</Likh>
+        <paradosis>
+            <Ost>Въ лѣто 6453. Въ се же лѣто рекоша дружина</Ost>
+        </paradosis>
+    </block>
+    <block column="56" line="28">
+        <manuscripts>
+            <Lav>ны игоревы смр҃ти. <lb/> и повелѣ засыпати ꙗ живы.</Lav>
+            <Rad>ны игоревы смр҃ти. и повелѣ засыпа<lb/>ти а живы.</Rad>
+            <Aka>ны игоревы смр҃ти. и повелѣ засы<lb/>патї а живы.</Aka>
+            <Ipa>ны игоревы смѣ<lb/>рти. и повелѣ засыпати <lb/> ꙗ живы.</Ipa>
+            <Xle>на<sup>м</sup> игоревы смр҃ти. повелѣ <lb/> засыпати ѧ живы.</Xle>
+            <Kom>нам бысть игоревѣ смерти и кнꙗгынѣ олга повелѣ засыпати их живых</Kom>
+            <NAk>игоревѣ смѣрти и абие повелѣ засыпати живых</NAk>
+            <Tol>есть игоревѣ смѣрти и абие повелѣ засыпати живых</Tol>
+        </manuscripts>
+        <Bych>ны Игоревы смерти;” и повелѣ засыпати я живы,</Bych>
+        <Shakh>ны Игоревы съмьрти”. И повелѣ засыпати я живы,</Shakh>
+        <Likh>ны Игоревы смерти”. И повелѣ засыпати я живы,</Likh>
+        <paradosis>
+            <Ost>ны Игоревы съмьрти”. И повелѣ засыпати я живы,</Ost>
+        </paradosis>
+    </block>
+    <block column="131" line="11">
+        <manuscripts>
+            <Lav>погынуш<sub>а</sub>. <pb/> да аще быхо<sup>м</sup> имѣли потщань<lb/>е и
+                    <pageRef>45b</pageRef></Lav>
+            <Rad>погинꙋша. да аще быхо<sup>м</sup> имѣ<lb/>ли по<sup>д</sup>щание. и</Rad>
+            <Aka>погинꙋша. <lb/> да аще быхомъ имѣли подъщанїе. и</Aka>
+            <Ipa>погибнуша. <lb/> да аще быхомъ. и мы потща<lb/>ние и</Ipa>
+            <Xle>погыбноуша. да аще быхо<sup>м</sup> и мы <lb/> потъщанїе и</Xle>
+        </manuscripts>
+        <Bych>погынуша. Да аще быхомъ имѣли потщанье и</Bych>
+        <Shakh>погынуша. Да аще быхомъ имѣли потъщание и</Shakh>
+        <Likh>погынуша. Да аще быхом имѣли потщанье и</Likh>
+        <paradosis>
+            <Ost>погынуша. Да аще быхомъ имѣли потъщание и</Ost>
+        </paradosis>
+    </block>
+    <block column="132" line="1">
+        <manuscripts>
+            <Lav>ѡ оубьеньи борисовѣ⁘- <lb/></Lav>
+            <Rad>Ѡ оубь<lb/>ении борисовѣ.</Rad>
+            <Aka>О оубьенїи борисовѣ.</Aka>
+            <Ipa>
+                <omitted/>
+            </Ipa>
+            <Xle>
+                <omitted/>
+            </Xle>
+            <Kom>о убиении бориса и глѣба</Kom>
+            <NAk>о убьении бориса и глѣба</NAk>
+            <Tol>о убьении бориса и глѣба</Tol>
+        </manuscripts>
+        <Bych>О убьеньи Борисовѣ. <pageRef>129,7</pageRef></Bych>
+        <Shakh>О убиении Борисовѣ. <pageRef>168,1</pageRef></Shakh>
+        <Likh>О убьеньи Борисовѣ. <pageRef>90,9</pageRef></Likh>
+        <paradosis>
+            <Ost/>
+        </paradosis>
+    </block>
+    <block column="166" line="10">
+        <manuscripts>
+            <Lav><problem extent="4"/>. <pb/> дотиснувъ сѧ палцемь в чашю <lb/> бѣ бо
+                    <pageRef>56b</pageRef></Lav>
+            <Rad>пити. дотиснувъ <sup>с</sup>
+                <lb/> палцемъ в чашю. бѣ бо</Rad>
+            <Aka>пити. дотиснꙋв сѧ паль<lb/>цемъ оу чашꙋ. бѣ бо</Aka>
+            <Ipa>пити. дотиснувь сѧ <lb/> пал<problem>ц</problem>емь в <problem>ч</problem>ашю. бѣ
+                бо</Ipa>
+            <Xle>пити. дотисноув сѧ палце<sup>м</sup> в чашꙋ, <lb/> бѣ бѡ</Xle>
+            <Kom>пити дотькнувъ сꙗ палцемъ в чашю бѣ бо</Kom>
+            <NAk>другую доткнувъ сꙗ палцемъ в чашу бѣ бо</NAk>
+            <Tol>другую доткнувъ сꙗ палцемъ в чашу бѣ бо</Tol>
+        </manuscripts>
+        <Bych>пити, дотиснувъ ся палцемь в чашю, бѣ бо</Bych>
+        <Shakh>пити, дотиснувъ ся пальцьмь въ чашю; бѣ бо</Shakh>
+        <Likh>пити, дотиснувъ ся палцемь в чашю, бѣ бо</Likh>
+        <paradosis>
+            <Ost>пити, дотиснувъ ся пальцьмь въ чашю, бѣ бо</Ost>
+        </paradosis>
+    </block>
+    <block column="241" line="1">
+        <manuscripts>
+            <Lav><blank/></Lav>
+            <Rad>
+                <omitted/>
+            </Rad>
+            <Aka>
+                <omitted/>
+            </Aka>
+            <Ipa>
+                <omitted/>
+            </Ipa>
+            <Xle>
+                <omitted/>
+            </Xle>
+        </manuscripts>
+        <Bych>. . . . . . . . . . . . . . . . . . . . . . . . <marginalia>232,15</marginalia></Bych>
+        <Likh>. . . . . . . . . . . . . . . . . . . . . . . . <marginalia>153,7</marginalia></Likh>
+        <paradosis/>
+    </block>
+    <block column="281" line="7">
+        <manuscripts>
+            <Lav>половцѣ· и полонъ <lb/> ѡтѧша· В сеже лѣ<sup>т</sup> престави сѧ <lb/></Lav>
+            <Rad>половци· и поло<sup>н</sup> ѿꙗша:- <pb/> се<sup>ж</sup> лѣто престави <sup>с</sup>
+                <pageRef>152v</pageRef></Rad>
+            <Aka>по<lb/>ловци· и полонъ ѿꙗша:· В се·̏же лѣто престави <lb/> сѧ</Aka>
+            <Ipa>по<lb/>ловцѣ· до дунаꙗ· <lb/> поло<sup>н</sup> ѿꙗша <lb/> а половцѣ· <problem>а
+                    полонъ ѿꙗша</problem><marginalia>исъсѣкоша·</marginalia><lb/> в сеже лѣто
+                престави сѧ</Ipa>
+            <Xle>и побиша и<sup>х</sup>. а полѡнъ ѿѧша. В сеже лѣто пре<lb/>стави сѧ</Xle>
+        </manuscripts>
+        <Bych>Половцѣ, и полонъ от(ъ)яша. В се же лѣто престави ся</Bych>
+        <Shakh>Половьцѣ, и полонъ отъяша <marginalia>и угонивъше я до Дуная, полонъ отъяша, а
+                Половьцѣ искѣкоша</marginalia>. Въ сеже лѣто престави ся <note>assigned to 3rd
+                redaction</note></Shakh>
+        <Likh>половцѣ, и полонъ отъяша. В се же лѣто престави ся</Likh>
+        <paradosis>
+            <Ost>Половьцѣ, а полонъ отяша. Въ сеже лѣто престави ся</Ost>
+        </paradosis>
+    </block>
+    <block column="286" line="6">
+        <manuscripts>
+            <Lav>а и иже чтеть книгы сиꙗ· <lb/> то буди ми въ</Lav>
+            <Rad>а иже чтеть книги сиа то бꙋ<lb/>ди ми</Rad>
+            <Aka>
+                <end/>
+            </Aka>
+            <Ipa>
+                <omitted/>
+            </Ipa>
+            <Xle>
+                <omitted/>
+            </Xle>
+        </manuscripts>
+        <Bych>а иже чтеть книгы сия, то буди ми въ</Bych>
+        <Shakh>а иже чьтеть кънигы сия, тъ буди ми въ</Shakh>
+        <Likh>и иже чтеть книгы сия, то буди ми въ</Likh>
+        <paradosis>
+            <Ost>и иже чьтеть кънигы сия, тъ буди ми въ</Ost>
+        </paradosis>
+    </block>
+    <block column="286" line="7pp">
+        <manuscripts>
+            <Ipa>въ ·а҃і· дн҃ь· исходѧще се<lb/>му лѣту· и҃і⁘- <pageRef>99d,25</pageRef></Ipa>
+            <Xle>въ а҃і. дн҃ь. <pageRef>124r,22</pageRef></Xle>
+        </manuscripts>
+        <paradosis/>
+    </block>
+</pvl>

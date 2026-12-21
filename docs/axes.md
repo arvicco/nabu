@@ -59,7 +59,7 @@ registry currently tags to it.
 
 The Greco-Roman literary lane: the Perseus canons and First1KGreek, Diorisis, LSJ and Lewis & Short, the grc/lat treebanks, and the Vulgate wearing its Latin-literature hat beside its scripture one.
 
-**Members** (60): `abbott-smith`, `aio`, `analecta-hymnica`, `ashli`, `bailly`, `cgpg`, `cllg-freed`, `cllg-sc`, `comma`, `corpus-corporum`, `croala`, `csel`, `damos`, `dbbe`, `dfhg`, `dge`, `digiliblt`, `digiliblt-tei`, `diorisis`, `dprr`, `ducange`, `e-rara`, `ennius`, `first1k-greek`, `formulae-open`, `georges`, `glaux`, `glt`, `hypotactic`, `ig-cyprus`, `ircyr`, `irt`, `josephus-latin`, `lasla`, `latin-wordnet-circse`, `latin-wordnet-exeter`, `lexica`, `ligre`, `lila`, `matenagirk`, `mqdq`, `noscemus`, `openmgh`, `papygreek`, `pdlrefwk`, `pedecerto`, `perseus-greek`, `perseus-latin`, `perseus-latin-treebank`, `proiel`, `pta`, `sigla`, `stepbible-lexicons`, `suda-translations`, `ud`, `usep`, `vulgate`, `wellcome`, `wiktionary-grc`, `wiktionary-la`
+**Members** (61): `abbott-smith`, `aio`, `analecta-hymnica`, `ashli`, `bailly`, `cgpg`, `cllg-freed`, `cllg-sc`, `comma`, `corpus-corporum`, `croala`, `csel`, `damos`, `dbbe`, `dfhg`, `dge`, `digiliblt`, `digiliblt-tei`, `diorisis`, `dprr`, `ducange`, `e-rara`, `ennius`, `first1k-greek`, `formulae-open`, `georges`, `glaux`, `glossga`, `glt`, `hypotactic`, `ig-cyprus`, `ircyr`, `irt`, `josephus-latin`, `lasla`, `latin-wordnet-circse`, `latin-wordnet-exeter`, `lexica`, `ligre`, `lila`, `matenagirk`, `mqdq`, `noscemus`, `openmgh`, `papygreek`, `pdlrefwk`, `pedecerto`, `perseus-greek`, `perseus-latin`, `perseus-latin-treebank`, `proiel`, `pta`, `sigla`, `stepbible-lexicons`, `suda-translations`, `ud`, `usep`, `vulgate`, `wellcome`, `wiktionary-grc`, `wiktionary-la`
 
 ### romance
 
@@ -67,7 +67,7 @@ The Greco-Roman literary lane: the Perseus canons and First1KGreek, Diorisis, LS
 
 The Latin-to-vernacular continuum: CroALa's medieval and neo-Latin opens the desk; late-antique prose, the MGH critical editions, and the Old French treebanks and texts join as their shelves land.
 
-**Members** (51): `analecta-hymnica`, `aranese`, `bdcamoes`, `bfm`, `biblia-medieval`, `bim-sahcoba`, `cantigas`, `cantus`, `cometa`, `comma`, `corpus-corporum`, `croala`, `ctilc`, `cv-sardinian`, `derom`, `digiliblt`, `digiliblt-tei`, `disco`, `divinum-officium`, `ducange`, `e-rara`, `formulae-open`, `gregobase`, `hab-edoc`, `hrcak-marulana`, `josephus-latin`, `littre`, `llct1`, `lo-congres`, `mazarinades`, `meloniromance`, `memis`, `nb-no`, `noscemus`, `openmgh`, `osta`, `pleias-french-books`, `saenkoromance`, `salom`, `sdhk`, `socinian-letters`, `theatre-classique`, `typikon-bible`, `ud`, `wellcome`, `wiktionary-ca`, `wiktionary-frm`, `wiktionary-fro`, `wiktionary-oc`, `wiktionary-osp`, `wiktionary-pro`
+**Members** (52): `analecta-hymnica`, `aranese`, `bdcamoes`, `bfm`, `biblia-medieval`, `bim-sahcoba`, `cantigas`, `cantus`, `cometa`, `comma`, `corpus-corporum`, `croala`, `ctilc`, `cv-sardinian`, `derom`, `digiliblt`, `digiliblt-tei`, `disco`, `divinum-officium`, `ducange`, `e-rara`, `formulae-open`, `geste`, `gregobase`, `hab-edoc`, `hrcak-marulana`, `josephus-latin`, `littre`, `llct1`, `lo-congres`, `mazarinades`, `meloniromance`, `memis`, `nb-no`, `noscemus`, `openmgh`, `osta`, `pleias-french-books`, `saenkoromance`, `salom`, `sdhk`, `socinian-letters`, `theatre-classique`, `typikon-bible`, `ud`, `wellcome`, `wiktionary-ca`, `wiktionary-frm`, `wiktionary-fro`, `wiktionary-oc`, `wiktionary-osp`, `wiktionary-pro`
 
 ### epigraphy
 
@@ -83,7 +83,7 @@ Documentary corpora at the artifact grain: papyri, the Latin/Greek and Levantine
 
 Old Church Slavonic and its daughters: the OCS/Old Russian treebanks, the gospel and monument corpora, Freising, the Slovenian historical lane with PriLit's earliest narrative prose (1643–1866), Balkan damaskini, and the Church Slavonic dictionary shelves.
 
-**Members** (48): `archiv-slav-phil`, `bg-wikisource`, `birchbark`, `ccmh`, `comenius`, `cs-wikisource`, `damaskini`, `elektire`, `elizabeth-bible`, `eltec-srp`, `freising`, `gams-zrcalo`, `goo300k`, `hr-wikisource`, `hrcak-marulana`, `imp`, `kdsp`, `korba`, `korpus16`, `litopys`, `mdz-protestant`, `mk-wikisource`, `pl-wikisource`, `ponomar`, `prague-bible-1488`, `prilit`, `proiel`, `ru-wikisource`, `scat`, `scripta-bulgarica`, `senie`, `sl-lexica`, `sl-wikisource`, `slavistics-pd`, `slouniki-nasovic`, `sr-wikisource`, `torot`, `typikon-bible`, `ud`, `uk-wikisource`, `vuk-danicic`, `wiktionary-cu`, `wiktionary-orv`, `wiktionary-sh`, `wiktionary-zle-ort`, `wiktionary-zlw-ocs`, `wiktionary-zlw-opl`, `wiktionary-zlw-osk`
+**Members** (50): `archiv-slav-phil`, `bg-wikisource`, `birchbark`, `ccmh`, `comenius`, `cs-wikisource`, `damaskini`, `elektire`, `elizabeth-bible`, `eltec-srp`, `freising`, `gams-zrcalo`, `goo300k`, `hr-wikisource`, `hrcak-marulana`, `imp`, `kdsp`, `korba`, `korpus16`, `litopys`, `mdz-protestant`, `mk-wikisource`, `old-serbian-diac`, `pl-wikisource`, `ponomar`, `prague-bible-1488`, `prilit`, `proiel`, `pvl-collation`, `ru-wikisource`, `scat`, `scripta-bulgarica`, `senie`, `sl-lexica`, `sl-wikisource`, `slavistics-pd`, `slouniki-nasovic`, `sr-wikisource`, `torot`, `typikon-bible`, `ud`, `uk-wikisource`, `vuk-danicic`, `wiktionary-cu`, `wiktionary-orv`, `wiktionary-sh`, `wiktionary-zle-ort`, `wiktionary-zlw-ocs`, `wiktionary-zlw-opl`, `wiktionary-zlw-osk`
 
 ### germanic
 
@@ -131,7 +131,7 @@ The cross-language scripture hat: the Masoretic shelves and the Scrolls, the Gre
 
 The Hebrew-and-Aramaic language desk beside the cross-language biblical hat: OSHB, BHSA, DSS, SDBH and the lexicon shelf, the Sefaria Targums, the bridging crosswalk, and IIP's inscriptions of Israel/Palestine.
 
-**Members** (32): `bdb-aramaic`, `bdb-full`, `ben-yehuda`, `ben-yehuda-dictionary`, `bhsa`, `bridging`, `dicta-bavli`, `dicta-library`, `digital-mishnah`, `dss`, `dtucph-sp`, `elephantine`, `etcbc-targum`, `extrabiblical`, `hebrew-lexicon`, `hexapla`, `iip`, `jastrow`, `klein`, `krupnik`, `levita-animadversions`, `mam`, `oshb`, `pgp-geniza`, `sdbh`, `sefaria`, `sefaria-lexicons`, `sefer-hashorashim`, `stepbible-lexicons`, `stepbible-tahot`, `ud`, `wiktionary-arc`
+**Members** (33): `bdb-aramaic`, `bdb-full`, `ben-yehuda`, `ben-yehuda-dictionary`, `bhsa`, `bridging`, `dicta-bavli`, `dicta-library`, `digital-mishnah`, `digital-mishnah-tosefta`, `dss`, `dtucph-sp`, `elephantine`, `etcbc-targum`, `extrabiblical`, `hebrew-lexicon`, `hexapla`, `iip`, `jastrow`, `klein`, `krupnik`, `levita-animadversions`, `mam`, `oshb`, `pgp-geniza`, `sdbh`, `sefaria`, `sefaria-lexicons`, `sefer-hashorashim`, `stepbible-lexicons`, `stepbible-tahot`, `ud`, `wiktionary-arc`
 
 ### syriac
 
@@ -155,7 +155,7 @@ The Ethiopic (Gǝʿǝz) desk in the Oriental-Christian neighborhood: the Beta ma
 
 The OpenITI lane: premodern Arabic and Persian literature at corpus scale — Quran and hadith, history and biography, law and falsafa, the dīwāns and adab — with the Persian shelf (Ḥāfiẓ, Ibn Sīnā) riding the same Arabic-script fold that makes ara/fas cross-searchable — and DiCCAS, disaster accounts excerpted from ten classical sources with catastrophe terminology tagged — and the KITAB text-reuse instrument: upstream-computed reuse edges joining the held OpenITI books pairwise on the intertext desk.
 
-**Members** (17): `althurayya`, `corpus-coranicum`, `corpus-coranicum-manuscripts`, `corpus-coranicum-variants`, `diccas`, `hawramani-lexicon`, `kitab`, `kitab-reuse`, `lane-lexicon`, `makhzan`, `ociana`, `openiti`, `ottoman-ocr`, `pgp-geniza`, `quranic-corpus`, `tanzil`, `wiktionary-ar`
+**Members** (18): `althurayya`, `corpus-coranicum`, `corpus-coranicum-manuscripts`, `corpus-coranicum-variants`, `diccas`, `glossga`, `hawramani-lexicon`, `kitab`, `kitab-reuse`, `lane-lexicon`, `makhzan`, `ociana`, `openiti`, `ottoman-ocr`, `pgp-geniza`, `quranic-corpus`, `tanzil`, `wiktionary-ar`
 
 ### hittite
 
@@ -187,7 +187,7 @@ The Egyptian-Coptic continuum: the TLA corpora and word list (tla-hf, aes, aed),
 
 The Iranian-language lane, Zoroastrian canon at its heart: the TITUS Avesta (Old Iranian liturgy — grant-gated private research, not a public holding) and the Old Persian of the Achaemenid royal inscriptions, which ride the ORACC and CDLI cuneiform shelves whole — their trilinguals' Old Persian column the desk's shared lane with the tablet world — classical Persian literature (Hafez's Divan with its aligned English, perseus-farsilit) — and the Middle Iranian east: Skjærvø's British Library Khotanese editions, the Invisible East catalog's Khotanese/Sogdian/Bactrian/Judeo-Persian documents, and the trilingual ŠKZ inscription with its Parthian and Middle Persian columns.
 
-**Members** (11): `bartholomae`, `cdli`, `ganjoor`, `iedc`, `oracc`, `perseus-farsilit`, `shkz`, `skjaervo-khotanese`, `wiktionary-fa`, `wiktionary-ira-pro`, `wiktionary-peo`
+**Members** (14): `bartholomae`, `cab-corpus`, `cab-manuscripts`, `cdli`, `ganjoor`, `iedc`, `openampd`, `oracc`, `perseus-farsilit`, `shkz`, `skjaervo-khotanese`, `wiktionary-fa`, `wiktionary-ira-pro`, `wiktionary-peo`
 
 ### indic
 

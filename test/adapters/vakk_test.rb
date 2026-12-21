@@ -194,6 +194,19 @@ module Adapters
       end
     end
 
+    # A page file the platform cannot name (Windows refuses a colon, a
+    # trailing dot, PRN …; here a name past the 255-byte limit): no stray
+    # .tmp is left, and the failure is a FetchError naming the file. Pages
+    # written before it stay — the crawl's resumable cache, each one whole.
+    def test_a_page_file_the_platform_cannot_name_leaves_no_partial_file
+      Dir.mktmpdir do |dir|
+        path = File.join(dir, "texts", "1535-Koell", "p#{'x' * 300}.html.gz")
+        error = assert_raises(Nabu::FetchError) { quiet_adapter.send(:write_gz!, path, "<html></html>") }
+        assert_includes error.message, File.basename(path)
+        assert_empty Dir.glob("**/*.tmp", base: dir)
+      end
+    end
+
     def test_an_empty_index_aborts
       stub_request(:get, INDEX).to_return(status: 200,
                                           body: "<html><table id=\"tekstid\"><tbody></tbody></table></html>")

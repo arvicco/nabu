@@ -60,8 +60,9 @@ module Nabu
       # formatting and tty decisions here. Progress goes to $stderr (final counts
       # go to $stdout via `say`, so scripts piping stdout are unaffected). When
       # $stderr is a tty: git output streams raw (its own \r overwrites the line)
-      # and a \r-updating "loading…" counter refreshes each tick. Non-tty: no git
-      # streaming (callbacks stay nil) and one plain line per 100 documents.
+      # and a \r-updating "loading…" counter refreshes each tick. Non-tty: fetch
+      # output only as complete lines (#plain_fetch_line — no git counters, no
+      # \r ticks) and one plain line per 100 documents.
       # Under supervised_index_write every reporter is TEED into the index
       # watcher's heartbeat (Nabu::IndexWatcher.tee) — the ticks the
       # watcher's stall clock reads.
@@ -70,7 +71,7 @@ module Nabu
         state = { stage: nil, started: nil, processed: 0, errored: 0, last: 0 }
         @progress_state = state
         reporter = Nabu::ProgressReporter.new(
-          on_fetch_line: tty ? ->(line) { $stderr.print(line) } : nil,
+          on_fetch_line: tty ? ->(line) { $stderr.print(line) } : plain_fetch_line,
           on_load_tick: load_tick(tty, state),
           on_stage: stage_tick(tty, state),
           on_note: progress_note(state),
@@ -78,6 +79,22 @@ module Nabu
           on_statement: statement_ticker(tty)
         )
         @watch_tee ? @watch_tee.call(reporter) : reporter
+      end
+
+      # Fetch lines off a terminal (a detached run's log, a pipe): only
+      # complete lines, each as the text left after its last \r overwrite,
+      # the line-erase dropped. The \r ticks and git's in-place counters
+      # are terminal-only and never reach a log; a crawl's per-project
+      # closing lines do (the Oracc English-page crawl showed nothing in a
+      # detached run's log while the sink was terminal-only).
+      def plain_fetch_line
+        lambda do |line|
+          text = line.to_s
+          next unless text.end_with?("\n")
+
+          last = text.chomp.split("\r").last.to_s.gsub("\e[K", "")
+          $stderr.print("#{last}\n") unless last.strip.empty?
+        end
       end
 
       # Work inside ONE long statement (ProgressReporter#statement — the

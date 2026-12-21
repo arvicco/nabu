@@ -200,6 +200,33 @@ module Store
       assert_equal 2, row[:passage_count]
     end
 
+    # The surface-form table (Store::LemmaForms) rides the same switch:
+    # both apply paths leave it equal to a wholesale derivation.
+    def test_update_frequencies_adds_the_silver_surface_forms
+      doc = make_document
+      make_passage(doc, urn: "urn:d:1:1")
+      make_passage(doc, urn: "urn:d:1:2", sequence: 1)
+      rebuild_gold!
+      shelve(urn: "urn:d:1:1", tokens: [%w[fronte frons NOUN], %w[Fronte frons NOUN]])
+      shelve(urn: "urn:d:1:2", tokens: [%w[frontibus frons NOUN]])
+      table = @fulltext[:lemma_forms]
+      forms = -> { table.order(:lemma_folded, :form_folded).select_map(%i[form_folded passage_count]) }
+
+      apply!(update_frequencies: true)
+      assert_equal [["fronte", 1], ["frontibus", 1]], forms.call
+      incremental = forms.call
+      Nabu::Store::LemmaForms.rebuild!(@fulltext)
+      assert_equal forms.call, incremental
+
+      lemmas.where(tier: "silver").delete
+      Nabu::Store::LemmaForms.rebuild!(@fulltext)
+      cache = Nabu::Store::SilverLemmaCache.new(path: File.join(@tmpdir, "cache.sqlite3"))
+      cache.build!(shelf: @shelf)
+      Nabu::Store::SilverLemmaIndexer.apply_cached!(catalog: @catalog, fulltext: @fulltext, cache: cache,
+                                                    update_frequencies: true)
+      assert_equal incremental, forms.call
+    end
+
     def test_urns_scope_restricts_the_pass
       doc = make_document
       make_passage(doc, urn: "urn:d:1:1")
@@ -295,6 +322,20 @@ module Store
         end
       end
       assert_equal before, index_names.call, "indexes restored by ensure"
+    end
+
+    # A file built before the postings index still carries the single
+    # lemma_folded index: the bulk-apply window leaves it in the new shape.
+    def test_cycle_lemma_indexes_moves_a_legacy_file_to_the_postings_index
+      rebuild_gold!
+      @fulltext.drop_index(:passage_lemmas, Nabu::Store::Indexer::LEMMA_POSTINGS_COLUMNS,
+                           name: Nabu::Store::Indexer::LEMMA_POSTINGS_INDEX)
+      @fulltext.add_index(:passage_lemmas, :lemma_folded)
+      refute Nabu::Store::Indexer.lemma_postings_index?(@fulltext)
+
+      Nabu::Store::Indexer.cycle_lemma_indexes(@fulltext) { nil }
+      assert Nabu::Store::Indexer.lemma_postings_index?(@fulltext)
+      refute_includes @fulltext.indexes(:passage_lemmas).keys, Nabu::Store::Indexer::LEGACY_LEMMA_INDEX
     end
 
     # The v1 lemma shape is retired: the projection refuses a pre-v2 lemma

@@ -229,6 +229,39 @@ class InessFetchTest < Minitest::Test
     refute Dir.exist?(@attic), "aborted -> no attic writes"
   end
 
+  # A document id the platform cannot name a file after (Windows refuses
+  # a colon, a trailing dot, PRN …; here a name past the 255-byte limit,
+  # which every platform refuses): the write fails mid-tree. The tree must
+  # stay byte-unchanged — no half-landed sync, no stray .tmp, the old
+  # ledger standing — and the failure is this class's Error, naming the
+  # file, so the adapter reports it as a fetch failure.
+  def test_a_file_the_platform_cannot_create_leaves_the_tree_byte_unchanged
+    stub_happy_path
+    sync!
+    before = tree_bytes
+
+    unnameable = "Bad#{'x' * 300}"
+    stub_session
+    stub_resources
+    stub_documents(PAMPHILUS, ["Ch. 1", unnameable])
+    stub_documents(EDDA, ["Alvíssmál"])
+    stub_sentences(PAMPHILUS, "Ch. 1", "#{@pamphilus_xml}<!-- revised -->")
+    stub_sentences(PAMPHILUS, unnameable, @pamphilus_xml)
+    stub_sentences(EDDA, "Alvíssmál", "#{@edda_xml}<!-- revised -->")
+
+    error = assert_raises(Nabu::InessFetch::Error) { sync! }
+
+    assert_includes error.message, "#{unnameable}.xml"
+    assert_equal before, tree_bytes, "a refused file name lands nothing"
+  end
+
+  def tree_bytes
+    Dir.glob("**/*", File::FNM_DOTMATCH, base: @dir).sort.to_h do |rel|
+      path = File.join(@dir, rel)
+      [rel, File.file?(path) ? File.binread(path) : :dir]
+    end
+  end
+
   # --- loud failures -------------------------------------------------------
 
   def test_a_missing_session_id_raises_with_the_actual_shape

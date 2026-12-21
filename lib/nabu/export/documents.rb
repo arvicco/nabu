@@ -7,6 +7,7 @@ require_relative "../lects"
 require_relative "../query/catalog_join"
 require_relative "../store/lect_facets"
 require_relative "../query/language_aliases"
+require_relative "../query/shelf_names"
 
 module Nabu
   module Export
@@ -64,7 +65,8 @@ module Nabu
         Column.new(name: "not_after", description: "envelope upper bound, same convention"),
         Column.new(name: "date_precision", description: "the dating lane's precision marker, verbatim"),
         Column.new(name: "date_class",
-                   description: "artifact (the source's own date of the object/witness), composition " \
+                   description: "artifact (the source's own date of the object/witness), attributed " \
+                                "(a reference work's date of the object, never the source's own), composition " \
                                 "(the work's composition era), edition (a print year) or silver (a model/tool " \
                                 "estimate, only where no upstream date exists)"),
         Column.new(name: "date_basis", description: "the extractor lane that minted the envelope (axis_source)"),
@@ -143,7 +145,8 @@ module Nabu
         unknown = @sources - known
         return if unknown.empty?
 
-        raise Error, "unknown source #{unknown.first.inspect} — the catalog holds: #{known.join(', ')}"
+        # The nearest held names, never the whole library (ShelfNames).
+        raise Error, Query::ShelfNames.new(catalog: @catalog).unknown_message(unknown.first, kinds: %i[source])
       end
 
       def scoped(license_classes)

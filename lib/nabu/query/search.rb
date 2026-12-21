@@ -4,6 +4,7 @@ require_relative "../lects"
 require_relative "../languages"
 require_relative "../normalize"
 require_relative "../store/indexer"
+require_relative "../store/loan_index"
 require_relative "../tibetan_words"
 require_relative "../adapters/buckwalter"
 require_relative "catalog_join"
@@ -471,19 +472,56 @@ module Nabu
         @rank_note = nil
         @meter_note = nil
         @place_note = nil
-        rows = visible_passages(lang: lang, license: license, from: from, to: to,
-                                place: place_resolution(place),
-                                facets: facets, source: source, sources: sources, loans: loans,
-                                meter: meter, meter_pattern: meter_pattern,
-                                script: script_code(script), within: within_spec(within),
-                                date_basis: Nabu::Query::DateBasis.parse(date_basis),
-                                **lect_filter(lect))
-               .order(Sequel[:passages][:id])
-               .select(*catalog_columns)
-               .limit(limit)
-               .all
+        posted = loans && loans_posted?(source)
+        dataset = visible_passages(lang: lang, license: license, from: from, to: to,
+                                   place: place_resolution(place),
+                                   facets: facets, source: source, sources: sources, loans: (loans unless posted),
+                                   meter: meter, meter_pattern: meter_pattern,
+                                   script: script_code(script), within: within_spec(within),
+                                   date_basis: Nabu::Query::DateBasis.parse(date_basis),
+                                   **lect_filter(lect))
+                  .order(Sequel[:passages][:id])
+                  .select(*catalog_columns)
+        rows = posted ? loan_posting_page(dataset, loans, limit) : dataset.limit(limit).all
         note_meter(meter, meter_pattern, empty: rows.empty?)
         rows.map { |row| build_result(row, "", exact: false, word: false) }
+      end
+
+      # The loans posting's read grain: passage ids per catalog probe.
+      # const: engine knob — one primary-key range slice of the posting;
+      # 56,581 grc passages (2026-12-21) walk in at most a dozen probes
+      LOAN_POSTING_SLICE = 5_000
+
+      # Whether the precompiled loans posting (Store::LoanIndex) serves
+      # this browse: built and non-empty, and — on one shelf — holding
+      # that shelf's rows (a shelf outside its roster keeps the in-place
+      # read, bounded to the shelf).
+      def loans_posted?(source)
+        return Store::LoanIndex.populated?(@catalog) if source.nil?
+
+        source_id = @catalog[:sources].where(slug: source).get(:id)
+        !source_id.nil? && Store::LoanIndex.covers_source?(@catalog, source_id)
+      end
+
+      # The term-less loans browse off the posting: the code's passage ids
+      # in passage order, a slice at a time, each slice intersected with
+      # the browse's other filters (+dataset+, already corpus-ordered)
+      # until the page fills or the posting ends. Same page as the
+      # in-place read: corpus order, the same filters. +slice+ overrides
+      # LOAN_POSTING_SLICE (tests pin the multi-slice walk).
+      def loan_posting_page(dataset, code, limit, slice: LOAN_POSTING_SLICE)
+        rows = []
+        after = 0
+        while rows.size < limit
+          ids = Store::LoanIndex.passage_ids(@catalog, code: code, after: after, limit: slice)
+          break if ids.empty?
+
+          rows.concat(dataset.where(Sequel[:passages][:id] => ids).limit(limit - rows.size).all)
+          break if ids.size < slice
+
+          after = ids.last
+        end
+        rows
       end
 
       # The filter-first mode (P75 C-10, owner-ruled: guard-sampled search

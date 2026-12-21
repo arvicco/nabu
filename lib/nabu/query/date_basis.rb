@@ -11,7 +11,11 @@ module Nabu
     # artifact/typed date (a findspot dating, a manuscript origDate; a
     # catalog that predates 058 still holds NULL for it, and every reader
     # coalesces); "composition" is attributed author-era dating
-    # (the aggressive-mining law's own labeled class); "edition" is a
+    # (the aggressive-mining law's own labeled class); "attributed" is a
+    # date of the object that a third-party reference work assigns — never
+    # the holding source's claim nor the library's (the Gregory–Aland
+    # reference table's manuscript dates: config/gregory_aland_dates.yml,
+    # date_raw naming the list); "edition" is a
     # print/edition year that must never masquerade as the text's dating
     # (P109-4); "silver" is a model/tool ESTIMATE projected from the
     # local-dates shelf (Store::SilverDates — never an upstream claim, and
@@ -23,8 +27,8 @@ module Nabu
     # `search --date-basis` filters on the class of a document's PRIMARY
     # dated row — the one `nabu show` renders and `export documents
     # --with-axes` ships: document grain, at least one bound, ranked by
-    # class (RANK: composition, then artifact, then edition, then the
-    # silver estimate — a work's composition date is its date wherever one
+    # class (RANK: composition, then artifact, then attributed, then
+    # edition, then the silver estimate — a work's composition date is its date wherever one
     # exists, and a print year or an estimate never outranks an upstream
     # date of the text), then the earliest by coalesce(not_before,
     # not_after), then row id. The holdout discipline for dating research
@@ -32,18 +36,19 @@ module Nabu
     # only an estimate dates.
     module DateBasis
       ARTIFACT = "artifact"
+      ATTRIBUTED = "attributed"
       COMPOSITION = "composition"
       EDITION = "edition"
       SILVER = "silver" # Store::SilverDates::DATE_CLASS (pinned by test)
       SILVER_AXIS_SOURCE = "silver-dates" # Store::SilverDates::AXIS_SOURCE (pinned by test)
 
-      KNOWN = [ARTIFACT, COMPOSITION, EDITION, SILVER].freeze
+      KNOWN = [ARTIFACT, ATTRIBUTED, COMPOSITION, EDITION, SILVER].freeze
 
       # The primary-row rank per class (lower wins). Silver is ranked by
       # its LANE (Store::SilverDates::AXIS_SOURCE), as before the class
       # rank existed, so an estimate can never outrank an upstream row
       # whatever class it carries.
-      RANK = { COMPOSITION => 0, ARTIFACT => 1, EDITION => 2, SILVER => 3 }.freeze
+      RANK = { COMPOSITION => 0, ARTIFACT => 1, ATTRIBUTED => 2, EDITION => 3, SILVER => 4 }.freeze
 
       module_function
 
@@ -60,6 +65,7 @@ module Nabu
         klass = Sequel.function(:coalesce, axes[:date_class], ARTIFACT)
         Sequel.case([[{ axes[:axis_source] => SILVER_AXIS_SOURCE }, RANK.fetch(SILVER)],
                      [{ klass => COMPOSITION }, RANK.fetch(COMPOSITION)],
+                     [{ klass => ATTRIBUTED }, RANK.fetch(ATTRIBUTED)],
                      [{ klass => EDITION }, RANK.fetch(EDITION)]], RANK.fetch(ARTIFACT))
       end
 

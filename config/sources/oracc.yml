@@ -68,6 +68,24 @@ oracc:
                    # 344 + 89 + 156 + 103 + 667 + 45 + 129, less missing
                    # pages; edlex lists 13, all deferred or text-less, so
                    # its fragments are fetched and skipped by rule).
+                   # 2026-12 the Assyrian royal inscriptions, extended to
+                   # 120: riao/ria1–ria5 (the Royal Inscriptions of
+                   # Assyria online, Parts 1–5), rinap/rinap3 (Sennacherib),
+                   # rinap/rinap4 (Esarhaddon) and atae/edubba10 (Edubba
+                   # 10, the domestic wing of the North-West Palace at
+                   # Kalhu) — the text owners behind the tsae and
+                   # atae/kalhu portals; all CC0 verbatim in each zip's
+                   # metadata.json (2026-12-21). edubba10 DEFERS to the
+                   # held atae/ctn2 for ND 487 (CTN 2 248 = Edubba 10 15,
+                   # the same transliteration). EXPECTED SYNC DELTAS
+                   # (owner-fired, no wired flip): ≈41 MB of new zips;
+                   # 1,402 texts discovered, of which 215 no-content
+                   # skeletons parse-skip as catalog-only, so ≈1,187 new
+                   # tablet docs (ria1 130, ria2 183, ria3 100, ria4 133,
+                   # ria5 171, rinap3 238, rinap4 178, edubba10 54) + up
+                   # to 1,197 crawled -en siblings (tr-en: 130 +
+                   # 183 + 99 + 143 + 173 + 238 + 177 + 54, less missing
+                   # pages).
   # Per-project HTTP zips (the first non-git fetch path); re-syncing is an
   # owner decision, not a scheduled one.
   sync_policy: manual

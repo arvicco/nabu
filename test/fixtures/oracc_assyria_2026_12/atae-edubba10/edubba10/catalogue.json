@@ -1,0 +1,53 @@
+{
+ "type": "catalogue",
+ "project": "atae/edubba10",
+ "source": "http://oracc.org/atae/edubba10",
+ "license": "This data is released under the CC0 license",
+ "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "more-info": "http://oracc.org/doc/opendata/",
+ "UTC-timestamp": "2023-03-20T11:20:17",
+ "members": {
+  "P471642": {
+   "langs": "0x08000000",
+   "project": "edubba10",
+   "id_text": "P471642",
+   "primary_publication": "Edubba 10 15",
+   "museum_no": "BM 132001",
+   "provenience": "Nimrud (Kalhu)",
+   "pleiades_id": "894019",
+   "pleiades_coord": "[43.3275,36.099167]",
+   "excavation_no": "ND 00487",
+   "archive": "009 - Northwest Palace, Room 57",
+   "atae_attribution": "Adapted from A.Y Ahmad and J.N. Postgate, Archives from the Domestic Wing of the North-West Palace at Kalhu/Nimrud (Edubba 10), 2007, by Jamie Novotny and Aurora Galzerino (2021) for the Munich Open-access Cuneiform Corpus Initiative (MOCCI), which is funded by LMU Munich and the Alexander von Humboldt Foundation at the Historisches Seminar - Abteilung Alte Geschichte of Ludwig-Maximilians-Universität München. The online edition is released under the Creative Commons Attribution Share-Alike license 3.0.",
+   "cite_as": "Please cite this page as http://oracc.org/atae/P471642/.",
+   "collection": "British Museum, London, UK",
+   "composite_witness": "witness",
+   "credits": "Adapted from A.Y Ahmad and J.N. Postgate, Archives from the Domestic Wing of the North-West Palace at Kalhu/Nimrud (Edubba 10), 2007, by Jamie Novotny and Aurora Galzerino (2021) for the Munich Open-access Cuneiform Corpus Initiative (MOCCI), which is funded by LMU Munich and the Alexander von Humboldt Foundation at the Historisches Seminar - Abteilung Alte Geschichte of Ludwig-Maximilians-Universität München. The online edition is released under the Creative Commons Attribution Share-Alike license 3.0. Please cite this page as http://oracc.org/atae/P471642/.",
+   "date_of_origin": "00.000.00.00",
+   "designation": "Edubba 10 15",
+   "dialect": "Neo-Assyrian",
+   "findspot_square": "Northwest Palace, Room 57",
+   "genre": "Legal Transaction",
+   "has_date": "yes, but date completely destroyed",
+   "language": "Akkadian",
+   "last_mod_by": "Tushingham",
+   "last_modified": "02.11.2021",
+   "list_name": "atae/edubba10:P471642",
+   "material": "clay",
+   "object_type": "tablet",
+   "period": "Neo-Assyrian",
+   "script": "Neo-Assyrian",
+   "script_remarks": "inscribed",
+   "script_type": "Cuneiform",
+   "ch_no": "01",
+   "ch_name": "Archives from the Domestic Wing of the North-West Palace at Kalhu/Nimrud",
+   "ch_num_name": "01 (Archives from the Domestic Wing of the North-West Palace at Kalhu/Nimrud)",
+   "trans": [
+    "en"
+   ]
+  }
+ },
+ "summaries": {
+  "P471642": "<p id=\"P471642\">atae/edubba10:P471642 = Edubba 10 15. Neo-Assyrian Nimrud (Kalhu) (Legal Transaction)</p>"
+ }
+}

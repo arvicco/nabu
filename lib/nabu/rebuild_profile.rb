@@ -67,6 +67,7 @@ module Nabu
       kind_axis: "kind axis",             # P99: the kind projection + stats
       passage_facets: "passage facets",   # the passage-grain facet projection
       entity_index: "entity index",       # the inline-entity name index
+      loan_index: "loan index",           # the loans posting (loan-origin codes per passage)
       entry_facets: "entry facets",       # the dictionary-entry facet projection
       hiero_postings: "hiero postings",   # P103: the AED per-text glyph census
       sign_concordances: "sign concordances", # the OSL 00etc concordances on the sign ids
@@ -91,6 +92,7 @@ module Nabu
       glosses: "token-gloss lane",        # the token-gloss word rows
       annotations: "annotations lane",    # declared searchable annotation layers
       gloss_lines: "gloss-lines lane",    # passage-grain token-gloss lines
+      meaning: "meaning lane",            # dictionary glosses + leading senses
       lemma_rollups: "lemma rollups",     # P121-2: lemma/curve/mix rollups
       links: "links re-mine",             # P70-3b: the re-derived links instrument
       analyze: "analyze", # P42-4: the bounded post-rebuild ANALYZE (catalog + index)

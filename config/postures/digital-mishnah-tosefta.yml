@@ -1,0 +1,16 @@
+sources:
+  digital-mishnah-tosefta:   # 02-sources row 601
+    # kind machine-postured — kind_map.yml metadata genre "Tosefta" → scripture (the sefaria
+    # "Tosefta" fold).
+    # lect machine-postured — lect_overrides.yml hbo → heb:rab (certain): the Tosefta is a
+    # tannaitic compilation, Rabbinic Hebrew like the Mishnah it accompanies.
+    dating: {posture: undatable, note: "the asset carries no date: S00040.xml's header names
+        the witness only by its title ('Text of Tosefta from the Vienna MS'), with no msDesc,
+        no handNote and no imprint, and the project's witness list (mishnah/ref.xml) does not
+        list it — the manuscript's date is never borrowed from outside the file"}
+    places: {posture: unplaced, note: "no place in the file — no hand region, no origin; Vienna
+        is the holding library's city as the title gives it, a present location, never the
+        origin"}
+    script: {posture: implied, note: "Hebrew square script of the manuscript, unpointed,
+        transcribed word by word; upstream's '?…?' around doubtful letters kept verbatim;
+        stored byte-verbatim on the NFC-exempt hbo code"}

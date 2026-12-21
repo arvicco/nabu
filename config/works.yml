@@ -36,3 +36,48 @@ works:
     - urn: urn:nabu:korba:HomPrzybIliada
       role: translation
       evidence: 'KorBa header author "Homerus", title "Iliady Księga Pierwsza" (a Polish rendering of book 1, dated 1790)'
+  # The Primary Chronicle (Povestʹ vremennyx let). The interlinear collation
+  # (pvl-collation) gives every witness its own document, and each cites the
+  # SAME lines — Ostrowski's column.line, the block the collation aligns —
+  # so every witness is an edition of the work here (never a witness-role
+  # holding, which would cite lines of its own and fall out of align).
+  pvl:
+    - urn: urn:nabu:pvl-collation:lav
+      role: edition
+      evidence: 'pvl.xml <Lav> (the Laurentian copy) in every <block column line> of the collation'
+    - urn: urn:nabu:pvl-collation:tro
+      role: edition
+      evidence: 'pvl.xml <Tro> (the Trinity copy) in the collation''s blocks to its <textEnd/>'
+    - urn: urn:nabu:pvl-collation:rad
+      role: edition
+      evidence: 'pvl.xml <Rad> (the Radziwiłł copy) in the collation''s blocks'
+    - urn: urn:nabu:pvl-collation:aka
+      role: edition
+      evidence: 'pvl.xml <Aka> (the Academy copy) in the collation''s blocks'
+    - urn: urn:nabu:pvl-collation:ipa
+      role: edition
+      evidence: 'pvl.xml <Ipa> (the Hypatian copy) in the collation''s blocks'
+    - urn: urn:nabu:pvl-collation:xle
+      role: edition
+      evidence: 'pvl.xml <Xle> (the Khlebnikov copy) in the collation''s blocks'
+    - urn: urn:nabu:pvl-collation:kom
+      role: edition
+      evidence: 'pvl.xml <Kom> (the Novgorod First Chronicle, Commission copy) in the collation''s blocks'
+    - urn: urn:nabu:pvl-collation:nak
+      role: edition
+      evidence: 'pvl.xml <NAk> (the Novgorod First Chronicle, Academy copy) in the collation''s blocks'
+    - urn: urn:nabu:pvl-collation:tol
+      role: edition
+      evidence: 'pvl.xml <Tol> (the Novgorod First Chronicle, Tolstoy copy) in the collation''s blocks'
+    - urn: urn:nabu:pvl-collation:bych
+      role: edition
+      evidence: 'pvl.xml <Bych> (Bychkov''s edition) in the collation''s blocks'
+    - urn: urn:nabu:pvl-collation:shakh
+      role: edition
+      evidence: 'pvl.xml <Shakh> (Shakhmatov''s edition) in the collation''s blocks'
+    - urn: urn:nabu:pvl-collation:likh
+      role: edition
+      evidence: 'pvl.xml <Likh> (Likhachev''s edition) in the collation''s blocks'
+    - urn: urn:nabu:pvl-collation:ost
+      role: edition
+      evidence: 'pvl.xml <paradosis><Ost> (Ostrowski''s critical text) in the collation''s blocks'

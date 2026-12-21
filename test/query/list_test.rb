@@ -784,6 +784,33 @@ module Query
       assert_empty list.loan_documents("cs", code: "xyz").rows, "an unattested code is an honest miss"
     end
 
+    # Once the loans posting (Store::LoanIndex) holds the source's rows,
+    # both grains read it — and answer exactly as the in-place read did.
+    def test_the_built_posting_answers_both_grains_as_the_in_place_read_does
+      cs = seed_loans_shelf
+      gone = make_document(source: cs, urn: "urn:cs:w", language: "cop", withdrawn: true)
+      make_loan_passage(gone, urn: "urn:cs:w:1", sequence: 0, loans: { "grc" => 9 })
+      census = list.loans_census("cs").map(&:to_h)
+      documents = list.loan_documents("cs", code: "GRC").rows.map(&:to_h)
+
+      Nabu::Store::LoanIndex.rebuild!(catalog: @catalog, sources: %w[cs])
+      assert Nabu::Store::LoanIndex.covers_source?(@catalog, cs.id), "the posting holds the shelf"
+      assert_equal census, list.loans_census("cs").map(&:to_h)
+      assert_equal documents, list.loan_documents("cs", code: "GRC").rows.map(&:to_h)
+      assert_equal 2, list.loan_documents("cs", code: "grc", limit: 1).total
+    end
+
+    def test_the_built_posting_is_what_the_census_reads
+      seed_loans_shelf
+      Nabu::Store::LoanIndex.rebuild!(catalog: @catalog, sources: %w[cs])
+      # The annotations lose the layer behind the posting's back: the
+      # census still reads the posting (the next sync refreshes it).
+      Nabu::Store::Passage.dataset.update(annotations_json: "{}")
+      assert_equal([["grc", 2, 3, 6], ["hbo", 1, 1, 1]],
+                   list.loans_census("cs").map { |r| [r.code, r.docs, r.passages, r.tokens] })
+      assert_equal %w[urn:cs:a urn:cs:b], list.loan_documents("cs", code: "grc").rows.map(&:urn)
+    end
+
     # -- the chronological census (`nabu list --by-date`, P81-1/C-6) ---------
 
     def test_by_date_census_buckets_dated_documents_by_earliest_bound_per_source
@@ -823,6 +850,32 @@ module Query
       assert_equal 1, census.dated_documents, "two document-grain rows = ONE document, envelope min..max"
       assert_equal [13], census.buckets.map(&:index),
                    "the passage-grain 1600 run never buckets a document; withdrawn never counts"
+    end
+
+    # The census reads the precompiled date_census rollup when it is built
+    # (the live tally enveloped millions of axis rows per call, 7-11 s) —
+    # with the SAME census as the live path; an empty rollup (never built,
+    # migration 064 on an existing catalog) is today's live path, flagged.
+    def test_by_date_census_reads_the_rollup_when_built_and_counts_live_otherwise
+      a = make_document(source: @ccmh, urn: "urn:c:a")
+      b = make_document(source: @ccmh, urn: "urn:c:b")
+      c = make_document(source: @library, urn: "urn:l:c")
+      make_timeline(a, not_before: 1050, not_after: 1080)
+      make_timeline(b, not_before: 1099, not_after: 1150)
+      make_timeline(c, not_before: -250, not_after: -201)
+
+      live = list.by_date_census
+      assert live.live, "an empty rollup counts live"
+      Nabu::Store::DateCensus.rebuild!(catalog: @catalog)
+      built = list.by_date_census
+      refute built.live, "a built rollup is read"
+      assert_equal live.to_h.except(:live), built.to_h.except(:live)
+
+      @catalog[:date_census].where(source_id: @ccmh.id).update(documents: 900, multi_century: 7)
+      read = list.by_date_census
+      assert_equal [1, 900], read.buckets.map(&:documents), "the rollup rows, not a re-tally"
+      assert_equal 901, read.dated_documents
+      assert_equal 7, read.multi_century
     end
   end
 end

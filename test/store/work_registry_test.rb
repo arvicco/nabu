@@ -276,6 +276,32 @@ module Store
                      "urn:nabu:digital-mishnah:S07326:avot" => "edition" }, holdings("mishnah:pirkei-avot"))
     end
 
+    # -- the Tosefta and its witness -------------------------------------------
+
+    LIEBERMAN_BERAKHOT = "urn:nabu:sefaria:tosefta-berakhot-lieberman"
+
+    def test_the_vienna_witness_joins_the_lieberman_edition_and_never_the_vilna_one
+      lieberman = "Tosefta Berakhot (Lieberman)"
+      vienna = "urn:nabu:digital-mishnah-tosefta:S00040"
+      document("sefaria", "#{LIEBERMAN_BERAKHOT}:he:the-tosefta-according-to-to-codex-vienna-third-augmented-" \
+                          "edition-jts-2001", language: "hbo", title: lieberman)
+      document("sefaria", "#{LIEBERMAN_BERAKHOT}:en:sefaria-community-translation", language: "eng", title: lieberman)
+      document("sefaria", "urn:nabu:sefaria:tosefta-berakhot:en:sefaria-community-translation",
+               language: "eng", title: "Tosefta Berakhot")
+      document("digital-mishnah-tosefta", "#{vienna}:berakhot",
+               language: "hbo", title: "Tosefta Berakhot — Vienna",
+               metadata: { "tosefta_work" => "tosefta-berakhot-lieberman" })
+      document("digital-mishnah-tosefta", "#{vienna}:sanhedrin", language: "hbo", title: "Tosefta Sanhedrin — Vienna")
+      build
+
+      berakhot = holdings("tosefta:tosefta-berakhot-lieberman")
+      assert_equal 3, berakhot.size, "the Vilna edition is another numbering, another segment"
+      assert_equal "edition", berakhot.fetch("urn:nabu:digital-mishnah-tosefta:S00040:berakhot")
+      assert_equal "translation", berakhot.fetch("#{LIEBERMAN_BERAKHOT}:en:sefaria-community-translation")
+      assert_equal "hbo", work("tosefta:tosefta-berakhot-lieberman").fetch(:language)
+      assert_nil work("tosefta:tosefta-berakhot"), "one holder registers nothing"
+    end
+
     # -- inscriptions and papyri ---------------------------------------------
 
     def test_edh_and_edr_editions_of_one_inscription_share_its_trismegistos_number
@@ -387,6 +413,37 @@ module Store
 
       assert_equal %w[urn:nabu:cdli:p100065 urn:nabu:mtaac:P100065 urn:nabu:oracc:epsd2-admin-ur3:P100065],
                    holdings("urn:nabu:cdli:p100065").keys.sort
+    end
+
+    # -- Old French: the Jonas number -----------------------------------------
+
+    def test_a_jonas_number_joins_the_editions_and_transcriptions_of_one_chanson_de_geste
+      berne = "Garin le Lorrain — Extraits du ms. de Berne 113: numérisation de l'édition Bertoni"
+      vatican = "Garin le Lorrain — Transcription allographétique du fragment de la bibliothèque vaticane " \
+                "(Vat. lat. 273)"
+      floovant = "Floovant — Numérisation de l'édition de Guessard de 1858"
+      document("geste", "urn:nabu:geste:ed_GarLorrBe2", language: "fro", title: berne,
+                                                        metadata: { "jonas" => "5643" })
+      document("geste", "urn:nabu:geste:transcr_GarLorr_X", language: "fro", title: vatican,
+                                                            metadata: { "jonas" => "5643" })
+      document("geste", "urn:nabu:geste:ed_FloovG", language: "fro", title: floovant,
+                                                    metadata: { "jonas" => "8361" })
+      build
+
+      garin = work("jonas:5643")
+      assert_equal "Garin le Lorrain", garin.fetch(:title), "the poem, never one witness's subtitle"
+      assert_equal "fro", garin.fetch(:language)
+      assert_equal({ "urn:nabu:geste:ed_GarLorrBe2" => "edition", "urn:nabu:geste:transcr_GarLorr_X" => "edition" },
+                   holdings("jonas:5643"))
+      assert_nil work("jonas:8361"), "a poem held once is not registered"
+    end
+
+    def test_a_jonas_number_names_only_digits
+      document("geste", "urn:nabu:geste:a", language: "fro", metadata: { "jonas" => "5643a" })
+      document("geste", "urn:nabu:geste:b", language: "fro", metadata: { "jonas" => "5643a" })
+      build
+
+      assert_nil work("jonas:5643a")
     end
 
     # -- the declared exceptions ---------------------------------------------

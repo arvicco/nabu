@@ -195,6 +195,34 @@ module Query
                    "the silver-attested suppletive εἶπε expands the λέγω anchor"
     end
 
+    # The expansion reads the precompiled surface-form table
+    # (Store::LemmaForms); a file without it, or with it flagged stale,
+    # takes the live read of every lemma row. Both give the same forms and
+    # the same hits.
+    def test_lemma_expansion_from_the_forms_table_matches_the_live_read
+      doc = make_document(urn: "urn:d:grc")
+      make_passage(doc, urn: "urn:d:grc:1", text: "τάδε λέγει κύριος ὁ θεός", sequence: 0,
+                        lemmas: [%w[λέγω λέγει], %w[κύριος κύριος]])
+      make_passage(doc, urn: "urn:d:grc:2", text: "καὶ εἶπε κύριος πρὸς Μωυσῆν", sequence: 1,
+                        lemmas: [%w[λέγω εἶπε], %w[κύριος κύριος]])
+      make_passage(doc, urn: "urn:d:grc:3", text: "λέγει δὲ αὐτοῖς", sequence: 2, lemmas: [%w[λέγω λέγει]])
+      rebuild!
+      query = Nabu::Query::Proximity.new(catalog: @catalog, fulltext: @fulltext)
+      table_forms = query.send(:lemma_surface_forms, "λέγω")
+      table_hits = prox(lemma: "λέγω", near: "κύριος", window: 3).map(&:urn)
+      assert_equal %w[λεγει ειπε], table_forms, "the commonest form first"
+
+      Nabu::Store::StaleAggregates.mark!(@fulltext, aggregate: Nabu::Store::LemmaForms::AGGREGATE,
+                                                    scope: "corpus", reason: "test")
+      @fulltext[Nabu::Store::LemmaForms::TABLE].delete # a stale table is never read
+      assert_equal table_forms.sort, query.send(:lemma_surface_forms, "λέγω").sort
+      assert_equal table_hits, prox(lemma: "λέγω", near: "κύριος", window: 3).map(&:urn)
+
+      @fulltext.drop_table(Nabu::Store::LemmaForms::TABLE)
+      assert_equal table_forms.sort, query.send(:lemma_surface_forms, "λέγω").sort
+      assert_equal table_hits, prox(lemma: "λέγω", near: "κύριος", window: 3).map(&:urn)
+    end
+
     # -- filters compose (catalog side, shared with Search) ------------------
 
     def test_language_and_license_filter_compose

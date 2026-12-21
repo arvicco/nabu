@@ -25,14 +25,14 @@ A source wears every desk it serves — these six answer this desk. Holdings are
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 21 December 2026)</span> |
 |---|---|---|---|---|
-| `betamasaheft-manuscripts` | texts | attribution | wired · manual | 20,553 docs / 23,477 passages |
+| `betamasaheft-manuscripts` | texts | attribution | wired · manual | 20,553 docs / 23,494 passages |
 | `betamasaheft-works` | texts | attribution | wired · auto | 3,825 docs / 66,940 passages |
 | `dillmann` | dictionary | nc | wired · manual | 13,727 entries |
 | `hmml-reading-room` | texts | attribution | wired · manual | 18,892 docs / 11,196 passages |
 | `theot` | texts | research_private | wired · manual | 170 docs / 31,558 passages |
 | `traces` | texts | nc | wired · manual | 15 docs / 75,436 passages |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 21 December 2026)</span>: `gez` 44,836 · `syc` 8,212 · `ara-Syrc` 2,595 · `ara` 797 · `amh` 732 · `tir` 8 · `tig` 2.
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 21 December 2026)</span>: `gez` 42,687 · `syc` 8,212 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `tir` 8 · `tig` 2 · `heb` 1.
 
 ## The desk's instruments
 

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: classical
   origin: hand-tuned
-  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala csel damos dbbe dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius first1k-greek formulae-open georges glaux glt hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila matenagirk mqdq noscemus openmgh papygreek pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
+  sources: "abbott-smith aio analecta-hymnica ashli bailly cgpg cllg-freed cllg-sc comma corpus-corporum croala csel damos dbbe dfhg dge digiliblt digiliblt-tei diorisis dprr ducange e-rara ennius first1k-greek formulae-open georges glaux glossga glt hypotactic ig-cyprus ircyr irt josephus-latin lasla latin-wordnet-circse latin-wordnet-exeter lexica ligre lila matenagirk mqdq noscemus openmgh papygreek pdlrefwk pedecerto perseus-greek perseus-latin perseus-latin-treebank proiel pta sigla stepbible-lexicons suda-translations ud usep vulgate wellcome wiktionary-grc wiktionary-la"
 ---
 
 # The Classicist — the `classical` desk
@@ -50,6 +50,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `formulae-open` | Formulae – Litterae – Chartae: formulae-open (early medieval charters) | attribution |
 | `georges` | Georges, Ausführliches lateinisch-deutsches Handwörterbuch (8th ed., 1913) — Poliorcetes JSON | open |
 | `glaux` | GLAUx — the Greek Language Automated (Keersmaekers) | attribution |
+| `glossga` | Glossarium Græco-Arabicum (BBAW) — the Greek–Arabic translation glossary | attribution |
 | `glt` | GLT — Greek Orthodox Liturgical Texts (glt.goarch.org): the Byzantine service books in Greek | open |
 | `hypotactic` | Hypotactic — Greek metrical scansions (D. Chamberlain) | attribution |
 | `ig-cyprus` | IG XV 1,1 — Inscriptiones Cypri syllabicae (BBAW Inscriptiones Graecae digital edition) | attribution |

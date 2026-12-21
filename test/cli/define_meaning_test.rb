@@ -56,7 +56,9 @@ class DefineMeaningTest < Minitest::Test
 
   # An on-disk catalog carrying the shelf above, plus a built fulltext
   # index (the token-gloss lane, empty: no glossed source is held).
-  def with_shelf(&block)
+  # +meaning_index: false+ drops the meaning lane after the rebuild — a
+  # library indexed before the lane arrived.
+  def with_shelf(meaning_index: true, &block)
     Dir.mktmpdir("nabu-meaning") do |root|
       sources = File.join(root, "sources.yml")
       File.write(sources, "# none\n")
@@ -69,6 +71,7 @@ class DefineMeaningTest < Minitest::Test
       seed(catalog)
       fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
       Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext, alignments: nil)
+      fulltext.drop_table(Nabu::Store::MeaningIndex::TABLE) unless meaning_index
       fulltext.disconnect
       catalog.disconnect
       with_config(config, &block)
@@ -123,12 +126,30 @@ class DefineMeaningTest < Minitest::Test
     end
   end
 
-  def test_define_meaning_without_lang_or_with_a_lemma_is_a_usage_error
+  def test_define_meaning_without_lang_reads_the_index_and_tags_each_language
     with_shelf do
+      out, _err, status = run_cli(%w[define --meaning king])
+      assert_nil status
+      assert_match(/^defined as ‘king’:\n  šarru \[akk\] ‘king’ — oracc-rinap-rinap5-akk/, out)
+      assert_match(/^searched 6 dictionaries of every language, 3 matched: /, out)
+      assert_match(/nabu define <headword> --lang <language>/, out)
+    end
+  end
+
+  def test_define_meaning_without_lang_and_without_the_index_refuses_naming_the_build
+    with_shelf(meaning_index: false) do
       _out, err, status = run_cli(%w[define --meaning king])
       assert_equal 1, status
-      assert_match(/--meaning needs --lang/, err)
+      assert_match(/define: --meaning needs --lang until the meaning index is built .*rake index:meaning/, err)
 
+      out, _err, status = run_cli(%w[define --meaning anger --lang grc])
+      assert_nil status, "with --lang the shelf scan still answers"
+      assert_match(/^defined as ‘anger’:\n  χόλος ‘anger’ — tbesg/, out)
+    end
+  end
+
+  def test_define_meaning_with_a_lemma_is_a_usage_error
+    with_shelf do
       _out, err, status = run_cli(%w[define μῆνις --meaning anger --lang grc])
       assert_equal 1, status
       assert_match(/give a lemma or --meaning, not both/, err)

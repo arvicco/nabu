@@ -895,6 +895,21 @@ sources:
       #                         the heading also mints root_key / root_loose_key (Nabu::ArabicRoots'
       #                         folded comparison keys) — the seam a Quranic token's Buckwalter or
       #                         DMG root steps to Lane through (show --roots, define --root)
+  glossga:                    # fixture census 2026-12-21 (20 records); full census after the first sync
+    entry_fields:
+      root: root              # the record's Arabic root, upstream's DMG radicals (ar_root "ymn")
+      #                         converted to Arabic script (يمن) — the Lane heading's script. NOT keyed:
+      #                         an arabic-root key would put the glossary's records ahead of Lane in
+      #                         define --root / show --roots (RootLink orders by shelf slug), a ranking
+      #                         change those surfaces have not been ruled on
+      greek_pos: word_class   # the Greek part of speech verbatim (adj. · noun · verb · prep. ·
+      #                         conjunction · act. part. …); some records carry none
+      work: work              # the Greek work's siglum verbatim ("Aelian. Tact.", "Arist. Cat.") —
+      #                         80 works on upstream's sources listing
+      greek_authors: author   # the work's linked persons with background "greek" (Aristotle,
+      #                         Galenus, Pseudo-Aristotle …)
+      translators: translator # the work's linked persons with background "arabic" (Isḥāq b. Ḥunayn,
+      #                         Yaḥyā ibn al-Biṭrīq, Ḥunayn b. Isḥāq …) — 13 on the authors listing
   wilkens-oui:                # the book's own tradition/script marks (Abkürzungen, PDF pp. 13–14),
     entry_fields:             # mapped by WilkensOui::MARK_FACETS; Buddhist terms go unmarked upstream
       tradition: tradition    # (m) manichäisch → Manichaean 611 · (c) christlich → Christian 119

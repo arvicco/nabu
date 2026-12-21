@@ -1658,6 +1658,24 @@ class CLITest < Minitest::Test
     end
   end
 
+  # `list --by-date` reads the precompiled date_census rollup; until it is
+  # built (migration 064 creates it empty) the census is tallied live and
+  # the output says so in one line.
+  def test_list_by_date_says_when_it_counts_live
+    with_list_corpus do |config|
+      live, _err, status = with_config(config) { run_cli(["list", "--by-date"]) }
+      assert_nil status
+      assert_match(/^\s+2nd c\. BCE\s+1\s+shelf 1$/, live)
+      assert_match(/^counted live .*rollup is not built/, live)
+
+      catalog = Nabu::Store.connect(config.catalog_path)
+      Nabu::Store::DateCensus.rebuild!(catalog: catalog)
+      catalog.disconnect
+      read, = with_config(config) { run_cli(["list", "--by-date"]) }
+      assert_equal live.lines.grep_v(/^counted live/).join, read, "the same census, read silently from the rollup"
+    end
+  end
+
   def test_list_census_without_catalog_hints_to_sync_or_rebuild
     with_empty_registry_env do |config|
       _out, err, status = with_config(config) { run_cli(["list"]) }
@@ -5854,7 +5872,7 @@ class CLITest < Minitest::Test
     _out, err, status = run_cli(%w[search foo --date-basis bogus])
     assert_equal 1, status
     assert_match(/unknown date basis "bogus"/, err)
-    assert_match(/artifact, composition, edition/, err)
+    assert_match(/artifact, attributed, composition, edition/, err)
   end
 
   def test_search_date_basis_does_not_compose_with_lemma
@@ -6094,6 +6112,28 @@ class CLITest < Minitest::Test
       _out, err, status = with_config(config) { run_cli(%w[search --loans grc --century 3]) }
       assert_equal 1, status, "another content filter does not bound the walk either"
       assert_match(/no precompiled loans index/, err)
+      assert_match(/the next `nabu rebuild` builds it/, err, "the refusal says what lifts it")
+    end
+  end
+
+  # Once the loans posting is built (Store::LoanIndex — a rebuild stage),
+  # the library-wide browse reads it: the scenario's `search --loans grc
+  # --limit 3` answers instead of refusing.
+  def test_browse_by_loans_without_a_source_reads_the_built_posting
+    with_loans_corpus do |config|
+      post_loans(config)
+      out, err, status = with_config(config) { run_cli(%w[search --loans grc --limit 3]) }
+      assert_nil status, err
+      assert_match("urn:nabu:cs:a:1", out)
+      assert_match("urn:nabu:cs:a:2", out)
+      refute_match("urn:nabu:cs:b:1", out) # hbo/Akkadian only
+      refute_match(/needs --source/, out + err)
+      assert_match(/loans: grc/, out)
+      assert_match(/filtered browse/, out)
+
+      out, _err, status = with_config(config) { run_cli(%w[search --loans akkadian]) }
+      assert_nil status
+      assert_match("urn:nabu:cs:b:1", out, "verbatim codes match case-folded off the posting too")
     end
   end
 
@@ -6374,6 +6414,28 @@ class CLITest < Minitest::Test
       assert_match(/passages_fts: \d+ segments/, out)
       assert_match(/hard cap 2000/, out)
       assert_match(/pap: 1 rows @ .* · fresh/, out)
+      assert_match(/^  meaning: 0 sources · 0 dictionaries · 0 entries in the built scope$/, out)
+    end
+  end
+
+  def test_index_doctor_reports_the_meaning_lane_absent_and_a_dictionary_source_outside_it
+    with_fuzzy_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+      source = catalog[:sources].insert(slug: "lexicon", name: "L", adapter_class: "X", license_class: "open")
+      catalog[:dictionaries].insert(source_id: source, slug: "lexicon", title: "L", language: "grc")
+      fulltext.disconnect
+
+      out, = with_config(config) { run_cli(%w[index doctor]) }
+      assert_match(/^  meaning: 0 sources .*\n  ⚠ meaning: 1 dictionary source\(s\) not in the built scope \(lexicon\)/,
+                   out)
+
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+      fulltext.drop_table(Nabu::Store::MeaningIndex::TABLE)
+      fulltext.disconnect
+      catalog.disconnect
+      out, = with_config(config) { run_cli(%w[index doctor]) }
+      assert_match(/^  meaning: absent — define --meaning needs --lang until it is built/, out)
     end
   end
 
@@ -6383,6 +6445,34 @@ class CLITest < Minitest::Test
 
       assert_nil status
       assert_match(/consolidated: \d+ merge chunks, WAL truncated/, out)
+    end
+  end
+
+  # The freshness verdict compares each stamp with RECORDED state — the
+  # write-time live-passage count (source_aggregates) and the index-only
+  # newest live passage id — instead of counting every passage of every
+  # stamped source (75 s of the doctor's 57-118 s on the live library);
+  # a catalog without the aggregates still counts live.
+  def test_index_doctor_reads_slice_freshness_from_recorded_state
+    with_fuzzy_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+      Nabu::Store::Indexer.refresh_source!(catalog: catalog, fulltext: fulltext, slug: "pap",
+                                           fuzzy_slugs: ["pap"])
+      fulltext.disconnect
+      Nabu::Store::SourceStats.derive!(catalog, note: "test seed")
+      source_id = catalog[:sources].where(slug: "pap").get(:id)
+      assert_equal 1, catalog[:source_aggregates].where(source_id: source_id).update(passages_count: 99)
+      catalog.disconnect
+
+      out, = with_config(config) { run_cli(%w[index doctor]) }
+      assert_match(/pap: 1 rows @ .*STALE \(catalog holds 99\)/, out, "the recorded count, not a recount")
+
+      catalog = Nabu::Store.connect(config.catalog_path)
+      catalog.drop_table(:source_aggregates)
+      catalog.disconnect
+      out, = with_config(config) { run_cli(%w[index doctor]) }
+      assert_match(/pap: 1 rows @ .* · fresh/, out, "without the aggregates the doctor counts live")
     end
   end
 
@@ -7158,6 +7248,25 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
       assert_nil status
       assert_match(/date: 1881 CE \[edition — the print, not the text\]$/, out)
+    end
+  end
+
+  # A reference work's date of the manuscript is labeled as attributed,
+  # its source named — never shown as the holding source's own date.
+  def test_show_labels_an_attributed_date_with_its_reference
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:b")
+      catalog[:document_axes].where(document_id: doc[:id])
+                             .update(not_before: 901, not_after: 1000, precision: "century", place_name: nil,
+                                     date_class: "attributed",
+                                     date_raw: "GA 1739: 10th — Wikipedia, List of New Testament minuscules")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
+      assert_nil status
+      assert_includes out, "date: 901–1000 CE (century) " \
+                           "[attributed — GA 1739: 10th — Wikipedia, List of New Testament minuscules]\n"
     end
   end
 
@@ -10899,6 +11008,15 @@ class CLITest < Minitest::Test
       catalog.disconnect
       yield config
     end
+  end
+
+  # Build the loans posting over the loans corpus's "cs" shelf (the
+  # rebuild stage's projection, roster named for the test slug).
+  def post_loans(config)
+    catalog = Nabu::Store.connect(config.catalog_path)
+    Nabu::Store::LoanIndex.rebuild!(catalog: catalog, sources: %w[cs])
+  ensure
+    catalog&.disconnect
   end
 
   def seed_loan_document(catalog, source_id, doc_urn, title, passages)

@@ -1,0 +1,26 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: openampd
+adapter_test: null
+retrieved: 2026-12-21
+files:
+  - path: api/collection-page1.json
+    url: https://mp.melc.berkeley.edu/exist/apps/OpenAMPD/api/dts/collections?id=documents&page=1
+    whole: true
+    trim: none
+  - path: canonical/docs/MP0415_Berlin15.xml
+    url: https://mp.melc.berkeley.edu/exist/apps/OpenAMPD/api/dts/document?id=/db/apps/openampd-data/data/docs/MP0415_Berlin15.xml
+    whole: true
+    trim: none
+  - path: canonical/docs/MP0022_Berk022.xml
+    url: https://mp.melc.berkeley.edu/exist/apps/OpenAMPD/api/dts/document?id=/db/apps/openampd-data/data/docs/MP0022_Berk022.xml
+    whole: true
+    trim: none
+  - path: canonical/docs/MP1024_Tab21.xml
+    url: https://mp.melc.berkeley.edu/exist/apps/OpenAMPD/api/dts/document?id=/db/apps/openampd-data/data/docs/MP1024_Tab21.xml
+    whole: true
+    trim: none
+  - path: canonical/docs/MP5650_QalehIrajO1.xml
+    url: https://mp.melc.berkeley.edu/exist/apps/OpenAMPD/api/dts/document?id=/db/apps/openampd-data/data/docs/MP5650_QalehIrajO1.xml
+    whole: true
+    trim: none

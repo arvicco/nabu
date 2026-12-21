@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: hebrew
   origin: hand-tuned
-  sources: "bdb-aramaic bdb-full ben-yehuda ben-yehuda-dictionary bhsa bridging dicta-bavli dicta-library digital-mishnah dss dtucph-sp elephantine etcbc-targum extrabiblical hebrew-lexicon hexapla iip jastrow klein krupnik levita-animadversions mam oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim stepbible-lexicons stepbible-tahot ud wiktionary-arc"
+  sources: "bdb-aramaic bdb-full ben-yehuda ben-yehuda-dictionary bhsa bridging dicta-bavli dicta-library digital-mishnah digital-mishnah-tosefta dss dtucph-sp elephantine etcbc-targum extrabiblical hebrew-lexicon hexapla iip jastrow klein krupnik levita-animadversions mam oshb pgp-geniza sdbh sefaria sefaria-lexicons sefer-hashorashim stepbible-lexicons stepbible-tahot ud wiktionary-arc"
 ---
 
 # The Hebraist — the `hebrew` desk
@@ -32,6 +32,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `dicta-bavli` | Dicta — the vocalized Babylonian Talmud (Talmud Bavli with Nikud, ktiv male + haser) | attribution |
 | `dicta-library` | Dicta — the Dicta library: AI-OCR'd rabbinic printed books (responsa, commentaries, halakha, derashot, Chassidut) | attribution |
 | `digital-mishnah` | Digital Mishnah — TEI transcriptions of the Mishnah's manuscripts, Genizah fragments and early prints | nc |
+| `digital-mishnah-tosefta` | Digital Mishnah — the Tosefta: TEI transcription of the Vienna manuscript | research_private |
 | `dss` | DSS — Dead Sea Scrolls (Abegg/ETCBC, Text-Fabric tf/2.0.6) | nc |
 | `dtucph-sp` | The CACCHT Samaritan Pentateuch (DT-UCPH, Text-Fabric tf/7.5.0) | nc |
 | `elephantine` | Elephantine — the Berlin ERC papyri and ostraca database | attribution |

@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: romance
   origin: generated
-  sources: "analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus cometa comma corpus-corporum croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-rara formulae-open gregobase hab-edoc hrcak-marulana josephus-latin littre llct1 lo-congres mazarinades meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique typikon-bible ud wellcome wiktionary-ca wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
+  sources: "analecta-hymnica aranese bdcamoes bfm biblia-medieval bim-sahcoba cantigas cantus cometa comma corpus-corporum croala ctilc cv-sardinian derom digiliblt digiliblt-tei disco divinum-officium ducange e-rara formulae-open geste gregobase hab-edoc hrcak-marulana josephus-latin littre llct1 lo-congres mazarinades meloniromance memis nb-no noscemus openmgh osta pleias-french-books saenkoromance salom sdhk socinian-letters theatre-classique typikon-bible ud wellcome wiktionary-ca wiktionary-frm wiktionary-fro wiktionary-oc wiktionary-osp wiktionary-pro"
 ---
 
 # The Romanist — the `romance` desk
@@ -45,6 +45,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `ducange` | Du Cange, Glossarium mediae et infimae latinitatis (École nationale des chartes TEI) | nc |
 | `e-rara` | e-rara — pre-1800 Latin and Greek prints from Swiss libraries, OCR full text (ETH Library Zurich) | research_private |
 | `formulae-open` | Formulae – Litterae – Chartae: formulae-open (early medieval charters) | attribution |
+| `geste` | Geste — un corpus de chansons de geste (dir. J.-B. Camps) | attribution |
 | `gregobase` | GregoBase — a database of Gregorian scores (gregobase.selapa.net) | open |
 | `hab-edoc` | Herzog August Bibliothek Wolfenbüttel — digital editions (Editiones Electronicae Guelferbytanae, Wolfenbütteler Digitale Editionen) | attribution |
 | `hrcak-marulana` | Colloquia Maruliana — the journal of Marulić studies (Marulianum, Split), full text from Hrčak: scholarship on Marko Marulić and the Croatian humanists, Latin and Croatian text editions | attribution |

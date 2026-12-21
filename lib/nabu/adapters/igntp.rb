@@ -94,9 +94,11 @@ module Nabu
     # == Axes (aggressive mining)
     #
     # - date — none in the deposit: the headers date the transcription and
-    #   its archiving only. The manuscripts' dates live in the INTF Liste,
-    #   which no held source carries yet (ntvmr's crawl is suspended and its
-    #   canonical tree holds no liste.xml). Undatable, declared.
+    #   its archiving only. The manuscripts' dates come at the timeline from
+    #   the Gregory–Aland reference table (config/gregory_aland_dates.yml,
+    #   Wikipedia's lists of NT manuscripts after Aland's Liste) keyed on
+    #   metadata "ga" — class attributed, never the deposit's claim; a
+    #   supplement (supplement_of) stays undated.
     # - place — none: msIdentifier (and msFrag for a manuscript in several
     #   libraries) is the PRESENT holding, metadata only.
     # - category — papyrus / majuscule / minuscule / lectionary from the

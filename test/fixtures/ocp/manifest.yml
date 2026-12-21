@@ -21,7 +21,11 @@ files:
   - path: static/docs/ApDan_TEI.xml
     url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/ApDan_TEI.xml
     whole: false
-    trim: the header and the first two verses (rejected-grain specimen)
+    trim: the header and the first two verses (the tagged twin, a token layer)
+  - path: static/docs/ApDan.xml
+    url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/ApDan.xml
+    whole: false
+    trim: the first 3 refs of its one version
   - path: static/docs/CithDavid.xml
     url: https://raw.githubusercontent.com/OnlineCriticalPseudepigrapha/Online-Critical-Pseudepigrapha/master/static/docs/CithDavid.xml
     whole: true

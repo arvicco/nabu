@@ -77,6 +77,31 @@ module Store
       assert_match(/ZERO lane rows/, found.first.message)
     end
 
+    # The trigram presence probe reads its id span from the indexes (the
+    # newest live passage, the oldest live document's first passage),
+    # never by counting the source's passages: the walk cost the doctor
+    # 7-14 s on the live library's nine fuzzy sources.
+    def test_the_trigram_probe_never_walks_the_sources_passages
+      build!(fuzzy: %w[han bare])
+      original = Indexer.method(:source_live_stats)
+      Indexer.define_singleton_method(:source_live_stats) { |*| raise "the probe must not walk the source's passages" }
+      assert_empty findings(fuzzy: %w[han bare])
+    ensure
+      Indexer.define_singleton_method(:source_live_stats, original)
+    end
+
+    # The span starts at the oldest live document's first passage, live or
+    # withdrawn: a span wider than the live one can only read "present".
+    def test_a_withdrawn_first_passage_keeps_the_source_present
+      doc = Nabu::Store::Document.where(source_id: @bare.id).first
+      Nabu::Store::Passage.create(document_id: doc.id, urn: "urn:bare:2", sequence: 1, language: "lzh",
+                                  text: "more ascii", text_normalized: "more ascii", content_sha_raw: "y",
+                                  revision: 1, withdrawn: false, annotations_json: "{}")
+      Nabu::Store::Passage.where(urn: "urn:bare:1").update(withdrawn: true)
+      build!(fuzzy: %w[bare])
+      assert_empty findings(fuzzy: %w[bare])
+    end
+
     def test_an_absent_lane_with_flags_is_a_finding_per_flag
       build!(cjk: %w[han])
       @fulltext.drop_table(Indexer::CJK_TABLE)

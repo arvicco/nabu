@@ -1,0 +1,267 @@
+<div id="manuscript_box_translit">
+    <div id="manuscript_viewer">
+        <h3 id="manuscript-title" style="font-size:20px;font-weight:bold">Manuscript 0005</h3>
+        <div>
+            <pb n="1r"/>
+            
+            
+            <div type="stanza">
+                <b>Y0: </b>
+                <div type="stanza">
+                    <b>Y0.5: </b>
+                    <div n="5" type="stanza" xml:id="Y0.5">
+                        <ab n="YAV" xml:id="Y0.5YAV">yaϑā. ahī. vairiiō.</ab>
+                        <ab n="Nerang.a" xml:id="Y0.5Nerang.a" xml:lang="pal" rend="red">2 ḆYN lʾs-1 bgwptn'</ab> 
+                        <ab n="Nerang.b" xml:id="Y0.5Nerang.b" xml:lang="pal" rend="red">LGLE Y lʾst
+                            <lb/>ḆYN zwtgʾs-1 HNHTWN-tn' W tlʾsʾgʾyh YKTYMWN-ʾtn'<!-- *YKOYMWN-tn'--> yẕdʾn' OL Y 
+                            <lb/>YḎBHWN-šn' BYHWN'-stn.<!-- *BOYHWN-stn' -->.</ab>
+                    </div>
+                </div>
+                <div type="stanza">
+                    <b>Y0Header: </b>
+                    <div n="Header" type="stanza" xml:id="Y0Header">
+                    <ab n="a" xml:id="Y0Header.a" xml:lang="pal" rend="red">yšt' bwn</ab>
+                    </div>
+                </div>
+                <div type="stanza">
+                    <b>Y0.6: </b>
+                    <div n="6" type="stanza" xml:id="Y0.6">
+                        <ab n="a" xml:id="Y0.6a">frastuiiē. humat
+                            <lb break="no"/>ōibiiascā. hīxtōibiiascā. huuarəštōibii
+                            <lb break="no"/>scā. mąϑβōibiiascā. vaxəδβōibiiascā. va
+                            <lb break="no"/>rəštuuōibiiascā. </ab>
+                        <ab n="b" xml:id="Y0.6b">aibī⸳gairiiā. daiϑī. vī
+                            <lb break="no"/>spā. humatācā. hīxtācā. huuarštācā.</ab>
+                        <lb/>
+                        <ab n="c" xml:id="Y0.6c">
+                            <app>
+                                <rdg type="lit">
+                                    <seg type="1">paitirəcā.</seg>
+                                    <seg type="2">paitirəciiā.</seg>
+                                </rdg>
+                                <rdg type="orig">paitirəcā.</rdg>
+                                <rdg type="mod">paitirəciiā.</rdg>
+                            </app>
+                            diiϑə̄. vīspā. dušmatācā. du
+                            <lb break="no"/>žīxtācā. dužuuarəštācā.</ab>
+                    </div>
+                </div>
+                
+                <div type="stanza">
+                    <b>Y0.8: </b>
+                    <div n="8" type="stanza" xml:id="Y0.8">
+                        <ab n="a" xml:id="Y0.8a">staōmī.</ab>
+                        <ab n="Nerag.a" xml:id="Y0.8Nerang.a" xml:lang="pal" rend="red">YDE QDM bswm HNHP̄WN-t<!-- *HNHTWN-šn'-->
+                            <lb break="no"/>n' W blswm LALA YNSTN-šn'<!-- *YNSḆWN-šn'-->
+                        </ab>
+                    </div>
+                </div>
+                
+                
+                <div type="stanza">
+                    <b>Y0Intro: </b>
+                    <div n="Intro" type="stanza" xml:id="Y0Intro">
+                        <ab n="a" xml:id="Y0Intro.a" xml:lang="pal" rend="red">
+                            <seg rend="black">PWN ŠM Y dʾt
+                            <lb break="no"/>ʾl ʾwhrmẕd W ʾmhrspndyn'</seg> PWN ŠM Y W nylwg w hdybʾlyh Y dʾtʾl ʾwhr
+                            <lb break="no"/>mẕd Y ŠPYL ʾp̄zwnyk lʾdywmnd Y GDE-ʾwmnnd W ʾmhrspndʾn'
+                            <lb/>mynwḵ W gytygyyʾn' st'<!-- *mhst' --> hwmt' hwht' W hwwlšt' mnšn' W
+                            <lb/>gwbšn W kwnšn' plʾlwn' PWN nywk dhlšn dʾhhyšn'yh<!-- *dhšn' --> hwp' mwlw
+                            <lb break="no"/>ʾk YKTYBWN-m ʾp̄stʾk Y yšt' PWN tb ʾhtl hwp plcʾm YHW
+                            <lb break="no"/>WN-ʾt' </ab>
+                            <ab n="b" xml:id="Y0Intro.b" xml:lang="pes">yašt bon be yazdān kām bād <foreign xml:lang="pal" rend="red">nylng</foreign>
+                        </ab>
+                            </div>
+                </div>
+                
+                
+                
+                
+                
+                
+                
+            </div>
+            <div type="stanza">
+                <b>Y1: </b>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <div type="stanza">
+                    <b>Y1.12: </b>
+                    <div n="12" type="stanza" xml:id="Y1.12">
+                        <ab n="a" xml:id="Y1.12a"> <abbr>ńiuuaē.</abbr> <abbr>haṇ.</abbr>
+                        </ab>
+                        <ab n="Nerang.a" xml:id="Y1.12Nerang.a" xml:lang="pal" rend="red">mʾh gwptn<unclear reason="ink">'</unclear> <gap unit="char" extent="1" reason="ink"/>.
+                            <lb/> YWM gwptn'. </ab>
+                        <ab n="b" xml:id="Y1.12b">ńiuuaēδaiiemi. haṇkāraiiemi.</ab>
+                        <ab n="Nerang.b" xml:id="Y1.12Nerang.b" xml:lang="pal" rend="red">m
+                            <lb break="no"/>ʾh gwptn'.</ab>
+                    </div>
+                </div>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+            </div>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            <div type="stanza">
+                <b>Y27: </b>
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                
+                <div type="stanza">
+                    <b>Y27.11: </b>
+                    <div n="11" type="stanza" xml:id="Y27.11">
+                        <ab n="a" xml:id="Y27.11a">yə̄. səuuišt
+                            <lb break="no"/>ō. ahurō. mazdā̊scā. ārmaitišcā.</ab>
+                        <ab n="b" xml:id="Y27.11b">
+                            <app>
+                            <rdg type="lit">
+                                <seg type="1"/>
+                                    <seg type="2">aṣ̌əmcā.</seg>                                    
+                            </rdg>
+                            <rdg type="orig"/>
+                            <rdg type="mod" resp="1">aṣ̌əmcā.</rdg>
+                        </app>
+                             frādat̰.
+                             <lb break="no"/>gaēϑəm. manascā. vohī. xšaϑrəmcā.</ab>
+                        <ab n="c" xml:id="Y27.11c">sraōtā.
+                            <lb break="no"/>mōi. mərəždātā.mōi. ādāi. kahiiāicīt̰. paitī.
+                            <lb/> <foreign xml:lang="pal" rend="red">MN⁛</foreign>
+                        </ab>
+                        <ab n="d" xml:id="Y27.11d">yə̄. səuuištō. <app>
+                            <rdg type="lit">
+                                <seg type="1"/>
+                                    <seg type="2">
+                                        <foreign xml:lang="pal" rend="red">OD⁛</foreign>
+                                    </seg>                                    
+                            </rdg>
+                            <rdg type="orig"/>
+                            <rdg type="mod">OD⁛</rdg>
+                        </app> </ab>
+                        <ab n="e" xml:id="Y27.11"> paitī. </ab>       
+                        <ab n="Nerang.a" xml:id="Y27.11Nerang.a" xml:lang="pal" rend="red">3 bʾl gwptn' ⁛</ab>
+                     </div>
+                </div>
+                
+                
+                
+            </div>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+        </div>
+    </div>
+</div>

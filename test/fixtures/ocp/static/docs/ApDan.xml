@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE book SYSTEM "grammateus.dtd">
+<book filename="ApDan" title="Apocalypse of Daniel">
+  <version title="Greek" author="Heiser and Penner" language="Greek">
+    <divisions>
+      <division label="Chapter" delimiter="."/>
+      <division label="Verse"/>
+    </divisions>
+    <manuscripts>
+      <ms abbrev="Heiser-Penner" language="Greek" show="yes">
+        <name>Heiser–Penner (Logos LLS:8.20.7)</name>
+        <bibliography>Michael S. Heiser and Ken M. Penner, eds. Old Testament Greek Pseudepigrapha with Morphology. Bellingham, WA: Lexham Press, 2022.</bibliography>
+      </ms>
+    </manuscripts>
+    <text>
+      <div number="2">
+        <div number="1">
+          <unit id="0" group="0" parallel="">
+            <reading option="0" mss="Heiser-Penner ">Καὶ κατασφάξουσιν οὗτοι πάντες πλῆθος τῶν Ῥωμαίων.</reading>
+          </unit>
+        </div>
+        <div number="2">
+          <unit id="1" group="0" parallel="">
+            <reading option="0" mss="Heiser-Penner ">καὶ ἀποσυναχθήσονται πρὸς τὴν θάλασσαν.</reading>
+          </unit>
+        </div>
+        <div number="3">
+          <unit id="2" group="0" parallel="">
+            <reading option="0" mss="Heiser-Penner ">ἔστιν δὲ ὁ ἀριθμὸς τοῦ ἔθνους ἐκείνου μυρίαι μυριάδες καὶ χίλιαι χιλιάδες</reading>
+          </unit>
+        </div>
+      </div>
+    </text>
+  </version>
+</book>

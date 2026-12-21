@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: slavic
   origin: generated
-  sources: "archiv-slav-phil bg-wikisource birchbark ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys mdz-protestant mk-wikisource pl-wikisource ponomar prague-bible-1488 prilit proiel ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-orv wiktionary-sh wiktionary-zle-ort wiktionary-zlw-ocs wiktionary-zlw-opl wiktionary-zlw-osk"
+  sources: "archiv-slav-phil bg-wikisource birchbark ccmh comenius cs-wikisource damaskini elektire elizabeth-bible eltec-srp freising gams-zrcalo goo300k hr-wikisource hrcak-marulana imp kdsp korba korpus16 litopys mdz-protestant mk-wikisource old-serbian-diac pl-wikisource ponomar prague-bible-1488 prilit proiel pvl-collation ru-wikisource scat scripta-bulgarica senie sl-lexica sl-wikisource slavistics-pd slouniki-nasovic sr-wikisource torot typikon-bible ud uk-wikisource vuk-danicic wiktionary-cu wiktionary-orv wiktionary-sh wiktionary-zle-ort wiktionary-zlw-ocs wiktionary-zlw-opl wiktionary-zlw-osk"
 ---
 
 # The Slavicist — the `slavic` desk
@@ -45,11 +45,13 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `litopys` | Izbornyk (litopys.org.ua) — the PD-edition subset: the Ipatiev chronicle + glossaries | open |
 | `mdz-protestant` | MDZ — 16th-century Slovene/Croatian Protestant prints, page OCR (Bayerische Staatsbibliothek) | open |
 | `mk-wikisource` | Macedonian Wikisource — the 19th-century cone (Миладиновци · Шапкарев · Цепенков · Пејчиновиќ · Крчовски · Пулевски) | attribution |
+| `old-serbian-diac` | UD_Old_Serbian-DiaC — the oldest Old Serbian charters, lemmatized and morphologically annotated (Vladimir Polomac) | attribution |
 | `pl-wikisource` | Polish Wikisource — the premodern Polish-literature cone (+ Brückner's etymological dictionary) | attribution |
 | `ponomar` | Ponomar — Church Slavonic service texts (the Hours kit) | attribution |
 | `prague-bible-1488` | Prague Bible 1488 — HTR Winter School 2024 Medieval Czech ground truth | attribution |
 | `prilit` | PriLit — older Slovenian narrative prose (ZRC SAZU/JSI, CLARIN.SI) | attribution |
 | `proiel` | PROIEL Treebank | nc |
+| `pvl-collation` | The Primary Chronicle (Povestʹ vremennyx let) — interlinear collation of nine manuscripts and four editions (David J. Birnbaum, after Donald Ostrowski) | nc |
 | `ru-wikisource` | Russian Wikisource — the Old East Slavic cone (edition-filtered) | attribution |
 | `scat` | SCAT — St. Petersburg Corpus of Hagiographic Texts (Saint Petersburg State University) | attribution |
 | `scripta-bulgarica` | Scripta Bulgarica — Old/Middle Bulgarian written monuments (BAS) | nc |

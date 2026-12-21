@@ -1,0 +1,30 @@
+cab-corpus:
+  adapter: Nabu::Adapters::CabCorpus
+  adopted: "2026-12-21"
+  axes: [iranian]
+  wired: true   # first sync verified 2026-12-21: 58 documents / 17,175 passages
+  sync_policy: manual   # one generated file; upstream re-cuts it with the edition
+  # The CAB Linguistic Corpus: the Avestan texts in the edition of the
+  # Corpus Avesticum Berolinense (Alberto Cantera, Freie Universität
+  # Berlin), "without repetitions … mainly intended for lexical or
+  # linguistic research" — a second, manuscript-based critical edition
+  # beside titus-avestan, with the Nērangestān and Hērbedestān (and their
+  # Pahlavi), the Frahang ī Ōīm and the Paragnā. ONE TEI file from
+  # cab.geschkult.fu-berlin.de/exist/apps/cab/modules/get_corpus_xml.xql
+  # (FileFetch, sha256 pin). Document = one book (the head of CAB's stanza
+  # ids: Y, VS, VrS, YtMihr, N, FO …, urn:nabu:cab-corpus:<book>); passage
+  # = one <ab> block (urn tail = its xml:id, else <stanza>.<language>;
+  # "#<n>" on a recurring id). The Geldner stanza each stanza names rides
+  # "geldner" — config/alignments.yml's avesta work lines the edition up
+  # with titus-avestan. Family cab-tei.
+  # LICENCE: the site-wide notice (footer, pages/misc/disclaimer.html,
+  # read 2026-12-21), verbatim: "Corpus Avesticum Berolinense © 2018 by
+  # Alberto Cantera is licensed under Creative Commons Attribution-
+  # NonCommercial-ShareAlike 4.0 International" → nc.
+  # EXPECT (dry parse of the file of 2026-12-21, 2,480,893 bytes): 58 books
+  # → 58 documents / 17,175 passages (ave 16,062, pal 1,113 — the four
+  # Pazand blocks ride pal with upstream_language paz), 0 errors; 3 empty
+  # blocks skipped by rule (17,178 <ab> in the
+  # file; upstream's page says 17,177 blocks); 13,456 passages carry a
+  # Geldner stanza. Probe `nabu search "ustānazastō"` (Y 28.1) and
+  # `nabu align "Y 28.1"`.

@@ -190,7 +190,7 @@ module Nabu
         artifact_script       the artifact's own script where it differs
         not_before, not_after the date envelope: signed historical years,
                               BCE negative, no year 0; NULL = open/undated
-        date_precision, date_class (artifact | composition | edition | silver
+        date_precision, date_class (artifact | attributed | composition | edition | silver
                               — a model/tool estimate, only where no
                               upstream date exists), date_basis
                               (the minting lane), date_raw (upstream string)

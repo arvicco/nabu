@@ -1552,6 +1552,17 @@ module Store
       assert_equal 1, @db[:document_axes].where(document_id: @db[:documents].first[:id]).count
     end
 
+    # The chronological census rollup is written behind every timeline
+    # rebuild (both rebuild flavours and builders:refresh run it), so
+    # `list --by-date` never reads a census older than the axes.
+    def test_rebuild_writes_the_date_census_rollup
+      make_document("urn:nabu:ddbdp:bgu:3:994")
+      build!
+      live = Nabu::Store::DateCensus.tally(@db)
+      refute_empty live, "the fixture papyrus is dated"
+      assert_equal live.values.sum(&:first), @db[:date_census].sum(:documents)
+    end
+
     def test_role_axis_sources_name_every_labeled_role_place_lane
       roles = Nabu::Store::TimelineBuilder.role_axis_sources
       assert_includes roles, Nabu::Store::TimelineBuilder::OraccDates::SENDER_AXIS

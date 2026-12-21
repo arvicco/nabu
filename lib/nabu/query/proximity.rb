@@ -160,10 +160,27 @@ module Nabu
       # --lemma's inclusive stance, silver-attested inflections expand the
       # anchor too (test-pinned). The precision cost — a silver row can hang
       # a form on the wrong lemma — is bounded by the visible snippet.
+      #
+      # The precompiled path (Store::LemmaForms): the lemma's folded forms
+      # are one primary-key range of the surface-form table, most-attested
+      # first — the clip, when it bites, keeps the commonest forms. A
+      # fulltext file without the table, or with it flagged stale, takes
+      # the live read below (every row of the lemma), exactly as before.
       def lemma_surface_forms(lemma)
         variants = Nabu::Normalize.query_forms(lemma.to_s)
         return [] if variants.first.strip.empty?
 
+        distinct = if Store::LemmaForms.usable?(@fulltext)
+                     Store::LemmaForms.forms(@fulltext, variants).reject(&:empty?)
+                   else
+                     live_surface_forms(variants)
+                   end
+        @expansion_clipped = distinct.size > MAX_LEMMA_FORMS
+        distinct.first(MAX_LEMMA_FORMS)
+      end
+
+      # The pre-table read: every lemma row's surface_forms, folded per row.
+      def live_surface_forms(variants)
         rows = @fulltext[Store::Indexer::LEMMA_TABLE]
                .where(lemma_folded: variants)
                .select(:surface_forms, :language)
@@ -173,9 +190,7 @@ module Nabu
           language = row.fetch(:language)
           row.fetch(:surface_forms).split(", ").map { |form| Nabu::Normalize.search_form(form, language: language) }
         end
-        distinct = forms.reject(&:empty?).uniq
-        @expansion_clipped = distinct.size > MAX_LEMMA_FORMS
-        distinct.first(MAX_LEMMA_FORMS)
+        forms.reject(&:empty?).uniq
       end
 
       # L5 (P35-6): a clipped lemma expansion must never pose as the whole

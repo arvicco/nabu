@@ -58,8 +58,11 @@ module Nabu
       def refresh_source!(catalog:, kinds:, slug:, canonical_dir: nil)
         count = refresh_one(catalog, kinds, slug, canonical_dir)
         # A witness of the tlg-concordance walk re-derives its targets too:
-        # their kind IS the witness's genre (no lane lags a sync).
-        concordance_targets(kinds, slug).each { |target| refresh_one(catalog, kinds, target, canonical_dir) }
+        # their kind IS the witness's genre (no lane lags a sync); so does
+        # every source whose kind is the genre of its linked CDLI record.
+        (concordance_targets(kinds, slug) + related_targets(kinds, slug)).each do |target|
+          refresh_one(catalog, kinds, target, canonical_dir)
+        end
         count
       end
 
@@ -67,6 +70,12 @@ module Nabu
         return [] if kinds.nil? || !TLG_WITNESSES.include?(slug)
 
         kinds.sources.select { |target| kinds.walk_for(target) == "tlg-concordance" }
+      end
+
+      def related_targets(kinds, slug)
+        return [] if kinds.nil? || slug != CDLI_SLUG
+
+        kinds.sources.select { |target| kinds.walk_for(target) == "cdli-related" }
       end
 
       def refresh_one(catalog, kinds, slug, canonical_dir)
@@ -192,7 +201,70 @@ module Nabu
         when "kr-subclass" then kr_subclass_rows(catalog, kinds, slug, canonical_dir, uncovered)
         when "tlg-concordance" then tlg_concordance_rows(catalog, kinds, slug)
         when "document-title" then title_rows(catalog, kinds, slug, uncovered)
+        when "cdli-related" then cdli_related_rows(catalog, kinds, slug)
         else []
+        end
+      end
+
+      # The cdli-related walk (catalog-only): each live document's metadata
+      # "related" CDLI urns (urn:nabu:cdli:p…) → the genre each live CDLI
+      # record carries (the facet, or the metadata field, CDLI's own rule
+      # reads), folded through CDLI's rule. For a source whose tablets carry
+      # no genre but link their CDLI record (mtaac). An unmapped value or no
+      # held record mints nothing (a derived claim never mints unmapped
+      # noise). raw = "cdli <p-number>: <value>".
+      CDLI_SLUG = "cdli"
+      CDLI_URN_PREFIX = "urn:nabu:cdli:"
+
+      def cdli_related_rows(catalog, kinds, slug)
+        links = related_cdli_links(catalog, slug)
+        return [] if links.empty?
+
+        genres = cdli_genres(catalog, kinds, links.values.flatten.uniq)
+        seen = Hash.new { |hash, key| hash[key] = {} }
+        links.flat_map do |document_id, urns|
+          urns.flat_map do |urn|
+            (genres[urn] || []).flat_map do |value|
+              raw = "cdli #{urn.delete_prefix(CDLI_URN_PREFIX)}: #{value}"
+              (kinds.normalize(CDLI_SLUG, value) - [Nabu::Kinds::UNMAPPED]).filter_map do |path|
+                next if seen[document_id].key?(path)
+
+                seen[document_id][path] = true
+                { document_id: document_id, facet: FACET, value: path, raw: raw }
+              end
+            end
+          end
+        end
+      end
+
+      # {document id => [linked CDLI urns]} over +slug+'s live documents.
+      def related_cdli_links(catalog, slug)
+        live_documents(catalog, slug).exclude(metadata_json: nil).select_map(%i[id metadata_json])
+                                     .each_with_object({}) do |(document_id, json), links|
+          urns = Array(JSON.parse(json)["related"]).grep(String).select { |urn| urn.start_with?(CDLI_URN_PREFIX) }
+          links[document_id] = urns unless urns.empty?
+        end
+      end
+
+      # {CDLI urn => [genre values]} for the live CDLI records among +urns+,
+      # read where CDLI's own kind rule reads them; {} without a CDLI rule.
+      def cdli_genres(catalog, kinds, urns)
+        rule = kinds.rule_for(CDLI_SLUG)
+        return {} if rule.nil?
+
+        records = catalog[:documents].where(urn: urns, withdrawn: false)
+        if rule.facet
+          ids = records.select_hash(:id, :urn)
+          catalog[:document_facets].where(facet: rule.facet, document_id: ids.keys)
+                                   .select_map(%i[document_id value])
+                                   .each_with_object({}) { |(id, value), genres| (genres[ids[id]] ||= []) << value }
+        elsif rule.metadata
+          records.select_map(%i[urn metadata_json]).each_with_object({}) do |(urn, json), genres|
+            value = JSON.parse(json.to_s.empty? ? "{}" : json)[rule.metadata.first]
+            genres[urn] = [value.to_s] unless value.to_s.empty?
+          end
+        else
+          {}
         end
       end
 

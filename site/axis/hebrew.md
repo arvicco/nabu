@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 32 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 33 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 21 December 2026)</span> |
 |---|---|---|---|---|
@@ -26,6 +26,7 @@ A source wears every desk it serves — these 32 answer this desk. Holdings are 
 | `dicta-bavli` | texts | attribution | wired · manual | 37 docs / 78,267 passages |
 | `dicta-library` | texts | attribution | wired · manual | 1,204 docs / 193,335 passages |
 | `digital-mishnah` | texts | nc | wired · manual | 614 docs / 37,744 passages |
+| `digital-mishnah-tosefta` | texts | research_private | wired · manual | 61 docs / 6,125 passages |
 | `dss` | texts | nc | wired · auto | 1,001 docs / 52,895 passages |
 | `dtucph-sp` | texts | nc | wired · manual | 5 docs / 5,841 passages |
 | `elephantine` | papyri & ostraca | attribution | wired · manual | 15,539 docs / 69,350 passages |
@@ -50,7 +51,7 @@ A source wears every desk it serves — these 32 answer this desk. Holdings are 
 | `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `wiktionary-arc` | dictionary | attribution | wired · manual | 2,396 entries |
 
-**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 21 December 2026)</span>: `heb` 109,838 · `hbo` 62,806 · `grc` 17,348 · `arc` 6,958 · `eng` 5,919 · `jrb` 4,068 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 20 more (`nabu axis hebrew` lists all).
+**Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 21 December 2026)</span>: `heb` 109,838 · `hbo` 62,867 · `grc` 17,348 · `arc` 6,958 · `eng` 5,919 · `jrb` 4,068 · `egy` 3,050 · `ara` 1,954 · `egy-Egyd` 1,424 · `en` 1,396 … and 20 more (`nabu axis hebrew` lists all).
 
 **Carried in by multilingual packs** (`ud` — whole-source members whose other languages ride along, as of 21 December 2026): `orv` 9 · `pro` 6 · `oge` 5 · `frm` 4 · `fro` 4 … and 22 more (`nabu axis hebrew` lists all).
 

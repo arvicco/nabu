@@ -1,0 +1,14 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# A documented selection of whole sentence blocks from the one record file
+# (a fresh fetch returns the FULL file), so adapter_test stays null — a
+# fresh-copy re-run would false-fail the count assertions.
+source: old-serbian-diac
+adapter_test:
+retrieved: "2026-12-21"
+files:
+  - path: UD_Old_Serbian-DiaC.conllu
+    url: https://zenodo.org/records/19317842/files/UD_Old_Serbian-DiaC.conllu
+    whole: false
+    trim: the first sentence blocks of charters 1 (2 of 2), 2 (3 of 7), 3 (1 of 1), 4 (2 of 37) and 7 (2 of 17), byte-verbatim (README)

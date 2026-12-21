@@ -1,9 +1,10 @@
 # frozen_string_literal: true
 
-# Nabu::CLI — lookup by meaning: `define --meaning WORD --lang L` (the
-# headwords of L whose definitions carry WORD) and the dictionary block of
-# `search --gloss WORD --lang L`. Both read Query::MeaningLookup — the
-# language's own shelf, gloss + leading senses. Carved out of
+# Nabu::CLI — lookup by meaning: `define --meaning WORD [--lang L]` (the
+# headwords whose definitions carry WORD) and the dictionary block of
+# `search --gloss WORD --lang L`. Both read Query::MeaningLookup — gloss +
+# leading senses, through the meaning index when built, else the
+# language's own shelf. Carved out of
 # lib/nabu/cli.rb, the registry that loads it.
 module Nabu
   class CLI < Thor
@@ -32,30 +33,35 @@ module Nabu
         print_meaning_result(result, limit: options[:long] ? nil : limit)
       end
 
-      # Run the lookup on the live catalog (usage errors become Thor's).
+      # Run the lookup on the live catalog and, when built, the meaning
+      # lane of the fulltext index (usage errors become Thor's).
       def meaning_lookup(word, command:)
-        catalog = open_catalog(Nabu::Config.load)
+        config = Nabu::Config.load
+        catalog = open_catalog(config)
         raise Thor::Error, "no corpus — run nabu sync or nabu rebuild" unless catalog
         unless catalog.table_exists?(:dictionary_entries)
           raise Thor::Error, "#{command}: no dictionary shelf in this catalog yet"
         end
 
-        Nabu::Query::MeaningLookup.new(catalog: catalog).run(word, lang: options[:lang])
+        fulltext = open_fulltext(config)
+        Nabu::Query::MeaningLookup.new(catalog: catalog, fulltext: fulltext).run(word, lang: options[:lang])
       rescue Nabu::Query::MeaningLookup::Error => e
         raise Thor::Error, "#{command}: #{e.message}"
       ensure
+        fulltext&.disconnect
         catalog&.disconnect
       end
 
       def print_meaning_result(result, limit:)
         word = result.word
         if result.headwords.empty?
-          say "no #{result.language} headword is defined with ‘#{word}’ (gloss and leading senses, whole word)"
+          say "no #{result.language || 'dictionary'} headword is defined with ‘#{word}’ " \
+              "(gloss and leading senses, whole word)"
         else
           shown = limit ? result.headwords.first(limit) : result.headwords
           shown.chunk_while { |a, b| a.tier == b.tier }.each do |run|
             say format(MEANING_TIER_HEADS.fetch(run.first.tier), word)
-            run.each { |headword| say meaning_line(headword) }
+            run.each { |headword| say meaning_line(headword, tag: result.language.nil?) }
           end
           hidden = result.headwords.size - shown.size
           if hidden.positive?
@@ -63,22 +69,30 @@ module Nabu
           end
         end
         say meaning_coverage(result)
-        say "open one: nabu define <headword> --lang #{result.language}" unless result.headwords.empty?
+        unless result.unindexed.empty?
+          say "not searched (not in the meaning index yet): #{result.unindexed.size} " \
+              "#{result.unindexed.size == 1 ? 'dictionary' : 'dictionaries'} — " \
+              "#{result.unindexed.first(MEANING_NAMED_SHELF).join(', ')}"
+        end
+        say "open one: nabu define <headword> --lang #{result.language || '<language>'}" unless result.headwords.empty?
       end
 
-      def meaning_line(headword)
+      # +tag+ names the headword's language (a lookup across languages).
+      def meaning_line(headword, tag: false)
         names = headword.dictionaries.first(MEANING_DICTIONARIES_SHOWN).join(", ")
         more = headword.dictionaries.size - MEANING_DICTIONARIES_SHOWN
         names += " +#{more} more" if more.positive?
-        "  #{headword.headword} ‘#{truncate_gloss(headword.gloss, width: 60)}’ — #{names}"
+        language = tag ? " [#{headword.language}]" : ""
+        "  #{headword.headword}#{language} ‘#{truncate_gloss(headword.gloss, width: 60)}’ — #{names}"
       end
 
       # What was searched and what matched: named on a small shelf, counted
       # on a large one.
       def meaning_coverage(result)
         searched = result.searched
-        line = "searched #{searched.size} #{result.language} #{searched.size == 1 ? 'dictionary' : 'dictionaries'}, " \
-               "#{result.matched_dictionaries} matched"
+        noun = searched.size == 1 ? "dictionary" : "dictionaries"
+        scope = result.language ? "#{result.language} #{noun}" : "#{noun} of every language"
+        line = "searched #{searched.size} #{scope}, #{result.matched_dictionaries} matched"
         counted = searched.size > MEANING_NAMED_SHELF && !options[:long]
         return "#{line} (#{result.read} candidate entries read)" if counted
 

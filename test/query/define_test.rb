@@ -776,6 +776,20 @@ module Query
                    "LiLa is Latin-only — a --lang grc query never detours through it"
     end
 
+    # Every form in the LiLa dump is Latin script (checked over the whole
+    # dump), so a miss on a word written in another script cannot map —
+    # the fallback is never consulted, and the 72 MB dump never loaded
+    # (`define μῆνις --dictionary lewis-short` paid 5-10 s for it).
+    def test_the_fallback_is_skipped_for_a_word_in_another_script
+      make_lat_entry("eclipsans")
+      never = Object.new
+      def never.lookup(_form) = raise "LiLa must not be consulted for a non-Latin-script word"
+      define = Nabu::Query::Define.new(catalog: @catalog, lila: never)
+      assert_empty define.run("ζζζζς")
+      assert_empty define.run("μῆνις", dictionary: "test-lat")
+      assert_raises(RuntimeError) { define.run("eclypsans") }
+    end
+
     def test_absent_lila_tree_is_byte_identical_no_fallback
       make_lat_entry("eclipsans")
       # lila: nil is exactly the no-canonical-tree state (load_default → nil).

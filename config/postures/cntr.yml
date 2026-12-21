@@ -2,13 +2,16 @@ sources:
   cntr:   # 02-sources row 429
     # kind machine-postured (kind_map source_kind scripture); lect by override
     # (grc → grc:koi, certain).
-    dating: {posture: undatable, note: "the repo carries no date field — each file is verse
-        lines only; CNTR's paleographic and historical datings (25-year-boundary spans,
-        the fathers' working lives) live on the greekcntr.org witness pages, which are NOT
-        under the repo's CC BY-SA (the site reserves copying), so v1 mines nothing. The
-        collection's own scope bounds every witness at the fourth century or earlier
-        (included when at least one expert dates it so) — a selection rule, not a per-
-        witness date, so no envelope is minted"}
+    dating: {posture: partial, note: "the repo carries no date field — each file is verse
+        lines only; CNTR's own paleographic and historical datings live on the greekcntr.org
+        witness pages, which are NOT under the repo's CC BY-SA (the site reserves copying), so
+        nothing of theirs is mined. The class-1 witnesses carry their Gregory–Aland number
+        (identifier_system Gregory-Aland), dated through the Gregory–Aland reference table
+        (config/gregory_aland_dates.yml — Wikipedia's lists of NT manuscripts, CC BY-SA, after
+        Aland's Kurzgefasste Liste): class attributed, the list named in date_raw. 128 of the 130
+        class-1 witnesses dated (0326 has no row on the uncial list, O23 is an ostracon the
+        lists omit); the Trismegistos-numbered manuscripts (class 2) and the fathers' quotations
+        (class 3) carry no GA number and stay undated"}
     places: {posture: unplaced, note: "no provenance or findspot in the repo — the TGN-keyed
         provenance is on the same reserved site pages"}
     script: {posture: implied, note: "Greek, as upstream transcribes it: lowercase, unaccented,

@@ -220,6 +220,34 @@ module Nabu
       # (amgg-portal.json, an empty corpusjson/), no texts. oimea stays
       # parked by ruling. Every licence in the wave is CC0; none left out
       # for its licence.
+      #
+      # The Assyrian royal inscriptions and a Kalhu archive, +8 → 120
+      # projects: the text owners behind the tsae and atae/kalhu portals.
+      # Read 2026-12-21 from each project's own zip (central directory,
+      # metadata.json, corpus.json and catalogue.json by HTTP range reads;
+      # no zip downloaded whole), all eight verbatim "This data is released
+      # under the CC0 license".
+      # * COUNTS (non-empty corpusjson, none empty; tr-en from metadata
+      #   formats; zip size): riao/ria1 145 (130, 1.3 MB), riao/ria2 187
+      #   (183, 3.3 MB), riao/ria3 141 (99, 3.9 MB), riao/ria4 165 (143,
+      #   5.1 MB), riao/ria5 266 (173, 5.8 MB) — the 904 texts the held riao
+      #   portal's proxies name; rinap/rinap3 261 (238, 12.2 MB),
+      #   rinap/rinap4 183 (177, 7.9 MB) — the 444; atae/edubba10 55 (55,
+      #   1.6 MB). 1,403 texts, 1,198 English pages, ≈41 MB. Of the
+      #   texts, 215 are no-content skeletons (every one ≤ 955 B, every
+      #   other text ≥ 4,526 B; one read: object, surface and a "nonx"
+      #   line, no l-node), which parse-skip as catalog-only: ria1 15, ria2
+      #   4, ria3 41, ria4 32, ria5 95, rinap3 23, rinap4 5.
+      # * OVERLAP by text id against every held project's non-empty
+      #   corpusjson: two ids, no id in two of the eight. rinap/rinap4
+      #   Q003355 (an Esarhaddon brick in Sumerian) is also in epsd2/royal,
+      #   a distinct edition (word division differs, 27 words against 26):
+      #   distinct urns, the rinap5/epsd2-royal precedent. atae/edubba10
+      #   P471642 (ND 487) is also in the held atae/ctn2, published there as
+      #   CTN 2 248 and here as Edubba 10 15: the same transliteration word
+      #   for word (77 of 77), so edubba10 DEFERS to ctn2 (DEFERS_TO) — the
+      #   held urn is frozen, and the atae/kalhu portal itself files the
+      #   tablet under ctn2 (54 of its proxies point at edubba10, not 55).
       PROJECTS = %w[
         rimanum etcsri saao/saa01 rinap/rinap1 dcclt
         saao/saa02 saao/saa03 saao/saa04 saao/saa05 saao/saa06 saao/saa07
@@ -246,6 +274,8 @@ module Nabu
         ccpo obmc obta akklove suhu
         rinap/rinap2 rinap/rinap5 adsd/adart1 adsd/adart3 asbp/ninmed
         obel edlex btto urap cams/ludlul
+        riao/ria1 riao/ria2 riao/ria3 riao/ria4 riao/ria5
+        rinap/rinap3 rinap/rinap4 atae/edubba10
       ].freeze
 
       # project → the in-scope projects it DEFERS to: a text id one of them
@@ -258,7 +288,9 @@ module Nabu
       # incumbent only catalogues (a 0-byte file there) stays the
       # deferring project's — that is the 120 edlex gives. Distinct
       # editions of one tablet stay distinct urns (the cams/gkab ruling).
-      DEFERS_TO = { "edlex" => %w[dcclt dcclt/ebla] }.freeze
+      # atae/edubba10 repeats one tablet the held atae/ctn2 carries (ND 487,
+      # CTN 2 248 = Edubba 10 15, the same transliteration word for word).
+      DEFERS_TO = { "edlex" => %w[dcclt dcclt/ebla], "atae/edubba10" => %w[atae/ctn2] }.freeze
 
       # project → the genre its texts take when their catalogue entry names
       # none (the catalogue's own genre always wins). Declared from the

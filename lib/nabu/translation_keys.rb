@@ -49,6 +49,12 @@ module Nabu
   #                                          versions) + translation_fr 12,221
   #                                          (adapter dry parse 2026-12-20,
   #                                          pre-sync)
+  #   openampd            pre-crawl         translation (the edition's German,
+  #                                          English or French, line for line;
+  #                                          translation_language names it —
+  #                                          35 of the four fixture documents'
+  #                                          49 lines; a rendering spanning
+  #                                          lines rides the first)
   #   dfhg                 8,274 / 10,185   translation (Müller's Latin of the
   #                                          Greek fragments; a French rendering
   #                                          of the Rosetta Stone — adapter
@@ -93,6 +99,7 @@ module Nabu
       "ebl" => [ATF_TR],
       "guaman-poma" => [Spec.new(key: "translation")],
       "ocp" => [Spec.new(key: "translation"), Spec.new(key: "translation_fr")],
+      "openampd" => [Spec.new(key: "translation")],
       "hittite-glossed" => [Spec.new(key: "trans_de")],
       "ko-wikisource-mk" => [Spec.new(key: "modern")],
       "old-nubian-ud" => [CONLLU_TRANSLATIONS],

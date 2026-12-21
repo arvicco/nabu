@@ -1,0 +1,20 @@
+geste:
+  adapter: Nabu::Adapters::Geste
+  adopted: "2026-12-21"
+  axes: [romance]
+  wired: true   # first sync verified 2026-12-21: 33 documents / 40,993 passages
+  sync_policy: manual
+  # Geste — un corpus de chansons de geste, dir. Jean-Baptiste Camps
+  # (École nationale des chartes; with Elena Albarran, Alice Cochet and
+  # Lucence Ing; 2016–; doi:10.5281/zenodo.1744918). Old French epic in
+  # TEI P5 with lemma, POS and morphology on every word of the reviewed
+  # files: digitized editions and fresh manuscript transcriptions of
+  # Floovant, Gui de Bourgogne, Otinel, Aspremont, Fierabras, the Lorrain
+  # cycle, Girart de Vienne, the Narbonne poems, Huon de Bordeaux and
+  # others. Document = TEI file, passage = verse line. xml_gold tokens
+  # index gold (upstream: "annotation linguistique revue"), xml_silver
+  # passages declare silver. Licence (README, read 2026-12-21): "Les textes
+  # médiévaux sont du domaine public." + "Le reste est mis à disposition
+  # selon une licence Creative Commons Attribution - Partage dans les Mêmes
+  # Conditions 4.0 International (CC BY-SA 4.0)." → attribution. The
+  # repository has been dormant since 2021-09-14: re-syncable, manual.

@@ -338,7 +338,8 @@ module Store
       refute_includes lemmas.columns, :urn
       assert_nil Nabu::Store::Indexer.require_v2_lemmas!(@fulltext), "the v2 guard passes a fresh table"
       indexed = @fulltext.indexes(:passage_lemmas).values.map { |i| i[:columns] }
-      assert_equal [%i[language], %i[lemma_folded], %i[passage_id]], indexed.sort
+      # The lemma key is the postings index (lemma, tier, passage, language).
+      assert_equal [%i[language], %i[lemma_folded tier passage_id language], %i[passage_id]], indexed.sort
       assert_equal "v2-passage-keyed", Nabu::Store::Indexer::STAGE_VERSIONS.fetch("fts_lemma"),
                    "the narrowing is a derivation change: a v1-stamped index reads stale"
     end

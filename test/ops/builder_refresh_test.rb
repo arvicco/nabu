@@ -109,6 +109,23 @@ class BuilderRefreshTest < Minitest::Test
     assert_equal [%w[place Hellas]], @catalog[:passage_entity_names].select_map(%i[type text])
   end
 
+  # The loans posting re-projects over its roster (coptic-scriptorium).
+  def test_refresh_projects_the_loan_index
+    coptic = Nabu::Store::Source.create(slug: "coptic-scriptorium", name: "Coptic", adapter_class: "X",
+                                        license: "x", license_class: "attribution", upstream_url: "x",
+                                        enabled: true)
+    doc = Nabu::Store::Document.create(source_id: coptic.id, urn: "urn:nabu:coptic-scriptorium:ap.1",
+                                       title: "t", language: "cop", canonical_path: "x", content_sha256: "3" * 64)
+    Nabu::Store::Passage.create(document_id: doc.id, urn: "#{doc.urn}:1", sequence: 1, language: "cop",
+                                text: "t", text_normalized: "t", content_sha_raw: "x", revision: 1,
+                                annotations_json: JSON.generate("loans" => { "grc" => 2 }))
+    summary = Dir.mktmpdir do |dir|
+      Nabu::Ops::BuilderRefresh.run(catalog: @catalog, config: hybrid_config(dir))
+    end
+    assert_equal 1, summary.loans.rows
+    assert_equal [["grc", 2]], @catalog[:passage_loans].select_map(%i[code tokens])
+  end
+
   # The passage-grain lane re-projects under the shipped passage_fields
   # (sillok's subject classes) like the document lane does.
   def test_refresh_projects_passage_facets

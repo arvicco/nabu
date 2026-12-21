@@ -50,7 +50,7 @@ module Nabu
       BROWSE (term-less): run search with NO query to LIST the corpus, but only
       when at least one CONTENT-NARROWING filter is present — a date window
       (--from/--to/--century), --date-basis, --place, a genre facet (--type/--province/
-      --material), or --loans (with --source). The page is served in corpus order (no ranking),
+      --material), or --loans. The page is served in corpus order (no ranking),
       the standard hit rendering with a stored-text window per passage, --limit
       honored. --lang/--license/--source/--axis select whole shelves and are NOT
       sufficient on their own — a term-less listing of a whole language is a
@@ -198,7 +198,9 @@ module Nabu
       DATE BASIS (--date-basis CLASS[,CLASS...]): keep only documents whose
       PRIMARY date — the one `nabu show` renders — is of the named class:
       artifact (the source's own typed date of the object or witness),
-      composition (attributed author-era dating), edition (a print year) or
+      attributed (a reference work's date of the object — a manuscript list's
+      century, never the source's own claim), composition (attributed
+      author-era dating), edition (a print year) or
       silver (a model/tool ESTIMATE from the local-dates shelf, projected by
       `nabu silver-dates --project`; any upstream date outranks it). With
       --from/--to/--century the window then reads that same primary date,
@@ -245,10 +247,13 @@ module Nabu
       --source/date/place/facet filters — the loans corpus is
       gold-lemmatized, so `--lemma ⲛⲟⲩⲧⲉ --loans grc` is the designed
       move (attestations of a Coptic lemma in Greek-loan-bearing verses).
-      A TERM-LESS --loans browse needs --source: no precompiled index holds
-      the loans layer, so a library-wide browse would read every passage's
-      annotations first — it is refused with the forms that answer.
-      `nabu list coptic-scriptorium --loans` is the census view.
+      A TERM-LESS --loans browse reads the precompiled loans posting (one
+      row per code and passage, built by `nabu rebuild` and kept current
+      by each sync): the code's passages in corpus order, under the other
+      filters. Until the posting is built it needs --source (one shelf's
+      annotations, read in place) and is refused without one, naming the
+      forms that answer. `nabu list coptic-scriptorium --loans` is the
+      census view.
 
       Sources ingesting parallel translations (registry `translations: true`,
       P7-4) make those English passages ordinary search hits; --lang eng
@@ -378,7 +383,7 @@ module Nabu
                      desc: "Shorthand for one century's --from/--to (6 = 6th c. CE, -2 = 2nd c. BCE)"
     option :date_basis, type: :string, banner: "CLASS[,CLASS...]",
                         desc: "Date-basis filter: keep documents whose primary date is of this class " \
-                              "(artifact, composition, edition, silver); with --from/--to the window " \
+                              "(artifact, attributed, composition, edition, silver); with --from/--to the window " \
                               "reads that same date"
     option :place, type: :string, banner: "NAME|ns:id",
                    desc: "Provenance filter: a namespaced ref (tm:2810, cigs:GIR), a name resolved " \
@@ -893,22 +898,24 @@ module Nabu
       def browse_refusal_message
         "search: give a query — or a content-narrowing filter to browse the corpus " \
           "term-less: a date window (--from/--to/--century), --date-basis, --place, a facet " \
-          "(--type/--province/--material/--facet), --loans (with --source), --meter/--meter-pattern, " \
+          "(--type/--province/--material/--facet), --loans, --meter/--meter-pattern, " \
           "--lect, --script, " \
           "or --within. " \
           "--lang/--license/--source/--axis " \
           "select whole shelves and cannot stand alone (that would dump the shelf, not browse it)."
       end
 
-      # A term-less --loans browse without --source: the facet is read off
-      # each passage's stored annotations (CatalogJoin#loans_exists) and no
-      # precompiled table indexes it, so the browse would walk — and sort —
-      # every live passage in the library before its first line (killed at
-      # 120 s live, 2026-12-21; ~3.5 s on the one shelf that carries the
-      # layer). Refused at once, naming the forms that answer.
+      # A term-less --loans browse without --source before the loans posting
+      # (Store::LoanIndex) is built: the facet is read off each passage's
+      # stored annotations (CatalogJoin#loans_exists), so the browse would
+      # walk — and sort — every live passage in the library before its
+      # first line (killed at 120 s live, 2026-12-21; ~3.5 s on the one
+      # shelf that carries the layer). Refused at once, naming the forms
+      # that answer; once the posting is built the browse reads it.
       def loans_browse_refusal_message
         code = loans_filter
-        "search: a term-less --loans browse needs --source — there is no precompiled loans index, so " \
+        "search: a term-less --loans browse needs --source until the loans posting is built (the next " \
+          "`nabu rebuild` builds it) — there is no precompiled loans index yet, so " \
           "across the whole library it would read every passage's stored annotations before printing " \
           "anything. Browse one shelf: `nabu search --loans #{code} --source SOURCE` (the Coptic " \
           "Scriptorium shelf, coptic-scriptorium, carries the layer), or take the per-source census: " \
@@ -929,7 +936,6 @@ module Nabu
                              "they cannot run a term-less browse (drop them, or add a query)"
         end
         raise Thor::Error, browse_refusal_message unless content_narrowing_filters?
-        raise Thor::Error, loans_browse_refusal_message if loans_filter && !options[:source]
 
         validate_license!(options[:license])
         from, to = date_window
@@ -940,6 +946,9 @@ module Nabu
         catalog = open_catalog(config)
         fulltext = open_fulltext(config)
         raise Thor::Error, "no index — run nabu sync or nabu rebuild" unless catalog && fulltext
+        if loans && !options[:source] && !Nabu::Store::LoanIndex.populated?(catalog)
+          raise Thor::Error, loans_browse_refusal_message
+        end
 
         require_timeline!(catalog) if from || to || place || options[:date_basis]
         require_facets!(catalog) if facets

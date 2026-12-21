@@ -394,7 +394,7 @@ module Adapters
       ].each do |project|
         assert_includes Nabu::Adapters::Oracc::PROJECTS, project
       end
-      assert_equal 102, (Nabu::Adapters::Oracc::PROJECTS - WAVE_2026_12_PROJECTS).size,
+      assert_equal 102, (Nabu::Adapters::Oracc::PROJECTS - WAVE_2026_12_PROJECTS - ASSYRIA_2026_12_PROJECTS).size,
                    "P46-3 extends the 38 P31-0 projects by the 64-row CC0 pack"
       # Pinned EXCLUSIONS (evidence 2026-07-26, LMU mirror): tcma/bderi is a
       # broken upstream build (HTTP 500, its 1 text unfetchable — the ctij
@@ -522,12 +522,12 @@ module Adapters
 
     def test_projects_includes_the_2026_12_cc0_wave_rows
       WAVE_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
-      assert_equal 112, Nabu::Adapters::Oracc::PROJECTS.size,
+      assert_equal 112, (Nabu::Adapters::Oracc::PROJECTS - ASSYRIA_2026_12_PROJECTS).size,
                    "the 102 projects grow by the ten text-owning projects of the wave"
       # Pinned EXCLUSIONS (evidence 2026-12-20, each zip read): five proxy
       # portals owning no corpusjson — their texts are held saao/atae/rinap
-      # texts or live in unregistered subprojects — and amgg, a portal of
-      # modern articles with no texts at all.
+      # texts or live in subprojects registered on their own — and amgg, a
+      # portal of modern articles with no texts at all.
       %w[saao/knpp saao/aebp atae/nineveh atae/kalhu tsae amgg oimea].each do |excluded|
         refute_includes Nabu::Adapters::Oracc::PROJECTS, excluded
       end
@@ -620,6 +620,53 @@ module Adapters
         File.write(path, JSON.generate(catalogue))
         ref = Nabu::Adapters::Oracc.new.discover(root).first
         assert_equal "Prayer/Incantation", ref.metadata.dig("facets", "genre", "value")
+      end
+    end
+
+    # -- the Assyrian royal inscriptions and a Kalhu archive ------------------
+    #
+    # The text owners behind the tsae and atae/kalhu portals: the Royal
+    # Inscriptions of Assyria online (riao/ria1–ria5), Sennacherib and
+    # Esarhaddon (rinap/rinap3, rinap/rinap4) and Edubba 10, the archives
+    # of the North-West Palace's domestic wing at Kalhu (atae/edubba10).
+    # Every layout is one the held projects already have (a nested
+    # subproject root); the tree pins the one new case: a subproject
+    # deferring to another subproject. ND 487 is published twice, as
+    # CTN 2 248 (atae/ctn2, held) and as Edubba 10 15, and the two
+    # editions are the same transliteration word for word.
+    ASSYRIA_2026_12 = Nabu::TestSupport.fixtures("oracc_assyria_2026_12")
+    ASSYRIA_2026_12_PROJECTS = %w[
+      riao/ria1 riao/ria2 riao/ria3 riao/ria4 riao/ria5
+      rinap/rinap3 rinap/rinap4 atae/edubba10
+    ].freeze
+
+    def test_projects_includes_the_assyrian_royal_inscriptions_and_edubba10
+      ASSYRIA_2026_12_PROJECTS.each { |project| assert_includes Nabu::Adapters::Oracc::PROJECTS, project }
+      assert_equal 120, Nabu::Adapters::Oracc::PROJECTS.size,
+                   "the 112 projects grow by the eight text owners behind the tsae and atae/kalhu portals"
+      assert_includes Nabu::Adapters::Oracc::PROJECTS, "riao", "the held riao portal stays registered"
+    end
+
+    def test_edubba10_defers_the_tablet_ctn2_already_carries
+      adapter = Nabu::Adapters::Oracc.new
+      assert_equal %w[urn:nabu:oracc:atae-ctn2:P471642], adapter.discover(ASSYRIA_2026_12).map(&:id),
+                   "the same transliteration under a second publication is not a second document"
+      assert_equal 1, adapter.discovery_skips(ASSYRIA_2026_12).skipped_by_rule,
+                   "the deferred tablet is counted by rule"
+    end
+
+    def test_edubba10_keeps_its_tablet_when_ctn2_is_absent
+      Dir.mktmpdir do |root|
+        FileUtils.cp_r(File.join(ASSYRIA_2026_12, "atae-edubba10"), File.join(root, "atae-edubba10"))
+        adapter = Nabu::Adapters::Oracc.new
+        ref = adapter.discover(root).first
+        assert_equal "urn:nabu:oracc:atae-edubba10:P471642", ref.id
+        assert_equal "Edubba 10 15", ref.metadata["title"]
+        assert_equal({ "period" => { "value" => "Neo-Assyrian" }, "genre" => { "value" => "Legal Transaction" } },
+                     ref.metadata["facets"])
+        document = adapter.parse(ref)
+        assert_equal "akk", document.language
+        assert_includes document.map(&:text).join(" "), "{1}DINGIR-mu-šab-ši"
       end
     end
 

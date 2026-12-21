@@ -40,9 +40,9 @@ module Nabu
 
     # P78-r2: the indexer's timed sub-stages — what the "fulltext index"
     # umbrella estimate sums over (see index_eta): every corpus stage
-    # Indexer.rebuild! times, the cjk lane and the five tail lanes included.
+    # Indexer.rebuild! times, the cjk lane and the six tail lanes included.
     INDEX_ETA_STAGES = %w[fts_lemma trigram cjk passage_chars passage_signs alignment reflex
-                          clarify translations glosses annotations gloss_lines].freeze
+                          clarify translations glosses annotations gloss_lines meaning].freeze
 
     # A source that was replayed, carrying its LoadReport. +quarantine+
     # (P18-7) is the DELTA-aware quarantine finding for this replay — nil when
@@ -277,6 +277,12 @@ module Nabu
       progress&.stage("entity index")
       profile.measure(scope: RebuildProfile::CORPUS, stage: :entity_index) do
         Store::EntityIndex.rebuild!(catalog: db, sources: Store::EntityIndex.load_default(config: @config))
+      end
+      # The loans posting projects the same replayed annotations (the
+      # "loans" layer) over Store::LoanIndex's roster.
+      progress&.stage("loan index")
+      profile.measure(scope: RebuildProfile::CORPUS, stage: :loan_index) do
+        Store::LoanIndex.rebuild!(catalog: db)
       end
       # The dictionary-entry grain of the same config (entry_fields),
       # projected from the replayed entries' annotations.

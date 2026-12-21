@@ -484,9 +484,30 @@ module Nabu
                                                         fuzzy_slugs: registry.fuzzy_slugs)
           findings.each { |finding| say "  ⚠ #{finding.lane}: #{finding.message}" }
           say "  every flagged source is built and has rows" if findings.empty?
+          say "  #{meaning_lane_line(fulltext, catalog)}"
         ensure
           catalog.disconnect
         end
+      end
+
+      # The meaning lane (Store::MeaningIndex, `define --meaning`): its built
+      # scope against the catalog's dictionary-bearing sources — two small
+      # reads (the scope table, the sources holding a dictionary).
+      def meaning_lane_line(fulltext, catalog)
+        index = Nabu::Store::MeaningIndex
+        unless index.built?(fulltext)
+          return "meaning: absent — define --meaning needs --lang until it is built " \
+                 "(the next nabu rebuild, or bundle exec rake index:meaning)"
+        end
+
+        scope = fulltext[index::SCOPE_TABLE]
+        line = "meaning: #{scope.count} sources · #{scope.sum(:dictionaries).to_i} dictionaries · " \
+               "#{scope.sum(:entries).to_i} entries in the built scope"
+        missing = index.dictionary_sources(catalog).map(&:first) - index.scope_slugs(fulltext)
+        return line if missing.empty?
+
+        "#{line}\n  ⚠ meaning: #{missing.size} dictionary source(s) not in the built scope " \
+          "(#{missing.first(5).join(', ')}#{', …' if missing.size > 5}) — bin/nabu index refresh SLUG adds one"
       end
 
       def segment_flag(segments)
@@ -522,9 +543,24 @@ module Nabu
         line = "#{slug}: #{stamp[:live_rows]} rows @ #{stamp[:finished_at]}"
         return line unless catalog
 
-        live, max_id = Nabu::Store::Indexer.source_live_stats(catalog, slug)
+        live, max_id = catalog_slice_state(catalog, slug)
         fresh = live == stamp[:live_rows] && max_id == stamp[:max_passage_id]
         "#{line}#{fresh ? ' · fresh' : "  ⚠ STALE (catalog holds #{live})"}"
+      end
+
+      # The catalog state a slice must match: [live passages, newest live
+      # passage id], from RECORDED state — the write-time count in
+      # source_aggregates (moved by the loader in the same transaction as
+      # the rows, the source_stats census rules) and the index-only newest
+      # live id. Counting every passage of every stamped source cost about
+      # 75 s on the live library. A catalog predating the aggregates table,
+      # or a source without a row there, counts live.
+      def catalog_slice_state(catalog, slug)
+        source_id = catalog[:sources].where(slug: slug).get(:id)
+        recorded = source_id && Nabu::Store::SourceAggregates.recorded_passages(catalog, source_id)
+        return Nabu::Store::Indexer.source_live_stats(catalog, slug) if recorded.nil?
+
+        [recorded, Nabu::Store::Indexer.source_max_live_passage_id(catalog, slug)]
       end
 
       def consolidate(fulltext, progress: nil)

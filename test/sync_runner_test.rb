@@ -850,6 +850,22 @@ class SyncRunnerTest < Minitest::Test
     assert_equal 0, @db[:passage_entities].count
   end
 
+  # So does the loans posting: a source off Store::LoanIndex's roster
+  # drops any stale slice at a changed load.
+  def test_sync_refreshes_the_loan_index_slice
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1])
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    runner.sync("breaker", parse_only: true)
+    passage = @db[:passages].first
+    @db[:passage_loans].insert(code_key: "grc", code: "grc", passage_id: passage[:id],
+                               document_id: passage[:document_id],
+                               source_id: @db[:sources].where(slug: "breaker").get(:id), tokens: 1)
+
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2])
+    runner.sync("breaker", parse_only: true)
+    assert_equal 0, @db[:passage_loans].count
+  end
+
   # The catalog-lane twin of the never-started slice (live 2026-11-12,
   # cllg-freed): a first sync whose load LANDED all 6,290 documents but
   # whose process died before the post-load lanes ran left the timeline,
@@ -877,6 +893,35 @@ class SyncRunnerTest < Minitest::Test
     assert_equal [[-300, -201, "composition"]] * 2,
                  @db[:document_axes].where(axis_source: "cllg-freed").select_map(%i[not_before not_after date_class])
     assert_equal 2, @db[:document_facets].where(facet: "genre").count, "the facet lane healed with it"
+  end
+
+  # The chronological census rollup follows every sync (as the dictionary
+  # statistics do): the synced source's rows re-derive once its date lanes
+  # ran; other sources' rows stay; a never-built rollup stays empty.
+  def test_sync_refreshes_the_synced_sources_date_census_rows
+    date = { "not_before" => -300, "not_after" => -201, "raw" => "c. 3 B.C.", "class" => "composition" }
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2], doc_metadata: { "date" => date })
+    runner = make_runner(registry(entry("cllg-freed", BreakerAdapter, wired: true)))
+    runner.sync("cllg-freed", parse_only: true)
+    assert_equal 0, @db[:date_census].count, "a never-built rollup is left for the rebuild to fill"
+
+    other = Nabu::Store::Source.create(slug: "other", name: "o", adapter_class: "X", license_class: "open")
+    @db[:date_census].insert(source_id: other.id, century: 5, documents: 9, multi_century: 0)
+    BreakerAdapter.reset!(urns: %w[urn:cts:test:w1 urn:cts:test:w2 urn:cts:test:w3],
+                          doc_metadata: { "date" => date })
+    runner.sync("cllg-freed", parse_only: true)
+    source_id = @db[:sources].where(slug: "cllg-freed").get(:id)
+    assert_equal [[-3, 3]], @db[:date_census].where(source_id: source_id).select_map(%i[century documents])
+    assert_equal 9, @db[:date_census].where(source_id: other.id).get(:documents), "other sources untouched"
+  end
+
+  # A cross-source date lane re-derives its targets' dates on a witness
+  # sync, so their census rows re-derive with it.
+  def test_date_census_refresh_covers_the_cross_source_date_lanes
+    runner = make_runner(registry(entry("breaker", BreakerAdapter, wired: true)))
+    assert_equal ["breaker"], runner.send(:date_census_slugs, "breaker")
+    assert_equal %w[glaux perseus-greek first1k-greek], runner.send(:date_census_slugs, "glaux")
+    assert_equal %w[itkc-catalog okhc itkc], runner.send(:date_census_slugs, "itkc-catalog")
   end
 
   # The heal is a probe, never a standing cost: a no-op re-sync of a

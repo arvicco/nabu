@@ -4,6 +4,7 @@ require "json"
 
 require_relative "../normalize"
 require_relative "../timeline"
+require_relative "../store/loan_index"
 require_relative "catalog_join"
 require_relative "dictionary_language"
 require_relative "language_aliases"
@@ -77,6 +78,9 @@ module Nabu
       # code, and one enumeration row per loan-bearing document.
       LoanRow = Data.define(:code, :docs, :passages, :tokens)
       LoanDocRow = Data.define(:urn, :title, :language, :tokens, :passages)
+      # The loan rows a census reads, with their column expressions — the
+      # posting's or the in-place join's (#loan_rows).
+      LoanRows = Data.define(:dataset, :code, :key, :document, :passage, :tokens)
 
       # One enumeration page: the rows shown plus the HONEST total, so the
       # renderer can say "… N more — raise --limit".
@@ -88,9 +92,11 @@ module Nabu
 
       # One century of the chronological census (`list --by-date`, P81-1):
       # signed index (the sort key), human label, document count, and the
-      # per-source breakdown [[slug, docs]…] count-descending.
+      # per-source breakdown [[slug, docs]…] count-descending. +live+ is
+      # true when the census was tallied from the axis rows because the
+      # precompiled date_census rollup is not built (the slow path).
       DateBucket = Data.define(:index, :label, :documents, :sources)
-      DateCensus = Data.define(:buckets, :dated_documents, :total_documents, :multi_century)
+      DateCensus = Data.define(:buckets, :dated_documents, :total_documents, :multi_century, :live)
 
       # One line of the grouped source map (`nabu list --sources`, P28-4).
       # +enabled+ is the CATALOG's flag — the CLI overrides it with the
@@ -294,21 +300,23 @@ module Nabu
       # Coptic Scriptorium parser tallies per passage; verbatim upstream
       # names census as stored). Token-count order, code as the tiebreak;
       # empty for a shelf whose parses carry no language-of-origin layer
-      # (the CLI words the honest miss). Query-time like the search facet:
-      # no projection table, nothing extra for `nabu rebuild` to maintain.
+      # (the CLI words the honest miss). Read off the loans posting
+      # (Store::LoanIndex, loan_rows) once it holds the source's rows; read
+      # in place from the annotations before that — the same census.
       def loans_census(slug)
         source = source_row!(slug)
-        loan_join(source.fetch(:id))
-          .group(Sequel[:loan][:key])
-          .select(
-            Sequel[:loan][:key].as(:code),
-            Sequel.function(:count, Sequel[:passages][:document_id]).distinct.as(:docs),
-            Sequel.function(:count, Sequel[:passages][:id]).distinct.as(:passages),
-            Sequel.function(:sum, Sequel[:loan][:value]).as(:tokens)
-          )
-          .order(Sequel.desc(:tokens), Sequel[:loan][:key])
-          .all
-          .map { |row| LoanRow.new(**row.slice(:code, :docs, :passages, :tokens)) }
+        loans = loan_rows(source.fetch(:id))
+        loans.dataset
+             .group(loans.code)
+             .select(
+               loans.code.as(:code),
+               Sequel.function(:count, loans.document).distinct.as(:docs),
+               Sequel.function(:count, loans.passage).distinct.as(:passages),
+               Sequel.function(:sum, loans.tokens).as(:tokens)
+             )
+             .order(Sequel.desc(:tokens), loans.code)
+             .all
+             .map { |row| LoanRow.new(**row.slice(:code, :docs, :passages, :tokens)) }
       end
 
       # `--loans CODE`: the saturation enumeration — live documents carrying
@@ -318,42 +326,35 @@ module Nabu
       # empty page, never an error.
       def loan_documents(slug, code:, limit: DEFAULT_LIMIT)
         source = source_row!(slug)
-        dataset = loan_join(source.fetch(:id))
-                  .where(Sequel.function(:lower, Sequel[:loan][:key]) => code.to_s.downcase)
-                  .group(Sequel[:documents][:id])
-                  .select(
-                    Sequel[:documents][:urn], Sequel[:documents][:title],
-                    Sequel[:documents][:language],
-                    Sequel.function(:sum, Sequel[:loan][:value]).as(:tokens),
-                    Sequel.function(:count, Sequel[:passages][:id]).distinct.as(:passages)
-                  )
-                  .order(Sequel.desc(:tokens), Sequel[:documents][:urn])
+        loans = loan_rows(source.fetch(:id))
+        dataset = loans.dataset
+                       .where(loans.key => code.to_s.downcase)
+                       .group(Sequel[:documents][:id])
+                       .select(
+                         Sequel[:documents][:urn], Sequel[:documents][:title],
+                         Sequel[:documents][:language],
+                         Sequel.function(:sum, loans.tokens).as(:tokens),
+                         Sequel.function(:count, loans.passage).distinct.as(:passages)
+                       )
+                       .order(Sequel.desc(:tokens), Sequel[:documents][:urn])
         page(dataset, limit) { |row| LoanDocRow.new(**row.slice(:urn, :title, :language, :tokens, :passages)) }
       end
 
       # The chronological census (`nabu list --by-date`, P81-1/C-6): dated
       # documents bucketed by century with a per-source breakdown — the
-      # Query::Century doctrine at census grain: bucketed by EARLIEST bound
-      # (no fake midpoints), spans counted in +multi_century+ so the render
-      # announces the earlier-shift. Document-grain axis rows only
-      # (passage_seq NULL — annal/entry runs never double-count a
-      # document); a document's several rows envelope to min/max first.
+      # Query::Century doctrine at census grain (Store::DateCensus states
+      # it: earliest bound, document grain, upstream rows only), spans
+      # counted in +multi_century+ so the render announces the
+      # earlier-shift. Read from the precompiled date_census rollup when it
+      # is built; otherwise tallied live from the axis rows (+live+ true).
       def by_date_census
+        live = !Store::DateCensus.built?(@catalog)
+        cells = live ? live_date_cells : rollup_date_cells
         buckets = Hash.new { |hash, key| hash[key] = Hash.new(0) }
-        dated = 0
-        multi = 0
-        dated_document_rows.each do |row|
-          index = century_of(row[:year]) or next
-
-          buckets[index][row[:slug]] += 1
-          dated += 1
-          low = century_of(row[:nb])
-          high = century_of(row[:na])
-          multi += 1 if low && high && low != high
-        end
-        DateCensus.new(buckets: date_buckets(buckets), dated_documents: dated,
+        cells.each { |slug, century, documents, _multi| buckets[century][slug] += documents }
+        DateCensus.new(buckets: date_buckets(buckets), dated_documents: cells.sum { |cell| cell[2] },
                        total_documents: @catalog[:documents].where(withdrawn: false).count,
-                       multi_century: multi)
+                       multi_century: cells.sum { |cell| cell[3] }, live: live)
       end
 
       # The dossier shelf's --documents: one row per language code (name and
@@ -803,26 +804,19 @@ module Nabu
       # lanes) into one envelope. Runs at census scale (~750k dated docs
       # live): one grouped scan of document_axes, streamed.
       # Upstream dates only (P122-1): silver estimates never enter the census.
-      def dated_document_rows
-        axes = Sequel[:document_axes]
-        upstream = Store::SilverDates.upstream(@catalog[:document_axes], axes: axes)
-        upstream
-          .join(:documents, id: axes[:document_id])
-          .join(:sources, id: Sequel[:documents][:source_id])
-          .where(Sequel[:documents][:withdrawn] => false, axes[:passage_seq_from] => nil)
-          .where(Sequel.~(axes[:not_before] => nil) | Sequel.~(axes[:not_after] => nil))
-          .group(axes[:document_id])
-          .select do
-            [max(Sequel[:sources][:slug]).as(:slug),
-             min(Sequel.function(:coalesce, axes[:not_before], axes[:not_after])).as(:year),
-             min(axes[:not_before]).as(:nb), max(axes[:not_after]).as(:na)]
-          end
+      # [[slug, century, documents, multi_century]] — the live tally.
+      def live_date_cells
+        slugs = @catalog[:sources].select_hash(:id, :slug)
+        Store::DateCensus.tally(@catalog).map do |(source_id, century), (documents, multi)|
+          [slugs.fetch(source_id), century, documents, multi]
+        end
       end
 
-      # nil for nil years AND for a defective year-0 row (the builders
-      # reject year 0, but a census must never crash on one).
-      def century_of(year)
-        year.nil? || year.zero? ? nil : Nabu::Timeline.century_index(year)
+      # The same cells from the precompiled rollup.
+      def rollup_date_cells
+        Store::DateCensus.rows(@catalog).map do |row|
+          row.values_at(:slug, :century, :documents, :multi_century)
+        end
       end
 
       def date_buckets(tallies)
@@ -870,6 +864,28 @@ module Nabu
         total = dataset.count
         rows = (limit.to_i.positive? ? dataset.limit(limit.to_i) : dataset).all
         Page.new(rows: rows.map(&), total: total)
+      end
+
+      # The source's loan rows with the column expressions each read uses
+      # (LoanRows): the loans posting (Store::LoanIndex — one row per code
+      # and passage, joined to its document) once it holds the source's
+      # rows, else the in-place annotation join below. Both yield the same
+      # census.
+      def loan_rows(source_id)
+        unless Store::LoanIndex.covers_source?(@catalog, source_id)
+          loan = Sequel[:loan]
+          return LoanRows.new(dataset: loan_join(source_id), code: loan[:key],
+                              key: Sequel.function(:lower, loan[:key]),
+                              document: Sequel[:passages][:document_id], passage: Sequel[:passages][:id],
+                              tokens: loan[:value])
+        end
+
+        posting = Sequel[Store::LoanIndex::TABLE]
+        LoanRows.new(dataset: @catalog[Store::LoanIndex::TABLE]
+                              .join(:documents, id: posting[:document_id])
+                              .where(posting[:source_id] => source_id, Sequel[:documents][:withdrawn] => false),
+                     code: posting[:code], key: posting[:code_key], document: posting[:document_id],
+                     passage: posting[:passage_id], tokens: posting[:tokens])
       end
 
       # The loans base join (P34-2): the source's live passages cross-applied

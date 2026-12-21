@@ -1,0 +1,166 @@
+<TEI>
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title>
+                    <hi>CAB Linguistic Corpus</hi>
+                </title>
+            </titleStmt>
+            <sourceDesc>
+                    This corpus contains the Avestan texts without repetitions and is mainly intended for lexical or linguistic research
+                    ® Corpus Avesticum Berolinense (https://cab.geschkult.fu-berlin.de)
+                </sourceDesc>
+        </fileDesc>
+    </teiHeader>
+    <text xml:id="Nērangetsān">
+        <div type="stanza" n="1.1" xml:id="N1.1">
+                            <ab type="AvTxt" xml:id="N1.1a" xml:lang="av" corresp="#Y1.1">daɱō. daɱāi. aōxte.</ab>
+                            </div>
+        <div type="stanza" n="1.2" xml:id="N1.2">
+                            <ab type="AvTxt" xml:id="N1.2a" xml:lang="av">frā. mā. narə. gāraiiōiš.
+                                yat̰. <hi rend="sup">+</hi>ratufritiš. <hi rend="sup">+</hi>ā.jasāt̰.</ab>
+                            </div>
+        </text>
+    <text xml:id="Herbedestan">
+        <div type="stanza" xml:id="H0">
+        <ab xml:lang="pal">pad nām ī dādār ohrmazd ī xwābar ī kirbakkar ī mēnōyān ud gētīyān</ab>
+      </div>
+        <div type="stanza" xml:id="H1.1">
+        <ab xml:lang="av">kō. nmānahe. aϑaurunəm. pāraiiāt̰.</ab>
+      </div>
+        <div type="stanza" xml:id="H1.1">
+        <ab xml:lang="pal">kē ō mehan pad āsrōīh bē rawād kū az mēhan ī wehān ō hērbedestān kirdan kē šawād</ab>
+      </div>
+    </text>
+    <text xml:id="FO">
+        <div type="stanza" xml:id="FO1">
+        <ab xml:lang="pal">pad nām ī yazadān ǰahišn ī nēk bawād</ab>
+      </div>
+        <div type="stanza" xml:id="FO3">
+        <ab xml:lang="pal">
+          <w xml:lang="av">
+            <hi rend="superscript">x</hi>ōim</w> ēk</ab>
+      </div>
+        <div type="stanza" xml:id="UNLABELED">
+        <ab xml:lang="pal">ka dō rāy gowēd <w xml:lang="av">cikaiiatō</w> tōzēnd</ab>
+      </div>
+    </text>
+    <text>
+        <div xml:id="Y1.3" corresp="#GY1.3">
+            <ab xml:id="Y1.3a">ńiuuaēδaiiemi. haṇkāraiiemi. asńiiaēibiiō. aṣ̌ahe.
+                            ratubiiō. </ab>
+            <ab xml:id="RatuLetDat2.1" type="verse">
+                    hāuuanə̄e. aṣ̌aōne. aṣ̌ahe. raϑβe.
+                </ab>
+            <ab xml:id="Y1.3b">ńiuuaēδaiiemi. haṇkāraiiemi. </ab>
+            <ab xml:id="RatuLetDat2.2" type="verse">
+                    sāuuaŋhə̄e. vīsiiāica. aṣ̌aōne. aṣ̌ahe. raϑβe.
+                </ab>
+            <ab xml:id="Y1.3c">ńiuuaēδaiiemi. haṇkāraiiemi. </ab>
+            <ab xml:id="RatuLetDat2.3" type="verse">
+                    miϑrahe. vouru.gaōiiaōtōiš. hazaŋhrō.gaōšahe. baēuuarə.cašmanō. aōxtō.nāmanō. yazatahe. rāmanō. xᵛāstrahe.
+                </ab>
+        </div>
+        <div xml:id="Y1.4" corresp="#GY1.4">
+            <ab xml:id="Y1.4a">
+                    <note anchored="true">zōt</note> ńiuuaēδaiiemi.
+                            haṇkāraiiemi. </ab>
+            <ab xml:id="RatuLetDat3.1" type="verse">
+                    rapiϑβināi. aṣ̌aōne. aṣ̌ahe. raϑβe.
+                </ab>
+            <ab xml:id="Y1.4b">ńiuuaēδaiiemi. haṇkāraiiemi. </ab>
+            <ab xml:id="RatuLetDat3.2" type="verse">
+                    frādat̰.fšauue. zaṇtumāica. aṣ̌aōne. aṣ̌ahe. raϑβe.
+                </ab>
+            <ab xml:id="Y1.4c">ńiuuaēδaiiemi. haṇkāraiiemi. </ab>
+            <ab xml:id="RatuLetDat3.3" type="verse"> 
+                    aṣ̌ahe. vahištahe. āϑrasca. ahurahe. mazdā̊. 
+                </ab>
+        </div>
+        <div xml:id="Y28.3" corresp="#GY28.1" sameAs="Y28.14, Y29.12, Y30.12, Y31.23, Y32.17, Y33.15, Y34.16">
+            <ab xml:id="Y28.3a">
+                <l>ahiiā. yāsā. nəmaŋhā. ustānazastō.
+                            rafəδrahiiā.</l>
+            </ab>
+            <ab xml:id="Y28.3b">
+                <l>maińiiə̄uš. mazdā. pōuruuīm. spəṇtahiiā. aṣ̌ā.
+                                vīspə̄ṇg. š́iiaōϑanā.</l>
+            </ab>
+            <ab xml:id="Y28.3c">
+                <l>vaŋhə̄uš. xratūm. manaŋhō. yā. xšnəuuīšā. gə̄ušcā.
+                                uruuānəm.</l>
+            </ab>
+            <ab xml:id="Y28.3d">
+                <l>ahiiā. yāsā. nəmaŋhā. ustānazastō. rafəδrahiiā.</l>
+                <l>maińiiə̄uš. mazdā. pōuruuīm. spəṇtahiiā. aṣ̌ā. vīspə̄ṇg.
+                                š́iiaōϑanā.</l>
+                <l>vaŋhə̄uš. xratūm. manaŋhō. yā. xšnəuuīšā. gə̄ušcā.
+                            uruuānəm.</l>
+            </ab>
+        </div>
+        <div xml:id="Y29.1" corresp="#GY29.1">
+            <ab xml:id="Head29">xšmāybī hād būn</ab>
+            <ab xml:id="Y29.1a">
+                <l>xšmaibiiā. gə̄uš. uruuā. gərəždā.
+                                kaɱāi. mā. ϑβarōždūm. kə̄. mā.tašat̰.</l>
+            </ab>
+            <ab xml:id="Y29.1b">
+                <l>ā. mā. aēšəmō. hazascā. rəmō. āhišāiiā. dərəšcā.
+                                təuuišcā.</l>
+            </ab>
+            <ab xml:id="Y29.1c">
+                <l>nōit̰. mōi. vāstā. xšmat̰. ańiiō. aϑā. mōi. sąstā.
+                                vohū. vāstriiā.</l>
+            </ab>
+        </div>
+        <div xml:id="VrS1.9" corresp="#GVr1.1 #CVrS1.1">
+            <ab xml:id="VrS1.9a"> ńiuuaēδaiiemi. haṇkāraiiemi. ratauuō. maińiiauuanąm. ratauuō.
+                    gaēϑiianąm. ratauuō. upāpanąm. ratauuō. upasmanąm. ratauuō. fraptərəjātąm.
+                    ratauuō. rauuascarātąm. ratauuō. caṇgraŋhācąm. aṣ̌aōnąm. aṣ̌ahe. raϑβąm.</ab>
+        </div>
+        <div xml:id="VS1.2" corresp="#GV1.1">
+            <ab xml:id="VS1.2a">                   mraōt̰. ahurō. mazdā̊. spitamāi. zaraϑuštrāi.</ab>
+            <ab xml:id="VS1.2b">azəm. daδąm. spitama. zaraϑuštra. asō. rāmō.dāitīm. nōit̰. kudat̰. šāitīm.</ab>
+            <ab xml:id="VS1.2c">yeiδi.zī. azəm. nōit̰. daiδiiąm. spitama. zaraϑuštra. asō. rāmō.dāitīm. nōit̰. kudat̰.šāitīm.</ab>
+            <ab xml:id="VS1.2d">vīspō. aŋhuš. astuuā̊. airiianəm. vaējō. frāšnuuāt̰.</ab>
+        </div>
+    </text>
+    <text>
+        <div xml:id="NyXwarInd0.2" corresp="#GNy1.1 = NyXwar0.4 = NyMihrInd0.2">
+            <ab n="a" xml:id="NyXwarInd0.2a">nəmō. və̄. aməṣ̌ā. spəṇtā.</ab>
+            <ab n="b" xml:id="NyXwarInd0.2b">vīspe. huuarə.hazaōšā̊.</ab>
+            <ab n="c" xml:id="NyXwarInd0.2c">aētat̰. jahāt̰. ahurəm. mazdąm.</ab>
+            <ab n="d" xml:id="NyXwarInd0.2d">aētat̰. aməṣ̌ə̄. spəṇtə̄.</ab>
+            <ab n="e" xml:id="NyXwarInd0.2e">aētat̰. aṣ̌aōnąm. frauuaṣ̌iš.</ab>
+            <ab n="f" xml:id="NyXwarInd0.2f">aētat̰. vaiiąm. darəγō.xᵛaδātəm.</ab>
+        </div>
+        <div xml:id="YtWan2.4" corresp="#GYt21.1">
+            <ab n="a" xml:id="YtWan2.4a" xml:lang="paz"> <span class="note red">[aṇdar. vāc. gōiṇt̰.]</span> basta. hum. dąm. dahan. mūška. kōll. guraba. ku.pa. xąn. gunāh. nə̄. kunaṇt. baēšaza. guāfraṇgąn. bāt̰. nąm. hōrməzd. pa.nąm. nīβ. xᵛarahe. frə̄δūn. frə̄δūn. āϑβiiąn.</ab>
+        </div>
+        <div xml:id="YtMihr2.1" corresp="#GYt10.1">
+            <ab n="a" xml:id="YtMihr2.1a">mraōt̰. ahurō. mazdā̊. spitamāi. zaraϑuštrāi.</ab>
+            <ab n="b" xml:id="YtMihr2.1b">āat̰. yat̰. miϑrəm. yim. vouru.gaōiiaōitīm. frādaδąm.</ab>
+            <ab n="c" xml:id="YtMihr2.1c">azəm. spitama. āat̰. dim. daδąm.</ab>
+            <ab n="d" xml:id="YtMihr2.1d">auuā̊ṇtəm. yesńiiata. auuā̊ṇtəm. vaɱiiata.</ab>
+            <ab n="e" xml:id="YtMihr2.1e">yaϑa. mąmcit̰. yim. ahurəm. mazdąm.</ab>
+        </div>
+    </text>
+    <text order="4">
+        <div xml:id="Blocks">
+            <ab xml:id="MahAcc2" type="MahAcc">
+                aṣ̌əm. vahištəm. sraēštəm. aməṣ̌əm. spəṇtəm.
+            </ab>
+            <ab xml:id="MahAcc3" type="MahAcc">
+                hauruuatātəm. aməṣ̌əm. spəṇtəm.
+            </ab>
+            <ab xml:id="ShnumanGen53a"> </ab>
+        </div>
+    </text>
+    <text>
+        <div xml:id="ParagnaLL12.2.6" corresp="#HomastP2.6, #GY24.6">
+            <ab xml:id="HomastP2.6a"> imą. haōmąsca. miiazdąsca. zaōϑrā̊sca. barəsmaca. aṣ̌aiia.
+                    frastarətəm. gąmca. huδā̊ŋhəm.</ab>
+            <ab xml:id="HomastP2.6a">imąmcā. uruuarąm. haδānaēpatąm. aṣ̌aiia. uzdātąm. </ab>
+        </div>
+    </text>
+</TEI>

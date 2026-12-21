@@ -1745,6 +1745,11 @@ sources:
     map:
       "Mishnah": scripture                       # the sefaria "Mishnah" fold — the held printed
       #   Mishnah and its manuscript witnesses file under one head, one work
+  digital-mishnah-tosefta:   # every document is one witness's text of one Tosefta tractate
+    metadata: genre          # (the adapter's constant genre)
+    map:
+      "Tosefta": scripture                       # the sefaria "Tosefta" fold — the held Lieberman
+      #   edition and its base manuscript, Vienna, file under one head
   dicta-library:      # genre = "categoryEnglish -- subcategoryEnglish" from the manifest
     metadata: genre   # (census 2026-11-16, 1,205 books; counts are books per head). First-hit
     #                   prefix rules, so the deeper exceptions precede their head; the folds
@@ -2103,6 +2108,13 @@ sources:
     # precedent). The source is one known work: the heroic poem is epic
     # narrative verse, and the translation takes the work's kind. A
     # whole-source declaration, the parse-time mapping call.
+    source_kind: literary/narrative/epic
+  geste:               # census 2026-12-21: the 34 TEI headers of the repository
+    # No genre field upstream (no textClass, no keywords). The corpus IS
+    # the chansons de geste — "un corpus de chansons de geste", every file a
+    # laisse-built heroic poem (Garin, Otinel, Aspremont, Huon …) — epic
+    # narrative verse by definition. A whole-source declaration, the
+    # parse-time mapping call.
     source_kind: literary/narrative/epic
   perseus-farsilit:    # census 2026-12-20: 2 documents — the Divan of Hafez and its English translation
     # No genre field upstream. The source is one known work: the Divan is
@@ -3134,6 +3146,31 @@ sources:
         ApBar"
   titus-avestan:
     source_kind: scripture   # the Avesta
+  openampd:            # the header's DocType keyword (fixture census 2026-12-21: 3 of 4 documents
+    #                    carry one; the full vocabulary lands with the first crawl —
+    #                    `nabu kind census --unmapped openampd`)
+    facet: genre
+    map:
+      "Receipt": administrative/receipt   # Berlin 15 — an issue of goods acknowledged
+      "Letter": letter                    # Tab. 21 — a governor's letter
+      "čak": legal                        # Berk. 22 — Pahlavi čak, a sealed written bond or
+      #                                     order (MacKenzie: "bond, (legal) document"); the
+      #                                     document kind, not one of its subs
+  cab-manuscripts:     # the ceremony facet: every manuscript is one ceremony's liturgical manuscript
+    facet: ceremony
+    map:
+      "yasna": ritual/liturgy       # the Yasna, with its nērang instructions
+      "rapithwin": ritual/liturgy   # the Yasna of the Rapithwin hour
+      "visperad": ritual/liturgy    # the Visperad
+      "videvdad": ritual/liturgy    # the Videvdad sāde, recited in the night liturgy
+      "vishtasp": ritual/liturgy    # the Vištāsp Yašt liturgy
+  cab-corpus:          # the adapter's genre facet, one value per book (dry parse 2026-12-21: 58 books)
+    facet: genre
+    map:
+      "Avestan liturgy": scripture         # 53 — the Avesta, as titus-avestan folds it
+      "ritual treatise": ritual            # 2 — the Nērangestān and Hērbedestān: how the rite is done
+      "glossary": lexical/glossary         # 1 — the Frahang ī Ōīm, Avestan words glossed in Pahlavi
+      "liturgical formula": ritual/liturgy # 1 — the formula blocks the ceremonies insert
   e84000:
     source_kind: scripture   # Tibetan canon in translation
   derge-kangyur:
@@ -3144,6 +3181,12 @@ sources:
     source_kind: scripture   # the Lhasa and Lithang Kanjur — the canon itself
   litopys:
     source_kind: historiography/chronicle   # P117: the passage shelf IS the Ipatiev chronicle
+  pvl-collation:
+    source_kind: historiography/chronicle   # every witness is the Primary Chronicle (the litopys fold)
+  old-serbian-diac:
+    source_kind: legal   # every document is a ruler's charter — grants to Hilandar, treaties and
+    #                      privileges for Dubrovnik, two subscriptions to Latin charters; the bare
+    #                      head (the llct1 charter precedent), the instruments mixed
   scat:                      # 2026-10-20: the whole corpus IS hagiography — 24 saints' lives
     source_kind: hagiography/vita
     #   (žitija with their miracle cycles and praises). CORRECTED 2026-11-07: folded to
@@ -6671,3 +6714,14 @@ sources:
       "on-the-eucharist-b": ritual/liturgy       # XI,2e — a eucharistic prayer
     deliberate:
       "fragments": "XII,3 — unidentified fragments: no work, so no kind to claim"
+  mtaac:              # census 2026-12-21: the files carry no genre, and the README's "royal
+    # inscriptions" for its ETCSRI half does not hold (396 of its 609 tablets are administrative
+    # records on CDLI). Every document links its tablet's CDLI record (metadata "related"), so
+    # the kind is the genre that record carries, folded by CDLI's own rule above. Read from the
+    # held CDLI catalogue: the hand-annotated 371 — Administrative 362, Royal/Monumental 5,
+    # Letter 2, Legal 1, School 1; the ETCSRI half's 609 files — Royal/Monumental 213,
+    # Administrative 396 (its three header-only files, skipped at parse, are royal). The walk
+    # over the live catalog (read-only, 2026-12-21): 976 of the 977 documents — administrative
+    # 758, royal 214, letter 2, legal 1, school 1; P432318 (royal) has a catalogue row but no
+    # CDLI document held, so it takes no kind.
+    walk: cdli-related

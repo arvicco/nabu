@@ -203,12 +203,12 @@ module Store
     def test_migration_copies_counts_from_source_stats
       db = Sequel.sqlite
       require "sequel/extensions/migration"
-      Sequel::Migrator.run(db, Nabu::Store::MIGRATIONS_DIR, target: 53)
+      Sequel::Migrator.run(db, Nabu::Store::MIGRATIONS_DIR, target: 53, allow_missing_migration_files: true)
       source_id = db[:sources].insert(slug: "old", name: "Old", adapter_class: "T", license_class: "nc")
       db[:source_stats].insert(source_id: source_id, live_documents: 4, live_passages: 9,
                                updated_at: Time.now, note: "seed")
 
-      Sequel::Migrator.run(db, Nabu::Store::MIGRATIONS_DIR)
+      Sequel::Migrator.run(db, Nabu::Store::MIGRATIONS_DIR, allow_missing_migration_files: true)
 
       agg = AGG.fetch(db, source_id)
       assert_equal [4, 9], [agg.documents_count, agg.passages_count]

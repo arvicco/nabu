@@ -42,12 +42,16 @@ module Nabu
       ROOT_KEYS_UNBUILT_NOTE = "the root keys are not built in this catalog yet — the next nabu rebuild " \
                                "or `bundle exec rake builders:refresh` projects them"
 
+      MEANING_UNINDEXED_NOTE = "a meaning lookup across every language needs the meaning index, which is not " \
+                               "built in this library yet (the next nabu rebuild builds it) — give lang to " \
+                               "search one language's dictionaries"
+
       DEFINE_SCHEMA = {
         type: "object",
         properties: {
           lemma: { type: "string",
                    description: "Dictionary form to look up (e.g. λόγος, virtus). Required unless " \
-                                "root is given." },
+                                "root or meaning is given." },
           lang: { type: "string",
                   description: "Dictionary language. The enum (when present) is the LIVE set " \
                                "of shelves this catalog holds — e.g. grc → LSJ, lat → Lewis & " \
@@ -86,6 +90,17 @@ module Nabu
                                "miss). The CLI twin is `nabu define --root`." },
           scheme: { type: "string", enum: ROOT_SCHEMES,
                     description: "With root: its notation (default: detected from its characters)." },
+          meaning: { type: "string",
+                     description: "INSTEAD of lemma: look up BY MEANING — a word of the dictionaries' " \
+                                  "defining language (king, anger) returns the HEADWORDS whose short gloss " \
+                                  "or leading senses carry it as a whole word, in three tiers: defined (the " \
+                                  "first sense IS the word), sense (one listed sense), mention (inside a " \
+                                  "sense); each with its language, gloss, entry urn and the dictionaries " \
+                                  "reaching that tier, plus the dictionaries searched and matched. `lang` " \
+                                  "narrows to one language's headwords (required until the meaning index " \
+                                  "is built — the note says so); `limit` caps the headwords (default " \
+                                  "#{DEFINE_MAX_LIMIT}). Open a headword with lemma + lang. The CLI twin is " \
+                                  "`nabu define --meaning`." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
         },
         additionalProperties: false
@@ -96,8 +111,11 @@ module Nabu
       def define(args)
         lemma = string_arg(args, "lemma")
         root = string_arg(args, "root")
-        raise InvalidArguments, "nabu_define takes a lemma or a root, not both" if lemma && root
-        raise InvalidArguments, "nabu_define needs a lemma (or a root)" unless lemma || root
+        meaning = string_arg(args, "meaning")
+        if [lemma, root, meaning].compact.size > 1
+          raise InvalidArguments, "nabu_define takes one of lemma, root or meaning"
+        end
+        raise InvalidArguments, "nabu_define needs a lemma (or a root, or a meaning)" unless lemma || root || meaning
 
         lang = string_arg(args, "lang")
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
@@ -108,6 +126,7 @@ module Nabu
           raise InvalidArguments, "lang must be one of #{langs.join(', ')} " \
                                   "(the dictionary shelves this catalog holds)"
         end
+        return define_meaning(catalog, meaning, lang, args) if meaning
 
         limit = clamp(args["limit"], default: DEFINE_DEFAULT_LIMIT, max: DEFINE_MAX_LIMIT)
         include_restricted = args["include_restricted"] == true
@@ -160,6 +179,45 @@ module Nabu
              headings: link.headings, total: link.total,
              entries: results.map { |result| attach_notes(catalog, result, define_payload(result)) },
              note: root_note(link, results.size))
+      end
+
+      # Lookup by meaning (Query::MeaningLookup, the CLI's define
+      # --meaning): headwords, not entry bodies — restricted sources'
+      # dictionaries leave the scope unless include_restricted. A refusal
+      # (no lang before the index is built; a word too common) is a note.
+      def define_meaning(catalog, word, lang, args)
+        limit = clamp(args["limit"], default: DEFINE_MAX_LIMIT, max: DEFINE_MAX_LIMIT)
+        excluded = args["include_restricted"] == true ? [] : EXCLUDED_LICENSE_CLASSES
+        lookup = Query::MeaningLookup.new(catalog: catalog, fulltext: resolve(@fulltext))
+        return note(MEANING_UNINDEXED_NOTE) if lang.nil? && !lookup.indexed?
+
+        result = lookup.run(word, lang: lang, exclude_license: excluded)
+        json(meaning: result.word, lang: result.language,
+             headwords: result.headwords.first(limit).map { |headword| meaning_payload(headword) },
+             total: result.headwords.size,
+             searched: result.searched.size,
+             matched: result.searched.select { |_, _, matched| matched.positive? }.map do |slug, language, matched|
+               { dictionary: slug, language: language, entries: matched }
+             end,
+             not_indexed: result.unindexed,
+             note: meaning_note(result, limit))
+      rescue Query::MeaningLookup::Error => e
+        note(e.message)
+      end
+
+      def meaning_payload(headword)
+        { headword: headword.headword, language: headword.language, tier: headword.tier.to_s,
+          gloss: headword.gloss, urn: headword.urn, dictionaries: headword.dictionaries }
+      end
+
+      def meaning_note(result, limit)
+        total = result.headwords.size
+        return "no headword is defined with ‘#{result.word}’ (gloss and leading senses, whole word)" if total.zero?
+
+        shown = [total, limit].min
+        note = "#{shown} of #{total} headwords, defined first"
+        note += " — raise limit (max #{DEFINE_MAX_LIMIT}) or narrow with lang" if shown < total
+        note
       end
 
       def root_note(link, shown)

@@ -124,6 +124,9 @@ module Nabu
           ->(catalog, fulltext, _) { ReflexRootsIndexer.rebuild_closure!(catalog: catalog, fulltext: fulltext) }
         when Indexer::CENSUS_AGGREGATE
           ->(catalog, fulltext, _) { recompute_census!(catalog, fulltext) }
+        when LemmaForms::AGGREGATE
+          # The surface-form table re-derived wholesale (clears its flag).
+          ->(_, fulltext, _) { LemmaForms.rebuild!(fulltext) }
         else
           raise Nabu::Error, "index maintain: no recompute for stale aggregate #{flag[:aggregate].inspect} " \
                              "(scope #{flag[:scope]}) — a full rebuild settles every aggregate"

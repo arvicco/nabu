@@ -2,12 +2,14 @@ sources:
   igntp:   # 02-sources row 590
     # kind machine-postured (kind_map source_kind scripture); lect by override
     # (grc → grc:koi, certain — the cntr/ntvmr claim at the witness layer).
-    dating: {posture: undatable, note: "the deposit carries no manuscript date: the TEI headers date
-        only the transcription (editionStmt 'created on …') and its archiving (13.5.2024). The
-        manuscripts' dates live in the INTF Liste, whose docID every header carries
-        (title @key → metadata liste_doc_id); no held source carries the Liste yet — ntvmr's
-        crawl is suspended and canonical/ntvmr holds no liste.xml. Candidate: date through that
-        docID once a Liste snapshot is held"}
+    dating: {posture: partial, note: "the deposit dates only the transcription (editionStmt
+        'created on …') and its archiving (13.5.2024), never the manuscript. The manuscripts'
+        dates come from the Gregory–Aland reference table (config/gregory_aland_dates.yml — the
+        Date cell of Wikipedia's lists of NT papyri, uncials, minuscules and lectionaries, CC
+        BY-SA, after Aland's Kurzgefasste Liste) keyed on the header's GA number: class
+        attributed, the list named in date_raw, never the deposit's or the library's own claim.
+        160 of 163 dated; the three supplements by a later hand (075S, 203S, 2865S) stay undated —
+        the list dates the host manuscript, not the supplement"}
     places: {posture: unplaced, note: "msIdentifier (country, settlement, repository, idno) and
         msFrag (the parts of a manuscript held in several libraries) are the PRESENT holding,
         which rides metadata only — the ntvmr/rundata origin-axis stance; no origin or

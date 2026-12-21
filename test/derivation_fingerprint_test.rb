@@ -506,11 +506,13 @@ class DerivationFingerprintTest < Minitest::Test
     assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "store/passage_facet_builder.rb"
     assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "store/entry_facet_builder.rb"
     assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "store/entity_index.rb"
+    assert_includes Nabu::DerivationFingerprint::EXCLUDED_FILES, "store/loan_index.rb"
   end
 
   def test_the_builders_digest_censuses_every_carved_file
     files = Nabu::DerivationFingerprint.builder_files
     %w[timeline_builder.rb facet_builder.rb passage_facet_builder.rb entry_facet_builder.rb entity_index.rb
+       loan_index.rb
        metadata_dates.rb silver_dates.rb date_shelf.rb].each do |basename|
       assert files.any? { |file| file.end_with?(basename) },
              "#{basename} must be inside the covering builders digest"
@@ -581,7 +583,7 @@ class DerivationFingerprintTest < Minitest::Test
       assert_match(/\b#{reader}\b/, code, "#{reader} is declared but no builder pass reaches it")
     end
     table_loaders = %w[PeriodBands RegnalYears ArchiveAxes WorkEras Eras SouthIndianReigns FacetMap Kinds PhiConcordance
-                       EntityIndex ArtifactScripts]
+                       EntityIndex ArtifactScripts GregoryAlandDates]
     builder_code = Nabu::DerivationFingerprint.builder_files
                                               .map { |file| File.read(file).lines.grep_v(/\A\s*#/).join }.join("\n")
     table_loaders.each do |reader|

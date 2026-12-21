@@ -155,7 +155,106 @@ module Query
 
     def test_blank_word_or_missing_language_is_a_usage_error
       assert_raises(Nabu::Query::MeaningLookup::Error) { lookup("  ", lang: "akk") }
-      assert_raises(Nabu::Query::MeaningLookup::Error) { lookup("king", lang: nil) }
+      error = assert_raises(Nabu::Query::MeaningLookup::Error) { lookup("king", lang: nil) }
+      assert_match(/--meaning needs --lang until the meaning index is built .*rake index:meaning/, error.message)
+    end
+
+    def test_without_the_index_the_shelf_is_scanned_and_says_so
+      result = lookup("king", lang: "akk")
+      assert_equal :scan, result.via
+      assert_empty result.unindexed
+    end
+  end
+
+  # The same answers read through the meaning lane (Store::MeaningIndex):
+  # every inherited test runs again with the candidates coming from the
+  # index instead of the shelf scan — the tiers, grouping and coverage
+  # must not move. Plus what only the index can do: no --lang.
+  class MeaningLookupIndexTest < MeaningLookupTest
+    def setup
+      super
+      @fulltext = Nabu::Store.connect_fulltext("sqlite::memory:")
+      Nabu::Store::MeaningIndex.rebuild!(catalog: @catalog, fulltext: @fulltext)
+    end
+
+    def teardown
+      @fulltext.disconnect
+    end
+
+    def lookup(word, lang:, **)
+      Nabu::Query::MeaningLookup.new(catalog: @catalog, fulltext: @fulltext).run(word, lang: lang, **)
+    end
+
+    def test_blank_word_or_missing_language_is_a_usage_error
+      assert_raises(Nabu::Query::MeaningLookup::Error) { lookup("  ", lang: "akk") }
+    end
+
+    def test_without_the_index_the_shelf_is_scanned_and_says_so
+      assert_equal :index, lookup("king", lang: "akk").via
+    end
+
+    def test_without_lang_every_language_answers_and_each_headword_names_its_language
+      result = lookup("king", lang: nil)
+
+      assert_nil result.language
+      assert_equal %w[šarru malku βασιλεύς malkum].sort, headwords(result).first(4).sort
+      assert(result.headwords.first(4).all? { |hw| hw.tier == :defined })
+      assert_equal "akk", find(result, "šarru").language
+      assert_equal "grc", find(result, "βασιλεύς").language
+      assert_equal ENTRIES.size, result.searched.size, "every dictionary searched"
+      assert_equal 4, result.matched_dictionaries, "the three Akkadian glossaries and Abbott-Smith"
+    end
+
+    def test_without_lang_homographs_of_two_languages_keep_two_lines
+      @catalog[:dictionary_entries].where(headword: "βασιλεύς").update(headword_folded: "sarru")
+
+      result = lookup("king", lang: nil)
+      assert_equal(2, result.headwords.count { |hw| hw.folded == "sarru" })
+    end
+
+    def test_a_word_past_the_cap_is_refused_as_too_common
+      with_cap(1) do
+        error = assert_raises(Nabu::Query::MeaningLookup::Error) { lookup("king", lang: nil) }
+        assert_match(/‘king’ is in more than 1 entries' leading senses — too common/, error.message)
+        assert_match(/--lang L to search one language/, error.message)
+      end
+    end
+
+    def test_lang_narrows_inside_the_index
+      assert_equal %w[βασιλεύς], headwords(lookup("king", lang: "grc"))
+    end
+
+    def test_a_dictionary_whose_source_the_lane_lacks_is_named_not_searched
+      source = Nabu::Store::Source.create(slug: "late", name: "Late", adapter_class: "X", license_class: "attribution")
+      dict = @catalog[:dictionaries].insert(source_id: source.id, slug: "late-grc", title: "late", language: "grc")
+      @catalog[:dictionary_entries].insert(dictionary_id: dict, entry_id: "1", urn: "urn:nabu:dict:late-grc:1",
+                                           key_raw: "ἄναξ", headword: "ἄναξ", headword_folded: "αναξ",
+                                           gloss: "king", body: "ἄναξ\nking", content_sha256: "x", withdrawn: false)
+
+      result = lookup("king", lang: "grc")
+      assert_equal %w[late-grc], result.unindexed
+      refute_includes result.searched.map(&:first), "late-grc"
+      refute_includes headwords(result), "ἄναξ"
+    end
+
+    def test_excluded_license_classes_leave_the_scope
+      @catalog[:sources].update(license_class: "restricted")
+      result = lookup("king", lang: nil, exclude_license: %w[restricted])
+      assert_empty result.headwords
+      assert_empty result.searched
+    end
+
+    private
+
+    def with_cap(cap)
+      klass = Nabu::Query::MeaningLookup
+      original = klass::CANDIDATE_CAP
+      klass.send(:remove_const, :CANDIDATE_CAP)
+      klass.const_set(:CANDIDATE_CAP, cap)
+      yield
+    ensure
+      klass.send(:remove_const, :CANDIDATE_CAP)
+      klass.const_set(:CANDIDATE_CAP, original)
     end
   end
 end

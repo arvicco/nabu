@@ -160,8 +160,9 @@ module Nabu
     # doomed, pin the ledger.
     def complete!
       @session_date = Time.now.utc.iso8601
+      tmp_paths = write_tmp_tree!
       attic_doomed!
-      write_tree!
+      land_tree!(tmp_paths)
       @doomed_relpaths.each { |rel| FileUtils.rm_f(File.join(@dir, rel)) }
       write_ledger!
     end
@@ -286,12 +287,29 @@ module Nabu
       Digest::SHA256.hexdigest(lines.join("\n"))
     end
 
-    def write_tree!
+    # Every staged body is first written beside its target as <name>.tmp;
+    # only when all of them are written does any land. A name the platform
+    # cannot create (Windows refuses a colon, a trailing dot, PRN …) fails
+    # here: the tmp files written so far are removed and the live tree is
+    # byte-unchanged — never a half-landed sync. The directories a fresh
+    # tree needed stay (empty; nothing is discovered from them).
+    def write_tmp_tree!
+      written = []
       @staged.each do |rel, body|
-        path = File.join(@dir, rel)
-        FileUtils.mkdir_p(File.dirname(path))
-        File.binwrite(path, body)
+        tmp = "#{File.join(@dir, rel)}.tmp"
+        FileUtils.mkdir_p(File.dirname(tmp))
+        File.binwrite(tmp, body)
+        written << tmp
+      rescue SystemCallError => e
+        written.each { |path| FileUtils.rm_f(path) }
+        raise Error, "#{rel}: the file cannot be created here (#{e.class.name.split('::').last}) — " \
+                     "nothing of this sync was landed"
       end
+      written
+    end
+
+    def land_tree!(tmp_paths)
+      tmp_paths.each { |tmp| File.rename(tmp, tmp.delete_suffix(".tmp")) }
     end
 
     def write_ledger!

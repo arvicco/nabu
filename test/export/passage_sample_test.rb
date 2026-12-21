@@ -195,6 +195,11 @@ module Export
       assert_match(/positive/, error.message)
       error = assert_raises(Nabu::Export::Error) { Nabu::Export::PassageSample.new(catalog: @catalog, strata: []) }
       assert_match(/at least one stratum/, error.message)
+      error = assert_raises(Nabu::Export::Error) do
+        Nabu::Export::PassageSample.new(catalog: @catalog, strata: %w[source], sources: %w[sacn])
+      end
+      assert_match(/unknown source "sacn" — nearest: scan\b/, error.message)
+      assert_includes error.message, "nabu list names all 3 sources"
     end
   end
 end

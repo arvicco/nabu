@@ -1238,7 +1238,7 @@ module Query
       rebuild!
       error = assert_raises(Nabu::Error) { search("στρατηγος", date_basis: %w[bogus]) }
       assert_match(/unknown date basis "bogus"/, error.message)
-      assert_match(/artifact, composition, edition, silver/, error.message)
+      assert_match(/artifact, attributed, composition, edition, silver/, error.message)
     end
 
     # -- the --script filter (P75 C-2) ---------------------------------------
@@ -2261,6 +2261,55 @@ module Query
       rebuild!
       assert_equal %w[urn:c:1:1], browse(loans: "grc").map(&:urn),
                    "the loans facet alone narrows content — a legal term-less browse"
+    end
+
+    # -- the loans posting (Store::LoanIndex) serves the browse once built --
+
+    def post_loans!
+      Nabu::Store::LoanIndex.rebuild!(catalog: @catalog, sources: %w[open])
+    end
+
+    def test_a_built_loans_posting_serves_the_browse_off_the_table
+      first = loaned("urn:c:1", "ⲡⲛⲟⲩⲧⲉ ⲁⲅⲁⲑⲟⲥ", { "grc" => 2 })
+      loaned("urn:c:2", "ⲡⲛⲟⲩⲧⲉ", { "hbo" => 1 })
+      loaned("urn:c:3", "ⲡⲉ", { "GRC" => 1 })
+      rebuild!
+      post_loans!
+      assert_equal %w[urn:c:1:1 urn:c:3:1], browse(loans: "grc").map(&:urn), "corpus order, case-insensitive"
+
+      # The posting, not the annotations, answers: a passage whose stored
+      # annotations lost the layer since the projection still reads as
+      # posted until the next refresh — the discriminating probe.
+      Nabu::Store::Passage.where(document_id: first.id).update(annotations_json: "{}")
+      assert_equal %w[urn:c:1:1 urn:c:3:1], browse(loans: "grc").map(&:urn)
+      assert_equal %w[urn:c:1:1 urn:c:3:1], browse(loans: "grc", source: "open").map(&:urn),
+                   "a shelf the posting covers reads the posting too"
+    end
+
+    def test_the_posting_browse_composes_with_the_other_filters_and_the_limit
+      loaned("urn:c:1", "ⲡⲛⲟⲩⲧⲉ", { "grc" => 1 }, language: "eng")
+      loaned("urn:c:2", "ⲡⲛⲟⲩⲧⲉ", { "grc" => 1 })
+      loaned("urn:c:3", "ⲡⲉ", { "grc" => 1 })
+      rebuild!
+      post_loans!
+      assert_equal %w[urn:c:2:1 urn:c:3:1], browse(loans: "grc", lang: "cop").map(&:urn)
+      assert_equal %w[urn:c:1:1], browse(loans: "grc", limit: 1).map(&:urn)
+      assert_empty browse(loans: "grc", source: "nc"), "an uncovered shelf keeps the in-place read"
+      assert_empty browse(loans: "xyz")
+    end
+
+    def test_the_posting_walk_reads_slice_after_slice_until_the_page_fills
+      urns = Array.new(5) { |i| loaned("urn:c:#{i}", "ⲡⲉ", { "grc" => 1 }, language: i.even? ? "eng" : "cop") }
+                  .map { |doc| "#{doc.urn}:1" }
+      rebuild!
+      post_loans!
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      dataset = @catalog[:passages].where(language: "cop").order(Sequel[:passages][:id])
+                                   .select(Sequel[:passages][:urn])
+      page = searcher.loan_posting_page(dataset, "grc", 2, slice: 2)
+      assert_equal [urns[1], urns[3]], page.map { |row| row[:urn] }, "thinned slices walk on"
+      assert_equal [urns[1], urns[3]], searcher.loan_posting_page(dataset, "grc", 9, slice: 2).map { |row| row[:urn] },
+                   "the walk stops at the posting's end"
     end
 
     # Composition with the shelf-selectors (--lang/--license/--axis) WHEN a

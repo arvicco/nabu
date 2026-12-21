@@ -1,0 +1,16 @@
+sources:
+  cab-corpus:
+    # kind: machine-postured (config/kind_map.yml folds the adapter's genre
+    # facet: the liturgy, the two meta-ritual treatises, the glossary, the
+    # formula blocks).
+    # lect: machine-postured (config/lect_facet_rules.yml ave-stage stages the
+    # books the titus-avestan division makes wholly Young Avestan; every
+    # other block keeps its bare ave or pal anchor — upstream's own xml:lang,
+    # the four Pazand blocks riding pal with their code kept).
+    dating: {posture: undatable, note: "the corpus carries no date on any text or stanza; the
+        Avesta's composition chronology is contested and is not in the asset"}
+    places: {posture: unplaced, note: "the edition names no place of origin; geography inside the
+        texts (Airyana Vaējah, the lands of the Videvdad's first chapter) rides the text only"}
+    script: {posture: qualified, note: "CAB's Latin transliteration of the Avestan script
+        (Hoffmann's conventions — ϑ δ γ ṣ̌ ii uu) and the Pahlavi in transcription, never the
+        Avestan or Pahlavi letters themselves"}

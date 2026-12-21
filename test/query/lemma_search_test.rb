@@ -585,6 +585,115 @@ module Query
       assert_equal %w[gold gold], results.map(&:tier)
     end
 
+    # -- the postings index (lemma_folded, tier, passage_id, language) ---------
+
+    # Three tiers, two languages, several sources, interleaved load order —
+    # what the per-(tier, variant) reads must merge back into hit order.
+    def seed_postings_corpus
+      auto = Nabu::Store::Source.create(slug: "auto", name: "Auto", adapter_class: "TestAdapter",
+                                        license_class: "open")
+      ceipom = Nabu::Store::Source.create(slug: "ceipom", name: "CEIPoM", adapter_class: "TestAdapter",
+                                          license_class: "open")
+      4.times do |i|
+        silver = make_document(urn: "urn:d:s#{i}", source: auto, language: "lat")
+        make_passage(silver, urn: "urn:d:s#{i}:1", text: "dicit", sequence: 0, language: "lat",
+                             lemmas: [%w[dico dicit]])
+        gold = make_document(urn: "urn:d:g#{i}", source: i.even? ? @open : @nc, language: "lat")
+        make_passage(gold, urn: "urn:d:g#{i}:1", text: "dixit", sequence: 0, language: "lat",
+                           lemmas: [%w[dico dixit]])
+        osc = make_document(urn: "urn:d:o#{i}", source: ceipom, language: "osc")
+        make_passage(osc, urn: "urn:d:o#{i}:1", text: "deicum", sequence: 0, language: "osc",
+                          tokens: [{ "form" => "deicum", "latin_equivalent" => "dico" }])
+      end
+      Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: @fulltext,
+                                    lemma_tiers: { "auto" => "silver", "ceipom" => "equivalence" })
+    end
+
+    def postings_answers
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext, token_slice: 2)
+      urns = ->(**opts) { query.run("dico", **opts).map { |r| [r.urn, r.tier, r.surface_forms] } }
+      {
+        all: urns.call(limit: 20), page: urns.call(limit: 3), one: urns.call(limit: 1),
+        gold: urns.call(gold_only: true), lat: urns.call(lang: "lat", limit: 5),
+        osc: urns.call(lang: "osc", limit: 2), nc: urns.call(license: "nc", limit: 1),
+        source: urns.call(source: "nc", limit: 1), urn: urns.call(urn: "urn:d:s2:1"),
+        count: query.count("dico"), count_lat: query.count("dico", lang: "lat"),
+        count_gold: query.count("dico", gold_only: true)
+      }
+    end
+
+    def to_legacy_index!
+      @fulltext.drop_index(:passage_lemmas, Nabu::Store::Indexer::LEMMA_POSTINGS_COLUMNS,
+                           name: Nabu::Store::Indexer::LEMMA_POSTINGS_INDEX)
+      @fulltext.add_index(:passage_lemmas, :lemma_folded)
+    end
+
+    def test_a_rebuild_builds_the_postings_index_in_place_of_the_lemma_index
+      seed_postings_corpus
+      indexes = @fulltext.indexes(:passage_lemmas)
+      assert_equal %i[lemma_folded tier passage_id language],
+                   indexes.fetch(Nabu::Store::Indexer::LEMMA_POSTINGS_INDEX)[:columns]
+      refute indexes.key?(Nabu::Store::Indexer::LEGACY_LEMMA_INDEX)
+    end
+
+    # Before the rebuild the live file carries only the old index: every
+    # answer must be the same on both shapes.
+    def test_the_postings_index_and_the_old_index_answer_identically
+      seed_postings_corpus
+      postings = postings_answers
+      to_legacy_index!
+      refute Nabu::Store::Indexer.lemma_postings_index?(@fulltext)
+
+      assert_equal postings, postings_answers
+      assert_equal(%w[gold gold gold gold silver silver silver silver equivalence equivalence equivalence
+                      equivalence], postings[:all].map { |row| row[1] })
+      assert_equal 12, postings[:count]
+    end
+
+    # A tier outside the three known ones sorts after them (TIER_RANK) on
+    # both shapes.
+    def test_an_unknown_tier_sorts_last_on_both_index_shapes
+      seed_postings_corpus
+      first_gold = @fulltext[:passage_lemmas].where(tier: "gold").order(:passage_id).first
+      @fulltext[:passage_lemmas].insert(first_gold.merge(tier: "zzz", passage_id: first_gold[:passage_id]))
+      @fulltext[:passage_lemmas].where(tier: "gold", passage_id: first_gold[:passage_id]).delete
+      postings = search("dico", limit: 20).map(&:tier)
+      to_legacy_index!
+
+      assert_equal "zzz", postings.last
+      assert_equal postings, search("dico", limit: 20).map(&:tier)
+    end
+
+    # The read the packet exists for: every lemma-range statement runs on
+    # the postings index without a sort, and the candidate read (passage
+    # id + tier) never touches the table.
+    def test_lemma_reads_ride_the_postings_index_without_a_sort
+      seed_postings_corpus
+      statements = []
+      logger = Object.new
+      logger.define_singleton_method(:info) { |msg| statements << msg }
+      %i[debug warn error].each { |level| logger.define_singleton_method(level) { |_| nil } }
+      @fulltext.loggers << logger
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+      query.run("dico", lang: "lat", limit: 2)
+      query.count("dico")
+      @fulltext.loggers.delete(logger)
+
+      reads = statements.filter_map { |line| line[/SELECT .* FROM `passage_lemmas` WHERE .*lemma_folded.*/] }
+      assert(reads.any? { |sql| sql.start_with?("SELECT DISTINCT `passage_id`, `tier`") }, "the count's read is seen")
+      reads.each do |sql|
+        plan = @fulltext["EXPLAIN QUERY PLAN #{sql}"].map { |row| row[:detail] }.join(" | ")
+        assert_match(/passage_lemmas_postings_index/, plan, sql)
+        # The unknown-tier residue (read only when the known tiers leave
+        # the page short, or for a total) sorts the rows it finds — none
+        # on a library that writes only the three tiers.
+        refute_match(/TEMP B-TREE/, plan, sql) unless sql.include?("`tier` NOT IN")
+        if sql.start_with?("SELECT DISTINCT `passage_id`, `tier`")
+          assert_match(/COVERING INDEX passage_lemmas_postings_index/, plan, "the candidate read is index-only")
+        end
+      end
+    end
+
     # -- cross-script lemma lookup (P27-2) -----------------------------------
 
     # OWNER REPRO (2026-07-18a), the --lemma half: nabu's reflex render

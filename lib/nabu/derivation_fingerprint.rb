@@ -123,14 +123,18 @@ module Nabu
     # rules that decide which of its copies are one sentence. The work
     # registry joins them too: a whole-table projection of the documents'
     # own identifiers plus config/works.yml (and the LASLA code table in
-    # config/same_sentence.yml), rebuilt in every builder pass.
+    # config/same_sentence.yml), rebuilt in every builder pass. The loans
+    # posting joins on the entity-index footing (a wholesale catalog
+    # projection in every builder pass plus the post-sync slice refresh).
+    # The Gregory-Aland reference table's reader (gregory_aland_dates.rb)
+    # is read only by the timeline's metadata lane.
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
-      store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb
+      store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb store/loan_index.rb
       kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
       store/sentence_identity.rb store/work_registry.rb
-      store/sentence_identity.rb phi_concordance.rb
+      store/sentence_identity.rb phi_concordance.rb gregory_aland_dates.rb
     ].freeze
 
     # P112-4: the fulltext-index core — files that shape ONLY
@@ -168,7 +172,7 @@ module Nabu
       store/indexer/bulk_slice.rb store/indexer/governor.rb store/indexer/row_shas.rb
       store/indexer/char_postings.rb store/indexer/signs.rb store/indexer/stage_stamps.rb
       store/indexer/clarify.rb
-      store/alignment_indexer.rb store/lemma_frequencies.rb
+      store/alignment_indexer.rb store/lemma_frequencies.rb store/lemma_forms.rb
       store/reflex_roots_indexer.rb store/silver_lemma_indexer.rb
       store/cjk_bigrams.rb store/index_delta.rb store/lanes.rb store/engine_intents.rb
       store/stale_aggregates.rb store/index_maintenance.rb
@@ -176,6 +180,7 @@ module Nabu
       store/gloss_index.rb query/token_glosses.rb
       store/annotation_index.rb annotation_keys.rb
       store/gloss_line_index.rb gloss_lines.rb
+      store/meaning_index.rb
     ].freeze
 
     # The shared derivation core is EVERYTHING under lib/nabu/ except
@@ -273,7 +278,8 @@ module Nabu
     # content shas join the builders digest tokens. Census (builder pass
     # → reader → file): the timeline's metadata/oracc/kanripo/ud dates →
     # PeriodBands; cdli dates → RegnalYears; metadata dates → WorkEras
-    # (which validates against period_bands too) and ArchiveAxes; facet /
+    # (which validates against period_bands too), ArchiveAxes and
+    # GregoryAlandDates; facet /
     # passage / entry facet builders → FacetMap; the kind builder → Kinds
     # (classes + per-source folds); the entity index → its scope list;
     # the artifact-script lane (re-derived in every builder pass because
@@ -287,6 +293,7 @@ module Nabu
       "ArtifactScripts" => %w[config/artifact_scripts.yml],
       "EntityIndex" => %w[config/entity_index.yml],
       "FacetMap" => %w[config/facet_map.yml],
+      "GregoryAlandDates" => %w[config/gregory_aland_dates.yml],
       "Kinds" => %w[config/kind_classes.yml config/kind_map.yml],
       "PeriodBands" => %w[config/period_bands.yml],
       "PhiConcordance" => %w[config/phi_concordance.yml],

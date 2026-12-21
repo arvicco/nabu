@@ -18,6 +18,30 @@ geonames:
   name: GeoNames
   id_shape: '\d+'
   uri: https://www.geonames.org/{id}
+chgis:
+  name: CHGIS/TGAZ — China Historical GIS Temporal Gazetteer (Harvard–Fudan)
+  id_shape: 'hvd_\d+'
+  uri: https://maps.cga.harvard.edu/tgaz/placename/{id}
+nrct:
+  name: NRCT — 日本歴史地名大系 historical placename dataset (Heibonsha via ROIS-DS/NII geoshape)
+  id_shape: '\d{12}'
+  uri: https://geoshape.ex.nii.ac.jp/nrct/resource/{id}
+thurayya:
+  name: "al-Ṯurayyā Gazetteer — the early Islamic world (Romanov, Seydi et al.)"
+  id_shape: '[A-Z0-9-]+_\d{3}[EW]\d{3}[NS]_[RSWO]'
+  uri: https://althurayya.github.io/
+wikidata:
+  name: Wikidata
+  id_shape: 'Q\d+'
+  uri: https://www.wikidata.org/wiki/{id}
+tgn:
+  name: Getty TGN — Thesaurus of Geographic Names
+  id_shape: '\d+'
+  uri: http://vocab.getty.edu/page/tgn/{id}
+syriaca:
+  name: Syriaca.org — the Syriac Gazetteer
+  id_shape: '\d+'
+  uri: http://syriaca.org/place/{id}
 np:
   name: nabu-places native records (places.yml — minted by scholarship, evidence required)
   id_shape: '[A-Z][A-Z0-9_]{1,23}'

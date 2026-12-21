@@ -757,6 +757,8 @@ module Nabu
       ledgered_stage(ledger, "entity_index") do
         Store::EntityIndex.rebuild!(catalog: db, sources: Store::EntityIndex.load_default(config: @config))
       end
+      progress&.stage("loan index")
+      ledgered_stage(ledger, "loan_index") { Store::LoanIndex.rebuild!(catalog: db) }
       progress&.stage("entry facets")
       ledgered_stage(ledger, "entry_facets") do
         Store::EntryFacetBuilder.rebuild!(catalog: db, facet_map: Nabu::FacetMap.load_default(config: @config))

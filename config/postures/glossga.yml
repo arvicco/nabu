@@ -1,0 +1,21 @@
+sources:
+  glossga:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; the Glossarium is a bilingual Greek–Arabic glossary of the
+        medieval translations by its own title"}
+    lect: {posture: identity, note: "grc — the registry's Ancient Greek anchor, the headword
+        language; the Greek works run from Hippocrates and Plato through Aristotle, Galen and
+        Ptolemy to Proclus and Philoponus, so no one stage (grc:cla, grc:koi, grc:byz) fits the
+        whole shelf. The Arabic renderings (the gloss, the bodies) are the translators' Classical
+        Arabic of the eighth to tenth centuries — the registry's ara:cla — but they ride the grc
+        shelf as glosses, not as a shelf of their own, so no ara claim is stored"}
+    dating: {posture: undatable, note: "a dictionary shelf has no document row to date; what the
+        asset carries — each Arabic translator's lifespan (Isḥāq b. Ḥunayn c. 830 – c. 910/11,
+        Yaḥyā ibn al-Biṭrīq 8th c. – 815, Ḥunayn b. Isḥāq 808–873 …) and each Greek author's — is
+        mined onto every entry (translator_lifespans and the body's work line) and filters as the
+        translator and author facets"}
+    places: {posture: unplaced, note: "the records name words, works and persons; no place of
+        translation or of the manuscripts is stated"}
+    script: {posture: implied, note: "polytonic Greek headwords and quotations; the Arabic lexeme
+        in Arabic script; the Arabic expressions, quotations and roots in DMG transliteration
+        (ilā ǧihati l-yamīni, ymn), as upstream gives them"}

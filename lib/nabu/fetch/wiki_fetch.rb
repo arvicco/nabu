@@ -232,8 +232,16 @@ module Nabu
       dir = File.join(@dir, PAGES_DIRNAME, category)
       FileUtils.mkdir_p(dir)
       target = File.join(dir, "#{self.class.encode_title(envelope['title'])}.json")
-      File.binwrite("#{target}.tmp", "#{JSON.pretty_generate(envelope)}\n")
-      File.rename("#{target}.tmp", target)
+      begin
+        File.binwrite("#{target}.tmp", "#{JSON.pretty_generate(envelope)}\n")
+        File.rename("#{target}.tmp", target)
+      rescue SystemCallError => e
+        # A name the platform cannot create (Windows refuses PRN, LPT2 …):
+        # no stray .tmp stays, and the failure reads as a fetch failure.
+        FileUtils.rm_f("#{target}.tmp")
+        raise Error, "page #{envelope['title'].inspect}: its file cannot be created here " \
+                     "(#{e.class.name.split('::').last})"
+      end
     end
 
     def stored_revid(category, title)

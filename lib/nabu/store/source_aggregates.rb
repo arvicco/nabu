@@ -66,6 +66,14 @@ module Nabu
         row ? Row.new(**row) : empty(source_id)
       end
 
+      # One source's recorded live-passage count, or nil when the table or
+      # the source's row is absent (unknown — the caller counts live).
+      def recorded_passages(db, source_id)
+        return nil unless available?(db)
+
+        db[TABLE].where(source_id: source_id).get(:passages_count)
+      end
+
       # { source_id => Row } for every row — O(#sources).
       def all(db)
         db[TABLE].select(*COLUMNS).to_h { |row| [row[:source_id], Row.new(**row)] }

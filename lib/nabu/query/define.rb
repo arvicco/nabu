@@ -558,7 +558,7 @@ module Nabu
       # [rows, {entry_row_id => via note}, the first canonical form] — the
       # canonical form is what the ranking grades spellings against.
       def lila_rows(term, lang:, lect: nil, facets: nil, dictionary: nil)
-        return [[], {}, term] unless lat_eligible?(lang)
+        return [[], {}, term] unless lat_eligible?(lang) && latin_script?(term)
 
         resolver = lila or return [[], {}, term]
         canonicals = resolver.lookup(term).map(&:form).reject { |f| f.nil? || f.strip.empty? }
@@ -626,6 +626,14 @@ module Nabu
           .where(dictionary_entry_id: rows.map { |row| row.fetch(:entry_row_id) })
           .group_and_count(:dictionary_entry_id)
           .as_hash(:dictionary_entry_id, :count)
+      end
+
+      # Every form the LiLa dump holds is Latin script (checked over the
+      # whole 2026-10-19 dump), so a word carrying a letter of any other
+      # script cannot map: the fallback skips it before the dump loads
+      # (a Greek miss paid the 72 MB parse for nothing).
+      def latin_script?(term)
+        !term.to_s.match?(/[^\p{Latin}\P{L}]/)
       end
 
       # LiLa is Latin-only: fall back when the query is unconstrained (a bare

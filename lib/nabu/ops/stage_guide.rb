@@ -229,7 +229,7 @@ module Nabu
             "— for the passages that changed, so `nabu search` finds the new load."
       stage :post_load_lanes, /\Apost-load lanes: /,
             "Refreshes this source's share of the derived lanes — facets, kind axis, dates, silver dates, " \
-            "titles, dictionary census, lemma rollups, links, place and person indexes — so no query " \
+            "titles, dictionary census, date census, lemma rollups, links, place and person indexes — so no query " \
             "surface lags the load."
 
       # The corpus-wide projections (full rebuild, incremental, builders:refresh).
@@ -238,7 +238,8 @@ module Nabu
             "transcription of an NDL-held item, so the facets and timeline can project it."
       stage :timeline, "timeline",
             "Re-derives every document's date and findspot rows from upstream metadata — the timeline behind " \
-            "--from/--to/--century, the date histograms and the place filters."
+            "--from/--to/--century, the date histograms and the place filters — and the century-by-source " \
+            "census `list --by-date` reads."
       stage :silver_dates, "silver dates",
             "Re-projects the owner-armed model date estimates from the local dates shelf as silver-grade " \
             "dates, ranked below any upstream date (the timeline pass just dropped them)."
@@ -263,6 +264,10 @@ module Nabu
       stage :entity_index, "entity index",
             "Indexes the names marked inside passage text (persons, places and other typed entities the " \
             "EpiDoc, Coptic and DHARMA parsers mine) under a folded search key — the index behind `nabu entity`."
+      stage :loan_index, "loan index",
+            "Posts each passage's loanword counts by language of origin (the Coptic Scriptorium loan " \
+            "annotations) as one row per code and passage — the index behind a library-wide `search --loans` " \
+            "and `list SOURCE --loans`."
       stage :entry_facets, "entry facets",
             "Projects the dictionary-entry annotations facet_map.yml names into the entry-grain facet tables " \
             "the dictionary filters read."

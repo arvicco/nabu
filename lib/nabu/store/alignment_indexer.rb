@@ -29,7 +29,8 @@ module Nabu
     # the witness's registry book token + the passage urn's citation tail
     # ("…tlg001.1st1K-grc1:1.2" under GEN → "GEN 1.2") — verse-grain editions
     # (LXX/Vulgate/SBLGNT) whose verse identity IS the passage urn, no
-    # annotations needed. Rows carry NO license and no witness label: both
+    # annotations needed. geldner-stanza: the Avesta's Geldner stanza from
+    # the passage's own annotations (geldner_stanza_refs). Rows carry NO license and no witness label: both
     # stay query-time lookups (license coalesce in the catalog, label in the
     # registry) so the index can never serve them stale.
     module AlignmentIndexer
@@ -166,6 +167,7 @@ module Nabu
         case witness.extractor
         when "proiel-citation" then proiel_citation_refs(row.fetch(:annotations_json), witness)
         when "cts-verse" then cts_verse_refs(row.fetch(:urn), witness, document_urn, book)
+        when "geldner-stanza" then geldner_stanza_refs(row.fetch(:annotations_json), witness)
         else
           raise Nabu::Error, "alignment extractor #{witness.extractor.inspect} is not implemented"
         end
@@ -215,6 +217,30 @@ module Nabu
       # "13.11.B2" ref, so it never false-aligns onto the primary verse.
       def chapter_zero_apparatus?(tail)
         tail.split(".", 2).first == "0"
+      end
+
+      # The passage's Geldner stanzas: its "geldner" list (CAB's @corresp,
+      # "Y 28.1" — a stanza may name several), else "<book> <chapter>.
+      # <paragraph>" from its section keys (a TITUS Avesta line,
+      # Y.29.1.a → "Y 29.1"); a chapter rubric or an unnumbered block
+      # aligns nothing. Probe first, as for the PROIEL tokens.
+      def geldner_stanza_refs(json, witness)
+        return [] if json.nil? || !(json.include?('"geldner"') || json.include?('"paragraph"'))
+
+        annotations = JSON.parse(json)
+        refs = annotations["geldner"]
+        refs = section_stanza(annotations) unless refs.is_a?(Array)
+        refs.filter_map { |ref| witness.normalize_ref(ref) if ref.is_a?(String) }.uniq
+      end
+
+      # ["<book> <chapter>.<paragraph>"] from the section keys, or [] when
+      # any of the three is missing.
+      def section_stanza(annotations)
+        parts = annotations.values_at("book", "chapter", "paragraph")
+        return [] unless parts.all? { |part| part.is_a?(String) && !part.empty? }
+
+        book, chapter, paragraph = parts
+        ["#{book} #{chapter}.#{paragraph}"]
       end
 
       # The distinct normalized citation_part values of the stored tokens.

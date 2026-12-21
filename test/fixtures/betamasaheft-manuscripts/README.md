@@ -34,8 +34,11 @@ rule. Once the lect registry held Tigrinya (`tir`) and Tigre (`tig`), the
 dry parse of 2026-12-21 over the same tree took their 97 units (ti 33 →
 tir, tig 64): 2,685 documents carry 23,477 passages, 17,868 are
 catalogue-only, and 19 units skip by rule, named per document — tags the
-parser reads as no language claim (ar 8, get 4, grc 3, and one each of
-cop, he, sv and the capitalized "Gez").
+parser then read as no language claim (ar 8, get 4, grc 3, and one each of
+cop, he, sv and the capitalized "Gez"). Read record by record the same
+day, 17 of them are taken ("Gez" and "get" as gez; ar, grc and he as the
+Arabic, Greek and Hebrew they tag, written in Ethiopic script); cop and
+sv still skip.
 
 ## The records
 

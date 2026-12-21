@@ -58,16 +58,19 @@ module Nabu
                  update_frequencies: false, progress: nil)
         counts = Hash.new(0)
         frequencies = Hash.new(0)
+        forms = forms_tally(fulltext, update_frequencies)
         shelf.languages.each do |language|
           dictionary = dictionary_folded(catalog, language, dictionary_filter_slugs)
           each_batch(shelf, language, urns) do |batch|
             apply_batch(catalog, fulltext, batch,
-                        counts: counts, frequencies: frequencies,
+                        counts: counts, frequencies: frequencies, forms: forms,
                         dictionary: dictionary, filter_slugs: dictionary_filter_slugs)
+            LemmaForms.flush!(fulltext, forms) if forms
             progress&.load_tick(counts[:passages_indexed], 0)
           end
         end
         upsert_frequencies(fulltext, frequencies) if update_frequencies
+        LemmaForms.flush!(fulltext, forms, at: 0) if forms
         Result.new(passages_indexed: counts[:passages_indexed], rows_inserted: counts[:rows_inserted],
                    skipped_covered: counts[:skipped_covered], skipped_missing: counts[:skipped_missing],
                    skipped_mismatch: counts[:skipped_mismatch], filtered_lemmas: counts[:filtered_lemmas])
@@ -82,20 +85,23 @@ module Nabu
                         update_frequencies: false, progress: nil)
         counts = Hash.new(0)
         frequencies = Hash.new(0)
+        forms = forms_tally(fulltext, update_frequencies)
         dictionaries = {}
         cache.each_urn_batch do |rows|
           apply_cached_batch(catalog, fulltext, rows,
-                             counts: counts, frequencies: frequencies,
+                             counts: counts, frequencies: frequencies, forms: forms,
                              dictionaries: dictionaries, filter_slugs: dictionary_filter_slugs)
+          LemmaForms.flush!(fulltext, forms) if forms
           progress&.load_tick(counts[:passages_indexed], 0)
         end
         upsert_frequencies(fulltext, frequencies) if update_frequencies
+        LemmaForms.flush!(fulltext, forms, at: 0) if forms
         Result.new(passages_indexed: counts[:passages_indexed], rows_inserted: counts[:rows_inserted],
                    skipped_covered: counts[:skipped_covered], skipped_missing: counts[:skipped_missing],
                    skipped_mismatch: counts[:skipped_mismatch], filtered_lemmas: counts[:filtered_lemmas])
       end
 
-      def apply_cached_batch(catalog, fulltext, rows, counts:, frequencies:, dictionaries:,
+      def apply_cached_batch(catalog, fulltext, rows, counts:, frequencies:, forms:, dictionaries:,
                              filter_slugs:)
         by_urn = rows.group_by { |row| row[:urn] }
         urns = by_urn.keys
@@ -129,7 +135,7 @@ module Nabu
 
           counts[:passages_indexed] += 1
           counts[:rows_inserted] += kept.size
-          kept.each { |row| frequencies[[row[:lemma_folded], row[:language]]] += 1 }
+          kept.each { |row| tally_row(frequencies, forms, row) }
           insert_rows.concat(kept)
         end
         fulltext.transaction do
@@ -165,7 +171,7 @@ module Nabu
         yield batch unless batch.empty?
       end
 
-      def apply_batch(catalog, fulltext, batch, counts:, frequencies:, dictionary:, filter_slugs:)
+      def apply_batch(catalog, fulltext, batch, counts:, frequencies:, forms:, dictionary:, filter_slugs:)
         covered = covered_urns(catalog, fulltext, batch.map(&:urn))
         live = live_passages_by_urn(catalog, batch)
         rows = []
@@ -182,7 +188,7 @@ module Nabu
 
           counts[:passages_indexed] += 1
           counts[:rows_inserted] += record_rows.size
-          record_rows.each { |row| frequencies[[row[:lemma_folded], row[:language]]] += 1 }
+          record_rows.each { |row| tally_row(frequencies, forms, row) }
           rows.concat(record_rows)
         end
         fulltext.transaction { rows.each_slice(BATCH) { |slice| fulltext[Indexer::LEMMA_TABLE].multi_insert(slice) } }
@@ -263,6 +269,18 @@ module Nabu
                      Sequel[:dictionary_entries][:withdrawn] => false)
               .select_map(:headword_folded).to_set
         set.empty? ? nil : set
+      end
+
+      # The surface-form increments (Store::LemmaForms) ride the frequency
+      # switch: a caller that deltas the census itself (the sync slice)
+      # deltas the forms too. nil when off or the table is absent.
+      def forms_tally(fulltext, update_frequencies)
+        Hash.new(0) if update_frequencies && LemmaForms.available?(fulltext)
+      end
+
+      def tally_row(frequencies, forms, row)
+        frequencies[[row[:lemma_folded], row[:language]]] += 1
+        LemmaForms.add_row!(forms, row) if forms
       end
 
       def upsert_frequencies(fulltext, frequencies)

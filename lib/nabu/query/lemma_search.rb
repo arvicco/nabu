@@ -81,8 +81,8 @@ module Nabu
       # fills or the list ends. The walk reads at most +walk_ceiling+
       # attestation ids (one indexed read of the lemma's rows) — a cut walk
       # says so and names --scan, which passes no ceiling.
-      # const: engine knob — the id read is one lemma_folded index range
-      # plus a sort; the catalog probes stop as soon as the page fills
+      # const: engine knob — the id read is the lemma's postings-index
+      # ranges; the catalog probes stop as soon as the page fills
       WALK_CEILING = 200_000
       # const: passage ids per catalog probe (well under SQLite's bound-variable limit)
       WALK_SLICE = 5_000
@@ -224,17 +224,80 @@ module Nabu
         [page, page_hits(variants, page.map { |row| row.fetch(:passage_id) }, gold_only: gold_only)]
       end
 
-      # Distinct attesting passage ids in hit order (#hit_order) — one read
-      # over the lemma_folded index (plus the index-side lang/tier
-      # conjuncts), at most +ceiling+ + 1 of them (nil = all). A passage's
+      # Distinct attesting passage ids in hit order (#hit_order) — an
+      # index-only read of the postings index (#ordered_postings; the
+      # lang/tier conjuncts ride it), at most +ceiling+ + 1 of them (nil =
+      # all). A passage's
       # rows share one tier (the tier is its source's), so the distinct
       # (id, tier) pairs are the distinct ids.
       def attesting_ids(variants, gold_only:, lang:, ceiling:)
         columns = tier_column? ? %i[passage_id tier] : %i[passage_id]
-        dataset = lemma_dataset(variants, gold_only: gold_only, lang: lang)
-                  .select(*columns).distinct.order(*hit_order)
-        dataset = dataset.limit(ceiling + 1) if ceiling
-        dataset.map(:passage_id).uniq
+        languages = Nabu::Languages.code_variants(lang) if lang
+        ordered_postings(variants, columns: columns, limit: ceiling && (ceiling + 1), gold_only: gold_only,
+                                   languages: languages, distinct: true)
+          .map { |row| row.fetch(:passage_id) }.uniq
+      end
+
+      # The lemma's index rows in hit order (#hit_order), at most +limit+
+      # (nil = all), carrying +columns+. +languages+ (codes, or nil) narrows
+      # index-side, +urn+ to one passage (#passage_scoped), +distinct+
+      # dedups each read.
+      #
+      # On the postings index (Store::Indexer::LEMMA_POSTINGS_INDEX) the
+      # read is one range per (tier, folded variant), each already in
+      # passage order, so each stops at the limit; the ranges merge here in
+      # tier order. A tier outside TIER_RANK sorts last, read only if the
+      # known tiers leave the page short. Without the postings index (a
+      # file built before it, or a pre-tier one) the read is the one
+      # ordered query over the lemma_folded range it always was — never
+      # more reads than before.
+      def ordered_postings(variants, columns:, limit:, gold_only:, languages: nil, urn: nil, distinct: false)
+        order = hit_order # guards the retired v1 shape first (#order_key)
+        unless postings_index?
+          dataset = postings_base(variants, languages, urn).select(*columns).order(*order)
+          dataset = dataset.where(tier: Store::Indexer::GOLD_TIER) if gold_only && tier_column?
+          return bounded(dataset, limit, distinct).all
+        end
+
+        rows = []
+        tiers = gold_only ? [Store::Indexer::GOLD_TIER] : TIER_RANK.keys
+        tiers.each do |tier|
+          rows.concat(tier_postings(variants, { tier: tier }, columns, limit && (limit - rows.size),
+                                    languages, urn, distinct))
+          return rows if limit && rows.size >= limit
+        end
+        return rows if gold_only
+
+        rows.concat(tier_postings(variants, Sequel.~(tier: TIER_RANK.keys), columns, limit && (limit - rows.size),
+                                  languages, urn, distinct))
+      end
+
+      # One tier condition's rows across the variants, in passage order.
+      def tier_postings(variants, tier_condition, columns, limit, languages, urn, distinct)
+        rows = variants.flat_map do |variant|
+          dataset = postings_base([variant], languages, urn).where(tier_condition)
+                                                            .select(*columns).order(:passage_id)
+          bounded(dataset, limit, distinct).all
+        end
+        rows = rows.sort_by { |row| row.fetch(:passage_id) } if variants.size > 1
+        limit ? rows.first(limit) : rows
+      end
+
+      def postings_base(variants, languages, urn)
+        dataset = @fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: variants)
+        dataset = dataset.where(language: languages) if languages
+        passage_scoped(dataset, urn)
+      end
+
+      def bounded(dataset, limit, distinct)
+        dataset = dataset.distinct if distinct
+        limit ? dataset.limit(limit) : dataset
+      end
+
+      def postings_index?
+        return @postings_index unless @postings_index.nil?
+
+        @postings_index = tier_column? && Store::Indexer.lemma_postings_index?(@fulltext)
       end
 
       # The index rows (one per passage) for the walked page's ids.
@@ -363,11 +426,9 @@ module Nabu
       # pulls the WHOLE candidate set (morph filtering happens after) — the
       # lemma anchor bounds it to that lemma's attestations.
       def candidate_passages(variants, urn:, gold_only:)
-        dataset = passage_scoped(@fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: variants), urn)
-        dataset = dataset.where(tier: Store::Indexer::GOLD_TIER) if gold_only && tier_column?
         columns = tier_column? ? %i[passage_id tier] : %i[passage_id]
         tiers = {}
-        ids = dataset.order(*hit_order).select(*columns).all.map do |row|
+        ids = ordered_postings(variants, columns: columns, limit: nil, gold_only: gold_only, urn: urn).map do |row|
           id = row.fetch(:passage_id)
           tiers[id] ||= row[:tier] || Store::Indexer::GOLD_TIER
           id
@@ -509,17 +570,16 @@ module Nabu
       # hundreds of rows sort before every Icelandic láta row, so
       # `--lemma láta --lang is` returned an empty page at any realistic
       # --limit). License/withdrawn stay catalog-side visibility checks.
+      # On the postings index the page is the first +inner_limit+ entries of
+      # the lemma's (tier, passage) ranges, so only those rows are read
+      # from the table (#ordered_postings).
       def lemma_hits(variants, inner_limit:, urn: nil, gold_only: false, lang: nil)
-        dataset = passage_scoped(@fulltext[Store::Indexer::LEMMA_TABLE].where(lemma_folded: variants), urn)
-        dataset = dataset.where(language: Nabu::Query::LanguageAliases.variants(lang)) if lang
-        dataset = dataset.where(tier: Store::Indexer::GOLD_TIER) if gold_only && tier_column?
+        languages = Nabu::Query::LanguageAliases.variants(lang) if lang
         columns = %i[passage_id lemma_raw surface_forms]
         columns << :tier if tier_column?
-        dataset.order(*hit_order)
-               .limit(inner_limit)
-               .select(*columns)
-               .all
-               .uniq { |row| row.fetch(:passage_id) }
+        ordered_postings(variants, columns: columns, limit: inner_limit, gold_only: gold_only,
+                                   languages: languages, urn: urn)
+          .uniq { |row| row.fetch(:passage_id) }
       end
 
       # The dictionary-shelf integration (P11-4): one batched lookup fills

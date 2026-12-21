@@ -59,7 +59,11 @@ module Nabu
         # The gloss-lines lane (Store::GlossLineIndex): likewise built
         # standalone by `--incremental` (or `rake index:gloss_lines`) on an
         # index stamped before it existed.
-        "gloss_lines" => "v1"
+        "gloss_lines" => "v1",
+        # The meaning lane (Store::MeaningIndex): likewise built standalone
+        # by `--incremental` (or `rake index:meaning`) on an index stamped
+        # before it existed.
+        "meaning" => "v1"
       }.freeze
 
       # The stages reconcile_stages! can re-derive standalone against a
@@ -67,7 +71,7 @@ module Nabu
       # composite streaming pass; trigram — its scope memory) refuses
       # loudly: a full rebuild is the honest answer there.
       RECONCILABLE_STAGES = %w[char_postings cjk passage_chars sign_coverage alignment reflex clarify
-                               translations glosses annotations gloss_lines].freeze
+                               translations glosses annotations gloss_lines meaning].freeze
 
       def stamp_stages!(fulltext, versions: STAGE_VERSIONS)
         create_stage_stamps_table(fulltext)
@@ -150,6 +154,7 @@ module Nabu
           when "glosses" then GlossIndex.rebuild!(catalog: catalog, fulltext: fulltext)
           when "annotations" then AnnotationIndex.rebuild!(catalog: catalog, fulltext: fulltext)
           when "gloss_lines" then GlossLineIndex.rebuild!(catalog: catalog, fulltext: fulltext)
+          when "meaning" then MeaningIndex.rebuild!(catalog: catalog, fulltext: fulltext)
           end
           stamp_stages!(fulltext, versions: { stage => versions.fetch(stage) })
         end
