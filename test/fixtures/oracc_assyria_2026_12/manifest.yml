@@ -1,0 +1,47 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# ZIP-EXTRACT PROVENANCE (atae/edubba10 deferring to atae/ctn2). ORACC
+# serves NO raw per-file URLs — the delivery unit is the per-project zip;
+# the edubba10 entries were extracted 2026-12-21 from atae-edubba10.zip on
+# the primary host https://oracc.museum.upenn.edu/json/ by HTTP range reads
+# (size + Last-Modified recorded in the README); atae-ctn2/ is cut from the
+# held atae/ctn2 build of the same host. A raw GET of any listed path is
+# impossible, so every entry is refetchable: false. Re-acquiring means
+# re-fetching the project zip and re-applying the README extract/trim
+# procedure. corpusjson members are byte-verbatim whole; the edubba10
+# catalogue.json trimmed to the fixtured id; the ctn2 metadata.json
+# formats-trimmed (see README).
+source: oracc_assyria_2026_12
+adapter_test:
+retrieved: 2026-12-21
+files:
+  - path: atae-edubba10/edubba10/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    reason: extracted whole from atae-edubba10.zip (nested root atae/edubba10/) — no raw per-file URL exists
+    upstream: https://oracc.museum.upenn.edu/json/atae-edubba10.zip
+  - path: atae-edubba10/edubba10/catalogue.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "members/summaries trimmed to the fixtured id, re-serialized (README recipe)"
+    reason: extracted from atae-edubba10.zip, members/summaries trimmed to the fixtured P-number (README recipe)
+    upstream: https://oracc.museum.upenn.edu/json/atae-edubba10.zip
+  - path: atae-edubba10/edubba10/corpusjson/P471642.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of atae-edubba10.zip (ND 487, Edubba 10 15 — the one edubba10 text the held atae/ctn2 also carries; deferred)
+    upstream: https://oracc.museum.upenn.edu/json/atae-edubba10.zip
+  - path: atae-ctn2/ctn2/metadata.json
+    refetchable: false
+    provenance: zip-extract
+    whole: false
+    trim: "formats lists trimmed to the fixtured id (README recipe)"
+    reason: cut from the held atae/ctn2 build (atae-ctn2.zip), formats lists trimmed to the fixtured id, other keys verbatim (README recipe)
+    upstream: https://oracc.museum.upenn.edu/json/atae-ctn2.zip
+  - path: atae-ctn2/ctn2/corpusjson/P471642.json
+    refetchable: false
+    provenance: zip-extract
+    reason: byte-verbatim member of the held atae/ctn2 build (ND 487, CTN 2 248 — the incumbent's copy edubba10 defers to)
+    upstream: https://oracc.museum.upenn.edu/json/atae-ctn2.zip

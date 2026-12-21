@@ -232,6 +232,17 @@ excavated at Tell Khaiber by the Ur Regional Archaeology Project
 Babylonian poem of the righteous sufferer (`cams/ludlul`) — each with
 its English where the project gives one.
 
+**The royal inscriptions of Assyria, whole.** Eight more CC0 projects
+bring the shelf to 120: the Royal Inscriptions of Assyria online in
+five parts, from the origins of Assyria to Tiglath-pileser III's
+predecessors (`riao/ria1`–`riao/ria5`, the editions of Grayson's RIMA
+volumes); the inscriptions of Sennacherib (`rinap/rinap3`) and of
+Esarhaddon (`rinap/rinap4`), so that with the volumes already held the
+Neo-Assyrian royal inscriptions run unbroken from Tiglath-pileser III
+to the end of the empire; and the legal and administrative tablets
+from the domestic wing of the North-West Palace at Kalhu
+(`atae/edubba10`).
+
 **Research uses:** Assyriology proper (ration lists, year-names, royal
 titulary, the full SAA state correspondence readable in facing English);
 gold-lemmatized

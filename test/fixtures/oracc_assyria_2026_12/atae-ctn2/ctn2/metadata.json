@@ -1,0 +1,52 @@
+{
+ "type": "metadata",
+ "project": "atae/ctn2",
+ "source": "http://oracc.org/atae/ctn2",
+ "license": "This data is released under the CC0 license",
+ "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "more-info": "http://oracc.org/doc/opendata/",
+ "UTC-timestamp": "2023-03-20T11:34:14",
+ "config": {
+  "pathname": "atae/ctn2",
+  "name": "The Governor's Palace Archive",
+  "abbrev": "CTN 2",
+  "project-type": "corpus",
+  "blurb": "",
+  "public": "",
+  "options": {
+   "build-approved-policy": "atf",
+   "catalog-build-policy": "local",
+   "build-outlined-policy": "atf",
+   "cbd-mode": "mixed",
+   "outline-default-select": "false",
+   "outline-default-sort-fields": "ch_num_name",
+   "outline-default-catalog-fields": "designation,archive,excavation_no|museum_no|accession_no,date",
+   "outline-default-catalog-widths": "10,35,35,15",
+   "catalog-pleiades": "yes",
+   "%akk-x-neoass": ". atae/assurmisc atae/burmarina         atae/ctn1 atae/imgurenlil         atae/ctn3 atae/ctn6 atae/marqasu atae/stat3         atae/samal atae/tilbarsip         saao/saa06 saao/saa14",
+   "g2": "yes",
+   "render-rulings": "char",
+   "render-accents": "yes",
+   "render-heth": "yes",
+   "render-allographs": "drop",
+   "render-labels": "saa-style",
+   "cbd-unify": "akk sux",
+   "catf-ok": "yes",
+   "views-TEI": "true"
+  }
+ },
+ "formats": {
+  "atf": [
+   "P471642"
+  ],
+  "lem": [
+   "P471642"
+  ],
+  "tr-en": [
+   "P471642"
+  ],
+  "xtf": [
+   "P471642"
+  ]
+ }
+}
