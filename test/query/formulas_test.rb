@@ -193,6 +193,45 @@ module Query
       assert_equal ["urn:cts:greekLit:tlg0012.tlg001.perseus-grc2"], once.copies_left_out
     end
 
+    # The slice must reach its passages through the scope's documents, never
+    # through the language index: sqlite_stat1 averages the language index
+    # (the live catalog: 151,666,676 passages over 334 rows a value), so a
+    # --lang slice looked selective to the planner and it walked every grc
+    # passage in the library — 9–14 s for Homer instead of a fraction of a
+    # second. The live statistics are seeded here and the plan read back.
+    def test_the_slice_reaches_passages_through_the_scope_documents_under_skewed_stats
+      seed_riddles
+      seed_live_planner_stats
+      formulas_query = Nabu::Query::Formulas.new(catalog: @catalog)
+      {
+        "urn:nabu:aspr:riddle" => formulas_query.send(:slice, "urn:nabu:aspr:riddle", lang: "ang"),
+        "aspr" => formulas_query.send(:slice, "aspr", lang: "ang")
+      }.each do |scope, dataset|
+        plan = @catalog.fetch("EXPLAIN QUERY PLAN #{dataset.sql}").map { |row| row[:detail] }.join("\n")
+        refute_match(/passages_language_index/, plan, "#{scope}: the language index walks the whole language")
+        assert_match(/passages_document_id_sequence_index/, plan, "#{scope}: passages by their document")
+      end
+      assert_equal 4, formulas("aspr", lang: "ang").passage_count
+      assert_equal 4, formulas("urn:nabu:aspr:riddle", lang: "ang").passage_count
+    end
+
+    # The live catalog's planner statistics for the tables a slice joins
+    # (read 2026-12-20), written into this rig's sqlite_stat1 and reloaded.
+    def seed_live_planner_stats
+      @catalog.run("ANALYZE")
+      stats = @catalog[:sqlite_stat1]
+      stats.delete
+      [%w[passages passages_language_index] + ["151666676 334"],
+       %w[passages passages_document_id_sequence_index] + ["151666676 1 1"],
+       %w[passages passages_urn_index] + ["151666676 1"],
+       %w[documents documents_language_index] + ["3704360 334"],
+       %w[documents documents_urn_index] + ["3704360 1"],
+       %w[documents documents_source_id_index] + ["3704360 667"]].each do |tbl, idx, stat|
+        stats.insert(tbl: tbl, idx: idx, stat: stat)
+      end
+      @catalog.run("ANALYZE sqlite_schema")
+    end
+
     def test_unknown_scope_yields_an_empty_slice
       seed_riddles
       result = formulas("urn:nabu:nope:nothing")
