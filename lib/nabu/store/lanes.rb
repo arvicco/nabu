@@ -129,6 +129,7 @@ module Nabu
         url = url.to_s
         return nil if url.include?(":memory:")
         return url.delete_prefix("sqlite://") if url.start_with?("sqlite://")
+        return url.tr("\\", "/") if url.match?(%r{\A[a-z]:[\\/]}i) # a Windows drive path is a file
         return nil if url.match?(/\A[a-z][a-z0-9+.-]*:/i)
 
         url

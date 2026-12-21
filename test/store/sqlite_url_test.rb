@@ -26,4 +26,10 @@ class SqliteUrlTest < Minitest::Test
     assert_nil uri.host
     assert_equal "D:/a/nabu/db/catalog.sqlite3", uri.opaque
   end
+
+  def test_the_index_lanes_find_the_main_file_behind_a_drive_path
+    assert_equal "D:/a/nabu/db/fulltext.sqlite3", Nabu::Store::Lanes.main_file("D:/a/nabu/db/fulltext.sqlite3")
+    assert_equal "/var/db/fulltext.sqlite3", Nabu::Store::Lanes.main_file("sqlite:///var/db/fulltext.sqlite3")
+    assert_nil Nabu::Store::Lanes.main_file("sqlite::memory:")
+  end
 end
