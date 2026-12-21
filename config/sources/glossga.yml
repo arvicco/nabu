@@ -1,0 +1,29 @@
+glossga:
+  adapter: Nabu::Adapters::Glossga
+  adopted: "2026-12-21"
+  # arabic + classical: the Greek-into-Arabic translation movement word by
+  # word — the Arabic renderings of Aristotle, Galen, Hippocrates, Euclid,
+  # Ptolemy, Plotinus and Proclus beside the held Greek texts and Arabic
+  # lexica.
+  axes: [arabic, classical]
+  wired: false   # flip after the first real sync is verified
+                 # EXPECT 65 dictionary docs (the 64 Greek works whose
+                 # words_count is non-zero, plus records/unsourced.jsonl) →
+                 # 108,459 grc entries
+                 # (upstream's meta.total 2026-12-21; the works' own
+                 # words_count sum to 108,456, three records name no work),
+                 # 0 errored, minus any record carrying no Greek at all
+                 # (skipped by rule, none in the sample). Fetch: 219 GETs
+                 # (217 words pages of 500 + sources + authors) at 1 s,
+                 # about 6–10 minutes. Eyeball `nabu define δεξιός --lang grc`
+                 # (record 100001: δεξιός → يمين, Aelian. Tact. 384b21).
+  sync_policy: manual   # upstream states no revision: every sync re-reads all pages
+  # Glossarium Græco-Arabicum (glossga.bbaw.de; the Bochum lexical project of
+  # Gerhard Endreß, Rüdiger Arnzen and Yury Arzhanov, served by the BBAW's
+  # TELOTA team): 108,459 Greek–Arabic word records from 80 translated works.
+  # Route: the keyless JSON API (/api/words paged at its 500 maximum,
+  # /api/sources, /api/authors). Licence: every API body's licence object
+  # names "CC BY 4.0" with the attribution "Glossarium Græco-Arabicum,
+  # Berlin-Brandenburg Academy of Sciences and Humanities"; robots.txt
+  # disallows nothing (both read 2026-12-21) → attribution. Family
+  # glossga-json; one shelf `glossga`, headword language grc.

@@ -419,6 +419,12 @@ class DerivabilityWritersTest < Minitest::Test
   # hab_edoc_fetch writes each edition's mets.xml and the admitted
   # transcripts (tmp+rename) plus its state file into canonical/hab-edoc/
   # inside Adapter#fetch, atticking the vanished — the same law kind.
+  # adapters/glossga_fetch writes canonical/glossga/ (the API's word
+  # records regrouped per work under records/<source id>.jsonl, the
+  # sources/authors listings as sidecars, staged pages under
+  # .glossga-staging/ then renamed into place, and its .glossga-fetch.json
+  # pin) inside Adapter#fetch, atticking the vanished — the hf_rows_fetch
+  # law kind.
   # The adl adapter writes ONE file, canonical/adl/adl-copyright.html (the
   # library's copyright overview page verbatim, tmp+rename, rewritten only
   # when its bytes change) inside Adapter#fetch, declared in the adapter's
@@ -485,7 +491,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/fetch/seal_fetch.rb nabu/fetch/aio_fetch.rb nabu/adapters/runesdb_lido_fetch.rb
     nabu/fetch/statutes_realm_fetch.rb
     nabu/adapters/hrcak_marulana_fetch.rb
-    nabu/fetch/hab_edoc_fetch.rb
+    nabu/fetch/hab_edoc_fetch.rb nabu/adapters/glossga_fetch.rb
     nabu/adapters/corpus_coranicum_clone.rb
     nabu/adapters/wiktextract.rb nabu/adapters/wiktextract_shelf.rb
     nabu/adapters/sefaria_lexicon.rb nabu/fetch/sefaria_lexicon_fetch.rb

@@ -1,0 +1,33 @@
+# Nabu fixture manifest (P5-4). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: glossga
+# The JSON bodies are re-serialized (UTF-8 instead of upstream's \uXXXX
+# escapes), so no file is byte-identical to a fresh GET: whole: false
+# throughout, and no adapter test re-run.
+adapter_test: null
+retrieved: 2026-12-21
+files:
+  - path: api/words-page-1-limit-20.json
+    url: https://glossga.bbaw.de/api/words?limit=20&page=1
+    whole: false
+    trim: none; re-serialized (JSON.generate of the parsed body)
+  - path: records/100001.jsonl
+    url: https://glossga.bbaw.de/api/words?limit=20&page=1
+    whole: false
+    trim: the page's 20 records, one per line in id order, as the fetch lands them
+  - path: sources.json
+    url: https://glossga.bbaw.de/api/sources?limit=500
+    whole: false
+    trim: none; re-serialized (JSON.generate of the parsed body)
+  - path: authors.json
+    url: https://glossga.bbaw.de/api/authors?limit=500
+    whole: false
+    trim: none; re-serialized (JSON.generate of the parsed body)
+  - path: api/index.json
+    url: https://glossga.bbaw.de/api
+    whole: false
+    trim: none; re-serialized (JSON.generate of the parsed body)
+  - path: api/robots.txt
+    url: https://glossga.bbaw.de/robots.txt
+    whole: true
+    trim: none

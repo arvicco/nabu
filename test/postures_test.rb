@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 310, lect.size,
+    assert_equal 311, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -656,7 +656,8 @@ class PosturesTest < Minitest::Test
                  "identity (bare ang, the York corpora's posture): 306→307; mam, stepbible-tahot (hbo, the arc " \
                  "verses by range — the oshb/bhsa stance) and betamasaheft-manuscripts (gez/amh per " \
                  "quotation) ADDED — identity: 307→310; latinnow leaves " \
-                 "pending for dates — the registry gained the Palaeohispanic anchors: 310"
+                 "pending for dates — the registry gained the Palaeohispanic anchors: 310; glossga ADDED — " \
+                 "identity (grc, the Graeco-Arabic glossary's headword language): 310→311"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -869,6 +870,8 @@ class PosturesTest < Minitest::Test
     # latinnow leaves pending for dates — the registry gained xib, xce, txr,
     # xls and xaq (2026-12-18); its lat and grc stage by the date-band
     # inference: pending 2→1, dates 50→51.
-    assert_equal({ "dates" => 51, "codemap" => 41, "identity" => 217, "pending" => 1 }, by_posture)
+    # glossga joins identity (grc, the Graeco-Arabic glossary's headword
+    # language; no one Greek stage fits its works): 217→218.
+    assert_equal({ "dates" => 51, "codemap" => 41, "identity" => 218, "pending" => 1 }, by_posture)
   end
 end
