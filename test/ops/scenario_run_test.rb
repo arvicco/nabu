@@ -201,6 +201,110 @@ class ScenarioRunTest < Minitest::Test
     end
   end
 
+  # `define` prints an overview ("N entries in M dictionaries:" and one
+  # indented line per dictionary) before the entries; each entry opens
+  # with "<headword> [<lang>] — <dictionary> [<licence>]  <address>".
+  DEFINE_OVERVIEW = "19 entries in 13 dictionaries:\n  georges      aqua  —\n  lewis-short  ăqua  —\n\n"
+  LEWIS = "ăqua [lat] — A Latin Dictionary (Lewis & Short) [attribution]  urn:nabu:dict:lewis-short:n3259\n\n" \
+          "ăqua, ae, f. water\n\nresolved citations:\n  Cic. Off. 1.16 → urn:cts:latinLit:phi0474.phi055:1.16\n\n"
+  GEORGES = "aqua [lat] — Handwörterbuch (Georges 1913) [open]  urn:nabu:dict:georges:georges_003952\n\n" \
+            "aqua, ae, f. das Wasser\n  vgl. → urn:nabu:dict:lewis-short:n3259\n\n"
+
+  def test_first_entries_skips_the_overview_and_reads_the_entries_by_their_heads
+    scenario = { "id" => 42, "commands" => ["define aqua --lang lat --limit 8"], "result" => "wrong",
+                 "expect" => [{ "first_entries" => 1, "must_include" => "Lewis & Short" }] }
+    run_set([scenario], { "define aqua --lang lat --limit 8" => [DEFINE_OVERVIEW + LEWIS + GEORGES, 1.0] }) do |r, _|
+      assert_equal "pass", verdict(r, 42)
+    end
+    run_set([scenario], { "define aqua --lang lat --limit 8" => [DEFINE_OVERVIEW + GEORGES + LEWIS, 1.0] }) do |r, _|
+      assert_equal "wrong", verdict(r, 42), "the overview names lewis-short, but the first entry is Georges"
+      assert_match(/"Lewis & Short" not found in the first 1 entr/, Nabu::Ops::ScenarioRun.render(r).join("\n"))
+    end
+    overview_only = { "define aqua --lang lat --limit 8" => [DEFINE_OVERVIEW, 1.0] }
+    run_set([scenario], overview_only) do |report, _|
+      assert_equal "wrong", verdict(report, 42), "an overview line is never an entry"
+    end
+  end
+
+  PARALLELS = "parallels of urn:nabu:sblgnt:matt:4.4 — ΚΑΤΑ ΜΑΘΘΑΙΟΝ\n  " \
+              "also held in 14: urn:cts:greekLit:tlg0031.tlg001.cllg-grc1:4.4, … and 11 more (--long)\n"
+  DEUT = "urn:cts:greekLit:tlg0527.tlg005.1st1K-grc1:8.3 [grc]  score 0.21 · 9 grams · composed earlier\n  " \
+         "ουκ επ αρτω μονω ζησεται ο ανθρωποσ\n    = also 1: urn:cts:greekLit:tlg0527.tlg005.cllg-grc1:8.3\n"
+
+  def parallel_hit(urn) = "#{urn} [grc]  score 0.15 · 8 grams\n  ουκ επ αρτω μονω ζησεται\n"
+
+  def test_address_names_a_passage_whatever_the_edition
+    scenario = { "id" => 7, "commands" => ["parallels urn:nabu:sblgnt:matt:4.4"], "result" => "wrong",
+                 "expect" => [{ "first_hits" => 5, "address" => "urn:cts:greekLit:tlg0527.tlg005:8.3" }] }
+    others = (1..5).map { |n| parallel_hit("urn:cts:greekLit:tlg2042.tlg01#{n}.cllg-grc1:96") }.join
+    command = "parallels urn:nabu:sblgnt:matt:4.4"
+    run_set([scenario], { command => [PARALLELS + DEUT + others, 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 7)
+    end
+    run_set([scenario], { command => [PARALLELS + others + DEUT, 1.0] }) do |report, _|
+      assert_equal "wrong", verdict(report, 7), "at rank six the passage is outside the first five hits"
+      text = Nabu::Ops::ScenarioRun.render(report).join("\n")
+      assert_match(/urn:cts:greekLit:tlg0527\.tlg005:8\.3 heads none of the first 5 hit/, text)
+    end
+    near_misses = %w[urn:cts:greekLit:tlg0527.tlg005.1st1K-grc1:8.30 urn:cts:greekLit:tlg0527.tlg0050.x:8.3
+                     urn:cts:latinLit:tlg0527.tlg005.x:8.3].map { |urn| parallel_hit(urn) }.join
+    run_set([scenario], { command => [PARALLELS + near_misses, 1.0] }) do |report, _|
+      assert_equal "wrong", verdict(report, 7), "8.30, tlg0050 and another namespace are other places"
+    end
+    also_only = "#{PARALLELS}#{parallel_hit('urn:x:1')}    = also 1: urn:cts:greekLit:tlg0527.tlg005.cllg-grc1:8.3\n"
+    run_set([scenario], { command => [also_only, 1.0] }) do |report, _|
+      assert_equal "wrong", verdict(report, 7), "a copy listed under a hit is not a hit"
+    end
+  end
+
+  def test_address_reads_dictionary_entries_and_a_list_needs_every_address
+    one = { "id" => 42, "commands" => ["define aqua"],
+            "expect" => [{ "first_entries" => 1, "address" => "urn:nabu:dict:lewis-short" }] }
+    run_set([one], { "define aqua" => [DEFINE_OVERVIEW + LEWIS + GEORGES, 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 42)
+    end
+    run_set([one], { "define aqua" => [DEFINE_OVERVIEW + GEORGES + LEWIS, 1.0] }) do |report, _|
+      assert_equal "wrong", verdict(report, 42), "a cross-reference inside Georges's entry opens no entry"
+    end
+    both = one.merge("expect" => [{ "address" => %w[urn:nabu:dict:lewis-short urn:nabu:dict:ducange] }])
+    run_set([both], { "define aqua" => [DEFINE_OVERVIEW + LEWIS + GEORGES, 1.0] }) do |report, _|
+      assert_equal "wrong", verdict(report, 42)
+    end
+  end
+
+  # concord right-justifies the left context so the keyword starts in
+  # one column (40 cells here) and closes each line with "urn [lang]".
+  KWIC_ALIGNED = "#{' ' * 36}εἰς μῆνιν.          urn:cts:greekLit:tlg0541.tlg039.x:754.2 [grc]\n" \
+                 "#{' ' * 40}Μῆνιν ἄει           urn:nabu:dclp:61110:1 [grc]\n" \
+                 "2 lines (KWIC; keyword in pristine text, corpus order)\n".freeze
+  KWIC_DRIFTING = "…τὸ ὅτου ἔξωθεν τὸ ἕνεκα, ἀλλὰ πρὸς τὸ μῆνιν ἐστίν.  urn:cts:greekLit:tlg5037.tlg005.x:698 [grc]\n" \
+                  "#{' ' * 40}Μῆνιν ἄει           urn:nabu:dclp:61110:1 [grc]\n".freeze
+
+  def test_column_matches_wants_one_shared_column_across_the_entry_lines
+    scenario = { "id" => 3, "commands" => ["concord μῆνιν --lang grc --limit 10"],
+                 "expect" => [{ "column_matches" => "[Μμ]ῆνιν" }] }
+    command = "concord μῆνιν --lang grc --limit 10"
+    run_set([scenario], { command => [KWIC_ALIGNED, 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 3), "the footer line is not an entry and needs no keyword"
+    end
+    run_set([scenario], { command => [KWIC_DRIFTING, 1.0] }) do |report, _|
+      assert_equal "wrong", verdict(report, 3)
+      assert_match(%r{no column holds /\[Μμ\]ῆνιν/ on every one of 2 entr},
+                   Nabu::Ops::ScenarioRun.render(report).join("\n"))
+    end
+    run_set([scenario], { command => ["no matches\n", 1.0] }) do |report, _|
+      assert_equal "wrong", verdict(report, 3), "no entry lines is no column"
+    end
+  end
+
+  def test_column_matches_counts_display_cells
+    wide = "        道可道 urn:nabu:x:1 [lzh]\n      名名可名 urn:nabu:x:2 [lzh]\n"
+    scenario = { "id" => 61, "commands" => ["concord 道"], "expect" => [{ "column_matches" => "[道名]可" }] }
+    run_set([scenario], { "concord 道" => [wide, 1.0] }) do |report, _|
+      assert_equal "pass", verdict(report, 61), "a Han character is two cells wide"
+    end
+  end
+
   def test_an_unknown_expect_key_is_unverified_and_named
     scenario = { "id" => 7, "commands" => ["parallels x"], "expect" => [{ "must_includ" => "x" }] }
     run_set([scenario], { "parallels x" => ["x", 1.0] }) do |report, _|
