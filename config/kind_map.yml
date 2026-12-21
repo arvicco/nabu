@@ -3146,6 +3146,16 @@ sources:
         ApBar"
   titus-avestan:
     source_kind: scripture   # the Avesta
+  openampd:            # the header's DocType keyword (fixture census 2026-12-21: 3 of 4 documents
+    #                    carry one; the full vocabulary lands with the first crawl —
+    #                    `nabu kind census --unmapped openampd`)
+    facet: genre
+    map:
+      "Receipt": administrative/receipt   # Berlin 15 — an issue of goods acknowledged
+      "Letter": letter                    # Tab. 21 — a governor's letter
+      "čak": legal                        # Berk. 22 — Pahlavi čak, a sealed written bond or
+      #                                     order (MacKenzie: "bond, (legal) document"); the
+      #                                     document kind, not one of its subs
   cab-corpus:          # the adapter's genre facet, one value per book (dry parse 2026-12-21: 58 books)
     facet: genre
     map:

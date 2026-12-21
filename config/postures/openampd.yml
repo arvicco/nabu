@@ -1,0 +1,18 @@
+sources:
+  openampd:
+    # kind: machine-postured (config/kind_map.yml folds the header's DocType
+    # term; the values the four fixture documents carry are mapped, the rest
+    # surface as `unmapped` after the first crawl).
+    lect: {posture: identity, note: "bare pal: every document is Middle Persian (the TEI's
+        xml:lang pal on both text layers); the documents are Sasanian and early Islamic
+        chancery and private Pahlavi, no stage node exists below pal"}
+    dating: {posture: partial, note: "the header's Julian date — the editors' conversion of the
+        document's Pahlavi date (Post-Yazdgird era) — as a one-year envelope, raw = the Julian
+        prose; the Pahlavi date rides date_pahlavi; an undated document (when-custom
+        \"Undated\", or the zero year) mints none"}
+    places: {posture: named, note: "the header's location keyword (a find-site such as
+        Qal‘eh Iraj, or a region such as Central Iran) as place, verbatim; the archive grouping
+        (Central Iran, Tabarestān) rides corpus; the holding institution is never the origin"}
+    script: {posture: qualified, note: "two Latin renderings of the Book Pahlavi script —
+        the transliteration (heterograms in capitals) as a layer and the transcription as the
+        text — never the Pahlavi letters"}

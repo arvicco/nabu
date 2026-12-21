@@ -1,0 +1,26 @@
+openampd:
+  adapter: Nabu::Adapters::Openampd
+  adopted: "2026-12-21"
+  axes: [iranian]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual   # an edition project, grown by hand; re-crawl on a phase's word
+  index_policy: inline   # inline because: a complete, slice-sized corpus (152 documents, one slice) far under the in-place row budget
+  # OpenAMPD — the Open Archive of Middle Persian Documents (UC Berkeley,
+  # Adam Benkato et al.; mp.melc.berkeley.edu/exist/apps/OpenAMPD/): the
+  # Pahlavi documents of the 3rd–8th centuries (the Berkeley and Berlin
+  # archives, the Tabarestān letters, P.55, the Qal‘eh Iraj ostraca …), each
+  # in TEI with line-aligned transliteration, transcription and translation.
+  # FETCH: the paced-crawl rail — the DTS collection walk (16 pages, 10
+  # members each) into map/collection.json, then the "documents" lane, one
+  # GET per TEI into docs/<file>.xml: 16 + 152 = 168 requests at 2 s
+  # (~6 min), the whole cone in one slice. Document = one TEI
+  # (urn:nabu:openampd:<MP id>); passage = one transcription line (urn tail
+  # <page>.<line>), the transliteration line rides "transliteration", the
+  # translation "translation" with "translation_language" (de/en/fr) and
+  # "translation_lines" when one rendering spans lines. Family openampd-tei.
+  # LICENCE: the site footer, verbatim (read 2026-12-21): "OpenAMPD ©
+  # 2023–2024 CC BY-NC-SA 4.0" → nc.
+  # EXPECT: 152 documents (the landing page's "152 Documents" = the DTS
+  # totalItems), 0 ledgered; dates on those whose header converts the
+  # Pahlavi date to a Julian one. Probe `nabu search "Haspīn-raz"` (Tab. 21)
+  # and `nabu search --translations "barsom"` (Berlin 15).

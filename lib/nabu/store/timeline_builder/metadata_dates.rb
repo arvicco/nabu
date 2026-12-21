@@ -476,6 +476,9 @@ module Nabu
           #                       composition, basis introduction) on the version in the
           #                       work's original language; 4Q548's manuscript hand (artifact)
           "ogham" => :century_prose,
+          "openampd" => :structured, # the header's Julian date (the editors' conversion of the
+          #                            Pahlavi date): its year, raw = the Julian prose; the
+          #                            Pahlavi date rides date_pahlavi; "Undated" mints none
           "oic-htr" => :structured, # the manuscript's ONP dating: the envelope of every year
           #                           its joined ONP rows name (later hands included), raw =
           #                           the dating strings; unjoined folders take the corpus's

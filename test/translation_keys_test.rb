@@ -62,7 +62,8 @@ class TranslationKeysTest < Minitest::Test
   # adapter's workdir is that subdirectory of the public fixture (a
   # whole-file pin kept apart from its README).
   FIXTURE_WORKDIRS = {
-    "aclt" => :local, "corpus-oudnederlands" => :local, "pathyris-topography" => "release"
+    "aclt" => :local, "corpus-oudnederlands" => :local, "pathyris-topography" => "release",
+    "openampd" => "canonical"
   }.freeze
 
   Keys::REGISTRY.each_key do |slug|

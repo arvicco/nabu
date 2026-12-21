@@ -78,6 +78,10 @@ module Nabu
   #     ({unit, lemma, lemma_mss, mss, text} objects — 6,367 witness-tagged
   #     readings of the critical editions, the passage's own language; the
   #     adapter's dry parse 2026-12-20, pre-sync, not in the totals below)
+  #   openampd              every line           transliteration
+  #     (the documents' Pahlavi transliteration beside the transcription the
+  #     passage carries, line for line — the passage's own language; the
+  #     four fixture documents, pre-crawl, not in the totals below)
   #
   # 31 sources, 2,336,455 layer-bearing passages, 228.5 MB folded layer
   # text (a 194.7 MB lane, trial-built).
@@ -219,7 +223,8 @@ module Nabu
       "tr-wikisource" => [Spec.new(key: "transcription")],
       "belgu" => [Spec.new(key: "transcription")],
       "dfhg" => [Spec.new(key: "witness", fold: :generic), Spec.new(key: "commentary", fold: :generic)],
-      "ocp" => [Spec.new(key: "variants", field: "text")]
+      "ocp" => [Spec.new(key: "variants", field: "text")],
+      "openampd" => [Spec.new(key: "transliteration")]
     }.freeze
 
     # A layer must carry at least one letter: "*" anchors, bare verse
