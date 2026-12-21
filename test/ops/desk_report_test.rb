@@ -60,9 +60,9 @@ module Ops
     end
 
     def report(drafts: -> { listing }, runner: self.runner, repos: [repo], complete: ->(_kind, _scope) { false },
-               target: nil)
+               target: nil, alive: ->(_pid) { false })
       D.new(boards_dir: @boards, local_dir: @local, ledger_path: @ledger, backup_target: target, repos: repos,
-            drafts: drafts, runner: runner, alive: ->(_pid) { false }, complete: complete, clock: -> { NOW }).run
+            drafts: drafts, runner: runner, alive: alive, complete: complete, clock: -> { NOW }).run
     end
 
     def repo = D::Repo.new(name: "arvicco/nabu", checkout: @checkout)
@@ -189,6 +189,32 @@ module Ops
       assert_includes texts, "approval #{idle} (crawl alpha) is in force and no run has started under it"
       assert_includes texts, "approval #{stopped} (load beta) is in force; its last run r1 ended stopped on " \
                              "2026-12-20 and none is live"
+    end
+
+    # 2026-12-20: the Arabic lexicon crawl was restarted under a NEW
+    # approval a minute before; the desk read the older approval of the
+    # same scope, saw its last run stopped, and said "none is live" while
+    # the crawl ran. A live run of the same kind and scope — under any
+    # approval, or a roster card with none — answers for every approval of
+    # that scope.
+    def test_a_live_run_of_the_same_scope_silences_an_older_approval
+      live_pid = 777
+      alive = ->(pid) { pid == live_pid }
+      store = A.new(dir: A.dir(@local), now: -> { NOW }, alive: alive)
+      older = approve("crawl", "lexicon")
+      run_under(older, "r1", "stopped")
+      newer = approve("crawl", "lexicon")
+      store.begin_run!(newer, run_id: "r2", pid: live_pid)
+      carded = approve("crawl", "roster-only")
+      run_under(carded, "r3", "stopped")
+      cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(@local), now: -> { NOW }, alive: alive)
+      cards.start!(kind: "crawl", scope: "roster-only", pid: live_pid, started_by: "loop")
+      lone = approve("crawl", "quiet")
+      run_under(lone, "r4", "stopped")
+
+      texts = section(report(alive: alive).lines, "approvals")
+      assert_equal ["approval #{lone} (crawl quiet) is in force; its last run r4 ended stopped on 2026-12-20 " \
+                    "and none is live"], texts
     end
 
     def test_no_approvals_directory_and_nothing_owed_say_so
