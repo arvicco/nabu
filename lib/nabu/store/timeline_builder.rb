@@ -140,7 +140,8 @@ module Nabu
 
       # Drop every timeline row and rebuild from canonical. Full-rebuild semantics
       # (the table is small — ≤ ~100k rows), matching the drop-and-rebuild
-      # lifecycle of the derived indexes. Returns a Summary.
+      # lifecycle of the derived indexes; the date_census rollup follows.
+      # Returns a Summary.
       def rebuild!(catalog:, canonical_dir:)
         catalog[:document_axes].delete
         hgv = build_hgv(catalog, canonical_dir)
@@ -175,6 +176,9 @@ module Nabu
         # LAST: the author-era join fills only documents every lane above
         # left undated.
         itkc = ItkcAuthorDates.build(catalog: catalog, canonical_dir: canonical_dir)
+        # The chronological census rollup (`list --by-date`) re-derives from
+        # the axes just written, so no flavour of rebuild leaves it behind.
+        DateCensus.rebuild!(catalog: catalog)
         Summary.new(hgv: hgv[:rows], goo300k: goo, imp: imp, ud_sentences: ud, litopys_annals: litopys,
                     metadata_dates: metadata, nikh_entries: nikh, tlg_concordance: tlg, phi_concordance: phi,
                     openmgh_charters: charters, itkc_authors: itkc, passage_dates: passage_dates,

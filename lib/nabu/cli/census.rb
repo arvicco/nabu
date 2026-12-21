@@ -804,6 +804,10 @@ module Nabu
         share = census.total_documents.positive? ? (census.dated_documents * 100) / census.total_documents : 0
         say "dated #{commas(census.dated_documents)} of #{commas(census.total_documents)} " \
             "live documents (#{share}%)"
+        return unless census.live
+
+        say "counted live from the date axes (seconds on a large library): the precompiled rollup is not " \
+            "built yet — the next rebuild or `rake builders:refresh` writes it"
       end
 
       def by_date_sources(sources)

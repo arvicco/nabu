@@ -851,5 +851,31 @@ module Query
       assert_equal [13], census.buckets.map(&:index),
                    "the passage-grain 1600 run never buckets a document; withdrawn never counts"
     end
+
+    # The census reads the precompiled date_census rollup when it is built
+    # (the live tally enveloped millions of axis rows per call, 7-11 s) —
+    # with the SAME census as the live path; an empty rollup (never built,
+    # migration 064 on an existing catalog) is today's live path, flagged.
+    def test_by_date_census_reads_the_rollup_when_built_and_counts_live_otherwise
+      a = make_document(source: @ccmh, urn: "urn:c:a")
+      b = make_document(source: @ccmh, urn: "urn:c:b")
+      c = make_document(source: @library, urn: "urn:l:c")
+      make_timeline(a, not_before: 1050, not_after: 1080)
+      make_timeline(b, not_before: 1099, not_after: 1150)
+      make_timeline(c, not_before: -250, not_after: -201)
+
+      live = list.by_date_census
+      assert live.live, "an empty rollup counts live"
+      Nabu::Store::DateCensus.rebuild!(catalog: @catalog)
+      built = list.by_date_census
+      refute built.live, "a built rollup is read"
+      assert_equal live.to_h.except(:live), built.to_h.except(:live)
+
+      @catalog[:date_census].where(source_id: @ccmh.id).update(documents: 900, multi_century: 7)
+      read = list.by_date_census
+      assert_equal [1, 900], read.buckets.map(&:documents), "the rollup rows, not a re-tally"
+      assert_equal 901, read.dated_documents
+      assert_equal 7, read.multi_century
+    end
   end
 end

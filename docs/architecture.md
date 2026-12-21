@@ -2337,6 +2337,20 @@ the no-op re-sync refreshes the lanes anyway.
 The whole-library chronological views over this table are `nabu list
 --by-date` (century census, earliest-bound buckets with the announced
 multi-century count) and the generated `/dates/` site page (P81-1, C-6).
+Both read the precompiled `date_census` rollup (migration 064,
+`Store::DateCensus`): one row per (source, century) — dated live
+documents bucketed by earliest bound, and how many span more than one
+century (upstream document-grain rows only, a document's rows enveloped
+first; about 1,600 rows against millions of axis rows). It is written
+wholesale at the end of `TimelineBuilder.rebuild!` (so both rebuild
+flavours and `builders:refresh` carry it) and re-derived per source after
+every sync, behind the date lanes — the synced source plus any source a
+cross-source date lane derives from it (the TLG and PHI concordances'
+targets, the ITKC join's targets). An EMPTY table means never built
+(migration 064 creates it empty on an existing catalog): the readers then
+tally live from the axis rows (seconds; `list --by-date` says so in one
+line) and the per-source refresh does nothing, since one source's rows
+alone would read as the library's census.
 
 **Part 2a — ORACC catalogue dates (`TimelineBuilder::OraccDates`, P16-3).** Every
 ORACC project ships a `catalogue.json`; the 2026-07-13 census (33 catalogues,

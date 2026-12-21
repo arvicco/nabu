@@ -576,6 +576,7 @@ module Nabu
       # row unstamped, which the next sync's dark probe reads.
       Store::RunRecorder.stamp_lanes!([run])
       refresh_itkc_author_dates(entry)
+      refresh_date_census(entry)
       refresh_dictionary_stats(entry, combined_report)
       refresh_derge_titles(entry)
       refresh_aes_titles(entry)
@@ -782,6 +783,27 @@ module Nabu
     def refresh_itkc_author_dates(entry)
       Store::TimelineBuilder::ItkcAuthorDates.refresh_source!(catalog: @db, canonical_dir: @config.canonical_dir,
                                                               slug: entry.slug)
+    end
+
+    # The chronological census rollup (`list --by-date`) re-derives the
+    # synced source's rows once every date lane above has run — plus the
+    # rows of any source whose dates a cross-source lane derives from this
+    # one (the TLG and PHI concordances, the ITKC author-era join). Not
+    # load-gated, like the ITKC join (a catalog module mints no documents);
+    # a per-source drop-and-reproject, a no-op until a rebuild first fills
+    # the rollup.
+    def refresh_date_census(entry)
+      Store::DateCensus.refresh_sources!(catalog: @db, slugs: date_census_slugs(entry.slug))
+    end
+
+    def date_census_slugs(slug)
+      timeline = Store::TimelineBuilder
+      slugs = [slug]
+      slugs |= timeline::TlgConcordanceDates::TARGETS if timeline::TlgConcordanceDates::WITNESSES.include?(slug)
+      phi = Nabu::PhiConcordance.default
+      slugs |= phi.targets if phi && phi.witness == slug
+      slugs |= timeline::ItkcAuthorDates::TARGETS.keys if slug == timeline::ItkcAuthorDates::CATALOG_SLUG
+      slugs
     end
 
     # The AES <- AED title join re-fills after a sync of either side (an

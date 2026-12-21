@@ -1658,6 +1658,24 @@ class CLITest < Minitest::Test
     end
   end
 
+  # `list --by-date` reads the precompiled date_census rollup; until it is
+  # built (migration 064 creates it empty) the census is tallied live and
+  # the output says so in one line.
+  def test_list_by_date_says_when_it_counts_live
+    with_list_corpus do |config|
+      live, _err, status = with_config(config) { run_cli(["list", "--by-date"]) }
+      assert_nil status
+      assert_match(/^\s+2nd c\. BCE\s+1\s+shelf 1$/, live)
+      assert_match(/^counted live .*rollup is not built/, live)
+
+      catalog = Nabu::Store.connect(config.catalog_path)
+      Nabu::Store::DateCensus.rebuild!(catalog: catalog)
+      catalog.disconnect
+      read, = with_config(config) { run_cli(["list", "--by-date"]) }
+      assert_equal live.lines.grep_v(/^counted live/).join, read, "the same census, read silently from the rollup"
+    end
+  end
+
   def test_list_census_without_catalog_hints_to_sync_or_rebuild
     with_empty_registry_env do |config|
       _out, err, status = with_config(config) { run_cli(["list"]) }
