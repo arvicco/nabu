@@ -26,11 +26,16 @@ authority repositories under `authority/`.
 Upstream's own count: the repository holds 20,757 XML files (the desk
 re-census of 2026-12-10 read 20,754): 20,553 + 10 + 194 = 20,757.
 
-Of the 20,553 documents, 2,682 carry passages (23,380 in the dry parse of
-2026-12-20: incipit 13,244 · explicit 3,708 · colophon 650 · addition
-3,104 · transcription units 2,674; gez 22,374 · amh 1,006) and 17,871 are
-catalogue-only (`text_layer: none`). 116 units in Tigrinya/Tigre skip by
-rule, named per document.
+Of the 20,553 documents, 2,682 carried passages in the dry parse of
+2026-12-20 (23,380: incipit 13,244 · explicit 3,708 · colophon 650 ·
+addition 3,104 · transcription units 2,674; gez 22,374 · amh 1,006) and
+17,871 were catalogue-only (`text_layer: none`); 116 units skipped by
+rule. Once the lect registry held Tigrinya (`tir`) and Tigre (`tig`), the
+dry parse of 2026-12-21 over the same tree took their 97 units (ti 33 →
+tir, tig 64): 2,685 documents carry 23,477 passages, 17,868 are
+catalogue-only, and 19 units skip by rule, named per document — tags the
+parser reads as no language claim (ar 8, get 4, grc 3, and one each of
+cop, he, sv and the capitalized "Gez").
 
 ## The records
 
@@ -48,7 +53,8 @@ rule, named per document.
   cataloguer's folio note in Latin script (mixed_script), repository
   INS0972MahdaraSebhat, origDate evidence "internal-date".
 - `RomeALincei/ANLcr50.xml` — a glossary: an Amharic incipit (`am` → amh)
-  and a Tigre explicit (`tig` → skipped by rule, named).
+  and a Tigre explicit (`tig` → tig; relabelled copies in the test pin
+  `ti` → tir and the skip of a tag without a registry node).
 - `DabraSahl/ADSfragm16.xml` — a fragment with a transcription in the body
   (`div type="edition"`), read through the works citation scheme.
 - `RIE/newinscriptions/RIE68.xml` — a catalogue-only inscription record:

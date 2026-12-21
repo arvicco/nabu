@@ -58,8 +58,12 @@ module Nabu
     #   Greek of five Aksumite inscriptions (RIE 270/271/275/185, 2,533
     #   Greek letters) and the Latin-transliterated Sabaic of 15 RIE
     #   editions — a later lane with their own language claims.
-    # - Units in Tigrinya (ti, 32) and Tigre (tig, 64) skip by rule, named
-    #   per document, until the lect registry holds the two languages.
+    # - Units in Tigrinya (ti → tir, 33) and Tigre (tig, 64) are taken
+    #   since the lect registry holds the two languages (dry parse of
+    #   2026-12-21: 23,477 passages on 2,685 documents, up 97 from 23,380
+    #   on 2,682). 19 units still skip by rule, named per document: tags
+    #   read as no language claim (ar 8, get 4, grc 3; cop, he, sv and a
+    #   capitalized "Gez" one each).
     # - The project's period keywords (Aks, PreAks, Paks1, Paks2, ZaMa, Gon,
     #   MoPe) ride metadata `periods`; they band no date (no ruled table).
     # - Hand dates (`handNote/date`) and the dates inside additions ride
