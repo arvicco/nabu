@@ -1,0 +1,17 @@
+# HAND-CURATED (not generated): the download sizes the Windows section of
+# /quickstart/ (site/quickstart.md, "On Windows") quotes for a person on a
+# slow connection. These are DOWNLOADS, not holdings, so they are not in
+# the generated sources.yml; each one was read from the server's own
+# Content-Length (or the release's asset listing) on the date below. Re-read
+# them when the recommended Ruby or Git release moves on, and when the
+# Windows install workflow's "Sizes on disk" step reports a different
+# picture.
+as_of: 21 December 2026
+ruby_devkit: about 140 MB      # rubyinstaller-devkit-4.0.10-1-x64.exe, 139,536,632 bytes
+git: about 75 MB               # Git-2.56.1.2-64-bit.exe, 75,244,576 bytes
+code_zip: about 40 MB          # the repository zip of main (a git archive of the tree, ~38 MB)
+gems: about 13 MB              # every locked gem for x64-mingw-ucrt (nokogiri 6.3 MB, sqlite3 2.6 MB, the rest small)
+first_sync: about 135 MB       # Pleiades + the core registries + cv-sardinian
+pleiades: about 130 MB         # pleiades-places-latest.json.gz, 137,119,513 bytes
+cigs: 160 kB                   # cigs_v1_7_20241215.csv, 157,668 bytes
+total: about 400 MB            # the five rows above

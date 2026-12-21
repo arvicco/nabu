@@ -12,7 +12,12 @@ re-run. The same walkthrough is published on the project site:
 ## 0. Prerequisites
 
 - **Ruby 3.3+** and **git**. macOS (Apple Silicon) is the development
-  platform; nothing in the core is known to be Mac-specific.
+  platform; nothing in the core is known to be Mac-specific. On Windows,
+  follow the site's
+  [On Windows](https://arvicco.github.io/nabu/quickstart/#on-windows)
+  section (Ruby+Devkit, git, the code as a zip, `ruby bin/nabu …`),
+  which a CI workflow (`.github/workflows/windows-install.yml`) runs
+  step by step on a fresh Windows machine.
 - Disk: a single small source is a few MB; the full library as of
   October 2026 — over 2.3 million documents — is roughly **120 GB
   canonical + 160 GB derived SQLite** (the Arabic OpenITI, ORACC, and

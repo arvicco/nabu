@@ -445,6 +445,21 @@ module Site
       end
     end
 
+    # The Windows section of /quickstart/ quotes download sizes from the
+    # hand-kept windows_install.yml (downloads, not holdings — so not in the
+    # generated sources.yml): every key the page cites must exist and be
+    # filled, or the page renders a blank where a size should be.
+    def test_windows_install_data_carries_every_key_quickstart_cites
+      data = YAML.safe_load_file(File.join(DATA_DIR, "windows_install.yml"))
+      page = File.read(File.join(ROOT, "site", "quickstart.md"))
+      cited = page.scan(/\{\{\s*win\.(\w+)/).flatten.uniq
+      refute_empty cited, "quickstart's Windows section reads its sizes from windows_install.yml"
+      cited.each do |key|
+        refute_empty data[key].to_s.strip, "windows_install.yml lacks #{key}, which quickstart.md cites"
+      end
+      assert_match(/\A\d{1,2} \w+ \d{4}\z/, data.fetch("as_of"))
+    end
+
     # The shelf map is curated, the totals generated — so the map must
     # place every live source that holds documents exactly once, and name
     # only live public sources (an unplaced source silently drops out of

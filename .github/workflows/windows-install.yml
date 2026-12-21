@@ -1,0 +1,101 @@
+name: Windows install
+
+# A first install on Windows, done by machine the way the Quickstart's
+# Windows section tells a person to do it (site/quickstart.md,
+# "On Windows"), so that section is true or this job is red:
+#
+#   Ruby+Devkit      ruby/setup-ruby is RubyInstaller with its MSYS2
+#                    devkit — what the Ruby+Devkit installer gives a
+#                    person; `bundler: none` keeps Ruby's own bundler, which
+#                    switches itself to the lockfile's version as it does
+#                    on a person's machine
+#   the code         as the zip a person downloads: the checkout's .git is
+#                    removed before the first command, so nothing may lean
+#                    on the code being a git checkout
+#   bundle install   plain, as typed (json, bigdecimal, racc and prism
+#                    compile with the devkit; nokogiri and sqlite3 arrive
+#                    as prebuilt Windows gems)
+#   first use        --help, then enable + sync of one small open source
+#                    over the network (cv-sardinian: one CC0 text file of
+#                    ~260 kB; the first sync also brings the core set,
+#                    Pleiades' ~137 MB dump the largest part), one search
+#                    that must find a known word, and status
+#
+# Its own workflow so it never slows the main test job. Runs on pull
+# requests and by hand; it needs the network (upstream servers), so a red
+# run names its step — read which one before blaming the code.
+on:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: windows-install-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  first-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.3 is the floor the Quickstart names; 4.0 is what RubyInstaller's
+        # download page recommends to a newcomer.
+        ruby: ["3.3", "4.0"]
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v5
+      # Git for Windows installs with core.autocrlf=true; the runner image
+      # sets it too. Stated here so the job keeps testing that default.
+      - name: Git as Git for Windows installs it
+        run: |
+          git config --global core.autocrlf true
+          git --version
+      - name: The code as the downloaded zip (no git checkout)
+        run: Remove-Item -Recurse -Force .git
+      - name: Install Ruby+Devkit
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler: none
+      - name: ruby -v
+        run: ruby -v
+      - name: bundle install
+        run: bundle install
+      - name: ruby bin/nabu --help
+        run: ruby bin/nabu --help
+      - name: ruby bin/nabu enable cv-sardinian
+        run: ruby bin/nabu enable cv-sardinian
+      # --allow-whole-index: a person at a terminal gets this by default
+      # (an attended run never holds the index step); a CI step is not a
+      # terminal, so the flag stands in for the person.
+      - name: ruby bin/nabu sync cv-sardinian
+        run: ruby bin/nabu sync cv-sardinian --allow-whole-index
+      - name: ruby bin/nabu search Sardigna (must find the new shelf)
+        run: |
+          $out = ruby bin/nabu search Sardigna --limit 3 | Out-String
+          $code = $LASTEXITCODE
+          Write-Output $out
+          if ($code -ne 0) { exit $code }
+          if ($out -notmatch 'urn:nabu:cv-sardinian:') {
+            Write-Output "search found no cv-sardinian passage for a word the shelf is known to hold"
+            exit 1
+          }
+      - name: ruby bin/nabu status
+        run: ruby bin/nabu status
+      # What a person's disk holds after this first use (the Windows
+      # section's sizes come from here).
+      - name: Sizes on disk
+        if: always()
+        run: |
+          foreach ($dir in "canonical", "db", "local") {
+            if (Test-Path $dir) {
+              $bytes = (Get-ChildItem $dir -Recurse -File -Force | Measure-Object Length -Sum).Sum
+              "{0,-10} {1,8:N1} MB" -f $dir, ($bytes / 1MB)
+            }
+          }
