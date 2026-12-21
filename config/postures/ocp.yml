@@ -7,8 +7,10 @@ sources:
         (intros.json, the editors' prose, quoted verbatim as raw) as class composition on the version in
         the work's original language — stated, or the one ancient language upstream holds; every other
         version (a translation: the Ge'ez or Latin of a Greek or Hebrew work) carries it as work_date,
-        never as its own date; 4Q548 is dated by its manuscript's hand (artifact). 83 of 143 documents
-        dated; undated where the introduction gives no closed span"}
+        never as its own date; 4Q548 is dated by its manuscript's hand (artifact), and the Death of
+        Joseph's diplomatic transcription by its one manuscript's date as the header states it (EMML
+        1939, late 14th or early 15th c.; artifact). 84 of 144 documents dated; undated where the
+        introduction gives no closed span"}
     places: {posture: unplaced, note: "the editions carry no place field; the introductions' provenance
         prose (Alexandria, Judea, Egypt — scholarly opinion, often hedged) is deliberately not mined into
         places: coarse by declaration"}

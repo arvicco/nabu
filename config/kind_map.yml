@@ -2023,7 +2023,8 @@ sources:
     # has no fragment sub, so the head alone is claimed. A whole-source
     # declaration, the parse-time mapping call.
     source_kind: historiography
-  ocp:                 # census 2026-12-20: the master tree's 61 books (143 documents), whole dry parse
+  ocp:                 # census 2026-12-20: the master tree's 61 books (143 documents), whole dry parse;
+    #                    DeathJos (the TEI transcription, 2026-12-21) the 144th
     # No genre field upstream; each file is one work, keyed by its file stem
     # (metadata work), so the fold is one line per work. The house head for
     # the pseudepigrapha as such — apocalypses, testaments, rewritten-Bible
@@ -2057,6 +2058,8 @@ sources:
       "ClMal": historiography             # Cleodemus Malchus — fragment of a history (Abraham's sons, Africa)
       "ConfEsdr": hymn-prayer/prayer      # Confessio Esdrae — Ezra's penitential prayer, transmitted alone
       "DeAdam": scripture                 # De Adami compositione et nomine — Latin Adam apocryphon
+      "DeathJos": scripture               # Death of Joseph (CAVT 117) — Ge'ez Old Testament apocryphon
+      #                                     (narrative of Joseph's death), the corpus head
       "Demetr": historiography            # Demetrius the Chronographer — On the Kings in Judaea
       "ElMod": scripture                  # Eldad and Modad — lost prophetic book (one quotation)
       "Esdl": scripture                   # Vision of Ezra — tour-of-hell apocalypse

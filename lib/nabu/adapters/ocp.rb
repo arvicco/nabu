@@ -2,6 +2,8 @@
 
 require "json"
 
+require_relative "ocp_tei_transcription"
+
 module Nabu
   module Adapters
     # The Online Critical Pseudepigrapha (OCP; pseudepigrapha.org, general
@@ -62,14 +64,20 @@ module Nabu
     #   file's unit for unit (2,365/2,365; 729/730; 437/437; 262/262;
     #   175/175 — TAbA/TAbB differ only in witness tagging). Skipped by
     #   rule while the combined file is present; discovered if it ever goes.
-    # - <Work>.xml whose root is TEI, not <book>: ApDan_TEI.xml (the
-    #   Apocalypse of Daniel lemmatized from Lexham's Old Testament Greek
-    #   Pseudepigrapha with Morphology — a twin of ApDan.xml, its own header
-    #   reads CC BY-NC 4.0) and DeathJos.xml (the Ge'ez Death of Joseph from
-    #   EMML 1939, its header: "Draft edition (THREAD3 trial), not yet
-    #   reviewed" — a diplomatic page transcription, not a collated
-    #   edition). Rejected by rule: outside the family, and neither is a
-    #   reviewed edition the family's grain does not already carry.
+    # - <Work>.xml whose root is TEI, not <book>, carrying a DIPLOMATIC
+    #   TRANSCRIPTION of one manuscript: DeathJos.xml (the Ge'ez Death of
+    #   Joseph from EMML 1939, fols. 162r–168r; its header: "Draft edition
+    #   (THREAD3 trial), not yet reviewed. No previous edition of the Ge‘ez
+    #   text has been published."). Taken — one document,
+    #   urn …:deathjos.diplomatic, one passage per manuscript column
+    #   (Nabu::Adapters::OcpTeiTranscription): no other edition of the text
+    #   exists, and the draft status rides metadata "edition_status"
+    #   verbatim. Its in-file licence is the repository's CC BY 4.0.
+    # - <Work>.xml whose root is TEI with no diplomatic transcription:
+    #   ApDan_TEI.xml (the Apocalypse of Daniel lemmatized from Lexham's Old
+    #   Testament Greek Pseudepigrapha with Morphology, its own header CC
+    #   BY-NC 4.0). Rejected by rule: its text is ApDan.xml's, held; its
+    #   lemma and morphology tags would be a token layer, not a document.
     # - tei/<Work>.xml — the TEI export of each grammateus file (67 files);
     #   drafts/ (work in progress) and backups/ (*.bak): rejected by rule,
     #   counted in #discovery_skips.
@@ -83,8 +91,10 @@ module Nabu
     # 110, lat 22, syc 5, arc 3, hbo 2, gez 1), 0 errors, 15,175 passages
     # (244,963 words); 6,367 variant readings on 1,669 passages; 12,548
     # passages carry an English and 12,221 a French translation; 6 refs
-    # with an empty base text mint nothing. Skipped by rule: the 5 twins,
-    # the 2 TEI-rooted files, TJob's empty Coptic version, and 127 files
+    # with an empty base text mint nothing. DeathJos.xml adds one document
+    # (gez) of 27 column passages, 14 of them translated (dry parse,
+    # 2026-12-21): 144 documents, 15,202 passages. Skipped by rule: the 5
+    # twins, ApDan_TEI.xml, TJob's empty Coptic version, and 127 files
     # under tei/ (67), drafts/ and backups/.
     #
     # == Text and apparatus
@@ -358,6 +368,11 @@ module Nabu
 
         edition_paths(workdir).each do |path|
           file = File.basename(path)
+          if tei?(path)
+            yield Nabu::DocumentRef.new(source_id: SLUG, id: transcription_urn(path), path: path,
+                                        metadata: { "file" => file })
+            next
+          end
           entries = begin
             plan(read_book(path), work_of(path))
           rescue Nabu::ParseError
@@ -390,6 +405,8 @@ module Nabu
           notes << "#{relative(workdir, path)}: #{reason}" if reason
         end
         edition_paths(workdir).each do |path|
+          next if tei?(path)
+
           book = book_at(path) or next
           book.versions.select { |version| version.units.empty? }.each do |version|
             notes << "#{relative(workdir, path)} version #{version.index} (#{version.title}): #{EMPTY_VERSION}"
@@ -400,6 +417,8 @@ module Nabu
 
       def parse(document_ref)
         path = document_ref.path
+        return transcription(path).build(document_ref.id) if tei?(path)
+
         book = read_book(path)
         entry = plan(book, work_of(path)).find { |candidate| candidate.fetch(:urn) == document_ref.id }
         raise Nabu::ParseError, "#{path}: no version answers to #{document_ref.id}" unless entry
@@ -431,9 +450,20 @@ module Nabu
 
         root = root_name(path)
         return nil if root == "book"
+        return nil if root == "TEI" && OcpTeiTranscription.transcription?(SourceRead.utf8_file(path, label: SLUG))
 
         "not a grammateus edition (root <#{root}> — a TEI serialization or draft)"
       end
+
+      # A top-level TEI file that passed the edition filter: a diplomatic
+      # transcription (class note).
+      def tei?(path) = root_name(path) == "TEI"
+
+      def transcription(path)
+        OcpTeiTranscription.new(SourceRead.utf8_file(path, label: SLUG), work: work_of(path), path: path)
+      end
+
+      def transcription_urn(path) = "urn:nabu:#{SLUG}:#{self.class.slug(work_of(path))}.diplomatic"
 
       def root_name(path)
         SourceRead.binary_file(path) do |io|

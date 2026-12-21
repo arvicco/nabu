@@ -16,8 +16,8 @@ require "fileutils"
 # 4Q548 (Qumran Aramaic), the Life of Adam and Eve (two Latin editions),
 # the Testament of Abraham and its twin TAbA.xml, Psalm 151 (a polyglot),
 # Theophilus (Greek and English in one version), the Citharismus (the
-# second dialect), and the rejected grains: ApDan_TEI.xml, DeathJos.xml,
-# tei/, drafts/, backups/.
+# second dialect), the Death of Joseph (a TEI diplomatic transcription),
+# and the rejected grains: ApDan_TEI.xml, tei/, drafts/, backups/.
 class OcpTest < Minitest::Test
   include AdapterConformance
   include StoreTestDB
@@ -34,6 +34,7 @@ class OcpTest < Minitest::Test
   PS151 = "urn:nabu:ocp:ps151.polyglot-hebrew-greek-latin"
   THEOPH = "urn:nabu:ocp:theoph.greek-and-english.grc"
   CITH = "urn:nabu:ocp:cithdavid.citharismus-regis-david-contra-daemonium-saulis-latin"
+  DEATHJOS = "urn:nabu:ocp:deathjos.diplomatic"
 
   def conformance_adapter = KLASS.new
 
@@ -66,7 +67,7 @@ class OcpTest < Minitest::Test
   def test_discover_yields_one_document_per_source_version_and_language
     assert_equal [ENOCH_GEZ, ENOCH_LAT, ENOCH_GRC, QUMRAN_4Q548,
                   "urn:nabu:ocp:adameve.greek", "urn:nabu:ocp:adameve.latin-meyer",
-                  "urn:nabu:ocp:adameve.latin-mozley", CITH,
+                  "urn:nabu:ocp:adameve.latin-mozley", CITH, DEATHJOS,
                   "#{PS151}.hbo", "#{PS151}.grc", "#{PS151}.lat", PSSSOL,
                   "urn:nabu:ocp:tabr.recension-a", "urn:nabu:ocp:tabr.recension-b", THEOPH],
                  adapter.discover(FIXTURES).map(&:id)
@@ -84,10 +85,46 @@ class OcpTest < Minitest::Test
       "static/docs/drafts/4Q548.xml: upstream draft (work in progress)",
       "static/docs/backups/TAdam.xml.bak: upstream backup copy",
       "static/docs/ApDan_TEI.xml: not a grammateus edition (root <TEI> — a TEI serialization or draft)",
-      "static/docs/DeathJos.xml: not a grammateus edition (root <TEI> — a TEI serialization or draft)",
       "static/docs/TAbA.xml: twin of TAbr.xml (the same version, served again)"
     ], skips.notes
-    assert_equal 6, skips.skipped_by_rule
+    assert_equal 5, skips.skipped_by_rule
+  end
+
+  # -- the TEI diplomatic transcription (DeathJos.xml) -------------------------
+
+  def test_a_tei_diplomatic_transcription_is_one_document_cited_by_folio_and_column
+    death = parsed(DEATHJOS)
+    assert_equal "gez", death.language
+    assert_equal(%w[162r.a 162r.b 168r.a 168r.a-lower 168r.b],
+                 death.passages.map { |p| p.urn.delete_prefix("#{DEATHJOS}:") })
+    assert_equal "Death of Joseph, CAVT 117 (EMML 1939, fols. 162r–168r)", death.title
+  end
+
+  def test_the_diplomatic_lines_join_without_a_separator_and_a_gap_is_marked
+    death = parsed(DEATHJOS)
+    first = passage(death, "#{DEATHJOS}:162r.a")
+    assert_match(/\Aፈ፡ምድረ፡ግብጽ፡ወስብሐት፡ለእግዚእብሔር፡ለዓለም፡አሜን።በስመ፡/, first.text)
+    assert_includes first.text, "ግብጽ፡[…]፡ብእሲ፡"
+    assert_equal "162r.a", first.annotations["ref"]
+    refute_match(/\s/, first.text)
+  end
+
+  def test_a_column_the_draft_translates_carries_the_translation
+    death = parsed(DEATHJOS)
+    assert_match(/\A\.\.\.the land of Egypt, and glory to God forever, Amen\. In the name of God/,
+                 passage(death, "#{DEATHJOS}:162r.a").annotations["translation"])
+    assert_nil passage(death, "#{DEATHJOS}:168r.b").annotations["translation"]
+  end
+
+  def test_the_draft_status_witness_and_manuscript_date_ride_the_metadata
+    meta = parsed(DEATHJOS).metadata
+    assert_equal ["DeathJos", "Ken Penner"], meta.values_at("work", "editor")
+    assert_match(/\ADraft edition \(THREAD3 trial\), not yet reviewed\./, meta["edition_status"])
+    assert_equal([{ "abbrev" => "EMML 1939", "language" => "gez" }], meta["witnesses"])
+    assert_equal({ "not_before" => 1351, "not_after" => 1435,
+                   "raw" => "Date: late 14th or early 15th century (Isaac 1990).",
+                   "basis" => "header", "class" => "artifact" }, meta["date"])
+    assert_equal %w[translation], meta["translations"]
   end
 
   def test_a_twin_is_discovered_when_its_combined_file_is_gone
@@ -267,10 +304,10 @@ class OcpTest < Minitest::Test
     source = Nabu::Store::Source.create(slug: "ocp", name: "OCP", adapter_class: KLASS.name,
                                         license_class: "attribution")
     first = Nabu::Store::Loader.new(db: db, source: source).load_from(KLASS.new, workdir: FIXTURES)
-    assert_equal 15, first.added
+    assert_equal 16, first.added
     passages = db[:passages].count
     second = Nabu::Store::Loader.new(db: db, source: source).load_from(KLASS.new, workdir: FIXTURES)
-    assert_equal [0, 15], [second.added, second.skipped]
+    assert_equal [0, 16], [second.added, second.skipped]
     assert_equal passages, db[:passages].count
   ensure
     db&.disconnect
