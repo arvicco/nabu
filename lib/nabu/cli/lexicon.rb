@@ -250,8 +250,9 @@ module Nabu
                    desc: "Entry facet filter — domain=medicine, usage=archaic, semantic_field=Kinship, " \
                          "concept=WORLD: matches value or ref, LIKE patterns pass through; repeatable (AND)"
     option :dictionary, type: :string, banner: "SLUG",
-                        desc: "Restrict to one dictionary (its slug, e.g. jastrow, lsj) or every " \
-                              "dictionary of one source (its source slug, e.g. lexica)"
+                        desc: "Restrict to one dictionary (its slug, e.g. jastrow, lsj — any case; common " \
+                              "names like L&S or Monier-Williams resolve) or every dictionary of one " \
+                              "source (its source slug, e.g. lexica)"
     option :root, type: :string, banner: "ROOT",
                   desc: "Look up a consonantal root instead of a headword — Arabic script, Buckwalter (rHm) " \
                         "or DMG (rḥm): the entries Lane files under it"
@@ -280,6 +281,11 @@ module Nabu
       end
       return define_by_root(root, catalog: catalog, config: config) unless root.empty?
 
+      # --dictionary takes the names readers use (LSJ, L&S, Lewis & Short,
+      # Monier-Williams), resolved to the slug the shelf files them under;
+      # an unknown name is refused with its three nearest names.
+      dictionary = define_dictionary_scope(catalog)
+
       # P106-3: the header answers from the dictionary_stats census when
       # one is derived (the desk-commands law); the live distinct scan
       # stays the pre-036/underived fallback, byte-identical.
@@ -291,12 +297,16 @@ module Nabu
           [catalog[:dictionaries].distinct.order(:language).select_map(:language),
            catalog[:dictionaries].count]
         end
-      @shelf_summary = "the shelf holds #{shelf_count} dictionaries " \
-                       "(#{shelf_langs.join(', ')})"
+      # Scoped to one dictionary, the miss names that scope alone — the
+      # shelf's whole language list (hundreds of codes) answers a question
+      # nobody asked.
+      @shelf_summary = if dictionary then "searched dictionary #{dictionary} only"
+                       else
+                         "the shelf holds #{shelf_count} dictionaries (#{shelf_langs.join(', ')})"
+                       end
       unless facets.empty?
         @shelf_summary += "; entry facets #{facets.map { |name, pattern| "#{name}=#{pattern}" }.join(', ')}"
       end
-      @shelf_summary += "; searched dictionary #{options[:dictionary]} only" if options[:dictionary]
       if options[:lang] && !Nabu::Query::DictionaryLanguage.held?(catalog, options[:lang], shelf_langs)
         raise Thor::Error, "define: --lang must name a language the shelf can answer " \
                            "(#{shelf_langs.join(', ')}; spelling variants and entry-level " \
@@ -314,11 +324,11 @@ module Nabu
       # entries print, a dictionary's homographs capped (--long, or
       # --dictionary naming one, lifts the cap) and the rest counted.
       ranking = Nabu::Query::DefineRanking.default
-      per_dictionary = options[:long] || options[:dictionary] ? nil : ranking.homograph_cap
+      per_dictionary = options[:long] || dictionary ? nil : ranking.homograph_cap
       lookup = Nabu::Query::Define.new(catalog: catalog, fulltext: fulltext, ranking: ranking,
                                        scan_anchors: Nabu::Query::ScanAnchors.load_default(config: config))
                                   .lookup(lemma, lang: options[:lang], lect: options[:lect], facets: facets,
-                                                 dictionary: options[:dictionary], per_dictionary: per_dictionary,
+                                                 dictionary: dictionary, per_dictionary: per_dictionary,
                                                  limit: options[:long] ? nil : options[:limit].to_i)
       print_define_overview(lookup)
       print_define_results(lemma, lookup.entries, catalog: catalog)
@@ -461,6 +471,17 @@ module Nabu
                             "the next nabu rebuild builds them"
 
     no_commands do
+      # The --dictionary filter as the slug the shelf files it under (nil
+      # when not given); an unknown name is a refusal naming its nearest.
+      def define_dictionary_scope(catalog)
+        name = options[:dictionary].to_s.strip
+        return nil if name.empty?
+
+        Nabu::Query::ShelfNames.new(catalog: catalog).scope_slug!(name)
+      rescue Nabu::ValidationError => e
+        raise Thor::Error, "define: #{e.message}"
+      end
+
       # The honest hints of the absent/unbuilt rollup (the desk law: a hint,
       # never a scan).
       def rollup_status_error(command, status)

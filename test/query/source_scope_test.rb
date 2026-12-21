@@ -40,11 +40,17 @@ module Query
       assert_nil Nabu::Query::SourceScope.validate_source!(@catalog, nil)
     end
 
-    def test_an_unknown_slug_is_refused_naming_the_held_ones
+    # The nearest held slugs (here: both), never the whole library.
+    def test_an_unknown_slug_is_refused_naming_the_nearest_held_ones
       error = assert_raises(Nabu::Query::SourceScope::Error) do
         Nabu::Query::SourceScope.validate_source!(@catalog, "nope")
       end
-      assert_equal 'unknown source "nope" — the catalog holds: papyri, perseus', error.message
+      assert_match(/\Aunknown source "nope" — nearest: (papyri, perseus|perseus, papyri) /, error.message)
+      assert_match(/\(nabu list names all 2 sources\)\z/, error.message)
+      error = assert_raises(Nabu::Query::SourceScope::Error) do
+        Nabu::Query::SourceScope.validate_source!(@catalog, "perseu")
+      end
+      assert_match(/— nearest: perseus, papyri /, error.message)
     end
 
     def test_axis_names_resolve_to_the_union_of_their_members

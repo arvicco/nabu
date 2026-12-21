@@ -162,7 +162,8 @@ module MCP
     def test_an_unknown_source_is_refused_naming_the_held_slugs
       seed_two_sources
       error = assert_raises(Nabu::MCP::Tools::InvalidArguments) { call({ "query" => "στρατηγωι", "source" => "nope" }) }
-      assert_equal 'unknown source "nope" — the catalog holds: pap, perseus', error.message
+      assert_match(/\Aunknown source "nope" — nearest: (pap, perseus|perseus, pap) \(nabu list names all 2 sources\)\z/,
+                   error.message)
     end
 
     def test_an_unknown_axis_is_refused_naming_the_known_set

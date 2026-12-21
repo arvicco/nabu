@@ -7,6 +7,7 @@ require_relative "../timeline"
 require_relative "catalog_join"
 require_relative "dictionary_language"
 require_relative "language_aliases"
+require_relative "shelf_names"
 
 module Nabu
   module Query
@@ -245,7 +246,13 @@ module Nabu
       # (the CLI words the honest miss). +prefix+ filters headwords by FOLDED
       # prefix — the define contract: every Normalize.query_forms variant is
       # tried, so ASCII `bh` (and a quoted `*bʰ`) reach *bʰer-.
-      def entries(slug, prefix: nil, lang: nil, limit: DEFAULT_LIMIT)
+      #
+      # +dictionary+ (a dictionary slug of this source) keeps one of its
+      # dictionaries — `list lsj --entries` reaches lexica's LSJ alone.
+      # A prefix browse reads in headword order (the folded headword, the
+      # (dictionary, headword_folded) index): browsing μην- is an
+      # alphabetical walk, not upstream's entry-id order.
+      def entries(slug, prefix: nil, lang: nil, limit: DEFAULT_LIMIT, dictionary: nil)
         source = source_row!(slug)
         return nil unless dictionary_source?(source.fetch(:id))
 
@@ -253,9 +260,12 @@ module Nabu
                   .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
                   .where(Sequel[:dictionaries][:source_id] => source.fetch(:id),
                          Sequel[:dictionary_entries][:withdrawn] => false)
+        dataset = dataset.where(Sequel[:dictionaries][:slug] => dictionary) if dictionary
         dataset = dataset.where(DictionaryLanguage.filter(@catalog, lang)) if lang
         dataset = dataset.where(prefix_expr(prefix)) if prefix
-        dataset = dataset.order(Sequel[:dictionaries][:slug], Sequel[:dictionary_entries][:entry_id])
+        order = [Sequel[:dictionaries][:slug]]
+        order << Sequel[:dictionary_entries][:headword_folded] if prefix
+        dataset = dataset.order(*order, Sequel[:dictionary_entries][:entry_id])
         page(dataset, limit) { |row| build_entry_row(row) }
       end
 
@@ -598,8 +608,9 @@ module Nabu
               .first
         return row if row
 
-        known = @catalog[:sources].order(:slug).select_map(:slug)
-        raise Error, "unknown source #{slug.inspect} — the catalog holds: #{known.join(', ')}"
+        # The three nearest real names, never the whole library (the
+        # catalog holds hundreds of sources — a page of names helps no one).
+        raise Error, ShelfNames.new(catalog: @catalog).unknown_message(slug)
       end
 
       # -- grouped counters (one query per table, assembled per source) -----

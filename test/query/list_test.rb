@@ -356,6 +356,33 @@ module Query
       assert_equal ["μῆνις"], list.entries("ccmh", lang: "grc").rows.map(&:headword)
     end
 
+    def test_entries_scope_to_one_dictionary_of_the_source
+      seed_dictionary_shelf
+      other = make_dictionary(source: @ccmh, slug: "lsj", language: "grc")
+      make_entry(other, entry_id: "g1", headword: "μῆνις", folded: "μηνισ")
+      assert_equal ["μῆνις"], list.entries("ccmh", dictionary: "lsj").rows.map(&:headword)
+    end
+
+    # A prefix browse walks the headwords alphabetically (folded), not in
+    # upstream's entry-id order (LSJ's ids sort n100 before n67).
+    def test_a_prefix_browse_reads_in_folded_headword_order
+      dict = make_dictionary(source: @ccmh, slug: "lsj", language: "grc")
+      make_entry(dict, entry_id: "n100", headword: "μῆνις", folded: "μηνισ", gloss: "wrath")
+      make_entry(dict, entry_id: "n67", headword: "μήνη", folded: "μηνη", gloss: "moon")
+      make_entry(dict, entry_id: "n80", headword: "μηνιάω", folded: "μηνιαω")
+      page = list.entries("ccmh", dictionary: "lsj", prefix: "ΜΗΝ")
+      assert_equal %w[μήνη μηνιάω μῆνις], page.rows.map(&:headword)
+    end
+
+    def test_an_unknown_source_is_answered_with_its_nearest_names_not_the_library
+      seed_dictionary_shelf
+      30.times { |i| make_source(slug: "filler-#{i}", name: "F#{i}", license_class: "open") }
+      error = assert_raises(Nabu::Query::List::Error) { list.card("ccmhh") }
+      assert_match(/\Aunknown source "ccmhh" — nearest: ccmh, /, error.message)
+      refute_includes error.message, "filler-29", "the whole library is never listed"
+      assert_operator error.message.length, :<, 200
+    end
+
     def test_entries_on_a_non_dictionary_source_returns_nil
       seed_ccmh
       assert_nil list.entries("local-library")

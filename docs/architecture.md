@@ -1375,6 +1375,19 @@ dictionary's homographs (`homograph_cap`, lifted by `--long` or
 `--dictionary`); `nabu_define` serves the same `overview`, `total`, the
 `name` flag and `supplements`, and takes `dictionary`.
 
+**Dictionary names are what readers type (`Query::ShelfNames`,
+`config/dictionary_aliases.yml`).** A dictionary is addressed in its urns
+by its dictionary slug (`lsj`) while the shelf holding it has a source
+slug (`lexica`). `nabu list NAME`, `define --dictionary NAME` and
+`nabu_define`'s `dictionary` resolve a name as a source slug, then a
+dictionary slug, then either up to case, accents and punctuation (LSJ,
+Lewis & Short), then a declared alias whose target is held (L&S,
+Monier-Williams — one reasoned line each; an alias never shadows a real
+slug). `list` answers a dictionary name from its source, narrowed to that
+dictionary, under a header naming both. An unknown name — here and on
+every `--source` filter (`Query::SourceScope`) — is answered with its
+three nearest real names, never the library's whole list.
+
 **How a third dictionary plugs in — done (P12-3, Bosworth-Toller).** The
 schema is deliberately language-agnostic (dictionaries.language is a
 column, entries fold by it), and the plug-in went exactly as designed:

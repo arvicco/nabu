@@ -2,6 +2,7 @@
 
 require_relative "../errors"
 require_relative "../source_registry"
+require_relative "shelf_names"
 
 module Nabu
   module Query
@@ -11,8 +12,8 @@ module Nabu
     # +source:+ (one slug) and +sources:+ (an axis's member slugs) filters.
     #
     # - +source+ is validated against the CATALOG — what is held is what
-    #   can be filtered; an unknown slug is refused naming the held set
-    #   (the define-miss pattern), never answered with an empty page.
+    #   can be filtered; an unknown slug is refused naming its nearest
+    #   held slugs (Query::ShelfNames), never answered with an empty page.
     # - +axis+ is a comma-joined list of research axes (config/axes.yml) or
     #   functional sets (SourceRegistry::FUNCTIONAL_SETS), resolved to the
     #   union of their member slugs; an unknown name is refused naming the
@@ -31,8 +32,8 @@ module Nabu
         return nil if slug.nil?
         return nil if catalog[:sources].where(slug: slug).any?
 
-        known = catalog[:sources].order(:slug).select_map(:slug)
-        raise Error, "unknown source #{slug.inspect} — the catalog holds: #{known.join(', ')}"
+        # The three nearest held slugs, never the whole library's names.
+        raise Error, ShelfNames.new(catalog: catalog).unknown_message(slug, kinds: [:source])
       end
 
       # [axis names in the order asked, member slugs] for a non-blank

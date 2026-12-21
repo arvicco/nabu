@@ -501,6 +501,21 @@ class CLITest < Minitest::Test
       out, = with_config(config) { run_cli(["define", "*bogъ", "--dictionary", "wiktionary-ine-pro"]) }
       refute_match(/urn:nabu:dict:wiktionary-sla-pro:/, out)
       assert_match(/searched dictionary wiktionary-ine-pro only/, out, "the miss names the scope it searched")
+      refute_match(/the shelf holds/, out, "a scoped miss does not list the whole shelf's languages")
+    end
+  end
+
+  # --dictionary takes the name in any case, and an unknown name is refused
+  # with its nearest names — never an empty "no entry" that hides the typo.
+  def test_define_dictionary_resolves_names_and_refuses_unknown_ones_with_the_nearest
+    with_recon_shelf do |config|
+      out, err, status = with_config(config) { run_cli(["define", "*bogъ", "--dictionary", "Wiktionary-SLA-Pro"]) }
+      assert_nil status, err
+      assert_match(/urn:nabu:dict:wiktionary-sla-pro:/, out)
+
+      _out, err, status = with_config(config) { run_cli(["define", "*bogъ", "--dictionary", "wiktionary-sla"]) }
+      assert_equal 1, status
+      assert_match(/\Adefine: unknown dictionary "wiktionary-sla" — nearest: wiktionary-sla-pro/, err)
     end
   end
 
@@ -1719,8 +1734,8 @@ class CLITest < Minitest::Test
     with_list_corpus do |config|
       _out, err, status = with_config(config) { run_cli(%w[list nope]) }
       assert_equal 1, status
-      assert_match(/unknown source "nope"/, err)
-      assert_match(/shelf/, err, "the miss lists the valid slugs")
+      assert_match(/unknown source "nope" — nearest: /, err)
+      assert_match(/shelf/, err, "the miss names the nearest valid slugs")
     end
   end
 
@@ -1839,6 +1854,25 @@ class CLITest < Minitest::Test
       out, _err, _status = with_config(config) { run_cli(%w[list lex --entries --prefix bh]) }
       assert_match(/bʰer-/, out, "ASCII bh reaches the folded proto headword")
       refute_match(/bogъ/, out)
+    end
+  end
+
+  # The name a reader types for a dictionary is the dictionary's own
+  # (its urns read urn:nabu:dict:sla-pro:…), in any case: it reaches the
+  # shelf holding it, narrowed to that dictionary, and the header names
+  # where the catalog files it.
+  def test_list_takes_a_dictionary_name_in_any_case
+    with_list_corpus do |config|
+      out, err, status = with_config(config) { run_cli(%w[list SLA-PRO --entries --prefix bh]) }
+      assert_nil status, err
+      refute_match(/unknown source/, out + err)
+      assert_match(/\Asla-pro — Proto-Slavic, a dictionary of the lex shelf$/, out)
+      assert_match(/bʰer- \[sla-pro\] — to carry/, out)
+
+      out, _err, status = with_config(config) { run_cli(%w[list Lex --entries]) }
+      assert_nil status
+      assert_match(/\ALex → lex$/, out)
+      assert_match(/bogъ \[sla-pro\]/, out)
     end
   end
 
