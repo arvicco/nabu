@@ -33,9 +33,14 @@ class TreeHygieneTest < Minitest::Test
     assert_empty duplicates, "duplicate YAML keys (the later silently wins):\n  #{duplicates.join("\n  ")}"
   end
 
-  # Gaps a past renumbering deliberately left (number => reason). Empty:
-  # the sequence has never had one.
-  DECLARED_MIGRATION_GAPS = {}.freeze
+  # Gaps deliberately left (number => reason). An applied migration is
+  # never renumbered, so a number reserved for parallel work that turned
+  # out to need no catalog migration stays a gap (the store's migrator
+  # runs with allow_missing_migration_files for exactly this).
+  DECLARED_MIGRATION_GAPS = {
+    61 => "reserved for the lemma postings index, which lives in the fulltext file and needs no catalog migration",
+    63 => "reserved for the dictionary meaning lane, which lives in the fulltext file and needs no catalog migration"
+  }.freeze
 
   # Anchor: two lanes each minted the same next migration number; the
   # collision surfaced only because one lane happened to flag it (the fix

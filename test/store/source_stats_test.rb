@@ -226,7 +226,7 @@ module Store
     def test_migration_backfills_from_a_populated_pre019_catalog
       db = Sequel.sqlite
       require "sequel/extensions/migration"
-      Sequel::Migrator.run(db, Nabu::Store::MIGRATIONS_DIR, target: 18)
+      Sequel::Migrator.run(db, Nabu::Store::MIGRATIONS_DIR, target: 18, allow_missing_migration_files: true)
       source_id = db[:sources].insert(slug: "old", name: "Old", adapter_class: "T", license_class: "nc")
       live = db[:documents].insert(source_id: source_id, urn: "u:1", language: "grc",
                                    license_override: "open", content_sha256: "a")
@@ -239,7 +239,7 @@ module Store
       db[:passages].insert(document_id: gone, urn: "u:2:1", sequence: 0, language: "grc",
                            text: "t", text_normalized: "t", content_sha256: "e")
 
-      Sequel::Migrator.run(db, Nabu::Store::MIGRATIONS_DIR)
+      Sequel::Migrator.run(db, Nabu::Store::MIGRATIONS_DIR, allow_missing_migration_files: true)
 
       row = db[:source_stats].first(source_id: source_id)
       assert_equal 1, row[:live_documents]

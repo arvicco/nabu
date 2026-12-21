@@ -2,6 +2,7 @@
 
 require "stringio"
 require_relative "conllu_parser"
+require_relative "source_read"
 require_relative "../normalize"
 
 module Nabu
@@ -142,7 +143,7 @@ module Nabu
         path = File.join(workdir, FILENAME)
         return unless File.file?(path)
 
-        File.foreach(path, encoding: "UTF-8") do |line|
+        SourceRead.utf8_lines(path, label: "old-serbian-diac") do |line|
           opener = OPENER.match(line.chomp) or next
           yield Nabu::DocumentRef.new(
             source_id: MANIFEST.id, id: "#{URN_PREFIX}#{opener[1]}", path: File.expand_path(path),
@@ -204,7 +205,7 @@ module Nabu
       def charter_slice(path, number)
         slice = +""
         inside = false
-        File.foreach(path, encoding: "UTF-8") do |line|
+        SourceRead.utf8_lines(path, label: "old-serbian-diac") do |line|
           if (opener = OPENER.match(line.chomp))
             break if inside
 

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "nokogiri"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -81,7 +82,7 @@ module Nabu
                        Nokogiri::XML::ParseOptions::NOENT | Nokogiri::XML::ParseOptions::NONET
 
       def text(path)
-        result = File.open(path, "r") do |io|
+        result = SourceRead.binary_file(path) do |io|
           Extraction.new(reader: Nokogiri::XML::Reader(io, path, "UTF-8", READER_OPTIONS), path: path).call
         end
         result.with(lines: disambiguate_collisions(result.lines))

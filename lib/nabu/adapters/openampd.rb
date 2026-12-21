@@ -9,6 +9,7 @@ require_relative "../fetch/zip_fetch"
 require_relative "../redirect_follow"
 require_relative "../normalize"
 require_relative "../paced_crawl"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -197,7 +198,7 @@ module Nabu
       # -- parse -------------------------------------------------------------
 
       def parse(document_ref)
-        tei = Nokogiri::XML(File.read(document_ref.path, encoding: "UTF-8")) { |config| config.strict.nonet }
+        tei = Nokogiri::XML(SourceRead.utf8_file(document_ref.path, label: "openampd")) { |config| config.strict.nonet }
         lines = layer_lines(tei, "transcription")
         text_layer = "transcription"
         if lines.empty?
@@ -273,7 +274,7 @@ module Nabu
       def held_listing_ids(workdir)
         @listing_ids[workdir] ||= begin
           path = listing_path(workdir)
-          File.file?(path) ? Array(JSON.parse(File.read(path))["ids"]) : []
+          File.file?(path) ? Array(JSON.parse(SourceRead.utf8_file(path, label: "openampd listing"))["ids"]) : []
         end
       end
 

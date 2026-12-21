@@ -2,6 +2,7 @@
 
 require "nokogiri"
 require_relative "../normalize"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -89,7 +90,7 @@ module Nabu
       private
 
       def each_block(path)
-        File.open(path, "rb") do |io|
+        SourceRead.binary_file(path) do |io|
           Nokogiri::XML::Reader(io, nil, "UTF-8").each do |node|
             next unless node.name == "block" && node.node_type == Nokogiri::XML::Reader::TYPE_ELEMENT
 

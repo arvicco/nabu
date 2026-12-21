@@ -9,6 +9,7 @@ require_relative "../redirect_follow"
 require_relative "../fetch/zip_fetch"
 require_relative "../fetch/git_fetch"
 require_relative "../version"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -155,9 +156,13 @@ module Nabu
 
       # Staged pages survive an interruption only while upstream's
       # advertised total is unchanged.
+      # A file this fetch wrote earlier (staged page, state, attic manifest),
+      # read back through the encoding belt.
+      def held(path) = SourceRead.utf8_file(path, label: "glossga fetch")
+
       def reset_staging!
         marker = File.join(staging_root, "total")
-        FileUtils.rm_rf(staging_root) unless File.file?(marker) && File.read(marker).strip == @advertised.to_s
+        FileUtils.rm_rf(staging_root) unless File.file?(marker) && held(marker).strip == @advertised.to_s
         FileUtils.mkdir_p(pages_dir)
         File.write(marker, @advertised.to_s)
         FileUtils.rm_rf(tree_dir)
@@ -194,7 +199,7 @@ module Nabu
       def regroup!
         groups = Hash.new { |hash, key| hash[key] = [] }
         Dir.glob(File.join(pages_dir, "*.json")).each do |page|
-          JSON.parse(File.read(page)).fetch("data").each { |record| groups[self.class.document_path(record)] << record }
+          JSON.parse(held(page)).fetch("data").each { |record| groups[self.class.document_path(record)] << record }
         end
         ids = groups.values.flatten.map { |record| record.fetch("id") }
         unless ids.uniq.size == @advertised && ids.size == @advertised
@@ -247,7 +252,7 @@ module Nabu
 
       def read_state
         path = File.join(@dir, STATE_FILE)
-        File.file?(path) ? JSON.parse(File.read(path)) : {}
+        File.file?(path) ? JSON.parse(held(path)) : {}
       rescue JSON::ParserError
         {}
       end
@@ -268,7 +273,7 @@ module Nabu
 
       def record_attic_manifest!
         path = File.join(@attic_dir, GitFetch::ATTIC_MANIFEST)
-        manifest = File.exist?(path) ? JSON.parse(File.read(path)) : {}
+        manifest = File.exist?(path) ? JSON.parse(held(path)) : {}
         pin = read_state["sha256"] || "pre-glossga-read"
         @atticked.each { |rel| manifest[rel] ||= pin }
         FileUtils.mkdir_p(@attic_dir)
