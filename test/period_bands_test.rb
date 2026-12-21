@@ -31,6 +31,8 @@ class PeriodBandsTest < Minitest::Test
     assert_equal [-547, -331], table.lookup("Persian"), "ebl's label for Achaemenid"
     assert_equal [-2900, -2340], table.lookup("Early Dynastic"),
                  "the unsubperiodized span — honest coarseness"
+    assert_equal [-1732, -1460], table.lookup("Sealand Dynasty"),
+                 "an obel catalogue entry: the First Sealand Dynasty's conventional middle-chronology span"
   end
 
   # The UD Egyptian-PC sentence dates ("5th Dynasty" / "6th Dynasty") band
