@@ -12,4 +12,4 @@ files:
   - path: namespaces.yml
     url: https://github.com/arvicco/nabu-places
     whole: true
-    trim: none (the whole namespaces table)
+    trim: none (the whole namespaces table, re-copied 2026-12-21 with the syriaca namespace)

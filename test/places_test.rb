@@ -102,6 +102,25 @@ class PlacesTest < Minitest::Test
 
   # -- the drift guard (the nabu-lects pattern): fixture rows stay valid ----
 
+  # The Syriaca module mints its place-index ids and its URI spellings in
+  # the `syriaca` namespace; the registry declares it (namespaces.yml,
+  # 2026-12-20), and every id the module emits passes the registry's own
+  # id shape — so a match decision may cite `syriaca:<n>` and validate.
+  def test_the_registry_accepts_the_syriaca_ids_the_module_emits
+    namespaces = YAML.safe_load_file(File.join(FIXTURES, "namespaces.yml"))
+    declared = namespaces.fetch(Nabu::SyriacaPlaces::GAZETTEER)
+    shape = /\A#{declared.fetch('id_shape')}\z/
+    ids = Nabu::SyriacaPlaces.rows(Nabu::TestSupport.fixtures("syriaca")).map(&:id)
+    refute_empty ids
+    ids.each do |id|
+      ref = "#{Nabu::SyriacaPlaces::GAZETTEER}:#{id}"
+      assert_match shape, id, "#{ref}: fails the registry's syriaca shape"
+      assert_equal [["syriaca", id]], Nabu::PlaceRefs.ids(ref), "#{ref}: the ref reader parses the mint"
+      uri = declared.fetch("uri").sub("{id}", id)
+      assert_equal [["syriaca", id]], Nabu::PlaceRefs.ids(uri), "#{uri}: the registry's URI reads back"
+    end
+  end
+
   def test_every_fixture_ref_has_a_declared_namespace_and_shape
     namespaces = YAML.safe_load_file(File.join(FIXTURES, "namespaces.yml"))
     shapes = namespaces.transform_values { |d| /\A#{d.fetch('id_shape')}\z/ }
