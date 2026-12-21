@@ -1135,8 +1135,11 @@ joins the composite's work without being unioned with it, so a school
 tablet carrying two compositions never merges them. config/works.yml is the
 small ruled-exception file: holders the data cannot place, each under a
 work key with a role and the evidence read from the held record (the DCLP
-papyri of the Iliad, the Arabic and Polish Iliads); a declared urn the
-catalog lacks is reported, never an error.
+papyri of the Iliad, the Arabic and Polish Iliads; the thirteen witnesses
+of the Primary Chronicle's interlinear collation under "pvl", each an
+edition because each cites the collation's own column.line, so `nabu
+align pvl 0.1` lines them up); a declared urn the catalog lacks is
+reported, never an error.
 
 Roles: declared > witness (a composite's tablet) > excerpt (GLAUx's split
 documents, LASLA's one-book documents) > translation (a holding whose

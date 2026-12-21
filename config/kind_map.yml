@@ -3156,6 +3156,8 @@ sources:
     source_kind: scripture   # the Lhasa and Lithang Kanjur — the canon itself
   litopys:
     source_kind: historiography/chronicle   # P117: the passage shelf IS the Ipatiev chronicle
+  pvl-collation:
+    source_kind: historiography/chronicle   # every witness is the Primary Chronicle (the litopys fold)
   old-serbian-diac:
     source_kind: legal   # every document is a ruler's charter — grants to Hilandar, treaties and
     #                      privileges for Dubrovnik, two subscriptions to Latin charters; the bare

@@ -1,0 +1,14 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# A documented selection of whole blocks from the one collation file (a
+# fresh fetch returns the FULL file), so adapter_test stays null — a
+# fresh-copy re-run would false-fail the count assertions.
+source: pvl-collation
+adapter_test:
+retrieved: "2026-12-21"
+files:
+  - path: pvl.xml
+    url: https://raw.githubusercontent.com/djbpitt/pvl-collatex/9da3132d2a21040ea1530601395a9adb2ed4f8db/pvl.xml
+    whole: false
+    trim: 18 real blocks (indices 0-4 160 222 440 732 1381 1453 3644 3663 4673 6780 8076 8195 8238 of 8,239), byte-verbatim, with the file's header and root (README)

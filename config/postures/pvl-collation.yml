@@ -1,0 +1,17 @@
+sources:
+  pvl-collation:   # 02-sources row 602
+    # kind machine-postured — kind_map.yml source_kind historiography/chronicle (the litopys fold).
+    lect: {posture: identity, note: "orv — DELIBERATELY COARSE, declared (the litopys shape): the
+        chronicle's early-12th-c. Old East Slavic with its Church Slavonic admixture, in copies
+        from the 14th to the 16th c. and in three modern editions; the orv:early stage is the named
+        refinement candidate, not defaulted, and no Church Slavonic code is claimed"}
+    dating: {posture: dated, note: "the file states no date for any witness; the chronicle's
+        ATTRIBUTED composition era rides every witness as era_band 1110–1118 ('the 1110s
+        redaction (attributed)', the held litopys PVL section's band) → MetadataDates
+        :era_band_key. The manuscripts' own dates are not in the asset"}
+    places: {posture: named, note: "the attributed compilation locus, Kyiv, on every witness (the
+        litopys shape) — declared, never upstream's claim; the manuscripts' places of copying are
+        not in the asset"}
+    script: {posture: implied, note: "Cyrillic: the manuscripts diplomatic (superscript letters
+        joined into their words, titla, the scribes' punctuation), the editions and the paradosis
+        in their printed orthography"}

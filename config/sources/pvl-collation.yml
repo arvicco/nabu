@@ -1,0 +1,22 @@
+pvl-collation:   # 02-sources row 602
+  adapter: Nabu::Adapters::PvlCollation
+  adopted: "2026-12-21"
+  axes: [slavic]
+  wired: false   # first sync pending:
+                 # bin/nabu sync pvl-collation (one 9.6 MB commit-pinned file) — expect 13 documents
+                 # (9 manuscripts + 3 editions + the paradosis) / 76,923 passages, 0 errored,
+                 # 0 skipped; eyeball nabu show urn:nabu:pvl-collation:lav:0.1 (Се повѣсти времѧньных
+                 # лѣт.), then builders:works and nabu align pvl 0.1 (13 rows)
+  sync_policy: manual   # the repository is frozen (last push 2017-12-11); the fetch pins commit 9da3132
+  # The interlinear collation of the Rus' Primary Chronicle (Povestʹ
+  # vremennyx let): David J. Birnbaum's pvl.xml (github.com/djbpitt/
+  # pvl-collatex; pvl.obdurodon.org), the line-level alignment of Donald
+  # Ostrowski's interlinear edition — the Laurentian, Trinity, Radziwiłł,
+  # Academy, Hypatian and Khlebnikov copies, the three Novgorod First
+  # Chronicle copies (Commission, Academy, Tolstoy), the editions of
+  # Bychkov, Shakhmatov and Likhachev and Ostrowski's paradosis, in 8,239
+  # aligned blocks. New family pvl-collation. Document = witness
+  # (urn …:<siglum>), passage = block (…:<column>.<line>); config/works.yml
+  # files the thirteen under the work "pvl" so align lines them up.
+  # LICENSE: the repository has no licence file; the project site marks its
+  # pages "Creative Commons BY-NC-SA 3.0 Unported License" → nc.

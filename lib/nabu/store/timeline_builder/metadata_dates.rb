@@ -530,6 +530,8 @@ module Nabu
           #                       catalog's unfilled 0030–0800 default mints none; place =
           #                       the work's dct:spatial Pleiades id. A work without a span
           #                       falls back to its edition's year (EDITION_FALLBACK)
+          "pvl-collation" => :era_band_key, # the chronicle's attributed 1110s redaction on every
+          #                                   witness (the litopys PVL section's band); place Kyiv
           "quranic-corpus" => :work_era, # the Quran's attributed composition era
           #                                (config/work_eras.yml, keyed on metadata "work");
           #                                the morphology file carries no date field
