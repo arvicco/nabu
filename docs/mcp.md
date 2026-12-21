@@ -708,7 +708,11 @@ state, and what is excluded by default. Each source also carries its
 `description` when the owner's local-source dossier has one (P24-0,
 architecture §16) — a 1–3 sentence account of what the shelf holds, served
 by default because the library's own metadata is useful context for
-deciding where to search. Takes no arguments.
+deciding where to search. Takes no arguments. The counts are read from
+the precompiled aggregates — `source_stats` (plus one query bounded by the
+licence-overridden documents) and `dictionary_stats` for the per-source
+`entries` and the `dictionary_entries` total (a source whose dictionaries
+carry no stats row yet is counted live) — never a corpus scan.
 
 The `languages` counts are one row per language: the stored spellings of a
 language (`en`/`eng`, `fr`/`fra`, a script-qualified `ara-Syrc`) fold under

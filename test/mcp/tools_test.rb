@@ -2147,7 +2147,7 @@ module MCP
       assert_equal 3, from_stats.fetch("totals").fetch("documents")
       assert_equal 7, from_stats.fetch("totals").fetch("passages")
       assert_operator from_stats.fetch("totals").fetch("dictionary_entries"), :>, 0,
-                      "dictionary entries stay live (shelf-bounded) and must still ride the totals"
+                      "dictionary entries must still ride the totals"
     end
 
     # P42-r2: a catalog predating migration 019 (no source_stats tables at
@@ -2183,6 +2183,30 @@ module MCP
       # A passage source carries entries=0, never a nil/absent field.
       perseus = body.fetch("sources").find { |s| s.fetch("slug") == "perseus" }
       assert_equal 0, perseus.fetch("entries")
+    end
+
+    # The entry counts read the precompiled dictionary_stats rows (as the
+    # command line's status and list do) — the live grouped count walked
+    # every one of 7.2M entry rows per call. A source whose dictionaries
+    # carry no stats rows yet is still counted live.
+    def test_status_reads_entry_counts_from_dictionary_stats_and_counts_live_where_underived
+      seed_corpus
+      lexica = seed_shelf
+      lsj = @catalog[:dictionaries].where(source_id: lexica.id).get(:id)
+      @catalog[:dictionary_stats].insert(dictionary_id: lsj, slug: "lsj", source_id: lexica.id,
+                                         language: "grc", entries: 900)
+      other = Nabu::Store::Source.create(slug: "otherlex", name: "Other", adapter_class: "Nabu::Adapters::Lexica",
+                                         license: "CC0", license_class: "open", enabled: true)
+      dict = @catalog[:dictionaries].insert(source_id: other.id, slug: "other", title: "Other",
+                                            language: "lat")
+      @catalog[:dictionary_entries].insert(dictionary_id: dict, entry_id: "a", urn: "urn:nabu:dict:other:a",
+                                           key_raw: "amo", headword: "amo", headword_folded: "amo",
+                                           body: "love", content_sha256: "x", withdrawn: false)
+      body = payload(call("nabu_status"))
+      rows = body.fetch("sources").to_h { |s| [s.fetch("slug"), s.fetch("entries")] }
+      assert_equal 900, rows.fetch("lexica"), "the stats row, not a re-count"
+      assert_equal 1, rows.fetch("otherlex"), "no stats row: counted live"
+      assert_equal 901, body.fetch("totals").fetch("dictionary_entries")
     end
 
     # P24-0: each source's dossier description (canonical/local-source →

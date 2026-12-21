@@ -21,17 +21,16 @@ module Nabu
 
         census = corpus_census(catalog)
         languages, stored = fold_language_counts(census.fetch(:languages))
+        entries = dictionary_entry_counts(catalog)
         json(
-          sources: source_rows(catalog),
+          sources: source_rows(catalog, entries),
           languages: languages,
           languages_stored: stored,
           license_classes: census.fetch(:license_classes),
           excluded_by_default: census.fetch(:excluded_by_default),
-          # Dictionary entries stay LIVE deliberately (P42-r2): the entry
-          # tables are shelf-bounded (~1.3M rows against 62.8M passages,
-          # measured 2.6s) — source_stats covers the corpus-mass grain only.
-          totals: census.fetch(:totals)
-                        .merge(dictionary_entries: dictionary_entry_counts(catalog).values.sum),
+          # Dictionary entries read the precompiled dictionary_stats rows
+          # (dictionary_entry_counts).
+          totals: census.fetch(:totals).merge(dictionary_entries: entries.values.sum),
           index: index_state,
           note: "counts are live passages/documents (withdrawn excluded); " \
                 "research_private/restricted material is excluded from these counts and " \
@@ -60,8 +59,7 @@ module Nabu
         [folded, stored.to_h]
       end
 
-      def source_rows(catalog)
-        entries = dictionary_entry_counts(catalog)
+      def source_rows(catalog, entries)
         descriptions = source_descriptions(catalog)
         probes = probe_cache
         stats = Store::SourceStats.available?(catalog)
@@ -157,15 +155,26 @@ module Nabu
           checked_at: row[:checked_at]&.to_s, detail: row[:detail] }
       end
 
-      # Live dictionary-entry counts keyed by owning source id — empty when this
+      # Dictionary-entry counts keyed by owning source id — empty when this
       # catalog has no reference shelf yet (the dictionary tables land with the
-      # first lexica sync, P11-4).
+      # first lexica sync, P11-4). Read from the precompiled dictionary_stats
+      # rows (refreshed by every dictionary-bearing sync and both rebuild
+      # flavors), as the command line's status and list do: the live grouped
+      # count walked every entry row (withdrawn is not in the index; 7.2M
+      # rows, seconds per call). Only a source whose dictionaries carry no
+      # stats rows yet is counted live. Read once per status call.
       def dictionary_entry_counts(catalog)
         return {} unless catalog.table_exists?(:dictionaries) && catalog.table_exists?(:dictionary_entries)
 
+        precompiled = Store::DictionaryStats.entries_by_source(catalog)
+        underived = catalog[:dictionaries].distinct.select_map(:source_id) - precompiled.keys
+        underived.empty? ? precompiled : precompiled.merge(live_entry_counts(catalog, underived))
+      end
+
+      def live_entry_counts(catalog, source_ids)
         catalog[:dictionary_entries]
           .join(:dictionaries, id: Sequel[:dictionary_entries][:dictionary_id])
-          .where(Sequel[:dictionary_entries][:withdrawn] => false)
+          .where(Sequel[:dictionary_entries][:withdrawn] => false, Sequel[:dictionaries][:source_id] => source_ids)
           .group_and_count(Sequel[:dictionaries][:source_id])
           .to_h { |row| [row[:source_id], row[:count]] }
       end
