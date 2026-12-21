@@ -8,6 +8,7 @@ require_relative "cab_manuscript_parser"
 require_relative "../fetch/zip_fetch"
 require_relative "../redirect_follow"
 require_relative "../paced_crawl"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -189,7 +190,8 @@ module Nabu
 
       def parse(document_ref)
         type = document_ref.metadata.fetch("ceremony")
-        number, blocks = CabManuscriptParser.new.parse(File.read(document_ref.path, encoding: "UTF-8"),
+        xml = SourceRead.utf8_file(document_ref.path, label: "cab-manuscripts")
+        number, blocks = CabManuscriptParser.new.parse(xml,
                                                        label: document_ref.id)
         kept = blocks.select { |b| b.text.match?(/\p{L}/) }
         raise Nabu::ParseError, "#{SLUG}: #{document_ref.id} holds no text block" if kept.empty?
@@ -274,7 +276,11 @@ module Nabu
       def held_listing_ids(workdir)
         @listing_ids[workdir] ||= begin
           path = listing_path(workdir)
-          File.file?(path) ? Array(JSON.parse(File.read(path))["ids"]) : []
+          if File.file?(path)
+            Array(JSON.parse(SourceRead.utf8_file(path, label: "cab-manuscripts listing"))["ids"])
+          else
+            []
+          end
         end
       end
 
