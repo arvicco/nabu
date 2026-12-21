@@ -30,6 +30,10 @@ module Nabu
   #                manifest records the sha it vanished at), then copy the
   #                staged tree over the live one and delete the doomed files
   #                — the upstream deletion happens only AFTER retention.
+  #                A held NON-EMPTY file the new build ships EMPTY (the
+  #                Oracc lexical build of 2026-10-28: 716 zero-byte tablet
+  #                files) is kept the same way: its last good copy goes to
+  #                the attic before the empty one lands (#emptied).
   #
   # Single-project sources use the one-shot ::sync!; multi-project adapters
   # (Oracc) drive the phases themselves so ALL projects are prepared and
@@ -118,9 +122,10 @@ module Nabu
     end
 
     # What one completed sync did: the zip body's sha256 (the pin), the
-    # relative paths newly copied into the attic, and whether upstream said
-    # 304 (sha then repeats the stored pin; nothing was touched).
-    Result = Data.define(:sha, :atticked, :not_modified)
+    # relative paths newly copied into the attic, whether upstream said
+    # 304 (sha then repeats the stored pin; nothing was touched), and the
+    # held non-empty files the new build shipped empty (#emptied).
+    Result = Data.define(:sha, :atticked, :not_modified, :emptied)
 
     # Directory of extra CA certificates vendored with the repo. Some
     # upstreams (oracc.museum.upenn.edu, first hit 2026-07-09) serve an
@@ -159,7 +164,8 @@ module Nabu
       ensure
         fetch.cleanup!
       end
-      Result.new(sha: fetch.sha, atticked: fetch.atticked, not_modified: fetch.not_modified?)
+      Result.new(sha: fetch.sha, atticked: fetch.atticked, not_modified: fetch.not_modified?,
+                 emptied: fetch.emptied)
     end
 
     # +stream+ (P41-2, the 5.9 GB OpenITI artifact): download to a staging
@@ -185,6 +191,7 @@ module Nabu
       @fallback_url = fallback_url
       @failover = failover
       @doomed_relpaths = []
+      @emptied = []
       @atticked = []
       @staging = nil
       @tree = nil
@@ -193,6 +200,15 @@ module Nabu
 
     # Relative paths copied into the attic by complete! (first copies only).
     attr_reader :atticked
+
+    # Relative paths of held NON-EMPTY files the new build ships as 0-byte
+    # files, detected by prepare! (every one, whether or not an earlier fetch
+    # already kept a copy). Their live copy turns empty like upstream's —
+    # discovery skips an empty file as it always has — while complete! keeps
+    # the last good copy in the attic exactly as a deleted file's, where the
+    # adapter base's attic rediscovery reads it (a retained document). Not
+    # counted in #atticked, which stays "upstream deleted".
+    attr_reader :emptied
 
     # The sha256 of the fetched zip body; on a 304 the previously stored pin.
     attr_reader :sha
@@ -216,7 +232,12 @@ module Nabu
 
       @new_last_modified = response.headers["last-modified"]
       unpack!
-      @doomed_relpaths = live_relpaths - staged_relpaths
+      live = live_relpaths
+      staged = staged_relpaths
+      @doomed_relpaths = live - staged
+      @emptied = (live & staged).select do |rel|
+        File.empty?(File.join(@tree, rel)) && !File.empty?(File.join(@dir, rel))
+      end.sort
     end
 
     # Absolute live-tree paths the fresh unpack would delete. Empty on 304
@@ -453,24 +474,32 @@ module Nabu
     # and the manifest records the zip sha each file vanished at (first
     # record wins too), in GitFetch's exact format so the adapter base
     # class's attic rediscovery reads it generically.
+    # The emptied files' last good copies ride the same rule (#emptied).
     def attic_doomed!
-      @doomed_relpaths.each do |rel|
+      @atticked = keep_in_attic(@doomed_relpaths)
+      kept = @atticked + keep_in_attic(@emptied)
+      record_manifest!(kept) unless kept.empty?
+    end
+
+    # Copy each held file into the attic unless a copy is already there;
+    # returns the relative paths newly copied.
+    def keep_in_attic(relpaths)
+      relpaths.select do |rel|
         source = File.join(@dir, rel)
         destination = File.join(@attic_dir, rel)
-        next unless File.file?(source)
-        next if File.exist?(destination)
+        next false unless File.file?(source)
+        next false if File.exist?(destination)
 
         FileUtils.mkdir_p(File.dirname(destination))
         FileUtils.cp(source, destination)
-        @atticked << rel
+        true
       end
-      record_manifest! unless @atticked.empty?
     end
 
-    def record_manifest!
+    def record_manifest!(relpaths)
       path = File.join(@attic_dir, GitFetch::ATTIC_MANIFEST)
       manifest = File.exist?(path) ? JSON.parse(File.read(path)) : {}
-      @atticked.each { |rel| manifest[rel] ||= @sha } # first record wins
+      relpaths.each { |rel| manifest[rel] ||= @sha } # first record wins
       File.write(path, JSON.pretty_generate(manifest))
     end
 

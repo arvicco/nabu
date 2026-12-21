@@ -104,7 +104,8 @@ module Nabu
     #   upstream). A soft-404 body (ORACC answers missing pages with a 200
     #   "404\n") is counted missing and never written.
     # - DISCOVER is file-driven: one -en ref per crawled fragment whose
-    #   tablet corpusjson is live (an orphan fragment is skipped by rule and
+    #   tablet corpusjson is live, or kept in the attic after upstream
+    #   deleted or emptied it (an orphan fragment is skipped by rule and
     #   counted); so stage-2 fragments ingest the sync after they land.
     # - LICENSE: the prose is SAAo/ORACC project *content* ("Content released
     #   under a CC BY-SA 3.0 license" — project footer), NOT the JSON build's
@@ -561,7 +562,19 @@ module Nabu
         end.join(" ")
         atticked = fetches.values.sum { |fetch| fetch.atticked.size }
         notes = "#{notes} · atticked #{atticked} upstream-deleted file(s)" if atticked.positive?
+        notes = "#{notes} · #{emptied_note(fetches)}" if fetches.values.any? { |fetch| fetch.emptied.any? }
         crawl_notes.empty? ? notes : "#{notes} · #{crawl_notes.join(' ')}"
+      end
+
+      # "N file(s) emptied upstream, last good copy kept: dcclt 716 …" — held
+      # non-empty files a new build shipped as 0-byte (ZipFetch#emptied), per
+      # project; the kept copies sit in the attic and rediscover as retained.
+      def emptied_note(fetches)
+        per_project = fetches.filter_map do |project, fetch|
+          "#{slug(project)} #{fetch.emptied.size}" if fetch.emptied.any?
+        end
+        total = fetches.values.sum { |fetch| fetch.emptied.size }
+        "#{total} file(s) emptied upstream, last good copy kept: #{per_project.join(', ')}"
       end
 
       # -- the stage-scoped translation crawl (P13-4; see class note) --------
@@ -727,8 +740,8 @@ module Nabu
 
         Dir.glob(File.join(workdir, TRANSLATIONS_DIRNAME, slug(project), "*.html")).filter_map do |path|
           id = File.basename(path, ".html")
-          corpusjson = File.join(dir, "corpusjson", "#{id}.json")
-          next nil if !File.file?(corpusjson) || File.empty?(corpusjson) || deferred.include?(id)
+          corpusjson = tablet_corpusjson(workdir, dir, id)
+          next nil if corpusjson.nil? || deferred.include?(id)
 
           metadata = { "project" => slug(project), "kind" => "translation",
                        "corpusjson" => File.expand_path(corpusjson),
@@ -754,9 +767,21 @@ module Nabu
         deferred = deferred_ids(workdir, project)
         Dir.glob(File.join(workdir, TRANSLATIONS_DIRNAME, slug(project), "*.html")).count do |path|
           id = File.basename(path, ".html")
-          corpusjson = File.join(dir, "corpusjson", "#{id}.json")
-          !File.file?(corpusjson) || File.empty?(corpusjson) || deferred.include?(id)
+          tablet_corpusjson(workdir, dir, id).nil? || deferred.include?(id)
         end
+      end
+
+      # The tablet a crawled English page aligns against: the live corpusjson
+      # when it holds the text, else the last good copy the fetch kept in the
+      # attic (a tablet deleted or emptied upstream rediscovers as retained,
+      # and its still-served page stays its sibling); nil when neither does.
+      def tablet_corpusjson(workdir, dir, id)
+        live = File.join(dir, "corpusjson", "#{id}.json")
+        return live if File.file?(live) && !File.empty?(live)
+
+        relative = File.expand_path(dir).delete_prefix("#{File.expand_path(workdir)}/")
+        kept = File.join(workdir, ATTIC_DIRNAME, relative, "corpusjson", "#{id}.json")
+        kept if File.file?(kept) && !File.empty?(kept)
       end
 
       # The per-project license gate (see class note): metadata.json's
