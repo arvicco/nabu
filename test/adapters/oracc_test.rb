@@ -788,6 +788,32 @@ module Adapters
       end
     end
 
+    # The English-page crawl ran 71 minutes (5,600 pages) with one line per
+    # project at its start and nothing after, so the run's watcher read
+    # "no progress" through it. Every text visited now feeds the progress
+    # sink (a \r tick — the watcher's heartbeat rides each call), and each
+    # project closes with one line: its counts and the pages left in the
+    # whole crawl.
+    def test_the_crawl_ticks_per_page_and_closes_each_project_with_the_pages_left
+      Dir.mktmpdir do |root|
+        stub_project_zips(root)
+        lines = []
+        conformance_adapter.fetch(File.join(root, "work"), progress: ->(line) { lines << line })
+
+        ticks = lines.select { |line| line.start_with?("\r") && !line.end_with?("\n") }
+        assert_equal 4, ticks.size, "one tick per text visited (two saa01, two rimanum): #{lines.inspect}"
+        assert(ticks.all? { |tick| tick.match?(%r{\A\r\e\[K  \S+ html-en: \d+/\d+ texts \(\d+ left in the crawl\)\z}) },
+               ticks.inspect)
+        closes = lines.grep(/html-en: \d+ fetched/)
+        assert_equal 2, closes.size, closes.inspect
+        # PROJECTS order: rimanum is crawled before saao/saa01.
+        assert_match(/\A\r\e\[K  rimanum html-en: 2 fetched, 0 cached, 0 missing — 2 texts left in the crawl\n\z/,
+                     closes.find { |line| line.include?("rimanum") })
+        assert_match(/saao-saa01 html-en: 1 fetched, 0 cached, 1 missing — 0 texts left in the crawl\n\z/,
+                     closes.find { |line| line.include?("saao-saa01") })
+      end
+    end
+
     def test_fetch_is_a_no_op_on_304_not_modified
       Dir.mktmpdir do |root|
         stub_project_zips(root)

@@ -584,18 +584,40 @@ module Nabu
       # human note fragments ("saao-saa01 html-en: 264 fetched, 0 cached,
       # 1 missing"). Silent (empty) when translations are off or nothing is
       # listed.
+      #
+      # Progress (+progress+, the sync's fetch-line sink): a \r tick per
+      # text visited — each call is also the index watcher's heartbeat, so
+      # a long crawl (5,600 pages, 71 minutes on 2026-12-20) never reads as
+      # "no progress" — and one closing line per project with its counts
+      # and the texts left in the whole crawl.
       def crawl_translations!(workdir, fetches, progress: nil, failover: nil)
         return [] unless @translations
 
-        TRANSLATION_PROJECTS.filter_map do |project|
-          ids = translated_ids(project_dir(workdir, project))
+        listed = TRANSLATION_PROJECTS.to_h { |project| [project, translated_ids(project_dir(workdir, project))] }
+        left = listed.values.sum(&:size)
+        listed.filter_map do |project, ids|
           next nil if ids.empty?
 
           progress&.call("Crawling #{project} translations (#{ids.size} texts)…\n")
-          counts = crawl_project!(workdir, project, ids,
-                                  zip_changed: !fetches.fetch(project).not_modified?, failover: failover)
-          "#{slug(project)} html-en: #{counts[:fetched]} fetched, " \
-            "#{counts[:cached]} cached, #{counts[:missing]} missing"
+          tick = crawl_tick(progress, project, ids, left)
+          counts = crawl_project!(workdir, project, ids, zip_changed: !fetches.fetch(project).not_modified?,
+                                                         failover: failover, tick: tick)
+          left -= ids.size
+          note = "#{slug(project)} html-en: #{counts[:fetched]} fetched, " \
+                 "#{counts[:cached]} cached, #{counts[:missing]} missing"
+          progress&.call("\r\e[K  #{note} — #{left} texts left in the crawl\n")
+          note
+        end
+      end
+
+      # The per-text tick (crawl_translations! note); nil without a sink.
+      # +left+ is the whole crawl's texts left as the project starts.
+      def crawl_tick(progress, project, ids, left)
+        return nil if progress.nil?
+
+        lambda do |done|
+          progress.call("\r\e[K  #{slug(project)} html-en: #{done}/#{ids.size} texts " \
+                        "(#{left - done} left in the crawl)")
         end
       end
 
@@ -616,11 +638,13 @@ module Nabu
       # per-fragment Last-Modified upstream — the zip's is the build's).
       # Soft-404 bodies are counted missing, never written; a write is
       # tmp+rename so an interrupted crawl never leaves a torn fragment.
-      def crawl_project!(workdir, project, ids, zip_changed:, failover: nil)
+      # +tick+ hears the count of texts visited as each one is reached.
+      def crawl_project!(workdir, project, ids, zip_changed:, failover: nil, tick: nil)
         dir = File.join(workdir, TRANSLATIONS_DIRNAME, slug(project))
         FileUtils.mkdir_p(dir)
         counts = { fetched: 0, cached: 0, missing: 0 }
-        ids.each do |id|
+        ids.each_with_index do |id, index|
+          tick&.call(index + 1)
           target = File.join(dir, "#{id}.html")
           next counts[:cached] += 1 if File.file?(target) && !zip_changed
 
