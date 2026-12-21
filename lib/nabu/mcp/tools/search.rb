@@ -134,7 +134,9 @@ module Nabu
                         description: "Date-basis filter (CLI --date-basis parity, text search only): " \
                                      "keep only documents whose PRIMARY dated row is of one of these " \
                                      "classes, comma-joined — artifact (the source's own artifact/" \
-                                     "typed date), composition (attributed author-era dating), " \
+                                     "typed date), attributed (a reference work's date of the " \
+                                     "object, e.g. a manuscript list's century), composition " \
+                                     "(attributed author-era dating), " \
                                      "edition (a print/edition year), silver (a model ESTIMATE, " \
                                      "never an upstream claim). Composes with from/to/century: " \
                                      "`date_basis: \"artifact\"` holds out author-era datings. An " \

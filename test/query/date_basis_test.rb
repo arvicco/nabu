@@ -6,23 +6,29 @@ require "test_helper"
 # `search --date-basis` — parse, normalize, refuse unknowns naming the set.
 class QueryDateBasisTest < Minitest::Test
   def test_known_set_is_the_stored_vocabulary
-    assert_equal %w[artifact composition edition silver], Nabu::Query::DateBasis::KNOWN
+    assert_equal %w[artifact attributed composition edition silver], Nabu::Query::DateBasis::KNOWN
     assert_equal Nabu::Store::SilverDates::DATE_CLASS, Nabu::Query::DateBasis::SILVER,
                  "the projection mints exactly the class the filter names"
+  end
+
+  def test_the_attributed_class_is_the_reference_table_lanes
+    assert_equal Nabu::Store::TimelineBuilder::MetadataDates::ATTRIBUTED_CLASS, Nabu::Query::DateBasis::ATTRIBUTED
   end
 
   def test_the_silver_lane_name_is_the_projections
     assert_equal Nabu::Store::SilverDates::AXIS_SOURCE, Nabu::Query::DateBasis::SILVER_AXIS_SOURCE
   end
 
-  # The primary-row rank: composition, artifact, edition, then the silver
-  # lane whatever class it carries; a NULL class (pre-058) is artifact.
+  # The primary-row rank: composition, artifact, attributed (a reference
+  # work's date of the object), edition, then the silver lane whatever
+  # class it carries; a NULL class (pre-058) is artifact.
   def test_rank_orders_the_classes_and_puts_the_silver_lane_last
     basis = Nabu::Query::DateBasis
     ranks = [{ date_class: "composition" }, { date_class: "artifact" }, { date_class: nil },
-             { date_class: "edition" }, { date_class: "composition", axis_source: "silver-dates" }]
+             { date_class: "attributed" }, { date_class: "edition" },
+             { date_class: "composition", axis_source: "silver-dates" }]
             .map { |row| basis.rank(row) }
-    assert_equal [0, 1, 1, 2, 3], ranks
+    assert_equal [0, 1, 1, 2, 3, 4], ranks
   end
 
   def test_rank_expr_agrees_with_rank
@@ -31,9 +37,10 @@ class QueryDateBasisTest < Minitest::Test
       String :axis_source
       String :date_class
     end
-    rows = [%w[a composition], %w[a artifact], ["a", nil], %w[a edition], %w[silver-dates composition]]
+    rows = [%w[a composition], %w[a artifact], ["a", nil], %w[a attributed], %w[a edition],
+            %w[silver-dates composition]]
     rows.each { |source, klass| db[:document_axes].insert(axis_source: source, date_class: klass) }
-    assert_equal [0, 1, 1, 2, 3], db[:document_axes].select_map(Nabu::Query::DateBasis.rank_expr)
+    assert_equal [0, 1, 1, 2, 3, 4], db[:document_axes].select_map(Nabu::Query::DateBasis.rank_expr)
   end
 
   def test_absent_value_is_no_filter
@@ -48,7 +55,7 @@ class QueryDateBasisTest < Minitest::Test
   def test_unknown_class_is_refused_naming_the_known_set
     error = assert_raises(Nabu::Error) { Nabu::Query::DateBasis.parse("artifact,model") }
     assert_match(/unknown date basis "model"/, error.message)
-    assert_match(/choose from artifact, composition, edition, silver/, error.message)
+    assert_match(/choose from artifact, attributed, composition, edition, silver/, error.message)
   end
 
   def test_empty_list_is_refused

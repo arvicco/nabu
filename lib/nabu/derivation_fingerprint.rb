@@ -126,13 +126,15 @@ module Nabu
     # config/same_sentence.yml), rebuilt in every builder pass. The loans
     # posting joins on the entity-index footing (a wholesale catalog
     # projection in every builder pass plus the post-sync slice refresh).
+    # The Gregory-Aland reference table's reader (gregory_aland_dates.rb)
+    # is read only by the timeline's metadata lane.
     BUILDER_FILES = %w[
       store/timeline_builder.rb store/facet_builder.rb store/lemma_rollup.rb
       store/silver_dates.rb date_shelf.rb store/silver_meter.rb meter_shelf.rb store/passage_facet_builder.rb
       store/entry_facet_builder.rb arabic_roots.rb store/entity_index.rb store/loan_index.rb
       kinds.rb store/kind_builder.rb store/sign_concordances.rb store/same_sentence_links.rb
       store/sentence_identity.rb store/work_registry.rb
-      store/sentence_identity.rb phi_concordance.rb
+      store/sentence_identity.rb phi_concordance.rb gregory_aland_dates.rb
     ].freeze
 
     # P112-4: the fulltext-index core — files that shape ONLY
@@ -276,7 +278,8 @@ module Nabu
     # content shas join the builders digest tokens. Census (builder pass
     # → reader → file): the timeline's metadata/oracc/kanripo/ud dates →
     # PeriodBands; cdli dates → RegnalYears; metadata dates → WorkEras
-    # (which validates against period_bands too) and ArchiveAxes; facet /
+    # (which validates against period_bands too), ArchiveAxes and
+    # GregoryAlandDates; facet /
     # passage / entry facet builders → FacetMap; the kind builder → Kinds
     # (classes + per-source folds); the entity index → its scope list;
     # the artifact-script lane (re-derived in every builder pass because
@@ -290,6 +293,7 @@ module Nabu
       "ArtifactScripts" => %w[config/artifact_scripts.yml],
       "EntityIndex" => %w[config/entity_index.yml],
       "FacetMap" => %w[config/facet_map.yml],
+      "GregoryAlandDates" => %w[config/gregory_aland_dates.yml],
       "Kinds" => %w[config/kind_classes.yml config/kind_map.yml],
       "PeriodBands" => %w[config/period_bands.yml],
       "PhiConcordance" => %w[config/phi_concordance.yml],

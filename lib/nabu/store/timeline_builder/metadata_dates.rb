@@ -6,6 +6,7 @@ require_relative "../../archive_axes"
 require_relative "../../period_bands"
 require_relative "../../place_refs"
 require_relative "../../work_eras"
+require_relative "../../gregory_aland_dates"
 require_relative "../../timeline"
 
 module Nabu
@@ -168,6 +169,10 @@ module Nabu
           #                           as a century envelope (class composition, 7 of 368);
           #                           else the SC volumes' print years (EDITION_FALLBACK)
           "cme" => :edition_year_text,
+          "cntr" => :gregory_aland, # a class-1 witness's Gregory–Aland number (identifier_system
+          #                           "Gregory-Aland", cntr_id) → the reference table's date
+          #                           (config/gregory_aland_dates.yml), class attributed; the
+          #                           Trismegistos and patristic classes name no GA number
           "comma" => :structured, # each manuscript's notBefore/notAfter (the witness's copying
           #                         date, no class); the holding library rides metadata only — no place
           "comenius" => :structured, # P153: the title page's docDate @when (one year), its
@@ -345,6 +350,10 @@ module Nabu
           #                                  year / collection imprint — typed dates, no class;
           #                                  place = a letter's place of writing (origPlace)
           "iedc" => :iso_prefix_key,
+          "igntp" => :gregory_aland, # the manuscript's Gregory–Aland number ("ga") → the
+          #                            reference table's date (config/gregory_aland_dates.yml,
+          #                            Wikipedia's lists after Aland's Liste), class attributed;
+          #                            a later hand's supplement (supplement_of) stays undated
           "ig-cyprus" => :structured, # IG XV 1,1: origDate prose, unsigned BCE years and
           #                             centuries (the syllabary's era); place = origPlace
           "ipchg" => :structured, # the file-name year, the corpus's half-century slot dating of
@@ -854,7 +863,7 @@ module Nabu
         # Shapes whose ruled table is keyed per source — called with the
         # slug beside the metadata (config/work_eras.yml,
         # config/archive_axes.yml).
-        TABLE_SHAPES = %i[work_era archive_axes].freeze
+        TABLE_SHAPES = %i[work_era archive_axes gregory_aland].freeze
 
         # P118-R4 S3 (the held-but-dark audit): per-id date LISTS a source
         # ships beside its texts (canonical/<slug>/<file>, "ID<TAB>date"
@@ -1254,6 +1263,35 @@ module Nabu
           return [nil, nil, nil] if dating.nil?
 
           [dating.band[0], dating.band[1], dating.raw, dating.precision]
+        end
+
+        # The Gregory–Aland reference table (config/gregory_aland_dates.yml):
+        # a manuscript's GA number → the Date cell of Wikipedia's list of NT
+        # manuscripts (after Aland's Kurzgefasste Liste) as an envelope. A
+        # third party's attribution, never the source's own claim: class
+        # "attributed", the list and its cell named in date_raw. The number
+        # is the metadata's "ga" (igntp) or, where the document declares its
+        # identifier system as Gregory-Aland, its "cntr_id" (cntr class 1);
+        # a supplement by a later hand ("supplement_of") is not the
+        # manuscript the list dates and mints nothing.
+        GREGORY_ALAND_SYSTEM = "Gregory-Aland"
+        ATTRIBUTED_CLASS = "attributed"
+
+        def gregory_aland(meta, _slug)
+          table = Nabu::GregoryAlandDates.default
+          row = table.lookup(gregory_aland_number(meta)) if table && meta["supplement_of"].nil?
+          bounds = row && Nabu::GregoryAlandDates.envelope(row.raw)
+          return [nil, nil, nil] if bounds.nil?
+
+          raw = "GA #{row.number}: #{row.raw} — Wikipedia, #{row.page.title}, after Aland's Kurzgefasste " \
+                "Liste (CC BY-SA)"
+          [bounds[0], bounds[1], raw, bounds[2], ATTRIBUTED_CLASS]
+        end
+
+        def gregory_aland_number(meta)
+          return meta["ga"] if meta.key?("ga")
+
+          meta["cntr_id"] if meta["identifier_system"] == GREGORY_ALAND_SYSTEM
         end
 
         # The archive's findspot at archive grain, with the held refs.

@@ -1,0 +1,356 @@
+# config/gregory_aland_dates.yml — a reference table of New Testament
+# manuscript dates by Gregory–Aland number (Nabu::GregoryAlandDates;
+# consumer: MetadataDates' :gregory_aland shape).
+#
+# ATTRIBUTION AND LICENCE. The date column is taken from English
+# Wikipedia's lists of New Testament manuscripts — "List of New Testament
+# papyri", "List of New Testament uncials", the "List of New Testament
+# minuscules (…)" sub-pages and the "List of New Testament lectionaries"
+# pages named under `pages:` below — by Wikipedia contributors, licensed
+# CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). The
+# authors of each page are credited by its history; the exact revision
+# read is https://en.wikipedia.org/w/index.php?oldid=<revision>. The lists
+# say they are compiled after K. Aland et al., Kurzgefasste Liste der
+# griechischen Handschriften des Neuen Testaments (de Gruyter, 2nd ed.
+# 1994) and the INTF's online Liste. This file is an adaptation of those
+# pages (a selection of two columns, wiki markup removed) and is itself
+# licensed CC BY-SA 4.0, whatever the licence of the code around it.
+#
+# Retrieved 2026-12-21 through the MediaWiki API (action=query,
+# prop=revisions, the raw wikitext of the revision named per page), one
+# read per page. The minuscule and lectionary lists are split over
+# sub-pages of 100 and 500 numbers: only the sub-pages the held numbers
+# need were read (minuscules 701–900 and 2601–2800 were not), and only
+# the rows of held numbers are kept — the 163 IGNTP manuscripts of
+# Ephesians and the 130 Gregory–Aland witnesses of CNTR's class 1, 281
+# numbers in all, 279 found. Not on the lists read: 0326 (no row on the
+# uncial list) and O23 (an ostracon; the lists hold no ostraca).
+#
+# ROWS. "GA number": [the list's Date cell as written, the page key].
+# The cell is verbatim apart from wiki markup and references: a century
+# ("10th"), two adjacent centuries ("9th/10th", "13th-14th"), a range of
+# years ("200-300"), one year ("1044", a scribe's own date) or an
+# approximate year ("~250"). Papyri are keyed P<n>, lectionaries L<n>, as
+# the IGNTP files name them. A number in brackets on the list (a retired
+# or re-assigned number, e.g. [296], "copied from a printed text") keeps
+# its row date. The lists date a manuscript, never a supplement a later
+# hand added to it (IGNTP's 075S, 203S, 2865S): those stay undated.
+#
+# These dates are a third party's attribution, never the library's own
+# claim and never the holding source's: consumers mint date class
+# "attributed" and name the list in date_raw.
+retrieved: "2026-12-21"
+license: "CC BY-SA 4.0"
+credit: "Wikipedia contributors, the lists of New Testament manuscripts (after Aland, Kurzgefasste Liste)"
+pages:
+  lectionaries: {title: "List of New Testament lectionaries", revision: 1371660332, revised: "2026-08-27"}
+  lectionaries-1-500: {title: "List of New Testament lectionaries (1–500)", revision: 1392505122, revised: "2026-12-20"}
+  lectionaries-501-1000: {title: "List of New Testament lectionaries (501–1000)", revision: 1185130406, revised: "2023-11-14"}
+  lectionaries-1001-1500: {title: "List of New Testament lectionaries (1001–1500)", revision: 1341975851, revised: "2026-03-06"}
+  minuscules-1-100: {title: "List of New Testament minuscules (1–100)", revision: 1248122718, revised: "2024-09-27"}
+  minuscules-101-200: {title: "List of New Testament minuscules (101–200)", revision: 1207686793, revised: "2024-02-15"}
+  minuscules-201-300: {title: "List of New Testament minuscules (201–300)", revision: 1370845571, revised: "2026-08-23"}
+  minuscules-301-400: {title: "List of New Testament minuscules (301–400)", revision: 1207687181, revised: "2024-02-15"}
+  minuscules-401-500: {title: "List of New Testament minuscules (401–500)", revision: 1207687387, revised: "2024-02-15"}
+  minuscules-501-600: {title: "List of New Testament minuscules (501–600)", revision: 1207687517, revised: "2024-02-15"}
+  minuscules-601-700: {title: "List of New Testament minuscules (601–700)", revision: 1207687689, revised: "2024-02-15"}
+  minuscules-901-1000: {title: "List of New Testament minuscules (901–1000)", revision: 1207689993, revised: "2024-02-15"}
+  minuscules-1001-1100: {title: "List of New Testament minuscules (1001–1100)", revision: 1198873841, revised: "2024-01-25"}
+  minuscules-1101-1200: {title: "List of New Testament minuscules (1101–1200)", revision: 1256783298, revised: "2024-11-11"}
+  minuscules-1201-1300: {title: "List of New Testament minuscules (1201–1300)", revision: 1207695232, revised: "2024-02-15"}
+  minuscules-1301-1400: {title: "List of New Testament minuscules (1301–1400)", revision: 1348462251, revised: "2026-04-12"}
+  minuscules-1401-1500: {title: "List of New Testament minuscules (1401–1500)", revision: 1374149401, revised: "2026-09-10"}
+  minuscules-1501-1600: {title: "List of New Testament minuscules (1501–1600)", revision: 1348462263, revised: "2026-04-12"}
+  minuscules-1601-1700: {title: "List of New Testament minuscules (1601–1700)", revision: 1198874292, revised: "2024-01-25"}
+  minuscules-1701-1800: {title: "List of New Testament minuscules (1701–1800)", revision: 1370677260, revised: "2026-08-22"}
+  minuscules-1801-1900: {title: "List of New Testament minuscules (1801–1900)", revision: 1198874528, revised: "2024-01-25"}
+  minuscules-1901-2000: {title: "List of New Testament minuscules (1901–2000)", revision: 1299410541, revised: "2025-07-08"}
+  minuscules-2001-2100: {title: "List of New Testament minuscules (2001–2100)", revision: 1376410109, revised: "2026-09-24"}
+  minuscules-2101-2200: {title: "List of New Testament minuscules (2101–2200)", revision: 1341975862, revised: "2026-03-06"}
+  minuscules-2201-2300: {title: "List of New Testament minuscules (2201–2300)", revision: 1388660786, revised: "2026-11-29"}
+  minuscules-2301-2400: {title: "List of New Testament minuscules (2301–2400)", revision: 1183326065, revised: "2023-11-03"}
+  minuscules-2401-2500: {title: "List of New Testament minuscules (2401–2500)", revision: 1294612704, revised: "2025-06-08"}
+  minuscules-2501-2600: {title: "List of New Testament minuscules (2501–2600)", revision: 1168530725, revised: "2023-08-03"}
+  minuscules-2801-2900: {title: "List of New Testament minuscules (2801–2900)", revision: 1374149406, revised: "2026-09-10"}
+  papyri: {title: "List of New Testament papyri", revision: 1366826565, revised: "2026-07-30"}
+  uncials: {title: "List of New Testament uncials", revision: 1354573610, revised: "2026-05-17"}
+manuscripts:
+  "P1": ["~250", papyri]
+  "P4": ["150-300", papyri]
+  "P5": ["200-300", papyri]
+  "P6": ["300-400", papyri]
+  "P8": ["300-400", papyri]
+  "P9": ["200-300", papyri]
+  "P13": ["225-250", papyri]
+  "P15": ["200-300", papyri]
+  "P17": ["300-400", papyri]
+  "P18": ["200-400", papyri]
+  "P19": ["300-500", papyri]
+  "P20": ["200-300", papyri]
+  "P21": ["300-500", papyri]
+  "P22": ["200-300", papyri]
+  "P23": ["200-225", papyri]
+  "P24": ["300-400", papyri]
+  "P25": ["375-400", papyri]
+  "P27": ["200-300", papyri]
+  "P28": ["200-300", papyri]
+  "P29": ["200-300", papyri]
+  "P30": ["200-300", papyri]
+  "P32": ["~200", papyri]
+  "P35": ["400-600", papyri]
+  "P37": ["200-400", papyri]
+  "P38": ["300-325", papyri]
+  "P39": ["200-300", papyri]
+  "P40": ["200-300", papyri]
+  "P45": ["~250", papyri]
+  "P46": ["175-225", papyri]
+  "P47": ["200-300", papyri]
+  "P48": ["200-300", papyri]
+  "P49": ["275-300", papyri]
+  "P51": ["400-425", papyri]
+  "P52": ["110-140", papyri]
+  "P53": ["200-300", papyri]
+  "P57": ["300-500", papyri]
+  "P64": ["150-300", papyri]
+  "P66": ["150-250", papyri]
+  "P69": ["200-300", papyri]
+  "P70": ["200-300", papyri]
+  "P71": ["300-400", papyri]
+  "P72": ["200-400", papyri]
+  "P75": ["200-225", papyri]
+  "P77": ["150-225", papyri]
+  "P81": ["300-400", papyri]
+  "P82": ["300-500", papyri]
+  "P85": ["300-500", papyri]
+  "P86": ["300-400", papyri]
+  "P87": ["200-300", papyri]
+  "P88": ["300-400", papyri]
+  "P89": ["300-400", papyri]
+  "P90": ["150-200", papyri]
+  "P91": ["200-300", papyri]
+  "P92": ["200-400", papyri]
+  "P95": ["200-300", papyri]
+  "P98": ["150-175", papyri]
+  "P100": ["200-400", papyri]
+  "P101": ["200-300", papyri]
+  "P102": ["200-400", papyri]
+  "P104": ["100-200", papyri]
+  "P106": ["200-300", papyri]
+  "P107": ["200-300", papyri]
+  "P108": ["200-300", papyri]
+  "P109": ["200-300", papyri]
+  "P110": ["300-400", papyri]
+  "P111": ["200-300", papyri]
+  "P113": ["200-300", papyri]
+  "P114": ["200-300", papyri]
+  "P115": ["225-275", papyri]
+  "P116": ["500-700", papyri]
+  "P117": ["300-500", papyri]
+  "P118": ["200-300", papyri]
+  "P119": ["200-300", papyri]
+  "P120": ["300-400", papyri]
+  "P121": ["200-300", papyri]
+  "P122": ["300-500", papyri]
+  "P123": ["300-400", papyri]
+  "P125": ["200-400", papyri]
+  "P126": ["300-400", papyri]
+  "P129": ["200-300", papyri]
+  "P130": ["200-400", papyri]
+  "P131": ["200-300", papyri]
+  "P132": ["200-400", papyri]
+  "P133": ["200-300", papyri]
+  "P134": ["200-400", papyri]
+  "P135": ["300-500", papyri]
+  "P137": ["150-250", papyri]
+  "P138": ["200-300", papyri]
+  "P139": ["300-400", papyri]
+  "P141": ["200-300", papyri]
+  "01": ["4th", uncials]
+  "02": ["5th", uncials]
+  "03": ["4th", uncials]
+  "04": ["5th", uncials]
+  "05": ["5th", uncials]
+  "06": ["6th", uncials]
+  "010": ["9th", uncials]
+  "012": ["9th", uncials]
+  "016": ["5th", uncials]
+  "018": ["9th", uncials]
+  "020": ["9th", uncials]
+  "025": ["9th", uncials]
+  "029": ["5th", uncials]
+  "032": ["5th", uncials]
+  "044": ["9th/10th", uncials]
+  "048": ["5th", uncials]
+  "049": ["9th", uncials]
+  "056": ["10th", uncials]
+  "057": ["4th/5th", uncials]
+  "058": ["4th", uncials]
+  "059": ["4th/5th", uncials]
+  "075": ["10th", uncials]
+  "082": ["6th", uncials]
+  "0142": ["10th", uncials]
+  "0150": ["9th", uncials]
+  "0151": ["9th", uncials]
+  "0159": ["6th", uncials]
+  "0160": ["4th/5th", uncials]
+  "0162": ["3rd/4th", uncials]
+  "0169": ["4th", uncials]
+  "0171": ["3rd/4th", uncials]
+  "0173": ["5th", uncials]
+  "0176": ["4th/5th", uncials]
+  "0181": ["4th/5th", uncials]
+  "0185": ["4th", uncials]
+  "0188": ["4th", uncials]
+  "0189": ["2nd/3rd", uncials]
+  "0206": ["4th", uncials]
+  "0207": ["4th", uncials]
+  "0214": ["4th/5th", uncials]
+  "0219": ["4th/5th", uncials]
+  "0220": ["3rd/4th", uncials]
+  "0221": ["4th", uncials]
+  "0228": ["4th", uncials]
+  "0230": ["4th", uncials]
+  "0231": ["4th", uncials]
+  "0232": ["5th/6th", uncials]
+  "0242": ["4th", uncials]
+  "0252": ["5th", uncials]
+  "0258": ["4th", uncials]
+  "0270": ["5th/6th", uncials]
+  "0278": ["9th", uncials]
+  "0285": ["6th", uncials]
+  "0308": ["4th", uncials]
+  "0312": ["3rd/4th", uncials]
+  "0315": ["4th/5th", uncials]
+  "0319": ["9th/10th", uncials]
+  "0320": ["10th", uncials]
+  "0323": ["4th/5th", uncials]
+  "1": ["12th", minuscules-1-100]
+  "6": ["13th", minuscules-1-100]
+  "18": ["1364", minuscules-1-100]
+  "33": ["9th", minuscules-1-100]
+  "35": ["11th", minuscules-1-100]
+  "38": ["12th", minuscules-1-100]
+  "61": ["16th", minuscules-1-100]
+  "69": ["15th", minuscules-1-100]
+  "81": ["1044", minuscules-1-100]
+  "88": ["12th", minuscules-1-100]
+  "93": ["10th/11th", minuscules-1-100]
+  "94": ["12th/13th", minuscules-1-100]
+  "102": ["1444", minuscules-101-200]
+  "104": ["1087", minuscules-101-200]
+  "177": ["11th", minuscules-101-200]
+  "181": ["10th", minuscules-101-200]
+  "203": ["1111", minuscules-201-300]
+  "218": ["13th", minuscules-201-300]
+  "256": ["11th/12th", minuscules-201-300]
+  "263": ["13th", minuscules-201-300]
+  "296": ["16th", minuscules-201-300]
+  "322": ["14th", minuscules-301-400]
+  "326": ["10th", minuscules-301-400]
+  "330": ["12th", minuscules-301-400]
+  "337": ["12th", minuscules-301-400]
+  "363": ["14th", minuscules-301-400]
+  "365": ["12th", minuscules-301-400]
+  "383": ["13th", minuscules-301-400]
+  "398": ["10th", minuscules-301-400]
+  "424": ["11th", minuscules-401-500]
+  "436": ["11th/12th", minuscules-401-500]
+  "442": ["12th/13th", minuscules-401-500]
+  "451": ["11th", minuscules-401-500]
+  "459": ["1092", minuscules-401-500]
+  "462": ["13th", minuscules-401-500]
+  "467": ["15th", minuscules-401-500]
+  "506": ["11th", minuscules-501-600]
+  "606": ["11th", minuscules-601-700]
+  "629": ["14th", minuscules-601-700]
+  "636": ["15th", minuscules-601-700]
+  "664": ["15th", minuscules-601-700]
+  "665": ["13th", minuscules-601-700]
+  "915": ["13th", minuscules-901-1000]
+  "1069": ["13th", minuscules-1001-1100]
+  "1108": ["13th", minuscules-1101-1200]
+  "1115": ["12th", minuscules-1101-1200]
+  "1127": ["12th", minuscules-1101-1200]
+  "1175": ["10th", minuscules-1101-1200]
+  "1240": ["12th", minuscules-1201-1300]
+  "1241": ["12th", minuscules-1201-1300]
+  "1245": ["12th", minuscules-1201-1300]
+  "1311": ["1090", minuscules-1301-1400]
+  "1319": ["12th", minuscules-1301-1400]
+  "1398": ["13th", minuscules-1301-1400]
+  "1490": ["12th", minuscules-1401-1500]
+  "1505": ["12th", minuscules-1501-1600]
+  "1509": ["13th", minuscules-1501-1600]
+  "1573": ["12th/13th", minuscules-1501-1600]
+  "1611": ["10th", minuscules-1601-1700]
+  "1617": ["15th", minuscules-1601-1700]
+  "1678": ["14th", minuscules-1601-1700]
+  "1718": ["12th", minuscules-1701-1800]
+  "1721": ["17th", minuscules-1701-1800]
+  "1729": ["15th", minuscules-1701-1800]
+  "1739": ["10th", minuscules-1701-1800]
+  "1751": ["1479", minuscules-1701-1800]
+  "1831": ["14th", minuscules-1801-1900]
+  "1834": ["1301", minuscules-1801-1900]
+  "1836": ["10th", minuscules-1801-1900]
+  "1837": ["10th", minuscules-1801-1900]
+  "1838": ["11th", minuscules-1801-1900]
+  "1840": ["16th", minuscules-1801-1900]
+  "1851": ["10th", minuscules-1801-1900]
+  "1860": ["13th", minuscules-1801-1900]
+  "1877": ["14th", minuscules-1801-1900]
+  "1881": ["14th", minuscules-1801-1900]
+  "1886": ["14th", minuscules-1801-1900]
+  "1893": ["12th", minuscules-1801-1900]
+  "1908": ["11th", minuscules-1901-2000]
+  "1910": ["11th/12th", minuscules-1901-2000]
+  "1912": ["10th", minuscules-1901-2000]
+  "1913": ["13th", minuscules-1901-2000]
+  "1918": ["14th", minuscules-1901-2000]
+  "1939": ["16th", minuscules-1901-2000]
+  "1942": ["12th", minuscules-1901-2000]
+  "1959": ["15th", minuscules-1901-2000]
+  "1962": ["11th/12th", minuscules-1901-2000]
+  "1963": ["16th", minuscules-1901-2000]
+  "1985": ["16th", minuscules-1901-2000]
+  "1987": ["14th", minuscules-1901-2000]
+  "1991": ["13th", minuscules-1901-2000]
+  "1996": ["15th", minuscules-1901-2000]
+  "1999": ["14th", minuscules-1901-2000]
+  "2004": ["12th", minuscules-2001-2100]
+  "2005": ["13th", minuscules-2001-2100]
+  "2008": ["13th", minuscules-2001-2100]
+  "2011": ["12th", minuscules-2001-2100]
+  "2012": ["14th", minuscules-2001-2100]
+  "2127": ["12th", minuscules-2101-2200]
+  "2138": ["1072", minuscules-2101-2200]
+  "2180": ["13th-14th", minuscules-2101-2200]
+  "2243": ["17th", minuscules-2201-2300]
+  "2344": ["11th", minuscules-2301-2400]
+  "2352": ["15th", minuscules-2301-2400]
+  "2400": ["13th", minuscules-2301-2400]
+  "2464": ["9th", minuscules-2401-2500]
+  "2492": ["14th", minuscules-2401-2500]
+  "2495": ["15th", minuscules-2401-2500]
+  "2516": ["13th", minuscules-2501-2600]
+  "2523": ["15th", minuscules-2501-2600]
+  "2544": ["16th", minuscules-2501-2600]
+  "2576": ["1286", minuscules-2501-2600]
+  "2805": ["12th/13th", minuscules-2801-2900]
+  "2834": ["13th", minuscules-2801-2900]
+  "2853": ["10th-11th", minuscules-2801-2900]
+  "2865": ["12th", minuscules-2801-2900]
+  "L23": ["11th", lectionaries-1-500]
+  "L60": ["1021", lectionaries-1-500]
+  "L156": ["10th", lectionaries-1-500]
+  "L169": ["13th", lectionaries-1-500]
+  "L587": ["12th", lectionaries-501-1000]
+  "L809": ["12th", lectionaries-501-1000]
+  "L1126": ["12th", lectionaries-1001-1500]
+  "L1159": ["1331", lectionaries-1001-1500]
+  "L1178": ["11th", lectionaries-1001-1500]
+  "L1188": ["14th", lectionaries-1001-1500]
+  "L1298": ["11th", lectionaries-1001-1500]
+  "L1440": ["1251", lectionaries-1001-1500]
+  "L2010": ["15th", lectionaries]
+  "L2058": ["1619", lectionaries]

@@ -1238,7 +1238,7 @@ module Query
       rebuild!
       error = assert_raises(Nabu::Error) { search("στρατηγος", date_basis: %w[bogus]) }
       assert_match(/unknown date basis "bogus"/, error.message)
-      assert_match(/artifact, composition, edition, silver/, error.message)
+      assert_match(/artifact, attributed, composition, edition, silver/, error.message)
     end
 
     # -- the --script filter (P75 C-2) ---------------------------------------

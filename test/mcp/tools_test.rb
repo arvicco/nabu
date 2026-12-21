@@ -845,7 +845,7 @@ module MCP
         call("nabu_search", { "query" => "x", "date_basis" => "bogus" })
       end
       assert_match(/unknown date basis "bogus"/, error.message)
-      assert_match(/artifact, composition, edition, silver/, error.message)
+      assert_match(/artifact, attributed, composition, edition, silver/, error.message)
     end
 
     def test_search_date_basis_does_not_compose_with_lemma_or_near

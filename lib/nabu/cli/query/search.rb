@@ -198,7 +198,9 @@ module Nabu
       DATE BASIS (--date-basis CLASS[,CLASS...]): keep only documents whose
       PRIMARY date — the one `nabu show` renders — is of the named class:
       artifact (the source's own typed date of the object or witness),
-      composition (attributed author-era dating), edition (a print year) or
+      attributed (a reference work's date of the object — a manuscript list's
+      century, never the source's own claim), composition (attributed
+      author-era dating), edition (a print year) or
       silver (a model/tool ESTIMATE from the local-dates shelf, projected by
       `nabu silver-dates --project`; any upstream date outranks it). With
       --from/--to/--century the window then reads that same primary date,
@@ -381,7 +383,7 @@ module Nabu
                      desc: "Shorthand for one century's --from/--to (6 = 6th c. CE, -2 = 2nd c. BCE)"
     option :date_basis, type: :string, banner: "CLASS[,CLASS...]",
                         desc: "Date-basis filter: keep documents whose primary date is of this class " \
-                              "(artifact, composition, edition, silver); with --from/--to the window " \
+                              "(artifact, attributed, composition, edition, silver); with --from/--to the window " \
                               "reads that same date"
     option :place, type: :string, banner: "NAME|ns:id",
                    desc: "Provenance filter: a namespaced ref (tm:2810, cigs:GIR), a name resolved " \

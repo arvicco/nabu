@@ -5854,7 +5854,7 @@ class CLITest < Minitest::Test
     _out, err, status = run_cli(%w[search foo --date-basis bogus])
     assert_equal 1, status
     assert_match(/unknown date basis "bogus"/, err)
-    assert_match(/artifact, composition, edition/, err)
+    assert_match(/artifact, attributed, composition, edition/, err)
   end
 
   def test_search_date_basis_does_not_compose_with_lemma
@@ -7202,6 +7202,25 @@ class CLITest < Minitest::Test
       out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
       assert_nil status
       assert_match(/date: 1881 CE \[edition — the print, not the text\]$/, out)
+    end
+  end
+
+  # A reference work's date of the manuscript is labeled as attributed,
+  # its source named — never shown as the holding source's own date.
+  def test_show_labels_an_attributed_date_with_its_reference
+    with_dated_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      doc = catalog[:documents].first(urn: "urn:nabu:ddbdp:b")
+      catalog[:document_axes].where(document_id: doc[:id])
+                             .update(not_before: 901, not_after: 1000, precision: "century", place_name: nil,
+                                     date_class: "attributed",
+                                     date_raw: "GA 1739: 10th — Wikipedia, List of New Testament minuscules")
+      catalog.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[show urn:nabu:ddbdp:b]) }
+      assert_nil status
+      assert_includes out, "date: 901–1000 CE (century) " \
+                           "[attributed — GA 1739: 10th — Wikipedia, List of New Testament minuscules]\n"
     end
   end
 

@@ -30,7 +30,8 @@ module Nabu
     # The composition date of its work, never an edition's print year: the
     # document's own dated rows (document_axes), ranked composition, then
     # artifact (an inscription's or papyrus's own date — the text existed
-    # by then), then the silver estimate, the earliest bound
+    # by then), then attributed (a reference work's date of the manuscript —
+    # the same claim, a third party's), then the silver estimate, the earliest bound
     # (coalesce(not_before, not_after)) of the best class present. A
     # document that carries no composition date takes its work's (the work
     # registry: the composition dates of the work's editions and excerpts),
@@ -43,7 +44,7 @@ module Nabu
       COMPOSITION = "composition"
       # The date classes that date a TEXT, best first; an edition's print
       # year ("edition") never does.
-      DATE_CLASSES = [COMPOSITION, "artifact", "silver"].freeze
+      DATE_CLASSES = [COMPOSITION, "artifact", "attributed", "silver"].freeze
       # A plain-word query: letters, marks, digits and spaces only (FTS
       # syntax — quotes, prefix stars, operators in parentheses — is the
       # reader's own ranking request and is left alone).

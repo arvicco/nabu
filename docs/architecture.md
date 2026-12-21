@@ -497,7 +497,7 @@ language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- signed century index of the document's date-envelope MIDPOINT
    -- (astronomical-year arithmetic, so the missing year 0 cannot skew a
    -- BCE/CE straddle), NULL when undated; basis = the envelope's
-   -- date_class (artifact | composition | edition | silver — a silver
+   -- date_class (artifact | attributed | composition | edition | silver — a silver
    -- estimate dates only documents no upstream row dates). The lemma rows join the
    -- fulltext file's passage_lemmas to the catalog through a scoped
    -- ATTACH — one grouped INSERT-SELECT, no per-row Ruby. Built
@@ -2177,11 +2177,16 @@ and attributed composition-era dates as their own labeled class
 EDITION's print year, projected so it can never masquerade as
 composition or artifact dating; era attributions wear `precision`
 "era"; P122-1 added `"silver"` — a model/tool estimate from the
-local-dates shelf, §16, never an upstream claim). Since migration 059
+local-dates shelf, §16, never an upstream claim; `"attributed"` is a
+third-party reference work's date of the object — the Gregory–Aland
+reference table `config/gregory_aland_dates.yml`, Wikipedia's lists of
+New Testament manuscripts under CC BY-SA, dating the IGNTP and CNTR
+witnesses, the list named in `date_raw` — never the holding source's
+claim nor the library's). Since migration 059
 every row carries a class: the column is `NOT NULL ON CONFLICT REPLACE
 DEFAULT 'artifact'`, so a writer that omits the class stores
 `"artifact"`. A document's PRIMARY dated row ranks by class first —
-composition, artifact, edition, silver — then by earliest date; the
+composition, artifact, attributed, edition, silver — then by earliest date; the
 `--from`/`--to` window reads every upstream dated row except an
 edition-class one, which answers only for a document with no other
 upstream date (a print year never dates a work its composition date

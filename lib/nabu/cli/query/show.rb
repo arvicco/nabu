@@ -600,6 +600,11 @@ module Nabu
           # concordance lanes name their witness in date_raw).
           basis = timeline.date_raw.to_s.empty? ? "" : " — #{timeline.date_raw}"
           say "  date: #{span}#{precision_note(timeline.precision)} [composition#{basis}]#{place}"
+        elsif span && timeline.date_class == Nabu::Query::DateBasis::ATTRIBUTED
+          # A reference work's date of the object, labeled with the work it
+          # comes from — never shown as the holding source's own date.
+          basis = timeline.date_raw.to_s.empty? ? "" : " — #{timeline.date_raw}"
+          say "  date: #{span}#{precision_note(timeline.precision)} [attributed#{basis}]#{place}"
         elsif span && timeline.date_class == Nabu::Query::DateBasis::EDITION
           # A print edition's year, shown only when nothing dates the text.
           say "  date: #{span} [edition — the print, not the text]#{place}"
