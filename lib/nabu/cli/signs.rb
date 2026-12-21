@@ -4,6 +4,20 @@
 # lib/nabu/cli.rb, the registry that loads it.
 module Nabu
   class CLI < Thor
+    # The default Han card's size budget in characters (a quarter of that
+    # is a fair token estimate for Latin-script text, more for Han): the
+    # card an assistant reads must leave room for the question. TLS's
+    # per-sense lines were most of `char 道` (15,000 of 21,000) — the
+    # compact default names the concepts and counts the rest; --long
+    # prints everything.
+    CHAR_CARD_BUDGET = 8_000
+    # A TLS word entry's body lines (the Tls adapter's shape): "entry N —
+    # concept: C → urn", "pinyin: …", "note: …", "sense ID: …", plus
+    # word/translation lines.
+    TLS_CONCEPT_LINE = /\Aentry \d+ — concept: (?<concept>.+?) →/
+    # Other lines kept on the compact card before the rest is counted.
+    TLS_COMPACT_OTHER_LINES = 6
+
     desc "char CHAR", "The character/sign desk card: Han, Cuneiform, or Egyptian Hieroglyphs"
     long_desc <<~HELP, wrap: false
       The character card (P37-4; sign legs P65): one glyph in, the full held
@@ -90,6 +104,9 @@ module Nabu
     HELP
     option :json, type: :boolean, default: false,
                   desc: "Sign cards only: emit the frozen machine-readable contract"
+    option :long, type: :boolean, default: false,
+                  desc: "Han cards: print every TLS entry, sense and note in full (the default card " \
+                        "names TLS's concepts on one line and counts what it leaves out)"
     option :as, type: :string,
                 desc: "Narrow an ambiguous input to ONE lens: identity · reading · sign · han " \
                       "(P86-5 — `char a` is a Latin letter AND a reading AND a sign value)"
@@ -1144,7 +1161,7 @@ module Nabu
         print_char_shelf_block("Shuowen Jiezi 說文解字 (Xu Shen, Han graphology)", card.shuowen)
         print_char_shelf_block("Middle Chinese (Qieyun / Baxter-Sagart)", card.middle_chinese)
         print_char_shelf_block("early-Japan lexicography (HDIC)", card.early_japan)
-        print_char_tls(card.tls)
+        print_char_tls(card.tls, glyph: card.glyph, long: options[:long])
       end
 
       # The 諧聲 neighbours (P146): per GSR series, the other held members
@@ -1172,7 +1189,7 @@ module Nabu
         end
       end
 
-      def print_char_tls(entries)
+      def print_char_tls(entries, glyph:, long: false)
         return if entries.empty?
 
         say ""
@@ -1180,8 +1197,41 @@ module Nabu
         entries.each do |entry|
           attest = entry.attestations.positive? ? " — #{entry.attestations} attestation(s)" : ""
           say "  [#{entry.slug}] #{entry.gloss}#{attest}"
-          entry.lines.each { |line| say "    #{line}" }
+          if long
+            entry.lines.each { |line| say "    #{line}" }
+          else
+            print_char_tls_compact(entry, glyph)
+          end
         end
+      end
+
+      # The compact TLS entry: the readings once each, the concepts on one
+      # line, other lines up to a cap — and a count of what waits behind
+      # --long, so nothing is dropped silently.
+      def print_char_tls_compact(entry, glyph)
+        concepts = []
+        readings = []
+        other = []
+        hidden = Hash.new(0)
+        entry.lines.each do |line|
+          if (match = line.match(TLS_CONCEPT_LINE)) then concepts << match[:concept]
+          elsif line.start_with?("sense ") then hidden["sense"] += 1
+          elsif line.start_with?("note: ") then hidden["note"] += 1
+          elsif line.start_with?("pinyin: ") then readings << line
+          elsif other.size < TLS_COMPACT_OTHER_LINES then other << line
+          else hidden["other line"] += 1
+          end
+        end
+        other.each { |line| say "    #{truncate_line(line, 160)}" }
+        readings.uniq.each { |line| say "    #{line}" }
+        say "    concepts (#{concepts.uniq.size}): #{concepts.uniq.join(' · ')}" unless concepts.empty?
+        return if hidden.empty?
+
+        counts = ["sense", "note", "other line"].filter_map do |kind|
+          count = hidden[kind]
+          "#{count} #{kind}#{'s' unless count == 1}" if count.positive?
+        end
+        say "    #{counts.join(', ')} not shown — nabu char #{glyph} --long"
       end
 
       def print_char_corpus(card)
