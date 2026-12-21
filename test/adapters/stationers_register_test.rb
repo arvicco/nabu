@@ -14,22 +14,43 @@ module Adapters
   class StationersRegisterTest < Minitest::Test
     include AdapterConformance
 
-    FIXTURES = Nabu::TestSupport.fixtures("stationers-register")
+    # The checked-in tree stores upstream's `Register ` directory (trailing
+    # space — a name Windows cannot hold) as `Register`; the adapter reads
+    # upstream's real name, so every test reads a temporary copy carrying
+    # it again (the fixture README's one rename). One copy per process,
+    # removed by the process that made it.
+    FIXTURE_TREE = Nabu::TestSupport.fixtures("stationers-register")
+    UPSTREAM_DIR = "Register "
+
+    def self.upstream_tree
+      return @upstream_tree if @upstream_tree && @tree_pid == Process.pid
+
+      dir = Dir.mktmpdir("nabu-sro-upstream")
+      owner = Process.pid
+      at_exit { FileUtils.rm_rf(dir) if Process.pid == owner }
+      FileUtils.cp_r(File.join(FIXTURE_TREE, "."), dir)
+      File.rename(File.join(dir, "Register"), File.join(dir, UPSTREAM_DIR))
+      @tree_pid = owner
+      @upstream_tree = dir
+    end
+
     URN = "urn:nabu:stationers-register:"
+
+    def fixtures = self.class.upstream_tree
 
     def conformance_adapter = Nabu::Adapters::StationersRegister.new
 
-    def conformance_workdir = FIXTURES
+    def conformance_workdir = fixtures
 
     def conformance_expected_source_id = "stationers-register"
 
     def adapter = Nabu::Adapters::StationersRegister.new
 
-    def refs = adapter.discover(FIXTURES).to_a
+    def refs = adapter.discover(fixtures).to_a
 
     def document(sro_id)
       a = adapter
-      ref = a.discover(FIXTURES).find { |r| r.id == "#{URN}#{sro_id}" } or flunk "#{sro_id} not discovered"
+      ref = a.discover(fixtures).find { |r| r.id == "#{URN}#{sro_id}" } or flunk "#{sro_id} not discovered"
       a.parse(ref)
     end
 
@@ -67,7 +88,7 @@ module Adapters
     end
 
     def test_discovery_skips_count_every_rejected_grain_by_rule
-      skips = adapter.discovery_skips(FIXTURES)
+      skips = adapter.discovery_skips(fixtures)
       assert_equal 4, skips.skipped_by_rule,
                    "the Arber rendering, the superseded OLD Register version, the stylesheet and the " \
                    "README (this fixture's README sits at the upstream README's path)"
@@ -85,7 +106,7 @@ module Adapters
       Dir.mktmpdir do |dir|
         current = File.join(dir, "Register ", "CURRENT Register")
         FileUtils.mkdir_p(current)
-        FileUtils.cp(File.join(FIXTURES, "Register ", "CURRENT Register", "reg_A-updated.xml"), current)
+        FileUtils.cp(File.join(fixtures, "Register ", "CURRENT Register", "reg_A-updated.xml"), current)
         %w[README.md JC-changes-actually-made.pdf .DS_Store].each { |name| File.write(File.join(dir, name), "x") }
         File.write(File.join(current, "sro-transcription.rng"), "x")
         File.write(File.join(current, ".DS_Store"), "x")
@@ -172,7 +193,7 @@ module Adapters
       Dir.mktmpdir do |dir|
         current = File.join(dir, "Register ", "CURRENT Register")
         FileUtils.mkdir_p(current)
-        source = File.read(File.join(FIXTURES, "Register ", "CURRENT Register", "reg_A-updated.xml"))
+        source = File.read(File.join(fixtures, "Register ", "CURRENT Register", "reg_A-updated.xml"))
         File.write(File.join(current, "reg_A-updated.xml"),
                    source.sub("creativecommons.org/licenses/by/4.0/", "creativecommons.org/licenses/by-nc/4.0/"))
         a = adapter
@@ -184,8 +205,8 @@ module Adapters
 
     def test_parse_is_memoized_per_file_but_stable_across_instances
       a = adapter
-      first = a.discover(FIXTURES).map { |ref| a.parse(ref).urn }
-      second = adapter.discover(FIXTURES).map { |ref| adapter.parse(ref).urn }
+      first = a.discover(fixtures).map { |ref| a.parse(ref).urn }
+      second = adapter.discover(fixtures).map { |ref| adapter.parse(ref).urn }
       assert_equal first, second
     end
   end

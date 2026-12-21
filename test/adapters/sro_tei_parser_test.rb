@@ -10,7 +10,8 @@ module Adapters
   # Fixtures: real trimmed slices of the four CURRENT Register files.
   class SroTeiParserTest < Minitest::Test
     FIXTURES = Nabu::TestSupport.fixtures("stationers-register")
-    CURRENT = File.join(FIXTURES, "Register ", "CURRENT Register")
+    # The fixture tree stores upstream's `Register ` as `Register` (README).
+    CURRENT = File.join(FIXTURES, "Register", "CURRENT Register")
 
     def parser = Nabu::Adapters::SroTeiParser.new
 
