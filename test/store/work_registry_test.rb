@@ -276,6 +276,32 @@ module Store
                      "urn:nabu:digital-mishnah:S07326:avot" => "edition" }, holdings("mishnah:pirkei-avot"))
     end
 
+    # -- the Tosefta and its witness -------------------------------------------
+
+    LIEBERMAN_BERAKHOT = "urn:nabu:sefaria:tosefta-berakhot-lieberman"
+
+    def test_the_vienna_witness_joins_the_lieberman_edition_and_never_the_vilna_one
+      lieberman = "Tosefta Berakhot (Lieberman)"
+      vienna = "urn:nabu:digital-mishnah-tosefta:S00040"
+      document("sefaria", "#{LIEBERMAN_BERAKHOT}:he:the-tosefta-according-to-to-codex-vienna-third-augmented-" \
+                          "edition-jts-2001", language: "hbo", title: lieberman)
+      document("sefaria", "#{LIEBERMAN_BERAKHOT}:en:sefaria-community-translation", language: "eng", title: lieberman)
+      document("sefaria", "urn:nabu:sefaria:tosefta-berakhot:en:sefaria-community-translation",
+               language: "eng", title: "Tosefta Berakhot")
+      document("digital-mishnah-tosefta", "#{vienna}:berakhot",
+               language: "hbo", title: "Tosefta Berakhot — Vienna",
+               metadata: { "tosefta_work" => "tosefta-berakhot-lieberman" })
+      document("digital-mishnah-tosefta", "#{vienna}:sanhedrin", language: "hbo", title: "Tosefta Sanhedrin — Vienna")
+      build
+
+      berakhot = holdings("tosefta:tosefta-berakhot-lieberman")
+      assert_equal 3, berakhot.size, "the Vilna edition is another numbering, another segment"
+      assert_equal "edition", berakhot.fetch("urn:nabu:digital-mishnah-tosefta:S00040:berakhot")
+      assert_equal "translation", berakhot.fetch("#{LIEBERMAN_BERAKHOT}:en:sefaria-community-translation")
+      assert_equal "hbo", work("tosefta:tosefta-berakhot-lieberman").fetch(:language)
+      assert_nil work("tosefta:tosefta-berakhot"), "one holder registers nothing"
+    end
+
     # -- inscriptions and papyri ---------------------------------------------
 
     def test_edh_and_edr_editions_of_one_inscription_share_its_trismegistos_number

@@ -51,6 +51,13 @@ module Nabu
     #   versions, the translations and the manuscript witnesses of one
     #   tractate are one work, "mishnah:<segment>". The work's language is
     #   hbo by rule (three English versions of a tractate never outvote it).
+    # - Tosefta tractates, the same way: Sefaria's Tosefta urns file under
+    #   their work segment ("tosefta:tosefta-berakhot-lieberman" — the
+    #   Lieberman edition and the Vilna edition are separate segments with
+    #   separate numberings, never merged), and a Digital Mishnah Tosefta
+    #   witness names the segment whose numbering it shares in its
+    #   "tosefta_work" (the Vienna manuscript: Lieberman's, Zeraim through
+    #   Bava Batra). Language hbo by rule.
     # - CDLI P-numbers: an Oracc edition of tablet P500443 and CDLI's own
     #   record are one tablet. A tablet that names a Q-number composite
     #   (CDLI "Lexical 000002, ex. 065") is that composite's WITNESS — it
@@ -148,7 +155,8 @@ module Nabu
       # urn or a metadata field a rule decodes).
       RUBY_SOURCES = %w[glaux diorisis lasla pta cllg-sc derge-kangyur derge-tengyur e84000
                         coptic-scriptorium oracc doec aspr ycoe
-                        sblgnt macula-greek opengnt stepbible-tagnt ocp digital-mishnah geste].freeze
+                        sblgnt macula-greek opengnt stepbible-tagnt ocp digital-mishnah geste
+                        digital-mishnah-tosefta].freeze
       # Cameron's number for one Old English text ("A3.6", "B14.32",
       # "B2.4.2.A"): a YCOE record naming a list or a range bundles several
       # texts in one file and joins nothing.
@@ -170,8 +178,11 @@ module Nabu
       # matched.
       SEFARIA_MISHNAH_GLOBS = ["urn:nabu:sefaria:mishnah-*", "urn:nabu:sefaria:pirkei-avot:*"].freeze
       MISHNAH_WORK = /\A(?:mishnah-[a-z-]+|pirkei-avot)\z/
+      # The Sefaria urns of the Tosefta's tractates, both editions.
+      SEFARIA_TOSEFTA_GLOB = "urn:nabu:sefaria:tosefta-*"
+      TOSEFTA_WORK = /\Atosefta-[a-z-]+\z/
       # Work families whose language is fixed by rule, not by the tally.
-      FAMILY_LANGUAGE = { "mishnah" => "hbo" }.freeze
+      FAMILY_LANGUAGE = { "mishnah" => "hbo", "tosefta" => "hbo" }.freeze
       CTS_URN = /\Aurn:cts:[^:]+:([^.:]+)\.([^.:]+)\./
       CANONICAL_GROUP = /\A(?:tlg|phi|stoa)\d/
       GROUP_LANGUAGE = { "tlg" => "grc", "pta" => "grc", "phi" => "lat", "stoa" => "lat" }.freeze
@@ -344,6 +355,7 @@ module Nabu
           when "ocp" then ocp(parse(json))
           when "digital-mishnah" then [mishnah(parse(json)["mishnah_work"])]
           when "geste" then [jonas(parse(json)["jonas"])]
+          when "digital-mishnah-tosefta" then [tosefta(parse(json)["tosefta_work"])]
           else []
           end
         end
@@ -360,6 +372,13 @@ module Nabu
           globs = SEFARIA_MISHNAH_GLOBS.map { |glob| Sequel.lit("documents.urn GLOB ?", glob) }
           rows = live(%w[sefaria]).where(Sequel.|(*globs)).select_map(%i[id urn])
           insert(rows.filter_map { |id, urn| mishnah(urn.split(":")[3])&.then { [id, _1, "same"] } })
+          tosefta_urns = Sequel.lit("documents.urn GLOB ?", SEFARIA_TOSEFTA_GLOB)
+          rows = live(%w[sefaria]).where(tosefta_urns).select_map(%i[id urn])
+          insert(rows.filter_map { |id, urn| tosefta(urn.split(":")[3])&.then { [id, _1, "same"] } })
+        end
+
+        def tosefta(work)
+          work.to_s.match?(TOSEFTA_WORK) ? "tosefta:#{work}" : nil
         end
 
         def parse(json)
