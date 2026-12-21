@@ -179,6 +179,32 @@ module Store
       assert_includes @db[INDEX::NAMES_TABLE].where(key: "Muršili").get(:search_key), "mursili"
     end
 
+    # The tagged Hebrew Old Testament carries upstream's unique individual
+    # id on every name token ("Cain@Gen.4.1-Jud" — the key of its
+    # proper-name index): the id is the record's identity, the morph's
+    # noun segment its type, the root's lexical form its key.
+    def test_stepbible_name_tokens_project_with_their_individual_id
+      source = make_source("stepbible-tahot")
+      doc = make_document(source, "urn:nabu:stepbible-tahot:x")
+      passage = make_passage(doc, "tokens" => [
+                               { "form" => "קַיִן", "lemma" => "קַ֫יִן", "morph" => "HNpm",
+                                 "name" => "Cain@Gen.4.1-Jud", "strong" => "H7014G" },
+                               { "form" => "לְמִצְרַיִם", "lemma" => "מִצְרַ֫יִם", "morph" => "HR/Npl",
+                                 "name" => "Egypt@Gen.10.6-Rev" },
+                               { "form" => "הַכַּשְׂדִּים", "lemma" => "כַּשְׂדִּים", "morph" => "HTd/Ngmpa",
+                                 "name" => "Chaldea@Gen.11.28-Act" },
+                               { "form" => "אֶרֶץ", "lemma" => "אֶ֫רֶץ", "morph" => "HNcbsa" }
+                             ])
+      INDEX.rebuild!(catalog: @db, sources: %w[stepbible-tahot])
+      names = @db[INDEX::NAMES_TABLE].order(:identity).select_map(%i[type text identity key])
+      assert_equal [["Npm", "קַיִן", "Cain@Gen.4.1-Jud", "קַ֫יִן"],
+                    ["Ngmpa", "הַכַּשְׂדִּים", "Chaldea@Gen.11.28-Act", "כַּשְׂדִּים"],
+                    ["Npl", "לְמִצְרַיִם", "Egypt@Gen.10.6-Rev", "מִצְרַ֫יִם"]], names,
+                   "a token without a name id is no name"
+      assert_includes @db[INDEX::NAMES_TABLE].where(identity: "Cain@Gen.4.1-Jud").get(:search_key), "cain"
+      assert_equal [passage.id], @db[INDEX::TABLE].select_map(:passage_id).uniq
+    end
+
     def test_token_names_answer_only_for_their_shaped_sources
       doc = make_document(@perseus, "urn:cts:g")
       make_passage(doc, "tokens" => [{ "form" => "Κροῖσος", "lemma" => "Κροῖσος", "pos" => "PN" }])
