@@ -1,0 +1,28 @@
+digital-mishnah-tosefta:   # 02-sources row 601
+  adapter: Nabu::Adapters::DigitalMishnahTosefta
+  adopted: "2026-12-21"
+  requires: [digital-mishnah]   # a parse-time read of the digital-mishnah clone (the
+                   # corpus-coranicum sibling shape): the repository is cloned ONCE, by
+                   # digital-mishnah; this source reads tosefta/ in that tree and its own
+                   # canonical dir holds only the pin record (the clone's HEAD).
+  axes: [hebrew]
+  wired: false   # first sync pending: bin/nabu enable digital-mishnah-tosefta, then
+                 # bin/nabu sync digital-mishnah-tosefta (offline — reads the held clone) —
+                 # expect 61 documents / 6,125 passages, 0 errored, all research_private;
+                 # 126 files skipped by rule (the 61 splits, the reference text and its 3
+                 # working copies, its 61 splits), 0 unrecognized; eyeball
+                 # nabu show urn:nabu:digital-mishnah-tosefta:S00040:berakhot:1.1
+                 # (מאמתי קורין את שמע בערבין)
+  sync_policy: manual   # a finished data repository (last push 2022-04-06), read off the Mishnah's clone
+  # The Tosefta in the Digital Mishnah Project's data repository: the Vienna
+  # manuscript of the Tosefta (siglum S00040), transcribed word by word for
+  # the project's Mishnah-Tosefta synopsis, the second hand's deletions and
+  # additions tagged. Document = witness × tractate (urn:nabu:digital-mishnah-
+  # tosefta:S00040:berakhot), passage = halakhah (<chapter>.<halakhah>) in the
+  # project's Tosefta numbering (61 tractates). The 33 tractates from Berakhot
+  # to Bava Batra file under the held Sefaria Lieberman edition's work
+  # (Lieberman's text is codex Vienna, same numbering); the rest name no work.
+  # Licence: the files state none (no availability; the repository has no
+  # LICENSE) — the source class is research_private (private research only,
+  # never served or redistributed). Hebrew stored byte-verbatim (hbo,
+  # NFC-exempt).

@@ -674,6 +674,14 @@ sources:
     # Transcription of the corpus's identity onto an existing node — tier
     # certain.
     hbo: { lect: "heb:rab", tier: certain }
+  digital-mishnah-tosefta:
+    # The Tosefta — the tannaitic companion compilation to the Mishnah,
+    # Mishnaic (Rabbinic) Hebrew of the same period and schools: every
+    # passage is one halakhah of the Vienna manuscript. Coded hbo like the
+    # Digital Mishnah witnesses and the sefaria Tosefta (NFC-exempt, stored
+    # as written); heb:rab, the registry's Rabbinic Hebrew node, is the
+    # corpus's identity transcribed onto an existing node — tier certain.
+    hbo: { lect: "heb:rab", tier: certain }
   ppchy:
     # The Penn Parsed Corpus of Historical Yiddish holds its texts
     # ROMANIZED ("more or less according to the YIVO system" — upstream's

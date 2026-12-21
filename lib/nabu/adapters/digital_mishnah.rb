@@ -46,8 +46,10 @@ module Nabu
     #   mishnah/collations/ (20 collation outputs), mishnah/ref/ and
     #   mishnah/ref-t/ (the reference text per tractate, Mishnah and
     #   Tosefta).
-    # - tosefta/ — the Tosefta witnesses (127 files): another work, outside
-    #   this source (a Tosefta adapter would be its own packet).
+    # - tosefta/ — the Tosefta (127 files: one witness, the Vienna
+    #   manuscript, with its splits and the reference text): another work,
+    #   taken by the sibling source digital-mishnah-tosefta, which reads
+    #   this same clone (DigitalMishnahTosefta).
     # - standoff/, txt/ (plain-text exports), tei-facs/ (facsimile zones),
     #   ography/ (person and place authority lists), and the root furniture
     #   (README, the eXist build files).
@@ -197,7 +199,7 @@ module Nabu
         ["mishnah/collations/", "collation outputs (derived from the witnesses)"],
         ["mishnah/ref/", "the reference text split per tractate"],
         ["mishnah/ref-t/", "the Tosefta reference text split per tractate"],
-        ["tosefta/", "the Tosefta witnesses — another work, outside this source"],
+        ["tosefta/", "the Tosefta — another work, the sibling source digital-mishnah-tosefta"],
         ["standoff/", "standoff alignment and annotation files"],
         ["txt/", "plain-text exports"],
         ["tei-facs/", "facsimile zone layout"],

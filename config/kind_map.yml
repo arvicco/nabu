@@ -1745,6 +1745,11 @@ sources:
     map:
       "Mishnah": scripture                       # the sefaria "Mishnah" fold — the held printed
       #   Mishnah and its manuscript witnesses file under one head, one work
+  digital-mishnah-tosefta:   # every document is one witness's text of one Tosefta tractate
+    metadata: genre          # (the adapter's constant genre)
+    map:
+      "Tosefta": scripture                       # the sefaria "Tosefta" fold — the held Lieberman
+      #   edition and its base manuscript, Vienna, file under one head
   dicta-library:      # genre = "categoryEnglish -- subcategoryEnglish" from the manifest
     metadata: genre   # (census 2026-11-16, 1,205 books; counts are books per head). First-hit
     #                   prefix rules, so the deeper exceptions precede their head; the folds

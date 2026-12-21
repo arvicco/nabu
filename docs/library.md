@@ -2872,6 +2872,21 @@ witness files that state no licence are held for private research
 only. Credit the Digital Mishnah Project (Hayim Lapin, the Meyerhoff
 Center for Jewish Studies, University of Maryland).
 
+**`digital-mishnah-tosefta`** — **61 tractate texts / 6,125
+halakhot**: the Tosefta, the tannaitic companion to the Mishnah, read
+from a manuscript rather than a printed vulgate — the Vienna codex, the
+base text of Saul Lieberman's edition — as the Digital Mishnah Project transcribed it
+word by word for its Mishnah-Tosefta synopsis. All six orders, each
+tractate cited halakhah by halakhah in the project's Tosefta numbering;
+the second hand's deletions and additions are kept, damaged places
+marked, the Hebrew exactly as written, doubtful letters as the
+transcribers flagged them. From Berakhot to Bava Batra each tractate
+lines up with `sefaria`'s Lieberman edition at the same citation, where
+Lieberman prints the same codex with his bracketed supplements. The files
+state no licence: held for private research only. Credit the Digital
+Mishnah Project (Hayim Lapin, the Meyerhoff Center for Jewish Studies,
+University of Maryland).
+
 **`ceipp-rongorongo`** — **25 objects / 314 lines / 15,273 coded
 glyphs**: the rongorongo inscriptions of Easter Island — every
 surviving inscribed object (twenty tablets, the Santiago Staff, two
