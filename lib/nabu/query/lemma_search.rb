@@ -91,9 +91,21 @@ module Nabu
       # cross-language equivalence; an unknown tier after all three.
       TIER_RANK = { Store::Indexer::GOLD_TIER => 0, "silver" => 1, Store::Indexer::EQUIVALENCE_TIER => 2 }.freeze
 
-      def initialize(catalog:, fulltext:)
+      # The token pass's read grain (#morph_results): candidate passages
+      # whose stored annotations are read and decoded per catalog probe,
+      # in hit order, until the page fills. Sized so a page of a common
+      # lemma costs one probe of a few MB of annotations (measured live
+      # 2026-12-21: λέγω's first 500 grc candidates carry ~1.4 MB), while a
+      # selective facet still walks on in few round trips.
+      # const: engine knob — the read grain of the token pass, not a census
+      TOKEN_SLICE = 500
+
+      # +token_slice+ overrides TOKEN_SLICE (tests pin the early stop with
+      # a small slice).
+      def initialize(catalog:, fulltext:, token_slice: TOKEN_SLICE)
         @catalog = catalog
         @fulltext = fulltext
+        @token_slice = token_slice
       end
 
       # Search +lemma+ and return up to +limit+ Result values in passage order.
@@ -256,40 +268,52 @@ module Nabu
       # lemma — even the pathological article ὁ post-filters sub-second, and a
       # real content-word query in tens of ms; conventions §6.1). So:
       #
-      #   1. take EVERY candidate passage attesting the folded lemma (all of
-      #      them, in passage order — NOT the inner-limit slice: morph is far more
+      #   1. take EVERY candidate passage id attesting the folded lemma (all of
+      #      them, in hit order — NOT the inner-limit slice: morph is far more
       #      selective than license, so truncating before filtering would
       #      silently drop pages),
-      #   2. load their stored annotations and, per passage, keep the tokens
-      #      whose morphology satisfies the facets AND whose folded lemma is in
-      #      the query variant set (the same membership the index encodes),
+      #   2. walk them TOKEN_SLICE at a time: load the slice's stored
+      #      annotations and, per passage, keep the tokens whose morphology
+      #      satisfies the facets AND whose folded lemma is in the query
+      #      variant set (the same membership the index encodes),
       #   3. a passage with ≥1 such token is a hit — its surface_forms and morph
       #      evidence restricted to the MATCHING tokens (not the whole lemma's
-      #      attestations), then the ordinary catalog page-fill and glossing.
+      #      attestations) — and the walk stops as soon as the page is full,
+      #      so the decode cost follows the page, not the lemma's attestation
+      #      count (λέγω: 175k candidates; --count alone walks them all).
       #
       # The --gloss filter (TokenGlosses) rides the same pass: +filter+ holds
       # the facets and/or the gloss matcher, and a token must satisfy both.
       def run_with_morph(variants, filter, lang:, license:, limit:, urn:, source: nil, sources: nil,
                          gold_only: false, loans: nil)
         results = morph_results(variants, filter, lang: lang, license: license, urn: urn, source: source,
-                                                  sources: sources, gold_only: gold_only, loans: loans)
-        attach_glosses(results.first(limit))
+                                                  sources: sources, gold_only: gold_only, loans: loans, limit: limit)
+        attach_glosses(results)
       end
 
-      # Every token-pass hit, in passage order, unglossed (#run_with_morph
-      # pages it; #count totals it).
+      # The token-pass hits in hit order, unglossed: the first +limit+ of
+      # them (#run_with_morph's page — the walk stops there), or every one
+      # when +limit+ is nil (#count's total).
       def morph_results(variants, filter, lang:, license:, urn:, source: nil, sources: nil, gold_only: false,
-                        loans: nil)
-        passage_ids, tiers = candidate_passages(variants, urn: urn, gold_only: gold_only)
-        return [] if passage_ids.empty?
+                        loans: nil, limit: nil)
+        return [] if limit && limit <= 0
 
+        passage_ids, tiers = candidate_passages(variants, urn: urn, gold_only: gold_only)
         variant_set = variants.to_set
-        rows = annotated_catalog_rows(passage_ids, lang: lang, license: license, source: source,
-                                                   sources: sources, loans: loans)
-               .to_h { |row| [row.fetch(:passage_id), row] }
-        passage_ids.filter_map do |id|
-          row = rows[id] and morph_hit(row, variant_set, filter, tier: tiers[id])
+        hits = []
+        passage_ids.each_slice(@token_slice) do |slice|
+          rows = annotated_catalog_rows(slice, lang: lang, license: license, source: source,
+                                               sources: sources, loans: loans)
+                 .to_h { |row| [row.fetch(:passage_id), row] }
+          slice.each do |id|
+            hit = (row = rows[id]) && morph_hit(row, variant_set, filter, tier: tiers[id])
+            next unless hit
+
+            hits << hit
+            return hits if limit && hits.size >= limit
+          end
         end
+        hits
       end
 
       # The plain path's token glosses (TokenGlosses): one extra catalog read
