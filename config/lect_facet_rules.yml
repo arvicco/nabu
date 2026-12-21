@@ -313,6 +313,22 @@ rules:
       "Sahidic": "cop/sah"
       "Lycopolitan / Subachmimic": "cop/lyc"
 
+  # ── Geste (the chansons de geste, TEI): every header's <langUsage>
+  # declares its languages with a usage share; the adapter lifts the
+  # dominant @ident into the `language` facet. Five files declare xno —
+  # the two Aspremont transcriptions and the Otinel witnesses B (Cologny)
+  # and M (Mende), cert high, and the Hatton fragments of the Siège
+  # d'Antioche — Anglo-Norman scripta, the registry's xno (parent fro). The
+  # fro files stay the bare anchor (unmatched by design). Tier certain:
+  # upstream's own per-file language claim.
+  - id: geste-language
+    tier: certain
+    sources: [geste]
+    code: fro
+    facet: language
+    map:
+      "xno": "xno"
+
   # ── Kyprianos (the Würzburg ritual-texts database): every text and
   # catalogue manuscript carries upstream's own Coptic dialect label (help
   # page: Bohairic, Fayumic, Mesokemic, Sahidic, Hermopolitan, Lycopolitan,

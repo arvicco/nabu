@@ -1,0 +1,46 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Raw files of github.com/Jean-Baptiste-Camps/Geste at master (HEAD
+# 71737a20632383cd5c88d9547ba15ea8feb1f641), retrieved 2026-12-21. Three
+# files are trimmed, so the adapter test is not re-run against fresh copies.
+source: geste
+adapter_test:
+retrieved: '2026-12-21'
+files:
+- path: xml_gold/ed_GarLorrBe2.xml
+  url: https://raw.githubusercontent.com/Jean-Baptiste-Camps/Geste/master/xml_gold/ed_GarLorrBe2.xml
+  whole: true
+  trim: none
+- path: xml_gold/transcr_GarLorr_X.xml
+  url: https://raw.githubusercontent.com/Jean-Baptiste-Camps/Geste/master/xml_gold/transcr_GarLorr_X.xml
+  whole: true
+  trim: none
+- path: xml_silver/ed_CroisBaudriM2.xml
+  url: https://raw.githubusercontent.com/Jean-Baptiste-Camps/Geste/master/xml_silver/ed_CroisBaudriM2.xml
+  whole: true
+  trim: none
+- path: xml_silver/ed_OtinG_pos.xml
+  url: https://raw.githubusercontent.com/Jean-Baptiste-Camps/Geste/master/xml_silver/ed_OtinG_pos.xml
+  whole: false
+  trim: header + <text> with the <front> cut + <body> through laisse I (lines 1-1930 less the front), closed
+- path: xml_silver/ed_OtinG.xml
+  url: https://raw.githubusercontent.com/Jean-Baptiste-Camps/Geste/master/xml_silver/ed_OtinG.xml
+  whole: false
+  trim: header + <text> with the <front> cut + <body> through laisse I, closed (rejected grain specimen)
+- path: xml_src/transcr_Fier_V.xml
+  url: https://raw.githubusercontent.com/Jean-Baptiste-Camps/Geste/master/xml_src/transcr_Fier_V.xml
+  whole: false
+  trim: header + the first laisse, closed (rejected grain specimen)
+- path: tsv/ed_GarLorrBe2.tsv
+  url: https://raw.githubusercontent.com/Jean-Baptiste-Camps/Geste/master/tsv/ed_GarLorrBe2.tsv
+  whole: true
+  trim: none
+- path: txt/norm/ed_GarLorrBe2_pos.txt
+  url: https://raw.githubusercontent.com/Jean-Baptiste-Camps/Geste/master/txt/norm/ed_GarLorrBe2_pos.txt
+  whole: true
+  trim: none
+- path: dtd/abreviations.dtd
+  url: https://raw.githubusercontent.com/Jean-Baptiste-Camps/Geste/master/dtd/abreviations.dtd
+  whole: true
+  trim: none

@@ -1,0 +1,19 @@
+sources:
+  geste:
+    # kind machine-postured — config/kind_map.yml source_kind literary/narrative/epic
+    # (every file is a chanson de geste).
+    # lect machine-postured — the geste-language rule (config/lect_facet_rules.yml):
+    # the header's dominant langUsage xno stages onto the Anglo-Norman node; the
+    # fro files stay the bare anchor, which IS the claim (Old French).
+    dating: {posture: dated, note: "every file: the header's composition date — the DEAF's typed
+        dateComposition (resp and cert kept), else the editors' untyped <creation> origDate
+        (the Guessard Otinel) — class composition, the poem's era; the manuscript date rides
+        manuscript_date, metadata only"}
+    places: {posture: named, note: "the typed lieuComposition when it names ONE region
+        (Picardie, Champagne, Lorraine, Flandre; Lorraine? and Sicile? keep the doubt) — a scripta
+        localization standing in for the place of composition, the ppchy precedent; dialect-trait
+        mixes (traits champ. et pic), compass points (Sud-Est, Est), anglo-normand and inconnue
+        name no place and ride composition_place raw only"}
+    script: {posture: implied, note: "Latin; the editions' own orthography; the allographetic
+        transcriptions read their editorial side (u/v, i/j and abbreviations resolved), the
+        manuscript letter forms dropped with <orig>/<abbr>"}

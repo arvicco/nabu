@@ -2104,6 +2104,13 @@ sources:
     # narrative verse, and the translation takes the work's kind. A
     # whole-source declaration, the parse-time mapping call.
     source_kind: literary/narrative/epic
+  geste:               # census 2026-12-21: the 34 TEI headers of the repository
+    # No genre field upstream (no textClass, no keywords). The corpus IS
+    # the chansons de geste — "un corpus de chansons de geste", every file a
+    # laisse-built heroic poem (Garin, Otinel, Aspremont, Huon …) — epic
+    # narrative verse by definition. A whole-source declaration, the
+    # parse-time mapping call.
+    source_kind: literary/narrative/epic
   perseus-farsilit:    # census 2026-12-20: 2 documents — the Divan of Hafez and its English translation
     # No genre field upstream. The source is one known work: the Divan is
     # chiefly ghazals, and the held Persian poetry source folds its ghazals

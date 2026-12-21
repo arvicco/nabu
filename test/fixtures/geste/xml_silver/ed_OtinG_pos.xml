@@ -1,0 +1,518 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-model href="../odd/out/Modele.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?><?xml-model href="../odd/out/Modele.rng" 
+    type="application/xml"  schematypens="http://purl.oclc.org/dsdl/schematron"?><TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="ed_OtinG" type="ed" xml:lang="fr" corresp="jns11095" version="5">
+    <teiHeader>
+        <fileDesc>
+            <titleStmt>
+                <title type="main">Otinel</title><title/>
+                <title type="sub">Numérisation de l'édition de Guessard de
+                    1858</title>
+                <author>Anonyme</author>
+                <editor xml:id="Guessard">
+                    <persName>
+                        <forename>François</forename>
+                        <surname>Guessard</surname>
+                    </persName>
+                </editor>
+                <editor xml:id="Michelant">
+                    <persName>
+                        <forename>Henri</forename>
+                        <surname>Michelant</surname>
+                    </persName>
+                </editor>
+                <respStmt xml:id="JBC">
+                    <resp>sous la direction de</resp>
+                    <persName>
+                        <forename>Jean-Baptiste</forename>
+                        <surname>Camps</surname>
+                    </persName>
+                </respStmt>
+                <respStmt xml:id="EA">
+                    <resp>édition numérique</resp>
+                    <persName>
+                        <forename>Elena</forename>
+                        <surname>Albarran</surname>
+                    </persName>
+                </respStmt>
+            </titleStmt>
+            <publicationStmt>
+                <authority>
+                    <persName>
+                        <forename>Jean-Baptiste</forename>
+                        <surname>Camps</surname>
+                    </persName>
+                    <address>
+                        <orgName>Ecole nationale des Chartes</orgName>
+                        <addrLine>65 rue de Richelieu</addrLine>
+                        <addrLine>F-75012 Paris</addrLine>
+                    </address>
+                    <email>jbcamps@hotmail.com</email>
+                </authority>
+                <availability status="free">
+                    <licence target="http://creativecommons.org/publicdomain/mark/1.0/"> Les textes d'auteurs médiévaux sont dans le domaine
+                        public.</licence>
+                    <licence target="http://creativecommons.org/licenses/by-sa/4.0/"> Le travail d'encodage et d'annotation sont mis à disposition
+                        selon les termes de la licence Creative Commons Attribution - Partage dans les Mêmes Conditions 4.0 International (CC BY-SA 4.0).
+                    </licence>
+                </availability>
+                <date>2016-04-02</date>
+            </publicationStmt>
+            <sourceDesc>
+                <biblStruct xml:id="edG" status="draft">
+                    <monogr>
+                        <editor sameAs="#Guessard">
+                            <persName>
+                                <forename>François</forename>
+                                <surname>Guessard</surname>
+                            </persName>
+                        </editor>
+                        <editor sameAs="#Michelant">
+                            <persName>
+                                <forename>Henri</forename>
+                                <surname>Michelant</surname>
+                            </persName>
+                        </editor>
+                        <title type="main">Otinel</title> 
+                        <title type="sub">Chanson de geste</title>
+                        <imprint>
+                            <publisher>P. Jannet</publisher>
+                            <pubPlace>Paris</pubPlace>
+                            <date>1858</date>
+                        </imprint>
+                        <imprint>
+                            <publisher>F. Vieweg</publisher>
+                            <pubPlace>Paris</pubPlace>
+                            <date>1859</date>
+                        </imprint>
+                    </monogr>
+                </biblStruct>
+            </sourceDesc>
+        </fileDesc>
+            <profileDesc>
+                <creation>
+                    <origPlace cert="unknown" resp="#EA">Inconnue</origPlace>
+                    <origDate cert="medium" resp="#Guessard #Michelant" notBefore="1250" notAfter="1270">Pas beaucoup posterieure à la première moitié du XIIIe siècle</origDate>
+                </creation>
+            <langUsage>
+                <language cert="medium" resp="#JBC" ident="fro" usage="80">ancien français peu marqué (langue du ms. principal)</language>
+                <language cert="high" resp="#JBC" ident="xno" usage="19">anglo-normand (langue du ms. de contrôle)</language>
+                <language cert="low" resp="#JBC" ident="wln" usage="1">traits du Nord-Est ?</language>
+            </langUsage>
+            </profileDesc>
+        <revisionDesc status="draft">
+            <change who="#EA" when="2016-04-02" status="draft">Début de l'encodage du fichier</change>
+            <change who="#JBC" when="2016-04-02" status="draft">Création du gabarit, transformation du fichier de ROC en TEI et segmentation.</change>
+        </revisionDesc>
+    </teiHeader>
+    <text xml:lang="fr"><!-- TODO: il faudrait préciser les passages en anglo-normand -->
+    <body xml:lang="fro">
+        <!--JBC: Pour l'instant, 2133 vers pour 2133 attendus ! -->
+        <pb n="0215" facs="facsimile/0215.bin.png"/>
+        <lg type="laisse" n="I" xml:id="L_001">
+            <app>
+                <lem wit="#a">
+                    <lb n="1"/>
+                    <l n="1" xml:id="edG_l_1">
+                        <w lemma="" type="" xml:id="edG_w_000001">Qui</w>
+                        <w lemma="" type="" xml:id="edG_w_000002">veust</w>
+                        <w lemma="" type="" xml:id="edG_w_000003">oïr</w>
+                        <w lemma="" type="" xml:id="edG_w_000004">chançon</w>
+                        <w lemma="" type="" xml:id="edG_w_000005">de</w>
+                        <w lemma="" type="" xml:id="edG_w_000006">biau</w>
+                        <w lemma="" type="" xml:id="edG_w_000007">semblant</w>
+                        <pc type="supplied">,</pc>
+                    </l>
+                    <lb n="2"/>
+                    <l n="2" xml:id="edG_l_2">
+                        <w lemma="" type="" xml:id="edG_w_000008">Si</w>
+                        <w lemma="" type="" xml:id="edG_w_000009">face</w>
+                        <w lemma="" type="" xml:id="edG_w_000010">paiz</w>
+                        <pc type="supplied">,</pc>
+                        <w lemma="" type="" xml:id="edG_w_000011">si</w>
+                        <w lemma="" type="" xml:id="edG_w_000012">se</w>
+                        <w lemma="" type="" xml:id="edG_w_000013">traie</w>
+                        <w lemma="" type="" xml:id="edG_w_000014">en</w>
+                        <w lemma="" type="" xml:id="edG_w_000015">avant</w>
+                        <pc type="supplied">,</pc>
+                    </l>
+                    <lb n="3"/>
+                    <l n="3" xml:id="edG_l_3">
+                        <w lemma="" type="" xml:id="edG_w_000016" rend="elision">S</w>
+                        <pc type="supplied">'</pc>
+                        <w lemma="" type="" xml:id="edG_w_000017">orra</w>
+                        <w lemma="" type="" xml:id="edG_w_000018">la</w>
+                        <w lemma="" type="" xml:id="edG_w_000019">flor</w>
+                        <w lemma="" type="" xml:id="edG_w_000020">de</w>
+                        <w lemma="" type="" xml:id="edG_w_000021">la</w>
+                        <w lemma="" type="" xml:id="edG_w_000022">geste</w>
+                        <w lemma="" type="" xml:id="edG_w_000023">vaillant</w>
+                    </l>
+                    <lb n="4"/>
+                    <l n="4" xml:id="edG_l_4">
+                        <w lemma="" type="" xml:id="edG_w_000024">Du</w>
+                        <w lemma="" type="" xml:id="edG_w_000025">fiz</w>
+                        <persName><w lemma="" type="" xml:id="edG_w_000026">Pepin</w></persName>
+                        <pc type="supplied">,</pc>
+                        <w lemma="" type="" xml:id="edG_w_000027">le</w>
+                        <w lemma="" type="" xml:id="edG_w_000028">riche</w>
+                        <w lemma="" type="" xml:id="edG_w_000029">roi</w>
+                        <w lemma="" type="" xml:id="edG_w_000030">poissant</w>
+                        <pc type="supplied">,</pc>
+                    </l>
+                    <lb n="5"/>
+                    <l n="5" xml:id="edG_l_5">
+                        <w lemma="" type="" xml:id="edG_w_000031">Des</w>
+                        <num><pc type="supplied">.</pc>
+                            <w lemma="" type="" xml:id="edG_w_000032">XII</w>
+                            <pc type="supplied">.</pc></num>
+                        <w lemma="" type="" xml:id="edG_w_000033">pers</w>
+                        <pc type="supplied">,</pc>
+                        <w lemma="" type="" xml:id="edG_w_000034">qui</w>
+                        <w lemma="" type="" xml:id="edG_w_000035" rend="elision">s</w>
+                        <pc type="supplied">'</pc>
+                        <w lemma="" type="" xml:id="edG_w_000036">entramerent</w>
+                        <w lemma="" type="" xml:id="edG_w_000037">tant</w>
+                        <pc type="supplied">.</pc>
+                    </l>
+                    <lb n="6"/>
+                    <l n="6" xml:id="edG_l_6">
+                        <w lemma="" type="" xml:id="edG_w_000038">Tant</w>
+                        <w lemma="" type="" xml:id="edG_w_000039" rend="elision">s</w>
+                        <pc type="supplied">'</pc>
+                        <w lemma="" type="" xml:id="edG_w_000040">entramerent</w>
+                        <pc type="supplied">,</pc>
+                        <w lemma="" type="" xml:id="edG_w_000041">ce</w>
+                        <w lemma="" type="" xml:id="edG_w_000042">trovon</w>
+                        <w lemma="" type="" xml:id="edG_w_000043">nos</w>
+                        <w lemma="" type="" xml:id="edG_w_000044">lisant</w>
+                        <pc type="supplied">,</pc>
+                    </l>
+                    <lb n="7"/>
+                    <l n="7" xml:id="edG_l_7">
+                        <w lemma="" type="" xml:id="edG_w_000045">Ne</w>
+                        <w lemma="" type="" xml:id="edG_w_000046">se</w>
+                        <w lemma="" type="" xml:id="edG_w_000047">grepirent</w>
+                        <w lemma="" type="" xml:id="edG_w_000048">onques</w>
+                        <w lemma="" type="" xml:id="edG_w_000049">en</w>
+                        <w lemma="" type="" xml:id="edG_w_000050">lor</w>
+                        <w lemma="" type="" xml:id="edG_w_000051">vivant</w>
+                    </l>
+                    <lb n="8"/>
+                    <l n="8" xml:id="edG_l_8">
+                        <w lemma="" type="" xml:id="edG_w_000052">De</w>
+                        <w lemma="" type="" xml:id="edG_w_000053">ci</w>
+                        <w lemma="" type="" xml:id="edG_w_000054">au</w>
+                        <w lemma="" type="" xml:id="edG_w_000055">jor</w>
+                        <w lemma="" type="" xml:id="edG_w_000056">que</w>
+                        <w lemma="" type="" xml:id="edG_w_000057">il</w>
+                        <w lemma="" type="" xml:id="edG_w_000058">furent</w>
+                        <w lemma="" type="" xml:id="edG_w_000059">morant</w>
+                    </l>
+                    <lb n="9"/>
+                    <l n="9" xml:id="edG_l_9">
+                        <w lemma="" type="" xml:id="edG_w_000060">En</w>
+                        <placeName><w lemma="" type="" xml:id="edG_w_000061">Roincevaux</w></placeName>
+                        <pc type="supplied">,</pc>
+                        <w lemma="" type="" xml:id="edG_w_000062">où</w>
+                        <w lemma="" type="" xml:id="edG_w_000063">furent</w>
+                        <w lemma="" type="" xml:id="edG_w_000064">combatant</w>
+                    </l>
+                    <lb n="10"/>
+                    <l n="10" xml:id="edG_l_10">
+                        <w lemma="" type="" xml:id="edG_w_000065">Contre</w>
+                        <persName><w lemma="" type="" xml:id="edG_w_000066">Garsile</w></persName>
+                        <pc type="supplied">,</pc>
+                        <w lemma="" type="" xml:id="edG_w_000067">le</w>
+                        <w lemma="" type="" xml:id="edG_w_000068">riche</w>
+                        <w lemma="" type="" xml:id="edG_w_000069">roi</w>
+                        <w lemma="" type="" xml:id="edG_w_000070">poissant</w>
+                        <pc type="supplied">,</pc>
+                    </l>
+                    <lb n="11"/>
+                    <l n="11" xml:id="edG_l_11">
+                        <w lemma="" type="" xml:id="edG_w_000071">Que</w>
+                        <w lemma="" type="" xml:id="edG_w_000072">li</w>
+                        <w lemma="" type="" xml:id="edG_w_000073">fel</w>
+                        <persName ref="#Ganelon"><w lemma="" type="" xml:id="edG_w_000074">Guennes</w></persName> 
+                        <pc type="supplied">,</pc>
+                        <w lemma="" type="" xml:id="edG_w_000075">le</w>
+                        <w lemma="" type="" xml:id="edG_w_000076">cuvers</w>
+                        <w lemma="" type="" xml:id="edG_w_000077">sodiant</w>
+                        <pc type="supplied">,</pc>
+                    </l>
+                    <lb n="12"/>
+                    <l n="12" xml:id="edG_l_12">
+                        <w lemma="" type="" xml:id="edG_w_000078">Les</w>
+                        <w lemma="" type="" xml:id="edG_w_000079">i</w>
+                        <w lemma="" type="" xml:id="edG_w_000080">vendi</w>
+                        <pc type="supplied">,</pc>
+                        <w lemma="" type="" xml:id="edG_w_000081">ce</w>
+                        <w lemma="" type="" xml:id="edG_w_000082">sevent</w>
+                        <w lemma="" type="" xml:id="edG_w_000083">li</w>
+                        <w lemma="" type="" xml:id="edG_w_000084">auquant</w>
+                        <pc type="supplied">.</pc>
+                    </l>
+                    <lb n="13"/>
+                    <l n="13" xml:id="edG_l_13">
+                        <w lemma="" type="" xml:id="edG_w_000085">Cel</w>
+                        <w lemma="" type="" xml:id="edG_w_000086">jor</w>
+                        <w lemma="" type="" xml:id="edG_w_000087">méismes</w>
+                        <w lemma="" type="" xml:id="edG_w_000088" rend="elision">qu</w>
+                        <pc type="supplied">'</pc>
+                        <w lemma="" type="" xml:id="edG_w_000089">il</w>
+                        <w lemma="" type="" xml:id="edG_w_000090">furent</w>
+                        <w lemma="" type="" xml:id="edG_w_000091">combatant</w>
+                        <pc type="supplied">,</pc>
+                    </l>
+                    <lb n="14"/>
+                    <l n="14" xml:id="edG_l_14">
+                        <w lemma="" type="" xml:id="edG_w_000092">En</w>
+                        <w lemma="" type="" xml:id="edG_w_000093">i</w>
+                        <w lemma="" type="" xml:id="edG_w_000094">morut</w>
+                        <num><pc type="supplied">.</pc>
+                            <w lemma="" type="" xml:id="edG_w_000095">XXXm</w>
+                            <pc type="supplied">.</pc></num>
+                        <w lemma="" type="" xml:id="edG_w_000096">et</w>
+                        <pc type="supplied">.</pc>
+                        <num><w lemma="" type="" xml:id="edG_w_000097">VII</w>
+                            <pc type="supplied">.</pc></num>
+                        <w lemma="" type="" xml:id="edG_w_000098">cent</w>
+                    </l>
+                    <lb n="15"/>
+                    <l n="15" xml:id="edG_l_15">
+                        <w lemma="" type="" xml:id="edG_w_000099">De</w>
+                        <w lemma="" type="" xml:id="edG_w_000100">noz</w>
+                        <w lemma="" type="" xml:id="edG_w_000101">barons</w>
+                        <pc type="supplied">,</pc>
+                        <w lemma="" type="" xml:id="edG_w_000102">dont</w>
+                        <persName><w lemma="" type="" xml:id="edG_w_000103">Kalles</w></persName>
+                        <w lemma="" type="" xml:id="edG_w_000104">fu</w>
+                        <w lemma="" type="" xml:id="edG_w_000105">dolant</w>
+                        <pc type="supplied">.</pc>
+                    </l>
+                    <lb n="16"/>
+                    <l n="16" xml:id="edG_l_16">
+                        <w lemma="" type="" xml:id="edG_w_000106">Cil</w>
+                        <w lemma="" type="" xml:id="edG_w_000107">jugléour</w>
+                        <w lemma="" type="" xml:id="edG_w_000108" rend="elision">n</w>
+                        <pc type="supplied">'</pc>
+                        <w lemma="" type="" xml:id="edG_w_000109">en</w>
+                        <w lemma="" type="" xml:id="edG_w_000110">dient</w>
+                        <w lemma="" type="" xml:id="edG_w_000111">tant</w>
+                        <w lemma="" type="" xml:id="edG_w_000112">ne</w>
+                        <w lemma="" type="" xml:id="edG_w_000113">quant</w>
+                        <pc type="supplied">;</pc>
+                    </l>
+                    <pb n="0216" facs="facsimile/0216.bin.png"/>
+                    <lb n="1"/>
+                    <l n="17" xml:id="edG_l_17">
+                        <w lemma="" type="" xml:id="edG_w_000114">Car</w>
+                        <w lemma="" type="" xml:id="edG_w_000115">il</w>
+                        <w lemma="" type="" xml:id="edG_w_000116">ne</w>
+                        <w lemma="" type="" xml:id="edG_w_000117">sevent</w>
+                        <w lemma="" type="" xml:id="edG_w_000118">le</w>
+                        <w lemma="" type="" xml:id="edG_w_000119">grant</w>
+                        <w lemma="" type="" xml:id="edG_w_000120">encombrement</w>
+                    </l>
+                    <lb n="2"/>
+                    <l n="18" xml:id="edG_l_18">
+                        <w lemma="" type="" xml:id="edG_w_000121" rend="elision">Qu</w>
+                        <pc type="supplied">'</pc>
+                        <w lemma="" type="" xml:id="edG_w_000122">avint</w>
+                        <w lemma="" type="" xml:id="edG_w_000123">à</w>
+                        <persName><w lemma="" type="" xml:id="edG_w_000124">Kalle</w></persName>
+                        <pc type="supplied">,</pc>
+                        <w lemma="" type="" xml:id="edG_w_000125">que</w>
+                        <persName><w lemma="" type="" xml:id="edG_w_000126">Dex</w></persName> 
+                        <w lemma="" type="" xml:id="edG_w_000127">parama</w>
+                        <w lemma="" type="" xml:id="edG_w_000128">tant</w>
+                    </l>
+                    <lb n="3"/>
+                    <l n="19" xml:id="edG_l_19">
+                        <w lemma="" type="" xml:id="edG_w_000129" rend="elision">Qu</w>
+                        <pc type="supplied">'</pc>
+                        <w lemma="" type="" xml:id="edG_w_000130">il</w>
+                        <w lemma="" type="" xml:id="edG_w_000131">fist</w>
+                        <w lemma="" type="" xml:id="edG_w_000132">miracles</w>
+                        <w lemma="" type="" xml:id="edG_w_000133">por</w>
+                        <w lemma="" type="" xml:id="edG_w_000134">lui</w>
+                        <w lemma="" type="" xml:id="edG_w_000135">en</w>
+                        <w lemma="" type="" xml:id="edG_w_000136">son</w>
+                        <w lemma="" type="" xml:id="edG_w_000137">vivant</w>
+                        <pc type="supplied">.</pc>
+                    </l>
+                </lem>
+                <rdg wit="#b">
+                    <lb n="4"/>
+                        <l n="20" xml:id="edG_l_20">
+                            <w lemma="" type="" xml:id="edG_w_000138">Ki</w>
+                            <w lemma="" type="" xml:id="edG_w_000139">volt</w> 
+                            <w lemma="" type="" xml:id="edG_w_000140">oïr</w>
+                            <w lemma="" type="" xml:id="edG_w_000141">chançun</w>
+                            <w lemma="" type="" xml:id="edG_w_000142">de</w>
+                            <w lemma="" type="" xml:id="edG_w_000143">beau</w>
+                            <w lemma="" type="" xml:id="edG_w_000144">semblant</w>
+                            <pc type="supplied">,</pc>
+                        </l>
+                    <lb n="5"/>
+                        <l n="21" xml:id="edG_l_21">
+                            <w lemma="" type="" xml:id="edG_w_000145">Dunt</w>
+                            <w lemma="" type="" xml:id="edG_w_000146">bien</w>
+                            <w lemma="" type="" xml:id="edG_w_000147">sunt</w>
+                            <w lemma="" type="" xml:id="edG_w_000148">fait</w> 
+                            <w lemma="" type="" xml:id="edG_w_000149">les</w>
+                            <w lemma="" type="" xml:id="edG_w_000150">vers</w> 
+                            <w lemma="" type="" xml:id="edG_w_000151">par</w> 
+                            <w lemma="" type="" xml:id="edG_w_000152">consonant</w>
+                            <pc type="supplied">,</pc>
+                        </l>
+                    <lb n="6"/>
+                        <l n="22" xml:id="edG_l_22">
+                            <w lemma="" type="" xml:id="edG_w_000153">Ore</w>
+                            <w lemma="" type="" xml:id="edG_w_000154">laist</w> 
+                            <w lemma="" type="" xml:id="edG_w_000155">la</w> 
+                            <w lemma="" type="" xml:id="edG_w_000156">noise</w>
+                            <pc type="supplied">,</pc> 
+                            <w lemma="" type="" xml:id="edG_w_000157">si</w>
+                            <w lemma="" type="" xml:id="edG_w_000158">se</w> 
+                            <w lemma="" type="" xml:id="edG_w_000159">treie</w>
+                            <w lemma="" type="" xml:id="edG_w_000160">avant</w>
+                            <pc type="supplied">:</pc>
+                        </l>
+                    <lb n="7"/>
+                        <l n="23" xml:id="edG_l_23">
+                            <w lemma="" type="" xml:id="edG_w_000161">Dirun</w> 
+                            <w lemma="" type="" xml:id="edG_w_000162">la</w> 
+                            <w lemma="" type="" xml:id="edG_w_000163">flur</w>
+                            <w lemma="" type="" xml:id="edG_w_000164">de</w> 
+                            <w lemma="" type="" xml:id="edG_w_000165">la</w>
+                            <w lemma="" type="" xml:id="edG_w_000166">geste</w>
+                            <w lemma="" type="" xml:id="edG_w_000167">vallant</w>
+                        </l>
+                    <lb n="8"/>
+                        <l n="24" xml:id="edG_l_24">
+                            <w lemma="" type="" xml:id="edG_w_000168">Del</w> 
+                            <w lemma="" type="" xml:id="edG_w_000169">fiz</w>
+                            <w lemma="" type="" xml:id="edG_w_000170">Pepin</w>
+                            <pc type="supplied">,</pc> 
+                            <w lemma="" type="" xml:id="edG_w_000171">le</w>
+                            <w lemma="" type="" xml:id="edG_w_000172">noble</w> 
+                            <w lemma="" type="" xml:id="edG_w_000173">combatant</w>
+                            <pc type="supplied">,</pc>
+                        </l>
+                    <lb n="9"/>
+                        <l n="25" xml:id="edG_l_25">
+                            <w lemma="" type="" xml:id="edG_w_000174">Des</w> 
+                            <w lemma="" type="" xml:id="edG_w_000175">duze</w> 
+                            <w lemma="" type="" xml:id="edG_w_000176">pers</w>
+                            <pc type="supplied">,</pc> 
+                            <w lemma="" type="" xml:id="edG_w_000177">qui</w> 
+                            <w lemma="" type="" xml:id="edG_w_000178" rend="elision">s</w>
+                            <pc type="supplied">'</pc> 
+                            <w lemma="" type="" xml:id="edG_w_000179">entramerent</w> 
+                            <w lemma="" type="" xml:id="edG_w_000180">tant</w>
+                        </l>
+                    <lb n="10"/>
+                        <l n="26" xml:id="edG_l_26">
+                            <w lemma="" type="" xml:id="edG_w_000181" rend="elision">K</w>
+                            <pc type="supplied">'</pc>
+                            <w lemma="" type="" xml:id="edG_w_000182">unc</w>
+                            <w lemma="" type="" xml:id="edG_w_000183">ne</w> 
+                            <w lemma="" type="" xml:id="edG_w_000184">severerent</w>
+                            <pc type="supplied">,</pc> 
+                            <w lemma="" type="" xml:id="edG_w_000185" rend="elision">tresk</w>
+                            <pc type="supplied">'</pc>
+                            <w lemma="" type="" xml:id="edG_w_000186">à</w> 
+                            <w lemma="" type="" xml:id="edG_w_000187">un</w> 
+                            <w lemma="" type="" xml:id="edG_w_000188">jor</w> 
+                            <w lemma="" type="" xml:id="edG_w_000189">pesant</w>
+                        </l>
+                    <lb n="11"/>
+                        <l n="27" xml:id="edG_l_27">
+                            <w lemma="" type="" xml:id="edG_w_000190">Ke</w>
+                            <w lemma="" type="" xml:id="edG_w_000191">Guenes</w> 
+                            <w lemma="" type="" xml:id="edG_w_000192">les</w> 
+                            <w lemma="" type="" xml:id="edG_w_000193">traï</w>
+                            <pc type="supplied">,</pc> 
+                            <w lemma="" type="" xml:id="edG_w_000194">od</w> 
+                            <w lemma="" type="" xml:id="edG_w_000195">la</w>
+                            <w lemma="" type="" xml:id="edG_w_000196">salvage</w> 
+                            <w lemma="" type="" xml:id="edG_w_000197">gent</w>
+                            <pc type="supplied">.</pc>
+                        </l>
+                    <lb n="12"/>
+                        <l n="28" xml:id="edG_l_28">
+                            <w lemma="" type="" xml:id="edG_w_000198">Un</w> 
+                            <w lemma="" type="" xml:id="edG_w_000199">jor</w>
+                            <w lemma="" type="" xml:id="edG_w_000200">mururent</w> 
+                            <w lemma="" type="" xml:id="edG_w_000201">vint</w> 
+                            <w lemma="" type="" xml:id="edG_w_000202">millier</w>
+                            <w lemma="" type="" xml:id="edG_w_000203">et</w>
+                            <w lemma="" type="" xml:id="edG_w_000204">set</w>
+                            <w lemma="" type="" xml:id="edG_w_000205">cent</w>
+                        </l>
+                    <lb n="13"/>
+                        <l n="29" xml:id="edG_l_29">
+                            <w lemma="" type="" xml:id="edG_w_000206">De</w> 
+                            <w lemma="" type="" xml:id="edG_w_000207">cel</w>
+                            <w lemma="" type="" xml:id="edG_w_000208">barnage</w>
+                            <pc type="supplied">,</pc> 
+                            <w lemma="" type="" xml:id="edG_w_000209">dunt</w>
+                            <w lemma="" type="" xml:id="edG_w_000210">Charles</w> 
+                            <w lemma="" type="" xml:id="edG_w_000211">ot</w> 
+                            <w lemma="" type="" xml:id="edG_w_000212">doel</w> 
+                            <w lemma="" type="" xml:id="edG_w_000213">grant</w>
+                            <pc type="supplied">.</pc>
+                        </l>
+                    <lb n="14"/>
+                        <l n="30" xml:id="edG_l_30">
+                            <w lemma="" type="" xml:id="edG_w_000214">Cil</w> 
+                            <w lemma="" type="" xml:id="edG_w_000215">jugléor</w>
+                            <w lemma="" type="" xml:id="edG_w_000216" rend="elision">n</w>
+                            <pc type="supplied">'</pc>
+                            <w lemma="" type="" xml:id="edG_w_000217">en</w> 
+                            <w lemma="" type="" xml:id="edG_w_000218">dient</w> 
+                            <w lemma="" type="" xml:id="edG_w_000219">tant</w> 
+                            <w lemma="" type="" xml:id="edG_w_000220">ne</w> 
+                            <w lemma="" type="" xml:id="edG_w_000221">quant</w> 
+                            <pc type="supplied">;</pc>
+                        </l>
+                    <lb n="15"/>
+                        <l n="31" xml:id="edG_l_31">
+                            <w lemma="" type="" xml:id="edG_w_000222">Tuit</w> 
+                            <w lemma="" type="" xml:id="edG_w_000223" rend="elision">l</w>
+                            <pc type="supplied">'</pc>
+                            <w lemma="" type="" xml:id="edG_w_000224">ont</w> 
+                            <w lemma="" type="" xml:id="edG_w_000225">leissé</w>
+                            <pc type="supplied">,</pc>
+                            <w lemma="" type="" xml:id="edG_w_000226" rend="elision">k</w>
+                            <pc type="supplied"/>
+                            <w lemma="" type="" xml:id="edG_w_000227">il</w> 
+                            <w lemma="" type="" xml:id="edG_w_000228">ne</w>
+                            <w lemma="" type="" xml:id="edG_w_000229">sevent</w>
+                            <w lemma="" type="" xml:id="edG_w_000230">nient</w>
+                            <pc type="supplied">.</pc>
+                        </l>
+                </rdg>
+                <note resp="#Guessard #Michelant">
+                    <p>Voici le début du poëme dans le manuscrit b :</p>
+                    <q rend="block">
+                        <lb n="16"/>Ki volt oïr chançun de beau semblant,
+                        <lb n="17"/>Dunt bien sunt fait les vers par consonant,
+                        <lb n="18"/>Ore laist la noise, si se treie avant :
+                        <lb n="19"/>Dirun la flur de la geste vallant
+                        <lb n="20"/>Del fiz Pepin, le noble combatant,
+                        <lb n="21"/>Des duze pers, qui s entramerent tant
+                        <lb n="22"/>K'unc ne severerent, tresk'à un jor pesant
+                        <lb n="23"/>Ke Guenes les traï, od la salvage gent.
+                        <lb n="24"/>Un jor mururent vint millier et set cent
+                        <lb n="25"/>De cel barnage, dunt Charles ot doel grant.
+                        <lb n="26"/>Cil jugléor n'en dient tant ne quant ;
+                        <lb n="27"/>Tuit l'ont leissé, k'il ne sevent nient.
+                    </q>
+                </note> 
+            </app> 
+            
+        </lg>
+    </body>
+    </text>
+</TEI>

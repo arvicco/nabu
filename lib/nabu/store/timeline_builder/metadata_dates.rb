@@ -306,6 +306,10 @@ module Nabu
           "ganjoor" => :structured, # P153: the poet's life from the site's poets list (lunar-Hijri
           #                           birth..death → CE), class composition; place = the poet's
           #                           death place toponym (name + coordinates)
+          "geste" => :structured, # each poem's composition date from the TEI header (the DEAF's
+          #                         dateComposition, else the editors' untyped <creation> date),
+          #                         class composition; place = the one region a lieuComposition
+          #                         names (Picardie, Champagne, Lorraine …), else none
           "glaux" => :signed_bounds_keys,
           "gregobase" => :structured, # the chant's source books: a manuscript witness's own
           #                             period (Hartker c. 990-1000; class-less), else the printed
