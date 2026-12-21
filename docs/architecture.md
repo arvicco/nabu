@@ -295,6 +295,14 @@ place_index_names(gazetteer, place_id, name_key)
    -- index (Pleiades.load_default(catalog:)) and fall back to the direct
    -- dump load while it is underived — an empty table never reads as an
    -- empty gazetteer.
+   -- The card's three holdings lanes read partial indexes (migration
+   -- 060), never the documents table: documents_place_pleiades_index
+   -- (the captured $.place.pleiades), documents_findspot_text_index (the
+   -- lowercased findspot texts of id-less documents — the unlinked tail's
+   -- substring match scans this narrow index, ~30 MB) and
+   -- document_axes_place_ref_index (place_ref, document_id). Each lane
+   -- reads its table alone and resolves source slugs after: joined to
+   -- sources, the planner walked every document source by source.
 place_crosswalk(source, gazetteer_a, id_a, gazetteer_b, id_b, ...)
    -- P63-5 (migration 026): asserted equivalences BETWEEN gazetteer
    -- namespaces, as DATA with provenance — never inferred; each
