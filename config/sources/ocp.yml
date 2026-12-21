@@ -20,7 +20,10 @@ ocp:
   # XML files in static/docs/ — Creative Commons Attribution 4.0
   # International (CC BY 4.0) … with attribution to the Online Critical
   # Pseudepigrapha and the individual editor named in each document's
-  # header metadata" → attribution.
+  # header metadata" → attribution. ApDan_TEI.xml (CC BY-NC 4.0 in its own
+  # header) is the lemmatized, morphology-tagged twin of ApDan.xml: its
+  # 2,150 words ride urn:nabu:ocp:apdan.greek's 170 passages as "tokens",
+  # and that one document carries class nc (license_override).
   # EXPECT (dry parse of the master tree, commit bb8b0565, 2026-12-20):
   # 68 top-level XML files = upstream's reader index of 67 + ApDan_TEI.xml;
   # 61 books → 143 documents / 15,175 passages, 0 errors (grc 110, lat 22,

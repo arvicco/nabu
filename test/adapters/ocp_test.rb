@@ -17,7 +17,8 @@ require "fileutils"
 # the Testament of Abraham and its twin TAbA.xml, Psalm 151 (a polyglot),
 # Theophilus (Greek and English in one version), the Citharismus (the
 # second dialect), the Death of Joseph (a TEI diplomatic transcription),
-# and the rejected grains: ApDan_TEI.xml, tei/, drafts/, backups/.
+# the Apocalypse of Daniel with its lemmatized twin ApDan_TEI.xml (a token
+# layer, not a document), and the rejected grains: tei/, drafts/, backups/.
 class OcpTest < Minitest::Test
   include AdapterConformance
   include StoreTestDB
@@ -35,6 +36,7 @@ class OcpTest < Minitest::Test
   THEOPH = "urn:nabu:ocp:theoph.greek-and-english.grc"
   CITH = "urn:nabu:ocp:cithdavid.citharismus-regis-david-contra-daemonium-saulis-latin"
   DEATHJOS = "urn:nabu:ocp:deathjos.diplomatic"
+  APDAN = "urn:nabu:ocp:apdan.greek"
 
   def conformance_adapter = KLASS.new
 
@@ -67,7 +69,7 @@ class OcpTest < Minitest::Test
   def test_discover_yields_one_document_per_source_version_and_language
     assert_equal [ENOCH_GEZ, ENOCH_LAT, ENOCH_GRC, QUMRAN_4Q548,
                   "urn:nabu:ocp:adameve.greek", "urn:nabu:ocp:adameve.latin-meyer",
-                  "urn:nabu:ocp:adameve.latin-mozley", CITH, DEATHJOS,
+                  "urn:nabu:ocp:adameve.latin-mozley", APDAN, CITH, DEATHJOS,
                   "#{PS151}.hbo", "#{PS151}.grc", "#{PS151}.lat", PSSSOL,
                   "urn:nabu:ocp:tabr.recension-a", "urn:nabu:ocp:tabr.recension-b", THEOPH],
                  adapter.discover(FIXTURES).map(&:id)
@@ -84,7 +86,7 @@ class OcpTest < Minitest::Test
       "static/docs/tei/Theoph.xml: TEI export of a grammateus file (the rejected serialization)",
       "static/docs/drafts/4Q548.xml: upstream draft (work in progress)",
       "static/docs/backups/TAdam.xml.bak: upstream backup copy",
-      "static/docs/ApDan_TEI.xml: not a grammateus edition (root <TEI> — a TEI serialization or draft)",
+      "static/docs/ApDan_TEI.xml: the lemmatized twin of ApDan.xml — its tokens ride #{APDAN} as a token layer",
       "static/docs/TAbA.xml: twin of TAbr.xml (the same version, served again)"
     ], skips.notes
     assert_equal 5, skips.skipped_by_rule
@@ -125,6 +127,60 @@ class OcpTest < Minitest::Test
                    "raw" => "Date: late 14th or early 15th century (Isaac 1990).",
                    "basis" => "header", "class" => "artifact" }, meta["date"])
     assert_equal %w[translation], meta["translations"]
+  end
+
+  # -- the lemmatized twin (ApDan_TEI.xml): a gold token layer -----------------
+
+  def test_the_tagged_twin_tokens_ride_the_held_greek_text
+    apdan = parsed(APDAN)
+    first = passage(apdan, "#{APDAN}:2.1")
+    assert_equal "Καὶ κατασφάξουσιν οὗτοι πάντες πλῆθος τῶν Ῥωμαίων.", first.text
+    assert_equal 7, first.annotations["tokens"].size
+    assert_equal({ "form" => "κατασφάξουσιν", "lemma" => "κατασφάζω", "pos" => "verb", "msd" => "VFAI3P" },
+                 first.annotations["tokens"][1])
+    lemmas = passage(apdan, "#{APDAN}:2.2").annotations["tokens"].map { |token| token["lemma"] }
+    assert_equal %w[καί ἀποσυνάγω πρός ὁ θάλασσα], lemmas
+  end
+
+  def test_a_verse_the_twin_does_not_carry_has_no_tokens
+    assert_nil passage(parsed(APDAN), "#{APDAN}:2.3").annotations["tokens"]
+  end
+
+  def test_the_twin_makes_the_document_non_commercial_and_credits_its_taggers
+    apdan = parsed(APDAN)
+    assert_equal "nc", apdan.license_override
+    layer = apdan.metadata.fetch("token_layer")
+    assert_equal "ApDan_TEI.xml", layer["file"]
+    assert_equal "Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)", layer["licence"]
+    assert_equal "Ken M. Penner", layer["annotator"]
+    assert_match(/Old Testament Greek Pseudepigrapha with Morphology/, layer["source"])
+    assert_equal [2, 12, 0], layer.values_at("passages", "tokens", "mismatched")
+  end
+
+  def test_a_verse_whose_words_disagree_with_the_twin_keeps_no_tokens
+    Dir.mktmpdir do |dir|
+      docs = File.join(dir, "static", "docs")
+      FileUtils.mkdir_p(docs)
+      FileUtils.cp(File.join(DOCS, "ApDan.xml"), docs)
+      twin = File.read(File.join(DOCS, "ApDan_TEI.xml")).sub(">θάλασσαν<", ">γῆν<")
+      File.write(File.join(docs, "ApDan_TEI.xml"), twin)
+      apdan = adapter.parse(ref_for(APDAN, dir))
+      assert_nil passage(apdan, "#{APDAN}:2.2").annotations["tokens"]
+      refute_nil passage(apdan, "#{APDAN}:2.1").annotations["tokens"]
+      assert_equal [1, 1], apdan.metadata.fetch("token_layer").values_at("passages", "mismatched")
+    end
+  end
+
+  def test_without_the_twin_the_document_keeps_the_repository_licence
+    Dir.mktmpdir do |dir|
+      docs = File.join(dir, "static", "docs")
+      FileUtils.mkdir_p(docs)
+      FileUtils.cp(File.join(DOCS, "ApDan.xml"), docs)
+      apdan = adapter.parse(ref_for(APDAN, dir))
+      assert_nil apdan.license_override
+      assert_nil apdan.metadata["token_layer"]
+      assert_nil passage(apdan, "#{APDAN}:2.1").annotations["tokens"]
+    end
   end
 
   def test_a_twin_is_discovered_when_its_combined_file_is_gone
@@ -304,10 +360,10 @@ class OcpTest < Minitest::Test
     source = Nabu::Store::Source.create(slug: "ocp", name: "OCP", adapter_class: KLASS.name,
                                         license_class: "attribution")
     first = Nabu::Store::Loader.new(db: db, source: source).load_from(KLASS.new, workdir: FIXTURES)
-    assert_equal 16, first.added
+    assert_equal 17, first.added
     passages = db[:passages].count
     second = Nabu::Store::Loader.new(db: db, source: source).load_from(KLASS.new, workdir: FIXTURES)
-    assert_equal [0, 16], [second.added, second.skipped]
+    assert_equal [0, 17], [second.added, second.skipped]
     assert_equal passages, db[:passages].count
   ensure
     db&.disconnect

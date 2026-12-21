@@ -3,6 +3,7 @@
 require "json"
 
 require_relative "ocp_tei_transcription"
+require_relative "ocp_tagged_twin"
 
 module Nabu
   module Adapters
@@ -76,8 +77,13 @@ module Nabu
     # - <Work>.xml whose root is TEI with no diplomatic transcription:
     #   ApDan_TEI.xml (the Apocalypse of Daniel lemmatized from Lexham's Old
     #   Testament Greek Pseudepigrapha with Morphology, its own header CC
-    #   BY-NC 4.0). Rejected by rule: its text is ApDan.xml's, held; its
-    #   lemma and morphology tags would be a token layer, not a document.
+    #   BY-NC 4.0). Not a document — its text is ApDan.xml's, word for word
+    #   in all 170 verses — but TAKEN as a layer (Nabu::Adapters::
+    #   OcpTaggedTwin): its 2,150 words, each with lemma, part of speech and
+    #   morphology tag, ride the Greek version's passages as "tokens" (the
+    #   lemma index's gold tier), and that document takes the twin's
+    #   non-commercial class (license_override "nc"). Counted in
+    #   #discovery_skips as the layer it is.
     # - tei/<Work>.xml — the TEI export of each grammateus file (67 files);
     #   drafts/ (work in progress) and backups/ (*.bak): rejected by rule,
     #   counted in #discovery_skips.
@@ -94,8 +100,8 @@ module Nabu
     # with an empty base text mint nothing. DeathJos.xml adds one document
     # (gez) of 27 column passages, 14 of them translated (dry parse,
     # 2026-12-21): 144 documents, 15,202 passages. Skipped by rule: the 5
-    # twins, ApDan_TEI.xml, TJob's empty Coptic version, and 127 files
-    # under tei/ (67), drafts/ and backups/.
+    # twins, ApDan_TEI.xml (a token layer, above), TJob's empty Coptic
+    # version, and 127 files under tei/ (67), drafts/ and backups/.
     #
     # == Text and apparatus
     #
@@ -420,11 +426,13 @@ module Nabu
         return transcription(path).build(document_ref.id) if tei?(path)
 
         book = read_book(path)
-        entry = plan(book, work_of(path)).find { |candidate| candidate.fetch(:urn) == document_ref.id }
+        entries = plan(book, work_of(path))
+        entry = entries.find { |candidate| candidate.fetch(:urn) == document_ref.id }
         raise Nabu::ParseError, "#{path}: no version answers to #{document_ref.id}" unless entry
 
         intro = intros(File.dirname(path))[File.basename(path)]
-        DocumentBuilder.new(book, entry, work: work_of(path), path: path, intro: intro).build
+        DocumentBuilder.new(book, entry, work: work_of(path), path: path, intro: intro,
+                                         twin: twin_for(path, entry, entries)).build
       end
 
       def fetch(workdir, progress: nil, force: false)
@@ -440,9 +448,38 @@ module Nabu
         Dir.glob(File.join(workdir, DOCS_DIR, "*.xml")).reject { |path| file_skip_reason(path) }
       end
 
+      # The tagged twin whose tokens ride +entry+ (class note), or nil: the
+      # twin of the entry's work in its language, when that language names
+      # one version only (a twin tags one text).
+      def twin_for(path, entry, entries)
+        language = entry.fetch(:language)
+        return nil unless entries.one? { |candidate| candidate.fetch(:language) == language }
+
+        OcpTaggedTwin.for(File.dirname(path), work: work_of(path), language: language)
+      end
+
+      # The skip note of a tagged twin whose edition is present, or nil.
+      def tagged_twin_note(path)
+        name = File.basename(path)
+        work = OcpTaggedTwin.edition_of(name) or return nil
+        edition = File.join(File.dirname(path), "#{work}.xml")
+        return nil unless File.file?(edition)
+
+        language = OcpTaggedTwin::TWINS.fetch(name).fetch(:language)
+        book = book_at(edition)
+        entry = book && plan(book, work).find { |candidate| candidate.fetch(:language) == language }
+        target = entry ? entry.fetch(:urn) : "#{work}.xml"
+        "the lemmatized twin of #{work}.xml — its tokens ride #{target} as a token layer"
+      rescue Nabu::ParseError
+        nil
+      end
+
       # Why a top-level XML file is not an edition (class note), or nil.
       def file_skip_reason(path)
         name = File.basename(path)
+        twin_note = tagged_twin_note(path)
+        return twin_note if twin_note
+
         main = TWINS[name]
         if main && File.file?(File.join(File.dirname(path), main))
           return "twin of #{main} (the same version, served again)"
@@ -545,7 +582,8 @@ module Nabu
       # One document from one planned entry (class note: text, apparatus,
       # translations, dates, rights).
       class DocumentBuilder
-        def initialize(book, entry, work:, path:, intro:)
+        def initialize(book, entry, work:, path:, intro:, twin: nil)
+          @twin = twin
           @book = book
           @entry = entry
           @version = entry.fetch(:version)
@@ -566,7 +604,8 @@ module Nabu
           raise Nabu::DocumentSkipped.new("#{@path}: #{EMPTY_TEXT}", reason: EMPTY_TEXT) if passages.empty?
 
           document = Nabu::Document.new(urn: @entry.fetch(:urn), language: @language, canonical_path: @path,
-                                        title: title, metadata: metadata(translations))
+                                        title: title, metadata: metadata(translations),
+                                        license_override: token_layer? ? @twin.license_class : nil)
           passages.each { |passage| document << passage }
           document
         end
@@ -628,9 +667,36 @@ module Nabu
 
           @counts["variant_readings"] += variants.size
           @counts["apparatus_units"] += variants.map { |variant| variant["unit"] }.uniq.size
+          annotations = annotations(path, variants, translations, in_version)
+          twin_tokens(ref_segment(path), text)&.then { |tokens| annotations["tokens"] = tokens }
           Nabu::Passage.new(urn: "#{@entry.fetch(:urn)}:#{ref_segment(path)}", language: @language, text: text,
-                            annotations: annotations(path, variants, translations, in_version),
-                            sequence: sequence)
+                            annotations: annotations, sequence: sequence)
+        end
+
+        # The tagged twin's tokens for one passage (class note), counted.
+        def twin_tokens(ref, text)
+          return nil unless @twin&.verses&.key?(ref)
+
+          tokens = @twin.tokens_for(ref, text)
+          if tokens
+            @counts["twin_passages"] += 1
+            @counts["twin_tokens"] += tokens.size
+          else
+            @counts["twin_mismatched"] += 1
+          end
+          tokens
+        end
+
+        def token_layer? = @counts["twin_passages"].positive?
+
+        # The token layer's provenance (class note), when the twin tagged
+        # any passage.
+        def token_layer
+          return nil unless token_layer?
+
+          { "file" => File.basename(@twin.path), "licence" => @twin.licence, "annotator" => @twin.annotator,
+            "source" => @twin.source, "passages" => @counts["twin_passages"], "tokens" => @counts["twin_tokens"],
+            "mismatched" => @counts["twin_mismatched"] }.compact
         end
 
         def annotations(path, variants, translations, in_version)
@@ -718,6 +784,7 @@ module Nabu
             "variant_readings" => @counts["variant_readings"],
             "empty_refs" => @counts["empty_refs"],
             "rights_note" => rights_note,
+            "token_layer" => token_layer,
             "tlg" => TLG_WORKS[@entry.fetch(:urn).delete_prefix("urn:nabu:#{SLUG}:")]
           }.merge(dates).reject { |_, value| value.nil? || value == [] || value == "" }
         end
