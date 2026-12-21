@@ -84,21 +84,34 @@ module Nabu
                                               .limit(1).select_map(Sequel.lit("rowid")).empty?
         end
 
-        _count, max_id = Indexer.source_live_stats(catalog, slug)
-        return false if max_id.nil?
-
-        min_id = live_min_id(catalog, slug)
+        max_id = Indexer.source_max_live_passage_id(catalog, slug) or return false
+        min_id = span_floor_id(catalog, slug) or return false
         !fulltext[Indexer::TRIGRAM_TABLE].where(passage_id: min_id..max_id).limit(1).select_map(:passage_id).empty?
       end
 
-      def live_min_id(catalog, slug)
-        catalog[:passages]
-          .join(:documents, id: Sequel[:passages][:document_id])
-          .join(:sources, id: Sequel[:documents][:source_id])
-          .where(Sequel[:passages][:withdrawn] => false, Sequel[:documents][:withdrawn] => false)
-          .where(Sequel[:sources][:slug] => slug)
-          .min(Sequel[:passages][:id])
+      # The span's lower end without walking the source's passages: the
+      # first passage (live or withdrawn) of its oldest live document that
+      # holds one. It is never above the lowest LIVE passage id, by the
+      # loader's id discipline Indexer.source_max_live_passage_id rests on
+      # (a document's passages take their ids right after it, a revision's
+      # later still) — so the span can only be WIDER than the live one, a
+      # possible false "present", never a false alarm. Index lookups only.
+      def span_floor_id(catalog, slug)
+        source_id = catalog[:sources].where(slug: slug).get(:id) or return nil
+        documents = catalog[:documents].where(source_id: source_id, withdrawn: false).order(:id)
+        after = 0
+        loop do
+          ids = documents.where { id > after }.limit(FLOOR_PAGE).select_map(:id)
+          return nil if ids.empty?
+
+          ids.each do |document_id|
+            first = catalog[:passages].where(document_id: document_id).min(:id)
+            return first if first
+          end
+          after = ids.last
+        end
       end
+      FLOOR_PAGE = 50
     end
   end
 end

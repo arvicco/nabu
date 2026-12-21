@@ -6448,6 +6448,34 @@ class CLITest < Minitest::Test
     end
   end
 
+  # The freshness verdict compares each stamp with RECORDED state — the
+  # write-time live-passage count (source_aggregates) and the index-only
+  # newest live passage id — instead of counting every passage of every
+  # stamped source (75 s of the doctor's 57-118 s on the live library);
+  # a catalog without the aggregates still counts live.
+  def test_index_doctor_reads_slice_freshness_from_recorded_state
+    with_fuzzy_corpus do |config|
+      catalog = Nabu::Store.connect(config.catalog_path)
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+      Nabu::Store::Indexer.refresh_source!(catalog: catalog, fulltext: fulltext, slug: "pap",
+                                           fuzzy_slugs: ["pap"])
+      fulltext.disconnect
+      Nabu::Store::SourceStats.derive!(catalog, note: "test seed")
+      source_id = catalog[:sources].where(slug: "pap").get(:id)
+      assert_equal 1, catalog[:source_aggregates].where(source_id: source_id).update(passages_count: 99)
+      catalog.disconnect
+
+      out, = with_config(config) { run_cli(%w[index doctor]) }
+      assert_match(/pap: 1 rows @ .*STALE \(catalog holds 99\)/, out, "the recorded count, not a recount")
+
+      catalog = Nabu::Store.connect(config.catalog_path)
+      catalog.drop_table(:source_aggregates)
+      catalog.disconnect
+      out, = with_config(config) { run_cli(%w[index doctor]) }
+      assert_match(/pap: 1 rows @ .* · fresh/, out, "without the aggregates the doctor counts live")
+    end
+  end
+
   # -- nabu index refresh (P168) + the deferred-source doctor lines ----------
   # index_policy: deferred sources (paced-crawl citizens) skip the index at
   # sync time; `index refresh <slug>` runs the slice refresh explicitly.

@@ -543,9 +543,24 @@ module Nabu
         line = "#{slug}: #{stamp[:live_rows]} rows @ #{stamp[:finished_at]}"
         return line unless catalog
 
-        live, max_id = Nabu::Store::Indexer.source_live_stats(catalog, slug)
+        live, max_id = catalog_slice_state(catalog, slug)
         fresh = live == stamp[:live_rows] && max_id == stamp[:max_passage_id]
         "#{line}#{fresh ? ' · fresh' : "  ⚠ STALE (catalog holds #{live})"}"
+      end
+
+      # The catalog state a slice must match: [live passages, newest live
+      # passage id], from RECORDED state — the write-time count in
+      # source_aggregates (moved by the loader in the same transaction as
+      # the rows, the source_stats census rules) and the index-only newest
+      # live id. Counting every passage of every stamped source cost about
+      # 75 s on the live library. A catalog predating the aggregates table,
+      # or a source without a row there, counts live.
+      def catalog_slice_state(catalog, slug)
+        source_id = catalog[:sources].where(slug: slug).get(:id)
+        recorded = source_id && Nabu::Store::SourceAggregates.recorded_passages(catalog, source_id)
+        return Nabu::Store::Indexer.source_live_stats(catalog, slug) if recorded.nil?
+
+        [recorded, Nabu::Store::Indexer.source_max_live_passage_id(catalog, slug)]
       end
 
       def consolidate(fulltext, progress: nil)
