@@ -205,6 +205,18 @@ module Nabu
         # first destructive write — and never over a standing one (that
         # one is the last consistent point).
         write_census_baseline!(fulltext, slug, whole_ids) if bulk && !census_baseline?(fulltext, slug)
+        # The lemma surface-form table (Store::LemmaForms) moves by the
+        # same before/after delta as the census — except on the whole-
+        # contribution grain, which keeps no forms baseline: there it is
+        # flagged stale before the first destructive write, and readers
+        # use the live read until `nabu index maintain` re-derives it. An
+        # absent or already-stale table is left alone (never a delta over
+        # a wrong base).
+        if census_whole && LemmaForms.available?(fulltext)
+          StaleAggregates.mark!(fulltext, aggregate: LemmaForms::AGGREGATE, scope: "corpus",
+                                          reason: "#{slug}: whole-contribution slice (no forms baseline)")
+        end
+        forms_delta = !census_whole && LemmaForms.usable?(fulltext)
         mark_slice_pending!(fulltext, slug, shape: bulk ? "bulk" : "atomic")
         census_moves = nil
         if build_shadow
@@ -232,6 +244,7 @@ module Nabu
                   before = LemmaFrequencies.snapshot(fulltext, ids: ids)
                   before_stats = ReflexRootsIndexer.stats_snapshot(fulltext, ids: ids)
                 end
+                forms_before = LemmaForms.snapshot(fulltext, ids: ids) if forms_delta
                 # The postings decrements read the sidecar, so they are taken
                 # before its rows go (char_postings_basis).
                 # A sidecar diff that found landed unrecorded rows cannot
@@ -299,6 +312,10 @@ module Nabu
                       fulltext, before: before_stats, after: ReflexRootsIndexer.stats_snapshot(fulltext, ids: ids)
                     )
                   end
+                if forms_delta
+                  LemmaForms.apply_delta(fulltext, before: forms_before,
+                                                   after: LemmaForms.snapshot(fulltext, ids: ids))
+                end
                 if healing && prior_shape.nil? && !census_whole && lemmas_changed
                   # A crash of unrecorded shape (a marker minted before shapes
                   # were) may have drifted the census beyond this source's
@@ -306,6 +323,10 @@ module Nabu
                   # owed to the maintenance rail.
                   StaleAggregates.mark!(fulltext, aggregate: CENSUS_AGGREGATE, scope: "corpus",
                                                   reason: "#{slug}: heal over a pending marker of unrecorded shape")
+                  if LemmaForms.available?(fulltext)
+                    StaleAggregates.mark!(fulltext, aggregate: LemmaForms::AGGREGATE, scope: "corpus",
+                                                    reason: "#{slug}: heal over a pending marker of unrecorded shape")
+                  end
                 end
                 # The cjk lane is REBUILD-CADENCE (2026-11-11 ruling): no
                 # slice or delta write here for a source IN its built scope —

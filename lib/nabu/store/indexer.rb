@@ -53,11 +53,13 @@ module Nabu
     #
     # Shape decisions:
     #
-    # - A PLAIN table with a real SQL index on lemma_folded, not FTS: a lemma
-    #   is an atomic dictionary-form key looked up by exact equality (after
-    #   folding), so a B-tree index answers it directly — FTS tokenization
-    #   would add machinery for phrase/prefix semantics lemma search does not
-    #   have.
+    # - A PLAIN table with a real SQL index led by lemma_folded, not FTS: a
+    #   lemma is an atomic dictionary-form key looked up by exact equality
+    #   (after folding), so a B-tree index answers it directly — FTS
+    #   tokenization would add machinery for phrase/prefix semantics lemma
+    #   search does not have. The index is the postings index
+    #   (lemma_folded, tier, passage_id, language) — LEMMA_POSTINGS_INDEX
+    #   note — so a page is read in hit order straight off the index.
     # - One row per (passage, folded lemma), NOT per token: a search hit is a
     #   passage, so hit-shaped rows need no query-time GROUP BY, and the
     #   distinct pristine surface forms attesting the lemma in that passage
@@ -766,6 +768,9 @@ module Nabu
           # over the now-indexed lemma table (vocab's denominator + etym's
           # per-reflex counts read it instead of re-aggregating per query).
           LemmaFrequencies.rebuild!(fulltext)
+          # The lemma surface-form table (Store::LemmaForms), from the
+          # same freshly-built lemma rows.
+          LemmaForms.rebuild!(fulltext)
         end
         timed(profile, :trigram) do
           rebuild_trigram!(catalog: catalog, fulltext: fulltext, fuzzy_slugs: Array(fuzzy_slugs))
@@ -1022,16 +1027,31 @@ module Nabu
           Integer :passage_id, null: false
           String :language, null: false
           String :surface_forms, null: false
-          # The per-row lemma tier (P26-0, class note): "gold" | "silver".
-          # No index — tier is always a residual filter AFTER an indexed
-          # lemma_folded/passage_id/language equality.
+          # The per-row lemma tier (P26-0, class note): "gold" | "silver" |
+          # "equivalence". The postings index's second column (below).
           String :tier, null: false
         end
       end
 
+      # The lemma postings index: (lemma_folded, tier, passage_id,
+      # language). It replaced the single-column lemma_folded index: that
+      # one made every lemma read visit EVERY table row of the lemma's
+      # range (λέγω: 175,000 rows scattered over the table — 2–7 s cold)
+      # just to sort them by tier and passage and keep the first page.
+      # Here one (lemma, tier) range is already in passage order, so a
+      # page is the first N index entries, and the candidate reads
+      # (passage id + tier, the language conjunct) never touch the table.
+      # lemma_folded stays leftmost, so every lemma-equality reader keeps
+      # its range. About 1–1.5 GB more than the old index on 76M rows.
+      LEMMA_POSTINGS_INDEX = :passage_lemmas_postings_index
+      LEMMA_POSTINGS_COLUMNS = %i[lemma_folded tier passage_id language].freeze
+      # The single-column index the postings index replaced — still on a
+      # fulltext file built before it, until the next full rebuild.
+      LEGACY_LEMMA_INDEX = :passage_lemmas_lemma_folded_index
+
       # Build the lemma table's three deferred secondary indexes (P36-2) over
       # the now-populated table, in one sorted pass each:
-      # - lemma_folded: the primary lemma-search key.
+      # - the postings index (LEMMA_POSTINGS_INDEX note): the lemma-search key.
       # - passage_id: the passage key (P15-1 introduced it as a urn index) —
       #   the lemma-aware second signals (parallels' rare-lemma co-occurrence,
       #   cognate-in-parallel, design §6), the sync slice delete, the
@@ -1042,9 +1062,17 @@ module Nabu
       #   per card). All rebuilt with the table (never migrated — the fulltext
       #   db is derived-of-derived; class note).
       def create_lemma_indexes(fulltext)
-        fulltext.add_index(LEMMA_TABLE, :lemma_folded)
+        fulltext.add_index(LEMMA_TABLE, LEMMA_POSTINGS_COLUMNS, name: LEMMA_POSTINGS_INDEX)
         fulltext.add_index(LEMMA_TABLE, :passage_id)
         fulltext.add_index(LEMMA_TABLE, :language)
+      end
+
+      # Whether the live lemma table carries the postings index — the
+      # readers' feature detect (Query::LemmaSearch): without it (a file
+      # built before it) they keep the one-read path the old index served.
+      # One PRAGMA index_list read.
+      def lemma_postings_index?(fulltext)
+        fulltext.table_exists?(LEMMA_TABLE) && fulltext.indexes(LEMMA_TABLE).key?(LEMMA_POSTINGS_INDEX)
       end
 
       # P87-2: the bulk-apply window — drop the three lemma indexes, run
@@ -1059,9 +1087,12 @@ module Nabu
         create_lemma_indexes(fulltext)
       end
 
+      # Drops the legacy lemma_folded index too, so a cycle on a file built
+      # before the postings index leaves it in the new shape.
       def drop_lemma_indexes(fulltext)
-        %i[lemma_folded passage_id language].each do |column|
-          fulltext.drop_index(LEMMA_TABLE, column)
+        [[LEMMA_POSTINGS_COLUMNS, LEMMA_POSTINGS_INDEX], [:lemma_folded, LEGACY_LEMMA_INDEX],
+         [:passage_id, nil], [:language, nil]].each do |columns, name|
+          fulltext.drop_index(LEMMA_TABLE, columns, **(name ? { name: name } : {}))
         rescue Sequel::DatabaseError
           nil # a prior interrupted cycle may have left this one missing
         end
@@ -1265,3 +1296,4 @@ require_relative "indexer/signs"
 require_relative "indexer/stage_stamps"
 require_relative "indexer/clarify"
 require_relative "indexer/write_path"
+require_relative "lemma_forms"

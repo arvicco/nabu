@@ -619,6 +619,23 @@ belongs in a loader/rebuild-maintained projection, not in a query.
 fulltext.sqlite3 (so it is index-maintained, not migrated), read by `vocab`'s
 log-odds denominator (17.9s → ms) and `etym`'s per-reflex attestation counts
 (9.0s: the per-language passage_lemmas scan the planner picked, gone).
+`lemma_forms` follows the same pattern — per folded lemma its folded surface
+forms with passage counts (primary key (lemma_folded, form_folded), WITHOUT
+ROWID), derived by `Indexer.rebuild!` beside `lemma_frequencies`, moved by the
+sync slice's before/after delta at the same passage-keyed grain (flagged stale
+in `stale_aggregates` on the whole-contribution grain, re-derived by `nabu
+index maintain`), incremented by the silver projection. It serves the
+`search --lemma X --near Y` anchor expansion, which otherwise read every
+passage_lemmas row of the lemma (λέγω: 175,000 rows). Readers fall back to
+that live read while the table is absent or stale; it is not an
+incremental-readiness prerequisite. The lemma table's search key is the
+postings index `(lemma_folded, tier, passage_id, language)`
+(`Indexer::LEMMA_POSTINGS_INDEX`, built with the table at the full rebuild,
+replacing the single-column `lemma_folded` index): `search --lemma` reads
+one range per (tier, folded variant), each already in passage order, so a
+page reads only its own rows and the candidate reads (passage id + tier,
+the language conjunct) are index-only. A file still carrying the old index
+is served by the old single ordered query (`Indexer.lemma_postings_index?`).
 `place_index` (P45-6) is the third — the Pleiades gazetteer dump derived into
 catalog tables at sync/rebuild time, retiring the P44-2 per-invocation dump
 load (4.7 s / 3.7 GB RSS → 4 ms per place lookup).
@@ -2398,9 +2415,9 @@ filtered document set first was rejected: the place/date/facet filters are
 correlated EXISTS with no driving index (place names are ILIKE, place refs
 a glob — no index by design), so the set costs a scan of the documents
 table on every query, where the walk costs only the term's own postings.
-`search --lemma` does the same over the lemma's attesting passage ids (one
-`lemma_folded` index read, probed through the catalog filters a slice at a
-time), and `--lemma … --scan` lifts its ceiling. `search --count` totals
+`search --lemma` does the same over the lemma's attesting passage ids (an
+index-only read of the lemma postings index, one range per tier and folded
+variant, probed through the catalog filters a slice at a time), and `--lemma … --scan` lifts its ceiling. `search --count` totals
 the matches under the filters exactly: one FTS count when nothing
 catalog-side is active, the full walk otherwise.
 
