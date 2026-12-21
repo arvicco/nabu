@@ -32,9 +32,14 @@ module Nabu
       nil
     end
 
+    # A box without ps at all (Windows — which has no zombies either)
+    # cannot ask, so a pid Process.kill(0) found counts as alive: "ps
+    # missing" must never read as "zombie", or every live writer would
+    # read dead.
     def zombie?(pid)
-      current = state(pid)
-      current.nil? || current.start_with?("Z")
+      Shell.run("ps", "-o", "stat=", "-p", pid.to_s).strip.start_with?("Z")
+    rescue Shell::Error => e
+      !e.status.nil? # ps ran and knows no such pid: gone; ps could not spawn (status nil): cannot tell
     end
   end
 end
