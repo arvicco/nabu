@@ -134,6 +134,21 @@ class DigitalMishnahTeiParserTest < Minitest::Test
     refute_includes genizah.text, "slash"
   end
 
+  # The Tosefta witness (restricted: its file states no licence) — word
+  # mode and the delSpan deletions.
+  def test_word_mode_joins_a_w_across_its_pretty_printed_children
+    tosefta = Nabu::TestSupport.local_fixtures("digital-mishnah-tosefta")
+    unless Nabu::TestSupport.local_fixtures?("digital-mishnah-tosefta")
+      skip "digital-mishnah-tosefta local fixtures absent (never redistributed — bytes live in local/fixtures/)"
+    end
+
+    path = File.join(tosefta, "tosefta", "S00040.xml")
+    shabbat = ->(parser) { parser.parse(path).units.find { |u| [u.order, u.tractate, u.citation] == [2, 1, "3.9"] } }
+    assert_includes shabbat.call(PARSER.new(words: true)).text, "המערה ממיח⟦ל⟧ם למיחם"
+    assert_includes shabbat.call(PARSER.new).text, "ממיח⟦ל⟧ ם",
+                    "off by default: the Mishnah files' <w> elements hold real spaces"
+  end
+
   def test_malformed_xml_is_a_parse_error
     Dir.mktmpdir do |dir|
       path = File.join(dir, "S0.xml")

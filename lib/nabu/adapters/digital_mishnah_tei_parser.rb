@@ -74,6 +74,18 @@ module Nabu
     #   (<lb break="no"/> joins); <fw> (running heads, owners' marks) and
     #   <note> are not text (a note rides the "notes" annotation).
     # - <label> (the manuscript's own mishnah numeral) is text.
+    # - <delSpan/> (a deletion running to an <anchor type="del"/>, the
+    #   Tosefta witness's form of <del>) opens ⟦ and the next del anchor in
+    #   the unit closes it — the anchor is found by position, not by the
+    #   spanTo id, which upstream writes inconsistently ("#S00400.tt22065"
+    #   pointing at "wit.tt22065"); a span with no legible letters inside
+    #   contributes nothing, one left open at the unit's end closes there.
+    #   addSpan/damageSpan stay silent markers (their text reads through).
+    #   No Mishnah witness file carries a delSpan.
+    # - word mode (words: true — the Tosefta witness, where every word is
+    #   a <w>): a <w> is one word, the pretty-printer's newlines and indents
+    #   inside it dropped ("בז⟦יו⟧ויות", never "בז⟦יו⟧ ויות"). Off for the
+    #   Mishnah files, whose few <w> elements hold real spaces ("כל שעה").
     # - whitespace runs collapse; Hebrew (hbo) is NFC-exempt, stored
     #   byte-verbatim (Normalize::NFC_EXEMPT_LANGUAGES).
     #
@@ -138,6 +150,11 @@ module Nabu
         doc.root
       end
 
+      # +words+: read each <w> as one word (class note, word mode).
+      def initialize(words: false)
+        @words = words
+      end
+
       # Parse +path+ into a Witness.
       def parse(path)
         text = SourceRead.utf8_file(path, label: "digital-mishnah")
@@ -197,8 +214,9 @@ module Nabu
 
         order, tractate, chapter, mishnah, suffix = reference
         start = @folio
-        reading = Reading.new
+        reading = Reading.new(words: @words)
         reading.read(block)
+        reading.finish
         @folio = reading.folio || @folio
         annotations = reading.annotations
         annotations = { "folio" => start }.merge(annotations) if start
@@ -210,7 +228,9 @@ module Nabu
       class Reading
         attr_reader :folio
 
-        def initialize
+        def initialize(words: false)
+          @words = words
+          @deletion = nil
           @buffer = +""
           @gaps = []
           @omitted = []
@@ -226,6 +246,11 @@ module Nabu
 
         def read(node)
           node.children.each { |child| visit(child) }
+        end
+
+        # Close a delSpan the unit left open (its anchor lies beyond it).
+        def finish
+          close_deletion if @deletion
         end
 
         def text
@@ -253,6 +278,9 @@ module Nabu
 
           name = node.name
           return note(node) if name == "note"
+          return open_deletion if name == "delSpan"
+          return close_deletion if name == "anchor" && node["type"] == "del" && @deletion
+          return word(node) if name == "w" && @words
           return if SILENT.include?(name)
           return space_break(node) if BREAKS.include?(name)
 
@@ -275,6 +303,40 @@ module Nabu
           text = text.sub(/\A\n[[:space:]]*/, "") if @join_next
           @join_next = false
           @buffer << text
+        end
+
+        # A delSpan opens ⟦ (class note); a second one before the anchor
+        # keeps the deletion open.
+        def open_deletion
+          return if @deletion
+
+          append(CelticLeiden::CANCELLATION_OPEN)
+          @deletion = @buffer.length
+        end
+
+        # Close the open deletion: ⟧, or drop the ⟦ when nothing legible
+        # stands inside it.
+        def close_deletion
+          start = @deletion
+          @deletion = nil
+          if @buffer[start..].match?(/\A[[:space:]]*\z/)
+            @buffer[start - CelticLeiden::CANCELLATION_OPEN.length, CelticLeiden::CANCELLATION_OPEN.length] = ""
+          else
+            append(CelticLeiden::CANCELLATION_CLOSE)
+          end
+        end
+
+        # One <w>, one word: its inner whitespace dropped, a break after.
+        def word(node)
+          append(" ")
+          start = @buffer.length
+          read(node)
+          if @deletion && @deletion > start
+            before = @buffer[start...@deletion]
+            @deletion -= before.length - before.gsub(/[[:space:]]+/, "").length
+          end
+          @buffer[start..] = @buffer[start..].gsub(/[[:space:]]+/, "")
+          append(" ")
         end
 
         def space_break(node)
