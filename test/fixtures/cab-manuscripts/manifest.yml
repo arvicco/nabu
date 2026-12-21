@@ -1,0 +1,22 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: cab-manuscripts
+adapter_test: null
+retrieved: 2026-12-21
+files:
+  - path: api/get_manuscripts-yasna.xml
+    url: https://cab.geschkult.fu-berlin.de/exist/apps/cab/modules/get_manuscripts.xql?type=yasna
+    whole: true
+    trim: none
+  - path: api/get_manuscripts-vishtasp.xml
+    url: https://cab.geschkult.fu-berlin.de/exist/apps/cab/modules/get_manuscripts.xql?type=vishtasp
+    whole: true
+    trim: none
+  - path: canonical/manuscripts/yasna/0005.xml
+    url: https://cab.geschkult.fu-berlin.de/exist/apps/cab/modules/get_manuscripttranslit.xql?manuscript=yasna/0005
+    whole: false
+    trim: a DOM cut to the stanzas Y0.5, Y0Header, Y0.6, Y0.8, Y0Intro, Y1.12 and Y27.11; recipe in README.md
+  - path: canonical/manuscripts/vishtasp/5010.xml
+    url: https://cab.geschkult.fu-berlin.de/exist/apps/cab/modules/get_manuscripttranslit.xql?manuscript=vishtasp/5010
+    whole: false
+    trim: a DOM cut to the stanzas VytVrS0Intro and VytVrS0.1; recipe in README.md

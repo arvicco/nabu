@@ -1,0 +1,36 @@
+cab-manuscripts:
+  adapter: Nabu::Adapters::CabManuscripts
+  adopted: "2026-12-21"
+  axes: [iranian]
+  wired: false   # flip after the first real crawl is verified
+  sync_policy: manual   # an edition project, grown by hand; re-crawl on a phase's word
+  index_policy: inline   # inline because: a complete corpus crawled in one slice (76 manuscripts), not a standing crawl
+  # The CAB manuscript transliterations: the Avestan liturgical manuscripts
+  # (the Avestan Digital Archive's) transliterated in full by the Corpus
+  # Avesticum Berolinense (Alberto Cantera, Freie Universität Berlin), per
+  # ceremony — Yasna, Yasna Rapithwin, Visperad, Videvdad, Vištāsp Yašt —
+  # each as written, with the Pahlavi ritual instructions (nērang) and, in
+  # the manuscripts with Pahlavi translation, the Pahlavi version.
+  # FETCH: the paced-crawl rail — the five ceremony listings
+  # (modules/get_manuscripts.xql?type=<type>) into map/listing.json, then
+  # the "manuscripts" lane, one GET per listed manuscript
+  # (modules/get_manuscripttranslit.xql?manuscript=<type>/<number>) into
+  # manuscripts/<type>/<number>.xml: 5 + 76 = 81 requests at a 2 s pause,
+  # upstream taking 3–9 s per manuscript — ~15 minutes, ~80 MB, one slice.
+  # Document = urn:nabu:cab-manuscripts:<type>.<number>; passage = one
+  # block (the cab-corpus urn rule); the manuscript's own reading is the
+  # text, CAB's corrections ride "corrections", the folio "folio", the
+  # rubric "rend". Family cab-ms.
+  # LICENCE: the site-wide notice (read 2026-12-21), verbatim: "Corpus
+  # Avesticum Berolinense © 2018 by Alberto Cantera is licensed under
+  # Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+  # International" → nc.
+  # EXPECT: 76 listed manuscripts held (yasna 21 and vishtasp 13 read
+  # 2026-12-21; rapithwin 5, visperad 17, videvdad 20 by the desk census of
+  # 2026-12-10), 0 ledgered. Size by the two full samples: yasna/0005 =
+  # 3,346 passages (ave 3,045 · pal 299 · fas 2; 17 empty blocks), and
+  # vishtasp/5010 = 570 (ave 473 · pal 97) — of the order of 150,000
+  # passages in all (an estimate: Videvdad manuscripts run longer). Probe
+  # `nabu search "vaxəδβōibiiascā" --source cab-manuscripts` (Y 0.6 in
+  # yasna.0005) and `nabu show urn:nabu:cab-manuscripts:yasna.0005:Y0.6c`
+  # (the correction layer).

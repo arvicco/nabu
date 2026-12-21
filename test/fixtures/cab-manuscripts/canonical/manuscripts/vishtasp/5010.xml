@@ -1,0 +1,95 @@
+<div id="manuscript_box_translit">
+    <div id="manuscript_viewer">
+        <h3 id="manuscript-title" style="font-size:20px;font-weight:bold">Manuscript 5010</h3>
+        <div>
+            <pb n="5r"/>
+            <div type="stanza">
+                <b>VytVrS0: </b>
+                <div type="stanza">
+                    <b>VytVrS0Intro: </b>
+                    <div n="Intro" type="stanza" xml:id="VytVrS0Intro">
+                    <ab n="a" xml:id="VytVrS0Intro.a" xml:lang="pal">
+                        <gap extent="1" unit="word" reason="damage"/> ŠM <unclear reason="damage">Y</unclear> dʾtʾl ʾwhrmẕd 
+                        lʾ<unclear reason="damage">dʾwmn</unclear>d Y GDE-ʾwmnnd W ʾm
+                        <lb break="no"/>hrsp̄ndʾn' YḴTYBWN-ym PWN nywk' dhšn' hwp' mwlwʾk' 
+                        <lb/> <gap extent="2" unit="char" reason="damage"/>dstk Y ẔNE ʾp̄st<unclear reason="damage">ʾk</unclear>' 
+                        wštʾsp̄yšt' PWN nylng <gap extent="2" unit="char" reason="damage"/>šn'
+                    </ab>
+                </div>
+                </div>
+                <div type="stanza">
+                    <b>VytVrS0.1: </b>
+                    <div n="1" type="Stanza" xml:id="VytVrS0.1">
+                    <ab n="Nerang.a" xml:id="VytVrS0.1Nerang.a" xml:lang="pal"> blswm 
+                        <lb/>33 tʾk W plʾgʾm 2 tʾk' cygwn PWN 
+                        <lb/>yšt' blswm bʾstn' sʾcšn' hmʾk' hwp' prʾc'
+                        <lb/>HNHTWN-tn' plʾhwm krtn' lʾd PWN KRA hwmʾst-1 
+                        <lb/>PWN kmstyh hwm 3 tʾk ʾwlwlʾm pʾlk'-1 W yʾm 
+                        <lb/>ʾndk-1 prrʾc'<!-- *prʾc' --> HNHTWN-šn' OLE MNW zwtyh kʾmyt 
+                        <lb/>krtn' YDE PWN pʾtyʾp̄' BRA kwnšn'</ab>
+                </div>
+                </div>
+                
+                
+                
+                
+                
+                
+                
+            </div>
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+        </div>
+    </div>
+</div>

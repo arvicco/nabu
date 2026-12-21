@@ -3156,6 +3156,14 @@ sources:
       "čak": legal                        # Berk. 22 — Pahlavi čak, a sealed written bond or
       #                                     order (MacKenzie: "bond, (legal) document"); the
       #                                     document kind, not one of its subs
+  cab-manuscripts:     # the ceremony facet: every manuscript is one ceremony's liturgical manuscript
+    facet: ceremony
+    map:
+      "yasna": ritual/liturgy       # the Yasna, with its nērang instructions
+      "rapithwin": ritual/liturgy   # the Yasna of the Rapithwin hour
+      "visperad": ritual/liturgy    # the Visperad
+      "videvdad": ritual/liturgy    # the Videvdad sāde, recited in the night liturgy
+      "vishtasp": ritual/liturgy    # the Vištāsp Yašt liturgy
   cab-corpus:          # the adapter's genre facet, one value per book (dry parse 2026-12-21: 58 books)
     facet: genre
     map:
