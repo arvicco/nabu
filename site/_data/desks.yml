@@ -3,11 +3,11 @@
 - slug: classical
   persona: The Classicist
   blurb: Greek and Latin letters read whole, Homer to the late grammarians
-  members: 60
+  members: 61
 - slug: romance
   persona: The Romanist
   blurb: the Latin-to-vernacular continuum, charter Latin to Roland to the troubadours
-  members: 51
+  members: 52
 - slug: epigraphy
   persona: The Papyrologist-Epigraphist
   blurb: reads what survives on stone, sherd, papyrus and tablet, lacunae and all
@@ -40,7 +40,7 @@
 - slug: hebrew
   persona: The Hebraist
   blurb: Masoretic vowels, Qumran consonants, the Aramaic of the Targums
-  members: 32
+  members: 33
 - slug: syriac
   persona: The Syriacist
   blurb: the Peshitta and the estrangela bookshelf
@@ -52,7 +52,7 @@
 - slug: arabic
   persona: The Arabist
   blurb: the Islamicate library whole, Quran and hadith to falsafa and adab
-  members: 17
+  members: 18
 - slug: hittite
   persona: The Hittitologist
   blurb: Anatolia in cuneiform, KBo and KUB by tablet and line
@@ -69,7 +69,7 @@
   persona: The Iranologist
   blurb: the Avesta to the Achaemenid inscriptions, Old Iranian liturgy toward Middle
     Persian
-  members: 11
+  members: 14
 - slug: indic
   persona: The Indologist
   blurb: Veda to sastra, the Sanskrit library and its instruments

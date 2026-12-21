@@ -394,11 +394,11 @@ sources:
     license_class: attribution
     documents: 20553
     documents_display: '20,553'
-    passages: 23477
-    passages_display: '23,477'
+    passages: 23494
+    passages_display: '23,494'
     entries: 0
     entries_display: '0'
-    holdings: 20,553 documents / 23,477 passages
+    holdings: 20,553 documents / 23,494 passages
     canonical_display: 388 MB
   betamasaheft-works:
     name: Beta maṣāḥǝft Works — Ethiopic literature (Hiob-Ludolf-Zentrum, Hamburg)
@@ -560,6 +560,30 @@ sources:
     entries_display: '0'
     holdings: 80 documents / 705 passages
     canonical_display: 74 MB
+  cab-corpus:
+    name: CAB Linguistic Corpus — the Avestan texts, Corpus Avesticum Berolinense
+      edition
+    license_class: nc
+    documents: 58
+    documents_display: '58'
+    passages: 17175
+    passages_display: '17,175'
+    entries: 0
+    entries_display: '0'
+    holdings: 58 documents / 17,175 passages
+    canonical_display: 2 MB
+  cab-manuscripts:
+    name: CAB manuscript transliterations — the Avestan liturgical manuscripts, Corpus
+      Avesticum Berolinense
+    license_class: nc
+    documents: 76
+    documents_display: '76'
+    passages: 231012
+    passages_display: '231,012'
+    entries: 0
+    entries_display: '0'
+    holdings: 76 documents / 231,012 passages
+    canonical_display: 67 MB
   calfa-inscriptions:
     name: Corpus Inscriptionum Armenicarum Electronicum — the Divan hay vimagrutʻyan,
       vols I–X (Calfa)
@@ -1313,6 +1337,17 @@ sources:
     entries_display: '0'
     holdings: 614 documents / 37,744 passages
     canonical_display: 473 MB
+  digital-mishnah-tosefta:
+    name: 'Digital Mishnah — the Tosefta: TEI transcription of the Vienna manuscript'
+    license_class: research_private
+    documents: 61
+    documents_display: '61'
+    passages: 6125
+    passages_display: '6,125'
+    entries: 0
+    entries_display: '0'
+    holdings: 61 documents / 6,125 passages
+    canonical_display: "<1 MB"
   dillmann:
     name: Dillmann, Lexicon linguae aethiopicae (TraCES/Beta maṣāḥǝft digitization)
     license_class: nc
@@ -1895,6 +1930,17 @@ sources:
     entries_display: '54,831'
     holdings: 54,831 entries
     canonical_display: 75 MB
+  geste:
+    name: Geste — un corpus de chansons de geste (dir. J.-B. Camps)
+    license_class: attribution
+    documents: 33
+    documents_display: '33'
+    passages: 40993
+    passages_display: '40,993'
+    entries: 0
+    entries_display: '0'
+    holdings: 33 documents / 40,993 passages
+    canonical_display: 54 MB
   glaux:
     name: GLAUx — the Greek Language Automated (Keersmaekers)
     license_class: attribution
@@ -1906,6 +1952,17 @@ sources:
     entries_display: '0'
     holdings: 1,421 documents / 968,578 passages
     canonical_display: 3.6 GB
+  glossga:
+    name: Glossarium Græco-Arabicum (BBAW) — the Greek–Arabic translation glossary
+    license_class: attribution
+    documents: 0
+    documents_display: '0'
+    passages: 0
+    passages_display: '0'
+    entries: 82033
+    entries_display: '82,033'
+    holdings: 82,033 entries
+    canonical_display: 101 MB
   glt:
     name: 'GLT — Greek Orthodox Liturgical Texts (glt.goarch.org): the Byzantine service
       books in Greek'
@@ -3309,6 +3366,18 @@ sources:
     entries_display: '0'
     holdings: 1 documents / 124 passages
     canonical_display: "<1 MB"
+  old-serbian-diac:
+    name: UD_Old_Serbian-DiaC — the oldest Old Serbian charters, lemmatized and morphologically
+      annotated (Vladimir Polomac)
+    license_class: attribution
+    documents: 8
+    documents_display: '8'
+    passages: 142
+    passages_display: '142'
+    entries: 0
+    entries_display: '0'
+    holdings: 8 documents / 142 passages
+    canonical_display: "<1 MB"
   old-tibetan:
     name: Old Tibetan Corpus — the Annals and the Chronicle (tibetan-nlp)
     license_class: attribution
@@ -3352,6 +3421,17 @@ sources:
     entries: 0
     entries_display: '0'
     holdings: 8,047 documents / 8,047 passages
+    canonical_display: 1 MB
+  openampd:
+    name: OpenAMPD — Open Archive of Middle Persian Documents (UC Berkeley)
+    license_class: nc
+    documents: 149
+    documents_display: '149'
+    passages: 1303
+    passages_display: '1,303'
+    entries: 0
+    entries_display: '0'
+    holdings: 149 documents / 1,303 passages
     canonical_display: 1 MB
   opengnt:
     name: Open Greek New Testament (OpenGNT, OGNT v3)
@@ -3397,7 +3477,7 @@ sources:
     entries: 229208
     entries_display: '229,208'
     holdings: 122,113 documents / 1,886,954 passages · 229,208 entries
-    canonical_display: 17 GB
+    canonical_display: 18 GB
   osbct:
     name: Sixth Buddhist Council Tipiṭaka (Chaṭṭhasaṅgītipiṭaka) — Unicode corpus
       (IEBH / BTHAR)
@@ -3784,6 +3864,18 @@ sources:
     entries_display: '15,654'
     holdings: 15,654 entries
     canonical_display: 6 MB
+  pvl-collation:
+    name: The Primary Chronicle (Povestʹ vremennyx let) — interlinear collation of
+      nine manuscripts and four editions (David J. Birnbaum, after Donald Ostrowski)
+    license_class: nc
+    documents: 13
+    documents_display: '13'
+    passages: 76923
+    passages_display: '76,923'
+    entries: 0
+    entries_display: '0'
+    holdings: 13 documents / 76,923 passages
+    canonical_display: 9 MB
   pw:
     name: Böhtlingk — Sanskrit-Wörterbuch in kürzerer Fassung (Cologne CDSL)
     license_class: nc
@@ -5880,6 +5972,7 @@ shelves:
     - croala
     - corpus-corporum
     - bfm
+    - geste
     - theatre-classique
     - cantigas
     - osta
@@ -5898,11 +5991,11 @@ shelves:
     - wellcome
     - e-rara
     - comma
-    documents: 77729
-    documents_display: '77,729'
-    passages: 16560449
-    passages_display: '16,560,449'
-    size_display: 77,729 / 16,560,449
+    documents: 77762
+    documents_display: '77,762'
+    passages: 16601442
+    passages_display: '16,601,442'
+    size_display: 77,762 / 16,601,442
   papyri:
     sources:
     - papyri-ddbdp
@@ -6103,11 +6196,12 @@ shelves:
     - mam
     - stepbible-tahot
     - digital-mishnah
-    documents: 26500
-    documents_display: '26,500'
-    passages: 2093724
-    passages_display: '2,093,724'
-    size_display: 26,500 / 2,093,724
+    - digital-mishnah-tosefta
+    documents: 26561
+    documents_display: '26,561'
+    passages: 2099849
+    passages_display: '2,099,849'
+    size_display: 26,561 / 2,099,849
   elephantine:
     sources:
     - elephantine
@@ -6137,11 +6231,14 @@ shelves:
     - skjaervo-khotanese
     - shkz
     - perseus-farsilit
-    documents: 3678
-    documents_display: '3,678'
-    passages: 37857
-    passages_display: '37,857'
-    size_display: 3,678 / 37,857
+    - cab-corpus
+    - cab-manuscripts
+    - openampd
+    documents: 3961
+    documents_display: '3,961'
+    passages: 287347
+    passages_display: '287,347'
+    size_display: 3,961 / 287,347
   turkic-mongolic:
     sources:
     - atmo
@@ -6178,9 +6275,9 @@ shelves:
     - betamasaheft-manuscripts
     documents: 24563
     documents_display: '24,563'
-    passages: 197411
-    passages_display: '197,411'
-    size_display: 24,563 / 197,411
+    passages: 197428
+    passages_display: '197,428'
+    size_display: 24,563 / 197,428
   pre-roman-italy:
     sources:
     - ceipom
@@ -6266,6 +6363,8 @@ shelves:
     - ru-wikisource
     - uk-wikisource
     - litopys
+    - pvl-collation
+    - old-serbian-diac
     - scat
     - elizabeth-bible
     - cs-wikisource
@@ -6283,11 +6382,11 @@ shelves:
     - archiv-slav-phil
     - korpus16
     - birchbark
-    documents: 15940
-    documents_display: '15,940'
-    passages: 2336479
-    passages_display: '2,336,479'
-    size_display: 15,940 / 2,336,479
+    documents: 15961
+    documents_display: '15,961'
+    passages: 2413544
+    passages_display: '2,413,544'
+    size_display: 15,961 / 2,413,544
   baltic-finnic-basque:
     sources:
     - senie
@@ -6457,6 +6556,6 @@ shelves:
     passages_display: '15,130'
     size_display: 1,490 / 15,130
 disk:
-  canonical_display: 207 GB
-  derived_display: 293 GB
+  canonical_display: 208 GB
+  derived_display: 294 GB
   starter_display: 779 MB

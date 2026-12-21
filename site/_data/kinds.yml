@@ -3,49 +3,49 @@
 as_of: 21 December 2026
 classes:
 - head: literary
-  documents: 843096
-  documents_display: '843,096'
-  sources: 111
+  documents: 843129
+  documents_display: '843,129'
+  sources: 112
 - head: administrative
-  documents: 503254
-  documents_display: '503,254'
-  sources: 40
+  documents: 504018
+  documents_display: '504,018'
+  sources: 42
 - head: historiography
-  documents: 361133
-  documents_display: '361,133'
-  sources: 64
+  documents: 361146
+  documents_display: '361,146'
+  sources: 65
 - head: funerary
   documents: 355692
   documents_display: '355,692'
   sources: 27
 - head: ritual
-  documents: 198416
-  documents_display: '198,416'
-  sources: 36
+  documents: 198495
+  documents_display: '198,495'
+  sources: 38
 - head: mark
   documents: 196885
   documents_display: '196,885'
   sources: 21
 - head: legal
-  documents: 71902
-  documents_display: '71,902'
-  sources: 72
+  documents: 71938
+  documents_display: '71,938'
+  sources: 75
 - head: dedicatory
   documents: 62740
   documents_display: '62,740'
   sources: 20
 - head: letter
-  documents: 52400
-  documents_display: '52,400'
-  sources: 58
+  documents: 52427
+  documents_display: '52,427'
+  sources: 60
 - head: scripture
-  documents: 34776
-  documents_display: '34,776'
-  sources: 80
+  documents: 34891
+  documents_display: '34,891'
+  sources: 82
 - head: royal
-  documents: 31758
-  documents_display: '31,758'
-  sources: 10
+  documents: 31972
+  documents_display: '31,972'
+  sources: 11
 - head: scholarly
   documents: 30223
   documents_display: '30,223'
@@ -67,9 +67,9 @@ classes:
   documents_display: '22,123'
   sources: 28
 - head: lexical
-  documents: 19567
-  documents_display: '19,567'
-  sources: 43
+  documents: 19568
+  documents_display: '19,568'
+  sources: 44
 - head: paratext
   documents: 18572
   documents_display: '18,572'
@@ -95,9 +95,9 @@ classes:
   documents_display: '6,624'
   sources: 22
 - head: school
-  documents: 5454
-  documents_display: '5,454'
-  sources: 16
+  documents: 5455
+  documents_display: '5,455'
+  sources: 17
 - head: exegesis
   documents: 3886
   documents_display: '3,886'
@@ -118,10 +118,10 @@ classes:
   documents: 912
   documents_display: '912'
   sources: 19
-unclassified_sources: 131
+unclassified_sources: 130
 unknown_documents: 50175
 unknown_documents_display: '50,175'
-unmapped_documents: 14476
-unmapped_documents_display: '14,476'
-unclassified_documents: 762510
-unclassified_documents_display: '762,510'
+unmapped_documents: 14520
+unmapped_documents_display: '14,520'
+unclassified_documents: 761581
+unclassified_documents_display: '761,581'
