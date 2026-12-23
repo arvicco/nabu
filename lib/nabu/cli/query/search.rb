@@ -97,8 +97,24 @@ module Nabu
       optional on the query, exactly as in text search (λεγω works; so does
       final-sigma-insensitive λόγος/λογοσ). --lemma REPLACES the text query
       (combining both is not supported); it composes with --lang, --limit,
-      and --license. Passages outside the treebanks carry no lemma
-      annotations and are honestly absent here.
+      --license, --source/--axis, --loans and the document filters of text
+      search — the date window (--from/--to/--century), --date-basis,
+      --place, --kind and the facets (--type/--province/--material/--facet),
+      --lect, --script and --within — with the same meaning:
+      `--lemma λόγος --lang grc --from -500 --to -300` lists attestations in
+      texts dated 500–300 BCE. A dated passage is one whose DOCUMENT the
+      timeline dates; undated documents fall out under a date filter.
+      Passages outside the lemmatized sources carry no lemma annotations and
+      are honestly absent here.
+
+      DATE ORDER (--sort date, with --lemma): the page oldest first instead
+      of in passage order — each document placed in the century `nabu lemma`
+      gives it (the midpoint of its dated envelope), then by its own dated
+      row; each hit shows that date and its basis (composition, artifact,
+      edition, silver estimate…). Attestations in undated documents sort
+      last and are counted on the closing line; hits resting on automatic
+      (silver) lemmatization carry a caution. `nabu lemma FORM --earliest N`
+      prints the same order from the lemma card.
 
       MORPH FACETS (--morph case=dat,number=pl): with --lemma, narrow to
       attestations whose morphology matches the given facets (comma-joined
@@ -162,7 +178,8 @@ module Nabu
       anchor then expands to the lemma's attested surface forms before the
       NEAR: --lemma λέγω --near κύριος finds εἶπε near κύριος too; such hits
       come in corpus order, unranked like every --lemma hit), and with
-      --lang/--license/--limit. Cross-passage adjacency is OUT — the passage
+      --lang/--license/--limit and every document filter (dates, place,
+      kind, facets, lect, script). Cross-passage adjacency is OUT — the passage
       is the unit. --morph does not compose with --near (out of scope). Both
       matched terms are bracketed in the snippet, shown in the stored text
       (the pristine spelling, not the folded search form).
@@ -222,7 +239,7 @@ module Nabu
       `--type epitaph --province "Pannonia inferior" --century 2`. A document
       with no facet row falls out under an active filter (honest absence:
       only faceted sources — inscriptions — can match). Like the date
-      filters they do not combine with --lemma/--near. Facet rows land at
+      filters they compose with --lemma and --near too. Facet rows land at
       `nabu rebuild` (like the timeline).
 
       --facet NAME=PATTERN is the generic form: any facet name, repeatable
@@ -345,7 +362,9 @@ module Nabu
       through the same filters, so "no matches" means no match passes them.
       That walk is bounded for speed; when the bound stops it, the note says
       so and --scan walks every match. The same holds for --lemma with
-      --source/--axis/--license/--loans.
+      --source/--axis/--license/--loans; under a document filter (dates,
+      place, kind, facets, lect, script) --lemma reads the filtered
+      documents first and needs no walk.
 
       COUNT (--count): the total number of matching passages under the
       filters, every match counted, instead of a page — plain text search or
@@ -482,6 +501,9 @@ module Nabu
                            "(--lang must be the anchor's own language; other filters are refused)"
     option :long, type: :boolean, default: false,
                   desc: "With --fuzzy: print the full folded passage instead of the windowed snippet"
+    option :sort, type: :string, banner: "date",
+                  desc: "With --lemma: order the page oldest first (each document's dated century as " \
+                        "`nabu lemma` gives it), each hit with its date and basis; undated last, counted"
     option :gold_only, type: :boolean, default: false,
                        desc: "With --lemma: gold (verified) annotations only — exclude silver " \
                              "(automatic) lemmatization and equivalence (scholar-curated " \
@@ -502,8 +524,8 @@ module Nabu
                   desc: "Lect filter (P57-4, nabu-lects module): keep only hits whose (language, " \
                         "source) resolves to this lect id or a more specific one under it " \
                         "(--lect lat matches lat:med; --lect lat:med matches lat:med and " \
-                        "lat:med/xyz, not lat:cla). Text search or a term-less browse only, not " \
-                        "--lemma/--near; errors if the nabu-lects module is not synced"
+                        "lat:med/xyz, not lat:cla). Composes with text search, --lemma, --near and a " \
+                        "term-less browse; errors if the nabu-lects module is not synced"
     option :betacode, type: :boolean, default: false,
                       desc: "Beta Code input: the typed term (and any --lemma/--near) is " \
                             "transliterated to Greek before matching (mh=nin → μῆνιν; case-blind, " \
@@ -530,13 +552,8 @@ module Nabu
       return translations_search(query) if options[:translations]
       return annotations_search(query) if options[:annotations]
       return gloss_lines_search(query) if options[:gloss_lines]
-      if (options[:from] || options[:to] || options[:century] || options[:place] || facet_filters ||
-          options[:date_basis]) &&
-         (options[:near] || options[:lemma])
-        raise Thor::Error, "search: --from/--to/--century/--date-basis/--place/--type/--province/--material/--facet " \
-                           "compose with text search only, not --lemma/--near (the dated/faceted corpus — " \
-                           "papyri, inscriptions — is not lemmatized)"
-      end
+
+      sort_conflicts! if options[:sort]
       if options[:fuzzy] && (options[:near] || options[:lemma] || options[:morph])
         raise Thor::Error, "search: --fuzzy is literal substring matching — it does not combine " \
                            "with --lemma/--near/--morph"
@@ -579,10 +596,10 @@ module Nabu
                            "query — it needs a text query and does not combine with --exact/--word/" \
                            "--fuzzy/--near/--lemma/--morph or the character-structure filters"
       end
-      if options[:lect] && (options[:near] || options[:lemma] || options[:fuzzy] || char_filter_options?)
+      if options[:lect] && (options[:fuzzy] || char_filter_options?)
         raise Thor::Error, "search: --lect filters the lect-resolution layer and composes with " \
-                           "plain text search or a term-less browse only — not --lemma/--near/" \
-                           "--fuzzy or the character-structure filters"
+                           "text search, --lemma, --near or a term-less browse — not --fuzzy or the " \
+                           "character-structure filters"
       end
 
       if options[:charset]
@@ -694,7 +711,7 @@ module Nabu
 
     # The flags `search --count` refuses (#count_conflicts!).
     COUNT_CONFLICTS = %i[similar translations annotations gloss_lines fuzzy near exact word words sign
-                         charset signset withdrawn scan radical strokes char_component].freeze
+                         charset signset withdrawn scan radical strokes char_component sort].freeze
     # `search --by-work` reads this many ranked hits per requested group
     # before folding them one per work and citation (a fetch multiplier, not
     # a corpus census: a work held five times folds five hits into one).
@@ -1104,10 +1121,11 @@ module Nabu
       # one source. Needs a filter the lemma path honors, else plain --lemma
       # already serves the page.
       def lemma_scan_search(query)
-        unless options[:source] || options[:axis] || options[:license] || options[:lang] || loans_filter
+        unless options[:source] || options[:axis] || options[:license] || options[:lang] || loans_filter ||
+               lemma_document_filters?
           raise Thor::Error, "search: --lemma --scan is the filter-first walk — give a filter " \
-                             "(--source/--axis/--license/--lang/--loans); an unfiltered lemma is " \
-                             "plain --lemma's job"
+                             "(--source/--axis/--license/--lang/--loans, or a date/place/kind/facet/lect/" \
+                             "script filter); an unfiltered lemma is plain --lemma's job"
         end
 
         lemma_search(query, scan: true)
@@ -1130,6 +1148,19 @@ module Nabu
         return unless query.to_s.strip.empty? && !options[:lemma]
 
         raise Thor::Error, "search: --count needs a query term or --lemma (a term-less browse has no match total)"
+      end
+
+      # --sort orders a lemma page by date (LemmaSearch sort: :date): one
+      # order, the lemma lane only, a page (not a total or a walk).
+      def sort_conflicts!
+        unless options[:sort].to_s.strip.downcase == "date"
+          raise Thor::Error, "search: --sort takes date (oldest first) — got #{options[:sort].inspect}"
+        end
+        return if options[:lemma] && !options[:near] && !options[:scan]
+
+        raise Thor::Error, "search: --sort date orders --lemma hits by their documents' dates — it needs " \
+                           "--lemma and does not compose with --near or --scan (a text query is ranked " \
+                           "or walked in corpus order; its whole match set is not dated)"
       end
 
       # search … --count: the exact total under the filters (Search#count /
@@ -2026,23 +2057,29 @@ module Nabu
 
         validate_source!(catalog, options[:source])
         axis_names, axis_slugs = axis_membership(command: "search", config: config)
-        searcher = Nabu::Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+        searcher = Nabu::Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext,
+                                                lects: require_lects!(config, options[:lect]) || :auto,
+                                                places: lemma_places(config))
         filters = { lang: options[:lang], license: options[:license], morph: options[:morph],
                     source: options[:source], sources: axis_slugs, gold_only: options[:gold_only],
-                    loans: loans_filter, gloss: options[:gloss] }
+                    loans: loans_filter, gloss: options[:gloss], **lemma_document_filters(catalog) }
         if count
           total = searcher.count(lemma, **filters)
           say "#{total} #{total == 1 ? 'passage attests' : 'passages attest'} #{lemma} " \
               "(every attestation counted under the filters)" \
               "#{" · axis: #{Array(axis_names).join(',')}" if axis_names && !Array(axis_names).empty?}"
+          say "note: #{searcher.place_note}" if searcher.place_note
           return
         end
 
         walk = scan ? { walk_ceiling: nil } : {}
-        results = searcher.run(lemma, limit: options[:limit].to_i, **filters, **walk)
-        print_lemma_results(results, query: lemma, axis: axis_names, incomplete: searcher.incomplete_hint)
+        sort = options[:sort] ? { sort: :date } : {}
+        results = searcher.run(lemma, limit: options[:limit].to_i, **filters, **walk, **sort)
+        print_lemma_results(results, query: lemma, axis: axis_names, incomplete: searcher.incomplete_hint,
+                                     place_note: searcher.place_note,
+                                     undated: (searcher.undated_count if options[:sort]))
         print_display_footer
-      rescue Nabu::Query::MorphFacets::Error, Nabu::Query::TokenGlosses::Error => e
+      rescue Nabu::Query::MorphFacets::Error, Nabu::Query::TokenGlosses::Error, Nabu::Error => e
         raise Thor::Error, "search: #{e.message}"
       ensure
         catalog&.disconnect
@@ -2088,18 +2125,49 @@ module Nabu
 
         validate_source!(catalog, options[:source])
         axis_names, axis_slugs = axis_membership(command: "search", config: config)
-        searcher = Nabu::Query::Proximity.new(catalog: catalog, fulltext: fulltext)
+        searcher = Nabu::Query::Proximity.new(catalog: catalog, fulltext: fulltext,
+                                              lects: require_lects!(config, options[:lect]) || :auto,
+                                              places: lemma_places(config))
         results = searcher.run(
           query: lemma ? nil : positional_query, lemma: lemma, near: near, window: window,
           lang: options[:lang], license: options[:license], limit: options[:limit].to_i,
-          source: options[:source], sources: axis_slugs, loans: loans_filter
+          source: options[:source], sources: axis_slugs, loans: loans_filter, **lemma_document_filters(catalog)
         )
-        print_search_results(results, loans: loans_filter, axis: axis_names,
-                                      incomplete: searcher.incomplete_hint, proximity: true)
+        print_search_results(results, loans: loans_filter, axis: axis_names, facets: facet_filters,
+                                      incomplete: searcher.incomplete_hint, proximity: true,
+                                      place_note: searcher.place_note)
         print_display_footer
+      rescue Nabu::Error => e
+        raise Thor::Error, "search: #{e.message}"
       ensure
         catalog&.disconnect
         fulltext&.disconnect
+      end
+
+      # The document filters --lemma and --near share with text search, as
+      # the query layer's keywords (LemmaSearch#run, Proximity#run): the
+      # date window, --date-basis, --place, the facets (--kind among them),
+      # --lect, --script and --within — the guards of text search first
+      # (a catalog without the timeline or the facet table says so).
+      def lemma_document_filters(catalog)
+        from, to = date_window
+        facets = facet_filters
+        require_timeline!(catalog) if from || to || options[:place] || options[:date_basis]
+        require_facets!(catalog) if facets
+        { from: from, to: to, place: options[:place], facets: facets, lect: options[:lect],
+          script: options[:script], within: within_filter, date_basis: date_basis_filter }
+      end
+
+      # Whether a document filter --lemma/--near honor is given.
+      def lemma_document_filters?
+        options[:from] || options[:to] || options[:century] || options[:place] || options[:date_basis] ||
+          facet_filters || options[:lect] || options[:script] || options[:within]
+      end
+
+      # The nabu-places registry seam --place names resolve through (the
+      # text path's).
+      def lemma_places(config)
+        Nabu::Places.load_default(canonical_dir: config.canonical_dir) if options[:place]
       end
 
       # Render lemma hits: urn + language, the dictionary form with the surface
@@ -2110,10 +2178,12 @@ module Nabu
       # equivalence: a Latin key on a non-Latin passage, scholar-curated,
       # never attestation); the footer totals each non-gold share and names
       # the way out.
-      def print_lemma_results(results, query: nil, axis: nil, incomplete: nil)
+      def print_lemma_results(results, query: nil, axis: nil, incomplete: nil, place_note: nil, undated: nil)
         if results.empty?
           say "no matches"
+          say "note: #{place_note}" if place_note
           say "note: #{incomplete}" if incomplete
+          print_undated_line(undated)
           return print_script_miss_hints(query)
         end
 
@@ -2123,10 +2193,45 @@ module Nabu
           token_gloss = result.token_gloss ? "  ‘#{result.token_gloss}’" : ""
           morph = result.morph ? "  {#{result.morph}}" : ""
           tier = result.tier == "gold" ? "" : " [#{result.tier}]"
-          say "#{result.urn}#{" [#{result.language}]" if result.language}#{tier}  " \
+          say "#{result.urn}#{" [#{result.language}]" if result.language}#{tier}#{lemma_hit_date(result.date)}  " \
               "#{result.lemma} → #{forms}#{gloss}#{token_gloss}#{morph}"
           say "  #{display_text(truncate_line(result.text), result.language)}"
         end
+        print_lemma_footer(results, axis: axis, incomplete: incomplete, place_note: place_note)
+        return if undated.nil?
+
+        say "sorted by date, oldest first (each document in the century `nabu lemma` gives it, then by its dated row)"
+        print_undated_line(undated)
+        print_silver_caution(results)
+      end
+
+      # A date-ordered hit's date: the document's dated row and its basis,
+      # or "undated" (such hits close the page).
+      def lemma_hit_date(date)
+        return "" if date.nil?
+        return "  · undated" unless date.dated?
+
+        "  · #{date.span || Nabu::Timeline.century_label(date.century)} (#{date.date_class || 'artifact'})"
+      end
+
+      def print_undated_line(undated)
+        return if undated.nil? || undated.zero?
+
+        say "#{undated} attesting #{undated == 1 ? 'passage sits' : 'passages sit'} in undated documents " \
+            "and #{undated == 1 ? 'sorts' : 'sort'} after every dated one"
+      end
+
+      # The first-attestation caution: an earliest hit resting on automatic
+      # lemmatization is a reading to verify, not a verified attestation.
+      def print_silver_caution(results)
+        silver = results.count { |result| result.tier == "silver" }
+        return if silver.zero?
+
+        say "caution: #{silver} of #{results.size} rest on automatic (silver) lemmatization — check the " \
+            "reading before citing one as an early attestation (--gold-only keeps verified annotation only)"
+      end
+
+      def print_lemma_footer(results, axis:, incomplete:, place_note:)
         silver = results.count { |result| result.tier == "silver" }
         footer = "#{results.size} #{results.size == 1 ? 'hit' : 'hits'} (exact lemma match; text is pristine)"
         footer += " — #{silver} silver (automatic lemmatization; --gold-only excludes)" if silver.positive?
@@ -2137,6 +2242,7 @@ module Nabu
         end
         footer += " · axis: #{Array(axis).join(',')}" if axis && !Array(axis).empty?
         say footer
+        say "note: #{place_note}" if place_note
         say "note: #{incomplete}" if incomplete
       end
     end

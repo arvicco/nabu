@@ -6,6 +6,8 @@ require_relative "../lemma_keys"
 require_relative "../normalize"
 require_relative "../store/indexer"
 require_relative "catalog_join"
+require_relative "document_filters"
+require_relative "lemma_documents"
 require_relative "define"
 require_relative "morph_facets"
 require_relative "token_glosses"
@@ -45,6 +47,8 @@ module Nabu
     # rebuild hint (Store::Indexer.require_v2_lemmas!).
     class LemmaSearch
       include CatalogJoin
+      include CatalogJoin::IdListProbes
+      include DocumentFilters
 
       # One hit. `lemma` is the index's raw upstream spelling (the dictionary
       # form as the treebank wrote it); `surface_forms` the distinct pristine
@@ -59,11 +63,24 @@ module Nabu
       # is never mistakable for a verified one; `token_gloss` the upstream
       # token-level gloss(es) of the attesting token(s) ("; "-joined) for a
       # source carrying a registered gloss layer (TokenGlosses), nil otherwise
-      # — upstream's own word meaning in context, beside the dictionary gloss.
+      # — upstream's own word meaning in context, beside the dictionary gloss;
+      # `date` the hit's document date (LemmaDocuments::DocumentDate) on a
+      # date-ordered page (`sort: :date`), nil otherwise.
       Result = Data.define(:urn, :language, :lemma, :surface_forms, :text,
-                           :document_title, :license_class, :gloss, :morph, :tier, :token_gloss) do
-        def initialize(gloss: nil, morph: nil, tier: Store::Indexer::GOLD_TIER, token_gloss: nil, **rest) = super
+                           :document_title, :license_class, :gloss, :morph, :tier, :token_gloss, :date) do
+        def initialize(gloss: nil, morph: nil, tier: Store::Indexer::GOLD_TIER, token_gloss: nil, date: nil,
+                       **rest)
+          super
+        end
       end
+
+      # The orders #run serves: the default (tier, then passage order) and
+      # the date order (LemmaDocuments class note).
+      SORTS = %i[date].freeze
+
+      # Documents read per step of the date-ordered walk.
+      # const: engine knob — one covering-index read of these documents' passage ids
+      DATE_SLICE = 200
 
       # Pull more index hits than the caller's limit so that catalog-side
       # filtering (language/license/withdrawn) can drop rows and still fill
@@ -101,12 +118,22 @@ module Nabu
       TOKEN_SLICE = 500
 
       # +token_slice+ overrides TOKEN_SLICE (tests pin the early stop with
-      # a small slice).
-      def initialize(catalog:, fulltext:, token_slice: TOKEN_SLICE)
+      # a small slice). +lects+ is the `lect:` filter's resolution seam and
+      # +places+ the `place:` name-resolution seam — Search's contract
+      # (Search#initialize), so a lemma filter reads them exactly as text
+      # search does.
+      def initialize(catalog:, fulltext:, token_slice: TOKEN_SLICE, lects: :auto, places: nil)
         @catalog = catalog
         @fulltext = fulltext
         @token_slice = token_slice
+        @lects = lects
+        @places = places
       end
+
+      # After a date-ordered run: how many attesting passages sit in
+      # documents the timeline does not date (they sort after every dated
+      # one, counted under the same filters — never dropped silently).
+      attr_reader :undated_count
 
       # Search +lemma+ and return up to +limit+ Result values in passage order.
       # +lang+ / +license+ filter catalog-side exactly as in Search. +urn+
@@ -128,21 +155,46 @@ module Nabu
       # same lemma-anchored token pass as +morph+ and composes with it.
       # +walk_ceiling+ bounds the filtered walk (WALK_CEILING note); nil
       # walks every attestation (`search --lemma … --scan`).
+      #
+      # The document filters compose with the lemma exactly as with text
+      # search (CatalogJoin#visible_passages, one semantics): +from+/+to+
+      # (signed historical years), +place+ (a name, ref or LIKE pattern,
+      # resolved like Search's), +facets+ ({name => pattern}; "kind" is the
+      # kind family), +lect+, +script+, +within+ ([lat, lon, km]) and
+      # +date_basis+. Under any of them the candidates are read
+      # document-first (LemmaDocuments class note) and the page is filled
+      # from them in hit order. +sort+ :date serves the page oldest first
+      # instead, each hit carrying its document's date (#dated_page).
       def run(lemma, lang: nil, license: nil, limit: 20, urn: nil, morph: nil, source: nil,
-              sources: nil, gold_only: false, loans: nil, gloss: nil, walk_ceiling: WALK_CEILING)
-        @incomplete_hint = nil
-        @crosswalk = nil # per-run lexeme memo — never stale across a rebuild
+              sources: nil, gold_only: false, loans: nil, gloss: nil, walk_ceiling: WALK_CEILING,
+              from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil, within: nil,
+              date_basis: nil, sort: nil)
+        reset_run
+        raise Nabu::Error, "sort: the lemma order is #{SORTS.join(' or ')} — got #{sort.inspect}" if
+          sort && !SORTS.include?(sort)
+
         variants = Nabu::Normalize.query_forms(lemma.to_s)
         return [] if variants.first.strip.empty? # generic form first; extras never add characters
 
-        facets = morph.to_s.strip.empty? ? nil : MorphFacets.parse(morph)
-        gloss_matcher = gloss.to_s.strip.empty? ? nil : TokenGlosses.matcher(gloss)
-        if facets || gloss_matcher
+        filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
+                                   from: from, to: to, place: place, facets: facets, lect: lect, script: script,
+                                   within: within, date_basis: date_basis)
+        token_filter = token_filter(morph, gloss)
+        if sort == :date
+          return dated_page(variants, filters, limit: limit, gold_only: gold_only, token_filter: token_filter,
+                                               ceiling: walk_ceiling)
+        end
+
+        if token_filter
           # The token path pulls the WHOLE candidate set (no inner window —
           # see #run_with_morph), so its pages are always complete.
-          return run_with_morph(variants, TokenFilter.new(facets: facets, gloss: gloss_matcher),
-                                lang: lang, license: license, limit: limit, urn: urn, source: source,
-                                sources: sources, gold_only: gold_only, loans: loans)
+          return run_with_morph(variants, token_filter, filters: filters, limit: limit, urn: urn,
+                                                        gold_only: gold_only)
+        end
+        if urn.nil? && document_filters?(filters)
+          page, by_id = scoped_page(variants, filters, limit: limit, gold_only: gold_only, ceiling: walk_ceiling)
+          results = page.map { |row| build_result(row, by_id.fetch(row.fetch(:passage_id))) }
+          return attach_glosses(attach_token_glosses(results, page, variants.to_set))
         end
 
         inner_limit = limit * INNER_LIMIT_FACTOR
@@ -150,7 +202,6 @@ module Nabu
                                     lang: lang)
         return [] if hits.empty?
 
-        filters = { lang: lang, license: license, source: source, sources: sources, loans: loans }
         ordered_ids = hits.map { |row| row.fetch(:passage_id) }
         rows = catalog_rows(ordered_ids, **filters).to_h { |row| [row.fetch(:passage_id), row] }
         by_id = hits.to_h { |row| [row.fetch(:passage_id), row] }
@@ -176,25 +227,191 @@ module Nabu
       # filters in slices; with --morph/--gloss, the token pass's hit count.
       # Unbounded by design — the reader asked for the total.
       def count(lemma, lang: nil, license: nil, source: nil, sources: nil, gold_only: false, loans: nil,
-                morph: nil, gloss: nil)
-        @incomplete_hint = nil
+                morph: nil, gloss: nil, from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil,
+                within: nil, date_basis: nil)
+        reset_run
         variants = Nabu::Normalize.query_forms(lemma.to_s)
         return 0 if variants.first.strip.empty?
 
-        filters = { lang: lang, license: license, source: source, sources: sources, loans: loans }
+        filters = resolved_filters(lang: lang, license: license, source: source, sources: sources, loans: loans,
+                                   from: from, to: to, place: place, facets: facets, lect: lect, script: script,
+                                   within: within, date_basis: date_basis)
+        token_filter = token_filter(morph, gloss)
+        return morph_results(variants, token_filter, urn: nil, gold_only: gold_only, filters: filters).size if
+          token_filter
+
+        ids = (scoped_ids(variants, filters, gold_only: gold_only) if document_filters?(filters))
+        ids ||= attesting_ids(variants, gold_only: gold_only, lang: lang, ceiling: nil)
+        visible_count(ids, filters)
+      end
+
+      private
+
+      # Every per-run note starts nil.
+      def reset_run
+        @incomplete_hint = nil
+        @place_note = nil
+        @undated_count = nil
+        @crosswalk = nil # per-run lexeme memo — never stale across a rebuild
+      end
+
+      # The token-pass filter for +morph+ / +gloss+, or nil when neither is given.
+      def token_filter(morph, gloss)
         facets = morph.to_s.strip.empty? ? nil : MorphFacets.parse(morph)
         gloss_matcher = gloss.to_s.strip.empty? ? nil : TokenGlosses.matcher(gloss)
-        if facets || gloss_matcher
-          return morph_results(variants, TokenFilter.new(facets: facets, gloss: gloss_matcher),
-                               urn: nil, gold_only: gold_only, **filters).size
-        end
+        TokenFilter.new(facets: facets, gloss: gloss_matcher) if facets || gloss_matcher
+      end
 
-        attesting_ids(variants, gold_only: gold_only, lang: lang, ceiling: nil).each_slice(WALK_SLICE).sum do |slice|
+      # The visible passages among +ids+ under +filters+, counted a slice
+      # at a time.
+      def visible_count(ids, filters)
+        ids.each_slice(WALK_SLICE).sum do |slice|
           visible_passages(**filters).where(Sequel[:passages][:id] => slice).count
         end
       end
 
-      private
+      def documents_scope
+        @documents_scope ||= LemmaDocuments.new(catalog: @catalog, fulltext: @fulltext)
+      end
+
+      # The lemma's attestation ids under the document filters, in hit
+      # order, read document-first (LemmaDocuments class note) — or nil
+      # when the rollup does not cover the lemma (the caller walks
+      # passage by passage instead). Attestations of a tier the rollup does
+      # not count (the equivalence tier) are kept as candidates: the full
+      # catalog filter judges them.
+      def scoped_ids(variants, filters, gold_only:)
+        return nil unless tier_column?
+
+        languages = filters[:lang] && Nabu::Query::LanguageAliases.variants(filters[:lang])
+        sources = documents_scope.sources(variants, languages: languages, gold_only: gold_only)
+        return nil unless sources
+
+        postings = ordered_postings(variants, columns: %i[passage_id tier], limit: nil, gold_only: gold_only,
+                                              languages: languages, distinct: true)
+        counted = postings.select { |row| LemmaDocuments::ROLLUP_TIERS.include?(row[:tier]) }
+                          .to_set { |row| row[:passage_id] }
+        kept = documents_scope.passages_in(documents_scope.documents(sources, filters), counted)
+        postings.filter_map do |row|
+          id = row.fetch(:passage_id)
+          id if kept.key?(id) || !LemmaDocuments::ROLLUP_TIERS.include?(row[:tier])
+        end.uniq
+      end
+
+      # The page under document filters: the scoped candidates through the
+      # full catalog filter, in hit order, until +limit+ survive. Without a
+      # covering rollup, the passage-by-passage walk (#walked_page).
+      def scoped_page(variants, filters, limit:, gold_only:, ceiling:)
+        ids = scoped_ids(variants, filters, gold_only: gold_only)
+        return walked_page(variants, filters, limit: limit, gold_only: gold_only, ceiling: ceiling) if ids.nil?
+
+        page = fill_page(ids, filters, limit)
+        [page, page_hits(variants, page.map { |row| row.fetch(:passage_id) }, gold_only: gold_only)]
+      end
+
+      # The catalog rows of +ids+ passing +filters+, in the order of +ids+,
+      # probed a slice at a time until +limit+ survive. The first probe is
+      # page-sized and each next one doubles, up to WALK_SLICE: candidates
+      # the document filters already narrowed mostly survive, so a page
+      # costs about its own passages' reads (each a primary-key read of a
+      # passage row — the expensive read, LemmaDocuments class note).
+      def fill_page(ids, filters, limit)
+        page = []
+        offset = 0
+        size = [limit * 2, 50].max
+        while page.size < limit && offset < ids.size
+          slice = ids[offset, size]
+          rows = catalog_rows(slice, **filters).to_h { |row| [row.fetch(:passage_id), row] }
+          page.concat(slice.filter_map { |id| rows[id] }.first(limit - page.size))
+          offset += slice.size
+          size = [size * 2, WALK_SLICE].min
+        end
+        page
+      end
+
+      # The date-ordered page (`sort: :date`, LemmaDocuments class note):
+      # the documents holding the lemma that pass the document filters, in
+      # date order, are read a DATE_SLICE at a time for their attesting
+      # passages (oldest document first, passage order within one), each
+      # slice's candidates through the full catalog filter (or the token
+      # pass) until +limit+ hits stand. Every hit carries its document's
+      # date. The attesting passages of undated documents are counted
+      # under the filters into #undated_count — they sort last.
+      def dated_page(variants, filters, limit:, gold_only:, token_filter:, ceiling:)
+        languages = filters[:lang] && Nabu::Query::LanguageAliases.variants(filters[:lang])
+        columns = tier_column? ? %i[passage_id tier] : %i[passage_id]
+        postings = ordered_postings(variants, columns: columns, limit: nil, gold_only: gold_only,
+                                              languages: languages, distinct: true)
+        tiers = {}
+        postings.each { |row| tiers[row.fetch(:passage_id)] ||= row[:tier] || Store::Indexer::GOLD_TIER }
+        documents = dated_documents(variants, tiers, filters, languages: languages, gold_only: gold_only,
+                                                              ceiling: ceiling)
+        ordered = documents_scope.in_date_order(documents)
+        wanted = tiers.keys.to_set
+        undated = ordered.reject(&:dated?).map(&:document_id)
+        @undated_count = visible_count(documents_scope.passages_in(undated, wanted).keys, filters)
+
+        hits = []
+        ordered.each_slice(DATE_SLICE) do |chunk|
+          break if hits.size >= limit
+
+          dates = chunk.to_h { |date| [date.document_id, date] }
+          position = chunk.each_with_index.to_h { |date, index| [date.document_id, index] }
+          found = documents_scope.passages_in(dates.keys, wanted)
+          ids = found.keys.sort_by { |id| [position.fetch(found[id]), id] }
+          dated_hits(variants, ids, filters, limit: limit - hits.size, tiers: tiers,
+                                             token_filter: token_filter, gold_only: gold_only).each do |id, hit|
+            hits << hit.with(date: dates.fetch(found.fetch(id)))
+          end
+        end
+        attach_glosses(hits)
+      end
+
+      # The documents a date-ordered run walks: those of the rollup's
+      # sources passing the document filters, plus those of attestations
+      # outside the rollup's tiers (a primary-key read each). Without a
+      # covering rollup every attestation is mapped that way, at most
+      # +ceiling+ of them (a cut is announced).
+      def dated_documents(variants, tiers, filters, languages:, gold_only:, ceiling:)
+        sources = (documents_scope.sources(variants, languages: languages, gold_only: gold_only) if tier_column?)
+        if sources
+          others = tiers.reject { |_, tier| LemmaDocuments::ROLLUP_TIERS.include?(tier) }.keys
+          return documents_scope.documents(sources, filters) | documents_scope.documents_of(others, filters)
+        end
+
+        ids = tiers.keys
+        if ceiling && ids.size > ceiling
+          ids = ids.first(ceiling)
+          @incomplete_hint = "the date order read the documents of the first #{ceiling} attestations in " \
+                             "passage order and stopped — later attestations were not dated"
+        end
+        documents_scope.documents_of(ids, filters)
+      end
+
+      # One date slice's [passage id, hit] pairs, in the slice's order: the
+      # token pass when a morph/gloss filter is active, the plain catalog
+      # page otherwise.
+      def dated_hits(variants, ids, filters, limit:, tiers:, token_filter:, gold_only:)
+        return [] if ids.empty? || limit <= 0
+
+        if token_filter
+          variant_set = variants.to_set
+          pairs = []
+          ids.each_slice(@token_slice) do |slice|
+            rows = annotated_catalog_rows(slice, **filters).to_h { |row| [row.fetch(:passage_id), row] }
+            slice.each do |id|
+              hit = (row = rows[id]) && morph_hit(row, variant_set, token_filter, tier: tiers[id])
+              pairs << [id, hit] if hit
+              return pairs if pairs.size >= limit
+            end
+          end
+          return pairs
+        end
+
+        page = fill_page(ids, filters, limit)
+        by_id = page_hits(variants, page.map { |row| row.fetch(:passage_id) }, gold_only: gold_only)
+        page.map { |row| [row.fetch(:passage_id), build_result(row, by_id.fetch(row.fetch(:passage_id)))] }
+      end
 
       # The catalog-side filters that can thin a lemma window (lang rides
       # index-side in #lemma_hits and never does).
@@ -211,12 +428,7 @@ module Nabu
         ids = attesting_ids(variants, gold_only: gold_only, lang: filters[:lang], ceiling: ceiling)
         cut = ceiling && ids.size > ceiling
         ids = ids.first(ceiling) if cut
-        page = []
-        ids.each_slice(WALK_SLICE) do |slice|
-          rows = catalog_rows(slice, **filters).to_h { |row| [row.fetch(:passage_id), row] }
-          page.concat(slice.filter_map { |id| rows[id] }.first(limit - page.size))
-          break if page.size >= limit
-        end
+        page = fill_page(ids, filters, limit)
         if cut && page.size < limit
           @incomplete_hint = "the filtered walk read the first #{ceiling} attestations in passage order and " \
                              "stopped — later attestations were not checked; --scan walks them all"
@@ -347,27 +559,26 @@ module Nabu
       #
       # The --gloss filter (TokenGlosses) rides the same pass: +filter+ holds
       # the facets and/or the gloss matcher, and a token must satisfy both.
-      def run_with_morph(variants, filter, lang:, license:, limit:, urn:, source: nil, sources: nil,
-                         gold_only: false, loans: nil)
-        results = morph_results(variants, filter, lang: lang, license: license, urn: urn, source: source,
-                                                  sources: sources, gold_only: gold_only, loans: loans, limit: limit)
-        attach_glosses(results)
+      def run_with_morph(variants, filter, filters:, limit:, urn:, gold_only: false)
+        attach_glosses(morph_results(variants, filter, filters: filters, urn: urn, gold_only: gold_only, limit: limit))
       end
 
       # The token-pass hits in hit order, unglossed: the first +limit+ of
       # them (#run_with_morph's page — the walk stops there), or every one
-      # when +limit+ is nil (#count's total).
-      def morph_results(variants, filter, lang:, license:, urn:, source: nil, sources: nil, gold_only: false,
-                        loans: nil, limit: nil)
+      # when +limit+ is nil (#count's total). Under document filters the
+      # candidates are first narrowed document-first (#scoped_ids).
+      def morph_results(variants, filter, filters:, urn:, gold_only: false, limit: nil)
         return [] if limit && limit <= 0
 
         passage_ids, tiers = candidate_passages(variants, urn: urn, gold_only: gold_only)
+        if urn.nil? && document_filters?(filters) && (scoped = scoped_ids(variants, filters, gold_only: gold_only))
+          scoped = scoped.to_set
+          passage_ids = passage_ids.select { |id| scoped.include?(id) }
+        end
         variant_set = variants.to_set
         hits = []
         passage_ids.each_slice(@token_slice) do |slice|
-          rows = annotated_catalog_rows(slice, lang: lang, license: license, source: source,
-                                               sources: sources, loans: loans)
-                 .to_h { |row| [row.fetch(:passage_id), row] }
+          rows = annotated_catalog_rows(slice, **filters).to_h { |row| [row.fetch(:passage_id), row] }
           slice.each do |id|
             hit = (row = rows[id]) && morph_hit(row, variant_set, filter, tier: tiers[id])
             next unless hit
@@ -481,8 +692,8 @@ module Nabu
       # plus the source slug: the façade's scoped decoders and the per-source
       # lemma keys (LemmaKeys — bhsa/dss read their own lexeme fields) both
       # key on it.
-      def annotated_catalog_rows(passage_ids, lang:, license:, source: nil, sources: nil, loans: nil)
-        visible_passages(lang: lang, license: license, source: source, sources: sources, loans: loans)
+      def annotated_catalog_rows(passage_ids, **filters)
+        visible_passages(**filters)
           .where(Sequel[:passages][:id] => passage_ids)
           .select(*catalog_columns, Sequel[:passages][:annotations_json].as(:annotations_json),
                   Sequel[:sources][:slug].as(:source_slug))

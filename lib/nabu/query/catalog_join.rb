@@ -122,12 +122,7 @@ module Nabu
         dataset = dataset.where(Sequel[:sources][:slug] => sources) if sources && !sources.empty?
         dataset = dataset.where(Sequel[:passages][:language] => Nabu::Query::LanguageAliases.variants(lang)) if lang
         dataset = dataset.where(license_expr => license) if license
-        if date_basis
-          dataset = dataset.where(primary_date_exists(date_basis, from: from, to: to))
-          dataset = dataset.where(timeline_exists(from: nil, to: nil, place: place)) if place
-        elsif from || to || place
-          dataset = dataset.where(timeline_exists(from: from, to: to, place: place))
-        end
+        dataset = timeline_conjuncts(dataset, from: from, to: to, place: place, date_basis: date_basis)
         dataset = dataset.where(script_exists(script)) if script
         dataset = dataset.where(within_exists(*within)) if within
         (facets || {}).each do |facet, pattern|
@@ -139,6 +134,51 @@ module Nabu
         if meter || meter_pattern
           dataset = dataset.where(Sequel[:passages][:id] => meter_enrichments(meter, meter_pattern)
                                                             .select(:passage_id))
+        end
+        dataset
+      end
+
+      # The documents ⋈ sources half of #visible_passages: the document
+      # visibility rule and every DOCUMENT-grain conjunct the passage
+      # dataset would apply (source/sources, license, the date window,
+      # --date-basis, place, script, radius, the kind facet, a facet carried
+      # at document grain only, and the materialized lect target), each
+      # built by the same helper. The passage-grain conjuncts (passage
+      # withdrawal and language, loans, meter, a facet the passage surface
+      # also carries, the legacy (language, source) lect pairs) are
+      # accepted and ignored: a caller narrows a candidate set with this
+      # dataset and then runs #catalog_rows over the survivors, which
+      # applies every conjunct. So this read only ever prunes documents the
+      # full filter would drop too.
+      def visible_documents(license: nil, from: nil, to: nil, place: nil, facets: nil, source: nil, sources: nil,
+                            lect_target: nil, script: nil, within: nil, date_basis: nil, **_passage_grain)
+        dataset = @catalog[:documents]
+                  .join(:sources, id: Sequel[:documents][:source_id])
+                  .where(Sequel[:documents][:withdrawn] => false)
+        dataset = dataset.where(Sequel[:sources][:slug] => source) if source
+        dataset = dataset.where(Sequel[:sources][:slug] => sources) if sources && !sources.empty?
+        dataset = dataset.where(license_expr => license) if license
+        dataset = timeline_conjuncts(dataset, from: from, to: to, place: place, date_basis: date_basis)
+        dataset = dataset.where(script_exists(script)) if script
+        dataset = dataset.where(within_exists(*within)) if within
+        (facets || {}).each do |facet, pattern|
+          next unless facet == "kind" || !passage_facet_name?(facet)
+
+          dataset = dataset.where(facet == "kind" ? kind_exists(pattern) : document_facet_exists(facet, pattern))
+        end
+        dataset = dataset.where(lect_target_expr(lect_target)) if lect_target
+        dataset
+      end
+
+      # The date window, --date-basis and --place conjuncts on a dataset
+      # carrying documents (#visible_passages' rule, shared by
+      # #visible_documents).
+      def timeline_conjuncts(dataset, from:, to:, place:, date_basis:)
+        if date_basis
+          dataset = dataset.where(primary_date_exists(date_basis, from: from, to: to))
+          dataset = dataset.where(timeline_exists(from: nil, to: nil, place: place)) if place
+        elsif from || to || place
+          dataset = dataset.where(timeline_exists(from: from, to: to, place: place))
         end
         dataset
       end
@@ -507,6 +547,28 @@ module Nabu
         identity = { Sequel[:documents][:language] => target }
         facet_rows.where(under).exists |
           Sequel.&(identity, ~facet_rows.exists)
+      end
+
+      # For a class whose every catalog read probes a list of passage ids
+      # an index already narrowed to the language (the lemma and proximity
+      # lanes): the passage-language conjunct stays, as an expression the
+      # planner cannot read an index from. On the live catalog the
+      # language index's statistics (334 rows per value) made
+      # `language IN (grc, grc-Latn)` look cheaper than a few hundred
+      # primary-key probes, so a 5,000-id probe walked the language index
+      # instead — 3.5 s for λόγος's 73,825 ids, 8 s for λέγω's 174,976,
+      # against 0.2 s and 0.3 s by primary key (measured 2026-12-23).
+      # Included after CatalogJoin, so #visible_passages here wraps it.
+      module IdListProbes
+        private
+
+        def visible_passages(lang:, **rest)
+          dataset = super(lang: nil, **rest)
+          return dataset unless lang
+
+          language = Sequel.function(:coalesce, Sequel[:passages][:language], "")
+          dataset.where(language => Nabu::Query::LanguageAliases.variants(lang))
+        end
       end
 
       # Effective license class: document override wins over source class (P1-3).

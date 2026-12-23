@@ -18,7 +18,9 @@ module Nabu
         "for PROXIMITY — keep only hits where that term sits within `window` words (default " \
         "#{SEARCH_DEFAULT_WINDOW}, 0=adjacent) of query (or lemma, expanded to its surface " \
         "forms) in the SAME passage, order-independent; both matched terms are bracketed in the " \
-        "snippet (near does not compose with morph). Hits are " \
+        "snippet (near does not compose with morph). The date, place, kind, facet, lect and script " \
+        "filters compose with query, lemma and near alike; `sort: \"date\"` serves lemma hits " \
+        "oldest first, each with its document's `date`. Hits are " \
         "relevance-ranked and bounded (default " \
         "#{SEARCH_DEFAULT_LIMIT}, max #{SEARCH_MAX_LIMIT}) with an honest 'showing k' note; " \
         "each carries urn, language, license_class, and source — PRESERVE the license fields " \
@@ -125,14 +127,14 @@ module Nabu
                                "(-300 = 300 BCE, 14 = 14 CE). Filters the document timeline — the " \
                                "dated documents of most sources, every date class (see date_basis to " \
                                "pick one); a document the timeline does not date is absent under a " \
-                               "date filter. Text search only (not lemma)." },
+                               "date filter. Composes with query, lemma and near." },
           to: { type: "integer",
                 description: "Latest date: signed historical year; composes with from." },
           century: { type: "integer",
                      description: "Shorthand for one century's from/to (6 = 6th c. CE, -2 = 2nd c. " \
                                   "BCE); mutually exclusive with from/to." },
           date_basis: { type: "string",
-                        description: "Date-basis filter (CLI --date-basis parity, text search only): " \
+                        description: "Date-basis filter (CLI --date-basis parity; query, lemma or near): " \
                                      "keep only documents whose PRIMARY dated row is of one of these " \
                                      "classes, comma-joined — artifact (the source's own artifact/" \
                                      "typed date), attributed (a reference work's date of the " \
@@ -153,9 +155,9 @@ module Nabu
                     description: "Script filter (P75 C-2), ISO 15924-style registry tag (latn, " \
                                  "xsux, egyd): keeps documents whose held text carries the " \
                                  "~script lect axis OR whose artifact-script axis claims the tag " \
-                                 "(\"Latin-script Gaulish\"). Text search only." },
+                                 "(\"Latin-script Gaulish\"). Composes with query, lemma and near." },
           kind: { type: "string",
-                  description: "Document-kind filter (P99, text search only): the ruled " \
+                  description: "Document-kind filter (P99; query, lemma or near): the ruled " \
                                "cross-corpus classification classes (config/kind_classes.yml — " \
                                "funerary, letter, literary, divination, …). FAMILY matching at " \
                                "any depth: a path prefix matches its whole family (funerary ⊇ " \
@@ -167,7 +169,7 @@ module Nabu
                                "match — most of the corpus carries no kind facet and falls " \
                                "out under the filter (`nabu kind census` lists the classes)." },
           facets: { type: "object", additionalProperties: { type: "string" },
-                    description: "Facet filters (text search only), an object of facet name → " \
+                    description: "Facet filters (query, lemma or near), an object of facet name → " \
                                  "pattern, all required (AND): any facet the catalog carries, at " \
                                  "document grain (genre, province, material, collection, author…) " \
                                  "or passage grain (sillok subject, itkc genre) — " \
@@ -195,7 +197,7 @@ module Nabu
                                 "key when applied). Non-Tibetan queries or an unsynced module " \
                                 "degrade to plain search with a word_grain_note, never an error." },
           lect: { type: "string",
-                  description: "Lect filter (P57-4, nabu-lects module, text search only): keep only " \
+                  description: "Lect filter (P57-4, nabu-lects module; query, lemma or near): keep only " \
                                "hits whose (language, source) resolves to this lect id or a more " \
                                "specific one under it — prefix semantics over the nabu-lects " \
                                "anchor[:stage][/variety][@ortho] grammar (lect: \"lat\" matches " \
@@ -268,6 +270,13 @@ module Nabu
                                   "sentence in another treebank fold under the first, listed in its " \
                                   "present-only `also_held_in`. Plain text search only (query, not lemma/" \
                                   "near/scan/count/words or a lane)." },
+          sort: { type: "string", enum: %w[date],
+                  description: "With lemma only (not near/scan/count): \"date\" serves the hits oldest " \
+                               "first — each document in the century the lemma card (the CLI's `nabu " \
+                               "lemma`) gives it, then by its dated row — each hit carrying a `date` " \
+                               "object {span, basis, century}; attestations in undated documents sort " \
+                               "last and the note counts them; the note cautions when hits rest on " \
+                               "automatic (silver) lemmatization." },
           limit: { type: "integer", minimum: 1, maximum: SEARCH_MAX_LIMIT,
                    default: SEARCH_DEFAULT_LIMIT, description: "Maximum hits returned." },
           include_restricted: INCLUDE_RESTRICTED_SCHEMA
@@ -303,9 +312,10 @@ module Nabu
       # pinned language) is the only filter it can honor; every other
       # search filter is refused, never silently dropped
       SIMILAR_ARGS = %w[similar_to limit include_restricted lang].freeze
-      # The filters a scan walk honors — lemma: lang/license/source/axis.
+      # The filters a scan walk honors — lemma: lang/license/source/axis and
+      # the document filters (facets checked beside them).
       # const: argument vocabularies mirroring the CLI flags, not corpus claims
-      LEMMA_WALK_FILTERS = %i[lang license source].freeze
+      LEMMA_WALK_FILTERS = %i[lang license source from to place kind lect script date_basis].freeze
       # const: the text walk's filter set (axis and facets checked beside it)
       TEXT_WALK_FILTERS = %i[lang license source from to place kind meter meter_pattern lect script
                              date_basis].freeze
@@ -376,14 +386,15 @@ module Nabu
                       "search it deliberately")
         end
 
-        from, to, place = search_date(args, mode, near)
-        date_basis = search_date_basis(args, mode, near)
-        kind = search_kind(args, mode, near)
-        facets = search_facets(args, mode, near)
+        from, to, place = search_date(args)
+        date_basis = search_date_basis(args)
+        kind = search_kind(args)
+        facets = search_facets(args)
         meter, meter_pattern = search_meter(args, mode, near)
         words = search_words?(args, mode, near)
-        lect, lects = search_lect(args, mode, near)
-        script = search_script(args, mode, near)
+        lect, lects = search_lect(args)
+        script = search_script(args)
+        sort = search_sort(args, mode, near)
         walk = search_walk(args, near: near, words: words)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         source, sources = search_scope(args, catalog)
@@ -405,20 +416,20 @@ module Nabu
         by_work = search_by_work?(args, plain)
         precedence = plain && Query::Precedence.phrase(term, args["lang"])
         fetch = (limit + 1) * [by_work ? SEARCH_BY_WORK_FETCH : 1, precedence ? Query::Precedence::SEARCH_FETCH : 1].max
-        results, incomplete, rank_note, meter_note, words_note, word_grain, place_note =
+        results, incomplete, rank_note, meter_note, words_note, word_grain, place_note, date_note =
           run_search(mode, term, catalog: catalog, fulltext: fulltext, near: near,
                                  window: window, lang: args["lang"], license: license,
                                  limit: fetch, morph: morph, from: from, to: to, place: place,
                                  kind: kind, facets: facets, meter: meter, meter_pattern: meter_pattern, words: words,
                                  lect: lect, lects: lects, script: script, date_basis: date_basis, gloss: gloss,
-                                 source: source, sources: sources, scan: walk == :scan)
+                                 source: source, sources: sources, scan: walk == :scan, sort: sort)
         results = results.reject { |r| EXCLUDED_LICENSE_CLASSES.include?(r.license_class) } unless include_restricted
         results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
                                                          fulltext: fulltext, limit: limit,
                                                          precedence: precedence && rank_note.nil?, by_work: by_work)
         render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
                                meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
-                               place_note: place_note, groups: groups, precedence: moved)
+                               place_note: place_note, groups: groups, precedence: moved, date_note: date_note)
       rescue Query::MorphFacets::Error, Query::TokenGlosses::Error => e
         raise InvalidArguments, e.message
       end
@@ -477,10 +488,10 @@ module Nabu
         include_restricted = args["include_restricted"] == true
         refused = restricted_license_note(license, include_restricted) and return refused
 
-        from, to, place = search_date(args, :text, nil)
-        date_basis = search_date_basis(args, :text, nil)
-        kind = search_kind(args, :text, nil)
-        facets = (search_facets(args, :text, nil) || {}).merge(kind ? { "kind" => kind } : {})
+        from, to, place = search_date(args)
+        date_basis = search_date_basis(args)
+        kind = search_kind(args)
+        facets = (search_facets(args) || {}).merge(kind ? { "kind" => kind } : {})
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         source, sources = search_scope(args, catalog)
         fulltext = resolve(@fulltext)
@@ -660,11 +671,10 @@ module Nabu
       # plain search's job.
       def scan_filter_required!(filters, mode)
         keys = mode == :lemma ? LEMMA_WALK_FILTERS : TEXT_WALK_FILTERS
-        return if keys.any? { |key| filters[key] } || Array(filters[:sources]).any? ||
-                  (mode != :lemma && filters[:facets]&.any?)
+        return if keys.any? { |key| filters[key] } || Array(filters[:sources]).any? || filters[:facets]&.any?
 
         raise InvalidArguments, "scan is the filter-first walk — give a filter (#{keys.join('/')}/axis" \
-                                "#{'/facets' unless mode == :lemma}); an unfiltered term is plain search's job"
+                                "/facets); an unfiltered term is plain search's job"
       end
 
       # The count payload (count: true): the exact total under the filters.
@@ -687,12 +697,14 @@ module Nabu
       end
 
       def search_total(mode, term, catalog:, fulltext:, filters:)
+        facets = (filters[:facets] || {}).merge(filters[:kind] ? { "kind" => filters[:kind] } : {})
         if mode == :lemma
-          return Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
-                                   .count(term, **filters.slice(:lang, :license, :morph, :gloss, :source, :sources))
+          return Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
+                                   .count(term, **filters.slice(:lang, :license, :morph, :gloss, :source, :sources,
+                                                                :from, :to, :place, :lect, :script, :date_basis),
+                                          facets: facets.empty? ? nil : facets)
         end
 
-        facets = (filters[:facets] || {}).merge(filters[:kind] ? { "kind" => filters[:kind] } : {})
         Query::Search.new(catalog: catalog, fulltext: fulltext, lects: filters[:lects] || :auto)
                      .count(term, **filters.slice(:lang, :license, :from, :to, :place, :meter, :meter_pattern,
                                                   :lect, :script, :date_basis, :source, :sources),
@@ -768,21 +780,16 @@ module Nabu
         fulltext
       end
 
-      # Resolve the timeline args (P15-2), honestly scoped to plain text
-      # search — the dated corpus (papyri) is not lemmatized, and proximity is a
-      # different index path — so date/place with lemma or near is a usage error.
-      # `century` is shorthand for a from/to window; year 0 and from>to are
-      # rejected with a clear message (the reviewed guards).
-      def search_date(args, mode, near)
+      # Resolve the timeline args (P15-2) — for query, lemma and near alike
+      # (one CatalogJoin filter under every lane). `century` is shorthand for
+      # a from/to window; year 0 and from>to are rejected with a clear
+      # message (the reviewed guards).
+      def search_date(args, _mode = nil, _near = nil)
         from = int_arg(args, "from")
         to = int_arg(args, "to")
         century = int_arg(args, "century")
         place = string_arg(args, "place")
         return [nil, nil, nil] unless from || to || century || place
-
-        if mode == :lemma || near
-          raise InvalidArguments, "from/to/century/place compose with text search only, not lemma/near"
-        end
 
         if century
           raise InvalidArguments, "century is shorthand for from/to — use one or the other" if from || to
@@ -797,13 +804,12 @@ module Nabu
       end
 
       # The date-basis arg (P123-4, the P122-1 CLI --date-basis's exact
-      # semantics) — text search only, like the timeline. The class list is
+      # semantics) — every lane the timeline filters. The class list is
       # parsed once here, so an unknown (or empty) class is refused as an
       # argument error naming the known set, never a silent empty page.
-      def search_date_basis(args, mode, near)
+      def search_date_basis(args, _mode = nil, _near = nil)
         value = string_arg(args, "date_basis")
         return nil if value.nil?
-        raise InvalidArguments, "date_basis composes with text search only, not lemma/near" if mode == :lemma || near
 
         Query::DateBasis.parse(value)
       rescue InvalidArguments
@@ -812,38 +818,33 @@ module Nabu
         raise InvalidArguments, e.message
       end
 
-      # The kind facet arg (P100-5, the P99 CLI --kind's exact semantics) —
-      # text search only, refusal parity with the meter facet. Threaded as
-      # the facets hash entry the CLI's facet_filters builds, so the family
-      # matching lives once, in CatalogJoin#kind_exists.
-      def search_kind(args, mode, near)
-        kind = string_arg(args, "kind")
-        return nil if kind.nil?
-        raise InvalidArguments, "kind composes with text search only, not lemma/near" if mode == :lemma || near
+      # The kind facet arg (P100-5, the P99 CLI --kind's exact semantics).
+      # Threaded as the facets hash entry the CLI's facet_filters builds, so
+      # the family matching lives once, in CatalogJoin#kind_exists.
+      def search_kind(args, _mode = nil, _near = nil) = string_arg(args, "kind")
 
-        kind
-      end
+      # The generic facet filter (the CLI search --facet parity). Threaded
+      # into the same facets hash kind rides (run_search), so the
+      # document-or-passage grain matching lives once, in CatalogJoin.
+      def search_facets(args, _mode = nil, _near = nil) = facets_arg(args)
 
-      # The generic facet filter (the CLI search --facet parity) — text
-      # search only, the kind refusal. Threaded into the same facets hash
-      # kind rides (run_search), so the document-or-passage grain matching
-      # lives once, in Query::Search.
-      def search_facets(args, mode, near)
-        facets = facets_arg(args)
-        return nil if facets.nil?
-        raise InvalidArguments, "facets compose with text search only, not lemma/near" if mode == :lemma || near
+      # The script filter arg (P75 C-2); tag shape/fold is enforced once in
+      # Search#script_code.
+      def search_script(args, _mode = nil, _near = nil) = string_arg(args, "script")
 
-        facets
-      end
+      # The sort arg: "date" orders lemma hits oldest first
+      # (Query::LemmaSearch sort: :date) — lemma only, a page (not near,
+      # scan or count).
+      def search_sort(args, mode, near)
+        value = string_arg(args, "sort")
+        return nil if value.nil?
+        raise InvalidArguments, "sort takes \"date\" (oldest first) — got #{value.inspect}" unless value == "date"
+        if mode != :lemma || near || args["scan"] == true || args["count"] == true
+          raise InvalidArguments, "sort: \"date\" orders lemma hits by their documents' dates — it needs " \
+                                  "lemma and does not compose with near, scan or count"
+        end
 
-      # The script filter arg (P75 C-2) — text search only, like the
-      # timeline; tag shape/fold is enforced once in Search#script_code.
-      def search_script(args, mode, near)
-        script = string_arg(args, "script")
-        return nil if script.nil?
-        raise InvalidArguments, "script composes with text search only, not lemma/near" if mode == :lemma || near
-
-        script
+        :date
       end
 
       # Returns [results, incomplete_hint, rank_note] — the hint is the query
@@ -854,21 +855,23 @@ module Nabu
       def run_search(mode, term, catalog:, fulltext:, lang:, license:, limit:, near: nil, window: nil, morph: nil,
                      from: nil, to: nil, place: nil, kind: nil, facets: nil, meter: nil, meter_pattern: nil,
                      words: false, lect: nil, lects: nil, script: nil, date_basis: nil, gloss: nil,
-                     source: nil, sources: nil, scan: false)
+                     source: nil, sources: nil, scan: false, sort: nil)
         # kind is one more named facet (the CLI's facet_filters shape); an
         # explicit kind arg wins over a facets "kind" key.
         facets = (facets || {}).merge(kind ? { "kind" => kind } : {})
+        documents = { from: from, to: to, place: place, facets: facets.empty? ? nil : facets, lect: lect,
+                      script: script, date_basis: date_basis }
         results, searcher =
           if near
-            searcher = Query::Proximity.new(catalog: catalog, fulltext: fulltext)
+            searcher = Query::Proximity.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
             [searcher.run(query: mode == :lemma ? nil : term, lemma: mode == :lemma ? term : nil,
                           near: near, window: window, lang: lang, license: license, limit: limit,
-                          source: source, sources: sources), searcher]
+                          source: source, sources: sources, **documents), searcher]
           elsif mode == :lemma
-            searcher = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+            searcher = Query::LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
             walk = scan ? { walk_ceiling: nil } : {}
             [searcher.run(term, lang: lang, license: license, limit: limit, morph: morph, gloss: gloss,
-                                source: source, sources: sources, **walk), searcher]
+                                source: source, sources: sources, sort: sort, **documents, **walk), searcher]
           elsif scan
             searcher = Query::Search.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto)
             [searcher.run_scan(term, lang: lang, license: license, limit: limit,
@@ -891,7 +894,22 @@ module Nabu
         words_note = searcher.respond_to?(:words_note) ? searcher.words_note : nil
         word_grain = searcher.respond_to?(:word_grain) ? searcher.word_grain : nil
         place_note = searcher.respond_to?(:place_note) ? searcher.place_note : nil
-        [results, searcher.incomplete_hint, rank_note, meter_note, words_note, word_grain, place_note]
+        date_note = (lemma_date_note(searcher.undated_count, results) if sort)
+        [results, searcher.incomplete_hint, rank_note, meter_note, words_note, word_grain, place_note, date_note]
+      end
+
+      # The date-ordered page's note clause: the order, the undated count
+      # (never dropped silently) and the silver caution.
+      def lemma_date_note(undated, results)
+        note = "sorted by date, oldest first (each document in the century the lemma card gives it, then by " \
+               "its dated row)"
+        note += "; #{undated} attesting passage(s) in undated documents sort last" if undated.to_i.positive?
+        silver = results.count { |result| result.tier == "silver" }
+        if silver.positive?
+          note += "; caution: #{silver} hit(s) rest on automatic (silver) lemmatization — check the reading " \
+                  "before citing one as an early attestation"
+        end
+        note
       end
 
       # The word-grain seam behind nabu_search's words flag (P54-4): resolve
@@ -929,16 +947,14 @@ module Nabu
         true
       end
 
-      # The lect filter arg (P57-4), text mode only — refusal parity with
-      # the meter facet. Resolves the module HERE (not inside Query::Search)
-      # so an absent module is a clean caller-fixable InvalidArguments,
-      # mirroring the CLI's require_lects! pre-check; returns [lect, lects]
-      # so run_search never re-resolves the seam.
-      def search_lect(args, mode, near)
+      # The lect filter arg (P57-4) — every lane. Resolves the module HERE
+      # (not inside the query layer) so an absent module is a clean
+      # caller-fixable InvalidArguments, mirroring the CLI's require_lects!
+      # pre-check; returns [lect, lects] so run_search never re-resolves
+      # the seam.
+      def search_lect(args, _mode = nil, _near = nil)
         lect = string_arg(args, "lect")
         return [nil, nil] unless lect
-
-        raise InvalidArguments, "lect composes with text search only, not lemma/near" if mode == :lemma || near
 
         lects = lects_seam
         raise InvalidArguments, "lect needs the nabu-lects module — nabu-lects module not synced" unless lects
@@ -976,7 +992,8 @@ module Nabu
       end
 
       def render_search(results, limit:, catalog:, incomplete: nil, rank_note: nil, meter_note: nil,
-                        word_grain: nil, word_grain_note: nil, place_note: nil, groups: nil, precedence: false)
+                        word_grain: nil, word_grain_note: nil, place_note: nil, groups: nil, precedence: false,
+                        date_note: nil)
         # P54-4, present-only keys (additive to the frozen shape): word_grain
         # marks a page the Tibetan word-grain filter actually thinned
         # (filtered-out hits are simply absent); word_grain_note mirrors the
@@ -986,7 +1003,7 @@ module Nabu
         extra[:word_grain_note] = word_grain_note if word_grain_note
         if results.empty?
           return json({ matches: [],
-                        note: ["no matches", rank_note, meter_note, place_note, incomplete,
+                        note: ["no matches", rank_note, meter_note, place_note, date_note, incomplete,
                                "looking for a work by name? #{CLARIFY_HINT}"].compact.join(" — "),
                         coverage: coverage_hint(catalog) }.merge(extra))
         end
@@ -1005,6 +1022,7 @@ module Nabu
         note = "#{note} — #{rank_note}" if rank_note
         note = "#{note} — #{meter_note}" if meter_note
         note = "#{note} — #{place_note}" if place_note
+        note = "#{note} — #{date_note}" if date_note
         note = "#{note} — #{incomplete}" if incomplete
         note = "#{note} — #{Query::Precedence::SEARCH_NOTE}" if precedence
         note = "#{note} — #{BY_WORK_NOTE}" if groups
@@ -1037,10 +1055,20 @@ module Nabu
           # token_gloss: upstream's own token-level gloss, present only for a
           # source carrying a registered gloss layer (Query::TokenGlosses).
           lemma_hit = lemma_hit.merge(token_gloss: result.token_gloss) if result.token_gloss
+          # date: present only on a sort: "date" page — the document's dated
+          # row ({span, basis, century}; an undated document's hit carries
+          # span nil).
+          lemma_hit = lemma_hit.merge(date: date_payload(result.date)) if result.date
           result.morph ? lemma_hit.merge(morph: result.morph) : lemma_hit
         else
           base.merge(snippet: result.snippet)
         end
+      end
+
+      def date_payload(date)
+        return { span: nil, basis: nil, century: nil } unless date.dated?
+
+        { span: date.span, basis: date.date_class || "artifact", century: Nabu::Timeline.century_label(date.century) }
       end
 
       # One line that makes "no matches" interpretable without a second call.

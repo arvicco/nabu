@@ -2458,8 +2458,29 @@ shared `CatalogJoin` as one correlated NULL-aware EXISTS on `document_axes`
 prints the timeline line ("date: 292 CE · Oxyrhynchos") when present. `vocab
 --by-century` (`Query::Century`) is the diachronic payoff: the dated corpus
 bucketed by century, or — with a text query — a word plotted across the
-centuries. `nabu_search` gains the same `from`/`to`/`century`/`place` args
-(honestly scoped to text search — the dated corpus is not lemmatized).
+centuries. `nabu_search` gains the same `from`/`to`/`century`/`place` args.
+Since 2026-12-23 they compose with `--lemma` and `--near` too (the dated
+literary corpus is lemmatized — GLAUx, Diorisis and the rest carry dated
+documents). A lemma under a document filter is read document-first
+(`Query::LemmaDocuments`): the lemma index holds passage ids and no
+document, and mapping attestations to documents one passage row at a time
+is a primary-key read of the 181 GB passages table (0.7–1.0 s warm, up to
+2.8 s cold, for the 53,000–70,000 Greek attestations of a common noun,
+measured 2026-12-23); instead the lemma rollup names the few sources
+holding the lemma, their documents pass the document-grain conjuncts
+(`CatalogJoin#visible_documents`, the same helpers as `visible_passages`),
+and the survivors' passage ids come off the covering `(document_id,
+sequence)` index — 0.15–0.3 s for the same lemmas under a 500–300 BCE
+window, the count included; only the page's passages are then read
+through the full filter. Every catalog probe of the lemma lane keeps the
+passage-language conjunct out of the plan (`CatalogJoin::IdListProbes`):
+the language index's statistics made a 5,000-id probe walk the language
+index instead of the primary key (3.5 s for λόγος, 8 s for λέγω). The rollup is trusted only when its attestation
+sum equals the lemma index's row count for the same forms and tiers;
+otherwise the passage walk answers. The same read gives `--sort date`
+(and `lemma --earliest`): documents in the rollup's own century order
+(`LemmaRollup.document_dates`, the card's buckets), then by the primary
+dated row.
 
 **The composition pass (P75).** `--place` is identity-aware
 (`Query::PlaceFilter`): a namespaced mint (`cigs:GIR`, `pleiades:912855`)
