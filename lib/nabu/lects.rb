@@ -212,11 +212,24 @@ module Nabu
       split_override_rows(merged).last
     end
 
+    # {slug => Set of codes} whose override row opts its stageless claim
+    # into date-band staging (stage_by_date: true) — a variety or surface
+    # the source states while the stage is left to each document's date
+    # (Nabu::LectDates#infer). Absent = the claim is final at source grain.
+    def self.stage_by_date_rows(sources_map)
+      sources_map.each_with_object({}) do |(slug, rows), acc|
+        (rows || {}).each do |code, entry|
+          (acc[slug.to_s] ||= Set.new) << code.to_s if entry.is_a?(Hash) && entry["stage_by_date"] == true
+        end
+      end
+    end
+
     def initialize(anchors:, codemap:, overrides: {}, overlay: {}, scripts: {})
       @anchors = anchors
       @scripts = scripts
       @codemap = codemap
       @overrides, @override_tiers = self.class.split_override_rows(overrides)
+      @override_stage_by_date = self.class.stage_by_date_rows(overrides)
       @overlay = overlay
     end
 
@@ -304,6 +317,12 @@ module Nabu
     # is absent (an honest untiered override, never a guess).
     def override_tier(source, code)
       @override_tiers.dig(source.to_s, code.to_s)
+    end
+
+    # Does the per-source override row for +code+ leave the stage to the
+    # date (stage_by_date: true)? False when the row or the flag is absent.
+    def stage_by_date?(source, code)
+      @override_stage_by_date.fetch(source.to_s, nil)&.include?(code.to_s) || false
     end
 
     # Every per-source override reading of a BARE code — {source slug =>

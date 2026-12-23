@@ -3005,7 +3005,12 @@ last — the glaux dialect grid composes onto date-inferred stages) — so the
 file needs no backup. A surface-only override (ppchy `yi~latn`, papyri
 `egy~latn`) keeps its script on the date-inferred stage (`yi:mid~latn`),
 and a compose rule slots its variety before that surface, per the id
-grammar (`yi:mid/west~latn`). The read side is lazy:
+grammar (`yi:mid/west~latn`). A variety override stays final at source
+grain (the stageless register rulings, cantus `lat/ecc`, exist to stop
+band staging) unless its row opts in with `stage_by_date: true`; then the
+variety rides onto the date-inferred stage like a surface does
+(`de/balt` → `de:new/balt`), and a date no single band contains keeps the
+override's own id. The read side is lazy:
 `Lects.load_default` feature-detects the journal and hands `resolve` a
 point-lookup overlay, never an eager hash of the full journal.
 

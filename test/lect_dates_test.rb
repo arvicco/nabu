@@ -260,6 +260,55 @@ class LectDatesTest < Minitest::Test
     end
   end
 
+  # -- a source-level variety rides through (opt-in) ---------------------------
+
+  # A per-source override that claims a VARIETY and leaves the stage to the
+  # date (stage_by_date: true — the Baltic German press shape, de/balt over
+  # 1802–1939 issues) stages exactly like a surface-only override: the
+  # variety rides onto the inferred stage (lat:late/ecc here, de:new/balt
+  # there), and a year no single band contains keeps the override's own
+  # stageless id honestly bare. Without the flag a variety stays
+  # :already_refined — the stageless register rulings (cantus lat/ecc)
+  # exist precisely to stop date-band staging.
+  def test_an_opted_in_variety_override_rides_onto_the_inferred_stage
+    with_variety_registry do |dates|
+      assert_equal "lat:late/ecc", dates.infer(code: "lat", source: "dated-press", not_before: 250, not_after: 450)
+      assert_equal "lat:late/ecc~latn",
+                   dates.infer(code: "lat-Latn", source: "dated-press", not_before: 250, not_after: 450),
+                   "a variety and a surface ride together"
+      assert_equal :spans_bands, dates.infer(code: "lat", source: "dated-press", not_before: 100, not_after: 300)
+      assert registry.lect("lat:late/ecc"), "the composed id is registry-valid"
+    end
+  end
+
+  def test_a_variety_override_without_the_flag_stays_already_refined
+    with_variety_registry do |dates|
+      assert_equal :already_refined, dates.infer(code: "lat", source: "cantus", not_before: 1400, not_after: 1450),
+                   "the stageless chant ruling is never date-staged"
+      assert_equal :already_refined, dates.infer(code: "lat", source: "staged-press", not_before: 250, not_after: 450),
+                   "a stage the override already names is the finer statement — the flag changes nothing"
+    end
+  end
+
+  def test_an_opted_in_variety_census_and_apply_are_idempotent
+    with_variety_registry do |dates|
+      with_seeded_catalog do |catalog|
+        seed_source(catalog, "dated-press")
+        seed_document(catalog, slug: "dated-press", urn: "urn:t:press:late", language: "lat",
+                               not_before: 300, not_after: 300)
+        seed_document(catalog, slug: "dated-press", urn: "urn:t:press:undated", language: "lat",
+                               not_before: nil, not_after: nil)
+        report = dates.census(catalog: catalog, source: "dated-press")
+        assert_equal([%w[urn:t:press:late lat:late/ecc]], report.candidates.map { |c| [c.urn, c.lect_id] })
+        journal = Nabu::Store::LectJournal.connect("sqlite::memory:")
+        Nabu::Store::LectJournal.migrate!(journal)
+        2.times { dates.apply!(catalog: catalog, journal: journal, source: "dated-press") }
+        assert_equal [%w[urn:t:press:late lat:late/ecc]], journal[:lect_assignments].select_map(%i[urn lect_id])
+        journal.disconnect
+      end
+    end
+  end
+
   def test_apply_writes_the_surfaced_row
     with_seeded_catalog do |catalog|
       seed_source(catalog, "ppchy")
@@ -386,6 +435,24 @@ class LectDatesTest < Minitest::Test
   end
 
   private
+
+  # The live overrides plus a test-only overlay file: dated-press opts its
+  # variety into date staging; staged-press names a stage AND the flag.
+  def with_variety_registry
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, "lect_overrides.yml")
+      File.write(path, <<~YAML)
+        sources:
+          dated-press:
+            lat: { lect: "lat/ecc", tier: certain, stage_by_date: true }
+            lat-Latn: { lect: "lat/ecc~latn", stage_by_date: true }
+          staged-press:
+            lat: { lect: "lat:late/ecc", stage_by_date: true }
+      YAML
+      @registry = Nabu::Lects.load(FIXTURES, overrides_path: [LECT_OVERRIDES_PATH, path])
+      yield Nabu::LectDates.new(registry: @registry)
+    end
+  end
 
   def seed_source(catalog, slug)
     catalog[:sources].insert(slug: slug, name: slug, adapter_class: "X", license_class: "open")

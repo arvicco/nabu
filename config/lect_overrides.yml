@@ -20,7 +20,10 @@
 # tier promoted from prose comment to machine field, so render surfaces
 # can gloss it (Nabu::LectGloss over Certainty's :lect_tier carrier:
 # certain is silent, approximation glosses "probable — override <slug>,
-# approximation"). The comments keep the ruling's own wording.
+# approximation"). The comments keep the ruling's own wording. A row that
+# states a variety but leaves the stage to each document's date adds
+# `stage_by_date: true` (Nabu::LectDates#infer carries the variety onto the
+# date-inferred stage); without it a variety row is final at source grain.
 sources:
   derom:
     # DÉRom (config/sources/ `derom`) files its etymon articles under the
