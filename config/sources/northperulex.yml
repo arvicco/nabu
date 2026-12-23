@@ -1,4 +1,4 @@
-northperulex:   # 02-sources row 622
+northperulex:   # 02-sources row 620
   adapter: Nabu::Adapters::Northperulex
   adopted: "2026-12-23"
   axes: [americas, etym]

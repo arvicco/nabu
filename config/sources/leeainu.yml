@@ -1,4 +1,4 @@
-leeainu:   # 02-sources row 621
+leeainu:   # 02-sources row 619
   adapter: Nabu::Adapters::Leeainu
   adopted: "2026-12-23"
   axes: [etym]
