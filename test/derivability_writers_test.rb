@@ -483,9 +483,16 @@ class DerivabilityWritersTest < Minitest::Test
   # --out FILE`: the reader's export of the concordance lines (CSV or
   # JSON Lines) and FILE.manifest.json beside it, at the path the reader
   # names — the caller-named-output law kind, a reader's take-away,
-  # nothing under db/ or the three permanent folders.
+  # nothing under db/ or the three permanent folders. ops/windows_gems
+  # (`rake windows:gems`) writes ONE file, the offline gem zip for Windows
+  # (tmp/windows-gems/ by default, or the caller-named path), downloaded
+  # from rubygems.org and checked against Gemfile.lock — the
+  # runner/caller-named-output law kind: a build product CI attaches to a
+  # release, nothing under db/ or the three permanent folders, never read
+  # back as state.
   WRITER_ALLOWLIST = %w[
     nabu/cli/query/concord.rb
+    nabu/ops/windows_gems.rb
     nabu/backup/generations.rb
     nabu/store/text_normalized_diet.rb
     nabu/ops/rebuild_census.rb nabu/ops/db_snapshot.rb
