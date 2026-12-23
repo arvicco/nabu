@@ -113,7 +113,7 @@ class KorpJsonlParserTest < Minitest::Test
   def test_the_default_parser_keeps_a_single_code_text_whole
     path = File.join(Nabu::TestSupport.fixtures("vnsk"), "texts", "VNSK_AHLMAN_SANASTOT", "lexik1865_rdf.jsonl")
     units, = Nabu::Adapters::KorpJsonlParser.new(code_key: "sentence_n").parse(File.read(path, encoding: "UTF-8"),
-                                                                              label: path)
+                                                                               label: path)
     assert_equal ["Lexik1865"], units.map(&:citation), "split_single_code is opt-in; VKS keeps its runs"
   end
 

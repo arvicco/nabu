@@ -114,7 +114,8 @@ module Nabu
       end
 
       def collect(run, annotations)
-        headings = run.select { |r| @heading_types.include?(r["structs"]["sentence_type"]) }.map { |r| Normalize.nfc(render([r])) }
+        heads = run.select { |r| @heading_types.include?(r["structs"]["sentence_type"]) }
+        headings = heads.map { |r| Normalize.nfc(render([r])) }
         annotations["headings"] = headings unless headings.empty?
         refs = run.map { |r| r["structs"]["sentence_cRef"].to_s }.reject(&:empty?).uniq
         annotations["refs"] = refs unless refs.empty?
