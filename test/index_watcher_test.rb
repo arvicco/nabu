@@ -260,9 +260,14 @@ class IndexWatcherTest < Minitest::Test
                     label: "rebuild", deadline: nil, quiet_every: 60)
     line = w.send(:quiet_line, 180)
 
-    assert_equal "index watcher: still in sign coverage: stamping rarity ranks — no progress tick for 3m00s " \
-                 "(rebuild; writer pid #{Process.pid}, state #{Nabu::ProcessProbe.state(Process.pid) || '?'}, " \
-                 "last: load_tick 4164000)", line
+    # The writer's state is read live (this process's own) and can change
+    # between two reads, so the line is matched with any state token.
+    expected = Regexp.new(
+      "\\Aindex watcher: still in sign coverage: stamping rarity ranks — no progress tick for 3m00s " \
+      "\\(rebuild; writer pid #{Process.pid}, state \\S+, last: load_tick 4164000\\)\\z"
+    )
+
+    assert_match expected, line
   end
 
   def test_a_silent_writer_earns_a_quiet_tick_each_window_and_none_without_the_option
