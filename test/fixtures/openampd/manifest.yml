@@ -24,3 +24,11 @@ files:
     url: https://mp.melc.berkeley.edu/exist/apps/OpenAMPD/api/dts/document?id=/db/apps/openampd-data/data/docs/MP5650_QalehIrajO1.xml
     whole: true
     trim: none
+  - path: canonical/docs/MP0424_Berlin24.xml
+    url: https://mp.melc.berkeley.edu/exist/apps/OpenAMPD/api/dts/document?id=/db/apps/openampd-data/data/docs/MP0424_Berlin24.xml
+    whole: true
+    trim: none
+  - path: canonical/docs/MP3258_PPehl247b.xml
+    url: https://mp.melc.berkeley.edu/exist/apps/OpenAMPD/api/dts/document?id=/db/apps/openampd-data/data/docs/MP3258_PPehl247b.xml
+    whole: true
+    trim: none
