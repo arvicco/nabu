@@ -1,7 +1,8 @@
 sources:
   eebo-tcp:
-    # lect: machine-postured since 2026-12-23 — the roa override in
-    # config/lect_overrides.yml (the Law French books → xno) carries it.
+    # lect: machine-postured since 2026-12-23 — the overrides in
+    # config/lect_overrides.yml carry it (the Law French books roa → xno;
+    # the Gaelic books gla and iri → ghc, Classical Gaelic).
     dating:
       posture: dated
       note: "the BIBLFULL imprint year via MetadataDates :structured —

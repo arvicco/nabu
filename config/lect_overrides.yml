@@ -961,9 +961,21 @@ sources:
     # rest: 97.6% of the corpus declares LANGUSAGE eng, mapped by the
     # codemap's eng → en alias, staged en:early by date-band inference over
     # the imprint years; the other foreign-language tails — lat, wel, frm,
-    # fre, dut, spa, iri, ita — claim their MARC codes verbatim, declared
+    # fre, dut, spa, ita — claim their MARC codes verbatim, declared
     # coarse.)
     roa: { lect: "xno", tier: certain }
+    # The Gaelic books are Classical Gaelic, the registry's ghc (band
+    # [1200, 1700], whose note names them as its consumers): Calvin's
+    # catechism (1631), the Synod of Argyll's psalter and its Shorter
+    # Catechism (both imprinted 1694), coded gla (10,198 passages), and
+    # Kirk's Roman-letter printing of Bedell's Irish Bible (1690), coded iri
+    # (33,212 passages). The codemap's gla → gd and iri → ga are true of the
+    # codes in general and stay; this collection's use of them is the
+    # written norm before the modern languages. Source grain is exact here:
+    # EEBO's imprints end at 1700, inside the band, so every gla or iri book
+    # the corpus can carry is of the classical period. Tier certain.
+    gla: { lect: "ghc", tier: certain }
+    iri: { lect: "ghc", tier: certain }
   old-serbian-diac:
     # The Universal Dependencies Old Serbian treebank (Polomac's DiaC: the
     # eight oldest charters, 1186–1235) is the consumer the registry's
