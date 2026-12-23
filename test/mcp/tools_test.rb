@@ -2592,6 +2592,25 @@ module MCP
       Nabu::Query::Concord.define_method(:page, original) if original
     end
 
+    # The text path likewise: the index has no licence column, the held
+    # classes are read per source off the source stats.
+    def test_concord_text_total_past_the_pool_is_exact_with_the_held_classes_off
+      seed_dated_lemma_corpus
+      private_doc = make_document(source: @private, urn: "urn:d:private", title: "Notes")
+      make_passage(private_doc, urn: "urn:d:private:1", text: "κύριε", sequence: 0)
+      rebuild!
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      original = Nabu::Query::Concord.instance_method(:page)
+      Nabu::Query::Concord.define_method(:page) { |*args, **opts| original.bind_call(self, *args, **opts, pool: 1) }
+
+      body = payload(call("nabu_concord", { "query" => "κυριε" }))
+      assert_equal 2, body.fetch("total"), "the private line is held out of the total too"
+      assert_equal false, body.fetch("total_bounded")
+      assert_equal 3, payload(call("nabu_concord", { "query" => "κυριε", "include_restricted" => true })).fetch("total")
+    ensure
+      Nabu::Query::Concord.define_method(:page, original) if original
+    end
+
     def test_concord_lemma_takes_the_place
       seed_dated_lemma_corpus
       assert_equal %w[urn:d:young:1], concord_lemma_urns({ "place" => "oxyrhynch%" })

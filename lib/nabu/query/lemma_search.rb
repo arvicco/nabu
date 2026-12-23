@@ -8,6 +8,7 @@ require_relative "../store/indexer"
 require_relative "catalog_join"
 require_relative "document_filters"
 require_relative "lemma_documents"
+require_relative "license_mix"
 require_relative "define"
 require_relative "morph_facets"
 require_relative "token_glosses"
@@ -191,7 +192,7 @@ module Nabu
           return run_with_morph(variants, token_filter, filters: filters, limit: limit, urn: urn,
                                                         gold_only: gold_only)
         end
-        if urn.nil? && document_filters?(filters)
+        if urn.nil? && (document_filters?(filters) || license_document_first?(variants, filters, gold_only))
           page, by_id = scoped_page(variants, filters, limit: limit, gold_only: gold_only, ceiling: walk_ceiling)
           results = page.map { |row| build_result(row, by_id.fetch(row.fetch(:passage_id))) }
           return attach_glosses(attach_token_glosses(results, page, variants.to_set))
@@ -209,7 +210,10 @@ module Nabu
         page = ordered_ids.filter_map { |id| rows[id] }.first(limit)
         window_exhausted = hits.size >= inner_limit
         if urn.nil? && window_exhausted && page.size < limit && catalog_filters?(filters)
-          page, by_id = walked_page(variants, filters, limit: limit, gold_only: gold_only, ceiling: walk_ceiling)
+          # Past the window a licence reads document-first (#scoped_page,
+          # itself the walk where no rollup covers the lemma).
+          reader = filters[:license] ? :scoped_page : :walked_page
+          page, by_id = send(reader, variants, filters, limit: limit, gold_only: gold_only, ceiling: walk_ceiling)
         else
           note_page_completeness(
             window_exhausted: window_exhausted,
@@ -240,7 +244,7 @@ module Nabu
         return morph_results(variants, token_filter, urn: nil, gold_only: gold_only, filters: filters).size if
           token_filter
 
-        ids = (scoped_ids(variants, filters, gold_only: gold_only) if document_filters?(filters))
+        ids = (scoped_ids(variants, filters, gold_only: gold_only) if document_filters?(filters) || license)
         ids ||= attesting_ids(variants, gold_only: gold_only, lang: lang, ceiling: nil)
         visible_count(ids, filters)
       end
@@ -255,7 +259,12 @@ module Nabu
       # judged one by one). Under a document-grain filter or a licence the
       # candidates are read document-first (#scoped_ids — a licence is a
       # document's), else off the index; either way the catalog judges them
-      # only when they number +ceiling+ or fewer.
+      # only when they number +ceiling+ or fewer. When every filter is
+      # answered at document grain (#document_grain_only?) the rollup-tier
+      # attestations in the documents that pass are the count as read —
+      # the documents decided them, so none is judged (λέγω under
+      # --license attribution: 155,584, exact, where it was a floor); only
+      # the attestations of other tiers are, under the same ceiling.
       def bounded_count(lemma, ceiling:, lang: nil, license: nil, source: nil, sources: nil, loans: nil,
                         from: nil, to: nil, place: nil, facets: nil, lect: nil, script: nil, within: nil,
                         date_basis: nil)
@@ -269,6 +278,15 @@ module Nabu
         documentary = document_filters?(filters)
         return index_count(variants, lang) unless documentary || catalog_filters?(filters)
 
+        if (documentary || license) && document_grain_only?(filters)
+          partition = scoped_partition(variants, filters, gold_only: false)
+          if partition
+            kept, others, = partition
+            return nil if others.size > ceiling
+
+            return kept.size + visible_count(others.to_a, filters)
+          end
+        end
         ids = (scoped_ids(variants, filters, gold_only: false) if documentary || license)
         ids ||= attesting_ids(variants, gold_only: false, lang: lang, ceiling: ceiling)
         return nil if ids.size > ceiling
@@ -321,6 +339,19 @@ module Nabu
       # not count (the equivalence tier) are kept as candidates: the full
       # catalog filter judges them.
       def scoped_ids(variants, filters, gold_only:)
+        partition = scoped_partition(variants, filters, gold_only: gold_only) or return nil
+        kept, others, postings = partition
+        postings.filter_map do |row|
+          id = row.fetch(:passage_id)
+          id if kept.key?(id) || others.include?(id)
+        end.uniq
+      end
+
+      # #scoped_ids in two parts, or nil: [the rollup-tier attestations in
+      # documents passing the document filters ({id => document id}), the
+      # attestations of other tiers (a Set — not judged yet), the postings
+      # read].
+      def scoped_partition(variants, filters, gold_only:)
         return nil unless tier_column?
 
         languages = filters[:lang] && Nabu::Query::LanguageAliases.variants(filters[:lang])
@@ -329,13 +360,21 @@ module Nabu
 
         postings = ordered_postings(variants, columns: %i[passage_id tier], limit: nil, gold_only: gold_only,
                                               languages: languages, distinct: true)
-        counted = postings.select { |row| LemmaDocuments::ROLLUP_TIERS.include?(row[:tier]) }
-                          .to_set { |row| row[:passage_id] }
-        kept = documents_scope.passages_in(documents_scope.documents(sources, filters), counted)
-        postings.filter_map do |row|
-          id = row.fetch(:passage_id)
-          id if kept.key?(id) || !LemmaDocuments::ROLLUP_TIERS.include?(row[:tier])
-        end.uniq
+        counted, others = postings.partition { |row| LemmaDocuments::ROLLUP_TIERS.include?(row[:tier]) }
+        kept = documents_scope.passages_in(documents_scope.documents(sources, filters),
+                                           counted.to_set { |row| row[:passage_id] })
+        [kept, others.to_set { |row| row[:passage_id] }, postings]
+      end
+
+      # Whether every conjunct of +filters+ is answered at document grain
+      # or index-side (CatalogJoin#visible_documents' set, the language on
+      # the postings): no loans, no (language, source) lect pairs, no facet
+      # carried at passage grain. Then a rollup-tier attestation in a
+      # document that passes needs no catalog judging.
+      def document_grain_only?(filters)
+        return false if filters[:loans] || filters[:lect_pairs]
+
+        (filters[:facets] || {}).keys.all? { |facet| facet == "kind" || !passage_facet_name?(facet) }
       end
 
       # The page under document filters: the scoped candidates through the
@@ -451,6 +490,30 @@ module Nabu
         page = fill_page(ids, filters, limit)
         by_id = page_hits(variants, page.map { |row| row.fetch(:passage_id) }, gold_only: gold_only)
         page.map { |row| [row.fetch(:passage_id), build_result(row, by_id.fetch(row.fetch(:passage_id)))] }
+      end
+
+      # Whether a licence (with no document filter) reads the candidates
+      # document-first (#scoped_page) instead of the window and the
+      # passage-by-passage walk. The walk judged every attestation through
+      # the catalog when few or none were of the class (λέγω under
+      # --license open: 175,000 passage reads, 7 s cold, measured
+      # 2026-12-23); document-first judges the documents of the sources
+      # holding the lemma at document grain. Taken where the rollup covers
+      # the lemma and the class holds at most half the passages of the
+      # sources holding it (LicenseMix); where it holds more, the window
+      # fills the page sooner (λέγω under attribution: 0.9 s by the
+      # window, 1.3 s document-first).
+      def license_document_first?(variants, filters, gold_only)
+        license = filters[:license]
+        return false unless license && tier_column?
+
+        languages = filters[:lang] && Nabu::Query::LanguageAliases.variants(filters[:lang])
+        ids = documents_scope.sources(variants, languages: languages, gold_only: gold_only) or return false
+        return true if ids.empty?
+
+        slugs = @catalog[:sources].where(id: ids).select_map(:slug)
+        split = LicenseMix.new(catalog: @catalog).split(license, lang: filters[:lang], sources: slugs)
+        split.nil? || split.class_passages * 2 <= split.passages
       end
 
       # The catalog-side filters that can thin a lemma window (lang rides
