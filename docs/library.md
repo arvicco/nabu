@@ -3568,6 +3568,34 @@ Manchu court's own chronicle of 1607–1636 (180 fascicles, 3,630 dated
 records, Möllendorff romanization); the host answered the download with a
 bot challenge on 2026-12-13.
 
+Built and awaiting their first load: **`mitra-parallel`** — the
+Dharmamitra corpus of Buddhist scripture aligned sentence by sentence
+across Sanskrit (IAST), Tibetan (Wylie) and the Chinese of the Taishō
+canon, the alignments found by machine and checked pair by pair by a
+trained corrector (CC BY-NC-SA 4.0, credit Dharmamitra). For the Uralic
+desk (§8br): **`skvr`** — the Finnish Literature Society's *Old Poems of
+the Finnish People*, Finnic oral poetry written down 1564–1939 in
+Karelian, Livvi, Ludian, Ingrian, Votic, Veps and Finnish, the material
+of the Kalevala (CC BY 4.0; the Society notes that members of the
+Karelian, Ludic, Ingrian and Votic communities may view some uses of
+these traditions as inappropriate) · **`erab`** — the Estonian Literary
+Museum's database of Estonian runosongs (regilaul) of the nineteenth and
+twentieth centuries, each in the collector's spelling with a normalized
+version and its parish, collector, singer and song type (no licence
+stated; held for private research) · **`vnsk`** — the written Finnish of
+the nineteenth century, Lönnrot, Kivi, Gottlund and Topelius, the
+weeklies, almanacs, schoolbooks and the Grand Duchy's decrees (Institute
+for the Languages of Finland, EUPL v1.2) · **`giellalt-corpus`** — the
+redistributable GiellaLT text collections of eight Sámi languages,
+Meänkieli and Kven, mostly modern, with the North Sámi Bible of 1895, the
+New Testaments of 1840 and 1850, Leem's sermon of 1757, nineteenth-century
+catechisms and hymnals and the early Sámi newspapers · and eighteen
+Uralic treebanks inside **`ud`**: Finnish, Estonian, Hungarian, North and
+Skolt Saami, Veps, Karelian, Livvi, Erzya, Moksha, Komi-Zyrian,
+Komi-Permyak and Tundra Nenets, the parsed layer of the desk (CC BY-SA
+4.0 or CC BY 4.0 for most; the Estonian and Hungarian banks
+non-commercial).
+
 **`hawramani-lexicon`** — the classical Arabic dictionaries entry by entry
 (*Kitāb al-ʿAin*, the *Ṣiḥāḥ*, *Lisān al-ʿArab*, *Tāj al-ʿArūs* and some
 thirty-five more), one shelf per work, read beside Lane through `define`;
@@ -3604,3 +3632,166 @@ Ob-Ugric and Samoyedic corpora and the Uralic treebanks join the desk as
 their sources land; where a language has little written history, its
 modern fieldwork documentation is in scope, with the recording period
 stated.
+
+**Mikael Agricola, annotated.** **`agricola`** — the Finnish of
+Agricola's nine works (1543–1552), from the primer and prayer book to the
+New Testament, the Psalter and the Prophets, every word annotated by hand
+at the University of Turku with its modern lemma, part of speech,
+morphology and syntactic function. CC BY-ND 4.0; private research.
+
+**The Old Hungarian record.** **`hgds`** — the Old Hungarian codex
+literature whole: 47 manuscripts of 1440–1539, the Jókai Codex, the
+Hussite Bible's Munich and Vienna codices, the Jordánszky Bible, the Érdy
+sermons, the legends of Margaret and Christina, convent rules and prayer
+books, in diplomatic transcription by the Hungarian Generative Diachronic
+Syntax project, with hand-normalised spelling for twelve (CC BY 4.0).
+**`omagyar`** — the rest of it: the Funeral Sermon and Prayer (about
+1195, the first continuous Hungarian text), the Old Hungarian Lament of
+Mary, the Königsberg Fragment, early songs, spells and glosses, 244
+letters of 1474–1541 and five New Testaments of 1536–1626, each word with
+its normalised form.
+
+**The small Finnic languages.** **`liv4ever`** — the Livonian parallel
+corpus of the University of Tartu and the Livonian Institute, every
+digital Livonian text found in 2021 aligned with Latvian, Estonian and
+English (CC BY-NC-SA 4.0). **`giellalt-dicts`** — the GiellaLT bilingual
+dictionaries of Livonian, Votic, Veps and Livvi, modern lexicography from
+UiT The Arctic University of Norway and the language communities (CC BY
+4.0).
+
+**Mordvin.** **`paasonen-mw`** — Heikki Paasonen's dialect dictionary of
+Erzya and Moksha from his fieldwork of 1889–1912 in some 220 villages
+(Finno-Ugrian Society, 1990–96), each article with both languages' forms,
+their village, German senses, examples and etymologies; open access from
+the Society. **`mordvin-folk-poetry`** — Mordvin songs, ballads and
+laments collected 1889–1912 by Paasonen, Zorin and others, printed in
+eight volumes (1938–81) with German translation; partly proofread,
+otherwise OCR; non-commercial. **`erzya-nt-1821`** — the first Erzya New
+Testament, the Gospels of 1821 and the rest of 1827 from the Russian
+Bible Society, the oldest connected Mordvin text, in the Cyrillic of its
+time; public domain.
+
+**The eastern Uralic peoples in their own words.** **`nytud-uralic`** —
+Udmurt, Khanty and Tundra Nenets folk texts as Munkácsi, Wichmann,
+Paasonen, Steinitz and Lehtisalo took them down (1887–1947), each
+sentence in the collector's transcription with a modern one and English
+beside the original translations; no licence stated, held for private
+research and credited. Four corpora of the INEL project (Universität
+Hamburg) bring the Samoyedic languages, every sentence glossed morpheme
+by morpheme and translated, all CC BY-NC-SA 4.0: **`inel-kamas`** — the
+extinct Kamas in Donner's folklore texts of 1912–1914 and the tapes of
+its last speaker, Klavdiya Plotnikova (1964–1970); **`inel-nenets`** —
+Tundra and Forest Nenets, recorded 1940–2011; **`inel-enets`** — Forest
+and Tundra Enets of the lower Yenisei, recorded 1962–2017;
+**`inel-nganasan`** — Nganasan of the Taimyr, its sung epic tales and
+tales without song, recorded 1933–2019; and **`inel-selkup`** — Selkup in
+all three dialect groups, from Angelina Kuzmina's field archive of
+1960–1977.
+
+**The Uralic Wiktionary shelves.** Twenty-two shelves cut from the
+English Wiktionary's extraction (`wiktextract`), each with glosses,
+etymons and descendant trees: Hungarian (`wiktionary-hu`); the small
+Finnic languages, Ingrian, Karelian, Ludian, Veps, Votic and Võro
+(`wiktionary-izh`, `wiktionary-krl`, `wiktionary-lud`, `wiktionary-vep`,
+`wiktionary-vot`, `wiktionary-vro`); the Saami languages, Northern, Inari,
+Lule, Pite, Skolt and Kildin (`wiktionary-se`, `wiktionary-smn`,
+`wiktionary-smj`, `wiktionary-sje`, `wiktionary-sms`, `wiktionary-sjd`);
+Erzya and Moksha (`wiktionary-myv`, `wiktionary-mdf`); Eastern Mari
+(`wiktionary-mhr`); Komi-Zyrian and Udmurt (`wiktionary-kpv`,
+`wiktionary-udm`); Northern Mansi (`wiktionary-mns-nor`); Tundra Nenets
+(`wiktionary-yrk-tun`); and the reconstructed Proto-Permic and
+Proto-Samoyedic (`wiktionary-urj-prm-pro`, `wiktionary-syd-pro`).
+Community dictionaries; CC BY-SA and GFDL.
+
+## 8bs. Isolates and small families
+
+Languages with no relatives, or only a few, and little or no written
+history: what the library holds for them is modern documentary record,
+fieldwork of the twentieth and twenty-first centuries, kept for future
+comparative work, with the period of each recording stated.
+
+**`kytexts`** — thirty-five Kolyma Yukaghir narratives, folk tales,
+family memories and songs of the land told by Agaf'ya Shadrina, Akulina
+Sleptsova and Mariya Turpanova, recorded 1997–2007 in Kolymskoe and
+Nelemnoe and edited by Iku Nagasaki; each sentence glossed and
+translated into Russian, English and Japanese. CC0.
+
+**`nivkh-corpus`** — thirty-four Nivkh texts in the Amur, Sakhalin and
+Schmidt dialects, from Sternberg's tales of the 1890s to newspaper pieces
+of 2022, each sentence segmented, glossed and translated into Russian
+(Moscow State University; MIT).
+
+**`leeainu`** — Hattori's 1950s word lists for 19 Ainu dialects of
+Hokkaido and Sakhalin, grouped into cognate sets by Lee and Hasegawa
+(2013). CC BY 4.0.
+
+**`northperulex`** — basic vocabulary of 35 languages of northern Peru,
+nine of them isolates, grouped into cognate sets (Blum, Barrientos,
+Zariquiey and List). CC BY 4.0.
+
+**The Wiktionary shelves of the isolates and small families**, cut from
+the English Wiktionary's extraction like their siblings: Basque and the
+reconstructed Proto-Basque (`wiktionary-eu`, `wiktionary-euq-pro`); Ainu
+(`wiktionary-ain`); Nivkh (`wiktionary-niv`); Northern and Southern
+Yukaghir (`wiktionary-ykg`, `wiktionary-yux`); the Yeniseian family, Ket,
+Kott and Pumpokol with Proto-Yeniseian (`wiktionary-ket`,
+`wiktionary-zko`, `wiktionary-xpm`, `wiktionary-qfa-yen-pro`);
+Burushaski (`wiktionary-bsk`); Haida (`wiktionary-hai`); Mapudungun
+(`wiktionary-arn`); and the Chukotko-Kamchatkan Chukchi and Itelmen
+(`wiktionary-ckt`, `wiktionary-itl`). Community dictionaries; CC BY-SA
+and GFDL.
+
+## 8bt. The December arrivals beside the desks
+
+**Baltic German newspapers.** **`lnb-newspapers`** — the newspapers of
+the Baltic Germans as the National Library of Latvia digitized them: the
+*Rigasche Zeitung* (1802–1919), the *Düna-Zeitung* (1887–1909), the
+*Libausche Zeitung* (1858–1939), the *Rigasche Rundschau* (1895–1939) and
+its *Illustrierte Beilage* (1901–1914), from the Napoleonic dispatches to
+the resettlement of 1939, one issue per document and one article per
+passage. Uncorrected machine reading of mostly Fraktur pages, with
+frequent OCR errors. Public domain; the library asks to be acknowledged
+and its dataset records cited.
+
+**The Syriac manuscripts of the British Library.** **`bl-syriac-manuscripts`**
+— the Digital Wright, Syriaca.org's edition of William Wright's catalogue
+(1870–72): 577 manuscripts, many among the oldest dated Syriac books,
+each with its contents by work, hands and scripts, dates, origin, and the
+rubrics, incipits, colophons and scribal notes Wright quoted, re-keyed;
+mostly Classical Syriac, some Garshuni. CC BY 3.0.
+
+**Cornish.** **`kw-wikisource`** — the traditional literature of
+Cornwall in its own language, from the Old Cornish *Vocabularium
+Cornicum* through the Middle Cornish *Ordinalia*, *Beunans Meriasek*,
+the *Creacon of the World*, *Pascon agan Arluth* and Tregear's homilies
+to the Late Cornish of Lhuyd, Bodinar and Pryce; nineteenth-century
+editions keyed by Wikisource contributors. Texts public domain, the
+transcription CC BY-SA.
+
+**Okinawan.** **`okinawa-go-jiten`** — the *Okinawa-go Jiten* (NINJAL,
+1963), the standard dictionary of Shuri Okinawan, in the Institute's
+data edition of the revised ninth printing: 14,549 entries with accent
+type, part of speech, register and senses in Japanese with Okinawan
+examples. CC BY 4.0, credit NINJAL.
+
+**Two more Greek New Testaments.** **`rp-byzantine`** — the Byzantine
+text form as edited by Robinson and Pierpont (2018, with the 2023
+adjustments), with Robinson's notes where Nestle–Aland reads otherwise
+and a parsing and Strong's number for every word (CC0).
+**`tischendorf`** — Tischendorf's eighth critical edition (1869–1872),
+without its apparatus, keyed by G. Clint Yale and analysed word by word
+by Ulrik Sandborg-Petersen (public domain).
+
+**Georgian inscriptions.** **`ecg`** — the Epigraphic Corpus of Georgia
+(Ilia State University): the Aramaic of Armazi, the Greek of the
+late-antique tombs and the Georgian inscriptions of churches, crosses and
+fortresses from the fifth century through the late Middle Ages, each a
+full EpiDoc edition with transcription, lemmas, translation, commentary,
+find-place and date. CC BY-NC-SA 3.0.
+
+**More Wiktionary shelves.** Welsh and Irish (`wiktionary-cy`,
+`wiktionary-ga`); Ge'ez and Sabaean (`wiktionary-gez`, `wiktionary-xsa`);
+Old Khmer (`wiktionary-okz`); and the reconstructed Proto-Bantu,
+Proto-Ryukyuan, Proto-Malayo-Polynesian and Proto-Sino-Tibetan
+(`wiktionary-bnt-pro`, `wiktionary-jpx-ryu-pro`, `wiktionary-poz-pro`,
+`wiktionary-sit-pro`). Community dictionaries; CC BY-SA and GFDL.
