@@ -240,6 +240,36 @@ class ConcordCliTest < Minitest::Test
     end
   end
 
+  # A common lemma overflows the pool (shrunk here to one line); the
+  # footer's total stays exact — off the index unfiltered, document-first
+  # (the rollup is built) under a date window or a licence.
+  def with_pool(size)
+    original = Nabu::Query::Concord.instance_method(:page)
+    Nabu::Query::Concord.define_method(:page) do |*args, **opts|
+      original.bind_call(self, *args, **opts, pool: size)
+    end
+    yield
+  ensure
+    Nabu::Query::Concord.define_method(:page, original)
+  end
+
+  def test_a_lemma_total_past_the_pool_is_exact
+    with_lemma_library do
+      with_pool(1) do
+        out, err, status = run_cli(%w[concord --lemma λέγω])
+        assert_nil status, err
+        assert_match(/^1 line of 5 matching passages /, out)
+        refute_match(/at least/, out)
+        out, _err, status = run_cli(%w[concord --lemma λέγω --from -500 --to -300])
+        assert_nil status
+        assert_match(/^1 line of 3 matching passages /, out)
+        out, _err, status = run_cli(%w[concord --lemma λέγω --license open])
+        assert_nil status
+        assert_match(/^1 line of 5 matching passages /, out)
+      end
+    end
+  end
+
   def with_lemma_library
     Dir.mktmpdir("nabu-concord-lemma") do |root|
       sources = File.join(root, "sources.yml")

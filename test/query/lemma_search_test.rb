@@ -788,6 +788,21 @@ module Query
       assert_equal 0, query.count("τίθημι")
     end
 
+    # The priced count: #count's total where the catalog would judge at
+    # most +ceiling+ candidates, nil past it — except the unfiltered total,
+    # read off the index alone, which no ceiling binds.
+    def test_bounded_count_is_count_within_its_ceiling
+      seed_window_exhausting_lemmas(open_rows: 25)
+
+      query = Nabu::Query::LemmaSearch.new(catalog: @catalog, fulltext: @fulltext)
+      assert_equal 26, query.bounded_count("λέγω", ceiling: 1), "the index count judges no candidate"
+      assert_equal 26, query.bounded_count("λέγω", ceiling: 1, lang: "grc")
+      assert_equal 1, query.bounded_count("λέγω", ceiling: 26, source: "nc")
+      assert_equal 25, query.bounded_count("λέγω", ceiling: 26, license: "open")
+      assert_nil query.bounded_count("λέγω", ceiling: 25, license: "open"), "26 candidates past a ceiling of 25"
+      assert_equal 0, query.bounded_count("τίθημι", ceiling: 1)
+    end
+
     # P40-r2 (live gate-runbook catch): cross-language homographs must not
     # starve the window when --lang is given. The lemma index carries the
     # language, so the lang filter applies INDEX-side — unlike license,

@@ -690,7 +690,8 @@ module Query
       result = page(nil, lemma: "λέγω", sort: "date", pool: 2)
       assert_equal %w[urn:t:old:1 urn:t:old:2], result.rows.map(&:urn),
                    "the two oldest, though the late document comes first in passage order"
-      assert result.bounded, "two of five read: the total is a floor"
+      assert_equal 5, result.total, "two of five read, every one counted"
+      refute result.bounded
       assert_equal [-450, -400], [result.rows.first.date_from, result.rows.first.date_to]
 
       whole = page(nil, lemma: "λέγω", sort: "date")
@@ -727,6 +728,74 @@ module Query
 
       assert_equal 1, page(nil, lemma: "λέγω", filters: { source: "open" }).total
       assert_equal 0, page(nil, lemma: "λέγω", filters: { source: "elsewhere" }).total
+    end
+
+    # -- a lemma's total past the pool -------------------------------------------
+    #
+    # A common lemma overflows the pool; its total is still exact — off the
+    # postings index with no filter but the language, through the catalog
+    # under a filter while the candidates fit the count ceiling — and a
+    # floor only past that ceiling.
+
+    def test_a_lemma_pool_cut_is_counted_exactly_off_the_index
+      dated_lemma_corpus
+      result = page(nil, lemma: "λέγω", pool: 2)
+      assert_equal 2, result.rows.size, "the lines come from the pool"
+      assert_equal 5, result.total, "every attesting passage, though two were read"
+      refute result.bounded
+      refute result.complete, "the page still says its lines are the pool's"
+      assert_equal 5, page(nil, lemma: "λέγω", lang: "grc", pool: 1).total, "the language rides the index count"
+      assert_equal 0, page(nil, lemma: "λέγω", lang: "lat", pool: 1).total
+    end
+
+    def test_a_lemma_pool_cut_under_a_document_filter_is_counted_exactly
+      dated_lemma_corpus
+      result = page(nil, lemma: "λέγω", pool: 1, filters: { from: -500, to: -300 })
+      assert_equal 3, result.total, "the two classical documents' three attesting passages"
+      refute result.bounded
+      assert_equal 5, page(nil, lemma: "λέγω", pool: 1, license: "open").total
+      assert_equal 4, page(nil, lemma: "λέγω", pool: 1, filters: { from: -500 }).total,
+                   "every dated document from 500 BCE on; the undated one falls out"
+    end
+
+    def test_a_lemma_count_past_the_count_ceiling_stays_a_floor
+      dated_lemma_corpus
+      result = page(nil, lemma: "λέγω", pool: 1, count_ceiling: 2, filters: { from: -500, to: -300 })
+      assert result.bounded, "three candidates past a ceiling of two: the count is not paid"
+      assert_equal 2, result.total, "the floor: the matches read, one past the pool"
+      refute page(nil, lemma: "λέγω", pool: 1, count_ceiling: 2).bounded,
+             "the index count reads no candidate through the catalog, so no ceiling binds it"
+    end
+
+    def test_a_held_out_class_is_taken_off_a_lemma_total_past_the_pool
+      dated_lemma_corpus
+      closed = make_document(urn: "urn:t:closed", title: "Closed", license_override: "restricted")
+      make_passage(closed, urn: "urn:t:closed:1", text: "λέγειν δέ", sequence: 1, lemmas: [%w[λέγω λέγειν]])
+      rebuild!
+
+      result = page(nil, lemma: "λέγω", pool: 1, hold_out: %w[restricted research_private])
+      assert_equal 5, result.total, "six attesting passages, the restricted one held out"
+      refute result.bounded
+      assert_equal 6, page(nil, lemma: "λέγω", pool: 1).total
+      assert_equal 0, page(nil, lemma: "λέγω", pool: 1, license: "restricted", hold_out: %w[restricted]).total
+    end
+
+    def test_a_cut_walk_counted_past_says_the_total_is_whole
+      undated = make_document(urn: "urn:d:0", title: "Undated")
+      make_passage(undated, urn: "urn:d:0:1", text: "εἶπας", sequence: 0, lemmas: [%w[λέγω εἶπας]])
+      doc = make_document(urn: "urn:d:tb", title: "Treebank")
+      make_passage(doc, urn: "urn:d:tb:1", text: "σὺ δὲ εἶπας", sequence: 0, lemmas: [%w[λέγω εἶπας]])
+      @catalog[:document_axes].insert(document_id: doc.id, not_before: -450, not_after: -400,
+                                      date_class: "composition", axis_source: "test")
+      rebuild!
+
+      result = page(nil, lemma: "λέγω", filters: { from: -500 }, walk_ceiling: 1)
+      assert result.cut, "the walk read the undated attestation only"
+      assert_empty result.rows
+      refute result.bounded
+      assert_equal 1, result.total
+      assert_match(/the total counts every match/, result.notes.first)
+      refute_match(/floor/, result.notes.first)
     end
 
     # -- the keyword: phrases and long passages ---------------------------------
