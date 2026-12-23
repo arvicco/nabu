@@ -166,4 +166,25 @@ class WindowsGemsTest < Minitest::Test
 
     assert_empty requires - %w[digest fileutils net/http uri zlib]
   end
+
+  # The Windows workflow proves the offline route before the zip is
+  # attached to a release: rubygems.org cut off first, then the commands as
+  # the Quickstart gives them; the online first install stays as it was.
+  def test_the_workflow_proves_the_offline_route_before_publishing
+    require "yaml"
+    jobs = YAML.load_file(File.join(ROOT, ".github/workflows/windows-install.yml"))["jobs"]
+    runs = jobs.fetch("offline-install")["steps"].map { |s| s["run"].to_s }
+    cut = runs.index { |r| r.include?("drivers\\etc\\hosts") }
+    probe = runs.index { |r| r.include?("still reachable") }
+    install = runs.index { |r| r.strip == "bundle install --local" }
+
+    refute_nil cut, "the job cuts rubygems.org off"
+    assert_operator cut, :<, probe
+    assert_operator(probe, :<, runs.index { |r| r.strip == "gem install --local bundler" })
+    assert_operator probe, :<, install
+    assert_includes runs, "ruby bin/nabu --help"
+    assert_equal "offline-install", jobs.fetch("gems-release")["needs"]
+    assert_equal "github.event_name == 'release'", jobs.fetch("gems-release")["if"]
+    assert_includes jobs.fetch("first-install")["steps"].map { |s| s["run"].to_s.strip }, "bundle install"
+  end
 end
