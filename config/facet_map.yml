@@ -234,6 +234,10 @@ sources:
       #                         at Витебск, Вологда, Мстиславль, Переяславль Рязанский, Старая
       #                         Рязань), verbatim — projected so the ruled orv-birchbark-novgorod
       #                         lect rule can read it
+  dacon:                      # census 2026-12-23: 4 texts, the deposit's century on ALL
+    fields: #                   (12th · 13th–14th · 17th · 19th century), verbatim — projected
+      date.raw: century       # so the dacon-newar-* lect rules can place each text on the
+      #                         Newar ladder
   corpus-oudnederlands:       # 17 of 89 works carry the witnessLocalization region
     fields: #                   (Groningen 5 · Zuid-Nederrijn 4 · Friesland 2 …); the place
       region: region          # lane falls back to it for the 7 place-less ones

@@ -27,6 +27,7 @@ class DaconTest < Minitest::Test
   UKUBAHAH = "urn:nabu:dacon:cnew12-ukubahah"
   GOPALA = "urn:nabu:dacon:cnew13_14-gopala"
   VETALA = "urn:nabu:dacon:cnew17-vetala-msb-10000"
+  MANICUDA = "urn:nabu:dacon:cnew19-manicuda-10000"
 
   def adapter = Nabu::Adapters::Dacon.new
   def conformance_adapter = Nabu::Adapters::Dacon.new
@@ -148,6 +149,49 @@ class DaconTest < Minitest::Test
     assert_equal [1], db[:passages].distinct.select_map(:revision)
   ensure
     db&.disconnect
+  end
+
+  # --- the Newar ladder ------------------------------------------------------
+
+  # The deposit's century attribution rides the `century` facet
+  # (config/facet_map.yml, the date's raw label) and the dacon-newar-* rules
+  # place each text on the ladder by it:
+  # the 17th-century Vetāla on Middle Newar, the 19th-century Maṇicūḍa on
+  # Newar (past Middle Newar's close in 1769). The 12th- and 13th–14th-century
+  # texts keep their bare nwc, which IS Old Newar — no row. The Maṇicūḍa has
+  # no fixture file, so its catalogue row is inserted with the metadata the
+  # adapter gives every document.
+  def test_the_texts_are_placed_on_the_newar_ladder_by_their_century
+    catalog = Nabu::Store.connect("sqlite::memory:")
+    Nabu::Store.migrate!(catalog)
+    source = catalog[:sources].insert(slug: "dacon", name: "DACON", adapter_class: "Nabu::Adapters::Dacon",
+                                      license_class: "attribution")
+    adapter.discover(FIXTURES).each do |ref|
+      doc = adapter.parse(ref)
+      catalog[:documents].insert(source_id: source, urn: doc.urn, language: doc.language,
+                                 content_sha256: "x", metadata_json: JSON.generate(doc.metadata))
+    end
+    catalog[:documents].insert(source_id: source, urn: MANICUDA, language: "nwc", content_sha256: "x",
+                               metadata_json: JSON.generate(
+                                 "text_id" => "cnew19-manicuda-10000",
+                                 "date" => { "not_before" => 1801, "not_after" => 1900, "raw" => "19th century" }
+                               ))
+    facet_map = Nabu::FacetMap.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "facet_map.yml"))
+    Nabu::Store::FacetBuilder.refresh_source!(catalog: catalog, slug: "dacon", facet_map: facet_map)
+    rules = Nabu::LectRules.load(File.join(Nabu::Config::PROJECT_ROOT, "config", "lect_facet_rules.yml"))
+    rules.validate!(Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects")))
+    journal = Nabu::Store::LectJournal.connect("sqlite::memory:")
+    Nabu::Store::LectJournal.migrate!(journal)
+    %w[dacon-newar-middle dacon-newar-modern].each do |id|
+      rule = rules.find(id) || flunk("the shipped rules file must carry #{id}")
+      assert_equal %w[dacon nwc century], [*rule.sources, rule.code, rule.facet]
+      rules.apply!(rule, catalog: catalog, journal: journal)
+    end
+    assert_equal({ VETALA => "nwx", MANICUDA => "new" }, journal[:lect_assignments].select_hash(:urn, :lect_id),
+                 "the Ukubāhāḥ and the Gopālarājavaṃśāvalī stay bare nwc (Old Newar)")
+  ensure
+    journal&.disconnect
+    catalog&.disconnect
   end
 
   private

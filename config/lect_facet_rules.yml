@@ -614,6 +614,35 @@ rules:
     map:
       "18": "chu:ncs"
 
+  # ── DACON (2026-12-23): the deposit's own century attribution (the
+  # `century` facet, config/facet_map.yml) places each Newar text on the
+  # registry's ladder — nwc Old (Early Classical) Newar [1100, 1500] → nwx
+  # Middle Newar [1500, 1769] → new Newar, the periodization of Tamot and
+  # Otter (2021) the registry's band notes cite. The 12th-century Ukubāhāḥ
+  # palm leaf and the 13th–14th-century Gopālarājavaṃśāvalī sit inside
+  # nwc's band and keep the adapter's bare nwc, which already says Old
+  # Newar (no rule row). The 17th-century Vetālapañcaviṃśati sits wholly
+  # inside nwx's band: certain.
+  - id: dacon-newar-middle
+    tier: certain
+    sources: [dacon]
+    code: nwc
+    facet: century
+    map:
+      "17th century": "nwx"
+  # The 19th-century Maṇicūḍāvadāna falls past Middle Newar's close at the
+  # Gorkha conquest (1768–69), so on the registry as it stands it is Newar
+  # (new). Approximation: the band seam is political and approximate, and
+  # the other reading closes Middle Newar about 1850 — the 19th century
+  # would then straddle the seam. A re-cut band re-routes this one line.
+  - id: dacon-newar-modern
+    tier: approximation
+    sources: [dacon]
+    code: nwc
+    facet: century
+    map:
+      "19th century": "new"
+
   # ── The birchbark letters (gramoty.ru): the town where each letter was
   # found rides the findspot facet (config/facet_map.yml), verbatim in
   # Russian. Old Novgorodian (orv/novg) is Zaliznyak's древненовгородский
