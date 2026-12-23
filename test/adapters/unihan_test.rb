@@ -14,7 +14,10 @@ class UnihanTest < Minitest::Test
 
   FIXTURES = Nabu::TestSupport.fixtures("unihan")
 
-  ZIP_URL = "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip"
+  # The versioned, immutable release URL (the Unikemet pin), never
+  # /UCD/latest/, which moved to 18.0 while the held copy and the fold
+  # tables are 17.0.
+  ZIP_URL = "https://www.unicode.org/Public/17.0.0/ucd/Unihan.zip"
 
   def adapter = Nabu::Adapters::Unihan.new
 

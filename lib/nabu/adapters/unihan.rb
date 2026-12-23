@@ -15,7 +15,7 @@ module Nabu
     # == Upstream (verified 2026-07-19)
     #
     # Unihan.zip, 8,518,517 bytes, Last-Modified 2025-08-18 (Unicode
-    # 17.0.0, in-file date 2025-07-24) at unicode.org/Public/UCD/latest/.
+    # 17.0.0, in-file date 2025-07-24), then served at /Public/UCD/latest/.
     # Eight member files; the adapter reads Unihan_Readings.txt (67,916
     # codepoints) + Unihan_Variants.txt + Unihan_IRGSources.txt (the
     # radical-stroke fields kRSUnicode/kTotalStrokes, P37-4 expansion;
@@ -25,9 +25,13 @@ module Nabu
     # fields brought near-total coverage; the P78-6 fields — kHangul,
     # kIRG_VSource — ride existing entries and mint none, verified against
     # the 17.0 members).
-    # The /latest/ URL moves with each Unicode release (annual cadence) —
-    # sync_policy manual; the .zip-fetch.json Last-Modified pin plus the
-    # in-file version headers date every canonical tree.
+    # Pinned to the versioned release URL /Public/17.0.0/ucd/Unihan.zip
+    # (2026-12-23; same bytes: 8,518,517, Last-Modified 2025-08-18), not
+    # /UCD/latest/, which serves 18.0 since 2026-09 — two fold tables are
+    # built from the 17.0 data. A move to a new version is its own priced,
+    # rebuild-class step. sync_policy manual; the .zip-fetch.json
+    # Last-Modified pin plus the in-file version headers date every
+    # canonical tree.
     #
     # == License (unicode.org/license.txt, read 2026-07-19, verbatim head)
     #
@@ -52,6 +56,10 @@ module Nabu
     # license is a static page), so the license row honestly reads
     # unchecked between refetches.
     class Unihan < Nabu::Adapter
+      # The Unicode version held (the ucd/unikemet posture): the release
+      # URL is immutable, so a sync never pulls a new version unasked.
+      VERSION = "17.0.0"
+
       MANIFEST = Nabu::SourceManifest.new(
         id: "unihan",
         name: "Unihan — the Unicode Han Database",
@@ -59,7 +67,7 @@ module Nabu
                  "free of charge, … to deal in the Data Files or Software without restriction …\" " \
                  "with notice preservation; © 1991-2026 Unicode, Inc.)",
         license_class: "open",
-        upstream_url: "https://www.unicode.org/Public/UCD/latest/ucd/Unihan.zip",
+        upstream_url: "https://www.unicode.org/Public/#{VERSION}/ucd/Unihan.zip",
         parser_family: "unihan-txt"
       )
 
