@@ -187,6 +187,24 @@ module Store
       assert_equal 3, holdings("ocp:Jub").size, "the three versions of Jubilees are one work"
     end
 
+    # The Pseudepigrapha's titles are "<work> — <version or excerpting
+    # work>" (catalogue 2026-12-23): the work is named by the part before
+    # the dash, never "Greek" or "Praep. Evang. (Frag. 1)".
+    def test_an_ocp_work_is_titled_by_the_work_not_one_versions_subtitle
+      document("ocp", "urn:nabu:ocp:jub.greek", language: "grc", title: "Jubilees — Greek",
+                                                metadata: { "work" => "Jub" })
+      document("ocp", "urn:nabu:ocp:jub.latin", language: "lat", title: "Jubilees — Latin",
+                                                metadata: { "work" => "Jub" })
+      document("ocp", "urn:nabu:ocp:theod.1", language: "grc", title: "Theodotus — Praep. Evang. (Frag. 1)",
+                                              metadata: { "work" => "Theod" })
+      document("ocp", "urn:nabu:ocp:theod.2", language: "grc", title: "Theodotus — Praep. Evang. (Frag. 2)",
+                                              metadata: { "work" => "Theod" })
+      build
+
+      assert_equal "Jubilees", work("ocp:Jub").fetch(:title)
+      assert_equal "Theodotus", work("ocp:Theod").fetch(:title)
+    end
+
     # -- the Kangyur and its translations ------------------------------------
 
     # SBLGNT, Nestle 1904 (macula-greek), OpenGNT and the TAGNT mint one
@@ -276,6 +294,24 @@ module Store
                      "urn:nabu:digital-mishnah:S07326:avot" => "edition" }, holdings("mishnah:pirkei-avot"))
     end
 
+    # The live titles of the Mishnah family are "<tractate> — <version>"
+    # (catalogue 2026-12-23): the work is the tractate, never the shortest
+    # version's subtitle ("Torat Emet 357").
+    def test_a_mishnah_tractate_is_titled_by_the_tractate_not_one_versions_subtitle
+      { "he:torat-emet-357" => "Torat Emet 357",
+        "he:mishnah-ed-romm-vilna-1913" => "Mishnah, ed. Romm, Vilna 1913" }.each do |version, subtitle|
+        document("sefaria", "#{SEFARIA_BERAKHOT}:#{version}", language: "hbo",
+                                                              title: "Mishnah Berakhot — #{subtitle}")
+      end
+      document("sefaria", "#{SEFARIA_BERAKHOT}:en:open-mishnah", language: "eng",
+                                                                 title: "Mishnah Berakhot — Open Mishnah")
+      witness("urn:nabu:digital-mishnah:S07326:berakhot",
+              "Mishnah Berakhot — An electronic transcription of Kaufmann MS A50 of the Mishnah", "mishnah-berakhot")
+      build
+
+      assert_equal "Mishnah Berakhot", work("mishnah:mishnah-berakhot").fetch(:title)
+    end
+
     # -- the Tosefta and its witness -------------------------------------------
 
     LIEBERMAN_BERAKHOT = "urn:nabu:sefaria:tosefta-berakhot-lieberman"
@@ -300,6 +336,23 @@ module Store
       assert_equal "translation", berakhot.fetch("#{LIEBERMAN_BERAKHOT}:en:sefaria-community-translation")
       assert_equal "hbo", work("tosefta:tosefta-berakhot-lieberman").fetch(:language)
       assert_nil work("tosefta:tosefta-berakhot"), "one holder registers nothing"
+    end
+
+    # Live titles (catalogue 2026-12-23): the work takes the tractate's name
+    # from its Hebrew editions, never the Vienna witness's subtitle.
+    def test_a_tosefta_tractate_is_titled_by_the_tractate_not_one_witness_subtitle
+      lieberman = "Tosefta Berakhot (Lieberman)"
+      jts = "The Tosefta according to to codex Vienna. Third Augmented Edition, JTS 2001"
+      document("sefaria", "#{LIEBERMAN_BERAKHOT}:he:the-tosefta-according-to-to-codex-vienna-third-augmented-" \
+                          "edition-jts-2001", language: "hbo", title: "#{lieberman} — #{jts}")
+      document("sefaria", "#{LIEBERMAN_BERAKHOT}:en:sefaria-community-translation",
+               language: "eng", title: "#{lieberman} — Sefaria Community Translation")
+      document("digital-mishnah-tosefta", "urn:nabu:digital-mishnah-tosefta:S00040:berakhot",
+               language: "hbo", title: "Tosefta Berakhot — Text of Tosefta from the Vienna MS (S00040)",
+               metadata: { "tosefta_work" => "tosefta-berakhot-lieberman" })
+      build
+
+      assert_equal "Tosefta Berakhot", work("tosefta:tosefta-berakhot-lieberman").fetch(:title)
     end
 
     # -- inscriptions and papyri ---------------------------------------------
