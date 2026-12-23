@@ -965,6 +965,13 @@ sources:
     # this row reads it for this collection only. Tier certain: the edition's
     # own language tag is the claim.
     paz: { lect: "pal/pazand", tier: certain }
+  cab-manuscripts:
+    # The same edition's manuscript transliterations tag Pazand blocks
+    # xml:lang="paz" (893 of 894 — the ritual instructions written in
+    # Avestan letters; the one block wholly in Pahlavi transliteration is
+    # read as pal by the parser): the cab-corpus row's reading, for the
+    # same reason. Tier certain: the edition's own language tag.
+    paz: { lect: "pal/pazand", tier: certain }
   eebo-tcp:
     # MARC's Romance family code roa marks eleven books in this source, and
     # all eleven are Law French — checked one by one: the Year Books of
