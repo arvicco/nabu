@@ -117,7 +117,8 @@ module Nabu
 
       # The modern translation languages served as -<suffix> siblings
       # (ISO 639-3 → urn suffix). Other-language divs mint nothing.
-      TRANSLATION_SUFFIXES = { "eng" => "en", "ita" => "it", "deu" => "de", "fra" => "fr", "ara" => "ar" }.freeze
+      TRANSLATION_SUFFIXES = { "eng" => "en", "ita" => "it", "deu" => "de", "fra" => "fr", "ara" => "ar",
+                               "kat" => "ka" }.freeze
 
       # The sibling census for discovery: the served translation languages.
       Siblings = Data.define(:translations)

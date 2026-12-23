@@ -428,7 +428,10 @@ class DerivabilityWritersTest < Minitest::Test
   # adapters/openampd and adapters/cab_manuscripts each write their
   # collection listing (map/, tmp then rename) and the fetched documents
   # into their own canonical dir inside Adapter#fetch, on the paced-crawl
-  # rail — the hab_edoc_fetch law kind. adapters/digital_mishnah_tosefta
+  # rail — the hab_edoc_fetch law kind; adapters/ecg likewise writes its
+  # list page (browse.html) and the fetched records (xml/<id>.xml), each
+  # tmp then rename, into canonical/ecg/ on the same rail.
+  # adapters/digital_mishnah_tosefta
   # writes ONE file, canonical/digital-mishnah-tosefta/digital-mishnah.pin.json
   # (the commit of the sibling clone it reads), inside Adapter#fetch — the
   # corpus_coranicum_clone law kind.
@@ -505,6 +508,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/hrcak_marulana_fetch.rb
     nabu/fetch/hab_edoc_fetch.rb nabu/adapters/glossga_fetch.rb
     nabu/adapters/openampd.rb nabu/adapters/cab_manuscripts.rb nabu/adapters/digital_mishnah_tosefta.rb
+    nabu/adapters/ecg.rb
     nabu/adapters/corpus_coranicum_clone.rb
     nabu/adapters/wiktextract.rb nabu/adapters/wiktextract_shelf.rb
     nabu/adapters/sefaria_lexicon.rb nabu/fetch/sefaria_lexicon_fetch.rb

@@ -1,0 +1,18 @@
+sources:
+  ecg:
+    # kind: machine-postured — the ecg summary fold in kind_map.yml (facet genre).
+    lect: {posture: dates, note: "upstream's edition xml:lang per record and line (ka, grc, arc, he, hy,
+        la); Georgian whose origDate envelope closes by 1100 reads oge (the registry's Old Georgian band),
+        Armenian inside the Classical (to 1100) or Middle (1100-1700) bands xcl/axm — the upstream tag
+        rides upstream_language; later Georgian keeps kat and stages onto ka:mid by date; undated and
+        straddling records stay bare"}
+    dating: {posture: dated, note: "origDate notBefore/notAfter or the -custom twins; an attribute-less
+        origDate read from its own label (a year, a year range, Roman centuries, BC marked) with basis
+        label; the label rides raw — :structured lane"}
+    places: {posture: named, note: "the findspot by its Georgian name (provenance found, else the first
+        untyped provenance, else the origPlace), its English name beside when given; the observed
+        modern spot and its heritage-registry URL verbatim; no gazetteer ids upstream"}
+    script: {posture: qualified, note: "the editions transcribe the inscribed asomtavruli and nuskhuri
+        to Mkhedruli; the inscribed script rides the script facet (edition @ana or the handNote's rs
+        type=script: Asomtavruli, Nuskhuri, Mkhedruli); Greek, Hebrew and Armenian in their own
+        alphabets, the Aramaic in Latin transliteration"}

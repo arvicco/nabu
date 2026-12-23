@@ -1,0 +1,32 @@
+ecg:   # 02-sources row 615
+  adapter: Nabu::Adapters::Ecg
+  adopted: "2026-12-23"
+  axes: [epigraphy]
+  translations: true  # the -ka Georgian and -en English translation siblings
+  wired: false   # flip after the first real crawl is verified
+  sync_policy: manual   # an edition project, grown by hand; re-crawl on a phase's word
+  index_policy: inline   # inline because: ~508 inscriptions, a few thousand line passages — far under the in-place row budget
+  # The Epigraphic Corpus of Georgia (Ilia State University, Institute of
+  # Linguistic Studies; epigraphy.iliauni.edu.ge): the inscriptions of
+  # Georgia and its historical neighbourhood in Georgian (asomtavruli,
+  # nuskhuri, mkhedruli — edited in Mkhedruli transcription), Greek,
+  # Aramaic, Hebrew, Armenian and Latin, 5th century BCE to the late Middle
+  # Ages. One EpiDoc record per inscription: line passages with inline
+  # lemmata, Georgian and English translations as siblings, origDate
+  # envelope, findspot, genre/material/object/execution/script facets.
+  # Georgian dated inside the Old Georgian band reads oge, Armenian inside
+  # the Classical/Middle Armenian bands xcl/axm; the rest keeps kat/hye.
+  # FETCH: the paced-crawl rail — browse.html (the list, 510 listings / 508
+  # distinct ids on 2026-12-23), then the "records" lane, one GET per id
+  # (xml/<id>.xml; a zero-padded four-digit id is asked again under its
+  # three-digit spelling), 3 s apart, 260 ids a sync: two syncs of about
+  # 14 minutes each.
+  # LICENCE: every record's own <licence target="http://creativecommons.org/
+  # licenses/by-nc-sa/3.0/"> "დოკუმენტი ვრცელდება Creative Commons
+  # Attribution-NonCommercial-ShareAlike 3.0 ლიცენზიით." → nc.
+  # EXPECT (after both syncs): 510 listings = held records + ledgered
+  # no-record ids (ECG01 at least) + 2 repeated listings (ECG01, ECG1017);
+  # of the order of 500 records and 700–900 translation siblings, a few
+  # thousand line passages; 0 errored. Probe
+  # `nabu search "ქრონიკონი" --source ecg` and
+  # `nabu show urn:nabu:ecg:ecg902` (Khtsisi, 1002, oge).

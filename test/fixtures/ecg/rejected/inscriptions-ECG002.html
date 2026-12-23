@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>წილკნის აკლდამის ბერძნული წარწერა | ECG</title>
+    
+    <!-- Simplified Font Stack -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;500;600&family=Source+Serif+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === REFINED ACADEMIC TYPOGRAPHY === */
+        :root {
+            --nav-height: 52px;
+            --header-height: 72px;
+            --tabs-height: 42px;
+            --sticky-total: calc(var(--nav-height) + var(--header-height) + var(--tabs-height));
+            
+            /* Refined color palette */
+            --ink: #1a1a1a;
+            --ink-light: #4a4a4a;
+            --ink-muted: #6b6b6b;
+            --ink-faint: #999;
+            --rule: #d4d4d4;
+            --rule-light: #e8e8e8;
+            --paper: #fafafa;
+            --white: #fff;
+            --accent: #2c4a6e;
+            --accent-light: #3d6491;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Serif Georgian', 'Source Serif Pro', Georgia, serif;
+            font-size: 16px;
+            line-height: 1.65;
+            color: var(--ink);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* === STICKY NAVBAR (Level 1) === */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: var(--nav-height);
+            background: var(--white);
+            border-bottom: 1px solid var(--rule);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            
+            margin: 0 auto;
+            padding: 0 32px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            font-family: 'Noto Sans Georgian', 'Source Sans Pro', -apple-system, sans-serif;
+            color: var(--ink-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover { color: var(--ink); }
+
+        .nav-separator {
+            color: var(--rule);
+            font-weight: 300;
+        }
+
+        /* === STICKY HEADER (Level 2) === */
+        .inscription-header {
+            position: sticky;
+            top: var(--nav-height);
+            z-index: 90;
+            background: var(--white);
+            padding: 14px 0;
+            border-bottom: 1px solid var(--rule-light);
+            min-height: var(--header-height);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .inscription-title {
+            font-family: 'Noto Serif Georgian', 'Source Serif Pro', Georgia, serif;
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--ink);
+            letter-spacing: -0.01em;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .inscription-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }
+
+        .meta-badge {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .meta-badge .icon {
+            font-size: 0.85em;
+            opacity: 0.7;
+        }
+
+        .inscription-id {
+            font-family: ui-monospace, 'SF Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--ink-faint);
+            font-weight: 500;
+        }
+
+        /* === STICKY TABS (Level 3) === */
+        .tabs {
+            position: sticky;
+            top: calc(var(--nav-height) + var(--header-height));
+            z-index: 80;
+            background: var(--white);
+            display: flex;
+            gap: 0;
+            padding: 0;
+            border-bottom: 1px solid var(--rule);
+            height: var(--tabs-height);
+            align-items: stretch;
+        }
+
+        .tab-btn {
+            padding: 0 14px;
+            border: none;
+            background: none;
+            font-family: inherit;
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            cursor: pointer;
+            transition: all 0.15s;
+            white-space: nowrap;
+            position: relative;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .tab-btn:hover {
+            color: var(--ink);
+        }
+
+        .tab-btn.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* === TAB CONTENT === */
+        .tab-content {
+            display: none;
+            padding: 32px 0;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* === OVERVIEW TAB - METADATA === */
+        
+        /* Summary Box */
+        .summary-box {
+            background: var(--paper);
+            padding: 20px 24px;
+            border-left: 3px solid var(--accent);
+            border-radius: 0 3px 3px 0;
+            margin-bottom: 32px;
+        }
+
+        .summary-box p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--ink-light);
+        }
+
+        /* Metadata Sections */
+        .meta-section {
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--rule-light);
+        }
+
+        .meta-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--ink-muted);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--rule-light);
+        }
+
+        .meta-row {
+            display: grid;
+            grid-template-columns: 160px 1fr;
+            gap: 16px;
+            padding: 10px 0;
+            font-size: 0.95rem;
+        }
+
+        .meta-label {
+            color: var(--ink-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .meta-value {
+            color: var(--ink);
+        }
+
+        .meta-value a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .meta-value a:hover {
+            color: var(--accent-light);
+            text-decoration: underline;
+        }
+
+        /* Bibliography in Overview */
+        .bib-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .bib-item {
+            display: flex;
+            gap: 10px;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .bib-num {
+            color: var(--ink-faint);
+            font-weight: 500;
+            min-width: 24px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .bib-link {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .bib-link:hover {
+            color: var(--accent-light);
+            text-decoration: underline;
+        }
+
+        /* === TEXT TAB - EDITIONS === */
+        .editions-container {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .edition-block {
+            border: 1px solid var(--rule-light);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .edition-header {
+            background: var(--paper);
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--rule-light);
+        }
+
+        .edition-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink-muted);
+        }
+
+        .edition-body {
+            padding: 24px;
+        }
+
+        .edition-text {
+            font-family: 'Noto Serif Georgian', 'Source Serif Pro', Georgia, serif;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: var(--ink);
+        }
+
+        /* Diplomatic specific */
+        .edition-block.diplomatic .edition-text {
+            font-family: 'Noto Sans Georgian', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* Edition line formatting */
+        .edition-line {
+            display: flex;
+            align-items: baseline;
+            margin: 8px 0;
+        }
+
+        .line-number {
+            min-width: 2.5em;
+            text-align: right;
+            font-family: ui-monospace, 'SF Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--ink-faint);
+            margin-right: 1.5em;
+            user-select: none;
+        }
+
+        .line-number.major {
+            color: var(--ink-muted);
+            font-weight: 500;
+        }
+
+        .line-content {
+            flex: 1;
+        }
+
+        /* Text annotations */
+        .supplied {
+            color: var(--ink-muted);
+        }
+
+        .expansion {
+            font-style: normal;
+            color: var(--ink-light, #4a4a4a);
+        }
+
+        .name-element {
+            font-weight: 600;
+        }
+
+        .place-element {
+            font-style: italic;
+        }
+
+        /* Links in edition text */
+        .name-link, .place-link {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px dotted var(--accent);
+            transition: all 0.15s;
+        }
+
+        .name-link:hover, .place-link:hover {
+            color: var(--accent);
+            border-bottom-style: solid;
+        }
+
+        /* Location links in metadata */
+        .location-link {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--accent);
+        }
+
+        .location-link:hover {
+            border-bottom-style: solid;
+        }
+
+        /* === IMAGES TAB === */
+        .images-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .image-wrapper {
+            text-align: center;
+        }
+
+        .image-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid var(--rule-light);
+            border-radius: 3px;
+        }
+
+        .image-wrapper img:hover {
+            border-color: var(--rule);
+        }
+
+        .external-image-link {
+            display: block;
+            padding: 20px;
+            background: var(--paper);
+            border: 1px solid var(--rule-light);
+            border-radius: 3px;
+            text-decoration: none;
+            color: var(--ink-light);
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .external-image-link:hover {
+            border-color: var(--rule);
+            color: var(--accent);
+        }
+
+        .external-image-link .icon {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        /* === TRANSLATION & COMMENTARY TABS === */
+        .prose-section {
+            max-width: 680px;
+        }
+
+        .prose-block {
+            margin-bottom: 32px;
+        }
+
+        .prose-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .prose-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink-muted);
+            margin-bottom: 12px;
+        }
+
+        .prose-text {
+            font-family: 'Noto Serif Georgian', 'Source Serif Pro', Georgia, serif;
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--ink-light);
+        }
+
+        /* === XML TAB === */
+        .xml-container {
+            background: #f8f8f8;
+            border: 1px solid var(--rule-light);
+            border-radius: 3px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        .xml-container pre {
+            font-family: ui-monospace, 'SF Mono', 'Consolas', monospace;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            color: var(--ink-light);
+            white-space: pre;
+            margin: 0;
+        }
+
+        /* === NAVIGATION === */
+        .inscription-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            margin-top: 32px;
+            border-top: 1px solid var(--rule-light);
+        }
+
+        .nav-btn {
+            font-size: 0.9rem;
+            color: var(--ink-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-btn:hover {
+            color: var(--accent);
+        }
+
+        .nav-btn.disabled {
+            color: var(--rule);
+            pointer-events: none;
+        }
+
+        .nav-btn.center {
+            color: var(--ink-light);
+            font-weight: 500;
+        }
+
+        /* === FOOTER === */
+        .site-footer {
+            margin-top: 48px;
+            padding: 32px 0;
+            border-top: 1px solid var(--rule);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--ink-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .footer-links a:hover {
+            color: var(--ink);
+        }
+
+        .footer-links span {
+            color: var(--rule);
+        }
+
+        .footer-copyright {
+            font-size: 0.75rem;
+            color: var(--ink-faint);
+        }
+
+        /* === ACTION BUTTONS === */
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+            margin-left: auto;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border: 1px solid var(--rule-light);
+            border-radius: 3px;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.7rem;
+            color: var(--ink-faint);
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+        }
+
+        .action-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .action-btn svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .action-btn span {
+            font-weight: 500;
+        }
+
+        /* === PRINT STYLES === */
+        @media print {
+            .navbar,
+            .tabs,
+            .action-buttons,
+            .inscription-nav,
+            .site-footer,
+            .tab-btn,
+            #xml {
+                display: none !important;
+            }
+
+            .inscription-header {
+                position: static;
+                border-bottom: 2px solid #000;
+                padding-bottom: 16px;
+                margin-bottom: 24px;
+            }
+
+            .tab-content {
+                display: block !important;
+                padding: 16px 0;
+                border-bottom: 1px solid #ccc;
+                margin-bottom: 16px;
+            }
+
+            .tab-content:last-of-type {
+                border-bottom: none;
+            }
+
+            /* Add section headers for print */
+            #overview::before { content: "Overview"; font-weight: bold; font-size: 1.1rem; display: block; margin-bottom: 12px; }
+            #text::before { content: "Text Editions"; font-weight: bold; font-size: 1.1rem; display: block; margin-bottom: 12px; }
+            #images::before { content: "Images"; font-weight: bold; font-size: 1.1rem; display: block; margin-bottom: 12px; }
+            #translation::before { content: "Translation"; font-weight: bold; font-size: 1.1rem; display: block; margin-bottom: 12px; }
+            #commentary::before { content: "Commentary"; font-weight: bold; font-size: 1.1rem; display: block; margin-bottom: 12px; }
+
+            body {
+                font-size: 11pt;
+                line-height: 1.5;
+            }
+
+            .container {
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .edition-block {
+                page-break-inside: avoid;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: underline;
+            }
+
+            a[href]::after {
+                content: none; /* Don't show URLs */
+            }
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 640px) {
+            :root {
+                --nav-height: 40px;
+                --header-height: 64px;
+                --tabs-height: 38px;
+            }
+            
+            .container { padding: 0 16px; }
+            .nav-container { padding: 0 16px; gap: 12px; }
+            .nav-link { font-size: 11px; }
+            .nav-separator { font-size: 11px; }
+            
+            .inscription-title { font-size: 1.1rem; }
+            .inscription-meta { gap: 8px; font-size: 0.75rem; }
+            
+            .action-btn span {
+                display: none; /* Hide text labels on mobile, show only icons */
+            }
+            
+            .action-btn {
+                padding: 4px 6px;
+            }
+            
+            .tab-btn {
+                padding: 0 10px;
+                font-size: 0.75rem;
+            }
+            
+            .meta-row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+            
+            .meta-label {
+                font-size: 0.8rem;
+            }
+            
+            .edition-text {
+                font-size: 1rem;
+            }
+            
+            .inscription-nav {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-link">მთავარი · Home</a>
+        <span class="nav-separator">·</span>
+        <a href="../browse.html" class="nav-link">წარწერები · Inscriptions</a>
+        <span class="nav-separator">·</span>
+        <a href="../persons.html" class="nav-link">პირები · Persons</a>
+        <span class="nav-separator">·</span>
+        <a href="../bibliography.html" class="nav-link">ბიბლიოგრაფია · Bibliography</a>
+    </div>
+</nav>
+
+<main class="container">
+    <!-- Inscription Header -->
+    <header class="inscription-header">
+        <h1 class="inscription-title">წილკნის აკლდამის ბერძნული წარწერა</h1>
+        <div class="inscription-meta">
+            <span class="inscription-id">№ ECG002</span>
+            
+            <span class="meta-badge"><span class="icon">📅</span> IV-V</span>
+            
+            
+            <span class="meta-badge"><span class="icon">🌐</span> grc</span>
+            
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <a href="../xml/ECG002.xml" download="ECG002.xml" class="action-btn" title="Download XML">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    <span>XML</span>
+                </a>
+                <button onclick="window.print()" class="action-btn" title="Print / Save as PDF">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"/>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                        <rect x="6" y="14" width="12" height="8"/>
+                    </svg>
+                    <span>PDF</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tabs Navigation -->
+    <div class="tabs">
+        <button class="tab-btn active" onclick="showTab('overview', this)">Overview</button>
+        <button class="tab-btn" onclick="showTab('text', this)">Text</button>
+        
+        <button class="tab-btn" onclick="showTab('images', this)">Images</button>
+        
+        
+        <button class="tab-btn" onclick="showTab('translation', this)">Translation</button>
+        
+        
+        <button class="tab-btn" onclick="showTab('commentary', this)">Commentary</button>
+        
+        <button class="tab-btn" onclick="showTab('xml', this)">XML</button>
+    </div>
+
+    <!-- ==================== -->
+    <!-- OVERVIEW TAB         -->
+    <!-- ==================== -->
+    <section id="overview" class="tab-content active">
+        
+        <!-- Summary -->
+        
+        <div class="summary-box">
+            <p>საამშენებლო · Building</p>
+        </div>
+        
+
+        <!-- Basic Information -->
+        <div class="meta-section">
+            <h2 class="section-title">ძირითადი ინფორმაცია · Basic Information</h2>
+            
+            <div class="meta-row">
+                <div class="meta-label">ID</div>
+                <div class="meta-value">ECG002</div>
+            </div>
+
+            
+            <div class="meta-row">
+                <div class="meta-label">ენა · Language</div>
+                <div class="meta-value">grc</div>
+            </div>
+            
+
+            
+            <div class="meta-row">
+                <div class="meta-label">რედაქტორი · Editor</div>
+                <div class="meta-value">
+                    თინათინ ყაუხჩიშვილი · Tinatin Kaukhchishvili
+                </div>
+            </div>
+            
+
+            
+            <div class="meta-row">
+                <div class="meta-label">დათარიღება · Dating</div>
+                <div class="meta-value">IV-V</div>
+            </div>
+            
+        </div>
+
+        <!-- Physical Description -->
+        
+        <div class="meta-section">
+            <h2 class="section-title">ფიზიკური აღწერა · Physical Description</h2>
+
+            
+            <div class="meta-row">
+                <div class="meta-label">მასალა · Material</div>
+                <div class="meta-value">
+                    
+                        
+                            <a href="https://www.eagle-network.eu/voc/material/lod/2" target="_blank">ქვა</a>
+                        
+                    
+                     · 
+                    
+                        
+                            <a href="https://www.eagle-network.eu/voc/material/lod/2" target="_blank">Stone</a>
+                        
+                    
+                </div>
+            </div>
+            
+
+            
+            <div class="meta-row">
+                <div class="meta-label">ობიექტი · Object Type</div>
+                <div class="meta-value">
+                    
+                        
+                            <a href="https://www.eagle-network.eu/voc/objtyp/lod/447" target="_blank">აკლდამა</a>
+                        
+                    
+                     · 
+                    
+                        
+                            <a href="https://www.eagle-network.eu/voc/objtyp/lod/447" target="_blank">Tomb</a>
+                        
+                    
+                </div>
+            </div>
+            
+
+            
+
+            
+            <div class="meta-row">
+                <div class="meta-label">განლაგება · Layout</div>
+                <div class="meta-value">
+                    წილკნის თლილი ქვებით საგულდაგულოდ ნაგები მიწისქვეშა აკლდამის შიგნითა დასავლეთ კედელზე, რომელიც კირხსნარით არის დაფარული,
+                                            გამოყვანილია ამჟამად ძალიან დაზიანებული ბერძნული ასომთავრული წარწერა, რომელიც მარჯვნისაკენ ოდნავ შეღმართზე არის ნაწერი.
+                                            წარწერას უკავია 2,66 მ. - 2,98 მ. (ე.ი. დას. კედლის თითქმის მთელი სიგანე). · Greek capital inscription is quite damaged, located on the left inner wall of Tsilkani underground tomb, built with slab stones.
+                                            The inscription lettered from the upper-right angle. Total area: 2,66 m. -2,98 m. (that is the entire width of the west wall).
+                </div>
+            </div>
+            
+
+            
+            <div class="meta-row">
+                <div class="meta-label">დამწერლობა · Script</div>
+                <div class="meta-value">
+                    წარწერა შესრულებულია წითელი და შავი საღებავებით. შთაბეჭდილება ისეთია, რომ ტექსტი თავდაპირველად წითელი ასოებით იყო შესრულებული, შავი - მეორადია (შავი ასოების შიგნიდან ზოგან გამოსჭვივის წითელი ფერი).
+                                    გარდა 4 ძირითადი სტრიქონისა და ქრიზმებისა, ბათქაშზე აქა-იქ ჩანს კვალი შავი საღებავისა, ე.ი. ჩანს, რომ ეწერა კიდევ რაღაცა იმის გარდა, რაც ახლაა დაცული.
+                                    წარწერა მთლიანად ერთბაშად არც არის შესრულებული, IV სტრიქონი მერეა მიწერილი, მაგრამ ინტერვალი დროის მხრივ დიდი არ უნდა იყოს.
+                               ასოები არათანაბარია, I სტრიქ. ძირითადად 11 სმ-ის სიმაღლისა, II - 10,5 სმ.,
+                                    III - 10,5 სმ. IV არათანაბარი და თითქოს უფრო წვრილი ხელით არის მიწერილი. ასოები კუთხოვანია (გამონაკლისს წარმოადგენს ქრიზმებთან გამოყვანილი ω,
+                                    რომელიც მომრგვალებულია), ტოლგვერდებიან α-ს შემაერთებელი ხაზი ჩატეხილი აქვს. წარწერა ფართოდაა ნაწერი. არ შეინიშნება შეცდომები და საშ. ბერძნულის ნორმები.
+                                    დასტურდება ერთი ლიგატური (ΜΕ-სთვის). · Colors of the inscription are black and red. We presume that at first the text was done with red color and the black is secondary
+                                    (the red letters are visible within the black ones in some of the cases).
+                                    Besides the 4 main lines and christograms, there are some black color prints on the plaster, thus, there was something more written except what is given currently.
+                                    Time difference present in the main inscription as the IV line is written later, this difference in time scale may not be big.
+                              
+                                   The letters are not equal: 1st line mainly 11 cm height, 2nd - 10,5 cm., 3rd - 10,5 cm. 4th is unequal and represented with rather narrow handwriting.
+                                   The letters are right-angled (exceptional is round shaped ω in the chrisogram), α is represented with a broken crossbar.
+                                   The entire inscription is quite wide. No grammatical mistakes or medieval Greek forms. One ligature for ΜΕ.
+                </div>
+            </div>
+            
+        </div>
+        
+
+        <!-- Location -->
+        
+        <div class="meta-section">
+            <h2 class="section-title">ადგილმდებარეობა · Location</h2>
+
+            
+            <div class="meta-row">
+                <div class="meta-label">აღმოჩენილია· Found</div>
+                <div class="meta-value">
+                    
+                        
+                        წილკანი
+                        
+                    
+                     · 
+                    
+                        
+                        Tsilkani
+                        
+                    
+                </div>
+            </div>
+            
+
+            
+            <div class="meta-row">
+                <div class="meta-label">დაცულია · Current</div>
+                <div class="meta-value">
+                    
+                        
+                        <a href="https://memkvidreoba.gov.ge/objects/immovable/immovableObject?id=11883" target="_blank" class="location-link">წილკანი</a>
+                        
+                    
+                     · 
+                    
+                        
+                        <a href="https://memkvidreoba.gov.ge/objects/immovable/immovableObject?id=11883" target="_blank" class="location-link">Tsilkani</a>
+                        
+                    
+                </div>
+            </div>
+            
+
+            
+        </div>
+        
+
+        <!-- Bibliography -->
+        
+        <div class="meta-section">
+            <h2 class="section-title">ბიბლიოგრაფია · Bibliography</h2>
+            <div class="bib-list">
+                
+                <div class="bib-item">
+                    <span class="bib-num">1.</span>
+                    
+                    <a href="../bibliography.html#b82" class="bib-link">თინათინ ყაუხჩიშვილი "საქართველოს ბერძნული წარწერების კორპუსი", 213-214</a>
+                    
+                </div>
+                
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- ==================== -->
+    <!-- TEXT TAB             -->
+    <!-- ==================== -->
+    <section id="text" class="tab-content">
+        <div class="editions-container">
+            
+            <!-- Interpretive Edition -->
+            
+            <div class="edition-block interpretive">
+                <div class="edition-header">
+                    <h3 class="edition-title">კრიტიკული გამოცემა · Interpretive Edition</h3>
+                </div>
+                <div class="edition-body">
+                    <div class="edition-text">
+                        <div class="edition-line"><span class="line-content">ΑΩ</span></div>
+<div class="edition-line"><span class="line-content">ἐγὼ <strong class="name-element">Τικᾶς</strong> καὶ <strong class="name-element">ἡσυ<span class="supplied">[χαστὴς]</span></strong></span></div>
+<div class="edition-line"><span class="line-content"><strong class="name-element"><span class="supplied">[ἀββ]</span>ᾶ</strong> μου <strong class="name-element"><strong class="name-element">Φαρανούσης</strong></strong> ἐποιήσαμεν</span></div>
+<div class="edition-line"><span class="line-content"><span class="supplied">[β]</span>ωμὸν τοῦτον ἰσό<span class="supplied">[δ]</span>ομ<span class="supplied">[ον]</span></span></div>
+<div class="edition-line numbered"><span class="line-number major">5</span><span class="line-content"><span class="supplied">[ἑαυτοῖς]</span> <strong class="name-element"><strong class="name-element"><span class="supplied">[Π]</span>α<span class="supplied">[π]</span>ριοῦπας</strong></strong> <strong class="name-element"><strong class="name-element">Ἰσδ<span class="supplied">[ιγέρδης]</span></strong></strong></span></div>
+<div class="edition-line"><span class="line-content"><gap reason="lost" quantity="1" unit="lines"></gap> <span class="supplied">[πρὸς]</span> <span class="supplied">[δὲ]</span> <span class="supplied">[καὶ]</span> <span class="supplied">[ἐνθάδε]</span> <span class="supplied">[κεῖνται]</span></span></div>
+<div class="edition-line"><span class="line-content"><span class="supplied">[Α]</span>Ω ΑΩ <span class="supplied">[Α]</span><span class="supplied">[Ω]</span></span></div>
+                    </div>
+                </div>
+            </div>
+            
+
+            <!-- Diplomatic Edition -->
+            
+            <div class="edition-block diplomatic">
+                <div class="edition-header">
+                    <h3 class="edition-title">დიპლომატიური გამოცემა · Diplomatic Edition</h3>
+                </div>
+                <div class="edition-body">
+                    <div class="edition-text">
+                        <div class="edition-line"><span class="line-content">ΑΩ</span></div>
+<div class="edition-line"><span class="line-content">ἘΓῺ <strong class="name-element">ΤΙΚΑ͂Σ</strong> ΚΑῚ <strong class="name-element">ἩΣΥ</strong></span></div>
+<div class="edition-line"><span class="line-content"><strong class="name-element">Α͂</strong> ΜΟΥ <strong class="name-element"><strong class="name-element">ΦΑΡΑΝΟΎΣΗΣ</strong></strong> ἘΠΟΙΉΣΑΜΕΝ</span></div>
+<div class="edition-line"><span class="line-content">ΩΜῸΝ ΤΟΥ͂ΤΟΝ ἸΣΌΟΜ</span></div>
+<div class="edition-line numbered"><span class="line-number major">5</span><span class="line-content"><strong class="name-element"><strong class="name-element">ΑΡΙΟΥ͂ΠΑΣ</strong></strong> <strong class="name-element"><strong class="name-element">ἸΣΔ</strong></strong></span></div>
+<div class="edition-line"><span class="line-content"><GAP REASON="LOST" QUANTITY="1" UNIT="LINES"></GAP></span></div>
+<div class="edition-line"><span class="line-content">Ω ΑΩ</span></div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- ==================== -->
+    <!-- IMAGES TAB           -->
+    <!-- ==================== -->
+    
+    <section id="images" class="tab-content">
+        <div class="images-grid">
+            
+                
+                <div class="image-wrapper">
+                    <a href="../static/images/ecg002.jpg" target="_blank">
+                        <img src="../static/images/ecg002.jpg" alt="ECG002 - Image 1">
+                    </a>
+                </div>
+                
+            
+        </div>
+    </section>
+    
+
+    <!-- ==================== -->
+    <!-- TRANSLATION TAB      -->
+    <!-- ==================== -->
+    
+    <section id="translation" class="tab-content">
+        <div class="prose-section">
+            
+            <div class="prose-block">
+                <h3 class="prose-label">ქართული</h3>
+                <p class="prose-text">მე, ტიკასმა და ბერმა, ჩემმა ამბა ფარანუსესმა გავაკეთეთ ეს აკლდამა თლილი ქვებისგან ჩვენთვის. პაპრიუპასი(?) ისდიგერდესი(?) ასევე აქ განისვენებენ.</p>
+            </div>
+            
+            
+            
+            <div class="prose-block">
+                <h3 class="prose-label">English</h3>
+                <p class="prose-text">I, Tikas and the priest, my father Pharanuses built this tomb with slab stones. Papriupas (?) Isdigerdes (?) are also buried here.</p>
+            </div>
+            
+        </div>
+    </section>
+    
+
+    <!-- ==================== -->
+    <!-- COMMENTARY TAB       -->
+    <!-- ==================== -->
+    
+    <section id="commentary" class="tab-content">
+        <div class="prose-section">
+            
+            <div class="prose-block">
+                <p class="prose-text">ქრიზმათა რაოდენობა წარწერებში რაიმეს განმსაზღვრელი არაა. I ქრიზმა, წარწერის თავში არის ერთგვარი აპელაცია ქრისტეს მიმართ; ქვემოთა ქრიზმებს, რომლებიც სიმეტრიულად არის ჩაფიქრებული, ერთგვარად ორნამენტის მნიშვნელობაც აქვთ, ისინი ამთავრებენ ტექსტს. ასეთი ქრიზმები გვხვდება ყველგან, ყველა დროს, სადაც ქრისტიანობა არსებობს. α და ω ქრისტეს სიმბოლოა, რაც მომდინარეობს იოანეს გამოცხადებიდან (1,8; 21,6): ἐγὼ εἰμι τὸ ἄλφα καὶ τὸ ὦ, λέγει κύριος ὁ θεός (მე ვარ ანი და ჵ, პირველი და უკანასკნელი, იტყჳს უფალი). აკლდამა საეკლესიო პირთა, ქრისტიან ღვთისმსახურთა განსასვენებელი იყო. იგი აიგეს ტიკასმა (რომელიც, როგორც ჩანს, მთავარი პირია და მას განმარტება არ სჭირდება) და ფარანუსესმა (ტიკასთან დაახლოვებულმა პირმა, ბერმა, მონასტრის წინამძღვარმა) თავისთვის. მათ შემდეგ კიდევ რამდენიმე კაცი დაკრძალულა შიგ, როგორც ჩანს, ამავე რიგის მოღვაწენი. სახელები, რომლებიც რეალურად არის წარწერაში (Τικᾶς, Φαρανούσης) ბერძნულ-რომაული წარმოშობის არაა (Φαρανούσης იგივე Φαρναούσης ირანული სახელებია), მაგრამ აშკარად გაბერძნულებული ფორმით არიან გადმოცემული. პირობითად აღდგენილი სახელები (Παπριοῦπας, Ἰσδιγέρδης) ასევე ირანული წყობისაა. ბერძნულად ნაწერ წილკანში დაცულ ძეგლში ირანულ სახელთა სიუხვე იბერია-ირანის კონტაქტების მაუწყებელია.</p>
+            </div>
+            
+            
+            
+            <div class="prose-block">
+                <p class="prose-text">The number of christograms does not give any meaningful data. The 1st christogram at the beginning of the inscription is the only appellation to Christ; the christograms present symmetrically below have ornamental function, they end the text. Similar christograms are noticeable in every period of Christianity. Α and ω are the symbols of the Christ, that originates from St John, Book of Revelation (1,8; 21,6): ἐγὼ εἰμι τὸ ἄλφα καὶ τὸ ὦ, λέγει κύριος ὁ θεός (I am the Alpha and the Omega, the Beginning and the End, says the Lord God). The tomb is designated for the Christian priests. It was built by Tikas (who appears to be head of the monastery, no specific definition) and Pharanuses (a priest and head of the monastery, close person to Tikas). Couple of more men had been buried in the same tomb, seemingly the priests of the same rate. The names that are given in the inscription (Τικᾶς, Φαρανούσης) are not of the Greco-Roman origin (Φαρανούσης i.e. Φαρναούσης are Iranian), but apparently represented with Grecism form. The restored versions (Παπριοῦπας, Ἰσδιγέρδης) are also of Iranian structure. The quantity of Iranian names in the Greek inscriptions of Tsilkani speaks about the intense communications between Iberia and Iran.</p>
+            </div>
+            
+        </div>
+    </section>
+    
+
+    <!-- ==================== -->
+    <!-- XML TAB              -->
+    <!-- ==================== -->
+    <section id="xml" class="tab-content">
+        <div class="xml-container">
+            <pre>&lt;div xmlns=&#34;http://www.tei-c.org/ns/1.0&#34; xmlns:xi=&#34;http://www.w3.org/2001/XInclude&#34; type=&#34;edition&#34; xml:lang=&#34;grc&#34; xml:space=&#34;preserve&#34;&gt;
+
+                        &lt;!-- ἐγὼ Τικᾶς καὶ ἡσυ[χαστὴς
+                            ἀββ]ᾶ μου Φαρανούσης ἐποιήσαμεν
+                            [β]ωμὸν τοῦτον ἰσό[δ]ομ[ον
+                            ἑαυτοῖς] [Π]α[π]ριοῦπας (?) Ἰσδ[ιγέρδης]
+                            (?)[πρὸς δὲ καὶ ἐνθάδε κεῖνται]
+                                                             --&gt;
+                 &lt;ab&gt;
+                     &lt;lb n=&#34;1&#34;/&gt;ΑΩ
+                     &lt;lb n=&#34;2&#34;/&gt;&lt;w lemma=&#34;ἐγώ&#34;&gt;ἐγὼ&lt;/w&gt;
+                                &lt;persName type=&#34;local&#34; key=&#34;ტიკას (Τικᾶς)&#34;&gt;Τικᾶς&lt;/persName&gt;
+                                καὶ
+                                &lt;roleName nymRef=&#34;ἡσυχαστής&#34;&gt;&lt;w lemma=&#34;ἡσυχαστής&#34;&gt;ἡσυ&lt;supplied reason=&#34;lost&#34;&gt;χαστὴς&lt;/supplied&gt;&lt;/w&gt;&lt;/roleName&gt;
+                     &lt;lb n=&#34;3&#34;/&gt;&lt;roleName nymRef=&#34;ἀββᾶ&#34;&gt;&lt;w lemma=&#34;ἀββᾶ&#34;&gt;&lt;supplied reason=&#34;lost&#34;&gt;ἀββ&lt;/supplied&gt;ᾶ&lt;/w&gt;&lt;/roleName&gt; &lt;w lemma=&#34;ἐμός&#34;&gt;μου&lt;/w&gt;
+                                &lt;persName type=&#34;local&#34; key=&#34;ამბა ფარანუსესი (ἀββᾶ Φαρανούσης)&#34;&gt;&lt;name nymRef=&#34;Φαρανούσης&#34;&gt;Φαρανούσης&lt;/name&gt;&lt;/persName&gt; &lt;w lemma=&#34;ποιέω&#34;&gt;ἐποιήσα&lt;hi rend=&#34;ligature&#34;&gt;με&lt;/hi&gt;ν&lt;/w&gt;
+                     &lt;lb n=&#34;4&#34;/&gt;&lt;w lemma=&#34;βωμός&#34;&gt;&lt;supplied reason=&#34;lost&#34;&gt;β&lt;/supplied&gt;ωμὸν&lt;/w&gt; &lt;w lemma=&#34;οὗτος&#34;&gt;τοῦτον&lt;/w&gt; &lt;w lemma=&#34;ἰσόδομος&#34;&gt;ἰσό&lt;supplied reason=&#34;lost&#34;&gt;δ&lt;/supplied&gt;ομ&lt;supplied reason=&#34;lost&#34;&gt;ον&lt;/supplied&gt;&lt;/w&gt;
+                     &lt;lb n=&#34;5&#34;/&gt;&lt;w lemma=&#34;ἑαυτοῦ&#34;&gt;&lt;supplied reason=&#34;lost&#34;&gt;ἑαυτοῖς&lt;/supplied&gt;&lt;/w&gt;
+                                &lt;persName type=&#34;local&#34; key=&#34;პაპირიუპასი (Παπριοῦπας)&#34;&gt;&lt;name nymRef=&#34;Παπριοῦπας&#34;&gt;&lt;supplied reason=&#34;lost&#34; precision=&#34;low&#34;&gt;Π&lt;/supplied&gt;α&lt;supplied reason=&#34;lost&#34;&gt;π&lt;/supplied&gt;ριοῦπας&lt;/name&gt;&lt;/persName&gt;
+                                &lt;persName type=&#34;local&#34; key=&#34;იასდიგერდესი (Ἰσδιγέρδης)&#34;&gt;&lt;name nymRef=&#34;Ἰσδιγέρδης&#34;&gt;Ἰσδ&lt;supplied reason=&#34;lost&#34;&gt;ιγέρδης&lt;/supplied&gt;&lt;/name&gt;&lt;/persName&gt;
+                     &lt;lb n=&#34;6&#34;/&gt;&lt;!-- &lt;gap reason=&#34;lost&#34; quantity=&#34;1&#34; unit=&#34;lines&#34;&gt;&lt;/gap&gt;--&gt;&lt;w lemma=&#34;πρός&#34;&gt;&lt;supplied reason=&#34;subaudible&#34;&gt;πρὸς&lt;/supplied&gt;&lt;/w&gt; &lt;w lemma=&#34;δέ&#34;&gt;&lt;supplied reason=&#34;subaudible&#34;&gt;δὲ&lt;/supplied&gt;&lt;/w&gt; &lt;w lemma=&#34;καί&#34;&gt;&lt;supplied reason=&#34;subaudible&#34;&gt;καὶ&lt;/supplied&gt;&lt;/w&gt; &lt;w lemma=&#34;ἐνθάδε&#34;&gt;&lt;supplied reason=&#34;lost&#34;&gt;ἐνθάδε&lt;/supplied&gt;&lt;/w&gt; &lt;w lemma=&#34;κεῖμαι&#34;&gt;&lt;supplied reason=&#34;lost&#34;&gt;κεῖνται&lt;/supplied&gt;&lt;/w&gt;
+                     &lt;lb n=&#34;7&#34;/&gt;&lt;supplied reason=&#34;lost&#34;&gt;Α&lt;/supplied&gt;Ω ΑΩ &lt;del rend=&#34;damage&#34;&gt;&lt;supplied reason=&#34;lost&#34;&gt;Α&lt;/supplied&gt;&lt;/del&gt;&lt;del rend=&#34;damage&#34;&gt;&lt;supplied reason=&#34;lost&#34;&gt;Ω&lt;/supplied&gt;&lt;/del&gt;
+                 &lt;/ab&gt;
+            &lt;/div&gt;
+
+            
+</pre>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="inscription-nav">
+        
+        <span class="nav-btn disabled">← წინა · Previous</span>
+        
+
+        <a href="../browse.html" class="nav-btn center">წარწერები · Browse</a>
+
+        
+        <a href="ECG003.html" class="nav-btn">შემდეგი · Next →</a>
+        
+    </nav>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-links">
+            <a href="https://epidoc.stoa.org/" target="_blank">EpiDoc</a>
+            <span>·</span>
+            <a href="https://tei-c.org/" target="_blank">TEI</a>
+            <span>·</span>
+            <a href="https://www.eagle-network.eu/" target="_blank">EAGLE</a>
+        </div>
+        <p class="footer-copyright">© 2025 Epigraphic Corpus of Georgia</p>
+    </div>
+</footer>
+
+<script>
+function showTab(tabId, btn) {
+    // Hide all content
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    
+    // Show selected
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+}
+</script>
+
+</body>
+</html>

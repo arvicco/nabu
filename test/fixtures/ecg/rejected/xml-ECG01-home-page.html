@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECG · Epigraphic Corpus of Georgia</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    
+    <!-- Academic Georgian Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;500;600&family=Noto+Sans+Georgian:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === REFINED ACADEMIC TYPOGRAPHY === */
+        :root {
+            --nav-height: 52px;
+            
+            /* Refined color palette */
+            --ink: #1a1a1a;
+            --ink-light: #4a4a4a;
+            --ink-muted: #6b6b6b;
+            --ink-faint: #999;
+            --rule: #d4d4d4;
+            --rule-light: #e8e8e8;
+            --paper: #fafafa;
+            --white: #fff;
+            --accent: #2c4a6e;
+            --accent-light: #3d6491;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Sans Georgian', 'Source Sans Pro', -apple-system, sans-serif;
+            font-size: 16px;
+            line-height: 1.65;
+            color: var(--ink);
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .container-wide {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* === NAVBAR === */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            height: var(--nav-height);
+            background: var(--white);
+            border-bottom: 1px solid var(--rule);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            
+            margin: 0 auto;
+            padding: 0 32px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .nav-link {
+            color: var(--ink-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover { color: var(--ink); }
+        .nav-link.active { color: var(--ink); }
+
+        .nav-separator {
+            color: var(--rule);
+            font-weight: 300;
+        }
+
+        /* === HERO === */
+        .hero {
+            padding: 64px 0 48px;
+            text-align: center;
+            border-bottom: 1px solid var(--rule-light);
+        }
+
+        .hero-title-ka {
+            font-family: 'Noto Serif Georgian', Georgia, serif;
+            font-size: 2.25rem;
+            font-weight: 500;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .hero-title-en {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--ink-light);
+            letter-spacing: 0.01em;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: var(--ink-muted);
+            max-width: 520px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* === MAP === */
+        .map-section {
+            padding: 48px 0;
+            background: var(--paper);
+            border-bottom: 1px solid var(--rule-light);
+        }
+
+        .map-wrapper {
+            border-radius: 3px;
+            overflow: hidden;
+            border: 1px solid var(--rule);
+        }
+
+        .map-wrapper iframe {
+            display: block;
+            width: 100%;
+            height: 420px;
+            border: none;
+        }
+
+        /* === RECENT INSCRIPTIONS === */
+        .recent-section {
+            padding: 48px 0;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--rule-light);
+        }
+
+        .section-title {
+            font-family: 'Noto Serif Georgian', 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .section-title-en {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--ink-muted);
+            margin-left: 8px;
+        }
+
+        .view-all-link {
+            font-size: 0.85rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .view-all-link:hover {
+            color: var(--accent-light);
+            text-decoration: underline;
+        }
+
+        /* Inscription Cards */
+        .inscriptions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .inscription-card {
+            display: block;
+            padding: 20px;
+            border: 1px solid var(--rule-light);
+            border-radius: 3px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .inscription-card:hover {
+            border-color: var(--rule);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .card-id {
+            font-family: 'SF Mono', 'Consolas', monospace;
+            font-size: 0.75rem;
+            color: var(--ink-faint);
+            font-weight: 500;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 8px;
+            font-size: 0.75rem;
+            color: var(--ink-faint);
+        }
+
+        .card-title {
+            font-family: 'Noto Serif Georgian', Georgia, serif;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .inscription-card:hover .card-title {
+            color: var(--accent);
+        }
+
+        /* === STATS (optional) === */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            padding: 24px 0;
+            border-bottom: 1px solid var(--rule-light);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* === FOOTER === */
+        .site-footer {
+            margin-top: 48px;
+            padding: 32px 0;
+            border-top: 1px solid var(--rule);
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--ink-muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .footer-links a:hover {
+            color: var(--ink);
+        }
+
+        .footer-links span {
+            color: var(--rule);
+        }
+
+        .footer-copyright {
+            font-size: 0.75rem;
+            color: var(--ink-faint);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 640px) {
+            .container, .container-wide { padding: 0 20px; }
+            .nav-container { padding: 0 16px; gap: 12px; }
+            .nav-link { font-size: 12px; }
+            .nav-separator { display: none; }
+            
+            .hero { padding: 48px 0 36px; }
+            .hero-title-ka { font-size: 1.75rem; }
+            .hero-title-en { font-size: 1.25rem; }
+            
+            .map-wrapper iframe { height: 300px; }
+            
+            .inscriptions-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            
+            .stats-bar {
+                gap: 24px;
+            }
+            
+            .stat-number {
+                font-size: 1.5rem;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .nav-container { 
+                flex-wrap: wrap; 
+                justify-content: center;
+                gap: 8px 16px;
+            }
+            .hero-title-ka { font-size: 1.5rem; }
+            .hero-title-en { font-size: 1.1rem; }
+            .hero-description { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-link active">მთავარი · Home</a>
+        <span class="nav-separator">·</span>
+        <a href="browse.html" class="nav-link">წარწერები · Inscriptions</a>
+        <span class="nav-separator">·</span>
+        <a href="persons.html" class="nav-link">პირები · Persons</a>
+        <span class="nav-separator">·</span>
+        <a href="bibliography.html" class="nav-link">ბიბლიოგრაფია · Bibliography</a>
+    </div>
+</nav>
+
+<main>
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="hero-title-ka">საქართველოს ეპიგრაფიკული კორპუსი</h1>
+            <p class="hero-title-en">Epigraphic Corpus of Georgia</p>
+            <p class="hero-description">
+                საქართველოსა და კავკასიის მრავალენოვან წარწერათა ციფრული გამოცემა
+            </p>
+        </div>
+    </section>
+
+
+    <!-- Map Section -->
+<section class="map-section">
+    <div class="container-wide">
+        <header class="section-header">
+            <h2>
+                <span class="section-title">წარწერების რუკა</span>
+                <span class="section-title-en">· Map</span>
+            </h2>
+        </header>
+        
+        <div class="map-wrapper">
+            <div id="map"></div>
+        </div>
+        
+        <div class="map-legend">
+            <h4><span class="ka">ენა</span> <span class="en">· Language</span></h4>
+            <div class="legend-item"><span class="dot dot-grc"></span>ბერძნული · Greek</div>
+            <div class="legend-item"><span class="dot dot-lat"></span>ლათინური · Latin</div>
+            <div class="legend-item"><span class="dot dot-arm"></span>სომხური · Armenian</div>
+            <div class="legend-item"><span class="dot dot-ka"></span>ქართული · Georgian</div>
+            <div class="legend-item"><span class="dot dot-other"></span>სხვა · Other</div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* === MAP SECTION === */
+.map-section {
+    padding: 48px 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule-light);
+}
+
+.map-wrapper {
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+#map {
+    width: 100%;
+    height: 380px;
+}
+
+/* Legend - positioned below map on mobile, overlay on desktop */
+.map-legend {
+    margin-top: 16px;
+    background: var(--white);
+    padding: 16px 20px;
+    border: 1px solid var(--rule-light);
+    border-radius: 2px;
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+}
+
+.map-legend h4 {
+    font-family: 'Noto Serif Georgian', 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    margin: 0;
+    padding-right: 16px;
+    border-right: 1px solid var(--rule-light);
+}
+
+.map-legend h4 .ka {
+    font-family: 'Noto Serif Georgian', serif;
+}
+
+.map-legend h4 .en {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--ink-muted);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    color: var(--ink-light);
+    font-family: 'Noto Sans Georgian', 'Source Sans Pro', sans-serif;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    flex-shrink: 0;
+    opacity: 0.85;
+}
+
+/* Muted academic palette */
+.dot-grc { background: #C4A26B; }   /* gold/ochre */
+.dot-lat { background: #5A8FA8; }   /* teal blue */
+.dot-arm { background: #A85A5A; }   /* terracotta */
+.dot-ka  { background: #3D7A5A; }   /* forest green */
+.dot-other { background: #7A7A7A; }
+
+/* Popup styling */
+.mapboxgl-popup-content {
+    font-family: 'Noto Sans Georgian', 'Source Sans Pro', sans-serif;
+    padding: 14px 16px;
+    border-radius: 2px;
+    border-left: 3px solid var(--accent);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+}
+
+.popup-id {
+    font-family: 'SF Mono', 'Consolas', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.popup-title {
+    font-family: 'Noto Serif Georgian', Georgia, serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--ink);
+    margin: 4px 0 6px;
+}
+
+.popup-meta {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+}
+
+.popup-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.popup-link:hover {
+    text-decoration: underline;
+}
+
+/* Desktop: overlay legend */
+@media (min-width: 768px) {
+    .map-wrapper {
+        position: relative;
+    }
+    
+    #map {
+        height: 420px;
+    }
+    
+    .map-legend {
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
+        margin-top: 0;
+        background: rgba(255,255,255,0.96);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 14px 18px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    
+    .map-legend h4 {
+        padding-right: 0;
+        padding-bottom: 8px;
+        margin-bottom: 4px;
+        border-right: none;
+        border-bottom: 1px solid var(--rule-light);
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .map-section { padding: 32px 0; }
+    #map { height: 280px; }
+    .map-legend { 
+        padding: 12px 16px;
+        font-size: 11px;
+    }
+}
+</style>
+
+<!-- Mapbox -->
+<link href="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.css" rel="stylesheet">
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.14.1/mapbox-gl.js"></script>
+<script src="static/js/map_data.js"></script>
+
+<script>
+mapboxgl.accessToken = 'REDACTED-UPSTREAM-MAP-TOKEN';
+
+const map = new mapboxgl.Map({
+    container: 'map',
+    style: 'mapbox://styles/mapbox/light-v11',
+    center: [42.0, 38.0],
+    zoom: 4,
+    scrollZoom: false
+});
+
+map.addControl(new mapboxgl.NavigationControl(), 'top-left');
+
+map.on('load', () => {
+    map.addSource('ecg-source', {
+        type: 'geojson',
+        data: ecgData
+    });
+
+    map.addLayer({
+        'id': 'inscriptions-layer',
+        'type': 'circle',
+        'source': 'ecg-source',
+        'paint': {
+            'circle-radius': 7,
+            'circle-stroke-width': 1.5,
+            'circle-stroke-color': '#fff',
+            'circle-opacity': 0.75,        // ← Transparency
+            'circle-stroke-opacity': 0.9,
+            'circle-color': [
+                'match',
+                ['get', 'language'],
+                'grc', '#C4A26B',  // gold/ochre - Greek
+                'lat', '#5A8FA8',  // teal blue - Latin
+                'arm', '#A85A5A',  // terracotta - Armenian
+                'ka',  '#3D7A5A',  // forest green - Georgian
+                '#7A7A7A'          // neutral gray - Other
+            ]
+        }
+    });
+
+    // Popup
+    map.on('click', 'inscriptions-layer', (e) => {
+        const props = e.features[0].properties;
+        const coords = e.features[0].geometry.coordinates.slice();
+        
+        // Human-readable language names
+        const langNames = {
+            'grc': 'ბერძნული · Greek',
+            'lat': 'ლათინური · Latin', 
+            'arm': 'სომხური · Armenian',
+            'ka': 'ქართული · Georgian'
+        };
+        const langDisplay = langNames[props.language] || props.language;
+
+        new mapboxgl.Popup({ closeButton: false, maxWidth: '280px' })
+            .setLngLat(coords)
+            .setHTML(`
+                <div class="popup-id">${props.id}</div>
+                <div class="popup-title">${props.title || props.place_name}</div>
+                <div class="popup-meta">${props.place_name} · ${langDisplay}</div>
+                <a href="${props.url}" class="popup-link">View inscription →</a>
+            `)
+            .addTo(map);
+    });
+
+    map.on('mouseenter', 'inscriptions-layer', () => {
+        map.getCanvas().style.cursor = 'pointer';
+    });
+    map.on('mouseleave', 'inscriptions-layer', () => {
+        map.getCanvas().style.cursor = '';
+    });
+});
+</script>
+
+    <!-- Recent Inscriptions -->
+    <section class="recent-section">
+        <div class="container">
+            <header class="section-header">
+                <h2>
+                    <span class="section-title">ბოლოს დამატებული</span>
+                    <span class="section-title-en">· Recent</span>
+                </h2>
+                <a href="browse.html" class="view-all-link">━━➤</a>
+            </header>
+            
+            <div class="inscriptions-grid">
+                
+                <a href="inscriptions/ECG920.html" class="inscription-card">
+                    <header class="card-header">
+                        <span class="card-id">ECG920</span>
+                        <div class="card-meta">
+                            
+                            <span>X</span>
+                            
+                            
+                            <span>ka</span>
+                            
+                        </div>
+                    </header>
+                    <h3 class="card-title">
+                        
+                            ჭყონდიდი, შერგილ დადიანის წარწერა
+                        
+                    </h3>
+                </a>
+                
+                <a href="inscriptions/ECG919.html" class="inscription-card">
+                    <header class="card-header">
+                        <span class="card-id">ECG919</span>
+                        <div class="card-meta">
+                            
+                            <span>X</span>
+                            
+                            
+                            <span>ka</span>
+                            
+                        </div>
+                    </header>
+                    <h3 class="card-title">
+                        
+                            ჭყონდიდის „სვეტის“ წარწერის ფრაგმენტები
+                        
+                    </h3>
+                </a>
+                
+                <a href="inscriptions/ECG918.html" class="inscription-card">
+                    <header class="card-header">
+                        <span class="card-id">ECG918</span>
+                        <div class="card-meta">
+                            
+                            <span>X</span>
+                            
+                            
+                            <span>ka</span>
+                            
+                        </div>
+                    </header>
+                    <h3 class="card-title">
+                        
+                            [იოვანე ჭყონდიდელის] ეპიტაფიის ფრაგმენტები
+                        
+                    </h3>
+                </a>
+                
+                <a href="inscriptions/ECG917.html" class="inscription-card">
+                    <header class="card-header">
+                        <span class="card-id">ECG917</span>
+                        <div class="card-meta">
+                            
+                            <span>X</span>
+                            
+                            
+                            <span>ka</span>
+                            
+                        </div>
+                    </header>
+                    <h3 class="card-title">
+                        
+                            ჭყონდიდის წარწერა მაცხოვრის გამოსახულების გარშემო
+                        
+                    </h3>
+                </a>
+                
+                <a href="inscriptions/ECG916.html" class="inscription-card">
+                    <header class="card-header">
+                        <span class="card-id">ECG916</span>
+                        <div class="card-meta">
+                            
+                            <span>996</span>
+                            
+                            
+                            <span>ka</span>
+                            
+                        </div>
+                    </header>
+                    <h3 class="card-title">
+                        
+                            ჭყონდიდის კალატოზ მიქაელ ოპიზარის წარწერა, [996 წ.]
+                        
+                    </h3>
+                </a>
+                
+                <a href="inscriptions/ECG915.html" class="inscription-card">
+                    <header class="card-header">
+                        <span class="card-id">ECG915</span>
+                        <div class="card-meta">
+                            
+                            <span>996</span>
+                            
+                            
+                            <span>ka</span>
+                            
+                        </div>
+                    </header>
+                    <h3 class="card-title">
+                        
+                            ჭყონდიდის სანათლავის საამშენებლო წარწერა, 996 წ.
+                        
+                    </h3>
+                </a>
+                
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-links">
+            <a href="https://epidoc.stoa.org/" target="_blank">EpiDoc</a>
+            <span>·</span>
+            <a href="https://tei-c.org/" target="_blank">TEI</a>
+            <span>·</span>
+            <a href="https://www.eagle-network.eu/" target="_blank">EAGLE</a>
+        </div>
+        <p class="footer-copyright">© 2025 Epigraphic Corpus of Georgia</p>
+    </div>
+</footer>
+
+</body>
+</html>

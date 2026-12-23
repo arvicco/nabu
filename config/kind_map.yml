@@ -569,6 +569,18 @@ sources:
       #                                            erection" → dedicatory/votive, ruled 2026-11-04)
       "Խաչքար": dedicatory/votive                # 110 — lower case
       "ԽԱԶՔԱՐ": dedicatory/votive                # 55 — the machine reading's Զ for Չ, kept verbatim
+  ecg:                # the record's msContents summary, its Georgian seg (every record carries it;
+    #                   the English seg, often empty, rides beside as "english"). Counts = the four
+    #                   fixture records 2026-12-23; the full vocabulary lands with the first crawl
+    #                   (`nabu kind census --unmapped ecg`).
+    facet: genre
+    map:
+      "საამშენებლო": building                    # "Building" — a church's building record
+      "მოსახსენებელი": funerary                  # "Memorial" — the armepic commemorative fold:
+      #                                            remembrance records, the house's memorial head
+      "სავედრებელ-მოსახსენიებელი": funerary      # supplicatory-commemorative — the prayer for a
+      #                                            named soul's remembrance on a cross or wall;
+      #                                            the same memorial fold
   dio-epidoc:         # the articles' keywords/term — Die Deutschen Inschriften's own
     #                   Textsorte per inscription (German; "X / X" doublets fold once at
     #                   parse time). Counts = DOCUMENTS carrying the label, the full-dump
