@@ -186,6 +186,31 @@ class MitraParallelTest < Minitest::Test
     assert_equal 2, work.passages.size
   end
 
+  # Each side relates to the held edition of its own text: a Taishō file to
+  # the CBETA work, a Tōhoku file to the Derge Kangyur (Toh 1–1108) or
+  # Tengyur (Toh 1109–) text — the base number, a MITRA file part being a
+  # split of the same text. Sanskrit and BDRC files carry no edge.
+  def test_each_side_relates_to_the_held_canon_document_of_its_text
+    assert_nil parse_urn(SA_ZH_PAIR).metadata["related"], "a GRETIL-derived Sanskrit file has no held target"
+    assert_equal ["urn:nabu:cbeta:T18n0885"], parse_urn("#{SA_ZH_PAIR}-lzh").metadata.fetch("related")
+
+    kangyur = "urn:nabu:mitra-parallel:BO_K01_D0007A-2:ZH_T01_0026_034:bo-zh"
+    assert_equal ["urn:nabu:derge-kangyur:toh7a"], parse_urn(kangyur).metadata.fetch("related")
+    assert_equal ["urn:nabu:cbeta:T01n0026"], parse_urn("#{kangyur}-lzh").metadata.fetch("related")
+
+    bdrc = "urn:nabu:mitra-parallel:SA_T02_bsa006_u:BO_T17_O2MS163914CZ189842:sa-bo-xct"
+    assert_nil parse_urn(bdrc).metadata["related"], "a BDRC file has no held target"
+    assert Adapter.reference_edges?, "the related urns ride the links journal"
+  end
+
+  def test_a_tengyur_number_relates_to_the_derge_tengyur
+    adapter = Adapter.new
+    assert_equal "urn:nabu:derge-tengyur:toh4090", adapter.send(:canon_urn, "BO_T06_D4090")
+    assert_equal "urn:nabu:derge-tengyur:toh1109", adapter.send(:canon_urn, "BO_T01_D1109")
+    assert_equal "urn:nabu:derge-kangyur:toh1108", adapter.send(:canon_urn, "BO_K12_D1108")
+    assert_equal "urn:nabu:derge-kangyur:toh1", adapter.send(:canon_urn, "BO_K01_D0001-3")
+  end
+
   def test_unicode_file_ids_stay_verbatim_in_the_urn
     urn = "urn:nabu:mitra-parallel:SA_K12_Āgama_Mañjuśrīnāmasaṃgīti_Davidson_1981:ZH_T20_1187_002:sa-zh"
     document = parse_urn(urn)

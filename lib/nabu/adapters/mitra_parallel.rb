@@ -81,6 +81,26 @@ module Nabu
     # number and part for Derge files, the BDRC id for the T17 files, and
     # DharmaNexus's collection code for all.
     #
+    # == Reference edges
+    #
+    # Each document relates (metadata "related", the links journal) to the
+    # held edition of its OWN side's text: a Taishō file to the CBETA work
+    # (urn:nabu:cbeta:T18n0885 — fascicle dropped, CBETA's grain is the
+    # work), a Tōhoku file to the Derge Kangyur (Toh 1–1108) or Tengyur
+    # (Toh 1109–4464) text by its base number (urn:nabu:derge-kangyur:toh7a
+    # — a MITRA "-2" suffix is a file split of the same text, not the
+    # Esukhia sub-text index). Sanskrit (GRETIL-derived) and BDRC files
+    # get no edge. A target the library does not hold stays a stable,
+    # honestly unresolved edge.
+    #
+    # Upstream carries no title or date. Real titles and dates exist in
+    # DharmaNexus's own catalogues (ZH_files.json and SA_files.json in the
+    # dharmanexus-chinese / -sanskrit repositories: displayName, Taishō
+    # byline, not_before / not_after); no public Tibetan catalogue was
+    # found. Reading them is a second fetched asset, not parse-time work
+    # on this one — until then the titles are built from the file ids and
+    # the date reaches a reader through the CBETA edge.
+    #
     # == License
     #
     # CC BY-NC-SA 4.0 — the repository's LICENSE (added 2026-12-19) and
@@ -124,6 +144,8 @@ module Nabu
       FILE_ID = /\A(?<lang>SA|BO|ZH)_(?<collection>[KT]\d\d)_(?<rest>.+)\z/
       TAISHO = /\AT(?<volume>\d\d)_(?<number>\d{4}[A-Za-z]?)_(?<fascicle>\d{2,3}[a-z]?)\z/
       TOHOKU = /\AD(?<number>\d{4}[A-Z]?)(?:-(?<part>\d+))?\z/
+      # The Derge Kangyur runs Toh 1–1108; the Tengyur follows from 1109.
+      LAST_KANGYUR_TOHOKU = 1108
 
       MANIFEST = Nabu::SourceManifest.new(
         id: "mitra-parallel",
@@ -147,6 +169,10 @@ module Nabu
 
       # Parse reads only its ref's byte runs (audited: no cross-ref state).
       def self.parallel_parse? = true
+
+      # Each side's `related` urn (its held CBETA or Derge document) rides
+      # the links journal through the default manifest-related producer.
+      def self.reference_edges? = true
 
       def self.remote_probe_strategy = :http_zip
 
@@ -394,10 +420,29 @@ module Nabu
       end
 
       def document_metadata(meta)
-        {
-          "direction" => meta.fetch("direction"), "side" => meta.fetch("side"),
+        side = meta.fetch("side")
+        own = side == "root" ? meta.fetch("root_file") : meta.fetch("parallel_file")
+        metadata = {
+          "direction" => meta.fetch("direction"), "side" => side,
           "root" => file_ids(meta.fetch("root_file")), "parallel" => file_ids(meta.fetch("parallel_file"))
         }
+        related = canon_urn(own)
+        metadata["related"] = [related] if related
+        metadata
+      end
+
+      # The held edition of a file's own text (class note "Reference
+      # edges"), or nil: a Taishō file → the CBETA work, a Tōhoku file →
+      # the Derge Kangyur or Tengyur text by the base number.
+      def canon_urn(file)
+        ids = file_ids(file)
+        if (taisho = ids["taisho"])
+          "urn:nabu:cbeta:#{taisho.fetch('cbeta')}"
+        elsif (tohoku = ids["tohoku"])
+          number = tohoku.fetch("number")
+          canon = number.to_i <= LAST_KANGYUR_TOHOKU ? "derge-kangyur" : "derge-tengyur"
+          "urn:nabu:#{canon}:toh#{number.downcase}"
+        end
       end
 
       # The canon identifiers a DharmaNexus file id spells (class note).
