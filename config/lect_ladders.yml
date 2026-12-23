@@ -90,6 +90,15 @@ stages:
             modern Nobiin (ISO 639-3 fia)"
 
 not_stages:
+  # Old East and Old West Norse: the two regional divisions of Old Norse,
+  # contemporaries, not periods of it.
+  olde1240: "Old East Norse — a regional division of Old Norse (Old Danish, Old Swedish)"
+  oldw1240: "Old West Norse — a regional division of Old Norse (Old Icelandic, Old Norwegian)"
+  # Goidelic before any text: a reconstruction's period, with nothing to hold.
+  earl1246: "Early Goidelic (to the 4th century) — before any attested text"
+  # The small Sabellic languages beside Oscan and Umbrian: sisters, not an
+  # earlier period of either.
+  sabe1248: "Old Sabellic — sister languages of Oscan and Umbrian, not a period of them"
   # Glottolog's Coptic dialect group of Middle Egypt (Fayyumic,
   # Oxyrhynchite): a region, not a period.
   midd1332: "the Middle Egypt dialect group of Coptic (Fayyumic, Oxyrhynchite) — a region"
@@ -107,6 +116,12 @@ not_stages:
   rapa1245: "Mangaia-Old Rapa: a language name, not a period"
 
 same_as:
+  # Glottolog's Runiform Old Turkic is what the registry's otk already is
+  # (the Orkhon and Yenisei inscriptions).
+  runi1234: "otk"
+  # Glottolog's Ancient Gaulish is what the registry's xtg (Transalpine
+  # Gaulish) already is.
+  anci1250: "xtg"
   # Glottolog's Medieval Greek is the registry's Byzantine Greek: the
   # codemap already sends Wiktionary's gkm (Medieval Greek) to grc:byz.
   medi1251: "grc:byz"
