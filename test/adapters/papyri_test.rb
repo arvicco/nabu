@@ -188,7 +188,7 @@ class PapyriTest < Minitest::Test
 
   def test_dclp_stale_bucket_duplicate_yields_to_the_canonical_bucket
     # Upstream re-sharded DCLP from the old bucket (<n>/1000 + 1) to
-    # <n>/1000, but three ids (62441, 62509, 65542) still also exist at their
+    # <n>/1000, but six ids (58915, 59096, 61292, 62441, 62509, 65542) still also exist at their
     # old-bucket path. One urn, one ref: the <n>/1000 bucket wins.
     Dir.mktmpdir do |root|
       %w[62 63].each do |bucket|
