@@ -1,0 +1,57 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file is a member of ONE repository zip (no per-file URL), so every
+# entry is refetchable: false; the zip directory's sha256 pin lives on the adapter.
+source: inel-enets
+adapter_test:
+retrieved: '2026-12-23'
+files:
+- path: conv/KIP_NVP_2008_Toilet_conv/KIP_NVP_2008_Toilet_conv.eaf
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 18195 zip (https://www.fdr.uni-hamburg.de/api/files/e64c34fd-6f53-4559-bd33-3d20d08bb3f8/enets-1.1-lite.zip)
+    — no per-file URL
+- path: conv/KIP_NVP_2008_Toilet_conv/KIP_NVP_2008_Toilet_conv.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 18195 zip (https://www.fdr.uni-hamburg.de/api/files/e64c34fd-6f53-4559-bd33-3d20d08bb3f8/enets-1.1-lite.zip)
+    — no per-file URL
+- path: conv/KIP_NVP_2008_Toilet_conv/KIP_NVP_2008_Toilet_conv_s.exs
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 18195 zip (https://www.fdr.uni-hamburg.de/api/files/e64c34fd-6f53-4559-bd33-3d20d08bb3f8/enets-1.1-lite.zip)
+    — no per-file URL
+- path: conv/KIP_NVP_2008_Toilet_conv/KIP_NVP_2008_Toilet_conv_tei.xml
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 18195 zip (https://www.fdr.uni-hamburg.de/api/files/e64c34fd-6f53-4559-bd33-3d20d08bb3f8/enets-1.1-lite.zip)
+    — no per-file URL
+- path: enets.coma
+  whole: false
+  trim: a documented cut (README.md) — four Communications and their Speakers
+  refetchable: false
+  reason: a member of the record 18195 zip (https://www.fdr.uni-hamburg.de/api/files/e64c34fd-6f53-4559-bd33-3d20d08bb3f8/enets-1.1-lite.zip)
+    — no per-file URL
+- path: flk/KXN_1979_Soeta_flk/KXN_1979_Soeta_flk.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 18195 zip (https://www.fdr.uni-hamburg.de/api/files/e64c34fd-6f53-4559-bd33-3d20d08bb3f8/enets-1.1-lite.zip)
+    — no per-file URL
+- path: nar/BAP_2005_MyLife2_nar/BAP_2005_MyLife2_nar.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 18195 zip (https://www.fdr.uni-hamburg.de/api/files/e64c34fd-6f53-4559-bd33-3d20d08bb3f8/enets-1.1-lite.zip)
+    — no per-file URL
+- path: song/TZA_BZN_2010_MyFathersSong1_song/TZA_BZN_2010_MyFathersSong1_song.exb
+  whole: false
+  trim: a documented cut (README.md) — the first 20 timeline points and their events
+  refetchable: false
+  reason: a member of the record 18195 zip (https://www.fdr.uni-hamburg.de/api/files/e64c34fd-6f53-4559-bd33-3d20d08bb3f8/enets-1.1-lite.zip)
+    — no per-file URL

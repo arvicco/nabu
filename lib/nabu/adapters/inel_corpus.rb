@@ -53,20 +53,28 @@ module Nabu
     #
     # == Axes from the coma
     #
-    # Date = "Date of recording" ("1914", "1964-1969", "196X",
-    # "2008-08-19", "1962-07/08" — the year or the year range; a decade
-    # written 196X is 1960–1969; anything else rides raw only). Place =
-    # the Communication's Location: Settlement, its own longitude,latitude
-    # pair, Region, Country — where the text was recorded. Lect = the
-    # Communication's LanguageCode (ISO 639-3), else the corpus default.
+    # Date = "Date of recording", read from the value's head (before any
+    # parenthesized comment): every year (1914, the 2008 of 2008-08-19)
+    # and every decade (196X, 1990s) it names, the envelope from the
+    # earliest to the latest ("1964-1969", "earliest 1969, latest 1984",
+    # "1970s to 1990s", "1995 or 1996"); "N or earlier" opens the lower
+    # bound. The comment and the whole value ride raw ("1990 (or 1991
+    # according to SB2005)" dates 1990). Place = the Communication's
+    # Location: Settlement, its own coordinate pair, Region, Country —
+    # where the text was recorded. Lect = the Communication's LanguageCode
+    # (ISO 639-3); a text coded with two languages (Enets "enh; enf", a
+    # conversation between speakers of both) takes the subclass's
+    # DIALECT_LANGUAGES reading of the coma's Dialect, and each sentence
+    # the language of its speaker's L1 when that is one of the text's own.
     # Kind = upstream's genre code (flk, nar, conv, song, …) as the genre
     # facet, folded in config/kind_map.yml.
     class InelCorpus < Nabu::Adapter
       # The fetch cone: the catalogue and the transcriptions.
       KEEP = %r{\A(?:[^/]+\.coma|.+\.exb)\z}
-      DECADE = /\A(\d{3})X\z/
-      YEAR_RANGE = /\A(\d{4})\s*[-–]\s*(\d{4})\z/
-      YEAR_LEAD = %r{\A(\d{4})(?:\z|[-/.](?!\d{4}\z))}
+      # a decade (196X, 1990s) or a year, never the month/day of an ISO date.
+      DATE_TOKEN = /(?<!\d)(?:(?<decade>\d{3})(?:X|0s)|(?<year>\d{4}))(?!\d)/
+      OR_EARLIER = /\bor (?:slightly )?earlier\b/
+      DIALECT_LANGUAGES = {}.freeze
       PLACE_FIELDS = { "name_ru" => "Settlement (RU)", "region" => "Region", "country" => "Country" }.freeze
       FACET_FIELDS = { "genre" => "Genre", "variety" => "Variety", "dialect_group" => "Dialect group",
                        "dialect" => "Dialect" }.freeze
@@ -88,15 +96,13 @@ module Nabu
 
       # The recording date as [not_before, not_after], or nil.
       def self.date_bounds(raw)
-        value = raw.to_s.strip
-        if (match = DECADE.match(value))
-          [Integer("#{match[1]}0", 10), Integer("#{match[1]}9", 10)]
-        elsif (match = YEAR_RANGE.match(value))
-          [Integer(match[1], 10), Integer(match[2], 10)].minmax
-        elsif (match = YEAR_LEAD.match(value))
-          year = Integer(match[1], 10)
-          [year, year]
+        head = raw.to_s.split("(", 2).first.to_s
+        bounds = head.scan(DATE_TOKEN).flat_map do |decade, year|
+          decade ? [Integer("#{decade}0", 10), Integer("#{decade}9", 10)] : [Integer(year, 10)] * 2
         end
+        return nil if bounds.empty?
+
+        OR_EARLIER.match?(head) ? [nil, bounds.max] : bounds.minmax
       end
 
       def initialize(range_fetch: ->(**kwargs) { Nabu::ZipRangeFetch.new(**kwargs) })
@@ -146,8 +152,9 @@ module Nabu
         language = meta["language"]
         document = Nabu::Document.new(urn: document_ref.id, language: language, canonical_path: document_ref.path,
                                       title: title(meta), metadata: document_metadata(meta, transcription))
+        voices = voices(meta, language)
         transcription.sentences.each_with_index do |sentence, sequence|
-          passage = passage_for(document_ref.id, sentence, sequence, language)
+          passage = passage_for(document_ref.id, sentence, sequence, voices.fetch(sentence.speaker, language))
           document << passage if passage
         end
         raise Nabu::ParseError, "#{self.class::SLUG}: #{document_ref.path}: no sentences" if document.empty?
@@ -193,7 +200,7 @@ module Nabu
         description = communication.description
         {
           "text" => communication.name,
-          "language" => language_of(codes = language_codes(communication.languages)),
+          "language" => language_of(codes = language_codes(communication.languages), description),
           "languages" => codes,
           "description" => description,
           "location" => communication.location,
@@ -205,7 +212,25 @@ module Nabu
       # the one code when there is one, else the corpus default.
       def language_codes(values) = values.flat_map { |value| value.split(/[;,\s]+/) }.reject(&:empty?).uniq
 
-      def language_of(codes) = codes.size == 1 ? codes.first : self.class::LANGUAGE
+      def language_of(codes, description)
+        return codes.first if codes.size == 1
+
+        reading = self.class::DIALECT_LANGUAGES[description["Dialect"]]
+        codes.include?(reading) ? reading : self.class::LANGUAGE
+      end
+
+      # {speaker sigle => language} for the speakers whose L1 is one of
+      # the text's own codes (other speakers — an interviewer whose L1 is
+      # Russian — keep the text's language).
+      def voices(meta, language)
+        codes = Array(meta["languages"])
+        return {} if codes.size < 2
+
+        Array(meta["speakers"]).each_with_object({}) do |speaker, out|
+          own = Array(speaker["l1"]) & codes
+          out[speaker["sigle"]] = own.size == 1 ? own.first : language
+        end
+      end
 
       def title(meta)
         title = meta.dig("description", "Title")

@@ -11,8 +11,21 @@ class ExmaraldaExbParserTest < Minitest::Test
   PRAYER = File.join(FIXTURES, "flk/NN_1914_Prayer_flk/NN_1914_Prayer_flk.exb")
   MISC = File.join(FIXTURES, "misc/PKZ_196X_SU0220_rest2_misc/PKZ_196X_SU0220_rest2_misc.exb")
   HAIR = File.join(FIXTURES, "nar/PKZ_196X_BrushingHair_nar/PKZ_196X_BrushingHair_nar.exb")
+  TOILET = File.join(Nabu::TestSupport.fixtures("inel-enets"),
+                     "conv/KIP_NVP_2008_Toilet_conv/KIP_NVP_2008_Toilet_conv.exb")
 
   def parse(path) = Nabu::Adapters::ExmaraldaExbParser.parse(path)
+
+  def test_a_conversation_reads_each_speakers_tiers_and_orders_by_the_timeline
+    transcription = parse(TOILET)
+    assert_equal %w[NVP KIP], transcription.speakers
+    sentences = transcription.sentences
+    assert_equal %w[NVP.001 KIP.001 KIP.002], sentences.first(3).map(&:citation)
+    assert_equal %w[001 002 003], sentences.first(3).map(&:order), "the global sentence order in parentheses"
+    assert_equal(["Bagodo", "(kanʼ-)?"], sentences.first.tokens.map { _1["form"] },
+                 "NVP's sentence spans KIP's first one in time; each keeps its own words")
+    assert_equal(["Biɔmo,", "šiiʔ."], sentences[1].tokens.map { _1["form"] })
+  end
 
   def test_one_sentence_per_ref_event_cited_without_the_text_name
     transcription = parse(PRAYER)

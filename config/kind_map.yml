@@ -7090,3 +7090,24 @@ sources:
     deliberate:
       "el": "1 — elicitation: separate sentences given on request (LAF_2002_Sentences_el); a
         fieldwork method, not a kind of text"
+  inel-enets:         # census 2026-12-23: the coma's Genre on the 678 Communications (nar 426,
+    #                   flk 148, conv 69, song 24, and compounds); defined in the corpus
+    #                   documentation (coma key 1: flk folklore, nar narrative, song, transl
+    #                   "texts translated into Enets from Russian", conv conversation). The
+    #                   global ";" split reads "flk; nar", "nar; conv", "conv; nar" as both codes;
+    #                   the slash compounds fold below.
+    facet: genre
+    map:
+      "flk": literary/narrative/tale             # 148 (+1 "flk; nar") — folklore (the house fold)
+      "nar": literary/narrative                  # 426 (+4 in ";" compounds) — told first-person stories
+      "song": literary/poetry                    # 24 — songs
+      "flk/nar": literary/narrative              # 1 — a folklore story told as a personal narrative
+      "nar/flk": literary/narrative              # 2 — the same pair, upstream's other order
+      "flk/song": literary/poetry                # 2 — a sung folklore text (the song as the form)
+    deliberate:
+      "conv": "69 (+3 in compounds) — recorded conversations and interviews: a speech situation,
+        not a kind of text"
+      "conv (pseudo-conversation)": "1 — a staged conversation (BDS_1970_Conversation_conv); the
+        conv reading"
+      "transl": "1 — a text translated into Enets from Russian (ChNP_1969_Volgograd_transl): a
+        mode of production, not a kind"

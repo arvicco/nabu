@@ -380,6 +380,8 @@ module Nabu
           "inel-kamas" => :structured, # the coma's Date of recording (a year, a year range, a
           #                              decade "196X"; no class — when the text was recorded);
           #                              place = the recording Settlement + its own WGS84 point
+          "inel-enets" => :structured, # the inel-kamas shape; worded dates read as the envelope of
+          #                              every year and decade named ("1970s to 1990s")
           "inel-nenets" => :structured, # the inel-kamas shape (the same coma keys)
           "ipchg" => :structured, # the file-name year, the corpus's half-century slot dating of
           #                         each text (one-year envelope; a differing tree-ID year rides
