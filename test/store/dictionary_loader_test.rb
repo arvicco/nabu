@@ -558,6 +558,32 @@ class DictionaryLoaderTest < Minitest::Test
     assert_equal [0, 0, 6, 1], report.to_h.values_at(:added, :updated, :skipped, :errored)
   end
 
+  # A re-pinned dictionary atticks its whole previous tree, so every live
+  # letter file has an attic twin and the loader asks provenance "already
+  # journaled superseded?" for each. Those rows carry no document, passage or
+  # entry id, so no index serves the probe: on the live catalogue every probe
+  # was a scan of millions of rows. The loader now reads the source's
+  # superseded journal ONCE per load (lazily, only when a twin turns up) and
+  # answers every twin from that set — pinned by the number of provenance
+  # reads, not by seconds.
+  def test_superseded_twins_cost_one_provenance_read_per_load
+    twins = %w[a b c d].map { |id| Nabu::DocumentRef.new(source_id: "lexica", id: "twin-#{id}", path: ".attic/#{id}.xml") }
+    adapter = twin_adapter(twins)
+
+    reads = capture_provenance_reads { loader.load_from(adapter, workdir: @workdir) }
+    assert_equal 1, reads.size, "one read of the superseded journal, not one per twin: #{reads}"
+    assert_equal 4, superseded_rows.count
+
+    reads = capture_provenance_reads { loader.load_from(adapter, workdir: @workdir) }
+    assert_equal 1, reads.size
+    assert_equal 4, superseded_rows.count, "steady state journals nothing twice"
+  end
+
+  def test_no_twins_no_provenance_read
+    reads = capture_provenance_reads { loader.load_from(twin_adapter([]), workdir: @workdir) }
+    assert_empty reads
+  end
+
   private
 
   def tiny_breaker = Nabu::Store::Loader::ParseBreaker.new(floor: 1, share: 0.2, cap: 50)
@@ -594,6 +620,35 @@ class DictionaryLoaderTest < Minitest::Test
       gloss: entry.gloss, body: "changed body", citations: []
     )
     document
+  end
+
+  def superseded_rows = @db[:provenance].where(event: "superseded", tool: "nabu-dictionary-loader")
+
+  # The real Lexica adapter whose attic walk reports +twins+ as superseded.
+  def twin_adapter(twins)
+    adapter = Nabu::Adapters::Lexica.new
+    real = adapter.method(:discover_with_attic)
+    adapter.define_singleton_method(:discover_with_attic) do |workdir, on_superseded:|
+      twins.each { |ref| on_superseded.call(ref) }
+      real.call(workdir, on_superseded: on_superseded)
+    end
+    adapter
+  end
+
+  # The SELECT statements against provenance that +block+ issues.
+  def capture_provenance_reads
+    reads = []
+    sink = Object.new
+    sink.define_singleton_method(:info) do |message|
+      sql = message.sub(/\A\([\d.]+s\)\s*/, "")
+      reads << sql if sql.match?(/\ASELECT\b.*\bFROM `provenance`/m)
+    end
+    %i[debug warn error].each { |level| sink.define_singleton_method(level) { |_message| nil } }
+    @db.loggers << sink
+    yield
+    reads
+  ensure
+    @db.loggers.delete(sink)
   end
 
   def snapshot
