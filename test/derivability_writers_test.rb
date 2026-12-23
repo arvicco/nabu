@@ -467,8 +467,13 @@ class DerivabilityWritersTest < Minitest::Test
   # ops/scenario_run writes its dated scenario tally into the
   # caller-named output path (`rake scenarios:run`) — both the
   # runner/caller-named-output law kind, generated reports, never a
-  # permanent folder's state.
+  # permanent folder's state. cli/query/concord writes `nabu concord
+  # --out FILE`: the reader's export of the concordance lines (CSV or
+  # JSON Lines) and FILE.manifest.json beside it, at the path the reader
+  # names — the caller-named-output law kind, a reader's take-away,
+  # nothing under db/ or the three permanent folders.
   WRITER_ALLOWLIST = %w[
+    nabu/cli/query/concord.rb
     nabu/backup/generations.rb
     nabu/store/text_normalized_diet.rb
     nabu/ops/rebuild_census.rb nabu/ops/db_snapshot.rb
