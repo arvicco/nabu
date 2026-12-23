@@ -1,0 +1,19 @@
+sources:
+  tischendorf:
+    # kind: machine-postured — kind_map.yml source_kind scripture (every
+    # document is a New Testament book or the first form of the pericope
+    # John prints twice).
+    # lect: machine-postured — the grc → grc:koi row in
+    # config/lect_overrides.yml (the sblgnt claim).
+    dating: {posture: dated, note: "the asset carries no date field; the edition's years ride the
+        metadata (edition_year 1869 for the Gospels, volume 1; 1872 for Acts to Revelation,
+        volume 2 — class edition). Every book bands through its attributed composition era in
+        config/work_eras.yml (the same rows as rp-byzantine; MetadataDates :work_era,
+        composition class, precision era); the pericope's first form is declared there without
+        an era"}
+    places: {posture: unplaced, note: "the word lines carry book, reference, break mark, word,
+        parsing, Strong's number and lemmas only; the edition's imprint (Leipzig) is the print's,
+        not the work's, and no place of composition is stated"}
+    script: {posture: implied, note: "Greek in NFC Unicode, accented and punctuated as Yale keyed
+        Tischendorf's print (kept even where the print errs; the editor's corrected reading rides
+        the token as qere); the first form of the pericope is printed unaccented"}

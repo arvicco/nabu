@@ -3116,6 +3116,10 @@ sources:
     source_kind: scripture   # the Greek New Testament, one document per book
   stepbible-tagnt:
     source_kind: scripture   # the Greek NT amalgam — every document a NT book
+  rp-byzantine:
+    source_kind: scripture   # the Byzantine Greek NT — every document a NT book or one of its two appendix sections
+  tischendorf:
+    source_kind: scripture   # Tischendorf's Greek NT — every document a NT book (or the pericope's first form)
   cntr:
     source_kind: scripture   # NT witnesses — every passage a verse of the Greek NT (class 2/3 carry only the quoted verses)
   ntvmr:

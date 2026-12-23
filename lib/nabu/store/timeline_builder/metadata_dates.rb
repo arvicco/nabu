@@ -80,6 +80,8 @@ module Nabu
         # slug => shape (the audit roster; a new metadata-dating source
         # registers here and the health lane-drift check flags it if it
         # doesn't).
+        # rubocop:disable Metrics/CollectionLiteralLength -- the roster grows by one row per dated
+        # source by design; the health lane-drift check and the timeline guard read it as code
         SHAPES = {
           "achemenet" => :archive_axes, # the archive table (config/archive_axes.yml): reign
           #                               volumes via the held regnal table, else the volume's
@@ -570,6 +572,9 @@ module Nabu
           "rkts-kanjur" => :structured, # each edition's block-carving years (Lhasa 1920–1934,
           #                               Lithang 1608–1623), date_class edition — the texts
           #                               themselves are 8th–14th-century translations, undated
+          "rp-byzantine" => :work_era, # each NT book's attributed composition era (config/work_eras.yml,
+          #                              keyed on metadata "book"); the 2018 edition_year is
+          #                              edition-class metadata, not rowed
           "rsti" => :place_only,
           "ru-wikisource" => :era_band_key,
           "runesdb" => :structured, # P160: the per-find LIDO record's Production event
@@ -660,6 +665,9 @@ module Nabu
           #                            record's province (順天府 …) — metropolitan and
           #                            palace records carry no place key by design
           "ticha" => :structured,
+          "tischendorf" => :work_era, # each NT book's attributed composition era (config/work_eras.yml,
+          #                             keyed on metadata "book"); the 1869/1872 edition_year is
+          #                             edition-class metadata, not rowed
           "titus-bactrian" => :structured,
           "titus-manichaica" => :place_only,
           "titus-old-albanian" => :structured, # the edition's own stated year — Blanchus's title
@@ -698,6 +706,7 @@ module Nabu
           #                        composition), else its manuscript period
           "zh-wikisource" => :dynasty_band
         }.freeze
+        # rubocop:enable Metrics/CollectionLiteralLength
 
         SLUGS = SHAPES.keys.freeze
 

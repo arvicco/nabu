@@ -144,6 +144,15 @@ sources:
     # The Greek New Testament across its printed editions (TAGNT) — Koine
     # by definition, certain (the sblgnt claim).
     grc: { lect: "grc:koi", tier: certain }
+  rp-byzantine:
+    # The Robinson–Pierpont Byzantine text of the Greek New Testament —
+    # the same Koine scripture in its Byzantine text form, certain (the
+    # sblgnt claim).
+    grc: { lect: "grc:koi", tier: certain }
+  tischendorf:
+    # Tischendorf's eighth edition of the Greek New Testament — Koine,
+    # certain (the sblgnt claim).
+    grc: { lect: "grc:koi", tier: certain }
   cntr:
     # The early Greek NT witnesses (CNTR transcriptions): papyri and
     # majuscules to the fourth century, manuscripts quoting the NT, and the

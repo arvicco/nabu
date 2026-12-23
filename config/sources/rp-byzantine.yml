@@ -1,0 +1,18 @@
+rp-byzantine:   # 02-sources row 610
+  adapter: Nabu::Adapters::RpByzantine
+  adopted: "2026-12-23"
+  axes: [biblical]
+  wired: false
+  sync_policy: manual   # a maintained repository; corrections arrive as releases, re-synced by hand
+  # The Robinson–Pierpont Byzantine Majority Text (byztxt/byzantine-
+  # majority-text): The New Testament in the Original Greek: Byzantine
+  # Textform, the 2018 print edition with the 2023 adjustments
+  # (upstream's current text, rp2018-2023), with Robinson's variant notes,
+  # parsings and Strong's numbers. Sparse git fetch of editions/rp2018-2023/
+  # and the LICENSE. New family rp-byzantine-csv: document = book on the
+  # sblgnt stems (urn:nabu:rp-byzantine:matt) plus the two appendix
+  # sections (…:pa, …:act24); passage = verse (…:1.1); text = the accented
+  # no-variants row; variant notes and per-word tokens (Strong's number,
+  # Robinson parsing) ride annotations. Public domain / CC0 → open.
+  # Expected first sync: 29 documents / 7,968 passages; 113 files skipped
+  # by rule, 0 unrecognized.

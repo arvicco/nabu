@@ -1,0 +1,32 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: tischendorf
+# adapter_test is null: two book files are documented trims.
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: word-per-line/2.8/BETA/3JO.txt
+    url: https://raw.githubusercontent.com/morphgnt/tischendorf-data/795f2f4f9fe7cb98bf8736b0c5cb59c43aa9c32e/word-per-line/2.8/BETA/3JO.txt
+    whole: true
+  - path: word-per-line/2.8/README-short.txt
+    url: https://raw.githubusercontent.com/morphgnt/tischendorf-data/795f2f4f9fe7cb98bf8736b0c5cb59c43aa9c32e/word-per-line/2.8/README-short.txt
+    whole: true
+  - path: word-per-line/2.8/README.txt
+    url: https://raw.githubusercontent.com/morphgnt/tischendorf-data/795f2f4f9fe7cb98bf8736b0c5cb59c43aa9c32e/word-per-line/2.8/README.txt
+    whole: true
+  - path: word-per-line/2.8/Unicode/3JO.txt
+    url: https://raw.githubusercontent.com/morphgnt/tischendorf-data/795f2f4f9fe7cb98bf8736b0c5cb59c43aa9c32e/word-per-line/2.8/Unicode/3JO.txt
+    whole: true
+  - path: word-per-line/2.8/Unicode/JOH.txt
+    url: https://raw.githubusercontent.com/morphgnt/tischendorf-data/795f2f4f9fe7cb98bf8736b0c5cb59c43aa9c32e/word-per-line/2.8/Unicode/JOH.txt
+    whole: false
+    trim: >-
+      John 7:52 to 8:12 — both printed forms of the pericope (7:53-8:11 unaccented, then accented), 403 word lines, byte-identical (CRLF kept)
+  - path: word-per-line/2.8/Unicode/MR.txt
+    url: https://raw.githubusercontent.com/morphgnt/tischendorf-data/795f2f4f9fe7cb98bf8736b0c5cb59c43aa9c32e/word-per-line/2.8/Unicode/MR.txt
+    whole: false
+    trim: >-
+      Mark 1:1-8, the first 129 word lines, byte-identical (CRLF kept)
+  - path: word-per-line/2.8/parsing.txt
+    url: https://raw.githubusercontent.com/morphgnt/tischendorf-data/795f2f4f9fe7cb98bf8736b0c5cb59c43aa9c32e/word-per-line/2.8/parsing.txt
+    whole: true
