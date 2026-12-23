@@ -19,7 +19,13 @@ module Site
       @registry ||= Nabu::SourceRegistry.load(File.join(ROOT, "config", "sources"))
     end
 
-    def generator = Nabu::Ops::SourcesTable.load(registry: registry, site_dir: SITE)
+    def generator
+      Nabu::Ops::SourcesTable.load(registry: registry, site_dir: SITE,
+                                   module_functions: Nabu::Ops::ModuleFunctions.load(File.join(ROOT, "config",
+                                                                                               "sources")))
+    end
+
+    def committed_modules = File.read(File.join(SITE, Nabu::Ops::SourcesTable::MODULES_FILE))
     def committed = File.read(File.join(SITE, Nabu::Ops::SourcesTable::INCLUDE_FILE))
 
     def test_committed_table_matches_the_registry_projection
@@ -55,6 +61,26 @@ module Site
       page = File.read(File.join(SITE, "sources.md"))
       assert_includes page, "{% include sources_table.md %}"
       refute_match(/^\| <span id="src-/, page, "no hand-maintained source row may return to sources.md")
+    end
+
+    # The feature-modules table (generated beside the corpus table): it once
+    # listed 25 of 33 modules by hand and hand-typed their figures.
+    def test_committed_modules_table_matches_the_registry_projection
+      assert_equal generator.render_modules, committed_modules,
+                   "site/_includes/modules_table.md is stale against config/sources/ — run `rake site:sources`"
+    end
+
+    def test_every_public_feature_module_has_a_row
+      rows = committed_modules.scan(/^\| `([^`]+)` \|/).flatten
+      modules = registry.each_source.select { |entry| entry.feature_module? && entry.public? }.map(&:slug).sort
+      refute_empty modules
+      assert_equal modules, rows
+    end
+
+    def test_the_sources_page_includes_the_modules_table_and_carries_no_hand_module_rows
+      page = File.read(File.join(SITE, "sources.md"))
+      assert_includes page, "{% include modules_table.md %}"
+      refute_match(/^\| `[a-z0-9-]+` \|/, page, "no hand-maintained module row may return to sources.md")
     end
   end
 end

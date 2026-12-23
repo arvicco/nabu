@@ -1553,10 +1553,12 @@ namespace :site do
 
     config = Nabu::Config.load
     table = Nabu::Ops::SourcesTable.load(registry: Nabu::SourceRegistry.load(config.sources_path),
-                                         site_dir: File.expand_path("site", __dir__))
+                                         site_dir: File.expand_path("site", __dir__),
+                                         module_functions: Nabu::Ops::ModuleFunctions.load(config.sources_path))
     path = table.write!
     puts "site:sources wrote #{path} — #{table.slugs.size} live public sources, " \
          "#{table.pending.size} description(s) pending"
+    puts "site:sources wrote #{table.write_modules!} — #{table.module_slugs.size} feature modules"
     warn "site:sources: notes for sources not live and public: #{table.orphans.join(', ')}" unless table.orphans.empty?
   end
 

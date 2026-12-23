@@ -287,7 +287,7 @@ e84000:
   contents: English translations of 388 Kangyur texts at Reading-Room citation grain, folio-anchored so `--parallel` pairs them with the Tibetan (synchronized 28 July 2026)
   license: CC BY-NC-ND 3.0
 ebl:
-  upstream: "[electronic Babylonian Library](https://www.ebl.lmu.de/) Fragmentarium (LMU Munich)"
+  upstream: "[electronic Babylonian Library](https://ebl.badw.de/) Fragmentarium (LMU Munich)"
   contents: 23,288 tablet fragments from the museum drawers — ~326k lines with inline English translations, 79.9% cross-linked to their CDLI records (2023 snapshot, synchronized 19 July 2026)
   license: Held at CC BY-NC-SA 4.0 (the data paper's grant) pending clarification of the deposit's CC BY field
 ecco-tcp:
