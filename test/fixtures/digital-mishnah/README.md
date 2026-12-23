@@ -55,8 +55,9 @@ them skip when it is absent.
 Upstream's count: 54 top-level files in `mishnah/` = 51 witness files taken
 (41 licensed + 10 research_private) + 3 project files.
 
-Every rejected grain is pinned here and skipped by rule
-(`discovery_skips`, one note per group with its file count):
+Every rejected grain is pinned here (the Tosefta's specimen in the
+restricted tree) and skipped by rule (`discovery_skips`, one note per
+group with its file count):
 
 | path | grain | rule |
 |---|---|---|
@@ -64,7 +65,7 @@ Every rejected grain is pinned here and skipped by rule
 | `mishnah/S07326.xml` ab `S07326.3.8.1.1` | Kaufmann's "3.8" (עריות, after Qiddushin) | no tractate of the reference numbering |
 | `mishnah/P00002/P00002-0410.xml` | per-tractate split | `mishnah/<siglum>/` |
 | `mishnah/w-sep/S05134-w-sep.xml`, `mishnah/collations/3.1.11.1.xml`, `mishnah/ref/ref-0211.xml`, `mishnah/ref-t/ref-t-0110.xml` | derivatives | `REJECTED_DIRS` |
-| `tosefta/S00040/S00040-0110.xml` | Tosefta witness | `REJECTED_DIRS` |
+| `tosefta/S00040/S00040-0110.xml` — in the RESTRICTED tree, `local/fixtures/digital-mishnah/tosefta/S00040/`: the Vienna Tosefta file states no licence, so its bytes are never redistributed | Tosefta witness | `REJECTED_DIRS` |
 | `standoff/mtalignment/mtalignment-6.1.21.xml`, `txt/vilna-plain-2.11.txt`, `tei-facs/facs-jpg_0033.jpg.xml`, `ography/places.xml` | support | `REJECTED_DIRS` |
 | `build.xml` | root furniture | the `(root)` group (this README and manifest.yml join it in the fixture tree) |
 

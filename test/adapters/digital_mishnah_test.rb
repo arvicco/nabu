@@ -72,13 +72,14 @@ class DigitalMishnahTest < Minitest::Test
       assert(notes.any? { |n| n.start_with?("mishnah/#{name}: ") }, "#{name} is a project file")
     end
     assert(notes.any? { |n| n.start_with?("mishnah/S07326.xml: 3.8 is no tractate") }, "Kaufmann's appendix")
-    %w[mishnah/P00002/ mishnah/collations/ mishnah/ref/ mishnah/ref-t/ mishnah/w-sep/ tosefta/ standoff/ txt/
+    %w[mishnah/P00002/ mishnah/collations/ mishnah/ref/ mishnah/ref-t/ mishnah/w-sep/ standoff/ txt/
        tei-facs/ ography/ (root)].each do |group|
       assert(notes.any? { |n| n.start_with?("#{group}: ") }, "#{group} counted by rule")
     end
-    # 3 project files + 1 tractate group + 10 grain specimens + the root's
-    # build.xml, README.md and manifest.yml.
-    assert_equal 17, skips.skipped_by_rule
+    # 3 project files + 1 tractate group + 9 grain specimens + the root's
+    # build.xml, README.md and manifest.yml. The Tosefta specimen states
+    # no licence and lives in the restricted tree (the test below).
+    assert_equal 16, skips.skipped_by_rule
   end
 
   def test_a_directory_no_rule_names_is_unrecognized_loudly
@@ -138,7 +139,11 @@ class DigitalMishnahTest < Minitest::Test
       assert_nil document.metadata["licence"]
       refute_empty document.to_a
     end
-    assert_equal 0, adapter.discovery_skips(local).unrecognized
+    skips = adapter.discovery_skips(local)
+    assert_equal 0, skips.unrecognized
+    # The Tosefta split (tosefta/S00040/S00040-0110.xml) states no licence,
+    # so its specimen of the rejected grain sits here, not in the public tree.
+    assert(skips.notes.any? { |n| n.start_with?("tosefta/: 1 file") }, "the Tosefta counted by rule")
   end
 
   def test_link_and_wording_classes
