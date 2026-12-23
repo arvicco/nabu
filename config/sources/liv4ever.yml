@@ -1,7 +1,7 @@
 liv4ever:
   adapter: Nabu::Adapters::Liv4ever
   adopted: "2026-12-23"
-  axes: [baltic]   # the Finnic sources' current desk (vks, vakk); moves with the Uralic desk
+  axes: [baltic, uralic]
   wired: false     # until the first real sync is verified
   sync_policy: manual
   # liv4ever (tartuNLP; Rikters, Tomingas, Tuisk, Ernštreits, Fishel, ACL

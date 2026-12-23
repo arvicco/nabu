@@ -4,7 +4,7 @@ skvr:
   # Finnic oral poetry, recorded 1564–1939: Karelian, Livvi, Ludian,
   # Ingrian, Votic and Finnish runosongs. Rides the Baltic–Finnic desk
   # beside vks and vakk until the Uralic desk is minted.
-  axes: [baltic]
+  axes: [baltic, uralic]
   wired: false   # until the first real sync is verified
   sync_policy: manual   # a finished edition (1908–1948, 1997); the repository
   #                       updates rarely (last push 2024-12-13)

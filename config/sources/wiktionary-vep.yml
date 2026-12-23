@@ -2,7 +2,7 @@ wiktionary-vep:   # 02-sources row 650
   adapter: Nabu::Adapters::WiktionaryVep
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
-  axes: [baltic]
+  axes: [baltic, uralic]
   wired: false   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 2,228 entries / 1,240 reflex rows
                  # (1,239 etymon + 1 descendant), 2 glossless, 0 headwordless

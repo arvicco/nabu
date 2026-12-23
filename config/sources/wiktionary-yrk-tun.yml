@@ -2,7 +2,7 @@ wiktionary-yrk-tun:   # 02-sources row 666
   adapter: Nabu::Adapters::WiktionaryYrkTun
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
-  axes: [etym]
+  axes: [etym, uralic]
   wired: false   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 520 entries / 318 reflex rows (313
                  # etymon + 5 descendant), 0 glossless, 0 headwordless skips

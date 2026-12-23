@@ -2,7 +2,7 @@ wiktionary-lud:   # 02-sources row 652
   adapter: Nabu::Adapters::WiktionaryLud
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
-  axes: [baltic]
+  axes: [baltic, uralic]
   wired: false   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 663 entries / 567 reflex rows (567
                  # etymon + 0 descendant), 0 glossless, 0 headwordless skips

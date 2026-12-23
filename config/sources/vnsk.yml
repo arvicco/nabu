@@ -3,7 +3,7 @@ vnsk:
   adopted: "2026-12-23"
   # baltic: the desk that holds Finnish today (vks, vakk, digar-corpora);
   # the Uralic desk takes it when that axis is minted.
-  axes: [baltic]
+  axes: [baltic, uralic]
   wired: false
   sync_policy: manual
   index_policy: deferred   # ~0.5M passages expected (the two lexicons alone split into ~305,000 entries) — past the in-place row budget, the index runs once after the load

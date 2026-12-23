@@ -149,7 +149,18 @@ slavic:
   - korpus16
   - birchbark
 baltic-basque: [senie, bim-sahcoba]
-uralic: [vks, vakk, digar-corpora]
+uralic:
+  - vks
+  - vakk
+  - digar-corpora
+  - agricola
+  - vnsk
+  - skvr
+  - erab
+  - liv4ever
+  - giellalt-corpus
+  - hgds
+  - omagyar
 chinese:
   - kanripo
   - cbeta

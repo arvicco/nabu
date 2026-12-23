@@ -3,7 +3,7 @@ agricola:
   adopted: "2026-12-23"
   # baltic: the desk that holds Finnish today, beside vks (which holds the
   # same text unannotated); the Uralic desk takes it when that axis is minted.
-  axes: [baltic]
+  axes: [baltic, uralic]
   wired: false
   sync_policy: manual
   # The Morpho-Syntactic Database of Mikael Agricola's Works (University of

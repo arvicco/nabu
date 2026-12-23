@@ -2,7 +2,7 @@ wiktionary-krl:   # 02-sources row 651
   adapter: Nabu::Adapters::WiktionaryKrl
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
-  axes: [baltic]
+  axes: [baltic, uralic]
   wired: false   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 1,171 entries / 820 reflex rows
                  # (816 etymon + 4 descendant), 1 glossless, 0 headwordless

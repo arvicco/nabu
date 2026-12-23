@@ -4,7 +4,7 @@ erab:
   # Estonian runosongs (regilaul), written down in the 19th–20th centuries.
   # Rides the Baltic–Finnic desk beside vakk until the Uralic desk is
   # minted.
-  axes: [baltic]
+  axes: [baltic, uralic]
   wired: false   # until the first real sync is verified
   sync_policy: manual   # the archive re-exports the database now and then
   #                       (the current upload is of 2023-11-14)

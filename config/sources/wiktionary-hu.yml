@@ -2,7 +2,7 @@ wiktionary-hu:   # 02-sources row 647
   adapter: Nabu::Adapters::WiktionaryHu
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
-  axes: [etym]
+  axes: [etym, uralic]
   wired: false   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 78,895 entries / 8,817 reflex rows
                  # (7,741 etymon + 1,076 descendant), 1 glossless, 0

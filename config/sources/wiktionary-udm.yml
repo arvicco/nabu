@@ -2,7 +2,7 @@ wiktionary-udm:   # 02-sources row 662
   adapter: Nabu::Adapters::WiktionaryUdm
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
-  axes: [etym]
+  axes: [etym, uralic]
   wired: false   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 1,421 entries / 799 reflex rows
                  # (798 etymon + 1 descendant), 0 glossless, 0 headwordless

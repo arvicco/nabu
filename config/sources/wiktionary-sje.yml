@@ -2,7 +2,7 @@ wiktionary-sje:   # 02-sources row 659
   adapter: Nabu::Adapters::WiktionarySje
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
-  axes: [etym]
+  axes: [etym, uralic]
   wired: false   # until the first sync is verified.
                  # EXPECT 1 dictionary doc → 531 entries / 503 reflex rows (503
                  # etymon + 0 descendant), 303 glossless, 0 headwordless skips

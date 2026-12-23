@@ -1,7 +1,7 @@
 hgds:
   adapter: Nabu::Adapters::Hgds
   adopted: "2026-12-23"
-  axes: [baltic]   # interim: the Finnic shelf's desk until the Uralic axis lands
+  axes: [baltic, uralic]
   wired: false     # first sync pending
   sync_policy: manual
   # The Old Hungarian codices (1440–1539) of the Hungarian Generative
