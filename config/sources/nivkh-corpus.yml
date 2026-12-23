@@ -2,7 +2,7 @@ nivkh-corpus:   # 02-sources row 618
   adapter: Nabu::Adapters::NivkhCorpus
   adopted: "2026-12-23"
   axes: [etym]
-  wired: false   # first sync pending: expect +34 documents / 1,940 passages /
+  wired: true   # first sync 2026-12-23: +34 documents / 1,940 passages /
                  # 2 skipped by rule (karaim/, khwarshi/) / 0 errored (11,019
                  # tokens, 10,592 with a lemma); show urn:nabu:nivkh-corpus:a488_sng:s1,
                  # probe nabu search "лиственница" --source nivkh-corpus --translations

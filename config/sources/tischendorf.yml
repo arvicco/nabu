@@ -2,7 +2,7 @@ tischendorf:   # 02-sources row 614
   adapter: Nabu::Adapters::Tischendorf
   adopted: "2026-12-23"
   axes: [biblical]
-  wired: false
+  wired: true   # first sync verified 2026-12-23
   sync_policy: manual   # the release repository has been dormant since version 2.8 (2019)
   # Tischendorf's eighth edition of the Greek New Testament (Novum
   # Testamentum Graece, editio octava critica maior, Leipzig 1869–1872)

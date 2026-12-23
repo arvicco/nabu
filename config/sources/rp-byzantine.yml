@@ -2,7 +2,7 @@ rp-byzantine:   # 02-sources row 613
   adapter: Nabu::Adapters::RpByzantine
   adopted: "2026-12-23"
   axes: [biblical]
-  wired: false
+  wired: true   # first sync verified 2026-12-23
   sync_policy: manual   # a maintained repository; corrections arrive as releases, re-synced by hand
   # The Robinson–Pierpont Byzantine Majority Text (byztxt/byzantine-
   # majority-text): The New Testament in the Original Greek: Byzantine

@@ -2,7 +2,7 @@ liv4ever:
   adapter: Nabu::Adapters::Liv4ever
   adopted: "2026-12-23"
   axes: [baltic, uralic]
-  wired: false     # until the first real sync is verified
+  wired: true   # first sync verified 2026-12-23
   sync_policy: manual
   # liv4ever (tartuNLP; Rikters, Tomingas, Tuisk, Ernštreits, Fishel, ACL
   # 2022): the Livonian parallel corpus — every digital Livonian text

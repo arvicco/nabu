@@ -2,7 +2,7 @@ hgds:
   adapter: Nabu::Adapters::Hgds
   adopted: "2026-12-23"
   axes: [uralic]
-  wired: false     # first sync pending
+  wired: true   # first sync verified 2026-12-23
   sync_policy: manual
   # The Old Hungarian codices (1440–1539) of the Hungarian Generative
   # Diachronic Syntax project (Research Institute for Linguistics, Budapest),

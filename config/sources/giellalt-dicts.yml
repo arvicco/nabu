@@ -2,7 +2,7 @@ giellalt-dicts:
   adapter: Nabu::Adapters::GiellaltDicts
   adopted: "2026-12-23"
   axes: [baltic, uralic]
-  wired: false     # until the first real sync is verified
+  wired: true   # first sync verified 2026-12-23
   sync_policy: manual
   # The GiellaLT dictionaries of the small Finnic languages (UiT
   # Giellatekno/Divvun, github.com/giellalt; each repository's LICENSE

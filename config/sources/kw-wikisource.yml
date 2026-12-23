@@ -2,7 +2,7 @@ kw-wikisource:
   adapter: Nabu::Adapters::KwWikisource
   adopted: "2026-12-23"
   axes: [celtic]
-  wired: false   # until the first sync is verified
+  wired: true   # first sync verified 2026-12-23
   sync_policy: manual
   # The traditional Cornish texts on Multilingual Wikisource
   # (Category:Kernewek), census 2026-12-23 read first-hand on the API:

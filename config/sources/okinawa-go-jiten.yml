@@ -2,7 +2,7 @@ okinawa-go-jiten:
   adapter: Nabu::Adapters::OkinawaGoJiten
   adopted: "2026-12-23"
   axes: [japonic]
-  wired: false   # awaiting the first sync. Three sha-pinned xlsx (~2 MB). EXPECT 1
+  wired: true   # first sync 2026-12-23. Three sha-pinned xlsx (~2 MB). Loaded: 1
                  # dictionary doc → 14,549 ryu entries, 0 errored, 2 files skipped
                  # by rule (okinawa_02 the Japanese finder index, okinawa_03 the
                  # place-name appendix); eyeball nabu define ?aa --lang ryu (three

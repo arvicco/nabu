@@ -2,7 +2,7 @@ northperulex:   # 02-sources row 620
   adapter: Nabu::Adapters::Northperulex
   adopted: "2026-12-23"
   axes: [americas, etym]
-  wired: false   # first sync pending: expect +3,660 entries / 4,833 reflex rows /
+  wired: true   # first sync 2026-12-23: +3,660 entries / 4,833 reflex rows /
                  # 2 skipped by rule (raw/, analysis/) / 0 errored; probe
                  # nabu define water --source northperulex; flip then.
   sync_policy: manual   # a tagged release (v1.1) pinned by its commit archive

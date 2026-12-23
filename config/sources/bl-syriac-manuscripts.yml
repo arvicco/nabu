@@ -2,7 +2,7 @@ bl-syriac-manuscripts:   # 02-sources row 610
   adapter: Nabu::Adapters::BlSyriacManuscripts
   adopted: "2026-12-23"
   axes: [syriac]
-  wired: false   # until the first real sync is verified
+  wired: true   # first sync verified 2026-12-23
   sync_policy: manual   # an edition project, edited in batches; re-sync on a phase's word
   # The Digital Wright — Syriac Manuscripts in the British Library: A New
   # Digital Edition of Wright's Catalogue (Syriaca.org, bl.syriac.uk), as

@@ -2,7 +2,7 @@ leeainu:   # 02-sources row 619
   adapter: Nabu::Adapters::Leeainu
   adopted: "2026-12-23"
   axes: [etym]
-  wired: false   # first sync pending: expect +349 entries / 3,769 reflex rows
+  wired: true   # first sync 2026-12-23: +349 entries / 3,769 reflex rows
                  # (1,205 on ain-sak) / 1 skipped by rule (raw/) / 0 errored;
                  # 211 forms in no set mint nothing; probe nabu define fire
                  # --source leeainu; flip then.
