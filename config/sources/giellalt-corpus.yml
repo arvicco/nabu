@@ -1,7 +1,7 @@
 giellalt-corpus:   # 02-sources row 673
   adapter: Nabu::Adapters::GiellaltCorpus
   adopted: "2026-12-23"
-  axes: [baltic, uralic]
+  axes: [uralic]
   wired: false     # flip after the first real sync is verified
   sync_policy: manual   # maintained repositories; re-synced on a phase's word
   # The GiellaLT corpora (Giellatekno, UiT The Arctic University of Norway,

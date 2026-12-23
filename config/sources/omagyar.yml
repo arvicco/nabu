@@ -1,7 +1,7 @@
 omagyar:
   adapter: Nabu::Adapters::Omagyar
   adopted: "2026-12-23"
-  axes: [baltic, uralic]
+  axes: [uralic]
   wired: false     # first sync pending
   sync_policy: manual
   # The Old Hungarian Corpus (Ómagyar korpusz, MGTSZ, Research Institute for

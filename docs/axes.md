@@ -283,7 +283,7 @@ Africa beyond the Egyptian and Ethiopic desks: the NEH Ajami collection's Hausa,
 
 The early vernaculars of the eastern Baltic shore, where the Reformation and the Counter-Reformation first put Baltic and Finnic languages into print: SENIE's Old Latvian (1507–1800 — the catechisms, Mancelius, Glück's Bible, the manuscript dictionaries), with the Old Literary Finnish and the Old Lithuanian, Old Prussian and Old Estonian shelves joining as their packets land.
 
-**Members** (21): `agricola`, `digar-corpora`, `erab`, `giellalt-corpus`, `giellalt-dicts`, `hgds`, `liv4ever`, `nytud-uralic`, `omagyar`, `senie`, `skvr`, `vakk`, `vks`, `vnsk`, `wiktionary-et`, `wiktionary-izh`, `wiktionary-krl`, `wiktionary-lud`, `wiktionary-vep`, `wiktionary-vot`, `wiktionary-vro`
+**Members** (18): `agricola`, `digar-corpora`, `erab`, `giellalt-dicts`, `liv4ever`, `nytud-uralic`, `senie`, `skvr`, `vakk`, `vks`, `vnsk`, `wiktionary-et`, `wiktionary-izh`, `wiktionary-krl`, `wiktionary-lud`, `wiktionary-vep`, `wiktionary-vot`, `wiktionary-vro`
 
 ### uralic
 
