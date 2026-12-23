@@ -1,0 +1,122 @@
+{
+"kwic": [
+{
+"corpus": "VNSK_WIKMAN",
+"match": {
+"position": 0,
+"start": 0,
+"end": 1
+},
+"structs": {
+"text_source": "/korpus/1800/meta/wikman/jaahyvaisia1840_rdf.xml",
+"paragraph_id": "p3",
+"sentence_id": "s1",
+"text_title": "Wikman: J\u00e4\u00e4hyv\u00e4isi\u00e4 Vehkalahden Pit\u00e4j\u00e4n Asukkaille (1840)",
+"text_dateto": "18401231",
+"text_datefrom": "18400101",
+"sentence_n": "J\u00e4\u00e4hyv\u00e4isi\u00e41840-1",
+"paragraph_type": "p"
+},
+"tokens": [
+{
+"word": "J\u00e4\u00e4hyv\u00e4isi\u00e4"
+},
+{
+"word": "Vehkalahden"
+},
+{
+"word": "Pit\u00e4j\u00e4n"
+},
+{
+"word": "asukkaille"
+},
+{
+"word": ","
+},
+{
+"word": "P"
+},
+{
+"word": "."
+},
+{
+"word": "G"
+},
+{
+"word": "."
+},
+{
+"word": "Wikmannilda"
+},
+{
+"word": ","
+},
+{
+"word": "L\u00e4\u00e4nin"
+},
+{
+"word": "Tulkitsialda"
+},
+{
+"word": "Vaasassa"
+},
+{
+"word": "."
+}
+]
+},
+{
+"corpus": "VNSK_WIKMAN",
+"match": {
+"position": 15,
+"start": 0,
+"end": 1
+},
+"structs": {
+"text_source": "/korpus/1800/meta/wikman/jaahyvaisia1840_rdf.xml",
+"paragraph_id": "p3",
+"sentence_id": "s2",
+"text_title": "Wikman: J\u00e4\u00e4hyv\u00e4isi\u00e4 Vehkalahden Pit\u00e4j\u00e4n Asukkaille (1840)",
+"text_dateto": "18401231",
+"text_datefrom": "18400101",
+"sentence_n": "J\u00e4\u00e4hyv\u00e4isi\u00e41840-1",
+"paragraph_type": "p"
+},
+"tokens": [
+{
+"word": "Laulu"
+},
+{
+"word": "ty\u00f6ksi"
+},
+{
+"word": "huokiampi"
+},
+{
+"word": ","
+},
+{
+"word": "Luku"
+},
+{
+"word": "sielulle"
+},
+{
+"word": "parempi"
+},
+{
+"word": "."
+}
+]
+}
+],
+"hits": 21,
+"corpus_hits": {
+"VNSK_WIKMAN": 21
+},
+"corpus_order": [
+"VNSK_WIKMAN"
+],
+"query_data": "eJwFwUsOgCAMBcArUUpbqiuXhsjGRJeGz-P-R3BmGhq5CuYaHNndg6sF6zlFYwaP0JKKdF0JzCpLFZQx2yAC-v7Uu3zvWa6jbpF-UeEVqQ==\n",
+"time": 1.0878193378448486
+}

@@ -226,9 +226,11 @@ module Nabu
     end
 
     # The text file's stem, filesystem-safe ("agri1_abc1543.sen" →
-    # "agri1_abc1543").
+    # "agri1_abc1543"). A path-valued key (VNSK's text_source
+    # "/korpus/1800/meta/wikman/jaahyvaisia1840_rdf.xml") lands under its
+    # last segment — the stem is unique within one corpus.
     def safe_stem(key)
-      key.sub(/\.[A-Za-z]+\z/, "").gsub(%r{[/\\\s]+}, "-")
+      key.split(%r{[/\\]}).reject(&:empty?).last.to_s.sub(/\.[A-Za-z]+\z/, "").gsub(/\s+/, "-")
     end
 
     # -- HTTP --------------------------------------------------------------------

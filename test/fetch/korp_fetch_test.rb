@@ -125,6 +125,30 @@ class KorpFetchTest < Minitest::Test
     end
   end
 
+  # VNSK keys its texts by a source PATH (text_source
+  # "/korpus/1800/meta/wikman/jaahyvaisia1840_rdf.xml"): the landed file
+  # takes the path's last segment, extension dropped — never the
+  # directory chain flattened into the name. Recorded VNSK_WIKMAN pages
+  # (2026-12-23), the total restated to the four sentences served.
+  def test_a_path_valued_text_key_lands_under_its_basename
+    korp = File.join(Nabu::TestSupport.fixtures("vnsk"), "korp")
+    info = JSON.parse(File.read(File.join(korp, "corpus_info.json")))
+    info["corpora"]["VNSK_WIKMAN"]["info"]["Sentences"] = "4"
+    stub_request(:get, "#{BASE}/corpus_info").with(query: hash_including({}))
+                                             .to_return(status: 200, body: JSON.generate(info))
+    { 0 => "query_wikman_0-1.json", 2 => "query_wikman_2-3.json" }.each do |start, file|
+      body = JSON.parse(File.read(File.join(korp, file))).merge("hits" => 4)
+      stub_request(:get, "#{BASE}/query").with(query: hash_including("start" => start.to_s))
+                                         .to_return(status: 200, body: JSON.generate(body))
+    end
+    Dir.mktmpdir do |dir|
+      Nabu::KorpFetch.sync!(base_url: BASE, dir: dir, attic_dir: File.join(dir, ".attic"),
+                            corpora: %w[VNSK_WIKMAN], attrs: %w[word], structs: %w[text_source sentence_n],
+                            text_key: "text_source", page_size: 2, pause: 0)
+      assert_equal ["VNSK_WIKMAN/jaahyvaisia1840_rdf.jsonl"], Dir.glob("**/*.jsonl", base: File.join(dir, "texts"))
+    end
+  end
+
   def test_a_text_upstream_dropped_goes_to_the_attic_after_the_guard
     stub_harvest
     Dir.mktmpdir do |dir|

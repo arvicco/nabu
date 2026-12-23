@@ -1,0 +1,65 @@
+{
+"corpora": {
+"VNSK_EUROPAEUS": {
+"attrs": {
+"p": [
+"word"
+],
+"s": [
+"paragraph",
+"paragraph_id",
+"paragraph_type",
+"text",
+"text_distributor",
+"text_source",
+"text_title",
+"text_dateto",
+"text_datefrom",
+"sentence",
+"sentence_id",
+"sentence_n"
+],
+"a": []
+},
+"info": {
+"Name": "VNSK_EUROPAEUS",
+"Size": "1871",
+"Charset": "utf8",
+"Sentences": "114",
+"Updated": "2016-08-10"
+}
+},
+"VNSK_WIKMAN": {
+"attrs": {
+"p": [
+"word"
+],
+"s": [
+"sentence",
+"sentence_id",
+"sentence_n",
+"text",
+"text_distributor",
+"text_source",
+"text_title",
+"text_dateto",
+"text_datefrom",
+"paragraph",
+"paragraph_id",
+"paragraph_type"
+],
+"a": []
+},
+"info": {
+"Name": "VNSK_WIKMAN",
+"Size": "616",
+"Charset": "utf8",
+"Sentences": "21",
+"Updated": "2016-08-10"
+}
+}
+},
+"total_size": 2487,
+"total_sentences": 135,
+"time": 0.0015759468078613281
+}
