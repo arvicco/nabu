@@ -2413,6 +2413,70 @@ module MCP
       assert_match(/grc/, body.fetch("coverage"))
     end
 
+    # The page: the total, a sort, a reproducible sample, the manifest, a
+    # serialized export and the filters nabu_search shares.
+    def test_concord_counts_the_total_past_the_limit
+      doc = make_document(urn: "urn:d:many")
+      12.times { |i| make_passage(doc, urn: "urn:d:many:#{i.to_s.rjust(2, '0')}", text: "aurora venit", sequence: i) }
+      rebuild!
+
+      body = payload(call("nabu_concord", { "query" => "aurora", "limit" => 5 }))
+      assert_equal 12, body.fetch("total")
+      assert_equal false, body.fetch("total_bounded")
+      assert_match(/of 12 matching passages/, body.fetch("note"))
+    end
+
+    def test_concord_sorts_by_the_word_after_the_keyword
+      doc = make_document(urn: "urn:d:sort")
+      make_passage(doc, urn: "urn:d:sort:1", text: "aurora venit", sequence: 0)
+      make_passage(doc, urn: "urn:d:sort:2", text: "aurora abiit", sequence: 1)
+      rebuild!
+
+      body = payload(call("nabu_concord", { "query" => "aurora", "sort" => "right1" }))
+      assert_equal(%w[urn:d:sort:2 urn:d:sort:1], body.fetch("rows").map { |r| r.fetch("urn") })
+      assert_equal "right1", body.fetch("sort")
+    end
+
+    def test_concord_the_same_seed_draws_the_same_sample
+      doc = make_document(urn: "urn:d:many")
+      12.times { |i| make_passage(doc, urn: "urn:d:many:#{i.to_s.rjust(2, '0')}", text: "aurora venit", sequence: i) }
+      rebuild!
+
+      first = payload(call("nabu_concord", { "query" => "aurora", "sample" => 3, "seed" => 5 }))
+      again = payload(call("nabu_concord", { "query" => "aurora", "sample" => 3, "seed" => 5 }))
+      assert_equal 3, first.fetch("rows").size
+      assert_equal first.fetch("rows"), again.fetch("rows")
+      assert_equal 5, first.fetch("seed")
+      assert_raises(Nabu::MCP::Tools::InvalidArguments) { call("nabu_concord", { "query" => "aurora", "seed" => 5 }) }
+    end
+
+    def test_concord_carries_a_manifest_and_serializes_on_request
+      seed_corpus
+      body = payload(call("nabu_concord", { "query" => "μηνιν", "format" => "jsonl" }))
+      manifest = body.fetch("manifest")
+      assert_equal "μηνιν", manifest.fetch("query")
+      assert_equal 1, manifest.fetch("total")
+      assert_equal Date.today.iso8601, manifest.fetch("date")
+      assert_equal "jsonl", manifest.fetch("format")
+      assert_equal "μῆνιν", JSON.parse(body.fetch("export").lines.first).fetch("keyword")
+    end
+
+    def test_concord_takes_the_source_filter_and_refuses_a_lemma_date_filter
+      seed_corpus
+      body = payload(call("nabu_concord", { "query" => "αειδε", "source" => "perseus" }))
+      assert_equal 2, body.fetch("total"), "the private source's line stays out"
+      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) do
+        call("nabu_concord", { "lemma" => "λέγω", "from" => -500 })
+      end
+      assert_match(/lemma/, error.message)
+    end
+
+    def test_concord_holds_restricted_rows_out_of_the_total_too
+      seed_corpus
+      body = payload(call("nabu_concord", { "query" => "αειδε" }))
+      assert_equal 2, body.fetch("total"), "the research_private line is neither shown nor counted"
+    end
+
     # -- nabu_define (P11-4) -----------------------------------------------------
 
     # The real lexica fixtures, loaded through the real DictionaryLoader.

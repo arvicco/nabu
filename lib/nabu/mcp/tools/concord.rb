@@ -9,14 +9,28 @@ module Nabu
         "Concordance (KWIC — keyword-in-context) over the local nabu corpus: one row per hit as " \
         "left context / matched keyword / right context, the keyword located in the PRISTINE " \
         "edition text (accents intact). Give EXACTLY ONE of `query` (full-text, same syntax as " \
-        "nabu_search: words AND, \"phrase\", prefix*, diacritics optional) or `lemma` (exact " \
-        "dictionary form over the treebanks). Rows come in CORPUS order (urn/citation), not " \
-        "relevance — this is for scanning a word's usage, not ranking. Context is trimmed to " \
-        "`width` characters per side (default #{CONCORD_DEFAULT_WIDTH}, max #{CONCORD_MAX_WIDTH}; " \
-        "… marks clipped context). Bounded (default #{CONCORD_DEFAULT_LIMIT}, max " \
-        "#{CONCORD_MAX_LIMIT}) with an honest 'showing k' note; each row carries urn, language, " \
-        "license_class, and source — PRESERVE the license fields when quoting. Use nabu_show for " \
-        "a hit's full passage, nabu_search when you want ranked relevance rather than a scan.".freeze
+        "nabu_search: words AND, \"phrase\", prefix*, diacritics optional — a phrase, or words " \
+        "standing together, fill the keyword) or `lemma` (exact dictionary form over the " \
+        "treebanks — the keyword is the inflected form). Rows come in CORPUS order " \
+        "(urn/citation) unless `sort` names a position (left1/left2/right1/right2 — the " \
+        "first/second word before/after the keyword; date; source). `total` counts the " \
+        "matching passages; `total_bounded: true` means it is a FLOOR (the concordance reads " \
+        "up to #{Query::Concord::POOL_CEILING} matches in corpus order) — never report a bounded total as " \
+        "the count. `sample` draws that many rows at random (`seed` repeats a draw; the payload " \
+        "names the seed used). `format` (csv|jsonl) adds the rows serialized under `export`. " \
+        "Every payload carries a `manifest` (query, filters, library state, total, date) for " \
+        "citing the concordance. Filters as nabu_search: lang, license, source, axis, from/to/" \
+        "century, date_basis, place, script, kind, facets, lect (with lemma: lang, license, " \
+        "source, axis). Context is trimmed to `width` characters per side (default " \
+        "#{CONCORD_DEFAULT_WIDTH}, max #{CONCORD_MAX_WIDTH}; … marks clipped context). Bounded " \
+        "(default #{CONCORD_DEFAULT_LIMIT}, max #{CONCORD_MAX_LIMIT}) with an honest 'showing k' " \
+        "note; each row carries urn, language, license_class, and source — PRESERVE the license " \
+        "fields when quoting. Use nabu_show for a hit's full passage, nabu_search when you want " \
+        "ranked relevance rather than a scan.".freeze
+
+      # The document filters nabu_concord shares with nabu_search — the
+      # same argument schema, the same resolution helpers and refusals.
+      CONCORD_FILTER_ARGS = %i[source axis from to century date_basis place script kind facets lect].freeze
 
       CONCORD_SCHEMA = {
         type: "object",
@@ -30,6 +44,19 @@ module Nabu
                   description: "ISO-639-3 passage language filter: grc, lat, chu, got, orv, eng, …" },
           license: { type: "string", enum: LICENSE_CLASSES,
                      description: "Exact effective license class filter." },
+          **SEARCH_SCHEMA.fetch(:properties).slice(*CONCORD_FILTER_ARGS),
+          sort: { type: "string", enum: Query::Concord::SORTS + Query::Concord::SORT_ALIASES.keys,
+                  description: "Row order (default corpus order): left1/left2 — the first/second " \
+                               "word before the keyword; right1/right2 — after it (left/right = " \
+                               "left1/right1); date — the document's primary date, earliest first, " \
+                               "undated last; source — by source slug. Words compare case- and " \
+                               "accent-blind." },
+          sample: { type: "integer", minimum: 1, maximum: CONCORD_MAX_LIMIT,
+                    description: "Draw this many rows at random from the matches read (replaces limit)." },
+          seed: { type: "integer", minimum: 0,
+                  description: "The sample's seed: the same seed over the same library gives the same rows." },
+          format: { type: "string", enum: Query::ConcordExport::FORMATS,
+                    description: "Also serialize the rows (csv or jsonl) under `export`, beside the manifest." },
           limit: { type: "integer", minimum: 1, maximum: CONCORD_MAX_LIMIT,
                    default: CONCORD_DEFAULT_LIMIT, description: "Maximum KWIC rows returned." },
           width: { type: "integer", minimum: 1, maximum: CONCORD_MAX_WIDTH,
@@ -52,36 +79,111 @@ module Nabu
                       "concord it deliberately")
         end
 
+        sort, sample, seed, format = concord_shape(args)
+        filters, lects = concord_filters(args, mode)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
+        source, sources = search_scope(args, catalog)
+        filters = filters.merge(source: source, sources: sources)
         fulltext = search_index(mode) or return note(mode == :lemma ? LEMMA_REBUILDING_NOTE : REBUILDING_NOTE)
 
         limit = clamp(args["limit"], default: CONCORD_DEFAULT_LIMIT, max: CONCORD_MAX_LIMIT)
         width = clamp(args["width"], default: CONCORD_DEFAULT_WIDTH, max: CONCORD_MAX_WIDTH)
-        rows = Query::Concord.new(catalog: catalog, fulltext: fulltext).run(
+        page = Query::Concord.new(catalog: catalog, fulltext: fulltext, lects: lects || :auto).page(
           mode == :lemma ? nil : term, lemma: mode == :lemma ? term : nil,
-                                       lang: args["lang"], license: license, limit: limit + 1, width: width
+                                       lang: args["lang"], license: license, limit: limit + 1, width: width,
+                                       filters: filters, sort: sort, sample: sample, seed: seed,
+                                       hold_out: include_restricted ? [] : EXCLUDED_LICENSE_CLASSES
         )
-        rows = rows.reject { |row| EXCLUDED_LICENSE_CLASSES.include?(row.license_class) } unless include_restricted
-        render_concord(rows, limit: limit, width: width, catalog: catalog)
+        request = { query: (term if mode == :text), lemma: (term if mode == :lemma), sample: sample, width: width,
+                    filters: { lang: args["lang"], license: license }.merge(filters) }
+        render_concord(page, limit: sample || limit, width: width, catalog: catalog, request: request,
+                             format: format)
+      rescue Nabu::Error => e
+        raise InvalidArguments, e.message
       end
 
       # -- concord internals -------------------------------------------------------
 
-      def render_concord(rows, limit:, width:, catalog:)
-        return json(rows: [], note: "no matches", coverage: coverage_hint(catalog)) if rows.empty?
+      # [sort, sample, seed, format], validated.
+      def concord_shape(args)
+        sort = Query::Concord.sort_name(string_arg(args, "sort"))
+        sample = int_arg(args, "sample")
+        seed = int_arg(args, "seed")
+        if sample && !sample.between?(1, CONCORD_MAX_LIMIT)
+          raise InvalidArguments, "sample draws 1 to #{CONCORD_MAX_LIMIT} rows"
+        end
+        raise InvalidArguments, "seed repeats a sample — give sample with it" if seed && sample.nil?
+        raise InvalidArguments, "seed is a whole number of 0 or more" if seed&.negative?
 
-        shown = rows.first(limit)
+        format = string_arg(args, "format")
+        if format && !Query::ConcordExport::FORMATS.include?(format)
+          raise InvalidArguments,
+                "unknown format #{format.inspect} (choose from #{Query::ConcordExport::FORMATS.join(', ')})"
+        end
+
+        [sort, sample, seed, format]
+      rescue Nabu::Error => e
+        raise InvalidArguments, e.message
+      end
+
+      # [filters (Concord's keys, source/axis added by the caller), lects]
+      # through nabu_search's own resolution helpers and refusals — a
+      # date/place/kind/lect filter with lemma is refused there, by name.
+      def concord_filters(args, mode)
+        from, to, place = search_date(args, mode, nil)
+        kind = search_kind(args, mode, nil)
+        facets = (search_facets(args, mode, nil) || {}).merge(kind ? { "kind" => kind } : {})
+        lect, lects = search_lect(args, mode, nil)
+        filters = { from: from, to: to, place: place, date_basis: search_date_basis(args, mode, nil),
+                    script: search_script(args, mode, nil), facets: (facets unless facets.empty?), lect: lect }
+        [filters, lects]
+      end
+
+      def render_concord(page, limit:, width:, catalog:, request:, format:)
+        manifest = concord_manifest(page, request, catalog: catalog, format: format)
+        if page.rows.empty?
+          return json(rows: [], total: page.total, total_bounded: page.bounded, note: "no matches",
+                      coverage: coverage_hint(catalog), manifest: manifest)
+        end
+
+        shown = page.rows.first(limit)
         sources = sources_by_urn(catalog, shown.map(&:urn))
-        json(
-          width: width,
-          rows: shown.map { |row| concord_row_payload(row, sources) },
-          note: if rows.size > limit
-                  "more than #{limit} rows, showing #{limit} — raise limit " \
-                    "(max #{CONCORD_MAX_LIMIT}) or refine"
-                else
-                  "#{shown.size} rows, showing #{shown.size}"
-                end
-        )
+        payload = { width: width, total: page.total, total_bounded: page.bounded,
+                    rows: shown.map { |row| concord_row_payload(row, sources) },
+                    note: concord_note(page, shown, limit) }
+        payload[:sort] = page.sort if page.sort
+        payload[:seed] = page.seed if page.seed
+        payload[:notes] = page.notes unless page.notes.empty?
+        payload[:export] = Query::ConcordExport.serialize(shown, format) if format
+        json(payload.merge(manifest: manifest))
+      end
+
+      def concord_note(page, shown, limit)
+        total = "#{'at least ' if page.bounded}#{page.total} matching passages"
+        line = if page.seed
+                 "#{shown.size} rows sampled (seed #{page.seed}) of #{total}"
+               elsif page.rows.size > limit
+                 "more than #{limit} rows, showing #{limit} of #{total} — raise limit " \
+                   "(max #{CONCORD_MAX_LIMIT}), sort, sample or refine"
+               else
+                 "#{shown.size} rows, showing #{shown.size} of #{total}"
+               end
+        return line if page.complete || page.cut
+
+        "#{line} — the rows come from the first #{page.read} matches in corpus order" \
+          "#{'; the total is a bounded count, a floor' if page.bounded}"
+      end
+
+      # The manifest (Query::ConcordExport) minus the per-file keys: what
+      # was asked, the library state, the total and the date.
+      def concord_manifest(page, request, catalog:, format:)
+        ledger = resolve(@ledger)
+        state = Nabu::Ops::LibraryState.current(catalog: catalog, ledger: ledger) if ledger
+        Query::ConcordExport.manifest(page: page, request: request, library_state: state, format: format)
+                            .except("rows", "file", "columns", "licences", "sources", "notes", "width")
+      rescue Sequel::DatabaseError
+        Query::ConcordExport.manifest(page: page, request: request, library_state: nil, format: format)
+                            .except("rows", "file", "columns", "licences", "sources", "notes", "width")
       end
 
       # Left/keyword/right are already width-trimmed by Concord; the model can

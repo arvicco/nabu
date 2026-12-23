@@ -59,7 +59,8 @@ module MCP
       { "nabu_status" => {},
         "nabu_show" => { "urn" => "urn:x", "parallel" => false, "include_restricted" => false },
         "nabu_search" => { "query" => "x", "source" => "pap", "axis" => "classical", "limit" => 3 },
-        "nabu_concord" => { "query" => "x", "width" => 20 } }.each do |name, args|
+        "nabu_concord" => { "query" => "x", "width" => 20, "source" => "pap", "sort" => "right1" } }
+        .each do |name, args|
         result = tools.call(name, args)
         assert_equal false, result.fetch(:isError), "#{name} #{args.inspect}"
       end
@@ -110,11 +111,11 @@ module MCP
       response = JSON.parse(server.handle_line(JSON.generate({
                                                                jsonrpc: "2.0", id: 2, method: "tools/call",
                                                                params: { name: "nabu_concord",
-                                                                         arguments: { query: "x", source: "pap" } }
+                                                                         arguments: { query: "x", near: "y" } }
                                                              })))
       result = response.fetch("result")
       assert_equal true, result.fetch("isError")
-      assert_match(/nabu_concord does not take source — valid arguments: query, lemma, /,
+      assert_match(/nabu_concord does not take near — valid arguments: query, lemma, /,
                    result.dig("content", 0, "text"))
     end
   end

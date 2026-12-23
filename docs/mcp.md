@@ -335,7 +335,38 @@ KWIC concordance over the same search machinery (P8-3): one row per hit as
 left context / matched keyword / right context, located in the pristine
 edition text, in corpus order. Give exactly one of `query`/`lemma`; optional
 `lang`, `license`, `limit` (default 10, max 50), `width` (context characters
-per side, default 40, max 120).
+per side, default 40, max 120). A lemma row's keyword is the inflected form
+the passage attests; a quoted phrase (or unquoted words standing together in
+the line) is the keyword whole.
+
+Contract additions (2026-12-23, all additive — no existing key changed):
+
+- **Total.** Every payload carries `total` (the matching passages, one row
+  per passage) and `total_bounded`. The concordance reads up to 2,000
+  matches in corpus order; past that the total is exact only when one index
+  count answers it (a text query under `lang`/`source`/`axis` alone, with
+  restricted classes included), and otherwise `total_bounded: true` marks it
+  as a floor. The restricted license classes are held out of the total as
+  they are of the rows unless `include_restricted`.
+- **Filters** — `source`, `axis`, `from`, `to`, `century`, `date_basis`,
+  `place`, `script`, `kind`, `facets`, `lect`: nabu_search's own arguments,
+  resolved by the same helpers with the same refusals (with `lemma`, only
+  `source`/`axis` compose; the rest are refused naming the lemma, as in
+  nabu_search).
+- **Order** — `sort`: `left1`/`left2`/`right1`/`right2` (the first/second
+  word before/after the keyword; `left`/`right` alias the first), `date`
+  (the document's primary date, earliest first, undated last), `source`.
+  Present-only `sort` key on a sorted payload.
+- **Sample** — `sample` (1–50 rows drawn from the matches read, replacing
+  `limit`) and `seed` (only with `sample`; the same seed over the same
+  library gives the same rows). The payload names the `seed` used.
+- **Take away** — `format` (`csv`|`jsonl`): the shown rows serialized under
+  a present-only `export` key, the same serializer as the CLI's `--out`
+  (`Query::ConcordExport`).
+- **Manifest** — every payload carries `manifest`: the query or lemma, the
+  filters, the sort, sample and seed, the library state (`id`, `recorded`
+  date), `total`, `total_bounded`, the date and the Nabu version — what a
+  citation of the concordance needs. A cut walk adds present-only `notes`.
 
 ### `nabu_align`
 
@@ -1039,7 +1070,8 @@ Live MCP servers serve the old schema until restarted.
 | Meter search facet | `search --meter CODE [--meter-pattern PATTERN]` (P45-5) | `nabu_search` `meter`/`meter_pattern` — text mode only, refusal parity with lemma/near; the honesty note (source layer named, empty layer explained) rides the free-text `note` | **added P45-5** (pinned; no frozen payload key changed) |
 | Tibetan word-grain search | `search --words` (P54-4) | `nabu_search` `words` — text mode only, refusal parity with lemma/near; present-only `word_grain` key when the filter ran, present-only `word_grain_note` when it degraded (non-Tibetan query / nabu-data not synced) | **added P54-4** (pinned; additive keys only, flag-off byte-identical) |
 | `--lang` on search/concordance | `search`/`concord` `--lang` | `nabu_search` / `nabu_concord` `lang` | parity (pinned P8) |
-| Source / axis scoping | `search --source SLUG`, `search --axis NAME[,NAME…]` (every search path; `nabu sense --source`) | `nabu_search` `source` / `axis` — the same `Query::SourceScope` resolution and refusals (unknown slug/axis → `isError` naming the valid set), threaded into text, lemma, `near`, and the fuzzy/translations/annotations/gloss lanes; the sense lane takes `source` only (the CLI's `nabu sense` has no `--axis`); refused with `similar_to` (the CLI's `--similar` composes with `--lang`/`--limit` only and refuses every other filter by name). `concord` has no `--source` on the CLI and `Query::Concord` no source filter, so `nabu_concord` carries none | **added 2026-11-10** (pinned) |
+| The concordance's total, sort, sample, filters and taking away | `concord --sort --sample --seed --out --format` and the document filters (`--from/--to/--century/--date-basis/--place/--kind/--type/--facet/--lect/--script/--loans`) | `nabu_concord` `total`/`total_bounded`, `sort`, `sample`/`seed`, `format` → `export`, `manifest`, and the filter arguments nabu_search declares (no `loans`/`type`: nabu_search has neither) | **added 2026-12-23** (pinned both sides) |
+| Source / axis scoping | `search --source SLUG`, `search --axis NAME[,NAME…]` (every search path; `nabu sense --source`) | `nabu_search` `source` / `axis` — the same `Query::SourceScope` resolution and refusals (unknown slug/axis → `isError` naming the valid set), threaded into text, lemma, `near`, and the fuzzy/translations/annotations/gloss lanes; the sense lane takes `source` only (the CLI's `nabu sense` has no `--axis`); refused with `similar_to` (the CLI's `--similar` composes with `--lang`/`--limit` only and refuses every other filter by name). `concord --source`/`--axis` and `nabu_concord` `source`/`axis` (2026-12-23) ride the same resolution | **added 2026-11-10** (pinned; concord 2026-12-23) |
 | Unknown arguments | Thor rejects an undeclared option | every tool refuses an argument its schema does not declare — one server-side check in `Tools#call` keyed off the schema's `properties`, an `isError` naming the unknown argument(s) and the valid ones (MCP transports do not enforce `additionalProperties`) | **added 2026-11-10** (pinned per tool) |
 | `--lang`/`langs` on intertext/cognates | `parallels --lang`, `cognates --langs` | `nabu_parallels` `lang`, `nabu_cognates` `langs` | parity (pinned P15) |
 | Shelf-language scoping | `define --lang`, `etym --lang` | `nabu_define` / `nabu_etym` `lang` (define's enum live-derived) | parity (pinned P35-6) |
