@@ -240,7 +240,8 @@ language_records(id, lang_code, kind, body, source)
    -- accretion path). Feeds `nabu language` ahead of the transitional
    -- ledger notes below.
 source_stats(id, source_id, live_documents, live_passages, withdrawn_documents,
-             retired_documents, license_overrides_json, updated_at, note)
+             retired_documents, license_overrides_json, updated_at, note,
+             license_override_passages_json)
 source_stats_languages(id, source_id, language, documents, passages)
    -- P42-0: the write-time census behind status/list/axis/language. The
    -- loader applies each document's delta in the SAME transaction as the
@@ -249,7 +250,14 @@ source_stats_languages(id, source_id, language, documents, passages)
    -- bypasses the loader is a bug the drift probe catches. No stored
    -- global row: the roll-up is SUM over per-source rows. Readers
    -- feature-detect the table (pre-019 catalogs fall back to live
-   -- aggregates unchanged).
+   -- aggregates unchanged). Migration 065: license_override_passages_json
+   -- is the passage grain of the override mix — sorted [override class,
+   -- passage language or null, count] triples over the live passages of
+   -- live overridden docs; NULL = not derived yet (added empty; the loader
+   -- leaves NULL alone, derive! and `rake builders:override_passages` fill
+   -- it). The status readers sum it instead of walking those passages per
+   -- call (44 s at 1.29M overridden docs), keeping the live walk only for
+   -- a source whose row is still NULL.
 source_aggregates(id, source_id, documents_count, passages_count,
                   fts_member_count, fts_behind, last_index_refresh_at,
                   vector_coverage_count, updated_at)

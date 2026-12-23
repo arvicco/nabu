@@ -1726,6 +1726,28 @@ namespace :builders do
     catalog&.disconnect
   end
 
+  # The license-override passage counts alone (Store::SourceStats
+  # .fill_override_passages!): fills the column migration 065 adds to
+  # source_stats, so the status readers stop walking the overridden
+  # documents' passages per call. Applies pending migrations first (065 is
+  # an O(1) ADD COLUMN). One grouped read over the live overridden
+  # documents, rows written in one transaction; no rebuild, no stamp moved.
+  desc "Fill source_stats' license-override passage counts from the live catalog (no rebuild)"
+  task :override_passages do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    rows = Nabu::Store::SourceStats.fill_override_passages!(catalog)
+    seconds = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+    abort "builders:override_passages: the catalog carries no source_stats table" if rows.nil?
+    puts "builders:override_passages — #{rows} source rows filled in #{seconds.round(1)}s"
+  ensure
+    catalog&.disconnect
+  end
+
   # The narrow sibling for documents: one source's document facet slice
   # (Store::FacetBuilder.refresh_source! — the post-sync seam), for a
   # facet_map.yml fields edit over metadata the catalog already holds: a

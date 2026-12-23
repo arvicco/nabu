@@ -2150,6 +2150,51 @@ module MCP
                       "dictionary entries must still ride the totals"
     end
 
+    # Migration 065: the override correction reads the per-(override class,
+    # language) passage counts stored on the stats rows instead of walking
+    # the overridden documents' passages per call (1.29M overridden
+    # documents on the live library made that walk ~44 s). Every census
+    # field must equal the live-correction path, a NULL-language passage of
+    # an overridden document included; and a row still NULL (not derived
+    # yet) keeps the live correction for its source only.
+    def test_status_census_reads_stored_override_passages
+      seed_census_corpus
+      seed_shelf
+      nameless = make_document(source: @runic, urn: "urn:c:runic:freed", language: "non",
+                               license_override: "restricted")
+      make_passage(nameless, urn: "#{nameless.urn}:1", text: "nafn", sequence: 0, language: nil)
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      stored = payload(call("nabu_status"))
+
+      @catalog[:source_stats].update(license_override_passages_json: nil)
+      live = payload(call("nabu_status"))
+      Nabu::Store::SourceStats.fill_override_passages!(@catalog)
+      @catalog[:source_stats].where(source_id: @runic.id).update(license_override_passages_json: nil)
+      mixed = payload(call("nabu_status"))
+      @catalog.alter_table(:source_stats) { drop_column :license_override_passages_json }
+      pre065 = payload(call("nabu_status"))
+
+      %w[totals languages license_classes excluded_by_default].each do |field|
+        assert_equal live.fetch(field), stored.fetch(field), "#{field}: stored counts vs live correction"
+        assert_equal live.fetch(field), mixed.fetch(field), "#{field}: one source still underived"
+        assert_equal live.fetch(field), pre065.fetch(field), "#{field}: a catalog predating 065"
+      end
+      assert_equal({ "restricted" => 3, "research_private" => 2 }, stored.fetch("excluded_by_default"))
+    end
+
+    # The stored counts are what the tool reads (no hidden live walk): a
+    # doctored row moves the payload.
+    def test_status_census_follows_the_stored_override_passages
+      seed_census_corpus
+      Nabu::Store::SourceStats.derive!(@catalog, note: "test")
+      @catalog[:source_stats].where(source_id: @private.id)
+                             .update(license_override_passages_json: '[["open","lat",1]]')
+
+      body = payload(call("nabu_status"))
+      assert_equal 4, body.fetch("license_classes").fetch("open"), "only the stored lat passage moved"
+      assert_equal 3, body.fetch("excluded_by_default").fetch("research_private")
+    end
+
     # P42-r2: a catalog predating migration 019 (no source_stats tables at
     # all) still serves the full live-aggregated census — the reader
     # degrades to the pre-stats path, never crashes and never under-reports.
