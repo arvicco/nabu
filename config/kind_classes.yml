@@ -6,7 +6,9 @@
 # joined 2026-10-19, the five heads of 2026-11-07 (theology, oratory,
 # catechesis, paratext, hagiography) made 28, and philosophy (ruled
 # 2026-11-13 for the TLG canon's Phil. epithet — a quarter-million-passage
-# corpus deserved its head) makes 29 + `unknown`. The heads are the ruled
+# corpus deserved its head) made 29, and revelation (ruled 2026-12-21 for
+# the apocalypses and the Nag Hammadi revelation tractates) makes 30 +
+# `unknown`. The heads are the ruled
 # set; a slash-keyed entry is a NAMED sub-class carrying its own desc
 # and crosswalks; `subs` are further suggested sub-grain vocabulary,
 # extensible without re-ruling.
@@ -183,6 +185,21 @@ classes:
     # tradition and the dialogues, the treatise writers, the Aristotle/Plato
     # commentators, and the doxographers who report the schools' opinions.
     subs: [dialogue, treatise, commentary, doxography]
+  revelation:
+    desc: "Revelation literature: apocalypses, revelation dialogues, visionary
+      ascents — a hidden order of heaven, history or the end disclosed
+      through a seer, an angel or a heavenly revealer."
+    # ruled 2026-12-21: the Nag Hammadi revelation tractates had no head,
+    # and the Pseudepigrapha's apocalypses sat under scripture (the corpus
+    # head) and the Sibylline Oracles under divination/oracle. apocalypse is
+    # the vision or tour with an interpreting angel (1 Enoch, 4 Ezra, the
+    # Apocalypse of Paul); dialogue the revelation dialogue of the risen
+    # Christ or a revealer with his disciples (the Apocryphon of John, the
+    # Sophia of Jesus Christ); ascent the visionary ascent through the
+    # heavens (Zostrianos, Allogenes, the Discourse on the Eighth and
+    # Ninth). The canonical apocalypses (Daniel, the Revelation of John)
+    # stay scripture: canon membership wins over form there.
+    subs: [apocalypse, dialogue, ascent]
   # -- the honest class ------------------------------------------------------
   unknown:
     desc: "Upstream's own 'cannot determine' — a claim, not a gap."

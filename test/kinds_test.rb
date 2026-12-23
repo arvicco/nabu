@@ -362,22 +362,22 @@ class KindsTest < Minitest::Test
 
   # -- the shipped config ----------------------------------------------------
 
-  def test_the_shipped_config_loads_and_carries_the_ruled_29_heads
+  def test_the_shipped_config_loads_and_carries_the_ruled_30_heads
     shipped = Nabu::Kinds.load(
       classes_path: File.expand_path("../config/kind_classes.yml", __dir__),
       map_path: File.expand_path("../config/kind_map.yml", __dir__)
     )
     heads = shipped.heads - ["unknown"]
-    assert_equal 29, heads.size,
+    assert_equal 30, heads.size,
                  "the 26 original heads restructured (owner ruling 2026-09-18): the six literature " \
                  "families live under `literary`; periodical + sermon ruled 2026-10-19; theology, " \
                  "oratory, catechesis, paratext + hagiography ruled 2026-11-07; philosophy ruled " \
-                 "2026-11-13 — 29 heads + unknown"
+                 "2026-11-13; revelation ruled 2026-12-21 — 30 heads + unknown"
     %w[funerary dedicatory honorific building boundary mark royal
        administrative legal letter lexical scholarly school
        scripture exegesis hymn-prayer ritual magic divination
        literary historiography periodical sermon
-       theology oratory catechesis paratext hagiography philosophy].each do |head|
+       theology oratory catechesis paratext hagiography philosophy revelation].each do |head|
       assert_includes heads, head
     end
     { "theology" => %w[treatise apologetics polemic controversial erotapokriseis],
@@ -1145,6 +1145,42 @@ class KindsTest < Minitest::Test
     assert_equal "hagiography/vita", shipped.source_kind("scat")
     assert_equal ["theology/polemic"], shipped.normalize("etcbc-syriac", "Eprx")
     assert_equal ["oratory"], shipped.normalize("noscemus", "Oration")
+  end
+
+  # The revelation head (ruled 2026-12-21): apocalypses, revelation
+  # dialogues and visionary ascents. The Nag Hammadi revelation tractates
+  # (unmapped for want of a head), the Pseudepigrapha's apocalypses (once
+  # under scripture), the Sibylline Oracles (once divination/oracle) and the
+  # four Syriac apocalypses (once deliberate non-claims) move to it; the
+  # canonical apocalypses stay scripture.
+  SHENESET_REVELATION = %w[
+    apocryphon-of-james apocryphon-of-john book-of-thomas-the-contender gospel-of-the-egyptians
+    sophia-of-jesus-christ dialogue-of-the-savior apocalypse-of-adam apocalypse-of-paul
+    apocalypse-of-peter first-apocalypse-of-james second-apocalypse-of-james
+    concept-of-our-great-power discourse-on-the-eighth-and-ninth asclepius paraphrase-of-shem
+    second-treatise-of-the-great-seth zostrianos melchizedek marsanes allogenes hypsiphrone
+    trimorphic-protennoia
+  ].freeze
+  OCP_REVELATION = %w[1En 2Bar 3Bar 4Ezra ApDan ApEzra Esdl Sedrach VisEl VisKenaz SibOr].freeze
+  SYRIAC_REVELATION = %w[ApBar ApDn PsE PsM].freeze
+
+  def test_shipped_revelation_head_takes_the_apocalypses
+    shipped = shipped_kinds
+    assert_equal %w[apocalypse dialogue ascent], shipped.classes["revelation"].subs
+    refute_empty shipped.classes["revelation"].desc
+    SHENESET_REVELATION.each { |work| assert_equal ["revelation"], shipped.normalize("sheneset", work), work }
+    OCP_REVELATION.each { |work| assert_equal ["revelation"], shipped.normalize("ocp", work), work }
+    SYRIAC_REVELATION.each do |book|
+      assert_equal ["revelation"], shipped.normalize("etcbc-syriac", book), book
+      refute(shipped.deliberate_declarations.any? { |slug, value, _| slug == "etcbc-syriac" && value == book },
+             "#{book}: a ruled class now holds it — no longer a deliberate non-claim")
+    end
+    %w[TAbr Mois T12P Jub 6Ezra].each do |work|
+      assert_equal ["scripture"], shipped.normalize("ocp", work), "#{work}: a testament or rewritten Bible stays"
+    end
+    assert_equal ["divination/oracle"], shipped.normalize("cgpg", "Oracula"), "Leo the Wise's oracles stay oracles"
+    assert_equal ["scripture"], shipped.normalize("etcbc-syriac", "Daniel"), "the canon stays scripture"
+    assert_equal ["letter"], shipped.normalize("sheneset", "eugnostos")
   end
 
   # The two single-work Perseus sources: no genre field upstream (no
