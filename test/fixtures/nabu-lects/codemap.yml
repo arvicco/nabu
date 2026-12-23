@@ -168,6 +168,47 @@ map:
   # language (Linear A (Minoan), Glottolog mino1236 'Minoan'): two ISO
   # codes for one undeciphered language, lab the script-named one.
   omn:     lab
+  # 2026-12-23, the Uralic wave. Komi's 639-2/3 macrolanguage code onto
+  # the 639-1 anchor (the et/est shape); Võro onto the South Estonian
+  # variety of et (ISO lists vro inside the est macrolanguage); Old Komi
+  # onto the Old Permic stage; the Finno-Ugrian collective onto the
+  # family that contains it (Finno-Ugric itself is not a node — the
+  # contested-intermediates discipline).
+  kom:     kv
+  vro:     et/vro
+  urj-koo: kv:old     # Wiktionary's Old Komi (scripts Perm, Cyrs)
+  fiu:     urj        # ISO 639-2/5 Finno-Ugrian languages (collective)
+  # Wiktionary keeps kca, mns, yrk and sel as FAMILY codes over regional
+  # members that ISO folds into one individual language each; the
+  # registry anchors the ISO language and carries the members as
+  # varieties (see each anchor's note).
+  kca-nor: kca/nor    # Northern Khanty
+  kca-eas: kca/eas    # Eastern Khanty
+  kca-sou: kca/sou    # Southern Khanty
+  mns-nor: mns/nor    # Northern Mansi
+  mns-cen: mns/cen    # Central Mansi
+  mns-sou: mns/sou    # Southern Mansi
+  yrk-tun: yrk/tun    # Tundra Nenets
+  yrk-for: yrk/for    # Forest Nenets (no ISO 639-3 code)
+  sel-nor: sel/nor    # Northern Selkup
+  sel-sou: sel/sou    # Southern Selkup
+  # 2026-12-23, the same shape: an ISO 639-3 historical literary language
+  # placed as a variety of its anchored language (see hr/kaj), and a
+  # retired ISO 639-3 code folded onto its replacement.
+  kjv:     hr/kaj     # Kaikavian Literary Language (also Wiktionary's etymology-only kjv)
+  yuu:     yug        # retired 2014-02-03 (change request 2013-031), 'Replace with Yug [yug]'
+  xss:     zko        # Assan, retired 2023-01-20 (change request 2022-010), 'Merge into [zko] Kott'
+  # Wiktionary's etymology-only code for Sakhalin Ainu onto the variety.
+  ain-sak: ain/sak
+  # 2026-12-23, the ladder audit: codes for newly staged periods of held
+  # languages. ISO 639-3 codes Old Ossetic twice (oos, and xln Alanic —
+  # the omn/lab shape); Wiktionary nests oos and its halves under xln.
+  oos:     os:old     # Old Ossetic (historical)
+  xln:     os:old     # Alanic (historical; Wiktionary's full language)
+  oos-ear: os:old     # Wiktionary's Early Old Ossetic
+  oos-lat: os:old     # Wiktionary's Late Old Ossetic
+  cop-old: cop:old    # Wiktionary's etymology-only Old Coptic
+  roa-oca: ca:old     # Wiktionary's Old Catalan
 
   # 639-2 Syriac, read as the classical literary language: historical text
   # collections use syr in its pre-2007 scope (syc was split out of syr in
@@ -404,6 +445,10 @@ map:
   sqj-pro:     sqj:pro    # minted earlier without its row
   tbq-lob-pro: tbq-lob:pro
   euq-pro:     euq:pro
+  urj-prm-pro: urj-prm:pro
+  syd-pro:     syd:pro
+  bnt-pro:     bnt:pro
+  jpx-ryu-pro: jpx-ryu:pro
 
   # The script-suffix suite (P61): BCP-47-style tags whose script subtag
   # is used per the standard's own semantics -- it describes the CONTENT.

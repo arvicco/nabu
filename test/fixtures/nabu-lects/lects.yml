@@ -532,8 +532,10 @@ anchors:
            Guitard Isarn, c. 1080–1095), the Homilies d'Organyà (late
            12th c.) as the first literary prose; the medieval flowering
            (Ramon Llull, the four great chronicles, Ausiàs March, Tirant
-           lo Blanc) is Old Catalan, deliberately unminted (Wiktionary
-           roa-oca) until a consumer holds medieval text. Modern dialect
+           lo Blanc) is Old Catalan, the stage ca:old — deliberately
+           unminted here until 2026-12-23 for want of a consumer holding
+           medieval text, minted on the rule that a held language's
+           whole historic ladder is minted ahead of need. Modern dialect
            division (Wheeler, Yates & Dols 1999, Catalan: A Comprehensive
            Grammar): Eastern — central, balearic, northern (Rossellonès),
            Alguerese — and Western — north-western, Valencian; varieties
@@ -543,6 +545,29 @@ anchors:
            Textual Informatitzat de la Llengua Catalana (Institut
            d'Estudis Catalans), 967 printed works 1832–1957, claimed bare
            (censused 2026-10-27)"
+    stages:
+      old: {name: Old Catalan, band: [1080, 1500], ord: 10, wikt: roa-oca,
+            band_note: "medieval Catalan by the usual convention of the
+                        histories of the language (Nadal & Prats, Història
+                        de la llengua catalana I, 1982, to the 15th c.):
+                        from the first texts written almost wholly in
+                        Catalan (the Greuges de Guitard Isarn, c.
+                        1080–1095) to the close of the 15th c., when the
+                        Valencian Golden Age ends and the Castilianized
+                        early-modern period opens; approximate",
+            note: "the language of the Homilies d'Organyà (late 12th c.),
+                   the Usatges translations, Ramon Llull's prose and
+                   verse (late 13th c.), the four great chronicles
+                   (Jaume I, Desclot, Muntaner, Pere el Cerimoniós),
+                   the royal Chancery's normative prose (from the late
+                   14th c.), Ausiàs March and Joanot Martorell's Tirant
+                   lo Blanc (printed 1490). Old Catalan shared many
+                   features with Old Occitan and diverged from it
+                   between the 11th and 14th c. Wiktionary roa-oca (a
+                   full language under Occitano-Romance, roa-ocr),
+                   Glottolog oldc1251 (a dialect-level node under
+                   Catalan); no ISO 639-3 code. Minted ahead of any
+                   consumer"}
 
   it:
     name: Italian
@@ -1351,6 +1376,37 @@ anchors:
     band: [null, 900]
     band_note: "ISO 639-2/MARC reference name (to 900)"
     parent: pgl
+    note: "Glottolog files the whole early Irish ladder as dialect-level
+           period nodes under Early Irish (oldi1245, ISO sga): Early
+           Goidelic (to the 4th c.), Primitive Irish (4th–6th c., pgl),
+           Archaic Irish (7th c.), Old Irish (8th–9th c.), Middle Irish
+           (10th–12th c., mga) and Hiberno-Scottish Gaelic (ghc). The
+           registry chains the ISO-coded rungs as anchors and carries
+           Archaic Irish as the first stage of sga (minted 2026-12-23,
+           on the rule that a held language's whole historic ladder is
+           minted ahead of need); classical Old Irish of the Würzburg,
+           Milan and St Gall glosses is the bare anchor"
+    stages:
+      arch: {name: Archaic Irish, band: [600, 700], ord: 10,
+             band_note: "the 7th c., the convention of McCone (Towards a
+                         Relative Chronology of Ancient and Medieval
+                         Celtic Sound Change, 1996) and Stifter
+                         (Sengoidelc, 2006): from the end of Primitive
+                         Irish (apocope and syncope complete, c. 600) to
+                         the classical Old Irish of the 8th-c. glosses;
+                         approximate — Glottolog's 'Archaic Irish (7th
+                         century)' states the same span",
+             note: "Archaic (Early) Old Irish: the language after the
+                    loss of final syllables and syncope, before the
+                    classical Old Irish norm. Attested in the late
+                    ogham inscriptions, the oldest layers of the law
+                    tracts and of the alliterative legal and
+                    genealogical verse (rosc), the Cambrai Homily (late
+                    7th or early 8th c.) and archaic forms preserved in
+                    later manuscripts, which make most of the evidence
+                    a matter of linguistic dating. Glottolog arch1247; no
+                    ISO 639-3 code, no Wiktionary code. Minted ahead of
+                    any consumer"}
 
   mga:
     name: Middle Irish
@@ -1358,23 +1414,72 @@ anchors:
     band_note: "ISO 639-2/MARC reference name (900–1200)"
     parent: sga
 
+  ghc:
+    name: Classical Gaelic (Early Modern Irish)
+    parent: mga
+    glottocode: hibe1235
+    band: [1200, 1700]
+    band_note: "the bardic period by the usual convention, approximate:
+                from the formation of the professional poets' standard
+                around 1200 to its end in the 17th c. — McManus
+                ('An Nua-Ghaeilge Chlasaiceach', in Stair na Gaeilge,
+                1994) closes it about 1650 in Ireland; in Scotland the
+                MacMhuirich poets and the Gaelic printers kept it to
+                about 1700, which the band follows"
+    note: "ISO 639-3 ghc, reference name Hiberno-Scottish Gaelic (type
+           historical): the standard literary language that Ireland and
+           Gaelic Scotland wrote in common between Middle Irish and the
+           modern vernaculars — Classical Modern Irish, Common Classical
+           Gaelic, Early Modern Irish in the Irish periodization (Old
+           Irish → Middle Irish → Early Modern → Modern). It was the
+           norm of the hereditary bardic schools, codified in their
+           grammatical tracts (the Irish Grammatical Tracts and the
+           Bardic Syntactical Tracts, ed. Bergin and McKenna) and
+           written in syllabic verse (dán díreach) from Muireadhach
+           Albanach Ó Dálaigh and Donnchadh Mór Ó Dálaigh (13th c.) to
+           the last Ó hEódhasa and MacMhuirich poets. Prose: the
+           translation literature and the annals; from the 16th c. the
+           Gaelic print: Carswell's Foirm na n-Urrnuidheadh (Edinburgh
+           1567), Ó Cearnaigh's Irish catechism (Dublin 1571), Ó
+           Domhnaill's New Testament (1602), the Scottish catechisms and
+           psalters of the 1630s–1650s, and Bedell's Old Testament
+           (translated in the 1630s, printed London 1685). The spoken
+           languages had already diverged under the written norm: the
+           Book of the Dean of Lismore (c. 1512–1542) writes Scottish
+           verse in a Scots-based spelling. Descent: parent mga; Irish
+           (ga) and Scottish Gaelic (gd) continue it as their written
+           lineage; Manx (gv) does not — its writing begins outside
+           the norm (Phillips, c. 1610), so its edge stays on mga.
+           Glottolog files hibe1235 as a dialect-level node under
+           Early Irish (oldi1245) beside Old and Middle Irish; Wiktionary
+           has no code for it. Minted 2026-12-23 (previously recorded on
+           gd and deliberately unminted). Consumers: four held Gaelic
+           books of early-modern print — three Scottish prints of
+           1631–1659 coded gla (10,198 passages) and Bedell's Irish
+           Bible coded iri (33,212 passages): 43,410 passages that the
+           codemap's gla → gd and iri → ga defaults place on the modern
+           anchors, and that a consumer reassigns to ghc by date"
+
   ga:
     name: Irish
-    parent: mga
+    parent: ghc
+    note: "parent re-wired 2026-12-23 from mga to the newly minted ghc,
+           Early Modern Irish, the written lineage Modern Irish
+           continues (the most-specific-ancestor rule); the Irish
+           ladder now reads pgl → sga → mga → ghc → ga"
   gd:
     name: Scottish Gaelic
-    parent: mga
+    parent: ghc
     glottocode: scot1245
     note: "the Goidelic language of Scotland, continuing Middle Irish
-           through the Classical Gaelic literary norm (c. 1200–1700)
+           through the Classical Gaelic literary norm (ghc, c. 1200–1700)
            that Ireland and Scotland wrote in common — the vernacular
            divergence shows from the Book of the Dean of Lismore
            (c. 1512) and Carswell's 1567 liturgy, the first Gaelic
-           print. Parent mga as for Irish (ga), the shared
-           most-specific attested ancestor; Classical Gaelic itself
-           (ISO ghc) is recorded here and deliberately unminted — no
-           consumer separates it. Consumer: 10,198 held passages of
-           early-modern Gaelic printing (eebo-tcp)"
+           print. Parent re-wired 2026-12-23 from mga to ghc, minted
+           that day; the shared written lineage of Irish (ga) and
+           Scottish Gaelic runs through it. Consumer: 10,198 held
+           passages of early-modern Gaelic printing (eebo-tcp)"
 
   gv:
     name: Manx
@@ -1488,6 +1593,30 @@ anchors:
     stages:
       old: {name: Old Chinese,    band: [-1250, -100], ord: 10, iso: och,
             band_note: "conventional, approximate"}
+      lhan: {name: Late Han Chinese, band: [25, 220], ord: 15,
+             band_note: "the Eastern (Later) Han dynasty, 25–220 CE: the
+                         period of Coblin's Handbook of Eastern Han Sound
+                         Glosses (1983) and of Schuessler's Later Han
+                         Chinese (LHan; Minimal Old Chinese and Later Han
+                         Chinese, 2009)",
+             note: "Later (Eastern) Han Chinese: the language of the
+                    Eastern Han as the period's own records reconstruct
+                    it — the sound glosses of the commentators (Zheng
+                    Xuan, Gao You, Fu Qian, Ying Shao), the Shuowen
+                    jiezi (100 CE) and Liu Xi's Shiming, and the Chinese
+                    transcriptions of the first Buddhist translations
+                    (An Shigao, Lokakṣema, from the mid-2nd c.): the
+                    rung between Old Chinese and the Middle Chinese of
+                    the Qieyun. Glottolog late1251 'Late Han Chinese', a
+                    dialect-level node under Old Chinese (oldc1244,
+                    och), which reads Later Han as the close of the Old
+                    Chinese period; the registry gives it its own rung
+                    because Han-era writing (the histories, Wang
+                    Chong's Lunheng, the Han commentaries) dates in the
+                    gap between zho:old and zho:mid. No ISO 639-3 code,
+                    no Wiktionary code. Minted ahead of any consumer, on
+                    the rule that a held language's whole historic
+                    ladder is minted"}
       mid: {name: Middle Chinese, band: [400, 1000],   ord: 20, iso: ltc,
             band_note: "conventional, approximate"}
       oman: {name: Old Mandarin, band: [1200, 1455], ord: 30,
@@ -1524,17 +1653,77 @@ anchors:
 
   nwc:
     name: Classical Newari
-    band: [1100, 1900]
-    band_note: "the attested manuscript/inscription span (DACON's four
-                texts run 12th–19th century); conventional, approximate"
+    band: [1100, 1500]
+    band_note: "Old (Early Classical) Newar in the periodization of Tamot
+                and Otter (2021): the language before the 16th c., from
+                the first dated document written wholly in Newar (the
+                Uku Bāhāḥ palm leaf, 1114 CE, NS 234); the seam with
+                nwx at 1500 is approximate — Tamot draws it by political
+                events. Narrowed 2026-12-23 from [1100, 1900], the
+                attested span of the whole classical tradition, when nwx
+                was minted beside it"
     parent: sit
     note: "Sino-Tibetan (Newaric); the literary language of the Kathmandu
-           valley's manuscript tradition, ancestor of Newar (new); DACON's
-           annotated texts are the held corpus"
+           valley's manuscript tradition. ISO 639-2/3 nwc, reference
+           name Classical Newari, with Old Newari and Classical Nepal
+           Bhasa as its other names (type historical); Wiktionary
+           'Classical Newar' (sit-new). No Glottolog languoid (its Newar
+           family newa1247 holds the modern varieties only). Newar is
+           first attested in personal and place names of the Licchavi
+           inscriptions (5th–9th c.); the language itself is written
+           from the 12th c. on palm leaf, then in deeds, colophons,
+           chronicles and inscriptions of the Malla kingdoms. The
+           registry reads its ladder from the ISO and Wiktionary codes,
+           which make Middle Newar (nwx) the next language and Newar
+           (new) the last (Wiktionary: new's ancestor nwx, nwx's
+           ancestor nwc): nwc is the OLD rung — the Early Classical
+           Newar of Tamot and Otter, before the 16th c. — and nwx the
+           Late Classical Newar of the 16th–18th c. Corpus: DACON (the
+           Diachronic Annotated Corpus of Newar, O'Neill and Meelen;
+           four texts, 977 passages, held under nwc as the corpus's
+           own frame for its 12th–19th c. span): the Uku Bāhāḥ
+           manuscript (12th c.) and the Gopālarājavaṃśāvalī chronicle
+           (13th–14th c.) fall in this band; the Vetāla tales (17th c.)
+           in nwx's; the Maṇicūḍa (19th c.) after nwx's close"
+
+  nwx:
+    name: Middle Newar
+    parent: nwc
+    band: [1500, 1769]
+    band_note: "Late Classical Newar in the periodization of Tamot and
+                Otter (2021): the language of the 16th–18th c.,
+                closed at the Gorkha conquest of the valley (1768–69),
+                when Newar lost its place as the language of the court;
+                approximate. ISO 639-3 states no dates for nwx"
+    note: "ISO 639-3 nwx, reference name Middle Newar (type historical;
+           no change history — one of the original 639-3 historical
+           codes); Wiktionary 'Middle Newar' (sit-new; ancestor nwc,
+           and the ancestor of new). No Glottolog languoid. The written
+           language of the three Malla kingdoms of the Kathmandu valley
+           (Kathmandu, Patan, Bhaktapur) at the height of the Newar
+           literary tradition: court drama in Newar (the Bhaktapur
+           nāṭaka of Jagatprakāśa Malla and his successors), devotional
+           songs, chronicles, deeds and inscriptions, and prose
+           translations and retellings of Sanskrit narrative (the
+           Vetālapañcaviṃśati among them). The equation with ISO's
+           Middle Newar is the registry's reading: ISO names nwc Old
+           Newari beside Classical Newari, and the ISO and Wiktionary
+           codes chain nwc → nwx → new, so the middle rung is Tamot's
+           Late Classical Newar (Turin 2000; Otter 2021). Consumer:
+           DACON's Vetāla text (17th c.), held under nwc"
 
   new:
     name: Newar
-    parent: nwc
+    parent: nwx
+    glottocode: newa1246
+    note: "ISO 639-2/3 new (reference name Newari, with Nepal Bhasa and
+           Newar), Glottolog newa1246 (Kathmandu Valley Newari); the
+           modern language of the Kathmandu valley. Parent re-wired
+           2026-12-23 from nwc to the newly minted nwx, the ISO and
+           Wiktionary ladder nwc → nwx → new. Modern Newar is reckoned
+           from the Gorkha conquest (1768–69); the written revival
+           comes in the 20th c. with the Nepal Bhasa renaissance.
+           Held: 28 passages"
 
   # ── Afro-Asiatic ───────────────────────────────────────────────────────────
 
@@ -1819,6 +2008,31 @@ anchors:
     name: Egyptian
     parent: afa
     stages:
+      arc:  {name: Archaic Egyptian, band: [-3200, -2600], ord: 5,
+             band_note: "the conventional six-stage division of Egyptian
+                         (Allen, The Ancient Egyptian Language: An
+                         Historical Study, 2013): Archaic Egyptian
+                         before c. 2600 BCE, from the first hieroglyphic
+                         labels and seal impressions of Naqada III /
+                         Dynasty 0 (c. 3200) through the Early Dynastic
+                         Period (Dynasties 1–2) to the opening of
+                         egy:old; approximate",
+             note: "Early (Archaic, Pre-Old) Egyptian: the language of
+                    the earliest hieroglyphic record — the bone and
+                    ivory labels of tomb U-j at Abydos, royal names on
+                    seal impressions and stone vessels, the short
+                    captions of the Early Dynastic palettes and the
+                    first registers of the royal annals — before
+                    connected text begins in the Old Kingdom. Attested
+                    in names, titles and short phrases, so its grammar
+                    is known in outline only; some authors reserve the
+                    term for the transitional proto-writing of the late
+                    fourth millennium. Glottolog arch1248 (Archaic
+                    Egyptian, a dialect-level period node under
+                    Egyptian (Ancient), egyp1246, beside Old, Middle,
+                    Late and Demotic Egyptian). No ISO 639-3 code and
+                    no Wiktionary code. Minted ahead of any consumer so
+                    the Egyptian ladder is whole"}
       old:  {name: Old Egyptian,    band: [-2600, -2000], ord: 10,
              band_note: "approximate Egyptological convention"}
       mid:  {name: Middle Egyptian, band: [-2000, -1350], ord: 20,
@@ -1869,8 +2083,12 @@ anchors:
            unminted: the minor and poorly attested idioms — H
            (Hermopolitan / Ashmuninic, a single unpublished witness in
            Kasser's account), P (Proto-Theban), i (Proto-Lycopolitan),
-           G, K, Old Coptic — and every mixed-feature text ('Sahidic
-           with Fayyumic features'), which stays bare cop. The
+           G, K — and every mixed-feature text ('Sahidic with Fayyumic
+           features'), which stays bare cop. Old Coptic, listed here
+           among them until 2026-12-23, is minted as the stage cop:old:
+           it is the first PERIOD of written Coptic (1st to 4th c.)
+           rather than a regional idiom, and the registry now mints the
+           whole historic ladder of every language it stages. The
            variety tags are Wiktionary's etymology-only dialect codes
            (cop-sah, cop-boh, cop-akh, cop-lyc, cop-fay, cop-oxy) minus
            the prefix. Consumers: coptic-scriptorium (dialect per
@@ -1880,6 +2098,34 @@ anchors:
            10, Lycopolitan 2, Mesokemic 1, beside 118 mixed-feature or
            alternative labels — censused 2026-11-30, Coptic-coded
            documents)"
+    stages:
+      old: {name: Old Coptic, band: [100, 400], ord: 10, wikt: cop-old,
+            band_note: "Orlandi's account of the first phase of written
+                        Coptic (Orlandi 1986, Coptic Literature, pp.
+                        52–53): from the earliest known text, of the 1st
+                        c. CE, into the 4th c., before the standardized
+                        alphabet and the great literary dialects;
+                        approximate — pagan magical texts in Egyptian in
+                        Greek letters continue beside Coptic literature
+                        proper, and the 'Pre-Old Coptic' (Graeco-Egyptian)
+                        experiments of the Hellenistic period fall before
+                        the band",
+            note: "the pre-standard Coptic texts: pagan writings of a
+                   magical or divinatory kind (a horoscope, the Old
+                   Coptic passages and glosses of the Paris and the
+                   London-Leiden magical papyri), written in Greek
+                   letters with a varying and often larger set of
+                   Demotic-derived signs than standard Coptic kept, with
+                   no fixed dialect and few Greek loanwords (Gignac,
+                   'Old Coptic', Coptic Encyclopedia 8, 1991; Wilfong
+                   2001). Some authors divide early and
+                   late Old Coptic (Fournet 2020). A chronological stage,
+                   so a dialect variety does not compose with it in the
+                   ordinary case. Glottolog oldc1247 (a dialect-level
+                   node under Coptic beside the regional groups);
+                   Wiktionary cop-old (etymology-only, under cop). No
+                   ISO 639-3 code. Minted ahead of any consumer so the
+                   Coptic ladder is whole"}
     varieties:
       sah: {name: Sahidic, kind: dialect, wikt: cop-sah,
             note: "siglum S, Glottolog sahi1241: the Coptic of Upper
@@ -2491,6 +2737,28 @@ anchors:
                    Manichaean Parthian texts belong to xpr. Corpus:
                    TITUS's edition of Boyce's Reader, the Middle
                    Persian part (209 texts, 1,425 passages)"}
+      pazand: {name: Pazand, kind: register,
+            note: "Pāzand: Zoroastrian Middle Persian written in the
+                   Avestan alphabet, a phonetic transcription of Book
+                   Pahlavi texts that drops the Aramaic heterograms and
+                   the ambiguities of the Pahlavi script — made for
+                   recitation and teaching by the Zoroastrian priesthood
+                   of Iran and India, in the later manuscript tradition.
+                   Its language is late and often coloured by
+                   New Persian forms and by misreadings of the Pahlavi
+                   originals, so it is a written form of pal, not a
+                   stage: the Pazand versions of the Šikand-gumānīg
+                   wizār (Nēryōsang's Pazand and Sanskrit, c. 1200),
+                   the Mēnōg ī xrad and the Pazand prayers and
+                   āfrīnagān. The tag is spelled out because the
+                   three-letter abbreviation paz is ISO 639-3 Pankararú;
+                   no ISO 639-3 or Wiktionary code names Pazand. Codemap:
+                   no row — the code that carries Pazand in collections
+                   (paz) belongs to another language, so the fold is a
+                   per-collection override. Consumer: the CAB Linguistic
+                   Corpus (Corpus Avesticum Berolinense, Cantera), whose
+                   four Pazand blocks are held under pal with upstream's
+                   code paz kept"}
 
   xpr:
     name: Parthian
@@ -3057,11 +3325,66 @@ anchors:
            tablet ~1100). The modern standard settled on Neo-Štokavian
            Ijekavian in the 19th-c. Illyrian movement; Kačić Miošić's
            Razgovor ugodni naroda slovinskoga (1756) is its popular
-           forerunner. No stages minted: an Old Croatian rung would need
-           a periodization that ranges across three dialect bases, and
-           the consumer's era bands (medieval, 15th–18th c.) date the
-           texts without one. Corpus: hr-wikisource's premodern century
-           cone (1,401 pages)"
+           forerunner. Corpus: hr-wikisource's premodern century cone
+           (1,401 pages). 2026-12-23: the medieval rung is minted as a
+           stage without a band (the sr:old shape), and the Kajkavian
+           literary language as a variety; an earlier note left the
+           ladder unminted because an Old Croatian periodization ranges
+           across three dialect bases — that is why the stage carries
+           no band, and why the Čakavian and Štokavian literary
+           traditions stay prose until a consumer separates them"
+    stages:
+      old: {name: Old Croatian, ord: 10,
+            note: "starohrvatski: the vernacular written language of the
+                   medieval Croatian lands beside the glagolitic Church
+                   Slavonic of the Croatian recension (chu:csl/cro),
+                   with which it mixes by genre (the hybrid
+                   Croatian–Church Slavonic of the glagolitic
+                   breviaries and missals). Its witnesses are legal and
+                   documentary, mostly Čakavian-based and in glagolitic
+                   or Croatian Cyrillic: the Povlja charter (1250), the
+                   Vinodol Code (1288, in a 16th-c. copy), the Istrian
+                   Land Demarcation (dated 1275/1325, in later copies),
+                   the Statute of Vrbnik and the town statutes, and the
+                   Kajkavian and Štokavian charters of the north and of
+                   Dubrovnik. Minted without a band: Croatian
+                   historical linguistics (Damjanović; Moguš, A History
+                   of the Croatian Language, 1995) closes the medieval
+                   period variously, at the turn of the 16th c. with the
+                   first vernacular literature (Marulić's Judita, 1501)
+                   or with the Ottoman wars, and the three dialect bases
+                   do not change stage together. No ISO 639-3 or
+                   Wiktionary code. Consumer: hr-wikisource's medieval
+                   pages, which a consumer dates into it"}
+    varieties:
+      kaj: {name: Kajkavian literary language, kind: dialect, iso: kjv,
+            note: "kajkavski književni jezik: the written language of
+                   northern (civil) Croatia — Zagreb, Varaždin, the
+                   Zagorje and Turopolje — on a Kajkavian dialect base,
+                   from Ivanuš Pergošić's translation of Werbőczy's
+                   Tripartitum (Decretum, Nedelišće 1574) and Antun
+                   Vramec's Kronika (Ljubljana 1578) through the
+                   baroque prose and lexicography of Juraj Habdelić,
+                   Ivan Belostenec (Gazophylacium, 1740) and Andrija
+                   Jambrešić, to the 1830s, when the Illyrian movement
+                   moved the north to the Štokavian standard (Gaj's
+                   Danica switched in 1836). A regional literary
+                   language rather than a stage in time: it ran beside
+                   the Čakavian and Štokavian literatures of the same
+                   centuries, so it is a variety of hr — the reading of
+                   Croatian philology, which counts it one of the three
+                   historical literary languages of the Croats. Other
+                   readings: ISO 639-3 codes it apart as kjv, 'Kaikavian
+                   Literary Language' (type historical; change request
+                   2014-056, adopted 2015-01-12); Glottolog's Kajkavian
+                   (kajk1237) is a language of its own beside
+                   Serbian-Croatian-Bosnian and Čakavian under Western
+                   South Slavic; Wiktionary has kjv as an
+                   etymology-only 'Kajkavian Serbo-Croatian' under sh.
+                   kind: dialect for the dialect base the variety is
+                   written on. Consumer: the Kajkavian works among the
+                   held Croatian texts (coded hrv), which a consumer
+                   reassigns work by work"}
 
   # The West Slavic pair (2026-10-10): Polish and Czech with their
   # historical ladders, on the Wiktionary codes verified that day
@@ -3228,6 +3551,88 @@ anchors:
       kyu: {name: Kyūjitai (pre-reform character forms), script: jpan,
             note: "pre-1946 printings"}
 
+  # ── Ryukyuan (2026-12-23): the family, its northern branch and
+  # Okinawan with its Old Okinawan stage. Codes verified that day against
+  # Wiktionary Module:families/data (jpx-ryu parent jpx; jpx-nry and
+  # jpx-sry parent jpx-ryu), Module:languages/data/exceptional
+  # (jpx-ryu-pro), the SIL code tables (ryu Central Okinawan) and
+  # Glottolog (ryuk1243 > nort3255 > okin1244 > cent2126). Southern
+  # Ryukyuan (jpx-sry) and the other modern languages stay unminted until
+  # a consumer holds them ─────────────────────────────────────────────────
+
+  jpx-ryu:
+    name: Ryukyuan
+    kind: family
+    parent: jpx
+    glottocode: ryuk1243
+    note: "Wiktionary family code (Module:families: jpx-ryu, parent
+           jpx); no ISO 639-5 code. The Japonic languages of the Ryukyu
+           Islands from Amami to Yonaguni, mutually unintelligible with
+           Japanese and with each other across the main divide: Northern
+           Ryukyuan (Amami, Okinawa) and Southern Ryukyuan (Miyako,
+           Yaeyama, Yonaguni), Glottolog's split. The branch separated
+           from mainland Japonic before Old Japanese as attested (it
+           keeps distinctions the Nara texts have merged), so its edge
+           runs to the family, not to ojp; the island settlement that
+           carried it south is commonly dated to the 10th–12th c.
+           (Pellard 2015). Consumers: the Proto-Ryukyuan descendants in
+           held Wiktionary reconstruction pages, and a queued
+           Proto-Ryukyuan shelf (437 words)"
+    stages:
+      pro: {name: Proto-Ryukyuan, mode: reconstructed, ord: 5,
+            wikt: jpx-ryu-pro,
+            note: "the comparative reconstruction behind the modern
+                   Ryukyuan languages and Old Okinawan (Thorpe 1983;
+                   Pellard's work since 2009)"}
+
+  jpx-nry:
+    name: Northern Ryukyuan
+    kind: family
+    parent: jpx-ryu
+    glottocode: nort3255
+    note: "Wiktionary family code (jpx-nry, parent jpx-ryu); Glottolog
+           nort3255 holds Amami (Kikai, Amami-Ōshima, Tokunoshima,
+           Okinoerabu, Yoron) and Okinawa (Kunigami, Central Okinawan).
+           Glottolog's Okinawa node (okin1244) carries no standard code
+           and stays prose. Wiktionary's reconstruction pages list
+           Northern Ryukyuan descendants under the placeholder language
+           code und, so a consumer that names codes from those pages
+           must not take this branch name for und"
+
+  ryu:
+    name: Okinawan
+    parent: jpx-nry
+    glottocode: cent2126
+    note: "ISO 639-3 ryu, reference name Central Okinawan (Glottolog
+           cent2126; Wiktionary 'Okinawan', family jpx-nry): the
+           language of Shuri, Naha and the south of Okinawa Island,
+           the prestige language of the Ryukyu Kingdom (1429–1879).
+           Written from the late 15th and 16th c. in hiragana with
+           Chinese characters, on the royal steles (the Tamaudun stele,
+           1501) and in the Omoro Sōshi; recorded from outside in the
+           Chinese envoys' word lists of the 16th c. (Liuqiu guan
+           yiyu). The later written record — the court's ryūka verse
+           and the kumi odori dramas of the 18th c. — and the spoken
+           language of the 19th and 20th c. carry no settled stage name
+           and stay on the bare anchor. Modern Okinawan is endangered
+           (UNESCO)"
+    stages:
+      old: {name: Old Okinawan, band: [1500, 1700], ord: 10,
+            band_note: "the record of the Omoro Sōshi (its 22 books
+                        compiled 1531, 1613 and 1623) and of the
+                        hiragana steles from 1501, approximate; the
+                        older Omoro songs it collects reach back before
+                        its compilation",
+            note: "the language of the Omoro Sōshi, the royal anthology
+                   of 1,554 omoro songs of the Ryukyu Kingdom, and of the
+                   16th-c. inscriptions — the oldest Ryukyuan text, in
+                   a kana spelling borrowed from mainland Japanese that
+                   underwrites the Okinawan vowel shifts (Serafim and
+                   Shinzato, The Language of the Old-Okinawan Omoro
+                   Sōshi, 2021). No ISO 639-3 or Wiktionary code.
+                   Consumer: the Omoro Sōshi on multilingual Wikisource
+                   (all 22 books; queued)"}
+
   # ── The Turkic ladder (ISO 639-5 family + the literary-continuum
   # chain: Old Turkic → Old Uyghur / Karakhanid → Khwarezmian → Chagatai;
   # Ottoman on its own Oghuz edge; the Kipchak branch below) ─────────────
@@ -3384,9 +3789,11 @@ anchors:
            Doerfer's Altosmanisch): Old Anatolian Turkish, 13th–15th
            c. (staged below — Wiktionary codes it trk-oat, ota's
            ancestor); Middle Ottoman, 16th–18th c.; New Ottoman,
-           19th c. to 1928 — the later two unminted, no consuming
-           code or source tagging them, so post-1500 text stays bare
-           ota"
+           19th c. to 1928 — the later two unminted until 2026-12-23
+           for want of a consuming code, now staged below on the rule
+           that a held language's whole historic ladder is minted
+           ahead of need. No code tags them, so undated post-1500 text
+           stays bare ota and a consumer reaches the stages by date"
     stages:
       old: {name: Old Anatolian Turkish, band: [1200, 1500], ord: 10,
             wikt: trk-oat,
@@ -3408,6 +3815,40 @@ anchors:
                    Oghuz trk-eog) lands here — a stage of the
                    continuing Anatolian Oghuz lineage, the ohu → hu:old
                    shape"}
+      mid: {name: Middle Ottoman, band: [1500, 1839], ord: 20,
+            band_note: "Orta Osmanlı Türkçesi, the 16th c. to the
+                        Tanzimat: Kerslake's Middle Ottoman (in Johanson
+                        & Csató, The Turkic Languages, 1998) runs
+                        through the 18th c.; the Turkish handbooks'
+                        Classical Ottoman (Klasik Osmanlıca) runs to the
+                        Tanzimat edict (1839), the seam the band takes;
+                        approximate",
+            note: "Classical Ottoman: the Persianized written norm of
+                   the empire at its height — the divan poetry of
+                   Bâkî, Fuzûlî and Nef'î, the chancery's inşâ prose,
+                   Evliya Çelebi's Seyahatnâme and Kâtib Çelebi's
+                   encyclopaedic works, Nâbî and Nedîm — beside the
+                   plainer Turkish of the folk and dervish poets.
+                   Printing in
+                   Ottoman begins with İbrahim Müteferrika's press
+                   (1729). No ISO 639-3 code, no Glottocode, no
+                   Wiktionary code. Minted ahead of any consumer"}
+      new: {name: New Ottoman, band: [1839, 1928], ord: 30,
+            band_note: "Yeni Osmanlı Türkçesi, from the Tanzimat (1839)
+                        and the rise of the press (Takvim-i Vekâyi 1831,
+                        the private newspapers from the 1860s) to the
+                        Latin-script law of 1928 that closes the
+                        anchor; approximate — Kerslake opens New Ottoman
+                        with the 19th c.",
+            note: "the written language reshaped by journalism,
+                   translation and Western-oriented literature: the
+                   Tanzimat writers (Şinasi, Namık Kemal, Ziya Paşa),
+                   the simplification debates and the 'Yeni Lisan'
+                   movement of 1911, and the language of the late
+                   empire's administration and of the early Republic
+                   before the alphabet reform. No ISO 639-3 code, no
+                   Glottocode, no Wiktionary code. Minted ahead of any
+                   consumer"}
 
   # ── Kipchak (Northwest Turkic): the family node, its Ponto-Caspian
   # subgroup, and the historical and Hebrew-script members ────────────────
@@ -3531,9 +3972,53 @@ anchors:
 
   # ── Mongolic and Tungusic (ISO 639-5 families, one anchor each) ───────────
 
+  qfa-xgs:
+    name: Serbi-Mongolic
+    kind: family
+    glottocode: mong1349
+    note: "Wiktionary family code (Module:families: qfa-xgs, root,
+           holding xgn Mongolic and qfa-xgx Para-Mongolic); no ISO 639-5
+           code. Janhunen's term for Mongolic together with the
+           extinct Para-Mongolic languages of the Xianbei succession,
+           of which Khitan alone is attested in its own script;
+           Glottolog's 'Mongolic-Khitan' (mong1349) is the same clade
+           with Khitan and Mongolic as its two members. Para-Mongolic
+           (qfa-xgx) has no member here beyond Khitan and stays prose.
+           Larger groupings (Altaic, Transeurasian) stay claims, no
+           edge. Minted 2026-12-23 with zkt; xgn re-wired from a root
+           to this node"
+
+  zkt:
+    name: Khitan
+    parent: qfa-xgs
+    glottocode: kita1247
+    band: [920, 1200]
+    band_note: "the written record, approximate: from the large script
+                (920) and the small script (c. 925) created under the
+                Liao founder Abaoji to the last Khitan-script texts of
+                the Jin dynasty, which abolished the script in 1191"
+    note: "ISO 639-3 zkt, reference name Kitan (type historical);
+           Wiktionary 'Khitan' (qfa-xgx, Para-Mongolic); Glottolog
+           kita1247 under Mongolic-Khitan. The language of the Khitan
+           (Qidan) people and of the Liao empire (907–1125) of north
+           China and Manchuria, written in two scripts of its own: the
+           large script (ISO 15924 Kitl), largely logographic, and the
+           small script (Kits, in Unicode since 13.0), partly
+           phonographic. Neither is fully deciphered; readings rest on
+           the bilingual Chinese–Khitan inscriptions (the Langjun
+           inscription of 1134 among them) and on Kane's and Kara's
+           work. The corpus is chiefly funerary epitaphs of the Liao
+           nobility (some forty small-script and a smaller number of
+           large-script texts), with mirror and seal legends. The
+           language is not Mongolic proper but a sister of the
+           Mongolic family (Janhunen; Vovin), hence the edge to the
+           Serbi-Mongolic node. Consumer: the Khitan small-script texts
+           on multilingual Wikisource (eight texts, queued)"
+
   xgn:
     name: Mongolic
     kind: family
+    parent: qfa-xgs
     stages:
       pro: {name: Proto-Mongolic, mode: reconstructed, ord: 5, wikt: xgn-pro,
             note: "Corpus: starling-monget (2,174 etymologies, EDAL's
@@ -3542,7 +4027,8 @@ anchors:
            were minted 2026-11-02 for their dictionary and scan-shelf
            consumers; an open Classical Mongolian running-text corpus is
            still not found (censused 2026-09-28, re-confirmed
-           2026-11-02)"
+           2026-11-02). Parent qfa-xgs (Serbi-Mongolic) since
+           2026-12-23, the node that also holds Khitan (zkt)"
 
   xng:
     name: Middle Mongol
@@ -3617,18 +4103,98 @@ anchors:
     note: "ISO 639-5 (code glossed 'Tungus languages'). Family node;
            the modern members stay unminted until consumers arrive"
 
+  tuw-jrc:
+    name: Jurchenic (Manchu-Jurchen)
+    kind: family
+    parent: tuw
+    glottocode: manc1250
+    note: "Wiktionary family code (Module:families: tuw-jrc 'Jurchenic',
+           alias Manchuric, parent tuw); no ISO 639-5 code. Glottolog's
+           Manchu-Jurchen (manc1250) holds Jurchen beside Manchu-Xibe
+           (manc1251: Manchu and Xibe). The southern Tungusic branch of
+           the Jurchen peoples of Manchuria. Minted 2026-12-23 with juc;
+           mnc re-wired from tuw to this node (the most-specific
+           ancestor on record)"
+
+  juc:
+    name: Jurchen
+    parent: tuw-jrc
+    glottocode: jurc1239
+    band: [1119, 1526]
+    band_note: "the written record, approximate: from the Jurchen large
+                script promulgated under the Jin dynasty (1119; a small
+                script followed in 1138) to the last datable texts of
+                the Ming period — the Yongning Temple stele at Tyr on the
+                Amur (1413) and the Jurchen letters and glossary of the
+                Ming Bureau of Translators (the latest of the 16th c.)"
+    note: "ISO 639-3 juc (type historical, change request 2022-007);
+           Wiktionary 'Jurchen' (tuw-jrc; Wiktionary gives it as the
+           ancestor of Manchu); Glottolog jurc1239 under Manchu-Jurchen.
+           The language of the Jurchen founders of the Jin dynasty
+           (1115–1234), written in a script of its own modelled on
+           Chinese and Khitan characters (ISO 15924 Jurc; not yet in
+           Unicode). Attested in a small number of inscriptions (the
+           Da Jin deshengtuo stele of 1185 among them), in fragments,
+           and in the Ming Nüzhen yiyu: the Jurchen–Chinese glossary
+           and memorials of the Bureau of Translators (Huayi yiyu
+           series), whose Chinese-character transcriptions are the main
+           key to its sound (Kiyose 1977; Kane, The Sino-Jurchen
+           Vocabulary of the Bureau of Interpreters, 1989). Manchu continues a Jurchen dialect of the
+           Ming period rather than the Jin literary language, so the
+           two hang side by side on tuw-jrc and no edge runs from one
+           to the other (Glottolog's reading; Wiktionary's ancestor
+           link is the looser one). Consumer: the Jurchen glossary
+           (女真館譯語) of the queued Huayi yiyu pages on Chinese
+           Wikisource, Jurchen words in Chinese-character
+           transcription"
+
   mnc:
     name: Manchu
-    parent: tuw
-    band: [1600, 1950]
-    band_note: "the Old Manchu records (Fe Dangse era) through the
-                Qing chancery tradition's end, approximate"
+    parent: tuw-jrc
+    glottocode: manc1252
+    band: [1599, 1950]
+    band_note: "the written record, approximate: from the Manchu
+                script's adoption under Nurhaci (1599) through the Qing
+                chancery tradition's end; the start was 1600 until the
+                stages were minted 2026-12-23"
     note: "the Qing dynastic language — vertical script adapted from
            Mongolian; the empire's bilingual chancery left an enormous
-           documentary corpus, almost all still image-only. Consumers:
-           kaikki extract (3,207 senses) now; the annotated 滿文老檔
-           and the curated e-text collections are ask-gated (censused
-           2026-09-28)"
+           documentary corpus, almost all still image-only. Parent
+           re-wired 2026-12-23 from tuw to tuw-jrc (Manchu-Jurchen),
+           minted with Jurchen (juc), and the written ladder minted as
+           two stages: Old Manchu, in the undotted script, and Classical
+           Manchu after Dahai's reform; the spoken Manchu of the last
+           villages (Sanjiazi) and Xibe (ISO sjo) stay unminted.
+           Consumers: kaikki extract (3,207 senses) now; the annotated
+           滿文老檔 and the curated e-text collections are ask-gated
+           (censused 2026-09-28)"
+    stages:
+      old: {name: Old Manchu, band: [1599, 1632], ord: 10,
+            band_note: "from the script's adoption (1599, Erdeni and Gagai
+                        under Nurhaci) to Dahai's reform adding dots and
+                        circles (1632); approximate — the reformed
+                        spelling spread over the following years",
+            note: "the Manchu of the 'script without dots and circles'
+                   (tongki fuka akū hergen), which wrote the Mongolian
+                   letters without distinguishing several Manchu
+                   sounds: the language of the archives of Nurhaci's
+                   and Hong Taiji's state, kept as the Old Manchu
+                   Archives (滿文原檔, 1607–1636), whose 18th-c. recopies
+                   in both scripts are the 滿文老檔. Consumers: the queued
+                   transcriptions of both archives (MANROTO; the
+                   Old Manchu Archives' Markdown transcription)"}
+      cls: {name: Classical Manchu, band: [1632, 1912], ord: 20,
+            band_note: "from Dahai's reform (1632) to the fall of the
+                        Qing (1912), approximate — the written norm of
+                        the dynasty's chancery, translation bureau and
+                        printing",
+            note: "the written language of the Qing state: the
+                   chancery's memorials and edicts, the translation of
+                   the Chinese classics and the Buddhist canon (the
+                   Manchu Kanjur, 1773–1790), the imperial
+                   dictionaries (Han-i araha manju gisun-i buleku
+                   bithe, 1708; the Pentaglot), and the court's
+                   multilingual inscriptions"}
 
   non:
     name: Old Norse
@@ -4442,8 +5008,9 @@ anchors:
                         Krishnamurti 2003, The Dravidian Languages): Old
                         Telugu from the first full Telugu inscription —
                         the Renāṭi Cōḷa Erragudipāḍu/Kalamalla record
-                        (~575) — to ~1100; Middle Telugu 1100–1600 and
-                        Modern Telugu thereafter are not minted. Overlaps
+                        (~575) — to ~1100; Middle Telugu 1100–1600 is
+                        te:mid, Modern Telugu thereafter the bare anchor's
+                        open end. Overlaps
                         te:cls (from 1000) by design: cls is a register
                         stage, old the epigraphic period language",
             note: "the pre-Nannaya inscriptional language — Renāṭi Cōḷa and
@@ -4480,6 +5047,29 @@ anchors:
                    pre-1800 poets (Nannaya, Tikkana, Errāpragaḍa, Śrīnātha,
                    Pōtana, Pālkuriki Sōmanātha, Molla, Kūcimañci Timmana …)
                    in their 1891–1930 Madras prints, ~533 pages"}
+      mid: {name: Middle Telugu, band: [1100, 1600], ord: 15,
+            band_note: "Krishnamurti's periodization (Krishnamurti 1998,
+                        'Telugu', in Steever ed., The Dravidian Languages;
+                        Krishnamurti 2003): Middle Telugu from ~1100 to
+                        ~1600, between te:old and Modern Telugu;
+                        approximate. Overlaps te:cls by design, as te:old
+                        does: cls is the register, mid the period
+                        language",
+            note: "the period language of the Kākatīya, Reḍḍi and
+                   Vijayanagara centuries as the inscriptions and the
+                   less Sanskritized writing show it — the Kākatīya and
+                   Vijayanagara stone and copper-plate record, the
+                   dvipada poetry of Pālkuriki Sōmanātha (13th c.) and
+                   the padam of Annamācārya (15th c.) — whose spoken developments the kāvya
+                   norm of te:cls holds back; Krishnamurti dates the
+                   period's sound and grammatical changes from the
+                   dated inscriptions. Minted on the rule that a staged
+                   language carries its whole historic ladder
+                   (2026-12-23), until then named in te:old's band note
+                   as unminted. No ISO 639-3 code, no Glottocode, no
+                   Wiktionary code. A dated text claims te:mid as the
+                   period language or te:cls as the register, never
+                   both by default"}
 
   kn:
     name: Kannada
@@ -4558,18 +5148,53 @@ anchors:
     note: "ISO 639-1 (639-3 oss aliases here). The Eastern Iranian language
            of North and South Ossetia, the sole living descendant of the
            Scytho-Sarmatian–Alanic line (Glottolog: Iranian > Sogdic-Ossetic
-           > Ossetic). Parents ira DIRECTLY: its medieval ancestor Alanic
-           (Wiktionary xln — the Zelenchuk inscription, 10th–12th c.; the
-           Alanic phrases in Tzetzes' Theogony, 12th c.; 45 etymon edges in
-           the kaikki Ossetian extract) stays PROSE — no xln node is minted,
-           no consumer holds an Alanic text; the Eastern Iranian / Sogdic-
-           Ossetic intermediates stay prose likewise. Two literary
+           > Ossetic). Parents ira DIRECTLY; the Eastern Iranian / Sogdic-
+           Ossetic intermediates stay prose. Its medieval ancestor, Alanic
+           or Old Ossetic, is the stage os:old (minted 2026-12-23; until
+           then prose here, 'no consumer holds an Alanic text', now
+           minted on the rule that a held language's whole historic
+           ladder is minted ahead of need): a stage rather than an
+           anchor because Glottolog's Ossetic (osse1245) holds exactly
+           Old Ossetic and Modern Ossetic (osse1243, this anchor's
+           crosswalk), with the Jassic of medieval Hungary already among
+           Digor's dialects — one lineage, the ohu → hu:old shape. Two literary
            varieties: Iron (iron1242, ISO oss — the standard) and Digor
            (digo1242), both in the kaikki extract (Digor forms labelled),
            deliberately unminted until a consumer separates them. Written
            from the 18th c. (the 1798 catechism, Cyrillic-based; Sjögren's
            1844 grammar, Kosta Khetagurov's verse). Consumers: kaikki
            Ossetian (913 records) and 59 descendant reflexes"
+    stages:
+      old: {name: Old Ossetic (Alanic), band: [100, 1300], ord: 10, iso: oos,
+            band_note: "the Alanic period as dated in the descriptive
+                        literature (Dodykhudoeva, 'The socio-linguistic
+                        situation and state of research of the Ossetic
+                        language'): from the Alans' appearance on the
+                        steppe in the 1st c. CE to the Mongol conquest of
+                        Alania in the 13th c.; approximate — the written
+                        record falls in its last centuries",
+            note: "the language of the medieval Alans, continuing the
+                   Sarmatian dialects of Scytho-Sarmatian (Bielmeier's
+                   'Sarmatisch-Alanisch-Jassisch-Altossetisch', the
+                   label Glottolog gives the node) and ancestral to
+                   Iron and Digor. Attestation: the Zelenchuk gravestone
+                   inscription in Greek letters (10th c.; Zgusta, The
+                   Old Ossetic Inscription from the River Zelenčuk,
+                   1987), the Alanic greeting formulas in the epilogue
+                   of Tzetzes' Theogony (12th c.), marginal glosses in
+                   Greek liturgical books, and personal names in Greek
+                   and Latin sources; the Jassic
+                   glossary of 1422 is a later Alanic dialect of
+                   Hungary (Glottolog files Jassic, ysc, under Digor).
+                   ISO 639-3 codes the period twice: oos Old Ossetic and
+                   xln Alanic, both historical; Glottolog oldo1234 (Old
+                   Ossetic, iso oos); Wiktionary keeps xln Alanic as the
+                   full language (under Sarmatian, xsc-sar) with oos Old
+                   Ossetic and its Early and Late halves (oos-ear,
+                   oos-lat) as etymology-only varieties of it. Both ISO
+                   codes and the Wiktionary sub-codes land here through
+                   the codemap. Consumers: the 45 etymon edges of the
+                   kaikki Ossetian extract that cite xln"}
 
   inc-dar:
     name: Dardic
@@ -4651,7 +5276,10 @@ anchors:
            Marathi inscriptions (mar-Latn) in the consuming library's
            South Indian epigraphy, from the Maratha-period volumes (bare
            anchor), and GRETIL's Jñāneśvarī (mr:old). Middle Marathi
-           (1350–1800) stays unminted — no consumer"
+           (1350–1800), unminted here until 2026-12-23 for want of a
+           consumer, is the stage mr:mid: the registry now mints a held
+           language's whole historic ladder ahead of need. Modern
+           Marathi, from c. 1800, is the bare anchor's open end"
     stages:
       old: {name: Old Marathi, band: [1000, 1350], ord: 10, iso: omr,
             band_note: "the Yādava-era language, approximate: from the first
@@ -4672,6 +5300,30 @@ anchors:
                    and the Wiktionary descent trees, whose omr nodes (930
                    held rows across the Prakrit and Indic shelves) ride the
                    codemap omr row"}
+      mid: {name: Middle Marathi, band: [1350, 1800], ord: 20,
+            band_note: "the three-stage division of Marathi used in the
+                        histories of the language (Old Marathi to c.
+                        1350, Middle Marathi c. 1350–1800, Modern
+                        Marathi after; the seams of this registry's own
+                        mr:old band and of Glottolog's Old-Modern
+                        Marathi split): from the fall of the Yādava
+                        kingdom and the Deccan Sultanate conquest to
+                        the beginning of Marathi print and grammar
+                        under the Serampore mission (Carey's grammar
+                        1805, New Testament 1811); approximate",
+            note: "Madhyayugīn Marāṭhī: the written language of the
+                   Bahmanī and Deccan Sultanate centuries (1350–1600s),
+                   when Marathi became the language of revenue and
+                   village administration and took a large Persian
+                   vocabulary, and of the Maratha state and the Peshwas:
+                   Eknāth's Bhāgavata (16th c.), Tukārām's abhaṅga and
+                   Rāmdās's Dāsbodh (17th c.), the paṇḍit poets
+                   (Mukteśvar, Vāman Paṇḍit, Moropant), the bakhar
+                   chronicles and the vast Modi-script record of deeds
+                   and correspondence. Glottolog's Old-Modern Marathi
+                   node (under Marathi-Konkani) splits only Old Marathi
+                   (oldm1244) and Modern Marathi; no ISO 639-3 code,
+                   no Wiktionary code. Minted ahead of any consumer"}
 
   si:
     name: Sinhala
@@ -4885,9 +5537,38 @@ anchors:
            the lontar palm-leaf tradition carries Balinese and Kawi
            literature in Balinese script to the present. Corpus:
            ban-wikisource (542 Balinese-script manuscripts / 18,374
-           page passages + 5 romanized Leiden copies); Old Balinese
-           stays unminted — the manuscript corpus is the living
-           literary language, declared coarse"
+           page passages + 5 romanized Leiden copies), claimed on the
+           bare anchor — the manuscript corpus is the living literary
+           language. Old Balinese, which this note left unminted for
+           want of a consumer, is minted as ban:old (2026-12-23): the
+           registry now mints the whole historic ladder of a held
+           language ahead of need"
+    stages:
+      old: {name: Old Balinese, band: [882, 1050], ord: 10,
+            band_note: "the dated inscriptional record as compiled by
+                        Goris (Prasasti Bali, 1954): from the Sukawana
+                        A I edict (Śaka 804, 882 CE) to the last records
+                        in Balinese of c. 1050 (Trunyan C, 1049), after
+                        which Old Javanese is the language of the
+                        court's charters (Granoka, 'Telaah diakronik
+                        bahasa Bali', Linguistik Indonesia 41, 2022)",
+            note: "the language of the royal edicts of Bali's
+                   Warmadewa-era kings, issued to village communities on
+                   copper plates — Sukawana A I (882), Bebetin A I (896),
+                   Trunyan, Sembiran and the others in Goris's corpus —
+                   written in the early Kawi (Old Balinese) script, with
+                   a Sanskrit share that falls from some 29% of the
+                   vocabulary in the first edict to under 10% by the
+                   mid-11th c. Old Javanese then replaces it in the
+                   charters, while Balinese continues in speech and
+                   resurfaces in writing in the lontar tradition. Some
+                   3,000 Old Balinese words are recorded (Goris's word
+                   list; the Old Balinese–Indonesian dictionary of
+                   Granoka et al., 1985); about a fifth have no modern
+                   equivalent, and the absence of the modern speech
+                   levels is the clearest difference from Balinese.
+                   No ISO 639-3 code, no Glottocode, no Wiktionary
+                   code. Minted ahead of any consumer"}
 
   sas:
     name: Sasak
@@ -6264,7 +6945,9 @@ anchors:
   # Mordvinic, Mari, Permic, Hungarian, Mansi, Khanty, Samoyedic; the
   # intermediate Finno-Ugric / Finno-Permic / Finno-Volgaic groupings are
   # contested and recorded as prose, never edges. Minted with the first
-  # held members ─────────────────────────────────────────────────────────
+  # held members; the remaining branches (Mordvin, Mari, Permic,
+  # Ob-Ugric, Samoyedic) and the small Finnic and Sámi languages joined
+  # on 2026-12-23 ──────────────────────────────────────────────────────
 
   urj:
     name: Uralic
@@ -6273,8 +6956,11 @@ anchors:
     note: "ISO 639-5 urj. No parent edge: the Uralic family has no
            established external relative (Uralo-Altaic, Indo-Uralic and
            Uralo-Yukaghir stay hypotheses — prose, never edges, the
-           qfa-kor discipline). Corpus: none held at family grain; the
-           Finnic anchors are its first members"
+           qfa-kor discipline). Members: urj-fin, smi, urj-mdv, chm,
+           urj-prm, hu, kca, mns, syd (complete at branch grain since
+           2026-12-23). ISO 639-2/5 fiu (Finno-Ugrian) folds here in the
+           codemap. Corpus: none held at family grain; the Finnic
+           anchors are its first members"
     stages:
       pro: {name: Proto-Uralic, mode: reconstructed, ord: 5, wikt: urj-pro}
 
@@ -6283,8 +6969,10 @@ anchors:
     kind: family
     parent: urj
     glottocode: finn1317
-    note: "Wiktionary's family code urj-fin (Baltic-Finnic). Finnish,
-           Estonian, Karelian, Veps, Votic, Ingrian, Livonian; the Finnic–
+    note: "Wiktionary's family code urj-fin (Baltic-Finnic). Finnish
+           (with Meänkieli and Kven), Estonian (with South Estonian as
+           et/vro), Karelian, Livvi, Ludian, Veps, Ingrian, Votic,
+           Livonian; the Finnic–
            Saami tie (\"Finno-Saamic\") is not drawn as an edge. Parent is
            urj directly per Glottolog's flat Uralic; Glottolog's own
            internal nesting (Coastal Finnic > Neva > North/Central Finnic)
@@ -6299,13 +6987,37 @@ anchors:
     note: "North Finnic. Written from Mikael Agricola's Abckiria (1543) —
            the literary language rests on the south-western dialects of
            Turku, with eastern features admitted through the 19th c. Kotus'
-           periodization: Old Literary Finnish (vanha kirjasuomi) 1540–1810,
-           Early Modern Finnish (varhaisnykysuomi) 1810–1880 (deliberately
-           unminted until a consumer holds it), Modern Finnish from 1880 —
-           the bare anchor's open end. Corpus: VKS (Vanhan kirjasuomen
-           korpus) — 4,133,202 tokens / 134 text files, 1543–1810; 1,620
-           Wiktionary descendant reflexes (Häkkinen, Kehittyvä kieli, 1994)"
+           periodization: Early Finnish (varhaissuomi) before 1540, Old
+           Literary Finnish (vanha kirjasuomi) 1540–1810, Early Modern
+           Finnish (varhaisnykysuomi) 1810–1880, Modern Finnish from 1880
+           — the bare anchor's open end. The historic ladder is minted
+           whole (2026-12-23). Daughters: Meänkieli (fit) and Kven (fkv),
+           the Peräpohja-dialect varieties of Sweden and Norway. Corpus:
+           VKS (Vanhan kirjasuomen korpus) — 4,133,202 tokens / 134 text
+           files, 1543–1810; 1,620 Wiktionary descendant reflexes
+           (Häkkinen, Kehittyvä kieli, 1994)"
     stages:
+      early: {name: Early Finnish, band: [null, 1540], ord: 5,
+              band_note: "varhaissuomi: the pre-literary period before the
+                          first wholly Finnish texts of the 1540s; the
+                          start is left open (separate Finnic languages
+                          are spoken of from c. 500 CE, Finnish place
+                          names are recorded from the 13th c.)",
+              note: "known from thousands of Finnish names and words in
+                     Latin and Swedish records (court rolls, cadastres),
+                     the first whole sentence in a German manuscript of
+                     the 1470s ('Mÿnna thachton gernast spuho somen
+                     gelen…', 'I would gladly speak Finnish, but I
+                     cannot'), and the pre-Agricolan texts — the
+                     fragment in the Uppsala gospel book (the oldest
+                     manuscript holding Finnish text), the Westh codex,
+                     the Uppsala codex. Periodization as in
+                     fi.wikipedia's Suomen kielen historia (read
+                     2026-12-23), after Lehikoinen & Kiuru, Kirjasuomen
+                     kehitys (1991) and Lehtinen, Kielen vuosituhannet
+                     (2007). Minted ahead of any consumer so that the
+                     anchor's historic ladder is whole; nothing held
+                     dates inside the band"}
       old: {name: Old Literary Finnish, band: [1540, 1810], ord: 10,
             band_note: "Kotus' vanha kirjasuomi — Agricola's first prints
                         (1543) to the end of Swedish rule (1809) and the
@@ -6316,6 +7028,64 @@ anchors:
                    Swedish realm's laws and decrees in Finnish, sermons,
                    almanacs and Lizelius' first Finnish newspaper (1775–76).
                    Corpus: VKS — every text inside the band"}
+      emod: {name: Early Modern Finnish, band: [1810, 1880], ord: 20,
+             band_note: "Kotus' varhaisnykysuomi as its corpus states it
+                         (written Finnish 'mostly from the years between
+                         1810 and 1880'); the handbook variant 1820–1870
+                         (Lehikoinen & Kiuru) draws the same period
+                         tighter",
+             note: "the decades in which Finnish became a language of
+                    learning and administration under the Grand Duchy:
+                    the Finnish Literature Society (1831), Lönnrot's
+                    collecting journeys and the Old Kalevala (1835), the
+                    coining of an administrative and scholarly
+                    vocabulary (Lönnrot, Roos, Schildt-Kilpinen,
+                    Hannikainen), the language ordinance of 1863, and
+                    the close with Kivi's Seitsemän veljestä (1870), by
+                    which time Finnish schooling, press and theatre were
+                    established (fi.wikipedia, Suomen kielen historia,
+                    read 2026-12-23). Corpus: Varhaisnykysuomen korpus (Kotus,
+                    through Kielipankki's Korp, public, EUPL 1.1), the
+                    Korp route the held VKS uses; Rapola's vocabulary of
+                    nineteenth-century Finnish"}
+
+  fit:
+    name: Meänkieli
+    parent: fi
+    glottocode: torn1244
+    note: "ISO 639-3 fit (reference names Tornedalen Finnish,
+           Meänkieli); Wiktionary fit under urj-fin with ancestors fi.
+           The Finnic speech of the Torne valley and Norrbotten in
+           Sweden (estimates 30,000–70,000 speakers), a recognised
+           national minority language of Sweden since 2000. On
+           linguistic grounds a group of northern Peräpohja dialects
+           of Finnish, separated from Finland's by the 1809 border and
+           shaped since by Swedish; its separate standing is historical
+           and sociolinguistic, its mutual intelligibility with Finnish
+           high. The edge runs to fi accordingly (Wiktionary's
+           ancestor; Glottolog's Nuclear Finnish holds Finnish, Kven
+           and Meänkieli together), the lineage being the Finnish
+           dialect continuum, not the literary language. Written
+           Meänkieli dates from the 1970s (school materials from 1977;
+           grammars by Kenttä & Pohjanen 1996 and Söderholm 2014,
+           2017). Read: en.wikipedia 'Meänkieli' and Glottolog,
+           2026-12-23. Corpus to come: GiellaLT's Meänkieli corpus"
+
+  fkv:
+    name: Kven
+    parent: fi
+    glottocode: kven1236
+    note: "ISO 639-3 fkv (reference name Kven Finnish); Wiktionary fkv
+           (Kven) under urj-fin with ancestors fi. The Finnic speech of
+           the Kvens of northern Norway (Troms and Finnmark; Porsanger,
+           Storfjord), descended from 17th–19th-c. migration out of
+           northern Sweden and Finland; close to Meänkieli and the
+           Peräpohja dialects of Finnish; a recognised minority
+           language of Norway since 2005, with a written standard
+           built since. The edge runs to fi as for fit (Glottolog's
+           Nuclear Finnish). Read: en.wikipedia 'Kven language' and
+           Glottolog, 2026-12-23. Corpus to come: SIKOR's Kven corpus
+           (182,697 tokens, CC BY 3.0), GiellaLT's Kven corpus"
 
 
   krl:
@@ -6330,20 +7100,170 @@ anchors:
            tradition begins only in the 19th century (Gospel
            translations from 1804). No stage is minted. Corpus: the one
            birchbark letter (birchbark)"
+
+  # ── The small Finnic languages (2026-12-23). Each hangs from urj-fin
+  # directly, the family note's flat reading; Glottolog's internal nesting
+  # is quoted per node as prose. ISO 639-3 and Wiktionary share every code
+  # here, so no codemap row is needed (identity) ─────────────────────────
+
+  olo:
+    name: Livvi
+    parent: urj-fin
+    glottocode: livv1243
+    note: "ISO 639-3 olo (reference name Livvi; read on
+           iso639-3.sil.org 2026-12-23); Wiktionary olo under urj-fin.
+           Olonets Karelian, between Lakes Ladoga and Onega north of the
+           Svir; the Russian tradition and much of the Finnish count it
+           a main dialect (supradialect) of Karelian, ISO and Glottolog
+           a language of its own — Glottolog nests it with Ludian and
+           Veps in East Ladoga (Finnic > Coastal Finnic > Neva > North
+           Finnic > Ladogan > East Ladoga), Karelian proper standing
+           beside East Ladoga within Ladogan, so the edge does not run to
+           krl. Recorded in Pallas' comparative vocabulary (1786–89) and
+           described by Genetz (1884); written in a Latin alphabet
+           whose ü became y in 2007. Corpus to come: the VepKar open
+           corpus of Veps and Karelian, the Universal Dependencies Livvi
+           treebank, GiellaLT's Livvi corpus and Livvi–Russian
+           dictionaries"
+
+  lud:
+    name: Ludian
+    parent: urj-fin
+    glottocode: ludi1246
+    note: "ISO 639-3 lud; Wiktionary lud (Ludian) under urj-fin. Ludic,
+           on the south-western shore of Lake Onega: transitional
+           between Livvi and Veps — Karelian-like diphthongs (*pää >
+           piä) beside Veps-like loss of consonant gradation; the
+           Finnish tradition reads it as a transitional dialect area,
+           the Russian as Karelian, ISO and Glottolog as a language
+           (Glottolog's East Ladoga, beside Livvi and Veps). Three
+           dialect groups (Northern, Central, Southern). Its record is
+           the field record: Ojansuu, Kujola and Kalima's samples (1934)
+           and Virtaranta's Lyydiläisiä tekstejä I–VI (1963–94); a
+           written language from 1989 (the first poems in Carelia; the
+           primer of 2003). Read: en.wikipedia 'Ludic language' and
+           Glottolog, 2026-12-23. Corpus to come: the Ludian songs of
+           the Old Poems of the Finnish People (SKVR), VepKar, the
+           Wiktionary Ludian lexicon"
+
+  vep:
+    name: Veps
+    parent: urj-fin
+    glottocode: veps1250
+    note: "ISO 639-3 vep; Wiktionary vep under urj-fin. The easternmost
+           surviving Finnic language, between Lakes Onega, Ladoga and
+           Beloye (Karelia, Leningrad and Vologda oblasts), in three
+           dialects (Northern, Central, Southern); archaic in places
+           and innovative in others (no consonant gradation, vocalised
+           syllable-final *l, an enlarged local-case system).
+           Glottolog: East Ladoga with Livvi and Ludian. Described by
+           Lönnrot (1853) and Ahlqvist (1861), Kettunen's grammar
+           (1943); written in Latin script, with schoolbooks in the
+           1930s and again from 1989. Novgorod birchbark letter 292 is
+           read by some as closest to Veps — the registry files it
+           under krl, where its note stands. Read: en.wikipedia 'Veps
+           language' and Glottolog, 2026-12-23. Corpus to come: VepKar,
+           the Universal Dependencies Veps treebank, GiellaLT's Veps
+           corpus and Russian–Veps dictionary, the Wiktionary Veps
+           lexicon"
+
+  izh:
+    name: Ingrian
+    parent: urj-fin
+    glottocode: ingr1248
+    note: "ISO 639-3 izh; Wiktionary izh under urj-fin. Izhorian, the
+           Finnic language of the Orthodox Izhorians of Ingria (around
+           70 speakers left) — not the Ingrian dialect of Finnish that
+           Lutheran settlers brought after 1617. Northern Finnic;
+           Glottolog places it in Ladogan beside Karelian and East
+           Ladoga. Dialects Soikkola, Hevaha (extinct), Oredezhi
+           (extinct) and Lower Luga, the last shaped by Votic. First
+           recorded in Pallas' vocabulary; Porkka's grammar (1885) came
+           out of the collecting of Ingrian song; a school language
+           1932–37 (Junus' literary norm of 1936). Read: en.wikipedia
+           'Ingrian language' and Glottolog, 2026-12-23. Corpus to
+           come: the Ingrian songs of SKVR (the Old Poems of the Finnish
+           People), the Wiktionary Ingrian lexicon (10,843 senses)"
+
+  vot:
+    name: Votic
+    parent: urj-fin
+    glottocode: voti1245
+    note: "ISO 639-3 vot (also 639-2); Wiktionary vot under urj-fin.
+           The Finnic language of the Vots of western Ingria, now spoken
+           in two villages of Kingisepp district (21 native speakers in
+           the 2020–21 census). Closest to Estonian — Glottolog's Central
+           Finnic with Estonian — and held by Viitso and Alvre to come
+           from north-eastern dialects of ancient Estonian; Ariste dates
+           its separation to about the 6th century. Dialects: West and
+           East Votic, the Kreevin enclave in Latvia (descendants of
+           15th-c. war captives; last recorded 1846) and the mixed
+           Kukkuzi (Wiktionary's urj-kuk, ancestor vot). Described by
+           Sjögren (1833) and Ahlqvist (1856); a first grammar in the
+           1920s (Tsvetkov), the current Latin alphabet of 2004. Read:
+           en.wikipedia 'Votic language' and Glottolog, 2026-12-23.
+           Corpus to come: the Votic songs of SKVR, GiellaLT's
+           Votic–Russian dictionary, the Wiktionary Votic lexicon"
+
+  liv:
+    name: Livonian
+    parent: urj-fin
+    glottocode: livv1244
+    note: "ISO 639-3 liv (reference name Liv); Wiktionary liv
+           (Livonian) under urj-fin. The Finnic language of the Gulf of
+           Riga's shores — the Courland coast of Kurzeme and, until the
+           19th c., the Salaca valley — some 30,000 speakers in the 13th
+           c., about 2,000 in the 19th; its last native speaker of the
+           old community died in 2013 and it lives on in revival.
+           Glottolog places it directly under Coastal Finnic, beside
+           Central and North Finnic (dialects Courland and Salaca).
+           Recorded from the 19th c. (Sjögren's grammar and dictionary,
+           ed. Wiedemann, 1861); a written language of the inter-war
+           Latvian republic. Read: en.wikipedia 'Livonian language' and
+           Glottolog, 2026-12-23. Corpus to come: the University of
+           Tartu Livonian corpus (116,531 words of written collections,
+           19th–20th c., CC BY 4.0), GiellaLT's Latvian–Livonian and
+           Finnish–Livonian dictionaries, Livonian parallel sentences"
   et:
     name: Estonian
     parent: urj-fin
     glottocode: esto1258
     note: "South Finnic (Tallinn-based North Estonian is the standard; the
-           South Estonian Võro-Seto tradition is a variety, deliberately
-           unminted until a consumer holds it; Glottolog's ISO is ekk,
-           Standard Estonian — the est macrolanguage aliases here). Written
-           from the 1520s–30s (the Kullamaa prayers c. 1524–32, the
-           Wanradt–Koell catechism of 1535); the first full Bible in North
-           Estonian 1739. Corpus: vakk (the Old Written Estonian corpus,
-           live in the library since 2026-10-21, et:old staged by
-           date-band inference); 1,139 Wiktionary descendant reflexes"
+           South Estonian tradition is the variety et/vro, minted
+           2026-12-23 — see its note; Glottolog's ISO is ekk, Standard
+           Estonian — the est macrolanguage, whose members ISO lists as
+           ekk and vro, aliases here). Written from the 1520s–30s (the
+           Kullamaa prayers c. 1524–32, the Wanradt–Koell catechism of
+           1535); the first full Bible in North Estonian 1739. The
+           historic ladder is minted whole (2026-12-23): the
+           pre-literary Old Estonian of the 13th-c. records, then the
+           Old Written Estonian of the prints; the later literary
+           history (the 1739 Bible's common North Estonian norm, Ahrens'
+           new orthography of the 19th c., the 20th-c. language reform)
+           carries no stage grid of its own and stays on the bare
+           anchor. Corpus: vakk (the Old Written Estonian corpus, live
+           in the library since 2026-10-21, et:old staged by date-band
+           inference); 1,139 Wiktionary descendant reflexes"
     stages:
+      early: {name: Old Estonian (pre-literary), band: [1200, 1520], ord: 5,
+              band_note: "vanaeesti: from the first records of the early
+                          13th c. to the first written texts of the
+                          1520s; the start is the record's, not the
+                          language's, and approximate",
+              note: "the Estonian of the time before the great
+                     restructuring that Pajusalu dates 1200–1700 and
+                     Sutrop to the 13th–17th c. (apocope and syncope,
+                     the loss of vowel harmony, three quantities — the
+                     changes that set Estonian apart from Finnish), the
+                     changed language being uuseesti. Its record is
+                     words, not texts: the place and personal names of
+                     Henry of Livonia's chronicle (1220s), with its
+                     three-word sentence 'Laula! Laula! Pappi', and of
+                     the Danish census book (Liber Census Daniae, 1241)
+                     — over 500 single words in all (et.wikipedia, Eesti
+                     keele ajalugu; en.wikipedia, Estonian language;
+                     both read 2026-12-23). Minted ahead of any consumer
+                     so that the anchor's historic ladder is whole"}
       old: {name: Old Written Estonian, band: [1520, 1739], ord: 10,
             band_note: "the earliest written records (the Kullamaa prayers,
                         1520s–30s) to the 1739 North Estonian Bible, the
@@ -6354,6 +7274,37 @@ anchors:
                    grammars (Stahl 1637, Gutslaff 1648). Corpus: vakk —
                    every dated text inside the band (date-band
                    inference staging, live since 2026-10-21)"}
+    varieties:
+      vro: {name: South Estonian (Võro), kind: dialect, iso: vro,
+            note: "the South Estonian tradition — Tartu, Mulgi, Võro
+                   and Seto, with the former enclaves of Leivu, Ludza
+                   and Kraasna — whose modern standard is Võro (about
+                   75,000 speakers in historical Võru county, a
+                   literary standard of its own, the fortnightly Uma
+                   Leht). It had a written language before North
+                   Estonian prevailed: the South Estonian New Testament
+                   (Wastne Testament, 1686, a generation before the
+                   North Estonian one of 1715) and the Tartu-based
+                   literary language that followed it; its standing
+                   waned after the 1880s and revived from the late
+                   1980s. Minted as a variety of et, the shape the et
+                   note fixed before any consumer existed and the shape
+                   ISO's macrolanguage takes (est = ekk + vro). Others
+                   read it as a language: ISO 639-3 codes vro as an
+                   individual language, Wiktionary keeps vro as a
+                   language under urj-fin, and Glottolog (South
+                   Estonian, sout2679, ISO vro) makes it a primary
+                   branch of Finnic beside Coastal Finnic, outside
+                   Estonian; some linguists hold that North and South
+                   Estonian arrived in separate migrations. The
+                   variety-or-anchor question is an open placement; a
+                   consumer may record either reading per collection.
+                   Read: en.wikipedia 'Võro language' and 'Estonian
+                   language', et.wikipedia 'Eesti keele ajalugu' (whose
+                   Ugala tribal dialect is 'often held the first to
+                   split from Proto-Finnic'), Glottolog, ISO 639-3, all
+                   2026-12-23. Corpus to come: GiellaLT's Võro corpus,
+                   the Wiktionary Võro lexicon (762 senses)"}
 
   hu:
     name: Hungarian
@@ -6371,10 +7322,22 @@ anchors:
            contested-intermediates discipline). The periodization
            below follows Hungarian historical linguistics' standard
            grid (Kiss & Pusztai, Magyar nyelvtörténet): ősmagyar to
-           the Conquest, ómagyar to Mohács. Consumers: the
-           westoldturkic shelf's Hungarian target rows (EAH/LAH) +
-           ohu (347) and hun (1,965) Wiktionary etymology lines
-           (censused 2026-11-13)"
+           the Conquest, ómagyar to Mohács, középmagyar to 1772,
+           újmagyar to 1920, and the 'newer Hungarian' (újabb magyar)
+           since Trianon as the bare anchor's open end — the whole
+           historic ladder minted 2026-12-23 (seams as hu.wikipedia's
+           'A magyar nyelv történeti korszakai' gives them, read that
+           day). Glottolog files Old Hungarian as a languoid of its own
+           (oldh1242, ISO ohu) beside Hungarian under a Hungaric node
+           (hung1287) that holds only the two; the registry keeps one
+           Hungarian lineage with ohu as its stage. The Ugric relatives
+           Khanty (kca) and Mansi (mns) are anchored beside it, also
+           from urj directly. Consumers: the westoldturkic shelf's
+           Hungarian target rows (EAH/LAH) + ohu (347) and hun (1,965)
+           Wiktionary etymology lines (censused 2026-11-13); the Old
+           Hungarian codices (HistCorp, 50 texts, 1440–1539) and the
+           Old Hungarian Corpus with its letters and Middle Hungarian
+           Bible translations"
     stages:
       anc: {name: Ancient Hungarian, band: [null, 896], ord: 5,
             mode: reconstructed,
@@ -6388,13 +7351,51 @@ anchors:
                    both folding onto this one stage — the registry
                    keeps their finer split as prose"}
       old: {name: Old Hungarian, band: [896, 1526], ord: 10,
-            wikt: ohu,
+            wikt: ohu, iso: ohu,
             band_note: "ómagyar: the Conquest to Mohács (1526), the
                         standard handbook close",
             note: "the charter fragments (Tihany 1055), the Funeral
                    Sermon and Prayer (c. 1195, the first continuous
                    text), the Old Hungarian Lament of Mary, and the
-                   15th–16th-c. codex literature"}
+                   15th–16th-c. codex literature. ISO 639-3 ohu
+                   (individual, historical; read on iso639-3.sil.org
+                   2026-12-23) — the iso field ties the code the
+                   codemap already folds here; Glottolog oldh1242"}
+      mid: {name: Middle Hungarian, band: [1526, 1772], ord: 20,
+            band_note: "középmagyar: Mohács (1526) to the opening of the
+                        Hungarian Enlightenment (1772, Bessenyei's
+                        Ágis tragédiája), the standard handbook seams",
+            note: "the age of print, the Reformation and the
+                   Ottoman partition: the first printed Hungarian book
+                   (Komjáti's Pauline epistles, Kraków 1533),
+                   Sylvester's New Testament (Sárvár 1541) and his
+                   Grammatica Hungarolatina (1539), the Vizsoly Bible
+                   (Károli, 1590), Szenczi Molnár's grammar (1610),
+                   with Ottoman-era Turkish loans (1541–1699) and a
+                   literary norm forming across the three-way divided
+                   country; by the 17th c. the language is close to
+                   its present form, two of the past tenses still in
+                   use (en.wikipedia 'History of the Hungarian
+                   language', hu.wikipedia 'A magyar nyelv történeti
+                   korszakai', read 2026-12-23). Corpus to come: the
+                   letters and the Middle Hungarian Bible translations
+                   of the Old Hungarian Corpus; the corpus of private
+                   letters and witness testimony before 1772"}
+      new: {name: New Hungarian, band: [1772, 1920], ord: 30,
+            band_note: "újmagyar: the Enlightenment (1772) to the Treaty
+                        of Trianon (1920), the standard handbook
+                        seams; the present-day language since 1920 is
+                        the bare anchor",
+            note: "the language reform (nyelvújítás) led by Kazinczy —
+                   over ten thousand words coined in its first phase,
+                   late 18th to early 19th c. — the Academy's codified
+                   spelling (1832), Hungarian as the official language
+                   (1844), schooling widening the written norm and the
+                   dialects converging (hu.wikipedia 'A magyar nyelv
+                   történeti korszakai'; en.wikipedia 'Hungarian
+                   language', read 2026-12-23). Minted ahead of any
+                   consumer so that the anchor's historic ladder is
+                   whole"}
 
   smi:
     name: Sámi
@@ -6463,6 +7464,667 @@ anchors:
            grammar (1891) and the 1903 New Testament, to the 1983
            orthography. Consumers: nb-no 4 items (20th-c.), censused
            2026-11-08"
+
+  # The remaining Sámi languages (2026-12-23), each from smi directly —
+  # the family note's flat reading. Glottolog's grouping (Western Saamic
+  # west2390: Southwestern = South + Ume, Central Western = North +
+  # Lule-Pite; Eastern Saamic east2324: Mainland = Inari + Skoltic
+  # (Skolt, Akkala), Peninsular = Kildin + Ter, Kemi directly under
+  # Eastern) is quoted per node as prose; neither ISO 639-5 nor
+  # Wiktionary codes a Sámi subgroup.
+
+  smn:
+    name: Inari Sámi
+    parent: smi
+    glottocode: inar1241
+    wikt: smn
+    note: "ISO 639-3 smn (also 639-2). The Sámi language of the Inari
+           municipality, the only one spoken solely in Finland (about
+           400–500 speakers, revived through language nests from 1997).
+           Eastern Saamic in Glottolog (Mainland Eastern, beside the
+           Skoltic pair). Written from Borg's ABC book and Luther's
+           catechism (1859; the 1861 prints) and Lönnrot's and
+           Andelin's descriptions of the 1850s; the modern written
+           tradition from L. A. Itkonen's Bible history (1906), then
+           the linguists Äimä and E. Itkonen. Read: en.wikipedia
+           'Inari Sámi language' and Glottolog, 2026-12-23. Corpus to
+           come: GiellaLT's Inari corpus with its 1861 prints,
+           GiellaLT's Inari dictionaries, the Wiktionary Inari lexicon"
+
+  sms:
+    name: Skolt Sámi
+    parent: smi
+    glottocode: skol1241
+    wikt: sms
+    note: "ISO 639-3 sms (also 639-2). The Sámi language of the
+           Orthodox Skolts — Sevettijärvi and Nellim in Finland (some
+           300 speakers), Neiden in Norway, the Notozero dialect on the
+           Russian side — written in the Latin orthography standardized
+           in 1973 on the Suõʹnnʼjel dialect. Eastern Saamic, in
+           Glottolog's Skoltic group with Akkala. Recorded by T. I.
+           Itkonen (1916–58); first book an Orthodox prayer book
+           (1983), the Gospel of John (1988). Read: en.wikipedia
+           'Skolt Sámi' and Glottolog, 2026-12-23. Corpus to come: the
+           Universal Dependencies Skolt Sámi treebank, GiellaLT's Skolt
+           corpus and dictionaries, the Wiktionary Skolt lexicon"
+
+  sjd:
+    name: Kildin Sámi
+    parent: smi
+    glottocode: kild1236
+    wikt: sjd
+    note: "ISO 639-3 sjd. The largest of the Eastern Sámi languages by
+           speakers, on Russia's Kola Peninsula, now used actively by
+           few; Peninsular Eastern Saamic in Glottolog, with Ter.
+           First printed in Genetz's Cyrillic Gospel of Matthew
+           (chapters 1–22, 1897, the British and Foreign Bible
+           Society); described by Halász (1883) and Kert (1971);
+           written in an extended Cyrillic since the 1980s, in three
+           orthographic variants (Antonova 1985, Kert 1986, Sammallahti
+           & Khvorostukhina 1991). Read: en.wikipedia 'Kildin Sámi' and
+           Glottolog, 2026-12-23. Corpus to come: GiellaLT's Kildin
+           corpus and Kildin–Ter dictionary, the Wiktionary Kildin
+           lexicon (1,998 senses)"
+
+  sje:
+    name: Pite Sámi
+    parent: smi
+    glottocode: pite1240
+    wikt: sje
+    note: "ISO 639-3 sje. Arjeplog Sámi, along the Pite river in
+           Swedish Lapland (some 25–50 speakers). Western Saamic, in
+           Glottolog's Lule-Pite pair within Central Western Saamic.
+           Its record is the field record: Halász's dictionary and
+           grammar (1896), Lagercrantz (1926, 1939), Qvigstad's
+           wordlist manuscript (c. 1928, held by the Norwegian National
+           Library) and Ruong's verbal derivation (1943). Read:
+           en.wikipedia 'Pite Sámi' and Glottolog, 2026-12-23. Corpus
+           to come: GiellaLT's Pite corpus, the Wiktionary Pite lexicon
+           (548 senses)"
+
+  sju:
+    name: Ume Sámi
+    parent: smi
+    glottocode: umes1235
+    wikt: sju
+    note: "ISO 639-3 sju. The Sámi of the Ume river (Sorsele,
+           Arvidsjaur, southern Arjeplog), now with fewer than 20
+           speakers. Western Saamic, in Glottolog's Southwestern pair
+           with South Sámi. Historically the first Sámi language
+           written at length — the Lycksele mission school (1632),
+           Niurenius' wordlist (c. 1645), Fiellström's grammar (1738),
+           the New Testament of 1755 and the first whole Sámi Bible
+           (1811) — and without an official written standard until
+           2010; the Stockholm prints of 1619 named at the smi note sit
+           close to it. Read: en.wikipedia 'Ume Sámi' and Glottolog,
+           2026-12-23. Corpus to come: GiellaLT's Ume corpus"
+
+  sia:
+    name: Akkala Sámi
+    parent: smi
+    glottocode: akka1237
+    wikt: sia
+    note: "ISO 639-3 sia (extinct). An Eastern Sámi language of the
+           Kola Peninsula (the remaining Akkala Sámi live in the
+           village of Yona), Skoltic in
+           Glottolog (with Skolt Sámi); Soviet tradition counted it a
+           dialect of Kildin. Its last fluent speaker died in 2003.
+           Among its few texts: chapters 23–28 of Genetz's Gospel of
+           Matthew (1897); Halász's sketch (1883), Zajkov's grammar
+           (1987). Read: en.wikipedia 'Akkala Sámi' and Glottolog,
+           2026-12-23. Corpus: none named; minted for the Wiktionary
+           entries and so that the family is complete"
+
+  sjk:
+    name: Kemi Sámi
+    parent: smi
+    glottocode: kemi1239
+    wikt: sjk
+    note: "ISO 639-3 sjk (extinct). The Sámi of the Kemi river basin
+           in southern Finnish Lapland (Sodankylä, Kuolajärvi), extinct
+           since the 19th c.; Eastern Saamic in Glottolog, outside its
+           Mainland and Peninsular groups. Survives in a few texts: the
+           two yoiks of Olof Sirma in Schefferus' Lapponia (1673) and
+           Fellman's short vocabulary (1829). Read: en.wikipedia 'Kemi
+           Sámi' and Glottolog, 2026-12-23. Corpus: none named; minted
+           so that the family is complete and the 1673 yoiks have a
+           node"
+
+  sjt:
+    name: Ter Sámi
+    parent: smi
+    glottocode: ters1235
+    wikt: sjt
+    note: "ISO 639-3 sjt. The easternmost Sámi language, of the
+           north-eastern Kola Peninsula (Yokanga, Lumbovka, Ponoy —
+           about 450 people in six villages in the late 19th c.), now
+           moribund (two speakers reported in 2011); no standard
+           orthography. Peninsular Eastern Saamic in Glottolog, with
+           Kildin. Described by Halász (1883) and Tereškin (2002).
+           Read: en.wikipedia 'Ter Sámi' and Glottolog, 2026-12-23.
+           Corpus to come: GiellaLT's Kildin–Ter dictionary"
+
+  # ── The Volga and Permic branches (2026-12-23): Mordvin, Mari, Permic.
+  # Each hangs from urj directly, Glottolog's flat reading; the
+  # Finno-Volgaic and Finno-Permic groupings stay prose, as the section
+  # head rules ──────────────────────────────────────────────────────────
+
+  urj-mdv:
+    name: Mordvin
+    kind: family
+    parent: urj
+    glottocode: mord1256
+    note: "Wiktionary's family code urj-mdv (Mordvinic); no ISO 639-5
+           code. Once called one 'Mordvin language', now two: Erzya and
+           Moksha, mutually unintelligible though closely related, with
+           separate literary languages (Erzya 1922, Moksha 1923), both
+           co-official in Mordovia with Russian; the extinct Meshchera
+           is sometimes linked to them, on no connected text.
+           Proto-Mordvinic (Wiktionary urj-mdv-pro) is not minted until
+           a consumer holds it. Read: en.wikipedia 'Mordvinic
+           languages' and Glottolog, 2026-12-23. Corpus to come:
+           Paasonen's Mordvin dialect dictionary (fieldwork 1889–1912,
+           Erzya and Moksha in one work) and the Mordvin folk poetry of
+           his and his successors' collections"
+
+  myv:
+    name: Erzya
+    parent: urj-mdv
+    glottocode: erzy1239
+    note: "ISO 639-3 myv (also 639-2); Wiktionary myv under urj-mdv.
+           About 300,000 speakers in northern, eastern and north-western
+           Mordovia and a wide diaspora across the Volga region;
+           written in unmodified Russian Cyrillic. Its oldest connected
+           text is the New Testament of 1821–27 (the Gospels of 1821),
+           with Gabelentz's grammar (1839) and Wiedemann's (1865) the
+           first descriptions; Evsevyev's grammar (1928/1931) and the
+           Soviet literary language followed. Shoksha, an Erzya dialect
+           with a newspaper of 1932–33, stays prose here. Read:
+           en.wikipedia 'Erzya language' and Glottolog, 2026-12-23.
+           Corpus to come: the Erzya New Testament of 1821–27
+           (verse-segmented and analysed), the Universal Dependencies
+           Erzya treebank, GiellaLT's Erzya dictionaries and corpus,
+           the Wiktionary Erzya lexicon"
+
+  mdf:
+    name: Moksha
+    parent: urj-mdv
+    glottocode: moks1248
+    note: "ISO 639-3 mdf (also 639-2); Wiktionary mdf under urj-mdv.
+           About 130,000 speakers (2010), the majority language of
+           western Mordovia, in three dialect groups (Central, Western,
+           South-Eastern). Early traces are scant: inscriptions on the
+           Golden Horde's 'mordovka' silver coins of about the 14th c.
+           (Cherapkin's reading); Cyrillic writing from the 16th c.;
+           Witsen's wordlist (1692); some 100 mostly religious books
+           and pamphlets before 1917, Ornatov's grammar (1838) and
+           Ahlqvist's (1861). Read: en.wikipedia 'Moksha language' and
+           Glottolog, 2026-12-23. Corpus to come: the Universal
+           Dependencies Moksha treebank (literary sources from the
+           1880s), GiellaLT's Moksha dictionaries and corpus, the
+           Wiktionary Moksha lexicon (2,422 words)"
+
+  chm:
+    name: Mari
+    parent: urj
+    glottocode: mari1278
+    note: "ISO 639-2/3 chm (reference name Mari (Russia)), a
+           MACROLANGUAGE of two individual languages, Eastern Mari (mhr)
+           and Western Mari (mrj) (read on iso639-3.sil.org 2026-12-23);
+           Wiktionary and Glottolog treat chm as a family code holding
+           the same two. Anchored as the macrolanguage with the two
+           written standards as child anchors — the shape of no over nb
+           and nn, and of kv over kpv and koi: Meadow Mari and Hill
+           Mari are two literary languages, each with its own
+           Cyrillic orthography, co-official in Mari El. Some 400,000
+           speakers; en.wikipedia counts a third standard form,
+           Northwestern Mari, which ISO and Glottolog fold into Western
+           Mari. First described in the 18th c. (an anonymous grammar
+           of 1775, reprinted by Sebeok and Raun in 1956), Castrén's Elementa grammaticae
+           tscheremissicae (1845); church texts throughout the 19th c.
+           Proto-Mari (Wiktionary chm-pro) is not minted until a
+           consumer holds it. Read: en.wikipedia 'Mari language',
+           'Meadow Mari language', 'Hill Mari language', and Glottolog,
+           2026-12-23. Corpus to come: Castrén's Tscheremissica in
+           Manuscripta Castreniana"
+
+  mhr:
+    name: Meadow Mari
+    parent: chm
+    glottocode: east2328
+    note: "ISO 639-3 mhr (reference name Eastern Mari); Wiktionary mhr
+           (Eastern Mari) under chm. The Meadow–Eastern Mari continuum
+           from Mari El east to the Urals (Bashkortostan, Sverdlovsk
+           oblast, Udmurtia), written in the Meadow Mari literary
+           standard — about half a million speakers. Glottolog: Mari >
+           Eastern Mari (with the Grassland dialect). Described in the
+           1775 grammar and by Lewy (1922). Read: en.wikipedia 'Meadow
+           Mari language' and Glottolog, 2026-12-23. Corpus to come:
+           GiellaLT's Meadow Mari dictionaries and corpus, the
+           Wiktionary Eastern Mari lexicon (1,220 words), the 1920s–30s
+           prints of the Fenno-Ugrica collection"
+
+  mrj:
+    name: Hill Mari
+    parent: chm
+    glottocode: west2392
+    note: "ISO 639-3 mrj (reference name Western Mari); Wiktionary mrj
+           (Western Mari) under chm. Spoken on the right bank of the
+           Volga (Gornomariysky, Yurinsky and Kilemarsky districts of
+           Mari El, Voskresensky district of Nizhny Novgorod oblast),
+           23,062 speakers at the 2010 census; its own Cyrillic
+           orthography and press. The first Hill Mari grammar was
+           printed in Kazan in 1837; Castrén (1845) and Ramstedt (1902)
+           described it. Read: en.wikipedia 'Hill Mari language' and
+           Glottolog, 2026-12-23. Corpus to come: GiellaLT's Hill Mari
+           dictionaries and corpus, the Fenno-Ugrica prints"
+
+  urj-prm:
+    name: Permic
+    kind: family
+    parent: urj
+    glottocode: perm1256
+    note: "Wiktionary's family code urj-prm (Glottolog Permian); no ISO
+           639-5 code. Udmurt and the Komi pair (Komi-Zyrian,
+           Komi-Permyak, with Komi-Yazva), the Volga–Kama and upper
+           Kama to the Pechora. Its written record is the oldest of the
+           eastern Uralic branches: the Old Permic (Abur) script of
+           Stephen of Perm, 1372, see kv:old. Read: en.wikipedia
+           'Udmurt language', 'Komi language', and Glottolog,
+           2026-12-23"
+    stages:
+      pro: {name: Proto-Permic, mode: reconstructed, ord: 5, wikt: urj-prm-pro,
+            note: "the comparative-method ancestor of Udmurt and Komi;
+                   Wiktionary's reconstruction pages (code
+                   urj-prm-pro, read in its language data 2026-12-23)
+                   file here. Consumer to come: the Wiktionary
+                   Proto-Permic lexicon (450 words)"}
+
+  udm:
+    name: Udmurt
+    parent: urj-prm
+    glottocode: udmu1245
+    note: "ISO 639-3 udm (also 639-2); Wiktionary udm under urj-prm.
+           Votyak in older literature; the language of Udmurtia, about
+           324,000 speakers (2010 census) of an ethnic population of
+           554,000; Cyrillic with five added letters. Glottolog
+           dialects Northern, Central, Southern and Besermyan. First
+           described in an anonymous grammar of 1775 (reprinted 1975),
+           Wiedemann's grammar (1851), Munkácsi's collection of Votyak
+           folk poetry (1887).
+           Read: en.wikipedia 'Udmurt language' and Glottolog,
+           2026-12-23. Corpus to come: Munkácsi's texts of 1887 in the
+           Budapest institute's old-text database, GiellaLT's Udmurt
+           dictionaries and corpus, the Wiktionary Udmurt lexicon"
+
+  kv:
+    name: Komi
+    parent: urj-prm
+    glottocode: komi1267
+    note: "ISO 639-1 kv / 639-2/3 kom, a MACROLANGUAGE of two
+           individual languages, Komi-Zyrian (kpv) and Komi-Permyak
+           (koi) (read on iso639-3.sil.org 2026-12-23); kom aliases
+           here. Wiktionary keeps kv as a family code over kpv, koi,
+           Komi-Yazva (urj-kya) and Old Komi (urj-koo); Glottolog's Komi
+           (komi1267) holds the same three living members. Anchored as
+           the macrolanguage, the shape of no over nb and nn: one Komi
+           lineage — the two are often described as one pluricentric
+           language with two regional standards and an identical
+           alphabet (1938) — with the standards as child anchors and the
+           undivided Old Komi of the Abur records as this anchor's one
+           stage. Komi-Yazva (Glottolog komi1277) stays unminted until
+           a consumer holds it. Read: en.wikipedia 'Komi language' and
+           'Komi-Permyak language', Glottolog, Wiktionary's language
+           data, 2026-12-23"
+    stages:
+      old: {name: Old Permic (Old Komi), band: [1372, 1700], ord: 10,
+            wikt: urj-koo,
+            band_note: "from the script Stephen of Perm made in 1372 to
+                        the last records of the 17th c., when Cyrillic
+                        had replaced it; approximate",
+            note: "the written Komi of the Perm mission: liturgical
+                   texts, inscriptions and glosses in the Old
+                   Permic (Abur) alphabet, made from Cyrillic and Greek
+                   with Komi tamga signs, and Old Komi in Cyrillic —
+                   fragmentary records of the 14th–17th c. that are
+                   among the oldest of any Uralic language after
+                   Hungarian's. Lytkin's work of 1952 is the
+                   authoritative documentation; the script
+                   entered Unicode (U+10350–1037F) in 2014. No ISO
+                   639-3 code; Wiktionary's Old Komi (urj-koo, scripts
+                   Perm and Cyrs) folds here. Minted on kv, the
+                   undivided Komi lineage, since the records precede
+                   the Zyrian–Permyak standards and their base is
+                   Zyrian. Read: en.wikipedia 'Old Permic script' and
+                   'Komi language', the Universal Dependencies
+                   Komi-OldPermic README (2026-12-21). Consumer to come:
+                   the Universal Dependencies Old Permic treebank (20
+                   sentences on a development branch, Abur text with
+                   Lytkin's transliteration and modern Komi), when
+                   released"}
+
+  kpv:
+    name: Komi-Zyrian
+    parent: kv
+    glottocode: komi1268
+    note: "ISO 639-3 kpv; Wiktionary kpv under kv. The language of
+           the Komi Republic (and of Komi in Nenetsia and Yamalia),
+           160,000 speakers in 2010; ten dialects, the Syktyvkar
+           (Sysola) dialect the model of the standard. Written in
+           Cyrillic from the 16th–17th c. after the Abur script, in
+           Molodtsov's alphabet in the 1920s and briefly in Latin in
+           the 1930s, the present Cyrillic since the 1940s; secular
+           literature from the 19th c. An early 18th-c. wordlist
+           (1710–20, ed. Gerhardt 1962), Flërov's grammar (1813),
+           Castrén's (1844), Wiedemann's (1884). Read: en.wikipedia
+           'Komi language' and Glottolog, 2026-12-23. Corpus to come:
+           the Universal Dependencies Komi-Zyrian treebanks (Lattice,
+           IKDP), GiellaLT's Komi dictionaries and corpus, the Komi
+           folklore of Syrjänische Texte, Castrén's Syrjaenica, the
+           Wiktionary Komi-Zyrian lexicon (1,006 words)"
+
+  koi:
+    name: Komi-Permyak
+    parent: kv
+    glottocode: komi1269
+    note: "ISO 639-3 koi; Wiktionary koi under kv. The Komi of the
+           former Komi-Permyak okrug of Perm krai (Kudymkar), named
+           apart only in the 1920s and standardized then on the
+           Kudymkar dialect of the central group, with northern
+           elements; same alphabet as Komi-Zyrian since 1938. Rogov's
+           grammar (1860) is the first description. Read: en.wikipedia
+           'Komi-Permyak language' and Glottolog, 2026-12-23. Corpus to
+           come: the Universal Dependencies Komi-Permyak treebank,
+           GiellaLT's Komi-Permyak corpus"
+
+  # ── Ob-Ugric (2026-12-23): Khanty and Mansi, from urj directly like hu
+  # — the Ugric and Ob-Ugric intermediates (Wiktionary urj-ugr) stay
+  # prose. ISO codes each as ONE individual language; Wiktionary uses
+  # the same codes as FAMILY codes over Northern, Eastern and Southern
+  # members; Glottolog splits each into several languages under Khantyic
+  # and Mansic. The registry follows the gn precedent: the ISO code is a
+  # language anchor for the whole cluster, the Wiktionary members are its
+  # varieties, and the anchor carries the cluster-level Glottocode ─────
+
+  kca:
+    name: Khanty
+    parent: urj
+    glottocode: khan1279
+    note: "ISO 639-3 kca, reference name Khanty, an individual language
+           (read on iso639-3.sil.org 2026-12-23). Ostyak in older
+           literature; the Ob and its tributaries in the Khanty-Mansi
+           and Yamal-Nenets okrugs, some 13,900 speakers (2020 census).
+           A cluster of three largely mutually unintelligible groups —
+           Northern, Eastern, Southern (extinct since the early 20th c.)
+           — often counted three languages: Wiktionary's family kca
+           holds kca-nor, kca-eas and kca-sou, Glottolog's Khantyic
+           (khan1279) Kazym-Berezover-Suryskarer, Obdorsk, Surgut,
+           Vach-Vasjugan and Southern Khanty. Glottolog's own ISO link
+           for kca goes to Kazym-Berezover-Suryskarer (khan1273), the
+           Northern core; the anchor carries khan1279 because its scope
+           is ISO's whole Khanty. Written from 1930 (Latin), in
+           Cyrillic from 1937, literature mostly in the Northern Kazym,
+           Shuryshkar and Middle Ob dialects. Early records: Pallas'
+           vocabulary (1786–89), Castrén (1849, 1858), Pápay's texts
+           (1906–08), Karjalainen's fieldwork of 1898–1901 (Toivonen's
+           dictionary, 1948), Steinitz's grammars and the
+           interdialectal etymological dictionary (1966–93). Proto-Khanty
+           (Wiktionary kca-pro) is not minted until a consumer holds
+           it. Read: en.wikipedia 'Khanty languages', 'Ob-Ugric
+           languages' and Glottolog, 2026-12-23. Corpus to come: the
+           Budapest institute's Surgut Khanty (Paasonen's texts) and
+           Synja Khanty (Steinitz) databases, Castrén's Ostiacica, the
+           1920s–30s Fenno-Ugrica prints"
+    varieties:
+      nor: {name: Northern Khanty, kind: dialect, wikt: kca-nor,
+            note: "Obdorsk, Kazym, Shuryshkar (Synja), Berezovo and
+                   Middle Ob; the literary base. Glottolog nort3264
+                   (Kazym-Berezover-Suryskarer khan1273, Obdorsk
+                   obdo1234)"}
+      eas: {name: Eastern Khanty, kind: dialect, wikt: kca-eas,
+            note: "Surgut and Vakh-Vasyugan, with some 13 sub-dialects
+                   (Glottolog east2774: Surgut surg1248, Vach-Vasjugan
+                   fare1244)"}
+      sou: {name: Southern Khanty, kind: dialect, wikt: kca-sou,
+            note: "the Irtysh dialects, extinct since the early 20th c.,
+                   known from Castrén and Patkanov's texts (1906–11)
+                   (Glottolog sout3226)"}
+
+  mns:
+    name: Mansi
+    parent: urj
+    glottocode: mans1269
+    note: "ISO 639-3 mns, reference name Mansi, an individual language
+           (read on iso639-3.sil.org 2026-12-23). Vogul in older
+           literature; the Ob tributaries of the Khanty-Mansi okrug and
+           Sverdlovsk oblast, 2,229 native speakers (2020–21 census),
+           all of them Northern. Four largely mutually unintelligible
+           groups — Northern, Eastern, Western, Southern (Tavda) — the
+           three outside the north now extinct; Wiktionary's family
+           mns holds mns-nor, mns-cen and mns-sou, Glottolog's Mansic
+           (mans1269) Northern, Central (East and West) and Southern
+           Mansi. Glottolog's own ISO link for mns goes to Northern
+           Mansi (mans1258); the anchor carries mans1269 for ISO's whole
+           Mansi. The literary language rests on the Sosva dialect;
+           written from the 1930s. Early records: Strahlenberg's
+           wordlist (1730), Hervás (1787), Reguly's collections (ed.
+           Hunfalvy 1864), Munkácsi (1890s), Ahlqvist (1894); Western
+           and Southern Mansi are also known from 18th–19th-c.
+           pre-scientific records west of the Urals. Proto-Mansi
+           (Wiktionary mns-pro) is not minted until a consumer holds
+           it. Read: en.wikipedia 'Mansi languages', 'Ob-Ugric
+           languages' and Glottolog, 2026-12-23. Corpus to come: the
+           Wiktionary Northern Mansi lexicon (1,098 words), the
+           1920s–30s Fenno-Ugrica prints"
+    varieties:
+      nor: {name: Northern Mansi, kind: dialect, wikt: mns-nor,
+            note: "Sosva, Sygva, Ob and Upper Lozva — the only living
+                   Mansi and the literary base (Glottolog mans1258)"}
+      cen: {name: Central Mansi, kind: dialect, wikt: mns-cen,
+            note: "Eastern (Konda) and Western (Lozva, Vagil, Pelym)
+                   Mansi, extinct; Glottolog cent2322 joins them as
+                   Central Mansi, as Wiktionary does"}
+      sou: {name: Southern Mansi, kind: dialect, wikt: mns-sou,
+            note: "Tavda Mansi, a couple of hundred speakers about 1900,
+                   extinct since the late 20th c.; archaic (vowel
+                   harmony) and Tatar-influenced (Glottolog sout3253)"}
+
+  # ── Samoyedic (2026-12-23). The family's traditional Northern
+  # (Nenets, Enets, Nganasan) vs Southern (Selkup, Kamas, Mator) split is
+  # areal, not genealogical, and stays prose; Glottolog's Enets-Nenets
+  # (enet1251) and Kamas-Selkup (kama1376) carry no ISO or Wiktionary
+  # code and stay prose too. The one coded sub-branch, Wiktionary's Enets
+  # (syd-ene), is minted ─────────────────────────────────────────────────
+
+  syd:
+    name: Samoyedic
+    kind: family
+    parent: urj
+    glottocode: samo1298
+    note: "ISO 639-5 syd (Samoyedic languages; read on
+           iso639-3.sil.org and the Library of Congress 639-5 table
+           2026-12-23); Wiktionary's family code syd. The Uralic branch
+           of the Siberian and European Arctic, from the White Sea to
+           the Taimyr and, in the south, the Sayan uplands — some 25,000
+           speakers; a shallow family, its members separated perhaps in
+           the last centuries BCE, and traditionally the first branch
+           to leave Uralic. Living: Tundra and Forest Nenets, Forest and
+           Tundra Enets, Nganasan, Selkup; extinct: Kamas, Mator, and
+           Yurats (ISO 639-3 rts, extinct; Glottolog yura1256, a
+           dialect-level languoid under Tundra Nenets — unminted, no
+           consumer). The registry draws the members flat from syd
+           except Enets.
+           Read: en.wikipedia 'Samoyedic languages' and 'Proto-Samoyedic
+           language', Glottolog, 2026-12-23. Corpus to come: the INEL
+           corpora of the University of Hamburg (Kamas, Nenets, Enets,
+           Nganasan, Selkup — transcribed and glossed by hand,
+           1912–2019), the Northern Samoyedic extension of the UraLex
+           cognate set, Castrén's Samoyed manuscripts of the 1840s"
+    stages:
+      pro: {name: Proto-Samoyedic, mode: reconstructed, ord: 5, wikt: syd-pro,
+            note: "the comparative-method ancestor of all six; its
+                   vowel system is best kept in Selkup and, for two
+                   contrasts, only in Nganasan. Standard reconstruction:
+                   Janhunen, Samojedischer Wortschatz (1977); Janhunen,
+                   'Samoyedic', in Abondolo (ed.), The Uralic Languages
+                   (1998). Wiktionary's reconstruction pages (syd-pro)
+                   file here. Read: en.wikipedia 'Proto-Samoyedic
+                   language', 2026-12-23. Consumer to come: the
+                   Wiktionary Proto-Samoyedic lexicon (637 words)"}
+
+  yrk:
+    name: Nenets
+    parent: syd
+    glottocode: nene1251
+    note: "ISO 639-3 yrk, reference name Nenets, one individual language
+           (read on iso639-3.sil.org 2026-12-23) covering both Tundra
+           and Forest Nenets — a pair often treated as dialects of one
+           language although mutual intelligibility is low. Wiktionary
+           uses yrk as a FAMILY code over yrk-tun (Tundra Nenets) and
+           yrk-for (Forest Nenets); Glottolog's Nenets (nene1251, under
+           Enets-Nenets) holds Tundra Nenets (nene1249, to which its ISO
+           link for yrk goes) and Forest Nenets (fore1274, no ISO code).
+           The registry follows the shape of kca and mns: the ISO code
+           as the language anchor, the two as varieties, the anchor
+           carrying the pair-level Glottocode. Tundra Nenets is written
+           in Cyrillic from the mid-1930s; Forest Nenets only from the
+           1990s. Read: en.wikipedia 'Nenets languages', 'Tundra Nenets
+           language', 'Forest Nenets language', Glottolog, 2026-12-23.
+           Corpus to come: the INEL Nenets corpus (Forest Nenets 80
+           texts, Tundra Nenets 56, recorded 1940–2011), the Universal
+           Dependencies Tundra Nenets treebank, Lehtisalo's
+           Juraksamojedische Volksdichtung (1910s fieldwork, 1947) in
+           the Budapest institute's old-text database, the Wiktionary
+           Tundra Nenets lexicon (459 words), the Fenno-Ugrica prints"
+    varieties:
+      tun: {name: Tundra Nenets, kind: dialect, wikt: yrk-tun,
+            note: "from the Kanin peninsula to the Yenisei, some
+                   30,000–40,000 speakers, the largest and best-kept
+                   Samoyedic language and remarkably uniform; written
+                   from the 1930s. Glottolog nene1249 (with the extinct
+                   Yurats). Described by Castrén (1854), Prokof'ev
+                   (1936), Tereščenko (1947, 1956), Nikolaeva (2014)"}
+      for: {name: Forest Nenets, kind: dialect, wikt: yrk-for,
+            note: "the Agan, Pur, Lyamin and Nadym rivers, some
+                   1,000–1,500 speakers, shaped by Eastern Khanty;
+                   written only from the 1990s and little documented
+                   (Verbov 1936, 1973). No ISO 639-3 code of its own;
+                   Glottolog fore1274 (resolved on glottolog.org
+                   2026-12-23: Forest Nenets, a language-level languoid
+                   under Nenets nene1251, ISO field empty)"}
+
+  syd-ene:
+    name: Enets
+    kind: family
+    parent: syd
+    glottocode: enet1250
+    note: "Wiktionary's family code syd-ene; no ISO 639-5 code. The two
+           Enets languages of the lower Yenisei (Taimyr), Forest and
+           Tundra Enets, which ISO codes separately and en.wikipedia
+           calls dialects that 'may be considered separate languages';
+           early records of the 17th–19th c. already sort into the two.
+           About 69 native speakers claimed in 2020; written in
+           Cyrillic from the 1980s. Glottolog places Enets beside Nenets
+           under Enets-Nenets (enet1251), which stays prose. Read:
+           en.wikipedia 'Enets language' and Glottolog, 2026-12-23.
+           Corpus to come: the INEL Enets corpus (678 texts, 218,710
+           tokens, recorded 1962–2017)"
+
+  enf:
+    name: Forest Enets
+    parent: syd-ene
+    glottocode: fore1265
+    note: "ISO 639-3 enf; Wiktionary enf under syd-ene. The larger
+           Enets language; Siegl's grammar (2013).
+           Corpus to come: the INEL Enets corpus's Forest Enets part
+           (541 texts, 173,379 tokens)"
+
+  enh:
+    name: Tundra Enets
+    parent: syd-ene
+    glottocode: tund1254
+    note: "ISO 639-3 enh; Wiktionary enh under syd-ene. About 35
+           speakers in 2006–07 (Dudinka, Potapovo, Tukhard), mostly
+           trilingual in Forest Enets, Tundra Nenets and Russian;
+           described by Castrén (1854). Corpus to come: the INEL Enets
+           corpus's Tundra Enets part (137 texts, 45,331 tokens)"
+
+  nio:
+    name: Nganasan
+    parent: syd
+    glottocode: ngan1291
+    note: "ISO 639-3 nio; Wiktionary nio under syd. The Taimyr
+           peninsula's Samoyedic language (Ust-Avam, Volochanka,
+           Novaya), moribund with about 30 speakers; the most divergent
+           Samoyedic language (Janhunen 1998), with a large substrate
+           vocabulary of unknown origin; dialects Avam and Vadeyev.
+           Recorded by Pallas and Castrén (1854); grammars by
+           Tereščenko (1979) and Wagner-Nagy (2019); a Cyrillic
+           alphabet from the 1990s. Read: en.wikipedia 'Nganasan
+           language' and Glottolog, 2026-12-23. Corpus to come: the INEL
+           Nganasan corpus (236 texts, 221,747 tokens, recorded
+           1933–2019)"
+
+  sel:
+    name: Selkup
+    parent: syd
+    glottocode: selk1253
+    note: "ISO 639-3 sel (also 639-2), one individual language;
+           Wiktionary uses sel as a FAMILY code over sel-nor and sel-sou,
+           so its members ride the variety axis here (the yrk shape).
+           Between the Ob and the Yenisei, some 600 speakers (2022) of a
+           population near 3,500; a dialect continuum whose ends are no
+           longer mutually intelligible, in three main varieties — Taz
+           (Northern), the base of the written language of the 1930s,
+           Tym (Central) and Ket (Southern). Recorded from Witsen
+           (1692); Castrén (1854), Prokof'ev (1935), Kuznetsova,
+           Helimski and Gruškina (1980). Read: en.wikipedia 'Selkup
+           languages' and Glottolog, 2026-12-23. Corpus to come: the
+           INEL Selkup corpus (Kuzmina's archive, 1962–77; Northern,
+           Central and Southern dialects), the Fenno-Ugrica prints"
+    varieties:
+      nor: {name: Northern Selkup, kind: dialect, wikt: sel-nor,
+            note: "Taz and Turukhan; the literary base (Glottolog
+                   tazz1244)"}
+      cen: {name: Central Selkup, kind: dialect,
+            note: "Tym, Narym, Vasyugan (Glottolog cent2328); no
+                   Wiktionary code of its own"}
+      sou: {name: Southern Selkup, kind: dialect, wikt: sel-sou,
+            note: "Ket and the southern dialects (Glottolog sout3262;
+                   Glottolog joins Central and Southern as
+                   Kety-Central-Southern, kety1234)"}
+
+  xas:
+    name: Kamas
+    parent: syd
+    glottocode: kama1351
+    note: "ISO 639-3 xas (reference name Kamas; extinct); Wiktionary
+           xas (Kamassian) under syd. The Samoyedic language of the
+           Kamasins north of the Sayan mountains (last in Abalakovo),
+           strongly shaped by Turkic and Yeniseian neighbours; the
+           Koibal, its other branch (Glottolog's Kamas-Koibal), shifted
+           to Khakas. First recorded in the 1740s; Castrén's material
+           (1854) and Kai Donner's fieldwork (1912–14); its last native
+           speaker, Klavdiya Plotnikova, recorded in 1964–70, died in
+           1989. Read: en.wikipedia 'Kamas language' and Glottolog,
+           2026-12-23. Corpus to come: the INEL Kamas corpus (154 texts,
+           63,810 tokens: Donner's texts and Plotnikova's recordings)"
+
+  mtm:
+    name: Mator
+    parent: syd
+    glottocode: mato1250
+    note: "ISO 639-3 mtm (extinct); Wiktionary mtm under syd; Glottolog
+           Mator-Taigi-Karagas. The Samoyedic language of the northern
+           Sayan, from the Minusinsk district along the Yenisei toward
+           Lake Baikal, extinct about 1839, its speakers shifting to
+           Kamas or to Buryat, Soyot, Khakas, Evenki and Tatar. Known
+           from 18th-c. wordlists (Pallas 1786–89) in three close
+           dialects — Mator proper, Taigi, Karagas; described by
+           Helimski (1997).
+           Read: en.wikipedia 'Mator language' and Glottolog,
+           2026-12-23. Corpus: none named; minted so that the family is
+           complete"
 
   # ── Basque and Aquitanian: the Vasconic family of two — the European
   # isolate and the Roman-era names that are its ancestor or its
@@ -6709,10 +8371,243 @@ anchors:
            (xpm), Assan. External proposals stay claims, no parent edge:
            Starostin's Sino-Caucasian (with North Caucasian and Sino-Tibetan)
            and Vajda's Dene-Yeniseian (2010). Corpus: starling-yenet (1,059
-           Starostin 1995 reconstructions, Russian glosses)."
+           Starostin 1995 reconstructions, Russian glosses). Members
+           minted 2026-12-23: ket, yug, zko, xrn, xpm. Yugh's ISO code
+           is yug, as above: the duplicate yuu was retired into it in
+           2014, and the codemap folds yuu onto yug. Assan is now
+           inside ISO zko."
     stages:
       pro: {name: Proto-Yeniseian, mode: reconstructed, ord: 5,
             wikt: qfa-yen-pro}
+
+  # ── Yeniseian languages, Yukaghir, Nivkh, Ainu, Chukchi, and the
+  # Himalayan isolates (2026-12-23). Minted for the modern documentation
+  # of language isolates and small families that the consuming library
+  # takes in for comparative breadth (glossed fieldwork texts,
+  # dictionaries, Lexibank sets, Wiktionary shelves, the first records
+  # in public-domain scans). ISO 639-3 facts read on the SIL code tables
+  # and Glottolog classifications on glottolog.org, both 2026-12-23;
+  # Wiktionary codes against Module:languages and Module:families of the
+  # same day. An isolate is an anchor with no parent: no family is
+  # invented for it ────────────────────────────────────────────────────
+
+  ket:
+    name: Ket
+    parent: qfa-yen
+    glottocode: kett1243
+    note: "ISO 639-3 ket; Glottolog kett1243 (Northern, Central and
+           Southern Ket dialects) under Northern Yeniseian (nort2746),
+           the Ket–Yugh branch that Wiktionary codes qfa-yke 'Ketic' —
+           no ISO 639-5 or minted node, so the edge runs to the family.
+           The last living Yeniseian language, spoken along the middle
+           Yenisei and its tributaries (Krasnoyarsk Krai) by a few dozen
+           elderly speakers. Documented from Castrén's grammar and word
+           lists (fieldwork of the 1840s, published by Schiefner 1858);
+           the modern description is Krejnovič's and Dul'zon's, then
+           Werner's (Die ketische Sprache, 1997; Vergleichendes
+           Wörterbuch der Jenissej-Sprachen, 2002), Georg (A
+           Descriptive Grammar of Ket, 2007) and Vajda. Word tone and
+           a polysynthetic verb set it apart in Siberia.
+           Consumers: the Ket lexicon of WOLD (held), Starostin's
+           Yeniseian base (held), a queued Wiktionary shelf (743 words)
+           and the queued scan of Castrén 1858"
+
+  yug:
+    name: Yugh
+    parent: qfa-yen
+    glottocode: yugh1239
+    note: "ISO 639-3 yug, reference name Yug (type extinct since 2021);
+           the code yuu 'Yugh' was retired into it on 2014-02-03 as a
+           duplicate (change request 2013-031) — Glottolog keeps yuu
+           on its retired bookkeeping node yugh1240 and files the
+           language as yugh1239. Also Sym-Ket: the closest relative of
+           Ket, spoken on the Sym and upper Ket rivers and on the
+           Yenisei near Vorogovo; its last speakers were recorded by
+           Werner in the 1970s–80s (Verner 1997, grammar) and it died
+           out at the end of the 20th c. Corpus: none held; the
+           Yeniseian comparative data held under qfa-yen:pro cite it"
+
+  zko:
+    name: Kott
+    parent: qfa-yen
+    glottocode: kott1239
+    note: "ISO 639-3 zko, expanded in 2023 to include Assan (change
+           request 2022-010; Assan's own code xss was retired into zko,
+           and the codemap folds it here), so its
+           Glottolog crosswalk is the Kott-Assan node kott1239 over
+           Kott (kott1240) and Assan (assa1266). Southern Yeniseian,
+           spoken on the Kan and Agul rivers east of Krasnoyarsk; the
+           Kott were recorded in 18th-c. word lists (Messerschmidt,
+           Müller, Pallas) and, from the last speakers, by Castrén in
+           the 1840s, whose Kott grammar and dictionary (published
+           1858) are the main source. Extinct by the mid-19th c.
+           Consumer: the queued scan of Castrén 1858"
+
+  xrn:
+    name: Arin
+    parent: qfa-yen
+    glottocode: arin1243
+    note: "ISO 639-3 xrn (extinct). A Yeniseian language of the
+           Yenisei near Krasnoyarsk, known only from 18th-c. word lists
+           (Messerschmidt in the 1720s, then Müller and Pallas); extinct by the end of that century. Glottolog files
+           it directly under Yeniseian. Consumer: the queued scan of
+           Klaproth's Asia Polyglotta (1823), which republishes the lists"
+
+  xpm:
+    name: Pumpokol
+    parent: qfa-yen
+    glottocode: pump1237
+    note: "ISO 639-3 xpm (extinct). The Yeniseian language of the upper
+           Ket river, recorded only in 18th-c. word lists (Messerschmidt,
+           Müller); extinct in that century. Its place in the family is
+           debated (directly under Yeniseian in Glottolog; close to
+           Arin in older classifications), so the edge runs to the family.
+           Consumer: the queued scan of Klaproth's Asia Polyglotta (1823)"
+
+  qfa-yuk:
+    name: Yukaghir
+    kind: family
+    glottocode: yuka1259
+    note: "Wiktionary family code (Module:families: qfa-yuk); no ISO
+           639-5 code. Two living languages of northeastern Siberia,
+           Kolyma (Southern) and Tundra (Northern) Yukaghir, not
+           mutually intelligible, the remnant of a family that once
+           ranged from the Lena to the Anadyr — Omok and Chuvan are
+           known only from 18th–19th-c. lists. Glottolog files Kolyma
+           under a Kolymic node (koly1247), which carries no standard
+           code and stays prose. A Uralic–Yukaghir relationship
+           (Collinder; Nikolaeva's dictionary, 2006, argues for it) is
+           a claim, no edge: the family is a root. Proto-Yukaghir
+           (Wiktionary qfa-yuk-pro) is not minted — no reconstruction
+           corpus is held"
+
+  yux:
+    name: Kolyma Yukaghir
+    parent: qfa-yuk
+    glottocode: sout2750
+    note: "ISO 639-3 yux, reference name Southern Yukaghir; Glottolog
+           sout2750 under Yukaghir > Kolymic. Spoken on the upper Kolyma
+           (Nelemnoe, Zyryanka) in Yakutia by a few dozen people.
+           Recorded by Jochelson in the 1890s (texts and grammar,
+           1898–1900; The Yukaghir and the Yukaghirized Tungus, 1926);
+           described by Krejnovič, Maslova (A Grammar of Kolyma
+           Yukaghir, 2003) and Nikolaeva. Consumers: the queued Kolyma
+           Yukaghir Texts (35 glossed narratives recorded 1997–2007)
+           and the queued scan of Jochelson's materials (1900)"
+
+  ykg:
+    name: Tundra Yukaghir
+    parent: qfa-yuk
+    glottocode: nort2745
+    note: "ISO 639-3 ykg, reference name Northern Yukaghir; Glottolog
+           nort2745. Spoken in the tundra of the lower Kolyma and
+           Indigirka (Andryushkino, Kolymskoe) by some tens to a hundred
+           people; a written form in Cyrillic since the 1970s (Kurilov's
+           work). Described by Krejnovič and Kurilov (dictionary 2001).
+           Consumer: a queued Wiktionary shelf (2,831 words)"
+
+  niv:
+    name: Nivkh
+    glottocode: nivk1234
+    note: "ISO 639-3 niv, reference name Gilyak; Wiktionary niv
+           (isolate). Language isolate of the lower Amur and northern
+           Sakhalin. The ISO code covers the whole language, which
+           Glottolog splits in two — Amur Nivkh (gily1242, the languoid
+           that carries niv: Amur and West and North Sakhalin) and
+           Sakhalin Nivkh (Nighvng, sakh1247: East and South Sakhalin)
+           — so the crosswalk is the node above both, Nivkh
+           (nivk1234). Recorded by Schrenck and Grube (1892), Piłsudski
+           and Krejnovič; described by Panfilov (1962–65) and
+           Gruzdeva (1998). Written in a Latin alphabet from 1932 and in
+           Cyrillic since 1953; some tens of speakers remain. Connections to Chukotko-Kamchatkan
+           or Amerind languages are claims, no edge. Consumers: the
+           queued Nivkh corpus of Moscow State University (34 texts,
+           1,941 sentences, glossed) and a queued Wiktionary shelf (696
+           words)"
+
+  ain:
+    name: Ainu
+    glottocode: ainu1252
+    note: "ISO 639-2/3 ain, reference name Ainu (Japan); Wiktionary ain
+           (family qfa-ain 'Ainuic', with Hokkaido, Sakhalin and Kuril
+           Ainu as etymology-only varieties). Language isolate of
+           Hokkaido, southern Sakhalin and the Kurils. The anchor names
+           the whole language, so its crosswalk is Glottolog's Ainu
+           node ainu1252 over Hokkaido Ainu (ainu1240, the languoid
+           that carries the ISO code), Sakhalin Ainu (sakh1245) and the
+           Kuril varieties. Recorded in Japanese-script glossaries from
+           the 17th c. and in European word lists (Dobrotvorsky 1875;
+           Batchelor's dictionary, 1889, 1905); its oral epics
+           (yukar) were written down by Chiri Yukie (Ainu Shin'yōshū,
+           1923) and Kindaichi. Hokkaido Ainu is the bulk of the record;
+           it has very few native speakers and is being revived
+           (recognized by the Ainu Promotion Act, 2019). Relations to
+           other families are claims, no edge. Consumers: the queued
+           Lexibank Ainu dialect set (19 varieties, 3,980 lexemes), a
+           queued Wiktionary shelf (1,982 words) and the queued scans
+           of Batchelor (1905) and Dobrotvorsky (1875)"
+    varieties:
+      sak: {name: Sakhalin Ainu, kind: dialect, wikt: ain-sak,
+            note: "Glottolog sakh1245, beside Hokkaido Ainu under the
+                   Ainu node; the Ainu of southern Sakhalin
+                   (Karafuto), different enough from Hokkaido Ainu in
+                   phonology (final consonants weakened, vowel length)
+                   and grammar to be counted a separate language by
+                   Glottolog and many Ainu specialists; ISO codes no
+                   variety. Recorded by Dobrotvorsky (Ainu–Russian
+                   dictionary, 1875) and by Bronisław Piłsudski, whose
+                   27 East Sakhalin texts (recorded 1903–05) appeared
+                   in 1912; Murasaki's later fieldwork. The last
+                   speakers, resettled in Hokkaido after 1945, died in
+                   the 1990s. Consumers: the queued scan of Dobrotvorsky
+                   and the six Sakhalin varieties of the Lexibank Ainu
+                   set"}
+
+  ckt:
+    name: Chukchi
+    parent: qfa-chk
+    glottocode: chuk1273
+    note: "ISO 639-3 ckt, reference name Chukot; Wiktionary ckt (under
+           qfa-ckn 'Chukotkan'); Glottolog chuk1273 under
+           Chukotko-Kamchatkan > Chukotian (the registry's qfa-chk) >
+           R-Koryakic (rkor1234, no standard code, prose). Spoken in
+           Chukotka by about 5,000 people; recorded by Bogoras (Chukchee
+           texts and grammar, 1900–1922); written in Latin script from
+           1931 and in Cyrillic from 1937; described by Skorik
+           (1961–77) and Dunn (A Grammar of Chukchi, 1999).
+           Polysynthetic, with incorporation and vowel harmony.
+           Consumers: the Chukotkan comparative base held under
+           qfa-chk:pro, which cites it; the Chuklang corpus of glossed
+           texts is parked"
+
+  bsk:
+    name: Burushaski
+    glottocode: buru1296
+    note: "ISO 639-3 bsk; Wiktionary bsk (isolate). Language isolate of
+           Hunza, Nagar and Yasin in Gilgit-Baltistan, with a community
+           in Srinagar; the Yasin variety (Werchikwar) is the most
+           divergent. Unwritten until modern experiments; recorded by
+           Biddulph (1880) and Leitner (1889), then described by
+           Lorimer (The Burushaski Language, 1935–38) and Berger (Die
+           Burushaski-Sprache von Hunza und Nager, 1998). Proposed
+           relations (Yeniseian, Indo-European, North Caucasian) are
+           claims, no edge. Consumers: the queued scans of Leitner
+           (1889) and Biddulph (1880); Starostin's online Burushaski
+           base is not held"
+
+  kgg:
+    name: Kusunda
+    glottocode: kusu1250
+    note: "ISO 639-3 kgg (type living since 2009); Wiktionary kgg
+           (isolate). Language isolate of central and western Nepal,
+           spoken by a few individuals of a formerly forest-dwelling
+           people; once thought extinct, re-found in 2004. Recorded by
+           Hodgson (1848, 1857) and Reinhard and Toba (1970);
+           described by Watters (2006) from its last fluent speakers.
+           The Indo-Pacific link once proposed (Whitehouse et al.
+           2004) is a claim, no edge. Consumer: the queued Lexibank
+           Kusunda set (662 lexemes, Aaley and Bodt 2020), the only
+           open Kusunda data"
 
   # ── The Americas (2026-10-11) ─────────────────────────────────────────
   # The registry's first American nodes, forced by the consuming
@@ -6829,6 +8724,174 @@ anchors:
                    notaries. Corpus: ticha (93 documents — the printed
                    works plus the Valley manuscripts, dated 1633–1832 in
                    the consuming lane's census)"}
+
+  # ── American isolates and small families (2026-12-23) ───────────────────
+  # Minted for the colonial and early-20th-c. records of American
+  # languages with no relatives or with one (the catechisms, grammars
+  # and text collections in public-domain scans, and the Wiktionary
+  # shelves). ISO 639-3 facts read on the SIL code tables, Glottolog
+  # classifications on glottolog.org and Wiktionary codes on
+  # Module:languages / Module:families, all 2026-12-23. Wiktionary files
+  # each of these as an isolate (qfa-iso) except Mapudungun (sai-ara).
+
+  tjm:
+    name: Timucua
+    glottocode: timu1245
+    note: "ISO 639-3 tjm (extinct); Glottolog timu1245, an isolate.
+           The language of the Timucua chiefdoms of northern Florida and
+           southeastern Georgia, with several dialects (Mocama, Potano,
+           Itafi and others named by the missionaries). Its record is
+           the Franciscan mission literature: Francisco Pareja's
+           bilingual Spanish–Timucua catechisms (1612, 1627), his
+           Confessionario (1613) and grammar (1614), and Gregorio de
+           Movilla's devotional works (1635) — the earliest substantial
+           texts printed in any native language of what is now the
+           United States. The speakers died out in the 18th c. after
+           the missions' destruction and the removal to Cuba (1763).
+           Granberry's grammar and dictionary (1993) is the modern
+           description. Relations to Arawakan or Muskogean are claims,
+           no edge. Consumer: the queued scans of Pareja's Confessionario
+           and Catecismo"
+
+  tsz:
+    name: Purépecha
+    glottocode: pure1242
+    note: "ISO 639-3 tsz, reference name Purepecha; Glottolog pure1242
+           under the Tarascan family (tara1323) beside Western Highland
+           Purepecha (ISO pua). Wiktionary instead uses pua for the
+           whole language as an isolate, so no codemap row folds pua
+           here — a pua tag names either. Tarascan has no ISO 639-5 or
+           Wiktionary family code and is effectively an isolate of two
+           close varieties; the edge is omitted, not invented. The
+           language of the Tarascan (Purépecha) state of Michoacán, the
+           rival of the Aztec empire. Its colonial record is large:
+           Maturino Gilberti's Arte (1558), Vocabulario (1559) and
+           Diálogo de doctrina cristiana (1559), Juan Bautista de
+           Lagunas's Arte y dictionario (1574), and native notarial
+           documents; the Relación de Michoacán (c. 1540) records its
+           history in Spanish. About 140,000 speakers today.
+           Consumer: the queued scans of Gilberti's grammar and
+           dialogues"
+
+  sai-ara:
+    name: Araucanian
+    kind: family
+    glottocode: arau1255
+    note: "Wiktionary family code (Module:families: sai-ara); no ISO
+           639-5 code; Glottolog arau1255. Two languages: Mapudungun
+           (arn) and Huilliche (ISO huh, unminted). Wider groupings
+           (with Panoan or the Andean languages) are claims; the family
+           is a root"
+
+  arn:
+    name: Mapudungun
+    parent: sai-ara
+    glottocode: mapu1245
+    note: "ISO 639-2/3 arn, reference name Mapudungun (Mapuche);
+           Glottolog mapu1245 (Moluche, Pehuenche, Picunche) under
+           Araucanian. The language of the Mapuche of south-central
+           Chile and the neighbouring Argentine pampa. The colonial record is Jesuit: Luis de Valdivia's
+           Arte y gramática with vocabulary and catechism (Lima 1606),
+           Andrés Febrés's Arte (Lima 1765) and Bernhard Havestadt's
+           Chilidúgú (1777). Several modern alphabets compete
+           (Unificado, Ragileo, Azümchefe). Consumers: the Mapudungun
+           lexicon of WOLD (held), a queued Wiktionary shelf (876 words)
+           and the queued scans of Valdivia and Febrés"
+
+  hai:
+    name: Haida
+    glottocode: haid1248
+    note: "ISO 639-2/3 hai, a MACROLANGUAGE of two individual languages
+           (SIL 2026-12-23): Northern Haida (hdn) and Southern Haida
+           (hax) — the shape of the gn anchor: the bare anchor names
+           the whole Haida language complex, and the two members hang
+           from it. Glottolog's crosswalk is its Haida family node
+           haid1248 over the same two. Haida is now generally treated
+           as an isolate: its inclusion in Na-Dene (Sapir 1915) was
+           rejected by Levine (1979), and Enrico's work keeps it apart;
+           the claim stays prose. Spoken on Haida Gwaii (British
+           Columbia) and, by the Kaigani, on Prince of Wales Island
+           (Alaska); a handful of first-language speakers and an
+           active revival. Recorded by Swanton (Haida Texts and Myths,
+           1905; the Masset texts, 1908); described by Enrico (Haida
+           Syntax, 2003; Haida Dictionary, 2005). Consumer: the queued
+           scan of Swanton 1905, in the Skidegate dialect"
+
+  hdn:
+    name: Northern Haida
+    parent: hai
+    glottocode: nort2938
+    note: "ISO 639-3 hdn, member of the macrolanguage hai; Glottolog
+           nort2938. The Haida of Masset on Graham Island and of the
+           Kaigani in Alaska (Hydaburg). Swanton's Masset texts (1908)
+           and Enrico's dictionary record it"
+
+  hax:
+    name: Southern Haida
+    parent: hai
+    glottocode: sout2956
+    note: "ISO 639-3 hax, member of the macrolanguage hai; Glottolog
+           sout2956. The Haida of Skidegate, the dialect of Swanton's
+           Haida Texts and Myths (1905). Consumer: the queued scan of
+           that book"
+
+  kut:
+    name: Ktunaxa (Kutenai)
+    glottocode: kute1249
+    note: "ISO 639-2/3 kut; its reference name became Ktunaxa on
+           2026-04-15 (change request 2025-002, with Kutenai and Ksanka
+           as additional names); Wiktionary 'Ktunaxa' (isolate);
+           Glottolog kute1249. Language isolate of the Kootenay region
+           of British Columbia, Idaho and Montana, with Upper and Lower
+           dialects; a few dozen first-language speakers. Recorded by
+           Boas (Kutenai Tales, 1918, with texts collected by
+           Chamberlain); described by Garvin and Morgan.
+           Links to Algic or Salishan are claims, no edge. Consumer: the
+           queued scan of Boas 1918"
+
+  aqp:
+    name: Atakapa
+    glottocode: atak1252
+    note: "ISO 639-3 aqp (extinct); Glottolog atak1252, an isolate. The
+           language of the Atakapa of southwestern Louisiana and
+           southeastern Texas, with an eastern and a western dialect
+           (the Akokisa list of 1721 is the western). Recorded by
+           Gatschet in 1885 from the last speakers at Lake Charles;
+           published by Gatschet and Swanton as A Dictionary of the
+           Atakapa Language (1932, with texts); extinct early in the
+           20th c. Haas's Gulf grouping with Tunica and Chitimacha is
+           a claim, no edge. Consumer: the queued scan of Swanton's
+           comparison of Tunica, Chitimacha and Atakapa (1919)"
+
+  tun:
+    name: Tunica
+    glottocode: tuni1252
+    note: "ISO 639-3 tun (type living since 2017, for the revival);
+           Glottolog tuni1252, an isolate. The language of the Tunica
+           of the lower Mississippi (later of Marksville, Louisiana).
+           Recorded by Gatschet (1886) and Swanton (1921), then by Mary
+           Haas with Sesostrie Youchigant, its last speaker (A Grammar
+           of the Tunica Language, 1941; Tunica Texts, 1950; Tunica
+           Dictionary, 1953); dormant from his death (1948) until the
+           Tunica-Biloxi Tribe's revival in this century. The Gulf
+           hypothesis is a claim, no edge. Consumer: the queued scan of
+           Swanton's comparison of Tunica, Chitimacha and Atakapa (1919)"
+
+  ctm:
+    name: Chitimacha
+    glottocode: chit1248
+    note: "ISO 639-3 ctm (extinct); Glottolog chit1248, an isolate.
+           The language of the Chitimacha of the Atchafalaya basin and
+           Charenton, Louisiana. Recorded by Gatschet (1881), Swanton
+           (1907–20) and Morris Swadesh (1930s), whose notes from the
+           last two speakers, Benjamin Paul and Delphine Ducloux, are
+           the basis of the modern revival materials; the last speaker
+           died in 1940. Proposed links (Gulf; Totozoquean, with
+           Totonacan and Mixe-Zoquean of Mexico, Brown, Wichmann and
+           Beck 2014) are
+           claims, no edge. Consumer: the queued scan of Swanton's
+           comparison of Tunica, Chitimacha and Atakapa (1919), the
+           only open record"
 
   # ── Mayan ───────────────────────────────────────────────────────────────
   # Tree verified 2026-12-11 against Glottolog (maya1287 and its newick
@@ -7212,6 +9275,18 @@ anchors:
     note: "ISO 639-5 bnt; Glottolog Narrow Bantu. The Benue–Congo
            intermediates between Atlantic–Congo and Bantu carry no
            ISO 639-5 rungs and stay prose"
+    stages:
+      pro: {name: Proto-Bantu, mode: reconstructed, ord: 5, wikt: bnt-pro,
+            note: "the comparative reconstruction of the ancestor of the
+                   Narrow Bantu languages, whose homeland is placed in
+                   the Grassfields of the Cameroon–Nigeria borderland
+                   before the expansion of the last millennia BCE:
+                   Meeussen's Bantu Grammatical Reconstructions (1967)
+                   and Guthrie's Comparative Bantu (1967–71), then the
+                   Tervuren Bantu Lexical Reconstructions (BLR3, Bastin,
+                   Coupez, Mumba and Schadeberg, 2002). Minted
+                   2026-12-23 for a queued Wiktionary reconstruction
+                   shelf (Proto-Bantu, 649 words)"}
 
   cdc:
     name: Chadic
@@ -7256,10 +9331,31 @@ anchors:
            Stauros text, lectionaries and liturgical fragments;
            Griffith 1913 is the foundational edition, Browne's
            grammar and dictionary the standard references. Direct
-           ancestor of modern Nobiin (not minted — no consumer
-           claims it). Consumers: the Old Nubian UD treebank (124
+           ancestor of modern Nobiin (fia, minted 2026-12-23 as this
+           node's modern rung). Consumers: the Old Nubian UD treebank (124
            CoNLL-U sentences, the first machine-readable Old Nubian)
            and africa-pd object-language metadata (Griffith 1913)"
+
+  fia:
+    name: Nobiin
+    parent: onw
+    glottocode: nobi1240
+    note: "ISO 639-3 fia (individual, living); Glottolog nobi1240,
+           with the dialects Fiyadikka and Mahas; Wiktionary fia (under
+           nub, ancestors onw). The Nile Nubian language of the river
+           valley from Aswan in Egypt to the Third Cataract in Sudan,
+           spoken by the Fadicca (Fiyadikka) and Mahas; its northern
+           speech area was largely flooded by Lake Nasser and its
+           speakers resettled in the 1960s. Descent: parent onw, the
+           descent the Old Nubian node's own note states (Old Nubian
+           the direct ancestor of Nobiin; Browne; Bechhaus-Gerst, The
+           (Hi)story of Nobiin, 2011) and Wiktionary's ancestors field
+           records. Glottolog draws the two as sisters under Nobiin
+           Nubian (nobi1239) — the flat reading, kept as prose here.
+           Written today in Latin, Arabic and a revived Old Nubian
+           (Coptic-based) alphabet. Minted 2026-12-23 as the modern
+           rung of the Old Nubian ladder, on the rule that a held
+           language's whole historic ladder is minted ahead of need"
 
   ha:
     name: Hausa
