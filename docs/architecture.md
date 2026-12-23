@@ -428,8 +428,15 @@ passage_entities(name_id, passage_id)         -- WITHOUT ROWID, PK (name_id, pas
    -- 108,939 names), riding both rebuild flavors, builders:refresh and the
    -- post-load sync refresh; a builder file (builders digest). Read by
    -- `nabu entity NAME` (Query::Entities: absent/unbuilt index = an honest
-   -- hint, never a scan). `nabu show --entities` reads the shown rows'
-   -- annotations directly and needs no index.
+   -- hint, never a scan). For a name written as a word, `nabu entity` and
+   -- the MCP nabu_entity answer through Query::NameForms instead: this
+   -- index (the marked lane, looked up by the name and every listed form)
+   -- unioned with the lemma lane (passage_lemmas by lemma_folded) and the
+   -- form lane (one FTS5 MATCH over the asked form plus every form
+   -- lemma_forms attests for the name), counted exactly through the
+   -- catalog's visibility rule — index reads only, no new table.
+   -- `nabu show --entities` reads the shown rows' annotations directly and
+   -- needs no index.
 passage_loans(code_key, passage_id, code, document_id, source_id, tokens)
                                               -- WITHOUT ROWID, PK (code_key, passage_id, code); index (source_id)
    -- Migration 062: the loans posting — the per-passage "loans"

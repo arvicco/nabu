@@ -52,15 +52,61 @@ class EntityCommandTest < Minitest::Test
     end
   end
 
-  # The help must not promise what the held editions cannot deliver: its
-  # examples and its description state which editions mark names.
-  def test_help_states_which_editions_mark_names
+  # The help must not promise what the held editions cannot deliver: it
+  # states which editions mark names, how the lemma and form lanes reach
+  # the rest, and what the answer cannot cover.
+  def test_help_states_the_three_lanes_and_their_limits
     out, = run_cli(%w[help entity])
     assert_match(/most Greek and Latin editions mark no names/, out)
-    assert_match(/Herodotus/, out, "the commonest disappointment is named")
-    assert_match(/nabu search/, out, "the help points to what does find the word")
-    refute_match(/nabu entity Κροῖσος\s+# every passage naming Croesus/, out,
-                 "the old first example promised Croesus in the Greek Herodotus, which marks no names")
+    assert_match(/Herodotus/, out, "the commonest case is named")
+    assert_match(/LEMMA/, out)
+    assert_match(/LISTED forms/, out)
+    assert_match(/cannot cover/, out)
+    assert_match(/--also croesus/, out, "another language is its own name, unioned on request")
+  end
+
+  # Scenario: every passage that names Croesus. The Greek Herodotus marks
+  # no names and carries no lemma layer; it is found by the forms the
+  # lemmatized Herodotus attests, and the answer counts exactly.
+  def test_a_greek_name_answers_by_marked_lemma_and_form_with_an_exact_count
+    with_entity_corpus(fulltext: true) do |config|
+      out, _err, status = with_config(config) { run_cli(%w[entity Κροῖσος]) }
+      assert_nil status
+      refute_match(/no names match/, out)
+      assert_match(/entity "Κροῖσος": 6 passages name it \(exact count, 2 documents\)/, out)
+      # The marked lane reads every listed form, so the Κροίσου an edition
+      # marks (passage 3) is found though it is no substring of κροισος;
+      # the seed's unfolded text_normalized keeps 1 and 3 out of the form lane.
+      assert_match(/marked by an edition\s+2 passages/, out)
+      assert_match(/#{Regexp.escape(HERODOTUS)}:3\s+\[marked\]/, out)
+      assert_match(/by lemma\s+3 passages in 1 lemmatized source, any form/, out)
+      assert_match(/by listed form\s+4 passages/, out)
+      assert_match(/forms searched \(\d+\):.*κροισε/, out, "the vocative the lemma layer attests is listed")
+      assert_match(/cannot cover: an unlemmatized text using a form no lemma layer attests/, out)
+      assert_match(/#{Regexp.escape(HERODOTUS)}:6\s+\[form\]/, out,
+                   "the unmarked genitive of the unlemmatized edition, by an attested form")
+      assert_match(/#{Regexp.escape(HERODOTUS)}:1\s+\[marked\]/, out)
+      assert_match(/urn:nabu:glaux:0016-001:2\s+\[lemma · form\]/, out)
+      assert_match(/\d\s+perseus-greek\s+#{Regexp.escape(HERODOTUS)}/, out, "the document tally names the edition")
+    end
+  end
+
+  def test_also_unions_the_name_in_another_language
+    with_entity_corpus(fulltext: true) do |config|
+      out, _err, status = with_config(config) { run_cli(%w[entity Κροῖσος --also croesus]) }
+      assert_nil status
+      assert_match(/entity "Κροῖσος" \+ "croesus": 7 passages name it \(exact count, 3 documents\)/, out)
+      assert_match(/urn:nabu:english:1\s+\[form\]/, out)
+    end
+  end
+
+  def test_type_and_keys_stay_on_the_marked_names_with_a_fulltext_present
+    with_entity_corpus(fulltext: true) do |config|
+      out, = with_config(config) { run_cli(%w[entity κροισ --type place]) }
+      assert_match(/entity "κροισ" \[place\]: no names match/, out)
+      key_out, = with_config(config) { run_cli(%w[entity tgn,7002011]) }
+      assert_match(/place\s+Σάρδις/, key_out)
+    end
   end
 
   def test_entity_identity_shows_beside_the_surface
@@ -170,7 +216,7 @@ class EntityCommandTest < Minitest::Test
 
   private
 
-  def with_entity_corpus(build: true)
+  def with_entity_corpus(build: true, fulltext: false)
     Dir.mktmpdir("nabu-entity-desk") do |root|
       config = Nabu::Config.new(
         canonical_dir: File.join(root, "canonical"), db_dir: File.join(root, "db"),
@@ -181,7 +227,9 @@ class EntityCommandTest < Minitest::Test
       Nabu::Store.migrate!(db)
       Nabu::Store.setup!(db)
       seed
+      seed_name_forms if fulltext
       Nabu::Store::EntityIndex.rebuild!(catalog: db, sources: %w[perseus-greek coptic-scriptorium oracc]) if build
+      build_fulltext(db, config) if fulltext
       db.disconnect
       yield config
     end
@@ -210,6 +258,35 @@ class EntityCommandTest < Minitest::Test
                                         { "form" => "{d}IM", "lemma" => "Addu", "pos" => "DN" }
                                       ])
     )
+  end
+
+  # The lemma and form lanes: a lemmatized Herodotus (GLAUx shape, lemma
+  # tokens), an unmarked genitive in the Perseus edition, an English line.
+  def seed_name_forms
+    herodotus = Nabu::Store::Document.first(urn: HERODOTUS)
+    folded_passage(herodotus, 6, "πρὸ δὲ τῆς Κροίσου ἀρχῆς")
+    folded_passage(herodotus, 7, "Κῦρος δὲ ἐστρατεύετο")
+    glaux = document(source("glaux"), "urn:nabu:glaux:0016-001")
+    folded_passage(glaux, 1, "Κροῖσον δὲ ἐπαίνεε", tokens: [%w[Κροῖσος Κροῖσον]])
+    folded_passage(glaux, 2, "ὦ Κροῖσε", tokens: [%w[Κροῖσος Κροῖσε]])
+    folded_passage(glaux, 3, "πρὸ δὲ τῆς Κροίσου ἀρχῆς", tokens: [%w[Κροῖσος Κροίσου]])
+    english = document(source("english"), "urn:nabu:english")
+    folded_passage(english, 1, "Croesus was a Lydian by birth", language: "en")
+  end
+
+  def folded_passage(document, sequence, text, tokens: [], language: "grc")
+    Nabu::Store::Passage.create(
+      document_id: document.id, urn: "#{document.urn}:#{sequence}", sequence: sequence, language: language,
+      text: text, text_normalized: Nabu::Normalize.search_form(text, language: language),
+      content_sha_raw: "x", revision: 1,
+      annotations_json: JSON.generate("tokens" => tokens.map { |lemma, form| { "lemma" => lemma, "form" => form } })
+    )
+  end
+
+  def build_fulltext(catalog, config)
+    fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+    Nabu::Store::Indexer.rebuild!(catalog: catalog, fulltext: fulltext)
+    fulltext.disconnect
   end
 
   def source(slug)
