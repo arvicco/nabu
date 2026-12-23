@@ -38,6 +38,9 @@ class DeterminismCensusTest < Minitest::Test
     "nabu/ops/parallels_bench.rb" => "the recall@K harness's query sample — Random.new(SEED) over sorted " \
                                      "gold urns (deterministic per seed); a measurement, never minted " \
                                      "content (and report.sample is an attribute)",
+    "nabu/query/concord.rb" => "the concordance's --sample / sample: lines drawn with Random.new(seed) over " \
+                               "the pool in urn order; a seed the reader did not give is drawn once and " \
+                               "PRINTED so the run is repeatable — query-time display, shapes no stored row",
     "nabu/adapters/helsinki.rb" => "segment.sample is a Data ATTRIBUTE (the corpus's own <S SAMPLE n> " \
                                    "number, carried as a passage annotation) — not Array#sample"
   }.freeze
