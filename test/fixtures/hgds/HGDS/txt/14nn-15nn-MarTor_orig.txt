@@ -1,0 +1,75 @@
+# ID: histcorp-hungarian-hgds-14nn-15nn-MarTor_orig
+# author: 
+# pseudonym: 
+# translator: 
+# title: Máriabesnyő Fragment
+# subtitle: 
+# originalTitle: 
+# manuscriptDate: 
+# originDate: 
+# retrieveDate: 2017-02-03
+# sourceDescription: 
+# genre: codices
+# subgenre: 
+# location: 
+# language: hu
+# languageVariety: 
+# codeswitching: 
+# originalLanguage: 
+# manuscript: 
+# manuscriptChapter: 
+# manuscriptPages: 
+# printer: 
+# printedVolume: 
+# printedIssue: 
+# printedPages: 
+# printedDate: turn of the 15th and 16th centuries
+# editor: 
+# publisher: 
+# digitisationMethod: 
+# transcriptionPrinciples: 
+# transcriber: 
+# retrievedFrom: Hungarian Generative Diachronic Syntax (http://omagyarkorpusz.nytud.hu/en-codices.html)
+# retrieveFormat: 
+# annotation: 
+# annotationMethod: 
+# words: 332
+# sentences: 5
+# sentenceOrder: original
+# URL: 
+# cite: 
+# availability: free, please cite Eszter Simon: Corpus building from Old Hungarian codices. In: Katalin É. Kiss (ed.): The Evolution of Functional Left Peripheries in Hungarian Syntax. Oxford University Press. 
+
+
+{a} a pokol telik meg wello̗k · de meńorzag uǵan puztan
+ma rad · maga oda tero̗mto̗tted uala o̗ket . En
+edes uram ieſ uſ vai ko̗no̗rul immar auaǵ Čak atte
+zentſego̗s anńadon ki[t] meg tarta meegh az eredet bin nek
+zepleieto̗l es . tekenčed meg atte zereto̗ tanetvanidat kiket uǵan
+tarttottad mint edes fi aidat . O en edes uram
+ieſus ha te maſtan meg voniandod magadat a halaltul hat
+mind kinokra mennek zegeno̗k · de nem alkolmas en edes
+tero̗m to̗m hoǵ a pokolbeli erdo̗g ura lkoǵek atte ziledo̗n
+mert iſten nek anńa · es meńorzagnak ke ralne azzonia
+annak · okaert {b} en edes iduezetem čak keueſſe lezo̗n a
+kennak zenuedeſſe · de maga mind o̗ro̗ko̗ meg marad a
+uigaſſag es iduoſſeg . ffelele erre az keǵelmes ieſus mon
+duan · uay s igo̗n keuanom az embernek <...> laztom
+magamnak <...> It <...> me <...> az en méńei zent
+atʼam tero̗mto̗tte ónno̗n zo̗melʼere es haſonlatoſſagara . O meg gon
+dolhatatlan naǵ zeretet · im az iſtennek zent fia inkab
+a kara maganak ualaztani a halalt hoǵ čak ember iduo̗zo̗
+lne . kuuetkozik azzyz maria nak ko̗ſeruſege · mert mikor
+on vronk ieſus ekeppen ima dkozneiek · kezde az zyz
+maria {c} marada az iſtennek parančola taban · kyert az emberi
+nemze(t) olʼ alhatatlanna es korra len hoǵ ſemmikeppen nem alhat
+erdo̗gnek keſertetinek ellene : Annak okaert ko̗lde ez waſze geket
+atte meńei zent atʼad hoǵ mind kezedet labadat zegezte ſſed
+uele ero̗ſſen a ko̗ro̗ztfahoz uǵ annera hoǵ mondhaſſad a {d} az
+[es] pokolban · meg emlek | [o̗zzel] <...> nak miatta
+uetko̗zek · azert ko̗lde ezt atte meńei zent atʼad hoǵ
+tennen ualladon uońad ky a kennak helere es ot rayta
+meg haalʼ O en edes azońom mariam igo̗n rezko̗t uala
+atte zilo̗tted hoǵ lata ez ko̗ro̗zto̗t mert uǵ an čodalkozik
+uala naǵ uolt 
+

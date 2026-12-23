@@ -357,6 +357,8 @@ module Nabu
           "helsinki" => :structured, # the header's Helsinki sub-period of composition (class
           #                            composition), else of the manuscript (no class); O1 open
           #                            below 850
+          "hgds" => :structured, # each codex header's printedDate (years, ranges, century phrases
+          #                        by the thirds convention; "before 1508" open below), class-less — no place
           "hr-wikisource" => :era_band_key,
           "hrcak-marulana" => :structured, # the record's datacite Issued year (class edition)
           "icepahc" => :structured, # the file-name year, the corpus's own dating of each text (one-

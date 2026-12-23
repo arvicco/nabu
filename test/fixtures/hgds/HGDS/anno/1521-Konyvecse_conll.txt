@@ -1,0 +1,60 @@
+# ID: histcorp-hungarian-hgds-1521-Konyvecse_orig
+# author: 
+# pseudonym: 
+# translator: 
+# title: Booklet on the Dignity of the Apostles (Könyvecse)
+# subtitle: 
+# originalTitle: 
+# manuscriptDate: 
+# originDate: 
+# retrieveDate: 2017-02-03
+# sourceDescription: Pusztai, István (ed.): Könyvecse az szent apostoloknak méltóságokról 1521. A nyelvemlék hasonmása és betűhű átirata [Booklet on the Dignity of the Apostles 1521. Facsimile and transcription]. Budapest: Magyar Nyelvtudományi Társaság, 1985. (Régi Magyar Kódexek, 1. [Old Hungarian codices, vol. 1.]) (http://mek.oszk.hu/05600/05650)
+# genre: codices
+# subgenre: 
+# location: 
+# language: hu
+# languageVariety: 
+# codeswitching: 
+# originalLanguage: 
+# manuscript: 
+# manuscriptChapter: 
+# manuscriptPages: 
+# printer: 
+# printedVolume: 
+# printedIssue: 
+# printedPages: 
+# printedDate: 1521
+# editor: 
+# publisher: 
+# digitisationMethod: 
+# transcriptionPrinciples: Both the original orthographic forms and the normalized versions are split into sentences, and available in a plain text format. The morphologically annotated version of the codex is also available in the CoNLL-U format, in which word lines contain the annotation of a word/token in 10 fields separated by single tab characters, and blank lines mark sentence boundaries. Remarks on spelling: Some characters with diacritical marks in the print edition occur only once in the corpus and may not bring about a change of meaning. For this reason, diacritical marks are omitted in case of the characters ḫ, ė, and ź. Two words too close each other are separated with a vertical line by the scribe. Since it occurs only once in the codex, the vertical line was omitted, and the words are separated with a white space.
+# transcriber: 
+# retrievedFrom: Hungarian Generative Diachronic Syntax (http://omagyarkorpusz.nytud.hu/en-codices.html)
+# retrieveFormat: 
+# annotation: 
+# annotationMethod: 
+# words: 12,256
+# sentences: 43
+# sentenceOrder: original
+# URL: 
+# cite: 
+# availability: free, please cite Eszter Simon: Corpus building from Old Hungarian codices. In: Katalin É. Kiss (ed.): The Evolution of Functional Left Peripheries in Hungarian Syntax. Oxford University Press. 
+
+
+1	Vrnak	Úr	PROPN	N:P.Dat_gen	Case=Dat|Number=Sing	_	_	_	_
+2	neuebeh	név	NOUN	N.PxS3.Ill	Case=Ill|Number=Sing|Number[psor]=Sing|Person[psor]=3	_	_	_	_
+3	kezdetÿk	kezd	VERB	V.Pass.S3	Definite=Indef|Mood=Ind|Number=Sing|Person=3|Tense=Pres|Voice=Pass	_	_	_	_
+4	eǵh	egy	DET	Det	Definite=Indef|PronType=Art	_	_	_	_
+5	ko̗ńwetćzeh	könyvecse	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+6	az	az	DET	Det	Definite=Def|PronType=Art	_	_	_	_
+7	zent	szent	ADJ	Adj	Case=Nom|Degree=Pos|Number=Sing	_	_	_	_
+8	apostoloknak	apostol	NOUN	N.Pl.Dat_gen	Case=Dat|Number=Plur	_	_	_	_
+9	meltosagokrol	méltóság	NOUN	N.PxP3.Del	Case=Del|Number=Sing|Number[psor]=Plur|Person[psor]=3	_	_	_	_
+10	:	_	X	_	_	_	_	_	_
+11	es	és	CONJ	C	_	_	_	_	_
+12	dẃćzo̗segekro̗l	dicsőség	NOUN	N.PxP3.Del	Case=Del|Number=Sing|Number[psor]=Plur|Person[psor]=3	_	_	_	_
+13	:	.	PUNCT	PUNCT	_	_	_	_	_
+
+1	elso̗	egy	ADJ	Q.Ord	Case=Nom|Degree=Pos|NumType=Ord|Number=Sing	_	_	_	_
+2	Capitulum	kapitulum	NOUN	N	Case=Nom|Number=Sing	_	_	_	_
+
