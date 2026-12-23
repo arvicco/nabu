@@ -15,6 +15,13 @@ module Nabu
     MEANING_NAMED_SHELF = 15
     # const: headwords the search --gloss dictionary block names.
     MEANING_SEARCH_BLOCK = 8
+    # const: candidate entries the block reads without --lang, best-ranked
+    # first. The full read of a common word across every language judges
+    # up to the 35,000-entry cap and cost 1.4–1.85 s on a 1.7 s command
+    # (2026-12-23: 23,408 entries carry "king"); the 2,000 best-ranked
+    # come back in a few hundred milliseconds and hold the defined-as
+    # headwords the block names.
+    MEANING_SEARCH_BUDGET = 2_000
 
     MEANING_TIER_HEADS = { defined: "defined as ‘%s’:", sense: "‘%s’ among the senses:",
                            mention: "‘%s’ mentioned inside a sense:" }.freeze
@@ -35,7 +42,7 @@ module Nabu
 
       # Run the lookup on the live catalog and, when built, the meaning
       # lane of the fulltext index (usage errors become Thor's).
-      def meaning_lookup(word, command:)
+      def meaning_lookup(word, command:, budget: nil)
         config = Nabu::Config.load
         catalog = open_catalog(config)
         raise Thor::Error, "no corpus — run nabu sync or nabu rebuild" unless catalog
@@ -44,7 +51,8 @@ module Nabu
         end
 
         fulltext = open_fulltext(config)
-        Nabu::Query::MeaningLookup.new(catalog: catalog, fulltext: fulltext).run(word, lang: options[:lang])
+        Nabu::Query::MeaningLookup.new(catalog: catalog, fulltext: fulltext)
+                                  .run(word, lang: options[:lang], budget: budget)
       rescue Nabu::Query::MeaningLookup::Error => e
         raise Thor::Error, "#{command}: #{e.message}"
       ensure
@@ -102,26 +110,52 @@ module Nabu
         parts.empty? ? line : "#{line}: #{parts.join(' · ')}"
       end
 
-      # The search --gloss block: with --lang, the dictionary headwords
-      # DEFINED with the word (the leading tiers, a handful); without, the
-      # pointer (a whole-shelf scan is no search footer).
+      # The search --gloss block: the dictionary headwords DEFINED with the
+      # word (the leading tiers, a handful) — of --lang, or without it of
+      # every language through the meaning index, read within
+      # MEANING_SEARCH_BUDGET best-ranked entries (a sample, said so, when
+      # more carry the word). Without --lang and without the index, the
+      # pointer: a whole-shelf scan is no search footer.
       def print_gloss_dictionary_block(word)
-        unless options[:lang]
-          say "dictionary definitions: nabu define --meaning #{word} --lang <code>"
-          return
-        end
+        lang = options[:lang]
+        result = lang ? meaning_lookup(word, command: "search") : gloss_block_across_languages(word)
+        return say("dictionary definitions: nabu define --meaning #{word} --lang <code>") unless result
 
-        result = meaning_lookup(word, command: "search")
         leading = result.headwords.reject { |headword| headword.tier == :mention }
         unless leading.empty?
-          names = leading.first(MEANING_SEARCH_BLOCK).map(&:headword).join(", ")
+          names = leading.first(MEANING_SEARCH_BLOCK)
+                         .map { |headword| lang ? headword.headword : "#{headword.headword} [#{headword.language}]" }
           more = leading.size - MEANING_SEARCH_BLOCK
-          names += " … +#{more}" if more.positive?
-          say "dictionary headwords defined with ‘#{word}’ [#{result.language}]: #{names}"
+          line = names.join(", ")
+          line += " … +#{more}" if more.positive? && !result.bounded
+          line += " …" if result.bounded
+          scope = lang ? "[#{result.language}]" : "(every language)"
+          say "dictionary headwords defined with ‘#{word}’ #{scope}: #{line}"
         end
-        say "every sense: nabu define --meaning #{word} --lang #{result.language} " \
-            "(#{result.headwords.size} headwords in #{result.matched_dictionaries} of " \
-            "#{result.searched.size} dictionaries)"
+        say gloss_block_pointer(word, result)
+      end
+
+      # The block's lookup across every language, or nil when the meaning
+      # index is not built.
+      def gloss_block_across_languages(word)
+        fulltext = open_fulltext(Nabu::Config.load)
+        return nil unless fulltext && Nabu::Store::MeaningIndex.built?(fulltext)
+
+        meaning_lookup(word, command: "search", budget: MEANING_SEARCH_BUDGET)
+      ensure
+        fulltext&.disconnect
+      end
+
+      def gloss_block_pointer(word, result)
+        command = "nabu define --meaning #{word}#{" --lang #{result.language}" if result.language}"
+        if result.bounded
+          "every sense: #{command} (the line above samples the #{result.read} best-ranked of more entries; " \
+            "--lang L for one language)"
+        else
+          tail = result.language ? "" : "; --lang L for one language"
+          "every sense: #{command} (#{result.headwords.size} headwords in #{result.matched_dictionaries} of " \
+            "#{result.searched.size} dictionaries#{tail})"
+        end
       end
     end
   end

@@ -1733,7 +1733,14 @@ names every dictionary searched and how many matched — a dictionary
 defining in French or German honestly misses an English word — and, on an
 index read, any in-scope dictionary whose source the lane does not hold.
 `search --gloss WORD --lang L` closes with the same lookup's leading
-headwords. The MCP twin is `nabu_define` `meaning` (headwords, not entry
+headwords; without `--lang` it closes with the leading headwords of every
+language, read through the lane on a BOUNDED path — the 2,000
+best-ranked candidates (FTS5 bm25, so a short senses text that is the
+word comes first), never refused as too common, and said to be a sample
+when more entries carry the word (the full read of "king", 23,408
+candidates, cost 1.4–1.85 s on the search; the bounded one adds about
+0.1–0.2 s warm, 2026-12-23). Without the lane it prints the pointer to
+`define --meaning`. The MCP twin is `nabu_define` `meaning` (headwords, not entry
 bodies; restricted sources' dictionaries out of scope unless
 `include_restricted`).
 

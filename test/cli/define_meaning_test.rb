@@ -174,12 +174,46 @@ class DefineMeaningTest < Minitest::Test
     end
   end
 
-  def test_search_gloss_without_lang_points_at_the_dictionary_lookup
+  def test_search_gloss_without_lang_adds_the_headwords_of_every_language
     with_shelf do
+      out, _err, status = run_cli(%w[search --gloss king])
+      assert_nil status
+      assert_match(/^dictionary headwords defined with ‘king’ \(every language\): šarru \[akk\], malku \[akk\], /, out)
+      assert_match(/^every sense: nabu define --meaning king \(3 headwords in 3 of 6 dictionaries; --lang L for /,
+                   out)
+    end
+  end
+
+  def test_search_gloss_without_lang_on_a_common_word_says_the_block_read_a_sample
+    with_shelf do
+      with_block_budget(1) do
+        out, _err, status = run_cli(%w[search --gloss king])
+        assert_nil status
+        assert_match(/^dictionary headwords defined with ‘king’ \(every language\): /, out)
+        assert_match(/^every sense: nabu define --meaning king \(the line above samples the 1 best-ranked of more /,
+                     out)
+      end
+    end
+  end
+
+  def test_search_gloss_without_lang_and_without_the_meaning_index_points_at_the_lookup
+    with_shelf(meaning_index: false) do
       out, _err, status = run_cli(%w[search --gloss king])
       assert_nil status
       refute_match(/^dictionary headwords defined/, out)
       assert_match(/dictionary definitions: nabu define --meaning king --lang <code>/, out)
     end
+  end
+
+  private
+
+  def with_block_budget(budget)
+    original = Nabu::CLI::MEANING_SEARCH_BUDGET
+    Nabu::CLI.send(:remove_const, :MEANING_SEARCH_BUDGET)
+    Nabu::CLI.const_set(:MEANING_SEARCH_BUDGET, budget)
+    yield
+  ensure
+    Nabu::CLI.send(:remove_const, :MEANING_SEARCH_BUDGET)
+    Nabu::CLI.const_set(:MEANING_SEARCH_BUDGET, original)
   end
 end
