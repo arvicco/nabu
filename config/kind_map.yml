@@ -2061,6 +2061,11 @@ sources:
     # label and no per-file genre field exists, so none is split off by
     # guess. A whole-source declaration, the parse-time mapping call.
     source_kind: literary/poetry
+  erzya-nt-1821:       # census 2026-12-23: the 27 books of the Erzya New Testament and its title page
+    # The source IS the New Testament in Erzya (1821, 1827); the title page
+    # dedicates the Gospels and stays with them. A whole-source declaration
+    # (the rp-byzantine / tischendorf precedent).
+    source_kind: scripture
   mordvin-folk-poetry: # census 2026-12-23: the eight volumes of Mordwinische Volksdichtung, 163 documents
     # The collection IS folk poetry by its title: songs, ballads, laments and
     # wedding songs as sung to the collectors, each printed with its German

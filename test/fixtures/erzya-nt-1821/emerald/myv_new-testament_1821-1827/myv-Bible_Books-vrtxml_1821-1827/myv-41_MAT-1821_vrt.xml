@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- #vrt-positional-attributes: order word lemma pos msd -->
+<text lang="myv-1821" id="b.MAT" datefrom="18210101" dateto="18211231" iso_lang="myv">
+<chapter id="b.MAT.1">
+<sentence id="b.MAT.1.1" text="Сіормадома родонь Іисусань Христань Ціорань Давидань, Ціорань Авраамонь.">
+1	Сіормадома	_	_	_
+2	родонь	род	N	N SP Gen Indef
+3	Іисусань	Іисусань	_	_
+4	Христань	христа	N	N SP Gen Indef
+5	Ціорань	цёра	N	N SP Gen Indef
+6	Давидань	Давидань	_	_
+7	,	,	CLB	CLB
+8	Ціорань	цёра	N	N SP Gen Indef
+9	Авраамонь	Авраам	N	N Prop Sem/Ant-Mal SP Gen Indef
+10	.	.	CLB	CLB
+</sentence>
+<sentence id="b.MAT.1.2" text="Авраамъ шачтызе Исааконь, Исаакъ шачтызе Іаковонь, Іаковъ шачтызе Іудань братьянзо якъ сонзе">
+1	Авраамъ	Авраам	N	N Prop Sem/Ant-Mal Sg Nom Indef
+2	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+3	Исааконь	Исаак	N	N Prop Sem/Ant-Mal SP Gen Indef
+4	,	,	CLB	CLB
+5	Исаакъ	Исаак	N	N Prop Sem/Ant-Mal Sg Nom Indef
+6	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+7	Іаковонь	_	_	_
+8	,	,	CLB	CLB
+9	Іаковъ	Іаковъ	_	_
+10	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+11	Іудань	Иуда	N	N Prop Sem/Ant-Mal SP Gen Indef
+12	братьянзо	братьянзо	_	_
+13	якъ	якъ	_	_
+14	сонзе	сон	Err/Orth	Err/Orth Pron Pers Sg3 Gen
+</sentence>
+<sentence id="b.MAT.1.3" text="Иуда шачтызе Фаресень и Зарань фамарасто, Фаресъ шачтызе Эсромань, Эсромъ шачтызе Арамань.">
+1	Иуда	Иуда	N	N Prop Sem/Ant-Mal Sg Nom Indef
+2	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+3	Фаресень	Фаресень	_	_
+4	и	и	N	N ABBR
+5	Зарань	Зара	N	N Prop Sem/Ant-Fem SP Gen Indef
+6	фамарасто	фамарасто	_	_
+7	,	,	CLB	CLB
+8	Фаресъ	Фаресъ	_	_
+9	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+10	Эсромань	Эсромань	_	_
+11	,	,	CLB	CLB
+12	Эсромъ	Эсромъ	_	_
+13	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+14	Арамань	Арамань	_	_
+15	.	.	CLB	CLB
+</sentence>
+<sentence id="b.MAT.1.4" text="Арамъ шачтызе Аминадавань, Аминадавъ шачтызе Наассонань, Наассонъ шачтызе Салмонань.">
+1	Арамъ	Арам	N	N Prop Sem/Ant-Mal Sg Nom Indef
+2	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+3	Аминадавань	Аминадавань	_	_
+4	,	,	CLB	CLB
+5	Аминадавъ	Аминадавъ	_	_
+6	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+7	Наассонань	Наассонань	_	_
+8	,	,	CLB	CLB
+9	Наассонъ	Наассонъ	_	_
+10	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+11	Салмонань	Салмонань	_	_
+12	.	.	CLB	CLB
+</sentence>
+<sentence id="b.MAT.1.5" text="Салмонъ шачтызе Воозань Рахавасто, Воозъ шачтызе Овидань Руфасто, Овидъ шачтызе Іессеянь.">
+1	Салмонъ	Салмон	N	N Prop Sem/Ant-Mal Sg Nom Indef
+2	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+3	Воозань	Воозань	_	_
+4	Рахавасто	Рахавасто	_	_
+5	,	,	CLB	CLB
+6	Воозъ	Воозъ	_	_
+7	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+8	Овидань	Овидань	_	_
+9	Руфасто	Руфасто	_	_
+10	,	,	CLB	CLB
+11	Овидъ	Овид	N	N Prop Sem/Ant-Mal Sg Nom Indef
+12	шачтызе	шачтамс	V	V TV Ind Prt1 ScSg3 OcSg3
+13	Іессеянь	Іессеянь	_	_
+14	.	.	CLB	CLB
+</sentence>
+</chapter>
+<chapter id="b.MAT.9">
+<sentence id="b.MAT.9.25" text="Зярдо же ломатне панезь ульнесть; сонъ совась саизе сонзе кедте, и техтерь вельмесь.">
+1	Зярдо	зярдо	_	_
+2	же	жо	Err/Orth	Err/Orth Pcle
+3	ломатне	ломань	N	N Err/Orth Pl Nom Def
+4	панезь	панемс	V	_
+5	ульнесть	ульнемс	V	V IV Ind Prt1 ScPl3
+6	;	;	CLB	CLB
+7	сонъ	сон	Pron	Pron Pers Sg3 Nom
+8	совась	_	_	_
+9	саизе	саемс	V	V TV Ind Prt1 ScSg3 OcSg3
+10	сонзе	сон	Err/Orth	Err/Orth Pron Pers Sg3 Gen
+11	кедте	кедь	N	N SP Abl Indef
+12	,	,	CLB	CLB
+13	и	и	N	N ABBR
+14	техтерь	техтерь	_	_
+15	вельмесь	вельмемс	V	V IV Ind Prt1 ScSg3
+16	.	.	CLB	CLB
+</sentence>
+<sentence id="b.MAT.9.26" text="И тусь теде куля вясемень те масторгава.">
+1	И	_	_	_
+2	тусь	туемс	V	_
+3	теде	_	_	_
+4	куля	куля	N	N Sg Nom Indef
+5	вясемень	вясемень	_	_
+6	те	те	Pron	Pron Dem Sg Nom Indef
+7	масторгава	масторгава	_	_
+8	.	.	CLB	CLB
+</sentence>
+<sentence id="b.MAT.9.27" text="Зярдо Іисусъ молць тосто; кавто сокортъ, молместе мелганзо, сеересть и кортлесть: ульть милостивъ минянекъ, Іисусъ, ціора давидань.">
+1	Зярдо	зярдо	_	_
+2	Іисусъ	Иисус	N	N Prop Sem/Ant-Mal Sg Nom Indef
+3	молць	молць	_	_
+4	тосто	тосто	Adv	Adv Ela
+5	;	;	CLB	CLB
+6	кавто	кавто	Num	Num Card Sg Nom Indef
+7	сокортъ	сокор	_	_
+8	,	,	CLB	CLB
+9	молместе	молместе	_	_
+10	мелганзо	мелганзо	_	_
+11	,	,	CLB	CLB
+12	сеересть	сееремс	V	V IV Ind Prt1 ScPl3
+13	и	и	N	N ABBR
+14	кортлесть	кортнемс	V	V Err/Orth IV Ind Prt1 ScPl3
+15	:	:	CLB	CLB
+16	ульть	улемс	V	V IV Imprt ScSg2
+17	милостивъ	милостивъ	_	_
+18	минянекъ	минянекъ	_	_
+19	,	,	CLB	CLB
+20	Іисусъ	Иисус	N	N Prop Sem/Ant-Mal Sg Nom Indef
+21	,	,	CLB	CLB
+22	ціора	цёра	N	N Sg Nom Indef
+23	давидань	давидань	_	_
+24	.	.	CLB	CLB
+</sentence>
+</chapter>
+</text>

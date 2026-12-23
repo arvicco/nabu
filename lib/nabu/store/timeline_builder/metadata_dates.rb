@@ -286,6 +286,9 @@ module Nabu
           "elephantine" => :structured,
           "elizabeth-bible" => :structured, # P152: the edition year its translation title states
           #                                   (1757, class edition) — the rendering is undated
+          "erzya-nt-1821" => :compact_date_keys, # each book's datefrom/dateto (1821 the Gospels,
+          #                                        1827 the rest): the first print IS the Erzya
+          #                                        translation's text (no class); no place claim
           "eltec-srp" => :structured, # P117-2: the firstEdition's typed years, place
           #                             = its pubPlace (publication place)
           "ennius" => :structured, # every fragment's author, Ennius (239–169 BCE) — his life

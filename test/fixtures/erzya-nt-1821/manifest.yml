@@ -1,0 +1,36 @@
+# Nabu fixture manifest. Schema documented in test/fixtures/perseus/manifest.yml.
+# Built from this directory's README.md.
+source: erzya-nt-1821
+# adapter_test is null: the text files are documented line-range trims.
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: emerald/myv_new-testament_1821-1827/Bible-New-Testament_myv_1821.html
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/myv_new-testament_1821-1827/Bible-New-Testament_myv_1821.html
+    whole: false
+    trim: >-
+      the first 3,001 bytes (a rejected grain's specimen)
+  - path: emerald/myv_new-testament_1821-1827/ErzianNewTest1821.html
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/myv_new-testament_1821-1827/ErzianNewTest1821.html
+    whole: false
+    trim: >-
+      the first 3,001 bytes (a rejected grain's specimen)
+  - path: emerald/myv_new-testament_1821-1827/README.md
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/myv_new-testament_1821-1827/README.md
+    whole: true
+  - path: emerald/myv_new-testament_1821-1827/myv-Bible_Books-vrtxml_1821-1827/myv-41_MAT-1821_vrt.xml
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/myv_new-testament_1821-1827/myv-Bible_Books-vrtxml_1821-1827/myv-41_MAT-1821_vrt.xml
+    whole: false
+    trim: >-
+      the first four lines, the sentence blocks b.MAT.1.1-1.5 and b.MAT.9.25-9.27, the closes
+  - path: emerald/myv_new-testament_1821-1827/myv-NT-1821_XML01.xml
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/myv_new-testament_1821-1827/myv-NT-1821_XML01.xml
+    whole: false
+    trim: >-
+      the first 40 lines (a rejected grain's specimen)
+  - path: emerald/myv_new-testament_1821-1827/myv-NT-1821_XML02.xml
+    url: https://raw.githubusercontent.com/rueter/emerald/a6b1c7b893f692e0fe3f0d6013697bea1a2215fb/emerald/myv_new-testament_1821-1827/myv-NT-1821_XML02.xml
+    whole: false
+    trim: >-
+      lines 1-46, 414-416, 362-367, 390-401, 414-416, 1446, 1447-1457, 1474-1476, 414-416, 1446,
+      6481-6516 and 10150-10156, verbatim (README.md)

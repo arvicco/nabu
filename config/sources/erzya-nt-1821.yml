@@ -1,0 +1,20 @@
+erzya-nt-1821:
+  adapter: Nabu::Adapters::ErzyaNt1821
+  adopted: "2026-12-23"
+  axes: [baltic, biblical]
+  wired: false   # awaiting the first sync. Sparse clone of the
+                 # emerald/myv_new-testament_1821-1827 cone (~8 MB). EXPECT 28 docs
+                 # (27 books + the title page) / 7,177 passages, 0 errored, 4 files
+                 # skipped by rule (XML01, two HTML renderings, README); eyeball
+                 # nabu show urn:nabu:erzya-nt-1821:matt:1.1 (tokens with lemma and
+                 # msd) and probe nabu search "шачтызе", then flip.
+  # The Erzya New Testament of 1821 (the Gospels) and 1827 (Acts to
+  # Revelation), printed by the Russian Bible Society — the first
+  # connected text of the Mordvin languages — keyed by Rimma Averyanova
+  # and edited as XML by Jack Rueter and Olga Erina (github.com/rueter/
+  # emerald; doi:10.5281/zenodo.2629443). Public domain by age; the
+  # electronic text asks for its citation → attribution. One document per
+  # book on the sblgnt book stems, one passage per verse sentence;
+  # Matthew carries the VRT's lemma/POS/morphology tokens. Axis the held
+  # Finnic shelves' until the Uralic desk exists, plus the biblical hat.
+  sync_policy: manual
