@@ -13,6 +13,7 @@ require_relative "../process_probe"
 require_relative "run_cards"
 require_relative "run_admission"
 require_relative "run_approvals"
+require_relative "owner_alarm"
 require_relative "detached_spawn"
 require_relative "crawl_positions"
 require_relative "load_backlog"
@@ -210,6 +211,7 @@ module Nabu
         card = RunCards::Recorder.new(cards: cards, warn: ->(line) { warn("#{Time.now.utc.iso8601} #{line}") })
         approved = { approval_id: approval_id, started_by: started_by }
         runner = Runner.new(slug: slug, engines: engines, paths: paths, card: card, **approved,
+                            alarm: OwnerAlarm.for(config.local_dir),
                             guard_factory: approval_id && guard_factory(config, approval_id),
                             positions: CrawlPositions.new(dir: paths.dir), loads: tracker(config, slug, engines, paths),
                             loader: lambda { |card_id:, unloaded:|
@@ -359,13 +361,16 @@ module Nabu
         # adapter declares none).
         # +started_by+: the starter its card records (nil = who is calling,
         # RunCards.started_by — the in-process tests; the detached child
-        # always names it).
+        # always names it). +alarm+: the owner's alarm (Ops::OwnerAlarm —
+        # #ring! → one line), rung once when an approved crawl stops for
+        # good with pages left (nil = none).
         def initialize(slug:, engines:, paths:, pid: Process.pid, now: NOW, clock: MONOTONIC, sleeper: SLEEP,
                        card: nil, approval_id: nil, guard_factory: nil, positions: nil, loads: nil, loader: nil,
-                       pricer: nil, seed: nil, started_by: nil)
+                       pricer: nil, seed: nil, started_by: nil, alarm: nil)
           Trickle.check_lanes!(slug, engines)
           @slug = slug
           @started_by = started_by
+          @alarm = alarm
           @seed = seed
           @paths = paths
           @positions = positions
@@ -759,6 +764,7 @@ module Nabu
                     "#{remaining}, #{format_duration(elapsed)} — #{reason}#{heal_note(load_card)}"
           line("STOP #{@slug}: #{reason}")
           line(summary)
+          alarm_if_stranded!(reason, remaining)
           state = ["stop requested", @guard&.reason].include?(reason) ? "stopped" : "finished"
           # The approval's job is finished only when the crawl reports its
           # cone exhausted (LongRuns.command_finished's crawl row).
@@ -769,6 +775,20 @@ module Nabu
                                  unloaded: measure&.unloaded)
         ensure
           cleanup!
+        end
+
+        # An approved crawl that stops for good with pages left rings the
+        # owner's alarm once (its ALARM line in the log): a give-up, a
+        # fatal error, an outage, a refusing upstream, a zero-yield budget.
+        # Never at its cone's end, a stop asked, its approval's own end (a
+        # limit reached, a closing) or a begin its approval refused.
+        def alarm_if_stranded!(reason, remaining)
+          return if @alarm.nil? || @approval_id.nil? || !remaining.positive?
+          return if reason == CONE_END || ["stop requested", @guard&.reason].include?(reason)
+          return if reason.start_with?("refused")
+
+          line("ALARM #{@slug}: stopped for good with #{remaining} page(s) left under approval #{@approval_id} — " \
+               "#{@alarm.ring!}")
         end
 
         # The source's unloaded backlog now (LoadBacklog), marked and

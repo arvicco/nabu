@@ -300,6 +300,20 @@ out upstream's own answers (a 5xx, a 429, a refusal), a spent or
 revoked approval (the limit ends a wait at once), or a crawl the owner
 started without an approval: those stop as before.
 
+Whenever a crawl under an approval stops for good with pages left — the
+give-up, any fatal error, an outage, a refusing upstream, its zero-yield
+budget — it rings the owner's alarm once, with an `ALARM` line in the
+log. Never at its cone's end, a stop asked, its approval's own limit or
+closing, or for a crawl without an approval. What rings is this box's
+own command, named in the settings overlay (`local/config/settings.yml`):
+
+```yaml
+alarm:
+  command: ["/path/to/the/alarm", "sticky"]
+```
+
+With none set the `ALARM` line says nothing rang.
+
 ## The pace
 
 The runner never chooses a pace. Every request waits the lane's

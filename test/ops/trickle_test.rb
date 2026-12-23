@@ -1044,7 +1044,7 @@ class TrickleTest < Minitest::Test
   # A runner under a fresh approval of +hours+; its guard reads +clock+,
   # which the sleeper advances, so waits spend the approval's hours (its
   # progress write is not ticked: hours of fake waiting in 1 s steps).
-  def approved_runner(eng, hours:, clock:, cards: run_cards)
+  def approved_runner(eng, hours:, clock:, cards: run_cards, alarm: nil)
     id = approved_crawl(hours: hours)
     recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(_) {})
     factory = lambda do |run_id|
@@ -1053,7 +1053,66 @@ class TrickleTest < Minitest::Test
     end
     sleeper = ->(seconds) { clock[0] += seconds }
     T::Runner.new(slug: "alpha", engines: { "books" => eng }, paths: @paths, pid: 4242, card: recorder,
-                  approval_id: id, guard_factory: factory, sleeper: sleeper)
+                  approval_id: id, guard_factory: factory, sleeper: sleeper, alarm: alarm)
+  end
+
+  # The owner's alarm: counts its rings, answers the line the log takes.
+  class Alarm
+    attr_reader :rings
+
+    def initialize = @rings = 0
+
+    def ring!
+      @rings += 1
+      "the owner's alarm rang (stand-in)"
+    end
+  end
+
+  # A final stop of an approved crawl with pages left — the give-up, any
+  # fatal error — rings the owner's alarm once, with an ALARM line; the
+  # cone's end, a stop asked, the approval's own limit and an unapproved
+  # crawl never ring.
+  def test_an_approved_crawl_that_stops_for_good_with_pages_left_rings_the_owner_once
+    alarm = Alarm.new
+    approved_runner(engine(universe: %w[a b c], hook: flaky("b", 99, LOOKUP)), hours: 100, clock: [0.0],
+                                                                               alarm: alarm).run!
+    assert_equal 1, alarm.rings
+    assert_match(/ALARM alpha: stopped for good with 2 page\(s\) left under approval \S+ — the owner's alarm rang/,
+                 log_lines.grep(/ ALARM /).first)
+
+    quiet = Alarm.new
+    approved_runner(engine(universe: %w[a b]), hours: 100, clock: [0.0], alarm: quiet).run!
+    clock = [0.0]
+    approved_runner(engine(universe: %w[a b c d], hook: ->(id) { clock[0] = 3600.0 if id == "b" }), hours: 1,
+                                                                                                    clock: clock,
+                                                                                                    alarm: quiet).run!
+    FileUtils.touch(@paths.stop)
+    approved_runner(engine(universe: %w[e f]), hours: 100, clock: [0.0], alarm: quiet).run!
+    FileUtils.rm_f(@paths.stop)
+    T::Runner.new(slug: "alpha", engines: { "books" => engine(universe: %w[g h], hook: flaky("g", 99)) },
+                  paths: @paths, pid: 4242, alarm: quiet, sleeper: ->(_) {}).run!
+    assert_equal 0, quiet.rings, "cone end, an hours limit, a stop asked and an unapproved crawl never ring"
+  end
+
+  # The alarm the box's settings overlay names: an argv list or one
+  # string; none set rings nothing and says so; a spawn failure is a line.
+  def test_the_owner_alarm_is_the_box_s_own_command
+    spawned = []
+    alarm = Nabu::Ops::OwnerAlarm.new(command: ["/opt/bell", "sticky"], spawner: ->(argv) { (spawned << argv) && 42 })
+    assert_equal "the owner's alarm rang (bell, pid 42)", alarm.ring!
+    assert_equal [%w[/opt/bell sticky]], spawned
+    Nabu::Ops::OwnerAlarm.new(command: "/opt/bell sticky", spawner: ->(argv) { (spawned << argv) && 1 }).ring!
+    assert_equal ["/opt/bell", "sticky"], spawned.last, "one string is split on spaces"
+    assert_equal "no alarm command set (settings: alarm.command) — nothing rang",
+                 Nabu::Ops::OwnerAlarm.new(command: nil).ring!
+    failing = Nabu::Ops::OwnerAlarm.new(command: ["/nope"], spawner: ->(_) { raise Errno::ENOENT, "/nope" })
+    assert_match(/\Athe owner's alarm could not ring \(Errno::ENOENT: /, failing.ring!)
+
+    local = File.join(@tmp, "local-alarm")
+    FileUtils.mkdir_p(File.join(local, "config"))
+    File.write(File.join(local, "config", "settings.yml"), YAML.dump("alarm" => { "command" => ["/opt/bell"] }))
+    assert Nabu::Ops::OwnerAlarm.for(local, spawner: ->(_) { 7 }).configured?
+    refute Nabu::Ops::OwnerAlarm.for(File.join(@tmp, "nowhere")).configured?
   end
 
   def crawl_card(cards) = cards.all.find { |card| card.kind == "crawl" }

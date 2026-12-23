@@ -3893,7 +3893,13 @@ the approval's hours leave, writes a `GIVE-UP` line and note and ends the
 run fatally. Never on upstream's own answers (a 5xx, a 429, a refusal), a
 whole-site block, a spent or revoked approval (the limit ends a wait at
 once through the stop check), or an owner-started crawl without an
-approval. The
+approval. A crawl under an approval that stops for good with pages left
+(the give-up, any fatal stop, an outage, a refusing upstream, its
+zero-yield budget — not its cone's end, a stop asked, its approval's own
+limit or closing, or a begin refused) rings the owner's alarm once
+(`Ops::OwnerAlarm`: the box's own command, `alarm.command` in the settings
+overlay, spawned detached; none set = an `ALARM` line saying nothing
+rang). The
 stop request (`trickle:stop`: the flag file `local/trickle/<slug>.stop`, or
 TERM/INT) is checked before EVERY request and answered through the engine's
 own clean stop (`Outcome.halt`), so the request in flight finishes and the
