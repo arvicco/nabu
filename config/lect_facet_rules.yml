@@ -313,6 +313,32 @@ rules:
       "Sahidic": "cop/sah"
       "Lycopolitan / Subachmimic": "cop/lyc"
 
+  # ── nytud-uralic: the Budapest institute's old-text databases are named
+  # by variety — "Surgut Khanty" (Paasonen's Yugan texts), "Synja Khanty"
+  # (Steinitz's Shuryshkar texts), "Tundra Nenets" (Lehtisalo) — and the
+  # adapter carries that name as the `dialect` facet of every document.
+  # The registry's own variety notes place Surgut under Eastern Khanty
+  # (kca/eas) and Shuryshkar (Synja) under Northern Khanty (kca/nor);
+  # Tundra Nenets is yrk/tun. Tier certain: the database's own label. The
+  # Udmurt collections (Munkácsi, Wichmann) carry "Udmurt" and stay on
+  # the bare udm anchor: the registry holds no Udmurt varieties, and the
+  # texts' Southern/Northern dialect labels ride the subdialect facet.
+  - id: nytud-khanty-dialect
+    tier: certain
+    sources: [nytud-uralic]
+    code: kca
+    facet: dialect
+    map:
+      "Surgut Khanty": "kca/eas"
+      "Synja Khanty": "kca/nor"
+  - id: nytud-nenets-dialect
+    tier: certain
+    sources: [nytud-uralic]
+    code: yrk
+    facet: dialect
+    map:
+      "Tundra Nenets": "yrk/tun"
+
   # ── Geste (the chansons de geste, TEI): every header's <langUsage>
   # declares its languages with a usage share; the adapter lifts the
   # dominant @ident into the `language` facet. Five files declare xno —

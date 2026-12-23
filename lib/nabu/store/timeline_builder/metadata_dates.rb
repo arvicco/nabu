@@ -501,6 +501,9 @@ module Nabu
           #                             span (two lag1734 chapters, two forarbeten volumes) as
           #                             class composition; the Vasa NT 1526–1541 (composition);
           #                             place = Stockholm for the town book only
+          "nytud-uralic" => :structured, # each collection's recording envelope (Munkácsi 1885–87,
+          #                                Paasonen 1900–02, Steinitz 1935 …); place = the text's
+          #                                locality from the metadata table, or the collection's river
           "obi-burmese" => :ce_year_text,
           "ociana" => :script_band, # the record's script TRADITION banded through the ruled
           #                           ANA period_bands rows (precision era); site + region/

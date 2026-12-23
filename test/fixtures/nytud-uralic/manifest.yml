@@ -1,0 +1,58 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: nytud-uralic
+adapter_test: test/adapters/nytud_uralic_test.rb
+retrieved: 2026-12-23
+files:
+  - path: canonical/munkacsi/listing.html
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/udm/regi_szovegek/Munkacsi/aligned/sentence/
+    whole: true
+    trim: none
+  - path: canonical/wichmann/listing.html
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/udm/regi_szovegek/Wichmann/aligned/sentence/
+    whole: true
+    trim: none
+  - path: canonical/paasonen/listing.html
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/kca/szurguti/regi_szovegek/Paasonen/aligned/sentence/
+    whole: true
+    trim: none
+  - path: canonical/steinitz/listing.html
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/kca/szinjai/regi_szovegek/steinitz/aligned/sentence/
+    whole: true
+    trim: none
+  - path: canonical/lehtisalo/listing.html
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/yrk/regi_szovegek/Lehtisalo/aligned/sentence/
+    whole: true
+    trim: none
+  - path: canonical/munkacsi/munkacsiIII4_merged.txt
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/udm/regi_szovegek/Munkacsi/aligned/sentence/munkacsiIII4_merged.txt
+    whole: true
+    trim: none
+  - path: canonical/wichmann/wichmann23_merged.txt
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/udm/regi_szovegek/Wichmann/aligned/sentence/wichmann23_merged.txt
+    whole: true
+    trim: none
+  - path: canonical/paasonen/paasonen1314a_merged.txt
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/kca/szurguti/regi_szovegek/Paasonen/aligned/sentence/paasonen1314a_merged.txt
+    whole: true
+    trim: none
+  - path: canonical/steinitz/steinitz4_merged.txt
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/kca/szinjai/regi_szovegek/steinitz/aligned/sentence/steinitz4_merged.txt
+    whole: false
+    trim: the first 42 of 80 blank-line-separated blocks, byte-verbatim
+  - path: canonical/lehtisalo/lehtisalo7_merged.txt
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/yrk/regi_szovegek/Lehtisalo/aligned/sentence/lehtisalo7_merged.txt
+    whole: true
+    trim: none
+  - path: rejected/munkacsiIII4_udm.txt.munkacsi
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/udm/regi_szovegek/Munkacsi/text/munkacsi_udm/munkacsi/munkacsiIII4_udm.txt.munkacsi
+    whole: true
+    trim: none
+  - path: rejected/munkacsi_III4_morf.txt
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/udm/regi_szovegek/Munkacsi/morf/munkacsi_III4_morf.txt
+    whole: true
+    trim: none
+  - path: rejected/route_description_II_merged.txt
+    url: https://corpus.nytud.hu/people/eszter/uralic_preerc/yrk/uj_szovegek/Okotetto/aligned/sentence/route_description_II_merged.txt
+    whole: true
+    trim: none

@@ -581,6 +581,21 @@ sources:
       "სავედრებელ-მოსახსენიებელი": funerary      # supplicatory-commemorative — the prayer for a
       #                                            named soul's remembrance on a cross or wall;
       #                                            the same memorial fold
+  nytud-uralic:       # the databases' metadata tables, genre column verbatim (transcribed in the
+    #                   adapter's TEXTS). Counts = documents, the dry parse of all 40 files 2026-12-23.
+    facet: genre
+    map:
+      "folklore": literary                       # 25 — Wichmann's and Lehtisalo's texts: legends,
+      #                                            spirit tales, a lament song; the table says no more
+      #                                            than folklore, so the bare literary head
+      "tale": literary/narrative/tale            # 8 — Paasonen's and Steinitz's tales
+      "essay": literary/essay                    # 1 — Steinitz's "The River Elder", the table's own
+      #                                            label for a told account of the river spirit
+      "folklore, legend fragment": literary/narrative/tale  # 2 — Munkácsi's sin legends (the house
+      #                                            folds legends onto tale)
+      "folklore, folktale": literary/narrative/tale    # 2
+      "folklore, animal tale": literary/narrative/tale # 1 — why the hare's ear is black
+      "folklore, description of folk customs": ritual/festival  # 1 — the Akaška spring festival
   dio-epidoc:         # the articles' keywords/term — Die Deutschen Inschriften's own
     #                   Textsorte per inscription (German; "X / X" doublets fold once at
     #                   parse time). Counts = DOCUMENTS carrying the label, the full-dump

@@ -431,6 +431,10 @@ class DerivabilityWritersTest < Minitest::Test
   # rail — the hab_edoc_fetch law kind; adapters/ecg likewise writes its
   # list page (browse.html) and the fetched records (xml/<id>.xml), each
   # tmp then rename, into canonical/ecg/ on the same rail.
+  # adapters/nytud_uralic writes each collection's directory listing
+  # (<collection>/listing.html) and the merged text files it names, each
+  # tmp then rename, into canonical/nytud-uralic/ inside Adapter#fetch —
+  # the same law kind, one pass, never deleting.
   # adapters/digital_mishnah_tosefta
   # writes ONE file, canonical/digital-mishnah-tosefta/digital-mishnah.pin.json
   # (the commit of the sibling clone it reads), inside Adapter#fetch — the
@@ -513,7 +517,7 @@ class DerivabilityWritersTest < Minitest::Test
     nabu/adapters/hrcak_marulana_fetch.rb
     nabu/fetch/hab_edoc_fetch.rb nabu/adapters/glossga_fetch.rb
     nabu/adapters/openampd.rb nabu/adapters/cab_manuscripts.rb nabu/adapters/digital_mishnah_tosefta.rb
-    nabu/adapters/ecg.rb
+    nabu/adapters/ecg.rb nabu/adapters/nytud_uralic.rb
     nabu/adapters/corpus_coranicum_clone.rb
     nabu/adapters/mitra_parallel.rb
     nabu/adapters/wiktextract.rb nabu/adapters/wiktextract_shelf.rb

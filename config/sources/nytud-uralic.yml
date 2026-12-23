@@ -1,0 +1,26 @@
+nytud-uralic:   # 02-sources row 676
+  adapter: Nabu::Adapters::NytudUralic
+  adopted: "2026-12-23"
+  # baltic: the desk that holds the Uralic sources today (vks, vakk); moves
+  # with the Uralic desk when that axis is minted.
+  axes: [baltic]
+  wired: false   # flip after the first real sync is verified
+  sync_policy: manual   # a finished project's files (2017); re-fetch on a phase's word
+  index_policy: inline   # inline because: 40 texts, about 2,400 sentence passages
+  # The old texts of the Uralic databases of the Research Institute for
+  # Linguistics, Budapest (project "Languages under the Influence", ERC_15_HU
+  # / OTKA 118079; archive.nytud.hu/depts/tlp/uralic/dbases.html): Udmurt folk
+  # texts of Munkácsi (1887) and Wichmann (1901), Paasonen's Surgut Khanty
+  # tales from the Yugan (ed. Vértes 2001), Steinitz's Synja Khanty texts
+  # (1975), Lehtisalo's Tundra Nenets folklore (1947) — each sentence with the
+  # collector's transcription, IPA, Cyrillic or a transliteration, and
+  # English, Hungarian, German or Russian translations.
+  # FETCH: five directory listings on corpus.nytud.hu (…/aligned/sentence/),
+  # then one GET per listed merged file not held, a second apart: about 45
+  # requests, under a minute and a half, ~1.1 MB.
+  # LICENCE: none stated → research_private (texts and project layers
+  # credited, never republished).
+  # EXPECT: 40 documents (munkacsi 6, wichmann 12, paasonen 5, steinitz 4,
+  # lehtisalo 13), 2,443 passages, 0 skipped, 0 unrecognized. Probe
+  # `nabu search "murtlän" --source nytud-uralic` and
+  # `nabu show urn:nabu:nytud-uralic:munkacsi:iii4`.

@@ -66,6 +66,11 @@ module Nabu
   #   nivkh-corpus         1,940 / 1,941    russian_text (each Nivkh sentence's
   #                                          Russian translation; adapter dry
   #                                          parse 2026-12-23, pre-sync)
+  #   nytud-uralic         2,443 / 2,443    translation_en on every sentence, with
+  #                                          _hu, _de or _ru as the collection
+  #                                          carries them (the Budapest old-text
+  #                                          databases; adapter dry parse
+  #                                          2026-12-23, pre-sync)
   #
   # Deliberately NOT registered: itkc "translation_ref" (an id pointing at
   # the translation, not its text); corph "translation_notes" (editorial
@@ -109,6 +114,8 @@ module Nabu
       "guaman-poma" => [Spec.new(key: "translation")],
       "ocp" => [Spec.new(key: "translation"), Spec.new(key: "translation_fr")],
       "openampd" => [Spec.new(key: "translation")],
+      "nytud-uralic" => %w[translation_en translation_hu translation_de translation_ru]
+                        .map { |key| Spec.new(key: key) },
       "hittite-glossed" => [Spec.new(key: "trans_de")],
       "ko-wikisource-mk" => [Spec.new(key: "modern")],
       "kytexts" => %w[translation_ru translation_en translation_ja].map { |key| Spec.new(key: key) },

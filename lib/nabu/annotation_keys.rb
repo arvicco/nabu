@@ -95,6 +95,12 @@ module Nabu
   #     (the same project's normalized words for the minor texts and the
   #     New Testaments, joined per sentence or verse; the letters carry
   #     none. Dry parse 2026-12-23, pre-sync, not in the totals below)
+  #   nytud-uralic          every sentence       ipa + cyrillic + transliteration
+  #     (the Budapest old-text databases' other renderings of each Udmurt,
+  #     Khanty and Nenets sentence beside the collector's transcription the
+  #     passage carries — IPA and the transliterations generic-folded, the
+  #     Cyrillic by the passage's own language; the adapter's dry parse
+  #     2026-12-23, 2,443 sentences, pre-sync, not in the totals below)
   #
   # 31 sources, 2,336,455 layer-bearing passages, 228.5 MB folded layer
   # text (a 194.7 MB lane, trial-built).
@@ -247,7 +253,9 @@ module Nabu
       "skvr" => [Spec.new(key: "notes")],
       "erab" => [Spec.new(key: "normalized"), Spec.new(key: "notes", fold: "et")],
       "hgds" => [Spec.new(key: "normalized")],
-      "omagyar" => [Spec.new(key: "normalized")]
+      "omagyar" => [Spec.new(key: "normalized")],
+      "nytud-uralic" => [Spec.new(key: "ipa", fold: :generic), Spec.new(key: "cyrillic"),
+                         Spec.new(key: "transliteration", fold: :generic)]
     }.freeze
 
     # A layer must carry at least one letter: "*" anchors, bare verse
