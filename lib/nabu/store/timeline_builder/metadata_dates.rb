@@ -377,6 +377,9 @@ module Nabu
           #                            a later hand's supplement (supplement_of) stays undated
           "ig-cyprus" => :structured, # IG XV 1,1: origDate prose, unsigned BCE years and
           #                             centuries (the syllabary's era); place = origPlace
+          "inel-kamas" => :structured, # the coma's Date of recording (a year, a year range, a
+          #                              decade "196X"; no class — when the text was recorded);
+          #                              place = the recording Settlement + its own WGS84 point
           "ipchg" => :structured, # the file-name year, the corpus's half-century slot dating of
           #                         each text (one-year envelope; a differing tree-ID year rides
           #                         id_year)

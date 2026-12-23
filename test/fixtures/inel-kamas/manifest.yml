@@ -1,0 +1,51 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file is a member of ONE repository zip (no per-file URL), so every
+# entry is refetchable: false; the zip directory's sha256 pin lives on the adapter.
+source: inel-kamas
+adapter_test:
+retrieved: '2026-12-23'
+files:
+- path: kamas.coma
+  whole: false
+  trim: a documented cut (README.md) — four Communications and their two Speakers
+  refetchable: false
+  reason: a member of the record 13882 zip (https://www.fdr.uni-hamburg.de/api/files/01e9d25b-19b8-4b2d-b53b-d372935f8401/kamas-2.0-noaudio.zip)
+    — no per-file URL
+- path: flk/NN_1914_Prayer_flk/NN_1914_Prayer_flk.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 13882 zip (https://www.fdr.uni-hamburg.de/api/files/01e9d25b-19b8-4b2d-b53b-d372935f8401/kamas-2.0-noaudio.zip)
+    — no per-file URL
+- path: nar/PKZ_196X_BrushingHair_nar/PKZ_196X_BrushingHair_nar.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 13882 zip (https://www.fdr.uni-hamburg.de/api/files/01e9d25b-19b8-4b2d-b53b-d372935f8401/kamas-2.0-noaudio.zip)
+    — no per-file URL
+- path: nar/PKZ_196X_BrushingHair_nar/PKZ_196X_BrushingHair_nar_s.exs
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 13882 zip (https://www.fdr.uni-hamburg.de/api/files/01e9d25b-19b8-4b2d-b53b-d372935f8401/kamas-2.0-noaudio.zip)
+    — no per-file URL
+- path: nar/PKZ_196X_BrushingHair_nar/PKZ_196X_BrushingHair_nar_tei.xml
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 13882 zip (https://www.fdr.uni-hamburg.de/api/files/01e9d25b-19b8-4b2d-b53b-d372935f8401/kamas-2.0-noaudio.zip)
+    — no per-file URL
+- path: nar/PKZ_196X_BrushingHair_nar/PKZ_196X_BrushingHair_nar.eaf
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 13882 zip (https://www.fdr.uni-hamburg.de/api/files/01e9d25b-19b8-4b2d-b53b-d372935f8401/kamas-2.0-noaudio.zip)
+    — no per-file URL
+- path: misc/PKZ_196X_SU0220_rest2_misc/PKZ_196X_SU0220_rest2_misc.exb
+  whole: true
+  trim: none
+  refetchable: false
+  reason: a member of the record 13882 zip (https://www.fdr.uni-hamburg.de/api/files/01e9d25b-19b8-4b2d-b53b-d372935f8401/kamas-2.0-noaudio.zip)
+    — no per-file URL

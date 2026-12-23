@@ -1,0 +1,15 @@
+inel-kamas:   # 02-sources row 677
+  adapter: Nabu::Adapters::InelKamas
+  adopted: "2026-12-23"
+  axes: [uralic]
+  wired: false   # first sync not yet run
+  sync_policy: frozen   # an immutable repository version; a new release = a re-pin
+  # The INEL Kamas Corpus 2.0 (Universität Hamburg, record 13882): Kai
+  # Donner's Kamas folklore texts of 1912–1914 (with Klumpp's phonetic
+  # transcription of his manuscripts) and the recordings of the last
+  # speaker, Klavdiya Plotnikova, 1964–1970 — 154 texts, transcribed,
+  # glossed morpheme by morpheme and translated into English, Russian and
+  # German by hand. Document = text (.exb), passage = sentence; the words
+  # with their glosses ride as tokens. License: CC BY-NC-SA 4.0 (the
+  # record and the corpus catalogue) → class nc. Fetched by Range from the
+  # noaudio zip: the catalogue and the 154 transcriptions only.

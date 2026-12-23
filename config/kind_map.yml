@@ -7062,3 +7062,19 @@ sources:
         register label, not a kind (3,595)"
       "blogs": "a publication channel, not a kind (170)"
       "inc": "incoming, unsorted texts (31, Kven)"
+  inel-kamas:         # census 2026-12-23: the coma's Genre code on the 155 Communications (flk 99 —
+    #                   98 with a transcript — misc 44, nar 11, song 1); INEL's own codes, defined in the corpus
+    #                   documentation (coma key 1a: flk folklore, nar narrative, song, misc miscellaneous)
+    facet: genre
+    map:
+      "flk": literary/narrative/tale             # 98 — folklore: Donner's tales, prayers and riddles,
+      #                                            Plotnikova's retold Russian and Kamas tales (the
+      #                                            house "folklore" fold)
+      "nar": literary/narrative                  # 11 — INEL "narrative": told first-person stories of
+      #                                            everyday life (a bear hunt, a trip to Aginskoe)
+      "song": literary/poetry                    # 1 — a sung lament (AA_1914_Lament_song)
+    deliberate:
+      "misc": "44 — whole tapes of Plotnikova, restarted every few sentences: folklore, talk about
+        her life, daily-life stories and sentences translated from Russian prompts in one text
+        (the documentation, section 2.3); no one kind to claim — each tape's Genres of fragments
+        note (flk, nar, conv, sent) rides the coma metadata"
