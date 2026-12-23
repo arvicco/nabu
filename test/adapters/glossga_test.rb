@@ -36,6 +36,19 @@ class GlossgaTest < Minitest::Test
     end
   end
 
+  # The held read's shape: a copy of the fixture with the held-read
+  # specimens (held/records/, kept apart so records/100001.jsonl stays
+  # exactly what the fetch lands) appended to their work files — the
+  # Aelian file then reads as the held read's first 21 lines.
+  def with_held_read
+    with_copy do |dir|
+      Dir.glob(File.join(fixtures, "held", "records", "*.jsonl")).each do |specimen|
+        File.open(File.join(dir, "records", File.basename(specimen)), "a") { |io| io.write(File.read(specimen)) }
+      end
+      yield dir
+    end
+  end
+
   # Rewrites the fixture's record file through +block+ (record → record or
   # nil to drop) and parses it.
   def parse_rewritten(dir, &block)
@@ -207,13 +220,15 @@ class GlossgaTest < Minitest::Test
       slug: "glossga", name: "glossga", adapter_class: ADAPTER.name,
       license: ADAPTER.manifest.license, license_class: "attribution"
     )
-    load = -> { Nabu::Store::DictionaryLoader.new(db: db, source: source).load_from(ADAPTER.new, workdir: fixtures) }
-    load.call
-    urns = db[:dictionary_entries].order(:urn).select_map(%i[urn revision])
-    load.call
-    assert_equal urns, db[:dictionary_entries].order(:urn).select_map(%i[urn revision])
-    assert_equal 21, urns.size, "20 Aelian entries + 101051; the two headwordless records mint none"
-    assert_equal "urn:nabu:dict:glossga:100001", urns.first.first
+    with_held_read do |workdir|
+      load = -> { Nabu::Store::DictionaryLoader.new(db: db, source: source).load_from(ADAPTER.new, workdir: workdir) }
+      load.call
+      urns = db[:dictionary_entries].order(:urn).select_map(%i[urn revision])
+      load.call
+      assert_equal urns, db[:dictionary_entries].order(:urn).select_map(%i[urn revision])
+      assert_equal 21, urns.size, "20 Aelian entries + 101051; the two headwordless records mint none"
+      assert_equal "urn:nabu:dict:glossga:100001", urns.first.first
+    end
     assert_equal 1, db[:dictionaries].count
   end
 
@@ -224,17 +239,20 @@ class GlossgaTest < Minitest::Test
   # Greek side was never keyed. Both are skipped by rule and counted.
   def test_headwordless_records_are_counted_discovery_skips
     adapter = ADAPTER.new
-    by_doc = adapter.discover(fixtures).to_h { |ref| [ref.id, adapter.parse(ref).map(&:entry_id)] }
-    assert_equal ["101051"], by_doc["glossga:100002"]
-    refute_includes by_doc["glossga:100001"], "100023"
-    skips = adapter.discovery_skips(fixtures)
-    assert_equal 2, skips.skipped_by_rule
-    assert_equal 0, skips.unrecognized
-    assert_equal ["1 word record(s) with an Arabic word but no Greek lexeme or expression skipped by rule — " \
-                  "the card's Greek side was never keyed, so no Greek headword files it",
-                  "1 word record(s) with no word on either side skipped by rule — empty file cards " \
-                  "(1 carrying only the card image)"],
-                 skips.notes
+    with_held_read do |workdir|
+      by_doc = adapter.discover(workdir).to_h { |ref| [ref.id, adapter.parse(ref).map(&:entry_id)] }
+      assert_equal ["101051"], by_doc["glossga:100002"]
+      assert_equal 20, by_doc["glossga:100001"].size
+      refute_includes by_doc["glossga:100001"], "100023"
+      skips = adapter.discovery_skips(workdir)
+      assert_equal 2, skips.skipped_by_rule
+      assert_equal 0, skips.unrecognized
+      assert_equal ["1 word record(s) with an Arabic word but no Greek lexeme or expression skipped by rule — " \
+                    "the card's Greek side was never keyed, so no Greek headword files it",
+                    "1 word record(s) with no word on either side skipped by rule — empty file cards " \
+                    "(1 carrying only the card image)"],
+                   skips.notes
+    end
     Dir.mktmpdir { |empty| assert_equal 0, adapter.discovery_skips(empty).skipped_by_rule }
   end
 
