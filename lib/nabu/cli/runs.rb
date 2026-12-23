@@ -7,7 +7,7 @@
 require_relative "../ops/long_runs"
 require_relative "../ops/run_watch"
 require_relative "../ops/run_roster"
-require_relative "../ops/run_requests"
+require_relative "requests"
 
 module Nabu
   # `nabu runs`: the run cards under local/runs/ (Ops::RunCards — list,
@@ -417,163 +417,39 @@ module Nabu
       raise Thor::Error, "runs changed: #{e.message}"
     end
 
-    desc "approve KIND SCOPE", "The owner's approval nobody requested: a long run the loop may start (and restart) " \
-                               "within limits"
-    long_desc <<~HELP, wrap: false
-      The owner's approval of a run nobody requested — the answer to a
-      request is `bin/nabu yes N` — written under
-      local/config/run_approvals/ with its number: the loop may then
-      `nabu runs start KIND SCOPE` — and start it again if it died — for
-      exactly that kind and scope, never wider. Its limits are checked by
-      the runner, never left to the starter: a run under the approval is
-      refused when what it has left cannot fit the run as priced at start,
-      and stops itself cleanly when it reaches a limit; every run under the
-      approval counts against the same limits, so restarts never add up to
-      more than was approved. A larger scope or a higher limit needs a new
-      approval. It closes by itself when a limit is spent or the job it
-      was for finishes — unless --standing.
-
-      Limits (at least one; when several bind the same meter the tighter
-      one wins):
-        --hours N           elapsed hours across all runs under it (every kind)
-        --passages N        passages processed (embed, lemma — the command's own --limit)
-        --bytes N           growth of the kind's store (embed, lemma, reuse)
-        --share PCT --of W  PCT percent of a measured whole W — embed: unembedded
-                            (the cheap count, measured when the first run starts
-                            and frozen there); a share is not an overrun
-                            tolerance over a price
-
-      --words records the owner's words verbatim. The price the run
-      announces now is recorded beside them. Owner-only: refused without a
-      terminal (and with NABU_RUN_BY=loop).
-
-      Examples:
-        nabu runs approve embed corpus --hours 10 --share 10 --of unembedded --words "embed a tenth, ten hours at most"
-        nabu runs approve crawl wellcome --hours 240 --standing --words "keep the wellcome trickle going"
-    HELP
-    option :hours, type: :numeric, banner: "N", desc: "Elapsed hours across every run under the approval"
-    option :passages, type: :numeric, banner: "N", desc: "Passages processed (embed, lemma)"
-    option :bytes, type: :numeric, banner: "N", desc: "Bytes the kind's store may grow (embed, lemma, reuse)"
-    option :share, type: :numeric, banner: "PCT", desc: "A percent of the whole named by --of"
-    option :of, type: :string, banner: "WHOLE", desc: "The whole a --share is of (embed: unembedded)"
-    option :words, type: :string, required: true, banner: "TEXT", desc: "The owner's words, recorded verbatim"
-    option :standing, type: :boolean, default: false, desc: "Do not close when the job it is for finishes"
-    def approve(kind, scope)
-      raise Thor::Error, "runs approve refused — --of names the whole of a --share" if options[:of] && !options[:share]
-
-      long_run_control.approve!(kind: kind, scope: scope, limits: limits_option, words: options[:words],
-                                standing: options[:standing])
-    rescue Nabu::Ops::LongRuns::Refused, Nabu::Ops::RunApprovals::Error => e
-      raise Thor::Error, "runs approve refused — #{e.message}"
+    # The older words, kept one release as aliases of the run requests'
+    # commands (`nabu requests`, `nabu yes NAME` / `nabu no NAME`); each
+    # prints its new form on every use.
+    desc "approve KIND SCOPE", "Removed: the owner starts a run with `bin/nabu runs start KIND SCOPE`"
+    def approve(*_args)
+      raise Thor::Error, "runs approve: removed: start it yourself with bin/nabu runs start KIND SCOPE"
     end
 
-    desc "approvals", "Every run request and approval in detail: limits, what their runs used, what is left"
+    desc "approvals", "Renamed: `bin/nabu requests` (one card: `bin/nabu requests show NAME`)"
     option :json, type: :boolean, default: false, desc: "Machine-readable output"
     def approvals
-      gateway = run_approvals
-      list = gateway.all
-      return say(JSON.pretty_generate(list.map { |approval| approval_json(gateway, approval) })) if options[:json]
-      return say("no run approvals (#{gateway.dir} holds none)") if list.empty?
-
-      counts = Nabu::Ops::RunApprovals::STATES.map { |state| "#{list.count { |a| a.state == state }} #{state}" }
-      say "run approvals (#{gateway.dir}): #{counts.join(', ')}"
-      list.each { |approval| approval_lines(gateway, approval).each { |line| say line } }
-    rescue Nabu::Ops::RunApprovals::Error => e
-      raise Thor::Error, "runs approvals: #{e.message}"
+      say "(runs approvals is now: bin/nabu requests)" unless options[:json]
+      Nabu::RequestsCLI.new([], json: options[:json]).list
     end
 
-    desc "requests", "The one list: waiting for the owner's answer · in force (used, left) · closed since last look"
-    long_desc <<~HELP, wrap: false
-      Every run request and approval, by number, under three headings:
-
-        waiting for the owner's answer   the loop's requests (kind, scope,
-                                         the limit asked, the price when
-                                         asked, its reason) — answer with
-                                         `bin/nabu yes N` / `bin/nabu no N`
-        in force                         what their runs used and what is
-                                         left; standing ones marked
-        closed since the owner last      refused, spent, finished, handed
-        looked                           back, cancelled or revoked since
-                                         the read marker
-
-      Each record says where it came from: the loop or the owner, at a
-      terminal or not, and the date. `rake boards:desk` prints the same
-      list. Reads only, except --mark: after printing, store the read
-      marker (now) — the owner's look, so owner-only (at a terminal).
-
-      --closable is the carry-over report: the approvals in force the
-      closing rule would close now — a limit spent, or the job finished
-      (a crawl whose cone the roster reads complete; a load whose last run
-      ended succeeded with no backlog left; an embed / lemma / reuse /
-      maintain whose last run ended succeeded) — standing ones never for a
-      finished job. It closes NOTHING: the owner closes one with `bin/nabu
-      no N`, the loop hands one back with `bin/nabu runs release N`.
-
-      Examples:
-        nabu runs requests
-        nabu runs requests --mark
-        nabu runs requests --closable
-        nabu runs requests --json
-    HELP
-    option :mark, type: :boolean, default: false, desc: "Store the owner's read marker (now) after printing"
-    option :closable, type: :boolean, default: false,
-                      desc: "Which approvals in force the closing rule would close now (closes nothing)"
+    desc "requests", "Renamed: `bin/nabu requests`"
     option :json, type: :boolean, default: false, desc: "Machine-readable output"
     def requests
-      gateway = run_approvals
-      return closable_report(gateway) if options[:closable]
-
-      report = Nabu::Ops::RunRequests.new(approvals: gateway)
-      listing = report.listing
-      if options[:json]
-        body = Nabu::Ops::RunRequests::HEADINGS.keys.to_h do |key|
-          [key.to_s, listing.public_send(key).map { |record| report.to_json_h(record) }]
-        end
-        say JSON.pretty_generate(body.merge("mark" => Nabu::Ops::RunCards.iso(listing.mark)))
-      else
-        say "run requests and approvals (#{gateway.dir})"
-        report.lines(listing).each { |line| say line }
-      end
-      mark_requests!(gateway) if options[:mark]
-    rescue Nabu::Ops::RunApprovals::Error => e
-      raise Thor::Error, "runs requests: #{e.message}"
+      say "(runs requests is now: bin/nabu requests)" unless options[:json]
+      Nabu::RequestsCLI.new([], json: options[:json]).list
     end
 
-    desc "release N", "Hand an approval in force back (the loop may: it only reduces)"
-    long_desc <<~HELP, wrap: false
-      Closes approval N ("handed back"): the loop's next start under it
-      needs a new request, and a live run under it stops at its next
-      progress check (within a minute). Anyone may hand one back — it can
-      only reduce what the loop may do; widening one is a new request.
-
-      Example:
-        nabu runs release 4
-    HELP
+    desc "release NAME", "Renamed: `bin/nabu requests withdraw NAME --reason \"...\"`"
+    option :reason, type: :string, default: "handed back (runs release)", banner: "TEXT", desc: "Why, in words"
     def release(ref)
-      record = run_approvals.release!(ref, started_by: Nabu::Ops::RunCards.started_by,
-                                           terminal: Nabu::Ops::RunCards.at_terminal?)
-      say "Handed back approval #{record.number}: the loop may no longer start #{record.kind} #{record.scope} under " \
-          "it; a live run under it stops at its next progress check."
-    rescue Nabu::Ops::RunApprovals::Refused, Nabu::Ops::RunApprovals::Error => e
-      raise Thor::Error, "runs release refused — #{e.message}"
+      say "(runs release is now: bin/nabu requests withdraw NAME --reason \"...\")"
+      Nabu::RequestsCLI.new([ref], reason: options[:reason]).withdraw(ref)
     end
 
-    desc "revoke ID", "Revoke a run approval nobody requested (owner-only; `bin/nabu no N` is the same for any)"
-    long_desc <<~HELP, wrap: false
-      Marks the approval revoked (its file and its run history stay). The
-      loop's next start under it is refused, and a live run under it stops
-      at its next progress check (within a minute). ID is its number or
-      its id. Owner-only: refused without a terminal (and with
-      NABU_RUN_BY=loop).
-    HELP
+    desc "revoke NAME", "Renamed: `bin/nabu no NAME`"
     def revoke(ref)
-      gateway = run_approvals
-      id = gateway.revoke!(ref, started_by: Nabu::Ops::RunCards.started_by)
-      approval = gateway.find(id)
-      say "revoked #{id} (#{approval.kind} #{approval.scope}) — the loop may no longer start it; a live run under " \
-          "it stops at its next progress check"
-    rescue Nabu::Ops::RunApprovals::Refused, Nabu::Ops::RunApprovals::Error => e
-      raise Thor::Error, "runs revoke refused — #{e.message}"
+      say "(runs revoke is now: bin/nabu no NAME)"
+      Nabu::CLI.new.no(ref)
     end
 
     desc "close-stale", "Close run rows still \"running\" past the stale threshold as \"abandoned\""
@@ -632,11 +508,6 @@ module Nabu
         run_cards.find(ref) or raise Thor::Error, "runs #{verb}: no run card matches #{ref.inspect}"
       end
 
-      def run_approvals
-        alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
-        Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(Nabu::Config.load.local_dir), alive: alive)
-      end
-
       # [Time or nil, label or nil] for `runs changed --since`.
       def changed_since(cards, ref)
         return [nil, nil] if ref.nil?
@@ -658,107 +529,6 @@ module Nabu
         Nabu::Ops::RunApprovals::Limits.new(hours: options[:hours], passages: options[:passages],
                                             bytes: options[:bytes], share_percent: options[:share],
                                             share_of: options[:of])
-      end
-
-      def mark_requests!(gateway)
-        unless Nabu::Ops::RunCards.started_by == "owner"
-          raise Thor::Error, "runs requests --mark refused — the marker is the owner's look: " \
-                             "#{Nabu::Ops::RunApprovals::OWNER_ONLY}"
-        end
-
-        gateway.mark_read!
-        say "marked: \"closed since the owner last looked\" reads from now" unless options[:json]
-      end
-
-      # The carry-over report (RunRequests#closable): what the closing
-      # rule would close now — nothing is closed.
-      def closable_report(gateway)
-        config = Nabu::Config.load
-        registry = Nabu::SourceRegistry.load(config.sources_path)
-        roster = nil
-        complete = lambda do |_kind, scope|
-          roster ||= Nabu::Ops::RunRoster.new(registry: registry, canonical_dir: config.canonical_dir,
-                                              local_dir: config.local_dir)
-          roster.row(scope)&.state == "complete"
-        end
-        backlog = ->(slug) { registry[slug] && Nabu::Ops::LongRuns.unloaded_backlog(config, registry, slug) }
-        report = Nabu::Ops::RunRequests.new(approvals: gateway, cards: run_cards, complete: complete, backlog: backlog)
-        items = report.closable
-        if options[:json]
-          body = items.map { |item| report.to_json_h(item.record).merge("would_close" => item.reason) }
-          return say(JSON.pretty_generate(body))
-        end
-
-        in_force = gateway.all.count(&:in_force?)
-        say "the closing rule would close #{items.size} of #{in_force} approval(s) in force — this report closes " \
-            "nothing:"
-        items.each do |item|
-          record = item.record
-          carried = record.carried? ? " (carried over, approved #{record.approved_on})" : ""
-          say "  #{record.number}  #{record.kind} #{record.scope}#{carried} — #{item.reason}"
-        end
-        say "to close one: bin/nabu no N (the owner, at a terminal) or bin/nabu runs release N (the loop)" if
-          items.any?
-      end
-
-      def approval_lines(gateway, approval)
-        state = case approval.state
-                when "in force" then "in force#{', standing' if approval.standing?}"
-                when "waiting" then "WAITING for the owner's answer"
-                else "#{approval.state.upcase} #{approval.ended_at&.strftime('%Y-%m-%d')}"
-                end
-        made = approval.approved_at ? "approved #{approval.approved_on}" : "asked #{stamp(approval.requested_at)}"
-        lines = ["  #{approval.number}  #{approval.id}  #{approval.kind} #{approval.scope}  #{state} — #{made}"]
-        lines << "    limits: up to #{approval.limits.render}#{whole_note(approval)}"
-        left = gateway.remaining(approval)
-        used = gateway.consumed(approval)
-        # Used is shown on the meters the approval limits (left non-nil).
-        used = used.with(seconds: left.seconds && used.seconds, passages: left.passages && used.passages,
-                         bytes: left.bytes && used.bytes)
-        lines << "    used: #{budget_line(used)}; left: #{budget_line(left)}"
-        lines << "    price at approval: #{price_line(approval)}"
-        lines << "    words: #{approval.words.inspect}" if approval.words
-        lines << "    asked by the loop: #{approval.why.inspect}" if approval.why
-        lines << "    from: #{approval.origin&.describe}#{' (carried over from the first format)' if approval.carried?}"
-        runs = approval.runs.map { |entry| "#{entry.id} (#{entry.ending || 'live or unsettled'})" }
-        lines << "    runs: #{runs.empty? ? 'none yet' : runs.join(', ')}"
-        lines
-      end
-
-      def whole_note(approval)
-        whole = approval.whole
-        return "" unless approval.limits.share?
-        return " (the whole is measured when the first run starts)" unless whole
-
-        " (#{whole.name} measured #{Nabu::Eta.commas(whole.value)} on #{stamp(whole.measured_at)} — " \
-          "passages limit #{Nabu::Eta.commas(approval.passage_limit)})"
-      end
-
-      def budget_line(budget)
-        parts = []
-        parts << "#{span([budget.seconds, 0].max)} elapsed" if budget.seconds
-        parts << "#{Nabu::Eta.commas([budget.passages, 0].max)} passages" if budget.passages
-        parts << "#{Nabu::Eta.commas([budget.bytes, 0].max)} bytes" if budget.bytes
-        parts.empty? ? "—" : parts.join(", ")
-      end
-
-      def price_line(approval)
-        return approval.price_note.to_s if approval.price_seconds.nil?
-
-        "~#{span(approval.price_seconds)}#{" (#{approval.price_note})" if approval.price_note}"
-      end
-
-      def approval_json(gateway, approval)
-        { "id" => approval.id, "number" => approval.number, "state" => approval.state, "kind" => approval.kind,
-          "scope" => approval.scope, "standing" => approval.standing?,
-          "limits" => approval.limits.to_h, "price_seconds" => approval.price_seconds,
-          "price_note" => approval.price_note, "words" => approval.words,
-          "approved_at" => Nabu::Ops::RunCards.iso(approval.approved_at),
-          "revoked_at" => Nabu::Ops::RunCards.iso(approval.revoked_at),
-          "whole" => approval.whole&.then { |w| { "name" => w.name, "value" => w.value } },
-          "consumed" => gateway.consumed(approval).to_h, "remaining" => gateway.remaining(approval).to_h,
-          "runs" => approval.runs.map { |entry| { "id" => entry.id, "ending" => entry.ending } },
-          "path" => approval.path }
       end
 
       def cardless_trickles(live)

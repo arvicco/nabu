@@ -79,9 +79,8 @@ class ReconstructTransferCommandTest < Minitest::Test
     cards = RunCards.new(dir: RunCards.dir(@config.local_dir), alive: ->(_) { true })
     @card = cards.start!(kind: "crawl", scope: "rail", pid: 4242, started_by: "owner", heartbeat_every: 120)
     approvals = RunApprovals.new(dir: RunApprovals.dir(@config.local_dir), alive: ->(_) { true })
-    @approval = approvals.approve!(kind: "crawl", scope: "rail", limits: RunApprovals::Limits.new(hours: 8),
-                                   words: "crawl rail for a day", price_seconds: nil, price_note: "unpriced",
-                                   started_by: "owner")
+    name = RunRequestSeed.answered!(approvals, kind: "crawl", scope: "rail", hours: 8, words: "crawl rail for a day")
+    @approval = approvals.find(name).id
     approvals.begin_run!(@approval, run_id: @card, pid: 4242)
     trickle = File.join(@config.local_dir, "trickle")
     FileUtils.mkdir_p(trickle)
@@ -415,7 +414,7 @@ class ReconstructTransferCommandTest < Minitest::Test
     assert_path_exists File.join(tree(@drive), "a.xml")
     card = RunCards.new(dir: File.join(@drive, "local", "runs"), alive: ->(_) { true }).find(@card)
     assert_equal ["stopped", nil], [card.state, card.pid]
-    approval = RunApprovals.new(dir: File.join(@drive, "local", "config", "run_approvals")).find(@approval)
+    approval = RunApprovals.new(dir: File.join(@drive, "local", "config", "run_requests")).find(@approval)
     assert_equal ["carried", nil], [approval.runs.first.ending, approval.runs.first.pid]
     refute_path_exists File.join(@drive, "local", "trickle"), "no pid file, no seen mark"
     assert_equal({ "held" => 2, "settled" => 2 }, record["crawls"]["rail"].slice("held", "settled"))
@@ -437,7 +436,7 @@ class ReconstructTransferCommandTest < Minitest::Test
     card = RunCards.new(dir: RunCards.dir(File.join(@box_b, "local")), alive: ->(_) { true }).find(@card)
     assert_equal ["stopped", nil], [card.state, card.pid], "the card arrives with its process stripped"
     approval = RunApprovals.new(dir: RunApprovals.dir(File.join(@box_b, "local"))).find(@approval)
-    assert_equal ["crawl rail for a day", "carried"], [approval.words, approval.runs.first.ending]
+    assert_equal ["crawl rail for a day", "carried"], [approval.answer.words, approval.runs.first.ending]
     refute_path_exists File.join(@box_b, "local", "trickle", "rail.pid")
     order = ["1. the drive's copy against its record", "2. the copy", "3. this checkout against the record",
              "4. positions", "5. enable", "6. next"]
@@ -459,7 +458,7 @@ class ReconstructTransferCommandTest < Minitest::Test
     crawl_on_box_a
     export
     receive
-    paths = %w[canonical local/runs local/config/run_approvals local/config/profile.yml]
+    paths = %w[canonical local/runs local/config/run_requests local/config/profile.yml]
     before = paths.map { |rel| Manifest.digest(File.join(@box_b, rel)) }
 
     out, err, status = receive

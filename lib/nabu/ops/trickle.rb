@@ -768,8 +768,10 @@ module Nabu
           state = ["stop requested", @guard&.reason].include?(reason) ? "stopped" : "finished"
           # The approval's job is finished only when the crawl reports its
           # cone exhausted (LongRuns.command_finished's crawl row).
-          @guard&.finish!(ending: state, finished: reason == CONE_END ? "the crawl reported its cone exhausted" : nil)
-          @card&.finish!(state: state, exit_status: reason.start_with?("fatal", "refused") ? 1 : 0, result: summary)
+          exit_status = reason.start_with?("fatal", "refused") ? 1 : 0
+          @guard&.finish!(ending: state, finished: reason == CONE_END ? "the crawl reported its cone exhausted" : nil,
+                          exit_status: exit_status, result: summary)
+          @card&.finish!(state: state, exit_status: exit_status, result: summary)
           @summary = Summary.new(slug: @slug, slices: @slices, added: added, held: held, remaining: remaining,
                                  stop_reason: reason, elapsed: elapsed, load_card: load_card,
                                  unloaded: measure&.unloaded)

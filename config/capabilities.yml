@@ -119,7 +119,9 @@ capabilities:
     desc: regenerate and maintain the derived stores — rebuild, index refresh/maintenance, run hygiene
     surfaces: {cli: [rebuild, index doctor, index refresh, index maintain, runs close-stale, runs list, runs show,
                      runs start, runs stop, runs watch, runs changed, runs approve, runs approvals, runs revoke,
-                     runs requests, runs release, "yes", "no", runs reconcile, runs roster, runs blocks]}
+                     runs requests, runs release, "yes", "no", runs reconcile, runs roster, runs blocks,
+                     requests list, requests show, requests render, requests migrate, requests withdraw,
+                     requests gate, requests board]}
     layers: [canonical, catalog, passages_fts, ledger, run_cards, project_config, instance_config]
   integrity:
     desc: health checks, bitrot verification, backups and instance migration
@@ -194,8 +196,8 @@ layers:
     home: local/config/
     producer: write_through
     cost: ruled
-    command: "nabu enable|disable, nabu creds set, nabu model-budget, nabu health --accept-*, nabu runs approve|revoke|release, nabu yes|no, nabu runs start (a request)"
-    desc: profile, grants, creep acceptances, credentials, link scopes, model budget, run requests and approvals
+    command: "nabu enable|disable, nabu creds set, nabu model-budget, nabu health --accept-*, nabu yes|no, nabu requests withdraw|gate|migrate|board, nabu runs start (a request)"
+    desc: profile, grants, creep acceptances, credentials, link scopes, model budget, run requests
   lect_rulings:
     home: local/config/lect_rulings.yml
     producer: write_through

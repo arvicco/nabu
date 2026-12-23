@@ -1,0 +1,21 @@
+{
+  "id": "20261201T100100Z-load-alpha-queued",
+  "kind": "load",
+  "scope": "alpha",
+  "pid": 4242,
+  "state": "finished",
+  "queued_at": "2026-12-01T10:01:00Z",
+  "queued_by": "nabu runs start",
+  "started_at": "2026-12-01T10:01:00Z",
+  "heartbeat_at": "2026-12-01T10:12:40Z",
+  "finished_at": "2026-12-01T10:12:40Z",
+  "log": "/tmp/nabu-fixture/runs/20261201T100100Z-load-alpha-queued.log",
+  "price_seconds": 600.0,
+  "price_note": "ledger: load ~8m (last run 8m over 1,000 rows) + index ~2m (3 stage(s))",
+  "started_by": "loop",
+  "exit_status": 0,
+  "result": "load alpha done: sync --parse-only + index refresh — last: index refresh: alpha — indexed 52000 passages (2m01s) (11m40s)",
+  "heartbeat_every": null,
+  "approval": "20261201-load-alpha",
+  "format": 1
+}

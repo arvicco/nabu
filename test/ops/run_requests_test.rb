@@ -2,110 +2,135 @@
 
 require "test_helper"
 require "tmpdir"
+require "yaml"
 require "nabu/ops/run_requests"
+require "nabu/ops/run_request_migration"
+require "nabu/store/ledger"
 
-# The one list of run requests and approvals (Nabu::Ops::RunRequests):
-# three headings, each record saying where it came from; and the
-# carry-over report of what the closing rule would close, writing nothing.
+# The register of run requests (Nabu::Ops::RunRequests): ONE renderer for
+# the file the settings overlay names and for `bin/nabu requests` in the
+# terminal — asked, answered, running (cards) and ended (a table).
 class RunRequestsTest < Minitest::Test
   A = Nabu::Ops::RunApprovals
   R = Nabu::Ops::RunRequests
+  S = RunRequestSeed
+  REAL_SLUG = "run-requests-2026-12-23"
+  REAL = Nabu::TestSupport.local_fixtures(REAL_SLUG)
+  TODAY = Date.new(2026, 12, 23)
 
   def setup
-    @tmp = Dir.mktmpdir("run-requests")
-    @now = Time.utc(2026, 12, 23, 12, 0, 0)
-    @local = File.join(@tmp, "local")
+    @tmp = Dir.mktmpdir("run-requests-render")
+    @now = Time.utc(2026, 12, 23, 7, 0, 0)
   end
 
   def teardown
     FileUtils.rm_rf(@tmp)
   end
 
-  def approvals = A.new(dir: A.dir(@local), now: -> { @now }, alive: ->(_pid) { false })
+  def gateway(register: nil) = A.new(dir: A.dir(File.join(@tmp, "local")), now: -> { @now }, register: register)
 
-  def cards = Nabu::Ops::RunCards.new(dir: Nabu::Ops::RunCards.dir(@local), now: -> { @now }, alive: ->(_) { false })
+  def render(gate: nil) = R.new.render(gateway.all, gate: gate, today: TODAY)
 
-  def approve(kind, scope, hours: 2, standing: false)
-    approvals.approve!(kind: kind, scope: scope, limits: A::Limits.new(hours: hours), words: "go ahead",
-                       price_seconds: nil, price_note: nil, started_by: "owner", terminal: true, standing: standing)
+  def test_an_asked_card_says_what_why_changes_estimate_limit_yes_no_and_follows
+    S.ask!(gateway, kind: "load", scope: "skvr", what: "First load of the Old Poems (SKVR): 89,247 songs.",
+                    changes: { "documents" => 89_247, "disk_bytes" => 1_900_000_000 }, estimate_seconds: 1980.0,
+                    basis: "first load: parse sampled 60s", queue_row: "row-3", follows: "a search probe")
+    text = render
+    assert_includes text, <<~CARD
+      ### skvr — first load of the Old Poems
+      asked by the loop 2026-12-23 · queue row row-3 · expires at the next gate
+      - **What:** First load of the Old Poems (SKVR): 89,247 songs.
+      - **Why asked:** priced over the line.
+      - **What it changes:** 89,247 documents; disk: 1.9 GB.
+      - **Estimate:** ~33m — first load: parse sampled 60s.
+      - **Limit:** 2h — three times the estimate.
+      - **Yes:** starts at once: `sync skvr --parse-only`; the log path is printed; the alarm rings when it ends.
+      - **No:** nothing runs; the source stays fetched and unloaded, on queue row row-3.
+      - **Follows by itself:** a search probe.
+      - **Answer:** `bin/nabu yes skvr` · `bin/nabu no skvr`
+    CARD
+    assert_match(/^## Asked \(1\)$/, text)
+    assert_match(/^## Answered \(0\)$/, text)
+    assert_match(/^## Running \(0\)$/, text)
+    assert_match(/^## Ended \(0\) — since the last gate: 0 · earlier: 0$/, text)
+    assert_match(/allowance for longer jobs \(none\) is used/, text)
   end
 
-  def request(kind, scope)
-    approvals.request!(kind: kind, scope: scope, limits: A::Limits.new(hours: 1), why: "owed work",
-                       price_seconds: 600.0, price_note: "ledger: load", terminal: false).first
+  def test_a_basket_is_a_heading_with_its_total_then_its_items
+    %w[skvr erab].each do |scope|
+      S.ask!(gateway, kind: "load", scope: scope, basket: "first-loads-2026-12-23", estimate_seconds: 1200.0)
+    end
+    text = render
+    assert_includes text, "### basket first-loads-2026-12-23 — 2 item(s), estimate 40m in all"
+    assert_match(/^#### skvr — load the test source$\n.*^#### erab — /m, text)
   end
 
-  # A run under +id+ that ended as its card says.
-  def ran(id, state:, exit_status:, seconds: 60)
-    card = cards.start!(kind: approvals.find(id).kind, scope: approvals.find(id).scope, pid: 4242,
-                        started_by: "loop", approval: id)
-    cards.finish!(card, state: state, exit_status: exit_status, result: "r")
-    approvals.begin_run!(id, run_id: card, pid: 4242)
-    approvals.end_run!(id, run_id: card, ending: state, seconds: seconds, bytes: nil, passages: nil)
-    card
-  end
-
-  def test_three_headings_each_record_saying_where_it_came_from
-    asked = request("load", "wellcome")
-    force = approve("crawl", "e-rara", standing: true)
-    gone = approve("load", "beta")
-    approvals.answer_no!(approvals.find(gone).number.to_s, started_by: "owner", terminal: true)
-
-    lines = R.new(approvals: approvals).lines
-    assert_equal "waiting for the owner's answer: 1", lines[0]
-    assert_equal "  #{asked.number}  load wellcome — asks up to 1h elapsed; price ~10m (ledger: load)", lines[1]
-    assert_equal "      asked by the loop (no terminal) 2026-12-23: \"owed work\"", lines[2]
-    assert_equal "      answer: bin/nabu yes #{asked.number} · bin/nabu no #{asked.number}", lines[3]
-    assert_equal "in force: 1", lines[4]
-    number = approvals.find(force).number
-    assert_equal "  #{number}  crawl e-rara — up to 2h elapsed; used 0s elapsed, left 2h elapsed; standing", lines[5]
-    assert_equal "      approved by the owner (at a terminal) 2026-12-23; words \"go ahead\"", lines[6]
-    assert_equal "closed since the owner last looked (no marker yet — every closed one): 1", lines[7]
-    assert_match(/\A  3  load beta — closed 2026-12-23: cancelled by the owner \(no 3\)\z/, lines[8])
-    assert_match(/answered no by the owner \(at a terminal\) 2026-12-23/, lines[9])
-
-    approvals.mark_read!
+  def test_the_ended_table_counts_from_the_gate_newest_first
+    S.ask!(gateway, kind: "load", scope: "old")
+    gateway.withdraw!("old", reason: "moot", started_by: "loop", terminal: false)
+    @now += 3600
+    gate = { "at" => @now, "tally_seconds" => 0.0 }
     @now += 60
-    assert_equal "closed since the owner last looked (the marker of 2026-12-23): none",
-                 R.new(approvals: approvals).lines.last, "closed before the marker is not listed again"
-    compact = R.new(approvals: approvals).lines(compact: true)
-    assert_match(/\A  1  load wellcome — asks up to 1h elapsed; price ~10m \(ledger: load\) · asked by the loop /,
-                 compact[1])
+    S.ask!(gateway, kind: "crawl", scope: "new")
+    gateway.answer_no!("crawl-new", started_by: "owner", terminal: true)
+    text = render(gate: gate)
+    assert_match(/^## Ended \(2\) — since the last gate: 1 · earlier: 1$/, text)
+    assert_includes text, <<~ROWS
+      | crawl-new | — | crawl new | loop 12-23 · no 12-23 | refused | refused by the owner | — |
+      | old | — | load old | loop 12-23 · not answered | withdrawn | withdrawn by the loop: moot | — |
+    ROWS
+    assert_match(/^1 earlier ended request\(s\) not shown/, R.new.render(gateway.all, gate: gate, today: TODAY,
+                                                                                      earlier: 0))
   end
 
-  # The carry-over report: the approvals in force the closing rule would
-  # close now — spent, or their job finished per kind — and nothing else;
-  # it writes nothing.
-  def test_closable_names_what_the_rule_would_close_and_closes_nothing
-    spent = approve("load", "spent", hours: 2)
-    approvals.begin_run!(spent, run_id: "r0", pid: 1)
-    approvals.progress!(spent, run_id: "r0", seconds: 7200, bytes: nil) # died: no end, so not closed yet
-    loaded = approve("load", "done")
-    ran(loaded, state: "finished", exit_status: 0)
-    backlog = approve("load", "more")
-    ran(backlog, state: "finished", exit_status: 0)
-    failed = approve("embed", "corpus")
-    ran(failed, state: "finished", exit_status: 1)
-    embedded = approve("maintain", "corpus")
-    ran(embedded, state: "finished", exit_status: 0)
-    crawl = approve("crawl", "complete")
-    standing = approve("crawl", "kept", standing: true)
-    approve("crawl", "open")
+  def test_the_terminal_prints_the_same_text_without_heading_marks
+    S.ask!(gateway, kind: "load", scope: "skvr")
+    text = render
+    terminal = R.terminal(text)
+    refute_match(/^#/, terminal)
+    assert_equal text.lines.size, terminal.lines.size
+    assert_equal text.gsub(/^#+ /, ""), terminal
+  end
 
-    report = R.new(approvals: approvals, cards: cards, complete: ->(_k, scope) { %w[complete kept].include?(scope) },
-                   backlog: ->(slug) { { "done" => 0, "more" => 12 }[slug] })
-    before = Dir.glob(File.join(A.dir(@local), "*.yml")).to_h { |path| [path, File.read(path)] }
-    closable = report.closable.to_h { |item| [item.record.id, item.reason] }
+  def test_with_no_register_key_nothing_is_rendered
+    local = File.join(@tmp, "local")
+    FileUtils.mkdir_p(File.join(local, "config"))
+    File.write(File.join(local, "config", "settings.yml"), "alarm:\n  command: true\n")
+    assert_nil A.register_path(local)
+    S.ask!(A.new(dir: A.dir(local)), kind: "load", scope: "skvr")
+    assert_equal "register not rendered: no `boards.run_requests` in the settings overlay",
+                 A.new(dir: A.dir(local)).render!
+    File.write(File.join(local, "config", "settings.yml"), "boards:\n  run_requests: #{@tmp}/board.md\n")
+    assert_equal "#{@tmp}/board.md", A.register_path(local)
+    assert_match(/\Aregister rendered: .*board\.md \(1 asked · 0 answered · 0 running · 0 ended\)\z/,
+                 A.new(dir: A.dir(local)).render!)
+  end
 
-    assert_equal [spent, loaded, embedded, crawl].sort, closable.keys.sort
-    assert_equal "its hours limit is spent", closable[spent]
-    assert_match(/\Aits last load \(.+\) ended succeeded with no backlog left\z/, closable[loaded])
-    assert_match(/\Aits last run \(.+\) ended succeeded\z/, closable[embedded])
-    assert_equal "the crawl's cone is exhausted (the roster reads complete)", closable[crawl]
-    refute closable.key?(standing), "a standing approval does not close on a finished job"
-    refute closable.key?(backlog), "a load with a backlog left is not finished"
-    refute closable.key?(failed), "a run that failed is not a finished job"
-    after = Dir.glob(File.join(A.dir(@local), "*.yml")).to_h { |path| [path, File.read(path)] }
-    assert_equal before, after, "the report writes nothing"
+  # The golden register: the sixteen real records, migrated, rendered — the
+  # file exactly as the owner reads it (the "Rendered" date line aside).
+  def test_the_real_records_render_to_the_golden_register
+    skip "restricted fixture #{REAL_SLUG} absent (a public clone)" unless Nabu::TestSupport.local_fixtures?(REAL_SLUG)
+
+    local = File.join(@tmp, "local")
+    FileUtils.mkdir_p(File.join(local, "config"))
+    FileUtils.cp_r(File.join(REAL, "run_approvals"), Nabu::Ops::RunRequestMigration.old_dir(local))
+    FileUtils.cp_r(File.join(REAL, "runs"), File.join(local, "runs"))
+    register = File.join(@tmp, "run-requests.md")
+    previous = ENV.fetch("TZ", nil)
+    ENV["TZ"] = "Europe/Berlin"
+    result = Nabu::Ops::RunRequestMigration.new(
+      local_dir: local, gateway: A.new(dir: A.dir(local), register: register),
+      supplement: YAML.safe_load_file(File.join(REAL, "supplement.yml")),
+      ledger_row: ->(id) { Nabu::Store::Ledger.run_row(File.join(REAL, "history.sqlite3"), id) }
+    ).run
+    assert result.ok, result.lines.join("\n")
+    undated = ->(text) { text.sub(/ Rendered \d{4}-\d{2}-\d{2}\.$/, "") }
+    assert_equal undated.call(File.read(File.join(REAL, "register.md"))), undated.call(File.read(register))
+    cards = A.new(dir: A.dir(local), register: nil).all
+    assert_equal R.terminal(File.read(register)).sub(/ Rendered \d{4}-\d{2}-\d{2}\.$/, ""),
+                 R.terminal(R.new.render(cards, gate: nil, today: TODAY)).sub(/ Rendered \d{4}-\d{2}-\d{2}\.$/, ""),
+                 "the terminal prints the file's own text"
+  ensure
+    ENV["TZ"] = previous
   end
 end

@@ -20,10 +20,10 @@ module Nabu
     #
     # Runner state the export deliberately rewrites or leaves behind is not
     # judged (SCRUBBED, inside the instance): the run cards carried as
-    # stopped, the approvals with their open runs closed, the crawl pid
+    # stopped, the run requests with their open runs closed, the crawl pid
     # files and stop flags (Reconstruction::Carry).
     class ExportRecord
-      SCRUBBED = %w[runs config/run_approvals trickle].freeze
+      SCRUBBED = %w[runs config/run_requests trickle].freeze
 
       # The export's verdict: per-group checks and the line the CLI prints.
       Verdict = Data.define(:checks) do

@@ -1,0 +1,30 @@
+---
+id: 20261201-load-alpha
+kind: load
+scope: alpha
+limits:
+  hours: 2.0
+  passages:
+  bytes:
+  share_percent:
+  share_of:
+price_seconds: 600.0
+price_note: 'ledger: load ~8m (last run 8m over 1,000 rows) + index ~2m (3 stage(s))'
+words: load alpha before the gate
+approved_at: '2026-12-01T10:00:00Z'
+revoked_at:
+whole:
+runs:
+- id: 20261201T100100Z-load-alpha-queued
+  pid: 4242
+  started_at: '2026-12-01T10:01:00Z'
+  allotted:
+    seconds: 7200.0
+    passages:
+    bytes:
+  start_size:
+  spent_seconds: 700.0
+  spent_bytes:
+  passages:
+  ended_at: '2026-12-01T10:12:40Z'
+  ending: finished

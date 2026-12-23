@@ -4,12 +4,12 @@ require "json"
 require "time"
 
 require_relative "../errors"
+require_relative "../eta"
 require_relative "../shell"
 require_relative "board_check"
 require_relative "backup_age_check"
 require_relative "run_approvals"
 require_relative "run_cards"
-require_relative "run_requests"
 
 module Nabu
   module Ops
@@ -23,14 +23,13 @@ module Nabu
     #              repositories (`gh pr list`, through the +runner+ seam),
     #              each marked when its head branch exists as a local
     #              branch of the repository's checkout here
-    #   approvals  the one list of run requests and approvals (waiting for
-    #              the owner's answer · in force · closed since the owner
-    #              last looked — Ops::RunRequests), then the approvals in
-    #              force with no run started under them,
-    #              and approvals whose last run stopped (any ending but
-    #              "finished") with none live
+    #   requests   the run requests (Ops::RunApprovals' cards): one line
+    #              per asked card (its name, title, estimate, limit and the
+    #              answer to type), one per answered or running card, then
+    #              the count ended since the last gate
     #   decisions  the open rows of the local decision register, by
-    #              number and title
+    #              number and title, headed by the count of both open
+    #              items and run requests asked (one asking channel)
     #   backup     each backup copy's age from the backup ledger
     #
     # Every line carries the time it was read and the surface it was read
@@ -49,9 +48,6 @@ module Nabu
       DECISION_ROW = /^##\s+#{BoardCheck::SIGIL}R-(\d+)\s+·\s*(.*)$/
       PR_FIELDS = "number,title,headRefName,createdAt,url"
       PR_LIMIT = "100"
-      # A run's ending that is not a stop; every other recorded ending
-      # (stopped, died, carried, cancelled) is one.
-      FINISHED = "finished"
 
       # One repository to ask: +name+ owner/repo, +checkout+ the local
       # clone whose branches mark a pull request as made here (nil = none
@@ -65,12 +61,11 @@ module Nabu
       # +drafts+: a callable → MailDrafts::Listing (raising Nabu::Error
       # with a reason when unreadable), or nil when no mail route fits.
       # +runner+: argv → stdout, raising Nabu::Shell::Error. +alive+: pid
-      # → whether the process lives. +complete+: (kind, scope) → whether
-      # the scope has nothing left to run. +clock+: → the time a read
-      # ended (stamped on its lines).
+      # → whether the process lives. +clock+: → the time a read ended
+      # (stamped on its lines).
       def initialize(boards_dir:, local_dir:, ledger_path:, backup_target:, repos:, drafts:,
                      runner: Nabu::Shell.method(:run), alive: ProcessProbe.method(:alive?),
-                     complete: ->(_kind, _scope) { false }, clock: -> { Time.now.utc })
+                     clock: -> { Time.now.utc })
         @boards_dir = boards_dir
         @local_dir = local_dir
         @ledger_path = ledger_path
@@ -79,14 +74,13 @@ module Nabu
         @drafts = drafts
         @runner = runner
         @alive = alive
-        @complete = complete
         @clock = clock
       end
 
       def run
         return Report.new(skipped: true, lines: []) unless Dir.exist?(@boards_dir)
 
-        Report.new(skipped: false, lines: drafts + pull_requests + approvals + decisions + backup)
+        Report.new(skipped: false, lines: drafts + pull_requests + requests + decisions + backup)
       end
 
       private
@@ -168,57 +162,48 @@ module Nabu
         [nil, "local branches not readable — #{e.message}"]
       end
 
-      # -- run approvals ------------------------------------------------------------------
+      # -- run requests ---------------------------------------------------------------------
 
-      # The one list (RunRequests: waiting for the owner's answer · in
-      # force · closed since the owner last looked, one line a record),
-      # then the approvals in force that are idle or whose last run
-      # stopped with none live.
-      def approvals
-        store = RunApprovals.new(dir: RunApprovals.dir(@local_dir), alive: @alive)
-        return [line("approvals", "run approvals", "none on this box (no approvals directory)")] unless
+      # One line per asked card, one per answered or running card, then
+      # the count ended since the last gate (RunApprovals#gate_mark).
+      def requests
+        store = RunApprovals.new(dir: RunApprovals.dir(@local_dir), alive: @alive, register: nil)
+        return [line("requests", "run requests", "none on this box (no run requests directory)")] unless
           Dir.exist?(store.dir)
 
-        all = store.all
-        live = live_scopes(store, all)
+        cards = store.all
         read_at = @clock.call
-        listed = RunRequests.new(approvals: store).lines(compact: true).map(&:strip)
-        idle = all.select { |approval| approval.in_force? && !live.include?([approval.kind, approval.scope]) }
-        owed = idle.filter_map { |approval| approval_text(store, approval) }
-        owed = ["#{all.size} approval(s) on record; none idle or stopped"] if owed.empty?
-        (listed + owed).map do |text|
-          Line.new(section: "approvals", source: "run approvals", read_at: read_at, text: text)
-        end
+        gate = store.gate_mark
+        open = cards.reject(&:ended?).sort_by { |card| [RunApprovals::STATES.index(card.state), card.asked.at.to_f, card.number.to_i] }
+        ended = cards.select(&:ended?).count { |card| gate.nil? || card.ended_at >= gate["at"] }
+        since = gate ? "since the gate of #{gate['at'].utc.to_date.iso8601}" : "on record (no gate marked yet)"
+        texts = open.map { |card| request_text(card, read_at) } + ["#{ended} run request(s) ended #{since}"]
+        texts.map { |text| Line.new(section: "requests", source: "run requests", read_at: read_at, text: text) }
       rescue Nabu::Error, SystemCallError => e
-        unreadable("approvals", "run approvals", e.message)
+        unreadable("requests", "run requests", e.message)
       end
 
-      # The [kind, scope] pairs with a run live NOW: a live run under any
-      # approval, and every live card on the run roster (a run started
-      # with no approval, or under a newer one). An approval whose scope
-      # has one is not idle, whichever approval the run was started under
-      # (2026-12-20: a crawl restarted under a new approval while the desk
-      # read the older one's stopped run and said none was live).
-      def live_scopes(store, approvals)
-        under = approvals.select { |approval| store.live_entry(approval) }.map { |a| [a.kind, a.scope] }
-        cards = RunCards.new(dir: RunCards.dir(@local_dir), alive: @alive).live.map { |card| [card.kind, card.scope] }
-        (under + cards).to_set
+      def request_text(card, now)
+        limit = Nabu::Eta.format_seconds(card.limit_in_force.to_f)
+        case card.state
+        when "asked"
+          estimate = card.estimate_seconds ? "~#{Nabu::Eta.format_seconds(card.estimate_seconds)}" : "unpriced"
+          "#{card.name} — #{card.title} · estimate #{estimate} · limit #{limit} · bin/nabu yes #{card.name}"
+        when "answered" then "#{card.name} — answered, not started · limit #{limit}"
+        else
+          run = card.runs.max_by { |entry| entry.started_at.to_f }
+          "#{card.name} — running #{Nabu::Eta.format_seconds([now - run.started_at, 0].max)} · limit #{limit} · " \
+            "log #{run.log || 'not recorded'}"
+        end
       end
 
-      def approval_text(store, approval)
-        what = "approval #{approval.id} (#{approval.kind} #{approval.scope})"
-        return nil if store.live_entry(approval) || @complete.call(approval.kind, approval.scope)
-        return "#{what} is in force and no run has started under it" if approval.runs.empty?
-
-        last = approval.runs.max_by { |entry| entry.started_at.to_f }
-        return nil if last.ending == FINISHED
-
-        # Not live and never closed: its process is gone without a word.
-        ending = last.ended? ? "ended #{last.ending || 'unrecorded'}" : "died (not yet settled)"
-        ended = last.ended_at ? " on #{last.ended_at.utc.to_date.iso8601}" : ""
-        refusal = store.refusal(approval)
-        text = "#{what} is in force; its last run #{last.id} #{ending}#{ended} and none is live"
-        refusal ? "#{text} (#{refusal})" : text
+      # The asked run requests (the decisions head counts them too): 0
+      # when none can be read.
+      def asked_requests
+        store = RunApprovals.new(dir: RunApprovals.dir(@local_dir), alive: @alive, register: nil)
+        Dir.exist?(store.dir) ? store.all.count(&:asked?) : 0
+      rescue Nabu::Error, SystemCallError
+        0
       end
 
       # -- decision items -----------------------------------------------------------------
@@ -230,7 +215,8 @@ module Nabu
 
         rows = File.read(path, encoding: Encoding::UTF_8).scan(DECISION_ROW)
         read_at = @clock.call
-        head = Line.new(section: "decisions", source: source, read_at: read_at, text: "#{rows.size} open item(s)")
+        head = Line.new(section: "decisions", source: source, read_at: read_at,
+                        text: "#{rows.size} open item(s) + #{asked_requests} run request(s) asked")
         [head] + rows.map do |number, rest|
           title = rest.sub(/\s*\[[^\]]*\]\s*\z/, "").strip
           Line.new(section: "decisions", source: source, read_at: read_at,

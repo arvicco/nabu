@@ -999,9 +999,12 @@ end
 # tables or its closing basket, or a ladder candidate without its share
 # before 1500 and its text quality, fails, named; an older ladder prints
 # one NOTE line. No board skips.
-# And the idle-approval probe (Nabu::Ops::RunApprovalCheck) — also
-# INFORMATIONAL: a run approval in force with no run ever started under it,
-# for a scope not complete, prints one NOTE line. No approvals prints nothing.
+# And the run-requests probe (Nabu::Ops::RunRequestsCheck): the register
+# file the settings overlay names (boards.run_requests) differing from a
+# fresh render (stale or hand-edited), an asked request filed before the
+# gate mark, or an older run record left (local/config/run_approvals/, or a
+# card not in format 3) fails, named. No register path set skips the
+# register finding, said in one NOTE line.
 # And the lect-ladder probe (Nabu::Ops::LectLadders, `rake lects:ladders`):
 # a historic stage the outside list names that the registry lacks, on the
 # ladder of a language with held text, fails, named; the other missing
@@ -1135,20 +1138,12 @@ namespace :boards do
     ).run
     puts "NOTE  embed staleness: #{embed.finding}" unless embed.clean?
 
-    # Informational too: an approval in force with no run under it is owed
-    # work, never a gate failure. A crawl's scope is complete when the
-    # roster reads it so (asked only for such an approval).
-    require_relative "lib/nabu/ops/run_approval_check"
-    roster = nil
-    crawl_complete = lambda do |kind, scope|
-      next false unless kind == "crawl"
-
-      roster ||= Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
-                                          canonical_dir: config.canonical_dir, local_dir: config.local_dir)
-      roster.row(scope)&.state == "complete"
-    end
-    idle = Nabu::Ops::RunApprovalCheck.new(local_dir: config.local_dir, complete: crawl_complete).run
-    idle.notes.each { |note| puts "NOTE  #{note}" }
+    # The run requests: the register is the tool's render, never a hand
+    # edit; nothing asked outlives its gate; no record in an older shape.
+    require_relative "lib/nabu/ops/run_requests_check"
+    requests = Nabu::Ops::RunRequestsCheck.new(local_dir: config.local_dir).run
+    requests.findings.each { |finding| puts "STALE  #{finding}" }
+    requests.notes.each { |note| puts "NOTE  #{note}" }
 
     failures = []
     failures << "#{report.findings.size} stale register header(s)" unless report.clean?
@@ -1165,6 +1160,7 @@ namespace :boards do
     failures << "#{ladders.findings.size} missing ladder stage(s) on held languages" if ladders&.findings&.any?
     failures << "#{cadence.findings.size} overdue standing proof(s)" unless cadence.clean?
     failures << "#{backups.findings.size} overdue backup copy(ies)" unless backups.clean?
+    failures << "#{requests.findings.size} run-request finding(s)" unless requests.clean?
     abort "boards:check — #{failures.join(', ')}" unless failures.empty?
 
     puts "boards:check — #{report.registers.size} register header(s) current: #{report.registers.join(', ')}"
@@ -1224,21 +1220,19 @@ namespace :boards do
   # the mailbox's drafts (JMAP, read-only, the email.download_token of the
   # settings overlay — never printed), open pull requests on this
   # repository and its sisters (`gh pr list`; a head branch that is a local
-  # branch of the sibling checkout is marked), run approvals idle or
-  # stopped, the open decision items, each backup copy's age. Every line
+  # branch of the sibling checkout is marked), the run requests asked,
+  # answered or running, the open decision items, each backup copy's age. Every line
   # carries its read time and source; an unreadable surface prints "not
   # readable" with the reason. No cache. Always exit 0 (a report, never a
   # gate). No boards (a public clone or a worktree) = an announced skip;
   # BOARDS_DIR overrides the location.
-  desc "The owner's open actions read live: drafts, open PRs on the repo family, idle or stopped run " \
-       "approvals, open decision items, backup age (a report; exit 0)"
+  desc "The owner's open actions read live: drafts, open PRs on the repo family, run requests asked or " \
+       "running, open decision items, backup age (a report; exit 0)"
   task :desk do
     $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
     require "nabu"
     require "nabu/ops/desk_report"
     require "nabu/ops/mail_drafts"
-    require "nabu/ops/run_roster"
-    require "nabu/ops/run_cards"
     dir = ENV.fetch("BOARDS_DIR", File.expand_path(".docs", __dir__))
     config = Nabu::Config.load
     drafts = lambda do
@@ -1249,17 +1243,9 @@ namespace :boards do
       Nabu::Ops::DeskReport::Repo.new(name: "arvicco/#{name}",
                                       checkout: name == "nabu" ? __dir__ : File.expand_path("../#{name}", __dir__))
     end
-    roster = nil
-    complete = lambda do |kind, scope|
-      next false unless kind == "crawl"
-
-      roster ||= Nabu::Ops::RunRoster.new(registry: Nabu::SourceRegistry.load(config.sources_path),
-                                          canonical_dir: config.canonical_dir, local_dir: config.local_dir)
-      roster.row(scope)&.state == "complete"
-    end
     report = Nabu::Ops::DeskReport.new(
       boards_dir: dir, local_dir: config.local_dir, ledger_path: config.history_path,
-      backup_target: config.backup_target, repos: repos, drafts: drafts, complete: complete
+      backup_target: config.backup_target, repos: repos, drafts: drafts
     ).run
     if report.skipped
       puts "boards:desk — no boards at #{dir} (a public clone or a worktree); skipped"

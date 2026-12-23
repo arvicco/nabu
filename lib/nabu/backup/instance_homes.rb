@@ -43,7 +43,7 @@ module Nabu
           ["the lemma shelf", LemmaShelf.dir(config), "LemmaShelf"],
           ["the place shelf", config.source_workdir(PlaceDossiers::DIRNAME), "PlaceDossiers"],
           ["the instance config", config.local_config_dir,
-           "lect assign, grants, accept-creep, the link CLIs, runs approve, settings"],
+           "lect assign, grants, accept-creep, the link CLIs, run requests, settings"],
           ["the silver lemma cache", Store::SilverLemmaCache.default_path(config), "the lemma lane (paid compute)"],
           ["the reuse postings", Store::ReusePostings.root(config), "nabu reuse"],
           ["the run cards", Ops::RunCards.dir(local), "the long-run commands"],

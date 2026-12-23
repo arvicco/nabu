@@ -930,11 +930,10 @@ class TrickleTest < Minitest::Test
 
   # -- a crawl under a written approval (Ops::RunApprovals) ---------------------
 
-  def approvals = Nabu::Ops::RunApprovals.new(dir: File.join(@tmp, "local", "config", "run_approvals"))
+  def approvals = Nabu::Ops::RunApprovals.new(dir: File.join(@tmp, "local", "config", "run_requests"))
 
   def approved_crawl(hours:)
-    approvals.approve!(kind: "crawl", scope: "alpha", limits: Nabu::Ops::RunApprovals::Limits.new(hours: hours),
-                       words: "crawl alpha for a while", price_seconds: nil, price_note: nil, started_by: "owner")
+    RunRequestSeed.answered!(approvals, kind: "crawl", scope: "alpha", hours: hours, words: "crawl alpha for a while")
   end
 
   def test_a_crawl_under_an_approval_stops_itself_at_its_hours_and_records_them
@@ -950,7 +949,7 @@ class TrickleTest < Minitest::Test
     summary = T::Runner.new(slug: "alpha", engines: { "books" => eng }, paths: @paths, pid: 4242, card: recorder,
                             approval_id: id, guard_factory: factory).run!
 
-    reason = "limit reached — hours: this run's 1h under approval #{id} is spent"
+    reason = "limit reached — hours: this run's 1h under request #{id} is spent"
     assert_equal reason, summary.stop_reason
     assert_equal %w[a b], @held.keys, "the request in flight finished; the limit stopped the next one"
     crawl = cards.all.find { |card| card.kind == "crawl" }
@@ -966,7 +965,7 @@ class TrickleTest < Minitest::Test
 
   def test_a_crawl_whose_approval_admits_no_run_ends_refused
     id = approved_crawl(hours: 1)
-    approvals.revoke!(id, started_by: "owner")
+    approvals.answer_no!(id, started_by: "owner", terminal: true)
     factory = lambda do |run_id|
       Nabu::Ops::RunApprovals::Guard.begin!(approvals: approvals, approval_id: id, run_id: run_id, pid: 4242)
     end
@@ -974,7 +973,7 @@ class TrickleTest < Minitest::Test
     recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(_) {})
     summary = T::Runner.new(slug: "alpha", engines: { "books" => engine(universe: %w[a]) }, paths: @paths,
                             pid: 4242, card: recorder, approval_id: id, guard_factory: factory).run!
-    assert_match(/\Arefused under approval #{id}: approval #{id} was revoked on /, summary.stop_reason)
+    assert_match(/\Arefused under approval #{id}: #{id} ended on \d{4}-\d\d-\d\d: cancelled/, summary.stop_reason)
     assert_empty @held
     card = cards.all.first
     assert_equal ["finished", 1], [card.state, card.exit_status]
@@ -1010,9 +1009,9 @@ class TrickleTest < Minitest::Test
   end
 
   # The child records the starter it was handed, whoever reads the
-  # terminal; and an approved crawl that reports its cone exhausted tells
-  # its approval the job is finished (it closes unless standing).
-  def test_a_crawl_records_its_handed_starter_and_closes_its_approval_at_the_cone_end
+  # terminal; and an answered crawl that reports its cone exhausted ends
+  # its request succeeded (a request is one job).
+  def test_a_crawl_records_its_handed_starter_and_ends_its_request_at_the_cone_end
     id = approved_crawl(hours: 5)
     cards = run_cards
     recorder = Nabu::Ops::RunCards::Recorder.new(cards: cards, warn: ->(_) {})
@@ -1025,9 +1024,10 @@ class TrickleTest < Minitest::Test
                             started_by: "loop").run!
     assert_equal T::CONE_END, summary.stop_reason
     assert_equal "loop", cards.all.find { |card| card.kind == "crawl" }.started_by
-    approval = approvals.find(id)
-    assert_equal ["closed", "finished", "its job finished: the crawl reported its cone exhausted"],
-                 [approval.state, approval.closed_reason, approval.closing]
+    request = approvals.find(id)
+    assert_equal ["ended", "succeeded", "the crawl reported its cone exhausted"],
+                 [request.state, request.outcome, request.outcome_note]
+    assert_match(/\ASUMMARY alpha: /, request.result, "the run card's result line rides the request")
   end
 
   # -- an approved crawl outlasts a lost network (the recovery ladder) ----------
@@ -1199,7 +1199,7 @@ class TrickleTest < Minitest::Test
     clock = [0.0]
     summary = approved_runner(engine(universe: %w[a b c], hook: flaky("b", 99, LOOKUP)), hours: 0.5,
                                                                                          clock: clock).run!
-    assert_match(/\Alimit reached — hours: this run's .* under approval \S+ is spent\z/, summary.stop_reason)
+    assert_match(/\Alimit reached — hours: this run's .* under request \S+ is spent\z/, summary.stop_reason)
     assert_empty log_lines.grep(/ RECOVER /), "the limit ended the waiting; nothing retried past it"
   end
 

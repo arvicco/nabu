@@ -493,7 +493,8 @@ module Nabu
           elapsed = format_duration(@clock.call - started.to_f)
           result = "#{@kind} #{@scope} #{detail} (#{elapsed})"
           line("END #{result}")
-          @guard&.finish!(ending: state, passages: @processed, finished: job_finished(state, exit_status))
+          @guard&.finish!(ending: state, passages: @processed, finished: job_finished(state, exit_status),
+                          exit_status: exit_status, result: result)
           @card.finish!(state: state, exit_status: exit_status, result: result)
           exit_status
         end
@@ -842,31 +843,6 @@ module Nabu
           start_load(entry, card_id: card.id, approval: approval)
         end
 
-        # `nabu runs approve KIND SCOPE ...`: the owner's approval nobody
-        # requested, with the price the run announces now. Refuses the loop
-        # before anything is measured. +standing+: it does not close when
-        # its job finishes.
-        def approve!(kind:, scope:, limits:, words:, standing: false)
-          raise Refused, RunApprovals::OWNER_ONLY unless @started_by == "owner"
-          raise Refused, "#{kind} is not a kind this runner starts (#{STARTABLE.join(', ')})" unless
-            STARTABLE.include?(kind)
-
-          scope = resolve_scope(kind, scope)
-          price = approval_price(kind, scope, limits)
-          id = @approvals.approve!(kind: kind, scope: scope, limits: limits, words: words, price_seconds: price.seconds,
-                                   price_note: price.note, started_by: @started_by, terminal: @terminal,
-                                   standing: standing)
-          number = @approvals.find!(id).number
-          @out.puts("approved #{kind} #{scope} (#{id}): up to #{limits.render} — approval #{number}" \
-                    "#{', standing' if standing}")
-          @out.puts("price now: #{price.render}")
-          @out.puts("the loop may start it (and restart it if it dies) within those limits: " \
-                    "bin/nabu runs start #{kind} #{scope}; cancel: bin/nabu no #{number}")
-          id
-        rescue RunApprovals::Refused => e
-          raise Refused, e.message
-        end
-
         # The crawl kind (and `rake trickle:start`): the trickle's own start.
         # A crawl its adapter declares suspended (PacedCrawl.suspension —
         # the declaration the roster reads) is refused before anything is
@@ -1029,53 +1005,51 @@ module Nabu
         end
 
         # The loop's request in place of a start: filed with the price
-        # computed now (or the waiting one of the same kind and scope
-        # named); always raises — the run does not start.
+        # computed now (or the open one of the same kind and scope named);
+        # always raises — the run does not start. (The fields the loop
+        # gives — what, follows — and the pricing rule's own estimate and
+        # limit come with the pricing; until then the one line of reason
+        # is the card's +what+ and the hours asked its limit.)
         def file_request!(kind, scope, request)
-          if request.nil? || request.why.to_s.strip.empty? || request.limits.none?
+          if request.nil? || request.why.to_s.strip.empty? || request.limits.hours.nil?
             raise Refused, "#{no_approval(kind, scope)} — to ask the owner, repeat the start with --why \"one " \
-                           "line\" and the limit it asks (--hours N; embed and lemma also --passages, --bytes, " \
-                           "--share PCT --of unembedded): it files a numbered request"
+                           "line\" and the limit it asks (--hours N; embed and lemma may add --passages, --bytes, " \
+                           "--share PCT --of unembedded): it files a run request"
           end
 
-          record, fresh = request_record!(kind, scope, request)
-          answer = "the owner answers at a terminal: bin/nabu yes #{record.number} (or bin/nabu no #{record.number})"
+          card, fresh = request_record!(kind, scope, request)
+          answer = "the owner answers at a terminal: bin/nabu yes #{card.name} (or bin/nabu no #{card.name})"
           unless fresh
-            raise Requested, "not started — request #{record.number} for #{kind} #{scope} already waits for the " \
-                             "owner's answer (asked #{record.requested_at&.strftime('%Y-%m-%d')}, up to " \
-                             "#{record.limits.render}); #{answer}"
+            raise Requested, "not started — #{kind} #{scope} is already asked as #{card.name} " \
+                             "(#{card.state}, asked #{card.asked.day}, limit #{card.limits.render}); #{answer}"
           end
 
-          raise Requested, "not started — no approval in force for #{kind} #{scope}; filed request " \
-                           "#{record.number}: up to #{record.limits.render}, price now " \
-                           "#{Price.new(seconds: record.price_seconds, note: record.price_note).render}; #{answer}"
+          raise Requested, "not started — #{kind} #{scope} is over the line; filed run request #{card.name}: " \
+                           "limit #{card.limits.render}, price now " \
+                           "#{Price.new(seconds: card.estimate_seconds, note: card.basis).render}; #{answer}"
         end
 
         def request_record!(kind, scope, request)
           price = approval_price(kind, scope, request.limits)
-          @approvals.request!(kind: kind, scope: scope, limits: request.limits, why: request.why,
-                              price_seconds: price.seconds, price_note: price.note, terminal: @terminal)
+          @approvals.request!(kind: kind, scope: scope, what: request.why, follows: "not stated by the loop",
+                              why_asked: "the loop judged it over the half-hour line",
+                              changes: { "note" => "not measured at filing" }, estimate_seconds: price.seconds,
+                              basis: price.note || "priced by the ledger", limit_seconds: request.limits.hours * 3600,
+                              limit_reason: "asked by the loop", limits: request.limits, terminal: @terminal)
         rescue RunApprovals::Refused => e
           raise Refused, "#{no_approval(kind, scope)} — the request could not be filed: #{e.message}"
         end
 
         def no_approval(kind, scope)
-          head = "#{OWNER_ONLY}; the loop starts one only under the owner's written approval"
-          same = @approvals.all.select { |a| a.kind == kind }
-          last = same.select { |a| a.scope == scope && a.closed? }.max_by { |a| [a.ended_at.to_f, a.number.to_i] }
-          return "#{head} — the approval of #{kind} #{scope} was revoked (#{last.id})" if last&.revoked?
+          head = "#{OWNER_ONLY}; the loop starts one over the line only under the owner's yes"
+          last = @approvals.all.select { |card| card.kind == kind && card.scope == scope && card.ended? }
+                               .max_by { |card| [card.ended_at.to_f, card.number.to_i] }
           if last
-            return "#{head} — #{RunApprovals.label(last)} of #{kind} #{scope} closed on " \
-                   "#{last.ended_at.strftime('%Y-%m-%d')}: #{last.closing}"
+            return "#{head} — the last request for #{kind} #{scope}, #{last.name}, ended on " \
+                   "#{last.ended_at.strftime('%Y-%m-%d')}: #{last.outcome} (#{last.outcome_note})"
           end
 
-          others = same.select(&:in_force?).map(&:scope).uniq
-          if others.any?
-            return "#{head} — none is in force for #{kind} #{scope}; the #{kind} approvals in force cover " \
-                   "#{others.join(', ')} only (another scope needs its own approval)"
-          end
-
-          "#{head} — none is in force for #{kind} #{scope} (bin/nabu runs requests lists them)"
+          "#{head} — none is answered for #{kind} #{scope} (bin/nabu requests lists them)"
         end
 
         # The approval admits this run as priced and measured now: not
@@ -1085,7 +1059,7 @@ module Nabu
         def fit!(approval, price:, kind:, scope:)
           size_now = @size.call(kind, scope)&.call
           live = @approvals.live_entry(approval)
-          raise Refused, "approval #{approval.id} already has a live run (#{live.id}, pid #{live.pid})" if live
+          raise Refused, "request #{approval.name} already has a live run (#{live.id}, pid #{live.pid})" if live
 
           line = @approvals.refusal(approval, size_now: size_now)
           raise Refused, line if line
@@ -1093,7 +1067,7 @@ module Nabu
           left = @approvals.remaining(approval, size_now: size_now)
           return unless price.priced? && left.seconds && price.seconds > left.seconds
 
-          raise Refused, "approval #{approval.id}: the run is priced #{price.render}, more than the " \
+          raise Refused, "request #{approval.name}: the run is priced #{price.render}, more than the " \
                          "#{Nabu::Eta.format_seconds(left.seconds)} its hours limit leaves"
         end
 
@@ -1140,7 +1114,8 @@ module Nabu
         def measure_whole!(approval, count, kind, scope)
           return approval unless approval.whole_unmeasured?
           if count.nil?
-            raise Refused, "approval #{approval.id}: the share's whole (#{approval.limits.share_of}) cannot be measured"
+            raise Refused,
+                  "request #{approval.name}: the share's whole (#{approval.limits.share_of}) cannot be measured"
           end
 
           @approvals.record_whole!(approval.id, name: approval.limits.share_of, value: count.unembedded,
@@ -1191,7 +1166,7 @@ module Nabu
                       "(#{Nabu::Eta.commas(census.live)} live, #{Nabu::Eta.commas(census.embedded)} vectors)")
           end
           @out.puts("price: #{price.render}")
-          @out.puts("under approval #{approval.id}: up to #{approval.limits.render} in all") if approval
+          @out.puts("under request #{approval.name}: up to #{approval.limits.render} in all") if approval
           @out.puts("log: #{log}")
           @out.puts("stop: bin/nabu runs stop #{id}; watch: bin/nabu runs watch")
           verdict.notes.each { |note| @out.puts("note: #{note}") }

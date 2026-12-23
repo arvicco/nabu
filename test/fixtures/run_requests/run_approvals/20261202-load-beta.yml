@@ -1,0 +1,38 @@
+---
+id: 20261202-load-beta
+number: 1
+kind: load
+scope: beta
+limits:
+  hours: 2.0
+  passages:
+  bytes:
+  share_percent:
+  share_of:
+asked:
+  hours: 2.0
+  passages:
+  bytes:
+  share_percent:
+  share_of:
+why: 'first load of beta (4,000 texts, about 300,000 passages): parse measured at
+  about 9,000 lines a second, then the write and the index; over half an hour in all'
+price_seconds:
+price_note: unpriced — the ledger holds no load timing for beta
+words:
+standing: false
+origin:
+  by: loop
+  terminal: false
+  at: '2026-12-02T09:00:00Z'
+requested_at: '2026-12-02T09:00:00Z'
+approved_at:
+answer:
+refused_at:
+revoked_at:
+closed_at:
+closed_reason:
+closed_note:
+whole:
+runs: []
+format: 2
