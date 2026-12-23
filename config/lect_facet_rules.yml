@@ -1207,6 +1207,22 @@ rules:
       "Forest": "yrk/for"
       "Tundra": "yrk/tun"
 
+  # ── The INEL Selkup corpus: the coma names each text's Dialect group —
+  # Northern (Taz, Tolka, Baikha), Central (Tym, Narym), Southern (Ket,
+  # Middle Ob, Chaya); 352 of 352 transcribed texts carry it (76 / 34 /
+  # 242, the documentation §2.5) — the three members the registry draws
+  # under sel as varieties (sel/nor, sel/cen, sel/sou). Upstream's own
+  # metadata onto existing nodes.
+  - id: inel-selkup-dialect-group
+    tier: certain
+    sources: [inel-selkup]
+    code: sel
+    facet: dialect_group
+    map:
+      "Northern": "sel/nor"
+      "Central": "sel/cen"
+      "Southern": "sel/sou"
+
 # ── The dictionary SHELF grain (Nabu::LectShelfDates). Dictionary lect
 # resolution otherwise runs at (shelf language, source) grain only, so a
 # source holding shelves from several centuries cannot be staged by one

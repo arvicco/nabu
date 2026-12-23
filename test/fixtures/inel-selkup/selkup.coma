@@ -1,0 +1,692 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Corpus xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Id="IDFBD0F3B1-B4E6-E562-1778-9E9860F87078" Name="INEL Selkup Corpus" noNamespaceSchemaLocation="http://www.exmaralda.org/xml/comacorpus.xsd" uniqueSpeakerDistinction="//speaker/abbreviation">
+   <DBNode />
+   <CorpusData>
+      <Communication Id="CID6CCBF4CC-EF3E-84B2-420F-513177C81DFA" Name="AGS_1964_HeroAndDragon2_flk">
+         <Setting>
+            <Description>
+               <Key Name="1a Archive (written)">no</Key>
+               <Key Name="1b Number of pages">...</Key>
+               <Key Name="2 Corresp. sound/written">...</Key>
+               <Key Name="3a Published in">not published</Key>
+               <Key Name="3b Published in (bibtex)">not published</Key>
+            </Description>
+            <Person>SID72725452-9E97-A5F8-7C97-B0D5D87490E7</Person>
+         </Setting>
+         <Description>
+            <Key Name="0a Title">Hero and dragon</Key>
+            <Key Name="0b Title (RU)">Богатырь и змей</Key>
+            <Key Name="1 Genre">flk</Key>
+            <Key Name="2a Recorded by">Kuz`mina, Angelina (KuAI)</Key>
+            <Key Name="2b Date of recording">1964</Key>
+            <Key Name="3a Dialect group">Southern</Key>
+            <Key Name="3b Dialect">Ket</Key>
+            <Key Name="3c Subdialect">Middle Ket</Key>
+            <Key Name="4 Speakers">AGS</Key>
+            <Key Name="5a Transcribed by">...</Key>
+            <Key Name="5b Date of transcribing">1964</Key>
+            <Key Name="5c Typed by">...</Key>
+            <Key Name="5d Time-aligned by">...</Key>
+            <Key Name="6 Processed by">...</Key>
+            <Key Name="7a Translation into Russian">...</Key>
+            <Key Name="7b Translation into English">...</Key>
+            <Key Name="7c Translation into German">...</Key>
+            <Key Name="8a Glossed by">...</Key>
+            <Key Name="8b Glosses checked">...</Key>
+            <Key Name="9a Annotation SeR">...</Key>
+            <Key Name="9b Annotation SyF">...</Key>
+            <Key Name="9c Annotation IST">...</Key>
+            <Key Name="9d Annotation BOR_CS">...</Key>
+         </Description>
+         <Language>
+            <LanguageCode>sel</LanguageCode>
+            <Description />
+         </Language>
+         <Location>
+            <Description>
+               <Key Name="Country">Russia</Key>
+               <Key Name="Region">Tomsk Oblast</Key>
+               <Key Name="Settlement">Maksimkin Yar</Key>
+               <Key Name="Settlement (LngLat)">86.81981,58.679209</Key>
+            </Description>
+         </Location>
+      </Communication>
+      <Communication Id="CID210F1A8C-C6DE-EA8A-3075-94EBB9CF8F5C" Name="KAI_1965_OldWitch_flk">
+         <Setting>
+            <Description>
+               <Key Name="1a Archive (written)">KA V01:B22:442-443</Key>
+               <Key Name="1b Number of pages">2</Key>
+               <Key Name="2 Corresp. sound/written">...</Key>
+               <Key Name="3a Published in">not published</Key>
+               <Key Name="3b Published in (bibtex)">not published</Key>
+            </Description>
+            <Person>SIDF040873A-7249-0D28-2CB1-3EA3F12EEA40</Person>
+         </Setting>
+         <Description>
+            <Key Name="0a Title">An old witch</Key>
+            <Key Name="0b Title (RU)">Старая ведьма</Key>
+            <Key Name="1 Genre">flk</Key>
+            <Key Name="2a Recorded by">Kuz`mina, Angelina (KuAI)</Key>
+            <Key Name="2b Date of recording">1965</Key>
+            <Key Name="3a Dialect group">Northern</Key>
+            <Key Name="3b Dialect">Taz</Key>
+            <Key Name="3c Subdialect">Upper Taz/Middle Taz</Key>
+            <Key Name="4 Speakers">KAI</Key>
+            <Key Name="5a Transcribed by">KuAI</Key>
+            <Key Name="5b Date of transcribing">1965</Key>
+            <Key Name="5c Typed by">OSV</Key>
+            <Key Name="5d Time-aligned by">...</Key>
+            <Key Name="6 Processed by">...</Key>
+            <Key Name="7a Translation into Russian">KuAI, OSV</Key>
+            <Key Name="7b Translation into English">DO, (KJ)</Key>
+            <Key Name="7c Translation into German">DO, DCh</Key>
+            <Key Name="8a Glossed by">OSV</Key>
+            <Key Name="8b Glosses checked">...</Key>
+            <Key Name="9a Annotation SeR">BJ</Key>
+            <Key Name="9b Annotation SyF">BJ</Key>
+            <Key Name="9c Annotation IST">WH</Key>
+            <Key Name="9d Annotation BOR_CS">...</Key>
+         </Description>
+         <Language>
+            <LanguageCode>sel</LanguageCode>
+            <Description />
+         </Language>
+         <Location>
+            <Description>
+               <Key Name="Country">Russia</Key>
+               <Key Name="Region">Yamalo-Nenets AO</Key>
+               <Key Name="Settlement">Krasnosel`kup</Key>
+            </Description>
+         </Location>
+         <Transcription Id="ID39A60687-F844-CECF-3F37-93ADAF29A4D1">
+            <Name>KAI_1965_OldWitch_flk</Name>
+            <Filename>KAI_1965_OldWitch_flk.exb</Filename>
+            <NSLink>flk/KAI_1965_OldWitch_flk/KAI_1965_OldWitch_flk.exb</NSLink>
+            <Description>
+               <Key Name="segmented">false</Key>
+            </Description>
+            <Availability>
+               <Available>false</Available>
+               <ObtainingInformation />
+            </Availability>
+         </Transcription>
+         <Transcription Id="TID0E4E6A6C-E8F2-A94E-6ACD-5AE94A64DEC1">
+            <Name>KAI_1965_OldWitch_flk</Name>
+            <Filename>KAI_1965_OldWitch_flk_s.exs</Filename>
+            <NSLink>flk/KAI_1965_OldWitch_flk/KAI_1965_OldWitch_flk_s.exs</NSLink>
+            <Description>
+               <Key Name="# EXB-SOURCE">KAI_1965_OldWitch_flk.exb</Key>
+               <Key Name="# HIAT:ip">27</Key>
+               <Key Name="# HIAT:u">3</Key>
+               <Key Name="# HIAT:w">20</Key>
+               <Key Name="# e">20</Key>
+               <Key Name="# sc">2</Key>
+               <Key Name="project-name">Selkup</Key>
+               <Key Name="segmented">true</Key>
+            </Description>
+         </Transcription>
+         <File Id="FIDC6B172F7-6A9B-5E7E-6093-1DFC7CAB0885">
+            <Description />
+            <absPath>flk\KAI_1965_OldWitch_flk\KAI_1965_OldWitch_flk.pdf</absPath>
+            <filename>KAI_1965_OldWitch_flk.pdf</filename>
+            <mimetype>application/pdf</mimetype>
+            <relPath>flk/KAI_1965_OldWitch_flk/KAI_1965_OldWitch_flk.pdf</relPath>
+         </File>
+         <File Id="FID78847CE9-7256-CBCB-5F1F-E2C079DE4400">
+            <Description />
+            <absPath>flk\KAI_1965_OldWitch_flk\KAI_1965_OldWitch_flk_tei.xml</absPath>
+            <filename>KAI_1965_OldWitch_flk_tei.xml</filename>
+            <mimetype>application/xml</mimetype>
+            <relPath>flk/KAI_1965_OldWitch_flk/KAI_1965_OldWitch_flk_tei.xml</relPath>
+         </File>
+      </Communication>
+      <Communication Id="CIDFD453513-08B2-6790-983B-AF8A3A6AD86D" Name="PVD_1964_Lice_nar">
+         <Setting>
+            <Description>
+               <Key Name="1a Archive (written)">KA V22:B01:85</Key>
+               <Key Name="1b Number of pages">1</Key>
+               <Key Name="2 Corresp. sound/written">...</Key>
+               <Key Name="3a Published in">not published</Key>
+               <Key Name="3b Published in (bibtex)">...</Key>
+            </Description>
+            <Person>SID66BC6D85-349C-745A-D5E8-22954ADBF319</Person>
+         </Setting>
+         <Description>
+            <Key Name="0a Title">Lice</Key>
+            <Key Name="0b Title (RU)">Вши</Key>
+            <Key Name="1 Genre">nar</Key>
+            <Key Name="2a Recorded by">Kuz`mina, Angelina (KuAI)</Key>
+            <Key Name="2b Date of recording">1964</Key>
+            <Key Name="3a Dialect group">Southern</Key>
+            <Key Name="3b Dialect">Chaya</Key>
+            <Key Name="3c Subdialect">...</Key>
+            <Key Name="4 Speakers">PVD</Key>
+            <Key Name="5a Transcribed by">KuAI</Key>
+            <Key Name="5b Date of transcribing">1964</Key>
+            <Key Name="5c Typed by">OSV</Key>
+            <Key Name="5d Time-aligned by">...</Key>
+            <Key Name="6 Processed by">...</Key>
+            <Key Name="7a Translation into Russian">KuAI</Key>
+            <Key Name="7b Translation into English">BrM</Key>
+            <Key Name="7c Translation into German">KJ</Key>
+            <Key Name="8a Glossed by">BrM</Key>
+            <Key Name="8b Glosses checked">...</Key>
+            <Key Name="9a Annotation SeR">KJ, DCh</Key>
+            <Key Name="9b Annotation SyF">KJ</Key>
+            <Key Name="9c Annotation IST">...</Key>
+            <Key Name="9d Annotation BOR_CS">...</Key>
+         </Description>
+         <Language>
+            <LanguageCode>sel</LanguageCode>
+            <Description />
+         </Language>
+         <Location>
+            <Description>
+               <Key Name="Country">Russia</Key>
+               <Key Name="Region">Tomsk Oblast</Key>
+               <Key Name="Settlement">Novosondorovo</Key>
+            </Description>
+         </Location>
+         <Transcription Id="ID803EE57B-D00A-6FF1-E1C3-CE061494A7CA">
+            <Name>PVD_1964_Lice_nar</Name>
+            <Filename>PVD_1964_Lice_nar.exb</Filename>
+            <NSLink>nar/PVD_1964_Lice_nar/PVD_1964_Lice_nar.exb</NSLink>
+            <Description>
+               <Key Name="segmented">false</Key>
+            </Description>
+            <Availability>
+               <Available>false</Available>
+               <ObtainingInformation />
+            </Availability>
+         </Transcription>
+         <Transcription Id="TID4817D5B6-8892-E767-AF04-A6B8AA0D0CAD">
+            <Name>PVD_1964_Lice_nar</Name>
+            <Filename>PVD_1964_Lice_nar_s.exs</Filename>
+            <NSLink>nar/PVD_1964_Lice_nar/PVD_1964_Lice_nar_s.exs</NSLink>
+            <Description>
+               <Key Name="# EXB-SOURCE">PVD_1964_Lice_nar.exb</Key>
+               <Key Name="# HIAT:ip">12</Key>
+               <Key Name="# HIAT:u">3</Key>
+               <Key Name="# HIAT:w">9</Key>
+               <Key Name="# e">9</Key>
+               <Key Name="# sc">2</Key>
+               <Key Name="comment" />
+               <Key Name="project-name">Selkup</Key>
+               <Key Name="segmented">true</Key>
+               <Key Name="transcription-convention" />
+               <Key Name="transcription-name">PVD_1964_Lice_nar</Key>
+            </Description>
+         </Transcription>
+         <File Id="FIDF53432F2-C4E1-544E-B268-905361173C8C">
+            <Description />
+            <absPath>nar\PVD_1964_Lice_nar\PVD_1964_Lice_nar.pdf</absPath>
+            <filename>PVD_1964_Lice_nar.pdf</filename>
+            <mimetype>application/pdf</mimetype>
+            <relPath>nar/PVD_1964_Lice_nar/PVD_1964_Lice_nar.pdf</relPath>
+         </File>
+         <File Id="FID5068FDC1-4D4C-08E7-07CE-CB7CB213D032">
+            <Description />
+            <absPath>nar\PVD_1964_Lice_nar\PVD_1964_Lice_nar_tei.xml</absPath>
+            <filename>PVD_1964_Lice_nar_tei.xml</filename>
+            <mimetype>application/xml</mimetype>
+            <relPath>nar/PVD_1964_Lice_nar/PVD_1964_Lice_nar_tei.xml</relPath>
+         </File>
+      </Communication>
+      <Communication Id="CID5EF304D0-3469-0326-D229-B8FFA3FA8671" Name="SGP_196X_Cow_nar">
+         <Setting>
+            <Description>
+               <Key Name="1a Archive (written)">KA V06:B19:352-353</Key>
+               <Key Name="1b Number of pages">2</Key>
+               <Key Name="2 Corresp. sound/written">...</Key>
+               <Key Name="3a Published in">not published</Key>
+               <Key Name="3b Published in (bibtex)">...</Key>
+            </Description>
+            <Person>SID010749B6-36FE-313F-78B4-33A9A85D8365</Person>
+         </Setting>
+         <Description>
+            <Key Name="0a Title">Cow</Key>
+            <Key Name="0b Title (RU)">Корова</Key>
+            <Key Name="1 Genre">nar</Key>
+            <Key Name="2a Recorded by">Kuz`mina, Angelina (KuAI)</Key>
+            <Key Name="2b Date of recording">1965(?)</Key>
+            <Key Name="3a Dialect group">Central</Key>
+            <Key Name="3b Dialect">Tym</Key>
+            <Key Name="3c Subdialect">...</Key>
+            <Key Name="4 Speakers">SGP</Key>
+            <Key Name="5a Transcribed by">KuAI</Key>
+            <Key Name="5b Date of transcribing">1965(?)</Key>
+            <Key Name="5c Typed by">OSV</Key>
+            <Key Name="5d Time-aligned by">...</Key>
+            <Key Name="6 Processed by">AAV</Key>
+            <Key Name="7a Translation into Russian">KuAI, BrM</Key>
+            <Key Name="7b Translation into English">DCh</Key>
+            <Key Name="7c Translation into German">WNB</Key>
+            <Key Name="8a Glossed by">WNB</Key>
+            <Key Name="8b Glosses checked">...</Key>
+            <Key Name="9a Annotation SeR">WNB, DCh</Key>
+            <Key Name="9b Annotation SyF">WNB, DCh</Key>
+            <Key Name="9c Annotation IST">...</Key>
+            <Key Name="9d Annotation BOR_CS">...</Key>
+         </Description>
+         <Language>
+            <LanguageCode>sel</LanguageCode>
+            <Description />
+         </Language>
+         <Location>
+            <Description>
+               <Key Name="Country">Russia</Key>
+               <Key Name="Region">Tomsk Oblast</Key>
+               <Key Name="Settlement">Napas</Key>
+            </Description>
+         </Location>
+         <Transcription Id="IDDD95EF83-6AED-C866-2E88-CB782D926E5F">
+            <Name>SGP_196X_Cow_nar</Name>
+            <Filename>SGP_196X_Cow_nar.exb</Filename>
+            <NSLink>nar/SGP_196X_Cow_nar/SGP_196X_Cow_nar.exb</NSLink>
+            <Description>
+               <Key Name="segmented">false</Key>
+            </Description>
+            <Availability>
+               <Available>false</Available>
+               <ObtainingInformation />
+            </Availability>
+         </Transcription>
+         <Transcription Id="IDA891F4BA-8C1B-23D1-04CA-E36E7E585719">
+            <Name>SGP_196X_Cow_nar</Name>
+            <Filename>SGP_196X_Cow_nar_s.exs</Filename>
+            <NSLink>nar/SGP_196X_Cow_nar/SGP_196X_Cow_nar_s.exs</NSLink>
+            <Description>
+               <Key Name="# EXB-SOURCE">SGP_196X_Cow_nar.exb</Key>
+               <Key Name="# HIAT:ip">21</Key>
+               <Key Name="# HIAT:u">5</Key>
+               <Key Name="# HIAT:w">16</Key>
+               <Key Name="# e">16</Key>
+               <Key Name="# sc">2</Key>
+               <Key Name="segmented">true</Key>
+            </Description>
+            <Availability>
+               <Available>false</Available>
+               <ObtainingInformation />
+            </Availability>
+         </Transcription>
+         <File Id="FID1181ACE1-2DB7-B7FA-F463-DC234ACBAEAF">
+            <Description />
+            <absPath>nar/SGP_196X_Cow_nar/SGP_196X_Cow_nar.pdf</absPath>
+            <filename>SGP_196X_Cow_nar.pdf</filename>
+            <mimetype>application/pdf</mimetype>
+            <relPath>nar/SGP_196X_Cow_nar/SGP_196X_Cow_nar.pdf</relPath>
+         </File>
+         <File Id="FID9C732FCA-6B20-1D96-98B4-ABCBE5CBAE9A">
+            <Description />
+            <absPath>nar\SGP_196X_Cow_nar\SGP_196X_Cow_nar_tei.xml</absPath>
+            <filename>SGP_196X_Cow_nar_tei.xml</filename>
+            <mimetype>application/xml</mimetype>
+            <relPath>nar/SGP_196X_Cow_nar/SGP_196X_Cow_nar_tei.xml</relPath>
+         </File>
+      </Communication>
+      <Speaker Id="SID72725452-9E97-A5F8-7C97-B0D5D87490E7">
+         <Sigle>AGS</Sigle>
+         <Pseudo>Arbaldaev, Grigorij Stepanovich</Pseudo>
+         <KnownHuman>true</KnownHuman>
+         <Sex>male</Sex>
+         <Language Type="L1">
+            <LanguageCode>sel</LanguageCode>
+            <Description>
+               <Key Name="1 First language">Selkup</Key>
+               <Key Name="2 Dialect group">Southern</Key>
+               <Key Name="3 Dialect">Ket</Key>
+               <Key Name="4 Subdialect">Middle Ket</Key>
+            </Description>
+         </Language>
+         <Language Type="L2">
+            <LanguageCode>...</LanguageCode>
+            <Description>
+               <Key Name="Second language">...</Key>
+            </Description>
+         </Language>
+         <Location Type="Basic biographic data">
+            <Description>
+               <Key Name="1a Place of birth">yurty` Metashkiny`</Key>
+               <Key Name="1b Place of birth (RU)">юрты Меташкиных</Key>
+               <Key Name="2 Region">Tomsk Oblast</Key>
+               <Key Name="3 Country">Russia</Key>
+               <Key Name="4 Date of birth">1931</Key>
+               <Key Name="5 Date of death">unknown</Key>
+               <Key Name="6a Former residences">Beloyarovka (since 1940)</Key>
+               <Key Name="6b Former residences (RU)">Белояровка (с 1940)</Key>
+               <Key Name="7a Domicile">Maksimkin Yar</Key>
+               <Key Name="7b Domicile (RU)">Максимкин Яр</Key>
+               <Key Name="8a Other information">...</Key>
+               <Key Name="8b Other information (RU)">...</Key>
+            </Description>
+         </Location>
+         <Location Type="Education">
+            <Period />
+            <Description>
+               <Key Name="1a Education">4 school years</Key>
+               <Key Name="1b Education (RU)">4 класса школы</Key>
+               <Key Name="2a Higher education">...</Key>
+               <Key Name="2b Higher education (RU)">...</Key>
+               <Key Name="3a Occupation">...</Key>
+               <Key Name="3b Occupation (RU)">...</Key>
+            </Description>
+         </Location>
+         <Location Type="Family">
+            <Description>
+               <Key Name="1 Ethnicity">Selkup</Key>
+               <Key Name="2a Ethnicity of mother">Selkup</Key>
+               <Key Name="2b Name of mother">...</Key>
+               <Key Name="3a Ethnicity of father">...</Key>
+               <Key Name="3b Name of father">Selkup</Key>
+               <Key Name="4a Ethnicity of husband/wife">Evenki</Key>
+               <Key Name="4b Name of husband/wife">...</Key>
+               <Key Name="5a Ethnicity of grandparents">...</Key>
+               <Key Name="5b Names of grandparents">...</Key>
+               <Key Name="6a Family">...</Key>
+               <Key Name="6b Family (RU)">...</Key>
+            </Description>
+         </Location>
+         <Location Type="Language documentation activities">
+            <Description>
+               <Key Name="Informant of">Kuz`mina, Angelina (KuAI)</Key>
+            </Description>
+         </Location>
+         <Description>
+            <Key Name="1a Family name">Arbaldaev</Key>
+            <Key Name="1b Family name (RU)">Арбалдаев</Key>
+            <Key Name="2a Given name">Grigorij</Key>
+            <Key Name="2b Given name (RU)">Григорий</Key>
+            <Key Name="3a Patronymic">Stepanovich</Key>
+            <Key Name="3b Patronymic (RU)">Степанович</Key>
+            <Key Name="4a Alternate names">...</Key>
+            <Key Name="4b Alternate names (RU)">...</Key>
+         </Description>
+      </Speaker>
+      <Speaker Id="SIDF040873A-7249-0D28-2CB1-3EA3F12EEA40">
+         <Sigle>KAI</Sigle>
+         <Pseudo>Kalin, Aleksej Ivanovich</Pseudo>
+         <KnownHuman>true</KnownHuman>
+         <Sex>male</Sex>
+         <Language Type="L1">
+            <LanguageCode>sel</LanguageCode>
+            <Description>
+               <Key Name="1 First language">Selkup</Key>
+               <Key Name="2 Dialect group">Northern</Key>
+               <Key Name="3 Dialect">Taz</Key>
+               <Key Name="4 Subdialect">Upper Taz/Middle Taz</Key>
+            </Description>
+         </Language>
+         <Language Type="L2">
+            <LanguageCode>...</LanguageCode>
+            <Description>
+               <Key Name="Second language">...</Key>
+            </Description>
+         </Language>
+         <Location Type="Basic biographic data">
+            <Description>
+               <Key Name="1a Place of birth">Ratta</Key>
+               <Key Name="1b Place of birth (RU)">Ратта</Key>
+               <Key Name="2 Region">Yamalo-Nenets AO</Key>
+               <Key Name="3 Country">Russia</Key>
+               <Key Name="4 Date of birth">1902</Key>
+               <Key Name="5 Date of death">unknown</Key>
+               <Key Name="6a Former residences">...</Key>
+               <Key Name="6b Former residences (RU)">...</Key>
+               <Key Name="7a Domicile">Krasnosel`kup [since 1955]</Key>
+               <Key Name="7b Domicile (RU)">Красноселькуп [с 1955]</Key>
+               <Key Name="8a Other information">...</Key>
+               <Key Name="8b Other information (RU)">...</Key>
+            </Description>
+         </Location>
+         <Location Type="Education">
+            <Period />
+            <Description>
+               <Key Name="1a Education">...</Key>
+               <Key Name="1b Education (RU)">...</Key>
+               <Key Name="2a Higher education">...</Key>
+               <Key Name="2b Higher education (RU)">...</Key>
+               <Key Name="3a Occupation">...</Key>
+               <Key Name="3b Occupation (RU)">...</Key>
+            </Description>
+         </Location>
+         <Location Type="Family">
+            <Description>
+               <Key Name="1 Ethnicity">Selkup</Key>
+               <Key Name="2a Ethnicity of mother">...</Key>
+               <Key Name="2b Name of mother">...</Key>
+               <Key Name="3a Ethnicity of father">...</Key>
+               <Key Name="3b Name of father">...</Key>
+               <Key Name="4a Ethnicity of husband/wife">...</Key>
+               <Key Name="4b Name of husband/wife">...</Key>
+               <Key Name="5a Ethnicity of grandparents">...</Key>
+               <Key Name="5b Names of grandparents">...</Key>
+               <Key Name="6a Family">...</Key>
+               <Key Name="6b Family (RU)">...</Key>
+            </Description>
+         </Location>
+         <Location Type="Language documentation activities">
+            <Description>
+               <Key Name="Informant of">Kuz`mina, Angelina (KuAI)</Key>
+            </Description>
+         </Location>
+         <Description>
+            <Key Name="1a Family name">Kalin</Key>
+            <Key Name="1b Family name (RU)">Калин</Key>
+            <Key Name="2a Given name">Aleksej</Key>
+            <Key Name="2b Given name (RU)">Алексей</Key>
+            <Key Name="3a Patronymic">Ivanovich</Key>
+            <Key Name="3b Patronymic (RU)">Иванович</Key>
+            <Key Name="4a Alternate names">...</Key>
+            <Key Name="4b Alternate names (RU)">...</Key>
+         </Description>
+      </Speaker>
+      <Speaker Id="SID66BC6D85-349C-745A-D5E8-22954ADBF319">
+         <Sigle>PVD</Sigle>
+         <Pseudo>Pidogina, Vera Demidovna</Pseudo>
+         <KnownHuman>true</KnownHuman>
+         <Sex>female</Sex>
+         <Language Type="L1">
+            <LanguageCode>sel</LanguageCode>
+            <Description>
+               <Key Name="1 First language">Selkup</Key>
+               <Key Name="2 Dialect group">Southern</Key>
+               <Key Name="3 Dialect">Chaya</Key>
+               <Key Name="4 Subdialect">...</Key>
+            </Description>
+         </Language>
+         <Language Type="L2">
+            <LanguageCode>...</LanguageCode>
+            <Description>
+               <Key Name="Second language">...</Key>
+            </Description>
+         </Language>
+         <Location Type="Basic biographic data">
+            <Description>
+               <Key Name="1a Place of birth">Starosondorovo</Key>
+               <Key Name="1b Place of birth (RU)">Старосондорово</Key>
+               <Key Name="2 Region">Tomsk Oblast</Key>
+               <Key Name="3 Country">Russia</Key>
+               <Key Name="4 Date of birth">20.08.1908</Key>
+               <Key Name="5 Date of death">unknown</Key>
+               <Key Name="6a Former residences">Starosondorovo, Novosondorovo | lived 9 months at Kuzmina’s in Tomsk and Novosibirsk. In 1962 moved to Chernaya Rechka village by Tomsk.</Key>
+               <Key Name="6b Former residences (RU)">Старосондорово, Новосондорово | жила 9 месяцев у Кузьминой в Томске и Новосибирске. В 1962 г. переехала в д. Черная Речка (под Томском).</Key>
+               <Key Name="7a Domicile">Chyornaya Rechka</Key>
+               <Key Name="7b Domicile (RU)">Чёрная Речка</Key>
+               <Key Name="8a Other information">...</Key>
+               <Key Name="8b Other information (RU)">...</Key>
+            </Description>
+         </Location>
+         <Location Type="Education">
+            <Period />
+            <Description>
+               <Key Name="1a Education">not able to read and write | understands Russian well, speaks Russian with grammatical errors</Key>
+               <Key Name="1b Education (RU)">неграмотная | говорит по-русски с грам. ошибками, понимает хорошо</Key>
+               <Key Name="2a Higher education">...</Key>
+               <Key Name="2b Higher education (RU)">...</Key>
+               <Key Name="3a Occupation">...</Key>
+               <Key Name="3b Occupation (RU)">...</Key>
+            </Description>
+         </Location>
+         <Location Type="Family">
+            <Description>
+               <Key Name="1 Ethnicity">Selkup</Key>
+               <Key Name="2a Ethnicity of mother">...</Key>
+               <Key Name="2b Name of mother">...</Key>
+               <Key Name="3a Ethnicity of father">...</Key>
+               <Key Name="3b Name of father">...</Key>
+               <Key Name="4a Ethnicity of husband/wife">...</Key>
+               <Key Name="4b Name of husband/wife">...</Key>
+               <Key Name="5a Ethnicity of grandparents">...</Key>
+               <Key Name="5b Names of grandparents">...</Key>
+               <Key Name="6a Family">...</Key>
+               <Key Name="6b Family (RU)">...</Key>
+            </Description>
+         </Location>
+         <Location Type="Language documentation activities">
+            <Description>
+               <Key Name="Informant of">Kuz`mina, Angelina (KuAI)</Key>
+            </Description>
+         </Location>
+         <Description>
+            <Key Name="1a Family name">Pidogina</Key>
+            <Key Name="1b Family name (RU)">Пидогина</Key>
+            <Key Name="2a Given name">Vera</Key>
+            <Key Name="2b Given name (RU)">Вера</Key>
+            <Key Name="3a Patronymic">Demidovna</Key>
+            <Key Name="3b Patronymic (RU)">Демидовна</Key>
+            <Key Name="4a Alternate names">...</Key>
+            <Key Name="4b Alternate names (RU)">...</Key>
+         </Description>
+      </Speaker>
+      <Speaker Id="SID010749B6-36FE-313F-78B4-33A9A85D8365">
+         <Sigle>SGP</Sigle>
+         <Pseudo>Sul`maev, Grigorij Petrovich</Pseudo>
+         <KnownHuman>true</KnownHuman>
+         <Sex>male</Sex>
+         <Language Type="L1">
+            <LanguageCode>sel</LanguageCode>
+            <Description>
+               <Key Name="1 First language">Selkup</Key>
+               <Key Name="2 Dialect group">Central</Key>
+               <Key Name="3 Dialect">Tym</Key>
+               <Key Name="4 Subdialect">...</Key>
+            </Description>
+         </Language>
+         <Language Type="L2">
+            <LanguageCode>...</LanguageCode>
+            <Description>
+               <Key Name="Second language">...</Key>
+            </Description>
+         </Language>
+         <Location Type="Basic biographic data">
+            <Description>
+               <Key Name="1a Place of birth">...</Key>
+               <Key Name="1b Place of birth (RU)">...</Key>
+               <Key Name="2 Region">...</Key>
+               <Key Name="3 Country">Russia</Key>
+               <Key Name="4 Date of birth">1932</Key>
+               <Key Name="5 Date of death">...</Key>
+               <Key Name="6a Former residences">...</Key>
+               <Key Name="6b Former residences (RU)">...</Key>
+               <Key Name="7a Domicile">Napas</Key>
+               <Key Name="7b Domicile (RU)">Напас</Key>
+               <Key Name="8a Other information">...</Key>
+               <Key Name="8b Other information (RU)">...</Key>
+            </Description>
+         </Location>
+         <Location Type="Education">
+            <Description>
+               <Key Name="1a Education">...</Key>
+               <Key Name="1b Education (RU)">...</Key>
+               <Key Name="2a Higher education">...</Key>
+               <Key Name="2b Higher education (RU)">...</Key>
+               <Key Name="3a Occupation">industrial worker</Key>
+               <Key Name="3b Occupation (RU)">промхоз рабочий</Key>
+            </Description>
+         </Location>
+         <Location Type="Family">
+            <Description>
+               <Key Name="1 Ethnicity">Selkup</Key>
+               <Key Name="2a Ethnicity of mother">...</Key>
+               <Key Name="2b Name of mother">...</Key>
+               <Key Name="3a Ethnicity of father">...</Key>
+               <Key Name="3b Name of father">...</Key>
+               <Key Name="4a Ethnicity of husband/wife">...</Key>
+               <Key Name="4b Name of husband/wife">...</Key>
+               <Key Name="5a Ethnicity of grandparents">...</Key>
+               <Key Name="5b Names of grandparents">...</Key>
+               <Key Name="6a Family">...</Key>
+               <Key Name="6b Family (RU)">...</Key>
+            </Description>
+         </Location>
+         <Location Type="Language documentation activities">
+            <Description>
+               <Key Name="Informant of">Kuz`mina, Angelina (KuAI)</Key>
+            </Description>
+         </Location>
+         <Description>
+            <Key Name="1a Family name">Sul`maev</Key>
+            <Key Name="1b Family name (RU)">Сульмаев</Key>
+            <Key Name="2a Given name">Grigorij</Key>
+            <Key Name="2b Given name (RU)">Григорий</Key>
+            <Key Name="3a Patronymic">Petrovich</Key>
+            <Key Name="3b Patronymic (RU)">Петрович</Key>
+            <Key Name="4a Alternate names">Sulimaev</Key>
+            <Key Name="4b Alternate names (RU)">Сулимаев</Key>
+         </Description>
+      </Speaker>
+  </CorpusData>
+   <AsocFile Id="FIEF8D0523D-989D-78A9-B9B1-6G6A0AD2EE75">
+      <Name>User Documentation for INEL Selkup Corpus 2.0</Name>
+      <Description>
+         <Key Name="Language">English</Key>
+         <Key Name="Type">Documentation</Key>
+      </Description>
+      <File Id="FIDD9FF6EC4-77DD-B9R8-1445-1BF8445B1E52">
+         <filename>INEL_Selkup_Corpus.pdf</filename>
+         <mimetype>application/pdf</mimetype>
+         <relPath>documentation/INEL_Selkup_Corpus.pdf</relPath>
+         <Description />
+      </File>
+   </AsocFile>
+   <AsocFile Id="ZIZA8D0523D-989D-78A9-B9B1-6G6A0AD2EE77">
+      <Name>Transcription Convention (Segmentation FSM) for INEL Selkup Corpus 2.0</Name>
+      <Description>
+         <Key Name="Language">English</Key>
+         <Key Name="Type">Transcription Convention</Key>
+      </Description>
+      <File Id="FIDD9FF6EC4-68DF-B9R8-1785-1BF8445B1E54">
+         <filename>segmentation.fsm</filename>
+         <mimetype>application/xml</mimetype>
+         <relPath>corpus-utilities/segmentation.fsm</relPath>
+         <Description />
+      </File>
+   </AsocFile>
+   <AsocFile Id="FIEF8D0523D-989D-78A9-B9B1-6G6A9GH2EE78">
+      <Name>Annotation Panel for INEL Selkup Corpus 2.0</Name>
+      <Description>
+         <Key Name="Language">English</Key>
+         <Key Name="Type">Annotation Panel</Key>
+      </Description>
+      <File Id="FIDD9FF6EC4-77DD-G8Z6-7745-1BF8445B1E55">
+         <filename>annotation-panel_selkup.xml</filename>
+         <mimetype>application/xml</mimetype>
+         <relPath>corpus-utilities/annotation-panel_selkup.xml</relPath>
+         <Description />
+      </File>
+   </AsocFile>
+   <AsocFile Id="ZIZA8D0523D-989D-78A9-B9B1-6G6A0AD2EE79">
+      <Name>Coma Overview for INEL Selkup Corpus 2.0</Name>
+      <Description>
+         <Key Name="Language">English</Key>
+         <Key Name="Type">Coma Overview</Key>
+      </Description>
+      <File Id="FIDD9FF6EC4-68DF-B9R8-1785-1BF8445B1E56">
+         <filename>coma_overview.html</filename>
+         <mimetype>application/html</mimetype>
+         <relPath>curation/coma_overview.html</relPath>
+         <Description />
+      </File>
+   </AsocFile>
+   <Description><Key Name="DC:contributor">INEL-Projekt, Max-Brauer-Allee 60 / D-22765 Hamburg, inel@uni-hamburg.de</Key><Key Name="DC:coverage">Selkup</Key><Key Name="DC:created">2021-12-31</Key><Key Name="DC:creator">INEL-Projekt, Max-Brauer-Allee 60 / D-22765 Hamburg, inel@uni-hamburg.de</Key><Key Name="DC:description">The INEL Selkup corpus has been created within the long-term INEL project (“Grammatical Descriptions, Corpora and Language Technology for Indigenous Northern Eurasian Languages”), 2016–2033. The corpus makes possible typologically aware corpus-based grammatical research on the Selkup language and expands the documentation of the lesser described indigenous languages of Northern Eurasia. Selkup is an endangered Southern Samoyedic language (Uralic family), which used to be spoken in many small settlements dispersed over a large territory in Western Siberia. The INEL Selkup corpus is composed of texts from the archive of Angelina Ivanovna Kuzmina (1924–2002), who gathered a large amount of material on Selkup in almost all regions where the Selkup people lived in 1962–1977. Most texts in the corpus originate from the handwritten part of the archive, the others come from sound recordings made by A.I. Kuzmina, transcribed and translated within the INEL project.  Each text in the corpus is provided with morphological glossing, translation into English, Russian and German, as well as annotation of Russian borrowings. Some texts also have annotations for syntactic functions, semantic roles and information status. The corpus has been produced in the context of the joint research funding of the German Federal Government and Federal States in the Academies’ Programme, with funding from the Federal Ministry of Education and Research and the Free and Hanseatic City of Hamburg. The Academies’ Programme is coordinated by the Union of the German Academies of Sciences and Humanities.</Key><Key Name="DC:format">XML</Key><Key Name="DC:identifier">https://hdl.handle.net/11022/0000-0007-F4D9-1</Key><Key Name="DC:language">SEL</Key><Key Name="DC:publisher">Universität Hamburg, Mittelweg 177 / D-20148 Hamburg</Key><Key Name="DC:rights">CC BY-NC-SA 4.0</Key><Key Name="DC:rightsHolder">INEL-Projekt, Max-Brauer-Allee 60 / D-22765 Hamburg, inel@uni-hamburg.de</Key><Key Name="DC:subject">linguistic corpus</Key><Key Name="DC:title">INEL Selkup Corpus</Key><Key Name="DC:type">Collection</Key><Key Name="inel:corpusPrefix">selkup</Key><Key Name="inel:corpusVersion">2.0</Key><Key Name="inel:keywords">endangered language, indigenous language, L1 data, language contact, language documentation, INEL,  folklore, narrative, monologue, annotated, morphological glossing, borrowings, code-switching, semantic roles, syntactic functions, information status, English translation, German translation, Russian translation; bedrohte Sprache, indigene Sprache, L1-Daten, Sprachkontakt, Sprachdokumentation, INEL, Folklore, Erzählung, Monolog, annotiert, Code-Switching, morphologische Glossierung, Lehnwörter, semantische Rollen, syntaktische Funktionen, Informationsstatus, englische Übersetzung, deutsche Übersetzung, russische Übersetzung</Key><Key Name="inel:shortDescription">Selkup is an endangered Samoyedic language (Uralic family). The INEL Selkup corpus is composed of texts from the archive of Angelina Ivanovna Kuzmina (1924–2002), who gathered a large amount of material on Selkup in almost all regions where the Selkup people lived in 1962–1977. Most texts in the corpus originate from the handwritten part of the archive, the others come from sound recordings made by A.I. Kuzmina, transcribed and translated within the INEL project. Each text in the corpus is provided with morphological glossing, translation into English, Russian and German, annotation of borrowings. Some texts also have annotations for syntactic structure, semantic roles and information status.</Key><Key Name="olac:compiler">INEL-Projekt, Max-Brauer-Allee 60 / D-22765 Hamburg, inel@uni-hamburg.de</Key><Key Name="olac:data-inputter">Maria Brykina; Svetlana Orlova; Beata Wagner-Nagy</Key><Key Name="olac:developer">Anne Ferger; Daniel Jettka; Elena Lazarenko; Timm Lehmberg; Aleksandr Riaposov</Key><Key Name="olac:researcher">Maria Brykina; Svetlana Orlova; Beata Wagner-Nagy</Key><Key Name="olac:sponsor">Akademie der Wissenschaften in Hamburg</Key></Description>
+</Corpus>

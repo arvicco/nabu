@@ -1,0 +1,275 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<document version="2">
+  <interlinear-text guid="b0973179-caea-4011-9090-716179d9daff">
+    <item type="title" lang="sel">PFN_1964_Lovesong_song</item>
+    <item type="title-abbreviation" lang="en">PFN_1964_Lovesong_song</item>
+    <paragraphs>
+      <paragraph guid="d00fd838-12a2-4468-a0c0-eee0b218d21e">
+        <phrases>
+          <phrase guid="d55e86ee-32de-48c8-8c90-001e615620e3">
+            <item type="segnum" lang="en">1.1</item>
+            <words>
+              <word guid="ab68047d-269c-4c0d-a92b-e6731f1906a4">
+                <item type="txt" lang="sel">tanɨ</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">tanɨ</item>
+                    <item type="cf" lang="sel">tan</item>
+                    <item type="gls" lang="ru">ты.NOM</item>
+                    <item type="gls" lang="en">you.SG.NOM</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">pers</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">pers</item>
+              </word>
+              <word guid="77d724bb-6686-44e1-871a-04eafae629d9">
+                <item type="txt" lang="sel">man</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">man</item>
+                    <item type="cf" lang="sel">man</item>
+                    <item type="gls" lang="ru">я.GEN</item>
+                    <item type="gls" lang="en">I.GEN</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">pers</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">pers</item>
+              </word>
+              <word>
+                <item type="punct" lang="sel">,</item>
+              </word>
+              <word guid="ab68047d-269c-4c0d-a92b-e6731f1906a4">
+                <item type="txt" lang="sel">tanɨ</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">tanɨ</item>
+                    <item type="cf" lang="sel">tan</item>
+                    <item type="gls" lang="ru">ты.NOM</item>
+                    <item type="gls" lang="en">you.SG.NOM</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">pers</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">pers</item>
+              </word>
+              <word guid="77d724bb-6686-44e1-871a-04eafae629d9">
+                <item type="txt" lang="sel">man</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">man</item>
+                    <item type="cf" lang="sel">man</item>
+                    <item type="gls" lang="ru">я.GEN</item>
+                    <item type="gls" lang="en">I.GEN</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">pers</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">pers</item>
+              </word>
+              <word>
+                <item type="punct" lang="sel">//</item>
+              </word>
+              <word guid="ab68047d-269c-4c0d-a92b-e6731f1906a4">
+                <item type="txt" lang="sel">tanɨ</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">tanɨ</item>
+                    <item type="cf" lang="sel">tan</item>
+                    <item type="gls" lang="ru">ты.NOM</item>
+                    <item type="gls" lang="en">you.SG.NOM</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">pers</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">pers</item>
+              </word>
+              <word guid="7e36c625-9ab8-4a7e-b390-c375de1b6c70">
+                <item type="txt" lang="sel">manɨ</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">manɨ</item>
+                    <item type="cf" lang="sel">man</item>
+                    <item type="gls" lang="ru">я.GEN</item>
+                    <item type="gls" lang="en">I.GEN</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">pers</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">pers</item>
+              </word>
+              <word guid="15236f56-ff9b-44d4-b7dc-90442954e67c">
+                <item type="txt" lang="sel">enǯandɨ</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">e</item>
+                    <item type="cf" lang="sel">eː</item>
+                    <item type="gls" lang="ru">быть</item>
+                    <item type="gls" lang="en">be</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">v</item>
+                  </morph>
+                  <morph type="suffix" guid="d7f713dd-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">-nǯa</item>
+                    <item type="cf" lang="sel">-nǯɨ</item>
+                    <item type="gls" lang="ru">FUT</item>
+                    <item type="gls" lang="en">FUT</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">v:tense</item>
+                  </morph>
+                  <morph type="suffix" guid="d7f713dd-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">-ndɨ</item>
+                    <item type="cf" lang="sel">-ndɨ</item>
+                    <item type="hn" lang="sel">2</item>
+                    <item type="gls" lang="ru">2SG.S</item>
+                    <item type="gls" lang="en">2SG.S</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">v:pn</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">v</item>
+              </word>
+              <word>
+                <item type="punct" lang="sel">.</item>
+              </word>
+            </words>
+            <item type="gls" lang="ru">ты моя ты моя ты моя и будешь</item>
+            <item type="gls" lang="en"></item>
+            <item type="gls" lang="de"></item>
+            <item type="lit" lang="ru">ты моя ты моя ты моя и будешь</item>
+            <item type="lit" lang="sel-Cyrl-x-source">′таны ман, ′таны ман // ′таны ′маны ′енджанды.</item>
+            <item type="lit" lang="sel-Latn-x-source">tanɨ man, tanɨ man // tanɨ manɨ enǯandɨ.</item>
+          </phrase>
+          <phrase guid="661450e6-4c92-4bd8-9320-e63880f958be">
+            <item type="segnum" lang="en">1.2</item>
+            <words>
+              <word guid="64165bee-b0cc-4ebc-89e8-704d2840b14f">
+                <item type="txt" lang="sel">tan</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">tat</item>
+                    <item type="cf" lang="sel">tan</item>
+                    <item type="gls" lang="ru">ты.NOM</item>
+                    <item type="gls" lang="en">you.SG.NOM</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">pers</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">pers</item>
+              </word>
+              <word guid="fffea0ea-231a-4f8a-8bcf-d5c1c1f817ed">
+                <item type="txt" lang="sel">naverno</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">naverno</item>
+                    <item type="cf" lang="sel">nawerna</item>
+                    <item type="gls" lang="ru">наверное</item>
+                    <item type="gls" lang="en">probably</item>
+                    <item type="gls" lang="en-x-ref">RUS:core</item>
+                    <item type="msa" lang="en">adv</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">adv</item>
+              </word>
+              <word guid="5ff01960-35a9-4d9f-a38a-d1d6c7c3c0df">
+                <item type="txt" lang="sel">mazɨŋ</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">mazɨŋ</item>
+                    <item type="cf" lang="sel">mašim</item>
+                    <item type="gls" lang="ru">я.ACC</item>
+                    <item type="gls" lang="en">I.ACC</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">pers</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">pers</item>
+              </word>
+              <word>
+                <item type="punct" lang="sel">//</item>
+              </word>
+              <word guid="c7c10b7f-5489-469f-861a-722bc52864b1">
+                <item type="txt" lang="sel">tʼäk</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">tʼäk</item>
+                    <item type="cf" lang="sel">tʼak</item>
+                    <item type="gls" lang="ru">быстро</item>
+                    <item type="gls" lang="en">fast</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">adv</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">adv</item>
+              </word>
+              <word guid="b2ed2ac6-a082-40f7-a007-a785589fae5a">
+                <item type="txt" lang="sel">ass</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">ass</item>
+                    <item type="cf" lang="sel">assɨ</item>
+                    <item type="gls" lang="ru">NEG</item>
+                    <item type="gls" lang="en">NEG</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">ptcl</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">ptcl</item>
+              </word>
+              <word guid="40de2a3a-70ef-4b40-8d5d-9906ce5e88cc">
+                <item type="txt" lang="sel">äwelʼǯenǯandɨ</item>
+                <morphemes>
+                  <morph type="stem" guid="d7f713e8-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">äwelʼǯe</item>
+                    <item type="cf" lang="sel">äwɨlǯi</item>
+                    <item type="gls" lang="ru">забыть</item>
+                    <item type="gls" lang="en">forgot</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">v</item>
+                  </morph>
+                  <morph type="suffix" guid="d7f713dd-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">-nǯa</item>
+                    <item type="cf" lang="sel">-nǯɨ</item>
+                    <item type="gls" lang="ru">FUT</item>
+                    <item type="gls" lang="en">FUT</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">v:tense</item>
+                  </morph>
+                  <morph type="suffix" guid="d7f713dd-e8cf-11d3-9764-00c04f186933">
+                    <item type="txt" lang="sel">-ndɨ</item>
+                    <item type="cf" lang="sel">-ndɨ</item>
+                    <item type="hn" lang="sel">2</item>
+                    <item type="gls" lang="ru">2SG.S</item>
+                    <item type="gls" lang="en">2SG.S</item>
+                    <item type="gls" lang="en-x-ref"></item>
+                    <item type="msa" lang="en">v:pn</item>
+                  </morph>
+                </morphemes>
+                <item type="pos" lang="en">v</item>
+              </word>
+              <word>
+                <item type="punct" lang="sel">.</item>
+              </word>
+            </words>
+            <item type="gls" lang="ru">ты наверное меня скоро не забудешь</item>
+            <item type="gls" lang="en"></item>
+            <item type="gls" lang="de"></item>
+            <item type="lit" lang="ru">ты наверное меня скоро не забудешь</item>
+            <item type="lit" lang="sel-Cyrl-x-source">тан на′вʼерно ма′зың // ′тʼӓк асс ′ӓвелʼ′дженджанды.</item>
+            <item type="lit" lang="sel-Latn-x-source">tan navʼerno mazɨŋ // tʼäk ass ävelʼǯenǯandɨ.</item>
+          </phrase>
+        </phrases>
+      </paragraph>
+    </paragraphs>
+    <languages>
+      <language lang="sel" font="Charis SIL" vernacular="true" />
+      <language lang="en" font="Charis SIL" />
+      <language lang="ru" font="Charis SIL" />
+      <language lang="en-x-ref" font="Charis SIL" />
+      <language lang="de" font="Charis SIL" />
+      <language lang="sel-Cyrl-x-source" font="Charis SIL" />
+      <language lang="sel-Latn-x-source" font="Charis SIL" />
+    </languages>
+  </interlinear-text>
+</document>

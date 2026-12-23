@@ -384,6 +384,7 @@ module Nabu
           #                              every year and decade named ("1970s to 1990s")
           "inel-nganasan" => :structured, # the inel-kamas shape (its coma says Year of recording)
           "inel-nenets" => :structured, # the inel-kamas shape (the same coma keys)
+          "inel-selkup" => :structured, # the inel-kamas shape (the same coma keys)
           "ipchg" => :structured, # the file-name year, the corpus's half-century slot dating of
           #                         each text (one-year envelope; a differing tree-ID year rides
           #                         id_year)

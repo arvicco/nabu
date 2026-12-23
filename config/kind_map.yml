@@ -7128,3 +7128,16 @@ sources:
       "conv": "14 — recorded conversations: a speech situation, not a kind of text"
       "transl": "1 — the one text translated from Russian (MACh_XX_Fox_transl): a mode of
         production, not a kind"
+  inel-selkup:        # census 2026-12-23: the coma's Genre on the 352 transcribed Communications
+    #                   (nar 205, flk 102, transl 27, song 13, conv 5); defined in the corpus
+    #                   documentation (coma key 1: flk folklore, nar narrative, song, transl "texts
+    #                   translated into Selkup from Russian", conv conversation)
+    facet: genre
+    map:
+      "flk": literary/narrative/tale             # 102 — folklore (the house fold)
+      "nar": literary/narrative                  # 205 — told first-person stories
+      "song": literary/poetry                    # 13 — songs
+    deliberate:
+      "transl": "27 — texts translated into Selkup from Russian (among them fifty short texts of
+        the Taz primer): a mode of production, not a kind"
+      "conv": "5 — recorded conversations: a speech situation, not a kind of text"
