@@ -1,0 +1,19 @@
+wiktionary-euq-pro:   # 02-sources row 633
+  adapter: Nabu::Adapters::WiktionaryEuqPro
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 230 entries / 362 reflex rows (21
+                 # etymon + 341 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the euq-pro split of the 2026-10-30
+                 # extraction). Upstream advertises no per-language page (below
+                 # kaikki's listing threshold).
+  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # (lang_code euq-pro, stored euq-pro): a Proto-Basque reconstruction shelf:
+  # reconstructed headwords with descendant trees into Basque, beside the
+  # Latin and Iberian comparanda Wiktionary cites. Beside it: no Proto-Basque
+  # lexicon is held. The WiktionaryKaikki mold on the wiktextract route (the
+  # split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

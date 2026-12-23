@@ -1,0 +1,43 @@
+# frozen_string_literal: true
+
+require_relative "wiktionary_kaikki"
+
+module Nabu
+  module Adapters
+    # Wiktionary-Hungarian: English Wiktionary's Hungarian entries from
+    # kaikki.org's wiktextract extraction (the lang_code "hu" split), on the
+    # shared WiktionaryKaikki base — a Hungarian dictionary shelf, mostly the
+    # modern lexicon, with Proto-Uralic etymons, the German, Latin, Greek and
+    # French loan edges, and descendant trees into Rusyn, Romanian and the
+    # Slavic neighbours.
+    #
+    # Stored language hun (Wiktionary's code is hu; the stored tag is the 639-3
+    # code the codemap resolves).
+    #
+    # == Upstream (census 2026-12-23)
+    #
+    # https://kaikki.org/dictionary/Hungarian/ — "72,929 distinct words"; 78,895
+    # records in the 2026-10-30 extraction (the hu split of the held raw dump).
+    # Dry parse through the house parser: 78,895 entries / 8,817 reflex rows
+    # (7,741 etymon + 1,076 descendant), 1 glossless, 0 headwordless skips. Of
+    # the records, 37,136 are form-of only (every sense an inflected-form
+    # pointer); the family rule loads them as entries. Route and license: the
+    # WiktionaryKaikki class note.
+    class WiktionaryHu < WiktionaryKaikki
+      MANIFEST = Nabu::SourceManifest.new(
+        id: "wiktionary-hu",
+        name: "Wiktionary Hungarian — kaikki.org machine-readable extract",
+        license: LICENSE,
+        license_class: "attribution",
+        upstream_url: "https://kaikki.org/dictionary/Hungarian/",
+        parser_family: "wiktionary-jsonl"
+      )
+
+      FILENAME = "kaikki.org-dictionary-Hungarian.jsonl"
+      LANG_CODE = "hu"
+      DICTIONARY_SLUG = "wiktionary-hu"
+      LANGUAGE = "hun"
+      TITLE = "Wiktionary — Hungarian (kaikki.org extract)"
+    end
+  end
+end

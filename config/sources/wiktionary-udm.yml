@@ -1,0 +1,19 @@
+wiktionary-udm:   # 02-sources row 662
+  adapter: Nabu::Adapters::WiktionaryUdm
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 1,421 entries / 799 reflex rows
+                 # (798 etymon + 1 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-23 of the udm split of the
+                 # 2026-10-30 extraction). 75 of the records are form-of only;
+                 # the family rule loads them. Upstream advertises "1,326
+                 # distinct words".
+  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # (lang_code udm, stored udm): the library's first Udmurt dictionary: lemmas
+  # with Proto-Permic etymons and the Russian and Turkic loan edges. Beside
+  # it: the Proto-Permic shelf (wiktionary-urj-prm-pro) sits one rung above.
+  # The WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -1,0 +1,19 @@
+wiktionary-ykg:   # 02-sources row 634
+  adapter: Nabu::Adapters::WiktionaryYkg
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 2,839 entries / 2,779 reflex rows
+                 # (2,779 etymon + 0 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-23 of the ykg split of the
+                 # 2026-10-30 extraction). 3 of the records are form-of only;
+                 # the family rule loads them. Upstream advertises "2,831
+                 # distinct words".
+  # English Wiktionary's test_the_second_entry_reads_with_its_gloss entries
+  # (lang_code ykg, stored ykg): the library's first Tundra (Northern)
+  # Yukaghir dictionary: a modern lexicon of a Siberian language, with
+  # Proto-Yukaghir etymons. Beside it: no Yukaghir material is held. The
+  # WiktionaryKaikki mold on the wiktextract route (the split of the shared
+  # dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 38 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 73 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -44,15 +44,50 @@ A source wears every desk it serves — these 38 answer this desk. Holdings are 
 | `uralex` | dictionary | attribution | wired · manual | 3,792 entries |
 | `westoldturkic` | dictionary | attribution | wired · manual | 480 entries |
 | `wiktextract` | feature module | attribution | wired · manual | nothing held yet |
+| `wiktionary-ain` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-arn` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-bnt-pro` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-bsk` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-cel-bry-pro` | dictionary | attribution | wired · manual | 741 entries |
 | `wiktionary-cel-pro` | dictionary | attribution | wired · manual | 1,613 entries |
+| `wiktionary-ckt` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-eu` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-euq-pro` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-hai` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-hu` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-ira-pro` | dictionary | attribution | wired · manual | 415 entries |
+| `wiktionary-itl` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-jpx-pro` | dictionary | attribution | wired · manual | 470 entries |
+| `wiktionary-jpx-ryu-pro` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-ket` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-kpv` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-mdf` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-mhr` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-mns-nor` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-myv` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-niv` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-poz-pro` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-qfa-yen-pro` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
+| `wiktionary-se` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-sit-pro` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-sjd` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-sje` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-smi-pro` | dictionary | attribution | wired · manual | 1,839 entries |
+| `wiktionary-smj` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-smn` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-sms` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-syd-pro` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-trk-pro` | dictionary | attribution | wired · manual | 1,151 entries |
+| `wiktionary-udm` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-urj-fin-pro` | dictionary | attribution | wired · manual | 3,188 entries |
+| `wiktionary-urj-prm-pro` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-urj-pro` | dictionary | attribution | wired · manual | 672 entries |
+| `wiktionary-xpm` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-ykg` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-yrk-tun` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-yux` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-zko` | dictionary | attribution | not yet wired | nothing held yet |
 | `wold` | dictionary | attribution | wired · manual | 64,289 entries |
 | `zhangrgyalrong` | dictionary | nc | wired · manual | 122 entries |
 

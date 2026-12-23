@@ -1,0 +1,18 @@
+wiktionary-sje:   # 02-sources row 659
+  adapter: Nabu::Adapters::WiktionarySje
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 531 entries / 503 reflex rows (503
+                 # etymon + 0 descendant), 303 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the sje split of the 2026-10-30
+                 # extraction). 1 of the records are form-of only; the family
+                 # rule loads them. Upstream advertises "530 distinct words".
+  # English Wiktionary's test_the_second_entry_reads_with_its_gloss entries
+  # (lang_code sje, stored sje): the library's first Pite Sámi dictionary:
+  # lemmas with Proto-Samic etymons. Beside it: the Proto-Samic shelf
+  # (wiktionary-smi-pro) sits one rung above. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

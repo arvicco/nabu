@@ -1,0 +1,20 @@
+wiktionary-urj-prm-pro:   # 02-sources row 629
+  adapter: Nabu::Adapters::WiktionaryUrjPrmPro
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 488 entries / 2,190 reflex rows
+                 # (248 etymon + 1,942 descendant), 0 glossless, 0 headwordless
+                 # skips (dry parse 2026-12-23 of the urj-prm-pro split of the
+                 # 2026-10-30 extraction). 4 of the records are form-of only;
+                 # the family rule loads them. Upstream advertises "450 distinct
+                 # words".
+  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # (lang_code urj-prm-pro, stored urj-prm-pro): a Proto-Permic reconstruction
+  # shelf: reconstructed headwords with Proto-Uralic etymons and descendant
+  # trees into Komi and Udmurt. Beside it: the Proto-Uralic shelf
+  # (wiktionary-urj-pro) sits one rung above. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

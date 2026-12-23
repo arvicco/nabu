@@ -1,0 +1,18 @@
+wiktionary-niv:   # 02-sources row 642
+  adapter: Nabu::Adapters::WiktionaryNiv
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 727 entries / 44 reflex rows (40
+                 # etymon + 4 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the niv split of the 2026-10-30
+                 # extraction). 25 of the records are form-of only; the family
+                 # rule loads them. Upstream advertises "696 distinct words".
+  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # (lang_code niv, stored niv): the library's first Nivkh dictionary rows: a
+  # modern lexicon of the isolate of the Amur and Sakhalin. Beside it: no
+  # Nivkh material is held. The WiktionaryKaikki mold on the wiktextract route
+  # (the split of the shared dump, no request of its own); CC BY-SA + GFDL →
+  # attribution.
+  sync_policy: manual

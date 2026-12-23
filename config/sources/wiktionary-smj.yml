@@ -1,0 +1,18 @@
+wiktionary-smj:   # 02-sources row 656
+  adapter: Nabu::Adapters::WiktionarySmj
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 970 entries / 740 reflex rows (740
+                 # etymon + 0 descendant), 99 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the smj split of the 2026-10-30
+                 # extraction). 99 of the records are form-of only; the family
+                 # rule loads them. Upstream advertises "948 distinct words".
+  # English Wiktionary's test_the_second_entry_reads_with_its_gloss entries
+  # (lang_code smj, stored smj): the library's first Lule Sámi dictionary:
+  # lemmas with Proto-Samic etymons. Beside it: the Proto-Samic shelf
+  # (wiktionary-smi-pro) sits one rung above. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

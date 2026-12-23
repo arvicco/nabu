@@ -20,7 +20,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these eighteen answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these twenty answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -40,7 +40,9 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 | `oncoj-lexicon` | dictionary | attribution | wired · frozen | 5,869 entries |
 | `robbeetstriangulation` | dictionary | attribution | wired · manual | 3,173 entries |
 | `unihan` | dictionary | open | wired · manual | 102,998 entries |
+| `wiktionary-ain` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-jpx-pro` | dictionary | attribution | wired · manual | 470 entries |
+| `wiktionary-jpx-ryu-pro` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `jpn` 455,208 · `zho` 430,294 · `lzh` 63,807 · `ojp` 11,413 · `tut` 3,173 · `jpx-pro` 470.

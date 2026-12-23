@@ -1,0 +1,18 @@
+wiktionary-qfa-yen-pro:   # 02-sources row 639
+  adapter: Nabu::Adapters::WiktionaryQfaYenPro
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [etym]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 184 entries / 1,720 reflex rows (28
+                 # etymon + 1,692 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the qfa-yen-pro split of the
+                 # 2026-10-30 extraction). Upstream advertises no per-language
+                 # page (below kaikki's listing threshold).
+  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # (lang_code qfa-yen-pro, stored qfa-yen-pro): a Proto-Yeniseian
+  # reconstruction shelf: reconstructed headwords with descendant trees into
+  # Ket, Yugh, Kott, Arin and Pumpokol. Beside it: no Yeniseian material is
+  # held. The WiktionaryKaikki mold on the wiktextract route (the split of the
+  # shared dump, no request of its own); CC BY-SA + GFDL → attribution.
+  sync_policy: manual

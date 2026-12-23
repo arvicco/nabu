@@ -19,7 +19,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 32 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 33 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -49,6 +49,7 @@ A source wears every desk it serves — these 32 answer this desk. Holdings are 
 | `viet-wikisource` | texts | attribution | wired · manual | 32 docs / 7,674 passages |
 | `wenhai` | dictionary | attribution | wired · manual | 3,085 entries |
 | `wiktionary-recon` | dictionary | attribution | wired · manual | 376,415 entries |
+| `wiktionary-sit-pro` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-tyz` | dictionary | attribution | wired · manual | 1,501 entries |
 | `wiktionary-vi` | dictionary | attribution | wired · manual | 52,107 entries |
 | `wiktionary-za` | dictionary | attribution | wired · manual | 3,577 entries |

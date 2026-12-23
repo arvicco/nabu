@@ -1,0 +1,20 @@
+wiktionary-okz:   # 02-sources row 623
+  adapter: Nabu::Adapters::WiktionaryOkz
+  adopted: "2026-12-23"
+  requires: [wiktextract]   # reads its language from the wiktextract split
+  axes: [sea]
+  wired: false   # until the first sync is verified.
+                 # EXPECT 1 dictionary doc → 510 entries / 618 reflex rows (213
+                 # etymon + 405 descendant), 0 glossless, 0 headwordless skips
+                 # (dry parse 2026-12-23 of the okz split of the 2026-10-30
+                 # extraction). 250 of the records are form-of only; the family
+                 # rule loads them. Upstream advertises "385 distinct words".
+  # English Wiktionary's test_a_descendant_tree_mints_its_reflex entries
+  # (lang_code okz, stored okz): the library's first Old Khmer dictionary
+  # rows: lemmas of the inscriptions with Sanskrit and Pali loan etymons,
+  # Proto-Austroasiatic and Proto-Mon-Khmer etymons, and descendant trees into
+  # Khmer, Thai and Lao. Beside it: the DHARMA Khmer inscriptions are held as
+  # text; no Old Khmer dictionary is held. The WiktionaryKaikki mold on the
+  # wiktextract route (the split of the shared dump, no request of its own);
+  # CC BY-SA + GFDL → attribution.
+  sync_policy: manual

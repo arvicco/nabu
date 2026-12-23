@@ -21,7 +21,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these six answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these eight answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -31,6 +31,8 @@ A source wears every desk it serves — these six answer this desk. Holdings are
 | `hmml-reading-room` | texts | attribution | wired · manual | 18,892 docs / 11,196 passages |
 | `theot` | texts | research_private | wired · manual | 170 docs / 31,558 passages |
 | `traces` | texts | nc | wired · manual | 15 docs / 75,436 passages |
+| `wiktionary-gez` | dictionary | attribution | not yet wired | nothing held yet |
+| `wiktionary-xsa` | dictionary | attribution | not yet wired | nothing held yet |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `gez` 42,687 · `syc` 8,212 · `ara` 2,960 · `ara-Syrc` 2,595 · `amh` 717 · `tir` 8 · `tig` 2 · `heb` 1.
 

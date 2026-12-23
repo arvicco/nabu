@@ -22,7 +22,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 52 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 53 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -73,6 +73,7 @@ A source wears every desk it serves — these 52 answer this desk. Holdings are 
 | `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `wellcome` | texts | open | wired · manual | 26,014 docs / 5,939,759 passages |
 | `wiktionary-ca` | dictionary | attribution | wired · manual | 198,685 entries |
+| `wiktionary-eu` | dictionary | attribution | not yet wired | nothing held yet |
 | `wiktionary-frm` | dictionary | attribution | wired · manual | 4,956 entries |
 | `wiktionary-fro` | dictionary | attribution | wired · manual | 9,280 entries |
 | `wiktionary-oc` | dictionary | attribution | wired · manual | 7,521 entries |
