@@ -283,7 +283,7 @@ Africa beyond the Egyptian and Ethiopic desks: the NEH Ajami collection's Hausa,
 
 The early vernaculars of the eastern Baltic shore, where the Reformation and the Counter-Reformation first put Baltic and Finnic languages into print: SENIE's Old Latvian (1507–1800 — the catechisms, Mancelius, Glück's Bible, the manuscript dictionaries), with the Old Literary Finnish and the Old Lithuanian, Old Prussian and Old Estonian shelves joining as their packets land.
 
-**Members** (20): `agricola`, `digar-corpora`, `erab`, `giellalt-corpus`, `giellalt-dicts`, `hgds`, `liv4ever`, `omagyar`, `senie`, `skvr`, `vakk`, `vks`, `vnsk`, `wiktionary-et`, `wiktionary-izh`, `wiktionary-krl`, `wiktionary-lud`, `wiktionary-vep`, `wiktionary-vot`, `wiktionary-vro`
+**Members** (21): `agricola`, `digar-corpora`, `erab`, `giellalt-corpus`, `giellalt-dicts`, `hgds`, `liv4ever`, `nytud-uralic`, `omagyar`, `senie`, `skvr`, `vakk`, `vks`, `vnsk`, `wiktionary-et`, `wiktionary-izh`, `wiktionary-krl`, `wiktionary-lud`, `wiktionary-vep`, `wiktionary-vot`, `wiktionary-vro`
 
 ### uralic
 
@@ -291,7 +291,7 @@ The early vernaculars of the eastern Baltic shore, where the Reformation and the
 
 The Uralic family whole, Finnic and Saami to Hungarian, Mordvin, Permic, Ob-Ugric and Samoyedic. It opens on the held Finnic shelves (VKS's Old Literary Finnish of 1543–1810, VAKK's Old Written Estonian, the Estonian books of DIGAR in uncorrected OCR, the Estonian Wiktionary) and the comparative layer (UraLex's basic-vocabulary cognate sets; the Proto-Uralic, Proto-Finnic and Proto-Saami Wiktionary shelves; the West Old Turkic loans into Hungarian). The Old Hungarian codices, the Finnic folk poetry, the small Finnic languages, the Saami, Mordvin, Permic, Mari, Ob-Ugric and Samoyedic corpora and the Uralic treebanks join as their packets land. Where a language has little written history, modern fieldwork documentation is in scope, its recording period stated.
 
-**Members** (39): `agricola`, `digar-corpora`, `erab`, `giellalt-corpus`, `giellalt-dicts`, `hgds`, `liv4ever`, `omagyar`, `skvr`, `ud`, `uralex`, `vakk`, `vks`, `vnsk`, `westoldturkic`, `wiktionary-et`, `wiktionary-hu`, `wiktionary-izh`, `wiktionary-kpv`, `wiktionary-krl`, `wiktionary-lud`, `wiktionary-mdf`, `wiktionary-mhr`, `wiktionary-mns-nor`, `wiktionary-myv`, `wiktionary-se`, `wiktionary-sjd`, `wiktionary-sje`, `wiktionary-smi-pro`, `wiktionary-smj`, `wiktionary-smn`, `wiktionary-sms`, `wiktionary-udm`, `wiktionary-urj-fin-pro`, `wiktionary-urj-pro`, `wiktionary-vep`, `wiktionary-vot`, `wiktionary-vro`, `wiktionary-yrk-tun`
+**Members** (45): `agricola`, `digar-corpora`, `erab`, `giellalt-corpus`, `giellalt-dicts`, `hgds`, `inel-enets`, `inel-kamas`, `inel-nenets`, `inel-nganasan`, `inel-selkup`, `liv4ever`, `nytud-uralic`, `omagyar`, `skvr`, `ud`, `uralex`, `vakk`, `vks`, `vnsk`, `westoldturkic`, `wiktionary-et`, `wiktionary-hu`, `wiktionary-izh`, `wiktionary-kpv`, `wiktionary-krl`, `wiktionary-lud`, `wiktionary-mdf`, `wiktionary-mhr`, `wiktionary-mns-nor`, `wiktionary-myv`, `wiktionary-se`, `wiktionary-sjd`, `wiktionary-sje`, `wiktionary-smi-pro`, `wiktionary-smj`, `wiktionary-smn`, `wiktionary-sms`, `wiktionary-udm`, `wiktionary-urj-fin-pro`, `wiktionary-urj-pro`, `wiktionary-vep`, `wiktionary-vot`, `wiktionary-vro`, `wiktionary-yrk-tun`
 
 ### pacific
 

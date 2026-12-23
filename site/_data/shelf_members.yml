@@ -161,6 +161,12 @@ uralic:
   - giellalt-corpus
   - hgds
   - omagyar
+  - nytud-uralic
+  - inel-kamas
+  - inel-nenets
+  - inel-enets
+  - inel-nganasan
+  - inel-selkup
 chinese:
   - kanripo
   - cbeta

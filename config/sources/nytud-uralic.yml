@@ -3,7 +3,7 @@ nytud-uralic:   # 02-sources row 676
   adopted: "2026-12-23"
   # baltic: the desk that holds the Uralic sources today (vks, vakk); moves
   # with the Uralic desk when that axis is minted.
-  axes: [baltic]
+  axes: [baltic, uralic]
   wired: false   # flip after the first real sync is verified
   sync_policy: manual   # a finished project's files (2017); re-fetch on a phase's word
   index_policy: inline   # inline because: 40 texts, about 2,400 sentence passages
