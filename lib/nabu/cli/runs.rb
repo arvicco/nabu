@@ -118,32 +118,44 @@ module Nabu
       overlap table with its own kind; its log sits beside its card.
 
       The owner — a command typed at a terminal — starts any of them. The
-      loop (no terminal, or NABU_RUN_BY=loop) starts one only under an
-      approval in force for exactly that kind and scope, when the run as
-      priced and measured now fits inside what the approval has left; the
-      runner then holds it to the approval's limits and stops it cleanly
-      at one. Holding none, the loop's start files a numbered REQUEST
-      instead — given --why "one line" and the limit it asks (--hours N,
-      and for embed / lemma --passages, --bytes, --share PCT --of
-      unembedded): the price computed now is recorded with it, nothing
-      starts, and the owner answers `bin/nabu yes N` or `bin/nabu no N`.
+      loop (no terminal, or NABU_RUN_BY=loop) starts one under an answered
+      run request for exactly that kind and scope; holding none, the TOOL
+      decides by the ask rule (`nabu runs price` shows it): the job is
+      priced now from the library's own timing records (a load: a
+      time-boxed parse sample and the ledger's rates); priced under the
+      #{Nabu::Ops::RunPricing::ASK_LINE / 60}-minute line it starts as the loop's own run, stopped cleanly at
+      #{Nabu::Ops::RunPricing::LIMIT_FACTOR}x its price (#{Nabu::Ops::RunPricing::LIMIT_FLOOR / 60} minutes at least); priced over it, the start files
+      a run request instead — given --what (what the job is) and
+      --follows (what follows it by itself; "nothing" is an answer) —
+      with the estimate, its basis, the limit and why it is asked, and
+      nothing starts; the owner answers `bin/nabu yes NAME` or
+      `bin/nabu no NAME`. --hours may lower the limit, never raise it
+      past #{Nabu::Ops::RunPricing::LIMIT_FACTOR}x the price.
 
       Examples:
         nabu runs start crawl wellcome
         nabu runs start load wellcome
         nabu runs start embed corpus
         nabu runs start 20261120T120000Z-load-wellcome-queued
-        nabu runs start load wellcome --why "the crawl added 400 payloads" --hours 2
+        nabu runs start load skvr --what "First load of SKVR: 89,247 songs" \
+          --follows "a search probe, then the source is wired" --queue-row ROW
     HELP
-    option :why, type: :string, banner: "TEXT", desc: "The loop's one line of reason, filed with its request"
-    option :hours, type: :numeric, banner: "N", desc: "The loop's request: elapsed hours asked"
-    option :passages, type: :numeric, banner: "N", desc: "The loop's request: passages asked (embed, lemma)"
+    option :what, type: :string, banner: "TEXT", desc: "The loop's request: what the job is (required to ask)"
+    option :follows, type: :string, banner: "TEXT",
+                     desc: "The loop's request: what follows it by itself (required to ask; \"nothing\" allowed)"
+    option :queue_row, type: :string, banner: "ROW", desc: "The loop's request: the queue row it serves"
+    option :decision, type: :string, banner: "ITEM", desc: "The loop's request: the decision item it relates to"
+    option :basket, type: :string, banner: "LABEL", desc: "The loop's request: a basket of alike jobs (LABEL-DAY)"
+    option :hours, type: :numeric, banner: "N",
+                   desc: "The limit in hours: may lower the rule's (3x the price), never raise it"
+    option :passages, type: :numeric, banner: "N",
+                      desc: "load: its passages when the parse cannot be measured; embed, lemma: a passages limit"
     option :bytes, type: :numeric, banner: "N", desc: "The loop's request: store growth asked (embed, lemma, reuse)"
     option :share, type: :numeric, banner: "PCT", desc: "The loop's request: a percent of the whole named by --of"
     option :of, type: :string, banner: "WHOLE", desc: "The whole a --share is of (embed: unembedded)"
     def start(*args)
       control = long_run_control
-      request = Nabu::Ops::LongRuns::Request.new(why: options[:why], limits: limits_option)
+      request = run_request
       case args
       in [ref]
         card = find_card(ref, "start")
@@ -159,6 +171,37 @@ module Nabu
     rescue Nabu::Ops::LongRuns::Refused, Nabu::Ops::RunCards::Error, Nabu::Ops::RunApprovals::Refused,
            Nabu::Ops::RunApprovals::Error => e
       raise Thor::Error, "runs start refused — #{e.message}"
+    end
+
+    desc "price KIND SCOPE", "The price of a long run now, its limit, and whether a loop start would ask"
+    long_desc <<~HELP, wrap: false
+      Prices a job exactly as a loop start would (the ask rule,
+      architecture §20), reading only: the stage-timings ledger's rate
+      table, the source's last sync and — for a load — a discover of its
+      fetched tree and a parse sample time-boxed at #{Nabu::Ops::RunPricing::SAMPLE_SECONDS} s. Prints the
+      estimate and its basis, what the job changes, the limit it would be
+      stopped at, and whether the loop's start would run without asking
+      or file a request. Writes nothing.
+
+      --rates prints the rate table too; --passages N prices a load whose
+      parse cannot be measured.
+
+      Examples:
+        nabu runs price load skvr
+        nabu runs price load ud --json
+        nabu runs price crawl wellcome --rates
+    HELP
+    option :rates, type: :boolean, default: false, desc: "Print the rate table the price reads"
+    option :passages, type: :numeric, banner: "N", desc: "A load's passages when the parse cannot be measured"
+    option :json, type: :boolean, default: false, desc: "Machine-readable output"
+    def price(kind, scope)
+      quote = long_run_control.quote(kind: kind, scope: scope,
+                                     request: Nabu::Ops::LongRuns::Request.new(passages: options[:passages]))
+      return say(JSON.pretty_generate(price_json(kind, scope, quote))) if options[:json]
+
+      price_lines(kind, scope, quote).each { |line| say line }
+    rescue Nabu::Ops::LongRuns::Refused => e
+      raise Thor::Error, "runs price: #{e.message}"
     end
 
     desc "stop ID", "Stop a live long run, cancel a queued one, or close one that died"
@@ -531,6 +574,49 @@ module Nabu
                                             share_of: options[:of])
       end
 
+      # The loop's flags as a LongRuns::Request.
+      def run_request
+        Nabu::Ops::LongRuns::Request.new(what: options[:what], follows: options[:follows],
+                                         queue_row: options[:queue_row], decision: options[:decision],
+                                         basket: options[:basket], passages: options[:passages],
+                                         limits: limits_option)
+      end
+
+      def price_lines(kind, scope, quote)
+        price = quote[:price]
+        decision = quote[:decision]
+        lines = ["#{kind} #{scope}: #{price.priced? ? "~#{span(price.seconds)}" : 'no price'} — #{price.note}"]
+        lines << "changes: #{changes_words(price.changes)}" if price.changes && !price.changes.empty?
+        lines << (quote[:limit] ? "limit: #{span(quote[:limit])} — #{quote[:limit_reason]}" : "limit: given by --hours")
+        lines << if decision.ask
+                   "a loop start: ASKS — #{decision.why} (it files a run request; --what and --follows required)"
+                 else
+                   "a loop start: runs without asking — #{decision.why}"
+                 end
+        lines.concat(quote[:rates].lines) if options[:rates]
+        lines
+      end
+
+      def changes_words(changes)
+        parts = []
+        parts << "#{Nabu::Eta.commas(changes['documents'])} documents" if changes["documents"]
+        parts << "~#{Nabu::Eta.commas(changes['passages'])} passages" if changes["passages"]
+        parts << "~#{Nabu::Eta.commas(changes['remaining'])} items to fetch" if changes["remaining"]
+        parts << "disk ~#{format('%.1f', changes['disk_bytes'] / 1e9)} GB" if changes["disk_bytes"]
+        parts << changes["note"] if changes["note"]
+        parts.join(" · ")
+      end
+
+      def price_json(kind, scope, quote)
+        price = quote[:price]
+        decision = quote[:decision]
+        { "kind" => kind, "scope" => scope, "estimate_seconds" => price.seconds, "basis" => price.note,
+          "whole_index" => price.whole_index, "changes" => price.changes, "limit_seconds" => quote[:limit],
+          "limit_reason" => quote[:limit_reason], "asks" => decision.ask, "why" => decision.why,
+          "ask_line_seconds" => Nabu::Ops::RunPricing::ASK_LINE, "phase_budget_seconds" => decision.budget,
+          "tally_seconds" => decision.tally, "rates" => quote[:rates].to_json_h }
+      end
+
       def cardless_trickles(live)
         alive = self.class.control_seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
         dir = File.join(Nabu::Config.load.local_dir, Nabu::Ops::Trickle::DIRNAME)
@@ -578,7 +664,7 @@ module Nabu
          ["started", stamp(card.started_at) || "—"],
          ["heartbeat", "#{stamp(card.heartbeat_at)}#{heartbeat_note(card)}"],
          ["finished", stamp(card.finished_at) || "—"], ["exit status", card.exit_status.nil? ? "—" : card.exit_status],
-         ["price", price(card)], ["started by", card.started_by || "—"],
+         ["price", price_text(card)], ["started by", card.started_by || "—"],
          ["approval", card.approval || "—"], *(card.note ? [["note", card.note]] : []), ["log", card.log || "—"],
          ["result", card.result || "—"], ["card", card.path]]
       end
@@ -590,7 +676,7 @@ module Nabu
           "#{span(card.heartbeat_every * Nabu::Ops::RunCards::STALL_FACTOR)} of silence)"
       end
 
-      def price(card)
+      def price_text(card)
         if card.price_seconds.nil?
           return card.price_note.to_s.start_with?("unpriced") ? card.price_note : "unpriced (never reads overrun)"
         end

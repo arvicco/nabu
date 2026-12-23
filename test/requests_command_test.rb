@@ -131,6 +131,101 @@ class RequestsCommandTest < Minitest::Test
     ENV[name] = original
   end
 
+  # -- requests reprice (the ask rule's prices on the asked cards) ------------------
+
+  # The pricer `reprice` reads, planted: +seconds+ by scope.
+  class PlantedPricer
+    def initialize(seconds) = @seconds = seconds
+
+    def price(kind:, scope:, passages: nil)
+      seconds = @seconds.fetch(scope)
+      Nabu::Ops::RunPricing::Price.new(seconds: seconds, note: "planted price of #{kind} #{scope}",
+                                       changes: { "passages" => passages || 1_000, "disk_bytes" => 900_000 })
+    end
+
+    def rates = Nabu::Ops::RunPricing::RateTable.from(nil, today: Date.new(2026, 12, 23))
+  end
+
+  def with_pricer(seconds)
+    original = Nabu::RunsCLI.control_seams
+    Nabu::RunsCLI.control_seams = { pricer: PlantedPricer.new(seconds) }
+    yield
+  ensure
+    Nabu::RunsCLI.control_seams = original
+  end
+
+  def snapshot(dir) = Dir.glob(File.join(dir, "*.yml")).to_h { |path| [File.basename(path), File.binread(path)] }
+
+  # reprice rewrites the estimate, basis, changes and limit on ASKED cards
+  # only and never changes a state; a card the price now puts under the
+  # line stays asked and says why; the limit asked at filing is kept.
+  def test_reprice_rewrites_asked_cards_only_and_never_a_state
+    over = RunRequestSeed.ask!(gateway, kind: "load", scope: "erab", hours: 2)
+    under = RunRequestSeed.ask!(gateway, kind: "load", scope: "vnsk", hours: 2)
+    ended = RunRequestSeed.ask!(gateway, kind: "load", scope: "ud", hours: 2)
+    gateway.withdraw!(ended.name, reason: "moot", started_by: "loop", terminal: false)
+    before = File.binread(gateway.find("ud").path)
+
+    out, err, status = with_pricer("erab" => 4_020.0, "vnsk" => 1_283.0) { run_cli(%w[requests reprice]) }
+    assert_nil status, err
+    assert_match(/^erab: ~1h07m, limit 3h30m — priced 1h07m, over the 30m line; the phase budget for longer jobs is 0$/,
+                 out)
+    assert_match(/^vnsk: ~21m23s, limit 1h15m — priced under the line today \(~21m23s\); kept because the owner /,
+                 out)
+    assert_match(/^register not rendered: no `boards.run_requests`/, out)
+
+    erab = gateway.find(over.name)
+    assert_equal ["asked", 4_020.0, "planted price of load erab", 12_600.0, 900_000, 10],
+                 [erab.state, erab.estimate_seconds, erab.basis, erab.limit_seconds, erab.changes["disk_bytes"],
+                  erab.changes["documents"]]
+    assert_match(/\A3× the estimate of 1h07m, rounded up to 3h30m; /, erab.limit_reason)
+    assert_equal [1, false], erab.priced.values_at("rule_version", "under_line")
+    assert_equal ["limit at filing: 2h, three times the estimate"], erab.reconstructed
+    vnsk = gateway.find(under.name)
+    assert_equal ["asked", true], [vnsk.state, vnsk.priced["under_line"]]
+    assert_equal before, File.binread(gateway.find("ud").path), "an ended card is never touched"
+
+    with_pricer("erab" => 4_020.0, "vnsk" => 1_283.0) { run_cli(%w[requests reprice]) }
+    assert_equal ["limit at filing: 2h, three times the estimate"], gateway.find(over.name).reconstructed,
+                 "a second reprice adds nothing but the priced stamp"
+  end
+
+  # On a copy of the real records (migrated as the main session will): the
+  # four asked cards are re-priced, the twelve ended ones keep every byte,
+  # and every state stays as it was.
+  def test_reprice_on_a_copy_of_the_real_cards
+    skip "restricted fixture absent (public clone)" unless Nabu::TestSupport.local_fixtures?("run-requests-2026-12-23")
+
+    require "nabu/ops/run_request_migration"
+    real = Nabu::TestSupport.local_fixtures("run-requests-2026-12-23")
+    migration_dir = Nabu::Ops::RunRequestMigration.old_dir(@config.local_dir)
+    FileUtils.mkdir_p(File.dirname(migration_dir))
+    FileUtils.cp_r(File.join(real, "run_approvals"), migration_dir)
+    FileUtils.cp_r(File.join(real, "runs"), File.join(@config.local_dir, "runs"))
+    _out, err, status = run_cli(["requests", "migrate", "--supplement", File.join(real, "supplement.yml")])
+    assert_nil status, err
+    before = snapshot(A.dir(@config.local_dir))
+
+    prices = { "skvr" => 1_519.0, "erab" => 4_020.0, "giellalt-corpus" => 1_320.0, "vnsk" => 1_283.0 }
+    out, err, status = with_pricer(prices) { run_cli(%w[requests reprice]) }
+    assert_nil status, err
+    after = snapshot(A.dir(@config.local_dir))
+    changed = after.keys.reject { |name| after[name] == before[name] }.sort
+    assert_equal %w[erab.yml giellalt-corpus.yml skvr.yml vnsk.yml], changed, out
+    cards = gateway.all
+    assert_equal [4, 12], [cards.count(&:asked?), cards.count(&:ended?)]
+    expected = { "skvr" => [5_400.0, true], "erab" => [12_600.0, false], "giellalt-corpus" => [4_500.0, true],
+                 "vnsk" => [4_500.0, true] }
+    expected.each do |name, (limit, under)|
+      card = gateway.find(name)
+      assert_equal [limit, under, "limit at filing: 2h, asked by the loop"],
+                   [card.limit_seconds, card.priced["under_line"], card.reconstructed.last], name
+      assert card.changes["disk_bytes"], "#{name}: the disk figure is written"
+    end
+    assert_equal "priced under the line today (~25m19s); kept because the owner has not answered",
+                 gateway.find("skvr").why_asked
+  end
+
   def run_cli(argv)
     original = Nabu::Config.method(:load)
     config = @config

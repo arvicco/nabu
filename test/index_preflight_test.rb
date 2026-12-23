@@ -60,6 +60,7 @@ class IndexPreflightTest < Minitest::Test
   # A sync's slice size is set by its parse: the sync preflight never
   # quotes the slice's last run as this run's price.
   def test_a_sync_plan_says_its_slice_is_unknown_until_parsed
+    rowed("pap", "fts_append", 34, rows: 5_000)
     record("pap", "index_slice", 34)
     record("pap", "fts_merge", 6)
     lines = Preflight.lines(Preflight.plan(@ledger, slug: "pap", until_parsed: true))
@@ -68,10 +69,40 @@ class IndexPreflightTest < Minitest::Test
                  lines.first)
     refute_match(/predicted/, lines.first)
     assert(lines.any? { |line| line.include?("index_slice (pap): 34.0s — unknown until parsed") }, lines.inspect)
+    assert(lines.any? { |line| line.include?("(it wrote 5,000 rows, fts_append)") }, lines.inspect)
     assert(lines.any? { |line| line.include?("fts_merge (pap): 6.0s — last run, not scaled") }, lines.inspect)
   end
 
+  def rowed(scope, stage, seconds, rows:, at: Time.now)
+    Nabu::Store::StageTimings.record!(@ledger, kind: "sync", scope: scope, stage: stage, seconds: seconds, rows: rows,
+                                               at: at)
+  end
+
+  # The oracc refusal of 2026-12-23: the sync preflight refused `sync
+  # oracc --parse-only` on its slice's last timing — 32m16s, a whole-slice
+  # rewrite of 2026-09-26 that recorded no rows written — though the index
+  # now writes document by document. A slice timing with no row-counted
+  # write beside it is no figure: planned at zero, said so, never refused.
+  def test_a_slice_timing_with_no_rows_written_beside_it_is_no_price
+    september = Time.new(2026, 9, 26, 13, 1, 58)
+    Nabu::Store::StageTimings.record!(@ledger, kind: "sync", scope: "oracc", stage: "index_slice", seconds: 1936.4,
+                                               at: september)
+    Nabu::Store::StageTimings.record!(@ledger, kind: "sync", scope: "oracc", stage: "postings_swaps", seconds: 0.7,
+                                               at: september)
+    rowed("other", "fts_append", 600, rows: 3_000_000, at: september) # another source's write is not beside it
+    plan = Preflight.plan(@ledger, slug: "oracc", until_parsed: true)
+
+    assert_in_delta 0.7, plan.total
+    assert_nil Preflight.check!(plan, accept_long: false), "a September figure never refuses the sync"
+    lines = Preflight.lines(plan)
+    assert(lines.any? do |line|
+      line.include?("index_slice (oracc): 0.0s — not priced — its last timing (32m16s, 2026-09-26) recorded no rows " \
+                    "written (an older write grain); this run's rows are unknown until parsed")
+    end, lines.inspect)
+  end
+
   def test_a_sync_plan_past_the_budget_refuses_on_the_last_runs_figure_said_so
+    rowed("pap", "fts_rewrite", 16 * 60, rows: 2_000_000)
     record("pap", "index_slice", 16 * 60)
     plan = Preflight.plan(@ledger, slug: "pap", until_parsed: true)
 

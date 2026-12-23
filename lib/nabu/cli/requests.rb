@@ -143,6 +143,49 @@ module Nabu
       raise Thor::Error, "requests gate: #{e.message}"
     end
 
+    desc "reprice", "Re-price every asked request by the ask rule now (the loop): estimate, basis, limit, disk"
+    long_desc <<~HELP, wrap: false
+      For every request still ASKED, prices the job now exactly as a loop
+      start would (`nabu runs price`: the ledger's rate table, the last
+      sync, a discover and a time-boxed parse sample) and writes on the
+      card its estimate, the basis, what it changes (with the disk
+      figure), the limit (#{Nabu::Ops::RunPricing::LIMIT_FACTOR}x the estimate, #{Nabu::Ops::RunPricing::LIMIT_FLOOR / 60} minutes at least — a limit
+      the loop asked at filing is kept under "reconstructed"), why it is
+      asked, and when it was priced; then renders the register once.
+
+      It never changes a state, withdraws, answers or starts anything: a
+      card the price now puts under the line stays asked and says
+      "priced under the line today; kept because the owner has not
+      answered". A card that cannot be priced is left as it was, the line
+      saying why. Anyone may run it: it only re-describes.
+    HELP
+    def reprice
+      config = Nabu::Config.load
+      gateway = run_requests
+      control = reprice_control(config)
+      asked = gateway.all.select(&:asked?)
+      return say("requests reprice: no asked request") if asked.empty?
+
+      at = Time.now.utc
+      fields = {}
+      asked.each do |card|
+        quote = control.quote(kind: card.kind, scope: card.scope,
+                              request: Nabu::Ops::LongRuns::Request.new(passages: card_passages(card)))
+        limit = quote[:limit] || card.limit_seconds
+        fields[card.name] = Nabu::Ops::RunPricing.card_fields(
+          price: quote[:price], decision: quote[:decision], limit: limit,
+          limit_reason: quote[:limit] ? quote[:limit_reason] : card.limit_reason, at: at
+        )
+      rescue Nabu::Ops::LongRuns::Refused => e
+        say "#{card.name}: not repriced — #{e.message}"
+      end
+      cards, register = gateway.reprice!(fields)
+      cards.each { |card| say reprice_line(card) }
+      say register
+    rescue Nabu::Ops::RunApprovals::Error => e
+      raise Thor::Error, "requests reprice: #{e.message}"
+    end
+
     desc "board PATH", "Set the register file's path in the settings overlay (boards.run_requests)"
     long_desc <<~HELP, wrap: false
       Writes the one key boards.run_requests in local/config/settings.yml
@@ -166,6 +209,29 @@ module Nabu
       def run_requests
         alive = self.class.seams.fetch(:alive) { Nabu::ProcessProbe.method(:alive?) }
         Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(Nabu::Config.load.local_dir), alive: alive)
+      end
+
+      # The pricer behind `reprice`: the long-run control's quote (the
+      # suite plants its seams through RunsCLI.control_seams).
+      def reprice_control(config)
+        require_relative "../ops/long_runs"
+        require_relative "../source_registry"
+        seams = defined?(Nabu::RunsCLI) ? Nabu::RunsCLI.control_seams : {}
+        Nabu::Ops::LongRuns::Control.new(config: config, registry: Nabu::SourceRegistry.load(config.sources_path),
+                                         cards: Nabu::Ops::LongRuns.cards(config.local_dir), out: $stdout,
+                                         **seams.slice(:pricer, :alive, :ledger, :budget))
+      end
+
+      # A card's passage count, when it carries one (a load whose parse
+      # cannot be measured is priced over it).
+      def card_passages(card)
+        value = card.changes["passages"]
+        value.is_a?(Numeric) ? value : nil
+      end
+
+      def reprice_line(card)
+        estimate = card.estimate_seconds ? "~#{Nabu::Eta.format_seconds(card.estimate_seconds)}" : "no price"
+        "#{card.name}: #{estimate}, limit #{Nabu::Eta.format_seconds(card.limit_seconds)} — #{card.why_asked}"
       end
 
       def supplement

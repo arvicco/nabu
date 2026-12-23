@@ -77,20 +77,24 @@ A start counts as the owner's only when it is typed at a terminal (its
 standard input is one). Anything else — an agent's shell, a `!` command
 in a chat window, a scheduled job — is the loop, and `NABU_RUN_BY=loop`
 declares the loop from a terminal too (it can only lower, never raise).
-The owner starts any crawl. The loop starts one only under a run request
-the owner answered yes for exactly that source; holding none, its start
-files a **run request** (named by its job, `crawl-wellcome`) instead and
-starts nothing:
+The owner starts any crawl. The loop starts one under a run request
+the owner answered yes for exactly that source; holding none, the tool
+prices the crawl (each lane's remaining items × the pace of its last
+slice, else its declared delay — `bin/nabu runs price crawl wellcome`
+shows it): priced under half an hour it starts as the loop's own run;
+priced over it, its start files a **run request** (named by its job,
+`crawl-wellcome`) instead and starts nothing:
 
 ```sh
-bin/nabu runs start crawl wellcome --why "the next 2,000 titles for the Latin desk" --hours 24
+bin/nabu runs start crawl wellcome --what "the next 2,000 titles for the Latin desk" \
+  --follows "the crawl loads what it fetched by itself"
 ```
 
-EXPECT (exit nonzero; nothing started):
-
-```
-runs start: not started — crawl wellcome is over the line; filed run request crawl-wellcome: limit 24h elapsed, price now unpriced — a crawl runs at its declared pace; the owner answers at a terminal: bin/nabu yes crawl-wellcome (or bin/nabu no crawl-wellcome)
-```
+EXPECT (exit nonzero; nothing started): one line beginning
+`runs start: not started — crawl wellcome is over the line; filed run
+request crawl-wellcome: estimate ~…`, then the limit (3× the estimate)
+and why it is asked, ending `the owner answers at a terminal: bin/nabu
+yes crawl-wellcome (or bin/nabu no crawl-wellcome)`.
 
 The owner answers in two words, at a terminal: `bin/nabu yes
 crawl-wellcome` (or `bin/nabu yes crawl-wellcome --hours 48` for another

@@ -117,10 +117,10 @@ class AnswersCommandTest < Minitest::Test
   end
 
   def test_no_refuses_an_asked_request_and_cancels_a_running_one
-    ask("erab", queue_row: "Q760")
+    ask("erab", queue_row: "row-12")
     out, err, status = with_seams { run_cli(%w[no erab]) }
     assert_nil status, err
-    assert_equal "Refused erab: nothing runs; the source stays fetched and unloaded, on queue row Q760.\n", out
+    assert_equal "Refused erab: nothing runs; the source stays fetched and unloaded, on queue row row-12.\n", out
     assert_equal "refused", gateway.find("erab").outcome
 
     ask("skvr")

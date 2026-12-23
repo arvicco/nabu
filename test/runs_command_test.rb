@@ -171,7 +171,7 @@ class RunsCommandTest < Minitest::Test
 
   # The detach is the suite's seam (never a real child): the spawner
   # records, the probe says the "child" lives.
-  def with_control_seams(spawned)
+  def with_control_seams(spawned, pricer: nil)
     original = Nabu::RunsCLI.control_seams
     alive = ->(pid) { [Process.pid, 777].include?(pid) }
     Nabu::RunsCLI.control_seams = {
@@ -179,11 +179,56 @@ class RunsCommandTest < Minitest::Test
         spawned << [script, args, log]
         777
       },
-      alive: alive, sleeper: ->(_) {}, signal: ->(_sig, _pid) {}
+      alive: alive, sleeper: ->(_) {}, signal: ->(_sig, _pid) {}, **(pricer ? { pricer: pricer } : {})
     }
     yield
   ensure
     Nabu::RunsCLI.control_seams = original
+  end
+
+  # The ask rule's pricer, planted: every job priced +seconds+.
+  class FixedPricer
+    def initialize(seconds)
+      @seconds = seconds
+    end
+
+    def price(kind:, scope:, passages: nil)
+      Nabu::Ops::RunPricing::Price.new(seconds: @seconds, note: "planted price of #{kind} #{scope}",
+                                       changes: { "documents" => 3, "passages" => passages || 300 })
+    end
+
+    def rates = Nabu::Ops::RunPricing::RateTable.from(nil, today: Date.new(2026, 12, 23))
+  end
+
+  # `runs price`: the price, the limit and whether a loop start would ask —
+  # read-only, in words and as JSON.
+  def test_runs_price_says_the_price_the_limit_and_whether_the_loop_would_ask
+    with_cards_env do |config, cards|
+      with_source(config)
+      with_control_seams([], pricer: FixedPricer.new(2_400)) do
+        out, err, status = with_config(config) { run_cli(%w[runs price load corpus --rates]) }
+        assert_nil status, err
+        lines = out.lines.map(&:chomp)
+        assert_equal "load corpus: ~40m — planted price of load corpus", lines[0]
+        assert_equal "changes: 3 documents · ~300 passages", lines[1]
+        assert_equal "limit: 2h — 3× the estimate of 40m; the run is stopped cleanly there", lines[2]
+        assert_equal "a loop start: ASKS — priced 40m, over the 30m line; the phase budget for longer jobs is 0 " \
+                     "(it files a run request; --what and --follows required)", lines[3]
+        assert_match(/\Arate table of 2026-12-23: no sync of 100,000\+ indexed passages on record\z/, lines[4])
+
+        out, err, status = with_config(config) { run_cli(%w[runs price load corpus --json]) }
+        assert_nil status, err
+        body = JSON.parse(out)
+        assert_equal [2_400.0, 7_200, true, 1_800, 0], body.values_at("estimate_seconds", "limit_seconds", "asks",
+                                                                      "ask_line_seconds", "phase_budget_seconds")
+      end
+      with_control_seams([], pricer: FixedPricer.new(600)) do
+        out, = with_config(config) { run_cli(%w[runs price load corpus]) }
+        assert_match(/^a loop start: runs without asking — priced under the line \(~10m\)$/, out)
+        assert_match(/^limit: 30m — 3× the estimate of 10m; the run is stopped cleanly there$/, out)
+      end
+      assert_empty cards.all, "pricing writes no card"
+    end
   end
 
   def with_source(config, policy: "deferred")
@@ -225,7 +270,9 @@ class RunsCommandTest < Minitest::Test
           assert_equal 1, status
           assert_match(/\Aruns start refused — long runs are started by the owner; the loop starts one over the line /,
                        err)
-          assert_match(/none is answered for load corpus .* — to ask the owner, repeat the start with --why/, err)
+          assert_match(/none is answered for load corpus .* — first load: no rate table — .*: to ask the owner, /,
+                       err)
+          assert_match(/with --what "what the job is" and --follows "what follows it by itself" and --hours N /, err)
         end
       end
       assert_empty spawned
@@ -250,13 +297,16 @@ class RunsCommandTest < Minitest::Test
     with_cards_env do |config, cards|
       with_source(config)
       spawned = []
-      with_control_seams(spawned) do
+      with_control_seams(spawned, pricer: FixedPricer.new(3_600)) do
         with_terminal(false) do
           _out, err, status = with_config(config) do
-            run_cli(["runs", "start", "load", "corpus", "--why", "the crawl added 400 payloads", "--hours", "2"])
+            run_cli(["runs", "start", "load", "corpus", "--what", "the crawl added 400 payloads", "--follows",
+                     "nothing", "--hours", "2"])
           end
           assert_equal 1, status
-          assert_match(/\Aruns start: not started — load corpus is over the line; filed run request corpus: limit 2h /,
+          assert_match(/\Aruns start: not started — load corpus is over the line; filed run request corpus: estimate /,
+                       err)
+          assert_match(/; limit 2h elapsed — asked by the loop: under the 3× limit of 3h; priced 1h, over the 30m /,
                        err)
           assert_match(%r{; the owner answers at a terminal: bin/nabu yes corpus \(or bin/nabu no corpus\)$}, err)
           _out, err, status = with_config(config) { run_cli(%w[yes corpus]) }

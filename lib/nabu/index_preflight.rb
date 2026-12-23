@@ -474,10 +474,54 @@ module Nabu
       unknown = until_parsed && unit.nil?
       rows = stages.filter_map do |stage|
         last = Store::StageTimings.last(ledger, kind: "sync", scope: slug, stage: stage)
-        basis = unknown && stage == SLICE_STAGE ? UNTIL_PARSED : LAST_RUN
-        Stage.new(scope: slug, stage: stage, seconds: last[:seconds].to_f, basis: basis) if last
+        next unless last
+        next unparsed_slice(ledger, slug, last) if unknown && stage == SLICE_STAGE
+
+        Stage.new(scope: slug, stage: stage, seconds: last[:seconds].to_f, basis: LAST_RUN)
       end
       Plan.new(slug: slug, stages: [unit, *rows].compact, until_parsed: unknown)
+    end
+
+    # The write units that ledger the rows they wrote (Indexer's
+    # fts_append / fts_rewrite, timed INSIDE the slice stage).
+    ROWED_UNITS = %w[fts_append fts_rewrite].freeze
+
+    # const: seconds between a slice timing and the row-counted unit timed inside it
+    UNIT_BESIDE = 120
+
+    # == A slice timing is a figure only beside the rows it wrote
+    #
+    # MEASURED 2026-12-23: `sync oracc --parse-only` was refused on its
+    # slice's last timing — 32m16s, a whole-slice rewrite of 2026-09-26 —
+    # though the index now writes document by document; the run it fronted
+    # appended in 43 s. The slice timing carries no row count; the write
+    # unit timed inside it does (fts_append: rows written; fts_rewrite:
+    # written + deleted). So the sync preflight reads the slice's last
+    # timing only when a row-counted unit was timed beside it (the same
+    # run) — the line then names those rows; a slice timing with no rows
+    # beside it is an older write grain and NO figure: it is planned at
+    # zero, said so, and never refuses a run.
+    def unparsed_slice(ledger, slug, last)
+      unit = rowed_unit_beside(ledger, slug, last[:finished_at])
+      if unit
+        return Stage.new(scope: slug, stage: SLICE_STAGE, seconds: last[:seconds].to_f,
+                         basis: "#{UNTIL_PARSED} (it wrote #{Eta.commas(unit[:rows])} rows, #{unit[:stage]})")
+      end
+
+      Stage.new(scope: slug, stage: SLICE_STAGE, seconds: 0.0,
+                basis: "not priced — its last timing (#{format_duration(last[:seconds])}, " \
+                       "#{last[:finished_at].to_s[0, 10]}) recorded no rows written (an older write grain); " \
+                       "this run's rows are unknown until parsed")
+    end
+
+    def rowed_unit_beside(ledger, slug, at)
+      return nil if at.nil?
+
+      ledger[Store::StageTimings::TABLE].where(kind: "sync", scope: slug, stage: ROWED_UNITS)
+                                        .where(Sequel[:rows] >= 1)
+                                        .where(Sequel[:finished_at] >= at - UNIT_BESIDE)
+                                        .where(Sequel[:finished_at] <= at + UNIT_BESIDE)
+                                        .order(Sequel.desc(:id)).select(:stage, :rows).first
     end
 
     # The printed plan: one header with the predicted total, one line per

@@ -624,6 +624,31 @@ module Nabu
         end
       end
 
+      # Re-price the ASKED cards (`requests reprice`): +fields_by_name+
+      # maps a card's name to the fields RunPricing.card_fields gave it
+      # now (estimate_seconds, basis, changes — merged over the card's
+      # own — limit_seconds, limit_reason, why_asked, priced). A card no
+      # longer asked is left alone; nothing changes a state, withdraws or
+      # starts. The limit a card carried at filing is kept under
+      # +reconstructed+ when the rule replaces it. One render at the end.
+      # Returns [the cards as written, the register line].
+      def reprice!(fields_by_name)
+        exclusive do
+          cards = fields_by_name.filter_map do |name, fields|
+            path = path_for(name)
+            next unless File.file?(path)
+
+            data = read_data(path)
+            next unless card_from(data, path).asked?
+
+            reprice_fields!(data, fields)
+            write(name, data)
+            card_from(data, path)
+          end
+          [cards, render_register]
+        end
+      end
+
       # The migration's one write: format-3 cards (Hashes) validated and
       # written whole, then the register rendered once. Refuses — writing
       # nothing — when any card is invalid. Returns [written names, the
@@ -675,6 +700,19 @@ module Nabu
       def blank(id:, name:, kind:, scope:)
         FIELDS.to_h { |field| [field, nil] }.merge("id" => id, "name" => name, "kind" => kind, "scope" => scope.to_s,
                                                    "runs" => [])
+      end
+
+      def reprice_fields!(data, fields)
+        old_limit = data["limit_seconds"]
+        old_reason = data["limit_reason"]
+        changes = (data["changes"] || {}).merge(fields["changes"] || {})
+        data.merge!(fields.slice("estimate_seconds", "basis", "limit_seconds", "limit_reason", "why_asked", "priced"))
+        data["changes"] = changes
+        return if old_limit.nil? || (old_limit.to_f - data["limit_seconds"].to_f).abs < 1
+        return if Array(data["reconstructed"]).any? { |line| line.to_s.start_with?("limit at filing:") }
+
+        data["reconstructed"] = Array(data["reconstructed"]) +
+                                ["limit at filing: #{Nabu::Eta.format_seconds(old_limit.to_f)}, #{old_reason}"]
       end
 
       def answer_h(verb, by, terminal, words, limit_given)
@@ -990,6 +1028,15 @@ module Nabu
               allotted: allotted, size: size, clock: clock, tick: tick)
         end
 
+        # The guard of a run the loop started without asking (the ask
+        # rule let it through, RunPricing): the same stops at +allotted+,
+        # over no card — it writes nothing, never ticks and records no end
+        # (the run's own card carries its price and result).
+        def self.transient(allotted:, clock: MONOTONIC)
+          new(approvals: nil, approval_id: nil, run_id: nil, allotted: allotted, size: nil, clock: clock,
+              tick: Float::INFINITY)
+        end
+
         def initialize(approvals:, approval_id:, run_id:, allotted:, size:, clock:, tick:)
           @approvals = approvals
           @approval_id = approval_id
@@ -1007,6 +1054,11 @@ module Nabu
         end
 
         attr_reader :allotted, :approval_id, :reason
+
+        def transient? = @approvals.nil?
+
+        # What the run is held under, in words.
+        def subject = transient? ? "the loop's own limit (3x its price)" : "request #{@approval_id}"
 
         # The passages this run may process (nil = not limited).
         def passages = @allotted.passages&.floor
@@ -1031,7 +1083,7 @@ module Nabu
         def passages_reason(processed)
           return nil unless passages && processed >= passages
 
-          "limit reached — passages: #{processed} of this run's #{passages} under request #{@approval_id}"
+          "limit reached — passages: #{processed} of this run's #{passages} under #{subject}"
         end
 
         # The run's end and its consumption (+passages+ nil = unknown),
@@ -1040,7 +1092,7 @@ module Nabu
         # outcome; +finished+: one line saying the job is done. Never
         # raises: the run has already ended.
         def finish!(ending:, passages: nil, finished: nil, exit_status: nil, result: nil)
-          return if @finished
+          return if @finished || transient?
 
           @finished = true
           @bytes = measured_bytes if @size
@@ -1076,14 +1128,14 @@ module Nabu
         def hours_reason(elapsed)
           return nil unless @allotted.seconds && elapsed >= @allotted.seconds
 
-          "limit reached — hours: this run's #{Nabu::Eta.format_seconds(@allotted.seconds)} under request " \
-            "#{@approval_id} is spent"
+          "limit reached — hours: this run's #{Nabu::Eta.format_seconds(@allotted.seconds)} under #{subject} " \
+            "is spent"
         end
 
         def bytes_reason
           return nil unless @allotted.bytes && @bytes >= @allotted.bytes
 
-          "limit reached — bytes: +#{@bytes} of this run's #{@allotted.bytes.to_i} under request #{@approval_id}"
+          "limit reached — bytes: +#{@bytes} of this run's #{@allotted.bytes.to_i} under #{subject}"
         end
       end
     end

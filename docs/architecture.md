@@ -26,7 +26,7 @@ Ruby CLI application, modular adapter core, file-based canonical layer, SQLite d
 
 **The derivability law (owner-ruled 2026-08-11; the `local/` elevation lands as its own phase).** Every byte of project state is one of five kinds: **asset** (`canonical/`, attic included — the universal library matter), **project definition** (`config/`, git-shared), **local instance** (`local/` — owner shelves and rulings, grants, the operational ledger, acquisitions: everything that makes this instance THIS instance, never in the public repo), **derived** (`db/` — all of it), or **staging** (`incoming/`, locks, sidecars). The backup contract is exactly the three permanent folders, and `nabu rebuild` regenerates every derived store from them, offline. *Derived* is an economic claim — a store counts as derived only if code alone re-creates it for free; anything non-derivable (paid model enrichment, HTR, any output costing money, network, or human review) is an **acquisition** and lands in a local shelf through a sanctioned gateway before it may influence db/. No db is ever backup-required. The repo itself is backed by its git remote — the contract's silent fourth leg. A new db table or top-level directory declares its kind at birth; a derived store without a rebuild stage is a bug, not a posture. Landed by P71: owner rulings and grants live under `local/config/`, the owner shelves under `local/shelves/`, the ledger at `local/history.sqlite3` (a pre-P71 box's legacy locations are honored loudly until `nabu migrate-local`).
 
-**The proportionality law (the incrementality review, 2026-11) — online index work is O(Δ).** Adding or changing Δ rows costs O(Δ) online work, and any work beyond O(Δ) is scheduled, amortized and durable — never silently re-done on the next Δ. Concretely: every online sync/refresh index stage is O(Δ) (or bounded by a curated registry's size, declared as such); O(source)/O(corpus) work is either an ARRIVAL event by construction — it fires only on the size of the write that triggers it, once, announced and ticked — or it lives on the MAINTENANCE RAIL (`nabu index maintain`, owner-/cron-fired between phases). What shipped under it: passages_fts writes are classified by the rows they DELETE from the built structure (`Indexer::REWRITE_CEILING`, 1M) — none is a capless tail append, up to the ceiling an in-place delete + append, each followed by an eager governor-bounded consolidation — and past the ceiling (or past the ledger-priced shadow forecast) the table is built as an append-only shadow and swapped in whole (the arrival event); the trigram lane keeps its rows-written budget (`Indexer::IN_PLACE_ROW_BUDGET`, 100k); char postings and the reflex closure move by exact delta arithmetic, and where the delta grain cannot vouch for a row's old contribution the aggregate is flagged stale (`Store::StaleAggregates`) for the rail rather than recomputed inline; a heal's lemma census is bounded to the healed source by the crashed run's recorded transaction shape; the sync path probes merge debt with one bounded chunk and reports the rest to the rail (§5, index lifecycle). Enforcement is two-sided. In the tool: `sync <slug>` and `index refresh <slug>` print their stage plan BEFORE opening any db — `index refresh` pricing its passages_fts write by the rows it will write and delete, a sync each stage's last run labeled as such and its slice stage "unknown until parsed" (a sync's changed rows are not countable before its fetch and parse) — and refuse a predicted inline run past 15 minutes unless `--accept-long` — off a terminal; a command a person typed at a terminal prints the price and one "longer than the inline budget — running; Ctrl-C stops it and `bin/nabu index refresh SLUG` continues" line and proceeds (`Nabu::IndexPreflight`); a load's price scales both its parse and its index step to what it will add, or says it cannot (`LongRuns.load_price`, §20). After the parse, at the moment the write path is decided, a sync that is NOT attended (no terminal) and was not given `--allow-whole-index` HOLDS a whole-index shadow instead of starting it: the slice is marked pending (the heal marker `index doctor` lists), and the sync exits 0 with one line stating the rows the shadow would re-derive, its price from the shadow's own ledger stage, and the one command that runs it, `bin/nabu index refresh SLUG` (a heal, never refused for length); an attended sync prints the same price and runs (`Indexer::ShadowHeld`, `SyncRunner::IndexHeld`). In code and suite: every timed index stage DECLARES its cost class in `Store::IndexCostClasses` (delta / registry / arrival / rail / source — the last an O(source) lane with no delta grain, declared so the exemption is visible) and the stage timers refuse an undeclared name; `test/index_proportionality_test.rb` checks the declarations against the stages the indexer actually times, and times every declared-O(Δ) stage through the stage ledger on two sources 60× apart in size under the same delta — a stage whose time follows the source fails the suite (a control proves an O(source) read trips the same line). Known residue, not yet under the law: the per-source clarify and token-gloss lane refreshes (the clarify lane re-derives the source's documents and headwords; the token-gloss lane its registered sources' whole slice — both now declared `source`-class and ledgered as `clarify_slice` / `glosses_slice`, so their cost is measured, not yet bounded) and the trigram lane's contentful delete scan still do source- or lane-scale reads on every refresh, and the refresh's closing freshness stamp counts the source's live rows.
+**The proportionality law (the incrementality review, 2026-11) — online index work is O(Δ).** Adding or changing Δ rows costs O(Δ) online work, and any work beyond O(Δ) is scheduled, amortized and durable — never silently re-done on the next Δ. Concretely: every online sync/refresh index stage is O(Δ) (or bounded by a curated registry's size, declared as such); O(source)/O(corpus) work is either an ARRIVAL event by construction — it fires only on the size of the write that triggers it, once, announced and ticked — or it lives on the MAINTENANCE RAIL (`nabu index maintain`, owner-/cron-fired between phases). What shipped under it: passages_fts writes are classified by the rows they DELETE from the built structure (`Indexer::REWRITE_CEILING`, 1M) — none is a capless tail append, up to the ceiling an in-place delete + append, each followed by an eager governor-bounded consolidation — and past the ceiling (or past the ledger-priced shadow forecast) the table is built as an append-only shadow and swapped in whole (the arrival event); the trigram lane keeps its rows-written budget (`Indexer::IN_PLACE_ROW_BUDGET`, 100k); char postings and the reflex closure move by exact delta arithmetic, and where the delta grain cannot vouch for a row's old contribution the aggregate is flagged stale (`Store::StaleAggregates`) for the rail rather than recomputed inline; a heal's lemma census is bounded to the healed source by the crashed run's recorded transaction shape; the sync path probes merge debt with one bounded chunk and reports the rest to the rail (§5, index lifecycle). Enforcement is two-sided. In the tool: `sync <slug>` and `index refresh <slug>` print their stage plan BEFORE opening any db — `index refresh` pricing its passages_fts write by the rows it will write and delete, a sync each stage's last run labeled as such and its slice stage "unknown until parsed" (a sync's changed rows are not countable before its fetch and parse; the slice's last timing is read only beside the row-counted write unit timed inside it — a timing that recorded no rows written is an older write grain, planned at zero and never a refusal) — and refuse a predicted inline run past 15 minutes unless `--accept-long` — off a terminal; a command a person typed at a terminal prints the price and one "longer than the inline budget — running; Ctrl-C stops it and `bin/nabu index refresh SLUG` continues" line and proceeds (`Nabu::IndexPreflight`); a load's price scales both its parse and its index step to what it will add, or says it cannot (`LongRuns.load_price`, §20). After the parse, at the moment the write path is decided, a sync that is NOT attended (no terminal) and was not given `--allow-whole-index` HOLDS a whole-index shadow instead of starting it: the slice is marked pending (the heal marker `index doctor` lists), and the sync exits 0 with one line stating the rows the shadow would re-derive, its price from the shadow's own ledger stage, and the one command that runs it, `bin/nabu index refresh SLUG` (a heal, never refused for length); an attended sync prints the same price and runs (`Indexer::ShadowHeld`, `SyncRunner::IndexHeld`). In code and suite: every timed index stage DECLARES its cost class in `Store::IndexCostClasses` (delta / registry / arrival / rail / source — the last an O(source) lane with no delta grain, declared so the exemption is visible) and the stage timers refuse an undeclared name; `test/index_proportionality_test.rb` checks the declarations against the stages the indexer actually times, and times every declared-O(Δ) stage through the stage ledger on two sources 60× apart in size under the same delta — a stage whose time follows the source fails the suite (a control proves an O(source) read trips the same line). Known residue, not yet under the law: the per-source clarify and token-gloss lane refreshes (the clarify lane re-derives the source's documents and headwords; the token-gloss lane its registered sources' whole slice — both now declared `source`-class and ledgered as `clarify_slice` / `glosses_slice`, so their cost is measured, not yet bounded) and the trigram lane's contentful delete scan still do source- or lane-scale reads on every refresh, and the refresh's closing freshness stamp counts the source's live rows.
 
 **The cost law (owner ruling 2026-10-20) — derived data classifies by regeneration cost.** *Cheap-derived* (seconds to minutes full-corpus) lives in `db/`, dropped and regenerated (or carried on a provable stamp) by every rebuild. *Heavy-derived* — time-heavy derivation products, the rarely-updated heavy pieces (projected beyond ~15 min full-corpus) — is treated as an ENRICHMENT: it sits outside the rebuild's drop zone as local instance data, is produced only by its own separate command (never by `nabu rebuild`, in any flavor), carries its provenance stamped (input identities at mine time, date, code version), and keeps its staleness visible (`nabu health` and the rebuild summary name each layer's age and whether its inputs moved since). Its regeneration is free in money but not in time, so it is re-run when the owner chooses, and every reader shows its date beside it. The first application is the links instrument (§15): the heavy mined layers (`config/mined_layers.yml` — today the parallels scopes) live in `local/mined-links.sqlite3`, written only through `Nabu::Store::MinedLinks` by `nabu links mine SCOPE` / `parallels --batch`; the cheap lanes stay in `db/links.sqlite3`. The semantic vectors are the second: `local/vectors.sqlite3`, maintained only by `nabu embed` (half a day to regenerate). They lived in `db/` before the law reached them — its one exception there, which the backup (shipping nothing under `db/`) therefore missed; a box with the old layout has the file and its `-wal`/`-shm` renamed home on the store's first use (`Nabu::VectorsHome`; `nabu migrate-local` does the same on demand). A future hour-class producer is born heavy — the rebuild pipeline never inherits a new hour-class stage. No exception remains: nothing a rebuild preserves lives under `db/` (guarded by `test/db_derived_only_test.rb`).
 
@@ -4329,10 +4329,76 @@ runs stop` no longer counts.
 **Who starts: the owner, the owner's yes to a run request, or the loop
 under an answered request (owner rulings 2026-11-29 and 2026-12-23).** The
 rule is one predicate, `LongRuns.may_start?`: the owner always; the loop
-only under a matching request the owner answered yes. The rake trickle
-start is the same start (`Control#start!`) and asks the same rule. The
-owner's yes is itself a start: `bin/nabu yes NAME` records the answer and
-starts the job at once (*The owner's yes acts*, below).
+under a matching request the owner answered yes, or — holding none — when
+the ASK RULE lets the job through unasked (below). The rake trickle start
+is the same start (`Control#start!`) and asks the same rule. The owner's
+yes is itself a start: `bin/nabu yes NAME` records the answer and starts
+the job at once (*The owner's yes acts*, below).
+
+*When the loop asks — the ask rule* (`Nabu::Ops::RunPricing`,
+`lib/nabu/ops/run_pricing.rb`). The TOOL decides, from a price, whether a
+loop start runs without asking or files a request; the loop's own guess
+of a job's length is never a price (MEASURED 2026-12-23: the treebank
+load was asked for two hours while the ledger said 1m41s for its load
+stage; it ran 3m59s). `Control#authorize!` prices the job now
+(`RunPricing::Pricer`, read-only):
+
+- *the rate table* (`RateTable.from`) — computed live from the
+  stage-timings ledger, never typed in: the syncs of the last
+  `RATE_WINDOW` (30) days whose `fts_append` indexed `RATE_MIN_ROWS`
+  (100,000) passages or more, each joined to its own `load` row; the
+  median load rate per passage (`load_p50`, the write allowance), its 90th
+  percentile (`load_p90`, the parse when it cannot be measured), the 75th
+  percentile index rate (`index_p75`) and the 75th percentile planner pass
+  (`analyze_p75`). Fewer than five syncs in the window read the whole
+  ledger, said so (`runs price --rates` prints it);
+- *the measurement* (`Measure.take`) — the adapter's discover over the
+  fetched tree for the document count, then parses of documents spread
+  over it until `SAMPLE_SECONDS` (60) pass: seconds and passages per
+  document, scaled to the whole; the disk figure is the passages × the
+  catalog and fulltext bytes per held passage. It writes nothing;
+- *a re-load* (the ledger holds a load row for the source) — the last
+  sync's load stage scaled by the documents measured now, its other
+  stages as recorded (not fetch, analyze or the index), the index step
+  (a scalable forecast when a crawl's backlog is measured; else the
+  source's last ROW-COUNTED index write, `fts_append` / `fts_rewrite`;
+  else the passages × `index_p75` — a slice timing with no rows written is
+  an older write grain and never a price), and `analyze_p75`;
+- *a first load* — parse (measured; else `--passages` × `load_p90`) +
+  passages × `load_p50` + passages × `index_p75` + `analyze_p75`;
+- *a crawl* — per lane, the remaining items × the per-item pace of its
+  last slice (elapsed over requests), else × its declared delay;
+- *a command kind* — the ledger reader the command uses; else the count
+  × the slowest recorded rate of the kind; else no price.
+
+The rule (`RunPricing.ask?`): a job with no price asks; otherwise it asks
+when priced over `ASK_LINE` (30 minutes) and the phase TALLY with it
+passes `PHASE_BUDGET` (0 until the owner rules) — the tally is the price
+of every run card the loop started unasked over the line since the gate
+mark (`gate.yml`). Let through, the run starts as the loop's own: its
+card carries the rule's price, and the child gets "limit:SECONDS" in place
+of a request id — a transient guard (`RunApprovals::Guard.transient`) that
+stops it cleanly at the limit exactly as a request's would and writes
+nothing; it shows under `bin/nabu runs`, not on the register. Asked, the
+start files a request with the caller's `--what` and `--follows`
+(required — the refusal names whichever is missing; `--queue-row`,
+`--decision`, `--basket LABEL` — the basket named `LABEL-DAY` — optional)
+and the rule's estimate, basis, changes, limit, its reason and
+`why_asked`, and raises `Requested`. THE LIMIT (`RunPricing.limit_for`) is
+max(`LIMIT_FACTOR` (3) × the estimate, `LIMIT_FLOOR` (15 min)), rounded up
+to 15 minutes — the worst load rate of the window is about 3× the usual
+one, and a card already reads OVERRUN at 2×; a caller's `--hours` may
+lower it, never raise it (refused: "the limit may be at most 3× the
+price"); a job with no price takes the caller's `--hours`, required then.
+`bin/nabu runs price KIND SCOPE [--rates] [--json]` prints the same
+verdict read-only. `bin/nabu requests reprice` re-prices every ASKED card
+the same way and writes its estimate, basis, changes (with the disk
+figure), limit and its reason, `why_asked` and `priced` — the limit the
+loop asked at filing kept under `reconstructed` — and renders once; it
+never changes a state, withdraws or starts anything: a card now priced
+under the line stays asked, saying "priced under the line today (~21m);
+kept because the owner has not answered". The owner at a terminal is
+never priced by the rule.
 
 *Who is calling* (`RunCards.started_by`). A command counts as the owner's
 only when it is typed at a terminal — its standard input is one (the
@@ -4350,7 +4416,9 @@ allowed:
   never asks. Its card was primed by the starter with `started_by` and the
   request before the spawn; the child (`LongRuns.begin_child`) waits its
   turn when told to (`--wait`), takes the card (`Recorder#adopt!`) and
-  holds the run to the request handed in its arguments.
+  holds the run to the request handed in its arguments — or, for a run
+  the ask rule let through, to the "limit:SECONDS" handed there (a
+  transient guard, no request).
 - *The detached crawl child (`Trickle.child_main`)*: never asks. The
   starter (`owner` / `loop`) rides its spawn arguments beside the approval
   (`Trickle.spawn_runner`); its card records that starter, and a spawn that
