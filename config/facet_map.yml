@@ -853,6 +853,13 @@ sources:
       pos: word_class         # every PS @EXPAN verbatim (57,959 over 57,086 entries; 8 POS empty):
       #                         noun 27,098 · verb 10,323 · adjective 8,732 · adverb 4,167 ·
       #                         gerund 4,032 · participle 2,183 · preposition 257 · phrase 220 …
+  okinawa-go-jiten:           # census 2026-12-23 over okinawa_01.xlsx (14,549 entries)
+    entry_fields:
+      pos: word_class         # 品詞 verbatim, 127 values, verb conjugation class included: 名 10,912 ·
+      #                         副 708 · 自=raN,=ti 533 · 他=raN,=ti 518 · 形 343 · 他=saN,=ci 318 ·
+      #                         接尾 140 · 感 127 … (13 entries carry none)
+      register: usage         # 文語などの種別 verbatim (696 entries): 文 (literary) 429 · 新 (new) 112 ·
+      #                         古 (archaic) 93 · 新? 45 · combinations (文･古, 文、新 …) 17
   fritzner:                   # census 2026-12-13 over reader/resources/dictionary.txt (42,021 entries)
     entry_fields:
       pos: word_class         # the builder's word-class field verbatim, 71 values: m 10,765 · f 8,799 ·

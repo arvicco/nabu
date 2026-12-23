@@ -1,0 +1,22 @@
+okinawa-go-jiten:
+  adapter: Nabu::Adapters::OkinawaGoJiten
+  adopted: "2026-12-23"
+  axes: [japonic]
+  wired: false   # awaiting the first sync. Three sha-pinned xlsx (~2 MB). EXPECT 1
+                 # dictionary doc → 14,549 ryu entries, 0 errored, 2 files skipped
+                 # by rule (okinawa_02 the Japanese finder index, okinawa_03 the
+                 # place-name appendix); eyeball nabu define ?aa --lang ryu (three
+                 # homographs: ああ / 泡 / 安和) and nabu define keesi --lang ryu
+                 # (no furigana "フクシュウ" in sense 2), then flip.
+  # NINJAL Reference 5, the Okinawa-go Jiten 沖縄語辞典 (1963; text of
+  # the 9th printing, revised 2001): the dictionary of the Shuri dialect
+  # of Okinawan, as NINJAL's data edition (mmsrv.ninjal.ac.jp/okinawago/,
+  # doi:10.15084/00002266). LICENCE, verbatim from the page: "沖縄語辞典
+  # データ集は クリエイティブ・コモンズ 表示 4.0 国際 ライセンスの下に提供されて
+  # います。" → attribution, credited to NINJAL. Language ryu (the
+  # registry's Okinawan anchor; the 20th-century Shuri record stays on the
+  # bare anchor, the registry's own note). Parts of speech and the
+  # literary/archaic/new register marks ride as entry facets
+  # (config/facet_map.yml). Files dated 2017-05-26; a change is an owner
+  # re-pin.
+  sync_policy: manual
