@@ -183,6 +183,25 @@ marianus — Codex Marianus [chu]   license: nc
 …
 ```
 
+The Rus' Primary Chronicle is held line by line in thirteen witnesses —
+the Laurentian, Trinity, Radziwiłł, Academy, Hypatian and Khlebnikov
+copies, three copies of the Novgorod First Chronicle where it runs parallel,
+the editions of Bychkov (1872), Shakhmatov (1916) and Likhachev (1950), and
+Ostrowski's critical text (2003), in D. Birnbaum's collation. Its first line, where only the Khlebnikov copy
+names Nestor:
+
+```
+$ bin/nabu align "pvl 0.1" --collate
+  [orv/Cyrillic] 10 witnesses, base Academy copy (aka)
+    = aka    Повѣсть временных лѣтъ. черноризца феѡдосьева.
+      ipa    временных лѣтъ. → временныхъ лѣт.; феѡдосьева. → федосьева
+      lav    Повѣсть временных лѣтъ. черноризца феѡдосьева. → Се повѣсти времѧньных лѣт.
+      rad    (agrees with base)
+      xle    Повѣсть → Пѡвѣсти; лѣтъ. → лѣт. нестера; феѡдосьева. → федѡосїева
+      ost    временных → временьныхъ; черноризца феѡдосьева. → чьрноризьца Феодосиева
+…
+```
+
 Since the autumn 2026 waves the desk reaches past the canon on every side: nine
 Wikisource cones from Serbian epic song to the Old East Slavic chronicles,
 the complete Ipatiev chronicle, the 1488 Prague Bible, the long
