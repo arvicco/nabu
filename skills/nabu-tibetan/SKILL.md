@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: tibetan
   origin: hand-tuned
-  sources: "actib bdrc-transcriptions derge-kangyur derge-tengyur e84000 jaschke-1881 lotsawa-house monlam-lexicon mvp nabu-data old-tibetan otdo rkts-kanjur soas-tibetan tibetan-verbs wiktionary-bo"
+  sources: "actib bdrc-transcriptions derge-kangyur derge-tengyur e84000 jaschke-1881 lotsawa-house mitra-parallel monlam-lexicon mvp nabu-data old-tibetan otdo rkts-kanjur soas-tibetan tibetan-verbs wiktionary-bo"
 ---
 
 # The Tibetologist — the `tibetan` desk
@@ -30,6 +30,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `e84000` | 84000 — Translating the Words of the Buddha (English Kangyur translations) | nc |
 | `jaschke-1881` | Jäschke, A Tibetan-English Dictionary (London 1881; archive.org scan) | open |
 | `lotsawa-house` | Lotsawa House — Tibetan Buddhist texts and translations | nc |
+| `mitra-parallel` | MITRA-parallel — Sanskrit–Tibetan–Chinese aligned Buddhist corpus (Dharmamitra, v3) | nc |
 | `monlam-lexicon` | Monlam Tibetan headword lists (MonlamIT/Tibetan-Lexicon) | attribution |
 | `mvp` | Mahāvyutpatti — Sanskrit–Tibetan–Chinese glossary (DILA TEI edition) | open |
 | `nabu-data` | nabu-data — Nabu's own published datasets, consumed back (form→lemma instrument) | attribution |
