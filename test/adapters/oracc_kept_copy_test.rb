@@ -74,6 +74,17 @@ module Adapters
       end
     end
 
+    # Read through the encoding belt: invalid bytes quarantine the text as
+    # a ParseError naming the file, never a bare encoding exception.
+    def test_parse_refuses_a_copy_that_is_not_valid_utf8
+      Dir.mktmpdir do |dir|
+        path = File.join(dir, "P346017.json")
+        File.binwrite(path, File.binread(KEPT).sub("dcclt", "dccl\xFFt".b))
+        error = assert_raises(Nabu::ParseError) { parse(path) }
+        assert_match(/oracc kept copy: .*P346017\.json is not valid UTF-8/, error.message)
+      end
+    end
+
     private
 
     def with_kept(change)

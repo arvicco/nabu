@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "json"
+require_relative "source_read"
 
 module Nabu
   module Adapters
@@ -58,7 +59,7 @@ module Nabu
       private
 
       def read_json(path)
-        data = JSON.parse(File.read(path))
+        data = JSON.parse(SourceRead.utf8_file(path, label: "oracc kept copy"))
         raise ParseError, "#{path}: a kept copy must be a JSON object" unless data.is_a?(Hash)
 
         data
