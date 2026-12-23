@@ -77,6 +77,9 @@ module Nabu
   #                                          German of Donner's texts (fixture:
   #                                          14 of 15 sentences carry all three;
   #                                          the 15th is a ((BRK)) tape break)
+  #   inel-nenets         pre-sync          fe / fr / fg (+ fh Hungarian on some
+  #                                          texts) and ltr — the published Russian
+  #                                          of the source collection
   #
   # Deliberately NOT registered: itkc "translation_ref" (an id pointing at
   # the translation, not its text); corph "translation_notes" (editorial
@@ -124,6 +127,7 @@ module Nabu
                         .map { |key| Spec.new(key: key) },
       "hittite-glossed" => [Spec.new(key: "trans_de")],
       "inel-kamas" => %w[fe fr fg ltg].map { |key| Spec.new(key: key) },
+      "inel-nenets" => %w[fe fr fg fh ltr].map { |key| Spec.new(key: key) },
       "ko-wikisource-mk" => [Spec.new(key: "modern")],
       "kytexts" => %w[translation_ru translation_en translation_ja].map { |key| Spec.new(key: key) },
       "nivkh-corpus" => [Spec.new(key: "russian_text")],

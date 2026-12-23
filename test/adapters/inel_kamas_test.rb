@@ -93,7 +93,8 @@ class InelKamasTest < Minitest::Test
     assert_equal "INEL Kamas Corpus", meta["corpus"]
     assert_equal "Молитва", meta["title_ru"]
     assert_equal "flk", meta["genre"]
-    assert_equal({ "genre" => { "value" => "flk", "raw" => "flk" } }, meta["facets"])
+    assert_equal({ "genre" => { "value" => "flk", "raw" => "flk" },
+                   "dialect" => { "value" => "Forest Kamas", "raw" => "Forest Kamas" } }, meta["facets"])
     assert_equal "Joki 1944: 100 (D)", meta.dig("coma", "Published in")
   end
 

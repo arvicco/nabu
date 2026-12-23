@@ -1193,6 +1193,20 @@ rules:
       # is dated c. 1160 — the same edge reasoning.
       "ظهیری سمرقندی": "fa:early"
 
+  # ── The INEL Nenets corpus: the coma names each text's Variety, Forest
+  # or Tundra (Forest 80, Tundra 56 by the corpus documentation's Table 2;
+  # 136 of 136 Communications carry it), the two members the registry
+  # draws under yrk as varieties (yrk/for, yrk/tun — Wiktionary's yrk-for
+  # and yrk-tun). Upstream's own metadata onto existing nodes.
+  - id: inel-nenets-variety
+    tier: certain
+    sources: [inel-nenets]
+    code: yrk
+    facet: variety
+    map:
+      "Forest": "yrk/for"
+      "Tundra": "yrk/tun"
+
 # ── The dictionary SHELF grain (Nabu::LectShelfDates). Dictionary lect
 # resolution otherwise runs at (shelf language, source) grain only, so a
 # source holding shelves from several centuries cannot be staged by one

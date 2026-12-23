@@ -1,0 +1,14 @@
+inel-nenets:   # 02-sources row 678
+  adapter: Nabu::Adapters::InelNenets
+  adopted: "2026-12-23"
+  axes: [uralic]
+  wired: false   # first sync not yet run
+  sync_policy: frozen   # an immutable repository version; a new release = a re-pin
+  # The INEL Nenets Corpus 1.0 (Universität Hamburg, record 16518):
+  # Forest (80) and Tundra (56) Nenets texts recorded 1940–2011 — folklore,
+  # narratives, a song, an elicitation — from published collections and
+  # tapes, glossed morpheme by morpheme and translated by hand; the
+  # published Cyrillic or phonetic original beside (st/stl). Document =
+  # text (.exb), passage = sentence. License: CC BY-NC-SA 4.0 (the record
+  # and the catalogue) → class nc. Fetched by Range from the lite zip: the
+  # catalogue and the 136 transcriptions only.

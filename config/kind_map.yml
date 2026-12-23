@@ -7078,3 +7078,15 @@ sources:
         her life, daily-life stories and sentences translated from Russian prompts in one text
         (the documentation, section 2.3); no one kind to claim — each tape's Genres of fragments
         note (flk, nar, conv, sent) rides the coma metadata"
+  inel-nenets:        # census 2026-12-23: the coma's Genre code on the 136 Communications (flk 95,
+    #                   nar 39, sng 1, el 1); defined in the corpus documentation (coma key 1:
+    #                   el elicitation, flk folklore, nar narrative — "monologues that are neither
+    #                   folklore texts nor songs" — song; the coma writes the song code sng)
+    facet: genre
+    map:
+      "flk": literary/narrative/tale             # 95 — folklore (the house "folklore" fold)
+      "nar": literary/narrative                  # 39 — INEL "narrative": told first-person stories
+      "sng": literary/poetry                     # 1 — a song (AE_1957_Song_sng)
+    deliberate:
+      "el": "1 — elicitation: separate sentences given on request (LAF_2002_Sentences_el); a
+        fieldwork method, not a kind of text"

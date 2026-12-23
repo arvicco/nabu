@@ -67,7 +67,11 @@ module Nabu
       DECADE = /\A(\d{3})X\z/
       YEAR_RANGE = /\A(\d{4})\s*[-–]\s*(\d{4})\z/
       YEAR_LEAD = %r{\A(\d{4})(?:\z|[-/.](?!\d{4}\z))}
-      PLACE_FIELDS = { "region" => "Region", "country" => "Country" }.freeze
+      PLACE_FIELDS = { "name_ru" => "Settlement (RU)", "region" => "Region", "country" => "Country" }.freeze
+      FACET_FIELDS = { "genre" => "Genre", "variety" => "Variety", "dialect_group" => "Dialect group",
+                       "dialect" => "Dialect" }.freeze
+      # coma values that say "no value here" (never a facet claim).
+      NO_VALUE = ["not relevant", "unknown", "?"].freeze
 
       def self.keep?(rel) = KEEP.match?(rel)
 
@@ -189,13 +193,19 @@ module Nabu
         description = communication.description
         {
           "text" => communication.name,
-          "language" => communication.languages.first || self.class::LANGUAGE,
-          "languages" => communication.languages,
+          "language" => language_of(codes = language_codes(communication.languages)),
+          "languages" => codes,
           "description" => description,
           "location" => communication.location,
           "speakers" => communication.speakers
         }
       end
+
+      # "enh; enf" (a mixed text) is two codes; the document's language is
+      # the one code when there is one, else the corpus default.
+      def language_codes(values) = values.flat_map { |value| value.split(/[;,\s]+/) }.reject(&:empty?).uniq
+
+      def language_of(codes) = codes.size == 1 ? codes.first : self.class::LANGUAGE
 
       def title(meta)
         title = meta.dig("description", "Title")
@@ -211,9 +221,19 @@ module Nabu
           "genre" => genre, "languages" => presence(meta["languages"]),
           "date" => date(description["Date of recording"]), "place" => place(meta["location"]),
           "speakers" => presence(meta["speakers"]), "transcript_speakers" => presence(transcription.speakers),
-          "coma" => description,
-          "facets" => genre ? { "genre" => { "value" => genre, "raw" => genre } } : nil
+          "coma" => description, "facets" => facets(description)
         }.compact
+      end
+
+      # Upstream's own labels as facets, verbatim: the genre code (folded
+      # by the kind map), and the variety / dialect group / dialect the
+      # coma names (the lect rules read variety and dialect).
+      def facets(description)
+        facets = FACET_FIELDS.each_with_object({}) do |(facet, field), out|
+          value = description[field]
+          out[facet] = { "value" => value, "raw" => value } if value && !NO_VALUE.include?(value.downcase)
+        end
+        facets.empty? ? nil : facets
       end
 
       def date(raw)
@@ -226,14 +246,22 @@ module Nabu
       end
 
       # The recording place: the Settlement by its upstream name, its own
-      # "longitude,latitude" pair turned to the house "lat, lon".
+      # coordinate pair turned to the house "lat, lon" — the key names the
+      # order ("Settlement (LngLat)" in Kamas, "(LatLng)" in Nenets/Enets).
       def place(location)
         name = location["Settlement"]
         return nil unless name
 
-        lon, lat = location["Settlement (LngLat)"].to_s.split(",", 2).map(&:strip)
-        geo = lat && lon && [lat, lon].all? { |part| part.match?(/\A-?\d+(?:\.\d+)?\z/) } ? "#{lat}, #{lon}" : nil
-        { "ancient" => name, "geo" => geo }.merge(PLACE_FIELDS.transform_values { |key| location[key] }).compact
+        { "ancient" => name, "geo" => geo(location) }
+          .merge(PLACE_FIELDS.transform_values { |key| location[key] }).compact
+      end
+
+      def geo(location)
+        lat, lon = location["Settlement (LatLng)"].to_s.split(",", 2).map(&:strip)
+        lon, lat = location["Settlement (LngLat)"].to_s.split(",", 2).map(&:strip) if lat.nil?
+        return nil unless lat && lon && [lat, lon].all? { |part| part.match?(/\A-?\d+(?:\.\d+)?\z/) }
+
+        "#{lat}, #{lon}"
       end
 
       def passage_for(urn, sentence, sequence, language)

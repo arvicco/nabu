@@ -1,0 +1,17 @@
+sources:
+  inel-nenets:
+    # kind machine-postured: config/kind_map.yml folds upstream's own genre code (the coma's
+    # Genre: flk, nar, sng; el declared deliberate).
+    # lect machine-postured: the inel-nenets-variety rule (config/lect_facet_rules.yml) reads the
+    # coma's Variety onto yrk/for and yrk/tun — 136 of 136 texts carry it.
+    dating: {posture: dated, note: "the coma's Date of recording per text (census 2026-12-23: 136
+        of 136 parse — a year, a year range 2000-2004, a decade 196X), one-year or ranged
+        envelopes, no class (the recording date; many texts are folklore older than their
+        recording) — :structured lane"}
+    places: {posture: named, note: "the coma's Location per text: the recording Settlement (Tarko-Sale,
+        Var'yogan, Voroncovo, Leningrad …) with its own LatLng pair, its Russian name, Region and
+        Country; 126 of 136 carry coordinates, 134 a settlement. Leningrad and Saint Petersburg are
+        where speakers were recorded at the institute, not where Nenets is spoken"}
+    script: {posture: implied, note: "the INEL Latin-based transcription of Nenets (ts/tx); where the
+        source was printed in Cyrillic, the st tier carries the original Cyrillic and stl its
+        phonetic Latin rendering; translations in Latin and Cyrillic"}

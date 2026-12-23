@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Corpus xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" Id="IDFBD0F3B1-B4E6-E562-1778-9E9860F87078" Name="Nenets Corpus" uniqueSpeakerDistinction="//speaker/abbreviation" xsi:noNamespaceSchemaLocation="http://www.exmaralda.org/xml/comacorpus.xsd">
+  <DBNode />
+  <CorpusData>
+    <Communication Id="CIDFFFE0B74-4F69-0E92-A9D8-1388BA21E568" Name="KAP_1967_OldTent_nar">
+      <Setting>
+        <Description>
+          <Key Name="Archive Volume">not in archive</Key>
+          <Key Name="Published in">Barmich 2018: 460 (Text 5)</Key>
+          <Key Name="Published in (bibtex)">Бармич2018</Key>
+        </Description>
+        <Person>SID3303FEF1-FDF1-0628-E89E-098321D8B971</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">Old tent</Key>
+        <Key Name="0b Title (RU)">Старинный чум</Key>
+        <Key Name="1 Genre">nar</Key>
+        <Key Name="2a Recorded by">Barmich, Mariya</Key>
+        <Key Name="2b Date of recording">1967</Key>
+        <Key Name="3a Variety">Tundra</Key>
+        <Key Name="3b Dialect group">Western</Key>
+        <Key Name="3c Dialect">Kanin</Key>
+        <Key Name="4 Speakers">KAP</Key>
+        <Key Name="5a Transcribed by">Barmich, Mariya</Key>
+        <Key Name="5b Date of transcribing">unknown</Key>
+        <Key Name="5c Typed by">WNB</Key>
+        <Key Name="5d Time-aligned by">no sound</Key>
+        <Key Name="6a Translation into Russian">Barmich, Mariya</Key>
+        <Key Name="6b Translation into Russian edited">KiN</Key>
+        <Key Name="6c Translation into English">WNB; KiN</Key>
+        <Key Name="6d Translation into German">WA</Key>
+        <Key Name="6e Translation into Hungarian">...</Key>
+        <Key Name="7a Annotation SeR">BJ</Key>
+        <Key Name="7b Annotation SyF">BJ</Key>
+        <Key Name="7c Annotation IST">BJ</Key>
+        <Key Name="7d Annotation BOR_CS">...</Key>
+        <Key Name="7e Annotation ExLocPoss">not relevant</Key>
+        <Key Name="8 Glossed by">WNB</Key>
+        <Key Name="7f Annotation geo">...</Key>
+      </Description>
+      <Language Type="L1">
+        <LanguageCode>yrk</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Nenets Autonomous Okrug</Key>
+          <Key Name="Settlement">Nar`yan-Mar</Key>
+          <Key Name="Settlement (LatLng)">67.63805, 53.006926</Key>
+          <Key Name="Settlement (RU)">Нарьян-Мар</Key>
+        </Description>
+      </Location>
+      <Transcription Id="IDBD12D675-D649-1913-5BAC-E8C639206F8E">
+        <Name>KAP_1967_OldTent_nar</Name>
+        <Filename>KAP_1967_OldTent_nar.exb</Filename>
+        <NSLink>nar/KAP_1967_OldTent_nar/KAP_1967_OldTent_nar.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="IDC2174283-360E-B551-3475-9EFAC0A0DC73">
+        <Name>KAP_1967_OldTent_nar</Name>
+        <Filename>KAP_1967_OldTent_nar_s.exs</Filename>
+        <NSLink>nar/KAP_1967_OldTent_nar/KAP_1967_OldTent_nar_s.exs</NSLink>
+        <Description>
+          <Key Name="# EXB-SOURCE">KAP_1967_OldTent_nar.exb</Key>
+          <Key Name="# e">22</Key>
+          <Key Name="# sc">2</Key>
+          <Key Name="segmented">true</Key>
+          <Key Name="# INEL:w">22</Key>
+          <Key Name="# INEL:ip">25</Key>
+          <Key Name="# INEL:u">3</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FID115D317C-1B68-4FC7-9A0D-3F626C08D03C">
+        <filename>KAP_1967_OldTent_nar_tei.xml</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>nar/KAP_1967_OldTent_nar/KAP_1967_OldTent_nar_tei.xml</relPath>
+        <absPath>nar\KAP_1967_OldTent_nar\KAP_1967_OldTent_nar_tei.xml</absPath>
+        <Description />
+      </File>
+      <File Id="FID7CC406E1-8850-4AC0-A772-03389D4BD8CE">
+        <filename>KAP_1967_OldTent_nar.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>nar/KAP_1967_OldTent_nar/KAP_1967_OldTent_nar.eaf</relPath>
+        <absPath>nar\KAP_1967_OldTent_nar\KAP_1967_OldTent_nar.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Communication Id="CID3C8E776D-1C61-7BC4-812E-247E97C2AC91" Name="LAF_2002_Sentences_el">
+      <Setting>
+        <Description>
+          <Key Name="Archive Volume">not in archive</Key>
+          <Key Name="Published in">Barmich 2018: 461</Key>
+          <Key Name="Published in (bibtex)">Бармич2018</Key>
+        </Description>
+        <Person>SID1FA87C91-BC34-60AE-31B4-55F132C716F6</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">Sentences</Key>
+        <Key Name="0b Title (RU)">Образцы отдельных предложений</Key>
+        <Key Name="1 Genre">el</Key>
+        <Key Name="2a Recorded by">Barmich, Mariya</Key>
+        <Key Name="2b Date of recording">2002</Key>
+        <Key Name="3a Variety">Tundra</Key>
+        <Key Name="3b Dialect group">Western</Key>
+        <Key Name="3c Dialect">Kanin</Key>
+        <Key Name="4 Speakers">LAF</Key>
+        <Key Name="5a Transcribed by">Barmich, Mariya</Key>
+        <Key Name="5b Date of transcribing">unknown</Key>
+        <Key Name="5c Typed by">WNB</Key>
+        <Key Name="5d Time-aligned by">no sound</Key>
+        <Key Name="6a Translation into Russian">Barmich, Mariya</Key>
+        <Key Name="6b Translation into Russian edited">KiN</Key>
+        <Key Name="6c Translation into English">WNB; KiN</Key>
+        <Key Name="6d Translation into German">BJ</Key>
+        <Key Name="6e Translation into Hungarian">...</Key>
+        <Key Name="7a Annotation SeR">WNB</Key>
+        <Key Name="7b Annotation SyF">WNB</Key>
+        <Key Name="7c Annotation IST">BJ</Key>
+        <Key Name="7d Annotation BOR_CS">WNB</Key>
+        <Key Name="7e Annotation ExLocPoss">not relevant</Key>
+        <Key Name="8 Glossed by">WNB</Key>
+        <Key Name="7f Annotation geo">...</Key>
+      </Description>
+      <Language Type="L1">
+        <LanguageCode>yrk</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">...</Key>
+          <Key Name="Settlement">Saint Petersburg</Key>
+          <Key Name="Settlement (LatLng)">59.9310584, 30.3609097</Key>
+          <Key Name="Settlement (RU)">Санкт-Петербург</Key>
+        </Description>
+      </Location>
+      <Transcription Id="ID682FBD0C-62C2-7550-CFED-344A2A04F01D">
+        <Name>LAF_2002_Sentences_el</Name>
+        <Filename>LAF_2002_Sentences_el.exb</Filename>
+        <NSLink>el/LAF_2002_Sentences_el/LAF_2002_Sentences_el.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="ID77904427-C581-2AD4-3A80-5DCA466FBD7A">
+        <Name>LAF_2002_Sentences_el</Name>
+        <Filename>LAF_2002_Sentences_el_s.exs</Filename>
+        <NSLink>el/LAF_2002_Sentences_el/LAF_2002_Sentences_el_s.exs</NSLink>
+        <Description>
+          <Key Name="# EXB-SOURCE">LAF_2002_Sentences_el.exb</Key>
+          <Key Name="# e">24</Key>
+          <Key Name="# sc">2</Key>
+          <Key Name="segmented">true</Key>
+          <Key Name="# INEL:w">24</Key>
+          <Key Name="# INEL:ip">31</Key>
+          <Key Name="# INEL:u">6</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FIDB11AB7DA-545B-4853-9DCD-218F7A4C06DF">
+        <filename>LAF_2002_Sentences_el_tei.xml</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>el/LAF_2002_Sentences_el/LAF_2002_Sentences_el_tei.xml</relPath>
+        <absPath>el\LAF_2002_Sentences_el\LAF_2002_Sentences_el_tei.xml</absPath>
+        <Description />
+      </File>
+      <File Id="FID4373DE67-59AA-4183-BA2E-C8EDBAE13F7B">
+        <filename>LAF_2002_Sentences_el.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>el/LAF_2002_Sentences_el/LAF_2002_Sentences_el.eaf</relPath>
+        <absPath>el\LAF_2002_Sentences_el\LAF_2002_Sentences_el.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Communication Id="CID372C8E71-0380-F819-1F51-636DBFC847FE" Name="RE_197012_Reindeer_nar">
+      <Setting>
+        <Description>
+          <Key Name="Archive Volume">not in archive</Key>
+          <Key Name="Published in">Pusztay 1976: 370</Key>
+          <Key Name="Published in (bibtex)">Pusztay1976</Key>
+        </Description>
+        <Person>SID54679AAA-494E-E386-E8AF-7AEA10549B94</Person>
+      </Setting>
+      <Description>
+        <Key Name="0a Title">Reindeer</Key>
+        <Key Name="0b Title (RU)">Северный олень</Key>
+        <Key Name="1 Genre">nar</Key>
+        <Key Name="2a Recorded by">Pusztay, János</Key>
+        <Key Name="2b Date of recording">1970</Key>
+        <Key Name="3a Variety">Forest</Key>
+        <Key Name="3b Dialect group">not relevant</Key>
+        <Key Name="3c Dialect">Numto</Key>
+        <Key Name="4 Speakers">RE</Key>
+        <Key Name="5a Transcribed by">Pusztay, János</Key>
+        <Key Name="5b Date of transcribing">...</Key>
+        <Key Name="5c Typed by">BJ; AAV</Key>
+        <Key Name="5d Time-aligned by">no sound</Key>
+        <Key Name="6a Translation into Russian">Lopatina, Valeriia</Key>
+        <Key Name="6b Translation into Russian edited">not relevant</Key>
+        <Key Name="6c Translation into English">BJ</Key>
+        <Key Name="6d Translation into German">Pusztay, János</Key>
+        <Key Name="7a Annotation SeR">BJ</Key>
+        <Key Name="7b Annotation SyF">BJ</Key>
+        <Key Name="7c Annotation IST">BJ</Key>
+        <Key Name="7d Annotation BOR_CS">not relevant</Key>
+        <Key Name="7e Annotation ExLocPoss">DCh</Key>
+        <Key Name="8 Glossed by">BJ</Key>
+        <Key Name="6e Translation into Hungarian">...</Key>
+        <Key Name="7f Annotation geo">...</Key>
+      </Description>
+      <Language Type="L1">
+        <LanguageCode>yrk</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Leningrad Oblast</Key>
+          <Key Name="Settlement">Leningrad</Key>
+          <Key Name="Settlement (LatLng)">59.939099, 30.315877</Key>
+          <Key Name="Settlement (RU)">Ленинград</Key>
+        </Description>
+      </Location>
+      <Transcription Id="IDC024475F-27F1-8857-4F02-06EED5DC0BF0">
+        <Name>RE_197012_Reindeer_nar</Name>
+        <Filename>RE_197012_Reindeer_nar.exb</Filename>
+        <NSLink>nar/RE_197012_Reindeer_nar/RE_197012_Reindeer_nar.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="ID8841FB68-3CF9-9334-6ABD-EE7369B7343D">
+        <Name>RE_197012_Reindeer_nar</Name>
+        <Filename>RE_197012_Reindeer_nar_s.exs</Filename>
+        <NSLink>nar/RE_197012_Reindeer_nar/RE_197012_Reindeer_nar_s.exs</NSLink>
+        <Description>
+          <Key Name="# EXB-SOURCE">RE_197012_Reindeer_nar.exb</Key>
+          <Key Name="# e">21</Key>
+          <Key Name="# sc">2</Key>
+          <Key Name="segmented">true</Key>
+          <Key Name="# INEL:w">21</Key>
+          <Key Name="# INEL:ip">26</Key>
+          <Key Name="# INEL:u">5</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <File Id="FID57A72B5D-E555-497A-99BD-8835F96EE517">
+        <filename>RE_197012_Reindeer_nar_tei.xml</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>nar/RE_197012_Reindeer_nar/RE_197012_Reindeer_nar_tei.xml</relPath>
+        <absPath>nar\RE_197012_Reindeer_nar\RE_197012_Reindeer_nar_tei.xml</absPath>
+        <Description />
+      </File>
+      <File Id="FID65CCCFC6-8913-46DF-85A2-FBC2744881B6">
+        <filename>RE_197012_Reindeer_nar.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>nar/RE_197012_Reindeer_nar/RE_197012_Reindeer_nar.eaf</relPath>
+        <absPath>nar\RE_197012_Reindeer_nar\RE_197012_Reindeer_nar.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
+    <Speaker Id="SID3303FEF1-FDF1-0628-E89E-098321D8B971">
+      <Sigle>KAP</Sigle>
+      <Pseudo>Kanyukova, Anna Pavlovna</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>yrk</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Nenets</Key>
+          <Key Name="2 Variety">Tundra</Key>
+          <Key Name="3 Dialect group">Western</Key>
+          <Key Name="4 Dialect">Kanin</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>...</LanguageCode>
+        <Description>
+          <Key Name="Second language">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biogr. data">
+        <Description>
+          <Key Name="1a Place of birth">...</Key>
+          <Key Name="1b Place of birth (RU)">...</Key>
+          <Key Name="1c Place of birth (LatLng)">...</Key>
+          <Key Name="2 Region">Nenets Autonomous Okrug</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1906</Key>
+          <Key Name="5 Date of death">...</Key>
+          <Key Name="6a Former residences">...</Key>
+          <Key Name="6b Former residences (RU)">...</Key>
+          <Key Name="7a Domicile">Nar`yan-Mar</Key>
+          <Key Name="7b Domicile (RU)">Нарьян-Мар</Key>
+          <Key Name="7c Domicile (LatLng)">67.63805, 53.006926</Key>
+          <Key Name="8a Other information">...</Key>
+          <Key Name="8b Other information (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1 Education">...</Key>
+          <Key Name="2 Higher educaiton">...</Key>
+          <Key Name="3 Occupation">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Ethnicity">
+        <Description>
+          <Key Name="1 Ethnicity">Nenets</Key>
+          <Key Name="2a Ethnicity of mother">...</Key>
+          <Key Name="2b Name of mother">...</Key>
+          <Key Name="3a Ethnicity of father">...</Key>
+          <Key Name="3b Name of father">...</Key>
+          <Key Name="4a Ethnicity of husband/wife">...</Key>
+          <Key Name="4b Name of husband/wife">...</Key>
+          <Key Name="5a Ethnicity of grandparents">...</Key>
+          <Key Name="5b Names of grandparents">...</Key>
+          <Key Name="6a Family">...</Key>
+          <Key Name="6b Family (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Consultant of">Barmich, Mariya</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Kanyukova</Key>
+        <Key Name="1b Family name (RU)">Канюкова</Key>
+        <Key Name="2a Given name">Anna</Key>
+        <Key Name="2b Given name (RU)">Анна</Key>
+        <Key Name="3a Patronymic">Pavlovna</Key>
+        <Key Name="3b Patronymic (RU)">Павловна</Key>
+        <Key Name="4 Also known as">...</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SID1FA87C91-BC34-60AE-31B4-55F132C716F6">
+      <Sigle>LAF</Sigle>
+      <Pseudo>Laty`sheva, Anna Fyodorovna</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>yrk</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Nenets</Key>
+          <Key Name="2 Variety">Tundra</Key>
+          <Key Name="3 Dialect group">Western</Key>
+          <Key Name="4 Dialect">Kanin</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>...</LanguageCode>
+        <Description>
+          <Key Name="Second language">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biogr. data">
+        <Description>
+          <Key Name="1a Place of birth">...</Key>
+          <Key Name="1b Place of birth (RU)">...</Key>
+          <Key Name="2 Region">...</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1980</Key>
+          <Key Name="5 Date of death">...</Key>
+          <Key Name="6a Former residences">...</Key>
+          <Key Name="7a Domicile">...</Key>
+          <Key Name="7b Domicile (RU)">...</Key>
+          <Key Name="7c Domicile (LatLng)">...</Key>
+          <Key Name="8a Other information">...</Key>
+          <Key Name="8b Other information (RU)">...</Key>
+          <Key Name="6b Former residences (RU)">...</Key>
+          <Key Name="1c Place of birth (LatLng)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1 Education">...</Key>
+          <Key Name="2 Higher educaiton">student of the Russian State Pedagogical University in the name of A. I. Herzen</Key>
+          <Key Name="3 Occupation">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Ethnicity">
+        <Description>
+          <Key Name="1 Ethnicity">Nenets</Key>
+          <Key Name="2a Ethnicity of mother">...</Key>
+          <Key Name="2b Name of mother">...</Key>
+          <Key Name="3a Ethnicity of father">...</Key>
+          <Key Name="3b Name of father">...</Key>
+          <Key Name="4a Ethnicity of husband/wife">...</Key>
+          <Key Name="4b Name of husband/wife">...</Key>
+          <Key Name="5a Ethnicity of grandparents">...</Key>
+          <Key Name="5b Names of grandparents">...</Key>
+          <Key Name="6a Family">...</Key>
+          <Key Name="6b Family (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Consultant of">Barmich, Mariya</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Laty`sheva</Key>
+        <Key Name="1b Family name (RU)">Латышева</Key>
+        <Key Name="2a Given name">Anna</Key>
+        <Key Name="2b Given name (RU)">Анна</Key>
+        <Key Name="3a Patronymic">Fyodorovna</Key>
+        <Key Name="3b Patronymic (RU)">Фёдоровна</Key>
+        <Key Name="4 Also known as">...</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SID54679AAA-494E-E386-E8AF-7AEA10549B94">
+      <Sigle>RE</Sigle>
+      <Pseudo>Randimova, Evdokiya</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>female</Sex>
+      <Language Type="L1">
+        <LanguageCode>yrk</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Nenets</Key>
+          <Key Name="2 Variety">Forest</Key>
+          <Key Name="3 Dialect group">not relevant</Key>
+          <Key Name="4 Dialect">Numto</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>kca</LanguageCode>
+        <Description>
+          <Key Name="Second language">Khanty</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biogr. data">
+        <Description>
+          <Key Name="1a Place of birth">Numto</Key>
+          <Key Name="1b Place of birth (RU)">Нумто</Key>
+          <Key Name="2 Region">...</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">1949</Key>
+          <Key Name="5 Date of death">...</Key>
+          <Key Name="6a Former residences">...</Key>
+          <Key Name="7a Domicile">...</Key>
+          <Key Name="7b Domicile (RU)">...</Key>
+          <Key Name="7c Domicile (LatLng)">...</Key>
+          <Key Name="8a Other information">...</Key>
+          <Key Name="8b Other information (RU)">...</Key>
+          <Key Name="6b Former residences (RU)">...</Key>
+          <Key Name="1c Place of birth (LatLng)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1 Education">...</Key>
+          <Key Name="2 Higher educaiton">...</Key>
+          <Key Name="3 Occupation">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Ethnicity">
+        <Description>
+          <Key Name="1 Ethnicity">Nenets</Key>
+          <Key Name="2a Ethnicity of mother">...</Key>
+          <Key Name="2b Name of mother">...</Key>
+          <Key Name="3a Ethnicity of father">...</Key>
+          <Key Name="3b Name of father">...</Key>
+          <Key Name="4a Ethnicity of husband/wife">...</Key>
+          <Key Name="4b Name of husband/wife">...</Key>
+          <Key Name="5a Ethnicity of grandparents">...</Key>
+          <Key Name="5b Names of grandparents">...</Key>
+          <Key Name="6a Family">...</Key>
+          <Key Name="6b Family (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Consultant of">Pusztay, János</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Randimova</Key>
+        <Key Name="1b Family name (RU)">Рандимова</Key>
+        <Key Name="2a Given name">Evdokiya</Key>
+        <Key Name="2b Given name (RU)">Евдокия</Key>
+        <Key Name="3a Patronymic">...</Key>
+        <Key Name="3b Patronymic (RU)">...</Key>
+        <Key Name="4 Also known as">...</Key>
+      </Description>
+    </Speaker>
+  </CorpusData>
+  <AsocFile Id="FIDD7D1023A-969D-78F9-B9G0-6D4B6F4DDD65">
+    <Name>INEL Nenets Corpus 1.0 User Documentation</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Documentation</Key>
+    </Description>
+    <File Id="FIDD9FF4DC1-30DD-B9R7-1274-1GA3479B0D42">
+      <filename>INEL_Nenets_Corpus.pdf</filename>
+      <mimetype>application/pdf</mimetype>
+      <relPath>documentation/INEL_Nenets_Corpus.pdf</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FID34GA533D-951D-76A9-B9B1-6D4E7AD1DD66">
+    <Name>INEL Nenets Corpus 1.0 Annotation Panel</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Technical</Key>
+    </Description>
+    <File Id="FIDD9FF4EC4-66DD-B9R8-1474-1BF8479B0D43">
+      <filename>annotation-panel-inel.xml</filename>
+      <mimetype>text/xml</mimetype>
+      <relPath>corpus-utilities/annotation-panel-inel.xml</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FID34GF583E-919D-73A9-B9B0-6D4G6AD2DD96">
+    <Name>INEL Nenets Corpus 1.0 Glossing Panel</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Technical</Key>
+    </Description>
+    <File Id="FIDD0FF4EF4-66DD-B1M8-1474-1BF8475C0D43">
+      <filename>gloss-panel-nenets.xml</filename>
+      <mimetype>text/xml</mimetype>
+      <relPath>corpus-utilities/gloss-panel-nenets.xml</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <AsocFile Id="FID34GF923D-939D-70A9-B9K1-6D4A6AD2DD69">
+    <Name>INEL Nenets Corpus 1.0 Coma Overview</Name>
+    <Description>
+      <Key Name="Language">English</Key>
+      <Key Name="Type">Technical</Key>
+    </Description>
+    <File Id="FIDD9FF4EC4-66DD-B9R8-1474-1BF8479B0D47">
+      <filename>coma_overview.html</filename>
+      <mimetype>text/html</mimetype>
+      <relPath>coma_overview.html</relPath>
+      <Description />
+    </File>
+  </AsocFile>
+  <Description>
+    <Key Name="DC:coverage">Russian Federation; 1940-2011</Key>
+    <Key Name="DC:created">2024-12-31</Key>
+    <Key Name="DC:creator">Josefina Budzisch; Beáta Wagner-Nagy</Key>
+    <Key Name="DC:description">The INEL Nenets corpus has been created within the long-term INEL project ("Grammatical Descriptions, Corpora and Language Technology for Indigenous Northern Eurasian Languages"), 2016–2033. The corpus includes texts recorded between 1940–2011 in both Nenets lects – Forest Nenets and Tundra Nenets. All texts in the corpus are provided with interlinear morpheme-by-morpheme glosses and translation into English and Russian. Audio recording is also provided for one text.</Key>
+    <Key Name="DC:format">xml</Key>
+    <Key Name="DC:identifier">https://hdl.handle.net/11022/0000-0007-FE37-E</Key>
+    <Key Name="DC:language">yrk</Key>
+    <Key Name="DC:license">https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode</Key>
+    <Key Name="DC:publisher">Universität Hamburg, Mittelweg 177 / D-20148 Hamburg</Key>
+    <Key Name="DC:rightsHolder">INEL-Projekt, Institut für Finnougristik/Uralistik, Von-Melle-Park 6, Postfach #29 / D-20146 Hamburg, inel@uni-hamburg.de</Key>
+    <Key Name="DC:subject">Forest Nenets language; Tundra Nenets language</Key>
+    <Key Name="DC:title">INEL Nenets Corpus</Key>
+    <Key Name="DC:type">Collection</Key>
+    <Key Name="inel:corpusPrefix">nenets</Key>
+    <Key Name="inel:corpusVersion">1.0</Key>
+    <Key Name="inel:keywords">Uralic, Samoyedic, Nenets, Forest Nenets, Tundra Nenets, endangered language, language contact, language documentation, legacy data, INEL, AdWHH, text corpus, speech corpus, parallel texts, folklore, tales, narrative, elicitation, song, transcription, time-aligned, audio, morphological glossing, part-of-speech, borrowings, code-switching, existential predication, locative predication, possessive predication, English translation, German translation, Russian translation, EXMARaLDA, ELAN, XML, ISO/TEI, уральские языки, самодийские языки, ненецкий язык, лесной ненецкий, тундровый ненецкий, угрожаемые языки, языковые контакты, документирование языков, архивные материалы, корпус текстов, речевой корпус, параллельные тексты, фольклор, сказки, рассказ, элицитация, песня, транскрипция, синхронизация, звук, морфологическое глоссирование, часть речи, заимствования, переключение кодов, экзистенциальная предикация, локативная предикация, посессивная предикация, английский перевод, немецкий перевод, русский перевод</Key>
+    <Key Name="inel:shortDescription">Linguistic corpus of Forest and Tundra Nenets</Key>
+    <Key Name="olac:annotator">Josefina Budzisch; Beáta Wagner-Nagy</Key>
+    <Key Name="olac:compiler">INEL-Projekt, Institut für Finnougristik/Uralistik, Von-Melle-Park 6, Postfach #29 / D-20146 Hamburg, inel@uni-hamburg.de</Key>
+    <Key Name="olac:developer">Elena Lazarenko; Aleksandr Riaposov; Timm Lehmberg</Key>
+    <Key Name="olac:editor">Beáta Wagner-Nagy; Alexandre Arkhipov</Key>
+    <Key Name="olac:sponsor">Akademie der Wissenschaften in Hamburg, https://www.awhamburg.de/</Key>
+  </Description>
+</Corpus>
