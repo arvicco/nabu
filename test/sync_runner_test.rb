@@ -2255,6 +2255,140 @@ class SyncRunnerTest < Minitest::Test
     assert_equal [1], Nabu::Store::DictionaryEntry.select_map(:revision).uniq
   end
 
+  # --- a lane-bearing source's index step is document-grained -----------
+  #
+  # MEASURED 2026-12-20: a six-document change to oracc (a source with a
+  # dictionary lane) made its index step rewrite the source's WHOLE slice
+  # — 1,920,693 rows, past the rewrite ceiling, the whole-index shadow.
+  # The lane's entries feed no passage-keyed index row, so the step works
+  # the load's delta (inline) or the sidecar diff (deferred) like every
+  # other source. The proof is a tampered fts row of an UNCHANGED passage:
+  # a whole-slice rewrite would restore it, the document grain leaves it.
+
+  # +count+ two-passage documents d01.txt… beside the two-entry glossary.
+  def write_lane_documents(count)
+    dir = File.join(@canonical, "lane-src")
+    FileUtils.mkdir_p(dir)
+    (1..count).each { |i| write_lane_document(i, "line #{i}") }
+    File.write(File.join(dir, "glossary.tsv"), "g1\tμῆνις\twrath\ng2\tθεά\tgoddess\n")
+  end
+
+  def write_lane_document(index, second)
+    File.write(File.join(@canonical, "lane-src", format("d%02d.txt", index)),
+               "Doc #{index}\nalpha #{index}\n#{second}\n")
+  end
+
+  def lane_passage_id(index, line)
+    Nabu::Store::Passage.first(urn: "urn:nabu:test_adapter:d#{format('%02d', index)}:#{line}").id
+  end
+
+  def fts_rowids = with_fulltext { |fulltext| fulltext[:passages_fts].select_map(Sequel.lit("rowid")).sort }
+
+  def tamper_fts_row(id) = with_fulltext { |fulltext| fulltext[:passages_fts].where(rowid: id).delete }
+
+  def staged_sync(runner, slug)
+    stages = []
+    reporter = Nabu::ProgressReporter.new(on_stage: ->(label, _eta) { stages << label })
+    [runner.sync(slug, parse_only: true, progress: reporter), stages]
+  end
+
+  def test_a_lane_bearing_six_document_change_touches_only_those_documents_rows
+    write_lane_documents(8)
+    runner = make_runner(registry(entry("lane-src", LaneTestAdapter, wired: true)))
+    runner.sync("lane-src", parse_only: true)
+    tampered = lane_passage_id(8, 1)
+    tamper_fts_row(tampered)
+    (1..6).each { |i| write_lane_document(i, "revised #{i}") }
+
+    outcome, stages = staged_sync(runner, "lane-src")
+
+    assert_equal 16, outcome.indexed, "the count stays the source's live total"
+    refute_includes fts_rowids, tampered, "an unchanged document's row was not rewritten"
+    assert_includes stages, "index delta: lane-src — 6 changed / 0 removed rows"
+    assert(stages.any? { |line| line.start_with?("fts write path: lane-src — rewrite (6 written, 6 deleted;") },
+           "only the six changed rows are written and deleted (#{stages.inspect})")
+    with_fulltext do |fulltext|
+      assert_equal 6, fulltext[:passages_fts].where(Sequel.lit("passages_fts MATCH ?", "revised")).count,
+                   "the six changed documents' new text is searchable"
+    end
+  end
+
+  # Load twice, nothing changed: no index row churns — the tampered row
+  # stays absent and every other rowid stays put.
+  def test_a_lane_bearing_re_sync_churns_no_index_row
+    write_lane_documents(4)
+    runner = make_runner(registry(entry("lane-src", LaneTestAdapter, wired: true)))
+    runner.sync("lane-src", parse_only: true)
+    tampered = lane_passage_id(2, 2)
+    tamper_fts_row(tampered)
+    before = fts_rowids
+
+    _outcome, stages = staged_sync(runner, "lane-src")
+
+    assert_equal before, fts_rowids, "no row written or deleted by an idempotent re-sync"
+    assert_includes stages, "index delta: lane-src — 0 changed / 0 removed rows"
+    refute(stages.any? { |line| line.start_with?("reflex root closure") },
+           "an unchanged lane re-walks no closure (#{stages.inspect})")
+  end
+
+  def test_a_lane_bearing_withdrawn_document_leaves_the_index
+    write_lane_documents(8)
+    runner = make_runner(registry(entry("lane-src", LaneTestAdapter, wired: true)))
+    runner.sync("lane-src", parse_only: true)
+    gone = [lane_passage_id(3, 1), lane_passage_id(3, 2)]
+    tampered = lane_passage_id(5, 1)
+    tamper_fts_row(tampered)
+    File.delete(File.join(@canonical, "lane-src", "d03.txt"))
+
+    _outcome, stages = staged_sync(runner, "lane-src")
+
+    rowids = fts_rowids
+    assert_empty gone & rowids, "the withdrawn document's rows left the index"
+    refute_includes rowids, tampered, "an unchanged document's row was not rewritten"
+    assert_includes stages, "index delta: lane-src — 0 changed / 2 removed rows"
+  end
+
+  # The lane's own state (its entries) moves the reflex closure, which the
+  # step re-walks when the lane load changed something — never the slice.
+  def test_a_lane_only_change_re_walks_the_closure_and_rewrites_no_passage_row
+    write_lane_documents(4)
+    runner = make_runner(registry(entry("lane-src", LaneTestAdapter, wired: true)))
+    runner.sync("lane-src", parse_only: true)
+    tampered = lane_passage_id(1, 1)
+    tamper_fts_row(tampered)
+    File.write(File.join(@canonical, "lane-src", "glossary.tsv"), "g3\tλόγος\tword\n", mode: "a")
+
+    outcome, stages = staged_sync(runner, "lane-src")
+
+    assert_equal 1, outcome.dictionary_lane.added
+    refute_includes fts_rowids, tampered, "a lane change rewrites no passage row"
+    assert_includes stages, "index delta: lane-src — 0 changed / 0 removed rows"
+    assert(stages.any? { |line| line.start_with?("reflex root closure (crosswalk changed") }, stages.inspect)
+  end
+
+  # The deferred policy: `index refresh` of a lane-bearing source works the
+  # sidecar diff — only the changed documents' rows.
+  def test_a_deferred_lane_bearing_refresh_works_the_sidecar_diff
+    write_lane_documents(8)
+    runner = make_runner(registry(deferred_entry("lane-src", LaneTestAdapter)))
+    runner.sync("lane-src", parse_only: true)
+    runner.index_entry("lane-src")
+    tampered = lane_passage_id(8, 1)
+    tamper_fts_row(tampered)
+    (1..6).each { |i| write_lane_document(i, "revised #{i}") }
+    File.delete(File.join(@canonical, "lane-src", "d07.txt"))
+    runner.sync("lane-src", parse_only: true)
+    stages = []
+    reporter = Nabu::ProgressReporter.new(on_stage: ->(label, _eta) { stages << label })
+
+    assert_equal 14, runner.index_entry("lane-src", progress: reporter)
+    rowids = fts_rowids
+    refute_includes rowids, tampered, "an unchanged document's row was not rewritten — the refresh diffed"
+    assert_empty [lane_passage_id(7, 1), lane_passage_id(7, 2)] & rowids, "the withdrawn document left"
+    assert(stages.any? { |line| line.start_with?("index diff (catalog vs the row-sha sidecar): lane-src — ") },
+           stages.inspect)
+  end
+
   # No lane files in the cone = no dictionaries, no error; and a lane-less
   # source's Outcome carries nil (the CLI tail stays silent for it).
   def test_lane_absent_cone_is_honest_and_lane_less_sources_report_nil

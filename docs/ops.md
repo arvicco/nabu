@@ -743,6 +743,16 @@ typed `--deadline` that cannot cover the forecast refuses everywhere —
 no refusal ever suggests one: leave it off, and the index watcher kills
 only a stalled writer.
 
+A sync's index step writes only the rows of the documents its load
+changed, and so does `index refresh` (the row-sha sidecar's diff) — a
+source that also loads a dictionary lane (oracc, dcs, 84000, litopys,
+the Brückner and Nippo lanes) included; its lane load adds only a
+re-walk of the reflex closure (about 20 s) when an entry moved. A
+sync's printed slice figure is the LAST run's, not a price: a source
+whose last run rewrote its whole slice (oracc's last, before this
+grain: 32 minutes) prints that figure until one document-grained run
+records its own, so that one run takes `--accept-long` or a terminal.
+
 | Command | What / when | Notes |
 |---|---|---|
 | `bin/nabu runs` / `bin/nabu runs show ID` / `--json` | Every run card, live first, then the queued ones, then the 20 most recent ended ones (`--all`: every one): state, kind, scope, pid, start and age (live) or duration and exit status (ended), who started it, the card id. A live trickle with no card (started by older code) gets its own line. `show ID` (an id or a unique prefix) prints one card in full: timestamps, heartbeat, the price announced at start, log path, result line. Reach for it before starting anything long, and whenever a run's fate is in question. | Read-only and quasi-instant: the cards plus a pid probe each. A card still `running` whose process is gone reads `died`; one whose declared heartbeat has gone silent for 5 intervals reads `stalled`; one past 2× its announced price reads `overrun`. `runs close-stale` is the separate ledger remedy (§11). |

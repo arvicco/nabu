@@ -382,43 +382,6 @@ module Store
       assert_equal 12 + 50, forecast.shadow_rows, "other's 12 recorded rows + old's 50 after the load"
     end
 
-    # The sync preflight's read (IndexPreflight.whole_slice_forecasts): a
-    # dictionary-lane source rewrites its whole slice, so before the fetch
-    # the forecast is its whole indexed slice, nothing added — even where
-    # the sidecar could diff it.
-    def test_the_sync_preflight_forecasts_the_whole_slice_before_the_fetch
-      indexed_corpus
-      forecasts = Nabu::IndexPreflight.whole_slice_forecasts(catalog: @catalog, fulltext: @fulltext,
-                                                             slugs: %w[old], rewrite_ceiling: 5)
-      forecast = forecasts.fetch("old")
-
-      assert_equal [:shadow, 40, 40], [forecast.write.path, forecast.write.written, forecast.write.deleted]
-      assert_equal 12 + 40, forecast.shadow_rows
-    end
-
-    # The preflight's read is quick: no readiness walk (a minute on the
-    # live library) — the run checks readiness at its own decision.
-    def test_the_sync_preflights_forecast_skips_the_readiness_walk
-      indexed_corpus
-      walked = false
-      original = Indexer.method(:shadow_ready?)
-      Indexer.define_singleton_method(:shadow_ready?) do |*args|
-        walked = true
-        original.call(*args)
-      end
-      forecast = Nabu::IndexPreflight.whole_slice_forecasts(catalog: @catalog, fulltext: @fulltext,
-                                                            slugs: %w[old], rewrite_ceiling: 5).fetch("old")
-
-      assert_equal :shadow, forecast.write.path
-      refute walked, "the preflight never walks the index for readiness"
-      Indexer.fts_load_forecast(catalog: @catalog, fulltext: @fulltext, slug: "old", added_rows: 0,
-                                rewrite_ceiling: 5, diff: false)
-      assert walked, "the load's own forecast still checks readiness"
-    ensure
-      Indexer.singleton_class.send(:remove_method, :shadow_ready?)
-      Indexer.define_singleton_method(:shadow_ready?, original)
-    end
-
     def test_a_never_loaded_source_forecasts_an_append
       indexed_corpus
 

@@ -36,7 +36,8 @@ module Nabu
       #   sync skips it entirely.
       # - reflex_roots/stats: rebuilt when the source's lemma rows changed
       #   (84k rows live, ~seconds) or when +reflexes_changed+ says the
-      #   crosswalk itself did (dictionary syncs); a lemma-less source skips.
+      #   crosswalk itself did (dictionary syncs, and a dictionary lane that
+      #   moved an entry); a lemma-less source skips.
       #
       # Fallback: a fulltext db missing any table (first-ever sync) or whose
       # lemma table predates the tier column falls back to the full rebuild!.
@@ -47,8 +48,9 @@ module Nabu
       # exactly the upserted rows, so sync index cost is proportional to what
       # the load actually changed — never the slice size (the measured
       # pathology: an 8.9M-row cbeta rewrite serving a 35-document heal).
-      # The whole-slice rewrite remains the fallback for: no delta (callers
-      # predating the grain, dictionary-lane syncs), an OVERFLOWED delta
+      # The whole-slice rewrite remains the fallback for: no delta and no
+      # sidecar diff (the incremental rebuild's replay, --whole-slice, a
+      # slice the sidecar does not record), an OVERFLOWED delta
       # (the sets were freed — at that volume the slice costs the same), and
       # a HEALING refresh (pending marker at entry: the crashed run's work
       # is not in this load's delta, so only the full rewrite is honest).
