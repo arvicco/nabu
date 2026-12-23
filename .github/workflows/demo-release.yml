@@ -108,8 +108,26 @@ jobs:
             echo "is release-synced (one version line); bump server.json in the release's bump commit." >&2
             exit 1
           fi
+      # Once server.json offers the one-file bundle beside the container,
+      # the listing waits for the release runbook's test install of that
+      # bundle (docs/ops.md §12, the step before the listing): the release
+      # event no longer publishes it; the runbook fires this job by hand
+      # (`gh workflow run demo-release.yml -f jobs=registry-publish`).
+      - name: A listing that offers the bundle waits for the test install
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if jq -e '[.packages[] | select(.registryType == "mcpb")] | length > 0' server.json > /dev/null \
+            && [ "$EVENT" = "release" ]; then
+            echo "server.json offers the bundle: not published on the release event; fire this job by hand after the test install"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Skip if this version is already listed
         id: listed
+        if: steps.gate.outputs.publish == 'true'
         env:
           NAME: ${{ steps.server.outputs.name }}
           VERSION: ${{ steps.server.outputs.version }}

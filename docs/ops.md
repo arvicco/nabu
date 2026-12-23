@@ -1795,9 +1795,10 @@ automatically; no per-release action.
    first live release through this rail (v1.8.0) ran it in exactly
    that order. From the release whose `server.json` first offers the
    bundle beside the container, the job runs only after step 8 has
-   passed for that release: the same change that adds the bundle to
-   `server.json` takes the job off the release event, and it is fired
-   by hand with the command above.
+   passed for that release: the job reads `server.json`, and when it
+   lists an `mcpb` package the release event publishes nothing (the
+   run says so); fire it by hand with the command above once step 8
+   has passed.
 
 10. **The Glama listing's release:** a Glama release is the listing's
    OWN containerized build (their build spec installs Ruby into
