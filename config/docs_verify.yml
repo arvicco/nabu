@@ -219,6 +219,18 @@ steps:
       exit: 0
       output_includes: ["ἀγαπάω →", "3 hits (exact lemma match"]
 
+  - id: lemma-tulit
+    run: bin/nabu lemma tulit --lang lat
+    mode: network
+    claim:
+      page: docs/quickstart.md
+      quote: "an inflected form is answered with the lemma(s) it belongs to"
+    expect:
+      exit: 0
+      # The transcript's counts and source list are the reference box's;
+      # every answer path (form-of hit, miss, unattested) heads its line so.
+      output_includes: ["lemma tulit [lat]"]
+
   - id: sync-sblgnt
     run: bin/nabu sync sblgnt
     mode: network
