@@ -77,9 +77,10 @@ A start counts as the owner's only when it is typed at a terminal (its
 standard input is one). Anything else — an agent's shell, a `!` command
 in a chat window, a scheduled job — is the loop, and `NABU_RUN_BY=loop`
 declares the loop from a terminal too (it can only lower, never raise).
-The owner starts any crawl. The loop starts one only under an approval
-in force for exactly that source; holding none, its start files a
-numbered **request** instead and starts nothing:
+The owner starts any crawl. The loop starts one only under a run request
+the owner answered yes for exactly that source; holding none, its start
+files a **run request** (named by its job, `crawl-wellcome`) instead and
+starts nothing:
 
 ```sh
 bin/nabu runs start crawl wellcome --why "the next 2,000 titles for the Latin desk" --hours 24
@@ -88,20 +89,20 @@ bin/nabu runs start crawl wellcome --why "the next 2,000 titles for the Latin de
 EXPECT (exit nonzero; nothing started):
 
 ```
-runs start: not started — no approval in force for crawl wellcome; filed request 4: up to 24h elapsed, price now unpriced — a crawl runs at its declared pace; the owner answers at a terminal: bin/nabu yes 4 (or bin/nabu no 4)
+runs start: not started — crawl wellcome is over the line; filed run request crawl-wellcome: limit 24h elapsed, price now unpriced — a crawl runs at its declared pace; the owner answers at a terminal: bin/nabu yes crawl-wellcome (or bin/nabu no crawl-wellcome)
 ```
 
-The owner answers in two words, at a terminal: `bin/nabu yes 4` (or
-`bin/nabu yes 4 --hours 48` for another limit, `--standing` for one that
-stays when the crawl finishes) and `bin/nabu no 4`; each prints one
-sentence saying what was approved or refused. `bin/nabu runs requests`
-lists what waits for an answer, what is in force (used, left) and what
-closed since the owner last looked (`--mark` stores that look). An
-approval closes by itself when its hours are spent or when the crawl
-reports its cone exhausted (unless standing); `bin/nabu no 4` on an
-approval in force cancels it, and the loop may hand one back with
-`bin/nabu runs release 4` — a live crawl under it then stops before its
-next request. The crawl's detached runner never asks who is calling: it
+The owner answers in two words, at a terminal: `bin/nabu yes
+crawl-wellcome` (or `bin/nabu yes crawl-wellcome --hours 48` for another
+limit) and `bin/nabu no crawl-wellcome`; each prints one sentence.
+`bin/nabu requests` prints the register: what is asked, answered or
+running, and how each ended. A request is one job: it ends with its
+crawl's end — succeeded when the crawl reports its cone exhausted,
+stopped at its hours or short of the cone, failed on an error; `bin/nabu
+no crawl-wellcome` on an answered or running request cancels it, and the
+loop may withdraw an unstarted one with `bin/nabu requests withdraw
+crawl-wellcome --reason "…"` — a live crawl under a cancelled request
+stops before its next request. The crawl's detached runner never asks who is calling: it
 carries the starter and approval it was started with, and so does the
 load it runs for itself.
 
@@ -170,9 +171,9 @@ without the SUMMARY line; `complete` — the crawl ledger's last slice of
 every lane found the cone's end (a slice over an EMPTY census — nothing
 held, no list — is never read as complete); `suspended` — declared in the adapter's
 code, with its reason; `idle` — never trickled here, but sync or rail
-steps have crawled it; `never run`. The `approval:` column names a
-crawl approval when one is in force (`bin/nabu runs requests` lists
-them; `bin/nabu runs approvals` details each). The detail's second line is the command to act — start/resume,
+steps have crawled it; `never run`. The `approval:` column names the
+crawl's answered run request when there is one (`bin/nabu requests`
+lists them; `bin/nabu requests show NAME` details one). The detail's second line is the command to act — start/resume,
 stop while live (the rake stop for a runner started before run cards),
 or why no start applies — then the stop reason or the last event.
 
@@ -385,9 +386,8 @@ source (one per source) and logs the line
 QUEUED load of wellcome (run card 20261129T080000Z-load-wellcome-queued) — start it with: bin/nabu runs start 20261129T080000Z-load-wellcome-queued
 ```
 
-When the run was started by the owner (or under an approval in force —
-the answer `bin/nabu yes N` to the loop's request, or `bin/nabu runs
-approve crawl wellcome …`), the runner's process then
+When the run was started by the owner (or under a run request the owner
+answered — `bin/nabu yes crawl-wellcome`), the runner's process then
 loads what it fetched itself, once the crawl is over: that card's load
 (`sync wellcome --parse-only`, then `index refresh wellcome` — the
 source's index policy is deferred), priced from the ledger, its log

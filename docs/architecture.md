@@ -79,7 +79,7 @@ nabu/
 │   ├── config/                  # settings.yml, profile.yml, grants.yml, creep_acceptances.yml,
 │   │                            #   link_scopes.yml, lect_rulings.yml (see lib/nabu/config.rb),
 │   │                            #   credentials.yml (mode 600; written only by `nabu creds set`),
-│   │                            #   run_approvals/<id>.yml (§20; written only by Ops::RunApprovals)
+│   │                            #   run_requests/<name>.yml + gate.yml (§20; written only by Ops::RunApprovals)
 │   ├── shelves/<slug>/          # the owner shelves (§16)
 │   ├── history.sqlite3          # LEDGER (P7-1): runs, pins, revisions — never derived, never dropped
 │   ├── mined-links.sqlite3      # (the cost law, §1/§15): HEAVY mined link layers — written only by their
@@ -4376,67 +4376,107 @@ allowed:
   `embed`, `lemma-enrich` run directly): not gated by the rule; their card
   records the starter as read (`owner` at a terminal).
 
-*Approvals and requests* (`Nabu::Ops::RunApprovals`,
-`lib/nabu/ops/run_approvals.rb`, the one writer): one small YAML file per
-record under `local/config/run_approvals/<id>.yml` (an owner ruling:
-instance state beside `grants.yml`; tmp + rename under a lock file),
-format 2. Each record has a small sequential NUMBER (what the owner
-types), the kind, the exact scope, the limits, the price computed when it
-was asked or approved, where it came from (`owner` / `loop`, at a terminal
-or not, the date), the loop's one line of reason (a request) or the
-owner's words (an approval), the answer with its origin, a closing (when,
-why, by whom), the share's measured whole, and every run started under it
-with its allotment and what it consumed. Its state is one of:
+*Run requests* (`Nabu::Ops::RunApprovals`, `lib/nabu/ops/run_approvals.rb`,
+the one writer; the class keeps its older name so the runners' requires
+stand): one small YAML CARD per request under
+`local/config/run_requests/<name>.yml` (an owner ruling: instance state
+beside `grants.yml`; tmp + rename under a lock file), format 3 — the only
+format the gateway reads. A card carries its NAME (the handle the owner
+types: a load is named by its source, `skvr`; any other kind
+`<kind>-<scope>`, `crawl-hawramani-lexicon`; a name taken before gets
+`-2`, `-3` — names are unique forever in the folder and never move to
+another card), a NUMBER (counted on; the sixteen records the box held
+when the format changed keep theirs, shown as "earlier number N"), the
+kind and exact scope, an optional basket, and the REQUIRED fields the
+gateway refuses a request without (the refusal names the field): `what`
+the job is, `why_asked`, what it `changes` (documents, passages, disk),
+`estimate_seconds` and its `basis` (no estimate only beside a basis saying
+why), `limit_seconds` and `limit_reason`, `on_yes` and `on_no` (templates
+per kind, the latter naming the queue row when the card carries one),
+`follows` (what happens by itself afterwards), who `asked` and when, and
+`priced` (when and under which rule version). Optional: `queue_row` and
+`decision` (free text the caller supplies), `limits` (passages, bytes, a
+share — the meters other than hours, for the kinds that meter them).
+Written as the job goes: the `answer` (verb, who, where, when, the words,
+`limit_given` when the owner gives another limit), every run (its
+allotment, consumption, run card and log), and at the end `ended_at`,
+`outcome`, `outcome_note`, `used` (seconds, of the limit) and `result` (the
+run card's result line). Four STATES and seven OUTCOMES:
 
-- *waiting* — the loop's start held no approval and filed it (`nabu runs
-  start KIND SCOPE --why "…" --hours N`, or `start ID`): kind, scope, the
-  limit asked, the price computed now, the reason. Nothing starts; a second
-  start of the same kind and scope names the waiting one instead of filing
-  another. Without `--why` and a limit the start is refused, the line
-  saying how to ask.
-- *in force* — the owner's `nabu yes N` (the asked limits, each form given
-  — `--hours`, `--passages`, `--bytes`, `--share --of` — replacing the
-  asked one; `--standing` keeps it when its job finishes), or `nabu runs
-  approve KIND SCOPE [limits] [--standing] --words "…"` for a run nobody
-  requested.
-- *refused* — the owner's `nabu no N` to a waiting request.
-- *closed* — the approval ended: its limit spent (closed at the end of the
-  run that spent it, or at the next start when a died run's charge spent
-  it); its job finished (below; never a standing approval); handed back by
-  the loop (`nabu runs release N` — anyone may, it only reduces); cancelled
-  by the owner (`nabu no N` on an approval in force); or revoked (`nabu runs
-  revoke N`, kept for an approval nobody requested). A live run under a
-  closed approval stops at its next progress check, as under a revocation.
+- *asked* — the loop filed it (`request!`); an open card of the same kind
+  and scope is named instead of a second.
+- *answered* — the owner's `bin/nabu yes NAME` (owner-only, at a
+  terminal); `--hours` etc. replace the asked limit.
+- *running* — a run began under it (`begin_run!`); a run that died may be
+  restarted under it, charged as before.
+- *ended* — `succeeded` (the run ended finished, exit 0; a crawl only when
+  it reports its cone exhausted, short of it `stopped`), `failed` (exit not
+  0), `stopped` (a limit, a stop), `refused` (`no` to an asked card),
+  `cancelled` (`no` to an answered or running card — a live run stops at
+  its next progress check), `withdrawn` (`bin/nabu requests withdraw NAME
+  --reason "…"`, the loop or the owner: it only reduces), `expired` (still
+  asked at a gate: `bin/nabu requests gate`, which also writes
+  `local/config/run_requests/gate.yml` — `{at, tally_seconds}` — from which
+  "ended since the last gate" counts).
 
-`yes`, `no`, `approve`, `revoke` and `requests --mark` are owner-only and
-refuse without a terminal; each answer prints one sentence saying what was
-approved, refused or cancelled. *When a job is finished* (`LongRuns.
-command_finished` / `load_finished`, the crawl's own stop reason),
-conservatively per kind: a crawl when it reports its cone exhausted (every
-lane; any other stop leaves the approval in force); a load when its run
-ended finished, exit 0, and the source's unloaded backlog then reads 0
-(unmeasured = not finished); embed and lemma when the run ended finished,
-exit 0 (it ran out of work — a run that reached its passages allotment
-ends stopped); reuse and maintain when the run ended finished, exit 0 (a
-one-shot job). The runner judges it at the run's end and tells the
-approval through the guard (`Guard#finish!(finished:)`).
+A request is ONE job: any end of a run but a death ends the card, so
+nothing lingers in force after its job; there is no standing request and
+no closing rule to run later. What the owner types resolves (`resolve`):
+an earlier number (all digits, for one release, the name printed back),
+the card named exactly so in a state the verb applies to, the one open
+card of that base (`tlhdig` → `tlhdig-4`), a basket's items, else a
+refusal listing the candidates — never a guess.
 
-*The one list* (`Nabu::Ops::RunRequests`, read-only): `nabu runs
-requests` — and the desk report's approvals section — prints three
-headings: waiting for the owner's answer · in force (used, left; standing
-marked) · closed since the owner last looked (a read marker,
-`local/config/run_approvals/read.mark`, stored by `nabu runs requests
---mark`). Every record says where it came from. *Carry-over*: a format-1
-file (an approval written before requests existed) reads as an approval
-in force carried over, numbered in date order after the highest number on
-file (the origin "terminal not recorded"); the first write under the lock
-rewrites every format-1 file as format 2 with that number, so a number is
-never given twice. `nabu runs requests --closable` reports which approvals
-in force the closing rule would close now — a limit spent, or the job
-finished as read from the record (a crawl whose cone the roster reads
-complete; a load whose last run's card ended finished exit 0 with no
-backlog left; a command kind whose last run's card ended finished exit 0)
-— and closes none: the owner sees that list first. An approval names at least one limit,
+*The register* (`Nabu::Ops::RunRequests`, one renderer): every write that
+changes a state (filing, an answer, a run's first begin, its end, a
+withdrawal, the gate, the migration) re-renders the register under the
+same lock, atomically, at the path the settings overlay names under
+`boards.run_requests` (`local/config/settings.yml`; a relative path is read
+against the repository root; tracked code names only the key). No key =
+no render, said in one line. A progress write (every `TICK`) never
+renders. Sections: Asked, Answered, Running (cards, oldest first; a basket
+a heading with its total estimate) and Ended (a table, newest first: every
+card since the gate mark, then up to 20 before it). `bin/nabu requests`
+prints the same text in the terminal (heading marks dropped; `--json`,
+`--ended N`), `bin/nabu requests show NAME` one card in full,
+`bin/nabu requests render` renders now, and `bin/nabu requests board PATH`
+sets the one settings key (a text edit: every other line of the overlay
+kept byte for byte, its mode kept, nothing of it printed — the overlay
+holds a secret). `rake boards:check` (`Nabu::Ops::RunRequestsCheck`) fails
+on a register that differs from a fresh render (stale or hand-edited; the
+"Rendered" date line ignored), an asked card filed before the gate mark,
+and any record in an older shape (the old folder present, or a card not
+in format 3); no key = the register finding skipped, said in a note. The
+desk report (`rake boards:desk`) has a `requests` section read through
+the gateway: one line per asked card (name, title, estimate, limit, the
+answer to type), one per answered or running card, the count ended since
+the gate; its decisions head counts "N open item(s) + M run request(s)
+asked".
+
+*The migration* (`Nabu::Ops::RunRequestMigration`, `bin/nabu requests
+migrate [--supplement FILE] [--dry-run]`, run once): every record of the
+older folder `local/config/run_approvals/` (format 1 — approvals written
+before requests existed — and format 2 — numbered requests and approvals)
+is read by the migration's own raw reader, joined to its run cards (the
+exit status and result line decide the outcome; a record whose run card
+is absent stops the migration — the outcome is never guessed), named in
+old-number order, mapped field by field (an approval nobody requested
+reads `asked` by the owner with a `reconstructed` line saying it was never
+asked; the old line of reason becomes `what` unless the supplement gives
+one; the price at filing becomes the estimate and its basis, "at filing:
+…"), written through the gateway (`import!`, each card validated) and the
+old folder removed only when read = written = valid. The sixteen records
+the box held carry their outcome and note as data, checked against what
+the records and cards say (a mismatch stops it); the one whose job ran
+outside it reads its end from the history ledger's run row (local time
+there, converted to UTC). The supplement (instance data, keyed by old
+number: `what`, `follows`, `queue_row`, `decision`, `changes`) fills what
+the old records never carried, each field listed under `reconstructed`. A
+second run prints "nothing to migrate"; an interrupted one re-derives the
+same bytes and then removes. `--dry-run` prints the table and writes
+nothing.
+
+A card limits hours always, and the other meters
 each only where the kind's runner can meter it: hours (every kind — the
 elapsed time across all its runs), passages (embed, lemma — handed to the
 command's own `--limit`), bytes (embed, lemma, reuse — the growth of the
@@ -4469,11 +4509,11 @@ back) once per `TICK` (60 s). At an hours or bytes limit (or a closing, or
 a progress write that fails) the run stops itself cleanly: a `StepRun` interrupts its own process
 group (the step in flight stops as under `runs stop`), a crawl stops before
 its next request; the card ends `stopped`, exit 0, the result line naming
-the limit (`limit reached — hours: this run's 2h under approval <id> is
+the limit (`limit reached — hours: this run's 2h under request <name> is
 spent`). A run that processed its whole passages allotment ends `stopped`
-the same way. At the end the run's consumption is written back, with the
-runner's judgment whether the job is finished; the approval then closes
-itself when a limit is spent or (not standing) the job finished. Accounting
+the same way. At the end the run's consumption, exit status and result
+line are written back (`Guard#finish!(exit_status:, result:)` →
+`end_run!`), and the request ends with the outcome they give. Accounting
 is conservative where a number is unknown: a run still live is charged its
 whole passages allotment; a run that died is charged its last recorded time
 plus one `TICK`, the store's growth since its start when larger than its
