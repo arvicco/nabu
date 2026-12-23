@@ -449,6 +449,9 @@ module Nabu
           "tr-wikisource" => :structured, # each inscription's date: KT 732 / BK 735 from the texts' own
           #                                 animal-cycle date lines (no class), Tonyukuk c. 716–726
           #                                 attributed (class composition); place = the findspot
+          "kw-wikisource" => :structured, # each censused Cornish work's composition date (class
+          #                                 composition; a colophon date or the attributed span);
+          #                                 place = the attributed place of composition
           "nb-no" => :structured, # P165: the item record's issued year (+ the untouched
           #                         imprint date where it differs), class edition; place =
           #                         the imprint place in the print's own form (Christianiae)

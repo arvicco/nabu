@@ -398,6 +398,10 @@ sources:
     fields:
       author: author          # the census's attribution ("Yollığ Tigin (the text's own signature …)")
       work: work              # the work key (kul-tigin, bilge-kagan, tonyukuk)
+  kw-wikisource:              # 19 pages, 12 works
+    fields:
+      author: author          # the census's attribution ("John Tregear (tr.)", "Edward Lhuyd")
+      work: work              # the work key (ordinalia, creacon-of-the-world …) — joins a work's pages
   shiratori-shm:              # 1 edition
     fields:
       series: series          # "東洋文庫叢刊 第8 (The Tōyō Bunko Publications, Series C, Volume VIII)"

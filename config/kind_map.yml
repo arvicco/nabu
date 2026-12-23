@@ -3001,6 +3001,23 @@ sources:
       "monumental inscription": royal            # 1 — Tonyukuk: the statesman's monumental narrative
       #                                            of the khaganate — the head's "royal and monumental
       #                                            inscriptions", not a funerary text
+  kw-wikisource:      # the census's own per-work genre label (KwWikisource::WORKS), one per document;
+    #                   counts = admitted pages 2026-12-23 (19)
+    facet: genre
+    map:
+      "mystery play": literary/drama             # 9 — the three Ordinalia plays, the Creacon's five
+      #                                            parts, the Meriasek excerpt: the saints' and
+      #                                            scripture plays acted in the round
+      "religious poem": literary/poetry          # 1 — Pascon agan Arluth, the Passion in stanzas
+      "verse fragment": literary/poetry          # 1 — the Charter Fragment, a verse speech
+      "homilies": sermon/homily                  # 1 — Tregear's translation of Bonner's homilies
+      "glossary": lexical/glossary               # 2 — the Vocabularium Cornicum, Latin–Cornish
+      "preface": scholarly                       # 1 — Lhuyd's preface to his Cornish grammar
+      "folktale": literary/narrative/tale        # 1 — John of Chyannor
+      "letter": letter/private                   # 1 — Bodinar's letter
+      "song": literary/poetry/lyric              # 1 — Delkiow Sevi, a folk song
+      "certificate": letter/official             # 1 — a parson's certificate of banns to another,
+      #                                            in verse: the official letter is its function
   shiratori-shm:
     source_kind: historiography/chronicle   # P164: the Secret History of the Mongols — the
     #                                         Chinggisid house's chronicle, Shiratori's edition
