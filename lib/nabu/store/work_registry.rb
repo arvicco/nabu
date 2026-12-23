@@ -26,7 +26,8 @@ module Nabu
     #   maps through the same table the same-sentence identity reads
     #   (config/same_sentence.yml lasla_works).
     # - New Testament book codes: SBLGNT, Nestle 1904 (macula-greek),
-    #   OpenGNT and the STEPBible TAGNT mint one document per book under
+    #   OpenGNT, the STEPBible TAGNT, the Robinson–Pierpont Byzantine text
+    #   and Tischendorf's eighth edition mint one document per book under
     #   one shared code ("urn:nabu:sblgnt:matt"); the TLG numbers the 27
     #   books in canonical order (tlg0031.tlg001 Matthew … tlg027
     #   Revelation), so the code names the CTS work (NT_BOOKS).
@@ -155,8 +156,8 @@ module Nabu
       # urn or a metadata field a rule decodes).
       RUBY_SOURCES = %w[glaux diorisis lasla pta cllg-sc derge-kangyur derge-tengyur e84000
                         coptic-scriptorium oracc doec aspr ycoe
-                        sblgnt macula-greek opengnt stepbible-tagnt ocp digital-mishnah geste
-                        digital-mishnah-tosefta].freeze
+                        sblgnt macula-greek opengnt stepbible-tagnt rp-byzantine tischendorf ocp
+                        digital-mishnah geste digital-mishnah-tosefta].freeze
       # Cameron's number for one Old English text ("A3.6", "B14.32",
       # "B2.4.2.A"): a YCOE record naming a list or a range bundles several
       # texts in one file and joins nothing.
@@ -170,7 +171,7 @@ module Nabu
       # share, in the TLG's canonical order: the code at index i is
       # tlg0031.tlg(i+1) (the CLLG editions' titles: tlg001 Evangelium
       # secundum Matthaeum … tlg027 Apocalypsis Joannis).
-      NT_BOOK_SOURCES = %w[sblgnt macula-greek opengnt stepbible-tagnt].freeze
+      NT_BOOK_SOURCES = %w[sblgnt macula-greek opengnt stepbible-tagnt rp-byzantine tischendorf].freeze
       NT_BOOKS = %w[matt mark luke john acts rom 1cor 2cor gal eph phil col 1thess 2thess 1tim 2tim titus phlm
                     heb jas 1pet 2pet 1john 2john 3john jude rev].freeze
       # The Sefaria urns of the Mishnah's tractates (the work segment is the

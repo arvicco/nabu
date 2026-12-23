@@ -232,6 +232,22 @@ module Store
       assert_equal(["edition"], holdings("cts:tlg0031.tlg001").values.uniq)
     end
 
+    # The Robinson–Pierpont Byzantine text and Tischendorf's eighth edition
+    # mint on the same book codes; their parts that are not a book (the
+    # Byzantine appendices, Tischendorf's first form of the pericope) join
+    # no work.
+    def test_the_byzantine_and_tischendorf_books_join_the_tlg_works
+      document("sblgnt", "urn:nabu:sblgnt:john", language: "grc")
+      document("rp-byzantine", "urn:nabu:rp-byzantine:john", language: "grc")
+      document("rp-byzantine", "urn:nabu:rp-byzantine:pa", language: "grc")
+      document("tischendorf", "urn:nabu:tischendorf:john", language: "grc")
+      document("tischendorf", "urn:nabu:tischendorf:john-first-form", language: "grc")
+      build
+
+      assert_equal(%w[urn:nabu:rp-byzantine:john urn:nabu:sblgnt:john urn:nabu:tischendorf:john],
+                   holdings("cts:tlg0031.tlg004").keys.sort)
+    end
+
     def test_a_tohoku_number_joins_the_derge_text_and_its_84000_translation
       document("derge-kangyur", "urn:nabu:derge-kangyur:toh1-1", language: "xct")
       document("e84000", "urn:nabu:e84000:toh1-1", language: "en", title: "The Chapter on Going Forth")
