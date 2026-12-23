@@ -1096,6 +1096,41 @@ module Adapters
       end
     end
 
+    # A project unpacked into a nested folder (saao/saa01 → saao-saa01/saa01/)
+    # keeps its catalogue-row copies at the project's attic root,
+    # <attic>/saao-saa01/kept/. The tablet and its English page must find the
+    # same kept copy whether or not the attic also holds byte copies under the
+    # nested folder (which moves where the attic's project tree resolves).
+    def test_a_nested_project_tablet_and_its_english_page_find_the_same_kept_copy
+      [false, true].each do |attic_has_nested_bytes|
+        Dir.mktmpdir do |workdir|
+          FileUtils.cp_r(File.join(FIXTURES, "saao-saa01"), File.join(workdir, "saao-saa01"))
+          FileUtils.mkdir_p(File.join(workdir, "html-en"))
+          FileUtils.cp_r(File.join(FIXTURES, "html-en", "saao-saa01"), File.join(workdir, "html-en", "saao-saa01"))
+          adapter = conformance_adapter
+          live = File.join(workdir, "saao-saa01", "saa01", "corpusjson", "P224395.json")
+          live_ref = adapter.discover(workdir).find { |r| r.id == "urn:nabu:oracc:saao-saa01:P224395" }
+          kept = File.join(workdir, ".attic", "saao-saa01", "kept", "P224395.json")
+          write_kept_copy(kept, adapter.parse(live_ref), project: "saao-saa01", textid: "P224395")
+          if attic_has_nested_bytes
+            other = File.join(workdir, ".attic", "saao-saa01", "saa01", "corpusjson", "P000001.json")
+            FileUtils.mkdir_p(File.dirname(other))
+            FileUtils.cp(live, other)
+          end
+          File.truncate(live, 0)
+
+          refs = adapter.discover_with_attic(workdir).to_h { |ref| [ref.id, ref] }
+          label = attic_has_nested_bytes ? "with nested attic bytes" : "with no nested attic bytes"
+          tablet = refs["urn:nabu:oracc:saao-saa01:P224395"]
+          refute_nil tablet, "the kept tablet is discovered (#{label})"
+          assert_equal File.expand_path(kept), tablet.path, label
+          english = refs["urn:nabu:oracc:saao-saa01:P224395-en"]
+          refute_nil english, "the English page is kept beside its tablet (#{label})"
+          assert_equal File.expand_path(kept), english.metadata["corpusjson"], label
+        end
+      end
+    end
+
     def test_a_byte_copy_in_the_attic_wins_over_kept_rows_for_the_same_text
       Dir.mktmpdir do |workdir|
         FileUtils.cp_r(File.join(FIXTURES, "rimanum"), File.join(workdir, "rimanum"))

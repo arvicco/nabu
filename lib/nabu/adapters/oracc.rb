@@ -810,15 +810,16 @@ module Nabu
             metadata: metadata
           )
         end
-        tablets + kept_refs(project, dir, deferred) + translation_refs(workdir, project, dir, members, deferred)
+        tablets + kept_refs(workdir, project, dir, deferred) +
+          translation_refs(workdir, project, dir, members, deferred)
       end
 
       # One ref per kept copy in the catalogue's terms (OraccKeptCopy) — only
       # an attic tree carries a kept/ directory. A non-empty corpusjson for
       # the same text in the same tree wins: upstream's bytes beat the
       # catalogue's rows. Deferral applies as to any tablet.
-      def kept_refs(project, dir, deferred)
-        Dir.glob(File.join(dir, OraccKeptCopy::DIRNAME, "*.json")).filter_map do |path|
+      def kept_refs(workdir, project, dir, deferred)
+        Dir.glob(File.join(kept_dir(workdir, project), "*.json")).filter_map do |path|
           id = File.basename(path, ".json")
           bytes = File.join(dir, "corpusjson", "#{id}.json")
           next if File.empty?(path) || deferred.include?(id) || (File.file?(bytes) && !File.empty?(bytes))
@@ -859,7 +860,7 @@ module Nabu
 
         Dir.glob(File.join(workdir, TRANSLATIONS_DIRNAME, slug(project), "*.html")).filter_map do |path|
           id = File.basename(path, ".html")
-          corpusjson = tablet_corpusjson(workdir, dir, id)
+          corpusjson = tablet_corpusjson(workdir, project, dir, id)
           next nil if corpusjson.nil? || deferred.include?(id)
 
           metadata = { "project" => slug(project), "kind" => "translation",
@@ -888,7 +889,7 @@ module Nabu
         deferred = deferred_ids(workdir, project)
         Dir.glob(File.join(workdir, TRANSLATIONS_DIRNAME, slug(project), "*.html")).count do |path|
           id = File.basename(path, ".html")
-          tablet_corpusjson(workdir, dir, id).nil? || deferred.include?(id)
+          tablet_corpusjson(workdir, project, dir, id).nil? || deferred.include?(id)
         end
       end
 
@@ -898,15 +899,23 @@ module Nabu
       # and its still-served page stays its sibling), else its kept copy in
       # the catalogue's terms (OraccKeptCopy — no line refs, so the page
       # aligns by its printed labels); nil when none does.
-      def tablet_corpusjson(workdir, dir, id)
+      def tablet_corpusjson(workdir, project, dir, id)
         live = File.join(dir, "corpusjson", "#{id}.json")
         return live if File.file?(live) && !File.empty?(live)
 
         relative = File.expand_path(dir).delete_prefix("#{File.expand_path(workdir)}/")
         attic = File.join(workdir, ATTIC_DIRNAME, relative)
-        [File.join(attic, "corpusjson", "#{id}.json"), File.join(attic, OraccKeptCopy::DIRNAME, "#{id}.json")]
+        [File.join(attic, "corpusjson", "#{id}.json"),
+         File.join(kept_dir(File.join(workdir, ATTIC_DIRNAME), project), "#{id}.json")]
           .find { |kept| File.file?(kept) && !File.empty?(kept) }
       end
+
+      # Where a project's kept copies in the catalogue's terms live under
+      # +root+ (the attic): <root>/<slug>/kept/, at the project's own root
+      # even for a project unpacked into a nested folder (saao-saa01/saa01/),
+      # so discovery and the English-page lookup read one place whatever
+      # byte copies the attic holds under the nested folder.
+      def kept_dir(root, project) = File.join(root, slug(project), OraccKeptCopy::DIRNAME)
 
       # The per-project license gate (see class note): metadata.json's
       # license field must map to the manifest's declared class. An unknown
