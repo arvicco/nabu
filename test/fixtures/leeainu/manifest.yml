@@ -1,0 +1,43 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+# All files are trims of files INSIDE GitHub's commit-addressed archive of
+# lexibank/leeainu at 6f11257c804e0cb412696c141000b82324d3b6a2 — the archive is the fetchable unit.
+source: leeainu
+adapter_test:
+retrieved: "2026-12-23"
+files:
+  - path: cldf/cognates.csv
+    refetchable: false
+    provenance: local-trim
+    reason: extracted from the commit-addressed archive (codeload zip at 6f11257c) — re-cut per README
+    copied: "2026-12-23"
+    whole: false
+    trim: 35 records kept — the README recipe
+  - path: cldf/forms.csv
+    refetchable: false
+    provenance: local-trim
+    reason: extracted from the commit-addressed archive (codeload zip at 6f11257c) — re-cut per README
+    copied: "2026-12-23"
+    whole: false
+    trim: 36 records kept — the README recipe
+  - path: cldf/languages.csv
+    refetchable: false
+    provenance: local-trim
+    reason: extracted from the commit-addressed archive (codeload zip at 6f11257c) — re-cut per README
+    copied: "2026-12-23"
+    whole: false
+    trim: 19 records kept — the README recipe
+  - path: cldf/parameters.csv
+    refetchable: false
+    provenance: local-trim
+    reason: extracted from the commit-addressed archive (codeload zip at 6f11257c) — re-cut per README
+    copied: "2026-12-23"
+    whole: false
+    trim: 3 records kept — the README recipe
+  - path: raw/README.md
+    refetchable: false
+    provenance: local-trim
+    reason: extracted from the commit-addressed archive (codeload zip at 6f11257c) — the rejected-grain specimen
+    copied: "2026-12-23"
+    whole: true
+    trim: none

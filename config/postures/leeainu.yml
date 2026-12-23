@@ -1,0 +1,16 @@
+sources:
+  leeainu:
+    kind: {posture: unclassified, note: "a dictionary shelf — dialect cognate sets; kind folds
+        documents only"}
+    lect: {posture: identity, note: "ain — the registry's Ainu anchor is the shelf language and
+        the Hokkaido members' ISO code; the six Sakhalin dialects (Glottocode sakh1245, no ISO)
+        are sent by the declaration's varieties map to ain-sak, which the codemap resolves onto
+        the registry's Sakhalin Ainu variety (ain/sak). The thirteen Hokkaido dialects stay on
+        bare ain: the registry carries no Hokkaido sub-varieties"}
+    dating: {posture: undatable, note: "a reference dataset — the CLDF tables carry no dates;
+        the elicitation is Hattori and Chiri's of the 1950s (Hattori 1964), stated in the
+        dossier, not per row"}
+    places: {posture: unplaced, note: "variety coordinates are doculect reference points, not
+        findspots — no place claim at dictionary grain"}
+    script: {posture: implied, note: "Hattori's Latin transcription of Ainu (' for the glottal
+        stop, acute accent for pitch)"}

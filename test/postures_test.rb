@@ -675,7 +675,9 @@ class PosturesTest < Minitest::Test
                  "ADDED — dates (de, staged de:new by the issues' years): 312→313; mitra-parallel ADDED — " \
                  "codemap (lzh → zho/lit; san and xct bare): 313→314; " \
                  "ADDED — dates (de, staged de:new by the issues' years): 312→313; kytexts (yux), " \
-                 "nivkh-corpus (niv) ADDED — identity: 313→315"
+                 "nivkh-corpus (niv) and leeainu (ain; Sakhalin rows → ain-sak) ADDED — identity — and " \
+                 "northperulex ADDED — pending on a South American package (sai + the isolate anchors): " \
+                 "313→317"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -911,6 +913,8 @@ class PosturesTest < Minitest::Test
     # mitra-parallel joins codemap (the aligned corpus's lzh side → zho/lit,
     # the cbeta precedent; its san and xct sides stand bare): 41→42.
     # kytexts (yux) and nivkh-corpus (niv) join identity: 219→221.
+    # kytexts (yux), nivkh-corpus (niv) and leeainu (ain) join identity: 219→222;
+    # northperulex joins pending on a South American package (sai + isolate anchors): 1→2.
     assert_equal({ "dates" => 53, "codemap" => 42, "identity" => 224, "pending" => 2 }, by_posture)
   end
 end
