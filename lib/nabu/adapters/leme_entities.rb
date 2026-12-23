@@ -14,7 +14,7 @@ module Nabu
     # references (two of them C1 code points as LEME declares them: bullet
     # &#149;, highcaret &#136;) — decoded by the XML parser; none references
     # another entity.
-    # rubocop:disable Metrics/CollectionLiteralLength -- a pinned upstream snapshot inside the parser's
+    # A pinned upstream snapshot inside the parser's
     # code closure (its digest re-derives the shelves when it changes), never config data
     LEME_ENTITIES = {
       "AElig" => "&#198;", "AEligmacron" => "&#482;", "Aacute" => "&#193;", "Abreve" => "&#258;",
@@ -72,6 +72,5 @@ module Nabu
       "ygrave" => "&#7923;", "ymacron" => "&#563;", "yogh" => "&#658;", "yuml" => "&#255;", "zeta" => "&#950;",
       "zwj" => "&#8205;", "zwnj" => "&#8204;"
     }.freeze
-    # rubocop:enable Metrics/CollectionLiteralLength
   end
 end
