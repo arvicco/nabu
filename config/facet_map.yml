@@ -285,7 +285,6 @@ sources:
       author: author          # the title's "Name:" head (Wikman, "Kivi, Aleksis" …)
       translator: translator  # a head marked "(suom.)" — the Finnish translator
       editor: editor          # a head marked "(toim.)"
-  senie:                    # census 2026-10-21 (fixture-time, the full release file): 183
   omagyar:                    # census 2026-12-23 (the adapter's dry parse): 434 docs —
     fields: #                   the corpus's own text list on all
       collection: collection  # Hungarian Medieval Letters 244 · Middle Hungarian Bible

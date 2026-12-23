@@ -247,7 +247,6 @@ module Nabu
       "skvr" => [Spec.new(key: "notes")],
       "erab" => [Spec.new(key: "normalized"), Spec.new(key: "notes", fold: "et")],
       "hgds" => [Spec.new(key: "normalized")],
-      "hgds" => [Spec.new(key: "normalized")],
       "omagyar" => [Spec.new(key: "normalized")]
     }.freeze
 
