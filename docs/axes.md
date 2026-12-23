@@ -12,7 +12,7 @@ its Latin and at the Biblical scholar's for its scripture; the UD treebanks
 answer to a dozen desks at once. Multi-membership is the point, not an
 accident to be tidied away.
 
-Everything below documents **shipped behaviour** — the twenty-nine desks
+Everything below documents **shipped behaviour** — the thirty-two desks
 defined in `config/axes.yml`, their memberships declared per source in
 `config/sources/`, and the three command surfaces that read them. The
 desk listing on this page is not hand-maintained: it is a projection of the
@@ -47,7 +47,7 @@ build if the page and the registry ever disagree.
 
 ## The desks
 
-Twenty-nine desks, in the ratified order of `config/axes.yml` (which is also
+Thirty-two desks, in the ratified order of `config/axes.yml` (which is also
 the order the command surfaces render). Each leads with its **persona** —
 the hat's one-line self-description, printed verbatim by `nabu list --axis`
 and `nabu sync` — then the membership rationale, then the member slugs the
@@ -75,7 +75,7 @@ The Latin-to-vernacular continuum: CroALa's medieval and neo-Latin opens the des
 
 Documentary corpora at the artifact grain: papyri, the Latin/Greek and Levantine and Sicilian inscription databases, the Continental Celtic, Italic and Tyrsenian editions, ogham stones, Hittite tablets — the shelves where fragment search and findspots earn their keep.
 
-**Members** (55): `aio`, `armepic`, `ashli`, `calfa-inscriptions`, `ceipom`, `ceipp-rongorongo`, `damos`, `dharma-campa`, `dharma-deccan`, `dharma-khmer`, `dharma-nusantara`, `dharma-pyu`, `dharma-tamil`, `dio-epidoc`, `edb`, `edcs`, `edh`, `edr`, `elephantine`, `extrabiblical`, `ig-cyprus`, `iip`, `ircyr`, `irt`, `isicily`, `itant`, `kyprianos`, `latinnow`, `lexlep`, `lexlep-words`, `memis`, `nabu-places`, `nrich-geumseokmun`, `obi-burmese`, `ociana`, `ogham`, `open-etruscan`, `papygreek`, `papyri-ddbdp`, `paramara`, `pathyris-topography`, `pgp-geniza`, `pleiades`, `riig`, `rundata`, `runesdb`, `siddham`, `sigla`, `sii-clean`, `tir`, `tlhdig`, `trismegistos`, `trismegistos-geo`, `ucd`, `usep`
+**Members** (56): `aio`, `armepic`, `ashli`, `calfa-inscriptions`, `ceipom`, `ceipp-rongorongo`, `damos`, `dharma-campa`, `dharma-deccan`, `dharma-khmer`, `dharma-nusantara`, `dharma-pyu`, `dharma-tamil`, `dio-epidoc`, `ecg`, `edb`, `edcs`, `edh`, `edr`, `elephantine`, `extrabiblical`, `ig-cyprus`, `iip`, `ircyr`, `irt`, `isicily`, `itant`, `kyprianos`, `latinnow`, `lexlep`, `lexlep-words`, `memis`, `nabu-places`, `nrich-geumseokmun`, `obi-burmese`, `ociana`, `ogham`, `open-etruscan`, `papygreek`, `papyri-ddbdp`, `paramara`, `pathyris-topography`, `pgp-geniza`, `pleiades`, `riig`, `rundata`, `runesdb`, `siddham`, `sigla`, `sii-clean`, `tir`, `tlhdig`, `trismegistos`, `trismegistos-geo`, `ucd`, `usep`
 
 ### slavic
 
@@ -99,7 +99,7 @@ All three branches, oldest layer to the print era. Gothic: the Wulfila Bible lem
 
 Continental Celtic epigraphy (RIIG, Lexicon Leponticum and its word shelf), ogham Primitive Irish, CorPH's Early Irish, the St Gall Priscian glosses in Latin and Old Irish, the UD Old Irish treebanks, the kaikki attested-Celtic extracts riding wiktionary-recon, and the GPC open subset as the Welsh dictionary shelf.
 
-**Members** (23): `br-wikisource`, `corph`, `cy-wikisource`, `early-irish-glossaries`, `gpc`, `lexlep`, `lexlep-words`, `manx-texts`, `ogham`, `pomic`, `riig`, `stgall-priscian`, `ud`, `wiktionary-br`, `wiktionary-cel-bry-pro`, `wiktionary-cel-pro`, `wiktionary-cy`, `wiktionary-ga`, `wiktionary-gd`, `wiktionary-gv`, `wiktionary-kw`, `wiktionary-recon`, `wurzburg-glosses`
+**Members** (24): `br-wikisource`, `corph`, `cy-wikisource`, `early-irish-glossaries`, `gpc`, `kw-wikisource`, `lexlep`, `lexlep-words`, `manx-texts`, `ogham`, `pomic`, `riig`, `stgall-priscian`, `ud`, `wiktionary-br`, `wiktionary-cel-bry-pro`, `wiktionary-cel-pro`, `wiktionary-cy`, `wiktionary-ga`, `wiktionary-gd`, `wiktionary-gv`, `wiktionary-kw`, `wiktionary-recon`, `wurzburg-glosses`
 
 ### italic
 
@@ -139,7 +139,7 @@ The Hebrew-and-Aramaic language desk beside the cross-language biblical hat: OSH
 
 The Syriac language desk: the ETCBC Peshitta and the Digital Syriac Corpus, riding beside the biblical hat by design.
 
-**Members** (9): `etcbc-syriac`, `etcbc-syrnt`, `hmml-reading-room`, `peshitta`, `sedra`, `syriac-corpus`, `syriac-htr-gt`, `syriaca`, `wiktionary-syc`
+**Members** (10): `bl-syriac-manuscripts`, `etcbc-syriac`, `etcbc-syrnt`, `hmml-reading-room`, `peshitta`, `sedra`, `syriac-corpus`, `syriac-htr-gt`, `syriaca`, `wiktionary-syc`
 
 ### ethiopic
 
@@ -243,7 +243,7 @@ Literary and classical Chinese with its reconstruction instruments: Kanripo and 
 
 The Japanese lane, premodern-first: Genji in Ikeda's critical edition at manuscript-line grain, the Kokinshū and two Man'yōshū witnesses in NIJL's TEI, the みんなで翻刻 crowd-transcription mass, and the NRCT historical gazetteer — beside the ONCOJ corpus and lexicon, EDRDG's dictionaries, HDIC and Unihan shared with the Sinologist, and the kaikki ojp extract riding wiktionary-recon.
 
-**Members** (20): `aozora`, `edrdg`, `haga-jinmei`, `hdic`, `honkoku`, `ja-wikisource`, `kokubunken`, `kouigenji`, `kradfile`, `ndl-kotenseki`, `ninjal-textdb`, `nrct`, `oncoj`, `oncoj-lexicon`, `robbeetstriangulation`, `unihan`, `wiktionary-ain`, `wiktionary-jpx-pro`, `wiktionary-jpx-ryu-pro`, `wiktionary-recon`
+**Members** (21): `aozora`, `edrdg`, `haga-jinmei`, `hdic`, `honkoku`, `ja-wikisource`, `kokubunken`, `kouigenji`, `kradfile`, `ndl-kotenseki`, `ninjal-textdb`, `nrct`, `okinawa-go-jiten`, `oncoj`, `oncoj-lexicon`, `robbeetstriangulation`, `unihan`, `wiktionary-ain`, `wiktionary-jpx-pro`, `wiktionary-jpx-ryu-pro`, `wiktionary-recon`
 
 ### turkic
 
@@ -284,6 +284,14 @@ Africa beyond the Egyptian and Ethiopic desks: the NEH Ajami collection's Hausa,
 The early vernaculars of the eastern Baltic shore, where the Reformation and the Counter-Reformation first put Baltic and Finnic languages into print: SENIE's Old Latvian (1507–1800 — the catechisms, Mancelius, Glück's Bible, the manuscript dictionaries), with the Old Literary Finnish and the Old Lithuanian, Old Prussian and Old Estonian shelves joining as their packets land.
 
 **Members** (15): `agricola`, `digar-corpora`, `hgds`, `omagyar`, `senie`, `vakk`, `vks`, `vnsk`, `wiktionary-et`, `wiktionary-izh`, `wiktionary-krl`, `wiktionary-lud`, `wiktionary-vep`, `wiktionary-vot`, `wiktionary-vro`
+
+### uralic
+
+> The Uralicist — the Old Hungarian codices and Agricola's Finnish to the Samoyed field notebooks, one family across nine branches.
+
+The Uralic family whole, Finnic and Saami to Hungarian, Mordvin, Permic, Ob-Ugric and Samoyedic. It opens on the held Finnic shelves (VKS's Old Literary Finnish of 1543–1810, VAKK's Old Written Estonian, the Estonian books of DIGAR in uncorrected OCR, the Estonian Wiktionary) and the comparative layer (UraLex's basic-vocabulary cognate sets; the Proto-Uralic, Proto-Finnic and Proto-Saami Wiktionary shelves; the West Old Turkic loans into Hungarian). The Old Hungarian codices, the Finnic folk poetry, the small Finnic languages, the Saami, Mordvin, Permic, Mari, Ob-Ugric and Samoyedic corpora and the Uralic treebanks join as their packets land. Where a language has little written history, modern fieldwork documentation is in scope, its recording period stated.
+
+**Members** (9): `digar-corpora`, `uralex`, `vakk`, `vks`, `westoldturkic`, `wiktionary-et`, `wiktionary-smi-pro`, `wiktionary-urj-fin-pro`, `wiktionary-urj-pro`
 
 ### pacific
 

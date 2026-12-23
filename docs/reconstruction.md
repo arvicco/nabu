@@ -52,19 +52,19 @@ bin/nabu enable korean && bin/nabu sync korean
 ```
 
 [`classical`](axes.md#classical) (61), [`romance`](axes.md#romance) (52),
-[`epigraphy`](axes.md#epigraphy) (55), [`slavic`](axes.md#slavic) (50),
-[`germanic`](axes.md#germanic) (79), [`celtic`](axes.md#celtic) (21),
+[`epigraphy`](axes.md#epigraphy) (56), [`slavic`](axes.md#slavic) (50),
+[`germanic`](axes.md#germanic) (79), [`celtic`](axes.md#celtic) (22),
 [`italic`](axes.md#italic) (14), [`etym`](axes.md#etym) (38),
-[`biblical`](axes.md#biblical) (45), [`hebrew`](axes.md#hebrew) (33),
-[`syriac`](axes.md#syriac) (9), [`ethiopic`](axes.md#ethiopic) (6),
+[`biblical`](axes.md#biblical) (47), [`hebrew`](axes.md#hebrew) (33),
+[`syriac`](axes.md#syriac) (10), [`ethiopic`](axes.md#ethiopic) (6),
 [`arabic`](axes.md#arabic) (18), [`hittite`](axes.md#hittite) (5),
 [`cuneiform`](axes.md#cuneiform) (18), [`egyptian`](axes.md#egyptian) (16),
 [`iranian`](axes.md#iranian) (14), [`indic`](axes.md#indic) (47),
 [`buddhist`](axes.md#buddhist) (18), [`tibetan`](axes.md#tibetan) (16),
 [`korean`](axes.md#korean) (13), [`sea`](axes.md#sea) (12), [`sinitic`](axes.md#sinitic) (32),
-[`japonic`](axes.md#japonic) (18), [`turkic`](axes.md#turkic) (15),
+[`japonic`](axes.md#japonic) (19), [`turkic`](axes.md#turkic) (15),
 [`mongolic`](axes.md#mongolic) (8), [`americas`](axes.md#americas) (6),
-[`africa`](axes.md#africa) (3), [`baltic`](axes.md#baltic) (5),
+[`africa`](axes.md#africa) (3), [`baltic`](axes.md#baltic) (5), [`uralic`](axes.md#uralic) (9),
 [`pacific`](axes.md#pacific) (3), [`local`](axes.md#local) (5).
 
 The groups `core` (the registry instruments) and `signs` (the sign/char shelves) expand the same way — `bin/nabu enable signs && bin/nabu sync signs` restores the whole sign/char capability.
@@ -73,7 +73,7 @@ The groups `core` (the registry instruments) and `signs` (the sign/char shelves)
 
 ```
 bin/nabu enable all
-bin/nabu sync --axis classical,romance,epigraphy,slavic,germanic,celtic,italic,etym,biblical,hebrew,syriac,ethiopic,arabic,hittite,cuneiform,egyptian,iranian,indic,buddhist,tibetan,korean,sea,sinitic,japonic,turkic,mongolic,americas,africa,baltic,pacific,local
+bin/nabu sync --axis classical,romance,epigraphy,slavic,germanic,celtic,italic,etym,biblical,hebrew,syriac,ethiopic,arabic,hittite,cuneiform,egyptian,iranian,indic,buddhist,tibetan,korean,sea,sinitic,japonic,turkic,mongolic,americas,africa,baltic,uralic,pacific,local
 ```
 
 `enable all` covers every ungated source. `sync --all` runs only the 23 automatic-policy sources: every manual- and frozen-policy source is skipped by it and comes back by name or by desk. Every wired source sits on at least one desk, so the desks together re-acquire the whole library (a source on several desks is visited by each). Syncing is network-bound: a single desk at a time is a fine grain for a staged restore.

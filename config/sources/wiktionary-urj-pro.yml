@@ -2,7 +2,7 @@ wiktionary-urj-pro:   # 02-sources row 536
   adapter: Nabu::Adapters::WiktionaryUrjPro
   adopted: "2026-12-12"
   requires: [wiktextract]   # reads its language from the wiktextract split
-  axes: [etym]
+  axes: [etym, uralic]
   wired: true    # first sync verified 2026-12-12: the urj-pro split of the wiktextract dump.
                  # EXPECTED FIRST SYNC: 1 dictionary doc → 672 entries /
                  # 5,034 reflex rows (48 etymon + 4,986 descendant),

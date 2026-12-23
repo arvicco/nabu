@@ -1,7 +1,7 @@
 vakk:
   adapter: Nabu::Adapters::Vakk
   adopted: "2026-10-21"
-  axes: [baltic]
+  axes: [baltic, uralic]
   wired: true    # crawl COMPLETED 2026-10-28 (3,052/3,052 texts held,
                  # ledger empty); first full parse the same day exactly on
                  # census — 3,052 discovered / 0 skipped-by-rule / 0
