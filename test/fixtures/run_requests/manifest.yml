@@ -1,0 +1,23 @@
+# Nabu fixture manifest. Schema documented in
+# test/fixtures/perseus/manifest.yml. These are not upstream files: they are
+# hand-reduced specimens of the tool's own earlier record shapes, kept so the
+# run-request migration is tested against each shape it must read.
+source: run_requests
+adapter_test:
+retrieved: "2026-12-23"
+files:
+  - path: run_approvals/20261201-load-alpha.yml
+    refetchable: false
+    provenance: local-trim
+    reason: a record of the tool's own first format with invented names — written per README
+    copied: "2026-12-23"
+  - path: run_approvals/20261202-load-beta.yml
+    refetchable: false
+    provenance: local-trim
+    reason: a record of the tool's own second format with invented names — written per README
+    copied: "2026-12-23"
+  - path: runs/20261201T100100Z-load-alpha-queued.json
+    refetchable: false
+    provenance: local-trim
+    reason: the run card the first record names, in the tool's own card shape — written per README
+    copied: "2026-12-23"

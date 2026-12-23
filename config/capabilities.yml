@@ -121,7 +121,7 @@ capabilities:
                      runs start, runs stop, runs watch, runs changed, runs approve, runs approvals, runs revoke,
                      runs requests, runs release, "yes", "no", runs reconcile, runs roster, runs blocks,
                      requests list, requests show, requests render, requests migrate, requests withdraw,
-                     requests gate, requests board]}
+                     requests gate, requests board, requests reprice, runs price]}
     layers: [canonical, catalog, passages_fts, ledger, run_cards, project_config, instance_config]
   integrity:
     desc: health checks, bitrot verification, backups and instance migration

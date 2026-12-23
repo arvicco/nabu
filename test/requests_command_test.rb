@@ -121,44 +121,6 @@ class RequestsCommandTest < Minitest::Test
     assert_match(/requests withdraw refused — skvr is ended \(expired\) — not a state this applies to/, err)
   end
 
-  private
-
-  def with_env(name, value)
-    original = ENV.fetch(name, nil)
-    ENV[name] = value
-    yield
-  ensure
-    ENV[name] = original
-  end
-
-  # -- requests reprice (the ask rule's prices on the asked cards) ------------------
-
-  # The pricer `reprice` reads, planted: +seconds+ by scope.
-  class PlantedPricer
-    def initialize(seconds) = @seconds = seconds
-
-    def price(kind:, scope:, passages: nil)
-      seconds = @seconds.fetch(scope)
-      Nabu::Ops::RunPricing::Price.new(seconds: seconds, note: "planted price of #{kind} #{scope}",
-                                       changes: { "passages" => passages || 1_000, "disk_bytes" => 900_000 })
-    end
-
-    def rates = Nabu::Ops::RunPricing::RateTable.from(nil, today: Date.new(2026, 12, 23))
-  end
-
-  def with_pricer(seconds)
-    original = Nabu::RunsCLI.control_seams
-    Nabu::RunsCLI.control_seams = { pricer: PlantedPricer.new(seconds) }
-    yield
-  ensure
-    Nabu::RunsCLI.control_seams = original
-  end
-
-  def snapshot(dir) = Dir.glob(File.join(dir, "*.yml")).to_h { |path| [File.basename(path), File.binread(path)] }
-
-  # reprice rewrites the estimate, basis, changes and limit on ASKED cards
-  # only and never changes a state; a card the price now puts under the
-  # line stays asked and says why; the limit asked at filing is kept.
   def test_reprice_rewrites_asked_cards_only_and_never_a_state
     over = RunRequestSeed.ask!(gateway, kind: "load", scope: "erab", hours: 2)
     under = RunRequestSeed.ask!(gateway, kind: "load", scope: "vnsk", hours: 2)
@@ -240,4 +202,44 @@ class RequestsCommandTest < Minitest::Test
   ensure
     Nabu::Config.define_singleton_method(:load, original)
   end
+
+  private
+
+  def with_env(name, value)
+    original = ENV.fetch(name, nil)
+    ENV[name] = value
+    yield
+  ensure
+    ENV[name] = original
+  end
+
+  # -- requests reprice (the ask rule's prices on the asked cards) ------------------
+
+  # The pricer `reprice` reads, planted: +seconds+ by scope.
+  class PlantedPricer
+    def initialize(seconds) = @seconds = seconds
+
+    def price(kind:, scope:, passages: nil)
+      seconds = @seconds.fetch(scope)
+      Nabu::Ops::RunPricing::Price.new(seconds: seconds, note: "planted price of #{kind} #{scope}",
+                                       changes: { "passages" => passages || 1_000, "disk_bytes" => 900_000 })
+    end
+
+    def rates = Nabu::Ops::RunPricing::RateTable.from(nil, today: Date.new(2026, 12, 23))
+  end
+
+  def with_pricer(seconds)
+    original = Nabu::RunsCLI.control_seams
+    Nabu::RunsCLI.control_seams = { pricer: PlantedPricer.new(seconds) }
+    yield
+  ensure
+    Nabu::RunsCLI.control_seams = original
+  end
+
+  def snapshot(dir) = Dir.glob(File.join(dir, "*.yml")).to_h { |path| [File.basename(path), File.binread(path)] }
+
+  # reprice rewrites the estimate, basis, changes and limit on ASKED cards
+  # only and never changes a state; a card the price now puts under the
+  # line stays asked and says why; the limit asked at filing is kept.
+
 end
