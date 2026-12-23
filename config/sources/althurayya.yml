@@ -2,6 +2,7 @@ althurayya:   # 02-sources row 230
   adapter: Nabu::Adapters::Althurayya
   adopted: "2026-10-10"
   kind: module   # machinery-only — a gazetteer instrument, zero document rows
+  function: "gazetteer of the early Islamic world — the Arabic place lane"   # the site's holdings cell (no numbers)
   axes: [arabic]
   wired: true    # First sync verified 2026-10-10: 2,331 places derived (sparse
                  # clone @ f244e65d), Arabic+translit+ascii name keys spot-checked.

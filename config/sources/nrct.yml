@@ -2,6 +2,7 @@ nrct:   # P108-2
   adapter: Nabu::Adapters::Nrct
   adopted: "2026-09-29"
   kind: module   # machinery-only — a gazetteer instrument, zero document rows
+  function: "historical placenames of Japan — the Japanese place lane"   # the site's holdings cell (no numbers)
   axes: [japonic]
   wired: true    # first sync 2026-09-29: 80,502 places derived (2.1s)
   sync_policy: manual

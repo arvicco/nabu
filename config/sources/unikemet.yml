@@ -3,6 +3,7 @@ unikemet:
   adopted: "2026-08-09"
   group: signs  # P68-4: the sign-restore sweep (nabu enable signs && nabu sync signs)
   kind: module   # P65-2: machinery-only — an Egyptian sign-spine instrument, zero document rows
+  function: "Egyptian hieroglyph sign spine behind nabu char"   # the site's holdings cell (no numbers)
   axes: [egyptian]
   wired: true    # channel verified (first fetch landed; canonical present). `--all`
                    # participation is governed by kind + sync_policy, NEVER by wired

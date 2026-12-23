@@ -748,7 +748,9 @@ namespace :site do
       # The lemma shelf's holdings live in fulltext (P105-5a) — the
       # sibling file beside whichever catalog is being read.
       fulltext_path: File.join(File.dirname(catalog_path), Nabu::Config::FULLTEXT_DB_FILENAME),
-      as_of: Date.today
+      as_of: Date.today,
+      # A feature module's holdings cell states its declared function: phrase.
+      module_functions: Nabu::Ops::ModuleFunctions.load(config.sources_path)
     )
     results = generator.generate!
     counts = File.exist?(catalog_path) ? "live catalog #{catalog_path}" : "no catalog (holdings say so)"

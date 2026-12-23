@@ -3,6 +3,7 @@ osl:
   adopted: "2026-07-29"
   group: signs  # P68-4: the sign-restore sweep (nabu enable signs && nabu sync signs)
   kind: module   # P53-1: machinery-only — a cuneiform sign/value/codepoint instrument, zero document rows
+  function: "Oracc Sign List — signs, values and codepoints behind nabu signs"   # the site's holdings cell (no numbers)
   axes: [cuneiform]
   wired: true    # channel verified (first fetch landed; canonical present). `--all`
                    # participation is governed by kind + sync_policy, NEVER by wired

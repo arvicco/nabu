@@ -17,6 +17,13 @@
 #                                        #   (kr-gaiji/bridging): sanctioned
 #                                        #   fetch, zero catalog rows, MUST be
 #                                        #   wired: false.
+#     function: "..."                    # kind: module rows ONLY, and REQUIRED
+#                                        #   there: what the module DOES, one
+#                                        #   line, <= 80 chars, NO digits (live
+#                                        #   counts come from the catalog). The
+#                                        #   site's holdings cells print it where
+#                                        #   a corpus prints its counts
+#                                        #   (Nabu::Ops::ModuleFunctions).
 #     wired: false                     # THE REGISTRY is authoritative — flips
 #                                        #   here reach the db on any
 #                                        #   sync/rebuild/health reconcile

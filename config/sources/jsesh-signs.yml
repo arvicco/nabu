@@ -3,6 +3,7 @@ jsesh-signs:
   adopted: "2026-11-29"
   group: signs   # the sign-restore sweep: enable signs && sync signs makes the hiero card whole
   kind: module   # machinery-only — JSesh's sign-layer data on the Egyptian card, zero document rows
+  function: "hieroglyph sign data — variants, values and tags on the sign card"   # the site's holdings cell (no numbers)
   requires: [unikemet]   # the card it joins is the Unikemet card (code lane = kEH_JSesh);
                    # JSesh-only codes ride that same lane, so without the
                    # sign spine there is no card to extend.

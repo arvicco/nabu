@@ -7,6 +7,7 @@ ucd:
                       # `nabu char` identity questions cluster
   kind: module   # P85: character-identity instrument (names/category/numeric/
                  # decomposition for every code point), zero document rows
+  function: "Unicode character identity — names, categories, numeric values"   # the site's holdings cell (no numbers)
   wired: true    # channel verified (first sync landed; canonical present, 40,575
                    # code points at 17.0; card eyeballed 2026-08-28). `--all`
                    # participation is governed by kind + sync_policy, NEVER by

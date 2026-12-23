@@ -2,6 +2,7 @@ cbdb:   # P96-4
   adapter: Nabu::Adapters::Cbdb
   adopted: "2026-09-04"
   kind: module   # machinery-only — the prosopography instrument, zero document rows
+  function: "China Biographical Database — the person index behind nabu person"   # the site's holdings cell (no numbers)
   axes: [sinitic]
   wired: true    # first sync 2026-09-10: cbdb_20260905.sqlite3 (559 MB) sha-verified against the pin
   sync_policy: manual

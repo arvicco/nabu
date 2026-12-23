@@ -54,6 +54,18 @@ module Ops
             wired: false
             sync_policy: manual
             axes: [empty]
+          hollow:
+            adapter: TestAdapter
+            wired: true
+            sync_policy: manual
+            axes: [alpha]
+          signs:
+            adapter: TestAdapter
+            kind: module
+            function: "sign list behind the sign card"
+            wired: true
+            sync_policy: manual
+            axes: [alpha]
         YAML
         catalog_path = File.join(root, "catalog.sqlite3")
         seed_catalog(catalog_path) if build_catalog
@@ -61,7 +73,8 @@ module Ops
         generator = Nabu::Ops::AxisPages.new(
           registry: registry, fragments_path: File.join(root, "_fragments.yml"),
           output_dir: File.join(root, "out"), catalog_path: catalog_path,
-          fulltext_path: File.join(root, "fulltext.sqlite3"), as_of: AS_OF
+          fulltext_path: File.join(root, "fulltext.sqlite3"), as_of: AS_OF,
+          module_functions: Nabu::Ops::ModuleFunctions.load(sources_path)
         )
         generator.generate!
         yield File.join(root, "out")
@@ -84,6 +97,7 @@ module Ops
         )
       end
       seed_pack(catalog)
+      seed_empty_rows(catalog)
       seed_local_shelves(catalog, path)
       Nabu::Store::SourceStats.derive!(catalog, note: "test seed")
       catalog.disconnect
@@ -101,6 +115,15 @@ module Ops
           source_id: src, urn: "urn:nabu:poly:#{code}:#{i}", title: code, language: code,
           content_sha256: "x", revision: 1, withdrawn: false
         )
+      end
+    end
+
+    # A synced corpus that holds nothing and a feature module: both carry
+    # a sources row and no documents — the live shape of every module.
+    def seed_empty_rows(catalog)
+      %w[hollow signs].each do |slug|
+        catalog[:sources].insert(slug: slug, name: slug.capitalize, adapter_class: "TestAdapter",
+                                 license_class: "open", enabled: true)
       end
     end
 
@@ -139,6 +162,30 @@ module Ops
         lemma_row = page.lines.find { |l| l.start_with?("| `local-lemmas` |") }
         refute_nil lemma_row
         assert_includes lemma_row, "2 lemma rows", "tier-silver rows are the shelf's holdings"
+      end
+    end
+
+    # A feature module holds no documents by design: its holdings cell
+    # states what the module DOES (the registry's function: phrase), never
+    # "nothing held yet"; a genuine corpus with nothing loaded keeps the
+    # honest empty cell.
+    def test_a_module_holdings_cell_states_its_function
+      with_generator_env do |out|
+        page = File.read(File.join(out, "alpha.md"))
+        module_row = page.lines.find { |l| l.start_with?("| `signs` |") }
+        refute_nil module_row
+        assert_includes module_row, "| feature module |"
+        assert_match(/\| sign list behind the sign card \|$/, module_row.chomp)
+        refute_includes module_row, "nothing held"
+        hollow_row = page.lines.find { |l| l.start_with?("| `hollow` |") }
+        assert_match(/\| nothing held yet \|$/, hollow_row.chomp, "an empty corpus stays honestly empty")
+      end
+    end
+
+    def test_a_module_states_its_function_without_a_catalog
+      with_generator_env(build_catalog: false) do |out|
+        row = File.read(File.join(out, "alpha.md")).lines.find { |l| l.start_with?("| `signs` |") }
+        assert_match(/\| sign list behind the sign card \|$/, row.chomp)
       end
     end
 
