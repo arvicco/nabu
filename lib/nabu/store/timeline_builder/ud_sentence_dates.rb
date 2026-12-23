@@ -88,7 +88,66 @@ module Nabu
         #                  composition (the work's era, not a witness's):
         #                  Seneca the Younger c. 4 BCE – 65 CE, Tacitus
         #                  c. 56 – c. 120 (the handbook dates — OCD⁴)
+        #   sent_id_sources — the Uralic treebanks (UD 2.19, read at the
+        #                  r2.19 tag 2026-12-23): each names a text's year
+        #                  inside its sent_ids in a scheme of its own. A
+        #                  rule is [pattern, fixed year or nil]: the first
+        #                  pattern matching the sent_id claims the year its
+        #                  `year` group captures (else the fixed year), raw
+        #                  = its `raw` group. Only ids the README ties to a
+        #                  dated source, or ids that are themselves a dated
+        #                  session or issue, are read; the grammar readers'
+        #                  examples (EKS:2011, MKS:2008, OKK:2000 — the
+        #                  reader's year, not the quoted text's) and the
+        #                  2018 annotation batches (…_brat_2018) mint
+        #                  nothing. Every claim dates the printed or
+        #                  recorded text: artifact class.
         SENT_ID_YEAR = /\A((\d{4})(?:-(\d{4}))?_[^_]+)_/
+        # A dissertation's or article's quotation of a dated work: the year
+        # closing the quoted author's tag (ProxorovP1989, Evsevev1928; a
+        # DDMM day before it in Gorjkij01011955).
+        QUOTED = ->(citer) { /\A#{citer}:\w+:(?<raw>\p{L}+(?:\d{4})?(?<year>\d{4}))(?::|\z)/ }
+        URALIC_SOURCES = {
+          # README "Sources": the four running texts whose id year agrees
+          # with the listed edition (Gluxov 1929, Anoshkin 1936 in Sjatko,
+          # Dunjashin 1930, Chetvergov 1992) and Nujanj Vidjaz 2007.
+          # Kutorkin's Lazhnicya Sura II stays out: its ids say 1976, the
+          # README 1967. Erina's 1997 dissertation quotes dated works.
+          "erzya-jr" => [
+            [/\A(?<raw>(?:GluxovP_KedrovojPeshtj|AnoshkinV_ValskenjGudok|DunjashinAlex_Pidsi-palakst|
+                 ChetvergovJevgenij_Velenj-vajgeljtj)_(?<year>\d{4})):/x, nil],
+            [/\A(?<raw>NujanjVidjaz(?<year>2007)):/, nil],
+            [QUOTED.call("ErinaO1997"), nil]
+          ],
+          # README "Sources": Mishanina 1972 (Moksha magazine), Kuznecov
+          # 1975, Pyanzin 1991; Kehayov 2020 quotes dated works.
+          "moksha-jr" => [
+            [/\A(?<raw>MishaninaValentina_LiendenyOchkonyasa_Moksha-(?<year>1972))-/, nil],
+            [/\A(?<raw>KuznetsovJu_SembosyUshetkshniKista_Saransk-(?<year>1975))-/, nil],
+            [/\A(?<raw>PyanzinF:SedityTerdemancKoryas:(?<year>1991)):/, nil],
+            [QUOTED.call("KehayovP2020"), nil]
+          ],
+          # README "Sources used": its table maps each sentence id start to
+          # the publishing year (Minin's story, 1962, names no year in the id).
+          "komi-zyrian-lattice" => [
+            [/\A(?<raw>(?:belykh|falkner|goffensefer|koskabyr|rossinskiy|uspensky)(?<year>\d{4})a)\./, nil],
+            [/\A(?<raw>kpv_1-7_Vyl_tujod_(?<year>1939)_09_10)_/, nil],
+            [/\A(?<raw>Minin:OjsjaCvettez):/, 1962]
+          ],
+          # README: the sent_ids are the IKDP corpus's own, each opening
+          # with its recording session's date (kpv_izva20140325; 0000 for
+          # an unknown month and day).
+          "komi-zyrian-ikdp" => [
+            [/\A(?<raw>kpv_[a-z]+(?<year>\d{4})\d{4})(?!\d)/, nil]
+          ],
+          # The Estonian Reference Corpus file ids EDT keeps: a periodical's
+          # code and its issue date or number (aja_pm20000218 Postimees,
+          # aja_ee199920 Eesti Ekspress); fiction (ilu_) names no year.
+          "estonian-edt" => [
+            [/\A(?<raw>aja_[a-z]+(?<year>(?:19|20)\d{2})\d*)_/, nil],
+            [/\A(?<raw>tea_eesti_arst_(?<year>2004))_/, nil]
+          ]
+        }.freeze
         SENECA = [[-4, 65, "range"], "Seneca the Younger (c. 4 BCE – 65 CE)"].freeze
         TACITUS = [[56, 120, "range"], "Tacitus (c. 56 – c. 120)"].freeze
         COMPOSITION = "composition"
@@ -105,7 +164,8 @@ module Nabu
           "middle-french-altm" => { sent_id_year: SENT_ID_YEAR },
           "latin-circse" => {
             sent_id_authors: { /\ALatin_SenecaYounger_/ => SENECA, /\ASenPhoen-/ => SENECA, /\ATacGerma-/ => TACITUS }
-          }
+          },
+          **URALIC_SOURCES.transform_values { |rules| { sent_id_sources: rules } }
         }.freeze
 
         module_function
@@ -226,6 +286,7 @@ module Nabu
           end
           return sent_id_claim(newdoc, urn, rule[:sent_id_year]) if rule[:sent_id_year]
           return author_claim(newdoc, urn, rule[:sent_id_authors]) if rule[:sent_id_authors]
+          return source_claim(newdoc, urn, rule[:sent_id_sources]) if rule[:sent_id_sources]
 
           site = urn.to_s.split(":").last.to_s.split("-").first
           place = rule[:sites][site]
@@ -253,6 +314,19 @@ module Nabu
           return nil unless bounds
 
           { key: [newdoc, raw, nil], raw: raw, bounds: bounds, place: nil, date_class: COMPOSITION }
+        end
+
+        # The sent_id_sources claim: the year the first matching rule reads
+        # from the whole sent_id (the passage urn after its document's five
+        # segments — these ids carry colons), or nil when no rule matches.
+        def source_claim(newdoc, urn, rules)
+          sent_id = urn.to_s.split(":", 6)[5].to_s
+          rules.each do |pattern, fixed|
+            match = pattern.match(sent_id) or next
+            year = fixed || Integer(match[:year], 10)
+            return { key: [newdoc, match[:raw], nil], raw: match[:raw], bounds: [year, year, "year"], place: nil }
+          end
+          nil
         end
 
         # A date claim → [not_before, not_after, precision], or nil. ";"
