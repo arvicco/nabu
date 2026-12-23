@@ -274,23 +274,20 @@ class RunsCommandTest < Minitest::Test
           assert_match(/^Asked \(1\)$/, out)
           assert_match(/^corpus — the crawl added 400 payloads$/, out)
 
+          # The yes acts: the load starts at once under the request.
           out, err, status = with_config(config) { run_cli(%w[yes 1 --hours 3]) }
           assert_nil status, err
-          assert_equal "Answered yes to corpus (earlier number 1 is corpus): the loop may run load corpus for up to " \
-                       "3h elapsed.\n", out
-        end
+          assert_match(/\A\(earlier number 1 is corpus\)\ncorpus: started \(pid 777\) — sync corpus --parse-only, /,
+                       out)
+          assert_match(/; estimate .*, limit 3h$/, out)
+          assert_equal [Nabu::Ops::LongRuns::LOAD_SCRIPT, "owner"],
+                       [spawned.first[0], cards.find(spawned.first[1][1]).started_by]
+          assert_equal Nabu::Ops::RunApprovals.new(dir: Nabu::Ops::RunApprovals.dir(config.local_dir)).find("corpus").id,
+                       spawned.first[1][2]
 
-        with_terminal(false) do
-          out, err, status = with_config(config) { run_cli(%w[runs start load corpus]) }
-          assert_nil status, err
-          assert_match(/^under request corpus: up to 3h elapsed in all$/, out)
-          assert_equal "loop", cards.find(spawned.first[1][1]).started_by
-        end
-
-        with_terminal(true) do
           out, err, status = with_config(config) { run_cli(%w[no corpus]) }
           assert_nil status, err
-          assert_equal "Cancelled corpus: a live run under it stops at its next progress check.\n", out
+          assert_equal "Cancelled corpus: nothing starts under it (a run waiting its turn is cancelled).\n", out
         end
       end
     end

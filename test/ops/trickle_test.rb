@@ -1068,30 +1068,37 @@ class TrickleTest < Minitest::Test
     end
   end
 
-  # A final stop of an approved crawl with pages left — the give-up, any
-  # fatal error — rings the owner's alarm once, with an ALARM line; the
-  # cone's end, a stop asked, the approval's own limit and an unapproved
-  # crawl never ring.
-  def test_an_approved_crawl_that_stops_for_good_with_pages_left_rings_the_owner_once
+  # A crawl under a run request rings the owner's alarm once at EVERY end
+  # — a give-up with pages left, its cone's end, its hours limit, a stop
+  # asked — with an ALARM line, after its outcome is on the request; a
+  # crawl under no request never rings.
+  def test_a_crawl_under_a_request_rings_the_owner_once_at_every_end
     alarm = Alarm.new
     approved_runner(engine(universe: %w[a b c], hook: flaky("b", 99, LOOKUP)), hours: 100, clock: [0.0],
                                                                                alarm: alarm).run!
     assert_equal 1, alarm.rings
-    assert_match(/ALARM alpha: stopped for good with 2 page\(s\) left under approval \S+ — the owner's alarm rang/,
+    assert_match(/ALARM alpha: stopped with 2 page\(s\) left under request \S+ \(.*\) — the owner's alarm rang/,
                  log_lines.grep(/ ALARM /).first)
 
-    quiet = Alarm.new
-    approved_runner(engine(universe: %w[a b]), hours: 100, clock: [0.0], alarm: quiet).run!
+    ends = Alarm.new
+    approved_runner(engine(universe: %w[a b]), hours: 100, clock: [0.0], alarm: ends).run!
+    assert_match(/ALARM alpha: ended with nothing left under request \S+ \(#{Regexp.escape(T::CONE_END)}\)/,
+                 log_lines.grep(/ ALARM /).last)
+    assert_equal "succeeded", approvals.all.max_by { |card| card.number.to_i }.outcome,
+                 "the outcome is written before the alarm rings"
     clock = [0.0]
     approved_runner(engine(universe: %w[a b c d], hook: ->(id) { clock[0] = 3600.0 if id == "b" }), hours: 1,
                                                                                                     clock: clock,
-                                                                                                    alarm: quiet).run!
+                                                                                                    alarm: ends).run!
     FileUtils.touch(@paths.stop)
-    approved_runner(engine(universe: %w[e f]), hours: 100, clock: [0.0], alarm: quiet).run!
+    approved_runner(engine(universe: %w[e f]), hours: 100, clock: [0.0], alarm: ends).run!
     FileUtils.rm_f(@paths.stop)
+    assert_equal 3, ends.rings, "cone end, an hours limit and a stop asked each ring once"
+
+    quiet = Alarm.new
     T::Runner.new(slug: "alpha", engines: { "books" => engine(universe: %w[g h], hook: flaky("g", 99)) },
                   paths: @paths, pid: 4242, alarm: quiet, sleeper: ->(_) {}).run!
-    assert_equal 0, quiet.rings, "cone end, an hours limit, a stop asked and an unapproved crawl never ring"
+    assert_equal 0, quiet.rings, "a crawl under no request never rings"
   end
 
   # The alarm the box's settings overlay names: an argv list or one

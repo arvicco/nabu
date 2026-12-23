@@ -10,6 +10,7 @@ require_relative "run_cards"
 require_relative "run_admission"
 require_relative "run_approvals"
 require_relative "detached_spawn"
+require_relative "owner_alarm"
 require_relative "embed_backlog"
 require_relative "embed_timings"
 require_relative "trickle"
@@ -78,6 +79,7 @@ module Nabu
       BIN = File.join(DetachedSpawn::ROOT, "bin", "nabu")
       LOAD_SCRIPT = "require 'nabu'; require 'nabu/ops/long_runs'; Nabu::Ops::LongRuns.load_main(*ARGV)"
       RUN_SCRIPT = "require 'nabu'; require 'nabu/ops/long_runs'; Nabu::Ops::LongRuns.run_main(*ARGV)"
+      CHAIN_SCRIPT = "require 'nabu'; require 'nabu/ops/long_runs'; Nabu::Ops::LongRuns.chain_main(*ARGV)"
       # The environment variable a run's step carries: the run's card id.
       PARENT_ENV = "NABU_RUN_PARENT"
       # const: seconds `runs stop` waits for a load child to exit before reporting it still stopping
@@ -303,23 +305,66 @@ module Nabu
       # DetachedSpawn): a new session, the queued card taken as this run
       # (a card that cannot be taken — cancelled, started twice — refuses
       # the run), INT/TERM turned into the stop.
-      def self.load_main(slug, card_id, approval_id = nil)
-        child_main("load", slug, card_id, approval_id) do |config, card, guard|
-          registry = Nabu::SourceRegistry.load(config.sources_path)
-          entry = registry[slug] or raise Refused, "unknown source: #{slug}"
-          finished = load_finished(-> { unloaded_backlog(config, registry, slug) })
-          LoadRun.new(slug: slug, deferred: entry.index_deferred?, card: card, guard: guard, whole_index: true,
-                      finished: finished)
+      # +flag+ WAIT_FLAG: the run waits its turn first (LongRuns.await_turn).
+      def self.load_main(slug, card_id, approval_id = nil, flag = nil)
+        child_main("load", slug, card_id, approval_id, wait: flag == WAIT_FLAG) do |config, card, guard, alarm|
+          build_run(config, ChainItem.new(kind: "load", scope: slug, card_id: card_id, approval_id: approval_id),
+                    card: card, guard: guard, alarm: alarm)
         end
       end
 
       # The detached child of a command kind (embed, lemma, reuse,
       # maintain): as load_main, its one step the kind's command.
-      def self.run_main(kind, scope, card_id, approval_id = nil)
-        child_main(kind, scope, card_id, approval_id) do |_config, card, guard|
-          StepRun.new(kind: kind, scope: scope, steps: command_steps(kind, scope, passages: guard&.passages),
-                      card: card, guard: guard, finished: command_finished(kind))
+      def self.run_main(kind, scope, card_id, approval_id = nil, flag = nil)
+        child_main(kind, scope, card_id, approval_id, wait: flag == WAIT_FLAG) do |config, card, guard, alarm|
+          build_run(config, ChainItem.new(kind: kind, scope: scope, card_id: card_id, approval_id: approval_id),
+                    card: card, guard: guard, alarm: alarm)
         end
+      end
+
+      # The run body of one item (a load or a command kind), not yet run.
+      # +alarm+: rung once at its end (nil = none — a basket rings once,
+      # at the chain's end).
+      def self.build_run(config, item, card:, guard:, alarm: nil, out: $stdout)
+        if item.kind == "load"
+          registry = Nabu::SourceRegistry.load(config.sources_path)
+          entry = registry[item.scope] or raise Refused, "unknown source: #{item.scope}"
+          finished = load_finished(-> { unloaded_backlog(config, registry, item.scope) })
+          LoadRun.new(slug: item.scope, deferred: entry.index_deferred?, card: card, guard: guard, whole_index: true,
+                      finished: finished, alarm: alarm, out: out)
+        else
+          StepRun.new(kind: item.kind, scope: item.scope, card: card, guard: guard, alarm: alarm, out: out,
+                      steps: command_steps(item.kind, item.scope, passages: guard&.passages),
+                      finished: command_finished(item.kind))
+        end
+      end
+
+      # A BASKET answered whole runs in series in ONE detached child
+      # (architecture §20, "Who starts"): ARGV is the items, four words
+      # each (kind, scope, run card id, request id), in order.
+      def self.chain_main(*words)
+        Process.setsid
+        $stdout.sync = true
+        $stderr.sync = true
+        config = Nabu::Config.load
+        items = words.each_slice(4).map do |kind, scope, card_id, approval_id|
+          ChainItem.new(kind: kind, scope: scope, card_id: card_id, approval_id: approval_id)
+        end
+        chain = Chain.new(items: items, cards: cards(config.local_dir), approvals: approvals(config.local_dir),
+                          alarm: OwnerAlarm.for(config.local_dir), out: $stdout,
+                          begin_item: ->(item) { begin_child(config, item, wait: true) },
+                          run_item: lambda { |item, card, guard, running|
+                            ENV[PARENT_ENV] = item.card_id
+                            File.open(cards(config.local_dir).log_path(item.card_id), "a") do |io|
+                              io.sync = true
+                              run = build_run(config, item, card: card, guard: guard, out: io)
+                              running.current = run
+                              run.run!
+                            end
+                          })
+        %w[TERM INT].each { |signal| trap(signal) { chain.request_stop! } }
+        chain.run!
+        exit 0
       end
 
       # WHEN AN APPROVAL'S JOB IS FINISHED (architecture §20; the approval
@@ -368,30 +413,185 @@ module Nabu
         roster.row(slug)&.unloaded&.unloaded
       end
 
-      def self.child_main(kind, scope, card_id, approval_id)
+      # The child's own begin and its run. Under a request the run rings
+      # the owner's alarm at its end (OwnerAlarm, the box's settings).
+      def self.child_main(kind, scope, card_id, approval_id, wait: false)
         Process.setsid
         $stdout.sync = true
         $stderr.sync = true
+        approval_id = nil if approval_id.to_s.empty?
         config = Nabu::Config.load
-        card = RunCards::Recorder.new(cards: cards(config.local_dir),
-                                      warn: ->(line) { warn("#{Time.now.utc.iso8601} #{line}") })
-        raise Refused, "run card #{card_id} could not be taken (no longer queued?)" unless
-          card.adopt!(card_id, pid: Process.pid)
-
+        item = ChainItem.new(kind: kind, scope: scope, card_id: card_id, approval_id: approval_id)
+        card, guard = begin_child(config, item, wait: wait)
+        exit 0 if card.nil? # cancelled while it waited its turn: nothing ran
         ENV[PARENT_ENV] = card_id
-        guard = approval_id && RunApprovals::Guard.begin!(
-          approvals: approvals(config.local_dir), approval_id: approval_id, run_id: card_id, pid: Process.pid,
-          size: size_meter(config, kind: kind, scope: scope)
-        )
-        run = yield(config, card, guard)
+        run = yield(config, card, guard, approval_id && OwnerAlarm.for(config.local_dir))
         %w[TERM INT].each { |signal| trap(signal) { run.request_stop! } }
         exit(run.run!)
-      rescue Refused, RunApprovals::Refused => e
-        card&.finish!(state: "finished", exit_status: 1, result: "#{kind} #{scope} refused: #{e.message}")
+      rescue Refused, RunApprovals::Refused, RunApprovals::Error => e
         warn("#{Time.now.utc.iso8601} REFUSED #{kind} #{scope}: #{e.message}")
         exit 1
       end
       private_class_method :child_main
+
+      # One item of a run: its kind, scope, run card and request (nil =
+      # none).
+      ChainItem = Data.define(:kind, :scope, :card_id, :approval_id)
+
+      # The argument a child is spawned with when it must wait its turn.
+      WAIT_FLAG = "--wait"
+      # const: seconds between a waiting child's asks of the overlap table
+      WAIT_POLL = 30
+      # const: seconds the answer watches for its child's run to begin under the request
+      BEGIN_WAIT = 10
+
+      # The child's first acts, testable in-process (the suite's spawner
+      # stands in for the child with them): with +wait+, its turn awaited
+      # OUTSIDE the request's clock (await_turn — nil when it was cancelled
+      # meanwhile); the queued run card taken as this run; then, under a
+      # request, the Guard begun (the request reads running, the run's log
+      # on its entry). A begin the request refuses closes the run card
+      # with the refusal and raises. Returns [card recorder, guard or nil].
+      def self.begin_child(config, item, wait: false, pid: Process.pid, sleeper: ->(seconds) { sleep(seconds) },
+                           out: $stdout, gateway: nil, run_cards: nil)
+        run_cards ||= cards(config.local_dir)
+        gateway ||= approvals(config.local_dir)
+        return [nil, nil] if wait && !await_turn(item, cards: run_cards, approvals: gateway, sleeper: sleeper, out: out)
+
+        card = RunCards::Recorder.new(cards: run_cards, warn: ->(line) { warn("#{Time.now.utc.iso8601} #{line}") })
+        raise Refused, "run card #{item.card_id} could not be taken (no longer queued?)" unless
+          card.adopt!(item.card_id, pid: pid)
+
+        begin
+          guard = item.approval_id && RunApprovals::Guard.begin!(
+            approvals: gateway, approval_id: item.approval_id, run_id: item.card_id, pid: pid,
+            size: size_meter(config, kind: item.kind, scope: item.scope), log: run_cards.log_path(item.card_id)
+          )
+        rescue RunApprovals::Refused, RunApprovals::Error => e
+          card.finish!(state: "finished", exit_status: 1, result: "#{item.kind} #{item.scope} refused: #{e.message}")
+          raise
+        end
+        [card, guard]
+      end
+
+      # A child answered while another run held the way waits here, its
+      # queued card noting behind what, asking the overlap table every
+      # WAIT_POLL seconds — before its Guard begins, so the wait spends
+      # none of its limit. true once nothing is in the way; false when the
+      # run was cancelled meanwhile: its request ended (the owner's no) —
+      # the queued card is then cancelled here — or the queued card itself
+      # was cancelled (`runs stop ID`).
+      def self.await_turn(item, cards:, approvals:, sleeper:, out:)
+        noted = nil
+        loop do
+          request = item.approval_id && approvals.find(item.approval_id)
+          card = cards.find(item.card_id)
+          return false unless card&.queued?
+
+          if request&.ended?
+            cards.cancel!(item.card_id, result: "cancelled before it started: request #{request.name} ended " \
+                                                "(#{request.outcome}) while it waited")
+            out.puts("#{Time.now.utc.iso8601} CANCELLED #{item.kind} #{item.scope}: request #{request.name} ended " \
+                     "(#{request.outcome}) while it waited")
+            return false
+          end
+
+          live = cards.live.reject { |other| other.id == item.card_id }
+          blocker = blocker(kind: item.kind, scope: item.scope, live: live)
+          return true if blocker.nil?
+
+          note = "waits behind #{describe(blocker)}"
+          unless note == noted
+            cards.note!(item.card_id, note: note)
+            out.puts("#{Time.now.utc.iso8601} WAIT #{item.kind} #{item.scope}: #{note} — the limit is not spent " \
+                     "while it waits")
+            noted = note
+          end
+          sleeper.call(WAIT_POLL)
+        end
+      end
+
+      # The first live run (a RunCards::Card) a start of +kind+ over
+      # +scope+ would have to wait behind: one the overlap table refuses
+      # beside (a rebuild, one run per side store) or queues behind (a
+      # catalog writer, which would otherwise hold the run on the write
+      # lock with its clock running); nil when none is in the way.
+      def self.blocker(kind:, scope:, live:)
+        live.find do |card|
+          verdict = RunAdmission.decide(kind: kind, scope: scope, live: [card])
+          !verdict.admit? || verdict.notes.any? { |note| note.start_with?("queues behind") }
+        end
+      end
+
+      # "load lnb-newspapers (pid 20057)".
+      def self.describe(card) = "#{card.kind} #{card.scope}#{" (pid #{card.pid})" if card.pid}"
+
+      # The basket's chain (chain_main), testable in-process: each item in
+      # turn — skipped when its request ended before its turn (the owner's
+      # no), else begun (+begin_item+: item → [card, guard], waiting its
+      # turn) and run (+run_item+: item, card, guard, chain → exit status)
+      # with its own card, Guard and outcome; a failed item does not stop
+      # the chain, a stop request does (the item in flight stops, the rest
+      # are cancelled). The owner's alarm rings ONCE, at the chain's end,
+      # after one line per item.
+      class Chain
+        def initialize(items:, cards:, approvals:, alarm:, out:, begin_item:, run_item:)
+          @items = items
+          @cards = cards
+          @approvals = approvals
+          @alarm = alarm
+          @out = out
+          @begin_item = begin_item
+          @run_item = run_item
+          @stop = false
+          @current = nil
+        end
+
+        # The run in flight (a StepRun), told of a stop request.
+        attr_writer :current
+
+        def request_stop!
+          @stop = true
+          @current&.request_stop!
+        end
+
+        # The one line per item, in order.
+        def run!
+          lines = @items.map { |item| one(item) }
+          line("CHAIN END: #{lines.size} item(s)")
+          lines.each { |text| line("  #{text}") }
+          line("ALARM #{@alarm ? @alarm.ring! : 'no alarm'}")
+          lines
+        end
+
+        private
+
+        def one(item)
+          request = item.approval_id && @approvals.find(item.approval_id)
+          name = request&.name || "#{item.kind} #{item.scope}"
+          return cancel(item, name, "the chain was stopped before its turn") if @stop
+          return cancel(item, name, "request #{name} ended (#{request.outcome}) before its turn") if request&.ended?
+
+          card, guard = @begin_item.call(item)
+          return "#{name}: not started — cancelled while it waited its turn" if card.nil?
+
+          line("ITEM #{name}: #{item.kind} #{item.scope} (run card #{item.card_id})")
+          status = @run_item.call(item, card, guard, self)
+          @current = nil
+          after = item.approval_id && @approvals.find(item.approval_id)
+          "#{name}: #{after&.outcome || 'ended'} (exit #{status}) — #{@cards.find(item.card_id)&.result}"
+        rescue Nabu::Error => e
+          "#{name}: not run — #{e.message}"
+        end
+
+        def cancel(item, name, why)
+          @cards.cancel!(item.card_id, result: "cancelled before it started: #{why}") if
+            @cards.find(item.card_id)&.queued?
+          "#{name}: skipped — #{why}"
+        end
+
+        def line(text) = @out.puts("#{Time.now.utc.iso8601} #{text}")
+      end
 
       # A detached run's body, testable in-process: each step a `bin/nabu`
       # subprocess streamed into the log (Shell.stream), the card beaten on
@@ -425,10 +625,13 @@ module Nabu
         # +finished+: (state, exit status) → the line saying the approval's
         # job is done (LongRuns.command_finished / load_finished), nil when
         # it is not; told to the guard at the end (nil = never finished).
+        # +alarm+: the owner's alarm (OwnerAlarm — #ring! → one line), rung
+        # once after the run's end is written (nil = none).
         def initialize(kind:, scope:, steps:, card:, out: $stdout, streamer: Nabu::Shell.method(:stream),
                        clock: MONOTONIC, now: -> { Time.now.utc }, guard: nil, interrupt: GROUP_INT,
-                       monitor: MONITOR, finished: nil)
+                       monitor: MONITOR, finished: nil, alarm: nil)
           @kind = kind
+          @alarm = alarm
           @finished = finished
           @scope = scope
           @steps = steps
@@ -496,6 +699,7 @@ module Nabu
           @guard&.finish!(ending: state, passages: @processed, finished: job_finished(state, exit_status),
                           exit_status: exit_status, result: result)
           @card.finish!(state: state, exit_status: exit_status, result: result)
+          line("ALARM #{@alarm.ring!}") if @alarm
           exit_status
         end
 
@@ -832,6 +1036,61 @@ module Nabu
           end
         end
 
+        # `nabu yes NAME`: the owner's answered request +record+ (a
+        # RunApprovals::Card, answered — or running with no live run, the
+        # restart after a death) starts at once through the kind's own
+        # start, the card its approval: the Guard holds the run to the
+        # card's limit and the run is charged to it. The owner shortcut of
+        # #authorize! is NOT taken (it would leave the run unguarded and
+        # uncharged). Beside a live writer the run is admitted to wait its
+        # turn (the child's await_turn) instead of refused. Returns the
+        # child's pid.
+        def start_answered!(record)
+          raise Refused, "#{record.name} is #{record.state} — only an answered request starts" unless
+            record.in_force?
+
+          scope = resolve_scope(record.kind, record.scope)
+          case record.kind
+          when "crawl" then start_crawl(@registry[scope], approval: record).tap { answered_tail(record) }
+          when "load" then start_load(@registry[scope], approval: record, answered: true)
+          else start_command(record.kind, scope, approval: record, answered: true)
+          end
+        end
+
+        # `nabu yes BASKET`: the basket's answered items run in SERIES in
+        # one detached child (LongRuns.chain_main) — each with its own run
+        # card, Guard, turn and outcome; the alarm rings once at the
+        # chain's end. A crawl item runs beside the chain as its own crawl
+        # (a crawl writes no catalog). Returns the chain child's pid (nil
+        # when the basket held only crawls).
+        def start_basket!(basket, records)
+          crawls, chained = records.partition { |record| record.kind == "crawl" }
+          crawls.each { |record| start_answered!(record) }
+          return nil if chained.empty?
+
+          words = chained.flat_map do |record|
+            scope = resolve_scope(record.kind, record.scope)
+            raise Refused, "unknown source: #{scope}" if record.kind == "load" && @registry[scope].nil?
+
+            id = @cards.queue!(kind: record.kind, scope: scope, queued_by: "nabu yes #{basket}")
+            @cards.prime!(id, started_by: @started_by, log: @cards.log_path(id), price_seconds: record.estimate_seconds,
+                              price_note: record.basis, approval: record.id)
+            @cards.note!(id, note: "waits its turn in basket #{basket}")
+            [record.kind, scope, id, record.id]
+          end
+          log = File.join(@cards.dir, "basket-#{basket}-#{Time.now.utc.strftime('%Y%m%dT%H%M%SZ')}.log")
+          pid = @spawner.call(script: CHAIN_SCRIPT, args: words, log: log)
+          settle!(pid, log, "basket #{basket}")
+          total = chained.sum { |record| record.estimate_seconds.to_f }
+          @out.puts("basket #{basket}: started (pid #{pid}) — #{chained.size} item(s) in series: " \
+                    "#{chained.map(&:name).join(', ')}; estimate ~#{Nabu::Eta.format_seconds(total)} in all, " \
+                    "each held to its own limit")
+          @out.puts("log: #{log}")
+          @out.puts("the alarm rings once when the last ends; each outcome is written on the register " \
+                    "(stop one: bin/nabu no NAME)")
+          pid
+        end
+
         # `nabu runs start ID`: a queued card starts as its own run.
         def start_card!(card, request: nil)
           raise Refused, "run card #{card.id} is #{card.state}, not queued — only a queued card starts by id" unless
@@ -1078,33 +1337,51 @@ module Nabu
           verdict
         end
 
-        def start_load(entry, card_id: nil, approval: nil)
+        # +answered+: started by the owner's yes (#start_answered!) — beside
+        # a live writer it waits its turn instead of being refused.
+        def start_load(entry, card_id: nil, approval: nil, answered: false)
           slug = entry.slug
-          verdict = admit!("load", slug)
+          verdict, blocker = admission!("load", slug, answered)
           price = price_for(slug)
           fit!(approval, price: price, kind: "load", scope: slug) if approval
           # A fresh start takes the source's standing queued card when one
           # waits (the start is that follow-up), else queues one to take.
-          id = card_id || @cards.queue!(kind: "load", scope: slug, queued_by: "nabu runs start")
+          id = card_id || @cards.queue!(kind: "load", scope: slug, queued_by: queued_by(answered, approval))
           steps = "sync --parse-only"
           steps += ", then index refresh (index policy deferred)" if entry.index_deferred?
+          command = "sync #{slug} --parse-only#{", then index refresh #{slug}" if entry.index_deferred?}"
           launch(script: LOAD_SCRIPT, args: [slug, id], id: id, price: price, approval: approval,
-                 headline: "load #{slug}", steps: steps, verdict: verdict)
+                 headline: "load #{slug}", steps: steps, verdict: verdict,
+                 answered: answered && { command: command, blocker: blocker })
         end
 
         # The command kinds: the overlap table with the kind's own
         # admission kind, the share's whole measured at the approval's first
         # start (embed), the price for the run as bounded, the fit, then
         # the card and the child.
-        def start_command(kind, scope, approval: nil)
-          verdict = admit!(kind, scope)
+        def start_command(kind, scope, approval: nil, answered: false)
+          verdict, blocker = admission!(kind, scope, answered)
           count = @measure.call(kind, scope)
           approval = measure_whole!(approval, count, kind, scope) if approval
           price = command_price_for(kind, scope, count, approval)
           fit!(approval, price: price, kind: kind, scope: scope) if approval
-          id = @cards.queue!(kind: kind, scope: scope, queued_by: "nabu runs start")
+          id = @cards.queue!(kind: kind, scope: scope, queued_by: queued_by(answered, approval))
           launch(script: RUN_SCRIPT, args: [kind, scope, id], id: id, price: price, approval: approval,
-                 headline: "#{kind} #{scope}", steps: command_line(kind, scope), verdict: verdict, census: count)
+                 headline: "#{kind} #{scope}", steps: command_line(kind, scope), verdict: verdict, census: count,
+                 answered: answered && { command: command_line(kind, scope), blocker: blocker })
+        end
+
+        def queued_by(answered, approval) = answered ? "nabu yes #{approval.name}" : "nabu runs start"
+
+        # The overlap table's verdict, and — for a start the owner's yes
+        # made — the live run it must wait behind (LongRuns.blocker) in
+        # place of a refusal: [verdict, blocker card or nil].
+        def admission!(kind, scope, answered)
+          return [admit!(kind, scope), nil] unless answered
+
+          live = @cards.live
+          [RunAdmission.decide(kind: kind, scope: scope, live: live),
+           LongRuns.blocker(kind: kind, scope: scope, live: live)]
         end
 
         def command_line(kind, scope)
@@ -1149,16 +1426,21 @@ module Nabu
         end
 
         # Card, child, report — the one launch every detached kind shares.
-        def launch(script:, args:, id:, price:, approval:, headline:, steps:, verdict:, census: nil)
+        # +answered+: {command:, blocker:} for a start the owner's yes made
+        # — the child is told to wait its turn behind +blocker+ (a live run
+        # card) when one is in the way, and the report is the answer's
+        # (#answered_report); false otherwise.
+        def launch(script:, args:, id:, price:, approval:, headline:, steps:, verdict:, census: nil, answered: false)
           log = @cards.log_path(id)
           @cards.prime!(id, started_by: @started_by, log: log, price_seconds: price.seconds, price_note: price.note,
                             approval: approval&.id)
-          pid = @spawner.call(script: script, args: approval ? [*args, approval.id] : args, log: log)
-          unless DetachedSpawn.settled?(pid, alive: @alive, sleeper: @sleeper)
-            tail = File.file?(log) ? File.readlines(log).last(8).join : ""
-            raise Refused, "the #{headline.split.first} runner for #{headline.split.last} (pid #{pid}) exited at " \
-                           "once — log tail:\n#{tail}"
-          end
+          blocker = answered && answered[:blocker]
+          @cards.note!(id, note: "waits behind #{LongRuns.describe(blocker)}") if blocker
+          child_args = approval ? [*args, approval.id] : args
+          child_args = [*child_args, WAIT_FLAG] if blocker
+          pid = @spawner.call(script: script, args: child_args, log: log)
+          settle!(pid, log, headline)
+          return answered_report(approval, pid, price, log, answered) if answered
 
           @out.puts("#{headline} started (pid #{pid}) — #{steps}; run card #{id}")
           if census
@@ -1171,6 +1453,53 @@ module Nabu
           @out.puts("stop: bin/nabu runs stop #{id}; watch: bin/nabu runs watch")
           verdict.notes.each { |note| @out.puts("note: #{note}") }
           pid
+        end
+
+        def settle!(pid, log, headline)
+          return if DetachedSpawn.settled?(pid, alive: @alive, sleeper: @sleeper)
+
+          tail = File.file?(log) ? File.readlines(log).last(8).join : ""
+          raise Refused, "the #{headline.split.first} runner for #{headline.split.last} (pid #{pid}) exited at " \
+                         "once — log tail:\n#{tail}"
+        end
+
+        # The answer's report (architecture §20): started — pid, command,
+        # estimate, limit, log, the alarm — or queued behind a live run.
+        def answered_report(record, pid, price, log, answered)
+          if answered[:blocker]
+            @out.puts("#{record.name}: answered yes — queued behind #{LongRuns.describe(answered[:blocker])}; it " \
+                      "starts by itself when that ends (its limit is not spent while it waits)")
+            @out.puts("log: #{log}")
+            return pid
+          end
+
+          estimate = record.estimate_seconds ? "~#{Nabu::Eta.format_seconds(record.estimate_seconds)}" : price.render
+          limit = record.limit_in_force ? Nabu::Eta.format_seconds(record.limit_in_force) : record.limits.render
+          @out.puts("#{record.name}: started (pid #{pid}) — #{answered[:command]}; estimate #{estimate}, " \
+                    "limit #{limit}")
+          @out.puts("log: #{log}")
+          answered_tail(record)
+          unless begun?(record, pid)
+            @out.puts("note: the run has not begun under #{record.name} yet — bin/nabu runs shows when it does")
+          end
+          pid
+        end
+
+        # Has the child begun its run under +record+ (a run entry of +pid+)
+        # within BEGIN_WAIT seconds? The answer's "running" is read, not
+        # assumed.
+        def begun?(record, pid)
+          (BEGIN_WAIT / DetachedSpawn::POLL).ceil.times do
+            return true if @approvals.find(record.id)&.runs&.any? { |entry| entry.pid == pid }
+
+            @sleeper.call(DetachedSpawn::POLL)
+          end
+          @approvals.find(record.id)&.runs&.any? { |entry| entry.pid == pid } || false
+        end
+
+        def answered_tail(record)
+          @out.puts("the alarm rings when it ends; the outcome is written on the register " \
+                    "(stop: bin/nabu no #{record.name})")
         end
 
         # A load's price scaled to the source's unloaded backlog (the run
