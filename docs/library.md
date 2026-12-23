@@ -1053,9 +1053,12 @@ and placed by the register's own fields.
 
 `bokselskap` carries Norwegian on past the Middle Ages: the digital
 editions of Det norske språk- og litteraturselskap (bokselskap.no),
-**449 editions / 613,000 passages** read from the publisher's own TEI
-files — the medieval ballads (heroic and troll, legend, nature-myth,
-historical, knightly and jesting ballads), Snorri's kings' sagas and
+**460 editions / about 660,000 passages** read from the publisher's own
+TEI files — Magnus Lagabøte's town law, hird law and church law of the
+1270s in the National Library's critical editions, the medieval ballads
+(heroic and troll, legend, nature-myth, historical, knightly and jesting
+ballads), the Nidaros missal and breviary of 1519 in their Latin,
+Snorri's kings' sagas and
 Njála in Norwegian, the Reformation chroniclers and Absalon Pederssøn
 Beyer's diary, Petter Dass, Holberg and Wessel, Wergeland, Collett,
 Asbjørnsen and Moe's folk tales and legends, Bjørnson, Ibsen, Lie,
@@ -1067,7 +1070,7 @@ dated by its letters' own datelines. Qvigstad's Sami tales and legends
 from Varanger stand in their Northern Sami text beside the Norwegian
 translation, and French passages carry their own language. One
 document per edition, in the editions' own spelling, the editors'
-introductions and apparatus left out: 449 of the site's 484 editions.
+introductions and apparatus left out: 460 of the site's 484 editions.
 Used with the written permission of Bokselskap (9 December 2026),
 credited beside every passage to Bokselskap and each edition's
 editors; not republished.

@@ -37,20 +37,53 @@ catalogue and the download page, taken from the site on 2026-12-10)
 stay where they are: they give each edition its year, genre, period,
 publisher and series. Nothing is fetched from the site.
 
-## What the archive lacks
+## The second archive (2026-12-22)
 
-36 of the site's 484 editions: Magnus Lagabøte's laws (the town law,
-the hird law, the church law), Missale and Breviarium Nidrosiense, the
-fifth ballad volume and *30 ballader*, the National Library's archive
-catalogues and music bibliographies, Camilla Collett's letters 1864–68,
-Ibsen's *To dikt*, Anna Munch's *Kvinder* and *Skyggernes dal*,
-Obstfelder's manuscript poems, Sigbjørn Skåden's *Skuovvadeddjiid
-gonagas* and Johan Turi's *Muitalus sámiid birra* — and Amundsen's
-airship diary, held from the site's page zip.
+The publisher sent a second zip on 2026-12-22 with editions the first
+lacked: `XMLBokselskapTilArVicco_Add20261222.zip`, 2,367,014 bytes,
+11 files (9,830,846 bytes unpacked), sha256
+`c998b344238bcb4658c7a38a255c7722d8338e82a439803838f8e4c499f3198f`.
+
+1. Copy the second archive (2026-12-22, the editions the first lacked),
+   unopened, under the name bokselskap-xml-2.zip
+2. Place it at `incoming/bokselskap/bokselskap-xml-2.zip` in the library
+   root, beside nothing else (the first archive is already held).
+3. Run `bin/nabu sync bokselskap`. The drop is validated as the first
+   was, moved into `canonical/bokselskap/` BESIDE `bokselskap-xml.zip`
+   (which stays where it is), and its sha joins the first's in
+   `.manual-fetch.json`. The parse reads both archives: each of the
+   eleven files is an edition of its own (`config/bokselskap_files.yml`
+   names them), none re-sends a file of the first archive, so the source
+   grows from 449 to 460 documents (about 46,900 passages more).
+
+Should a later archive carry an edition an earlier one holds, the later
+copy is read and the earlier file is counted as skipped by rule.
+
+## What the archives lack
+
+The first archive lacked 36 of the site's 484 editions: fourteen named
+editions, 21 titles of the thematic series and Amundsen's airship diary
+(below). The second covers eleven of the
+fourteen: Magnus
+Lagabøte's laws (the town law, the hird law, the church law), Missale and
+Breviarium Nidrosiense, the fifth ballad volume, Camilla Collett's
+letters 1864–68, Ibsen's *To dikt*, Anna Munch's *Kvinder* and
+*Skyggernes dal*, and Obstfelder's manuscript poems.
+
+Not granted (the publisher, by email, 2026-12-22): "Unfortunately I am
+not premitted to include neither Skådens Skuovvadeddjiid gonagas, Turis
+Muitalus sámiid birra nor 30 ballader." Sigbjørn Skåden's
+*Skuovvadeddjiid gonagas*, Johan Turi's *Muitalus sámiid birra* and *30
+ballader* are therefore not held and not asked for again.
+
+Still absent, and not asked for: the National Library's thematic series
+(NB tema — archive catalogues, music bibliographies and the like, 21
+titles), which the publisher left out on purpose. Amundsen's
+airship diary is held from the site's page zip.
 
 ## Refresh
 
-A fuller archive drops the same way: new files join
+A fuller archive replacing the first drops the same way: new files join
 `config/bokselskap_files.yml` (file → the site's edition slug, each
 match read by hand), a member the table does not name is counted as
 unrecognized and mints nothing. The sha pin makes an identical re-drop

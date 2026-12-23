@@ -82,10 +82,15 @@ module Nabu
     # == Languages
     #
     # A division's xml:lang (Qvigstad's Sámi tales beside their Norwegian
-    # translation; Dardel's French travel journal) gives its passages that
-    # language when LANGUAGES maps it; a Norwegian tag ("nob", "nor") and
-    # every unmapped one leave the edition's own code. An inline <foreign>
-    # stays inside its host.
+    # translation; Dardel's French travel journal; the Nidaros books'
+    # English introductions beside their Latin text) gives its passages
+    # that language when LANGUAGES maps it; a Norwegian tag ("nob", "nor")
+    # and every unmapped one leave the edition's own code. The <text>
+    # element's own xml:lang is not read: the law editions tag their whole
+    # text "non" (Old Norse) though their headings and the editors' matter
+    # inside the parts are modern Norwegian — the edition's code (nor,
+    # staged by the edition's date) is the honest coarse claim. An inline
+    # <foreign> stays inside its host.
     class BokselskapTeiParser
       # Block elements: a block with no block child is a passage.
       BLOCKS = %w[div p l lg head stage sp castList castGroup castItem list item table row
@@ -109,8 +114,12 @@ module Nabu
       TYPES = { "head" => "head", "l" => "verse", "stage" => "stage", "castItem" => "cast", "item" => "item",
                 "row" => "row" }.freeze
       # Division @type/@subtype values that are always the editors' matter.
+      # INTRO is the National Library's law editions' introduction part
+      # (Magnus Lagabøte's laws, the 2026-12-22 archive); the lower-case
+      # "intro" of many other editions is NOT typed editorial — there the
+      # apparatus rule decides.
       EDITORIAL_TYPES = %w[litlist commentary criticalApp register reg abbreviations variants
-                           guidelines1 guidelines2 terms editor-intro NSL-preface contents].to_set.freeze
+                           guidelines1 guidelines2 terms editor-intro NSL-preface contents INTRO].to_set.freeze
       EDITORIAL_TYPE = /\Aintro\d\z/
       # Division @type/@subtype values that are always the work's own text.
       WORK_TYPES = %w[letter letterpart lettepart postscript envelope attachment attachments poem
@@ -119,7 +128,11 @@ module Nabu
                       prologue essay translation music dikt].to_set.freeze
       # xml:lang tags of a division → the library's codes (ISO 639-1 where
       # the registry anchors one, as the Ibsen edition's adapter maps them).
-      LANGUAGES = { "sme" => "sme", "fra" => "fr", "fre" => "fr" }.freeze
+      # eng/en: the Nidaros books' English preface and introduction, an
+      # English poem in Obstfelder's manuscript; lat: those books' printed
+      # text (the 2026-12-22 archive — no file of the first carries them).
+      LANGUAGES = { "sme" => "sme", "fra" => "fr", "fre" => "fr", "eng" => "en", "en" => "en",
+                    "lat" => "lat" }.freeze
 
       class << self
         # Parse +xml+ strictly (a malformed file is a Nabu::ParseError),
@@ -323,9 +336,16 @@ module Nabu
           inline_run!(run, heading: heading, speaker: speaker, language: language)
         end
 
-        # The edition's table of contents (list type="contents_main" …) —
+        # The edition's table of contents (list type="contents_main" …, or
+        # an untyped list straight inside the contents division, div
+        # xml:id="contents" — the church-law edition's, and Harriet Backer's
+        # letters', whose 65 contents entries were read as text before) —
         # book furniture, as on the page.
-        def contents?(node) = node.name == "list" && node["type"].to_s.start_with?("contents")
+        def contents?(node)
+          return false unless node.name == "list"
+
+          node["type"].to_s.start_with?("contents") || (node.parent.name == "div" && node.parent["id"] == "contents")
+        end
 
         # The section asterisk is a passage "*" (the page prints it so);
         # every other figure is an illustration, counted, never read.

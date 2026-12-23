@@ -6,21 +6,22 @@ bokselskap:   # 02-sources row 488
   # Norwegian and memo's Dano-Norwegian novels.
   axes: [germanic]
   wired: true    # first sync of the publisher files verified 2026-12-20
-  sync_policy: manual   # a manual drop of the publisher's archive of TEI files (bokselskap-xml.zip)
+  sync_policy: manual   # a manual drop of the publisher's archives of TEI files (bokselskap-xml.zip, bokselskap-xml-2.zip)
   index_policy: deferred   # ~615k passages from the first drop — past the in-place row budget, the index runs once after the load
   # Bokselskap (bokselskap.no) — Det norske språk- og litteraturselskap's
   # digital library with the National Library of Norway: 484 editions at
   # the 2026-12-10 census (catalogue and download page agree), medieval to
   # 20th century, from bokselskap.no's own transcriptions and NSL's, the
   # National Library's, Henrik Ibsens skrifter's and other partners'
-  # critical editions, all TEI P5. The asset is the publisher's own archive
-  # of those TEI files (ManualDrop, docs/manual/bokselskap.md; 457 files,
-  # 448 editions through config/bokselskap_files.yml). Document = edition
+  # critical editions, all TEI P5. The asset is the publisher's own two
+  # archives of those TEI files (ManualDrop, docs/manual/bokselskap.md;
+  # 457 files / 448 editions of 2026-12-15 and 11 files / 11 editions of
+  # 2026-12-22, through config/bokselskap_files.yml). Document = edition
   # (urn:nabu:bokselskap:<slug>, the site's slug), passage = paragraph /
   # verse line / heading / stage direction / letter block
   # (urn:nabu:bokselskap:<slug>:<division>.<k>). The 47 html zips taken
   # from the site's pages before the host blocked the crawl stay held;
-  # the one edition the archive lacks (luftskipdagbok) is read from its
+  # the one edition the archives lack (luftskipdagbok) is read from its
   # page zip, the rest are superseded. No crawl: nothing is fetched from
   # the site. Language nor (codemap → no), deliberately coarse: neither
   # the catalogue nor the TEI headers name an edition's written norm.

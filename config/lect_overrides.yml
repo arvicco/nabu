@@ -346,7 +346,9 @@ sources:
   bokselskap:
     # The only Latin editions of the catalogue are the two Nidaros
     # liturgical books, Missale Nidrosiense (printed 1519) and Breviarium
-    # Nidrosiense — the adapter tags exactly these two lat (Latin by their
+    # Nidrosiense (held since the publisher's archive of 2026-12-22;
+    # their editors' English introductions carry en, not lat) — the
+    # adapter tags exactly these two lat (Latin by their
     # titles and text; every other edition carries nor). They are the
     # Nidaros rite's own books, Ecclesiastical Latin by definition: the
     # stageless register claim the cantus/divinum-officium rows make, which
