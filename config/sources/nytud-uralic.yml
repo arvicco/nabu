@@ -1,9 +1,8 @@
 nytud-uralic:   # 02-sources row 676
   adapter: Nabu::Adapters::NytudUralic
   adopted: "2026-12-23"
-  # uralic: the Uralic desk; baltic stays beside it from before that desk
-  # was minted.
-  axes: [baltic, uralic]
+  # uralic: the Uralic desk.
+  axes: [uralic]
   wired: true   # first sync verified 2026-12-23
   sync_policy: manual   # a finished project's files (2017); re-fetch on a phase's word
   index_policy: inline   # inline because: 40 texts, about 2,400 sentence passages
