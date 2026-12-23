@@ -1,0 +1,486 @@
+@locus = 2 versszak sor
+1	1	Mynd	mind					
+1	1	ty	ti					
+1	1	nepek	népek					
+1	1	bankogyatok	bánkódjatok					
+1	1	piſpek	püspök					
+1	1	vezedelmen	veszedelmén					
+1	1	,	,					
+
+1	2	mert	mert					
+1	2	tvgyatok	tudjátok					
+1	2	·	,					
+
+1	2	mygh	míg	amíg				
+1	2	iſten	Isten					
+1	2	zegele	segélé					
+1	2	az	az					
+1	2	ew	ő					
+1	2	yo	jó					
+1	2	zerencheyet	szerencséjét					
+1	2		,					
+
+1	3	nem	nem					
+1	3	vralkodek	uralkodék					
+1	3	therek	török					
+1	3	czjazar	császár					
+1	3	ſoha	soha					
+1	3	az	az					
+1	3	ew	ő					
+1	3	feyen	fején					
+1	3	.	.					
+
+2	1	Im	ím					
+2	1	lattyatok	látjátok					
+2	1		,					
+
+2	1	ellenſegyth	ellenségét					
+2	1	ſok	sok					
+2	1	helen	helyen					
+2	1	megh gyewzte	meggyőzte					
+2	1	,	,					
+
+2	2	terekeknek	törököknek					
+2	2	ſokaſagyt	sokaságát					
+2	2	rolatok	rólatok					
+2	2	el izte	elűzte					
+2	2	,	,					
+
+2	3	melletetek	mellettetek					
+2	3	megh holtat	megholtát					
+2	3	yngyen	ingyen	hiába				
+2	3	ew	ő					
+2	3	nem	nem					
+2	3	nezte	nézte					
+2	3	.	.					
+
+3	1	Kytek	kitek	amelyikőtök				
+3	1	twgya	tudja					
+3	1	ithon	itthon					
+3	1	ewlewn	ülvén					
+3	1	az	az					
+3	1	ew	ő					
+3	1	ſok	sok					
+3	1	keoltſegeth	költségét					
+3	1	,	,					
+3	2	es	és					
+3	2	koroſkynt	koronként					
+3	2	myndenffele	mindenféle					
+3	2	nagy	nagy					
+3	2	gondſvyſeleſeth	gondviselését					
+3	2		,					
+
+3	3	mert	mert					
+3	3	az	az					
+3	3	tywe	tevé					
+3	3	ew	ő					
+3	3	feyeben	fejében					
+3	3	ew	ő					
+3	3	megh ewzeoleſeth	megőszülését					
+3	3	,	.					
+
+4	1	Hadakozo	hadakozó					
+4	1	ſoha	soha					
+4	1	nem	nem					
+4	1	nyer	nyer					
+4	1	egy	egy					
+4	1	vyadalban==	viadalban					
+4	1	==nes	is					
+4	1		,					
+
+4	2	ha	ha					
+4	2	nem	nem					
+4	2	lezen	leszen					
+4	2	ygaz	igaz					
+4	2	hitew	hitű					
+4	2	megh	még					
+4	2	az	az					
+4	2	nyereſeghben	nyereségben					
+4	2	,	,					
+
+4	3	wagy	vagy					
+4	3	tyztaſagh	tisztaság					
+4	3	kywel	kivel	akivel				
+4	3	nynchen	nincsen					
+4	3	akar mykoron==	akármikor					
+4	3	==nys	is					
+4	3	,	.					
+
+5	1	Az	az					
+5	1	zott	szót					
+5	1	mongya	mondja					
+5	1	zanchyak	szandzsák					
+5	1	wayda	vajda					
+5	1	az	az					
+5	1	ew	ő					
+5	1	fogſagaban	fogságában					
+5	1	,	:					
+
+5	2	yay	jaj					
+5	2	hogy	hogy					
+5	2	vezek	veszék					
+5	2		,					
+
+5	2	zegyent	szégyent					
+5	2	vallek	vallék					
+5	2	en	én					
+5	2	batorſagomban	bátorságomban					
+5	2	,	,					
+
+5	3	egy	egy					
+5	3	pap	pap					
+5	3	myat	miatt					
+5	3	nagy	nagy					
+5	3	kart	kárt					
+5	3	vallek	vallék					
+5	3	en	én					
+5	3	waydaſagomba	vajdaságomban					
+5	3	.	.					
+
+6	1	En	én					
+6	1	nem	nem					
+6	1	valek	valék					
+6	1	ygaz	igaz					
+6	1	hytew	hitű					
+6	1	zegyn	szegény					
+6	1	horwatoknak	horvátoknak					
+6	1	,	,					
+
+6	2	ſok	sok					
+6	2	rabolaſt	rablást					
+6	2	en==	én					
+6	2	==ys	is					
+6	2	teottem	tettem					
+6	2	az	az					
+6	2	ew	ő					
+6	2	welaloknak	veláluknak	velálukban				
+6	2	,	,					
+
+6	3	azert	azért					
+6	3	fogwan	fogván					
+6	3	tart	tart					
+6	3	mast	most					
+6	3	engemeth	engemet					
+6	3	egy	egy					
+6	3	haragos	haragos					
+6	3	pap	pap					
+6	3	ban	bán					
+6	3	.	.					
+
+7	1	Lam	lám					
+7	1	nynchen	nincsen					
+7	1	maſt	most					
+7	1		,					
+
+7	1	ky	ki	aki				
+7	1	engemeth	engemet					
+7	1	megh zabadytanna	megszabadítana					
+7	1	,	,					
+
+7	2	menthet	menthet					
+7	2	iſten	Isten					
+7	2		,					
+
+7	2	ha	ha					
+7	2	mykoron	mikor					
+7	2	ezt	ezt					
+7	2	megh twdhatnaya	megtudhatnája					
+7	2		,					
+
+7	3	es	és					
+7	3	en ream	énrám					
+7	3	ew	ő					
+7	3	zemeyth	szemeit					
+7	3	wyha	vajha					
+7	3	fordetannaya	fordítanája					
+7	3		.					
+
+8	1	De	de					
+8	1	ha	ha					
+8	1	engem	engem					
+8	1	ew	ő			ADD		
+8	1	ez vttal	ezúttal					
+8	1	ytt	itt					
+8	1	megh	meg					
+8	1	nem	nem					
+8	1	ſegyllend	segélend		meg			
+8	1		,					
+
+8	2	es	és					
+8	2	ynneyten	innéten	innen				
+8	2	es	ez			FAIL		
+8	2	fogſagbol	fogságból					
+8	2	engem	engem					
+8	2	ky	ki					
+8	2	nem	nem					
+8	2	vyend	viend		ki			
+8	2	,	,					
+
+8	3	teobbe	többé					
+8	3	neky	neki					
+8	3	en	én					
+8	3	nem	nem					
+8	3	hyzek	hiszek					
+8	3		,					
+
+8	3	ha	ha					
+8	3	ytt	itt					
+8	3	el feledend	elfeledend					
+8	3	.	.					
+
+9	1	En	én					
+9	1	ky	ki	aki				
+9	1	valek	valék					
+9	1	zendewrewben	Szendürüben					
+9	1	egy	egy					
+9	1	haragos	haragos					
+9	1	nagy	nagy					
+9	1	ban	bán					
+9	1		,					
+
+9	2	ſokat	sokat					
+9	2	dwltam	dúltam					
+9	2	myndenfele	mindenfelé					
+9	2	,						
+9	2	az	az					
+9	2	en	én					
+9	2	lowam	lovam					
+9	2	hatan	hátán					
+9	2		,					
+
+9	3	az(ert)	azért			ADD		
+9	3	fogwan	fogván					
+9	3	tart	tart					
+9	3	maſt	most					
+9	3	engemeth	engemet					
+9	3	egy	egy					
+9	3	haragos	haragos					
+9	3	pap	pap					
+9	3	ban	bán					
+9	3	.	.					
+
+10	1	Zeretnem	szeretném					
+10	1	azert	azért					
+10	1		,					
+
+10	1	ha	ha					
+10	1	engemeth	engemet					
+10	1	magyarok	magyarok					
+10	1	nem	nem					
+10	1	latnanak	látnának					
+10	1	,	,					
+
+10	2	bator	bátor					
+10	2	ynkab	inkább					
+10	2	ez	ez					
+10	2	fogſagban	fogságban					
+10	2	ytten	itten					
+10	2	le wagnanak	levágnának					
+10	2	,	,					
+
+10	3	az	az					
+10	3	angyalok	angyalok					
+10	3	menyorzagban	mennyországban					
+10	3	ottan	ottan					
+10	3	ragadnanak	ragadnának					
+10	3	.	.					
+
+11	1	Az	az					
+11	1	ſem	sem					
+11	1	choda	csoda					
+11	1		,					
+
+11	1	hogy	hogy					
+11	1	en	én					
+11	1	vagyok	vagyok					
+11	1	maſt	most					
+11	1	yll	ily					
+11	1	nagy	nagy					
+11	1	fogsagban	fogságban					
+11	1	,	,					
+
+11	2	mert	mert					
+11	2	lakozyk	lakozik					
+11	2	nagy	nagy					
+11	2	ſok	sok					
+11	2	iſten	isten					
+11	2	az	az					
+11	2	magyar orzagban	Magyarországban					
+11	2	,	,					
+
+11	3	kyk	kik					
+11	3	zegellek	segéllék					
+11	3	az	az					
+11	3	pap	pap					
+11	3	bant	bánt					
+11	3	az	az					
+11	3	ew	ő					
+11	3	banſagaban	bánságában					
+11	3	.	.					
+
+12	1	Batorſaggal	bátorsággal					
+12	1	ewk	ők					
+12	1	ſegyllyk	segélik					
+12	1	az	az			FAIL		
+12	1	pap	pap			FAIL		
+12	1	bant	bánt			FAIL		
+12	1	az	az			FAIL		
+12	1	ew	ő			FAIL		
+12	1	banſagaban	bánságában			FAIL		
+12	1	es	és					
+12	1	nagy	nagy					
+12	1	nyereſegel	nyereséggel					
+12	1		,					
+12	2	tyzteſſegel	tisztességgel					
+12	2		,					
+12	2	vyteſſegel	vitézséggel					
+12	2		,					
+12	2	pynzel	pénzzel					
+12	2	és	és					
+12	2	bewſegel	bőséggel					
+12	2		,					
+
+12	3	awagy	avagy					
+12	3	penyglen	pediglen					
+12	3	terek	török					
+12	3	vaydaknak	vajdáknak					
+12	3	az	az					
+12	3	ewnen	önnön					
+12	3	feyekel	fejükkel					
+12	3	.	.					
+
+13	1	Ahol	ahol					
+13	1	vynak	vívnak					
+13	1	ew	ő					
+13	1	hwzary	huszárai					
+13	1		,					
+
+13	1	ott	ott					
+13	1	vygan	vígan					
+13	1	oztoznak	osztoznak					
+13	2	ew	ő					
+13	2	zolgay	szolgái					
+13	2		,					
+
+13	2	az	az					
+13	2	morhaert	marháért					
+13	2	chak	csak					
+13	2	meg	meg					
+13	2	ſem	sem					
+13	2	bantatnak	bántatnak		meg			
+13	2	,	,					
+
+13	3	gyakor	gyakor					
+13	3	helen	helyen					
+13	3	wygan	vígan					
+13	3	laknak	laknak					
+13	3		,					
+
+13	3	mynd	mind					
+13	3	magyarol	magyarul					
+13	3	zolnak	szólnak					
+13	3	.	.					
+
+14	1	Tegetlen	tegetlen					
+14	1	ym	ím					
+14	1	az	az					
+14	1	patyolatot	patyolatot					
+14	1	mynd	mind					
+14	1	kopyawal	kopjával					
+14	1	myrek	mérék					
+14	1	,	,					
+
+14	2	nemel	némely					
+14	2	terekek	törökök					
+14	2	fa	fa					
+14	2	teteyerewl	tetejéről					
+14	2	azt	azt					
+14	2	orozwa	orozva					
+14	2	nyzek	nézék					
+14	2	,	,					
+
+14	3	reſtellenek	restellenek					
+14	3	le zallany	leszállni					
+14	3		,					
+
+14	3	mert	mert					
+14	3	nem	nem					
+14	3	meryenek	merének					
+14	3	le zalany	leszállni			ADD		
+14	3		,					
+
+14	3	mert	mert			ADD		
+14	3	ewk	ők			ADD		
+14	3	az	az			ADD		
+14	3	restellek	restellék			ADD		
+14	3	.	.					
+
+15	1	Kewes	kevés					
+15	1	kar	kár					
+15	1	nekyl	nélkül					
+15	1	nem	nem					
+15	1	lehetnek	lehetnek					
+15	1	zegen	szegény					
+15	1	kereſztyenek	keresztyének					
+15	1	,	,					
+
+15	2	de	de					
+15	2	megh halanak	meghalának					
+15	2	immar	immár					
+15	2	ketzer	kétszer					
+15	2	oly	oly					
+15	2	nagy	nagy					
+15	2	ſok	sok					
+15	2	terekek	törökök					
+15	2		,					
+
+15	3	ſyralmas	siralmas					
+15	3	maſt	most					
+15	3	terek orzagban	Törökországban					
+15	3	az	az					
+15	3	ew	ő					
+15	3	enekek	énekük					
+15	3	.	.					
+
+16	1	Kenyeregyewnk	könyörögjünk					
+16	1	az	az					
+16	1	vr iſtennek	Úristennek					
+16	1	my	mi					
+16	1	mynd	mind					
+16	1	feyenkynt	fejenként					
+16	1		,					
+
+16	2	hogy	hogy					
+16	2	ne	ne					
+16	2	haggyon	hagyjon					
+16	2	terekeknek	törököknek					
+16	2	dwlnya	dúlnia					
+16	2	koroſkynt	koronként					
+16	2		,					
+
+16	3	batorichon	bátorítson					
+16	3	vyadalhoz	viadalhoz					
+16	3	mynket	minket					
+16	3	mynd	mind					
+16	3	feyenkynt	fejenként					
+16	3	.	.					
+
+17	1	Ez	ez					
+17	1	eneket	éneket					
+17	1	ezer ewt zaz tyzen ewt	ezerötszáztizenöt					
+17	1	eztendewben	esztendőben					
+17	2	Zabatkay	Szabadkai					
+17	2	Myhaly	Mihály					
+17	2	zerze	szerzé					
+17	2	egy	egy					
+17	2	nagy	nagy					
+17	2	jo	jó					
+17	2	kedweben	kedvében					
+17	2		,					
+17	3	egy	egy					
+17	3	zenth	Szent					
+17	3	gyergynek	Györgynek					
+17	3	ynnepenek	ünnepének					
+17	3	nemes	nemes					
+17	3	kezdeteben	kezdetében					
+17	3	.	.					

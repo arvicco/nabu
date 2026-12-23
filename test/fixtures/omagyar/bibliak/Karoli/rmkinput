@@ -1,0 +1,165 @@
+@locus = 3 oldal könyv_fejezet vers
+1r	Bev_1	-	AZ	az			TITLE
+1r	Bev_1	-	MI	mi			TITLE
+1r	Bev_1	-	VRVNC	Urunk			TITLE
+1r	Bev_1	-	IESVS	Jézus			TITLE
+1r	Bev_1	-	CHRISTVS-@@NAC	Krisztusnak			TITLE
+1r	Bev_1	-	WY	új			TITLE
+1r	Bev_1	-	TESTAMEN-@@TOMA	testamentuma			TITLE
+1r	Bev_1	-	.	.			
+
+1r	Bev_1	-	MELLYNEC	melynek			TITLE
+1r	Bev_1	-	ELSOͤ	első			TITLE
+1r	Bev_1	-	RESZE-@@ben	részében			TITLE
+1r	Bev_1	-	,				
+1r	Bev_1	-	az	az			TITLE
+1r	Bev_1	-	Euangeliſtác	evangelisták			TITLE
+1r	Bev_1	-	koͤnyuei	könyvei			TITLE
+1r	Bev_1	-	,	,			
+1r	Bev_1	-	az	az			TITLE
+1r	Bev_1	-	Máſikban	másikban			TITLE
+1r	Bev_1	-	az	az			TITLE
+1r	Bev_1	-	Apaſtaloc	apostolok			TITLE
+1r	Bev_1	-	leuelei	levelei			TITLE
+1r	Bev_1	-	vadnac	vannak			TITLE
+1r	Bev_1	-	.	.			
+
+1r	Bev_1	-	IEREMIAS	Jeremiás			
+1r	Bev_1	-	XXXI	xxxi			
+1r	Bev_1	-	.	.			
+
+1r	Bev_1	-	Ime'	íme			
+1r	Bev_1	-		,			
+1r	Bev_1	-	napoc	napok			
+1r	Bev_1	-	ioͤnec	jőnek			
+1r	Bev_1	-		,			
+
+1r	Bev_1	-	azt	azt			
+1r	Bev_1	-	mondgya	mondja			
+1r	Bev_1	-	az	az			
+1r	Bev_1	-	WR	Úr			
+1r	Bev_1	-	,	,			
+
+2r	Mt_1	-	SZENT	Szent					
+2r	Mt_1	-	MATTHE	Máté					
+2r	Mt_1	-	IRASA	írása					
+2r	Mt_1	-	SZERENT	szerint					
+2r	Mt_1	-	VALO	való					
+2r	Mt_1	-	EVANGELIVM	evangélium					
+2r	Mt_1	-	.	.					
+
+2r	Mt_1	-	ELSOͤ	első			TITLE		
+2r	Mt_1	-	RESz	rész			TITLE		
+2r	Mt_1	-	.	.			TITLE		
+
+2r	Mt_1	1	IESVS	Jézus					
+2r	Mt_1	1	CHRI-@@ſtuſnac	Krisztusnak					
+2r	Mt_1	1	,	,					
+
+2r	Mt_1	1	Dá-@@uid	Dávid					
+2r	Mt_1	1	és	és					
+2r	Mt_1	1	Abra-@@ham	Ábrahám					
+2r	Mt_1	1	fiánac	fiának					
+2r	Mt_1	1	nemzetſégé@@roͤl	nemzetségéről					
+2r	Mt_1	1	való	való					
+2r	Mt_1	1	koͤ-@@nyw	könyv					
+2r	Mt_1	1	.	.					
+
+2r	Mt_1	2	Abraham	Ábrahám					
+2r	Mt_1	2	nemzé	nemzé					
+2r	Mt_1	2	Iſaacot	Izsákot					
+2r	Mt_1	2	.	.					
+
+2r	Mt_1	2	Iſaac	Izsák					
+2r	Mt_1	2	nemzé	nemzé					
+2r	Mt_1	2	Iácobot	Jákobot					
+2r	Mt_1	2	,	,					
+
+2r	Mt_1	2	Iácob	Jákob					
+2r	Mt_1	2	nemzé	nemzé					
+2r	Mt_1	2	Iu-@@dath	Júdát					
+2r	Mt_1	2	,	,					
+
+2r	Mt_1	2	és	és					
+2r	Mt_1	2	az	az					
+2r	Mt_1	2	oͤ	ő					
+2r	Mt_1	2	attyafiait	atyjafiait					
+2r	Mt_1	2	.	.					
+
+2r	Mt_1	3	Iudas	Júda					
+2r	Mt_1	3	nemzé	nemzé					
+2r	Mt_1	3	Phareſt	Perecet					
+2r	Mt_1	3	és	és					
+2r	Mt_1	3	Za-@@rat	Szerachot					
+2r	Mt_1	3	Thamartól	Támártól					
+2r	Mt_1	3	.	.					
+
+2r	Mt_1	3	Phares	Perec					
+2r	Mt_1	3	nemzé	nemzé					
+2r	Mt_1	3	Eſromot	Hecromot					
+2r	Mt_1	3	,	,					
+
+2r	Mt_1	3	Eſrom	Hecrom					
+2r	Mt_1	3	nemzé	nemzé					
+2r	Mt_1	3	Aramot	Aramot					
+2r	Mt_1	3	.	.					
+
+2r	Mt_1	4	Aram	Aram					
+2r	Mt_1	4	nemzé	nemzé					
+2r	Mt_1	4	Aminadabot	Aminadabot					
+2r	Mt_1	4	.	.					
+
+2r	Mt_1	4	Aminadab	Aminadab					
+2r	Mt_1	4	nemzé	nemzé					
+2r	Mt_1	4	Naaſſont	Nachsont					
+2r	Mt_1	4	.	.					
+
+2r	Mt_1	4	Na-@@aſſon	Nachson					
+2r	Mt_1	4	nemze	nemzé					
+2r	Mt_1	4	Salmont	Salmont					
+2r	Mt_1	4	.	.					
+
+31r	Mk_1	-	ELSOͤ	első			TITLE		
+31r	Mk_1	-	RESZ	rész			TITLE		
+31r	Mk_1	-	.	.			TITLE		
+
+31r	Mk_1	1	IESVS	Jézus					
+31r	Mk_1	1	Chri-@@ſtuſnac	Krisztusnak					
+31r	Mk_1	1	,	,					
+31r	Mk_1	1	az	az					
+31r	Mk_1	1	I-@@ſten	Isten					
+31r	Mk_1	1	fiánac	fiának					
+31r	Mk_1	1	Euangelio-@@mánac	evangéliumának					
+31r	Mk_1	1	kez-@@deti	kezdeti					
+31r	Mk_1	1	.	.					
+
+31r	Mk_1	2	Mint	mint					
+31r	Mk_1	2	meg	meg					
+31r	Mk_1	2	vagyon	vagyon					
+31r	Mk_1	2	irua	írva		meg			
+31r	Mk_1	2	az	az					
+31r	Mk_1	2	Pro@@phétáknál	prófétáknál					
+31r	Mk_1	2	.	:					
+
+31r	Mk_1	2	Imé	íme					
+31r	Mk_1	2		,					
+31r	Mk_1	2	én	én					
+31r	Mk_1	2	el botſátom	elbocsátom					
+31r	Mk_1	2	az	az					
+31r	Mk_1	2	az	az			ERROR		
+31r	Mk_1	2	én	én					
+31r	Mk_1	2	koͤuetemet	követemet					
+31r	Mk_1	2	a'	az					
+31r	Mk_1	2	te	te					
+31r	Mk_1	2	ortzád	orcád					
+31r	Mk_1	2	eloͤtt	előtt					
+31r	Mk_1	2	,	,					
+
+31r	Mk_1	2	ki	ki					
+31r	Mk_1	2	megkéſʒiti	megkészíti					
+31r	Mk_1	2	az	az					
+31r	Mk_1	2	te	te					
+31r	Mk_1	2	v'tadat	utadat					
+31r	Mk_1	2	te eloͤt-@@ted	teelőtted					
+31r	Mk_1	2	.	.					
+
