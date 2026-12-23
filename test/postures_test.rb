@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 378, lect.size,
+    assert_equal 381, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -685,7 +685,9 @@ class PosturesTest < Minitest::Test
                  "(hu, the minor texts, letters and New Testaments by their dates): 374→375; " \
                  "inel-kamas ADDED — identity xas (the Kamas corpus, one language): 375→376; " \
                  "inel-enets ADDED — identity enf/enh per text (the coma's own codes): 376→377; " \
-                 "inel-nganasan ADDED — identity nio (dialects stay a facet): 377→378"
+                 "inel-nganasan ADDED — identity nio (dialects stay a facet): 377→378; " \
+                 "paasonen-mw, mordvin-folk-poetry and erzya-nt-1821 ADDED — identity (myv, mdf and the " \
+                 "Mordvin group where a volume marks neither): 378→381"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -942,6 +944,6 @@ class PosturesTest < Minitest::Test
     # inel-kamas joins identity (xas, every text of the corpus Kamas): 258→259.
     # inel-enets joins identity (enf/enh per text, both real anchors): 259→260.
     # inel-nganasan joins identity (nio; Avam/Vadeyev ride as a facet): 260→261.
-    assert_equal({ "dates" => 57, "codemap" => 58, "identity" => 261, "pending" => 2 }, by_posture)
+    assert_equal({ "dates" => 57, "codemap" => 58, "identity" => 264, "pending" => 2 }, by_posture)
   end
 end

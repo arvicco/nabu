@@ -1,7 +1,7 @@
 paasonen-mw:
   adapter: Nabu::Adapters::PaasonenMw
   adopted: "2026-12-23"
-  axes: [baltic]
+  axes: [uralic]
   wired: false   # awaiting the first sync. Sparse clone of the emerald/dictionaries
                  # cone (~30 MB). EXPECT 2 dictionary docs → paasonen-mw-myv 24,235
                  # entries and paasonen-mw-mdf 19,866 entries, 0 errored; eyeball
@@ -13,7 +13,7 @@ paasonen-mw:
   # (myv) and Moksha (mdf), the registry's nodes under urj-mdv. No
   # licence text; the Society's page, verbatim: "the Finno-Ugrian Society
   # provides open access to the raw version and interlinked sub-articles
-  # of the electronic dictionary" → attribution. The axis is the held
-  # Finnic shelves' until the Uralic desk exists. Repository unchanged
+  # of the electronic dictionary" → attribution. The axis is the
+  # Uralic desk. Repository unchanged
   # since 2022.
   sync_policy: manual

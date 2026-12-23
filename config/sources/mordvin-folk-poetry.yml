@@ -1,7 +1,7 @@
 mordvin-folk-poetry:
   adapter: Nabu::Adapters::MordvinFolkPoetry
   adopted: "2026-12-23"
-  axes: [baltic]
+  axes: [uralic]
   wired: false   # awaiting the first sync. Sparse clone of the
                  # emerald/fieldwork-and-early-literary-texts cone (8 files, 7.6 MB).
                  # EXPECT 163 docs (8 volume documents + 131 songs of vol. I + 24 of
@@ -17,5 +17,5 @@ mordvin-folk-poetry:
   # singer, locale, collector and date; 27 + 24 of them proofread
   # (corrected-ocr), the rest uncorrected OCR (machine-ocr). LICENCE: no
   # file; every proofread song's header states license="NC" → nc. Axis
-  # the held Finnic shelves' until the Uralic desk exists.
+  # the Uralic desk.
   sync_policy: manual
