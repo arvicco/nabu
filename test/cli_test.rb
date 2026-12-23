@@ -1352,6 +1352,36 @@ class CLITest < Minitest::Test
     end
   end
 
+  # A register held only at the PASSAGE grain (the CAB corpus's four
+  # Pazand blocks: passages stored paz inside Avestan documents, read as
+  # pal/pazand by the collection's override) is held, not absent: the
+  # document count stays honest at 0 and the line names the passages.
+  def test_language_card_ladder_counts_a_register_held_only_in_passages
+    with_lect_ladder_corpus do |config, db|
+      cab = Nabu::Store::Source.create(slug: "cab-corpus", name: "CAB",
+                                       adapter_class: "TestAdapter", license_class: "nc")
+      pahlavi = db[:documents].insert(source_id: cab.id, urn: "urn:nabu:test:pal:0", title: "T",
+                                      language: "pal", content_sha256: "x", revision: 1, withdrawn: false)
+      avestan = db[:documents].insert(source_id: cab.id, urn: "urn:nabu:test:ave:0", title: "T",
+                                      language: "ave", content_sha256: "x", revision: 1, withdrawn: false)
+      db[:passages].insert(document_id: pahlavi, urn: "urn:nabu:test:pal:0:1", sequence: 1,
+                           language: "pal", text: "t", text_normalized: "t", content_sha_raw: "x")
+      3.times do |i|
+        db[:passages].insert(document_id: avestan, urn: "urn:nabu:test:ave:0:#{i}", sequence: i,
+                             language: "paz", text: "t", text_normalized: "t", content_sha_raw: "x")
+      end
+      Nabu::Store::SourceStats.derive!(db, note: "test")
+      Nabu::Store::LectFacets.rebuild!(catalog: db, registry: Nabu::Lects.load_default(config: config))
+      db.disconnect
+
+      out, _err, status = with_config(config) { run_cli(%w[language pal]) }
+      assert_nil status
+      assert_match(%r{/pazand\s+Pazand — 0 documents · 3 passages inside documents of other languages}, out)
+      assert_match(%r{/man\s+Manichaean Middle Persian — 0 documents$}, out,
+                   "a register with no passage holdings keeps the plain line")
+    end
+  end
+
   # P59-2 (the eBL akk/lit composition): a register composed ONTO a stage
   # counts on the register line too — the stage line keeps the document
   # (akk:na/lit folds under na, unchanged), and /lit reports EVERY document

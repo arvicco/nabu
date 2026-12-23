@@ -1287,7 +1287,8 @@ module Nabu
           else
             ladder_totals_from_pairs(code, lects, info)
           end
-        return if totals.values.sum.zero? && variety_totals.values.sum.zero?
+        variety_passages = lects ? passage_only_variety_totals(code, lects, info) : {}
+        return if totals.values.sum.zero? && variety_totals.values.sum.zero? && variety_passages.empty?
 
         if stages.any?
           say "  stages:"
@@ -1312,11 +1313,31 @@ module Nabu
           say "  registers:"
           varieties.each do |variety|
             title = variety.name.split(" — ", 2).last
-            say "    /#{variety.variety}  #{title} — #{plural(variety_totals[variety.variety], 'document')}"
+            passages = variety_passages[variety.variety].to_i
+            inside = passages.positive? ? " · #{commas(passages)} passages inside documents of other languages" : ""
+            say "    /#{variety.variety}  #{title} — #{plural(variety_totals[variety.variety], 'document')}#{inside}"
           end
         end
         unstaged = totals[:unstaged]
         say "    unstaged  — #{plural(unstaged, 'document')}" if unstaged.positive?
+      end
+
+      # A register held only at the PASSAGE grain — passages a source
+      # stores under a code none of its documents carries (the CAB
+      # corpus's Pazand blocks: paz inside Avestan documents, read as
+      # pal/pazand by the collection's override) — is invisible to the
+      # document-grain ladder, which would print "0 documents" over held
+      # text. {variety => passages}, resolved per (code, source) like the
+      # pairs path; the register line names them beside its document count.
+      def passage_only_variety_totals(code, lects, info)
+        totals = Hash.new(0)
+        info.passage_only_pairs.each do |(language, source_slug), passages|
+          match = Nabu::Lects.parse_id(lects.resolve(language, source: source_slug))
+          next unless match && match[:anchor] == code.to_s && match[:variety]
+
+          totals[match[:variety]] += passages
+        end
+        totals
       end
 
       # P58-6: once a materialization exists, the ladder reads the lect
