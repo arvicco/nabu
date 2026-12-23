@@ -149,6 +149,18 @@ class KorpFetchTest < Minitest::Test
     end
   end
 
+  # An annotated corpus (Agricola's lemma layer) must tell "no lemma"
+  # (null, punctuation) from "the lemma equals the word" — with
+  # elide_equal: false every attribute lands verbatim.
+  def test_elide_equal_false_lands_every_attribute_verbatim
+    stub_harvest
+    Dir.mktmpdir do |dir|
+      sync(dir, elide_equal: false)
+      first = JSON.parse(File.readlines(File.join(dir, "texts", "VKS_FROSTERUS", "jafro1791.jsonl")).first)
+      assert_equal %w[Hyödyllinen Hyödyllinen Hyödyllinen], first["tokens"].first
+    end
+  end
+
   def test_a_text_upstream_dropped_goes_to_the_attic_after_the_guard
     stub_harvest
     Dir.mktmpdir do |dir|

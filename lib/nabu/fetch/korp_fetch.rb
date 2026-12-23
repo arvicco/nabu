@@ -66,12 +66,16 @@ module Nabu
     end
 
     # One-shot sync; see the class comment. +pause+ seconds between page
-    # requests (politeness; tests pass 0).
+    # requests (politeness; tests pass 0). +elide_equal+ (default true)
+    # stores an attribute equal to the first as null; an annotated corpus
+    # whose nulls mean "no value" (a punctuation token's lemma) passes
+    # false and lands every attribute verbatim.
     def self.sync!(base_url:, dir:, attic_dir:, corpora:, attrs:, structs:, text_key:, http: default_http,
-                   progress: nil, guard: nil, page_size: DEFAULT_PAGE_SIZE, pause: 0.5, sleeper: nil)
+                   progress: nil, guard: nil, page_size: DEFAULT_PAGE_SIZE, pause: 0.5, sleeper: nil,
+                   elide_equal: true)
       fetch = new(base_url: base_url, dir: dir, attic_dir: attic_dir, corpora: corpora, attrs: attrs,
                   structs: structs, text_key: text_key, http: http, progress: progress,
-                  page_size: page_size, pause: pause, sleeper: sleeper)
+                  page_size: page_size, pause: pause, sleeper: sleeper, elide_equal: elide_equal)
       fetch.prepare!
       guard&.call(fetch.doomed_paths)
       fetch.complete!
@@ -81,7 +85,8 @@ module Nabu
 
     def initialize(base_url:, dir:, attic_dir:, corpora:, attrs:, structs:, text_key:,
                    http: self.class.default_http, progress: nil, page_size: DEFAULT_PAGE_SIZE,
-                   pause: 0.5, sleeper: nil)
+                   pause: 0.5, sleeper: nil, elide_equal: true)
+      @elide_equal = elide_equal
       @base_url = base_url.delete_suffix("/")
       @dir = dir
       @attic_dir = attic_dir
@@ -220,6 +225,8 @@ module Nabu
 
     def repack(tokens)
       tokens.map do |token|
+        next @attrs.map { |attr| token[attr] } unless @elide_equal
+
         first = token[@attrs.first]
         @attrs.each_with_index.map { |attr, index| index.zero? || token[attr] != first ? token[attr] : nil }
       end
