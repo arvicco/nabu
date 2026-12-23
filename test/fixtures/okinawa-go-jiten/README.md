@@ -37,6 +37,6 @@ layout `fetch` writes.
   3, 7 (the rejected grain's specimen).
 - `okinawa_03/okinawa_03.xlsx` — the whole file, verbatim.
 
-The trim script is a zipfile rewrite of those two members only; the
+The trim script rewrites just those two parts of each zip archive; the
 substitute characters the page's table declares (`?` for ʔ, `C S Z` for
 Ҫ Ş ʐ, `]` for ¬, `О҇` for the nasalized vowel) are upstream's and stay.

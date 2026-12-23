@@ -1,0 +1,26 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: liv4ever
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: "card/README.md"
+    url: https://huggingface.co/datasets/tartuNLP/liv4ever/resolve/2973fa03b73b7e70730dc8905c93c5ea540ed529/README.md
+    whole: true
+    trim: "none"
+  - path: "dev/dev.json"
+    url: https://huggingface.co/datasets/tartuNLP/liv4ever/resolve/2973fa03b73b7e70730dc8905c93c5ea540ed529/dev.json
+    whole: false
+    trim: "all 6 blocks, the first 2 pairs of each, re-serialized (indent 4)"
+  - path: "liv4ever.py"
+    url: https://huggingface.co/datasets/tartuNLP/liv4ever/resolve/2973fa03b73b7e70730dc8905c93c5ea540ed529/liv4ever.py
+    whole: true
+    trim: "none (rejected-grain specimen)"
+  - path: "test/test.json"
+    url: https://huggingface.co/datasets/tartuNLP/liv4ever/resolve/2973fa03b73b7e70730dc8905c93c5ea540ed529/test.json
+    whole: false
+    trim: "all 6 blocks, the first 2 pairs of each, re-serialized (indent 4)"
+  - path: "train/train.json"
+    url: https://huggingface.co/datasets/tartuNLP/liv4ever/resolve/2973fa03b73b7e70730dc8905c93c5ea540ed529/train.json
+    whole: false
+    trim: "all 10 blocks, the first 3 pairs of each plus stalte pair 954, re-serialized (indent 4)"

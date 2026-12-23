@@ -1,0 +1,18 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: okinawa-go-jiten
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: okinawa_01/okinawa_01.xlsx
+    url: https://mmsrv.ninjal.ac.jp/okinawago/okinawa_01.xlsx
+    whole: false
+    trim: xl/worksheets/sheet1.xml cut to the header and 15 sheet rows (of 14,550), xl/sharedStrings.xml rebuilt to the strings they reference; every other zip part verbatim
+  - path: okinawa_02/okinawa_02.xlsx
+    url: https://mmsrv.ninjal.ac.jp/okinawago/okinawa_02.xlsx
+    whole: false
+    trim: the same cut, header and sheet rows 2, 3, 7 (of 10,233; rejected-grain specimen)
+  - path: okinawa_03/okinawa_03.xlsx
+    url: https://mmsrv.ninjal.ac.jp/okinawago/okinawa_03.xlsx
+    whole: true
+    trim: none (rejected-grain specimen)

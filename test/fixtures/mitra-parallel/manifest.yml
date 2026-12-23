@@ -1,0 +1,22 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: mitra-parallel
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: "bo-zh/bo-zh_matches.ndjson.gz"
+    url: https://raw.githubusercontent.com/dharmamitra/mitra-parallel/66a91947dab5c0fa9888c0301e600fa37b3d0214/v3/bo-zh_matches.ndjson.gz
+    whole: false
+    trim: "whole NDJSON lines 16895, 36374, 46411-46414, 46463-46465, 709633-709634, re-gzipped (mtime 0)"
+  - path: "sa-bo/sa-bo_matches.ndjson.gz"
+    url: https://raw.githubusercontent.com/dharmamitra/mitra-parallel/66a91947dab5c0fa9888c0301e600fa37b3d0214/v3/sa-bo_matches.ndjson.gz
+    whole: false
+    trim: "whole NDJSON lines 51662-51665, 269631-269632, 332422-332423, re-gzipped (mtime 0)"
+  - path: "sa-zh/sa-zh_matches.ndjson.gz"
+    url: https://raw.githubusercontent.com/dharmamitra/mitra-parallel/66a91947dab5c0fa9888c0301e600fa37b3d0214/v3/sa-zh_matches.ndjson.gz
+    whole: false
+    trim: "whole NDJSON lines 36824, 211838, 228768-228771, 229638-229641, 237547, re-gzipped (mtime 0)"
+  - path: "zh-sa/zh-sa_matches.ndjson.gz"
+    url: https://raw.githubusercontent.com/dharmamitra/mitra-parallel/66a91947dab5c0fa9888c0301e600fa37b3d0214/v3/zh-sa_matches.ndjson.gz
+    whole: false
+    trim: "the first two records, re-gzipped (mtime 0; rejected-grain specimen)"

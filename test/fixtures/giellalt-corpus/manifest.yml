@@ -1,0 +1,62 @@
+# Nabu fixture manifest (the fixture sentinel). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: giellalt-corpus
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: "corpus-fit/converted/news/haparandabladet/tyst_protest_mot_bomber_6.5.pdf.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-fit/main/converted/news/haparandabladet/tyst_protest_mot_bomber_6.5.pdf.xml
+    whole: true
+    trim: "none"
+  - path: "corpus-fit/converted/wikipedia/fitwiki.txt.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-fit/main/converted/wikipedia/fitwiki.txt.xml
+    whole: false
+    trim: "the header and the first three paragraphs kept verbatim, closing tags appended (upstream 851,147 bytes; rejected-grain specimen)"
+  - path: "corpus-fkv/converted/bible/nt/johannes_3_16.doc.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-fkv/main/converted/bible/nt/johannes_3_16.doc.xml
+    whole: true
+    trim: "none"
+  - path: "corpus-sjd/converted/facta/saamkill/pippipresentation.txt.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-sjd/main/converted/facta/saamkill/pippipresentation.txt.xml
+    whole: true
+    trim: "none"
+  - path: "corpus-sje/converted/ficti/sje18930000a-halasz1893a-22.txt.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-sje/main/converted/ficti/sje18930000a-halasz1893a-22.txt.xml
+    whole: true
+    trim: "none"
+  - path: "corpus-sju/converted/science/other/nya_vatten_dunkla_speglingar_sju.pdf.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-sju/main/converted/science/other/nya_vatten_dunkla_speglingar_sju.pdf.xml
+    whole: true
+    trim: "none"
+  - path: "corpus-sma/converted/ficti/44469.html.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-sma/main/converted/ficti/44469.html.xml
+    whole: true
+    trim: "none"
+  - path: "corpus-sme/converted/admin/allaskuvla/samas.no/proseavttat_1.html.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-sme/main/converted/admin/allaskuvla/samas.no/proseavttat_1.html.xml
+    whole: true
+    trim: "none"
+  - path: "corpus-sme/converted/hist/bible/nt/58phmsme1895.sfm.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-sme/main/converted/hist/bible/nt/58phmsme1895.sfm.xml
+    whole: true
+    trim: "none"
+  - path: "corpus-sme/converted/hist/ficti/En_kort_Tale_i_Lappernes_Spraag.sme.pdf.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-sme/main/converted/hist/ficti/En_kort_Tale_i_Lappernes_Spraag.sme.pdf.xml
+    whole: true
+    trim: "none"
+  - path: "corpus-smj/converted/hist/news/laakkaamus_samita/lakkamus_samita_3_1906.pdf.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-smj/main/converted/hist/news/laakkaamus_samita/lakkamus_samita_3_1906.pdf.xml
+    whole: true
+    trim: "none"
+  - path: "corpus-smn/converted/hist_orig/ficti/borg1861.pdf.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-smn/main/converted/hist_orig/ficti/borg1861.pdf.xml
+    whole: true
+    trim: "none"
+  - path: "corpus-smn/converted/speccorp/wikipedia/hiller.correct.txt.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-smn/main/converted/speccorp/wikipedia/hiller.correct.txt.xml
+    whole: true
+    trim: "none (rejected-grain specimen)"
+  - path: "corpus-sms/converted/facta/lundui.fi/perinnetalo.pdf.xml"
+    url: https://raw.githubusercontent.com/giellalt/corpus-sms/main/converted/facta/lundui.fi/perinnetalo.pdf.xml
+    whole: true
+    trim: "none"
