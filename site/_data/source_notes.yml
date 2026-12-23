@@ -536,6 +536,10 @@ mk-wikisource:
   upstream: "[Macedonian Wikisource](https://mk.wikisource.org/)"
   contents: 'The 19th-century cone: the Miladinov brothers, Šapkarev, Cepenkov, Pejčinović (synchronized 10 October 2026)'
   license: Texts PD; transcription CC BY-SA 4.0
+mitra-parallel:
+  upstream: "[MITRA-parallel](https://github.com/dharmamitra/mitra-parallel) (Dharmamitra: Nehrdich, Keutzer et al.), release v3"
+  contents: Buddhist scripture aligned sentence by sentence — Sanskrit with the Derge Tibetan and the Taishō Chinese, Tibetan with Chinese — 1,690,655 aligned pairs over 8,086 works, both sides held and read together with `show --parallel`; machine-aligned and machine-checked (synchronized 23 December 2026)
+  license: CC BY-NC-SA 4.0
 monlam-lexicon:
   upstream: "[Monlam Tibetan headword lists](https://github.com/MonlamIT/Tibetan-Lexicon) (Monlam IT)"
   contents: 449,829 Tibetan headwords — the word lists only; no definitions are machine-readably licensed (synchronized 29 August 2026)

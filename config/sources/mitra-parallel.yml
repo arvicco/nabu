@@ -5,19 +5,16 @@ mitra-parallel:   # 02-sources row 616
   # buddhist: the three canons side by side; tibetan/sinitic/indic: each
   # side lands on its desk (xct in Wylie, lzh Taishō, san IAST).
   axes: [buddhist, tibetan, sinitic, indic]
-  wired: false   # EXPECTED FIRST SYNC (whole-corpus dry parse through the adapter, 2026-12-23):
-                 # bin/nabu sync mitra-parallel — THREE streamed GETs from
-                 # raw.githubusercontent at the pinned commit, 206,466,471 B
-                 # gz (sha256-pinned), then gunzipped to ndjson/ (~1.62 GB).
-                 # EXPECT 16,172 docs (8,086 work pairs × root + sibling) /
-                 # 3,381,310 passages (1,690,655 beads × 2), 0 errored,
-                 # 0 unrecognized; nothing skipped by rule on a fetched tree.
-                 # Measured: gunzip 3 s, discover 9 s, parse 396 s single
-                 # process (8,549 passages/s); load and index scale like
-                 # classical-modern's (1.94M passages) × ~1.75. Eyeball
-                 # nabu show urn:nabu:mitra-parallel:SA_K12_n2967u:ZH_T18_0885_004:sa-zh
-                 # --parallel lzh and 5 random, probe nabu search
-                 # "ityāha ca | atha bhagavān", then flip.
+  wired: true   # flipped 2026-12-23 after the verified first sync:
+                # bin/nabu sync mitra-parallel — three streamed GETs from
+                # raw.githubusercontent at the pinned commit, 206,466,471 B
+                # gz (sha256-pinned), gunzipped to ndjson/ (~1.62 GB).
+                # LOADED 16,172 docs (8,086 work pairs × root + sibling) /
+                # 3,381,310 passages (1,690,655 beads × 2) — exactly the
+                # dry-run census; the whole pass ran 13m29s (parse about
+                # 7 min). Verified: nabu show
+                # urn:nabu:mitra-parallel:SA_K12_n2967u:ZH_T18_0885_004:sa-zh
+                # --parallel lzh answers bead for bead.
   # No `translations:` flag: both sides are held unconditionally (the
   # sibling IS the parallel text), so the adapter takes no such keyword.
   siblings: ["-lzh", "-xct"]  # the classical-modern mold: show --parallel pairs a
