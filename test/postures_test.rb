@@ -665,33 +665,24 @@ class PosturesTest < Minitest::Test
                  "ADDED — dates (de, staged de:new by the issues' years): 312→313; dacon (identity) " \
                  "RETIRES — the dacon-newar-* rules place its texts on the Newar ladder the registry " \
                  "minted 2026-12-23: 313→312; " \
-                 "bl-syriac-manuscripts ADDED — identity (syc and ara-Syrc per quotation): 313→314; " \
-                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; kw-wikisource " \
-                 "ADDED — identity per work (oco/cnx/kw, the registry's Cornish nodes): 313→314; " \
-                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; okinawa-go-jiten " \
-                 "ADDED — identity ryu (the Shuri dictionary of 1963, bare Okinawan anchor): 313→314; " \
-                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; ecg ADDED — dates " \
-                 "(Georgian/Armenian by the registry bands, the rest staged by date): 313→314; " \
-                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; mitra-parallel ADDED — " \
-                 "codemap (lzh → zho/lit; san and xct bare): 313→314; " \
-                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; kytexts (yux), " \
+                 "bl-syriac-manuscripts ADDED — identity (syc and ara-Syrc per quotation): 312→313; kw-wikisource " \
+                 "ADDED — identity per work (oco/cnx/kw, the registry's Cornish nodes): 313→314; okinawa-go-jiten " \
+                 "ADDED — identity ryu (the Shuri dictionary of 1963, bare Okinawan anchor): 314→315; ecg ADDED — " \
+                 "dates (Georgian/Armenian by the registry bands, the rest staged by date): 315→316; " \
+                 "mitra-parallel ADDED — codemap (lzh → zho/lit; san and xct bare): 316→317; kytexts (yux), " \
                  "nivkh-corpus (niv) and leeainu (ain; Sakhalin rows → ain-sak) ADDED — identity — and " \
                  "northperulex ADDED — pending on a South American package (sai + the isolate anchors): " \
-                 "313→317; " \
-                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; forty-six Wiktionary " \
+                 "317→321; forty-six Wiktionary " \
                  "shelves ADDED (Ethiopic, Sabaic, Old Khmer, Irish, Welsh, six reconstruction rungs, the " \
-                 "isolates and the Uralic languages) — 31 identity, 15 codemap: 313→359; " \
-                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; vnsk ADDED — " \
-                 "dates (fi, staged fi:emod by the texts' years): 313→314; agricola ADDED — " \
-                 "dates (fi, staged fi:old by the works' years): 314→315; " \
-                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; skvr ADDED — identity " \
+                 "isolates and the Uralic languages) — 31 identity, 15 codemap: 321→367; vnsk ADDED — " \
+                 "dates (fi, staged fi:emod by the texts' years): 367→368; agricola ADDED — " \
+                 "dates (fi, staged fi:old by the works' years): 368→369; skvr ADDED — identity " \
                  "(the place key sets krl/olo/lud/vep/fi, Ingria urj-fin declared coarse) and erab ADDED — " \
-                 "codemap (et, the South Estonian parishes vro → et/vro): 313→315; " \
-                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; liv4ever " \
-                 "ADDED — identity (bare liv): 313→314; " \
-                 "ADDED — dates (de, staged de:new by the issues' years): 312→313; hgds ADDED — dates " \
-                 "(hu, staged hu:old/hu:mid by the codices' dates): 313→314; omagyar ADDED — dates " \
-                 "(hu, the minor texts, letters and New Testaments by their dates): 314→315"
+                 "codemap (et, the South Estonian parishes vro → et/vro): 369→371; liv4ever " \
+                 "ADDED — identity (bare liv): 371→372; giellalt-corpus ADDED — identity (each file's own " \
+                 "Sámi, Meänkieli or Kven anchor): 372→373; hgds ADDED — dates " \
+                 "(hu, staged hu:old/hu:mid by the codices' dates): 373→374; omagyar ADDED — dates " \
+                 "(hu, the minor texts, letters and New Testaments by their dates): 374→375"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -932,21 +923,19 @@ class PosturesTest < Minitest::Test
     # Forty-six Wiktionary shelves join: 31 on their registry anchor
     # (identity), 15 through the shared code table (gle/cym/eus/hun onto
     # the two-letter anchors, vro/mns-nor/yrk-tun onto varieties, eight
-    # reconstruction rungs onto their :pro stages): identity 219→250,
-    # codemap 41→56.
+    # reconstruction rungs onto their :pro stages): identity 224→255,
+    # codemap 42→57.
     # vnsk joins dates (fi on every text; 1810–1880 stages onto fi:emod by
-    # the texts' years, the vks shape): 52→53.
-    # the texts' years, the vks shape): 52→53. agricola joins dates (fi on
-    # every work; 1543–1552 stages onto fi:old): 53→54.
-    # skvr joins identity (the place key sets the code): 219→220; erab joins
-    # codemap (et, its South Estonian parishes vro → et/vro): 41→42.
-    # liv4ever joins identity (bare liv — modern written Livonian): 219→220.
+    # the texts' years, the vks shape): 53→54. agricola joins dates (fi on
+    # every work; 1543–1552 stages onto fi:old): 54→55.
+    # skvr joins identity (the place key sets the code): 255→256; erab joins
+    # codemap (et, its South Estonian parishes vro → et/vro): 57→58.
+    # liv4ever joins identity (bare liv — modern written Livonian): 256→257.
     # giellalt-corpus joins identity (each file's own Sámi, Meänkieli or Kven
-    # anchor; the historical folders declared coarse): 221→222.
+    # anchor; the historical folders declared coarse): 257→258.
     # hgds joins dates (hu on every codex; hu:old to 1526, hu:mid after, by
-    # each codex's printedDate): 52→53.
-    # each codex's printedDate): 52→53; omagyar joins dates likewise (the minor texts, letters and New
-    # Testaments): 53→54.
+    # each codex's printedDate): 55→56; omagyar joins dates likewise (the
+    # minor texts, letters and New Testaments): 56→57.
     assert_equal({ "dates" => 57, "codemap" => 58, "identity" => 258, "pending" => 2 }, by_posture)
   end
 end
