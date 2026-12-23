@@ -2725,5 +2725,109 @@ module Query
       assert_equal 1, searcher.count("venus", place: "Pompeii", scan_page: 4),
                    "the counting walk pages through every match"
     end
+
+    # -- the full-text match drives --lang, never the language index ----------
+    # The live catalog's language-index statistics (334 rows per value)
+    # make `language IN (…) AND id IN (…)` look cheaper by the language
+    # index than by the primary key. Every catalog read of text search
+    # probes ids the MATCH already chose, so the language conjunct must
+    # never pick the plan; browse (no ids) keeps its plain conjunct.
+
+    # The live catalog's own sqlite_stat1 rows for the three tables
+    # (2026-12-23), the CatalogJoin::IdListProbes pin's figures.
+    LIVE_CATALOG_STATS = [
+      ["passages", "passages_language_index", "152627499 334"],
+      ["passages", "passages_document_id_sequence_index", "152627499 1 1"],
+      ["passages", "passages_urn_index", "152627499 1"], ["sources", "sources_slug_index", "572 1"],
+      ["documents", "documents_language_index", "3707521 334"], ["documents", "documents_urn_index", "3707521 1"],
+      ["documents", "documents_source_id_index", "3707521 501"]
+    ].freeze
+
+    def live_catalog_statistics!
+      @catalog.run("ANALYZE")
+      @catalog[:sqlite_stat1].where(tbl: %w[passages documents sources]).delete
+      LIVE_CATALOG_STATS.each { |tbl, idx, stat| @catalog[:sqlite_stat1].insert(tbl: tbl, idx: idx, stat: stat) }
+      @catalog.run("ANALYZE sqlite_schema")
+    end
+
+    # The SELECTs over passages +db+ runs inside the block.
+    def statements_on(db)
+      lines = []
+      logger = Object.new
+      logger.define_singleton_method(:info) { |msg| lines << msg }
+      %i[debug warn error].each { |level| logger.define_singleton_method(level) { |_| nil } }
+      db.loggers << logger
+      yield
+      lines.filter_map { |line| line[/SELECT .*/] }
+    ensure
+      db.loggers.delete(logger)
+    end
+
+    def plan_of(sql) = @catalog.fetch("EXPLAIN QUERY PLAN #{sql}").map { |row| row[:detail] }
+
+    PLAIN_LANGUAGE = "`passages`.`language` IN"
+    PROBED_LANGUAGE = "coalesce(`passages`.`language`, '') IN"
+
+    def test_text_search_id_probes_never_plan_from_the_language_index
+      seed_window_exhausting_corpus
+      downgrade_index! # no language column: --lang stays catalog-side, on every id probe
+      live_catalog_statistics!
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      reads = statements_on(@catalog) do
+        assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", limit: 1).map(&:urn)
+        assert_equal 1, searcher.count("arma", lang: "grc")
+        assert_equal 10, searcher.count("arma", lang: "lat")
+        assert_equal %w[urn:d:grc:1], searcher.run_scan("arma", lang: "grc").map(&:urn)
+        assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", exact: true, limit: 1).map(&:urn)
+      end
+      probes = reads.select { |sql| sql.include?("FROM `passages`") && sql.include?("`passages`.`id` IN") }
+      assert_operator probes.size, :>=, 5, "the window, walk, count, scan and exact reads are all seen"
+      probes.each do |sql|
+        assert_includes sql, PROBED_LANGUAGE, "every probe is the id probe, its language conjunct kept"
+        refute(plan_of(sql).any? { |step| step.include?("passages_language_index") }, plan_of(sql).inspect)
+      end
+
+      # A fixture's probes are short; the live ones run to 10,000 ids
+      # (SCAN_MODE_PAGE), where the plain conjunct takes the plan.
+      ids = (1..5_000).to_a
+      long = searcher.send(:id_probe, ids, lang: "grc", license: nil).select(Sequel[:passages][:id]).sql
+      plain = long.sub(PROBED_LANGUAGE, PLAIN_LANGUAGE)
+      assert(plan_of(plain).any? { |step| step.include?("passages_language_index") },
+             "control: under these statistics the plain conjunct drives a long probe from the language index")
+      refute(plan_of(long).any? { |step| step.include?("passages_language_index") }, plan_of(long).inspect)
+      assert_match(/USING INTEGER PRIMARY KEY/, plan_of(long).first)
+    end
+
+    # Browse has no ids to probe: its language conjunct stays plain, so
+    # its plans are untouched.
+    def test_browse_keeps_the_plain_language_conjunct
+      seed_window_exhausting_corpus
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      reads = statements_on(@catalog) { searcher.browse(lang: "lat", limit: 3) }
+      browse = reads.find { |sql| sql.include?("FROM `passages`") }
+      assert_includes browse, PLAIN_LANGUAGE
+      refute_includes browse, PROBED_LANGUAGE
+    end
+
+    # --exact/--word read the index in bm25 pages and keep --lang
+    # catalog-side even on an index with the language column (a ranked
+    # MATCH carrying the language token read 1.0 s for λόγος under grc
+    # against 0.2 s, measured 2026-12-23): their page probes are id
+    # probes, read by primary key.
+    def test_exact_and_word_pages_probe_by_primary_key_under_lang
+      seed_window_exhausting_corpus
+      live_catalog_statistics!
+      searcher = Nabu::Query::Search.new(catalog: @catalog, fulltext: @fulltext)
+      reads = statements_on(@catalog) do
+        assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", exact: true, limit: 1).map(&:urn)
+        assert_equal %w[urn:d:grc:1], searcher.run("arma", lang: "grc", word: true, limit: 1).map(&:urn)
+      end
+      probes = reads.select { |sql| sql.include?("FROM `passages`") && sql.include?("`passages`.`id` IN") }
+      refute_empty probes
+      probes.each do |sql|
+        assert_includes sql, PROBED_LANGUAGE
+        refute(plan_of(sql).any? { |step| step.include?("passages_language_index") }, plan_of(sql).inspect)
+      end
+    end
   end
 end

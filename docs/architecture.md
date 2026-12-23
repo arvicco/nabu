@@ -2512,7 +2512,13 @@ window, the count included; only the page's passages are then read
 through the full filter. Every catalog probe of the lemma lane keeps the
 passage-language conjunct out of the plan (`CatalogJoin::IdListProbes`):
 the language index's statistics made a 5,000-id probe walk the language
-index instead of the primary key (3.5 s for λόγος, 8 s for λέγω). The rollup is trusted only when its attestation
+index instead of the primary key (3.5 s for λόγος, 8 s for λέγω). Text
+search does the same on its id probes only (`Search#id_probe`: the window,
+the filtered walk, `--count`, `--scan`, `--exact`/`--word`) wherever
+`--lang` reaches the catalog: always for `--exact`/`--word`, whose bm25
+pages keep the language catalog-side, and on every path when the index
+lacks the language column (otherwise `--lang` rides in the MATCH).
+Term-less browse has no id list and keeps the plain conjunct. The rollup is trusted only when its attestation
 sum equals the lemma index's row count for the same forms and tiers;
 otherwise the passage walk answers. The same read gives `--sort date`
 (and `lemma --earliest`): documents in the rollup's own century order

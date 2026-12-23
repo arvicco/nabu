@@ -600,16 +600,24 @@ module Nabu
       # instead — 3.5 s for λόγος's 73,825 ids, 8 s for λέγω's 174,976,
       # against 0.2 s and 0.3 s by primary key (measured 2026-12-23).
       # Included after CatalogJoin, so #visible_passages here wraps it.
+      # Query::Search, whose browse reads the catalog with no id list,
+      # applies #probed_language on its id probes only (Search#id_probe).
       module IdListProbes
         private
 
         def visible_passages(lang:, **rest)
           dataset = super(lang: nil, **rest)
-          return dataset unless lang
-
-          language = Sequel.function(:coalesce, Sequel[:passages][:language], "")
-          dataset.where(language => Nabu::Query::LanguageAliases.variants(lang))
+          lang ? dataset.where(probed_language(lang)) : dataset
         end
+      end
+
+      # The passage-language conjunct for +lang+ as an expression no index
+      # answers (coalesce over the column): same rows as the plain
+      # `language IN (…)`, but the planner must reach the passages some
+      # other way — by primary key, on an id-list probe.
+      def probed_language(lang)
+        { Sequel.function(:coalesce, Sequel[:passages][:language], "") =>
+            Nabu::Query::LanguageAliases.variants(lang) }
       end
 
       # Effective license class: document override wins over source class (P1-3).
