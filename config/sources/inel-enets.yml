@@ -2,7 +2,7 @@ inel-enets:   # 02-sources row 679
   adapter: Nabu::Adapters::InelEnets
   adopted: "2026-12-23"
   axes: [uralic]
-  wired: false   # first sync not yet run
+  wired: true   # first sync verified 2026-12-23
   sync_policy: frozen   # an immutable repository version; a new release = a re-pin
   # The INEL Enets Corpus 1.1 (Universität Hamburg, record 18195): Forest
   # (541) and Tundra (137) Enets texts recorded 1962–2017 — narratives,
