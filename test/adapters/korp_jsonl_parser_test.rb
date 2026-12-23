@@ -117,6 +117,43 @@ class KorpJsonlParserTest < Minitest::Test
     assert_equal ["Lexik1865"], units.map(&:citation), "split_single_code is opt-in; VKS keeps its runs"
   end
 
+  # --- the Agricola database's shape (real kwic rows, 2026-12-23) ---------
+
+  AGRICOLA_KEYS = ["form", "lemma", "compound", "pos", "norm", "lang", "morph", "function", "comment", "tense",
+                   nil].freeze
+
+  def agricola(corpus, stem)
+    path = File.join(Nabu::TestSupport.fixtures("agricola"), "texts", corpus, "#{stem}.jsonl")
+    Nabu::Adapters::KorpJsonlParser.new(code_key: "paragraph_id", token_keys: AGRICOLA_KEYS,
+                                        refs_key: "sentence_biblia", page_key: "sentence_loc")
+                                   .parse(File.read(path, encoding: "UTF-8"), label: path).first
+  end
+
+  def test_token_keys_carry_the_annotation_layer
+    verse = agricola("AGRICOLA_SEWSITESTAMENTI", "1kor_GM").first
+    first = verse.annotations["tokens"].first
+    assert_equal({ "form" => "Ymberileicka9", "lemma" => "ympärileikkaus", "compound" => "ympärileikkaus",
+                   "pos" => "n", "norm" => "ympärileikkaus", "morph" => "nom sg", "function" => "subj:b" }, first)
+    slash = verse.annotations["tokens"].find { |t| t["form"] == "/" }
+    assert_equal({ "form" => "/" }, slash, "a punctuation token carries no lemma, never the word as lemma")
+  end
+
+  def test_refs_and_page_keys_are_configurable
+    verse = agricola("AGRICOLA_SEWSITESTAMENTI", "1kor_GM").first
+    assert_equal "168", verse.citation
+    assert_equal ["1Kor-7:19"], verse.annotations["refs"]
+    assert_equal "A-II-471", verse.annotations["page"]
+  end
+
+  def test_a_foreign_token_carries_its_language
+    tokens = agricola("AGRICOLA_RUCOUSKIRIA", "rk_GM").flat_map { |u| u.annotations["tokens"] }
+    assert_includes tokens.select { |t| t["lang"] == "lat" }.map { |t| t["form"] }, "Nonat"
+  end
+
+  def test_without_token_keys_no_token_layer_is_minted
+    refute units("VKS_FROSTERUS", "jafro1791").first.annotations.key?("tokens")
+  end
+
   def test_a_malformed_line_is_a_parse_error
     error = assert_raises(Nabu::ParseError) do
       Nabu::Adapters::KorpJsonlParser.new.parse("{\"structs\": {}}\n", label: "x.jsonl")

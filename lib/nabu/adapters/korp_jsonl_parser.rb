@@ -49,17 +49,26 @@ module Nabu
     # a text whose code takes at most one value over the whole file — a
     # lexicon coded "Lexik1865" on every sentence, or a shelf with no code
     # at all — carries no segmentation, so each Korp sentence is its own
-    # passage, cited "s.<sentence_id>".
+    # passage, cited "s.<sentence_id>". +refs_key+ / +page_key+ name the
+    # structures read as "refs" and "page" (Agricola's sentence_biblia and
+    # sentence_loc). +token_keys+ (an annotated corpus landed with every
+    # attribute verbatim): the positional token arrays become the
+    # "tokens" layer [{"form", "lemma", "pos", "morph", …}] under those
+    # keys, replacing the VKS-shaped "expansions".
     class KorpJsonlParser
       Unit = Data.define(:citation, :text, :annotations)
 
       GLUE_LEFT = [",", ".", ";", ":", "?", "!", ")", "]", "»", "”"].freeze
       GLUE_RIGHT = ["(", "["].freeze
 
-      def initialize(code_key: "sentence_code", split_single_code: false, heading_types: ["heading"])
+      def initialize(code_key: "sentence_code", split_single_code: false, heading_types: ["heading"],
+                     token_keys: nil, refs_key: "sentence_cRef", page_key: "span_page")
         @code_key = code_key
         @split_single_code = split_single_code
         @heading_types = heading_types
+        @token_keys = token_keys
+        @refs_key = refs_key
+        @page_key = page_key
       end
 
       # +text+ is one landed .jsonl file. Returns [units, rows] — the Units
@@ -102,7 +111,7 @@ module Nabu
         raw = code(run.first)
         citation = raw.empty? || by_sentence ? "s.#{first['sentence_id']}" : raw.tr(":", ".").gsub(%r{[\s/]+}, "_")
         annotations = by_sentence && raw.empty? ? {} : { "code" => raw }
-        annotations["page"] = first["span_page"] unless first["span_page"].to_s.empty?
+        annotations["page"] = first[@page_key] unless first[@page_key].to_s.empty?
         annotations["div"] = first["div_n"] unless first["div_n"].to_s.empty?
         if dated
           from, to = date_span(first)
@@ -117,13 +126,27 @@ module Nabu
         heads = run.select { |r| @heading_types.include?(r["structs"]["sentence_type"]) }
         headings = heads.map { |r| Normalize.nfc(render([r])) }
         annotations["headings"] = headings unless headings.empty?
-        refs = run.map { |r| r["structs"]["sentence_cRef"].to_s }.reject(&:empty?).uniq
+        refs = run.map { |r| r["structs"][@refs_key].to_s }.reject(&:empty?).uniq
         annotations["refs"] = refs unless refs.empty?
+        return token_layer(run, annotations) if @token_keys
+
         expansions = run.flat_map { |r| r["tokens"] }.select { |t| t[1] }.map do |word, completed, marked|
           { "form" => Normalize.nfc(word.to_s), "completed" => Normalize.nfc(completed.to_s),
             "marked" => Normalize.nfc(marked.to_s) }
         end
         annotations["expansions"] = expansions unless expansions.empty?
+      end
+
+      # The landed token arrays (every attribute verbatim) as hashes under
+      # +token_keys+ (positional; a nil key drops that attribute); empty and
+      # null values are omitted, never filled from the word.
+      def token_layer(run, annotations)
+        tokens = run.flat_map { |r| r["tokens"] }.reject { |t| t.first.to_s.empty? }.map do |token|
+          @token_keys.zip(token).each_with_object({}) do |(key, value), hash|
+            hash[key] = Normalize.nfc(value.to_s) if key && !value.to_s.empty?
+          end
+        end
+        annotations["tokens"] = tokens unless tokens.empty?
       end
 
       def render(run)
