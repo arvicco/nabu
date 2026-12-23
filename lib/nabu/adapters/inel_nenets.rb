@@ -30,7 +30,10 @@ module Nabu
     # by the coma's Genre flk 95, nar 39, sng 1, el 1 — one folklore text
     # sits in nar/) = the documentation's Table 2 (136 texts: Forest 80,
     # Tundra 56; 10,254 sentences, 61,278 tokens); the coma lists 136
-    # Communications, every one with a transcript. Taken by Range: 137
+    # Communications, every one with a transcript. All 136 load, 10,254
+    # sentences: two texts carry two sentences' labels merged into one
+    # ref event, cited by the first (YaEA_1976_OldWomanMarincha_flk
+    # 051/052, YaVD_1976_OldKhantysSon_flk 069/070). Taken by Range: 137
     # members (136 .exb + the coma), 39.7 MB unpacked of the 34.6 MB zip;
     # never read: 136 .exs, 136 .eaf, 136 _tei.xml, the two
     # corpus-utilities annotation panels, coma_overview.html and the

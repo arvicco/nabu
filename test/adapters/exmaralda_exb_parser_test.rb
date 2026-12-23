@@ -73,6 +73,43 @@ class ExmaraldaExbParserTest < Minitest::Test
     assert_equal({ "form" => "(n-)" }, tokens[1])
   end
 
+  # Upstream typos in the ref label (real, trimmed specimens): the label
+  # and the first parenthesized order are read, the residue is ignored,
+  # and the ref rides verbatim.
+  RAVEN = File.join(FIXTURES, "flk/PKZ_196X_SunMoonAndRaven_flk/PKZ_196X_SunMoonAndRaven_flk.exb")
+  BROTHERS = File.join(FIXTURES, "flk/AA_1914_Brothers_flk/AA_1914_Brothers_flk.exb")
+  KHANTY = File.join(Nabu::TestSupport.fixtures("inel-nenets"),
+                     "flk/YaVD_1976_OldKhantysSon_flk/YaVD_1976_OldKhantysSon_flk.exb")
+
+  def test_an_annotation_typed_after_the_order_is_residue
+    second = parse(RAVEN).sentences[1]
+    assert_equal "002", second.citation
+    assert_equal "002", second.order
+    assert_equal "PKZ_196X_SunMoonAndRaven_flk.002 (002)np.h:S", second.ref
+  end
+
+  def test_a_doubled_closing_parenthesis_is_residue
+    sentences = parse(BROTHERS).sentences
+    assert_equal %w[068 069 070], sentences.map(&:citation)
+    assert_equal "004.007", sentences[1].order
+  end
+
+  def test_two_labels_merged_into_one_ref_cite_the_first
+    sentences = parse(KHANTY).sentences
+    assert_equal %w[068 069 070], sentences.map(&:citation), "upstream renumbered the next sentence 070"
+    assert_equal "001.069", sentences[1].order
+    assert_equal "YaVD_1976_OldKhantysSon_flk.069 (001.069)YaVD_1976_OldKhantysSon_flk.070 (001.070)",
+                 sentences[1].ref
+  end
+
+  def test_a_ref_without_a_label_is_a_parse_error
+    Dir.mktmpdir do |dir|
+      path = File.join(dir, "bad.exb")
+      File.write(path, File.read(PRAYER).sub("NN_1914_Prayer_flk.001 (001.001)", "(001.001)"))
+      assert_raises(Nabu::ParseError) { parse(path) }
+    end
+  end
+
   def test_malformed_xml_is_a_parse_error
     Dir.mktmpdir do |dir|
       path = File.join(dir, "bad.exb")

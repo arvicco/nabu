@@ -13,7 +13,8 @@ class ExmaraldaComaParserTest < Minitest::Test
   def communication(name) = catalogue.communications.find { |c| c.name == name } || flunk("no #{name}")
 
   def test_every_communication_is_read_with_its_transcript_link
-    assert_equal %w[NN_1914_Prayer_flk NN_1914_SU0233 PKZ_196X_BrushingHair_nar PKZ_196X_SU0220_rest2_misc],
+    assert_equal %w[AA_1914_Brothers_flk NN_1914_Prayer_flk NN_1914_SU0233 PKZ_196X_BrushingHair_nar
+                    PKZ_196X_SU0220_rest2_misc PKZ_196X_SunMoonAndRaven_flk],
                  catalogue.communications.map(&:name).sort
     assert_equal "flk/NN_1914_Prayer_flk/NN_1914_Prayer_flk.exb", communication("NN_1914_Prayer_flk").exb
     assert_nil communication("NN_1914_SU0233").exb, "a catalogued recording without a transcript"

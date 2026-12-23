@@ -284,6 +284,100 @@
         <Description />
       </File>
     </Communication>
+    <Communication Id="CIDB6C63CDD-3E6B-E7B0-F9AE-099B7B004ED9" Name="YaVD_1976_OldKhantysSon_flk">
+      <Setting>
+        <Description>
+          <Key Name="Archive Volume">not in archive</Key>
+          <Key Name="Published in">Labanauskas 2001: 75-79</Key>
+          <Key Name="Published in (bibtex)">Лабанаускас2001</Key>
+        </Description>
+        <Person>SIDD8B6065D-E921-5BF3-3282-19925EDBC4EF</Person>
+      </Setting>
+      <Transcription Id="ID828C4897-88A0-4DD1-CAA5-EEF0641100BE">
+        <Name>YaVD_1976_OldKhantysSon_flk</Name>
+        <Filename>YaVD_1976_OldKhantysSon_flk_s.exs</Filename>
+        <NSLink>flk/YaVD_1976_OldKhantysSon_flk/YaVD_1976_OldKhantysSon_flk_s.exs</NSLink>
+        <Description>
+          <Key Name="segmented">true</Key>
+          <Key Name="# sc">2</Key>
+          <Key Name="# EXB-SOURCE">YaVD_1976_OldKhantysSon_flk.exb</Key>
+          <Key Name="# e">1296</Key>
+          <Key Name="# INEL:w">1296</Key>
+          <Key Name="# INEL:ip">1690</Key>
+          <Key Name="# INEL:u">211</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Transcription Id="ID8E5C61EC-4411-BD5E-6D15-4FD329A7643F">
+        <Name>YaVD_1976_OldKhantysSon_flk</Name>
+        <Filename>YaVD_1976_OldKhantysSon_flk.exb</Filename>
+        <NSLink>flk/YaVD_1976_OldKhantysSon_flk/YaVD_1976_OldKhantysSon_flk.exb</NSLink>
+        <Description>
+          <Key Name="segmented">false</Key>
+        </Description>
+        <Availability>
+          <Available>false</Available>
+          <ObtainingInformation />
+        </Availability>
+      </Transcription>
+      <Description>
+        <Key Name="0a Title">Old Khanty’s son</Key>
+        <Key Name="0b Title (RU)">Младший сын старика-ханта</Key>
+        <Key Name="1 Genre">flk</Key>
+        <Key Name="2a Recorded by">Labanauskas, Kazis</Key>
+        <Key Name="2b Date of recording">1976</Key>
+        <Key Name="3a Variety">Tundra</Key>
+        <Key Name="3b Dialect group">Eastern</Key>
+        <Key Name="3c Dialect">Taimyr</Key>
+        <Key Name="4 Speakers">YaVD</Key>
+        <Key Name="5a Transcribed by">Labanauskas, Kazis</Key>
+        <Key Name="5b Date of transcribing">...</Key>
+        <Key Name="5c Typed by">...</Key>
+        <Key Name="5d Time-aligned by">no sound</Key>
+        <Key Name="6a Translation into Russian">Labanauskas, Kazis</Key>
+        <Key Name="6b Translation into Russian edited">...</Key>
+        <Key Name="6c Translation into English">BJ</Key>
+        <Key Name="6d Translation into German">BJ</Key>
+        <Key Name="7a Annotation SeR">...</Key>
+        <Key Name="7b Annotation SyF">...</Key>
+        <Key Name="7c Annotation IST">...</Key>
+        <Key Name="7d Annotation BOR_CS">...</Key>
+        <Key Name="8 Glossed by">WNB</Key>
+        <Key Name="6e Translation into Hungarian">...</Key>
+        <Key Name="7e Annotation ExLocPoss">...</Key>
+        <Key Name="7f Annotation geo">...</Key>
+      </Description>
+      <Language Type="L1">
+        <LanguageCode>yrk</LanguageCode>
+        <Description />
+      </Language>
+      <Location>
+        <Description>
+          <Key Name="Country">Russia</Key>
+          <Key Name="Region">Taimyrsky Dolgano-Nenetsky District, Krasnoyarsk Krai</Key>
+          <Key Name="Settlement">Voroncovo</Key>
+          <Key Name="Settlement (LatLng)">71.697298, 83.556572</Key>
+          <Key Name="Settlement (RU)">Воронцово</Key>
+        </Description>
+      </Location>
+      <File Id="FID25863E2E-040B-4E88-906B-FD5F85E1DDAE">
+        <filename>YaVD_1976_OldKhantysSon_flk_tei.xml</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>flk/YaVD_1976_OldKhantysSon_flk/YaVD_1976_OldKhantysSon_flk_tei.xml</relPath>
+        <absPath>flk\YaVD_1976_OldKhantysSon_flk\YaVD_1976_OldKhantysSon_flk_tei.xml</absPath>
+        <Description />
+      </File>
+      <File Id="FIDFFCE5BDB-65ED-44C6-B57B-0E4A8A20BD32">
+        <filename>YaVD_1976_OldKhantysSon_flk.eaf</filename>
+        <mimetype>unknown</mimetype>
+        <relPath>flk/YaVD_1976_OldKhantysSon_flk/YaVD_1976_OldKhantysSon_flk.eaf</relPath>
+        <absPath>flk\YaVD_1976_OldKhantysSon_flk\YaVD_1976_OldKhantysSon_flk.eaf</absPath>
+        <Description />
+      </File>
+    </Communication>
     <Speaker Id="SID3303FEF1-FDF1-0628-E89E-098321D8B971">
       <Sigle>KAP</Sigle>
       <Pseudo>Kanyukova, Anna Pavlovna</Pseudo>
@@ -509,6 +603,82 @@
         <Key Name="2b Given name (RU)">Евдокия</Key>
         <Key Name="3a Patronymic">...</Key>
         <Key Name="3b Patronymic (RU)">...</Key>
+        <Key Name="4 Also known as">...</Key>
+      </Description>
+    </Speaker>
+    <Speaker Id="SIDD8B6065D-E921-5BF3-3282-19925EDBC4EF">
+      <Sigle>YaVD</Sigle>
+      <Pseudo>Yar, Vasilij Dmirievich</Pseudo>
+      <KnownHuman>true</KnownHuman>
+      <Sex>male</Sex>
+      <Language Type="L1">
+        <LanguageCode>yrk</LanguageCode>
+        <Description>
+          <Key Name="1 First language">Nenets</Key>
+          <Key Name="2 Variety">Tundra</Key>
+          <Key Name="3 Dialect group">Eastern</Key>
+          <Key Name="4 Dialect">Taimyr</Key>
+        </Description>
+      </Language>
+      <Language Type="L2">
+        <LanguageCode>...</LanguageCode>
+        <Description>
+          <Key Name="Second language">...</Key>
+        </Description>
+      </Language>
+      <Location Type="Basic biogr. data">
+        <Description>
+          <Key Name="1a Place of birth">...</Key>
+          <Key Name="1b Place of birth (RU)">...</Key>
+          <Key Name="1c Place of birth (LatLng)">...</Key>
+          <Key Name="2 Region">Taimyrsky Dolgano-Nenetsky District, Krasnoyarsk Krai</Key>
+          <Key Name="3 Country">Russia</Key>
+          <Key Name="4 Date of birth">...</Key>
+          <Key Name="5 Date of death">...</Key>
+          <Key Name="6a Former residences">...</Key>
+          <Key Name="6b Former residences (RU)">...</Key>
+          <Key Name="7a Domicile">Voroncovo</Key>
+          <Key Name="7b Domicile (RU)">Воронцово</Key>
+          <Key Name="7c Domicile (LatLng)">71.697298, 83.556572</Key>
+          <Key Name="8a Other information">...</Key>
+          <Key Name="8b Other information (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Education">
+        <Period />
+        <Description>
+          <Key Name="1 Education">...</Key>
+          <Key Name="2 Higher educaiton">...</Key>
+          <Key Name="3 Occupation">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Ethnicity">
+        <Description>
+          <Key Name="1 Ethnicity">Nenets</Key>
+          <Key Name="2a Ethnicity of mother">...</Key>
+          <Key Name="2b Name of mother">...</Key>
+          <Key Name="3a Ethnicity of father">...</Key>
+          <Key Name="3b Name of father">...</Key>
+          <Key Name="4a Ethnicity of husband/wife">Nenets</Key>
+          <Key Name="4b Name of husband/wife">Yar, Elizaveta Antonovna</Key>
+          <Key Name="5a Ethnicity of grandparents">...</Key>
+          <Key Name="5b Names of grandparents">...</Key>
+          <Key Name="6a Family">...</Key>
+          <Key Name="6b Family (RU)">...</Key>
+        </Description>
+      </Location>
+      <Location Type="Language documentation activities">
+        <Description>
+          <Key Name="Consultant of">Labanauskas, Kazis</Key>
+        </Description>
+      </Location>
+      <Description>
+        <Key Name="1a Family name">Yar</Key>
+        <Key Name="1b Family name (RU)">Яр</Key>
+        <Key Name="2a Given name">Vasilij</Key>
+        <Key Name="2b Given name (RU)">Василий</Key>
+        <Key Name="3a Patronymic">Dmitrievich</Key>
+        <Key Name="3b Patronymic (RU)">Дмитриевич</Key>
         <Key Name="4 Also known as">...</Key>
       </Description>
     </Speaker>

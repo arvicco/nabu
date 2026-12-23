@@ -24,7 +24,10 @@ module Nabu
     #   (single speaker) or "<text>.<SPEAKER>.<n> (<global n>)" — the
     #   sentence grain. The citation is the label with the text's own
     #   name cut off ("001", "NVP.001"): unique in the file by upstream's
-    #   construction.
+    #   construction. A few labels carry typos after the order — "(002)
+    #   np.h:S" typed in, "(004.007))", two labels merged into one event
+    #   whose next sentence upstream renumbered — and cite by their first
+    #   label (4 texts of Kamas and Nenets, read 2026-12-23).
     # - SENTENCE tiers, events spanning a ref event exactly: ts (the
     #   sentence's transcription — the passage text), stl/st (older
     #   transcriptions: an edition's phonetic text, a Cyrillic source
@@ -50,7 +53,11 @@ module Nabu
       NOTE_TIERS = %w[nt nto].freeze
       REF = "ref"
       WORD = "tx"
-      REF_LABEL = /\A(?<label>\S+)(?:\s+\((?<order>[^)]*)\))?\s*\z/
+      # The label and the first parenthesized order; whatever follows is
+      # upstream residue (a typed-in annotation "(002)np.h:S", a doubled
+      # ")", a second label merged into the event) — ignored here, the
+      # ref itself rides verbatim.
+      REF_LABEL = /\A(?<label>[^\s()]+)(?:\s*\((?<order>[^)]*)\))?/
 
       def self.parse(path) = new(path).parse
 

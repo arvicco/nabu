@@ -34,11 +34,21 @@ pinned specimens prove discovery ignores them.
 
 ## Files
 
-- `kamas.coma` — TRIMMED: the corpus catalogue cut to four Communications
-  (NN_1914_Prayer_flk, PKZ_196X_BrushingHair_nar,
-  PKZ_196X_SU0220_rest2_misc, and the transcript-less NN_1914_SU0233) and
-  the two Speakers they name; the corpus-level Description and AsocFile
-  blocks kept whole. Communications and speakers are byte-identical cuts.
+- `kamas.coma` — TRIMMED: the corpus catalogue cut to six Communications
+  (AA_1914_Brothers_flk, NN_1914_Prayer_flk, PKZ_196X_BrushingHair_nar,
+  PKZ_196X_SU0220_rest2_misc, PKZ_196X_SunMoonAndRaven_flk, and the
+  transcript-less NN_1914_SU0233) and the three Speakers they name; the
+  corpus-level Description and AsocFile blocks kept whole. Communications
+  and speakers are byte-identical cuts.
+- `flk/AA_1914_Brothers_flk/AA_1914_Brothers_flk.exb` — TRIMMED: the
+  timeline cut to the points T288–T299 and the events wholly inside them
+  (sentences 068–070), every kept line byte-identical. Pinned for its
+  ref label "AA_1914_Brothers_flk.069 (004.007))" — a doubled closing
+  parenthesis, upstream's typo.
+- `flk/PKZ_196X_SunMoonAndRaven_flk/PKZ_196X_SunMoonAndRaven_flk.exb` —
+  TRIMMED the same way to T0–T15 (sentences 001–003). Pinned for its ref
+  labels "…002 (002)np.h:S": a semantic-role value typed into the ref
+  tier after the order (16 of the text's sentences).
 - `flk/NN_1914_Prayer_flk/NN_1914_Prayer_flk.exb` — whole: a prayer
   from Kai Donner's 1914 collection, with the stl tier (Klumpp's
   phonetic transcription of Donner's manuscript) and the literal German

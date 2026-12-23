@@ -7,9 +7,21 @@ source: inel-kamas
 adapter_test:
 retrieved: '2026-12-23'
 files:
+- path: flk/AA_1914_Brothers_flk/AA_1914_Brothers_flk.exb
+  whole: false
+  trim: a documented cut (README.md) — the timeline points T288–T299 and every event inside them (sentences 068–070)
+  refetchable: false
+  reason: a member of the record 13882 zip (https://www.fdr.uni-hamburg.de/api/files/01e9d25b-19b8-4b2d-b53b-d372935f8401/kamas-2.0-noaudio.zip)
+    — no per-file URL
+- path: flk/PKZ_196X_SunMoonAndRaven_flk/PKZ_196X_SunMoonAndRaven_flk.exb
+  whole: false
+  trim: a documented cut (README.md) — the timeline points T0–T15 and every event inside them (sentences 001–003)
+  refetchable: false
+  reason: a member of the record 13882 zip (https://www.fdr.uni-hamburg.de/api/files/01e9d25b-19b8-4b2d-b53b-d372935f8401/kamas-2.0-noaudio.zip)
+    — no per-file URL
 - path: kamas.coma
   whole: false
-  trim: a documented cut (README.md) — four Communications and their two Speakers
+  trim: a documented cut (README.md) — six Communications and their three Speakers
   refetchable: false
   reason: a member of the record 13882 zip (https://www.fdr.uni-hamburg.de/api/files/01e9d25b-19b8-4b2d-b53b-d372935f8401/kamas-2.0-noaudio.zip)
     — no per-file URL

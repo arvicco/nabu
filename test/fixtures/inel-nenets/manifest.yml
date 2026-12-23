@@ -7,6 +7,12 @@ source: inel-nenets
 adapter_test:
 retrieved: '2026-12-23'
 files:
+- path: flk/YaVD_1976_OldKhantysSon_flk/YaVD_1976_OldKhantysSon_flk.exb
+  whole: false
+  trim: a documented cut (README.md) — the timeline points T406–T423 and every event inside them (sentences 068–070)
+  refetchable: false
+  reason: a member of the record 16518 zip (https://www.fdr.uni-hamburg.de/api/files/3d548b9a-8890-463d-b040-87cff2671021/nenets-1.0-lite.zip)
+    — no per-file URL
 - path: corpus-utilities/gloss-panel-nenets.xml
   whole: true
   trim: none
@@ -51,7 +57,7 @@ files:
     — no per-file URL
 - path: nenets.coma
   whole: false
-  trim: a documented cut (README.md) — three Communications and their Speakers
+  trim: a documented cut (README.md) — four Communications and their Speakers
   refetchable: false
   reason: a member of the record 16518 zip (https://www.fdr.uni-hamburg.de/api/files/3d548b9a-8890-463d-b040-87cff2671021/nenets-1.0-lite.zip)
     — no per-file URL

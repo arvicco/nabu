@@ -31,8 +31,15 @@ Every Communication has a transcript (no rule skip in this corpus).
 
 ## Files
 
-- `nenets.coma` — TRIMMED: the catalogue cut to three Communications and
-  their three Speakers; the corpus-level Description kept whole.
+- `nenets.coma` — TRIMMED: the catalogue cut to four Communications and
+  their four Speakers; the corpus-level Description kept whole.
+- `flk/YaVD_1976_OldKhantysSon_flk/YaVD_1976_OldKhantysSon_flk.exb` —
+  TRIMMED: the timeline cut to the points T406–T423 and the events wholly
+  inside them (sentences 068–070), every kept line byte-identical. Pinned
+  for its ref event "…069 (001.069)YaVD_1976_OldKhantysSon_flk.070
+  (001.070)": two sentences' labels merged into one event, the next
+  sentence renumbered 070 by upstream (YaEA_1976_OldWomanMarincha_flk
+  has the same merge at 051/052).
 - `nar/RE_197012_Reindeer_nar/RE_197012_Reindeer_nar.exb` — whole: Forest
   Nenets (Numto), recorded in Leningrad 1970; 5 sentences.
 - `nar/KAP_1967_OldTent_nar/KAP_1967_OldTent_nar.exb` — whole: Tundra

@@ -33,7 +33,12 @@ module Nabu
     # song 1 by directory) — the record's "154 texts"; kamas.coma lists
     # 155 Communications, the 155th (NN_1914_SU0233, Donner's phonographic
     # recording, "included without a transcript" by the documentation)
-    # skipped by rule. Sentences: 13,786 by the documentation (§2.5). Taken by Range: 155
+    # skipped by rule. Sentences: 13,786 by the documentation (§2.5);
+    # the 154 .exb hold 13,769 ref events (none blank), every one a
+    # passage — the 17 are the documentation's count against its own
+    # files, not a loss here. Two texts carry ref-label typos read past
+    # by the parser (AA_1914_Brothers_flk "(004.007))",
+    # PKZ_196X_SunMoonAndRaven_flk "(002)np.h:S"). Taken by Range: 155
     # members (154 .exb + the coma), 33.9 MB of the 84.9 MB zip; never
     # read: the 154 .exs, 154 .eaf, 154 _tei.xml, 31 PDFs (30 text scans
     # + the documentation).

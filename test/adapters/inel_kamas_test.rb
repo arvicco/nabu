@@ -15,6 +15,8 @@ class InelKamasTest < Minitest::Test
   PRAYER = "urn:nabu:inel-kamas:NN_1914_Prayer_flk"
   HAIR = "urn:nabu:inel-kamas:PKZ_196X_BrushingHair_nar"
   MISC = "urn:nabu:inel-kamas:PKZ_196X_SU0220_rest2_misc"
+  BROTHERS = "urn:nabu:inel-kamas:AA_1914_Brothers_flk"
+  RAVEN = "urn:nabu:inel-kamas:PKZ_196X_SunMoonAndRaven_flk"
 
   def conformance_adapter = Nabu::Adapters::InelKamas.new
 
@@ -47,7 +49,15 @@ class InelKamasTest < Minitest::Test
   # -- discover / skips -------------------------------------------------------
 
   def test_discover_yields_one_document_per_catalogued_transcript
-    assert_equal [PRAYER, HAIR, MISC], adapter.discover(workdir).map(&:id)
+    assert_equal [BROTHERS, PRAYER, HAIR, MISC, RAVEN], adapter.discover(workdir).map(&:id)
+  end
+
+  # Two texts whose ref labels carry upstream typos ("(004.007))",
+  # "(002)np.h:S") load whole, cited by the label (trimmed specimens).
+  def test_a_typo_in_the_ref_label_never_quarantines_the_text
+    assert_equal(%w[068 069 070].map { "#{BROTHERS}:#{_1}" }, document(BROTHERS).map(&:urn))
+    assert_equal(%w[001 002 003].map { "#{RAVEN}:#{_1}" }, document(RAVEN).map(&:urn))
+    assert_equal "PKZ_196X_SunMoonAndRaven_flk.002 (002)np.h:S", passage(RAVEN, "002").annotations["ref"]
   end
 
   def test_a_communication_without_a_transcript_is_skipped_by_rule

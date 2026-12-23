@@ -14,6 +14,7 @@ class InelNenetsTest < Minitest::Test
   REINDEER = "urn:nabu:inel-nenets:RE_197012_Reindeer_nar"
   TENT = "urn:nabu:inel-nenets:KAP_1967_OldTent_nar"
   ELICIT = "urn:nabu:inel-nenets:LAF_2002_Sentences_el"
+  KHANTY = "urn:nabu:inel-nenets:YaVD_1976_OldKhantysSon_flk"
 
   def conformance_adapter = Nabu::Adapters::InelNenets.new
 
@@ -39,7 +40,7 @@ class InelNenetsTest < Minitest::Test
   end
 
   def test_discover_and_skips
-    assert_equal [TENT, ELICIT, REINDEER], adapter.discover(workdir).map(&:id)
+    assert_equal [TENT, ELICIT, REINDEER, KHANTY], adapter.discover(workdir).map(&:id)
     skips = adapter.discovery_skips(workdir)
     assert_equal 0, skips.skipped_by_rule
     assert_equal 0, skips.unrecognized
@@ -85,6 +86,13 @@ class InelNenetsTest < Minitest::Test
 
   def test_sentence_counts
     assert_equal([3, 6, 5], [TENT, ELICIT, REINDEER].map { document(_1).size })
+  end
+
+  # Two sentences' labels merged into one ref event (upstream renumbered
+  # the next one): the text loads whole, the merged event cited by its
+  # first label (a trimmed specimen).
+  def test_a_merged_ref_label_never_quarantines_the_text
+    assert_equal(%w[068 069 070].map { "#{KHANTY}:#{_1}" }, document(KHANTY).map(&:urn))
   end
 
   def test_fetch_pins_the_v1_0_lite_directory
