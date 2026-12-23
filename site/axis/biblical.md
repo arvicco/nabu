@@ -13,7 +13,7 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these 45 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these 47 answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ A source wears every desk it serves — these 45 answer this desk. Holdings are 
 | `betamasaheft-works` | texts | attribution | wired · auto | 3,825 docs / 66,940 passages |
 | `bhsa` | texts | nc | wired · manual | 39 docs / 23,213 passages |
 | `biblia-medieval` | texts | attribution | wired · manual | 456 docs / 215,662 passages |
-| `bridging` | crosswalk module | attribution | wired · manual | nothing held yet |
+| `bridging` | crosswalk module | attribution | wired · manual | verse crosswalk between the OSHB and BHSA Hebrew Bibles |
 | `cntr` | texts | attribution | wired · manual | 189 docs / 42,228 passages |
 | `coptic-scriptorium` | texts | nc | wired · auto | 502 docs / 74,778 passages |
 | `dss` | texts | nc | wired · auto | 1,001 docs / 52,895 passages |
@@ -47,6 +47,7 @@ A source wears every desk it serves — these 45 answer this desk. Holdings are 
 | `opengnt` | texts | attribution | wired · manual | 27 docs / 7,941 passages |
 | `oshb` | texts | open | wired · manual | 39 docs / 23,213 passages |
 | `peshitta` | texts | nc | wired · manual | 65 docs / 31,341 passages |
+| `rp-byzantine` | texts | open | not yet wired | not synced yet |
 | `sblgnt` | texts | attribution | wired · manual | 27 docs / 7,939 passages |
 | `sdbh` | dictionary | attribution | wired · manual | 7,932 entries |
 | `sefaria` | texts | open | wired · manual | 2,033 docs / 1,111,873 passages |
@@ -58,6 +59,7 @@ A source wears every desk it serves — these 45 answer this desk. Holdings are 
 | `syriac-corpus` | texts | attribution | wired · manual | 632 docs / 134,726 passages |
 | `syriac-htr-gt` | texts | attribution | wired · manual | 273 docs / 20,706 passages |
 | `theot` | texts | research_private | wired · manual | 170 docs / 31,558 passages |
+| `tischendorf` | texts | open | not yet wired | not synced yet |
 | `typikon-bible` | texts | attribution | wired · manual | 229 docs / 105,698 passages |
 | `ud` | treebank | nc | wired · manual | 107 docs / 345,055 passages |
 | `vulgate` | texts | open | wired · manual | 73 docs / 35,809 passages |
@@ -127,4 +129,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

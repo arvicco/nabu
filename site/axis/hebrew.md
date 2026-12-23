@@ -22,7 +22,7 @@ A source wears every desk it serves — these 33 answer this desk. Holdings are 
 | `ben-yehuda` | texts | open | wired · manual | 6,043 docs / 171,359 passages |
 | `ben-yehuda-dictionary` | dictionary | open | wired · manual | 22,248 entries |
 | `bhsa` | texts | nc | wired · manual | 39 docs / 23,213 passages |
-| `bridging` | crosswalk module | attribution | wired · manual | nothing held yet |
+| `bridging` | crosswalk module | attribution | wired · manual | verse crosswalk between the OSHB and BHSA Hebrew Bibles |
 | `dicta-bavli` | texts | attribution | wired · manual | 37 docs / 78,267 passages |
 | `dicta-library` | texts | attribution | wired · manual | 1,204 docs / 193,335 passages |
 | `digital-mishnah` | texts | nc | wired · manual | 614 docs / 37,744 passages |
@@ -44,7 +44,7 @@ A source wears every desk it serves — these 33 answer this desk. Holdings are 
 | `pgp-geniza` | texts | nc | wired · manual | 9,848 docs / 303,860 passages |
 | `sdbh` | dictionary | attribution | wired · manual | 7,932 entries |
 | `sefaria` | texts | open | wired · manual | 2,033 docs / 1,111,873 passages |
-| `sefaria-lexicons` | feature module | nc | wired · manual | nothing held yet |
+| `sefaria-lexicons` | feature module | nc | wired · manual | shared download carrying Sefaria's Hebrew and Aramaic lexicons |
 | `sefer-hashorashim` | dictionary | open | wired · manual | 2,101 entries |
 | `stepbible-lexicons` | dictionary | attribution | wired · manual | 22,717 entries |
 | `stepbible-tahot` | texts | attribution | wired · manual | 39 docs / 23,213 passages |
@@ -110,4 +110,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

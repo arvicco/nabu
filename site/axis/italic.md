@@ -17,7 +17,7 @@ A source wears every desk it serves — these fourteen answer this desk. Holding
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
-| `burman-concordance` | feature module | open | wired · manual | nothing held yet |
+| `burman-concordance` | feature module | open | wired · manual | concordance crosswalk between the Italic inscription editions |
 | `ceipom` | inscriptions | attribution | wired · frozen | 3,871 docs / 5,303 passages |
 | `etruscan-loans` | dictionary | attribution | wired · frozen | 199 entries |
 | `isicily` | inscriptions | attribution | wired · manual | 6,784 docs / 18,056 passages |
@@ -91,4 +91,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

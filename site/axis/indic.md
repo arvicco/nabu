@@ -35,7 +35,7 @@ A source wears every desk it serves — these 47 answer this desk. Holdings are 
 | `madurai` | texts | attribution | wired · manual | 755 docs / 1,214,683 passages |
 | `mahan-kosh` | dictionary | attribution | wired · manual | 64,218 entries |
 | `mw` | dictionary | nc | wired · manual | 193,890 entries |
-| `nabu-data` | feature module | attribution | wired · manual | nothing held yet |
+| `nabu-data` | feature module | attribution | wired · manual | the library's own published datasets, read back (form-to-lemma tables) |
 | `osbct` | texts | nc | wired · frozen | 118 docs / 89,512 passages |
 | `paramara` | texts | attribution | wired · manual | 114 docs / 2,373 passages |
 | `prakrit-texts` | texts | attribution | wired · auto | 31 docs / 36,391 passages |
@@ -120,4 +120,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

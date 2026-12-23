@@ -148,7 +148,8 @@ slavic:
   - archiv-slav-phil
   - korpus16
   - birchbark
-baltic-finnic-basque: [senie, vakk, vks, bim-sahcoba, digar-corpora]
+baltic-basque: [senie, bim-sahcoba]
+uralic: [vks, vakk, digar-corpora]
 chinese:
   - kanripo
   - cbeta

@@ -13,10 +13,11 @@ New here? The [Quickstart]({{ '/quickstart/' | relative_url }}) sets up the libr
 
 ## The shelves
 
-A source wears every desk it serves — these nine answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
+A source wears every desk it serves — these ten answer this desk. Holdings are read live from the catalog and dated; a shelf with nothing synced yet says so.
 
 | Source | Holds | License | Status | Holdings <span title="read live from the catalog">(as of 23 December 2026)</span> |
 |---|---|---|---|---|
+| `bl-syriac-manuscripts` | texts | attribution | not yet wired | not synced yet |
 | `etcbc-syriac` | texts | nc | wired · manual | 31 docs / 18,132 passages |
 | `etcbc-syrnt` | texts | nc | wired · manual | 27 docs / 7,957 passages |
 | `hmml-reading-room` | texts | attribution | wired · manual | 18,892 docs / 11,196 passages |
@@ -24,7 +25,7 @@ A source wears every desk it serves — these nine answer this desk. Holdings ar
 | `sedra` | dictionary | nc | wired · manual | 35,891 entries |
 | `syriac-corpus` | texts | attribution | wired · manual | 632 docs / 134,726 passages |
 | `syriac-htr-gt` | texts | attribution | wired · manual | 273 docs / 20,706 passages |
-| `syriaca` | feature module | attribution | wired · manual | nothing held yet |
+| `syriaca` | feature module | attribution | wired · manual | Syriac authority records — places, persons and works |
 | `wiktionary-syc` | dictionary | attribution | wired · manual | 3,911 entries |
 
 **Languages on this desk** <span title="read live from the catalog">(live doc-or-entry counts as of 23 December 2026)</span>: `syc` 49,042 · `gez` 6,945 · `ara-Syrc` 2,595 · `ara` 797 · `amh` 343.
@@ -77,4 +78,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

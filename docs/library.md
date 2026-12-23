@@ -3572,3 +3572,35 @@ bot challenge on 2026-12-13.
 (*Kitāb al-ʿAin*, the *Ṣiḥāḥ*, *Lisān al-ʿArab*, *Tāj al-ʿArūs* and some
 thirty-five more), one shelf per work, read beside Lane through `define`;
 the texts are in the public domain.
+
+## 8br. The Uralic desk
+
+The Uralic family gets a desk of its own, `uralic` (the Uralicist), and
+the shelves the library already held for it are cross-listed onto it
+rather than moved: the Finnic text corpora keep their place on the Baltic
+desk, the reconstruction and loanword shelves theirs on the etymological
+desk. Counts read from the catalog 2026-12-23.
+
+**The Finnic texts.** `vks` — the Corpus of Old Literary Finnish, Finnish
+of 1543–1810 from Agricola to the end of Swedish rule (134 / 73,404) ·
+`vakk` — the Corpus of Old Written Estonian, from the 1535 catechism to the
+parish-court protocols of the later nineteenth century (3,052 / 148,875) ·
+`digar-corpora` — the National Library of Estonia's freely usable books,
+1620s to the twentieth century, in uncorrected OCR (2,877 / 580,254).
+
+**The comparative layer.** `uralex` — UraLex 2.0, 3,792 cognate sets of
+basic vocabulary across 27 Uralic languages · `wiktionary-urj-pro`,
+`wiktionary-urj-fin-pro`, `wiktionary-smi-pro` — the Proto-Uralic,
+Proto-Finnic and Proto-Saami reconstructions of English Wiktionary (672,
+3,188 and 1,839 entries) · `westoldturkic` — the West Old Turkic loans
+into Hungarian, 480 etyma traced down their Hungarian descent ·
+`wiktionary-et` — the Estonian lexicon (13,549 entries).
+
+On the site's shelf map the old "Baltic, Finnic and Basque" shelf is split
+into "Baltic and Basque" (`senie`, `bim-sahcoba`) and "Uralic" (`vks`,
+`vakk`, `digar-corpora`). The Old Hungarian codices, the Finnic folk
+poetry, the small Finnic languages, the Saami, Mordvin, Permic, Mari,
+Ob-Ugric and Samoyedic corpora and the Uralic treebanks join the desk as
+their sources land; where a language has little written history, its
+modern fieldwork documentation is in scope, with the recording period
+stated.

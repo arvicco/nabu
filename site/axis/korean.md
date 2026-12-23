@@ -27,7 +27,7 @@ A source wears every desk it serves — these thirteen answer this desk. Holding
 | `goryeosa` | texts | attribution | wired · manual | 138 docs / 31,207 passages |
 | `goryeosa-jeoryo` | texts | attribution | wired · manual | 36 docs / 11,226 passages |
 | `itkc` | texts | attribution | wired · manual | 758 docs / 27,371 passages |
-| `itkc-catalog` | feature module | nc | wired · manual | nothing held yet |
+| `itkc-catalog` | feature module | nc | wired · manual | Korean classics catalogue — author lifespans and print years |
 | `ko-wikisource-mk` | texts | attribution | wired · manual | 1 docs / 159 passages |
 | `nrich-geumseokmun` | texts | attribution | wired · manual | 12,479 docs / 248,490 passages |
 | `okhc` | texts | nc | wired · manual | 1,198,779 docs / 3,542,662 passages |
@@ -58,4 +58,4 @@ nabu search WORD --axis korean   # a query scoped to this desk's shelves
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

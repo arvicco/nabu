@@ -6,7 +6,7 @@ compatibility: "Requires the nabu MCP server (`bin/nabu mcp`, read-only, stdio) 
 metadata:
   desk: arabic
   origin: generated
-  sources: "althurayya corpus-coranicum corpus-coranicum-manuscripts corpus-coranicum-variants diccas glossga kitab kitab-reuse lane-lexicon makhzan ociana openiti ottoman-ocr pgp-geniza quranic-corpus tanzil wiktionary-ar"
+  sources: "althurayya corpus-coranicum corpus-coranicum-manuscripts corpus-coranicum-variants diccas glossga hawramani-lexicon kitab kitab-reuse lane-lexicon makhzan ociana openiti ottoman-ocr pgp-geniza quranic-corpus tanzil wiktionary-ar"
 ---
 
 # The Arabist — the `arabic` desk
@@ -29,6 +29,7 @@ verbatim upstream terms are in `docs/02-sources.md` of the Nabu repository.
 | `corpus-coranicum-variants` | Corpus Coranicum — the variant readings of the Qurʾān by reader (BBAW TEI export) | attribution |
 | `diccas` | DiCCAS — Disaster Corpus in Classical Arabic Sources (Cicola, Bologna) | nc |
 | `glossga` | Glossarium Græco-Arabicum (BBAW) — the Greek–Arabic translation glossary | attribution |
+| `hawramani-lexicon` | The Arabic Lexicon (Hawramani) — the classical Arabic dictionaries, entry by entry | open |
 | `kitab` | KITAB Text Reuse Data — passim pairwise alignments over OpenITI (links instrument, pilot) | nc |
 | `kitab-reuse` | KITAB Text Reuse Data — pairwise statistics (intertext instrument) | nc |
 | `lane-lexicon` | Lane's Arabic-English Lexicon (Perseus digitization, Alpheios edition) | attribution |

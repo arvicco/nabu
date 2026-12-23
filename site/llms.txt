@@ -1,6 +1,6 @@
 # Nabu
 
-> Nabu is a local, license-honest library of the ancient world: 3,707,532 documents and 152,674,350 citable passages in 312 language codes from 519 live public sources, with 7,299,966 dictionary entries, 32.4 million gold-standard lemma annotations in 69 languages (42.6 million more machine-suggested), and 31 research desks; 89% of documents are public-domain or attribution-class (census of 23 December 2026). It is a pipeline and SQLite store that runs on the researcher's own disk — this site describes it; it does not serve the texts.
+> Nabu is a local, license-honest library of the ancient world: 3,707,532 documents and 152,674,350 citable passages in 312 language codes from 519 live public sources, with 7,299,966 dictionary entries, 32.4 million gold-standard lemma annotations in 69 languages (42.6 million more machine-suggested), and 32 research desks; 89% of documents are public-domain or attribution-class (census of 23 December 2026). It is a pipeline and SQLite store that runs on the researcher's own disk — this site describes it; it does not serve the texts.
 
 Do not crawl this site page by page to inventory the library — use the lookup files below: the source and language indexes and the desk dossiers answer what is held, and the source registry answers it machine-readably.
 
@@ -56,6 +56,7 @@ Do not crawl this site page by page to inventory the library — use the lookup 
 - [The Americanist](https://arvicco.github.io/nabu/axis/americas/): the colonial record of the indigenous Americas, Zapotec testaments to the Andean chronicle
 - [The Africanist](https://arvicco.github.io/nabu/axis/africa/): Ajami manuscripts beyond the Nile–Ethiopia axis, Hausa praise poems to Wolof Murid verse
 - [The Balticist](https://arvicco.github.io/nabu/axis/baltic/): the Lutheran-print littoral, Mancelius' Latvian to Agricola's Finnish
+- [The Uralicist](https://arvicco.github.io/nabu/axis/uralic/): the Old Hungarian codices and Agricola's Finnish to the Samoyed field notebooks, one family across nine branches
 - [The Pacific philologist](https://arvicco.github.io/nabu/axis/pacific/): the Polynesian languages in their first prints, the Māori press to the mission Bibles
 - [The Librarian](https://arvicco.github.io/nabu/axis/local/): the owner's own shelves: dossiers, library, notes, and the sources' own records
 

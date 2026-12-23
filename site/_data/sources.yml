@@ -6387,18 +6387,25 @@ shelves:
     passages: 2413544
     passages_display: '2,413,544'
     size_display: 15,961 / 2,413,544
-  baltic-finnic-basque:
+  baltic-basque:
     sources:
     - senie
-    - vakk
-    - vks
     - bim-sahcoba
+    documents: 198
+    documents_display: '198'
+    passages: 68356
+    passages_display: '68,356'
+    size_display: 198 / 68,356
+  uralic:
+    sources:
+    - vks
+    - vakk
     - digar-corpora
-    documents: 6261
-    documents_display: '6,261'
-    passages: 870889
-    passages_display: '870,889'
-    size_display: 6,261 / 870,889
+    documents: 6063
+    documents_display: '6,063'
+    passages: 802533
+    passages_display: '802,533'
+    size_display: 6,063 / 802,533
   chinese:
     sources:
     - kanripo

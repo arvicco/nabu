@@ -19,15 +19,15 @@ A source wears every desk it serves — these eighteen answer this desk. Holding
 |---|---|---|---|---|
 | `achemenet` | texts | attribution | wired · manual | 2,774 docs / 2,774 passages |
 | `cdli` | tablet catalog | attribution | wired · manual | 353,156 docs / 2,186,961 passages |
-| `cigs` | feature module | attribution | wired · manual | nothing held yet |
+| `cigs` | feature module | attribution | wired · manual | cuneiform site index — the findspot links of the tablets |
 | `cuc` | tablets | nc | wired · manual | 455 docs / 9,390 passages |
 | `ebl` | tablets | nc | wired · manual | 23,288 docs / 325,728 passages |
-| `edubba-overlay` | feature module | attribution | wired · manual | nothing held yet |
+| `edubba-overlay` | feature module | attribution | wired · manual | didactic overlay — course keywords and chapters on the sign cards |
 | `etcsl` | texts | nc | wired · frozen | 775 docs / 42,577 passages |
 | `mtaac` | texts | open | wired · manual | 977 docs / 10,461 passages |
 | `oracc` | tablets | open | wired · manual | 124,486 docs / 1,920,693 passages / 241,777 entries |
-| `osl` | feature module | open | wired · manual | nothing held yet |
-| `pna` | feature module | attribution | wired · manual | nothing held yet |
+| `osl` | feature module | open | wired · manual | Oracc Sign List — signs, values and codepoints behind nabu signs |
+| `pna` | feature module | attribution | wired · manual | person authority of the Neo-Assyrian Empire, with attestations |
 | `rsti` | texts | nc | wired · manual | 5,147 docs / 3,305 passages |
 | `seal` | texts | research_private | wired · manual | 408 docs / 14,953 passages |
 | `tlhdig` | tablets | attribution | wired · manual | 25,287 docs / 433,762 passages |
@@ -91,4 +91,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

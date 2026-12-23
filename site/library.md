@@ -86,7 +86,8 @@ instruments, CLI recipes and terminal setup, are the
 | <span id="shelf-old-english"></span>[Old English poetry](#old-english) | The complete Anglo-Saxon Poetic Records: Beowulf, the Exeter Book, Dream of the Rood | c. 700–1150 | {{ shelves["old-english"].size_display }} | CC BY-SA |
 | <span id="shelf-middle-early-modern-english"></span>[Middle and Early Modern English](#middle-and-early-modern-english) | The Corpus of Middle English Prose and Verse; the TCP's EEBO, Evans and ECCO transcriptions — English print on both sides of the Atlantic; the Folger's EMMO manuscripts; the Stationers' Register and the Statutes of the Realm | c. 1100 – 1800 | {{ shelves["middle-early-modern-english"].size_display }} | PD / CC0 / CC BY-SA |
 | <span id="shelf-slavic"></span>[Slavic](#slavic) | CCMH OCS gospel codices, the Freising Manuscripts, Early Modern Slovenian with Korpus 16's Protestant prints, the damaskini, Scripta Bulgarica, the Wikisource cones, the Ipatiev chronicle, the 1488 Prague Bible, Protestant prints, the Croatian school canon, the Serbian novel and Bible, the German Slavistics canon | c. 1000 – early 20th c. | {{ shelves["slavic"].size_display }} | CC BY / CC BY-SA / PD / NC (Freising BY-ND) |
-| <span id="shelf-baltic-finnic-basque"></span>[Baltic, Finnic and Basque](#baltic-finnic-and-basque) | SENIE, early written Latvian; VAKK, Old Written Estonian; VKS, Old Literary Finnish; BIM/SAHCOBA, the syntactically annotated historical Basque corpus | 16th – 19th c. CE | {{ shelves["baltic-finnic-basque"].size_display }} | CC BY / NC per source |
+| <span id="shelf-baltic-basque"></span>[Baltic and Basque](#baltic-and-basque) | SENIE, early written Latvian; BIM/SAHCOBA, the syntactically annotated historical Basque corpus | 16th – 18th c. CE | {{ shelves["baltic-basque"].size_display }} | CC BY / CC BY-SA |
+| <span id="shelf-uralic"></span>[Uralic](#uralic) | VKS, Old Literary Finnish; VAKK, Old Written Estonian; DIGAR's Estonian books in uncorrected OCR | 1535 – 20th c. CE | {{ shelves["uralic"].size_display }} | EUPL / CC BY-SA / NC per source |
 | <span id="shelf-chinese"></span>[Chinese libraries](#the-chinese-libraries) | Kanripo (KR1 classics – KR5 Daoist canon), the CBETA Buddhist canon (Taishō + Xuzangjing), Chinese Wikisource's censused works, the Classical↔Modern parallel corpus, the Đại Việt classical shelf | Zhou – Qing | {{ shelves["chinese"].size_display }} | CC BY-SA / CC BY-NC-SA / MIT |
 | <span id="shelf-korean"></span>[Korean](#korean) | The Joseon Veritable Records and the Royal Secretariat diaries, the Goryeo histories, the Border Defense Command register, the ITKC classical originals, the Open Korean Historical Corpus, the *Yongbi eocheon ga* | Goryeo – late Joseon | {{ shelves["korean"].size_display }} | KOGL open / CC BY-NC |
 | <span id="shelf-tibetan"></span>[Tibetan](#the-tibetan-canon) | The Derge Kangyur and Tengyur complete, the 84000 English translations, the Old Tibetan documents (OTDO), the SOAS gold-POS corpus | 8th c. – the 18th-c. Derge woodblocks | {{ shelves["tibetan"].size_display }} | PD / CC BY / CC BY-NC-ND (84000) |
@@ -431,12 +432,28 @@ from Trubar's first Slovene book to Dalmatin's Bible, double-keyed against
 the prints (CC BY-SA); the Croatian school canon; the Serbian ELTeC novels and the Vuk–Daničić Bible; and the German
 Slavistics canon as a reference shelf.
 
-## Baltic, Finnic and Basque
+## Baltic and Basque
 
-SENIE, early written Latvian; VAKK, Old Written Estonian; VKS, Old Literary
-Finnish; and BIM/SAHCOBA, the syntactically annotated historical Basque
-corpus — sixteenth to nineteenth centuries. CC BY or non-commercial per
-source.
+SENIE, early written Latvian of 1507–1800, and BIM/SAHCOBA, the
+syntactically annotated historical Basque corpus from Etxepare's 1545
+*Linguae Vasconum Primitiae* to the late eighteenth century. CC BY-SA and
+CC BY.
+
+## Uralic
+
+The written Finnic languages from their first prints: VKS, the Corpus of
+Old Literary Finnish (Agricola's works of the 1540s to 1810, the 1642
+Bible, the laws, sermons and almanacs; EUPL); VAKK, the Corpus of Old
+Written Estonian (the 1535 catechism, the seventeenth-century prints and
+sermons, the 1739 Bible and the parish-court protocols; non-commercial);
+and the Estonian books of the National Library of Estonia's DIGAR, 1620s
+to the twentieth century, in uncorrected OCR (CC BY-SA). The family's
+comparative layer (the UraLex cognate sets, the Proto-Uralic, Proto-Finnic
+and Proto-Saami Wiktionary shelves and the West Old Turkic loans into
+Hungarian) sits on the reference shelf. The
+[Uralicist's desk]({{ '/axis/uralic/' | relative_url }}) gathers them all,
+with the Old Hungarian, Saami, Mordvin, Permic, Ob-Ugric and Samoyedic
+shelves joining as they land.
 
 ## The Chinese libraries
 

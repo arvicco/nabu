@@ -22,6 +22,7 @@ A source wears every desk it serves — these twenty-three answer this desk. Hol
 | `cy-wikisource` | texts | attribution | wired · manual | 321 docs / 40,126 passages |
 | `early-irish-glossaries` | texts | attribution | wired · manual | 18 docs / 9,825 passages |
 | `gpc` | dictionary | attribution | wired · manual | 89,386 entries |
+| `kw-wikisource` | texts | attribution | not yet wired | not synced yet |
 | `lexlep` | inscriptions | nc | wired · manual | 494 docs / 570 passages |
 | `lexlep-words` | dictionary | nc | wired · manual | 627 entries |
 | `manx-texts` | texts | attribution | wired · manual | 452 docs / 29,337 passages |
@@ -99,4 +100,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

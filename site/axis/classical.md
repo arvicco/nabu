@@ -36,7 +36,7 @@ A source wears every desk it serves — these 61 answer this desk. Holdings are 
 | `digiliblt` | texts | attribution | wired · manual | 372 docs / 459,451 passages |
 | `digiliblt-tei` | texts | nc | wired · manual | 19 docs / 2,524 passages |
 | `diorisis` | texts | attribution | wired · manual | 767 docs / 516,505 passages |
-| `dprr` | feature module | nc | wired · manual | nothing held yet |
+| `dprr` | feature module | nc | wired · manual | person authority for the elite of the Roman Republic |
 | `ducange` | dictionary | nc | wired · manual | 114,611 entries |
 | `e-rara` | texts | research_private | wired · manual | 19,068 docs / 3,446,025 passages |
 | `ennius` | texts | nc | wired · manual | 6 docs / 750 passages |
@@ -46,7 +46,7 @@ A source wears every desk it serves — these 61 answer this desk. Holdings are 
 | `glaux` | texts | attribution | wired · manual | 1,421 docs / 968,578 passages |
 | `glossga` | dictionary | attribution | wired · manual | 82,033 entries |
 | `glt` | texts | open | wired · manual | 725 docs / 186,442 passages |
-| `hypotactic` | feature module | attribution | wired · manual | nothing held yet |
+| `hypotactic` | feature module | attribution | wired · manual | Greek metrical scansion annotated onto held verse |
 | `ig-cyprus` | inscriptions | attribution | wired · manual | 982 docs / 1,680 passages |
 | `ircyr` | texts | attribution | wired · manual | 5,342 docs / 15,209 passages |
 | `irt` | texts | attribution | wired · manual | 3,285 docs / 10,465 passages |
@@ -55,15 +55,15 @@ A source wears every desk it serves — these 61 answer this desk. Holdings are 
 | `latin-wordnet-circse` | dictionary | nc | wired · manual | 15,295 entries |
 | `latin-wordnet-exeter` | dictionary | attribution | wired · manual | 74,787 entries |
 | `lexica` | dictionary | attribution | wired · manual | 168,133 entries |
-| `ligre` | feature module | attribution | wired · manual | nothing held yet |
-| `lila` | feature module | attribution | wired · manual | nothing held yet |
+| `ligre` | feature module | attribution | wired · manual | Ancient Greek lemma bank — the Greek lemma spine |
+| `lila` | feature module | attribution | wired · manual | Latin lemma bank — variant spellings behind nabu define |
 | `matenagirk` | texts | attribution | wired · manual | 13 docs / 2,136 passages |
 | `mqdq` | texts | attribution | wired · manual | 642 docs / 346,887 passages |
 | `noscemus` | texts | attribution | wired · frozen | 1,038 docs / 555,797 passages |
 | `openmgh` | texts | attribution | wired · manual | 153 docs / 36,143 passages |
 | `papygreek` | texts | attribution | wired · manual | 558 docs / 4,554 passages |
 | `pdlrefwk` | dictionary | attribution | wired · manual | 70,080 entries |
-| `pedecerto` | feature module | nc | wired · manual | nothing held yet |
+| `pedecerto` | feature module | nc | wired · manual | Latin metrical scansion annotated onto held verse |
 | `perseus-greek` | texts | attribution | wired · auto | 1,419 docs / 394,706 passages |
 | `perseus-latin` | texts | attribution | wired · auto | 596 docs / 410,074 passages |
 | `perseus-latin-treebank` | texts | attribution | wired · manual | 12 docs / 4,935 passages |
@@ -146,4 +146,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).

@@ -26,13 +26,13 @@ A source wears every desk it serves — these 33 answer this desk. Holdings are 
 | `babelstone-ids` | dictionary | open | wired · manual | 97,680 entries |
 | `baley-manuscripts` | texts | attribution | wired · manual | 19 docs / 4,626 passages |
 | `baxter-sagart` | dictionary | attribution | wired · manual | 9,918 entries |
-| `cbdb` | feature module | nc | wired · manual | nothing held yet |
+| `cbdb` | feature module | nc | wired · manual | China Biographical Database — the person index behind nabu person |
 | `cbeta` | texts | nc | wired · manual | 4,323 docs / 10,867,827 passages |
-| `chgis` | feature module | open | wired · manual | nothing held yet |
+| `chgis` | feature module | open | wired · manual | temporal gazetteer of historical China — the Sinitic place lane |
 | `classical-modern` | texts | attribution | wired · manual | 14,608 docs / 1,944,934 passages |
 | `hdic` | dictionary | attribution | wired · manual | 96,414 entries |
 | `kanripo` | texts | attribution | wired · manual | 5,126 docs / 4,572,314 passages |
-| `kr-gaiji` | feature module | attribution | wired · manual | nothing held yet |
+| `kr-gaiji` | feature module | attribution | wired · manual | rare-glyph map for the Kanripo texts |
 | `lzh-collection` | texts | open | wired · manual | 20 docs / 42,303 passages |
 | `menggu-ziyun` | dictionary | attribution | wired · manual | 9,446 entries |
 | `obimd` | texts | attribution | wired · manual | 10,077 docs / 21,941 passages |
@@ -116,4 +116,4 @@ The full guidance, per script, is on the [display page](https://github.com/arvic
 
 ---
 
-One of the [31 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
+One of the [32 research desks]({{ '/axis/' | relative_url }}); the flat shelf map is [The Library]({{ '/library/' | relative_url }}) and the reasoning is [docs/axes.md](https://github.com/arvicco/nabu/blob/main/docs/axes.md).
