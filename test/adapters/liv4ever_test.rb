@@ -79,11 +79,11 @@ class Liv4everTest < Minitest::Test
     assert Nabu::TranslationKeys.registered?("liv4ever")
   end
 
-  def test_registry_row_is_unwired_and_manual
+  def test_registry_row_is_wired_and_manual
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     row = registry["liv4ever"]
     assert_equal Nabu::Adapters::Liv4ever, row.adapter_class
-    refute row.wired
+    assert row.wired, "wired once the first sync was verified"
     assert_equal "manual", row.sync_policy
   end
 

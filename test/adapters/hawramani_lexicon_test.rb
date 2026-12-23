@@ -332,12 +332,12 @@ class HawramaniLexiconTest < Minitest::Test
     db&.disconnect
   end
 
-  def test_registry_resolves_the_source_unwired_and_deferred
+  def test_registry_resolves_the_source_wired_and_deferred
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry[SLUG]
     refute_nil entry
     assert_equal ADAPTER, entry.adapter_class
-    refute entry.wired, "wired only after the verified first sync"
+    assert entry.wired, "wired once the first sync was verified"
     assert_equal "manual", entry.sync_policy
     assert_equal %w[arabic], entry.axes
     assert entry.index_deferred?

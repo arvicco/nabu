@@ -101,7 +101,7 @@ class AgricolaTest < Minitest::Test
     refute_nil entry
     assert_equal Nabu::Adapters::Agricola, entry.adapter_class
     assert_equal Nabu::Adapters::Agricola.manifest, entry.manifest
-    refute entry.wired, "wired: false until the first real harvest"
+    assert entry.wired, "wired once the first real harvest was verified"
   end
 
   private

@@ -159,12 +159,12 @@ class OkinawaGoJitenTest < Minitest::Test
 
   # --- registry ---------------------------------------------------------------
 
-  def test_registry_row_is_unwired_with_manual_sync_policy
+  def test_registry_row_is_wired_with_manual_sync_policy
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["okinawa-go-jiten"]
     refute_nil entry
     assert_equal KLASS, entry.adapter_class
-    refute entry.wired, "wired only after the first sync is verified"
+    assert entry.wired, "wired once the first sync was verified"
     assert_equal "manual", entry.sync_policy
   end
 end

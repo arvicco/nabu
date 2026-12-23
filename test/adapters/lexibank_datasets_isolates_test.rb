@@ -168,14 +168,14 @@ class LexibankDatasetsIsolatesTest < Minitest::Test
 
   # --- registry -----------------------------------------------------------------------------
 
-  def test_each_dataset_is_registered_unwired_and_manual_on_the_etym_desk
+  def test_each_dataset_is_registered_wired_and_manual_on_the_etym_desk
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     EXPECTED.each do |expect|
       slug = expect.klass.dataset.slug
       entry = registry[slug]
       refute_nil entry, "#{slug} must be registered in config/sources/"
       assert_equal expect.klass, entry.adapter_class
-      refute entry.wired, "#{slug}: unwired until the first sync is verified"
+      assert entry.wired, "#{slug}: wired once the first sync was verified"
       assert_equal "manual", entry.sync_policy
       assert_includes entry.axes, "etym", slug
     end

@@ -152,12 +152,12 @@ class RpByzantineTest < Minitest::Test
     end
   end
 
-  def test_registry_resolves_the_source_unwired
+  def test_registry_resolves_the_source_wired
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["rp-byzantine"]
     refute_nil entry
     assert_equal Nabu::Adapters::RpByzantine, entry.adapter_class
-    refute entry.wired, "wired only after the first real sync is verified"
+    assert entry.wired, "wired once the first real sync was verified"
   end
 
   private

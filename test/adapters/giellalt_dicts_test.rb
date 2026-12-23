@@ -153,12 +153,12 @@ class GiellaltDictsTest < Minitest::Test
     end
   end
 
-  def test_registry_row_exists_unwired_with_manual_sync_policy
+  def test_registry_row_exists_wired_with_manual_sync_policy
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     row = registry["giellalt-dicts"]
     refute_nil row
     assert_equal Nabu::Adapters::GiellaltDicts, row.adapter_class
-    refute row.wired, "wired: false until the first real sync is verified"
+    assert row.wired, "wired once the first real sync was verified"
     assert_equal "manual", row.sync_policy
   end
 
