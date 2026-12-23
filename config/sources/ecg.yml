@@ -3,7 +3,7 @@ ecg:   # 02-sources row 615
   adopted: "2026-12-23"
   axes: [epigraphy]
   translations: true  # the -ka Georgian and -en English translation siblings
-  wired: false   # flip after the first real crawl is verified
+  wired: true   # first sync verified 2026-12-23
   sync_policy: manual   # an edition project, grown by hand; re-crawl on a phase's word
   index_policy: inline   # inline because: ~508 inscriptions, a few thousand line passages — far under the in-place row budget
   # The Epigraphic Corpus of Georgia (Ilia State University, Institute of
