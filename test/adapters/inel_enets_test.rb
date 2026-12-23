@@ -94,6 +94,18 @@ class InelEnetsTest < Minitest::Test
     assert_equal [2007, 2007], bounds.call("2007-03")
   end
 
+  def test_a_stalled_fetch_fails_naming_the_zip_and_the_byte_range
+    stub_request(:get, Nabu::Adapters::InelEnets::ZIP_URL).to_timeout
+    quiet = ->(**kwargs) { Nabu::ZipRangeFetch.new(**kwargs, sleeper: ->(_) {}) }
+    Dir.mktmpdir do |dir|
+      error = assert_raises(Nabu::FetchError) do
+        Nabu::Adapters::InelEnets.new(range_fetch: quiet).fetch(File.join(dir, "inel-enets"))
+      end
+      assert_includes error.message, Nabu::Adapters::InelEnets::ZIP_URL
+      assert_includes error.message, "bytes=0-0"
+    end
+  end
+
   def test_fetch_pins_the_v1_1_lite_directory
     assert_match %r{/enets-1\.1-lite\.zip\z}, Nabu::Adapters::InelEnets::ZIP_URL
     assert_equal "21475035e727cc3160aa32d45392bc5ffa7b6333ccdd89bf30c293a1a6ba4d7f",
