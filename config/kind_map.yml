@@ -4220,6 +4220,55 @@ sources:
       "ChristianContent": "a content label (40), not a genre"
       "Religion": "a subject label (34), not a genre"
       "Other": "upstream's own residual (50), no claim"
+  bl-syriac-manuscripts:  # the Wright-BL-Taxonomy every record declares in its classDecl (Wright's
+    # own classification of the 1870–72 catalogue, 36 categories) — the labels of the categories
+    # the record's textClass keywords name, several per record. The whole vocabulary is folded
+    # here; counts wait on the first sync.
+    facet: genre
+    vocabulary: open
+    map:
+      "Biblical Manuscripts": scripture
+      "Old Testament": scripture
+      "New Testament": scripture
+      "Apocrypha": scripture                     # the hmml / betamasaheft "Apocrypha" precedent
+      "Punctuation": lexical                     # Wright's class for the Syriac massora: the
+      #                                            manuscripts of the vowel points and accents of
+      #                                            the biblical text — words about words, not scripture
+      "Service-books": ritual/liturgy
+      "Psalters": scripture                      # the Psalms as a book — the hmml "Psalters" precedent
+      "Lectionaries": ritual/liturgy             # readings ordered for the rite
+      "Missals": ritual/liturgy
+      "Sacerdotals": ritual/liturgy              # the priest's book of the offices and sacraments
+      "Choral Books": ritual/liturgy             # the choir's books of the offices — the hmml
+      #                                            "Antiphonaries" precedent
+      "Hymns": hymn-prayer/hymn
+      "Prayers": hymn-prayer/prayer
+      "Funeral Services": ritual/liturgy         # the rite for the dead
+      "Theology": theology
+      "Individual Authors": theology             # Wright's sub-classes of Theology: by authorship,
+      "Collected Authors": theology              # not by genre — the head
+      "Anonymous Works": theology
+      "Catenae Patrum and Demonstrations against Heresies": theology   # florilegia of the Fathers
+      #                                            and the anti-heretical collections, one class
+      "Councils of the Church and Ecclesiastical Canons": legal/law    # the synodal canons — the
+      #                                            betamasaheft "CanonLaw" precedent
+      "History": historiography
+      "Lives of Saints, etc.": hagiography
+      "Collected Lives": hagiography
+      "Single Lives": hagiography
+      "Scientific Literature": scholarly
+      "Logic and Rhetoric": philosophy           # the Aristotelian Organon and its commentaries
+      "Grammar and Lexicography": lexical/grammar   # grammars and lexica alike: the class names both,
+      #                                            the sub names the larger share (Elias of Nisibis,
+      #                                            Bar Zoʿbi, Bar Hebraeus)
+      "Ethics": philosophy
+      "Medicine": scholarly/medicine
+      "Agriculture": scholarly
+      "Chemistry": scholarly
+      "Natural History": scholarly
+    deliberate:
+      "Fly Leaves": "a physical-unit label (leaves bound into a volume), not a genre"
+      "Unclassified": "upstream's own residual, no claim"
   bu-ajami:          # census: 80 docs, 2026-10-14 — upstream's own form labels;
     facet: genre      # the identity-grade fold (poetry means poetry)
     map:

@@ -136,6 +136,12 @@ module Nabu
           "birchbark" => :structured, # each letter's conventional date band (gramoty.ru's
           #                             20/25-year interval, its qualifier raw); place = the
           #                             town the letter was found in, verbatim
+          "bl-syriac-manuscripts" => :structured, # each record's origDate envelope over its
+          #                                       msParts (Gregorian when / notBefore / notAfter;
+          #                                       an origin dated only by an AG or AH year
+          #                                       converts it); place = the origPlace text with
+          #                                       its Syriaca.org place URI (→ syriaca:<n>); the
+          #                                       British Library is never the origin
           "blbooks" => :structured, # the BL catalogue's print year (raw_date ranges widen it),
           #                           class edition; place = the catalogued imprint place
           "bokselskap" => :structured, # the publisher's TEI files: a letter edition's dated

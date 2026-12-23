@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 312, lect.size,
+    assert_equal 313, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -664,7 +664,8 @@ class PosturesTest < Minitest::Test
                  "them, the registry having minted the nodes 2026-12-21: 315→312; lnb-newspapers " \
                  "ADDED — dates (de, staged de:new by the issues' years): 312→313; dacon (identity) " \
                  "RETIRES — the dacon-newar-* rules place its texts on the Newar ladder the registry " \
-                 "minted 2026-12-23: 313→312"
+                 "minted 2026-12-23: 313→312; " \
+                 "bl-syriac-manuscripts ADDED — identity (syc and ara-Syrc per quotation): 313→314"
     # The epigraphic-belt registry package (merged + canonical-synced
     # 2026-10-18, the add-then-retire shape within one phase) retires both
     # P130 pendings, and the ociana-script rule + the ig-cyprus override
@@ -889,6 +890,7 @@ class PosturesTest < Minitest::Test
     # stage onto de:new by their years, the delpher-newspapers shape): 51→52.
     # dacon leaves identity — the dacon-newar-* century rules onto the
     # registry's nwx and new machine-posture it: identity 219→218.
-    assert_equal({ "dates" => 52, "codemap" => 41, "identity" => 218, "pending" => 1 }, by_posture)
+    # bl-syriac-manuscripts joins identity (syc and ara-Syrc per quotation): 219→220.
+    assert_equal({ "dates" => 52, "codemap" => 41, "identity" => 219, "pending" => 1 }, by_posture)
   end
 end

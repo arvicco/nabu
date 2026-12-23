@@ -1,0 +1,36 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+#
+# Every file is a WHOLE byte-identical upstream copy from
+# srophe/britishLibrary-data (branch main), at its own path under data/tei/
+# (the canonical layout the adapter fetches). adapter_test is null — the
+# source-specific test pins passage counts a re-edited record would
+# false-fail.
+source: bl-syriac-manuscripts
+adapter_test:
+retrieved: 2026-12-23
+files:
+  - path: data/tei/1.xml
+    url: https://raw.githubusercontent.com/srophe/britishLibrary-data/main/data/tei/1.xml
+    whole: true
+    trim: none
+  - path: data/tei/587.xml
+    url: https://raw.githubusercontent.com/srophe/britishLibrary-data/main/data/tei/587.xml
+    whole: true
+    trim: none
+  - path: data/tei/827.xml
+    url: https://raw.githubusercontent.com/srophe/britishLibrary-data/main/data/tei/827.xml
+    whole: true
+    trim: none
+  - path: data/tei/1110.xml
+    url: https://raw.githubusercontent.com/srophe/britishLibrary-data/main/data/tei/1110.xml
+    whole: true
+    trim: none
+  - path: data/tei/1145.xml
+    url: https://raw.githubusercontent.com/srophe/britishLibrary-data/main/data/tei/1145.xml
+    whole: true
+    trim: none
+  - path: data/tei/BL-data.xpr
+    url: https://raw.githubusercontent.com/srophe/britishLibrary-data/main/data/tei/BL-data.xpr
+    whole: true
+    trim: none
