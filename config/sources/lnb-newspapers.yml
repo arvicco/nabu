@@ -1,0 +1,43 @@
+lnb-newspapers:   # 02-sources row 609
+  adapter: Nabu::Adapters::LnbNewspapers
+  adopted: "2026-12-23"
+  # germanic: the German written language of the Baltic provinces and of
+  # interwar Latvia — the Germanic desk's German line beside the Deutsches
+  # Textarchiv's prints and Delpher's Dutch newspapers. Not baltic: that
+  # desk is the region's own vernaculars (Latvian, Estonian, Lithuanian),
+  # and these papers are German.
+  axes: [germanic]
+  wired: false
+  sync_policy: manual   # a manual drop of the five plain-text archives the library sends on request
+  index_policy: deferred   # ~1.2M passages from the first drop — past the in-place row budget, the index runs once after the load
+  # Five German-language newspapers of Riga and Libau (Liepāja), 1802–1939,
+  # as the National Library of Latvia digitized them: Rigasche Zeitung
+  # (1802–1919), Düna-Zeitung (1887–1909), Libausche Zeitung (1858–1939),
+  # Rigasche Rundschau (1895–1939) and its illustrated supplement
+  # (1901–1914). One plain-text zip per title, 1,197,119 segment files in
+  # 56,999 issues, 5.4 GB unpacked, read in place (ManualDrop,
+  # docs/manual/lnb-newspapers.md). Document = issue
+  # (urn:nabu:lnb-newspapers:<file-name stem>, "rzei1802s01n001"), passage
+  # = segment (one article or section block as the library's layout
+  # analysis cut it, …:s01). Uncorrected OCR, much of it Fraktur. Dated
+  # to the year (the archive carries no day). Language de on every issue.
+  # The texts are public domain; the archives are not published for
+  # download, so a public clone does not carry the right to them — the
+  # grant gate demands a recorded acknowledgment before the first fetch.
+  grant_required: true
+  grant:
+    terms: >-
+      the plain-text archives of the five titles, sent free of charge on
+      request; the National Library of Latvia acknowledged and the five
+      dataset records cited (Rigasche Zeitung
+      https://dom.lndb.lv/data/obj/1062448, Düna-Zeitung
+      https://dom.lndb.lv/data/obj/1722906, Libausche Zeitung
+      https://dom.lndb.lv/data/obj/1722933, Rigasche Rundschau
+      https://dom.lndb.lv/data/obj/1723129.html, its illustrated supplement
+      https://dom.lndb.lv/data/obj/1723137); the library told of
+      publications that use them
+    request_hint: >-
+      Contact the National Library of Latvia's digital humanities team
+      (dh@lnb.lv) for a license grant — the plain-text archives of the
+      five titles, sent on request; promise to acknowledge the library,
+      cite the dataset records and tell the library of publications.

@@ -2729,7 +2729,16 @@ sources:
     # (the one non-newspaper grain) are rejected, never documents. A
     # whole-source declaration (the delpher-newspapers precedent).
     source_kind: periodical/newspaper
-  sigla:              # census 2026-10-22: 787 inscriptions with signs, 20 typology values
+  lnb-newspapers:  # census 2026-12-23: 56,999 issues of five German-language papers of Riga and Libau, 1802–1939
+    # The National Library of Latvia's five archives ARE the Baltic German
+    # daily press: every document is one issue of a newspaper (Rigasche
+    # Zeitung, Düna-Zeitung, Libausche Zeitung, Rigasche Rundschau) or of
+    # the Rundschau's illustrated weekly supplement — the supplement is a
+    # numbered part of the same paper, so it takes the same kind. The
+    # article segments are a newspaper's sections, not the issue's kind.
+    # A whole-source declaration (the delpher-newspapers precedent).
+    source_kind: periodical/newspaper
+  sigla:             # census 2026-10-22: 787 inscriptions with signs, 20 typology values
     facet: object      # SigLA's own document typology (the paper's "document typology")
     map:
       "Tablet": administrative       # 438 — the Linear A accounts (word + logogram + fraction entries)
