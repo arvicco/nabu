@@ -1936,7 +1936,19 @@ no key; conventions §9). Two structural consequences:
   once, capped at 4 climbs / 16 steps). `nabu define` and `nabu etym`
   print it as one compact "etymon: ←(inherited) *śaukāˀ [ine-bsl-pro]
   ←(inherited) …" line (`--long`: one step per line, held urns
-  beside). `cognate` (the Lewis & Short
+  beside). The same rows, read SIDEWAYS through the
+  `(language, word_folded)` index, join one word to the dictionaries of
+  its other attested stages (`Query::WordStages`, the `define` card's
+  "the same word in its other stages" section and `nabu_define`'s
+  `stages`): an entry's own `inherited` row names an EARLIER stage and,
+  read backward, makes the owner a LATER stage of the named word; a
+  descendants row (NULL relation, not borrowed) the reverse. An edge
+  joins only along the lect registry's `parent:` line of descent (enm →
+  ang, en → enm), never a reconstruction, never reversing direction
+  mid-walk (an earlier word's other later words are siblings); three
+  hops, three indexed reads per hop, entries capped per stage language.
+  No spelling is guessed: a stated continuation whose spelling the
+  later shelf files differently stays unjoined (a fold table's job). `cognate` (the Lewis & Short
   cognate chains) is direction-free and walks like MW's cognate rows.
   `attested` / `attested_year` carry the verbatim first-attestation date
   upstream prints per reflex (DÉRom's "dp. 1220") and its parsed

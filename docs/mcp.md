@@ -491,7 +491,13 @@ to ASCII (§9: ʰ→h, ʷ→w), so `*gwhew-` reaches `*gʷʰew-`. `facets` (the
 CLI `define --facet` parity) narrows to entries the dictionary-entry facet
 surface tags — an object of facet name → pattern (`{"domain":
 "Buddhism"}`), every pair required, value or ref matched; the entry
-payload shape is unchanged.
+payload shape is unchanged. A present-only `stages` key joins the word to the
+dictionaries of its earlier and later stages (Old English cyning → Middle
+English king), each stage `{language, direction, entries, more, words}`
+and each entry naming the edge that joined it (`joined_by`: `inherited`,
+a stated etymology, or `descendant`, a descendant list) and the word it was
+reached `from` — the CLI card's stage section, one query
+(`Query::WordStages`).
 
 `root` (contract bump 2026-11-27, the CLI's `define --root`) replaces
 `lemma` with a consonantal Arabic root — Arabic script, Buckwalter as the
@@ -1162,6 +1168,7 @@ Live MCP servers serve the old schema until restarted.
 | Tibetan word-segmented rendering | `nabu show <urn> --segmented` (P54-2) | `nabu_show` `segmented: true` — present-only `segmented` key per passage record (`Query::Show#segmented_text`, one serializer); not-applicable calls carry `segmentation_note` | **added P54-2** (pinned, incl. the flag-off byte-identical case) |
 | Lect (nabu-lects) search filter | `search --lect LECT-ID` (P57-4) | `nabu_search` `lect` — query, lemma and near (since 2026-12-23); resolution-level filter (Nabu::Lects, prefix semantics), errors naming the module when nabu-lects is not synced | **added P57-4** (pinned; no frozen payload key changed) |
 | Facet filters by name | `search --facet NAME=PATTERN`, `define --facet NAME=PATTERN` (repeatable, AND) | `nabu_search` / `nabu_define` `facets` — an object of name → pattern; search: query, lemma and near (since 2026-12-23), composes with `kind` | **added** (pinned; additive param, no payload key changed) |
+| One word through its stages | `define` "the same word in its other stages" section (2026-12-23) | `nabu_define` present-only `stages` — the same `Query::WordStages` join, restricted classes held out unless `include_restricted`; left out under `dictionary` like the CLI | **added 2026-12-23** (additive key, pinned both sides) |
 | Entry facets / etymon ascent on the card | `define` "facets:" and "etymon:" lines, `etym` "etymon:" line | not served — `nabu_define` / `nabu_etym` payloads unchanged | **documented gap** — a payload key would change the frozen shape |
 
 ---

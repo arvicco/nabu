@@ -164,6 +164,15 @@ module Nabu
       through any etymon the shelf holds as an entry of its own (--long:
       one step per line, with that entry's urn).
 
+      The same word in its other stages: after the entries, the card
+      joins the word to the dictionaries of its earlier and later stages
+      (Old English cyning → Middle English king → the early modern
+      glossaries), headword, dictionary, urn and gloss, each with the edge
+      that joined it — an entry's own stated "inherited from", or a
+      descendant list. Only those stated edges join (no spelling guess),
+      only along the lect registry's line of descent, at most three
+      entries per stage (--long: all). --dictionary leaves the section out.
+
       --lang grc|lat|ang|san|chu|sla-pro|ine-pro|gem-pro restricts to one
       shelf; --limit caps the entries.
 
@@ -339,6 +348,7 @@ module Nabu
       print_define_overview(lookup)
       print_define_results(lemma, lookup.entries, catalog: catalog)
       print_define_hidden(lookup, cap: per_dictionary)
+      print_define_stages(catalog, lookup.entries) unless dictionary
       # A precompiled form table absent or stale: the answer stands, and
       # the card names the whole-file read it paid for (Query::FormTables).
       lookup.hints.each { |hint| say "note: #{hint}" }
@@ -1039,6 +1049,48 @@ module Nabu
 
         held = lookup.capped.map { |slug, n| "#{slug} +#{n}" }.join(", ")
         say "  homographs capped at #{cap} per dictionary: #{held} (--dictionary SLUG prints one whole)"
+      end
+
+      # The same word in the dictionaries of its other stages
+      # (Query::WordStages): each joined entry's header in the define house
+      # format, its gloss, and the edge that joined it; a stage's further
+      # entries counted with the lookup that prints them.
+      def print_define_stages(catalog, entries)
+        return if entries.empty?
+
+        per_language = options[:long] ? nil : Nabu::Query::WordStages::PER_LANGUAGE
+        stages = Nabu::Query::WordStages.new(catalog: catalog, per_language: per_language)
+                                        .for_urns(entries.map(&:urn))
+        return if stages.empty?
+
+        say ""
+        say "the same word in its other stages (joined by the etymologies and descendant lists the dictionaries state):"
+        stages.each do |stage|
+          stage.entries.each do |entry|
+            say "#{entry.headword} [#{entry.language}] — #{entry.dictionary_title} " \
+                "[#{entry.license_class}]  #{entry.urn}"
+            say "  gloss: #{entry.gloss}" if entry.gloss
+            say "  #{stage.direction} stage: #{stage_basis(entry, stage.direction)}"
+          end
+          next unless stage.more.positive?
+
+          say "  … #{stage.more} more [#{stage.language}] #{stage.more == 1 ? 'entry' : 'entries'} " \
+              "(#{stage.words.join(', ')}) — nabu define #{stage.words.first} --lang #{stage.language}"
+        end
+      end
+
+      # The edge that joined a stage entry, worded from the stage word's
+      # side: the statement is the shelf's (one entry's etymology or
+      # descendant list), the join is by the stage word, not by this entry.
+      def stage_basis(entry, direction)
+        word = "#{entry.word} [#{entry.language}]"
+        from = "#{entry.from_word} [#{entry.from_language}]"
+        case [entry.basis, direction]
+        in ["inherited", :later] then "#{word} is inherited from #{from} (a stated etymology)"
+        in ["inherited", :earlier] then "#{from} is inherited from #{word} (a stated etymology)"
+        in [_, :later] then "#{word} is listed among the descendants of #{from}"
+        in [_, :earlier] then "#{from} is listed among the descendants of #{word}"
+        end
       end
 
       # Render dictionary entries whole (the CLI is the unbounded surface):
