@@ -1817,6 +1817,27 @@ namespace :builders do
     catalog&.disconnect
   end
 
+  # The kind axis alone (Store::KindBuilder): after a change to
+  # config/kind_map.yml or config/kind_classes.yml, re-projects every
+  # document's kind without the whole builder pass (whose lemma rollups
+  # alone run for about half an hour). About half a minute on the full
+  # library. Prints the builder's own summary.
+  desc "Re-derive the kind axis (document kinds + kind_stats) from the live catalog and the kind map"
+  task :kinds do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+    config = Nabu::Config.load
+    catalog = Sequel.connect("sqlite://#{File.join(config.db_dir, 'catalog.sqlite3')}")
+    Nabu::Store.migrate!(catalog)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    result = Nabu::Store::KindBuilder.rebuild!(catalog: catalog, kinds: Nabu::Kinds.load_default(config: config),
+                                               canonical_dir: config.canonical_dir)
+    elapsed = (Process.clock_gettime(Process::CLOCK_MONOTONIC) - started).round(1)
+    puts "builders:kinds — #{result.inspect[0, 300]} in #{elapsed}s"
+  ensure
+    catalog&.disconnect
+  end
+
   # The license-override passage counts alone (Store::SourceStats
   # .fill_override_passages!): fills the column migration 065 adds to
   # source_stats, so the status readers stop walking the overridden
