@@ -2,6 +2,7 @@
 
 require "fileutils"
 require "json"
+require_relative "oracc_kept_copy"
 
 module Nabu
   module Adapters
@@ -487,10 +488,15 @@ module Nabu
 
       # Tablets go to the OraccJsonParser (title from the catalogue, language
       # derived from the data); -en refs (metadata "kind" => "translation")
-      # go to the OraccTranslationParser with their sibling corpusjson.
+      # go to the OraccTranslationParser with their sibling corpusjson; kept
+      # copies in the catalogue's terms ("kind" => "kept") to OraccKeptCopy,
+      # which carries its own title and metadata.
       def parse(document_ref)
+        kind = document_ref.metadata["kind"]
+        return OraccKeptCopy.new.parse(document_ref.path, urn: document_ref.id) if kind == "kept"
+
         metadata = document_ref.metadata.fetch("catalogue", {}).merge(document_ref.metadata.slice("facets"))
-        if document_ref.metadata["kind"] == "translation"
+        if kind == "translation"
           OraccTranslationParser.new.parse(
             document_ref.path,
             urn: document_ref.id,
@@ -766,7 +772,26 @@ module Nabu
             metadata: metadata
           )
         end
-        tablets + translation_refs(workdir, project, dir, members, deferred)
+        tablets + kept_refs(project, dir, deferred) + translation_refs(workdir, project, dir, members, deferred)
+      end
+
+      # One ref per kept copy in the catalogue's terms (OraccKeptCopy) — only
+      # an attic tree carries a kept/ directory. A non-empty corpusjson for
+      # the same text in the same tree wins: upstream's bytes beat the
+      # catalogue's rows. Deferral applies as to any tablet.
+      def kept_refs(project, dir, deferred)
+        Dir.glob(File.join(dir, OraccKeptCopy::DIRNAME, "*.json")).filter_map do |path|
+          id = File.basename(path, ".json")
+          bytes = File.join(dir, "corpusjson", "#{id}.json")
+          next if File.empty?(path) || deferred.include?(id) || (File.file?(bytes) && !File.empty?(bytes))
+
+          Nabu::DocumentRef.new(
+            source_id: MANIFEST.id,
+            id: "urn:nabu:oracc:#{slug(project)}:#{id}",
+            path: File.expand_path(path),
+            metadata: { "project" => slug(project), "kind" => "kept" }
+          )
+        end
       end
 
       # The text ids +project+ defers to its DEFERS_TO incumbents: every id an
@@ -832,14 +857,17 @@ module Nabu
       # The tablet a crawled English page aligns against: the live corpusjson
       # when it holds the text, else the last good copy the fetch kept in the
       # attic (a tablet deleted or emptied upstream rediscovers as retained,
-      # and its still-served page stays its sibling); nil when neither does.
+      # and its still-served page stays its sibling), else its kept copy in
+      # the catalogue's terms (OraccKeptCopy — no line refs, so the page
+      # aligns by its printed labels); nil when none does.
       def tablet_corpusjson(workdir, dir, id)
         live = File.join(dir, "corpusjson", "#{id}.json")
         return live if File.file?(live) && !File.empty?(live)
 
         relative = File.expand_path(dir).delete_prefix("#{File.expand_path(workdir)}/")
-        kept = File.join(workdir, ATTIC_DIRNAME, relative, "corpusjson", "#{id}.json")
-        kept if File.file?(kept) && !File.empty?(kept)
+        attic = File.join(workdir, ATTIC_DIRNAME, relative)
+        [File.join(attic, "corpusjson", "#{id}.json"), File.join(attic, OraccKeptCopy::DIRNAME, "#{id}.json")]
+          .find { |kept| File.file?(kept) && !File.empty?(kept) }
       end
 
       # The per-project license gate (see class note): metadata.json's

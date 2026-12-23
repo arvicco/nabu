@@ -1,0 +1,35 @@
+{
+  "type": "catalogue",
+  "project": "dcclt",
+  "source": "http://oracc.org/dcclt",
+  "license": "This data is released under the CC0 license",
+  "license-url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "more-info": "http://oracc.org/doc/opendata/",
+  "UTC-timestamp": "2026-10-28T19:25:33",
+  "members": {
+    "P346017": {
+      "project": "dcclt",
+      "designation": "CT 18, pl. 20, K 08312 + CT 19, pl. 38, K 12846 + LTBA 2, 12a (part of P346015)",
+      "id_text": "P346017",
+      "collection": "British Museum, London, UK",
+      "provenience": "Nineveh",
+      "pleiades_id": "874621",
+      "pleiades_coord": "[43.151937,36.358684]",
+      "period": "Neo-Assyrian",
+      "primary_publication": "CT 18, pl. 20 (K 08312); CT 19, pl. 38 (K 12846); CT 18, pl. 19 (K 13629, K 14083); CT 18, pl. 20 (K 13606); LTBA 2, 12A (K 14916 + K 14918)",
+      "author": "Thompson, R. Campbell",
+      "publication_date": "1904",
+      "genre": "Lexical",
+      "subgenre": "Malku = šarru",
+      "subgenre_remarks": "4",
+      "join_information": "K 12846 + K 13578 + K 13606 + K 13611 + K 13629 + K 14083 + K 14916 + K 14918 + K 16153",
+      "credits": "Edition by John Carnahan.",
+      "accession_no": "K 08312",
+      "supergenre": "LEX",
+      "xproject": "CDLI",
+      "uri": "http://cdli.ucla.edu/P346017",
+      "public": "no",
+      "images": []
+    }
+  }
+}

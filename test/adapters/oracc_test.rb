@@ -968,6 +968,124 @@ module Adapters
       end
     end
 
+    # -- kept copies in the catalogue's terms (the attic's second form) -------
+    #
+    # A tablet the 2026-10-28 dcclt build emptied BEFORE the fetch kept
+    # emptied files has no byte copy anywhere; what survives is the
+    # catalogue's own rows, kept as <attic>/<slug>/kept/<id>.json. Discovery
+    # reads it as a retained document at its unchanged address.
+
+    KEPT_RIG = File.join(FIXTURES, "kept-copy")
+    KEPT_URN = "urn:nabu:oracc:dcclt:P346017"
+
+    def test_a_tablet_emptied_upstream_is_discovered_from_its_kept_copy
+      with_kept_rig do |workdir|
+        adapter = conformance_adapter
+        refute_includes adapter.discover(workdir).map(&:id), KEPT_URN, "the live file is empty — skipped by rule"
+
+        ref = adapter.discover_with_attic(workdir).find { |r| r.id == KEPT_URN }
+        refute_nil ref, "the kept copy must be rediscovered"
+        assert ref.metadata["retained"], "a kept copy is a retained document"
+        assert_equal "kept", ref.metadata["kind"]
+        assert_equal File.expand_path(File.join(workdir, ".attic", "dcclt", "kept", "P346017.json")), ref.path
+      end
+    end
+
+    def test_a_kept_copy_parses_back_into_the_held_document
+      with_kept_rig do |workdir|
+        adapter = conformance_adapter
+        document = adapter.parse(adapter.discover_with_attic(workdir).find { |r| r.id == KEPT_URN })
+        assert_equal "CT 18, pl. 20, K 08312 + CT 19, pl. 38, K 12846 + LTBA 2, 12a (part of P346015)",
+                     document.title
+        assert_equal "akk", document.language
+        assert_equal "catalogue of 2026-12-21", document.metadata["kept_copy"]
+        suffixes = document.passages.map { |passage| passage.urn.delete_prefix("#{KEPT_URN}:") }
+        assert_equal %w[o.frg.1.1' o.frg.1.2' o.frg.1.3' o.frg.1.4'], suffixes
+      end
+    end
+
+    # The packet's proof: a rebuild (a full load from canonical alone) brings
+    # the emptied tablet back from the kept copy with its passages intact,
+    # retired upstream, and a second load changes nothing.
+    def test_a_full_load_restores_the_emptied_tablet_from_its_kept_copy
+      with_kept_rig do |workdir|
+        catalog = store_test_db
+        source = Nabu::Store::Source.create(
+          slug: "oracc", name: "ORACC", adapter_class: "Nabu::Adapters::Oracc", license_class: "open"
+        )
+        load = -> { Nabu::Store::Loader.new(db: catalog, source: source).load_from(conformance_adapter, workdir: workdir, full: true) }
+        load.call
+
+        row = catalog[:documents].where(urn: KEPT_URN).first
+        refute_nil row, "the emptied tablet must be in the catalogue"
+        assert row.fetch(:retired_upstream), "…labelled retired upstream"
+        refute row.fetch(:withdrawn)
+        passages = catalog[:passages].where(document_id: row.fetch(:id)).order(:sequence)
+        assert_equal ["#{KEPT_URN}:o.frg.1.1'", "#{KEPT_URN}:o.frg.1.2'",
+                      "#{KEPT_URN}:o.frg.1.3'", "#{KEPT_URN}:o.frg.1.4'"], passages.map(:urn)
+        assert_equal "x ik-ki-bu", passages.first.fetch(:text)
+        assert_equal "x ik ki bu", passages.first.fetch(:text_normalized)
+
+        counts = [catalog[:documents].count, catalog[:passages].count]
+        revisions = catalog[:documents].select_map(%i[urn revision]).sort
+        load.call
+        assert_equal counts, [catalog[:documents].count, catalog[:passages].count]
+        assert_equal revisions, catalog[:documents].select_map(%i[urn revision]).sort
+      end
+    end
+
+    # If upstream republishes the tablet, the live file wins and the kept
+    # copy goes quiet (superseded), as for any restored file; when the live
+    # file is empty again, the kept copy answers and the still-served English
+    # page aligns against it by its printed line labels.
+    def test_a_live_tablet_wins_over_its_kept_copy_and_the_english_page_follows_the_kept_copy
+      Dir.mktmpdir do |workdir|
+        FileUtils.cp_r(File.join(FIXTURES, "rimanum"), File.join(workdir, "rimanum"))
+        FileUtils.mkdir_p(File.join(workdir, "html-en"))
+        FileUtils.cp_r(File.join(FIXTURES, "html-en", "rimanum"), File.join(workdir, "html-en", "rimanum"))
+        adapter = conformance_adapter
+        live_ref = adapter.discover(workdir).find { |r| r.id == "urn:nabu:oracc:rimanum:P405432" }
+        kept = File.join(workdir, ".attic", "rimanum", "kept", "P405432.json")
+        live_urns = adapter.parse(live_ref).passages.map(&:urn)
+        write_kept_copy(kept, adapter.parse(live_ref), project: "rimanum", textid: "P405432")
+
+        superseded = []
+        refs = adapter.discover_with_attic(workdir, on_superseded: ->(ref) { superseded << ref.id })
+                      .to_h { |ref| [ref.id, ref] }
+        refute refs.fetch("urn:nabu:oracc:rimanum:P405432").metadata["retained"], "the live file wins"
+        assert_includes superseded, "urn:nabu:oracc:rimanum:P405432"
+
+        File.truncate(File.join(workdir, "rimanum", "corpusjson", "P405432.json"), 0)
+        refs = adapter.discover_with_attic(workdir).to_h { |ref| [ref.id, ref] }
+        tablet = refs.fetch("urn:nabu:oracc:rimanum:P405432")
+        assert tablet.metadata["retained"]
+        assert_equal live_urns, adapter.parse(tablet).passages.map(&:urn)
+        english = refs.fetch("urn:nabu:oracc:rimanum:P405432-en")
+        assert_equal File.expand_path(kept), english.metadata["corpusjson"]
+        assert english.metadata["retained"]
+        suffixes = adapter.parse(english).passages.map { |p| p.urn.delete_prefix("#{english.id}:") }
+        assert_equal %w[o.1 o.3 r.2 r.3], suffixes, "the English page aligns by its printed line labels"
+      end
+    end
+
+    def test_a_byte_copy_in_the_attic_wins_over_kept_rows_for_the_same_text
+      Dir.mktmpdir do |workdir|
+        FileUtils.cp_r(File.join(FIXTURES, "rimanum"), File.join(workdir, "rimanum"))
+        adapter = conformance_adapter
+        live = File.join(workdir, "rimanum", "corpusjson", "P405432.json")
+        attic = File.join(workdir, ".attic", "rimanum", "corpusjson", "P405432.json")
+        FileUtils.mkdir_p(File.dirname(attic))
+        FileUtils.cp(live, attic)
+        kept = File.join(workdir, ".attic", "rimanum", "kept", "P405432.json")
+        write_kept_copy(kept, adapter.parse(adapter.discover(workdir).find { |r| r.id.end_with?(":P405432") }),
+                        project: "rimanum", textid: "P405432")
+        File.truncate(live, 0)
+
+        refs = adapter.discover_with_attic(workdir).select { |ref| ref.id == "urn:nabu:oracc:rimanum:P405432" }
+        assert_equal [File.expand_path(attic)], refs.map(&:path), "upstream's bytes beat the catalogue's rows"
+      end
+    end
+
     def test_fetch_trips_the_mass_deletion_breaker_before_any_tree_change
       Dir.mktmpdir do |root|
         stub_project_zips(root)
@@ -1005,6 +1123,34 @@ module Adapters
     end
 
     # -- helpers ---------------------------------------------------------------
+
+    # A workdir holding the kept-copy rig: the emptied dcclt tree live, the
+    # kept copy in the attic (the fixture's attic/ lands as .attic/).
+    def with_kept_rig
+      Dir.mktmpdir do |workdir|
+        FileUtils.cp_r(File.join(KEPT_RIG, "dcclt"), File.join(workdir, "dcclt"))
+        FileUtils.cp_r(File.join(KEPT_RIG, "attic"), File.join(workdir, ".attic"))
+        yield workdir
+      end
+    end
+
+    # Writes +document+ in the kept-copy form (OraccKeptCopy), as the
+    # catalogue would hold it.
+    def write_kept_copy(path, document, project:, textid:)
+      FileUtils.mkdir_p(File.dirname(path))
+      data = {
+        "format" => Nabu::Adapters::OraccKeptCopy::FORMAT,
+        "kept_copy" => { "origin" => "catalogue of 2026-12-21" },
+        "project" => project, "textid" => textid,
+        "document" => { "urn" => document.urn, "title" => document.title, "language" => document.language,
+                        "license_override" => document.license_override, "metadata" => document.metadata },
+        "passages" => document.passages.map do |passage|
+          { "urn" => passage.urn, "sequence" => passage.sequence, "language" => passage.language,
+            "text" => passage.text, "annotations" => passage.annotations }
+        end
+      }
+      File.write(path, JSON.generate(data))
+    end
 
     LAST_MODIFIED = "Fri, 28 Jun 2024 12:46:36 GMT"
 
