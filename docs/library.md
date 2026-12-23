@@ -3552,7 +3552,9 @@ the canon, beside the Digital Pāḷi Dictionary; CC BY-NC 3.0.
 **Built, not yet fetched.** **`manroto`** — the Old Manchu Archive, the
 Manchu court's own chronicle of 1607–1636 (180 fascicles, 3,630 dated
 records, Möllendorff romanization); the host answered the download with a
-bot challenge on 2026-12-13. **`hawramani-lexicon`** — the classical Arabic
-dictionaries entry by entry (*Lisān al-ʿArab*, *Tāj al-ʿArūs*, the
-*Qāmūs*, the *Ṣiḥāḥ* and some thirty-five more), one shelf per work; a
-paced crawl of about ninety hours that has not been started.
+bot challenge on 2026-12-13.
+
+**`hawramani-lexicon`** — the classical Arabic dictionaries entry by entry
+(*Kitāb al-ʿAin*, the *Ṣiḥāḥ*, *Lisān al-ʿArab*, *Tāj al-ʿArūs* and some
+thirty-five more), one shelf per work, read beside Lane through `define`;
+the texts are in the public domain.
