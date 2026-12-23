@@ -1,4 +1,4 @@
-shuowen:   # 02-sources row 285
+shuowen:   # 02-sources row 293
   adapter: Nabu::Adapters::Shuowen
   adopted: "2026-10-21"
   group: signs  # the sign-restore sweep (nabu enable signs && nabu sync signs)

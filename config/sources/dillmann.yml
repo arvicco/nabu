@@ -1,4 +1,4 @@
-dillmann:   # P46-2, 02-sources row 124
+dillmann:   # P46-2, 02-sources row 126
   adapter: Nabu::Adapters::Dillmann
   adopted: "2026-07-26"
   axes: [ethiopic]

@@ -1,4 +1,4 @@
-wiktionary-ta:   # 02-sources row 283
+wiktionary-ta:   # 02-sources row 285
   adapter: Nabu::Adapters::WiktionaryTa
   adopted: "2026-10-21"
   requires: [wiktextract]   # reads its language from the wiktextract split

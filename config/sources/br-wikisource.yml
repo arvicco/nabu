@@ -1,4 +1,4 @@
-br-wikisource:   # P140, 02-sources row 287
+br-wikisource:   # P140, 02-sources row 301
   adapter: Nabu::Adapters::BrWikisource
   adopted: "2026-10-21"
   axes: [celtic]

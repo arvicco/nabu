@@ -1,4 +1,4 @@
-betamasaheft-manuscripts:   # 02-sources row 590
+betamasaheft-manuscripts:   # 02-sources row 593
   adapter: Nabu::Adapters::BetamasaheftManuscripts
   adopted: "2026-12-20"
   axes: [ethiopic]

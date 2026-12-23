@@ -1,4 +1,4 @@
-ntvmr:   # 02-sources row 434
+ntvmr:   # 02-sources row 437
   adapter: Nabu::Adapters::Ntvmr
   adopted: "2026-11-23"
   axes: [biblical]

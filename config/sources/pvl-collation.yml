@@ -1,4 +1,4 @@
-pvl-collation:   # 02-sources row 602
+pvl-collation:   # 02-sources row 605
   adapter: Nabu::Adapters::PvlCollation
   adopted: "2026-12-21"
   axes: [slavic]

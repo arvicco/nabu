@@ -1,4 +1,4 @@
-dharma-mdt:   # P118-4, 02-sources row 257
+dharma-mdt:   # P118-4, 02-sources row 259
   adapter: Nabu::Adapters::DharmaMdt
   adopted: "2026-10-11"
   axes: [indic]

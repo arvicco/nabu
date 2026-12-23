@@ -1,4 +1,4 @@
-lotsawa-house:   # 02-sources row 283
+lotsawa-house:   # 02-sources row 295
   adapter: Nabu::Adapters::LotsawaHouse
   adopted: "2026-10-21"
   axes: [tibetan, buddhist]

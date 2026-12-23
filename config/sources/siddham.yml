@@ -1,4 +1,4 @@
-siddham:   # P118-4, 02-sources row 256
+siddham:   # P118-4, 02-sources row 258
   adapter: Nabu::Adapters::Siddham
   adopted: "2026-10-11"
   axes: [indic, epigraphy]

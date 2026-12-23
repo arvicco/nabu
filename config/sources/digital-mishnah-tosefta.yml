@@ -1,4 +1,4 @@
-digital-mishnah-tosefta:   # 02-sources row 601
+digital-mishnah-tosefta:   # 02-sources row 603
   adapter: Nabu::Adapters::DigitalMishnahTosefta
   adopted: "2026-12-21"
   requires: [digital-mishnah]   # a parse-time read of the digital-mishnah clone (the

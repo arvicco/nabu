@@ -1,4 +1,4 @@
-noscemus:   # P160, 02-sources row 386
+noscemus:   # P160, 02-sources row 391
   adapter: Nabu::Adapters::Noscemus
   adopted: "2026-11-05"
   axes: [classical, romance]  # the croala/corpus-corporum precedent: the Latin continuum's early-modern side

@@ -1,4 +1,4 @@
-wiktionary-ml:   # 02-sources row 285
+wiktionary-ml:   # 02-sources row 287
   adapter: Nabu::Adapters::WiktionaryMl
   adopted: "2026-10-21"
   requires: [wiktextract]   # reads its language from the wiktextract split

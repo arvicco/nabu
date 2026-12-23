@@ -1,4 +1,4 @@
-wiktionary-dv:   # 02-sources row 288
+wiktionary-dv:   # 02-sources row 290
   adapter: Nabu::Adapters::WiktionaryDv
   adopted: "2026-10-21"
   requires: [wiktextract]   # reads its language from the wiktextract split

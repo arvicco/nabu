@@ -1,4 +1,4 @@
-wiktionary-pra:   # 02-sources row 287
+wiktionary-pra:   # 02-sources row 289
   adapter: Nabu::Adapters::WiktionaryPra
   adopted: "2026-10-21"
   requires: [wiktextract]   # reads its language from the wiktextract split

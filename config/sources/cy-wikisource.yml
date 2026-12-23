@@ -1,4 +1,4 @@
-cy-wikisource:   # P140, 02-sources row 284
+cy-wikisource:   # P140, 02-sources row 298
   adapter: Nabu::Adapters::CyWikisource
   adopted: "2026-10-21"
   axes: [celtic]

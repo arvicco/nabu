@@ -1,4 +1,4 @@
-betamasaheft-works:   # P46-2, 02-sources row 123
+betamasaheft-works:   # P46-2, 02-sources row 125
   adapter: Nabu::Adapters::BetamasaheftWorks
   adopted: "2026-07-26"
   # ethiopic: the shelf mints the axis (D46-c); biblical: it carries the Gǝʿǝz

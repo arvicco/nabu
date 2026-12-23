@@ -1,4 +1,4 @@
-old-serbian-diac:   # 02-sources row 601
+old-serbian-diac:   # 02-sources row 604
   adapter: Nabu::Adapters::OldSerbianDiac
   adopted: "2026-12-21"
   axes: [slavic]
