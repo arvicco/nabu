@@ -3542,14 +3542,16 @@ participate in the derivation digest — serving `show --segmented` and
 `search --words`), and `Nabu::VerbLemma` (xct/verb-lemma → define's
 Tibetan verb lane).
 
-Two of define's whole-file fallbacks — the Sanskrit form→lemma file
-(36 MB) and the LiLa lemma bank (`Nabu::Lila`, 72 MB of Turtle) — are
-also precompiled (`Nabu::Query::FormTables`): each is parsed once into an
-indexed table of `db/form-tables.sqlite3`, keyed by the resolver's own
-fold, and a lookup is one indexed read instead of a 5–10 s parse. The file
+Three of define's whole-file fallbacks — the Sanskrit form→lemma file
+(36 MB), the LiLa lemma bank (`Nabu::Lila`, 72 MB of Turtle) and the
+Tibetan verb table (`Nabu::VerbLemma`, whose Wylie shape gate admits any
+word in Latin letters, about 0.4 s a parse) — are also precompiled
+(`Nabu::Query::FormTables`): each is parsed once into an indexed table of
+`db/form-tables.sqlite3`, keyed by the resolver's own fold, and a lookup
+is one indexed read instead of a whole-file parse. The file
 is derived (f(canonical) only — no catalog read, no migration) and
 self-stamped: each lane's meta row records the derivation version, a
-digest of the shaping code (the builder, both resolvers, `normalize.rb`)
+digest of the shaping code (the builder, the three resolvers, `normalize.rb`)
 and the source file's size and modification time, and a reader serves a
 lane only while that identity matches the live one. An absent or stale
 lane falls back to the whole-file resolver and the card says so in one

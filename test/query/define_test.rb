@@ -804,7 +804,7 @@ module Query
 
     # -- the precompiled form tables (Query::FormTables) -------------------------
 
-    # A canonical tree carrying the two fixture files, and the table shelf
+    # A canonical tree carrying the three fixture files, and the table shelf
     # over it (built or not).
     def with_form_table_shelf(built:)
       Dir.mktmpdir do |dir|
@@ -812,7 +812,9 @@ module Query
         { File.join(Nabu::TestSupport.fixtures("nabu-data"), "san", "form-lemma", "form-lemma.csv") =>
             File.join(canonical, "nabu-data", "san", "form-lemma", "form-lemma.csv"),
           File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl") =>
-            File.join(canonical, "lila", "rdf", "lemmaBank.ttl") }.each do |from, to|
+            File.join(canonical, "lila", "rdf", "lemmaBank.ttl"),
+          File.join(Nabu::TestSupport.fixtures("nabu-data"), "xct", "verb-lemma", "verb-lemma.csv") =>
+            File.join(canonical, "nabu-data", "xct", "verb-lemma", "verb-lemma.csv") }.each do |from, to|
           FileUtils.mkdir_p(File.dirname(to))
           FileUtils.cp(from, to)
         end
@@ -823,10 +825,11 @@ module Query
       end
     end
 
-    # The built tables answer both fallbacks: no whole-file load, no hint.
+    # The built tables answer all three fallbacks: no whole-file load, no hint.
     def test_the_built_tables_answer_both_fallbacks_without_a_hint
       make_lat_entry("eclipsans")
       seed_san_stem_shelf
+      seed_bod_verb_shelf
       with_form_table_shelf(built: true) do |shelf|
         guarded = SimpleDelegator.new(shelf)
         def guarded.fallback(_lane) = raise "a built table never falls back to the whole file"
@@ -835,7 +838,18 @@ module Query
         lat = define.lookup("eclypsans")
         assert_equal ["eclypsans → eclipsans"], lat.entries.map(&:via_lila)
         assert_equal ["urn:nabu:dict:san-stems:tapas"], define.lookup("tapasā", lang: "san").entries.map(&:urn)
+        assert_equal ["urn:nabu:dict:bod-verbs:འགྲོ"], define.lookup("ཕྱིན", lang: "bod").entries.map(&:urn),
+                     "the Tibetan verb lane answers from its table"
         assert_empty lat.hints
+      end
+    end
+
+    # A word in Latin letters reaches the Tibetan verb lane (Wylie shape):
+    # unbuilt, it reads the verb file whole and says so like the others.
+    def test_an_unbuilt_verb_table_falls_back_to_the_whole_file_with_a_hint
+      with_form_table_shelf(built: false) do |shelf|
+        lookup = Nabu::Query::Define.new(catalog: @catalog, form_tables: shelf).lookup("zorblaxquint")
+        assert_includes lookup.hints, Nabu::Query::FormTables.fallback_hint("xct", :unbuilt)
       end
     end
 

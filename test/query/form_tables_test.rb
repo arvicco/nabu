@@ -13,6 +13,7 @@ class FormTablesTest < Minitest::Test
   TABLES = Nabu::Query::FormTables
   SAN_FIXTURE = File.join(Nabu::TestSupport.fixtures("nabu-data"), "san", "form-lemma", "form-lemma.csv")
   LAT_FIXTURE = File.join(Nabu::TestSupport.fixtures("lila"), "rdf", "lemmaBank.ttl")
+  XCT_FIXTURE = File.join(Nabu::TestSupport.fixtures("nabu-data"), "xct", "verb-lemma", "verb-lemma.csv")
 
   def setup
     @dir = Dir.mktmpdir
@@ -20,6 +21,7 @@ class FormTablesTest < Minitest::Test
     @path = File.join(@dir, "db", TABLES::FILENAME)
     place(SAN_FIXTURE, File.join(@canonical, "nabu-data", "san", "form-lemma", "form-lemma.csv"))
     place(LAT_FIXTURE, File.join(@canonical, "lila", "rdf", "lemmaBank.ttl"))
+    place(XCT_FIXTURE, File.join(@canonical, "nabu-data", "xct", "verb-lemma", "verb-lemma.csv"))
   end
 
   def teardown
@@ -63,6 +65,20 @@ class FormTablesTest < Minitest::Test
     assert_empty table.lookup("thisisnotalatinlemma")
   end
 
+  # The Tibetan verb table: every folded stem variant answers the same
+  # candidates in the same order, typed in Tibetan script or in Wylie.
+  def test_the_tibetan_lane_answers_exactly_what_the_resolver_answers
+    build!
+    memory = Nabu::VerbLemma.load(Nabu::TestSupport.fixtures("nabu-data"))
+    table = resolver("xct")
+    keys = Nabu::VerbLemma.build_index(XCT_FIXTURE).keys
+    refute_empty keys
+    keys.each { |key| assert_equal memory.lookup(key), table.lookup(key), "xct key #{key.inspect}" }
+    refute_empty table.lookup("བཀོངས")
+    assert_equal table.lookup("བཀོངས"), table.lookup("bkongs"), "script and Wylie reach one key"
+    assert_empty table.lookup("zzzz")
+  end
+
   def test_the_build_reports_keys_and_postings_per_lane
     built = build!
     assert_equal :built, built["san"][:state]
@@ -70,6 +86,9 @@ class FormTablesTest < Minitest::Test
     assert_equal Nabu::FormLemma.build_index(SAN_FIXTURE).values.sum(&:size), built["san"][:postings]
     assert_equal :built, built["lat"][:state]
     assert_equal Nabu::Lila.load(LAT_FIXTURE).size, built["lat"][:keys]
+    assert_equal :built, built["xct"][:state]
+    assert_equal Nabu::VerbLemma.build_index(XCT_FIXTURE).size, built["xct"][:keys]
+    assert_equal Nabu::VerbLemma.build_index(XCT_FIXTURE).values.sum(&:size), built["xct"][:postings]
   end
 
   # --- identity: a lane is served only while it describes its source --------
@@ -135,16 +154,17 @@ class FormTablesTest < Minitest::Test
     assert_equal ["lat"], built.keys
     assert_equal :fresh, status("lat")
     assert_equal :unbuilt, status("san")
-    assert_equal ["san"], TABLES.refresh_for_slug!("nabu-data", path: @path, canonical_dir: @canonical).keys
+    assert_equal %w[san xct], TABLES.refresh_for_slug!("nabu-data", path: @path, canonical_dir: @canonical).keys
   end
 
   def test_the_summary_line_names_each_lane_and_what_happened
-    ticks = [0.0, 1.5, 2.0, 2.25].each
+    ticks = [0.0, 1.5, 2.0, 2.25, 3.0, 3.5].each
     line = TABLES.summary_line(build!(clock: -> { ticks.next }))
     keys = Nabu::FormLemma.build_index(SAN_FIXTURE).size
     assert_match(%r{\Aform tables: san built #{keys} keys / \d+ postings in 1\.5 s · lat built \d+ keys}, line)
+    assert_match(%r{ · xct built \d+ keys / \d+ postings in 0\.5 s\z}, line)
     FileUtils.rm_rf(File.join(@canonical, "lila"))
-    assert_match(/san kept #{keys} keys .* · lat no source file\z/, TABLES.summary_line(build!))
+    assert_match(/san kept #{keys} keys .* · lat no source file · xct kept /, TABLES.summary_line(build!))
   end
 
   # --- the fallback hint ---------------------------------------------------------
@@ -154,5 +174,7 @@ class FormTablesTest < Minitest::Test
     assert_match(/Latin form table .* is not built — this lookup read the LiLa dump whole; /, hint)
     assert_match(/`bundle exec rake builders:form_tables` builds it\z/, hint)
     assert_match(/Sanskrit form→lemma table is stale/, TABLES.fallback_hint("san", :stale))
+    assert_match(/Tibetan verb table is not built — this lookup read the nabu-data verb-lemma file whole/,
+                 TABLES.fallback_hint("xct", :unbuilt))
   end
 end

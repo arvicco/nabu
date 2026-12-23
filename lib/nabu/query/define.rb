@@ -183,8 +183,8 @@ module Nabu
       # every citation's scan nil, byte-identical to before.
       # +ranking+ is the Query::DefineRanking rule (the project's
       # config/define_ranking.yml by default).
-      # +form_tables+ is the Query::FormTables shelf the :auto +lila+ and
-      # +form_lemma+ resolve through: a fresh precompiled lane answers by
+      # +form_tables+ is the Query::FormTables shelf the :auto +lila+,
+      # +form_lemma+ and +verb_lemma+ resolve through: a fresh precompiled lane answers by
       # one indexed read; an absent or stale one falls back to the
       # whole-file resolver and leaves a hint on the Lookup. :auto reads the
       # instance's shelf; nil keeps the whole-file path (no hint).
@@ -747,11 +747,13 @@ module Nabu
       end
 
       # Feature-detect + memoize the table (:auto → canonical/nabu-data;
-      # absent tree is nil, the lila/form_lemma contract).
+      # absent tree is nil, the lila/form_lemma contract), through the
+      # precompiled lane when it is fresh: the Wylie shape gate admits any
+      # word in Latin letters, so the whole-file read cost every such query.
       def verb_lemma
         return @verb_lemma unless @verb_lemma == :auto
 
-        @verb_lemma = Nabu::VerbLemma.load_default
+        @verb_lemma = tabled(Nabu::VerbLemma::LANGUAGE) { Nabu::VerbLemma.load_default }
       end
 
       # -- resolution --------------------------------------------------------------

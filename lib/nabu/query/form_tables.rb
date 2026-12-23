@@ -10,16 +10,20 @@ require_relative "../config"
 require_relative "../store"
 require_relative "../normalize"
 require_relative "../form_lemma"
+require_relative "../verb_lemma"
 require_relative "../lila"
 
 module Nabu
   module Query
-    # The precompiled form tables behind `define`'s two whole-file
+    # The precompiled form tables behind `define`'s three whole-file
     # fallbacks: the Sanskrit form→lemma expansion (Nabu::FormLemma, read
-    # off canonical/nabu-data's 36 MB form-lemma.csv) and the Latin
+    # off canonical/nabu-data's 36 MB form-lemma.csv), the Latin
     # variant-form fallback (Nabu::Lila, read off canonical/lila's 72 MB
-    # Turtle dump). Each fallback parsed its whole file on every call that
-    # reached it — 5 to 10 s a lookup, and both on a Latin-script miss.
+    # Turtle dump) and the Tibetan verb stem→lemma expansion
+    # (Nabu::VerbLemma, nabu-data's verb-lemma.csv). Each fallback parsed
+    # its whole file on every call that reached it — 5 to 10 s a lookup for
+    # the first two, about 0.4 s for the verb table, which any word typed in
+    # Latin letters reached (its Wylie shape gate admits plain ASCII).
     # Here each lane is parsed ONCE into an indexed table of
     # db/form-tables.sqlite3, keyed by the same house fold the resolver
     # indexes under, and a lookup is one indexed read.
@@ -31,8 +35,8 @@ module Nabu
     # their own derived file beside the catalog (no migration, nothing in
     # the fulltext file the index rebuild drops) and carry their own
     # identity: per lane, the meta row records the derivation VERSION, a
-    # digest of the code that shapes the rows (this file, the two resolvers
-    # and the fold rules in normalize.rb) and the source file's size and
+    # digest of the code that shapes the rows (this file, the three
+    # resolvers and the fold rules in normalize.rb) and the source file's size and
     # modification time. A reader compares that identity against the live
     # one (a stat and a few small-file digests) and uses a lane only when
     # it matches; an absent, unbuilt or stale lane answers nil and the
@@ -52,7 +56,8 @@ module Nabu
     # subclass), and each reader returns the resolver's own value objects
     # in the resolver's own order — FormLemma::Candidate by count
     # descending, then lemma, then id; Lila::Record deduplicated by IRI and
-    # ordered by form, then IRI. The test pins the two against each other
+    # ordered by form, then IRI; VerbLemma::Candidate by lemma, tense order,
+    # then analysis source. The test pins each pair against each other
     # over every key of the fixture files.
     module FormTables
       FILENAME = Nabu::Config::FORM_TABLES_DB_FILENAME
@@ -65,6 +70,7 @@ module Nabu
       CODE_FILES = [
         __FILE__,
         File.expand_path("../form_lemma.rb", __dir__),
+        File.expand_path("../verb_lemma.rb", __dir__),
         File.expand_path("../lila.rb", __dir__),
         File.expand_path("../normalize.rb", __dir__)
       ].freeze
@@ -84,7 +90,9 @@ module Nabu
         "san" => Lane.new(key: "san", table: :san_form_lemma, name: "Sanskrit form→lemma table",
                           fallback: "read the nabu-data form-lemma file whole"),
         "lat" => Lane.new(key: "lat", table: :lat_lila_forms, name: "Latin form table (LiLa)",
-                          fallback: "read the LiLa dump whole")
+                          fallback: "read the LiLa dump whole"),
+        "xct" => Lane.new(key: "xct", table: :xct_verb_lemma, name: "Tibetan verb table",
+                          fallback: "read the nabu-data verb-lemma file whole")
       }.freeze
 
       # The reader's handle on one instance: the table file and the
@@ -97,7 +105,11 @@ module Nabu
 
         def fallback(lane)
           source = FormTables.source_path(lane, canonical_dir) or return nil
-          lane == "san" ? FormLemma.load(File.join(canonical_dir, FormLemma::SLUG)) : Lila.load(source)
+          case lane
+          when "san" then FormLemma.load(File.join(canonical_dir, FormLemma::SLUG))
+          when "xct" then VerbLemma.load(File.join(canonical_dir, VerbLemma::SLUG))
+          else Lila.load(source)
+          end
         end
       end
 
@@ -120,6 +132,7 @@ module Nabu
         candidates =
           case lane
           when "san" then [File.join(canonical_dir, FormLemma::SLUG, FormLemma::DATASET_FILE)]
+          when "xct" then [File.join(canonical_dir, VerbLemma::SLUG, VerbLemma::DATASET_FILE)]
           when "lat"
             dir = File.join(canonical_dir, "lila")
             [File.join(dir, "rdf", "lemmaBank.ttl"), File.join(dir, "lemmaBank.ttl")]
@@ -129,7 +142,7 @@ module Nabu
       end
 
       # The source slug whose sync moves a lane's file.
-      SLUG_LANES = { FormLemma::SLUG => %w[san], "lila" => %w[lat] }.freeze
+      SLUG_LANES = { FormLemma::SLUG => %w[san xct], "lila" => %w[lat] }.freeze
 
       # -- identity -----------------------------------------------------------
 
@@ -165,7 +178,11 @@ module Nabu
       def resolver(lane, path:, canonical_dir:)
         return nil unless status(lane, path: path, canonical_dir: canonical_dir) == :fresh
 
-        lane == "san" ? SanskritResolver.new(path) : LatinResolver.new(path)
+        case lane
+        when "san" then SanskritResolver.new(path)
+        when "xct" then TibetanVerbResolver.new(path)
+        else LatinResolver.new(path)
+        end
       end
 
       # The honest line a caller prints when a lane was not usable and the
@@ -227,6 +244,21 @@ module Nabu
         end
       end
 
+      # Tibetan: VerbLemma::Candidate values for a queried tense stem.
+      class TibetanVerbResolver
+        def initialize(path)
+          @path = path
+        end
+
+        def lookup(form)
+          rows = FormTables.with_db(@path, readonly: true) do |db|
+            db[:xct_verb_lemma].where(key: VerbLemma.fold(form)).select_map(%i[lemma tense analysis_source])
+          end
+          rows.map { |lemma, tense, source| VerbLemma::Candidate.new(lemma:, tense:, analysis_source: source) }
+              .sort_by { |c| [c.lemma, VerbLemma::TENSES.index(c.tense), c.analysis_source.to_s] }
+        end
+      end
+
       # -- build ---------------------------------------------------------------
 
       # Build every lane whose identity moved (all of them with +force+).
@@ -282,7 +314,11 @@ module Nabu
       # lane or the new one, never a half-written table.
       def build_lane!(path, lane, source)
         live = identity(source)
-        rows = lane == "san" ? san_rows(source) : lat_rows(source)
+        rows = case lane
+               when "san" then san_rows(source)
+               when "xct" then xct_rows(source)
+               else lat_rows(source)
+               end
         table = LANES.fetch(lane).table
         side = :"#{table}_building"
         keys = 0
@@ -297,7 +333,7 @@ module Nabu
             rows.each do |key, entries|
               keys += 1
               postings += entries.size
-              entries.each { |entry| pending << row_hash(key, entry) }
+              entries.each { |entry| pending << row_hash(lane, key, entry) }
               next if pending.size < BATCH_SIZE
 
               db[side].multi_insert(pending)
@@ -331,6 +367,11 @@ module Nabu
         end
       end
 
+      # folded stem => [[lemma, tense, analysis_source], ...]
+      def xct_rows(source)
+        VerbLemma.build_index(source).lazy.map { |key, triples| [key, triples.keys] }
+      end
+
       # folded form => [Lila::Record, ...] (deduplicated by IRI per key).
       def lat_rows(source)
         index = File.open(source, "r:UTF-8") { |io| LilaIndex.from_lines(io) }.index
@@ -349,13 +390,21 @@ module Nabu
       end
 
       def create_lane_table(db, table, lane)
-        if lane == "san"
+        case lane
+        when "san"
           db.create_table(table) do
             String :key, null: false
             String :lemma
             String :lemma_id
             String :pos
             Integer :count, null: false
+          end
+        when "xct"
+          db.create_table(table) do
+            String :key, null: false
+            String :lemma, null: false
+            String :tense, null: false
+            String :analysis_source
           end
         else
           db.create_table(table) do
@@ -369,11 +418,16 @@ module Nabu
         end
       end
 
-      # One table row: a Lila::Record (lat) or [lemma, lemma_id, pos, count] (san).
-      def row_hash(key, entry)
-        if entry.is_a?(Lila::Record)
+      # One table row: a Lila::Record (lat), [lemma, lemma_id, pos, count]
+      # (san) or [lemma, tense, analysis_source] (xct).
+      def row_hash(lane, key, entry)
+        case lane
+        when "lat"
           { key: key, lila_id: entry.lila_id, form: entry.form, pos: entry.pos,
             variants: JSON.generate(entry.variants), hypolemma: entry.hypolemma ? 1 : 0 }
+        when "xct"
+          lemma, tense, source = entry
+          { key: key, lemma: lemma, tense: tense, analysis_source: source }
         else
           lemma, lemma_id, pos, count = entry
           { key: key, lemma: lemma, lemma_id: lemma_id, pos: pos, count: count }
