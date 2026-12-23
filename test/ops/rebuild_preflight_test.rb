@@ -93,6 +93,63 @@ class RebuildPreflightTest < Minitest::Test
     assert_includes lines, "      #{'load pap'.ljust(34)} ~1m"
   end
 
+  # A sync that loaded at least the whole of what the last rebuild loaded
+  # AFTER that rebuild is the source's latest FULL load, and it prices the
+  # next rebuild's load — the 2026-12-21 rebuild priced wellcome at 12m25s
+  # from its 2026-11-24 rebuild row (4,772 documents) though a sync had
+  # since loaded 21,242 new documents (26,014 in all) in 1h06m; the load
+  # took 1h11m. A sync that changed less (a no-change re-sync, a crawl's
+  # small slice) is not a full load and never prices it.
+  def sync_load(slug, seconds:, rows:, at:, added:, updated: 0)
+    Nabu::Store::StageTimings.record!(@ledger, kind: "sync", scope: slug, stage: "load", seconds: seconds,
+                                               rows: rows, at: at.getlocal)
+    @ledger[:runs].insert(source_slug: slug, kind: "sync", started_at: (at - 60).getlocal,
+                          finished_at: (at + 600).getlocal, added: added, updated: updated, status: "succeeded")
+  end
+
+  def test_a_later_full_sync_load_prices_the_source_over_an_older_rebuild_row
+    Nabu::Store::StageTimings.record!(@ledger, kind: "rebuild", scope: "wellcome", stage: "load", seconds: 745,
+                                               rows: 4_772, at: T0.getlocal)
+    sync_load("wellcome", seconds: 3_966, rows: 26_014, at: T0 + (14 * 86_400), added: 21_242)
+    sync_load("wellcome", seconds: 40, rows: 26_014, at: T0 + (15 * 86_400), added: 57) # a crawl slice
+
+    stage = preflight(slugs: %w[wellcome]).forecast.stages.first
+    assert_in_delta 3_966.0, stage.seconds, 0.001
+    assert_equal :full_sync, stage.basis
+    lines = P.render(preflight(slugs: %w[wellcome]).report)
+    assert_match(/1 priced from a later full sync load/, lines[1])
+    assert_includes lines, "      #{'load wellcome'.ljust(34)} ~1h06m (full sync load 2026-12-04)"
+  end
+
+  def test_a_partial_sync_or_one_before_the_rebuild_row_leaves_the_rebuild_price
+    Nabu::Store::StageTimings.record!(@ledger, kind: "rebuild", scope: "tlhdig", stage: "load", seconds: 53,
+                                               rows: 23_486, at: T0.getlocal)
+    sync_load("tlhdig", seconds: 9_000, rows: 23_486, at: T0 - 86_400, added: 23_486) # before the rebuild row
+    sync_load("tlhdig", seconds: 44, rows: 23_486, at: T0 + 86_400, added: 0, updated: 10) # a no-change re-sync
+
+    stage = preflight(slugs: %w[tlhdig]).forecast.stages.first
+    assert_in_delta 53.0, stage.seconds, 0.001
+    assert_equal :rebuild, stage.basis
+
+    sync_load("tlhdig", seconds: 91, rows: 25_287, at: T0 + (2 * 86_400), added: 1_806, updated: 23_481)
+    stage = preflight(slugs: %w[tlhdig]).forecast.stages.first
+    assert_in_delta 91.0, stage.seconds, 0.001, "a full re-parse after the rebuild row is the latest full load"
+  end
+
+  # The watcher's OVERRUN line and the log's stage line read the stage's
+  # announced estimate: the preflight hands out the SAME figure it priced.
+  def test_the_load_estimate_handed_to_the_run_is_the_preflight_price
+    Nabu::Store::StageTimings.record!(@ledger, kind: "rebuild", scope: "wellcome", stage: "load", seconds: 745,
+                                               rows: 4_772, at: T0.getlocal)
+    sync_load("wellcome", seconds: 3_966, rows: 26_014, at: T0 + (14 * 86_400), added: 21_242)
+
+    etas = preflight(slugs: %w[wellcome cdli]).forecast.load_etas
+    assert_equal ["wellcome"], etas.keys, "an unpriced load hands out nothing (the run's own estimate stands)"
+    assert_in_delta 3_966.0, etas["wellcome"].seconds, 0.001
+    assert_equal 26_014, etas["wellcome"].basis_rows
+    assert_predicate etas["wellcome"], :real?
+  end
+
   def test_the_last_completed_full_run_is_the_wall_time_cross_check
     full = Nabu::Store::RebuildRuns.start!(@ledger, mode: "full", planned_stages: [], git_sha: "a", pid: 1, at: T0)
     Nabu::Store::RebuildRuns.complete!(@ledger, full, at: T0 + 7_200)
