@@ -1,0 +1,20 @@
+giellalt-dicts:
+  adapter: Nabu::Adapters::GiellaltDicts
+  adopted: "2026-12-23"
+  axes: [baltic]   # the Finnic sources' current desk (vks, vakk); moves with the Uralic desk
+  wired: false     # until the first real sync is verified
+  sync_policy: manual
+  # The GiellaLT dictionaries of the small Finnic languages (UiT
+  # Giellatekno/Divvun, github.com/giellalt; each repository's LICENSE
+  # file CC BY 4.0, README "The content is licensed under the CC-BY-4.0
+  # license."): the library's first dictionaries of Livonian, Votic,
+  # Veps and Livvi. One shelf per repository — giellalt-lav-liv and
+  # giellalt-fin-liv (liv, keyed by the Livonian word), giellalt-vot-rus
+  # (vot), giellalt-olo-rus (olo), and the Russian-headed
+  # giellalt-rus-vot, giellalt-rus-vep, giellalt-rus-olo (rus, upstream's
+  # direction). FETCH: one sparse GitFetch per repository into
+  # canonical/giellalt-dicts/<repo>/ (src/*.xml, inc/*.xml, LICENSE,
+  # README), one breaker over all; seven repositories, ~20 MB of XML.
+  # EXPECTED FIRST SYNC (census 2026-12-23): 64,169 entries in 72 files —
+  # lav-liv 11,165 · fin-liv 17,708 · vot-rus 987 · rus-vot 984 ·
+  # rus-vep 2,191 · olo-rus 13,384 · rus-olo 17,750; 0 skipped.

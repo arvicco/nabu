@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE r SYSTEM "../dtd/finliv.dtd">
+<r xml:lang="fin" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xmlns:xs="http://www.w3.org/2001/XMLSchema"
+   xmlns:hfp="http://www.w3.org/2001/XMLSchema-hasFacetAndProperty"
+   xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
+  <e>
+    <lg>
+      <l pos="N">-takainen</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_PUʼNNI" pos="N">-taʼggi</t>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">-taus</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_PUʼNNI" pos="N">-taʼggi</t>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">apotti</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_ĀIGAST" pos="N">abat</t>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">peite</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_KEP" pos="N">dek</t>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">vaippa</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <tCtn>
+          <t Contlex="N_KEP" pos="N">dek</t>
+
+          <re>vaatekappale</re>
+        </tCtn>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">aluksen kansi</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_KEP" pos="N">dek</t>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">kansi</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_KEP" pos="N">dek</t>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">piki</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_IRM" pos="N">drīv</t>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">tiiviste</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_IRM" pos="N">drīv</t>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">pikeäminen</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <tCtn>
+          <t Contlex="N_IRM" pos="N">drīv</t>
+
+          <re>laivat, veneet</re>
+        </tCtn>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">tiivistäminen</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <tCtn>
+          <t Contlex="N_IRM" pos="N">drīv</t>
+
+          <re>laivat, veneet</re>
+        </tCtn>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">peite</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_TUP" pos="N">kat</t>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">kansi</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_KǬŅTŠ" pos="N">kǭņtš</t>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">piki</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_KEP" pos="N">pik</t>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">vaippa</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <tCtn>
+          <t Contlex="N_TŪĻI" pos="N">villi</t>
+
+          <re>vaatekappale</re>
+        </tCtn>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">vaippa</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <tCtn>
+          <t Contlex="N_KǬRAND" pos="N">villikrīzdag</t>
+
+          <re>vaatekappale</re>
+        </tCtn>
+      </tg>
+    </mg>
+  </e>
+<e>
+    <lg>
+      <l pos="N">tiiviste</l>
+
+      <stg>
+        <st/>
+      </stg>
+    </lg>
+
+    <mg>
+      <tg xml:lang="liv">
+        <t Contlex="N_ANALĪZ" pos="N">kontsentrāt</t>
+      </tg>
+    </mg>
+  </e>
+</r>

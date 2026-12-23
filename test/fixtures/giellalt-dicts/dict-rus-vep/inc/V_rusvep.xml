@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<r xsi:noNamespaceSchemaLocation="../myv/script/dict.xsd"
+   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+   xmlns:xs="http://www.w3.org/2001/XMLSchema"
+   xmlns:hfp="http://www.w3.org/2001/XMLSchema-hasFacetAndProperty"
+   xmlns:fn="http://www.w3.org/2005/02/xpath-functions">
+<e><lg><l>аукать</l><stg><st></st></stg></lg><pos>V</pos><mg><tg xml:lang="vep"><t> ol’ot|ada (-ab, -i)</t><t>ukai|da (-b)</t><t>ukut|ada (-ab, -i)</t></tg></mg></e>
+<e><lg><l>ахнуть</l><stg><st></st></stg></lg><pos>V</pos><mg><tg xml:lang="vep"><t> ahk|ta (-ab, -i)</t></tg></mg></e>
+<e><lg><l>бегать</l><stg><st></st></stg></lg><pos>V</pos><mg><tg xml:lang="vep"><t> jokse|ta (-ndab, -nzi);<i> (трусцой) </i>hečkut|ada (-ab, -i)</t></tg><xg><x>бегать взад и вперёд</x><xt> jokseta edestagas [jokseta sinnä-tänna]</xt></xg></mg></e>
+<e><lg><l>белеть</l><stg><st></st></stg></lg><pos>V</pos><mg><tg xml:lang="vep"><t> vaugišt|ada (-ab, -i); <i>(становиться белым)</i> vaugištu|da (-b, -i)</t></tg></mg></e>
+</r>
