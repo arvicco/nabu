@@ -4326,11 +4326,13 @@ and exits non-zero when a run that should be live (recorded running or
 stopping) reads died, stalled or overrun; a died card closed with `nabu
 runs stop` no longer counts.
 
-**Who starts: the owner, or the loop under an approval in force (owner
-rulings 2026-11-29 and 2026-12-23).** The rule is one predicate,
-`LongRuns.may_start?`: the owner always; the loop only under a matching
-approval in force. The rake trickle start is the same start
-(`Control#start!`) and asks the same rule.
+**Who starts: the owner, the owner's yes to a run request, or the loop
+under an answered request (owner rulings 2026-11-29 and 2026-12-23).** The
+rule is one predicate, `LongRuns.may_start?`: the owner always; the loop
+only under a matching request the owner answered yes. The rake trickle
+start is the same start (`Control#start!`) and asks the same rule. The
+owner's yes is itself a start: `bin/nabu yes NAME` records the answer and
+starts the job at once (*The owner's yes acts*, below).
 
 *Who is calling* (`RunCards.started_by`). A command counts as the owner's
 only when it is typed at a terminal — its standard input is one (the
@@ -4343,11 +4345,12 @@ stated plainly: this stops slips, not a program that fakes a terminal on
 purpose. Every starter that runs without a terminal, and how it stays
 allowed:
 
-- *The detached child of `runs start` (a load or a command kind,
-  `LongRuns.load_main` / `run_main`)*: never asks. Its card was primed by
-  the starter with `started_by` and the approval before the spawn; the
-  child takes the card (`Recorder#adopt!`) and holds the run to the
-  approval handed in its arguments.
+- *The detached child of `runs start` or `yes` (a load or a command kind,
+  `LongRuns.load_main` / `run_main`; a basket's chain, `chain_main`)*:
+  never asks. Its card was primed by the starter with `started_by` and the
+  request before the spawn; the child (`LongRuns.begin_child`) waits its
+  turn when told to (`--wait`), takes the card (`Recorder#adopt!`) and
+  holds the run to the request handed in its arguments.
 - *The detached crawl child (`Trickle.child_main`)*: never asks. The
   starter (`owner` / `loop`) rides its spawn arguments beside the approval
   (`Trickle.spawn_runner`); its card records that starter, and a spawn that
@@ -4406,7 +4409,11 @@ run card's result line). Four STATES and seven OUTCOMES:
 - *asked* — the loop filed it (`request!`); an open card of the same kind
   and scope is named instead of a second.
 - *answered* — the owner's `bin/nabu yes NAME` (owner-only, at a
-  terminal); `--hours` etc. replace the asked limit.
+  terminal); `--hours` etc. replace the asked limit. The same command
+  starts the job, so a card reads answered only for the seconds before its
+  child begins, while it waits its turn behind a live writer, or when its
+  start was refused (the refusal printed; the loop's next start of that
+  kind and scope runs under it).
 - *running* — a run began under it (`begin_run!`); a run that died may be
   restarted under it, charged as before.
 - *ended* — `succeeded` (the run ended finished, exit 0; a crawl only when
@@ -4426,6 +4433,76 @@ an earlier number (all digits, for one release, the name printed back),
 the card named exactly so in a state the verb applies to, the one open
 card of that base (`tlhdig` → `tlhdig-4`), a basket's items, else a
 refusal listing the candidates — never a guess.
+
+*The owner's yes acts* (`lib/nabu/cli/answers.rb`,
+`LongRuns::Control#start_answered!` / `#start_basket!`). `yes` and `no` are
+the owner's alone: the rule is `RunCards.started_by` (a terminal, and no
+`NABU_RUN_BY=loop`), checked before anything is read, and a caller without
+one is refused with one sentence (`yes refused — only the owner answers —
+…`). `bin/nabu yes NAME` resolves NAME over the asked, answered and running
+cards, answers each asked one (`answer_yes!`), and starts the job at once
+through the kind's OWN start — `start_load`, `start_command` or
+`start_crawl` — with the card as its approval. The owner shortcut of
+`authorize!` (which leaves an owner's run unguarded and uncharged) is NOT
+taken: the Guard holds the run to the card's limit and the run is charged
+to it; the run card records `started_by: owner` and names the request. The
+answer prints three lines — `skvr: started (pid N) — sync skvr
+--parse-only; estimate ~33m, limit 1h45m`, the log path, and "the alarm
+rings when it ends; the outcome is written on the register (stop:
+bin/nabu no skvr)" — after watching up to `BEGIN_WAIT` (10 s) for the
+child's run to begin under the card, so "running" is read, not assumed (a
+child slower than that is said in a note line).
+
+- *Queued behind a live writer.* Where the overlap table would queue the
+  run behind a live catalog writer (whose write lock would otherwise hold
+  it with its clock running) or refuse it beside a rebuild or a sibling on
+  the same side store, the answer does not refuse: the run card is primed
+  queued with the note "waits behind load lnb-newspapers (pid N)", the
+  child is spawned with `--wait`, and the answer prints one line,
+  `skvr: answered yes — queued behind load lnb-newspapers (pid N); it
+  starts by itself when that ends`, and the log path. The child
+  (`LongRuns.await_turn`) asks the table every `WAIT_POLL` (30 s) BEFORE
+  its Guard begins, so the wait spends none of the limit; once nothing is
+  in the way it takes its card and begins. A `no` meanwhile (the card
+  ended) cancels the queued run card at the next ask; `runs stop ID` of
+  the queued card cancels it too. Two answers queued behind the same
+  writer may both begin when it ends — the catalog write lock then
+  serialises them, the second's clock running; answer a basket instead.
+- *A refused start* (a suspended or parked crawl, an unknown source, a
+  live run already under the card, a price past the hours left) leaves the
+  answer standing, prints why, and exits 1.
+- *A basket.* `yes BASKET` answers every asked item (`--except NAMES`
+  leaves items asked) and runs the non-crawl items in SERIES in one
+  detached chain child (`LongRuns.chain_main`, `LongRuns::Chain`): each
+  item has its own run card (queued and primed at the answer, noted
+  "waits its turn in basket …"), its own turn, Guard, limit (per item,
+  never pooled) and outcome; an item answered `no` before its turn is
+  skipped and its run card cancelled; a failed item does not stop the
+  chain; a stop of the chain stops the item in flight and cancels the
+  rest. The chain's log (`local/runs/basket-<name>-<time>.log`) ends with
+  one line per item and the alarm, which rings ONCE, at the chain's end.
+  A crawl item starts beside the chain as its own crawl.
+- *A death.* A child that dies leaves its card `running` (its run entry
+  open, its pid gone). `yes NAME` on such a card — or the loop's next
+  `runs start` of that kind and scope — starts it again under the same
+  card: `begin_run!` settles the died run (charged its last recorded time
+  plus one `TICK`) and the new run gets what is left. `yes` on a card
+  whose run is alive says so and starts nothing.
+- *The end of the run.* `StepRun#close` writes the outcome through the
+  Guard (`Guard#finish!` → `end_run!`: `ended_at`, the outcome from the
+  ending and exit status, `used`, the run card's `result`; the register
+  re-rendered), finishes the run card, and then rings the owner's alarm
+  (`OwnerAlarm.for(local_dir).ring!`, the box's `alarm.command`; its
+  `ALARM` line in the log — no command set says "nothing rang") once,
+  whenever the run was under a request. A crawl under a request writes the
+  same outcome at `Trickle::Runner#finish!` and rings once at EVERY end —
+  its cone's end, a limit, a stop, a give-up — never for a crawl under no
+  request or a begin its request refused.
+- *No.* `bin/nabu no NAME` (a basket: every open item) records `refused`
+  on an asked card and `cancelled` on an answered or running one, with the
+  owner's words (`--words`; default the command as typed); a live run
+  stops at its next guard check, within one `TICK`; a run waiting its turn
+  never starts. One sentence per card: the card's `on_no` for a refusal.
 
 *The register* (`Nabu::Ops::RunRequests`, one renderer): every write that
 changes a state (filing, an answer, a run's first begin, its end, a
