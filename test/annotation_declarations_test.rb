@@ -65,7 +65,10 @@ class AnnotationDeclarationsTest < Minitest::Test
     "erab" => { "normalized" => [:passage, nil, "Kui on rehepeksijalle,"],
                 "notes" => ["et", nil, "*1 Tundub, et see märk on üleskirjutajale tähendanud sõna \"peale\"."] },
     "hgds" => { "normalized" => [:passage, nil, "mely keserűség leszen teneked az holnapi nap"] },
-    "omagyar" => { "normalized" => [:passage, nil, "látjátok feleim szemetekkel"] }
+    "omagyar" => { "normalized" => [:passage, nil, "látjátok feleim szemetekkel"] },
+    "nytud-uralic" => { "ipa" => [:generic, nil, "kɯʃno murtlen ɕəlɯkez."],
+                        "cyrillic" => [:passage, nil, "кышно муртлэн сьӧлыкез."],
+                        "transliteration" => [:generic, nil, "imeŋən ikeŋən ulləŋn̥ χon woš pitarən"] }
   }.freeze
 
   # slug => [the adapter as sources.yml configures it, the fixture workdir]
@@ -116,7 +119,8 @@ class AnnotationDeclarationsTest < Minitest::Test
     "erab" => [-> { Nabu::Adapters::Erab.new },
                -> { File.join(Nabu::TestSupport.local_fixtures("erab"), "canonical") }],
     "hgds" => rig(Nabu::Adapters::Hgds, "hgds"),
-    "omagyar" => rig(Nabu::Adapters::Omagyar, "omagyar")
+    "omagyar" => rig(Nabu::Adapters::Omagyar, "omagyar"),
+    "nytud-uralic" => rig(Nabu::Adapters::NytudUralic, "nytud-uralic", "canonical")
   }.freeze
 
   # Rigs whose fixture bytes live in the gitignored local/fixtures/ — the
