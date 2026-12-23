@@ -2,7 +2,7 @@ inel-nenets:   # 02-sources row 678
   adapter: Nabu::Adapters::InelNenets
   adopted: "2026-12-23"
   axes: [uralic]
-  wired: false   # first sync not yet run
+  wired: true   # first sync verified 2026-12-23
   sync_policy: frozen   # an immutable repository version; a new release = a re-pin
   # The INEL Nenets Corpus 1.0 (Universität Hamburg, record 16518):
   # Forest (80) and Tundra (56) Nenets texts recorded 1940–2011 — folklore,

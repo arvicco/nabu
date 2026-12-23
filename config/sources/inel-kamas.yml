@@ -2,7 +2,7 @@ inel-kamas:   # 02-sources row 677
   adapter: Nabu::Adapters::InelKamas
   adopted: "2026-12-23"
   axes: [uralic]
-  wired: false   # first sync not yet run
+  wired: true   # first sync verified 2026-12-23
   sync_policy: frozen   # an immutable repository version; a new release = a re-pin
   # The INEL Kamas Corpus 2.0 (Universität Hamburg, record 13882): Kai
   # Donner's Kamas folklore texts of 1912–1914 (with Klumpp's phonetic
