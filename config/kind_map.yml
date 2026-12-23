@@ -6878,3 +6878,26 @@ sources:
     # 758, royal 214, letter 2, legal 1, school 1; P432318 (royal) has a catalogue row but no
     # CDLI document held, so it takes no kind.
     walk: cdli-related
+  nivkh-corpus:       # census 2026-12-23: the corpus's own genre label (Russian) on each of its
+    #                   34 texts, the full dry parse of release data-v3. Counts = texts.
+    facet: genre
+    map:
+      "Устный рассказ (фольклор)": literary/narrative  # 9 — "oral story (folklore)": Shiraishi's
+      #                                            recorded tellings, told stories without a finer claim
+      "Сказка": literary/narrative/tale          # 6 — the fairy tale (Sternberg's Sakhalin tales, Sangi)
+      "Предание": literary/narrative             # 6 — the legend or tradition told as having happened:
+      #                                            between tale and history, so the bare narrative head
+      #                                            (declared coarse)
+      "Публицистика": periodical/newspaper       # 3 — the greetings and reports of the newspaper Нивх
+      #                                            диф (2022), every one from that paper
+      "Священный текст": scripture               # 3 — Bible stories and the Lord's Prayer in Nivkh
+      #                                            translation: the corpus calls them sacred text
+      "Учебный текст": school                    # 3 — school-book passages and sentences (the Amur
+      #                                            teaching aid, Sangi's third-grade book)
+      "Стихотворение": literary/poetry           # 1 — a poem (Vaizgun's legend of Kalma)
+      "Выступление": oratory                     # 1 — an address on the Lower Amur dialect, spoken
+      "Перевод, литературный": literary          # 1 — a literary translation into Nivkh (Agmina's
+      #                                            tale): literary, no finer claim the label makes
+    # -- unmapped by design (1 text): "Диалог" — a recorded everyday conversation (Shiraishi,
+    #    2001); no ruled class holds spoken conversation (literary/wisdom's dialogue is the
+    #    written philosophical form), so it surfaces in the unmapped bucket, never forced.

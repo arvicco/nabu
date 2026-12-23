@@ -59,10 +59,19 @@ module Nabu
   #                                          Greek fragments; a French rendering
   #                                          of the Rosetta Stone — adapter
   #                                          dry parse 2026-12-13, pre-sync)
+  #   kytexts              2,849 / 2,849    translation_ru + translation_en +
+  #                                          translation_ja (the Kolyma Yukaghir
+  #                                          sentences' three renderings; adapter
+  #                                          dry parse 2026-12-23, pre-sync)
+  #   nivkh-corpus         1,940 / 1,941    russian_text (each Nivkh sentence's
+  #                                          Russian translation; adapter dry
+  #                                          parse 2026-12-23, pre-sync)
   #
   # Deliberately NOT registered: itkc "translation_ref" (an id pointing at
   # the translation, not its text); corph "translation_notes" (editorial
   # notes); hittite-glossed "gloss" (grammatical tags, not a rendering);
+  # the kytexts / nivkh-corpus morpheme glosses ("gloss", "glossed_text":
+  # Leipzig-style tags beside stem meanings, not a rendering);
   # the ATF "tr.ts" lane (a NORMALIZED TRANSCRIPTION of the original,
   # 9,172 cdli lines — not a translation); per-TOKEN gloss layers (aes,
   # bhsa, tlhdig … — the token-gloss lane's business, not passage-grain
@@ -102,6 +111,8 @@ module Nabu
       "openampd" => [Spec.new(key: "translation")],
       "hittite-glossed" => [Spec.new(key: "trans_de")],
       "ko-wikisource-mk" => [Spec.new(key: "modern")],
+      "kytexts" => %w[translation_ru translation_en translation_ja].map { |key| Spec.new(key: key) },
+      "nivkh-corpus" => [Spec.new(key: "russian_text")],
       "old-nubian-ud" => [CONLLU_TRANSLATIONS],
       "pathyris-topography" => [Spec.new(key: "translation")],
       "stgall-priscian" => [Spec.new(key: "translation")],

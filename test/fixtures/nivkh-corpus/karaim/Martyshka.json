@@ -1,0 +1,142 @@
+[
+      {
+            "id": "1",
+            "metadata": {
+                  "title_n": "MAJMUN DA KIOZLIUKLIAR",
+                  "title_r": "Мартышка и Очки",
+                  "genre": "Басня",
+                  "dialect": "Тракайский",
+                  "author": "М. А. Зайончковский",
+                  "interviewer": "П. В. Гращенков",
+                  "date": "08.05.2011",
+                  "source": "Личный архив П.В. Гращенкова"
+            },
+            "text": "mаjmun dа kiоzliukliаr",
+            "segmented_text": "mаjmun dа kiоz-liuk-liаr",
+            "glossed_text": "обезьяна и глаз-ABSTR-PL",
+            "length": 3,
+            "sentence_tree": "-",
+            "russian_text": "Мартышка и очки",
+            "miscellaneous": "",
+            "tokens": [
+                  {
+                        "itoken": 1,
+                        "token": "mаjmun",
+                        "lemma": "mаjmun",
+                        "segmentation": "mаjmun",
+                        "gloss": "обезьяна",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "Case=Nom",
+                                    "Number=Sing"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "обезьяна"
+                  },
+                  {
+                        "itoken": 2,
+                        "token": "dа",
+                        "lemma": "dа",
+                        "segmentation": "dа",
+                        "gloss": "и",
+                        "tagsets": [
+                              [
+                                    "CCONJ"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "и"
+                  },
+                  {
+                        "itoken": 3,
+                        "token": "kiоzliukliаr",
+                        "lemma": "kiоz",
+                        "segmentation": "kiоz-liuk-liаr",
+                        "gloss": "глаз-ABSTR-PL",
+                        "tagsets": [
+                              [
+                                    "NOUN",
+                                    "NounType=AbstrNoun",
+                                    "Number=Plur",
+                                    "Case=Nom"
+                              ]
+                        ],
+                        "parent_token_index": "-",
+                        "edge_type": "-",
+                        "constituent": {
+                              "name": "-",
+                              "is_head": false,
+                              "id": "-"
+                        },
+                        "translation": "глаз"
+                  }
+            ],
+            "constituents": [
+                  {
+                        "name": "-",
+                        "id": 1,
+                        "tags": [
+                              "NOUN",
+                              "Case=Nom",
+                              "Number=Sing"
+                        ],
+                        "tokens": [
+                              [
+                                    "mаjmun"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "mаjmun",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": 2,
+                        "tags": [
+                              "CCONJ"
+                        ],
+                        "tokens": [
+                              [
+                                    "dа"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "dа",
+                        "length": 1
+                  },
+                  {
+                        "name": "-",
+                        "id": 3,
+                        "tags": [
+                              "NOUN",
+                              "NounType=AbstrNoun",
+                              "Number=Plur",
+                              "Case=Nom"
+                        ],
+                        "tokens": [
+                              [
+                                    "kiоzliukliаr"
+                              ]
+                        ],
+                        "head_id": "-",
+                        "text": "kiоzliukliаr",
+                        "length": 1
+                  }
+            ],
+            "url": "Webpage unspecified"
+      }
+]

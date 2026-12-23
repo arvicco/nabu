@@ -1,0 +1,21 @@
+nivkh-corpus:   # 02-sources row 618
+  adapter: Nabu::Adapters::NivkhCorpus
+  adopted: "2026-12-23"
+  axes: [etym]
+  wired: false   # first sync pending: expect +34 documents / 1,940 passages /
+                 # 2 skipped by rule (karaim/, khwarshi/) / 0 errored (11,019
+                 # tokens, 10,592 with a lemma); show urn:nabu:nivkh-corpus:a488_sng:s1,
+                 # probe nabu search "лиственница" --source nivkh-corpus --translations
+                 # and nabu search "ӄой" --source nivkh-corpus; flip then.
+  sync_policy: manual   # a versioned release asset (data-v3), sha256-pinned
+  # The Nivkh corpus of the Research Computing Center of Moscow State
+  # University (corpora.rcc.msu.ru/nivkh; github.com/lunadunkel/NivkhCorpus,
+  # release data-v3 of 2026-12-13, data.zip 1,180,816 B): 34 texts —
+  # Sternberg's Sakhalin tales of the 1890s, Panfilov's Amur legends (1957),
+  # Shiraishi's recordings (2000–2006), Sangi, Bible stories, school books,
+  # newspaper pieces (2022) — each sentence segmented, glossed (partly by
+  # machine), translated into Russian and UD-tagged. License: the
+  # repository's MIT LICENSE ("Copyright (c) 2025–2026 NivkhCorpus
+  # contributors"), the data carrying no separate statement — taken as
+  # stated → attribution. One GET of the release zip; its Karaim and
+  # Khwarshi corpora are rejected grains. Language niv.

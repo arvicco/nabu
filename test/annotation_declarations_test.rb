@@ -59,7 +59,8 @@ class AnnotationDeclarationsTest < Minitest::Test
     "dfhg" => { "witness" => [:generic, nil, "Scholiastes Theocriti iin argumento Idyllii XIII:"],
                 "commentary" => [:generic, nil, "Vide fragm. 7 Hecataei Abderitae."] },
     "ocp" => { "variants" => [:passage, "text", "ἐπλήσθη"] },
-    "openampd" => { "transliteration" => [:passage, nil, "hwlynˈ MN ẔK Y ʿL bwnˈ"] }
+    "openampd" => { "transliteration" => [:passage, nil, "hwlynˈ MN ẔK Y ʿL bwnˈ"] },
+    "kytexts" => { "cyrillic" => [:passage, nil, "Оо мэт лэбиэ!"] }
   }.freeze
 
   # slug => [the adapter as sources.yml configures it, the fixture workdir]
@@ -103,7 +104,8 @@ class AnnotationDeclarationsTest < Minitest::Test
                 -> { File.join(Nabu::TestSupport.local_fixtures("belgu"), "canonical") }],
     "dfhg" => rig(Nabu::Adapters::Dfhg, "dfhg"),
     "ocp" => rig(Nabu::Adapters::Ocp, "ocp"),
-    "openampd" => rig(Nabu::Adapters::Openampd, "openampd", "canonical")
+    "openampd" => rig(Nabu::Adapters::Openampd, "openampd", "canonical"),
+    "kytexts" => rig(Nabu::Adapters::Kytexts, "kytexts")
   }.freeze
 
   # Rigs whose fixture bytes live in the gitignored local/fixtures/ — the

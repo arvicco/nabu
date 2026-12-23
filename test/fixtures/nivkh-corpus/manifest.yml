@@ -1,0 +1,48 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: nivkh-corpus
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: nivkh/a488_sng.json
+    refetchable: false
+    provenance: local-trim
+    reason: a member of the release zip (data-v3/data.zip), not reachable by a raw GET
+    copied: "2026-12-23"
+    whole: true
+    trim: none
+  - path: nivkh/nd_350.json
+    refetchable: false
+    provenance: local-trim
+    reason: a member of the release zip, trimmed by sentence records
+    copied: "2026-12-23"
+    whole: false
+    trim: sentences 1–2 of 11
+  - path: nivkh/26_shrsh.json
+    refetchable: false
+    provenance: local-trim
+    reason: a member of the release zip, trimmed by sentence records
+    copied: "2026-12-23"
+    whole: false
+    trim: sentence records 61, 62, 63, 127 of 287
+  - path: nivkh/corpus_stats.json
+    refetchable: false
+    provenance: local-trim
+    reason: a member of the release zip, trimmed to the three fixture texts
+    copied: "2026-12-23"
+    whole: false
+    trim: totals + the entries of a488_sng, nd_350, 26_shrsh
+  - path: karaim/Martyshka.json
+    refetchable: false
+    provenance: local-trim
+    reason: rejected-grain specimen from the release zip
+    copied: "2026-12-23"
+    whole: false
+    trim: first sentence record
+  - path: khwarshi/kanatohodetz.json
+    refetchable: false
+    provenance: local-trim
+    reason: rejected-grain specimen from the release zip
+    copied: "2026-12-23"
+    whole: false
+    trim: first sentence record

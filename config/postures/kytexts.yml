@@ -1,0 +1,15 @@
+sources:
+  kytexts:
+    kind: {posture: unclassified, note: "no genre field in the table or the text list; the 35
+        texts are folk tales and personal narratives by their titles, a reading left
+        undeclared rather than guessed per title"}
+    lect: {posture: identity, note: "yux — every sentence is Kolyma Yukaghir; the Russian words
+        the speakers switch into are glossed '(Rus.)' inside the sentence and ride in it
+        verbatim, no per-token language exists"}
+    dating: {posture: dated, note: "each text's recording year from the text list (1997–2007,
+        modern fieldwork, no class); text 17's session id (2002) and list date (2003) disagree,
+        so its envelope spans both — :structured lane"}
+    places: {posture: named, note: "the recording village (Kolymskoe 24 texts, Nelemnoe 11) as
+        a bare name; the region (Magadan Region, Sakha Republic) rides beside it"}
+    script: {posture: implied, note: "the Latin transcription is the passage text; the
+        Cyrillic orthography rides the 'cyrillic' annotation"}

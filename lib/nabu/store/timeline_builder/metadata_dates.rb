@@ -400,6 +400,10 @@ module Nabu
           "kyprianos" => :structured, # a text's own copy dates, a catalogue manuscript's date
           #                             earliest/latest (signed years, no class — the object's
           #                             date); place = the findspot + its Trismegistos place id
+          "kytexts" => :structured, # each text's recording year from the text list (1997–2007,
+          #                           no class — when the telling was recorded), widened to the
+          #                           session year its id names where the two disagree; place =
+          #                           the village (Kolymskoe, Nelemnoe)
           "latinnow" => :structured, # each inscribed object's date_range_start/end (signed
           #                            years, 0/0 = no date; "cert" uncertain); place = the
           #                            place name + the joined Pleiades/TM/GeoNames/Wikidata
@@ -471,6 +475,9 @@ module Nabu
           #                            label (the print IS the document), else the typed Created
           #                            From/To year, else the joined wiki work's Year; place = the
           #                            imprint's first town
+          "nivkh-corpus" => :structured, # each text's own date as the corpus states it — of
+          #                                recording, telling or publication (1890–2026; a bare
+          #                                year written 01.01.YYYY), no class; no place fields
           "nrich-geumseokmun" => :structured, # the record's 연대: every year it names outside the
           #                                     reign glosses (and centuries), as their envelope; no
           #                                     year → the era's (시대) dynasty span, raw "era: …";

@@ -1,0 +1,18 @@
+# Nabu fixture manifest (P5-4 "fixture sentinel"). Schema documented in
+# test/fixtures/perseus/manifest.yml. Built from this directory's README.md.
+source: kytexts
+adapter_test: null
+retrieved: "2026-12-23"
+files:
+  - path: KYT_all.csv
+    url: https://raw.githubusercontent.com/kytexts/kytexts.github.io/a4cec835d3ad7bd202e4bd596616e9ca116d9b84/KYT_all.csv
+    whole: false
+    trim: all 72 rows of ShAG19970727T2_01, ShAG20021022T4_17, SAV20060829T2_28 (of 2,849)
+  - path: metadata.txt
+    url: https://raw.githubusercontent.com/kytexts/kytexts.github.io/a4cec835d3ad7bd202e4bd596616e9ca116d9b84/metadata.txt
+    whole: true
+    trim: none
+  - path: KYT_all_sf.txt
+    url: https://raw.githubusercontent.com/kytexts/kytexts.github.io/a4cec835d3ad7bd202e4bd596616e9ca116d9b84/KYT_all_sf.txt
+    whole: false
+    trim: the nine records of SAV20060829T2_28 (rejected-grain specimen)

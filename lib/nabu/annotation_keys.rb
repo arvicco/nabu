@@ -82,6 +82,11 @@ module Nabu
   #     (the documents' Pahlavi transliteration beside the transcription the
   #     passage carries, line for line — the passage's own language; the
   #     four fixture documents, pre-crawl, not in the totals below)
+  #   kytexts               2,849 / 2,849        cyrillic
+  #     (each Kolyma Yukaghir sentence in the Cyrillic orthography beside
+  #     the Latin transcription the passage carries — the passage's own
+  #     language; the adapter's dry parse 2026-12-23, pre-sync, not in the
+  #     totals below)
   #
   # 31 sources, 2,336,455 layer-bearing passages, 228.5 MB folded layer
   # text (a 194.7 MB lane, trial-built).
@@ -224,7 +229,8 @@ module Nabu
       "belgu" => [Spec.new(key: "transcription")],
       "dfhg" => [Spec.new(key: "witness", fold: :generic), Spec.new(key: "commentary", fold: :generic)],
       "ocp" => [Spec.new(key: "variants", field: "text")],
-      "openampd" => [Spec.new(key: "transliteration")]
+      "openampd" => [Spec.new(key: "transliteration")],
+      "kytexts" => [Spec.new(key: "cyrillic")]
     }.freeze
 
     # A layer must carry at least one letter: "*" anchors, bare verse
