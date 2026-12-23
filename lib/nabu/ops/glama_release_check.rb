@@ -9,7 +9,7 @@ require_relative "../version"
 module Nabu
   module Ops
     # `rake release:glama` — the post-release directory probe (ops §12
-    # step 8). A Glama release is the listing's OWN containerized build,
+    # step 10). A Glama release is the listing's OWN containerized build,
     # made from the server's admin page — it is not produced by the
     # GitHub release (the admin's auto-release option needs the Glama
     # GitHub App installed on the repo to receive release events; a
@@ -59,7 +59,7 @@ module Nabu
         unless listed
           findings << "#{@version} not visible on the listing — the Glama release has not " \
                       "been made or has not propagated (a Glama release is its own " \
-                      "containerized build, not the GitHub release; ops §12 step 8)"
+                      "containerized build, not the GitHub release; ops §12 step 10)"
         end
         Report.new(version: @version, version_listed: listed,
                    grade: badge[GRADE, 1], findings: findings)

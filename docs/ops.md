@@ -1646,13 +1646,9 @@ automatically; no per-release action.
    `gh release create` (step 4) is run only after it passes. The GitHub
    release in step 4 triggers `.github/workflows/demo-release.yml`
    for the halves CI CAN do — the two-arch smoke of the release's own
-   tag and the MCP Registry publish — and its registry-publish job
-   hard-fails ("manifest unknown") until the local push has made the
-   release tag public, so when the release is cut before the push,
-   re-fire that half afterwards:
-   `gh workflow run demo-release.yml -f jobs=registry-publish`. The
-   first live release through this rail (v1.8.0) ran it in exactly
-   that order. The deploy
+   tag, the one-file bundle (`nabu-ancient-corpora-X.Y.Z.mcpb`, packed
+   from `mcpb/` and attached to the release; step 8 tests it) and the
+   MCP Registry publish (step 9). The deploy
    surfaces pin the RELEASED tag, never `:latest`: a `server.json`
    version bump also moves the image tag in `render.yaml`,
    `site/docker-mcp-catalog.yaml`, the README's install + deploy block
@@ -1662,7 +1658,96 @@ automatically; no per-release action.
    `site/_data/mcp.yml` (the MCP page's commands and buttons) —
    `test/site/site_data_test.rb` fails until every surface agrees.
 
-8. **The Glama listing's release:** a Glama release is the listing's
+8. **Test install of the release's bundle — before the listing (owner
+   ruling 2026-12-22).** Every release after 1.9.0: the one-file
+   bundle the workflow attached in step 4 is installed in the Claude
+   desktop app on this machine, asked one question, and removed again,
+   and the box is left exactly as it was. Run it after step 7 (the
+   image is public) and before step 9; a person or the loop replays it
+   as written. `V` is the release number without the `v`:
+
+   1. **A temporary directory, and the release's bundle in it:**
+
+          V=X.Y.Z
+          T=$(mktemp -d -t nabu-mcpb-test)
+          gh release download "v$V" --repo arvicco/nabu \
+            --pattern "nabu-ancient-corpora-$V.mcpb" --dir "$T"
+
+   2. **The box's state, recorded FIRST** (Docker running; if Docker
+      Desktop was not running before the test, note it — it is quit
+      again at the end):
+
+          ls -1 "$HOME/Library/Application Support/Claude/Claude Extensions" \
+            > "$T/before-extensions.txt" 2>/dev/null || : > "$T/before-extensions.txt"
+          docker image ls --digests --format '{{.Repository}}:{{.Tag}} {{.Digest}} {{.ID}}' \
+            | sort > "$T/before-images.txt"
+          docker ps -a --format '{{.ID}} {{.Image}} {{.Names}}' | sort > "$T/before-containers.txt"
+          docker volume ls -q | sort > "$T/before-volumes.txt"
+          docker network ls --format '{{.ID}} {{.Name}}' | sort > "$T/before-networks.txt"
+
+      Also note the extensions the desktop app lists under Settings →
+      Extensions (the folder above is where it keeps them).
+   3. **Install:** `open -a Claude "$T/nabu-ancient-corpora-$V.mcpb"`,
+      accept the install dialog (it warns that the bundle is unsigned —
+      expected: signing needs a certificate in the owner's name), and
+      leave the extension enabled. The first start pulls the release's
+      image unless the box already holds it (step 7's smoke usually
+      leaves it there; it is then used as it is — never removed,
+      re-pulled or re-tagged).
+   4. **One question, the answer read:** in a new chat, ask "Using the
+      Nabu tools, show John 1:1 in the Greek New Testament." The answer
+      is right when it quotes the verse — Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ
+      λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος — from a Nabu tool
+      call (the reply names a passage URN). Any other outcome (the
+      extension does not start, the tool errors, the verse is not
+      quoted from the tool) is a FAIL.
+   5. **Remove everything the test added:** delete the test chat;
+      uninstall the extension (Settings → Extensions → Nabu →
+      Uninstall); then, for each line of the after-state below that is
+      not in the before-state, delete it — a container (`docker rm`), a
+      volume (`docker volume rm`), a network (`docker network rm`), the
+      image (`docker image rm ghcr.io/arvicco/nabu-ancient-corpora:$V`)
+      only when `before-images.txt` does not hold it; an extension
+      folder left behind under the extensions folder (`rm -r` that one
+      folder only). Nothing listed in a before-file is touched. Quit
+      Docker Desktop if it was not running before.
+   6. **Compare the two states:**
+
+          ls -1 "$HOME/Library/Application Support/Claude/Claude Extensions" \
+            > "$T/after-extensions.txt" 2>/dev/null || : > "$T/after-extensions.txt"
+          docker image ls --digests --format '{{.Repository}}:{{.Tag}} {{.Digest}} {{.ID}}' \
+            | sort > "$T/after-images.txt"
+          docker ps -a --format '{{.ID}} {{.Image}} {{.Names}}' | sort > "$T/after-containers.txt"
+          docker volume ls -q | sort > "$T/after-volumes.txt"
+          docker network ls --format '{{.ID}} {{.Name}}' | sort > "$T/after-networks.txt"
+          for k in extensions images containers volumes networks; do
+            diff "$T/before-$k.txt" "$T/after-$k.txt" || echo "STATE DIFFERS: $k"
+          done
+
+      and check that Settings → Extensions lists what it listed before.
+   7. **The verdict, then the temporary directory removed:** the step
+      PASSES only when the answer in 4 was right AND every comparison
+      in 6 is equal (no `STATE DIFFERS` line). Record the verdict (the
+      answer's first line and the comparison) in the release's notes
+      of record, then `rm -rf "$T"`. A FAIL stops the rail here: step 9
+      is not run and the listing stays as it was until the bundle is
+      fixed and this step passes.
+
+9. **The MCP Registry listing (`server.json`).** The workflow's
+   registry-publish job publishes `server.json` to the official MCP
+   Registry. Today it runs on the release event itself (step 4) and
+   hard-fails ("manifest unknown") until the local push has made the
+   release tag public, so when the release is cut before the push,
+   re-fire it afterwards:
+   `gh workflow run demo-release.yml -f jobs=registry-publish`. The
+   first live release through this rail (v1.8.0) ran it in exactly
+   that order. From the release whose `server.json` first offers the
+   bundle beside the container, the job runs only after step 8 has
+   passed for that release: the same change that adds the bundle to
+   `server.json` takes the job off the release event, and it is fired
+   by hand with the command above.
+
+10. **The Glama listing's release:** a Glama release is the listing's
    OWN containerized build (their build spec installs Ruby into
    Glama's Debian base and starts `bin/nabu mcp` through their
    proxy) — it is NOT produced by the GitHub release. The admin
