@@ -124,6 +124,27 @@ class EeboTcpTest < Minitest::Test
     end
   end
 
+  # A31429 (Cave's sermon before the King, 1685) is English — its <TEXT
+  # LANG="eng"> and every line say so — but its header's LANGUSAGE reads
+  # "new" (MARC Newari): the one such slip in the corpus. The correction
+  # table overrides the header for that file only. Runtime-derived from
+  # the real A90004 bytes under A31429's name with the slip reproduced.
+  def test_a_known_langusage_slip_is_corrected_for_that_file_only
+    Dir.mktmpdir do |dir|
+      unit = File.join(dir, "texts", "phase1", "A3")
+      FileUtils.mkdir_p(unit)
+      body = File.read(fixture("texts", "phase1", "A9", "A90004.P4.xml"))
+      slipped = body.sub('ID="eng"><LANGUAGE>eng', 'ID="new"><LANGUAGE>new')
+      refute_equal body, slipped
+      File.write(File.join(unit, "A31429.P4.xml"), slipped)
+      File.write(File.join(unit, "A31430.P4.xml"), slipped)
+      docs = Nabu::Adapters::EeboTcp.new.discover(dir).to_h { |ref| [ref.id, Nabu::Adapters::EeboTcp.new.parse(ref)] }
+      assert_equal "en", docs.fetch("urn:nabu:eebo-tcp:A31429").language
+      assert_equal "new", docs.fetch("urn:nabu:eebo-tcp:A31430").language, "the header still rules elsewhere"
+    end
+    assert_equal({ "A31429" => "en" }, Nabu::Adapters::EeboTcp::LANGUSAGE_CORRECTIONS)
+  end
+
   # The Gaelic books of the corpus (three Scottish prints of 1631–1694 and
   # Kirk's 1690 Bedell Bible) are Classical Gaelic: every EEBO imprint falls
   # inside the ghc band [1200, 1700], so the source-grain override reads

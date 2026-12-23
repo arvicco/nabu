@@ -76,6 +76,15 @@ module Nabu
       # codes it maps; unmapped MARC codes ride verbatim (class note).
       LANGUAGE_ALIASES = { "eng" => "en", "spa" => "es", "ita" => "it" }.freeze
 
+      # Header LANGUSAGE slips, corrected per file (the code the text
+      # itself is in). A31429, Cave's sermon before the King (1685), is
+      # English throughout (<TEXT LANG="eng">) but its header reads "new"
+      # (MARC Newari) — the only "new" in the corpus (census of every
+      # LANGUSAGE against <TEXT LANG>, 2026-12-23). The many other
+      # disagreements between the two are real (a Latin book with an
+      # English preface) and stay with the header.
+      LANGUSAGE_CORRECTIONS = { "A31429" => "en" }.freeze
+
       # The wave scope vocabulary + the owner-ruled wave-1 default
       # (Phase I whole; both phases the stated follow-on).
       PHASES = Nabu::EeboTcpFetch::PHASES.keys.freeze
@@ -157,10 +166,11 @@ module Nabu
       # phase riding metadata (class notes).
       def parse(document_ref)
         phase = document_ref.metadata["phase"]
+        correction = LANGUSAGE_CORRECTIONS[document_ref.id.delete_prefix(URN_PREFIX)]
         TcpXmlParser.new.parse(
           document_ref.path,
           urn: document_ref.id, language: LANGUAGE,
-          language_mapper: ->(header) { langusage_claim(header) },
+          language_mapper: ->(header) { correction || langusage_claim(header) },
           license_mapper: ->(availability) { license_class(availability) },
           notes: true, # P118-R4 S6: the prints' own marginalia ride "notes"
           metadata_mapper: lambda { |header|
