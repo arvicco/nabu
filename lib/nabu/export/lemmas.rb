@@ -18,12 +18,14 @@ module Nabu
     # grade separates gold (upstream/treebank) from silver (machine)
     # attestations; occurrences counts passage attestations (one per
     # distinct lemma per passage — the index grain), documents the
-    # distinct documents.
+    # distinct documents, tokens the running words (every token, a repeat
+    # inside a passage counted each time; migration 068) with
+    # century_tokens their per-million denominator.
     class Lemmas
       NAME = "lemmas"
       SUMMARY = "The lemma attestation matrix: one row per lemma, language, century, date basis, stage, grade " \
-                "(gold|silver) and source, with passage-attestation and document counts and the century's " \
-                "lemmatized words (the per-million denominator)"
+                "(gold|silver) and source, with passage-attestation, document and running-word (token) counts and " \
+                "the century's denominators in both units"
 
       # const: keyset page over the rollup's rowid
       PAGE_SIZE = 10_000
@@ -44,6 +46,13 @@ module Nabu
                                                        "grade, every source, basis and stage: the per-million " \
                                                        "denominator (one word = one lemma attestation); " \
                                                        "NULL = not built"),
+        Column.new(name: "tokens", description: "running words: every token carrying the lemma, a repeat " \
+                                                "inside a passage counted each time; NULL = the lemma index " \
+                                                "predates its token counts"),
+        Column.new(name: "century_tokens", description: "running words of the language in this century and " \
+                                                        "grade, every source, basis and stage (punctuation " \
+                                                        "left out): the per-million denominator in tokens; " \
+                                                        "NULL = not built, or not every row counted"),
         Column.new(name: "license_class", description: "the source's license class")
       ].freeze
 
@@ -86,7 +95,7 @@ module Nabu
             @rows += 1
             yield Row.new(values: [row[:lemma], row[:language], row[:century], row[:basis], row[:stage],
                                    row[:grade], row[:slug], row[:occurrences], row[:documents],
-                                   century_words(row), row[:license_class]],
+                                   century_words(row), row[:tokens], century_tokens(row), row[:license_class]],
                           draws: [[row[:slug], row[:license_class]]])
           end
           last = page.last[:rid]
@@ -116,6 +125,30 @@ module Nabu
         @century_words[row.values_at(:language, :century, :grade)]
       end
 
+      # The running-word denominators per (language, century, grade): the
+      # sum when every row carries its count, NULL otherwise. A catalog
+      # before migration 068 has none.
+      def century_tokens(row)
+        @century_tokens ||=
+          if @catalog.table_exists?(:lemma_denominators) && tokened?(:lemma_denominators)
+            complete = { Sequel.function(:count, :tokens) => Sequel.function(:count).* }
+            @catalog[:lemma_denominators]
+              .group(:language, :century, :grade)
+              .select(:language, :century, :grade,
+                      Sequel.case([[complete, Sequel.function(:sum, :tokens)]], nil).as(:tokens))
+              .to_h { |cell| [cell.values_at(:language, :century, :grade), cell[:tokens]] }
+          else
+            {}
+          end
+        @century_tokens[row.values_at(:language, :century, :grade)]
+      end
+
+      def tokened?(table) = @catalog.schema(table).any? { |column, _| column == :tokens }
+
+      def tokens_column
+        tokened?(:lemma_rollup) ? Sequel[:lemma_rollup][:tokens] : Sequel.as(nil, :tokens)
+      end
+
       def dataset
         rollup = Sequel[:lemma_rollup]
         scope = @catalog[:lemma_rollup]
@@ -123,7 +156,7 @@ module Nabu
                 .order(Sequel.lit("lemma_rollup.rowid"))
                 .select(Sequel.lit("lemma_rollup.rowid").as(:rid), rollup[:lemma], rollup[:language],
                         rollup[:century], rollup[:basis], stage_column, rollup[:grade], rollup[:occurrences],
-                        rollup[:documents], Sequel[:sources][:slug].as(:slug),
+                        rollup[:documents], tokens_column, Sequel[:sources][:slug].as(:slug),
                         Sequel[:sources][:license_class].as(:license_class))
         scope = scope.where(rollup[:language] => @langs) if @langs
         scope = scope.where(rollup[:grade] => @grades) if @grades

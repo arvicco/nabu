@@ -38,7 +38,8 @@ class LemmaCommandTest < Minitest::Test
     with_rollup_corpus do |config|
       out, _err, status = with_config(config) { run_cli(%w[lemma hostis --lang lat]) }
       assert_nil status
-      assert_match(%r{century\s+gold att/docs\s+silver att/docs\s+per million gold · silver · all\s+words gold}, out)
+      assert_match(%r{century\s+gold tok/docs\s+silver tok/docs\s+per million gold · silver · all\s+words gold}, out,
+                   "the counts are the running words the rates divide")
       assert_match(%r{2nd c\. BCE\s+2 / 1\s+—\s+666,666\.7 · — · 666,666\.7\s+3 / 0$}, out)
       assert_match(%r{1st c\. BCE\s+—\s+1 / 1\s+— · 1,000,000\.0 · 1,000,000\.0\s+0 / 1$}, out)
       assert_match(%r{2nd c\. CE\s+1 / 1\s+—\s+1,000,000\.0 · — · 1,000,000\.0\s+1 / 0$}, out)
@@ -47,8 +48,29 @@ class LemmaCommandTest < Minitest::Test
       assert_match(/by stage \(the attesting document's lect stage/, out)
       assert_match(%r{lat:cla\s+2\s+—\s+666,666\.7 · — · 666,666\.7\s+3 / 0$}, out)
       assert_match(%r{unstaged\s+2\s+1\s+500,000\.0 · 1,000,000\.0 · 600,000\.0\s+4 / 1$}, out)
-      assert_match(/A word is one lemma attestation: one distinct lemma in one passage/, out)
+      assert_match(/stage\s+gold tok\s+silver tok/, out)
+      assert_match(/per million = the lemma's tokens ÷ the running words × 1,000,000/, out)
+      assert_match(/every token counts, a lemma repeated inside a passage each time; punctuation is not a word/,
+                   out)
       assert_match(/57\.1% gold · 100\.0% silver of the lemmatized words sit in dated documents/, out)
+    end
+  end
+
+  # A rollup built off a lemma index without the token counts keeps the
+  # passage unit and says so — the header is the same, the footnote names
+  # what is counted and how the running words arrive.
+  def test_lemma_profile_states_the_passage_unit_while_the_token_counts_are_missing
+    with_rollup_corpus do |config|
+      db = Nabu::Store.connect(config.catalog_path)
+      db[:lemma_rollup].update(tokens: nil)
+      db[:lemma_denominators].update(tokens: nil)
+      db.disconnect
+      out, _err, status = with_config(config) { run_cli(%w[lemma hostis --lang lat]) }
+      assert_nil status
+      assert_match(%r{century\s+gold att/docs\s+silver att/docs\s+per million gold · silver · all}, out)
+      assert_match(/per million = passage attestations ÷ lemmatized words × 1,000,000/, out)
+      assert_match(/a lemma repeated inside a passage counts once/, out)
+      assert_match(/the token counts arrive with the next full rebuild of the lemma index/, out)
     end
   end
 

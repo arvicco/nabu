@@ -68,7 +68,10 @@ module Nabu
     #   ("λέγω attested as εἶπας"). Fixture arithmetic: dedup only trims
     #   ~10–14% off per-token rows (~7–21 lemma rows per passage across the
     #   three treebank families), so the row-count argument is secondary; the
-    #   query shape is the reason.
+    #   query shape is the reason. The row keeps the multiplicity it folds
+    #   away in its tokens column — the running words it stands for (every
+    #   token of the lemma; punctuation counts 0) — which the lemma
+    #   rollups sum into a rate per million words (Store::LemmaRollup).
     # - lemma_folded is Normalize.search_form(lemma, passage language) — a
     #   lemma is a dictionary form in language L, so the index side folds
     #   exactly like text_normalized (grc λόγος → λογοσ), and the query side
@@ -906,6 +909,19 @@ module Nabu
         fulltext[TABLE].columns.include?(:language)
       end
 
+      # Whether the LIVE lemma table carries the tokens column (the running
+      # words of each row) — a table built before it takes token-less rows
+      # until the next full rebuild recreates it.
+      def lemma_tokens_column?(fulltext)
+        fulltext[LEMMA_TABLE].columns.include?(:tokens)
+      end
+
+      # A token counts as a running word when its lemma carries a letter or
+      # a digit — punctuation lemmas (".", "·") are tokens, not words.
+      WORD_LEMMA = /[\p{L}\p{N}]/
+
+      def word_token?(lemma) = WORD_LEMMA.match?(lemma)
+
       # Whether the LIVE fts table carries the P81-3 source column — same
       # contract as fts_language_column?, same next-full-rebuild arrival.
       def fts_source_column?(fulltext)
@@ -981,6 +997,7 @@ module Nabu
       def insert_passage_batches(fulltext, dataset, tiers, slugs = nil, progress: nil, fts: true, ledger: nil,
                                  name_sources: false)
         with_language = fts_language_column?(fulltext)
+        with_tokens = lemma_tokens_column?(fulltext)
         with_source = slugs && fts_source_column?(fulltext) ? slugs : nil
         contentless = fts_contentless?(fulltext)
         require_v2_lemmas!(fulltext)
@@ -1001,6 +1018,7 @@ module Nabu
             )
           end
           rows = batch.flat_map { |row| lemma_rows(row, tiers: tiers, slugs: slugs) }
+          rows.each { |row| row.delete(:tokens) } unless with_tokens
           fulltext[LEMMA_TABLE].multi_insert(rows)
           # LAST statement of the batch — the ROW_SHAS_TABLE invariant.
           write_row_shas(fulltext, batch) if with_shas
@@ -1096,6 +1114,12 @@ module Nabu
           # The per-row lemma tier (P26-0, class note): "gold" | "silver" |
           # "equivalence". The postings index's second column (below).
           String :tier, null: false
+          # The running words the row stands for (Indexer.word_token?):
+          # every token of the passage carrying this folded lemma, a
+          # repeat counted each time — what a rate per million words
+          # counts. A table built before the column lacks it; the writers
+          # then leave it out (lemma_tokens_column?).
+          Integer :tokens
         end
       end
 
@@ -1288,7 +1312,7 @@ module Nabu
             lemma_folded: folded, lemma_raw: entry[:raw],
             passage_id: row.fetch(:passage_id),
             language: row.fetch(:language), surface_forms: entry[:forms].join(", "),
-            tier: tier
+            tier: tier, tokens: entry[:tokens]
           }
         end
       end
@@ -1324,7 +1348,7 @@ module Nabu
               lemma_folded: folded, lemma_raw: entry[:raw],
               passage_id: row.fetch(:passage_id),
               language: EQUIVALENCE_LANGUAGE, surface_forms: entry[:forms].join(", "),
-              tier: EQUIVALENCE_TIER
+              tier: EQUIVALENCE_TIER, tokens: entry[:tokens]
             }
           end
       end
@@ -1335,12 +1359,15 @@ module Nabu
       # +spec+ (a LemmaKeys::Spec) names the token field(s) the dictionary
       # form is read from — "lemma" for the treebank families, a source's
       # registered lexeme keys (P118-R4 S1), EQUIVALENCE_KEY for the
-      # equivalence tier. A token minting two keys that fold alike counts once.
+      # equivalence tier. A token minting two keys that fold alike counts once
+      # — in the row and in its +tokens+ (the running words: every token of
+      # the lemma, word_token? only).
       def group_lemmas(tokens, language:, spec: LemmaKeys::DEFAULT)
         tokens.each_with_object({}) do |token, grouped|
-          LemmaKeys.lemmas(token, spec).each do |lemma|
-            folded = Normalize.search_form(lemma, language: language)
-            entry = grouped[folded] ||= { raw: lemma, forms: [] }
+          LemmaKeys.lemmas(token, spec).map { |lemma| [lemma, Normalize.search_form(lemma, language: language)] }
+                                       .uniq(&:last).each do |lemma, folded|
+            entry = grouped[folded] ||= { raw: lemma, forms: [], tokens: 0 }
+            entry[:tokens] += 1 if word_token?(lemma)
             form = token["form"]
             entry[:forms] << form if form && !form.empty? && !entry[:forms].include?(form)
           end

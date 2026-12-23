@@ -18,15 +18,30 @@ module MCP
     def call(args) = Nabu::MCP::Tools.new(catalog: @catalog, fulltext: nil).call("nabu_lemma", args)
     def payload(result) = JSON.parse(result[:content].fetch(0).fetch(:text))
 
-    def seed
+    def seed(tokens: false)
       key = Nabu::Normalize.search_form("λόγος", language: "grc")
       [[-4, 80, "grc:cla", 40_000], [2, 220, "grc:koi", 500_000]].each do |century, count, stage, words|
         @catalog[:lemma_rollup].insert(lemma: key, language: "grc", century: century, basis: "composition",
                                        stage: stage, grade: "gold", source_id: @source.id, occurrences: count,
-                                       documents: 1)
+                                       documents: 1, tokens: (count * 2 if tokens))
         @catalog[:lemma_denominators].insert(language: "grc", century: century, basis: "composition", stage: stage,
-                                             grade: "gold", source_id: @source.id, attestations: words)
+                                             grade: "gold", source_id: @source.id, attestations: words,
+                                             tokens: (words * 4 if tokens))
       end
+    end
+
+    # With token counts the rates are tokens per million running words,
+    # and the payload says so; the passage count stays beside them.
+    def test_with_token_counts_the_rates_are_per_million_running_words
+      seed(tokens: true)
+      body = payload(call({ "lemma" => "λόγος", "language" => "grc" }))
+      assert_equal "tokens", body.fetch("unit")
+      bce = body.fetch("curve").first
+      assert_equal 1000.0, bce.dig("per_million", "gold"), "160 tokens of 160,000 running words"
+      assert_equal({ "gold" => 160_000, "silver" => 0 }, bce.fetch("words"))
+      assert_equal 160, bce.dig("gold", "tokens")
+      assert_equal 80, bce.dig("gold", "occurrences")
+      assert_match(/every token.*repeated inside a passage counts each time/, body.dig("basis", "word"))
     end
 
     def test_the_profile_carries_rates_denominators_and_the_basis
@@ -43,6 +58,7 @@ module MCP
       assert_nil ce.dig("per_million", "silver"), "no silver words: no rate"
       assert_equal(%w[grc:cla grc:koi], body.fetch("stages").map { |row| row["stage"] })
       assert_match(/one distinct lemma in one passage/, body.dig("basis", "word"))
+      assert_equal "passage attestations", body.fetch("unit")
       assert_equal 1.0, body.dig("basis", "dated_share", "gold")
       assert_equal [{ "source" => "perseus", "gold" => 300, "silver" => 0 }], body.fetch("sources")
     end

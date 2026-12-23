@@ -46,6 +46,12 @@ module Nabu
     #   grade, source) — the lemmatized words a rate per million divides
     #   by, in the numerator's own grain (a word = one lemma attestation).
     #   Written right after the lemma rows, wholesale and per source.
+    # - tokens (migration 068), on both tables: the running words — every
+    #   token carrying the lemma, a repeat inside a passage counted each
+    #   time (passage_lemmas.tokens summed; Indexer.word_token? leaves
+    #   punctuation out). What the card's rate per million words divides:
+    #   tokens by tokens. NULL wherever any index row of the cell lacks
+    #   the count (an index built before it) — never a partial sum.
     #
     # == Century semantics: the envelope MIDPOINT
     #
@@ -94,7 +100,7 @@ module Nabu
       # the dataset — Dataset#columns would execute the grouped query).
       COLUMNS = {
         LEMMA_TABLE => %i[lemma language century basis stage grade source_id occurrences documents
-                          occurrences_once documents_once],
+                          occurrences_once documents_once tokens],
         CURVE_TABLE => %i[language century basis source_id documents passages],
         MIX_TABLE => %i[document_id source_id urn languages language_count switches]
       }.freeze
@@ -212,6 +218,10 @@ module Nabu
         if once
           dataset = dataset.select_append(Sequel.function(:sum, :occurrences_once).as(:attestations_once))
           columns += [:attestations_once]
+        end
+        if catalog.schema(DENOMINATOR_TABLE).any? { |column, _| column == :tokens } && tokened?(catalog)
+          dataset = dataset.select_append(complete_sum(Sequel[:tokens]).as(:tokens))
+          columns += [:tokens]
         end
         replace!(catalog, DENOMINATOR_TABLE, dataset, source_id: source_id, columns: columns)
       end
@@ -340,15 +350,38 @@ module Nabu
                     .group(*keys.map { |key| key.is_a?(Sequel::SQL::AliasedExpression) ? key.expression : key })
                     .select(*keys, Sequel.function(:count).*.as(:occurrences),
                             Sequel.function(:count, documents[:id]).distinct.as(:documents))
-        return grouped unless SameSentenceLinks.available?(catalog)
+        if SameSentenceLinks.available?(catalog)
+          # The count-once columns: a passage the same-sentence link discounts
+          # (counted = false) leaves them; an unlinked passage has no row.
+          discounted = { Sequel[LINK_ALIAS][:counted] => false }
+          grouped = grouped.left_join(Sequel.as(SameSentenceLinks::TABLE, LINK_ALIAS), passage_id: passages[:id])
+                           .select_append(Sequel.function(:sum,
+                                                          Sequel.case([[discounted, 0]], 1)).as(:occurrences_once),
+                                          Sequel.function(:count, Sequel.case([[discounted, nil]], documents[:id]))
+                                                .distinct.as(:documents_once))
+        end
+        return grouped unless tokened?(catalog)
 
-        # The count-once columns: a passage the same-sentence link discounts
-        # (counted = false) leaves them; an unlinked passage has no row.
-        discounted = { Sequel[LINK_ALIAS][:counted] => false }
-        grouped.left_join(Sequel.as(SameSentenceLinks::TABLE, LINK_ALIAS), passage_id: passages[:id])
-               .select_append(Sequel.function(:sum, Sequel.case([[discounted, 0]], 1)).as(:occurrences_once),
-                              Sequel.function(:count, Sequel.case([[discounted, nil]], documents[:id]))
-                                    .distinct.as(:documents_once))
+        tokens = lemma_tokens?(catalog) ? complete_sum(lemmas[:tokens]) : Sequel.cast(nil, Integer)
+        grouped.select_append(tokens.as(:tokens))
+      end
+
+      # SUM(+column+) only when every row of the group carries a value —
+      # NULL otherwise, so a partly counted cell never reads as complete.
+      def complete_sum(column)
+        complete = { Sequel.function(:count, column) => Sequel.function(:count).* }
+        Sequel.case([[complete, Sequel.function(:sum, column)]], nil)
+      end
+
+      # The tokens column arrives on lemma_rollup with migration 068.
+      def tokened?(catalog)
+        catalog.schema(LEMMA_TABLE).any? { |column, _| column == :tokens }
+      end
+
+      # Whether the attached lemma index carries its tokens column (a file
+      # built before it lacks it until the next full rebuild).
+      def lemma_tokens?(catalog)
+        catalog[Sequel[FULLTEXT_ALIAS][Indexer::LEMMA_TABLE]].columns.include?(:tokens)
       end
 
       # The attestation's stage: the document's staged lect, carried only
@@ -367,6 +400,7 @@ module Nabu
         columns = COLUMNS.fetch(LEMMA_TABLE)
         columns -= %i[occurrences_once documents_once] unless SameSentenceLinks.available?(catalog)
         columns -= [:stage] unless staged?(catalog)
+        columns -= [:tokens] unless tokened?(catalog)
         columns
       end
 
@@ -487,7 +521,8 @@ module Nabu
       private_class_method :astronomical, :floor_half, :century_of_astronomical, :mix_dataset,
                            :curve_dataset, :lemma_dataset, :lemma_columns, :live_passages, :with_dates, :replace!,
                            :replace_lemmas!, :attachable?, :lemma_source?, :require_v2_attached_lemmas!, :clock,
-                           :replace_denominators!, :stage_expression, :staged?, :stage_documents!
+                           :replace_denominators!, :stage_expression, :staged?, :stage_documents!,
+                           :complete_sum, :tokened?, :lemma_tokens?
     end
   end
 end

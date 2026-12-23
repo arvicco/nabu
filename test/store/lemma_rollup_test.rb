@@ -102,9 +102,9 @@ module Store
 
     def test_migration_mints_the_three_rollup_tables_with_their_natural_keys
       assert_equal %i[lemma language century basis grade source_id occurrences documents
-                      occurrences_once documents_once stage],
+                      occurrences_once documents_once stage tokens],
                    @catalog.schema(:lemma_rollup).map(&:first)
-      assert_equal %i[language century basis stage grade source_id attestations attestations_once],
+      assert_equal %i[language century basis stage grade source_id attestations attestations_once tokens],
                    @catalog.schema(:lemma_denominators).map(&:first)
       assert_equal %i[language century basis source_id documents passages],
                    @catalog.schema(:language_curve).map(&:first)
@@ -397,6 +397,53 @@ module Store
         key = row.slice(:language, :century, :basis, :stage, :grade, :source_id)
         assert_equal rollup.where(key).sum(:occurrences), row[:attestations], key.inspect
       end
+    end
+
+    # The running words: a lemma repeated inside a passage counts every
+    # token (tokens) while occurrences stays one per passage; the
+    # denominators sum the tokens of every lemma, so the rate per million
+    # words divides tokens by tokens.
+    def test_tokens_count_every_occurrence_and_sum_into_the_denominators
+      doc = document(@gold, "urn:k:nt", language: "grc")
+      date(doc, 50, 90, date_class: "composition")
+      passage(doc, 1, lemmas: %w[καί λέγω καί καί], language: "grc")
+      passage(doc, 2, lemmas: %w[καί ὁ .], language: "grc")
+      index!
+      build!
+      kai = Nabu::Normalize.search_form("καί", language: "grc")
+      row = rollup_rows(kai).first
+      assert_equal [2, 4], row.values_at(:occurrences, :tokens), "two passages, four tokens"
+      cell = @catalog[:lemma_denominators].where(language: "grc", century: 1, grade: "gold").first
+      assert_equal 5, cell[:attestations], "distinct lemmas per passage, punctuation included"
+      assert_equal 6, cell[:tokens], "running words: every lettered token, the full stop left out"
+    end
+
+    # A lemma index built before the token count leaves tokens NULL — the
+    # rollup never passes a partial sum off as the running words.
+    def test_tokens_stay_null_over_a_lemma_index_without_the_column
+      seed
+      fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+      fulltext.alter_table(:passage_lemmas) { drop_column :tokens }
+      fulltext.disconnect
+      build!
+      assert_equal [nil], @catalog[:lemma_rollup].distinct.select_map(:tokens)
+      assert_equal [nil], @catalog[:lemma_denominators].distinct.select_map(:tokens)
+      assert_operator @catalog[:lemma_denominators].sum(:attestations), :>, 0
+    end
+
+    def test_a_cell_with_any_token_less_row_reads_null
+      seed
+      fulltext = Nabu::Store.connect_fulltext(@fulltext_path)
+      hostis_bce = @catalog[:passages].where(urn: "urn:t:bce:2").get(:id)
+      fulltext[:passage_lemmas].where(passage_id: hostis_bce).update(tokens: nil)
+      fulltext.disconnect
+      build!
+      bce = rollup_rows("hostis").find { |row| row[:century] == -2 }
+      assert_nil bce[:tokens], "one of the cell's two passages has no count"
+      et = rollup_rows("et").find { |row| row[:century] == -2 }
+      assert_equal 1, et[:tokens]
+      cell = @catalog[:lemma_denominators].where(language: "lat", century: -2, grade: "gold").first
+      assert_nil cell[:tokens]
     end
 
     # -- language_mix + language_curve --------------------------------------------

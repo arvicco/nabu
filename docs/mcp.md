@@ -814,17 +814,20 @@ scopes to one language code (recommended: the rates are then per million
 words of that language). The payload: `first` / `last` attested century
 with their date bases; `curve` — one row per century (the midpoint of the
 document's date envelope; `undated` last) with `gold` and `silver`
-`{occurrences, documents}`; `stages` — the same by language stage (the
+`{occurrences, documents, tokens}`; `stages` — the same by language stage (the
 attesting document's lect stage, `grc:koi`, `lat:cla`; `null` = unstaged);
 the top `sources`. Each curve and stage row carries `words` — the
-denominator, the lemmatized words of the same language(s), century or
+denominator, the running words of the same language(s), century or
 stage and grade, every source — and `per_million` (`gold`, `silver`, and
 both together as `all`; `null` where the denominator is zero). Compare
 rates across centuries, never raw counts: a bigger holding is not a
-commoner word. `basis` states what a word is (one lemma attestation: one
-distinct lemma in one passage, the numerator's own grain — a lemma
-repeated inside a passage counts once on both sides) and `dated_share`,
-the share of the scope's words in dated documents. Everything is read
+commoner word. `unit` names what is counted: `"tokens"` — every token,
+a lemma repeated inside a passage counted each time, punctuation left
+out (`tokens` is the numerator, `occurrences` the passages) — or
+`"passage attestations"` (one distinct lemma in one passage, on both
+sides of the ratio) while the lemma index predates its token counts;
+one unit for the whole payload. `basis` states what a word is and
+`dated_share`, the share of the scope's words in dated documents. Everything is read
 from precompiled rollups (`lemma_rollup`, `lemma_denominators`); an
 unbuilt rollup answers `status: "unbuilt"` with the refresh note, and
 unbuilt denominators leave the counts alone with `denominators:

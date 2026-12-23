@@ -499,7 +499,7 @@ lect_stats(kind, key, documents, ...)
    -- write-time-census stance), so the numbers can never drift from the
    -- facet they summarize.
 lemma_rollup(lemma, language, century, basis, grade, source_id, occurrences, documents,
-             occurrences_once, documents_once, stage)
+             occurrences_once, documents_once, stage, tokens)
 language_curve(language, century, basis, source_id, documents, passages)
 language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- P121-2 (migration 038): the lemma attestation instrument, written by
@@ -531,8 +531,15 @@ language_mix(document_id, source_id, urn, languages, language_count, switches)
    -- lat:cla; variety/script/ortho dropped), carried only when the
    -- passage language is the document's own code or the stage's anchor;
    -- NULL = unstaged. Part of the natural key.
+   -- tokens (migration 068): the running words — every token carrying
+   -- the lemma, a repeat inside a passage counted each time — the sum of
+   -- the fulltext passage_lemmas.tokens column (each index row keeps the
+   -- count of its lemma's tokens in the passage; a token whose lemma
+   -- carries no letter or digit, punctuation, counts 0). NULL when any
+   -- index row of the cell lacks the count (an index built before the
+   -- column; it arrives with the next full rebuild).
 lemma_denominators(language, century, basis, stage, grade, source_id, attestations,
-                   attestations_once)   -- index (language, grade, century)
+                   attestations_once, tokens)   -- index (language, grade, century)
    -- Migration 067: the per-million denominators of `nabu lemma`,
    -- nabu_lemma and `export lemmas` (century_words) — lemma_rollup's
    -- occurrences (and occurrences_once) summed over every lemma of a
@@ -540,7 +547,11 @@ lemma_denominators(language, century, basis, stage, grade, source_id, attestatio
    -- and per source), so numerator and denominator share one grain: a
    -- word is one lemma attestation, one distinct lemma in one passage.
    -- A few thousand rows; the card reads them by index, never by summing
-   -- the rollup at question time.
+   -- the rollup at question time. tokens (migration 068) sums the
+   -- rollup's tokens the same way (NULL unless every row counted): the
+   -- running-word denominator. The card divides tokens by tokens when
+   -- every row in scope carries them, and otherwise stays on the passage
+   -- unit for the whole card and says so.
 same_sentence_links(passage_id, source_id, language, group_key, words, gold_lemmas,
                     linked, counted)   -- index (language, group_key)
    -- Migration 057, written by Store::SameSentenceLinks: the "same

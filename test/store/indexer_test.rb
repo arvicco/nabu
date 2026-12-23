@@ -387,6 +387,35 @@ module Store
       assert_equal "λέγειν, εἰπεῖν", lemmas.first.fetch(:surface_forms)
     end
 
+    # The row keeps the running words it stands for: a lemma repeated
+    # inside the passage counts every token, so a rate per million words
+    # can count occurrences, not passages. A punctuation lemma (no letter
+    # or digit) is a token but not a word.
+    def test_lemma_rows_count_every_token_of_the_lemma
+      doc = make_document(urn: "urn:d:1")
+      make_passage(doc, urn: "urn:d:1:1", text_normalized: "x", sequence: 0,
+                        annotations: token_annotations(%w[καί καί], %w[λέγω λέγει], %w[καί καὶ], %w[. .],
+                                                       %w[καί καί]))
+      rebuild!
+
+      tokens = lemmas.to_h { |row| [row[:lemma_raw], row[:tokens]] }
+      assert_equal({ "καί" => 3, "λέγω" => 1, "." => 0 }, tokens)
+    end
+
+    # A lemma table built before the tokens column keeps taking a sync's
+    # slice (token-less rows) — the column arrives with the next full
+    # rebuild, never by forcing one.
+    def test_refresh_writes_token_less_rows_into_a_table_built_before_the_column
+      doc = make_document(urn: "urn:d:s")
+      make_passage(doc, urn: "urn:d:s:1", text_normalized: "λεγει", sequence: 0,
+                        annotations: token_annotations(%w[λέγω λέγει]))
+      rebuild!
+      @fulltext.alter_table(Nabu::Store::Indexer::LEMMA_TABLE) { drop_column :tokens }
+
+      refresh!
+      assert_equal ["λέγω"], lemmas.select_map(:lemma_raw)
+    end
+
     # The fold is per-language, like text_normalized: a Latin lemma takes the
     # lat v→u rule; final-sigma Greek dictionary forms take grc ς→σ (λόγος —
     # lemmas routinely END in ς — folds to λογοσ, consistent because BOTH
