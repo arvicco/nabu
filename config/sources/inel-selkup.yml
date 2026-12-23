@@ -2,7 +2,7 @@ inel-selkup:   # 02-sources row 681
   adapter: Nabu::Adapters::InelSelkup
   adopted: "2026-12-23"
   axes: [uralic]
-  wired: false   # first sync not yet run
+  wired: true   # first sync verified 2026-12-23
   sync_policy: frozen   # an immutable repository version; a new release = a re-pin
   # The INEL Selkup Corpus 2.0 (Universität Hamburg, record 9754): 352
   # glossed Selkup texts from Angelina Kuzmina's archive (1960–1977) in

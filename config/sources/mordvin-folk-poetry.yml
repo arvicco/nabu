@@ -2,7 +2,7 @@ mordvin-folk-poetry:
   adapter: Nabu::Adapters::MordvinFolkPoetry
   adopted: "2026-12-23"
   axes: [uralic]
-  wired: false   # awaiting the first sync. Sparse clone of the
+  wired: true   # first sync verified 2026-12-23
                  # emerald/fieldwork-and-early-literary-texts cone (8 files, 7.6 MB).
                  # EXPECT 163 docs (8 volume documents + 131 songs of vol. I + 24 of
                  # vol. V) / ~11,500 passages, 0 errored, README.md skipped by rule;

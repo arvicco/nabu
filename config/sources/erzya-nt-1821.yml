@@ -2,7 +2,7 @@ erzya-nt-1821:
   adapter: Nabu::Adapters::ErzyaNt1821
   adopted: "2026-12-23"
   axes: [uralic, biblical]
-  wired: false   # awaiting the first sync. Sparse clone of the
+  wired: true   # first sync verified 2026-12-23
                  # emerald/myv_new-testament_1821-1827 cone (~8 MB). EXPECT 28 docs
                  # (27 books + the title page) / 7,177 passages, 0 errored, 4 files
                  # skipped by rule (XML01, two HTML renderings, README); eyeball
