@@ -50,9 +50,12 @@ module Nabu
 
       Filters (as in search): --lang, --license, --source, --axis, --from/--to,
       --century, --date-basis, --place, --kind, --type, --facet, --lect,
-      --script, --loans. With --lemma: --lang, --license, --source, --axis,
-      --loans (the date, place, kind and lect filters compose with a text
-      query only). --limit (default 20) caps the lines shown.
+      --script, --loans — with a text query and with --lemma alike (a
+      filter means on a lemma concordance what it means on `search
+      --lemma`). --limit (default 20) caps the lines shown. A --lemma
+      concordance sorted by date whose matches overflow the lines read is
+      read in the lemma's own date order, so the lines are the oldest
+      attestations.
 
       Layout: left context is trimmed to --width cells per side (default 40)
       and right-justified so the keyword column lines up; the right context is
@@ -69,6 +72,7 @@ module Nabu
                                                  #   λέγουσι, εἶπας, εἰπεῖν…
         nabu concord sapientia --lang lat --sample 25 --seed 7
         nabu concord sapientia --lang lat --from -100 --to 100 --out sapientia.csv
+        nabu concord --lemma λόγος --lang grc --from -500 --to -300
     HELP
     option :lang, type: :string, desc: "Restrict to a passage language (e.g. grc, lat)"
     option :license, type: :string,
@@ -182,7 +186,8 @@ module Nabu
       end
 
       # The document filters, as Concord takes them (TEXT_FILTERS keys);
-      # with --lemma the ones it does not take are refused by name.
+      # with --lemma the ones it does not take (none of these today — the
+      # metre filters are not concord options) are refused by name.
       def concord_filters(catalog, config)
         from, to = date_window
         _names, sources = axis_membership(command: "concord", config: config)

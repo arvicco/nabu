@@ -20,8 +20,8 @@ module Nabu
         "names the seed used). `format` (csv|jsonl) adds the rows serialized under `export`. " \
         "Every payload carries a `manifest` (query, filters, library state, total, date) for " \
         "citing the concordance. Filters as nabu_search: lang, license, source, axis, from/to/" \
-        "century, date_basis, place, script, kind, facets, lect (with lemma: lang, license, " \
-        "source, axis). Context is trimmed to `width` characters per side (default " \
+        "century, date_basis, place, script, kind, facets, lect — with query and lemma alike " \
+        "(on a lemma, as on nabu_search's lemma lane). Context is trimmed to `width` characters per side (default " \
         "#{CONCORD_DEFAULT_WIDTH}, max #{CONCORD_MAX_WIDTH}; … marks clipped context). Bounded " \
         "(default #{CONCORD_DEFAULT_LIMIT}, max #{CONCORD_MAX_LIMIT}) with an honest 'showing k' " \
         "note; each row carries urn, language, license_class, and source — PRESERVE the license " \
@@ -80,7 +80,7 @@ module Nabu
         end
 
         sort, sample, seed, format = concord_shape(args)
-        filters, lects = concord_filters(args, mode)
+        filters, lects = concord_filters(args)
         catalog = resolve(@catalog) or return note(NO_CORPUS_NOTE)
         source, sources = search_scope(args, catalog)
         filters = filters.merge(source: source, sources: sources)
@@ -127,15 +127,15 @@ module Nabu
       end
 
       # [filters (Concord's keys, source/axis added by the caller), lects]
-      # through nabu_search's own resolution helpers and refusals — a
-      # date/place/kind/lect filter with lemma is refused there, by name.
-      def concord_filters(args, mode)
-        from, to, place = search_date(args, mode, nil)
-        kind = search_kind(args, mode, nil)
-        facets = (search_facets(args, mode, nil) || {}).merge(kind ? { "kind" => kind } : {})
-        lect, lects = search_lect(args, mode, nil)
-        filters = { from: from, to: to, place: place, date_basis: search_date_basis(args, mode, nil),
-                    script: search_script(args, mode, nil), facets: (facets unless facets.empty?), lect: lect }
+      # through nabu_search's own resolution helpers and refusals; every
+      # one composes with query and lemma alike (Query::Concord::LEMMA_FILTERS).
+      def concord_filters(args)
+        from, to, place = search_date(args)
+        kind = search_kind(args)
+        facets = (search_facets(args) || {}).merge(kind ? { "kind" => kind } : {})
+        lect, lects = search_lect(args)
+        filters = { from: from, to: to, place: place, date_basis: search_date_basis(args),
+                    script: search_script(args), facets: (facets unless facets.empty?), lect: lect }
         [filters, lects]
       end
 

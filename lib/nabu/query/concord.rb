@@ -102,11 +102,24 @@ module Nabu
     # == Filters
     #
     # Text mode honours every document filter Search#run_scan takes
-    # (TEXT_FILTERS). Lemma mode takes the ones LemmaSearch honours
-    # (LEMMA_FILTERS) and refuses the rest by name — never dropped
-    # silently; the lemma-under-date/place/kind/lect composition belongs to
-    # the lemma search itself, and once LemmaSearch#run and #count take
-    # those keywords, adding them to LEMMA_FILTERS is the whole wiring.
+    # (TEXT_FILTERS). Lemma mode takes the ones LemmaSearch#run honours
+    # (LEMMA_FILTERS: the date window, date basis, place, kind and facets,
+    # lect, script and radius beside source/axis/loans) — passed through,
+    # so a filter means on a lemma concordance what it means on a lemma
+    # search — and refuses the rest by name (the metre filters, which the
+    # lemma search does not take), never dropping one silently.
+    #
+    # A lemma concordance sorted by date (and not sampled) whose
+    # passage-order pool does not hold every match is read again in the
+    # lemma's OWN date order (LemmaSearch sort: :date, #read_pool): the
+    # pool is then the oldest attestations, not the first ones in passage
+    # order sorted after; the rows are ordered by the primary date as on
+    # every concordance. The date order is not the cheaper read — measured
+    # 2026-12-23 on the live library (grc, warm): μῆνις (396 matches)
+    # 0.03 s in passage order against 0.5 s dated; λέγω 0.2 s against
+    # 0.5 s; λόγος under −500…−300 0.35 s against 0.23 s — so a pool that
+    # holds every match keeps the passage-order read and its sort, and
+    # only a cut pool pays for the dated one.
     class Concord
       # One KWIC row. +left+ and +right+ are already trimmed to the requested
       # width (left right-justified, right left-justified, ellipsis where
@@ -186,7 +199,7 @@ module Nabu
       # The document filters each mode takes (class note, Filters).
       TEXT_FILTERS = %i[source sources from to place facets lect script date_basis within loans meter
                         meter_pattern].freeze
-      LEMMA_FILTERS = %i[source sources loans].freeze
+      LEMMA_FILTERS = %i[source sources loans from to place facets lect script within date_basis].freeze
       # The filters Search#count answers with one index count (the index
       # carries a language and a source column).
       INDEX_FILTERS = %i[source sources].freeze
@@ -209,10 +222,16 @@ module Nabu
         extra = active(filters).keys - LEMMA_FILTERS
         return if extra.empty?
 
-        names = extra.map { |key| key == :sources ? "axis" : key.to_s.tr("_", "-") }
+        names = extra.map { |key| filter_name(key) }
         raise Nabu::Error, "a lemma concordance does not yet compose with #{names.join(', ')} — " \
-                           "it takes #{LEMMA_FILTERS.map { |key| key == :sources ? 'axis' : key }.join(', ')}, " \
+                           "it takes #{LEMMA_FILTERS.map { |key| filter_name(key) }.join(', ')}, " \
                            "lang and license; a text query takes them all"
+      end
+
+      # A filter key as the reader types it (sources is --axis; facets
+      # carry --kind and --facet).
+      def self.filter_name(key)
+        { sources: "axis", facets: "kind/facet" }.fetch(key) { key.to_s.tr("_", "-") }
       end
 
       def self.active(filters)
@@ -223,7 +242,7 @@ module Nabu
       def initialize(catalog:, fulltext:, lects: :auto, places: nil)
         @catalog = catalog
         @search = Search.new(catalog: catalog, fulltext: fulltext, lects: lects, places: places)
-        @lemma_search = LemmaSearch.new(catalog: catalog, fulltext: fulltext)
+        @lemma_search = LemmaSearch.new(catalog: catalog, fulltext: fulltext, lects: lects, places: places)
       end
 
       # Concord +query+ (or +lemma+) and return the first +limit+ Rows in
@@ -245,8 +264,9 @@ module Nabu
         filters = self.class.active(filters)
         self.class.refuse_lemma_filters!(filters) if lemma
         notes = []
-        read, tiers_for, cut = pool_hits(query, lemma, lang: lang, license: license, filters: filters, pool: pool,
-                                                       walk_ceiling: walk_ceiling, notes: notes)
+        read, tiers_for, cut = read_pool(query, lemma, lang: lang, license: license, filters: filters, pool: pool,
+                                                       walk_ceiling: walk_ceiling, notes: notes,
+                                                       dated: lemma && sort == "date" && sample.nil?)
         kept = read.reject { |hit| hold_out.include?(hit.license_class) }
         complete = read.size <= pool && !cut
         total, bounded = if complete
@@ -265,17 +285,31 @@ module Nabu
 
       private
 
+      # #pool_hits in corpus order; under +dated+ (a lemma concordance
+      # sorted by date, unsampled) a pool that does not hold every match
+      # is read again in the lemma's own date order (class note, Filters),
+      # so the pool is the oldest attestations.
+      def read_pool(query, lemma, pool:, notes:, dated:, **)
+        read, tiers_for, cut = pool_hits(query, lemma, pool: pool, notes: notes, **)
+        return [read, tiers_for, cut] unless dated && (read.size > pool || cut)
+
+        notes.clear
+        pool_hits(query, lemma, pool: pool, notes: notes, dated: true, **)
+      end
+
       # [hits read (up to pool + 1), tiers_for, cut]. cut: a walk ceiling
       # stopped the read (noted). tiers_for.(hit) yields the
       # pristine terms to locate in that hit, in priority tiers: the query's
       # phrases then its words (text mode, shared across hits) or the hit's
-      # own matched surface forms (lemma mode).
-      def pool_hits(query, lemma, lang:, license:, filters:, pool:, walk_ceiling:, notes:)
+      # own matched surface forms (lemma mode). +dated+: a lemma pool is
+      # read in the lemma's own date order (class note, Filters).
+      def pool_hits(query, lemma, lang:, license:, filters:, pool:, walk_ceiling:, notes:, dated: false)
         if lemma
           hits = @lemma_search.run(lemma, lang: lang, license: license, limit: pool + 1, walk_ceiling: walk_ceiling,
-                                          **filters.slice(*LEMMA_FILTERS))
+                                          sort: (:date if dated), **filters.slice(*LEMMA_FILTERS))
           hint = @lemma_search.incomplete_hint
-          notes << walk_note(hint) if hint
+          notes << (dated ? hint : walk_note(hint)) if hint
+          notes << @lemma_search.place_note if @lemma_search.place_note
           [hits, ->(hit) { [surface_terms(hit.surface_forms)] }, !hint.nil?]
         else
           tiers = query_tiers(query)

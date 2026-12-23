@@ -581,12 +581,143 @@ module Query
       assert_equal 1, result.total
     end
 
-    # The composition of a lemma with the document filters is not built
-    # here: the lemma path takes exactly the filters LemmaSearch honours
-    # and refuses the rest by name, never dropping one silently.
-    def test_lemma_mode_refuses_a_filter_the_lemma_path_does_not_honour
-      error = assert_raises(Nabu::Error) { page(nil, lemma: "λέγω", filters: { from: -500 }) }
-      assert_match(/from/, error.message)
+    # The lemma path takes the document filters LemmaSearch honours and
+    # refuses the rest (the metre filters) by name, never dropping one
+    # silently.
+    def test_lemma_mode_refuses_the_metre_filters_by_name
+      error = assert_raises(Nabu::Error) { page(nil, lemma: "λέγω", filters: { meter: "hexameter" }) }
+      assert_match(/does not yet compose with meter/, error.message)
+      error = assert_raises(Nabu::Error) { page(nil, lemma: "λέγω", filters: { meter_pattern: "-uu" }) }
+      assert_match(/meter-pattern/, error.message)
+    end
+
+    # -- lemma mode under the document filters -----------------------------------
+    #
+    # The UD Ancient Greek PROIEL lemma/form pairs (λέγω: εἶπας, λέγειν,
+    # εἰπεῖν), on four documents created LATE FIRST, so passage order
+    # (the lemma's default order) is the reverse of the date order:
+    #
+    #   late     101–200 CE, artifact, place Oxyrhynchus, lect grc:koi
+    #   undated  no date
+    #   classic  350–300 BCE, artifact, kind literary/poetry, facet genre
+    #            epigram, lect grc:cla/att, artifact script grek
+    #   old      450–400 BCE, composition, place Athenae, lect grc:cla/att
+
+    def dated_lemma_corpus
+      @late = lemma_document("urn:t:late", -> { [101, 200, "artifact", "Oxyrhynchus"] }, lect: "grc:koi")
+      make_passage(@late, urn: "urn:t:late:1", text: "εἰπεῖν τάδε", sequence: 1, lemmas: [%w[λέγω εἰπεῖν]])
+      @undated = lemma_document("urn:t:undated", nil)
+      make_passage(@undated, urn: "urn:t:undated:1", text: "λέγειν οὐκ", sequence: 1, lemmas: [%w[λέγω λέγειν]])
+      @classic = lemma_document("urn:t:classic", -> { [-350, -300, "artifact", nil] }, lect: "grc:cla/att")
+      @catalog[:document_facets].insert(document_id: @classic.id, facet: "kind", value: "literary/poetry")
+      @catalog[:document_facets].insert(document_id: @classic.id, facet: "genre", value: "epigram")
+      @catalog[:document_axes].insert(document_id: @classic.id, axis_source: "artifact-script",
+                                      artifact_script: "grek")
+      make_passage(@classic, urn: "urn:t:classic:1", text: "λέγειν ἢ εἰπεῖν", sequence: 1,
+                             lemmas: [%w[λέγω λέγειν], %w[λέγω εἰπεῖν]])
+      @old = lemma_document("urn:t:old", -> { [-450, -400, "composition", "Athenae"] }, lect: "grc:cla/att")
+      make_passage(@old, urn: "urn:t:old:1", text: "σὺ δὲ εἶπας.", sequence: 1, lemmas: [%w[σύ σὺ], %w[λέγω εἶπας]])
+      make_passage(@old, urn: "urn:t:old:2", text: "λέγειν μέν", sequence: 2, lemmas: [%w[λέγω λέγειν]])
+      rebuild!
+    end
+
+    def lemma_document(urn, dating, lect: nil)
+      doc = make_document(urn: urn, title: urn)
+      if dating
+        not_before, not_after, date_class, place = dating.call
+        @catalog[:document_axes].insert(document_id: doc.id, not_before: not_before, not_after: not_after,
+                                        date_class: date_class, place_name: place, axis_source: "test")
+      end
+      @catalog[:document_facets].insert(document_id: doc.id, facet: "lect", value: lect) if lect
+      doc
+    end
+
+    def lemma_urns(**filters)
+      page(nil, lemma: "λέγω", filters: filters).rows.map(&:urn)
+    end
+
+    def test_lemma_mode_composes_with_a_date_window
+      dated_lemma_corpus
+      result = page(nil, lemma: "λέγω", filters: { from: -500, to: -300 })
+      assert_equal %w[urn:t:classic:1 urn:t:old:1 urn:t:old:2], result.rows.map(&:urn),
+                   "the two classical documents, in corpus order; the late and undated ones fall out"
+      assert_equal 3, result.total
+      refute result.bounded
+      assert_equal "εἶπας", result.rows[1].keyword, "the keyword is still the attested surface form"
+      assert_equal %w[urn:t:late:1], lemma_urns(from: 101, to: 200)
+    end
+
+    def test_lemma_mode_composes_with_the_date_basis
+      dated_lemma_corpus
+      assert_equal %w[urn:t:old:1 urn:t:old:2], lemma_urns(date_basis: "composition")
+    end
+
+    def test_lemma_mode_composes_with_the_place_filter
+      dated_lemma_corpus
+      assert_equal %w[urn:t:late:1], lemma_urns(place: "oxyrhynch%")
+      assert_equal %w[urn:t:old:1 urn:t:old:2], lemma_urns(place: "Athenae")
+    end
+
+    def test_lemma_mode_composes_with_the_kind_and_a_facet
+      dated_lemma_corpus
+      assert_equal %w[urn:t:classic:1], lemma_urns(facets: { "kind" => "literary" }),
+                   "the kind family: literary/poetry is under literary"
+      assert_equal %w[urn:t:classic:1], lemma_urns(facets: { "genre" => "epigr%" })
+      assert_empty lemma_urns(facets: { "kind" => "legal" })
+    end
+
+    def test_lemma_mode_composes_with_the_lect_filter
+      dated_lemma_corpus
+      lects = Nabu::Lects.load(Nabu::TestSupport.fixtures("nabu-lects"))
+      run = lambda do |lect|
+        Nabu::Query::Concord.new(catalog: @catalog, fulltext: @fulltext, lects: lects)
+                            .page(nil, lemma: "λέγω", filters: { lect: lect }).rows.map(&:urn)
+      end
+      assert_equal %w[urn:t:late:1], run.call("grc:koi")
+      assert_equal %w[urn:t:classic:1 urn:t:old:1 urn:t:old:2], run.call("grc:cla")
+    end
+
+    def test_lemma_mode_composes_with_the_script_filter
+      dated_lemma_corpus
+      assert_equal %w[urn:t:classic:1], lemma_urns(script: "grek")
+    end
+
+    # Sorted by date, the lemma concordance reads the lemma's OWN date
+    # order, so a pool smaller than the matches holds the oldest
+    # attestations — not the first ones in passage order sorted after.
+    def test_a_lemma_concordance_sorted_by_date_pools_the_oldest_attestations
+      dated_lemma_corpus
+      result = page(nil, lemma: "λέγω", sort: "date", pool: 2)
+      assert_equal %w[urn:t:old:1 urn:t:old:2], result.rows.map(&:urn),
+                   "the two oldest, though the late document comes first in passage order"
+      assert result.bounded, "two of five read: the total is a floor"
+      assert_equal [-450, -400], [result.rows.first.date_from, result.rows.first.date_to]
+
+      whole = page(nil, lemma: "λέγω", sort: "date")
+      assert_equal %w[urn:t:old:1 urn:t:old:2 urn:t:classic:1 urn:t:late:1 urn:t:undated:1], whole.rows.map(&:urn),
+                   "oldest first, undated last"
+      assert_equal 5, whole.total
+      refute whole.bounded
+    end
+
+    def test_a_lemma_concordance_sorted_by_date_takes_the_filters
+      dated_lemma_corpus
+      result = page(nil, lemma: "λέγω", sort: "date", filters: { from: -400 })
+      assert_equal %w[urn:t:old:1 urn:t:old:2 urn:t:classic:1 urn:t:late:1], result.rows.map(&:urn)
+    end
+
+    # The text path is untouched by the lemma wiring: it still takes every
+    # document filter, the metre ones among them, and pools in corpus order.
+    def test_the_text_path_is_unchanged
+      dated_lemma_corpus
+      result = page("λεγειν", filters: { from: -500, to: -300 })
+      assert_equal %w[urn:t:classic:1 urn:t:old:2], result.rows.map(&:urn)
+      assert_equal 2, result.total
+      assert_equal %w[urn:t:classic:1], page("λεγειν", filters: { facets: { "kind" => "literary" } }).rows.map(&:urn)
+      assert_empty page("λεγειν", filters: { meter: "hexameter" }).rows, "the metre filter composes, unrefused"
+      sorted = page("λεγειν", sort: "date", pool: 2)
+      assert_equal %w[urn:t:classic:1 urn:t:undated:1], sorted.rows.map(&:urn),
+                   "a text pool is still the first matches in index order (undated, classic), sorted after"
     end
 
     def test_lemma_mode_takes_the_source_filter

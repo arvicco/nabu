@@ -2515,14 +2515,61 @@ module MCP
       assert_equal "μῆνιν", JSON.parse(body.fetch("export").lines.first).fetch("keyword")
     end
 
-    def test_concord_takes_the_source_filter_and_refuses_a_lemma_date_filter
+    def test_concord_takes_the_source_filter
       seed_corpus
       body = payload(call("nabu_concord", { "query" => "αειδε", "source" => "perseus" }))
       assert_equal 2, body.fetch("total"), "the private source's line stays out"
-      error = assert_raises(Nabu::MCP::Tools::InvalidArguments) do
-        call("nabu_concord", { "lemma" => "λέγω", "from" => -500 })
-      end
-      assert_match(/lemma/, error.message)
+    end
+
+    # A lemma concordance takes nabu_search's document filters, with the
+    # meaning they have on a lemma search (seed_dated_lemma_corpus: old,
+    # 450–400 BCE by composition; young, 101–200 CE, Oxyrhynchus,
+    # funerary/epitaph, lect grc~latn).
+    def concord_lemma_urns(arguments, rig: nil)
+      result = (rig || tools).call("nabu_concord", { "lemma" => "λέγω" }.merge(arguments))
+      payload(result).fetch("rows").map { |row| row.fetch("urn") }
+    end
+
+    def test_concord_lemma_takes_the_date_window_and_date_basis
+      seed_dated_lemma_corpus
+      body = payload(call("nabu_concord", { "lemma" => "λέγω", "from" => -500, "to" => -300 }))
+      assert_equal(%w[urn:d:old:1], body.fetch("rows").map { |row| row.fetch("urn") })
+      assert_equal "εἶπας", body.fetch("rows").first.fetch("keyword")
+      assert_equal 1, body.fetch("total")
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "century" => 2 })
+      assert_equal %w[urn:d:old:1], concord_lemma_urns({ "date_basis" => "composition" })
+    end
+
+    def test_concord_lemma_takes_the_place
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "place" => "oxyrhynch%" })
+    end
+
+    def test_concord_lemma_takes_the_kind_and_facets
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "kind" => "funerary" })
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "facets" => { "kind" => "funerary%" } })
+      assert_empty concord_lemma_urns({ "kind" => "letter" })
+    end
+
+    def test_concord_lemma_takes_the_lect_and_script
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "lect" => "grc~latn" }, rig: tools(lects: lects))
+      assert_equal %w[urn:d:young:1], concord_lemma_urns({ "script" => "latn" })
+    end
+
+    def test_concord_lemma_sorted_by_date_reads_oldest_first
+      seed_dated_lemma_corpus
+      assert_equal %w[urn:d:old:1 urn:d:young:1], concord_lemma_urns({ "sort" => "date" })
+    end
+
+    # The text path is unchanged under the same filters.
+    def test_concord_text_path_takes_the_same_filters
+      seed_dated_lemma_corpus
+      body = payload(call("nabu_concord", { "query" => "κυριε", "from" => -500, "to" => -300 }))
+      assert_equal(%w[urn:d:old:1], body.fetch("rows").map { |row| row.fetch("urn") })
+      body = payload(call("nabu_concord", { "query" => "κυριε", "kind" => "funerary" }))
+      assert_equal(%w[urn:d:young:1], body.fetch("rows").map { |row| row.fetch("urn") })
     end
 
     def test_concord_holds_restricted_rows_out_of_the_total_too

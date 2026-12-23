@@ -366,13 +366,18 @@ Contract additions (2026-12-23, all additive — no existing key changed):
   they are of the rows unless `include_restricted`.
 - **Filters** — `source`, `axis`, `from`, `to`, `century`, `date_basis`,
   `place`, `script`, `kind`, `facets`, `lect`: nabu_search's own arguments,
-  resolved by the same helpers with the same refusals (with `lemma`, only
-  `source`/`axis` compose; the rest are refused naming the lemma, as in
-  nabu_search).
+  resolved by the same helpers with the same refusals. Every one composes
+  with `query` and `lemma` alike (2026-12-23, the same day: a `lemma` with
+  `from`/`to`/`century`/`date_basis`/`place`/`script`/`kind`/`facets`/`lect`
+  was first refused, and now answers with the meaning those filters have on
+  nabu_search's lemma lane). A filter the lemma concordance does not take
+  is still refused by name; of nabu_concord's arguments, none is.
 - **Order** — `sort`: `left1`/`left2`/`right1`/`right2` (the first/second
   word before/after the keyword; `left`/`right` alias the first), `date`
   (the document's primary date, earliest first, undated last), `source`.
-  Present-only `sort` key on a sorted payload.
+  Present-only `sort` key on a sorted payload. A `lemma` concordance sorted
+  by `date` (unsampled) whose matches overflow the 2,000 read is read in the
+  lemma's own date order, so its rows are the oldest attestations.
 - **Sample** — `sample` (1–50 rows drawn from the matches read, replacing
   `limit`) and `seed` (only with `sample`; the same seed over the same
   library gives the same rows). The payload names the `seed` used.

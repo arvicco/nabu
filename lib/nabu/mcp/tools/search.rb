@@ -784,7 +784,7 @@ module Nabu
       # (one CatalogJoin filter under every lane). `century` is shorthand for
       # a from/to window; year 0 and from>to are rejected with a clear
       # message (the reviewed guards).
-      def search_date(args, _mode = nil, _near = nil)
+      def search_date(args)
         from = int_arg(args, "from")
         to = int_arg(args, "to")
         century = int_arg(args, "century")
@@ -807,7 +807,7 @@ module Nabu
       # semantics) — every lane the timeline filters. The class list is
       # parsed once here, so an unknown (or empty) class is refused as an
       # argument error naming the known set, never a silent empty page.
-      def search_date_basis(args, _mode = nil, _near = nil)
+      def search_date_basis(args)
         value = string_arg(args, "date_basis")
         return nil if value.nil?
 
@@ -821,16 +821,16 @@ module Nabu
       # The kind facet arg (P100-5, the P99 CLI --kind's exact semantics).
       # Threaded as the facets hash entry the CLI's facet_filters builds, so
       # the family matching lives once, in CatalogJoin#kind_exists.
-      def search_kind(args, _mode = nil, _near = nil) = string_arg(args, "kind")
+      def search_kind(args) = string_arg(args, "kind")
 
       # The generic facet filter (the CLI search --facet parity). Threaded
       # into the same facets hash kind rides (run_search), so the
       # document-or-passage grain matching lives once, in CatalogJoin.
-      def search_facets(args, _mode = nil, _near = nil) = facets_arg(args)
+      def search_facets(args) = facets_arg(args)
 
       # The script filter arg (P75 C-2); tag shape/fold is enforced once in
       # Search#script_code.
-      def search_script(args, _mode = nil, _near = nil) = string_arg(args, "script")
+      def search_script(args) = string_arg(args, "script")
 
       # The sort arg: "date" orders lemma hits oldest first
       # (Query::LemmaSearch sort: :date) — lemma only, a page (not near,
@@ -952,7 +952,7 @@ module Nabu
       # caller-fixable InvalidArguments, mirroring the CLI's require_lects!
       # pre-check; returns [lect, lects] so run_search never re-resolves
       # the seam.
-      def search_lect(args, _mode = nil, _near = nil)
+      def search_lect(args)
         lect = string_arg(args, "lect")
         return [nil, nil] unless lect
 
