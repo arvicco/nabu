@@ -7,6 +7,7 @@ require "time"
 require_relative "../errors"
 require_relative "../store/rebuild_runs"
 require_relative "../store/source_aggregates"
+require_relative "../vectors_home"
 require_relative "db_snapshot"
 
 module Nabu
@@ -32,7 +33,9 @@ module Nabu
     #
     # The verify step reads the newest census captured BEFORE the rebuild
     # it checks (.latest_before), so a census taken after the rebuild can
-    # never pass for the before picture.
+    # never pass for the before picture. `nabu rebuild` itself captures
+    # one at its start, before the drop (CLI#run_full_rebuild); the rake
+    # task stays for a census at any other moment.
     module RebuildCensus
       DIRNAME = "rebuild"
       PATTERN = "census-*.json"
@@ -44,7 +47,8 @@ module Nabu
       def dir(local_dir) = File.join(local_dir, DIRNAME)
 
       # The census as a Hash (string keys — what lands in the file).
-      def build(catalog:, db_dir:, ledger: nil, now: Time.now, git_sha: Store::RebuildRuns.code_revision)
+      def build(catalog:, db_dir:, ledger: nil, local_dir: nil, now: Time.now,
+                git_sha: Store::RebuildRuns.code_revision)
         unless Store::SourceAggregates.available?(catalog)
           raise Refused, "the catalog has no source_aggregates table (pre-054) — run `rake aggregates:backfill` first"
         end
@@ -60,7 +64,7 @@ module Nabu
                                         .merge("dictionary_entries" => dictionaries.values.sum { |row| row["entries"] })
         { "captured_at" => now.utc.iso8601, "git_sha" => git_sha, "totals" => totals,
           "sources" => sources.sort.to_h, "dictionaries" => dictionaries,
-          "files" => file_sizes(db_dir), "quarantine" => baselines(ledger) }
+          "files" => file_sizes(db_dir, local_dir: local_dir), "quarantine" => baselines(ledger) }
       end
 
       # { slug => { "dictionaries" => n, "entries" => live entries } } for
@@ -88,7 +92,7 @@ module Nabu
 
       # Write the census through the gateway; returns [path, census].
       def capture!(catalog:, db_dir:, local_dir:, ledger: nil, now: Time.now, **)
-        census = build(catalog: catalog, db_dir: db_dir, ledger: ledger, now: now, **)
+        census = build(catalog: catalog, db_dir: db_dir, ledger: ledger, local_dir: local_dir, now: now, **)
         FileUtils.mkdir_p(dir(local_dir))
         path = File.join(dir(local_dir), "census-#{now.utc.strftime('%Y%m%dT%H%M%SZ')}.json")
         raise Refused, "#{path} already exists — a census is never overwritten" if File.exist?(path)
@@ -97,13 +101,16 @@ module Nabu
         [path, census]
       end
 
-      # [path, census] of the newest census captured strictly before
-      # +time+, or nil.
+      # [path, census] of the newest census captured before +time+, or
+      # nil. Both stamps are whole seconds, and `nabu rebuild` takes its
+      # own census moments before it opens its run row — so the same second
+      # counts as before (a census taken AFTER an hours-long rebuild can
+      # never share its starting second).
       def latest_before(local_dir, time)
         Dir.glob(File.join(dir(local_dir), PATTERN)).filter_map do |path|
           census = JSON.parse(File.read(path))
           captured = Time.iso8601(census.fetch("captured_at"))
-          [path, census, captured] if captured < time
+          [path, census, captured] if captured <= time
         rescue JSON::ParserError, KeyError, ArgumentError
           nil
         end.max_by(&:last)&.first(2)
@@ -130,12 +137,24 @@ module Nabu
           "passage sources) · #{files.size} db file(s), #{DbSnapshot.human(files.values.sum)} → #{path}"
       end
 
-      # { "catalog.sqlite3" => bytes (main + -wal) } for every db/*.sqlite3.
-      def file_sizes(db_dir)
-        Dir.glob(File.join(db_dir, "*.sqlite3")).to_h do |path|
-          wal = "#{path}-wal"
-          [File.basename(path), File.size(path) + (File.file?(wal) ? File.size(wal) : 0)]
-        end
+      # { "catalog.sqlite3" => bytes (main + -wal) } for every db/*.sqlite3,
+      # plus — given +local_dir+ — the vector store at its CURRENT place
+      # (VectorsHome.current_path: local/ since its move home, db/ while the
+      # old file is still there), under its one name, so a census taken
+      # before the move compares like with like. Read only: the move is
+      # never triggered from here.
+      def file_sizes(db_dir, local_dir: nil)
+        sizes = Dir.glob(File.join(db_dir, "*.sqlite3")).to_h { |path| [File.basename(path), with_wal(path)] }
+        return sizes if local_dir.nil?
+
+        vectors = VectorsHome.current_path(db_dir: db_dir, local_dir: local_dir)
+        sizes[VectorsHome::FILENAME] = with_wal(vectors) if File.file?(vectors)
+        sizes
+      end
+
+      def with_wal(path)
+        wal = "#{path}-wal"
+        File.size(path) + (File.file?(wal) ? File.size(wal) : 0)
       end
 
       def baselines(ledger)
