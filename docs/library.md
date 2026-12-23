@@ -1845,10 +1845,10 @@ and P84 added a fifth:
 - **Concordance** (`concord`): KWIC lines with fold-aware matching that maps
   hits back to pristine (accented) text.
 - **Parallel display** (`show --parallel`): §7.
-- **MCP server** (**thirteen read-only tools**: `nabu_search`, `nabu_show`,
+- **MCP server** (**fourteen read-only tools**: `nabu_search`, `nabu_show`,
   `nabu_concord`, `nabu_align`, `nabu_define`, `nabu_etym`,
   `nabu_parallels`, `nabu_cognates`, `nabu_links`, `nabu_status`,
-  `nabu_place`, `nabu_char`, `nabu_signs` — see
+  `nabu_place`, `nabu_char`, `nabu_signs`, `nabu_clarify` — see
   `docs/mcp.md`): exposes the library to Claude and other MCP
   clients. Every passage carries `license_class` + `source` so quoting
   decisions are informed. All licensed shelves including `nc` are served;

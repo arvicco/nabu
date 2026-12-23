@@ -865,15 +865,15 @@ decision: the field moves fast, we keep control; the conformant core is
   `bin/nabu mcp` entrypoint's job (P8-2). stdout carries protocol messages
   ONLY.
 - **Tools** (`mcp/tools.rb`, the explicit registry, plus one partial per
-  tool under `mcp/tools/`): thirteen read-only tools as of P78 — the
+  tool under `mcp/tools/`): fourteen read-only tools — the
   founding trio `nabu_search` (full-text XOR lemma, lang/license/limit),
   `nabu_show` (passage/document/range urn, `parallel`), `nabu_status`
   (coverage: sources, counts, languages, license classes, last-sync
   recency — what makes "no results" interpretable), then `nabu_concord`
   (P8-3), `nabu_define` (§11), `nabu_etym` and `nabu_cognates` (§12),
   `nabu_parallels` (§13), `nabu_links` (§15), `nabu_align` (§10), and the
-  place/character/sign cards `nabu_place`, `nabu_char`, `nabu_signs` —
-  fourteen since P137's `nabu_clarify`, the reference normalizer
+  place/character/sign cards `nabu_place`, `nabu_char`, `nabu_signs`, and
+  `nabu_clarify`, the reference normalizer
   (`Query::Clarify`: urn input through the catalog's urn indexes, names
   through the fulltext index's **clarify lane** — `clarify_entries` /
   `clarify_names` (B-tree prefix lane over folded names) / `clarify_fts`
