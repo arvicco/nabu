@@ -411,6 +411,16 @@ ignore:
     reason: the Windows first-use form; proved on a Windows runner by .github/workflows/windows-install.yml (the search must find a cv-sardinian passage)
   - command: ruby bin/nabu status
     reason: the Windows first-use form; proved on a Windows runner by .github/workflows/windows-install.yml, not by this macOS/Linux sandbox
+  - command: Expand-Archive $HOME\Downloads\nabu-windows-gems.zip -DestinationPath .
+    reason: the Windows route without rubygems.org; proved on a Windows runner cut off from rubygems.org by .github/workflows/windows-install.yml (offline-install), not by this macOS/Linux sandbox
+  - command: gem install --local bundler
+    reason: the Windows route without rubygems.org; proved on a Windows runner cut off from rubygems.org by .github/workflows/windows-install.yml (offline-install), not by this macOS/Linux sandbox
+  - command: bundle install --local
+    reason: the Windows route without rubygems.org; proved on a Windows runner cut off from rubygems.org by .github/workflows/windows-install.yml (offline-install), not by this macOS/Linux sandbox
+  - block:
+      page: site/quickstart.md
+      contains: release-assets.githubusercontent.com
+    reason: the list of hosts a first Windows install reaches, not a command; test/site/windows_hosts_test.rb holds it to the adapters' URLs and the install's download hosts
   - block:
       page: docs/mcp.md
       contains: langchain_mcp_adapters

@@ -46,7 +46,9 @@ in place. A machine check, the
 runs exactly the steps below on a fresh Windows machine for every proposed
 change to the code: Ruby with its devkit, the code as a zip, `bundle
 install`, then the first sync and search shown in step 5. It first ran
-green on 21 December 2026, with Ruby 3.3 and 4.0.
+green on 21 December 2026, with Ruby 3.3 and 4.0. The same workflow runs
+the [route without rubygems.org](#without-rubygemsorg) on a Windows
+machine cut off from rubygems.org.
 
 The smallest download path for a slow connection, in order — {{ win.total }}
 in all (sizes read {{ win.as_of }}), of which the first sync's place gazetteer is a third:
@@ -65,7 +67,12 @@ in all (sizes read {{ win.as_of }}), of which the first sync's place gazetteer i
    defaults (its MSYS2 component ticked). Its last screen offers to run
    `ridk install`; the compiler already came inside the installer, and
    that step only updates it, so on a slow connection it can wait. Open a
-   new PowerShell window and check with `ruby -v`.
+   new PowerShell window and check with `ruby -v`: the line must end in
+   `[x64-mingw-ucrt]`, RubyInstaller's build, the only Windows Ruby
+   Nabu's libraries come ready-built for. Any other ending (`x64-mswin64_140`
+   is a Ruby built with Microsoft's compiler) is not supported, and
+   `bundle install` stops with a message that names it; install
+   Ruby+Devkit, open a new window and check `ruby -v` again.
 2. **git.** Install with the defaults. Nabu needs git even when the code
    comes as a zip: the first sync clones two small registries (languages
    and places). Nabu keeps every fetched text byte-for-byte as published,
@@ -81,7 +88,13 @@ in all (sizes read {{ win.as_of }}), of which the first sync's place gazetteer i
    ```
 
    A minute or two: two libraries (nokogiri, sqlite3) arrive ready-built
-   for Windows, and four small ones compile with the devkit.
+   for Windows, and four small ones compile with the devkit. If it stops at
+   `Permission denied - connect(2) for index.rubygems.org port 443`, or at
+   any other connection error that names rubygems.org, this computer
+   cannot reach rubygems.org, where the libraries come from: a firewall
+   or antivirus refusing `ruby.exe` the connection, or a network on which
+   rubygems.org is blocked. Allow `ruby.exe` through the firewall, or take
+   the [route without rubygems.org](#without-rubygemsorg).
 5. **First use.** Wherever this page writes `bin/nabu`, type
    `ruby bin/nabu` on Windows:
 
@@ -102,6 +115,50 @@ in all (sizes read {{ win.as_of }}), of which the first sync's place gazetteer i
    connection most of the waiting is there). It also prints a card for a
    Trismegistos place file that has to be downloaded by hand — nothing
    fails without it. Later syncs never fetch the core set again.
+
+### Without rubygems.org
+
+Where rubygems.org cannot be reached, the libraries come as one zip
+instead, {{ win.gems }}, attached to each release of Nabu:
+
+1. From the [latest release](https://github.com/arvicco/nabu/releases/latest)
+   take two files: **Source code (zip)**, in place of `main.zip` in step 3
+   (it unpacks as `nabu-` and the version number), and
+   **nabu-windows-gems.zip**. Take both from the same release: the gems
+   zip holds exactly the libraries that release's code asks for.
+2. Unpack the code and `cd` into its folder as in step 3. Then, in place
+   of step 4 (if the zip was saved elsewhere than Downloads, give that
+   path):
+
+   ```
+   Expand-Archive $HOME\Downloads\nabu-windows-gems.zip -DestinationPath .
+   gem install --local bundler
+   bundle install --local
+   ```
+
+   `--local` keeps both commands off the network; the zip puts the
+   libraries in `vendor\cache` and the one Bundler release the code is
+   locked to beside it. Step 5 then works as written.
+
+### Hosts a first install reaches
+
+Every download of a first install and of the first sync in step 5 comes
+from one of these hosts. When a network blocks one, the step that names
+it is the one that fails; the route without rubygems.org needs neither
+rubygems.org host.
+
+```text
+rubyinstaller.org                      step 1, the Ruby+Devkit download page
+git-scm.com                            step 2, the Git for Windows download page
+github.com                             steps 1 to 3 (installers, the code, the release files); step 5, the language and place registries (git)
+release-assets.githubusercontent.com   steps 1 and 2 and the release files (GitHub's download host)
+codeload.github.com                    step 3, the code zip
+rubygems.org                           step 4, the libraries
+index.rubygems.org                     step 4, the libraries' index
+raw.githubusercontent.com              step 5, cv-sardinian
+zenodo.org                             step 5, the cuneiform site list
+atlantides.org                         step 5, the Pleiades gazetteer
+```
 
 **Known limits on Windows.** A few upstreams publish file or folder names
 Windows cannot create (a name ending in a space or a dot, a colon, or a
