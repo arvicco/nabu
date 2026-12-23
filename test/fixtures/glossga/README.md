@@ -13,7 +13,16 @@ https://glossga.bbaw.de/api. Retrieved 2026-12-21 with three paced GETs
   escapes non-ASCII as `\uXXXX`, the copy writes UTF-8). Its `meta` block
   is upstream's: total 108,459, last_page 5,423 at limit 20.
 - `records/100001.jsonl` — the same 20 records, one per line in id order,
-  exactly as the fetch lands them (`records/<source id>.jsonl`).
+  exactly as the fetch lands them (`records/<source id>.jsonl`), plus the
+  file's 21st line (record 100023), copied byte-for-byte from the held
+  read on 2026-12-23: an EMPTY file card — no word on either side, only
+  the card image — the specimen of the first record class skipped by rule.
+- `records/100002.jsonl` — two lines of the held read's Alexander work
+  file (copied byte-for-byte 2026-12-23): its first record (101051, an
+  entry) and record 101152, an Arabic word (دعا, root dʿw) whose Greek
+  side was never keyed — the specimen of the second record class skipped
+  by rule. On the held read the two classes count 7,828 and 18,598 of
+  upstream's 108,459 records; 82,033 are entries.
 - `sources.json` — `/api/sources?limit=500`, whole (80 works, one page),
   re-serialized the same way; the works' own `words_count` sum to 108,456.
 - `authors.json` — `/api/authors?limit=500`, whole (38 persons: 25 with

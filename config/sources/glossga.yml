@@ -6,11 +6,14 @@ glossga:
   # Ptolemy, Plotinus and Proclus beside the held Greek texts and Arabic
   # lexica.
   axes: [arabic, classical]
-  wired: true   # first sync verified 2026-12-21: 65 work files / 108,459 entries
+  wired: true   # first sync verified 2026-12-21: 65 record files (64 works + unsourced) /
+  #               82,033 entries from 108,459 upstream records — 18,598 with an Arabic word
+  #               but no Greek and 7,828 empty file cards are skipped by rule
   sync_policy: manual   # upstream states no revision: every sync re-reads all pages
   # Glossarium Græco-Arabicum (glossga.bbaw.de; the Bochum lexical project of
   # Gerhard Endreß, Rüdiger Arnzen and Yury Arzhanov, served by the BBAW's
-  # TELOTA team): 108,459 Greek–Arabic word records from 80 translated works.
+  # TELOTA team): 108,459 Greek–Arabic word records upstream (80 works listed,
+  # 64 carrying records); 82,033 carry a Greek word and are held as entries.
   # Route: the keyless JSON API (/api/words paged at its 500 maximum,
   # /api/sources, /api/authors). Licence: every API body's licence object
   # names "CC BY 4.0" with the attribution "Glossarium Græco-Arabicum,

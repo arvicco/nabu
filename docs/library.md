@@ -2955,14 +2955,16 @@ transliteration, transcription and a translation, line by line, dated by
 the editors. Upstream lists 152: one is served empty and two carry no
 text line. CC BY-NC-SA 4.0.
 
-**`glossga`** — **108,459 entries**: the Glossarium Græco-Arabicum
+**`glossga`** — **82,033 entries**: the Glossarium Græco-Arabicum
 (Gerhard Endreß, Rüdiger Arnzen, Yury Arzhanov; Berlin-Brandenburg
 Academy), a dictionary shelf of how the translators of the eighth to
-tenth centuries rendered Greek into Arabic, word by word, from 80 Greek
+tenth centuries rendered Greek into Arabic, word by word, from 64 Greek
 works (Aristotle, Galen, Hippocrates, Dioscorides, Euclid, Ptolemy,
 Plotinus, Proclus and others). Each entry: the Greek word and its phrase
 with its place in the Greek text, the Arabic word in Arabic script with
 its root, its phrase and place in the Arabic edition, the translator.
+Upstream serves 108,459 records: the 26,426 not held have no Greek word
+— 18,598 file cards whose Arabic side alone was filled in, 7,828 empty.
 `nabu define δεξιός --dictionary glossga`. CC BY 4.0.
 
 **`ceipp-rongorongo`** — **25 objects / 314 lines / 15,273 coded

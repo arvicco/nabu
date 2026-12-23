@@ -61,7 +61,7 @@ class GlossgaTest < Minitest::Test
 
   def test_discover_yields_one_ref_per_work_file_and_nothing_before_a_fetch
     refs = ADAPTER.new.discover(fixtures).to_a
-    assert_equal ["glossga:100001"], refs.map(&:id)
+    assert_equal %w[glossga:100001 glossga:100002], refs.map(&:id)
     assert(refs.all? { |r| r.source_id == "glossga" })
     Dir.mktmpdir { |empty| assert_empty ADAPTER.new.discover(empty).to_a }
   end
@@ -212,9 +212,30 @@ class GlossgaTest < Minitest::Test
     urns = db[:dictionary_entries].order(:urn).select_map(%i[urn revision])
     load.call
     assert_equal urns, db[:dictionary_entries].order(:urn).select_map(%i[urn revision])
-    assert_equal 20, urns.size
+    assert_equal 21, urns.size, "20 Aelian entries + 101051; the two headwordless records mint none"
     assert_equal "urn:nabu:dict:glossga:100001", urns.first.first
     assert_equal 1, db[:dictionaries].count
+  end
+
+  # The two record classes that mint no entry, pinned by real specimens:
+  # 100023 (the Aelian file's 21st record) is an empty file card — no
+  # word on either side, only the card image; 101152 (from the
+  # Alexander work file) carries an Arabic word (دعا, root dʿw) whose
+  # Greek side was never keyed. Both are skipped by rule and counted.
+  def test_headwordless_records_are_counted_discovery_skips
+    adapter = ADAPTER.new
+    by_doc = adapter.discover(fixtures).to_h { |ref| [ref.id, adapter.parse(ref).map(&:entry_id)] }
+    assert_equal ["101051"], by_doc["glossga:100002"]
+    refute_includes by_doc["glossga:100001"], "100023"
+    skips = adapter.discovery_skips(fixtures)
+    assert_equal 2, skips.skipped_by_rule
+    assert_equal 0, skips.unrecognized
+    assert_equal ["1 word record(s) with an Arabic word but no Greek lexeme or expression skipped by rule — " \
+                  "the card's Greek side was never keyed, so no Greek headword files it",
+                  "1 word record(s) with no word on either side skipped by rule — empty file cards " \
+                  "(1 carrying only the card image)"],
+                 skips.notes
+    Dir.mktmpdir { |empty| assert_equal 0, adapter.discovery_skips(empty).skipped_by_rule }
   end
 
   # Upstream's own counts, as the fixtures hold them: meta.total 108,459;
