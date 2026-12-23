@@ -6841,6 +6841,14 @@ shelves:
     passages: 21678
     passages_display: '21,678'
     size_display: 7,398 / 21,678
+  georgian-inscriptions:
+    sources:
+    - ecg
+    documents: 914
+    documents_display: '914'
+    passages: 2663
+    passages_display: '2,663'
+    size_display: 914 / 2,663
   classical-armenian:
     sources:
     - arak29-bible
@@ -6867,14 +6875,15 @@ shelves:
     - stgall-priscian
     - br-wikisource
     - cy-wikisource
+    - kw-wikisource
     - manx-texts
     - wurzburg-glosses
     - early-irish-glossaries
-    documents: 5776
-    documents_display: '5,776'
-    passages: 256376
-    passages_display: '256,376'
-    size_display: 5,776 / 256,376
+    documents: 5795
+    documents_display: '5,795'
+    passages: 272199
+    passages_display: '272,199'
+    size_display: 5,795 / 272,199
   coptic:
     sources:
     - coptic-scriptorium
@@ -6968,12 +6977,13 @@ shelves:
     - etcbc-syrnt
     - syriac-htr-gt
     - hmml-reading-room
+    - bl-syriac-manuscripts
     - ociana
-    documents: 471199
-    documents_display: '471,199'
-    passages: 3362647
-    passages_display: '3,362,647'
-    size_display: 471,199 / 3,362,647
+    documents: 471776
+    documents_display: '471,776'
+    passages: 3378136
+    passages_display: '3,378,136'
+    size_display: 471,776 / 3,378,136
   ugarit:
     sources:
     - rsti
@@ -7116,11 +7126,13 @@ shelves:
     - ebible-pacific
     - igntp
     - ocp
-    documents: 861
-    documents_display: '861'
-    passages: 234222
-    passages_display: '234,222'
-    size_display: 861 / 234,222
+    - rp-byzantine
+    - tischendorf
+    documents: 918
+    documents_display: '918'
+    passages: 250141
+    passages_display: '250,141'
+    size_display: 918 / 250,141
   old-english:
     sources:
     - aspr
@@ -7344,11 +7356,12 @@ shelves:
     - sdhk
     - farpahc
     - oic-htr
-    documents: 78224
-    documents_display: '78,224'
-    passages: 7614150
-    passages_display: '7,614,150'
-    size_display: 78,224 / 7,614,150
+    - lnb-newspapers
+    documents: 135223
+    documents_display: '135,223'
+    passages: 8811051
+    passages_display: '8,811,051'
+    size_display: 135,223 / 8,811,051
   africa:
     sources:
     - africa-pd
@@ -7377,6 +7390,15 @@ shelves:
     passages: 15130
     passages_display: '15,130'
     size_display: 1,490 / 15,130
+  isolates:
+    sources:
+    - kytexts
+    - nivkh-corpus
+    documents: 69
+    documents_display: '69'
+    passages: 4789
+    passages_display: '4,789'
+    size_display: 69 / 4,789
 disk:
   canonical_display: 217 GB
   derived_display: 275 GB
