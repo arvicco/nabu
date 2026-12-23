@@ -3,7 +3,7 @@ wiktionary-se:   # 02-sources row 654
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 5,884 entries / 2,177 reflex rows
                  # (2,133 etymon + 44 descendant), 159 glossless, 0 headwordless
                  # skips (dry parse 2026-12-23 of the se split of the 2026-10-30

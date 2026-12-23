@@ -3,7 +3,7 @@ wiktionary-jpx-ryu-pro:   # 02-sources row 630
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, japonic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 483 entries / 7,541 reflex rows
                  # (436 etymon + 7,105 descendant), 1 glossless, 0 headwordless
                  # skips (dry parse 2026-12-23 of the jpx-ryu-pro split of the

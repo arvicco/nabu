@@ -27,11 +27,11 @@ class WiktionaryVotTest < Minitest::Test
     assert(entry.reflexes.any? { |r| !r.etymon? && r.lang_code == "izh" && r.word == "servä" })
   end
 
-  def test_the_registry_row_waits_unwired_on_the_wiktextract_module
+  def test_the_registry_row_is_wired_on_the_wiktextract_module
     registry = Nabu::SourceRegistry.load(File.expand_path("../../config/sources", __dir__))
     entry = registry["wiktionary-vot"]
     assert_equal Nabu::Adapters::WiktionaryVot, entry.adapter_class
-    refute entry.wired, "wired flips after the verified first sync"
+    assert entry.wired, "wired after the verified first sync of 2026-12-23"
     assert_includes Nabu::Adapters::Wiktextract::FAMILY_CODES, "vot"
   end
 end

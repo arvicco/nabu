@@ -3,7 +3,7 @@ wiktionary-yux:   # 02-sources row 635
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 289 entries / 178 reflex rows (177
                  # etymon + 1 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-23 of the yux split of the 2026-10-30

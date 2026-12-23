@@ -3,7 +3,7 @@ wiktionary-cy:   # 02-sources row 625
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [celtic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 28,601 entries / 9,926 reflex rows
                  # (9,816 etymon + 110 descendant), 6 glossless, 0 headwordless
                  # skips (dry parse 2026-12-23 of the cy split of the 2026-10-30

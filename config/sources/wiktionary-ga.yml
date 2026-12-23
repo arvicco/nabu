@@ -3,7 +3,7 @@ wiktionary-ga:   # 02-sources row 624
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [celtic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 38,988 entries / 13,479 reflex rows
                  # (12,687 etymon + 792 descendant), 0 glossless, 0 headwordless
                  # skips (dry parse 2026-12-23 of the ga split of the 2026-10-30

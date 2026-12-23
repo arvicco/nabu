@@ -3,7 +3,7 @@ wiktionary-mns-nor:   # 02-sources row 665
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 1,153 entries / 413 reflex rows
                  # (400 etymon + 13 descendant), 1 glossless, 0 headwordless
                  # skips (dry parse 2026-12-23 of the mns-nor split of the

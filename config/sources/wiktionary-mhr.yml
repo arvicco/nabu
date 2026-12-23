@@ -3,7 +3,7 @@ wiktionary-mhr:   # 02-sources row 664
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 1,409 entries / 652 reflex rows
                  # (648 etymon + 4 descendant), 0 glossless, 0 headwordless
                  # skips (dry parse 2026-12-23 of the mhr split of the

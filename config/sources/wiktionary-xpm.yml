@@ -3,7 +3,7 @@ wiktionary-xpm:   # 02-sources row 641
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 141 entries / 90 reflex rows (90
                  # etymon + 0 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-23 of the xpm split of the 2026-10-30

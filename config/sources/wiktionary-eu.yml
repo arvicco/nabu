@@ -3,7 +3,7 @@ wiktionary-eu:   # 02-sources row 632
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, romance]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 18,747 entries / 1,156 reflex rows
                  # (773 etymon + 383 descendant), 10,180 glossless, 0
                  # headwordless skips (dry parse 2026-12-23 of the eu split of

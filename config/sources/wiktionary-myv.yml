@@ -3,7 +3,7 @@ wiktionary-myv:   # 02-sources row 661
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 1,071 entries / 834 reflex rows
                  # (834 etymon + 0 descendant), 16 glossless, 0 headwordless
                  # skips (dry parse 2026-12-23 of the myv split of the

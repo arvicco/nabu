@@ -3,7 +3,7 @@ wiktionary-ain:   # 02-sources row 636
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym, japonic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 2,078 entries / 202 reflex rows
                  # (110 etymon + 92 descendant), 0 glossless, 0 headwordless
                  # skips (dry parse 2026-12-23 of the ain split of the

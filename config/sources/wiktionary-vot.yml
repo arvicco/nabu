@@ -3,7 +3,7 @@ wiktionary-vot:   # 02-sources row 649
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [baltic, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 3,588 entries / 2,486 reflex rows
                  # (2,469 etymon + 17 descendant), 0 glossless, 0 headwordless
                  # skips (dry parse 2026-12-23 of the vot split of the

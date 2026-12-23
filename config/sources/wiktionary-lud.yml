@@ -3,7 +3,7 @@ wiktionary-lud:   # 02-sources row 652
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [baltic, uralic]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 663 entries / 567 reflex rows (567
                  # etymon + 0 descendant), 0 glossless, 0 headwordless skips
                  # (dry parse 2026-12-23 of the lud split of the 2026-10-30

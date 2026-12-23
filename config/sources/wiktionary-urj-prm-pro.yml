@@ -3,7 +3,7 @@ wiktionary-urj-prm-pro:   # 02-sources row 629
   adopted: "2026-12-23"
   requires: [wiktextract]   # reads its language from the wiktextract split
   axes: [etym]
-  wired: false   # until the first sync is verified.
+  wired: true   # first sync verified 2026-12-23
                  # EXPECT 1 dictionary doc → 488 entries / 2,190 reflex rows
                  # (248 etymon + 1,942 descendant), 0 glossless, 0 headwordless
                  # skips (dry parse 2026-12-23 of the urj-prm-pro split of the
