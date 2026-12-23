@@ -122,6 +122,7 @@ class RequestsCommandTest < Minitest::Test
   end
 
   def test_reprice_rewrites_asked_cards_only_and_never_a_state
+    register_sources("erab", "vnsk", "ud")
     over = RunRequestSeed.ask!(gateway, kind: "load", scope: "erab", hours: 2)
     under = RunRequestSeed.ask!(gateway, kind: "load", scope: "vnsk", hours: 2)
     ended = RunRequestSeed.ask!(gateway, kind: "load", scope: "ud", hours: 2)
@@ -164,8 +165,14 @@ class RequestsCommandTest < Minitest::Test
     FileUtils.mkdir_p(File.dirname(migration_dir))
     FileUtils.cp_r(File.join(real, "run_approvals"), migration_dir)
     FileUtils.cp_r(File.join(real, "runs"), File.join(@config.local_dir, "runs"))
-    _out, err, status = run_cli(["requests", "migrate", "--supplement", File.join(real, "supplement.yml")])
-    assert_nil status, err
+    # The migration joins the ledger's run rows, written in the box's zone.
+    FileUtils.cp(File.join(real, "history.sqlite3"), @config.history_path)
+    register_sources("skvr", "erab", "giellalt-corpus", "vnsk")
+    previous = ENV.fetch("TZ", nil)
+    ENV["TZ"] = "Europe/Berlin"
+    out, err, status = run_cli(["requests", "migrate", "--supplement", File.join(real, "supplement.yml")])
+    ENV["TZ"] = previous
+    assert_nil status, "#{out}#{err}"
     before = snapshot(A.dir(@config.local_dir))
 
     prices = { "skvr" => 1_519.0, "erab" => 4_020.0, "giellalt-corpus" => 1_320.0, "vnsk" => 1_283.0 }
@@ -238,8 +245,14 @@ class RequestsCommandTest < Minitest::Test
 
   def snapshot(dir) = Dir.glob(File.join(dir, "*.yml")).to_h { |path| [File.basename(path), File.binread(path)] }
 
+  # The sources the asked cards name, registered in the test's world (a
+  # request's scope is resolved against the registry before it is priced).
+  def register_sources(*slugs)
+    FileUtils.mkdir_p(File.dirname(@config.sources_path))
+    File.write(@config.sources_path, slugs.map { |slug| "#{slug}:\n  adapter: TestAdapter\n" }.join)
+  end
+
   # reprice rewrites the estimate, basis, changes and limit on ASKED cards
   # only and never changes a state; a card the price now puts under the
   # line stays asked and says why; the limit asked at filing is kept.
-
 end
