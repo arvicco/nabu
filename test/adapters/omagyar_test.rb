@@ -115,6 +115,19 @@ module Adapters
       Dir.mktmpdir { |workdir| assert_raises(Nabu::FetchError) { Nabu::Adapters::Omagyar.new.fetch(workdir) } }
     end
 
+    # Plain-file fetches probe as files, one target per text, each against
+    # the FileFetch state of the directory the fetch writes it into.
+    def test_probe_declares_one_file_target_per_text
+      klass = Nabu::Adapters::Omagyar
+      targets = klass.http_probe_targets
+      assert_equal :http_zip, klass.remote_probe_strategy
+      assert_equal klass::TEXTS.size, targets.size
+      hb = targets.find { |target| target.label == "HB/rmkinput" }
+      assert_equal klass.tsv_url("HB"), hb.zip_url
+      assert_equal "kisebbek/HB", hb.state_subdir
+      assert_equal Nabu::FileFetch::STATE_FILE, hb.state_file
+    end
+
     def test_verse_runs_split_headings_by_sentence_and_keep_urns_unique
       tok = lambda { |chapter, verse|
         Nabu::Adapters::OmagyarTsvParser::Token.new(loci: ["1r", chapter, verse], orig: "w", norm: "w", interp: "",

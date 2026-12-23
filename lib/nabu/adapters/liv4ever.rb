@@ -136,6 +136,22 @@ module Nabu
         raise Nabu::ParseError, "#{document_ref.id}: #{e.message}"
       end
 
+      # Plain-file fetches at a pinned revision, not git: one probe target
+      # per fetched file, each against the FileFetch state of its directory.
+      def self.remote_probe_strategy = :http_zip
+
+      def self.http_probe_targets
+        fetch_targets.map do |subdir, filename|
+          Nabu::Adapter::HttpProbeTarget.new(
+            label: "#{subdir}/#{filename}", zip_url: format(RESOLVE_URL, filename), metadata_url: nil,
+            state_subdir: subdir, state_file: Nabu::FileFetch::STATE_FILE
+          )
+        end
+      end
+
+      # subdir → the file fetched into it: the three splits and the card.
+      def self.fetch_targets = SPLITS.to_h { |split| [split, "#{split}.json"] }.merge(CARD => "README.md")
+
       def fetch(workdir, progress: nil, force: false)
         fetches = file_fetches(workdir, progress)
         fetches.each_value(&:prepare!)
@@ -197,8 +213,7 @@ module Nabu
       end
 
       def file_fetches(workdir, progress)
-        targets = SPLITS.to_h { |split| [split, "#{split}.json"] }.merge(CARD => "README.md")
-        targets.to_h do |subdir, filename|
+        self.class.fetch_targets.to_h do |subdir, filename|
           [subdir, Nabu::FileFetch.new(
             url: format(RESOLVE_URL, filename), dir: File.join(workdir, subdir), filename: filename,
             attic_dir: File.join(workdir, ATTIC_DIRNAME, subdir), progress: progress

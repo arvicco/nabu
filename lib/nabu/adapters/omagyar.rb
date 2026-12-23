@@ -181,6 +181,19 @@ module Nabu
 
       def self.subdir(sigle) = File.join(TEXTS.fetch(sigle).lib, sigle)
 
+      # Plain-file fetches, not git: one probe target per text file, each
+      # against the FileFetch state its own directory holds.
+      def self.remote_probe_strategy = :http_zip
+
+      def self.http_probe_targets
+        TEXTS.keys.map do |sigle|
+          Nabu::Adapter::HttpProbeTarget.new(
+            label: "#{sigle}/#{TSV}", zip_url: tsv_url(sigle), metadata_url: nil,
+            state_subdir: subdir(sigle), state_file: Nabu::FileFetch::STATE_FILE
+          )
+        end
+      end
+
       def initialize
         super
         @parser = OmagyarTsvParser.new

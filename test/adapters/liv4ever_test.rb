@@ -87,6 +87,18 @@ class Liv4everTest < Minitest::Test
     assert_equal "manual", row.sync_policy
   end
 
+  # Plain-file fetches at the pinned revision probe as files: the three
+  # splits and the card, each against its directory's FileFetch state.
+  def test_probe_declares_one_file_target_per_fetched_file
+    klass = Nabu::Adapters::Liv4ever
+    targets = klass.http_probe_targets
+    assert_equal :http_zip, klass.remote_probe_strategy
+    assert_equal %w[train dev test card], targets.map(&:state_subdir)
+    assert_equal format(klass::RESOLVE_URL, "train.json"), targets.first.zip_url
+    assert_equal format(klass::RESOLVE_URL, "README.md"), targets.last.zip_url
+    assert(targets.all? { |target| target.state_file == Nabu::FileFetch::STATE_FILE })
+  end
+
   def test_discover_yields_nothing_before_a_first_fetch
     Dir.mktmpdir { |empty| assert_empty adapter.discover(empty).to_a }
   end
