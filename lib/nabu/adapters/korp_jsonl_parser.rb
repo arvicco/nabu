@@ -39,11 +39,28 @@ module Nabu
     # sentence, [[null, null, null]]) mints no passage — the house rule for
     # lines that render empty; the quarantine review 2026-11-13 found six
     # VKS texts quarantined whole over one or two such sentences.
+    #
+    # == Other Korp corpora (the options)
+    #
+    # +code_key+ names the structural attribute that carries the corpus's
+    # own citation code (VKS sentence_code; VNSK sentence_n).
+    # +heading_types+ are the sentence_type values read as headings (VKS
+    # "heading"; VNSK's decree shelf "head"). +split_single_code+ (opt-in):
+    # a text whose code takes at most one value over the whole file — a
+    # lexicon coded "Lexik1865" on every sentence, or a shelf with no code
+    # at all — carries no segmentation, so each Korp sentence is its own
+    # passage, cited "s.<sentence_id>".
     class KorpJsonlParser
       Unit = Data.define(:citation, :text, :annotations)
 
       GLUE_LEFT = [",", ".", ";", ":", "?", "!", ")", "]", "»", "”"].freeze
       GLUE_RIGHT = ["(", "["].freeze
+
+      def initialize(code_key: "sentence_code", split_single_code: false, heading_types: ["heading"])
+        @code_key = code_key
+        @split_single_code = split_single_code
+        @heading_types = heading_types
+      end
 
       # +text+ is one landed .jsonl file. Returns [units, rows] — the Units
       # in order and the parsed rows (the adapter reads text-level metadata
@@ -53,9 +70,10 @@ module Nabu
         raise Nabu::ParseError, "#{label}: no sentences" if rows.empty?
 
         dated = rows.map { |r| date_span(r["structs"]) }.uniq.size > 1
-        runs = rows.chunk_while { |a, b| code(a) == code(b) }
-        units = runs.map { |run| unit(run, dated: dated) }.reject { |unit| unit.text.empty? }
-        [disambiguate(units), rows]
+        by_sentence = @split_single_code && rows.map { |r| code(r) }.uniq.size <= 1
+        runs = by_sentence ? rows.map { |r| [r] } : rows.chunk_while { |a, b| code(a) == code(b) }
+        units = runs.map { |run| unit(run, dated: dated, by_sentence: by_sentence) }
+        [disambiguate(units.reject { |unit| unit.text.empty? }), rows]
       end
 
       private
@@ -72,18 +90,18 @@ module Nabu
       end
 
       def code(row)
-        row["structs"]["sentence_code"].to_s
+        row["structs"][@code_key].to_s
       end
 
       def date_span(structs)
         [structs["text_datefrom"].to_s[0, 4], structs["text_dateto"].to_s[0, 4]]
       end
 
-      def unit(run, dated:)
+      def unit(run, dated:, by_sentence:)
         first = run.first["structs"]
         raw = code(run.first)
-        citation = raw.empty? ? "s.#{first['sentence_id']}" : raw.tr(":", ".").gsub(%r{[\s/]+}, "_")
-        annotations = { "code" => raw }
+        citation = raw.empty? || by_sentence ? "s.#{first['sentence_id']}" : raw.tr(":", ".").gsub(%r{[\s/]+}, "_")
+        annotations = by_sentence && raw.empty? ? {} : { "code" => raw }
         annotations["page"] = first["span_page"] unless first["span_page"].to_s.empty?
         annotations["div"] = first["div_n"] unless first["div_n"].to_s.empty?
         if dated
@@ -96,7 +114,7 @@ module Nabu
       end
 
       def collect(run, annotations)
-        headings = run.select { |r| r["structs"]["sentence_type"] == "heading" }.map { |r| Normalize.nfc(render([r])) }
+        headings = run.select { |r| @heading_types.include?(r["structs"]["sentence_type"]) }.map { |r| Normalize.nfc(render([r])) }
         annotations["headings"] = headings unless headings.empty?
         refs = run.map { |r| r["structs"]["sentence_cRef"].to_s }.reject(&:empty?).uniq
         annotations["refs"] = refs unless refs.empty?
