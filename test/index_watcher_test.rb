@@ -225,6 +225,16 @@ class IndexWatcherTest < Minitest::Test
     assert_match(/fts5 merge suspected/, line)
   end
 
+  # The full rebuild's narrated index stages (Ops::FulltextNarration) are
+  # index stages too.
+  def test_a_stall_inside_a_narrated_fulltext_stage_suspects_an_fts5_merge
+    line = stall_line_for("load_tick 2000\nstage fulltext index — source 3 of 358: aed, 3,000 passages\n",
+                          label: "rebuild")
+
+    assert_match(/last stage marker: fulltext index — source 3 of 358: aed/, line)
+    assert_match(/fts5 merge suspected/, line)
+  end
+
   def test_a_stall_inside_a_fetch_stage_names_the_fetch_and_suspects_no_merge
     line = stall_line_for("fetch\nstage fetch: pap\n", label: "sync pap")
 
@@ -237,6 +247,49 @@ class IndexWatcherTest < Minitest::Test
 
     assert_match(/last stage marker: start sync pap/, line)
     refute_match(/fts5 merge/, line)
+  end
+
+  # The quiet tick (the full rebuild's, every minute): a writer inside ONE
+  # long statement — a cjk lane merge, the rarity ranks, the lemma
+  # rollups, the link stamping; up to 30 minutes silent on 2026-12-21 —
+  # gets a line naming the stage it is in, long before the 10-minute
+  # stall line. Excerpts of the 2026-12-21 rebuild log's own stage labels.
+  def test_the_quiet_tick_names_the_stage_the_writer_is_inside
+    File.write(@heartbeat, "load_tick 4164000\nstage sign coverage: stamping rarity ranks\n")
+    w = Watcher.new(writer_pid: Process.pid, heartbeat_path: @heartbeat, fulltext_path: @fulltext_path,
+                    label: "rebuild", deadline: nil, quiet_every: 60)
+    line = w.send(:quiet_line, 180)
+
+    assert_equal "index watcher: still in sign coverage: stamping rarity ranks — no progress tick for 3m00s " \
+                 "(rebuild; writer pid #{Process.pid}, state #{Nabu::ProcessProbe.state(Process.pid) || '?'}, " \
+                 "last: load_tick 4164000)", line
+  end
+
+  def test_a_silent_writer_earns_a_quiet_tick_each_window_and_none_without_the_option
+    @writer = spawn_stuck_writer
+    File.write(@heartbeat, "stage lemma rollups\n")
+    w = Watcher.new(writer_pid: @writer, heartbeat_path: @heartbeat, fulltext_path: @fulltext_path,
+                    label: "rebuild", deadline: nil, log_path: @log, sample_seconds: 0.05, stall_seconds: 60,
+                    heartbeat_every: 60, quiet_every: 0.2)
+    @watcher_pid = w.start!
+    sleep 0.9
+    w.stop!
+    @watcher_pid = nil
+
+    quiet = File.read(@log).lines.grep(/still in lemma rollups — no progress tick for /)
+    assert_operator quiet.size, :>=, 2, "one line per quiet window while the silence lasts"
+    assert_operator quiet.size, :<=, 5, "never more than one per window"
+
+    FileUtils.rm_f(@log)
+    File.write(@heartbeat, "stage lemma rollups\n")
+    w = Watcher.new(writer_pid: @writer, heartbeat_path: @heartbeat, fulltext_path: @fulltext_path,
+                    label: "index refresh pap", deadline: nil, log_path: @log, sample_seconds: 0.05,
+                    stall_seconds: 60, heartbeat_every: 60)
+    @watcher_pid = w.start!
+    sleep 0.5
+    w.stop!
+    @watcher_pid = nil
+    refute File.exist?(@log), "no quiet ticks unless the command asks for them"
   end
 
   def test_a_stall_with_no_heartbeat_file_falls_back_to_the_run_label

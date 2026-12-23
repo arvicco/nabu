@@ -27,6 +27,13 @@ module Nabu
   #     suspected only when the marker is an index stage) and repeats it
   #     every HEARTBEAT_EVERY while the stall lasts — a grind becomes a
   #     visible, timed event instead of a hang.
+  #   - QUIET TICK (opt-in, +quiet_every+ — the full rebuild asks for one
+  #     a minute): while ticks are silent, a short line naming the stage
+  #     the writer is inside, once per window — the hours-long rebuild's
+  #     one-statement stretches (a lane merge, the rarity ranks, the lemma
+  #     rollups, the link stamping: up to 30 minutes silent on
+  #     2026-12-21) read as a named, timed wait instead of a gap. It never
+  #     joins the kill or overrun clocks.
   #   - THE STALL KILL (the default): the watcher never kills a writer
   #     that is making progress. It kills only after STALL_KILL_SECONDS in
   #     which the writer showed NO progress of any kind — no heartbeat
@@ -93,7 +100,8 @@ module Nabu
     # without the suspicion.
     INDEX_MARKER = Regexp.union(
       /\A(?:start )?index (?:slice|delta|heal|wave|refresh|maintain|doctor)/,
-      /\A(?:trigram lane|cjk bigram lane|reflex root closure|sign coverage|fts|passages_fts|consolidat)/
+      /\A(?:trigram lane|cjk bigram lane|reflex root closure|sign coverage|fts|passages_fts|consolidat)/,
+      /\Afulltext index\b/
     )
     # A writer QUEUED at the catalog write window (its last heartbeat event
     # is the window's waiting announcement) is waiting, not working — that
@@ -234,14 +242,14 @@ module Nabu
     # (seconds, nil = none) is the run's ledger estimate the OVERRUN line
     # measures against.
     def self.supervise(label:, fulltext_path:, deadline:, heartbeat_path: nil, slug: nil, log_path: nil,
-                       echo: false, stall_kill: nil, estimate: nil)
+                       echo: false, stall_kill: nil, estimate: nil, quiet_every: nil)
       heartbeat_path ||= File.join(File.dirname(fulltext_path), ".index-writer-#{Process.pid}.heartbeat")
       FileUtils.mkdir_p(File.dirname(heartbeat_path))
       heartbeat = Heartbeat.new(heartbeat_path)
       heartbeat.beat!("start #{label}")
       watcher = new(writer_pid: Process.pid, heartbeat_path: heartbeat_path, fulltext_path: fulltext_path,
                     label: label, deadline: deadline, slug: slug, log_path: log_path, echo: echo,
-                    stall_kill: stall_kill, estimate: estimate)
+                    stall_kill: stall_kill, estimate: estimate, quiet_every: quiet_every)
       watcher.start!
       begin
         yield ->(progress) { tee(progress, heartbeat) }
@@ -320,7 +328,9 @@ module Nabu
     def initialize(writer_pid:, heartbeat_path:, fulltext_path:, label:, deadline:, slug: nil, log_path: nil,
                    echo: false, sample_seconds: SAMPLE_SECONDS, stall_seconds: STALL_SECONDS,
                    heartbeat_every: HEARTBEAT_EVERY, kill_grace: KILL_GRACE_SECONDS, stall_kill: nil,
-                   estimate: nil, overrun_floor: OVERRUN_FLOOR_SECONDS, overrun_every: OVERRUN_EVERY)
+                   estimate: nil, overrun_floor: OVERRUN_FLOOR_SECONDS, overrun_every: OVERRUN_EVERY,
+                   quiet_every: nil)
+      @quiet_every = quiet_every&.positive? ? quiet_every : nil
       @writer_pid = writer_pid
       @heartbeat_path = heartbeat_path
       @fulltext_path = fulltext_path
@@ -399,7 +409,7 @@ module Nabu
 
     def watch(stop_reader)
       started = now
-      last_line = nil
+      last_line = last_quiet = nil
       waited = 0.0
       last_sample = started
       @last_progress = started
@@ -416,7 +426,10 @@ module Nabu
         age = tick_age(started)
         if age >= @stall && (last_line.nil? || now - last_line >= @heartbeat_every)
           say(stall_line(age))
-          last_line = now
+          last_line = last_quiet = now
+        elsif quiet_due?(age, last_quiet)
+          say(quiet_line(age))
+          last_quiet = now
         end
         [overrun_line, run_overrun_line(sample - started - waited)].compact.each { |line| say(line) }
         return deadline!(waited) if @deadline && now - started - waited >= @deadline
@@ -548,6 +561,26 @@ module Nabu
       marker = stage_marker(nil)
       "index watcher: no progress tick for #{format_duration(age)} (#{@label}); " \
         "last stage marker: #{marker}#{merge_suspicion(marker)}#{stall_clause}"
+    end
+
+    # A quiet tick is due once ticks have been silent a whole window and
+    # the last quiet (or stall) line is a window old — so a fresh silence
+    # gets its first line one window in, and a long one a line per window.
+    def quiet_due?(age, last_quiet)
+      return false if @quiet_every.nil? || age < @quiet_every
+
+      last_quiet.nil? || now - last_quiet >= @quiet_every
+    end
+
+    # The quiet tick's line: the stage marker the writer is inside, the
+    # silence so far, the writer's process state and its last event.
+    def quiet_line(age)
+      lines = File.read(@heartbeat_path).lines.map(&:strip).reject(&:empty?)
+      marker = stage_marker(lines.reverse.find { |line| line.match?(Heartbeat::MARKER) })
+      "index watcher: still in #{marker} — no progress tick for #{format_duration(age)} " \
+        "(#{@label}; writer pid #{@writer_pid}, state #{ProcessProbe.state(@writer_pid) || '?'}, last: #{lines.first})"
+    rescue Errno::ENOENT
+      "index watcher: still in #{stage_marker(nil)} — no progress tick for #{format_duration(age)} (#{@label})"
     end
 
     # A heartbeat marker as quoted: a stage's own label ("stage " dropped),
