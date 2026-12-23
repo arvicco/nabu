@@ -1,0 +1,19 @@
+sources:
+  giellalt-corpus:
+    # kind machine-postured — the giellalt-corpus fold in kind_map.yml over
+    # metadata corpus_genre (the folder under converted/).
+    lect: {posture: identity, note: "each file's own xml:lang, the bare code being the claim: sme,
+        smn, sma, smj, sms, sjd, sje, sju (the registry's Sámi anchors) and fit, fkv (Meänkieli and
+        Kven). A paragraph takes another language (nob, swe, fin, dan …) only where the file's header
+        declares it; the converter's per-paragraph guesses ride the passage annotation lang_guess.
+        Declared coarse: the historical folders (the 1757 Leem sermon, the 1840/1850 New Testaments,
+        the 1895 Bible, the 1861 Inari prints) sit on the bare anchors — the registry keeps North
+        Sámi's orthographic eras in prose, with no stage to land on"}
+    dating: {posture: partial, note: "the header's own four-digit <year>, the publication year of
+        the source (the print year in the historical folders), on the :year_key lane; many modern
+        web pages carry none and stay undated — file names are never read for dates"}
+    places: {posture: named, note: "the header's <place> where the converter recorded one
+        (Tromsø on the Kildin booklet) — rare, the place of publication, no gazetteer link"}
+    script: {posture: implied, note: "each language's own Latin orthography (the Sámi letters
+        á č đ ŋ š ŧ ž, the old Friis and Leem spellings verbatim); Kildin Sámi in its extended
+        Cyrillic; the historical prints partly OCR (metadata conversion = ocr)"}

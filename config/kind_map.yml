@@ -7008,3 +7008,32 @@ sources:
       "mäng": "a game's description — about the game, the song rides its own genre"
       "varia": "the archive's own miscellany class — no kind claimed"
       "***": "a placeholder name in the archive's genre list"
+  giellalt-corpus:    # the folder under converted/ (metadata corpus_genre — GiellaLT's own genre
+    #                   codes, the header <genre> mirrors them), the historical folders split by
+    #                   their next folder. Counts = converted files, census of the repositories
+    #                   2026-12-23 (all ten repos).
+    metadata: corpus_genre
+    map:
+      "admin": administrative                    # 16,537 — parliament, state and municipal pages,
+      #                                            reports, minutes, budgets
+      "laws": legal/law                          # 97 — statutes in translation
+      "news": periodical/newspaper               # 1,199 — Ávvir, Ánar sáávis, local papers
+      "reindriftsnytt": periodical/journal       # 12 — the reindeer-herding agency's magazine
+      "ficti": literary                          # 170 — fiction, lyrics, children's books
+      "science": scholarly                       # 171 — theses, articles, abstracts
+      "bible": scripture                         # 462 — declared COARSE: Bible translations
+      #                                            (the Kven New Testament pieces) beside the
+      #                                            church council's web texts (osko.no)
+      "hist/bible": scripture                    # 90 — declared COARSE: the 1895 Bible and the
+      #                                            1840/1850 New Testaments beside the catechisms,
+      #                                            postils and hymnals of other_files
+      "hist/news": periodical/newspaper          # 675 — Muitalægje, Nuorttanaste, Sagai
+      #                                            Muittalægje, Sabmelaš, Sámi ustit, Låkkåmus samita
+      "hist/ficti": literary                     # 2 — declared COARSE: Leem's sermon of 1757 and
+      #                                            Friis's language samples of 1856
+      "hist_orig/ficti": literary/narrative/tale # 2 — Borg's Inari tales of 1861
+    deliberate:
+      "facta": "non-fiction of every kind (school texts, brochures, museum and NGO pages) — a
+        register label, not a kind (3,595)"
+      "blogs": "a publication channel, not a kind (170)"
+      "inc": "incoming, unsorted texts (31, Kven)"

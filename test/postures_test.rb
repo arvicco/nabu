@@ -237,7 +237,7 @@ class PosturesTest < Minitest::Test
   def test_the_lect_migration_kept_the_p59_4_census
     lect = postures.declarations.select { |d| d.layer == "lect" }
     by_posture = lect.group_by(&:posture).transform_values(&:size)
-    assert_equal 372, lect.size,
+    assert_equal 373, lect.size,
                  "the P59-4 declarations survive the move (61 at migration; itant retired P61-3," \
                  "oracc retired P62-2, etcsl/ccmh/freising/coptic-scriptorium retired P64-6, " \
                  "titus-avestan retired P66-1, osta+fornsvenska retired P77-r8, achemenet " \
@@ -938,6 +938,8 @@ class PosturesTest < Minitest::Test
     # skvr joins identity (the place key sets the code): 219→220; erab joins
     # codemap (et, its South Estonian parishes vro → et/vro): 41→42.
     # liv4ever joins identity (bare liv — modern written Livonian): 219→220.
-    assert_equal({ "dates" => 55, "codemap" => 58, "identity" => 257, "pending" => 2 }, by_posture)
+    # giellalt-corpus joins identity (each file's own Sámi, Meänkieli or Kven
+    # anchor; the historical folders declared coarse): 221→222.
+    assert_equal({ "dates" => 55, "codemap" => 58, "identity" => 258, "pending" => 2 }, by_posture)
   end
 end

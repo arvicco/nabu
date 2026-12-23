@@ -329,6 +329,10 @@ module Nabu
           #                         dateComposition, else the editors' untyped <creation> date),
           #                         class composition; place = the one region a lieuComposition
           #                         names (Picardie, Champagne, Lorraine …), else none
+          "giellalt-corpus" => :year_key, # the converted file's header <year> — the publication
+          #                                 year of the source (the print year in the historical
+          #                                 folders: 1757, 1840, 1873, 1895); place = the header's
+          #                                 rare <place>, named
           "glaux" => :signed_bounds_keys,
           "gregobase" => :structured, # the chant's source books: a manuscript witness's own
           #                             period (Hartker c. 990-1000; class-less), else the printed
