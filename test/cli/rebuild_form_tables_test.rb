@@ -56,6 +56,12 @@ class RebuildFormTablesTest < Minitest::Test
       assert_equal :fresh, lane_status(config, "lat")
       assert_equal :no_source, lane_status(config, "san")
       assert_match(/form tables: san no source file · lat built \d+ keys/, out)
+      # The close also builds the lemma surface-form table's form index
+      # (Query::LemmaFormIndex), which the index rebuild re-creates bare.
+      assert_match(/lemma form index: built/, out)
+      fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+      assert Nabu::Query::LemmaFormIndex.present?(fulltext)
+      fulltext.disconnect
     end
   end
 
@@ -65,6 +71,7 @@ class RebuildFormTablesTest < Minitest::Test
       out, err, status = run_cli(%w[rebuild --incremental])
       assert_nil status, err
       assert_match(/form tables: san no source file · lat kept \d+ keys/, out)
+      assert_match(/lemma form index: (built|present)/, out)
       File.write(TABLES.source_path("lat", config.canonical_dir), "@prefix lila: <x> .\n")
       assert_equal :stale, lane_status(config, "lat")
       out, = run_cli(%w[rebuild --incremental])

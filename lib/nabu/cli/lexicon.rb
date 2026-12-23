@@ -464,7 +464,20 @@ module Nabu
       Attestations in undated documents sort last and are counted. The
       same order as `search --lemma FORM --sort date`.
 
+      FROM A FORM TO ITS LEMMA. A word that is no lemma but an inflected
+      form (tulit) is answered with the lemma(s) it is a form of — each with
+      the passages whose lemma rows carry that spelling, the lemma's own
+      attestations in the language (gold / silver) and its top sources —
+      and the command to open the lemma's card. Read from the lemma index's
+      precompiled form lookup (and, for Sanskrit, the published nabu-data
+      form–lemma table with its part of speech); an ambiguous form lists
+      every lemma. A word that IS a lemma but whose spelling also belongs to
+      other lemmas gets one "also a form of" line under its card. On a box
+      whose index predates the form lookup the answer names
+      `bundle exec rake index:lemma_form_index`, never a scan.
+
         nabu lemma hostis --lang lat
+        nabu lemma tulit --lang lat
         nabu lemma λόγος --lang grc
         nabu lemma λόγος --lang grc --earliest 5
     HELP
@@ -481,7 +494,12 @@ module Nabu
       raise Thor::Error, "lemma: no catalog — run nabu sync or nabu rebuild" if catalog.nil?
 
       result = Nabu::Query::LemmaProfile.new(catalog: catalog).run(form, language: options[:lang])
-      return print_lemma_profile(result) unless earliest
+      return print_lemma_form_of(result, config: config, catalog: catalog) if result.status == :unattested
+
+      unless earliest
+        print_lemma_profile(result)
+        return print_also_form_of(result, config: config, catalog: catalog)
+      end
 
       print_lemma_earliest(result, config: config, catalog: catalog, limit: earliest)
     ensure
@@ -536,6 +554,83 @@ module Nabu
       end
 
       def dated_centuries(count) = "#{count} dated #{count == 1 ? 'century' : 'centuries'}"
+
+      # The typed word is no lemma of the rollup: ask the precompiled form
+      # index which lemma(s) it is a form of (Query::FormOf). A miss there
+      # too keeps the old line and says so; an unbuilt index is a hint.
+      def print_lemma_form_of(result, config:, catalog:)
+        fulltext = open_fulltext(config)
+        found = if fulltext
+                  Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext,
+                                          form_tables: Nabu::Query::FormTables.load_default(config: config))
+                                     .run(result.form, language: result.language)
+                end
+        return print_lemma_profile(result) if found.nil?
+        return print_form_of_miss(result, found) unless found.found?
+
+        scope = result.language ? " [#{result.language}]" : ""
+        say "lemma #{result.form}#{scope}: not a lemma — #{result.form} is a form of:"
+        print_form_of_candidates(found)
+        found.notes.each { |note| say "  note: #{note}" }
+        first = found.lemmas.first
+        say "  the lemma's card: nabu lemma #{first}#{" --lang #{result.language}" if result.language}"
+        say "lemma: #{found.lemmas.size} #{found.lemmas.size == 1 ? 'lemma' : 'lemmas'} " \
+            "(#{format_duration(result.seconds + found.seconds)})"
+      ensure
+        fulltext&.disconnect
+      end
+
+      # The typed word IS a lemma; when the same spelling is also a form of
+      # other lemmas (an ambiguous form, or an automatic lemmatizer filing
+      # a form under itself), name them. Silent without the form index.
+      def print_also_form_of(result, config:, catalog:)
+        fulltext = open_fulltext(config) or return
+        return unless Nabu::Query::LemmaFormIndex.present?(fulltext)
+
+        found = Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext).run(result.form,
+                                                                                  language: result.language)
+        others = found.others
+        return if others.empty?
+
+        say "  spelled #{result.form}, also a form of: #{found.listing(others)} — nabu lemma #{others.first.lemma}" \
+            "#{" --lang #{result.language}" if result.language}"
+      ensure
+        fulltext&.disconnect
+      end
+
+      def print_form_of_miss(result, found)
+        print_lemma_profile(result)
+        say "  no lemma in the lemma index carries the spelling #{result.form} either" if found.status == :not_held
+        found.notes.each { |note| say "  note: #{note}" }
+      end
+
+      def print_form_of_candidates(found)
+        width = found.lemmas.map(&:length).max
+        found.candidates.each do |candidate|
+          say "  #{candidate.lemma.ljust(width)}  #{form_of_line(candidate, found)}"
+        end
+        found.published.each do |row|
+          say "  #{row.lemma.ljust(width)}  #{row.pos || 'pos not given'} · #{commafy(row.count)} " \
+              "in the published table #{row.table}"
+        end
+        return if found.candidates.empty?
+
+        say "  source: the lemma index of the lemmatized texts — \"passages spelled\" counts the spelling under " \
+            "that lemma in every language; attestations are the lemma's own (gold = verified annotation, " \
+            "silver = automatic)"
+      end
+
+      def form_of_line(candidate, found)
+        spelled = "#{commafy(candidate.passages)} #{candidate.passages == 1 ? 'passage' : 'passages'} " \
+                  "spelled #{found.form}"
+        total = candidate.gold + candidate.silver
+        return "#{spelled} · the lemma has no attestation in the rollup" if total.zero?
+
+        grades = [("#{commafy(candidate.gold)} gold" if candidate.gold.positive?),
+                  ("#{commafy(candidate.silver)} silver" if candidate.silver.positive?)].compact.join(" · ")
+        "#{spelled} · the lemma: #{commafy(total)} #{total == 1 ? 'attestation' : 'attestations'} " \
+          "[#{candidate.languages.sort.join(', ')}] (#{grades}) · from #{candidate.sources.join(', ')}"
+      end
 
       # `lemma FORM --earliest N`: the card's span line, then the N earliest
       # attesting passages (LemmaSearch sort: :date — the curve's own

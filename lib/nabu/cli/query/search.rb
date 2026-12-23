@@ -2137,6 +2137,7 @@ module Nabu
         print_lemma_results(results, query: lemma, axis: axis_names, incomplete: searcher.incomplete_hint,
                                      place_note: searcher.place_note,
                                      undated: (searcher.undated_count if options[:sort]))
+        print_lemma_form_of_hint(lemma, catalog: catalog, fulltext: fulltext) if results.empty?
         print_display_footer
       rescue Nabu::Query::MorphFacets::Error, Nabu::Query::TokenGlosses::Error, Nabu::Error => e
         raise Thor::Error, "search: #{e.message}"
@@ -2237,6 +2238,22 @@ module Nabu
       # equivalence: a Latin key on a non-Latin passage, scholar-curated,
       # never attestation); the footer totals each non-gold share and names
       # the way out.
+      # A --lemma miss on a word that is no lemma but an inflected form
+      # (tulit): name the lemma(s) it is a form of from the precompiled form
+      # index (Query::FormOf) and the search to run instead. Silent when the
+      # word is itself one of the lemmas, or nothing carries the spelling.
+      def print_lemma_form_of_hint(lemma, catalog:, fulltext:)
+        found = Nabu::Query::FormOf.new(catalog: catalog, fulltext: fulltext).run(lemma, language: options[:lang])
+        return say("note: #{found.notes.last}") if found.status == :unindexed
+        return unless found.found?
+
+        candidates = found.others
+        return if candidates.empty?
+
+        say "#{lemma} is not a lemma here — it is a form of #{found.listing(candidates)}: " \
+            "nabu search --lemma #{candidates.first.lemma}#{" --lang #{options[:lang]}" if options[:lang]}"
+      end
+
       def print_lemma_results(results, query: nil, axis: nil, incomplete: nil, place_note: nil, undated: nil)
         if results.empty?
           say "no matches"

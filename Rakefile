@@ -540,6 +540,27 @@ namespace :index do
     fulltext&.disconnect
   end
 
+  # The form-keyed index on the lemma surface-form table
+  # (Query::LemmaFormIndex) behind `nabu lemma FORM` / `search
+  # --lemma`'s "a form of" answer (Query::FormOf). A rebuild builds it with
+  # the table; this adds it to a fulltext file built before it, in one
+  # sorted pass over the table. Idempotent: a present index is kept.
+  desc "Add the form-keyed index to the lemma surface-form table (lemma tulit → fero) if absent"
+  task :lemma_form_index do
+    $LOAD_PATH.unshift(File.expand_path("lib", __dir__))
+    require "nabu"
+
+    config = Nabu::Config.load
+    fulltext = Nabu::Store.connect_fulltext(config.fulltext_path)
+    started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    state = Nabu::Query::LemmaFormIndex.ensure!(fulltext)
+    elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - started
+    puts "index:lemma_form_index done — #{state} " \
+         "(#{Object.new.extend(Nabu::DurationFormat).format_duration(elapsed)})"
+  ensure
+    fulltext&.disconnect
+  end
+
   # The annotations lane (`search --annotations`): the declared searchable
   # annotation layers (Nabu::AnnotationKeys' sources). With no argument,
   # the index:translations shape — the whole lane re-derived standalone

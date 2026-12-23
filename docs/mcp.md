@@ -137,6 +137,20 @@ Give **exactly one** of:
   them; it also cautions when hits rest on automatic (silver)
   lemmatization. `sort` is refused with `near`, `scan`, `count` or a
   `query`.
+  A `lemma` that misses because the word is an inflected form, not a
+  dictionary form (`lemma: "tulit"`), answers with a present-only
+  `form_of` array beside the empty `matches`: every lemma the spelling
+  belongs to, most-attested first, each `{lemma, passages_spelled,
+  attestations, sources}` — `passages_spelled` the passages whose lemma
+  rows carry that spelling (every language; the surface-form table is not
+  keyed by language), `attestations` the lemma's own counts per language
+  and grade (`gold` verified annotation, `silver` automatic) within `lang`
+  when given, `sources` its top three source slugs. The `note` names the
+  lemma to search instead (`tulit is not a lemma here — it is a form of
+  fero (695 passages), …`). It is read from the precompiled form index
+  (the same answer as the CLI's `nabu lemma tulit`), never a scan; on a box
+  whose index predates it the note says so and names
+  `bundle exec rake index:lemma_form_index`.
 - `similar_to` — a passage urn: its **semantic** neighbours instead of a text
   search (P93-5), read from the local vector store that `nabu embed` builds
   ([embed.md](embed.md)) — other witnesses of a verse, passages saying the
@@ -1059,7 +1073,11 @@ own payload shape; pinned in `test/mcp/tools_meaning_test.rb`); the
 and `near`, where they used to be refused (the refusal said the dated corpus
 was not lemmatized; the dated literary corpus is), widened `scan`'s filter
 set for a lemma to them, and added the `sort` key (additive — the CLI's
-`--sort date`, lemma only; each match gains a present-only `date` object).
+`--sort date`, lemma only; each match gains a present-only `date` object);
+a second 2026-12-23 change gave nabu_search's `lemma` miss a present-only
+`form_of` key (no schema key added — the lemmas an inflected form belongs
+to, the CLI's `nabu lemma FORM` / `search --lemma FORM` answer; pinned in
+`test/mcp/tools_form_of_test.rb`).
 Live MCP servers serve the old schema until restarted.
 
 | Capability | CLI surface | MCP tool | Status |

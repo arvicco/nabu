@@ -639,7 +639,18 @@ index maintain`), incremented by the silver projection. It serves the
 `search --lemma X --near Y` anchor expansion, which otherwise read every
 passage_lemmas row of the lemma (λέγω: 175,000 rows). Readers fall back to
 that live read while the table is absent or stale; it is not an
-incremental-readiness prerequisite. The lemma table's search key is the
+incremental-readiness prerequisite. A covering secondary index
+`(form_folded, lemma_folded, passage_count)` (`Query::LemmaFormIndex`)
+serves the reverse question — which lemmas a spelling belongs to — for
+`nabu lemma FORM`, `search --lemma`'s miss and the MCP `form_of` key
+(`Query::FormOf`, which joins the catalog lemma rollup for per-language
+attestations). It shapes no row, so it sits outside the index derivation
+(an edit there would re-derive the whole fulltext index): both rebuild
+flavors ensure it at their close (`Ops::RebuildEntry.lemma_form_index!`),
+`nabu index maintain` after a recompute that re-created the table bare,
+and `rake index:lemma_form_index` on an older file (about 3 s); SQLite
+keeps it through every incremental upsert. Without it the reader answers
+with the build hint, never a walk of the table. The lemma table's search key is the
 postings index `(lemma_folded, tier, passage_id, language)`
 (`Indexer::LEMMA_POSTINGS_INDEX`, built with the table at the full rebuild,
 replacing the single-column `lemma_folded` index): `search --lemma` reads

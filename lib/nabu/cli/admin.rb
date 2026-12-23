@@ -819,9 +819,12 @@ module Nabu
       end
 
       # Both rebuild flavors close with define's precompiled form tables
-      # (Ops::RebuildEntry.form_tables!): stale lanes rebuilt, fresh kept.
+      # (Ops::RebuildEntry.form_tables!): stale lanes rebuilt, fresh kept —
+      # and the lemma surface-form table's form index the index rebuild
+      # re-created bare (Ops::RebuildEntry.lemma_form_index!).
       def build_form_tables(config)
         say "  #{Nabu::Query::FormTables.summary_line(Nabu::Ops::RebuildEntry.form_tables!(config: config))}"
+        say "  lemma form index: #{Nabu::Ops::RebuildEntry.lemma_form_index!(config: config)}"
       end
 
       # --dry-run --incremental: the owner's planning view — one clean/dirty

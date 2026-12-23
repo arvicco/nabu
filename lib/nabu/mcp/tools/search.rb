@@ -67,7 +67,8 @@ module Nabu
           lemma: { type: "string",
                    description: "Dictionary form for exact-lemma search over the lemma index " \
                                 "(every tier; non-gold hits carry `tier`). Mutually exclusive " \
-                                "with query." },
+                                "with query. An inflected form (tulit) misses and returns `form_of`: " \
+                                "the lemmas it belongs to, with counts." },
           morph: { type: "string",
                    description: "Morphology facets, only WITH lemma: comma-joined key=value in " \
                                 "Universal Dependencies vocabulary (case, number, gender, person, " \
@@ -427,9 +428,12 @@ module Nabu
         results, groups, moved = order_and_fold(results, term: term, lang: args["lang"], catalog: catalog,
                                                          fulltext: fulltext, limit: limit,
                                                          precedence: precedence && rank_note.nil?, by_work: by_work)
+        miss = mode == :lemma && near.nil? && results.empty?
+        form_of = (lemma_form_of(term, args["lang"], catalog, fulltext) if miss)
         render_search(results, limit: limit, catalog: catalog, incomplete: incomplete, rank_note: rank_note,
                                meter_note: meter_note, word_grain: word_grain, word_grain_note: words_note,
-                               place_note: place_note, groups: groups, precedence: moved, date_note: date_note)
+                               place_note: place_note, groups: groups, precedence: moved, date_note: date_note,
+                               form_of: form_of)
       rescue Query::MorphFacets::Error, Query::TokenGlosses::Error => e
         raise InvalidArguments, e.message
       end
@@ -993,7 +997,7 @@ module Nabu
 
       def render_search(results, limit:, catalog:, incomplete: nil, rank_note: nil, meter_note: nil,
                         word_grain: nil, word_grain_note: nil, place_note: nil, groups: nil, precedence: false,
-                        date_note: nil)
+                        date_note: nil, form_of: nil)
         # P54-4, present-only keys (additive to the frozen shape): word_grain
         # marks a page the Tibetan word-grain filter actually thinned
         # (filtered-out hits are simply absent); word_grain_note mirrors the
@@ -1002,8 +1006,12 @@ module Nabu
         extra[:word_grain] = true if word_grain
         extra[:word_grain_note] = word_grain_note if word_grain_note
         if results.empty?
+          # form_of: present only when the missed lemma is an inflected form
+          # the precompiled form index knows (lemma_form_of).
+          extra[:form_of] = form_of[:rows] if form_of && !form_of[:rows].empty?
           return json({ matches: [],
-                        note: ["no matches", rank_note, meter_note, place_note, date_note, incomplete,
+                        note: ["no matches", form_of&.dig(:clause), rank_note, meter_note, place_note, date_note,
+                               incomplete,
                                "looking for a work by name? #{CLARIFY_HINT}"].compact.join(" — "),
                         coverage: coverage_hint(catalog) }.merge(extra))
         end
@@ -1033,6 +1041,29 @@ module Nabu
           also.nil? || also.empty? ? payload : payload.merge(also_held_in: also)
         end
         json({ matches: matches, note: note }.merge(extra))
+      end
+
+      # A lemma miss on an inflected form (tulit): the lemmas the spelling
+      # belongs to, from the precompiled form index (Query::FormOf — the
+      # CLI's `lemma` / `search --lemma` parity). { rows:, clause: } or nil
+      # when the word is itself a lemma there or nothing carries it; an
+      # unbuilt index is a clause naming the build, never a scan.
+      def lemma_form_of(term, lang, catalog, fulltext)
+        found = Query::FormOf.new(catalog: catalog, fulltext: fulltext).run(term, language: lang)
+        return { rows: [], clause: found.notes.last } if found.status == :unindexed
+        return nil unless found.found?
+
+        candidates = found.others
+        return nil if candidates.empty?
+
+        rows = candidates.map do |candidate|
+          { lemma: candidate.lemma, passages_spelled: candidate.passages,
+            attestations: candidate.attestations.transform_values(&:to_h), sources: candidate.sources }
+        end
+        { rows: rows,
+          clause: "#{term} is not a lemma here — it is a form of #{found.listing(candidates)} " \
+                  "(passages whose lemma rows carry the spelling, every language): search lemma: " \
+                  "\"#{candidates.first.lemma}\"" }
       end
 
       def match_payload(result, sources)

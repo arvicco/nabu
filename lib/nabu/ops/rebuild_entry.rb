@@ -33,6 +33,21 @@ module Nabu
         Query::FormTables.ensure!(path: config.form_tables_path, canonical_dir: config.canonical_dir)
       end
 
+      # The close's second read path: the form-keyed index on the lemma
+      # surface-form table (Query::LemmaFormIndex — `nabu lemma tulit` →
+      # fero), which the index rebuild re-creates bare. Kept out of the
+      # index derivation for the same reason as above (an edit there
+      # re-derives the whole fulltext index). :built, :present or
+      # :no_table (no fulltext file or no table — nothing is created).
+      def lemma_form_index!(config:)
+        return :no_table unless File.file?(config.fulltext_path)
+
+        fulltext = Store.connect_fulltext(config.fulltext_path)
+        Query::LemmaFormIndex.ensure!(fulltext)
+      ensure
+        fulltext&.disconnect
+      end
+
       # The State recorded (nil on a ledger that predates the state table).
       def record_state!(config:, trigger:)
         catalog = Store.connect(config.catalog_path)
