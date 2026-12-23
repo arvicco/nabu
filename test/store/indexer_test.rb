@@ -402,6 +402,29 @@ module Store
       assert_equal({ "καί" => 3, "λέγω" => 1, "." => 0 }, tokens)
     end
 
+    # The column check is asked of the connection being written, every
+    # time: one process indexing two files — one with the column, one
+    # without — writes each in its own shape, in either order.
+    def test_two_index_files_in_one_process_each_keep_their_own_shape
+      doc = make_document(urn: "urn:d:s")
+      make_passage(doc, urn: "urn:d:s:1", text_normalized: "λεγει", sequence: 0,
+                        annotations: token_annotations(%w[λέγω λέγει], %w[λέγω λέγει]))
+      2.times do |order|
+        files = Array.new(2) { Nabu::Store.connect_fulltext("sqlite::memory:") }
+        files.each { |file| Nabu::Store::Indexer.rebuild!(catalog: @catalog, fulltext: file) }
+        narrow = files[order]
+        narrow.alter_table(Nabu::Store::Indexer::LEMMA_TABLE) { drop_column :tokens }
+        files.rotate(order).each do |file|
+          Nabu::Store::Indexer.refresh_source!(catalog: @catalog, fulltext: file, slug: "s")
+        end
+        wide = (files - [narrow]).first
+        assert_equal [2], wide[Nabu::Store::Indexer::LEMMA_TABLE].select_map(:tokens), "order #{order}"
+        assert_equal ["λέγω"], narrow[Nabu::Store::Indexer::LEMMA_TABLE].select_map(:lemma_raw), "order #{order}"
+      ensure
+        files&.each(&:disconnect)
+      end
+    end
+
     # A lemma table built before the tokens column keeps taking a sync's
     # slice (token-less rows) — the column arrives with the next full
     # rebuild, never by forcing one.
