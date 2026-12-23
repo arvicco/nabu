@@ -40,6 +40,7 @@ module Nabu
         end
       end
 
+      # const: the rate's unit (occurrences per million words), not a census figure
       PER_MILLION = 1_000_000.0
 
       # One century of the curve: signed index (nil = undated), label, and
