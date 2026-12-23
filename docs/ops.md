@@ -1099,17 +1099,28 @@ owner-fired. Three commands, in order, each with what to expect:
    (NULL — never refreshed since the aggregates were backfilled) is
    neither behind nor current, hence the `membership recorded for` count
    beside it. A pre-054 catalog is refused — run `bundle exec rake aggregates:backfill` first.
+   The rebuild also takes this census ITSELF at its start (step 2), so
+   this step is optional; run it when you want a before picture at some
+   other moment. The vector store is measured where it lives
+   (`local/vectors.sqlite3`, or `db/` on a box that has not moved it yet).
 
 2. **Run the rebuild.**
    `bin/nabu rebuild`
    EXPECT, before anything is dropped: `rebuild log → ~/Library/Logs/nabu/rebuild-<stamp>.log`,
    then the preflight — the summed price over the ledger's latest rebuild
    rows (`price: ~<total> summed over <n> of <m> stages`, unpriced stages
-   named, the last completed full run's wall time beside it; a source added
-   since the last full rebuild has no rebuild row and is priced from its
-   heaviest sync load row instead — a first estimate, shown `~4m (sync row)`
-   and counted apart in the price line as `<k> priced from a sync row`; a
-   rebuild row always wins), the disk
+   named, the last completed full run's wall time beside it; a source load
+   is priced from its latest FULL load: its rebuild row, unless a sync
+   after that row loaded at least as many documents as the rebuild row
+   did (the sync run's added + updated) — then that sync's load prices it,
+   shown `~1h06m (full sync load <date>)` and counted apart as `<k> priced
+   from a later full sync load`; a no-change re-sync or a crawl's small
+   slice never prices a load. A source added since the last full rebuild
+   has no rebuild row and is priced from its heaviest sync load row
+   instead — a first estimate, shown `~4m (sync row)` and counted apart in
+   the price line as `<k> priced from a sync row`). Each load's stage line
+   in the log, and the watcher's OVERRUN clock, read the same figure the
+   preflight printed. Then the disk
    line (`need ≈ … available at the drop …`) and `writers: none`, ending
    `verdict: CLEAR`. On a machine with no database yet (a restore, or a
    received copy, §9b) there is nothing to drop, so the disk line reads
@@ -1123,12 +1134,25 @@ owner-fired. Three commands, in order, each with what to expect:
    as on any machine. `bin/nabu rebuild --dry-run` prints the same
    preflight (after the per-source plan) and changes nothing — the way
    to read the price before deciding.
+   Once the preflight is CLEAR, the run takes its own census (`census →
+   local/rebuild/census-<UTC stamp>.json` and its SUMMARY line, in the
+   log; `census: skipped — no catalog to census yet` on a first build; a
+   refused census is said and the run goes on), then drops and replays.
    Then the usual stage lines until the result block.
    Follow it from another terminal with `tail -f` on the printed log path:
    every stage opens with its estimate and closes with its elapsed, and
-   the index watcher's lines (a stall heartbeat after 10 min without a
-   tick; an `OVERRUN` line when a stage passes 2× its estimate, again
-   every 30 min — no kill is armed) land there too.
+   the index watcher's lines (`still in <stage> — no progress tick for
+   <n>m` once a minute while one long statement holds the run silent; a
+   stall heartbeat after 10 min without a tick; an `OVERRUN` line when a
+   stage passes 2× its estimate, again every 30 min — no kill is armed)
+   land there too. The fulltext stage is told source by source:
+   `fulltext index — <P> passages from <N> sources`, then one stage per
+   source (`fulltext index — source k of N: <slug>, <n> passages (library
+   rows a–b of P)`, its ticks counting that source's rows), an index merge
+   as `fulltext index — merging index segments after passage x of P (in
+   source k of N: <slug>)` (the engine's segment detail only under
+   `--verbose`), and a lane's merge by its lane (`cjk bigram lane —
+   merging index segments`).
    - `verdict: BLOCKED` refuses before the drop and names the blocker: a
      writer (the catalog write window's holder, a fetch lock — a sync or
      trickle runner — or a sync/rebuild/index process with its pid) or a
@@ -1142,15 +1166,18 @@ owner-fired. Three commands, in order, each with what to expect:
    `bundle exec rake rebuild:verify`
    EXPECT: one labeled line per check and
    `SUMMARY rebuild:verify — 10 pass, 0 warn, 0 fail, 0 skip in <elapsed>`; exit 0.
-   The two honest WARNs: `stamps` naming weak-identity sources (never
-   stampable — they re-derive on every incremental by design) and
-   `readers` (below); neither fails the rebuild. One honest NOTE: a source
-   whose ONLY stamp drift is `canonical` while its trickle runner is alive
-   (`local/trickle/<slug>.pid` naming a live pid) was crawled after the
-   rebuild stamped it — `stamps` stays PASS, counts it as `moved by a live
-   trickle crawl` and names it (later arrivals load at the source's next
-   sync). Any other drift reason, or a canonical drift with no live
-   runner, still FAILs.
+   The honest WARN: `readers` (below); it does not fail the rebuild. The
+   honest NOTEs, each naming its reason while `stamps` stays PASS: a
+   weak-identity source (never stampable — it re-derives on every
+   incremental by design); a source whose ONLY stamp drift is `canonical`
+   while its trickle runner is alive (`local/trickle/<slug>.pid` naming a
+   live pid), counted as `moved by a live trickle crawl` (later arrivals
+   load at the source's next sync); and a source whose ONLY drift is
+   `canonical` with a sync run started after the rebuild completed (a
+   crawl's own load, any sync), counted as `synced after the rebuild` and
+   naming the run (syncs do not stamp; the next rebuild stamps it). Any
+   other drift reason, or a canonical drift with neither explanation,
+   still FAILs.
    The heavy checks announce their cost before they start (`integrity`:
    `PRAGMA quick_check` reads every page of every db file, and on SQLite
    ≥ 3.44 also runs every FTS5 table's own integrity check inside the
@@ -1171,7 +1198,8 @@ owner-fired. Three commands, in order, each with what to expect:
    cjk/trigram lane coverage), `stamps` (the incremental planner's verdict
    sweep: everything clean), `fold` (the `text_normalized` storage classes
    on a rowid-window sample: no stored fold equal to `text`/`lower(text)`),
-   `sizes` (every db file vs the census), `readers` (no process still holds
+   `sizes` (every db file vs the census, and the vector store at its
+   current place under the same name), `readers` (no process still holds
    a deleted pre-rebuild db file), `integrity`, `inspect`. Any FAIL exits 1
    and names the source or file. A `readers` WARN is a long-lived `nabu
    mcp` still pinning the old files' blocks: its watchdog vacates idle

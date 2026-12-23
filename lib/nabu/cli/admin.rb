@@ -4,6 +4,8 @@
 # backup, mcp. Carved out of lib/nabu/cli.rb, the registry that loads it.
 require "English"
 require_relative "../ops/rebuild_preflight"
+require_relative "../ops/rebuild_census"
+require_relative "../ops/fulltext_narration"
 require_relative "../ops/trickle"
 require_relative "../ops/run_log"
 
@@ -19,6 +21,10 @@ module Nabu
 
       def rebuild_preflight_seams = @rebuild_preflight_seams || {}
     end
+
+    # The full rebuild's quiet tick (IndexWatcher +quiet_every+): a named
+    # line a minute while one long statement holds the writer silent.
+    REBUILD_QUIET_TICK = 60
 
     # A one-time instance migration: hidden from `nabu help` (every box has
     # run it), still callable — the legacy-config refusals name it as the fix.
@@ -465,12 +471,14 @@ module Nabu
         # P62 rider: the catalog's own write probe (a non-cooperating holder
         # the lock files cannot name) — fails in a quarter second.
         Nabu::Store.assert_writable!(config.catalog_path)
+        rebuild_census(config, log)
         explain_command(:rebuild)
         card = start_rebuild_card(config, log: log, forecast: preflight.forecast)
         estimate = watcher_estimate(config, kind: "rebuild")
         result = supervised_index_write(config, label: "rebuild", estimate: estimate, arm_kill: false,
-                                                log: log) do
-          rebuilder.run(progress: beating(log.tee(progress_reporter), card))
+                                                log: log, quiet_every: REBUILD_QUIET_TICK) do
+          reporter = beating(log.tee(progress_reporter), card)
+          rebuilder.run(progress: priced_loads(narrated_fulltext(reporter, config), preflight.forecast.load_etas))
         end
         finish_progress
         log.close_stage
@@ -530,6 +538,53 @@ module Nabu
           card.finish!(state: "finished", exit_status: 1,
                        result: "rebuild did NOT complete (#{error&.message || 'interrupted'})")
         end
+      end
+
+      # The BEFORE picture `rake rebuild:verify` compares against, taken
+      # by the rebuild itself before anything is dropped (Ops::RebuildCensus
+      # — O(1) aggregate reads plus one grouped dictionary pass). Never
+      # fails the rebuild: a box with no catalog yet, a pre-054 catalog or
+      # a census already written this second is said in the log and the
+      # run goes on.
+      def rebuild_census(config, log)
+        unless File.file?(config.catalog_path)
+          return log.line("census: skipped — no catalog to census yet (a first build)")
+        end
+
+        catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+        ledger = (Nabu::Store.connect(config.history_path, readonly: true) if File.file?(config.history_path))
+        path, census = Nabu::Ops::RebuildCensus.capture!(catalog: catalog, db_dir: config.db_dir,
+                                                         local_dir: config.local_dir, ledger: ledger)
+        log.line("census → #{path}")
+        log.line(Nabu::Ops::RebuildCensus.summary(census, path))
+        say "census → #{path}"
+      rescue Nabu::Ops::RebuildCensus::Refused, Sequel::DatabaseError => e
+        log.line("census: NOT taken — #{e.message.lines.first.to_s.strip}; rake rebuild:verify compares against " \
+                 "the newest earlier census")
+      ensure
+        catalog&.disconnect
+        ledger&.disconnect
+      end
+
+      # The fulltext stage told source by source (Ops::FulltextNarration):
+      # the source positions are read from the catalog, read-only, the
+      # moment the stage opens.
+      def narrated_fulltext(reporter, config)
+        runs = lambda do
+          catalog = Nabu::Store.connect(config.catalog_path, readonly: true)
+          Nabu::Ops::FulltextNarration.runs(catalog)
+        ensure
+          catalog&.disconnect
+        end
+        Nabu::Ops::FulltextNarration.wrap(reporter, runs: runs, verbose: options[:verbose])
+      end
+
+      # Each source load's stage announces the price the preflight printed
+      # (its latest FULL load — RebuildPreflight#later_full_sync), so the
+      # log line and the index watcher's OVERRUN clock read one figure.
+      # Every other stage keeps the estimate the run looked up itself.
+      def priced_loads(reporter, etas)
+        reporter.with(on_stage: ->(label, eta) { reporter.on_stage&.call(label, etas.fetch(label, eta)) })
       end
 
       # +reporter+ with the card's heartbeat on every stage and load tick
