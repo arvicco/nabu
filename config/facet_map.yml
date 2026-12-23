@@ -880,6 +880,15 @@ sources:
       #                         接尾 140 · 感 127 … (13 entries carry none)
       register: usage         # 文語などの種別 verbatim (696 entries): 文 (literary) 429 · 新 (new) 112 ·
       #                         古 (archaic) 93 · 新? 45 · combinations (文･古, 文、新 …) 17
+  paasonen-mw:                # census 2026-12-23 over mordwinisches_woerterbuch_all.xml (44,101 entries, both shelves)
+    entry_fields:
+      pos: word_class         # the lemma id's part of speech verbatim, 20 values over 13,099 entries:
+      #                         V 10,860 · N 1,346 · Adv 396 · A 285 · Interj 66 · Po 47 · A.Prt 29 …
+      locale: locale          # Paasonen's locale codes verbatim (41,850 entries, 260 codes): M:P 11,654 ·
+      #                         E:Mar 10,964 · E:Večk 7,397 · E:Ba 4,913 · E:VVr 3,503 · M:Sel 3,376 …
+      dialect: dialect        # the locale table's dialect group (erme_geo.csv), 16 values: myv:X 13,477 ·
+      #                         mdf:X 12,418 · myv:C 10,965 · myv:Mixed 7,005 · myv:NW 5,007 · mdf:Mixed
+      #                         4,897 · mdf:W 3,596 · mdf:SE 3,299 · mdf:C 2,654 · mdf:Trans 515 …
   fritzner:                   # census 2026-12-13 over reader/resources/dictionary.txt (42,021 entries)
     entry_fields:
       pos: word_class         # the builder's word-class field verbatim, 71 values: m 10,765 · f 8,799 ·

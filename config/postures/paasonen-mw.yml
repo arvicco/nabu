@@ -1,0 +1,18 @@
+sources:
+  paasonen-mw:
+    kind: {posture: unclassified, note: "a dictionary shelf (content_kind dictionary) — the kind
+        axis folds documents only; Paasonen's Mordwinisches Wörterbuch is a dialect dictionary
+        by its own title"}
+    lect: {posture: identity, note: "myv and mdf, one shelf each — the registry's Erzya and
+        Moksha nodes under urj-mdv. Upstream marks each language block itself (iso_lang myv /
+        mdf); the dialect groups of Paasonen's locales (myv:C, mdf:W …) ride as an entry facet,
+        never a lect claim: the registry has no Erzya or Moksha dialect nodes"}
+    dating: {posture: undatable, note: "a dictionary shelf — entries carry no dates; the
+        fieldwork years (1889–1912) and the print volumes (1990–1996) are collection- and
+        edition-class, which the inference law excludes"}
+    places: {posture: unplaced, note: "entries carry Paasonen's locale codes (E:Mar, M:P …;
+        221 villages in the sidecar table, with coordinates) as entry facets — the places axis
+        places documents, and a dictionary shelf has no document place"}
+    script: {posture: implied, note: "Cyrillic lemmas (modern Erzya/Moksha orthography, and
+        upstream's transliterations of dialect forms); dialect forms in Paasonen's Finno-Ugric
+        transcription (Latin with diacritics); German and Russian glosses"}
