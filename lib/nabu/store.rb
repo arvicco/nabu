@@ -553,21 +553,27 @@ module Nabu
     # STRICTLY non-unique, query-only accelerators, enumerated explicitly
     # against the schema the migrations create (an applied migration is NEVER
     # edited — this drops/recreates the INDEX objects at rebuild time only):
-    # passages' language (013) and provenance's passage_id + document_id
-    # (001) — the two highest-insert-volume tables of a replay. (passages'
-    # single-column document_id index left both the schema and this list at
-    # migration 048: the unique (document_id, sequence) index's left prefix
-    # serves every document_id probe.)
+    # passages' language (013) and provenance's passage_id (001) — the two
+    # highest-insert-volume tables of a replay. (passages' single-column
+    # document_id index left both the schema and this list at migration 048:
+    # the unique (document_id, sequence) index's left prefix serves every
+    # document_id probe.)
     # Dropping them can never change what a rebuild PRODUCES. Deliberately NOT
     # here: unique / constraint indexes (urn, (document_id, sequence)) which
-    # enforce identity and back the loader's insert-time lookups, and
-    # documents.source_id which the per-source withdrawal sweep needs live.
+    # enforce identity and back the loader's insert-time lookups,
+    # documents.source_id which the per-source withdrawal sweep needs live,
+    # and provenance.document_id, which backs the loader's per-attic-twin
+    # "already journaled superseded?" probe: a re-pinned source atticks its
+    # whole previous tree, and with that index dropped each twin was a full
+    # scan of the millions of provenance rows the earlier sources had left
+    # (the Hittite corpus's 25,000 twins: under a minute became an hour).
+    # Document ids rise monotonically through a replay, so keeping it live
+    # costs appends at the B-tree's right edge, not random maintenance.
     # Sequel derives the same default index name from the column spec that
     # create_table/add_index used, so drop-by-columns matches what was created.
     DEFERRED_REBUILD_INDEXES = [
       { table: :passages,   columns: :language },
-      { table: :provenance, columns: :passage_id },
-      { table: :provenance, columns: :document_id }
+      { table: :provenance, columns: :passage_id }
     ].freeze
 
     # Drop the deferred secondary indexes (class doc) so the bulk replay does no

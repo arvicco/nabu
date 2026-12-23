@@ -986,6 +986,23 @@ module Store
 
     def ghost_row = Nabu::Store::Document.first(urn: "urn:nabu:test_adapter:ghost")
 
+    # The SELECT statements against provenance that +block+ issues, as the
+    # SQL text Sequel logged (its "(0.000123s) " timing prefix stripped).
+    def capture_provenance_reads
+      reads = []
+      sink = Object.new
+      sink.define_singleton_method(:info) do |message|
+        sql = message.sub(/\A\([\d.]+s\)\s*/, "")
+        reads << sql if sql.match?(/\ASELECT\b.*\bFROM `provenance`/m)
+      end
+      %i[debug warn error].each { |level| sink.define_singleton_method(level) { |_message| nil } }
+      @db.loggers << sink
+      yield
+      reads
+    ensure
+      @db.loggers.delete(sink)
+    end
+
     def test_attic_document_loads_live_with_retired_flag_and_provenance
       with_retention_workdir do |workdir|
         report = @loader.load_from(TestAdapter.new, workdir: workdir)
@@ -1057,6 +1074,30 @@ module Store
         assert_report @loader.load_from(TestAdapter.new, workdir: workdir), skipped: 2
         assert_equal 1, provenance_events(document_id: row.id, event: "superseded").size
         assert_equal 1, provenance_events(document_id: row.id, event: "unretired").size
+      end
+    end
+
+    # A re-pinned source atticks its whole previous tree, so every live urn
+    # has an attic twin and the loader asks provenance "already journaled
+    # superseded?" once per twin. During `nabu rebuild` that lookup runs
+    # with the deferred indexes dropped and a provenance table already
+    # holding the earlier sources' millions of rows: without an index it is
+    # a full table scan per twin (the 25,000-twin Hittite corpus went from
+    # under a minute to an hour). Pinned by plan, not by seconds: every
+    # provenance read the loader issues under the rebuild's index set
+    # must be an index search.
+    def test_superseded_lookup_searches_an_index_under_the_rebuild_index_set
+      Nabu::Store.drop_deferred_indexes!(@db)
+      Dir.mktmpdir do |workdir|
+        write(workdir, "alpha.txt", "Alpha\nμῆνιν\n")
+        write(workdir, ".attic/alpha.txt", "Alpha\nold\n")
+        reads = capture_provenance_reads { @loader.load_from(TestAdapter.new, workdir: workdir) }
+
+        refute_empty reads, "the attic twin's superseded lookup reads provenance"
+        reads.each do |sql|
+          plan = @db.fetch("EXPLAIN QUERY PLAN #{sql}").map(:detail).join(" | ")
+          refute_match(/\bSCAN provenance\b/, plan, "full scan of provenance under rebuild: #{sql}")
+        end
       end
     end
 
