@@ -144,6 +144,16 @@ module Query
       assert_equal ["#{DIORISIS}:2"], column(result, DIORISIS).sentences.map(&:urn)
     end
 
+    # The Primary Chronicle collation labels a line that straddles two of
+    # the base edition's lines "11.13/14": the slash is part of the citation.
+    def test_a_citation_with_a_slash_names_the_passage_cited_so
+      passage(Nabu::Store::Document.first(urn: PERSEUS), "1.3/4", "πολλὰς δ’ ἰφθίμους ψυχὰς", sequence: 2)
+      result = align("Iliad 1.3/4")
+
+      assert_equal "Iliad 1.3/4", result.ref
+      assert_equal ["#{PERSEUS}:1.3/4"], column(result, PERSEUS).sentences.map(&:urn)
+    end
+
     def test_a_passage_urn_pivots_into_its_work_at_its_citation
       result = align("#{DIORISIS}:2")
 
